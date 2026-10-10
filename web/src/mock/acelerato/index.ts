@@ -1,1 +1,0 @@
-export { gerarBaseAcelerato } from './gerador'
