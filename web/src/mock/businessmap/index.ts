@@ -1,1 +1,0 @@
-export { gerarBaseBusinessMap } from './gerador'
