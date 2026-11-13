@@ -64,6 +64,8 @@
 - E4.31 (ux-designer): revisão da interface do lote do Apontamento (K-303 e K-289), em paralelo ao review.
 - E4.32 (tech-lead): delta do review do lote do Apontamento depois da volta 1 (2ed9e701).
 - E4.33 (tech-lead): delta do review do L10a depois da volta 1 (b8894efe).
+- E4.34 (react-frontend): K-299, AP-PROJETO depois do L9 (docs/ux/097-revisao-l9.md: M-1, M-2, B-2, B-3 e o A3 do review), branch fix/k299-ap-projeto-l9.
+- E4.35 (react-frontend): K-295, depois do L6 web: T11 por TIPO_ID (A1), mapa de id para rótulo num lugar só (A2), mock sem a opção Incidente (A3), teste do T11 (A4 e A1 do QA), Tipo, Prioridade e Sistema sem opções com mensagem e o T11 explica a aba única (A1 e A2 da UX do L6), branch fix/k295-l6-web.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -577,3 +579,7 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 20:50: E4.33 delta do review do L10a aprovado (tech-lead-88, f67c685b, sobre b8894efe): A4 fechado sem ciclo; CI do b8894efe (run 43528540695) success com lint; e2e e perf só no PR. Sobra o A3 para o brief do L10b. E4.28 QA da junção delegado.
 - 2026-11-13 20:50: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-51.md 9173bf4f60319d97b2a6bf9e84161635f1f182cd0025aa2bd73dbac4018e8aaa
 - 2026-11-13 20:51: E4.28 QA da junção do L10a delegado (qa-engineer-51, worktree 052h, f67c685b).
+- 2026-11-13 20:52: E4.30 QA do lote do Apontamento aprovado (qa-engineer-50, bbe715e7, sobre 2ed9e701): 0 bugs; web apontamento 215 testes, e2e apontamento-qa 53 em chromium; CA-1 a CA-12 e K-289 cumpridos; 4 testes axe novos do aviso Pessoa (claro e escuro, 1280 e 375 px) fecham o B1 da UX; 3 mutantes mortos. Parecer de UX commitado. Portões do lote completos (review, UX, QA): abertura do PR pedida ao assistente do app com a linha teto (445 linhas), merge com CI verde. E4.34 K-299 delegado.
+- 2026-11-13 20:54: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-31.md fdb5a64c26064ca6fa7c15363d1e32e4d45a6c186296784effa13ae7ae180fdb
+- 2026-11-13 20:54: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-32.md ffe70cbaffb79993455f49aa2f2035c99b63d156a3ffd01fdf27b8753cdb305c
+- 2026-11-13 20:54: E4.28 QA da junção do L10a aprovado (qa-engineer-51, 00f341f6, sobre b8894efe): 0 bugs; server 98 e contratos 219 testes; 4 mutantes da junção mortos (listas setor_quadro e prioridade_severidade, guarda de setor, regex de prioridades); condição: check bateria do f67c685b verde. Portões do L10a completos: o PR (pedido ao assistente do app) pode ir à develop com CI todo verde. E4.34 K-299 (react-frontend-31, worktree MetricasDSPD-056) e E4.35 K-295 (react-frontend-32, worktree MetricasDSPD-052g) delegados.

@@ -205,6 +205,8 @@
 - E3.166 (qa-engineer): QA do K-308 (58f4f927), depois do review, na mesma worktree; commita também o parecer de segurança.
 - E3.167 (tech-lead): delta do review do K-308 depois da volta 1 (21548809).
 - E3.168 (node-backend): K-318, regra de lint no server que barra o import da raiz de @metricas-dspd/metricas fora de modulos/metricas (ADR 0013 §9), branch fix/k318-lint-raiz-metricas.
+- E3.169 (tech-lead): review do K-318 (fix/k318-lint-raiz-metricas, 762bc4ac).
+- E3.170 (qa-engineer): QA do K-318, depois do review, na mesma worktree.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -893,3 +895,8 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 - 2026-11-13 20:45: E3.166 QA do K-308 delegado (qa-engineer-62, worktree 052g, 24459ee2).
 - 2026-11-13 20:48: Cartões novos no quadro: K-318 (lint barra a raiz de @metricas-dspd/metricas fora de modulos/metricas, melhoria vista no review do K-308), K-319 (bug baixo K317-001 e A1 do review do K-317) e K-320 (A3 da revisão do L3). E3.168 K-318 delegada (branch fix/k318-lint-raiz-metricas de e5092e05, worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041).
 - 2026-11-13 20:49: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-36.md 4d6bce8fab0d8cda39f00c81b33a7dffda85985975456edddaaddb8d87669d4a
+- 2026-11-13 20:52: E3.166 QA do K-308 aprovado (qa-engineer-62, 4b16359d, sobre 21548809): 0 bugs; 69 testes do server; CI do código (run 43528237730) success com banco (.pg do K-308) e testes; 9 de 10 mutantes mortos; o sobrevivente é o código de saída 4 do comando (A1 recomendado: teste da entrada pelo molde de ref-sync-calendario-entrada.test.ts, vira cartão K-321). Parecer de segurança commitado (8b0262ce). Portões do K-308 completos: abertura do PR pedida ao assistente do app com a linha teto (677 linhas), merge com CI verde. Ação do dono depois do merge: ac:reprojetar-etapas com o worker da coleta parado.
+- 2026-11-13 20:52: entrega conferida 762bc4acdf8e215d890bf1bda34e6f490f32bc8c
+- 2026-11-13 20:53: E3.168 K-318 entregue e conferido (node-backend-36, 762bc4ac): no-restricted-imports com o nome exato @metricas-dspd/metricas em todos os blocos fora de modulos/metricas, bloco novo para seed e mocks; import type também barrado (a ADR 0013 §9 não abre exceção); ExtensoesMetricas reexportado pelo index do módulo de métricas; teste fronteira-eslint.test.ts com 12 casos; lint e tsc do server verdes. Classe N: E3.169 review agora, E3.170 QA depois.
+- 2026-11-13 20:53: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-98.md 4a3e6add4ee5abd97f422fc3a98658a74484b68e10c3bf284dd93f6011bfc3a8
+- 2026-11-13 20:54: E3.169 review do K-318 delegado (tech-lead-98, worktree MetricasDSPD-041, 762bc4ac).
