@@ -50,6 +50,8 @@
 - E4.15 (qa-engineer): delta do QA do K-286 na junção com a develop (PR 377, cc79d3fb), depois do review, na mesma worktree.
 - E4.16 (react-frontend): PR 377 (K-286) vermelho no check testes: cobertura de branches da web em 99,98% (5225/5226, limiar 100%), já no head anterior ff183256.
 - E4.17 (tech-lead): delta do review do K-286 depois da correção da cobertura (b0ba260b).
+- E4.18 (react-frontend): lote do Apontamento depois do K-286: K-303 (vazio da aba só para os cartões do período), K-302 (atípico do mapa diário não muda com a Equipe; teste e textos do vazio) e K-289 (ajustes do L3, com o aviso do filtro Pessoa da decisão 2a).
+- E4.19 (tech-lead): triagem das branches do 097 sem PR (feature/097-l8a-recolher, feature/097-l8b-recolher-paineis, feature/097-l9-dez-maiores, feature/097-l10a-setor-dicionario, docs/097-ux-recolher-setor): estado, portões, distância da develop e plano para levar cada uma à develop.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -524,3 +526,6 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 14:27: E4.15 QA da junção e da correção do K-286 aprovado (qa-engineer-49, b03c5102, sobre b0ba260b): apontamento 183 testes, mutantes M6 a M8 do plural mortos, CI do PR 377 todo verde em b0ba260b (e2e 1/2 e 2/2). A1 recomendado (M3 da biblioteca) segue no K-302. Falta o E4.17 review.
 - 2026-11-13 14:30: E4.17 review do K-286 aprovado (tech-lead-80, d5670cc4, sobre b0ba260b): A3 resolvido, mutante do plural morto, CI de b0ba260b verde com cobertura de branches 100%. Portões do K-286 completos (review e QA na junção; segurança e UX do código de 12/11). Head do PR 377 = d5670cc4 (só pareceres depois de b0ba260b); merge pela regra 27a (Decisão 29a) quando o CI do head fechar verde. wt-k286 e wt-k286-dev removidas.
 - 2026-11-13 15:20: PR 377 (K-286) mesclado na develop às 18:00:29Z pela conta do dono (head a60c7154), CI da develop success. Entra na release 103.
+- 2026-11-13 17:44: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-28.md 4e2b4e16e5412242f9337cef40810f538176f1772e941ea222c005f65c55f193
+- 2026-11-13 17:45: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-81.md 83c31634860059e2ce807009e67012bd232f1255ce290f83e3a28835e5c9086d
+- 2026-11-13 17:45: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-82.md 539a44052f2fea445631ee8840c8a8c9aee46fe51fdd5b221b6cc3a08b2736d6
