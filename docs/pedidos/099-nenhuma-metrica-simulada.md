@@ -189,6 +189,7 @@
 - E3.149 (qa-engineer): QA do lote K-315 e K-306, com o pnpm run pronto, depois da segurança, na mesma worktree.
 - E3.150 (tech-lead): review do lote K-313 e K-307 (a6dad0fd).
 - E3.151 (qa-engineer): QA do lote K-313 e K-307, depois do review, na mesma worktree.
+- E3.153 (react-frontend): volta 1 do lote K-313 e K-307, A1 do review: tokens.test.ts lê o tema claro no caso do escuro.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -822,3 +823,7 @@ ORDEM DO DONO (2026-11-13 12:58): repassado pelo assistente do app: até 18:00, 
 - 2026-11-13 13:07: E3.141 review do K-305 aprovado (tech-lead-87, 0842df40; A1 recomendado em acelerato-campos-etapa.test.ts:331). E3.144 review do K-311 aprovado (tech-lead-88, fef0e0b6, CI verde; recomendado: comentário na regex de config.ts:16). Delegados: E3.142 segurança do K-305 (security-engineer-16, wt-k305), E3.145 segurança do K-311 (security-engineer-17, wt-k311), E3.150 review do K-313+K-307 (tech-lead-90, wt-k313); segue o review do K-315 (tech-lead-89). Quatro agentes, todos leves; slice em 9,8 GB, quase tudo das worktrees em tmpfs.
 - 2026-11-13 13:08: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-18.md fbaae32dcb19d5c7ec57a1159a9c8174c44a9d14478c05cbac6e480b496c68ce
 - 2026-11-13 13:08: E3.147 review do K-315+K-306 aprovado (tech-lead-89, b03b3d46, CI de 9515517d verde, lint do server já roda no rapida): A1 lint-alterados.sh ignora server/** (vira K-317), A2 lint do server duas vezes no pronto (custo baixo). E3.148 segurança delegada (security-engineer-18, wt-k315); depois o QA com o pronto (E3.149).
+- 2026-11-13 13:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-57.md fdc82d2134e9ee8605aefb3803d5afbf5bda1f8b928af6d3093557a567c7763a
+- 2026-11-13 13:11: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-58.md c3c36a349a76105390250e2e3668f614351a578f86c845541cc2865757a5c86c
+- 2026-11-13 13:12: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-27.md 4dde40c69cd49c4f1076979db2b55cf671fa30a984be12fae6b5feaef421c768
+- 2026-11-13 13:12: E3.148 segurança do K-315+K-306 aprovada (security-engineer-18, ed6b3b0c). E3.149 QA com o pronto delegado (qa-engineer-57, wt-k315). E3.142 segurança do K-305 aprovada (security-engineer-16, d3af012d; A1 recomendado: frase de acelerato-listas.md:32). E3.143 QA do K-305 delegado (qa-engineer-58, wt-k305). E3.150 review do K-313+K-307 reprovado (tech-lead-90, e093c4c5): A1 bloqueante, tokens.test.ts lê o tema claro no caso do escuro (sonda S2: contraste 1:1 passa); K-313 e A2 do K-307 aprovados no mérito. Volta 1: E3.153 (react-frontend-27, wt-k313). Melhoria vista: exigir mutante do dado verificado em teste novo, não só das guardas.
