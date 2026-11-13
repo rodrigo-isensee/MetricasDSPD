@@ -171,6 +171,8 @@
 - E3.131 (tech-lead): delta do review do K-304 na junção com a develop (e623a45a).
 - E3.132 (qa-engineer): delta do QA do K-304 na junção com a develop (e623a45a).
 - E3.133 (react-frontend): volta 4 do D3b, A7 do QA: prettier em nucleoMock.paridade.test.ts:37 (check rapida vermelho).
+- E3.134 (tech-lead): delta do review do D3b depois da volta 4 (cd0606b6).
+- E3.135 (qa-engineer): delta do QA do D3b depois da volta 4 (cd0606b6), com o CI todo verde.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -768,3 +770,7 @@ PERGUNTA AO DONO (2026-11-13 10:53): "Decisão 27: a conferência automática da
 - 2026-11-13 10:53: E3.128 parado sem merge (tech-lead-83): o update-branch pedido pelo Jarvis ao assistente do app (e623a45a) cancelou o CI de 7c81ee96. forge-check pr acusa os pareceres de review e QA do K-304 desatualizados (front-via-api.md, do K-294, é do domínio deles) e falta conferência de entrega em e623a45a; forge-check entrega não cumpriu só porque a janela desde f77f3545 inclui os pareceres de review e QA (mesma classe das Decisões 24a e 26a, que valem só para os PRs 370 e 371). Deltas E3.131 (tech-lead-85, wt-k304-rv) e E3.132 (qa-engineer-55, wt-k304) delegados. O merge do 372 espera a Decisão 27. Melhoria vista: nenhuma trava impede update-branch de PR com brief de merge em curso.
 - 2026-11-13 11:06: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-25.md 2a101fd1d71732655f38d45f4628daeab369a0195168fefdc54796c8d0d99c26
 - 2026-11-13 11:07: E3.130 QA do D3b reprovado (qa-engineer-54) em 4a9ac5f0, parecer em 5955466d: correção do mock provada por mutação (3 testes caem com CALENDARIO_PADRAO); A7 bloqueante: nucleoMock.paridade.test.ts:37 fora do prettier, check rapida vermelho (runs 43437085572 e 43437095418). Volta 4: E3.133 (react-frontend-25, wt-d3b). Melhoria vista: o autor da volta 3 não rodou o format:check; o REC dos briefs de código devia pedir o format:check dos alterados.
+- 2026-11-13 11:09: E3.129 review do D3b reprovado (tech-lead-84) em 4a9ac5f0, parecer em 2196ad49: correção do mock certa (mutante morto; outros usos de CALENDARIO_PADRAO no mock só convertem data, sem achado); A5 bloqueante = A7 do QA (prettier), já na volta 4 (E3.133). e2e-parte 2/2 cancelado pelo push do QA, SUS-05/14 ainda sem resultado. Melhoria vista: exigir no brief de código o PQ do pronto do autor no head antes de abrir os portões.
+- 2026-11-13 11:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-86.md ce148b28f8ccdbe89507fbcb7f4ee4954f414694e2e262c0af6dc4b895421750
+- 2026-11-13 11:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-56.md 5bc93fe3db047f2ec12d2385039c3af1493997b4f0bf9682b66d1914d6872f61
+- 2026-11-13 11:11: E3.133 volta 4 do D3b entregue (react-frontend-25): prettier só em nucleoMock.paridade.test.ts (4fe9cb04), format:check do projeto limpo, vitest 8 de 8; juntou o parecer do review por merge, head cd0606b6. Deltas finais E3.134 (tech-lead-86, wt-d3b-rv) e E3.135 (qa-engineer-56, wt-d3b), com o CI todo verde exigido e os pushes de parecer só depois do CI fechar (os pushes anteriores cancelaram o e2e).
