@@ -62,6 +62,7 @@
 - E4.29 (tech-lead): review do lote do Apontamento (K-303, K-302, K-289) na branch fix/k303-vazio-apontamento (66a11117).
 - E4.30 (qa-engineer): QA do lote do Apontamento (66a11117), depois do review, na mesma worktree.
 - E4.31 (ux-designer): revisão da interface do lote do Apontamento (K-303 e K-289), em paralelo ao review.
+- E4.32 (tech-lead): delta do review do lote do Apontamento depois da volta 1 (2ed9e701).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -561,3 +562,6 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 20:21: E4.29 review do lote do Apontamento reprovado (tech-lead-86, b19c8322, sobre 66a11117): A1 bloqueante = e2e CT-08 (apontamento-qa.spec.ts:193) ainda espera a chave pessoa no aviso genérico, falha em chromium; A2 recomendado (filtro de Outra área repetido em CartoesCapacidade.tsx:116); A3 = linha teto no corpo do PR (445 linhas). Linha 212 do spec é ajuste legítimo. K-303, K-302 e K-289 corretos; mutante do Dia a dia morto. Volta ao react-frontend com o A1.
 - 2026-11-13 20:21: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-30.md 725932003c504ba2a6cef6da60e63b3dd8f3e73f5e7c223d5cbc09cf623fd207
 - 2026-11-13 20:22: Volta 1 do lote do Apontamento (A1 do CT-08 e A2 recomendado) delegada (react-frontend-30, worktree /home/rodrigoisensee/MetricasDSPD-052c, b19c8322), com grep dos textos mudados em e2e/tests.
+- 2026-11-13 20:30: Volta 1 do lote do Apontamento entregue (react-frontend-30, 2ed9e701): CT-08 espera em: Tipo, Agrupar por. e o aviso-pessoa-retirada; o teste Outra área do mesmo spec também esperava o texto antigo e foi ajustado (o grep dos textos mudados só achou apontamento-qa.spec.ts); A2 feito. forge-check entrega não cumpriu por textos.ts (da entrega original, fora dos arquivos do brief da volta) e pelo parecer de UX sem commit na worktree (de propósito): regra 27a pela Decisão 29a. E4.32 delta do review; QA E4.30 depois, commitando o parecer de UX.
+- 2026-11-13 20:31: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-87.md a254d3a372a2cf586037268af6b53315695274f8d517c618a130c41137e002b4
+- 2026-11-13 20:31: E4.32 delta do review do lote do Apontamento delegado (tech-lead-87, worktree 052c, 2ed9e701).
