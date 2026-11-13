@@ -156,6 +156,10 @@
 - E3.116 (tech-lead): review do K-304 (3f2803e2).
 - E3.117 (qa-engineer): QA do K-304 (3f2803e2).
 - E3.118 (security-engineer): parecer de segurança do K-304 (3f2803e2), gatilho de segredos e .env.
+- E3.119 (tech-lead): review do K-294 (8d916152).
+- E3.120 (qa-engineer): QA do K-294 (8d916152).
+- E3.121 (security-engineer): revalidação de segurança do K-294 (A1 da segurança do L2d), depois de vaga de memória.
+- E3.122 (tech-lead): PR do K-304 para a develop e merge com CI verde.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -721,3 +725,8 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-51.md 641dc37e284f78300b957353f25678405996b9800e8f093b41c35a64402bb498
 - 2026-11-13 10:10: E3.114 review da junção do D3b aprovado (tech-lead-77) em 9cc74987, parecer em 1e02c83e: conflito real só nos imports de servico.ts, nada sobra nem falta; S12.md bate com o gerador (docs:check ok); painel-real-f6 e turnos-sustentacao 50 de 50. E3.115 QA da junção delegado (qa-engineer-51, wt-d3b). Melhoria vista: hook barra heredoc com apóstrofo de texto em português (aspa sem par, falso positivo).
 - 2026-11-13 10:13: E3.116 review do K-304 aprovado (tech-lead-78) em 3f2803e2, parecer em 73792d55: nomes vêm do path do zod, nunca do texto do erro; A1 (TLS para a validação antes das outras), A2 (teste do BusinessMap lê o .env da entrada) e A3 (espaço no fim da linha) recomendados. wt-k304-rv removida (/tmp 61% para 49%; slice em 12,8 de 15 GB). Portões do K-294 esperam o fim dos do K-304 e do QA do D3b (memória). Melhoria vista: o pre-push roda eslint e recusa push só de parecer em worktree sem node_modules; o brief dos portões deve trazer pnpm install --offline --store-dir /home/rodrigoisensee/.local/share/pnpm/store.
+- 2026-11-13 10:13: E3.117 QA do K-304 aprovado (qa-engineer-50) em 3f2803e2, parecer em 77cab919: 7 de 7, vermelho antes do verde feito à mão (6 falham na base), 11 cenários próprios sem o sentinela de segredo em stdout ou stderr; A1 recomendado (dois mutantes vivos: trim do diagnóstico e split do Acelerato, faltam 2 testes); A2 bug baixo (DSPD_SCHEMA_PREFIXO inválido sai erro-interno, só teste) vira cartão. Melhoria vista: forge-testes --vermelho sem mapa para TypeScript.
+- 2026-11-13 10:14: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-79.md a41f7ba423a95bdf7ca41e3c1028b8958ff1e1f485d3b113dbe58ad6013ec4c2
+- 2026-11-13 10:14: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-52.md 18cebc81e2f6f719aafacc28f06d34bc228fb62a8ed3188a52ae7394bf2cc3ee
+- 2026-11-13 10:15: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-80.md 3836575757c4e83d06cc020479ca3316b7f62a49f5b163d7d8cc071b1757f6e3
+- 2026-11-13 10:16: E3.118 segurança do K-304 aprovada sem achados (security-engineer-14), parecer em 4f6b947d: só nomes nas três saídas, sem stack nem mensagem do erro, 7 sondas com sentinela; lacuna: gitleaks, semgrep e osv-scanner fora do PATH. Portões do K-304 completos; E3.122 PR e merge com o tech-lead (tech-lead-80, wt-k304). K-294: E3.119 review (tech-lead-79, wt-k294-rv) e E3.120 QA (qa-engineer-52, wt-k294) em paralelo; E3.121 segurança depois. wt-k304-sec removida. Melhoria vista (três portões): worktree de portão sem node_modules quebra o pre-push e os testes; o brief ou a criação da worktree deve preparar as dependências com --store-dir.
