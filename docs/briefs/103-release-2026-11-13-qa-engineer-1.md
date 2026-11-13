@@ -3,7 +3,7 @@ Pedido: 103-release-2026-11-13
 Tipo: qa
 Branch: docs/103-release   Base: develop   Base-sha: 6195b23f949e9ea18430fe88f4d991a79d17c09c
 Etapa: qa   Cobre: E1.3
-Revisar-sha: 6195b23f949e9ea18430fe88f4d991a79d17c09c
+Revisar-sha: 4b41380c23371629a4e2d39850bc38a3c1a0a748
 
 ## Objetivo
 Release de 13/11 até a main, autorizada pelo dono (pedido 103). A develop em 6195b23f traz desde a release 101 os PRs 360 a 376, 378 e 379 (D3, D3b, D9, C2a, C8a, D1a, A3, K-290, K-292, K-294, K-296, K-304, K-305, K-311, K-315+K-306, K-316, Forge 0.46.0 e outros). O K-315 alinhou o lint da CI ao pronto e o K-316 tirou o teste de tempo instável: o pnpm run pronto deve fechar verde na ponta da develop.
