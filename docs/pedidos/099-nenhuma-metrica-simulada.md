@@ -200,6 +200,9 @@
 - E3.161 (security-engineer): delta da segurança do K-315+K-306 (PR 378, 33edc8d5).
 - E3.162 (qa-engineer): delta do QA do K-315+K-306 (PR 378, 33edc8d5), depois do review, com o pronto.
 - E3.163 (node-backend): K-308, etapas sintéticas D-7 do Acelerato com o dia de 8 h 48, comando ac:reprojetar-etapas e versão de critério 099:D-7-528, pelo desenho da ADR 0027 revista (E3.140).
+- E3.164 (tech-lead): review do K-308 (feature/099-k308-d7-528, 58f4f927), com a exceção de fronteira em acelerato-estatico.test.ts.
+- E3.165 (security-engineer): segurança do K-308 (gatilho banco e server/package.json: comando ac:reprojetar-etapas com a credencial do migrador), em paralelo ao review, parecer sem commit.
+- E3.166 (qa-engineer): QA do K-308 (58f4f927), depois do review, na mesma worktree; commita também o parecer de segurança.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -872,3 +875,8 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 - 2026-11-13 17:47: Lote noturno disparado com a máquina livre: E3.163 K-308 (node-backend-33, wt-k308), pedido 097 E4.18 lote do Apontamento K-303, K-302 e K-289 (react-frontend-28, wt-k303) e E4.19 triagem das branches esquecidas do 097, recolher e Setor (tech-lead-82, só leitura). D4, D5a, C2b/C3 e C8 seguem esperando dado de fora (campos do BusinessMap e do Acelerato, consultas do dono); K-310 está decidido (2a); K-314 é UX e pode virar pergunta; K-317 (lint-alterados ignora server) entra no próximo lote.
 - 2026-11-13 19:57: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-34.md 90fa3f5d6f618facb764986afa03090bfff8826d5708dc2f27b0dddf1f767150
 - 2026-11-13 19:58: Retomada depois da queda da sessão (13/11 19:46, WSL saturado; worktrees em /tmp perdidas). E3.163 K-308 redelegada (node-backend-34) a partir da branch local feature/099-k308-d7-528 (23a6be5d, só a ADR 0027 revista), worktree em disco /home/rodrigoisensee/MetricasDSPD-052g. Recursos: até 4 agentes, um comando pesado por vez na máquina, vitest com 2 workers.
+- 2026-11-13 20:17: entrega conferida 58f4f927ef812766513049a4f25b4e24056ac4a8
+- 2026-11-13 20:18: E3.163 K-308 entregue e conferido (node-backend-34, 58f4f927): montagem D-7 em 8 h 48 com calendário obrigatório, projetor escolhe o calendário pelo critério 099:D-7-528 em ref_versao_criterio (VERSAO_PROJETOR acelerato-f2/2), comando ac:reprojetar-etapas (migrador, uma transação, só fato_etapa_chamado, recusa com saída 4 se o calendário da referência divergir); exceção de fronteira em acelerato-estatico.test.ts para projetor.ts e reprojecao-etapas.ts; server 2123 testes, cobertura 100%; .pg só na CI. Suposição do autor: turnos vazios na referência valem como TURNOS_SUSTENTACAO (mesma regra de calendarioDaReferencia). lint-alterados desta branch não cobre server/ (K-317): o lint vale pelo CI. Classe N com segurança (server/package.json). E3.164 review e E3.165 segurança em paralelo; E3.166 QA depois. Ação do dono depois do merge: ref:sync-calendario (se ainda não rodou) e ac:reprojetar-etapas.
+- 2026-11-13 20:19: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-96.md 4ea9b7137a6340f818c12281257406081c16f93722fba35e83a6c3469c50f8b8
+- 2026-11-13 20:19: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-20.md 72b0924aa0f5389339f385ce3180e25412085fdbf99f30078162acb95af6bcde
+- 2026-11-13 20:19: E3.164 review (tech-lead-96) e E3.165 segurança (security-engineer-20) do K-308 delegados em paralelo, worktree /home/rodrigoisensee/MetricasDSPD-052g, head 58f4f927; CI do head em andamento.
