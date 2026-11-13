@@ -153,6 +153,9 @@
 - E3.113 (react-frontend): K-294, ajustes depois do L2d (achados do review e da segurança).
 - E3.114 (tech-lead): delta do review do D3b depois da junção com a develop (9cc74987).
 - E3.115 (qa-engineer): delta do QA do D3b depois da junção com a develop (9cc74987), depois do E3.114.
+- E3.116 (tech-lead): review do K-304 (3f2803e2).
+- E3.117 (qa-engineer): QA do K-304 (3f2803e2).
+- E3.118 (security-engineer): parecer de segurança do K-304 (3f2803e2), gatilho de segredos e .env.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -709,3 +712,9 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:03: E3.110 quadro conciliado (agile-coach-1): 24 cartões já mesclados foram a Pronto (movimentos gravados pelo Jarvis), fila de 16 para 8. E3.111 junção da develop no D3b (node-backend-26, wt-d3b): conflitos em S12.md e servico.ts depois do PR 370. Lote seguinte em paralelo: E3.112 K-304 (node-backend-27, wt-k304) e E3.113 K-294 (react-frontend-23, wt-k294). K-291 (só ADR) fica para quando houver quem commite o texto do arquiteto. Melhoria vista (agile-coach): forge-check kanban podia avisar cartão com PR já mesclado.
 - 2026-11-13 10:04: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-77.md 7b382a89ce9b8c9c53066598ff78131fb0c5f6beb7c3b42b777d2ff06ece15bf
 - 2026-11-13 10:04: E3.111 junção entregue (node-backend-26): merge commit 9cc74987 com a develop; servico.ts com os dois imports (D3b e D9), S12.md com excecaoSla null do D9 sem regerar o bloco; testes dos alterados verdes, .pg e pronto com o CI. E3.114 delta do review da junção delegado (tech-lead-77, wt-d3b), com conferência do bloco gerado do S12.md; E3.115 QA depois, na mesma worktree (memória: sem worktree extra). Melhoria vista: hook barra commit com heredoc encadeado a push; o brief podia dizer isso nas Formas aceitas.
+- 2026-11-13 10:06: entrega conferida 3f2803e2192391aa8d3d72266379e09c3b5cde16
+- 2026-11-13 10:07: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-78.md 5cf70cf8a17127ac77d697d4b142a922d35c65c70e40951672db2d6643ecd5e5
+- 2026-11-13 10:07: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-50.md ae9150137b59538560d75dcddeea3841bd63db42f5d865dcc9a023a4694664f8
+- 2026-11-13 10:07: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-14.md 615793fe2b43044b0ed294411b07e433923c1c67f4138f682d375830b383f8dd
+- 2026-11-13 10:07: entrega conferida 8d91615204c935e2c00632da1971cd1ff8915407
+- 2026-11-13 10:08: E3.112 K-304 entregue e conferida (node-backend-27, 3f2803e2), classe N; portões em paralelo no mesmo head: E3.116 review (tech-lead-78, wt-k304-rv), E3.117 QA (qa-engineer-50, wt-k304), E3.118 segurança (security-engineer-14, wt-k304-sec). E3.113 K-294 entregue e conferida (react-frontend-23, 8d916152), classe N mais revalidação de segurança (A1 da segurança do L2d); portões esperam vaga (teto de 5 agentes, 4 ativos). Melhoria vista (dois autores): pnpm install --offline falha em worktree nova (store em /tmp/.pnpm-store sem undici-types 8.9.0); funciona com --store-dir /home/rodrigoisensee/.local/share/pnpm/store fora do sandbox; o REC dos briefs devia trazer isso.
