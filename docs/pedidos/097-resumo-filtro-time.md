@@ -63,6 +63,7 @@
 - E4.30 (qa-engineer): QA do lote do Apontamento (66a11117), depois do review, na mesma worktree.
 - E4.31 (ux-designer): revisão da interface do lote do Apontamento (K-303 e K-289), em paralelo ao review.
 - E4.32 (tech-lead): delta do review do lote do Apontamento depois da volta 1 (2ed9e701).
+- E4.33 (tech-lead): delta do review do L10a depois da volta 1 (b8894efe).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -566,3 +567,6 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 20:31: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-87.md a254d3a372a2cf586037268af6b53315695274f8d517c618a130c41137e002b4
 - 2026-11-13 20:31: E4.32 delta do review do lote do Apontamento delegado (tech-lead-87, worktree 052c, 2ed9e701).
 - 2026-11-13 20:35: Volta 1 do L10a parcial (node-backend-30): A4 corrigido na worktree sem commit (referencia/index.ts exporta os nomes do setor; dominio-businessmap.ts importa de ../referencia/index.js); pnpm run lint verde e parte server do pronto verde (2123 testes, cobertura 100%); parou porque o pronto inteiro passa de 10 minutos (web cortada por timeout). Decisão técnica do Jarvis: mudança só em server/, a parte web não se exige nesta volta, o CI prova o resto. Fechamento (commit, push, conferência) delegado a nova instância do node-backend com o mesmo brief selado. Melhoria vista: o pronto inteiro com 2 workers passa de 10 minutos; o limite de 10 minutos vale para lint e typecheck, não para o pronto.
+- 2026-11-13 20:38: Volta 1 do L10a fechada (node-backend-31, b8894efe): A4 commitado e enviado; lint verde; 141 testes do domínio e da referência verdes. PQ-4 não cumprido: forge-mutante recusa o diff com a junção da develop (mais de 300 arquivos); a volta só troca o caminho de import, sem regra a mutar. E4.33 delta do review delegado; QA E4.28 depois.
+- 2026-11-13 20:38: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-88.md b87ea8a9b57f547684677232111ce48c5f8545076c2652731ffb317acfc165d5
+- 2026-11-13 20:39: E4.33 delta do review do L10a delegado (tech-lead-88, worktree 052h, b8894efe).
