@@ -144,6 +144,8 @@
 - E3.104 (react-frontend): volta 2 do D3b, A6 do QA: calibracao.test.tsx com o número do mock antigo (dia útil de 528 min).
 - E3.105 (tech-lead): delta do review do D9 depois da E3.103 (f294aeb7).
 - E3.106 (qa-engineer): delta do QA do D9 depois da E3.103 (f294aeb7).
+- E3.107 (tech-lead): delta do review do D3b depois da volta 2, A6 (3084d59b).
+- E3.108 (qa-engineer): delta do QA do D3b depois da volta 2, A6 (3084d59b).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -176,6 +178,7 @@ PERGUNTA AO DONO (2026-11-13 06:54): Análise: docs/analises/099-d7-dia-util.md 
 DECISÃO DO DONO (2026-11-13 07:07): Decisão 24 = 24a: o PR 370 (D9) vai à develop com CI verde e review e QA aprovados no mesmo head, como na 22a, com a falha da conferência de entrega anotada como exceção → "nao decisoes em aberto faca sua recomendacao" · atributos: confere=seguro; forge=0.46.0
 DECISÃO DO DONO (2026-11-13 07:07): Decisão 25 = 25a (Q-099-34): as etapas sintéticas D-7 do Acelerato passam a ser montadas com o dia de 8 h 48 (CALENDARIO_SUSTENTACAO_PADRAO), com comando para reprojetar os chamados já projetados, versão nova do critério D-7 e marca T2.6 no S1, S4, S9, S10 e EI; lote novo → "nao decisoes em aberto faca sua recomendacao" · atributos: confere=mede; forge=0.46.0
 DECISÃO DO DONO (2026-11-13 07:07): Q-099-32 = A (expediente da Sustentação 08:00-12:00 e 13:00-17:48), Q-099-33 = A (bug sem criticidade gravada vira Sem severidade) e o quadro 23 é Sistemas Corporativos (Coporativos era erro de digitação) → "nao decisoes em aberto faca sua recomendacao" · atributos: confere=seguro; forge=0.46.0
+PERGUNTA AO DONO (2026-11-13 09:30): "Decisão 26: a conferência automática da entrega do conserto do D3b (3084d59b) deu não cumpriu só porque contou os pareceres do review e do QA escritos antes do conserto; o conserto em si mexeu só num teste. (a) recomendado: o D3b vai à develop com CI verde e review e QA aprovados no mesmo head, com a falha anotada como exceção, como a 24a fez com o PR 370; (b) segurar o D3b até a fábrica corrigir a ferramenta."
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
@@ -680,3 +683,7 @@ DECISÃO DO DONO (2026-11-13 07:07): Q-099-32 = A (expediente da Sustentação 0
 - 2026-11-13 09:20: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-75.md dcf49c73681994b1532bcfc4c9a1fe910b6c23b4c36da439ab313e76b3242f40
 - 2026-11-13 09:20: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-48.md 43dd9e0f6d211b2361168c62b30c436f0d23c4e991fc56edb3ec693512cbc128
 - 2026-11-13 09:21: E3.103 entregue (react-frontend-21): f294aeb7, teste novo em ramos.test.tsx cobre sustentacao.tsx:368 (S12 com excecaoSla nula e sem notas), sem código de produção; lint e typecheck dos alterados verdes; cobertura global da web não confirmada localmente (estação com load 27 a 30), fica com o CI. forge-check entrega: não cumpriu só por escopo de commits antigos do D9 (desde 047f9d60), exceção anotada pela Decisão 24a; PQ-1 ok. Em paralelo: E3.105 delta do review (tech-lead-75, wt-d9) e E3.106 delta do QA (qa-engineer-48, wt-d9-qa). Melhoria vista: o subagente precisou de dangerouslyDisableSandbox para commit, índice da worktree só leitura no sandbox.
+- 2026-11-13 09:26: E3.105 delta do review do D9 aprovado (tech-lead-75) em f294aeb7, parecer em e0056fc6: só ramos.test.tsx no delta, 22 de 22, mutante em sustentacao.tsx:368 morto; A5 resolvido, A1 a A4 recomendados. Check testes do CI ainda pendente. Melhoria vista: hook de conformidade barra heredoc FIM com crase no corpo e TMPDIR em gh só leitura.
+- 2026-11-13 09:30: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-76.md 06513d0c7c28725d5694c8ce3b42de5c50f67f0641a7dcd9d8c03b9c05318652
+- 2026-11-13 09:30: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-49.md 516527f6578bccf3046a7aa00b15165b2ac7445057b8fb4c85832a73c73e3ef2
+- 2026-11-13 09:30: E3.104 volta 2 do D3b entregue (react-frontend-22): 3084d59b, só calibracao.test.tsx:163 para 89,6% · 146 de 163 (dia de 528 min), sem outra expectativa velha em web/src; vitest da web com --maxWorkers=2 98 arquivos e 1543 testes verdes (o cobertura puro morreu por memória, exit 137); lint e typecheck dos alterados verdes; PQ-1 ok. forge-check entrega: não cumpriu, porque a janela calculada desde 09b21da3 inclui os pareceres do QA e do review (docs/qa, docs/reviews, hash), escritos por outros papéis; com --desde bef6c665 a ferramenta recusa (sem conferência anterior). Bloqueio não contornado: vira a pergunta Decisão 26 ao dono. Em paralelo, sem merge: E3.107 delta do review (tech-lead-76, wt-d3b) e E3.108 delta do QA (qa-engineer-49, wt-d3b-qa). Melhoria vista: scripts/lint-alterados.sh sem bit de execução; entrega --pedido devia descontar commits de parecer de outros papéis.
