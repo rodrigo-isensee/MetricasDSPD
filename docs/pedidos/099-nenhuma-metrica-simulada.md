@@ -140,6 +140,8 @@
 - E3.100 (qa-engineer): delta do QA do D3b depois da volta 1, com a linha de base do hash regravada (A1).
 - E3.101 (tech-lead): delta do review do D3b depois da volta 1.
 - E3.102 (software-architect): recomendação para a pergunta ao dono sobre as etapas sintéticas D-7 com dia de 8 h (A5 do QA do D3b, ADR 0027).
+- E3.103 (react-frontend): CI vermelho do PR 370, um ramo da web sem cobertura (99,98% de branches, limiar 100%).
+- E3.104 (react-frontend): volta 2 do D3b, A6 do QA: calibracao.test.tsx com o número do mock antigo (dia útil de 528 min).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -670,3 +672,6 @@ DECISÃO DO DONO (2026-11-13 07:07): Q-099-32 = A (expediente da Sustentação 0
 - 2026-11-13 06:57: E3.101 delta do review do D3b aprovado (tech-lead-74, 09b21da3), parecer em 8deaa7a2 (rebase sobre a8c118f8 do QA, linha de base do hash): só testes no delta; A4 novo recomendado (nome do teste do mock em complementares.test.ts:57). Melhoria vista: subcomando do forge-check para anexar revalidação ao parecer.
 - 2026-11-13 07:09: PR 370 (D9) vermelho no head 2e4efd42: check testes, cobertura de branches da web 99,98% (5218/5219, limiar 100%); os 1545 testes passam. Próximo: E3.103 (react-frontend, wt-d9, já em 2e4efd42) cobrir o ramo, depois deltas de review e QA; o merge pela Decisão 24 espera o CI verde. Pausa para reiniciar a sessão no Forge 0.46.0 (pedido do dono pelo assistente do app): nenhum agente novo; brief da E3.103 não gerado (gerador em scratchpad mk_lote31.py).
 - 2026-11-13 07:10: E3.100 delta do QA do D3b reprovado (qa-engineer-47, parecer em bef6c665): A1 a A4 resolvidos (hash regravado em a8c118f8; build, banco e rapida verdes); A6 novo bloqueante: web/src/features/coleta/calibracao.test.tsx:163 espera 88,9% · 144 de 162 do mock antigo, com 528 min dá 89,6% · 146 de 163; testes do CI vermelho (run 43405362537). Próximo: volta 2 com o react-frontend (expectativa e web inteiro), depois deltas. Melhoria vista: format:check não cobre server/.
+- 2026-11-13 07:24: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-21.md ba8609994ce0e91ed6b9575e1fb1a5da43fa31b2aec4ba86d4572c486a95f2c3
+- 2026-11-13 07:25: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-22.md dcb8e5cd5896d9fecf278c248d3eb53e7d2d141131e5477dd2a1bcab8e462ed9
+- 2026-11-13 07:25: Sessão nova do Jarvis (conta nova), retomada pelo retomada-jarvis.md de 07:10, conferido no GitHub: PR 370 em 2e4efd42 com testes vermelho; D3b em bef6c665 com o A6. Em paralelo: E3.103 cobertura do PR 370 (react-frontend-21, wt-d9) e E3.104 volta 2 do D3b, A6 (react-frontend-22, wt-d3b).
