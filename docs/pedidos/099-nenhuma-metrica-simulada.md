@@ -148,6 +148,9 @@
 - E3.108 (qa-engineer): delta do QA do D3b depois da volta 2, A6 (3084d59b).
 - E3.109 (assistente do app, a pedido do Jarvis): abrir o PR do D3b para a develop e mesclar com CI verde e --match-head-commit, pela Decisão 26a (o brief gerar recusa sem entrega conferida; o merge vai pelo assistente do app, como na 24a).
 - E3.110 (agile-coach): conciliar o KANBAN.md com o GitHub e propor o próximo lote de desenvolvimento.
+- E3.111 (node-backend): junção da develop (com o PR 370, D9) no D3b, conflitos em S12.md e servico.ts.
+- E3.112 (node-backend): K-304, coleta e diagnósticos dizem os nomes das variáveis de ambiente ausentes, nunca os valores.
+- E3.113 (react-frontend): K-294, ajustes depois do L2d (achados do review e da segurança).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -697,3 +700,8 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 09:47: E3.109: PR 371 do D3b para a develop aberto pelo assistente do app (não mesclado). Merge pela Decisão 26a com CI do PR verde e --match-head-commit.
 - 2026-11-13 09:54: PR 370 (D9) CLEAN no head bbb2ad367a72233bd586dfb157662d58ebcbc455: CI todo verde (e2e-parte 1/2 e 2/2 inclusos; perf e e2e agregador skipped por regra do workflow); review (E3.105) e QA (E3.106) aprovados no código de f294aeb7, depois só pareceres. Merge pedido ao assistente do app pela Decisão 24a, squash com --match-head-commit, exceção da conferência de entrega anotada.
 - 2026-11-13 09:54: brief selado docs/briefs/099-nenhuma-metrica-simulada-agile-coach-1.md cbc8cdda887bdfbf7df2c4b61392ac57594517ccbfe25e6e703c118b3f13fdd3
+- 2026-11-13 09:56: PR 370 (D9) mesclado na develop pelo assistente do app (squash, --match-head-commit bbb2ad36), commit 9bb72d1f. K-307 (seguimento do D9) desbloqueado. Próximo: atualizar o PR 371 (D3b) com a develop, deltas de review e QA da junção, merge pela 26a.
+- 2026-11-13 09:58: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-26.md 4c54ee84b9927b346b741a36545d0e653ca1bb0cfa8df2fbf32f21a9f6167506
+- 2026-11-13 10:02: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-27.md 70f4925cc20f4a286653937ddc42815cb6ed261a014e159901ae5af02d1c3fa6
+- 2026-11-13 10:02: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-23.md 8aa237c0688113a49eca63201cd9ac3fc3d73eab6abd68a6801608788e8cc6e0
+- 2026-11-13 10:03: E3.110 quadro conciliado (agile-coach-1): 24 cartões já mesclados foram a Pronto (movimentos gravados pelo Jarvis), fila de 16 para 8. E3.111 junção da develop no D3b (node-backend-26, wt-d3b): conflitos em S12.md e servico.ts depois do PR 370. Lote seguinte em paralelo: E3.112 K-304 (node-backend-27, wt-k304) e E3.113 K-294 (react-frontend-23, wt-k294). K-291 (só ADR) fica para quando houver quem commite o texto do arquiteto. Melhoria vista (agile-coach): forge-check kanban podia avisar cartão com PR já mesclado.
