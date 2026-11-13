@@ -181,6 +181,14 @@
 - E3.141 (tech-lead): review do K-305 (824d8eae, classe C).
 - E3.142 (security-engineer): segurança do K-305 (824d8eae, classe C), depois do review, na mesma worktree.
 - E3.143 (qa-engineer): QA do K-305 (824d8eae, classe C), depois da segurança, na mesma worktree.
+- E3.144 (tech-lead): review do K-311 (34d6d631).
+- E3.145 (security-engineer): segurança do K-311 (34d6d631), depois do review, na mesma worktree.
+- E3.146 (qa-engineer): QA do K-311 (34d6d631), depois da segurança, na mesma worktree.
+- E3.147 (tech-lead): review do lote K-315 e K-306 (9515517d), prioridade da release.
+- E3.148 (security-engineer): segurança do lote K-315 e K-306 (gatilho package.json), depois do review, na mesma worktree.
+- E3.149 (qa-engineer): QA do lote K-315 e K-306, com o pnpm run pronto, depois da segurança, na mesma worktree.
+- E3.150 (tech-lead): review do lote K-313 e K-307 (a6dad0fd).
+- E3.151 (qa-engineer): QA do lote K-313 e K-307, depois do review, na mesma worktree.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -219,6 +227,7 @@ PERGUNTA AO DONO (2026-11-13 10:53): "Decisão 27: a conferência automática da
 DECISÃO DO DONO (2026-11-13 11:57): Decisão 27 = 27a: vale como regra do pedido 099 que, quando a única falha da conferência automática de entrega for pareceres de outros papéis ou arquivos vindos da develop na atualização, o PR vai à develop com CI todo verde e review e QA aprovados no mesmo head, com a falha anotada no pedido; o defeito da ferramenta vai como melhoria ao Forge → "A" · atributos: confere=seguro; forge=0.46.0
 ORDEM DO DONO (2026-11-13 11:58): as Melhoria vista de 13/11 (pedidos 099 e 102); recibo pendente → "essas melhorias vocep recisa enviar para forge"
 ORDEM DO DONO (2026-11-13 12:56): repassado pelo assistente do app: (1) release até a main autorizada pelo dono até ele mandar parar, montada assim que os PRs pendentes que o Jarvis quer incluir estiverem na develop; os merges de release, inclusive na main, executados pelo assistente do app só com PR limpo, verificações verdes, pareceres aprovados e --match-head-commit, sem --admin, a pedido do Jarvis; (2) nenhum PR vermelho: antes de cada push, lint, typecheck e testes da área; depois, acompanhar o CI; PR vermelho é prioridade 1 → "ajude o jarvis a entregar o mais rapido possivel ... voce pode ate fazer merge na main / nao deixe prs ficarem vermelhos"
+ORDEM DO DONO (2026-11-13 12:58): repassado pelo assistente do app: até 18:00, 4 a 5 agentes, web com --maxWorkers=2, uma suíte pesada por vez, slice abaixo de 9 GB e pressão baixa; depois das 18:00, até cerca de 14 GB; nenhum PR vermelho e a entrega até a main continuam → "use um bom paralelismo, ate as 18 estou usando o computador, depois e livre, pode usar tudo"
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
@@ -801,3 +810,10 @@ ORDEM DO DONO (2026-11-13 12:56): repassado pelo assistente do app: (1) release 
 - 2026-11-13 12:54: DONO (literal): "trabalhe com o maximo de paralelismo preciso acabar o backllog". Lote paralelo disparado: E3.136 K-315+K-306 (node-backend-29, wt-k315), E3.137 K-311 (node-backend-30, wt-k311), E3.138 K-305 (node-backend-31, wt-k305), E3.139 K-313+K-307 (react-frontend-26, wt-k313), E3.140 ADR 0027 do K-308 (software-architect-16, wt-k308). O26 (B1) espera a Q-RO-4b do dono. O PR do K-286 (097 E4.13) está barrado pela regra E8: seis decisões do 097 de 12/11 sem confere viram a pergunta Decisão 28 ao dono.
 - 2026-11-13 12:54: entrega conferida 824d8eae54da3283f0221c04813f5ce930fb814a
 - 2026-11-13 12:55: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-87.md 418ae73be60f5db3e215554d260af35532405f20df59a5ed7efa9f52f376ee04
+- 2026-11-13 12:56: entrega conferida 34d6d631facc02f10f752116d10b428070a00469
+- 2026-11-13 12:57: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-88.md eb5e3ce111ea9a5b5ac9796b0e95b3ebea6a83e5ae421fa652ac48152560493c
+- 2026-11-13 12:57: entrega conferida 9515517db685f2ced9dc0d438c37bf250c3424d1
+- 2026-11-13 12:57: entrega conferida a6dad0fddf53052b38ba135ba56778855b40cb09
+- 2026-11-13 12:59: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-89.md 16f522ad4cdaca66765c0c34515ed976846e7996f30319fc667f957cc05653a0
+- 2026-11-13 12:59: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-90.md 42bdf926b8e995cfb2c1da5bfb42780beb689ac27d02e36634a84e3e03471c26
+- 2026-11-13 12:59: Entregues e conferidos: E3.136 K-315+K-306 (node-backend-29, 9515517d; causa do K-315: eslint da raiz ignora server/** e a CI só roda o lint da raiz; script lint da raiz passa a incluir o server; dois erros do server corrigidos; lacuna: lint-alterados.sh pula server/** em silêncio, vira cartão), E3.137 K-311 (node-backend-30, 34d6d631), E3.139 K-313+K-307 (react-frontend-26, a6dad0fd; A1 do QA, A3 e A4 do review do D9 ficam fora), E3.140 ADR 0027 revista na wt-k308 sem commit (software-architect-16; gatilho de segurança: comando novo ac:reprojetar-etapas com a credencial do migrador). Portões: K-305 review (tech-lead-87), K-311 review (tech-lead-88), K-315 review (tech-lead-89) rodando; K-313 review (tech-lead-90) selado, espera vaga de memória (slice em 9,7 GB, teto do dono até as 18h é 9 GB; caches de compilação do node apagados).
