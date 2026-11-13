@@ -146,6 +146,7 @@
 - E3.106 (qa-engineer): delta do QA do D9 depois da E3.103 (f294aeb7).
 - E3.107 (tech-lead): delta do review do D3b depois da volta 2, A6 (3084d59b).
 - E3.108 (qa-engineer): delta do QA do D3b depois da volta 2, A6 (3084d59b).
+- E3.109 (assistente do app, a pedido do Jarvis): abrir o PR do D3b para a develop e mesclar com CI verde e --match-head-commit, pela Decisão 26a (o brief gerar recusa sem entrega conferida; o merge vai pelo assistente do app, como na 24a).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -691,3 +692,4 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 09:34: E3.107 delta do review do D3b aprovado (tech-lead-76) em 3084d59b, parecer em 061696ca: delta de uma linha (calibracao.test.tsx:163), resolve o A6; vitest de calibracao e sustentacao 33 de 33, prettier ok; sem achado novo. Melhoria vista: forge-check docs falha por pareceres antigos (077-l4a, 059-dicionario) e não serve para checar o parecer novo.
 - 2026-11-13 09:37: E3.106 delta do QA do D9 aprovado (qa-engineer-48) em f294aeb7, parecer em bbb2ad36: só ramos.test.tsx no delta, 22 de 22, mutação morta; check testes verde no run 43425041119 (head e0056fc6), cobertura da web confirmada. Head do PR 370 = bbb2ad36 (só pareceres depois de f294aeb7); CI do head rodando. Merge pela Decisão 24a quando o CI ficar todo verde.
 - 2026-11-13 09:43: Assistente do app: PR 370 vermelho em 2e4efd42 (runs 43401603095 e 43401594686). Resposta: aviso velho, o head é bbb2ad36 e o check testes já passou em e0056fc6 (run 43425041119); CI do head em curso. wt-d9-qa removida (QA do D9 terminado; /tmp de 63% para 50%).
+- 2026-11-13 09:45: E3.108 delta do QA do D3b aprovado (qa-engineer-49) em 3084d59b, parecer em deffa9b3: A6 resolvido, 42 testes locais verdes, CI do head 061696ca success (run 43426175011, testes verde); bug A6 marcado resolvido; A5 segue com a Decisão 25a (K-308). Portões do D3b completos (review, QA, UX, segurança). wt-d3b-qa removida. Próximo: E3.109 PR do D3b para a develop e merge pelo tech-lead, Decisão 26a.
