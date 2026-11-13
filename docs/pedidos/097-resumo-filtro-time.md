@@ -53,6 +53,10 @@
 - E4.18 (react-frontend): lote do Apontamento depois do K-286: K-303 (vazio da aba só para os cartões do período), K-302 (atípico do mapa diário não muda com a Equipe; teste e textos do vazio) e K-289 (ajustes do L3, com o aviso do filtro Pessoa da decisão 2a).
 - E4.19 (tech-lead): triagem das branches do 097 sem PR (feature/097-l8a-recolher, feature/097-l8b-recolher-paineis, feature/097-l9-dez-maiores, feature/097-l10a-setor-dicionario, docs/097-ux-recolher-setor): estado, portões, distância da develop e plano para levar cada uma à develop.
 - E4.20 (node-backend): volta do L10a (filtro Setor, dicionário de setores): prettier em packages/contratos/src/referencia.test.ts e junção com a develop (conflito em 4 arquivos do domínio do BusinessMap, pelo C8a, D3 e D3b).
+- E4.21 (tech-lead): delta do review do L8a na junção (PR 383, af73b09f).
+- E4.22 (qa-engineer): delta do QA do L8a na junção (PR 383), depois do review, na mesma worktree.
+- E4.23 (tech-lead): delta do review do L9 na junção (PR 384, 6f35a213).
+- E4.24 (qa-engineer): delta do QA do L9 na junção (PR 384), depois do review, na mesma worktree.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -532,3 +536,6 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 17:45: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-82.md 539a44052f2fea445631ee8840c8a8c9aee46fe51fdd5b221b6cc3a08b2736d6
 - 2026-11-13 17:51: brief selado docs/briefs/097-resumo-filtro-time-node-backend-28.md 4cc547d4c30b8edb0e09f8daa37f682a290ca294fe2f6c4596131c78f3b6e6c8
 - 2026-11-13 17:51: E4.19 triagem (tech-lead-82): L8a e L9 com review, QA e UX aprovados, CI verde, 29 atrás da develop, sem conflito: PR e update-branch pelo assistente do app, depois deltas da junção. L8b sem portão e com conflito em ApontamentoPage.tsx (K-286 e L3): depois do L8a, volta ao autor e portões completos. L10a com portões aprovados, CI vermelho no format:check e conflito em 4 arquivos: E4.20 delegada (node-backend-28, wt-l10a). docs/097-ux-recolher-setor igual à develop: apagar a branch. E8 (Equipe em todas as telas) depende das perguntas P1 a P3 do levantamento de UX, do dono. Melhoria vista: parecer aprovado deve citar CI verde no sha revisado, não run cancelado.
+- 2026-11-13 18:00: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-83.md e0ace55a326f562fedadad019ce4005bf79f21f935e934477b3d8cc1e7d91b97
+- 2026-11-13 18:00: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-84.md 6d5ab55117a9272eaa4fd9dccd928ec3f475850f9485bfd345ad83a5cb7f547f
+- 2026-11-13 18:00: PR 383 (L8a, af73b09f) e PR 384 (L9, 6f35a213) abertos e atualizados pelo assistente do app; E4.21 e E4.23 deltas do review delegados (tech-lead-83 e tech-lead-84, wt-l8a e wt-l9); QA depois, na mesma worktree. O assistente do app não apagou docs/097-ux-recolher-setor (a autorização do dono era só para a outra branch) e vai perguntar.
