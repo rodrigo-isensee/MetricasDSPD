@@ -203,6 +203,7 @@
 - E3.164 (tech-lead): review do K-308 (feature/099-k308-d7-528, 58f4f927), com a exceção de fronteira em acelerato-estatico.test.ts.
 - E3.165 (security-engineer): segurança do K-308 (gatilho banco e server/package.json: comando ac:reprojetar-etapas com a credencial do migrador), em paralelo ao review, parecer sem commit.
 - E3.166 (qa-engineer): QA do K-308 (58f4f927), depois do review, na mesma worktree; commita também o parecer de segurança.
+- E3.167 (tech-lead): delta do review do K-308 depois da volta 1 (21548809).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -884,3 +885,5 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 - 2026-11-13 20:28: E3.164 review do K-308 reprovado (tech-lead-96, 1f23de8c, sobre 58f4f927): desenho certo; A1 bloqueante = 4 no-restricted-imports do CI (importar pelos index.ts e estreitar a exceção de acelerato-estatico.test.ts:105-106 a ../referencia/index.js); A2 bloqueante = raiz de @metricas-dspd/metricas em projetor.ts:6 e reprojecao-etapas.ts:1 (usar @metricas-dspd/metricas/acelerato). Recomendados: A3 dataCivilBrasilia à mão, A4 trava da fonte (o mesmo do A1 da segurança), A5 linha teto no PR (677 linhas). Suposição dos turnos vazios não vai ao dono: repete calendarioDaReferencia (Decisão 13). Volta única ao node-backend com A1, A2, A3 e o A1 da segurança e A4 do review pela documentação (rodar com o worker parado). Melhoria vista: o lint do server não tem a regra da raiz de @metricas-dspd/metricas (ADR 0013 §9): cartão.
 - 2026-11-13 20:29: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-35.md 3c08649b4883ecf7d45ae1585a68ed9e4bc70ec0aec919437670aa96f0cd54d0
 - 2026-11-13 20:31: Volta 1 do K-308 (A1, A2 e A3 do review; A4 do review e A1 da segurança pela documentação: rodar com o worker parado) delegada (node-backend-35, worktree /home/rodrigoisensee/MetricasDSPD-052g, 1f23de8c).
+- 2026-11-13 20:37: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-97.md 42a91b35f3e2f6634cd2cd201b87fc85da0bc63f40e2c105fcdee1d97d5a2ee4
+- 2026-11-13 20:37: Volta 1 do K-308 entregue (node-backend-35, 21548809): A1 imports pelos index.ts (acelerato/index.ts exporta reprojetarEtapasAcelerato, ErroReprojecao, ResultadoReprojecao) e exceção estreitada a referencia/index.js; A2 subpacote @metricas-dspd/metricas/acelerato; A3 dataCivil; A4 na ADR 0027 7.5 e no server.md (worker parado). pnpm run lint e tsc do server verdes; .pg só na CI. forge-check entrega não cumpriu só pelo parecer de segurança sem commit na worktree (de propósito): regra 27a. E3.167 delta do review delegado (tech-lead-97); QA E3.166 depois, commitando o parecer de segurança.
