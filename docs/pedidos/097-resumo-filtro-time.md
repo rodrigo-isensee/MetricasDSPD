@@ -100,6 +100,7 @@ PERGUNTA AO DONO (2026-11-13 12:54): "Decisão 28: confirmar como estão as seis
 DECISÃO DO DONO (2026-11-13 13:40): Decisão 28 = 28a: o dono confirma como estão as seis decisões do pedido 097 de 12/11 (mapa diário recortado pela Equipe; mínimo de pessoas 1c sem piso; aviso do filtro Pessoa 2a; Decisão 3 das telas com Equipe; setores dos quadros 24 e 79; Decisão 21a dos nomes dos quadros) → "A" · atributos: confere=seguro; forge=0.46.0
 PERGUNTA AO DONO (2026-11-13 13:44): "Decisão 29: a regra 27a (PR vai à develop com CI verde e review e QA aprovados no mesmo head quando a única falha da conferência de entrega são pareceres de outros papéis ou arquivos vindos da develop) vale também para os pedidos 097, 102 e 103, e para os próximos? 29a recomendada: sim, para todos os pedidos do projeto até a fábrica corrigir a ferramenta; 29b: só o 099."
 DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para todos os pedidos do projeto (097, 099, 102, 103 e os próximos) até a fábrica corrigir a conferência de entrega: quando a única falha for pareceres de outros papéis ou arquivos vindos da develop na atualização, o PR vai à develop com CI todo verde e review e QA aprovados no mesmo head, com a falha anotada no pedido → "A" · atributos: confere=seguro; forge=0.46.0
+ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de recursos de 13/11 (até 4 agentes, um pesado por vez) → "Vou dormir toque com máximo de paralelismo"
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -570,3 +571,6 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 20:38: Volta 1 do L10a fechada (node-backend-31, b8894efe): A4 commitado e enviado; lint verde; 141 testes do domínio e da referência verdes. PQ-4 não cumprido: forge-mutante recusa o diff com a junção da develop (mais de 300 arquivos); a volta só troca o caminho de import, sem regra a mutar. E4.33 delta do review delegado; QA E4.28 depois.
 - 2026-11-13 20:38: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-88.md b87ea8a9b57f547684677232111ce48c5f8545076c2652731ffb317acfc165d5
 - 2026-11-13 20:39: E4.33 delta do review do L10a delegado (tech-lead-88, worktree 052h, b8894efe).
+- 2026-11-13 20:40: E4.32 delta do review do lote do Apontamento aprovado (tech-lead-87, eaa21810, sobre 2ed9e701): A1 e A2 resolvidos, e2e local CT-08 e Outra área 5 verdes, mutante do A2 morto, CI do push success (run 43527382755; e2e pulado no push, roda no PR). A3: linha teto no corpo do PR. E4.30 QA delegado na mesma worktree, commitando também o parecer de UX.
+- 2026-11-13 20:41: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-50.md cf52dac1dbc6b2f61ae7dc7305cba2d83e4c25ebf4ce25104fcf7ec4e6133de9
+- 2026-11-13 20:42: E4.30 QA do lote do Apontamento delegado (qa-engineer-50, worktree 052c, eaa21810).
