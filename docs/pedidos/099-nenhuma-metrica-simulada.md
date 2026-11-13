@@ -151,6 +151,8 @@
 - E3.111 (node-backend): junção da develop (com o PR 370, D9) no D3b, conflitos em S12.md e servico.ts.
 - E3.112 (node-backend): K-304, coleta e diagnósticos dizem os nomes das variáveis de ambiente ausentes, nunca os valores.
 - E3.113 (react-frontend): K-294, ajustes depois do L2d (achados do review e da segurança).
+- E3.114 (tech-lead): delta do review do D3b depois da junção com a develop (9cc74987).
+- E3.115 (qa-engineer): delta do QA do D3b depois da junção com a develop (9cc74987), depois do E3.114.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -705,3 +707,5 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:02: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-27.md 70f4925cc20f4a286653937ddc42815cb6ed261a014e159901ae5af02d1c3fa6
 - 2026-11-13 10:02: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-23.md 8aa237c0688113a49eca63201cd9ac3fc3d73eab6abd68a6801608788e8cc6e0
 - 2026-11-13 10:03: E3.110 quadro conciliado (agile-coach-1): 24 cartões já mesclados foram a Pronto (movimentos gravados pelo Jarvis), fila de 16 para 8. E3.111 junção da develop no D3b (node-backend-26, wt-d3b): conflitos em S12.md e servico.ts depois do PR 370. Lote seguinte em paralelo: E3.112 K-304 (node-backend-27, wt-k304) e E3.113 K-294 (react-frontend-23, wt-k294). K-291 (só ADR) fica para quando houver quem commite o texto do arquiteto. Melhoria vista (agile-coach): forge-check kanban podia avisar cartão com PR já mesclado.
+- 2026-11-13 10:04: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-77.md 7b382a89ce9b8c9c53066598ff78131fb0c5f6beb7c3b42b777d2ff06ece15bf
+- 2026-11-13 10:04: E3.111 junção entregue (node-backend-26): merge commit 9cc74987 com a develop; servico.ts com os dois imports (D3b e D9), S12.md com excecaoSla null do D9 sem regerar o bloco; testes dos alterados verdes, .pg e pronto com o CI. E3.114 delta do review da junção delegado (tech-lead-77, wt-d3b), com conferência do bloco gerado do S12.md; E3.115 QA depois, na mesma worktree (memória: sem worktree extra). Melhoria vista: hook barra commit com heredoc encadeado a push; o brief podia dizer isso nas Formas aceitas.
