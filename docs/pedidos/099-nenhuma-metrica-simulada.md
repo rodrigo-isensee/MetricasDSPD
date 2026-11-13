@@ -846,3 +846,4 @@ ORDEM DO DONO (2026-11-13 12:58): repassado pelo assistente do app: até 18:00, 
 - 2026-11-13 13:48: PR 375 (K-305) CLEAN no head 97288b93257f5c28ff7760c88ccfb05e112cca8c, CI todo verde; merge pedido ao assistente do app (squash, --match-head-commit).
 - 2026-11-13 13:49: Decisão 29 = 29a do dono (gravada no pedido 097): a regra 27a vale para todos os pedidos do projeto até a fábrica corrigir a ferramenta.
 - 2026-11-13 13:50: E3.151 QA do K-313+K-307 aprovado (qa-engineer-60, e4189cf8): 0 bugs, 6 mutantes mortos, CI verde. Portões completos; wt-k313 removida; abertura do PR pedida ao assistente do app. PR 378 (K-315+K-306) aberto pelo assistente do app (head 35402e8c), CI em curso. PRs 375 e 376 verdes.
+- 2026-11-13 14:04: PR 375 (K-305) mesclado na develop pelo assistente do app. PRs 376 (K-311), 377 (K-286) e 378 (K-315) ficam atrás da develop.
