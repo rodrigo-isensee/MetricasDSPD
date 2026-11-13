@@ -164,6 +164,7 @@
 - E3.124 (node-backend): volta 1 do K-304, cobertura do server abaixo de 100% no PR 372.
 - E3.125 (tech-lead): delta do review do K-304 depois da volta 1 (f77f3545).
 - E3.126 (qa-engineer): delta do QA do K-304 depois da volta 1 (f77f3545).
+- E3.127 (react-frontend): volta 3 do D3b, e2e SUS-05/14 vermelho no PR 371: alvos do S1 em dias úteis exibidos com o dia de 8 h sobre prazo gravado com 8 h 48.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -746,3 +747,5 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:32: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-82.md d44b5886304ab43b11a61a6043f220f53a81826967ce8fae97956c2d6effddce
 - 2026-11-13 10:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-53.md dba062424d8c5b25a467475499659cd7cc4c2f5357fe87fe2b060827bafc8627
 - 2026-11-13 10:33: E3.124 volta 1 do K-304 entregue e conferida (node-backend-28, f77f3545): só coleta-nomes-env.test.ts, cobertura do server 100% nas quatro medidas (2064 testes), mutantes do A1 do QA mortos por inspeção, A3 do review feito. Deltas em paralelo, com a regra nova de só aprovar com o check testes verde no head: E3.125 review (tech-lead-82, wt-k304-rv) e E3.126 QA (qa-engineer-53, wt-k304). Segurança não revalida: delta só de teste.
+- 2026-11-13 10:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-24.md 47b6c8ab21d852f305878dc34f0a30034fbdd37c7de4a19a6585a3f6557fd08b
+- 2026-11-13 10:41: PR 371 (D3b) vermelho no e2e-parte 1/2 em 2edeac4a (run 43432525978): SUS-05/14 espera P4 alvo 5 dias úteis; a tela mostra 5,5 dias (e P5 11, P3 17,6 h; no primeiro atendimento P4 0,5 dia e P5 1,1 dias): conversão em dias com 8 h sobre prazo gravado com 8 h 48. Defeito real do D3b que review e QA não viram (e2e só roda no pull_request). Volta 3: E3.127 (react-frontend-24, wt-d3b), parar se a correção pedir regra de negócio. Melhoria vista: o brief de QA de mudança de unidade deve exigir o e2e do PR verde, ou o e2e afetado rodado localmente.
