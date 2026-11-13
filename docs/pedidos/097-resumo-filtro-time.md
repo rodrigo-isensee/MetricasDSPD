@@ -49,6 +49,7 @@
 - E4.14 (tech-lead): delta do review do K-286 na junção com a develop (PR 377, cc79d3fb).
 - E4.15 (qa-engineer): delta do QA do K-286 na junção com a develop (PR 377, cc79d3fb), depois do review, na mesma worktree.
 - E4.16 (react-frontend): PR 377 (K-286) vermelho no check testes: cobertura de branches da web em 99,98% (5225/5226, limiar 100%), já no head anterior ff183256.
+- E4.17 (tech-lead): delta do review do K-286 depois da correção da cobertura (b0ba260b).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -518,3 +519,5 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 13:50: Alerta do assistente do app: PR 377 (K-286) vermelho no check testes em cc79d3fb, cobertura de branches da web 99,98% (5225/5226); já falhava em ff183256 (run 43251845652), defeito do próprio K-286 que os portões de 12/11 não viram. Prioridade 1: E4.16 delegada (react-frontend-27, wt-k286-dev); o review E4.14 segue em paralelo.
 - 2026-11-13 13:54: E4.14 delta do review do K-286 reprovado (tech-lead-79, 54328780): junção limpa (nada do domínio mudou; web apontamento 182, metricas 68, server apontamento-rota 83); A3 bloqueante = o vermelho do CI: CartaoDiario.tsx:86, plural das equipes de daEquipe sem teste; o revisor reconhece o erro do parecer de 12/11. A correção já está com a E4.16 (react-frontend-27). E4.15 QA espera a volta. Melhoria vista (fábrica): parecer aprovado só com check verde no commit do parecer ou no head.
 - 2026-11-13 14:04: Alerta do assistente do app: PR 377 vermelho de novo em 54328780 (run 43467393798). Esse head é só o parecer do review sobre cc79d3fb; a causa é a mesma (CartaoDiario.tsx:86) e a correção está com a E4.16, com a cobertura completa da web local antes do push. O update-branch vem depois do conserto.
+- 2026-11-13 14:06: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-80.md 83baad8ff3e4af7b8b25044b642633fbf4597add7f457a75ea095692d43535f8
+- 2026-11-13 14:06: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-49.md b77444ab4ab84cef2d98ae1a38236ba90b5689c884d91b14c6aee76eabadf05e

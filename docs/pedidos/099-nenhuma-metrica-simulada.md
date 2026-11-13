@@ -193,6 +193,7 @@
 - E3.154 (tech-lead): PR do K-305 para a develop e merge com o CI verde (portões review, segurança e QA aprovados).
 - E3.155 (tech-lead): delta do review do lote K-313 e K-307 depois da volta 1 (c5ef6835).
 - E3.156 (tech-lead): PR do K-311 para a develop e merge com o CI verde (portões review, segurança e QA aprovados).
+- E3.157 (node-backend): PR 378 (K-315) vermelho no check rapida (pnpm run lint) no head 4ccfb74a, depois da atualização com a develop.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -847,3 +848,5 @@ ORDEM DO DONO (2026-11-13 12:58): repassado pelo assistente do app: até 18:00, 
 - 2026-11-13 13:49: Decisão 29 = 29a do dono (gravada no pedido 097): a regra 27a vale para todos os pedidos do projeto até a fábrica corrigir a ferramenta.
 - 2026-11-13 13:50: E3.151 QA do K-313+K-307 aprovado (qa-engineer-60, e4189cf8): 0 bugs, 6 mutantes mortos, CI verde. Portões completos; wt-k313 removida; abertura do PR pedida ao assistente do app. PR 378 (K-315+K-306) aberto pelo assistente do app (head 35402e8c), CI em curso. PRs 375 e 376 verdes.
 - 2026-11-13 14:04: PR 375 (K-305) mesclado na develop pelo assistente do app. PRs 376 (K-311), 377 (K-286) e 378 (K-315) ficam atrás da develop.
+- 2026-11-13 14:08: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-32.md 505989871cfc95065aa48ef56d00e2c572b657139a14b82346ee7b4ef288c392
+- 2026-11-13 14:08: PRs 375 (K-305, b2ce48ef) e 376 (K-311, 17db4b8b) mesclados na develop pelo assistente do app. PR 378 (K-315) atualizado (4ccfb74a) e vermelho no check rapida, passo pnpm run lint: provável erro de lint do server vindo da develop, que o lint novo agora pega. Prioridade 1: E3.157 (node-backend-32, wt-k315). PR 377 (K-286) em c5edfbd9 com E4.17 review (tech-lead-80) e E4.15 QA (qa-engineer-49) em curso.
