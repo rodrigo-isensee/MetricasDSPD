@@ -3154,3 +3154,6 @@
 | 2026-11-12 12:45 | 097-resumo-filtro-time | 097-resumo-filtro-time-tech-lead-77 | brief | 1 | aprovado | s | 097-k286-mapa-diario-equipe rev | — | jarvis |
 | 2026-11-12 12:45 | 097-resumo-filtro-time | 097-resumo-filtro-time-ux-designer-12 | brief | 1 | aprovado | s | UX K-286 v1 | — | jarvis |
 | 2026-11-12 12:46 | 097-resumo-filtro-time | 097-resumo-filtro-time-security-engineer-4 | brief | 1 | aprovado | s | K-286 seg v1 | — | jarvis |
+| 2026-11-12 12:56 | 097-resumo-filtro-time | 097-resumo-filtro-time-ux-designer-13 | brief | 1 | aprovado | s | K-303 UX | — | jarvis |
+| 2026-11-12 12:57 | 099-nenhuma-metrica-simulada | 099-nenhuma-metrica-simulada-software-architect-12 | brief | 1 | aprovado | s | O12 desenho | — | jarvis |
+| 2026-11-12 12:57 | 099-nenhuma-metrica-simulada | 099-nenhuma-metrica-simulada-node-backend-7 | brief | 1 | aprovado | s | O17 por sistema | — | jarvis |

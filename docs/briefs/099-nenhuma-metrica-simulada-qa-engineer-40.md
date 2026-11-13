@@ -1,0 +1,134 @@
+Agente destino: forge:qa-engineer
+Pedido: 099-nenhuma-metrica-simulada
+Tipo: codigo
+Branch: feature/099-d9-s12-volume   Base: develop   Base-sha: 4c4a7a33eabcd9559a844bd12c4b517fb50655d9
+Etapa: codigo   Cobre: E3.70
+
+## Objetivo
+D9 na feature/099-d9-s12-volume (worktree /tmp/claude-1000/wt-d9, head b3bac117, entregas conferidas): o S12 foi ao mapa real (METRICAS_ORIGEM_REAL), a exceção de SLA sai nula com a nota campo sem fonte na base real, e o catálogo passou o S12 a disponivel. Os e2e ainda tratam o S12 como mock: e2e/tests/complementares.spec.ts (linha 8, conjunto MOCK, e COMP-12) e e2e/tests/sustentacao-no-operacional.spec.ts.
+
+## Entregar
+- "E3.70 (qa-engineer): D9, e2e que ainda…" (E3.70)
+- (E3.70) Ajuste os e2e ao S12 real (fora de MOCK; no projeto chromium-api a exceção aparece como campo sem fonte; no mock segue a taxa) e rode só os specs tocados nos projetos que eles usam. Sem parecer de QA nesta etapa (o portão vem depois, por outra instância). Recursos: um lint ou uma suíte por vez; só scripts/lint-alterados.sh e scripts/typecheck-alterados.sh, nunca eslint ou typecheck inteiros; nunca pronto, vitest e eslint ao mesmo tempo. Commit e push: env PATH=/home/rodrigoisensee/.nvm/versions/node/v24.22.1/bin:/usr/local/bin:/usr/bin:/bin git push origin HEAD:refs/heads/feature/099-d9-s12-volume; sem push -u, checkout -b nem git config.
+- (E1) (E2) (E4) Nada aqui.
+- arquivos: e2e/tests/
+
+## Ler
+- comece por `forge-check proximo 099-nenhuma-metrica-simulada` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
+- docs/pedidos/099-nenhuma-metrica-simulada.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
+
+## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
+- decisões: pedido 099-nenhuma-metrica-simulada até f25794c79de727853d514b867b6b37f6d9429eab5bfdb59858c68d094fab751b (32 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/099-nenhuma-metrica-simulada.md; valem todas, leia-as nas fontes)
+- ADRs citadas no pedido (valem como as decisões): ADR 0030, ADR 0023, ADR 0026, ADR 0028, ADR 0027, ADR 0020
+
+## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
+- "E1.1 (software-architect): varredura E…" · outra delegação
+- "E2.1 (react-frontend): L1, App.tsx sem…" · outra delegação
+- "E2.2 (software-architect): L0, ADR 003…" · outra delegação
+- "E2.3 (tech-lead): review do L1." · outra delegação
+- "E2.4 (qa-engineer): QA do L1." · outra delegação
+- "E2.5 (tech-lead): PR do L1 para a deve…" · outra delegação
+- "E2.6 (react-frontend): L2a, tirar a op…" · outra delegação
+- "E2.7 (tech-lead): review do L2a." · outra delegação
+- "E2.8 (qa-engineer): QA do L2a." · outra delegação
+- "E2.9 (tech-lead): PR do L2a; o merge é…" · outra delegação
+- "E2.10 (react-frontend): L2b, apagar a…" · outra delegação
+- "E2.11 (node-backend): L3, tirar do con…" · outra delegação
+- "E2.12 (tech-lead): review por lote do…" · outra delegação
+- "E2.13 (qa-engineer): QA por lote do 09…" · outra delegação
+- "E2.14 (tech-lead): PR e merge por lote…" · outra delegação
+- "E2.15 (react-frontend): L2b e L2c junt…" · outra delegação
+- "E2.16 (ux-designer): L4, texto do catá…" · outra delegação
+- "E2.17 (ux-designer): revisão da interf…" · outra delegação
+- "E2.18 (react-frontend): L4, aplicar na…" · outra delegação
+- "E2.19 (ux-designer): revisão da interf…" · outra delegação
+- "E2.20 (react-frontend): L2d, o mock fo…" · outra delegação
+- "E2.21 (security-engineer): parecer de…" · outra delegação
+- "E2.22 (ux-designer): K-297, parte de U…" · outra delegação
+- "E2.23 (ux-designer): revisão da interf…" · outra delegação
+- "E2.24 (ux-designer): revisão da interf…" · outra delegação
+- "E3.1 (devops-engineer): comando único…" · outra delegação
+- "E3.2 (security-engineer): parecer de s…" · outra delegação
+- "E3.3 (tech-lead): review e PR do coman…" · outra delegação
+- "E3.4 (qa-engineer): QA do comando (cla…" · outra delegação
+- "E3.5 (devops-engineer): K-277, o coman…" · outra delegação
+- "E3.6 (security-engineer): revalidação…" · outra delegação
+- "E3.7 (qa-engineer): QA do K-277." · outra delegação
+- "E3.8 (tech-lead): review, PR e merge d…" · outra delegação
+- "E3.9 (devops-engineer): K-281, o coman…" · outra delegação
+- "E3.10 (qa-engineer): L5, as guardas G3…" · outra delegação
+- "E3.11 (qa-engineer): diagnóstico do e2…" · outra delegação
+- "E3.12 (react-frontend): K-292, espaçam…" · outra delegação
+- "E3.13 (react-frontend): K-290, ajustes…" · outra delegação
+- "E3.14 (react-frontend): K-285, estado…" · outra delegação
+- "E3.15 (node-backend): lote D3 do plano…" · outra delegação
+- "E3.16 (software-architect): desenho de…" · outra delegação
+- "E3.17 (software-architect): desenho da…" · outra delegação
+- "E3.18 (react-frontend): K-297, parte d…" · outra delegação
+- "E3.19 (node-backend): K-296, o estado…" · outra delegação
+- "E3.20 (node-backend): O17 por sistema…" · outra delegação
+- "E3.21 (software-architect): desenho do…" · outra delegação
+- "E3.22 (qa-engineer): correção da devel…" · outra delegação
+- "E3.23 (software-architect): leitura da…" · outra delegação
+- "E3.24 (devops-engineer): causa e corre…" · outra delegação
+- "E3.25 (node-backend): lote C2a do O12…" · outra delegação
+- "E3.26 (ux-designer): lote C2c do O12…" · outra delegação
+- "E3.27 (tech-lead): PR para a develop d…" · outra delegação
+- "E3.28 (tech-lead): PR para a develop d…" · outra delegação
+- "E3.29 (tech-lead): review do C2a (feat…" · outra delegação
+- "E3.30 (qa-engineer): QA do C2a." · outra delegação
+- "E3.31 (security-engineer): confirmação…" · outra delegação
+- "E3.32 (node-backend): cobertura do ser…" · outra delegação
+- "E3.33 (node-backend): C2a, escopo da v…" · outra delegação
+- "E3.34 (qa-engineer): revalidação por d…" · outra delegação
+- "E3.35 (tech-lead): revalidação por del…" · outra delegação
+- "E3.36 (security-engineer): revalidação…" · outra delegação
+- "E3.37 (tech-lead): revalidação por del…" · outra delegação
+- "E3.38 (qa-engineer): revalidação por d…" · outra delegação
+- "E3.39 (security-engineer): revalidação…" · outra delegação
+- "E3.40 (tech-lead): revalidação por del…" · outra delegação
+- "E3.41 (qa-engineer): revalidação por d…" · outra delegação
+- "E3.42 (tech-lead): PR para a develop d…" · outra delegação
+- "E3.43 (node-backend): lote A3, portão…" · outra delegação
+- "E3.44 (tech-lead): review do A3 (featu…" · outra delegação
+- "E3.45 (qa-engineer): QA do A3." · outra delegação
+- "E3.46 (react-frontend): hash da base d…" · outra delegação
+- "E3.47 (tech-lead): revalidação por del…" · outra delegação
+- "E3.48 (qa-engineer): revalidação por d…" · outra delegação
+- "E3.49 (tech-lead): PR para a develop d…" · outra delegação
+- "E3.50 (node-backend): fix/099-d3-ci-ve…" · outra delegação
+- "E3.51 (tech-lead): fix/099-d3-ci-verme…" · outra delegação
+- "E3.52 (node-backend): fix/099-d3-ci-ve…" · outra delegação
+- "E3.53 (tech-lead): revalidação por del…" · outra delegação
+- "E3.54 (qa-engineer): revalidação por d…" · outra delegação
+- "E3.55 (tech-lead): corpo do PR 364 com…" · outra delegação
+- "E3.56 (software-architect): D3b, desen…" · outra delegação
+- "E3.57 (node-backend): lote D1a, nomes…" · outra delegação
+- "E3.58 (node-backend): lote D9, S12 no…" · outra delegação
+- "E3.59 (react-frontend): lote D9, parte…" · outra delegação
+- "E3.60 (node-backend): lote D9, parte d…" · outra delegação
+- "E3.61 (node-backend): lote D3b, dia út…" · outra delegação
+- "E3.62 (node-backend): lote C8a, de-par…" · outra delegação
+- "E3.63 (tech-lead): review do D1a (feat…" · outra delegação
+- "E3.64 (qa-engineer): QA do D1a." · outra delegação
+- "E3.65 (security-engineer): parecer de…" · outra delegação
+- "E3.66 (tech-lead): PR para a develop d…" · outra delegação
+- "E3.67 (tech-lead): review do C8a (feat…" · outra delegação
+- "E3.68 (qa-engineer): QA do C8a." · outra delegação
+- "E3.69 (node-backend): D9, aceite do co…" · outra delegação
+
+## Pronto quando
+- PQ-1 (push): `git ls-remote origin refs/heads/feature/099-d9-s12-volume` igual ao head local
+
+## Formas aceitas pelos hooks (copie, não reescreva)
+- commit com mensagem de uma linha: `git commit -m 'tipo(escopo): descrição'`
+- commit com mensagem em heredoc (só <<'EOF' exato):
+```
+git commit -m "$(cat <<'EOF'
+tipo(escopo): descrição
+EOF
+)"
+```
+
+## Relatório
+Até 8 linhas, resultado real; depois o bloco `Provas:`, uma linha por `PQ-n` com a saída copiada da ferramenta, ou "não cumprido" e o motivo. Última linha: `Melhoria vista:` com o problema e a evidência, ou `nenhuma` (`R-DECISAO`).

@@ -13,6 +13,7 @@
 - E5. Botão de recolher (minimizar) em todo cartão de gráfico dos painéis, lembrando a escolha · `confirmado`
 - E6. Bug K-272: AP-TIPO e filtro tipo do Apontamento agrupam por categoria do contrato, sem linhas nem opções repetidas · `confirmado`
 - E7. Filtro Setor nos painéis do fluxo (BusinessMap), 7 setores sem o sobrenome do responsável, fora o AI Iniciatives · `confirmado`
+- E8. Filtro Equipe disponível em todas as telas, podendo ser mudado em cada uma; a equipe escolhida no Resumo segue valendo no Tático e no Fluxo, com a etiqueta e o Limpar filtros (condição do dono na decisão 3a de 2026-11-12) · `confirmado`
 
 ## Etapas
 - E1.1 (ux-designer): discovery da interface de E1 a E4 e protótipo para o dono validar.
@@ -25,6 +26,7 @@
 - E5.1 (react-frontend): L8a do plano E5 e E7, o mecanismo de recolher cartão (CartaoMetrica e Recolhidos.tsx com a chave (resumo).
 - E5.2 (react-frontend): L9 do plano E5 e E7, os 10 maiores com ver todos no AP-PROJETO (dezMaiores com teste de propriedade, CA-33 a (resumo).
 - E5.3 (react-frontend): L8b, recolher ligado nos painéis com as ressalvas do L8a, branch feature/097-l8b-recolher-paineis a partir do L8a (resumo).
+- E5.4 (ux-designer): K-303, decisão de UX: o vazio da aba do Apontamento esconde o mapa diário mesmo quando a janela própria do mapa tem dados.
 - E7.1 (node-backend): L10a, dicionário de setores e opcoes.setores, branch feature/097-l10a-setor-dicionario, worktree (resumo).
 - E7.2 (security-engineer): parecer de segurança do L10a (fronteira do arquivo de domínio do (resumo).
 - E2.1 (node-backend): L2, a equipe no apontamento, parte servidor (feito, PR 337).
@@ -55,6 +57,7 @@
 - E6.3 (qa-engineer): QA do K-272.
 - E6.4 (tech-lead): PR do K-272 para a develop; o merge é do dono.
 - E6.5 (node-backend): K-272, o teste pg do filtro por tipo ajustado ao agrupamento por categoria (feito).
+- E8.1 (ux-designer): levantamento das telas em que o filtro Equipe falta ou não pode ser mudado, e a especificação de cada ajuste (CA), em docs/ux/097-equipe-em-todas-as-telas.md.
 - Cada portão (QA, segurança, review) commita e envia o próprio parecer na branch, como nos pedidos 092 a 096; o PR continua do tech-lead.
 
 ## Fora do escopo
@@ -67,6 +70,13 @@
 ## Perguntas na fila
 - PERGUNTA P-097-1: o filtro vale para os dois blocos do Resumo (fluxo e sustentação, cada um com a sua lista de times) ou só para o de fluxo? Recomendação: os dois, cada bloco com o time da sua fonte.
 - PERGUNTA P-097-2: recibo do pedido (vou fazer / não vou fazer).
+
+## Decisões do usuário (registro literal)
+DECISÃO DO DONO (2026-11-12 13:57): Mínimo de pessoas por recorte no Apontamento (A1 da segurança do L2 e do K-286): 1c = sem piso, fica como está; o dono aceita o risco de reidentificação de Pessoa n em equipe pequena no mapa diário e nos cartões por pessoa. Nenhum cartão novo; o A1 da segurança fecha como risco aceito pelo dono. → "1c"
+DECISÃO DO DONO (2026-11-12 14:37): Decisão 2 (aviso do link antigo com o filtro Pessoa no Apontamento, PERGUNTA de 2026-11-12 00:48): 2a, o aviso passa a dizer O filtro Pessoa foi retirado; use Equipe. Entra no K-289 (react-frontend). → "A"
+DECISÃO DO DONO (2026-11-12 14:51): Decisão 3, PERGUNTA de 2026-11-12 02:31, repassada pelo assistente do app a pedido do dono. ESCOPO+ a conferir: em quais telas o filtro Equipe ainda não pode ser mudado; o ux-designer levanta e vira cartão. → "3a, com uma condicao do dono: o filtro de equipe deve ficar disponivel em TODAS as telas (a equipe escolhida no Resumo continua valendo ao abrir o Tatico e o Fluxo, cada painel mostra a etiqueta da equipe e o botao Limpar filtros, e o filtro de equipe tem de poder ser mudado em todas as telas)"
+DECISÃO DO DONO (2026-11-12 15:50): P-097-9 em parte (anotado no 098): setor do quadro 24 = Escritório de Projetos, do quadro 79 = Marketing e Vendas. Faltam 23, 25, 27, 31 e 35. → "24 e o escritorio de Projetos / 79 e Marketing e Vendas"
+DECISÃO DO DONO (2026-11-12 18:39): Decisão 21 (P-097-9, nomes dos quadros 23, 25, 27, 31 e 35): 21a, o dono abre cada quadro no BusinessMap e passa número e nome; até lá o filtro Setor fica pronto e vazio. → "A"
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -486,3 +496,9 @@
 - 2026-11-12 12:49: Review do K-286 revalidado na volta 1 (02f9e68f, em 62a622ab), aprovado; A1 (K-302) segue; A2 novo recomendado: mensagem de vazio sem Equipe sem teste e textos do vazio fora de textos.ts (vai ao K-302 como item junto). 186 linhas, o PR leva teto: excedido. Melhoria vista: forge-check docs acusa erros antigos de outros arquivos (docs/reviews/077-l4a, docs/architecture/features/059), o que esconde o resultado do parecer novo.
 - 2026-11-12 12:49: Seguranca do K-286 revalidada na volta 1 (ff183256, em 62a622ab), aprovada; o delta e so web, rotulo de equipe vindo de opcoes, sem injecao; A1 (minimo de pessoas) segue com o dono. Falta o QA pelo delta.
 - 2026-11-12 12:50: QA do K-286 revalidado na volta 1 (6a5cfd36, em 62a622ab), aprovado, 0 bugs; 182 testes; M4 e M5 mortos; A1 (M3) segue no K-302. K-286 com QA, review, seguranca e UX aprovados no head 62a622ab; entra na fila de merges da develop (PR com teto: excedido).
+- 2026-11-12 12:56: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-13.md 7553e9077cc5c42500741d2806d8aedcec93cd89b0f8c47ba6862e2175dd0d10
+- 2026-11-12 12:58: E5.4 (K-303) entregue pelo UX (docs/ux/097-k303-vazio-e-mapa.md, sem commit): o vazio vale so para os cartoes do periodo dos filtros; a secao Dia a dia segue com a janela propria; textos, foco e anuncio definidos; CA-1 a CA-12; sem decisao do dono. Implementacao pelo react-frontend depois do K-286 na develop (mesmos arquivos).
+- 2026-11-12 15:04: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-14.md 3346025ca3ec9914a67ee93db6e5b37244e59b2a3515781592b7f135fdec4592
+- 2026-11-12 15:04: E8 aberto pela condição do dono na decisão 3a (filtro Equipe disponível e mutável em todas as telas). E8.1 delegada ao ux-designer (ux-designer-14): levantamento por tela e especificação em docs/ux/097-equipe-em-todas-as-telas.md. Decisão 2a (aviso do filtro Pessoa) segue no K-289.
+- 2026-11-12 15:10: E8.1 entregue (ux-designer-14, docs/ux/097-equipe-em-todas-as-telas.md, sem commit): já têm Equipe mutável com etiqueta e Limpar filtros o Resumo, a Diária, a Semanal, a Sustentação, o Apontamento e o Tático. Faltam a Visão geral (A2, CA-E8-9 a 21, um filtro por fonte; pede ao arquiteto VISAO_GERAL com equipe por fonte; protótipo antes) e a continuidade no Apontamento (A1, CA-E8-1 a 8). Perguntas ao dono: P1 Estratégico sem filtro (recomendação: exceção declarada), P2 Catálogo, Dados, Preferências, Ajuda e 404 fora, P3 Apontamento recebe e devolve a equipe.
+- 2026-11-12 15:23: Suposição (dono mandou seguir sem esperar): P1 = 5a, o Estratégico fica sem filtro Equipe como exceção declarada, com a nota Não recortado por equipe: projetos envolvem várias equipes; P2 = Catálogo, Dados, Preferências, Ajuda e 404 fora do filtro; P3 = o Apontamento recebe e devolve a equipe (A1, se o slug for o mesmo). muda com: resposta do dono; custo de reverter: baixo (texto e um filtro).

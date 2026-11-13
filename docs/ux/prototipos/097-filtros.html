@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo 097 - Filtros por time e busca</title>
+<style>
+  :root { --fundo:#f6f7f9; --sup:#fff; --borda:#d0d5dd; --texto:#1d2939; --texto2:#475467; --acento:#175cd3; --aviso:#b54708; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; color:var(--texto); background:var(--fundo); }
+  .proto { background:#fef0c7; border-bottom:1px solid #f79009; padding:8px 16px; font-weight:600; }
+  nav.abas { display:flex; gap:8px; padding:12px 16px; flex-wrap:wrap; }
+  nav.abas button, .btn { min-height:32px; min-width:32px; padding:4px 12px; border:1px solid var(--borda); border-radius:6px; background:var(--sup); color:var(--texto); font:inherit; cursor:pointer; }
+  nav.abas button[aria-pressed="true"] { background:var(--acento); color:#fff; border-color:var(--acento); }
+  :focus-visible { outline:3px solid #7a5af8; outline-offset:2px; }
+  main { padding:0 16px 48px; max-width:1100px; }
+  section.bloco { background:var(--sup); border:1px solid var(--borda); border-radius:8px; padding:16px; margin-bottom:16px; }
+  h1 { font-size:18px; margin:8px 0; } h2 { font-size:16px; margin:0 0 4px; } h3 { font-size:14px; margin:12px 0 4px; }
+  .fonte { color:var(--texto2); font-size:13px; margin:0 0 8px; }
+  .barra { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px; border-block:1px solid var(--borda); padding:8px 0; }
+  .filtro { position:relative; }
+  .gatilho { display:inline-flex; gap:4px; align-items:center; max-width:280px; }
+  .gatilho .v { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .gatilho[disabled] { opacity:.7; cursor:not-allowed; }
+  .pop { position:absolute; z-index:10; top:38px; left:0; width:288px; background:var(--sup); border:1px solid var(--borda); border-radius:6px; padding:12px; box-shadow:0 6px 18px rgba(0,0,0,.15); }
+  .pop[hidden] { display:none; }
+  .pop input[type=search] { width:100%; min-height:32px; padding:4px 8px; border:1px solid var(--borda); border-radius:6px; font:inherit; margin-bottom:4px; }
+  .pop ul { list-style:none; margin:0; padding:0; max-height:256px; overflow:auto; }
+  .pop li label { display:flex; gap:8px; align-items:flex-start; min-height:32px; padding:4px; border-radius:4px; cursor:pointer; overflow-wrap:anywhere; }
+  .pop li label:hover { background:#f2f4f7; }
+  .pop .rod { display:flex; justify-content:space-between; margin-top:8px; gap:8px; }
+  .msg { font-size:13px; color:var(--texto2); margin:4px 0; }
+  .msg.aviso { color:var(--aviso); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+  .chip { border:1px solid var(--borda); border-radius:999px; padding:2px 10px; background:#eff4ff; }
+  .cartoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-top:8px; }
+  .cartao { border:1px solid var(--borda); border-radius:6px; padding:8px; }
+  .cartao b { font-size:20px; display:block; }
+  .esq { height:20px; width:120px; background:linear-gradient(90deg,#eaecf0,#f2f4f7,#eaecf0); border-radius:4px; }
+  .painel-estado { background:#f9fafb; border:1px dashed var(--borda); padding:8px 12px; border-radius:6px; margin:8px 0 16px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  table { border-collapse:collapse; width:100%; } td, th { border-bottom:1px solid var(--borda); padding:4px 8px; text-align:left; }
+  @media (prefers-reduced-motion: no-preference) { .esq { animation:p 1.2s infinite; } @keyframes p { 50% { opacity:.5; } } }
+</style>
+</head>
+<body>
+<div class="proto">PROTÓTIPO descartável (pedido 097). Dados de exemplo; nada aqui é medição real. Não é a interface final.</div>
+<nav class="abas" aria-label="Telas do protótipo">
+  <button data-tela="resumo" aria-pressed="true">Resumo (E1)</button>
+  <button data-tela="apontamento" aria-pressed="false">Apontamento (E2)</button>
+  <button data-tela="estados" aria-pressed="false">Busca e estados da lista (E3, E4)</button>
+</nav>
+<main>
+
+<!-- RESUMO -->
+<div id="t-resumo">
+  <h1>Resumo</h1>
+  <section class="bloco" aria-labelledby="h-fluxo">
+    <h2 id="h-fluxo">Fluxo de projetos</h2>
+    <p class="fonte">Fonte: BusinessMap · Dados até 10/11/2026 · últimas 12 semanas</p>
+    <div class="barra" role="group" aria-label="Filtros do Fluxo" id="barra-fluxo"></div>
+    <p class="msg" id="aviso-fluxo"></p>
+    <div class="chips" id="chips-fluxo"></div>
+    <div class="cartoes" id="num-fluxo"></div>
+  </section>
+  <section class="bloco" aria-labelledby="h-sust">
+    <h2 id="h-sust">Sustentação</h2>
+    <p class="fonte">Fonte: Acelerato · Dados até 10/11/2026 · últimas 12 semanas</p>
+    <div class="barra" role="group" aria-label="Filtros da Sustentação" id="barra-sust"></div>
+    <p class="msg" id="aviso-sust"></p>
+    <div class="chips" id="chips-sust"></div>
+    <div class="cartoes" id="num-sust"></div>
+  </section>
+  <p class="msg">Cada bloco tem o seu filtro de time, com os times da sua fonte. Mexer em um não muda o outro. Os números nunca são somados entre blocos.</p>
+</div>
+
+<!-- APONTAMENTO -->
+<div id="t-apontamento" hidden>
+  <h1>Apontamento</h1>
+  <section class="bloco" aria-label="Filtros do Apontamento">
+    <div class="barra" id="barra-apont">
+      <label class="msg">De <input type="date" value="2026-09-01"></label>
+      <label class="msg">Até <input type="date" value="2026-11-10"></label>
+    </div>
+    <p class="msg">Antes: filtro "Pessoa". Agora: filtro "Time". Projeto, Tipo, Subgrupo, Subtarefa e Qualidade ficam como estão.</p>
+    <div class="chips" id="chips-apont"></div>
+    <h3>Capacidade por pessoa (não muda)</h3>
+    <p class="msg">Mostra as pessoas dos times filtrados; sem ranking e sem meta por pessoa. Ordem alfabética ou escolha de quem lê.</p>
+    <table id="tab-cap" aria-label="Capacidade por pessoa, exemplo"><thead><tr><th>Pessoa</th><th>Horas apontadas</th><th>Time</th></tr></thead><tbody></tbody></table>
+  </section>
+</div>
+
+<!-- ESTADOS -->
+<div id="t-estados" hidden>
+  <h1>Busca digitando e estados da lista</h1>
+  <p class="msg">Escolha o cenário da lista e abra o filtro. Digite para achar a opção; setas, Esc e Enter funcionam.</p>
+  <div class="painel-estado" role="group" aria-label="Cenário da lista">
+    <button class="btn" data-cen="normal">Lista normal (5 opções)</button>
+    <button class="btn" data-cen="muitos">Muitos itens (60)</button>
+    <button class="btn" data-cen="longos">Nomes longos</button>
+    <button class="btn" data-cen="vazia">Lista vazia (sem dado)</button>
+    <button class="btn" data-cen="carregando">Carregando</button>
+    <button class="btn" data-cen="erro">Erro ao carregar</button>
+  </div>
+  <div class="barra" id="barra-estados"></div>
+  <div class="chips" id="chips-estados"></div>
+</div>
+</main>
+
+<script>
+'use strict';
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const TIMES_BM = ['Atendimento ao Cliente','Engenharia de Plataforma','Integrações','Mobile','Qualidade'];
+const TIMES_AC = ['SSSC TOTVS','SSSC SENIOR','SSSC FLUIG','Infraestrutura N2'];
+const CARTOES = {
+  fluxo: { todos:[['Itens entregues','128'],['Mediana do tempo de ciclo','6 dias úteis'],['P85','14 dias úteis']], parcial:[['Itens entregues','41'],['Mediana do tempo de ciclo','5 dias úteis'],['P85','11 dias úteis']] },
+  sust:  { todos:[['Chamados atendidos','302'],['Mediana do tempo de resolução','2 dias úteis'],['P85','7 dias úteis']], parcial:[['Chamados atendidos','97'],['Mediana do tempo de resolução','2 dias úteis'],['P85','6 dias úteis']] }
+};
+
+/* Filtro multi com busca. cfg: {id, rotulo, genero, estado, opcoes, sel:Set, onChange} */
+function filtro(cfg) {
+  const raiz = document.createElement('div'); raiz.className = 'filtro';
+  const todas = cfg.genero === 'f' ? 'Todas' : 'Todos';
+  const idPop = 'pop-' + cfg.id;
+  const gat = document.createElement('button'); gat.className = 'btn gatilho'; gat.setAttribute('aria-haspopup','dialog'); gat.setAttribute('aria-expanded','false'); gat.setAttribute('aria-controls', idPop);
+  const pop = document.createElement('div'); pop.className = 'pop'; pop.id = idPop; pop.hidden = true; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label', cfg.rotulo);
+  raiz.append(gat, pop);
+
+  const resumo = () => {
+    const sel = [...cfg.sel];
+    if (cfg.estado === 'carregando') return 'carregando…';
+    if (cfg.estado === 'erro') return 'indisponível';
+    if (cfg.estado === 'vazia') return 'sem opções';
+    if (!sel.length) return todas;
+    if (sel.length === 1) return sel[0];
+    return sel.length + (cfg.genero === 'f' ? ' selecionadas' : ' selecionados');
+  };
+  const pintaGatilho = () => {
+    gat.innerHTML = '';
+    const r = document.createElement('span'); r.textContent = cfg.rotulo + ':'; r.style.color = 'var(--texto2)';
+    const v = document.createElement('span'); v.className = 'v'; v.textContent = resumo();
+    gat.append(r, v, document.createTextNode(' ▾'));
+    gat.title = cfg.rotulo + ': ' + resumo();
+    gat.setAttribute('aria-label', cfg.rotulo + ': ' + resumo());
+    gat.disabled = ['carregando','vazia'].includes(cfg.estado);
+    gat.setAttribute('aria-busy', cfg.estado === 'carregando');
+  };
+
+  const montaPop = () => {
+    pop.innerHTML = '';
+    if (cfg.estado === 'erro') {
+      pop.innerHTML = '<p class="msg aviso" role="alert">Não foi possível carregar as opções de ' + cfg.rotulo + '.</p>';
+      const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Tentar de novo';
+      b.onclick = () => { cfg.estado = 'ok'; pintaGatilho(); montaPop(); };
+      pop.append(b); return;
+    }
+    const lab = document.createElement('label'); lab.className = 'sr'; lab.htmlFor = idPop + '-busca'; lab.textContent = 'Buscar em ' + cfg.rotulo;
+    const busca = document.createElement('input'); busca.type = 'search'; busca.id = idPop + '-busca'; busca.placeholder = 'Digite para buscar'; busca.autocomplete = 'off';
+    const vis = document.createElement('label'); vis.htmlFor = busca.id; vis.className = 'msg'; vis.style.display = 'block'; vis.textContent = 'Buscar';
+    const status = document.createElement('p'); status.className = 'msg'; status.setAttribute('role','status'); status.setAttribute('aria-live','polite');
+    const oculta = document.createElement('p'); oculta.className = 'msg';
+    const ul = document.createElement('ul');
+    const rod = document.createElement('div'); rod.className = 'rod';
+    const limpar = document.createElement('button'); limpar.className = 'btn'; limpar.textContent = 'Limpar seleção';
+    const fechar = document.createElement('button'); fechar.className = 'btn'; fechar.textContent = 'Fechar';
+    rod.append(limpar, fechar);
+    pop.append(lab, vis, busca, status, oculta, ul, rod);
+
+    const lista = () => {
+      const q = norm(busca.value.trim());
+      ul.innerHTML = '';
+      const achadas = cfg.opcoes.filter(o => norm(o).includes(q));
+      achadas.forEach((o, i) => {
+        const li = document.createElement('li');
+        const l = document.createElement('label'); const c = document.createElement('input'); c.type = 'checkbox'; c.checked = cfg.sel.has(o);
+        c.onchange = () => { c.checked ? cfg.sel.add(o) : cfg.sel.delete(o); cfg.onChange(); pintaGatilho(); contagem(achadas); };
+        l.append(c, document.createTextNode(o)); li.append(l); ul.append(li);
+      });
+      if (!achadas.length) {
+        const li = document.createElement('li'); li.className = 'msg';
+        li.textContent = 'Nenhuma opção com "' + busca.value.trim() + '".'; ul.append(li);
+      }
+      contagem(achadas);
+    };
+    const contagem = achadas => {
+      status.textContent = q() ? (achadas.length === 0 ? 'Nenhuma opção encontrada.' : achadas.length + (achadas.length === 1 ? ' opção encontrada' : ' opções encontradas') + ' de ' + cfg.opcoes.length + '.') : (cfg.opcoes.length > 12 ? cfg.opcoes.length + ' opções.' : '');
+      const escondidas = [...cfg.sel].filter(s => !achadas.includes(s)).length;
+      oculta.textContent = escondidas ? escondidas + (escondidas === 1 ? ' selecionada fora da busca (continua aplicada).' : ' selecionadas fora da busca (continuam aplicadas).') : '';
+    };
+    const q = () => busca.value.trim() !== '';
+    busca.addEventListener('input', lista);
+    busca.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { const c = ul.querySelector('input'); if (c) { c.focus(); e.preventDefault(); } }
+      if (e.key === 'Enter') { const cs = ul.querySelectorAll('input'); if (cs.length === 1) { cs[0].click(); e.preventDefault(); } }
+      if (e.key === 'Escape' && busca.value) { busca.value = ''; lista(); e.stopPropagation(); e.preventDefault(); }
+    });
+    ul.addEventListener('keydown', e => {
+      const cs = [...ul.querySelectorAll('input')]; const i = cs.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && i < cs.length - 1) { cs[i+1].focus(); e.preventDefault(); }
+      if (e.key === 'ArrowUp') { (i > 0 ? cs[i-1] : busca).focus(); e.preventDefault(); }
+    });
+    limpar.onclick = () => { cfg.sel.clear(); cfg.onChange(); pintaGatilho(); lista(); };
+    fechar.onclick = () => fecha(true);
+    lista(); pop._busca = busca;
+  };
+
+  const abre = () => { montaPop(); pop.hidden = false; gat.setAttribute('aria-expanded','true'); (pop._busca || pop.querySelector('button')).focus(); };
+  const fecha = devolve => { pop.hidden = true; gat.setAttribute('aria-expanded','false'); if (devolve) gat.focus(); };
+  gat.onclick = () => pop.hidden ? abre() : fecha(true);
+  raiz.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) fecha(true); });
+  document.addEventListener('click', e => { if (!raiz.contains(e.target) && !pop.hidden) fecha(false); });
+  pintaGatilho();
+  raiz.refresh = pintaGatilho;
+  return raiz;
+}
+
+function chips(alvo, grupos) {
+  alvo.innerHTML = '';
+  grupos.forEach(([rot, set, onRem]) => set.forEach(v => {
+    const s = document.createElement('span'); s.className = 'chip'; s.textContent = rot + ': ' + v + ' ';
+    const b = document.createElement('button'); b.className = 'btn'; b.style.minHeight = '24px'; b.style.padding = '0 6px'; b.textContent = '×'; b.setAttribute('aria-label', 'Remover filtro ' + rot + ': ' + v);
+    b.onclick = () => { set.delete(v); onRem(); }; s.append(b); alvo.append(s);
+  }));
+}
+
+/* Resumo: um filtro por bloco */
+function bloco(sufixo, chave, times, nomeFiltro) {
+  const sel = new Set();
+  const barra = document.getElementById('barra-' + sufixo);
+  const aviso = document.getElementById('aviso-' + sufixo);
+  const num = document.getElementById('num-' + sufixo);
+  const atual = () => {
+    const n = sel.size;
+    aviso.textContent = n === 0 ? '' : n === 1 ? '' : 'Resultado consolidado de ' + n + ' times. O sistema não compara times.';
+    const dados = CARTOES[chave][n === 0 ? 'todos' : 'parcial'];
+    num.innerHTML = dados.map(([t, v]) => '<div class="cartao">' + t + '<b>' + v + '</b></div>').join('');
+    chips(document.getElementById('chips-' + sufixo), [['Time', sel, atual]]);
+    document.querySelectorAll('#barra-' + sufixo + ' .filtro').forEach(f => f.refresh());
+  };
+  barra.append(filtro({ id: 'time-' + sufixo, rotulo: 'Time', genero: 'm', estado: 'ok', opcoes: times, sel, onChange: atual }));
+  atual();
+}
+bloco('fluxo', 'fluxo', TIMES_BM);
+bloco('sust', 'sust', TIMES_AC);
+
+/* Apontamento */
+(function () {
+  const barra = document.getElementById('barra-apont');
+  const sel = new Set();
+  const PESSOAS = [['Pessoa A','Mobile',112],['Pessoa B','Mobile',98],['Pessoa C','Integrações',120],['Pessoa D','Qualidade',87],['Pessoa E','Integrações',105]];
+  const atual = () => {
+    const linhas = PESSOAS.filter(p => sel.size === 0 || sel.has(p[1]));
+    document.querySelector('#tab-cap tbody').innerHTML = linhas.map(p => '<tr><td>' + p[0] + '</td><td>' + p[2] + ' h</td><td>' + p[1] + '</td></tr>').join('');
+    chips(document.getElementById('chips-apont'), [['Time', sel, atual]]);
+    document.querySelectorAll('#barra-apont .filtro').forEach(f => f.refresh());
+  };
+  barra.append(
+    filtro({ id: 'time-apont', rotulo: 'Time', genero: 'm', estado: 'ok', opcoes: ['Integrações','Mobile','Qualidade'], sel, onChange: atual }),
+    filtro({ id: 'proj', rotulo: 'Projeto', genero: 'm', estado: 'ok', opcoes: ['Projeto Alfa','Projeto Beta'], sel: new Set(), onChange: () => {} }),
+    filtro({ id: 'tipo-ap', rotulo: 'Tipo', genero: 'm', estado: 'ok', opcoes: ['Desenvolvimento','Teste','Reunião'], sel: new Set(), onChange: () => {} })
+  );
+  atual();
+})();
+
+/* Estados */
+(function () {
+  const barra = document.getElementById('barra-estados');
+  const CEN = {
+    normal: { estado:'ok', opcoes:['Bug','Melhoria','Tarefa técnica','Solicitação','Incidente'] },
+    muitos: { estado:'ok', opcoes:Array.from({length:60},(_, i) => 'Sistema ' + String(i+1).padStart(2,'0') + (i % 7 === 0 ? ' Financeiro' : i % 5 === 0 ? ' Fiscal' : ' Comercial')) },
+    longos: { estado:'ok', opcoes:['Plataforma de Integração com Parceiros e Marketplaces da Região Sul e Sudeste','Time de Atendimento Especializado a Clientes Corporativos de Grande Porte','Mobile'] },
+    vazia: { estado:'vazia', opcoes:[] },
+    carregando: { estado:'carregando', opcoes:[] },
+    erro: { estado:'erro', opcoes:[] }
+  };
+  const monta = k => {
+    barra.innerHTML = '';
+    const sel = new Set();
+    const c = CEN[k];
+    barra.append(filtro({ id: 'est-' + k, rotulo: 'Sistema', genero: 'm', estado: c.estado, opcoes: c.opcoes, sel, onChange: () => chips(document.getElementById('chips-estados'), [['Sistema', sel, () => monta(k)]]) }));
+    if (c.estado === 'vazia') { const p = document.createElement('p'); p.className = 'msg'; p.textContent = 'Ainda não há sistemas na base para este período. O filtro aparece quando houver dados.'; barra.append(p); }
+    document.getElementById('chips-estados').innerHTML = '';
+  };
+  document.querySelectorAll('[data-cen]').forEach(b => b.onclick = () => monta(b.dataset.cen));
+  monta('normal');
+})();
+
+/* Abas */
+document.querySelectorAll('nav.abas button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.abas button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  ['resumo','apontamento','estados'].forEach(t => document.getElementById('t-' + t).hidden = (t !== b.dataset.tela));
+});
+</script>
+</body>
+</html>
