@@ -52,6 +52,7 @@
 - E4.17 (tech-lead): delta do review do K-286 depois da correção da cobertura (b0ba260b).
 - E4.18 (react-frontend): lote do Apontamento depois do K-286: K-303 (vazio da aba só para os cartões do período), K-302 (atípico do mapa diário não muda com a Equipe; teste e textos do vazio) e K-289 (ajustes do L3, com o aviso do filtro Pessoa da decisão 2a).
 - E4.19 (tech-lead): triagem das branches do 097 sem PR (feature/097-l8a-recolher, feature/097-l8b-recolher-paineis, feature/097-l9-dez-maiores, feature/097-l10a-setor-dicionario, docs/097-ux-recolher-setor): estado, portões, distância da develop e plano para levar cada uma à develop.
+- E4.20 (node-backend): volta do L10a (filtro Setor, dicionário de setores): prettier em packages/contratos/src/referencia.test.ts e junção com a develop (conflito em 4 arquivos do domínio do BusinessMap, pelo C8a, D3 e D3b).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -529,3 +530,5 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 17:44: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-28.md 4e2b4e16e5412242f9337cef40810f538176f1772e941ea222c005f65c55f193
 - 2026-11-13 17:45: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-81.md 83c31634860059e2ce807009e67012bd232f1255ce290f83e3a28835e5c9086d
 - 2026-11-13 17:45: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-82.md 539a44052f2fea445631ee8840c8a8c9aee46fe51fdd5b221b6cc3a08b2736d6
+- 2026-11-13 17:51: brief selado docs/briefs/097-resumo-filtro-time-node-backend-28.md 4cc547d4c30b8edb0e09f8daa37f682a290ca294fe2f6c4596131c78f3b6e6c8
+- 2026-11-13 17:51: E4.19 triagem (tech-lead-82): L8a e L9 com review, QA e UX aprovados, CI verde, 29 atrás da develop, sem conflito: PR e update-branch pelo assistente do app, depois deltas da junção. L8b sem portão e com conflito em ApontamentoPage.tsx (K-286 e L3): depois do L8a, volta ao autor e portões completos. L10a com portões aprovados, CI vermelho no format:check e conflito em 4 arquivos: E4.20 delegada (node-backend-28, wt-l10a). docs/097-ux-recolher-setor igual à develop: apagar a branch. E8 (Equipe em todas as telas) depende das perguntas P1 a P3 do levantamento de UX, do dono. Melhoria vista: parecer aprovado deve citar CI verde no sha revisado, não run cancelado.
