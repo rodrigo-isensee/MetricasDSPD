@@ -48,6 +48,7 @@
 - E4.13 (tech-lead): PR do K-286 para a develop (portões aprovados em 62a622ab; branch 14 commits atrás), atualização com a develop pelo GitHub e merge com o CI verde e os deltas da junção aprovados.
 - E4.14 (tech-lead): delta do review do K-286 na junção com a develop (PR 377, cc79d3fb).
 - E4.15 (qa-engineer): delta do QA do K-286 na junção com a develop (PR 377, cc79d3fb), depois do review, na mesma worktree.
+- E4.16 (react-frontend): PR 377 (K-286) vermelho no check testes: cobertura de branches da web em 99,98% (5225/5226, limiar 100%), já no head anterior ff183256.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -513,3 +514,5 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 13:41: As seis decisões de 12/11 marcadas com confere=seguro via Decisão 28 (28a). Brief do K-286 (tech-lead-78, E4.13) selado; para não esbarrar no hook lento do gh pr create, a abertura do PR e o update-branch vão pelo assistente do app; depois, deltas de review, QA, segurança e UX na junção e merge com CI verde.
 - 2026-11-13 13:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-79.md 8844e5c7e8934cc2def66dada0a756fd8674f72b6905b7cc5ff318a7cc761a36
 - 2026-11-13 13:44: PR 377 (K-286) aberto pelo assistente do app e atualizado com a develop (cc79d3fb), sem conflito. forge-check pr acusa review e QA desatualizados pela junção (.forge/versao); segurança e UX não estão entre os exigidos. forge-check entrega não cumpriu só por pareceres de outros papéis na janela (mesma classe da Decisão 27a, que vale para o 099): pergunta Decisão 29 ao dono. E4.14 delta do review delegado (tech-lead-79, wt-k286); E4.15 QA depois, na mesma worktree.
+- 2026-11-13 13:50: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-27.md 96b2638a9212d96a019c93426fabc28314d2961421a9d9c2044ab1da6553b47d
+- 2026-11-13 13:50: Alerta do assistente do app: PR 377 (K-286) vermelho no check testes em cc79d3fb, cobertura de branches da web 99,98% (5225/5226); já falhava em ff183256 (run 43251845652), defeito do próprio K-286 que os portões de 12/11 não viram. Prioridade 1: E4.16 delegada (react-frontend-27, wt-k286-dev); o review E4.14 segue em paralelo.
