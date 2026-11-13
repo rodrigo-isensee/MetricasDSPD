@@ -20,6 +20,8 @@
 ## Entrada (backlog: cartões com dependência aberta)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
 |---|---|---|---|---|---|---|
+| K-309 | [devops] Pre-push do projeto alinhado ao modelo do Forge 0.46.0: política de refs (PREPUSH-REFS) e recusa de envio não fast-forward (A1 do review do 102) | 102 | forge:devops-engineer | 2026-11-13 | 2026-11-13 | depois do 102 na develop |
+| K-310 | [decisão do dono] Ruleset 25003880 da develop exige branch em dia (strict); com a E8 o forge-fechar não traz mais a develop: manter (atualização à mão antes de cada merge) ou desmarcar (A2 do review do 102) | 102 | usuário | 2026-11-13 | 2026-11-13 | pergunta ao dono, com recomendação do tech-lead antes |
 | K-308 | [metricas+server] Decisão 25 = 25a: etapas sintéticas D-7 do Acelerato montadas com o dia de 8 h 48 (CALENDARIO_SUSTENTACAO_PADRAO), comando para reprojetar os chamados já projetados, versão nova do critério D-7 e marca T2.6 no S1, S4, S9, S10 e EI (docs/analises/099-d7-dia-util.md); depende do D3b na develop | 099 | forge:node-backend | 2026-11-13 | 2026-11-13 | revisão da ADR 0027 pelo arquiteto |
 | K-307 | [web/server] Seguimento do D9: A2 a A5 do review (texto reserva da nota do S12 sem teste e outros), A1 do QA (e2e do ramo sem fonte só se houver stub de API), BAIXO-1 da UX (contraste de text-atencao em cobertura-S12) | 099 | forge:react-frontend | 2026-11-12 | 2026-11-12 23:40 | recomendados do PR 370 |
 | K-306 | [businessmap] Seguimento do C8a: teste .pg do projetor com o caminho de priority no staging até dim_card.severidade (projetor.ts:72) | 099 | forge:node-backend | 2026-11-12 | 2026-11-12 23:25 | A1 recomendado do QA do PR 369 |
