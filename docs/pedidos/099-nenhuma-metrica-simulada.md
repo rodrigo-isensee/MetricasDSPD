@@ -178,6 +178,9 @@
 - E3.138 (node-backend): K-305, seguimento do D1a.
 - E3.139 (react-frontend): lote de tópicos K-313 (seguimento do K-294) e K-307 (seguimento do D9).
 - E3.140 (software-architect): K-308, revisão da ADR 0027 para as etapas sintéticas D-7 com o dia de 8 h 48 (Decisão 25a).
+- E3.141 (tech-lead): review do K-305 (824d8eae, classe C).
+- E3.142 (security-engineer): segurança do K-305 (824d8eae, classe C), depois do review, na mesma worktree.
+- E3.143 (qa-engineer): QA do K-305 (824d8eae, classe C), depois da segurança, na mesma worktree.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -215,6 +218,7 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 PERGUNTA AO DONO (2026-11-13 10:53): "Decisão 27: a conferência automática da entrega volta a dar não cumpriu, agora no K-304 (PR 372), só porque conta os pareceres do review e do QA ou o que veio da develop na atualização; é a terceira vez (24a no PR 370, 26a no PR 371). (a) recomendado: vale como regra deste pedido 099 que, quando a única falha da conferência de entrega for pareceres de outros papéis ou arquivos que vieram da develop na atualização, o PR vai à develop com CI verde e review e QA aprovados no mesmo head, com a falha anotada; e o defeito da ferramenta vai como melhoria ao Forge; (b) decidir PR a PR, como até agora."
 DECISÃO DO DONO (2026-11-13 11:57): Decisão 27 = 27a: vale como regra do pedido 099 que, quando a única falha da conferência automática de entrega for pareceres de outros papéis ou arquivos vindos da develop na atualização, o PR vai à develop com CI todo verde e review e QA aprovados no mesmo head, com a falha anotada no pedido; o defeito da ferramenta vai como melhoria ao Forge → "A" · atributos: confere=seguro; forge=0.46.0
 ORDEM DO DONO (2026-11-13 11:58): as Melhoria vista de 13/11 (pedidos 099 e 102); recibo pendente → "essas melhorias vocep recisa enviar para forge"
+ORDEM DO DONO (2026-11-13 12:56): repassado pelo assistente do app: (1) release até a main autorizada pelo dono até ele mandar parar, montada assim que os PRs pendentes que o Jarvis quer incluir estiverem na develop; os merges de release, inclusive na main, executados pelo assistente do app só com PR limpo, verificações verdes, pareceres aprovados e --match-head-commit, sem --admin, a pedido do Jarvis; (2) nenhum PR vermelho: antes de cada push, lint, typecheck e testes da área; depois, acompanhar o CI; PR vermelho é prioridade 1 → "ajude o jarvis a entregar o mais rapido possivel ... voce pode ate fazer merge na main / nao deixe prs ficarem vermelhos"
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
@@ -795,3 +799,5 @@ ORDEM DO DONO (2026-11-13 11:58): as Melhoria vista de 13/11 (pedidos 099 e 102)
 - 2026-11-13 12:51: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-26.md fdd373cd8fc128adf221a1e3cc3c9663deec85e26bde7c4c54da05d003b701b4
 - 2026-11-13 12:51: brief selado docs/briefs/099-nenhuma-metrica-simulada-software-architect-16.md 0903c8c33d43385614c4d7ae96b6409c36fafe32c3ed954a97c854735b6ce0ba
 - 2026-11-13 12:54: DONO (literal): "trabalhe com o maximo de paralelismo preciso acabar o backllog". Lote paralelo disparado: E3.136 K-315+K-306 (node-backend-29, wt-k315), E3.137 K-311 (node-backend-30, wt-k311), E3.138 K-305 (node-backend-31, wt-k305), E3.139 K-313+K-307 (react-frontend-26, wt-k313), E3.140 ADR 0027 do K-308 (software-architect-16, wt-k308). O26 (B1) espera a Q-RO-4b do dono. O PR do K-286 (097 E4.13) está barrado pela regra E8: seis decisões do 097 de 12/11 sem confere viram a pergunta Decisão 28 ao dono.
+- 2026-11-13 12:54: entrega conferida 824d8eae54da3283f0221c04813f5ce930fb814a
+- 2026-11-13 12:55: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-87.md 418ae73be60f5db3e215554d260af35532405f20df59a5ed7efa9f52f376ee04
