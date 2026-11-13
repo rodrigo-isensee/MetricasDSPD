@@ -173,6 +173,11 @@
 - E3.133 (react-frontend): volta 4 do D3b, A7 do QA: prettier em nucleoMock.paridade.test.ts:37 (check rapida vermelho).
 - E3.134 (tech-lead): delta do review do D3b depois da volta 4 (cd0606b6).
 - E3.135 (qa-engineer): delta do QA do D3b depois da volta 4 (cd0606b6), com o CI todo verde.
+- E3.136 (node-backend): lote por arquivo K-315 (pronto vermelho: lint em projetor-businessmap.pg.test.ts:369) e K-306 (teste .pg do caminho de priority até dim_card.severidade).
+- E3.137 (node-backend): K-311, seguimento do K-304.
+- E3.138 (node-backend): K-305, seguimento do D1a.
+- E3.139 (react-frontend): lote de tópicos K-313 (seguimento do K-294) e K-307 (seguimento do D9).
+- E3.140 (software-architect): K-308, revisão da ADR 0027 para as etapas sintéticas D-7 com o dia de 8 h 48 (Decisão 25a).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -783,3 +788,10 @@ ORDEM DO DONO (2026-11-13 11:58): as Melhoria vista de 13/11 (pedidos 099 e 102)
 - 2026-11-13 11:48: PR 371 (D3b) CLEAN no head 7677ed787b2364ff706b637643b608b9fb522ae8, CI todo verde. Merge pedido ao assistente do app pela Decisão 26a (squash, --match-head-commit), exceção da conferência de entrega anotada. Depois do merge: o dono roda ref:sync-calendario e ac:ref-sync na base real; K-308 (D-7 com 8 h 48) desbloqueia.
 - 2026-11-13 11:49: PR 371 (D3b) mesclado na develop pelo assistente do app (squash, --match-head-commit 7677ed78). Ações do dono pendentes na base real: ref:sync-calendario e ac:ref-sync. K-308 desbloqueado. wt-d3b e wt-d3b-rv removidas. PR 372 (K-304) fica atrás da develop.
 - 2026-11-13 12:06: PR 372 (K-304) mesclado na develop às 15:00:46Z pela conta do dono (rodrigo-isensee), sem pedido do Jarvis: no head 98e1a2bd os checks testes e e2e ainda estavam pendentes e os deltas de review e QA da junção com o D3b não tinham sido feitos (forge-check pr marcava os pareceres desatualizados por docs/api/openapi.json). CI da develop no commit do merge em curso (run 43448263834); se cair, vira conserto imediato. Perguntado ao dono se o merge foi intencional.
+- 2026-11-13 12:49: DONO (literal): "foi meu os merges" — os merges dos PRs 372 e 374 às 15:00 foram do dono, de propósito.
+- 2026-11-13 12:51: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-29.md 73c7a64be5ae3f3c6b5ba880fa032ad72959cc18a52327c6a5bc684cd2707fc6
+- 2026-11-13 12:51: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-30.md e7653a228274e1696ca9c37e5791002517a2f4182ec2d5dc479deb8e7b4ede89
+- 2026-11-13 12:51: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-31.md 017be83d6e4b625e79e4e98d550fb9ff6e5a557e2f8b822d3dfb19a974f4db88
+- 2026-11-13 12:51: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-26.md fdd373cd8fc128adf221a1e3cc3c9663deec85e26bde7c4c54da05d003b701b4
+- 2026-11-13 12:51: brief selado docs/briefs/099-nenhuma-metrica-simulada-software-architect-16.md 0903c8c33d43385614c4d7ae96b6409c36fafe32c3ed954a97c854735b6ce0ba
+- 2026-11-13 12:54: DONO (literal): "trabalhe com o maximo de paralelismo preciso acabar o backllog". Lote paralelo disparado: E3.136 K-315+K-306 (node-backend-29, wt-k315), E3.137 K-311 (node-backend-30, wt-k311), E3.138 K-305 (node-backend-31, wt-k305), E3.139 K-313+K-307 (react-frontend-26, wt-k313), E3.140 ADR 0027 do K-308 (software-architect-16, wt-k308). O26 (B1) espera a Q-RO-4b do dono. O PR do K-286 (097 E4.13) está barrado pela regra E8: seis decisões do 097 de 12/11 sem confere viram a pergunta Decisão 28 ao dono.

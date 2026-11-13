@@ -45,6 +45,7 @@
 - E4.10 (node-backend): K-283, as demais provas de pessoa à mão nos testes .pg passam ao (resumo).
 - E4.11 (node-backend): K-286, o mapa diário do Apontamento recortado pela Equipe (decisão do (resumo).
 - E4.12 (react-frontend): K-286, parte web: o mapa diário do Apontamento deixa de dizer Não (resumo).
+- E4.13 (tech-lead): PR do K-286 para a develop (portões aprovados em 62a622ab; branch 14 commits atrás), atualização com a develop pelo GitHub e merge com o CI verde e os deltas da junção aprovados.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -77,6 +78,7 @@ DECISÃO DO DONO (2026-11-12 14:37): Decisão 2 (aviso do link antigo com o filt
 DECISÃO DO DONO (2026-11-12 14:51): Decisão 3, PERGUNTA de 2026-11-12 02:31, repassada pelo assistente do app a pedido do dono. ESCOPO+ a conferir: em quais telas o filtro Equipe ainda não pode ser mudado; o ux-designer levanta e vira cartão. → "3a, com uma condicao do dono: o filtro de equipe deve ficar disponivel em TODAS as telas (a equipe escolhida no Resumo continua valendo ao abrir o Tatico e o Fluxo, cada painel mostra a etiqueta da equipe e o botao Limpar filtros, e o filtro de equipe tem de poder ser mudado em todas as telas)"
 DECISÃO DO DONO (2026-11-12 15:50): P-097-9 em parte (anotado no 098): setor do quadro 24 = Escritório de Projetos, do quadro 79 = Marketing e Vendas. Faltam 23, 25, 27, 31 e 35. → "24 e o escritorio de Projetos / 79 e Marketing e Vendas"
 DECISÃO DO DONO (2026-11-12 18:39): Decisão 21 (P-097-9, nomes dos quadros 23, 25, 27, 31 e 35): 21a, o dono abre cada quadro no BusinessMap e passa número e nome; até lá o filtro Setor fica pronto e vazio. → "A"
+PERGUNTA AO DONO (2026-11-13 12:54): "Decisão 28: confirmar como estão as seis decisões do pedido 097 de 12/11, gravadas antes da regra E8 do Forge 0.46.0 (mapa diário recortado pela Equipe, .5 sim; mínimo de pessoas 1c sem piso; aviso do filtro Pessoa 2a; Decisão 3 das telas com Equipe; setores dos quadros 24 e 79; Decisão 21a dos nomes dos quadros). 28a recomendada: confirma todas como estão; 28b: revê uma a uma."
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
