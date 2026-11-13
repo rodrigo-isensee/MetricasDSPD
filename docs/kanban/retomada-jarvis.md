@@ -31,8 +31,13 @@ Este arquivo é para uma sessão nova do Jarvis, que não tem a memória da ante
   - UX (E3.98, revalidação em `docs/ux/099-revisao-d3b.md`, só local);
   - segurança (54ecc788).
 - O QA reprovou 079a492d (A1 a A4); A2 a A4 foram corrigidos na volta.
-- **Em curso na pausa:** E3.100, o delta do QA (qa-engineer-47, wt-d3b-qa), com a linha de base do hash regravada (a8c118f8). Veja o resultado no Histórico ou nos commits da branch.
-- **Próximo:** com o QA aprovado e o CI verde, o PR para a develop (tech-lead), com a linha `teto: excedido, 695 linhas`. Depois do merge, o dono roda `ref:sync-calendario` e `ac:ref-sync` na base real; a Q-099-32 já está respondida.
+- E3.100, o delta do QA (qa-engineer-47), terminou **reprovado**, com o parecer em bef6c665, que é o head atual. A1 a A4 foram resolvidos (hash regravado em a8c118f8; build, banco e rapida verdes).
+- **A6, bloqueante novo:** `web/src/features/coleta/calibracao.test.tsx:163` espera "88,9% · 144 de 162", número do mock antigo. Com 528 min dá "89,6% · 146 de 163", e o check `testes` fica vermelho (run 43405362537). Bug em `docs/qa/bugs/099-d3b-a6-calibracao-numero-fixo.md`.
+- **Próximo:**
+  - Volta 2 com o `forge:react-frontend` na wt-d3b: ajustar a expectativa e rodar o web inteiro, porque `cobertura` para no primeiro pacote que cai.
+  - Antes, avance a wt-d3b para bef6c665 com `git merge --ff-only origin/feature/099-d3b-dia-528`.
+  - Depois, os deltas de review e QA.
+- Com o QA aprovado e o CI verde, o PR para a develop (tech-lead), com a linha `teto: excedido, 695 linhas`. Depois do merge, o dono roda `ref:sync-calendario` e `ac:ref-sync` na base real; a Q-099-32 já está respondida.
 
 ## 4. Fila depois
 - Release: o tech-lead faz CHANGELOG, develop → homolog e o PR homolog → main, que fica aberto para o dono.
