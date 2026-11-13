@@ -142,6 +142,8 @@
 - E3.102 (software-architect): recomendação para a pergunta ao dono sobre as etapas sintéticas D-7 com dia de 8 h (A5 do QA do D3b, ADR 0027).
 - E3.103 (react-frontend): CI vermelho do PR 370, um ramo da web sem cobertura (99,98% de branches, limiar 100%).
 - E3.104 (react-frontend): volta 2 do D3b, A6 do QA: calibracao.test.tsx com o número do mock antigo (dia útil de 528 min).
+- E3.105 (tech-lead): delta do review do D9 depois da E3.103 (f294aeb7).
+- E3.106 (qa-engineer): delta do QA do D9 depois da E3.103 (f294aeb7).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -675,3 +677,6 @@ DECISÃO DO DONO (2026-11-13 07:07): Q-099-32 = A (expediente da Sustentação 0
 - 2026-11-13 07:24: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-21.md ba8609994ce0e91ed6b9575e1fb1a5da43fa31b2aec4ba86d4572c486a95f2c3
 - 2026-11-13 07:25: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-22.md dcb8e5cd5896d9fecf278c248d3eb53e7d2d141131e5477dd2a1bcab8e462ed9
 - 2026-11-13 07:25: Sessão nova do Jarvis (conta nova), retomada pelo retomada-jarvis.md de 07:10, conferido no GitHub: PR 370 em 2e4efd42 com testes vermelho; D3b em bef6c665 com o A6. Em paralelo: E3.103 cobertura do PR 370 (react-frontend-21, wt-d9) e E3.104 volta 2 do D3b, A6 (react-frontend-22, wt-d3b).
+- 2026-11-13 09:20: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-75.md dcf49c73681994b1532bcfc4c9a1fe910b6c23b4c36da439ab313e76b3242f40
+- 2026-11-13 09:20: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-48.md 43dd9e0f6d211b2361168c62b30c436f0d23c4e991fc56edb3ec693512cbc128
+- 2026-11-13 09:21: E3.103 entregue (react-frontend-21): f294aeb7, teste novo em ramos.test.tsx cobre sustentacao.tsx:368 (S12 com excecaoSla nula e sem notas), sem código de produção; lint e typecheck dos alterados verdes; cobertura global da web não confirmada localmente (estação com load 27 a 30), fica com o CI. forge-check entrega: não cumpriu só por escopo de commits antigos do D9 (desde 047f9d60), exceção anotada pela Decisão 24a; PQ-1 ok. Em paralelo: E3.105 delta do review (tech-lead-75, wt-d9) e E3.106 delta do QA (qa-engineer-48, wt-d9-qa). Melhoria vista: o subagente precisou de dangerouslyDisableSandbox para commit, índice da worktree só leitura no sandbox.
