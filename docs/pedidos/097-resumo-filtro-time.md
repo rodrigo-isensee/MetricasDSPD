@@ -46,6 +46,8 @@
 - E4.11 (node-backend): K-286, o mapa diário do Apontamento recortado pela Equipe (decisão do (resumo).
 - E4.12 (react-frontend): K-286, parte web: o mapa diário do Apontamento deixa de dizer Não (resumo).
 - E4.13 (tech-lead): PR do K-286 para a develop (portões aprovados em 62a622ab; branch 14 commits atrás), atualização com a develop pelo GitHub e merge com o CI verde e os deltas da junção aprovados.
+- E4.14 (tech-lead): delta do review do K-286 na junção com a develop (PR 377, cc79d3fb).
+- E4.15 (qa-engineer): delta do QA do K-286 na junção com a develop (PR 377, cc79d3fb), depois do review, na mesma worktree.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -80,6 +82,7 @@ DECISÃO DO DONO (2026-11-12 15:50): P-097-9 em parte (anotado no 098): setor do
 DECISÃO DO DONO (2026-11-12 18:39): Decisão 21 (P-097-9, nomes dos quadros 23, 25, 27, 31 e 35): 21a, o dono abre cada quadro no BusinessMap e passa número e nome; até lá o filtro Setor fica pronto e vazio. → "A" · atributos: confere=seguro; forge=0.46.0; via=Decisão 28 (28a)
 PERGUNTA AO DONO (2026-11-13 12:54): "Decisão 28: confirmar como estão as seis decisões do pedido 097 de 12/11, gravadas antes da regra E8 do Forge 0.46.0 (mapa diário recortado pela Equipe, .5 sim; mínimo de pessoas 1c sem piso; aviso do filtro Pessoa 2a; Decisão 3 das telas com Equipe; setores dos quadros 24 e 79; Decisão 21a dos nomes dos quadros). 28a recomendada: confirma todas como estão; 28b: revê uma a uma."
 DECISÃO DO DONO (2026-11-13 13:40): Decisão 28 = 28a: o dono confirma como estão as seis decisões do pedido 097 de 12/11 (mapa diário recortado pela Equipe; mínimo de pessoas 1c sem piso; aviso do filtro Pessoa 2a; Decisão 3 das telas com Equipe; setores dos quadros 24 e 79; Decisão 21a dos nomes dos quadros) → "A" · atributos: confere=seguro; forge=0.46.0
+PERGUNTA AO DONO (2026-11-13 13:44): "Decisão 29: a regra 27a (PR vai à develop com CI verde e review e QA aprovados no mesmo head quando a única falha da conferência de entrega são pareceres de outros papéis ou arquivos vindos da develop) vale também para os pedidos 097, 102 e 103, e para os próximos? 29a recomendada: sim, para todos os pedidos do projeto até a fábrica corrigir a ferramenta; 29b: só o 099."
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -507,3 +510,5 @@ DECISÃO DO DONO (2026-11-13 13:40): Decisão 28 = 28a: o dono confirma como est
 - 2026-11-12 15:23: Suposição (dono mandou seguir sem esperar): P1 = 5a, o Estratégico fica sem filtro Equipe como exceção declarada, com a nota Não recortado por equipe: projetos envolvem várias equipes; P2 = Catálogo, Dados, Preferências, Ajuda e 404 fora do filtro; P3 = o Apontamento recebe e devolve a equipe (A1, se o slug for o mesmo). muda com: resposta do dono; custo de reverter: baixo (texto e um filtro).
 - 2026-11-13 13:40: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-78.md 1e935c12688b3a640184f3ec97365e02355fba1b2933053c8a5e5049dd600b0a
 - 2026-11-13 13:41: As seis decisões de 12/11 marcadas com confere=seguro via Decisão 28 (28a). Brief do K-286 (tech-lead-78, E4.13) selado; para não esbarrar no hook lento do gh pr create, a abertura do PR e o update-branch vão pelo assistente do app; depois, deltas de review, QA, segurança e UX na junção e merge com CI verde.
+- 2026-11-13 13:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-79.md 8844e5c7e8934cc2def66dada0a756fd8674f72b6905b7cc5ff318a7cc761a36
+- 2026-11-13 13:44: PR 377 (K-286) aberto pelo assistente do app e atualizado com a develop (cc79d3fb), sem conflito. forge-check pr acusa review e QA desatualizados pela junção (.forge/versao); segurança e UX não estão entre os exigidos. forge-check entrega não cumpriu só por pareceres de outros papéis na janela (mesma classe da Decisão 27a, que vale para o 099): pergunta Decisão 29 ao dono. E4.14 delta do review delegado (tech-lead-79, wt-k286); E4.15 QA depois, na mesma worktree.
