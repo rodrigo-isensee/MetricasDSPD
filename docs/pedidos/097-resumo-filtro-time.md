@@ -574,3 +574,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 20:40: E4.32 delta do review do lote do Apontamento aprovado (tech-lead-87, eaa21810, sobre 2ed9e701): A1 e A2 resolvidos, e2e local CT-08 e Outra área 5 verdes, mutante do A2 morto, CI do push success (run 43527382755; e2e pulado no push, roda no PR). A3: linha teto no corpo do PR. E4.30 QA delegado na mesma worktree, commitando também o parecer de UX.
 - 2026-11-13 20:41: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-50.md cf52dac1dbc6b2f61ae7dc7305cba2d83e4c25ebf4ce25104fcf7ec4e6133de9
 - 2026-11-13 20:42: E4.30 QA do lote do Apontamento delegado (qa-engineer-50, worktree 052c, eaa21810).
+- 2026-11-13 20:50: E4.33 delta do review do L10a aprovado (tech-lead-88, f67c685b, sobre b8894efe): A4 fechado sem ciclo; CI do b8894efe (run 43528540695) success com lint; e2e e perf só no PR. Sobra o A3 para o brief do L10b. E4.28 QA da junção delegado.
+- 2026-11-13 20:50: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-51.md 9173bf4f60319d97b2a6bf9e84161635f1f182cd0025aa2bd73dbac4018e8aaa
+- 2026-11-13 20:51: E4.28 QA da junção do L10a delegado (qa-engineer-51, worktree 052h, f67c685b).
