@@ -190,6 +190,8 @@
 - E3.150 (tech-lead): review do lote K-313 e K-307 (a6dad0fd).
 - E3.151 (qa-engineer): QA do lote K-313 e K-307, depois do review, na mesma worktree.
 - E3.153 (react-frontend): volta 1 do lote K-313 e K-307, A1 do review: tokens.test.ts lê o tema claro no caso do escuro.
+- E3.154 (tech-lead): PR do K-305 para a develop e merge com o CI verde (portões review, segurança e QA aprovados).
+- E3.155 (tech-lead): delta do review do lote K-313 e K-307 depois da volta 1 (c5ef6835).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -831,3 +833,6 @@ ORDEM DO DONO (2026-11-13 12:58): repassado pelo assistente do app: até 18:00, 
 - 2026-11-13 13:22: E3.145 segurança do K-311 aprovada (security-engineer-17, c16c31e0; A1 recomendado: esquemas.ts:10 ainda põe o prefixo inválido na mensagem pela migração via cli.ts:9, vira cartão). E3.146 QA do K-311 selado (qa-engineer-59) e segurado: slice em 12,9 GB com o pronto do QA do K-315 rodando, acima do teto de 9 GB do dono até as 18h.
 - 2026-11-13 13:24: entrega conferida c5ef6835bfe3929d7ce253aec41458b196938e23
 - 2026-11-13 13:24: E3.153 volta 1 do K-313+K-307 entregue e conferida (react-frontend-27, c5ef6835): bloco() ancorado na linha do seletor, caso novo da âncora, mutação de contraste 1:1 no escuro derruba o teste; sem mudar cor. Commit sem as linhas de atribuição (forma de uma linha aceita pelos hooks). Delta do review e QA seguram por memória (slice 11,1 GB).
+- 2026-11-13 13:25: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-92.md 7445e628e958cde6e98c9ad0600a3dfd4d56346b9bc8c74ff8ab8e227adac132
+- 2026-11-13 13:26: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-91.md b38db52ddf358022af6d38910386b7f3c7bdc08856c0e4675a18a2780924839c
+- 2026-11-13 13:26: E3.143 QA do K-305 aprovado (qa-engineer-58, 97288b93): 0 bugs, 4 mutantes mortos, CI do código verde; A1 da segurança (frase de acelerato-listas.md:32) segue recomendado. Portões do K-305 completos; wt-k305 removida (slice de 11,1 para 6,9 GB). Delegados: E3.154 PR e merge do K-305 (tech-lead-91), E3.146 QA do K-311 (qa-engineer-59, wt-k311), E3.155 delta do review do K-313+K-307 (tech-lead-92, wt-k313); segue o QA do K-315 com o pronto (qa-engineer-57).
