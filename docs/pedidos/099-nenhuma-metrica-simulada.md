@@ -161,6 +161,7 @@
 - E3.121 (security-engineer): revalidação de segurança do K-294 (A1 da segurança do L2d), depois de vaga de memória.
 - E3.122 (tech-lead): PR do K-304 para a develop e merge com CI verde.
 - E3.123 (tech-lead): PR do K-294 para a develop e merge com CI verde.
+- E3.124 (node-backend): volta 1 do K-304, cobertura do server abaixo de 100% no PR 372.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -737,3 +738,5 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:19: E3.120 QA do K-294 aprovado (qa-engineer-52) em 8d916152, parecer em 6775f2f5: 0 bugs; build real com sem-mock G1 ok; G1 e G2 por mutação vermelhas; A1 recomendado (mesmo do review: fixture para o includes data/mock). Falta a E3.121 (segurança) para o PR.
 - 2026-11-13 10:25: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-81.md 6afc1900399888796e5d6a0e1102e41660a396d26ada757d01da4789139a7c4f
 - 2026-11-13 10:25: E3.121 segurança do K-294 aprovada (security-engineer-15), parecer em d8787e90: A1 do L2d fechado; novo A1 recomendado (fixture do includes data/mock e new SharedWorker, sem caminho de ataque porque a G1 barra o mock no build api). Portões do K-294 completos; E3.123 PR e merge com o tech-lead (tech-lead-81, wt-k294). wt-k294-rv removida. ERRO-JARVIS: o gerador do lote 44 gravou duas linhas E3.122 duplicadas para o K-294; corrigido para uma E3.123. Melhoria vista: docs/security/_modelo.md citado pelo papel não existe na branch.
+- 2026-11-13 10:27: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-28.md c9a6921996b0b9cf0e0ffc449f83bc4827c3f723a0348b90b4ea338a81c4ed55
+- 2026-11-13 10:27: E3.122: PR 372 do K-304 aberto pelo tech-lead-80, sem merge: check testes vermelho em 4f6b947d, cobertura do server 99,97/99,94/99,86% (limiar 100%); carregarConfigColetaAcelerato só é exercida por subprocesso. Volta 1 ao autor: E3.124 (node-backend-28, wt-k304), com o A1 do QA (mutantes) e o A3 do review. Recomendados viram K-311 (A1 e A2 do review, A2 do QA), K-312 (ferramentas de segurança ausentes) e K-313 (A1 do K-294). ERRO de processo: os três portões aprovaram sem ver o CI verde do head (o QA rodou só o arquivo novo, sem cobertura); Melhoria vista: o portão só aprova com o CI verde do head ou com a cobertura do autor citada no PQ.
