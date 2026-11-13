@@ -204,6 +204,7 @@
 - E3.165 (security-engineer): segurança do K-308 (gatilho banco e server/package.json: comando ac:reprojetar-etapas com a credencial do migrador), em paralelo ao review, parecer sem commit.
 - E3.166 (qa-engineer): QA do K-308 (58f4f927), depois do review, na mesma worktree; commita também o parecer de segurança.
 - E3.167 (tech-lead): delta do review do K-308 depois da volta 1 (21548809).
+- E3.168 (node-backend): K-318, regra de lint no server que barra o import da raiz de @metricas-dspd/metricas fora de modulos/metricas (ADR 0013 §9), branch fix/k318-lint-raiz-metricas.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -890,3 +891,5 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 - 2026-11-13 20:44: E3.167 delta do review do K-308 aprovado (tech-lead-97, 24459ee2, sobre 21548809): A1 a A4 resolvidos, mutante do import morto, CI do head (run 43528237730) todo verde inclusive testes com os .pg; A5 linha teto no PR. E3.166 QA delegado na mesma worktree, commitando também o parecer de segurança.
 - 2026-11-13 20:45: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-62.md b9401bf1f45fd9caa6e9be7af617d185eea6821fa6029eef9ac1f7fee3b17b04
 - 2026-11-13 20:45: E3.166 QA do K-308 delegado (qa-engineer-62, worktree 052g, 24459ee2).
+- 2026-11-13 20:48: Cartões novos no quadro: K-318 (lint barra a raiz de @metricas-dspd/metricas fora de modulos/metricas, melhoria vista no review do K-308), K-319 (bug baixo K317-001 e A1 do review do K-317) e K-320 (A3 da revisão do L3). E3.168 K-318 delegada (branch fix/k318-lint-raiz-metricas de e5092e05, worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041).
+- 2026-11-13 20:49: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-36.md 4d6bce8fab0d8cda39f00c81b33a7dffda85985975456edddaaddb8d87669d4a
