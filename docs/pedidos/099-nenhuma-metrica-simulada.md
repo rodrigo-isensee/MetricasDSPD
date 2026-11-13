@@ -900,3 +900,4 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 - 2026-11-13 20:53: E3.168 K-318 entregue e conferido (node-backend-36, 762bc4ac): no-restricted-imports com o nome exato @metricas-dspd/metricas em todos os blocos fora de modulos/metricas, bloco novo para seed e mocks; import type também barrado (a ADR 0013 §9 não abre exceção); ExtensoesMetricas reexportado pelo index do módulo de métricas; teste fronteira-eslint.test.ts com 12 casos; lint e tsc do server verdes. Classe N: E3.169 review agora, E3.170 QA depois.
 - 2026-11-13 20:53: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-98.md 4a3e6add4ee5abd97f422fc3a98658a74484b68e10c3bf284dd93f6011bfc3a8
 - 2026-11-13 20:54: E3.169 review do K-318 delegado (tech-lead-98, worktree MetricasDSPD-041, 762bc4ac).
+- 2026-11-13 20:57: Assistente do app abriu o PR 389 (K-308), na fila de merge depois do 388.
