@@ -872,3 +872,11 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-13T12:06:55-03:00 | K-304 | Em andamento | Pronto | merge na develop ou decisão do dono, 13/11 · custo total: 77924436 tokens |
 | 2026-11-13T12:07:23-03:00 | K-255 | Em andamento | Pronto | merge na develop ou decisão do dono, 13/11 · custo total: 1902423218 tokens |
 | 2026-11-13T12:07:39-03:00 | K-310 | Entrada | Pronto | merge na develop ou decisão do dono, 13/11 · custo total: lacuna |
+| 2026-11-13T15:48:31-03:00 | K-305 | Entrada | Pronto | PR 375 na develop. · custo total: lacuna |
+| 2026-11-13T15:48:31-03:00 | K-311 | Entrada | Pronto | PR 376 na develop. · custo total: lacuna |
+| 2026-11-13T15:48:32-03:00 | K-315 | Entrada | Pronto | PR 378 na develop (lote com K-306). · custo total: lacuna |
+| 2026-11-13T15:48:32-03:00 | K-306 | Entrada | Pronto | PR 378 na develop (lote com K-315). · custo total: lacuna |
+| 2026-11-13T15:48:32-03:00 | K-316 | Entrada | Pronto | PR 379 na develop. · custo total: lacuna |
+| 2026-11-13T15:48:33-03:00 | K-313 | Entrada | Pronto | PR 380 na develop (lote com K-307). · custo total: lacuna |
+| 2026-11-13T15:48:33-03:00 | K-307 | Entrada | Pronto | PR 380 na develop (A2 e BAIXO-1; A1 do QA, A3 e A4 do review do D9 ficam fora). · custo total: lacuna |
+| 2026-11-13T15:48:34-03:00 | K-286 | Entrada | Pronto | PR 377 na develop (decisão 1c e Decisão 28a). · custo total: lacuna |
