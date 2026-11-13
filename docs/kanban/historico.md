@@ -869,3 +869,6 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-13T10:02:57-03:00 | K-304 | Entrada | Em andamento | próximo lote proposto pelo agile-coach (E3.110), independente dos PRs 370 e 371 |
 | 2026-11-13T10:02:57-03:00 | K-294 | Entrada | Em andamento | próximo lote proposto pelo agile-coach (E3.110), independente dos PRs 370 e 371 |
 | 2026-11-13T10:48:28-03:00 | K-294 | Em andamento | Pronto | PR 373 mesclado na develop (28bf8a14), portões review, QA e segurança aprovados · custo total: 40018969 tokens |
+| 2026-11-13T12:06:55-03:00 | K-304 | Em andamento | Pronto | merge na develop ou decisão do dono, 13/11 · custo total: 77924436 tokens |
+| 2026-11-13T12:07:23-03:00 | K-255 | Em andamento | Pronto | merge na develop ou decisão do dono, 13/11 · custo total: 1902423218 tokens |
+| 2026-11-13T12:07:39-03:00 | K-310 | Entrada | Pronto | merge na develop ou decisão do dono, 13/11 · custo total: lacuna |
