@@ -57,6 +57,8 @@
 - E4.22 (qa-engineer): delta do QA do L8a na junção (PR 383), depois do review, na mesma worktree.
 - E4.23 (tech-lead): delta do review do L9 na junção (PR 384, 6f35a213).
 - E4.24 (qa-engineer): delta do QA do L9 na junção (PR 384), depois do review, na mesma worktree.
+- E4.27 (tech-lead): delta do review do L10a na junção com a develop (91403ece; conflitos em 4 arquivos do domínio do BusinessMap).
+- E4.28 (qa-engineer): delta do QA do L10a na junção (91403ece), depois do review, na mesma worktree.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -542,3 +544,6 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 19:57: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-29.md d6e96b6a75fc7b48c360a752b3db54f02bba5539fd7e29ef328b5c537a5edd5d
 - 2026-11-13 19:57: brief selado docs/briefs/097-resumo-filtro-time-node-backend-29.md d67da6d2c09125665f912b0a1ce03de03c1a219a5776f725d19e42c514c0ec49
 - 2026-11-13 19:58: Retomada depois da queda da sessão (13/11 19:46). PRs 383 (L8a) e 384 (L9) mesclados na develop às 22:40Z (e5092e05). E4.18 redelegada (react-frontend-29) da branch local fix/k303-vazio-apontamento (K-303 df849861 e K-302 38728ce2 salvos; falta K-289), worktree /home/rodrigoisensee/MetricasDSPD-052c. E4.20 L10a redelegada (node-backend-29) na worktree /home/rodrigoisensee/MetricasDSPD-052h (53da301f). L8b depois do L10a, volta ao autor com a develop nova.
+- 2026-11-13 20:05: E4.20 L10a entregue (node-backend-29, 91403ece): prettier e junção com a develop, 4 conflitos resolvidos com os dois lados (setores do L10a, prioridade_severidade do C8a); format, lint e typecheck dos alterados verdes, server 2123 testes com cobertura 100%. forge-check entrega não cumpriu só por arquivos vindos da develop na junção (docs/api) e pareceres de outros papéis (docs/qa, docs/reviews): regra 27a pela Decisão 29a. E4.27 delta do review da junção delegado; E4.28 QA depois; abertura do PR pedida ao assistente do app para o CI rodar em paralelo.
+- 2026-11-13 20:05: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-85.md a357ae5a46d81743478bc04e86a5436a9e72b083ec63e1d658bafd908f2ca74d
+- 2026-11-13 20:06: E4.27 delta do review do L10a delegado (tech-lead-85, worktree /home/rodrigoisensee/MetricasDSPD-052h, 91403ece).
