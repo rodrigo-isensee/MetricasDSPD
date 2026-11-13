@@ -868,3 +868,4 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-13T10:01:24-03:00 | K-268 | Entrada | Pronto | conciliação do quadro com o GitHub (E3.110, agile-coach): já mesclado; o quadro ficou sem atualização desde 2026-11-11 12:22, hora real do merge no PR da Obs. · custo total: 1532818292 tokens |
 | 2026-11-13T10:02:57-03:00 | K-304 | Entrada | Em andamento | próximo lote proposto pelo agile-coach (E3.110), independente dos PRs 370 e 371 |
 | 2026-11-13T10:02:57-03:00 | K-294 | Entrada | Em andamento | próximo lote proposto pelo agile-coach (E3.110), independente dos PRs 370 e 371 |
+| 2026-11-13T10:48:28-03:00 | K-294 | Em andamento | Pronto | PR 373 mesclado na develop (28bf8a14), portões review, QA e segurança aprovados · custo total: 40018969 tokens |

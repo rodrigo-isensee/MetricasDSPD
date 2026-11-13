@@ -166,6 +166,8 @@
 - E3.126 (qa-engineer): delta do QA do K-304 depois da volta 1 (f77f3545).
 - E3.127 (react-frontend): volta 3 do D3b, e2e SUS-05/14 vermelho no PR 371: alvos do S1 em dias úteis exibidos com o dia de 8 h sobre prazo gravado com 8 h 48.
 - E3.128 (tech-lead): merge do PR 372 (K-304) na develop com o CI todo verde no head.
+- E3.129 (tech-lead): delta do review do D3b depois da volta 3 (133c444f).
+- E3.130 (qa-engineer): delta do QA do D3b depois da volta 3 (133c444f), com o e2e do PR 371 verde.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -753,3 +755,6 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:41: E3.126 delta do QA do K-304 aprovado (qa-engineer-53) em f77f3545, parecer em 7c907407: os dois mutantes do A1 morrem; check testes verde nas duas execuções do head f77f3545; e2e pendente; A2 segue no K-311.
 - 2026-11-13 10:44: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-83.md 6dcb0e98fec315818d07e1bd8475da52cc4a4c37b2e9a730ef9980fefa43ca0c
 - 2026-11-13 10:44: E3.125 delta do review do K-304 aprovado (tech-lead-82) em f77f3545, parecer em 7c81ee96, com o check testes verde no head. Portões do K-304 completos de novo; E3.128 merge do PR 372 com o tech-lead (tech-lead-83) quando o CI do head 7c81ee96 fechar verde. wt-k304-rv removida. Melhoria vista: a skill esperar-estado sugere XDG_CACHE_HOME com TMPDIR, que o hook barra; o brief gerar cita docs/fechamento-integrador.md como se fosse do projeto.
+- 2026-11-13 10:48: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-84.md 19321376f2c367479e8f954eddf35a31b0503e6e1346e8a01af4bfcd5802d47d
+- 2026-11-13 10:48: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-54.md 9e597cf2f8be01c3e9918326f44a2008008133f7690446d75ba7402d2c4089c2
+- 2026-11-13 10:48: E3.123: PR 373 (K-294) mesclado na develop pelo tech-lead-81, squash travado em d8787e90, commit 28bf8a14; recomendados no K-313. wt-k294 removida. A develop andou: PR 371 (D3b) e PR 372 (K-304) ficam atrás; update-branch dos dois pedido ao assistente do app antes dos deltas do D3b (E3.129 e E3.130 esperam o head novo) e do merge do K-304 (E3.128). E3.127 volta 3 do D3b entregue (react-frontend-24, 133c444f): mock da web usava CALENDARIO_PADRAO no Acelerato; teste novo falha antes; conferência de entrega não cumpriu pela janela com pareceres de outros papéis (exceção da 26a). Regra J2 de exibição (P1 a P3 em h, P4 e P5 em dias) mantida; primeiro atendimento P4 sai 0,5 dia útil: vira K-314 para o UX. Melhoria vista: hook R-CONTRIB recusa gh pr merge pelo número e aceita só pela branch.
