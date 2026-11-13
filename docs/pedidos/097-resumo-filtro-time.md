@@ -59,6 +59,9 @@
 - E4.24 (qa-engineer): delta do QA do L9 na junção (PR 384), depois do review, na mesma worktree.
 - E4.27 (tech-lead): delta do review do L10a na junção com a develop (91403ece; conflitos em 4 arquivos do domínio do BusinessMap).
 - E4.28 (qa-engineer): delta do QA do L10a na junção (91403ece), depois do review, na mesma worktree.
+- E4.29 (tech-lead): review do lote do Apontamento (K-303, K-302, K-289) na branch fix/k303-vazio-apontamento (66a11117).
+- E4.30 (qa-engineer): QA do lote do Apontamento (66a11117), depois do review, na mesma worktree.
+- E4.31 (ux-designer): revisão da interface do lote do Apontamento (K-303 e K-289), em paralelo ao review.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -547,3 +550,7 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 - 2026-11-13 20:05: E4.20 L10a entregue (node-backend-29, 91403ece): prettier e junção com a develop, 4 conflitos resolvidos com os dois lados (setores do L10a, prioridade_severidade do C8a); format, lint e typecheck dos alterados verdes, server 2123 testes com cobertura 100%. forge-check entrega não cumpriu só por arquivos vindos da develop na junção (docs/api) e pareceres de outros papéis (docs/qa, docs/reviews): regra 27a pela Decisão 29a. E4.27 delta do review da junção delegado; E4.28 QA depois; abertura do PR pedida ao assistente do app para o CI rodar em paralelo.
 - 2026-11-13 20:05: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-85.md a357ae5a46d81743478bc04e86a5436a9e72b083ec63e1d658bafd908f2ca74d
 - 2026-11-13 20:06: E4.27 delta do review do L10a delegado (tech-lead-85, worktree /home/rodrigoisensee/MetricasDSPD-052h, 91403ece).
+- 2026-11-13 20:12: E4.18 entregue (react-frontend-29, 66a11117): develop trazida sem conflito (c8a334af); K-303 conferido contra CA-1 a CA-12 (vazio-e-mapa.test.tsx, um teste por CA); K-302 mantido; K-289 com A1 (aviso Pessoa retirada, decisão 2a), A2 (nota Outra área) e A4 (Capacidade mensal total do recorte), mutação à mão morta; A3, A5 e A6 não feitos (UX marca sem ação imediata). Web 1618 testes, branches 100%. forge-check entrega não cumpriu por e2e/tests/apontamento-qa.spec.ts (2 linhas, fora do declarado no brief, arquivo do próprio autor): o review avalia. Classe N: review e QA no mesmo head; UX pela mudança de interface. E4.29 review e E4.31 UX em paralelo; E4.30 QA depois.
+- 2026-11-13 20:13: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-86.md 0e71a09f7c1092a35070b2f402ff1a68afcd2483c593f98baf4d7c5e3ee763af
+- 2026-11-13 20:13: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-15.md 691ea8a4ab14cf8a0da4f1d4cd56c4966f19b57e4176238c1985e64163d2b601
+- 2026-11-13 20:13: E4.29 review (tech-lead-86) e E4.31 revisão de UX (ux-designer-15) do lote do Apontamento delegados em paralelo, worktree /home/rodrigoisensee/MetricasDSPD-052c, head 66a11117. Instrução de recursos corrigida: pgrep -a node em vez de pgrep -af (o padrão casava com a linha do bwrap do sandbox, melhoria vista do react-frontend-29).
