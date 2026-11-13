@@ -194,6 +194,11 @@
 - E3.155 (tech-lead): delta do review do lote K-313 e K-307 depois da volta 1 (c5ef6835).
 - E3.156 (tech-lead): PR do K-311 para a develop e merge com o CI verde (portões review, segurança e QA aprovados).
 - E3.157 (node-backend): PR 378 (K-315) vermelho no check rapida (pnpm run lint) no head 4ccfb74a, depois da atualização com a develop.
+- E3.158 (tech-lead): delta do review do K-313+K-307 na junção com a develop (PR 380, 8c92543d).
+- E3.159 (qa-engineer): delta do QA do K-313+K-307 na junção (PR 380, 8c92543d), depois do review, na mesma worktree.
+- E3.160 (tech-lead): delta do review do K-315+K-306 (PR 378, 33edc8d5).
+- E3.161 (security-engineer): delta da segurança do K-315+K-306 (PR 378, 33edc8d5).
+- E3.162 (qa-engineer): delta do QA do K-315+K-306 (PR 378, 33edc8d5), depois do review, com o pronto.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -850,3 +855,9 @@ ORDEM DO DONO (2026-11-13 12:58): repassado pelo assistente do app: até 18:00, 
 - 2026-11-13 14:04: PR 375 (K-305) mesclado na develop pelo assistente do app. PRs 376 (K-311), 377 (K-286) e 378 (K-315) ficam atrás da develop.
 - 2026-11-13 14:08: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-32.md 505989871cfc95065aa48ef56d00e2c572b657139a14b82346ee7b4ef288c392
 - 2026-11-13 14:08: PRs 375 (K-305, b2ce48ef) e 376 (K-311, 17db4b8b) mesclados na develop pelo assistente do app. PR 378 (K-315) atualizado (4ccfb74a) e vermelho no check rapida, passo pnpm run lint: provável erro de lint do server vindo da develop, que o lint novo agora pega. Prioridade 1: E3.157 (node-backend-32, wt-k315). PR 377 (K-286) em c5edfbd9 com E4.17 review (tech-lead-80) e E4.15 QA (qa-engineer-49) em curso.
+- 2026-11-13 14:10: PR 379 (K-316, head f8a237be) e PR 380 (K-313+K-307, head e4189cf8) abertos pelo assistente do app, sem mesclar.
+- 2026-11-13 14:13: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-94.md 91c4de2b5055fe22e1b63314240ae8b2cbd7e6ef26a90087578b38368903ba80
+- 2026-11-13 14:13: entrega conferida 33edc8d5b2c99ce5a8c4086af501a6910bb26f0f
+- 2026-11-13 14:14: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-95.md 2e851e4dad7d35f7d54ab53a681cd140749f4de9e87b74a23e3c94e61ae08b36
+- 2026-11-13 14:14: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-19.md a710f80144245edaff690d7dc09ddd78562a360e33c1925806f99e4c78256d26
+- 2026-11-13 14:14: E3.157 entregue e conferida (node-backend-32, 33edc8d5): lint do PR 378 corrigido, dois no-unused-vars em coleta-nomes-env.test.ts:92 vindos da develop; lint da raiz, tsc e 16 testes verdes. Deltas da junção em paralelo: E3.160 review (tech-lead-95, wt-k315), E3.161 segurança (security-engineer-19, wt-k315s), E3.162 QA depois. PRs 379 e 380 atualizados pelo assistente do app (583fe644, 8c92543d): E1.9 review do K-316 (pedido 102, tech-lead-4, wt-k316b) e E3.158 review do K-313 (tech-lead-94, wt-k313b) em curso. Seis agentes antes das 18h, todos leves (slice em cerca de 8 GB).
