@@ -160,6 +160,7 @@
 - E3.120 (qa-engineer): QA do K-294 (8d916152).
 - E3.121 (security-engineer): revalidação de segurança do K-294 (A1 da segurança do L2d), depois de vaga de memória.
 - E3.122 (tech-lead): PR do K-304 para a develop e merge com CI verde.
+- E3.123 (tech-lead): PR do K-294 para a develop e merge com CI verde.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -733,3 +734,6 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:18: E3.115 QA da junção do D3b aprovado (qa-engineer-51) em 1e02c83e, parecer em 2edeac4a, com a condição de o e2e-parte do PR 371 fechar verde: server 227, contratos 218, web complementares 317, sem achado novo. Head do PR 371 = 2edeac4a (só pareceres depois de 9cc74987). Merge pela 26a quando o CI fechar todo verde. Melhoria vista: o brief devia dizer que parecer só se grava por Edit ou Write e que heredoc com git na mesma chamada é barrado.
 - 2026-11-13 10:19: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-15.md ce7a2983e4a422b9f15c6f2963c3d42249b5e41c5aa6fe71a82adc878f023419
 - 2026-11-13 10:19: E3.119 review do K-294 aprovado (tech-lead-79) em 8d916152, parecer em a33111c1: os quatro achados do review do L2d e o A1 da segurança fechados, mutantes à mão mortos (crase e Worker), fileURLToPath provado em pasta com espaço e acento; A1 recomendado (ramo includes data/mock sem fixture). E3.121 revalidação de segurança delegada (security-engineer-15, wt-k294-rv). Melhoria vista: hook barra crase ou heredoc ao lado de git commit e mutantes inline com sed.
+- 2026-11-13 10:19: E3.120 QA do K-294 aprovado (qa-engineer-52) em 8d916152, parecer em 6775f2f5: 0 bugs; build real com sem-mock G1 ok; G1 e G2 por mutação vermelhas; A1 recomendado (mesmo do review: fixture para o includes data/mock). Falta a E3.121 (segurança) para o PR.
+- 2026-11-13 10:25: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-81.md 6afc1900399888796e5d6a0e1102e41660a396d26ada757d01da4789139a7c4f
+- 2026-11-13 10:25: E3.121 segurança do K-294 aprovada (security-engineer-15), parecer em d8787e90: A1 do L2d fechado; novo A1 recomendado (fixture do includes data/mock e new SharedWorker, sem caminho de ataque porque a G1 barra o mock no build api). Portões do K-294 completos; E3.123 PR e merge com o tech-lead (tech-lead-81, wt-k294). wt-k294-rv removida. ERRO-JARVIS: o gerador do lote 44 gravou duas linhas E3.122 duplicadas para o K-294; corrigido para uma E3.123. Melhoria vista: docs/security/_modelo.md citado pelo papel não existe na branch.
