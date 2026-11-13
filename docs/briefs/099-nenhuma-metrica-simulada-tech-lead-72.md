@@ -18,7 +18,7 @@ PR 370 (D9, feature/099-d9-s12-volume): o CI do head 74b159cf ficou vermelho (fo
 - docs/pedidos/099-nenhuma-metrica-simulada.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
 
 ## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
-- decisões: pedido 099-nenhuma-metrica-simulada até f25794c79de727853d514b867b6b37f6d9429eab5bfdb59858c68d094fab751b (32 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/099-nenhuma-metrica-simulada.md; valem todas, leia-as nas fontes)
+- decisões: pedido 099-nenhuma-metrica-simulada até 706e5bbacbff68d00df843bdc2038155a5c2ae61b097b3b5e6c7b7da91a9eb49 (32 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/099-nenhuma-metrica-simulada.md; valem todas, leia-as nas fontes)
 - ADRs citadas no pedido (valem como as decisões): ADR 0030, ADR 0023, ADR 0026, ADR 0028, ADR 0027, ADR 0020
 - paralelo na mesma branch: parecer, lê a branch sem escrever nela (Z10)
 

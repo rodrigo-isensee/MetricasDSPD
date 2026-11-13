@@ -20,6 +20,7 @@
 ## Entrada (backlog: cartões com dependência aberta)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
 |---|---|---|---|---|---|---|
+| K-308 | [metricas+server] Decisão 25 = 25a: etapas sintéticas D-7 do Acelerato montadas com o dia de 8 h 48 (CALENDARIO_SUSTENTACAO_PADRAO), comando para reprojetar os chamados já projetados, versão nova do critério D-7 e marca T2.6 no S1, S4, S9, S10 e EI (docs/analises/099-d7-dia-util.md); depende do D3b na develop | 099 | forge:node-backend | 2026-11-13 | 2026-11-13 | revisão da ADR 0027 pelo arquiteto |
 | K-307 | [web/server] Seguimento do D9: A2 a A5 do review (texto reserva da nota do S12 sem teste e outros), A1 do QA (e2e do ramo sem fonte só se houver stub de API), BAIXO-1 da UX (contraste de text-atencao em cobertura-S12) | 099 | forge:react-frontend | 2026-11-12 | 2026-11-12 23:40 | recomendados do PR 370 |
 | K-306 | [businessmap] Seguimento do C8a: teste .pg do projetor com o caminho de priority no staging até dim_card.severidade (projetor.ts:72) | 099 | forge:node-backend | 2026-11-12 | 2026-11-12 23:25 | A1 recomendado do QA do PR 369 |
 | K-304 | [server] Coleta e diagnósticos dizem os NOMES das variáveis de ambiente ausentes (nunca os valores) em vez de erro-interno (server/src/entradas/coleta.ts:37); o dono rodou a coleta numa worktree sem .env e só viu erro-interno | 099 | forge:node-backend | 2026-11-12 | 2026-11-12 22:35 | pedido do dono pelo assistente do app; segurança: só nomes |

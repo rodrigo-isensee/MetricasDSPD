@@ -6,11 +6,11 @@ Etapa: qa   Cobre: E3.95
 Revisar-sha: d9abb3098b9a958e18c4438250baea8f93a5005e
 
 ## Objetivo
-PR 370 (D9, feature/099-d9-s12-volume): o CI do head 74b159cf ficou vermelho (format:check em packages/metricas/src/acelerato/s12.ts; web/src/features/coleta/origem.test.tsx esperando o S12 sem dado real). A correção E3.93 (d9abb309) rodou prettier em s12.ts e passou o S12 à lista dos reais no teste, sem código de produção. O forge-check avisa que a versão 0.45.5 está atrás do repositório; a atualização é do dono, de manhã.
+PR 370 (D9, feature/099-d9-s12-volume): o CI do head 74b159cf ficou vermelho (format:check em s12.ts; web/src/features/coleta/origem.test.tsx esperando o S12 sem dado real). A correção E3.93 (d9abb309) rodou prettier em s12.ts e passou o S12 à lista dos reais no teste, sem código de produção.
 
 ## Entregar
 - "E3.95 (qa-engineer): revalidação por d…" (E3.95)
-- (E3.95) Na worktree destacada /tmp/claude-1000/wt-d9-qa (node_modules reais): leia só forge-check parecer delta docs/qa/099-d9-s12-volume.md, rode os testes tocados e revalide o parecer. Se o push for recusado por não ser avanço: git fetch origin, git rebase origin/feature/099-d9-s12-volume e envie de novo (nunca amend, reset nem force). Recursos: um lint ou uma suíte por vez; só scripts/lint-alterados.sh e scripts/typecheck-alterados.sh, nunca eslint ou typecheck inteiros; nunca pronto, vitest e eslint ao mesmo tempo. Commit e push: env PATH=/home/rodrigoisensee/.nvm/versions/node/v24.22.1/bin:/usr/local/bin:/usr/bin:/bin git push origin HEAD:refs/heads/feature/099-d9-s12-volume; sem push -u, checkout -b nem git config.
+- (E3.95) Em /tmp/claude-1000/wt-d9-qa (destacada): leia só forge-check parecer delta docs/qa/099-d9-s12-volume.md, rode os testes tocados e revalide o parecer. Se o push for recusado por não ser avanço: git fetch origin, git rebase origin/feature/099-d9-s12-volume e envie de novo (nunca amend, reset nem force). Recursos: um lint ou uma suíte por vez; só scripts/lint-alterados.sh e scripts/typecheck-alterados.sh, nunca eslint ou typecheck inteiros; nunca pronto, vitest e eslint ao mesmo tempo. Commit e push: env PATH=/home/rodrigoisensee/.nvm/versions/node/v24.22.1/bin:/usr/local/bin:/usr/bin:/bin git push origin HEAD:refs/heads/feature/099-d9-s12-volume; sem push -u, checkout -b nem git config.
 - (E1) (E2) (E4) Nada aqui.
 
 ## Ler
@@ -18,7 +18,7 @@ PR 370 (D9, feature/099-d9-s12-volume): o CI do head 74b159cf ficou vermelho (fo
 - docs/pedidos/099-nenhuma-metrica-simulada.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
 
 ## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
-- decisões: pedido 099-nenhuma-metrica-simulada até f25794c79de727853d514b867b6b37f6d9429eab5bfdb59858c68d094fab751b (32 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/099-nenhuma-metrica-simulada.md; valem todas, leia-as nas fontes)
+- decisões: pedido 099-nenhuma-metrica-simulada até 706e5bbacbff68d00df843bdc2038155a5c2ae61b097b3b5e6c7b7da91a9eb49 (32 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/099-nenhuma-metrica-simulada.md; valem todas, leia-as nas fontes)
 - ADRs citadas no pedido (valem como as decisões): ADR 0030, ADR 0023, ADR 0026, ADR 0028, ADR 0027, ADR 0020
 - paralelo na mesma branch: parecer, lê a branch sem escrever nela (Z10)
 

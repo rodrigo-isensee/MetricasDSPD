@@ -44,6 +44,24 @@ O dia útil de 8 h 48 só aparece ao abrir a nota. Como P4 e P5 estão em dias �
 - S10: `fmtHU` com 2 casas e legenda do histograma "horas úteis" coerentes; sem mudança de contrato. `lido`.
 - Nenhuma regra de métricas proibidas afetada; BusinessMap e Acelerato continuam separados na leitura (a Ajuda deve dizer isso, A3).
 
+## Revalidação (E3.98)
+
+Feita em 2026-11-13, só leitura do worktree `/tmp/claude-1000/wt-d3b-qa` (head 079a492d). Itens `lido` (código e testes; nada executado nem medido).
+
+**Veredito: aprovada.** A1 a A5 aplicados; nenhum achado novo.
+
+| Achado | Estado | Evidência (lido) |
+|---|---|---|
+| A1 S9 com 8 h fixas | Aplicado | `complementares/sustentacao.tsx:14,178,220-221` usam `fmtHU` de `sustentacao/formatar.ts`; legenda "Horas úteis em Pendente..." (l.168); `fmtHorasUteis` não existe mais em `web/src` (grep sem ocorrência). Teste `fmtHU(26.4)` = "26,4 h úteis" (`sustentacao.test.tsx:34`) e `complementares/ramos.test.tsx:295` |
+| A2 arredondamento do alvo P4 | Aplicado | `sustentacao/formatar.ts:15-16`: 2 casas, sem zeros sobrando; usado em alvo, P50, P85, P95 e média do S1 (`CartaoS1.tsx:105-109`). Testes: "0,45 dia útil" e "10 dias úteis" (`sustentacao.test.tsx:22-23`, `ramos.test.tsx:64-65`) |
+| A3 notas e Ajuda | Aplicado | `notas.ts:9` e `AjudaPage.tsx:99-101` com o texto proposto, incluindo a diferença 8 h (fluxo) e 8 h 48 min (Sustentação); teste CA-4 em `preferencias.test.tsx:543-547` |
+| A4 comentário | Aplicado | `fmtHorasUteis` e o comentário "8 h = 1 dia" removidos de `lib/formatar.ts`; o comentário de `sustentacao/formatar.ts:11` cita `horasPorDiaUtil`, sem constante |
+| A5 linha do dia útil | Aplicado | `CartaoS1.tsx:183` "Dia útil da Sustentação: {fmtNumero(d.horasPorDiaUtil, 2)} h." (8,8 h), vindo do contrato |
+
+Cobertura dos critérios: CA-1 (S9 em "26,4 h úteis"), CA-2, CA-3 e CA-4 têm teste citado acima.
+
+Observações, sem bloquear (baixo): (1) a linha do A5 mostra "8,8 h", enquanto a nota e a Ajuda dizem "8 h 48 min"; as duas formas são equivalentes, mas a tela mistura os formatos. Se o dono preferir um só, é troca de texto. (2) A janela do expediente (Q-099-32) segue como pergunta ao dono e não afeta esta interface.
+
 ## Critérios de aceite (para QA e react-frontend)
 - CA-1 QUANDO o S9 recebe uma pendência de 26,4 h úteis O SISTEMA DEVE exibir "26,4 h úteis" e nunca "dias úteis" nem minutos.
 - CA-2 QUANDO o S1 exibe o alvo de P4 no primeiro atendimento (4 h úteis, `horasPorDiaUtil` 8,8) O SISTEMA DEVE exibir "0,45 dia útil".
