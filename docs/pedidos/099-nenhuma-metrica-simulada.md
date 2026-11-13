@@ -162,6 +162,8 @@
 - E3.122 (tech-lead): PR do K-304 para a develop e merge com CI verde.
 - E3.123 (tech-lead): PR do K-294 para a develop e merge com CI verde.
 - E3.124 (node-backend): volta 1 do K-304, cobertura do server abaixo de 100% no PR 372.
+- E3.125 (tech-lead): delta do review do K-304 depois da volta 1 (f77f3545).
+- E3.126 (qa-engineer): delta do QA do K-304 depois da volta 1 (f77f3545).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -740,3 +742,7 @@ DECISÃO DO DONO (2026-11-13 09:42): Decisão 26 = 26a: o D3b vai à develop com
 - 2026-11-13 10:25: E3.121 segurança do K-294 aprovada (security-engineer-15), parecer em d8787e90: A1 do L2d fechado; novo A1 recomendado (fixture do includes data/mock e new SharedWorker, sem caminho de ataque porque a G1 barra o mock no build api). Portões do K-294 completos; E3.123 PR e merge com o tech-lead (tech-lead-81, wt-k294). wt-k294-rv removida. ERRO-JARVIS: o gerador do lote 44 gravou duas linhas E3.122 duplicadas para o K-294; corrigido para uma E3.123. Melhoria vista: docs/security/_modelo.md citado pelo papel não existe na branch.
 - 2026-11-13 10:27: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-28.md c9a6921996b0b9cf0e0ffc449f83bc4827c3f723a0348b90b4ea338a81c4ed55
 - 2026-11-13 10:27: E3.122: PR 372 do K-304 aberto pelo tech-lead-80, sem merge: check testes vermelho em 4f6b947d, cobertura do server 99,97/99,94/99,86% (limiar 100%); carregarConfigColetaAcelerato só é exercida por subprocesso. Volta 1 ao autor: E3.124 (node-backend-28, wt-k304), com o A1 do QA (mutantes) e o A3 do review. Recomendados viram K-311 (A1 e A2 do review, A2 do QA), K-312 (ferramentas de segurança ausentes) e K-313 (A1 do K-294). ERRO de processo: os três portões aprovaram sem ver o CI verde do head (o QA rodou só o arquivo novo, sem cobertura); Melhoria vista: o portão só aprova com o CI verde do head ou com a cobertura do autor citada no PQ.
+- 2026-11-13 10:32: entrega conferida f77f3545dcb06ed7bdca043816791283d6cd072e
+- 2026-11-13 10:32: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-82.md d44b5886304ab43b11a61a6043f220f53a81826967ce8fae97956c2d6effddce
+- 2026-11-13 10:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-53.md dba062424d8c5b25a467475499659cd7cc4c2f5357fe87fe2b060827bafc8627
+- 2026-11-13 10:33: E3.124 volta 1 do K-304 entregue e conferida (node-backend-28, f77f3545): só coleta-nomes-env.test.ts, cobertura do server 100% nas quatro medidas (2064 testes), mutantes do A1 do QA mortos por inspeção, A3 do review feito. Deltas em paralelo, com a regra nova de só aprovar com o check testes verde no head: E3.125 review (tech-lead-82, wt-k304-rv) e E3.126 QA (qa-engineer-53, wt-k304). Segurança não revalida: delta só de teste.
