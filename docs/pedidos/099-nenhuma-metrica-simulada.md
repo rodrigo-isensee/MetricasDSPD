@@ -240,6 +240,7 @@
 - E3.201 (node-backend): volta 2 do B1 do K-314 com o A1 do QA (teste de números idênticos com qualquer unidade com 25 chamados de uma prioridade, para passar do mínimo de 20 e matar o mutante exibirEm na razão).
 - E3.202 (tech-lead): delta do review do B1 depois da volta 2 (e763b1a5).
 - E3.203 (qa-engineer): delta do QA do B1 depois da volta 2.
+- E3.204 (node-backend): volta 3 do B1 com o A5 do review (teste do throw e de alvos-acelerato.ts:82: erro que não é ErroAlvos sobe sem virar issue; cobertura do server 100%).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1042,3 +1043,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 00:17: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-111.md 4cfd2382ebbdbb99deeb288cfeab3ce1b6141fc792e069f508510b2337c1dbd1
 - 2026-11-14 00:17: E3.202 delta do review do B1 delegado (tech-lead-111, worktree 052b, e763b1a5).
 - 2026-11-14 00:17: PR 406 (O17, head 4f15097f) aberto pelo assistente do app; PR 393 (K-293) na fila em 1f3ae5dd. Fila: 398, 397, 399, 400, 401, 402, 403, 404, 405, 406, 393 (396 do K-297 já saiu da fila).
+- 2026-11-14 00:25: E3.202 delta do review do B1 reprovado (tech-lead-111, b1ace428, sobre e763b1a5): a correção do teste está certa e o mutante morre; A5 bloqueante: CI testes vermelho pela cobertura do server (99,98%), a linha alvos-acelerato.ts:82 (throw e do A4) sem teste. O revisor registra o próprio erro: aprovou a volta 1 com o check testes em andamento (caso de eval do tech-lead; candidata: forge-check recusar parecer aprovado com check obrigatório sem conclusão). E3.204 volta 3 ao node-backend.
+- 2026-11-14 00:26: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-44.md 58eb235ee7f24fe07dc5fb1e88fb55b0de117c6148a5b95da2dbc871ecd60fad
+- 2026-11-14 00:26: E3.204 volta 3 do B1 delegada (node-backend-44, worktree 052b, b1ace428).
