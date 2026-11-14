@@ -40,6 +40,8 @@
 - R.1 (forge:agile-coach): retrospectiva do pedido 037.
 - E2.8 (forge:tech-lead): abrir o PR de release homolog → main com o Worker do 037, depois do E2.7, para o dono validar e mesclar.
 - E2.10 (react-frontend): K-126, Worker do mock: pedido pendente para sempre se o postMessage lançar, e guarda para pedido antes do iniciar (A1 e A2 do review do 037); na fix/k126-worker-mock.
+- E2.11 (tech-lead): review do K-126 (fix/k126-worker-mock, 221782fe).
+- E2.12 (qa-engineer): QA do K-126, no mesmo head do review.
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -92,3 +94,6 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-10-23 15:00: E2.9 cumprida (devops-2): o `homolog-aprovada` do #144 passou ao rodar de novo (a corrida do K-108 confirmada). O dono mesclou o #144 na main em 2026-10-23 17:28Z. A release leva o 037 (Worker, C6), o 025 (táticas T10 a T14), o Forge 0.28.0 e a documentação. Falta só a retrospectiva.
 - 2026-10-23 20:42: R.1 (retrospectiva) em `docs/retrospectivas/2026-10-23-037-c6-worker-release.md` (0c4766a, 3a1b7cf, 1d0b8ed). Decisão técnica do Jarvis (`técnico`): a terceira conferência de entrega (20:41) cumpriu PQ-1 a PQ-4 e não deixou pendente; o "não cumpriu" vem só da faixa da branch compartilhada do Jarvis e do Desde 35bfd72 ausente no clone (squash), sem mérito (F17/F19). A retrospectiva fica aceita e segue no PR de documentação do Jarvis, com o QA de docs. O pedido 037 fecha com ela.
 - 2026-11-14 16:27: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-6.md 2d5196c4c632f4eb44fdbbbba286c39d7b3c388310f95da0afa101335214dad5
+- 2026-11-14 16:52: entrega conferida 221782feaeb416f2eca3f3259204547a42494cf1
+- 2026-11-14 16:53: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-11.md dc7952c8d454d166a85cbe85a6361c63c71531bcc2b30713f6b72168bc01ab79
+- 2026-11-14 16:53: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-11.md 876bfcd6ae064327b1cfc9ec9b98a1f6cfa79b117d85a7c47720e8111a900bb1

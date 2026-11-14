@@ -101,6 +101,9 @@
 - E3.2 (forge:ux-designer): CAs na especificação.
 - E3.3 (node-backend): K-086 B-4 da ADR 0020: conferir se erro e log do coletor e do webhook já não levam valor de payload, com o teste de não vazamento por marcador; se faltar, corrigir; na fix/k086-erro-sem-payload.
 - E3.4 (qa-engineer): K-089 B-1 da ADR 0020: conferir se o teste da allow-list de cada entidade tem a lista de proibidos escrita no próprio teste; se faltar, escrever; na fix/k089-allowlist-proibidos.
+- E3.5 (tech-lead): review do K-086 (fix/k086-erro-sem-payload, da85b169).
+- E3.6 (qa-engineer): QA do K-086, no mesmo head.
+- E3.7 (security-engineer): segurança do K-086 (dado de pessoa em log e erro), no mesmo head.
 - E1.2/E2.2 (forge:tech-lead): code review do back da fase 2 e separação em 3 branches por nível (estratégicas, táticas, operacionais), uma por PR.
 - E1.3/E2.3 (forge:security-engineer): review de segurança (gatilho: dados pessoais no O22, O26, E8 e T14).
 - E1.4/E2.4 (forge:qa-engineer): QA do back da fase 2.
@@ -145,3 +148,9 @@
 ## Histórico
 - 2026-11-14 16:36: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-1.md 93c931f8fc74cf03d86544df2300c913a49862a60f7bb1f925bc7feee17fe732
 - 2026-11-14 16:36: brief selado docs/briefs/011-metricas-tambem-disponiveis-qa-engineer-1.md 6c2a81fa39e924cfdbc5609ac1a929b2f3f057e22984705a1ac77db3ec9e527a
+- 2026-11-14 16:54: entrega conferida da85b16917f505a71d37c7148b4d3e746f840577
+- 2026-11-14 16:54: entrega conferida f45e587255535eb5eba6cff54c7dc28dbcefff24
+- 2026-11-14 16:55: brief selado docs/briefs/011-metricas-tambem-disponiveis-tech-lead-1.md 2f92fd10129c0201e386e6acb9233cd8e4d4d765c5fc4de0e6e9a63e4189a585
+- 2026-11-14 16:55: brief selado docs/briefs/011-metricas-tambem-disponiveis-qa-engineer-2.md f7a613e9c4f04b927f6a9a6c21a1e9bd884876e0a7d7780c7f2be3be5e4d900a
+- 2026-11-14 16:55: brief selado docs/briefs/011-metricas-tambem-disponiveis-security-engineer-1.md 2e339ad0ca32258d6f2d4dc97a450092a5b5e4d0f92ecc5656a295da5c6b48df
+- 2026-11-14 16:55: E3.3 K-086 entregue (node-backend, da85b169): coletor já cumpria o B-4 e ganhou o teste de marcador; o receptor do webhook vazava valor de payload no log de 5xx e foi corrigido; 4 mutantes mortos; CI verde. E3.4 K-089 entregue (qa-engineer, f45e5872): teste allow-list-proibidos com a lista da ADR escrita à mão para card, revisão, transição e webhook; 4 mutantes mortos; stg_comentario_instante ainda não existe. Entregas conferidas antes dos portões. K-086: review, QA e segurança delegados (E3.5 a E3.7); K-089: review quando liberar uma worktree.
