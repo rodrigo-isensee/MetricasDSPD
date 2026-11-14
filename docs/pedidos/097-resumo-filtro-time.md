@@ -123,6 +123,8 @@
 - E4.90 (react-frontend): K-334, M-1, B-2, B-3 e Q-2 da UX E4.78: cartão recolhido em erro anunciado (role=status só no erro), foco no Tentar de novo, nomes acessíveis distintos, texto do só sem projeto; na fix/k334-recolhido-erro, empilhada na fix/k324-recolher.
 - E4.91 (tech-lead): K-324 C, trazer a fix/k324-recolher (A+B) para a fix/k324c-cartao-recolher por merge e resolver de antemão os conflitos add/add dos pareceres, para o PR do C não travar depois do merge do A+B.
 - E4.92 (node-backend): K-337 parte do servidor (L12 do plano docs/analises/097-plano-e5-e7.md): GRANT de dim_card.quadro_id ao dspd_api_apontamento, lerLinhas com o quadro, setor em LinhaApontamento e no filtrar da biblioteca, setor na consulta e opcoes.setores; na feature/097-k337-setor-apontamento, empilhada na feature/097-k332-setores; gatilho de segurança.
+- E4.93 (tech-lead): review do K-338 (fix/k338-foco-folha, ba658ac9, empilhada na fix/k323-filtros-web).
+- E4.94 (qa-engineer): QA do K-338, no mesmo head do review.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -171,6 +173,7 @@ DECISÃO DO DONO (2026-11-14 13:31): Q-1 da UX no K-324, opção 3a: no gráfico
 DECISÃO DO DONO (2026-11-14 13:31): P-097-10 e quadro 35, opção 4a: o quadro 35 (gerente, projetos pai) fica fora do filtro Setor; o filtro mostra só os 6 setores de time (23, 24, 25, 27, 31, 79); nada muda no K-332; a segurança pode fechar a lista em z.enum (A1 da segurança do K-332) depois da resposta da grafia do 24 → "a" · atributos: confere=seguro; forge=0.46.0
 DECISÃO DO DONO (2026-11-14 13:33): Grafia dos setores, opção 5a: quadro 24 = Escritório de Processos e Projetos; quadro 25 = Sistemas de Vendas e Operações (como na lista dos 7 setores de 11/11). Muda o rótulo do 24 no dicionário do K-332 (o 25 já está assim); E4.85 ao node-backend na branch do K-332 → "a" · atributos: confere=seguro; forge=0.46.0
 PERGUNTA AO DONO (2026-11-14 13:43): PERGUNTA: K-342, A1 da segurança do K-332; recomendação do Jarvis: sim, fechar, porque os setores mudam raramente e o arquivo hoje é editado pelo time, não pelas pessoas; não bloqueia o K-332 → "A lista de setores pode ficar fechada no código (mais segura: nenhum nome estranho entra por engano), com o custo de que um setor novo passa a exigir uma mudança de código e uma release, em vez de só ajustar o arquivo de domínio?"
+PERGUNTA AO DONO (2026-11-14 14:55): "PERGUNTA: o dono roda a consulta C5 (só leitura, em /home/rodrigoisensee/pedidos-assistente/c5-consulta-setor.txt) na base local com dados reais e devolve as duas contagens por granularidade? Destrava o K-335 (L10b) e depois o K-336 (L11). Recomendação: rodar (a); alternativa (b): seguir com o quadro atual do card sem medir, aceitando o risco R2."
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -840,3 +843,5 @@ PERGUNTA AO DONO (2026-11-14 13:43): PERGUNTA: K-342, A1 da segurança do K-332;
 - 2026-11-14 14:48: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-46.md 3c9938f481495f135dc8383460575012e15fe36ce84792ba16df84841ae9df65
 - 2026-11-14 14:48: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-47.md 0283f1d53390c41c25ecf79074acf13ff1db30a43bf0e8d9b15d461bf7b65c07
 - 2026-11-14 14:52: brief selado docs/briefs/097-resumo-filtro-time-node-backend-38.md 9c3964ddf01d3eb52b43c43806bd705da210f58b4c0a3215744496c2046f7a2f
+- 2026-11-14 15:03: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-113.md 5a90a10adb8bba2f88dcaeb9c55540ccd6173c75105890aea3b68982ca54e733
+- 2026-11-14 15:03: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-69.md 1e0279f5c82f1b20a7ae73f9fb28bea9383213677ecf1cca86f8adee664c9225
