@@ -115,6 +115,7 @@
 - E4.82 (qa-engineer): QA do K-332 (feature/097-k332-setores).
 - E4.83 (tech-lead): commit da revisão de UX do K-324 (docs/ux/097-revisao-k324.md, sem commit na worktree 052f) na fix/k324-recolher e corpos dos PRs da fila pós-release (K-324 A+B, K-324 C, K-332, K-330) em arquivos para o assistente do app.
 - E4.84 (tech-lead): commit da revisão de UX do K-323 (seção Delta, na worktree 041 sem commit) na fix/k323-filtros-web e corpo do PR do K-323 na fila pós-104.
+- E4.85 (node-backend): K-332, decisão 5a do dono: rótulo do quadro 24 passa a Escritório de Processos e Projetos no dicionário de setores, com o teste do arquivo versionado, na feature/097-k332-setores.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -161,6 +162,7 @@ PERGUNTA AO DONO (2026-11-14 10:05): PERGUNTA: extensão da regra 27a; afeta K-3
 DECISÃO DO DONO (2026-11-14 13:22): Decisão 2a (extensão da regra 27a, afrouxa o processo): vale para todos os pedidos do projeto até a fábrica corrigir o brief gerar --volta: quando a única falha da conferência de entrega for arquivo fora do declarado que o review conferiu por inteiro e registrou no parecer, o PR vai à develop com CI todo verde e review e QA aprovados no mesmo head, com a falha anotada no pedido. Cobre K-323, K-324 A+B e K-330 → "A" · atributos: confere=rapido; forge=0.46.0
 DECISÃO DO DONO (2026-11-14 13:31): Q-1 da UX no K-324, opção 3a: no gráfico de horas por projeto do Apontamento, a linha sem projeto sai das dez vagas dos maiores e aparece fixa embaixo, com as horas dela e fora da contagem de projetos (textos de N projetos, Ver todos e Demais também sem ela); muda os critérios CA-33 e CA-34; cartão K-341 → "a" · atributos: confere=seguro; forge=0.46.0
 DECISÃO DO DONO (2026-11-14 13:31): P-097-10 e quadro 35, opção 4a: o quadro 35 (gerente, projetos pai) fica fora do filtro Setor; o filtro mostra só os 6 setores de time (23, 24, 25, 27, 31, 79); nada muda no K-332; a segurança pode fechar a lista em z.enum (A1 da segurança do K-332) depois da resposta da grafia do 24 → "a" · atributos: confere=seguro; forge=0.46.0
+DECISÃO DO DONO (2026-11-14 13:33): Grafia dos setores, opção 5a: quadro 24 = Escritório de Processos e Projetos; quadro 25 = Sistemas de Vendas e Operações (como na lista dos 7 setores de 11/11). Muda o rótulo do 24 no dicionário do K-332 (o 25 já está assim); E4.85 ao node-backend na branch do K-332 → "a" · atributos: confere=seguro; forge=0.46.0
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -810,3 +812,4 @@ DECISÃO DO DONO (2026-11-14 13:31): P-097-10 e quadro 35, opção 4a: o quadro 
 - 2026-11-14 10:11: E4.75 delta da UX do K-323 aprovado com ressalvas (ux-designer-22, lido; arquivo na worktree 041 sem commit): B1, M1, M2, B2 resolvidos; D1 médio (folha do celular, foco na lista errada), D2 baixo (Tentando de novo fora da região viva), D3 recomendado (A7 do review) viram o cartão K-338, sem nova volta. Portões do K-323 completos (review a1b66e59, QA e892eb41, UX). E4.84 ao tech-lead: commit da revisão de UX e corpo do PR na fila pós-104.
 - 2026-11-14 10:12: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-109.md 122912ee6a2445546b0d6df7f253f926990f49d29e5fa1823dc3fc9c9960c0cb
 - 2026-11-14 10:15: E4.84 feita (tech-lead-109): revisão de UX do K-323 commitada (cabcd10f); corpo em pedidos-assistente/corpo-k323.md; K-323 por último na fila-pos-104.txt, sem conflito com a develop nem com as outras branches da fila.
+- 2026-11-14 13:34: brief selado docs/briefs/097-resumo-filtro-time-node-backend-36.md bb77d1552ab7bd8b07b55507485faa3fa97572eecac69307fc10763450ca0e31
