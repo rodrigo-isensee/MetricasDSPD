@@ -241,6 +241,7 @@
 - E3.202 (tech-lead): delta do review do B1 depois da volta 2 (e763b1a5).
 - E3.203 (qa-engineer): delta do QA do B1 depois da volta 2.
 - E3.204 (node-backend): volta 3 do B1 com o A5 do review (teste do throw e de alvos-acelerato.ts:82: erro que não é ErroAlvos sobe sem virar issue; cobertura do server 100%).
+- E3.205 (qa-engineer): delta do QA da junção do K-285 (PR 392, 2a519c1a).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1046,3 +1047,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 00:25: E3.202 delta do review do B1 reprovado (tech-lead-111, b1ace428, sobre e763b1a5): a correção do teste está certa e o mutante morre; A5 bloqueante: CI testes vermelho pela cobertura do server (99,98%), a linha alvos-acelerato.ts:82 (throw e do A4) sem teste. O revisor registra o próprio erro: aprovou a volta 1 com o check testes em andamento (caso de eval do tech-lead; candidata: forge-check recusar parecer aprovado com check obrigatório sem conclusão). E3.204 volta 3 ao node-backend.
 - 2026-11-14 00:26: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-44.md 58eb235ee7f24fe07dc5fb1e88fb55b0de117c6148a5b95da2dbc871ecd60fad
 - 2026-11-14 00:26: E3.204 volta 3 do B1 delegada (node-backend-44, worktree 052b, b1ace428).
+- 2026-11-14 00:29: E3.200 delta do review da junção do K-285 aprovado (tech-lead-110, 2a519c1a, sobre 79c5cab7): recolher do L8a intacto, faixa de selos do K-285 dentro do não recolhido; 120 testes; CI do PR 392 verde. Sem delta de UX: a junção não muda texto nem tela do K-285. E3.205 delta do QA delegado.
+- 2026-11-14 00:29: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-68.md 21c8551c776613f36b63c87db48b7e0866681db98f7f863599515bfa99e49bca
+- 2026-11-14 00:30: E3.205 delta do QA da junção do K-285 delegado (qa-engineer-68, worktree 052c, 2a519c1a).
