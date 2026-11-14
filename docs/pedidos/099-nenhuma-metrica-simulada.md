@@ -228,6 +228,7 @@
 - E3.189 (qa-engineer): QA do O17, depois do review, commitando a revisão de UX.
 - E3.190 (software-architect): aprovação escrita da mudança incompatível do contrato resultados/O17 (porCausa pode ser nulo, motivoCausaRaiz obrigatório), pelo §5 de docs/contratos/politica-de-mudanca.md, no modelo de docs/architecture/features/048-t14-mock.md:127, sem /api/v2 (único consumidor é a web do mesmo PR), sem commit.
 - E3.191 (node-backend): volta do O17 com o A3 do review: commit da aprovação do arquiteto, entrada em aceitas.json, pnpm run docs:fotografar e docs:gerar, docs:verificar verde.
+- E3.192 (tech-lead): delta do review do O17 depois da volta 1 (6de12a7b), com o aceite do tech-lead da mudança do contrato.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -994,3 +995,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 23:30: E3.190 aprovação do arquiteto feita (architect-18, seção nova em docs/architecture/features/metricas-complementares.md na worktree 041b, sem commit): mudança incompatível de resultados/O17 aprovada pela decisão B do dono, com aceite em aceitas.json (mudanca 2e4a005c… ou o hash que o docs:check imprimir no head) e o fluxo do §2 (aceite, docs:fotografar, remoção do aceite, docs:check verde). Suposição do Jarvis (§5, prazo de convivência é do dono): sem prazo de convivência, porque o único consumidor é a web do mesmo PR e o mock; muda com: o dono pedir prazo; custo de reverter: baixo (abrir /api/v2). E3.191 volta ao node-backend com o A3 do review e os médios 1 a 3 da UX.
 - 2026-11-13 23:31: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-41.md 26cb051c2571b052db483f2b2477a4f56e965ce4c48b4ebf7c6a302794e089a3
 - 2026-11-13 23:31: E3.191 volta do O17 delegada (node-backend-41, worktree 041b, 719de322): aceite do contrato, docs:fotografar e docs:gerar, aprovação do arquiteto commitada, médios 1 a 3 da UX.
+- 2026-11-13 23:38: E3.191 volta do O17 entregue (node-backend-41, 6de12a7b): aprovação do arquiteto commitada (ec4b7c50); aceite do contrato resultados/O17 com docs:fotografar e docs:gerar, aceitas.json de volta vazio, docs:check verde; médios 1 a 3 da UX (Registro de Problemas no lugar do Metabase, notas sem não publica número, subtítulos Por causa raiz e Por sistema); A1 do review (comentário de campoDisponivel); complementares 318 testes. E3.192 delta do review delegado.
+- 2026-11-13 23:39: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-107.md 1c46dd239959e3bae8b48fd76b2e40870c4ee03fa3b908efbb5ad3e474ca93ce
+- 2026-11-13 23:39: E3.192 delta do review do O17 delegado (tech-lead-107, worktree 041b, 6de12a7b).
