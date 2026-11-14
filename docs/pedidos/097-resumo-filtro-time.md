@@ -89,6 +89,7 @@
 - E4.56 (tech-lead): delta do review da junção do K-293 (PR 393, b475e3f8), depois QA.
 - E4.57 (qa-engineer): delta do QA da junção do K-293 (PR 393, c9d05584).
 - E4.58 (qa-engineer): delta do QA da junção do K-283 (PR 391, 2ec4af26).
+- E4.59 (react-frontend): junção do K-295 (PR 402) com a develop, conflito em web/src/features/filtros/codec.ts depois do K-287 (PR 401); depois delta do review e do QA.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -683,3 +684,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-14 00:19: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-58.md ff8bd93f3b5fdd23c38528488897ffb32bd44a1e231714b85c32825ddb38dadd
 - 2026-11-14 00:19: E4.58 delta do QA da junção do K-283 delegado (qa-engineer-58, worktree 056d, 2ec4af26).
 - 2026-11-14 00:22: E4.58 delta do QA da junção do K-283 aprovado (qa-engineer-58, b6d53a76, sobre affd76f5): só o down da 0036 mudou em apontamento.pg; helper igual; condição: job banco verde no PR 391 antes do merge. A1 recomendado vira o cartão K-326 (provarSemPessoa sem guarda de tamanho e sem teste com pool falso: lista vazia passaria verde). Portões da junção do K-283 completos.
+- 2026-11-14 02:18: Alerta do assistente do app: PR 402 (K-295) DIRTY depois do PR 401 (K-287) entrar; conflito só em web/src/features/filtros/codec.ts (o K-295 tirou o mapa duplicado do codec e o K-287 tirou o apelido dos ids da Sustentação no mesmo arquivo). E4.59 junção ao react-frontend (worktree MetricasDSPD-052g); a fila segue sem o 402. Na develop: 386 a 390 e 394 a 401.
+- 2026-11-14 02:19: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-37.md 23528b0752567ca5737fc475b6e219a490b11c6b09c5dff870bec55dcac380c8
+- 2026-11-14 02:19: E4.59 junção do K-295 delegada (react-frontend-37, worktree 052g, 97a2cfca).
