@@ -706,3 +706,7 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-14 06:04: E4.64 QA do K-326 aprovado (qa-engineer-60, 3331c667): 0 bugs; mutantes de coluna legível e inexistente morrem; a guarda nova sobrevive (colunasDePessoa lança antes): A1 recomendado, remover a guarda ou testá-la sozinha. Espera o review (E4.63).
 - 2026-11-14 06:04: E4.63 review do K-326 reprovado (tech-lead-99, 6881dbda): A1 bloqueante, a guarda nova em colunas-pessoa.ts:22 é código morto (colunasDePessoa:11 já lança; mutante sobrevive, igual ao A1 do QA); A2 restringir o regex do teste. E4.65 volta ao node-backend. Para a retrospectiva: o cartão K-326 nasceu de um achado do QA do K-283 sem sonda que o provasse.
 - 2026-11-14 06:05: brief selado docs/briefs/097-resumo-filtro-time-node-backend-32.md ec1b11144542ebfff5a8fd2eacc4b06bfca6b43120de5b2a5cd51237fb40af23
+- 2026-11-14 06:08: E4.65 volta 1 do K-326 entregue (node-backend-32, 00d74b11): guarda nova e comentário fora; regex do teste restrito à mensagem de colunasDePessoa; mutante que tira a guarda de colunasDePessoa morre. Deltas de review e QA delegados (E4.63 e E4.64 revalidados).
+- 2026-11-14 06:08: entrega conferida 00d74b117b6daf987eccd187440e2f6048e57f1e
+- 2026-11-14 06:08: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-100.md 37f9803505858fb45a45378803e74fa144851a2f5a6ad4a97a7b236d7dc0a773
+- 2026-11-14 06:08: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-61.md 782e70886175ad9d3d8a3d002c6028c977f246188e0d8a65c3ccc240bde4a6f2
