@@ -112,6 +112,7 @@
 - E4.79 (node-backend): K-332, dicionário de setores do BusinessMap preenchido com os nomes que o dono passou (pedido 099, 12/11 22:15 e 13/11 07:07) e as decisões do 097 sobre os quadros 24, 35 e 79, na branch feature/097-k332-setores; PR próprio com parecer de segurança.
 - E4.80 (tech-lead): review do K-332 (feature/097-k332-setores).
 - E4.81 (security-engineer): parecer de segurança do K-332 (fronteira do 069, dicionário versionado).
+- E4.82 (qa-engineer): QA do K-332 (feature/097-k332-setores).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -776,3 +777,5 @@ PERGUNTA AO DONO (2026-11-14 09:21): PERGUNTA: Q-1 da UX no K-324; recomendaçã
 - 2026-11-14 09:24: E4.80 review do K-332 reprovado (tech-lead-104, 0c4f3177, sobre 99005321): nomes conferem com as decisões; carregador e filtro conferem; 73 testes; A1 bloqueante docs/api/metricas.md:82 ainda diz lista vazia até a P-097-9 (praticas.md seção 8 item 10); A2 recomendado comentário em referencia/servico.ts:30; observação: grafia Sistemas De Vendas (D maiúsculo) na fala de 12/11, junta à pergunta do 24. Volta 1 ao node-backend depois do parecer de segurança (mesma branch).
 - 2026-11-14 09:24: brief selado docs/briefs/097-resumo-filtro-time-node-backend-35.md 2b1221a0ad3ff36e25a9a617b96068f9289bb5e1c62afed98e6cf71dac875e38
 - 2026-11-14 09:25: E4.81 segurança do K-332 aprovada (security-engineer-5, a59858d6, sobre 99005321): rótulos sem sobrenome nem @; carregador intacto e com guardas; nome do quadro no BusinessMap nunca lido; dspd_api sem mudança; filtro só recorte; A1 recomendado: fechar a lista em z.enum depois das respostas do dono (35 e grafia do 24); gitleaks, semgrep e osv-scanner ausentes (K-312). Volta 1 do K-332 delegada (node-backend-35).
+- 2026-11-14 09:28: entrega conferida 81ae481fe11a665eb81bd999cd21c78c653ffe68
+- 2026-11-14 09:29: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-105.md 17d8380dc2e3be10021249094f8bd6e2aaa81ece2ccac55a389cadad25749660
