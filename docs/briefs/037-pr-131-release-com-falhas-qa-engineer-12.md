@@ -1,0 +1,62 @@
+Agente destino: forge:qa-engineer
+Pedido: 037-pr-131-release-com-falhas
+Tipo: qa
+Branch: fix/k126-worker-mock   Base: develop   Base-sha: a3ad43bd5b04171495543063a602972ab2685cbe
+Etapa: qa   Cobre: E2.15
+Revisar-sha: 27a231653d02eecc401682455209ad8212532514
+
+## Objetivo
+O modo de demonstração não trava a tela quando o Worker do mock falha.
+
+## Entregar
+- "E2.15 (qa-engineer): delta do QA do K-126 depois da volta (27a23165)." (E2.15)
+- (E2.15, E2) Delta do QA do K-126 na worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041 (limpa; reservada a esta etapa), branch fix/k126-worker-mock (head 27a23165: a volta pôs try/catch no self.postMessage do invólucro do Worker em web/src/data/mock/nucleoMock.worker.ts, respondendo erro com o id do pedido para a promessa do cliente rejeitar, com teste no bloco do invólucro; e o teste do postMessage que lança passou a afirmar pendentes vazio). Antes, fora do sandbox: git fetch; git switch --detach origin/fix/k126-worker-mock. Leia forge-check parecer delta do seu parecer e o diff desde ele; mutantes das guardas novas (restaure copiando o original); rode só o arquivo de teste tocado. Só aprove com o CI do head 27a23165 concluído e verde (gh run list --branch fix/k126-worker-mock, PATH normal; o run pode estar na fila). Revalide o parecer (commit só dele). Push sem -u nem force, git fora do sandbox: env PATH=/home/rodrigoisensee/.nvm/versions/node/v24.22.1/bin:/usr/local/bin:/usr/bin:/bin git push origin HEAD:refs/heads/fix/k126-worker-mock; se recusado porque o outro portão enviou antes, git fetch e git merge --no-edit, sem rebase. Para o forge-check pr use --ref origin/fix/k126-worker-mock --base origin/develop. Não abra PR. Arquivos temporários só no scratchpad da sessão. Parecer: docs/qa/037-k126.md (bloco ## Achados vazio se não sobrar achado).
+
+## Ler
+- comece por `forge-check proximo 037-pr-131-release-com-falhas` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
+- docs/pedidos/037-pr-131-release-com-falhas.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
+
+## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
+- decisões: pedido 037-pr-131-release-com-falhas até 620e0fb4eb1c2dd4ac054c3cdc792e7ac297a78299be029ab1ba790b7ccad84a (9 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/037-pr-131-release-com-falhas.md; valem todas, leia-as nas fontes)
+- ADRs citadas no pedido (valem como as decisões): ADR 0003, ADR 0021
+- Erro recorrente deste destino (forge-check, 30 dias): etapa em 7 entregas · evita: confira a ordem das etapas do pedido e `forge-check pr <pedido>`; marque toda etapa de outra instância do mesmo agente (D-ETAPAS)
+- Erro recorrente deste destino (forge-check, 30 dias): base em 7 entregas · evita: gere o brief de novo com `--branch`, para o Base-sha real (BRIEF-BASE-ATUAL)
+- Erro recorrente deste destino (forge-check, 30 dias): forma em 7 entregas · evita: envie a saída de `forge-check brief mensagem` (cabeçalho, caminho e hash; R-BRIEF)
+- paralelo na mesma branch: parecer, lê a branch sem escrever nela (Z10)
+
+## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
+- "E1.1 (dono…" · outra
+- "E1.2 (forge:…" · outra
+- "E1.3 (forge:…" · outra
+- "E1.4 (forge:…" · outra
+- "E1.5 (forge:…" · outra
+- "E2.1 (forge:…" · outra
+- "E2.2 (forge:…" · outra
+- "E2.2b (forge:react-frontend): corrigir o W037-001 (101 E2E vermelhos com o Worker) sem afrouxar teste nem limite." · etapa de outra delegação; continua no pedido
+- "E2.3 (forge:…" · outra
+- "E2.3b (forge:qa-engineer)" · outra
+- "E2.3c (forge:qa-engineer): verificar se os 101 E2E vermelhos do PR #137 também falham na develop (794b982), com porta própria (`E2E_PORTA`) e sem preview de outra worktree; registrar no parecer de QA se são regressão do Worker ou defeito antigo." · etapa de outra delegação; continua no pedido
+- "E2.4 (forge:…" · outra
+- "E2.4a (forge:tech-lead): code review da branch (inclusive o que o QA acrescentar), parecer em docs com o commit do head." · etapa de outra delegação; continua no pedido
+- "E2.4b (forge:tech-lead): PR para a develop (squash), com D1 e D2 listados como pendências, e merge com os checks verdes; limpeza da branch e da worktree -037 depois do merge." · etapa de outra delegação; continua no pedido
+- "E2.5 (dono…" · outra
+- "E2.5b (forge:tech-lead): no PR de documentação do Jarvis (branch `docs/jarvis-2026-10-20-noite`) para a develop, corrigir a linha 57 do parecer `docs/reviews/037-c6-operacional.md` (achado da conferência de 2026-10-22 15:02), revisar o diff só de documentação, abrir o PR e mesclar." · etapa de outra delegação; continua no pedido
+- "E2.5c (forge:qa-engineer): parecer de QA só de documentação (`docs:check`) da branch do Jarvis, antes do merge do E2.5b." · etapa de outra delegação; continua no pedido
+- "E2.6 (forge:…" · outra
+- "E2.6b (forge:tech-lead): PR dos pareceres da promoção (QA e review, branch `docs/promocao-2026-10-23`) para a develop, por squash, antes do PR develop → homolog, como no pedido 023 (#115). Decisão técnica do Jarvis de 2026-10-23: o fluxo de homologação (§4, item 4) pede o parecer do QA da candidata em `docs/qa/`." · etapa de outra delegação; continua no pedido
+- "E2.7 (forge:…" · outra
+- "E2.8 (forge:…" · outra
+- "E2.9 (forge:…" · outra
+- "E2.10 (react-…" · outra
+- "E2.11 (tech-l…" · outra
+- "E2.12 (qa-eng…" · outra
+- "E2.13 (react-…" · outra
+- "E2.14 (tech-l…" · outra
+
+## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
+
+## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
+- PQ-1 (push): `git ls-remote origin refs/heads/fix/k126-worker-mock` igual ao head local
+
+## Relatório
+Até 8 linhas, resultado real; depois o bloco `Provas:`, uma linha por `PQ-n` com a saída copiada da ferramenta, ou "não cumprido" e o motivo. Última linha: `Melhoria vista:` com o problema e a evidência, ou `nenhuma` (`R-DECISAO`).

@@ -43,6 +43,8 @@
 - E2.11 (tech-lead): review do K-126 (fix/k126-worker-mock, 221782fe).
 - E2.12 (qa-engineer): QA do K-126, no mesmo head do review.
 - E2.13 (react-frontend): volta do K-126 pelo review E2.11: try/catch no invólucro do Worker (nucleoMock.worker.ts:11) respondendo erro ao cliente, com teste; A2 do review e A1 do QA (pendentes.delete).
+- E2.14 (tech-lead): delta do review do K-126 depois da volta (27a23165).
+- E2.15 (qa-engineer): delta do QA do K-126 depois da volta (27a23165).
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -101,3 +103,7 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 17:01: E2.12 QA do K-126 aprovado (qa-engineer-11, 9c13051f): vermelho antes do verde (3 falham na base), M2 a M5 mortos, A1 recomendado (M1, pendentes.delete no catch sem teste). Falta o review E2.11.
 - 2026-11-14 17:03: E2.11 review do K-126 reprovado (tech-lead-11, 6ec7ae16, ponta f6b84735): A1 bloqueante, o self.postMessage do invólucro do Worker (web/src/data/mock/nucleoMock.worker.ts:11) segue sem catch e o pedido pode ficar pendente para sempre; a entrega corrigiu o postMessage do cliente, válido mas outro ponto. ERRO-JARVIS: o brief E2.10 reescreveu o A1 do review do 037 com o arquivo errado em vez de copiar a linha literal com arquivo:linha. A2 recomendado (pendentes.delete sem teste). Volta ao react-frontend com o parecer.
 - 2026-11-14 17:04: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-7.md 27298552936b2629ba02a19f784f67981eb68af72bb74b80ec54d16729a3b59d
+- 2026-11-14 17:18: entrega conferida 27a231653d02eecc401682455209ad8212532514
+- 2026-11-14 17:18: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-12.md f68952e1920f81b83884994912e706e8b90ff3d40bce7b5a12cf9aa39f2fa800
+- 2026-11-14 17:18: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-12.md 417feede38156b4c850b268d3480562222ebe4b5b378fa26d31da2d1856bd9cc
+- 2026-11-14 17:19: E2.10 volta do K-126 entregue (react-frontend-7, 27a23165): try/catch no postMessage do invólucro do Worker respondendo erro com o id; teste afirma pendentes vazio; mutantes mortos; entrega conferida. Deltas E2.14 (review, 056d) e E2.15 (QA, 041) delegados.
