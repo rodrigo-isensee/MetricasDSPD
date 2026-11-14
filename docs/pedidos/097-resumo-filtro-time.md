@@ -139,6 +139,8 @@
 - E4.106 (node-backend): PR 427 (fix/k324-concentracao) com CI vermelho: format:check em web/src/features/apontamento/components/CartaoDistribuicao.tsx e o teste .pg apontamento-rota que ainda espera 3 versões de critério (a E4.72 acrescentou 097:concentracao-sem-linha-sem-projeto); corrigir na branch.
 - E4.107 (ux-designer): revisão de UX da volta do K-341 (linha sem projeto fora do gráfico, decisão a do dono), parecer sem commit.
 - E4.108 (react-frontend): K-337 web: filtro Setor na BarraFiltrosApontamento, com opcoes.setores do contrato; na feature/097-k337-web, empilhada na feature/097-k337-setor-apontamento.
+- E4.109 (tech-lead): delta do review do K-332 depois da correção do teste .pg (b87c2ec8), com o CI do head verde.
+- E4.110 (qa-engineer): delta do QA do K-332 depois da correção do teste .pg (b87c2ec8), com o CI do head verde.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -899,3 +901,6 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 16:22: E4.107 revisão de UX da volta do K-341 aprovada (ux-designer-24, sem commit em /home/rodrigoisensee/MetricasDSPD-052h/docs/ux/097-revisao-k341-volta.md): os 3 médios resolvidos, CA-33 e CA-34 atendidos. Baixos: o texto da linha pode dar a entender horas fora do total (proposta da UX: não conta como projeto, X h incluídas no total); o caso só sem projeto não tem frase de nenhum projeto com horas; o teste só a linha não afirma a linha própria nem a ausência do gráfico; nome de teste desatualizado. Os de texto viram cartão de microcopy para o dono, sem bloquear; os de teste entram nos deltas.
 - 2026-11-14 16:27: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-49.md 335ad9d086578ac76b7edeff2f83203d2acaa2139e1c807c43ceaa8049692661
 - 2026-11-14 16:31: E4.105 K-332 corrigido (node-backend-39, b87c2ec8): o .pg do ref-sync esperava 4 linhas e o arquivo real tem 10 (6 setores do K-332 e 4 de prioridade); só o teste mudou e agora confere os 6 pares de setor_quadro; CI do head na fila (run 43630399955). ERRO-JARVIS: o brief citou o rótulo do quadro 24 como Escritório de Projetos; a decisão 5a é Escritório de Processos e Projetos, e o autor seguiu a decisão.
+- 2026-11-14 16:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-117.md 93a0b7868e97ccadde822de87fc3952481c223a2629c95f43d0904ebab42c24a
+- 2026-11-14 16:43: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-75.md c6f91d16a457f8c62299589488483d16158f7845f998e899a4f7605869fb8b63
+- 2026-11-14 16:43: K-332 CI do head b87c2ec8 todo verde, inclusive banco (run 43630399955). Deltas E4.109 (review, 056) e E4.110 (QA, 041b) delegados, só leitura do commit de teste. Depois deles, aviso ao assistente para mesclar o 425.
