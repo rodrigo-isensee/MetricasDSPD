@@ -238,6 +238,8 @@
 - E3.199 (tech-lead): delta do review do B1 do K-314 depois da volta 1 (0d89a3a5).
 - E3.200 (tech-lead): delta do review da junção do K-285 (PR 392, 79c5cab7), depois QA.
 - E3.201 (node-backend): volta 2 do B1 do K-314 com o A1 do QA (teste de números idênticos com qualquer unidade com 25 chamados de uma prioridade, para passar do mínimo de 20 e matar o mutante exibirEm na razão).
+- E3.202 (tech-lead): delta do review do B1 depois da volta 2 (e763b1a5).
+- E3.203 (qa-engineer): delta do QA do B1 depois da volta 2.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1036,3 +1038,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 00:12: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-43.md 8e2774f333ab900843ced008a0ebc23bb3e9bcf298780479a49a3c877f2a650d
 - 2026-11-14 00:12: E3.201 volta 2 do B1 delegada (node-backend-43, worktree 052b, 4943454c).
 - 2026-11-14 00:15: E3.189 QA do O17 aprovado (qa-engineer-66, 4f15097f, sobre 6de12a7b): 0 bugs; metricas 1316 testes; docs:check ok; e2e COMP-12 e COMP-01; axe nos 3 estados do cartão; 3 regras antigas sem teste agora cobertas por o17-qa.test.ts; spec novo e2e/tests-api/o17-sistema-qa.spec.ts. Recomendados no cartão K-325: o stub api-stub-065 responde 500 para o O17 (regex SUST) e o h4 Por sistema só é pego pelo e2e. Revisão de UX commitada. Portões do O17 completos (review com o aceite do contrato, UX, QA): PR pedido ao assistente do app com as linhas teto e contrato incompatível.
+- 2026-11-14 00:16: E3.201 volta 2 do B1 entregue (node-backend-43, e763b1a5): teste com 25 chamados de P3, razão 0,51 e estatística ok comparadas; mutante exibirEm na razão morto; gate APROVADO. E3.202 delta do review delegado; E3.203 delta do QA depois.
+- 2026-11-14 00:17: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-111.md 4cfd2382ebbdbb99deeb288cfeab3ce1b6141fc792e069f508510b2337c1dbd1
+- 2026-11-14 00:17: E3.202 delta do review do B1 delegado (tech-lead-111, worktree 052b, e763b1a5).
