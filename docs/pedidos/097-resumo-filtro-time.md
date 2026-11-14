@@ -670,3 +670,5 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 23:46: E4.54 QA do L8b delegado (qa-engineer-56, worktree 052d, 167ac750).
 - 2026-11-13 23:57: E4.54 QA do L8b aprovado (qa-engineer-56, 5b479a69, sobre 50561b92): 0 bugs; 38 testes; e2e novo recolher-097-qa.spec.ts com 9 casos; axe sem bloqueantes; 8 de 9 mutantes mortos (o selo de calibração recolhido sem teste entra no K-324 como A1 do QA). A contagem N projetos já é regra de UX (E4.53), no K-324. Revisão de UX commitada. Portões do L8b completos: PR pedido ao assistente do app com a linha teto (548 linhas).
 - 2026-11-13 23:59: PR 405 (L8b, head 5b479a69) aberto pelo assistente do app, no fim da fila. update-branch sem merge: PR 391 (K-283) em affd76f5 e PR 393 (K-293) em b475e3f8; deltas de review e QA da junção na próxima vaga. Fila: 396, 398, 397, 399, 400, 401, 402, 403, 404, 405.
+- 2026-11-14 00:03: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-96.md b240a5685b2aa9f05fb7e8a09a9a06e6042d558f09ec7a82c4f6a37a614e3d39
+- 2026-11-14 00:03: E4.56 delta do review da junção do K-293 delegado (tech-lead-96, worktree 052f, b475e3f8).
