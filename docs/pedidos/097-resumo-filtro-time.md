@@ -96,6 +96,8 @@
 - E4.63 (tech-lead): review do K-326 (fix/k326-provar-sem-pessoa, da195dd8).
 - E4.64 (qa-engineer): QA do K-326 (fix/k326-provar-sem-pessoa, da195dd8).
 - E4.65 (node-backend): volta do K-326, brief de volta do E4.62 (A1 bloqueante do review: tirar a guarda nova, código morto; A2: restringir o regex do teste à mensagem de colunasDePessoa); depois deltas de review e QA.
+- E4.66 (react-frontend): K-323, filtros depois do K-295: região viva da lista vazia anunciada (N1 da UX), teste do role=status da lista vazia (FiltroMulti.tsx, mutante sobrevivente) e estado de erro da consulta de opções em vez de Carregando para sempre (BarraFiltros.tsx), na branch fix/k323-filtros-web da develop.
+- E4.67 (software-architect): K-324, desenho da marca de sem projeto em LinhaDistribuicao (contrato, mock e web) e divisão do resto do cartão (testes do recolher, Restaurar de AP-KPIS, Tentar de novo recolhido) entre os desenvolvedores.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -713,3 +715,7 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-14 06:10: E4.63 delta do review do K-326 aprovado (tech-lead-100, fc4b6b77 sobre 00d74b11): A1 e A2 resolvidos, sonda S4 prova a guarda de colunasDePessoa. ERRO-JARVIS para a retrospectiva: os dois portões paralelos gravaram na mesma worktree (056d), contra o Z10 (uma escrita por branch); próximos portões em worktrees separadas.
 - 2026-11-14 06:10: E4.64 delta do QA do K-326 aprovado (qa-engineer-61, 9fcf52ac sobre 00d74b11): mutante da guarda de colunasDePessoa morre; 4 testes. Portões do K-326 completos: PR pedido ao assistente do app (fix/k326-provar-sem-pessoa, 9fcf52ac).
 - 2026-11-14 06:12: PR 412 (K-326) aberto pelo assistente do app, head 9fcf52ac; na fila depois do 402. PR 402 na fila de merge (update-branch e squash pelo assistente do app).
+- 2026-11-14 07:55: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-38.md 0e349e82114f0651b5f27534da67ad8d521a425b33662ce325b5e749a96b25f8
+- 2026-11-14 07:56: brief selado docs/briefs/097-resumo-filtro-time-software-architect-3.md b8d87eeecf082e5b19b1701f0b6e04f1e5fd65d02f0f346e58611038ee379811
+- 2026-11-14 07:56: brief selado docs/briefs/097-resumo-filtro-time-software-architect-3.md b9e520caec8793b0f90aecc93e94485cdd1d39baa13367e7c233c34743ab5c54
+- 2026-11-14 07:56: Retomada 14/11: K-323 liberado (K-295 na develop, PR 402): E4.66 ao react-frontend (react-frontend-38, worktree 052g, fix/k323-filtros-web da develop 61286dac). K-324: E4.67 desenho ao software-architect (software-architect-3, worktree 052f, fix/k324-recolher da develop 61286dac).
