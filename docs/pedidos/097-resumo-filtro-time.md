@@ -66,6 +66,7 @@
 - E4.33 (tech-lead): delta do review do L10a depois da volta 1 (b8894efe).
 - E4.34 (react-frontend): K-299, AP-PROJETO depois do L9 (docs/ux/097-revisao-l9.md: M-1, M-2, B-2, B-3 e o A3 do review), branch fix/k299-ap-projeto-l9.
 - E4.35 (react-frontend): K-295, depois do L6 web: T11 por TIPO_ID (A1), mapa de id para rótulo num lugar só (A2), mock sem a opção Incidente (A3), teste do T11 (A4 e A1 do QA), Tipo, Prioridade e Sistema sem opções com mensagem e o T11 explica a aba única (A1 e A2 da UX do L6), branch fix/k295-l6-web.
+- E4.36 (react-frontend): K-287, remover o apelido dos ids antigos da Sustentação (totvs, senior, fluig) e as constantes EQUIPES_SUSTENTACAO_ID e NOME_EQUIPE_SUSTENTACAO; o contrato passa a exigir slug (A3 e A4 do review do L7a); idEquipeSustentacao com Object.hasOwn (A6 do review da volta 1 do L7b), branch fix/k287-ids-antigos-sust.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -584,3 +585,5 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 20:54: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-32.md ffe70cbaffb79993455f49aa2f2035c99b63d156a3ffd01fdf27b8753cdb305c
 - 2026-11-13 20:54: E4.28 QA da junção do L10a aprovado (qa-engineer-51, 00f341f6, sobre b8894efe): 0 bugs; server 98 e contratos 219 testes; 4 mutantes da junção mortos (listas setor_quadro e prioridade_severidade, guarda de setor, regex de prioridades); condição: check bateria do f67c685b verde. Portões do L10a completos: o PR (pedido ao assistente do app) pode ir à develop com CI todo verde. E4.34 K-299 (react-frontend-31, worktree MetricasDSPD-056) e E4.35 K-295 (react-frontend-32, worktree MetricasDSPD-052g) delegados.
 - 2026-11-13 20:57: Assistente do app abriu os PRs 388 (L10a) e 390 (lote K-303, K-302, K-289), na fila de merge, e 391 (K-283), 392 (K-285) e 393 (K-293) sem merge: depois do 390 roda update-branch neles e devolve os heads para os deltas de review e QA da junção.
+- 2026-11-13 21:08: E4.36 K-287 delegado (branch fix/k287-ids-antigos-sust de e5092e05, worktree /home/rodrigoisensee/MetricasDSPD-052b): a remoção do apelido estava marcada para a release seguinte à do L7a e L7b (101), já passou também a 103. Na worktree, a ADR 0026 sem rastreio, idêntica à da develop, foi apagada para permitir a troca; três rascunhos antigos do 060 sem rastreio ficam lá e não entram em commit.
+- 2026-11-13 21:09: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-33.md b7a75d4f76344b0534ab072ddc8588b00b24508520ca881b1ed91f0bc3aaf2af
