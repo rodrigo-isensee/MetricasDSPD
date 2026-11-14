@@ -90,6 +90,9 @@
 - E4.57 (qa-engineer): delta do QA da junção do K-293 (PR 393, c9d05584).
 - E4.58 (qa-engineer): delta do QA da junção do K-283 (PR 391, 2ec4af26).
 - E4.59 (react-frontend): junção do K-295 (PR 402) com a develop, conflito em web/src/features/filtros/codec.ts depois do K-287 (PR 401); depois delta do review e do QA.
+- E4.60 (tech-lead): delta do review da junção do K-295 (PR 402, d1ea2991).
+- E4.61 (qa-engineer): delta do QA da junção do K-295 (PR 402, d1ea2991).
+- E4.62 (node-backend): K-326, helper provarSemPessoa (server/tests/pg/colunas-pessoa.ts) com guarda de tamanho depois do filtro e teste unitário com pool falso, na branch fix/k326-provar-sem-pessoa (worktree /home/rodrigoisensee/MetricasDSPD-056d); depois review e QA.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -687,3 +690,8 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-14 02:18: Alerta do assistente do app: PR 402 (K-295) DIRTY depois do PR 401 (K-287) entrar; conflito só em web/src/features/filtros/codec.ts (o K-295 tirou o mapa duplicado do codec e o K-287 tirou o apelido dos ids da Sustentação no mesmo arquivo). E4.59 junção ao react-frontend (worktree MetricasDSPD-052g); a fila segue sem o 402. Na develop: 386 a 390 e 394 a 401.
 - 2026-11-14 02:19: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-37.md 23528b0752567ca5737fc475b6e219a490b11c6b09c5dff870bec55dcac380c8
 - 2026-11-14 02:19: E4.59 junção do K-295 delegada (react-frontend-37, worktree 052g, 97a2cfca).
+- 2026-11-14 05:40: E4.59 junção do K-295 feita (react-frontend-37, d1ea2991, sobre 97a2cfca): conflito só nos imports do codec.ts, ficou TIPO_POR_ID do K-295 e saiu idEquipeSustentacao do K-287; cobertura da web 100% (1636 testes); sem conflito com a develop atual. E4.60 e E4.61 deltas do review e do QA delegados em paralelo (worktree 052g).
+- 2026-11-14 05:54: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-98.md e3a00f739e2f531a568f49899845b6fe61ce27af32a1d76b9a3adfd32f6721da
+- 2026-11-14 05:55: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-59.md 71f7bda4715b9c45bd55b2c733e9a488ea04ff58e6f7b38f3448c86089d511d1
+- 2026-11-14 05:58: K-326 liberado (K-283 na develop pelo PR 391): E4.62 ao node-backend na worktree 056d, branch fix/k326-provar-sem-pessoa da develop b544000d.
+- 2026-11-14 05:57: brief selado docs/briefs/097-resumo-filtro-time-node-backend-31.md 45b0a8c0593d7307a382d030378c84454617286631ad16a11f7ef8d7c85b4a34
