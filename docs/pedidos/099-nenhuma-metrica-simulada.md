@@ -226,6 +226,8 @@
 - E3.187 (tech-lead): review do O17 por sistema (feature/099-o17-sistema, f33af676), com o e2e COMP-12 e o conjunto MOCK de complementares.spec.ts.
 - E3.188 (ux-designer): revisão da interface do O17 por sistema, sem commit.
 - E3.189 (qa-engineer): QA do O17, depois do review, commitando a revisão de UX.
+- E3.190 (software-architect): aprovação escrita da mudança incompatível do contrato resultados/O17 (porCausa pode ser nulo, motivoCausaRaiz obrigatório), pelo §5 de docs/contratos/politica-de-mudanca.md, no modelo de docs/architecture/features/048-t14-mock.md:127, sem /api/v2 (único consumidor é a web do mesmo PR), sem commit.
+- E3.191 (node-backend): volta do O17 com o A3 do review: commit da aprovação do arquiteto, entrada em aceitas.json, pnpm run docs:fotografar e docs:gerar, docs:verificar verde.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -985,3 +987,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 23:14: E3.187 review do O17 (tech-lead-106, worktree 041b, f33af676) e E3.180 B1 do K-314 (node-backend-40, worktree 052b) delegados. UX do O17 (E3.188) na próxima vaga.
 - 2026-11-13 23:27: brief selado docs/briefs/099-nenhuma-metrica-simulada-ux-designer-14.md fe1870ff0a7611d814336535aee5f8abd53e2283ed8786ea62713218947c43ae
 - 2026-11-13 23:27: E3.188 UX do O17 delegada (ux-designer-14, worktree 041b, f33af676).
+- 2026-11-13 23:27: E3.187 review do O17 reprovado (tech-lead-106, 719de322, sobre f33af676): segue a decisão B do dono; conflitos preservam a develop; COMP-12 em Real correto; packages/contratos era consequência necessária. A3 bloqueante: mudança incompatível do contrato resultados/O17 (schemas.ts:996) sem o §5 da política de mudança; CI falha em tools/docs-contratos insumos.test.ts:130 e :134 (O17.md desatualizada, aceite fora de aceitas.json). Recomendados: A1 comentário de campoDisponivel, A2 linha teto (238 linhas). E3.190 aprovação do arquiteto agora; E3.191 volta do node-backend depois.
+- 2026-11-13 23:28: brief selado docs/briefs/099-nenhuma-metrica-simulada-software-architect-18.md 52262267df19ddec4c44f7dfd14a5cd68c958136460ed82a579f53a0205f160a
+- 2026-11-13 23:28: E3.190 aprovação da mudança do contrato O17 delegada (architect-18, worktree 041b).
