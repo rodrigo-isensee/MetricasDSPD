@@ -633,3 +633,4 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 22:39: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-54.md d84168b52e7bd314fdcbf01997e899578adc15cf50ee39c4149bd7204c3996f7
 - 2026-11-13 22:39: E4.43 QA do K-287 delegado (qa-engineer-54, worktree 052h, 06e98d93).
 - 2026-11-13 22:39: E4.46 revisão de UX do K-295 commitada (tech-lead-93, 97a2cfca). Portões do K-295 completos (review, QA, UX): PR pedido ao assistente do app com a linha teto (273 linhas).
+- 2026-11-13 23:08: E4.43 QA do K-287 aprovado (qa-engineer-54, 87a3b491, sobre f1005198): 0 bugs; contratos 219, metricas 1314, web 216; e2e sustentacao-no-operacional 40 e IF-I12; vermelho com a produção da base; 9 mutantes mortos. Portões do K-287 completos: PR pedido ao assistente do app com a linha teto (175 linhas).
