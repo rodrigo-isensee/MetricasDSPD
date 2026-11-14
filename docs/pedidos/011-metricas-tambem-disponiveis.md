@@ -104,6 +104,8 @@
 - E3.5 (tech-lead): review do K-086 (fix/k086-erro-sem-payload, da85b169).
 - E3.6 (qa-engineer): QA do K-086, no mesmo head.
 - E3.7 (security-engineer): segurança do K-086 (dado de pessoa em log e erro), no mesmo head.
+- E3.8 (tech-lead): review do K-089 (fix/k089-allowlist-proibidos, f45e5872), só testes.
+- E3.9 (tech-lead): corpo e comando dos PRs do K-086 e do K-089 para o assistente do app.
 - E1.2/E2.2 (forge:tech-lead): code review do back da fase 2 e separação em 3 branches por nível (estratégicas, táticas, operacionais), uma por PR.
 - E1.3/E2.3 (forge:security-engineer): review de segurança (gatilho: dados pessoais no O22, O26, E8 e T14).
 - E1.4/E2.4 (forge:qa-engineer): QA do back da fase 2.
@@ -155,3 +157,6 @@
 - 2026-11-14 16:55: brief selado docs/briefs/011-metricas-tambem-disponiveis-security-engineer-1.md 2e339ad0ca32258d6f2d4dc97a450092a5b5e4d0f92ecc5656a295da5c6b48df
 - 2026-11-14 16:55: E3.3 K-086 entregue (node-backend, da85b169): coletor já cumpria o B-4 e ganhou o teste de marcador; o receptor do webhook vazava valor de payload no log de 5xx e foi corrigido; 4 mutantes mortos; CI verde. E3.4 K-089 entregue (qa-engineer, f45e5872): teste allow-list-proibidos com a lista da ADR escrita à mão para card, revisão, transição e webhook; 4 mutantes mortos; stg_comentario_instante ainda não existe. Entregas conferidas antes dos portões. K-086: review, QA e segurança delegados (E3.5 a E3.7); K-089: review quando liberar uma worktree.
 - 2026-11-14 16:59: E3.5 review do K-086 aprovado (tech-lead-1, 7169731b, ponta 40ad1865): CI verde no da85b169; mutante da guarda morto; A1 constante da rota repetida, A2 teste de 5xx sem conferir a linha logada, A3 as outras rotas logam o erro cru: cartão próprio (K-347). E3.6 QA aprovado (82b1c5b2). Falta a segurança E3.7.
+- 2026-11-14 17:01: brief selado docs/briefs/011-metricas-tambem-disponiveis-tech-lead-2.md af10334d1cbc0cd1e664f266dffeba8c5157a70c3eae3b7159ffd9b7f80c47df
+- 2026-11-14 17:01: brief selado docs/briefs/011-metricas-tambem-disponiveis-tech-lead-3.md 0fc5650496b10d6cf88fca4d17423a28ac8d75d5a38ceb68cc8b7da4ac2a8eff
+- 2026-11-14 17:01: E3.7 segurança do K-086 aprovada (security-engineer-1, 45b292b0, ponta 9f5fe796, revisado da85b169): webhook corrigido, sonda S1 prova o vazamento na base; coletor conforme a ADR 0020; A1 e A2 recomendados viram o K-347. K-086 com portões completos.

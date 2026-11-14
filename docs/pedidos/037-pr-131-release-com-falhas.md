@@ -97,3 +97,4 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 16:52: entrega conferida 221782feaeb416f2eca3f3259204547a42494cf1
 - 2026-11-14 16:53: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-11.md dc7952c8d454d166a85cbe85a6361c63c71531bcc2b30713f6b72168bc01ab79
 - 2026-11-14 16:53: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-11.md 876bfcd6ae064327b1cfc9ec9b98a1f6cfa79b117d85a7c47720e8111a900bb1
+- 2026-11-14 17:01: E2.12 QA do K-126 aprovado (qa-engineer-11, 9c13051f): vermelho antes do verde (3 falham na base), M2 a M5 mortos, A1 recomendado (M1, pendentes.delete no catch sem teste). Falta o review E2.11.

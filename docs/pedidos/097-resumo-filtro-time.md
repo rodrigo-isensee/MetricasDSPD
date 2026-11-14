@@ -145,6 +145,7 @@
 - E4.112 (tech-lead): delta do review do PR 427 (fix/k324-concentracao, 9be6885d) depois da correção do CI.
 - E4.113 (qa-engineer): delta do QA do PR 427 (fix/k324-concentracao, 9be6885d) depois da correção do CI.
 - E4.114 (node-backend): K-337 servidor e web: trazer a feature/097-k332-setores corrigida (CI verde) para a feature/097-k337-setor-apontamento e depois a servidor para a feature/097-k337-web, por merge, até o job banco ficar verde nas duas.
+- E4.115 (node-backend): PR 427, trazer a develop (já com o K-143) para a fix/k324-concentracao por merge e resolver o conflito do CHANGELOG mantendo as duas entradas.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -917,3 +918,4 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 16:51: brief selado docs/briefs/097-resumo-filtro-time-node-backend-41.md 268c7d7d36e981abc215dfc83ce38260974ef64ed24b5c629bd5a45bac49a7bd
 - 2026-11-14 16:51: E4.108 K-337 web entregue (react-frontend-49, 5ff39e51, feature/097-k337-web sobre a servidor): filtro Setor na barra da aba Apontamento, setor na URL e na consulta, sem bloco por setor; 4 mutantes mortos; tsc -b limpo; CI verde exceto banco (herdado do K-332). Arquivos fora da lista vêm da base empilhada (extensão 2a). Lacuna vista pelo autor: a nota e o vazio do mapa diário só falam da Equipe, e o chip de Setor não chega ao mapa diário, que o servidor já recorta pelo Setor (decisão a do dono): entra nos portões da web como achado. E4.114 ao node-backend: merge da K-332 corrigida na servidor e da servidor na web.
 - 2026-11-14 16:52: E4.113 delta do QA do PR 427 aprovado (qa-engineer-76, be8e8b0e, revisado 9be6885d): só teste .pg e formatação; CI todo verde; o parecer do K-324 A+B não precisa de delta. Falta o delta do review E4.112.
+- 2026-11-14 17:01: brief selado docs/briefs/097-resumo-filtro-time-node-backend-42.md 03287489cf66e1109333ed71332c3ccf5914fcedf3d9924d8ca6118a793b61e8
