@@ -760,3 +760,6 @@ DECISÃO DO DONO (2026-11-14 08:06): resposta à pergunta do sem projeto no dest
 - 2026-11-14 09:13: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-103.md 4758c7d04efcc0b0d550a5795602f41ac794c24acfa5cb05cc541437427d7bc1
 - 2026-11-14 09:16: brief selado docs/briefs/097-resumo-filtro-time-node-backend-34.md 004f9baf5e885bf797101ef87134fe94b77d3b98014d8757be4acb5f028eef6c
 - 2026-11-14 09:16: E4.79 K-332 delegado (node-backend-34, worktree 052d, feature/097-k332-setores): dicionário de setores com os nomes do dono; divergência de grafia (24 Escritório de Projetos x P-097-8 Escritório de Processos e Projetos) e quadro 35 voltam como pergunta, sem inferência.
+- 2026-11-14 09:18: E4.76 delta do review do K-324 A e B aprovado (tech-lead-103, 7ff3d533, sobre 567270bc): A1 e A2 resolvidos; componente e teste lidos por inteiro; mutantes linhas.length e some (false e true) mortos; 234 testes da pasta apontamento. Partes A, B e C com review aprovado. E4.77 QA e E4.78 UX delegados.
+- 2026-11-14 09:19: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-63.md 2d459b069edde9f44fe2e87e6a30b9b42eda207cdb96371cf407f500a826e576
+- 2026-11-14 09:19: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-21.md 256468cc524bcb7a29cdea5adede9833b40c065d108c93c93e16b5580d46fb2c
