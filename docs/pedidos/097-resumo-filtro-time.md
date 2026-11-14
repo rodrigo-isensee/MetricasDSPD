@@ -641,3 +641,5 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 23:09: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-36.md 4fd2b32d9c2f0523ed6550321e805bd2c71649fe7f9b1fc0bca8b2a279d09a1e
 - 2026-11-13 23:09: E4.47 L8b (react-frontend-35, worktree 052d) e E4.48 K-320 (react-frontend-36, worktree 052c) delegados em paralelo.
 - 2026-11-13 23:11: PR 401 (K-287, head 87a3b491) aberto pelo assistente do app, no fim da fila. Reenviados ao assistente do app: PRs do K-295 e do K-321 e o envio da branch feature/099-k314-b1; avisado que o PR 396 (K-297) já tem os deltas de review e QA aprovados.
+- 2026-11-13 23:27: entrega conferida 0e0e41bd096a193ff1f5759366631ac7213216c7
+- 2026-11-13 23:27: E4.48 K-320 entregue (react-frontend-36, 0e0e41bd): componente NotaNomesOcultos usado na matriz, na qualidade por pessoa, no mapa diário e no cartão de capacidade; some com nomes reais; testes por cartão e mutante por lugar mortos; web 1626 testes com cobertura; CT-67 do e2e com .first() (não rodado). Review, QA e UX na próxima vaga.

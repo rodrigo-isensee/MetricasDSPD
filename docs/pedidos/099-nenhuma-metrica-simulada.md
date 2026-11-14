@@ -983,3 +983,5 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 23:13: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-106.md e7c4f9901866fb8d2f58fc4a28ad5fbe62f3cf71013373d9db83aa2f09481b74
 - 2026-11-13 23:13: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-40.md 2b1daae3af68feac1e34e72d26dc17e4aa331bc81a853e192d9fc18c2735e8ba
 - 2026-11-13 23:14: E3.187 review do O17 (tech-lead-106, worktree 041b, f33af676) e E3.180 B1 do K-314 (node-backend-40, worktree 052b) delegados. UX do O17 (E3.188) na próxima vaga.
+- 2026-11-13 23:27: brief selado docs/briefs/099-nenhuma-metrica-simulada-ux-designer-14.md fe1870ff0a7611d814336535aee5f8abd53e2283ed8786ea62713218947c43ae
+- 2026-11-13 23:27: E3.188 UX do O17 delegada (ux-designer-14, worktree 041b, f33af676).
