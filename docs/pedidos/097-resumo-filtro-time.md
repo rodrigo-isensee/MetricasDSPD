@@ -141,6 +141,7 @@
 - E4.108 (react-frontend): K-337 web: filtro Setor na BarraFiltrosApontamento, com opcoes.setores do contrato; na feature/097-k337-web, empilhada na feature/097-k337-setor-apontamento.
 - E4.109 (tech-lead): delta do review do K-332 depois da correção do teste .pg (b87c2ec8), com o CI do head verde.
 - E4.110 (qa-engineer): delta do QA do K-332 depois da correção do teste .pg (b87c2ec8), com o CI do head verde.
+- E4.111 (react-frontend): K-336, L11 do plano 097-plano-e5-e7: filtro Setor na BarraFiltros do FL1, FL2 e FL3 (antes de Equipe), setor na URL pelo codec, aviso consolidado CA-45, aplicaveis com setor por cartão, Setor no bloco Fluxo do Resumo e nunca no de Sustentação; o efeito nos cálculos vem com o K-335 (L10b), que espera a consulta C5 do dono; na feature/097-k336-setor-tela, empilhada na fix/k338-foco-folha.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -904,3 +905,6 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 16:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-117.md 93a0b7868e97ccadde822de87fc3952481c223a2629c95f43d0904ebab42c24a
 - 2026-11-14 16:43: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-75.md c6f91d16a457f8c62299589488483d16158f7845f998e899a4f7605869fb8b63
 - 2026-11-14 16:43: K-332 CI do head b87c2ec8 todo verde, inclusive banco (run 43630399955). Deltas E4.109 (review, 056) e E4.110 (QA, 041b) delegados, só leitura do commit de teste. Depois deles, aviso ao assistente para mesclar o 425.
+- 2026-11-14 16:44: E4.110 delta do QA do K-332 aprovado (qa-engineer-75, a6d02686, revisado b87c2ec8): só o teste .pg mudou; CI do head verde. Falta o delta do review E4.109.
+- 2026-11-14 16:46: E4.109 delta do review do K-332 aprovado (tech-lead-117, cb41dbc9, ponta 379e9ee4, revisado b87c2ec8). Regra 27a do dono com a extensão 2a aplicada ao PR 425 (feature/097-k332-setores, head 379e9ee4): review e QA aprovados no código b87c2ec8, CI verde nele (run 43630399955), depois só pareceres; forge-check pr só acusa a conferência. Liberado ao assistente.
+- 2026-11-14 16:47: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-50.md f13d434fbf15d7f539df64d2a5b59f4e7d439e2ecbb10e4d17525bfda2585740
