@@ -142,6 +142,8 @@
 - E4.109 (tech-lead): delta do review do K-332 depois da correção do teste .pg (b87c2ec8), com o CI do head verde.
 - E4.110 (qa-engineer): delta do QA do K-332 depois da correção do teste .pg (b87c2ec8), com o CI do head verde.
 - E4.111 (react-frontend): K-336, L11 do plano 097-plano-e5-e7: filtro Setor na BarraFiltros do FL1, FL2 e FL3 (antes de Equipe), setor na URL pelo codec, aviso consolidado CA-45, aplicaveis com setor por cartão, Setor no bloco Fluxo do Resumo e nunca no de Sustentação; o efeito nos cálculos vem com o K-335 (L10b), que espera a consulta C5 do dono; na feature/097-k336-setor-tela, empilhada na fix/k338-foco-folha.
+- E4.112 (tech-lead): delta do review do PR 427 (fix/k324-concentracao, 9be6885d) depois da correção do CI.
+- E4.113 (qa-engineer): delta do QA do PR 427 (fix/k324-concentracao, 9be6885d) depois da correção do CI.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -908,3 +910,6 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 16:44: E4.110 delta do QA do K-332 aprovado (qa-engineer-75, a6d02686, revisado b87c2ec8): só o teste .pg mudou; CI do head verde. Falta o delta do review E4.109.
 - 2026-11-14 16:46: E4.109 delta do review do K-332 aprovado (tech-lead-117, cb41dbc9, ponta 379e9ee4, revisado b87c2ec8). Regra 27a do dono com a extensão 2a aplicada ao PR 425 (feature/097-k332-setores, head 379e9ee4): review e QA aprovados no código b87c2ec8, CI verde nele (run 43630399955), depois só pareceres; forge-check pr só acusa a conferência. Liberado ao assistente.
 - 2026-11-14 16:47: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-50.md f13d434fbf15d7f539df64d2a5b59f4e7d439e2ecbb10e4d17525bfda2585740
+- 2026-11-14 16:49: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-118.md 7f8b834c139a6bcc3eec251cd8a1fb085425fe0c6dcb51d9c1ba0b6e6ac56692
+- 2026-11-14 16:49: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-76.md e029c5137fe0a8652bc1026eda869bf25a70f5ed8e406d68721596a853536ca6
+- 2026-11-14 16:49: E4.106 PR 427 corrigido (node-backend-40, 9be6885d): teste .pg com a 4ª versão de critério e prettier em CartaoDistribuicao.tsx; CI do head todo verde, inclusive banco e e2e (run 43631090700). Deltas E4.112 (review, 052c) e E4.113 (QA, 041b) delegados. Depois: conflito de CHANGELOG com o K-143 quando o 421 entrar, e o K-341 e o K-334 trazem a base corrigida.
