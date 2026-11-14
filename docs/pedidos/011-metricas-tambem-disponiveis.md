@@ -99,6 +99,8 @@
 - E2.1 (forge:node-backend): implementar E2 depois de E3.1.
 - E3.1 (forge:software-architect): ADR 0020 e plano.
 - E3.2 (forge:ux-designer): CAs na especificação.
+- E3.3 (node-backend): K-086 B-4 da ADR 0020: conferir se erro e log do coletor e do webhook já não levam valor de payload, com o teste de não vazamento por marcador; se faltar, corrigir; na fix/k086-erro-sem-payload.
+- E3.4 (qa-engineer): K-089 B-1 da ADR 0020: conferir se o teste da allow-list de cada entidade tem a lista de proibidos escrita no próprio teste; se faltar, escrever; na fix/k089-allowlist-proibidos.
 - E1.2/E2.2 (forge:tech-lead): code review do back da fase 2 e separação em 3 branches por nível (estratégicas, táticas, operacionais), uma por PR.
 - E1.3/E2.3 (forge:security-engineer): review de segurança (gatilho: dados pessoais no O22, O26, E8 e T14).
 - E1.4/E2.4 (forge:qa-engineer): QA do back da fase 2.
@@ -139,3 +141,7 @@
 - **T14-ordem** (levantada pelo UX no E3.2; não bloqueia a fase 2): com "outros times" oculto (T14-M1 = B), a T14 ainda ordena os projetos pelo total de cards (CA-30), sem mostrar o total. A posição na lista ainda revela algo sobre o tamanho do projeto. Fechar? Opções a preparar com o UX e a segurança.
 - **E7-nome**: confirmar se "E3 pode renomear" era o E7 → "Entregas por sistema".
 - 2026-10-17 (noite) — Pré-condição nova da fase 3 (segurança, revalidação do lote 2, M-1a): aplicar a T14-M1 = B também ao agregado do bloco da T14 (`total: taxa(k, n)`) e à `base.n`, porque eles permitem achar o n e o k de um projeto oculto por subtração; com teste de propriedade. Entra no cartão do ajuste da T14-M1, junto com o K-112.
+
+## Histórico
+- 2026-11-14 16:36: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-1.md 93c931f8fc74cf03d86544df2300c913a49862a60f7bb1f925bc7feee17fe732
+- 2026-11-14 16:36: brief selado docs/briefs/011-metricas-tambem-disponiveis-qa-engineer-1.md 6c2a81fa39e924cfdbc5609ac1a929b2f3f057e22984705a1ac77db3ec9e527a
