@@ -235,6 +235,7 @@
 - E3.196 (node-backend): volta do B1 do K-314 com o A1 do review (regravar docs/qa/evidencias/hash-base-fase-a com hash-base-mock.mjs --salvar e a nota, gate.mjs verde) e os recomendados A2 e A4.
 - E3.197 (security-engineer): encurtar a sonda S1 do parecer docs/security/099-k314-b1.md (mais de 300 caracteres), sem mudar o veredito, sem commit.
 - E3.198 (react-frontend): junção do K-285 (PR 392) com a develop, conflito em web/src/components/ui/CartaoMetrica.tsx (o L8a e o L8b mexeram nele); depois delta do review, da UX e do QA.
+- E3.199 (tech-lead): delta do review do B1 do K-314 depois da volta 1 (0d89a3a5).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1019,3 +1020,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 23:55: E3.197 sem mudança (security-engineer-22): o parecer de segurança do B1 já estava dentro do limite (a sonda S1 tinha sido corrigida pelo autor às 23:51, depois da leitura do review); forge-check docs limpo na worktree.
 - 2026-11-13 23:57: PR 392 (K-285) DIRTY: conflito com a develop em web/src/components/ui/CartaoMetrica.tsx (recolher do L8a). E3.198 junção ao react-frontend (worktree MetricasDSPD-052c). PRs 391 (K-283) e 393 (K-293) só BEHIND: update-branch pedido ao assistente do app, depois deltas.
 - 2026-11-13 23:57: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-28.md 272bd39c60244202a1779d5f88a2f837faa22f4b754355f16bef31ee278c037f
+- 2026-11-13 23:58: E3.196 volta do B1 entregue (node-backend-42, 0d89a3a5): linha de base do hash do mock regravada (hashBase e hashAcelerato; BusinessMap, cards e chamados iguais) com a nota, gate.mjs APROVADO; A2 e A4 feitos. Alerta não bloqueante do gate: chunk F9 do mock com 121,8 KB contra o teto de 120 KB. E3.199 delta do review delegado.
+- 2026-11-13 23:59: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-109.md 8d0856965b7b84db37fce79141163aea97c6a1fa9af7e18e1dd328c73d44c0c6
+- 2026-11-13 23:59: E3.199 delta do review do B1 delegado (tech-lead-109, worktree 052b, 0d89a3a5).
