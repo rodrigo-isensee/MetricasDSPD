@@ -107,6 +107,7 @@
 - E3.8 (tech-lead): review do K-089 (fix/k089-allowlist-proibidos, f45e5872), só testes.
 - E3.9 (tech-lead): corpo e comando dos PRs do K-086 e do K-089 para o assistente do app.
 - E3.10 (node-backend): K-086, trazer a develop para a fix/k086-erro-sem-payload e resolver o conflito do CHANGELOG mantendo as duas entradas.
+- E3.11 (node-backend): K-347, o tratarErro (server/src/plataforma/erros.ts) passa a logar só tipo e código em todo 5xx e no log de resposta fora do schema, em todas as rotas, sem exceção por caminho (A3 do review e QA e A1 e A2 da segurança do K-086); na fix/k347-log-5xx-sem-erro-cru, empilhada na fix/k086-erro-sem-payload.
 - E1.2/E2.2 (forge:tech-lead): code review do back da fase 2 e separação em 3 branches por nível (estratégicas, táticas, operacionais), uma por PR.
 - E1.3/E2.3 (forge:security-engineer): review de segurança (gatilho: dados pessoais no O22, O26, E8 e T14).
 - E1.4/E2.4 (forge:qa-engineer): QA do back da fase 2.
@@ -164,3 +165,4 @@
 - 2026-11-14 17:06: E3.8 review do K-089 aprovado (tech-lead-2, 22097ad7): lista da ADR completa, CI verde, mutante próprio morto; A1 stg_comentario_instante sem lista (anotar no cartão que a criar), A2 juntar as duas listas escritas à mão numa fixture única (cartão). K-089 com portões completos (classe T, só review): PR liberado, sem conflito. E3.9 corpos prontos (k086-k089-abrir-pr.txt): K-086 conflita no CHANGELOG com a develop depois do K-143; precisa de merge da develop e deltas.
 - 2026-11-14 17:12: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-2.md 1076f86f0cc9e17f9ea9a1d2c3a162082c0e2b117873322f98603789be9606f6
 - 2026-11-14 17:40: E3.10 merge da develop no K-086 (node-backend-2, cb2ca322): só CHANGELOG, as duas entradas mantidas; CI do head todo verde (run 43636457756); forge-check pr aprovado no head cb2ca32. Liberado ao assistente.
+- 2026-11-14 17:46: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-3.md 80af13cbf46fbdbfbe399b65060bee0c34b058b0851e1d2908bb9350e56fbd1f
