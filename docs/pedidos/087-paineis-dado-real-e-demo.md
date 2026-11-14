@@ -140,3 +140,4 @@ PERGUNTA AO DONO (2026-11-14 14:27): PERGUNTA: P-K215-2 (textoEquipes do front p
 - 2026-11-14 14:54: brief selado docs/briefs/087-paineis-dado-real-e-demo-node-backend-7.md 89408e5cf1dffa792f10883009dc40990895133c615a3a3ab93d95a5c382f639
 - 2026-11-14 15:02: brief selado docs/briefs/087-paineis-dado-real-e-demo-tech-lead-15.md 44d26ce603259257806efa59b0c63db6b8d592c2973a1f5eaa1ffb02e9f6ce59
 - 2026-11-14 15:03: brief selado docs/briefs/087-paineis-dado-real-e-demo-qa-engineer-7.md e0e8bb8ef74d208b50629f3229cfcf0042c8c38059c044aeb7d897040f04be4f
+- 2026-11-14 15:08: E3.13 delta do review do K-215 aprovado (tech-lead-15, 692c6bc1 sobre 0a250dca): A1 a A3 do review e A1 e A2 do QA resolvidos; CHANGELOG.md e opcoes-recorte.test.ts conferidos por inteiro (extensão 2a); A4 recomendado (comentário cita repositorio.ts:57, a guarda está em :58). Falta o delta do QA (E3.14) e o CI verde.

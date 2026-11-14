@@ -125,6 +125,10 @@
 - E4.92 (node-backend): K-337 parte do servidor (L12 do plano docs/analises/097-plano-e5-e7.md): GRANT de dim_card.quadro_id ao dspd_api_apontamento, lerLinhas com o quadro, setor em LinhaApontamento e no filtrar da biblioteca, setor na consulta e opcoes.setores; na feature/097-k337-setor-apontamento, empilhada na feature/097-k332-setores; gatilho de segurança.
 - E4.93 (tech-lead): review do K-338 (fix/k338-foco-folha, ba658ac9, empilhada na fix/k323-filtros-web).
 - E4.94 (qa-engineer): QA do K-338, no mesmo head do review.
+- E4.95 (tech-lead): review do K-341 (fix/k341-sem-projeto-fixo, 3e9fdd6f, empilhada na fix/k324-concentracao).
+- E4.96 (qa-engineer): QA do K-341, no mesmo head do review.
+- E4.97 (ux-designer): revisão de UX do K-341 implementado (CA-33 e CA-34), parecer sem commit.
+- E4.98 (qa-engineer): K-332, trocar o commit do frontmatter de docs/qa/097-k332.md para o head que o delta do QA conferiu, para o forge-check pr aceitar o parecer.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -174,6 +178,7 @@ DECISÃO DO DONO (2026-11-14 13:31): P-097-10 e quadro 35, opção 4a: o quadro 
 DECISÃO DO DONO (2026-11-14 13:33): Grafia dos setores, opção 5a: quadro 24 = Escritório de Processos e Projetos; quadro 25 = Sistemas de Vendas e Operações (como na lista dos 7 setores de 11/11). Muda o rótulo do 24 no dicionário do K-332 (o 25 já está assim); E4.85 ao node-backend na branch do K-332 → "a" · atributos: confere=seguro; forge=0.46.0
 PERGUNTA AO DONO (2026-11-14 13:43): PERGUNTA: K-342, A1 da segurança do K-332; recomendação do Jarvis: sim, fechar, porque os setores mudam raramente e o arquivo hoje é editado pelo time, não pelas pessoas; não bloqueia o K-332 → "A lista de setores pode ficar fechada no código (mais segura: nenhum nome estranho entra por engano), com o custo de que um setor novo passa a exigir uma mudança de código e uma release, em vez de só ajustar o arquivo de domínio?"
 PERGUNTA AO DONO (2026-11-14 14:55): "PERGUNTA: o dono roda a consulta C5 (só leitura, em /home/rodrigoisensee/pedidos-assistente/c5-consulta-setor.txt) na base local com dados reais e devolve as duas contagens por granularidade? Destrava o K-335 (L10b) e depois o K-336 (L11). Recomendação: rodar (a); alternativa (b): seguir com o quadro atual do card sem medir, aceitando o risco R2."
+PERGUNTA AO DONO (2026-11-14 15:19): "PERGUNTA: revisão de UX do K-341 (ux-designer-23): a linha sem projeto fica fixa embaixo, mas ainda dentro do gráfico, entre os 10 maiores e Demais; com 12 projetos aparecem 11 barras sob o texto 10 projetos, de 12. Recomendação (a): tirar a linha do gráfico e mostrá-la como linha própria depois de Demais e do botão Ver todos, com as horas; (b): manter como está. 3 achados médios e 3 baixos na revisão."
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -845,3 +850,10 @@ PERGUNTA AO DONO (2026-11-14 14:55): "PERGUNTA: o dono roda a consulta C5 (só l
 - 2026-11-14 14:52: brief selado docs/briefs/097-resumo-filtro-time-node-backend-38.md 9c3964ddf01d3eb52b43c43806bd705da210f58b4c0a3215744496c2046f7a2f
 - 2026-11-14 15:03: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-113.md 5a90a10adb8bba2f88dcaeb9c55540ccd6173c75105890aea3b68982ca54e733
 - 2026-11-14 15:03: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-69.md 1e0279f5c82f1b20a7ae73f9fb28bea9383213677ecf1cca86f8adee664c9225
+- 2026-11-14 15:06: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-70.md 961c1304abb96a33f0b4430e1a4961b11d5d0ebef9dc20b2fc7eed63c06f3891
+- 2026-11-14 15:06: ERRO-JARVIS: o brief do QA do K-338 (qa-engineer-69) apontou as worktrees 052h e 052c, ocupadas pelo K-341 e pelo K-334 em andamento; o QA parou sem tocar nelas. Refeito em qa-engineer-70 na worktree 056, livre. Antes de cada brief, conferir a worktree contra a lista dos agentes em andamento. Também: o .git/config.lock antigo faz falhar git switch -c com ligação ao remoto (causa do K-143 na base errada e do primeiro commit solto do K-338); briefs passam a usar --no-track.
+- 2026-11-14 15:11: E4.93 review do K-338 aprovado (tech-lead-113, 5d487a85 sobre ba658ac9): D1, D2, D3 e A7 atendidos; 129 linhas; 6 mutantes mortos; A1 recomendado (zerar a marca de foco antes do focus); PR empilhado depois do K-323. QA E4.94 em andamento (qa-engineer-70, worktree 056).
+- 2026-11-14 15:14: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-114.md 48e9c37ca336b613862b67a14664e3ce64bf5e87b2fac3ef5dbc43b7ede1073a
+- 2026-11-14 15:15: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-71.md 405e2d46522a40848e6061c4cb1a7b6338328728d54b6014aa48763f817c3edd
+- 2026-11-14 15:15: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-23.md 8cfad804edf430ca64ebd2a4c3e22d0d660d177e47e223fcbdeef4c9d2e13fd7
+- 2026-11-14 15:18: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-72.md 532ec3ca1e40b42f04d0d0930b0ce268ea1bf03a36914272b9187bacb1bebe39
