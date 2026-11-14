@@ -153,6 +153,7 @@
 - E4.120 (qa-engineer): QA do K-337 web e delta do QA do K-337 servidor numa passada, na feature/097-k337-web.
 - E4.121 (ux-designer): revisão de UX do filtro Setor na aba Apontamento (K-337 web), parecer sem commit.
 - E4.122 (node-backend): PR 427, merge da develop na fix/k324-concentracao depois de os pareceres do A+B irem para 097-k324ab.md; conflito esperado só no CHANGELOG.
+- E4.123 (react-frontend): K-344, B-2 e B-3 da UX E4.78 no cartão recolhido (foco volta ao Recolher/Expandir depois do Tentar de novo; nome acessível Tentar de novo com o título do cartão); na fix/k344-recolhido-foco, da develop (o K-324 C já entrou).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -937,3 +938,4 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 17:15: E4.121 revisão de UX do K-337 web não aprovada (ux-designer-25, sem commit em /home/rodrigoisensee/Metricas/MetricasDSPD-041b/docs/ux/097-revisao-k337.md): barra, URL e chips corretos; A1 a A4 altos no mapa diário, que só trata a Equipe (nota, vazio com botão por filtro, dica e nome acessível, aplicaveis do CartaoDiario.tsx:360 sem setor), com o texto proposto; A5 médio sem teste do mapa com Setor; A6 baixo (aviso consolidado de setores não aparece no Apontamento; recomenda manter, decisão do dono). Volta única ao react-frontend depois do review e do QA. ERRO-JARVIS: o brief citou docs/ux/097-equipe-em-todas-as-telas.md, que não existe na branch.
 - 2026-11-14 17:16: brief selado docs/briefs/097-resumo-filtro-time-node-backend-43.md 0fd28c30a2f1eaf3a7f1cbf9092a098fc22238fa3bd57520569f19b52e44dcf9
 - 2026-11-14 17:16: E4.117 parecer de review do K-324 A+B movido para docs/reviews/097-k324ab.md (tech-lead-119, f0367dfe), citação em 097-e472.md ajustada, parecer regravado com Write para manter a autoria; forge-check pr só acusa a conferência. E4.122 merge da develop no 427 delegado (node-backend-43, 052c). Candidata para a retro: git mv de parecer derruba o registro de autoria (R-REVIEW).
+- 2026-11-14 17:22: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-52.md 26214d0a4a1f011a63c7f6c78aace55271ff944a974d52bdc160ed632d25b7ab
