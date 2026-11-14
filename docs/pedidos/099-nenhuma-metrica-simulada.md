@@ -219,6 +219,7 @@
 - E3.180 (node-backend): K-314 B1 pelo plano docs/architecture/features/099-k314-unidade-exibicao.md: migração 0037 (exibir_pa e exibir_r), carregador do ac:ref-sync com a unidade tirada do texto_proc e recusa, leitura, biblioteca repassando a unidade, contrato do S1 com exibirEm, OpenAPI e data-model, branch feature/099-k314-b1.
 - E3.181 (tech-lead): delta do review da junção do K-308 (f7ef17c4, conflito em referencia/index.ts).
 - E3.182 (qa-engineer): delta do QA da junção do K-308, depois do review.
+- E3.183 (node-backend): K-321, teste da entrada ac:reprojetar-etapas (código de saída 4 na recusa e stdout só com contagens, ADR 0027 7.4), pelo molde de ref-sync-calendario-entrada.test.ts, branch fix/k321-teste-reprojetar-entrada.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -959,3 +960,5 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:32: E3.181 delta do review da junção do K-308 delegado (tech-lead-104, worktree 041, f7ef17c4).
 - 2026-11-13 22:47: E3.181 delta do review da junção do K-308 aprovado (tech-lead-104, 4620834d, sobre f7ef17c4): nenhum export perdido; K-308 aprovado sem mudança; exceção de fronteira segue estreita; CI do PR 389 todo verde inclusive e2e. E3.182 delta do QA delegado.
 - 2026-11-13 22:48: PR 389 (K-308) mesclado às 01:47Z (22:47) pela conta do dono, no head f7ef17c4 (merge commit 76c1fe90), com CI todo verde e o delta do review da junção aprovado, ANTES do delta do QA da junção (E3.182 fica sem objeto: o gerador recusa etapa de QA em PR mesclado). Lacuna registrada para a retrospectiva; risco baixo (conflito só de exports, conferido pelo review e pelos testes). A área passa de novo pelo QA no K-321 (teste da entrada ac:reprojetar-etapas), que agora pode começar. Ação do dono depois da próxima release: ref:sync-calendario e ac:reprojetar-etapas com o worker da coleta parado.
+- 2026-11-13 22:49: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-38.md 627995c31e57bcec4220b5b8a239a9aecb93358e8b5e84366cee2db76c0ad3dc
+- 2026-11-13 22:49: E3.183 K-321 delegado (node-backend-38, worktree MetricasDSPD-041, branch fix/k321-teste-reprojetar-entrada de 76c1fe90).
