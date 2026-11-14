@@ -118,6 +118,11 @@
 - E4.85 (node-backend): K-332, decisão 5a do dono: rótulo do quadro 24 passa a Escritório de Processos e Projetos no dicionário de setores, com o teste do arquivo versionado, na feature/097-k332-setores.
 - E4.86 (tech-lead): review da E4.72 (fix/k324-concentracao).
 - E4.87 (qa-engineer): QA da E4.72.
+- E4.88 (react-frontend): K-341, decisão 3a e A1 do review da E4.72: no AP-PROJETO a linha sem projeto fica fixa embaixo, fora das dez vagas e das contagens; texto do achado de concentração com horasSemProjeto; frase de leitura sem escolher a linha sem projeto; na fix/k341-sem-projeto-fixo, empilhada na fix/k324-concentracao.
+- E4.89 (react-frontend): K-338, D1 a D3 e A7 do K-323: foco das listas da folha do celular só se estava naquela lista, Tentando de novo na região viva, recuo do foco para a região de vazio; na fix/k338-foco-folha, empilhada na fix/k323-filtros-web.
+- E4.90 (react-frontend): K-334, M-1, B-2, B-3 e Q-2 da UX E4.78: cartão recolhido em erro anunciado (role=status só no erro), foco no Tentar de novo, nomes acessíveis distintos, texto do só sem projeto; na fix/k334-recolhido-erro, empilhada na fix/k324-recolher.
+- E4.91 (tech-lead): K-324 C, trazer a fix/k324-recolher (A+B) para a fix/k324c-cartao-recolher por merge e resolver de antemão os conflitos add/add dos pareceres, para o PR do C não travar depois do merge do A+B.
+- E4.92 (node-backend): K-337 parte do servidor (L12 do plano docs/analises/097-plano-e5-e7.md): GRANT de dim_card.quadro_id ao dspd_api_apontamento, lerLinhas com o quadro, setor em LinhaApontamento e no filtrar da biblioteca, setor na consulta e opcoes.setores; na feature/097-k337-setor-apontamento, empilhada na feature/097-k332-setores; gatilho de segurança.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -831,3 +836,7 @@ PERGUNTA AO DONO (2026-11-14 13:43): PERGUNTA: K-342, A1 da segurança do K-332;
 - 2026-11-14 14:33: E4.86 review da E4.72 aprovado (tech-lead-111, 67726f4e, sobre 40ae7c09): decisão 1a cumprida no achado; critério registrado; contrato compatível (campo opcional, sem mudar versão; bundle antigo recusa até recarregar por ser strict); sem gatilho de segurança; 7 mutantes mortos. A1 recomendado: a frase de leitura do AP-PROJETO (CartaoDistribuicao.tsx:160) entra explicitamente no K-341. forge-check docs reprova por docs/qa/097-k324.md (Achados com nenhum.) vindo da base fix/k324-recolher: E4.87 ao QA corrige o formato na fix/k324-recolher e faz o QA da E4.72.
 - 2026-11-14 14:36: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-68.md a2e4b0cf61491dd675e85f7de50073bede4285ef02931286faaf97a6ade3f90a
 - 2026-11-14 14:37: E4.87 QA da E4.72 delegado (qa-engineer-68, worktree 052h): inclui corrigir o formato de docs/qa/097-k324.md nesta branch; o PR do K-324 A+B sozinho ainda carregaria o formato antigo, então a recomendação é abrir A+B e E4.72 num PR só, a partir da fix/k324-concentracao.
+- 2026-11-14 14:48: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-45.md 2160548c89379537c5cafdf8c952150571a83508a2f65b95b7ea8d77518e9f7c
+- 2026-11-14 14:48: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-46.md 3c9938f481495f135dc8383460575012e15fe36ce84792ba16df84841ae9df65
+- 2026-11-14 14:48: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-47.md 0283f1d53390c41c25ecf79074acf13ff1db30a43bf0e8d9b15d461bf7b65c07
+- 2026-11-14 14:52: brief selado docs/briefs/097-resumo-filtro-time-node-backend-38.md 9c3964ddf01d3eb52b43c43806bd705da210f58b4c0a3215744496c2046f7a2f
