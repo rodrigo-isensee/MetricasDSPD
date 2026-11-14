@@ -209,6 +209,7 @@
 - E3.170 (qa-engineer): QA do K-318, depois do review, na mesma worktree.
 - E3.171 (ux-designer): K-297 (texto do Catálogo: o parágrafo diz 45 métricas do briefing mais 1 de percepção, o código tem 65 linhas e 62 códigos) e K-314 (regra J2 de exibição do S1 com o dia de 8 h 48: unidade de cada prazo), na branch docs/099-ux-k297-k314, sem commit; pode virar pergunta ao dono.
 - E3.172 (tech-lead): commit, review e push dos documentos de UX do K-297 e K-314 (docs/ux/099-k297-k314.md e docs/ux/099-textos-sem-simulado.md) na branch docs/099-ux-k297-k314.
+- E3.173 (tech-lead): commit e delta do review da volta 1 dos documentos de UX do K-297 e K-314, conferindo o parágrafo do K-297 contra a ponta de fix/k297-catalogo-sem-numero.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -920,3 +921,5 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:05: K-297 já implementado e aprovado em 12/11 na branch fix/k297-catalogo-sem-numero (6fd92647 código, ec0f46b7 QA, 9edc8894 review), nunca levada a PR: abertura pedida ao assistente do app, sem merge até o delta da junção. A volta da UX alinha o documento a esse texto e reescreve o K-314 pela Q-099-11.
 - 2026-11-13 22:06: brief selado docs/briefs/099-nenhuma-metrica-simulada-ux-designer-12.md 6de3c48747c29e2ef5bd3ba1527834afc3f422547c49197b63a7dca050ca8237
 - 2026-11-13 22:06: Volta 1 dos documentos de UX (A1 a A4) delegada (ux-designer-12, worktree 056, e80877ef).
+- 2026-11-13 22:08: Volta 1 dos documentos de UX feita (ux-designer-12, sem commit na worktree 056): A1 letras da pergunta 30 iguais às do pedido; A2 o texto do K-297 é o aprovado em 12/11 na branch fix/k297-catalogo-sem-numero (sem trabalho novo do front no K-297, só o merge dessa branch); A3 origem do 45 citada (linhas.ts:35); A4 K-314 reescrito pela Q-099-11 = A, com a tabela dos 10 prazos na unidade e no relógio do PROC e a mediana, o P85, o P95 e a média na unidade do alvo da linha (CA-5 a CA-9). Decisão de UX a conferir no review: minutos permitidos no primeiro atendimento de P1 (15 min) e P2 (30 min) porque o PROC os escreve assim (fallback: 0,25 h e 0,5 h corridas). Front: formatar.ts, CartaoS1.tsx, notas.ts e testes; arquiteto: campo de unidade de exibição por célula (sugestão exibirEm) em acelerato-alvos.json e ref_alvo_prioridade. Tabela da J2 em especificacao.md:689-693 a refazer. E3.173 delta do review delegado.
+- 2026-11-13 22:08: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-100.md 419f8bb42e534bda6b4b121d53ce3e206084f436314763f5c36f3aee20387c2b
