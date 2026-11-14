@@ -33,6 +33,9 @@
 
 ## Perguntas na fila
 
+## Decisões do usuário (registro literal)
+DECISÃO DO DONO (2026-11-14 08:10): K-213 D1, opção 4a: o node-backend monta uma consulta só de leitura à API do BusinessMap (uma página de worklogs, sem gravar, só a contagem com e sem a chave comment, sem nome nem texto); o dono roda com a chave do .env, devolve os dois números e confere 2 ou 3 apontamentos com texto no BusinessMap. Os 40% só se leem como retrato depois disso → "A" · atributos: confere=mede; forge=0.46.0
+
 ## Histórico
 - 2026-11-10 12:45: DONO (literal): "quero que voce termine tudo para operacionais, acelerato e apontamentos e com isso na main suba uma demo com dados reais para eu testar. Mas so quando acabar tudo". Recibo (Jarvis): vou fazer: fechar o que é do time nos três painéis (Lote 7, release, 6b, 9a e 9b do 075 depois da primeira coleta, K-215, K-244, K-213) e um comando único da demo que o dono roda com o `.env` dele; não vou fazer: o que depende de pessoas da WS1 e WS4 nem o merge na main. DECISÃO DO DONO (2026-11-10 12:45): recibo confirmado: "isso".
 - 2026-11-10 12:45: DECISÃO TÉCNICA (Jarvis): em paralelo agora: E4.1 (devops-engineer, worktree 056d, branch nova feature/087-demo-dado-real a partir da develop atual) e E3.3 (software-architect, só leitura); E3.1 e E3.2 entram quando o react-frontend e o node-backend liberarem.
