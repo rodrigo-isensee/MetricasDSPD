@@ -109,6 +109,7 @@
 - E4.76 (tech-lead): review do K-324 partes A e B (fix/k324-recolher, 27dfa5d6) e parte C (fix/k324c-cartao-recolher).
 - E4.77 (qa-engineer): QA do K-324 partes A, B e C.
 - E4.78 (ux-designer): revisão de UX do K-324 (resumo do AP-PROJETO, Restaurar, Tentar de novo recolhido) com Q-1 e Q-2.
+- E4.79 (node-backend): K-332, dicionário de setores do BusinessMap preenchido com os nomes que o dono passou (pedido 099, 12/11 22:15 e 13/11 07:07) e as decisões do 097 sobre os quadros 24, 35 e 79, na branch feature/097-k332-setores; PR próprio com parecer de segurança.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -757,3 +758,5 @@ DECISÃO DO DONO (2026-11-14 08:06): resposta à pergunta do sem projeto no dest
 - 2026-11-14 09:13: E4.70 volta 1 do K-324 B entregue (react-frontend-41, 567270bc): RESUMO_PROJETO com tem a linha (N projetos e horas sem projeto também com N 1 e 0), testes com o texto exato do desenho, fixture com Sem iniciativa; web 1667 testes, cobertura 100%. E4.76 delta do review delegado.
 - 2026-11-14 09:13: Conferência da volta 1 do K-324 B não cumpriu (567270bc): só escopo fora do declarado em CartaoDistribuicao.tsx e recolher.test.tsx, que o A1 do review mandava mexer. ERRO-JARVIS: o brief da volta (react-frontend-41) não declarou esses arquivos. A regra 27a não cobre; o delta do review confere os dois por inteiro.
 - 2026-11-14 09:13: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-103.md 4758c7d04efcc0b0d550a5795602f41ac794c24acfa5cb05cc541437427d7bc1
+- 2026-11-14 09:16: brief selado docs/briefs/097-resumo-filtro-time-node-backend-34.md 004f9baf5e885bf797101ef87134fe94b77d3b98014d8757be4acb5f028eef6c
+- 2026-11-14 09:16: E4.79 K-332 delegado (node-backend-34, worktree 052d, feature/097-k332-setores): dicionário de setores com os nomes do dono; divergência de grafia (24 Escritório de Projetos x P-097-8 Escritório de Processos e Projetos) e quadro 35 voltam como pergunta, sem inferência.
