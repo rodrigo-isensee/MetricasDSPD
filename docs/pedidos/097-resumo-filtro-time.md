@@ -82,6 +82,9 @@
 - E4.49 (tech-lead): review do K-320 (fix/k320-nomes-ocultos, 0e0e41bd).
 - E4.50 (ux-designer): revisão da interface do K-320, sem commit.
 - E4.51 (qa-engineer): QA do K-320 depois do review, commitando a revisão de UX.
+- E4.52 (tech-lead): review do L8b (feature/097-l8b-recolher-paineis, 50561b92).
+- E4.53 (ux-designer): revisão da interface do L8b, sem commit.
+- E4.54 (qa-engineer): QA do L8b depois do review, commitando a revisão de UX.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -648,3 +651,7 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 23:27: E4.48 K-320 entregue (react-frontend-36, 0e0e41bd): componente NotaNomesOcultos usado na matriz, na qualidade por pessoa, no mapa diário e no cartão de capacidade; some com nomes reais; testes por cartão e mutante por lugar mortos; web 1626 testes com cobertura; CT-67 do e2e com .first() (não rodado). Review, QA e UX na próxima vaga.
 - 2026-11-13 23:29: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-94.md 84c0f9888a00913159a3a2259134c5c55cab6cbfc689e99eaf95a51a3db5a335
 - 2026-11-13 23:29: E4.49 review do K-320 delegado (tech-lead-94, worktree 052c, 0e0e41bd); UX do K-320 na próxima vaga.
+- 2026-11-13 23:35: E4.49 review do K-320 aprovado (tech-lead-94, e8c1c12a, sobre 0e0e41bd): componente nos quatro lugares; mutante de nomesReais morto; CT-67 com .first() passa. A1 recomendado: a guarda linhas.length > 0 em CartaoDiario.tsx:279 sem teste do caso sem pessoas (mutante sobrevive). CI: testes cancelado pelo push do parecer; vale o CI do PR. E4.50 UX delegada.
+- 2026-11-13 23:35: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-18.md ac0512e366a21bcda1941c201af46e89df50ca86982f20fe5d9775bab40c78a4
+- 2026-11-13 23:36: E4.47 L8b entregue (react-frontend-35, 50561b92): develop trazida, conflitos com o mecanismo do L8a da develop e o L8b por cima; ressalvas M1, M2, B1, B2, A1 a A3 da UX do L8a com teste; AP-KPIS não recolhe; 19 mutantes mortos; web 1633 testes com cobertura. forge-check entrega não cumpriu só por docs/tecnica/arquitetura-front.md (fora do declarado, na junção): o review avalia. E4.50 UX do K-320 (ux-designer-18) e E4.52 review do L8b delegados.
+- 2026-11-13 23:36: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-95.md 84dfa82c9daeed1cd75fa057752bc4798075a736bbeaf54b0fc2f257359a1c5a
