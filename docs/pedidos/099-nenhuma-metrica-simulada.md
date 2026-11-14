@@ -236,6 +236,7 @@
 - E3.197 (security-engineer): encurtar a sonda S1 do parecer docs/security/099-k314-b1.md (mais de 300 caracteres), sem mudar o veredito, sem commit.
 - E3.198 (react-frontend): junção do K-285 (PR 392) com a develop, conflito em web/src/components/ui/CartaoMetrica.tsx (o L8a e o L8b mexeram nele); depois delta do review, da UX e do QA.
 - E3.199 (tech-lead): delta do review do B1 do K-314 depois da volta 1 (0d89a3a5).
+- E3.200 (tech-lead): delta do review da junção do K-285 (PR 392, 79c5cab7), depois QA.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1026,3 +1027,7 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 00:04: E3.199 delta do review do B1 aprovado (tech-lead-109, 5e9f7b94, sobre 0d89a3a5): A1, A2 e A4 resolvidos; build e gate verdes no CI; o alerta do F9 (121,8 KB) é do build local com mock, só alerta pela ADR 0003, fora deste PR (cartão de acompanhamento sugerido). A3: o PR marca contrato incompatível. E3.195 QA delegado, commitando o parecer de segurança.
 - 2026-11-14 00:04: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-67.md 62389d4c62f005cd814dc3c53ba35b825c234d27d2b227a11f1b1c495b6a9a86
 - 2026-11-14 00:05: E3.195 QA do B1 delegado (qa-engineer-67, worktree 052b, 5e9f7b94).
+- 2026-11-14 00:07: entrega conferida 79c5cab7f9345144fbfb35a58a122e2dc1afb9e1
+- 2026-11-14 00:07: E3.198 junção do K-285 feita (react-frontend-28, 79c5cab7): conflito em CartaoMetrica.tsx resolvido com o recolher do L8a e a faixa de selos do K-285; motivo a 14 px e role status intactos; web 1625 testes com cobertura 100%. E3.200 delta do review delegado.
+- 2026-11-14 00:07: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-110.md 9eeec311748c56a1a5db974a1073d298714cd5478e5df01059d15d22cc3e37af
+- 2026-11-14 00:08: E3.200 delta do review da junção do K-285 delegado (tech-lead-110, worktree 052c, 79c5cab7).
