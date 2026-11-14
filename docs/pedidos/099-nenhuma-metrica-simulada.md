@@ -1068,3 +1068,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 03:30: E3.207 segunda junção do K-285 feita (react-frontend-29, 0d1fae19): recolher do L8a e L8b da develop mantido; K-285 por cima (min-h-6 só com !recolhido e base, data-testid); web 1652 testes, cobertura 100%. E3.208 delta do review delegado.
 - 2026-11-14 03:30: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-113.md 4df450abbd11d2767b227c7fb82bcfd47d30f12761f6d1f64d44177283592ada
 - 2026-11-14 03:30: E3.208 delta do review da segunda junção do K-285 delegado (tech-lead-113, worktree 052c, 0d1fae19).
+- 2026-11-14 03:49: E3.208 delta do review da segunda junção do K-285 aprovado (tech-lead-113, 9473f97c, sobre 0d1fae19): conflito só na faixa de selos, recolher intacto; 110 testes; CI do PR 392 sobre 0d1fae19 verde (inclui e2e). E3.209 delta do QA delegado.
+- 2026-11-14 03:50: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-70.md 59ce6b58e625372226ff424a2d3dc9c66dc957276711ac1a880710ae70c86b10
+- 2026-11-14 03:50: E3.209 delta do QA da segunda junção do K-285 delegado (qa-engineer-70, worktree 052c, 9473f97c).
