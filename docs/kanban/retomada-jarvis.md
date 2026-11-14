@@ -1,4 +1,4 @@
-# Retomada do Jarvis: estado salvo (2026-11-14, por volta das 01:15)
+# Retomada do Jarvis: estado salvo (2026-11-14, 13:50, PARADO por créditos)
 
 Este arquivo é para uma sessão nova do Jarvis, que não tem a memória da anterior. A fonte da verdade de cada pedido é o arquivo dele em `docs/pedidos/` (fim do `## Histórico`); confirme sempre com `git` e `gh` antes de agir.
 
@@ -9,6 +9,18 @@ Este arquivo é para uma sessão nova do Jarvis, que não tem a memória da ante
 - **Briefs:** `forge-check brief gerar ... --gravar`; preencher com os scripts do scratchpad da sessão (`portao.py`, `volta.py`, `cortar_fora.py`, `encurtar_achados.py`, `hashes.py`); `selar` (em volta, com `--ref origin/<branch> --parecer <arquivo>`). O selo recusa: sha que não existe, caminho que não existe no repositório principal (descreva o parecer em vez de citar o caminho), mais de 10.000 caracteres (corte o Fora do escopo ao ID da etapa e os achados longos), PQ duplicado. O hook barra `$`, crase, `>` e caminhos `.claude/`, `docs/qa/`, `docs/reviews/`, `docs/security/`, `.githooks/` no texto de comando: grave scripts com a ferramenta Write.
 - **Declare no brief** todos os pacotes que a entrega toca (em contrato ou migração: `docs/contratos/`, `packages/mock/`, `CHANGELOG.md`, `docs/especificacao/`). Três ERRO-JARVIS na noite por isso.
 - **Ao abrir PR:** anotar o número do PR no cartão do quadro.
+
+## Estado em 14/11 13:50 — PARADO por ordem do dono (créditos semanais em 95%)
+Nenhum agente rodando. Nada pesado rodando. Retomar só com ordem do dono.
+
+- **Release 104:** develop congelada em 64826e90 + PR 413 (docs) mesclado (76f5ca25). PR 414 (develop -> homolog) VERMELHO só no job perf: perf.spec.ts clicava a opção Incidente, que o K-295 tirou. Conserto PRONTO e APROVADO: branch fix/104-perf-tipo, head 392053f9 (review docs/reviews/104-fix-perf.md). Falta o assistente do app abrir o PR (comando em /home/rodrigoisensee/pedidos-assistente/release-104-fix-perf-LIBERADO.txt), mesclar, rodar o portão do 414 e abrir homolog -> main (corpo novo em release-104-corpo-3-main.md, que manda seguir o roteiro).
+- **Roteiro do dono (K-333):** aprovado, só local (decisão a do dono: dados reais neste computador), branch docs/104-roteiro-dono 5ef5d25f; PR na fila. A parte da VM ficou no K-340.
+- **Fila pós-release** (/home/rodrigoisensee/pedidos-assistente/fila-pos-104.txt), todos com portões completos: K-324 A+B (fix/k324-recolher), K-332 (feature/097-k332-setores 2c986a8e), K-330 (feature/087-k330-d1-comment), K-324 C (fix/k324c-cartao-recolher, conflita com A+B nos pareceres: ajustar depois do A+B), K-323 (fix/k323-filtros-web cabcd10f), K-309 doc (docs/k309-pre-push-proposto), roteiro 104; mais 415 (K-328), K-236/K-243, K-325 e K-327 (espera e2e do PR e QA). Regras 27a e 2a do dono cobrem as conferências que falham só por parecer de outro papel ou arquivo conferido pelo review.
+- **K-309:** volta 3 (0910f63a, envio só de remoção sem lint) SEM review e segurança: os briefs estão selados e NÃO foram disparados (docs/briefs/102-forge-0460-tech-lead-18.md e 102-forge-0460-security-engineer-7.md; textos em scratchpad rv309d e sec309c). Disparar os dois ao retomar.
+- **Decisões do dono hoje (todas gravadas nos pedidos):** 1a, 2a, 3a, 4a, 5a, 6a, 7a, base real local, extensão da 27a, sem projeto fixo embaixo (K-341), quadro 35 fora, grafia 24 Escritório de Processos e Projetos, test e integracao aceitos. Pergunta aberta: fechar a lista de setores no código (K-342, recomendada a).
+- **Branches:** o assistente apagou só docs/097-ux-recolher-setor; as 3 da 7a esperam o dono confirmar pelo app com a análise em pedidos-assistente/k331-analise-3-branches.md.
+- **Cartões novos:** K-328 a K-342 (ver KANBAN). Achados de processo para a retrospectiva: brief de volta sem a lista completa de arquivos (4 vezes), pgrep dentro do sandbox não vê processos de fora, specs que só rodam no portão da homolog, Revisar-sha igual ao Base-sha nos deltas, rascunhos sem rastreio na 052b fazem o pre-push pular o lint.
+- **Só local:** (1) os commits do Jarvis na docs/jarvis-2026-10-23 (não se enviam); (2) o parecer de QA do K-325, commit 858920a3 na worktree ~/Metricas/MetricasDSPD-041b, ainda não enviado (comando de envio em pedidos-assistente/release-104-LEIA-ANTES.txt); (3) três rascunhos antigos do 060 sem rastreio na ~/MetricasDSPD-052b (fora dos commits).
 
 ## Estado em 14/11 01:15
 - **Na develop nesta noite:** PRs 383, 384, 386 a 390, 394 a 399 (L8a, L9, K-317, docs-check, L10a, K-308, lote do Apontamento K-303/K-302/K-289, K-318, K-299, K-297, K-319, retro 101, docs de UX do K-297/K-314). A release 103 está na main (PR 385).
