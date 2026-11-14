@@ -67,6 +67,9 @@
 - E4.34 (react-frontend): K-299, AP-PROJETO depois do L9 (docs/ux/097-revisao-l9.md: M-1, M-2, B-2, B-3 e o A3 do review), branch fix/k299-ap-projeto-l9.
 - E4.35 (react-frontend): K-295, depois do L6 web: T11 por TIPO_ID (A1), mapa de id para rótulo num lugar só (A2), mock sem a opção Incidente (A3), teste do T11 (A4 e A1 do QA), Tipo, Prioridade e Sistema sem opções com mensagem e o T11 explica a aba única (A1 e A2 da UX do L6), branch fix/k295-l6-web.
 - E4.36 (react-frontend): K-287, remover o apelido dos ids antigos da Sustentação (totvs, senior, fluig) e as constantes EQUIPES_SUSTENTACAO_ID e NOME_EQUIPE_SUSTENTACAO; o contrato passa a exigir slug (A3 e A4 do review do L7a); idEquipeSustentacao com Object.hasOwn (A6 do review da volta 1 do L7b), branch fix/k287-ids-antigos-sust.
+- E4.37 (tech-lead): review do K-299 (fix/k299-ap-projeto-l9, 6279c8a4).
+- E4.38 (ux-designer): revisão da interface do K-299, em paralelo ao review, inclusive o teto de 1200 px da altura do gráfico (B-3), sem commit.
+- E4.39 (qa-engineer): QA do K-299, depois do review, na mesma worktree, commitando também a revisão de UX.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -588,3 +591,8 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 21:08: E4.36 K-287 delegado (branch fix/k287-ids-antigos-sust de e5092e05, worktree /home/rodrigoisensee/MetricasDSPD-052b): a remoção do apelido estava marcada para a release seguinte à do L7a e L7b (101), já passou também a 103. Na worktree, a ADR 0026 sem rastreio, idêntica à da develop, foi apagada para permitir a troca; três rascunhos antigos do 060 sem rastreio ficam lá e não entram em commit.
 - 2026-11-13 21:09: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-33.md b7a75d4f76344b0534ab072ddc8588b00b24508520ca881b1ed91f0bc3aaf2af
 - 2026-11-13 21:10: PR 388 (L10a) UNSTABLE às 21:10 só porque o e2e-parte (2/2) estava pendente; nenhum check falhando.
+- 2026-11-13 21:29: entrega conferida 6279c8a40092d7826d3414a4801a886ecc2aeca8
+- 2026-11-13 21:30: E4.34 K-299 entregue (react-frontend-31, 6279c8a4): M-1 sem aria-expanded no botão, M-2 região viva com texto MAIORES.mostrandoTodos, B-2 selo Horas incompletas na linha Demais, B-3 altura do gráfico com teto (40 px por linha, piso 200, teto 1200: valor escolhido pelo autor, a UX confirma), A3 vetor enxuto; 4 mutantes mortos; web 1602 testes, branches 100%. E4.37 review e E4.38 UX em paralelo; E4.39 QA depois.
+- 2026-11-13 21:30: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-16.md c4d6a269704bcd84b58131babea8741fbfc60e2d69f511dcc296d23d3e83f352
+- 2026-11-13 21:31: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-89.md e28a00ab5b386e15490c3c23cc878a0ef013aac22bcfb859a7a5c361473e659f
+- 2026-11-13 21:31: E4.37 review (tech-lead-89) e E4.38 UX (ux-designer-16) do K-299 delegados em paralelo, worktree MetricasDSPD-056, head 6279c8a4.
