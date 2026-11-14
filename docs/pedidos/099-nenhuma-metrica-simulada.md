@@ -1041,3 +1041,4 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 00:16: E3.201 volta 2 do B1 entregue (node-backend-43, e763b1a5): teste com 25 chamados de P3, razão 0,51 e estatística ok comparadas; mutante exibirEm na razão morto; gate APROVADO. E3.202 delta do review delegado; E3.203 delta do QA depois.
 - 2026-11-14 00:17: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-111.md 4cfd2382ebbdbb99deeb288cfeab3ce1b6141fc792e069f508510b2337c1dbd1
 - 2026-11-14 00:17: E3.202 delta do review do B1 delegado (tech-lead-111, worktree 052b, e763b1a5).
+- 2026-11-14 00:17: PR 406 (O17, head 4f15097f) aberto pelo assistente do app; PR 393 (K-293) na fila em 1f3ae5dd. Fila: 398, 397, 399, 400, 401, 402, 403, 404, 405, 406, 393 (396 do K-297 já saiu da fila).
