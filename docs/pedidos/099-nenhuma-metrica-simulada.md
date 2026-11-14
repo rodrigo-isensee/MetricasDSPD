@@ -223,6 +223,9 @@
 - E3.184 (tech-lead): review do K-321 (a70e5fbc).
 - E3.185 (qa-engineer): QA do K-321 e, no mesmo parecer, a conferência pós-merge do K-308 na develop (76c1fe90), que entrou sem o delta do QA da junção.
 - E3.186 (node-backend): retomada do O17 por sistema (K-275, E3.20) na branch feature/099-o17-sistema: trazer a develop (conflito em 5 arquivos) e conciliar com o K-290 (PR 361, COMP-12 exige Sem dado real no O17); se a regra do K-290 e a decisão B da Q do O17 se contradizem, relatar como pergunta, sem decidir.
+- E3.187 (tech-lead): review do O17 por sistema (feature/099-o17-sistema, f33af676), com o e2e COMP-12 e o conjunto MOCK de complementares.spec.ts.
+- E3.188 (ux-designer): revisão da interface do O17 por sistema, sem commit.
+- E3.189 (qa-engineer): QA do O17, depois do review, commitando a revisão de UX.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -975,3 +978,8 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 23:04: E3.185 QA aprovado nas duas partes (qa-engineer-65, 578355aa): K-321 com 5 mutantes mortos; K-308 na develop (76c1fe90) com 75 testes, tsc limpo, job banco verde no push da develop (acelerato-reprojecao-etapas.pg 4 e acelerato-projetor.pg 4) e a junção de referencia/index.ts íntegra. A lacuna do delta do QA da junção do K-308 fica fechada. Portões do K-321 completos: PR pedido ao assistente do app.
 - 2026-11-13 23:04: E3.186 retomada do O17 por sistema delegada ao node-backend (worktree MetricasDSPD-041b, branch feature/099-o17-sistema, e17dc827), pela triagem E1.19 do pedido 102.
 - 2026-11-13 23:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-39.md 9e654e6a0983b448d07ad41d1788679382b580cebe9155b7d5eb8421e44a049d
+- 2026-11-13 23:12: PRs 402 (K-295, 97a2cfca) e 403 (K-321, 578355aa) abertos pelo assistente do app; branch feature/099-k314-b1 enviada (699af53e). Fila: 394, 395, 396, 398, 397, 399, 400, 401, 402, 403. E3.186 O17 retomado (node-backend-39, f33af676): develop trazida, 5 conflitos resolvidos com os dois lados; o K-290 (12/11 03:47) é anterior à decisão B do dono (12/11 09:12, O17 publicado por sistema com dado real): vale a decisão mais recente, o COMP-12 fica em Real; sem pergunta ao dono. Fora dos conflitos: O17 saiu do conjunto MOCK de complementares.spec.ts (e2e não rodado). Classe N: review, QA e UX (interface muda).
+- 2026-11-13 23:13: ERRO-JARVIS: o brief do O17 (node-backend-39) não declarou packages/contratos (origem.ts, origem.test.ts, schemas.ts), que o O17 por sistema exige; forge-check entrega não cumpriu só por isso. Segunda vez na noite (a primeira foi o K-287): ao montar brief de retomada, declarar os pacotes que a branch já toca (git diff --stat da base). O review avalia.
+- 2026-11-13 23:13: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-106.md e7c4f9901866fb8d2f58fc4a28ad5fbe62f3cf71013373d9db83aa2f09481b74
+- 2026-11-13 23:13: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-40.md 2b1daae3af68feac1e34e72d26dc17e4aa331bc81a853e192d9fc18c2735e8ba
+- 2026-11-13 23:14: E3.187 review do O17 (tech-lead-106, worktree 041b, f33af676) e E3.180 B1 do K-314 (node-backend-40, worktree 052b) delegados. UX do O17 (E3.188) na próxima vaga.
