@@ -214,6 +214,7 @@
 - E3.175 (qa-engineer): delta do QA da junção do K-297 (PR 396), depois do review.
 - E3.176 (tech-lead): commit e delta do review da volta 2 dos documentos de UX do K-314 (A5 e A6).
 - E3.177 (software-architect): K-314, campo de unidade de exibição por célula dos alvos (min, h ou dia) a partir do texto_proc, em ref_alvo_prioridade e no contrato do S1, sem mexer no cálculo (T2.5), na branch docs/099-k314-unidade-exibicao; plano para o node-backend e o react-frontend.
+- E3.178 (tech-lead): commit e review do plano técnico do K-314 (docs/architecture/features/099-k314-unidade-exibicao.md), confirmando as duas decisões técnicas (sem versão de critério quando só a unidade de exibição muda; célula sem unidade em horas).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -939,3 +940,5 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:18: ERRO-JARVIS: o Jarvis enviou ele mesmo a branch docs/099-k314-unidade-exibicao (igual à develop, sem conteúdo novo) em vez de pedir ao assistente do app, contra a regra da sessão (pushes simples pelo assistente do app). Sem efeito no código; fica registrado para a retrospectiva. PR 399 (documentos de UX do K-297 e K-314) aberto pelo assistente do app, no fim da fila.
 - 2026-11-13 22:19: brief selado docs/briefs/099-nenhuma-metrica-simulada-software-architect-17.md e081d9988778d8ff68caf4463e0b7dbab47c8bd10adb479c8672f8f504e2bd13
 - 2026-11-13 22:19: E3.177 desenho do K-314 delegado ao software-architect (architect-17, worktree MetricasDSPD-056, branch docs/099-k314-unidade-exibicao).
+- 2026-11-13 22:23: E3.177 plano do K-314 escrito (architect-17, sem commit na worktree 056): unidade nasce do texto_proc no ac:ref-sync com conferência da quantidade e recusa do arquivo inteiro; migração 0037 com exibir_pa e exibir_r nulos nas linhas antigas e CHECK; mudar só a unidade fecha e abre vigência, sem UPDATE e sem versão de critério; contrato do S1 com exibirEm aditivo; cálculo em horas (T2.5); web com fmtPrazo por célula e horasPorDiaUtil do resultado. Divisão: B1 node-backend (gatilho banco: segurança, review e QA), F1 react-frontend depois do B1 e do PR 399. Sem ADR nova. Nada para o dono (Q-099-11). Decisões técnicas a confirmar no review: sem versão de critério quando só a unidade de exibição muda; célula sem unidade aparece em horas com o rótulo do relógio (texto do UX). Riscos: número 0037 pode estar tomado; sync no mesmo dia recusa. E3.178 commit e review do plano delegado.
+- 2026-11-13 22:23: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-103.md de4d0bfbbe3511091170485dfe95033c7a0d8180378af246502cb9f0ebccc75a
