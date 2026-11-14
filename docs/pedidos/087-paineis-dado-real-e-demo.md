@@ -177,3 +177,5 @@ DECISÃO DO DONO (2026-11-14 15:35): Validação do desenho da lista longa do K-
 - 2026-11-14 17:01: brief selado docs/briefs/087-paineis-dado-real-e-demo-tech-lead-20.md 9f3e32dfc369250d3d9c18cd2d02a32d58065471e78ff66ce0e229f4729bfd7f
 - 2026-11-14 17:01: brief selado docs/briefs/087-paineis-dado-real-e-demo-qa-engineer-10.md 62af1850fdc45b6962ce3c9d2742e1ca8f4844dbaaa0d915d00bdadbeaab7d1d
 - 2026-11-14 17:01: brief selado docs/briefs/087-paineis-dado-real-e-demo-ux-designer-3.md 2af14a3e8bb3adb3112e40a2e3cd0c5e75a5cbafaa38cb3da473487dc39c532e
+- 2026-11-14 17:02: E3.26 delta da revisão de UX do K-215 tela aprovado (ux-designer-3, sem commit em /home/rodrigoisensee/MetricasDSPD-052b/docs/ux/087-revisao-k215-tela-delta.md): R1 e R2 resolvidos; baixo: o glifo da seta depende de fonte, conferir no navegador. O parecer de UX sem commit entra na branch pelo próximo commit de outro papel.
+- 2026-11-14 17:06: E3.25 delta do QA do K-215 tela aprovado (qa-engineer-10, 8d1884ef, revisado d47167f1): A1 e A2 resolvidos, R1 e R2 com teste e mutantes mortos; e2e de teclado e 375 px vira cartão (mock com mais de 4 equipes). Falta o delta do review E3.24.

@@ -42,6 +42,7 @@
 - E2.10 (react-frontend): K-126, Worker do mock: pedido pendente para sempre se o postMessage lançar, e guarda para pedido antes do iniciar (A1 e A2 do review do 037); na fix/k126-worker-mock.
 - E2.11 (tech-lead): review do K-126 (fix/k126-worker-mock, 221782fe).
 - E2.12 (qa-engineer): QA do K-126, no mesmo head do review.
+- E2.13 (react-frontend): volta do K-126 pelo review E2.11: try/catch no invólucro do Worker (nucleoMock.worker.ts:11) respondendo erro ao cliente, com teste; A2 do review e A1 do QA (pendentes.delete).
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -98,3 +99,5 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 16:53: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-11.md dc7952c8d454d166a85cbe85a6361c63c71531bcc2b30713f6b72168bc01ab79
 - 2026-11-14 16:53: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-11.md 876bfcd6ae064327b1cfc9ec9b98a1f6cfa79b117d85a7c47720e8111a900bb1
 - 2026-11-14 17:01: E2.12 QA do K-126 aprovado (qa-engineer-11, 9c13051f): vermelho antes do verde (3 falham na base), M2 a M5 mortos, A1 recomendado (M1, pendentes.delete no catch sem teste). Falta o review E2.11.
+- 2026-11-14 17:03: E2.11 review do K-126 reprovado (tech-lead-11, 6ec7ae16, ponta f6b84735): A1 bloqueante, o self.postMessage do invólucro do Worker (web/src/data/mock/nucleoMock.worker.ts:11) segue sem catch e o pedido pode ficar pendente para sempre; a entrega corrigiu o postMessage do cliente, válido mas outro ponto. ERRO-JARVIS: o brief E2.10 reescreveu o A1 do review do 037 com o arquivo errado em vez de copiar a linha literal com arquivo:linha. A2 recomendado (pendentes.delete sem teste). Volta ao react-frontend com o parecer.
+- 2026-11-14 17:04: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-7.md 27298552936b2629ba02a19f784f67981eb68af72bb74b80ec54d16729a3b59d

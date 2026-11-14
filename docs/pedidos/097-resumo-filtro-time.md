@@ -146,6 +146,8 @@
 - E4.113 (qa-engineer): delta do QA do PR 427 (fix/k324-concentracao, 9be6885d) depois da correção do CI.
 - E4.114 (node-backend): K-337 servidor e web: trazer a feature/097-k332-setores corrigida (CI verde) para a feature/097-k337-setor-apontamento e depois a servidor para a feature/097-k337-web, por merge, até o job banco ficar verde nas duas.
 - E4.115 (node-backend): PR 427, trazer a develop (já com o K-143) para a fix/k324-concentracao por merge e resolver o conflito do CHANGELOG mantendo as duas entradas.
+- E4.116 (qa-engineer): PR 427, o parecer de QA do K-324 A+B passa de docs/qa/097-k324.md para docs/qa/097-k324ab.md na fix/k324-concentracao, porque o PR 428 (K-324 C) já levou à develop o seu 097-k324.md.
+- E4.117 (tech-lead): PR 427, o parecer de review do K-324 A+B passa de docs/reviews/097-k324.md para docs/reviews/097-k324ab.md na fix/k324-concentracao, pelo mesmo motivo.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -919,3 +921,6 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 16:51: E4.108 K-337 web entregue (react-frontend-49, 5ff39e51, feature/097-k337-web sobre a servidor): filtro Setor na barra da aba Apontamento, setor na URL e na consulta, sem bloco por setor; 4 mutantes mortos; tsc -b limpo; CI verde exceto banco (herdado do K-332). Arquivos fora da lista vêm da base empilhada (extensão 2a). Lacuna vista pelo autor: a nota e o vazio do mapa diário só falam da Equipe, e o chip de Setor não chega ao mapa diário, que o servidor já recorta pelo Setor (decisão a do dono): entra nos portões da web como achado. E4.114 ao node-backend: merge da K-332 corrigida na servidor e da servidor na web.
 - 2026-11-14 16:52: E4.113 delta do QA do PR 427 aprovado (qa-engineer-76, be8e8b0e, revisado 9be6885d): só teste .pg e formatação; CI todo verde; o parecer do K-324 A+B não precisa de delta. Falta o delta do review E4.112.
 - 2026-11-14 17:01: brief selado docs/briefs/097-resumo-filtro-time-node-backend-42.md 03287489cf66e1109333ed71332c3ccf5914fcedf3d9924d8ca6118a793b61e8
+- 2026-11-14 17:05: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-77.md 43f3cbfe5450eefed034e2fb00d50f12fa94cfec09103ead36afe5a0e2669f9a
+- 2026-11-14 17:05: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-119.md f55c63566fa523b81be581ba58333f11b08c2afdda7b79f8eb824accd6dbaa48
+- 2026-11-14 17:06: E4.115 parado sem merge (node-backend-42): o PR 428 (K-324 C) entrou na develop antes do 427, contra a ordem passada ao assistente, e o merge da develop no 427 conflita em CHANGELOG e add/add nos pareceres docs/qa/097-k324.md e docs/reviews/097-k324.md. E4.116 (QA) e E4.117 (tech-lead) movem os pareceres do A+B para 097-k324ab.md; depois, o merge da develop. E4.114 feito (node-backend-41): K-337 servidor (e7187fb3) e web (ba01774a) com a base K-332 corrigida, CI todo verde nos dois.
