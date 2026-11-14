@@ -29,6 +29,7 @@
 - E1.10 (ux-designer): revisão de interface dos lotes de tela.
 - E3.5 (software-architect): desenho da distribuição por motivo do O2 (agregado no contrato num lote novo ou não), em docs/analises/075-o2-distribuicao.md, sem commit.
 - E3.6 (ux-designer): ajuste da especificação do O2 em docs/ux/075-bloqueios-reais.md se o agregado não vier, sem commit.
+- E3.7 (react-frontend): K-276, achados 2 a 6 da revisão de UX do lote 9a (docs/ux/075-revisao-l9a.md): decisão do O1 também pela série, anel do O2 sem esconder o triângulo do P95, legenda do anel só com bloqueados, apoio do O2 em text-sm, coluna Bloqueado com texto para leitor de tela; na branch fix/k276-o1-o2-ux. Achados 1 e 7 esperam o dono.
 - E5.1 (devops-engineer): agenda diária da coleta do BusinessMap, depois da migração para a VM.
 
 ## Fora do escopo
@@ -387,3 +388,5 @@
 - 2026-11-11 15:41: E1.9 PR 323 (lote 9b) aberto (forge-check pr aprovado com --base develop); todos os checks verdes menos o banco, que falha só pelo teste .pg do K-272 que veio da develop (o banco do push no mesmo head passou); hashes dos aceites recalculados pelo tech-lead conferem com os do autor (O1 41b4c04d, O2 4fc73c6d, O3 652fe7eb). O merge é do dono, depois da correção do teste do K-272 (pedido 097, E6.5) na develop.
 - 2026-11-11 16:22: o PR 323 está em 632f8be8 (a branch foi atualizada com a develop pelo GitHub quando a develop ainda estava vermelha); banco vermelho pelo teste do K-272 e e2e-parte vermelhos (causa não lida). A develop está verde desde o PR 324. DECISÃO TÉCNICA (Jarvis): o tech-lead atualiza a branch com a develop verde, lê a causa do e2e e espera os checks antes do aviso ao dono.
 - 2026-11-11 16:23: o PR 323 (lote 9b) já tinha sido mesclado pelo dono às 16:06 (acd6b095), com o banco vermelho que vinha da develop; o PR 324 (correção do teste do K-272) entrou às 16:08 e o CI da develop em 77c208a9, que tem os dois, ficou todo verde (run 43084376256). Lotes 9a e 9b na develop: o 075 está completo no código; falta a release para a main e a retrospectiva.
+- 2026-11-14 14:17: brief selado docs/briefs/075-bloqueios-reais-react-frontend-8.md 94e3713fbf441b0e276ae5cb0d880ab3046152bfbde0d04522a1bd2bd139bb86
+- 2026-11-14 14:17: E3.7 K-276 delegado (react-frontend-8, worktree 052f, fix/k276-o1-o2-ux da develop): achados 2 a 6 da revisão de UX do 9a; achados 1 e 7 esperam o dono.
