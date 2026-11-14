@@ -217,6 +217,8 @@
 - E3.178 (tech-lead): commit e review do plano técnico do K-314 (docs/architecture/features/099-k314-unidade-exibicao.md), confirmando as duas decisões técnicas (sem versão de critério quando só a unidade de exibição muda; célula sem unidade em horas).
 - E3.179 (node-backend): junção do K-308 (PR 389) com a develop, conflito em server/src/modulos/referencia/index.ts (exports do L10a e do K-308); depois delta do review e do QA.
 - E3.180 (node-backend): K-314 B1 pelo plano docs/architecture/features/099-k314-unidade-exibicao.md: migração 0037 (exibir_pa e exibir_r), carregador do ac:ref-sync com a unidade tirada do texto_proc e recusa, leitura, biblioteca repassando a unidade, contrato do S1 com exibirEm, OpenAPI e data-model, branch feature/099-k314-b1.
+- E3.181 (tech-lead): delta do review da junção do K-308 (f7ef17c4, conflito em referencia/index.ts).
+- E3.182 (qa-engineer): delta do QA da junção do K-308, depois do review.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -952,3 +954,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:28: E3.178 review do plano do K-314 aprovado (tech-lead-103, 203164ea, plano em de9622a6): cumpre a Q-099-11 e o CLAUDE.md; as duas decisões técnicas confirmadas; migração 0037 livre (conferir de novo antes do merge do B1); divisão B1, segurança, review, QA e F1 certa. A1 recomendado: a tabela J2 de especificacao.md:685-693 contradiz a Q-099-11, vai ao ux-designer antes do merge do F1; A2: notas.ts:9 (Tempo útil) entra no F1. PR do plano pedido ao assistente do app. E3.179 junção do K-308 delegada (node-backend-37, worktree MetricasDSPD-041).
 - 2026-11-13 22:30: E3.175 delta do QA da junção do K-297 aprovado (qa-engineer-64, 70bbeeec, sobre 510ed67b): 324 testes do catálogo e complementares; mutante da anotação parcial da S12 morto. Portões do K-297 completos: PR 396 entra na fila de merge com CI todo verde no head. E3.180 B1 do K-314 delegado.
 - 2026-11-13 22:30: PR 400 (plano do K-314) aberto pelo assistente do app, no fim da fila. Branch feature/099-k314-b1 criada da develop 699af53e na worktree MetricasDSPD-052b; envio pedido ao assistente do app (o selo do brief exige a branch no origin). PR 396 (K-297) pedido para a fila de merge.
+- 2026-11-13 22:31: E3.179 junção do K-308 feita (node-backend-37, f7ef17c4): conflito em referencia/index.ts resolvido com os exports dos dois lados (critérios do K-308 e setor do L10a); lint e typecheck dos alterados verdes; 149 testes do server; entrega rc=0. E3.181 delta do review delegado; E3.182 QA depois; PR 389 volta à fila quando os deltas aprovarem.
+- 2026-11-13 22:32: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-104.md dff7fdb49fa031f66b9080db0f107eb16a739374080d1109f1bfae8c464f9716
+- 2026-11-13 22:32: E3.181 delta do review da junção do K-308 delegado (tech-lead-104, worktree 041, f7ef17c4).
