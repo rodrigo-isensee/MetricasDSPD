@@ -106,6 +106,9 @@
 - E4.73 (tech-lead): review do K-323 (fix/k323-filtros-web, 7a3436cb).
 - E4.74 (qa-engineer): QA do K-323 (fix/k323-filtros-web, 7a3436cb).
 - E4.75 (ux-designer): revisão de UX do K-323 (região viva da lista vazia, erro e Tentar de novo nos filtros).
+- E4.76 (tech-lead): review do K-324 partes A e B (fix/k324-recolher, 27dfa5d6) e parte C (fix/k324c-cartao-recolher).
+- E4.77 (qa-engineer): QA do K-324 partes A, B e C.
+- E4.78 (ux-designer): revisão de UX do K-324 (resumo do AP-PROJETO, Restaurar, Tentar de novo recolhido) com Q-1 e Q-2.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -743,3 +746,4 @@ DECISÃO DO DONO (2026-11-14 08:06): resposta à pergunta do sem projeto no dest
 - 2026-11-14 08:28: E4.73 review do K-323 aprovado (tech-lead-101, c30d345b, sobre 7a3436cb): CI do push verde (e2e sem PR); 146 testes de filtros; Tentar de novo fica; A1 recomendado (efeito do FiltroMulti depende só de vazio: lista que esvazia com o mesmo texto fica sem anúncio, FiltroMulti.tsx:93), A2 (vazio as string), A3 (teste não prova monta vazio e preenche), A4 (falha repetida do Tentar de novo sem aviso, para a UX E4.75).
 - 2026-11-14 08:33: entrega conferida 27dfa5d69a0665bfc91535f374600df43de658d3
 - 2026-11-14 08:33: E4.70 K-324 parte B entregue e conferida (react-frontend-40, 27dfa5d6): RESUMO_PROJETO em textos.ts com singular, N projetos sem a linha ID_SEM_PROJETO e horas no total, fixture com variante, 4 casos novos, CHANGELOG em Corrigido, cobertura da web 100%. Mutante linhas.length provado só por leitura do teste (7 em vez de 6). A branch fix/k324-recolher (A e B) e a fix/k324c-cartao-recolher (C) esperam review, QA e UX; E4.72 (decisão 1a) depois.
+- 2026-11-14 08:36: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-102.md 00f9529ddc33ff286565415e31569e9df5751f284b8c393530735f1aff169549
