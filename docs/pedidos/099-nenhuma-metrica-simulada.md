@@ -901,3 +901,6 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 - 2026-11-13 20:53: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-98.md 4a3e6add4ee5abd97f422fc3a98658a74484b68e10c3bf284dd93f6011bfc3a8
 - 2026-11-13 20:54: E3.169 review do K-318 delegado (tech-lead-98, worktree MetricasDSPD-041, 762bc4ac).
 - 2026-11-13 20:57: Assistente do app abriu o PR 389 (K-308), na fila de merge depois do 388.
+- 2026-11-13 20:59: E3.169 review do K-318 aprovado (tech-lead-98, 261c1e02, sobre 762bc4ac): regra nos quatro blocos de src/, nome exato, import type barrado pela ADR 0013 §9, reexport só de tipo; 12 casos e 5 mutantes mortos; A1 recomendado (lista de seed e mocks repetida em eslint.config.js:51 e :56). CI do head na fila. E3.170 QA delegado.
+- 2026-11-13 20:59: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-63.md 1ce6ad8dfb8a63f08b50889e840fab8d97cf175f7fdaac881aba58cd6d360875
+- 2026-11-13 21:00: E3.170 QA do K-318 delegado (qa-engineer-63, worktree MetricasDSPD-041, 261c1e02).
