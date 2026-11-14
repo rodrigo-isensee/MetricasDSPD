@@ -220,6 +220,8 @@
 - E3.181 (tech-lead): delta do review da junção do K-308 (f7ef17c4, conflito em referencia/index.ts).
 - E3.182 (qa-engineer): delta do QA da junção do K-308, depois do review.
 - E3.183 (node-backend): K-321, teste da entrada ac:reprojetar-etapas (código de saída 4 na recusa e stdout só com contagens, ADR 0027 7.4), pelo molde de ref-sync-calendario-entrada.test.ts, branch fix/k321-teste-reprojetar-entrada.
+- E3.184 (tech-lead): review do K-321 (a70e5fbc).
+- E3.185 (qa-engineer): QA do K-321 e, no mesmo parecer, a conferência pós-merge do K-308 na develop (76c1fe90), que entrou sem o delta do QA da junção.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -962,3 +964,7 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:48: PR 389 (K-308) mesclado às 01:47Z (22:47) pela conta do dono, no head f7ef17c4 (merge commit 76c1fe90), com CI todo verde e o delta do review da junção aprovado, ANTES do delta do QA da junção (E3.182 fica sem objeto: o gerador recusa etapa de QA em PR mesclado). Lacuna registrada para a retrospectiva; risco baixo (conflito só de exports, conferido pelo review e pelos testes). A área passa de novo pelo QA no K-321 (teste da entrada ac:reprojetar-etapas), que agora pode começar. Ação do dono depois da próxima release: ref:sync-calendario e ac:reprojetar-etapas com o worker da coleta parado.
 - 2026-11-13 22:49: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-38.md 627995c31e57bcec4220b5b8a239a9aecb93358e8b5e84366cee2db76c0ad3dc
 - 2026-11-13 22:49: E3.183 K-321 delegado (node-backend-38, worktree MetricasDSPD-041, branch fix/k321-teste-reprojetar-entrada de 76c1fe90).
+- 2026-11-13 22:51: entrega conferida a70e5fbc1c7cae6469655f5515bec19c7ec1544e
+- 2026-11-13 22:52: E3.183 K-321 entregue e conferido (node-backend-38, a70e5fbc): 4 casos da entrada (configuração ausente, sucesso só com contagens, recusa com código 4, erro de banco só com a categoria); mutante recusa ? 4 : 1 morto; Acelerato e referência 386 testes. Classe T (só review), mas o QA entra também para fechar a lacuna do K-308. E3.184 review delegado; E3.185 QA depois.
+- 2026-11-13 22:52: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-105.md 8b42a0bfc34b0981c41d1e8986dc090580179846fd1b9fb2e72bfd6306859fe0
+- 2026-11-13 22:52: E3.184 review do K-321 delegado (tech-lead-105, worktree 041, a70e5fbc).
