@@ -116,6 +116,8 @@
 - E4.83 (tech-lead): commit da revisão de UX do K-324 (docs/ux/097-revisao-k324.md, sem commit na worktree 052f) na fix/k324-recolher e corpos dos PRs da fila pós-release (K-324 A+B, K-324 C, K-332, K-330) em arquivos para o assistente do app.
 - E4.84 (tech-lead): commit da revisão de UX do K-323 (seção Delta, na worktree 041 sem commit) na fix/k323-filtros-web e corpo do PR do K-323 na fila pós-104.
 - E4.85 (node-backend): K-332, decisão 5a do dono: rótulo do quadro 24 passa a Escritório de Processos e Projetos no dicionário de setores, com o teste do arquivo versionado, na feature/097-k332-setores.
+- E4.86 (tech-lead): review da E4.72 (fix/k324-concentracao).
+- E4.87 (qa-engineer): QA da E4.72.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -825,3 +827,4 @@ PERGUNTA AO DONO (2026-11-14 13:43): PERGUNTA: K-342, A1 da segurança do K-332;
 - 2026-11-14 14:16: brief selado docs/briefs/097-resumo-filtro-time-node-backend-37.md 943cea176c7fb6b9e8433fcc1d7aec9908243b260d6c2fa4e76fcee08715b560
 - 2026-11-14 14:16: E4.72 delegado (node-backend-37, worktree 052h, fix/k324-concentracao empilhada sobre a fix/k324-recolher): concentração sem a linha sem projeto, valor de horas sem projeto opcional no contrato, versão de critério; a parte da web vai no K-341.
 - 2026-11-14 14:23: E4.72 entregue (node-backend-37, 40ae7c09, fix/k324-concentracao): topo da concentração sem a linha ID_SEM_PROJETO, horasSemProjeto opcional no contrato e no openapi, critério 097:concentracao-sem-linha-sem-projeto em server/src/modulos/referencia/criterios-apontamento.ts (vigência pela data do bm:criterios-apontamento), CHANGELOG; 4 mutantes mortos; metricas e contratos 100%. A web fica no K-341. Próximo: review, QA (e segurança se o contrato pedir).
+- 2026-11-14 14:24: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-111.md 2e86fbe714205abc177084f219fcdd2b11edac37c00849adec55ff4c2f57eb08
