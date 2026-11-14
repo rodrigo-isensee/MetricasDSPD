@@ -880,3 +880,20 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-13T15:48:33-03:00 | K-313 | Entrada | Pronto | PR 380 na develop (lote com K-307). · custo total: lacuna |
 | 2026-11-13T15:48:33-03:00 | K-307 | Entrada | Pronto | PR 380 na develop (A2 e BAIXO-1; A1 do QA, A3 e A4 do review do D9 ficam fora). · custo total: lacuna |
 | 2026-11-13T15:48:34-03:00 | K-286 | Entrada | Pronto | PR 377 na develop (decisão 1c e Decisão 28a). · custo total: lacuna |
+| 2026-11-14T01:12:43-03:00 | K-318 | Entrada | Pronto | PR 394 na develop · custo total: lacuna |
+| 2026-11-14T01:12:43-03:00 | K-319 | Entrada | Pronto | PR 398 na develop · custo total: lacuna |
+| 2026-11-14T01:12:43-03:00 | K-308 | Entrada | Pronto | PR 389 na develop · custo total: lacuna |
+| 2026-11-14T01:12:44-03:00 | K-303 | Entrada | Pronto | PR 390 na develop · custo total: lacuna |
+| 2026-11-14T01:12:44-03:00 | K-299 | Entrada | Pronto | PR 395 na develop · custo total: lacuna |
+| 2026-11-14T01:12:44-03:00 | K-297 | Entrada | Pronto | PR 396 e 399 na develop · custo total: lacuna |
+| 2026-11-14T01:12:45-03:00 | K-283 | Em andamento | Aguardando sua validação | PR 391 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:45-03:00 | K-285 | Em andamento | Aguardando sua validação | PR 392 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:45-03:00 | K-293 | Em andamento | Aguardando sua validação | PR 393 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:45-03:00 | K-295 | Entrada | Aguardando sua validação | PR 402 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:46-03:00 | K-287 | Entrada | Aguardando sua validação | PR 401 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:46-03:00 | K-321 | Entrada | Aguardando sua validação | PR 403 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:46-03:00 | K-320 | Entrada | Aguardando sua validação | PR 404 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:46-03:00 | K-322 | Entrada | Aguardando sua validação | PR 409 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:47-03:00 | K-256 | Entrada | Aguardando sua validação | PR 407 aberto, na fila de merge · custo do trecho: lacuna |
+| 2026-11-14T01:12:47-03:00 | K-236 | Entrada | Aguardando sua validação | portões completos; PR do lote pedido, ainda não aberto · custo do trecho: lacuna |
+| 2026-11-14T01:12:47-03:00 | K-243 | Entrada | Aguardando sua validação | portões completos; PR do lote pedido, ainda não aberto · custo do trecho: 4249835869 tokens |
