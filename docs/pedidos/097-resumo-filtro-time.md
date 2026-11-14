@@ -102,7 +102,7 @@
 - E4.69 (react-frontend): K-324 parte C, recolher no CartaoMetrica (C1 Restaurar sem AP-KPIS, C2 Tentar de novo recolhido, C3 testes do recolher), na branch fix/k324c-cartao-recolher da develop.
 - E4.70 (react-frontend): K-324 parte B, resumo do AP-PROJETO sem contar a linha sem projeto, na branch fix/k324-recolher depois da A.
 - E4.71 (ux-designer): K-324, respostas de texto Q-1 (corte dos dez maiores) e Q-2 (só a linha sem projeto) do desenho.
-- E4.72 (node-backend): K-324, decisão 1a do dono de 14/11: o achado concentracao-em-projeto e a frase de leitura do AP-PROJETO não escolhem a linha sem projeto; o texto diz à parte as horas sem projeto; na branch fix/k324-recolher depois da parte A (desenho curto do tech-lead no brief: valor novo no achado e se é mudança de critério T2.6).
+- E4.72 (node-backend): K-324, decisão 1a do dono de 14/11: o achado concentracao-em-projeto e a frase de leitura do AP-PROJETO não escolhem a linha sem projeto; o texto diz à parte as horas sem projeto; na branch fix/k324-concentracao, empilhada sobre a fix/k324-recolher (parte A) (desenho curto do tech-lead no brief: valor novo no achado e se é mudança de critério T2.6).
 - E4.73 (tech-lead): review do K-323 (fix/k323-filtros-web, 7a3436cb).
 - E4.74 (qa-engineer): QA do K-323 (fix/k323-filtros-web, 7a3436cb).
 - E4.75 (ux-designer): revisão de UX do K-323 (região viva da lista vazia, erro e Tentar de novo nos filtros).
@@ -822,3 +822,5 @@ PERGUNTA AO DONO (2026-11-14 13:43): PERGUNTA: K-342, A1 da segurança do K-332;
 - 2026-11-14 13:43: E4.81 delta da segurança do K-332 aprovado (security-engineer-6, 2c895d12 no merge 4ea954de, sobre c0598826): rótulo do 24 sem sobrenome nem @; carregador e leitura sem mudança; nada de pessoa; CI de c0598826 em andamento (o de 5e7cebc6 falhou pela tipagem que c0598826 corrige). A1 recomendado (fechar a lista em constante e z.enum) vira K-342, com pergunta ao dono antes (setor novo passaria a exigir código). forge-check docs só recusa o parecer de QA, em correção.
 - 2026-11-14 13:48: E4.82 delta do QA do K-332 aprovado (qa-engineer-67, 2c986a8e, sobre c0598826): bloco Achados no formato, seção Delta; 69 testes; mutante M9 do rótulo do 24 morto. Portões do K-332 completos de novo (review 2b368795, segurança 2c895d12, QA 2c986a8e); PR na fila pós-104 com a regra 27a (pareceres de outros papéis).
 - 2026-11-14 13:49: Conferência do K-332 em 2c986a8e: só falha por parecer de outro papel (docs/reviews/097-k332.md), coberto pela regra 27a; PR na fila pós-104.
+- 2026-11-14 14:16: brief selado docs/briefs/097-resumo-filtro-time-node-backend-37.md 943cea176c7fb6b9e8433fcc1d7aec9908243b260d6c2fa4e76fcee08715b560
+- 2026-11-14 14:16: E4.72 delegado (node-backend-37, worktree 052h, fix/k324-concentracao empilhada sobre a fix/k324-recolher): concentração sem a linha sem projeto, valor de horas sem projeto opcional no contrato, versão de critério; a parte da web vai no K-341.
