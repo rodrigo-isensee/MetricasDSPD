@@ -114,6 +114,7 @@
 - E4.81 (security-engineer): parecer de segurança do K-332 (fronteira do 069, dicionário versionado).
 - E4.82 (qa-engineer): QA do K-332 (feature/097-k332-setores).
 - E4.83 (tech-lead): commit da revisão de UX do K-324 (docs/ux/097-revisao-k324.md, sem commit na worktree 052f) na fix/k324-recolher e corpos dos PRs da fila pós-release (K-324 A+B, K-324 C, K-332, K-330) em arquivos para o assistente do app.
+- E4.84 (tech-lead): commit da revisão de UX do K-323 (seção Delta, na worktree 041 sem commit) na fix/k323-filtros-web e corpo do PR do K-323 na fila pós-104.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -803,3 +804,5 @@ PERGUNTA AO DONO (2026-11-14 10:05): PERGUNTA: extensão da regra 27a; afeta K-3
 - 2026-11-14 10:05: E4.83 feita (tech-lead-108): revisão de UX do K-324 commitada (185ccc9c); corpos e fila pós-104 em /home/rodrigoisensee/pedidos-assistente (ordem K-324 A+B, K-332, K-330, K-324 C); K-324 C conflita com A+B nos pareceres (add/add), resolver depois do merge de A+B. Conferências finais: K-324 C cumpriu (9cbcd048); K-332 só parecer de outro papel (regra 27a cobre); K-324 A+B e K-330 com arquivos fora do declarado que o review conferiu por inteiro (27a não cobre: vira pergunta ao dono). ERRO-JARVIS: K-330 dado como portões completos com a segurança desatualizada (entrada mudou no f480e21c); delta de segurança delegado.
 - 2026-11-14 10:10: E4.74 delta do QA do K-323 aprovado (qa-engineer-65, e892eb41, sobre 6f5111de): 154 e 1676 testes, cobertura 100%; teclado no navegador nos 4 estados, claro e escuro; axe sem violação; 12 de 13 mutantes mortos, M16 equivalente (o mesmo do A6). Falta E4.75 delta da UX.
 - 2026-11-14 10:10: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-22.md 41d3361d493d4b5450520920ff76d0735dcbf17de2a2423e7eefbf1615e58505
+- 2026-11-14 10:11: E4.75 delta da UX do K-323 aprovado com ressalvas (ux-designer-22, lido; arquivo na worktree 041 sem commit): B1, M1, M2, B2 resolvidos; D1 médio (folha do celular, foco na lista errada), D2 baixo (Tentando de novo fora da região viva), D3 recomendado (A7 do review) viram o cartão K-338, sem nova volta. Portões do K-323 completos (review a1b66e59, QA e892eb41, UX). E4.84 ao tech-lead: commit da revisão de UX e corpo do PR na fila pós-104.
+- 2026-11-14 10:12: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-109.md 122912ee6a2445546b0d6df7f253f926990f49d29e5fa1823dc3fc9c9960c0cb
