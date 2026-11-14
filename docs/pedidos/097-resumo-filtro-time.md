@@ -93,6 +93,8 @@
 - E4.60 (tech-lead): delta do review da junção do K-295 (PR 402, d1ea2991).
 - E4.61 (qa-engineer): delta do QA da junção do K-295 (PR 402, d1ea2991).
 - E4.62 (node-backend): K-326, helper provarSemPessoa (server/tests/pg/colunas-pessoa.ts) com guarda de tamanho depois do filtro e teste unitário com pool falso, na branch fix/k326-provar-sem-pessoa (worktree /home/rodrigoisensee/MetricasDSPD-056d); depois review e QA.
+- E4.63 (tech-lead): review do K-326 (fix/k326-provar-sem-pessoa, da195dd8).
+- E4.64 (qa-engineer): QA do K-326 (fix/k326-provar-sem-pessoa, da195dd8).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -697,3 +699,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-14 05:57: brief selado docs/briefs/097-resumo-filtro-time-node-backend-31.md 45b0a8c0593d7307a382d030378c84454617286631ad16a11f7ef8d7c85b4a34
 - 2026-11-14 05:58: E4.61 delta do QA da junção do K-295 aprovado (qa-engineer-59, e14274c8, sobre d1ea2991): um conflito só nos imports do codec.ts, TIPO_POR_ID mantido e idEquipeSustentacao fora; 141 testes de filtros; bugs 0; A1 e A2 recomendados seguem no K-323. O review da junção (E4.60) subiu 8e66bf91 e espera o CI do PR 402.
 - 2026-11-14 05:58: E4.60 delta do review da junção do K-295 aprovado (tech-lead-98, 8e66bf91, sobre d1ea2991): K-287 intacto, K-295 por cima; 141 testes; CI do PR 402 verde em d1ea2991. Portões da junção completos: PR 402 volta à fila no head 8e66bf91 (só pareceres por cima de d1ea2991; a develop andou sem conflito, update-branch pelo GitHub vale pela regra 27a).
+- 2026-11-14 06:00: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-99.md 018206a59c0c0b1373fc459198c1bd15dbdc0519332f1e4d887e55d1b9ba2c90
+- 2026-11-14 06:01: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-60.md 32af426eadc97713db5872d84eb1ffb4b5bed8b453359938447681edb16c57ce
+- 2026-11-14 06:01: E4.62 K-326 entregue (node-backend-31, da195dd8, entrega conferida): guarda de lista vazia em provarSemPessoa e 4 testes com pool falso. O autor aponta que a guarda pode ser inalcançável (colunas-pessoa.ts:11 já lança). E4.63 review e E4.64 QA delegados em paralelo (worktree 056d).
