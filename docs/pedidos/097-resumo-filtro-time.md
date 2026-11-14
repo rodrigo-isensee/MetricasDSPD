@@ -70,6 +70,8 @@
 - E4.37 (tech-lead): review do K-299 (fix/k299-ap-projeto-l9, 6279c8a4).
 - E4.38 (ux-designer): revisão da interface do K-299, em paralelo ao review, inclusive o teto de 1200 px da altura do gráfico (B-3), sem commit.
 - E4.39 (qa-engineer): QA do K-299, depois do review, na mesma worktree, commitando também a revisão de UX.
+- E4.40 (tech-lead): review do K-295 (fix/k295-l6-web, e5efc31c), rodando os 6 specs e2e que citam incidente.
+- E4.41 (qa-engineer): QA do K-295, depois do review, na mesma worktree, com a cobertura completa da web.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -596,3 +598,7 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 21:30: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-16.md c4d6a269704bcd84b58131babea8741fbfc60e2d69f511dcc296d23d3e83f352
 - 2026-11-13 21:31: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-89.md e28a00ab5b386e15490c3c23cc878a0ef013aac22bcfb859a7a5c361473e659f
 - 2026-11-13 21:31: E4.37 review (tech-lead-89) e E4.38 UX (ux-designer-16) do K-299 delegados em paralelo, worktree MetricasDSPD-056, head 6279c8a4.
+- 2026-11-13 21:31: entrega conferida e5efc31c6a8e29565544974cf980c4cee013c8de
+- 2026-11-13 21:31: E4.35 K-295 entregue e conferido (react-frontend-32, e5efc31c): T11 por id com TIPO_POR_ID exportado em contratos/filtros.ts, mock sem Incidente (e a barra filtra Tipo pelos ids do contrato, além do brief), mensagens de lista vazia e de carregando em FiltroMulti, aba única do T11 explicada; testes novos. Lacunas declaradas pelo autor: cobertura completa da web não medida depois do último teste (inferida 100%), sem mutação, e2e só filtros.spec e 8 casos do intensivo-filtros; 6 specs ainda citam incidente (b12-fluxo, b3-sust-ei-vg, espera-invisivel-nos-paineis, intensivo-filtros-bordas, intensivo-filtros, sustentacao-no-operacional). Classe N: E4.40 review roda esses specs; E4.41 QA mede a cobertura.
+- 2026-11-13 21:32: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-90.md 224f4b77e9d43cb18677c84679d8b5d436d7eba860a80ad5ab9a719c266579f3
+- 2026-11-13 21:32: E4.38 UX do K-299 aprovada (ux-designer-16, docs/ux/097-revisao-k299.md na worktree 056, sem commit): M-1, M-2 e B-2 conformes; teto de 1200 px aceito para esta entrega (B-4 baixo e opcional: acima de uns 75 projetos os rótulos podem se sobrepor; recomendaria 2400 px; conferir no dado real quantos projetos existem); B-5 baixo anterior (texto reúne a maior parte das horas) para lote próprio. E4.40 review do K-295 delegado (tech-lead-90, worktree 052g, e5efc31c).
