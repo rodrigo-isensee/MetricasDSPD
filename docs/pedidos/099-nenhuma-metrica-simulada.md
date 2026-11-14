@@ -246,6 +246,8 @@
 - E3.208 (tech-lead): delta do review da segunda junção do K-285 (0d1fae19).
 - E3.209 (qa-engineer): delta do QA da segunda junção do K-285.
 - E3.210 (node-backend): K-325, stub e2e server/tests/pg/api-stub-065.ts responde o O17 pela fonte da métrica (fonteDaMetrica, não regex SUST) e teste de unidade do subtítulo Por sistema, na branch fix/k325-o17-stub (worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041b); depois review e QA.
+- E3.211 (tech-lead): review do K-325 (fix/k325-o17-stub, 4139f803), worktree /home/rodrigoisensee/MetricasDSPD-052d.
+- E3.212 (qa-engineer): QA do K-325 (fix/k325-o17-stub, 4139f803), worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041b.
 - E3.206 (tech-lead): delta do review do B1 depois da volta 3 (20e50cf9).
 
 ## Fora do escopo
@@ -1076,3 +1078,7 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 04:01: Conferido pelo Jarvis: forge-check docs sobre a árvore de docs da develop atual não acusa erro (só o aviso de base ilegível); a falha vista pelo QA vem do modo estrito sobre a branch do K-285, não de regressão na develop. Sem cartão novo.
 - 2026-11-14 06:03: K-325 liberado (O17 por sistema na develop, PR 406): E3.210 ao node-backend na worktree 041b, branch fix/k325-o17-stub da develop b544000d.
 - 2026-11-14 06:03: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-45.md f6f1a62a23e5aac48254d4aaec744a857de7c35d2f5eaaca3e1ef361398ecb55
+- 2026-11-14 06:15: E3.210 K-325 entregue (node-backend-45, 4139f803): stub usa fonteDaMetrica, teste dos títulos do CartaoO17 com mutante morto, cobertura da web 100%. Melhoria vista (candidata, para a retrospectiva): format:check da raiz não cobre server/ (api-stub-065.ts já fora do prettier). E3.211 review e E3.212 QA delegados em worktrees separadas.
+- 2026-11-14 06:16: entrega conferida 4139f803e0cad2f7fa53b7de15a66cf98b3e42a8
+- 2026-11-14 06:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-114.md 1f13fdfaa712d5d558a4747109bca60d9df6acb82c860c9b71c380562bbd3e9c
+- 2026-11-14 06:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-71.md 8722ed8905e183cd9c2e2713f496a4a92a198a4433e0183632c02c51779ee2d2
