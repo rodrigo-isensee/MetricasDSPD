@@ -237,6 +237,7 @@
 - E3.198 (react-frontend): junção do K-285 (PR 392) com a develop, conflito em web/src/components/ui/CartaoMetrica.tsx (o L8a e o L8b mexeram nele); depois delta do review, da UX e do QA.
 - E3.199 (tech-lead): delta do review do B1 do K-314 depois da volta 1 (0d89a3a5).
 - E3.200 (tech-lead): delta do review da junção do K-285 (PR 392, 79c5cab7), depois QA.
+- E3.201 (node-backend): volta 2 do B1 do K-314 com o A1 do QA (teste de números idênticos com qualquer unidade com 25 chamados de uma prioridade, para passar do mínimo de 20 e matar o mutante exibirEm na razão).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1031,3 +1032,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 00:07: E3.198 junção do K-285 feita (react-frontend-28, 79c5cab7): conflito em CartaoMetrica.tsx resolvido com o recolher do L8a e a faixa de selos do K-285; motivo a 14 px e role status intactos; web 1625 testes com cobertura 100%. E3.200 delta do review delegado.
 - 2026-11-14 00:07: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-110.md 9eeec311748c56a1a5db974a1073d298714cd5478e5df01059d15d22cc3e37af
 - 2026-11-14 00:08: E3.200 delta do review da junção do K-285 delegado (tech-lead-110, worktree 052c, 79c5cab7).
+- 2026-11-14 00:12: E3.195 QA do B1 reprovado (qa-engineer-67, 4943454c, sobre 0d89a3a5): os 10 prazos, as recusas e a vigência sem versão conferem; 11 de 13 mutantes mortos (M9 equivalente). A1 bloqueante: acelerato.test.ts:196 usa 5, 5 e 15 chamados por prioridade (abaixo de 20 não publica), não compara número e o mutante exibirEm na razão sobrevive; correção de uma linha (25 chamados de uma prioridade). Parecer de segurança commitado (1bdb9bdb). E3.201 volta 2 ao node-backend.
+- 2026-11-14 00:12: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-43.md 8e2774f333ab900843ced008a0ebc23bb3e9bcf298780479a49a3c877f2a650d
+- 2026-11-14 00:12: E3.201 volta 2 do B1 delegada (node-backend-43, worktree 052b, 4943454c).
