@@ -110,6 +110,8 @@
 - E4.77 (qa-engineer): QA do K-324 partes A, B e C.
 - E4.78 (ux-designer): revisão de UX do K-324 (resumo do AP-PROJETO, Restaurar, Tentar de novo recolhido) com Q-1 e Q-2.
 - E4.79 (node-backend): K-332, dicionário de setores do BusinessMap preenchido com os nomes que o dono passou (pedido 099, 12/11 22:15 e 13/11 07:07) e as decisões do 097 sobre os quadros 24, 35 e 79, na branch feature/097-k332-setores; PR próprio com parecer de segurança.
+- E4.80 (tech-lead): review do K-332 (feature/097-k332-setores).
+- E4.81 (security-engineer): parecer de segurança do K-332 (fronteira do 069, dicionário versionado).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -149,6 +151,8 @@ DECISÃO DO DONO (2026-11-13 13:49): Decisão 29 = 29a: a regra 27a vale para to
 ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de recursos de 13/11 (até 4 agentes, um pesado por vez) → "Vou dormir toque com máximo de paralelismo"
 PERGUNTA AO DONO (2026-11-14 08:01): PERGUNTA: regra de negócio levantada pelo arquiteto no desenho do K-324 (achados.ts:61); não bloqueia o K-324; recomendação do Jarvis: deixar fora da escolha e dizer à parte quantas horas ficaram sem projeto → "O achado de concentração em projeto e a frase de leitura do gráfico de horas por projeto podem apontar a linha sem projeto como o projeto com mais horas. Isso deve acontecer, ou a linha sem projeto fica fora dessa escolha?"
 DECISÃO DO DONO (2026-11-14 08:06): resposta à pergunta do sem projeto no destaque do Apontamento, opção 1a: a linha sem projeto fica fora da escolha do projeto que concentra mais horas (achado concentracao-em-projeto e frase de leitura do AP-PROJETO), e o texto diz à parte quantas horas ficaram sem projeto; ESCOPO+ do K-324 (E4.72) → "A" · atributos: confere=seguro; forge=0.46.0
+PERGUNTA AO DONO (2026-11-14 09:20): PERGUNTA: K-332, P-097-10 sem decisão gravada; recomendação do Jarvis: fica fora do filtro Setor, porque os cards dele não contam como entrega de time e o setor ficaria vazio no Operacional e no Tático → "O quadro 35 (o seu quadro de gerente, com os projetos pai) entra no filtro Setor? Se entrar, com qual nome: Desenvolvimento de Sistemas e Plataforma (como você passou em 12/11) ou Desenv Sistemas Plataformas Digitais - Gerencial (como na lista de 11/11)?"
+PERGUNTA AO DONO (2026-11-14 09:20): PERGUNTA: K-332, divergência de grafia; sem recomendação de conteúdo (é o nome oficial do setor); o código usa Escritório de Projetos até a resposta → "O nome do setor do quadro 24 é Escritório de Projetos (como você passou em 12/11) ou Escritório de Processos e Projetos (como na lista dos 7 setores de 11/11)?"
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -763,3 +767,6 @@ DECISÃO DO DONO (2026-11-14 08:06): resposta à pergunta do sem projeto no dest
 - 2026-11-14 09:18: E4.76 delta do review do K-324 A e B aprovado (tech-lead-103, 7ff3d533, sobre 567270bc): A1 e A2 resolvidos; componente e teste lidos por inteiro; mutantes linhas.length e some (false e true) mortos; 234 testes da pasta apontamento. Partes A, B e C com review aprovado. E4.77 QA e E4.78 UX delegados.
 - 2026-11-14 09:19: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-63.md 2d459b069edde9f44fe2e87e6a30b9b42eda207cdb96371cf407f500a826e576
 - 2026-11-14 09:19: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-21.md 256468cc524bcb7a29cdea5adede9833b40c065d108c93c93e16b5580d46fb2c
+- 2026-11-14 09:20: entrega conferida 990053219dd1ec8068ce08af457c59e865ee329d
+- 2026-11-14 09:20: E4.79 K-332 entregue (node-backend-34, 99005321): setores com 23 Sistemas Corporativos, 24 Escritório de Projetos, 25 Sistemas de Vendas e Operações, 27 Plataformas, 31 Ciência de Dados, 79 Marketing e Vendas; teste do arquivo versionado com as 6 linhas; CHANGELOG; server 2193 testes. Quadro 35 fora (P-097-10 sem decisão gravada). Duas perguntas na fila do dono.
+- 2026-11-14 09:20: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-104.md b598579550fa772adc4b1fdea0c04c501e7bfbbf73d01ebe7dc04c8015986024
