@@ -734,3 +734,9 @@ DECISÃO DO DONO (2026-11-14 08:06): resposta à pergunta do sem projeto no dest
 - 2026-11-14 08:05: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-39.md f196315d029f5483979e37e2b90e7d525a04d926346e98447751e079defdd7b3
 - 2026-11-14 08:14: entrega conferida 7a3436cb3454f937821e1133a274f8102bca8a1a
 - 2026-11-14 08:15: E4.66 K-323 entregue (react-frontend-38, 7a3436cb): lista vazia em região viva sempre montada, erro das opções com Tentar de novo (acréscimo do autor), testes e mutantes mortos, cobertura da web 100%; entrega conferida. E4.68 K-324 parte A entregue (node-backend-33, 1045e0d2): desenho commitado, ID_SEM_PROJETO no contrato e no server, teste, frase da API, openapi em dia; rc da conferência a refazer.
+- 2026-11-14 08:21: entrega conferida df7ce739ed41f0a49df4fad0fe6c23fe415730c3
+- 2026-11-14 08:21: entrega conferida 1045e0d25fcd7fb54ba356bfeab6e554c91f9a5c
+- 2026-11-14 08:22: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-101.md e46a7c21d578ff82181f37bbfb5644cd0164ac91b116d526b5cf328a1fa6f37e
+- 2026-11-14 08:22: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-62.md c207af969351fc0c1e0f8aaed4796bb4ba9240b618c76f24fb662181ca70b9de
+- 2026-11-14 08:22: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-40.md f88e204370ce469e38dd777b41801c369999d1a11f404862ae1b77d76864c781
+- 2026-11-14 08:23: E4.69 K-324 parte C entregue e conferida (react-frontend-39, df7ce739, branch fix/k324c-cartao-recolher): C1, C2 e C3 com mutantes mortos, cobertura da web 100%. Delegados em paralelo: E4.73 review do K-323 (tech-lead-101, 052g), E4.74 QA do K-323 (qa-engineer-62, 052h no HEAD destacado), E4.70 K-324 parte B (react-frontend-40, 052f). Próximos: review e QA do K-324 C e da A e B; UX do K-323 e do K-324; E4.72.
