@@ -629,3 +629,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 22:34: E4.45 UX do K-295 delegada (ux-designer-17, worktree 052g, c6614200).
 - 2026-11-13 22:35: E4.45 UX do K-295 aprovada (ux-designer-17, sem commit na worktree 052g): A1 a A4 do L6 atendidos; N1 baixo (região viva da lista vazia pode não anunciar) e N2 baixo (Carregando para sempre se a consulta falha) entram no K-323. E4.46 commit da revisão de UX delegado; depois o PR do K-295 pode ir à fila (portões completos: review, QA e UX).
 - 2026-11-13 22:35: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-93.md 08ff7dab3f6fa21e1fd8b8952b9c6b33643cd48ce2526cc11ca9a3d6e7d2790a
+- 2026-11-13 22:39: E4.44 delta do review do K-287 aprovado (tech-lead-92, 06e98d93, sobre f1005198): A1 a A4 resolvidos; CI do head (run 43540656683) com testes success. Linha teto no PR (175 linhas). Sem revisão de UX: o K-287 não cria texto nem tela; o id antigo cai no aviso de valor inválido que já existe. E4.43 QA delegado.
+- 2026-11-13 22:39: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-54.md d84168b52e7bd314fdcbf01997e899578adc15cf50ee39c4149bd7204c3996f7
+- 2026-11-13 22:39: E4.43 QA do K-287 delegado (qa-engineer-54, worktree 052h, 06e98d93).
