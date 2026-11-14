@@ -74,6 +74,7 @@
 - E4.41 (qa-engineer): QA do K-295, depois do review, na mesma worktree, com a cobertura completa da web.
 - E4.42 (tech-lead): review do K-287 (fix/k287-ids-antigos-sust, d3a14b45), inclusive os 3 arquivos de packages/metricas fora do declarado.
 - E4.43 (qa-engineer): QA do K-287, depois do review, na mesma worktree.
+- E4.44 (tech-lead): delta do review do K-287 depois da volta 1 (f1005198).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -618,3 +619,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 22:16: E4.42 review do K-287 reprovado (tech-lead-91, e093a508, sobre d3a14b45): CI vermelho no job testes (run 43538800107) por packages/metricas/src/tendencia.test.ts, que ainda espera os ids antigos (A1 linha 254 e A2 linha 271, bloqueantes); A3 MockFonteMetricas.test.ts:40 e A4 complementares.test.ts:271 usam equipe fluig e passam sem testar o recorte (recomendados, entram na volta). Os cinco pontos do brief estão certos. Linha teto no PR (162 linhas). O autor rodou só parte dos testes de metricas: a volta roda o pacote inteiro.
 - 2026-11-13 22:17: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-34.md 8adc8be591b12450a5e915e747f67b6aff1a6588e8c583d771390ee710dccadd
 - 2026-11-13 22:17: Volta 1 do K-287 delegada (react-frontend-34, worktree 052h, e093a508), com a develop trazida e o pacote metricas inteiro.
+- 2026-11-13 22:27: Volta 1 do K-287 entregue (react-frontend-34, f1005198): develop trazida; A1 e A2 em tendencia.test.ts com os slugs sssc-totvs e sssc-senior e a prova de que o id antigo dá 0; A3 e A4 com sssc-fluig; metricas inteiro 1314, contratos 219, web 1602 com cobertura, lint e typecheck dos alterados verdes. Delta do review na próxima vaga.
+- 2026-11-13 22:29: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-92.md 6ae800e0dc64a2480eb8a1e79890da430da028fb070986c91522d45ec7a478c0
+- 2026-11-13 22:29: E4.44 delta do review do K-287 delegado (tech-lead-92, worktree 052h, f1005198).
