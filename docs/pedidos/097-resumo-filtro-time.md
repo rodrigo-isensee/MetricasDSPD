@@ -87,6 +87,7 @@
 - E4.54 (qa-engineer): QA do L8b depois do review, commitando a revisão de UX.
 - E4.55 (tech-lead): delta do review da junção do K-283 (PR 391, affd76f5), depois QA.
 - E4.56 (tech-lead): delta do review da junção do K-293 (PR 393, b475e3f8), depois QA.
+- E4.57 (qa-engineer): delta do QA da junção do K-293 (PR 393, c9d05584).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -672,3 +673,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 23:59: PR 405 (L8b, head 5b479a69) aberto pelo assistente do app, no fim da fila. update-branch sem merge: PR 391 (K-283) em affd76f5 e PR 393 (K-293) em b475e3f8; deltas de review e QA da junção na próxima vaga. Fila: 396, 398, 397, 399, 400, 401, 402, 403, 404, 405.
 - 2026-11-14 00:03: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-96.md b240a5685b2aa9f05fb7e8a09a9a06e6042d558f09ec7a82c4f6a37a614e3d39
 - 2026-11-14 00:03: E4.56 delta do review da junção do K-293 delegado (tech-lead-96, worktree 052f, b475e3f8).
+- 2026-11-14 00:09: E4.56 delta do review da junção do K-293 aprovado (tech-lead-96, c9d05584, sobre b475e3f8): junção sem conflito; K-293 igual ao aprovado; nada da develop perdido; 220 testes; e2e resumo-equipe 5 verdes e o CA-6 pulado (K-298). E4.57 delta do QA delegado.
+- 2026-11-14 00:09: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-57.md 503a30591ebacc44326b6f7abaaa8968db7bc9f63d90bae71d4d45e3a14f22e1
+- 2026-11-14 00:09: E4.57 delta do QA da junção do K-293 delegado (qa-engineer-57, worktree 052f, c9d05584).
