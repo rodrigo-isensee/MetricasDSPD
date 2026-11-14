@@ -72,6 +72,8 @@
 - E4.39 (qa-engineer): QA do K-299, depois do review, na mesma worktree, commitando também a revisão de UX.
 - E4.40 (tech-lead): review do K-295 (fix/k295-l6-web, e5efc31c), rodando os 6 specs e2e que citam incidente.
 - E4.41 (qa-engineer): QA do K-295, depois do review, na mesma worktree, com a cobertura completa da web.
+- E4.42 (tech-lead): review do K-287 (fix/k287-ids-antigos-sust, d3a14b45), inclusive os 3 arquivos de packages/metricas fora do declarado.
+- E4.43 (qa-engineer): QA do K-287, depois do review, na mesma worktree.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -611,3 +613,5 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 22:02: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-53.md efa4ba5e54cb1b231cbcd066fb16346790bb945b75216965e4be1eb2b1234853
 - 2026-11-13 22:02: E4.41 QA do K-295 delegado (qa-engineer-53, worktree 052g, 5375aca1).
 - 2026-11-13 22:10: E4.36 K-287 entregue (react-frontend-33, d3a14b45): apelidos totvs, senior, fluig e as constantes antigas removidos; contrato exige slug; idEquipeSustentacao saiu (a A6 fica sem objeto); testes por regra, mutante do contrato morto; contratos 218, metricas 175 e web 1602 com cobertura 100%. forge-check entrega não cumpriu só por 3 arquivos de packages/metricas fora do declarado (comum.ts usava a função removida, e dois testes): ERRO-JARVIS, o brief não declarou packages/metricas; o review avalia. Classe N: review e QA na próxima vaga.
+- 2026-11-13 22:11: PR 388 (L10a) mesclado na develop. E4.42 review do K-287 delegado (worktree MetricasDSPD-052h, d3a14b45).
+- 2026-11-13 22:11: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-91.md 318345f6933f86aee50de4b06d2add53b5bf91ad6fba6c743c8eb05642e8ff56
