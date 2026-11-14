@@ -222,6 +222,7 @@
 - E3.183 (node-backend): K-321, teste da entrada ac:reprojetar-etapas (código de saída 4 na recusa e stdout só com contagens, ADR 0027 7.4), pelo molde de ref-sync-calendario-entrada.test.ts, branch fix/k321-teste-reprojetar-entrada.
 - E3.184 (tech-lead): review do K-321 (a70e5fbc).
 - E3.185 (qa-engineer): QA do K-321 e, no mesmo parecer, a conferência pós-merge do K-308 na develop (76c1fe90), que entrou sem o delta do QA da junção.
+- E3.186 (node-backend): retomada do O17 por sistema (K-275, E3.20) na branch feature/099-o17-sistema: trazer a develop (conflito em 5 arquivos) e conciliar com o K-290 (PR 361, COMP-12 exige Sem dado real no O17); se a regra do K-290 e a decisão B da Q do O17 se contradizem, relatar como pergunta, sem decidir.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -972,3 +973,5 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:59: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-65.md fbdd159144a60e999127fa8a7f089d35317b4687267ff9ce609a415e14a12dca
 - 2026-11-13 22:59: E3.185 QA do K-321 e conferência pós-merge do K-308 delegados (qa-engineer-65, worktree 041, abd7eaa8).
 - 2026-11-13 23:04: E3.185 QA aprovado nas duas partes (qa-engineer-65, 578355aa): K-321 com 5 mutantes mortos; K-308 na develop (76c1fe90) com 75 testes, tsc limpo, job banco verde no push da develop (acelerato-reprojecao-etapas.pg 4 e acelerato-projetor.pg 4) e a junção de referencia/index.ts íntegra. A lacuna do delta do QA da junção do K-308 fica fechada. Portões do K-321 completos: PR pedido ao assistente do app.
+- 2026-11-13 23:04: E3.186 retomada do O17 por sistema delegada ao node-backend (worktree MetricasDSPD-041b, branch feature/099-o17-sistema, e17dc827), pela triagem E1.19 do pedido 102.
+- 2026-11-13 23:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-39.md 9e654e6a0983b448d07ad41d1788679382b580cebe9155b7d5eb8421e44a049d
