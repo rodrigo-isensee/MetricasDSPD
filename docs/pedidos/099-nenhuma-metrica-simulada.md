@@ -928,3 +928,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:08: PR 396 (K-297) aberto pelo assistente do app e atualizado com a develop (510ed67b), sem merge. E3.174 e E3.175 deltas da junção na próxima vaga (teto de 4 agentes).
 - 2026-11-13 22:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-101.md 57e465899df2baf57bf6e141e8554e3ae8d371577ccde60a5fdd565cf531ccaa
 - 2026-11-13 22:10: E3.174 delta do review da junção do K-297 delegado (tech-lead-101, worktree MetricasDSPD-052b, 510ed67b).
+- 2026-11-13 22:14: E3.173 delta do review dos documentos de UX reprovado (tech-lead-100, 7749aa3c, sobre c1e1351c): A1 a A4 resolvidos; texto do K-297 igual ao CatalogoPage.tsx da branch fix/k297; minutos de P1 e P2 têm base no literal da Q-099-11 (não volta ao dono); A5 bloqueante = CA-8 aceita minutos só no alvo, mediana e P85, mas o CA-6 pede P95 e média na unidade do alvo (docs/ux/099-k297-k314.md:58-60); A6 recomendado (linha 80: o JSON já traz unidade e texto_proc por célula). Volta 2 ao ux-designer.
+- 2026-11-13 22:14: brief selado docs/briefs/099-nenhuma-metrica-simulada-ux-designer-13.md 0dae466f2b1737178b17e2802a2d01fda3f3d7e70e3deca7ce55251e0a64cac5
+- 2026-11-13 22:14: Volta 2 dos documentos de UX (A5 e A6) delegada (ux-designer-13, worktree 056, 7749aa3c).
