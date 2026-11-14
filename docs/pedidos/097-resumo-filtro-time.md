@@ -144,6 +144,7 @@
 - E4.111 (react-frontend): K-336, L11 do plano 097-plano-e5-e7: filtro Setor na BarraFiltros do FL1, FL2 e FL3 (antes de Equipe), setor na URL pelo codec, aviso consolidado CA-45, aplicaveis com setor por cartão, Setor no bloco Fluxo do Resumo e nunca no de Sustentação; o efeito nos cálculos vem com o K-335 (L10b), que espera a consulta C5 do dono; na feature/097-k336-setor-tela, empilhada na fix/k338-foco-folha.
 - E4.112 (tech-lead): delta do review do PR 427 (fix/k324-concentracao, 9be6885d) depois da correção do CI.
 - E4.113 (qa-engineer): delta do QA do PR 427 (fix/k324-concentracao, 9be6885d) depois da correção do CI.
+- E4.114 (node-backend): K-337 servidor e web: trazer a feature/097-k332-setores corrigida (CI verde) para a feature/097-k337-setor-apontamento e depois a servidor para a feature/097-k337-web, por merge, até o job banco ficar verde nas duas.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -913,3 +914,5 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 16:49: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-118.md 7f8b834c139a6bcc3eec251cd8a1fb085425fe0c6dcb51d9c1ba0b6e6ac56692
 - 2026-11-14 16:49: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-76.md e029c5137fe0a8652bc1026eda869bf25a70f5ed8e406d68721596a853536ca6
 - 2026-11-14 16:49: E4.106 PR 427 corrigido (node-backend-40, 9be6885d): teste .pg com a 4ª versão de critério e prettier em CartaoDistribuicao.tsx; CI do head todo verde, inclusive banco e e2e (run 43631090700). Deltas E4.112 (review, 052c) e E4.113 (QA, 041b) delegados. Depois: conflito de CHANGELOG com o K-143 quando o 421 entrar, e o K-341 e o K-334 trazem a base corrigida.
+- 2026-11-14 16:51: brief selado docs/briefs/097-resumo-filtro-time-node-backend-41.md 268c7d7d36e981abc215dfc83ce38260974ef64ed24b5c629bd5a45bac49a7bd
+- 2026-11-14 16:51: E4.108 K-337 web entregue (react-frontend-49, 5ff39e51, feature/097-k337-web sobre a servidor): filtro Setor na barra da aba Apontamento, setor na URL e na consulta, sem bloco por setor; 4 mutantes mortos; tsc -b limpo; CI verde exceto banco (herdado do K-332). Arquivos fora da lista vêm da base empilhada (extensão 2a). Lacuna vista pelo autor: a nota e o vazio do mapa diário só falam da Equipe, e o chip de Setor não chega ao mapa diário, que o servidor já recorta pelo Setor (decisão a do dono): entra nos portões da web como achado. E4.114 ao node-backend: merge da K-332 corrigida na servidor e da servidor na web.
