@@ -1023,3 +1023,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 23:58: E3.196 volta do B1 entregue (node-backend-42, 0d89a3a5): linha de base do hash do mock regravada (hashBase e hashAcelerato; BusinessMap, cards e chamados iguais) com a nota, gate.mjs APROVADO; A2 e A4 feitos. Alerta não bloqueante do gate: chunk F9 do mock com 121,8 KB contra o teto de 120 KB. E3.199 delta do review delegado.
 - 2026-11-13 23:59: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-109.md 8d0856965b7b84db37fce79141163aea97c6a1fa9af7e18e1dd328c73d44c0c6
 - 2026-11-13 23:59: E3.199 delta do review do B1 delegado (tech-lead-109, worktree 052b, 0d89a3a5).
+- 2026-11-14 00:04: E3.199 delta do review do B1 aprovado (tech-lead-109, 5e9f7b94, sobre 0d89a3a5): A1, A2 e A4 resolvidos; build e gate verdes no CI; o alerta do F9 (121,8 KB) é do build local com mock, só alerta pela ADR 0003, fora deste PR (cartão de acompanhamento sugerido). A3: o PR marca contrato incompatível. E3.195 QA delegado, commitando o parecer de segurança.
+- 2026-11-14 00:04: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-67.md 62389d4c62f005cd814dc3c53ba35b825c234d27d2b227a11f1b1c495b6a9a86
+- 2026-11-14 00:05: E3.195 QA do B1 delegado (qa-engineer-67, worktree 052b, 5e9f7b94).
