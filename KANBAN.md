@@ -20,7 +20,7 @@
 ## Entrada (backlog: cartões com dependência aberta)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
 |---|---|---|---|---|---|---|
-| K-318 | [server] Lint do server barra a raiz de @metricas-dspd/metricas fora de modulos/metricas (ADR 0013 §9); hoje só /coletor é barrado (melhoria vista no review do K-308) | 099 | forge:node-backend | 2026-11-13 | 2026-11-13 20:49 | Em curso: branch fix/k318-lint-raiz-metricas, worktree MetricasDSPD-041 |
+| K-318 | [server] Lint do server barra a raiz de @metricas-dspd/metricas fora de modulos/metricas (ADR 0013 §9); hoje só /coletor é barrado (melhoria vista no review do K-308) | 099 | forge:node-backend | 2026-11-13 | 2026-11-13 20:49 | Portões aprovados (review 261c1e02, QA 24e989aa); PR pedido |
 | K-319 | [bug baixo] lint-alterados com nome de arquivo não ASCII: git cita o caminho em octal, server/* não casa e o eslint falha (falso vermelho; K317-001 do QA) | 102 | forge:devops-engineer | 2026-11-13 | 2026-11-13 20:49 | Depois do K-317 na develop; inclui o caso de branch órfã (A1 do review do K-317) |
 | K-320 | [web] Repetir a linha de nomes ocultos (LINHA_NOMES_OCULTOS) na matriz, na qualidade por pessoa e no mapa do Apontamento (A3 da revisão do L3; UX do lote K-303) | 097 | forge:react-frontend | 2026-11-13 | 2026-11-13 20:49 | Depois do lote K-303 na develop |
 | K-321 | [server] Teste da entrada ac:reprojetar-etapas: código de saída 4 na recusa e stdout só com contagens (ADR 0027 7.4; A1 do QA do K-308, mutante sobrevivente) | 099 | forge:node-backend | 2026-11-13 | 2026-11-13 20:53 | Depois do K-308 na develop |
