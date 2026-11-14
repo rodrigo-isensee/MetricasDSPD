@@ -103,6 +103,9 @@
 - E4.70 (react-frontend): K-324 parte B, resumo do AP-PROJETO sem contar a linha sem projeto, na branch fix/k324-recolher depois da A.
 - E4.71 (ux-designer): K-324, respostas de texto Q-1 (corte dos dez maiores) e Q-2 (só a linha sem projeto) do desenho.
 - E4.72 (node-backend): K-324, decisão 1a do dono de 14/11: o achado concentracao-em-projeto e a frase de leitura do AP-PROJETO não escolhem a linha sem projeto; o texto diz à parte as horas sem projeto; na branch fix/k324-recolher depois da parte A (desenho curto do tech-lead no brief: valor novo no achado e se é mudança de critério T2.6).
+- E4.73 (tech-lead): review do K-323 (fix/k323-filtros-web, 7a3436cb).
+- E4.74 (qa-engineer): QA do K-323 (fix/k323-filtros-web, 7a3436cb).
+- E4.75 (ux-designer): revisão de UX do K-323 (região viva da lista vazia, erro e Tentar de novo nos filtros).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -729,3 +732,5 @@ DECISÃO DO DONO (2026-11-14 08:06): resposta à pergunta do sem projeto no dest
 - 2026-11-14 08:01: E4.67 desenho do K-324 feito (software-architect-3, arquivo sem commit na worktree 052f): sem campo novo, constante ID_SEM_PROJETO no contrato (schema, openapi e mock iguais; CHANGELOG só na parte web); partes A (node-backend) e C (react-frontend) em paralelo, B depois da A; Q-1 e Q-2 de texto ao ux-designer. ERRO-JARVIS: o brief pediu commit e push ao software-architect, que não tem shell; o commit do desenho vai com a parte A. Candidata (técnico): opcoes.projetos traz sem-projeto mas a consulta projeto só aceita dígitos; conferir se a web o esconde do filtro.
 - 2026-11-14 08:05: brief selado docs/briefs/097-resumo-filtro-time-node-backend-33.md ef516ac5ff6adec34af036792af76bdda54b36326769fd7b89217dba0dd34356
 - 2026-11-14 08:05: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-39.md f196315d029f5483979e37e2b90e7d525a04d926346e98447751e079defdd7b3
+- 2026-11-14 08:14: entrega conferida 7a3436cb3454f937821e1133a274f8102bca8a1a
+- 2026-11-14 08:15: E4.66 K-323 entregue (react-frontend-38, 7a3436cb): lista vazia em região viva sempre montada, erro das opções com Tentar de novo (acréscimo do autor), testes e mutantes mortos, cobertura da web 100%; entrega conferida. E4.68 K-324 parte A entregue (node-backend-33, 1045e0d2): desenho commitado, ID_SEM_PROJETO no contrato e no server, teste, frase da API, openapi em dia; rc da conferência a refazer.
