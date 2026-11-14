@@ -632,3 +632,4 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 22:39: E4.44 delta do review do K-287 aprovado (tech-lead-92, 06e98d93, sobre f1005198): A1 a A4 resolvidos; CI do head (run 43540656683) com testes success. Linha teto no PR (175 linhas). Sem revisão de UX: o K-287 não cria texto nem tela; o id antigo cai no aviso de valor inválido que já existe. E4.43 QA delegado.
 - 2026-11-13 22:39: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-54.md d84168b52e7bd314fdcbf01997e899578adc15cf50ee39c4149bd7204c3996f7
 - 2026-11-13 22:39: E4.43 QA do K-287 delegado (qa-engineer-54, worktree 052h, 06e98d93).
+- 2026-11-13 22:39: E4.46 revisão de UX do K-295 commitada (tech-lead-93, 97a2cfca). Portões do K-295 completos (review, QA, UX): PR pedido ao assistente do app com a linha teto (273 linhas).
