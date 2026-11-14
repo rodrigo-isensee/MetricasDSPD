@@ -154,6 +154,11 @@
 - E4.121 (ux-designer): revisão de UX do filtro Setor na aba Apontamento (K-337 web), parecer sem commit.
 - E4.122 (node-backend): PR 427, merge da develop na fix/k324-concentracao depois de os pareceres do A+B irem para 097-k324ab.md; conflito esperado só no CHANGELOG.
 - E4.123 (react-frontend): K-344, B-2 e B-3 da UX E4.78 no cartão recolhido (foco volta ao Recolher/Expandir depois do Tentar de novo; nome acessível Tentar de novo com o título do cartão); na fix/k344-recolhido-foco, da develop (o K-324 C já entrou).
+- E4.124 (tech-lead): review do K-344 (fix/k344-recolhido-foco, 8d6945a4).
+- E4.125 (qa-engineer): QA do K-344, no mesmo head.
+- E4.126 (ux-designer): revisão de UX do K-344 implementado (B-2 e B-3), parecer sem commit.
+- E4.127 (tech-lead): delta do review do K-338 depois do merge da develop (6eccda34), com a resolução de conflito em FiltroMulti.tsx.
+- E4.128 (qa-engineer): delta do QA do K-338 depois do merge da develop (6eccda34).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -939,3 +944,11 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 17:16: brief selado docs/briefs/097-resumo-filtro-time-node-backend-43.md 0fd28c30a2f1eaf3a7f1cbf9092a098fc22238fa3bd57520569f19b52e44dcf9
 - 2026-11-14 17:16: E4.117 parecer de review do K-324 A+B movido para docs/reviews/097-k324ab.md (tech-lead-119, f0367dfe), citação em 097-e472.md ajustada, parecer regravado com Write para manter a autoria; forge-check pr só acusa a conferência. E4.122 merge da develop no 427 delegado (node-backend-43, 052c). Candidata para a retro: git mv de parecer derruba o registro de autoria (R-REVIEW).
 - 2026-11-14 17:22: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-52.md 26214d0a4a1f011a63c7f6c78aace55271ff944a974d52bdc160ed632d25b7ab
+- 2026-11-14 17:27: E4.120 QA do K-337 servidor e web reprovado (qa-engineer-78, 799d428e): servidor ok com CI verde (A1 resolvido, A2 recomendado segue); web com 8 mutantes mortos e busca por sobrenome sem eco; A3 bloqueante, o mapa diário na web não conhece o Setor (aplicaveis, nota, vazio, dica, sem teste), o mesmo que a UX apontou em A1 a A5. Volta única ao react-frontend depois do review E4.119. Aviso: gh run watch bateu no limite de taxa da API do GitHub (403) com vários portões em paralelo; daqui em diante os briefs pedem conferência pontual do CI com gh run view, sem watch.
+- 2026-11-14 17:34: E4.122 merge da develop no PR 427 (node-backend-43, db34c214): conflito só no CHANGELOG, as duas entradas mantidas; pareceres 097-k324.md da develop entraram sem conflito; CI do head todo verde (run 43637063196). Regra 27a do dono com a extensão 2a aplicada ao PR 427 (head db34c214): forge-check pr só acusa a conferência; review e QA aprovados. Liberado ao assistente. Depois do merge do 427: K-341 e K-334 trazem a develop.
+- 2026-11-14 17:37: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-121.md 308470051dfb9ac51d42a378d3adb984ad15fc698f85c85e835908d4693bd16c
+- 2026-11-14 17:37: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-79.md 90420f80b4df17bde08e6ace594a78ed51077949ab6d9366008e2cb4020e80a1
+- 2026-11-14 17:37: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-26.md 2c0a1b59a1f730cb2533a57c19bdb092efed2a280ef0efb3d1f082692c944f72
+- 2026-11-14 17:39: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-122.md 793137be26a4cb358e572d4711cb9cb7bf1e628cee7300efd715c06a99db5b3f
+- 2026-11-14 17:39: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-80.md bb9687374a756e472666b7268c1f106281d271a77bff50e40e76470ea70dc20d
+- 2026-11-14 17:40: E4.126 revisão de UX do K-344 aprovada (ux-designer-26, sem commit em /home/rodrigoisensee/MetricasDSPD-052b/docs/ux/097-revisao-k344.md): B-2 e B-3 resolvidos; B-1 baixo (teste com rerender de erro para carregando). Lacuna vista: docs/ux/097-revisao-k324.md ficou sem commit na worktree 052f e não existe nas outras árvores. E4.118 merge da develop no K-338 (react-frontend-51, 6eccda34), CI verde; deltas E4.127 e E4.128 delegados. E2.16 volta 2 do K-126 delegada.

@@ -45,6 +45,7 @@
 - E2.13 (react-frontend): volta do K-126 pelo review E2.11: try/catch no invólucro do Worker (nucleoMock.worker.ts:11) respondendo erro ao cliente, com teste; A2 do review e A1 do QA (pendentes.delete).
 - E2.14 (tech-lead): delta do review do K-126 depois da volta (27a23165).
 - E2.15 (qa-engineer): delta do QA do K-126 depois da volta (27a23165).
+- E2.16 (react-frontend): volta 2 do K-126: cobrir os ramos do catch para valor que não é Error em nucleoMock.worker.ts (A3 do review e A2 do QA, cobertura de branches do web abaixo de 100%).
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -107,3 +108,5 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 17:18: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-12.md f68952e1920f81b83884994912e706e8b90ff3d40bce7b5a12cf9aa39f2fa800
 - 2026-11-14 17:18: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-12.md 417feede38156b4c850b268d3480562222ebe4b5b378fa26d31da2d1856bd9cc
 - 2026-11-14 17:19: E2.10 volta do K-126 entregue (react-frontend-7, 27a23165): try/catch no postMessage do invólucro do Worker respondendo erro com o id; teste afirma pendentes vazio; mutantes mortos; entrega conferida. Deltas E2.14 (review, 056d) e E2.15 (QA, 041) delegados.
+- 2026-11-14 17:35: E2.15 delta do QA do K-126 reprovado (qa-engineer-12, 17df4af7): a volta funciona e M6 a M10 morrem, mas o CI do head 27a23165 caiu na cobertura do web (branches 99,96%): A2 bloqueante, os ramos do catch para valor que não é Error em nucleoMock.worker.ts:20 sem teste. Volta 2 ao react-frontend depois do delta do review E2.14.
+- 2026-11-14 17:39: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-8.md f8fb910399ebe1c4b1588f55c80da870e4f17c5975fadea912cda3dfa714394a
