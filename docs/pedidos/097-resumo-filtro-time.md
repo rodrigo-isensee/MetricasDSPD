@@ -813,3 +813,6 @@ DECISÃO DO DONO (2026-11-14 13:33): Grafia dos setores, opção 5a: quadro 24 =
 - 2026-11-14 10:12: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-109.md 122912ee6a2445546b0d6df7f253f926990f49d29e5fa1823dc3fc9c9960c0cb
 - 2026-11-14 10:15: E4.84 feita (tech-lead-109): revisão de UX do K-323 commitada (cabcd10f); corpo em pedidos-assistente/corpo-k323.md; K-323 por último na fila-pos-104.txt, sem conflito com a develop nem com as outras branches da fila.
 - 2026-11-14 13:34: brief selado docs/briefs/097-resumo-filtro-time-node-backend-36.md bb77d1552ab7bd8b07b55507485faa3fa97572eecac69307fc10763450ca0e31
+- 2026-11-14 13:38: E4.85 feita (node-backend-36, 6fc05a06 e c0598826): rótulo do 24 Escritório de Processos e Projetos no dicionário e nos dois testes; erro de tipo antigo em k332-setores-real.qa.test.ts:20 (TS18048) corrigido com ?? [] (o pre-push barrou; review e QA não tinham pegado); server 2195 testes. Deltas do review e da segurança delegados.
+- 2026-11-14 13:39: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-110.md 16e98f72b8be7b4f85218f2d784cbd0661f9689e1de52094bc9e2cc48efcc8a4
+- 2026-11-14 13:39: brief selado docs/briefs/097-resumo-filtro-time-security-engineer-6.md 905d08bd7b8dacad0fb9e27ff4d864a8ccde66e13e81012f7bf3ebd2790f1c23
