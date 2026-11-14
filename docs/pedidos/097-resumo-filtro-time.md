@@ -95,6 +95,7 @@
 - E4.62 (node-backend): K-326, helper provarSemPessoa (server/tests/pg/colunas-pessoa.ts) com guarda de tamanho depois do filtro e teste unitário com pool falso, na branch fix/k326-provar-sem-pessoa (worktree /home/rodrigoisensee/MetricasDSPD-056d); depois review e QA.
 - E4.63 (tech-lead): review do K-326 (fix/k326-provar-sem-pessoa, da195dd8).
 - E4.64 (qa-engineer): QA do K-326 (fix/k326-provar-sem-pessoa, da195dd8).
+- E4.65 (node-backend): volta do K-326, brief de volta do E4.62 (A1 bloqueante do review: tirar a guarda nova, código morto; A2: restringir o regex do teste à mensagem de colunasDePessoa); depois deltas de review e QA.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -702,3 +703,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-14 06:00: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-99.md 018206a59c0c0b1373fc459198c1bd15dbdc0519332f1e4d887e55d1b9ba2c90
 - 2026-11-14 06:01: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-60.md 32af426eadc97713db5872d84eb1ffb4b5bed8b453359938447681edb16c57ce
 - 2026-11-14 06:01: E4.62 K-326 entregue (node-backend-31, da195dd8, entrega conferida): guarda de lista vazia em provarSemPessoa e 4 testes com pool falso. O autor aponta que a guarda pode ser inalcançável (colunas-pessoa.ts:11 já lança). E4.63 review e E4.64 QA delegados em paralelo (worktree 056d).
+- 2026-11-14 06:04: E4.64 QA do K-326 aprovado (qa-engineer-60, 3331c667): 0 bugs; mutantes de coluna legível e inexistente morrem; a guarda nova sobrevive (colunasDePessoa lança antes): A1 recomendado, remover a guarda ou testá-la sozinha. Espera o review (E4.63).
+- 2026-11-14 06:04: E4.63 review do K-326 reprovado (tech-lead-99, 6881dbda): A1 bloqueante, a guarda nova em colunas-pessoa.ts:22 é código morto (colunasDePessoa:11 já lança; mutante sobrevive, igual ao A1 do QA); A2 restringir o regex do teste. E4.65 volta ao node-backend. Para a retrospectiva: o cartão K-326 nasceu de um achado do QA do K-283 sem sonda que o provasse.
+- 2026-11-14 06:05: brief selado docs/briefs/097-resumo-filtro-time-node-backend-32.md ec1b11144542ebfff5a8fd2eacc4b06bfca6b43120de5b2a5cd51237fb40af23
