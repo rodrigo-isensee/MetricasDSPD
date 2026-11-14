@@ -245,6 +245,7 @@
 - E3.207 (react-frontend): segunda junção do K-285 (PR 392) com a develop, depois do L8b (405) e do K-320 (404); depois delta do review e do QA.
 - E3.208 (tech-lead): delta do review da segunda junção do K-285 (0d1fae19).
 - E3.209 (qa-engineer): delta do QA da segunda junção do K-285.
+- E3.210 (node-backend): K-325, stub e2e server/tests/pg/api-stub-065.ts responde o O17 pela fonte da métrica (fonteDaMetrica, não regex SUST) e teste de unidade do subtítulo Por sistema, na branch fix/k325-o17-stub (worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041b); depois review e QA.
 - E3.206 (tech-lead): delta do review do B1 depois da volta 3 (20e50cf9).
 
 ## Fora do escopo
@@ -1073,3 +1074,5 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 03:50: E3.209 delta do QA da segunda junção do K-285 delegado (qa-engineer-70, worktree 052c, 9473f97c).
 - 2026-11-14 04:00: E3.209 delta do QA da segunda junção do K-285 aprovado (qa-engineer-70, 6c541667, sobre 0d1fae19): 0 bugs; 110 testes; axe AA no navegador nos 4 painéis, aberto e recolhido, claro e escuro, 8 de 8; M9 morto; A2 recomendado (recolhido com base não reserva min-h-6 sem teste, M10 sobrevive) entra no K-324. Portões da junção do K-285 completos: PR 392 volta à fila no head 6c541667. Visto pelo QA: forge-check docs rc=1 de novo por documentos antigos sem frontmatter e os pareceres do 043 (a conferir na develop).
 - 2026-11-14 04:01: Conferido pelo Jarvis: forge-check docs sobre a árvore de docs da develop atual não acusa erro (só o aviso de base ilegível); a falha vista pelo QA vem do modo estrito sobre a branch do K-285, não de regressão na develop. Sem cartão novo.
+- 2026-11-14 06:03: K-325 liberado (O17 por sistema na develop, PR 406): E3.210 ao node-backend na worktree 041b, branch fix/k325-o17-stub da develop b544000d.
+- 2026-11-14 06:03: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-45.md f6f1a62a23e5aac48254d4aaec744a857de7c35d2f5eaaca3e1ef361398ecb55
