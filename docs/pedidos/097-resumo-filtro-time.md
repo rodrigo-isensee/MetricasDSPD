@@ -77,6 +77,8 @@
 - E4.44 (tech-lead): delta do review do K-287 depois da volta 1 (f1005198).
 - E4.45 (ux-designer): revisão da interface do K-295 (mensagens de lista vazia e carregando, aba única do T11), sem commit; o tech-lead commita.
 - E4.46 (tech-lead): commit e push da revisão de UX do K-295 (docs/ux/097-revisao-k295.md) na branch fix/k295-l6-web.
+- E4.47 (react-frontend): L8b refeito sobre o L8a já na develop (PR 383), na branch feature/097-l8b-recolher-paineis (9a410853): trazer a develop, resolver os conflitos (CartaoMetrica, Recolhidos, recolhidos.test, ApontamentoPage) e ligar o recolher nos painéis com as ressalvas da UX do L8a.
+- E4.48 (react-frontend): K-320, linha de nomes ocultos (LINHA_NOMES_OCULTOS) na matriz, na qualidade por pessoa e no mapa do Apontamento (A3 da revisão do L3), branch fix/k320-nomes-ocultos.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -634,3 +636,7 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 22:39: E4.43 QA do K-287 delegado (qa-engineer-54, worktree 052h, 06e98d93).
 - 2026-11-13 22:39: E4.46 revisão de UX do K-295 commitada (tech-lead-93, 97a2cfca). Portões do K-295 completos (review, QA, UX): PR pedido ao assistente do app com a linha teto (273 linhas).
 - 2026-11-13 23:08: E4.43 QA do K-287 aprovado (qa-engineer-54, 87a3b491, sobre f1005198): 0 bugs; contratos 219, metricas 1314, web 216; e2e sustentacao-no-operacional 40 e IF-I12; vermelho com a produção da base; 9 mutantes mortos. Portões do K-287 completos: PR pedido ao assistente do app com a linha teto (175 linhas).
+- 2026-11-13 23:09: PR 390 (lote K-303, K-302, K-289) mesclado na develop (4bb55c33). Liberados: E4.47 L8b (worktree MetricasDSPD-052d) e E4.48 K-320 (worktree MetricasDSPD-052c, branch fix/k320-nomes-ocultos de 4bb55c33), em paralelo.
+- 2026-11-13 23:09: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-35.md d0fc857167ebfa4b954be7443b5c3b5ca1ecdd2cd4ef5e31d4f778adb2c96fc1
+- 2026-11-13 23:09: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-36.md 4fd2b32d9c2f0523ed6550321e805bd2c71649fe7f9b1fc0bca8b2a279d09a1e
+- 2026-11-13 23:09: E4.47 L8b (react-frontend-35, worktree 052d) e E4.48 K-320 (react-frontend-36, worktree 052c) delegados em paralelo.
