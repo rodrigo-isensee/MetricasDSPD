@@ -663,3 +663,6 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 23:44: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-19.md af976d6e4ddead6b0edfe3a23a4380357b2152b5d6226906709b9a90c9d78553
 - 2026-11-13 23:44: E4.53 UX do L8b delegada (ux-designer-19, worktree 052d, 167ac750).
 - 2026-11-13 23:45: PR 404 (K-320, head a1ae047f) aberto pelo assistente do app, no fim da fila (395, 396, 398, 397, 399, 400, 401, 402, 403, 404).
+- 2026-11-13 23:46: E4.53 UX do L8b aprovada (ux-designer-19, docs/ux/097-revisao-l8b.md na worktree 052d, sem commit): M1, M2, B1, B2 fechados com teste; AP-KPIS não recolhe; resumos neutros. Baixos: B1 contagem de projetos; B2 Restaurar por código de AP-KPIS na memória (o A1 do review); B3 cartão recolhido em erro perde o Tentar de novo. Resposta ao A2 do review (regra de UX, não do dono): a linha sem projeto não entra em N projetos e as horas dela entram no total. Implementar pede uma marca de sem projeto em LinhaDistribuicao: decisão técnica (arquiteto e tech-lead), não do dono; vira o cartão K-324 com B2 e B3, sem bloquear o L8b. E4.54 QA delegado.
+- 2026-11-13 23:46: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-56.md 3dbf592fafc1a2acc8a904ed65f23005b8959d4a053673f7fc947ed944dcd9ee
+- 2026-11-13 23:46: E4.54 QA do L8b delegado (qa-engineer-56, worktree 052d, 167ac750).
