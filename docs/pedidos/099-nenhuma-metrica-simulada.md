@@ -234,6 +234,7 @@
 - E3.195 (qa-engineer): QA do B1 depois do review, commitando a segurança e atualizando docs/qa/evidencias/hash-base-fase-a.
 - E3.196 (node-backend): volta do B1 do K-314 com o A1 do review (regravar docs/qa/evidencias/hash-base-fase-a com hash-base-mock.mjs --salvar e a nota, gate.mjs verde) e os recomendados A2 e A4.
 - E3.197 (security-engineer): encurtar a sonda S1 do parecer docs/security/099-k314-b1.md (mais de 300 caracteres), sem mudar o veredito, sem commit.
+- E3.198 (react-frontend): junção do K-285 (PR 392) com a develop, conflito em web/src/components/ui/CartaoMetrica.tsx (o L8a e o L8b mexeram nele); depois delta do review, da UX e do QA.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1016,3 +1017,5 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 23:53: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-22.md 9edb317582ccd12a1ef579aff68c49c7560a4040e51f9289e668d33e195b36db
 - 2026-11-13 23:54: E3.196 volta do B1 (node-backend-42) e E3.197 ajuste de forma do parecer de segurança (security-engineer-22) delegados em paralelo, worktree 052b.
 - 2026-11-13 23:55: E3.197 sem mudança (security-engineer-22): o parecer de segurança do B1 já estava dentro do limite (a sonda S1 tinha sido corrigida pelo autor às 23:51, depois da leitura do review); forge-check docs limpo na worktree.
+- 2026-11-13 23:57: PR 392 (K-285) DIRTY: conflito com a develop em web/src/components/ui/CartaoMetrica.tsx (recolher do L8a). E3.198 junção ao react-frontend (worktree MetricasDSPD-052c). PRs 391 (K-283) e 393 (K-293) só BEHIND: update-branch pedido ao assistente do app, depois deltas.
+- 2026-11-13 23:57: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-28.md 272bd39c60244202a1779d5f88a2f837faa22f4b754355f16bef31ee278c037f
