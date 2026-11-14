@@ -243,6 +243,8 @@
 - E3.204 (node-backend): volta 3 do B1 com o A5 do review (teste do throw e de alvos-acelerato.ts:82: erro que não é ErroAlvos sobe sem virar issue; cobertura do server 100%).
 - E3.205 (qa-engineer): delta do QA da junção do K-285 (PR 392, 2a519c1a).
 - E3.207 (react-frontend): segunda junção do K-285 (PR 392) com a develop, depois do L8b (405) e do K-320 (404); depois delta do review e do QA.
+- E3.208 (tech-lead): delta do review da segunda junção do K-285 (0d1fae19).
+- E3.209 (qa-engineer): delta do QA da segunda junção do K-285.
 - E3.206 (tech-lead): delta do review do B1 depois da volta 3 (20e50cf9).
 
 ## Fora do escopo
@@ -1063,3 +1065,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-14 03:19: Alerta do assistente do app: PR 392 (K-285) DIRTY de novo depois do L8b (405) e do K-320 (404); na develop: 386 a 390, 394 a 401, 403 a 405. E3.207 segunda junção ao react-frontend (worktree 052c).
 - 2026-11-14 03:20: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-29.md 045615eaa0351be49e91ca3ff323b1e5b43e0a89fe8d6e03f2c0903f3d437731
 - 2026-11-14 03:20: E3.207 segunda junção do K-285 delegada (react-frontend-29, worktree 052c, f82795c3).
+- 2026-11-14 03:30: E3.207 segunda junção do K-285 feita (react-frontend-29, 0d1fae19): recolher do L8a e L8b da develop mantido; K-285 por cima (min-h-6 só com !recolhido e base, data-testid); web 1652 testes, cobertura 100%. E3.208 delta do review delegado.
+- 2026-11-14 03:30: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-113.md 4df450abbd11d2767b227c7fb82bcfd47d30f12761f6d1f64d44177283592ada
+- 2026-11-14 03:30: E3.208 delta do review da segunda junção do K-285 delegado (tech-lead-113, worktree 052c, 0d1fae19).
