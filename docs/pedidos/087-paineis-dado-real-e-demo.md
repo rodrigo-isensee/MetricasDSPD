@@ -11,6 +11,7 @@
 - E3. Pendências técnicas pequenas dos painéis: K-215 (texto do recorte da sustentação), K-244 (categoria do erro no ref-sync do apontamento) e K-213 (leitura das marcas de qualidade e do "não classificado" do apontamento pelo código) · `técnico`
 - E4. Comando único da demo, rodado pelo dono com o `.env` dele a partir da main: sobe o ambiente, roda as migrações, faz a carga inicial do BusinessMap, do Acelerato e do apontamento, projeta e imprime a consulta de prova do 075 (só contagens, sem dado de pessoa) · `técnico`
 - E5. Lote 7 do 077 (tendência da sustentação com dado real) na develop antes da release final · `técnico`
+- E7. Comando só de leitura para o D1 do K-213: contagem de worklogs do BusinessMap com e sem a chave comment, sem nome, texto nem gravação; o dono roda com o .env (decisão 4a do dono, 14/11; K-330) · `confirmado`
 
 ## Etapas
 - E1.1 (tech-lead): release pelo pedido 078.
@@ -22,6 +23,8 @@
 - E5.1 (tech-lead): PR do Lote 7 pelo pedido 077.
 - E6.1 (dono): mesclar na main, rodar a primeira coleta pelo comando da demo e devolver a saída da consulta de prova; depois, a segunda release e a demo final.
 - E6.2 (agile-coach): retrospectiva curta.
+- E7.1 (node-backend): K-330, comando só de leitura do D1 (uma página de worklogs da API do BusinessMap; imprime só as duas contagens), na branch feature/087-k330-d1-comment.
+- E7.2 (security-engineer): parecer de segurança do K-330 (credencial e dado de pessoa na fronteira).
 
 ## Fora do escopo
 - Configuração das ferramentas por pessoas (WS1 e WS4: limite de WIP, campos do quadro e do chamado, SLE, prazos de SLA, feriados); a demo mostra esses itens como "sem dado real" · `confirmado`
@@ -93,3 +96,4 @@ DECISÃO DO DONO (2026-11-14 08:10): K-213 D1, opção 4a: o node-backend monta 
 - 2026-11-10 21:32: DECISÃO DO DONO (literal), resposta à D1 do K-213: "tem texto sim nas observaoces, mas nao em todas a grande maioria pode estar vazia." Leitura (Jarvis): no BusinessMap, as observações dos apontamentos às vezes têm texto e a maioria pode estar vazia; os 40% de "não classificado" (sem comentário) são plausíveis como retrato do preenchimento. Pendente: o dono não confirmou que o campo "observações" da tela é o `comment` que a API devolve; a conferência por contagem (com e sem a chave, sem ler texto) fica para a próxima execução com dado real. D2 e D3 continuam com o dono.
 - 2026-11-10 22:10: Prova da primeira coleta real (E6.1 do 087; prova do 075), pela demo do dono na main bf05ac59 (PR 292), worktree MetricasDSPD-demo, com apoio de outra sessão do Claude: `pnpm run demo:dado-real -- --reconhecer-mudanca` terminou as 10 etapas ("Pronto."); BUG-087-2 resolvido. Etapa 10, valores literais: fato_bloqueio = 172; evt_bloqueio_fim = 28; primeira_coleta_stg_card = 2026-11-01 16:22:18.284+00. API em 127.0.0.1:3000 e web em 127.0.0.1:8080 saudáveis. As contagens das etapas 5 a 8 não foram guardadas. Destrava os lotes 6b, 9a e 9b do 075 (evt_bloqueio_fim > 0; data de primeira coleta para a versão de critério).
 - 2026-11-10 22:31: PONTO DE RETOMADA (reinício da sessão para o Forge 0.45.5). Demo com dado real concluída pelo dono (10 etapas, prova 172 / 28 / 2026-11-01). Correção BUG-087-2 e aviso da doc na main (PRs 289 a 292). Falta: retrospectiva do 087 e as do 078, 084 e 085 (as do 084 e 085 escritas sem commit na 052c, branch docs/retros-2026-11-10; a do 078 tem brief pronto, agile-coach-1); K-215 fica na fila (contrato do back-end).
+- 2026-11-14 09:39: brief selado docs/briefs/087-paineis-dado-real-e-demo-node-backend-3.md 52452818fa1f9e5bf096570405955a0f9a1f60ea72f49ee87ac9e8adfcdc87f9
