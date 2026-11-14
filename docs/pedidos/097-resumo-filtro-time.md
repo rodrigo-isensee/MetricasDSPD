@@ -148,6 +148,10 @@
 - E4.115 (node-backend): PR 427, trazer a develop (já com o K-143) para a fix/k324-concentracao por merge e resolver o conflito do CHANGELOG mantendo as duas entradas.
 - E4.116 (qa-engineer): PR 427, o parecer de QA do K-324 A+B passa de docs/qa/097-k324.md para docs/qa/097-k324ab.md na fix/k324-concentracao, porque o PR 428 (K-324 C) já levou à develop o seu 097-k324.md.
 - E4.117 (tech-lead): PR 427, o parecer de review do K-324 A+B passa de docs/reviews/097-k324.md para docs/reviews/097-k324ab.md na fix/k324-concentracao, pelo mesmo motivo.
+- E4.118 (react-frontend): K-338, trazer a develop (com o K-323 já em squash) para a fix/k338-foco-folha e resolver os conflitos de FiltroMulti.tsx e filtros-componentes.test.tsx mantendo o comportamento do K-338.
+- E4.119 (tech-lead): review do K-337 web e delta do review do K-337 servidor numa passada, na feature/097-k337-web (que contém a servidor); o PR do K-337 sai dessa branch.
+- E4.120 (qa-engineer): QA do K-337 web e delta do QA do K-337 servidor numa passada, na feature/097-k337-web.
+- E4.121 (ux-designer): revisão de UX do filtro Setor na aba Apontamento (K-337 web), parecer sem commit.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -924,3 +928,8 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 17:05: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-77.md 43f3cbfe5450eefed034e2fb00d50f12fa94cfec09103ead36afe5a0e2669f9a
 - 2026-11-14 17:05: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-119.md f55c63566fa523b81be581ba58333f11b08c2afdda7b79f8eb824accd6dbaa48
 - 2026-11-14 17:06: E4.115 parado sem merge (node-backend-42): o PR 428 (K-324 C) entrou na develop antes do 427, contra a ordem passada ao assistente, e o merge da develop no 427 conflita em CHANGELOG e add/add nos pareceres docs/qa/097-k324.md e docs/reviews/097-k324.md. E4.116 (QA) e E4.117 (tech-lead) movem os pareceres do A+B para 097-k324ab.md; depois, o merge da develop. E4.114 feito (node-backend-41): K-337 servidor (e7187fb3) e web (ba01774a) com a base K-332 corrigida, CI todo verde nos dois.
+- 2026-11-14 17:09: E4.116 parecer de QA do K-324 A+B movido para docs/qa/097-k324ab.md (qa-engineer-77, 6824a6f2) sem mudar conteúdo; nada citava o caminho antigo. Falta o movimento do parecer de review (E4.117) e depois o merge da develop. ERRO-JARVIS: o brief pediu forge-check pr com --base de branch de feature, que a ferramenta recusa.
+- 2026-11-14 17:12: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-51.md 2beae2992c3bb82ce525a228cfb681753da3815f87ca19ca58f23bb1f4cb758f
+- 2026-11-14 17:12: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-120.md e7d408de0aca3326b7ffcbb1ea98933e1bba2aaa7c7c8834ad7b25f41da7b3f3
+- 2026-11-14 17:13: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-78.md dece99250ed6fa43df4df97bf420524c624a021d49693ff08c7f6c50e137ef7f
+- 2026-11-14 17:13: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-25.md 4685bd6a1f9d9d37a5f5dba50c51763db2e49360d5e545b2ad3414bbcee5b6ab
