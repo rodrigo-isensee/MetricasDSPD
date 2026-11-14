@@ -85,6 +85,8 @@
 - E4.52 (tech-lead): review do L8b (feature/097-l8b-recolher-paineis, 50561b92).
 - E4.53 (ux-designer): revisão da interface do L8b, sem commit.
 - E4.54 (qa-engineer): QA do L8b depois do review, commitando a revisão de UX.
+- E4.55 (tech-lead): delta do review da junção do K-283 (PR 391, affd76f5), depois QA.
+- E4.56 (tech-lead): delta do review da junção do K-293 (PR 393, b475e3f8), depois QA.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -667,3 +669,4 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 23:46: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-56.md 3dbf592fafc1a2acc8a904ed65f23005b8959d4a053673f7fc947ed944dcd9ee
 - 2026-11-13 23:46: E4.54 QA do L8b delegado (qa-engineer-56, worktree 052d, 167ac750).
 - 2026-11-13 23:57: E4.54 QA do L8b aprovado (qa-engineer-56, 5b479a69, sobre 50561b92): 0 bugs; 38 testes; e2e novo recolher-097-qa.spec.ts com 9 casos; axe sem bloqueantes; 8 de 9 mutantes mortos (o selo de calibração recolhido sem teste entra no K-324 como A1 do QA). A contagem N projetos já é regra de UX (E4.53), no K-324. Revisão de UX commitada. Portões do L8b completos: PR pedido ao assistente do app com a linha teto (548 linhas).
+- 2026-11-13 23:59: PR 405 (L8b, head 5b479a69) aberto pelo assistente do app, no fim da fila. update-branch sem merge: PR 391 (K-283) em affd76f5 e PR 393 (K-293) em b475e3f8; deltas de review e QA da junção na próxima vaga. Fila: 396, 398, 397, 399, 400, 401, 402, 403, 404, 405.
