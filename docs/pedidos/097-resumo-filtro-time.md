@@ -640,3 +640,4 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 23:09: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-35.md d0fc857167ebfa4b954be7443b5c3b5ca1ecdd2cd4ef5e31d4f778adb2c96fc1
 - 2026-11-13 23:09: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-36.md 4fd2b32d9c2f0523ed6550321e805bd2c71649fe7f9b1fc0bca8b2a279d09a1e
 - 2026-11-13 23:09: E4.47 L8b (react-frontend-35, worktree 052d) e E4.48 K-320 (react-frontend-36, worktree 052c) delegados em paralelo.
+- 2026-11-13 23:11: PR 401 (K-287, head 87a3b491) aberto pelo assistente do app, no fim da fila. Reenviados ao assistente do app: PRs do K-295 e do K-321 e o envio da branch feature/099-k314-b1; avisado que o PR 396 (K-297) já tem os deltas de review e QA aprovados.
