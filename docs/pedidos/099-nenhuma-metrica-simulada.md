@@ -207,6 +207,7 @@
 - E3.168 (node-backend): K-318, regra de lint no server que barra o import da raiz de @metricas-dspd/metricas fora de modulos/metricas (ADR 0013 §9), branch fix/k318-lint-raiz-metricas.
 - E3.169 (tech-lead): review do K-318 (fix/k318-lint-raiz-metricas, 762bc4ac).
 - E3.170 (qa-engineer): QA do K-318, depois do review, na mesma worktree.
+- E3.171 (ux-designer): K-297 (texto do Catálogo: o parágrafo diz 45 métricas do briefing mais 1 de percepção, o código tem 65 linhas e 62 códigos) e K-314 (regra J2 de exibição do S1 com o dia de 8 h 48: unidade de cada prazo), na branch docs/099-ux-k297-k314, sem commit; pode virar pergunta ao dono.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -906,3 +907,4 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 - 2026-11-13 21:00: E3.170 QA do K-318 delegado (qa-engineer-63, worktree MetricasDSPD-041, 261c1e02).
 - 2026-11-13 21:07: E3.170 QA do K-318 aprovado (qa-engineer-63, 24e989aa, sobre 762bc4ac): 0 bugs; raiz plantada em 7 arquivos reais barrada; /core e subpacotes passam; lint da raiz verde; 12 de 12; vermelho antes do verde com a config da base (5 falham); mutante de MONTAM_A_API morto. Job testes do CI ficou cancelado pelos pushes dos pareceres: vale o CI do PR. Portões do K-318 completos: abertura do PR pedida ao assistente do app, merge com CI todo verde.
 - 2026-11-13 21:10: PR 394 (K-318, head 24e989aa) aberto pelo assistente do app, na fila depois do 390.
+- 2026-11-13 21:51: E3.171 (UX do K-297 e K-314) com brief pronto (ux-designer-11), segurado: o selo exige a branch docs/099-ux-k297-k314 (124d1d5c, worktree MetricasDSPD-056) no origin; envio pedido ao assistente do app.
