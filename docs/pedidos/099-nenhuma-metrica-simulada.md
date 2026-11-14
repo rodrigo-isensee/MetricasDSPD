@@ -215,6 +215,7 @@
 - E3.176 (tech-lead): commit e delta do review da volta 2 dos documentos de UX do K-314 (A5 e A6).
 - E3.177 (software-architect): K-314, campo de unidade de exibição por célula dos alvos (min, h ou dia) a partir do texto_proc, em ref_alvo_prioridade e no contrato do S1, sem mexer no cálculo (T2.5), na branch docs/099-k314-unidade-exibicao; plano para o node-backend e o react-frontend.
 - E3.178 (tech-lead): commit e review do plano técnico do K-314 (docs/architecture/features/099-k314-unidade-exibicao.md), confirmando as duas decisões técnicas (sem versão de critério quando só a unidade de exibição muda; célula sem unidade em horas).
+- E3.179 (node-backend): junção do K-308 (PR 389) com a develop, conflito em server/src/modulos/referencia/index.ts (exports do L10a e do K-308); depois delta do review e do QA.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -945,3 +946,4 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:26: E3.174 delta do review da junção do K-297 aprovado (tech-lead-101, 04fefc16, sobre 510ed67b): junção sem resolução manual; K-297 igual ao aprovado; anotação parcial da S12 da develop preservada; testes do catálogo 7 verdes; CI do PR 396 todo verde. E3.175 delta do QA delegado.
 - 2026-11-13 22:26: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-64.md 38e9ddff5ed1119c8a1d577447fde183e6058d126ac661cc885790453bdab0c7
 - 2026-11-13 22:27: E3.175 delta do QA da junção do K-297 delegado (qa-engineer-64, worktree 052b, 04fefc16).
+- 2026-11-13 22:27: PR 389 (K-308) DIRTY: conflito com a develop em server/src/modulos/referencia/index.ts depois do merge do L10a (PR 388). E3.179 junção ao node-backend na próxima vaga (teto de 4 agentes); a fila de merge pula o 389 até lá.
