@@ -606,3 +606,4 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 21:38: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-52.md 48993bff4f69ed6bf9618e36121f63d2fb1f3c5d5ab64255c8a6090bf9e936c5
 - 2026-11-13 21:38: E4.39 QA do K-299 delegado (qa-engineer-52, worktree 056, f920face).
 - 2026-11-13 21:50: E4.39 QA do K-299 aprovado (qa-engineer-52, e922dfe0, sobre 6279c8a4): 0 bugs; web apontamento 199 testes; e2e 51 em chromium com spec novo apontamento-ap-projeto-k299.spec.ts (axe WCAG 2.2 AA, claro e escuro, estados cortado e ver todos, zero críticas ou sérias); 6 mutantes mortos. Revisão de UX commitada. Portões do K-299 completos: PR pedido ao assistente do app. B-4 e B-5 da UX ficam como observação.
+- 2026-11-13 21:56: PR 395 (K-299, head e922dfe0) aberto pelo assistente do app, na fila depois do 394.
