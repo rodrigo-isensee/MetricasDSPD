@@ -76,6 +76,7 @@
 - E4.43 (qa-engineer): QA do K-287, depois do review, na mesma worktree.
 - E4.44 (tech-lead): delta do review do K-287 depois da volta 1 (f1005198).
 - E4.45 (ux-designer): revisão da interface do K-295 (mensagens de lista vazia e carregando, aba única do T11), sem commit; o tech-lead commita.
+- E4.46 (tech-lead): commit e push da revisão de UX do K-295 (docs/ux/097-revisao-k295.md) na branch fix/k295-l6-web.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -626,3 +627,5 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-13 22:34: E4.41 QA do K-295 aprovado (qa-engineer-53, c6614200, sobre e5efc31c): 0 bugs; web 1608 testes, branches 100% (5325/5325); axe claro e escuro sem violação nos estados novos; 11 de 12 mutantes mortos. Recomendados viram o cartão K-323: role=status da lista vazia sem teste (FiltroMulti.tsx:155) e lista em Carregando para sempre se a consulta falha (BarraFiltros.tsx:26). ERRO-JARVIS: o K-295 muda interface e a revisão de UX não foi pedida junto com o review; E4.45 delegada agora, antes do PR.
 - 2026-11-13 22:34: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-17.md 1eca1d9f821cc6d49e6547a374a651c6b6e1f9ae1157a66c709c68fdde804177
 - 2026-11-13 22:34: E4.45 UX do K-295 delegada (ux-designer-17, worktree 052g, c6614200).
+- 2026-11-13 22:35: E4.45 UX do K-295 aprovada (ux-designer-17, sem commit na worktree 052g): A1 a A4 do L6 atendidos; N1 baixo (região viva da lista vazia pode não anunciar) e N2 baixo (Carregando para sempre se a consulta falha) entram no K-323. E4.46 commit da revisão de UX delegado; depois o PR do K-295 pode ir à fila (portões completos: review, QA e UX).
+- 2026-11-13 22:35: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-93.md 08ff7dab3f6fa21e1fd8b8952b9c6b33643cd48ce2526cc11ca9a3d6e7d2790a
