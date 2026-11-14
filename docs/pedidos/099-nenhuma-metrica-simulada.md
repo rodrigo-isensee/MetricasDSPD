@@ -968,3 +968,6 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (
 - 2026-11-13 22:52: E3.183 K-321 entregue e conferido (node-backend-38, a70e5fbc): 4 casos da entrada (configuração ausente, sucesso só com contagens, recusa com código 4, erro de banco só com a categoria); mutante recusa ? 4 : 1 morto; Acelerato e referência 386 testes. Classe T (só review), mas o QA entra também para fechar a lacuna do K-308. E3.184 review delegado; E3.185 QA depois.
 - 2026-11-13 22:52: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-105.md 8b42a0bfc34b0981c41d1e8986dc090580179846fd1b9fb2e72bfd6306859fe0
 - 2026-11-13 22:52: E3.184 review do K-321 delegado (tech-lead-105, worktree 041, a70e5fbc).
+- 2026-11-13 22:59: E3.184 review do K-321 aprovado (tech-lead-105, abd7eaa8, sobre a70e5fbc): 4 casos cobrem a ADR 0027 7.4; mutante do código 4 morto; CI do head verde. A1 recomendado: tipar o dublê com ResultadoReprojecao (teste linha 55). E3.185 QA delegado, com a conferência pós-merge do K-308 na develop.
+- 2026-11-13 22:59: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-65.md fbdd159144a60e999127fa8a7f089d35317b4687267ff9ce609a415e14a12dca
+- 2026-11-13 22:59: E3.185 QA do K-321 e conferência pós-merge do K-308 delegados (qa-engineer-65, worktree 041, abd7eaa8).
