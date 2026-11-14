@@ -1,0 +1,63 @@
+Agente destino: forge:agile-coach
+Pedido: 104-release-2026-11-14
+Tipo: codigo
+Branch: docs/jarvis-2026-10-23   Base: develop   Base-sha: ae009a75d4383c3d6c9a8ba4851f9b5b2ba5dbb8
+Etapa: codigo   Cobre: E1.58
+
+## Objetivo
+O placar do time volta a listar as propostas de melhoria com o critério de reversão de cada uma.
+
+## Entregar
+- "E1.58 (agile-coach): K-346, coluna critério de reversão na tabela de docs/kanban/melhorias.md, para o forge-placar propostas voltar a rodar (ação 1 da retro 103)." (E1.58)
+- (E1.58, E1) (E2) e (E3) nada aqui: outras etapas. Na pasta /home/rodrigoisensee/Metricas/MetricasDSPD, edite só docs/kanban/melhorias.md. O forge-placar propostas falha com "a tabela de melhorias.md não tem as colunas: critério de reversão" (ação 1 da retrospectiva da 103, ainda aberta). Acrescente a coluna na forma que o forge-placar espera (leia a ajuda dele e a skill do seu papel); para cada linha existente, preencha o critério de reversão só quando ele já estiver escrito na própria linha ou na retrospectiva de origem; senão, deixe o valor que a ferramenta aceita como a definir e liste essas linhas no relatório. Sem commit (o Jarvis commita). Rode forge-placar propostas no fim. Nada em /tmp fora do scratchpad.
+- arquivos: docs/kanban/melhorias.md
+
+## Ler
+- comece por `forge-check proximo 104-release-2026-11-14` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
+- docs/pedidos/104-release-2026-11-14.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
+
+## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
+- decisões: pedido 104-release-2026-11-14 até 398677f5ce9ddd9269908ce08df1e2d91363623c63a2994a11c88b856e1e4d66 (6 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/104-release-2026-11-14.md; valem todas, leia-as nas fontes)
+- ADRs citadas no pedido (valem como as decisões): ADR 0024
+- Erro recorrente deste destino (forge-check, 30 dias): base em 3 entregas · evita: gere o brief de novo com `--branch`, para o Base-sha real (BRIEF-BASE-ATUAL)
+- Erro recorrente deste destino (forge-check, 30 dias): implementacao em 3 entregas · evita: rode a suíte inteira e cada prova antes do relatório (R-PROVA)
+- Erro recorrente deste destino (forge-check, 30 dias): escopo em 3 entregas · evita: cada item do Entregar cita a etapa `(E<n>)` do pedido; só corta com a marca de corte (R-BRIEF, R-DECISAO)
+
+## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
+- "E1.1 (tech-l…" · outra
+- "E1.2 (securi…" · outra
+- "E1.3 (qa-eng…" · outra
+- "E1.4 (assist…" · outra
+- "E1.5 (assist…" · outra
+- "E1.6 (assist…" · outra
+- "E1.7 (agile-…" · outra
+- "E1.8 (devops…" · outra
+- "E1.9 (tech-l…" · outra
+- "E1.10 (qa-eng…" · outra
+- "E1.11 (tech-l…" · outra
+- "E1.12 (tech-l…" · outra
+- "E1.13 (devops…" · outra
+- "E1.45 (agile-…" · outra
+- "E1.50 (tech-l…" · outra
+- "E1.55 (tech-l…" · outra
+- "E1.56 (qa-eng…" · outra
+
+## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
+
+## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
+- PQ-1 (cmd): `forge-placar propostas` · espera: rc=0
+- PQ-2 (cmd): `forge-check kanban` · espera: rc=0
+- PQ-3 (cmd): `forge-check docs` · espera: rc=0
+
+## Formas aceitas pelos hooks (copie, não reescreva)
+- commit com mensagem de uma linha: `git commit -m 'tipo(escopo): descrição'`
+- commit com mensagem em heredoc (só <<'EOF' exato):
+```
+git commit -m "$(cat <<'EOF'
+tipo(escopo): descrição
+EOF
+)"
+```
+
+## Relatório
+Até 8 linhas, resultado real; depois o bloco `Provas:`, uma linha por `PQ-n` com a saída copiada da ferramenta, ou "não cumprido" e o motivo. Última linha: `Melhoria vista:` com o problema e a evidência, ou `nenhuma` (`R-DECISAO`).

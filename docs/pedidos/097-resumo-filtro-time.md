@@ -131,6 +131,10 @@
 - E4.98 (qa-engineer): K-332, trocar o commit do frontmatter de docs/qa/097-k332.md para o head que o delta do QA conferiu, para o forge-check pr aceitar o parecer.
 - E4.99 (tech-lead): review do K-334 parte M-1 e Q-2 (fix/k334-recolhido-erro, cb4d8cf5, empilhada na fix/k324-recolher).
 - E4.100 (qa-engineer): QA do K-334 parte M-1 e Q-2, no mesmo head do review.
+- E4.101 (tech-lead): review do K-337 servidor (feature/097-k337-setor-apontamento, 6fbd81c4, empilhada na feature/097-k332-setores).
+- E4.102 (security-engineer): segurança do K-337 servidor (GRANT por coluna ao dspd_api_apontamento em dim_card.quadro_id e em ref_dominio), no mesmo head.
+- E4.103 (qa-engineer): QA do K-337 servidor, no mesmo head.
+- E4.104 (react-frontend): volta do K-341: decisão a do dono (linha sem projeto fora do gráfico, como linha própria depois de Demais e do Ver todos, com as horas), A1 do review (CHANGELOG em Corrigido), A1 do QA (teste do selo de Demais com a linha sem projeto incompleta), commit da revisão de UX; na fix/k341-sem-projeto-fixo.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -870,3 +874,10 @@ DECISÃO DO DONO (2026-11-14 15:38): Consulta C5 do filtro Setor: opção a, o d
 - 2026-11-14 15:26: Regra 27a do dono com a extensão 2a aplicada ao PR de fix/k323-filtros-web (head cabcd10f): forge-check pr só acusa a falta da linha entrega conferida; forge-check entrega --pedido não a grava depois dos portões (escolhe o brief selado mais recente da branch e marca como fora do declarado os pareceres reescritos pelos portões e arquivos que o review conferiu por inteiro), conforme E1.55 do 104 (tech-lead-12). Review e QA aprovados no mesmo head. Correção da ferramenta vai ao Forge (K-345).
 - 2026-11-14 15:26: Regra 27a do dono com a extensão 2a aplicada ao PR de feature/097-k332-setores (head 3686026e): forge-check pr só acusa a falta da linha entrega conferida; forge-check entrega --pedido não a grava depois dos portões (escolhe o brief selado mais recente da branch e marca como fora do declarado os pareceres reescritos pelos portões e arquivos que o review conferiu por inteiro), conforme E1.55 do 104 (tech-lead-12). Review e QA aprovados no mesmo head. Correção da ferramenta vai ao Forge (K-345).
 - 2026-11-14 15:36: E4.94 QA do K-338 aprovado (qa-engineer-70, d79f810a): 0 bugs; vermelho antes do verde (6 falhas na base); 9 mutantes, 7 mortos e 2 equivalentes justificados; suíte web inteira 100%; e2e no celular não rodou (preview do mock fora). K-338 com portões completos: PR empilhado depois do K-323.
+- 2026-11-14 15:55: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-116.md 3e15aa0677f4f22ae9eecc7f530ae23c19787b25d978ba1ccffffc2732d3fa12
+- 2026-11-14 15:56: brief selado docs/briefs/097-resumo-filtro-time-security-engineer-7.md ee40edb69310d18f8ea0d59e7a4ea7afedb2f37d4740a249f8047f7062ac7b62
+- 2026-11-14 15:56: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-74.md f1923912a30f8d7d6ee169f66ba8f11c5934727bff17b80a5a6720e09ca8dabd
+- 2026-11-14 15:56: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-48.md 02bea5a56b4edc98af515f37a9349e48af11708921118ee04f17c3485edafcb4
+- 2026-11-14 15:56: E4.96 QA do K-341 aprovado (qa-engineer-71, 14603a31, merge 62c0effc): decisão 3a provada; 8 de 9 mutantes; A1 recomendado (M5, selo de Demais com a linha sem projeto incompleta). E4.104 volta do K-341 delegada (react-frontend-48) com a decisão a do dono, A1 do review e A1 do QA.
+- 2026-11-14 15:56: E4.92 K-337 servidor entregue (node-backend-38, 6fbd81c4, sobre a feature/097-k332-setores): GRANT por coluna ao dspd_api_apontamento em dim_card.quadro_id e também em ref_dominio (fora do plano); setor recorta também incompletos e mapa diário, este por analogia com a Equipe, sem decisão do dono (PERGUNTA a levar se o review confirmar). Portões E4.101 a E4.103 delegados (review, segurança, QA).
+- 2026-11-14 15:56: E4.100 QA do K-334 aprovado (qa-engineer-73, c20632ae): M-1 e Q-2 provados, vermelho antes do verde; A1 recomendado (M6: afirmar sem role nos outros estados recolhidos). Falta o review E4.99.
