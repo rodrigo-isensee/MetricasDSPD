@@ -113,6 +113,7 @@
 - E4.80 (tech-lead): review do K-332 (feature/097-k332-setores).
 - E4.81 (security-engineer): parecer de segurança do K-332 (fronteira do 069, dicionário versionado).
 - E4.82 (qa-engineer): QA do K-332 (feature/097-k332-setores).
+- E4.83 (tech-lead): commit da revisão de UX do K-324 (docs/ux/097-revisao-k324.md, sem commit na worktree 052f) na fix/k324-recolher e corpos dos PRs da fila pós-release (K-324 A+B, K-324 C, K-332, K-330) em arquivos para o assistente do app.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -795,3 +796,5 @@ PERGUNTA AO DONO (2026-11-14 09:21): PERGUNTA: Q-1 da UX no K-324; recomendaçã
 - 2026-11-14 09:54: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-65.md 22ae2a996a389b0cde1c16d223749e07e42ac46c50198e737840a6e1adce659f
 - 2026-11-14 09:55: E4.69 volta 1 do K-324 C entregue (react-frontend-44, b00b0ef9): teste C2 recolhido em ok com callback sem Tentar de novo, mutante M3 morto; teste C3 confere a volta ao expandir; web 1671 testes, cobertura 100%. ACHADO DE PROCESSO (candidata para a retrospectiva): pgrep dentro do sandbox não vê processos de fora, então a regra de um comando pesado por vez não é garantida; duas coberturas colidiram no diretório coverage. Próximos briefs mandam conferir com ps fora do sandbox. E4.77 delta do QA da C delegado.
 - 2026-11-14 09:55: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-66.md 6296971d0029e3d699638c75f2a822496f45d4d1b87b2fa3e27c9b06fdea87f5
+- 2026-11-14 09:59: E4.77 delta do QA do K-324 C aprovado (qa-engineer-66, 9cbcd048, sobre b00b0ef9): A1 fechado, M1 a M6 mortos. Portões do K-324 completos: A e B (review 7ff3d533, QA 7aa75e71, UX aprovada com arquivo sem commit na 052f) e C (review 5050fea3, QA 9cbcd048, UX). E4.83 ao tech-lead: commit da revisão de UX na branch A+B e corpos dos PRs da fila pós-release (K-324 A+B, K-324 C, K-332, K-330).
+- 2026-11-14 10:00: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-108.md a5dce9848ce20b6f69995b389bec00283253676d5f1711c35d36a63b38e42061
