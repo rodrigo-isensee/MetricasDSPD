@@ -710,3 +710,5 @@ ORDEM DO DONO (2026-11-13 20:41): dono, 13/11 ~20:41; vale dentro do teto de rec
 - 2026-11-14 06:08: entrega conferida 00d74b117b6daf987eccd187440e2f6048e57f1e
 - 2026-11-14 06:08: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-100.md 37f9803505858fb45a45378803e74fa144851a2f5a6ad4a97a7b236d7dc0a773
 - 2026-11-14 06:08: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-61.md 782e70886175ad9d3d8a3d002c6028c977f246188e0d8a65c3ccc240bde4a6f2
+- 2026-11-14 06:10: E4.63 delta do review do K-326 aprovado (tech-lead-100, fc4b6b77 sobre 00d74b11): A1 e A2 resolvidos, sonda S4 prova a guarda de colunasDePessoa. ERRO-JARVIS para a retrospectiva: os dois portões paralelos gravaram na mesma worktree (056d), contra o Z10 (uma escrita por branch); próximos portões em worktrees separadas.
+- 2026-11-14 06:10: E4.64 delta do QA do K-326 aprovado (qa-engineer-61, 9fcf52ac sobre 00d74b11): mutante da guarda de colunasDePessoa morre; 4 testes. Portões do K-326 completos: PR pedido ao assistente do app (fix/k326-provar-sem-pessoa, 9fcf52ac).
