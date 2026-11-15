@@ -182,3 +182,5 @@ DECISÃO DO DONO (2026-11-15 12:42): "O18, dono em 15/11: "Os dois" = opção (c
 - 2026-11-15 12:40: Consulta O15, O18, O24 rodada pelo assistente (resultado-o15-o18-o24.txt): o24-a 0 linhas (etiquetas não coletadas); o18-a relative 595, parent/child 246; o15-a 3211 bugs, 380 com pai na base, 28 com pai entregue antes. Dono: O15 = A (só bugs com pai, com nota). Disparados E7.2 (tabela proposta do O15, 052d) e E7.3 (O24 pelas etiquetas, 052h). Pergunta do O18 (tipo de vínculo) aberta ao dono.
 - 2026-11-15 12:42: brief selado docs/briefs/105-melhorias-15-11-node-backend-17.md d5eb753b010dc448fa0cc0b48c0fdf6d272b089bc792643bceee08909f735fd4
 - 2026-11-15 12:42: E7.4 O18 delegado ao node-backend (feature/105-o18-vinculos, 056) com a decisão do dono (pai e filho ou relacionado).
+- 2026-11-15 12:44: 456 (K-362) CLEAN em 6587e0b3, CI verde, forge-check pr aprovado; liberado (fila12-456-CLEAN.txt). D2 CI verde em 8c494dcb; deltas E6.9/E6.10 disparados. K-329 review do delta aprovado (638615f5).
+- 2026-11-15 12:44: K-329 QA do delta aprovado (e5ef7bfe); 458 liberado pela regra do fila10 (fila13-458.txt).
