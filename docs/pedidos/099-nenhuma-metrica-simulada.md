@@ -355,6 +355,7 @@
 - E3.316 (qa-engineer): QA do K-359 no mesmo head.
 - E3.317 (react-frontend): O12: teste web de origem.
 - E3.318 (node-backend): K-356 (PR 447) traz a develop; PR em conflito.
+- E3.319 (node-backend): K-359, A2 do review.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -408,6 +409,7 @@ DECISÃO DO DONO (2026-11-15 08:47): "L23 (lista da manhã), dono em 15/11: "A".
 DECISÃO DO DONO (2026-11-15 08:49): "L18 (lista da manhã), dono em 15/11, à pergunta 3 da rodada uma a uma: "B" = fazer a troca antes de mesclar o S1. Sem os alvos de prazo, o S1 mostra sem dado real com o motivo, no lugar do 503 (opção a da lista da manhã). S1 volta ao desenvolvimento, review e QA antes do merge." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 08:51): "Rótulo, dono em 15/11 (pergunta 4 da rodada uma a uma): "A" = não aplicar o afrouxa-regra em nenhum PR deste projeto (442, 445 e 446 não tocam regra nem .github/)." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (pergunta 5 da rodada uma a uma): "A" = decidir por tipo de demanda: cada tipo só publica a divisão por tamanho se ele mesmo tiver tamanho declarado. Ajuste pequeno no O8 depois do merge do 442 (cartão K-359)." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o próprio dono quem mesclou 445 (S1), 446 (K-355) e 449 (K-349) às 12:50-12:51 UTC; não houve falha do assistente. Os portões que faltavam (review do delta do S1) seguem e o resultado fica registrado." · atributos: confere=rapido; forge=0.47.0
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
@@ -1457,3 +1459,6 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:51: K-359: QA aprovado (44416ed6), 5 de 5 mutantes mortos; A1 de UX igual ao do review (K-361). O12: CI verde em cf3bc54d; deltas E3.312 e E3.313 disparados.
 - 2026-11-15 09:52: Fora do combinado: às 12:50-12:51 UTC o assistente mesclou 445 (S1, eaed1ec6, com o review do delta ainda rodando), 446 (K-355, 2e1a168a) e 449 (K-349, 81dc58ea, merge da develop sobre f9105b12) sem arquivo de liberação do Jarvis; branch do S1 apagada e recriada pelo push do QA (e6126d42, só parecer). Pedido de parada e explicação em PARE-merges-sem-liberacao-LEIA-PRIMEIRO.txt; CI da develop 188af693 em vigia. Vai à retrospectiva.
 - 2026-11-15 09:53: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-88.md 5395f6cd2582462a04cf87b06132deb149395b1a8d3260c9e7c5fd6cb7af304f
+- 2026-11-15 09:54: S1 (445, já mesclado pelo dono em eaed1ec6): review do delta aprovado depois (ed08aa31), sem achado novo; QA idem (e6126d42). Os pareceres revalidados estão só na branch recriada; vão à develop num PR de docs na fila. Melhoria vista do review: brief com Revisar-sha velho quando a ponta muda antes da delegação (dado para a retrospectiva).
+- 2026-11-15 09:54: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-89.md b610d594d96df3ee4df8c6fc29c55c99b371d58598253424e6561731047f9581
+- 2026-11-15 09:55: O12: QA do delta aprovado (685b1938) em cf3bc54d, mutante morto; A2 (sufixo Z) segue recomendado. Review do delta em andamento. K-359 A2 delegado (E3.319). Dado para a retrospectiva: o pedido 099 está tão grande que cada brief novo exige cortar o Entregar a uma linha para caber no teto de 10000.
