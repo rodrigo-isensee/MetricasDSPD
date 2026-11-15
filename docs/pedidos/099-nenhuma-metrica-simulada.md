@@ -335,6 +335,8 @@
 - E3.296 (tech-lead): delta do review do O8 depois do merge da develop (2c2b1b3f).
 - E3.297 (qa-engineer): delta do QA do O8, no mesmo head.
 - E3.298 (node-backend): L18 no S1 (dono, 15/11, "B"): sem os alvos de prazo, o S1 mostra sem dado real com o motivo, no lugar do 503 REFERENCIA_AUSENTE.
+- E3.299 (tech-lead): delta do review do S1 com a L18 (df350161).
+- E3.300 (qa-engineer): delta do QA do S1 desde o parecer antigo (a49acdfc), com o fix A1 e a L18, no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1395,3 +1397,7 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 08:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-152.md 550c66b5bf2b2ff311da204fd88637593273d2c76e6716984deccdfa3107cba5
 - 2026-11-15 08:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-88.md a436b5c0e68a70a9cbf5d4fbfde53f5858761b20f530ca49415cf706a67aba11
 - 2026-11-15 08:50: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-81.md 3b5171f617a814905e2f9ea17c98a97c52cc04adebc7e5fa8fc03372d00ffb35
+- 2026-11-15 08:53: entrega conferida df350161e6a76cebcb72f325df362599e48eca13
+- 2026-11-15 08:54: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-153.md e3d5762b8d1b82fe592288daa173f1b809eec16c848ca7f52cb22ed5b6b978c9
+- 2026-11-15 08:54: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-89.md bb882139841fa0ba322253bc2201537457e4ae45fd5132b92434e51f18ab88a4
+- 2026-11-15 08:55: K-356: QA (74261066) e review (9670b8b8) aprovados; A1 recomendado (comentário do P5). Melhoria vista do review: QA e review mutaram na mesma worktree 052f (o QA saiu da 052h reservada); vai à retrospectiva como dado. S1: L18 entregue (df350161), conferida; deltas de review (E3.299) e QA (E3.300) selados, esperam o CI.
