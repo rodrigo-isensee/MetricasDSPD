@@ -69,6 +69,7 @@
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
+- E7.4 (node-backend): O18: entregas com e sem bug pelos vínculos pai e filho e relacionado.
 
 ## Decisões
 
@@ -86,6 +87,7 @@ DECISÃO DO DONO (2026-11-15 12:33): "O24, dono em 15/11: "Urgente, Prioritario,
 PERGUNTA AO DONO (2026-11-15 12:35): "Dono em 15/11, sobre Prioritario: "E a mesma classe pode considerar ambos". Duas leituras: (1) Prioritario e Intangível são a mesma classe; (2) Prioritario e Urgente são a mesma classe. Recibo pendente. K-361: QA reprovou por teste vazio (A1); E3.17 ao autor com A1, R-1 a R-3 do UX e A1 do review."
 DECISÃO DO DONO (2026-11-15 12:36): "Classes de serviço, dono em 15/11: "Nenhuma das duas intengivel não é classe considere classe so no que mandei ou as variações das escritas dessas classes" = as classes são só Urgente, Prioritário, Prazo fixo e Padrão (etiquetas Urgente, Prioritario, PrazoFixo, Padrao e variações de grafia); Intangível deixa de ser classe no domínio do projeto. Muda o domínio que veio do briefing (decisão do dono prevalece)." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:37): "O15, dono em 15/11: "A" = publicar o O15 só com os bugs que têm card da demanda (pai) na base (hoje 380 de 3211), com nota de quantos ficaram de fora; abaixo de 20 não publica." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 12:42): "O18, dono em 15/11: "Os dois" = opção (c): o bug é desta entrega quando ligado a ela por vínculo pai e filho OU relacionado (relative) do BusinessMap; vínculo de bug com bug não conta como entrega." · atributos: confere=seguro; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -178,3 +180,5 @@ DECISÃO DO DONO (2026-11-15 12:37): "O15, dono em 15/11: "A" = publicar o O15 s
 - 2026-11-15 12:40: brief selado docs/briefs/105-melhorias-15-11-node-backend-15.md f85e7baf4999b252314ef1fec2acd62d8c8939e64e131f6df56f3997dbe25149
 - 2026-11-15 12:40: brief selado docs/briefs/105-melhorias-15-11-node-backend-16.md 63fca879d82fba84d56edd6bdc677cf6bc4af6908387fd2752fa43037055b2ff
 - 2026-11-15 12:40: Consulta O15, O18, O24 rodada pelo assistente (resultado-o15-o18-o24.txt): o24-a 0 linhas (etiquetas não coletadas); o18-a relative 595, parent/child 246; o15-a 3211 bugs, 380 com pai na base, 28 com pai entregue antes. Dono: O15 = A (só bugs com pai, com nota). Disparados E7.2 (tabela proposta do O15, 052d) e E7.3 (O24 pelas etiquetas, 052h). Pergunta do O18 (tipo de vínculo) aberta ao dono.
+- 2026-11-15 12:42: brief selado docs/briefs/105-melhorias-15-11-node-backend-17.md d5eb753b010dc448fa0cc0b48c0fdf6d272b089bc792643bceee08909f735fd4
+- 2026-11-15 12:42: E7.4 O18 delegado ao node-backend (feature/105-o18-vinculos, 056) com a decisão do dono (pai e filho ou relacionado).
