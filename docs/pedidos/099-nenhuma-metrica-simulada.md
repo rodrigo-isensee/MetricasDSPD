@@ -334,6 +334,7 @@
 - E3.295 (qa-engineer): QA do K-356 no mesmo head.
 - E3.296 (tech-lead): delta do review do O8 depois do merge da develop (2c2b1b3f).
 - E3.297 (qa-engineer): delta do QA do O8, no mesmo head.
+- E3.298 (node-backend): L18 no S1 (dono, 15/11, "B"): sem os alvos de prazo, o S1 mostra sem dado real com o motivo, no lugar do 503 REFERENCIA_AUSENTE.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -381,6 +382,10 @@ PERGUNTA AO DONO (2026-11-14 21:39): "quanto falta para acabar as metricas opera
 ORDEM DO DONO (2026-11-14 21:49): O assistente do app roda as consultas só de leitura no banco local com dados reais, como fez com a C5; o pacote E3.214 (tech-lead) vai para /home/rodrigoisensee/pedidos-assistente/consultas-pendentes-099.txt. Escrita na base real continua só do dono. → "passe todas as consultas que precisam que o assitente vai rodar"
 ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 noite): o assistente fica de plantão e roda todas as consultas só de leitura que o Jarvis pedir, gravadas em /home/rodrigoisensee/pedidos-assistente/; o dono acorda só para decisões e para as ações que escrevem na base real; duas suítes pesadas ao mesmo tempo; worktrees em disco. → "ele quer FECHAR as metricas OPERACIONAIS e o ACELERATO ate amanha de manha"
 DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/11): libera os PRs que esperavam por ele. Leitura do assistente: as decisões L22, L13, L15 a L19 e L20 da lista da manhã ficam respondidas pelas recomendações do Jarvis (L22 a, L13 c, L15 a, L17 a, L18 a, L19 a, L20 a). L16, L23, L14, L24 e L8 não foram citadas. → "porque estao esperando por mim pode mesclar e aplicar rotulo" · atributos: confere=seguro; forge=0.47.0
+PERGUNTA AO DONO (2026-11-15 08:45): "Dono (15/11): "O afrouxa regra e o rótulo". Leitura 1: o rótulo pendente é o afrouxa-regra. Leitura 2: outra coisa. Nenhum PR aberto do projeto (442, 445, 446) toca .github/ ou regra; recomendação: não aplicar. Pergunta: em qual PR?"
+DECISÃO DO DONO (2026-11-15 08:46): "L13 (lista da manhã), dono em 15/11, resposta explícita: "C". Prazo com hora conta no dia de Brasília, exceto o gravado à meia-noite UTC em ponto (24 de 1639), que fica no dia gravado. O O12 (d46e07f6) já implementa a (c); segue para a fila depois do S1." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 08:47): "L23 (lista da manhã), dono em 15/11: "A". Aceita a ordem proposta das etapas dos fluxos pequenos: variantes de caixa/acento seguem a equivalente; Nova GMUD no fim da fase 1; To-Do a Aguardando Execução no fim da fase 5, na ordem proposta. Destrava o merge do D1b." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 08:49): "L18 (lista da manhã), dono em 15/11, à pergunta 3 da rodada uma a uma: "B" = fazer a troca antes de mesclar o S1. Sem os alvos de prazo, o S1 mostra sem dado real com o motivo, no lugar do 503 (opção a da lista da manhã). S1 volta ao desenvolvimento, review e QA antes do merge." · atributos: confere=seguro; forge=0.47.0
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
@@ -1387,3 +1392,4 @@ DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/1
 - 2026-11-15 08:41: entrega conferida 2c2b1b3f4fa74abfb8d5f7c25dbe1aac56498ae0
 - 2026-11-15 08:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-152.md 550c66b5bf2b2ff311da204fd88637593273d2c76e6716984deccdfa3107cba5
 - 2026-11-15 08:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-88.md a436b5c0e68a70a9cbf5d4fbfde53f5858761b20f530ca49415cf706a67aba11
+- 2026-11-15 08:50: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-81.md 3b5171f617a814905e2f9ea17c98a97c52cc04adebc7e5fa8fc03372d00ffb35
