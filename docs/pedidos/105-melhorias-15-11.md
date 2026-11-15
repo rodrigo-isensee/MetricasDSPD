@@ -30,6 +30,8 @@
 - E1.7 (node-backend): Recomendados trazem a develop (com o K-359) e o caso d2 do pg segue a regra por tipo.
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E3.1 (react-frontend): K-362: teste do destino do item O12 da faixa de atenção.
+- E3.2 (tech-lead): review do K-362.
+- E3.3 (qa-engineer): QA do K-362.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -83,3 +85,6 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:29: E1.2 review (3e7416b2) e E1.3 QA (76c87ee2) aprovados em e7bd8dfa; o contrato aceita o resultado do K-359. E1.7: traz a develop e ajusta o d2 do pg (A1, A2); PR com teto: excedido, 179 linhas (reindentação do schema).
 - 2026-11-15 11:30: brief selado docs/briefs/105-melhorias-15-11-node-backend-9.md 7076095ea32513d7a8f9fb01d531dc646f69bcecffbad54de5422b5be878808e
 - 2026-11-15 11:30: 451 (O12) DIRTY depois do 450: E5.5 traz a develop. 453 e 454 BEHIND, aprovados: update-branch pedido ao assistente. K-341 CI verde em 89868fa6.
+- 2026-11-15 11:31: brief selado docs/briefs/105-melhorias-15-11-tech-lead-3.md 59c5e23f25b73e9ec168be7c585f7d31e9e8f3659f1b985260416afcd81e3be5
+- 2026-11-15 11:32: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-3.md c3e6add8f8b0db644ee5a3b074ab6031e5df86ba1c2b23afa2d714b9ec13ba0e
+- 2026-11-15 11:32: 453 (45b821de) e 454 (cb37ac38) atualizados pelo assistente; 455 (K-344) aberto. K-362 CI verde em b95bf1f9; E3.2 e E3.3 disparados.
