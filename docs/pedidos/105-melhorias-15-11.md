@@ -11,6 +11,7 @@
 - E3. Demais recomendados de tela e de testes (K-329, K-300, K-298, K-351, K-357, K-361) · `técnico`
 - E4. Retrospectiva do pedido · `técnico`
 - E5. Fechar os PRs do 099 que voltam do CI (O12, PR 451, e os seguintes), porque o brief do 099 não cabe mais no teto · `técnico`
+- E6. Motivos da Sustentação com dado real depois do D1b: D2 (S5, S6, S7), D6 (S11) e D5b (motivo da Pendente no S9), conforme docs da noite do 099 e as decisões L15 a L20 da lista da manhã · `confirmado`
 
 ## Fora do escopo
 - O14, O15, O18 e O24: dependem de campos no quadro (WS1, pessoas) · `confirmado`
@@ -24,9 +25,11 @@
 - E1.2 (tech-lead): review da E1.1.
 - E1.3 (qa-engineer): QA da E1.1, no mesmo head.
 - E1.4 (node-backend): CI vermelho da E1.1 (af433a56): cobertura do contratos e caso b do o16 pg.
+- E1.5 (node-backend): superRefine do resultadoO8 alinhado à L24 (a) do K-359.
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
+- E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 
 ## Decisões
 
@@ -46,3 +49,8 @@ DECISÃO DO DONO (2026-11-15 10:44): "recibo confirmado: "Computador está livre
 - 2026-11-15 10:54: E1.1 entregue (af433a56) e conferido; review E1.2 e QA E1.3 selados com o ponto do superRefine contra o K-359. E5.1 (O12 e2e) entregue (a021a14b): teste velho, tela certa; pareceres do O12 pedem delta (e2e mudou). E5.2 K-359 traz a develop. Deltas do K-341 e do K-334 (097 E4.165 a E4.168) em andamento. 448 (K-350) mesclado.
 - 2026-11-15 10:57: brief selado docs/briefs/105-melhorias-15-11-node-backend-3.md 9baac13f6d8d7cd31dc22b93f9b99d70095ac590293f8af7c8ba3289899213ee
 - 2026-11-15 10:57: E1.1 vermelho no CI (af433a56): cobertura 100% do contratos (superRefine sem teste no pacote) e caso b do o16 pg (guarda de laço não vazio sem entregas); E1.4 delegada ao autor.
+- 2026-11-15 10:59: brief selado docs/briefs/105-melhorias-15-11-node-backend-4.md c7b1a46019cc2fb227ab51719508af66e6456b9cd1df8a8de4b8e90d2ed5de4e
+- 2026-11-15 10:59: E1.4 entregue (76b39ab2): cobertura do contratos em 100% e caso b do o16 pg. O autor confirmou que o superRefine novo recusaria o resultado do K-359 (L24 a do dono); E1.5 delegada: motivo obrigatório só quando nenhum tipo publica.
+- 2026-11-15 11:00: entrega conferida 07c534d6a0002eaadbc314df540d3a52dfccabec
+- 2026-11-15 11:03: brief selado docs/briefs/105-melhorias-15-11-node-backend-5.md 150eb6b9573c522de4a400d54224460528b3f8551203dadbf49f73f882b899e8
+- 2026-11-15 11:03: E6.1 D2 (S5, S6, S7) delegado ao node-backend na branch feature/099-d2-motivos-sust, criada da feature/099-d1b-dominios (PR 452), worktree 052c.
