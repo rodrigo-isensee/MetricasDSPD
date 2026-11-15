@@ -87,6 +87,8 @@
 - E7.11 (ux-designer): UX do cartão O15 com dado real (contagem nula abaixo de 20, bugsSemFase).
 - E7.12 (react-frontend): Cartão O15 pela especificação docs/ux/105-o15-cartao.md.
 - E7.13 (node-backend): CI do O24 (79b4b442): cobertura do server abaixo de 100%.
+- E7.14 (tech-lead): tech-lead do O18 (f7e6a76a).
+- E7.15 (qa-engineer): qa-engineer do O18 (f7e6a76a).
 
 ## Decisões
 
@@ -233,3 +235,6 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:10: K-363/K-364 CI verde; E3.23 e E3.24 disparados. E7.11 UX do cartão O15 entregue (CA-1 a CA-11); E7.12 cartão O15 delegado ao react-frontend na mesma branch.
 - 2026-11-15 13:12: brief selado docs/briefs/105-melhorias-15-11-node-backend-21.md 94272309e908a472d4c955531731967c8e716e72e01b9e1944e71d569597f4b7
 - 2026-11-15 13:12: O24 vermelho no CI (79b4b442): cobertura do server (E7.13 ao autor) e gate do e2e pelo hash do mock (fica com o QA no E7.8).
+- 2026-11-15 13:18: brief selado docs/briefs/105-melhorias-15-11-tech-lead-15.md 8b89e60973d8ea46ca98acc21633341dc7df63495178ecb0f9223afcb1de5336
+- 2026-11-15 13:18: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-13.md d750684199265cc848df0a1635a5270d3908556bf3d5e94519abb0e2bbba7a54
+- 2026-11-15 13:18: O18 CI verde em f7e6a76a; E7.14 e E7.15 disparados. 458 (K-329) e 456 (K-362) mesclados; 452 no CI depois do update-branch.
