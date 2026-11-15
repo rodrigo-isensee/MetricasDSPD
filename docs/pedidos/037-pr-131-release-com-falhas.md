@@ -46,6 +46,8 @@
 - E2.14 (tech-lead): delta do review do K-126 depois da volta (27a23165).
 - E2.15 (qa-engineer): delta do QA do K-126 depois da volta (27a23165).
 - E2.16 (react-frontend): volta 2 do K-126: cobrir os ramos do catch para valor que não é Error em nucleoMock.worker.ts (A3 do review e A2 do QA, cobertura de branches do web abaixo de 100%).
+- E2.17 (tech-lead): delta do review do K-126 depois da volta 2 (d689264f, CI verde).
+- E2.18 (qa-engineer): delta do QA do K-126 depois da volta 2 (d689264f, CI verde).
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -111,3 +113,5 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 17:35: E2.15 delta do QA do K-126 reprovado (qa-engineer-12, 17df4af7): a volta funciona e M6 a M10 morrem, mas o CI do head 27a23165 caiu na cobertura do web (branches 99,96%): A2 bloqueante, os ramos do catch para valor que não é Error em nucleoMock.worker.ts:20 sem teste. Volta 2 ao react-frontend depois do delta do review E2.14.
 - 2026-11-14 17:39: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-8.md f8fb910399ebe1c4b1588f55c80da870e4f17c5975fadea912cda3dfa714394a
 - 2026-11-14 17:44: E2.16 volta 2 do K-126 entregue (react-frontend-8, d689264f): teste do valor não-Error no invólucro, nucleoMock.worker.ts com 100% de branches; CI na fila (run 43639000021), o Jarvis acompanha. Deltas de review e QA depois do CI verde.
+- 2026-11-14 21:28: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-13.md 3eef7433b8eef18832a106d4fd0b0073ec36be1e21733a70e2b9e1bb89c05364
+- 2026-11-14 21:28: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-13.md 20481b9dfd129fb11252a368186c846cb28b142728bb693a37d9cb5f302d1804
