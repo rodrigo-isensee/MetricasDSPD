@@ -255,3 +255,4 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:28: 452 (D1b) mesclado pelo assistente (beece234); develop ad243395. E6.11 D2 traz a develop com o A5 (041); E1.11 recomendados trazem a develop (052c).
 - 2026-11-15 13:28: brief selado docs/briefs/105-melhorias-15-11-node-backend-24.md af4be8e1527541088d4f155952c45df995b6689d94ea7cc4deef0646ca84ab8c
 - 2026-11-15 13:28: O15 vermelho no CI (d8803179): cobertura do server e dois testes pg (contagem do ref-sync com a tabela nova; caso da fase de detecção); E7.16 ao autor.
+- 2026-11-15 13:30: E1.11 recomendados trouxeram a develop (939bce16), só CHANGELOG; forge-check pr só com a conferência; 457 liberado pela regra do fila10 (fila15-457.txt).
