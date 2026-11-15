@@ -362,6 +362,7 @@
 - E3.323 (node-backend): O12 traz a develop.
 - E3.324 (tech-lead): delta do review do O12 (759f310c).
 - E3.325 (qa-engineer): delta do QA do O12 (759f310c).
+- E3.326 (node-backend): K-350 traz a develop.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1479,3 +1480,5 @@ DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o própr
 - 2026-11-15 10:10: O12 trouxe a develop de novo (759f310c, 4 conflitos de listas e CHANGELOG, S1 real). forge-check pr pede novo parecer (docs/api mudou); deltas E3.324/E3.325 selados, esperam o CI.
 - 2026-11-15 10:14: PR 447 (K-356) CLEAN no head 0c22d6bd, CI verde, forge-check pr aprovado; liberado ao assistente (fila6-447-CLEAN.txt). K-359: review do delta aprovado (7df34bcc), QA em andamento.
 - 2026-11-15 10:14: K-359: QA do delta aprovado (077ce434); forge-check pr aprovado em 077ce43; PR em rascunho pedido ao assistente (k359-abrir-pr.txt).
+- 2026-11-15 10:18: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-91.md b4b69a9f4130e0bc43c9510dd8bca505b8d3b28fdf250e53df7af5347e143b1e
+- 2026-11-15 10:19: PR 447 (K-356) mesclado pelo assistente. O12 sem conflito com a develop nova; espera o CI de 759f310c. K-350 (448) traz a develop (E3.326).
