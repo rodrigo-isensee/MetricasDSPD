@@ -217,3 +217,4 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:07: brief selado docs/briefs/105-melhorias-15-11-security-engineer-1.md e39d15a36b9365e04f6ffa065aeade23abd4fd959fa284b70100df8242babac5
 - 2026-11-15 13:07: brief selado docs/briefs/105-melhorias-15-11-ux-designer-5.md 59d7bb3b4ee7d92a5a41f846ebcd7f87b6e36d0f59882730a309eaf4d481b233
 - 2026-11-15 13:07: E7.3 O24 entregue (79b4b442) e conferido (o e2e b12 fora do escopo declarado, necessário pela classe Prioritário); classe N com gatilho de segurança (server/package.json). Portões E7.7 a E7.10 (review, QA com regravação do hash do mock, segurança, UX) selados, esperam o CI. Tarefas do dono depois do merge: leitura completa do BusinessMap e bm:criterios-classe-servico. O18 cobertura em 100% (f7e6a76a), CI em vigia.
+- 2026-11-15 13:07: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-11.md 6989a2f41fc1d56782b4640c62c144d37bc55cf6bdf25805d5ff0444f732a5ae

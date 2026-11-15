@@ -21,6 +21,8 @@ O24 com dado real pelas etiquetas de classe de serviço.
 - paralelo na mesma branch: parecer, lê a branch sem escrever nela (Z10)
 
 ## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
+- "E7.9 (s…" · outra
+- "E7.10 (u…" · outra
 - "E1.1 (a…" · outra
 - "E1.2 (t…" · outra
 - "E1.3 (q…" · outra
