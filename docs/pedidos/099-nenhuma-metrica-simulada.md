@@ -364,6 +364,8 @@
 - E3.325 (qa-engineer): delta do QA do O12 (759f310c).
 - E3.326 (node-backend): K-350 traz a develop.
 - E3.327 (node-backend): D1b traz a develop.
+- E3.328 (tech-lead): delta do review do D1b (04cc9c9b).
+- E3.329 (qa-engineer): delta do QA do D1b (04cc9c9b).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1487,3 +1489,6 @@ DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o própr
 - 2026-11-15 10:29: O12 aberto como PR 451 (BEHIND, sem conflito); pedido ao assistente: gh pr update-branch 451, depois CI e liberação.
 - 2026-11-15 10:31: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-92.md 22f8b07c95e040f449db62ec4cb45f89cb901c437ed32e52c3702a45761ac6b2
 - 2026-11-15 10:31: O12: PR 451 atualizado pelo assistente (a3eb8ae3), CI em vigia. D1b traz a develop (E3.327, 052g), em paralelo, para adiantar o último item da fila.
+- 2026-11-15 10:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-161.md 98393d27c14417d4f81d8a9b0998c4d02f69b8489fe4a2b18adba7fd6a4df90b
+- 2026-11-15 10:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-97.md 261e54c11a0771dc6782b7901109f5f373f351ffe963722b8a1508d611b61fc2
+- 2026-11-15 10:33: D1b trouxe a develop (04cc9c9b): só o CHANGELOG conflitou; migrações sem colisão (última 0038). Pareceres desatualizados pelo CHANGELOG; deltas E3.328/E3.329 selados (056/056d), esperam o CI.
