@@ -339,6 +339,7 @@
 - E3.300 (qa-engineer): delta do QA do S1 desde o parecer antigo (a49acdfc), com o fix A1 e a L18, no mesmo head.
 - E3.301 (node-backend): O12 traz a develop na fila serializada (rodada 6), depois do merge do S1.
 - E3.302 (node-backend): S1 (PR 445) traz a develop na fila serializada (rodada 5), depois do merge do O8.
+- E3.303 (node-backend): K-350, recomendados do S9: pausaOSla normaliza a etapa como motivoDaPendencia; asserção do p50 da S9 sem if calado.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1407,3 +1408,5 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:04: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-82.md 16d41b063eb4872be2a91e9babc315cde529bdee12207f53273c1fef95992c7b
 - 2026-11-15 09:05: S1: deltas de review (702b7adc) e QA (734e4d8c) aprovados sobre df350161 com a L18, sem achado novo; testes web e e2e de 503 seguem válidos. Head b090c764. Rodada 5 depois do merge do 442: traz a develop.
 - 2026-11-15 09:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-83.md d2f5cec4e7a2bb5e35865080e2fadfda4664ae5a38ba82df35d3cb88cd3fa0fe
+- 2026-11-15 09:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-84.md 55108f3f1329bfab2dd8e93f2e5efe1c42f7f38b0e19276e3d0c072e66705f73
+- 2026-11-15 09:10: E3.303 K-350 delegado ao node-backend (052h, fix/099-k350-pausa-normaliza). Dado para a retrospectiva: o Fora do escopo do pedido 099 já ocupa quase todo o teto de 10000 caracteres do brief; o Entregar cabe em cerca de 300.
