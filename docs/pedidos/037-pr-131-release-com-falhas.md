@@ -52,6 +52,7 @@
 - E2.20 (react-frontend): PR 432 (K-126) DIRTY: trazer a develop e resolver o CHANGELOG mantendo as entradas.
 - E2.21 (tech-lead): K-126, regravar o parecer de review com a ferramenta Write para registrar a autoria, e delta da junção com a develop.
 - E2.22 (react-frontend): K-126 (PR 432) traz a develop depois do merge do 430; o PR ficou DIRTY.
+- E2.23 (react-frontend): K-126 (PR 432) traz a develop de novo depois do merge do 433 (K-347); PR DIRTY.
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
