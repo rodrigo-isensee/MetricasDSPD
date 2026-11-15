@@ -323,6 +323,8 @@
 - E3.284 (node-backend): S1 (PR 445) traz a develop; DIRTY.
 - E3.285 (node-backend): O12, aplicar a L13 (c) decidida pelo dono: prazo com hora vira o dia de Brasília, exceto meia-noite UTC em ponto, que fica no dia gravado; e trazer a develop.
 - E3.286 (node-backend): D1a (PR 444) traz a develop na fila serializada; primeiro da ordem.
+- E3.287 (tech-lead): delta do review do O12 depois da L13 (c) e do merge da develop (23fbb4b9, CI verde).
+- E3.288 (qa-engineer): delta do QA do O12, no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1352,3 +1354,9 @@ DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/1
 - 2026-11-15 07:15: O dono mesclou à mão 435, 432, 437 e 440 (O20 na develop); os cinco abertos ficaram DIRTY de novo. Combinado com o assistente: fila serializada, um PR por vez (444 D1a, 439 K-336, 443 O16, 442 O8, 445 S1, depois o O12). E3.286: D1a traz a develop.
 - 2026-11-15 07:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-77.md a7c68c725159f07488cf679a3053fa645bb312a062b8609e8df9316561781f4b
 - 2026-11-15 07:16: E3.285 O12 aplicou a L13 (c) (23fbb4b9): dataAcordada devolve o dia gravado quando o instante termina em Z e é meia-noite UTC em ponto; o resto vai pelo dia de Brasília; testes dos dois casos; docs e descrição do critério atualizadas; develop trazida (5 conflitos, todos juntando os dois lados); normalizador com 100% de cobertura. Código mudou: deltas de review e QA antes do PR do O12, que entra no fim da fila serializada.
+- 2026-11-15 07:17: E3.286 D1a trouxe a develop (ea435612): conflito só no CHANGELOG. Rodada 1 da fila serializada liberada ao assistente; depois do merge, o 439 (K-336).
+- 2026-11-15 07:34: PR 444 (D1a) na develop (rodada 1 da fila serializada). Rodada 2: K-336 (439) traz a develop.
+- 2026-11-15 07:36: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-149.md b30cc4a7573c6e83802f66ed6811971a5d03513ab425f0c8c22479946c9bdb8e
+- 2026-11-15 07:36: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-85.md 970042f5c61d3d86095c470017d4ec8c172076ec6d2d5c6ccd32b611b1b76ffd
+- 2026-11-15 07:39: E3.288 delta do QA do O12 aprovado (57605d96, revisado em 23fbb4b9): a L13 (c) segue a decisão do dono; 4 de 5 mutantes mortos; A2 recomendado: o teste não guarda o endsWith('Z') (falta o caso 03:00:00+03:00); o código está certo. Falta o delta do review E3.287.
+- 2026-11-15 07:42: E3.287 delta do review do O12 aprovado (87b79761, ponta d46e07f6): a exceção da meia-noite UTC segue a L13 (c); 52 testes; mutantes da exceção mortos, o de endsWith('Z') sobrevive. A3 a A5 recomendados (data do critério no merge; descrição da versão sem a exceção; a exceção só vale para o sufixo Z, e +00:00 é convertido). O review lembrou que a L13 (c) veio da leitura do recado geral do dono: pedido ao assistente que confirme a L13 com o dono antes do merge do O12.

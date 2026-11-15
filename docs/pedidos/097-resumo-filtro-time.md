@@ -191,6 +191,7 @@
 - E4.158 (react-frontend): K-336, e2e vermelho em e2e/tests/intensivo-filtros.spec.ts:258 (IF-C pairwise): a lista de filtros esperada por painel não conhece o filtro Setor que o K-336 acrescenta.
 - E4.159 (tech-lead): delta do review do K-336 depois do merge com o K-335, da reconciliação de tipos e do e2e com o Setor (f054d450, CI verde).
 - E4.160 (qa-engineer): delta do QA do K-336, no mesmo head.
+- E4.161 (react-frontend): K-336 (PR 439) traz a develop na fila serializada (rodada 2), depois do merge do D1a.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1060,3 +1061,5 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 02:22: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-86.md 1f78c2e219b0c1d53c6787eb5abaa467ed4a0a655ef82993174d8dc2a938badf
 - 2026-11-15 02:26: E4.159 delta do review do K-336 aprovado (5df36b02, revisado em f054d450): o merge só tocou o CHANGELOG; a reconciliação muda só tipos; a Sustentação segue sem Setor. A1 cumprido (K-335 na branch); A2 segue com o dono (L14); A5 recomendado novo (comentário em setor.test.tsx:33 e CHANGELOG dizendo que o servidor não conhece o Setor). Falta o QA E4.160.
 - 2026-11-15 02:27: E4.160 delta do QA do K-336 aprovado (24bb4346, revisado em f054d450): 334 testes; mutante em consultas.ts morto; Sustentação sem Setor. K-336 com portões completos; forge-check pr só acusa a conferência (regra 27a e 2a); sem conflito com a develop. PR 439 liberado para sair do rascunho.
+- 2026-11-15 07:34: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-63.md ff42458d80a61f8e44219950683bdfa20c59f39f1be52ccf29bfdbe5cc5911b9
+- 2026-11-15 07:36: E4.161 K-336 trouxe a develop (5dc0dc27): conflito só no CHANGELOG; tsc limpo. Rodada 2 da fila serializada liberada ao assistente.
