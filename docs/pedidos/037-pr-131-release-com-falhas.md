@@ -125,3 +125,4 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 21:54: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-9.md 7efdd0cad96e81943c5a128b13badad4b89b8a5738a69bc185f4cd7b23e3d687
 - 2026-11-14 21:56: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-15.md 43a467653e33b3634f2ffa10f278737be390d25dc85c25e2412d1cda5bb1b004
 - 2026-11-14 21:56: E2.20 PR 432 K-126 com a develop (react-frontend-9, 767bf62e): só CHANGELOG; 19 testes; tsc limpo. E2.21 ao tech-lead-15: regravar o parecer de review com Write para a autoria.
+- 2026-11-14 21:58: E2.21 autoria do parecer de review do K-126 registrada (tech-lead-15, b7f4bcb4): só CHANGELOG na junção. Regra 27a do dono com a extensão 2a aplicada ao PR 432 (fix/k126-worker-mock, head b7f4bcb4): forge-check pr só acusa a conferência; review e QA aprovados no código d689264f, depois só a develop e pareceres. Liberado ao assistente com o CI verde.

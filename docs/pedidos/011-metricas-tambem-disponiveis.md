@@ -178,3 +178,4 @@
 - 2026-11-14 21:57: brief selado docs/briefs/011-metricas-tambem-disponiveis-qa-engineer-3.md 59274fd1fc50877adb0ad4318443a1a359acb7ee18938dc037ffde8ff221e266
 - 2026-11-14 21:57: brief selado docs/briefs/011-metricas-tambem-disponiveis-security-engineer-2.md 57742a4df3e426cdf52be7363c47be7ed188fdf6261f97c5777c09aabb16d889
 - 2026-11-14 21:57: E3.13 K-347 com a base K-086 atualizada (node-backend-5, fbb90d95): sem conflito; 26 testes; tsc limpo. Portões E3.14 a E3.16 (review, QA, segurança) delegados.
+- 2026-11-14 22:01: K-347 portões (fbb90d95): QA aprovado condicionado ao CI (qa-engineer-3, 53396de6); review reprovado só pelo CI na fila (tech-lead-4, 7199eb0f, ponta f762179e; A2 a A4 recomendados); segurança sem achado, parecer pronto no scratchpad, sem commit até o CI verde (security-engineer-2). Revalidação dos três quando o CI do head fechar verde.
