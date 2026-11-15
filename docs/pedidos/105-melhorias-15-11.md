@@ -3,7 +3,7 @@
 - **Modo:** implementar
 - **Objetivo:** fechar os cartões de melhoria recomendados pelas revisões nas operacionais, na Sustentação e no Apontamento, e as branches prontas que só esperam a develop, até 16/11, como o dono pediu.
 - **Clareza:** 2 confirmado; 2 técnico; 0 suposição; 0 perguntas
-- **Depende de:** 099 (dado real), 097 (Apontamento e filtros)
+- **Depende de:** nenhum
 
 ## Escopo
 - E1. Recomendados das métricas operacionais e de dados (K-348 O21, K-352 O16, K-353 O8, K-354 D1a e D1b) · `confirmado`
@@ -26,6 +26,7 @@
 - E1.3 (qa-engineer): QA da E1.1, no mesmo head.
 - E1.4 (node-backend): CI vermelho da E1.1 (af433a56): cobertura do contratos e caso b do o16 pg.
 - E1.5 (node-backend): superRefine do resultadoO8 alinhado à L24 (a) do K-359.
+- E1.6 (node-backend): format:check vermelho em 07c534d6 (dois arquivos do contratos).
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
@@ -60,3 +61,5 @@ PERGUNTA AO DONO (2026-11-15 11:05): "P1 (D2): quais valores de fluxo do chamado
 - 2026-11-15 11:05: E6.1 D2 parou antes de codar: faltam regras do dono. Perguntas ao dono, uma a uma: P1 quais fluxos são SSVO (PROC); P2 de-para dos motivos de encerramento duvidosos; P3 L11, valor sem par vira outro. O time decide (técnico): S5 risco de estouro n=0 com nota; base só SSVO com nota dos fora; S7 sem separar Não de vazio, com nota. ERRO-JARVIS: o brief citou L15 a L20 como se L10 e L11 estivessem respondidas.
 - 2026-11-15 11:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-2.md 037933993d12be34666233745d20a0ab93a1b2582e44da29fa1b6e2bd9b64233
 - 2026-11-15 11:08: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-2.md f45ccf0f9d1bf2201b54fac36dfade8b4e583d78ccd852502b33902ced63227f
+- 2026-11-15 11:09: brief selado docs/briefs/105-melhorias-15-11-node-backend-6.md f302c39c8641350ce998743193b358822a3422a35ff084ac4bda7b7bbfda9541
+- 2026-11-15 11:10: E1.6 parou: o cabeçalho Depende de (099, 097, escrito como contexto) virou bloqueio no forge-check proximo; corrigido para nenhum e E1.6 relançada. ERRO-JARVIS: dependência de contexto escrita como bloqueio no cabeçalho do pedido.
