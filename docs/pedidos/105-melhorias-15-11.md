@@ -30,6 +30,7 @@
 - E1.7 (node-backend): Recomendados trazem a develop (com o K-359) e o caso d2 do pg segue a regra por tipo.
 - E1.8 (tech-lead): delta do review dos recomendados (91043934).
 - E1.9 (qa-engineer): delta do QA dos recomendados (91043934).
+- E1.10 (node-backend): Recomendados (PR 457) trazem a develop com o O12.
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E3.1 (react-frontend): K-362: teste do destino do item O12 da faixa de atenção.
 - E3.2 (tech-lead): review do K-362.
@@ -43,6 +44,7 @@
 - E3.10 (react-frontend): K-329 (PR 458) vermelho no e2e COMP-03: o teste ainda espera "65 de 65 métricas".
 - E3.11 (tech-lead): delta do review do K-329 (bc33d5ea).
 - E3.12 (qa-engineer): delta do QA do K-329 (bc33d5ea).
+- E3.13 (react-frontend): K-362 (PR 456) traz a develop com o O12.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -135,3 +137,6 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 12:19: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-7.md 73f64610a50c13d3ec087af3b8d67582616c16b3b06d6ca065a98e4e78755268
 - 2026-11-15 12:19: E3.10 K-329: testes do Catálogo (COMP-03, LV-14, TT-16, catalogo.test) derivam o total e dizem linhas (bc33d5ea); deltas E3.11/E3.12 selados, esperam o CI. E3.9 K-361 entregue (9bc48a00); conferência acusa só os docs de UX da base empilhada; portões depois do CI.
 - 2026-11-15 12:20: K-341 CI verde em 91bd3784 (o CA-19 passou: instabilidade, cartão K-363); 454 segue pela regra do fila10 (update-branch, CI, merge). D2 CI verde em 03ad3399; E6.3 e E6.4 disparados.
+- 2026-11-15 12:24: brief selado docs/briefs/105-melhorias-15-11-react-frontend-6.md 0dfb889f77ca9aee9cd131c107d925a06acb77bd8915d47e93c24b7e187f7b51
+- 2026-11-15 12:24: brief selado docs/briefs/105-melhorias-15-11-node-backend-12.md a173af4321868095d294830fed6a2d94877fcae99feb11f65ef9cc5871564842
+- 2026-11-15 12:24: D2 QA aprovado (ceece92d), A1 recomendado: nota do S3 por coerência com o S7; A2: UX da linha nova. 456 (K-362) e 457 (recomendados) DIRTY depois do O12: E3.13 e E1.10 trazem a develop.
