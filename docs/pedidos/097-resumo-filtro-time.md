@@ -1084,3 +1084,4 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 10:57: K-341: review do delta aprovado (244797a0, A4 recomendado) e QA (5003a3e6); head 77a00910; PR pedido ao assistente (k341-abrir-pr.txt).
 - 2026-11-15 11:08: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-67.md 30e7cdc318124976edf18a0a9340fa13295986a675f21581102536945b23de3a
 - 2026-11-15 11:21: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-68.md be22ab382bb45c9fb2bc5253c4b592aa3b14315d40c8e48f0dc00c1c1901e86f
+- 2026-11-15 11:24: K-344 trouxe a develop de novo (7ff0d562), só CHANGELOG; forge-check pr acusa só a conferência; PR pedido ao assistente (k344-abrir-pr.txt).

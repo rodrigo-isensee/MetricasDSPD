@@ -71,3 +71,4 @@ DECISÃO DO DONO (2026-11-15 11:18): "P1 do D2, dono em 15/11: "B" = os cinco fl
 - 2026-11-15 11:17: 450 (K-359) CLEAN em d43c1795, CI verde com e2e; liberado ao assistente (fila8-450-CLEAN.txt).
 - 2026-11-15 11:21: brief selado docs/briefs/105-melhorias-15-11-react-frontend-2.md d1cecae0ac8b833ac680df752350db858c11f25dd044f22fad791485c45563a6
 - 2026-11-15 11:21: 450 (K-359) mesclado. Disparados: K-344 traz a develop (097 E4.170, 041b) e E3.1 K-362 (052d).
+- 2026-11-15 11:22: entrega conferida b95bf1f9c758ed6c3f7c29f5ac851400fc9fd472
