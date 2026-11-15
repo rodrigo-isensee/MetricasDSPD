@@ -363,6 +363,7 @@
 - E3.324 (tech-lead): delta do review do O12 (759f310c).
 - E3.325 (qa-engineer): delta do QA do O12 (759f310c).
 - E3.326 (node-backend): K-350 traz a develop.
+- E3.327 (node-backend): D1b traz a develop.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1483,3 +1484,6 @@ DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o própr
 - 2026-11-15 10:18: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-91.md b4b69a9f4130e0bc43c9510dd8bca505b8d3b28fdf250e53df7af5347e143b1e
 - 2026-11-15 10:19: PR 447 (K-356) mesclado pelo assistente. O12 sem conflito com a develop nova; espera o CI de 759f310c. K-350 (448) traz a develop (E3.326).
 - 2026-11-15 10:24: O12: review (7416a075) e QA (a51543de) do delta aprovados em 759f310c; head 4e90e988 sem conflito com a develop 204924b2. PR pedido ao assistente (o12-abrir-pr.txt); merge só com fila7-O12-CLEAN depois do CI.
+- 2026-11-15 10:29: O12 aberto como PR 451 (BEHIND, sem conflito); pedido ao assistente: gh pr update-branch 451, depois CI e liberação.
+- 2026-11-15 10:31: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-92.md 22f8b07c95e040f449db62ec4cb45f89cb901c437ed32e52c3702a45761ac6b2
+- 2026-11-15 10:31: O12: PR 451 atualizado pelo assistente (a3eb8ae3), CI em vigia. D1b traz a develop (E3.327, 052g), em paralelo, para adiantar o último item da fila.
