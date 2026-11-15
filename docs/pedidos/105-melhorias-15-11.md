@@ -58,6 +58,7 @@
 - E3.22 (react-frontend): K-363 (CA-19 instável) e K-364 (legenda de Barras sem série vazia).
 - E3.23 (tech-lead): tech-lead do K-363 e K-364.
 - E3.24 (qa-engineer): qa-engineer do K-363 e K-364.
+- E3.25 (react-frontend): K-364 volta 1: teste da série só com zero (A1 bloqueante do QA) e do padrão recalculado (A2 do review).
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -239,3 +240,5 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:18: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-13.md d750684199265cc848df0a1635a5270d3908556bf3d5e94519abb0e2bbba7a54
 - 2026-11-15 13:18: O18 CI verde em f7e6a76a; E7.14 e E7.15 disparados. 458 (K-329) e 456 (K-362) mesclados; 452 no CI depois do update-branch.
 - 2026-11-15 13:20: E7.12 cartão O15 entregue (d8803179): CA-1 a CA-11; caso base.n = 0 cai no vazio geral (K-365). A1 do review do K-364 vira K-366. CI do O15 em vigia; depois, review, QA e UX.
+- 2026-11-15 13:21: brief selado docs/briefs/105-melhorias-15-11-react-frontend-10.md 0794fc3ff269ec9740774ecd0f17889d6897e62b3b4f0d4a526a8646ab77fbe2
+- 2026-11-15 13:21: K-363/K-364: QA reprovou por falta de teste da série só com zero (A1); E3.25 ao autor com A1 e A2 do review. O24 cobertura em 100% (5ccf4239), CI em vigia para os quatro portões. O18 review aprovado (8e77dae4), A1 e A2 recomendados (A2: trocar o exemplo do teste web para O14 no merge com o O15).
