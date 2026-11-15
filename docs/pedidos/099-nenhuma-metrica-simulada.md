@@ -298,6 +298,8 @@
 - E3.259 (tech-lead): review do D1b (feature/099-d1b-dominios, 5ec7d8e8, CI verde).
 - E3.260 (qa-engineer): QA do D1b, no mesmo head.
 - E3.261 (security-engineer): segurança do D1b (domínios e vocabulário na fronteira da allow-list), no mesmo head.
+- E3.262 (tech-lead): PR do O16 lote C8 (feature/099-c8-o16-bugs; review e QA aprovados), em rascunho até o bm:ref-sync do dono.
+- E3.263 (tech-lead): PR do O8 lote A4 (feature/099-a4-o8-tamanho; review, QA e contrato aprovados), em rascunho até a L22 do dono.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1263,3 +1265,11 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 00:14: 08:00, pelo assistente: 433 (K-347) mesclado; develop em 8232d1d3. Fila: 436, 438, 437 e 435. PR 432 (K-126) DIRTY de novo: E2.23 do 037. PR 440 (O20) em rascunho. ERRO-JARVIS: o brief do PR do O20 não pediu --draft no gh pr create, e o PR nasceu normal (o assistente converteu). Daqui em diante, o brief de PR que precisa esperar outro diz --draft no comando. O Forge 0.47.0 saiu; a atualização fica para depois de esvaziar a fila, com o tech-lead, e o assistente roda quando o Jarvis pedir.
 - 2026-11-15 00:15: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-65.md c4604f69795b0d0d131982eab47a33eaf10bd96e6fc2886634f3e8e69829ee68
 - 2026-11-15 00:15: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-138.md 33220f60b4072a0b90e336776d1e9507be047f6d05d70bea9adad81e0563e8f0
+- 2026-11-15 00:17: E3.223 O12 volta 4 (9f95bd4e): openapi.json regenerado depois do .min(1); plataforma2.test e docs:check verdes. CI do head a conferir; depois review e QA. E3.260 e E3.261 (QA e segurança do D1b) delegados.
+- 2026-11-15 00:17: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-80.md bf2df844be3d266d64d09649676ef65759cc01a85c446c6b7956c10570081c9f
+- 2026-11-15 00:17: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-24.md 6f7765efa8e8f8beddf4873d30308c82bb0a6bd436c97f87f70d97c6cbbca653
+- 2026-11-15 00:20: E3.260 QA do D1b aprovado (85961815, revisado em 5ec7d8e8): os 5 domínios cpe_* e as 114 chaves de etapa_fluxo batem com a B6-d em UTF-8 e a B5-a, sem valor a mais nem a menos; 7 de 8 mutantes barrados; A1 recomendado (o rótulo de etapa_fluxo não é conferido contra a B5-a, dominio-acelerato.test.ts:281). Faltam o review E3.259 e a segurança E3.261.
+- 2026-11-15 00:20: E3.259 review do D1b aprovado (7c99d150, ponta 54d57b5b): valores cpe_* e etapa_fluxo conferidos contra a B6-d e a B5-a; nenhuma escolha por suposição além das 16 etapas da L23. A1 e A2 recomendados (título de teste dizendo decisão do dono antes da decisão; etapas de mesmo nome com posições diferentes, só pesa em fluxo_multiplo). Falta a segurança E3.261; o merge espera a L23 e a L20.
+- 2026-11-15 00:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-139.md d8fd914ae74de43e88a6efe9ac36afd1d6aa816555b6b5c66988cbb8a4e83551
+- 2026-11-15 00:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-140.md 9e1fdc1b42be5f482691bc195ba028109778042828afeabcc6d3a674a4a979bb
+- 2026-11-15 00:21: E3.261 segurança do D1b aprovada sem achados (73d86bc4, ponta 54ed59ac): os 22 valores cpe_* e as 114 etapas são opções de lista da ferramenta, sem pessoa nem texto livre; o domínio segue só com valor exato; nada novo cruza a fronteira. D1b com review, QA e segurança aprovados; o merge espera a L23 e a L20 do dono. E3.262 e E3.263 (PRs do O16 e do O8, em rascunho) delegados.

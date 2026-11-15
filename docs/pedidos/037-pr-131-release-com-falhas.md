@@ -131,3 +131,4 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 22:54: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-10.md e7b3f2294a8431066b9b274b7229866ff776f5d22442bc17d4298057d6bb1d01
 - 2026-11-14 22:58: E2.22 K-126 trouxe a develop (e2ff7cfb): conflito só no CHANGELOG, as duas linhas mantidas; 46 testes do mock. PR 432 saiu de DIRTY; mesclar com o CI do head verde (os portões não mudam: só o CHANGELOG mudou).
 - 2026-11-15 00:14: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-11.md 3cb256fe61b9ebb4e18fa24315db8ddd3e9f0587127369e1444a717823ea3fe5
+- 2026-11-15 00:16: E2.23 K-126 trouxe a develop de novo (3b8add93): conflito só no CHANGELOG, as duas linhas mantidas. PR 432 liberado ao assistente com o CI desse head verde.
