@@ -33,6 +33,7 @@
 - E1.8 (tech-lead): delta do review dos recomendados (91043934).
 - E1.9 (qa-engineer): delta do QA dos recomendados (91043934).
 - E1.10 (node-backend): Recomendados (PR 457) trazem a develop com o O12.
+- E1.11 (node-backend): Recomendados (PR 457) trazem a develop de novo.
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E3.1 (react-frontend): K-362: teste do destino do item O12 da faixa de atenção.
 - E3.2 (tech-lead): review do K-362.
@@ -59,6 +60,8 @@
 - E3.23 (tech-lead): tech-lead do K-363 e K-364.
 - E3.24 (qa-engineer): qa-engineer do K-363 e K-364.
 - E3.25 (react-frontend): K-364 volta 1: teste da série só com zero (A1 bloqueante do QA) e do padrão recalculado (A2 do review).
+- E3.26 (tech-lead): delta tech-lead do K-363 e K-364 (ee8d42c8).
+- E3.27 (qa-engineer): delta qa-engineer do K-363 e K-364 (ee8d42c8).
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -75,6 +78,7 @@
 - E6.8 (node-backend): D2: ajustes do UX (U1 a U6), nota do S3 (A2) e limpeza (A3, A4) numa rodada só.
 - E6.9 (tech-lead): delta do review do D2 (8c494dcb).
 - E6.10 (qa-engineer): delta do QA do D2 (8c494dcb).
+- E6.11 (node-backend): D2 traz a develop (com o D1b mesclado) e corrige o A5 de docs/api.
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
@@ -242,3 +246,9 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:20: E7.12 cartão O15 entregue (d8803179): CA-1 a CA-11; caso base.n = 0 cai no vazio geral (K-365). A1 do review do K-364 vira K-366. CI do O15 em vigia; depois, review, QA e UX.
 - 2026-11-15 13:21: brief selado docs/briefs/105-melhorias-15-11-react-frontend-10.md 0794fc3ff269ec9740774ecd0f17889d6897e62b3b4f0d4a526a8646ab77fbe2
 - 2026-11-15 13:21: K-363/K-364: QA reprovou por falta de teste da série só com zero (A1); E3.25 ao autor com A1 e A2 do review. O24 cobertura em 100% (5ccf4239), CI em vigia para os quatro portões. O18 review aprovado (8e77dae4), A1 e A2 recomendados (A2: trocar o exemplo do teste web para O14 no merge com o O15).
+- 2026-11-15 13:22: O18 QA aprovado (80d9a364, ponta 882d7e63): mutantes mortos; entra na rodada de merge da develop e PR.
+- 2026-11-15 13:23: brief selado docs/briefs/105-melhorias-15-11-tech-lead-16.md 7883df4577bc33d51adca65ef3ee7553930d06a2db6c8638f43a40d5d319f0d0
+- 2026-11-15 13:23: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-14.md c492828ad9b787baa3bb7cabd4caa0bb2a94c1063ecafbb40c09c452f0d9aa80
+- 2026-11-15 13:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-22.md daa9c3c8d7cbf2030c208da9594a80a21584ca63d03953f5b8112461095f3d35
+- 2026-11-15 13:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-23.md c314d0b73a7ca084ceba7bd21c2b54bc76d54b3ce1a2c94aa9af25501c2cf88a
+- 2026-11-15 13:28: 452 (D1b) mesclado pelo assistente (beece234); develop ad243395. E6.11 D2 traz a develop com o A5 (041); E1.11 recomendados trazem a develop (052c).
