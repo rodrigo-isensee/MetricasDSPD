@@ -82,6 +82,7 @@
 - E7.8 (qa-engineer): qa-engineer do O24 (79b4b442).
 - E7.9 (security-engineer): security-engineer do O24 (79b4b442).
 - E7.10 (ux-designer): ux-designer do O24 (79b4b442).
+- E7.11 (ux-designer): UX do cartão O15 com dado real (contagem nula abaixo de 20, bugsSemFase).
 
 ## Decisões
 
@@ -218,3 +219,6 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:07: brief selado docs/briefs/105-melhorias-15-11-ux-designer-5.md 59d7bb3b4ee7d92a5a41f846ebcd7f87b6e36d0f59882730a309eaf4d481b233
 - 2026-11-15 13:07: E7.3 O24 entregue (79b4b442) e conferido (o e2e b12 fora do escopo declarado, necessário pela classe Prioritário); classe N com gatilho de segurança (server/package.json). Portões E7.7 a E7.10 (review, QA com regravação do hash do mock, segurança, UX) selados, esperam o CI. Tarefas do dono depois do merge: leitura completa do BusinessMap e bm:criterios-classe-servico. O18 cobertura em 100% (f7e6a76a), CI em vigia.
 - 2026-11-15 13:07: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-11.md 6989a2f41fc1d56782b4640c62c144d37bc55cf6bdf25805d5ff0444f732a5ae
+- 2026-11-15 13:08: entrega conferida 248e81556881cb3a771c4a3907444d0c3ef393eb
+- 2026-11-15 13:08: brief selado docs/briefs/105-melhorias-15-11-ux-designer-6.md 2228e2b4cb68699cd05b724117d6f39803945d90b0680834762c78e2bfbc16bc
+- 2026-11-15 13:08: E7.5 O15 entregue (248e8155) e conferido: tabela aprovada no domínio, projeção de fase_deteccao sem sobrescrever histórico, contagem nula abaixo de 20, bugsSemFase; contrato incompatível registrado (ratificar no review). Decisão técnica do time: bug aberto antes da primeira transição do pai usa a coluna inicial do pai (segue a regra do dono). Conflito previsto com o O18 nos testes de exemplo de sem dado real (O15 e O18 trocados): resolver no merge com O14. E7.11 UX do cartão O15 disparado. Tarefas do dono depois do merge: bm:ref-sync e bm:projetar.
