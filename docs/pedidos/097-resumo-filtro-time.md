@@ -161,6 +161,9 @@
 - E4.128 (qa-engineer): delta do QA do K-338 depois do merge da develop (6eccda34).
 - E4.129 (react-frontend): volta do K-337 web: mapa diário com Setor (aplicaveis, nota, vazio com botão por filtro, dica do atípico, nome acessível, testes), pela decisão do dono e pelos textos da UX; commit da revisão de UX; na feature/097-k337-web.
 - E4.130 (react-frontend): K-336, o CI do head 1fd14eed caiu na cobertura do web (branches 99,92%): cobrir os ramos novos do filtro Setor sem teste; na feature/097-k336-setor-tela.
+- E4.131 (tech-lead): delta do review do K-337 depois da volta do mapa diário (5ab1c63e).
+- E4.132 (qa-engineer): delta do QA do K-337 depois da volta do mapa diário (5ab1c63e).
+- E4.133 (ux-designer): delta da revisão de UX do K-337 (mapa diário com Setor), parecer sem commit.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -960,3 +963,7 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 17:47: E4.119 review do K-337 servidor e web reprovado (tech-lead-120, c52c2f81, ponta 12131575): servidor ok pelo delta (A2 recomendado, teto excedido 611 linhas); web com barra certa; A4 e A5 bloqueantes no mapa diário (aplicaveis sem setor, nota só da Equipe), A6 e A7 recomendados; entram nesta branch. ERRO-JARVIS: a worktree 052c foi dada ao review do K-337 e ao merge do PR 427 ao mesmo tempo; o review trabalhou noutra worktree. Daqui em diante, o Jarvis mantém a reserva por worktree no scratchpad antes de cada brief. E4.129 volta do K-337 web delegada (react-frontend-53, 041b).
 - 2026-11-14 17:47: E4.127 delta do review do K-338 aprovado (tech-lead-122, 9452b85d, ponta fab82f6d): resolução de conflitos igual ao revisado, CI do código 6eccda34 verde. Regra 27a do dono com a extensão 2a aplicada ao PR do K-338 (fix/k338-foco-folha, head fab82f6d): forge-check pr só acusa a conferência; review e QA aprovados no código 6eccda34, depois só pareceres. Liberado ao assistente.
 - 2026-11-14 21:28: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-54.md 81f0e06a1a136b6afe709d5b4542e5b8696d4e5f75bd4c31635832020cc0212f
+- 2026-11-14 21:36: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-123.md 99a350ce37dcd547482686db44ba4b559553bcbbb416fdcba433053ef04f5047
+- 2026-11-14 21:36: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-81.md b922d7df239ebcccf00b1ece8678b406b2a20454137852557c4b348df24994eb
+- 2026-11-14 21:36: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-27.md 44eb7dfc110cdd64c22b381301dd15fcde7ee97b080d72db5bebb6e85a1bc048
+- 2026-11-14 21:37: E4.129 volta do K-337 web entregue (react-frontend-53 relançado, 5ab1c63e): mapa diário com Setor pelos textos da UX, 11 testes novos, teste de ausência que falha com o defeito, 6 mutantes mortos. Deltas E4.131 a E4.133 delegados.
