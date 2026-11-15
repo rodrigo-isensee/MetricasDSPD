@@ -360,6 +360,8 @@
 - E3.321 (qa-engineer): delta do QA do K-359 (A2).
 - E3.322 (tech-lead): pareceres revalidados do S1 para a develop.
 - E3.323 (node-backend): O12 traz a develop.
+- E3.324 (tech-lead): delta do review do O12 (759f310c).
+- E3.325 (qa-engineer): delta do QA do O12 (759f310c).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1472,3 +1474,6 @@ DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o própr
 - 2026-11-15 09:58: O12: review do delta aprovado (90f4b198) em cf3bc54d; QA idem. A develop andou (S1, K-355, K-349 mesclados pelo dono) e o O12 voltou a conflitar: traz a develop de novo depois do merge do 447 (K-356). K-359 A2 entregue (975af812) e conferido; deltas E3.320/E3.321 selados.
 - 2026-11-15 10:01: E3.322 adiada: levar os pareceres do S1 à develop pede dois papéis (review pelo tech-lead, QA pelo qa-engineer, R-REVIEW); os dois ficam na branch feature/099-d4-s1-primeiro-atendimento (ed08aa31) até um lote de docs.
 - 2026-11-15 10:07: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-90.md 5fff317207986a4ee3947e9ee235c590317b88eaa1a7f60ff565391804987837
+- 2026-11-15 10:09: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-160.md a6f5ec92d36e72600a13b022357eb53aa057b799416936f7f6e001d54e4e064b
+- 2026-11-15 10:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-96.md f1bb097b4fbb95852d7f342ef53aa8b7fa57788caec71814f5d4657821aceac2
+- 2026-11-15 10:10: O12 trouxe a develop de novo (759f310c, 4 conflitos de listas e CHANGELOG, S1 real). forge-check pr pede novo parecer (docs/api mudou); deltas E3.324/E3.325 selados, esperam o CI.
