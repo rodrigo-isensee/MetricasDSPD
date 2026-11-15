@@ -35,6 +35,8 @@
 - E3.2 (tech-lead): review do K-362.
 - E3.3 (qa-engineer): QA do K-362.
 - E3.4 (react-frontend): K-329: Catálogo com 62 métricas no parágrafo e contador N de 65 linhas (decisão 30a do dono).
+- E3.5 (tech-lead): review do K-329.
+- E3.6 (qa-engineer): QA do K-329.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -97,3 +99,7 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:34: K-362: review (a439de9f) e QA (d414d491) aprovados em b95bf1f9; PR pedido ao assistente (k362-abrir-pr.txt).
 - 2026-11-15 11:39: brief selado docs/briefs/105-melhorias-15-11-react-frontend-3.md 9963b2f1e2b268683c7ff6f35dcead64829d2e7a997995468aa15ccaa7d6474a
 - 2026-11-15 11:39: E3.4 K-329 (Catálogo, decisão 30a do dono) delegado ao react-frontend (041b).
+- 2026-11-15 11:41: entrega conferida 62d39db6db49b4cf71a303e1fca0a8393ea6ab67
+- 2026-11-15 11:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-5.md e36af5b27f6ad2655778364ca346a13aaabb6b5d0058e6594d91e746fcaf27a0
+- 2026-11-15 11:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-5.md b3b817e7d13ffb8ea1f7b30a64f57369c4b51b3e0d7d68f62741026e79810a0f
+- 2026-11-15 11:41: K-329 entregue (62d39db6) e conferido; decisão 30a bate com o catálogo (65 linhas, 62 códigos). E3.5 e E3.6 selados, esperam o CI.
