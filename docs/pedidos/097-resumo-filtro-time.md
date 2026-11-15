@@ -164,6 +164,7 @@
 - E4.131 (tech-lead): delta do review do K-337 depois da volta do mapa diário (5ab1c63e).
 - E4.132 (qa-engineer): delta do QA do K-337 depois da volta do mapa diário (5ab1c63e).
 - E4.133 (ux-designer): delta da revisão de UX do K-337 (mapa diário com Setor), parecer sem commit.
+- E4.134 (tech-lead): fechar o A9 do review do K-337: o CI do head da volta terminou verde; parecer passa a aprovado sem reler o código.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -967,3 +968,6 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 21:36: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-81.md b922d7df239ebcccf00b1ece8678b406b2a20454137852557c4b348df24994eb
 - 2026-11-14 21:36: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-27.md 44eb7dfc110cdd64c22b381301dd15fcde7ee97b080d72db5bebb6e85a1bc048
 - 2026-11-14 21:37: E4.129 volta do K-337 web entregue (react-frontend-53 relançado, 5ab1c63e): mapa diário com Setor pelos textos da UX, 11 testes novos, teste de ausência que falha com o defeito, 6 mutantes mortos. Deltas E4.131 a E4.133 delegados.
+- 2026-11-14 21:37: E4.133 delta da revisão de UX do K-337 aprovado (ux-designer-27, sem commit em /home/rodrigoisensee/Metricas/MetricasDSPD-041b/docs/ux/097-revisao-k337-delta.md): A1 a A5 resolvidos com os textos exatos; 2 baixos de teste; A6 segue pergunta ao dono (recomendação: manter sem aviso). Faltam os deltas de review e QA.
+- 2026-11-14 21:43: E4.131 delta do review do K-337 (tech-lead-123, 3267008c): A4 a A7 resolvidos, 5 mutantes mortos; reprovado só pelo A9, CI do head 5ab1c63e ainda rodando (run 43658956030); vira aprovado sem reler se fechar verde. A8 recomendado (FiltroFluxoChave sem setor, conversão antiga em CartaoApontamento.tsx:94): cartão próprio.
+- 2026-11-14 21:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-124.md 5e69bde913b6a8973ef4df45cb1d766a61e323bb9ed77a74fd9ce6bc0db7bb98

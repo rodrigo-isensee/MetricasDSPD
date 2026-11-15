@@ -249,6 +249,7 @@
 - E3.211 (tech-lead): review do K-325 (fix/k325-o17-stub, 4139f803), worktree /home/rodrigoisensee/MetricasDSPD-052d.
 - E3.212 (qa-engineer): QA do K-325 (fix/k325-o17-stub, 4139f803), worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041b.
 - E3.206 (tech-lead): delta do review do B1 depois da volta 3 (20e50cf9).
+- E3.213 (tech-lead): inventário para o dono de quanto falta no Operacional (Semanal, BusinessMap) e na Sustentação (Acelerato): por cartão, real hoje, o que falta e quem destrava, a partir da develop e do plano docs/analises/099-dado-real-operacional.md.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -292,6 +293,7 @@ ORDEM DO DONO (2026-11-13 17:46): repassado pelo assistente do app: máquina liv
 PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md na branch docs/099-ux-k297-k314 → "Decisão 30 (K-297): o Catálogo conta como métrica as 65 linhas da tela ou os 62 códigos (60 métricas, EI e PV1)? (a) recomendada: 62 códigos é o número de métricas, e o contador passa a dizer N de M linhas; (b) 65 linhas como hoje. Sem resposta, o parágrafo fica sem número escrito à mão e o contador não muda."
 PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (b) pede um campo de unidade de exibição no contrato, com o arquiteto → "Decisão 31 (K-314): com o dia útil de 8 h 48, cada prazo do S1 aparece na unidade em que o PROC o escreve? (a) manter a regra J2 (unidade por prioridade: P4 sai 0,45 dia útil, a restauração de P3 sai 17,6 h úteis); (b) recomendada: cada prazo na unidade do PROC (P3 em 2 dias úteis, P4 em 4 h), com a mediana e o P85 da linha na mesma unidade do alvo; (c) tudo em horas úteis. Sem resposta, o front aplica (a) e o rótulo h corridas nos prazos corridos (Q-099-11)."
 DECISÃO DO DONO (2026-11-14 08:09): Decisão 30 (K-297) = 30a: o Catálogo conta 62 métricas (os códigos: 60 métricas, EI e PV1); o contador passa a dizer N de 65 linhas quando há filtro; o parágrafo usa 62 → "A" · atributos: confere=seguro; forge=0.46.0
+PERGUNTA AO DONO (2026-11-14 21:39): "quanto falta para acabar as metricas operacionais e acelerato"
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
@@ -1084,3 +1086,4 @@ DECISÃO DO DONO (2026-11-14 08:09): Decisão 30 (K-297) = 30a: o Catálogo cont
 - 2026-11-14 06:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-114.md 1f13fdfaa712d5d558a4747109bca60d9df6acb82c860c9b71c380562bbd3e9c
 - 2026-11-14 06:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-71.md 8722ed8905e183cd9c2e2713f496a4a92a198a4433e0183632c02c51779ee2d2
 - 2026-11-14 07:53: Retomada 14/11: E3.211 review do K-325 aprovado (tech-lead-114, 350ce288 no remoto, sobre 4139f803); E3.212 QA do K-325 aprovado (qa-engineer-71, 858920a3, sobre 4139f803, 0 bugs, sem mutante sobrevivente), commit só local na worktree 041b, não enviado antes do reinicio do WSL. Sem gatilho de segurança nem mudança de interface. Portões do K-325 completos: pedido ao assistente do app rebase do 858920a3 sobre o remoto, push e PR, mesclado só depois do develop -> homolog da release 104.
+- 2026-11-14 21:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-116.md 100adf4af01630ccaffc3b8143fac6b1b7b90e1773401b28152fb82e9e01d061
