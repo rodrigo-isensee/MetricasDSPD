@@ -295,6 +295,7 @@ PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md na
 PERGUNTA AO DONO (2026-11-13 21:58): ux-designer-11, docs/ux/099-k297-k314.md; (b) pede um campo de unidade de exibição no contrato, com o arquiteto → "Decisão 31 (K-314): com o dia útil de 8 h 48, cada prazo do S1 aparece na unidade em que o PROC o escreve? (a) manter a regra J2 (unidade por prioridade: P4 sai 0,45 dia útil, a restauração de P3 sai 17,6 h úteis); (b) recomendada: cada prazo na unidade do PROC (P3 em 2 dias úteis, P4 em 4 h), com a mediana e o P85 da linha na mesma unidade do alvo; (c) tudo em horas úteis. Sem resposta, o front aplica (a) e o rótulo h corridas nos prazos corridos (Q-099-11)."
 DECISÃO DO DONO (2026-11-14 08:09): Decisão 30 (K-297) = 30a: o Catálogo conta 62 métricas (os códigos: 60 métricas, EI e PV1); o contador passa a dizer N de 65 linhas quando há filtro; o parágrafo usa 62 → "A" · atributos: confere=seguro; forge=0.46.0
 PERGUNTA AO DONO (2026-11-14 21:39): "quanto falta para acabar as metricas operacionais e acelerato"
+ORDEM DO DONO (2026-11-14 21:49): O assistente do app roda as consultas só de leitura no banco local com dados reais, como fez com a C5; o pacote E3.214 (tech-lead) vai para /home/rodrigoisensee/pedidos-assistente/consultas-pendentes-099.txt. Escrita na base real continua só do dono. → "passe todas as consultas que precisam que o assitente vai rodar"
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
