@@ -312,6 +312,8 @@
 - E3.273 (qa-engineer): delta do QA do O12 depois das voltas 5 e 6 (f15908df, CI verde): o A1 bloqueante (mutante da inversão do descarte) deve morrer.
 - E3.274 (tech-lead): delta do review do O12 depois das voltas 5 e 6 (f15908df, CI verde).
 - E3.275 (qa-engineer): delta do QA do S1 D4 depois da nota no cartão da web e do merge com o S9 (ponta 7f691f42, CI verde).
+- E3.276 (node-backend): D1a (PR 444) traz a develop de novo; PR DIRTY.
+- E3.277 (node-backend): O20 (PR 440) traz a develop de novo; PR DIRTY.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1317,3 +1319,6 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 00:58: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-83.md ed3818ab9390b39ba128d510a620969ba2f5437475e34a503295be32b90edab6
 - 2026-11-15 00:59: E3.274 delta do review do O12 aprovado (46d1153a, revisado em f15908df): só o teste do descarte e a descrição da versão de critério mudaram; o mutante da inversão agora é pego. A1 (L13) e A3 (data do critério no merge) seguem recomendados. Falta o delta do QA E3.273.
 - 2026-11-15 01:01: E3.273 delta do QA do O12 aprovado (c0d3c2f8, revisado em f15908df): o mutante do A1 agora morre; sem achados abertos. O12 com review, QA, CI e contrato aprovados. O PR fica para depois das respostas do dono à L22 e à L13, porque a L13 pode mudar o código (opção c: meia-noite UTC fica no dia gravado); então o autor implementa a escolha, traz a develop, e o PR sai com os deltas.
+- 2026-11-15 01:01: E3.275 delta do QA do S1 aprovado (0595fe22, testado em 665134a3): a nota no cartão e o desconto de pendência pegos por mutantes (M8 e M9). forge-check pr no head 0595fe22 só acusa a conferência (regra 27a e 2a). PR 445 com portões completos, em rascunho até o ac:ref-sync e as respostas L15 a L19 do dono.
+- 2026-11-15 01:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-71.md c3f79875da206039c0579e50921c23c6725d9aff165addd942066694ff3bd975
+- 2026-11-15 01:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-72.md 3198adedfc9d0e93f609e78d181f93f0755d1682feb93ae9abd24e4c26bdbe68
