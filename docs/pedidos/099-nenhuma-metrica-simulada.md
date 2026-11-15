@@ -343,6 +343,8 @@
 - E3.304 (tech-lead): review do K-350 (035b684e).
 - E3.305 (qa-engineer): QA do K-350 no mesmo head.
 - E3.306 (node-backend): K-349, recomendados do O20 (mutantes vivos, predicado único, herança no doc).
+- E3.307 (tech-lead): review do K-349 (05aa7dc0).
+- E3.308 (qa-engineer): QA do K-349 no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1417,3 +1419,9 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:12: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-154.md 0b496c462ce03b2fee0e6f7a438c3ef348b6cb3bf43ecf96bff98ddfde11be3b
 - 2026-11-15 09:12: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-90.md dadaeced0ef1b0aa76842a10d603f89401dd5451543f19b2fccf01547dbb1841
 - 2026-11-15 09:17: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-85.md cc37b5a15ea5d5be239c4f62bf23ea20ccac188c31b58e370d912985cfbd0840
+- 2026-11-15 09:19: PR 442 (O8) CLEAN no head 64525904, CI verde, forge-check pr aprovado; liberado ao assistente (fila4-442-CLEAN.txt).
+- 2026-11-15 09:20: PR 442 (O8) mesclado pelo assistente (squash travado em 64525904); develop em 431a965a. Rodada 5: E3.302, S1 traz a develop. K-359 liberado.
+- 2026-11-15 09:20: entrega conferida 05aa7dc0325ec4b767db2d481ae484fb55acc22a
+- 2026-11-15 09:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-155.md 9c9a3de18f4fb537049211cbf36f31a569c59e56e9816d9b1615acb20f8b59cb
+- 2026-11-15 09:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-91.md 574e6c81b2757f81b9ee13107b8521646202a898b4ab9c4d593b441c14dbf11c
+- 2026-11-15 09:21: K-349 entregue (05aa7dc0) e conferido: 3 mutantes do O20 mortos, colunaDaEquipe único, herança no doc. Relato do autor, sem decisão: o código aceita a mesma coluna como fila num quadro e execução noutro (vale o primeiro quadro); verificar na base real se acontece antes de virar pergunta ao dono. Review E3.307 e QA E3.308 selados (056/056d).
