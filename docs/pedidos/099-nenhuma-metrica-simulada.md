@@ -1433,3 +1433,5 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:24: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-92.md 9cfe7c3df903904702686cb80bd85b7364edf6a5a7e7e946ce26644648df2805
 - 2026-11-15 09:26: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-86.md 32020534b8e6a0957011b166068ca5fb1bac4f4d94c8e6c72246448a3fd293d6
 - 2026-11-15 09:27: S1 (f327c787) vermelho no job banco: o (d) de painel-real-f6.pg ainda esperava O8 sem dado real (junção do merge). E3.311 delegado. Fila: O12 adiantado (E3.301 em andamento, worktree 052c). K-350: QA aprovado (952242ae), review em andamento.
+- 2026-11-15 09:28: entrega conferida eaed1ec69745ed53988654b7015f6886f2ef3bbd
+- 2026-11-15 09:28: S1: E3.311 entregue (eaed1ec6, 1 linha no (d) do .pg) e conferido; deltas E3.309/E3.310 depois do CI desse head. K-350: review (9a84c050) e QA aprovados, forge-check pr aprovado em 9a9444e; PR em rascunho pedido ao assistente (k350-abrir-pr.txt). K-349: review E3.307 e QA E3.308 disparados com o CI de 05aa7dc0 verde.
