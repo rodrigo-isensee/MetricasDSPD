@@ -188,6 +188,7 @@
 - E4.155 (react-frontend): K-336 (PR 439) traz a develop depois do merge do 438 (K-335); conflito previsto só no CHANGELOG.md.
 - E4.156 (react-frontend): K-336, reconciliar os tipos do Setor da tela (FiltrosFluxoSetor, FiltrosDe) com os tipos de filtros que o K-335 trouxe na develop; o pre-push recusou o merge da E4.155 por erros de tsc.
 - E4.157 (node-backend): K-337 (PR 437) traz a develop de novo depois do merge do 438 (K-335); PR DIRTY.
+- E4.158 (react-frontend): K-336, e2e vermelho em e2e/tests/intensivo-filtros.spec.ts:258 (IF-C pairwise): a lista de filtros esperada por painel não conhece o filtro Setor que o K-336 acrescenta.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1049,3 +1050,7 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 00:49: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-61.md b2fa4928529d5a172e858b8a54f778640577cb9b60802000492cc123256fbc34
 - 2026-11-15 00:55: E4.156 K-336 com os tipos reconciliados (a48de6e3): a tela usa o FiltrosFluxo do contrato do K-335 (setor já incluído), sem o tipo paralelo FiltrosFluxoSetor; filtrosTendencia sem interseção redundante; sem mudança de comportamento; tsc, eslint e 372 testes verdes. Depois do CI do head: deltas de review e QA do K-336.
 - 2026-11-15 01:05: brief selado docs/briefs/097-resumo-filtro-time-node-backend-49.md 3918b6b85302c3ab2d75251168897725e9a97001503921549068100b2e09832d
+- 2026-11-15 01:07: E4.157 K-337 trouxe a develop de novo (421d268f): conflito só no CHANGELOG; openapi.json e times-sem-comparacao.test.ts fundiram sozinhos (9 de 9). PR 437 liberado ao assistente com o CI desse head verde.
+- 2026-11-15 01:16: K-336 (a48de6e3): e2e vermelho em intensivo-filtros.spec.ts:258 (IF-C pairwise): a lista de filtros esperada não conhece o Setor que o K-336 acrescenta. E4.158 ao react-frontend. Depois, deltas de review e QA, que também cobrem a reconciliação de tipos da E4.156.
+- 2026-11-15 01:16: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-62.md c6b9e4b4ef30682aa9e3dcd97b478f77bfad515db8509023b9f9bb824bfb64be
+- 2026-11-15 01:27: E4.158 K-336 e2e ajustado (f054d450): setor entrou na lista de filtros esperada do FL1, FL2 e FL3 no intensivo-filtros.spec.ts; Sustentação sem Setor; 139 de 139 no chromium. Falta: CI do head e deltas de review e QA (cobrem também a E4.156). O assistente parou por limite de uso às ~13:00.

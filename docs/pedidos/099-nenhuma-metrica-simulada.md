@@ -1322,3 +1322,5 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 01:01: E3.275 delta do QA do S1 aprovado (0595fe22, testado em 665134a3): a nota no cartão e o desconto de pendência pegos por mutantes (M8 e M9). forge-check pr no head 0595fe22 só acusa a conferência (regra 27a e 2a). PR 445 com portões completos, em rascunho até o ac:ref-sync e as respostas L15 a L19 do dono.
 - 2026-11-15 01:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-71.md c3f79875da206039c0579e50921c23c6725d9aff165addd942066694ff3bd975
 - 2026-11-15 01:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-72.md 3198adedfc9d0e93f609e78d181f93f0755d1682feb93ae9abd24e4c26bdbe68
+- 2026-11-15 01:07: E3.276 D1a trouxe a develop de novo (f1e974fb): conflito só no CHANGELOG. PR 444 liberado ao assistente com o CI desse head verde.
+- 2026-11-15 01:07: E3.277 O20 trouxe a develop de novo (d24cff16): conflito em código de produção, indice.ts, junção do colMap de dois níveis do O20 com o setorDoQuadro do K-335; 41 testes de o20 e setor verdes. PR 440 segurado: delta do review antes do merge, com o CI do head concluído.
