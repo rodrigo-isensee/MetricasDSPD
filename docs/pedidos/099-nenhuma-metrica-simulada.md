@@ -1477,3 +1477,5 @@ DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o própr
 - 2026-11-15 10:09: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-160.md a6f5ec92d36e72600a13b022357eb53aa057b799416936f7f6e001d54e4e064b
 - 2026-11-15 10:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-96.md f1bb097b4fbb95852d7f342ef53aa8b7fa57788caec71814f5d4657821aceac2
 - 2026-11-15 10:10: O12 trouxe a develop de novo (759f310c, 4 conflitos de listas e CHANGELOG, S1 real). forge-check pr pede novo parecer (docs/api mudou); deltas E3.324/E3.325 selados, esperam o CI.
+- 2026-11-15 10:14: PR 447 (K-356) CLEAN no head 0c22d6bd, CI verde, forge-check pr aprovado; liberado ao assistente (fila6-447-CLEAN.txt). K-359: review do delta aprovado (7df34bcc), QA em andamento.
+- 2026-11-15 10:14: K-359: QA do delta aprovado (077ce434); forge-check pr aprovado em 077ce43; PR em rascunho pedido ao assistente (k359-abrir-pr.txt).
