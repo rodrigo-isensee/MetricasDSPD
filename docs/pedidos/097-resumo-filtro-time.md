@@ -184,6 +184,7 @@
 - E4.151 (qa-engineer): delta do QA do K-337 depois do merge da develop, no mesmo head.
 - E4.152 (tech-lead): PR do K-336 (feature/097-k336-setor-tela, ponta 2b0ecc12; review, QA e UX aprovados, CI verde no código 13e64b4f), que entra depois do K-335 (PR 438).
 - E4.153 (node-backend): K-337 traz a develop de novo depois do merge do 434 (O21); conflito só no CHANGELOG.md.
+- E4.154 (node-backend): K-335 (PR 438) traz a develop depois do merge do 434 (O21); PR DIRTY.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1037,3 +1038,5 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-14 23:22: brief selado docs/briefs/097-resumo-filtro-time-node-backend-47.md 2c11330855b4f2501385bd224250d60d889e405ed079e17382135f5cd241337f
 - 2026-11-14 23:23: E4.152 PR do K-336 preparado (corpo-k336.md e k336-abrir-pr.txt, em rascunho): entra depois do 438 (K-335); conflita só no CHANGELOG com a develop e com o K-335; forge-check pr só acusa a conferência (regra 27a e 2a); o parecer de UX não tem frontmatter nem a palavra aprovado (critérios atendidos, 2 achados baixos, lido em 220f57c3), registrado no corpo.
 - 2026-11-14 23:24: E4.153 K-337 trouxe a develop de novo (126198f9): conflito só no CHANGELOG. PR 437 liberado ao assistente com o CI desse head verde (regra 27a e 2a). PR do K-336 liberado para abrir em rascunho, atrás do 438.
+- 2026-11-14 23:26: brief selado docs/briefs/097-resumo-filtro-time-node-backend-48.md 6643edd3d1444d2e4c1994a6e2a1c9f614d9643f76648e857c5db96c5126c51f
+- 2026-11-14 23:28: E4.154 K-335 trouxe a develop (3fa29474): conflito só no CHANGELOG, as duas linhas mantidas; nenhum código mudou. PR 438 liberado ao assistente com o CI desse head verde.

@@ -281,6 +281,12 @@
 - E3.242 (tech-lead): O8 lote A4, aceite da mudança incompatível de resultados/O8 já aprovada pelo arquiteto (aprovacao-contrato-o8.md): aceitas.json, docs:fotografar, retirar o aceite, docs:check verde e a nota do arquiteto no documento da feature.
 - E3.243 (tech-lead): review do O16 lote C8 (feature/099-c8-o16-bugs, 252019f1, CI verde).
 - E3.244 (qa-engineer): QA do O16 lote C8, no mesmo head.
+- E3.245 (node-backend): S9 D5a (PR 436) traz a develop depois do merge do 434 (O21); conflito previsto no CHANGELOG e em server/tests/qa-f6-painel.test.ts.
+- E3.246 (react-frontend): K-314 F1 (PR 435), e2e-parte vermelho duas vezes: e2e/tests/b3-sust-ei-vg.spec.ts:34 (SUS-05/14) proíbe min e corridos na tela inteira, regra antiga de tudo em hora útil; ajustar o teste à unidade do PROC.
+- E3.247 (tech-lead): review do D1a (feature/099-d1a-fluxo-chamado, 54d69ddc, CI verde).
+- E3.248 (qa-engineer): QA do D1a, no mesmo head.
+- E3.249 (security-engineer): segurança do D1a (migração 0038 e projeção de dim_chamado), no mesmo head.
+- E3.250 (tech-lead): delta do review do S1 D4 depois da volta da nota no cartão (84e6e705, CI verde).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1204,3 +1210,14 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-14 23:23: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-61.md 3c78f536484d1a856812fb651e62ff360142912794ea5ce3ade396c0b4131687
 - 2026-11-14 23:23: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-60.md fc5d5964f1ae664edf3cd2f2902a99477d63ef3c1a3c5ff04847a593c0c3f0bd
 - 2026-11-14 23:23: CI vermelho em 4 branches do 099: O8 (cobertura da web 99,98% e painel-real-f6.pg ainda esperando o O8 sem dado real), O12 (cobertura do server 99,94%), D1a (acelerato-l9c.pg compara o JSON das linhas com um campo a mais) e O20 (cobertura de metricas 99,94%). Voltas seladas: node-backend-58 (O8), 59 (O12), 60 (D1a) e 61 (O20). D1a e O20 lançadas agora; O8 e O12 em seguida, uma suíte pesada por vez. O S1 (84e6e705) ainda roda o CI.
+- 2026-11-14 23:25: E3.240 D1a volta 2 (54d69ddc): acelerato-l9c.pg desfazia até a 0035, o que também tira a coluna fluxo da 0038, e o SELECT * comparava o antes com o depois; linhas() passou a excluir só a coluna fluxo (to_jsonb(d) - 'fluxo'), com comentário; as outras colunas continuam comparadas. O review confere se isso não afrouxa o teste. CI do head a conferir.
+- 2026-11-14 23:26: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-62.md 31c75ba784415ddf1deffaf2131caf016f51ae51c842a7e6cd6d602e10132394
+- 2026-11-14 23:28: E3.245 S9 trouxe a develop (f1510e86): conflitos só no CHANGELOG e na lista de ids de qa-f6-painel.test.ts (O21 e S9 juntos), sem mudar código de produção; 23 testes. PR 436 liberado ao assistente com o CI desse head verde.
+- 2026-11-14 23:29: E3.222 O20 volta 2 (ecbcf6a6): faltava teste do ramo de equipe com mais de um quadro repetindo a mesma coluna (o20.ts:86); teste novo com dois quadros; 1328 testes do pacote. CI do head a conferir; depois os gates do O20.
+- 2026-11-14 23:30: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-32.md 79fccb4e52eb26f51d901d2cb56850ad9008026734ec6c2a31c3b68f4fcf8d79
+- 2026-11-14 23:31: PR 435 (K-314 F1): o e2e-parte falhou duas vezes em b3-sust-ei-vg.spec.ts:34 (SUS-05/14), um teste antigo que proíbe min e corridos na tela inteira; a tela está certa pela Q-099-11 (P1 15 min corridos, P2 30 min corridos, P5 em dia útil); 402 passaram e 1 falhou. Diagnóstico do assistente. E3.246 ao react-frontend para corrigir o teste. ERRO de processo: a revisão do K-314 rodou só os testes de unidade e não achou o e2e que codifica a regra antiga; candidata à retrospectiva (mudança de regra de exibição procura também nos e2e).
+- 2026-11-14 23:33: E3.246 K-314 F1 e2e ajustado (ac1cdfca): SUS-05/14 exige P1 alvo 15 min corridos, P2 alvo 30 min corridos e P1 alvo 4 h corridas, aceita corrido só nessas linhas e segue proibindo minuto e corrido nas demais e fora do S1. O Jarvis conferiu contra a DECISÃO DO DONO Q-099-11 (P1 15 min e 4 h e primeiro atendimento do P2 corridos). Spec local verde. PR 435 liberado com o CI e o e2e-parte do head verdes.
+- 2026-11-14 23:38: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-132.md ac9ff1f46b77c396c79acc6cd8c7c803cdccc665407f3a3648f608455ee0cec3
+- 2026-11-14 23:39: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-23.md 712d10d97979b0444b1dd35d47eb38c80b29c0bb93a942b426d69cc26a14d6f6
+- 2026-11-14 23:39: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-133.md 73446a301d2223487ed3b68958c7a0f2045819f4b37a292b2d0f01877966989a
+- 2026-11-14 23:39: D1a com o CI verde (54d69ddc): review E3.247 e segurança E3.249 delegados; o QA E3.248 entra na próxima vaga (limite de 4 agentes). S1 com o CI verde (84e6e705): delta do review E3.250 delegado. A conferência da entrega do D1a rodou depois das voltas e acusou não cumpriu; vale a regra 27a e 2a do dono no PR.
