@@ -34,6 +34,7 @@
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
 - E5.4 (qa-engineer): delta do QA do O12 depois do conserto do e2e (a021a14b).
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
+- E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
 
 ## Decisões
 
@@ -41,6 +42,8 @@
 DECISÃO DO DONO (2026-11-15 10:44): "recibo confirmado: "Computador está livre pra você" (resposta ao recibo das melhorias; pedido literal do dono: "Pode fazer as melhorias a meta é até amanhã tudo acabado")" · atributos: confere=rapido; forge=0.47.0
 PERGUNTA AO DONO (2026-11-15 11:05): "P1 (D2): quais valores de fluxo do chamado seguem o PROC (SSVO)? Recomendação: os três de agosto (INCIDENTES -DSPD SSVO, PROBLEMAS - DSPD SSVO, PEQUENAS MELHORIAS - DSPD - SSSC); SSVO - INCIDENTE e DSPD SSVO MELHORIAS/PROJETOS de fora até confirmar."
 DECISÃO DO DONO (2026-11-15 11:18): "P1 do D2, dono em 15/11: "B" = os cinco fluxos seguem o PROC: INCIDENTES -DSPD SSVO SUSTENTAÇÃO VENDAS/OPERAÇÕES / SISTEMAS CORPORATIVOS; PROBLEMAS - DSPD SSVO SUSTENTAÇÃO VENDAS/OPERAÇÕES / SISTEMAS CORPORATIVOS; PEQUENAS MELHORIAS - DSPD - SSSC - SUSTENTAÇÃO SISTEMAS CORPORATIVOS; SSVO - INCIDENTE; DSPD SSVO MELHORIAS/PROJETOS." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 11:24): "P2 do D2, dono em 15/11: "A" = de-para dos motivos de encerramento junta só os pares óbvios (caixa e vírgula: Contorno Aplicado, Reclassificado não é incidente, Resolução definitiva, Encerrado sem retorno, Duplicado); Solução Definitiva Validada, Encerrado com Contorno e Plano de Ação e Não é Problema ficam como outro até o dono dizer onde entram." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no S6, motivo preenchido sem par vira uma faixa própria Outro, separada de Não informado; contrato muda sem convivência (como a L22 a)." · atributos: confere=seguro; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -72,3 +75,5 @@ DECISÃO DO DONO (2026-11-15 11:18): "P1 do D2, dono em 15/11: "B" = os cinco fl
 - 2026-11-15 11:21: brief selado docs/briefs/105-melhorias-15-11-react-frontend-2.md d1cecae0ac8b833ac680df752350db858c11f25dd044f22fad791485c45563a6
 - 2026-11-15 11:21: 450 (K-359) mesclado. Disparados: K-344 traz a develop (097 E4.170, 041b) e E3.1 K-362 (052d).
 - 2026-11-15 11:22: entrega conferida b95bf1f9c758ed6c3f7c29f5ac851400fc9fd472
+- 2026-11-15 11:25: brief selado docs/briefs/105-melhorias-15-11-node-backend-7.md 2a206668f21d568a9074ad5e6c75606c08bb74d27000d53e0da301e8a51b7b0e
+- 2026-11-15 11:25: E6.2 D2 relançado ao node-backend com as respostas do dono (P1 B, P2 A, P3 A) e as decisões técnicas do time.
