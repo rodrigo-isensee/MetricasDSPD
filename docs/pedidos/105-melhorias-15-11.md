@@ -134,3 +134,4 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 12:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-8.md bfc5d74e92174be89fdd3be4dcd33ef5aaa73998252f73440cb95671794249ab
 - 2026-11-15 12:19: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-7.md 73f64610a50c13d3ec087af3b8d67582616c16b3b06d6ca065a98e4e78755268
 - 2026-11-15 12:19: E3.10 K-329: testes do Catálogo (COMP-03, LV-14, TT-16, catalogo.test) derivam o total e dizem linhas (bc33d5ea); deltas E3.11/E3.12 selados, esperam o CI. E3.9 K-361 entregue (9bc48a00); conferência acusa só os docs de UX da base empilhada; portões depois do CI.
+- 2026-11-15 12:20: K-341 CI verde em 91bd3784 (o CA-19 passou: instabilidade, cartão K-363); 454 segue pela regra do fila10 (update-branch, CI, merge). D2 CI verde em 03ad3399; E6.3 e E6.4 disparados.
