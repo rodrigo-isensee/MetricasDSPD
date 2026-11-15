@@ -330,6 +330,8 @@
 - E3.291 (qa-engineer): delta do QA do O16, no mesmo head.
 - E3.292 (node-backend): O8 (PR 442) traz a develop na fila serializada (rodada 4), depois do merge do O16.
 - E3.293 (node-backend): K-356, o caso P5 > E5 de packages/metricas/src/regras.property.test.ts estoura o testTimeout de 15 s com cobertura sob carga.
+- E3.294 (tech-lead): review do K-356 (250122c8).
+- E3.295 (qa-engineer): QA do K-356 no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1375,3 +1377,8 @@ DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/1
 - 2026-11-15 08:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-79.md 45f3d9b1b33d0c7f41e3983b7817047b9c76e222cfaa177c034d834a6aa695af
 - 2026-11-15 08:35: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-80.md 41adb0eba36375330875b8b306861d1406d54546138d07e4cad92e9d7ee3875d
 - 2026-11-15 08:35: E3.293 K-356 delegado ao node-backend (worktree 052f, branch fix/099-k356-p5-timeout) enquanto o 443 espera o e2e.
+- 2026-11-15 08:37: PR 443 (O16) CLEAN no head 9d720ce6, CI verde; liberado ao assistente (fila3-443-CLEAN.txt), regra 27a/2a.
+- 2026-11-15 08:39: PR 443 (O16) mesclado pelo assistente (squash travado em 9d720ce6); develop em 20364c92. Rodada 4: E3.292, O8 traz a develop. K-355 aberto em rascunho como PR 446, último da fila.
+- 2026-11-15 08:39: entrega conferida 250122c82ea61bddf89046718b77ee0c816a7c2a
+- 2026-11-15 08:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-151.md fb4c842b1183279f2d40a70f269373588e6da5375f63c074c7e744578ddca7d6
+- 2026-11-15 08:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-87.md f07d31d1f7519140ae3616f385005367d252efa360e453bf3723cffb95e5e963
