@@ -23,6 +23,7 @@
 - E1.1 (node-backend): K-348, K-352 e K-353, recomendados do O21, O16 e O8 numa branch só.
 - E1.2 (tech-lead): review da E1.1.
 - E1.3 (qa-engineer): QA da E1.1, no mesmo head.
+- E1.4 (node-backend): CI vermelho da E1.1 (af433a56): cobertura do contratos e caso b do o16 pg.
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
@@ -43,3 +44,5 @@ DECISÃO DO DONO (2026-11-15 10:44): "recibo confirmado: "Computador está livre
 - 2026-11-15 10:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-1.md c649f9d4d21f2bd5e84cd1bcdecb93c223fc46707fca0d3ffb66bb618420f977
 - 2026-11-15 10:54: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-1.md 89b42fe0157026764ada0eae7fc9735ecc047e1b0fd40ad7825b3170d3ce54b7
 - 2026-11-15 10:54: E1.1 entregue (af433a56) e conferido; review E1.2 e QA E1.3 selados com o ponto do superRefine contra o K-359. E5.1 (O12 e2e) entregue (a021a14b): teste velho, tela certa; pareceres do O12 pedem delta (e2e mudou). E5.2 K-359 traz a develop. Deltas do K-341 e do K-334 (097 E4.165 a E4.168) em andamento. 448 (K-350) mesclado.
+- 2026-11-15 10:57: brief selado docs/briefs/105-melhorias-15-11-node-backend-3.md 9baac13f6d8d7cd31dc22b93f9b99d70095ac590293f8af7c8ba3289899213ee
+- 2026-11-15 10:57: E1.1 vermelho no CI (af433a56): cobertura 100% do contratos (superRefine sem teste no pacote) e caso b do o16 pg (guarda de laço não vazio sem entregas); E1.4 delegada ao autor.
