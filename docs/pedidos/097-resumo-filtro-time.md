@@ -165,6 +165,9 @@
 - E4.132 (qa-engineer): delta do QA do K-337 depois da volta do mapa diário (5ab1c63e).
 - E4.133 (ux-designer): delta da revisão de UX do K-337 (mapa diário com Setor), parecer sem commit.
 - E4.134 (tech-lead): fechar o A9 do review do K-337: o CI do head da volta terminou verde; parecer passa a aprovado sem reler o código.
+- E4.135 (node-backend): K-335, L10b do plano 097-plano-e5-e7: o filtro Setor recorta as métricas do fluxo pelo quadro atual do card (resultado da C5: 0 cards mudaram de quadro); na feature/097-k335-setor-fluxo, da develop.
+- E4.136 (react-frontend): K-341, trazer a develop (com o K-324 A+B e a E4.72 já em squash) para a fix/k341-sem-projeto-fixo e commitar a revisão de UX da volta.
+- E4.137 (react-frontend): K-334, trazer a develop (com o K-324 A+B e C) para a fix/k334-recolhido-erro.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -219,6 +222,7 @@ DECISÃO DO DONO (2026-11-14 15:20): Resposta à pergunta do K-341 (revisão de 
 DECISÃO DO DONO (2026-11-14 15:38): Consulta C5 do filtro Setor: opção a, o dono roda a consulta só de leitura (/home/rodrigoisensee/pedidos-assistente/c5-consulta-setor.txt) na base local com dados reais e devolve as duas contagens por granularidade; o K-335 (L10b) espera os números. → "A" · atributos: confere=rapido; forge=0.46.0
 PERGUNTA AO DONO (2026-11-14 16:04): "PERGUNTA: no Apontamento, o filtro Setor também recorta o mapa diário, como o filtro Equipe já faz (decisão do dono para a Equipe, K-286)? Recomendação (a): sim, igual à Equipe; a segurança confirma que não aumenta a exposição e deixar o mapa fora confundiria. (b): o mapa diário fica fora do recorte do Setor (uma linha em filtrar())."
 DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também recorta o mapa diário do Apontamento, como o filtro Equipe (K-286)? Opção a: sim, igual à Equipe (recomendada pela segurança, pelo review e pelo QA). O comportamento já implementado no K-337 servidor fica como está. → "A" · atributos: confere=rapido; forge=0.46.0
+DECISÃO DO DONO (2026-11-14 21:45): Consulta C5 rodada pelo assistente do app a pedido do dono (14/11), só leitura, no banco local com dados reais: 0 cards com mais de um quadro; total 18654 cards (frente 505, projeto 461, story 13007, sem granularidade 4681), dim_card_versao com 33011 linhas e 7 quadros. Pelo critério do plano 097-plano-e5-e7 (R2, até 2%), o filtro Setor usa o quadro atual do card, sem ADR. Destrava o K-335 (L10b). O banco local ficou ligado para o roteiro do dono. → "cards_com_mais_de_um_quadro: NENHUM. A consulta voltou 0 linhas, em todas as granularidades." · atributos: confere=rapido; forge=0.46.0
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -971,3 +975,8 @@ DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também r
 - 2026-11-14 21:37: E4.133 delta da revisão de UX do K-337 aprovado (ux-designer-27, sem commit em /home/rodrigoisensee/Metricas/MetricasDSPD-041b/docs/ux/097-revisao-k337-delta.md): A1 a A5 resolvidos com os textos exatos; 2 baixos de teste; A6 segue pergunta ao dono (recomendação: manter sem aviso). Faltam os deltas de review e QA.
 - 2026-11-14 21:43: E4.131 delta do review do K-337 (tech-lead-123, 3267008c): A4 a A7 resolvidos, 5 mutantes mortos; reprovado só pelo A9, CI do head 5ab1c63e ainda rodando (run 43658956030); vira aprovado sem reler se fechar verde. A8 recomendado (FiltroFluxoChave sem setor, conversão antiga em CartaoApontamento.tsx:94): cartão próprio.
 - 2026-11-14 21:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-124.md 5e69bde913b6a8973ef4df45cb1d766a61e323bb9ed77a74fd9ce6bc0db7bb98
+- 2026-11-14 21:44: E4.132 delta do QA do K-337 aprovado (qa-engineer-81, 0d84258d, revisado 5ab1c63e): A3 resolvido, 9 mutantes mortos, CI do head verde; A2 (servidor) e A4 (tipo FiltroFluxoChave sem setor) recomendados. Falta só o E4.134 (fechar o A9 do review).
+- 2026-11-14 21:46: brief selado docs/briefs/097-resumo-filtro-time-node-backend-44.md 389535426ba8e0d6fe546a0b7904236abeadc4e70d7675e06a2b3fc5b401f161
+- 2026-11-14 21:46: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-55.md 1683b2809915b171f7bf2ff25cb618bd597ee904a3ff01e82e01e8e9ddc1572b
+- 2026-11-14 21:46: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-56.md 2e66545156c4f14535bf005947588a4376bf351815ce753990212217078cd647
+- 2026-11-14 21:46: E4.134 A9 do review do K-337 fechado (tech-lead-124, 61e15ee0, ponta d04d6382): K-337 servidor e web com review, QA, segurança e UX aprovados; CI verde no código 5ab1c63e. PR do K-337 a preparar. E4.130 K-336 cobertura (react-frontend-54, 220f57c3): 4 ramos cobertos, código morto removido, web 100% local; CI a conferir. Delegados E4.135 (K-335), E4.136 (K-341 develop), E4.137 (K-334 develop); E3.29 do 087 (K-215 servidor develop).
