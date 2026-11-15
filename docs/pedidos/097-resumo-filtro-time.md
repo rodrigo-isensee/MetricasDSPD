@@ -192,6 +192,9 @@
 - E4.159 (tech-lead): delta do review do K-336 depois do merge com o K-335, da reconciliação de tipos e do e2e com o Setor (f054d450, CI verde).
 - E4.160 (qa-engineer): delta do QA do K-336, no mesmo head.
 - E4.161 (react-frontend): K-336 (PR 439) traz a develop na fila serializada (rodada 2), depois do merge do D1a.
+- E4.162 (react-frontend): K-341 traz a develop.
+- E4.163 (react-frontend): K-334 traz a develop.
+- E4.164 (react-frontend): K-344 traz a develop.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1064,3 +1067,6 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 07:34: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-63.md ff42458d80a61f8e44219950683bdfa20c59f39f1be52ccf29bfdbe5cc5911b9
 - 2026-11-15 07:36: E4.161 K-336 trouxe a develop (5dc0dc27): conflito só no CHANGELOG; tsc limpo. Rodada 2 da fila serializada liberada ao assistente.
 - 2026-11-15 07:55: PR 439 (K-336) mesclado pelo assistente (squash travado em 5dc0dc27, CI verde). Filtro Setor completo na develop: K-335, K-336 e K-337.
+- 2026-11-15 10:42: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-64.md 2658e8768284602afe49164a3c662cb0054a0335f1fc8d26de47ca754692cd7b
+- 2026-11-15 10:42: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-65.md c278503be4f03c0efba6f4abe29d6bbff221544ba1a3ab71937f888e152fb846
+- 2026-11-15 10:43: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-66.md 847c0adafaad8e20fd26230774d02ed577e0ac4db2bf4b94b484480194cfb442

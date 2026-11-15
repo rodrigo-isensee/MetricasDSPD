@@ -366,6 +366,7 @@
 - E3.327 (node-backend): D1b traz a develop.
 - E3.328 (tech-lead): delta do review do D1b (04cc9c9b).
 - E3.329 (qa-engineer): delta do QA do D1b (04cc9c9b).
+- E3.330 (node-backend): K-348, K-352, K-353.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -420,6 +421,8 @@ DECISÃO DO DONO (2026-11-15 08:49): "L18 (lista da manhã), dono em 15/11, à p
 DECISÃO DO DONO (2026-11-15 08:51): "Rótulo, dono em 15/11 (pergunta 4 da rodada uma a uma): "A" = não aplicar o afrouxa-regra em nenhum PR deste projeto (442, 445 e 446 não tocam regra nem .github/)." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (pergunta 5 da rodada uma a uma): "A" = decidir por tipo de demanda: cada tipo só publica a divisão por tamanho se ele mesmo tiver tamanho declarado. Ajuste pequeno no O8 depois do merge do 442 (cartão K-359)." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o próprio dono quem mesclou 445 (S1), 446 (K-355) e 449 (K-349) às 12:50-12:51 UTC; não houve falha do assistente. Os portões que faltavam (review do delta do S1) seguem e o resultado fica registrado." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 10:39): "Dono em 15/11: "Pode fazer as melhorias a meta é até amanhã tudo acabado". Leitura do Jarvis (recibo pendente de confirmação): fazer os cartões de melhoria recomendados (operacionais, sustentação e Apontamento) e as métricas S5, S6, S7 e S11 depois do D1b, com prazo 16/11; fora: O14, O15, O18 e O24 (campos no quadro, WS1 de pessoas), O22 (sem fonte por privacidade) e EI_SUST (cálculo a definir com o dono)." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 10:40): "Dono em 15/11, depois do recibo das melhorias: "Computador está livre pra você". Lido como: siga o recibo (melhorias, S5 a S11 depois do D1b, meta 16/11) e use a máquina sem o limite de 4 agentes da noite; vale o teto adaptativo da R-TETO (memória livre) e as tarefas pesadas uma por vez." · atributos: confere=rapido; forge=0.47.0
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
