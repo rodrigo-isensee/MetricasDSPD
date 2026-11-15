@@ -199,6 +199,7 @@
 - E4.166 (qa-engineer): delta do QA do K-341 depois do merge da develop (33624472).
 - E4.167 (tech-lead): delta do review do K-334 depois do merge da develop (30a1b2da).
 - E4.168 (qa-engineer): delta do QA do K-334 depois do merge da develop (30a1b2da).
+- E4.169 (react-frontend): K-341 (PR 454) traz a develop de novo.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1080,3 +1081,4 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 10:52: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-88.md 19773bdf6c1a9347ccf794e41f7c2e4a58571525a528910f093777db50799fad
 - 2026-11-15 10:56: K-334: review (3fce6d93) e QA (2f811e44) revalidados depois do merge da develop, aprovados; PR pedido ao assistente (k334-abrir-pr.txt). K-341: QA revalidado (5003a3e6), review em andamento. K-344 voltou a conflitar com a develop (c701c423); traz a develop depois do merge do K-334.
 - 2026-11-15 10:57: K-341: review do delta aprovado (244797a0, A4 recomendado) e QA (5003a3e6); head 77a00910; PR pedido ao assistente (k341-abrir-pr.txt).
+- 2026-11-15 11:08: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-67.md 30e7cdc318124976edf18a0a9340fa13295986a675f21581102536945b23de3a

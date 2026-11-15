@@ -29,12 +29,15 @@
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
+- E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
+- E5.4 (qa-engineer): delta do QA do O12 depois do conserto do e2e (a021a14b).
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 
 ## Decisões
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-15 10:44): "recibo confirmado: "Computador está livre pra você" (resposta ao recibo das melhorias; pedido literal do dono: "Pode fazer as melhorias a meta é até amanhã tudo acabado")" · atributos: confere=rapido; forge=0.47.0
+PERGUNTA AO DONO (2026-11-15 11:05): "P1 (D2): quais valores de fluxo do chamado seguem o PROC (SSVO)? Recomendação: os três de agosto (INCIDENTES -DSPD SSVO, PROBLEMAS - DSPD SSVO, PEQUENAS MELHORIAS - DSPD - SSSC); SSVO - INCIDENTE e DSPD SSVO MELHORIAS/PROJETOS de fora até confirmar."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -54,3 +57,6 @@ DECISÃO DO DONO (2026-11-15 10:44): "recibo confirmado: "Computador está livre
 - 2026-11-15 11:00: entrega conferida 07c534d6a0002eaadbc314df540d3a52dfccabec
 - 2026-11-15 11:03: brief selado docs/briefs/105-melhorias-15-11-node-backend-5.md 150eb6b9573c522de4a400d54224460528b3f8551203dadbf49f73f882b899e8
 - 2026-11-15 11:03: E6.1 D2 (S5, S6, S7) delegado ao node-backend na branch feature/099-d2-motivos-sust, criada da feature/099-d1b-dominios (PR 452), worktree 052c.
+- 2026-11-15 11:05: E6.1 D2 parou antes de codar: faltam regras do dono. Perguntas ao dono, uma a uma: P1 quais fluxos são SSVO (PROC); P2 de-para dos motivos de encerramento duvidosos; P3 L11, valor sem par vira outro. O time decide (técnico): S5 risco de estouro n=0 com nota; base só SSVO com nota dos fora; S7 sem separar Não de vazio, com nota. ERRO-JARVIS: o brief citou L15 a L20 como se L10 e L11 estivessem respondidas.
+- 2026-11-15 11:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-2.md 037933993d12be34666233745d20a0ab93a1b2582e44da29fa1b6e2bd9b64233
+- 2026-11-15 11:08: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-2.md f45ccf0f9d1bf2201b54fac36dfade8b4e583d78ccd852502b33902ced63227f
