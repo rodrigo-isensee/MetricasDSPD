@@ -315,6 +315,7 @@
 - E3.276 (node-backend): D1a (PR 444) traz a develop de novo; PR DIRTY.
 - E3.277 (node-backend): O20 (PR 440) traz a develop de novo; PR DIRTY.
 - E3.278 (tech-lead): delta do review do O20 depois do merge da develop com conflito em indice.ts (d24cff16, CI verde): colMap de dois níveis do O20 com o setorDoQuadro do K-335.
+- E3.279 (qa-engineer): delta do QA do O20 depois do merge da develop com conflito em indice.ts (ponta fe274607; código d24cff16, CI verde).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1327,3 +1328,6 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 01:07: E3.277 O20 trouxe a develop de novo (d24cff16): conflito em código de produção, indice.ts, junção do colMap de dois níveis do O20 com o setorDoQuadro do K-335; 41 testes de o20 e setor verdes. PR 440 segurado: delta do review antes do merge, com o CI do head concluído.
 - 2026-11-15 01:32: O20 (d24cff16): CI verde (run 43675365131). Próximo passo, não iniciado por limite de uso: delta do review do conflito em indice.ts (colMap do O20 com setorDoQuadro do K-335); depois liberar o PR 440.
 - 2026-11-15 02:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-147.md 3a2b7add75eee51ea9e850f3b2c96c6e4db60ef4cde0e8563baca5f17069d99e
+- 2026-11-15 02:24: E3.278 delta do review do O20 aprovado (fe274607, revisado em d24cff16): a junção em indice.ts manteve os dois comportamentos; dois mutantes na junção mortos; 41 testes. O forge-check pr acusa também o parecer de QA desatualizado (indice.ts mudou): E3.279 ao QA.
+- 2026-11-15 02:25: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-84.md 36b39ffecb795df7bc7590ab2f778d2a15a35c11149243f98b89cb05ff447bfe
+- 2026-11-15 02:27: E3.279 delta do QA do O20 aprovado (bfbe6893, testado em d24cff16): mutante na junção morto. O20 com portões completos; forge-check pr só acusa a conferência (regra 27a e 2a); sem conflito com a develop. PR 440 liberado (arquivo para o assistente, que está parado por limite de uso).
