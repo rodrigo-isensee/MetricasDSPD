@@ -34,6 +34,7 @@
 - E3.1 (react-frontend): K-362: teste do destino do item O12 da faixa de atenção.
 - E3.2 (tech-lead): review do K-362.
 - E3.3 (qa-engineer): QA do K-362.
+- E3.4 (react-frontend): K-329: Catálogo com 62 métricas no parágrafo e contador N de 65 linhas (decisão 30a do dono).
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -94,3 +95,5 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:33: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-4.md 7f00595ef6ced936c72e623e3f7f112a6d917aaa45ace5633aa0b6bd68df5e7b
 - 2026-11-15 11:33: E5.5 O12 trouxe a develop (6e9e7a79), só CHANGELOG; forge-check pr acusa só a conferência; CI em vigia para liberar o 451. E1.7 recomendados trouxeram a develop (91043934) com o d2 por tipo; deltas E1.8/E1.9 selados.
 - 2026-11-15 11:34: K-362: review (a439de9f) e QA (d414d491) aprovados em b95bf1f9; PR pedido ao assistente (k362-abrir-pr.txt).
+- 2026-11-15 11:39: brief selado docs/briefs/105-melhorias-15-11-react-frontend-3.md 9963b2f1e2b268683c7ff6f35dcead64829d2e7a997995468aa15ccaa7d6474a
+- 2026-11-15 11:39: E3.4 K-329 (Catálogo, decisão 30a do dono) delegado ao react-frontend (041b).
