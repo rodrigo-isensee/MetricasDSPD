@@ -351,6 +351,9 @@
 - E3.312 (tech-lead): delta do review do O12 depois do merge da develop com O16 e O8 (77191300).
 - E3.313 (qa-engineer): delta do QA do O12, no mesmo head.
 - E3.314 (node-backend): K-359, L24 (a) do dono: O8 decide a divisão por tamanho por tipo de demanda.
+- E3.315 (tech-lead): review do K-359 (d9450ed3).
+- E3.316 (qa-engineer): QA do K-359 no mesmo head.
+- E3.317 (react-frontend): O12: teste web de origem.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1443,3 +1446,8 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-93.md ba233bf34c77194c9ebdd0041ab6f6c28b7b265bd81d5c630ceea0d2b350120f
 - 2026-11-15 09:33: O12 trouxe a develop (77191300): 6 conflitos de listas juntados; .pg conferidos por leitura. Conferência acusa e2e/tests/b12-fluxo.spec.ts e sustentacao-no-operacional.spec.ts fora do escopo declarado: são do commit f2c61454 do próprio O12, já revisado (regra 27a/2a). Deltas E3.312/E3.313 selados (041/041b), esperam o CI.
 - 2026-11-15 09:37: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-87.md 16f68d5cea0b1c21fe5fad2c37f8d8df2581615b87cb88768b484f8a98f1252f
+- 2026-11-15 09:39: entrega conferida d9450ed3d024aa0d7ff1cbe16618d6fb7835149a
+- 2026-11-15 09:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-158.md 0ab41c6a3ec11053ccef8b81e7d872d8de91b586f100cb72b4f873ebf14199bf
+- 2026-11-15 09:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-94.md 02e9686c9cd9dfdbc5fd7b4edfcd94febdae332c9dc65f69454c08f804527b87
+- 2026-11-15 09:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-33.md e5dc4f49b8e66493770dad1c34d3874a8df684a622e6149d7258aef338b265e2
+- 2026-11-15 09:42: O12 (77191300) vermelho no job testes: web origem.test.tsx:157 espera 7 cartões sem dado real e vê 6 (O8, O12, O16 reais). E3.317 delegado ao react-frontend.
