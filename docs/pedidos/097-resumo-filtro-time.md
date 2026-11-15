@@ -168,6 +168,10 @@
 - E4.135 (node-backend): K-335, L10b do plano 097-plano-e5-e7: o filtro Setor recorta as métricas do fluxo pelo quadro atual do card (resultado da C5: 0 cards mudaram de quadro); na feature/097-k335-setor-fluxo, da develop.
 - E4.136 (react-frontend): K-341, trazer a develop (com o K-324 A+B e a E4.72 já em squash) para a fix/k341-sem-projeto-fixo e commitar a revisão de UX da volta.
 - E4.137 (react-frontend): K-334, trazer a develop (com o K-324 A+B e C) para a fix/k334-recolhido-erro.
+- E4.138 (react-frontend): K-341, prettier em web/src/features/apontamento/sem-projeto-fixo.test.tsx (CI rapida vermelho no head 24620180).
+- E4.139 (tech-lead): review do K-336 (feature/097-k336-setor-tela, 220f57c3, CI verde).
+- E4.140 (qa-engineer): QA do K-336, no mesmo head.
+- E4.141 (ux-designer): revisão de UX do K-336 implementado, parecer sem commit.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -982,3 +986,8 @@ DECISÃO DO DONO (2026-11-14 21:45): Consulta C5 rodada pelo assistente do app a
 - 2026-11-14 21:46: E4.134 A9 do review do K-337 fechado (tech-lead-124, 61e15ee0, ponta d04d6382): K-337 servidor e web com review, QA, segurança e UX aprovados; CI verde no código 5ab1c63e. PR do K-337 a preparar. E4.130 K-336 cobertura (react-frontend-54, 220f57c3): 4 ramos cobertos, código morto removido, web 100% local; CI a conferir. Delegados E4.135 (K-335), E4.136 (K-341 develop), E4.137 (K-334 develop); E3.29 do 087 (K-215 servidor develop).
 - 2026-11-14 21:49: E4.137 K-334 com a develop (react-frontend-56, 5f90f271): conflitos com o K-324 C resolvidos (botão do C mantido, role=status condicional ao erro, texto Q-2), pareceres do K-324 da develop; 43 testes, tsc limpo; CI na fila. Deltas a delegar com o CI verde.
 - 2026-11-14 21:50: E4.136 K-341 com a develop (react-frontend-55, 24620180): conflitos só em pareceres e CHANGELOG; revisão de UX da volta commitada; 252 testes, tsc limpo. O último CI da branch (e51c38c1, run 43631585392) tinha falhado; o Jarvis acompanha o CI do head novo antes dos deltas.
+- 2026-11-14 22:03: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-57.md c1a5c61e9a9556abeabce6d0a08cd148c4e68ed50391dde2b66c1039b1592b59
+- 2026-11-14 22:03: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-125.md e081b3bb2064b07732d125f7a6f07057a8d63ae5b2c04e2e0217e9ba74765eba
+- 2026-11-14 22:03: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-82.md 1ac94e2496ef8652fe56a22b27043784b6926b4a0135488842fa0939845b0fe2
+- 2026-11-14 22:03: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-28.md 259dc50f0bcb2b3f97974ce8aaaa99cd64631cab020ba526d947acbe46b81757
+- 2026-11-14 22:04: CI das branches (consulta do Jarvis): K-341 24620180 vermelho só no format:check de sem-projeto-fixo.test.tsx (E4.138); K-334 5f90f271 verde; K-336 220f57c3 verde; K-215 servidor d5abb4ea verde. Delegados E4.138 (K-341 prettier), E4.139 a E4.141 (review, QA e UX do K-336) e E3.31 do 087 (revalidar o review do K-215 servidor).
