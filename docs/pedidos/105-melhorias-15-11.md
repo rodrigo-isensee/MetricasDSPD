@@ -56,6 +56,8 @@
 - E3.20 (ux-designer): delta ux-designer do K-361 (9183853f).
 - E3.21 (tech-lead): Commit da atualização do parecer de UX do K-361.
 - E3.22 (react-frontend): K-363 (CA-19 instável) e K-364 (legenda de Barras sem série vazia).
+- E3.23 (tech-lead): tech-lead do K-363 e K-364.
+- E3.24 (qa-engineer): qa-engineer do K-363 e K-364.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -83,6 +85,7 @@
 - E7.9 (security-engineer): security-engineer do O24 (79b4b442).
 - E7.10 (ux-designer): ux-designer do O24 (79b4b442).
 - E7.11 (ux-designer): UX do cartão O15 com dado real (contagem nula abaixo de 20, bugsSemFase).
+- E7.12 (react-frontend): Cartão O15 pela especificação docs/ux/105-o15-cartao.md.
 
 ## Decisões
 
@@ -222,3 +225,8 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:08: entrega conferida 248e81556881cb3a771c4a3907444d0c3ef393eb
 - 2026-11-15 13:08: brief selado docs/briefs/105-melhorias-15-11-ux-designer-6.md 2228e2b4cb68699cd05b724117d6f39803945d90b0680834762c78e2bfbc16bc
 - 2026-11-15 13:08: E7.5 O15 entregue (248e8155) e conferido: tabela aprovada no domínio, projeção de fase_deteccao sem sobrescrever histórico, contagem nula abaixo de 20, bugsSemFase; contrato incompatível registrado (ratificar no review). Decisão técnica do time: bug aberto antes da primeira transição do pai usa a coluna inicial do pai (segue a regra do dono). Conflito previsto com o O18 nos testes de exemplo de sem dado real (O15 e O18 trocados): resolver no merge com O14. E7.11 UX do cartão O15 disparado. Tarefas do dono depois do merge: bm:ref-sync e bm:projetar.
+- 2026-11-15 13:09: D1b CI verde em 40673366; 452 liberado ao assistente (fila14-452.txt: ready, update-branch, CI verde, merge travado).
+- 2026-11-15 13:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-14.md 98b891a4916cf45495a7a822e00265bf86bdbfa5c00920dbf02166193fc82710
+- 2026-11-15 13:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-12.md 941c04767723d5c8d93ade817a36da80473e4904b797100d8a99652b4bd7a974
+- 2026-11-15 13:10: brief selado docs/briefs/105-melhorias-15-11-react-frontend-9.md bd2f21fb91c85202008dfa3564e18b4360c16756b860dafdd65938c2bda8246b
+- 2026-11-15 13:10: K-363/K-364 CI verde; E3.23 e E3.24 disparados. E7.11 UX do cartão O15 entregue (CA-1 a CA-11); E7.12 cartão O15 delegado ao react-frontend na mesma branch.
