@@ -338,6 +338,7 @@
 - E3.299 (tech-lead): delta do review do S1 com a L18 (df350161).
 - E3.300 (qa-engineer): delta do QA do S1 desde o parecer antigo (a49acdfc), com o fix A1 e a L18, no mesmo head.
 - E3.301 (node-backend): O12 traz a develop na fila serializada (rodada 6), depois do merge do S1.
+- E3.302 (node-backend): S1 (PR 445) traz a develop na fila serializada (rodada 5), depois do merge do O8.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1404,3 +1405,5 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 08:55: K-356: QA (74261066) e review (9670b8b8) aprovados; A1 recomendado (comentário do P5). Melhoria vista do review: QA e review mutaram na mesma worktree 052f (o QA saiu da 052h reservada); vai à retrospectiva como dado. S1: L18 entregue (df350161), conferida; deltas de review (E3.299) e QA (E3.300) selados, esperam o CI.
 - 2026-11-15 09:00: O8: deltas de review (592e9c12) e QA (5da70205) aprovados sobre 2c2b1b3f, sem achado novo; forge-check pr aprovado no head 64525904. Aguarda o CI desse head para liberar o 442. S1: deltas E3.299 e E3.300 disparados com o CI de df350161 verde.
 - 2026-11-15 09:04: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-82.md 16d41b063eb4872be2a91e9babc315cde529bdee12207f53273c1fef95992c7b
+- 2026-11-15 09:05: S1: deltas de review (702b7adc) e QA (734e4d8c) aprovados sobre df350161 com a L18, sem achado novo; testes web e e2e de 503 seguem válidos. Head b090c764. Rodada 5 depois do merge do 442: traz a develop.
+- 2026-11-15 09:05: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-83.md d2f5cec4e7a2bb5e35865080e2fadfda4664ae5a38ba82df35d3cb88cd3fa0fe
