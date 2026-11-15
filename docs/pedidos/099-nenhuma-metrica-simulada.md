@@ -1451,3 +1451,6 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-94.md 02e9686c9cd9dfdbc5fd7b4edfcd94febdae332c9dc65f69454c08f804527b87
 - 2026-11-15 09:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-react-frontend-33.md e5dc4f49b8e66493770dad1c34d3874a8df684a622e6149d7258aef338b265e2
 - 2026-11-15 09:42: O12 (77191300) vermelho no job testes: web origem.test.tsx:157 espera 7 cartões sem dado real e vê 6 (O8, O12, O16 reais). E3.317 delegado ao react-frontend.
+- 2026-11-15 09:44: O12: E3.317 entregue (cf3bc54d): origem.test.tsx deriva o esperado da lista de origem real (n === esperado). Conferência segue acusando só os e2e do commit f2c61454 (regra 27a/2a). Deltas E3.312/E3.313 depois do CI desse head.
+- 2026-11-15 09:49: K-359: review aprovado (411001ba). A1 (UX do tipo sem tamanho na tela) vira K-361. A2: tiposComTamanho olha a base inteira e não a janela; um tipo com tamanho só fora da janela publicaria tudo em Sem tamanho, o que a L24 (a) quer evitar; volta ao autor antes do PR, junto com o QA.
+- 2026-11-15 09:51: K-359: QA aprovado (44416ed6), 5 de 5 mutantes mortos; A1 de UX igual ao do review (K-361). O12: CI verde em cf3bc54d; deltas E3.312 e E3.313 disparados.
