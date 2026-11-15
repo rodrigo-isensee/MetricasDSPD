@@ -55,6 +55,8 @@
 - E2.23 (react-frontend): K-126 (PR 432) traz a develop de novo depois do merge do 433 (K-347); PR DIRTY.
 - E2.24 (react-frontend): K-126 (PR 432), CI vermelho em web/src/features/apontamento/vazio-e-mapa.test.tsx:217 (CA-11 do K-303): o mapa diário não renderizou nenhuma linha (sem rowheader) depois do merge da develop.
 - E2.25 (react-frontend): K-355, corrida nos testes da aba Apontamento (ler o mapa diário logo depois do estado vazio); corrigir os casos achados.
+- E2.26 (tech-lead): review do K-355 (classe T, 28cdeb60).
+- E2.27 (qa-engineer): QA do K-355 no mesmo head (CLAUDE.md: todo desenvolvimento passa pelo QA).
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -139,3 +141,6 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-15 00:40: E2.24 K-126 (fea7c95b): a falha era teste instável, não regressão: o CA-11 de vazio-e-mapa.test.tsx lia as linhas antes de o cartão do mapa sair do carregando, sob a carga da cobertura (o mesmo head passou no push e falhou no pull_request). O teste ganhou a espera pelo mapa, sem tirar asserção. PR 432 liberado de novo. Candidata a cartão: outros testes da aba Apontamento podem ter a mesma corrida.
 - 2026-11-15 08:06: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-13.md d5328864bc888c4e7da37fb5ebab8fadf9e1d45171889bc9c28e09c3de22c790
 - 2026-11-15 08:06: E2.25 K-355 delegado ao react-frontend na worktree 056, branch fix/037-k355-corrida-testes, enquanto o O16 espera o CI.
+- 2026-11-15 08:12: entrega conferida 28cdeb60ba75108ef5fe42d343b083dc203b5831
+- 2026-11-15 08:12: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-16.md 3fcb90976c67d283564d3e84712831c4bba827bbee097db0bf4dbf528235d9e3
+- 2026-11-15 08:12: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-14.md a9e09dbef495b20203fabb0299c281d8684edbbe5025ee424f4dfe4e36117d93
