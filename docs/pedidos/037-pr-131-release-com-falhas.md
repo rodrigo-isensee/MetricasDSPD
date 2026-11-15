@@ -53,6 +53,7 @@
 - E2.21 (tech-lead): K-126, regravar o parecer de review com a ferramenta Write para registrar a autoria, e delta da junção com a develop.
 - E2.22 (react-frontend): K-126 (PR 432) traz a develop depois do merge do 430; o PR ficou DIRTY.
 - E2.23 (react-frontend): K-126 (PR 432) traz a develop de novo depois do merge do 433 (K-347); PR DIRTY.
+- E2.24 (react-frontend): K-126 (PR 432), CI vermelho em web/src/features/apontamento/vazio-e-mapa.test.tsx:217 (CA-11 do K-303): o mapa diário não renderizou nenhuma linha (sem rowheader) depois do merge da develop.
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -132,3 +133,6 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 22:58: E2.22 K-126 trouxe a develop (e2ff7cfb): conflito só no CHANGELOG, as duas linhas mantidas; 46 testes do mock. PR 432 saiu de DIRTY; mesclar com o CI do head verde (os portões não mudam: só o CHANGELOG mudou).
 - 2026-11-15 00:14: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-11.md 3cb256fe61b9ebb4e18fa24315db8ddd3e9f0587127369e1444a717823ea3fe5
 - 2026-11-15 00:16: E2.23 K-126 trouxe a develop de novo (3b8add93): conflito só no CHANGELOG, as duas linhas mantidas. PR 432 liberado ao assistente com o CI desse head verde.
+- 2026-11-15 00:37: PR 432 (K-126) tirado da fila pelo assistente: o job testes falhou em vazio-e-mapa.test.tsx:217 (CA-11 do K-303), o mapa diário sem nenhuma linha; 1703 de 1704 passaram. E2.24 ao react-frontend para achar a causa (efeito do K-126, regressão ou interação com a develop).
+- 2026-11-15 00:37: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-12.md 07e08dc587d6475bb3a9bfd4617a131f0b70e0ee52a5466976eebeb9d70180b3
+- 2026-11-15 00:40: E2.24 K-126 (fea7c95b): a falha era teste instável, não regressão: o CA-11 de vazio-e-mapa.test.tsx lia as linhas antes de o cartão do mapa sair do carregando, sob a carga da cobertura (o mesmo head passou no push e falhou no pull_request). O teste ganhou a espera pelo mapa, sem tirar asserção. PR 432 liberado de novo. Candidata a cartão: outros testes da aba Apontamento podem ter a mesma corrida.
