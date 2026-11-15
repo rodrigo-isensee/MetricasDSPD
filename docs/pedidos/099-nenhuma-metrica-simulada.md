@@ -356,6 +356,8 @@
 - E3.317 (react-frontend): O12: teste web de origem.
 - E3.318 (node-backend): K-356 (PR 447) traz a develop; PR em conflito.
 - E3.319 (node-backend): K-359, A2 do review.
+- E3.320 (tech-lead): delta do review do K-359 (A2).
+- E3.321 (qa-engineer): delta do QA do K-359 (A2).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1462,3 +1464,7 @@ DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o própr
 - 2026-11-15 09:54: S1 (445, já mesclado pelo dono em eaed1ec6): review do delta aprovado depois (ed08aa31), sem achado novo; QA idem (e6126d42). Os pareceres revalidados estão só na branch recriada; vão à develop num PR de docs na fila. Melhoria vista do review: brief com Revisar-sha velho quando a ponta muda antes da delegação (dado para a retrospectiva).
 - 2026-11-15 09:54: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-89.md b610d594d96df3ee4df8c6fc29c55c99b371d58598253424e6561731047f9581
 - 2026-11-15 09:55: O12: QA do delta aprovado (685b1938) em cf3bc54d, mutante morto; A2 (sufixo Z) segue recomendado. Review do delta em andamento. K-359 A2 delegado (E3.319). Dado para a retrospectiva: o pedido 099 está tão grande que cada brief novo exige cortar o Entregar a uma linha para caber no teto de 10000.
+- 2026-11-15 09:57: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-159.md 742fedac71560f97abfd07b96f393e4fbc5edbcb9651587a543e84d65600e5fe
+- 2026-11-15 09:57: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-95.md a8fcb7c589c772d08d45e134e3fc2485caa3f4ca886081a6763b5a5d5d32ae6c
+- 2026-11-15 09:57: entrega conferida 975af812f5c5d28070058f832c8a8da7fa7d1cd9
+- 2026-11-15 09:58: O12: review do delta aprovado (90f4b198) em cf3bc54d; QA idem. A develop andou (S1, K-355, K-349 mesclados pelo dono) e o O12 voltou a conflitar: traz a develop de novo depois do merge do 447 (K-356). K-359 A2 entregue (975af812) e conferido; deltas E3.320/E3.321 selados.
