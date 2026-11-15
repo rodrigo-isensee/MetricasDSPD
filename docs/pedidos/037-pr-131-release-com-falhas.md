@@ -48,6 +48,7 @@
 - E2.16 (react-frontend): volta 2 do K-126: cobrir os ramos do catch para valor que não é Error em nucleoMock.worker.ts (A3 do review e A2 do QA, cobertura de branches do web abaixo de 100%).
 - E2.17 (tech-lead): delta do review do K-126 depois da volta 2 (d689264f, CI verde).
 - E2.18 (qa-engineer): delta do QA do K-126 depois da volta 2 (d689264f, CI verde).
+- E2.19 (tech-lead): corpo e comando do PR do K-126 (fix/k126-worker-mock, review e QA aprovados no código da volta 2) e dos PRs do K-344 (fix/k344-recolhido-foco, portões completos) e do K-347 (fix/k347-log-5xx-sem-erro-cru, ainda sem portões: só o corpo marcado) para o assistente do app.
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -115,3 +116,6 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 17:44: E2.16 volta 2 do K-126 entregue (react-frontend-8, d689264f): teste do valor não-Error no invólucro, nucleoMock.worker.ts com 100% de branches; CI na fila (run 43639000021), o Jarvis acompanha. Deltas de review e QA depois do CI verde.
 - 2026-11-14 21:28: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-13.md 3eef7433b8eef18832a106d4fd0b0073ec36be1e21733a70e2b9e1bb89c05364
 - 2026-11-14 21:28: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-13.md 20481b9dfd129fb11252a368186c846cb28b142728bb693a37d9cb5f302d1804
+- 2026-11-14 21:30: E2.18 delta do QA do K-126 aprovado (qa-engineer-13, 6ba02aa1, revisado d689264f): A2 resolvido, M11 morto, CI verde. Falta o delta do review E2.17.
+- 2026-11-14 21:33: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-14.md 245afe81af89b484249b673859b49b97c94c5ac4d4ff377689a629879306ec9a
+- 2026-11-14 21:33: E2.17 delta do review do K-126 aprovado (tech-lead-13, 988afa9c, ponta e3048a5b, revisado d689264f): só o teste novo, branches 100%, W5 e W6 mortos, CI verde. K-126 com review e QA aprovados. E2.19 ao tech-lead: corpos e comandos dos PRs do K-126, K-344 e K-347.
