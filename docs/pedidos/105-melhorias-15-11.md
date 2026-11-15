@@ -62,6 +62,21 @@
 - E3.25 (react-frontend): K-364 volta 1: teste da série só com zero (A1 bloqueante do QA) e do padrão recalculado (A2 do review).
 - E3.26 (tech-lead): delta tech-lead do K-363 e K-364 (ee8d42c8).
 - E3.27 (qa-engineer): delta qa-engineer do K-363 e K-364 (ee8d42c8).
+- E3.28 (react-frontend): traz a develop (feature/105-k361-o8-sem-tamanho).
+- E3.29 (tech-lead): integração: CHANGELOG das quatro branches.
+- E3.30 (node-backend): K-354: recomendados do D1a e do D1b.
+- E3.31 (react-frontend): K-351: texto do S1 sobre tempo útil e corrido.
+- E3.32 (tech-lead): tech-lead do K-354 (e55be58e).
+- E3.33 (qa-engineer): qa-engineer do K-354 (e55be58e).
+- E3.34 (node-backend): K-360: consulta do O20 com dois quadros.
+- E3.35 (tech-lead): tech-lead do K-351 (8a576277).
+- E3.36 (qa-engineer): qa-engineer do K-351 (8a576277).
+- E3.37 (ux-designer): revisão de UX do K-351 (8a576277).
+- E3.38 (tech-lead): K-363/K-364: traz a develop (CHANGELOG).
+- E3.39 (react-frontend): K-351: textos da revisão de UX.
+- E3.40 (tech-lead): tech-lead: K-351 revalida o delta (374589e9).
+- E3.41 (qa-engineer): qa-engineer: K-351 revalida o delta (374589e9).
+- E3.42 (software-architect): K-367: GRANT da view de transição canônica.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -79,6 +94,8 @@
 - E6.9 (tech-lead): delta do review do D2 (8c494dcb).
 - E6.10 (qa-engineer): delta do QA do D2 (8c494dcb).
 - E6.11 (node-backend): D2 traz a develop (com o D1b mesclado) e corrige o A5 de docs/api.
+- E6.12 (tech-lead): D2: revalida o parecer depois da develop.
+- E6.13 (qa-engineer): D2: revalida o parecer depois da develop.
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
@@ -95,6 +112,22 @@
 - E7.14 (tech-lead): tech-lead do O18 (f7e6a76a).
 - E7.15 (qa-engineer): qa-engineer do O18 (f7e6a76a).
 - E7.16 (node-backend): CI do O15 (d8803179): cobertura do server e dois testes pg.
+- E7.17 (node-backend): traz a develop (feature/105-o18-vinculos).
+- E7.18 (react-frontend): O24: textos da revisão de UX.
+- E7.19 (security-engineer): O24: parecer de segurança na branch.
+- E7.20 (node-backend): CI do O15 (cc422df6): cobertura do web e teste pg da versão.
+- E7.21 (ux-designer): O24: revisão de UX do delta de textos.
+- E7.22 (tech-lead): O24: versiona o parecer de UX.
+- E7.23 (tech-lead): O24: revalida o parecer depois dos textos.
+- E7.24 (qa-engineer): O24: revalida o parecer depois dos textos.
+- E7.25 (tech-lead): tech-lead do O15 (d7059234).
+- E7.26 (qa-engineer): qa-engineer do O15 (d7059234).
+- E7.27 (security-engineer): security-engineer do O15 (d7059234).
+- E7.28 (ux-designer): revisão de UX do O15 (d7059234).
+- E7.29 (tech-lead): O15: versiona o parecer de UX.
+- E7.30 (react-frontend): K-365: nota do O15 no estado vazio.
+- E7.31 (node-backend): pilha D2, O15 e O24 sobre o O18.
+- E7.32 (tech-lead): roteiro das cargas depois dos merges.
 
 ## Decisões
 
@@ -114,6 +147,7 @@ DECISÃO DO DONO (2026-11-15 12:36): "Classes de serviço, dono em 15/11: "Nenhu
 DECISÃO DO DONO (2026-11-15 12:37): "O15, dono em 15/11: "A" = publicar o O15 só com os bugs que têm card da demanda (pai) na base (hoje 380 de 3211), com nota de quantos ficaram de fora; abaixo de 20 não publica." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:42): "O18, dono em 15/11: "Os dois" = opção (c): o bug é desta entrega quando ligado a ela por vínculo pai e filho OU relacionado (relative) do BusinessMap; vínculo de bug com bug não conta como entrega." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela coluna para fase proposta em docs/analises/105-o15-o18-o24.md (branch docs/105-analise-o15-o18-o24, d6e6778a), inclusive as escolhas D-1 a D-9 e as regras P-1 (pai Sprint sem fase), P-2 (pai em backlog sem fase, com nota) e P-3 (Aguardando Gmud em Produção); mínimo de 20 por fase." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 14:39): "2026-11-15 T2: pergunta 'a janela de 60 dias de dados limpos recomeça com a classe por etiqueta? a) sim b) não'; dono: "A" (recomeça na troca de critério 105:classe-por-etiqueta)." · atributos: confere=rapido; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -256,3 +290,48 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:28: brief selado docs/briefs/105-melhorias-15-11-node-backend-24.md af4be8e1527541088d4f155952c45df995b6689d94ea7cc4deef0646ca84ab8c
 - 2026-11-15 13:28: O15 vermelho no CI (d8803179): cobertura do server e dois testes pg (contagem do ref-sync com a tabela nova; caso da fase de detecção); E7.16 ao autor.
 - 2026-11-15 13:30: E1.11 recomendados trouxeram a develop (939bce16), só CHANGELOG; forge-check pr só com a conferência; 457 liberado pela regra do fila10 (fila15-457.txt).
+- 2026-11-15 13:34: E7.16 O15 corrigido (cc422df6): cobertura, contagem do ref-sync derivada do arquivo (357 linhas) e erro real na projeção (tipo do parâmetro no INSERT de dim_card_versao). CI em vigia; depois, review, QA e UX. K-364: review do delta aprovado (fd7bf6be). O24: segurança aprovada (A1 recomendado), UX aprovado com ressalvas (pergunta do T2 ao dono).
+- 2026-11-15 13:34: brief selado docs/briefs/105-melhorias-15-11-react-frontend-11.md be0b1bf81681490b1eca75afd371cbb862ac2b9d71151774966ea6f351b5c1b8
+- 2026-11-15 13:34: brief selado docs/briefs/105-melhorias-15-11-node-backend-25.md 5b3c01963caa5ed911bb6373ba729e8bf5418e37cc35534e48a198c17aff837e
+- 2026-11-15 13:36: 2026-11-15: E6.11 D2 trouxe a develop e corrigiu A5 (bc27eae6, CI rodando). E3.27 K-363/K-364 QA delta aprovado (docs/qa/105-k363-k364.md), head 59b90142 em CI. O24 review aprovado (docs/reviews/105-o24.md, 8bff4a92), achados recomendados A1-A5; QA rodando. E3.28 K-361 e E7.17 O18 trazendo a develop.
+- 2026-11-15 13:37: brief selado docs/briefs/105-melhorias-15-11-react-frontend-12.md 853d9f9dac78ee7292461377a0ac7340d29679a2fcd3b8f066ebdb0d3c8589c9
+- 2026-11-15 13:38: brief selado docs/briefs/105-melhorias-15-11-security-engineer-2.md 99f31264c6c966d19cf04c282d4cb1171ffd915499d7197ee62be876013ce03c
+- 2026-11-15 13:42: brief selado docs/briefs/105-melhorias-15-11-node-backend-26.md 64a1a4d753e718980d939551ce7d6e04582e01dc82289868b5788b3eb2eba2ac
+- 2026-11-15 13:44: brief selado docs/briefs/105-melhorias-15-11-ux-designer-7.md d1ffc853a53e2cbddd65b919c3ca646f0a7262e4f4637045adfd06f584c23144
+- 2026-11-15 13:45: brief selado docs/briefs/105-melhorias-15-11-tech-lead-17.md f5d47ececb440ff98f3671c2d816f48592146427329d1682799385abcf2b08b6
+- 2026-11-15 13:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-18.md 9c644bb0798448d0bb30185c6df026762d412d55554a72a7ef95eb05cf7872d2
+- 2026-11-15 13:48: 2026-11-15: K-361 (43d1faac) e K-363/K-364 (59b90142) com CI verde e portões aprovados: PRs pedidos ao assistente (k361-k364-abrir-pr.txt), merge liberado pela regra do fila10. O24: segurança (3e39317b) e UX (a5cd560e) versionados na branch; CI do head rodando. D2 (bc27eae6) CI verde; review e QA revalidam o delta do merge da develop (E6.12, E6.13). O15: E7.20 corrige o CI (cobertura do web e versão O15/O16).
+- 2026-11-15 13:50: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-15.md fc074f668bf7b264155bc44e98d4d62690ebaff308b43fe9e604bc1c27670db0
+- 2026-11-15 13:56: brief selado docs/briefs/105-melhorias-15-11-tech-lead-19.md f3eb46246ecec4282278610ea6014d2d1009b5cedaddba1c2f09226722b7ecc0
+- 2026-11-15 13:58: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-16.md 2d1c2165f28f4bf3b67e515d55e3aaa38c1930c2d4fcd7b162858f91e153135e
+- 2026-11-15 14:02: brief selado docs/briefs/105-melhorias-15-11-tech-lead-20.md 89387eb38aca6dacb1c5343471403134cd1c3213b3e1ed65557baedf3cea3fbb
+- 2026-11-15 14:06: brief selado docs/briefs/105-melhorias-15-11-node-backend-27.md 0b4e806c83fa12c513ecfee2f1580bc76a57fec06deab9c1711d21a5dd8eb359
+- 2026-11-15 14:07: 2026-11-15: E3.29 CHANGELOG das quatro branches resolvido (K-361 0fbcffa8, O18 79493687, D2 60fbd652, O24 d2527c89), sem conflito entre si no CHANGELOG. Conflitos de código entre O18, D2 e O24 (origem.ts, criterios.ts, normalizador/projetor, qa-f6-painel): ordem K-361, O18, depois D2 e O24 trazem a develop pelo time (fila16). Dado de retro: CHANGELOG único gera conflito em toda fila paralela; prettier do CHANGELOG já falha na develop. K-354 iniciado (E3.30).
+- 2026-11-15 14:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-21.md d030e748fe2d05f12b0ed9058c84d780769ee5d802d0bc2925de99f3a069720a
+- 2026-11-15 14:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-17.md e25e77997f2eecff62a407fc3b8cb1b4ba310f009a5b7f34a510bd4855bdcb7e
+- 2026-11-15 14:10: brief selado docs/briefs/105-melhorias-15-11-security-engineer-3.md ed502fbd23f4f2091a6a19ddf665860cbdb0b48e3e9d45b0a00bfc549c9880c8
+- 2026-11-15 14:10: brief selado docs/briefs/105-melhorias-15-11-ux-designer-8.md eb83d8f16fd0966dd848a641dc818520d35eadf9e512cf6e34e9c95ff7dad356
+- 2026-11-15 14:13: 2026-11-15: O15 (d7059234): review aprovado (docs/reviews/105-o15.md, d54a5cc1; A1 recomendado projetor.ts:294 tabela vazia deixa fase velha; PR com teto excedido). UX aprovado com ressalvas (docs/ux/105-revisao-o15.md na worktree 041, sem commit): médio 1 = K-365, nota o15-fora no vazio, tratado como aplicação da decisão A do dono (publicar com nota). QA e segurança rodando.
+- 2026-11-15 14:16: brief selado docs/briefs/105-melhorias-15-11-tech-lead-22.md 2775ac37458d4cbdf0fd0b7e910c69ad0f5089bc73725340adcaadca22dc0267
+- 2026-11-15 14:17: 2026-11-15: K-354 (E3.30, e55be58e): itens 2 a 5 feitos (só testes e CHANGELOG). Item 1 parado: PERGUNTA ao dono: o contador fluxo_multiplo (e sem_agente) conta chamados distintos ou versões do staging no lote (hoje versões; textos dizem chamado)? Fila depois do T2. O15: QA (e5c2ae20) e segurança aprovados; todos os portões aprovados.
+- 2026-11-15 14:20: brief selado docs/briefs/105-melhorias-15-11-react-frontend-13.md 038b73ce5ba301aa075323ad62e740f3f2b695aed5716435cd35e886e4f204f5
+- 2026-11-15 14:25: brief selado docs/briefs/105-melhorias-15-11-react-frontend-14.md 7de2e542d2a31747225e6e6d443c2abc4bed5ed2481223b22484433c8cfea51b
+- 2026-11-15 14:27: brief selado docs/briefs/105-melhorias-15-11-tech-lead-23.md 3fc92088d682bb3ebc2a97cbeae8d233dd672fda79bb35290d8acfade0d589d8
+- 2026-11-15 14:27: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-18.md ac29cce858d024301dc92f3dc4ce5cbc76296636cee7b8db91c8a40ed8b0ffce
+- 2026-11-15 14:28: 2026-11-15: K-351 (E3.31, 8a576277): texto do S1 diz P1 e primeiro atendimento do P2 em horas corridas, o resto em horas úteis; código confere. Dado de retro: o agente tentou git stash (proibido), falhou no sandbox sem dano. K-354: review e QA rodando (E3.32, E3.33).
+- 2026-11-15 14:31: 2026-11-15: K-354 PR 463 aberto (d7f3247b), fila depois do 461. K-365 (E7.30, e7da347c, branch saída do O15): nota o15-fora no vazio do O15, só para o O15; CI rodando. Plano: depois do O18 na develop, a branch do O15 recebe a develop e o K-365 juntos e passa por uma revalidação única (review, QA, UX) antes do PR.
+- 2026-11-15 14:34: brief selado docs/briefs/105-melhorias-15-11-node-backend-28.md 16996deeecb1faf8710e3a662cab7d18b486f6699c8b837f39e7709a5cf0f42a
+- 2026-11-15 14:39: 2026-11-15: K-360 pronto sem código: consulta na base real vazia (cada uma das 50 equipes está em um quadro só). Achados da consulta: K-367 (vw_transicao_canonica sem GRANT) e K-368 (140 colunas com tipo_coluna nulo, apoio ao WS1).
+- 2026-11-15 14:39: brief selado docs/briefs/105-melhorias-15-11-tech-lead-24.md 54757f076f068d29f1929682cf5b464ba66fccba8914f2029913ef036f8eb696
+- 2026-11-15 14:39: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-19.md 47e53bf10556c9797c07f1293fe09d5c1e2a0ba727bbf72c1c204e206e68b7d5
+- 2026-11-15 14:39: brief selado docs/briefs/105-melhorias-15-11-ux-designer-9.md de4ca6b1c1a8b1ff1b11d18a716d4e7de417b71e355044ca27bde55139698065
+- 2026-11-15 14:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-25.md d9b8f70fa455129a6801b95d75bb0ce0ec110eae90b434176d20202fbebc41b9
+- 2026-11-15 14:42: brief selado docs/briefs/105-melhorias-15-11-react-frontend-15.md 9ed34387217c933a841b179620c134c24b7e353780eed18d364e14b5708dfb9d
+- 2026-11-15 14:44: brief selado docs/briefs/105-melhorias-15-11-tech-lead-26.md 48ecb75c8edc4984dc6f5a9f93074d68c7d7769cea9fe8910824227b4c68d376
+- 2026-11-15 14:44: 2026-11-15: K-351 E3.39 (374589e9): A1 e A2 da UX aplicados no S1; A3 parado. PERGUNTA ao dono (baixa, na fila): o que 'registro posterior' quer dizer na exceção de SLA (excecao_sla_registro_posterior), para o texto do S1 e do S2? K-364 (b71d289d) com a develop, fila depois do 463.
+- 2026-11-15 14:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-20.md a0a8f3453b7051becadd6ba5e5cd2544275f12dbc58ca363187a777879ae446d
+- 2026-11-15 14:47: brief selado docs/briefs/105-melhorias-15-11-software-architect-1.md 91a729fdb475791d7987f7c91f3ad91f915d2e0d94f8d97565cb6c76e22fc003
+- 2026-11-15 14:51: 2026-11-15: K-367 fechado sem código: falso alarme (dspd_api lê a view; a sonda via information_schema rodou como dspd_coletor). Dado de retro: conferência de GRANT por information_schema dá falso negativo; usar has_table_privilege ou pg_class.relacl. K-351 PR 464 aberto (aafcbee0).
+- 2026-11-15 14:54: 2026-11-15: K-368 fechado sem código: as 140 colunas sem tipo são todas colunas-mãe, sem tipo por desenho; configuração do BM completa. Dado de retro: achado de consulta sem cruzar com eh_folha virou cartão (dois falsos alarmes no dia: K-367 e K-368).
+- 2026-11-15 14:59: brief selado docs/briefs/105-melhorias-15-11-node-backend-29.md d013d6ee7cbd6f63eff2d7cb73bbe66959adab6479ac97c2e72b4f713eb5191f
+- 2026-11-15 15:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-27.md 55a1c7af00f35d2bb98158c45587ad10713ba6ad78780698dc61f6a1be4004f5
