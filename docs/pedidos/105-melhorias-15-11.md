@@ -57,6 +57,7 @@
 - E6.5 (node-backend): CI vermelho do D2 (aebccf9b): cobertura do server e paridade do acelerato-l9c pg.
 - E6.6 (node-backend): CI do D2 (c0f5d0d7): docs de contratos e fotografias desatualizadas.
 - E6.7 (ux-designer): Revisão de UX da tela do D2 (S5, S6, S7).
+- E6.8 (node-backend): D2: ajustes do UX (U1 a U6), nota do S3 (A2) e limpeza (A3, A4) numa rodada só.
 
 ## Decisões
 
@@ -143,3 +144,5 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 12:24: D2 QA aprovado (ceece92d), A1 recomendado: nota do S3 por coerência com o S7; A2: UX da linha nova. 456 (K-362) e 457 (recomendados) DIRTY depois do O12: E3.13 e E1.10 trazem a develop.
 - 2026-11-15 12:26: brief selado docs/briefs/105-melhorias-15-11-ux-designer-2.md 6b5eb2c56b174f8f98ba37d600f34d730545d9eaf37e4904deeb49ee1ac197c4
 - 2026-11-15 12:26: D2 review aprovado (8636ed59, head 7b4ddb00): decisões do dono conferidas; A1 texto de fora do fluxo (UX), A2 nota do S3, A3/A4 limpeza; teto excedido (801 linhas). E6.7 revisão de UX disparada. K-362 trouxe a develop (6587e0b3), CI em vigia.
+- 2026-11-15 12:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-13.md ffb7da289f9892085e4d49a69e7bb1961de0debeaa51664ec4df4e5535c87f3e
+- 2026-11-15 12:27: E6.7 UX do D2: aprovado com ajustes (U1 a U6; nota do S3). E6.8 delegada: aplicar U1 a U6 (U3 só a primeira frase; a segunda é decisão do dono e fica de fora), A2 nota do S3, A3 e A4; commitar o parecer de UX. 457 (recomendados) trouxe a develop (75df1e98), CI em vigia.
