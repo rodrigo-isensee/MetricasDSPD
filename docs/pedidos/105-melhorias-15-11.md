@@ -63,3 +63,5 @@ PERGUNTA AO DONO (2026-11-15 11:05): "P1 (D2): quais valores de fluxo do chamado
 - 2026-11-15 11:08: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-2.md f45ccf0f9d1bf2201b54fac36dfade8b4e583d78ccd852502b33902ced63227f
 - 2026-11-15 11:09: brief selado docs/briefs/105-melhorias-15-11-node-backend-6.md f302c39c8641350ce998743193b358822a3422a35ff084ac4bda7b7bbfda9541
 - 2026-11-15 11:10: E1.6 parou: o cabeçalho Depende de (099, 097, escrito como contexto) virou bloqueio no forge-check proximo; corrigido para nenhum e E1.6 relançada. ERRO-JARVIS: dependência de contexto escrita como bloqueio no cabeçalho do pedido.
+- 2026-11-15 11:11: entrega conferida e7bd8dfa34d20440c6f63764d7df1d4fea590046
+- 2026-11-15 11:16: O12: review (d35a9fff) e QA (b26e3368) aprovados em a021a14b; A6/A3 viram K-362. Pedido ao assistente: update-branch do 451.
