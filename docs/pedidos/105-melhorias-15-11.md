@@ -48,6 +48,7 @@
 - E6.3 (tech-lead): review do D2 (S5, S6, S7).
 - E6.4 (qa-engineer): QA do D2 (S5, S6, S7).
 - E6.5 (node-backend): CI vermelho do D2 (aebccf9b): cobertura do server e paridade do acelerato-l9c pg.
+- E6.6 (node-backend): CI do D2 (c0f5d0d7): docs de contratos e fotografias desatualizadas.
 
 ## Decisões
 
@@ -118,3 +119,5 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 11:57: 454 (K-341) vermelho no e2e em cb37ac38: sustentacao-no-operacional.spec.ts:314, cada asserção recebe o título da aba seguinte (navegação por posição?). Assistente suspeita de gatilho de outro PR. Investigação depois do merge da develop em curso (E4.171). Quarta quebra de teste de tela por estado ou ordem antiga hoje (retrospectiva).
 - 2026-11-15 12:06: brief selado docs/briefs/105-melhorias-15-11-ux-designer-1.md 733d509937ed67caf46bc3c181d474c7c76925b6275e1be658dae668ea17bd82
 - 2026-11-15 12:06: E3.7 UX (K-357, A1 do QA do K-329, K-361) delegado ao ux-designer na branch docs/105-ux-ajustes (052h), sem commit; o tech-lead commita depois.
+- 2026-11-15 12:07: brief selado docs/briefs/105-melhorias-15-11-node-backend-11.md df79cdb3de5f2b19886f35542cf8a76e52e24d909e4137489b6c579d945abdf2
+- 2026-11-15 12:07: D2 vermelho de novo (c0f5d0d7): docs-contratos (páginas geradas e fotografias; mudança incompatível sem registro); E6.6 ao autor. E3.7 UX entregue na worktree 052h sem commit: K-357 corrigido, CA-1/CA-2 do Catálogo atualizados à decisão 30a (com frase proposta para explicar 62 métricas e 65 linhas, a validar pelo dono na tela), especificação nova docs/ux/105-k361-o8-sem-tamanho.md (CA-1 a CA-7). Falta commitar (tech-lead) e implementar o K-361 e a frase do Catálogo.
