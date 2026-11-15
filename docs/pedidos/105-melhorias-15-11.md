@@ -27,6 +27,7 @@
 - E1.4 (node-backend): CI vermelho da E1.1 (af433a56): cobertura do contratos e caso b do o16 pg.
 - E1.5 (node-backend): superRefine do resultadoO8 alinhado à L24 (a) do K-359.
 - E1.6 (node-backend): format:check vermelho em 07c534d6 (dois arquivos do contratos).
+- E1.7 (node-backend): Recomendados trazem a develop (com o K-359) e o caso d2 do pg segue a regra por tipo.
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E3.1 (react-frontend): K-362: teste do destino do item O12 da faixa de atenção.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
@@ -77,3 +78,5 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:22: entrega conferida b95bf1f9c758ed6c3f7c29f5ac851400fc9fd472
 - 2026-11-15 11:25: brief selado docs/briefs/105-melhorias-15-11-node-backend-7.md 2a206668f21d568a9074ad5e6c75606c08bb74d27000d53e0da301e8a51b7b0e
 - 2026-11-15 11:25: E6.2 D2 relançado ao node-backend com as respostas do dono (P1 B, P2 A, P3 A) e as decisões técnicas do time.
+- 2026-11-15 11:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-8.md 897f6c6cf27ec1e968a8224f6f3139f55fc8db3a8cfa59edad0fdb83c20eabdb
+- 2026-11-15 11:29: E1.2 review (3e7416b2) e E1.3 QA (76c87ee2) aprovados em e7bd8dfa; o contrato aceita o resultado do K-359. E1.7: traz a develop e ajusta o d2 do pg (A1, A2); PR com teto: excedido, 179 linhas (reindentação do schema).
