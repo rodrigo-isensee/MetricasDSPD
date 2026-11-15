@@ -305,6 +305,9 @@
 - E3.266 (tech-lead): review do O12 lotes C2b e C3 (feature/099-c3-o12-acordos, 9f95bd4e, CI verde).
 - E3.267 (qa-engineer): QA do O12, no mesmo head.
 - E3.268 (node-backend): D1a traz a develop (conflito só no CHANGELOG) antes do PR.
+- E3.269 (tech-lead): PR do D1a (feature/099-d1a-fluxo-chamado, ponta e5025b78; review, QA e segurança aprovados em 54d69ddc; develop trazida).
+- E3.270 (tech-lead): delta do review do S1 D4 depois do merge da develop com o S9 (665134a3), que mexeu em origem.ts e criterios.ts.
+- E3.271 (tech-lead): encurtar o A2 do parecer de review do O16 (docs/reviews/099-c8-o16.md), que passa de 300 caracteres e trava o forge-check pr.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1288,3 +1291,12 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 00:27: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-68.md e965d87d5811b92885ea791d3fff87da989635437694d0b1b620c82f8dcadf40
 - 2026-11-15 00:28: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-81.md 1c60aed4dcbc5c139a703c3f0e53b9349709b7f0b5c5212cb5ec35544c686b77
 - 2026-11-15 00:28: E3.265 S1 trouxe a develop (665134a3): conflito em 10 arquivos, resolvido mantendo os dois lados; origem.ts com S1 e S9 reais; criterios.ts com as duas versões em ordem de data; o desconto de pendência do S1 usa o mesmo de-para do S9 (pausaOSla); piso da contagem sem dado real na Sustentação de 6 para 5 em origem.test.tsx. Como a resolução mexeu em código de produção (origem.ts e criterios.ts), o S1 precisa de delta de review antes do PR. O merge continua esperando o ac:ref-sync do dono.
+- 2026-11-15 00:29: E3.268 D1a trouxe a develop (e5025b78): conflito só no CHANGELOG. E3.269 (PR do D1a) delegado.
+- 2026-11-15 00:29: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-142.md f93a1c53317a4ba0a281081a9a70b4a0a943d58cfcd288b280ac61df2fd2d7f4
+- 2026-11-15 00:31: E3.267 QA do O12 reprovado (552c4f35, revisado em 9f95bd4e): 1 bloqueante (A1): o mutante que inverte a regra do descarte (data_acordada > descarte.instante em o12.ts:26) sobrevive, porque os cards D1 e D2 do teste são simétricos nos totais; o teste em fixtures.cobertura.test.ts:201 precisa afirmar por card ou por mês. 9 de 11 mutantes mortos, 1 equivalente. A volta ao autor sai num brief único depois do review E3.266.
+- 2026-11-15 00:32: E3.269 PR do D1a preparado (corpo-d1a.md e d1a-abrir-pr.txt; head e5025b78): forge-check pr só acusa a conferência (regra 27a e 2a); sem conflito com a develop; o código do head é o aprovado (mesmo patch-id). Liberado ao assistente com o CI verde.
+- 2026-11-15 00:32: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-143.md a634bcb863a9dc5c4dd669a7c45755eb6f472b05a8b16d89e067e9cfa375a1c1
+- 2026-11-15 00:32: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-144.md 9063de1e831ebcfd97030b258073fdad8c73a51608f09ce46794dc04b6593835
+- 2026-11-15 00:34: E3.271 A2 do review do O16 encurtado (ff07498c); o forge-check pr não acusa mais o A2. Sobram dois avisos de outros itens: docs/reviews/099-k325.md e docs/qa/099-o17-sistema.md com commit desatualizado, porque docs/api/metricas.md mudou depois deles. Tratar quando o O16 trouxer a develop (depois do 440), com parecer delta dos donos se o forge-check pr ainda acusar.
+- 2026-11-15 00:35: E3.266 review do O12 aprovado (b269c000, ponta 59969076): Q-099-23 e regras invioláveis conferidas; o fuso é parâmetro. A1 a A3 recomendados: A1 é que a opção (a) da L13 joga para o dia anterior todo prazo gravado à meia-noite UTC (contar por hora UTC antes da resposta do dono); A2 descrição da versão de critério; A3 data da versão de critério. Teto excedido (650 linhas). Volta ao autor (E3.223) com o bloqueante do QA, o A2 e a consulta de contagem por hora para o assistente.
+- 2026-11-15 00:35: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-69.md f2d972112159fba747c2d1fc54e2f44d0576a53ce03b02849b4dd6c8a1e2db15
