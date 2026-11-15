@@ -40,6 +40,7 @@
 - E3.7 (ux-designer): UX: K-357, A1 do QA do K-329 e K-361 (especificações).
 - E3.8 (tech-lead): Commit e envio das especificações de UX da E3.7.
 - E3.9 (react-frontend): K-361: nota do tipo sem tamanho no O8, pela especificação docs/ux/105-k361-o8-sem-tamanho.md.
+- E3.10 (react-frontend): K-329 (PR 458) vermelho no e2e COMP-03: o teste ainda espera "65 de 65 métricas".
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -126,3 +127,5 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 12:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-7.md 07f18bf0b6440de38e7ab5b70104932a4c535f948e9dd5d04b76a414f24afb61
 - 2026-11-15 12:12: brief selado docs/briefs/105-melhorias-15-11-react-frontend-4.md 204916b55e5c73343555efba827062f10e0af15493ac3a2214f4a2a05c54c2cb
 - 2026-11-15 12:13: E3.8 especificações de UX commitadas (docs/105-ux-ajustes, 81dbeb2a). E3.9 K-361 delegado ao react-frontend (feature/105-k361-o8-sem-tamanho, 052f).
+- 2026-11-15 12:16: brief selado docs/briefs/105-melhorias-15-11-react-frontend-5.md 9408aa4eaf37229bbdab0ee8cb57e8e04426657e19cd7c756e060e6b11d493ee
+- 2026-11-15 12:16: 451 (O12) mesclado pelo assistente (update-branch, CI verde em 715dd10c); develop dcd1a3fb. Do 099 sobram os motivos (S5, S6, S7 no D2; S11 no D6) e o D5b. 458 (K-329) vermelho no e2e COMP-03 (teste espera métricas, tela diz linhas pela decisão 30a); E3.10 ao autor. Retrospectiva: quinta quebra de teste por texto ou estado antigo hoje; proposta: procurar os testes que afirmam o texto antigo antes de abrir o PR.
