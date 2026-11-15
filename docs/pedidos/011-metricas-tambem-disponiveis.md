@@ -113,6 +113,7 @@
 - E3.14 (tech-lead): review do K-347 (fix/k347-log-5xx-sem-erro-cru, fbb90d95, empilhada no K-086).
 - E3.15 (qa-engineer): QA do K-347, no mesmo head.
 - E3.16 (security-engineer): segurança do K-347 (dado de pessoa em log), no mesmo head.
+- E3.17 (node-backend): K-347 (PR 433) traz a develop depois do merge do 430 (K-086), em que ele estava empilhado; o PR ficou DIRTY.
 - E1.2/E2.2 (forge:tech-lead): code review do back da fase 2 e separação em 3 branches por nível (estratégicas, táticas, operacionais), uma por PR.
 - E1.3/E2.3 (forge:security-engineer): review de segurança (gatilho: dados pessoais no O22, O26, E8 e T14).
 - E1.4/E2.4 (forge:qa-engineer): QA do back da fase 2.
@@ -182,3 +183,9 @@
 - 2026-11-14 22:24: brief selado docs/briefs/011-metricas-tambem-disponiveis-tech-lead-5.md 6db5c11a2b33e301b7bb6d85f469e57ae421c23fbc540f5479796ff45a153af0
 - 2026-11-14 22:24: brief selado docs/briefs/011-metricas-tambem-disponiveis-security-engineer-3.md 05aa862e3280b0f79a435a7cbc25e8e0316bc095e39f05b91ca2c7b41eca7a81
 - 2026-11-14 22:28: K-347 com o CI verde (run 43661010337 no código f762179e): review revalidado e aprovado (f647f50c), segurança aprovada sem achado (d0594f15, ponta 00e5b9b6); QA aprovado antes, condicionado ao CI, que agora está verde. Portões completos; o PR 433 sai do rascunho depois do 430 (K-086).
+- 2026-11-14 22:54: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-6.md d77ea92dca1996817f6949366822c8ec4115050b89c51833b874bd4009a31a3b
+- 2026-11-14 22:56: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-6.md eaa7875034d59e211a02e6e7f258ee41095c1bea34ad91914ccde17ce7e72833
+- 2026-11-14 22:56: E3.17 primeira tentativa parou sem mudar nada: a worktree 052d estava com 99 arquivos staged, sobra de uma simulação de merge sobre o K-335, e o git dentro do sandbox não grava o .git/config. Relançado na worktree 056d, limpa, com todo comando git fora do sandbox. A 052d fica suja até o dono autorizar a limpeza: o reset foi recusado pela proteção de ações destrutivas.
+- 2026-11-14 22:58: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-6.md bd77f7f4efaeb507c64f48150ee77695e3eb469ee0123529f6bdd346ed6c1937
+- 2026-11-14 23:00: E3.17 K-347 trouxe a develop (4b0fcd8d): conflito em erros.ts resolvido com a versão do K-347 (tipoECodigo em todo 5xx, sem ROTA_WEBHOOK_BM do K-086) e no CHANGELOG; 54 testes; hook de pre-push verde. Delta de segurança E3.16 delegado, porque o código de log mudou na resolução.
+- 2026-11-14 23:00: brief selado docs/briefs/011-metricas-tambem-disponiveis-security-engineer-4.md 6ddb101b19be046e04806447ea6d24c2cd00b473d2914643898473d0dd7186c9

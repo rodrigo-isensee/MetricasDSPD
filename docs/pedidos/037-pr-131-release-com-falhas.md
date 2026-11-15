@@ -51,6 +51,7 @@
 - E2.19 (tech-lead): corpo e comando do PR do K-126 (fix/k126-worker-mock, review e QA aprovados no código da volta 2) e dos PRs do K-344 (fix/k344-recolhido-foco, portões completos) e do K-347 (fix/k347-log-5xx-sem-erro-cru, ainda sem portões: só o corpo marcado) para o assistente do app.
 - E2.20 (react-frontend): PR 432 (K-126) DIRTY: trazer a develop e resolver o CHANGELOG mantendo as entradas.
 - E2.21 (tech-lead): K-126, regravar o parecer de review com a ferramenta Write para registrar a autoria, e delta da junção com a develop.
+- E2.22 (react-frontend): K-126 (PR 432) traz a develop depois do merge do 430; o PR ficou DIRTY.
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -126,3 +127,5 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 21:56: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-15.md 43a467653e33b3634f2ffa10f278737be390d25dc85c25e2412d1cda5bb1b004
 - 2026-11-14 21:56: E2.20 PR 432 K-126 com a develop (react-frontend-9, 767bf62e): só CHANGELOG; 19 testes; tsc limpo. E2.21 ao tech-lead-15: regravar o parecer de review com Write para a autoria.
 - 2026-11-14 21:58: E2.21 autoria do parecer de review do K-126 registrada (tech-lead-15, b7f4bcb4): só CHANGELOG na junção. Regra 27a do dono com a extensão 2a aplicada ao PR 432 (fix/k126-worker-mock, head b7f4bcb4): forge-check pr só acusa a conferência; review e QA aprovados no código d689264f, depois só a develop e pareceres. Liberado ao assistente com o CI verde.
+- 2026-11-14 22:54: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-10.md e7b3f2294a8431066b9b274b7229866ff776f5d22442bc17d4298057d6bb1d01
+- 2026-11-14 22:58: E2.22 K-126 trouxe a develop (e2ff7cfb): conflito só no CHANGELOG, as duas linhas mantidas; 46 testes do mock. PR 432 saiu de DIRTY; mesclar com o CI do head verde (os portões não mudam: só o CHANGELOG mudou).

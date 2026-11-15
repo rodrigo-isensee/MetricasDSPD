@@ -177,6 +177,8 @@
 - E4.144 (tech-lead): review do K-335 (feature/097-k335-setor-fluxo, 61924d1a, CI verde).
 - E4.145 (qa-engineer): QA do K-335, no mesmo head.
 - E4.146 (tech-lead): PR do K-337 (feature/097-k337-web, ponta d04d6382; review, QA, segurança e UX aprovados no código 5ab1c63e, CI verde).
+- E4.147 (tech-lead): PR do K-335 (feature/097-k335-setor-fluxo, ponta d39db8dd; review e QA aprovados no código 61924d1a, CI verde).
+- E4.148 (node-backend): K-337, trazer a develop para a feature/097-k337-web (conflito em CHANGELOG.md, docs/api/apontamento.md e server/src/modulos/apontamento/servico.ts, ao lado do ID_SEM_PROJETO do K-324) e commitar o delta de UX aprovado da E4.133 (docs/ux/097-revisao-k337-delta.md, sem rastreio na worktree 041b).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1009,3 +1011,12 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-14 22:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-127.md 4a08eab44f2280e103ead93566cc871d1cdf41475418d1e09974c9ce7a4b1dbd
 - 2026-11-14 22:43: E4.146 PR do K-337 delegado como etapa de código, porque a conferência da entrega não cobre a ponta d04d6382 (38 commits; o brief selado mais recente é de outra etapa). Vale a regra 27a e 2a do dono no forge-check pr.
 - 2026-11-14 22:43: E4.144 review do K-335 aprovado (108bfd3a): L10b e decisão 4a cumpridos (projetos e FL3 sem recorte; stories e frentes pelo quadro atual); esquemas .strict() aceitam setor; a Sustentação recusa setor com 400. A1 a A3 recomendados (visão geral sem setor, mock do T11 sem quadro_id, teto excedido de 695 linhas). Falta o QA E4.145.
+- 2026-11-14 22:47: E4.143 K-336 volta entregue (a79862aa): três testes, um por achado do QA (A1 CA-39, A2 CA-44 e CA-49, A3 memória), sem mudar código de produção; parecer de UX commitado. O delta do QA (E4.140) espera o CI do head a79862aa. O K-336 entra junto com o K-335 ou depois dele (A1 do review).
+- 2026-11-14 22:47: E4.145 QA do K-335 aprovado (f954cb6e, ponta d39db8dd): 0 bugs; vermelho antes do verde; 19 de 19 mutantes mortos; setor inválido e setor da Sustentação dão 400; A1 recomendado (falta teste de setor com menos de 20 itens). K-335 com review, QA e CI aprovados: PR E4.147 delegado.
+- 2026-11-14 22:47: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-128.md abbf6907e43063a97d024d227d3fa277f980ec6c81738bf3405c49acab8da787
+- 2026-11-14 22:50: E4.146 PR do K-337 preparado (corpo-k337.md e k337-abrir-pr.txt, em rascunho): a develop andou e conflita em CHANGELOG.md, docs/api/apontamento.md e server/src/modulos/apontamento/servico.ts (ao lado do ID_SEM_PROJETO do K-324); o delta de UX aprovado (E4.133) nunca foi commitado e está sem rastreio na worktree 041b; forge-check pr só acusa a conferência (regra 27a e 2a). Próximo: o autor traz a develop e commita o delta de UX, depois os deltas de review e QA.
+- 2026-11-14 22:50: brief selado docs/briefs/097-resumo-filtro-time-node-backend-46.md 2b47fb9f1e4000caf430c4701560fd27ffc5494b52a63cf25cc361d760ccb7aa
+- 2026-11-14 22:52: E4.147 PR do K-335 preparado (corpo-k335.md e k335-abrir-pr.txt; head d39db8dd; forge-check pr só acusa a conferência, regra 27a e 2a; sem conflito com a develop) e liberado ao assistente com o CI do head verde. O K-336 conflita com a develop em BarraFiltros.tsx, FiltroMulti.tsx e filtros-componentes.test.tsx: volta ao autor para trazer a develop antes do delta do QA.
+- 2026-11-14 22:53: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-59.md 7ec1275fe641371a7cd8d5b1afc2426cc55134a23230ea0b7d871e25303a40a6
+- 2026-11-14 22:56: E4.148 K-337 trouxe a develop (9cfb80e7): três conflitos resolvidos mantendo as duas mudanças (CHANGELOG, apontamento.md, servico.ts com setorDe e ID_SEM_PROJETO), parecer delta de UX commitado; 111 testes do apontamento. Próximo: deltas de review e QA quando o CI do head fechar verde.
+- 2026-11-14 22:58: E4.143 K-336 trouxe a develop (13e64b4f): BarraFiltros, FiltroMulti e filtros-componentes.test ficaram com o lado da branch, que já continha o K-323 da develop; 197 testes de filtros. O delta do QA E4.140 fica para depois do CI verde deste head.
