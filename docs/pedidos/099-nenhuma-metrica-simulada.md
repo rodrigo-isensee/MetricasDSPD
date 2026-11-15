@@ -317,6 +317,12 @@
 - E3.278 (tech-lead): delta do review do O20 depois do merge da develop com conflito em indice.ts (d24cff16, CI verde): colMap de dois níveis do O20 com o setorDoQuadro do K-335.
 - E3.279 (qa-engineer): delta do QA do O20 depois do merge da develop com conflito em indice.ts (ponta fe274607; código d24cff16, CI verde).
 - E3.280 (agile-coach): atualizar o KANBAN.md com o estado real dos cartões do 097 e do 099 depois da noite de 14 para 15/11 (PRs mesclados, liberados, em rascunho esperando o dono).
+- E3.281 (tech-lead): consulta só de leitura da severidade dos bugs (Bug interno e Defeito em produção) depois do bm:ref-sync e da reprojeção do dono, para confirmar o O16 (C8) antes do PR.
+- E3.282 (node-backend): O8 (PR 442) traz a develop; DIRTY.
+- E3.283 (node-backend): O16 (PR 443) traz a develop; DIRTY.
+- E3.284 (node-backend): S1 (PR 445) traz a develop; DIRTY.
+- E3.285 (node-backend): O12, aplicar a L13 (c) decidida pelo dono: prazo com hora vira o dia de Brasília, exceto meia-noite UTC em ponto, que fica no dia gravado; e trazer a develop.
+- E3.286 (node-backend): D1a (PR 444) traz a develop na fila serializada; primeiro da ordem.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -363,6 +369,7 @@ DECISÃO DO DONO (2026-11-14 08:09): Decisão 30 (K-297) = 30a: o Catálogo cont
 PERGUNTA AO DONO (2026-11-14 21:39): "quanto falta para acabar as metricas operacionais e acelerato"
 ORDEM DO DONO (2026-11-14 21:49): O assistente do app roda as consultas só de leitura no banco local com dados reais, como fez com a C5; o pacote E3.214 (tech-lead) vai para /home/rodrigoisensee/pedidos-assistente/consultas-pendentes-099.txt. Escrita na base real continua só do dono. → "passe todas as consultas que precisam que o assitente vai rodar"
 ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 noite): o assistente fica de plantão e roda todas as consultas só de leitura que o Jarvis pedir, gravadas em /home/rodrigoisensee/pedidos-assistente/; o dono acorda só para decisões e para as ações que escrevem na base real; duas suítes pesadas ao mesmo tempo; worktrees em disco. → "ele quer FECHAR as metricas OPERACIONAIS e o ACELERATO ate amanha de manha"
+DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/11): libera os PRs que esperavam por ele. Leitura do assistente: as decisões L22, L13, L15 a L19 e L20 da lista da manhã ficam respondidas pelas recomendações do Jarvis (L22 a, L13 c, L15 a, L17 a, L18 a, L19 a, L20 a). L16, L23, L14, L24 e L8 não foram citadas. → "porque estao esperando por mim pode mesclar e aplicar rotulo" · atributos: confere=seguro; forge=0.47.0
 
 ## Histórico
 - 2026-11-11 13:54: pedido aberto pelo Jarvis (K-275). Base: ADR 0026 (métricas só com dado real) e pedido 060, que já cobrem a API.
@@ -1333,3 +1340,15 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 02:25: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-84.md 36b39ffecb795df7bc7590ab2f778d2a15a35c11149243f98b89cb05ff447bfe
 - 2026-11-15 02:27: E3.279 delta do QA do O20 aprovado (bfbe6893, testado em d24cff16): mutante na junção morto. O20 com portões completos; forge-check pr só acusa a conferência (regra 27a e 2a); sem conflito com a develop. PR 440 liberado (arquivo para o assistente, que está parado por limite de uso).
 - 2026-11-15 03:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-agile-coach-2.md 406735a606ba8c9de807f8b98fa632e49d8028ea3ec7b2ff04ac8dd4cbe05761
+- 2026-11-15 07:07: Cargas da base real feitas pelo assistente, autorizado pelo dono: db:migrate (0036 e 0037), ref:sync-calendario (8 h 48), ac:ref-sync (5 alvos com unidade), coleta ac --reconhecer-mudanca, ac:reprojetar-etapas (25090 etapas, versão 099:D-7-528), bm:ref-sync (6 setores, 4 severidades), bm:projetar --reconstruir e as coletas do bloco B. Severidade em todos os cards: Crítica 4082, Média 10746, Alta 1330, Baixa 234, nula 2262 de 18654; a conferência só dos bugs vem pela E3.281. S1 e O16 deixam de esperar carga; o S1 segue esperando L15 a L19.
+- 2026-11-15 07:07: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-148.md 4f0b167af274dc62660f7843776f407f0abb54b707a5ec8719508715b5e7f675
+- 2026-11-15 07:09: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-73.md 3d8fcb63bb90a0e7d0a6f85c592494395bee154ba58f1f93aa327b00a2062127
+- 2026-11-15 07:09: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-74.md 9109deed6f5866b1bf9ad4c223294c318e3c9a9676b6529cd4a33431f4e38e42
+- 2026-11-15 07:09: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-75.md 6c807f7af85f470e16a9d5a104de712e39f1f9da4281377835a95c2e9335d092
+- 2026-11-15 07:10: Consulta de severidade dos bugs rodada pelo assistente: mapa com 4 linhas; só os 4 rótulos e o nulo; 3211 bugs, 56 sem severidade (1,7%; Q-099-33 previa cerca de 1,5%, aceito até 3%): o C8 do O16 passa. Entre os abertos, 14 de 148 sem severidade (9,5%), sinal de bug novo que entra sem priority no BusinessMap. Comparar os 148 abertos com o O16 do painel depois do merge.
+- 2026-11-15 07:10: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-76.md e9f193fa49b166a3cd641bfcda4b5815eeb39ad50e03974f339784c958bd632f
+- 2026-11-15 07:11: E3.283 O16 trouxe a develop (9372f62d): conflitos em docs/api/metricas.md, origem.ts e qa-f6-painel.test.ts resolvidos juntando os dois lados; 23 testes. O forge-check pr acusa os pareceres de review e QA desatualizados (docs/api/metricas.md mudou): deltas depois do CI do head.
+- 2026-11-15 07:13: E3.284 S1 trouxe a develop (da89fe5c): conflito só nos imports de servico.ts (lerSetoresBM e comNotaS1PrimeiroAtendimento juntos); 88 testes. forge-check pr acusa review e QA do S1 desatualizados (servico.ts mudou): deltas depois do CI. E3.282 O8 trouxe a develop (799817f3): conflitos só em 3 testes de painel, listas juntas; 47 testes.
+- 2026-11-15 07:15: O dono mesclou à mão 435, 432, 437 e 440 (O20 na develop); os cinco abertos ficaram DIRTY de novo. Combinado com o assistente: fila serializada, um PR por vez (444 D1a, 439 K-336, 443 O16, 442 O8, 445 S1, depois o O12). E3.286: D1a traz a develop.
+- 2026-11-15 07:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-77.md a7c68c725159f07488cf679a3053fa645bb312a062b8609e8df9316561781f4b
+- 2026-11-15 07:16: E3.285 O12 aplicou a L13 (c) (23fbb4b9): dataAcordada devolve o dia gravado quando o instante termina em Z e é meia-noite UTC em ponto; o resto vai pelo dia de Brasília; testes dos dois casos; docs e descrição do critério atualizadas; develop trazida (5 conflitos, todos juntando os dois lados); normalizador com 100% de cobertura. Código mudou: deltas de review e QA antes do PR do O12, que entra no fim da fila serializada.
