@@ -144,3 +144,4 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-15 08:12: entrega conferida 28cdeb60ba75108ef5fe42d343b083dc203b5831
 - 2026-11-15 08:12: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-16.md 3fcb90976c67d283564d3e84712831c4bba827bbee097db0bf4dbf528235d9e3
 - 2026-11-15 08:12: brief selado docs/briefs/037-pr-131-release-com-falhas-qa-engineer-14.md a9e09dbef495b20203fabb0299c281d8684edbbe5025ee424f4dfe4e36117d93
+- 2026-11-15 08:30: K-355: review (86cd8cef) e QA (66073d4d) aprovados sobre 28cdeb60, sem achado; mutante M2 de recolher sobrevive (limite da prova, não bloqueia). PR entra na fila serializada depois do O12.
