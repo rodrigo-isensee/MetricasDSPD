@@ -78,6 +78,10 @@
 - E7.4 (node-backend): O18: entregas com e sem bug pelos vínculos pai e filho e relacionado.
 - E7.5 (node-backend): O15 com dado real pela coluna do card da demanda na abertura do bug, com a tabela aprovada pelo dono.
 - E7.6 (node-backend): CI do O18 (043842a3): cobertura de ramos do server abaixo de 100%.
+- E7.7 (tech-lead): tech-lead do O24 (79b4b442).
+- E7.8 (qa-engineer): qa-engineer do O24 (79b4b442).
+- E7.9 (security-engineer): security-engineer do O24 (79b4b442).
+- E7.10 (ux-designer): ux-designer do O24 (79b4b442).
 
 ## Decisões
 
@@ -208,3 +212,8 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 12:58: E3.22 K-363 e K-364 delegados ao react-frontend (fix/105-k363-k364, 041). 456 (K-362) mesclado; 453 e 458 em atualização pelo assistente.
 - 2026-11-15 13:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-20.md 8a892febaafaef3f71432dec08099c19ecd821683aa508cec3c475fcbdfea7af
 - 2026-11-15 13:00: O18 vermelho no CI (043842a3): cobertura de ramos do server 99,95%; E7.6 ao autor.
+- 2026-11-15 13:02: entrega conferida 24a8117ad145e1edf6b8b7589243f6e006dd70f8
+- 2026-11-15 13:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-13.md 6693fc1bc40787085904da27097191e4458c6ee87dc0fadc715178e2a7d119bc
+- 2026-11-15 13:07: brief selado docs/briefs/105-melhorias-15-11-security-engineer-1.md e39d15a36b9365e04f6ffa065aeade23abd4fd959fa284b70100df8242babac5
+- 2026-11-15 13:07: brief selado docs/briefs/105-melhorias-15-11-ux-designer-5.md 59d7bb3b4ee7d92a5a41f846ebcd7f87b6e36d0f59882730a309eaf4d481b233
+- 2026-11-15 13:07: E7.3 O24 entregue (79b4b442) e conferido (o e2e b12 fora do escopo declarado, necessário pela classe Prioritário); classe N com gatilho de segurança (server/package.json). Portões E7.7 a E7.10 (review, QA com regravação do hash do mock, segurança, UX) selados, esperam o CI. Tarefas do dono depois do merge: leitura completa do BusinessMap e bm:criterios-classe-servico. O18 cobertura em 100% (f7e6a76a), CI em vigia.
