@@ -1063,3 +1063,4 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 02:27: E4.160 delta do QA do K-336 aprovado (24bb4346, revisado em f054d450): 334 testes; mutante em consultas.ts morto; Sustentação sem Setor. K-336 com portões completos; forge-check pr só acusa a conferência (regra 27a e 2a); sem conflito com a develop. PR 439 liberado para sair do rascunho.
 - 2026-11-15 07:34: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-63.md ff42458d80a61f8e44219950683bdfa20c59f39f1be52ccf29bfdbe5cc5911b9
 - 2026-11-15 07:36: E4.161 K-336 trouxe a develop (5dc0dc27): conflito só no CHANGELOG; tsc limpo. Rodada 2 da fila serializada liberada ao assistente.
+- 2026-11-15 07:55: PR 439 (K-336) mesclado pelo assistente (squash travado em 5dc0dc27, CI verde). Filtro Setor completo na develop: K-335, K-336 e K-337.

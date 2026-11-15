@@ -325,6 +325,9 @@
 - E3.286 (node-backend): D1a (PR 444) traz a develop na fila serializada; primeiro da ordem.
 - E3.287 (tech-lead): delta do review do O12 depois da L13 (c) e do merge da develop (23fbb4b9, CI verde).
 - E3.288 (qa-engineer): delta do QA do O12, no mesmo head.
+- E3.289 (node-backend): O16 (PR 443) traz a develop na fila serializada (rodada 3), depois do merge do K-336.
+- E3.290 (tech-lead): delta do review do O16 depois dos merges da develop (b56635e9).
+- E3.291 (qa-engineer): delta do QA do O16, no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1360,3 +1363,8 @@ DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/1
 - 2026-11-15 07:36: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-85.md 970042f5c61d3d86095c470017d4ec8c172076ec6d2d5c6ccd32b611b1b76ffd
 - 2026-11-15 07:39: E3.288 delta do QA do O12 aprovado (57605d96, revisado em 23fbb4b9): a L13 (c) segue a decisão do dono; 4 de 5 mutantes mortos; A2 recomendado: o teste não guarda o endsWith('Z') (falta o caso 03:00:00+03:00); o código está certo. Falta o delta do review E3.287.
 - 2026-11-15 07:42: E3.287 delta do review do O12 aprovado (87b79761, ponta d46e07f6): a exceção da meia-noite UTC segue a L13 (c); 52 testes; mutantes da exceção mortos, o de endsWith('Z') sobrevive. A3 a A5 recomendados (data do critério no merge; descrição da versão sem a exceção; a exceção só vale para o sufixo Z, e +00:00 é convertido). O review lembrou que a L13 (c) veio da leitura do recado geral do dono: pedido ao assistente que confirme a L13 com o dono antes do merge do O12.
+- 2026-11-15 07:55: Rodada 2 fechada (K-336). Rodada 3: E3.289, O16 traz a develop; depois, deltas de review e QA com o CI do head concluído.
+- 2026-11-15 07:56: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-78.md 6fbfae5ffc85549f265424c98289f46be0b33357fb7137521078c7357c3d80fc
+- 2026-11-15 07:57: E3.289 O16 trouxe a develop (b56635e9): conflito só em qa-f6-painel.test.ts, listas juntas (O16 e O20 reais). Deltas de review e QA depois do CI.
+- 2026-11-15 08:01: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-150.md e993c025fbfa3614dd9b8c415497708fa69782c7244d56f281502b9ae8ab47cd
+- 2026-11-15 08:01: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-86.md 7cf03aa0eabfc551da530c0fc6f5cb83c0baa6ee7a7a63204780ac809868417a
