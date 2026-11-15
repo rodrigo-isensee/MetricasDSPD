@@ -195,6 +195,10 @@
 - E4.162 (react-frontend): K-341 traz a develop.
 - E4.163 (react-frontend): K-334 traz a develop.
 - E4.164 (react-frontend): K-344 traz a develop.
+- E4.165 (tech-lead): delta do review do K-341 depois do merge da develop (33624472).
+- E4.166 (qa-engineer): delta do QA do K-341 depois do merge da develop (33624472).
+- E4.167 (tech-lead): delta do review do K-334 depois do merge da develop (30a1b2da).
+- E4.168 (qa-engineer): delta do QA do K-334 depois do merge da develop (30a1b2da).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1070,3 +1074,7 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 10:42: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-64.md 2658e8768284602afe49164a3c662cb0054a0335f1fc8d26de47ca754692cd7b
 - 2026-11-15 10:42: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-65.md c278503be4f03c0efba6f4abe29d6bbff221544ba1a3ab71937f888e152fb846
 - 2026-11-15 10:43: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-66.md 847c0adafaad8e20fd26230774d02ed577e0ac4db2bf4b94b484480194cfb442
+- 2026-11-15 10:52: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-133.md fcf00fe016e27ef30d28420d82a3b19056028e9ea2d1f16827f10ad7b31efd76
+- 2026-11-15 10:52: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-87.md 0418fa4aa569bd579615392e610899ac0e718038e429f3dce8c5aa0b89f82649
+- 2026-11-15 10:52: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-134.md 8125d76ae0d1ef8ce367fccb72df6e0acc282c0ef74d65b5aa497144bb65b137
+- 2026-11-15 10:52: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-88.md 19773bdf6c1a9347ccf794e41f7c2e4a58571525a528910f093777db50799fad

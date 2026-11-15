@@ -367,6 +367,7 @@
 - E3.328 (tech-lead): delta do review do D1b (04cc9c9b).
 - E3.329 (qa-engineer): delta do QA do D1b (04cc9c9b).
 - E3.330 (node-backend): K-348, K-352, K-353.
+- E3.331 (react-frontend): O12: e2e B3-002.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`

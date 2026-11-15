@@ -25,6 +25,7 @@
 - E1.3 (qa-engineer): QA da E1.1, no mesmo head.
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
+- E5.2 (node-backend): K-359 (PR 450) traz a develop.
 
 ## Decisões
 
@@ -36,3 +37,9 @@ DECISÃO DO DONO (2026-11-15 10:44): "recibo confirmado: "Computador está livre
 - 2026-11-15 10:45: brief selado docs/briefs/105-melhorias-15-11-node-backend-1.md 11bd79860626a6a7a1c6b66458c9613a7e17c78b926cdaad460a9700dd6483b5
 - 2026-11-15 10:45: Onda 1 disparada: E1.1 (K-348, K-352, K-353; node-backend, 041), e no pedido 097 as E4.162 a E4.164 (K-341, K-334, K-344 trazem a develop; react-frontend em 041b, 052d e 052h). D1b aprovado no delta; PR em rascunho pedido ao assistente.
 - 2026-11-15 10:47: brief selado docs/briefs/105-melhorias-15-11-react-frontend-1.md cc8c7af129ac7f390cc88385398f26028185565d2aa34ad710b73101dc439d7c
+- 2026-11-15 10:47: PR 451 (O12) vermelho no e2e B3-002; E5.1 delegado. 448 (K-350) liberado ao assistente (fila7-448-CLEAN.txt). K-344 trouxe a develop (fd23547e), só CHANGELOG; forge-check pr acusa só a conferência. D1b aberto como PR 452 em rascunho.
+- 2026-11-15 10:53: entrega conferida af433a562577a0ff181b79ee283dc0fbdbf6e671
+- 2026-11-15 10:53: brief selado docs/briefs/105-melhorias-15-11-node-backend-2.md d80bc3064ef61e8fd29e151724c858dfd7b35c73706f6e0010aed8a6e8482863
+- 2026-11-15 10:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-1.md c649f9d4d21f2bd5e84cd1bcdecb93c223fc46707fca0d3ffb66bb618420f977
+- 2026-11-15 10:54: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-1.md 89b42fe0157026764ada0eae7fc9735ecc047e1b0fd40ad7825b3170d3ce54b7
+- 2026-11-15 10:54: E1.1 entregue (af433a56) e conferido; review E1.2 e QA E1.3 selados com o ponto do superRefine contra o K-359. E5.1 (O12 e2e) entregue (a021a14b): teste velho, tela certa; pareceres do O12 pedem delta (e2e mudou). E5.2 K-359 traz a develop. Deltas do K-341 e do K-334 (097 E4.165 a E4.168) em andamento. 448 (K-350) mesclado.
