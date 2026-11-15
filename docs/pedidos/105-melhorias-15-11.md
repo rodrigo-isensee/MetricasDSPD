@@ -28,6 +28,8 @@
 - E1.5 (node-backend): superRefine do resultadoO8 alinhado à L24 (a) do K-359.
 - E1.6 (node-backend): format:check vermelho em 07c534d6 (dois arquivos do contratos).
 - E1.7 (node-backend): Recomendados trazem a develop (com o K-359) e o caso d2 do pg segue a regra por tipo.
+- E1.8 (tech-lead): delta do review dos recomendados (91043934).
+- E1.9 (qa-engineer): delta do QA dos recomendados (91043934).
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
 - E3.1 (react-frontend): K-362: teste do destino do item O12 da faixa de atenção.
 - E3.2 (tech-lead): review do K-362.
@@ -88,3 +90,6 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:31: brief selado docs/briefs/105-melhorias-15-11-tech-lead-3.md 59c5e23f25b73e9ec168be7c585f7d31e9e8f3659f1b985260416afcd81e3be5
 - 2026-11-15 11:32: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-3.md c3e6add8f8b0db644ee5a3b074ab6031e5df86ba1c2b23afa2d714b9ec13ba0e
 - 2026-11-15 11:32: 453 (45b821de) e 454 (cb37ac38) atualizados pelo assistente; 455 (K-344) aberto. K-362 CI verde em b95bf1f9; E3.2 e E3.3 disparados.
+- 2026-11-15 11:33: brief selado docs/briefs/105-melhorias-15-11-tech-lead-4.md 8ee573df266dc2095d944de91eb6a95068d9bea771a4d4cbcd37b7760826cf51
+- 2026-11-15 11:33: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-4.md 7f00595ef6ced936c72e623e3f7f112a6d917aaa45ace5633aa0b6bd68df5e7b
+- 2026-11-15 11:33: E5.5 O12 trouxe a develop (6e9e7a79), só CHANGELOG; forge-check pr acusa só a conferência; CI em vigia para liberar o 451. E1.7 recomendados trouxeram a develop (91043934) com o d2 por tipo; deltas E1.8/E1.9 selados.
