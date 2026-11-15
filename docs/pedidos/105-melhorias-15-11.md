@@ -34,6 +34,7 @@
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
 - E5.4 (qa-engineer): delta do QA do O12 depois do conserto do e2e (a021a14b).
+- E5.5 (node-backend): O12 (PR 451) traz a develop com o K-359.
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 - E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
 
@@ -80,3 +81,5 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:25: E6.2 D2 relançado ao node-backend com as respostas do dono (P1 B, P2 A, P3 A) e as decisões técnicas do time.
 - 2026-11-15 11:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-8.md 897f6c6cf27ec1e968a8224f6f3139f55fc8db3a8cfa59edad0fdb83c20eabdb
 - 2026-11-15 11:29: E1.2 review (3e7416b2) e E1.3 QA (76c87ee2) aprovados em e7bd8dfa; o contrato aceita o resultado do K-359. E1.7: traz a develop e ajusta o d2 do pg (A1, A2); PR com teto: excedido, 179 linhas (reindentação do schema).
+- 2026-11-15 11:30: brief selado docs/briefs/105-melhorias-15-11-node-backend-9.md 7076095ea32513d7a8f9fb01d531dc646f69bcecffbad54de5422b5be878808e
+- 2026-11-15 11:30: 451 (O12) DIRTY depois do 450: E5.5 traz a develop. 453 e 454 BEHIND, aprovados: update-branch pedido ao assistente. K-341 CI verde em 89868fa6.
