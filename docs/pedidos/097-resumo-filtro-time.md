@@ -173,6 +173,10 @@
 - E4.140 (qa-engineer): QA do K-336, no mesmo head.
 - E4.141 (ux-designer): revisão de UX do K-336 implementado, parecer sem commit.
 - E4.142 (node-backend): K-335, CI vermelho no head 4c779863 (run 43661505687): tools/docs-contratos insumos.test.ts, páginas geradas (métricas, índice e 03-agregados) fora de dia; regerar com pnpm run docs:gerar e commitar.
+- E4.143 (react-frontend): K-336, achados bloqueantes do QA E4.140 (docs/qa/097-k336.md, ponta do QA): testes de Setor no FL3 (CA-39) e de setor na TENDENCIA_FLUXO do Resumo (CA-44, CA-49); A3 recomendado; commit do parecer de UX docs/ux/097-revisao-k336.md, sem rastreio na worktree 056.
+- E4.144 (tech-lead): review do K-335 (feature/097-k335-setor-fluxo, 61924d1a, CI verde).
+- E4.145 (qa-engineer): QA do K-335, no mesmo head.
+- E4.146 (tech-lead): PR do K-337 (feature/097-k337-web, ponta d04d6382; review, QA, segurança e UX aprovados no código 5ab1c63e, CI verde).
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -996,3 +1000,12 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-14 22:05: E4.141 revisão de UX do K-336 aprovada (ux-designer-28, lido): CA-41, 43, 45 e 49 atendidos; 2 baixos (sem teste de front do CA-41; aria-label do Limpar filtros). O parecer foi escrito sem commit em /home/rodrigoisensee/MetricasDSPD-056/docs/ux/097-revisao-k336.md e precisa ir para a feature/097-k336-setor-tela. ERRO-JARVIS: a worktree 056 tinha sido trocada para o K-347 pela segurança; o brief da UX apontou a 056 sem conferir o head; a UX leu o código na 052f.
 - 2026-11-14 22:13: E4.139 review do K-336 (220f57c3) aprovado com condição, parecer docs/reviews/097-k336.md em 33df20ed: A1 o K-336 só entra na develop depois do K-335 ou junto (schemas .strict() do fluxo e da tendência recusam setor; sem o K-335, marcar setor dá 400); A3 e A4 de forma; diff de 932 linhas, PR com teto: excedido. A2 vira pergunta ao dono (FL3 mostra Setor mas nenhum cartão o aplica: manter, esconder como a Equipe ou recortar projetos). Próximo: gates do K-335, depois PR conjunto ou em sequência.
 - 2026-11-14 22:20: brief selado docs/briefs/097-resumo-filtro-time-node-backend-45.md bbb8763681daedea6be446df4e83417b4dfceb85661dfe4d325af5737956994d
+- 2026-11-14 22:24: E4.142 K-335: as páginas geradas foram regeneradas (61924d1a, 52 páginas: data de Revisão e o parâmetro setor), com docs:check e 102 testes; CI do head novo a conferir. Os portões do K-335 vêm depois do CI verde.
+- 2026-11-14 22:28: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-58.md e2e83b08bf7ac4d4c6fb26102e3f34123d917dafe457939fa35402072462e7f2
+- 2026-11-14 22:28: E4.140 QA do K-336 reprovado (a6815457, ponta 25fa9bc0): 0 bugs; A1 bloqueante (CA-39, nenhum teste de Setor no FL3) e A2 bloqueante (CA-44 e CA-49, TENDENCIA_FLUXO com setor sem teste); A3 recomendado; 11 de 15 mutantes mortos. Volta E4.143 ao react-frontend, que também commita o parecer de UX sem rastreio.
+- 2026-11-14 22:36: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-126.md f8d844a8f11b3b0d06c7a7ecd8db7dee540ac20c84bd9cbb4d768173fe772d82
+- 2026-11-14 22:36: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-83.md 5333d5df0eed5bff91eb8f215f388293173a6998df9b3e7267b6e18fd7e2f05f
+- 2026-11-14 22:36: K-335 com o CI verde (61924d1a, run 43662947274): review E4.144 e QA E4.145 delegados. A conferência da entrega rodou agora contra o brief da E4.142 (só páginas geradas) e acusou o código da E4.135 como fora do escopo, porque o brief selado mais recente é o da volta. Vale a regra 27a e 2a do dono, se o forge-check pr só acusar a conferência.
+- 2026-11-14 22:43: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-127.md 4a08eab44f2280e103ead93566cc871d1cdf41475418d1e09974c9ce7a4b1dbd
+- 2026-11-14 22:43: E4.146 PR do K-337 delegado como etapa de código, porque a conferência da entrega não cobre a ponta d04d6382 (38 commits; o brief selado mais recente é de outra etapa). Vale a regra 27a e 2a do dono no forge-check pr.
+- 2026-11-14 22:43: E4.144 review do K-335 aprovado (108bfd3a): L10b e decisão 4a cumpridos (projetos e FL3 sem recorte; stories e frentes pelo quadro atual); esquemas .strict() aceitam setor; a Sustentação recusa setor com 400. A1 a A3 recomendados (visão geral sem setor, mock do T11 sem quadro_id, teto excedido de 695 linhas). Falta o QA E4.145.

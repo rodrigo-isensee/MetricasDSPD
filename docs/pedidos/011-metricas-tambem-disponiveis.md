@@ -179,3 +179,6 @@
 - 2026-11-14 21:57: brief selado docs/briefs/011-metricas-tambem-disponiveis-security-engineer-2.md 57742a4df3e426cdf52be7363c47be7ed188fdf6261f97c5777c09aabb16d889
 - 2026-11-14 21:57: E3.13 K-347 com a base K-086 atualizada (node-backend-5, fbb90d95): sem conflito; 26 testes; tsc limpo. Portões E3.14 a E3.16 (review, QA, segurança) delegados.
 - 2026-11-14 22:01: K-347 portões (fbb90d95): QA aprovado condicionado ao CI (qa-engineer-3, 53396de6); review reprovado só pelo CI na fila (tech-lead-4, 7199eb0f, ponta f762179e; A2 a A4 recomendados); segurança sem achado, parecer pronto no scratchpad, sem commit até o CI verde (security-engineer-2). Revalidação dos três quando o CI do head fechar verde.
+- 2026-11-14 22:24: brief selado docs/briefs/011-metricas-tambem-disponiveis-tech-lead-5.md 6db5c11a2b33e301b7bb6d85f469e57ae421c23fbc540f5479796ff45a153af0
+- 2026-11-14 22:24: brief selado docs/briefs/011-metricas-tambem-disponiveis-security-engineer-3.md 05aa862e3280b0f79a435a7cbc25e8e0316bc095e39f05b91ca2c7b41eca7a81
+- 2026-11-14 22:28: K-347 com o CI verde (run 43661010337 no código f762179e): review revalidado e aprovado (f647f50c), segurança aprovada sem achado (d0594f15, ponta 00e5b9b6); QA aprovado antes, condicionado ao CI, que agora está verde. Portões completos; o PR 433 sai do rascunho depois do 430 (K-086).
