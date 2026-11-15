@@ -309,6 +309,9 @@
 - E3.270 (tech-lead): delta do review do S1 D4 depois do merge da develop com o S9 (665134a3), que mexeu em origem.ts e criterios.ts.
 - E3.271 (tech-lead): encurtar o A2 do parecer de review do O16 (docs/reviews/099-c8-o16.md), que passa de 300 caracteres e trava o forge-check pr.
 - E3.272 (tech-lead): PR do S1 D4 (ponta 7f691f42; review e QA aprovados; develop com o S9 trazida), em rascunho até o ac:ref-sync do dono.
+- E3.273 (qa-engineer): delta do QA do O12 depois das voltas 5 e 6 (f15908df, CI verde): o A1 bloqueante (mutante da inversão do descarte) deve morrer.
+- E3.274 (tech-lead): delta do review do O12 depois das voltas 5 e 6 (f15908df, CI verde).
+- E3.275 (qa-engineer): delta do QA do S1 D4 depois da nota no cartão da web e do merge com o S9 (ponta 7f691f42, CI verde).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1306,3 +1309,11 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 00:38: E3.223 O12 volta 5 (1063626f): o teste do descarte agora afirma por mês e mata o mutante da inversão em o12.ts:26; descrição da versão de critério corrigida; consulta só de leitura consulta-o12-horas.txt (prazos por hora UTC) entregue ao assistente para a L13. Depois do CI, o delta do QA (A1) e do review.
 - 2026-11-15 00:39: Consulta o12-horas rodada pelo assistente: 1639 prazos (bate com a Q-RO-6c); 1421 às 12h UTC, 180 entre 20h e 21h, 14 em outras horas e 24 à meia-noite UTC. A conversão ao dia de Brasília só muda os 24 da meia-noite (1,5%), que passariam ao dia anterior. Leitura do Jarvis: meia-noite UTC em ponto tende a ser data sem hora; a L13 ganhou a opção (c), recomendada: converter, exceto meia-noite UTC em ponto, que fica no dia gravado. O O12 implementa a escolha do dono depois da resposta.
 - 2026-11-15 00:41: E3.272 PR do S1 preparado em rascunho (corpo-s1-d4.md e s1-d4-abrir-pr.txt, com --draft): o forge-check pr acusa, além da conferência, o parecer de QA desatualizado (aprovado em a49acdfc, antes da nota na web e do merge com o S9). ERRO-JARVIS: o brief afirmou review e QA aprovados sem rodar o forge-check pr antes. Daqui em diante, o Jarvis roda o forge-check pr antes de escrever o estado dos pareceres no brief. Próximo: delta do QA do S1 com o CI do head concluído.
+- 2026-11-15 00:47: O12 (1063626f): CI vermelho só no lint (dois no-unnecessary-type-assertion no teste novo). Volta rápida ao autor (E3.223).
+- 2026-11-15 00:47: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-70.md f4c89f1ab6ad523cb0e4d114ec2ef2a0d795c6de71b2ff3957d506392c77f70c
+- 2026-11-15 00:48: E3.223 O12 volta 6 (f15908df): as duas asserções de tipo desnecessárias saíram do teste do descarte; eslint e 29 testes verdes. Deltas do QA e do review depois do CI do head.
+- 2026-11-15 00:56: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-82.md e318fa4cbed1ec8b241909cafbbf5c7f1373d959bb2a6de125f152d38e38445b
+- 2026-11-15 00:56: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-146.md b4f0bf741b44e83a7486eb02b6294ffcc42929949052b3039e4b4e7762187816
+- 2026-11-15 00:58: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-83.md ed3818ab9390b39ba128d510a620969ba2f5437475e34a503295be32b90edab6
+- 2026-11-15 00:59: E3.274 delta do review do O12 aprovado (46d1153a, revisado em f15908df): só o teste do descarte e a descrição da versão de critério mudaram; o mutante da inversão agora é pego. A1 (L13) e A3 (data do critério no merge) seguem recomendados. Falta o delta do QA E3.273.
+- 2026-11-15 01:01: E3.273 delta do QA do O12 aprovado (c0d3c2f8, revisado em f15908df): o mutante do A1 agora morre; sem achados abertos. O12 com review, QA, CI e contrato aprovados. O PR fica para depois das respostas do dono à L22 e à L13, porque a L13 pode mudar o código (opção c: meia-noite UTC fica no dia gravado); então o autor implementa a escolha, traz a develop, e o PR sai com os deltas.

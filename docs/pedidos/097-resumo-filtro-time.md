@@ -185,6 +185,8 @@
 - E4.152 (tech-lead): PR do K-336 (feature/097-k336-setor-tela, ponta 2b0ecc12; review, QA e UX aprovados, CI verde no código 13e64b4f), que entra depois do K-335 (PR 438).
 - E4.153 (node-backend): K-337 traz a develop de novo depois do merge do 434 (O21); conflito só no CHANGELOG.md.
 - E4.154 (node-backend): K-335 (PR 438) traz a develop depois do merge do 434 (O21); PR DIRTY.
+- E4.155 (react-frontend): K-336 (PR 439) traz a develop depois do merge do 438 (K-335); conflito previsto só no CHANGELOG.md.
+- E4.156 (react-frontend): K-336, reconciliar os tipos do Setor da tela (FiltrosFluxoSetor, FiltrosDe) com os tipos de filtros que o K-335 trouxe na develop; o pre-push recusou o merge da E4.155 por erros de tsc.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1040,3 +1042,8 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-14 23:24: E4.153 K-337 trouxe a develop de novo (126198f9): conflito só no CHANGELOG. PR 437 liberado ao assistente com o CI desse head verde (regra 27a e 2a). PR do K-336 liberado para abrir em rascunho, atrás do 438.
 - 2026-11-14 23:26: brief selado docs/briefs/097-resumo-filtro-time-node-backend-48.md 6643edd3d1444d2e4c1994a6e2a1c9f614d9643f76648e857c5db96c5126c51f
 - 2026-11-14 23:28: E4.154 K-335 trouxe a develop (3fa29474): conflito só no CHANGELOG, as duas linhas mantidas; nenhum código mudou. PR 438 liberado ao assistente com o CI desse head verde.
+- 2026-11-15 00:46: PR 438 (K-335) mesclado na develop pelo assistente (squash travado em 360afcac). E4.155: K-336 (PR 439) traz a develop.
+- 2026-11-15 00:46: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-60.md d31875a754f425a1a2dac672134aa6082dd0e3c94358130c3bed3225db4b0dcc
+- 2026-11-15 00:49: E4.155 K-336: merge da develop com o K-335 feito só localmente (conflito no CHANGELOG); o pre-push recusou por erros de tsc: os tipos de filtros do K-335 divergem dos tipos do Setor da tela (BlocoFluxo.tsx, PainelPagina.tsx, codec.test.ts). Nada enviado. E4.156 ao react-frontend para reconciliar; depois, deltas de review e QA, porque o código muda.
+- 2026-11-15 00:49: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-61.md b2fa4928529d5a172e858b8a54f778640577cb9b60802000492cc123256fbc34
+- 2026-11-15 00:55: E4.156 K-336 com os tipos reconciliados (a48de6e3): a tela usa o FiltrosFluxo do contrato do K-335 (setor já incluído), sem o tipo paralelo FiltrosFluxoSetor; filtrosTendencia sem interseção redundante; sem mudança de comportamento; tsc, eslint e 372 testes verdes. Depois do CI do head: deltas de review e QA do K-336.
