@@ -77,6 +77,7 @@
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
 - E7.4 (node-backend): O18: entregas com e sem bug pelos vínculos pai e filho e relacionado.
 - E7.5 (node-backend): O15 com dado real pela coluna do card da demanda na abertura do bug, com a tabela aprovada pelo dono.
+- E7.6 (node-backend): CI do O18 (043842a3): cobertura de ramos do server abaixo de 100%.
 
 ## Decisões
 
@@ -205,3 +206,5 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 12:52: K-361: review (7fd9860d) e QA (1097e211, 5d779a73) aprovados no delta; UX resolve R-1 a R-3; R-4 vira K-364. Commit do parecer de UX atualizado (E3.21) antes do PR.
 - 2026-11-15 12:58: brief selado docs/briefs/105-melhorias-15-11-react-frontend-8.md 37bc074b89a4932c1b2e132508e3bf205cf6d0786bae0b0576aadf54286f1116
 - 2026-11-15 12:58: E3.22 K-363 e K-364 delegados ao react-frontend (fix/105-k363-k364, 041). 456 (K-362) mesclado; 453 e 458 em atualização pelo assistente.
+- 2026-11-15 13:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-20.md 8a892febaafaef3f71432dec08099c19ecd821683aa508cec3c475fcbdfea7af
+- 2026-11-15 13:00: O18 vermelho no CI (043842a3): cobertura de ramos do server 99,95%; E7.6 ao autor.
