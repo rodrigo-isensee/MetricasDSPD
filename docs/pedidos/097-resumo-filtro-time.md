@@ -189,6 +189,8 @@
 - E4.156 (react-frontend): K-336, reconciliar os tipos do Setor da tela (FiltrosFluxoSetor, FiltrosDe) com os tipos de filtros que o K-335 trouxe na develop; o pre-push recusou o merge da E4.155 por erros de tsc.
 - E4.157 (node-backend): K-337 (PR 437) traz a develop de novo depois do merge do 438 (K-335); PR DIRTY.
 - E4.158 (react-frontend): K-336, e2e vermelho em e2e/tests/intensivo-filtros.spec.ts:258 (IF-C pairwise): a lista de filtros esperada por painel não conhece o filtro Setor que o K-336 acrescenta.
+- E4.159 (tech-lead): delta do review do K-336 depois do merge com o K-335, da reconciliação de tipos e do e2e com o Setor (f054d450, CI verde).
+- E4.160 (qa-engineer): delta do QA do K-336, no mesmo head.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1054,3 +1056,5 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 01:16: K-336 (a48de6e3): e2e vermelho em intensivo-filtros.spec.ts:258 (IF-C pairwise): a lista de filtros esperada não conhece o Setor que o K-336 acrescenta. E4.158 ao react-frontend. Depois, deltas de review e QA, que também cobrem a reconciliação de tipos da E4.156.
 - 2026-11-15 01:16: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-62.md c6b9e4b4ef30682aa9e3dcd97b478f77bfad515db8509023b9f9bb824bfb64be
 - 2026-11-15 01:27: E4.158 K-336 e2e ajustado (f054d450): setor entrou na lista de filtros esperada do FL1, FL2 e FL3 no intensivo-filtros.spec.ts; Sustentação sem Setor; 139 de 139 no chromium. Falta: CI do head e deltas de review e QA (cobrem também a E4.156). O assistente parou por limite de uso às ~13:00.
+- 2026-11-15 02:22: brief selado docs/briefs/097-resumo-filtro-time-tech-lead-132.md f307f95f7367ebec229948d42a4214b1b60a51f2ff6c83df0a3007e1469627f3
+- 2026-11-15 02:22: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-86.md 1f78c2e219b0c1d53c6787eb5abaa467ed4a0a655ef82993174d8dc2a938badf

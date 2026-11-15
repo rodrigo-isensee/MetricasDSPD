@@ -314,6 +314,7 @@
 - E3.275 (qa-engineer): delta do QA do S1 D4 depois da nota no cartão da web e do merge com o S9 (ponta 7f691f42, CI verde).
 - E3.276 (node-backend): D1a (PR 444) traz a develop de novo; PR DIRTY.
 - E3.277 (node-backend): O20 (PR 440) traz a develop de novo; PR DIRTY.
+- E3.278 (tech-lead): delta do review do O20 depois do merge da develop com conflito em indice.ts (d24cff16, CI verde): colMap de dois níveis do O20 com o setorDoQuadro do K-335.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1325,3 +1326,4 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 01:07: E3.276 D1a trouxe a develop de novo (f1e974fb): conflito só no CHANGELOG. PR 444 liberado ao assistente com o CI desse head verde.
 - 2026-11-15 01:07: E3.277 O20 trouxe a develop de novo (d24cff16): conflito em código de produção, indice.ts, junção do colMap de dois níveis do O20 com o setorDoQuadro do K-335; 41 testes de o20 e setor verdes. PR 440 segurado: delta do review antes do merge, com o CI do head concluído.
 - 2026-11-15 01:32: O20 (d24cff16): CI verde (run 43675365131). Próximo passo, não iniciado por limite de uso: delta do review do conflito em indice.ts (colMap do O20 com setorDoQuadro do K-335); depois liberar o PR 440.
+- 2026-11-15 02:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-147.md 3a2b7add75eee51ea9e850f3b2c96c6e4db60ef4cde0e8563baca5f17069d99e
