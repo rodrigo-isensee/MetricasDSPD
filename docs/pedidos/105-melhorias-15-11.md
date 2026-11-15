@@ -13,8 +13,10 @@
 - E5. Fechar os PRs do 099 que voltam do CI (O12, PR 451, e os seguintes), porque o brief do 099 não cabe mais no teto · `técnico`
 - E6. Motivos da Sustentação com dado real depois do D1b: D2 (S5, S6, S7), D6 (S11) e D5b (motivo da Pendente no S9), conforme docs da noite do 099 e as decisões L15 a L20 da lista da manhã · `confirmado`
 
+- E7. O15, O18 e O24 com caminho para dado real: O15 pela coluna do card pai na abertura do bug (regra do dono), O18 pelo tipo de vínculo, O24 pelas etiquetas de classe de serviço (decisão do dono); análise e consulta primeiro · `confirmado`
+
 ## Fora do escopo
-- O14, O15, O18 e O24: dependem de campos no quadro (WS1, pessoas) · `confirmado`
+- O14: depende de campos no quadro (WS1, pessoas) · `confirmado`
 - O22: sem fonte por privacidade; EI_SUST: cálculo a definir com o dono · `confirmado`
 
 ## Critérios de pronto
@@ -45,6 +47,9 @@
 - E3.11 (tech-lead): delta do review do K-329 (bc33d5ea).
 - E3.12 (qa-engineer): delta do QA do K-329 (bc33d5ea).
 - E3.13 (react-frontend): K-362 (PR 456) traz a develop com o O12.
+- E3.14 (tech-lead): review do K-361.
+- E3.15 (qa-engineer): QA do K-361.
+- E3.16 (ux-designer): revisão de UX do K-361.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -58,6 +63,7 @@
 - E6.6 (node-backend): CI do D2 (c0f5d0d7): docs de contratos e fotografias desatualizadas.
 - E6.7 (ux-designer): Revisão de UX da tela do D2 (S5, S6, S7).
 - E6.8 (node-backend): D2: ajustes do UX (U1 a U6), nota do S3 (A2) e limpeza (A3, A4) numa rodada só.
+- E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 
 ## Decisões
 
@@ -68,6 +74,9 @@ DECISÃO DO DONO (2026-11-15 11:18): "P1 do D2, dono em 15/11: "B" = os cinco fl
 DECISÃO DO DONO (2026-11-15 11:24): "P2 do D2, dono em 15/11: "A" = de-para dos motivos de encerramento junta só os pares óbvios (caixa e vírgula: Contorno Aplicado, Reclassificado não é incidente, Resolução definitiva, Encerrado sem retorno, Duplicado); Solução Definitiva Validada, Encerrado com Contorno e Plano de Ação e Não é Problema ficam como outro até o dono dizer onde entram." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no S6, motivo preenchido sem par vira uma faixa própria Outro, separada de Não informado; contrato muda sem convivência (como a L22 a)." · atributos: confere=seguro; forge=0.47.0
 PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos são encontrados e pego da coluna que o card pai está no momento da abertura do bug". Leitura: a fase de detecção do O15 não vem de campo novo; vem da coluna em que estava o card pai do bug no instante em que o bug foi criado. Recibo pendente; falta o de-para coluna -> fase (Desenvolvimento, Revisão de código, Teste interno, Homologação do negócio, Produção)."
+DECISÃO DO DONO (2026-11-15 12:30): "O15, dono em 15/11: "O de os campos são encontrados e pego da coluna que o card pai está no momento da abertura do bug" e "O bug e amarado como filho do card da demanda". Regra: a fase de detecção do bug é a coluna em que estava o card da demanda (pai do bug na relação pai e filho do BusinessMap) no instante em que o bug foi criado; sem campo fase_deteccao. Falta o de-para coluna -> fase." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 12:30): "O24, dono em 15/11: "É uma etiqueta por classe" = a classe de serviço vem de uma etiqueta (tag) do BusinessMap por classe, pelo desenho já pronto (docs/analises/099-classe-por-tag.md: dicionário tag para classe em businessmap-dominio.json, hoje vazio). Falta saber as etiquetas de cada classe." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 12:31): "O15, dono em 15/11: "A decisão faça sua recomendação" = opção (a): o time propõe a tabela coluna para fase a partir das colunas reais dos quadros e traz para o dono aprovar." · atributos: confere=rapido; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -146,3 +155,8 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 12:26: D2 review aprovado (8636ed59, head 7b4ddb00): decisões do dono conferidas; A1 texto de fora do fluxo (UX), A2 nota do S3, A3/A4 limpeza; teto excedido (801 linhas). E6.7 revisão de UX disparada. K-362 trouxe a develop (6587e0b3), CI em vigia.
 - 2026-11-15 12:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-13.md ffb7da289f9892085e4d49a69e7bb1961de0debeaa51664ec4df4e5535c87f3e
 - 2026-11-15 12:27: E6.7 UX do D2: aprovado com ajustes (U1 a U6; nota do S3). E6.8 delegada: aplicar U1 a U6 (U3 só a primeira frase; a segunda é decisão do dono e fica de fora), A2 nota do S3, A3 e A4; commitar o parecer de UX. 457 (recomendados) trouxe a develop (75df1e98), CI em vigia.
+- 2026-11-15 12:28: brief selado docs/briefs/105-melhorias-15-11-tech-lead-9.md 14225f9821e8fcc22d831b077a8a586b08ec0459e8320fd6f09dab06283446b6
+- 2026-11-15 12:29: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-8.md c5496b49dffcb6247434f8644b5e97c05bc410458cc6341f385119a2d36223c4
+- 2026-11-15 12:29: brief selado docs/briefs/105-melhorias-15-11-ux-designer-3.md 20086ecf6a6b408ee2af2428815ec2883ce1e8955ba5a9027a5db434eef0ded3
+- 2026-11-15 12:31: brief selado docs/briefs/105-melhorias-15-11-node-backend-14.md bdb5d73fac09a67e9ddf727398c77b12297fbde1ccc927766378dfe915537b48
+- 2026-11-15 12:31: E7 aberto (O15, O18, O24 com as regras do dono); E7.1 análise e consulta delegadas (052d). K-361: review aprovado (b80ee749, A1 recomendado); UX aprovado com ressalvas (R-1 título do gráfico por tamanho, médio; R-2 a R-4 baixos), parecer sem commit em 052f; QA em andamento.
