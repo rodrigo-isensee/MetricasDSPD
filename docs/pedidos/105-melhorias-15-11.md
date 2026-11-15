@@ -37,6 +37,7 @@
 - E3.4 (react-frontend): K-329: Catálogo com 62 métricas no parágrafo e contador N de 65 linhas (decisão 30a do dono).
 - E3.5 (tech-lead): review do K-329.
 - E3.6 (qa-engineer): QA do K-329.
+- E3.7 (ux-designer): UX: K-357, A1 do QA do K-329 e K-361 (especificações).
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -56,6 +57,7 @@ PERGUNTA AO DONO (2026-11-15 11:05): "P1 (D2): quais valores de fluxo do chamado
 DECISÃO DO DONO (2026-11-15 11:18): "P1 do D2, dono em 15/11: "B" = os cinco fluxos seguem o PROC: INCIDENTES -DSPD SSVO SUSTENTAÇÃO VENDAS/OPERAÇÕES / SISTEMAS CORPORATIVOS; PROBLEMAS - DSPD SSVO SUSTENTAÇÃO VENDAS/OPERAÇÕES / SISTEMAS CORPORATIVOS; PEQUENAS MELHORIAS - DSPD - SSSC - SUSTENTAÇÃO SISTEMAS CORPORATIVOS; SSVO - INCIDENTE; DSPD SSVO MELHORIAS/PROJETOS." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 11:24): "P2 do D2, dono em 15/11: "A" = de-para dos motivos de encerramento junta só os pares óbvios (caixa e vírgula: Contorno Aplicado, Reclassificado não é incidente, Resolução definitiva, Encerrado sem retorno, Duplicado); Solução Definitiva Validada, Encerrado com Contorno e Plano de Ação e Não é Problema ficam como outro até o dono dizer onde entram." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no S6, motivo preenchido sem par vira uma faixa própria Outro, separada de Não informado; contrato muda sem convivência (como a L22 a)." · atributos: confere=seguro; forge=0.47.0
+PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos são encontrados e pego da coluna que o card pai está no momento da abertura do bug". Leitura: a fase de detecção do O15 não vem de campo novo; vem da coluna em que estava o card pai do bug no instante em que o bug foi criado. Recibo pendente; falta o de-para coluna -> fase (Desenvolvimento, Revisão de código, Teste interno, Homologação do negócio, Produção)."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -113,3 +115,6 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:50: brief selado docs/briefs/105-melhorias-15-11-node-backend-10.md 5e8a8128d00209f4a43a75d3186651950e6fb046b433252c5e247da797ad2443
 - 2026-11-15 11:50: D2 vermelho no CI (aebccf9b): cobertura do server e paridade do l9c pg (constante de ajuste agora verdadeira); E6.5 ao autor. 455 (K-344) CLEAN, liberado ao assistente (fila9-455-CLEAN.txt).
 - 2026-11-15 11:56: K-329: review (74212997) e QA (00c55989) aprovados; PR pedido. 451 (O12) CI verde em 6e9e7a79, liberado com update-branch e CI verde (fila11-451.txt). D2 corrigido (c0f5d0d7): cobertura do server 100% e paridade do l9c; CI em vigia. K-341 traz a develop de novo (097 E4.171).
+- 2026-11-15 11:57: 454 (K-341) vermelho no e2e em cb37ac38: sustentacao-no-operacional.spec.ts:314, cada asserção recebe o título da aba seguinte (navegação por posição?). Assistente suspeita de gatilho de outro PR. Investigação depois do merge da develop em curso (E4.171). Quarta quebra de teste de tela por estado ou ordem antiga hoje (retrospectiva).
+- 2026-11-15 12:06: brief selado docs/briefs/105-melhorias-15-11-ux-designer-1.md 733d509937ed67caf46bc3c181d474c7c76925b6275e1be658dae668ea17bd82
+- 2026-11-15 12:06: E3.7 UX (K-357, A1 do QA do K-329, K-361) delegado ao ux-designer na branch docs/105-ux-ajustes (052h), sem commit; o tech-lead commita depois.
