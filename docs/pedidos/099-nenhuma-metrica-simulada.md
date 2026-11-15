@@ -345,6 +345,8 @@
 - E3.306 (node-backend): K-349, recomendados do O20 (mutantes vivos, predicado único, herança no doc).
 - E3.307 (tech-lead): review do K-349 (05aa7dc0).
 - E3.308 (qa-engineer): QA do K-349 no mesmo head.
+- E3.309 (tech-lead): delta do review do S1 depois do merge da develop com o O8 (f327c787).
+- E3.310 (qa-engineer): delta do QA do S1, no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1425,3 +1427,6 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-155.md 9c9a3de18f4fb537049211cbf36f31a569c59e56e9816d9b1615acb20f8b59cb
 - 2026-11-15 09:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-91.md 574e6c81b2757f81b9ee13107b8521646202a898b4ab9c4d593b441c14dbf11c
 - 2026-11-15 09:21: K-349 entregue (05aa7dc0) e conferido: 3 mutantes do O20 mortos, colunaDaEquipe único, herança no doc. Relato do autor, sem decisão: o código aceita a mesma coluna como fila num quadro e execução noutro (vale o primeiro quadro); verificar na base real se acontece antes de virar pergunta ao dono. Review E3.307 e QA E3.308 selados (056/056d).
+- 2026-11-15 09:23: entrega conferida f327c78773e8cc9b0db0b39a31f9eeffc889dccd
+- 2026-11-15 09:24: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-156.md 3b56d936d74fd34b087efb6d29b615bd2a54d9e5b67607b00f4bd3960eae5366
+- 2026-11-15 09:24: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-92.md 9cfe7c3df903904702686cb80bd85b7364edf6a5a7e7e946ce26644648df2805
