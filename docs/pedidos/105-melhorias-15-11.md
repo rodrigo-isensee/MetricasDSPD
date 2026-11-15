@@ -44,6 +44,8 @@
 - E5.5 (node-backend): O12 (PR 451) traz a develop com o K-359.
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 - E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
+- E6.3 (tech-lead): review do D2 (S5, S6, S7).
+- E6.4 (qa-engineer): QA do D2 (S5, S6, S7).
 
 ## Decisões
 
@@ -103,3 +105,7 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-5.md e36af5b27f6ad2655778364ca346a13aaabb6b5d0058e6594d91e746fcaf27a0
 - 2026-11-15 11:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-5.md b3b817e7d13ffb8ea1f7b30a64f57369c4b51b3e0d7d68f62741026e79810a0f
 - 2026-11-15 11:41: K-329 entregue (62d39db6) e conferido; decisão 30a bate com o catálogo (65 linhas, 62 códigos). E3.5 e E3.6 selados, esperam o CI.
+- 2026-11-15 11:44: entrega conferida aebccf9b99a495914904fa6553636da8be0c448c
+- 2026-11-15 11:45: brief selado docs/briefs/105-melhorias-15-11-tech-lead-6.md 582674ac9e1235dfcab1882c63a25a5009f3736f28cc076759ee66cd2d4438d8
+- 2026-11-15 11:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-6.md 8353832f87d4aaa2f7908e34e31a299c6844d033190d2e7d440cd011ea0963de
+- 2026-11-15 11:45: Recomendados: review (af832fd4) e QA (5f1b2d70) revalidados em 91043934; PR pedido ao assistente (recomendados-abrir-pr.txt). E6.2 D2 entregue (aebccf9b) e conferido, classe N; E6.3 e E6.4 selados, esperam o CI; três escolhas do autor vão ao review (fluxo_proc no JSON do domínio, nota excecao-sla desacoplada, S3 sem a nota Não igual a vazio).
