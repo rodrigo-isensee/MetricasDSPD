@@ -329,6 +329,7 @@
 - E3.290 (tech-lead): delta do review do O16 depois dos merges da develop (b56635e9).
 - E3.291 (qa-engineer): delta do QA do O16, no mesmo head.
 - E3.292 (node-backend): O8 (PR 442) traz a develop na fila serializada (rodada 4), depois do merge do O16.
+- E3.293 (node-backend): K-356, o caso P5 > E5 de packages/metricas/src/regras.property.test.ts estoura o testTimeout de 15 s com cobertura sob carga.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1372,3 +1373,5 @@ DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/1
 - 2026-11-15 08:16: CI do O16 concluído verde em b56635e9; deltas de review (E3.290) e QA (E3.291) disparados.
 - 2026-11-15 08:19: O16: deltas de review (fb593279) e QA (9d720ce6) aprovados sobre b56635e9, sem achado novo; mutante M1 morto. Aguarda o CI do head 9d720ce6 para liberar o 443 (regra 27a/2a).
 - 2026-11-15 08:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-79.md 45f3d9b1b33d0c7f41e3983b7817047b9c76e222cfaa177c034d834a6aa695af
+- 2026-11-15 08:35: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-80.md 41adb0eba36375330875b8b306861d1406d54546138d07e4cad92e9d7ee3875d
+- 2026-11-15 08:35: E3.293 K-356 delegado ao node-backend (worktree 052f, branch fix/099-k356-p5-timeout) enquanto o 443 espera o e2e.
