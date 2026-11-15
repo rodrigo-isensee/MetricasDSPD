@@ -172,6 +172,7 @@
 - E4.139 (tech-lead): review do K-336 (feature/097-k336-setor-tela, 220f57c3, CI verde).
 - E4.140 (qa-engineer): QA do K-336, no mesmo head.
 - E4.141 (ux-designer): revisão de UX do K-336 implementado, parecer sem commit.
+- E4.142 (node-backend): K-335, CI vermelho no head 4c779863 (run 43661505687): tools/docs-contratos insumos.test.ts, páginas geradas (métricas, índice e 03-agregados) fora de dia; regerar com pnpm run docs:gerar e commitar.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -227,6 +228,7 @@ DECISÃO DO DONO (2026-11-14 15:38): Consulta C5 do filtro Setor: opção a, o d
 PERGUNTA AO DONO (2026-11-14 16:04): "PERGUNTA: no Apontamento, o filtro Setor também recorta o mapa diário, como o filtro Equipe já faz (decisão do dono para a Equipe, K-286)? Recomendação (a): sim, igual à Equipe; a segurança confirma que não aumenta a exposição e deixar o mapa fora confundiria. (b): o mapa diário fica fora do recorte do Setor (uma linha em filtrar())."
 DECISÃO DO DONO (2026-11-14 16:28): Pergunta do K-337: o filtro Setor também recorta o mapa diário do Apontamento, como o filtro Equipe (K-286)? Opção a: sim, igual à Equipe (recomendada pela segurança, pelo review e pelo QA). O comportamento já implementado no K-337 servidor fica como está. → "A" · atributos: confere=rapido; forge=0.46.0
 DECISÃO DO DONO (2026-11-14 21:45): Consulta C5 rodada pelo assistente do app a pedido do dono (14/11), só leitura, no banco local com dados reais: 0 cards com mais de um quadro; total 18654 cards (frente 505, projeto 461, story 13007, sem granularidade 4681), dim_card_versao com 33011 linhas e 7 quadros. Pelo critério do plano 097-plano-e5-e7 (R2, até 2%), o filtro Setor usa o quadro atual do card, sem ADR. Destrava o K-335 (L10b). O banco local ficou ligado para o roteiro do dono. → "cards_com_mais_de_um_quadro: NENHUM. A consulta voltou 0 linhas, em todas as granularidades." · atributos: confere=rapido; forge=0.46.0
+PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o resto da noite. → "No FL3 o filtro Setor aparece, mas nenhum cartão o aplica (E1 a E9 não têm equipe). (a) manter visível com 'Não afetado por: Setor'; (b) esconder no FL3 como a Equipe; (c) recortar os projetos pelo setor. Recomendação: (b)."
 
 ## Histórico
 - 2026-11-11 13:27: pedido registrado pelo Jarvis; recibo enviado ao dono.
@@ -991,3 +993,6 @@ DECISÃO DO DONO (2026-11-14 21:45): Consulta C5 rodada pelo assistente do app a
 - 2026-11-14 22:03: brief selado docs/briefs/097-resumo-filtro-time-qa-engineer-82.md 1ac94e2496ef8652fe56a22b27043784b6926b4a0135488842fa0939845b0fe2
 - 2026-11-14 22:03: brief selado docs/briefs/097-resumo-filtro-time-ux-designer-28.md 259dc50f0bcb2b3f97974ce8aaaa99cd64631cab020ba526d947acbe46b81757
 - 2026-11-14 22:04: CI das branches (consulta do Jarvis): K-341 24620180 vermelho só no format:check de sem-projeto-fixo.test.tsx (E4.138); K-334 5f90f271 verde; K-336 220f57c3 verde; K-215 servidor d5abb4ea verde. Delegados E4.138 (K-341 prettier), E4.139 a E4.141 (review, QA e UX do K-336) e E3.31 do 087 (revalidar o review do K-215 servidor).
+- 2026-11-14 22:05: E4.141 revisão de UX do K-336 aprovada (ux-designer-28, lido): CA-41, 43, 45 e 49 atendidos; 2 baixos (sem teste de front do CA-41; aria-label do Limpar filtros). O parecer foi escrito sem commit em /home/rodrigoisensee/MetricasDSPD-056/docs/ux/097-revisao-k336.md e precisa ir para a feature/097-k336-setor-tela. ERRO-JARVIS: a worktree 056 tinha sido trocada para o K-347 pela segurança; o brief da UX apontou a 056 sem conferir o head; a UX leu o código na 052f.
+- 2026-11-14 22:13: E4.139 review do K-336 (220f57c3) aprovado com condição, parecer docs/reviews/097-k336.md em 33df20ed: A1 o K-336 só entra na develop depois do K-335 ou junto (schemas .strict() do fluxo e da tendência recusam setor; sem o K-335, marcar setor dá 400); A3 e A4 de forma; diff de 932 linhas, PR com teto: excedido. A2 vira pergunta ao dono (FL3 mostra Setor mas nenhum cartão o aplica: manter, esconder como a Equipe ou recortar projetos). Próximo: gates do K-335, depois PR conjunto ou em sequência.
+- 2026-11-14 22:20: brief selado docs/briefs/097-resumo-filtro-time-node-backend-45.md bbb8763681daedea6be446df4e83417b4dfceb85661dfe4d325af5737956994d
