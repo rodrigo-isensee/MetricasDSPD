@@ -38,6 +38,8 @@
 - E3.5 (tech-lead): review do K-329.
 - E3.6 (qa-engineer): QA do K-329.
 - E3.7 (ux-designer): UX: K-357, A1 do QA do K-329 e K-361 (especificações).
+- E3.8 (tech-lead): Commit e envio das especificações de UX da E3.7.
+- E3.9 (react-frontend): K-361: nota do tipo sem tamanho no O8, pela especificação docs/ux/105-k361-o8-sem-tamanho.md.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -121,3 +123,6 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 12:06: E3.7 UX (K-357, A1 do QA do K-329, K-361) delegado ao ux-designer na branch docs/105-ux-ajustes (052h), sem commit; o tech-lead commita depois.
 - 2026-11-15 12:07: brief selado docs/briefs/105-melhorias-15-11-node-backend-11.md df79cdb3de5f2b19886f35542cf8a76e52e24d909e4137489b6c579d945abdf2
 - 2026-11-15 12:07: D2 vermelho de novo (c0f5d0d7): docs-contratos (páginas geradas e fotografias; mudança incompatível sem registro); E6.6 ao autor. E3.7 UX entregue na worktree 052h sem commit: K-357 corrigido, CA-1/CA-2 do Catálogo atualizados à decisão 30a (com frase proposta para explicar 62 métricas e 65 linhas, a validar pelo dono na tela), especificação nova docs/ux/105-k361-o8-sem-tamanho.md (CA-1 a CA-7). Falta commitar (tech-lead) e implementar o K-361 e a frase do Catálogo.
+- 2026-11-15 12:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-7.md 07f18bf0b6440de38e7ab5b70104932a4c535f948e9dd5d04b76a414f24afb61
+- 2026-11-15 12:12: brief selado docs/briefs/105-melhorias-15-11-react-frontend-4.md 204916b55e5c73343555efba827062f10e0af15493ac3a2214f4a2a05c54c2cb
+- 2026-11-15 12:13: E3.8 especificações de UX commitadas (docs/105-ux-ajustes, 81dbeb2a). E3.9 K-361 delegado ao react-frontend (feature/105-k361-o8-sem-tamanho, 052f).
