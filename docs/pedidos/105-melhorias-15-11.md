@@ -64,6 +64,8 @@
 - E6.6 (node-backend): CI do D2 (c0f5d0d7): docs de contratos e fotografias desatualizadas.
 - E6.7 (ux-designer): Revisão de UX da tela do D2 (S5, S6, S7).
 - E6.8 (node-backend): D2: ajustes do UX (U1 a U6), nota do S3 (A2) e limpeza (A3, A4) numa rodada só.
+- E6.9 (tech-lead): delta do review do D2 (8c494dcb).
+- E6.10 (qa-engineer): delta do QA do D2 (8c494dcb).
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 
 ## Decisões
@@ -164,3 +166,7 @@ PERGUNTA AO DONO (2026-11-15 12:35): "Dono em 15/11, sobre Prioritario: "E a mes
 - 2026-11-15 12:31: brief selado docs/briefs/105-melhorias-15-11-node-backend-14.md bdb5d73fac09a67e9ddf727398c77b12297fbde1ccc927766378dfe915537b48
 - 2026-11-15 12:31: E7 aberto (O15, O18, O24 com as regras do dono); E7.1 análise e consulta delegadas (052d). K-361: review aprovado (b80ee749, A1 recomendado); UX aprovado com ressalvas (R-1 título do gráfico por tamanho, médio; R-2 a R-4 baixos), parecer sem commit em 052f; QA em andamento.
 - 2026-11-15 12:34: brief selado docs/briefs/105-melhorias-15-11-react-frontend-7.md 5958f61aa335199d3616e259e4735167c0e362b5689e03cc819271b9a23492b3
+- 2026-11-15 12:35: E7.1 análise entregue (docs/105-analise-o15-o18-o24, 7f31b197): O15 tem pai (card_pai) e histórico; falta de-para coluna para fase (proposta por papel e nome; 3 perguntas: pai Sprint, pai em backlog, Aguardando Gmud). O18: vínculos no staging, falta projetar e escolher o tipo. O24: as etiquetas não são coletadas (tag_ids fora do EXPAND); precisa de código. Consulta só leitura pedida ao assistente.
+- 2026-11-15 12:36: brief selado docs/briefs/105-melhorias-15-11-tech-lead-10.md 7d969d68d24f6183100e271464369fd48b824a8fa1a536f53a8dad6c7c5c2a34
+- 2026-11-15 12:36: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-9.md 6d5bea972250d5e56beec9dff0768e5686e00032240f54133e2c8935ce513b0d
+- 2026-11-15 12:36: E6.8 D2 ajustado (8c494dcb): U1, U2, U3 parcial, U5, U6, nota do S3, A3, A4; U4 não aplicado (o texto seria falso). Mudança incompatível do enum de notas do S3 registrada. Deltas E6.9 e E6.10 selados, esperam o CI. Consulta O15, O18, O24 pedida ao assistente.
