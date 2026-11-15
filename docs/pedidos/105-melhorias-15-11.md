@@ -94,6 +94,7 @@
 - E7.13 (node-backend): CI do O24 (79b4b442): cobertura do server abaixo de 100%.
 - E7.14 (tech-lead): tech-lead do O18 (f7e6a76a).
 - E7.15 (qa-engineer): qa-engineer do O18 (f7e6a76a).
+- E7.16 (node-backend): CI do O15 (d8803179): cobertura do server e dois testes pg.
 
 ## Decisões
 
@@ -252,3 +253,5 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-22.md daa9c3c8d7cbf2030c208da9594a80a21584ca63d03953f5b8112461095f3d35
 - 2026-11-15 13:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-23.md c314d0b73a7ca084ceba7bd21c2b54bc76d54b3ce1a2c94aa9af25501c2cf88a
 - 2026-11-15 13:28: 452 (D1b) mesclado pelo assistente (beece234); develop ad243395. E6.11 D2 traz a develop com o A5 (041); E1.11 recomendados trazem a develop (052c).
+- 2026-11-15 13:28: brief selado docs/briefs/105-melhorias-15-11-node-backend-24.md af4be8e1527541088d4f155952c45df995b6689d94ea7cc4deef0646ca84ab8c
+- 2026-11-15 13:28: O15 vermelho no CI (d8803179): cobertura do server e dois testes pg (contagem do ref-sync com a tabela nova; caso da fase de detecção); E7.16 ao autor.
