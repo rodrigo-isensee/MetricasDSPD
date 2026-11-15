@@ -295,6 +295,9 @@
 - E3.256 (qa-engineer): QA do O8 lote A4, no mesmo head.
 - E3.257 (software-architect): O12, aprovação da mudança incompatível do contrato resultados/O12 (porResponsabilidade e vencidosCausaInterna anuláveis, motivoResponsabilidade obrigatório), pela politica-de-mudanca §5, no molde da do O8; o prazo de convivência é a L22 do dono.
 - E3.258 (tech-lead): O12, aceite da mudança incompatível de resultados/O12 já aprovada pelo arquiteto (aprovacao-contrato-o12.md): aceitas.json, docs:fotografar, retirar o aceite, docs:check verde e a nota do arquiteto no documento da feature.
+- E3.259 (tech-lead): review do D1b (feature/099-d1b-dominios, 5ec7d8e8, CI verde).
+- E3.260 (qa-engineer): QA do D1b, no mesmo head.
+- E3.261 (security-engineer): segurança do D1b (domínios e vocabulário na fronteira da allow-list), no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1257,3 +1260,6 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 00:05: 08:00, pelo assistente: 433 (K-347) mesclado; develop em 8232d1d3. Fila: 436, 438, 437 e 435. PR 432 (K-126) DIRTY de novo: E2.23 do 037. PR 440 (O20) em rascunho. ERRO-JARVIS: o brief do PR do O20 não pediu --draft no gh pr create, e o PR nasceu normal (o assistente converteu). Daqui em diante, o brief de PR que precisa esperar outro diz --draft no comando. O Forge 0.47.0 saiu; a atualização fica para depois de esvaziar a fila, com o tech-lead, e o assistente roda quando o Jarvis pedir.
 - 2026-11-15 00:05: E3.258 aceite do contrato do O12 feito (90f51f6b): as 4 diferenças da nota, hash 4aae5821, aceitas.json com entrada retirada, docs:fotografar, docs:check ok; nota do arquiteto e aceite no 052-integracao-businessmap.md, seção 13 (evita conflito com a seção do O8 em metricas-complementares.md). Bloqueio às 08:10: o forge-check 0.46.0 recusa ('atrás do repositório; peça à pessoa: forge atualizar'); pedido ao assistente. Os briefs novos (K-126 E2.23 do 037, gates do O12 e do D1b) esperam a atualização.
 - 2026-11-15 00:06: Decisão do Jarvis sobre a atualização do Forge (o assistente perguntou, e a regra do dono é: o assistente atualiza quando o Jarvis pedir): rodar agora. Nenhum agente nem parecer em andamento; os portões dos 4 PRs da fila já fecharam; o forge-check 0.46.0 já não vale e trava o time.
+- 2026-11-15 00:14: 08:00, pelo assistente: 433 (K-347) mesclado; develop em 8232d1d3. Fila: 436, 438, 437 e 435. PR 432 (K-126) DIRTY de novo: E2.23 do 037. PR 440 (O20) em rascunho. ERRO-JARVIS: o brief do PR do O20 não pediu --draft no gh pr create, e o PR nasceu normal (o assistente converteu). Daqui em diante, o brief de PR que precisa esperar outro diz --draft no comando. O Forge 0.47.0 saiu; a atualização fica para depois de esvaziar a fila, com o tech-lead, e o assistente roda quando o Jarvis pedir.
+- 2026-11-15 00:15: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-65.md c4604f69795b0d0d131982eab47a33eaf10bd96e6fc2886634f3e8e69829ee68
+- 2026-11-15 00:15: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-138.md 33220f60b4072a0b90e336776d1e9507be047f6d05d70bea9adad81e0563e8f0
