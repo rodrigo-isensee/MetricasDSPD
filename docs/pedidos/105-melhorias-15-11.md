@@ -67,6 +67,8 @@
 - E6.9 (tech-lead): delta do review do D2 (8c494dcb).
 - E6.10 (qa-engineer): delta do QA do D2 (8c494dcb).
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
+- E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
+- E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
 
 ## Decisões
 
@@ -82,6 +84,8 @@ DECISÃO DO DONO (2026-11-15 12:30): "O24, dono em 15/11: "É uma etiqueta por c
 DECISÃO DO DONO (2026-11-15 12:31): "O15, dono em 15/11: "A decisão faça sua recomendação" = opção (a): o time propõe a tabela coluna para fase a partir das colunas reais dos quadros e traz para o dono aprovar." · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:33): "O24, dono em 15/11: "Urgente, Prioritario, PrazoFixo e Padrao são as etiquetas das clasees de serviço". De-para direto: Urgente = Urgente; PrazoFixo = Prazo fixo; Padrao = Padrão. Prioritario não existe no domínio do projeto (Urgente, Prazo fixo, Padrão, Intangível): pergunta ao dono." · atributos: confere=seguro; forge=0.47.0
 PERGUNTA AO DONO (2026-11-15 12:35): "Dono em 15/11, sobre Prioritario: "E a mesma classe pode considerar ambos". Duas leituras: (1) Prioritario e Intangível são a mesma classe; (2) Prioritario e Urgente são a mesma classe. Recibo pendente. K-361: QA reprovou por teste vazio (A1); E3.17 ao autor com A1, R-1 a R-3 do UX e A1 do review."
+DECISÃO DO DONO (2026-11-15 12:36): "Classes de serviço, dono em 15/11: "Nenhuma das duas intengivel não é classe considere classe so no que mandei ou as variações das escritas dessas classes" = as classes são só Urgente, Prioritário, Prazo fixo e Padrão (etiquetas Urgente, Prioritario, PrazoFixo, Padrao e variações de grafia); Intangível deixa de ser classe no domínio do projeto. Muda o domínio que veio do briefing (decisão do dono prevalece)." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 12:37): "O15, dono em 15/11: "A" = publicar o O15 só com os bugs que têm card da demanda (pai) na base (hoje 380 de 3211), com nota de quantos ficaram de fora; abaixo de 20 não publica." · atributos: confere=seguro; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -170,3 +174,7 @@ PERGUNTA AO DONO (2026-11-15 12:35): "Dono em 15/11, sobre Prioritario: "E a mes
 - 2026-11-15 12:36: brief selado docs/briefs/105-melhorias-15-11-tech-lead-10.md 7d969d68d24f6183100e271464369fd48b824a8fa1a536f53a8dad6c7c5c2a34
 - 2026-11-15 12:36: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-9.md 6d5bea972250d5e56beec9dff0768e5686e00032240f54133e2c8935ce513b0d
 - 2026-11-15 12:36: E6.8 D2 ajustado (8c494dcb): U1, U2, U3 parcial, U5, U6, nota do S3, A3, A4; U4 não aplicado (o texto seria falso). Mudança incompatível do enum de notas do S3 registrada. Deltas E6.9 e E6.10 selados, esperam o CI. Consulta O15, O18, O24 pedida ao assistente.
+- 2026-11-15 12:39: E3.17 K-361 volta 1 entregue (9183853f): A1 do QA (vi.mock de Barras, mutante cai), R-1 título, R-2, R-3, A1 do review; parecer de UX commitado. CI em vigia; depois, deltas de review, QA e UX.
+- 2026-11-15 12:40: brief selado docs/briefs/105-melhorias-15-11-node-backend-15.md f85e7baf4999b252314ef1fec2acd62d8c8939e64e131f6df56f3997dbe25149
+- 2026-11-15 12:40: brief selado docs/briefs/105-melhorias-15-11-node-backend-16.md 63fca879d82fba84d56edd6bdc677cf6bc4af6908387fd2752fa43037055b2ff
+- 2026-11-15 12:40: Consulta O15, O18, O24 rodada pelo assistente (resultado-o15-o18-o24.txt): o24-a 0 linhas (etiquetas não coletadas); o18-a relative 595, parent/child 246; o15-a 3211 bugs, 380 com pai na base, 28 com pai entregue antes. Dono: O15 = A (só bugs com pai, com nota). Disparados E7.2 (tabela proposta do O15, 052d) e E7.3 (O24 pelas etiquetas, 052h). Pergunta do O18 (tipo de vínculo) aberta ao dono.
