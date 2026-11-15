@@ -109,6 +109,7 @@
 - E3.10 (node-backend): K-086, trazer a develop para a fix/k086-erro-sem-payload e resolver o conflito do CHANGELOG mantendo as duas entradas.
 - E3.11 (node-backend): K-347, o tratarErro (server/src/plataforma/erros.ts) passa a logar só tipo e código em todo 5xx e no log de resposta fora do schema, em todas as rotas, sem exceção por caminho (A3 do review e QA e A1 e A2 da segurança do K-086); na fix/k347-log-5xx-sem-erro-cru, empilhada na fix/k086-erro-sem-payload.
 - E3.12 (node-backend): PR 430 (K-086) DIRTY: trazer a develop de novo (entraram o K-332 e o K-324 A+B) e resolver o CHANGELOG mantendo as entradas.
+- E3.13 (node-backend): PR 433 (K-347) DIRTY: trazer a fix/k086-erro-sem-payload atualizada (já com a develop) para a fix/k347-log-5xx-sem-erro-cru e resolver erros.ts e CHANGELOG.
 - E1.2/E2.2 (forge:tech-lead): code review do back da fase 2 e separação em 3 branches por nível (estratégicas, táticas, operacionais), uma por PR.
 - E1.3/E2.3 (forge:security-engineer): review de segurança (gatilho: dados pessoais no O22, O26, E8 e T14).
 - E1.4/E2.4 (forge:qa-engineer): QA do back da fase 2.
@@ -168,3 +169,5 @@
 - 2026-11-14 17:40: E3.10 merge da develop no K-086 (node-backend-2, cb2ca322): só CHANGELOG, as duas entradas mantidas; CI do head todo verde (run 43636457756); forge-check pr aprovado no head cb2ca32. Liberado ao assistente.
 - 2026-11-14 17:46: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-3.md 80af13cbf46fbdbfbe399b65060bee0c34b058b0851e1d2908bb9350e56fbd1f
 - 2026-11-14 21:54: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-4.md 94b38b64f56599bb0e8be35a108ad862a17aac1b3562419e059fc3d9c82f71ed
+- 2026-11-14 21:55: brief selado docs/briefs/011-metricas-tambem-disponiveis-node-backend-5.md 60d138d28f56efd9e237c20969f8e4ccbf7c3f29ee29d5d123a101aa09a8ea41
+- 2026-11-14 21:55: E3.12 PR 430 K-086 com a develop (node-backend-4, 1e2a3344): só CHANGELOG; forge-check pr aprovado no head; liberado ao assistente com o CI verde. E3.13 K-347 traz a base atualizada (node-backend-5, 052d).
