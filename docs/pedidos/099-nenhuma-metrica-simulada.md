@@ -1482,3 +1482,4 @@ DECISÃO DO DONO (2026-11-15 09:53): "Dono em 15/11: "Eu mesclei" = foi o própr
 - 2026-11-15 10:14: K-359: QA do delta aprovado (077ce434); forge-check pr aprovado em 077ce43; PR em rascunho pedido ao assistente (k359-abrir-pr.txt).
 - 2026-11-15 10:18: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-91.md b4b69a9f4130e0bc43c9510dd8bca505b8d3b28fdf250e53df7af5347e143b1e
 - 2026-11-15 10:19: PR 447 (K-356) mesclado pelo assistente. O12 sem conflito com a develop nova; espera o CI de 759f310c. K-350 (448) traz a develop (E3.326).
+- 2026-11-15 10:24: O12: review (7416a075) e QA (a51543de) do delta aprovados em 759f310c; head 4e90e988 sem conflito com a develop 204924b2. PR pedido ao assistente (o12-abrir-pr.txt); merge só com fila7-O12-CLEAN depois do CI.
