@@ -50,6 +50,7 @@
 - E3.14 (tech-lead): review do K-361.
 - E3.15 (qa-engineer): QA do K-361.
 - E3.16 (ux-designer): revisão de UX do K-361.
+- E3.17 (react-frontend): K-361 volta 1: A1 bloqueante do QA, R-1 a R-3 do UX e A1 do review.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -77,6 +78,8 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 DECISÃO DO DONO (2026-11-15 12:30): "O15, dono em 15/11: "O de os campos são encontrados e pego da coluna que o card pai está no momento da abertura do bug" e "O bug e amarado como filho do card da demanda". Regra: a fase de detecção do bug é a coluna em que estava o card da demanda (pai do bug na relação pai e filho do BusinessMap) no instante em que o bug foi criado; sem campo fase_deteccao. Falta o de-para coluna -> fase." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:30): "O24, dono em 15/11: "É uma etiqueta por classe" = a classe de serviço vem de uma etiqueta (tag) do BusinessMap por classe, pelo desenho já pronto (docs/analises/099-classe-por-tag.md: dicionário tag para classe em businessmap-dominio.json, hoje vazio). Falta saber as etiquetas de cada classe." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:31): "O15, dono em 15/11: "A decisão faça sua recomendação" = opção (a): o time propõe a tabela coluna para fase a partir das colunas reais dos quadros e traz para o dono aprovar." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 12:33): "O24, dono em 15/11: "Urgente, Prioritario, PrazoFixo e Padrao são as etiquetas das clasees de serviço". De-para direto: Urgente = Urgente; PrazoFixo = Prazo fixo; Padrao = Padrão. Prioritario não existe no domínio do projeto (Urgente, Prazo fixo, Padrão, Intangível): pergunta ao dono." · atributos: confere=seguro; forge=0.47.0
+PERGUNTA AO DONO (2026-11-15 12:35): "Dono em 15/11, sobre Prioritario: "E a mesma classe pode considerar ambos". Duas leituras: (1) Prioritario e Intangível são a mesma classe; (2) Prioritario e Urgente são a mesma classe. Recibo pendente. K-361: QA reprovou por teste vazio (A1); E3.17 ao autor com A1, R-1 a R-3 do UX e A1 do review."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -160,3 +163,4 @@ DECISÃO DO DONO (2026-11-15 12:31): "O15, dono em 15/11: "A decisão faça sua 
 - 2026-11-15 12:29: brief selado docs/briefs/105-melhorias-15-11-ux-designer-3.md 20086ecf6a6b408ee2af2428815ec2883ce1e8955ba5a9027a5db434eef0ded3
 - 2026-11-15 12:31: brief selado docs/briefs/105-melhorias-15-11-node-backend-14.md bdb5d73fac09a67e9ddf727398c77b12297fbde1ccc927766378dfe915537b48
 - 2026-11-15 12:31: E7 aberto (O15, O18, O24 com as regras do dono); E7.1 análise e consulta delegadas (052d). K-361: review aprovado (b80ee749, A1 recomendado); UX aprovado com ressalvas (R-1 título do gráfico por tamanho, médio; R-2 a R-4 baixos), parecer sem commit em 052f; QA em andamento.
+- 2026-11-15 12:34: brief selado docs/briefs/105-melhorias-15-11-react-frontend-7.md 5958f61aa335199d3616e259e4735167c0e362b5689e03cc819271b9a23492b3
