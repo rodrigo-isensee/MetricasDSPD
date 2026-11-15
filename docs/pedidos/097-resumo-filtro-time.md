@@ -201,6 +201,7 @@
 - E4.168 (qa-engineer): delta do QA do K-334 depois do merge da develop (30a1b2da).
 - E4.169 (react-frontend): K-341 (PR 454) traz a develop de novo.
 - E4.170 (react-frontend): K-344 traz a develop de novo.
+- E4.171 (react-frontend): K-341 (PR 454) traz a develop de novo.
 - E3.1 (react-frontend): L1, busca no FiltroMulti (feito, PR 336).
 - E3.6 (react-frontend): K-278, ressalvas da revisão de UX do L1 e o A5 do review (feito, PR 341).
 - E3.7 (react-frontend): K-284, aviso Marcada fora da região viva no clique e no Esc (feito, PR 346).
@@ -1085,3 +1086,5 @@ PERGUNTA AO DONO (2026-11-14 22:13): A2 do review do K-336; não bloqueia o rest
 - 2026-11-15 11:08: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-67.md 30e7cdc318124976edf18a0a9340fa13295986a675f21581102536945b23de3a
 - 2026-11-15 11:21: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-68.md be22ab382bb45c9fb2bc5253c4b592aa3b14315d40c8e48f0dc00c1c1901e86f
 - 2026-11-15 11:24: K-344 trouxe a develop de novo (7ff0d562), só CHANGELOG; forge-check pr acusa só a conferência; PR pedido ao assistente (k344-abrir-pr.txt).
+- 2026-11-15 11:52: 455 (K-344) mesclado pelo assistente. 453 (K-334) CI verde em 45b821de, BEHIND; 453 e 454 liberados com update-branch, CI verde e merge travado no head novo (fila10-453-454.txt), sem mudança de código.
+- 2026-11-15 11:56: brief selado docs/briefs/097-resumo-filtro-time-react-frontend-69.md 6fc3c47c8caae6525a2ed9e5b9489bce87179f913ff52dac6f6a4989761a9534
