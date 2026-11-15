@@ -46,6 +46,7 @@
 - E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
 - E6.3 (tech-lead): review do D2 (S5, S6, S7).
 - E6.4 (qa-engineer): QA do D2 (S5, S6, S7).
+- E6.5 (node-backend): CI vermelho do D2 (aebccf9b): cobertura do server e paridade do acelerato-l9c pg.
 
 ## Decisões
 
@@ -109,3 +110,5 @@ DECISÃO DO DONO (2026-11-15 11:25): "P3 do D2, dono em 15/11: "A" = no S5 e no 
 - 2026-11-15 11:45: brief selado docs/briefs/105-melhorias-15-11-tech-lead-6.md 582674ac9e1235dfcab1882c63a25a5009f3736f28cc076759ee66cd2d4438d8
 - 2026-11-15 11:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-6.md 8353832f87d4aaa2f7908e34e31a299c6844d033190d2e7d440cd011ea0963de
 - 2026-11-15 11:45: Recomendados: review (af832fd4) e QA (5f1b2d70) revalidados em 91043934; PR pedido ao assistente (recomendados-abrir-pr.txt). E6.2 D2 entregue (aebccf9b) e conferido, classe N; E6.3 e E6.4 selados, esperam o CI; três escolhas do autor vão ao review (fluxo_proc no JSON do domínio, nota excecao-sla desacoplada, S3 sem a nota Não igual a vazio).
+- 2026-11-15 11:50: brief selado docs/briefs/105-melhorias-15-11-node-backend-10.md 5e8a8128d00209f4a43a75d3186651950e6fb046b433252c5e247da797ad2443
+- 2026-11-15 11:50: D2 vermelho no CI (aebccf9b): cobertura do server e paridade do l9c pg (constante de ajuste agora verdadeira); E6.5 ao autor. 455 (K-344) CLEAN, liberado ao assistente (fila9-455-CLEAN.txt).
