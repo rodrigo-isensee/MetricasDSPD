@@ -28,6 +28,7 @@
 - E1.5 (node-backend): superRefine do resultadoO8 alinhado à L24 (a) do K-359.
 - E1.6 (node-backend): format:check vermelho em 07c534d6 (dois arquivos do contratos).
 - E2.1 (jarvis): K-341, K-334 e K-344 trazem a develop pelas etapas E4.162 a E4.164 do pedido 097, onde já estão os pareceres.
+- E3.1 (react-frontend): K-362: teste do destino do item O12 da faixa de atenção.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -39,6 +40,7 @@
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-15 10:44): "recibo confirmado: "Computador está livre pra você" (resposta ao recibo das melhorias; pedido literal do dono: "Pode fazer as melhorias a meta é até amanhã tudo acabado")" · atributos: confere=rapido; forge=0.47.0
 PERGUNTA AO DONO (2026-11-15 11:05): "P1 (D2): quais valores de fluxo do chamado seguem o PROC (SSVO)? Recomendação: os três de agosto (INCIDENTES -DSPD SSVO, PROBLEMAS - DSPD SSVO, PEQUENAS MELHORIAS - DSPD - SSSC); SSVO - INCIDENTE e DSPD SSVO MELHORIAS/PROJETOS de fora até confirmar."
+DECISÃO DO DONO (2026-11-15 11:18): "P1 do D2, dono em 15/11: "B" = os cinco fluxos seguem o PROC: INCIDENTES -DSPD SSVO SUSTENTAÇÃO VENDAS/OPERAÇÕES / SISTEMAS CORPORATIVOS; PROBLEMAS - DSPD SSVO SUSTENTAÇÃO VENDAS/OPERAÇÕES / SISTEMAS CORPORATIVOS; PEQUENAS MELHORIAS - DSPD - SSSC - SUSTENTAÇÃO SISTEMAS CORPORATIVOS; SSVO - INCIDENTE; DSPD SSVO MELHORIAS/PROJETOS." · atributos: confere=seguro; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -65,3 +67,7 @@ PERGUNTA AO DONO (2026-11-15 11:05): "P1 (D2): quais valores de fluxo do chamado
 - 2026-11-15 11:10: E1.6 parou: o cabeçalho Depende de (099, 097, escrito como contexto) virou bloqueio no forge-check proximo; corrigido para nenhum e E1.6 relançada. ERRO-JARVIS: dependência de contexto escrita como bloqueio no cabeçalho do pedido.
 - 2026-11-15 11:11: entrega conferida e7bd8dfa34d20440c6f63764d7df1d4fea590046
 - 2026-11-15 11:16: O12: review (d35a9fff) e QA (b26e3368) aprovados em a021a14b; A6/A3 viram K-362. Pedido ao assistente: update-branch do 451.
+- 2026-11-15 11:17: 451 atualizado pelo assistente (b9debb2b), CI em vigia. Dado para a retrospectiva (assistente): três vezes hoje (K-314 F1, S1, O12) um teste de tela ou de lista quebrou porque a métrica saiu de mock para dado real.
+- 2026-11-15 11:17: 450 (K-359) CLEAN em d43c1795, CI verde com e2e; liberado ao assistente (fila8-450-CLEAN.txt).
+- 2026-11-15 11:21: brief selado docs/briefs/105-melhorias-15-11-react-frontend-2.md d1cecae0ac8b833ac680df752350db858c11f25dd044f22fad791485c45563a6
+- 2026-11-15 11:21: 450 (K-359) mesclado. Disparados: K-344 traz a develop (097 E4.170, 041b) e E3.1 K-362 (052d).
