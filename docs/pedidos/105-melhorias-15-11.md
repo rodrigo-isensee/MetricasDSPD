@@ -91,7 +91,16 @@
 - E3.54 (tech-lead): tech-lead: registro posterior revalida (085b5f0b).
 - E3.55 (qa-engineer): qa-engineer: registro posterior revalida (085b5f0b).
 - E3.56 (tech-lead): corrige o pedido no frontmatter do parecer de review.
+- E3.57 (devops-engineer): K-369: db-backup.sh respeita PG_PORT.
+- E3.58 (tech-lead): tech-lead do K-369 (c87f45f8).
+- E3.59 (qa-engineer): qa-engineer do K-369 (c87f45f8).
+- E3.60 (react-frontend): recomendados de teste da tela (T2 n=20 e texto do S1).
+- E3.61 (tech-lead): tech-lead dos testes recomendados da tela (9592ebe2).
+- E3.62 (qa-engineer): qa-engineer dos testes recomendados da tela (9592ebe2).
+- E3.63 (security-engineer): segurança do K-369 (c87f45f8).
+- E3.64 (tech-lead): integração: CHANGELOG dos PRs 471, 473 e 474.
 - E4.1 (agile-coach): rascunho da retrospectiva do pedido 105.
+- E4.2 (agile-coach): atualiza o rascunho da retrospectiva do pedido 105.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -102,6 +111,17 @@
 - E5.8 (devops-engineer): roteiro do dono para a release 105.
 - E5.9 (tech-lead): como os chamados antigos ganham o fluxo do D2.
 - E5.10 (devops-engineer): roteiro da release 105 com o passo do fluxo.
+- E5.11 (devops-engineer): roteiro roda numa pasta própria da main.
+- E5.12 (tech-lead): prepara os textos da release 105.
+- E5.13 (tech-lead): homolog atrás da main antes da release 105.
+- E5.14 (tech-lead): tech-lead da release 105.
+- E5.15 (security-engineer): security-engineer da release 105.
+- E5.16 (qa-engineer): qa-engineer da release 105.
+- E5.17 (devops-engineer): devops-engineer da release 105.
+- E5.18 (tech-lead): release 105: CHANGELOG e roteiro pelos achados dos portões.
+- E5.19 (devops-engineer): release 105: roteiro pelos achados dos portões.
+- E5.20 (tech-lead): review revalida a release 105 depois dos ajustes de texto.
+- E5.21 (tech-lead): mescla a release 105 na homolog (PR 472).
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 - E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
 - E6.3 (tech-lead): review do D2 (S5, S6, S7).
@@ -123,6 +143,10 @@
 - E6.19 (security-engineer): security-engineer do ac:reprojetar-fluxo (01bcc5c6).
 - E6.20 (node-backend): ac:reprojetar-fluxo: cobertura e achados do review.
 - E6.21 (tech-lead): review revalida o ac:reprojetar-fluxo (ab43b72a).
+- E6.24 (node-backend): ac:reprojetar-fluxo traz a develop (assinatura nova do fluxoDoChamado).
+- E6.25 (tech-lead): tech-lead: reprojetar-fluxo revalida (ceb86877).
+- E6.26 (qa-engineer): qa-engineer: reprojetar-fluxo revalida (ceb86877).
+- E6.27 (security-engineer): segurança revalida o reprojetar-fluxo (ceb86877).
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
@@ -169,6 +193,9 @@
 - E7.44 (security-engineer): segurança regrava o parecer do O24 com autoria.
 - E7.45 (tech-lead): traz a develop depois do squash do D2 (feature/105-o15-fase-deteccao).
 - E7.46 (tech-lead): traz a develop depois do squash do O15 (feature/105-o24-etiquetas).
+- E7.47 (node-backend): recomendados do O24 no servidor (A1 e A2 do review).
+- E7.48 (tech-lead): tech-lead dos recomendados do O24 no servidor (a806f3f0).
+- E7.49 (qa-engineer): qa-engineer dos recomendados do O24 no servidor (a806f3f0).
 
 ## Decisões
 
@@ -194,6 +221,7 @@ DECISÃO DO DONO (2026-11-15 16:54): "2026-11-15 merges 464 e 465 pelo Chrome: p
 DECISÃO DO DONO (2026-11-15 16:54): "2026-11-15 quem mescla na develop: recomendação 'a) daqui para a frente só o assistente mescla, na ordem e com CI verde'; dono: "1 a"." · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 16:55): "2026-11-15 registro posterior (A3 da UX do K-351): pergunta 'o que significa: a) chamado aberto depois que o atendimento já aconteceu, b) outra coisa'; dono: "A". Falta: existe no Acelerato o campo que marca isso?" · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 16:56): "2026-11-15 registro posterior, campo no Acelerato: pergunta 'a) marca, com o campo / b) não marca ou não sei: o texto diz que a regra existe mas hoje nenhum chamado é excluído'; dono: "B"." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 18:59): "2026-11-15 noite: dono: "toque tudo". Leitura do Jarvis: seguir a release 105 até o PR da main e tocar em paralelo os cartões recomendados que não dependem de decisão (K-369, K-370, K-366, recomendados abertos), sem decidir regra de negócio." · atributos: confere=rapido; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -430,3 +458,30 @@ DECISÃO DO DONO (2026-11-15 16:56): "2026-11-15 registro posterior, campo no Ac
 - 2026-11-15 17:50: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-28.md 507a5550d65f73b48e3d39f8ce692bbc68a32a415f1c8498e6cf5c648b166ac4
 - 2026-11-15 17:51: brief selado docs/briefs/105-melhorias-15-11-security-engineer-7.md f6f6a0e01653c311f93f6192022784b9d6499e01fa6712257e1fe07229547b7f
 - 2026-11-15 17:54: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-2.md 8d6810b810865dfcc5563a9f58da2838cff1add2e0f49d662bf7b7bad2b0fda4
+- 2026-11-15 17:58: brief selado docs/briefs/105-melhorias-15-11-node-backend-33.md 7566e779ad543ad6f5aef79009d4fa67547dfee8e2c7dd32711ad90059c2379e
+- 2026-11-15 18:00: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-3.md 5eedef22d01e72134ec32cdda587d439bc4892f56fd78141d48f9926f10a9aa4
+- 2026-11-15 18:01: brief selado docs/briefs/105-melhorias-15-11-tech-lead-44.md ac2acb9de9821de97d3b5c15c597f3bea1c3b4f1093f5dbd15770fc3dc839f90
+- 2026-11-15 18:01: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-29.md 7aba52a636eb9b52730c0d4420686868e16fa08b7778917ab3bcc5336c71f9dc
+- 2026-11-15 18:10: brief selado docs/briefs/105-melhorias-15-11-tech-lead-45.md 290820923ba3bf601a2adb700e3607785d54f01fca0513c20b3c251d87512018
+- 2026-11-15 18:11: brief selado docs/briefs/105-melhorias-15-11-security-engineer-8.md 6abcf90bb5dc39a5efc9fc848451513d8323f3b21e9e785423451e24246b57ad
+- 2026-11-15 18:14: brief selado docs/briefs/105-melhorias-15-11-tech-lead-46.md 5ad8fb8581a9cc53203a60c6ff06f0fafb376fe2b86dee15b1f92fadc1a2b600
+- 2026-11-15 18:18: brief selado docs/briefs/105-melhorias-15-11-tech-lead-47.md 41fca2a72cbbc5294d05dc5b4a7fb24828358d5c29defda253bee44605b6c208
+- 2026-11-15 18:18: brief selado docs/briefs/105-melhorias-15-11-security-engineer-9.md 0a8a00df66d2f91a5ef810cd8d725f9083ba5524537bfa9fa3bd601ede2f6809
+- 2026-11-15 18:19: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-30.md 5b007e36cd27bad4ecab9dffd557b573522a60c1755ebe65c2016c06050d6b98
+- 2026-11-15 18:19: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-4.md d61ea319e3752a7ad1d541d61c80af6aa31d03cae235c25679849d7af6c00d77
+- 2026-11-15 18:41: 2026-11-15: devops da release 105 aprovado (docs/devops/105-release.md, 9d2cea77): ensaio do roteiro num Compose descartável (migrate até 0038, down e migrate de novo, ac:reprojetar-fluxo rc=0). Recomendados: A1 rollback da 0038 no roteiro; A2 referências velhas (branch e ponta) no passo 0.3. Achado: scripts/db-backup.sh lê PGPORT e ignora PG_PORT; no ensaio apontou para a base real 5432 (só leitura, falhou sem pg_dump): cartão para corrigir.
+- 2026-11-15 18:43: brief selado docs/briefs/105-melhorias-15-11-tech-lead-48.md f2cf99ba7e7029f81ee0227d21df6ad77fa28afbf5c53eb93aa01ea1407de59c
+- 2026-11-15 18:43: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-5.md a9fde518ab68193179505f1f4b65bd8313239eaca74a00807548eddc2f3c232d
+- 2026-11-15 18:46: brief selado docs/briefs/105-melhorias-15-11-tech-lead-49.md 7f01d2e6fa4354dcde4a7c27f7743eeb826d16d09ca293f4cdc1f734a1d2ffcf
+- 2026-11-15 18:59: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-6.md bd067945fabc09126910c7368b4adf71e2ec763ccc191ab3eeede5cecc860c04
+- 2026-11-15 19:01: brief selado docs/briefs/105-melhorias-15-11-tech-lead-50.md d07ba901c9dee0c18ef0ea79e532a224475de73835dcdca1d5cc63fa8839b075
+- 2026-11-15 19:01: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-31.md 64565280fb6fb25e2c5cec1998715e0e01c39f5d8bd44d58128b4d01c9bb5a7d
+- 2026-11-15 19:05: brief selado docs/briefs/105-melhorias-15-11-node-backend-34.md 4114f902e43fca8f6ec5b9d58c20316eff1d11546515dc7e81de5c829ce8bd73
+- 2026-11-15 19:05: brief selado docs/briefs/105-melhorias-15-11-react-frontend-20.md 1c63fb91080d9b04dd5ff6b996547a9296ed88288db9e65e970924e8f6de0480
+- 2026-11-15 19:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-51.md 6194f47ff40608bf78f9bd6fc7420bc9d94ab41d24f750fc474a953c1cbb80b3
+- 2026-11-15 19:08: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-32.md f7da121475caff2d807a409074be38f613779bd7e4860fc87e639470a447bcd3
+- 2026-11-15 19:09: brief selado docs/briefs/105-melhorias-15-11-security-engineer-10.md 0534ee4aee60de12dc40df019df3873d6771f68d1b50794ddccf3211659976d6
+- 2026-11-15 19:13: brief selado docs/briefs/105-melhorias-15-11-tech-lead-52.md 2a80e17bb14177ce02740cfafcddc730561cae1138aacfad3a882639cbbbdddb
+- 2026-11-15 19:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-33.md dc475284d738f66c58d775215443d4e308fec21b6e396cc75d71516039b6dbac
+- 2026-11-15 19:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-53.md afff099dd9d6f4a3790e88c35759d87705ffe4640fd686e86b21b7c44f13ee32
+- 2026-11-15 19:33: brief selado docs/briefs/105-melhorias-15-11-agile-coach-2.md 109785fd5c599d71add71abfe794bc34fa2b93303afcaed5c01ae98c37b0048c
