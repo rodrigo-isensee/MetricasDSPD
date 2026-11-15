@@ -54,6 +54,7 @@
 - E3.18 (tech-lead): delta tech-lead do K-361 (9183853f).
 - E3.19 (qa-engineer): delta qa-engineer do K-361 (9183853f).
 - E3.20 (ux-designer): delta ux-designer do K-361 (9183853f).
+- E3.21 (tech-lead): Commit da atualização do parecer de UX do K-361.
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -197,3 +198,7 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 12:49: brief selado docs/briefs/105-melhorias-15-11-ux-designer-4.md 0244cdfb65b88d75a63efb77552e5bb981d44051caec2268dba24d1a7232524f
 - 2026-11-15 12:49: brief selado docs/briefs/105-melhorias-15-11-node-backend-19.md fd2d7ec13054c801c6639ac8a4d72f2681efa5fe3c17b3c7518304e93b7a6ee4
 - 2026-11-15 12:50: Dono aprovou a tabela do O15 (A); E7.5 O15 delegado (feature/105-o15-fase-deteccao, 052d). D1b trouxe a develop (40673366), CI em vigia. K-361 UX do delta: R-1 a R-3 resolvidos, R-4 baixo (legenda Sem tamanho sem barra) fica como cartão.
+- 2026-11-15 12:51: entrega conferida 043842a34d11074ce50565155c51e12db6d3f051
+- 2026-11-15 12:51: E7.4 O18 entregue (043842a3): origem_bug pelo vínculo parent ou relative do lado do bug; bug conta pelo tipo (ehBug exigia fase_deteccao, nula); versão de critério. A dúvida do autor (vínculo gravado só do lado da entrega) é respondida pelo o18-a: os vínculos aparecem dos dois lados com a mesma contagem; não vai ao dono. Atenção para o O15: o teste web de origem passou a usar o O15 como exemplo de sem dado real; conflita quando o O15 ficar real.
+- 2026-11-15 12:52: brief selado docs/briefs/105-melhorias-15-11-tech-lead-12.md 3204be74fb2011a565edf9db1ac0d8bfae389d92258db9572534fe7f43f57769
+- 2026-11-15 12:52: K-361: review (7fd9860d) e QA (1097e211, 5d779a73) aprovados no delta; UX resolve R-1 a R-3; R-4 vira K-364. Commit do parecer de UX atualizado (E3.21) antes do PR.
