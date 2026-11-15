@@ -897,3 +897,9 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-14T01:12:47-03:00 | K-256 | Entrada | Aguardando sua validação | PR 407 aberto, na fila de merge · custo do trecho: lacuna |
 | 2026-11-14T01:12:47-03:00 | K-236 | Entrada | Aguardando sua validação | portões completos; PR do lote pedido, ainda não aberto · custo do trecho: lacuna |
 | 2026-11-14T01:12:47-03:00 | K-243 | Entrada | Aguardando sua validação | portões completos; PR do lote pedido, ainda não aberto · custo do trecho: 4249835869 tokens |
+| 2026-11-15T03:17:16-03:00 | K-335 | Entrada | Pronto | PR 438 mesclado na develop (conciliação E3.280, 15/11) · custo total: lacuna |
+| 2026-11-15T03:17:16-03:00 | K-347 | Entrada | Pronto | PR 433 mesclado na develop (conciliação E3.280, 15/11) · custo total: lacuna |
+| 2026-11-15T03:17:16-03:00 | K-336 | Entrada | Aguardando sua validação | PR 439 (rascunho) na fila (conciliação E3.280, 15/11) · custo do trecho: lacuna |
+| 2026-11-15T03:17:16-03:00 | K-337 | Entrada | Aguardando sua validação | PR 437 na fila (conciliação E3.280, 15/11) · custo do trecho: lacuna |
+| 2026-11-15T03:17:17-03:00 | K-126 | Entrada | Aguardando sua validação | PR 432 na fila (conciliação E3.280, 15/11) · custo do trecho: 11645245069 tokens |
+| 2026-11-15T03:17:42-03:00 | K-314 | Entrada | Aguardando sua validação | F1 no PR 435 na fila (conciliação E3.280, 15/11) · custo do trecho: lacuna |
