@@ -300,6 +300,11 @@
 - E3.261 (security-engineer): segurança do D1b (domínios e vocabulário na fronteira da allow-list), no mesmo head.
 - E3.262 (tech-lead): PR do O16 lote C8 (feature/099-c8-o16-bugs; review e QA aprovados), em rascunho até o bm:ref-sync do dono.
 - E3.263 (tech-lead): PR do O8 lote A4 (feature/099-a4-o8-tamanho; review, QA e contrato aprovados), em rascunho até a L22 do dono.
+- E3.264 (node-backend): O20 (PR 440) traz a develop depois do merge do 434 (O21) e do 436 (S9); conflito previsto em CHANGELOG.md e server/tests/qa-f6-painel.test.ts.
+- E3.265 (node-backend): S1 D4 traz a develop depois do merge do 436 (S9); conflito previsto em origem.ts, criterios.ts e testes de painel.
+- E3.266 (tech-lead): review do O12 lotes C2b e C3 (feature/099-c3-o12-acordos, 9f95bd4e, CI verde).
+- E3.267 (qa-engineer): QA do O12, no mesmo head.
+- E3.268 (node-backend): D1a traz a develop (conflito só no CHANGELOG) antes do PR.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1273,3 +1278,13 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-15 00:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-139.md d8fd914ae74de43e88a6efe9ac36afd1d6aa816555b6b5c66988cbb8a4e83551
 - 2026-11-15 00:21: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-140.md 9e1fdc1b42be5f482691bc195ba028109778042828afeabcc6d3a674a4a979bb
 - 2026-11-15 00:21: E3.261 segurança do D1b aprovada sem achados (73d86bc4, ponta 54ed59ac): os 22 valores cpe_* e as 114 etapas são opções de lista da ferramenta, sem pessoa nem texto livre; o domínio segue só com valor exato; nada novo cruza a fronteira. D1b com review, QA e segurança aprovados; o merge espera a L23 e a L20 do dono. E3.262 e E3.263 (PRs do O16 e do O8, em rascunho) delegados.
+- 2026-11-15 00:23: PR 436 (S9) mesclado na develop pelo assistente (squash travado em 0be9998a). Na develop do 099: O21 e S9. E3.264 (O20 traz a develop com O21 e S9 juntos) e E3.265 (S1 traz a develop depois do S9) delegados.
+- 2026-11-15 00:23: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-66.md 73c4cd495ae0346a875937f308865ba511b0ec771e5bf2351a6835bcfe00d837
+- 2026-11-15 00:23: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-67.md 5a57f5da666fb01935a9fe0fe9b0136cee485a60525fd4693f3b4687f8506857
+- 2026-11-15 00:24: E3.263 PR do O8 preparado em rascunho (corpo-o8-a4.md e o8-a4-abrir-pr.txt, com --draft e aviso de não mesclar antes da L22): forge-check pr só acusa a conferência (regra 27a e 2a); CI verde; conflita com a develop (O21 e S9) em painel-real-f6.pg.test.ts, painel-real-f6.test.ts e qa-f6-painel.test.ts. Depois da L22, o autor traz a develop.
+- 2026-11-15 00:25: E3.262 PR do O16 preparado em rascunho (corpo-o16-c8.md e o16-c8-abrir-pr.txt, com --draft): forge-check pr acusa, além da conferência, o A2 do review com mais de 300 caracteres (só texto); conflita com a develop (O21 e S9) em metricas.md, origem.ts e qa-f6-painel.test.ts; entra depois do 440 (O20). Ordem do que falta: bm:ref-sync do dono, encurtar o A2, o 440, trazer a develop, forge-check pr, CI.
+- 2026-11-15 00:25: E3.264 O20 trouxe a develop (1ca27c32): conflitos só no CHANGELOG e na lista de ids de qa-f6-painel.test.ts (O20, O21 e S9 reais); origem.ts mesclou sozinho. PR 440 liberado ao assistente: sai do rascunho e mescla com o CI desse head verde.
+- 2026-11-15 00:27: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-141.md fc71ab7739052c759cc7e9d596b399f49d55df392e12078460639b2d38cb29cc
+- 2026-11-15 00:27: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-68.md e965d87d5811b92885ea791d3fff87da989635437694d0b1b620c82f8dcadf40
+- 2026-11-15 00:28: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-81.md 1c60aed4dcbc5c139a703c3f0e53b9349709b7f0b5c5212cb5ec35544c686b77
+- 2026-11-15 00:28: E3.265 S1 trouxe a develop (665134a3): conflito em 10 arquivos, resolvido mantendo os dois lados; origem.ts com S1 e S9 reais; criterios.ts com as duas versões em ordem de data; o desconto de pendência do S1 usa o mesmo de-para do S9 (pausaOSla); piso da contagem sem dado real na Sustentação de 6 para 5 em origem.test.tsx. Como a resolução mexeu em código de produção (origem.ts e criterios.ts), o S1 precisa de delta de review antes do PR. O merge continua esperando o ac:ref-sync do dono.
