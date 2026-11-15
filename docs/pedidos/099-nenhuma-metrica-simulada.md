@@ -347,6 +347,7 @@
 - E3.308 (qa-engineer): QA do K-349 no mesmo head.
 - E3.309 (tech-lead): delta do review do S1 depois do merge da develop com o O8 (f327c787).
 - E3.310 (qa-engineer): delta do QA do S1, no mesmo head.
+- E3.311 (node-backend): S1 vermelho no job banco (f327c787): o teste (d) de painel-real-f6.pg ainda espera O8 sem dado real.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1430,3 +1431,5 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:23: entrega conferida f327c78773e8cc9b0db0b39a31f9eeffc889dccd
 - 2026-11-15 09:24: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-156.md 3b56d936d74fd34b087efb6d29b615bd2a54d9e5b67607b00f4bd3960eae5366
 - 2026-11-15 09:24: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-92.md 9cfe7c3df903904702686cb80bd85b7364edf6a5a7e7e946ce26644648df2805
+- 2026-11-15 09:26: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-86.md 32020534b8e6a0957011b166068ca5fb1bac4f4d94c8e6c72246448a3fd293d6
+- 2026-11-15 09:27: S1 (f327c787) vermelho no job banco: o (d) de painel-real-f6.pg ainda esperava O8 sem dado real (junção do merge). E3.311 delegado. Fila: O12 adiantado (E3.301 em andamento, worktree 052c). K-350: QA aprovado (952242ae), review em andamento.
