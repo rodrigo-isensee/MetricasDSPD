@@ -56,6 +56,7 @@
 - E6.4 (qa-engineer): QA do D2 (S5, S6, S7).
 - E6.5 (node-backend): CI vermelho do D2 (aebccf9b): cobertura do server e paridade do acelerato-l9c pg.
 - E6.6 (node-backend): CI do D2 (c0f5d0d7): docs de contratos e fotografias desatualizadas.
+- E6.7 (ux-designer): Revisão de UX da tela do D2 (S5, S6, S7).
 
 ## Decisões
 
@@ -140,3 +141,5 @@ PERGUNTA AO DONO (2026-11-15 12:01): "Dono em 15/11 sobre o O15: "O de os campos
 - 2026-11-15 12:24: brief selado docs/briefs/105-melhorias-15-11-react-frontend-6.md 0dfb889f77ca9aee9cd131c107d925a06acb77bd8915d47e93c24b7e187f7b51
 - 2026-11-15 12:24: brief selado docs/briefs/105-melhorias-15-11-node-backend-12.md a173af4321868095d294830fed6a2d94877fcae99feb11f65ef9cc5871564842
 - 2026-11-15 12:24: D2 QA aprovado (ceece92d), A1 recomendado: nota do S3 por coerência com o S7; A2: UX da linha nova. 456 (K-362) e 457 (recomendados) DIRTY depois do O12: E3.13 e E1.10 trazem a develop.
+- 2026-11-15 12:26: brief selado docs/briefs/105-melhorias-15-11-ux-designer-2.md 6b5eb2c56b174f8f98ba37d600f34d730545d9eaf37e4904deeb49ee1ac197c4
+- 2026-11-15 12:26: D2 review aprovado (8636ed59, head 7b4ddb00): decisões do dono conferidas; A1 texto de fora do fluxo (UX), A2 nota do S3, A3/A4 limpeza; teto excedido (801 linhas). E6.7 revisão de UX disparada. K-362 trouxe a develop (6587e0b3), CI em vigia.
