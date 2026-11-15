@@ -348,6 +348,8 @@
 - E3.309 (tech-lead): delta do review do S1 depois do merge da develop com o O8 (f327c787).
 - E3.310 (qa-engineer): delta do QA do S1, no mesmo head.
 - E3.311 (node-backend): S1 vermelho no job banco (f327c787): o teste (d) de painel-real-f6.pg ainda espera O8 sem dado real.
+- E3.312 (tech-lead): delta do review do O12 depois do merge da develop com O16 e O8 (77191300).
+- E3.313 (qa-engineer): delta do QA do O12, no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1436,3 +1438,6 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:28: entrega conferida eaed1ec69745ed53988654b7015f6886f2ef3bbd
 - 2026-11-15 09:28: S1: E3.311 entregue (eaed1ec6, 1 linha no (d) do .pg) e conferido; deltas E3.309/E3.310 depois do CI desse head. K-350: review (9a84c050) e QA aprovados, forge-check pr aprovado em 9a9444e; PR em rascunho pedido ao assistente (k350-abrir-pr.txt). K-349: review E3.307 e QA E3.308 disparados com o CI de 05aa7dc0 verde.
 - 2026-11-15 09:31: K-349: QA (6552b99f) e review (f9105b12) aprovados; forge-check pr aprovado em f9105b1; PR em rascunho pedido ao assistente. A1 do review vira K-360 (consulta na base real antes de perguntar ao dono).
+- 2026-11-15 09:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-157.md 463eea158f74eadce10d96f8c10c8097374096ae257c41c73969b98d4aa7f1ac
+- 2026-11-15 09:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-93.md ba233bf34c77194c9ebdd0041ab6f6c28b7b265bd81d5c630ceea0d2b350120f
+- 2026-11-15 09:33: O12 trouxe a develop (77191300): 6 conflitos de listas juntados; .pg conferidos por leitura. Conferência acusa e2e/tests/b12-fluxo.spec.ts e sustentacao-no-operacional.spec.ts fora do escopo declarado: são do commit f2c61454 do próprio O12, já revisado (regra 27a/2a). Deltas E3.312/E3.313 selados (041/041b), esperam o CI.
