@@ -250,6 +250,7 @@
 - E3.212 (qa-engineer): QA do K-325 (fix/k325-o17-stub, 4139f803), worktree /home/rodrigoisensee/Metricas/MetricasDSPD-041b.
 - E3.206 (tech-lead): delta do review do B1 depois da volta 3 (20e50cf9).
 - E3.213 (tech-lead): inventário para o dono de quanto falta no Operacional (Semanal, BusinessMap) e na Sustentação (Acelerato): por cartão, real hoje, o que falta e quem destrava, a partir da develop e do plano docs/analises/099-dado-real-operacional.md.
+- E3.214 (tech-lead): pacote único das consultas só de leitura pendentes do dono (Q-RO-1, Q-RO-4b, Q-RO-5b, Q-RO-6c, Q-RO-11, Q-RO-12 e B6-d), pronto para o assistente do app rodar como fez com a C5.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1087,3 +1088,5 @@ PERGUNTA AO DONO (2026-11-14 21:39): "quanto falta para acabar as metricas opera
 - 2026-11-14 06:16: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-71.md 8722ed8905e183cd9c2e2713f496a4a92a198a4433e0183632c02c51779ee2d2
 - 2026-11-14 07:53: Retomada 14/11: E3.211 review do K-325 aprovado (tech-lead-114, 350ce288 no remoto, sobre 4139f803); E3.212 QA do K-325 aprovado (qa-engineer-71, 858920a3, sobre 4139f803, 0 bugs, sem mutante sobrevivente), commit só local na worktree 041b, não enviado antes do reinicio do WSL. Sem gatilho de segurança nem mudança de interface. Portões do K-325 completos: pedido ao assistente do app rebase do 858920a3 sobre o remoto, push e PR, mesclado só depois do develop -> homolog da release 104.
 - 2026-11-14 21:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-116.md 100adf4af01630ccaffc3b8143fac6b1b7b90e1773401b28152fb82e9e01d061
+- 2026-11-14 21:47: E3.213 inventário (tech-lead-116) em /home/rodrigoisensee/pedidos-assistente/inventario-operacional-acelerato.md: dos 20 cartões simulados, 3 com dado real (O25, O17 por sistema, S12 só volume), 17 faltam; 11 esperam o dono (consultas só de leitura), 3 o WS1, 1 o time (O22), 2 time e dono (O24, S9); as consultas Q-RO-1, 4b, 5b, 6c, 11, 12 e B6-d destravam 12. E3.214 ao tech-lead: pacote único das consultas.
+- 2026-11-14 21:47: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-117.md f22b1deca53f1dabd4b67a0042744ec2e2928578a32859a57e87a2f1c42489fb
