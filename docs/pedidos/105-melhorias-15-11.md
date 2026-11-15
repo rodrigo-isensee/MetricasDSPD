@@ -51,6 +51,9 @@
 - E3.15 (qa-engineer): QA do K-361.
 - E3.16 (ux-designer): revisão de UX do K-361.
 - E3.17 (react-frontend): K-361 volta 1: A1 bloqueante do QA, R-1 a R-3 do UX e A1 do review.
+- E3.18 (tech-lead): delta tech-lead do K-361 (9183853f).
+- E3.19 (qa-engineer): delta qa-engineer do K-361 (9183853f).
+- E3.20 (ux-designer): delta ux-designer do K-361 (9183853f).
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -71,6 +74,7 @@
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
 - E7.4 (node-backend): O18: entregas com e sem bug pelos vínculos pai e filho e relacionado.
+- E7.5 (node-backend): O15 com dado real pela coluna do card da demanda na abertura do bug, com a tabela aprovada pelo dono.
 
 ## Decisões
 
@@ -89,6 +93,7 @@ PERGUNTA AO DONO (2026-11-15 12:35): "Dono em 15/11, sobre Prioritario: "E a mes
 DECISÃO DO DONO (2026-11-15 12:36): "Classes de serviço, dono em 15/11: "Nenhuma das duas intengivel não é classe considere classe so no que mandei ou as variações das escritas dessas classes" = as classes são só Urgente, Prioritário, Prazo fixo e Padrão (etiquetas Urgente, Prioritario, PrazoFixo, Padrao e variações de grafia); Intangível deixa de ser classe no domínio do projeto. Muda o domínio que veio do briefing (decisão do dono prevalece)." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:37): "O15, dono em 15/11: "A" = publicar o O15 só com os bugs que têm card da demanda (pai) na base (hoje 380 de 3211), com nota de quantos ficaram de fora; abaixo de 20 não publica." · atributos: confere=seguro; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 12:42): "O18, dono em 15/11: "Os dois" = opção (c): o bug é desta entrega quando ligado a ela por vínculo pai e filho OU relacionado (relative) do BusinessMap; vínculo de bug com bug não conta como entrega." · atributos: confere=seguro; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela coluna para fase proposta em docs/analises/105-o15-o18-o24.md (branch docs/105-analise-o15-o18-o24, d6e6778a), inclusive as escolhas D-1 a D-9 e as regras P-1 (pai Sprint sem fase), P-2 (pai em backlog sem fase, com nota) e P-3 (Aguardando Gmud em Produção); mínimo de 20 por fase." · atributos: confere=seguro; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -187,3 +192,8 @@ DECISÃO DO DONO (2026-11-15 12:42): "O18, dono em 15/11: "Os dois" = opção (c
 - 2026-11-15 12:44: K-329 QA do delta aprovado (e5ef7bfe); 458 liberado pela regra do fila10 (fila13-458.txt).
 - 2026-11-15 12:48: brief selado docs/briefs/105-melhorias-15-11-node-backend-18.md 293d436ca54d37f93330cb992683dd7325cf13a31cd8a81bccc862d732ac648a
 - 2026-11-15 12:48: D2 aprovado nas duas revalidações (review 650c7868, QA 57ca6081); A5 de docs/api fica para o merge da develop. D1b (452) DIRTY: E5.6 traz a develop; depois o D2 traz a develop com o D1b e o A5. E7.2 tabela do O15 pronta (d6e6778a): pergunta de aprovação ao dono.
+- 2026-11-15 12:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-11.md 300d2742267141c0a82cbe628ff669cc888336b6931bdf9252605bbc8860cdb2
+- 2026-11-15 12:49: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-10.md e76963af48f09fd52c32469418fa4801efd2242d57cf4966f9e4b17027c95e79
+- 2026-11-15 12:49: brief selado docs/briefs/105-melhorias-15-11-ux-designer-4.md 0244cdfb65b88d75a63efb77552e5bb981d44051caec2268dba24d1a7232524f
+- 2026-11-15 12:49: brief selado docs/briefs/105-melhorias-15-11-node-backend-19.md fd2d7ec13054c801c6639ac8a4d72f2681efa5fe3c17b3c7518304e93b7a6ee4
+- 2026-11-15 12:50: Dono aprovou a tabela do O15 (A); E7.5 O15 delegado (feature/105-o15-fase-deteccao, 052d). D1b trouxe a develop (40673366), CI em vigia. K-361 UX do delta: R-1 a R-3 resolvidos, R-4 baixo (legenda Sem tamanho sem barra) fica como cartão.
