@@ -332,6 +332,8 @@
 - E3.293 (node-backend): K-356, o caso P5 > E5 de packages/metricas/src/regras.property.test.ts estoura o testTimeout de 15 s com cobertura sob carga.
 - E3.294 (tech-lead): review do K-356 (250122c8).
 - E3.295 (qa-engineer): QA do K-356 no mesmo head.
+- E3.296 (tech-lead): delta do review do O8 depois do merge da develop (2c2b1b3f).
+- E3.297 (qa-engineer): delta do QA do O8, no mesmo head.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1382,3 +1384,6 @@ DECISÃO DO DONO (2026-11-15 07:08): Recado do dono pelo assistente do app (15/1
 - 2026-11-15 08:39: entrega conferida 250122c82ea61bddf89046718b77ee0c816a7c2a
 - 2026-11-15 08:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-151.md fb4c842b1183279f2d40a70f269373588e6da5375f63c074c7e744578ddca7d6
 - 2026-11-15 08:40: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-87.md f07d31d1f7519140ae3616f385005367d252efa360e453bf3723cffb95e5e963
+- 2026-11-15 08:41: entrega conferida 2c2b1b3f4fa74abfb8d5f7c25dbe1aac56498ae0
+- 2026-11-15 08:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-152.md 550c66b5bf2b2ff311da204fd88637593273d2c76e6716984deccdfa3107cba5
+- 2026-11-15 08:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-88.md a436b5c0e68a70a9cbf5d4fbfde53f5858761b20f530ca49415cf706a67aba11
