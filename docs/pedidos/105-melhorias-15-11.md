@@ -238,3 +238,4 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 13:18: brief selado docs/briefs/105-melhorias-15-11-tech-lead-15.md 8b89e60973d8ea46ca98acc21633341dc7df63495178ecb0f9223afcb1de5336
 - 2026-11-15 13:18: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-13.md d750684199265cc848df0a1635a5270d3908556bf3d5e94519abb0e2bbba7a54
 - 2026-11-15 13:18: O18 CI verde em f7e6a76a; E7.14 e E7.15 disparados. 458 (K-329) e 456 (K-362) mesclados; 452 no CI depois do update-branch.
+- 2026-11-15 13:20: E7.12 cartão O15 entregue (d8803179): CA-1 a CA-11; caso base.n = 0 cai no vazio geral (K-365). A1 do review do K-364 vira K-366. CI do O15 em vigia; depois, review, QA e UX.
