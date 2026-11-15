@@ -49,6 +49,8 @@
 - E2.17 (tech-lead): delta do review do K-126 depois da volta 2 (d689264f, CI verde).
 - E2.18 (qa-engineer): delta do QA do K-126 depois da volta 2 (d689264f, CI verde).
 - E2.19 (tech-lead): corpo e comando do PR do K-126 (fix/k126-worker-mock, review e QA aprovados no código da volta 2) e dos PRs do K-344 (fix/k344-recolhido-foco, portões completos) e do K-347 (fix/k347-log-5xx-sem-erro-cru, ainda sem portões: só o corpo marcado) para o assistente do app.
+- E2.20 (react-frontend): PR 432 (K-126) DIRTY: trazer a develop e resolver o CHANGELOG mantendo as entradas.
+- E2.21 (tech-lead): K-126, regravar o parecer de review com a ferramenta Write para registrar a autoria, e delta da junção com a develop.
 - E1.5 (forge:software-architect): proposta de tratamento do C6 de /operacional sem afrouxar o limite (K-113), a partir da medição 1f715e8, gravada na worktree -037 (sem commit: o arquiteto não tem Bash; o commit vai com a implementação).
 
 ## Decisões do usuário (registro literal)
@@ -120,3 +122,4 @@ DECISÃO DO DONO (2026-10-23): homolog-aprovada do #144, opção A ("A"): o devo
 - 2026-11-14 21:33: brief selado docs/briefs/037-pr-131-release-com-falhas-tech-lead-14.md 245afe81af89b484249b673859b49b97c94c5ac4d4ff377689a629879306ec9a
 - 2026-11-14 21:33: E2.17 delta do review do K-126 aprovado (tech-lead-13, 988afa9c, ponta e3048a5b, revisado d689264f): só o teste novo, branches 100%, W5 e W6 mortos, CI verde. K-126 com review e QA aprovados. E2.19 ao tech-lead: corpos e comandos dos PRs do K-126, K-344 e K-347.
 - 2026-11-14 21:38: E2.19 PRs preparados (tech-lead-14): K-344 pronto (só a conferência; UX precisa de commit antes do PR, pelo ux-designer na fix/k344-recolhido-foco); K-126 bloqueado pela autoria do parecer de review (regravar com Write) e conflito de CHANGELOG com a develop; K-347 como rascunho sem portões. Arquivos em /home/rodrigoisensee/pedidos-assistente/k126-k344-k347-abrir-pr.txt.
+- 2026-11-14 21:54: brief selado docs/briefs/037-pr-131-release-com-falhas-react-frontend-9.md 7efdd0cad96e81943c5a128b13badad4b89b8a5738a69bc185f4cd7b23e3d687
