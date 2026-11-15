@@ -350,6 +350,7 @@
 - E3.311 (node-backend): S1 vermelho no job banco (f327c787): o teste (d) de painel-real-f6.pg ainda espera O8 sem dado real.
 - E3.312 (tech-lead): delta do review do O12 depois do merge da develop com O16 e O8 (77191300).
 - E3.313 (qa-engineer): delta do QA do O12, no mesmo head.
+- E3.314 (node-backend): K-359, L24 (a) do dono: O8 decide a divisão por tamanho por tipo de demanda.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1441,3 +1442,4 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-157.md 463eea158f74eadce10d96f8c10c8097374096ae257c41c73969b98d4aa7f1ac
 - 2026-11-15 09:33: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-93.md ba233bf34c77194c9ebdd0041ab6f6c28b7b265bd81d5c630ceea0d2b350120f
 - 2026-11-15 09:33: O12 trouxe a develop (77191300): 6 conflitos de listas juntados; .pg conferidos por leitura. Conferência acusa e2e/tests/b12-fluxo.spec.ts e sustentacao-no-operacional.spec.ts fora do escopo declarado: são do commit f2c61454 do próprio O12, já revisado (regra 27a/2a). Deltas E3.312/E3.313 selados (041/041b), esperam o CI.
+- 2026-11-15 09:37: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-87.md 16f68d5cea0b1c21fe5fad2c37f8d8df2581615b87cb88768b484f8a98f1252f
