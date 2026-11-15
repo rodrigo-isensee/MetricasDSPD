@@ -287,6 +287,7 @@
 - E3.248 (qa-engineer): QA do D1a, no mesmo head.
 - E3.249 (security-engineer): segurança do D1a (migração 0038 e projeção de dim_chamado), no mesmo head.
 - E3.250 (tech-lead): delta do review do S1 D4 depois da volta da nota no cartão (84e6e705, CI verde).
+- E3.251 (node-backend): lote D1, parte (1b) e (1c) do recorte do arquiteto: domínios cpe_* em acelerato-dominio.json com os valores literais da B6-d em UTF-8 e etapa_fluxo com as chaves da B5-a, na ordem já aprovada (AP-099-1); sem de-para nem vigência.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1221,3 +1222,9 @@ ORDEM DO DONO (2026-11-14 21:52): Recado do dono pelo assistente do app (14/11 n
 - 2026-11-14 23:39: brief selado docs/briefs/099-nenhuma-metrica-simulada-security-engineer-23.md 712d10d97979b0444b1dd35d47eb38c80b29c0bb93a942b426d69cc26a14d6f6
 - 2026-11-14 23:39: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-133.md 73446a301d2223487ed3b68958c7a0f2045819f4b37a292b2d0f01877966989a
 - 2026-11-14 23:39: D1a com o CI verde (54d69ddc): review E3.247 e segurança E3.249 delegados; o QA E3.248 entra na próxima vaga (limite de 4 agentes). S1 com o CI verde (84e6e705): delta do review E3.250 delegado. A conferência da entrega do D1a rodou depois das voltas e acusou não cumpriu; vale a regra 27a e 2a do dono no PR.
+- 2026-11-14 23:41: E3.236 O8 volta (d25774d4): o caso (d) de painel-real-f6.pg ainda esperava o O8 sem dado real; o O8 saiu só dessa lista e o caso novo (d2) confere o O8 real com a regra do motivoPorTamanho; ramo do ?? [] de fluxo.tsx:197 coberto em ramos.test.tsx. Um git stash dentro do sandbox quase aplicou o stash de outro trabalho (K-338); ele segue intacto. Daqui em diante os briefs proíbem git stash. E3.223 (O12, cobertura do server) lançada.
+- 2026-11-14 23:42: E3.249 segurança do D1a aprovada sem achados (0cd389bd): descricao_workflow é vocabulário fechado barrado na allow-list; GRANT sem mudança, correto; a 0038 só acrescenta a coluna nula, sem reescrever histórico. E3.248 (QA) lançado.
+- 2026-11-14 23:42: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-77.md 371feeca0ac690bc2627aabdb186aeeecd3eb400cfaa27341b8bc1316ba7ec03
+- 2026-11-14 23:43: E3.250 delta do review do S1 D4 aprovado (f0ef0d01, revisado em 84e6e705): A1 resolvido (nota da Q-099-5b no cartão, sem texto novo), A2 e A3 recomendados. O S1 tem review e QA aprovados (o QA aprovou o servidor em a49acdfc; a volta só mexeu na web). O PR espera o ac:ref-sync do dono e o merge do S9 (conflitam em origem.ts e criterios.ts).
+- 2026-11-14 23:44: E3.247 review do D1a aprovado (b0a1023c, ponta b63188a8): a 0038 tem caminho de volta; tirar fluxo da comparação do l9c não afrouxa; mutante morto. A1 a A3 recomendados (fluxo_multiplo conta por versão, comentário velho, pesquisa.pg sem detectar migração faltando). Falta o QA E3.248. E3.251 (D1b, domínios cpe_* e etapa_fluxo) delegado, empilhado no D1a.
+- 2026-11-14 23:44: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-63.md e768f1c4c9937765a52c7629731a48cb0bd7cac16da92935a4a2398bc8371980
