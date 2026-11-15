@@ -55,6 +55,7 @@
 - E3.19 (qa-engineer): delta qa-engineer do K-361 (9183853f).
 - E3.20 (ux-designer): delta ux-designer do K-361 (9183853f).
 - E3.21 (tech-lead): Commit da atualização do parecer de UX do K-361.
+- E3.22 (react-frontend): K-363 (CA-19 instável) e K-364 (legenda de Barras sem série vazia).
 - E5.1 (react-frontend): O12 (PR 451, a3eb8ae3) vermelho no e2e: b12-fluxo.spec.ts:231 B3-002 não acha o link "Ver O12" na faixa de atenção do painel semanal.
 - E5.2 (node-backend): K-359 (PR 450) traz a develop.
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
@@ -202,3 +203,5 @@ DECISÃO DO DONO (2026-11-15 12:49): "O15, dono em 15/11: "A" = aprova a tabela 
 - 2026-11-15 12:51: E7.4 O18 entregue (043842a3): origem_bug pelo vínculo parent ou relative do lado do bug; bug conta pelo tipo (ehBug exigia fase_deteccao, nula); versão de critério. A dúvida do autor (vínculo gravado só do lado da entrega) é respondida pelo o18-a: os vínculos aparecem dos dois lados com a mesma contagem; não vai ao dono. Atenção para o O15: o teste web de origem passou a usar o O15 como exemplo de sem dado real; conflita quando o O15 ficar real.
 - 2026-11-15 12:52: brief selado docs/briefs/105-melhorias-15-11-tech-lead-12.md 3204be74fb2011a565edf9db1ac0d8bfae389d92258db9572534fe7f43f57769
 - 2026-11-15 12:52: K-361: review (7fd9860d) e QA (1097e211, 5d779a73) aprovados no delta; UX resolve R-1 a R-3; R-4 vira K-364. Commit do parecer de UX atualizado (E3.21) antes do PR.
+- 2026-11-15 12:58: brief selado docs/briefs/105-melhorias-15-11-react-frontend-8.md 37bc074b89a4932c1b2e132508e3bf205cf6d0786bae0b0576aadf54286f1116
+- 2026-11-15 12:58: E3.22 K-363 e K-364 delegados ao react-frontend (fix/105-k363-k364, 041). 456 (K-362) mesclado; 453 e 458 em atualização pelo assistente.
