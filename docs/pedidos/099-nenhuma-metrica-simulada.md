@@ -342,6 +342,7 @@
 - E3.303 (node-backend): K-350, recomendados do S9: pausaOSla normaliza a etapa como motivoDaPendencia; asserção do p50 da S9 sem if calado.
 - E3.304 (tech-lead): review do K-350 (035b684e).
 - E3.305 (qa-engineer): QA do K-350 no mesmo head.
+- E3.306 (node-backend): K-349, recomendados do O20 (mutantes vivos, predicado único, herança no doc).
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1415,3 +1416,4 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:12: entrega conferida 035b684e15e22e5c0d6dd3e109357b3a942264d6
 - 2026-11-15 09:12: brief selado docs/briefs/099-nenhuma-metrica-simulada-tech-lead-154.md 0b496c462ce03b2fee0e6f7a438c3ef348b6cb3bf43ecf96bff98ddfde11be3b
 - 2026-11-15 09:12: brief selado docs/briefs/099-nenhuma-metrica-simulada-qa-engineer-90.md dadaeced0ef1b0aa76842a10d603f89401dd5451543f19b2fccf01547dbb1841
+- 2026-11-15 09:17: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-85.md cc37b5a15ea5d5be239c4f62bf23ea20ccac188c31b58e370d912985cfbd0840
