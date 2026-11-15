@@ -56,6 +56,7 @@
 - E5.3 (tech-lead): delta do review do O12 depois do conserto do e2e (a021a14b).
 - E5.4 (qa-engineer): delta do QA do O12 depois do conserto do e2e (a021a14b).
 - E5.5 (node-backend): O12 (PR 451) traz a develop com o K-359.
+- E5.6 (node-backend): D1b (PR 452) traz a develop.
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 - E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
 - E6.3 (tech-lead): review do D2 (S5, S6, S7).
@@ -184,3 +185,5 @@ DECISÃO DO DONO (2026-11-15 12:42): "O18, dono em 15/11: "Os dois" = opção (c
 - 2026-11-15 12:42: E7.4 O18 delegado ao node-backend (feature/105-o18-vinculos, 056) com a decisão do dono (pai e filho ou relacionado).
 - 2026-11-15 12:44: 456 (K-362) CLEAN em 6587e0b3, CI verde, forge-check pr aprovado; liberado (fila12-456-CLEAN.txt). D2 CI verde em 8c494dcb; deltas E6.9/E6.10 disparados. K-329 review do delta aprovado (638615f5).
 - 2026-11-15 12:44: K-329 QA do delta aprovado (e5ef7bfe); 458 liberado pela regra do fila10 (fila13-458.txt).
+- 2026-11-15 12:48: brief selado docs/briefs/105-melhorias-15-11-node-backend-18.md 293d436ca54d37f93330cb992683dd7325cf13a31cd8a81bccc862d732ac648a
+- 2026-11-15 12:48: D2 aprovado nas duas revalidações (review 650c7868, QA 57ca6081); A5 de docs/api fica para o merge da develop. D1b (452) DIRTY: E5.6 traz a develop; depois o D2 traz a develop com o D1b e o A5. E7.2 tabela do O15 pronta (d6e6778a): pergunta de aprovação ao dono.
