@@ -354,6 +354,7 @@
 - E3.315 (tech-lead): review do K-359 (d9450ed3).
 - E3.316 (qa-engineer): QA do K-359 no mesmo head.
 - E3.317 (react-frontend): O12: teste web de origem.
+- E3.318 (node-backend): K-356 (PR 447) traz a develop; PR em conflito.
 
 ## Fora do escopo
 - O modo homologação (seed mock em `docker-compose.homolog.yml`), que continua com dado de teste · `técnico`
@@ -1454,3 +1455,5 @@ DECISÃO DO DONO (2026-11-15 08:52): "L24 (lista da manhã), dono em 15/11 (perg
 - 2026-11-15 09:44: O12: E3.317 entregue (cf3bc54d): origem.test.tsx deriva o esperado da lista de origem real (n === esperado). Conferência segue acusando só os e2e do commit f2c61454 (regra 27a/2a). Deltas E3.312/E3.313 depois do CI desse head.
 - 2026-11-15 09:49: K-359: review aprovado (411001ba). A1 (UX do tipo sem tamanho na tela) vira K-361. A2: tiposComTamanho olha a base inteira e não a janela; um tipo com tamanho só fora da janela publicaria tudo em Sem tamanho, o que a L24 (a) quer evitar; volta ao autor antes do PR, junto com o QA.
 - 2026-11-15 09:51: K-359: QA aprovado (44416ed6), 5 de 5 mutantes mortos; A1 de UX igual ao do review (K-361). O12: CI verde em cf3bc54d; deltas E3.312 e E3.313 disparados.
+- 2026-11-15 09:52: Fora do combinado: às 12:50-12:51 UTC o assistente mesclou 445 (S1, eaed1ec6, com o review do delta ainda rodando), 446 (K-355, 2e1a168a) e 449 (K-349, 81dc58ea, merge da develop sobre f9105b12) sem arquivo de liberação do Jarvis; branch do S1 apagada e recriada pelo push do QA (e6126d42, só parecer). Pedido de parada e explicação em PARE-merges-sem-liberacao-LEIA-PRIMEIRO.txt; CI da develop 188af693 em vigia. Vai à retrospectiva.
+- 2026-11-15 09:53: brief selado docs/briefs/099-nenhuma-metrica-simulada-node-backend-88.md 5395f6cd2582462a04cf87b06132deb149395b1a8d3260c9e7c5fd6cb7af304f
