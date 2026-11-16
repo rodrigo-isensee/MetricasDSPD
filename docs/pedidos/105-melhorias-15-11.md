@@ -229,6 +229,7 @@
 - E7.58 (ux-designer): ux-designer do texto do O26 (97d972c2).
 - E7.61 (software-architect): classe de serviço: etiqueta ou classes_tag do BusinessMap.
 - E7.62 (node-backend): T3 e T7: referência ausente nunca vira 0.
+- E7.63 (software-architect): plano: classe pela prioridade nativa do BusinessMap.
 
 ## Decisões
 
@@ -263,6 +264,8 @@ DECISÃO DO DONO (2026-11-16 04:55): "2026-11-16 manhã, decisão 3 de 4 (S11, P
 DECISÃO DO DONO (2026-11-16 04:58): "2026-11-16 manhã, decisão 4 de 4 (S11): pergunta 'encerrado por contorno = chamado com o motivo Contorno Aplicado? a) sim b) outra regra'; dono: "A". É o que o código e o texto já fazem." · atributos: confere=rapido; forge=0.47.0
 ORDEM DO DONO (2026-11-16 05:17): Recado do dono pelo assistente (16/11): ao acabar a fila, seguir com as métricas táticas (FL2) com dados reais, sem esperar o dono. → "se o jarvis acabar tudo ele deve continuar fazendo as taticas com dados reais."
 DECISÃO DO DONO (2026-11-16 05:28): D-T1 (táticas, pergunta 1 de 9): T1, T2, T4 e T6 ficam sem dado real com motivo próprio 'aguardando a classe de serviço' até haver classe nos cards e 20 itens por classe; nada de faixa Sem classe. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 05:31): T1, T2, T4 e T6 passam a ser separadas pela prioridade nativa do card no BusinessMap (priority: Crítica, Alta, Média, Baixa; padrão Média) em vez da classe de serviço por etiqueta; mudança de critério registrada com data. → "para esses casos use o campo de urgencia do bm, ele tem a criticidade como padroa nao e por classe de servico" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 05:31): A troca vale para tudo: o O24 também passa a usar a prioridade nativa do BusinessMap; o dono não precisa criar as 4 etiquetas (substitui a decisão O24 'A' de criar etiquetas). Antes de ligar, consulta da distribuição de prioridade. → "leitura 2" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -578,3 +581,4 @@ DECISÃO DO DONO (2026-11-16 05:28): D-T1 (táticas, pergunta 1 de 9): T1, T2, T
 - 2026-11-16 05:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-38.md d292b67d4ffa32bb8d6880c72844f8c7c72cfc05ace4d6486bdc4908c2de44e7
 - 2026-11-16 05:27: Consulta das táticas rodada pelo assistente (resultado-consulta-taticas.txt e -ACHADOS.md): stg_revision só tem posição (sem vínculo nem data de vínculo), então a alternativa a do D-T9 não é implementável e T13/T8 perdem o antes e depois; classes_tag no payload do card, vazio em 18.813 cards (arquiteto confere, E7.61, antes de o dono criar as etiquetas); referências ref_sle, ref_alocacao_acordada, ref_limite_frentes vazias; T11 com 25 meses; 521 frentes, 108 entregues em 12 semanas; 13 projetos ativos com frente filha. E7.62: node-backend corrige o 0 falso do T3 e do T7 (fix/105-taticas-nulo).
 - 2026-11-16 05:29: E7.61: classes_tag não é campo do BusinessMap; é a chave que o nosso coletor grava a partir das etiquetas (allow-list.ts:163-165; normalizador.ts:122-129). Decisão O24 'A' (criar as 4 etiquetas) segue valendo, sem mudança no código; o diagnóstico de tags já mostrou que o quadro não usa sticker nem tipo para classe. Resposta em /home/rodrigoisensee/pedidos-assistente/classe-servico-bm.md.
+- 2026-11-16 05:32: brief selado docs/briefs/105-melhorias-15-11-software-architect-5.md 9d1ba7be06ea4cd0b6f49b2796666720752dad0ceac46fb2286beac4ae41b187
