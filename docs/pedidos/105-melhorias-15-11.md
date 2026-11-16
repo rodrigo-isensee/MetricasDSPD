@@ -253,6 +253,9 @@
 - E7.84 (software-architect): régua de seis faixas por time.
 - E7.85 (software-architect): divisão bug interno (BM) x incidente (Acelerato) em outras métricas; causa raiz de incidente.
 - E7.86 (node-backend): coleta do campo Causa Raiz do BusinessMap (field 48).
+- E7.87 (tech-lead): tech-lead do PR 481 (f86be94a).
+- E7.88 (qa-engineer): qa-engineer do PR 481 (f86be94a).
+- E7.89 (ux-designer): ux-designer do PR 481 (f86be94a).
 
 ## Decisões
 
@@ -313,6 +316,7 @@ DECISÃO DO DONO (2026-11-16 06:22): Fonte 8 de 9, Time responsável: vem do qua
 DECISÃO DO DONO (2026-11-16 06:25): Tamanho: a régua equivalente por time usa seis faixas (PP, P, M, G, GG, XG) em vez de P, M e G; vale para a divisão do O8. → "use a regra pp,p,m,g,gg e xg" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:26): Causa raiz (D1 do plano-causa-raiz): duas métricas separadas, nunca misturadas: causa raiz de bug interno do BusinessMap (campo causa raiz do BM) e causa raiz de incidente do Acelerato (o O17 atual por sistema, cuja parte de causa raiz segue sem fonte no Acelerato até haver campo). → "vamos ter dois, caisa raiz de bug interno vindo do Bm e causa raiz de incidente vindo do acelerato." · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:29): Opções do campo 48 Causa Raiz do BusinessMap (dropdown); a descrição de 'Outros' é texto livre e nunca entra na base (só a opção). → "opcoes causa raiz bm: 1. Requisito mal definido 2. Requisito alterado 3. Erro de lógica / codificação 4. Falha de integração 5. Dados / massa de teste 6. Configuração de ambiente 7. Efeito colateral 8. Dependência externa 9. Teste insuficiente 10. Layout / interface 11. Não é bug 12. Outros (com descrição obrigatória em um campo de texto)" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:29): Prioridade nula: os times deveriam usar o campo; o dono pede o preenchimento; o painel mostra uma faixa 'Sem prioridade' visível e contada enquanto isso (nunca vira Média por omissão). → "sobre a pertunda da prioridade resposta A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -672,3 +676,7 @@ DECISÃO DO DONO (2026-11-16 06:29): Opções do campo 48 Causa Raiz do Business
 - 2026-11-16 06:28: brief selado docs/briefs/105-melhorias-15-11-software-architect-13.md 03b2ba3b60712c99decf2ef05d4b64efb55947593ba3d52bd758435eed155bc1
 - 2026-11-16 06:28: Consulta da prioridade nula: o BusinessMap manda priority null explícito; a nula chega à entrega (34% dos entregues em 11/2026); concentrada no quadro 31 (Ciência de Dados, 54,8% em 10/2026) e 79 (Marketing e Vendas, 61,7% em 11/2026) e no tipo Enabler. Perguntas ao dono: esses times usam o campo? Enabler nasce sem prioridade? painel mostra faixa 'sem prioridade'? E7.85 arquiteto: divisão BM x Acelerato em outras métricas e causa raiz de incidente pelo Registro de Problema (PROC 30.000.010).
 - 2026-11-16 06:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-44.md cb332122535b02b5a99afa1f7f876833869d7ed71f239cf3f80be274918b5a7d
+- 2026-11-16 06:30: brief selado docs/briefs/105-melhorias-15-11-tech-lead-66.md de5adaf45ce14042e178934da678c82a8def234e5c66244162164a126762f288
+- 2026-11-16 06:30: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-43.md 688482069dab95277f6aa4169b627e632b2a5f1e50bc7a672f7b36e9930bc7ec
+- 2026-11-16 06:31: brief selado docs/briefs/105-melhorias-15-11-ux-designer-17.md d7f4dff2785010895d271d30b298ec44428e4d77c48d6d358bf49b7d51866d0f
+- 2026-11-16 06:31: E7.65 e E7.71 no 481: openapi regenerado e aceite de contrato do T3 e do T7 pela política (f86be94a2b06404248ecdc419e1900988809a5df), CI verde; conferência não cumpriu só por escopo; portões review, QA e UX disparados (E7.87 a E7.89). E7.84: régua de seis faixas montada (plano-tamanho.md): no time sozinho só 10 das 42 faixas publicam; no consolidado as seis publicam; faixa sem valor fica sem valor no time. Prioridade nula: dono escolheu A (faixa Sem prioridade visível).
