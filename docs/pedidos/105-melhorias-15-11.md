@@ -523,6 +523,9 @@
 - E7.356 (software-architect): K-392: nota de revisão datada no ADR 0014.
 - E7.357 (tech-lead): O27: commit do parecer da UX, linha duplicada do CHANGELOG e PR.
 - E7.358 (tech-lead): K-392: commit da nota do ADR 0014 e PR.
+- E7.359 (tech-lead): tech-lead do K-392 no head da nota do ADR.
+- E7.360 (qa-engineer): qa-engineer do K-392 no head da nota do ADR.
+- E7.361 (security-engineer): security-engineer do K-392 no head da nota do ADR.
 
 ## Decisões
 
@@ -1473,3 +1476,9 @@ PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assis
 - 2026-11-16 19:44: brief selado docs/briefs/105-melhorias-15-11-tech-lead-161.md 7475d9532c6d3498ec71afbb569e69d16eadd41dabedef7756df49613c8048bb
 - 2026-11-16 19:44: O27 tela: review (f18b4ecb), QA (35d073d9) e UX revalidados aprovados no head c8496b13; tech-lead commita o parecer da UX, tira a linha duplicada do CHANGELOG e abre o PR (E7.357); merge com o assistente (fila132). K-392: review (d65ebd16), QA e devops aprovados; falta a nota datada no ADR 0014 (software-architect, E7.356) antes do PR.
 - 2026-11-16 19:46: brief selado docs/briefs/105-melhorias-15-11-tech-lead-162.md eef17dd71f2ee208eba4b1bd491961fdca63c2101518be54ed9c487d1c4233ef
+- 2026-11-16 19:48: O27: PR #509 aberto pelo tech-lead (head 3369934a, forge-check pr aprovado), DIRTY só no CHANGELOG; o assistente resolve na vez dele (fila132), como no #506.
+- 2026-11-16 19:49: entrega conferida 9edfaccf19e293243b026b2b6b13ec94c900205d
+- 2026-11-16 19:49: brief selado docs/briefs/105-melhorias-15-11-tech-lead-163.md 4586fb89bb1ec9eb05db176af9426c5c579ef78e1a58c054b359cfc4961e640e
+- 2026-11-16 19:49: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-99.md c68071b64f2e072b2d0fc70d9e338abdaab1af7a7b1eede7ce14c4b9708a7c39
+- 2026-11-16 19:50: brief selado docs/briefs/105-melhorias-15-11-security-engineer-43.md af1ce3efcc9a66d6138c35c6b5cf6b124920ae6003eb8fa77932a0497ef05f7f
+- 2026-11-16 19:50: K-392: nota do ADR 0014 commitada (9edfaccf); o hook recusou o PR (pareceres em 0c44ef94 e falta segurança). Entrega conferida em 9edfaccf; review e QA revalidam o delta e a segurança dá parecer novo (E7.359 a E7.361). Lição: brief que commita no domínio de um parecer deve trazer a revalidação antes do PR.
