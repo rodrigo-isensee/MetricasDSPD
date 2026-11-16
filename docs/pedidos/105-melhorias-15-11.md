@@ -158,6 +158,12 @@
 - E6.36 (tech-lead): tech-lead: S11 revalida (a793986d).
 - E6.37 (qa-engineer): qa-engineer: S11 revalida (a793986d).
 - E6.38 (react-frontend): S11: e2e vermelho no PR 476.
+- E6.39 (react-frontend): recomendados de texto do S11 e do aviso de etiquetas.
+- E6.40 (tech-lead): tech-lead dos recomendados de texto (0fd1187f).
+- E6.41 (qa-engineer): qa-engineer dos recomendados de texto (0fd1187f).
+- E6.42 (react-frontend): troca os comentários de lugar em origem.ts.
+- E6.43 (tech-lead): review revalida os textos (02ee1366).
+- E6.44 (qa-engineer): QA revalida os textos (02ee1366).
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
@@ -531,3 +537,10 @@ DECISÃO DO DONO (2026-11-15 20:10): "2026-11-15 noite: pergunta 1 'mudar o CLAU
 - 2026-11-15 22:13: 2026-11-16 madrugada: PR 476 (S11) vermelho no e2e: e2e/tests/complementares.spec.ts:8 ainda lista S11 em MOCK. Sexta vez no dia do padrão teste velho afirmando mock quando a métrica vira real; o e2e só roda em pull_request, então o autor não vê antes do PR. Candidata para a retro: o autor rodar o e2e afetado (ou um grep do id da métrica em e2e/) antes de pedir PR.
 - 2026-11-15 22:14: 2026-11-16 madrugada: E6.38 tirou S11 do conjunto MOCK do e2e (b9bfcfc2, só teste; COMP-01 e COMP-13 verdes local). 476 liberado nesse head com CI do PR verde.
 - 2026-11-15 22:38: 2026-11-16 madrugada: PR 476 (S11, Decisão 18b) e 477 (aviso de etiquetas) na develop (81d35af7), para a próxima release; e2e verde. Fila zerada. Pendente para o dono: validar a interface da 105; criar as etiquetas de classe no BusinessMap e depois o passo 4; O26, P-S11-1, texto do contorno, O14, O22, EI_SUST.
+- 2026-11-15 22:47: brief selado docs/briefs/105-melhorias-15-11-react-frontend-24.md 8dcce4499eb8c456da97f327e8a72699dbdb9cb5eca93143308f40b5f083d7b1
+- 2026-11-15 22:52: brief selado docs/briefs/105-melhorias-15-11-tech-lead-58.md cbb6383422442290bb57857c37bf0cdad4060bd2270ca4ba27cc483f392363e1
+- 2026-11-15 22:52: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-37.md a2bfbee83a07d3163ce225a22c699c08b1ab155f72fe342d9b50710fecd8c793
+- 2026-11-15 23:08: brief selado docs/briefs/105-melhorias-15-11-react-frontend-25.md c4a0f8c2686a11e861a02caf9bf64f84b7b029328f0db7bcda053aa41b21329d
+- 2026-11-15 23:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-59.md 08911c14d90b9d142e0c1dd0655fac7d0e5baa3a5ee88c996750a04cae72a2b9
+- 2026-11-15 23:19: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-38.md 9b4b0ea9276dc9ac3d3231f82dfec652762d653ee2cd186941d72ee8cfe4de87
+- 2026-11-15 23:43: 2026-11-16 madrugada: PR 478 (textos do S11 e do aviso) na develop (ffc59d8a). Fila zerada. Na develop para a próxima release: S11 (476), aviso de etiquetas (477), textos (478). Resto depende da lista da manhã do dono.
