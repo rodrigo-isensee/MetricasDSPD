@@ -440,6 +440,7 @@
 - E7.273 (tech-lead): PR 499 (O12): conflito com a develop (496, 497 e 498).
 - E7.274 (tech-lead): tech-lead da configuração de produção da VM.
 - E7.275 (security-engineer): security-engineer da configuração de produção da VM.
+- E7.276 (devops-engineer): produção da VM: volta 1.
 
 ## Decisões
 
@@ -1253,3 +1254,5 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 14:55: brief selado docs/briefs/105-melhorias-15-11-tech-lead-123.md 412010b4f594b55cff1b9cadfd681857394b65e860c47857bdbf9cb8794ae2a9
 - 2026-11-16 14:55: brief selado docs/briefs/105-melhorias-15-11-security-engineer-34.md 2c42f0eec44ebca82697a2b107c2d158bc3dadc0ba7ec454ce4b9a10117064c7
 - 2026-11-16 14:55: Configuração de produção da VM entregue (efe4fb86, pronto verde): docker-compose.prod.yml sem banco local e sem senha padrão, sslmode require, papéis não usados NOLOGIN, documento e runbook. Review E7.274 e segurança E7.275. A branch saiu antes do 497: deve conflitar no documento da VM.
+- 2026-11-16 15:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-14.md 9fdfabd266951e6329adb28912349d7254355868ba914d74436b6744a71e149a
+- 2026-11-16 15:05: Produção da VM: review e segurança reprovaram (efe4fb86): integrar a develop num documento só, um roteiro de papéis (gerador com \getenv e NOLOGIN), TLS verify-full com a CA da empresa. Volta E7.276 devops.
