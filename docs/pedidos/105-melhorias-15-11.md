@@ -296,6 +296,11 @@
 - E7.127 (ux-designer): revalidação da UX do T9.
 - E7.128 (react-frontend): O8 por tamanho na tela com as seis faixas.
 - E7.129 (node-backend): spike B5b do O22: erro http na rodada e A1 da segurança.
+- E7.130 (tech-lead): PR 484: conflito com a develop.
+- E7.131 (tech-lead): tech-lead do O8 por tamanho (0ccb21ef).
+- E7.132 (qa-engineer): qa-engineer do O8 por tamanho (0ccb21ef).
+- E7.133 (security-engineer): security-engineer do O8 por tamanho (0ccb21ef).
+- E7.134 (ux-designer): ux-designer do O8 por tamanho (0ccb21ef).
 
 ## Decisões
 
@@ -799,3 +804,10 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:25: PR 484: review revalidado e aprovado (4c68d2583a062f3c7c73111ef9d627c7b1a6c5c7; A6 recomendado: a carga-inicial só relê bugs arquivados dos últimos 12 meses; janela vai ao dono). Conferência de entrega não cumpriu só por escopo (docs/architecture fora do declarado no brief); merge liberado pela regra 27a (portões aprovados no mesmo código, CI do head pedido verde).
 - 2026-11-16 07:28: E7.129: spike do O22 com etapa e código HTTP no erro, data com hora na listagem, A1 e A2 da segurança (d49dce72a2d723dfa43ff7618d9f2e1423a8933c); nova rodada pedida ao assistente (fila42). Para a retro: o autor montou a marca do git em código para não disparar o hook de conformidade em comandos; avaliar se é contorno.
 - 2026-11-16 07:28: PR 482 (T11 sazonalidade com dado real) mesclado na develop (369cb3d7, squash, 10:27:32Z) depois do CI todo verde no head 72aa5c5b; o assistente disparou o script de merge duas vezes (a primeira cópia mesclou, a segunda parou); registro para a retro.
+- 2026-11-16 07:30: brief selado docs/briefs/105-melhorias-15-11-tech-lead-77.md f618ddc90c0d31d1117ea1c40dc4809b483d323bdc2e6ad849c089d29c5ff3c1
+- 2026-11-16 07:31: entrega conferida 0ccb21ef34646f49bb4e8085b38d053c77fb567b
+- 2026-11-16 07:31: brief selado docs/briefs/105-melhorias-15-11-tech-lead-78.md 2c374580d743ff0f3b1d445fe2a2cdad25b2b807e56e321c2f8bd2edded40e32
+- 2026-11-16 07:32: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-51.md cd7d75a1dcab191c3a188b40f21ed1f8014a4083d79ddbb2bad883970d156644
+- 2026-11-16 07:32: brief selado docs/briefs/105-melhorias-15-11-security-engineer-15.md 55529958ffcd38b5b5b2f3570d5d7f897907e955bc0985181b1fa4ff09c8cdc2
+- 2026-11-16 07:32: brief selado docs/briefs/105-melhorias-15-11-ux-designer-22.md f0ce8139a051346162f8626ebc13554ccaf6d90df53fdf134e0daa7e6f6dd70c
+- 2026-11-16 07:33: PR 484 DIRTY depois do merge do 482; E7.130 tech-lead integra. O8 por tamanho completo (0ccb21ef34646f49bb4e8085b38d053c77fb567b, tela com seis faixas, entrega conferida); PR pedido ao assistente; portões E7.131 a E7.134 (review, QA, segurança, UX) disparados.
