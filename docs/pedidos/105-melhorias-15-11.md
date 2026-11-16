@@ -492,6 +492,7 @@ DECISÃO DO DONO (2026-11-16 10:52): O27 D4: causas na ordem do campo no Busines
 DECISÃO DO DONO (2026-11-16 10:52): O27 D5: o 'leia junto' do O15 passa a apontar para o O27; o O17 segue visível na Sustentação. O27 com D1 a D5 decididos: segue para desenvolvimento. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 10:55): 490 está UNSTABLE (sem conflito; e2e desatualizado, QA terminando); 491 DIRTY de novo depois do 486: E7.220 tech-lead integra. → "resolva os conflitos da 490 e 491"
 DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque das 3 maiores, como qualquer causa. → "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 12:29): Foco: operacional e Acelerato (Sustentação). Apontamento e táticas fora do topo. Primeiro passo do Acelerato: ac:ref-sync (sem código), depois as decisões EI_SUST e S8. → "quero foco no operacional e acelerato"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1123,3 +1124,4 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 - 2026-11-16 12:28: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-71.md 9f3108d4f22c4b6c4b8adcb310ed4582edd9e640c3f93d32844f21239f8063a0
 - 2026-11-16 12:28: brief selado docs/briefs/105-melhorias-15-11-security-engineer-29.md 4a7dc5f6bf89adc25132929d810577a34c50dca9c96ab12f1be42415c5a1e15c
 - 2026-11-16 12:28: O12 entregue (27453898, pronto verde): campo 51 pelo value_id, interruptor ligado, motivo com início em 16/11/2026 até haver vencido classificado. Portões: review E7.233, QA E7.234, segurança E7.235. Pergunta ao dono pendente: rodar já o ac:ref-sync do Acelerato (A recomendada) ou depois do operacional.
+- 2026-11-16 12:29: Acelerato no foco: fila89 ac:ref-sync (alvos e fluxo_proc) com leitura antes e depois. Perguntas ao dono, uma a uma: S8 (0% com 95% sem resposta) e depois EI_SUST. Itens de código do Acelerato a seguir: S9 D5b (motivo da Pendente) e K-374.
