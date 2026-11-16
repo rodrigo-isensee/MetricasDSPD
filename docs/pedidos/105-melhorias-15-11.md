@@ -502,6 +502,10 @@
 - E7.335 (devops-engineer): devops-engineer do K-392.
 - E7.336 (devops-engineer): K-388: recomendados da produção da VM.
 - E7.337 (react-frontend): K-391: texto do T10 com os motivos 11 e 14.
+- E7.338 (tech-lead): tech-lead do K-388.
+- E7.339 (qa-engineer): qa-engineer do K-388.
+- E7.340 (security-engineer): security-engineer do K-388.
+- E7.341 (devops-engineer): devops-engineer do K-388.
 
 ## Decisões
 
@@ -1422,3 +1426,8 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:58: #506 (T10 com 11 e 14) mesclado pelo assistente: squash d999ee29. Promoção develop -> homolog liberada (fila128): primeira versão da VM. Carga inicial do BusinessMap rodada antes, por ordem direta do dono ao assistente: campos 48, 49 e 51 vazios na origem (1 card de 19.057); O12, O14 e O27 sem dado até os times preencherem (WS1). Os 24 não classificados são bloqueios sem motivo escolhido (motivo nulo), não os ids 5 e 8; a nota bloqueio_motivo_codigo_invalido tem nome enganoso (K-393).
 - 2026-11-16 19:04: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-20.md 150cf84dc50363f5513700e3f728d03835ad1aaeb254a882349a50fbc852377d
 - 2026-11-16 19:04: brief selado docs/briefs/105-melhorias-15-11-react-frontend-40.md 6018cb1dcc9465c252716d413bafe08c836329eb8e3378d8f0f96804e19ad0c7
+- 2026-11-16 19:08: entrega conferida 3c8267ae348c82a635614f601527f25d36b4daee
+- 2026-11-16 19:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-156.md 5f7ce48e7d5d065b361daf408f791cfb52741b882ee8d929681ac8ffc3806951
+- 2026-11-16 19:08: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-95.md 5ff45b7afe145d937b63c31f252996415320ed7a1f41a4362ab66bd6a1776be1
+- 2026-11-16 19:09: brief selado docs/briefs/105-melhorias-15-11-security-engineer-41.md 946e29802c9a707b8a03feeddcaaf4e9f27c4e0a478a3dcab7041019db7c504b
+- 2026-11-16 19:09: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-21.md a79b2030f747fcf354e146c11996df0eb663e1c698a049dfe737b29bc86db047
