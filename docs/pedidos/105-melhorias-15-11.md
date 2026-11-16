@@ -460,6 +460,10 @@
 - E7.293 (qa-engineer): qa-engineer: revalida a produção da VM (volta 2).
 - E7.294 (security-engineer): security-engineer: revalida a produção da VM (volta 2).
 - E7.295 (devops-engineer): produção da VM: volta 3.
+- E7.296 (tech-lead): tech-lead: revalida a produção da VM (volta 3).
+- E7.297 (qa-engineer): qa-engineer: revalida a produção da VM (volta 3).
+- E7.298 (security-engineer): security-engineer: revalida a produção da VM (volta 3).
+- E7.299 (react-frontend): EI_SUST: mostrar a composicao no cartão (K-387, A1 do review).
 
 ## Decisões
 
@@ -1304,3 +1308,7 @@ DECISÃO DO DONO (2026-11-16 16:11): Cópia para C:\Users\rodrigo.isensee\Deskto
 - 2026-11-16 16:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-132.md 12f33a6c1afb13d85610b8be62c0afa1d3c6b8a57668beb56f4a388ad0d593c7
 - 2026-11-16 16:11: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-16.md 1c4b6d4aca1731c5acbaa5d83ef2c96559f352db475d574f1c74e71604932625
 - 2026-11-16 16:11: ERRO-JARVIS: no pedido da volta 2 da produção ditei a frase 'já eliminados pelo sal' sem conferir no código; é falsa (responsavel_nome guarda o nome real). O review reprovou (A8, A9); QA e segurança aprovaram o delta sem pegar. Volta 3 (E7.295) pede o problema com a fonte, sem redação pronta.
+- 2026-11-16 16:13: brief selado docs/briefs/105-melhorias-15-11-tech-lead-133.md ccc31bb1b69cf3f5f4e5f4f8d926ce9e1a49820ef192714bd78b6299dfe8ba2d
+- 2026-11-16 16:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-82.md 09c619a981443c2f3e359cb5419ddc008475fc56215d02bf3b1070e8641f9428
+- 2026-11-16 16:14: brief selado docs/briefs/105-melhorias-15-11-security-engineer-39.md bdb159da67a365747e76c04535f788f79cea5417ee4cef3056639e69f059bceb
+- 2026-11-16 16:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-38.md c74096b51a71b5bd3d5c8751ec3adadfe643056a573a8178a7ca94309dd8cbb4
