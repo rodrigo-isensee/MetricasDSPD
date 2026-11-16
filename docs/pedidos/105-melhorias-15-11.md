@@ -1242,3 +1242,4 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 14:31: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-75.md ec4c7e846ede5b44d654b729b49b2833c0e677e6a3ecffae5fbfcd0fe1bfa810
 - 2026-11-16 14:31: K-382 entregue (9025b387): aviso apontamento-sem-sal no resumo, stderr e log; review E7.271 e QA E7.272. E7.270 devops: configuração de produção da VM (compose sem senha padrão, TLS, papéis sem login, runbook). 497: head novo d73d9a1f é só merge da develop; liberado.
 - 2026-11-16 14:33: O12: review (E7.265), QA (E7.266) e segurança (E7.267) aprovados em 1561e1b4; PR pedido ao assistente (fila109), deve vir DIRTY pelo domínio do 496.
+- 2026-11-16 14:34: PR 499 (O12) aberto, DIRTY em 101 arquivos (43 em deploy/sql, gerados). Ordem: 497 e 498 entram primeiro; depois o tech-lead integra o 499 uma vez, regenerando deploy/sql por pnpm run db:sql e juntando o domínio (48, 49, 51, régua, 11 motivos).
