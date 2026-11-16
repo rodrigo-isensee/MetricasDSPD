@@ -330,6 +330,9 @@
 - E7.161 (react-frontend): prioridade nativa na tela (L1b).
 - E7.162 (node-backend): T3 com dado real pela divisão aprovada.
 - E7.163 (node-backend): K-376 E5 pela regra do T9 e K-374 extensão sem uso.
+- E7.164 (security-engineer): security-engineer do B7a do O22 (3c2ddba0).
+- E7.165 (tech-lead): tech-lead do B7a do O22 (3c2ddba0).
+- E7.166 (qa-engineer): qa-engineer do B7a do O22 (3c2ddba0).
 
 ## Decisões
 
@@ -894,3 +897,7 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:18: E7.162 parado antes de codar: a base guarda só a categoria do tipo (ADR 0024); Enabler e Item de trabalho caem ambos em Trabalho de produto, então a fatia Habilitador pede (a) categoria nova habilitador no mapa_tipos (afeta filtro Tipo, P85 por tipo, T13 e O24) ou (b) coluna nova com o nome do tipo; é a pergunta 5 da proposta, não respondida. ERRO-JARVIS: selei o brief sem levar a pergunta 5 ao dono. Aceite de contrato do T3 (e E7, Visão geral) fica com tech-lead e arquiteto.
 - 2026-11-16 08:20: brief selado docs/briefs/105-melhorias-15-11-node-backend-59.md f58ff35522498218fda16d442453dd351c04ef95d83fd436355bcb4f0e50eb8e
 - 2026-11-16 08:20: E7.163 node-backend: K-376 (E5 pela regra do T9) e K-374 (extensão sem uso), sobre a branch do T9.
+- 2026-11-16 08:25: brief selado docs/briefs/105-melhorias-15-11-security-engineer-18.md cf8cd52dc2816026fed2d92395386fa8c12a273370d3df289a714120f9ad1973
+- 2026-11-16 08:26: brief selado docs/briefs/105-melhorias-15-11-tech-lead-87.md ef18b28455ea91e55ff33aabd08a1fce8572b7353c27126b08d7991b35f19b9a
+- 2026-11-16 08:26: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-58.md 41dd95122a5b02bcd06d40763024b6fd3fa3808aa657fca20f6be7643f7f8bda
+- 2026-11-16 08:26: PR 488 (tela do T3) mesclado (c1c7be60). PR 485: update-branch (e2631ee0ffa226e9783442fda9d564ed09873a6b, só a develop); merge liberado. PR 486 (O8 por tamanho): review, QA, segurança e UX aprovados (41543e5c2608fbbc435dbd2fcb160f8e1d95439d); merge liberado na fila. E7.156: B7a do O22 entregue (3c2ddba09a13f4bcaf94644e6c3003cb09f0f3c2); portões E7.164 a E7.166.
