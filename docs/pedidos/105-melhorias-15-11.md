@@ -343,6 +343,7 @@
 - E7.174 (qa-engineer): qa-engineer da prioridade nativa (8ec2598e).
 - E7.175 (ux-designer): ux-designer da prioridade nativa (8ec2598e).
 - E7.176 (security-engineer): segurança do spike dos campos antes de rodar.
+- E7.177 (node-backend): PR 490: volta 1 (CI, review e UX).
 
 ## Decisões
 
@@ -941,3 +942,6 @@ DECISÃO DO DONO (2026-11-16 08:46): Objetivo estratégico fica só no card de p
 - 2026-11-16 08:54: brief selado docs/briefs/105-melhorias-15-11-security-engineer-19.md 2ccb79a83148ef79a00b579668e74638ee2a24ea723d1ce3cb6f19b642199b04
 - 2026-11-16 08:55: E7.172: spike dos campos bm:spike-campos (ad934012f6657d9b5a10ccd1fe3557eac567b658, feature/105-campos-spike); E7.176 segurança revisa antes de o assistente rodar.
 - 2026-11-16 08:59: E7.176: segurança aprovou o spike dos campos para rodar (0987c176; A1 a A3 baixos); pedido de execução ao assistente (fila62).
+- 2026-11-16 08:59: PR 490: review reprovado (a40fffbf): A1 a A3 = CI (teste pg, hash da base mock, cobertura do mock); A4 bloqueante (t4.ts:35 conta duas vezes o card sem prioridade que chega e é entregue); A5 faixa Sem prioridade sem total e motivo. Espera o QA para a volta única.
+- 2026-11-16 09:01: brief selado docs/briefs/105-melhorias-15-11-node-backend-62.md d98f504f7e5c61d200d7c59cbbf929c1f287ef9428c7c65fe67aa42d79467030
+- 2026-11-16 09:01: E7.177 node-backend: volta única do PR 490 (CI, A4 do T4, faixa Sem prioridade com total e motivo, teste com semPrioridade maior que 0); o hash da base mock fica com o QA. Os briefs passaram a bater no teto de 10 mil caracteres pelas decisões copiadas do pedido (para a retro: decisões por referência).
