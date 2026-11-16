@@ -336,6 +336,7 @@
 - E7.167 (tech-lead): revalidação de tech-lead do motivo do O17.
 - E7.168 (qa-engineer): revalidação de qa-engineer do motivo do O17.
 - E7.169 (ux-designer): revalidação da UX do motivo do O17.
+- E7.170 (node-backend): O22 B7a: volta 1 (formato e recomendados da segurança).
 
 ## Decisões
 
@@ -911,3 +912,5 @@ DECISÃO DO DONO (2026-11-16 08:29): Fonte 2 de 9, Sistema afetado: não é camp
 - 2026-11-16 08:30: brief selado docs/briefs/105-melhorias-15-11-ux-designer-26.md 2dedefd931b27a512aab64a471a1191148cb22ea94d953f4fba18ea989777542
 - 2026-11-16 08:31: E7.155: volta do motivo do O17 (a84925e3d10a0393ae8d9eed6aaf85dbf5972f1d, pronto verde); revalidações E7.167 a E7.169; PR pedido de novo ao assistente.
 - 2026-11-16 08:32: PR 489 aberto (motivo da causa raiz de incidente, a84925e3); UX revalidada e aprovada com ressalvas baixas. Nota do assistente para o plano dos campos: ler as etiquetas 'SISTEMA - ' exige mudar a fronteira (allow-list hoje só reduz etiquetas às classes), com parecer de segurança.
+- 2026-11-16 08:40: brief selado docs/briefs/105-melhorias-15-11-node-backend-60.md 47b0fa9c7a3bd3c9f2df9ed50f4ab7c8bb605aeae3ae6021a82c0b4fdab4892d
+- 2026-11-16 08:40: PR 489: review, QA e UX revalidados e aprovados (5b5b8f852a8c67a01197dcdf054e98fe0904e058); merge liberado na fila. B7a do O22: segurança aprovada (9d94ef56), review e QA reprovados só por formato; E7.170 volta com formato e recomendados.
