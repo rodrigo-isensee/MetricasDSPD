@@ -416,6 +416,7 @@
 - E7.249 (security-engineer): security-engineer do pacote de implantação na VM.
 - E7.250 (tech-lead): revalidação de tech-lead dos motivos de bloqueio.
 - E7.251 (qa-engineer): revalidação de qa-engineer dos motivos de bloqueio.
+- E7.252 (tech-lead): CLAUDE.md: frase da leitura do Acelerato alinhada à ADR 0023 (decisão A do dono).
 
 ## Decisões
 
@@ -519,6 +520,7 @@ DECISÃO DO DONO (2026-11-16 12:53): Implantação na VM da empresa: a versão s
 DECISÃO DO DONO (2026-11-16 13:06): VM: A, a empresa fornece banco e HTTPS; o time prepara a lista completa do que pedir à infraestrutura (VM, PostgreSQL 17, domínio e HTTPS, rede para BusinessMap e Acelerato, acessos de leitura, agendamento, monitoramento). → "sim, mas vamos pedir tud oque precisa" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 13:07): Como o banco da VM é da empresa: gerar os scripts SQL das migrações para o DBA aplicar (um por migração e um consolidado, por comando reprodutível) e documentar as duas formas (db:migrate ou SQL pelo DBA). E7.246 devops, com a lista do que pedir à infraestrutura. → "e criar as migrationhs"
 DECISÃO DO DONO (2026-11-16 13:10): PR 491 (E5, tático): depois de resolvido o conflito, entra na develop logo, antes que conflite de novo. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 13:17): CLAUDE.md: atualizar a frase da leitura do Acelerato para a forma da ADR 0023 (só consulta no banco do Acelerato com usuário de leitura; nada escrito); o time prepara, o dono revisa. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1180,3 +1182,4 @@ DECISÃO DO DONO (2026-11-16 13:10): PR 491 (E5, tático): depois de resolvido o
 - 2026-11-16 13:14: 491 integrado (7313f4fc, só comum.ts em conflito, código do item igual) e liberado ao assistente (fila99), que confirma com o dono. Pacote da VM (b0552e47: documento, pedido à infraestrutura, deploy/sql com 43 arquivos por pnpm run db:sql): review E7.248 e segurança E7.249. Motivos volta 2 (89e421e4): revalidação de review E7.250 e QA E7.251 (regrava o hash). ERRO-JARVIS: escolhi a worktree 041 para o review dos motivos com o devops trabalhando nela; trocado para 069 antes de lançar.
 - 2026-11-16 13:15: Coleta incremental com --projetar: apontamento em dia (coletaId 31, 222 novos, marca d'água até 2026-11-16); primeiro toque do O22 avançou até o teto (145 cards lidos, listaConfere 145 de 145, 2.398 pendentes, avança a cada coleta). A rotina agendada da VM (deploy/systemd/metricas-coleta-businessmap.service) já chama incremental --projetar; o atraso local foi de execução manual sem a opção.
 - 2026-11-16 13:16: Pacote da VM: review (E7.248) e segurança (E7.249) aprovados. Segurança recomenda antes de dado real: compose de produção sem senha padrão e com TLS (sslmode) nas conexões; SELECT só na tabela do Acelerato; conta de serviço do BusinessMap só leitura; senhas fora do histórico do shell; papéis não usados sem login; backup cifrado; cuidado com o grupo docker. Próximo do devops depois das lacunas (E7.245): compose de produção e essas recomendações no documento.
+- 2026-11-16 13:17: brief selado docs/briefs/105-melhorias-15-11-tech-lead-114.md bd40cfc0eae52dc8b5bfb45baaea19d7aa13b6a22d552a3d24b28a2989689c83
