@@ -434,6 +434,9 @@
 - E7.267 (security-engineer): revalidação de security-engineer do O12.
 - E7.268 (react-frontend): O27 causa raiz dos bugs: tela (L3) pela especificação da UX.
 - E7.269 (node-backend): K-383: bm:ref-sync grava só os campos do domínio que mudaram (decisão do dono: correção hoje).
+- E7.270 (devops-engineer): configuração de produção para a VM (sem senha padrão, TLS, papéis sem login).
+- E7.271 (tech-lead): tech-lead do K-382.
+- E7.272 (qa-engineer): qa-engineer do K-382.
 
 ## Decisões
 
@@ -1234,3 +1237,7 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 14:23: PR 496 mesclado (ffc38fe7), mas o bm:ref-sync recusou: causa_raiz já tem vigência aberta hoje (493) e o ref-sync é tudo ou nada; os motivos não entraram e BLOQUEADOS, O2 e O19 seguem não classificado (202). Decisão técnica do Jarvis: rodar o ref-sync e o projetar depois da meia-noite (o programa pede 'repita depois dessa data'), junto com o domínio do O12 se ele já tiver entrado; corrigir o ref-sync para gravar só o que mudou (K-383). K-384: 2 cards com value_id fora do catálogo.
 - 2026-11-16 14:24: Carga dos motivos agendada pelo assistente para 17/11 00:07 (ref-sync e projetar), mas o agendamento vive na sessão dele: se não houver relatório de manhã, pedir de novo. 497 e 498 liberados ao assistente em sequência, com update-branch (fila107).
 - 2026-11-16 14:26: brief selado docs/briefs/105-melhorias-15-11-node-backend-81.md 95463f0f11df848ba9e94320a5edd9f5c3259ccbd1872339e20f29ecde365209
+- 2026-11-16 14:28: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-13.md c8e61ea72cc62d81b3cdcf963467cf488fa8d1eb7d8df90d05f96788a5665497
+- 2026-11-16 14:30: brief selado docs/briefs/105-melhorias-15-11-tech-lead-121.md 9d7979c3fc0677341479a3953a22a958b116cbeba8359bd8645c92e58fc36aa2
+- 2026-11-16 14:31: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-75.md ec4c7e846ede5b44d654b729b49b2833c0e677e6a3ecffae5fbfcd0fe1bfa810
+- 2026-11-16 14:31: K-382 entregue (9025b387): aviso apontamento-sem-sal no resumo, stderr e log; review E7.271 e QA E7.272. E7.270 devops: configuração de produção da VM (compose sem senha padrão, TLS, papéis sem login, runbook). 497: head novo d73d9a1f é só merge da develop; liberado.
