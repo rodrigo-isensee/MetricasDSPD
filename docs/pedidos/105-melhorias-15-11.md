@@ -522,6 +522,7 @@
 - E7.355 (devops-engineer): devops-engineer do K-392.
 - E7.356 (software-architect): K-392: nota de revisão datada no ADR 0014.
 - E7.357 (tech-lead): O27: commit do parecer da UX, linha duplicada do CHANGELOG e PR.
+- E7.358 (tech-lead): K-392: commit da nota do ADR 0014 e PR.
 
 ## Decisões
 
@@ -1471,3 +1472,4 @@ PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assis
 - 2026-11-16 19:43: brief selado docs/briefs/105-melhorias-15-11-software-architect-26.md 7d9432248ca73cca66933a9fd6cb1dda522eb921dcc5f73764c872f5ea51f9e5
 - 2026-11-16 19:44: brief selado docs/briefs/105-melhorias-15-11-tech-lead-161.md 7475d9532c6d3498ec71afbb569e69d16eadd41dabedef7756df49613c8048bb
 - 2026-11-16 19:44: O27 tela: review (f18b4ecb), QA (35d073d9) e UX revalidados aprovados no head c8496b13; tech-lead commita o parecer da UX, tira a linha duplicada do CHANGELOG e abre o PR (E7.357); merge com o assistente (fila132). K-392: review (d65ebd16), QA e devops aprovados; falta a nota datada no ADR 0014 (software-architect, E7.356) antes do PR.
+- 2026-11-16 19:46: brief selado docs/briefs/105-melhorias-15-11-tech-lead-162.md eef17dd71f2ee208eba4b1bd491961fdca63c2101518be54ed9c487d1c4233ef
