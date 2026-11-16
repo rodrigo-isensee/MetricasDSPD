@@ -423,6 +423,7 @@
 - E7.256 (security-engineer): security-engineer das lacunas da VM.
 - E7.257 (tech-lead): revalidação de tech-lead do PR 496 depois do merge da develop.
 - E7.258 (qa-engineer): revalidação de qa-engineer do PR 496 depois do merge da develop.
+- E7.259 (devops-engineer): lacunas da VM: volta 1 (PG_REF_URL do timer de referências e textos).
 
 ## Decisões
 
@@ -1202,3 +1203,6 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 - 2026-11-16 13:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-119.md 5fa6a6110e671c2ea0cdc0fde10b1b18b58b70c39fbbb994067a423ced90e2ea
 - 2026-11-16 13:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-73.md 265822e1d7887e3f81bcf00e2f89d647ef413f65df5358097b203bcc4c527b8d
 - 2026-11-16 13:41: PR 496 integrado (95050bda): domínio com campos 48 e 49, régua e 11 motivos; versão de critério com as 8 métricas; hash regravado pelo tech-lead no merge. Revalidação E7.257 (review) e E7.258 (QA). Nota: o tech-lead guardou com git stash, na worktree 069, um parecer solto da UX do 490 que impedia o merge (a versão versionada na develop é a aprovada). Lacunas da VM (6999a165): review E7.255 e segurança E7.256; bm:criterios-classe-servico ficou manual por exigir o migrador.
+- 2026-11-16 13:43: PR 487 (T10) integrado pelo assistente (08d95f5d): seis conflitos de teste e docs pela união, cálculo do T10 intocado. Segue parado até o 496 entrar; depois o T10 passa a contar pelos motivos 11 e 14 e vai a review e QA. O assistente chegou à mesma resolução do domínio do 496 que o tech-lead.
+- 2026-11-16 13:46: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-11.md 035ac23b567939e673413b1fb5d6130f125f19fd83184c09097605fb3da96048
+- 2026-11-16 13:46: Lacunas da VM: review aprovou; segurança reprovou (A1: o timer de referências falha sem PG_REF_URL no serviço coleta). Volta E7.259 devops. K-381 sem commit: o react-frontend encerrou antes da vez dele na fila dos testes; a mudança está na worktree 052h, a enviar.
