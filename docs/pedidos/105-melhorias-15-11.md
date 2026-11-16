@@ -294,6 +294,7 @@
 - E7.125 (qa-engineer): revalidação de qa-engineer do PR 483.
 - E7.126 (tech-lead): revalidação de tech-lead do PR 483.
 - E7.127 (ux-designer): revalidação da UX do T9.
+- E7.128 (react-frontend): O8 por tamanho na tela com as seis faixas.
 
 ## Decisões
 
@@ -790,3 +791,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-76.md 985060ba51772ec09feebdfcab9cc5847698965b837148885c34eb92d89a4a07
 - 2026-11-16 07:22: brief selado docs/briefs/105-melhorias-15-11-ux-designer-21.md 643e3cded8fc689eddcc2403d505ced7fe8083341dbe7e6e5310c47a50c974ea
 - 2026-11-16 07:22: E7.123: segurança do spike B5b reprovado para merge (A1: /cards/comments na lista de produção sem exigir card_ids), mas liberado para rodar a amostra 60; pedido de execução ao assistente (fila38), com a saída inválida da primeira rodada apagada. PR 483: volta 1 (f7164507); revalidações E7.125 a E7.127. E7.124 node-backend: K-372 e K-375. Cartões K-372 a K-376 abertos.
+- 2026-11-16 07:23: brief selado docs/briefs/105-melhorias-15-11-react-frontend-33.md 283e4445992f18dc3c7e4cadc825c5b66d8742a508f6c707d67fdd38af4f129a
+- 2026-11-16 07:23: E7.116: aceite do enum de seis faixas do O8 pela política (d5eb82dc7cd8aa9dbcccd6449ac2e138b3047456); a régua dos 7 times já está no arquivo de domínio; E7.128 react-frontend faz a tela (L2b) na mesma branch antes do PR. PR 484: segurança revalidada e aprovada (9693e1f9), CI do head verde. PR 483: UX revalidada e aprovada (parecer atualizado na 052c sem commit; T9-7 ordenação do projeto sem frente original fica em observação).
