@@ -627,6 +627,7 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 DECISÃO DO DONO (2026-11-16 16:02): Primeira versão da VM: A = só a configuração de produção da VM e o T10 de volta na develop passam à frente na fila; K-383 e as telas S8, S1, EI_SUST e O27 vão numa segunda versão logo em seguida (umas 2 horas); B = tudo junto (3 a 4 horas). → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 16:11): Cópia para C:\Users\rodrigo.isensee\Desktop\Fontes (copiar, não mover): A = agora só o que vai à empresa (documento de implantação e deploy/sql para o DBA), as fontes completas depois do merge na main; B = tudo agora da versão em andamento. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila114) e o merge passam a ser feitos pelo time (tech-lead), sem esperar o assistente; a main continua do dono. → "voce pode abrir os prs nao dependa de ninguem para isso"
+PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assistente abre o PR da release/105-vm-homolog para a homolog (mesmo conteúdo da develop, cada item já aprovado) e mescla com sua autorização; B) os quatro pareceres rodam de novo sobre a release inteira (~1h) e o time abre o PR. Recomendo A."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1457,3 +1458,4 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 19:28: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-97.md 4322379cf9b31310b304c0e83b70ee1cb435b149ebe142858f391a8b21f3b477
 - 2026-11-16 19:28: brief selado docs/briefs/105-melhorias-15-11-ux-designer-32.md 1795d47a5eb77f02aae2acf65ebdc2a5739211bc03b000196dd5b5ecf0e1bb0c
 - 2026-11-16 19:28: O27 tela: volta enviada (c8496b13, pronto verde, entrega conferida), com a develop integrada (23 conflitos resolvidos à mão) e o parecer da UX commitado; review, QA e UX revalidam.
+- 2026-11-16 19:39: Promoção: release/105-vm-homolog (cfc43624) = develop c829e4f0 (com #501) + merge da homolog, 7 conflitos do T10 pelo lado da develop; árvore igual à da develop (d9a91649), homolog sem nada a mais, pronto rc=0. O hook parecer recusou o gh pr create: trata a branch de promoção como classe C e exige os 4 pareceres da release inteira (K-395). Contornar vira decisão do dono.
