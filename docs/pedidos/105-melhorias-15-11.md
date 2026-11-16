@@ -367,6 +367,8 @@
 - E7.198 (tech-lead): PR 491: conflito com a develop.
 - E7.200 (security-engineer): segurança do spike dos campos: rota allowedValues e page.
 - E7.201 (qa-engineer): levantamento: o que falta para operacional, Acelerato e Apontamento ficarem prontos com dado real.
+- E7.202 (tech-lead): PR 490: juntar a volta 1 (commits locais) com o remoto e a develop e enviar.
+- E7.203 (node-backend): campos 48 (Causa Raiz) e 49 (Origem da Demanda) casados pelo value_id.
 
 ## Decisões
 
@@ -1018,3 +1020,8 @@ ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito 
 - 2026-11-16 09:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-64.md f7df8f1ccda332ebe5c8fa69bb1e92ff8abf15de7809eae8e2d65e880a06ed93
 - 2026-11-16 09:51: Reordenado pelo foco do dono: merge 486, 490, motivos, O22; 491 integra (E7.198) e entra depois; 487 parado (tático, depende dos motivos). E7.201 QA levanta lacunas de operacional, Acelerato e Apontamento. E7.200 segurança da rota allowedValues (50fc7239).
 - 2026-11-16 09:53: PR 491 integrado (be7217ee, E7.198): só CHANGELOG em conflito, código do E5 igual ao aprovado. Segurado pelo foco no operacional (tático). Volta do 490 pronta com pronto verde, mas o commit do node-backend foi negado pelo classificador de permissão; comandos para o dono em pedidos-assistente/DONO-commit-490.txt. Melhoria vista: CHANGELOG em fragmentos (changelog.d/) para acabar com o conflito em todo PR paralelo.
+- 2026-11-16 09:53: E7.200: segurança aprovou o spike com /customFields/{id}/allowedValues (50fc7239, parecer 8a42500c). Rodada real parada pelo foco no operacional; pronta para rodar quando o O27 ou os campos voltarem. Incidente sem dado real: sonda local da segurança mandou um GET fictício a host fictício (401), registrado no parecer.
+- 2026-11-16 09:54: Levantamento das lacunas (E7.201, docs/analises/105-lacunas-foco.md na branch docs/105-lacunas-foco): operacional sem publicar O14, O22, O26 (de propósito, desde 01/02/2027), EI_SUST; parciais O12 (responsabilidade do atraso), O8, O17; O19 e BLOQUEADOS em não classificado. O spike allowedValues é operacional (O14, O17, O27): fila74 para rodar. Pergunta ao dono: campo Responsabilidade do atraso (O12).
+- 2026-11-16 09:57: brief selado docs/briefs/105-melhorias-15-11-tech-lead-99.md 91feb62f7ee959d540e37a577f80a8ffbbc420c67435e407731e51d953d1cc67
+- 2026-11-16 10:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-68.md 7ffae0e56da9684c8f4c56b34c919a5e42ef84df501fb9253f0c9f26534c6665
+- 2026-11-16 10:01: Spike allowedValues rodada 3 funcionou (8a42500c): catálogo 40=8, 41=23, 48=12, 49=6, 50=5 opções; por card só 40 e 41 têm seleção; 49 e 50 sem nenhum card preenchido. Rótulos do 48 no BusinessMap diferem do texto ditado (Requisitos mal definidos, Layout / Interface): casar pelo value_id. E7.203 node-backend: 48 e 49 pelo value_id, coleta do 49 para o O14 (feature/105-campos-value-id); catálogo em pedidos-assistente/catalogo-48-49.md.
