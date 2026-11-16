@@ -539,6 +539,8 @@
 - E7.373 (tech-lead): tech-lead da fila de duas vagas.
 - E7.374 (qa-engineer): qa-engineer da fila de duas vagas.
 - E7.375 (devops-engineer): devops-engineer da fila de duas vagas.
+- E7.376 (devops-engineer): K-394: o gerador do SQL do DBA não apaga deploy/sql fora do wrapper; aviso de pg_stat_statements ao DBA.
+- E7.377 (devops-engineer): Duas vagas, volta 1: e2e numa fila própria de uma vaga.
 
 ## Decisões
 
@@ -1522,3 +1524,6 @@ DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois
 - 2026-11-16 20:44: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-102.md d641b4bfc6d1522e1314d2c4ad0182d43502a521cf7f71939650666aaf6d4b9c
 - 2026-11-16 20:44: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-27.md 543c40ca13c149149d00d8c0fc6348470e9cf239bdc4da46e021fe5ace3a1108
 - 2026-11-16 20:44: O27: review (192bd7d0) e QA (afc93119) revalidados aprovados no head 7835c4c4; #509 liberado ao assistente. Duas vagas: entrega com falha só de escopo (package.json e teste do script, parte do pedido); review, QA e devops em curso.
+- 2026-11-16 20:50: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-28.md dd427c9b87f837422d5951f4e4d2e7b301fba8e70ac3d86f1d279a260ef4d65f
+- 2026-11-16 20:51: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-29.md d7c92a632fe8ccf7ea09972d5b9f7057b99f8aec85b1276a906acbd5bce3601b
+- 2026-11-16 20:51: Duas vagas: QA (13b2c228) e devops (d46830e4) aprovados, review reprovou (A1: e2e na fila de duas vagas com portas fixas); volta única E7.377. K-394 (gerador do SQL não apaga deploy/sql; textos A5 e A6 da segurança) com o devops (E7.376). Esperando o dono: versão das fontes para a pasta Fontes (A develop agora, B primeira versão).
