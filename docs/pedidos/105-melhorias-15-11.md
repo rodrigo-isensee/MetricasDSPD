@@ -482,6 +482,7 @@
 - E7.315 (tech-lead): abrir o PR de feature/105-s8-respondidos.
 - E7.316 (tech-lead): abrir o PR de fix/105-ref-sync-por-campo.
 - E7.317 (node-backend): S1 escala P, volta 1: testes de banco e SQL do DBA.
+- E7.318 (tech-lead): S8: integrar a develop e resolver o conflito do CHANGELOG (PR 503).
 
 ## Decisões
 
@@ -1368,3 +1369,5 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:58: S1: review reprovado (3f7d56f2): A1 fotografia do esquema sem escala_p, A2 acelerato-l9c compara a coluna nova (CI banco vermelho); A3 condição do merge: trazer a develop e regenerar deploy/sql com a 0040. Volta única depois do QA. PRs do S8 e da K-383 abertos pelo tech-lead (só abrir); T10 fica com o assistente (conferência só por escopo, regra 27a).
 - 2026-11-16 18:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-83.md a54d9b25d0a99373ebe96f5227bb03b8660f14de41ddb658d72a9359df7c9736
 - 2026-11-16 18:00: S1: QA reprovado (7c1ba67d) pelos mesmos 2 testes de banco; volta única E7.317 ao node-backend com develop integrada e deploy/sql regenerado (pedidos-assistente/s1-volta1.md).
+- 2026-11-16 18:02: brief selado docs/briefs/105-melhorias-15-11-tech-lead-146.md a52b7a5695e139553241191c5ab3be979b66782e2c71311053fb0234d0c6fcd3
+- 2026-11-16 18:03: PRs abertos pelo tech-lead: #503 (S8, DIRTY só no CHANGELOG; integração da develop em curso, E7.318) e #504 (K-383, update-branch, head cd201473, CI rodando). Merge de ambos com o assistente (fila122, fila124).
