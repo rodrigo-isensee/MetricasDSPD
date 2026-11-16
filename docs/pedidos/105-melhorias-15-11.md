@@ -375,6 +375,9 @@
 - E7.207 (tech-lead): tech-lead dos campos 48 e 49 pelo value_id.
 - E7.208 (qa-engineer): qa-engineer dos campos 48 e 49 pelo value_id.
 - E7.209 (security-engineer): security-engineer dos campos 48 e 49 pelo value_id.
+- E7.210 (node-backend): motivos de bloqueio: falta o id 14 (Aguardando fornecedor).
+- E7.211 (node-backend): campos pelo value_id: volta 1 (teste pg do domínio).
+- E7.212 (node-backend): spike dos campos: incluir o campo 51 (Responsabilidade do Atraso) no catálogo.
 
 ## Decisões
 
@@ -1043,3 +1046,7 @@ ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito 
 - 2026-11-16 10:18: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-66.md f0a3bfd6120f44e7bc9f267afd63638b9e7cba857e1e8dac86b00a83e854bd7b
 - 2026-11-16 10:18: brief selado docs/briefs/105-melhorias-15-11-security-engineer-25.md f901802709c0b598b53ad75601a3fa2a417cf181aa3ad80030378a8d50fef1c8
 - 2026-11-16 10:18: E7.203 entregue (ad04bc37, pronto verde, entrega cumpriu): 48 e 49 pelo value_id; O14 com as 5 origens de falha, Demanda nova nula. Portões em paralelo: review E7.207, QA E7.208, segurança E7.209.
+- 2026-11-16 10:28: brief selado docs/briefs/105-melhorias-15-11-node-backend-69.md 7ab784364805bec49ecdc641c63eef76ebf4a09af2924a082be91a3632c8f195
+- 2026-11-16 10:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-70.md f317451996278ebb81b73ba3b2db6c2722d32ccc29a067fab80e1994da9735ec
+- 2026-11-16 10:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-71.md c91e652c4f392027321a17952f0d7e107db8f5490ddcd736f4714e9930ad22ee
+- 2026-11-16 10:29: Campos pelo value_id: review e QA reprovados pelo teste pg do domínio (A1), segurança aprovada; volta E7.211. Motivos de bloqueio entregues (fa1e83e6) sem o id 14: volta E7.210 com o 14 e MOTIVOS_FORNECEDOR (11 e 14). Pergunta nova (T12, tático, sem pressa): qual motivo conta como ida e volta, já que 'Falta de informação no chamado' saiu. Campo 51 Responsabilidade do Atraso existe (dropdown); o 42 Responsável CR é pessoa e nunca entra. E7.212: spike inclui o 51.
