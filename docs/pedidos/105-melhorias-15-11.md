@@ -310,6 +310,7 @@
 - E7.141 (tech-lead): tech-lead de fix/105-t3-tela-sem-zero.
 - E7.142 (qa-engineer): qa-engineer de fix/105-t3-tela-sem-zero.
 - E7.143 (ux-designer): ux-designer da tela do T3 e do T7 (6d5137f9).
+- E7.144 (software-architect): O22 B6: revisão da ADR 0020 e desenho da coleta do primeiro toque.
 
 ## Decisões
 
@@ -832,3 +833,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-54.md bf12efceacfc579fe49da72da8c2bff4872772660b0b2721a3975320b9527024
 - 2026-11-16 07:41: brief selado docs/briefs/105-melhorias-15-11-ux-designer-23.md ada4b30939c8b257b05c128ce1c3b427e330912b7c803daca3c1b4805bdb2896
 - 2026-11-16 07:42: PR 483 (T9): review e QA revalidados e aprovados (ff514dcb1244ef7f7a630468f064ade5bb688d36), UX aprovada; conferência não cumpriu só por escopo; merge liberado pela regra 27a, depois do 484. PR do T10 não tinha sido aberto (pedido de novo, head 4a49d5fd); revalidações E7.137 e E7.138. PR 485 (S11): volta 1 (6a9e092a); revalidações E7.139 e E7.140. Tela do T3 (6d5137f9): PR pedido; portões E7.141 a E7.143. E7.135: plano do O22 versão 3 (B6, B7a com segurança, B7b com portão de carga, B7c, B8); a dúvida da lista de revisões ficou explicada (revision menos 1).
+- 2026-11-16 07:42: brief selado docs/briefs/105-melhorias-15-11-software-architect-18.md 90963dfee09ba5ffe9a1546a3fcc1098e0a048450f73335e9db95a509d5cd730
+- 2026-11-16 07:43: E7.136: plano do cartão O27 'Causa raiz dos bugs' (BusinessMap, painel operacional; Bug interno e Defeito em produção lado a lado; 5 perguntas D1 a D5 ao dono). E7.133: segurança do O8 por tamanho aprovada (d295045c; A1 recomendado: linha da régua com time inexistente descartada em silêncio). Tela do T3: UX aprovada com ressalvas (3 baixos; parecer na 069 sem commit). E7.144 arquiteto faz o B6 do O22.
