@@ -251,6 +251,8 @@
 - E7.82 (react-frontend): cartão do T10 com o tempo total esperando fornecedores.
 - E7.83 (software-architect): régua P/M/G por time com os números reais.
 - E7.84 (software-architect): régua de seis faixas por time.
+- E7.85 (software-architect): divisão bug interno (BM) x incidente (Acelerato) em outras métricas; causa raiz de incidente.
+- E7.86 (node-backend): coleta do campo Causa Raiz do BusinessMap (field 48).
 
 ## Decisões
 
@@ -310,6 +312,7 @@ DECISÃO DO DONO (2026-11-16 06:20): Fonte 7 de 9, Causa raiz do bug: já existe
 DECISÃO DO DONO (2026-11-16 06:22): Fonte 8 de 9, Time responsável: vem do quadro do BusinessMap em que o card está (T14). → "pelo quadro" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:25): Tamanho: a régua equivalente por time usa seis faixas (PP, P, M, G, GG, XG) em vez de P, M e G; vale para a divisão do O8. → "use a regra pp,p,m,g,gg e xg" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:26): Causa raiz (D1 do plano-causa-raiz): duas métricas separadas, nunca misturadas: causa raiz de bug interno do BusinessMap (campo causa raiz do BM) e causa raiz de incidente do Acelerato (o O17 atual por sistema, cuja parte de causa raiz segue sem fonte no Acelerato até haver campo). → "vamos ter dois, caisa raiz de bug interno vindo do Bm e causa raiz de incidente vindo do acelerato." · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:29): Opções do campo 48 Causa Raiz do BusinessMap (dropdown); a descrição de 'Outros' é texto livre e nunca entra na base (só a opção). → "opcoes causa raiz bm: 1. Requisito mal definido 2. Requisito alterado 3. Erro de lógica / codificação 4. Falha de integração 5. Dados / massa de teste 6. Configuração de ambiente 7. Efeito colateral 8. Dependência externa 9. Teste insuficiente 10. Layout / interface 11. Não é bug 12. Outros (com descrição obrigatória em um campo de texto)" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -665,3 +668,7 @@ DECISÃO DO DONO (2026-11-16 06:26): Causa raiz (D1 do plano-causa-raiz): duas m
 - 2026-11-16 06:24: E7.80: plano da causa raiz (plano-causa-raiz.md): o O17 hoje é do Acelerato (regras.ts:514); ligar o campo do BusinessMap ao O17 misturaria fontes; pergunta D1 ao dono: O17 volta ao BusinessMap (A, recomendada) ou cartão novo (B). Correção do registro anterior: a decisão de 06:20 dizia 'parte de causa raiz do O17', o que contraria a regra de fontes; vale a pergunta D1. Consulta e bm:diagnostico pedidos ao assistente.
 - 2026-11-16 06:26: brief selado docs/briefs/105-melhorias-15-11-software-architect-12.md 80603d21f7ed021e1170791f1f070e460c61c58c8fa5d66b1f91f3885f7ebd5c
 - 2026-11-16 06:27: E7.81: proposta do T3 refeita com números reais (proposta-t3.md, opção 1 recomendada: Produto 1451, Habilitador 428, Correção em produção 265, Saúde técnica e de processo 36; setor só como filtro, não fatia, para não comparar times); plano da prioridade atualizado (P-2 e P-6 resolvidas pelo dado; ficam P-1, P-3, P-4, P-5, P-7); consulta-prioridade-nula pedida ao assistente.
+- 2026-11-16 06:27: Causa raiz do BusinessMap: field_id 48 'Causa Raiz', dropdown (lista fechada), ainda fora da coleta (mapa vazio); 571 bugs encerrados em 12 semanas. Diagnóstico também mostrou campos 44 Complexidade (number), 45 Esforço (number), 47 Setor (dropdown), 22 a 24 estimativas (number), todos fora da coleta. Falta o dono passar as opções do campo 48.
+- 2026-11-16 06:28: brief selado docs/briefs/105-melhorias-15-11-software-architect-13.md 03b2ba3b60712c99decf2ef05d4b64efb55947593ba3d52bd758435eed155bc1
+- 2026-11-16 06:28: Consulta da prioridade nula: o BusinessMap manda priority null explícito; a nula chega à entrega (34% dos entregues em 11/2026); concentrada no quadro 31 (Ciência de Dados, 54,8% em 10/2026) e 79 (Marketing e Vendas, 61,7% em 11/2026) e no tipo Enabler. Perguntas ao dono: esses times usam o campo? Enabler nasce sem prioridade? painel mostra faixa 'sem prioridade'? E7.85 arquiteto: divisão BM x Acelerato em outras métricas e causa raiz de incidente pelo Registro de Problema (PROC 30.000.010).
+- 2026-11-16 06:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-44.md cb332122535b02b5a99afa1f7f876833869d7ed71f239cf3f80be274918b5a7d
