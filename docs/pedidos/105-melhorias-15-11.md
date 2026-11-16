@@ -244,6 +244,8 @@
 - E7.75 (qa-engineer): qa-engineer de feature/105-t9-real (883747de).
 - E7.76 (ux-designer): ux-designer da nota do T9 (883747de).
 - E7.77 (node-backend): T10 tempo de terceiros com dado real, total sem fornecedor.
+- E7.78 (software-architect): equivalência do tamanho nativo para P, M e G por time.
+- E7.79 (react-frontend): PR 483: cobertura de ramos do web no T9.
 
 ## Decisões
 
@@ -296,6 +298,9 @@ ORDEM DO DONO (2026-11-16 06:11): Fonte 3 de 9, Origem da demanda: o dono cria o
 DECISÃO DO DONO (2026-11-16 06:12): Fonte 4 de 9, Fornecedor: vem do motivo de bloqueio do BusinessMap (a confirmar se há um motivo por fornecedor). → "motivo de bloqueio" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:13): Fornecedor: há um motivo de bloqueio só ('Aguardando fornecedor'); o nome fica no texto livre, que não entra na base. Sem separação por fornecedor por ora. → "B" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:14): T10 publica já o tempo total esperando fornecedores (bloqueio com motivo 'Aguardando fornecedor'), sem separar por fornecedor; a separação entra se houver um motivo por fornecedor. Substitui P-075-11 'B'. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:15): Fonte 5 de 9, Tamanho declarado: campo nativo size do BusinessMap (já coletado, allow-list.ts:18); a divisão do O8 por tamanho lê dele. → "campo nativo" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:16): Tamanho: cada time usa a própria escala no campo nativo size; o time propõe uma equivalência para P, M e G por time (sem comparar times) e traz ao dono para aprovar. → "Cada time tem sua regua, voce pode criar uma equivalente" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:19): Fonte 6 de 9, Responsabilidade do atraso: campo novo no BusinessMap que o dono cria (Interno, Solicitante, Terceiro, preenchido no vencimento). → "campo novo, me de o nome do campo e as opcoes" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -637,3 +642,6 @@ DECISÃO DO DONO (2026-11-16 06:14): T10 publica já o tempo total esperando for
 - 2026-11-16 06:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-42.md 6950c1530660781c6982b8a0f071dfc468c01cc4d1a983fbb154238aeab96552
 - 2026-11-16 06:10: brief selado docs/briefs/105-melhorias-15-11-ux-designer-16.md eab42bc37897e84cf506aaabba7c77bd034e3786a1267339daf1fba0a2fdd2e6
 - 2026-11-16 06:14: brief selado docs/briefs/105-melhorias-15-11-node-backend-43.md 0da038936c0d52d127a47d7fab4bdca6d238f6e9399baf089b8d4195840642c9
+- 2026-11-16 06:17: brief selado docs/briefs/105-melhorias-15-11-software-architect-8.md ec4c1241fcaa7dd04fbff2fcb85cbe8e488c579bd4cf831009efaec552368fc4
+- 2026-11-16 06:20: brief selado docs/briefs/105-melhorias-15-11-react-frontend-27.md 7393479bf93db74fb0ddf08c5f1804a092a3e22d5a04ca80b10ca63746affd20
+- 2026-11-16 06:20: PR 483 (T9): check testes vermelho só por cobertura de ramos do web (5708 de 5710); E7.79 react-frontend cobre os dois ramos na mesma branch; portões do 483 esperam o head novo. Campo 6 de 9 (responsabilidade do atraso): o dono cria; nome e opções passados (Interno, Solicitante, Terceiro, com critério escrito).
