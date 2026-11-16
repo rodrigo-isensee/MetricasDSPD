@@ -238,6 +238,12 @@
 - E7.69 (node-backend): T11: chegada idêntica à do O7 e do T4.
 - E7.70 (software-architect): plano do O22 primeiro toque com dado real.
 - E7.71 (tech-lead): PR 481: aceite da mudança de contrato do T3 e do T7.
+- E7.72 (tech-lead): tech-lead de feature/105-t11-real (b1f9d3aa).
+- E7.73 (qa-engineer): qa-engineer de feature/105-t11-real (b1f9d3aa).
+- E7.74 (tech-lead): tech-lead de feature/105-t9-real (883747de).
+- E7.75 (qa-engineer): qa-engineer de feature/105-t9-real (883747de).
+- E7.76 (ux-designer): ux-designer da nota do T9 (883747de).
+- E7.77 (node-backend): T10 tempo de terceiros com dado real, total sem fornecedor.
 
 ## Decisões
 
@@ -284,6 +290,12 @@ DECISÃO DO DONO (2026-11-16 05:52): O dono aceita que o O26 tenha dado real só
 DECISÃO DO DONO (2026-11-16 05:54): O22 entra no escopo (ESCOPO+): primeiro toque = primeira atualização de qualquer tipo no card depois da chegada (movimento, comentário, edição), feita por pessoa; a coleta guarda só o horário e se foi pessoa ou automação, sem nome nem texto. Revisão de segurança obrigatória. → "o22, pode ser a primeira atualizacao qualquer no card, e sim uma coleta que guarda só o horário e se foi pessoa" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:07): O 'A' anterior confirmava o O22 (leitura 1); o T12 continua esperando o campo de área (P-075-12 'B'). → "Aqui era A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 06:07): Os campos que faltam na fonte vão ao dono um por um; ele diz de onde vem cada dado. → "me traga um a um que vou dizer de onde vem"
+DECISÃO DO DONO (2026-11-16 06:08): Fonte 1 de 9, Área solicitante: campo customizado que está sendo criado no BusinessMap; o time liga na coleta quando existir (O14, T12, T5 por área). → "CAmpo, esta endo criado no bm" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:09): Fonte 2 de 9, Sistema afetado: campo customizado sendo criado no BusinessMap (T5 por sistema, O14 por sistema). → "esta sendo criado" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 06:11): Fonte 3 de 9, Origem da demanda: o dono cria o campo no BusinessMap (opções da seção 4.4 do briefing mais a sugestão 'Demanda nova (não veio de falha)') e passa os nomes dos campos criados (área, sistema, origem). → "assim que criar te passo"
+DECISÃO DO DONO (2026-11-16 06:12): Fonte 4 de 9, Fornecedor: vem do motivo de bloqueio do BusinessMap (a confirmar se há um motivo por fornecedor). → "motivo de bloqueio" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:13): Fornecedor: há um motivo de bloqueio só ('Aguardando fornecedor'); o nome fica no texto livre, que não entra na base. Sem separação por fornecedor por ora. → "B" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:14): T10 publica já o tempo total esperando fornecedores (bloqueio com motivo 'Aguardando fornecedor'), sem separar por fornecedor; a separação entra se houver um motivo por fornecedor. Substitui P-075-11 'B'. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -617,3 +629,11 @@ ORDEM DO DONO (2026-11-16 06:07): Os campos que faltam na fonte vão ao dono um 
 - 2026-11-16 06:07: entrega conferida b1f9d3aa1908ba8f4ee57420385c1bce5e9b90c2
 - 2026-11-16 06:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-63.md 0474147e322d61a6fcccbae855a6ba568fc8ec9ee95ddfb77b12a55a871a538d
 - 2026-11-16 06:07: E7.65: openapi do 481 regenerado (99269275); check testes vermelho pela fotografia de contrato (campos anuláveis pedem aceite, politica-de-mudanca.md); E7.71 tech-lead decide o aceite e executa o fluxo. E7.69: T11 alinhado ao O7 (b1f9d3aa, entrega conferida); PR pedido. E7.70: plano do O22 em /home/rodrigoisensee/pedidos-assistente/plano-o22.md (lotes B5 a B8, 8 dúvidas do dono; D4 contas de automação e D5 regra automática travam o B7); consulta-o22.sql pedida.
+- 2026-11-16 06:08: E7.68: T9 real entregue (883747dee91da85dba9e96e8d3048cac010b3366); conferência não cumpriu só por escopo (docs/contratos/ fora do declarado). ERRO-JARVIS (terceira vez hoje): os briefs de código declaram as pastas à mão e esquecem as que o trabalho exige (packages/metricas, docs/api, docs/contratos); candidata para a retro: lista padrão de pastas para mudança de métrica. Segue pela regra 27a; PR pedido; portões review, QA e UX da nota.
+- 2026-11-16 06:09: PR 479 mesclado na develop (202d03d1). PR 480 com update-branch (3635ed20b8b8a5c4b601e1a79a7f77573e966a80, só a develop entrou): merge liberado no head novo. PRs 482 (T11, b1f9d3aa) e 483 (T9, 883747de) abertos. Consulta do O22 rodada: dim_card_versao só existe desde 10/11; o plano do O22 lê as revisões direto da API (histórico desde a criação), a confirmar no spike B5.
+- 2026-11-16 06:10: brief selado docs/briefs/105-melhorias-15-11-tech-lead-64.md 4394c7ad043f880749df2f2a4def9344848615dd86003b922356c0288fb070cc
+- 2026-11-16 06:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-41.md 2f3be65d79d32dbc3a4a28fef5572f08e82d296d612d30d2742163d060591045
+- 2026-11-16 06:10: brief selado docs/briefs/105-melhorias-15-11-tech-lead-65.md 1b71232d11b35deecd58a2699d07dfdfd55bfc22929db923e7d93434b57e1a4e
+- 2026-11-16 06:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-42.md 6950c1530660781c6982b8a0f071dfc468c01cc4d1a983fbb154238aeab96552
+- 2026-11-16 06:10: brief selado docs/briefs/105-melhorias-15-11-ux-designer-16.md eab42bc37897e84cf506aaabba7c77bd034e3786a1267339daf1fba0a2fdd2e6
+- 2026-11-16 06:14: brief selado docs/briefs/105-melhorias-15-11-node-backend-43.md 0da038936c0d52d127a47d7fab4bdca6d238f6e9399baf089b8d4195840642c9
