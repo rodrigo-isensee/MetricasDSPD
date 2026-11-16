@@ -387,6 +387,7 @@
 - E7.219 (ux-designer): O27 causa raiz dos bugs: especificação curta do cartão (L3).
 - E7.220 (tech-lead): PR 491: conflito com a develop.
 - E7.221 (tech-lead): O22 (coleta B7a e base B7b): juntar a develop e preparar o PR.
+- E7.222 (tech-lead): revalidação do review do PR 490 (A6 e A7 do e2e).
 
 ## Decisões
 
@@ -477,6 +478,7 @@ DECISÃO DO DONO (2026-11-16 10:51): O27 D3: mínimo de 20 por tipo (Bug interno
 DECISÃO DO DONO (2026-11-16 10:52): O27 D4: causas na ordem do campo no BusinessMap (estável); as 3 maiores com destaque visual, sem reordenar. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 10:52): O27 D5: o 'leia junto' do O15 passa a apontar para o O27; o O17 segue visível na Sustentação. O27 com D1 a D5 decididos: segue para desenvolvimento. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 10:55): 490 está UNSTABLE (sem conflito; e2e desatualizado, QA terminando); 491 DIRTY de novo depois do 486: E7.220 tech-lead integra. → "resolva os conflitos da 490 e 491"
+DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque das 3 maiores, como qualquer causa. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1079,3 +1081,5 @@ ORDEM DO DONO (2026-11-16 10:55): 490 está UNSTABLE (sem conflito; e2e desatual
 - 2026-11-16 10:55: O27 com D1 a D5: E7.218 node-backend (L1 e L2) e E7.219 UX (especificação), em feature/105-cartao-causa-raiz-bug empilhada nos campos pelo value_id. B7b do O22: segurança aprovada com condições para a amostra; fila80 para o assistente rodar o portão de carga em 50 cards.
 - 2026-11-16 10:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-104.md c21627c889015fd20fb33e997f49986eb236e294cda11f43e15d55127c05691e
 - 2026-11-16 10:58: O22 B7b: review, QA e segurança aprovados (868b1c9c). Entrega não cumpre só por base fora do fluxo (branch empilhada na coleta). E7.221 tech-lead junta a develop antes do PR. Na worktree 058 havia remoção solta, não commitada, dos três pareceres do B7b; desfeita pelo Jarvis (git restore) para não ir num commit. UX do O27 pronta; pergunta ao dono: Não é bug pode receber o destaque das 3 maiores.
+- 2026-11-16 11:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-105.md e659572ea2321650bdf3d82706198912cd036611b882ed1c81c4cea2b994454e
+- 2026-11-16 11:00: PR 490: QA aprovou (atualizou o e2e TAT-02/03 e TAT-06 e regravou o hash; CI todo verde no run 43877746733); E7.222 review revalida só o e2e e leva o parecer da UX aprovado à branch.
