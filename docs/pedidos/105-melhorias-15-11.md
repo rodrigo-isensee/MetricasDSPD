@@ -388,6 +388,8 @@
 - E7.220 (tech-lead): PR 491: conflito com a develop.
 - E7.221 (tech-lead): O22 (coleta B7a e base B7b): juntar a develop e preparar o PR.
 - E7.222 (tech-lead): revalidação do review do PR 490 (A6 e A7 do e2e).
+- E7.223 (tech-lead): revalidação de tech-lead dos campos pelo value_id.
+- E7.224 (qa-engineer): revalidação de qa-engineer dos campos pelo value_id.
 
 ## Decisões
 
@@ -1087,3 +1089,7 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 - 2026-11-16 11:04: PR 490: review aprovado na revalidação (d3795d73), UX e QA aprovados; head ccd809ae só com pareceres. Entrega não cumpre só por escopo (hash do QA, arquivos da develop): merge liberado ao assistente pela regra 27a (fila83).
 - 2026-11-16 11:16: O22 com a develop junta (b76a3aca, E7.221): sem conflito, lógica do O22 igual à aprovada. Entrega falha só por escopo (arquivos vindos da develop, base antiga da branch empilhada). PR pedido ao assistente (fila84), com teto: excedido; merge na vez, depois do 490.
 - 2026-11-16 11:23: PR 490 mesclado (b50b8bc3). Carga: severidade dos entregues em 12 semanas Média 1.502, nula 745, Crítica 697, Alta 237, Baixa 30 (todas acima de 20; O24 com dado real). Versão de critério do 490 não vem do ref-sync: fila86 roda bm:criterios-classe-servico 2026-11-16. PR 492 (O22) liberado no head 2668221e (update-branch).
+- 2026-11-16 11:25: Versão de critério da prioridade gravada (versao_id 22, 2026-11-16, O6, O24, T1, T2, T4, T6). Nota: ontem o bm:criterios-classe-servico ficou de fora de propósito porque a data seria a da primeira coleta com etiqueta; com a classe vinda da prioridade nativa, que já existe no passado, gravar hoje está certo.
+- 2026-11-16 11:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-106.md 9c6cddede598e726bc6a5115f6be5be72b59385fcc3151a80a4d1af79fa30f15
+- 2026-11-16 11:42: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-68.md 3750a026d1bed3fcc419967356d53c857f08b6407bcd63ecd5316373ba836dd3
+- 2026-11-16 11:42: PR 492 (O22 coleta e base) mesclado (ca444bfd); carga do passado só depois da main. Campos pelo value_id: volta 1 entregue (2ddd243d), revalidação de review E7.223 e QA E7.224. Testes completos dos desenvolvedores em fila pela trava única da suíte (R-TETO).
