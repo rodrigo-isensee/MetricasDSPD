@@ -644,6 +644,7 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assistente abre o PR da release/105-vm-homolog para a homolog (mesmo conteúdo da develop, cada item já aprovado) e mescla com sua autorização; B) os quatro pareceres rodam de novo sobre a release inteira (~1h) e o time abre o PR. Recomendo A."
 DECISÃO DO DONO (2026-11-16 20:29): Promoção da primeira versão: A = o assistente abre o PR da release/105-vm-homolog (cfc43624, árvore igual à develop c829e4f0, conflitos do T10 resolvidos pelo lado da develop) para a homolog e mescla com merge commit, com autorização do dono; B = os quatro pareceres de novo sobre a release inteira. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 20:29): Lido como: o assistente mescla na develop e na homolog, sem esperar nova confirmação do dono, cada PR com os portões aprovados e o CI verde. A main continua do dono (regra inviolável do CLAUDE.md: nenhum agente mescla na main). → "voce e o assistente pode mesclar tudo"
+DECISÃO DO DONO (2026-11-16 20:30): Confirmação da leitura de 'voce e o assistente pode mesclar tudo': o assistente mescla na develop e na homolog sem nova confirmação, com portões aprovados e CI verde; a main continua do dono. → "isso" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
