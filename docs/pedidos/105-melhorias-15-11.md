@@ -353,6 +353,13 @@
 - E7.184 (node-backend): motivos de bloqueio do BusinessMap no lugar dos 7 do briefing (decisão B do dono).
 - E7.185 (tech-lead): K-376: juntar a develop na branch do E5 e da extensão e abrir o PR.
 - E7.186 (node-backend): spike dos campos: catálogo veio com 0 opções nos cinco campos; ler a forma real da resposta.
+- E7.187 (tech-lead): revalidação de tech-lead do B7a do O22.
+- E7.188 (qa-engineer): revalidação de qa-engineer do B7a do O22.
+- E7.189 (security-engineer): revalidação de security-engineer do B7a do O22.
+- E7.190 (tech-lead): tech-lead do K-376 (E5 pela regra do T9).
+- E7.191 (qa-engineer): qa-engineer do K-376 (E5 pela regra do T9).
+- E7.192 (security-engineer): segurança do spike dos campos: leitura do catálogo em profundidade.
+- E7.193 (tech-lead): PR 486: conflito com a develop depois do 489.
 
 ## Decisões
 
@@ -977,3 +984,12 @@ DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguard
 - 2026-11-16 09:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-65.md 1099bd4e53e2a1c87e8828626273ea960d925aec9c3cbe11b6d5e3f4736f5965
 - 2026-11-16 09:28: PR 486: review, QA e segurança aprovados no 7ce58754 (E7.180 a E7.182); head 53a7d618 só com pareceres; merge liberado ao assistente (fila65, regra 27a). Spike do catálogo rodou com 0 opções nos cinco campos (envelope da resposta diferente): E7.186 node-backend corrige a leitura. Dono criou o motivo Aguardando fornecedor no BusinessMap: fila64 relê /blockReasons para o id; T10 com data de início, como o O26. K-376: E7.185 tech-lead integra e abre o PR.
 - 2026-11-16 09:28: Releitura de /blockReasons: motivo novo id 14 (Aguardando fornecedor, criado pelo dono), habilitado; 11 habilitados, 5 e 8 desabilitados. Catálogo motivos-bm-catalogo.md atualizado com o 14; o PR dos motivos (E7.184) precisa do 14 no mapa (conferir no relatório e no review).
+- 2026-11-16 09:29: entrega conferida 6a8adeea58e1f14cea78b94cce60a83cbaf372e1
+- 2026-11-16 09:30: brief selado docs/briefs/105-melhorias-15-11-tech-lead-93.md e94f2b5dd8444e72d559f7e90b275713ca2e9f1ca55108a5da8cfc90353e9ac3
+- 2026-11-16 09:31: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-62.md e0ad7c3b233d6f50207e034c9675269e28eca769a3927d6c66dcf67175d1738a
+- 2026-11-16 09:31: brief selado docs/briefs/105-melhorias-15-11-security-engineer-22.md 470fc985cd9bcab6f70813a6be9ef14306ae203fc6b850124fcd478f49cc6afc
+- 2026-11-16 09:32: brief selado docs/briefs/105-melhorias-15-11-tech-lead-94.md 5271cbd657175f78fd0a7c622752c8c4e1ae6e6a5b13964feb42ec0778446347
+- 2026-11-16 09:33: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-63.md 53145287b38171a35c87892c07e81c6b3ef9c12e6e3a81a9a5f84c71ab3a2c94
+- 2026-11-16 09:34: brief selado docs/briefs/105-melhorias-15-11-security-engineer-23.md 838c345a41aabc7cc81e9b4978675c5948ff82cc77470b08565b6b7b0d0633d9
+- 2026-11-16 09:35: brief selado docs/briefs/105-melhorias-15-11-tech-lead-95.md 7b5fb8f291fd4a3d179823f98b83fa25d141ac065d729aef3e6b47bf37e05176
+- 2026-11-16 09:35: PR 489 mesclado (2a4dc3b9). PR 486 DIRTY de novo depois do 489: E7.193 tech-lead integra. ERRO-JARVIS: deixei o 489 passar na frente do 486 já liberado sem conferir se mexiam nos mesmos arquivos; custou mais uma integração. K-376 integrado (5446bd39), PR barrado pelo R-REVIEW sem parecer: review E7.190 e QA E7.191. B7a O22 volta 1 (6a8adeea, entrega cumpriu): revalidação E7.187 a E7.189. Spike catálogo em profundidade (485f4070): segurança E7.192.
