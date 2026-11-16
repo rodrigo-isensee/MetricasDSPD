@@ -279,6 +279,7 @@
 - E7.110 (qa-engineer): qa-engineer do T10 (a2e59daa).
 - E7.111 (ux-designer): ux-designer do T10 (a2e59daa).
 - E7.112 (software-architect): O22: leitura do spike B5 e desenho final.
+- E7.113 (tech-lead): PR 482: conflito com a develop.
 
 ## Decisões
 
@@ -751,3 +752,5 @@ DECISÃO DO DONO (2026-11-16 06:51): Dito ao assistente (16/11): o campo 'Causa 
 - 2026-11-16 06:58: PR 482 (T11): review e QA revalidados e aprovados; forge-check pr aprovado no head 8982ef0d36e9379eed369f1e20f75f32eedd5f45; merge liberado ao assistente (update-branch antes). PR 485 aberto (S11 conversão, 3b9ead50); UX aprovado com ressalvas (3 médios de texto). Portões do T10 disparados (E7.109 a E7.111). Spike do O22 rodado pelo assistente antes da revisão de segurança prevista (só GET; saída com nomes só ao dono); ERRO-JARVIS: o brief do spike mandou o autor escrever o pedido de execução em pedidos-assistente, que o assistente leu como ordem; o pedido de execução é do Jarvis.
 - 2026-11-16 06:59: brief selado docs/briefs/105-melhorias-15-11-software-architect-15.md bc21a1ef4b554978acfcd87f337e6e3f42c9475ce3f54f265a31a7583e8d2b00
 - 2026-11-16 06:59: Spike do O22 rodado (sem erro): 21 cards em 7 quadros, 504 revisões todas com user_id, 487 de 487 pares iguais nos campos visíveis, 11 comentários, 3 contas, 0 suspeitas de automação; relatório com nomes só do dono em /home/rodrigoisensee/pedidos-assistente/o22-spike-resultado-DONO.md; E7.112 arquiteto lê o resultado e fecha o desenho do B7. PR do T10: UX aprovado com ressalvas (médios de texto).
+- 2026-11-16 06:59: brief selado docs/briefs/105-melhorias-15-11-tech-lead-72.md 2cd8f169280bf7a8cdb58149c470879fc3b5ea2a278dc1e36d85269dc4edf218
+- 2026-11-16 07:00: PR 482 DIRTY contra a develop (o 481 mexeu nos mesmos arquivos); E7.113 tech-lead integra. ERRO-JARVIS: o brief do spike do O22 mandou o autor escrever o pedido de execução em pedidos-assistente; ele saiu com cabeçalho JARVIS -> ASSISTENTE e o assistente rodou antes da revisão de segurança; regra: só o Jarvis escreve pedidos ao assistente. Cópia do .env na worktree 063 apagada pelo assistente.
