@@ -470,6 +470,8 @@
 - E7.303 (devops-engineer): parecer de devops da produção da VM.
 - E7.304 (tech-lead): tech-lead da K-383.
 - E7.305 (qa-engineer): qa-engineer da K-383.
+- E7.306 (tech-lead): tech-lead do S8.
+- E7.307 (qa-engineer): qa-engineer do S8.
 
 ## Decisões
 
@@ -1332,3 +1334,7 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 16:49: brief selado docs/briefs/105-melhorias-15-11-tech-lead-139.md 227706c71fa695ab8c93ab5612fb257eae9fdec646c2d4fa6e42a17011e3e832
 - 2026-11-16 16:50: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-83.md 5d83c5ddc810722048d3d35d7bc19aed098153846bc37ecffb6662cb8de85d2a
 - 2026-11-16 16:57: PR #502 (produção da VM) aberto pelo tech-lead; forge-check pr aprovado no head 4fa83c20, CI verde e CLEAN. O hook parecer recusou o merge por prazo (8 s contra 13,8 s do forge-check pr): defeito da fábrica (K-390), não portão. Merge pedido ao assistente (fila119).
+- 2026-11-16 17:07: Assistente rodou bm:ref-sync 2026-11-17 com backup (campos 3, inseridas 45, fechadas 2) e bm:projetar --reconstruir: fato_bloqueio 178 com os motivos do BM; Dependência Externa 10, Aguardando fornecedor 0; 24 não classificados (consulta pedida, fila121). O12, O14 e O27 sem dado: a última coleta foi antes de 48, 49 e 51 entrarem no ref_dominio; precisa carga inicial (decisão do dono).
+- 2026-11-16 17:13: entrega conferida 6dcd705e17cda5e56a1a9678872d15aaea854d20
+- 2026-11-16 17:14: brief selado docs/briefs/105-melhorias-15-11-tech-lead-140.md 8a14c36d4d82f4921c8b19cc6473b41e4a333af8fc1383ce684b1918119672de
+- 2026-11-16 17:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-84.md 88f6968d3d5340eff64181ff6d336e749cfdd235099fd1c83394bac53cc9c0e1
