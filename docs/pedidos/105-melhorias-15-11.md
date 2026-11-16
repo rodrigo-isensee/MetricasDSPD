@@ -303,6 +303,13 @@
 - E7.134 (ux-designer): ux-designer do O8 por tamanho (0ccb21ef).
 - E7.135 (software-architect): O22: leitura do spike válido e lotes do B7.
 - E7.136 (software-architect): cartão da causa raiz de bug do BusinessMap: desenho e lote.
+- E7.137 (tech-lead): revalidação de tech-lead do T10.
+- E7.138 (qa-engineer): revalidação de qa-engineer do T10.
+- E7.139 (tech-lead): tech-lead de feature/105-s11-conversao.
+- E7.140 (qa-engineer): qa-engineer de feature/105-s11-conversao.
+- E7.141 (tech-lead): tech-lead de fix/105-t3-tela-sem-zero.
+- E7.142 (qa-engineer): qa-engineer de fix/105-t3-tela-sem-zero.
+- E7.143 (ux-designer): ux-designer da tela do T3 e do T7 (6d5137f9).
 
 ## Decisões
 
@@ -817,3 +824,11 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:34: Spike B5b do O22 rodou (60 de 1590 cards, 7 quadros): revisões trazem só replaced_at, revision e user_id; 52 contas, 5 com suspeita de automação (contas de pessoas, conforme o dono); revisões lidas nunca batem com o contador da listagem (0 de 60). E7.135 arquiteto fecha o B7. PR 486 aberto (O8 por tamanho); UX aprovado com ressalvas (R-1 médio de texto). PR 483: QA revalidado e aprovado (e6694be3).
 - 2026-11-16 07:38: brief selado docs/briefs/105-melhorias-15-11-software-architect-17.md 9390f8963c95362aa51ccec48bbfc73f4a50c102be3a850127d9022d1a770cae
 - 2026-11-16 07:38: E7.130: tech-lead integrou a develop no 484 (ad35f084bf2d012fbdbf34e65f7c271bc0992cc5, só o CHANGELOG em conflito, nenhum código mudou); merge liberado no head novo. E7.136 arquiteto desenha o cartão da causa raiz de bug do BusinessMap.
+- 2026-11-16 07:39: brief selado docs/briefs/105-melhorias-15-11-tech-lead-79.md ce84abe26a147952bceda24de744eee8db8180952086c551bceb6b3378e6923b
+- 2026-11-16 07:39: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-52.md 3a51ea24e9280b3fd0fcfd65b0add82b46b8ba1622e4cadc941e1152f5da86d9
+- 2026-11-16 07:40: brief selado docs/briefs/105-melhorias-15-11-tech-lead-80.md b74c82c916a26eeb4313fd79264c30d7b4c37108bcc3fed282d7e3277672209c
+- 2026-11-16 07:40: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-53.md 3b546db3315b1d5814ab662172d66d071796a3d21409a78475a5342665e845f3
+- 2026-11-16 07:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-81.md 7e5da0e560b150358df556300a9e5fff6d51b1e7b30ca24b34edbcab0d442bea
+- 2026-11-16 07:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-54.md bf12efceacfc579fe49da72da8c2bff4872772660b0b2721a3975320b9527024
+- 2026-11-16 07:41: brief selado docs/briefs/105-melhorias-15-11-ux-designer-23.md ada4b30939c8b257b05c128ce1c3b427e330912b7c803daca3c1b4805bdb2896
+- 2026-11-16 07:42: PR 483 (T9): review e QA revalidados e aprovados (ff514dcb1244ef7f7a630468f064ade5bb688d36), UX aprovada; conferência não cumpriu só por escopo; merge liberado pela regra 27a, depois do 484. PR do T10 não tinha sido aberto (pedido de novo, head 4a49d5fd); revalidações E7.137 e E7.138. PR 485 (S11): volta 1 (6a9e092a); revalidações E7.139 e E7.140. Tela do T3 (6d5137f9): PR pedido; portões E7.141 a E7.143. E7.135: plano do O22 versão 3 (B6, B7a com segurança, B7b com portão de carga, B7c, B8); a dúvida da lista de revisões ficou explicada (revision menos 1).
