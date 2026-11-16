@@ -256,6 +256,10 @@
 - E7.87 (tech-lead): tech-lead do PR 481 (f86be94a).
 - E7.88 (qa-engineer): qa-engineer do PR 481 (f86be94a).
 - E7.89 (ux-designer): ux-designer do PR 481 (f86be94a).
+- E7.90 (tech-lead): tech-lead de feature/105-t9-real (6b772b00).
+- E7.91 (qa-engineer): qa-engineer de feature/105-t9-real (6b772b00).
+- E7.92 (ux-designer): ux-designer da nota do T9 (6b772b00).
+- E7.93 (node-backend): PR 482: volta 1 do review do T11 (textos do critério).
 
 ## Decisões
 
@@ -317,6 +321,7 @@ DECISÃO DO DONO (2026-11-16 06:25): Tamanho: a régua equivalente por time usa 
 DECISÃO DO DONO (2026-11-16 06:26): Causa raiz (D1 do plano-causa-raiz): duas métricas separadas, nunca misturadas: causa raiz de bug interno do BusinessMap (campo causa raiz do BM) e causa raiz de incidente do Acelerato (o O17 atual por sistema, cuja parte de causa raiz segue sem fonte no Acelerato até haver campo). → "vamos ter dois, caisa raiz de bug interno vindo do Bm e causa raiz de incidente vindo do acelerato." · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:29): Opções do campo 48 Causa Raiz do BusinessMap (dropdown); a descrição de 'Outros' é texto livre e nunca entra na base (só a opção). → "opcoes causa raiz bm: 1. Requisito mal definido 2. Requisito alterado 3. Erro de lógica / codificação 4. Falha de integração 5. Dados / massa de teste 6. Configuração de ambiente 7. Efeito colateral 8. Dependência externa 9. Teste insuficiente 10. Layout / interface 11. Não é bug 12. Outros (com descrição obrigatória em um campo de texto)" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:29): Prioridade nula: os times deveriam usar o campo; o dono pede o preenchimento; o painel mostra uma faixa 'Sem prioridade' visível e contada enquanto isso (nunca vira Média por omissão). → "sobre a pertunda da prioridade resposta A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:32): Régua de seis faixas: a faixa sem entrega num time aparece com 'sem entregas neste tamanho'; as seis faixas sempre aparecem na mesma ordem. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -680,3 +685,9 @@ DECISÃO DO DONO (2026-11-16 06:29): Prioridade nula: os times deveriam usar o c
 - 2026-11-16 06:30: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-43.md 688482069dab95277f6aa4169b627e632b2a5f1e50bc7a672f7b36e9930bc7ec
 - 2026-11-16 06:31: brief selado docs/briefs/105-melhorias-15-11-ux-designer-17.md d7f4dff2785010895d271d30b298ec44428e4d77c48d6d358bf49b7d51866d0f
 - 2026-11-16 06:31: E7.65 e E7.71 no 481: openapi regenerado e aceite de contrato do T3 e do T7 pela política (f86be94a2b06404248ecdc419e1900988809a5df), CI verde; conferência não cumpriu só por escopo; portões review, QA e UX disparados (E7.87 a E7.89). E7.84: régua de seis faixas montada (plano-tamanho.md): no time sozinho só 10 das 42 faixas publicam; no consolidado as seis publicam; faixa sem valor fica sem valor no time. Prioridade nula: dono escolheu A (faixa Sem prioridade visível).
+- 2026-11-16 06:32: brief selado docs/briefs/105-melhorias-15-11-tech-lead-67.md 03f644463161850b0f116c85b41795f45131ba8c8c7b56547a8568ad9038756f
+- 2026-11-16 06:32: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-44.md 0951b7ee9a997f43217467bdc5aa69683026cc96ef1444377ce6468ecba60dce
+- 2026-11-16 06:32: brief selado docs/briefs/105-melhorias-15-11-ux-designer-18.md cd93b392eeebdfec64e3ceaba1d411c22c46d69e5cce2372854235052b62d7c2
+- 2026-11-16 06:32: PR 482 (T11): review reprovado (A1 bloqueante: descrição da versão de critério diz excluídos incluídos, criterios.ts:279; A2 a A4 recomendados); volta ao node-backend. PR 481: UX ajustar (T3 mostra 'desvio 0,0 p.p.' com acordado nulo, CartaoT3.tsx:109; leitura falsa de menos de 20; T7 'Sem meta numérica'); espera review e QA para o brief único. E7.85 análise da divisão BM x Acelerato em divisao-bm-acelerato.md (5 perguntas).
+- 2026-11-16 06:34: brief selado docs/briefs/105-melhorias-15-11-node-backend-45.md 567dca4840303c826614ca0693cedc55991a644a750a21af1418765beeb0a12e
+- 2026-11-16 06:34: PR 482: QA aprovado (03620546); E7.93 node-backend corrige A1 a A4 do review. PR 483: UX aprovado com ressalvas (parecer na 056d sem commit; T9-1 nota some no estado vazio, T9-2 crescimento 0% sem frente original, baixos de texto, risco E5); review e QA em curso; os ajustes da UX vão no brief único depois do review e QA.
