@@ -1215,3 +1215,4 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 - 2026-11-16 13:52: Parecer de devops das lacunas no formato (230d1470). PRs do pacote da VM (docs/105-implantacao-vm) e das lacunas (feature/105-vm-lacunas) pedidos ao assistente (fila104).
 - 2026-11-16 13:53: PRs 497 (documento e SQL da VM) e 498 (lacunas) abertos, BEHIND sem conflito; entram na vez, depois do 496. Cartão K-382: sal vazio desliga o Apontamento sem erro visível na VM.
 - 2026-11-16 13:55: brief selado docs/briefs/105-melhorias-15-11-node-backend-79.md 21d6817b555e0eaab3886d00593cfa23f6ddb612ae851ecfc25bfedbb4070d23
+- 2026-11-16 13:59: PR 496: review (E7.257) e QA (E7.258) aprovados em 95050bda, CI todo verde; head a13d3f2a só com pareceres, BEHIND do 491 sem arquivo em comum. Merge liberado ao assistente com update-branch, mais a carga dos motivos (fila105). Depois 497 e 498.
