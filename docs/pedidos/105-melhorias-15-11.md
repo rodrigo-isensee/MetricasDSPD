@@ -428,6 +428,11 @@
 - E7.261 (devops-engineer): formato do parecer de devops das lacunas da VM (forge-check docs).
 - E7.262 (node-backend): K-382: a coleta avisa quando o Apontamento é esperado e PESSOA_ELIMINADA_SAL falta.
 - E7.263 (react-frontend): K-381: terminar a nota do S9 (pronto, commit e push).
+- E7.264 (node-backend): T10 conta o tempo bloqueado pelos motivos de fornecedor (11 e 14).
+- E7.265 (tech-lead): revalidação de tech-lead do O12.
+- E7.266 (qa-engineer): revalidação de qa-engineer do O12.
+- E7.267 (security-engineer): revalidação de security-engineer do O12.
+- E7.268 (react-frontend): O27 causa raiz dos bugs: tela (L3) pela especificação da UX.
 
 ## Decisões
 
@@ -1218,3 +1223,9 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 - 2026-11-16 13:55: brief selado docs/briefs/105-melhorias-15-11-node-backend-79.md 21d6817b555e0eaab3886d00593cfa23f6ddb612ae851ecfc25bfedbb4070d23
 - 2026-11-16 13:59: PR 496: review (E7.257) e QA (E7.258) aprovados em 95050bda, CI todo verde; head a13d3f2a só com pareceres, BEHIND do 491 sem arquivo em comum. Merge liberado ao assistente com update-branch, mais a carga dos motivos (fila105). Depois 497 e 498.
 - 2026-11-16 14:03: brief selado docs/briefs/105-melhorias-15-11-react-frontend-36.md 625fb5c477401255da5b276f011dd9aa4445d6aba5a1c0917452d2033b1c1bf8
+- 2026-11-16 14:10: brief selado docs/briefs/105-melhorias-15-11-node-backend-80.md a2fde1826f87a1f2fb76fe4639d486e75b06fbc7b0b216276d45c95e7e2485ce
+- 2026-11-16 14:12: brief selado docs/briefs/105-melhorias-15-11-tech-lead-120.md 758790491b96b86c8582772da869d4b605f7e73fbdf76a733d12f7a1ee79472c
+- 2026-11-16 14:12: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-74.md 55ab3a3dedb9da2800d6fa45d6ea734d26159f57c821167763fb896c0eab4735
+- 2026-11-16 14:13: brief selado docs/briefs/105-melhorias-15-11-security-engineer-33.md 823dd66d6887cc80c4162b50b3f6d22aaa84b3ea03356ffd42877267fe4ad05f
+- 2026-11-16 14:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-37.md 902c09cbd2c5f840b08943f26557b9bdc3466ddc7201e07ee08fcadf43d31aa8
+- 2026-11-16 14:15: O27 L1 e L2 entregues (41c07b86, pronto verde): contrato, biblioteca, serviço, mock e testes; fora do mapa real até a carga. L3 (tela) com o react-frontend (E7.268), pela especificação da UX e D1 a D5. Volta do O12 em revalidação (E7.265 a E7.267). T10 pelos motivos de fornecedor em desenvolvimento (E7.264).
