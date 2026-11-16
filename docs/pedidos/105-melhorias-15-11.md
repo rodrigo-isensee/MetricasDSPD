@@ -157,6 +157,7 @@
 - E6.35 (ux-designer): UX revalida o S11 depois dos ajustes.
 - E6.36 (tech-lead): tech-lead: S11 revalida (a793986d).
 - E6.37 (qa-engineer): qa-engineer: S11 revalida (a793986d).
+- E6.38 (react-frontend): S11: e2e vermelho no PR 476.
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
@@ -526,3 +527,7 @@ DECISÃO DO DONO (2026-11-15 20:10): "2026-11-15 noite: pergunta 1 'mudar o CLAU
 - 2026-11-15 21:44: brief selado docs/briefs/105-melhorias-15-11-ux-designer-14.md 11687a3d4c47d286093997829187ac079529260649dcb13fd67896558da6a193
 - 2026-11-15 21:45: brief selado docs/briefs/105-melhorias-15-11-tech-lead-57.md af46ef346b2c17a9eda08a80dd22620a2549cffa993a6ed23f0846f7a40abce0
 - 2026-11-15 21:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-36.md 4b249106e1f7cb1bb71254ac2b625d9e3e7454083fd430a9aa1e52f2f79cb854
+- 2026-11-15 22:12: brief selado docs/briefs/105-melhorias-15-11-react-frontend-23.md bfa07bc362e9b67844405945b83f634ffcc592767e893ae7c1f21875008ffe44
+- 2026-11-15 22:13: 2026-11-16 madrugada: PR 476 (S11) vermelho no e2e: e2e/tests/complementares.spec.ts:8 ainda lista S11 em MOCK. Sexta vez no dia do padrão teste velho afirmando mock quando a métrica vira real; o e2e só roda em pull_request, então o autor não vê antes do PR. Candidata para a retro: o autor rodar o e2e afetado (ou um grep do id da métrica em e2e/) antes de pedir PR.
+- 2026-11-15 22:14: 2026-11-16 madrugada: E6.38 tirou S11 do conjunto MOCK do e2e (b9bfcfc2, só teste; COMP-01 e COMP-13 verdes local). 476 liberado nesse head com CI do PR verde.
+- 2026-11-15 22:38: 2026-11-16 madrugada: PR 476 (S11, Decisão 18b) e 477 (aviso de etiquetas) na develop (81d35af7), para a próxima release; e2e verde. Fila zerada. Pendente para o dono: validar a interface da 105; criar as etiquetas de classe no BusinessMap e depois o passo 4; O26, P-S11-1, texto do contorno, O14, O22, EI_SUST.
