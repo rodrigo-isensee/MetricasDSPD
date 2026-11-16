@@ -313,6 +313,7 @@
 - E7.144 (software-architect): O22 B6: revisão da ADR 0020 e desenho da coleta do primeiro toque.
 - E7.145 (tech-lead): PR 483: conflito com a develop.
 - E7.146 (software-architect): motivo do bloqueio: id do BusinessMap não traduzido em fato_bloqueio.
+- E7.147 (node-backend): PR 486 (O8 por tamanho): volta 1 de review, QA, segurança e UX.
 
 ## Decisões
 
@@ -842,3 +843,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:45: PR 486 (O8 por tamanho): review reprovado (68dae939; A1 bloqueante: documentação de arquitetura ainda diz P, M e G e tamanho nulo até a WS1; A2 a A5 recomendados; código correto). Espera o QA para o brief único com UX R-1 a R-3 e segurança A1.
 - 2026-11-16 07:45: brief selado docs/briefs/105-melhorias-15-11-software-architect-19.md 506e590de5da30ba1c3cc06fb8bd814327475b7141bf6534c6076a6d336664c1
 - 2026-11-16 07:46: ACHADO do assistente na base real: fato_bloqueio tem só o motivo 'não classificado' (198 bloqueios); o block_reason_id do card chega com 10 valores mas não é traduzido; o T10 (PR 487) publicaria n=0. PR 487 parado. E7.146 arquiteto investiga a tradução e as métricas afetadas (BLOQUEADOS, O5, O19).
+- 2026-11-16 07:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-55.md 35e73b1f5b0eaf82b2ff1effe4384222980e5d2bcd848119ee241d13fa01bdc3
+- 2026-11-16 07:48: PR 486: QA aprovado (42202be0; A1 e A2 recomendados). E7.147 node-backend faz a volta única (review A1 e A2, QA A1 e A2, segurança A1, UX R-1 a R-3).
