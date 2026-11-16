@@ -327,6 +327,7 @@
 - E7.158 (qa-engineer): revalidação de qa-engineer do PR 486.
 - E7.159 (security-engineer): revalidação de security-engineer do PR 486.
 - E7.160 (ux-designer): revalidação da UX do PR 486.
+- E7.161 (react-frontend): prioridade nativa na tela (L1b).
 
 ## Decisões
 
@@ -883,3 +884,6 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:05: brief selado docs/briefs/105-melhorias-15-11-ux-designer-25.md 11bc4c686bb92ca82358b7e2eedf48a7cdd0929a9fcd25ddc7fa6c29240f9b1c
 - 2026-11-16 08:05: E7.147: volta do O8 por tamanho (62254d39142a86cb56d89ec38615643fd8d623eb); revalidações E7.157 a E7.160 (review, QA, segurança, UX). Para a retro: o autor usou git stash na worktree 062 para guardar um resíduo de mutação de outro agente (regra do projeto: nunca git stash); o stash 'residuo-s11-sustentacao-antes-do-105-tamanho' fica lá, sem uso.
 - 2026-11-16 08:06: PR 483 (T9): review revalidou o merge e aprovou (6e85a939c24b9ebc038213ce4427b26a985dac9a); merge liberado na fila 488, 485, 483.
+- 2026-11-16 08:09: entrega conferida 44e8d62d2ed8e8362c3d82385a79113df0039c54
+- 2026-11-16 08:10: brief selado docs/briefs/105-melhorias-15-11-react-frontend-34.md 179dc2f4fefe667e82b5049fd87274d3898dccdcfc570d16ea9708991e5dbe64
+- 2026-11-16 08:10: E7.100: back-end da prioridade nativa entregue e conferido (44e8d62d2ed8e8362c3d82385a79113df0039c54; O6, O24, T1, T2, T4, T6 por prioridade; 51 arquivos). E7.161 react-frontend faz a tela (L1b) na mesma branch. PR 486: QA revalidou e aprovou (113a0073), UX aprovada.
