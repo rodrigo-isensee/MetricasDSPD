@@ -497,6 +497,9 @@
 - E7.330 (qa-engineer): qa-engineer do EI_SUST.
 - E7.331 (react-frontend): Tela do O27, volta 1: leia junto, e2e e rótulo dos maiores.
 - E7.332 (node-backend): S1: integrar a develop com a produção da VM e regenerar o SQL do DBA.
+- E7.333 (tech-lead): tech-lead do K-392.
+- E7.334 (qa-engineer): qa-engineer do K-392.
+- E7.335 (devops-engineer): devops-engineer do K-392.
 
 ## Decisões
 
@@ -1410,3 +1413,7 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:47: entrega conferida 18e842c7b53946f94cdd63140eff8b3670b373aa
 - 2026-11-16 18:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-84.md ace3710144535b8b73bcb7f3e293518219cec33f9498b17e7c757193c223b8d8
 - 2026-11-16 18:47: O27 tela: QA reprovado (3 e2e com contagem antiga) e review reprovado (leia junto); volta única E7.331 ao react-frontend, com develop integrada e o parecer da UX commitado. S1: volta enviada (18e842c7, entrega conferida); antes dos portões, integrar a develop com o #502 e regenerar deploy/sql (E7.332).
+- 2026-11-16 18:48: entrega conferida 944aa74c86daea77411965377cc82f9c528f13b9
+- 2026-11-16 18:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-155.md 9eb621141c41733a53fd3c9f9982a9b68b442aed35f7277da846c5b13e909c8f
+- 2026-11-16 18:48: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-94.md 9ef1010b338e15f865a5146a6c8346beb3302bc17b1b12bc48f9bc2406fb3701
+- 2026-11-16 18:49: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-19.md 10df9c33de003de1de6d744a4a521052035770ed1c686f30a96931ff600944e2
