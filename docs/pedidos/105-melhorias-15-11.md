@@ -419,6 +419,10 @@
 - E7.252 (tech-lead): CLAUDE.md: frase da leitura do Acelerato alinhada à ADR 0023 (decisão A do dono).
 - E7.253 (tech-lead): PR 496 (motivos de bloqueio): conflito com a develop, inclusive no arquivo de domínio.
 - E7.254 (react-frontend): K-381: nota no cartão do S9 de que o motivo da Pendente não está sendo preenchido no Acelerato.
+- E7.255 (tech-lead): tech-lead das lacunas da VM.
+- E7.256 (security-engineer): security-engineer das lacunas da VM.
+- E7.257 (tech-lead): revalidação de tech-lead do PR 496 depois do merge da develop.
+- E7.258 (qa-engineer): revalidação de qa-engineer do PR 496 depois do merge da develop.
 
 ## Decisões
 
@@ -1192,3 +1196,9 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 - 2026-11-16 13:24: brief selado docs/briefs/105-melhorias-15-11-tech-lead-115.md 0be23502d7c72eb7c9f1b289f84bb987480a586f62a427be822a64830dd6b01a
 - 2026-11-16 13:24: PR 496 (motivos) aberto e DIRTY, com conflito de conteúdo no businessmap-dominio.json (campos 48 e 49 do 493 e o mapa de motivos). E7.253 tech-lead integra mantendo os dois e a versão de critério unindo O8, O14, O17, BLOQUEADOS, O2, O19, T10 e T12; depois revalidação de review e QA.
 - 2026-11-16 13:33: brief selado docs/briefs/105-melhorias-15-11-react-frontend-35.md ee96c2d885e90cf4eace40aeb4ff71075e34af47ec6324a353d65d02baa0d9aa
+- 2026-11-16 13:39: brief selado docs/briefs/105-melhorias-15-11-tech-lead-116.md 5661cffee17417da28edf70de6832b4efabf863b6db92cd076f4d34c4dd79754
+- 2026-11-16 13:40: brief selado docs/briefs/105-melhorias-15-11-tech-lead-118.md b6898197ad4b2d329b5b07f7cdbdee41c9c1d365333aad2d47403fd6d7ecde12
+- 2026-11-16 13:40: brief selado docs/briefs/105-melhorias-15-11-security-engineer-31.md c7f1caddee15b02f8f4770022927c61a1df26af5734d0efcc93a7db40e5dfb8d
+- 2026-11-16 13:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-119.md 5fa6a6110e671c2ea0cdc0fde10b1b18b58b70c39fbbb994067a423ced90e2ea
+- 2026-11-16 13:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-73.md 265822e1d7887e3f81bcf00e2f89d647ef413f65df5358097b203bcc4c527b8d
+- 2026-11-16 13:41: PR 496 integrado (95050bda): domínio com campos 48 e 49, régua e 11 motivos; versão de critério com as 8 métricas; hash regravado pelo tech-lead no merge. Revalidação E7.257 (review) e E7.258 (QA). Nota: o tech-lead guardou com git stash, na worktree 069, um parecer solto da UX do 490 que impedia o merge (a versão versionada na develop é a aprovada). Lacunas da VM (6999a165): review E7.255 e segurança E7.256; bm:criterios-classe-servico ficou manual por exigir o migrador.
