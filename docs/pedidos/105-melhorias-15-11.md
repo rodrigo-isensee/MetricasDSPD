@@ -227,6 +227,8 @@
 - E7.56 (tech-lead): tech-lead de fix/105-o26-motivo-data (97d972c2).
 - E7.57 (qa-engineer): qa-engineer de fix/105-o26-motivo-data (97d972c2).
 - E7.58 (ux-designer): ux-designer do texto do O26 (97d972c2).
+- E7.61 (software-architect): classe de serviço: etiqueta ou classes_tag do BusinessMap.
+- E7.62 (node-backend): T3 e T7: referência ausente nunca vira 0.
 
 ## Decisões
 
@@ -571,3 +573,6 @@ ORDEM DO DONO (2026-11-16 05:17): Recado do dono pelo assistente (16/11): ao aca
 - 2026-11-16 05:22: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-40.md f0c16cc2858139a6d04fd1ee0548d1dec15e7792c8a64a155bcba1fb70626dbb
 - 2026-11-16 05:22: brief selado docs/briefs/105-melhorias-15-11-ux-designer-15.md ab3fd0d7b05ac731669c41b0bec5798308d705a967cbfa3b05e064dc92cc9d1e
 - 2026-11-16 05:23: E7.60: plano das táticas (FL2) gravado em /home/rodrigoisensee/pedidos-assistente/plano-taticas.md: lote 0 consulta (pedida ao assistente), lote 1 T11/T7/avanço do T9, lote 2 T3 e motivo de classe, lote 3 escopo do T9 pelas revisões, lote 4 T1/T2/T4/T6 depois das etiquetas; T5, T10, T12, T14 esperam a WS1. Defeitos achados: T3 acordado ausente vira 0 (t3.ts:49), T7 limite ausente vira 0 (mapa.ts:119), T9 adicionadas sempre false (projetor.ts:271). 9 dúvidas do dono pendentes (D-T1, D-T2, D-T3a, D-T3b, D-T7, D-T9, D-T8, D-T13, D-T11), seção 2 do plano.
+- 2026-11-16 05:27: brief selado docs/briefs/105-melhorias-15-11-software-architect-4.md 4174c0e548bc6b9a95f2a5476e34174c5f6ebd48c7d3eedefca4ab49849da453
+- 2026-11-16 05:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-38.md d292b67d4ffa32bb8d6880c72844f8c7c72cfc05ace4d6486bdc4908c2de44e7
+- 2026-11-16 05:27: Consulta das táticas rodada pelo assistente (resultado-consulta-taticas.txt e -ACHADOS.md): stg_revision só tem posição (sem vínculo nem data de vínculo), então a alternativa a do D-T9 não é implementável e T13/T8 perdem o antes e depois; classes_tag no payload do card, vazio em 18.813 cards (arquiteto confere, E7.61, antes de o dono criar as etiquetas); referências ref_sle, ref_alocacao_acordada, ref_limite_frentes vazias; T11 com 25 meses; 521 frentes, 108 entregues em 12 semanas; 13 projetos ativos com frente filha. E7.62: node-backend corrige o 0 falso do T3 e do T7 (fix/105-taticas-nulo).
