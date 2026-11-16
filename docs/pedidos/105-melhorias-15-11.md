@@ -446,6 +446,8 @@
 - E7.279 (security-engineer): revalidação de security-engineer do 499.
 - E7.280 (tech-lead): tech-lead do K-381.
 - E7.281 (qa-engineer): qa-engineer do K-381.
+- E7.282 (tech-lead): tech-lead da configuração de produção da VM.
+- E7.283 (security-engineer): security-engineer da configuração de produção da VM.
 
 ## Decisões
 
@@ -1270,3 +1272,6 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 15:22: PR 499 (O12) mesclado pelo dono no navegador às 18:22Z (655029ad), com o e2e 2/2 ainda rodando e a revalidação em curso; branch apagada. O review conferiu o merge f01fabf6 contra os dois lados: nada perdido. O e2e 2/2 do run 43924359355 ainda sem resultado; acompanhar. QA e segurança da revalidação podem recriar a branch ao enviar o parecer: se recriarem, apagar (autorização do dono para o git).
 - 2026-11-16 15:23: K-381: review (E7.280) e QA (E7.281) aprovados em 235e3acb; PR e merge pedidos ao assistente (fila114).
 - 2026-11-16 15:30: PR 499: CI do head f01fabf6 todo verde depois do merge, inclusive o e2e 2/2 (run 43924359355). Revalidação: review conferiu sem achado (sem parecer por a branch ter sido apagada); segurança (d197f1fe) e QA (ea502c34) aprovados na branch recriada feature/105-o12-responsabilidade, que fica guardando esses dois pareceres.
+- 2026-11-16 15:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-126.md 7eba681dce63529995a4242101a2da49ef2a61045257c3c891f39735f1f87f6b
+- 2026-11-16 15:42: brief selado docs/briefs/105-melhorias-15-11-security-engineer-36.md c7a34eb1c675afb66a947f8ad5cd8cf1dc8c45e29507c0a2ab3b8b6575c2c784
+- 2026-11-16 15:42: Produção da VM volta 1 (9c3c2eba): develop junta num documento só; gerador com \getenv e NOLOGIN; verify-full com a CA por DB_CA_ARQUIVO; recomendados feitos; pronto local não rodou por causa da fila, vale o CI. Revalidação E7.282 (review) e E7.283 (segurança).
