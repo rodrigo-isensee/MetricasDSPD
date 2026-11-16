@@ -314,6 +314,7 @@
 - E7.145 (tech-lead): PR 483: conflito com a develop.
 - E7.146 (software-architect): motivo do bloqueio: id do BusinessMap não traduzido em fato_bloqueio.
 - E7.147 (node-backend): PR 486 (O8 por tamanho): volta 1 de review, QA, segurança e UX.
+- E7.148 (tech-lead): O22 B6: versionar a revisão 6 da ADR 0020 e o desenho.
 
 ## Decisões
 
@@ -845,3 +846,4 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:46: ACHADO do assistente na base real: fato_bloqueio tem só o motivo 'não classificado' (198 bloqueios); o block_reason_id do card chega com 10 valores mas não é traduzido; o T10 (PR 487) publicaria n=0. PR 487 parado. E7.146 arquiteto investiga a tradução e as métricas afetadas (BLOQUEADOS, O5, O19).
 - 2026-11-16 07:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-55.md 35e73b1f5b0eaf82b2ff1effe4384222980e5d2bcd848119ee241d13fa01bdc3
 - 2026-11-16 07:48: PR 486: QA aprovado (42202be0; A1 e A2 recomendados). E7.147 node-backend faz a volta única (review A1 e A2, QA A1 e A2, segurança A1, UX R-1 a R-3).
+- 2026-11-16 07:49: E7.146: causa do 'não classificado': o mapa motivo_bloqueio do domínio está vazio de propósito (P-075-3, o mapa é das pessoas) e ninguém pediu ao dono para preencher; afeta BLOQUEADOS, O2, O19 e o T10; reclassificar o passado pede só ref-sync e projetar. Plano em plano-motivo-bloqueio.md (L0 a L5, P1 a P5 ao dono); leitura dos nomes pedida ao assistente (fila47). E7.144: B6 do O22 escrito na 059 sem commit; branch remota pedida ao assistente para o tech-lead versionar.
