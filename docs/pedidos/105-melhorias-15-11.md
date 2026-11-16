@@ -363,6 +363,7 @@
 - E7.194 (node-backend): O22 B7b: base e carga do primeiro toque (sobre a coleta B7a).
 - E7.195 (tech-lead): K-376: abrir o PR com review e QA aprovados.
 - E7.196 (node-backend): spike dos campos: opções pela rota /customFields/{id}/allowedValues.
+- E7.197 (tech-lead): K-376: abrir o PR com review e QA aprovados.
 
 ## Decisões
 
@@ -1003,3 +1004,6 @@ DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguard
 - 2026-11-16 09:43: PR 486 reintegrado (67ddb776, E7.193): só texto em conflito (CHANGELOG, docs/api/metricas.md), código do O8 igual ao aprovado; merge liberado ao assistente (fila68).
 - 2026-11-16 09:44: brief selado docs/briefs/105-melhorias-15-11-node-backend-67.md 2cce0e2a9e14653a59b28ebba432b71692911ca4966f2ccb6f68f2bb9df36d36
 - 2026-11-16 09:45: Spike dos campos, rodada 2 (ba5677af): catálogo de novo com 0 opções; o corpo de /customFields/{id} só tem metadados, sem lista. As opções estão em /customFields/{field_id}/allowedValues (docs/integracao, linha 91): E7.196 node-backend troca a rota; depois segurança e nova rodada.
+- 2026-11-16 09:45: entrega conferida 9680beee99c094543100c2dd0bc0388ae8368fab
+- 2026-11-16 09:46: brief selado docs/briefs/105-melhorias-15-11-tech-lead-97.md abed7d08f7bdabef0d75f12613314c20657702f553d41887d6af3804d28d7347
+- 2026-11-16 09:46: ERRO-JARVIS: mandei abrir o PR do K-376 (E7.195) sem antes rodar a conferência da entrega; o hook barrou. Conferi (9680beee) e E7.197 tech-lead abre o PR com o corpo corrigido. Melhoria de processo: conferência da entrega antes de qualquer brief de abertura de PR.
