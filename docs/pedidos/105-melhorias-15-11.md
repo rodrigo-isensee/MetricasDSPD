@@ -232,6 +232,7 @@
 - E7.63 (software-architect): plano: classe pela prioridade nativa do BusinessMap.
 - E7.64 (node-backend): T11 sazonalidade com dado real.
 - E7.65 (node-backend): PR 481: openapi desatualizado.
+- E7.66 (software-architect): proposta de divisão do T3 pelo que o BusinessMap tem.
 
 ## Decisões
 
@@ -270,6 +271,7 @@ DECISÃO DO DONO (2026-11-16 05:31): T1, T2, T4 e T6 passam a ser separadas pela
 DECISÃO DO DONO (2026-11-16 05:31): A troca vale para tudo: o O24 também passa a usar a prioridade nativa do BusinessMap; o dono não precisa criar as 4 etiquetas (substitui a decisão O24 'A' de criar etiquetas). Antes de ligar, consulta da distribuição de prioridade. → "leitura 2" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 05:38): D-T11 (táticas, pergunta 2 de 9): demanda criada no T11 = story que não é Bug interno (a mesma chegada do T4 e do O7). → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 05:41): D-T3b: o T3 mostra só a distribuição realizada entre sustentação, evolução, projetos e dívida técnica; sem acordado, sem desvio e sem selo de meta na tela (o lote do T3 real tira a comparação). → "T3 nao precisa comparar com o combinado a pessoa que ler sabe mostre so como foi dividido" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 05:42): D-T3a: as quatro naturezas do T3 (sustentação, evolução, projetos, dívida técnica) eram exemplo; o time olha os tipos de card, quadros e fluxos do BusinessMap na base real e propõe uma divisão melhor, para o dono aprovar. → "T3, olhe o bm e faca uma sugestao melhor de divisao. Da analise da metrica era so exemplo"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -591,3 +593,5 @@ DECISÃO DO DONO (2026-11-16 05:41): D-T3b: o T3 mostra só a distribuição rea
 - 2026-11-16 05:39: brief selado docs/briefs/105-melhorias-15-11-node-backend-39.md 1ba67fbb9c72978aa4261c21decbb6162f30643514ec5a6bb4caf95cf5571e81
 - 2026-11-16 05:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-40.md 73b6b91c3a12ce559290b3e0fe87540e04b6db9796eec9e1c1920ddacccfc741
 - 2026-11-16 05:42: PR 479: review, QA, devops e segurança aprovados (código b49f5254); head final e7308ee49ea28d31e57e56d017d1227fd16952b5 só com pareceres; conferência de entrega não se aplica (upgrade do dono, sem brief de código): merge liberado pela regra 27a (CI verde + portões aprovados no mesmo código). PR 480: review aprovado (5a094278), UX aprovado (parecer na 056d, sem commit), QA em curso. PR 481: openapi desatualizado, node-backend corrigindo (E7.65).
+- 2026-11-16 05:42: brief selado docs/briefs/105-melhorias-15-11-software-architect-6.md e9738c9fbbeae367068db7b7afd11df2f91e482bead0f4c9e164716ec9458162
+- 2026-11-16 05:43: E7.63: plano da prioridade em /home/rodrigoisensee/pedidos-assistente/plano-prioridade.md: reaproveita a coluna severidade (priority já projetado para todo card, com histórico em dim_card_versao), versão de critério 105:classe-pela-prioridade para O6, O24, T1, T2, T4, T6; lotes L0 consulta (pedida ao assistente), L1a/L1b, L2 reprojeção, L3 ligar, L4 limpeza das etiquetas. Perguntas ao dono P-1 a P-6 pendentes, depois da consulta.
