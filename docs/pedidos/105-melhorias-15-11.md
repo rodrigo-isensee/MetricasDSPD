@@ -409,6 +409,7 @@
 - E7.241 (software-architect): proposta de cálculo da espera invisível da Sustentação (EI_SUST).
 - E7.243 (node-backend): EI_SUST (espera invisível da Sustentação) com dado real pela opção 2 da proposta.
 - E7.244 (devops-engineer): documento de implantação na VM da empresa: variáveis, comandos e tecnologia.
+- E7.245 (devops-engineer): lacunas de implantação que valem em qualquer VM: variável do Apontamento, runbook e agendamento das referências.
 
 ## Decisões
 
@@ -1157,3 +1158,6 @@ DECISÃO DO DONO (2026-11-16 12:53): Implantação na VM da empresa: a versão s
 - 2026-11-16 12:51: E7.243 node-backend: EI_SUST pela opção 2 (feature/105-ei-sust). PR 494 develop para homolog aberto pelo assistente; ele não mescla na homolog sem o dono confirmar (regra de ontem: a homolog é do tech-lead), já perguntou. fila95: leitura do ambiente do Apontamento (0034, coleta, calendário, variável).
 - 2026-11-16 12:53: Apontamento no ambiente local: 0034 aplicada (ctl_apontamento_cobertura com 10 linhas), 7 coletas com sucesso (última 15/11), ref_feriado com 52 linhas até 2026-12-25 (12 feriados nas 12 semanas), PG_APONTAMENTO_URL existe. Falta só a coleta de hoje: fila96 bm:apontamento.
 - 2026-11-16 12:54: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-8.md 94492f630e2d74034dc269ed8714c134a3c35b2928639edc986a7772491652e2
+- 2026-11-16 12:55: ERRO-JARVIS: pedi bm:apontamento sem subcomando (só existe carga-inicial; o incremental do apontamento roda dentro de bm:coleta incremental); o assistente parou. fila97: rodar bm:coleta incremental e conferir se a etapa do apontamento roda, já que hoje cedo a coleta rodou e o apontamento ficou em 15/11.
+- 2026-11-16 13:01: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-9.md 8805966c759d3c903f7859a6860c7ec57a15cf325fe11d0a2beece39e552f8b5
+- 2026-11-16 13:01: Documento de implantação na VM pronto (docs/105-implantacao-vm, e16602fe). Lacunas: sem compose de produção nem HTTPS (pergunta ao dono: a empresa fornece banco e HTTPS?), PESSOA_ELIMINADA_SAL fora dos .env.example, runbook sem o Apontamento, nenhum agendamento das referências. E7.245 devops fecha as três que valem em qualquer VM. Divergência a conferir pelo tech-lead: CLAUDE.md diz Acelerato pela API pública, o código lê o MySQL do Acelerato.
