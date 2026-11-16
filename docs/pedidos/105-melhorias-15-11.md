@@ -383,6 +383,9 @@
 - E7.215 (tech-lead): tech-lead do B7b do O22.
 - E7.216 (qa-engineer): qa-engineer do B7b do O22.
 - E7.217 (security-engineer): security-engineer do B7b do O22.
+- E7.218 (node-backend): O27 causa raiz dos bugs: lotes L1 (contrato e biblioteca) e L2 (serviço).
+- E7.219 (ux-designer): O27 causa raiz dos bugs: especificação curta do cartão (L3).
+- E7.220 (tech-lead): PR 491: conflito com a develop.
 
 ## Decisões
 
@@ -467,6 +470,12 @@ DECISÃO DO DONO (2026-11-16 09:21): T10 (tempo esperando fornecedores) conta s�
 DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguardando fornecedor e 11 Dependência Externa (substitui a decisão das 09:21, que era só Dependência Externa); histórico entra pelo 11. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 09:50): Recado do dono pelo assistente: operacional, Acelerato e apontamento na frente; táticas (FL2) saem do topo da fila até ele dizer o contrário. Também: resolva os conflitos dos merges. → "faca o jarvis focar no operacional, acelerato e apontamento."
 ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito que o anterior: só o operacional (FL1) no topo; Acelerato, Apontamento e táticas saem do topo. Fila: 486 (O8), motivos de bloqueio (BLOQUEADOS, O2, O19), 490 (O6, O24), O22 (coleta e base). 491 e 487 seguram. → "foque nos operacionais"
+DECISÃO DO DONO (2026-11-16 10:50): O27 D1: 'Não é bug' entra como uma causa na distribuição, junto das outras (contra a recomendação A). → "B, é importante saber este numero" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 10:51): O27 D2: entram os bugs concluídos ou descartados na janela. Bugs em aberto já são o O16 (estoque e idade de bugs). → "A, mas eu tenho uma metrica que mostre os em aberto?" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 10:51): O27 D3: mínimo de 20 por tipo (Bug interno, Defeito em produção), sobre os bugs com causa preenchida; abaixo disso a coluna mostra só os números, sem porcentagem. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 10:52): O27 D4: causas na ordem do campo no BusinessMap (estável); as 3 maiores com destaque visual, sem reordenar. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 10:52): O27 D5: o 'leia junto' do O15 passa a apontar para o O27; o O17 segue visível na Sustentação. O27 com D1 a D5 decididos: segue para desenvolvimento. → "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 10:55): 490 está UNSTABLE (sem conflito; e2e desatualizado, QA terminando); 491 DIRTY de novo depois do 486: E7.220 tech-lead integra. → "resolva os conflitos da 490 e 491"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1063,3 +1072,7 @@ ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito 
 - 2026-11-16 10:42: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-67.md d73780034560950ef36440b15d1dec89dfdaddfa73b8026fe0581d24be21809c
 - 2026-11-16 10:42: brief selado docs/briefs/105-melhorias-15-11-security-engineer-27.md 3bf389e3f9154041f4ddb5e28d648369a0f75a34782caf0a71c8b98b98aaf320
 - 2026-11-16 10:42: O22 B7b entregue (60b2493c, pronto verde): migração 0039, projetor, bm:carga-toque com --amostra, incremental com teto 150. Portões: review E7.215, QA E7.216, segurança E7.217 (inclui se a amostra pode rodar na base real). Portão de carga (50 cards) depois da segurança, pelo assistente.
+- 2026-11-16 10:54: brief selado docs/briefs/105-melhorias-15-11-node-backend-73.md 6abdebbfa255b6fb6470623fe6c1bbd9d87a7fba0f386977c990264a8f34280d
+- 2026-11-16 10:54: brief selado docs/briefs/105-melhorias-15-11-ux-designer-29.md d9620c554a73b4b5bd2bd351c425810479c1d4aef5747fa12107130f7f227a89
+- 2026-11-16 10:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-103.md d21210de8004cc381bd2fb4c1af0f9c9f14ea45900985bc67cc1f8f7961d183b
+- 2026-11-16 10:55: O27 com D1 a D5: E7.218 node-backend (L1 e L2) e E7.219 UX (especificação), em feature/105-cartao-causa-raiz-bug empilhada nos campos pelo value_id. B7b do O22: segurança aprovada com condições para a amostra; fila80 para o assistente rodar o portão de carga em 50 cards.
