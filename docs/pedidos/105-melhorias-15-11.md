@@ -320,6 +320,7 @@
 - E7.151 (ux-designer): ux-designer do motivo do O17.
 - E7.152 (tech-lead): revalidação de tech-lead do merge do PR 483.
 - E7.153 (qa-engineer): revalidação de qa-engineer do merge do PR 483.
+- E7.154 (security-engineer): O22 B6: modelo de ameaças e parecer da revisão 6 da ADR 0020.
 
 ## Decisões
 
@@ -861,3 +862,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:54: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-56.md cdf80d7873da0a0a9f062af0b3b3469b5f3fd11d8c14dffed6bd7af8775116d2
 - 2026-11-16 07:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-85.md 7171c94b437575732a806f8dd560c6d9319f95ae88f99b16d65e9d1f66828a5e
 - 2026-11-16 07:55: Motivos de bloqueio (assistente, só leitura): catálogo com 12 motivos (nomes só no arquivo do dono); base com 198 bloqueios em 10 códigos (2: 68, 1: 51, 6: 39, nulo: 24, 11: 8, 3: 4, 7, 9, 10 e 12: 1 cada); mapa vigente vazio. PR 488 (tela do T3): review aprovado (6d6c8e4601d4d3196677ace33fa9093fa753ca5f), QA e UX aprovados; conferência não cumpriu só por escopo; merge liberado pela regra 27a, depois do 484. PR 485 (S11): QA revalidado e aprovado (edba47a2). PR 483: merge com a develop (9fd6b8c2) com testes reescritos; revalidações E7.152 e E7.153. E7.148 tech-lead versiona o B6 do O22.
+- 2026-11-16 07:56: brief selado docs/briefs/105-melhorias-15-11-security-engineer-16.md b1949afa913120ab13c3fe1f8cc690962663d900c01dca74a454230875578e1d
+- 2026-11-16 07:56: E7.148: B6 do O22 versionado (45105e4f5c80f8acee630f469cc6c8a376fff08c, docs/105-o22-adr; revisão 6 da ADR 0020 e desenho do primeiro toque, conferidos com as decisões do dono). E7.154 segurança faz o modelo de ameaças e o parecer. Assistente segura o update-branch do 488 até o 484 entrar.
