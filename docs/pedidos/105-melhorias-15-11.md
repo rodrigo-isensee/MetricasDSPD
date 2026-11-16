@@ -410,6 +410,7 @@
 - E7.243 (node-backend): EI_SUST (espera invisível da Sustentação) com dado real pela opção 2 da proposta.
 - E7.244 (devops-engineer): documento de implantação na VM da empresa: variáveis, comandos e tecnologia.
 - E7.245 (devops-engineer): lacunas de implantação que valem em qualquer VM: variável do Apontamento, runbook e agendamento das referências.
+- E7.246 (devops-engineer): lista do que pedir à infraestrutura e scripts SQL das migrações para a VM.
 
 ## Decisões
 
@@ -510,6 +511,8 @@ DECISÃO DO DONO (2026-11-16 12:50): EI_SUST P-EI-1: opção 2 da proposta: temp
 DECISÃO DO DONO (2026-11-16 12:51): EI_SUST P-EI-2: as etapas finais (Concluído, Encerramento, Causa Raiz, Revisão) ficam fora das duas visões, contadas. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 12:51): Terminar operacional, Acelerato e Apontamento; menos perguntas. Suposição (recomendação do arquiteto, o dono pode reverter): P-EI-3 a fila inicial conta como espera invisível. Apontamento: manter os valores provisórios de 16 h e dos limiares de achado (já no código) como suposição; foco no ambiente (migração 0034, coleta, calendário). → "foque no que pedi, acabar operacional,acelerato e apontamentos"
 DECISÃO DO DONO (2026-11-16 12:53): Implantação na VM da empresa: a versão sobe inteira (sem desligar abas); Operacional, Apontamento e Acelerato são o que será usado. O time prepara o documento com variáveis de ambiente (só nomes), comandos de produção e homologação e tecnologia base; o dono envia ao git da empresa. → "1" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 13:06): VM: A, a empresa fornece banco e HTTPS; o time prepara a lista completa do que pedir à infraestrutura (VM, PostgreSQL 17, domínio e HTTPS, rede para BusinessMap e Acelerato, acessos de leitura, agendamento, monitoramento). → "sim, mas vamos pedir tud oque precisa" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 13:07): Como o banco da VM é da empresa: gerar os scripts SQL das migrações para o DBA aplicar (um por migração e um consolidado, por comando reprodutível) e documentar as duas formas (db:migrate ou SQL pelo DBA). E7.246 devops, com a lista do que pedir à infraestrutura. → "e criar as migrationhs"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1161,3 +1164,4 @@ DECISÃO DO DONO (2026-11-16 12:53): Implantação na VM da empresa: a versão s
 - 2026-11-16 12:55: ERRO-JARVIS: pedi bm:apontamento sem subcomando (só existe carga-inicial; o incremental do apontamento roda dentro de bm:coleta incremental); o assistente parou. fila97: rodar bm:coleta incremental e conferir se a etapa do apontamento roda, já que hoje cedo a coleta rodou e o apontamento ficou em 15/11.
 - 2026-11-16 13:01: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-9.md 8805966c759d3c903f7859a6860c7ec57a15cf325fe11d0a2beece39e552f8b5
 - 2026-11-16 13:01: Documento de implantação na VM pronto (docs/105-implantacao-vm, e16602fe). Lacunas: sem compose de produção nem HTTPS (pergunta ao dono: a empresa fornece banco e HTTPS?), PESSOA_ELIMINADA_SAL fora dos .env.example, runbook sem o Apontamento, nenhum agendamento das referências. E7.245 devops fecha as três que valem em qualquer VM. Divergência a conferir pelo tech-lead: CLAUDE.md diz Acelerato pela API pública, o código lê o MySQL do Acelerato.
+- 2026-11-16 13:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-10.md d354315fb21c65881af6f014d7c7218ac8c87338cb51cd07d432962b7841b0fb
