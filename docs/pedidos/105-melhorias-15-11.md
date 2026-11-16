@@ -418,6 +418,7 @@
 - E7.251 (qa-engineer): revalidação de qa-engineer dos motivos de bloqueio.
 - E7.252 (tech-lead): CLAUDE.md: frase da leitura do Acelerato alinhada à ADR 0023 (decisão A do dono).
 - E7.253 (tech-lead): PR 496 (motivos de bloqueio): conflito com a develop, inclusive no arquivo de domínio.
+- E7.254 (react-frontend): K-381: nota no cartão do S9 de que o motivo da Pendente não está sendo preenchido no Acelerato.
 
 ## Decisões
 
@@ -1189,3 +1190,4 @@ ORDEM DO DONO (2026-11-16 13:19): Leitura do Jarvis: autoriza apagar a branch va
 - 2026-11-16 13:22: Motivos de bloqueio: review (E7.250) e QA (E7.251, hash regravado) aprovados no 89e421e4; arquiteto e tech-lead ratificaram o contrato. PR pedido ao assistente (fila101).
 - 2026-11-16 13:24: brief selado docs/briefs/105-melhorias-15-11-tech-lead-115.md 0be23502d7c72eb7c9f1b289f84bb987480a586f62a427be822a64830dd6b01a
 - 2026-11-16 13:24: PR 496 (motivos) aberto e DIRTY, com conflito de conteúdo no businessmap-dominio.json (campos 48 e 49 do 493 e o mapa de motivos). E7.253 tech-lead integra mantendo os dois e a versão de critério unindo O8, O14, O17, BLOQUEADOS, O2, O19, T10 e T12; depois revalidação de review e QA.
+- 2026-11-16 13:33: brief selado docs/briefs/105-melhorias-15-11-react-frontend-35.md ee96c2d885e90cf4eace40aeb4ff71075e34af47ec6324a353d65d02baa0d9aa
