@@ -360,6 +360,8 @@
 - E7.191 (qa-engineer): qa-engineer do K-376 (E5 pela regra do T9).
 - E7.192 (security-engineer): segurança do spike dos campos: leitura do catálogo em profundidade.
 - E7.193 (tech-lead): PR 486: conflito com a develop depois do 489.
+- E7.194 (node-backend): O22 B7b: base e carga do primeiro toque (sobre a coleta B7a).
+- E7.195 (tech-lead): K-376: abrir o PR com review e QA aprovados.
 
 ## Decisões
 
@@ -993,3 +995,6 @@ DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguard
 - 2026-11-16 09:34: brief selado docs/briefs/105-melhorias-15-11-security-engineer-23.md 838c345a41aabc7cc81e9b4978675c5948ff82cc77470b08565b6b7b0d0633d9
 - 2026-11-16 09:35: brief selado docs/briefs/105-melhorias-15-11-tech-lead-95.md 7b5fb8f291fd4a3d179823f98b83fa25d141ac065d729aef3e6b47bf37e05176
 - 2026-11-16 09:35: PR 489 mesclado (2a4dc3b9). PR 486 DIRTY de novo depois do 489: E7.193 tech-lead integra. ERRO-JARVIS: deixei o 489 passar na frente do 486 já liberado sem conferir se mexiam nos mesmos arquivos; custou mais uma integração. K-376 integrado (5446bd39), PR barrado pelo R-REVIEW sem parecer: review E7.190 e QA E7.191. B7a O22 volta 1 (6a8adeea, entrega cumpriu): revalidação E7.187 a E7.189. Spike catálogo em profundidade (485f4070): segurança E7.192.
+- 2026-11-16 09:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-66.md b7a73c30958f306c7c6f984e9b5e6596c83ffb100cf5cf0b964b1c68c98e489a
+- 2026-11-16 09:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-96.md 13dbe96c20f9c810b69109180a7aa64918f3efcae2f8162c90a670188ec18d0b
+- 2026-11-16 09:42: K-376: review e QA aprovados (5446bd39); E7.195 tech-lead abre o PR. B7a O22: review e QA aprovados na volta (6a8adeea), segurança em curso. B7b (base e carga) começou em feature/105-o22-base sobre a coleta (E7.194). Spike do catálogo em profundidade aprovado pela segurança (485f4070); fila67 para o assistente rodar.
