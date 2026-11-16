@@ -351,6 +351,8 @@
 - E7.182 (security-engineer): revalidação de security-engineer do PR 486 depois do merge da develop.
 - E7.183 (security-engineer): segurança do catálogo de opções no spike dos campos antes de rodar.
 - E7.184 (node-backend): motivos de bloqueio do BusinessMap no lugar dos 7 do briefing (decisão B do dono).
+- E7.185 (tech-lead): K-376: juntar a develop na branch do E5 e da extensão e abrir o PR.
+- E7.186 (node-backend): spike dos campos: catálogo veio com 0 opções nos cinco campos; ler a forma real da resposta.
 
 ## Decisões
 
@@ -969,3 +971,7 @@ DECISÃO DO DONO (2026-11-16 09:21): T10 (tempo esperando fornecedores) conta s�
 - 2026-11-16 09:19: brief selado docs/briefs/105-melhorias-15-11-node-backend-64.md 96a1798a46aac31de5ee8bcdd1591f574b08716de0bbb788400370dbe6bb06e8
 - 2026-11-16 09:19: Assistente: com o mapa B, o T10 fica sem amostra: Dependência Externa (11) tem 8 bloqueios e 3 encerrados em 12 semanas; com 7, 9 e 10 somam 11 e 3, abaixo de 20. Volume real está em 2 Aguardando outro setor/equipe (68; 23 encerrados em 12s), 1 ação interna (51; 18) e 6 repriorização (39; 14); 24 com id nulo. O PR 487 não volta à fila antes do dono dizer o que conta como terceiro no T10. E7.184 node-backend: motivos do BusinessMap (feature/105-motivos-bm). E7.183 segurança do catálogo de campos.
 - 2026-11-16 09:19: Correção da recomendação da pergunta do T10 (09:19): recomendo contar só 11 Dependência Externa, que é fornecedor, como o dono decidiu; incluir outros setores mistura espera interna com fornecedor. Se o T10 é soma de tempo, o tech-lead confirma se o corte de 20 itens vale para ele.
+- 2026-11-16 09:22: E7.183: segurança revalidou o spike com catálogo /customFields/{id} (aprovado, 5eeeb69b). fila63: assistente roda o spike; ao pedido só value_id, position e contagens (rótulos só no arquivo do dono).
+- 2026-11-16 09:26: brief selado docs/briefs/105-melhorias-15-11-tech-lead-92.md 70ccd2446f9c0b7dbc8ac8b1a37c4c278916a2fd9edce81a53838a4581399a1b
+- 2026-11-16 09:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-65.md 1099bd4e53e2a1c87e8828626273ea960d925aec9c3cbe11b6d5e3f4736f5965
+- 2026-11-16 09:28: PR 486: review, QA e segurança aprovados no 7ce58754 (E7.180 a E7.182); head 53a7d618 só com pareceres; merge liberado ao assistente (fila65, regra 27a). Spike do catálogo rodou com 0 opções nos cinco campos (envelope da resposta diferente): E7.186 node-backend corrige a leitura. Dono criou o motivo Aguardando fornecedor no BusinessMap: fila64 relê /blockReasons para o id; T10 com data de início, como o O26. K-376: E7.185 tech-lead integra e abre o PR.
