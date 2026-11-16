@@ -485,6 +485,9 @@
 - E7.318 (tech-lead): S8: integrar a develop e resolver o conflito do CHANGELOG (PR 503).
 - E7.319 (tech-lead): tech-lead do S8.
 - E7.320 (qa-engineer): qa-engineer do S8.
+- E7.321 (devops-engineer): K-392: test:pg estável em worktree sem .env.
+- E7.322 (tech-lead): tech-lead do EI_SUST.
+- E7.323 (qa-engineer): qa-engineer do EI_SUST.
 
 ## Decisões
 
@@ -1376,3 +1379,8 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-147.md e319e2b6604ac1c23d5072dbcaca604fb4618705d93c03f58ccafd07e9738e2f
 - 2026-11-16 18:09: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-88.md 250a7ef513d81ed60daee5c2a44ea36b63111594dc8fcb2e423db7dc405c77fc
 - 2026-11-16 18:13: S8: review (bfc1427d) e QA (510ebce8) revalidados aprovados no head e1b617d5 (develop integrada, patch idêntico). PR #503 pronto para o merge do assistente (fila122).
+- 2026-11-16 18:22: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-18.md 7e1e4439a1bc2bf6e26b4b0065698e5ba7653eaf37be1c7b8637c7af18324488
+- 2026-11-16 18:22: entrega conferida bcbe9ff40d7f4de6611819ea5e9b15cb08fcfc87
+- 2026-11-16 18:22: brief selado docs/briefs/105-melhorias-15-11-tech-lead-148.md 13e2548ffeaae8aec2400e53821341c36b6dc71b7eb70a76588a62348b2fbee2
+- 2026-11-16 18:22: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-89.md 6c1114cf432a8c5eae998962bd298a0db4e3a91813e02cef67c736e82e1417e0
+- 2026-11-16 18:23: EI_SUST: composição no cartão entregue (bcbe9ff4, pronto EXIT 0, entrega conferida); review e QA revalidam pelo delta. K-392 (test:pg estável) com o devops-engineer em fix/105-test-pg-ambiente.
