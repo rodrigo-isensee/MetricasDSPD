@@ -437,6 +437,7 @@
 - E7.270 (devops-engineer): configuração de produção para a VM (sem senha padrão, TLS, papéis sem login).
 - E7.271 (tech-lead): tech-lead do K-382.
 - E7.272 (qa-engineer): qa-engineer do K-382.
+- E7.273 (tech-lead): PR 499 (O12): conflito com a develop (496, 497 e 498).
 
 ## Decisões
 
@@ -1244,3 +1245,5 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 14:33: O12: review (E7.265), QA (E7.266) e segurança (E7.267) aprovados em 1561e1b4; PR pedido ao assistente (fila109), deve vir DIRTY pelo domínio do 496.
 - 2026-11-16 14:34: PR 499 (O12) aberto, DIRTY em 101 arquivos (43 em deploy/sql, gerados). Ordem: 497 e 498 entram primeiro; depois o tech-lead integra o 499 uma vez, regenerando deploy/sql por pnpm run db:sql e juntando o domínio (48, 49, 51, régua, 11 motivos).
 - 2026-11-16 14:43: K-382: review (E7.271) e QA (E7.272) aprovados em 9025b387; PR pedido ao assistente (fila111), entra depois do 498.
+- 2026-11-16 14:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-122.md 2d7e6bf7b6ba4bd50715bcc850e33c0ca3895baeb97e7bc7ee035de474b00692
+- 2026-11-16 14:48: 497 (f719f984) e 498 (05d632b5) mesclados fora da fila do assistente (provavelmente pelo dono no navegador, com as branches apagadas). Coordenação: o assistente confere o estado antes de cada merge. PR 500 (K-382) aberto e DIRTY: o assistente resolve. E7.273 tech-lead integra o 499 (O12).
