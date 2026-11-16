@@ -346,6 +346,11 @@
 - E7.177 (node-backend): PR 490: volta 1 (CI, review e UX).
 - E7.178 (tech-lead): PR 486: conflito com a develop.
 - E7.179 (node-backend): spike dos campos: catálogo de opções (value_id para rótulo) dos campos 40, 41, 48, 49 e 50.
+- E7.180 (tech-lead): revalidação de tech-lead do PR 486 depois do merge da develop.
+- E7.181 (qa-engineer): revalidação de qa-engineer do PR 486 depois do merge da develop.
+- E7.182 (security-engineer): revalidação de security-engineer do PR 486 depois do merge da develop.
+- E7.183 (security-engineer): segurança do catálogo de opções no spike dos campos antes de rodar.
+- E7.184 (node-backend): motivos de bloqueio do BusinessMap no lugar dos 7 do briefing (decisão B do dono).
 
 ## Decisões
 
@@ -424,6 +429,8 @@ DECISÃO DO DONO (2026-11-16 08:42): Área solicitante vem de dois campos do Bus
 DECISÃO DO DONO (2026-11-16 08:44): Opções dos campos novos passadas pelo dono por captura de tela. → "Opções (pelas telas do BusinessMap): Objetivo estratégico (field 50, lista, só no quadro Desenvolvimento de Sistemas e Plataforma Digitais - Sieg): Atingir o ROB; Aprimorar a Eficiência; Receita Operacional Móvel; Legal/Regulatório; Outros. Origem da demanda (field 49, lista, todos os quadros): 1. Erro em entrega anterior; 2. Configuração incorreta; 3. Falta de treinamento do usuário; 4. Informação não repassada; 5. Processo manual que deveria estar automatizado; 6. Demanda nova." · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 08:46): Objetivo estratégico fica só no card de projeto (quadro Desenvolvimento de Sistemas e Plataforma Digitais); os cards filhos (frentes e stories) herdam o objetivo do projeto pela hierarquia (card_pai). → "sim porque o objetivo estrategico e do card do projeto os filhos herdam" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 09:06): P7 (O10, visão do cliente): tudo o que está abaixo da Diretoria 'Inovação e Transformação Digital' é interno do departamento; aparece normalmente nos cartões por área, só não conta como cliente na visão do cliente. → "Tudo abaixo Inovacao e transfromacao digital e interno do departamento mas deve aparecer normalmente" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 09:13): motivos de bloqueio: o painel passa a mostrar os motivos que os times usam no BusinessMap (os habilitados do catálogo /blockReasons), em vez dos 7 do briefing; bloqueio sem motivo segue 'não classificado'; T10 conta 'Dependência Externa' (id 11) como esperando fornecedor; histórico reclassificado sem apagar, com versão de critério datada (BLOQUEADOS, O2, O19, T10, T12). Muda regra do briefing por ordem do dono. → "B" · atributos: confere=seguro; forge=0.47.1
+PERGUNTA AO DONO (2026-11-16 09:19): T10 sem amostra só com Dependência Externa → "PERGUNTA: no T10 (tempo esperando terceiros), que motivos contam como terceiro? Recomendo 11 Dependência Externa + 2 Aguardando outro setor/equipe + 9 Dependências das Áreas + 10 Dependências outro time Dev + 7 Aguardando publicação GMUD."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -952,3 +959,12 @@ DECISÃO DO DONO (2026-11-16 09:06): P7 (O10, visão do cliente): tudo o que est
 - 2026-11-16 09:02: PR 483 (T9) mesclado (0c989148). PR 486 DIRTY; E7.178 tech-lead integra. Spike dos campos (só GET, 1400 cards): Diretoria em 88 cards (8 opções), Gerência em 87 (15 opções), Origem da Demanda em 9 sem seleção, Objetivo Estratégico em nenhum; 18 etiquetas SISTEMA no catálogo, 12 usadas; relatório só do dono em spike-campos-DONO/.
 - 2026-11-16 09:07: brief selado docs/briefs/105-melhorias-15-11-node-backend-63.md a8f9f20f0ad15c42f0c6bfedd7395d9942c71c5dc6f076b87385f822fa5a54fb
 - 2026-11-16 09:07: ACHADO do spike dos campos: nos cards, a API manda listas só com value_id e position, sem rótulo; o campo 48 (Causa Raiz, PR 484 já na develop) casa pelo rótulo e na carga viraria todo desconhecido; a carga da causa raiz fica parada até o catálogo value_id para rótulo. E7.179 node-backend: spike lê GET /customFields/{id} para 40, 41, 48, 49 e 50 (lista de caminhos própria do spike), segurança revisa antes de rodar. PR 490: QA reprovado (A1 teste pg, A2 hash da base mock, que é do QA).
+- 2026-11-16 09:08: PR 490 no head 63c87925 (volta em curso): só o build vermelho (hash da base mock da fase A, que é do QA); o QA regrava na revalidação e confere o caso com semPrioridade maior que 0.
+- 2026-11-16 09:13: PR 486 juntou a develop (7ce58754, E7.178): entrega não cumpriu só pelo escopo (parecer de segurança da branch, regra 27a); revalidação de review, QA e segurança E7.180 a E7.182. Spike dos campos com catálogo /customFields/{id} (0ecc16c3, E7.179): precisa de revisão de segurança antes de rodar.
+- 2026-11-16 09:14: brief selado docs/briefs/105-melhorias-15-11-tech-lead-91.md bf523f17b6fe730ce21f0fd5b7822567f93536ec7c56b1408a890461c358635a
+- 2026-11-16 09:15: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-61.md 1a19dcc5206f6205bf560e58bf8972dba1cfe687eab1a862fc5ddad06cabfc5d
+- 2026-11-16 09:16: brief selado docs/briefs/105-melhorias-15-11-security-engineer-20.md c6a8f6052c5d62868d04bc6d9f73a9d15b6f93246b51a33f10431a212b537f7a
+- 2026-11-16 09:18: brief selado docs/briefs/105-melhorias-15-11-security-engineer-21.md 114436e8697d1ee6c3f10924ef0b9e37ea02f75b7bbedfe9df2bf0edb7623dfc
+- 2026-11-16 09:19: brief selado docs/briefs/105-melhorias-15-11-node-backend-64.md 96a1798a46aac31de5ee8bcdd1591f574b08716de0bbb788400370dbe6bb06e8
+- 2026-11-16 09:19: Assistente: com o mapa B, o T10 fica sem amostra: Dependência Externa (11) tem 8 bloqueios e 3 encerrados em 12 semanas; com 7, 9 e 10 somam 11 e 3, abaixo de 20. Volume real está em 2 Aguardando outro setor/equipe (68; 23 encerrados em 12s), 1 ação interna (51; 18) e 6 repriorização (39; 14); 24 com id nulo. O PR 487 não volta à fila antes do dono dizer o que conta como terceiro no T10. E7.184 node-backend: motivos do BusinessMap (feature/105-motivos-bm). E7.183 segurança do catálogo de campos.
+- 2026-11-16 09:19: Correção da recomendação da pergunta do T10 (09:19): recomendo contar só 11 Dependência Externa, que é fornecedor, como o dono decidiu; incluir outros setores mistura espera interna com fornecedor. Se o T10 é soma de tempo, o tech-lead confirma se o corte de 20 itens vale para ele.
