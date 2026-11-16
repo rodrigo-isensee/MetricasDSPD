@@ -147,6 +147,16 @@
 - E6.25 (tech-lead): tech-lead: reprojetar-fluxo revalida (ceb86877).
 - E6.26 (qa-engineer): qa-engineer: reprojetar-fluxo revalida (ceb86877).
 - E6.27 (security-engineer): segurança revalida o reprojetar-fluxo (ceb86877).
+- E6.28 (node-backend): D6a: S11 com dado real (Decisão 18b).
+- E6.29 (ux-designer): textos do S11 com dado real.
+- E6.30 (react-frontend): D6b: tela do S11 com dado real.
+- E6.31 (tech-lead): tech-lead do S11 (695848d3).
+- E6.32 (qa-engineer): qa-engineer do S11 (695848d3).
+- E6.33 (ux-designer): ux-designer do S11 (695848d3).
+- E6.34 (react-frontend): S11: ajustes da revisão de tela.
+- E6.35 (ux-designer): UX revalida o S11 depois dos ajustes.
+- E6.36 (tech-lead): tech-lead: S11 revalida (a793986d).
+- E6.37 (qa-engineer): qa-engineer: S11 revalida (a793986d).
 - E7.1 (node-backend): Análise para O15, O18 e O24: proposta coluna para fase e consulta só leitura de etiquetas e vínculos.
 - E7.2 (node-backend): O15: tabela proposta coluna para fase com as colunas reais.
 - E7.3 (node-backend): O24: coleta das etiquetas de classe de serviço e O24 real.
@@ -196,6 +206,11 @@
 - E7.47 (node-backend): recomendados do O24 no servidor (A1 e A2 do review).
 - E7.48 (tech-lead): tech-lead dos recomendados do O24 no servidor (a806f3f0).
 - E7.49 (qa-engineer): qa-engineer dos recomendados do O24 no servidor (a806f3f0).
+- E7.50 (software-architect): plano da noite: O26 e S11 com dado real.
+- E7.51 (node-backend): O24: por que nenhum card ganhou classe na carga real.
+- E7.52 (node-backend): O24: a coleta conta o mapa de etiquetas de classe e avisa quando sai vazio.
+- E7.53 (tech-lead): tech-lead do aviso de mapa de etiquetas vazio (0610c5f4).
+- E7.54 (qa-engineer): qa-engineer do aviso de mapa de etiquetas vazio (0610c5f4).
 
 ## Decisões
 
@@ -222,6 +237,8 @@ DECISÃO DO DONO (2026-11-15 16:54): "2026-11-15 quem mescla na develop: recomen
 DECISÃO DO DONO (2026-11-15 16:55): "2026-11-15 registro posterior (A3 da UX do K-351): pergunta 'o que significa: a) chamado aberto depois que o atendimento já aconteceu, b) outra coisa'; dono: "A". Falta: existe no Acelerato o campo que marca isso?" · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 16:56): "2026-11-15 registro posterior, campo no Acelerato: pergunta 'a) marca, com o campo / b) não marca ou não sei: o texto diz que a regra existe mas hoje nenhum chamado é excluído'; dono: "B"." · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 18:59): "2026-11-15 noite: dono: "toque tudo". Leitura do Jarvis: seguir a release 105 até o PR da main e tocar em paralelo os cartões recomendados que não dependem de decisão (K-369, K-370, K-366, recomendados abertos), sem decidir regra de negócio." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 20:07): "2026-11-15 quem mescla a release 105 na homolog (PR 472): pergunta do assistente 'o tech-lead / eu mescho'; dono: "O tech-lead"." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-15 20:10): "2026-11-15 noite: pergunta 1 'mudar o CLAUDE.md para o assistente mesclar a main com tudo verde?'; dono: "nao". Pergunta 2 'as cargas, depois do merge da main, rodadas pelo assistente?'; dono: "sim"." · atributos: confere=rapido; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -485,3 +502,27 @@ DECISÃO DO DONO (2026-11-15 18:59): "2026-11-15 noite: dono: "toque tudo". Leit
 - 2026-11-15 19:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-33.md dc475284d738f66c58d775215443d4e308fec21b6e396cc75d71516039b6dbac
 - 2026-11-15 19:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-53.md afff099dd9d6f4a3790e88c35759d87705ffe4640fd686e86b21b7c44f13ee32
 - 2026-11-15 19:33: brief selado docs/briefs/105-melhorias-15-11-agile-coach-2.md 109785fd5c599d71add71abfe794bc34fa2b93303afcaed5c01ae98c37b0048c
+- 2026-11-15 20:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-54.md 87b67cae26543a7f3d6c21a33ba2762182777b183bbc2509a755cdfd08ee2a57
+- 2026-11-15 20:09: 2026-11-15 noite: o assistente repassou autorização do dono para mesclar até a main e rodar as cargas. Jarvis manteve a regra inviolável do CLAUDE.md (main só pelo usuário): PR homolog -> main será aberto, não mesclado. PERGUNTA para a manhã: mudar a regra para o assistente mesclar a main com tudo verde? E rodar as cargas pelo assistente logo depois do merge da main?
+- 2026-11-15 20:13: brief selado docs/briefs/105-melhorias-15-11-software-architect-2.md 5c3cc4ca602fde8fdb88965a6d898349467e2374e1d7c8ab70001d16b617c345
+- 2026-11-15 20:20: brief selado docs/briefs/105-melhorias-15-11-node-backend-35.md 79b9c8a9d9766c2daaeae6a24b454b08e93abe27463396a0a077ca44a4b2bcde
+- 2026-11-15 20:21: 2026-11-15 noite: consultas do assistente. O26: há dado; 281 pares com mudança no conjunto de responsáveis em novembro (91 entre conjuntos não vazios) sobre 31262 pares; 15703 de 18879 cards com responsáveis; histórico de responsáveis só desde 2026-11-09 (corrige a medida antiga Q-RO-4b/4c). S11: consulta parou em c.fluxo (0038 não aplicada); fluxo_proc não carregado em ref_dominio (ac:ref-sync); etapa Causa Raiz em 187 chamados. O S11 só mostra número depois das cargas do dono.
+- 2026-11-15 20:25: 2026-11-15 23:08: release 105 na homolog (PR 472, merge commit ff1163dd, pelo tech-lead); portão da homolog verde (run 43773145615) e CI (43773145610). PASSO 3 mandado: o assistente só abre o PR homolog -> main; o dono mescla.
+- 2026-11-15 20:36: 2026-11-15 noite: assistente adiantou o passo 0.1 das cargas (worktree ~/Metricas/MetricasDSPD-main em b01a9d6a, pnpm install rc=0); espera o PR 475 MERGED pelo dono. Achado para o roteiro da próxima release: pnpm não está no PATH de shell não interativo (fica em ~/.nvm/versions/node/v24.22.1/bin). 473 na develop (cade5734); 474 em 6df4bcaf.
+- 2026-11-15 20:44: brief selado docs/briefs/105-melhorias-15-11-react-frontend-21.md ad6090cbb9eb3e4940c2bba1ff470ff5b27dd4d23a1614156c7c0a0e9572cf6d
+- 2026-11-15 20:59: brief selado docs/briefs/105-melhorias-15-11-tech-lead-55.md b5913344f6f3d32f4390ab50d28fef28a0a89eaa5868bafdd5332cd553363a17
+- 2026-11-15 20:59: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-34.md c56bf0dcddf59295b8b61531da43a07ff94cb8f65b271e35918d4a0836429876
+- 2026-11-15 20:59: brief selado docs/briefs/105-melhorias-15-11-ux-designer-13.md 9a34e51e1565b9db0ce277e978ee9b5b7baab7e2e9cf7858aedac2998ea1ce7b
+- 2026-11-15 21:12: 2026-11-16 00:07 UTC: dono mesclou o PR 475 (release 105) na main (58609c15). Cargas pelo assistente: backup do dia ok; db:migrate aplicou a 0038; ac:reprojetar-fluxo lidos 5144, preenchidos 4680, múltiplo 167, sem fluxo 297; ac:ref-sync (fluxo_proc 5, etapa_fluxo 114); bm:ref-sync (ref_dominio BM 10 -> 357); bm:coleta carga-inicial --projetar rodando. S11: review reprovou só pelo hash do mock (QA regrava).
+- 2026-11-15 21:13: brief selado docs/briefs/105-melhorias-15-11-react-frontend-22.md 8b1f8485a0fd1ff6905485ee7e0bc2984f2089e73ef24430ec783318f87c6f47
+- 2026-11-15 21:14: 2026-11-16 noite: passo 3 das cargas (bm:coleta carga-inicial --projetar) caiu em 20 s por SIGHUP (rc 129) ao fechar a sessão do WSL; relançado em tmux carga105. Lição para o roteiro da próxima release: comando longo disparado por agente pelo WSL roda em tmux ou systemd-run, não só nohup.
+- 2026-11-15 21:25: brief selado docs/briefs/105-melhorias-15-11-node-backend-36.md 057595f175933159327554b42933e18fefb980f95a183e40f7fdb457e3b50f7b
+- 2026-11-15 21:26: 2026-11-16 noite: passo 5 recusou com parametros-mudaram (fluxo_sha256, vocabulario_sha256) por causa do ac:ref-sync da própria noite (D2); Jarvis deu a ordem do --reconhecer-mudanca uma vez. Passo 4 (data do critério da classe) pendente até uma coleta trazer etiqueta; diagnóstico das etiquetas com o node-backend.
+- 2026-11-15 21:29: 2026-11-16 noite: cargas da release 105 concluídas (resultado-cargas-105.txt): reconhecimento rc 0; dim_card 18983 (classe 0 em apuração, origem_bug 842, fase_deteccao 229); dim_chamado fluxo 4680 de 5144; ref_dominio BM 357; fluxo_proc 5, etapa_fluxo 114. Pendentes: passo 4 e a causa do O24 zero (diagnóstico pronto, assistente rodando).
+- 2026-11-15 21:37: 2026-11-16 noite: diagnóstico das etiquetas fechado (resultado-diagnostico-tags.txt): 96 etiquetas no BM, nenhuma é Urgente, Prioritario, Prazo fixo ou Padrao (só 1 quase-casamento com Prazo fixo); 5746 cards com alguma etiqueta, 0 com classe; stickers e cardTypes também sem classe. PERGUNTA para a manhã: as quatro etiquetas de classe não existem no BusinessMap; criar (WS1) ou a classe está marcada de outro jeito? Passo 4 segue sem rodar.
+- 2026-11-15 21:38: brief selado docs/briefs/105-melhorias-15-11-node-backend-37.md 211c58ff160ee1ecb148e669e61847feaa2ede3edd480a547fb8b8af17d0ef93
+- 2026-11-15 21:43: brief selado docs/briefs/105-melhorias-15-11-tech-lead-56.md c22466524d4a83686e78fbabdcebc91ec24957747662530ca8574209220997c9
+- 2026-11-15 21:43: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-35.md 6b185562413b1d69f4fbde9f4d359cdfb3d580f893690f8eb5abce97a0808e46
+- 2026-11-15 21:44: brief selado docs/briefs/105-melhorias-15-11-ux-designer-14.md 11687a3d4c47d286093997829187ac079529260649dcb13fd67896558da6a193
+- 2026-11-15 21:45: brief selado docs/briefs/105-melhorias-15-11-tech-lead-57.md af46ef346b2c17a9eda08a80dd22620a2549cffa993a6ed23f0846f7a40abce0
+- 2026-11-15 21:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-36.md 4b249106e1f7cb1bb71254ac2b625d9e3e7454083fd430a9aa1e52f2f79cb854
