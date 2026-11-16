@@ -940,3 +940,4 @@ DECISÃO DO DONO (2026-11-16 08:46): Objetivo estratégico fica só no card de p
 - 2026-11-16 08:53: PR 490: causas do CI vermelho (assistente): build = hash da base mock da fase A; testes = um ramo sem teste no pacote mock (743 de 744); banco = painel-real-f6.pg.test.ts:118 espera a forma antiga (sem semPrioridade e sem a janela); pede caso de teste com semPrioridade maior que 0. Entram na volta única.
 - 2026-11-16 08:54: brief selado docs/briefs/105-melhorias-15-11-security-engineer-19.md 2ccb79a83148ef79a00b579668e74638ee2a24ea723d1ce3cb6f19b642199b04
 - 2026-11-16 08:55: E7.172: spike dos campos bm:spike-campos (ad934012f6657d9b5a10ccd1fe3557eac567b658, feature/105-campos-spike); E7.176 segurança revisa antes de o assistente rodar.
+- 2026-11-16 08:59: E7.176: segurança aprovou o spike dos campos para rodar (0987c176; A1 a A3 baixos); pedido de execução ao assistente (fila62).
