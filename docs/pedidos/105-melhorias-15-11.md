@@ -513,6 +513,7 @@
 - E7.346 (security-engineer): security-engineer do K-388.
 - E7.347 (devops-engineer): devops-engineer do K-388.
 - E7.348 (devops-engineer): K-392, volta 1: .env do exemplo não pode pular o banco descartável.
+- E7.349 (tech-lead): abrir o PR de fix/105-vm-recomendados.
 
 ## Decisões
 
@@ -1447,3 +1448,4 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-23.md 3b6633b1a557cac9773a5f903609d482da522471792e126f2f2cec5bf655da8c
 - 2026-11-16 19:24: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-24.md 56f1e866b5cc10e8eeeae7e02d7784e12af51183386dbe9501b51a8ce53a56eb
 - 2026-11-16 19:24: K-392: QA (ca13f4e6) e devops aprovados; review reprovou (A1: .env copiado do exemplo pula o banco descartável); volta única E7.348. K-388: devops e QA revalidados aprovados (senhas fora do log provado com log_statement=all). Nota do ADR 0014 fica para o software-architect.
+- 2026-11-16 19:25: K-388: review (8e987259), QA, segurança (8a6e9ba6) e devops revalidados aprovados no head 0fb2e35a; conferência falha só por escopo (teste novo não declarado, confirmado pelo review): PR e merge com o assistente (fila130, regra 27a). Segurança A6 para o DBA: pg_stat_statements pode guardar o CREATE ROLE com senha; avisar o DBA ou usar password (K-394).
