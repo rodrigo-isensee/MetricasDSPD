@@ -514,6 +514,9 @@
 - E7.347 (devops-engineer): devops-engineer do K-388.
 - E7.348 (devops-engineer): K-392, volta 1: .env do exemplo não pode pular o banco descartável.
 - E7.349 (tech-lead): abrir o PR de fix/105-vm-recomendados.
+- E7.350 (tech-lead): tech-lead da tela do O27.
+- E7.351 (qa-engineer): qa-engineer da tela do O27.
+- E7.352 (ux-designer): ux-designer da tela do O27.
 
 ## Decisões
 
@@ -1449,3 +1452,8 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 19:24: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-24.md 56f1e866b5cc10e8eeeae7e02d7784e12af51183386dbe9501b51a8ce53a56eb
 - 2026-11-16 19:24: K-392: QA (ca13f4e6) e devops aprovados; review reprovou (A1: .env copiado do exemplo pula o banco descartável); volta única E7.348. K-388: devops e QA revalidados aprovados (senhas fora do log provado com log_statement=all). Nota do ADR 0014 fica para o software-architect.
 - 2026-11-16 19:25: K-388: review (8e987259), QA, segurança (8a6e9ba6) e devops revalidados aprovados no head 0fb2e35a; conferência falha só por escopo (teste novo não declarado, confirmado pelo review): PR e merge com o assistente (fila130, regra 27a). Segurança A6 para o DBA: pg_stat_statements pode guardar o CREATE ROLE com senha; avisar o DBA ou usar password (K-394).
+- 2026-11-16 19:28: entrega conferida c8496b1384bda1c70ebd52f3050b6a88e99c5dcf
+- 2026-11-16 19:28: brief selado docs/briefs/105-melhorias-15-11-tech-lead-159.md 8963306f98faaadef1b181eca1ddbbf16a2ff8480f60509b97f97fb1db501bbc
+- 2026-11-16 19:28: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-97.md 4322379cf9b31310b304c0e83b70ee1cb435b149ebe142858f391a8b21f3b477
+- 2026-11-16 19:28: brief selado docs/briefs/105-melhorias-15-11-ux-designer-32.md 1795d47a5eb77f02aae2acf65ebdc2a5739211bc03b000196dd5b5ecf0e1bb0c
+- 2026-11-16 19:28: O27 tela: volta enviada (c8496b13, pronto verde, entrega conferida), com a develop integrada (23 conflitos resolvidos à mão) e o parecer da UX commitado; review, QA e UX revalidam.
