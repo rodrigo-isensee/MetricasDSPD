@@ -230,6 +230,8 @@
 - E7.61 (software-architect): classe de serviço: etiqueta ou classes_tag do BusinessMap.
 - E7.62 (node-backend): T3 e T7: referência ausente nunca vira 0.
 - E7.63 (software-architect): plano: classe pela prioridade nativa do BusinessMap.
+- E7.64 (node-backend): T11 sazonalidade com dado real.
+- E7.65 (node-backend): PR 481: openapi desatualizado.
 
 ## Decisões
 
@@ -266,6 +268,8 @@ ORDEM DO DONO (2026-11-16 05:17): Recado do dono pelo assistente (16/11): ao aca
 DECISÃO DO DONO (2026-11-16 05:28): D-T1 (táticas, pergunta 1 de 9): T1, T2, T4 e T6 ficam sem dado real com motivo próprio 'aguardando a classe de serviço' até haver classe nos cards e 20 itens por classe; nada de faixa Sem classe. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 05:31): T1, T2, T4 e T6 passam a ser separadas pela prioridade nativa do card no BusinessMap (priority: Crítica, Alta, Média, Baixa; padrão Média) em vez da classe de serviço por etiqueta; mudança de critério registrada com data. → "para esses casos use o campo de urgencia do bm, ele tem a criticidade como padroa nao e por classe de servico" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 05:31): A troca vale para tudo: o O24 também passa a usar a prioridade nativa do BusinessMap; o dono não precisa criar as 4 etiquetas (substitui a decisão O24 'A' de criar etiquetas). Antes de ligar, consulta da distribuição de prioridade. → "leitura 2" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 05:38): D-T11 (táticas, pergunta 2 de 9): demanda criada no T11 = story que não é Bug interno (a mesma chegada do T4 e do O7). → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 05:41): D-T3b: o T3 mostra só a distribuição realizada entre sustentação, evolução, projetos e dívida técnica; sem acordado, sem desvio e sem selo de meta na tela (o lote do T3 real tira a comparação). → "T3 nao precisa comparar com o combinado a pessoa que ler sabe mostre so como foi dividido" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -583,3 +587,7 @@ DECISÃO DO DONO (2026-11-16 05:31): A troca vale para tudo: o O24 também passa
 - 2026-11-16 05:29: E7.61: classes_tag não é campo do BusinessMap; é a chave que o nosso coletor grava a partir das etiquetas (allow-list.ts:163-165; normalizador.ts:122-129). Decisão O24 'A' (criar as 4 etiquetas) segue valendo, sem mudança no código; o diagnóstico de tags já mostrou que o quadro não usa sticker nem tipo para classe. Resposta em /home/rodrigoisensee/pedidos-assistente/classe-servico-bm.md.
 - 2026-11-16 05:32: brief selado docs/briefs/105-melhorias-15-11-software-architect-5.md 9d1ba7be06ea4cd0b6f49b2796666720752dad0ceac46fb2286beac4ae41b187
 - 2026-11-16 05:37: E7.62: nulo do T3 e do T7 entregue (94c3c33517d33c31c060d9be1cd38f6aa37e5ecb); conferência não cumpriu só por escopo: packages/metricas/ (t3.ts, t7.ts, modelo.ts) fora do declarado. ERRO-JARVIS: o brief declarou packages/contratos, server, web, e2e e esqueceu packages/metricas, onde o próprio Entregar apontava t3.ts e t7.ts. Segue pela regra 27a (CI verde + portões aprovados no mesmo código); classe N.
+- 2026-11-16 05:38: UX do O26: primeira instância parou porque a worktree 056d estava em s11-rv (ERRO-JARVIS: não conferi a worktree antes de delegar); posta em 97d972c2 e relançada.
+- 2026-11-16 05:39: brief selado docs/briefs/105-melhorias-15-11-node-backend-39.md 1ba67fbb9c72978aa4261c21decbb6162f30643514ec5a6bb4caf95cf5571e81
+- 2026-11-16 05:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-40.md 73b6b91c3a12ce559290b3e0fe87540e04b6db9796eec9e1c1920ddacccfc741
+- 2026-11-16 05:42: PR 479: review, QA, devops e segurança aprovados (código b49f5254); head final e7308ee49ea28d31e57e56d017d1227fd16952b5 só com pareceres; conferência de entrega não se aplica (upgrade do dono, sem brief de código): merge liberado pela regra 27a (CI verde + portões aprovados no mesmo código). PR 480: review aprovado (5a094278), UX aprovado (parecer na 056d, sem commit), QA em curso. PR 481: openapi desatualizado, node-backend corrigindo (E7.65).
