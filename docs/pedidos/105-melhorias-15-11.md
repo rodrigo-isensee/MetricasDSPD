@@ -404,6 +404,7 @@
 - E7.236 (software-architect): plano do D5b: motivo da Pendente no S9 (Acelerato).
 - E7.237 (node-backend): S8 conta só incidentes com o campo de reincidência respondido (decisão A do dono).
 - E7.238 (node-backend): S1 mede só a escala P1 a P5 e diz quantos chamados ficam fora (decisão B do dono).
+- E7.239 (software-architect): D5b: SQL das três leituras R1.
 
 ## Decisões
 
@@ -1136,3 +1137,5 @@ DECISÃO DO DONO (2026-11-16 12:36): S1 (MTTA e MTTR) mede só os chamados da es
 - 2026-11-16 12:34: PR 493 mesclado (57989aa0); assistente roda a carga da causa raiz e origem. E7.237 node-backend: S8 só com respondidos (feature/105-s8-respondidos). E7.236 arquiteto: plano do D5b (S9). Q-RO-11: P1 a P5 batem com a matriz (15/240, 30/480, 120/1080, 240/2700, 540/5400), mas só 174 chamados usam essa escala; mais de 4.600 usam DSPD-* e SSSC-* com prazos próprios; 121+ sem prazo. Pergunta ao dono sobre o S1.
 - 2026-11-16 12:36: brief selado docs/briefs/105-melhorias-15-11-node-backend-76.md e73a228a3dce331d1d723ac79e1252ce850bdf3259b139c141cecd23fe964322
 - 2026-11-16 12:36: E7.238 node-backend: S1 só escala P1 a P5 com a contagem de fora (feature/105-s1-escala-p1-p5). Plano do D5b (worktree 052h, docs/analises/105-plano-d5b.md): só falta a projeção do motivo da Pendente (projetor.ts:102 grava nulo); R1 de leitura pedida ao assistente (fila91) antes da pergunta P-D5b-1 ao dono.
+- 2026-11-16 12:38: brief selado docs/briefs/105-melhorias-15-11-software-architect-23.md 4382c51cb68aad9b27ea4eac8ea516eb39d2cdfcab9a114485d9fb9db94db023
+- 2026-11-16 12:40: O12: segurança (E7.235) e QA (E7.234) aprovados; review em curso. Segurança A1: a versão de critério do arquivo de domínio no O12 ficou com afeta vazio; na junção com a develop tem de manter O8, O14 e O17. D5b: SQL das três leituras R1 no plano (E7.239); fila93 ao assistente.
