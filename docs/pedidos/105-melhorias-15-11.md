@@ -329,6 +329,7 @@
 - E7.160 (ux-designer): revalidação da UX do PR 486.
 - E7.161 (react-frontend): prioridade nativa na tela (L1b).
 - E7.162 (node-backend): T3 com dado real pela divisão aprovada.
+- E7.163 (node-backend): K-376 E5 pela regra do T9 e K-374 extensão sem uso.
 
 ## Decisões
 
@@ -891,3 +892,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:15: brief selado docs/briefs/105-melhorias-15-11-node-backend-58.md d40cde649e0cd857693be4f01ea3b8bc06a24af192a2fa0d7ec4c007110c38ac
 - 2026-11-16 08:15: E7.162 node-backend: T3 com dado real pela divisão aprovada (Produto, Habilitador, Correção em produção, Saúde técnica e de processo; sem comparar com combinado), sobre a correção da tela do T3 (PR 488).
 - 2026-11-16 08:18: E7.162 parado antes de codar: a base guarda só a categoria do tipo (ADR 0024); Enabler e Item de trabalho caem ambos em Trabalho de produto, então a fatia Habilitador pede (a) categoria nova habilitador no mapa_tipos (afeta filtro Tipo, P85 por tipo, T13 e O24) ou (b) coluna nova com o nome do tipo; é a pergunta 5 da proposta, não respondida. ERRO-JARVIS: selei o brief sem levar a pergunta 5 ao dono. Aceite de contrato do T3 (e E7, Visão geral) fica com tech-lead e arquiteto.
+- 2026-11-16 08:20: brief selado docs/briefs/105-melhorias-15-11-node-backend-59.md f58ff35522498218fda16d442453dd351c04ef95d83fd436355bcb4f0e50eb8e
+- 2026-11-16 08:20: E7.163 node-backend: K-376 (E5 pela regra do T9) e K-374 (extensão sem uso), sobre a branch do T9.
