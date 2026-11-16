@@ -475,6 +475,7 @@
 - E7.308 (tech-lead): tech-lead do S1 escala P.
 - E7.309 (qa-engineer): qa-engineer do S1 escala P.
 - E7.310 (security-engineer): security-engineer do S1 escala P.
+- E7.311 (node-backend): K-383, volta 1: documentação do ref-sync por campo.
 
 ## Decisões
 
@@ -1349,3 +1350,5 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:47: brief selado docs/briefs/105-melhorias-15-11-tech-lead-141.md 3235283350d85236cc640c71b85c54ff231cde02f2e6405446f3628e3c08ee53
 - 2026-11-16 17:47: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-86.md 0b85e0225a1706afba50b538d669366c4a1b75ee7ad69f72058399537b9fb73e
 - 2026-11-16 17:47: brief selado docs/briefs/105-melhorias-15-11-security-engineer-40.md fa3d4ad6deac91ef2b9fee5211b8c167f03a26b090c4383f682341c6f14a545d
+- 2026-11-16 17:49: brief selado docs/briefs/105-melhorias-15-11-node-backend-82.md d9551c49fc4f6a786911ec318bb2052cb64953961ba50b55473ccd62463fa1c3
+- 2026-11-16 17:49: K-383: QA aprovado (ce32be51); as 12 falhas do test:pg não vêm do diff (K-392). Review reprovou só a documentação: volta única E7.311 ao node-backend.
