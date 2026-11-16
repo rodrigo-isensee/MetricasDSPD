@@ -289,6 +289,7 @@
 - E7.120 (tech-lead): revalidação de tech-lead do PR 484.
 - E7.121 (qa-engineer): revalidação de qa-engineer do PR 484.
 - E7.122 (security-engineer): revalidação de security-engineer do PR 484.
+- E7.123 (security-engineer): segurança do spike B5b do O22 antes de rodar.
 
 ## Decisões
 
@@ -777,3 +778,6 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-49.md cc758068afa71c76ff2ca89df176f607e66d6c50bb4b00d79052d9afa7e5a234
 - 2026-11-16 07:13: brief selado docs/briefs/105-melhorias-15-11-security-engineer-13.md 9b42f1045a64c0b8df11a975f86f88f2b64c613ffb37f40b851f57dc67de5cb4
 - 2026-11-16 07:14: PR 482: tech-lead integrou a develop (72aa5c5b29e7f16a87eebc146ea34f8497bfd76f, só o CHANGELOG em conflito); forge-check pr aprovado; merge liberado. PR 483: review aprovado (4956eb53); E7.119 volta única (QA A1 e UX). PR 484: volta 2 (43f5bd9c); revalidações E7.120 a E7.122. PR do T10 e 485: voltas E7.117 e E7.118. E7.115: spike B5b corrigido (a6297bbc), espera segurança. O8 tamanho: autor parou no aceite do enum novo sem commit; branch pedida ao assistente para o brief do tech-lead.
+- 2026-11-16 07:15: brief selado docs/briefs/105-melhorias-15-11-security-engineer-14.md 0e12d042b9497433d6c4f0cdb3b5b6e98701dc9c6cd1f5782d59c71d1e559a2d
+- 2026-11-16 07:16: brief selado docs/briefs/105-melhorias-15-11-tech-lead-75.md e5a34671a6fadd517dd4a86fa78bb09054ac0150a0dbf8457036260ce17dddfc
+- 2026-11-16 07:16: Branch feature/105-tamanho-regua criada no remoto pelo assistente (na base 2c56d33b); E7.116 tech-lead decide o aceite do enum do O8 e fecha o commit. Corpos dos PRs 483 e 485 com a linha de teto excedido. E7.123 segurança revisa o spike do O22 antes de rodar de novo.
