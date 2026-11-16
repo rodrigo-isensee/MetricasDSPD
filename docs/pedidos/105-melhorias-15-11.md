@@ -362,6 +362,7 @@
 - E7.193 (tech-lead): PR 486: conflito com a develop depois do 489.
 - E7.194 (node-backend): O22 B7b: base e carga do primeiro toque (sobre a coleta B7a).
 - E7.195 (tech-lead): K-376: abrir o PR com review e QA aprovados.
+- E7.196 (node-backend): spike dos campos: opções pela rota /customFields/{id}/allowedValues.
 
 ## Decisões
 
@@ -998,3 +999,7 @@ DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguard
 - 2026-11-16 09:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-66.md b7a73c30958f306c7c6f984e9b5e6596c83ffb100cf5cf0b964b1c68c98e489a
 - 2026-11-16 09:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-96.md 13dbe96c20f9c810b69109180a7aa64918f3efcae2f8162c90a670188ec18d0b
 - 2026-11-16 09:42: K-376: review e QA aprovados (5446bd39); E7.195 tech-lead abre o PR. B7a O22: review e QA aprovados na volta (6a8adeea), segurança em curso. B7b (base e carga) começou em feature/105-o22-base sobre a coleta (E7.194). Spike do catálogo em profundidade aprovado pela segurança (485f4070); fila67 para o assistente rodar.
+- 2026-11-16 09:42: B7a O22: segurança aprovada na volta (6a8adeea, E7.189); review, QA e segurança aprovados. Sem PR próprio: a coleta vai à develop junto com o B7b (branch feature/105-o22-base, empilhada), para não mesclar coleta sem base.
+- 2026-11-16 09:43: PR 486 reintegrado (67ddb776, E7.193): só texto em conflito (CHANGELOG, docs/api/metricas.md), código do O8 igual ao aprovado; merge liberado ao assistente (fila68).
+- 2026-11-16 09:44: brief selado docs/briefs/105-melhorias-15-11-node-backend-67.md 2cce0e2a9e14653a59b28ebba432b71692911ca4966f2ccb6f68f2bb9df36d36
+- 2026-11-16 09:45: Spike dos campos, rodada 2 (ba5677af): catálogo de novo com 0 opções; o corpo de /customFields/{id} só tem metadados, sem lista. As opções estão em /customFields/{field_id}/allowedValues (docs/integracao, linha 91): E7.196 node-backend troca a rota; depois segurança e nova rodada.
