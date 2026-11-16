@@ -536,6 +536,9 @@
 - E7.370 (devops-engineer): Fila de testes com duas vagas (decisão do dono).
 - E7.371 (tech-lead): tech-lead da tela do O27.
 - E7.372 (qa-engineer): qa-engineer da tela do O27.
+- E7.373 (tech-lead): tech-lead da fila de duas vagas.
+- E7.374 (qa-engineer): qa-engineer da fila de duas vagas.
+- E7.375 (devops-engineer): devops-engineer da fila de duas vagas.
 
 ## Decisões
 
@@ -1514,3 +1517,8 @@ DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois
 - 2026-11-16 20:38: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-101.md 9ceb755141aa3cc014529e5dd002f762b481005f6e3c6e7a5218a7d598af6d73
 - 2026-11-16 20:39: brief selado docs/briefs/105-melhorias-15-11-tech-lead-169.md 472b3468e20b2727f77b97fa05c5c4f9d0feb678707b5c45ab9080e014c48453
 - 2026-11-16 20:39: Duas vagas na fila de testes (E7.370, devops) por decisão do dono. K-392: segurança aprovada (da17e22c); tech-lead abre o PR (E7.369). O27: conflito resolvido (7835c4c4, entrega conferida); review e QA revalidam o delta (E7.371, E7.372).
+- 2026-11-16 20:39: K-392: PR #511 aberto pelo tech-lead (forge-check pr aprovado; head 418a30d4 depois do update-branch); merge com o assistente (fila133).
+- 2026-11-16 20:43: brief selado docs/briefs/105-melhorias-15-11-tech-lead-170.md e9a032bbf4ddfeb34cb6ddd9d2e267af202fbfbf00b17fb457c92b8c08834cdb
+- 2026-11-16 20:44: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-102.md d641b4bfc6d1522e1314d2c4ad0182d43502a521cf7f71939650666aaf6d4b9c
+- 2026-11-16 20:44: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-27.md 543c40ca13c149149d00d8c0fc6348470e9cf239bdc4da46e021fe5ace3a1108
+- 2026-11-16 20:44: O27: review (192bd7d0) e QA (afc93119) revalidados aprovados no head 7835c4c4; #509 liberado ao assistente. Duas vagas: entrega com falha só de escopo (package.json e teste do script, parte do pedido); review, QA e devops em curso.
