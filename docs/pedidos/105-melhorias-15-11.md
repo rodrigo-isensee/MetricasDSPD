@@ -302,6 +302,7 @@
 - E7.133 (security-engineer): security-engineer do O8 por tamanho (0ccb21ef).
 - E7.134 (ux-designer): ux-designer do O8 por tamanho (0ccb21ef).
 - E7.135 (software-architect): O22: leitura do spike válido e lotes do B7.
+- E7.136 (software-architect): cartão da causa raiz de bug do BusinessMap: desenho e lote.
 
 ## Decisões
 
@@ -814,3 +815,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:33: PR 484 DIRTY depois do merge do 482; E7.130 tech-lead integra. O8 por tamanho completo (0ccb21ef34646f49bb4e8085b38d053c77fb567b, tela com seis faixas, entrega conferida); PR pedido ao assistente; portões E7.131 a E7.134 (review, QA, segurança, UX) disparados.
 - 2026-11-16 07:34: brief selado docs/briefs/105-melhorias-15-11-software-architect-16.md e9e2743146103519a7ea44498210dc79290dde90326c6ad5045a0738bd6dc16e
 - 2026-11-16 07:34: Spike B5b do O22 rodou (60 de 1590 cards, 7 quadros): revisões trazem só replaced_at, revision e user_id; 52 contas, 5 com suspeita de automação (contas de pessoas, conforme o dono); revisões lidas nunca batem com o contador da listagem (0 de 60). E7.135 arquiteto fecha o B7. PR 486 aberto (O8 por tamanho); UX aprovado com ressalvas (R-1 médio de texto). PR 483: QA revalidado e aprovado (e6694be3).
+- 2026-11-16 07:38: brief selado docs/briefs/105-melhorias-15-11-software-architect-17.md 9390f8963c95362aa51ccec48bbfc73f4a50c102be3a850127d9022d1a770cae
+- 2026-11-16 07:38: E7.130: tech-lead integrou a develop no 484 (ad35f084bf2d012fbdbf34e65f7c271bc0992cc5, só o CHANGELOG em conflito, nenhum código mudou); merge liberado no head novo. E7.136 arquiteto desenha o cartão da causa raiz de bug do BusinessMap.
