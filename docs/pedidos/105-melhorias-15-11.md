@@ -493,6 +493,8 @@
 - E7.326 (qa-engineer): qa-engineer da tela do O27.
 - E7.327 (ux-designer): ux-designer da tela do O27.
 - E7.328 (tech-lead): EI_SUST: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
+- E7.329 (tech-lead): tech-lead do EI_SUST.
+- E7.330 (qa-engineer): qa-engineer do EI_SUST.
 
 ## Decisões
 
@@ -1397,3 +1399,6 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:32: brief selado docs/briefs/105-melhorias-15-11-ux-designer-31.md 0e98c3ea538a95e02ec75cef50d3a8dff0fdec7c35ccb56ee69c5c3fb268c443
 - 2026-11-16 18:33: brief selado docs/briefs/105-melhorias-15-11-tech-lead-153.md 8aa935dc08bd06c9c3c56ca93453c70a20eadf0dc637fa113cf70cd72800e03a
 - 2026-11-16 18:33: O27 tela: review, QA e UX em curso no head 7df9332e; UX aprovou com ressalvas (médio: rótulo 3 maiores com empate), parecer sem commit na worktree 067. EI_SUST: PR #505 DIRTY no CHANGELOG, integração da develop E7.328. Lição: integrar a develop antes dos portões, para não revalidar depois.
+- 2026-11-16 18:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-154.md 49b87cfbccb8e99bd3ea6439326edbc4c767ab5f68def449d169f725d0b8737a
+- 2026-11-16 18:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-92.md dca187193d83b8e35f13828dd39ed15b90bedb34d94781d0723bcb5788febf72
+- 2026-11-16 18:42: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-93.md dca187193d83b8e35f13828dd39ed15b90bedb34d94781d0723bcb5788febf72
