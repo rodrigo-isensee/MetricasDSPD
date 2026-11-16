@@ -531,6 +531,7 @@
 - E7.365 (node-backend): S1: integrar a develop com a produção da VM e regenerar o SQL do DBA.
 - E7.366 (tech-lead): EI_SUST: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
 - E7.367 (tech-lead): O27: integrar a develop e resolver o conflito do CHANGELOG (PR 509).
+- E7.368 (react-frontend): K-391, volta 1: e2e com a frase antiga e teste dos motivos.
 
 ## Decisões
 
@@ -1499,3 +1500,5 @@ DECISÃO DO DONO (2026-11-16 20:30): Confirmação da leitura de 'voce e o assis
 - 2026-11-16 20:28: brief selado docs/briefs/105-melhorias-15-11-tech-lead-166.md 6689d4dfaa1e8b6a2184d7f9933b6b7fd254e02911ac0fe4d728acb43b2be6c5
 - 2026-11-16 20:28: Conta nova, time de volta. Retomados: revalidações do K-392 (QA aprovado, baa3618a), portões do K-391, integração do S1 (E7.365). Conflitos: #505 (EI_SUST contra o S8 em criterios-acelerato.ts e testes) e #509 (O27, só CHANGELOG) com o tech-lead (E7.366, E7.367). #507 segue esperando a decisão do dono sobre a release/105-vm-homolog.
 - 2026-11-16 20:30: Mesclados na develop pelo assistente: #504 (K-383) 76989022 e #508 (K-388) ab12a37f. K-392: review revalidado aprovado (0737ff7a); falta a segurança. K-391: QA reprovou (e2e tatico-011-lote2.spec.ts:139 com a frase antiga); review em curso.
+- 2026-11-16 20:32: brief selado docs/briefs/105-melhorias-15-11-react-frontend-41.md 111d6d057484893e7962bd031ce5f752d135a6d7041de140f56f9598ea0b79a2
+- 2026-11-16 20:32: K-391: review também reprovou pelo e2e TT-04 (tatico-011-lote2.spec.ts:139); volta única E7.368 ao react-frontend. Achado: o projeto chromium-api do e2e não roda na CI nem no gate (vira cartão).
