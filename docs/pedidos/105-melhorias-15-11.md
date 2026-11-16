@@ -417,6 +417,7 @@
 - E7.250 (tech-lead): revalidação de tech-lead dos motivos de bloqueio.
 - E7.251 (qa-engineer): revalidação de qa-engineer dos motivos de bloqueio.
 - E7.252 (tech-lead): CLAUDE.md: frase da leitura do Acelerato alinhada à ADR 0023 (decisão A do dono).
+- E7.253 (tech-lead): PR 496 (motivos de bloqueio): conflito com a develop, inclusive no arquivo de domínio.
 
 ## Decisões
 
@@ -1186,3 +1187,5 @@ ORDEM DO DONO (2026-11-16 13:19): Leitura do Jarvis: autoriza apagar a branch va
 - 2026-11-16 13:17: brief selado docs/briefs/105-melhorias-15-11-tech-lead-114.md bd40cfc0eae52dc8b5bfb45baaea19d7aa13b6a22d552a3d24b28a2989689c83
 - 2026-11-16 13:18: ERRO-JARVIS: a divergência do CLAUDE.md sobre o Acelerato já estava corrigida na develop pelo PR 203 (ADR 0023, tabela MySQL do time de ciência de dados, só leitura); a frase antiga só existe na cópia principal do Jarvis (branch docs/jarvis-2026-10-23, atrás da develop). E7.252 sem mudança; a branch docs/105-claude-acelerato ficou igual à develop (apagar só com a palavra do dono). Lição: conferir o texto em origin/develop antes de pedir correção de arquivo.
 - 2026-11-16 13:22: Motivos de bloqueio: review (E7.250) e QA (E7.251, hash regravado) aprovados no 89e421e4; arquiteto e tech-lead ratificaram o contrato. PR pedido ao assistente (fila101).
+- 2026-11-16 13:24: brief selado docs/briefs/105-melhorias-15-11-tech-lead-115.md 0be23502d7c72eb7c9f1b289f84bb987480a586f62a427be822a64830dd6b01a
+- 2026-11-16 13:24: PR 496 (motivos) aberto e DIRTY, com conflito de conteúdo no businessmap-dominio.json (campos 48 e 49 do 493 e o mapa de motivos). E7.253 tech-lead integra mantendo os dois e a versão de critério unindo O8, O14, O17, BLOQUEADOS, O2, O19, T10 e T12; depois revalidação de review e QA.
