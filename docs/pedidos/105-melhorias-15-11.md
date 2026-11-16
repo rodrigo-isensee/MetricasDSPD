@@ -401,6 +401,8 @@
 - E7.233 (tech-lead): tech-lead do O12 pela responsabilidade do atraso.
 - E7.234 (qa-engineer): qa-engineer do O12 pela responsabilidade do atraso.
 - E7.235 (security-engineer): security-engineer do O12 pela responsabilidade do atraso.
+- E7.236 (software-architect): plano do D5b: motivo da Pendente no S9 (Acelerato).
+- E7.237 (node-backend): S8 conta só incidentes com o campo de reincidência respondido (decisão A do dono).
 
 ## Decisões
 
@@ -493,6 +495,7 @@ DECISÃO DO DONO (2026-11-16 10:52): O27 D5: o 'leia junto' do O15 passa a apont
 ORDEM DO DONO (2026-11-16 10:55): 490 está UNSTABLE (sem conflito; e2e desatualizado, QA terminando); 491 DIRTY de novo depois do 486: E7.220 tech-lead integra. → "resolva os conflitos da 490 e 491"
 DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque das 3 maiores, como qualquer causa. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 12:29): Foco: operacional e Acelerato (Sustentação). Apontamento e táticas fora do topo. Primeiro passo do Acelerato: ac:ref-sync (sem código), depois as decisões EI_SUST e S8. → "quero foco no operacional e acelerato"
+DECISÃO DO DONO (2026-11-16 12:34): S8 (reabertura): conta só os incidentes com o campo respondido (sim ou não); 'sem resposta' sai da conta e aparece contado no cartão; abaixo de 20 respondidos, amostra insuficiente. Substitui a regra D-10 (sem resposta = não reincidente). Versão de critério datada. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1125,3 +1128,7 @@ ORDEM DO DONO (2026-11-16 12:29): Foco: operacional e Acelerato (Sustentação).
 - 2026-11-16 12:28: brief selado docs/briefs/105-melhorias-15-11-security-engineer-29.md 4a7dc5f6bf89adc25132929d810577a34c50dca9c96ab12f1be42415c5a1e15c
 - 2026-11-16 12:28: O12 entregue (27453898, pronto verde): campo 51 pelo value_id, interruptor ligado, motivo com início em 16/11/2026 até haver vencido classificado. Portões: review E7.233, QA E7.234, segurança E7.235. Pergunta ao dono pendente: rodar já o ac:ref-sync do Acelerato (A recomendada) ou depois do operacional.
 - 2026-11-16 12:29: Acelerato no foco: fila89 ac:ref-sync (alvos e fluxo_proc) com leitura antes e depois. Perguntas ao dono, uma a uma: S8 (0% com 95% sem resposta) e depois EI_SUST. Itens de código do Acelerato a seguir: S9 D5b (motivo da Pendente) e K-374.
+- 2026-11-16 12:33: ac:ref-sync idempotente: Acelerato já sincronizado (ref_alvo_prioridade 5 vigentes, fluxo_proc 5 vigentes, 15 campos); nada novo. Q-RO-12 não existe no repositório (só até Q-RO-11). fila90: Q-RO-11 e status das métricas S1, S5, S6, S7, S11 na API local.
+- 2026-11-16 12:33: brief selado docs/briefs/105-melhorias-15-11-software-architect-22.md 7874b78e9c5b657119b20c1dcf0d98147d65c49c1a6b28073356f39dacf5cce9
+- 2026-11-16 12:34: brief selado docs/briefs/105-melhorias-15-11-node-backend-75.md 67e57274bb2273647eaa86d4fda25e73a9d5f377c5c349c6e88b6fb73ed90b32
+- 2026-11-16 12:34: PR 493 mesclado (57989aa0); assistente roda a carga da causa raiz e origem. E7.237 node-backend: S8 só com respondidos (feature/105-s8-respondidos). E7.236 arquiteto: plano do D5b (S9). Q-RO-11: P1 a P5 batem com a matriz (15/240, 30/480, 120/1080, 240/2700, 540/5400), mas só 174 chamados usam essa escala; mais de 4.600 usam DSPD-* e SSSC-* com prazos próprios; 121+ sem prazo. Pergunta ao dono sobre o S1.
