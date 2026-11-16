@@ -441,6 +441,9 @@
 - E7.274 (tech-lead): tech-lead da configuração de produção da VM.
 - E7.275 (security-engineer): security-engineer da configuração de produção da VM.
 - E7.276 (devops-engineer): produção da VM: volta 1.
+- E7.277 (tech-lead): revalidação de tech-lead do 499 depois da integração.
+- E7.278 (qa-engineer): revalidação de qa-engineer do 499 depois da integração.
+- E7.279 (security-engineer): revalidação de security-engineer do 499.
 
 ## Decisões
 
@@ -1256,3 +1259,7 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 14:55: Configuração de produção da VM entregue (efe4fb86, pronto verde): docker-compose.prod.yml sem banco local e sem senha padrão, sslmode require, papéis não usados NOLOGIN, documento e runbook. Review E7.274 e segurança E7.275. A branch saiu antes do 497: deve conflitar no documento da VM.
 - 2026-11-16 15:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-14.md 9fdfabd266951e6329adb28912349d7254355868ba914d74436b6744a71e149a
 - 2026-11-16 15:05: Produção da VM: review e segurança reprovaram (efe4fb86): integrar a develop num documento só, um roteiro de papéis (gerador com \getenv e NOLOGIN), TLS verify-full com a CA da empresa. Volta E7.276 devops.
+- 2026-11-16 15:13: brief selado docs/briefs/105-melhorias-15-11-tech-lead-124.md 07242d8cad1ee2a3726b680090ca59bb02fcd0f92de4a949d5fd7b0e18c5a901
+- 2026-11-16 15:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-76.md 3e79d7cdd6d49d5a819ffbff3b65cadfa7224b07292f67bb28adae2a3306c36b
+- 2026-11-16 15:14: brief selado docs/briefs/105-melhorias-15-11-security-engineer-35.md c81a20100012f426af5a859cd32fe0221302d3939de9357bb067c30bdf689b67
+- 2026-11-16 15:14: PR 499 (O12): a develop foi integrada por outra mão (f01fabf6, conflito só em 2 arquivos; deploy/sql igual); o merge do tech-lead foi descartado sem push. Revalidação E7.277 a E7.279. K-381 enviado (235e3acb). K-385: texto regra do domínio perto do limite de 3000.
