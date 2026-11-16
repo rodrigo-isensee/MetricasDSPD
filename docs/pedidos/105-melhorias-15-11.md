@@ -378,6 +378,8 @@
 - E7.210 (node-backend): motivos de bloqueio: falta o id 14 (Aguardando fornecedor).
 - E7.211 (node-backend): campos pelo value_id: volta 1 (teste pg do domínio).
 - E7.212 (node-backend): spike dos campos: incluir o campo 51 (Responsabilidade do Atraso) no catálogo.
+- E7.213 (security-engineer): segurança do spike dos campos: campo 51.
+- E7.214 (node-backend): O12: responsabilidade do atraso pelo campo 51 (value_id).
 
 ## Decisões
 
@@ -1050,3 +1052,7 @@ ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito 
 - 2026-11-16 10:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-70.md f317451996278ebb81b73ba3b2db6c2722d32ccc29a067fab80e1994da9735ec
 - 2026-11-16 10:29: brief selado docs/briefs/105-melhorias-15-11-node-backend-71.md c91e652c4f392027321a17952f0d7e107db8f5490ddcd736f4714e9930ad22ee
 - 2026-11-16 10:29: Campos pelo value_id: review e QA reprovados pelo teste pg do domínio (A1), segurança aprovada; volta E7.211. Motivos de bloqueio entregues (fa1e83e6) sem o id 14: volta E7.210 com o 14 e MOTIVOS_FORNECEDOR (11 e 14). Pergunta nova (T12, tático, sem pressa): qual motivo conta como ida e volta, já que 'Falta de informação no chamado' saiu. Campo 51 Responsabilidade do Atraso existe (dropdown); o 42 Responsável CR é pessoa e nunca entra. E7.212: spike inclui o 51.
+- 2026-11-16 10:32: brief selado docs/briefs/105-melhorias-15-11-security-engineer-26.md c7427a35f905fcd3c58ebddecb4b5bc44bdee206bdc211618771bbfb901bab98
+- 2026-11-16 10:38: Spike rodada 4: campo 51 Responsabilidade do Atraso com 3 opções (137 Interno, 138 Solicitante, 139 Terceiro), iguais ao domínio RESPONSABILIDADES_ATRASO do contrato; 0 cards preenchidos. Próximo do O12, depois do merge dos campos pelo value_id: coletar o 51 pelo value_id em responsabilidade_atraso e ligar o interruptor, com data de início. Review do 490 reprovado só por e2e desatualizado (A6 texto da faixa, A7 aviso de mínimo no T4).
+- 2026-11-16 10:39: brief selado docs/briefs/105-melhorias-15-11-node-backend-72.md 812600f119d2ad710ea33b8642afff0225992b8886e3fb279373ac29f4ecd86b
+- 2026-11-16 10:39: E7.214 node-backend: O12 pela responsabilidade do atraso (campo 51 por value_id), em feature/105-o12-responsabilidade, empilhada na dos campos pelo value_id.
