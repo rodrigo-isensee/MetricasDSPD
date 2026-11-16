@@ -339,6 +339,9 @@
 - E7.170 (node-backend): O22 B7a: volta 1 (formato e recomendados da segurança).
 - E7.171 (software-architect): plano: coleta dos campos novos do BusinessMap e das etiquetas de sistema.
 - E7.172 (node-backend): L0 dos campos: spike só de leitura das opções e das etiquetas de sistema.
+- E7.173 (tech-lead): tech-lead da prioridade nativa (8ec2598e).
+- E7.174 (qa-engineer): qa-engineer da prioridade nativa (8ec2598e).
+- E7.175 (ux-designer): ux-designer da prioridade nativa (8ec2598e).
 
 ## Decisões
 
@@ -927,3 +930,7 @@ DECISÃO DO DONO (2026-11-16 08:46): Objetivo estratégico fica só no card de p
 - 2026-11-16 08:45: Diagnóstico de campos (assistente): Diretoria 40, Gerência 41, Origem da Demanda 49, Objetivo Estratégico 50, todos dropdown; Responsabilidade do atraso ainda não existe. E7.171 arquiteto planeja a coleta dos campos novos e das etiquetas de sistema.
 - 2026-11-16 08:50: brief selado docs/briefs/105-melhorias-15-11-node-backend-61.md 7b4a235ab2bd03fd28540f5161db3a81e4e091624adc6e0f0dcc670d814983c6
 - 2026-11-16 08:50: E7.171: plano dos campos novos (plano-campos.md; lotes L0 a L4; P1 a P7 ao dono). E7.172 node-backend escreve o spike do L0 (opções pelos cards, etiquetas SISTEMA pelo /tags, rótulos só ao dono). E7.161: tela da prioridade entregue (8ec2598e).
+- 2026-11-16 08:51: brief selado docs/briefs/105-melhorias-15-11-ux-designer-27.md d126777f4849fb93d0cc293562d8b7468513d62c5aa588594fee99093c9de79c
+- 2026-11-16 08:51: brief selado docs/briefs/105-melhorias-15-11-tech-lead-89.md 1ccd5bd010c3c7cd4c4f514c3bf38dc67141502679078e6868db9d446c4f8932
+- 2026-11-16 08:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-60.md 3788587b3d9b0d39226d55fed4bf8014d0b9f356473bd1a460445071e376f070
+- 2026-11-16 08:52: PR 490 aberto (prioridade nativa, 8ec2598ede86bccdf3de8fbf8538fe2f8aa1d0a1); portões E7.173 a E7.175. Dono: 'pronto campos criados' (inclui Responsabilidade do atraso, a conferir pelo diagnóstico).
