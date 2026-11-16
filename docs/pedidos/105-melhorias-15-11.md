@@ -448,6 +448,9 @@
 - E7.281 (qa-engineer): qa-engineer do K-381.
 - E7.282 (tech-lead): tech-lead da configuração de produção da VM.
 - E7.283 (security-engineer): security-engineer da configuração de produção da VM.
+- E7.284 (tech-lead): tech-lead do T10 depois do merge.
+- E7.285 (qa-engineer): qa-engineer do T10 depois do merge.
+- E7.286 (tech-lead): trazer o T10 da homolog para a develop, com review.
 
 ## Decisões
 
@@ -1275,3 +1278,5 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 15:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-126.md 7eba681dce63529995a4242101a2da49ef2a61045257c3c891f39735f1f87f6b
 - 2026-11-16 15:42: brief selado docs/briefs/105-melhorias-15-11-security-engineer-36.md c7a34eb1c675afb66a947f8ad5cd8cf1dc8c45e29507c0a2ab3b8b6575c2c784
 - 2026-11-16 15:42: Produção da VM volta 1 (9c3c2eba): develop junta num documento só; gerador com \getenv e NOLOGIN; verify-full com a CA por DB_CA_ARQUIVO; recomendados feitos; pronto local não rodou por causa da fila, vale o CI. Revalidação E7.282 (review) e E7.283 (segurança).
+- 2026-11-16 15:44: PR 487 (T10, motivos 11 e 14) foi mesclado pelo dono na homolog, não na develop (squash 51d847e1, head 4319bb04, 18:22Z). A develop não tem o T10 novo; a próxima promoção develop→homolog desfaria. Tech-lead traz o T10 para a develop (E7.286) com review; QA testa 4319bb04 (E7.285).
+- 2026-11-16 15:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-128.md d74bfda9bd31f225c3491174f8ac310fc5bd6db70023e3574e64341bb26accf2
