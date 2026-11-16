@@ -344,6 +344,7 @@
 - E7.175 (ux-designer): ux-designer da prioridade nativa (8ec2598e).
 - E7.176 (security-engineer): segurança do spike dos campos antes de rodar.
 - E7.177 (node-backend): PR 490: volta 1 (CI, review e UX).
+- E7.178 (tech-lead): PR 486: conflito com a develop.
 
 ## Decisões
 
@@ -945,3 +946,5 @@ DECISÃO DO DONO (2026-11-16 08:46): Objetivo estratégico fica só no card de p
 - 2026-11-16 08:59: PR 490: review reprovado (a40fffbf): A1 a A3 = CI (teste pg, hash da base mock, cobertura do mock); A4 bloqueante (t4.ts:35 conta duas vezes o card sem prioridade que chega e é entregue); A5 faixa Sem prioridade sem total e motivo. Espera o QA para a volta única.
 - 2026-11-16 09:01: brief selado docs/briefs/105-melhorias-15-11-node-backend-62.md d98f504f7e5c61d200d7c59cbbf929c1f287ef9428c7c65fe67aa42d79467030
 - 2026-11-16 09:01: E7.177 node-backend: volta única do PR 490 (CI, A4 do T4, faixa Sem prioridade com total e motivo, teste com semPrioridade maior que 0); o hash da base mock fica com o QA. Os briefs passaram a bater no teto de 10 mil caracteres pelas decisões copiadas do pedido (para a retro: decisões por referência).
+- 2026-11-16 09:02: brief selado docs/briefs/105-melhorias-15-11-tech-lead-90.md 4a4b2f309852259ad4829d00e9ed9436e01f7db021d69678560aa57f381972df
+- 2026-11-16 09:02: PR 483 (T9) mesclado (0c989148). PR 486 DIRTY; E7.178 tech-lead integra. Spike dos campos (só GET, 1400 cards): Diretoria em 88 cards (8 opções), Gerência em 87 (15 opções), Origem da Demanda em 9 sem seleção, Objetivo Estratégico em nenhum; 18 etiquetas SISTEMA no catálogo, 12 usadas; relatório só do dono em spike-campos-DONO/.
