@@ -468,6 +468,8 @@
 - E7.301 (tech-lead): PR e merge na develop: feature/105-vm-producao.
 - E7.302 (tech-lead): PR e merge na develop: feature/105-s9-nota-motivo.
 - E7.303 (devops-engineer): parecer de devops da produção da VM.
+- E7.304 (tech-lead): tech-lead da K-383.
+- E7.305 (qa-engineer): qa-engineer da K-383.
 
 ## Decisões
 
@@ -1326,3 +1328,6 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 16:33: brief selado docs/briefs/105-melhorias-15-11-tech-lead-137.md 9af450e38bb03d9e63e0391acea6b71558613c30d8dc19939d5c5244ef075655
 - 2026-11-16 16:34: entrega conferida 4fa83c2077f86b05ac9c0dc79683173d589fcd1d
 - 2026-11-16 16:35: brief selado docs/briefs/105-melhorias-15-11-tech-lead-138.md e2d987348afce3c78449f406575b624e04fde57d5294188e885dc55cea681c98
+- 2026-11-16 16:49: entrega conferida e8258656916af7598f418e6354e1959f8c70a220
+- 2026-11-16 16:49: brief selado docs/briefs/105-melhorias-15-11-tech-lead-139.md 227706c71fa695ab8c93ab5612fb257eae9fdec646c2d4fa6e42a17011e3e832
+- 2026-11-16 16:50: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-83.md 5d83c5ddc810722048d3d35d7bc19aed098153846bc37ecffb6662cb8de85d2a
