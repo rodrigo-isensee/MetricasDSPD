@@ -328,6 +328,7 @@
 - E7.159 (security-engineer): revalidação de security-engineer do PR 486.
 - E7.160 (ux-designer): revalidação da UX do PR 486.
 - E7.161 (react-frontend): prioridade nativa na tela (L1b).
+- E7.162 (node-backend): T3 com dado real pela divisão aprovada.
 
 ## Decisões
 
@@ -887,3 +888,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:09: entrega conferida 44e8d62d2ed8e8362c3d82385a79113df0039c54
 - 2026-11-16 08:10: brief selado docs/briefs/105-melhorias-15-11-react-frontend-34.md 179dc2f4fefe667e82b5049fd87274d3898dccdcfc570d16ea9708991e5dbe64
 - 2026-11-16 08:10: E7.100: back-end da prioridade nativa entregue e conferido (44e8d62d2ed8e8362c3d82385a79113df0039c54; O6, O24, T1, T2, T4, T6 por prioridade; 51 arquivos). E7.161 react-frontend faz a tela (L1b) na mesma branch. PR 486: QA revalidou e aprovou (113a0073), UX aprovada.
+- 2026-11-16 08:15: brief selado docs/briefs/105-melhorias-15-11-node-backend-58.md d40cde649e0cd857693be4f01ea3b8bc06a24af192a2fa0d7ec4c007110c38ac
+- 2026-11-16 08:15: E7.162 node-backend: T3 com dado real pela divisão aprovada (Produto, Habilitador, Correção em produção, Saúde técnica e de processo; sem comparar com combinado), sobre a correção da tela do T3 (PR 488).
