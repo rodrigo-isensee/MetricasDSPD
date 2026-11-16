@@ -476,6 +476,8 @@
 - E7.309 (qa-engineer): qa-engineer do S1 escala P.
 - E7.310 (security-engineer): security-engineer do S1 escala P.
 - E7.311 (node-backend): K-383, volta 1: documentação do ref-sync por campo.
+- E7.312 (tech-lead): tech-lead da K-383.
+- E7.313 (qa-engineer): qa-engineer da K-383.
 
 ## Decisões
 
@@ -1352,3 +1354,8 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:47: brief selado docs/briefs/105-melhorias-15-11-security-engineer-40.md fa3d4ad6deac91ef2b9fee5211b8c167f03a26b090c4383f682341c6f14a545d
 - 2026-11-16 17:49: brief selado docs/briefs/105-melhorias-15-11-node-backend-82.md d9551c49fc4f6a786911ec318bb2052cb64953961ba50b55473ccd62463fa1c3
 - 2026-11-16 17:49: K-383: QA aprovado (ce32be51); as 12 falhas do test:pg não vêm do diff (K-392). Review reprovou só a documentação: volta única E7.311 ao node-backend.
+- 2026-11-16 17:51: brief selado docs/briefs/105-melhorias-15-11-tech-lead-142.md 38aa48fddb5859da603c88368f1ad9c797ca4b059690101c85142547f378bffe
+- 2026-11-16 17:52: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-87.md 98468132538e47834700dfc3aa67db693b571af37e7f1c2a5d4c2628aa4d2395
+- 2026-11-16 17:52: entrega conferida 20ef77beec16d6788053a0d973db69eb02753e7c
+- 2026-11-16 17:54: S1: segurança aprovada (21ab8e20); A1: regenerar deploy/sql com a 0040 depois de trazer a develop. ERRO-JARVIS: pus a revalidação do review da K-383 na worktree 057, que a segurança do S1 ainda usava; o push dela quase saiu na branch errada (recusado sem efeito). Lição: conferir agente vivo na worktree, não só árvore limpa.
+- 2026-11-16 17:56: K-383: review revalidado aprovado (1a0c9748) e QA aprovado no head 20ef77be; PR e merge pedidos ao assistente (fila124).
