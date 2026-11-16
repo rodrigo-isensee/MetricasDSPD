@@ -280,6 +280,7 @@
 - E7.111 (ux-designer): ux-designer do T10 (a2e59daa).
 - E7.112 (software-architect): O22: leitura do spike B5 e desenho final.
 - E7.113 (tech-lead): PR 482: conflito com a develop.
+- E7.114 (node-backend): PR 484: volta 2 (achados do QA e do review).
 
 ## Decisões
 
@@ -754,3 +755,5 @@ DECISÃO DO DONO (2026-11-16 06:51): Dito ao assistente (16/11): o campo 'Causa 
 - 2026-11-16 06:59: Spike do O22 rodado (sem erro): 21 cards em 7 quadros, 504 revisões todas com user_id, 487 de 487 pares iguais nos campos visíveis, 11 comentários, 3 contas, 0 suspeitas de automação; relatório com nomes só do dono em /home/rodrigoisensee/pedidos-assistente/o22-spike-resultado-DONO.md; E7.112 arquiteto lê o resultado e fecha o desenho do B7. PR do T10: UX aprovado com ressalvas (médios de texto).
 - 2026-11-16 06:59: brief selado docs/briefs/105-melhorias-15-11-tech-lead-72.md 2cd8f169280bf7a8cdb58149c470879fc3b5ea2a278dc1e36d85269dc4edf218
 - 2026-11-16 07:00: PR 482 DIRTY contra a develop (o 481 mexeu nos mesmos arquivos); E7.113 tech-lead integra. ERRO-JARVIS: o brief do spike do O22 mandou o autor escrever o pedido de execução em pedidos-assistente; ele saiu com cabeçalho JARVIS -> ASSISTENTE e o assistente rodou antes da revisão de segurança; regra: só o Jarvis escreve pedidos ao assistente. Cópia do .env na worktree 063 apagada pelo assistente.
+- 2026-11-16 07:01: brief selado docs/briefs/105-melhorias-15-11-node-backend-51.md 65d539eda33117ddb49e145c644264d09035f5ec55d0c49a8693b146c1e6ecf6
+- 2026-11-16 07:01: E7.103: PR 484 com cobertura do server em 100% e teste pg atualizado (2c6a33ee2fa1b2572ecffe95386d9088692fa9ec). ERRO-JARVIS (repetido): dei a worktree 058 ao arquiteto do O22 (E7.112) enquanto o node-backend do 484 ainda trabalhava nela; conferi só arquivos sujos, não os agentes ativos; o autor recuperou por cherry-pick. Regra: worktree só volta à fila quando o agente dela termina. E7.114 volta 2 do 484 (QA A2 e A3, review A1 e A2) em worktree nova (065).
