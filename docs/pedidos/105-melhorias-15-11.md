@@ -122,6 +122,7 @@
 - E5.19 (devops-engineer): release 105: roteiro pelos achados dos portões.
 - E5.20 (tech-lead): review revalida a release 105 depois dos ajustes de texto.
 - E5.21 (tech-lead): mescla a release 105 na homolog (PR 472).
+- E5.22 (tech-lead): integra o upgrade do Forge 0.47.1.
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 - E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
 - E6.3 (tech-lead): review do D2 (S5, S6, S7).
@@ -219,6 +220,7 @@
 - E7.53 (tech-lead): tech-lead do aviso de mapa de etiquetas vazio (0610c5f4).
 - E7.54 (qa-engineer): qa-engineer do aviso de mapa de etiquetas vazio (0610c5f4).
 - E7.55 (react-frontend): O26: motivo próprio com a data em que terá dado real.
+- E7.60 (software-architect): plano das táticas (FL2) com dado real.
 
 ## Decisões
 
@@ -251,6 +253,7 @@ DECISÃO DO DONO (2026-11-16 04:53): "2026-11-16 manhã, decisão 1 de 4 (O24): 
 DECISÃO DO DONO (2026-11-16 04:54): "2026-11-16 manhã, decisão 2 de 4 (O26): pergunta 'a) guardar o histórico daqui para frente e mostrar sem dado real até 12 semanas; b) tirar o O26'; dono: "A, mostra a partir de qual data ele vai ter dado real e o motivo." Histórico de responsáveis desde 2026-11-09; 12 semanas = 2027-02-01." · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-16 04:55): "2026-11-16 manhã, decisão 3 de 4 (S11, P-S11-1): pergunta 'chamado sem fluxo ou com fluxo múltiplo: a) fica fora do cálculo e aparece contado, como no S5 a S7; b) entra pela regra da etapa Causa Raiz'; dono: "A". É o que o código já faz (PR 476)." · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-16 04:58): "2026-11-16 manhã, decisão 4 de 4 (S11): pergunta 'encerrado por contorno = chamado com o motivo Contorno Aplicado? a) sim b) outra regra'; dono: "A". É o que o código e o texto já fazem." · atributos: confere=rapido; forge=0.47.0
+ORDEM DO DONO (2026-11-16 05:17): Recado do dono pelo assistente (16/11): ao acabar a fila, seguir com as métricas táticas (FL2) com dados reais, sem esperar o dono. → "se o jarvis acabar tudo ele deve continuar fazendo as taticas com dados reais."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -549,3 +552,6 @@ DECISÃO DO DONO (2026-11-16 04:58): "2026-11-16 manhã, decisão 4 de 4 (S11): 
 - 2026-11-15 23:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-59.md 08911c14d90b9d142e0c1dd0655fac7d0e5baa3a5ee88c996750a04cae72a2b9
 - 2026-11-15 23:19: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-38.md 9b4b0ea9276dc9ac3d3231f82dfec652762d653ee2cd186941d72ee8cfe4de87
 - 2026-11-15 23:43: 2026-11-16 madrugada: PR 478 (textos do S11 e do aviso) na develop (ffc59d8a). Fila zerada. Na develop para a próxima release: S11 (476), aviso de etiquetas (477), textos (478). Resto depende da lista da manhã do dono.
+- 2026-11-16 05:13: brief selado docs/briefs/105-melhorias-15-11-react-frontend-26.md 2d603e12667c89d4aac152118c9831ba557903e36e01827575316fb845439c6c
+- 2026-11-16 05:16: brief selado docs/briefs/105-melhorias-15-11-tech-lead-60.md 7ad29027ddb7201f06fba26d9bf1e42cbac66295d8cfa44492068f63aabfd8ec
+- 2026-11-16 05:17: brief selado docs/briefs/105-melhorias-15-11-software-architect-3.md 91db56bb0140259509cc5f4a289404be9a747ab2a048c305116b6e3e78b29d64
