@@ -495,6 +495,8 @@
 - E7.328 (tech-lead): EI_SUST: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
 - E7.329 (tech-lead): tech-lead do EI_SUST.
 - E7.330 (qa-engineer): qa-engineer do EI_SUST.
+- E7.331 (react-frontend): Tela do O27, volta 1: leia junto, e2e e rótulo dos maiores.
+- E7.332 (node-backend): S1: integrar a develop com a produção da VM e regenerar o SQL do DBA.
 
 ## Decisões
 
@@ -1404,3 +1406,7 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:42: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-93.md dca187193d83b8e35f13828dd39ed15b90bedb34d94781d0723bcb5788febf72
 - 2026-11-16 18:45: PR #502 (produção da VM) mesclado na develop pelo assistente: squash 312a0152 (21:31Z). PR #506 (T10 na develop) aberto pelo assistente, CI rodando. EI_SUST: QA revalidado aprovado (a88e1398) no head bb0b770b.
 - 2026-11-16 18:46: EI_SUST: review revalidado aprovado (3e1377a0, ponta 25a82348) no head bb0b770b; #505 pronto para o merge do assistente (fila125).
+- 2026-11-16 18:47: brief selado docs/briefs/105-melhorias-15-11-react-frontend-39.md 7e260d0edc89607ae052e0c78e63f0be722039dd8a73cc5dd3939150bd186a57
+- 2026-11-16 18:47: entrega conferida 18e842c7b53946f94cdd63140eff8b3670b373aa
+- 2026-11-16 18:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-84.md ace3710144535b8b73bcb7f3e293518219cec33f9498b17e7c757193c223b8d8
+- 2026-11-16 18:47: O27 tela: QA reprovado (3 e2e com contagem antiga) e review reprovado (leia junto); volta única E7.331 ao react-frontend, com develop integrada e o parecer da UX commitado. S1: volta enviada (18e842c7, entrega conferida); antes dos portões, integrar a develop com o #502 e regenerar deploy/sql (E7.332).
