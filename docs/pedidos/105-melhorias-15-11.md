@@ -234,6 +234,7 @@
 - E7.65 (node-backend): PR 481: openapi desatualizado.
 - E7.66 (software-architect): proposta de divisão do T3 pelo que o BusinessMap tem.
 - E7.67 (tech-lead): versiona o parecer de UX do O26 no PR 480.
+- E7.68 (node-backend): T9 avanço real e escopo com dado real.
 
 ## Decisões
 
@@ -601,3 +602,5 @@ DECISÃO DO DONO (2026-11-16 05:44): D-T2: o time propõe o prazo de referência
 - 2026-11-16 05:43: E7.63: plano da prioridade em /home/rodrigoisensee/pedidos-assistente/plano-prioridade.md: reaproveita a coluna severidade (priority já projetado para todo card, com histórico em dim_card_versao), versão de critério 105:classe-pela-prioridade para O6, O24, T1, T2, T4, T6; lotes L0 consulta (pedida ao assistente), L1a/L1b, L2 reprojeção, L3 ligar, L4 limpeza das etiquetas. Perguntas ao dono P-1 a P-6 pendentes, depois da consulta.
 - 2026-11-16 05:45: brief selado docs/briefs/105-melhorias-15-11-tech-lead-62.md 756e167e0e72a14b4af61a66d56135567a612de4d0a3c4727b92eaa0c35eaf58
 - 2026-11-16 05:45: PR 480: QA aprovado (ce476956; mutantes mortos). Review, QA e UX aprovados no código 97d972c2; tech-lead versiona o parecer de UX (E7.67) e devolve o head para o merge. Worktree 052e tem 17 arquivos staged de feature/083-pre-push-lint (trabalho antigo; não mexer).
+- 2026-11-16 05:46: brief selado docs/briefs/105-melhorias-15-11-node-backend-41.md 9d0f3f75e04a9bc6079b0e6f9c6688431116f1c3f87b1caefc70a390105ad58b
+- 2026-11-16 05:46: E7.66: proposta do T3 em /home/rodrigoisensee/pedidos-assistente/proposta-t3.md (opções A hierarquia, B tipo, C tipo e depois hierarquia, recomendada); na divisão de exemplo, 1481 de 1485 cards de Evolução são de tipo fora da lista; consulta-t3.sql pedida ao assistente. E7.68: node-backend no T9 (feature/105-t9-real, regra do criado_em).
