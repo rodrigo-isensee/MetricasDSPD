@@ -427,6 +427,7 @@
 - E7.260 (security-engineer): revalidação da segurança das lacunas da VM.
 - E7.261 (devops-engineer): formato do parecer de devops das lacunas da VM (forge-check docs).
 - E7.262 (node-backend): K-382: a coleta avisa quando o Apontamento é esperado e PESSOA_ELIMINADA_SAL falta.
+- E7.263 (react-frontend): K-381: terminar a nota do S9 (pronto, commit e push).
 
 ## Decisões
 
@@ -1216,3 +1217,4 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 - 2026-11-16 13:53: PRs 497 (documento e SQL da VM) e 498 (lacunas) abertos, BEHIND sem conflito; entram na vez, depois do 496. Cartão K-382: sal vazio desliga o Apontamento sem erro visível na VM.
 - 2026-11-16 13:55: brief selado docs/briefs/105-melhorias-15-11-node-backend-79.md 21d6817b555e0eaab3886d00593cfa23f6ddb612ae851ecfc25bfedbb4070d23
 - 2026-11-16 13:59: PR 496: review (E7.257) e QA (E7.258) aprovados em 95050bda, CI todo verde; head a13d3f2a só com pareceres, BEHIND do 491 sem arquivo em comum. Merge liberado ao assistente com update-branch, mais a carga dos motivos (fila105). Depois 497 e 498.
+- 2026-11-16 14:03: brief selado docs/briefs/105-melhorias-15-11-react-frontend-36.md 625fb5c477401255da5b276f011dd9aa4445d6aba5a1c0917452d2033b1c1bf8
