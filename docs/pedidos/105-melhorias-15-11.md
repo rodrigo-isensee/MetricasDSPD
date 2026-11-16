@@ -517,6 +517,9 @@
 - E7.350 (tech-lead): tech-lead da tela do O27.
 - E7.351 (qa-engineer): qa-engineer da tela do O27.
 - E7.352 (ux-designer): ux-designer da tela do O27.
+- E7.353 (tech-lead): tech-lead do K-392.
+- E7.354 (qa-engineer): qa-engineer do K-392.
+- E7.355 (devops-engineer): devops-engineer do K-392.
 
 ## Decisões
 
@@ -1459,3 +1462,7 @@ PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assis
 - 2026-11-16 19:28: brief selado docs/briefs/105-melhorias-15-11-ux-designer-32.md 1795d47a5eb77f02aae2acf65ebdc2a5739211bc03b000196dd5b5ecf0e1bb0c
 - 2026-11-16 19:28: O27 tela: volta enviada (c8496b13, pronto verde, entrega conferida), com a develop integrada (23 conflitos resolvidos à mão) e o parecer da UX commitado; review, QA e UX revalidam.
 - 2026-11-16 19:39: Promoção: release/105-vm-homolog (cfc43624) = develop c829e4f0 (com #501) + merge da homolog, 7 conflitos do T10 pelo lado da develop; árvore igual à da develop (d9a91649), homolog sem nada a mais, pronto rc=0. O hook parecer recusou o gh pr create: trata a branch de promoção como classe C e exige os 4 pareceres da release inteira (K-395). Contornar vira decisão do dono.
+- 2026-11-16 19:41: entrega conferida 0c44ef9448ecde1aba1f2ba2a2f2ba5f6816b0c6
+- 2026-11-16 19:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-160.md 0cf0e2c6129fafe455df82dca5dbd7b8c29de530ca2f531beec4c3630efb0014
+- 2026-11-16 19:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-98.md 9466293b22a39584186462c06bd17b28210d7b28a1394730b61190cf09cca750
+- 2026-11-16 19:41: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-25.md 58ccfc72e0c88a4b9f97aa10e4c5ecb17c6db788193db77b5df2d97da6b31cd1
