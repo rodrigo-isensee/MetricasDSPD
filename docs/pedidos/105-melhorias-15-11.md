@@ -338,6 +338,7 @@
 - E7.169 (ux-designer): revalidação da UX do motivo do O17.
 - E7.170 (node-backend): O22 B7a: volta 1 (formato e recomendados da segurança).
 - E7.171 (software-architect): plano: coleta dos campos novos do BusinessMap e das etiquetas de sistema.
+- E7.172 (node-backend): L0 dos campos: spike só de leitura das opções e das etiquetas de sistema.
 
 ## Decisões
 
@@ -414,6 +415,7 @@ DECISÃO DO DONO (2026-11-16 08:29): Fonte 2 de 9, Sistema afetado: não é camp
 DECISÃO DO DONO (2026-11-16 08:41): Fonte 1 de 9, Área solicitante: campo 'Gerência' do BusinessMap (já existente ou criado agora); o time confere id, tipo e opções pelo diagnóstico e liga na coleta (O14, T12, T5 por área). → "Área solicitante vem do campo Gerencia" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 08:42): Área solicitante vem de dois campos do BusinessMap: Diretoria e Gerência (dois níveis). → "Diretoria e Gerencia na verdade" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 08:44): Opções dos campos novos passadas pelo dono por captura de tela. → "Opções (pelas telas do BusinessMap): Objetivo estratégico (field 50, lista, só no quadro Desenvolvimento de Sistemas e Plataforma Digitais - Sieg): Atingir o ROB; Aprimorar a Eficiência; Receita Operacional Móvel; Legal/Regulatório; Outros. Origem da demanda (field 49, lista, todos os quadros): 1. Erro em entrega anterior; 2. Configuração incorreta; 3. Falta de treinamento do usuário; 4. Informação não repassada; 5. Processo manual que deveria estar automatizado; 6. Demanda nova." · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 08:46): Objetivo estratégico fica só no card de projeto (quadro Desenvolvimento de Sistemas e Plataforma Digitais); os cards filhos (frentes e stories) herdam o objetivo do projeto pela hierarquia (card_pai). → "sim porque o objetivo estrategico e do card do projeto os filhos herdam" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -923,3 +925,5 @@ DECISÃO DO DONO (2026-11-16 08:44): Opções dos campos novos passadas pelo don
 - 2026-11-16 08:43: Dono: 'Objetivo criado' (campo Objetivo estratégico no BusinessMap); id, tipo e opções a conferir.
 - 2026-11-16 08:45: brief selado docs/briefs/105-melhorias-15-11-software-architect-20.md 17f2d36c2254da9f77551122b8d196290e5c92a7528b2d0af10e9cf7cad133b9
 - 2026-11-16 08:45: Diagnóstico de campos (assistente): Diretoria 40, Gerência 41, Origem da Demanda 49, Objetivo Estratégico 50, todos dropdown; Responsabilidade do atraso ainda não existe. E7.171 arquiteto planeja a coleta dos campos novos e das etiquetas de sistema.
+- 2026-11-16 08:50: brief selado docs/briefs/105-melhorias-15-11-node-backend-61.md 7b4a235ab2bd03fd28540f5161db3a81e4e091624adc6e0f0dcc670d814983c6
+- 2026-11-16 08:50: E7.171: plano dos campos novos (plano-campos.md; lotes L0 a L4; P1 a P7 ao dono). E7.172 node-backend escreve o spike do L0 (opções pelos cards, etiquetas SISTEMA pelo /tags, rótulos só ao dono). E7.161: tela da prioridade entregue (8ec2598e).
