@@ -322,6 +322,7 @@
 - E7.153 (qa-engineer): revalidação de qa-engineer do merge do PR 483.
 - E7.154 (security-engineer): O22 B6: modelo de ameaças e parecer da revisão 6 da ADR 0020.
 - E7.155 (node-backend): motivo do O17: volta 1 (review e UX).
+- E7.156 (node-backend): O22 B7a: coleta do primeiro toque (fronteira).
 
 ## Decisões
 
@@ -870,3 +871,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-56.md db7592bb29346e0382b46884fd03099f61e0c1d20a8f93120d70d79b9d0bb46f
 - 2026-11-16 08:00: PR 485: merge liberado (644e62ca81b8baf577115538e7c0b9182e2e7262), depois do 484 e do 488. fix/105-o17-motivo-e-limite: review reprovado (9ce88ae3; A1 docs gerada desatualizada, A2 notas contradizem o motivo); E7.155 volta única.
 - 2026-11-16 08:03: PR 484 (coleta da causa raiz do BusinessMap) mesclado na develop (86e68965, 11:02:04Z, CI todo verde); carga ainda não rodada. PR 488: update-branch (9aedb8991defa4ad7cd1c240d771d49ec388da97, só a develop entrou); merge liberado nesse head.
+- 2026-11-16 08:03: brief selado docs/briefs/105-melhorias-15-11-node-backend-57.md c96141ed7ba1c21b8646c9de317b65110302542696d9a2afac4709b4e2c8f06c
+- 2026-11-16 08:04: E7.154: segurança aprovou a revisão 6 da ADR 0020 com condições (38288b0c; A1 a A4 obrigatórios no B7a; A7: a saída inválida da primeira rodada do spike já foi apagada, a da segunda (o22-spike-B5b-DONO.md) fica até o B7c). E7.156 node-backend no B7a (feature/105-o22-coleta sobre docs/105-o22-adr). PR 483: QA revalidou o merge e aprovou (2d2ef978); falta o review do merge.
