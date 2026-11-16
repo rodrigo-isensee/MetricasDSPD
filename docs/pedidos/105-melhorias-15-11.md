@@ -450,6 +450,7 @@ PERGUNTA AO DONO (2026-11-16 09:19): T10 sem amostra só com Dependência Extern
 DECISÃO DO DONO (2026-11-16 09:21): T10 (tempo esperando fornecedores) conta só o motivo 11 Dependência Externa; outros setores e times internos não entram. Se a amostra for menor que a regra exige, publica o aviso de amostra insuficiente; o tech-lead confirma se o corte de 20 itens vale para soma de tempo. PR 487 volta à fila depois do PR dos motivos (E7.184) e da carga. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguardando fornecedor e 11 Dependência Externa (substitui a decisão das 09:21, que era só Dependência Externa); histórico entra pelo 11. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 09:50): Recado do dono pelo assistente: operacional, Acelerato e apontamento na frente; táticas (FL2) saem do topo da fila até ele dizer o contrário. Também: resolva os conflitos dos merges. → "faca o jarvis focar no operacional, acelerato e apontamento."
+ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito que o anterior: só o operacional (FL1) no topo; Acelerato, Apontamento e táticas saem do topo. Fila: 486 (O8), motivos de bloqueio (BLOQUEADOS, O2, O19), 490 (O6, O24), O22 (coleta e base). 491 e 487 seguram. → "foque nos operacionais"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
