@@ -295,6 +295,7 @@
 - E7.126 (tech-lead): revalidação de tech-lead do PR 483.
 - E7.127 (ux-designer): revalidação da UX do T9.
 - E7.128 (react-frontend): O8 por tamanho na tela com as seis faixas.
+- E7.129 (node-backend): spike B5b do O22: erro http na rodada e A1 da segurança.
 
 ## Decisões
 
@@ -793,3 +794,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:22: E7.123: segurança do spike B5b reprovado para merge (A1: /cards/comments na lista de produção sem exigir card_ids), mas liberado para rodar a amostra 60; pedido de execução ao assistente (fila38), com a saída inválida da primeira rodada apagada. PR 483: volta 1 (f7164507); revalidações E7.125 a E7.127. E7.124 node-backend: K-372 e K-375. Cartões K-372 a K-376 abertos.
 - 2026-11-16 07:23: brief selado docs/briefs/105-melhorias-15-11-react-frontend-33.md 283e4445992f18dc3c7e4cadc825c5b66d8742a508f6c707d67fdd38af4f129a
 - 2026-11-16 07:23: E7.116: aceite do enum de seis faixas do O8 pela política (d5eb82dc7cd8aa9dbcccd6449ac2e138b3047456); a régua dos 7 times já está no arquivo de domínio; E7.128 react-frontend faz a tela (L2b) na mesma branch antes do PR. PR 484: segurança revalidada e aprovada (9693e1f9), CI do head verde. PR 483: UX revalidada e aprovada (parecer atualizado na 052c sem commit; T9-7 ordenação do projeto sem frente original fica em observação).
+- 2026-11-16 07:24: brief selado docs/briefs/105-melhorias-15-11-node-backend-54.md 7a24cec7bee776d03e0721ec8b6a3a441c33f3861904b9843f117d57e0469565
+- 2026-11-16 07:25: Spike B5b do O22 falhou na rodada (código 1, 'falhou: http', sem arquivo do dono); a saída inválida da primeira rodada foi apagada antes, por ordem do Jarvis (ERRO-JARVIS: apagar a velha só depois de gravar a nova; e o pedido não explicou que o 'reprovado' da segurança era para o merge). E7.129 node-backend: etapa e código HTTP na tela, causa provável e A1 da segurança. PR 484: QA revalidado e aprovado (09800083).
