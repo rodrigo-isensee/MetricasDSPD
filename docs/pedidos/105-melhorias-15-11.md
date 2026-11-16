@@ -411,6 +411,7 @@
 - E7.244 (devops-engineer): documento de implantação na VM da empresa: variáveis, comandos e tecnologia.
 - E7.245 (devops-engineer): lacunas de implantação que valem em qualquer VM: variável do Apontamento, runbook e agendamento das referências.
 - E7.246 (devops-engineer): lista do que pedir à infraestrutura e scripts SQL das migrações para a VM.
+- E7.247 (tech-lead): PR 491: conflito com a develop.
 
 ## Decisões
 
@@ -1165,3 +1166,5 @@ ORDEM DO DONO (2026-11-16 13:07): Como o banco da VM é da empresa: gerar os scr
 - 2026-11-16 13:01: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-9.md 8805966c759d3c903f7859a6860c7ec57a15cf325fe11d0a2beece39e552f8b5
 - 2026-11-16 13:01: Documento de implantação na VM pronto (docs/105-implantacao-vm, e16602fe). Lacunas: sem compose de produção nem HTTPS (pergunta ao dono: a empresa fornece banco e HTTPS?), PESSOA_ELIMINADA_SAL fora dos .env.example, runbook sem o Apontamento, nenhum agendamento das referências. E7.245 devops fecha as três que valem em qualquer VM. Divergência a conferir pelo tech-lead: CLAUDE.md diz Acelerato pela API pública, o código lê o MySQL do Acelerato.
 - 2026-11-16 13:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-10.md d354315fb21c65881af6f014d7c7218ac8c87338cb51cd07d432962b7841b0fb
+- 2026-11-16 13:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-111.md 1078f93743c4c8d8c87900a2c6da690cae5197781a6265066b0ab5856ed5dcff
+- 2026-11-16 13:08: PR 491 DIRTY de novo depois dos merges 490, 492 e 493 (estava segurado por ser tático, e pela regra de integrar só na vez). O dono perguntou por que não foi resolvido: E7.247 tech-lead integra agora.
