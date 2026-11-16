@@ -455,6 +455,7 @@
 - E7.288 (qa-engineer): QA da configuração de produção da VM.
 - E7.289 (tech-lead): tech-lead do EI_SUST.
 - E7.290 (qa-engineer): qa-engineer do EI_SUST.
+- E7.291 (devops-engineer): produção da VM: volta 2.
 
 ## Decisões
 
@@ -562,6 +563,7 @@ DECISÃO DO DONO (2026-11-16 13:17): CLAUDE.md: atualizar a frase da leitura do 
 ORDEM DO DONO (2026-11-16 13:19): Leitura do Jarvis: autoriza apagar a branch vazia docs/105-claude-acelerato e as operações de git do fluxo do time (merges na develop e a promoção para a homolog) sem nova consulta; a main continua do dono (CLAUDE.md, R-MAIN), sem merge nem push nela. → "pode fazer tudo no git."
 ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com o tech-lead (E7.253, já em curso); 487 (T10) com o assistente, só integração, sem mudar o cálculo. 491 já está na develop (7d7ea285); 494 sem conflito. → "ajude o jarvis a resolver os conflitos todos os prs estao em conflito"
 DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a meia-noite, corrigir hoje o bm:ref-sync (K-383) para gravar por campo só o que mudou, e rodar a carga dos motivos hoje. O agendamento das 00:07 fica como rede de segurança. → "Correção hoje" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 16:02): Primeira versão da VM: A = só a configuração de produção da VM e o T10 de volta na develop passam à frente na fila; K-383 e as telas S8, S1, EI_SUST e O27 vão numa segunda versão logo em seguida (umas 2 horas); B = tudo junto (3 a 4 horas). → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1289,3 +1291,5 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 15:56: entrega conferida 7614d58aed67c844cc454ccf9a2908f6adf287d9
 - 2026-11-16 15:57: brief selado docs/briefs/105-melhorias-15-11-tech-lead-129.md b8462dbb08c0517b1d18a9d9faff30f5640378e301422f1081d8b461d161df88
 - 2026-11-16 15:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-79.md a57c3760af9ec1b575cfdc62405ae9195e19a3c0d6f43118c95e655f54585d2c
+- 2026-11-16 15:59: E7.287 (K-384): o arquiteto escreveu a consulta e as hipóteses H1 a H6, mas não fez o commit nem o push: o agente não tem Bash. ERRO-JARVIS: mandei git a um papel sem Bash. O documento foi para pedidos-assistente/k384-consulta.md; o SQL só leitura vai ao assistente (fila116); o GET na API espera a segurança.
+- 2026-11-16 16:02: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-15.md d62bb9d8766dd4a2db32017a7d977bab790b957f9345b9074815f320d898d2b0
