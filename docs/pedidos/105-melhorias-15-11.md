@@ -882,3 +882,4 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:05: brief selado docs/briefs/105-melhorias-15-11-security-engineer-17.md b97ca7259a9c6cad81abf7a758cb8f4350a1a7761d4c61acfc212f07032b8e58
 - 2026-11-16 08:05: brief selado docs/briefs/105-melhorias-15-11-ux-designer-25.md 11bc4c686bb92ca82358b7e2eedf48a7cdd0929a9fcd25ddc7fa6c29240f9b1c
 - 2026-11-16 08:05: E7.147: volta do O8 por tamanho (62254d39142a86cb56d89ec38615643fd8d623eb); revalidações E7.157 a E7.160 (review, QA, segurança, UX). Para a retro: o autor usou git stash na worktree 062 para guardar um resíduo de mutação de outro agente (regra do projeto: nunca git stash); o stash 'residuo-s11-sustentacao-antes-do-105-tamanho' fica lá, sem uso.
+- 2026-11-16 08:06: PR 483 (T9): review revalidou o merge e aprovou (6e85a939c24b9ebc038213ce4427b26a985dac9a); merge liberado na fila 488, 485, 483.
