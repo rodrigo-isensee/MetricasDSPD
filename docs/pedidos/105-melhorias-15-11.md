@@ -249,6 +249,8 @@
 - E7.80 (software-architect): campo causa raiz existente no BusinessMap: como ligar ao O17.
 - E7.81 (software-architect): T3 e prioridade fechados com os números da base real.
 - E7.82 (react-frontend): cartão do T10 com o tempo total esperando fornecedores.
+- E7.83 (software-architect): régua P/M/G por time com os números reais.
+- E7.84 (software-architect): régua de seis faixas por time.
 
 ## Decisões
 
@@ -306,6 +308,8 @@ DECISÃO DO DONO (2026-11-16 06:16): Tamanho: cada time usa a própria escala no
 DECISÃO DO DONO (2026-11-16 06:19): Fonte 6 de 9, Responsabilidade do atraso: campo novo no BusinessMap que o dono cria (Interno, Solicitante, Terceiro, preenchido no vencimento). → "campo novo, me de o nome do campo e as opcoes" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:20): Fonte 7 de 9, Causa raiz do bug: já existe um campo 'causa raiz' no BusinessMap; o time confere nome, id e opções e liga na coleta (parte de causa raiz do O17). → "tenho um campo causa raiz" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:22): Fonte 8 de 9, Time responsável: vem do quadro do BusinessMap em que o card está (T14). → "pelo quadro" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:25): Tamanho: a régua equivalente por time usa seis faixas (PP, P, M, G, GG, XG) em vez de P, M e G; vale para a divisão do O8. → "use a regra pp,p,m,g,gg e xg" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:26): Causa raiz (D1 do plano-causa-raiz): duas métricas separadas, nunca misturadas: causa raiz de bug interno do BusinessMap (campo causa raiz do BM) e causa raiz de incidente do Acelerato (o O17 atual por sistema, cuja parte de causa raiz segue sem fonte no Acelerato até haver campo). → "vamos ter dois, caisa raiz de bug interno vindo do Bm e causa raiz de incidente vindo do acelerato." · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -656,3 +660,8 @@ DECISÃO DO DONO (2026-11-16 06:22): Fonte 8 de 9, Time responsável: vem do qua
 - 2026-11-16 06:22: Consultas da prioridade e do T3 voltaram (resultado-prioridade-t3-ACHADOS.md): as 4 prioridades passam de 20 entregues em 12 semanas; prioridade nula cresce (47% em 11/2026); prioridade quase nunca muda (P-2 pelo dado: atual); T3: Enabler 428 dentro de Trabalho de produto, Melhoria só 6, projeto acima ~311 de ~2180. E7.78 plano do tamanho pronto (consulta-tamanho pedida). E7.81 arquiteto fecha T3 e prioridade com os números.
 - 2026-11-16 06:23: brief selado docs/briefs/105-melhorias-15-11-react-frontend-28.md 7097f6900e207c31c9a54083e302c11856a6acb10379b876aa69557db0a57db4
 - 2026-11-16 06:23: E7.77: back-end do T10 real entregue (05fea1d71ddfa47cb9226337082d416cb7a04616; contrato compatível, campos novos opcionais); E7.82 react-frontend faz o cartão e ajusta web e e2e na mesma branch.
+- 2026-11-16 06:24: brief selado docs/briefs/105-melhorias-15-11-software-architect-11.md 4e7ac0e4853d3d5907d453389b0829359d6d515a0629ff326782b8e893e6913c
+- 2026-11-16 06:24: Consulta do tamanho voltou (resultado-tamanho-ACHADOS.md): size nulo em 81%, escalas incompatíveis entre times, só 7 times com 20 ou mais entregas com tamanho em 12 semanas; E7.83 arquiteto monta a régua desses 7.
+- 2026-11-16 06:24: E7.80: plano da causa raiz (plano-causa-raiz.md): o O17 hoje é do Acelerato (regras.ts:514); ligar o campo do BusinessMap ao O17 misturaria fontes; pergunta D1 ao dono: O17 volta ao BusinessMap (A, recomendada) ou cartão novo (B). Correção do registro anterior: a decisão de 06:20 dizia 'parte de causa raiz do O17', o que contraria a regra de fontes; vale a pergunta D1. Consulta e bm:diagnostico pedidos ao assistente.
+- 2026-11-16 06:26: brief selado docs/briefs/105-melhorias-15-11-software-architect-12.md 80603d21f7ed021e1170791f1f070e460c61c58c8fa5d66b1f91f3885f7ebd5c
+- 2026-11-16 06:27: E7.81: proposta do T3 refeita com números reais (proposta-t3.md, opção 1 recomendada: Produto 1451, Habilitador 428, Correção em produção 265, Saúde técnica e de processo 36; setor só como filtro, não fatia, para não comparar times); plano da prioridade atualizado (P-2 e P-6 resolvidas pelo dado; ficam P-1, P-3, P-4, P-5, P-7); consulta-prioridade-nula pedida ao assistente.
