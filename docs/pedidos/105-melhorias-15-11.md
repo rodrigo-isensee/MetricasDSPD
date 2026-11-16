@@ -246,6 +246,9 @@
 - E7.77 (node-backend): T10 tempo de terceiros com dado real, total sem fornecedor.
 - E7.78 (software-architect): equivalência do tamanho nativo para P, M e G por time.
 - E7.79 (react-frontend): PR 483: cobertura de ramos do web no T9.
+- E7.80 (software-architect): campo causa raiz existente no BusinessMap: como ligar ao O17.
+- E7.81 (software-architect): T3 e prioridade fechados com os números da base real.
+- E7.82 (react-frontend): cartão do T10 com o tempo total esperando fornecedores.
 
 ## Decisões
 
@@ -301,6 +304,8 @@ DECISÃO DO DONO (2026-11-16 06:14): T10 publica já o tempo total esperando for
 DECISÃO DO DONO (2026-11-16 06:15): Fonte 5 de 9, Tamanho declarado: campo nativo size do BusinessMap (já coletado, allow-list.ts:18); a divisão do O8 por tamanho lê dele. → "campo nativo" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:16): Tamanho: cada time usa a própria escala no campo nativo size; o time propõe uma equivalência para P, M e G por time (sem comparar times) e traz ao dono para aprovar. → "Cada time tem sua regua, voce pode criar uma equivalente" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:19): Fonte 6 de 9, Responsabilidade do atraso: campo novo no BusinessMap que o dono cria (Interno, Solicitante, Terceiro, preenchido no vencimento). → "campo novo, me de o nome do campo e as opcoes" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:20): Fonte 7 de 9, Causa raiz do bug: já existe um campo 'causa raiz' no BusinessMap; o time confere nome, id e opções e liga na coleta (parte de causa raiz do O17). → "tenho um campo causa raiz" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:22): Fonte 8 de 9, Time responsável: vem do quadro do BusinessMap em que o card está (T14). → "pelo quadro" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -645,3 +650,9 @@ DECISÃO DO DONO (2026-11-16 06:19): Fonte 6 de 9, Responsabilidade do atraso: c
 - 2026-11-16 06:17: brief selado docs/briefs/105-melhorias-15-11-software-architect-8.md ec4c1241fcaa7dd04fbff2fcb85cbe8e488c579bd4cf831009efaec552368fc4
 - 2026-11-16 06:20: brief selado docs/briefs/105-melhorias-15-11-react-frontend-27.md 7393479bf93db74fb0ddf08c5f1804a092a3e22d5a04ca80b10ca63746affd20
 - 2026-11-16 06:20: PR 483 (T9): check testes vermelho só por cobertura de ramos do web (5708 de 5710); E7.79 react-frontend cobre os dois ramos na mesma branch; portões do 483 esperam o head novo. Campo 6 de 9 (responsabilidade do atraso): o dono cria; nome e opções passados (Interno, Solicitante, Terceiro, com critério escrito).
+- 2026-11-16 06:21: brief selado docs/briefs/105-melhorias-15-11-software-architect-9.md cb8bea6d504026915daf0a5fe0afb833d2272088198506591c478870f5482783
+- 2026-11-16 06:21: PR 480 (O26) mesclado na develop (ba45668f), CI verde, CLEAN, --match-head-commit 3635ed20.
+- 2026-11-16 06:22: brief selado docs/briefs/105-melhorias-15-11-software-architect-10.md d45d27240d78f2929463d4259b7ab0757d64925e0d0c5de4db747cd6ce4bac4e
+- 2026-11-16 06:22: Consultas da prioridade e do T3 voltaram (resultado-prioridade-t3-ACHADOS.md): as 4 prioridades passam de 20 entregues em 12 semanas; prioridade nula cresce (47% em 11/2026); prioridade quase nunca muda (P-2 pelo dado: atual); T3: Enabler 428 dentro de Trabalho de produto, Melhoria só 6, projeto acima ~311 de ~2180. E7.78 plano do tamanho pronto (consulta-tamanho pedida). E7.81 arquiteto fecha T3 e prioridade com os números.
+- 2026-11-16 06:23: brief selado docs/briefs/105-melhorias-15-11-react-frontend-28.md 7097f6900e207c31c9a54083e302c11856a6acb10379b876aa69557db0a57db4
+- 2026-11-16 06:23: E7.77: back-end do T10 real entregue (05fea1d71ddfa47cb9226337082d416cb7a04616; contrato compatível, campos novos opcionais); E7.82 react-frontend faz o cartão e ajusta web e e2e na mesma branch.
