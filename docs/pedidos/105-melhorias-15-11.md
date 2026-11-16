@@ -260,6 +260,12 @@
 - E7.91 (qa-engineer): qa-engineer de feature/105-t9-real (6b772b00).
 - E7.92 (ux-designer): ux-designer da nota do T9 (6b772b00).
 - E7.93 (node-backend): PR 482: volta 1 do review do T11 (textos do critério).
+- E7.94 (software-architect): consulta dos campos do fluxo de Problemas do Acelerato.
+- E7.95 (tech-lead): tech-lead da coleta da causa raiz (28b25cf2).
+- E7.96 (qa-engineer): qa-engineer da coleta da causa raiz (28b25cf2).
+- E7.97 (security-engineer): security-engineer da coleta da causa raiz (28b25cf2).
+- E7.98 (react-frontend): T3 e T7 na tela: correção dos achados do PR 481, já na develop.
+- E7.99 (tech-lead): revalidação do review do T11 (volta 1).
 
 ## Decisões
 
@@ -322,6 +328,7 @@ DECISÃO DO DONO (2026-11-16 06:26): Causa raiz (D1 do plano-causa-raiz): duas m
 DECISÃO DO DONO (2026-11-16 06:29): Opções do campo 48 Causa Raiz do BusinessMap (dropdown); a descrição de 'Outros' é texto livre e nunca entra na base (só a opção). → "opcoes causa raiz bm: 1. Requisito mal definido 2. Requisito alterado 3. Erro de lógica / codificação 4. Falha de integração 5. Dados / massa de teste 6. Configuração de ambiente 7. Efeito colateral 8. Dependência externa 9. Teste insuficiente 10. Layout / interface 11. Não é bug 12. Outros (com descrição obrigatória em um campo de texto)" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:29): Prioridade nula: os times deveriam usar o campo; o dono pede o preenchimento; o painel mostra uma faixa 'Sem prioridade' visível e contada enquanto isso (nunca vira Média por omissão). → "sobre a pertunda da prioridade resposta A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:32): Régua de seis faixas: a faixa sem entrega num time aparece com 'sem entregas neste tamanho'; as seis faixas sempre aparecem na mesma ordem. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:35): Divisão P1: causa raiz de incidente contada por Registro de Problema e por sistema, por campo de lista fechada no fluxo de Problemas do Acelerato; primeiro, consulta só de nomes de campo para ver se o campo existe. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -691,3 +698,11 @@ DECISÃO DO DONO (2026-11-16 06:32): Régua de seis faixas: a faixa sem entrega 
 - 2026-11-16 06:32: PR 482 (T11): review reprovado (A1 bloqueante: descrição da versão de critério diz excluídos incluídos, criterios.ts:279; A2 a A4 recomendados); volta ao node-backend. PR 481: UX ajustar (T3 mostra 'desvio 0,0 p.p.' com acordado nulo, CartaoT3.tsx:109; leitura falsa de menos de 20; T7 'Sem meta numérica'); espera review e QA para o brief único. E7.85 análise da divisão BM x Acelerato em divisao-bm-acelerato.md (5 perguntas).
 - 2026-11-16 06:34: brief selado docs/briefs/105-melhorias-15-11-node-backend-45.md 567dca4840303c826614ca0693cedc55991a644a750a21af1418765beeb0a12e
 - 2026-11-16 06:34: PR 482: QA aprovado (03620546); E7.93 node-backend corrige A1 a A4 do review. PR 483: UX aprovado com ressalvas (parecer na 056d sem commit; T9-1 nota some no estado vazio, T9-2 crescimento 0% sem frente original, baixos de texto, risco E5); review e QA em curso; os ajustes da UX vão no brief único depois do review e QA.
+- 2026-11-16 06:35: brief selado docs/briefs/105-melhorias-15-11-software-architect-14.md f2de9d2eebf9cdd3aed6e7104bec2ebdd259191480fa55bf55c63adaccd6a03f
+- 2026-11-16 06:36: Correção do CLAUDE.md sobre o Acelerato: não precisa; a develop e a main já dizem 'lido somente pela tabela MySQL do time de ciência de dados, em transação só de leitura (ADR 0023)' desde o PR 203. O arquiteto leu a cópia antiga da branch do quadro (docs/jarvis-2026-10-23).
+- 2026-11-16 06:36: brief selado docs/briefs/105-melhorias-15-11-tech-lead-68.md 317184b8555f815be578b37516846cae5a494ffdc7f4c5f6191876673375bcbf
+- 2026-11-16 06:37: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-45.md 636877644d57240cfddffdf6eb684ff7e1cd5c24fcec65ed9698415dc3f4da4e
+- 2026-11-16 06:37: brief selado docs/briefs/105-melhorias-15-11-security-engineer-12.md 26f5aa63c0eb84c7afc67e6f9a8a0daeac91f143d700f96c92174b50cdcba40d
+- 2026-11-16 06:38: brief selado docs/briefs/105-melhorias-15-11-react-frontend-29.md 33125c0d4ad974814bf82e5ec88cacce2384fba2cc072b4ba187ba05e9df60e0
+- 2026-11-16 06:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-69.md 973e41482d1944a3811d21fa9615d4dbcac540700088f500c547c0c74b08064e
+- 2026-11-16 06:38: ALERTA: PR 481 mesclado na develop (2c56d33bc166010ae4d1e066e7ecaf7641c80bea, 09:31:26Z, conta rodrigo-isensee, head 17f19b8f) sem merge liberado pelo Jarvis e antes do fim dos portões; review reprovado (A1 'desvio 0 p.p.' na tela do T3, A2 leitura falsa) e UX ajustar. Correção em PR novo: E7.98 react-frontend (fix/105-t3-tela-sem-zero). Perguntado ao assistente quem mesclou. PR 484 aberto (coleta da causa raiz); portões E7.95 a E7.97 disparados. E7.99 revalidação do review do T11 (c620fc9b).
