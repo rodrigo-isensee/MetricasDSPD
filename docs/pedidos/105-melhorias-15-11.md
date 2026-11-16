@@ -500,6 +500,7 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 ORDEM DO DONO (2026-11-16 12:29): Foco: operacional e Acelerato (Sustentação). Apontamento e táticas fora do topo. Primeiro passo do Acelerato: ac:ref-sync (sem código), depois as decisões EI_SUST e S8. → "quero foco no operacional e acelerato"
 DECISÃO DO DONO (2026-11-16 12:34): S8 (reabertura): conta só os incidentes com o campo respondido (sim ou não); 'sem resposta' sai da conta e aparece contado no cartão; abaixo de 20 respondidos, amostra insuficiente. Substitui a regra D-10 (sem resposta = não reincidente). Versão de critério datada. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 12:36): S1 (MTTA e MTTR) mede só os chamados da escala P1 a P5 da matriz; o cartão diz isso e mostra quantos chamados de outras escalas (DSPD-*, SSSC-*) e sem prazo ficam fora. → "B" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 12:45): D5b (S9): não mexer na projeção do motivo da Pendente agora (1 de 67 chamados com motivo em 12 semanas); o cartão mostra o tempo total em pendência e uma nota de que o motivo não está sendo preenchido no Acelerato; volta quando os times preencherem. Cartão K-381 para a nota. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
