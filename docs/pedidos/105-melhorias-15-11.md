@@ -281,6 +281,7 @@
 - E7.112 (software-architect): O22: leitura do spike B5 e desenho final.
 - E7.113 (tech-lead): PR 482: conflito com a develop.
 - E7.114 (node-backend): PR 484: volta 2 (achados do QA e do review).
+- E7.115 (node-backend): O22: spike B5b corrigido.
 
 ## Decisões
 
@@ -757,3 +758,5 @@ DECISÃO DO DONO (2026-11-16 06:51): Dito ao assistente (16/11): o campo 'Causa 
 - 2026-11-16 07:00: PR 482 DIRTY contra a develop (o 481 mexeu nos mesmos arquivos); E7.113 tech-lead integra. ERRO-JARVIS: o brief do spike do O22 mandou o autor escrever o pedido de execução em pedidos-assistente; ele saiu com cabeçalho JARVIS -> ASSISTENTE e o assistente rodou antes da revisão de segurança; regra: só o Jarvis escreve pedidos ao assistente. Cópia do .env na worktree 063 apagada pelo assistente.
 - 2026-11-16 07:01: brief selado docs/briefs/105-melhorias-15-11-node-backend-51.md 65d539eda33117ddb49e145c644264d09035f5ec55d0c49a8693b146c1e6ecf6
 - 2026-11-16 07:01: E7.103: PR 484 com cobertura do server em 100% e teste pg atualizado (2c6a33ee2fa1b2572ecffe95386d9088692fa9ec). ERRO-JARVIS (repetido): dei a worktree 058 ao arquiteto do O22 (E7.112) enquanto o node-backend do 484 ainda trabalhava nela; conferi só arquivos sujos, não os agentes ativos; o autor recuperou por cherry-pick. Regra: worktree só volta à fila quando o agente dela termina. E7.114 volta 2 do 484 (QA A2 e A3, review A1 e A2) em worktree nova (065).
+- 2026-11-16 07:04: brief selado docs/briefs/105-melhorias-15-11-node-backend-52.md 82ba44ced4d22eff7ac1a39980e3eb0a48c6245801491a413c5ce46e9538c2da
+- 2026-11-16 07:04: CORREÇÃO do registro das 06:59: o spike do O22 não mediu as revisões (a lista traz só revision, user_id e replaced_at; o script comparava e contava errado); '504 revisões todas com user_id' e '0 suspeitas' não valem; as 3 contas vieram só dos comentários. E7.112: desenho final do B7 em plano-o22.md (revisões + comentários em lote; pessoa = user_id fora de ref_conta_automacao; trava até o dono confirmar a lista; 11 perguntas P1 a P11). E7.115: spike B5b corrigido, amostra 60, sem pedido de execução até a segurança revisar. PR do T10: QA reprovado (A1: qa-f6-painel.test.ts:108 e :110 sem o T10 real); espera o review para o brief único.
