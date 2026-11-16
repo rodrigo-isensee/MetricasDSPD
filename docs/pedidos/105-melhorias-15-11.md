@@ -364,6 +364,9 @@
 - E7.195 (tech-lead): K-376: abrir o PR com review e QA aprovados.
 - E7.196 (node-backend): spike dos campos: opções pela rota /customFields/{id}/allowedValues.
 - E7.197 (tech-lead): K-376: abrir o PR com review e QA aprovados.
+- E7.198 (tech-lead): PR 491: conflito com a develop.
+- E7.200 (security-engineer): segurança do spike dos campos: rota allowedValues e page.
+- E7.201 (qa-engineer): levantamento: o que falta para operacional, Acelerato e Apontamento ficarem prontos com dado real.
 
 ## Decisões
 
@@ -446,6 +449,7 @@ DECISÃO DO DONO (2026-11-16 09:13): motivos de bloqueio: o painel passa a mostr
 PERGUNTA AO DONO (2026-11-16 09:19): T10 sem amostra só com Dependência Externa → "PERGUNTA: no T10 (tempo esperando terceiros), que motivos contam como terceiro? Recomendo 11 Dependência Externa + 2 Aguardando outro setor/equipe + 9 Dependências das Áreas + 10 Dependências outro time Dev + 7 Aguardando publicação GMUD."
 DECISÃO DO DONO (2026-11-16 09:21): T10 (tempo esperando fornecedores) conta só o motivo 11 Dependência Externa; outros setores e times internos não entram. Se a amostra for menor que a regra exige, publica o aviso de amostra insuficiente; o tech-lead confirma se o corte de 20 itens vale para soma de tempo. PR 487 volta à fila depois do PR dos motivos (E7.184) e da carga. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguardando fornecedor e 11 Dependência Externa (substitui a decisão das 09:21, que era só Dependência Externa); histórico entra pelo 11. → "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 09:50): Recado do dono pelo assistente: operacional, Acelerato e apontamento na frente; táticas (FL2) saem do topo da fila até ele dizer o contrário. Também: resolva os conflitos dos merges. → "faca o jarvis focar no operacional, acelerato e apontamento."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1007,3 +1011,8 @@ DECISÃO DO DONO (2026-11-16 09:29): T10 conta os bloqueios com motivo 14 Aguard
 - 2026-11-16 09:45: entrega conferida 9680beee99c094543100c2dd0bc0388ae8368fab
 - 2026-11-16 09:46: brief selado docs/briefs/105-melhorias-15-11-tech-lead-97.md abed7d08f7bdabef0d75f12613314c20657702f553d41887d6af3804d28d7347
 - 2026-11-16 09:46: ERRO-JARVIS: mandei abrir o PR do K-376 (E7.195) sem antes rodar a conferência da entrega; o hook barrou. Conferi (9680beee) e E7.197 tech-lead abre o PR com o corpo corrigido. Melhoria de processo: conferência da entrega antes de qualquer brief de abertura de PR.
+- 2026-11-16 09:48: Fila de merge (decisão do time, sugestão do assistente): integrar a develop num PR só na vez dele, nunca a cada entrada (o 486 conflitou três vezes). PR 491 (K-376) aberto e DIRTY: integra depois do 486. Ordem: 486, 491, motivos, 490, O22.
+- 2026-11-16 09:49: brief selado docs/briefs/105-melhorias-15-11-tech-lead-98.md eb6f5fcbff89562fa74238fc6d341662d893e33f2c0b0b22e3816632a255e31a
+- 2026-11-16 09:50: brief selado docs/briefs/105-melhorias-15-11-security-engineer-24.md 24e0aeeb05923738600dab87aeb0b6159fb28b7e81d1748dcd85790a07b665a4
+- 2026-11-16 09:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-64.md f7df8f1ccda332ebe5c8fa69bb1e92ff8abf15de7809eae8e2d65e880a06ed93
+- 2026-11-16 09:51: Reordenado pelo foco do dono: merge 486, 490, motivos, O22; 491 integra (E7.198) e entra depois; 487 parado (tático, depende dos motivos). E7.201 QA levanta lacunas de operacional, Acelerato e Apontamento. E7.200 segurança da rota allowedValues (50fc7239).
