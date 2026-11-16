@@ -394,6 +394,9 @@
 - E7.226 (tech-lead): revalidação de tech-lead do PR 493 depois do merge da develop.
 - E7.227 (qa-engineer): revalidação de qa-engineer do PR 493 depois do merge da develop.
 - E7.228 (security-engineer): revalidação de security-engineer do PR 493 depois do merge da develop.
+- E7.229 (tech-lead): tech-lead dos motivos de bloqueio do BusinessMap.
+- E7.230 (qa-engineer): qa-engineer dos motivos de bloqueio do BusinessMap.
+- E7.231 (software-architect): aprovação do arquiteto da mudança incompatível de contrato dos motivos.
 
 ## Decisões
 
@@ -1104,3 +1107,7 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 - 2026-11-16 12:07: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-69.md 4b9cafe52da6852439f5ca89689818a8921cd4b4afd9d162f2d8d75df2a327ac
 - 2026-11-16 12:07: brief selado docs/briefs/105-melhorias-15-11-security-engineer-28.md d8a28af9a58cd8acc099722c9360d53792572e52cd3319f2c9214105ad03194d
 - 2026-11-16 12:07: PR 493 integrado (86591ab3): o merge juntou a versão de critério da régua (O8) com a do value_id (O14, O17) numa só, para não apagar a marca do O8. Revalidação de review E7.226, QA E7.227 e segurança E7.228. ERRO-JARVIS: o modelo de brief de integração herdou o PQ da branch do 491 (fix/105-e5-e-extensao) no brief do 493; o tech-lead conferiu a branch certa.
+- 2026-11-16 12:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-109.md 064a02e3a7728f8a482fd27d98b18b351937f25a55aebf623cc9777383f4f183
+- 2026-11-16 12:09: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-70.md 29ca55ee92d1c78aee91318c5371862b411684e891736f6b244c2f53dea3cc33
+- 2026-11-16 12:09: brief selado docs/briefs/105-melhorias-15-11-software-architect-21.md 1fcaed99f538c383055ee158425a5423e1f254fee31cceb4b527d8926a9fc4b9
+- 2026-11-16 12:09: Motivos de bloqueio com o id 14 e MOTIVOS_FORNECEDOR entregues (e0fb925f, pronto verde), cartão K-380. Portões: review E7.229, QA E7.230, arquiteto E7.231 (contrato incompatível, §5).
