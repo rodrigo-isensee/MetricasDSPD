@@ -269,6 +269,8 @@
 - E7.100 (node-backend): classe pela prioridade nativa: O6, O24, T1, T2, T4, T6 (L1a e L3).
 - E7.101 (node-backend): S11: conversão em Registro de Problema pelo campo Avaliação de Problema.
 - E7.102 (node-backend): O8 por tamanho com a régua de seis faixas por time.
+- E7.103 (node-backend): PR 484: cobertura do server e teste pg do domínio.
+- E7.104 (node-backend): O22: spike B5 e levantamento das contas de automação.
 
 ## Decisões
 
@@ -335,6 +337,9 @@ DECISÃO DO DONO (2026-11-16 06:35): Divisão P1: causa raiz de incidente contad
 DECISÃO DO DONO (2026-11-16 06:40): T3 pela opção 1 da proposta-t3.md: fatias pelo tipo de card: Produto, Habilitador (Enabler), Correção em produção, Saúde técnica e de processo (Débito técnico + Melhoria); sem comparar com acordado; setor só como filtro. → "divisao do t3 aprovada" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:40): Prioridade (plano-prioridade.md): P-1 a O24 usa a fila da prioridade Média no lugar da classe Padrão; P-3 card sem prioridade fica fora da separação, numa faixa Sem prioridade visível e contada, nunca Média por omissão; P-4 o O6 também passa à prioridade na mesma versão de critério; P-5 os 60 dias de dado limpo do SLE recomeçam na troca; P-7 T1, T2, T4 e T6 ligam já com dado real. → "2- sim faca sua recomendacao" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:41): 3: o cartão de causa raiz do BusinessMap conta Bug interno e Defeito em produção, lado a lado (se o campo só existir no Bug interno, só ele). 4: a conversão do S11 usa o campo 'Avaliação de Problema' ('Aberto' = Registro de Problema aberto), só nos fluxos do PROC, com nota no cartão e versão de critério. 5: a régua de tamanho de seis faixas dos 7 times (plano-tamanho.md, seção 2a) aprovada; faixa sem entrega mostra 'sem entregas neste tamanho'; demais times 'sem tamanho registrado'. → "3,4 e 5 faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:43): Fonte 9 de 9, Objetivo estratégico: campo novo no BusinessMap como lista de opções (objetivos do ciclo, mais 'Sem objetivo estratégico'), em iniciativas e projetos, preenchido na aprovação; o dono cria e passa o nome e as opções. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:45): Causa raiz de incidente: o campo 'Causa raiz' do fluxo de Problemas do Acelerato vira lista de opções (ou campo novo de lista); enquanto isso o cartão mostra os Problemas por 'Domínio ou sistema afetado'. Jarvis passa sugestão de opções. → "causa raiz de incidentes:A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:46): O22, contas de automação (D4): o time faz o levantamento das contas suspeitas de automação (muitas ações por dia, horário de madrugada) lendo a lista de usuários do BusinessMap; o resultado com nomes vai só ao dono para confirmar; nada de nome entra na base. → "B" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -718,3 +723,7 @@ DECISÃO DO DONO (2026-11-16 06:41): 3: o cartão de causa raiz do BusinessMap c
 - 2026-11-16 06:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-47.md 04f2c7ded51af65b34c100f06c9f877481bc8592047899368c6f00d2b6181ea8
 - 2026-11-16 06:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-48.md d95243852e2efc209a6c76c9d536cb21d08a632cde48567707fcf0ff5f89e14c
 - 2026-11-16 06:42: Consulta do fluxo de Problemas (MySQL do Acelerato, só leitura): 'Causa raiz' existe mas é TEXT (texto livre, não entra pela ADR 0020 4d); campos de lista no mesmo fluxo: Metodologia de análise, Tipo de tratativa, Resultado da verificação, Domínio ou sistema afetado (14 de 18 preenchidos); 'Avaliação de Problema' tem só 'Não aplicável e com justificativa' (13), nenhum 'Aberto'. E7.100 prioridade (node-backend), E7.101 conversão do S11, E7.102 O8 pela régua de tamanho disparados.
+- 2026-11-16 06:46: brief selado docs/briefs/105-melhorias-15-11-node-backend-49.md 359fb86d3f81b2fb87d1fa821d8d8177e5362c4f5d35bed0c95910a057c92168
+- 2026-11-16 06:46: PR 484: vermelho em testes (cobertura do server 99,9% de ramos) e banco (dominio-businessmap.pg.test.ts espera o arquivo antigo, sem campos); E7.103 node-backend corrige na mesma branch.
+- 2026-11-16 06:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-50.md a20697bd49c89200a9461974db60e5a97579ce626fc29d84c1048f82af5e2b2a
+- 2026-11-16 06:47: E7.104: node-backend faz o spike B5 do O22 (só GET) com o levantamento das contas de automação; saída com nomes só para o dono, fora do repositório; security-engineer revisa depois.
