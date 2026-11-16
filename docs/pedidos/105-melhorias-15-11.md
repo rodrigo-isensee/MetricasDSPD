@@ -1312,3 +1312,4 @@ DECISÃO DO DONO (2026-11-16 16:11): Cópia para C:\Users\rodrigo.isensee\Deskto
 - 2026-11-16 16:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-82.md 09c619a981443c2f3e359cb5419ddc008475fc56215d02bf3b1070e8641f9428
 - 2026-11-16 16:14: brief selado docs/briefs/105-melhorias-15-11-security-engineer-39.md bdb159da67a365747e76c04535f788f79cea5417ee4cef3056639e69f059bceb
 - 2026-11-16 16:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-38.md c74096b51a71b5bd3d5c8751ec3adadfe643056a573a8178a7ca94309dd8cbb4
+- 2026-11-16 16:17: Produção da VM: review, QA e segurança aprovados no head 6aa86177 (volta 3). PR pedido ao assistente (fila117). Documento de implantação e deploy/sql copiados para a pasta Fontes do dono (decisão A).
