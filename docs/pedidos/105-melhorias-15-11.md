@@ -532,6 +532,10 @@
 - E7.366 (tech-lead): EI_SUST: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
 - E7.367 (tech-lead): O27: integrar a develop e resolver o conflito do CHANGELOG (PR 509).
 - E7.368 (react-frontend): K-391, volta 1: e2e com a frase antiga e teste dos motivos.
+- E7.369 (tech-lead): K-392: abrir o PR.
+- E7.370 (devops-engineer): Fila de testes com duas vagas (decisão do dono).
+- E7.371 (tech-lead): tech-lead da tela do O27.
+- E7.372 (qa-engineer): qa-engineer da tela do O27.
 
 ## Decisões
 
@@ -646,6 +650,7 @@ PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assis
 DECISÃO DO DONO (2026-11-16 20:29): Promoção da primeira versão: A = o assistente abre o PR da release/105-vm-homolog (cfc43624, árvore igual à develop c829e4f0, conflitos do T10 resolvidos pelo lado da develop) para a homolog e mescla com merge commit, com autorização do dono; B = os quatro pareceres de novo sobre a release inteira. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 20:29): Lido como: o assistente mescla na develop e na homolog, sem esperar nova confirmação do dono, cada PR com os portões aprovados e o CI verde. A main continua do dono (regra inviolável do CLAUDE.md: nenhum agente mescla na main). → "voce e o assistente pode mesclar tudo"
 DECISÃO DO DONO (2026-11-16 20:30): Confirmação da leitura de 'voce e o assistente pode mesclar tudo': o assistente mescla na develop e na homolog sem nova confirmação, com portões aprovados e CI verde; a main continua do dono. → "isso" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois pnpm run pronto ao mesmo tempo (devops, com review e QA); o test:pg segue com uma vaga até o K-392 entrar; não aumenta o número de agentes. A estação (16 núcleos, 17 GB) fica livre para o time. → "isso" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1502,3 +1507,10 @@ DECISÃO DO DONO (2026-11-16 20:30): Confirmação da leitura de 'voce e o assis
 - 2026-11-16 20:30: Mesclados na develop pelo assistente: #504 (K-383) 76989022 e #508 (K-388) ab12a37f. K-392: review revalidado aprovado (0737ff7a); falta a segurança. K-391: QA reprovou (e2e tatico-011-lote2.spec.ts:139 com a frase antiga); review em curso.
 - 2026-11-16 20:32: brief selado docs/briefs/105-melhorias-15-11-react-frontend-41.md 111d6d057484893e7962bd031ce5f752d135a6d7041de140f56f9598ea0b79a2
 - 2026-11-16 20:32: K-391: review também reprovou pelo e2e TT-04 (tatico-011-lote2.spec.ts:139); volta única E7.368 ao react-frontend. Achado: o projeto chromium-api do e2e não roda na CI nem no gate (vira cartão).
+- 2026-11-16 20:35: brief selado docs/briefs/105-melhorias-15-11-tech-lead-167.md f35688aa4f1ad4a0a3f3e52f02a41d8082395f08cf86c69e188ca228b6758f28
+- 2026-11-16 20:37: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-26.md da170c59df3657077a801c7151655a95743934a97b2c2385ce9fffa3b8549a3d
+- 2026-11-16 20:38: entrega conferida 7835c4c471ddb34050970b0fcf53cd4b4ea7770e
+- 2026-11-16 20:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-168.md 997058b3d3b6aa2244b7a80ed1145d57828812465dfc80a6a7e10b6fce6a3828
+- 2026-11-16 20:38: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-101.md 9ceb755141aa3cc014529e5dd002f762b481005f6e3c6e7a5218a7d598af6d73
+- 2026-11-16 20:39: brief selado docs/briefs/105-melhorias-15-11-tech-lead-169.md 472b3468e20b2727f77b97fa05c5c4f9d0feb678707b5c45ab9080e014c48453
+- 2026-11-16 20:39: Duas vagas na fila de testes (E7.370, devops) por decisão do dono. K-392: segurança aprovada (da17e22c); tech-lead abre o PR (E7.369). O27: conflito resolvido (7835c4c4, entrega conferida); review e QA revalidam o delta (E7.371, E7.372).
