@@ -1403,3 +1403,4 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-92.md dca187193d83b8e35f13828dd39ed15b90bedb34d94781d0723bcb5788febf72
 - 2026-11-16 18:42: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-93.md dca187193d83b8e35f13828dd39ed15b90bedb34d94781d0723bcb5788febf72
 - 2026-11-16 18:45: PR #502 (produção da VM) mesclado na develop pelo assistente: squash 312a0152 (21:31Z). PR #506 (T10 na develop) aberto pelo assistente, CI rodando. EI_SUST: QA revalidado aprovado (a88e1398) no head bb0b770b.
+- 2026-11-16 18:46: EI_SUST: review revalidado aprovado (3e1377a0, ponta 25a82348) no head bb0b770b; #505 pronto para o merge do assistente (fila125).
