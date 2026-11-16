@@ -233,6 +233,7 @@
 - E7.64 (node-backend): T11 sazonalidade com dado real.
 - E7.65 (node-backend): PR 481: openapi desatualizado.
 - E7.66 (software-architect): proposta de divisão do T3 pelo que o BusinessMap tem.
+- E7.67 (tech-lead): versiona o parecer de UX do O26 no PR 480.
 
 ## Decisões
 
@@ -598,3 +599,5 @@ DECISÃO DO DONO (2026-11-16 05:44): D-T2: o time propõe o prazo de referência
 - 2026-11-16 05:42: PR 479: review, QA, devops e segurança aprovados (código b49f5254); head final e7308ee49ea28d31e57e56d017d1227fd16952b5 só com pareceres; conferência de entrega não se aplica (upgrade do dono, sem brief de código): merge liberado pela regra 27a (CI verde + portões aprovados no mesmo código). PR 480: review aprovado (5a094278), UX aprovado (parecer na 056d, sem commit), QA em curso. PR 481: openapi desatualizado, node-backend corrigindo (E7.65).
 - 2026-11-16 05:42: brief selado docs/briefs/105-melhorias-15-11-software-architect-6.md e9738c9fbbeae367068db7b7afd11df2f91e482bead0f4c9e164716ec9458162
 - 2026-11-16 05:43: E7.63: plano da prioridade em /home/rodrigoisensee/pedidos-assistente/plano-prioridade.md: reaproveita a coluna severidade (priority já projetado para todo card, com histórico em dim_card_versao), versão de critério 105:classe-pela-prioridade para O6, O24, T1, T2, T4, T6; lotes L0 consulta (pedida ao assistente), L1a/L1b, L2 reprojeção, L3 ligar, L4 limpeza das etiquetas. Perguntas ao dono P-1 a P-6 pendentes, depois da consulta.
+- 2026-11-16 05:45: brief selado docs/briefs/105-melhorias-15-11-tech-lead-62.md 756e167e0e72a14b4af61a66d56135567a612de4d0a3c4727b92eaa0c35eaf58
+- 2026-11-16 05:45: PR 480: QA aprovado (ce476956; mutantes mortos). Review, QA e UX aprovados no código 97d972c2; tech-lead versiona o parecer de UX (E7.67) e devolve o head para o merge. Worktree 052e tem 17 arquivos staged de feature/083-pre-push-lint (trabalho antigo; não mexer).
