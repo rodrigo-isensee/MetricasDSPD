@@ -412,6 +412,10 @@
 - E7.245 (devops-engineer): lacunas de implantação que valem em qualquer VM: variável do Apontamento, runbook e agendamento das referências.
 - E7.246 (devops-engineer): lista do que pedir à infraestrutura e scripts SQL das migrações para a VM.
 - E7.247 (tech-lead): PR 491: conflito com a develop.
+- E7.248 (tech-lead): tech-lead do pacote de implantação na VM.
+- E7.249 (security-engineer): security-engineer do pacote de implantação na VM.
+- E7.250 (tech-lead): revalidação de tech-lead dos motivos de bloqueio.
+- E7.251 (qa-engineer): revalidação de qa-engineer dos motivos de bloqueio.
 
 ## Decisões
 
@@ -514,6 +518,7 @@ ORDEM DO DONO (2026-11-16 12:51): Terminar operacional, Acelerato e Apontamento;
 DECISÃO DO DONO (2026-11-16 12:53): Implantação na VM da empresa: a versão sobe inteira (sem desligar abas); Operacional, Apontamento e Acelerato são o que será usado. O time prepara o documento com variáveis de ambiente (só nomes), comandos de produção e homologação e tecnologia base; o dono envia ao git da empresa. → "1" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 13:06): VM: A, a empresa fornece banco e HTTPS; o time prepara a lista completa do que pedir à infraestrutura (VM, PostgreSQL 17, domínio e HTTPS, rede para BusinessMap e Acelerato, acessos de leitura, agendamento, monitoramento). → "sim, mas vamos pedir tud oque precisa" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 13:07): Como o banco da VM é da empresa: gerar os scripts SQL das migrações para o DBA aplicar (um por migração e um consolidado, por comando reprodutível) e documentar as duas formas (db:migrate ou SQL pelo DBA). E7.246 devops, com a lista do que pedir à infraestrutura. → "e criar as migrationhs"
+DECISÃO DO DONO (2026-11-16 13:10): PR 491 (E5, tático): depois de resolvido o conflito, entra na develop logo, antes que conflite de novo. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1168,3 +1173,8 @@ ORDEM DO DONO (2026-11-16 13:07): Como o banco da VM é da empresa: gerar os scr
 - 2026-11-16 13:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-10.md d354315fb21c65881af6f014d7c7218ac8c87338cb51cd07d432962b7841b0fb
 - 2026-11-16 13:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-111.md 1078f93743c4c8d8c87900a2c6da690cae5197781a6265066b0ab5856ed5dcff
 - 2026-11-16 13:08: PR 491 DIRTY de novo depois dos merges 490, 492 e 493 (estava segurado por ser tático, e pela regra de integrar só na vez). O dono perguntou por que não foi resolvido: E7.247 tech-lead integra agora.
+- 2026-11-16 13:12: brief selado docs/briefs/105-melhorias-15-11-tech-lead-112.md e8468d90e22552d4fab03999dd3e32b7bc5183fc54423815e0f601ca7b93c4f9
+- 2026-11-16 13:12: brief selado docs/briefs/105-melhorias-15-11-security-engineer-30.md b3bd8b96841eccf1c8d7bf0057e398a7a66533903b76399a828e8d9dba48523e
+- 2026-11-16 13:13: brief selado docs/briefs/105-melhorias-15-11-tech-lead-113.md 314c820ba459a1b9b38ea212209fff2daa805e1ca437b6a9c351cce156fabd59
+- 2026-11-16 13:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-72.md 5318347801a1665324d048756f49679e26b39a1e5517394031300f9df445a6e7
+- 2026-11-16 13:14: 491 integrado (7313f4fc, só comum.ts em conflito, código do item igual) e liberado ao assistente (fila99), que confirma com o dono. Pacote da VM (b0552e47: documento, pedido à infraestrutura, deploy/sql com 43 arquivos por pnpm run db:sql): review E7.248 e segurança E7.249. Motivos volta 2 (89e421e4): revalidação de review E7.250 e QA E7.251 (regrava o hash). ERRO-JARVIS: escolhi a worktree 041 para o review dos motivos com o devops trabalhando nela; trocado para 069 antes de lançar.
