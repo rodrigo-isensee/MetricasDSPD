@@ -398,6 +398,9 @@
 - E7.230 (qa-engineer): qa-engineer dos motivos de bloqueio do BusinessMap.
 - E7.231 (software-architect): aprovação do arquiteto da mudança incompatível de contrato dos motivos.
 - E7.232 (node-backend): motivos de bloqueio: volta 2 (review, QA e condição do arquiteto).
+- E7.233 (tech-lead): tech-lead do O12 pela responsabilidade do atraso.
+- E7.234 (qa-engineer): qa-engineer do O12 pela responsabilidade do atraso.
+- E7.235 (security-engineer): security-engineer do O12 pela responsabilidade do atraso.
 
 ## Decisões
 
@@ -1116,3 +1119,7 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 - 2026-11-16 12:14: PR 493: review, QA e segurança aprovados em 86591ab3; head 7ea430ea só com pareceres; merge e carga da causa raiz e origem liberados ao assistente (fila88, regra 27a).
 - 2026-11-16 12:22: brief selado docs/briefs/105-melhorias-15-11-node-backend-74.md b12fcc3cee70487f5ba33b43e9ecc4cd15a39202d5a8b5fb8548905c357f8440
 - 2026-11-16 12:22: Motivos (e0fb925f): review e QA reprovaram (teste pg com 370, hash da base mock, textos sem o id 14); tech-lead ratificou o contrato incompatível. Volta 2 E7.232 node-backend com os textos, o teste pg, A6, A7 e a decisão do arquiteto versionada; hash fica com o QA na revalidação.
+- 2026-11-16 12:28: brief selado docs/briefs/105-melhorias-15-11-tech-lead-110.md 46feb8713a058b24aeed131aa0b84857bc9d1b26bf6c55c5a4e9ee0bee2c1b92
+- 2026-11-16 12:28: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-71.md 9f3108d4f22c4b6c4b8adcb310ed4582edd9e640c3f93d32844f21239f8063a0
+- 2026-11-16 12:28: brief selado docs/briefs/105-melhorias-15-11-security-engineer-29.md 4a7dc5f6bf89adc25132929d810577a34c50dca9c96ab12f1be42415c5a1e15c
+- 2026-11-16 12:28: O12 entregue (27453898, pronto verde): campo 51 pelo value_id, interruptor ligado, motivo com início em 16/11/2026 até haver vencido classificado. Portões: review E7.233, QA E7.234, segurança E7.235. Pergunta ao dono pendente: rodar já o ac:ref-sync do Acelerato (A recomendada) ou depois do operacional.
