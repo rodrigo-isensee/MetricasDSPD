@@ -271,6 +271,13 @@
 - E7.102 (node-backend): O8 por tamanho com a régua de seis faixas por time.
 - E7.103 (node-backend): PR 484: cobertura do server e teste pg do domínio.
 - E7.104 (node-backend): O22: spike B5 e levantamento das contas de automação.
+- E7.105 (qa-engineer): revalidação do QA do T11 (volta 1).
+- E7.106 (tech-lead): tech-lead do S11 conversão (3b9ead50).
+- E7.107 (qa-engineer): qa-engineer do S11 conversão (3b9ead50).
+- E7.108 (ux-designer): ux-designer do S11 conversão (3b9ead50).
+- E7.109 (tech-lead): tech-lead do T10 (a2e59daa).
+- E7.110 (qa-engineer): qa-engineer do T10 (a2e59daa).
+- E7.111 (ux-designer): ux-designer do T10 (a2e59daa).
 
 ## Decisões
 
@@ -340,6 +347,7 @@ DECISÃO DO DONO (2026-11-16 06:41): 3: o cartão de causa raiz do BusinessMap c
 DECISÃO DO DONO (2026-11-16 06:43): Fonte 9 de 9, Objetivo estratégico: campo novo no BusinessMap como lista de opções (objetivos do ciclo, mais 'Sem objetivo estratégico'), em iniciativas e projetos, preenchido na aprovação; o dono cria e passa o nome e as opções. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:45): Causa raiz de incidente: o campo 'Causa raiz' do fluxo de Problemas do Acelerato vira lista de opções (ou campo novo de lista); enquanto isso o cartão mostra os Problemas por 'Domínio ou sistema afetado'. Jarvis passa sugestão de opções. → "causa raiz de incidentes:A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:46): O22, contas de automação (D4): o time faz o levantamento das contas suspeitas de automação (muitas ações por dia, horário de madrugada) lendo a lista de usuários do BusinessMap; o resultado com nomes vai só ao dono para confirmar; nada de nome entra na base. → "B" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:51): Dito ao assistente (16/11): o campo 'Causa raiz' do fluxo de Problemas do Acelerato fica texto livre; substitui o 'A' anterior. A causa raiz de incidente fica sem dado real com motivo definitivo (registrada em texto livre no Acelerato, não contabilizada), sem data de virada; a causa raiz de bug interno segue pelo campo 48 do BusinessMap (PR 484). → "Deixa como texto" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -727,3 +735,16 @@ DECISÃO DO DONO (2026-11-16 06:46): O22, contas de automação (D4): o time faz
 - 2026-11-16 06:46: PR 484: vermelho em testes (cobertura do server 99,9% de ramos) e banco (dominio-businessmap.pg.test.ts espera o arquivo antigo, sem campos); E7.103 node-backend corrige na mesma branch.
 - 2026-11-16 06:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-50.md a20697bd49c89200a9461974db60e5a97579ce626fc29d84c1048f82af5e2b2a
 - 2026-11-16 06:47: E7.104: node-backend faz o spike B5 do O22 (só GET) com o levantamento das contas de automação; saída com nomes só para o dono, fora do repositório; security-engineer revisa depois.
+- 2026-11-16 06:47: PR 483 (T9): QA reprovado (ee5978e5; A1 bloqueante: falta teste da fronteira frente criada no mesmo instante do início; A2 recomendado: e5.ts:36 lê adicionado_apos_inicio_pai, vira cartão). Espera o review para o brief único junto com as ressalvas da UX.
+- 2026-11-16 06:50: PR 484: QA reprovado (06551f5f): A1 teste pg desatualizado (já em correção E7.103); A2 recomendado: mutante da descrição de Outros vazando pelo fallback via comment sobrevive (falta teste); A3 comentário dominio-businessmap.ts:33 cita O15; arquivo do bug docs/qa/bugs/105-001 ficou sem commit na worktree do QA (041b). A2 e A3 vão na próxima volta do autor.
+- 2026-11-16 06:53: entrega conferida 4dcd96a63dcb186a92c0a6007dd9a53d92869027
+- 2026-11-16 06:54: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-46.md 225d5a1295aed12d7f8032593c096c30ecd5f97fc85d4b0870a4ec2199fa877c
+- 2026-11-16 06:54: entrega conferida 3b9ead5097ab321a2cb566febd0715f3ebe9de2a
+- 2026-11-16 06:55: brief selado docs/briefs/105-melhorias-15-11-tech-lead-70.md a7a3811aab6860cf75a9833e9f079eeeb75bec4c5c6eb81ea948924903d6e2f6
+- 2026-11-16 06:55: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-47.md c3280517f8bed87cdd4f2979edbcd4656cd48f54a97ac85203275d3a3d7b8b96
+- 2026-11-16 06:56: brief selado docs/briefs/105-melhorias-15-11-ux-designer-19.md 31ed27946f50d0bd41b3fe585558cf3eafed8d550d31dd29c23e2ae6a282127c
+- 2026-11-16 06:56: entrega conferida a2e59daa65009fee8eae3254eab3199433421e08
+- 2026-11-16 06:57: brief selado docs/briefs/105-melhorias-15-11-tech-lead-71.md 323efa85e3cd269920361d9bf79e020d95bc669c4f47b954616d59eb3da0c4a5
+- 2026-11-16 06:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-48.md b6e9681b59049e4fe84eb6760dc91bed9cd8290932c1df820c3378f18451d38f
+- 2026-11-16 06:57: brief selado docs/briefs/105-melhorias-15-11-ux-designer-20.md 6bba366f8c5eeb184f422c0d1fe43bdb40e89fbba8c99caae4b666f719f75b01
+- 2026-11-16 06:58: PR 482 (T11): review e QA revalidados e aprovados; forge-check pr aprovado no head 8982ef0d36e9379eed369f1e20f75f32eedd5f45; merge liberado ao assistente (update-branch antes). PR 485 aberto (S11 conversão, 3b9ead50); UX aprovado com ressalvas (3 médios de texto). Portões do T10 disparados (E7.109 a E7.111). Spike do O22 rodado pelo assistente antes da revisão de segurança prevista (só GET; saída com nomes só ao dono); ERRO-JARVIS: o brief do spike mandou o autor escrever o pedido de execução em pedidos-assistente, que o assistente leu como ordem; o pedido de execução é do Jarvis.
