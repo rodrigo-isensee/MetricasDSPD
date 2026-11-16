@@ -397,6 +397,7 @@
 - E7.229 (tech-lead): tech-lead dos motivos de bloqueio do BusinessMap.
 - E7.230 (qa-engineer): qa-engineer dos motivos de bloqueio do BusinessMap.
 - E7.231 (software-architect): aprovação do arquiteto da mudança incompatível de contrato dos motivos.
+- E7.232 (node-backend): motivos de bloqueio: volta 2 (review, QA e condição do arquiteto).
 
 ## Decisões
 
@@ -1113,3 +1114,5 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 - 2026-11-16 12:09: Motivos de bloqueio com o id 14 e MOTIVOS_FORNECEDOR entregues (e0fb925f, pronto verde), cartão K-380. Portões: review E7.229, QA E7.230, arquiteto E7.231 (contrato incompatível, §5).
 - 2026-11-16 12:11: Arquiteto (E7.231) aprova a incompatibilidade do enum de motivo (O2, BLOQUEADOS, O19) sem /api/v2 e com convivência zero, condicionada a corrigir três textos que ainda dizem 10 motivos e fornecedor só Dependência Externa (criterios.ts:142, briefing:137, CHANGELOG:9); decisão em docs/architecture/decisoes/105-motivos-bm-contrato.md (worktree 069, a versionar). T10 real hoje agrupa pelo campo fornecedor: pela decisão do dono (T10 A, 09:30) ele deve contar pelos motivos 14 e 11; isso fica no PR 487 (tático, segurado), não é pergunta nova.
 - 2026-11-16 12:14: PR 493: review, QA e segurança aprovados em 86591ab3; head 7ea430ea só com pareceres; merge e carga da causa raiz e origem liberados ao assistente (fila88, regra 27a).
+- 2026-11-16 12:22: brief selado docs/briefs/105-melhorias-15-11-node-backend-74.md b12fcc3cee70487f5ba33b43e9ecc4cd15a39202d5a8b5fb8548905c357f8440
+- 2026-11-16 12:22: Motivos (e0fb925f): review e QA reprovaram (teste pg com 370, hash da base mock, textos sem o id 14); tech-lead ratificou o contrato incompatível. Volta 2 E7.232 node-backend com os textos, o teste pg, A6, A7 e a decisão do arquiteto versionada; hash fica com o QA na revalidação.
