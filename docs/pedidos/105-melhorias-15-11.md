@@ -1338,3 +1338,4 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:13: entrega conferida 6dcd705e17cda5e56a1a9678872d15aaea854d20
 - 2026-11-16 17:14: brief selado docs/briefs/105-melhorias-15-11-tech-lead-140.md 8a14c36d4d82f4921c8b19cc6473b41e4a333af8fc1383ce684b1918119672de
 - 2026-11-16 17:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-84.md 88f6968d3d5340eff64181ff6d336e749cfdd235099fd1c83394bac53cc9c0e1
+- 2026-11-16 17:30: S8: review (988c0c2b) e QA (c4f01dfe) aprovados no head 6dcd705e; PR pedido ao assistente (fila122). ERRO-JARVIS: chamei o S8 de tempo de primeira resposta no brief e ao dono; é a taxa de reabertura (decisão S8 A); corrigido ao dono.
