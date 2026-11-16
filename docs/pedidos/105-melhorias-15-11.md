@@ -405,6 +405,7 @@
 - E7.237 (node-backend): S8 conta só incidentes com o campo de reincidência respondido (decisão A do dono).
 - E7.238 (node-backend): S1 mede só a escala P1 a P5 e diz quantos chamados ficam fora (decisão B do dono).
 - E7.239 (software-architect): D5b: SQL das três leituras R1.
+- E7.240 (node-backend): O12: volta 1 (versão de critério do domínio e teste do interruptor) com a develop junta.
 
 ## Decisões
 
@@ -1139,3 +1140,5 @@ DECISÃO DO DONO (2026-11-16 12:36): S1 (MTTA e MTTR) mede só os chamados da es
 - 2026-11-16 12:36: E7.238 node-backend: S1 só escala P1 a P5 com a contagem de fora (feature/105-s1-escala-p1-p5). Plano do D5b (worktree 052h, docs/analises/105-plano-d5b.md): só falta a projeção do motivo da Pendente (projetor.ts:102 grava nulo); R1 de leitura pedida ao assistente (fila91) antes da pergunta P-D5b-1 ao dono.
 - 2026-11-16 12:38: brief selado docs/briefs/105-melhorias-15-11-software-architect-23.md 4382c51cb68aad9b27ea4eac8ea516eb39d2cdfcab9a114485d9fb9db94db023
 - 2026-11-16 12:40: O12: segurança (E7.235) e QA (E7.234) aprovados; review em curso. Segurança A1: a versão de critério do arquivo de domínio no O12 ficou com afeta vazio; na junção com a develop tem de manter O8, O14 e O17. D5b: SQL das três leituras R1 no plano (E7.239); fila93 ao assistente.
+- 2026-11-16 12:42: brief selado docs/briefs/105-melhorias-15-11-node-backend-77.md be8c1cb70d495a628e01c1066cbdd350b6f63851baf49f3a6618940e3afee35a
+- 2026-11-16 12:43: O12: review reprovou (A1 versão de critério com afeta vazio, A2 teste do interruptor); volta E7.240 com a develop junta (afeta O8, O14, O17 mantido). D5b R1 na base real: 67 chamados fechados com Pendente em 12 semanas; só 1 com motivo; pelo critério de parada do plano o L1 não vale. Pergunta ao dono P-D5b-1. S8: o pedido 066 já contava só respondidos; o delta do E7.237 é a contagem de sem resposta no cartão e a versão datada.
