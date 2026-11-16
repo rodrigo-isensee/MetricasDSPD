@@ -380,6 +380,9 @@
 - E7.212 (node-backend): spike dos campos: incluir o campo 51 (Responsabilidade do Atraso) no catálogo.
 - E7.213 (security-engineer): segurança do spike dos campos: campo 51.
 - E7.214 (node-backend): O12: responsabilidade do atraso pelo campo 51 (value_id).
+- E7.215 (tech-lead): tech-lead do B7b do O22.
+- E7.216 (qa-engineer): qa-engineer do B7b do O22.
+- E7.217 (security-engineer): security-engineer do B7b do O22.
 
 ## Decisões
 
@@ -1056,3 +1059,7 @@ ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito 
 - 2026-11-16 10:38: Spike rodada 4: campo 51 Responsabilidade do Atraso com 3 opções (137 Interno, 138 Solicitante, 139 Terceiro), iguais ao domínio RESPONSABILIDADES_ATRASO do contrato; 0 cards preenchidos. Próximo do O12, depois do merge dos campos pelo value_id: coletar o 51 pelo value_id em responsabilidade_atraso e ligar o interruptor, com data de início. Review do 490 reprovado só por e2e desatualizado (A6 texto da faixa, A7 aviso de mínimo no T4).
 - 2026-11-16 10:39: brief selado docs/briefs/105-melhorias-15-11-node-backend-72.md 812600f119d2ad710ea33b8642afff0225992b8886e3fb279373ac29f4ecd86b
 - 2026-11-16 10:39: E7.214 node-backend: O12 pela responsabilidade do atraso (campo 51 por value_id), em feature/105-o12-responsabilidade, empilhada na dos campos pelo value_id.
+- 2026-11-16 10:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-102.md 4546b6c99f038148ec0486adf1798974daa01c8338258207175708cd37db5ea5
+- 2026-11-16 10:42: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-67.md d73780034560950ef36440b15d1dec89dfdaddfa73b8026fe0581d24be21809c
+- 2026-11-16 10:42: brief selado docs/briefs/105-melhorias-15-11-security-engineer-27.md 3bf389e3f9154041f4ddb5e28d648369a0f75a34782caf0a71c8b98b98aaf320
+- 2026-11-16 10:42: O22 B7b entregue (60b2493c, pronto verde): migração 0039, projetor, bm:carga-toque com --amostra, incremental com teto 150. Portões: review E7.215, QA E7.216, segurança E7.217 (inclui se a amostra pode rodar na base real). Portão de carga (50 cards) depois da segurança, pelo assistente.
