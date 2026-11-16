@@ -390,6 +390,7 @@
 - E7.222 (tech-lead): revalidação do review do PR 490 (A6 e A7 do e2e).
 - E7.223 (tech-lead): revalidação de tech-lead dos campos pelo value_id.
 - E7.224 (qa-engineer): revalidação de qa-engineer dos campos pelo value_id.
+- E7.225 (tech-lead): PR 493: conflito com a develop.
 
 ## Decisões
 
@@ -1093,3 +1094,6 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 - 2026-11-16 11:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-106.md 9c6cddede598e726bc6a5115f6be5be72b59385fcc3151a80a4d1af79fa30f15
 - 2026-11-16 11:42: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-68.md 3750a026d1bed3fcc419967356d53c857f08b6407bcd63ecd5316373ba836dd3
 - 2026-11-16 11:42: PR 492 (O22 coleta e base) mesclado (ca444bfd); carga do passado só depois da main. Campos pelo value_id: volta 1 entregue (2ddd243d), revalidação de review E7.223 e QA E7.224. Testes completos dos desenvolvedores em fila pela trava única da suíte (R-TETO).
+- 2026-11-16 11:58: Campos pelo value_id: review (E7.223) e QA (E7.224) aprovados na volta (2ddd243d), segurança já aprovada; PR pedido ao assistente (fila87).
+- 2026-11-16 12:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-107.md 5762294ac580c5336956558d87bc61f5f95984aeffa8851f0350cb75567c6efb
+- 2026-11-16 12:00: PR 493 (campos pelo value_id) aberto e DIRTY: conflitos só em CHANGELOG e docs; E7.225 tech-lead integra.
