@@ -408,6 +408,7 @@
 - E7.240 (node-backend): O12: volta 1 (versão de critério do domínio e teste do interruptor) com a develop junta.
 - E7.241 (software-architect): proposta de cálculo da espera invisível da Sustentação (EI_SUST).
 - E7.243 (node-backend): EI_SUST (espera invisível da Sustentação) com dado real pela opção 2 da proposta.
+- E7.244 (devops-engineer): documento de implantação na VM da empresa: variáveis, comandos e tecnologia.
 
 ## Decisões
 
@@ -507,6 +508,7 @@ DECISÃO DO DONO (2026-11-16 12:48): Promover já para a homolog o que está na 
 DECISÃO DO DONO (2026-11-16 12:50): EI_SUST P-EI-1: opção 2 da proposta: tempo do cliente = soma do tempo em todas as etapas; tempo do time = total menos as esperas decididas na D5a (as que pausam o SLA do S1). → "B" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 12:51): EI_SUST P-EI-2: as etapas finais (Concluído, Encerramento, Causa Raiz, Revisão) ficam fora das duas visões, contadas. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 12:51): Terminar operacional, Acelerato e Apontamento; menos perguntas. Suposição (recomendação do arquiteto, o dono pode reverter): P-EI-3 a fila inicial conta como espera invisível. Apontamento: manter os valores provisórios de 16 h e dos limiares de achado (já no código) como suposição; foco no ambiente (migração 0034, coleta, calendário). → "foque no que pedi, acabar operacional,acelerato e apontamentos"
+DECISÃO DO DONO (2026-11-16 12:53): Implantação na VM da empresa: a versão sobe inteira (sem desligar abas); Operacional, Apontamento e Acelerato são o que será usado. O time prepara o documento com variáveis de ambiente (só nomes), comandos de produção e homologação e tecnologia base; o dono envia ao git da empresa. → "1" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1153,3 +1155,5 @@ ORDEM DO DONO (2026-11-16 12:51): Terminar operacional, Acelerato e Apontamento;
 - 2026-11-16 12:49: Release leva 1: o gerador de brief recusa a promoção develop para homolog (classe C pelo diff inteiro, sem conferência no head); a promoção vai pelo assistente (fila94: PR develop para homolog com merge commit depois do portão verde; PR homolog para main só aberto, o dono mescla). Proposta do EI_SUST pelo arquiteto (worktree 052h, docs/analises/105-proposta-ei-sust.md): 3 regras, recomendada a 2; achado: o de-para de etapas do Acelerato só conhece 11 das 44 etapas reais.
 - 2026-11-16 12:51: brief selado docs/briefs/105-melhorias-15-11-node-backend-78.md 10d8c76d55bf1ddc97720c192c1fcebae852abce84406614756c122883b7da9d
 - 2026-11-16 12:51: E7.243 node-backend: EI_SUST pela opção 2 (feature/105-ei-sust). PR 494 develop para homolog aberto pelo assistente; ele não mescla na homolog sem o dono confirmar (regra de ontem: a homolog é do tech-lead), já perguntou. fila95: leitura do ambiente do Apontamento (0034, coleta, calendário, variável).
+- 2026-11-16 12:53: Apontamento no ambiente local: 0034 aplicada (ctl_apontamento_cobertura com 10 linhas), 7 coletas com sucesso (última 15/11), ref_feriado com 52 linhas até 2026-12-25 (12 feriados nas 12 semanas), PG_APONTAMENTO_URL existe. Falta só a coleta de hoje: fila96 bm:apontamento.
+- 2026-11-16 12:54: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-8.md 94492f630e2d74034dc269ed8714c134a3c35b2928639edc986a7772491652e2
