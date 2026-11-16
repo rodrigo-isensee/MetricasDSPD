@@ -386,6 +386,7 @@
 - E7.218 (node-backend): O27 causa raiz dos bugs: lotes L1 (contrato e biblioteca) e L2 (serviço).
 - E7.219 (ux-designer): O27 causa raiz dos bugs: especificação curta do cartão (L3).
 - E7.220 (tech-lead): PR 491: conflito com a develop.
+- E7.221 (tech-lead): O22 (coleta B7a e base B7b): juntar a develop e preparar o PR.
 
 ## Decisões
 
@@ -1076,3 +1077,5 @@ ORDEM DO DONO (2026-11-16 10:55): 490 está UNSTABLE (sem conflito; e2e desatual
 - 2026-11-16 10:54: brief selado docs/briefs/105-melhorias-15-11-ux-designer-29.md d9620c554a73b4b5bd2bd351c425810479c1d4aef5747fa12107130f7f227a89
 - 2026-11-16 10:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-103.md d21210de8004cc381bd2fb4c1af0f9c9f14ea45900985bc67cc1f8f7961d183b
 - 2026-11-16 10:55: O27 com D1 a D5: E7.218 node-backend (L1 e L2) e E7.219 UX (especificação), em feature/105-cartao-causa-raiz-bug empilhada nos campos pelo value_id. B7b do O22: segurança aprovada com condições para a amostra; fila80 para o assistente rodar o portão de carga em 50 cards.
+- 2026-11-16 10:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-104.md c21627c889015fd20fb33e997f49986eb236e294cda11f43e15d55127c05691e
+- 2026-11-16 10:58: O22 B7b: review, QA e segurança aprovados (868b1c9c). Entrega não cumpre só por base fora do fluxo (branch empilhada na coleta). E7.221 tech-lead junta a develop antes do PR. Na worktree 058 havia remoção solta, não commitada, dos três pareceres do B7b; desfeita pelo Jarvis (git restore) para não ir num commit. UX do O27 pronta; pergunta ao dono: Não é bug pode receber o destaque das 3 maiores.
