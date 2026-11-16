@@ -1331,3 +1331,4 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 16:49: entrega conferida e8258656916af7598f418e6354e1959f8c70a220
 - 2026-11-16 16:49: brief selado docs/briefs/105-melhorias-15-11-tech-lead-139.md 227706c71fa695ab8c93ab5612fb257eae9fdec646c2d4fa6e42a17011e3e832
 - 2026-11-16 16:50: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-83.md 5d83c5ddc810722048d3d35d7bc19aed098153846bc37ecffb6662cb8de85d2a
+- 2026-11-16 16:57: PR #502 (produção da VM) aberto pelo tech-lead; forge-check pr aprovado no head 4fa83c20, CI verde e CLEAN. O hook parecer recusou o merge por prazo (8 s contra 13,8 s do forge-check pr): defeito da fábrica (K-390), não portão. Merge pedido ao assistente (fila119).
