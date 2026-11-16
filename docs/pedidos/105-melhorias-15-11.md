@@ -318,6 +318,8 @@
 - E7.149 (tech-lead): tech-lead de fix/105-o17-motivo-e-limite.
 - E7.150 (qa-engineer): qa-engineer de fix/105-o17-motivo-e-limite.
 - E7.151 (ux-designer): ux-designer do motivo do O17.
+- E7.152 (tech-lead): revalidação de tech-lead do merge do PR 483.
+- E7.153 (qa-engineer): revalidação de qa-engineer do merge do PR 483.
 
 ## Decisões
 
@@ -855,3 +857,7 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:53: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-55.md 2892a98c8c77b84c9b66ffc6d318b6d57f38ff9c95a99004a3e7f9782914f926
 - 2026-11-16 07:53: brief selado docs/briefs/105-melhorias-15-11-ux-designer-24.md 0257d6c8f823b2271a0207ecb251ac12c5e7622d646d7d120c33813cdc58c674
 - 2026-11-16 07:53: E7.124 entregue (e046134d1131028f392d415a64074d41ee4828d3: motivo definitivo da causa raiz de incidente e prova do limite nulo; conferência não cumpriu só por escopo); PR pedido; portões E7.149 a E7.151. PR 488 (tela do T3): QA aprovado (e22eff63).
+- 2026-11-16 07:53: brief selado docs/briefs/105-melhorias-15-11-tech-lead-84.md 4ddb4c5bc71a06ae6c0b0c860d2e053a5494353090a81d7a5e0401c82f05f2e5
+- 2026-11-16 07:54: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-56.md cdf80d7873da0a0a9f062af0b3b3469b5f3fd11d8c14dffed6bd7af8775116d2
+- 2026-11-16 07:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-85.md 7171c94b437575732a806f8dd560c6d9319f95ae88f99b16d65e9d1f66828a5e
+- 2026-11-16 07:55: Motivos de bloqueio (assistente, só leitura): catálogo com 12 motivos (nomes só no arquivo do dono); base com 198 bloqueios em 10 códigos (2: 68, 1: 51, 6: 39, nulo: 24, 11: 8, 3: 4, 7, 9, 10 e 12: 1 cada); mapa vigente vazio. PR 488 (tela do T3): review aprovado (6d6c8e4601d4d3196677ace33fa9093fa753ca5f), QA e UX aprovados; conferência não cumpriu só por escopo; merge liberado pela regra 27a, depois do 484. PR 485 (S11): QA revalidado e aprovado (edba47a2). PR 483: merge com a develop (9fd6b8c2) com testes reescritos; revalidações E7.152 e E7.153. E7.148 tech-lead versiona o B6 do O22.
