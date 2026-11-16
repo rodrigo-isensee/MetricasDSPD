@@ -438,6 +438,8 @@
 - E7.271 (tech-lead): tech-lead do K-382.
 - E7.272 (qa-engineer): qa-engineer do K-382.
 - E7.273 (tech-lead): PR 499 (O12): conflito com a develop (496, 497 e 498).
+- E7.274 (tech-lead): tech-lead da configuração de produção da VM.
+- E7.275 (security-engineer): security-engineer da configuração de produção da VM.
 
 ## Decisões
 
@@ -1247,3 +1249,7 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 14:43: K-382: review (E7.271) e QA (E7.272) aprovados em 9025b387; PR pedido ao assistente (fila111), entra depois do 498.
 - 2026-11-16 14:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-122.md 2d7e6bf7b6ba4bd50715bcc850e33c0ca3895baeb97e7bc7ee035de474b00692
 - 2026-11-16 14:48: 497 (f719f984) e 498 (05d632b5) mesclados fora da fila do assistente (provavelmente pelo dono no navegador, com as branches apagadas). Coordenação: o assistente confere o estado antes de cada merge. PR 500 (K-382) aberto e DIRTY: o assistente resolve. E7.273 tech-lead integra o 499 (O12).
+- 2026-11-16 14:49: PR 500 (K-382) integrado pelo assistente (c94a1ff8, só CHANGELOG); merge liberado (fila113).
+- 2026-11-16 14:55: brief selado docs/briefs/105-melhorias-15-11-tech-lead-123.md 412010b4f594b55cff1b9cadfd681857394b65e860c47857bdbf9cb8794ae2a9
+- 2026-11-16 14:55: brief selado docs/briefs/105-melhorias-15-11-security-engineer-34.md 2c42f0eec44ebca82697a2b107c2d158bc3dadc0ba7ec454ce4b9a10117064c7
+- 2026-11-16 14:55: Configuração de produção da VM entregue (efe4fb86, pronto verde): docker-compose.prod.yml sem banco local e sem senha padrão, sslmode require, papéis não usados NOLOGIN, documento e runbook. Review E7.274 e segurança E7.275. A branch saiu antes do 497: deve conflitar no documento da VM.
