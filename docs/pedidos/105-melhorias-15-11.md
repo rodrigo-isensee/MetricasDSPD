@@ -456,6 +456,10 @@
 - E7.289 (tech-lead): tech-lead do EI_SUST.
 - E7.290 (qa-engineer): qa-engineer do EI_SUST.
 - E7.291 (devops-engineer): produção da VM: volta 2.
+- E7.292 (tech-lead): tech-lead: revalida a produção da VM (volta 2).
+- E7.293 (qa-engineer): qa-engineer: revalida a produção da VM (volta 2).
+- E7.294 (security-engineer): security-engineer: revalida a produção da VM (volta 2).
+- E7.295 (devops-engineer): produção da VM: volta 3.
 
 ## Decisões
 
@@ -564,6 +568,7 @@ ORDEM DO DONO (2026-11-16 13:19): Leitura do Jarvis: autoriza apagar a branch va
 ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com o tech-lead (E7.253, já em curso); 487 (T10) com o assistente, só integração, sem mudar o cálculo. 491 já está na develop (7d7ea285); 494 sem conflito. → "ajude o jarvis a resolver os conflitos todos os prs estao em conflito"
 DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a meia-noite, corrigir hoje o bm:ref-sync (K-383) para gravar por campo só o que mudou, e rodar a carga dos motivos hoje. O agendamento das 00:07 fica como rede de segurança. → "Correção hoje" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 16:02): Primeira versão da VM: A = só a configuração de produção da VM e o T10 de volta na develop passam à frente na fila; K-383 e as telas S8, S1, EI_SUST e O27 vão numa segunda versão logo em seguida (umas 2 horas); B = tudo junto (3 a 4 horas). → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 16:11): Cópia para C:\Users\rodrigo.isensee\Desktop\Fontes (copiar, não mover): A = agora só o que vai à empresa (documento de implantação e deploy/sql para o DBA), as fontes completas depois do merge na main; B = tudo agora da versão em andamento. → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1293,3 +1298,9 @@ DECISÃO DO DONO (2026-11-16 16:02): Primeira versão da VM: A = só a configura
 - 2026-11-16 15:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-79.md a57c3760af9ec1b575cfdc62405ae9195e19a3c0d6f43118c95e655f54585d2c
 - 2026-11-16 15:59: E7.287 (K-384): o arquiteto escreveu a consulta e as hipóteses H1 a H6, mas não fez o commit nem o push: o agente não tem Bash. ERRO-JARVIS: mandei git a um papel sem Bash. O documento foi para pedidos-assistente/k384-consulta.md; o SQL só leitura vai ao assistente (fila116); o GET na API espera a segurança.
 - 2026-11-16 16:02: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-15.md d62bb9d8766dd4a2db32017a7d977bab790b957f9345b9074815f320d898d2b0
+- 2026-11-16 16:05: brief selado docs/briefs/105-melhorias-15-11-tech-lead-131.md 12f33a6c1afb13d85610b8be62c0afa1d3c6b8a57668beb56f4a388ad0d593c7
+- 2026-11-16 16:06: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-81.md 6c897336352372e58e669f1f0876bca70b8bf1b5b6b6a8b01b5b851bbbaf48bf
+- 2026-11-16 16:06: brief selado docs/briefs/105-melhorias-15-11-security-engineer-38.md c8dfb298a4d9c0a66c61a307c2a30f46e2b95be8cd1351d9b54ee69752fc9567
+- 2026-11-16 16:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-132.md 12f33a6c1afb13d85610b8be62c0afa1d3c6b8a57668beb56f4a388ad0d593c7
+- 2026-11-16 16:11: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-16.md 1c4b6d4aca1731c5acbaa5d83ef2c96559f352db475d574f1c74e71604932625
+- 2026-11-16 16:11: ERRO-JARVIS: no pedido da volta 2 da produção ditei a frase 'já eliminados pelo sal' sem conferir no código; é falsa (responsavel_nome guarda o nome real). O review reprovou (A8, A9); QA e segurança aprovaram o delta sem pegar. Volta 3 (E7.295) pede o problema com a fonte, sem redação pronta.
