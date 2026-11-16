@@ -272,6 +272,9 @@ DECISÃO DO DONO (2026-11-16 05:31): A troca vale para tudo: o O24 também passa
 DECISÃO DO DONO (2026-11-16 05:38): D-T11 (táticas, pergunta 2 de 9): demanda criada no T11 = story que não é Bug interno (a mesma chegada do T4 e do O7). → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 05:41): D-T3b: o T3 mostra só a distribuição realizada entre sustentação, evolução, projetos e dívida técnica; sem acordado, sem desvio e sem selo de meta na tela (o lote do T3 real tira a comparação). → "T3 nao precisa comparar com o combinado a pessoa que ler sabe mostre so como foi dividido" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 05:42): D-T3a: as quatro naturezas do T3 (sustentação, evolução, projetos, dívida técnica) eram exemplo; o time olha os tipos de card, quadros e fluxos do BusinessMap na base real e propõe uma divisão melhor, para o dono aprovar. → "T3, olhe o bm e faca uma sugestao melhor de divisao. Da analise da metrica era so exemplo"
+DECISÃO DO DONO (2026-11-16 05:44): D-T7: o T7 publica sem limite ('limite não definido') até o dono dizer o número. → "T7 - A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 05:44): D-T9 (b, única possível): frente adicionada = frente criada depois do início do projeto; a criada antes e ligada depois conta como original, com nota no cartão. → "T9 A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 05:44): D-T2: o time propõe o prazo de referência de cada prioridade pelo P85 das últimas 12 semanas e o dono aprova; o cartão do T2 explica esse cálculo numa observação. → "t2 - A mas explique esse calculo na metrica como observacao" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
