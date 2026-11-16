@@ -372,6 +372,9 @@
 - E7.204 (tech-lead): revalidação de tech-lead do PR 490.
 - E7.205 (qa-engineer): revalidação de qa-engineer do PR 490.
 - E7.206 (ux-designer): revalidação da UX do PR 490.
+- E7.207 (tech-lead): tech-lead dos campos 48 e 49 pelo value_id.
+- E7.208 (qa-engineer): qa-engineer dos campos 48 e 49 pelo value_id.
+- E7.209 (security-engineer): security-engineer dos campos 48 e 49 pelo value_id.
 
 ## Decisões
 
@@ -1034,3 +1037,9 @@ ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito 
 - 2026-11-16 10:11: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-65.md 250fac9dd344eca9798bbb934a5204bae2ca861a9e6917f25e3acc4feb7f18e9
 - 2026-11-16 10:11: brief selado docs/briefs/105-melhorias-15-11-ux-designer-28.md d4021231331ae6df20918b568b5bf39963d23378a4e1e2943764ab5194b0a11a
 - 2026-11-16 10:12: PR 490 com a volta 1 e a develop juntas (d4c535de): entrega não cumpriu só pela worktree fora do head; revalidação de review (E7.204), QA com o hash da base mock (E7.205) e UX (E7.206). Versão de critério do O8 conferida na base: versao_id 21, 2026-11-16, só O8.
+- 2026-11-16 10:12: E7.206: UX aprovou o 490 em d4c535de (A1, M1, M2, B1 resolvidos); B2 baixo novo (n = 0: faixa e complemento do T4 sem sentido), não bloqueia, vira cartão. Parecer só na worktree 059, a versionar na branch.
+- 2026-11-16 10:17: entrega conferida ad04bc375ee5eedc505281b82b44c8d73badd514
+- 2026-11-16 10:18: brief selado docs/briefs/105-melhorias-15-11-tech-lead-101.md 395f0b181462092e2de266ffe49f5ef4ca8e9ecb6330e0ec5c8c8cd811dfc2db
+- 2026-11-16 10:18: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-66.md f0a3bfd6120f44e7bc9f267afd63638b9e7cba857e1e8dac86b00a83e854bd7b
+- 2026-11-16 10:18: brief selado docs/briefs/105-melhorias-15-11-security-engineer-25.md f901802709c0b598b53ad75601a3fa2a417cf181aa3ad80030378a8d50fef1c8
+- 2026-11-16 10:18: E7.203 entregue (ad04bc37, pronto verde, entrega cumpriu): 48 e 49 pelo value_id; O14 com as 5 origens de falha, Demanda nova nula. Portões em paralelo: review E7.207, QA E7.208, segurança E7.209.
