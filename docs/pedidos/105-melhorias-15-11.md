@@ -433,6 +433,7 @@
 - E7.266 (qa-engineer): revalidação de qa-engineer do O12.
 - E7.267 (security-engineer): revalidação de security-engineer do O12.
 - E7.268 (react-frontend): O27 causa raiz dos bugs: tela (L3) pela especificação da UX.
+- E7.269 (node-backend): K-383: bm:ref-sync grava só os campos do domínio que mudaram (decisão do dono: correção hoje).
 
 ## Decisões
 
@@ -539,6 +540,7 @@ DECISÃO DO DONO (2026-11-16 13:10): PR 491 (E5, tático): depois de resolvido o
 DECISÃO DO DONO (2026-11-16 13:17): CLAUDE.md: atualizar a frase da leitura do Acelerato para a forma da ADR 0023 (só consulta no banco do Acelerato com usuário de leitura; nada escrito); o time prepara, o dono revisa. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 13:19): Leitura do Jarvis: autoriza apagar a branch vazia docs/105-claude-acelerato e as operações de git do fluxo do time (merges na develop e a promoção para a homolog) sem nova consulta; a main continua do dono (CLAUDE.md, R-MAIN), sem merge nem push nela. → "pode fazer tudo no git."
 ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com o tech-lead (E7.253, já em curso); 487 (T10) com o assistente, só integração, sem mudar o cálculo. 491 já está na develop (7d7ea285); 494 sem conflito. → "ajude o jarvis a resolver os conflitos todos os prs estao em conflito"
+DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a meia-noite, corrigir hoje o bm:ref-sync (K-383) para gravar por campo só o que mudou, e rodar a carga dos motivos hoje. O agendamento das 00:07 fica como rede de segurança. → "Correção hoje" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1231,3 +1233,4 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 - 2026-11-16 14:15: O27 L1 e L2 entregues (41c07b86, pronto verde): contrato, biblioteca, serviço, mock e testes; fora do mapa real até a carga. L3 (tela) com o react-frontend (E7.268), pela especificação da UX e D1 a D5. Volta do O12 em revalidação (E7.265 a E7.267). T10 pelos motivos de fornecedor em desenvolvimento (E7.264).
 - 2026-11-16 14:23: PR 496 mesclado (ffc38fe7), mas o bm:ref-sync recusou: causa_raiz já tem vigência aberta hoje (493) e o ref-sync é tudo ou nada; os motivos não entraram e BLOQUEADOS, O2 e O19 seguem não classificado (202). Decisão técnica do Jarvis: rodar o ref-sync e o projetar depois da meia-noite (o programa pede 'repita depois dessa data'), junto com o domínio do O12 se ele já tiver entrado; corrigir o ref-sync para gravar só o que mudou (K-383). K-384: 2 cards com value_id fora do catálogo.
 - 2026-11-16 14:24: Carga dos motivos agendada pelo assistente para 17/11 00:07 (ref-sync e projetar), mas o agendamento vive na sessão dele: se não houver relatório de manhã, pedir de novo. 497 e 498 liberados ao assistente em sequência, com update-branch (fila107).
+- 2026-11-16 14:26: brief selado docs/briefs/105-melhorias-15-11-node-backend-81.md 95463f0f11df848ba9e94320a5edd9f5c3259ccbd1872339e20f29ecde365209
