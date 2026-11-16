@@ -910,3 +910,4 @@ DECISÃO DO DONO (2026-11-16 08:29): Fonte 2 de 9, Sistema afetado: não é camp
 - 2026-11-16 08:30: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-59.md 63452c5b0c900b35b0dcc9895da58894602d493487c9b45ab7cb72806aad4c6b
 - 2026-11-16 08:30: brief selado docs/briefs/105-melhorias-15-11-ux-designer-26.md 2dedefd931b27a512aab64a471a1191148cb22ea94d953f4fba18ea989777542
 - 2026-11-16 08:31: E7.155: volta do motivo do O17 (a84925e3d10a0393ae8d9eed6aaf85dbf5972f1d, pronto verde); revalidações E7.167 a E7.169; PR pedido de novo ao assistente.
+- 2026-11-16 08:32: PR 489 aberto (motivo da causa raiz de incidente, a84925e3); UX revalidada e aprovada com ressalvas baixas. Nota do assistente para o plano dos campos: ler as etiquetas 'SISTEMA - ' exige mudar a fronteira (allow-list hoje só reduz etiquetas às classes), com parecer de segurança.
