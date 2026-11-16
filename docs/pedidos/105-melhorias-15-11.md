@@ -528,6 +528,9 @@
 - E7.361 (security-engineer): security-engineer do K-392 no head da nota do ADR.
 - E7.363 (tech-lead): tech-lead do K-391.
 - E7.364 (qa-engineer): qa-engineer do K-391.
+- E7.365 (node-backend): S1: integrar a develop com a produção da VM e regenerar o SQL do DBA.
+- E7.366 (tech-lead): EI_SUST: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
+- E7.367 (tech-lead): O27: integrar a develop e resolver o conflito do CHANGELOG (PR 509).
 
 ## Decisões
 
@@ -1488,3 +1491,7 @@ PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assis
 - 2026-11-16 19:51: brief selado docs/briefs/105-melhorias-15-11-tech-lead-164.md 830a22f040589dd5bca43c2a653b07cc1856c93b603c3145c97650de8f5389a3
 - 2026-11-16 19:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-100.md ed664dfadfc1f5cbcadbf8b2158a3ae37d492b2f69859178449202b215d49a60
 - 2026-11-16 20:25: Mesclados na develop: #501 c829e4f0, #503 f4de8abc, #508 (K-388); #504 em merge pelo assistente. O time atingiu o limite semanal de uso (volta em 18/11 16h): as revalidações do K-392 e os portões do K-391 pararam sem resultado; S1 aguarda o fim da integração. O27 (#509): campo 48 vazio na origem (0 de 19.057), a tela nasce vazia até os times preencherem a Causa Raiz.
+- 2026-11-16 20:27: brief selado docs/briefs/105-melhorias-15-11-node-backend-85.md 6b71e06ff9695e5b9dd655b4156e2b80c687e93e713b248290087d67a347ff98
+- 2026-11-16 20:28: brief selado docs/briefs/105-melhorias-15-11-tech-lead-165.md 4cdff184fc9d7f185adc311986c5fff2fa1e846201b6b4b9bd9b8b83d77a2b65
+- 2026-11-16 20:28: brief selado docs/briefs/105-melhorias-15-11-tech-lead-166.md 6689d4dfaa1e8b6a2184d7f9933b6b7fd254e02911ac0fe4d728acb43b2be6c5
+- 2026-11-16 20:28: Conta nova, time de volta. Retomados: revalidações do K-392 (QA aprovado, baa3618a), portões do K-391, integração do S1 (E7.365). Conflitos: #505 (EI_SUST contra o S8 em criterios-acelerato.ts e testes) e #509 (O27, só CHANGELOG) com o tech-lead (E7.366, E7.367). #507 segue esperando a decisão do dono sobre a release/105-vm-homolog.
