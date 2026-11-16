@@ -369,6 +369,9 @@
 - E7.201 (qa-engineer): levantamento: o que falta para operacional, Acelerato e Apontamento ficarem prontos com dado real.
 - E7.202 (tech-lead): PR 490: juntar a volta 1 (commits locais) com o remoto e a develop e enviar.
 - E7.203 (node-backend): campos 48 (Causa Raiz) e 49 (Origem da Demanda) casados pelo value_id.
+- E7.204 (tech-lead): revalidação de tech-lead do PR 490.
+- E7.205 (qa-engineer): revalidação de qa-engineer do PR 490.
+- E7.206 (ux-designer): revalidação da UX do PR 490.
 
 ## Decisões
 
@@ -1026,3 +1029,8 @@ ORDEM DO DONO (2026-11-16 09:51): Recado do dono pelo assistente, mais estreito 
 - 2026-11-16 10:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-68.md 7ffae0e56da9684c8f4c56b34c919a5e42ef84df501fb9253f0c9f26534c6665
 - 2026-11-16 10:01: Spike allowedValues rodada 3 funcionou (8a42500c): catálogo 40=8, 41=23, 48=12, 49=6, 50=5 opções; por card só 40 e 41 têm seleção; 49 e 50 sem nenhum card preenchido. Rótulos do 48 no BusinessMap diferem do texto ditado (Requisitos mal definidos, Layout / Interface): casar pelo value_id. E7.203 node-backend: 48 e 49 pelo value_id, coleta do 49 para o O14 (feature/105-campos-value-id); catálogo em pedidos-assistente/catalogo-48-49.md.
 - 2026-11-16 10:02: PR 486 (O8 por tamanho, régua de seis faixas) mesclado (cc2b7535). fila76: carga do O8 na base real (bm:ref-sync e bm:projetar) com conferência por faixa.
+- 2026-11-16 10:05: Carga do O8 na base real (cc2b7535): ref-sync 76 linhas, versão registrada; projetar com reguaLinhasDescartadas 0. dim_card com faixa: 2.478 de 18.983 (P 760, GG 573, XG 340, M 327, PP 272, G 206); 16.505 sem faixa (size vazio 15.381, time sem régua 1.121, size fora da régua 3); aparecem no O8 como Sem tamanho. Contadores a olhar: priority_fora_do_mapa 3, bloqueio_motivo_codigo_invalido 24.
+- 2026-11-16 10:10: brief selado docs/briefs/105-melhorias-15-11-tech-lead-100.md 098eae82df623a97f15791ea54c85025d95c908ad8003ce194cb9f663f9d73ea
+- 2026-11-16 10:11: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-65.md 250fac9dd344eca9798bbb934a5204bae2ca861a9e6917f25e3acc4feb7f18e9
+- 2026-11-16 10:11: brief selado docs/briefs/105-melhorias-15-11-ux-designer-28.md d4021231331ae6df20918b568b5bf39963d23378a4e1e2943764ab5194b0a11a
+- 2026-11-16 10:12: PR 490 com a volta 1 e a develop juntas (d4c535de): entrega não cumpriu só pela worktree fora do head; revalidação de review (E7.204), QA com o hash da base mock (E7.205) e UX (E7.206). Versão de critério do O8 conferida na base: versao_id 21, 2026-11-16, só O8.
