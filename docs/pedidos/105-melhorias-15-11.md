@@ -301,6 +301,7 @@
 - E7.132 (qa-engineer): qa-engineer do O8 por tamanho (0ccb21ef).
 - E7.133 (security-engineer): security-engineer do O8 por tamanho (0ccb21ef).
 - E7.134 (ux-designer): ux-designer do O8 por tamanho (0ccb21ef).
+- E7.135 (software-architect): O22: leitura do spike válido e lotes do B7.
 
 ## Decisões
 
@@ -811,3 +812,5 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:32: brief selado docs/briefs/105-melhorias-15-11-security-engineer-15.md 55529958ffcd38b5b5b2f3570d5d7f897907e955bc0985181b1fa4ff09c8cdc2
 - 2026-11-16 07:32: brief selado docs/briefs/105-melhorias-15-11-ux-designer-22.md f0ce8139a051346162f8626ebc13554ccaf6d90df53fdf134e0daa7e6f6dd70c
 - 2026-11-16 07:33: PR 484 DIRTY depois do merge do 482; E7.130 tech-lead integra. O8 por tamanho completo (0ccb21ef34646f49bb4e8085b38d053c77fb567b, tela com seis faixas, entrega conferida); PR pedido ao assistente; portões E7.131 a E7.134 (review, QA, segurança, UX) disparados.
+- 2026-11-16 07:34: brief selado docs/briefs/105-melhorias-15-11-software-architect-16.md e9e2743146103519a7ea44498210dc79290dde90326c6ad5045a0738bd6dc16e
+- 2026-11-16 07:34: Spike B5b do O22 rodou (60 de 1590 cards, 7 quadros): revisões trazem só replaced_at, revision e user_id; 52 contas, 5 com suspeita de automação (contas de pessoas, conforme o dono); revisões lidas nunca batem com o contador da listagem (0 de 60). E7.135 arquiteto fecha o B7. PR 486 aberto (O8 por tamanho); UX aprovado com ressalvas (R-1 médio de texto). PR 483: QA revalidado e aprovado (e6694be3).
