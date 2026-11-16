@@ -512,6 +512,7 @@
 - E7.345 (qa-engineer): qa-engineer do K-388.
 - E7.346 (security-engineer): security-engineer do K-388.
 - E7.347 (devops-engineer): devops-engineer do K-388.
+- E7.348 (devops-engineer): K-392, volta 1: .env do exemplo não pode pular o banco descartável.
 
 ## Decisões
 
@@ -1444,3 +1445,5 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-96.md 7397c3605f43b1e398db2983ddaea4d3ba08355dad82808fbae65f00f0684ce6
 - 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-security-engineer-42.md 20e0631bac6c5b30e9a9f00a4d0e757daba91c7341d833b76833c63f40fc1e71
 - 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-23.md 3b6633b1a557cac9773a5f903609d482da522471792e126f2f2cec5bf655da8c
+- 2026-11-16 19:24: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-24.md 56f1e866b5cc10e8eeeae7e02d7784e12af51183386dbe9501b51a8ce53a56eb
+- 2026-11-16 19:24: K-392: QA (ca13f4e6) e devops aprovados; review reprovou (A1: .env copiado do exemplo pula o banco descartável); volta única E7.348. K-388: devops e QA revalidados aprovados (senhas fora do log provado com log_statement=all). Nota do ADR 0014 fica para o software-architect.
