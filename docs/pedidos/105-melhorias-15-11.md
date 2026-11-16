@@ -282,6 +282,13 @@
 - E7.113 (tech-lead): PR 482: conflito com a develop.
 - E7.114 (node-backend): PR 484: volta 2 (achados do QA e do review).
 - E7.115 (node-backend): O22: spike B5b corrigido.
+- E7.116 (tech-lead): O8 por tamanho: aceite do enum novo e fechamento do commit.
+- E7.117 (react-frontend): PR do T10: volta 1 (review, QA e UX).
+- E7.118 (react-frontend): PR 485 (S11 conversão): volta 1 (review, QA e UX).
+- E7.119 (react-frontend): PR 483 (T9): volta 1 (QA, review e UX).
+- E7.120 (tech-lead): revalidação de tech-lead do PR 484.
+- E7.121 (qa-engineer): revalidação de qa-engineer do PR 484.
+- E7.122 (security-engineer): revalidação de security-engineer do PR 484.
 
 ## Decisões
 
@@ -352,6 +359,8 @@ DECISÃO DO DONO (2026-11-16 06:43): Fonte 9 de 9, Objetivo estratégico: campo 
 DECISÃO DO DONO (2026-11-16 06:45): Causa raiz de incidente: o campo 'Causa raiz' do fluxo de Problemas do Acelerato vira lista de opções (ou campo novo de lista); enquanto isso o cartão mostra os Problemas por 'Domínio ou sistema afetado'. Jarvis passa sugestão de opções. → "causa raiz de incidentes:A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:46): O22, contas de automação (D4): o time faz o levantamento das contas suspeitas de automação (muitas ações por dia, horário de madrugada) lendo a lista de usuários do BusinessMap; o resultado com nomes vai só ao dono para confirmar; nada de nome entra na base. → "B" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:51): Dito ao assistente (16/11): o campo 'Causa raiz' do fluxo de Problemas do Acelerato fica texto livre; substitui o 'A' anterior. A causa raiz de incidente fica sem dado real com motivo definitivo (registrada em texto livre no Acelerato, não contabilizada), sem data de virada; a causa raiz de bug interno segue pelo campo 48 do BusinessMap (PR 484). → "Deixa como texto" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 07:05): Dito ao assistente (16/11), O22 D4/D5: não há contas próprias de automação; as regras rodam sob contas de pessoas; toda atualização com autor conta como toque. Consequência registrada: automação sob conta de pessoa não é separável; o cartão do O22 diz isso. O spike B5b segue por dentro só para medir a forma da resposta (o primeiro não mediu as revisões). → "acho que sao usados as contas das pessoas mesmo para automacao, entao pode considerar que nao tem conta de automacao e vale o que esta la" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 semanas (cerca de 7 h de API em uma ou duas noites); comentário recebido por e-mail de alguém de fora não conta como toque. → "faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -760,3 +769,11 @@ DECISÃO DO DONO (2026-11-16 06:51): Dito ao assistente (16/11): o campo 'Causa 
 - 2026-11-16 07:01: E7.103: PR 484 com cobertura do server em 100% e teste pg atualizado (2c6a33ee2fa1b2572ecffe95386d9088692fa9ec). ERRO-JARVIS (repetido): dei a worktree 058 ao arquiteto do O22 (E7.112) enquanto o node-backend do 484 ainda trabalhava nela; conferi só arquivos sujos, não os agentes ativos; o autor recuperou por cherry-pick. Regra: worktree só volta à fila quando o agente dela termina. E7.114 volta 2 do 484 (QA A2 e A3, review A1 e A2) em worktree nova (065).
 - 2026-11-16 07:04: brief selado docs/briefs/105-melhorias-15-11-node-backend-52.md 82ba44ced4d22eff7ac1a39980e3eb0a48c6245801491a413c5ce46e9538c2da
 - 2026-11-16 07:04: CORREÇÃO do registro das 06:59: o spike do O22 não mediu as revisões (a lista traz só revision, user_id e replaced_at; o script comparava e contava errado); '504 revisões todas com user_id' e '0 suspeitas' não valem; as 3 contas vieram só dos comentários. E7.112: desenho final do B7 em plano-o22.md (revisões + comentários em lote; pessoa = user_id fora de ref_conta_automacao; trava até o dono confirmar a lista; 11 perguntas P1 a P11). E7.115: spike B5b corrigido, amostra 60, sem pedido de execução até a segurança revisar. PR do T10: QA reprovado (A1: qa-f6-painel.test.ts:108 e :110 sem o T10 real); espera o review para o brief único.
+- 2026-11-16 07:06: PR 485 (S11 conversão): review reprovado (25a1f8cd; A1 bloqueante: cobertura de ramos do web 99,94%, sustentacao.tsx:303-307 sem teste; regra conferida e certa; A2 e A3 recomendados; teto excedido, 180 linhas). Espera o QA para o brief único com as ressalvas da UX.
+- 2026-11-16 07:08: brief selado docs/briefs/105-melhorias-15-11-react-frontend-30.md 4258974cf2d5d075140acf4f935349fab6b646db36db6dfc20b79119edf9d76a
+- 2026-11-16 07:08: brief selado docs/briefs/105-melhorias-15-11-react-frontend-31.md b0bf1cd597a304da82016a1cfcc02927e6f8e7684b73ee5c3991ae36c5df0856
+- 2026-11-16 07:09: brief selado docs/briefs/105-melhorias-15-11-react-frontend-32.md 1479d174685afb6241b9183349306841785fdc1cabdd532c5425eda98fa04d9e
+- 2026-11-16 07:13: brief selado docs/briefs/105-melhorias-15-11-tech-lead-74.md ab802454e0b32cd6300dcf5e68125fccfdc73375a61e11ea6defd45a33cbd295
+- 2026-11-16 07:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-49.md cc758068afa71c76ff2ca89df176f607e66d6c50bb4b00d79052d9afa7e5a234
+- 2026-11-16 07:13: brief selado docs/briefs/105-melhorias-15-11-security-engineer-13.md 9b42f1045a64c0b8df11a975f86f88f2b64c613ffb37f40b851f57dc67de5cb4
+- 2026-11-16 07:14: PR 482: tech-lead integrou a develop (72aa5c5b29e7f16a87eebc146ea34f8497bfd76f, só o CHANGELOG em conflito); forge-check pr aprovado; merge liberado. PR 483: review aprovado (4956eb53); E7.119 volta única (QA A1 e UX). PR 484: volta 2 (43f5bd9c); revalidações E7.120 a E7.122. PR do T10 e 485: voltas E7.117 e E7.118. E7.115: spike B5b corrigido (a6297bbc), espera segurança. O8 tamanho: autor parou no aceite do enum novo sem commit; branch pedida ao assistente para o brief do tech-lead.
