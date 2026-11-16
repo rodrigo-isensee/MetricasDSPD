@@ -321,6 +321,7 @@
 - E7.152 (tech-lead): revalidação de tech-lead do merge do PR 483.
 - E7.153 (qa-engineer): revalidação de qa-engineer do merge do PR 483.
 - E7.154 (security-engineer): O22 B6: modelo de ameaças e parecer da revisão 6 da ADR 0020.
+- E7.155 (node-backend): motivo do O17: volta 1 (review e UX).
 
 ## Decisões
 
@@ -864,3 +865,7 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:55: Motivos de bloqueio (assistente, só leitura): catálogo com 12 motivos (nomes só no arquivo do dono); base com 198 bloqueios em 10 códigos (2: 68, 1: 51, 6: 39, nulo: 24, 11: 8, 3: 4, 7, 9, 10 e 12: 1 cada); mapa vigente vazio. PR 488 (tela do T3): review aprovado (6d6c8e4601d4d3196677ace33fa9093fa753ca5f), QA e UX aprovados; conferência não cumpriu só por escopo; merge liberado pela regra 27a, depois do 484. PR 485 (S11): QA revalidado e aprovado (edba47a2). PR 483: merge com a develop (9fd6b8c2) com testes reescritos; revalidações E7.152 e E7.153. E7.148 tech-lead versiona o B6 do O22.
 - 2026-11-16 07:56: brief selado docs/briefs/105-melhorias-15-11-security-engineer-16.md b1949afa913120ab13c3fe1f8cc690962663d900c01dca74a454230875578e1d
 - 2026-11-16 07:56: E7.148: B6 do O22 versionado (45105e4f5c80f8acee630f469cc6c8a376fff08c, docs/105-o22-adr; revisão 6 da ADR 0020 e desenho do primeiro toque, conferidos com as decisões do dono). E7.154 segurança faz o modelo de ameaças e o parecer. Assistente segura o update-branch do 488 até o 484 entrar.
+- 2026-11-16 07:56: fix/105-o17-motivo-e-limite: QA aprovado (d2bf31ed); UX aprovada com ressalva alta (notas.ts:109 e :113 e sustentacao.tsx:71 ainda citam o Registro de Problemas, contra o motivo novo; docs de contrato com o texto antigo). A volta com os textos sai depois do review.
+- 2026-11-16 07:59: PR 485 (S11 conversão): review revalidado e aprovado (644e62ca), QA aprovado; merge liberado. ERRO-JARVIS (terceira vez): dei a worktree 062 ao node-backend do O8 (E7.147) enquanto o review do S11 (E7.139) trabalhava nela; o revisor percebeu, não misturou nada e commitou de uma worktree temporária. Correção: passo a manter um registro de worktree por agente e só reatribuo depois do aviso de término.
+- 2026-11-16 08:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-56.md db7592bb29346e0382b46884fd03099f61e0c1d20a8f93120d70d79b9d0bb46f
+- 2026-11-16 08:00: PR 485: merge liberado (644e62ca81b8baf577115538e7c0b9182e2e7262), depois do 484 e do 488. fix/105-o17-motivo-e-limite: review reprovado (9ce88ae3; A1 docs gerada desatualizada, A2 notas contradizem o motivo); E7.155 volta única.
