@@ -290,6 +290,10 @@
 - E7.121 (qa-engineer): revalidação de qa-engineer do PR 484.
 - E7.122 (security-engineer): revalidação de security-engineer do PR 484.
 - E7.123 (security-engineer): segurança do spike B5b do O22 antes de rodar.
+- E7.124 (node-backend): K-372 motivo definitivo da causa raiz de incidente e K-375 limite 0 no fallback.
+- E7.125 (qa-engineer): revalidação de qa-engineer do PR 483.
+- E7.126 (tech-lead): revalidação de tech-lead do PR 483.
+- E7.127 (ux-designer): revalidação da UX do T9.
 
 ## Decisões
 
@@ -781,3 +785,8 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:15: brief selado docs/briefs/105-melhorias-15-11-security-engineer-14.md 0e12d042b9497433d6c4f0cdb3b5b6e98701dc9c6cd1f5782d59c71d1e559a2d
 - 2026-11-16 07:16: brief selado docs/briefs/105-melhorias-15-11-tech-lead-75.md e5a34671a6fadd517dd4a86fa78bb09054ac0150a0dbf8457036260ce17dddfc
 - 2026-11-16 07:16: Branch feature/105-tamanho-regua criada no remoto pelo assistente (na base 2c56d33b); E7.116 tech-lead decide o aceite do enum do O8 e fecha o commit. Corpos dos PRs 483 e 485 com a linha de teto excedido. E7.123 segurança revisa o spike do O22 antes de rodar de novo.
+- 2026-11-16 07:20: brief selado docs/briefs/105-melhorias-15-11-node-backend-53.md 0906f7c6feeb2ec1a84f192de7fc164fae8b0d8fcee884d7166281a57fe89b4b
+- 2026-11-16 07:21: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-50.md 2afd824b9072d04a9ac3f75be1fedb3363d706b6274f0e3b596e3f916f5b5f9b
+- 2026-11-16 07:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-76.md 985060ba51772ec09feebdfcab9cc5847698965b837148885c34eb92d89a4a07
+- 2026-11-16 07:22: brief selado docs/briefs/105-melhorias-15-11-ux-designer-21.md 643e3cded8fc689eddcc2403d505ced7fe8083341dbe7e6e5310c47a50c974ea
+- 2026-11-16 07:22: E7.123: segurança do spike B5b reprovado para merge (A1: /cards/comments na lista de produção sem exigir card_ids), mas liberado para rodar a amostra 60; pedido de execução ao assistente (fila38), com a saída inválida da primeira rodada apagada. PR 483: volta 1 (f7164507); revalidações E7.125 a E7.127. E7.124 node-backend: K-372 e K-375. Cartões K-372 a K-376 abertos.
