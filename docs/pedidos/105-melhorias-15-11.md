@@ -218,6 +218,7 @@
 - E7.52 (node-backend): O24: a coleta conta o mapa de etiquetas de classe e avisa quando sai vazio.
 - E7.53 (tech-lead): tech-lead do aviso de mapa de etiquetas vazio (0610c5f4).
 - E7.54 (qa-engineer): qa-engineer do aviso de mapa de etiquetas vazio (0610c5f4).
+- E7.55 (react-frontend): O26: motivo próprio com a data em que terá dado real.
 
 ## Decisões
 
@@ -246,6 +247,10 @@ DECISÃO DO DONO (2026-11-15 16:56): "2026-11-15 registro posterior, campo no Ac
 DECISÃO DO DONO (2026-11-15 18:59): "2026-11-15 noite: dono: "toque tudo". Leitura do Jarvis: seguir a release 105 até o PR da main e tocar em paralelo os cartões recomendados que não dependem de decisão (K-369, K-370, K-366, recomendados abertos), sem decidir regra de negócio." · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 20:07): "2026-11-15 quem mescla a release 105 na homolog (PR 472): pergunta do assistente 'o tech-lead / eu mescho'; dono: "O tech-lead"." · atributos: confere=rapido; forge=0.47.0
 DECISÃO DO DONO (2026-11-15 20:10): "2026-11-15 noite: pergunta 1 'mudar o CLAUDE.md para o assistente mesclar a main com tudo verde?'; dono: "nao". Pergunta 2 'as cargas, depois do merge da main, rodadas pelo assistente?'; dono: "sim"." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-16 04:53): "2026-11-16 manhã, decisão 1 de 4 (O24): pergunta 'as quatro etiquetas de classe não existem no BusinessMap; a) criar as quatro etiquetas (Urgente, Prioritário, Prazo fixo, Padrão) e aplicar nos cards; b) a classe já está marcada de outro jeito'; dono: "A". Ação de pessoas (WS1); depois da primeira coleta com etiqueta, o assistente roda o passo 4 (bm:criterios-classe-servico)." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-16 04:54): "2026-11-16 manhã, decisão 2 de 4 (O26): pergunta 'a) guardar o histórico daqui para frente e mostrar sem dado real até 12 semanas; b) tirar o O26'; dono: "A, mostra a partir de qual data ele vai ter dado real e o motivo." Histórico de responsáveis desde 2026-11-09; 12 semanas = 2027-02-01." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-16 04:55): "2026-11-16 manhã, decisão 3 de 4 (S11, P-S11-1): pergunta 'chamado sem fluxo ou com fluxo múltiplo: a) fica fora do cálculo e aparece contado, como no S5 a S7; b) entra pela regra da etapa Causa Raiz'; dono: "A". É o que o código já faz (PR 476)." · atributos: confere=rapido; forge=0.47.0
+DECISÃO DO DONO (2026-11-16 04:58): "2026-11-16 manhã, decisão 4 de 4 (S11): pergunta 'encerrado por contorno = chamado com o motivo Contorno Aplicado? a) sim b) outra regra'; dono: "A". É o que o código e o texto já fazem." · atributos: confere=rapido; forge=0.47.0
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
