@@ -478,6 +478,9 @@
 - E7.311 (node-backend): K-383, volta 1: documentação do ref-sync por campo.
 - E7.312 (tech-lead): tech-lead da K-383.
 - E7.313 (qa-engineer): qa-engineer da K-383.
+- E7.314 (tech-lead): abrir o PR de fix/105-t10-develop.
+- E7.315 (tech-lead): abrir o PR de feature/105-s8-respondidos.
+- E7.316 (tech-lead): abrir o PR de fix/105-ref-sync-por-campo.
 
 ## Decisões
 
@@ -1359,3 +1362,6 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:52: entrega conferida 20ef77beec16d6788053a0d973db69eb02753e7c
 - 2026-11-16 17:54: S1: segurança aprovada (21ab8e20); A1: regenerar deploy/sql com a 0040 depois de trazer a develop. ERRO-JARVIS: pus a revalidação do review da K-383 na worktree 057, que a segurança do S1 ainda usava; o push dela quase saiu na branch errada (recusado sem efeito). Lição: conferir agente vivo na worktree, não só árvore limpa.
 - 2026-11-16 17:56: K-383: review revalidado aprovado (1a0c9748) e QA aprovado no head 20ef77be; PR e merge pedidos ao assistente (fila124).
+- 2026-11-16 17:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-143.md 387ad4077425f8c6e45f88fd1b6c313288fc1c84025637a8e6e0829755a7ffff
+- 2026-11-16 17:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-144.md e7ae16a3b4bbbc8196202234ffda7f4ca8e46c1690abcfed19f1334020dee3f7
+- 2026-11-16 17:58: S1: review reprovado (3f7d56f2): A1 fotografia do esquema sem escala_p, A2 acelerato-l9c compara a coluna nova (CI banco vermelho); A3 condição do merge: trazer a develop e regenerar deploy/sql com a 0040. Volta única depois do QA. PRs do S8 e da K-383 abertos pelo tech-lead (só abrir); T10 fica com o assistente (conferência só por escopo, regra 27a).
