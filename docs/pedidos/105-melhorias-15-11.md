@@ -489,6 +489,10 @@
 - E7.322 (tech-lead): tech-lead do EI_SUST.
 - E7.323 (qa-engineer): qa-engineer do EI_SUST.
 - E7.324 (tech-lead): abrir o PR de feature/105-ei-sust.
+- E7.325 (tech-lead): tech-lead da tela do O27.
+- E7.326 (qa-engineer): qa-engineer da tela do O27.
+- E7.327 (ux-designer): ux-designer da tela do O27.
+- E7.328 (tech-lead): EI_SUST: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
 
 ## Decisões
 
@@ -1387,3 +1391,9 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:23: EI_SUST: composição no cartão entregue (bcbe9ff4, pronto EXIT 0, entrega conferida); review e QA revalidam pelo delta. K-392 (test:pg estável) com o devops-engineer em fix/105-test-pg-ambiente.
 - 2026-11-16 18:30: brief selado docs/briefs/105-melhorias-15-11-tech-lead-149.md 3e10e20a4975e12ff76829c06a5ffd1ae0b0057fac1657c96a58e94309ecf15d
 - 2026-11-16 18:30: EI_SUST: review (95e74286) e QA (e43dbaa1) aprovados no head bcbe9ff4; tech-lead abre o PR (E7.324), merge com o assistente (fila125).
+- 2026-11-16 18:31: entrega conferida 7df9332e250281d463196c7ac903e290c602a370
+- 2026-11-16 18:32: brief selado docs/briefs/105-melhorias-15-11-tech-lead-151.md f724f9ffafa4c061759e1b710c539c4ad6ea43bb207f5780da4b3c5cafaad2f3
+- 2026-11-16 18:32: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-91.md 44a7035297e111c5d525aeea537dff06766f5e7ea2552d4c7fdbaa40b0554b7d
+- 2026-11-16 18:32: brief selado docs/briefs/105-melhorias-15-11-ux-designer-31.md 0e98c3ea538a95e02ec75cef50d3a8dff0fdec7c35ccb56ee69c5c3fb268c443
+- 2026-11-16 18:33: brief selado docs/briefs/105-melhorias-15-11-tech-lead-153.md 8aa935dc08bd06c9c3c56ca93453c70a20eadf0dc637fa113cf70cd72800e03a
+- 2026-11-16 18:33: O27 tela: review, QA e UX em curso no head 7df9332e; UX aprovou com ressalvas (médio: rótulo 3 maiores com empate), parecer sem commit na worktree 067. EI_SUST: PR #505 DIRTY no CHANGELOG, integração da develop E7.328. Lição: integrar a develop antes dos portões, para não revalidar depois.
