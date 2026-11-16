@@ -524,6 +524,7 @@ ORDEM DO DONO (2026-11-16 13:07): Como o banco da VM é da empresa: gerar os scr
 DECISÃO DO DONO (2026-11-16 13:10): PR 491 (E5, tático): depois de resolvido o conflito, entra na develop logo, antes que conflite de novo. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 13:17): CLAUDE.md: atualizar a frase da leitura do Acelerato para a forma da ADR 0023 (só consulta no banco do Acelerato com usuário de leitura; nada escrito); o time prepara, o dono revisa. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 13:19): Leitura do Jarvis: autoriza apagar a branch vazia docs/105-claude-acelerato e as operações de git do fluxo do time (merges na develop e a promoção para a homolog) sem nova consulta; a main continua do dono (CLAUDE.md, R-MAIN), sem merge nem push nela. → "pode fazer tudo no git."
+ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com o tech-lead (E7.253, já em curso); 487 (T10) com o assistente, só integração, sem mudar o cálculo. 491 já está na develop (7d7ea285); 494 sem conflito. → "ajude o jarvis a resolver os conflitos todos os prs estao em conflito"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
