@@ -315,6 +315,9 @@
 - E7.146 (software-architect): motivo do bloqueio: id do BusinessMap não traduzido em fato_bloqueio.
 - E7.147 (node-backend): PR 486 (O8 por tamanho): volta 1 de review, QA, segurança e UX.
 - E7.148 (tech-lead): O22 B6: versionar a revisão 6 da ADR 0020 e o desenho.
+- E7.149 (tech-lead): tech-lead de fix/105-o17-motivo-e-limite.
+- E7.150 (qa-engineer): qa-engineer de fix/105-o17-motivo-e-limite.
+- E7.151 (ux-designer): ux-designer do motivo do O17.
 
 ## Decisões
 
@@ -848,3 +851,7 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:48: PR 486: QA aprovado (42202be0; A1 e A2 recomendados). E7.147 node-backend faz a volta única (review A1 e A2, QA A1 e A2, segurança A1, UX R-1 a R-3).
 - 2026-11-16 07:49: E7.146: causa do 'não classificado': o mapa motivo_bloqueio do domínio está vazio de propósito (P-075-3, o mapa é das pessoas) e ninguém pediu ao dono para preencher; afeta BLOQUEADOS, O2, O19 e o T10; reclassificar o passado pede só ref-sync e projetar. Plano em plano-motivo-bloqueio.md (L0 a L5, P1 a P5 ao dono); leitura dos nomes pedida ao assistente (fila47). E7.144: B6 do O22 escrito na 059 sem commit; branch remota pedida ao assistente para o tech-lead versionar.
 - 2026-11-16 07:50: PR 487 (T10): review e QA revalidados e aprovados (fa918ac6); merge segue parado até o mapa motivo_bloqueio ser preenchido pelo dono (sem ele o T10 publicaria n=0).
+- 2026-11-16 07:52: brief selado docs/briefs/105-melhorias-15-11-tech-lead-83.md b71c7d832b6c9669508c99ca021ca2b2303cf476b616302e838422c8440b0898
+- 2026-11-16 07:53: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-55.md 2892a98c8c77b84c9b66ffc6d318b6d57f38ff9c95a99004a3e7f9782914f926
+- 2026-11-16 07:53: brief selado docs/briefs/105-melhorias-15-11-ux-designer-24.md 0257d6c8f823b2271a0207ecb251ac12c5e7622d646d7d120c33813cdc58c674
+- 2026-11-16 07:53: E7.124 entregue (e046134d1131028f392d415a64074d41ee4828d3: motivo definitivo da causa raiz de incidente e prova do limite nulo; conferência não cumpriu só por escopo); PR pedido; portões E7.149 a E7.151. PR 488 (tela do T3): QA aprovado (e22eff63).
