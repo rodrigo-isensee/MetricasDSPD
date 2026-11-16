@@ -506,6 +506,8 @@
 - E7.339 (qa-engineer): qa-engineer do K-388.
 - E7.340 (security-engineer): security-engineer do K-388.
 - E7.341 (devops-engineer): devops-engineer do K-388.
+- E7.342 (tech-lead): Promoção da primeira versão da VM: resolver os conflitos do T10 com a homolog.
+- E7.343 (devops-engineer): K-388, volta 1: senhas fora do log.
 
 ## Decisões
 
@@ -1431,3 +1433,6 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 19:08: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-95.md 5ff45b7afe145d937b63c31f252996415320ed7a1f41a4362ab66bd6a1776be1
 - 2026-11-16 19:09: brief selado docs/briefs/105-melhorias-15-11-security-engineer-41.md 946e29802c9a707b8a03feeddcaaf4e9f27c4e0a478a3dcab7041019db7c504b
 - 2026-11-16 19:09: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-21.md a79b2030f747fcf354e146c11996df0eb663e1c698a049dfe737b29bc86db047
+- 2026-11-16 19:15: brief selado docs/briefs/105-melhorias-15-11-tech-lead-157.md 73562017d6f918f323ef417f99b43d8fc994ab29977c5711f675521371ab51e3
+- 2026-11-16 19:16: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-22.md 9f1a20a92e7a94eedf38bad2295c3d75f1c749ef8b2f348c507d17b2134044e3
+- 2026-11-16 19:16: Promoção #507 (develop -> homolog) DIRTY com 7 conflitos do T10 (homolog tem o 487, só o 14). Tech-lead resolve pelo lado da develop em release/105-vm-homolog e abre PR para a homolog sem mesclar (E7.342). O assistente não mescla na homolog sem ordem direta do dono (o dono disse que quem mescla a release 105 é o tech-lead), e o hook barra o merge do tech-lead por prazo (K-390): o merge na homolog depende do dono. K-388: review e segurança reprovaram (senhas antes do SET log_statement); volta única E7.343. Worktree 065 tinha deploy/sql apagado por um revisor; restaurado.
