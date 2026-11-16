@@ -391,6 +391,9 @@
 - E7.223 (tech-lead): revalidação de tech-lead dos campos pelo value_id.
 - E7.224 (qa-engineer): revalidação de qa-engineer dos campos pelo value_id.
 - E7.225 (tech-lead): PR 493: conflito com a develop.
+- E7.226 (tech-lead): revalidação de tech-lead do PR 493 depois do merge da develop.
+- E7.227 (qa-engineer): revalidação de qa-engineer do PR 493 depois do merge da develop.
+- E7.228 (security-engineer): revalidação de security-engineer do PR 493 depois do merge da develop.
 
 ## Decisões
 
@@ -1097,3 +1100,7 @@ DECISÃO DO DONO (2026-11-16 11:00): O27: 'Não é bug' pode receber o destaque 
 - 2026-11-16 11:58: Campos pelo value_id: review (E7.223) e QA (E7.224) aprovados na volta (2ddd243d), segurança já aprovada; PR pedido ao assistente (fila87).
 - 2026-11-16 12:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-107.md 5762294ac580c5336956558d87bc61f5f95984aeffa8851f0350cb75567c6efb
 - 2026-11-16 12:00: PR 493 (campos pelo value_id) aberto e DIRTY: conflitos só em CHANGELOG e docs; E7.225 tech-lead integra.
+- 2026-11-16 12:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-108.md 48e7bc0f86b5183a56420a143f9e1c0ff431d0a7f9bb9d1fb09fccee5af66060
+- 2026-11-16 12:07: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-69.md 4b9cafe52da6852439f5ca89689818a8921cd4b4afd9d162f2d8d75df2a327ac
+- 2026-11-16 12:07: brief selado docs/briefs/105-melhorias-15-11-security-engineer-28.md d8a28af9a58cd8acc099722c9360d53792572e52cd3319f2c9214105ad03194d
+- 2026-11-16 12:07: PR 493 integrado (86591ab3): o merge juntou a versão de critério da régua (O8) com a do value_id (O14, O17) numa só, para não apagar a marca do O8. Revalidação de review E7.226, QA E7.227 e segurança E7.228. ERRO-JARVIS: o modelo de brief de integração herdou o PQ da branch do 491 (fix/105-e5-e-extensao) no brief do 493; o tech-lead conferiu a branch certa.
