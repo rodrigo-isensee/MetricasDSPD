@@ -465,6 +465,9 @@
 - E7.298 (security-engineer): security-engineer: revalida a produção da VM (volta 3).
 - E7.299 (react-frontend): EI_SUST: mostrar a composicao no cartão (K-387, A1 do review).
 - E7.300 (tech-lead): T10: trazer os commits do motivo 11 e 14 que ficaram só locais.
+- E7.301 (tech-lead): PR e merge na develop: feature/105-vm-producao.
+- E7.302 (tech-lead): PR e merge na develop: feature/105-s9-nota-motivo.
+- E7.303 (devops-engineer): parecer de devops da produção da VM.
 
 ## Decisões
 
@@ -574,6 +577,7 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a meia-noite, corrigir hoje o bm:ref-sync (K-383) para gravar por campo só o que mudou, e rodar a carga dos motivos hoje. O agendamento das 00:07 fica como rede de segurança. → "Correção hoje" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 16:02): Primeira versão da VM: A = só a configuração de produção da VM e o T10 de volta na develop passam à frente na fila; K-383 e as telas S8, S1, EI_SUST e O27 vão numa segunda versão logo em seguida (umas 2 horas); B = tudo junto (3 a 4 horas). → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 16:11): Cópia para C:\Users\rodrigo.isensee\Desktop\Fontes (copiar, não mover): A = agora só o que vai à empresa (documento de implantação e deploy/sql para o DBA), as fontes completas depois do merge na main; B = tudo agora da versão em andamento. → "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila114) e o merge passam a ser feitos pelo time (tech-lead), sem esperar o assistente; a main continua do dono. → "voce pode abrir os prs nao dependa de ninguem para isso"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1317,3 +1321,8 @@ DECISÃO DO DONO (2026-11-16 16:11): Cópia para C:\Users\rodrigo.isensee\Deskto
 - 2026-11-16 16:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-134.md c6f370e5f2dfb1a3295fd74f3941e0c4fbe16edbb84a82a57a61e56e9d13555a
 - 2026-11-16 16:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-135.md 878e394da1dc516d253ecb92d1d993b7304a39803fda955de8c6cc1f21ac9894
 - 2026-11-16 16:20: ERRO-JARVIS: dei o T10 do motivo 11 (E7.264, 4 commits) como incluído no PR 487 sem conferir; os commits ficaram só na worktree 041, nunca enviados. A homolog tem o T10 só com o 14. Review reprovou (A1). E7.300: tech-lead traz os 4 commits por cherry-pick para fix/105-t10-develop. Há .git/config.lock vazio de 06:23 que o hook não deixa apagar.
+- 2026-11-16 16:31: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-17.md efd404a2164111c0dde3cc49229b776b99827fdf1ca39a22028821e380a7663b
+- 2026-11-16 16:32: entrega conferida 6bd1b0d3845c8082809326422fb0ab34cf0d4dc4
+- 2026-11-16 16:33: brief selado docs/briefs/105-melhorias-15-11-tech-lead-137.md 9af450e38bb03d9e63e0391acea6b71558613c30d8dc19939d5c5244ef075655
+- 2026-11-16 16:34: entrega conferida 4fa83c2077f86b05ac9c0dc79683173d589fcd1d
+- 2026-11-16 16:35: brief selado docs/briefs/105-melhorias-15-11-tech-lead-138.md e2d987348afce3c78449f406575b624e04fde57d5294188e885dc55cea681c98
