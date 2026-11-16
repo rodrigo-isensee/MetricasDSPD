@@ -526,6 +526,8 @@
 - E7.359 (tech-lead): tech-lead do K-392 no head da nota do ADR.
 - E7.360 (qa-engineer): qa-engineer do K-392 no head da nota do ADR.
 - E7.361 (security-engineer): security-engineer do K-392 no head da nota do ADR.
+- E7.363 (tech-lead): tech-lead do K-391.
+- E7.364 (qa-engineer): qa-engineer do K-391.
 
 ## Decisões
 
@@ -1482,3 +1484,7 @@ PERGUNTA AO DONO (2026-11-16 19:39): "Promoção da primeira versão: A) o assis
 - 2026-11-16 19:49: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-99.md c68071b64f2e072b2d0fc70d9e338abdaab1af7a7b1eede7ce14c4b9708a7c39
 - 2026-11-16 19:50: brief selado docs/briefs/105-melhorias-15-11-security-engineer-43.md af1ce3efcc9a66d6138c35c6b5cf6b124920ae6003eb8fa77932a0497ef05f7f
 - 2026-11-16 19:50: K-392: nota do ADR 0014 commitada (9edfaccf); o hook recusou o PR (pareceres em 0c44ef94 e falta segurança). Entrega conferida em 9edfaccf; review e QA revalidam o delta e a segurança dá parecer novo (E7.359 a E7.361). Lição: brief que commita no domínio de um parecer deve trazer a revalidação antes do PR.
+- 2026-11-16 19:50: entrega conferida a505dc99d86ba4fb1e5022ee5705fa3eae78d2ba
+- 2026-11-16 19:51: brief selado docs/briefs/105-melhorias-15-11-tech-lead-164.md 830a22f040589dd5bca43c2a653b07cc1856c93b603c3145c97650de8f5389a3
+- 2026-11-16 19:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-100.md ed664dfadfc1f5cbcadbf8b2158a3ae37d492b2f69859178449202b215d49a60
+- 2026-11-16 20:25: Mesclados na develop: #501 c829e4f0, #503 f4de8abc, #508 (K-388); #504 em merge pelo assistente. O time atingiu o limite semanal de uso (volta em 18/11 16h): as revalidações do K-392 e os portões do K-391 pararam sem resultado; S1 aguarda o fim da integração. O27 (#509): campo 48 vazio na origem (0 de 19.057), a tela nasce vazia até os times preencherem a Causa Raiz.
