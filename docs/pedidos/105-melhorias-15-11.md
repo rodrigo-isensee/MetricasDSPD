@@ -235,6 +235,7 @@
 - E7.66 (software-architect): proposta de divisão do T3 pelo que o BusinessMap tem.
 - E7.67 (tech-lead): versiona o parecer de UX do O26 no PR 480.
 - E7.68 (node-backend): T9 avanço real e escopo com dado real.
+- E7.69 (node-backend): T11: chegada idêntica à do O7 e do T4.
 
 ## Decisões
 
@@ -277,6 +278,7 @@ ORDEM DO DONO (2026-11-16 05:42): D-T3a: as quatro naturezas do T3 (sustentaçã
 DECISÃO DO DONO (2026-11-16 05:44): D-T7: o T7 publica sem limite ('limite não definido') até o dono dizer o número. → "T7 - A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 05:44): D-T9 (b, única possível): frente adicionada = frente criada depois do início do projeto; a criada antes e ligada depois conta como original, com nota no cartão. → "T9 A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 05:44): D-T2: o time propõe o prazo de referência de cada prioridade pelo P85 das últimas 12 semanas e o dono aprova; o cartão do T2 explica esse cálculo numa observação. → "t2 - A mas explique esse calculo na metrica como observacao" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 05:52): O dono aceita que o O26 tenha dado real só a partir de 01/02/2027 (12 semanas de histórico de responsáveis); nada a antecipar. → "026 pode ser desde 01/02s em problemas" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -604,3 +606,5 @@ DECISÃO DO DONO (2026-11-16 05:44): D-T2: o time propõe o prazo de referência
 - 2026-11-16 05:45: PR 480: QA aprovado (ce476956; mutantes mortos). Review, QA e UX aprovados no código 97d972c2; tech-lead versiona o parecer de UX (E7.67) e devolve o head para o merge. Worktree 052e tem 17 arquivos staged de feature/083-pre-push-lint (trabalho antigo; não mexer).
 - 2026-11-16 05:46: brief selado docs/briefs/105-melhorias-15-11-node-backend-41.md 9d0f3f75e04a9bc6079b0e6f9c6688431116f1c3f87b1caefc70a390105ad58b
 - 2026-11-16 05:46: E7.66: proposta do T3 em /home/rodrigoisensee/pedidos-assistente/proposta-t3.md (opções A hierarquia, B tipo, C tipo e depois hierarquia, recomendada); na divisão de exemplo, 1481 de 1485 cards de Evolução são de tipo fora da lista; consulta-t3.sql pedida ao assistente. E7.68: node-backend no T9 (feature/105-t9-real, regra do criado_em).
+- 2026-11-16 05:54: brief selado docs/briefs/105-melhorias-15-11-node-backend-42.md 68235a10a5b71c90aa04c371e6a71a839a491dc36288bc72b69d18e8fad2d7af
+- 2026-11-16 05:54: E7.64: T11 real entregue (51ff98f9485f3dd272ade9f54e0081a556ca1abd); conferência não cumpriu por escopo (docs/api/metricas.md fora do declarado). ERRO-JARVIS: o brief dizia 'arquivados e excluídos incluídos, como o O7', mas o O7 deixa os excluídos fora; contradiz a decisão do dono (mesma chegada do T4 e do O7). E7.69: node-backend alinha o T11 à regra do O7 na mesma branch.
