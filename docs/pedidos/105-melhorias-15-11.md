@@ -323,6 +323,10 @@
 - E7.154 (security-engineer): O22 B6: modelo de ameaças e parecer da revisão 6 da ADR 0020.
 - E7.155 (node-backend): motivo do O17: volta 1 (review e UX).
 - E7.156 (node-backend): O22 B7a: coleta do primeiro toque (fronteira).
+- E7.157 (tech-lead): revalidação de tech-lead do PR 486.
+- E7.158 (qa-engineer): revalidação de qa-engineer do PR 486.
+- E7.159 (security-engineer): revalidação de security-engineer do PR 486.
+- E7.160 (ux-designer): revalidação da UX do PR 486.
 
 ## Decisões
 
@@ -873,3 +877,8 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:03: PR 484 (coleta da causa raiz do BusinessMap) mesclado na develop (86e68965, 11:02:04Z, CI todo verde); carga ainda não rodada. PR 488: update-branch (9aedb8991defa4ad7cd1c240d771d49ec388da97, só a develop entrou); merge liberado nesse head.
 - 2026-11-16 08:03: brief selado docs/briefs/105-melhorias-15-11-node-backend-57.md c96141ed7ba1c21b8646c9de317b65110302542696d9a2afac4709b4e2c8f06c
 - 2026-11-16 08:04: E7.154: segurança aprovou a revisão 6 da ADR 0020 com condições (38288b0c; A1 a A4 obrigatórios no B7a; A7: a saída inválida da primeira rodada do spike já foi apagada, a da segunda (o22-spike-B5b-DONO.md) fica até o B7c). E7.156 node-backend no B7a (feature/105-o22-coleta sobre docs/105-o22-adr). PR 483: QA revalidou o merge e aprovou (2d2ef978); falta o review do merge.
+- 2026-11-16 08:05: brief selado docs/briefs/105-melhorias-15-11-tech-lead-86.md 721054cae447b5b68245f7b21638d970543190a6979ec1cf18db4eea079d371d
+- 2026-11-16 08:05: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-57.md 7ff4369d1ffb19a0e1482eb13f6e4918aba40682529697837901d3909d495762
+- 2026-11-16 08:05: brief selado docs/briefs/105-melhorias-15-11-security-engineer-17.md b97ca7259a9c6cad81abf7a758cb8f4350a1a7761d4c61acfc212f07032b8e58
+- 2026-11-16 08:05: brief selado docs/briefs/105-melhorias-15-11-ux-designer-25.md 11bc4c686bb92ca82358b7e2eedf48a7cdd0929a9fcd25ddc7fa6c29240f9b1c
+- 2026-11-16 08:05: E7.147: volta do O8 por tamanho (62254d39142a86cb56d89ec38615643fd8d623eb); revalidações E7.157 a E7.160 (review, QA, segurança, UX). Para a retro: o autor usou git stash na worktree 062 para guardar um resíduo de mutação de outro agente (regra do projeto: nunca git stash); o stash 'residuo-s11-sustentacao-antes-do-105-tamanho' fica lá, sem uso.
