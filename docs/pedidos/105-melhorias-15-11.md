@@ -472,6 +472,9 @@
 - E7.305 (qa-engineer): qa-engineer da K-383.
 - E7.306 (tech-lead): tech-lead do S8.
 - E7.307 (qa-engineer): qa-engineer do S8.
+- E7.308 (tech-lead): tech-lead do S1 escala P.
+- E7.309 (qa-engineer): qa-engineer do S1 escala P.
+- E7.310 (security-engineer): security-engineer do S1 escala P.
 
 ## Decisões
 
@@ -1342,3 +1345,7 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:39: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-85.md d1fc9ee86d697de04cc1e83800f8a03676e90817150c88fdf258e554a2ac816a
 - 2026-11-16 17:39: T10 na develop (fix/105-t10-develop, head a71f4c0f): 4 commits do motivo 11 e 14 trazidos por cherry-pick, pronto rc=0, review aprovado (A2 recomendado: texto Como se calcula só com o 14). Conferência falha só por escopo (CHANGELOG e 2 e2e do PR 487). QA em curso (E7.285).
 - 2026-11-16 17:44: T10 na develop: QA aprovado (e666505f) no head a71f4c0f; PR e merge pedidos ao assistente (fila123), na ordem 502, T10, 501, S8. Texto do cartão vira K-391.
+- 2026-11-16 17:46: entrega conferida 744e5a36e23676f9edc0cf6af88ef7b3e891890a
+- 2026-11-16 17:47: brief selado docs/briefs/105-melhorias-15-11-tech-lead-141.md 3235283350d85236cc640c71b85c54ff231cde02f2e6405446f3628e3c08ee53
+- 2026-11-16 17:47: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-86.md 0b85e0225a1706afba50b538d669366c4a1b75ee7ad69f72058399537b9fb73e
+- 2026-11-16 17:47: brief selado docs/briefs/105-melhorias-15-11-security-engineer-40.md fa3d4ad6deac91ef2b9fee5211b8c167f03a26b090c4383f682341c6f14a545d
