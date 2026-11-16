@@ -508,6 +508,10 @@
 - E7.341 (devops-engineer): devops-engineer do K-388.
 - E7.342 (tech-lead): Promoção da primeira versão da VM: resolver os conflitos do T10 com a homolog.
 - E7.343 (devops-engineer): K-388, volta 1: senhas fora do log.
+- E7.344 (tech-lead): tech-lead do K-388.
+- E7.345 (qa-engineer): qa-engineer do K-388.
+- E7.346 (security-engineer): security-engineer do K-388.
+- E7.347 (devops-engineer): devops-engineer do K-388.
 
 ## Decisões
 
@@ -1436,3 +1440,7 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 19:15: brief selado docs/briefs/105-melhorias-15-11-tech-lead-157.md 73562017d6f918f323ef417f99b43d8fc994ab29977c5711f675521371ab51e3
 - 2026-11-16 19:16: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-22.md 9f1a20a92e7a94eedf38bad2295c3d75f1c749ef8b2f348c507d17b2134044e3
 - 2026-11-16 19:16: Promoção #507 (develop -> homolog) DIRTY com 7 conflitos do T10 (homolog tem o 487, só o 14). Tech-lead resolve pelo lado da develop em release/105-vm-homolog e abre PR para a homolog sem mesclar (E7.342). O assistente não mescla na homolog sem ordem direta do dono (o dono disse que quem mescla a release 105 é o tech-lead), e o hook barra o merge do tech-lead por prazo (K-390): o merge na homolog depende do dono. K-388: review e segurança reprovaram (senhas antes do SET log_statement); volta única E7.343. Worktree 065 tinha deploy/sql apagado por um revisor; restaurado.
+- 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-tech-lead-158.md 2c9ceeb3228d8fa6f2ad7ad5fc4f8a4cbea76c819d48e2109c9a1a5db818e9d2
+- 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-96.md 7397c3605f43b1e398db2983ddaea4d3ba08355dad82808fbae65f00f0684ce6
+- 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-security-engineer-42.md 20e0631bac6c5b30e9a9f00a4d0e757daba91c7341d833b76833c63f40fc1e71
+- 2026-11-16 19:20: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-23.md 3b6633b1a557cac9773a5f903609d482da522471792e126f2f2cec5bf655da8c
