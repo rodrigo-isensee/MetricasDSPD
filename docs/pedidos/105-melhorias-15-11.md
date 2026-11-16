@@ -481,6 +481,7 @@
 - E7.314 (tech-lead): abrir o PR de fix/105-t10-develop.
 - E7.315 (tech-lead): abrir o PR de feature/105-s8-respondidos.
 - E7.316 (tech-lead): abrir o PR de fix/105-ref-sync-por-campo.
+- E7.317 (node-backend): S1 escala P, volta 1: testes de banco e SQL do DBA.
 
 ## Decisões
 
@@ -1365,3 +1366,5 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-143.md 387ad4077425f8c6e45f88fd1b6c313288fc1c84025637a8e6e0829755a7ffff
 - 2026-11-16 17:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-144.md e7ae16a3b4bbbc8196202234ffda7f4ca8e46c1690abcfed19f1334020dee3f7
 - 2026-11-16 17:58: S1: review reprovado (3f7d56f2): A1 fotografia do esquema sem escala_p, A2 acelerato-l9c compara a coluna nova (CI banco vermelho); A3 condição do merge: trazer a develop e regenerar deploy/sql com a 0040. Volta única depois do QA. PRs do S8 e da K-383 abertos pelo tech-lead (só abrir); T10 fica com o assistente (conferência só por escopo, regra 27a).
+- 2026-11-16 18:00: brief selado docs/briefs/105-melhorias-15-11-node-backend-83.md a54d9b25d0a99373ebe96f5227bb03b8660f14de41ddb658d72a9359df7c9736
+- 2026-11-16 18:00: S1: QA reprovado (7c1ba67d) pelos mesmos 2 testes de banco; volta única E7.317 ao node-backend com develop integrada e deploy/sql regenerado (pedidos-assistente/s1-volta1.md).
