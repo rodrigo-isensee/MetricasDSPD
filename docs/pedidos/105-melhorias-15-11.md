@@ -407,6 +407,7 @@
 - E7.239 (software-architect): D5b: SQL das três leituras R1.
 - E7.240 (node-backend): O12: volta 1 (versão de critério do domínio e teste do interruptor) com a develop junta.
 - E7.241 (software-architect): proposta de cálculo da espera invisível da Sustentação (EI_SUST).
+- E7.243 (node-backend): EI_SUST (espera invisível da Sustentação) com dado real pela opção 2 da proposta.
 
 ## Decisões
 
@@ -503,6 +504,9 @@ DECISÃO DO DONO (2026-11-16 12:34): S8 (reabertura): conta só os incidentes co
 DECISÃO DO DONO (2026-11-16 12:36): S1 (MTTA e MTTR) mede só os chamados da escala P1 a P5 da matriz; o cartão diz isso e mostra quantos chamados de outras escalas (DSPD-*, SSSC-*) e sem prazo ficam fora. → "B" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 12:45): D5b (S9): não mexer na projeção do motivo da Pendente agora (1 de 67 chamados com motivo em 12 semanas); o cartão mostra o tempo total em pendência e uma nota de que o motivo não está sendo preenchido no Acelerato; volta quando os times preencherem. Cartão K-381 para a nota. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 12:48): Promover já para a homolog o que está na develop (leva 1: O8, O6, O24, O17, O22, O14, causa raiz e o resto mesclado hoje) e abrir o PR de release para a main; o dono faz o merge na main. Carga do histórico do O22 depois da main. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 12:50): EI_SUST P-EI-1: opção 2 da proposta: tempo do cliente = soma do tempo em todas as etapas; tempo do time = total menos as esperas decididas na D5a (as que pausam o SLA do S1). → "B" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 12:51): EI_SUST P-EI-2: as etapas finais (Concluído, Encerramento, Causa Raiz, Revisão) ficam fora das duas visões, contadas. → "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 12:51): Terminar operacional, Acelerato e Apontamento; menos perguntas. Suposição (recomendação do arquiteto, o dono pode reverter): P-EI-3 a fila inicial conta como espera invisível. Apontamento: manter os valores provisórios de 16 h e dos limiares de achado (já no código) como suposição; foco no ambiente (migração 0034, coleta, calendário). → "foque no que pedi, acabar operacional,acelerato e apontamentos"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1147,3 +1151,5 @@ DECISÃO DO DONO (2026-11-16 12:48): Promover já para a homolog o que está na 
 - 2026-11-16 12:43: O12: review reprovou (A1 versão de critério com afeta vazio, A2 teste do interruptor); volta E7.240 com a develop junta (afeta O8, O14, O17 mantido). D5b R1 na base real: 67 chamados fechados com Pendente em 12 semanas; só 1 com motivo; pelo critério de parada do plano o L1 não vale. Pergunta ao dono P-D5b-1. S8: o pedido 066 já contava só respondidos; o delta do E7.237 é a contagem de sem resposta no cartão e a versão datada.
 - 2026-11-16 12:46: brief selado docs/briefs/105-melhorias-15-11-software-architect-24.md 90b64c9aa3f18eb558f32029b9b3685fe480289cc5e11dbdc8afc0ec8ab18de5
 - 2026-11-16 12:49: Release leva 1: o gerador de brief recusa a promoção develop para homolog (classe C pelo diff inteiro, sem conferência no head); a promoção vai pelo assistente (fila94: PR develop para homolog com merge commit depois do portão verde; PR homolog para main só aberto, o dono mescla). Proposta do EI_SUST pelo arquiteto (worktree 052h, docs/analises/105-proposta-ei-sust.md): 3 regras, recomendada a 2; achado: o de-para de etapas do Acelerato só conhece 11 das 44 etapas reais.
+- 2026-11-16 12:51: brief selado docs/briefs/105-melhorias-15-11-node-backend-78.md 10d8c76d55bf1ddc97720c192c1fcebae852abce84406614756c122883b7da9d
+- 2026-11-16 12:51: E7.243 node-backend: EI_SUST pela opção 2 (feature/105-ei-sust). PR 494 develop para homolog aberto pelo assistente; ele não mescla na homolog sem o dono confirmar (regra de ontem: a homolog é do tech-lead), já perguntou. fila95: leitura do ambiente do Apontamento (0034, coleta, calendário, variável).
