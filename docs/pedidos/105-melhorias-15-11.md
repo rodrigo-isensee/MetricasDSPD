@@ -541,6 +541,12 @@
 - E7.375 (devops-engineer): devops-engineer da fila de duas vagas.
 - E7.376 (devops-engineer): K-394: o gerador do SQL do DBA não apaga deploy/sql fora do wrapper; aviso de pg_stat_statements ao DBA.
 - E7.377 (devops-engineer): Duas vagas, volta 1: e2e numa fila própria de uma vaga.
+- E7.378 (tech-lead): tech-lead do K-394.
+- E7.379 (qa-engineer): qa-engineer do K-394.
+- E7.380 (security-engineer): security-engineer do K-394.
+- E7.382 (tech-lead): tech-lead do S1 escala P.
+- E7.383 (qa-engineer): qa-engineer do S1 escala P.
+- E7.384 (security-engineer): security-engineer do S1 escala P.
 
 ## Decisões
 
@@ -1527,3 +1533,12 @@ DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois
 - 2026-11-16 20:50: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-28.md dd427c9b87f837422d5951f4e4d2e7b301fba8e70ac3d86f1d279a260ef4d65f
 - 2026-11-16 20:51: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-29.md d7c92a632fe8ccf7ea09972d5b9f7057b99f8aec85b1276a906acbd5bce3601b
 - 2026-11-16 20:51: Duas vagas: QA (13b2c228) e devops (d46830e4) aprovados, review reprovou (A1: e2e na fila de duas vagas com portas fixas); volta única E7.377. K-394 (gerador do SQL não apaga deploy/sql; textos A5 e A6 da segurança) com o devops (E7.376). Esperando o dono: versão das fontes para a pasta Fontes (A develop agora, B primeira versão).
+- 2026-11-16 20:52: entrega conferida d1917f11fae09baefe4e83297d390e46e4ce5d70
+- 2026-11-16 20:52: brief selado docs/briefs/105-melhorias-15-11-tech-lead-171.md 6e27ffae47db88a01f09461532c1e615e0e4e25ce14ec73bb42704099ef499bf
+- 2026-11-16 20:53: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-103.md cacdd44094ce5531973e2636472b78c52d5a2a2a385d30d506b641c528bb885c
+- 2026-11-16 20:53: brief selado docs/briefs/105-melhorias-15-11-security-engineer-44.md 1eb88a977b93cc2b20f1be5337a9b96e20522a8939930cc7d13c8baf37f9e489
+- 2026-11-16 20:53: entrega conferida 07cfc675032c45616599d29a0dc9ec8de547bd8c
+- 2026-11-16 20:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-172.md a3eaf5c2585adedcae818d2922e2ed1bcfe0404bffae877c68fe7c7c0a490bfe
+- 2026-11-16 20:54: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-104.md 0e8e8901e1801bdb0c7c534b492ac36211a1ba94be0c12029a3930fb2dd89f54
+- 2026-11-16 20:54: brief selado docs/briefs/105-melhorias-15-11-security-engineer-45.md de797c1bcf9f34c21ddac307761d8b63af02b5e70336398083e3b61556931dc6
+- 2026-11-16 20:55: Primeira versão promovida para a homolog pelo assistente: #510 (release/105-vm-homolog) merge commit aa5b5bad; #507 fechado; #512 homolog -> main aberto sem mesclar (é do dono). Head do #511 confirmado ao assistente (418a30d4).
