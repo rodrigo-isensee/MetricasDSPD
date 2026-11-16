@@ -444,6 +444,8 @@
 - E7.277 (tech-lead): revalidação de tech-lead do 499 depois da integração.
 - E7.278 (qa-engineer): revalidação de qa-engineer do 499 depois da integração.
 - E7.279 (security-engineer): revalidação de security-engineer do 499.
+- E7.280 (tech-lead): tech-lead do K-381.
+- E7.281 (qa-engineer): qa-engineer do K-381.
 
 ## Decisões
 
@@ -1263,3 +1265,5 @@ DECISÃO DO DONO (2026-11-16 14:25): Dono, pelo assistente: em vez de esperar a 
 - 2026-11-16 15:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-76.md 3e79d7cdd6d49d5a819ffbff3b65cadfa7224b07292f67bb28adae2a3306c36b
 - 2026-11-16 15:14: brief selado docs/briefs/105-melhorias-15-11-security-engineer-35.md c81a20100012f426af5a859cd32fe0221302d3939de9357bb067c30bdf689b67
 - 2026-11-16 15:14: PR 499 (O12): a develop foi integrada por outra mão (f01fabf6, conflito só em 2 arquivos; deploy/sql igual); o merge do tech-lead foi descartado sem push. Revalidação E7.277 a E7.279. K-381 enviado (235e3acb). K-385: texto regra do domínio perto do limite de 3000.
+- 2026-11-16 15:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-125.md 0014c21bbba5295e00e82b084eead44aa9954de09d4ee8fdda54fd57b60033bb
+- 2026-11-16 15:19: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-77.md 45a9ad81532aa2ffa07fa337df908b62427fdc1c87e2eebc711e176ec83c3fcd
