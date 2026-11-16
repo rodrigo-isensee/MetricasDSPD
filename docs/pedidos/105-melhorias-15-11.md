@@ -1341,3 +1341,4 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 17:30: S8: review (988c0c2b) e QA (c4f01dfe) aprovados no head 6dcd705e; PR pedido ao assistente (fila122). ERRO-JARVIS: chamei o S8 de tempo de primeira resposta no brief e ao dono; é a taxa de reabertura (decisão S8 A); corrigido ao dono.
 - 2026-11-16 17:39: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-85.md d1fc9ee86d697de04cc1e83800f8a03676e90817150c88fdf258e554a2ac816a
 - 2026-11-16 17:39: T10 na develop (fix/105-t10-develop, head a71f4c0f): 4 commits do motivo 11 e 14 trazidos por cherry-pick, pronto rc=0, review aprovado (A2 recomendado: texto Como se calcula só com o 14). Conferência falha só por escopo (CHANGELOG e 2 e2e do PR 487). QA em curso (E7.285).
+- 2026-11-16 17:44: T10 na develop: QA aprovado (e666505f) no head a71f4c0f; PR e merge pedidos ao assistente (fila123), na ordem 502, T10, 501, S8. Texto do cartão vira K-391.
