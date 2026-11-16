@@ -312,6 +312,7 @@
 - E7.143 (ux-designer): ux-designer da tela do T3 e do T7 (6d5137f9).
 - E7.144 (software-architect): O22 B6: revisão da ADR 0020 e desenho da coleta do primeiro toque.
 - E7.145 (tech-lead): PR 483: conflito com a develop.
+- E7.146 (software-architect): motivo do bloqueio: id do BusinessMap não traduzido em fato_bloqueio.
 
 ## Decisões
 
@@ -838,3 +839,6 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 07:43: E7.136: plano do cartão O27 'Causa raiz dos bugs' (BusinessMap, painel operacional; Bug interno e Defeito em produção lado a lado; 5 perguntas D1 a D5 ao dono). E7.133: segurança do O8 por tamanho aprovada (d295045c; A1 recomendado: linha da régua com time inexistente descartada em silêncio). Tela do T3: UX aprovada com ressalvas (3 baixos; parecer na 069 sem commit). E7.144 arquiteto faz o B6 do O22.
 - 2026-11-16 07:43: brief selado docs/briefs/105-melhorias-15-11-tech-lead-82.md 90fccf56c169f255a4485057188515a698f54e8298cf90bed0e60429360ae2ad
 - 2026-11-16 07:43: PRs 487 (T10, 4a49d5fd) e 488 (tela do T3, 6d5137f9) abertos. PR 483 DIRTY depois do 482; E7.145 tech-lead integra.
+- 2026-11-16 07:45: PR 486 (O8 por tamanho): review reprovado (68dae939; A1 bloqueante: documentação de arquitetura ainda diz P, M e G e tamanho nulo até a WS1; A2 a A5 recomendados; código correto). Espera o QA para o brief único com UX R-1 a R-3 e segurança A1.
+- 2026-11-16 07:45: brief selado docs/briefs/105-melhorias-15-11-software-architect-19.md 506e590de5da30ba1c3cc06fb8bd814327475b7141bf6534c6076a6d336664c1
+- 2026-11-16 07:46: ACHADO do assistente na base real: fato_bloqueio tem só o motivo 'não classificado' (198 bloqueios); o block_reason_id do card chega com 10 valores mas não é traduzido; o T10 (PR 487) publicaria n=0. PR 487 parado. E7.146 arquiteto investiga a tradução e as métricas afetadas (BLOQUEADOS, O5, O19).
