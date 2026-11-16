@@ -123,6 +123,9 @@
 - E5.20 (tech-lead): review revalida a release 105 depois dos ajustes de texto.
 - E5.21 (tech-lead): mescla a release 105 na homolog (PR 472).
 - E5.22 (tech-lead): integra o upgrade do Forge 0.47.1.
+- E5.23 (security-engineer): security-engineer de forge/upgrade-0.47.1 (0e73cb6e).
+- E5.24 (qa-engineer): qa-engineer de forge/upgrade-0.47.1 (0e73cb6e).
+- E5.25 (devops-engineer): devops-engineer de forge/upgrade-0.47.1 (0e73cb6e).
 - E6.1 (node-backend): D2: S5, S6 e S7 com dado real sobre os domínios do D1b.
 - E6.2 (node-backend): D2 com as respostas do dono às P1 a P3.
 - E6.3 (tech-lead): review do D2 (S5, S6, S7).
@@ -221,6 +224,9 @@
 - E7.54 (qa-engineer): qa-engineer do aviso de mapa de etiquetas vazio (0610c5f4).
 - E7.55 (react-frontend): O26: motivo próprio com a data em que terá dado real.
 - E7.60 (software-architect): plano das táticas (FL2) com dado real.
+- E7.56 (tech-lead): tech-lead de fix/105-o26-motivo-data (97d972c2).
+- E7.57 (qa-engineer): qa-engineer de fix/105-o26-motivo-data (97d972c2).
+- E7.58 (ux-designer): ux-designer do texto do O26 (97d972c2).
 
 ## Decisões
 
@@ -558,3 +564,10 @@ ORDEM DO DONO (2026-11-16 05:17): Recado do dono pelo assistente (16/11): ao aca
 - 2026-11-16 05:19: E5.22: review do upgrade Forge 0.47.1 aprovado (docs/reviews/105-forge-0471.md, head 0e73cb6ebcdd94e0c22d68aa222eb59fc1f36523); classe C pelo forge-check (faltam segurança, QA e devops depois do CI); PR pedido ao assistente sem merge liberado. A1: .githooks/pre-push.local não é chamado pelo pre-push do projeto, cartão K-371.
 - 2026-11-16 05:20: entrega conferida 97d972c2fc1bc993844b91488a014e093c4ff62f
 - 2026-11-16 05:20: E7.55: O26 motivo com data entregue (97d972c2fc1bc993844b91488a014e093c4ff62f, entrega conferida); classe N (review e QA) + UX do texto; PR pedido ao assistente sem merge liberado.
+- 2026-11-16 05:21: brief selado docs/briefs/105-melhorias-15-11-security-engineer-11.md 053d920a71ab223b83c3a8b87171ab21466a34beebb42f41350f60fd29338ca7
+- 2026-11-16 05:22: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-39.md 11597c3aa322cbddb8190c7b7c6eb5d102ec55a777c95c1ecfd1e1a3cf217483
+- 2026-11-16 05:22: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-7.md 9c2c49148d5649b04878e88667f127e10abac6fb9f07d4be53a2ebccef0e6eee
+- 2026-11-16 05:22: brief selado docs/briefs/105-melhorias-15-11-tech-lead-61.md c960552a4a9ad23a29e4c04ddd50be1afeb6d9c1114f87023558d99fd7578b2c
+- 2026-11-16 05:22: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-40.md f0c16cc2858139a6d04fd1ee0548d1dec15e7792c8a64a155bcba1fb70626dbb
+- 2026-11-16 05:22: brief selado docs/briefs/105-melhorias-15-11-ux-designer-15.md ab3fd0d7b05ac731669c41b0bec5798308d705a967cbfa3b05e064dc92cc9d1e
+- 2026-11-16 05:23: E7.60: plano das táticas (FL2) gravado em /home/rodrigoisensee/pedidos-assistente/plano-taticas.md: lote 0 consulta (pedida ao assistente), lote 1 T11/T7/avanço do T9, lote 2 T3 e motivo de classe, lote 3 escopo do T9 pelas revisões, lote 4 T1/T2/T4/T6 depois das etiquetas; T5, T10, T12, T14 esperam a WS1. Defeitos achados: T3 acordado ausente vira 0 (t3.ts:49), T7 limite ausente vira 0 (mapa.ts:119), T9 adicionadas sempre false (projetor.ts:271). 9 dúvidas do dono pendentes (D-T1, D-T2, D-T3a, D-T3b, D-T7, D-T9, D-T8, D-T13, D-T11), seção 2 do plano.

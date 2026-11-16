@@ -51,6 +51,7 @@ Candidata: item 1, a que mais repetiu (5 ou mais vezes) e tem trava mensurável.
 ## Melhorias vistas (candidatas, só `MELHORIA:`)
 Nenhuma linha `MELHORIA:` foi lida por este rascunho (só as linhas citadas no brief). A tabela fica para o fechamento.
 - MELHORIA: (tech-lead, E5.22) a migração 0.47.1 instala o pre-push.local mesmo quando o pre-push do projeto é próprio e não o chama; o LEIA da migração deveria avisar. Candidata de fábrica.
+- MELHORIA: (software-architect, E7.60) o brief gerado manda começar pelo forge-check proximo, mas o software-architect não tem Bash; o gerador deveria omitir o passo para papéis sem shell. Candidata de fábrica.
 
 ## Clareza (do pedido)
 Não medido neste rascunho (pedido aberto; a seção "Registro de clareza" não foi lida). ERRO-JARVIS lidos: 2 linhas explícitas no histórico (11:05, 11:10), mais 1 só no brief.
