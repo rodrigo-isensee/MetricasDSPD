@@ -488,6 +488,7 @@
 - E7.321 (devops-engineer): K-392: test:pg estável em worktree sem .env.
 - E7.322 (tech-lead): tech-lead do EI_SUST.
 - E7.323 (qa-engineer): qa-engineer do EI_SUST.
+- E7.324 (tech-lead): abrir o PR de feature/105-ei-sust.
 
 ## Decisões
 
@@ -1384,3 +1385,5 @@ ORDEM DO DONO (2026-11-16 16:29): Os PRs para a develop (VM fila117, K-381 fila1
 - 2026-11-16 18:22: brief selado docs/briefs/105-melhorias-15-11-tech-lead-148.md 13e2548ffeaae8aec2400e53821341c36b6dc71b7eb70a76588a62348b2fbee2
 - 2026-11-16 18:22: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-89.md 6c1114cf432a8c5eae998962bd298a0db4e3a91813e02cef67c736e82e1417e0
 - 2026-11-16 18:23: EI_SUST: composição no cartão entregue (bcbe9ff4, pronto EXIT 0, entrega conferida); review e QA revalidam pelo delta. K-392 (test:pg estável) com o devops-engineer em fix/105-test-pg-ambiente.
+- 2026-11-16 18:30: brief selado docs/briefs/105-melhorias-15-11-tech-lead-149.md 3e10e20a4975e12ff76829c06a5ffd1ae0b0057fac1657c96a58e94309ecf15d
+- 2026-11-16 18:30: EI_SUST: review (95e74286) e QA (e43dbaa1) aprovados no head bcbe9ff4; tech-lead abre o PR (E7.324), merge com o assistente (fila125).
