@@ -266,6 +266,9 @@
 - E7.97 (security-engineer): security-engineer da coleta da causa raiz (28b25cf2).
 - E7.98 (react-frontend): T3 e T7 na tela: correção dos achados do PR 481, já na develop.
 - E7.99 (tech-lead): revalidação do review do T11 (volta 1).
+- E7.100 (node-backend): classe pela prioridade nativa: O6, O24, T1, T2, T4, T6 (L1a e L3).
+- E7.101 (node-backend): S11: conversão em Registro de Problema pelo campo Avaliação de Problema.
+- E7.102 (node-backend): O8 por tamanho com a régua de seis faixas por time.
 
 ## Decisões
 
@@ -329,6 +332,9 @@ DECISÃO DO DONO (2026-11-16 06:29): Opções do campo 48 Causa Raiz do Business
 DECISÃO DO DONO (2026-11-16 06:29): Prioridade nula: os times deveriam usar o campo; o dono pede o preenchimento; o painel mostra uma faixa 'Sem prioridade' visível e contada enquanto isso (nunca vira Média por omissão). → "sobre a pertunda da prioridade resposta A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:32): Régua de seis faixas: a faixa sem entrega num time aparece com 'sem entregas neste tamanho'; as seis faixas sempre aparecem na mesma ordem. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 06:35): Divisão P1: causa raiz de incidente contada por Registro de Problema e por sistema, por campo de lista fechada no fluxo de Problemas do Acelerato; primeiro, consulta só de nomes de campo para ver se o campo existe. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:40): T3 pela opção 1 da proposta-t3.md: fatias pelo tipo de card: Produto, Habilitador (Enabler), Correção em produção, Saúde técnica e de processo (Débito técnico + Melhoria); sem comparar com acordado; setor só como filtro. → "divisao do t3 aprovada" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:40): Prioridade (plano-prioridade.md): P-1 a O24 usa a fila da prioridade Média no lugar da classe Padrão; P-3 card sem prioridade fica fora da separação, numa faixa Sem prioridade visível e contada, nunca Média por omissão; P-4 o O6 também passa à prioridade na mesma versão de critério; P-5 os 60 dias de dado limpo do SLE recomeçam na troca; P-7 T1, T2, T4 e T6 ligam já com dado real. → "2- sim faca sua recomendacao" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 06:41): 3: o cartão de causa raiz do BusinessMap conta Bug interno e Defeito em produção, lado a lado (se o campo só existir no Bug interno, só ele). 4: a conversão do S11 usa o campo 'Avaliação de Problema' ('Aberto' = Registro de Problema aberto), só nos fluxos do PROC, com nota no cartão e versão de critério. 5: a régua de tamanho de seis faixas dos 7 times (plano-tamanho.md, seção 2a) aprovada; faixa sem entrega mostra 'sem entregas neste tamanho'; demais times 'sem tamanho registrado'. → "3,4 e 5 faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -706,3 +712,9 @@ DECISÃO DO DONO (2026-11-16 06:35): Divisão P1: causa raiz de incidente contad
 - 2026-11-16 06:38: brief selado docs/briefs/105-melhorias-15-11-react-frontend-29.md 33125c0d4ad974814bf82e5ec88cacce2384fba2cc072b4ba187ba05e9df60e0
 - 2026-11-16 06:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-69.md 973e41482d1944a3811d21fa9615d4dbcac540700088f500c547c0c74b08064e
 - 2026-11-16 06:38: ALERTA: PR 481 mesclado na develop (2c56d33bc166010ae4d1e066e7ecaf7641c80bea, 09:31:26Z, conta rodrigo-isensee, head 17f19b8f) sem merge liberado pelo Jarvis e antes do fim dos portões; review reprovado (A1 'desvio 0 p.p.' na tela do T3, A2 leitura falsa) e UX ajustar. Correção em PR novo: E7.98 react-frontend (fix/105-t3-tela-sem-zero). Perguntado ao assistente quem mesclou. PR 484 aberto (coleta da causa raiz); portões E7.95 a E7.97 disparados. E7.99 revalidação do review do T11 (c620fc9b).
+- 2026-11-16 06:38: PR 481: QA aprovado em f86be94a (mutantes: 7 mortos, 3 sobreviventes por falta de teste; A2 recomendado: limite_frentes 0 em BASE_BM_VAZIA, servico.ts:66, vira cartão). E7.94: consulta-problemas-campos.sql pronta (MySQL do Acelerato), pedida ao assistente.
+- 2026-11-16 06:39: PR 481: o dono confirmou 'foi eu que mesclei' (pelo navegador). Correção dos achados do T3 segue em PR novo (E7.98).
+- 2026-11-16 06:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-46.md 62114c08acdc287c831b1ff5db28edfb3b11d66284e9edec5d6ffa8a00035ed0
+- 2026-11-16 06:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-47.md 04f2c7ded51af65b34c100f06c9f877481bc8592047899368c6f00d2b6181ea8
+- 2026-11-16 06:41: brief selado docs/briefs/105-melhorias-15-11-node-backend-48.md d95243852e2efc209a6c76c9d536cb21d08a632cde48567707fcf0ff5f89e14c
+- 2026-11-16 06:42: Consulta do fluxo de Problemas (MySQL do Acelerato, só leitura): 'Causa raiz' existe mas é TEXT (texto livre, não entra pela ADR 0020 4d); campos de lista no mesmo fluxo: Metodologia de análise, Tipo de tratativa, Resultado da verificação, Domínio ou sistema afetado (14 de 18 preenchidos); 'Avaliação de Problema' tem só 'Não aplicável e com justificativa' (13), nenhum 'Aberto'. E7.100 prioridade (node-backend), E7.101 conversão do S11, E7.102 O8 pela régua de tamanho disparados.
