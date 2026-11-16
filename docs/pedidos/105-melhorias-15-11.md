@@ -464,6 +464,7 @@
 - E7.297 (qa-engineer): qa-engineer: revalida a produção da VM (volta 3).
 - E7.298 (security-engineer): security-engineer: revalida a produção da VM (volta 3).
 - E7.299 (react-frontend): EI_SUST: mostrar a composicao no cartão (K-387, A1 do review).
+- E7.300 (tech-lead): T10: trazer os commits do motivo 11 e 14 que ficaram só locais.
 
 ## Decisões
 
@@ -1313,3 +1314,6 @@ DECISÃO DO DONO (2026-11-16 16:11): Cópia para C:\Users\rodrigo.isensee\Deskto
 - 2026-11-16 16:14: brief selado docs/briefs/105-melhorias-15-11-security-engineer-39.md bdb159da67a365747e76c04535f788f79cea5417ee4cef3056639e69f059bceb
 - 2026-11-16 16:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-38.md c74096b51a71b5bd3d5c8751ec3adadfe643056a573a8178a7ca94309dd8cbb4
 - 2026-11-16 16:17: Produção da VM: review, QA e segurança aprovados no head 6aa86177 (volta 3). PR pedido ao assistente (fila117). Documento de implantação e deploy/sql copiados para a pasta Fontes do dono (decisão A).
+- 2026-11-16 16:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-134.md c6f370e5f2dfb1a3295fd74f3941e0c4fbe16edbb84a82a57a61e56e9d13555a
+- 2026-11-16 16:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-135.md 878e394da1dc516d253ecb92d1d993b7304a39803fda955de8c6cc1f21ac9894
+- 2026-11-16 16:20: ERRO-JARVIS: dei o T10 do motivo 11 (E7.264, 4 commits) como incluído no PR 487 sem conferir; os commits ficaram só na worktree 041, nunca enviados. A homolog tem o T10 só com o 14. Review reprovou (A1). E7.300: tech-lead traz os 4 commits por cherry-pick para fix/105-t10-develop. Há .git/config.lock vazio de 06:23 que o hook não deixa apagar.
