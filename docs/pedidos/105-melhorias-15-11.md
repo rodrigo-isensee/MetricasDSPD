@@ -426,6 +426,7 @@
 - E7.259 (devops-engineer): lacunas da VM: volta 1 (PG_REF_URL do timer de referências e textos).
 - E7.260 (security-engineer): revalidação da segurança das lacunas da VM.
 - E7.261 (devops-engineer): formato do parecer de devops das lacunas da VM (forge-check docs).
+- E7.262 (node-backend): K-382: a coleta avisa quando o Apontamento é esperado e PESSOA_ELIMINADA_SAL falta.
 
 ## Decisões
 
@@ -1213,3 +1214,4 @@ ORDEM DO DONO (2026-11-16 13:37): Ordem do dono ao assistente. Divisão: 496 com
 - 2026-11-16 13:51: Lacunas da VM: segurança aprovou na revalidação (f203c8e8). Falta só o formato do parecer do devops (E7.261). Depois, PRs da documentação da VM e das lacunas para a develop.
 - 2026-11-16 13:52: Parecer de devops das lacunas no formato (230d1470). PRs do pacote da VM (docs/105-implantacao-vm) e das lacunas (feature/105-vm-lacunas) pedidos ao assistente (fila104).
 - 2026-11-16 13:53: PRs 497 (documento e SQL da VM) e 498 (lacunas) abertos, BEHIND sem conflito; entram na vez, depois do 496. Cartão K-382: sal vazio desliga o Apontamento sem erro visível na VM.
+- 2026-11-16 13:55: brief selado docs/briefs/105-melhorias-15-11-node-backend-79.md 21d6817b555e0eaab3886d00593cfa23f6ddb612ae851ecfc25bfedbb4070d23
