@@ -333,6 +333,9 @@
 - E7.164 (security-engineer): security-engineer do B7a do O22 (3c2ddba0).
 - E7.165 (tech-lead): tech-lead do B7a do O22 (3c2ddba0).
 - E7.166 (qa-engineer): qa-engineer do B7a do O22 (3c2ddba0).
+- E7.167 (tech-lead): revalidação de tech-lead do motivo do O17.
+- E7.168 (qa-engineer): revalidação de qa-engineer do motivo do O17.
+- E7.169 (ux-designer): revalidação da UX do motivo do O17.
 
 ## Decisões
 
@@ -405,6 +408,7 @@ DECISÃO DO DONO (2026-11-16 06:46): O22, contas de automação (D4): o time faz
 DECISÃO DO DONO (2026-11-16 06:51): Dito ao assistente (16/11): o campo 'Causa raiz' do fluxo de Problemas do Acelerato fica texto livre; substitui o 'A' anterior. A causa raiz de incidente fica sem dado real com motivo definitivo (registrada em texto livre no Acelerato, não contabilizada), sem data de virada; a causa raiz de bug interno segue pelo campo 48 do BusinessMap (PR 484). → "Deixa como texto" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 07:05): Dito ao assistente (16/11), O22 D4/D5: não há contas próprias de automação; as regras rodam sob contas de pessoas; toda atualização com autor conta como toque. Consequência registrada: automação sob conta de pessoa não é separável; o cartão do O22 diz isso. O spike B5b segue por dentro só para medir a forma da resposta (o primeiro não mediu as revisões). → "acho que sao usados as contas das pessoas mesmo para automacao, entao pode considerar que nao tem conta de automacao e vale o que esta la" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 semanas (cerca de 7 h de API em uma ou duas noites); comentário recebido por e-mail de alguém de fora não conta como toque. → "faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 08:29): Fonte 2 de 9, Sistema afetado: não é campo; vem das etiquetas (tags) do BusinessMap com o prefixo 'SISTEMA - <nome do sistema>'; um card pode ter mais de um sistema. Dono criando os demais campos. → "sistemas envolvidos estao em TAGS comecadas por SISTEMA - Nome sistea" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -902,3 +906,7 @@ DECISÃO DO DONO (2026-11-16 07:07): O22: carregar o passado das últimas 12 sem
 - 2026-11-16 08:26: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-58.md 41dd95122a5b02bcd06d40763024b6fd3fa3808aa657fca20f6be7643f7f8bda
 - 2026-11-16 08:26: PR 488 (tela do T3) mesclado (c1c7be60). PR 485: update-branch (e2631ee0ffa226e9783442fda9d564ed09873a6b, só a develop); merge liberado. PR 486 (O8 por tamanho): review, QA, segurança e UX aprovados (41543e5c2608fbbc435dbd2fcb160f8e1d95439d); merge liberado na fila. E7.156: B7a do O22 entregue (3c2ddba09a13f4bcaf94644e6c3003cb09f0f3c2); portões E7.164 a E7.166.
 - 2026-11-16 08:29: E7.163: K-376 feito (fc27ecae3a84c511805e8e177e034a465a135155, fix/105-e5-e-extensao sobre a branch do T9: E5 e T9 usam a mesma função frenteAdicionadaAposInicio). K-374 não feito: a develop ainda tem o S11 antigo, que lê registroProblema; volta depois que o PR 485 entrar. O PR do K-376 fica para depois do merge do 483 (base empilhada).
+- 2026-11-16 08:30: brief selado docs/briefs/105-melhorias-15-11-tech-lead-88.md 595e44c9356cd4fe458ab25383809877efd87054a3463e187bc220c5bc2d92fe
+- 2026-11-16 08:30: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-59.md 63452c5b0c900b35b0dcc9895da58894602d493487c9b45ab7cb72806aad4c6b
+- 2026-11-16 08:30: brief selado docs/briefs/105-melhorias-15-11-ux-designer-26.md 2dedefd931b27a512aab64a471a1191148cb22ea94d953f4fba18ea989777542
+- 2026-11-16 08:31: E7.155: volta do motivo do O17 (a84925e3d10a0393ae8d9eed6aaf85dbf5972f1d, pronto verde); revalidações E7.167 a E7.169; PR pedido de novo ao assistente.
