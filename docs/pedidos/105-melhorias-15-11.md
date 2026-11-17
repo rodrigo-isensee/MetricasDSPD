@@ -609,6 +609,8 @@
 - E7.444 (tech-lead): tech-lead do K-377.
 - E7.445 (qa-engineer): qa-engineer do K-377.
 - E7.446 (node-backend): K-385: limite de 3000 do texto regra do domínio do BusinessMap e mensagem de erro.
+- E7.447 (tech-lead): tech-lead do K-385.
+- E7.448 (qa-engineer): qa-engineer do K-385.
 
 ## Decisões
 
@@ -1728,3 +1730,6 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 02:37: K-377 aprovado (review b1088167, QA 4f3b2f10); PR e merge na develop com o assistente (fila173).
 - 2026-11-17 02:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-91.md 1d48174fcfddc1a69a456994913c8e7bd9a22f2cab13373aff662692859bcca6
 - 2026-11-17 02:57: #525 (K-377, CHANGELOG em fragmentos) mesclado na develop pelo assistente: 86348027. Daqui em diante, cada PR grava changelog.d/.
+- 2026-11-17 03:05: entrega conferida 6a4a95e56a3c31b72351ec7ff64722089c3b1f63
+- 2026-11-17 03:05: brief selado docs/briefs/105-melhorias-15-11-tech-lead-193.md 1e319458b7b7d00af318354ff61dd5a980c952f3a73d7855d3e80daff6546717
+- 2026-11-17 03:05: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-122.md f8c950b030addd1e4d97c565ad46dfa235a5a3ec3b2751d91953201d7b1df76b
