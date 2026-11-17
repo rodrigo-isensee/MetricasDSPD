@@ -2079,3 +2079,5 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 - 2026-11-17 16:23: T8: segurança revalidada aprovada (64becc02; delta sem impacto). Faltam review e QA.
 - 2026-11-17 16:24: Assistente (fila227): no #546 o job testes termina (23 min) mas 7 testes do web passam do testTimeout de 5 s por lentidão do runner (arquivos de 100 a 110 s), nenhum por asserção. Decisão técnica do tech-lead (não do dono): E7.541 na branch do #546.
 - 2026-11-17 16:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-218.md afd887bcea1f957452793874fd62a8f4acbcfdf0b43f0533196f5572cd36f619
+- 2026-11-17 16:25: T8: review revalidado aprovado (6f075199; A1 a A4 resolvidos; mutante da guarda concluiNoPeriodo morto). Falta o QA.
+- 2026-11-17 16:27: T8: QA revalidado aprovado (fc485340; vermelho provado; 0 bugs). Os cinco portões aprovados. Próximo passo depois que o T3 entrar na develop: trazer a develop no T8, regerar deploy/sql (db:sql, A1 do devops), retestar a numeração das migrações e então o merge; o T15 vem depois do T8.
