@@ -903,6 +903,7 @@ PERGUNTA AO DONO (2026-11-17 14:03): "CI: os testes automáticos passam do tempo
 DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 PERGUNTA AO DONO (2026-11-17 19:24): "PERGUNTA: o GitHub parou de rodar o CI (desde 22:08 UTC todos os jobs falham em 1-2 s com 'recent account payments have failed or your spending limit needs to be increased'). A) o dono regulariza o pagamento ou sobe o limite de gasto do Actions (recomendado); B) esperar a virada do ciclo de cobrança, com tudo parado; C) aceitar provisoriamente o pronto e o e2e locais no lugar do CI (afrouxa o portão)."
+DECISÃO DO DONO (2026-11-17 19:47): Resposta à pergunta da cobrança do GitHub Actions (CI parado): não regularizar pagamento nem subir limite de gasto (opção A descartada). → "voce nao deve fazer nada que gasta dinheiro, porque voce esta dizendo sobre dinheiro real" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
