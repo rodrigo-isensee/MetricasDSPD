@@ -615,6 +615,9 @@
 - E7.450 (react-frontend): K-373: cartão em estado vazio mostra a nota de exclusão (contagem de fora) em toda métrica.
 - E7.451 (react-frontend): K-378: faixa Sem prioridade com n = 0 mostra só "nenhum cartão sem prioridade neste recorte".
 - E7.452 (react-frontend): K-366: barras com cor e padrão presos à série, não à posição.
+- E7.453 (tech-lead): review do K-366.
+- E7.454 (qa-engineer): QA do K-366.
+- E7.455 (ux-designer): revisão de UX do K-366.
 
 ## Decisões
 
@@ -1748,3 +1751,7 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 04:49: brief selado docs/briefs/105-melhorias-15-11-react-frontend-43.md 7fe41ce0c08b3370a6003486e7df28eccb3ec71db4c21130d77b507fbf1fc6c9
 - 2026-11-17 04:49: brief selado docs/briefs/105-melhorias-15-11-react-frontend-45.md 92601f51351518e1289cf3e78fed9b9c23ad4eb986239056a474f26b74448eb4
 - 2026-11-17 04:50: Triagem dos recomendados operacionais na develop (Explore): 16 já resolvidos (K-348 a K-365, K-369, K-372; cartões fechados com o PR); valem K-373, K-378, K-366 (react-frontend em paralelo: E7.450 a E7.452), K-357 (doc de UX) e K-374 (espera o D-15); K-351 em parte.
+- 2026-11-17 05:04: entrega conferida 1a42330abb39cd5a1c5e16f297e4df99bd43399d
+- 2026-11-17 05:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-194.md 5a072135a6eca9b71d6ffc369b702ada536c219c369723ff2b4dd359eba647ce
+- 2026-11-17 05:06: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-123.md 97e050fac76a172c2c13061dfe1c90627a7b91e1f013f89a6cb4ce5034bba1b1
+- 2026-11-17 05:06: brief selado docs/briefs/105-melhorias-15-11-ux-designer-33.md ff54fad23fc54d5c3439dc6fe6eec93e3bee56f6f77744b3794038ce1a617449
