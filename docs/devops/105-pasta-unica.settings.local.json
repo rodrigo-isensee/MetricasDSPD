@@ -2,9 +2,15 @@
   "sandbox": {
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
     "filesystem": {
       "allowWrite": [
         "/home/rodrigoisensee/MetricasDSPD-wt"
+      ],
+      "denyRead": [
+        "/home/rodrigoisensee/.ssh",
+        "/home/rodrigoisensee/MetricasDSPD-wt/*/.env",
+        "/home/rodrigoisensee/MetricasDSPD-wt/*/.env.*"
       ]
     },
     "network": {
@@ -14,8 +20,6 @@
       "allowedDomains": [
         "github.com",
         "api.github.com",
-        "codeload.github.com",
-        "objects.githubusercontent.com",
         "registry.npmjs.org"
       ]
     },
@@ -24,6 +28,10 @@
   "permissions": {
     "allow": [
       "Edit(//home/rodrigoisensee/MetricasDSPD-wt/**)"
+    ],
+    "deny": [
+      "Edit(//home/rodrigoisensee/MetricasDSPD-wt/*/.git/**)",
+      "Write(//home/rodrigoisensee/MetricasDSPD-wt/*/.git/**)"
     ]
   }
 }

@@ -768,6 +768,7 @@
 - E7.603 (agile-coach): erros do Jarvis (item 11 do relato) na retrospectiva do projeto (ordem 7 do dono).
 - E7.604 (security-engineer): parecer de segurança do plano da pasta única (pedido 106, E1.3).
 - E7.605 (devops-engineer): volta do plano da pasta única (A1 .env nos clones, A2 store-dir, A3 allowUnsandboxedCommands; A4 a A7 recomendados).
+- E7.606 (security-engineer): revalidação de segurança do plano da pasta única.
 
 ## Decisões
 
@@ -2259,3 +2260,4 @@ DECISÃO DO DONO (2026-11-17 20:26): Confirma o recibo das 7 ordens de 17/11 à 
 - 2026-11-17 20:30: brief selado docs/briefs/105-melhorias-15-11-security-engineer-56.md 1cc3b364ed25f08123f1013df63cc2ad7ace1760b567b3ffb89e63f3992626a7
 - 2026-11-17 20:31: Assistente parou, a pedido do dono, a prova local do lote (E7.599) que rodava fora da proteção na 090; prova descartada (ordem 4 anula a opção C). Laços de espera antigos do Jarvis fora da proteção: pedido ao assistente que encerre (fila261).
 - 2026-11-17 20:39: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-65.md dd8a3ea54adf694ec8e980a60362451137bcb7933a8cf523672c0bccf931dda9
+- 2026-11-17 20:41: brief selado docs/briefs/105-melhorias-15-11-security-engineer-57.md 04e6da2ca506ca3fa703bb577b9892d4d2e7c5c38c5c94d0ed19feb3e52b124a
