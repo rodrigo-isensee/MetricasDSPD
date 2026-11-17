@@ -2199,3 +2199,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 19:06: brief selado docs/briefs/105-melhorias-15-11-ux-designer-45.md e54b9bde1bf92a0d9bdd6920aafefe1668f2435fbbc46914d45297864129dd82
 - 2026-11-17 19:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-234.md 16ac7beb8872b9824f9165a0a1408c4c9b787c445531a4ad2022e73632bfeee4
 - 2026-11-17 19:07: brief selado docs/briefs/105-melhorias-15-11-ux-designer-45.md bc722a090e5cf44f951683949fa7ba1e26a8c9b0acaf31a5f50aeda004a8ad44
+- 2026-11-17 19:08: E7.581 review aprovou o e2e de filtros (5cd315ec); liberado ao assistente para mesclar primeiro (fila248, head e81e514b). E7.583 UX revalidou o T15: aprovado. K-412 e K-413 abertos (recomendados).
