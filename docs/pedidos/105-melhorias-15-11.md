@@ -2153,3 +2153,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:58: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-56.md e5af6300bc86ec2710fcf92a4f99633559859ae0f55a6ee43fab272566710a11
 - 2026-11-17 18:01: brief selado docs/briefs/105-melhorias-15-11-tech-lead-227.md 90ecf18d5f82bcce3ae181f309dcefe8a0ec60afaf74f24deecb83a80fbb33f0
 - 2026-11-17 18:01: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-144.md deaab9306991d35f2791e81e1e8fdfa52ec395aa7dacb6ef1b59471dc04adff8
+- 2026-11-17 18:01: CI da develop verde no acb62951 (rerun do run 44167128504, testes 18 min): prova da leva 1. Assistente levou ao dono a confirmação da promoção develop -> homolog (fila241).
