@@ -753,6 +753,7 @@
 - E7.588 (tech-lead): review do K-411.
 - E7.589 (qa-engineer): QA do K-411.
 - E7.590 (tech-lead): review do K-412 e do K-414 (classe T).
+- E7.591 (devops-engineer): K-405, custo em minutos do CI e versão do #549 sem gasto (decisão do dono de 17/11).
 
 ## Decisões
 
@@ -2222,3 +2223,4 @@ DECISÃO DO DONO (2026-11-17 19:47): Resposta à pergunta da cobrança do GitHub
 - 2026-11-17 19:35: E7.588 e E7.589 aprovaram o K-411 (38e5579f; pareceres em 402c1636); liberado ao assistente para depois do K-410 e do CI (fila252).
 - 2026-11-17 19:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-237.md 840ae6ccb1c7d4ad8e6c19c19a2deeef1e8d3e4af247e55fa5671509fd2725b5
 - 2026-11-17 19:45: E7.590 review aprovou o K-412 e o K-414 (798c12fa; parecer em 6d40a46e); liberado para depois do T15 e do CI (fila253). K-415 aberto (notas.ts:137).
+- 2026-11-17 19:49: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-60.md f2661668896b28271d0251fd2d0cccc5311b33f99ab2eb4fec7e4887e3f2dc7a
