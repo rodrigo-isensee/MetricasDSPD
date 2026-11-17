@@ -572,6 +572,8 @@
 - E7.407 (security-engineer): security-engineer do vm:preparar.
 - E7.408 (devops-engineer): devops-engineer do vm:preparar.
 - E7.409 (node-backend): K-397: reprojeção sem mudança não move a marca de coleta do Acelerato.
+- E7.410 (tech-lead): tech-lead da tela do O27.
+- E7.411 (qa-engineer): qa-engineer da tela do O27.
 
 ## Decisões
 
@@ -1611,3 +1613,7 @@ PERGUNTA AO DONO (2026-11-16 21:55): "vm:preparar: cada subida move a data de re
 - 2026-11-16 21:45: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-36.md 96beea4e727216c5e731c7945410a2e4180235ba1841ec4e43a1a6cc48bd7e69
 - 2026-11-16 21:45: K-396 volta (e0b84358): vm:preparar com 7 passos, rodado pelo migrate na subida; recusa migrar sem backup confirmado; ac:ref-sync idempotente no mesmo dia; bm:ref-sync-apontamento fora (falha em base vazia). Efeito a registrar: cada subida soma linhas em ctl_coleta e mexe na última carga do Acelerato. Review, QA, segurança e devops em curso, prazo 00:30.
 - 2026-11-16 21:55: brief selado docs/briefs/105-melhorias-15-11-node-backend-86.md ad55150b2d37b4cb8078f8b0d302057048e5446aaa2136cab0db0b708b35fe88
+- 2026-11-16 21:57: entrega conferida 8871569bb840e7a9544a8b25681610886d192426
+- 2026-11-16 21:57: brief selado docs/briefs/105-melhorias-15-11-tech-lead-179.md 4dd0e7e217291e6e044bd72ff195d60e555ab72563626506ec5c5e3bdec19a2e
+- 2026-11-16 21:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-111.md 00a99ff045768e6d13c1fed14f2388a7f69f4ce2259f287ef6dde7ff664ccc66
+- 2026-11-16 21:57: #509: e2e atualizados para a D5 (8871569b, entrega conferida); review e QA revalidam (E7.410, E7.411). vm:preparar: quatro portões aprovados no e0b84358 (ponta 972a9147); aguarda a escolha do dono sobre o A1 (data de referência).
