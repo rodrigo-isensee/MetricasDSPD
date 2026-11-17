@@ -718,6 +718,7 @@
 - E7.553 (qa-engineer): QA do K-407 e K-409 (roteiro da VM).
 - E7.555 (tech-lead): traz a origin/develop por merge na ci/105-esperas-explicitas (o #546 já entrou), pronto verde e envio; antes do review E7.554.
 - E7.554 (tech-lead): review das esperas explícitas (delta c7599d7d..220932ff, branch ci/105-esperas-explicitas), classe T.
+- E7.556 (devops-engineer): volta do K-407 (A1 e A2 do review, A1 a A3 do QA): volta da 0041 só pelo backup; down 1 da última migração.
 
 ## Decisões
 
@@ -2125,3 +2126,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:32: entrega conferida 220932ffc0655f77660a2321f0ef282589f65fde
 - 2026-11-17 17:37: brief selado docs/briefs/105-melhorias-15-11-tech-lead-223.md 4bca5102d54b1f7d0987ff3c16bdf4cd97463076b93380df51bf52dc3973c4d6
 - 2026-11-17 17:37: E7.548 entregue (220932ff, helper limiteEspera em 133 esperas, valida a variável, pronto verde). Publicado na branch nova ci/105-esperas-explicitas (o #546 já mesclado); E7.555 traz a develop, depois review E7.554 (classe T). K-407: review e QA reprovaram (fechar a vigência não deixa o down da 0041 passar); volta ao devops.
+- 2026-11-17 17:39: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-53.md 8309c65c75784ca49e378c3cfeefda127952b371037a3e5df5fc89a6cacb6a72
