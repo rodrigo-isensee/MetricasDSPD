@@ -629,6 +629,7 @@
 - E7.464 (tech-lead): review do K-399.
 - E7.465 (qa-engineer): QA do K-399.
 - E7.466 (ux-designer): revisão de UX do K-399.
+- E7.467 (react-frontend): K-400: mt-2 no contêiner de complementoVazio, sem o mt-2 próprio do S8 e do T9.
 
 ## Decisões
 
@@ -1794,3 +1795,4 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:58: K-399: QA aprovou (8728b307; 0 bugs, vermelho 1 falha com o operacionais.tsx do K-373). Falta o review.
 - 2026-11-17 05:58: Mesclado na develop pelo assistente: #528 (K-373) 5b2c4292. #529 (K-378) ainda no CI.
 - 2026-11-17 05:58: K-399: review aprovou (89d17076 com o parecer de UX; mutante morto), head e1bef9f4. Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila182).
+- 2026-11-17 05:59: brief selado docs/briefs/105-melhorias-15-11-react-frontend-47.md 9f81eae36d0bb1c3b3bbc95deb76fa760354c9defcc90ad107701b922e6c2a34
