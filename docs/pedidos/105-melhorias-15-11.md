@@ -2093,3 +2093,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 16:43: brief selado docs/briefs/105-melhorias-15-11-tech-lead-219.md 81b16b8ee5a3b65e322102b4c1b7e8b555a9262f2e3f6bf2affc71ff604df8e6
 - 2026-11-17 16:44: Ordem do dono 'Sim, aumente' (via assistente, fila228): já atendida no #546 pelo 18f16841: o limite que estourava era a espera assíncrona do Testing Library (5 s), não o testTimeout do vitest (já 90 s); no CI ela vai a 15 s. Review e devops revalidam; depois o assistente mescla.
 - 2026-11-17 16:45: #546: review revalidado aprovado (1f6de8a2; A1 recomendado: validar a variável vazia ou não numérica). O forge-check docs acusa formato do bloco de achados do parecer de devops: a revalidação do devops em curso deve corrigir. Falta o devops.
+- 2026-11-17 16:47: E7.544 devops aprovou a revalidação do #546; head c7599d7d liberado ao assistente (fila230); A1 review e A1/A2 devops vão para o K-405.
