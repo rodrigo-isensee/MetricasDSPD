@@ -1924,3 +1924,4 @@ PERGUNTA AO DONO (2026-11-17 10:17): "T8: 'vem do card da sprint com o tipo spri
 - 2026-11-17 10:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-96.md 3919c6079ff1a09c20861da695c4035218cafa0169dfe72546d662511bceff45
 - 2026-11-17 10:17: brief selado docs/briefs/105-melhorias-15-11-react-frontend-51.md 44e9b16bb82d7d91875a2eccb2346a11a1ec5cf70e401284ebd21952eac5e749
 - 2026-11-17 10:17: brief selado docs/briefs/105-melhorias-15-11-node-backend-97.md 3bbe72fc20f295cd857d2248d63cd4158758aa73087ef058ffd5e5832e7b47fd
+- 2026-11-17 10:31: K-214 mesclado na develop: #541 d7cdc22f; #540 (proposta do T2) 6fb535ed.
