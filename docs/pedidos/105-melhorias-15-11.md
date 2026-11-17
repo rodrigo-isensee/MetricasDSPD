@@ -2208,3 +2208,4 @@ PERGUNTA AO DONO (2026-11-17 19:24): "PERGUNTA: o GitHub parou de rodar o CI (de
 - 2026-11-17 19:24: entrega conferida 90531d9b6928188b32daaa0fe451814bb2b3cea6
 - 2026-11-17 19:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-235.md bcd724f5e6e730152bd078625163c685342f843af9d46671b27280dbbab7a757
 - 2026-11-17 19:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-235.md 862fccae7dffeab12ef34a85fc8b33db41671df785ad033f1fd9f0e4f2779486
+- 2026-11-17 19:26: E7.585 review aprovou o K-413 (90531d9b; parecer em 07122a10); liberado ao assistente para quando o CI voltar (fila251). A1 recomendado: o resto de SLUGS também não é usado (fica no K-413 como nota).
