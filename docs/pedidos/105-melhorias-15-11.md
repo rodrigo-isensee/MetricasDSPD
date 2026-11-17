@@ -664,6 +664,7 @@
 - E7.499 (node-backend): T8 com dado real (D-T8 = A): janela da sprint pelas datas de execução do card Sprint, teto de 30 dias úteis, vínculo dos filhos com a Sprint, comprometido x entregue, carry-over e entrada não planejada até onde o dado permite.
 - E7.500 (tech-lead): review do T2 com os prazos aprovados.
 - E7.501 (qa-engineer): QA do T2 com os prazos aprovados.
+- E7.502 (node-backend): volta do T2 com os prazos aprovados: CT-1 do qa-sle-pg.pg.test.ts passa a esperar os 4 prazos do arquivo real e nenhuma duplicação; rodar o test:pg.
 
 ## Decisões
 
@@ -1936,3 +1937,6 @@ ORDEM DO DONO (2026-11-17 10:45): "Gostaria de uma metrica detamanho das sprints
 - 2026-11-17 10:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-207.md ddaec697433763da80eedc558ddcd3ae054f65d9596fefdcea76d9510ed399ab
 - 2026-11-17 10:49: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-133.md 9c01b1fae650a0d0cc1e3260e7b0a336c18279a4c1af0df4d93f5f83094dbb5b
 - 2026-11-17 10:49: T2 prazos aprovados entregue (0dde8f64, pronto rc=0): businessmap-sle.json com os 4 prazos (aprovado_em 2026-11-17) e bm:ref-sync-sle no vm:preparar. Conferência: só escopo (server/package.json herdado da base). Review e QA (E7.500, E7.501) lendo só f15e4e4b..0dde8f64. Falta o roteiro da VM (docs/devops) citar o passo novo: com o devops depois.
+- 2026-11-17 10:52: T2 prazos: review aprovou (ad47e2b8; sem achados; valores conferidos contra a proposta). Falta o QA.
+- 2026-11-17 10:56: T2 prazos: QA reprovou (abac9111): A1 bloqueante, o CT-1 de server/tests/qa-sle-pg.pg.test.ts:35 ainda espera o arquivo vazio e falha no test:pg com os 4 prazos (357 de 358). Prazos carregam e não duplicam no PostgreSQL real. Volta única ao autor (E7.502).
+- 2026-11-17 10:58: brief selado docs/briefs/105-melhorias-15-11-node-backend-99.md 9ed77d238a75f4b5bb80ee6b638f52510edeb231dcb0b977f412f0ec199b4c39
