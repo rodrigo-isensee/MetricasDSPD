@@ -571,6 +571,7 @@
 - E7.406 (qa-engineer): qa-engineer do vm:preparar.
 - E7.407 (security-engineer): security-engineer do vm:preparar.
 - E7.408 (devops-engineer): devops-engineer do vm:preparar.
+- E7.409 (node-backend): K-397: reprojeção sem mudança não move a marca de coleta do Acelerato.
 
 ## Decisões
 
@@ -690,6 +691,7 @@ DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isense
 DECISÃO DO DONO (2026-11-16 21:26): Comando único de preparação da base na VM: A = a primeira carga fica fora (manual, com o dono); B = entra só com opção explícita. → "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 21:26): Leitura de 'monte um migration para isso': 1 = migração SQL de verdade (duplicaria código, vetado pelo briefing); 2 = o serviço migrate do docker-compose.prod.yml roda, na subida, migrações + listas + reprojeções + critérios, e o comando vm:preparar existe para rodar à mão. Usuários do banco seguem com o DBA; carga inicial fora. → "2" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 21:28): Meta do dono repassada pelo assistente às 21:30. Fila por essa meta no fila141: develop até ~01:00 (#513, #514, #505, #509, K-394, S1; K-396 se aprovado até 00:45), promoção à homolog ~01:00, PR para a main ~02:00. O merge na main segue do dono (CLAUDE.md); a trava de 1 revisão do ruleset não se contorna com --admin. → "main atualizada com tudo que preciso das metricas operacionais, Acelerato e apontamento as 03 da manha."
+PERGUNTA AO DONO (2026-11-16 21:55): "vm:preparar: cada subida move a data de referência do Acelerato até a próxima coleta (A1 do review). A) entra agora nas 03h e a correção vem num cartão (K-397, já em andamento); B) corrige antes de mesclar e provavelmente fica fora das 03h. Recomendo A."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1608,3 +1610,4 @@ ORDEM DO DONO (2026-11-16 21:28): Meta do dono repassada pelo assistente às 21:
 - 2026-11-16 21:44: brief selado docs/briefs/105-melhorias-15-11-security-engineer-47.md f411a534279113debfbe87f96ce39a6041d4568b75dab29686cbdc5b07d176f7
 - 2026-11-16 21:45: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-36.md 96beea4e727216c5e731c7945410a2e4180235ba1841ec4e43a1a6cc48bd7e69
 - 2026-11-16 21:45: K-396 volta (e0b84358): vm:preparar com 7 passos, rodado pelo migrate na subida; recusa migrar sem backup confirmado; ac:ref-sync idempotente no mesmo dia; bm:ref-sync-apontamento fora (falha em base vazia). Efeito a registrar: cada subida soma linhas em ctl_coleta e mexe na última carga do Acelerato. Review, QA, segurança e devops em curso, prazo 00:30.
+- 2026-11-16 21:55: brief selado docs/briefs/105-melhorias-15-11-node-backend-86.md ad55150b2d37b4cb8078f8b0d302057048e5446aaa2136cab0db0b708b35fe88
