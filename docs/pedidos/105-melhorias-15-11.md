@@ -714,6 +714,8 @@
 - E7.549 (node-backend): T8 traz a develop com o T3 (0041) por merge, confere a 0042, regenera deploy/sql e roda o pronto completo.
 - E7.550 (node-backend): K-406, teste da Iniciativa na fatia Produto do T3 e "Dívida técnica" no changelog (A1 e A2 do QA do T3).
 - E7.551 (devops-engineer): K-407 e K-409, roteiro da VM com a reversão da 0041 e o carregador dos prazos do T2.
+- E7.552 (tech-lead): review do K-407 e K-409 (roteiro da VM).
+- E7.553 (qa-engineer): QA do K-407 e K-409 (roteiro da VM).
 
 ## Decisões
 
@@ -2114,3 +2116,7 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:16: Leva 1 na develop, mesclada pelo dono: #543 T2 (eebb63e5), #544 limpeza (6b24111f), #545 T7 (c35b7ebd), #547 T3 (acb62951, mesclado com o CI do PR rodando). CI da develop no acb62951 na fila; promoção para homolog só com ele verde. E7.549 T8 traz a develop.
 - 2026-11-17 17:21: brief selado docs/briefs/105-melhorias-15-11-node-backend-108.md 8ae29980758852bae93103c8b59a13ffbb88d26adfc916e190e1c848b89b9ab2
 - 2026-11-17 17:21: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-52.md 2e554cf81abe928b1d0ea8eeff0d097129de7e4862d0256c48b645fc8a46d272
+- 2026-11-17 17:24: entrega conferida e8b897f6ba227696f1c7a9f544dbea6f82f3edff
+- 2026-11-17 17:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-222.md 9184f1c880e18afe12924215cd1900910252e3291a02828e8626f2fad4d2706a
+- 2026-11-17 17:29: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-141.md ea39a33f9f254fc8335fd5b36b8e4b49929d96bb6c56a176d3e1f1c481da3d84
+- 2026-11-17 17:29: ERRO-JARVIS: criei as worktrees 079, 080 e 081 sem instalar as dependências; o devops não instala (hook), e o push e o docs:check falharam duas vezes. Dado para a retro.
