@@ -733,6 +733,8 @@
 - E7.568 (devops-engineer): só o formato do bloco Achados do parecer de devops do K-405.
 - E7.569 (tech-lead): review do K-406 (teste da Iniciativa), classe T.
 - E7.570 (devops-engineer): volta do K-410 (A1 a A3 do review, A1 e A2 do QA): conferência depois do down da 0041.
+- E7.571 (tech-lead): revalidação do review do K-410 (90747058).
+- E7.572 (qa-engineer): revalidação do QA do K-410 (90747058) e formato do bloco Achados.
 
 ## Decisões
 
@@ -2164,3 +2166,7 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-229.md 0d829f8f980c88e7e6d51774cc2f7d571ab45e2bfcd24855f0a01b00f86ff41b
 - 2026-11-17 18:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-58.md bbfbf75d7c213f3234ad620e5786bb6bed2d5164da644d784c35469b6565a55d
 - 2026-11-17 18:06: K-405 passos 1 e 2a aprovados nos 4 portões (b67a4cbf; formato do parecer de devops corrigido em e4bb9428). Liberado ao assistente (fila242); PR precisa do rótulo afrouxa-regra do dono.
+- 2026-11-17 18:07: entrega conferida 907470582198670e6b51f28f1f0248726f4fbdfe
+- 2026-11-17 18:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-230.md 8d87655006542daa96107278216a716ec3a934b4363246116814f39f1076a2ba
+- 2026-11-17 18:08: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-145.md 000db55e9d741dfd61af3c6c3d3d1b6f817de08435c8d57253c667347df193da
+- 2026-11-17 18:09: E7.569 review aprovou o K-406 (97aa77a8); liberado ao assistente (fila243, head 6b5f5185). K-410 volta entregue (90747058); revalidação E7.571 e E7.572.
