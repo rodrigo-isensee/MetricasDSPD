@@ -772,6 +772,8 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 ORDEM DO DONO (2026-11-17 07:04): "faca a promocao para hml e depois pra main"
 ORDEM DO DONO (2026-11-17 07:04): "depois copie"
 DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.47.1
+PERGUNTA AO DONO (2026-11-17 09:10): "CLAUDE.md: a regra diz que o Acelerato é lido pela API pública (e-mail e token, só GET), mas a ADR 0023 (sua decisão) trocou pela tabela MySQL só leitura, e o código e a implantação usam ACELERATO_MYSQL_*. A) o tech-lead atualiza o CLAUDE.md para a leitura pelo MySQL, mantendo só leitura, allow-list e GRANT por coluna (recomendo); B) fica como está."
+PERGUNTA AO DONO (2026-11-17 09:10): "Aviso de itens de fora no cartão vazio: começar com 'Fora da conta:' (ex.: 'Fora da conta: 12 chamados ficaram fora desta métrica'), para não parecer que contradiz 'Não há itens para estes filtros'. A) sim (recomendo); B) não."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
