@@ -736,6 +736,7 @@
 - E7.571 (tech-lead): revalidação do review do K-410 (90747058).
 - E7.572 (qa-engineer): revalidação do QA do K-410 (90747058) e formato do bloco Achados.
 - E7.573 (node-backend): T15 traz o T8 já com a develop, numeração sequencial e pronto completo verde.
+- E7.574 (tech-lead): T15, aceite da fotografia do contrato (enum T15 em VISAO_GERAL e fotografia de resultados/T15) e pronto verde.
 
 ## Decisões
 
@@ -2174,3 +2175,5 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:09: E7.554 review aprovou as esperas explícitas (200f49e8, A1 e A2 recomendados); liberado ao assistente (fila244, head 041f766c).
 - 2026-11-17 18:11: E7.571 e E7.572 aprovaram o K-410 (90747058); liberado ao assistente (fila245, head ed0157e9). A4 a A6 do review viram K-411.
 - 2026-11-17 18:15: brief selado docs/briefs/105-melhorias-15-11-node-backend-109.md 4acfd81afccd9a4ab47df289afb832297aa8a79c39567319d080ccda45b93f50
+- 2026-11-17 18:26: brief selado docs/briefs/105-melhorias-15-11-tech-lead-231.md 6bd8ad5857193f2c0b2bf5d315f86cda0584a369d7fc6443894b2e990d08ea0d
+- 2026-11-17 18:26: E7.573 T15 trouxe o T8 com a develop (17caf2d2): numeração sequencial, pronto verde menos a fotografia do contrato (enum T15 em VISAO_GERAL e resultados/T15), que vai ao tech-lead (E7.574).
