@@ -608,6 +608,7 @@
 - E7.443 (devops-engineer): K-377, volta 1: todas as seções do CHANGELOG e o fluxo do juntar.
 - E7.444 (tech-lead): tech-lead do K-377.
 - E7.445 (qa-engineer): qa-engineer do K-377.
+- E7.446 (node-backend): K-385: limite de 3000 do texto regra do domínio do BusinessMap e mensagem de erro.
 
 ## Decisões
 
@@ -1725,3 +1726,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 02:34: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-121.md 2ce35f6a99cac8fb76bb2802e7cd3a5a5d66655636fb3a26c4bb646659adc406
 - 2026-11-17 02:34: K-377 volta entregue (206daf06: todas as seções do CHANGELOG, juntar pelo tech-lead por PR na develop antes da promoção); review e QA revalidam (E7.444, E7.445). Proposta ao dono pendente: ligar o conferir-release ao check do PR de release (A5).
 - 2026-11-17 02:37: K-377 aprovado (review b1088167, QA 4f3b2f10); PR e merge na develop com o assistente (fila173).
+- 2026-11-17 02:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-91.md 1d48174fcfddc1a69a456994913c8e7bd9a22f2cab13373aff662692859bcca6
