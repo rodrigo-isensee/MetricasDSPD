@@ -814,6 +814,7 @@ PERGUNTA AO DONO (2026-11-17 10:17): "T8: 'vem do card da sprint com o tipo spri
 DECISÃO DO DONO (2026-11-17 10:43): "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-17 10:45): "Gostaria de uma metrica detamanho das sprints, mostrando o tamanho medio em dias das sprints., isso no tatico por time"
 DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-17 11:58): "sim" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1966,3 +1967,5 @@ DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forg
 - 2026-11-17 11:53: T2 prazos: QA revalidado aprovado (6ef8fdda; test:pg 357 verdes; A1 fechado). Merge na develop com o assistente pela regra 27a (fila210). Depois: devops cita o passo bm:ref-sync-sle no roteiro da VM.
 - 2026-11-17 11:55: #543 (T2 prazos) DIRTY: 4 conflitos herdados do K-214 (squash no #541): businessmap-sle.json, server.md, qa-sle-pg.pg.test.ts, sle-businessmap.test.ts. Tech-lead traz a develop (E7.510).
 - 2026-11-17 11:56: brief selado docs/briefs/105-melhorias-15-11-tech-lead-209.md 6f27e0e88555628d44d9338630485eba3cf9f99c4d4b152460f6a8da9695a51d
+- 2026-11-17 11:57: T7: QA aprovou (593b8191; 0 bugs; vermelho 2 falham com a base; suíte do web 1906 verdes pela fila, os timeouts do autor eram carga). Volta de UX/review (E7.508) em curso; depois revalidação pelo delta.
+- 2026-11-17 11:58: Decisão do dono (12:00): promover para a main em duas levas: leva 1 (~14h30) com T2 prazos, T7 sem limite e T3 Habilitador; leva 2 (fim da tarde) com T8 sprint real e Tamanho das sprints. Homolog e main com o dono (o assistente precisa da confirmação direta dele para a homolog).
