@@ -656,6 +656,8 @@
 - E7.491 (react-frontend): K-404 volta 1: tirar a repetição de "fora da conta" no vazio (T9, E6, S5-S7/S11, O25) e ancorar os testes do S1 e do E6 em ^Fora da conta:.
 - E7.492 (tech-lead): review do K-214.
 - E7.493 (qa-engineer): QA do K-214 (com teste contra o PostgreSQL real).
+- E7.494 (tech-lead): revalidação do review do K-404 (delta da volta 1).
+- E7.495 (qa-engineer): revalidação do QA do K-404 (delta da volta 1).
 
 ## Decisões
 
@@ -1905,3 +1907,6 @@ PERGUNTA AO DONO (2026-11-17 09:19): "D-T8: o início e o fim da sprint vêm de 
 - 2026-11-17 09:47: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-131.md d65e00dfb00fa7d6053ced344333521b12ca9f9716cc6a1f42974091385891c6
 - 2026-11-17 09:49: K-214: review aprovou (a348c375; desvio de escopo aceito; vigência e sem DELETE conferidos; A1 recomendado: teste de prioridade retirada do arquivo seguir vigente; teto ~390 linhas). Falta o QA.
 - 2026-11-17 09:53: K-214: QA aprovou (16f4a31b; teste próprio contra o PostgreSQL real 6 de 6, mutação 3 de 3, dspd_ref sem UPDATE de dias_uteis nem DELETE). parecer delta do review: só o teste do QA. Merge na develop com o assistente pela regra 27a (fila205).
+- 2026-11-17 10:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-206.md 75288aea0d49f86053f082aae03d7981814c966207631db165b3827a7314b3b0
+- 2026-11-17 10:00: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-132.md 59bcb995b2fe2c903f8be892a27c75ca4668397dfb9acc91081deb7354ce492f
+- 2026-11-17 10:01: K-404 volta 1 entregue (22ebb624, pronto rc=0): vazio sem repetir 'fora' em T9, E6, S5-S7/S11 e O25; testes do S1 e do E6 ancorados. Conferência: só escopo (parecer de UX em docs/ux). Revalidação de review e QA pelo delta (E7.494, E7.495).
