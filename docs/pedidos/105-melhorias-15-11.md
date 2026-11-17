@@ -583,6 +583,10 @@
 - E7.418 (qa-engineer): qa-engineer da tela do O27.
 - E7.419 (tech-lead): tech-lead do K-393.
 - E7.420 (qa-engineer): qa-engineer do K-393.
+- E7.421 (tech-lead): tech-lead: revalida o S1 depois da junção.
+- E7.422 (qa-engineer): qa-engineer: revalida o S1 depois da junção.
+- E7.423 (security-engineer): security-engineer: revalida o S1 depois da junção.
+- E7.424 (devops-engineer): devops-engineer: revalida o S1 depois da junção.
 
 ## Decisões
 
@@ -1645,3 +1649,10 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:50: brief selado docs/briefs/105-melhorias-15-11-tech-lead-183.md 719ef050b364410df0a2ce5378e328bfe2ab569aa22c987e271df889fd6b2e67
 - 2026-11-16 22:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-114.md add37e174ca042a2a088d16de32db9af0429e24f3ea63bb6643adac8a0a1c0a1
 - 2026-11-16 22:56: K-393 aprovado (review 49f5919d, QA 6a337d9a); PR depois da promoção das 03h (fila153). Recomendados: nota no ADR 0029, teste do motivo só com espaços, critério de vazio unificado (cartão).
+- 2026-11-16 22:58: entrega conferida 549dfd8b9d8c7e7f85eca204ac7db7740a2f561c
+- 2026-11-16 22:59: brief selado docs/briefs/105-melhorias-15-11-tech-lead-184.md 67f674c689bc14329d7d1470ee459c5b1133970388eceee94fcf428069255747
+- 2026-11-16 22:59: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-115.md c21bb8a12d4da998f066dcafbd1e3f4f624139b4cc4b212a5c4a11a7cefc8c89
+- 2026-11-16 22:59: brief selado docs/briefs/105-melhorias-15-11-security-engineer-48.md efca99cf563b9bdea44b6c9cf09a6823fb74c950763c65946c2d114fa99ef470
+- 2026-11-16 22:59: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-37.md f3567db0f6a1684eff5983f2e7d10057772cb4303b1812f2f1a938ba55a1f225
+- 2026-11-16 23:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-185.md fea95d1263d4cd35c13250f8edf8d6d8a2a9d0dc89b810b03201a31c7f94484b
+- 2026-11-16 23:00: S1: conflito com o EI_SUST resolvido (549dfd8b, pronto rc=0, entrega conferida); os quatro portões revalidam a junção (E7.421 a E7.424).
