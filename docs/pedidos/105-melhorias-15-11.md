@@ -703,6 +703,7 @@
 - E7.538 (qa-engineer): revalidação do QA do T8.
 - E7.539 (security-engineer): revalidação da segurança do T8.
 - E7.540 (ux-designer): revalidação da UX do T8.
+- E7.541 (tech-lead): CI, testes do web lentos só no runner.
 
 ## Decisões
 
@@ -2074,3 +2075,7 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 - 2026-11-17 16:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-217.md cdf553078cb0eccd1b07ad125e2caa5a117e24ab4e7ecd52a637a4f4b4d5280b
 - 2026-11-17 16:21: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-140.md 06972a11c1d01d196595c0dd893cc83cadaf094e28ee7da662396f5b3686ff0d
 - 2026-11-17 16:21: brief selado docs/briefs/105-melhorias-15-11-security-engineer-53.md 6c71d0a98f1cd50ec7141cee4961469e0d4c546c5243b98591802e0c16ef39a8
+- 2026-11-17 16:22: T8: UX revalidada aprovada com ressalva (B1 e B2 resolvidos; M1 segue aberto como não bloqueante, mas o review já mostrou que abaixo de 20 a biblioteca devolve sprints vazias, então barras e tabela ficam vazias). Parecer sem commit na 078, para o review commitar.
+- 2026-11-17 16:23: T8: segurança revalidada aprovada (64becc02; delta sem impacto). Faltam review e QA.
+- 2026-11-17 16:24: Assistente (fila227): no #546 o job testes termina (23 min) mas 7 testes do web passam do testTimeout de 5 s por lentidão do runner (arquivos de 100 a 110 s), nenhum por asserção. Decisão técnica do tech-lead (não do dono): E7.541 na branch do #546.
+- 2026-11-17 16:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-218.md afd887bcea1f957452793874fd62a8f4acbcfdf0b43f0533196f5572cd36f619
