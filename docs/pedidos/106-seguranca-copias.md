@@ -10,6 +10,7 @@
 - E2. Cópia nova nasce com as dependências instaladas (script de criação de cópia) · `confirmado`
 - E3. `excludedCommands` (`pnpm`, `docker`, `psql`, `tsx` rodam sempre fora da proteção): o que quebra se sair e a recomendação ao dono · `técnico`
 - E4. Mover as cópias em uso para a pasta única e apagar as worktrees antigas sem perder trabalho (nada sem commit, nada fora da origem) · `técnico`
+- E6. Nada de .env nem senha no git: .gitignore também com *.pem, *.key, .pgpass, .netrc e .npmrc, e trava no commit e no CI contra senha (ordem do dono de 17/11) · `confirmado`
 - E5. Paralelismo sobe depois da pasta única (mais agentes e METRICAS_DSPD_SUITE_VAGAS de 2 para 3, olhando a memória) · `técnico`
 
 ## Etapas
@@ -30,6 +31,7 @@
 ## Decisões do usuário (registro literal)
 - decisões: as ordens e decisões do dono de 17/11 à noite estão no pedido 105 (ORDEM DO DONO de 2026-11-17 20:25 e DECISÃO DO DONO de 2026-11-17 20:26, "isso"; confirmação "recibo esta certo").
 ORDEM DO DONO (2026-11-17 20:38): Comandos da pasta única (docs/devops/105-pasta-unica.md): quem roda é o assistente do app, no lugar do dono. → "Peça ao assistente e ele roda tudo"
+ORDEM DO DONO (2026-11-17 20:56): Conferido agora sem ler conteúdo: .gitignore ignora .env e .env.* (exceto os .example); o git só tem .env.example, .env.homolog.example, server/.env.example e web/.env.example. Falta ignorar *.pem, *.key, .pgpass, .netrc e .npmrc e uma trava contra senha no commit. → "Nada dos env e senha devem ir para o git"
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono: no máximo 50 etapas por pedido, por tema). A etapa E7.602 do 105 continua lá até o devops entregar; a revisão e o resto andam aqui.
