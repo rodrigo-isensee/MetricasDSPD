@@ -638,6 +638,7 @@
 - E7.473 (tech-lead): revalidação do review do K-400 (delta da volta 1) e commit do parecer de UX.
 - E7.474 (qa-engineer): revalidação do QA do K-400 (delta da volta 1, bug 105-001).
 - E7.475 (agile-coach): retrospectiva parcial da madrugada de 17/11 (K-385, Táticas, K-375, K-366, K-373, K-378, K-399, K-400).
+- E7.476 (agile-coach): K-346: coluna critério de reversão em docs/kanban/melhorias.md para o forge-placar propostas voltar a funcionar.
 
 ## Decisões
 
@@ -1824,3 +1825,4 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:42: brief selado docs/briefs/105-melhorias-15-11-agile-coach-5.md 6bd42a2d181abb0d60366ae9990f0f160ed0bb735549b109a37b0b05080afbb5
 - 2026-11-17 06:46: ERRO-JARVIS (registro tardio, 05:55): brief de merge do K-399 (E7.471) sem dizer em que commit a worktree 068 estava; o primeiro merge caiu sobre o K-378 e o tech-lead refez.
 - 2026-11-17 06:46: Retrospectiva parcial da madrugada gravada (docs/105-retro-madrugada 3e760e42, docs/retros/105-parcial-madrugada-17-11.md): 3 ERRO-JARVIS, candidatas M1 a M5, forge-placar propostas falha pelo formato de docs/kanban/melhorias.md. resumo: os erros de forma do time: sem dado para comparar; os defeitos que escaparam: sem dado para comparar. PR na develop com o assistente (fila186).
+- 2026-11-17 06:47: brief selado docs/briefs/105-melhorias-15-11-agile-coach-6.md 9d7a6921a2710305de0106b68e275e5a169e7e61164b3ff130c7848db5adf103
