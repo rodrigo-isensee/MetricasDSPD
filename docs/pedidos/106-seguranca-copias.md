@@ -1,0 +1,34 @@
+# Pedido 106: segurança das cópias de trabalho (tudo dentro da proteção do terminal)
+
+- **Modo:** implementar
+- **Objetivo:** cumprir as ordens 3 e 5 do dono de 17/11 à noite (registradas no pedido 105): nenhum agente roda fora da proteção do terminal; todas as cópias de trabalho numa pasta única liberada na lista de escrita; toda cópia nova nasce com as dependências instaladas antes de qualquer brief.
+- **Clareza:** 2 confirmado; 3 técnico; 0 suposição; 1 pergunta
+- **Depende de:** nada. É a prioridade máxima e trava o paralelismo (ordem do dono "a maquin esta livre pode subir paralelimos" fica segurada até aqui).
+
+## Escopo
+- E1. Pasta única das cópias de trabalho dentro da proteção, com o texto do `.claude/settings.local.json` e os comandos exatos para o dono rodar no terminal dele · `confirmado`
+- E2. Cópia nova nasce com as dependências instaladas (script de criação de cópia) · `confirmado`
+- E3. `excludedCommands` (`pnpm`, `docker`, `psql`, `tsx` rodam sempre fora da proteção): o que quebra se sair e a recomendação ao dono · `técnico`
+- E4. Mover as cópias em uso para a pasta única e apagar as worktrees antigas sem perder trabalho (nada sem commit, nada fora da origem) · `técnico`
+- E5. Paralelismo sobe depois da pasta única (mais agentes e METRICAS_DSPD_SUITE_VAGAS de 2 para 3, olhando a memória) · `técnico`
+
+## Etapas
+- E1.1 (devops-engineer): plano da pasta única em docs/devops/105-pasta-unica.md (etapa E7.602 do pedido 105, já em andamento), com o settings novo e os comandos ao dono.
+- E1.2 (tech-lead): review do plano.
+- E1.3 (security-engineer): parecer de segurança do plano (lista de escrita, rede, excludedCommands).
+- E1.4 (dono): rodar os comandos no terminal dele.
+- E1.5 (devops-engineer): conferir, dentro da proteção, que commit, testes e pronto rodam numa cópia da pasta única.
+
+## Fora do escopo
+- Qualquer mudança no repositório do Forge (diretriz do dono: projeto não mexe no Forge, só sugere) · `confirmado`
+
+## Suposições
+
+## Perguntas na fila
+- PERGUNTA (depois do E1.1): tirar ou não `pnpm`, `docker`, `psql` e `tsx` de `excludedCommands`, com a recomendação do time e o risco para os testes com banco e o e2e.
+
+## Decisões do usuário (registro literal)
+- decisões: as ordens e decisões do dono de 17/11 à noite estão no pedido 105 (ORDEM DO DONO de 2026-11-17 20:25 e DECISÃO DO DONO de 2026-11-17 20:26, "isso"; confirmação "recibo esta certo").
+
+## Histórico
+- 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono: no máximo 50 etapas por pedido, por tema). A etapa E7.602 do 105 continua lá até o devops entregar; a revisão e o resto andam aqui.

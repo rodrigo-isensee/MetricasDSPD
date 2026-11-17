@@ -1,0 +1,30 @@
+# Pedido 109: pendências que dependem de dado e cartões soltos do 105
+
+- **Modo:** implementar
+- **Objetivo:** fechar o que sobrou do pedido 105 que não é merge nem CI nem segurança: métricas que esperam dado do BusinessMap e cartões recomendados.
+- **Clareza:** 1 confirmado; 3 técnico; 0 suposição; 0 perguntas
+- **Depende de:** pedido 108 (T8 na develop para o K-408); pedido 106 (cópias dentro da proteção).
+
+## Escopo
+- E1. T5: ligar quando os campos Área solicitante (Gerência) e Sistema afetado tiverem dado (obrigatórios no BusinessMap desde 17/11; 20 itens mínimos) · `confirmado`
+- E2. K-408: histórico das datas do dim_sprint (a segurança do T8 achou aceitável como projeção com staging append-only; o arquiteto confirma) · `técnico`
+- E3. K-376: E5 lê adicionado_apos_inicio_pai, que a base real nunca grava; alinhar à regra do T9 · `técnico`
+- E4. A1 do review do K-413: o resto de SLUGS em e2e/fixtures/constantes.ts também não é usado · `técnico`
+
+## Etapas
+- E1.1 (software-architect): K-408, confirmar ou propor o histórico do dim_sprint.
+- E1.2 (node-backend): K-376.
+- E1.3 (qa-engineer): resto de SLUGS.
+- E1.4 (node-backend): T5 com dado real, quando houver 20 itens por recorte.
+
+## Fora do escopo
+
+## Suposições
+
+## Perguntas na fila
+
+## Decisões do usuário (registro literal)
+- decisões: no pedido 105 (fontes 1 e 2 de 9, campos sendo criados no BusinessMap; "desculpa a t7 era a resposta da t5": os campos são obrigatórios e serão preenchidos).
+
+## Histórico
+- 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono).

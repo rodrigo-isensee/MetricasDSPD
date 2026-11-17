@@ -2253,3 +2253,4 @@ DECISÃO DO DONO (2026-11-17 20:26): Confirma o recibo das 7 ordens de 17/11 à 
 - 2026-11-17 20:20: brief selado docs/briefs/105-melhorias-15-11-tech-lead-240.md fa13a2574afe4b1865744df195c4a4a9755729ff98460a1daf57ecc76596187d
 - 2026-11-17 20:27: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-64.md 6794e46e68d7835b7c3880520722ca02bc23ac504c3d1ddc3a235e929b8d2f06
 - 2026-11-17 20:28: brief selado docs/briefs/105-melhorias-15-11-agile-coach-9.md ad856b783e5c84bb0e2d5056c807bb39018f81b76cb08f58334daaf9adb9e4ad
+- 2026-11-17 20:30: Ordem 6 do dono: o que falta do 105 foi dividido por tema em 106 (segurança das cópias), 107 (CI sem gasto), 108 (Táticas: merge e promoção) e 109 (pendências de dado). E7.602 entregue: plano da pasta única em docs/devops/105-pasta-unica.md (clones em /home/rodrigoisensee/MetricasDSPD-wt, settings novo, excludedCommands vazio recomendado), sem nada executado fora da proteção.

@@ -1,0 +1,29 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "filesystem": {
+      "allowWrite": [
+        "/home/rodrigoisensee/MetricasDSPD-wt"
+      ]
+    },
+    "network": {
+      "allowUnixSockets": [
+        "/tmp/claude-1000"
+      ],
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "codeload.github.com",
+        "objects.githubusercontent.com",
+        "registry.npmjs.org"
+      ]
+    },
+    "excludedCommands": []
+  },
+  "permissions": {
+    "allow": [
+      "Edit(//home/rodrigoisensee/MetricasDSPD-wt/**)"
+    ]
+  }
+}

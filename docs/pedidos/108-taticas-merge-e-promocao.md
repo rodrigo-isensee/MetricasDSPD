@@ -1,0 +1,33 @@
+# Pedido 108: Táticas e ajustes aprovados, merge na develop e promoção
+
+- **Modo:** implementar
+- **Objetivo:** levar à develop, à homolog e à main o que está pronto e aprovado (meta do dono: "acabar taticas ate amanha cedo"), só com o CI do PR terminado e verde (ordem 4) e sem gasto (ordem 1).
+- **Clareza:** 3 confirmado; 2 técnico; 0 suposição; 0 perguntas
+- **Depende de:** cota grátis do GitHub Actions de volta; pedido 107 (CI econômico entra antes, para não queimar a cota).
+
+## Escopo
+- E1. Merge na develop, um por vez, com o CI do PR terminado e verde, nesta ordem: e2e de filtros (fix/105-e2e-habilitador, e81e514b); esperas explícitas (ci/105-esperas-explicitas, 041f766c); K-407 (#548, 495f8d70); T8 (feat/105-t8-sprint-real, cb93e59e); K-406 (test/105-k406-iniciativa, 6b5f5185); K-410 (docs/105-k410-roteiro-dono, ed0157e9); K-411 (docs/105-k411-roteiro-dono-texto, 402c1636, depois do K-410); K-413 (test/105-k413-slugs, 07122a10); T15 (feat/105-tamanho-sprints, 452ef8b5, depois do T8); K-412, K-414 e K-415 (test/105-k412-k414-t15-texto, eb3cb753, depois do T15) · `confirmado`
+- E2. Promoção da leva 1 (T2, T7, T3) e da leva 2 (T8, T15) develop → homolog → main; a main é do dono · `confirmado`
+- E3. Ações na base depois da release (backup, migrate 0041 e 0042, bm:ref-sync, bm:ref-sync-sle, bm:projetar), pelo roteiro aprovado · `técnico`
+- E4. Recopiar a pasta Fontes depois da main · `confirmado`
+- E5. Limpeza das cópias de trabalho depois de cada merge (decisão do dono de cleanup) · `técnico`
+
+## Etapas
+- E1.1 (assistente do app, a pedido do Jarvis): merges do E1, um por vez, com o CI do PR terminado e verde.
+- E1.2 (tech-lead): release (CHANGELOG, review), com E1.3 (security-engineer) e E1.4 (qa-engineer).
+- E1.5 (assistente do app): PR develop → homolog com o portão verde.
+- E1.6 (dono): merge na main.
+- E1.7 (agile-coach): retrospectiva curta da release.
+
+## Fora do escopo
+- T5 (depende de dado no BusinessMap): pedido 109 · `confirmado`
+
+## Suposições
+
+## Perguntas na fila
+
+## Decisões do usuário (registro literal)
+- decisões: no pedido 105 (T2 aprovado, T3 = A, T7 sem limite, D-T8 = A, T15 "e isso", sprint pela conclusão, duas levas; ordens de 17/11 à noite).
+
+## Histórico
+- 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono). Tudo do E1 tem portões aprovados; nada mescla sem CI.
