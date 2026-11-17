@@ -774,6 +774,7 @@ ORDEM DO DONO (2026-11-17 07:04): "depois copie"
 DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.47.1
 PERGUNTA AO DONO (2026-11-17 09:10): "CLAUDE.md: a regra diz que o Acelerato é lido pela API pública (e-mail e token, só GET), mas a ADR 0023 (sua decisão) trocou pela tabela MySQL só leitura, e o código e a implantação usam ACELERATO_MYSQL_*. A) o tech-lead atualiza o CLAUDE.md para a leitura pelo MySQL, mantendo só leitura, allow-list e GRANT por coluna (recomendo); B) fica como está."
 PERGUNTA AO DONO (2026-11-17 09:10): "Aviso de itens de fora no cartão vazio: começar com 'Fora da conta:' (ex.: 'Fora da conta: 12 chamados ficaram fora desta métrica'), para não parecer que contradiz 'Não há itens para estes filtros'. A) sim (recomendo); B) não."
+DECISÃO DO DONO (2026-11-17 09:10): "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1867,3 +1868,4 @@ PERGUNTA AO DONO (2026-11-17 09:10): "Aviso de itens de fora no cartão vazio: c
 - 2026-11-17 08:41: entrega conferida 4e50555214cc879d259e9ea3e2a227d8f140ae61
 - 2026-11-17 08:41: K-402 entregue (4e505552, conferida): seção 1.6 do roteiro com as oito senhas da homologação; só documentação (classe sem diff de código); PR na develop com o assistente (fila201).
 - 2026-11-17 09:00: K-402 mesclado na develop: #538 ca6a1281.
+- 2026-11-17 09:11: K-403 sem entrega: o CLAUDE.md da main e da develop já diz que o Acelerato é lido pela tabela MySQL só leitura (linha 24, ADR 0023); a cópia que eu li era a da minha branch de quadro, atrasada. ERRO-JARVIS: perguntei ao dono sobre um texto que já estava certo, por comparar com a cópia local em vez da main. A decisão A do dono fica atendida sem mudança.
