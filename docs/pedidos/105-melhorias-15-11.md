@@ -783,6 +783,7 @@ ORDEM DO DONO (2026-11-17 09:12): "siga o desenvolvimento finalizando todas as m
 DECISÃO DO DONO (2026-11-17 09:13): "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-17 09:13): "e isso" · atributos: confere=seguro; forge=0.47.1
 PERGUNTA AO DONO (2026-11-17 09:17): "T3 (pergunta 5 da proposta-t3): Enabler (428 entregas, 20%, hoje escondidas em 'Trabalho de produto') vira categoria própria 'Habilitador' em todo o painel (filtro Tipo, P85 por tipo, T13), não só no T3? Registrada como mudança de critério com data nas métricas que usam o tipo. A) sim, em todo o painel (recomendo: uma lista só de categorias); B) só no T3; C) não separar."
+PERGUNTA AO DONO (2026-11-17 09:19): "D-T8: o início e o fim da sprint vêm de A) primeira entrada em execução até a primeira saída para concluído (587 de 793 sprints, 74%; recomendo), com teto de duração (ex.: sprints acima de 30 dias úteis contam como 'sem datas'); B) início até o prazo (237, 30%; 62 com prazo antes do início); C) prazo quando existir, senão fim de execução. E qual o teto de duração válido."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1882,3 +1883,4 @@ PERGUNTA AO DONO (2026-11-17 09:17): "T3 (pergunta 5 da proposta-t3): Enabler (4
 - 2026-11-17 09:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-49.md ed2f1b73a745a7a465602bb02b69e1b21b74253012bb01a872de98656340a350
 - 2026-11-17 09:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-95.md a745221a64a3025b7412adf4a23fb90fd9b29c3c004bb9edf2b1e679841aff04
 - 2026-11-17 09:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-93.md 155a195c8e33f1b027bad7c60245b0996afff29d2eb777a807a741f083ad56b4
+- 2026-11-17 09:19: T8 (E7.486, 08b5e904, docs/analises/105-t8-datas-sprint.md): 793 sprints; início e fim de execução juntos em 587 (74%), prazo em 247, 124 sem data, campos próprios vazios. Opções A (início a fim de execução, recomendada, com teto de duração), B (início ao prazo, 30%), C (prazo ou fim). Pergunta D-T8 ao dono depois da do T3. Doc vai para a develop com o assistente.
