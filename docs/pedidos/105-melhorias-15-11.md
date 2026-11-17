@@ -676,6 +676,7 @@
 - E7.511 (tech-lead): limpeza única autorizada pelo dono de ~/.forge-contrib/wt (worktrees do clone /home/rodrigoisensee/Forge) e das worktrees deste projeto já integradas, com as travas; relatório com o espaço liberado em docs/analises/105-limpeza-worktrees.md.
 - E7.512 (tech-lead): revalidação do review do T7 (delta da volta).
 - E7.513 (qa-engineer): revalidação do QA do T7 (delta da volta).
+- E7.514 (node-backend): T8: renumerar a migração 0041 do T8 para 0042 (o T3 usa a 0041), regenerar deploy/sql e checksums.
 
 ## Decisões
 
@@ -1986,3 +1987,5 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 12:23: T7: review revalidado aprovado (71620acc; A1 resolvido). Falta a revalidação do QA.
 - 2026-11-17 12:24: T7: QA revalidado aprovado (cdfa3876; tático 40 de 40). forge-check docs sem erro na ponta. Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila215). Leva 1: T7 pronto; faltam T2 (conflito) e T3.
 - 2026-11-17 12:30: T2 prazos: develop trazida por merge pelo tech-lead (abcc1775; test:pg 357 verdes; pronto rc=0). parecer delta: QA nenhum arquivo; review só o teste do QA. Head liberado ao assistente (fila216). Leva 1: T2 e T7 com o assistente; falta o T3.
+- 2026-11-17 12:52: T8 entregue (3cd6fc83, pronto rc=0 na 5a): janela first_start a first_end do card Sprint, teto 30 dias úteis, foraDaConta, comprometido x entregue, carry-over e não planejado (filho criado depois do início), mínimo 20; dim_sprint e fato_sprint_filho (só ids e instantes) na migração 0041; T8 no mapa real. CONFLITO: o T3 (ainda sem push) também criou a 0041. Decisão técnica: T3 fica com a 0041 (leva 1) e o T8 renumera para 0042 (E7.514) antes dos portões.
+- 2026-11-17 12:52: brief selado docs/briefs/105-melhorias-15-11-node-backend-101.md a2185db27a5aa10a074234823f26faed6e8b03c7efd53cc3cdb3a846a4492f1d
