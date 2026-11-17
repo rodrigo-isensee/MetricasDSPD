@@ -2013,3 +2013,4 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 13:09: T3: parecer de devops enviado pelo tech-lead (bec50100, depois de pnpm install na 077). Volta única E7.522 disparada na 068.
 - 2026-11-17 13:15: T3: QA aprovou (3a403b88; test:pg 351, web 1909, metricas 1486; vermelho 4 falham com a base; A1 recomendado: teste de Iniciativa -> Produto, mutante sobreviveu; A2: changelog diz 'Débito técnico', o tipo é 'Dívida técnica'). Os dois entram na volta E7.522 se couber; senão na revalidação.
 - 2026-11-17 13:15: brief selado docs/briefs/105-melhorias-15-11-node-backend-103.md 77f7488bc8dac1d4730afd939cf076d467e3e9c0790f48f411a5ddd6c3bbc54e
+- 2026-11-17 13:19: PRs #543, #544 e #545 UNSTABLE por jobs de testes e e2e cancelados (concorrência entre runs, não falha de teste). Pedido ao assistente rodar de novo um por vez (fila217).
