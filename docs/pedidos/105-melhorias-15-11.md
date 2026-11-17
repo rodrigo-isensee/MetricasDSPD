@@ -757,6 +757,10 @@
 - E7.592 (ux-designer): K-415, texto da nota do T15 (notas.ts:137) sem prometer um time só.
 - E7.593 (react-frontend): aplica o K-415 (oQueE do T15 em notas.ts:137) com teste, na branch do K-412.
 - E7.594 (devops-engineer): CI que gasta menos minutos (push só em develop e homolog; jobs pesados pulados em mudança só de documento), sem afrouxar portão.
+- E7.595 (tech-lead): review do CI econômico.
+- E7.596 (qa-engineer): QA do CI econômico.
+- E7.597 (devops-engineer): parecer de devops do CI econômico.
+- E7.598 (security-engineer): parecer de segurança do CI econômico.
 
 ## Decisões
 
@@ -2232,3 +2236,8 @@ DECISÃO DO DONO (2026-11-17 19:47): Resposta à pergunta da cobrança do GitHub
 - 2026-11-17 19:54: brief selado docs/briefs/105-melhorias-15-11-react-frontend-55.md 65e62e7dabeb38b247ed5fe2d7a6f5d4040b41a0ffdcc49a32983d51ffda3a15
 - 2026-11-17 19:57: E7.591 devops mediu o CI (ae2b619f): 1287 min em ~2 h de 17/11; push em branch de trabalho 820 min (duplica o run do PR), runs cancelados 710 min, branches docs 317 min. Cota acabou entre 21:10Z e 21:25Z. Economias propostas sem afrouxar portão: on.push só em develop e homolog (~820 min), pular jobs pesados em docs (~317), noturna do homolog (55 min/dia, decisão do dono); todas em arquivo protegido. #549 segurado; quando houver cota, só o Medir o runner e o 2b.
 - 2026-11-17 20:01: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-61.md 1d904e18c5c3a40acffa4114be68db6e8a16b4ce054dc66059bcd3e1d9e5dd40
+- 2026-11-17 20:04: entrega conferida 06aecfda01fb7ee2981a4ce4f11309ac8a24ef15
+- 2026-11-17 20:06: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-150.md e291d9b4d7bfd1fa1c01189e21ea612361ce0ad92a8a1cf0107691334db02cfc
+- 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-238.md dbdcbd2a61b431157c65a0d836a809c1a8ff86eb8d441d229f4b481d6f31e86e
+- 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-security-engineer-55.md f39423a1831b1d7ee1ef952f41bbfa4b9d6554d8dd0b2f80b942cd6bdede86b7
+- 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-62.md a18e9aca2c200a396716a6abbf6464d481fe5b206fd0011a1db9f82bc0a667ab
