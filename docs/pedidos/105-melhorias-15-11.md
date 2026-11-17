@@ -732,6 +732,7 @@
 - E7.567 (qa-engineer): QA do K-410 (roteiro do dono).
 - E7.568 (devops-engineer): só o formato do bloco Achados do parecer de devops do K-405.
 - E7.569 (tech-lead): review do K-406 (teste da Iniciativa), classe T.
+- E7.570 (devops-engineer): volta do K-410 (A1 a A3 do review, A1 e A2 do QA): conferência depois do down da 0041.
 
 ## Decisões
 
@@ -2161,3 +2162,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:03: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-57.md abddee07cab585e3617eb4cc17b251f0a6ff59d371d07c882d84daa6d901581e
 - 2026-11-17 18:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-228.md 01c5e3a7fef36e2921bc77ccb707912e3c1a497ab2987e7157c99445d7aed1bb
 - 2026-11-17 18:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-229.md 0d829f8f980c88e7e6d51774cc2f7d571ab45e2bfcd24855f0a01b00f86ff41b
+- 2026-11-17 18:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-58.md bbfbf75d7c213f3234ad620e5786bb6bed2d5164da644d784c35469b6565a55d
