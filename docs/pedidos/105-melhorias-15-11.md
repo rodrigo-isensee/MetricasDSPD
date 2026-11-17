@@ -733,6 +733,7 @@ ORDEM DO DONO (2026-11-16 21:28): Meta do dono repassada pelo assistente às 21:
 PERGUNTA AO DONO (2026-11-16 21:55): "vm:preparar: cada subida move a data de referência do Acelerato até a próxima coleta (A1 do review). A) entra agora nas 03h e a correção vem num cartão (K-397, já em andamento); B) corrige antes de mesclar e provavelmente fica fora das 03h. Recomendo A."
 DECISÃO DO DONO (2026-11-16 21:58): vm:preparar (K-396): A = entra na versão das 03h e a correção da data de referência do Acelerato vem no K-397; B = corrige antes de mesclar. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segue a fila da meta das 03h: merges na develop, promoção à homolog, PR para a main (merge com --admin pelo assistente, autorizado pelo dono a ele, só com checks verdes). Decisões novas de produto ficam pendentes para a manhã; o resto o time decide e registra. → "Vou dormir toque tudo"
+ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1735,3 +1736,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 03:05: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-122.md f8c950b030addd1e4d97c565ad46dfa235a5a3ec3b2751d91953201d7b1df76b
 - 2026-11-17 03:07: K-385: QA aprovou (0 bugs, vermelho provado), parecer 33c3d88e; recomendado A1: mover a entrada do CHANGELOG.md para changelog.d. Aguardando o review.
 - 2026-11-17 03:08: K-385: review aprovou (parecer cee3c6e5, head 2dd2cf29); A1 (fragmento em changelog.d) fica recomendado, a praticas §9 aceita a entrada direta até a próxima promoção. Merge na develop pelo assistente.
+- 2026-11-17 04:38: K-385 mesclado na develop pelo assistente: #526 d65624e7. Ordem do dono (04:40, pelo assistente): seguir com todas as Táticas na fila normal; homolog e main só com o dono acordado.
