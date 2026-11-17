@@ -597,6 +597,8 @@
 - E7.432 (devops-engineer): Roteiro da VM depois do S1, volta 1: receitas de rollback.
 - E7.433 (tech-lead): tech-lead do roteiro da VM depois do S1.
 - E7.434 (qa-engineer): qa-engineer do roteiro da VM depois do S1.
+- E7.435 (tech-lead): tech-lead do K-389.
+- E7.436 (qa-engineer): qa-engineer do K-389.
 
 ## Decisões
 
@@ -1688,3 +1690,8 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 00:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-188.md 28ddc2324491c76b2e45651c3d499685f718f70807e28504d7c3c1955934221e
 - 2026-11-17 00:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-117.md 8e8c0e0f1b98452bc2695220e2afeb83f765e3afee201a07fe1a9b6026a5f690
 - 2026-11-17 00:10: Roteiro: volta entregue (f0b151ca; receitas A restaurar backup e B só a 0040, provadas no PG 17). Review e QA revalidam (E7.433, E7.434).
+- 2026-11-17 00:10: #509 (O27) mesclado pelo assistente: 0b4f8ca5. Develop com toda a segunda versão; promoção espera só o PR do roteiro (revalidação em curso).
+- 2026-11-17 00:13: entrega conferida ec0d232e142501f34a540d347099942d8c4ffbed
+- 2026-11-17 00:13: brief selado docs/briefs/105-melhorias-15-11-tech-lead-189.md 229dab6e0092f264c5a6f819a0e2fff9d534f992e6afcbb714b7f3794dcdefbc
+- 2026-11-17 00:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-118.md e7560ad91e482d4a9ab11101833f593471601b63e804745ede6deece9dc2753d
+- 2026-11-17 00:14: Roteiro aprovado (review e3f0bed7, QA 1fe902b6; receitas provadas). Liberado ao assistente: PR do roteiro e, depois, a promoção develop -> homolog e a main (fila165). K-389 integrado (ec0d232e) e em portões (E7.435, E7.436), próxima versão.
