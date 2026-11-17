@@ -671,6 +671,7 @@
 - E7.506 (qa-engineer): QA do T7 sem limite.
 - E7.507 (ux-designer): revisão de UX do T7 sem limite.
 - E7.508 (react-frontend): volta do T7 sem limite: tirar o indicador "sem limite" repetido e trocar o rótulo para "frentes em andamento" (UX e review).
+- E7.509 (qa-engineer): revalidação do QA do T2 com os prazos aprovados (delta da volta, CT-1).
 
 ## Decisões
 
@@ -1959,3 +1960,5 @@ DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forg
 - 2026-11-17 11:36: T7: UX aprovou com ressalvas (E7.507; baixos: tile 'sem limite' repete o status; rótulo 'ao mesmo tempo' -> 'em andamento'; confirmar leitura do textoCompleto). Parecer sem commit na 076. Espero review e QA para decidir a volta.
 - 2026-11-17 11:39: T7: review aprovou (08c3c17d, com o parecer de UX; A1: rótulo 'limite de frentes simultâneas' sob 'sem limite' em CartaoT7.tsx:60, mesmo ponto da UX). Falta o QA; depois volta única: tirar o tile 'sem limite' repetido e trocar o rótulo para 'frentes em andamento'.
 - 2026-11-17 11:41: brief selado docs/briefs/105-melhorias-15-11-react-frontend-52.md 0e7c4128f3b9b10a22ec10fd735ed5ca7e99b461475ae12e6e8be896725a5f65
+- 2026-11-17 11:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-135.md 78facec78c7ea2627342fe3cf8ef6bbaa75c5e62968673b2ea7cb0eb701c0693
+- 2026-11-17 11:46: T2 prazos volta entregue (52339d11): CT-1 espera os 4 prazos e nenhuma duplicação; test:pg 357 verdes. Conferência: só escopo (server/package.json da base). parecer delta do review: só o teste do QA. Revalidação do QA (E7.509).
