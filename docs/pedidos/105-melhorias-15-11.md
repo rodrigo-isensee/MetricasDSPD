@@ -705,6 +705,8 @@
 - E7.540 (ux-designer): revalidação da UX do T8.
 - E7.541 (tech-lead): CI, testes do web lentos só no runner.
 - E7.542 (node-backend): T15 traz a branch do T8 aprovada (regra do período pela conclusão) por merge e usa a mesma janela.
+- E7.543 (tech-lead): revalidação do review do #546 (delta da espera assíncrona no CI).
+- E7.544 (devops-engineer): revalidação do devops do #546 (delta da espera assíncrona no CI).
 
 ## Decisões
 
@@ -2083,3 +2085,8 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 - 2026-11-17 16:25: T8: review revalidado aprovado (6f075199; A1 a A4 resolvidos; mutante da guarda concluiNoPeriodo morto). Falta o QA.
 - 2026-11-17 16:27: T8: QA revalidado aprovado (fc485340; vermelho provado; 0 bugs). Os cinco portões aprovados. Próximo passo depois que o T3 entrar na develop: trazer a develop no T8, regerar deploy/sql (db:sql, A1 do devops), retestar a numeração das migrações e então o merge; o T15 vem depois do T8.
 - 2026-11-17 16:30: brief selado docs/briefs/105-melhorias-15-11-node-backend-106.md c8983de60007a56daa217b5f92f2a36b1857133207410e4f7abbf95ab24e590e
+- 2026-11-17 16:42: CI E7.541 entregue pelo tech-lead (18f16841): a espera assíncrona do Testing Library vem de METRICAS_DSPD_ESPERA_ASYNC_MS, que só o passo de cobertura do CI define (15000); na estação segue 5000; nada pulado, sem retry; motivo no changelog e em comentários. ERRO-JARVIS: o detalhe atribuiu a falha ao testTimeout de 5 s, mas era o asyncUtilTimeout (o log trazia TestingLibraryElementError). Cartão K-405 aberto para investigar a lentidão do web no runner. Revalidação de review e devops do #546 pelo delta c08a69de..18f16841.
+- 2026-11-17 16:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-219.md 9ce4345ee00940a61b73852c0dc9dcd499a5104e2d281f95c37c42d2df9ae755
+- 2026-11-17 16:43: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-49.md 052e641c08d7909351428517512921bb34ddb50f47b2aafa23cddbad2aaf568a
+- 2026-11-17 16:43: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-49.md 962137b77949621679bec3890fd39e7015ceb8b0c1df5998458e90ccb267dd08
+- 2026-11-17 16:43: brief selado docs/briefs/105-melhorias-15-11-tech-lead-219.md 81b16b8ee5a3b65e322102b4c1b7e8b555a9262f2e3f6bf2affc71ff604df8e6
