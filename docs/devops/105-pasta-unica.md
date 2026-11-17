@@ -1,6 +1,6 @@
-# 105 - Pasta única das cópias de trabalho, dentro da proteção (E7.602, volta E7.605)
+# 105 - Pasta única das cópias de trabalho, dentro da proteção (E7.602, volta E7.605, volta 2 E7.607)
 
-Autor: devops-engineer. Data: 2026-11-17. Pedido: 105-melhorias-15-11. Revisão de segurança que reprovou a versão anterior: `docs/security/106-pasta-unica.md` (A1 a A3 bloqueantes, A4 a A7 recomendados). Este documento é proposta: nada aqui foi executado (só leitura e escrita de documento, tudo dentro da proteção). A decisão é do dono (`R-CONFORMIDADE`). Quem roda os comandos é o assistente do app, com as exceções da seção 3 (as que a própria proteção impede).
+Autor: devops-engineer. Data: 2026-11-17. Pedido: 105-melhorias-15-11. Revisão de segurança que reprovou a versão anterior: `docs/security/106-pasta-unica.md` (A1 a A3 bloqueantes, A4 a A7 recomendados) e a revalidação dele (A8 a A10 bloqueantes, A11 e A12 recomendados). A2, A4, A5, A6 e A7 ficaram resolvidos; esta volta 2 trata A8 a A12. Este documento é proposta: nada aqui foi executado (só leitura e escrita de documento, tudo dentro da proteção). A decisão é do dono (`R-CONFORMIDADE`). Quem roda os comandos é o assistente do app, com as exceções da seção 3 (as que a própria proteção impede).
 
 ## 1. Proposta
 
@@ -21,42 +21,84 @@ Escolha: clone, com `origin` = GitHub. Redação: a sessão aberta no principal 
 Arquivo pronto: `docs/devops/105-pasta-unica.settings.local.json`. Mudanças em relação à versão anterior:
 - **A3:** `sandbox.allowUnsandboxedCommands: false` (também no arquivo do projeto, como documentação; o que trava de fato é a do usuário, passo 2).
 - **A4:** saem `codeload.github.com` e `objects.githubusercontent.com`. Ficam `github.com`, `api.github.com` e `registry.npmjs.org`. Log de CI baixado pela CLI pode redirecionar a host de armazenamento do GitHub: o bloco de violações nomeia o host e o dono decide acrescentar.
-- **A1/A7:** `filesystem.denyRead` com `~/.ssh` e os `.env` da pasta única. O padrão com `*` **não foi testado** nesta versão; por isso a defesa principal do `.env` é o link simbólico (seção 3, passo 6), e o `denyRead` é a segunda camada. `~/.config/gh` fica legível de propósito (a CLI do GitHub precisa).
+- **A1/A7:** `filesystem.denyRead` com `~/.ssh` e os `.env` da pasta única. O padrão com `*` **não foi testado** nesta versão; por isso a defesa principal do `.env` é o link simbólico (seção 3, passo 6), e o `denyRead` é a segunda camada. **A12:** o `.env` do principal entra no `denyRead` por caminho absoluto (`/home/rodrigoisensee/Metricas/MetricasDSPD/.env` e `.env.*`), no arquivo do projeto e no de usuário (passo 3), porque o link simbólico das cópias aponta para ele. `~/.config/gh` fica legível de propósito (a CLI do GitHub precisa).
 - **A5:** `permissions.deny` de `Edit` e `Write` em `MetricasDSPD-wt/*/.git/**`. Limite honesto: isso barra as ferramentas de edição, não um `echo >> .git/config` no Bash. O controle real do envio à `main` é a regra da `main` no GitHub (exige PR, sem bypass para a conta dos agentes): o dono confirma no GitHub, o hook local é conveniência.
 - Segue sem `allowAllUnixSockets` e com `excludedCommands: []`.
 
+## 2.1 Agora, pelo assistente do app (esta noite, sem mexer em settings do dono)
+
+Tira a exposição de credenciais hoje. Tudo dentro da proteção da sessão atual; nada aqui altera `~/.claude` nem `.claude/`. Limites verdadeiros da proteção: o `.env` do principal é negado à leitura (não dá para tirar o hash dele daqui) e só as cópias da lista de escrita (041, 041b, 052b a 052h, 056, 056d) aceitam `rm`; as demais voltam ao dono. Nunca se exibe conteúdo: só nome de arquivo e os 12 primeiros caracteres do hash.
+
+1. **Varrer** todo `.env*` e arquivo de credencial nas cópias fora do principal (A8), só nome:
+```bash
+for d in /home/rodrigoisensee/MetricasDSPD-0* /home/rodrigoisensee/Metricas/MetricasDSPD-04*; do
+  [ -d "$d" ] && find "$d" -path '*/node_modules' -prune -o -path '*/.git' -prune -o -type f \( -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.pfx' -o -name '.npmrc' -o -name '.netrc' -o -name '.pgpass' -o -name 'id_rsa*' -o -name 'id_ed25519*' -o -name 'credentials*' \) -print
+done
+```
+   Conferência: lista só caminhos. O `.env.example` não é credencial (ignore). Entre eles deve aparecer `/home/rodrigoisensee/MetricasDSPD-052d/.env.antes-cert-20261031`.
+2. **Hash de cada achado** (12 caracteres), agrupando iguais:
+```bash
+# LISTA = a saída do passo 1 salva em arquivo no scratchpad
+while IFS= read -r f; do echo "$(sha256sum <"$f" | cut -c1-12)  $f"; done <"$LISTA" | sort
+```
+3. **O dono informa o hash do principal** (a proteção não o lê): no terminal dele, `sha256sum </home/rodrigoisensee/Metricas/MetricasDSPD/.env | cut -c1-12`, e cola só os 12 caracteres.
+4. **Apagar as IGUAL** que estejam em pasta liberada para escrita, uma a uma (`rm -- "<caminho>"`), conferindo o hash antes. As IGUAL fora da lista de escrita (as outras 05x e 06x) ficam para o terminal do dono, com o laço da seção 3, passo 2.
+5. **Voltam ao dono** (nunca se apaga aqui, nunca se exibe): todo achado DIFERENTE do principal, o backup `.env.antes-cert-20261031` se o hash não bater, e qualquer outro arquivo de credencial. Para cada um o dono escolhe: (a) mover para pasta fora de qualquer `allowWrite` e de qualquer cópia (por exemplo `~/segredos-antigos/`, modo 700), ou (b) apagar. Mover é do terminal dele (`mv`), porque as cópias fora da lista não são graváveis.
+6. Conferência final: repetir o passo 1; deve sobrar só link simbólico, `.env.example` e o que o dono decidiu manter fora. As cópias 052d e 056d já expuseram o `.env`: rotacionar só com indício de leitura (critério do `security-engineer`).
+
 ## 3. Comandos (numerados, um por linha, com conferência)
 
-Quem roda: o **assistente do app**, em sessão aberta **depois** do passo 3, dentro da proteção. Os passos marcados **[TERMINAL DO DONO]** a proteção impede, de propósito (escrita em `~/.claude` e em `.claude/` do principal; `.env` do principal negado à leitura; `.git/worktrees` do principal somente leitura). Neles o dono cola o comando no terminal dele.
+Quem roda: o **assistente do app**, em sessão aberta **depois** do passo 4, dentro da proteção (A11). Os passos marcados **[TERMINAL DO DONO]** a proteção impede, de propósito (escrita em `~/.claude` e em `.claude/` do principal; `.env` do principal negado à leitura; `.git/worktrees` do principal somente leitura). Neles o dono cola o comando no terminal dele.
 
 ### Parte A: terminal do dono (uma vez)
 
-1. **[TERMINAL DO DONO]** Conferir e apagar as cópias de `.env` fora do principal (A1), só se forem iguais ao do principal, comparando só o hash, sem exibir conteúdo:
+1. **[TERMINAL DO DONO]** O que a seção 2.1 não alcança (cópias fora da lista de escrita e o hash do principal): conferir **todo `.env*`** (A8: inclui `.env.antes-*`, `.env.local` etc., não só `.env`) fora do principal, comparando só o hash, sem exibir conteúdo:
 ```bash
 p=/home/rodrigoisensee/Metricas/MetricasDSPD/.env
 for d in /home/rodrigoisensee/MetricasDSPD-0* /home/rodrigoisensee/Metricas/MetricasDSPD-04*; do
-  f="$d/.env"; [ -f "$f" ] && [ ! -L "$f" ] || continue
-  if [ "$(sha256sum <"$f")" = "$(sha256sum <"$p")" ]; then echo "IGUAL  $f"; else echo "DIFERENTE $f"; fi
+  for f in "$d"/.env*; do [ -f "$f" ] && [ ! -L "$f" ] || continue
+    case "$f" in *.example) continue;; esac
+    if [ "$(sha256sum <"$f")" = "$(sha256sum <"$p")" ]; then echo "IGUAL  $f"; else echo "DIFERENTE $f"; fi
+  done
 done
 ```
-   Conferência: cada linha diz IGUAL ou DIFERENTE (nunca o conteúdo). As DIFERENTE ficam e o dono decide caso a caso.
-2. **[TERMINAL DO DONO]** Apagar as IGUAL (repita o laço trocando o `echo IGUAL` por `rm -- "$f"`, ou apague uma a uma):
+   Conferência: cada linha diz IGUAL ou DIFERENTE (nunca o conteúdo). As DIFERENTE ficam e o dono decide caso a caso: mover para fora de qualquer cópia e de qualquer `allowWrite` (ex.: `mkdir -m 700 ~/segredos-antigos && mv -- "$f" ~/segredos-antigos/`) ou apagar. Outros arquivos de credencial (`*.pem`, `*.key`, `.npmrc`, `.netrc`, `.pgpass`, `id_*`) entram pela varredura da seção 2.1, passo 1.
+2. **[TERMINAL DO DONO]** Apagar as IGUAL (`p` do passo 1 precisa estar definido):
 ```bash
 for d in /home/rodrigoisensee/MetricasDSPD-0* /home/rodrigoisensee/Metricas/MetricasDSPD-04*; do
-  f="$d/.env"; [ -f "$f" ] && [ ! -L "$f" ] || continue
-  [ "$(sha256sum <"$f")" = "$(sha256sum <"$p")" ] && rm -- "$f" && echo "apagado $f"
+  for f in "$d"/.env*; do [ -f "$f" ] && [ ! -L "$f" ] || continue
+    case "$f" in *.example) continue;; esac
+    [ "$(sha256sum <"$f")" = "$(sha256sum <"$p")" ] && rm -- "$f" && echo "apagado $f"
+  done
 done
 ```
-   Conferência: `ls /home/rodrigoisensee/MetricasDSPD-0*/.env /home/rodrigoisensee/Metricas/MetricasDSPD-04*/.env 2>&1` não lista arquivo regular (link simbólico, como o da 076, pode ficar). As cópias 052d e 056d já expuseram o `.env`; rotacionar só se houver indício de leitura (critério do `security-engineer`).
-3. **[TERMINAL DO DONO]** A3: travar a saída da proteção na configuração de usuário, preservando o que já existe (precisa de `jq`):
+   Conferência: `find /home/rodrigoisensee/MetricasDSPD-0* /home/rodrigoisensee/Metricas/MetricasDSPD-04* -maxdepth 2 -name '.env*' -type f ! -name '*.example'` só lista o que o dono decidiu manter (link simbólico, como o da 076, pode ficar). As cópias 052d e 056d já expuseram o `.env`; rotacionar só se houver indício de leitura (critério do `security-engineer`).
+3. **[TERMINAL DO DONO]** A3 e A10: ligar a proteção e travar a saída na configuração de **usuário** (`~/.claude/settings.json`), preservando o que já existe (precisa de `jq`). Vale para toda sessão, inclusive as abertas dentro de um clone, que hoje rodam sem proteção porque o `settings.local.json` só existe no principal:
 ```bash
 cp ~/.claude/settings.json ~/.claude/settings.json.antes
-jq '.sandbox = ((.sandbox // {}) * {"allowUnsandboxedCommands": false, "network": {"strictAllowlist": true}})' ~/.claude/settings.json.antes > ~/.claude/settings.json.novo && jq -e . ~/.claude/settings.json.novo >/dev/null && mv ~/.claude/settings.json.novo ~/.claude/settings.json
+jq '.sandbox = ((.sandbox // {}) * {"enabled": true, "allowUnsandboxedCommands": false, "network": {"strictAllowlist": true}, "filesystem": {"denyRead": ["/home/rodrigoisensee/.ssh", "/home/rodrigoisensee/Metricas/MetricasDSPD/.env", "/home/rodrigoisensee/Metricas/MetricasDSPD/.env.*"]}})' ~/.claude/settings.json.antes > ~/.claude/settings.json.novo && jq -e . ~/.claude/settings.json.novo >/dev/null && mv ~/.claude/settings.json.novo ~/.claude/settings.json
 ```
-   Texto exato resultante em `~/.claude/settings.json`: `"sandbox": { "allowUnsandboxedCommands": false, "network": { "strictAllowlist": true } }` (as outras chaves do arquivo permanecem). Sem `jq`: edite o arquivo à mão com esse bloco. Conferência: `jq '.sandbox' ~/.claude/settings.json` mostra as duas chaves; desfazer: `cp ~/.claude/settings.json.antes ~/.claude/settings.json`.
+   **Texto exato (opção 1, recomendada, usuário)** em `~/.claude/settings.json` (as outras chaves do arquivo permanecem; o `jq` substitui as listas `denyRead` que já existiam, então confira o `.antes` se houver uma):
+```json
+"sandbox": {
+  "enabled": true,
+  "allowUnsandboxedCommands": false,
+  "network": { "strictAllowlist": true },
+  "filesystem": { "denyRead": ["/home/rodrigoisensee/.ssh", "/home/rodrigoisensee/Metricas/MetricasDSPD/.env", "/home/rodrigoisensee/Metricas/MetricasDSPD/.env.*"] }
+}
+```
+   **Texto exato (opção 2, alternativa, projeto)** em `.claude/settings.json` versionado do projeto (entra por branch e review; chega aos clones pelo `git`):
+```json
+{ "sandbox": { "enabled": true, "allowUnsandboxedCommands": false } }
+```
+   **Recomendo a opção 1.** O arquivo do projeto vive dentro de cada clone, que é gravável pelo agente (a regra de `Edit` bloqueia só `.git/**`), e uma sessão pode desfazê-lo para a seguinte; o de usuário fica fora de qualquer pasta liberada. Só a opção 1 impõe também `strictAllowlist` e o `denyRead` do principal nos clones. Não testado: a precedência entre usuário e projeto quando divergem; por isso a opção 2 sozinha não basta. As duas juntas não conflitam. A escolha é do dono.
+   Conferência: `jq '.sandbox' ~/.claude/settings.json` mostra as quatro chaves; desfazer: `cp ~/.claude/settings.json.antes ~/.claude/settings.json`. Reinicie as sessões abertas.
    - **O que deixa de funcionar:** `dangerouslyDisableSandbox` é ignorado e todo comando roda na proteção; `strictAllowlist` nega (em vez de perguntar) host fora da lista. Perdem a saída: `docker`, `psql`, `test:pg`, `db:*`, coleta real, e2e, e qualquer comando que precise de host fora de `github.com`, `api.github.com`, `registry.npmjs.org`, de `~/.ssh` ou de escrita fora da pasta única.
-   - **`git push` e `gh`:** continuam possíveis só se rodarem dentro da proteção: `git push` do clone (escreve em `.git` do clone; fala com `github.com`) e `gh` (fala com `api.github.com`, lê `~/.config/gh`). **Não consegui testar** o push com a credencial do dono dentro da proteção (a credencial por `~/.ssh` fica negada pelo A7: o `origin` precisa ser HTTPS com a CLI como credencial, ou o dono troca para chave dedicada). Se falhar, o assistente não contorna: pede ao dono que rode o `git push` no terminal dele. Operações no repositório principal (`git worktree`, push do principal) que a proteção barre também vão ao terminal do dono.
-   - **Só no CI ou no terminal do dono:** `test:pg`, `db:*`, coleta e e2e.
+   - **Regra do clone (A9): nada fora da proteção roda dentro de um clone.** O agente pode ter reescrito `.git/config`, os `.githooks` e o store, e um comando fora da proteção executaria isso.
+     - `git push`: roda dentro da proteção (escreve em `.git` do clone; fala com `github.com`; `origin` HTTPS com a CLI como credencial, pois `~/.ssh` está negado). **Não testado** com a credencial do dono. Se falhar, o assistente não contorna: o dono, no terminal dele, busca do clone para o principal (`git -C /home/rodrigoisensee/Metricas/MetricasDSPD fetch /home/rodrigoisensee/MetricasDSPD-wt/<NNN> <branch>:<branch>`) e envia **dali**, nunca de dentro do clone.
+     - Script à mão: só dentro da proteção ou a partir do principal; nunca no terminal do dono com o clone como diretório atual.
+     - `test:pg`, `db:*`, coleta e e2e: só no CI ou no repositório principal; nunca no clone.
+     - `gh`: dentro da proteção (fala com `api.github.com`, lê `~/.config/gh`).
 4. **[TERMINAL DO DONO]** Instalar a configuração do projeto e reiniciar a sessão:
 ```bash
 cp /home/rodrigoisensee/Metricas/MetricasDSPD/.claude/settings.local.json /home/rodrigoisensee/settings.local.json.antigo
@@ -99,9 +141,9 @@ Fatos da proteção: escrita só nas pastas liberadas; rede só nos domínios de
 | `lint`, `format:check`, `typecheck`, `build`, `size` | funciona | só lê e grava na cópia |
 | testes unitários (`vitest`) sem Postgres | funciona | cobertura do server com projeto `pg` quebra |
 | `tsx` de script local | funciona | coleta real quebra (domínios e banco) |
-| `test:pg`, `db:*`, `psql`, e2e | **quebram** | sem Docker nem banco; rodam no CI ou no terminal do dono |
+| `test:pg`, `db:*`, `psql`, e2e | **quebram** | sem Docker nem banco; rodam no CI ou no repositório principal (A9) |
 
-Recomendação: lista vazia. Manter `docker` ou `allowAllUnixSockets` equivale a root no WSL e anula a proteção; manter `pnpm` e `tsx` na lista roda código de terceiros fora dela. Custo aceito: o parecer do QA cita CI verde ou o dono rodando `test:pg`, `db:*`, coleta e e2e. Decisão do dono: (A) vazia (recomendado); (B) manter `pnpm run test:pg*` e `docker` não é recomendado e exige o dono assumir o risco por escrito.
+Recomendação: lista vazia. Manter `docker` ou `allowAllUnixSockets` equivale a root no WSL e anula a proteção; manter `pnpm` e `tsx` na lista roda código de terceiros fora dela. Custo aceito: o parecer do QA cita CI verde ou o dono rodando `test:pg`, `db:*`, coleta e e2e a partir do principal, nunca de um clone. Decisão do dono: (A) vazia (recomendado); (B) manter `pnpm run test:pg*` e `docker` não é recomendado e exige o dono assumir o risco por escrito.
 
 ## 5. Script `scripts/nova-copia.sh` (só o texto proposto)
 
@@ -166,5 +208,6 @@ done
 
 - Escolher (A) ou (B) da seção 4.
 - Confirmar que o padrão `*` do `denyRead` é aceito na sessão nova (senão vale o link do passo 7).
+- Escolher a opção 1 (usuário, recomendada) ou 2 (projeto) do passo 3, ou as duas (A10).
 - Confirmar o `git push` com credencial dentro da proteção (passo 3); sem ele, o push das cópias é do terminal do dono.
 - Regra da `main` no GitHub sem bypass (A5).

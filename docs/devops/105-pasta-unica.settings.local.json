@@ -9,6 +9,8 @@
       ],
       "denyRead": [
         "/home/rodrigoisensee/.ssh",
+        "/home/rodrigoisensee/Metricas/MetricasDSPD/.env",
+        "/home/rodrigoisensee/Metricas/MetricasDSPD/.env.*",
         "/home/rodrigoisensee/MetricasDSPD-wt/*/.env",
         "/home/rodrigoisensee/MetricasDSPD-wt/*/.env.*"
       ]
