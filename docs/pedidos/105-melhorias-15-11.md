@@ -696,6 +696,9 @@
 - E7.531 (ux-designer): revisão de UX do cartão do T8.
 - E7.532 (node-backend): volta do T8, parte sem decisão.
 - E7.533 (devops-engineer): preparar o aumento do timeout do CI.
+- E7.534 (tech-lead): review do aumento do timeout do CI.
+- E7.535 (devops-engineer): parecer de devops do aumento do timeout do CI (outra instância).
+- E7.536 (node-backend): T8, sprint no período pela conclusão (decisão 2 = A).
 
 ## Decisões
 
@@ -843,6 +846,7 @@ DECISÃO DO DONO (2026-11-17 12:02): "A" · atributos: confere=seguro; forge=0.4
 ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 PERGUNTA AO DONO (2026-11-17 13:57): "T8 e T15: uma sprint entra no período escolhido (ex.: últimas 12 semanas) por qual data? A) pela conclusão (fim da execução) dentro do período, como as outras métricas de entrega (recomendo); B) pelo início dentro do período; C) se qualquer parte da sprint cair no período. Sprint ainda em andamento fica de fora em A."
 PERGUNTA AO DONO (2026-11-17 14:03): "CI: os testes automáticos passam do tempo limite e nenhum PR entra na develop. A) o devops sobe o limite do ci.yml (testes de 15 para 25 min, e2e de 30 para 45 min) por PR, com revisão; nenhum teste é pulado e o tempo gasto é o mesmo, só para de cancelar no meio (recomendo); B) manter o limite e alguém procurar o que ficou mais lento antes (mais demorado, os merges ficam parados enquanto isso)."
+DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -2055,3 +2059,8 @@ PERGUNTA AO DONO (2026-11-17 14:03): "CI: os testes automáticos passam do tempo
 - 2026-11-17 14:08: Aumento do timeout do CI preparado (ci/105-timeout-testes 504266a0: testes 15 para 25, e2e-parte 30 para 45; changelog.d). Sem PR até a decisão do dono; com A, portões: review e devops (mesmo papel do autor: outra instância).
 - 2026-11-17 14:12: T8 volta sem decisão entregue (acf04373): MINIMO_AMOSTRA do contrato, legenda em sprints, frase de ampliar o período, comentário 0042; t8.ts:57 intacto até a decisão do dono. Falha esperada só a da numeração; web complementares 393 verdes.
 - 2026-11-17 14:25: Segundo diagnóstico do CI (Explore) sem conclusão: os logs não puderam ser baixados (hook só leitura e cache do gh sem escrita); não contornei. Dado novo: no #545 havia dois runs do mesmo PR ao mesmo tempo às 16:31; cada job tem VM própria, então isso não prova máquina lenta. Decisão do tempo limite segue com o dono.
+- 2026-11-17 15:52: Dono adotou as recomendações (14:40): 1 = A, sobe o timeout do CI (testes 15 para 25, e2e-parte 30 para 45) por PR com revisão; 2 = A, a sprint entra no período pela conclusão (first_end dentro do período); a sprint em andamento fica de fora até concluir; vale para o T8 e o T15.
+- 2026-11-17 15:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-48.md ad865440e5a06984261be17ea102ea34db1622953c3799b399797f72b3a8c518
+- 2026-11-17 15:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-216.md 6c9b75ef2216c5643b69130fa7e96b8e9f558b8db29d5cfb8267652bc97b8eb0
+- 2026-11-17 15:54: brief selado docs/briefs/105-melhorias-15-11-node-backend-105.md 15cb869558dd67fac63513c71b626931f5869b4ee76acaa7f70a0e97c4907d11
+- 2026-11-17 15:55: CI timeout: review aprovou (e52bc202). Falta o devops. T8 E7.536 (sprint no período pela conclusão) disparado.
