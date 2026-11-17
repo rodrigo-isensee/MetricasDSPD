@@ -1962,3 +1962,4 @@ DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forg
 - 2026-11-17 11:41: brief selado docs/briefs/105-melhorias-15-11-react-frontend-52.md 0e7c4128f3b9b10a22ec10fd735ed5ca7e99b461475ae12e6e8be896725a5f65
 - 2026-11-17 11:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-135.md 78facec78c7ea2627342fe3cf8ef6bbaa75c5e62968673b2ea7cb0eb701c0693
 - 2026-11-17 11:46: T2 prazos volta entregue (52339d11): CT-1 espera os 4 prazos e nenhuma duplicação; test:pg 357 verdes. Conferência: só escopo (server/package.json da base). parecer delta do review: só o teste do QA. Revalidação do QA (E7.509).
+- 2026-11-17 11:53: T2 prazos: QA revalidado aprovado (6ef8fdda; test:pg 357 verdes; A1 fechado). Merge na develop com o assistente pela regra 27a (fila210). Depois: devops cita o passo bm:ref-sync-sle no roteiro da VM.
