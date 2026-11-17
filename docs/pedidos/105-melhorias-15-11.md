@@ -728,6 +728,8 @@
 - E7.563 (qa-engineer): QA do K-405 passos 1 e 2a.
 - E7.564 (devops-engineer): parecer de devops do K-405 passos 1 e 2a.
 - E7.565 (security-engineer): parecer de segurança do K-405 passos 1 e 2a.
+- E7.566 (tech-lead): review do K-410 (roteiro do dono).
+- E7.567 (qa-engineer): QA do K-410 (roteiro do dono).
 
 ## Decisões
 
@@ -2149,3 +2151,5 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-143.md 27046b7128a951ca02f3a5e335a6a11ed873cf572e652e168fa7bda98bdd2449
 - 2026-11-17 17:58: brief selado docs/briefs/105-melhorias-15-11-security-engineer-54.md 65c715bd467ad2c48066bbb995ee2083cb08b700aa77bef96fb2305c9d37cc58
 - 2026-11-17 17:58: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-56.md e5af6300bc86ec2710fcf92a4f99633559859ae0f55a6ee43fab272566710a11
+- 2026-11-17 18:01: brief selado docs/briefs/105-melhorias-15-11-tech-lead-227.md 90ecf18d5f82bcce3ae181f309dcefe8a0ec60afaf74f24deecb83a80fbb33f0
+- 2026-11-17 18:01: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-144.md deaab9306991d35f2791e81e1e8fdfa52ec395aa7dacb6ef1b59471dc04adff8
