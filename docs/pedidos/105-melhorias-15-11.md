@@ -720,6 +720,8 @@
 - E7.554 (tech-lead): review das esperas explícitas (delta c7599d7d..220932ff, branch ci/105-esperas-explicitas), classe T.
 - E7.556 (devops-engineer): volta do K-407 (A1 e A2 do review, A1 a A3 do QA): volta da 0041 só pelo backup; down 1 da última migração.
 - E7.557 (tech-lead): revalidar o review do T8 no merge com a develop (delta fc485340..3aed3d59).
+- E7.558 (tech-lead): revalidação do review do K-407 (39daacb5).
+- E7.559 (qa-engineer): revalidação do QA do K-407 (39daacb5).
 
 ## Decisões
 
@@ -2129,3 +2131,6 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:37: E7.548 entregue (220932ff, helper limiteEspera em 133 esperas, valida a variável, pronto verde). Publicado na branch nova ci/105-esperas-explicitas (o #546 já mesclado); E7.555 traz a develop, depois review E7.554 (classe T). K-407: review e QA reprovaram (fechar a vigência não deixa o down da 0041 passar); volta ao devops.
 - 2026-11-17 17:39: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-53.md 8309c65c75784ca49e378c3cfeefda127952b371037a3e5df5fc89a6cacb6a72
 - 2026-11-17 17:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-224.md ce29c4585412a33bc5543e9fff632be171742e0b75bab56da080672f0123ecc7
+- 2026-11-17 17:42: entrega conferida 39daacb50b2949bfc081d87abb5f6fc3c5b988b1
+- 2026-11-17 17:44: brief selado docs/briefs/105-melhorias-15-11-tech-lead-225.md 0f852b616f2650891f32a45bf0be92c78593be9e79899752a673941f92681d1c
+- 2026-11-17 17:44: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-142.md 07263f2da4b3c7c39d54ce8ba702f472b615bb5a8c7c29ff97df42501c34b56a
