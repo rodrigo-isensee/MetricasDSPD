@@ -630,6 +630,9 @@
 - E7.465 (qa-engineer): QA do K-399.
 - E7.466 (ux-designer): revisão de UX do K-399.
 - E7.467 (react-frontend): K-400: mt-2 no contêiner de complementoVazio, sem o mt-2 próprio do S8 e do T9.
+- E7.468 (tech-lead): review do K-400.
+- E7.469 (qa-engineer): QA do K-400.
+- E7.470 (ux-designer): revisão de UX do K-400.
 
 ## Decisões
 
@@ -1796,3 +1799,7 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:58: Mesclado na develop pelo assistente: #528 (K-373) 5b2c4292. #529 (K-378) ainda no CI.
 - 2026-11-17 05:58: K-399: review aprovou (89d17076 com o parecer de UX; mutante morto), head e1bef9f4. Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila182).
 - 2026-11-17 05:59: brief selado docs/briefs/105-melhorias-15-11-react-frontend-47.md 9f81eae36d0bb1c3b3bbc95deb76fa760354c9defcc90ad107701b922e6c2a34
+- 2026-11-17 06:10: entrega conferida 5bdb0a25769c03837fb88a7ed3ebe8698c426e39
+- 2026-11-17 06:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-199.md dd60c5ed2c5b75314d8925ffec95f0baa76109509d20b181b0e06e35a097b182
+- 2026-11-17 06:11: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-127.md a9e4b7fccdfec3a3658f81c9864b972bedacd7526836e1d07f812244318d251b
+- 2026-11-17 06:11: brief selado docs/briefs/105-melhorias-15-11-ux-designer-37.md 1c6c437fe4b9884304c7f6bdaff649d48208b8b2b560d09a15ecc973b13dd323
