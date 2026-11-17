@@ -633,6 +633,8 @@
 - E7.468 (tech-lead): review do K-400.
 - E7.469 (qa-engineer): QA do K-400.
 - E7.470 (ux-designer): revisão de UX do K-400.
+- E7.471 (tech-lead): trazer a develop na branch do K-399 e resolver o conflito do teste (casos do K-373 mais o par do O25).
+- E7.472 (react-frontend): K-400 volta 1: S5, S6, S7 e S11 só passam a nota ao vazio com n > 0 (bug 105-001).
 
 ## Decisões
 
@@ -1803,3 +1805,9 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-199.md dd60c5ed2c5b75314d8925ffec95f0baa76109509d20b181b0e06e35a097b182
 - 2026-11-17 06:11: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-127.md a9e4b7fccdfec3a3658f81c9864b972bedacd7526836e1d07f812244318d251b
 - 2026-11-17 06:11: brief selado docs/briefs/105-melhorias-15-11-ux-designer-37.md 1c6c437fe4b9884304c7f6bdaff649d48208b8b2b560d09a15ecc973b13dd323
+- 2026-11-17 06:12: K-400: UX aprovou com ressalva (E7.470; baixo: S11 passa sempre o elemento NotaForaDoFluxo e ganha div mt-2 vazio com semFluxo 0; correção: ternário como no S5). Parecer sem commit na 076. Espero review e QA para uma volta única ao autor.
+- 2026-11-17 06:13: K-400: review aprovou (af6cc3b9; A1: S6 e S11 passam sempre o elemento NotaForaDoFluxo, div mt-2 vazio com n = 0, mesmo ponto da UX). Falta o QA; depois volta única ao autor com o A1.
+- 2026-11-17 06:14: Mesclados na develop pelo assistente: #529 (K-378) 85766409. #530 (K-399) DIRTY: conflito add/add em vazio-nota-exclusao.test.tsx (criado no K-373 squash e na branch do K-399); tech-lead traz a develop (E7.471).
+- 2026-11-17 06:14: brief selado docs/briefs/105-melhorias-15-11-tech-lead-200.md f521c515545b7e1adb98f5354902d51381f5f7ed07acd2125820986d7aeac681
+- 2026-11-17 06:14: K-400: QA aprovou (a71b4a0e; 1 bug baixo docs/qa/bugs/105-001: S5, S6, S7 e S11 passam sempre NotaForaDoFluxo e geram div mt-2 vazio com n = 0). Review, QA e UX apontam o mesmo ponto: volta única ao autor (E7.472).
+- 2026-11-17 06:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-48.md 9b59cb62814da56a7643cd48f0b1e5c935504bc80ccb0665b888f611189052d4
