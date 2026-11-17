@@ -637,6 +637,7 @@
 - E7.472 (react-frontend): K-400 volta 1: S5, S6, S7 e S11 só passam a nota ao vazio com n > 0 (bug 105-001).
 - E7.473 (tech-lead): revalidação do review do K-400 (delta da volta 1) e commit do parecer de UX.
 - E7.474 (qa-engineer): revalidação do QA do K-400 (delta da volta 1, bug 105-001).
+- E7.475 (agile-coach): retrospectiva parcial da madrugada de 17/11 (K-385, Táticas, K-375, K-366, K-373, K-378, K-399, K-400).
 
 ## Decisões
 
@@ -1820,3 +1821,4 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-201.md 59592d8bb0c99481203b3c47eba6db1372ed358ea20e75664f959b84709deb59
 - 2026-11-17 06:40: K-400: review revalidado aprovado (11265a3e, com o parecer de UX; mutante S5 morto). Falta a revalidação do QA.
 - 2026-11-17 06:41: K-400: QA revalidado aprovado (6566e8d8; vermelho 4 falham sem a correção; bug 105-001 fechado). Review, QA e UX aprovados; merge na develop com o assistente (fila185).
+- 2026-11-17 06:42: brief selado docs/briefs/105-melhorias-15-11-agile-coach-5.md 6bd42a2d181abb0d60366ae9990f0f160ed0bb735549b109a37b0b05080afbb5
