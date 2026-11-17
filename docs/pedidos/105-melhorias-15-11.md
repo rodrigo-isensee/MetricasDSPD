@@ -746,6 +746,7 @@
 - E7.581 (tech-lead): review do e2e de filtros com o Habilitador (5cd315ec), classe T, urgente.
 - E7.582 (tech-lead): revalidação do review do T15 (add0e640).
 - E7.583 (ux-designer): revalidação da UX do T15 (add0e640).
+- E7.584 (qa-engineer): K-413, tirar a lista SLUGS sem uso de e2e/fixtures/constantes.ts.
 
 ## Decisões
 
@@ -2201,3 +2202,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 19:07: brief selado docs/briefs/105-melhorias-15-11-ux-designer-45.md bc722a090e5cf44f951683949fa7ba1e26a8c9b0acaf31a5f50aeda004a8ad44
 - 2026-11-17 19:08: E7.581 review aprovou o e2e de filtros (5cd315ec); liberado ao assistente para mesclar primeiro (fila248, head e81e514b). E7.583 UX revalidou o T15: aprovado. K-412 e K-413 abertos (recomendados).
 - 2026-11-17 19:10: E7.582 review revalidou o T15: aprovado (add0e640; pareceres em 452ef8b5). T15 liberado ao assistente para depois do T8 (fila249). K-414 aberto (teste da frase).
+- 2026-11-17 19:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-148.md 88a50fb70b661884028a7a138c2796ed85d47330ffd822c4c0cfc282d7b1ca6d
