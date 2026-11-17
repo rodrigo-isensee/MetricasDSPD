@@ -589,6 +589,8 @@
 - E7.424 (devops-engineer): devops-engineer: revalida o S1 depois da junção.
 - E7.425 (tech-lead): tech-lead: revalida o S1 depois da junção.
 - E7.426 (devops-engineer): devops-engineer: revalida o S1 depois da junção.
+- E7.427 (node-backend): K-389: integrar a develop (S1, EI_SUST, S8 já entraram).
+- E7.428 (devops-engineer): Roteiro da VM depois do S1 e do vm:preparar na develop.
 
 ## Decisões
 
@@ -1665,3 +1667,6 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 23:08: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-38.md 4a9c882fd0949033f9e0406d45ddf9ff53bc90e03019ce95e173fde7e15ee686
 - 2026-11-16 23:08: S1: o assistente resolveu o conflito com o #517 (fb20f3fb, só server/package.json com os três scripts); review e devops revalidam (E7.425, E7.426).
 - 2026-11-16 23:12: S1: review (c7872c7a) e devops (34ad0fbf) revalidaram a junção do package.json no head fb20f3fb; #516 liberado (fila158). Texto do roteiro (S1 ainda não está na develop) vira ajuste do devops depois do merge.
+- 2026-11-16 23:51: Develop, segunda versão: mesclados #513, #514, #505, #515, #517, #518 (K-397), #516 (S1, com a 0040). Falta #509. Base local: depois da promoção, o assistente faz backup, migra a 0040, roda ac:reprojetar-escala e ac:criterios (fila160).
+- 2026-11-16 23:53: brief selado docs/briefs/105-melhorias-15-11-node-backend-89.md e531520f92e4b3dbac12ac759f1a98a1e77b722fe42aca62498d2e8c39dfcdd4
+- 2026-11-16 23:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-39.md 313a2abcd2d294c15a28bcc13244305ec6ab839e4f5d6908a79173d32e8c09aa
