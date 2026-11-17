@@ -1656,3 +1656,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:59: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-37.md f3567db0f6a1684eff5983f2e7d10057772cb4303b1812f2f1a938ba55a1f225
 - 2026-11-16 23:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-185.md fea95d1263d4cd35c13250f8edf8d6d8a2a9d0dc89b810b03201a31c7f94484b
 - 2026-11-16 23:00: S1: conflito com o EI_SUST resolvido (549dfd8b, pronto rc=0, entrega conferida); os quatro portões revalidam a junção (E7.421 a E7.424).
+- 2026-11-16 23:00: K-389 entregue (0d03649c): pausaOSla compara sem caixa nem acento; critério 105:S1-pausa-validacao. Também mexe em criterios-acelerato.ts: integra a develop e passa pelos portões depois que o S1 entrar, para não revalidar duas vezes (próxima versão).
