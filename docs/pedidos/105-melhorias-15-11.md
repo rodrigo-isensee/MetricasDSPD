@@ -2134,3 +2134,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:42: entrega conferida 39daacb50b2949bfc081d87abb5f6fc3c5b988b1
 - 2026-11-17 17:44: brief selado docs/briefs/105-melhorias-15-11-tech-lead-225.md 0f852b616f2650891f32a45bf0be92c78593be9e79899752a673941f92681d1c
 - 2026-11-17 17:44: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-142.md 07263f2da4b3c7c39d54ce8ba702f472b615bb5a8c7c29ff97df42501c34b56a
+- 2026-11-17 17:47: E7.557 review revalidou o merge do T8 com a develop: aprovado (cb93e59e). T8 liberado ao assistente (fila239); entrega falhou só por escopo de etapas anteriores (regra 27a). Develop vermelha no acb62951 (job testes cortado em 25 min, sem asserção): rerun pedido (fila238).
