@@ -742,6 +742,7 @@
 - E7.577 (tech-lead): review do T15 (delta sobre o T8, head d698aefe).
 - E7.578 (qa-engineer): QA do T15 (delta sobre o T8, head d698aefe).
 - E7.579 (ux-designer): revisão de UX do T15 (head d698aefe).
+- E7.580 (node-backend): volta do T15 (review A1 a A3, UX A-1, M-1, M-2, QA A1 e A2): texto do filtro de time, comentários e teste.
 
 ## Decisões
 
@@ -2188,3 +2189,5 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:41: brief selado docs/briefs/105-melhorias-15-11-ux-designer-44.md b37cd690b338289bc58f01d9c1fea457212a958c7861a6f37ca943a44404b8b9
 - 2026-11-17 18:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-232.md de8a3370e446e48fd6055c7986a3db1a77d462d7c4cc029ac0b8b4fe50e673bc
 - 2026-11-17 18:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-147.md 54ab3299aa1b1eeaf3744c8a061a276be51cde1281e4d67ee9ad1de37c79acd0
+- 2026-11-17 18:48: brief selado docs/briefs/105-melhorias-15-11-node-backend-110.md 868f2480357e9f129337d96d9a7de5b65e6af53c9bb3e30528d925ecdbad6794
+- 2026-11-17 18:48: T15 portões no d698aefe: review reprovou (A1 texto 'Um time por vez' contradiz a soma de times decidida pelo dono), QA e UX aprovaram com ressalvas. Volta única E7.580 ao node-backend.
