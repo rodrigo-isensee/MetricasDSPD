@@ -594,6 +594,7 @@
 - E7.429 (node-backend): K-398: ac:reprojetar-escala sem mudança não grava ctl_coleta (completa o K-397).
 - E7.430 (tech-lead): tech-lead do roteiro da VM depois do S1.
 - E7.431 (qa-engineer): qa-engineer do roteiro da VM depois do S1.
+- E7.432 (devops-engineer): Roteiro da VM depois do S1, volta 1: receitas de rollback.
 
 ## Decisões
 
@@ -1678,3 +1679,5 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 23:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-187.md 6f4aa117c70187d5c8b8641b1f32871928a245e28a9d558256bebd890c905635
 - 2026-11-16 23:58: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-116.md cdcb27c45ff1bf7c2fc668adf51b9d94d98a34237f797eee7a960fdfeba3bf00
 - 2026-11-16 23:59: Roteiro da VM depois do S1 entregue (9b603503) e em portões (E7.430, E7.431). K-398 aberto: ac:reprojetar-escala ainda grava ctl_coleta sem mudança (completa o K-397), node-backend em fix/105-reprojecao-escala-sem-marca.
+- 2026-11-17 00:03: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-40.md 346c59685008eeb9644fccd8197b2cb122a32d517d6a56da957926f277dade18
+- 2026-11-17 00:03: Roteiro do dono: QA provou (e5eb0cc6) receitas de rollback erradas depois da 0039 e 0040 (down 1 tira a 0040 em vez da 0038; o segundo tira a 0039). Volta urgente ao devops (E7.432); promoção segurada até ~01:30 (fila161), prazo-limite 02:15.
