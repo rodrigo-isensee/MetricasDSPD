@@ -841,6 +841,7 @@ ORDEM DO DONO (2026-11-17 11:59): "A pasta ~/.forge-contrib/wt  Peça ao tech-le
 DECISÃO DO DONO (2026-11-17 12:02): "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 PERGUNTA AO DONO (2026-11-17 13:57): "T8 e T15: uma sprint entra no período escolhido (ex.: últimas 12 semanas) por qual data? A) pela conclusão (fim da execução) dentro do período, como as outras métricas de entrega (recomendo); B) pelo início dentro do período; C) se qualquer parte da sprint cair no período. Sprint ainda em andamento fica de fora em A."
+PERGUNTA AO DONO (2026-11-17 14:03): "CI: os testes automáticos passam do tempo limite e nenhum PR entra na develop. A) o devops sobe o limite do ci.yml (testes de 15 para 25 min, e2e de 30 para 45 min) por PR, com revisão; nenhum teste é pulado e o tempo gasto é o mesmo, só para de cancelar no meio (recomendo); B) manter o limite e alguém procurar o que ficou mais lento antes (mais demorado, os merges ficam parados enquanto isso)."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -2048,3 +2049,4 @@ PERGUNTA AO DONO (2026-11-17 13:57): "T8 e T15: uma sprint entra no período esc
 - 2026-11-17 13:57: T8: review reprovou (3340adcf, com o parecer de UX): A1 bloqueante, t8.ts:57 conta 'acima do teto' antes do recorte do período (sonda: 12 semanas, acimaDoTeto 1 com sprintsNoRecorte 0); corrigir recortando antes e travar com teste; a regra de qual sprint pertence ao período é do dono. A2 MINIMO_AMOSTRA do contrato em vez de 20 à mão; A3 legenda 'sprints'; A4 comentário 0041 para 0042. M1 da UX não acontece (abaixo de 20 a biblioteca devolve sprints vazias). Desvio de escopo aceito. Teto: 1127 linhas.
 - 2026-11-17 13:58: T8: QA aprovou (c8510788; 0 bugs; vermelho provado; test:pg 361; A1: retestar a numeração depois do T3). Todos os portões deram parecer; a volta única espera a resposta do dono sobre o período da sprint.
 - 2026-11-17 14:02: brief selado docs/briefs/105-melhorias-15-11-node-backend-104.md c5201a3cfa6ecf6f43e1fa3cec59eb656cf87d5b45d8eafddac3e93a448f28c6
+- 2026-11-17 14:03: Assistente (fila223): #545 estourou o tempo de novo com a fila quase vazia (testes 15 min na cobertura, e2e 2/2 30 min). Merges parados. Repositório privado (minutos do Actions contam). Pergunta ao dono: subir o timeout do ci.yml.
