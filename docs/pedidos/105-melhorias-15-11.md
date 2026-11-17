@@ -1755,3 +1755,6 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-194.md 5a072135a6eca9b71d6ffc369b702ada536c219c369723ff2b4dd359eba647ce
 - 2026-11-17 05:06: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-123.md 97e050fac76a172c2c13061dfe1c90627a7b91e1f013f89a6cb4ce5034bba1b1
 - 2026-11-17 05:06: brief selado docs/briefs/105-melhorias-15-11-ux-designer-33.md ff54fad23fc54d5c3439dc6fe6eec93e3bee56f6f77744b3794038ce1a617449
+- 2026-11-17 05:07: K-366: UX aprovou (E7.455, head 1a42330a; 2 baixos), parecer sem commit na worktree 076 para o tech-lead commitar. Review e QA em curso.
+- 2026-11-17 05:12: K-366: review aprovou (faf52bf6, com o parecer de UX commitado; vermelho provado). Falta o QA.
+- 2026-11-17 05:15: K-366: QA aprovou (1f2c0991; 0 bugs, vermelho provado; 3 testes instáveis sob carga, passam sozinhos). Review, QA e UX aprovados; merge na develop com o assistente (fila179).
