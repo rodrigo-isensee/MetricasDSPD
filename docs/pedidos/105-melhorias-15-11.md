@@ -661,6 +661,7 @@
 - E7.496 (node-backend): T3 = A (dono, 17/11): Enabler vira categoria habilitador no mapa_tipos e em todo o painel; T3 com as fatias da opção 1 (Produto, Habilitador, Correção em produção, Saúde técnica e de processo); mudança de critério T2.6 com data nas métricas que usam o tipo.
 - E7.497 (node-backend): T2 aprovado (dono, 17/11): prazos em docs/architecture/fontes/businessmap-sle.json (Crítica 12,5; Alta 5,8; Média 11,2; Baixa 2,1; aprovado_em 2026-11-17) e bm:ref-sync-sle no vm:preparar.
 - E7.498 (react-frontend): T7 sem limite (dono, 17/11): o cartão deixa de dizer "limite não definido" e mostra que não há limite de frentes, sem comparação com limite.
+- E7.499 (node-backend): T8 com dado real (D-T8 = A): janela da sprint pelas datas de execução do card Sprint, teto de 30 dias úteis, vínculo dos filhos com a Sprint, comprometido x entregue, carry-over e entrada não planejada até onde o dado permite.
 
 ## Decisões
 
@@ -799,6 +800,8 @@ DECISÃO DO DONO (2026-11-17 10:14): "T3 - A, T8 - Vem do card da sprint com o t
 DECISÃO DO DONO (2026-11-17 10:14): "desculpa a t7 era a resposta da t5" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-17 10:15): "para t7 Nao tem limite" · atributos: confere=seguro; forge=0.47.1
 PERGUNTA AO DONO (2026-11-17 10:17): "T8: 'vem do card da sprint com o tipo sprint'. Quais datas desse card marcam início e fim da sprint? A) a primeira entrada em execução e a conclusão do próprio card Sprint (587 de 793 têm as duas; recomendo), com teto de 30 dias úteis; B) o prazo (deadline) do card Sprint como fim (247 têm); C) campos de início e fim que vão ser criados no card Sprint (hoje os campos próprios estão vazios)."
+DECISÃO DO DONO (2026-11-17 10:43): "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-17 10:45): "Gostaria de uma metrica detamanho das sprints, mostrando o tamanho medio em dias das sprints., isso no tatico por time"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1926,3 +1929,5 @@ PERGUNTA AO DONO (2026-11-17 10:17): "T8: 'vem do card da sprint com o tipo spri
 - 2026-11-17 10:17: brief selado docs/briefs/105-melhorias-15-11-node-backend-97.md 3bbe72fc20f295cd857d2248d63cd4158758aa73087ef058ffd5e5832e7b47fd
 - 2026-11-17 10:31: K-214 mesclado na develop: #541 d7cdc22f; #540 (proposta do T2) 6fb535ed.
 - 2026-11-17 10:32: K-404 mesclado na develop: #542 808a163c (pelo dono, segundo o assistente). Nada promovido.
+- 2026-11-17 10:43: D-T8 = A (dono, 10:35): início e fim da sprint = primeira entrada em execução e conclusão do próprio card Sprint; sprint acima de 30 dias úteis conta como 'sem datas' (teto recomendado e aceito com o A). E7.499 (node-backend): T8 com dado real.
+- 2026-11-17 10:44: brief selado docs/briefs/105-melhorias-15-11-node-backend-98.md 56449ad3f7b2e73642ee07d8ad8db56130e1f393048fad28c80ce7d3c0b2e55f
