@@ -567,6 +567,10 @@
 - E7.402 (qa-engineer): qa-engineer do K-396.
 - E7.403 (devops-engineer): K-396, volta 1: vm:preparar na subida (decisões do dono A e 2).
 - E7.404 (react-frontend): O27: dois e2e ainda esperam o leia junto antigo do O15 para o O17.
+- E7.405 (tech-lead): tech-lead do vm:preparar.
+- E7.406 (qa-engineer): qa-engineer do vm:preparar.
+- E7.407 (security-engineer): security-engineer do vm:preparar.
+- E7.408 (devops-engineer): devops-engineer do vm:preparar.
 
 ## Decisões
 
@@ -1599,3 +1603,8 @@ ORDEM DO DONO (2026-11-16 21:28): Meta do dono repassada pelo assistente às 21:
 - 2026-11-16 21:30: Primeira versão da VM na main: #512 mesclado pelo assistente com --admin, por decisão B do dono dita a ele em pessoa (main 773829c2, 00:28 UTC). PRs #515 (K-394) e #516 (S1) abertos pelo assistente; fila 513, 514, 505, 509, 515, 516 em merge na develop.
 - 2026-11-16 21:32: brief selado docs/briefs/105-melhorias-15-11-react-frontend-42.md c8f7082b9a1ab94b37f9965f4450e8e0d57ee576f4472c047877c1a7b27c85f5
 - 2026-11-16 21:32: #509 com e2e vermelho determinístico (CA-18 e CT-63/64/65 esperavam o leia junto O15 -> O17; pela decisão D5 A o cruzamento sai do O27). Correção só nos testes com o react-frontend (E7.404). Dono autorizou o assistente a usar --admin no PR homolog -> main da segunda versão, só com os checks verdes.
+- 2026-11-16 21:44: brief selado docs/briefs/105-melhorias-15-11-tech-lead-178.md eddbb2f2c725c35be14a891f77e1d7edb9c9832366d91974f4770bc86df7f0db
+- 2026-11-16 21:44: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-110.md a171bcfd7d079e4b081d2071f6014ce7041f2bcc1a7e161b7a4e7d6e51991632
+- 2026-11-16 21:44: brief selado docs/briefs/105-melhorias-15-11-security-engineer-47.md f411a534279113debfbe87f96ce39a6041d4568b75dab29686cbdc5b07d176f7
+- 2026-11-16 21:45: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-36.md 96beea4e727216c5e731c7945410a2e4180235ba1841ec4e43a1a6cc48bd7e69
+- 2026-11-16 21:45: K-396 volta (e0b84358): vm:preparar com 7 passos, rodado pelo migrate na subida; recusa migrar sem backup confirmado; ac:ref-sync idempotente no mesmo dia; bm:ref-sync-apontamento fora (falha em base vazia). Efeito a registrar: cada subida soma linhas em ctl_coleta e mexe na última carga do Acelerato. Review, QA, segurança e devops em curso, prazo 00:30.
