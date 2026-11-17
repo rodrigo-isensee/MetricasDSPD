@@ -1822,3 +1822,5 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:40: K-400: review revalidado aprovado (11265a3e, com o parecer de UX; mutante S5 morto). Falta a revalidação do QA.
 - 2026-11-17 06:41: K-400: QA revalidado aprovado (6566e8d8; vermelho 4 falham sem a correção; bug 105-001 fechado). Review, QA e UX aprovados; merge na develop com o assistente (fila185).
 - 2026-11-17 06:42: brief selado docs/briefs/105-melhorias-15-11-agile-coach-5.md 6bd42a2d181abb0d60366ae9990f0f160ed0bb735549b109a37b0b05080afbb5
+- 2026-11-17 06:46: ERRO-JARVIS (registro tardio, 05:55): brief de merge do K-399 (E7.471) sem dizer em que commit a worktree 068 estava; o primeiro merge caiu sobre o K-378 e o tech-lead refez.
+- 2026-11-17 06:46: Retrospectiva parcial da madrugada gravada (docs/105-retro-madrugada 3e760e42, docs/retros/105-parcial-madrugada-17-11.md): 3 ERRO-JARVIS, candidatas M1 a M5, forge-placar propostas falha pelo formato de docs/kanban/melhorias.md. resumo: os erros de forma do time: sem dado para comparar; os defeitos que escaparam: sem dado para comparar. PR na develop com o assistente (fila186).
