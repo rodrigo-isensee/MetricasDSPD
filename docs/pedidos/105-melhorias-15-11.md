@@ -1852,3 +1852,4 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 07:36: K-401: segurança aprovou (8defab68; sem achados; teste não grava fora do temporário nem herda GIT_DIR). Faltam review e QA.
 - 2026-11-17 07:36: K-401: QA aprovou (635291cf; 0 bugs; vermelho: teste da base falha 3 com juntar 0.3.0, o novo passa). Falta o review.
 - 2026-11-17 07:36: K-401: review aprovou (f8c2c3b1; 19 casos iguais). Review, QA e segurança aprovados, head 3bf45b61; merge na develop com o assistente só depois da promoção para a homolog (o fragmento novo reprovaria o conferir-release) (fila192).
+- 2026-11-17 07:37: #534 (juntar do CHANGELOG) mesclado na develop 745172ba. A promoção develop -> homolog espera o dono confirmar direto ao assistente (a ordem veio por mim).
