@@ -1724,3 +1724,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 02:34: brief selado docs/briefs/105-melhorias-15-11-tech-lead-192.md 1fc2989a89bf5d54602b732eeb80c4f55c903d088146a4b59e5f96b73f0041cb
 - 2026-11-17 02:34: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-121.md 2ce35f6a99cac8fb76bb2802e7cd3a5a5d66655636fb3a26c4bb646659adc406
 - 2026-11-17 02:34: K-377 volta entregue (206daf06: todas as seções do CHANGELOG, juntar pelo tech-lead por PR na develop antes da promoção); review e QA revalidam (E7.444, E7.445). Proposta ao dono pendente: ligar o conferir-release ao check do PR de release (A5).
+- 2026-11-17 02:37: K-377 aprovado (review b1088167, QA 4f3b2f10); PR e merge na develop com o assistente (fila173).
