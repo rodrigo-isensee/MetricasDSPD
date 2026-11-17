@@ -724,6 +724,10 @@
 - E7.559 (qa-engineer): revalidação do QA do K-407 (39daacb5).
 - E7.560 (devops-engineer): K-410, roteiro do dono (receita B) alinhado à volta da 0041.
 - E7.561 (devops-engineer): K-405 traz a origin/develop por merge (o #546 já entrou).
+- E7.562 (tech-lead): review do K-405 passos 1 e 2a.
+- E7.563 (qa-engineer): QA do K-405 passos 1 e 2a.
+- E7.564 (devops-engineer): parecer de devops do K-405 passos 1 e 2a.
+- E7.565 (security-engineer): parecer de segurança do K-405 passos 1 e 2a.
 
 ## Decisões
 
@@ -2140,3 +2144,8 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:48: E7.558 e E7.559 aprovaram o K-407 e o K-409 (head 495f8d70); liberado ao assistente (fila240). A3 do review (roteiro-dono receita B) vira K-410.
 - 2026-11-17 17:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-54.md 9ecbef5c6a9a9b8d96d627c7757f314ed50b3150d036bfa6eafb6338c919f099
 - 2026-11-17 17:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-55.md d21d72f2349349ef6ee34d66e71b3bd8ed798b6e022c9737d54952eae5e6f069
+- 2026-11-17 17:55: entrega conferida ed794f06103e7f39cd5470812be98121b22d4bc6
+- 2026-11-17 17:57: brief selado docs/briefs/105-melhorias-15-11-tech-lead-226.md 46166b6c53a4bcd0f7a182a33123e420b82167a8467e16da780a3aa756cc46eb
+- 2026-11-17 17:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-143.md 27046b7128a951ca02f3a5e335a6a11ed873cf572e652e168fa7bda98bdd2449
+- 2026-11-17 17:58: brief selado docs/briefs/105-melhorias-15-11-security-engineer-54.md 65c715bd467ad2c48066bbb995ee2083cb08b700aa77bef96fb2305c9d37cc58
+- 2026-11-17 17:58: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-56.md e5af6300bc86ec2710fcf92a4f99633559859ae0f55a6ee43fab272566710a11
