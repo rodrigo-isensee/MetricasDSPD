@@ -591,6 +591,9 @@
 - E7.426 (devops-engineer): devops-engineer: revalida o S1 depois da junção.
 - E7.427 (node-backend): K-389: integrar a develop (S1, EI_SUST, S8 já entraram).
 - E7.428 (devops-engineer): Roteiro da VM depois do S1 e do vm:preparar na develop.
+- E7.429 (node-backend): K-398: ac:reprojetar-escala sem mudança não grava ctl_coleta (completa o K-397).
+- E7.430 (tech-lead): tech-lead do roteiro da VM depois do S1.
+- E7.431 (qa-engineer): qa-engineer do roteiro da VM depois do S1.
 
 ## Decisões
 
@@ -1670,3 +1673,8 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 23:51: Develop, segunda versão: mesclados #513, #514, #505, #515, #517, #518 (K-397), #516 (S1, com a 0040). Falta #509. Base local: depois da promoção, o assistente faz backup, migra a 0040, roda ac:reprojetar-escala e ac:criterios (fila160).
 - 2026-11-16 23:53: brief selado docs/briefs/105-melhorias-15-11-node-backend-89.md e531520f92e4b3dbac12ac759f1a98a1e77b722fe42aca62498d2e8c39dfcdd4
 - 2026-11-16 23:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-39.md 313a2abcd2d294c15a28bcc13244305ec6ab839e4f5d6908a79173d32e8c09aa
+- 2026-11-16 23:57: brief selado docs/briefs/105-melhorias-15-11-node-backend-90.md f1e70880bbbf3a5dc0547b67ed0b8f8ba3af0bb835b2f9936f67230278312ddf
+- 2026-11-16 23:58: entrega conferida 9b6035030cb21921b214743f2756228e6faf5cc1
+- 2026-11-16 23:58: brief selado docs/briefs/105-melhorias-15-11-tech-lead-187.md 6f4aa117c70187d5c8b8641b1f32871928a245e28a9d558256bebd890c905635
+- 2026-11-16 23:58: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-116.md cdcb27c45ff1bf7c2fc668adf51b9d94d98a34237f797eee7a960fdfeba3bf00
+- 2026-11-16 23:59: Roteiro da VM depois do S1 entregue (9b603503) e em portões (E7.430, E7.431). K-398 aberto: ac:reprojetar-escala ainda grava ctl_coleta sem mudança (completa o K-397), node-backend em fix/105-reprojecao-escala-sem-marca.
