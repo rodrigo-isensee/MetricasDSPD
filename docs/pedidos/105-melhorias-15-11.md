@@ -612,6 +612,9 @@
 - E7.447 (tech-lead): tech-lead do K-385.
 - E7.448 (qa-engineer): qa-engineer do K-385.
 - E7.449 (node-backend): K-375: T7 no caminho de reserva (BASE_BM_VAZIA) com limite de frentes "não definido" (null), não 0.
+- E7.450 (react-frontend): K-373: cartão em estado vazio mostra a nota de exclusão (contagem de fora) em toda métrica.
+- E7.451 (react-frontend): K-378: faixa Sem prioridade com n = 0 mostra só "nenhum cartão sem prioridade neste recorte".
+- E7.452 (react-frontend): K-366: barras com cor e padrão presos à série, não à posição.
 
 ## Decisões
 
@@ -1741,3 +1744,7 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 04:42: Inventário das Táticas (Explore, develop d65624e7): prontas T1, T4, T6 (na tela Complementares), T9; parciais esperando o dono T2 (D-T2, SLE), T3 (pergunta 5 da proposta-t3), T7 (limite de frentes), T8 (D-T8 e coleta de sprints); T5 bloqueada por dado (WS1). Lista ao assistente em fila177. Anda agora: K-375 (T7).
 - 2026-11-17 04:44: brief selado docs/briefs/105-melhorias-15-11-node-backend-92.md 7a3cbfdc04844a4c792154bc186255655b1b083249bba1820e6f992dbae1b3b4
 - 2026-11-17 04:44: E7.449 (K-375) sem entrega: a correção já estava na develop desde o #489 (E7.124; servico.ts:66 limite_frentes null; teste metricas.test.ts:399-416). vazio: não verificável (a ref é a base), então não encerra pela regra do vazio; o cartão fecha como já entregue no #489. ERRO-JARVIS: selei o brief de um achado de QA sem checar a base (git log -S); custo um agente. Branch fix/105-t7-limite-reserva sem commit fica até a limpeza.
+- 2026-11-17 04:49: brief selado docs/briefs/105-melhorias-15-11-react-frontend-44.md 2ea6dce44a1639cc9d167f953504ba3807e5bb6a1f146f13bac9932abdf4d884
+- 2026-11-17 04:49: brief selado docs/briefs/105-melhorias-15-11-react-frontend-43.md 7fe41ce0c08b3370a6003486e7df28eccb3ec71db4c21130d77b507fbf1fc6c9
+- 2026-11-17 04:49: brief selado docs/briefs/105-melhorias-15-11-react-frontend-45.md 92601f51351518e1289cf3e78fed9b9c23ad4eb986239056a474f26b74448eb4
+- 2026-11-17 04:50: Triagem dos recomendados operacionais na develop (Explore): 16 já resolvidos (K-348 a K-365, K-369, K-372; cartões fechados com o PR); valem K-373, K-378, K-366 (react-frontend em paralelo: E7.450 a E7.452), K-357 (doc de UX) e K-374 (espera o D-15); K-351 em parte.
