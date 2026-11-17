@@ -666,7 +666,7 @@
 - E7.501 (qa-engineer): QA do T2 com os prazos aprovados.
 - E7.502 (node-backend): volta do T2 com os prazos aprovados: CT-1 do qa-sle-pg.pg.test.ts passa a esperar os 4 prazos do arquivo real e nenhuma duplicação; rodar o test:pg.
 - E7.503 (node-backend): terminar o T3 com o Habilitador na worktree 068: corrigir os 3 testes de web que falharam, rodar o pronto, commitar e enviar.
-- E7.504 (node-backend): métrica nova Tamanho das sprints (tático): duração da sprint em dias úteis pela janela do T8, P50, P85 e média, por time no filtro, mínimo de 20; contrato, cálculo pela biblioteca compartilhada e cartão.
+- E7.504 (node-backend): métrica nova Tamanho das sprints (tático).
 - E7.505 (tech-lead): review do T7 sem limite.
 - E7.506 (qa-engineer): QA do T7 sem limite.
 - E7.507 (ux-designer): revisão de UX do T7 sem limite.
@@ -2011,3 +2011,5 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 13:07: T3: review reprovou (1b40fca5, com o parecer de UX commitado): A1 bloqueante, a lista afeta da versão de critério do Habilitador (criterios.ts:364) está errada: faltam T1, T2, T4, T5, T10, T11, T12, O6, O19 e O14; sobram O13, O18 e O27; o changelog.d repete. A2 teste do afeta; A3 asyncUtilTimeout global 5000 -> 15000 sem motivo (voltar e usar local); A4 = baixo da UX. Desvio dos snapshots de contrato aceito. Volta única ao node-backend (E7.522) com A1 a A4 e os achados da UX; a E7.520 (react-frontend) não roda, foi absorvida.
 - 2026-11-17 13:08: brief selado docs/briefs/105-melhorias-15-11-node-backend-102.md 3a0c50efa49bdd3ec604176194e040fecda3cf69e81213f88a8a85e024b0ef11
 - 2026-11-17 13:09: T3: parecer de devops enviado pelo tech-lead (bec50100, depois de pnpm install na 077). Volta única E7.522 disparada na 068.
+- 2026-11-17 13:15: T3: QA aprovou (3a403b88; test:pg 351, web 1909, metricas 1486; vermelho 4 falham com a base; A1 recomendado: teste de Iniciativa -> Produto, mutante sobreviveu; A2: changelog diz 'Débito técnico', o tipo é 'Dívida técnica'). Os dois entram na volta E7.522 se couber; senão na revalidação.
+- 2026-11-17 13:15: brief selado docs/briefs/105-melhorias-15-11-node-backend-103.md 77f7488bc8dac1d4730afd939cf076d467e3e9c0790f48f411a5ddd6c3bbc54e
