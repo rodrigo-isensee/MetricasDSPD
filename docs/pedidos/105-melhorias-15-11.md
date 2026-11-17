@@ -1780,3 +1780,4 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:28: K-373: review aprovou (ba8900c4, parecer de UX commitado; desvio de escopo aceito; O22 fica fora; A1: O25 entra em cartão novo K-399; A2 teto 245 linhas; A3 JSDoc solto). Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila180).
 - 2026-11-17 05:29: K-378: QA aprovou (5b157a48, head 81719160; 0 bugs, vermelho 2 falham com a base). Falta só commitar o parecer de UX (E7.462, tech-lead).
 - 2026-11-17 05:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-197.md e6112b79192bbc151a7267d960632257884fd57725b976c7d6c93c01ddc1e3c4
+- 2026-11-17 05:30: K-378: parecer de UX commitado (d4b30a0b). Review, QA e UX aprovados; merge na develop com o assistente (fila181).
