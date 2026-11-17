@@ -563,6 +563,8 @@
 - E7.398 (devops-engineer): K-396: script e roteiro para os critérios do Acelerato e a reprojeção da escala na VM.
 - E7.399 (tech-lead): tech-lead do EI_SUST.
 - E7.400 (qa-engineer): qa-engineer do EI_SUST.
+- E7.401 (tech-lead): tech-lead do K-396.
+- E7.402 (qa-engineer): qa-engineer do K-396.
 
 ## Decisões
 
@@ -1582,3 +1584,7 @@ DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isense
 - 2026-11-16 21:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-176.md 21ab07aa39ea2604fa3d3ee7cbc99b616d2467e249b838466c9b140c0badb814
 - 2026-11-16 21:20: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-108.md f80cea2319f5fc2316e39dda57e1cff89c2241bcf1e23eb07acaaad5fb1d5062
 - 2026-11-16 21:20: EI_SUST: conflito com o S8 resolvido (f41125a4, pronto rc=0, entrega conferida); review e QA revalidam (E7.399, E7.400).
+- 2026-11-16 21:21: entrega conferida ffcafe2c2df5c95336fbf6621c0167ef9bc8087d
+- 2026-11-16 21:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-177.md 0d4a32ba6e3c6588500e48012a9fd65e46a8b73a1b93df9b07be1b280b610a32
+- 2026-11-16 21:21: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-109.md 611fa166cea4f8d2ad6f64a7c323655d8eb5142935b402ba276919d4abb1d2fd
+- 2026-11-16 21:21: K-396 entregue (ffcafe2c): script ac:criterios e passos de base no roteiro da VM; review e QA em curso (E7.401, E7.402).
