@@ -708,6 +708,7 @@
 - E7.543 (tech-lead): revalidação do review do #546 (delta da espera assíncrona no CI).
 - E7.544 (devops-engineer): revalidação do devops do #546 (delta da espera assíncrona no CI).
 - E7.545 (devops-engineer): K-405, diagnóstico da lentidão dos testes do web no CI, com proposta de correção (só documento).
+- E7.546 (devops-engineer): K-405 passos 1 e 2a, medir o runner e rodar a cobertura do web em passo próprio, depois dos demais pacotes.
 
 ## Decisões
 
@@ -2098,3 +2099,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 16:50: E7.542 T15 trouxe o T8 aprovado (head c5a61b4e): janela comum sprintsDoRecorte com a regra da conclusão no período. Pronto falha só na numeração de migração (0042 sem a 0041 do T3), esperado; web e docs:check não rodaram. T15 aguarda T3 e T8 na develop, depois traz a develop, roda o pronto completo e vai aos portões.
 - 2026-11-17 16:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-50.md 0ec631eca7adbf5f4b7135651df17af36621228f8717be66c10c9ec8190d813d
 - 2026-11-17 16:56: E7.545 K-405 diagnóstico entregue (61006fb1, docs/devops/105-k405-diagnostico.md): causa provável contenção de CPU (server e web em paralelo na cobertura, maxWorkers 4, runner de 2 vCPU não medido); proposta em 6 passos, custo zero; a correção mexe em ci.yml e homolog.yml e começa depois do merge do #546.
+- 2026-11-17 17:02: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-51.md 02e4f811f6ddaaa7ad275185b6dc036356096f7887b08001080cd6fa297f549c
