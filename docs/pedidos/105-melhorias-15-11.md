@@ -551,6 +551,11 @@
 - E7.386 (tech-lead): tech-lead do K-394.
 - E7.387 (qa-engineer): qa-engineer do K-394.
 - E7.388 (security-engineer): security-engineer do K-394.
+- E7.389 (tech-lead): tech-lead do K-391.
+- E7.390 (qa-engineer): qa-engineer do K-391.
+- E7.391 (tech-lead): tech-lead da fila de duas vagas.
+- E7.392 (qa-engineer): qa-engineer da fila de duas vagas.
+- E7.393 (devops-engineer): devops-engineer da fila de duas vagas.
 
 ## Decisões
 
@@ -666,6 +671,7 @@ DECISÃO DO DONO (2026-11-16 20:29): Promoção da primeira versão: A = o assis
 ORDEM DO DONO (2026-11-16 20:29): Lido como: o assistente mescla na develop e na homolog, sem esperar nova confirmação do dono, cada PR com os portões aprovados e o CI verde. A main continua do dono (regra inviolável do CLAUDE.md: nenhum agente mescla na main). → "voce e o assistente pode mesclar tudo"
 DECISÃO DO DONO (2026-11-16 20:30): Confirmação da leitura de 'voce e o assistente pode mesclar tudo': o assistente mescla na develop e na homolog sem nova confirmação, com portões aprovados e CI verde; a main continua do dono. → "isso" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois pnpm run pronto ao mesmo tempo (devops, com review e QA); o test:pg segue com uma vaga até o K-392 entrar; não aumenta o número de agentes. A estação (16 núcleos, 17 GB) fica livre para o time. → "isso" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isensee\Desktop\Fontes: A = da develop atual (com a correção das senhas do K-388, S8, K-383); B = da primeira versão (homolog). → "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1552,3 +1558,10 @@ DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois
 - 2026-11-16 21:06: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-105.md 0d420c50d0dd663440d878887e34ae3f814605515aba764e8a13162e02eb96aa
 - 2026-11-16 21:06: brief selado docs/briefs/105-melhorias-15-11-security-engineer-46.md 9ef46678c664d9cccc892f209d89b38d4e7f53c8f5c13855fafa364cf62954ba
 - 2026-11-16 21:07: S1: QA (7b0b2958) e segurança (1f6b8008) revalidados aprovados no head 07cfc675; falta o review. K-394: volta entregue (54a2c06e; PGOPTIONS na mesma conexão provado no PG 17; teste da recusa); review, QA e segurança revalidam (E7.386 a E7.388).
+- 2026-11-16 21:08: Fontes da develop ab12a37f copiadas para C:\Users\rodrigo.isensee\Desktop\Fontes\MetricasDSPD-develop-ab12a37f (git archive: só arquivos versionados, sem .env); deploy-sql e documento antigos da pasta removidos (desatualizados). K-391: volta entregue (df13bf90).
+- 2026-11-16 21:08: brief selado docs/briefs/105-melhorias-15-11-tech-lead-174.md f7173277a63806a46e9638f4c76c1beb7d5f59097f2703afd58e027a038ef115
+- 2026-11-16 21:09: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-106.md 20e3a9a958ec4c3f5dc8b9c44dc41ddbf5ef1d476497392c5da47de31a33d08a
+- 2026-11-16 21:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-175.md b8e77ba5dddd20c6c8117b2a2c8bf5e4418f5e223fb36c6b75885238157f9969
+- 2026-11-16 21:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-107.md 20cbb24c51f73fd5daff4b945b2a28355725e403294b6fc71b9fee8420a94d7f
+- 2026-11-16 21:10: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-31.md 26349b1bf0049494bb42d54f4990a3f44f5cef64b41d072114a66ee96a7b7905
+- 2026-11-16 21:10: S1: review revalidado aprovado (e00c669e); os três portões aprovados no head 07cfc675; PR com o tech-lead e merge com o assistente (fila138). K-394: review (d09593d3) e segurança (27cb0fd1) aprovados no head 54a2c06e; falta o QA. Duas vagas: volta entregue (0813ca6d); review, QA e devops revalidam.
