@@ -666,6 +666,10 @@
 - E7.501 (qa-engineer): QA do T2 com os prazos aprovados.
 - E7.502 (node-backend): volta do T2 com os prazos aprovados: CT-1 do qa-sle-pg.pg.test.ts passa a esperar os 4 prazos do arquivo real e nenhuma duplicação; rodar o test:pg.
 - E7.503 (node-backend): terminar o T3 com o Habilitador na worktree 068: corrigir os 3 testes de web que falharam, rodar o pronto, commitar e enviar.
+- E7.504 (node-backend): métrica nova Tamanho das sprints (tático): duração da sprint em dias úteis pela janela do T8, P50, P85 e média, por time no filtro, mínimo de 20; contrato, cálculo pela biblioteca compartilhada e cartão.
+- E7.505 (tech-lead): review do T7 sem limite.
+- E7.506 (qa-engineer): QA do T7 sem limite.
+- E7.507 (ux-designer): revisão de UX do T7 sem limite.
 
 ## Decisões
 
@@ -806,6 +810,7 @@ DECISÃO DO DONO (2026-11-17 10:15): "para t7 Nao tem limite" · atributos: conf
 PERGUNTA AO DONO (2026-11-17 10:17): "T8: 'vem do card da sprint com o tipo sprint'. Quais datas desse card marcam início e fim da sprint? A) a primeira entrada em execução e a conclusão do próprio card Sprint (587 de 793 têm as duas; recomendo), com teto de 30 dias úteis; B) o prazo (deadline) do card Sprint como fim (247 têm); C) campos de início e fim que vão ser criados no card Sprint (hoje os campos próprios estão vazios)."
 DECISÃO DO DONO (2026-11-17 10:43): "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-17 10:45): "Gostaria de uma metrica detamanho das sprints, mostrando o tamanho medio em dias das sprints., isso no tatico por time"
+DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1944,3 +1949,9 @@ ORDEM DO DONO (2026-11-17 10:45): "Gostaria de uma metrica detamanho das sprints
 - 2026-11-17 11:00: T3 (E7.496) parou sem commit: código na worktree 068 (38 arquivos, migração 0041 incluída), pronto rc=1 com 3 testes de web falhando (tatico.test.tsx T3 fatia <20; ramos.test.tsx plural de desvio de natureza, que saiu; notas-sem-simulado.test.ts catálogo de textos). Nova instância termina (E7.503): corrigir, pronto, commit e push.
 - 2026-11-17 11:02: brief selado docs/briefs/105-melhorias-15-11-node-backend-100.md 8dd2b98a980659152e9c5c5bf386a42a1008048d2439f7ac87610db8a93541dd
 - 2026-11-17 11:26: Aviso do assistente (fila208): agentes antigos do K-366 e do K-400 presos em laços de espera de 5 a 6 h; encerrados os processos 80535, 414183, 459522 e 764425. Laços recentes mantidos.
+- 2026-11-17 11:32: Métrica nova 'Tamanho das sprints' confirmada pelo dono (recibo de 11:30): cartão no tático, duração em dias úteis (mediana, P85 e média ao lado), janela da D-T8 = A com teto de 30 dias úteis, time pelo filtro (um por vez, sem comparação entre times), abaixo de 20 sprints só a contagem. Começa sobre a branch do T8 (E7.499), que cria a janela da sprint.
+- 2026-11-17 11:33: entrega conferida 7626f762bc250ac71ad90557d09ced3c4b8870a2
+- 2026-11-17 11:35: brief selado docs/briefs/105-melhorias-15-11-ux-designer-39.md 2f9baf03c0534103bbf3d1de696d44ce2428d2045f8f22172fc4422ef1c2b073
+- 2026-11-17 11:35: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-134.md 5bf7572b11e71fcbf468488ec5dfa91f435574e1ad4a7aced450d057357882d3
+- 2026-11-17 11:36: brief selado docs/briefs/105-melhorias-15-11-tech-lead-208.md 1f39df715abfdbdd83d32d31c9d7b86cba4bcb3d721d533bf3537cd2099c35d6
+- 2026-11-17 11:36: T7 sem limite entregue (7626f762; conferida): 'Sem limite de frentes' sem comparação; pronto não fechou por timeouts de testes alheios com a máquina saturada (vários pronto em paralelo). Portões review, QA e UX (E7.505 a E7.507). A métrica Tamanho das sprints espera a entrega do T8 e uma máquina menos carregada.
