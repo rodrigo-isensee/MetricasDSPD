@@ -561,6 +561,8 @@
 - E7.396 (devops-engineer): parecer de devops de feature/105-s1-escala-p1-p5.
 - E7.397 (devops-engineer): parecer de devops de fix/105-gerador-sql-seguro.
 - E7.398 (devops-engineer): K-396: script e roteiro para os critérios do Acelerato e a reprojeção da escala na VM.
+- E7.399 (tech-lead): tech-lead do EI_SUST.
+- E7.400 (qa-engineer): qa-engineer do EI_SUST.
 
 ## Decisões
 
@@ -1576,3 +1578,7 @@ DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isense
 - 2026-11-16 21:15: K-394: devops aprovado (af355648); os quatro portões aprovados no head 54a2c06e; liberado ao assistente (fila139).
 - 2026-11-16 21:16: S1: devops aprovado (da8b3de9); os quatro portões aprovados; liberado ao assistente (fila139). Recomendados do devops viram K-396: script e roteiro para gravar critérios do Acelerato e reprojetar a escala na VM.
 - 2026-11-16 21:18: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-34.md fda5c156e1dca230c5eaed129f649a2c656fb5646b2e03dc0ffdfdafbdde5d78
+- 2026-11-16 21:19: entrega conferida f41125a4054935ec7f553d5245394cde3cc40c1c
+- 2026-11-16 21:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-176.md 21ab07aa39ea2604fa3d3ee7cbc99b616d2467e249b838466c9b140c0badb814
+- 2026-11-16 21:20: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-108.md f80cea2319f5fc2316e39dda57e1cff89c2241bcf1e23eb07acaaad5fb1d5062
+- 2026-11-16 21:20: EI_SUST: conflito com o S8 resolvido (f41125a4, pronto rc=0, entrega conferida); review e QA revalidam (E7.399, E7.400).
