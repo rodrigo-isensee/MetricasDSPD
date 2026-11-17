@@ -605,6 +605,7 @@
 - E7.440 (devops-engineer): K-377: CHANGELOG em fragmentos para acabar com conflitos entre PRs.
 - E7.441 (tech-lead): tech-lead do K-377.
 - E7.442 (qa-engineer): qa-engineer do K-377.
+- E7.443 (devops-engineer): K-377, volta 1: todas as seções do CHANGELOG e o fluxo do juntar.
 
 ## Decisões
 
@@ -1715,3 +1716,5 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 02:17: brief selado docs/briefs/105-melhorias-15-11-tech-lead-191.md 122a8b9ddd083a9148f55bef827bc7a9cf594688281f613f21396fee2f35d31e
 - 2026-11-17 02:17: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-120.md 1b2f0ad8f98d688b4e793e088b6ec1dafece78ddde5883d83a11ae730810539d
 - 2026-11-17 02:17: K-377 entregue (b6147682: changelog.d e scripts/changelog.mjs; prova de dois fragmentos sem conflito); review e QA em curso (E7.441, E7.442). Conferência falhou só por escopo.
+- 2026-11-17 02:23: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-42.md 983b70fe6a53df5db35a8fb223f5888726e1f004441d0e6063843adc5a91b178
+- 2026-11-17 02:23: K-377: QA aprovou (a73a4695), review reprovou (ec4084df): só três tipos de seção, sem lugar para Mudanças de critério de cálculo (T2.6), e fluxo do juntar sem dono nem PR. Volta única E7.443 ao devops.
