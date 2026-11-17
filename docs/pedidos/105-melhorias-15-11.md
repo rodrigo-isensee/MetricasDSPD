@@ -761,6 +761,7 @@
 - E7.596 (qa-engineer): QA do CI econômico.
 - E7.597 (devops-engineer): parecer de devops do CI econômico.
 - E7.598 (security-engineer): parecer de segurança do CI econômico.
+- E7.599 (tech-lead): prova local do lote (opção C do dono): develop mais os 10 PRs aprovados, pronto e e2e completos.
 
 ## Decisões
 
@@ -912,6 +913,7 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 PERGUNTA AO DONO (2026-11-17 19:24): "PERGUNTA: o GitHub parou de rodar o CI (desde 22:08 UTC todos os jobs falham em 1-2 s com 'recent account payments have failed or your spending limit needs to be increased'). A) o dono regulariza o pagamento ou sobe o limite de gasto do Actions (recomendado); B) esperar a virada do ciclo de cobrança, com tudo parado; C) aceitar provisoriamente o pronto e o e2e locais no lugar do CI (afrouxa o portão)."
 DECISÃO DO DONO (2026-11-17 19:47): Resposta à pergunta da cobrança do GitHub Actions (CI parado): não regularizar pagamento nem subir limite de gasto (opção A descartada). → "voce nao deve fazer nada que gasta dinheiro, porque voce esta dizendo sobre dinheiro real" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-17 20:10): Resposta à pergunta B/C com o CI do GitHub sem cota (sem gasto): C = aceitar provisoriamente o pronto e o e2e rodados localmente como prova para mesclar na develop; homolog e main continuam dependendo do CI. → "C" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -2241,3 +2243,4 @@ DECISÃO DO DONO (2026-11-17 19:47): Resposta à pergunta da cobrança do GitHub
 - 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-238.md dbdcbd2a61b431157c65a0d836a809c1a8ff86eb8d441d229f4b481d6f31e86e
 - 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-security-engineer-55.md f39423a1831b1d7ee1ef952f41bbfa4b9d6554d8dd0b2f80b942cd6bdede86b7
 - 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-62.md a18e9aca2c200a396716a6abbf6464d481fe5b206fd0011a1db9f82bc0a667ab
+- 2026-11-17 20:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-239.md 55f74169ae7df6a50418076dc7060364bbd1cf7afaaed6c34d48dafd5970a717
