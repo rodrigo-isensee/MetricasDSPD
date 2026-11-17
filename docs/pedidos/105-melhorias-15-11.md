@@ -1595,3 +1595,4 @@ ORDEM DO DONO (2026-11-16 21:28): Meta do dono repassada pelo assistente às 21:
 - 2026-11-16 21:24: EI_SUST: review (6db7e52d) e QA (1cfb67a2) revalidados aprovados no head f41125a4; #505 liberado ao assistente. K-396: QA aprovado (ba2515ea) com recomendado: os ac:* não leem o .env (roteiro diz que sim); avisado ao dono o set -a.
 - 2026-11-16 21:26: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-35.md 3317303095b844a884e5171f7f59c4669405b7863a2160f4f412b582661f40ed
 - 2026-11-16 21:27: K-396: review reprovou (2ca29f8b; A1: up já migra, backup tem de vir antes). Volta única E7.403 com o vm:preparar rodado pelo serviço migrate na subida (decisões do dono A e 2).
+- 2026-11-16 21:30: Primeira versão da VM na main: #512 mesclado pelo assistente com --admin, por decisão B do dono dita a ele em pessoa (main 773829c2, 00:28 UTC). PRs #515 (K-394) e #516 (S1) abertos pelo assistente; fila 513, 514, 505, 509, 515, 516 em merge na develop.
