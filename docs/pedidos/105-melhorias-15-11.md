@@ -695,6 +695,7 @@
 - E7.530 (devops-engineer): devops do T8 (migração 0042 e deploy/sql).
 - E7.531 (ux-designer): revisão de UX do cartão do T8.
 - E7.532 (node-backend): volta do T8, parte sem decisão.
+- E7.533 (devops-engineer): preparar o aumento do timeout do CI.
 
 ## Decisões
 
@@ -2050,3 +2051,4 @@ PERGUNTA AO DONO (2026-11-17 14:03): "CI: os testes automáticos passam do tempo
 - 2026-11-17 13:58: T8: QA aprovou (c8510788; 0 bugs; vermelho provado; test:pg 361; A1: retestar a numeração depois do T3). Todos os portões deram parecer; a volta única espera a resposta do dono sobre o período da sprint.
 - 2026-11-17 14:02: brief selado docs/briefs/105-melhorias-15-11-node-backend-104.md c5201a3cfa6ecf6f43e1fa3cec59eb656cf87d5b45d8eafddac3e93a448f28c6
 - 2026-11-17 14:03: Assistente (fila223): #545 estourou o tempo de novo com a fila quase vazia (testes 15 min na cobertura, e2e 2/2 30 min). Merges parados. Repositório privado (minutos do Actions contam). Pergunta ao dono: subir o timeout do ci.yml.
+- 2026-11-17 14:08: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-47.md d059bd90853b631e11f2f692effdfa93203a296e75f8980a915cb0f42af11b88
