@@ -682,6 +682,8 @@
 - E7.517 (security-engineer): segurança do T3 com o Habilitador (migração 0041).
 - E7.518 (devops-engineer): devops do T3 com o Habilitador (deploy/sql e migração).
 - E7.519 (ux-designer): revisão de UX do T3 com o Habilitador.
+- E7.520 (react-frontend): volta do T3: marcas próprias para Habilitador e Trabalho de produto em ORDEM_TIPOS (tema.ts) com teste de unicidade; frase no lugar do gráfico vazio do T3; "% das entregas" e "Entregas" no T3.
+- E7.521 (tech-lead): instalar as dependências na worktree 077 e enviar o parecer de devops do T3, já commitado lá.
 
 ## Decisões
 
@@ -2000,3 +2002,8 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 13:00: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-45.md 6f83c0af6b17c9b88dd88e9ea672a1391e08234b4da2da283e1b7ae202c77096
 - 2026-11-17 13:00: T8 renumerado para 0042 (453348a2); o teste de numeração sequencial só fica verde depois que o T3 (0041) entrar na develop: ordem de merge T3 antes do T8, e o T8 traz a develop antes dos portões finais. T3 (dbf457a1) conferido: só escopo (snapshots de contrato); classe C: review, QA, segurança, devops e UX (E7.515 a E7.519).
 - 2026-11-17 13:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-212.md b24b32f2be0cb001c81a51d801f5974ceb7322fddeb7502047bc84f05cf9f166
+- 2026-11-17 13:01: T3: UX aprovou com ressalvas (E7.519): ALTO: tema.ts ORDEM_TIPOS sem Habilitador e Trabalho de produto, marcaDoTipo os põe na mesma cor e padrão de Incidente (O4 por tipo, WCAG 1.4.1); MÉDIO: CartaoT3 com total >= 20 e todas as fatias < 20 mostra gráfico vazio sem frase; BAIXO: eixo '% da capacidade' e série 'Realizado' -> '% das entregas' e 'Entregas'. Vai na volta única depois dos outros portões.
+- 2026-11-17 13:02: T3: segurança aprovou (8a2ee23d; A1 recomendado: o down da 0041 falha se houver linha habilitador; o roteiro de reversão deve dizer para fechar a vigência Enabler antes). Melhoria vista: briefs com 600+ IDs no Fora do escopo gastam tokens (candidata à retrospectiva).
+- 2026-11-17 13:05: T3: devops aprovou (parecer commitado só local na worktree 077: o pre-push pede eslint e a 077 não tem node_modules; A2: vm:preparar não roda a reprojeção do BusinessMap, a nota da release deve citar o bm:projetar). Tech-lead envia (E7.521). A volta de UX do T3 roda na 068, que tem dependências.
+- 2026-11-17 13:06: brief selado docs/briefs/105-melhorias-15-11-react-frontend-53.md dcf5c902008359ef0981de5342c0d6b57267351f567793ae6dde9950b72dd78b
+- 2026-11-17 13:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-213.md 25a5e064934b8c0e8a9bed8b31d7663b0592aae6e523001ca136418e7a0f577f
