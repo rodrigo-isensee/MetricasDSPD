@@ -1727,3 +1727,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 02:34: K-377 volta entregue (206daf06: todas as seções do CHANGELOG, juntar pelo tech-lead por PR na develop antes da promoção); review e QA revalidam (E7.444, E7.445). Proposta ao dono pendente: ligar o conferir-release ao check do PR de release (A5).
 - 2026-11-17 02:37: K-377 aprovado (review b1088167, QA 4f3b2f10); PR e merge na develop com o assistente (fila173).
 - 2026-11-17 02:47: brief selado docs/briefs/105-melhorias-15-11-node-backend-91.md 1d48174fcfddc1a69a456994913c8e7bd9a22f2cab13373aff662692859bcca6
+- 2026-11-17 02:57: #525 (K-377, CHANGELOG em fragmentos) mesclado na develop pelo assistente: 86348027. Daqui em diante, cada PR grava changelog.d/.
