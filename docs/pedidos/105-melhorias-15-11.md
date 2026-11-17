@@ -645,6 +645,7 @@
 - E7.480 (tech-lead): review do K-401.
 - E7.481 (qa-engineer): QA do K-401.
 - E7.482 (security-engineer): segurança do K-401 (classe C).
+- E7.483 (devops-engineer): K-402: roteiro 105-implantacao-vm.md seção 1.6 com as oito senhas DSPD_PWD_* que o docker-compose.homolog.yml exige.
 
 ## Decisões
 
@@ -1860,3 +1861,4 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 08:17: K-401 mesclado na develop pelo assistente: #536 665bd926. Nada pendente com o assistente.
 - 2026-11-17 08:27: K-390 conferido no Forge: o #569 (v047 E2.117, já na main do Forge 0.47.3) faz o hook ler o resultado gravado do forge-check pr no gh pr merge, mas por decisão da fábrica só libera no clone do Forge; no projeto a conferência roda (o segundo portão do Forge é o job de pareceres no CI, que aqui é o K-358). Sem contribuição nova: o caminho é o K-358. O projeto usa o Forge 0.47.1; a 0.47.3 está na main do Forge.
 - 2026-11-17 08:36: Texto de implantação pedido pelo dono (variáveis, comandos de produção e homologação, tecnologia): levantado por consulta só de leitura da main 20cd8427 e gravado em C:\Users\rodrigo.isensee\Desktop\Fontes\IMPLANTACAO-RESUMO-main-20cd8427.md. Achados: o CLAUDE.md ainda diz que o Acelerato é lido pela API pública (e-mail e token), mas a ADR 0023 (decisão do dono) trocou pela tabela MySQL, e o código usa ACELERATO_MYSQL_*; o roteiro 105-implantacao-vm.md 1.6 cita 5 senhas na homologação e o compose exige 8.
+- 2026-11-17 08:40: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-44.md 5d5bf6fb801cbbd917b1d8e20c4fa3bd8c8edea3e3813d9c2d6cc8e95cbad1a1
