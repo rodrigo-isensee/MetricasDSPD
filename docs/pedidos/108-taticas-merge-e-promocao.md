@@ -30,6 +30,7 @@
 - decisões: no pedido 105 (T2 aprovado, T3 = A, T7 sem limite, D-T8 = A, T15 "e isso", sprint pela conclusão, duas levas; ordens de 17/11 à noite).
 ORDEM DO DONO (2026-11-17 20:39): Ordem do dono ao assistente do app antes de dormir (fila262); meta: Táticas até amanhã cedo; continuam valendo sem gasto, merge só com CI do PR verde e main/promoção com aval do dono. → "Faca tudo que o Jarvis pedir e que faca de tudo senao corrija o Jarvis vou dormir ajuda o Jarvis e cumpra seu goal"
 ORDEM DO DONO (2026-11-17 20:41): Repassada pelo assistente (fila265). Leituras: (1) promoção develop -> homolog e merge homolog -> main liberados esta noite, só com tudo verde; (2) 'proteção' = o passo do allowUnsandboxedCommands no settings do dono. O assistente leu (1) e não mexe na configuração de segurança da máquina do dono; mantido. → "Main e protecao pode fazer essa noite"
+PERGUNTA AO DONO (2026-11-17 20:42): "PERGUNTA: 'Pode pular o que for preciso até que a cota volte.' Leitura 1: pular o CI, mesclar sem o CI verde até a cota voltar (desfaz a ordem 4 'merge só com o CI do PR terminado e verde'). Leitura 2: pular as tarefas que dependem do CI e seguir com o resto no computador, sem mesclar. Recomendação do Jarvis: leitura 2; se for a 1, só na develop com a prova local completa (pronto e e2e), nunca homolog e main sem CI."
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono). Tudo do E1 tem portões aprovados; nada mescla sem CI.
