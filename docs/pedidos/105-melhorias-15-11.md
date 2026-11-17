@@ -565,6 +565,7 @@
 - E7.400 (qa-engineer): qa-engineer do EI_SUST.
 - E7.401 (tech-lead): tech-lead do K-396.
 - E7.402 (qa-engineer): qa-engineer do K-396.
+- E7.403 (devops-engineer): K-396, volta 1: vm:preparar na subida (decisões do dono A e 2).
 
 ## Decisões
 
@@ -681,6 +682,8 @@ ORDEM DO DONO (2026-11-16 20:29): Lido como: o assistente mescla na develop e na
 DECISÃO DO DONO (2026-11-16 20:30): Confirmação da leitura de 'voce e o assistente pode mesclar tudo': o assistente mescla na develop e na homolog sem nova confirmação, com portões aprovados e CI verde; a main continua do dono. → "isso" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois pnpm run pronto ao mesmo tempo (devops, com review e QA); o test:pg segue com uma vaga até o K-392 entrar; não aumenta o número de agentes. A estação (16 núcleos, 17 GB) fica livre para o time. → "isso" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isensee\Desktop\Fontes: A = da develop atual (com a correção das senhas do K-388, S8, K-383); B = da primeira versão (homolog). → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 21:26): Comando único de preparação da base na VM: A = a primeira carga fica fora (manual, com o dono); B = entra só com opção explícita. → "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-16 21:26): Leitura de 'monte um migration para isso': 1 = migração SQL de verdade (duplicaria código, vetado pelo briefing); 2 = o serviço migrate do docker-compose.prod.yml roda, na subida, migrações + listas + reprojeções + critérios, e o comando vm:preparar existe para rodar à mão. Usuários do banco seguem com o DBA; carga inicial fora. → "2" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1588,3 +1591,6 @@ DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isense
 - 2026-11-16 21:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-177.md 0d4a32ba6e3c6588500e48012a9fd65e46a8b73a1b93df9b07be1b280b610a32
 - 2026-11-16 21:21: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-109.md 611fa166cea4f8d2ad6f64a7c323655d8eb5142935b402ba276919d4abb1d2fd
 - 2026-11-16 21:21: K-396 entregue (ffcafe2c): script ac:criterios e passos de base no roteiro da VM; review e QA em curso (E7.401, E7.402).
+- 2026-11-16 21:24: EI_SUST: review (6db7e52d) e QA (1cfb67a2) revalidados aprovados no head f41125a4; #505 liberado ao assistente. K-396: QA aprovado (ba2515ea) com recomendado: os ac:* não leem o .env (roteiro diz que sim); avisado ao dono o set -a.
+- 2026-11-16 21:26: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-35.md 3317303095b844a884e5171f7f59c4669405b7863a2160f4f412b582661f40ed
+- 2026-11-16 21:27: K-396: review reprovou (2ca29f8b; A1: up já migra, backup tem de vir antes). Volta única E7.403 com o vm:preparar rodado pelo serviço migrate na subida (decisões do dono A e 2).
