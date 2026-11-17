@@ -603,6 +603,8 @@
 - E7.438 (qa-engineer): qa-engineer do K-398.
 - E7.439 (agile-coach): Retrospectiva da noite de 16 para 17/11 (meta das 03h).
 - E7.440 (devops-engineer): K-377: CHANGELOG em fragmentos para acabar com conflitos entre PRs.
+- E7.441 (tech-lead): tech-lead do K-377.
+- E7.442 (qa-engineer): qa-engineer do K-377.
 
 ## Decisões
 
@@ -1710,3 +1712,6 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 01:57: brief selado docs/briefs/105-melhorias-15-11-agile-coach-4.md a976306e4fbfb10d771d3f1bc993076b1cd5369e851349513557e1c103a5f776
 - 2026-11-17 02:00: Retrospectiva parcial (16/11 até a main de 17/11 01:50) gravada em docs/retros/105-parcial-noite-16-11.md: 10 candidatas de fábrica e 5 de projeto, sem proposta nova (placar com 12 abertas). Causa principal: merge de base derruba pareceres (CHANGELOG, K-377). forge-placar: os erros de forma do time caíram 96%; os defeitos que escaparam caíram 100%. A retrospectiva final fica para o fechamento do pedido.
 - 2026-11-17 02:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-41.md cbe4b75290084d99828f5b3d75298fe01f9416050f5172a9b28cfcf8793dced9
+- 2026-11-17 02:17: brief selado docs/briefs/105-melhorias-15-11-tech-lead-191.md 122a8b9ddd083a9148f55bef827bc7a9cf594688281f613f21396fee2f35d31e
+- 2026-11-17 02:17: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-120.md 1b2f0ad8f98d688b4e793e088b6ec1dafece78ddde5883d83a11ae730810539d
+- 2026-11-17 02:17: K-377 entregue (b6147682: changelog.d e scripts/changelog.mjs; prova de dois fragmentos sem conflito); review e QA em curso (E7.441, E7.442). Conferência falhou só por escopo.
