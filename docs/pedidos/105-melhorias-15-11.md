@@ -665,6 +665,7 @@
 - E7.500 (tech-lead): review do T2 com os prazos aprovados.
 - E7.501 (qa-engineer): QA do T2 com os prazos aprovados.
 - E7.502 (node-backend): volta do T2 com os prazos aprovados: CT-1 do qa-sle-pg.pg.test.ts passa a esperar os 4 prazos do arquivo real e nenhuma duplicação; rodar o test:pg.
+- E7.503 (node-backend): terminar o T3 com o Habilitador na worktree 068: corrigir os 3 testes de web que falharam, rodar o pronto, commitar e enviar.
 
 ## Decisões
 
@@ -1940,3 +1941,5 @@ ORDEM DO DONO (2026-11-17 10:45): "Gostaria de uma metrica detamanho das sprints
 - 2026-11-17 10:52: T2 prazos: review aprovou (ad47e2b8; sem achados; valores conferidos contra a proposta). Falta o QA.
 - 2026-11-17 10:56: T2 prazos: QA reprovou (abac9111): A1 bloqueante, o CT-1 de server/tests/qa-sle-pg.pg.test.ts:35 ainda espera o arquivo vazio e falha no test:pg com os 4 prazos (357 de 358). Prazos carregam e não duplicam no PostgreSQL real. Volta única ao autor (E7.502).
 - 2026-11-17 10:58: brief selado docs/briefs/105-melhorias-15-11-node-backend-99.md 9ed77d238a75f4b5bb80ee6b638f52510edeb231dcb0b977f412f0ec199b4c39
+- 2026-11-17 11:00: T3 (E7.496) parou sem commit: código na worktree 068 (38 arquivos, migração 0041 incluída), pronto rc=1 com 3 testes de web falhando (tatico.test.tsx T3 fatia <20; ramos.test.tsx plural de desvio de natureza, que saiu; notas-sem-simulado.test.ts catálogo de textos). Nova instância termina (E7.503): corrigir, pronto, commit e push.
+- 2026-11-17 11:02: brief selado docs/briefs/105-melhorias-15-11-node-backend-100.md 8dd2b98a980659152e9c5c5bf386a42a1008048d2439f7ac87610db8a93541dd
