@@ -744,6 +744,8 @@
 - E7.579 (ux-designer): revisão de UX do T15 (head d698aefe).
 - E7.580 (node-backend): volta do T15 (review A1 a A3, UX A-1, M-1, M-2, QA A1 e A2): texto do filtro de time, comentários e teste.
 - E7.581 (tech-lead): review do e2e de filtros com o Habilitador (5cd315ec), classe T, urgente.
+- E7.582 (tech-lead): revalidação do review do T15 (add0e640).
+- E7.583 (ux-designer): revalidação da UX do T15 (add0e640).
 
 ## Decisões
 
@@ -2194,3 +2196,6 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:48: T15 portões no d698aefe: review reprovou (A1 texto 'Um time por vez' contradiz a soma de times decidida pelo dono), QA e UX aprovaram com ressalvas. Volta única E7.580 ao node-backend.
 - 2026-11-17 19:04: entrega conferida 5cd315ecda4e6c54d077e13e73909881e03b5060
 - 2026-11-17 19:05: brief selado docs/briefs/105-melhorias-15-11-tech-lead-233.md 043c476e70195037b7e4184488b2540949be21d8ada80455f8864c8dc6521aaa
+- 2026-11-17 19:06: brief selado docs/briefs/105-melhorias-15-11-ux-designer-45.md e54b9bde1bf92a0d9bdd6920aafefe1668f2435fbbc46914d45297864129dd82
+- 2026-11-17 19:06: brief selado docs/briefs/105-melhorias-15-11-tech-lead-234.md 16ac7beb8872b9824f9165a0a1408c4c9b787c445531a4ad2022e73632bfeee4
+- 2026-11-17 19:07: brief selado docs/briefs/105-melhorias-15-11-ux-designer-45.md bc722a090e5cf44f951683949fa7ba1e26a8c9b0acaf31a5f50aeda004a8ad44
