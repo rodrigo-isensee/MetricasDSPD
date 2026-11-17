@@ -694,6 +694,7 @@
 - E7.529 (security-engineer): segurança do T8 (coletor, migração 0042, GRANT).
 - E7.530 (devops-engineer): devops do T8 (migração 0042 e deploy/sql).
 - E7.531 (ux-designer): revisão de UX do cartão do T8.
+- E7.532 (node-backend): volta do T8, parte sem decisão.
 
 ## Decisões
 
@@ -2045,3 +2046,5 @@ PERGUNTA AO DONO (2026-11-17 13:57): "T8 e T15: uma sprint entra no período esc
 - 2026-11-17 13:52: T8: segurança aprovou (b7644190; fronteira do coletor intacta; 0042 só ids e instantes, fato append-only com gatilhos; GRANTs conferem; A1 recomendado: dim_sprint apagada e reinserida a cada projeção, a janela anterior só fica no staging).
 - 2026-11-17 13:53: T8: devops aprovou (b5cd3e78; db:sql --check ok; A1: a 0042 tem de ir na mesma release que a 0041 do T3; regerar db:sql quando o T3 entrar). Faltam review e QA.
 - 2026-11-17 13:57: T8: review reprovou (3340adcf, com o parecer de UX): A1 bloqueante, t8.ts:57 conta 'acima do teto' antes do recorte do período (sonda: 12 semanas, acimaDoTeto 1 com sprintsNoRecorte 0); corrigir recortando antes e travar com teste; a regra de qual sprint pertence ao período é do dono. A2 MINIMO_AMOSTRA do contrato em vez de 20 à mão; A3 legenda 'sprints'; A4 comentário 0041 para 0042. M1 da UX não acontece (abaixo de 20 a biblioteca devolve sprints vazias). Desvio de escopo aceito. Teto: 1127 linhas.
+- 2026-11-17 13:58: T8: QA aprovou (c8510788; 0 bugs; vermelho provado; test:pg 361; A1: retestar a numeração depois do T3). Todos os portões deram parecer; a volta única espera a resposta do dono sobre o período da sprint.
+- 2026-11-17 14:02: brief selado docs/briefs/105-melhorias-15-11-node-backend-104.md c5201a3cfa6ecf6f43e1fa3cec59eb656cf87d5b45d8eafddac3e93a448f28c6
