@@ -710,6 +710,7 @@
 - E7.545 (devops-engineer): K-405, diagnóstico da lentidão dos testes do web no CI, com proposta de correção (só documento).
 - E7.546 (devops-engineer): K-405 passos 1 e 2a, medir o runner e rodar a cobertura do web em passo próprio, depois dos demais pacotes.
 - E7.547 (tech-lead): instalar as dependências na worktree 079 e enviar o commit do K-405 já feito lá.
+- E7.548 (tech-lead): #546 vermelho; as esperas explícitas dos testes do web (136) ignoram a espera global do CI; fazê-las respeitar o CI.
 
 ## Decisões
 
@@ -2102,3 +2103,5 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 16:56: E7.545 K-405 diagnóstico entregue (61006fb1, docs/devops/105-k405-diagnostico.md): causa provável contenção de CPU (server e web em paralelo na cobertura, maxWorkers 4, runner de 2 vCPU não medido); proposta em 6 passos, custo zero; a correção mexe em ci.yml e homolog.yml e começa depois do merge do #546.
 - 2026-11-17 17:02: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-51.md 02e4f811f6ddaaa7ad275185b6dc036356096f7887b08001080cd6fa297f549c
 - 2026-11-17 17:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-220.md 1ff88a25a5a354ae2fc114238902ee6bf68a740c45053f14d4cce5a2aa9cc34e
+- 2026-11-17 17:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-221.md 9c3b03df50ec00a11839e487de1c65993ad2049196c3f6e3d7188c1dfb7191da
+- 2026-11-17 17:09: E7.548 #546 vermelho no c7599d7d (run 44162292092): 3 testes de equipe.test.tsx com findBy timeout explícito de 8000 passam por cima da espera global de 15 s; 136 esperas explícitas no web. Volta ao tech-lead; assistente não mescla até verde.
