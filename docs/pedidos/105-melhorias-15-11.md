@@ -855,6 +855,7 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 PERGUNTA AO DONO (2026-11-17 13:57): "T8 e T15: uma sprint entra no período escolhido (ex.: últimas 12 semanas) por qual data? A) pela conclusão (fim da execução) dentro do período, como as outras métricas de entrega (recomendo); B) pelo início dentro do período; C) se qualquer parte da sprint cair no período. Sprint ainda em andamento fica de fora em A."
 PERGUNTA AO DONO (2026-11-17 14:03): "CI: os testes automáticos passam do tempo limite e nenhum PR entra na develop. A) o devops sobe o limite do ci.yml (testes de 15 para 25 min, e2e de 30 para 45 min) por PR, com revisão; nenhum teste é pulado e o tempo gasto é o mesmo, só para de cancelar no meio (recomendo); B) manter o limite e alguém procurar o que ficou mais lento antes (mais demorado, os merges ficam parados enquanto isso)."
 DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -2090,3 +2091,5 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 - 2026-11-17 16:43: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-49.md 052e641c08d7909351428517512921bb34ddb50f47b2aafa23cddbad2aaf568a
 - 2026-11-17 16:43: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-49.md 962137b77949621679bec3890fd39e7015ceb8b0c1df5998458e90ccb267dd08
 - 2026-11-17 16:43: brief selado docs/briefs/105-melhorias-15-11-tech-lead-219.md 81b16b8ee5a3b65e322102b4c1b7e8b555a9262f2e3f6bf2affc71ff604df8e6
+- 2026-11-17 16:44: Ordem do dono 'Sim, aumente' (via assistente, fila228): já atendida no #546 pelo 18f16841: o limite que estourava era a espera assíncrona do Testing Library (5 s), não o testTimeout do vitest (já 90 s); no CI ela vai a 15 s. Review e devops revalidam; depois o assistente mescla.
+- 2026-11-17 16:45: #546: review revalidado aprovado (1f6de8a2; A1 recomendado: validar a variável vazia ou não numérica). O forge-check docs acusa formato do bloco de achados do parecer de devops: a revalidação do devops em curso deve corrigir. Falta o devops.
