@@ -2025,3 +2025,7 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 13:33: brief selado docs/briefs/105-melhorias-15-11-tech-lead-214.md fc59eeeb74542d94a85556a4ffe252db7637dcb7cc620c2fd5d245b1f96d4a22
 - 2026-11-17 13:33: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-138.md 1909f29fee2f85b56605042a637bfed489373b6ec227fe67cc76961967c5a4ff
 - 2026-11-17 13:33: brief selado docs/briefs/105-melhorias-15-11-security-engineer-51.md a4cdbb616cbdd5fa984a912dc2cf66a1b9a14c4bacd6bc7d66f1b8ba25c82e6a
+- 2026-11-17 13:34: T3: UX revalidada aprovada (3 achados corrigidos; residual baixo: 'realizado' na descrição e no tooltip do CartaoT3, linhas 65 e 86). Parecer sem commit na 078, para o review commitar.
+- 2026-11-17 13:36: T3: segurança revalidada aprovada (f1337065; delta sem impacto de segurança; A1 recomendado segue: roteiro de reversão da 0041). Faltam review e QA.
+- 2026-11-17 13:37: T3: QA revalidado aprovado (d3339e17; 0 bugs; mutantes mortos; A1 e A2 seguem só recomendados). Falta só o review.
+- 2026-11-17 13:40: T3: review revalidado aprovado (d434ae9e, com o parecer de UX). Os cinco portões aprovados; merge na develop com o assistente depois do #545 e do #543 (fila222). Leva 1 completa nos portões.
