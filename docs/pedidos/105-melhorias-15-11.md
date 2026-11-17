@@ -695,6 +695,7 @@ DECISÃO DO DONO (2026-11-16 21:26): Leitura de 'monte um migration para isso': 
 ORDEM DO DONO (2026-11-16 21:28): Meta do dono repassada pelo assistente às 21:30. Fila por essa meta no fila141: develop até ~01:00 (#513, #514, #505, #509, K-394, S1; K-396 se aprovado até 00:45), promoção à homolog ~01:00, PR para a main ~02:00. O merge na main segue do dono (CLAUDE.md); a trava de 1 revisão do ruleset não se contorna com --admin. → "main atualizada com tudo que preciso das metricas operacionais, Acelerato e apontamento as 03 da manha."
 PERGUNTA AO DONO (2026-11-16 21:55): "vm:preparar: cada subida move a data de referência do Acelerato até a próxima coleta (A1 do review). A) entra agora nas 03h e a correção vem num cartão (K-397, já em andamento); B) corrige antes de mesclar e provavelmente fica fora das 03h. Recomendo A."
 DECISÃO DO DONO (2026-11-16 21:58): vm:preparar (K-396): A = entra na versão das 03h e a correção da data de referência do Acelerato vem no K-397; B = corrige antes de mesclar. → "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segue a fila da meta das 03h: merges na develop, promoção à homolog, PR para a main (merge com --admin pelo assistente, autorizado pelo dono a ele, só com checks verdes). Decisões novas de produto ficam pendentes para a manhã; o resto o time decide e registra. → "Vou dormir toque tudo"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1618,3 +1619,4 @@ DECISÃO DO DONO (2026-11-16 21:58): vm:preparar (K-396): A = entra na versão d
 - 2026-11-16 21:57: brief selado docs/briefs/105-melhorias-15-11-tech-lead-179.md 4dd0e7e217291e6e044bd72ff195d60e555ab72563626506ec5c5e3bdec19a2e
 - 2026-11-16 21:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-111.md 00a99ff045768e6d13c1fed14f2388a7f69f4ce2259f287ef6dde7ff664ccc66
 - 2026-11-16 21:57: #509: e2e atualizados para a D5 (8871569b, entrega conferida); review e QA revalidam (E7.410, E7.411). vm:preparar: quatro portões aprovados no e0b84358 (ponta 972a9147); aguarda a escolha do dono sobre o A1 (data de referência).
+- 2026-11-16 22:04: #509: review (511197b9) e QA (e2142526) aprovados no head 8871569b; liberado ao assistente (fila148). Decisão A do dono para o vm:preparar: liberado (fila146). Dono foi dormir às 22h.
