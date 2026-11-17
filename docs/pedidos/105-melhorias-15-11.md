@@ -2106,3 +2106,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:09: brief selado docs/briefs/105-melhorias-15-11-tech-lead-221.md 9c3b03df50ec00a11839e487de1c65993ad2049196c3f6e3d7188c1dfb7191da
 - 2026-11-17 17:09: E7.548 #546 vermelho no c7599d7d (run 44162292092): 3 testes de equipe.test.tsx com findBy timeout explícito de 8000 passam por cima da espera global de 15 s; 136 esperas explícitas no web. Volta ao tech-lead; assistente não mescla até verde.
 - 2026-11-17 17:10: E7.547 K-405 passos 1 e 2a enviados (e0690ec0, ci/105-k405-diagnostico). Portões (review e devops) só depois do #546 verde, trazendo a versão final dele, para não revisar duas vezes.
+- 2026-11-17 17:12: Dono mesclou o #546 na develop à mão (292adfa4, squash do c7599d7d, 20:11). A correção das esperas explícitas (E7.548) segue no tech-lead e vira PR novo a partir da develop.
