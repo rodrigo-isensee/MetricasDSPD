@@ -1811,3 +1811,4 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:14: brief selado docs/briefs/105-melhorias-15-11-tech-lead-200.md f521c515545b7e1adb98f5354902d51381f5f7ed07acd2125820986d7aeac681
 - 2026-11-17 06:14: K-400: QA aprovou (a71b4a0e; 1 bug baixo docs/qa/bugs/105-001: S5, S6, S7 e S11 passam sempre NotaForaDoFluxo e geram div mt-2 vazio com n = 0). Review, QA e UX apontam o mesmo ponto: volta única ao autor (E7.472).
 - 2026-11-17 06:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-48.md 9b59cb62814da56a7643cd48f0b1e5c935504bc80ccb0665b888f611189052d4
+- 2026-11-17 06:29: K-399: develop trazida por merge pelo tech-lead (f5bf4375; conflito do teste resolvido somando os lados, pronto rc=0). parecer delta do review e do QA: nenhum arquivo do domínio mudou; pareceres valem. Head liberado ao assistente (fila184).
