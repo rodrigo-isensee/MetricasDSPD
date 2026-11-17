@@ -1703,3 +1703,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 00:16: K-398 entregue (a815f6aa; test:pg 347/347); review e QA em curso (E7.437, E7.438), próxima versão.
 - 2026-11-17 00:19: K-389 aprovado (review 0c10edc1, QA 967150c4); PR na rodada depois da main das 03h (fila166), com o K-393.
 - 2026-11-17 00:22: K-398 aprovado (review 7f8ba710, QA 0e00701a); entra antes da promoção das 03h, se não passar das 02:15 (fila167).
+- 2026-11-17 01:43: Segunda versão na homolog (#521, 3a6ce534); #522 homolog -> main aguardando o portão. Base local migrada para a 0040 com backup (metricas-20261117-012242-antes-0040.dump); ac:reprojetar-escala: 5113 lidos, 182 na escala P1 a P5, 4931 em outras escalas (DSPD-*, SSSC-*), 0 sem escala; ac:criterios gravou 10 marcas. Para o dono de manhã: o S1 passa a medir 182 de 5113 chamados (esperado pela decisão S1 B; o código do S1 já previa cerca de 4600 fora da matriz).
