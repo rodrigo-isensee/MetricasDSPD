@@ -782,6 +782,7 @@ DECISÃO DO DONO (2026-11-17 09:10): "A" · atributos: confere=seguro; forge=0.4
 ORDEM DO DONO (2026-11-17 09:12): "siga o desenvolvimento finalizando todas as metricas de apontamento, operacionais, acelerato e tambem taticas"
 DECISÃO DO DONO (2026-11-17 09:13): "A" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-17 09:13): "e isso" · atributos: confere=seguro; forge=0.47.1
+PERGUNTA AO DONO (2026-11-17 09:17): "T3 (pergunta 5 da proposta-t3): Enabler (428 entregas, 20%, hoje escondidas em 'Trabalho de produto') vira categoria própria 'Habilitador' em todo o painel (filtro Tipo, P85 por tipo, T13), não só no T3? Registrada como mudança de critério com data nas métricas que usam o tipo. A) sim, em todo o painel (recomendo: uma lista só de categorias); B) só no T3; C) não separar."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
