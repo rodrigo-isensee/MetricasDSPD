@@ -722,6 +722,8 @@
 - E7.557 (tech-lead): revalidar o review do T8 no merge com a develop (delta fc485340..3aed3d59).
 - E7.558 (tech-lead): revalidação do review do K-407 (39daacb5).
 - E7.559 (qa-engineer): revalidação do QA do K-407 (39daacb5).
+- E7.560 (devops-engineer): K-410, roteiro do dono (receita B) alinhado à volta da 0041.
+- E7.561 (devops-engineer): K-405 traz a origin/develop por merge (o #546 já entrou).
 
 ## Decisões
 
@@ -2136,3 +2138,5 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:44: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-142.md 07263f2da4b3c7c39d54ce8ba702f472b615bb5a8c7c29ff97df42501c34b56a
 - 2026-11-17 17:47: E7.557 review revalidou o merge do T8 com a develop: aprovado (cb93e59e). T8 liberado ao assistente (fila239); entrega falhou só por escopo de etapas anteriores (regra 27a). Develop vermelha no acb62951 (job testes cortado em 25 min, sem asserção): rerun pedido (fila238).
 - 2026-11-17 17:48: E7.558 e E7.559 aprovaram o K-407 e o K-409 (head 495f8d70); liberado ao assistente (fila240). A3 do review (roteiro-dono receita B) vira K-410.
+- 2026-11-17 17:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-54.md 9ecbef5c6a9a9b8d96d627c7757f314ed50b3150d036bfa6eafb6338c919f099
+- 2026-11-17 17:53: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-55.md d21d72f2349349ef6ee34d66e71b3bd8ed798b6e022c9737d54952eae5e6f069
