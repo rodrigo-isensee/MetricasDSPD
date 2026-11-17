@@ -581,6 +581,8 @@
 - E7.416 (tech-lead): S1: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
 - E7.417 (tech-lead): tech-lead da tela do O27.
 - E7.418 (qa-engineer): qa-engineer da tela do O27.
+- E7.419 (tech-lead): tech-lead do K-393.
+- E7.420 (qa-engineer): qa-engineer do K-393.
 
 ## Decisões
 
@@ -1639,3 +1641,6 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:41: #509: o assistente resolveu o conflito com o #505 (3aeaeb81: CHANGELOG e MOTIVO_ORIGEM_MOCK); review e QA revalidam a junção (E7.417, E7.418).
 - 2026-11-16 22:44: K-397: QA aprovado (664a81d4; test:pg 342/342; marca d’água igual na 2ª reprojeção); liberado ao assistente depois do #517 (fila151). Recomendado do review: texto do efeito colateral no roteiro da VM vira cartão.
 - 2026-11-16 22:47: #509: review (88d695da) e QA (3adde005) aprovaram a junção do assistente no head 3aeaeb81; liberado (fila152).
+- 2026-11-16 22:50: entrega conferida 195952008d1ae404ea27b3749d230706e0bcc845
+- 2026-11-16 22:50: brief selado docs/briefs/105-melhorias-15-11-tech-lead-183.md 719ef050b364410df0a2ce5378e328bfe2ab569aa22c987e271df889fd6b2e67
+- 2026-11-16 22:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-114.md add37e174ca042a2a088d16de32db9af0429e24f3ea63bb6643adac8a0a1c0a1
