@@ -670,6 +670,7 @@
 - E7.505 (tech-lead): review do T7 sem limite.
 - E7.506 (qa-engineer): QA do T7 sem limite.
 - E7.507 (ux-designer): revisão de UX do T7 sem limite.
+- E7.508 (react-frontend): volta do T7 sem limite: tirar o indicador "sem limite" repetido e trocar o rótulo para "frentes em andamento" (UX e review).
 
 ## Decisões
 
@@ -1955,3 +1956,6 @@ DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forg
 - 2026-11-17 11:35: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-134.md 5bf7572b11e71fcbf468488ec5dfa91f435574e1ad4a7aced450d057357882d3
 - 2026-11-17 11:36: brief selado docs/briefs/105-melhorias-15-11-tech-lead-208.md 1f39df715abfdbdd83d32d31c9d7b86cba4bcb3d721d533bf3537cd2099c35d6
 - 2026-11-17 11:36: T7 sem limite entregue (7626f762; conferida): 'Sem limite de frentes' sem comparação; pronto não fechou por timeouts de testes alheios com a máquina saturada (vários pronto em paralelo). Portões review, QA e UX (E7.505 a E7.507). A métrica Tamanho das sprints espera a entrega do T8 e uma máquina menos carregada.
+- 2026-11-17 11:36: T7: UX aprovou com ressalvas (E7.507; baixos: tile 'sem limite' repete o status; rótulo 'ao mesmo tempo' -> 'em andamento'; confirmar leitura do textoCompleto). Parecer sem commit na 076. Espero review e QA para decidir a volta.
+- 2026-11-17 11:39: T7: review aprovou (08c3c17d, com o parecer de UX; A1: rótulo 'limite de frentes simultâneas' sob 'sem limite' em CartaoT7.tsx:60, mesmo ponto da UX). Falta o QA; depois volta única: tirar o tile 'sem limite' repetido e trocar o rótulo para 'frentes em andamento'.
+- 2026-11-17 11:41: brief selado docs/briefs/105-melhorias-15-11-react-frontend-52.md 0e7c4128f3b9b10a22ec10fd735ed5ca7e99b461475ae12e6e8be896725a5f65
