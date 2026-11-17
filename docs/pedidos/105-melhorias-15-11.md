@@ -896,6 +896,7 @@ PERGUNTA AO DONO (2026-11-17 13:57): "T8 e T15: uma sprint entra no período esc
 PERGUNTA AO DONO (2026-11-17 14:03): "CI: os testes automáticos passam do tempo limite e nenhum PR entra na develop. A) o devops sobe o limite do ci.yml (testes de 15 para 25 min, e2e de 30 para 45 min) por PR, com revisão; nenhum teste é pulado e o tempo gasto é o mesmo, só para de cancelar no meio (recomendo); B) manter o limite e alguém procurar o que ficou mais lento antes (mais demorado, os merges ficam parados enquanto isso)."
 DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
+PERGUNTA AO DONO (2026-11-17 19:24): "PERGUNTA: o GitHub parou de rodar o CI (desde 22:08 UTC todos os jobs falham em 1-2 s com 'recent account payments have failed or your spending limit needs to be increased'). A) o dono regulariza o pagamento ou sobe o limite de gasto do Actions (recomendado); B) esperar a virada do ciclo de cobrança, com tudo parado; C) aceitar provisoriamente o pronto e o e2e locais no lugar do CI (afrouxa o portão)."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
