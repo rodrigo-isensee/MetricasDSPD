@@ -1793,3 +1793,4 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:56: K-399: UX aprovou com ressalva (E7.466; 1 baixo: mt-2 no contêiner de complementoVazio, vale para todos os cartões), parecer sem commit na 076. Review e QA em curso.
 - 2026-11-17 05:58: K-399: QA aprovou (8728b307; 0 bugs, vermelho 1 falha com o operacionais.tsx do K-373). Falta o review.
 - 2026-11-17 05:58: Mesclado na develop pelo assistente: #528 (K-373) 5b2c4292. #529 (K-378) ainda no CI.
+- 2026-11-17 05:58: K-399: review aprovou (89d17076 com o parecer de UX; mutante morto), head e1bef9f4. Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila182).
