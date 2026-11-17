@@ -1857,3 +1857,4 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 07:52: PR de release homolog -> main: o hook barra gh pr create para o Jarvis (papel do tech-lead); pedido ao assistente abrir sem mesclar (fila195), com o corpo em release-105-17-11-corpo.md. O dono mescla.
 - 2026-11-17 07:53: PR de release #537 (homolog fef14a63 -> main) aberto pelo assistente, sem mesclar; o dono mescla depois do portão da homolog e do homolog-aprovada verdes.
 - 2026-11-17 08:15: Main 20cd8427: #537 mesclado pelo dono (árvore igual à homolog fef14a63). Pasta Fontes recopiada (ordem 'copie os arquivos'): C:\Users\rodrigo.isensee\Desktop\Fontes\MetricasDSPD-main-20cd8427, git archive da main, 3281 arquivos, sem .env; a pasta anterior main-b10c9646 ficou.
+- 2026-11-17 08:17: K-401 mesclado na develop pelo assistente: #536 665bd926. Nada pendente com o assistente.
