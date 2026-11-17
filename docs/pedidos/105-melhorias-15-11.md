@@ -684,6 +684,7 @@
 - E7.519 (ux-designer): revisão de UX do T3 com o Habilitador.
 - E7.520 (react-frontend): volta do T3: marcas próprias para Habilitador e Trabalho de produto em ORDEM_TIPOS (tema.ts) com teste de unicidade; frase no lugar do gráfico vazio do T3; "% das entregas" e "Entregas" no T3.
 - E7.521 (tech-lead): instalar as dependências na worktree 077 e enviar o parecer de devops do T3, já commitado lá.
+- E7.522 (node-backend): volta única do T3 (review e UX; absorve a E7.520).
 
 ## Decisões
 
@@ -2007,3 +2008,5 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 13:05: T3: devops aprovou (parecer commitado só local na worktree 077: o pre-push pede eslint e a 077 não tem node_modules; A2: vm:preparar não roda a reprojeção do BusinessMap, a nota da release deve citar o bm:projetar). Tech-lead envia (E7.521). A volta de UX do T3 roda na 068, que tem dependências.
 - 2026-11-17 13:06: brief selado docs/briefs/105-melhorias-15-11-react-frontend-53.md dcf5c902008359ef0981de5342c0d6b57267351f567793ae6dde9950b72dd78b
 - 2026-11-17 13:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-213.md 25a5e064934b8c0e8a9bed8b31d7663b0592aae6e523001ca136418e7a0f577f
+- 2026-11-17 13:07: T3: review reprovou (1b40fca5, com o parecer de UX commitado): A1 bloqueante, a lista afeta da versão de critério do Habilitador (criterios.ts:364) está errada: faltam T1, T2, T4, T5, T10, T11, T12, O6, O19 e O14; sobram O13, O18 e O27; o changelog.d repete. A2 teste do afeta; A3 asyncUtilTimeout global 5000 -> 15000 sem motivo (voltar e usar local); A4 = baixo da UX. Desvio dos snapshots de contrato aceito. Volta única ao node-backend (E7.522) com A1 a A4 e os achados da UX; a E7.520 (react-frontend) não roda, foi absorvida.
+- 2026-11-17 13:08: brief selado docs/briefs/105-melhorias-15-11-node-backend-102.md 3a0c50efa49bdd3ec604176194e040fecda3cf69e81213f88a8a85e024b0ef11
