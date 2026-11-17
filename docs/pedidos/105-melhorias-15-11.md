@@ -1644,3 +1644,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:50: entrega conferida 195952008d1ae404ea27b3749d230706e0bcc845
 - 2026-11-16 22:50: brief selado docs/briefs/105-melhorias-15-11-tech-lead-183.md 719ef050b364410df0a2ce5378e328bfe2ab569aa22c987e271df889fd6b2e67
 - 2026-11-16 22:51: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-114.md add37e174ca042a2a088d16de32db9af0429e24f3ea63bb6643adac8a0a1c0a1
+- 2026-11-16 22:56: K-393 aprovado (review 49f5919d, QA 6a337d9a); PR depois da promoção das 03h (fila153). Recomendados: nota no ADR 0029, teste do motivo só com espaços, critério de vazio unificado (cartão).
