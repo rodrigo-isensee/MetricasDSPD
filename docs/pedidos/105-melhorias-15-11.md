@@ -602,6 +602,7 @@
 - E7.437 (tech-lead): tech-lead do K-398.
 - E7.438 (qa-engineer): qa-engineer do K-398.
 - E7.439 (agile-coach): Retrospectiva da noite de 16 para 17/11 (meta das 03h).
+- E7.440 (devops-engineer): K-377: CHANGELOG em fragmentos para acabar com conflitos entre PRs.
 
 ## Decisões
 
@@ -1708,3 +1709,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 01:52: META DAS 03h CUMPRIDA às 01:50: #522 homolog -> main mesclado pelo assistente com --admin (autorização do dono para a noite), main b10c9646 = árvore da develop cbfbc760. Fontes da main copiadas para C:\Users\rodrigo.isensee\Desktop\Fontes\MetricasDSPD-main-b10c9646 (cópia antiga da develop removida). Próxima rodada: K-393 e K-389.
 - 2026-11-17 01:57: brief selado docs/briefs/105-melhorias-15-11-agile-coach-4.md a976306e4fbfb10d771d3f1bc993076b1cd5369e851349513557e1c103a5f776
 - 2026-11-17 02:00: Retrospectiva parcial (16/11 até a main de 17/11 01:50) gravada em docs/retros/105-parcial-noite-16-11.md: 10 candidatas de fábrica e 5 de projeto, sem proposta nova (placar com 12 abertas). Causa principal: merge de base derruba pareceres (CHANGELOG, K-377). forge-placar: os erros de forma do time caíram 96%; os defeitos que escaparam caíram 100%. A retrospectiva final fica para o fechamento do pedido.
+- 2026-11-17 02:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-41.md cbe4b75290084d99828f5b3d75298fe01f9416050f5172a9b28cfcf8793dced9
