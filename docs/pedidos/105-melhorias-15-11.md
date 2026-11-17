@@ -576,6 +576,8 @@
 - E7.411 (qa-engineer): qa-engineer da tela do O27.
 - E7.412 (node-backend): K-389: S1 pausa o SLA na etapa Aguardando Validação.
 - E7.413 (node-backend): K-393: separar não preenchido de preenchido errado nas notas de dado ausente.
+- E7.414 (tech-lead): tech-lead do K-397.
+- E7.415 (qa-engineer): qa-engineer do K-397.
 
 ## Decisões
 
@@ -1624,3 +1626,6 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:04: #509: review (511197b9) e QA (e2142526) aprovados no head 8871569b; liberado ao assistente (fila148). Decisão A do dono para o vm:preparar: liberado (fila146). Dono foi dormir às 22h.
 - 2026-11-16 22:25: brief selado docs/briefs/105-melhorias-15-11-node-backend-87.md f54ecc0cf86ea9a542ea0a77ec234445353ea4e2dd41c1b95696aefc3c6c3825
 - 2026-11-16 22:25: brief selado docs/briefs/105-melhorias-15-11-node-backend-88.md d59139c322e78ef22e22953160a60b36da1518a2e6764c58997279a70b6cad52
+- 2026-11-16 22:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-180.md be5685fdba8586ff3672a3f2cffee56557bab67a6bc4313fd868ea0198522253
+- 2026-11-16 22:29: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-112.md 8c12604202a5376fb9e2a3c9440909b430e9fa8dc8d61a7e39b68a6299397914
+- 2026-11-16 22:29: K-397 entregue (abd6ce6f): reprojeções sem mudança não gravam ctl_coleta; review e QA em curso (E7.414, E7.415). K-389 e K-393 em andamento.
