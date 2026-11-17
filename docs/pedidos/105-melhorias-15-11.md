@@ -1733,3 +1733,5 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 03:05: entrega conferida 6a4a95e56a3c31b72351ec7ff64722089c3b1f63
 - 2026-11-17 03:05: brief selado docs/briefs/105-melhorias-15-11-tech-lead-193.md 1e319458b7b7d00af318354ff61dd5a980c952f3a73d7855d3e80daff6546717
 - 2026-11-17 03:05: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-122.md f8c950b030addd1e4d97c565ad46dfa235a5a3ec3b2751d91953201d7b1df76b
+- 2026-11-17 03:07: K-385: QA aprovou (0 bugs, vermelho provado), parecer 33c3d88e; recomendado A1: mover a entrada do CHANGELOG.md para changelog.d. Aguardando o review.
+- 2026-11-17 03:08: K-385: review aprovou (parecer cee3c6e5, head 2dd2cf29); A1 (fragmento em changelog.d) fica recomendado, a praticas §9 aceita a entrada direta até a próxima promoção. Merge na develop pelo assistente.
