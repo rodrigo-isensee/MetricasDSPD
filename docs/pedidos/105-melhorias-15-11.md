@@ -635,6 +635,8 @@
 - E7.470 (ux-designer): revisão de UX do K-400.
 - E7.471 (tech-lead): trazer a develop na branch do K-399 e resolver o conflito do teste (casos do K-373 mais o par do O25).
 - E7.472 (react-frontend): K-400 volta 1: S5, S6, S7 e S11 só passam a nota ao vazio com n > 0 (bug 105-001).
+- E7.473 (tech-lead): revalidação do review do K-400 (delta da volta 1) e commit do parecer de UX.
+- E7.474 (qa-engineer): revalidação do QA do K-400 (delta da volta 1, bug 105-001).
 
 ## Decisões
 
@@ -1812,3 +1814,7 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:14: K-400: QA aprovou (a71b4a0e; 1 bug baixo docs/qa/bugs/105-001: S5, S6, S7 e S11 passam sempre NotaForaDoFluxo e geram div mt-2 vazio com n = 0). Review, QA e UX apontam o mesmo ponto: volta única ao autor (E7.472).
 - 2026-11-17 06:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-48.md 9b59cb62814da56a7643cd48f0b1e5c935504bc80ccb0665b888f611189052d4
 - 2026-11-17 06:29: K-399: develop trazida por merge pelo tech-lead (f5bf4375; conflito do teste resolvido somando os lados, pronto rc=0). parecer delta do review e do QA: nenhum arquivo do domínio mudou; pareceres valem. Head liberado ao assistente (fila184).
+- 2026-11-17 06:37: entrega conferida 288a04d7aa8953004e20901efd5073fc19e7b9d2
+- 2026-11-17 06:37: K-400 volta 1 entregue (288a04d7, pronto rc=0; conferida): S5, S6, S7 e S11 só passam a nota com n > 0; teste com 4 casos novos (falham sem a correção). Revalidação do review e do QA pelo delta (E7.473, E7.474); o achado da UX é o que a volta corrige.
+- 2026-11-17 06:38: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-128.md bbd67849d36a4281c028439df4ed7bafe1f988658688562c45cf7caca81d50fb
+- 2026-11-17 06:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-201.md 59592d8bb0c99481203b3c47eba6db1372ed358ea20e75664f959b84709deb59
