@@ -641,6 +641,7 @@
 - E7.476 (agile-coach): K-346: coluna critério de reversão em docs/kanban/melhorias.md para o forge-placar propostas voltar a funcionar.
 - E7.477 (agile-coach): K-346 volta: arquivar M-001 a M-013 em docs/kanban/melhorias-arquivo.md e deixar melhorias.md no formato do placar.
 - E7.478 (tech-lead): juntar o CHANGELOG (chore/changelog-juntar-2026-11-17) antes da promoção develop -> homolog (ordem do dono, decisão A).
+- E7.479 (devops-engineer): K-401: scripts/changelog.test.sh com CHANGELOG de fixture próprio, para juntar com versão não quebrar o pronto.
 
 ## Decisões
 
@@ -1838,3 +1839,4 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 07:04: O dono disse: 'eu mesclei' (o #533, K-346, às 07:02).
 - 2026-11-17 07:05: brief selado docs/briefs/105-melhorias-15-11-tech-lead-202.md 985cf744f83a300676042cdc7e9e04517713d99009a708de719d40d5b9b3e875
 - 2026-11-17 07:19: Juntar do CHANGELOG feito pelo tech-lead (7da08ca1, sem versão; conferir-release rc 0; pronto rc=0). Com 0.3.0 o pronto falha em 3 testes de scripts/changelog.test.sh, que ancora no CHANGELOG real (release 105, versão não existente). Decisão técnica (Jarvis, tech-lead recomendou as duas saídas): promover agora sem número de versão, como as releases da noite, e abrir K-401 (fixture própria no teste) para a próxima release com versão. PR do juntar com o assistente (fila190).
+- 2026-11-17 07:23: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-43.md 1d1a64d17908c067a9aa5867da590b0db1ea7c1da85e826e6d1fdbbac949a758
