@@ -2064,3 +2064,4 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 - 2026-11-17 15:54: brief selado docs/briefs/105-melhorias-15-11-tech-lead-216.md 6c9b75ef2216c5643b69130fa7e96b8e9f558b8db29d5cfb8267652bc97b8eb0
 - 2026-11-17 15:54: brief selado docs/briefs/105-melhorias-15-11-node-backend-105.md 15cb869558dd67fac63513c71b626931f5869b4ee76acaa7f70a0e97c4907d11
 - 2026-11-17 15:55: CI timeout: review aprovou (e52bc202). Falta o devops. T8 E7.536 (sprint no período pela conclusão) disparado.
+- 2026-11-17 15:55: CI timeout: devops aprovou (c08a69de; recomendados: particionar se passar de ~20 e ~35 min; minutos por PR sobem de 75 para 115 no pior caso). Liberado ao assistente como primeiro da fila (fila226); depois update-branch nos #545, #543, #544 e o T3.
