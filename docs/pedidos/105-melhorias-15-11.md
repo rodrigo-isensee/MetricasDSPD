@@ -579,6 +579,8 @@
 - E7.414 (tech-lead): tech-lead do K-397.
 - E7.415 (qa-engineer): qa-engineer do K-397.
 - E7.416 (tech-lead): S1: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
+- E7.417 (tech-lead): tech-lead da tela do O27.
+- E7.418 (qa-engineer): qa-engineer da tela do O27.
 
 ## Decisões
 
@@ -1632,3 +1634,6 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:29: K-397 entregue (abd6ce6f): reprojeções sem mudança não gravam ctl_coleta; review e QA em curso (E7.414, E7.415). K-389 e K-393 em andamento.
 - 2026-11-16 22:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-181.md 15eee0d431b39a41b5d75eae4e9d6a3f5ede34f3cf4c975aff05ebbeef092ce0
 - 2026-11-16 22:39: Mesclados: #505 (EI_SUST), #514 (duas vagas), #515 (K-394). #516 (S1) DIRTY com o EI_SUST em criterios-acelerato; tech-lead resolve (E7.416). K-397: review aprovado (df5bfd48).
+- 2026-11-16 22:40: brief selado docs/briefs/105-melhorias-15-11-tech-lead-182.md 84ff08f7ca47f5c85b099c0b33a5efbe36e65a09490ba16f02ed4a645fdd4bba
+- 2026-11-16 22:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-113.md 58e251ff05aed6bf058b5070ec646b3903c6dc800342ddfe2f247b731270ba71
+- 2026-11-16 22:41: #509: o assistente resolveu o conflito com o #505 (3aeaeb81: CHANGELOG e MOTIVO_ORIGEM_MOCK); review e QA revalidam a junção (E7.417, E7.418).
