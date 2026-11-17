@@ -716,6 +716,8 @@
 - E7.551 (devops-engineer): K-407 e K-409, roteiro da VM com a reversão da 0041 e o carregador dos prazos do T2.
 - E7.552 (tech-lead): review do K-407 e K-409 (roteiro da VM).
 - E7.553 (qa-engineer): QA do K-407 e K-409 (roteiro da VM).
+- E7.555 (tech-lead): traz a origin/develop por merge na ci/105-esperas-explicitas (o #546 já entrou), pronto verde e envio; antes do review E7.554.
+- E7.554 (tech-lead): review das esperas explícitas (delta c7599d7d..220932ff, branch ci/105-esperas-explicitas), classe T.
 
 ## Decisões
 
@@ -2120,3 +2122,6 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-222.md 9184f1c880e18afe12924215cd1900910252e3291a02828e8626f2fad4d2706a
 - 2026-11-17 17:29: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-141.md ea39a33f9f254fc8335fd5b36b8e4b49929d96bb6c56a176d3e1f1c481da3d84
 - 2026-11-17 17:29: ERRO-JARVIS: criei as worktrees 079, 080 e 081 sem instalar as dependências; o devops não instala (hook), e o push e o docs:check falharam duas vezes. Dado para a retro.
+- 2026-11-17 17:32: entrega conferida 220932ffc0655f77660a2321f0ef282589f65fde
+- 2026-11-17 17:37: brief selado docs/briefs/105-melhorias-15-11-tech-lead-223.md 4bca5102d54b1f7d0987ff3c16bdf4cd97463076b93380df51bf52dc3973c4d6
+- 2026-11-17 17:37: E7.548 entregue (220932ff, helper limiteEspera em 133 esperas, valida a variável, pronto verde). Publicado na branch nova ci/105-esperas-explicitas (o #546 já mesclado); E7.555 traz a develop, depois review E7.554 (classe T). K-407: review e QA reprovaram (fechar a vigência não deixa o down da 0041 passar); volta ao devops.
