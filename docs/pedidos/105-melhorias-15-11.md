@@ -1864,3 +1864,4 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 08:40: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-44.md 5d5bf6fb801cbbd917b1d8e20c4fa3bd8c8edea3e3813d9c2d6cc8e95cbad1a1
 - 2026-11-17 08:41: entrega conferida 4e50555214cc879d259e9ea3e2a227d8f140ae61
 - 2026-11-17 08:41: K-402 entregue (4e505552, conferida): seção 1.6 do roteiro com as oito senhas da homologação; só documentação (classe sem diff de código); PR na develop com o assistente (fila201).
+- 2026-11-17 09:00: K-402 mesclado na develop: #538 ca6a1281.
