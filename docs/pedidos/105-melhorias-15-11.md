@@ -654,6 +654,8 @@
 - E7.489 (qa-engineer): QA do K-404.
 - E7.490 (ux-designer): revisão de UX do K-404.
 - E7.491 (react-frontend): K-404 volta 1: tirar a repetição de "fora da conta" no vazio (T9, E6, S5-S7/S11, O25) e ancorar os testes do S1 e do E6 em ^Fora da conta:.
+- E7.492 (tech-lead): review do K-214.
+- E7.493 (qa-engineer): QA do K-214 (com teste contra o PostgreSQL real).
 
 ## Decisões
 
@@ -1898,3 +1900,6 @@ PERGUNTA AO DONO (2026-11-17 09:19): "D-T8: o início e o fim da sprint vêm de 
 - 2026-11-17 09:37: K-404: review aprovou (09004dcb, com o parecer de UX; A1 regex do S1 sem âncora de ordem, A2 regex do E6 sem ^, A3 repetição no E6 e T9). Falta o QA; depois volta única: os 3 cortes de texto da UX (mais o E6 do A3) e o A1/A2 dos testes.
 - 2026-11-17 09:38: K-404: QA aprovou (6167cb5b; 0 bugs; vermelho 9 falham com a base, S1 não cai: A1). Volta única ao autor (E7.491): cortes de texto da UX no vazio (T9, E6, S5-S7/S11, O25) e testes S1 e E6 ancorados em ^Fora da conta:.
 - 2026-11-17 09:39: brief selado docs/briefs/105-melhorias-15-11-react-frontend-50.md 6479d9fcc71f9c6fb5d91b13b9fd86c32afc8204243163e3044ffc9d0c48491d
+- 2026-11-17 09:46: K-214 entregue (becf285c, pronto rc=0): bm:ref-sync-sle lê docs/architecture/fontes/businessmap-sle.json (vazio), grava ref_sle (equipe *, P85) só com INSERT e UPDATE de vigente_ate, versão de critério T2.6 marcando T2 e O3; 23 testes com banco simulado, sem teste no PostgreSQL real. Conferência: não cumpriu só por escopo (server.md e server/package.json fora do declarado). Classe N: review e QA (E7.492, E7.493), o QA roda contra o PostgreSQL real.
+- 2026-11-17 09:46: brief selado docs/briefs/105-melhorias-15-11-tech-lead-205.md 765dae7407ca3cd7ca6fcf928a02296fee9bc463e95d608aa16caebd5b5c45ed
+- 2026-11-17 09:47: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-131.md d65e00dfb00fa7d6053ced344333521b12ca9f9716cc6a1f42974091385891c6
