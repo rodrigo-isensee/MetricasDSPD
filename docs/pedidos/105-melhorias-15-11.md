@@ -658,6 +658,9 @@
 - E7.493 (qa-engineer): QA do K-214 (com teste contra o PostgreSQL real).
 - E7.494 (tech-lead): revalidação do review do K-404 (delta da volta 1).
 - E7.495 (qa-engineer): revalidação do QA do K-404 (delta da volta 1).
+- E7.496 (node-backend): T3 = A (dono, 17/11): Enabler vira categoria habilitador no mapa_tipos e em todo o painel; T3 com as fatias da opção 1 (Produto, Habilitador, Correção em produção, Saúde técnica e de processo); mudança de critério T2.6 com data nas métricas que usam o tipo.
+- E7.497 (node-backend): T2 aprovado (dono, 17/11): prazos em docs/architecture/fontes/businessmap-sle.json (Crítica 12,5; Alta 5,8; Média 11,2; Baixa 2,1; aprovado_em 2026-11-17) e bm:ref-sync-sle no vm:preparar.
+- E7.498 (react-frontend): T7 sem limite (dono, 17/11): o cartão deixa de dizer "limite não definido" e mostra que não há limite de frentes, sem comparação com limite.
 
 ## Decisões
 
@@ -792,6 +795,10 @@ DECISÃO DO DONO (2026-11-17 09:13): "A" · atributos: confere=seguro; forge=0.4
 DECISÃO DO DONO (2026-11-17 09:13): "e isso" · atributos: confere=seguro; forge=0.47.1
 PERGUNTA AO DONO (2026-11-17 09:17): "T3 (pergunta 5 da proposta-t3): Enabler (428 entregas, 20%, hoje escondidas em 'Trabalho de produto') vira categoria própria 'Habilitador' em todo o painel (filtro Tipo, P85 por tipo, T13), não só no T3? Registrada como mudança de critério com data nas métricas que usam o tipo. A) sim, em todo o painel (recomendo: uma lista só de categorias); B) só no T3; C) não separar."
 PERGUNTA AO DONO (2026-11-17 09:19): "D-T8: o início e o fim da sprint vêm de A) primeira entrada em execução até a primeira saída para concluído (587 de 793 sprints, 74%; recomendo), com teto de duração (ex.: sprints acima de 30 dias úteis contam como 'sem datas'); B) início até o prazo (237, 30%; 62 com prazo antes do início); C) prazo quando existir, senão fim de execução. E qual o teto de duração válido."
+DECISÃO DO DONO (2026-11-17 10:14): "T3 - A, T8 - Vem do card da sprint com o tipo sprint., T2 - Aprovado, T7 -vai ser preenchido com otmepo esta obrigatorio agora." · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-17 10:14): "desculpa a t7 era a resposta da t5" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-17 10:15): "para t7 Nao tem limite" · atributos: confere=seguro; forge=0.47.1
+PERGUNTA AO DONO (2026-11-17 10:17): "T8: 'vem do card da sprint com o tipo sprint'. Quais datas desse card marcam início e fim da sprint? A) a primeira entrada em execução e a conclusão do próprio card Sprint (587 de 793 têm as duas; recomendo), com teto de 30 dias úteis; B) o prazo (deadline) do card Sprint como fim (247 têm); C) campos de início e fim que vão ser criados no card Sprint (hoje os campos próprios estão vazios)."
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1912,3 +1919,8 @@ PERGUNTA AO DONO (2026-11-17 09:19): "D-T8: o início e o fim da sprint vêm de 
 - 2026-11-17 10:01: K-404 volta 1 entregue (22ebb624, pronto rc=0): vazio sem repetir 'fora' em T9, E6, S5-S7/S11 e O25; testes do S1 e do E6 ancorados. Conferência: só escopo (parecer de UX em docs/ux). Revalidação de review e QA pelo delta (E7.494, E7.495).
 - 2026-11-17 10:03: K-404: review revalidado aprovado (2ef8fdc3; A1 a A3 resolvidos). Falta a revalidação do QA.
 - 2026-11-17 10:04: K-404: QA revalidado aprovado (5b1b8e30; 0 bugs; vermelho do S1 provado). Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila206).
+- 2026-11-17 10:14: Leitura das decisões de 10:10: T3 = A (Habilitador categoria própria em todo o painel, mudança de critério com data); T2 = aprovados os prazos P85 propostos (Crítica 12,5; Alta 5,8; Média 11,2; Baixa 2,1 dias úteis), aprovado_em 2026-11-17. T8 e T7 com duas leituras cada, viram pergunta: T8 'vem do card da sprint com o tipo sprint' (a) as datas de execução do próprio card Sprint, opção A, ou (b) campos de início e fim do card Sprint que ainda não existem/estão vazios; T7 'vai ser preenchido com o tempo, está obrigatório agora' (a) o limite de frentes passa a ser um campo obrigatório do card de projeto no BusinessMap, lido por projeto, ou (b) o número virá depois.
+- 2026-11-17 10:14: Correção do dono: a frase 'vai ser preenchido com o tempo, está obrigatório agora' é da T5 (Origem da Demanda, Diretoria/Gerência e sistema afetado passam a ser obrigatórios no BusinessMap e serão preenchidos com o tempo). T7 (número do limite de frentes) segue sem resposta.
+- 2026-11-17 10:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-96.md 3919c6079ff1a09c20861da695c4035218cafa0169dfe72546d662511bceff45
+- 2026-11-17 10:17: brief selado docs/briefs/105-melhorias-15-11-react-frontend-51.md 44e9b16bb82d7d91875a2eccb2346a11a1ec5cf70e401284ebd21952eac5e749
+- 2026-11-17 10:17: brief selado docs/briefs/105-melhorias-15-11-node-backend-97.md 3bbe72fc20f295cd857d2248d63cd4158758aa73087ef058ffd5e5832e7b47fd
