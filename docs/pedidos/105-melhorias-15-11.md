@@ -730,6 +730,8 @@
 - E7.565 (security-engineer): parecer de segurança do K-405 passos 1 e 2a.
 - E7.566 (tech-lead): review do K-410 (roteiro do dono).
 - E7.567 (qa-engineer): QA do K-410 (roteiro do dono).
+- E7.568 (devops-engineer): só o formato do bloco Achados do parecer de devops do K-405.
+- E7.569 (tech-lead): review do K-406 (teste da Iniciativa), classe T.
 
 ## Decisões
 
@@ -2154,3 +2156,8 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:01: brief selado docs/briefs/105-melhorias-15-11-tech-lead-227.md 90ecf18d5f82bcce3ae181f309dcefe8a0ec60afaf74f24deecb83a80fbb33f0
 - 2026-11-17 18:01: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-144.md deaab9306991d35f2791e81e1e8fdfa52ec395aa7dacb6ef1b59471dc04adff8
 - 2026-11-17 18:01: CI da develop verde no acb62951 (rerun do run 44167128504, testes 18 min): prova da leva 1. Assistente levou ao dono a confirmação da promoção develop -> homolog (fila241).
+- 2026-11-17 18:03: entrega conferida 200f49e85795d4ece01127c5d698f8b6d63f432b
+- 2026-11-17 18:03: entrega conferida 97aa77a8399af4b2c50172b57302a3286382b821
+- 2026-11-17 18:03: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-57.md abddee07cab585e3617eb4cc17b251f0a6ff59d371d07c882d84daa6d901581e
+- 2026-11-17 18:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-228.md 01c5e3a7fef36e2921bc77ccb707912e3c1a497ab2987e7157c99445d7aed1bb
+- 2026-11-17 18:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-229.md 0d829f8f980c88e7e6d51774cc2f7d571ab45e2bfcd24855f0a01b00f86ff41b
