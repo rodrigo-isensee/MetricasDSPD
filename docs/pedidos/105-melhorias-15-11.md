@@ -689,6 +689,11 @@
 - E7.524 (qa-engineer): revalidação do QA do T3 (delta da volta).
 - E7.525 (security-engineer): revalidação da segurança do T3 (delta da volta).
 - E7.526 (ux-designer): revalidação da UX do T3 (delta da volta).
+- E7.527 (tech-lead): review do T8 com dado real.
+- E7.528 (qa-engineer): QA do T8 com dado real.
+- E7.529 (security-engineer): segurança do T8 (coletor, migração 0042, GRANT).
+- E7.530 (devops-engineer): devops do T8 (migração 0042 e deploy/sql).
+- E7.531 (ux-designer): revisão de UX do cartão do T8.
 
 ## Decisões
 
@@ -2029,3 +2034,9 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 13:36: T3: segurança revalidada aprovada (f1337065; delta sem impacto de segurança; A1 recomendado segue: roteiro de reversão da 0041). Faltam review e QA.
 - 2026-11-17 13:37: T3: QA revalidado aprovado (d3339e17; 0 bugs; mutantes mortos; A1 e A2 seguem só recomendados). Falta só o review.
 - 2026-11-17 13:40: T3: review revalidado aprovado (d434ae9e, com o parecer de UX). Os cinco portões aprovados; merge na develop com o assistente depois do #545 e do #543 (fila222). Leva 1 completa nos portões.
+- 2026-11-17 13:48: brief selado docs/briefs/105-melhorias-15-11-tech-lead-215.md d334e5ce34933ecca899f68c9caae4e27da9b99a66340de9895dc976dafb99f1
+- 2026-11-17 13:48: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-139.md ffbce713964e2e7ac42802000277ce322b3b76c15bf432079617bb2dcf5b6862
+- 2026-11-17 13:48: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-46.md eb92b6b8ed09630bb655f74487feabb4c7b793c93546b503ef06cc69a96a1957
+- 2026-11-17 13:49: brief selado docs/briefs/105-melhorias-15-11-ux-designer-42.md 2f2874055e2499411f316f0090877cd7024e2edbc93c3d94d78fb517ee13545b
+- 2026-11-17 13:49: brief selado docs/briefs/105-melhorias-15-11-security-engineer-52.md 9e08b2de6f21572841944494d358b911a7cee91ae919e574d7adcb5aa8438905
+- 2026-11-17 13:49: T15 Tamanho das sprints entregue (130be04f, sobre a branch do T8): cartão no tático ao lado do T8, P50/P85/média em dias úteis, janela comum extraída em sprintsDoRecorte (T8 e T15), classe de amostra sprint, versão de critério. Pendências: (1) a fotografia de contrato exige aceite em docs/contratos/snapshots/aceitas.json (enum novo T15), que a política dá ao arquiteto e ao tech-lead; o autor não contornou; (2) o filtro de equipe aceita várias: com mais de uma, soma as sprints delas (não compara, não força uma só). T8 em portões: review, QA, segurança, devops e UX (E7.527 a E7.531).
