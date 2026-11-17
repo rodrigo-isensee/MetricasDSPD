@@ -1701,3 +1701,5 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 00:15: brief selado docs/briefs/105-melhorias-15-11-tech-lead-190.md aec8d0b503f5ee977636749d16b1802f946cdb09564f08ca77e0094a4cc31594
 - 2026-11-17 00:16: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-119.md 05fc3e137ad48566ca27434df5c882711193a54745e44190ac704e4a08fde1c8
 - 2026-11-17 00:16: K-398 entregue (a815f6aa; test:pg 347/347); review e QA em curso (E7.437, E7.438), próxima versão.
+- 2026-11-17 00:19: K-389 aprovado (review 0c10edc1, QA 967150c4); PR na rodada depois da main das 03h (fila166), com o K-393.
+- 2026-11-17 00:22: K-398 aprovado (review 7f8ba710, QA 0e00701a); entra antes da promoção das 03h, se não passar das 02:15 (fila167).
