@@ -738,6 +738,7 @@
 - E7.573 (node-backend): T15 traz o T8 já com a develop, numeração sequencial e pronto completo verde.
 - E7.574 (tech-lead): T15, aceite da fotografia do contrato (enum T15 em VISAO_GERAL e fotografia de resultados/T15) e pronto verde.
 - E7.575 (qa-engineer): e2e de filtros (IF-00 e IF-I01) com o tipo Habilitador do T3; vermelho na develop desde o #547.
+- E7.576 (agile-coach): retro parcial da tarde de 17/11 (CI, e2e após o T3, worktrees sem dependências, atritos de ferramenta).
 
 ## Decisões
 
@@ -2180,3 +2181,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:26: E7.573 T15 trouxe o T8 com a develop (17caf2d2): numeração sequencial, pronto verde menos a fotografia do contrato (enum T15 em VISAO_GERAL e resultados/T15), que vai ao tech-lead (E7.574).
 - 2026-11-17 18:29: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-146.md 9c41872c7fdad7aec669fbf67608e6dc4061dd909e3d4958abfd9c0b0d8bfe91
 - 2026-11-17 18:30: E2E de filtros vermelho na develop desde o T3 (#547, mesclado com o CI do PR rodando): IF-00 e IF-I01 esperam a lista de tipos sem Habilitador (run 44173209311). Promoção e merges parados; correção E7.575 com o QA na fix/105-e2e-habilitador.
+- 2026-11-17 18:39: brief selado docs/briefs/105-melhorias-15-11-agile-coach-8.md 1ad6d094bc74c54eadb3d9b4f34f028bfa70dad1028914e97d8258457461965f
