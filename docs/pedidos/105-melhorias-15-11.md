@@ -755,6 +755,7 @@
 - E7.590 (tech-lead): review do K-412 e do K-414 (classe T).
 - E7.591 (devops-engineer): K-405, custo em minutos do CI e versão do #549 sem gasto (decisão do dono de 17/11).
 - E7.592 (ux-designer): K-415, texto da nota do T15 (notas.ts:137) sem prometer um time só.
+- E7.593 (react-frontend): aplica o K-415 (oQueE do T15 em notas.ts:137) com teste, na branch do K-412.
 
 ## Decisões
 
@@ -2227,3 +2228,4 @@ DECISÃO DO DONO (2026-11-17 19:47): Resposta à pergunta da cobrança do GitHub
 - 2026-11-17 19:49: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-60.md f2661668896b28271d0251fd2d0cccc5311b33f99ab2eb4fec7e4887e3f2dc7a
 - 2026-11-17 19:53: brief selado docs/briefs/105-melhorias-15-11-ux-designer-46.md 09914e75c33d8e92a201f8c6cb7962eefefc664abb01ffb30d4bc67e06086791
 - 2026-11-17 19:53: brief selado docs/briefs/105-melhorias-15-11-ux-designer-46.md 80b8df6b5fa3528badecf0a7eac258847bac051c92f416db54b96d927725429f
+- 2026-11-17 19:54: brief selado docs/briefs/105-melhorias-15-11-react-frontend-55.md 65e62e7dabeb38b247ed5fe2d7a6f5d4040b41a0ffdcc49a32983d51ffda3a15
