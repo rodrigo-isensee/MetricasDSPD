@@ -28,6 +28,7 @@
 
 ## Decisões do usuário (registro literal)
 - decisões: no pedido 105 (T2 aprovado, T3 = A, T7 sem limite, D-T8 = A, T15 "e isso", sprint pela conclusão, duas levas; ordens de 17/11 à noite).
+ORDEM DO DONO (2026-11-17 20:39): Ordem do dono ao assistente do app antes de dormir (fila262); meta: Táticas até amanhã cedo; continuam valendo sem gasto, merge só com CI do PR verde e main/promoção com aval do dono. → "Faca tudo que o Jarvis pedir e que faca de tudo senao corrija o Jarvis vou dormir ajuda o Jarvis e cumpra seu goal"
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono). Tudo do E1 tem portões aprovados; nada mescla sem CI.
