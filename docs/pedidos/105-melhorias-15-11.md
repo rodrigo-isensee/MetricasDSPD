@@ -646,6 +646,10 @@
 - E7.481 (qa-engineer): QA do K-401.
 - E7.482 (security-engineer): segurança do K-401 (classe C).
 - E7.483 (devops-engineer): K-402: roteiro 105-implantacao-vm.md seção 1.6 com as oito senhas DSPD_PWD_* que o docker-compose.homolog.yml exige.
+- E7.484 (node-backend): T2: proposta de prazo de referência (SLE) por prioridade nativa, P85 das últimas 12 semanas pela biblioteca compartilhada, com dado real da base local, em docs/analises/105-proposta-sle-t2.md (D-T2: o dono aprova).
+- E7.485 (node-backend): K-214: carregador do ref_sle a partir de um arquivo de referência versionado, vazio até o dono aprovar (T2 segue "não definido" sem ele).
+- E7.486 (node-backend): T8: consulta só de leitura das datas do card Sprint na base (tat-h) e opções para a D-T8, em docs/analises/105-t8-datas-sprint.md.
+- E7.487 (react-frontend): K-404: a nota de exclusão do cartão vazio começa com "Fora da conta:" (decisão A do dono, 17/11).
 
 ## Decisões
 
@@ -775,6 +779,9 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 PERGUNTA AO DONO (2026-11-17 09:10): "CLAUDE.md: a regra diz que o Acelerato é lido pela API pública (e-mail e token, só GET), mas a ADR 0023 (sua decisão) trocou pela tabela MySQL só leitura, e o código e a implantação usam ACELERATO_MYSQL_*. A) o tech-lead atualiza o CLAUDE.md para a leitura pelo MySQL, mantendo só leitura, allow-list e GRANT por coluna (recomendo); B) fica como está."
 PERGUNTA AO DONO (2026-11-17 09:10): "Aviso de itens de fora no cartão vazio: começar com 'Fora da conta:' (ex.: 'Fora da conta: 12 chamados ficaram fora desta métrica'), para não parecer que contradiz 'Não há itens para estes filtros'. A) sim (recomendo); B) não."
 DECISÃO DO DONO (2026-11-17 09:10): "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-17 09:12): "siga o desenvolvimento finalizando todas as metricas de apontamento, operacionais, acelerato e tambem taticas"
+DECISÃO DO DONO (2026-11-17 09:13): "A" · atributos: confere=seguro; forge=0.47.1
+DECISÃO DO DONO (2026-11-17 09:13): "e isso" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1869,3 +1876,8 @@ DECISÃO DO DONO (2026-11-17 09:10): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 08:41: K-402 entregue (4e505552, conferida): seção 1.6 do roteiro com as oito senhas da homologação; só documentação (classe sem diff de código); PR na develop com o assistente (fila201).
 - 2026-11-17 09:00: K-402 mesclado na develop: #538 ca6a1281.
 - 2026-11-17 09:11: K-403 sem entrega: o CLAUDE.md da main e da develop já diz que o Acelerato é lido pela tabela MySQL só leitura (linha 24, ADR 0023); a cópia que eu li era a da minha branch de quadro, atrasada. ERRO-JARVIS: perguntei ao dono sobre um texto que já estava certo, por comparar com a cópia local em vez da main. A decisão A do dono fica atendida sem mudança.
+- 2026-11-17 09:13: Leitura do 'A' do dono (09:13): resposta à pergunta pendente do 'Fora da conta:' (A = sim) e, por não contradizer o recibo das Táticas, sigo o recibo (T2 proposta de prazo P85 e carregador K-214, consulta do T8, perguntas do T3 e do T7). Outra leitura possível: 'A' só ao recibo; o 'Fora da conta:' é texto pequeno e reversível.
+- 2026-11-17 09:15: brief selado docs/briefs/105-melhorias-15-11-node-backend-94.md 04ebc03f8326860fac15aada10b342597325e00aa77139a7d77283c9ffc795ed
+- 2026-11-17 09:15: brief selado docs/briefs/105-melhorias-15-11-react-frontend-49.md ed2f1b73a745a7a465602bb02b69e1b21b74253012bb01a872de98656340a350
+- 2026-11-17 09:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-95.md a745221a64a3025b7412adf4a23fb90fd9b29c3c004bb9edf2b1e679841aff04
+- 2026-11-17 09:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-93.md 155a195c8e33f1b027bad7c60245b0996afff29d2eb777a807a741f083ad56b4
