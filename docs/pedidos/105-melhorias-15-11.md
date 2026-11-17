@@ -739,6 +739,9 @@
 - E7.574 (tech-lead): T15, aceite da fotografia do contrato (enum T15 em VISAO_GERAL e fotografia de resultados/T15) e pronto verde.
 - E7.575 (qa-engineer): e2e de filtros (IF-00 e IF-I01) com o tipo Habilitador do T3; vermelho na develop desde o #547.
 - E7.576 (agile-coach): retro parcial da tarde de 17/11 (CI, e2e após o T3, worktrees sem dependências, atritos de ferramenta).
+- E7.577 (tech-lead): review do T15 (delta sobre o T8, head d698aefe).
+- E7.578 (qa-engineer): QA do T15 (delta sobre o T8, head d698aefe).
+- E7.579 (ux-designer): revisão de UX do T15 (head d698aefe).
 
 ## Decisões
 
@@ -2182,3 +2185,6 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:29: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-146.md 9c41872c7fdad7aec669fbf67608e6dc4061dd909e3d4958abfd9c0b0d8bfe91
 - 2026-11-17 18:30: E2E de filtros vermelho na develop desde o T3 (#547, mesclado com o CI do PR rodando): IF-00 e IF-I01 esperam a lista de tipos sem Habilitador (run 44173209311). Promoção e merges parados; correção E7.575 com o QA na fix/105-e2e-habilitador.
 - 2026-11-17 18:39: brief selado docs/briefs/105-melhorias-15-11-agile-coach-8.md 1ad6d094bc74c54eadb3d9b4f34f028bfa70dad1028914e97d8258457461965f
+- 2026-11-17 18:41: brief selado docs/briefs/105-melhorias-15-11-ux-designer-44.md b37cd690b338289bc58f01d9c1fea457212a958c7861a6f37ca943a44404b8b9
+- 2026-11-17 18:41: brief selado docs/briefs/105-melhorias-15-11-tech-lead-232.md de8a3370e446e48fd6055c7986a3db1a77d462d7c4cc029ac0b8b4fe50e673bc
+- 2026-11-17 18:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-147.md 54ab3299aa1b1eeaf3744c8a061a276be51cde1281e4d67ee9ad1de37c79acd0
