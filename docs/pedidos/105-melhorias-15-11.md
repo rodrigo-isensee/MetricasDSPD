@@ -673,6 +673,7 @@
 - E7.508 (react-frontend): volta do T7 sem limite: tirar o indicador "sem limite" repetido e trocar o rótulo para "frentes em andamento" (UX e review).
 - E7.509 (qa-engineer): revalidação do QA do T2 com os prazos aprovados (delta da volta, CT-1).
 - E7.510 (tech-lead): trazer a develop por merge na branch dos prazos do T2 e resolver os 4 conflitos herdados do K-214 pelo lado da branch onde ela só acrescenta.
+- E7.511 (tech-lead): limpeza única autorizada pelo dono de ~/.forge-contrib/wt (worktrees do clone /home/rodrigoisensee/Forge) e das worktrees deste projeto já integradas, com as travas; relatório com o espaço liberado em docs/analises/105-limpeza-worktrees.md.
 
 ## Decisões
 
@@ -815,6 +816,8 @@ DECISÃO DO DONO (2026-11-17 10:43): "A" · atributos: confere=seguro; forge=0.4
 ORDEM DO DONO (2026-11-17 10:45): "Gostaria de uma metrica detamanho das sprints, mostrando o tamanho medio em dias das sprints., isso no tatico por time"
 DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forge=0.47.1
 DECISÃO DO DONO (2026-11-17 11:58): "sim" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-17 11:59): "A pasta ~/.forge-contrib/wt  Peça ao tech-lead para apagar só as cópias de branches que já entraram na develop ou foram fechadas, sem trabalho pendente: nada sem commit e nada que não esteja na origem. Mantenha as dos itens abertos. Depois me diga quanto espaço liberou. E que a limpeza aconteça sozinha ao fim de cada item, para o Forge e para os projetos."
+DECISÃO DO DONO (2026-11-17 12:02): "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1969,3 +1972,5 @@ DECISÃO DO DONO (2026-11-17 11:58): "sim" · atributos: confere=seguro; forge=0
 - 2026-11-17 11:56: brief selado docs/briefs/105-melhorias-15-11-tech-lead-209.md 6f27e0e88555628d44d9338630485eba3cf9f99c4d4b152460f6a8da9695a51d
 - 2026-11-17 11:57: T7: QA aprovou (593b8191; 0 bugs; vermelho 2 falham com a base; suíte do web 1906 verdes pela fila, os timeouts do autor eram carga). Volta de UX/review (E7.508) em curso; depois revalidação pelo delta.
 - 2026-11-17 11:58: Decisão do dono (12:00): promover para a main em duas levas: leva 1 (~14h30) com T2 prazos, T7 sem limite e T3 Habilitador; leva 2 (fim da tarde) com T8 sprint real e Tamanho das sprints. Homolog e main com o dono (o assistente precisa da confirmação direta dele para a homolog).
+- 2026-11-17 12:02: Decisão A do dono (12:05): esta sessão limpa uma vez ~/.forge-contrib/wt (282 cópias, 4,0 GB, a mais nova de 03/11), exceção autorizada à R-LIMITES, com as travas: só branch já na develop do Forge ou fechada, nada sem commit, nada fora da origem, nada de item aberto. Junto: as worktrees deste projeto já integradas. Depois: limpeza automática ao fim de cada item, por PR ao Forge.
+- 2026-11-17 12:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-210.md 59e74f1630a91bf57199f0f509b7021f531efa468f423d2e8fe8f73f45668fba
