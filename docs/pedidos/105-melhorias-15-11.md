@@ -650,6 +650,9 @@
 - E7.485 (node-backend): K-214: carregador do ref_sle a partir de um arquivo de referência versionado, vazio até o dono aprovar (T2 segue "não definido" sem ele).
 - E7.486 (node-backend): T8: consulta só de leitura das datas do card Sprint na base (tat-h) e opções para a D-T8, em docs/analises/105-t8-datas-sprint.md.
 - E7.487 (react-frontend): K-404: a nota de exclusão do cartão vazio começa com "Fora da conta:" (decisão A do dono, 17/11).
+- E7.488 (tech-lead): review do K-404.
+- E7.489 (qa-engineer): QA do K-404.
+- E7.490 (ux-designer): revisão de UX do K-404.
 
 ## Decisões
 
@@ -1885,3 +1888,8 @@ PERGUNTA AO DONO (2026-11-17 09:19): "D-T8: o início e o fim da sprint vêm de 
 - 2026-11-17 09:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-93.md 155a195c8e33f1b027bad7c60245b0996afff29d2eb777a807a741f083ad56b4
 - 2026-11-17 09:19: T8 (E7.486, 08b5e904, docs/analises/105-t8-datas-sprint.md): 793 sprints; início e fim de execução juntos em 587 (74%), prazo em 247, 124 sem data, campos próprios vazios. Opções A (início a fim de execução, recomendada, com teto de duração), B (início ao prazo, 30%), C (prazo ou fim). Pergunta D-T8 ao dono depois da do T3. Doc vai para a develop com o assistente.
 - 2026-11-17 09:23: T2 (E7.484, a35b0224, docs/analises/105-proposta-sle-t2.md): P85 do tempo de ciclo em dias úteis, 12 semanas (25/08 a 16/11): Crítica 12,5 (n 715), Alta 5,8 (237), Média 11,2 (1287), Baixa 2,1 (22); 424 sem prioridade à parte. P85 não monótono (Crítica acima de Alta). Medida usada: tempo de ciclo (o T1 é lead time); vai na pergunta ao dono. Doc para a develop com o assistente (fila204).
+- 2026-11-17 09:33: entrega conferida 6e7dfe71a529abfaf0e66a843d2265f63905b527
+- 2026-11-17 09:33: K-404 entregue (6e7dfe71, pronto rc=0; conferida): 'Fora da conta:' no vazio em O19, O25, E6, S1, S5, S6, S7, S8, S11 e T9; no O25 troca 'Aviso de preenchimento:' só no vazio; no S1 vazio a nota vem antes da frase da escala. Portões: review, QA, UX (E7.488 a E7.490).
+- 2026-11-17 09:34: brief selado docs/briefs/105-melhorias-15-11-ux-designer-38.md 0e34a05fabe09b39436c772deffcff84540f873b88c62df28e97ee04759f023e
+- 2026-11-17 09:34: brief selado docs/briefs/105-melhorias-15-11-tech-lead-204.md 3401c2161e66891cb7289542975d3a83bf724d22e76e456687420c9aaba89761
+- 2026-11-17 09:35: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-130.md 8b1f98aadbeff79d87c753f4e5b8bb3a7896caa9457def03906608eaaeb9bc54
