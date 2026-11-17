@@ -626,6 +626,9 @@
 - E7.461 (ux-designer): revisão de UX do K-378.
 - E7.462 (tech-lead): commitar na branch do K-378 o parecer de UX gravado sem commit.
 - E7.463 (react-frontend): K-399: O25 com o aviso de preenchimento no cartão vazio (complementoVazio).
+- E7.464 (tech-lead): review do K-399.
+- E7.465 (qa-engineer): QA do K-399.
+- E7.466 (ux-designer): revisão de UX do K-399.
 
 ## Decisões
 
@@ -1783,3 +1786,7 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-197.md e6112b79192bbc151a7267d960632257884fd57725b976c7d6c93c01ddc1e3c4
 - 2026-11-17 05:30: K-378: parecer de UX commitado (d4b30a0b). Review, QA e UX aprovados; merge na develop com o assistente (fila181).
 - 2026-11-17 05:44: brief selado docs/briefs/105-melhorias-15-11-react-frontend-46.md 8d2f9c1ec97f7e828e2b856860ad6bb1c4812445e743cf226ebf647c08fb4a2d
+- 2026-11-17 05:55: K-399 entregue (f509357a, pronto rc=0; sobre a branch do K-373): notaPreenchimentoO25 no corpo e no vazio, par de teste do O25. Conferência: não cumpriu só por escopo (arquivos do K-373 herdados da base). Classe N sobre o K-373 (39 linhas). Portões: review, QA e UX (E7.464 a E7.466).
+- 2026-11-17 05:55: brief selado docs/briefs/105-melhorias-15-11-tech-lead-198.md 99e3d5adcc1c61ecc83e64068cdc822dd0a425e1cb2d3221daacca705c50ec64
+- 2026-11-17 05:56: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-126.md b69d679486b7c056a915295f21b07f4743be2dc0292712ba46aa498f312b03f8
+- 2026-11-17 05:56: brief selado docs/briefs/105-melhorias-15-11-ux-designer-36.md a08cf14e92d278fe6f582ee6afb5605d9ea0c451d9adbabd8389f534e7f18161
