@@ -1773,3 +1773,7 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:26: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-125.md db96b5641b471d3a5ab7dbd1332b9c013264e48367cc1888272db5500d98929a
 - 2026-11-17 05:26: brief selado docs/briefs/105-melhorias-15-11-tech-lead-196.md 03b3065b3fb100f8530773d26b0ea9f1788132b684c0a4e9ce4a61628b5e7830
 - 2026-11-17 05:27: K-373: UX aprovou com ressalvas (E7.458; 2 baixos: espaçamento mt-2 da nota e prefixo 'Fora da conta:' a decidir pelo dono), parecer sem commit na 076. K-378 entregue (7e75897e, conferida); review, QA e UX disparados (E7.459 a E7.461).
+- 2026-11-17 05:27: K-373: QA aprovou (cd60f2cc; 0 bugs, vermelho 8 de 16 com a base); A1 recomendado: JSDoc de CartaoE6 e O19 deslocado. Falta o review.
+- 2026-11-17 05:27: K-378: UX aprovou (E7.461; 1 baixo: com recorte vazio a faixa é redundante), parecer sem commit na 067 para o tech-lead commitar. Review e QA em curso.
+- 2026-11-17 05:28: K-378: review aprovou (1244bb0a; A1 recomendado: comentário 'a contagem aparece sempre' em SemPrioridade.tsx:13); parecer de UX ainda sem commit (gravado depois do review). Falta o QA; depois o tech-lead commita o parecer de UX.
+- 2026-11-17 05:28: K-373: review aprovou (ba8900c4, parecer de UX commitado; desvio de escopo aceito; O22 fica fora; A1: O25 entra em cartão novo K-399; A2 teto 245 linhas; A3 JSDoc solto). Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila180).
