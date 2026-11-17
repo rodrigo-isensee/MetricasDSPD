@@ -1910,3 +1910,5 @@ PERGUNTA AO DONO (2026-11-17 09:19): "D-T8: o início e o fim da sprint vêm de 
 - 2026-11-17 10:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-206.md 75288aea0d49f86053f082aae03d7981814c966207631db165b3827a7314b3b0
 - 2026-11-17 10:00: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-132.md 59bcb995b2fe2c903f8be892a27c75ca4668397dfb9acc91081deb7354ce492f
 - 2026-11-17 10:01: K-404 volta 1 entregue (22ebb624, pronto rc=0): vazio sem repetir 'fora' em T9, E6, S5-S7/S11 e O25; testes do S1 e do E6 ancorados. Conferência: só escopo (parecer de UX em docs/ux). Revalidação de review e QA pelo delta (E7.494, E7.495).
+- 2026-11-17 10:03: K-404: review revalidado aprovado (2ef8fdc3; A1 a A3 resolvidos). Falta a revalidação do QA.
+- 2026-11-17 10:04: K-404: QA revalidado aprovado (5b1b8e30; 0 bugs; vermelho do S1 provado). Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila206).
