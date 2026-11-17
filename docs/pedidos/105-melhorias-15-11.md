@@ -547,6 +547,7 @@
 - E7.382 (tech-lead): tech-lead do S1 escala P.
 - E7.383 (qa-engineer): qa-engineer do S1 escala P.
 - E7.384 (security-engineer): security-engineer do S1 escala P.
+- E7.385 (devops-engineer): K-394, volta 1: aviso do pg_stat_statements na mesma conexão e teste da recusa.
 
 ## Decisões
 
@@ -1542,3 +1543,5 @@ DECISÃO DO DONO (2026-11-16 20:35): Recibo: a fila de testes passa a rodar dois
 - 2026-11-16 20:54: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-104.md 0e8e8901e1801bdb0c7c534b492ac36211a1ba94be0c12029a3930fb2dd89f54
 - 2026-11-16 20:54: brief selado docs/briefs/105-melhorias-15-11-security-engineer-45.md de797c1bcf9f34c21ddac307761d8b63af02b5e70336398083e3b61556931dc6
 - 2026-11-16 20:55: Primeira versão promovida para a homolog pelo assistente: #510 (release/105-vm-homolog) merge commit aa5b5bad; #507 fechado; #512 homolog -> main aberto sem mesclar (é do dono). Head do #511 confirmado ao assistente (418a30d4).
+- 2026-11-16 21:02: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-30.md 6f04163bf93fed8dd3e15f1639e2dd645ddf12836740ef363f5862b8fcb4d489
+- 2026-11-16 21:03: K-394: review (133c4900) e QA aprovados; segurança reprovou (ef30ba6d): o aviso do pg_stat_statements numa sessão à parte não protege a senha (provado no PG 16 e 17); volta única E7.385 ao devops.
