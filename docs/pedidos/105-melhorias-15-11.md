@@ -574,6 +574,8 @@
 - E7.409 (node-backend): K-397: reprojeção sem mudança não move a marca de coleta do Acelerato.
 - E7.410 (tech-lead): tech-lead da tela do O27.
 - E7.411 (qa-engineer): qa-engineer da tela do O27.
+- E7.412 (node-backend): K-389: S1 pausa o SLA na etapa Aguardando Validação.
+- E7.413 (node-backend): K-393: separar não preenchido de preenchido errado nas notas de dado ausente.
 
 ## Decisões
 
@@ -1620,3 +1622,5 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 21:57: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-111.md 00a99ff045768e6d13c1fed14f2388a7f69f4ce2259f287ef6dde7ff664ccc66
 - 2026-11-16 21:57: #509: e2e atualizados para a D5 (8871569b, entrega conferida); review e QA revalidam (E7.410, E7.411). vm:preparar: quatro portões aprovados no e0b84358 (ponta 972a9147); aguarda a escolha do dono sobre o A1 (data de referência).
 - 2026-11-16 22:04: #509: review (511197b9) e QA (e2142526) aprovados no head 8871569b; liberado ao assistente (fila148). Decisão A do dono para o vm:preparar: liberado (fila146). Dono foi dormir às 22h.
+- 2026-11-16 22:25: brief selado docs/briefs/105-melhorias-15-11-node-backend-87.md f54ecc0cf86ea9a542ea0a77ec234445353ea4e2dd41c1b95696aefc3c6c3825
+- 2026-11-16 22:25: brief selado docs/briefs/105-melhorias-15-11-node-backend-88.md d59139c322e78ef22e22953160a60b36da1518a2e6764c58997279a70b6cad52
