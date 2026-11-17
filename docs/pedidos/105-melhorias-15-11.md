@@ -601,6 +601,7 @@
 - E7.436 (qa-engineer): qa-engineer do K-389.
 - E7.437 (tech-lead): tech-lead do K-398.
 - E7.438 (qa-engineer): qa-engineer do K-398.
+- E7.439 (agile-coach): Retrospectiva da noite de 16 para 17/11 (meta das 03h).
 
 ## Decisões
 
@@ -1705,3 +1706,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 00:22: K-398 aprovado (review 7f8ba710, QA 0e00701a); entra antes da promoção das 03h, se não passar das 02:15 (fila167).
 - 2026-11-17 01:43: Segunda versão na homolog (#521, 3a6ce534); #522 homolog -> main aguardando o portão. Base local migrada para a 0040 com backup (metricas-20261117-012242-antes-0040.dump); ac:reprojetar-escala: 5113 lidos, 182 na escala P1 a P5, 4931 em outras escalas (DSPD-*, SSSC-*), 0 sem escala; ac:criterios gravou 10 marcas. Para o dono de manhã: o S1 passa a medir 182 de 5113 chamados (esperado pela decisão S1 B; o código do S1 já previa cerca de 4600 fora da matriz).
 - 2026-11-17 01:52: META DAS 03h CUMPRIDA às 01:50: #522 homolog -> main mesclado pelo assistente com --admin (autorização do dono para a noite), main b10c9646 = árvore da develop cbfbc760. Fontes da main copiadas para C:\Users\rodrigo.isensee\Desktop\Fontes\MetricasDSPD-main-b10c9646 (cópia antiga da develop removida). Próxima rodada: K-393 e K-389.
+- 2026-11-17 01:57: brief selado docs/briefs/105-melhorias-15-11-agile-coach-4.md a976306e4fbfb10d771d3f1bc993076b1cd5369e851349513557e1c103a5f776
