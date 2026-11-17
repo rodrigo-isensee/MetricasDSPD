@@ -704,6 +704,7 @@
 - E7.539 (security-engineer): revalidação da segurança do T8.
 - E7.540 (ux-designer): revalidação da UX do T8.
 - E7.541 (tech-lead): CI, testes do web lentos só no runner.
+- E7.542 (node-backend): T15 traz a branch do T8 aprovada (regra do período pela conclusão) por merge e usa a mesma janela.
 
 ## Decisões
 
@@ -2081,3 +2082,4 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 - 2026-11-17 16:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-218.md afd887bcea1f957452793874fd62a8f4acbcfdf0b43f0533196f5572cd36f619
 - 2026-11-17 16:25: T8: review revalidado aprovado (6f075199; A1 a A4 resolvidos; mutante da guarda concluiNoPeriodo morto). Falta o QA.
 - 2026-11-17 16:27: T8: QA revalidado aprovado (fc485340; vermelho provado; 0 bugs). Os cinco portões aprovados. Próximo passo depois que o T3 entrar na develop: trazer a develop no T8, regerar deploy/sql (db:sql, A1 do devops), retestar a numeração das migrações e então o merge; o T15 vem depois do T8.
+- 2026-11-17 16:30: brief selado docs/briefs/105-melhorias-15-11-node-backend-106.md c8983de60007a56daa217b5f92f2a36b1857133207410e4f7abbf95ab24e590e
