@@ -2220,3 +2220,4 @@ PERGUNTA AO DONO (2026-11-17 19:24): "PERGUNTA: o GitHub parou de rodar o CI (de
 - 2026-11-17 19:32: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-149.md f65461a1002de8adde2a93614cf4d3f80eefc32759abc34a9ad101d17c35c1f9
 - 2026-11-17 19:35: E7.588 e E7.589 aprovaram o K-411 (38e5579f; pareceres em 402c1636); liberado ao assistente para depois do K-410 e do CI (fila252).
 - 2026-11-17 19:42: brief selado docs/briefs/105-melhorias-15-11-tech-lead-237.md 840ae6ccb1c7d4ad8e6c19c19a2deeef1e8d3e4af247e55fa5671509fd2725b5
+- 2026-11-17 19:45: E7.590 review aprovou o K-412 e o K-414 (798c12fa; parecer em 6d40a46e); liberado para depois do T15 e do CI (fila253). K-415 aberto (notas.ts:137).
