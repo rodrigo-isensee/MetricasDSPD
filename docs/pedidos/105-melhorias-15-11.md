@@ -767,6 +767,7 @@
 - E7.602 (devops-engineer): pasta única das cópias de trabalho dentro da proteção, comandos ao dono e cópia nova com dependências (ordens 3 e 5 do dono).
 - E7.603 (agile-coach): erros do Jarvis (item 11 do relato) na retrospectiva do projeto (ordem 7 do dono).
 - E7.604 (security-engineer): parecer de segurança do plano da pasta única (pedido 106, E1.3).
+- E7.605 (devops-engineer): volta do plano da pasta única (A1 .env nos clones, A2 store-dir, A3 allowUnsandboxedCommands; A4 a A7 recomendados).
 
 ## Decisões
 
@@ -2257,3 +2258,4 @@ DECISÃO DO DONO (2026-11-17 20:26): Confirma o recibo das 7 ordens de 17/11 à 
 - 2026-11-17 20:30: Ordem 6 do dono: o que falta do 105 foi dividido por tema em 106 (segurança das cópias), 107 (CI sem gasto), 108 (Táticas: merge e promoção) e 109 (pendências de dado). E7.602 entregue: plano da pasta única em docs/devops/105-pasta-unica.md (clones em /home/rodrigoisensee/MetricasDSPD-wt, settings novo, excludedCommands vazio recomendado), sem nada executado fora da proteção.
 - 2026-11-17 20:30: brief selado docs/briefs/105-melhorias-15-11-security-engineer-56.md 1cc3b364ed25f08123f1013df63cc2ad7ace1760b567b3ffb89e63f3992626a7
 - 2026-11-17 20:31: Assistente parou, a pedido do dono, a prova local do lote (E7.599) que rodava fora da proteção na 090; prova descartada (ordem 4 anula a opção C). Laços de espera antigos do Jarvis fora da proteção: pedido ao assistente que encerre (fila261).
+- 2026-11-17 20:39: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-65.md dd8a3ea54adf694ec8e980a60362451137bcb7933a8cf523672c0bccf931dda9

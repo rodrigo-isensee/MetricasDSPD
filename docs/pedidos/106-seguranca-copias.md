@@ -29,6 +29,8 @@
 
 ## Decisões do usuário (registro literal)
 - decisões: as ordens e decisões do dono de 17/11 à noite estão no pedido 105 (ORDEM DO DONO de 2026-11-17 20:25 e DECISÃO DO DONO de 2026-11-17 20:26, "isso"; confirmação "recibo esta certo").
+ORDEM DO DONO (2026-11-17 20:38): Comandos da pasta única (docs/devops/105-pasta-unica.md): quem roda é o assistente do app, no lugar do dono. → "Peça ao assistente e ele roda tudo"
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono: no máximo 50 etapas por pedido, por tema). A etapa E7.602 do 105 continua lá até o devops entregar; a revisão e o resto andam aqui.
+- 2026-11-17 20:39: Segurança reprovou o plano (docs/security/106-pasta-unica.md): A1 .env copiado nos clones fica legível na proteção (052d e 056d já expõem hoje), A2 store-dir global, A3 falta allowUnsandboxedCommands false no settings do dono. Volta E7.605 ao devops; comandos ao assistente só depois da aprovação.
