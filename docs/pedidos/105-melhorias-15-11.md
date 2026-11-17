@@ -566,6 +566,7 @@
 - E7.401 (tech-lead): tech-lead do K-396.
 - E7.402 (qa-engineer): qa-engineer do K-396.
 - E7.403 (devops-engineer): K-396, volta 1: vm:preparar na subida (decisões do dono A e 2).
+- E7.404 (react-frontend): O27: dois e2e ainda esperam o leia junto antigo do O15 para o O17.
 
 ## Decisões
 
@@ -1596,3 +1597,5 @@ ORDEM DO DONO (2026-11-16 21:28): Meta do dono repassada pelo assistente às 21:
 - 2026-11-16 21:26: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-35.md 3317303095b844a884e5171f7f59c4669405b7863a2160f4f412b582661f40ed
 - 2026-11-16 21:27: K-396: review reprovou (2ca29f8b; A1: up já migra, backup tem de vir antes). Volta única E7.403 com o vm:preparar rodado pelo serviço migrate na subida (decisões do dono A e 2).
 - 2026-11-16 21:30: Primeira versão da VM na main: #512 mesclado pelo assistente com --admin, por decisão B do dono dita a ele em pessoa (main 773829c2, 00:28 UTC). PRs #515 (K-394) e #516 (S1) abertos pelo assistente; fila 513, 514, 505, 509, 515, 516 em merge na develop.
+- 2026-11-16 21:32: brief selado docs/briefs/105-melhorias-15-11-react-frontend-42.md c8f7082b9a1ab94b37f9965f4450e8e0d57ee576f4472c047877c1a7b27c85f5
+- 2026-11-16 21:32: #509 com e2e vermelho determinístico (CA-18 e CT-63/64/65 esperavam o leia junto O15 -> O17; pela decisão D5 A o cruzamento sai do O27). Correção só nos testes com o react-frontend (E7.404). Dono autorizou o assistente a usar --admin no PR homolog -> main da segunda versão, só com os checks verdes.
