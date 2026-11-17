@@ -1790,3 +1790,6 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:55: brief selado docs/briefs/105-melhorias-15-11-tech-lead-198.md 99e3d5adcc1c61ecc83e64068cdc822dd0a425e1cb2d3221daacca705c50ec64
 - 2026-11-17 05:56: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-126.md b69d679486b7c056a915295f21b07f4743be2dc0292712ba46aa498f312b03f8
 - 2026-11-17 05:56: brief selado docs/briefs/105-melhorias-15-11-ux-designer-36.md a08cf14e92d278fe6f582ee6afb5605d9ea0c451d9adbabd8389f534e7f18161
+- 2026-11-17 05:56: K-399: UX aprovou com ressalva (E7.466; 1 baixo: mt-2 no contêiner de complementoVazio, vale para todos os cartões), parecer sem commit na 076. Review e QA em curso.
+- 2026-11-17 05:58: K-399: QA aprovou (8728b307; 0 bugs, vermelho 1 falha com o operacionais.tsx do K-373). Falta o review.
+- 2026-11-17 05:58: Mesclado na develop pelo assistente: #528 (K-373) 5b2c4292. #529 (K-378) ainda no CI.
