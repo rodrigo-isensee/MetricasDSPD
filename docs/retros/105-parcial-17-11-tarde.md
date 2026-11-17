@@ -49,6 +49,26 @@ Janela: `## Histórico` do pedido de 2026-11-17 16:43 a 18:39; `KANBAN.md` K-399
 
 Entrada direta (`R-DECISAO`): nenhuma passa. Todas tocam agente, skill, script ou hook do Forge (cartão do tech-lead, skill `contribuir-com-o-forge`), ou workflow de CI (devops); eu só edito `KANBAN.md`, `docs/kanban/` e `docs/retrospectivas/`. Nenhuma é afrouxamento, salvo C3 parcial (retirar/diminuir controle não ocorre) e C1, que já exige o rótulo `afrouxa-regra`.
 
+## Erros do Jarvis (ordem do dono)
+Ordem do dono (17/11 20:25, item 7): "Seus erros do item 11 vão para a retrospectiva do projeto, com o agile-coach." Referências abaixo são linhas do `## Histórico` de `docs/pedidos/105-melhorias-15-11.md`. Só dado e candidata; nenhuma regra nova (`R-DECISAO`); a candidata não é proposta aberta (há 12 abertas, máximo 1).
+
+| # | Erro | Evidência no Histórico | Causa | Candidata a trava ou prática (não é regra) |
+|---|---|---|---|---|
+| 1 | Worktrees 079, 080 e 081 criadas sem instalar as dependências | linha 2182 (17:29): "push e docs:check falharam duas vezes" | O devops não instala (hook) e o Jarvis não conferiu `node_modules` antes do brief. `medido` (2 falhas, linha citada) | Trava: o script que cria a worktree instala, ou o `forge-check` recusa o brief sem `node_modules`. Prevenção: eval "worktree nova tem node_modules". Efeito: `erros_jarvis` na classe worktree |
+| 2 | Brief do K-399 selado sem o head da worktree | linha 1989 (registro das 06:46 sobre 05:55): o primeiro merge caiu sobre o K-378 e o tech-lead refez | O brief de merge não dizia em que commit a worktree 068 estava. `medido` | Trava: `forge-check brief` recusa selar brief de código sem head. Prevenção: eval "brief de código sem head é recusado" |
+| 3 | CLAUDE.md comparado com a cópia local defasada, não com a origin | linhas 1590 (16/11 13:18) e 2021 (17/11 09:11): a pergunta ao dono era sobre texto já certo (ADR 0023, PR 203 na develop) | A cópia lida era da branch de quadro, atrás da develop. `medido` (2 registros do mesmo erro) | Prática: ler `git show origin/<base>:CLAUDE.md`. Prevenção: `sem trava possível` (é leitura), salvo comando do `forge-check` que compare com a origin |
+| 4 | Diagnóstico do CI culpou o `testTimeout` em vez do `asyncUtilTimeout` | linha 2158 (17:09 a 16:42, E7.541): o log trazia o erro do Testing Library | O detalhe atribuiu a falha sem citar a linha do log do runner. `medido` | Prática: citar a linha do log antes de escolher a variável. Prevenção: `sem trava possível`; fica como dado |
+| 5 | Não viu as 136 esperas explícitas; o #546 levou duas voltas | linha 2172 (17:09): "136 esperas explícitas no web", #546 vermelho em c7599d7d; 133 corrigidas no E7.548 | A espera global de 15 s foi tratada como suficiente sem varrer `findBy*` com `timeout` literal. `medido` (136, 2 voltas) | Trava: teste de varredura que reprova `findBy*` com `timeout` literal em `web/` (a C2 acima). Eval: caso com 1 literal reprova |
+| 6 | Mandou rodar o CI várias vezes (pushes e reruns) sem olhar os minutos, até a cota acabar | linhas 2135, 2145 (14:03 e 15:55: timeout subiu, 75 para 115 min por PR no pior caso) e 2250 (19:57): 1287 min em ~2 h, 820 min só de push em branch de trabalho, 710 min cancelados; cota acabou entre 21:10Z e 21:25Z | Nenhum passo do fluxo mostrava o consumo de minutos antes do push ou do rerun; o push em branch de trabalho duplicava o run do PR. `medido` (devops, E7.591) | Trava: CI sem push em branch de trabalho, docs sem jobs pesados e cancelamento de rodada repetida (E7.594, arquivo protegido, só entra com a cota). Prática: conferir o saldo de minutos antes de pedir rerun. Métrica: minutos por dia antes e depois (depois `não medido`) |
+
+Ordens do dono que nasceram desses erros (17/11 20:25, recibo confirmado às 20:26):
+- Toda cópia nova nasce com as dependências instaladas, antes de qualquer brief (erro 1).
+- Merge só com o CI do PR terminado e verde; anula a opção C de aceitar prova local (erros 5 e 6 e fato 2 acima).
+- Nada que custe dinheiro: sem envio e sem repetir o CI até a cota voltar (erro 6).
+- Nenhum agente fora da proteção do terminal, com todas as cópias numa pasta única já liberada na lista de escrita.
+
+Dado novo sobre a última ordem: o plano da pasta única foi reprovado 3 vezes pela segurança (`docs/security/106-pasta-unica.md`) e parou pela regra das 2 tentativas; a decisão é do dono. Até lá a lista de escrita do sandbox segue com uma entrada por cópia (atrito 5h).
+
 ## Dados de fluxo (parciais)
 - Cartões K-399 a K-411 (13): feitos K-399, K-400, K-402, K-403, K-404; em andamento K-406, K-407, K-409, K-410, K-411 e K-405 (diagnóstico); K-408 a fazer; K-401 conforme o quadro. Menos de 20 itens: sem percentis, lead time e cycle time `não medido`.
 - DORA do trecho (`estimado`, pelo histórico do pedido): promoção da leva 1 travada de 17:16 a 18:30+ por CI vermelho (e2e), recuperação em curso (E7.575).
