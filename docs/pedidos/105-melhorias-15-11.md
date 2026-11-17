@@ -606,6 +606,8 @@
 - E7.441 (tech-lead): tech-lead do K-377.
 - E7.442 (qa-engineer): qa-engineer do K-377.
 - E7.443 (devops-engineer): K-377, volta 1: todas as seções do CHANGELOG e o fluxo do juntar.
+- E7.444 (tech-lead): tech-lead do K-377.
+- E7.445 (qa-engineer): qa-engineer do K-377.
 
 ## Decisões
 
@@ -1719,3 +1721,6 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 02:23: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-42.md 983b70fe6a53df5db35a8fb223f5888726e1f004441d0e6063843adc5a91b178
 - 2026-11-17 02:23: K-377: QA aprovou (a73a4695), review reprovou (ec4084df): só três tipos de seção, sem lugar para Mudanças de critério de cálculo (T2.6), e fluxo do juntar sem dono nem PR. Volta única E7.443 ao devops.
 - 2026-11-17 02:30: Rodada 3 na develop pelo assistente: #523 e #524 (K-393 e K-389) mesclados; develop 12d2c849. Não vão para homolog nem main sem o dono acordado.
+- 2026-11-17 02:34: brief selado docs/briefs/105-melhorias-15-11-tech-lead-192.md 1fc2989a89bf5d54602b732eeb80c4f55c903d088146a4b59e5f96b73f0041cb
+- 2026-11-17 02:34: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-121.md 2ce35f6a99cac8fb76bb2802e7cd3a5a5d66655636fb3a26c4bb646659adc406
+- 2026-11-17 02:34: K-377 volta entregue (206daf06: todas as seções do CHANGELOG, juntar pelo tech-lead por PR na develop antes da promoção); review e QA revalidam (E7.444, E7.445). Proposta ao dono pendente: ligar o conferir-release ao check do PR de release (A5).
