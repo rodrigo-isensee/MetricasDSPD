@@ -712,6 +712,8 @@
 - E7.547 (tech-lead): instalar as dependências na worktree 079 e enviar o commit do K-405 já feito lá.
 - E7.548 (tech-lead): #546 vermelho; as esperas explícitas dos testes do web (136) ignoram a espera global do CI; fazê-las respeitar o CI.
 - E7.549 (node-backend): T8 traz a develop com o T3 (0041) por merge, confere a 0042, regenera deploy/sql e roda o pronto completo.
+- E7.550 (node-backend): K-406, teste da Iniciativa na fatia Produto do T3 e "Dívida técnica" no changelog (A1 e A2 do QA do T3).
+- E7.551 (devops-engineer): K-407 e K-409, roteiro da VM com a reversão da 0041 e o carregador dos prazos do T2.
 
 ## Decisões
 
@@ -2110,3 +2112,5 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 17:12: Dono mesclou o #546 na develop à mão (292adfa4, squash do c7599d7d, 20:11). A correção das esperas explícitas (E7.548) segue no tech-lead e vira PR novo a partir da develop.
 - 2026-11-17 17:16: brief selado docs/briefs/105-melhorias-15-11-node-backend-107.md 8f86f61caf256a1602a7322e2d3241bb8c1a2c8e4d60a9e80300296b2cc1a293
 - 2026-11-17 17:16: Leva 1 na develop, mesclada pelo dono: #543 T2 (eebb63e5), #544 limpeza (6b24111f), #545 T7 (c35b7ebd), #547 T3 (acb62951, mesclado com o CI do PR rodando). CI da develop no acb62951 na fila; promoção para homolog só com ele verde. E7.549 T8 traz a develop.
+- 2026-11-17 17:21: brief selado docs/briefs/105-melhorias-15-11-node-backend-108.md 8ae29980758852bae93103c8b59a13ffbb88d26adfc916e190e1c848b89b9ab2
+- 2026-11-17 17:21: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-52.md 2e554cf81abe928b1d0ea8eeff0d097129de7e4862d0256c48b645fc8a46d272
