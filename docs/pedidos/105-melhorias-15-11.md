@@ -618,6 +618,12 @@
 - E7.453 (tech-lead): review do K-366.
 - E7.454 (qa-engineer): QA do K-366.
 - E7.455 (ux-designer): revisão de UX do K-366.
+- E7.456 (tech-lead): review do K-373.
+- E7.457 (qa-engineer): QA do K-373.
+- E7.458 (ux-designer): revisão de UX do K-373.
+- E7.459 (tech-lead): review do K-378.
+- E7.460 (qa-engineer): QA do K-378.
+- E7.461 (ux-designer): revisão de UX do K-378.
 
 ## Decisões
 
@@ -1758,3 +1764,12 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:07: K-366: UX aprovou (E7.455, head 1a42330a; 2 baixos), parecer sem commit na worktree 076 para o tech-lead commitar. Review e QA em curso.
 - 2026-11-17 05:12: K-366: review aprovou (faf52bf6, com o parecer de UX commitado; vermelho provado). Falta o QA.
 - 2026-11-17 05:15: K-366: QA aprovou (1f2c0991; 0 bugs, vermelho provado; 3 testes instáveis sob carga, passam sozinhos). Review, QA e UX aprovados; merge na develop com o assistente (fila179).
+- 2026-11-17 05:24: K-373 entregue (556d057b, pronto rc=0): nota de exclusão no vazio em O19, E6, S8, S11, S5, S6, S7 e S1; fora O26, T13, O22, O25 (sem contagem do resultado inteiro). Conferência: não cumpriu só por escopo (cartões em web/src/features fora do declarado). ERRO-JARVIS: brief com arquivos estreitos demais (ui/ e data/), o conserto exige os cartões em features/. Portões pela regra 27a.
+- 2026-11-17 05:24: brief selado docs/briefs/105-melhorias-15-11-ux-designer-34.md 299d70ffe3c68d140d34caf00b12f502ae7b066e8ef5ffedddbc51339203fdde
+- 2026-11-17 05:25: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-124.md 83f037d429062c0bb58b1d36b22c8bd619d0b16ff6ee0bab0afe7c846546bb64
+- 2026-11-17 05:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-195.md 547465c2f41310936a914b1a8265d9d9ea32cd995864c9dbe1d0f680344bfbdd
+- 2026-11-17 05:25: entrega conferida 7e75897e6c048feaa1ccf6dd16571bb804b21784
+- 2026-11-17 05:26: brief selado docs/briefs/105-melhorias-15-11-ux-designer-35.md 093a44a589c59c8966a1cae8a4c2d5e80e3cc33e5844bc7793e776a29dcdf630
+- 2026-11-17 05:26: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-125.md db96b5641b471d3a5ab7dbd1332b9c013264e48367cc1888272db5500d98929a
+- 2026-11-17 05:26: brief selado docs/briefs/105-melhorias-15-11-tech-lead-196.md 03b3065b3fb100f8530773d26b0ea9f1788132b684c0a4e9ce4a61628b5e7830
+- 2026-11-17 05:27: K-373: UX aprovou com ressalvas (E7.458; 2 baixos: espaçamento mt-2 da nota e prefixo 'Fora da conta:' a decidir pelo dono), parecer sem commit na 076. K-378 entregue (7e75897e, conferida); review, QA e UX disparados (E7.459 a E7.461).
