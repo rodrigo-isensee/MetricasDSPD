@@ -642,6 +642,9 @@
 - E7.477 (agile-coach): K-346 volta: arquivar M-001 a M-013 em docs/kanban/melhorias-arquivo.md e deixar melhorias.md no formato do placar.
 - E7.478 (tech-lead): juntar o CHANGELOG (chore/changelog-juntar-2026-11-17) antes da promoção develop -> homolog (ordem do dono, decisão A).
 - E7.479 (devops-engineer): K-401: scripts/changelog.test.sh com CHANGELOG de fixture próprio, para juntar com versão não quebrar o pronto.
+- E7.480 (tech-lead): review do K-401.
+- E7.481 (qa-engineer): QA do K-401.
+- E7.482 (security-engineer): segurança do K-401 (classe C).
 
 ## Decisões
 
@@ -1841,3 +1844,8 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 07:19: Juntar do CHANGELOG feito pelo tech-lead (7da08ca1, sem versão; conferir-release rc 0; pronto rc=0). Com 0.3.0 o pronto falha em 3 testes de scripts/changelog.test.sh, que ancora no CHANGELOG real (release 105, versão não existente). Decisão técnica (Jarvis, tech-lead recomendou as duas saídas): promover agora sem número de versão, como as releases da noite, e abrir K-401 (fixture própria no teste) para a próxima release com versão. PR do juntar com o assistente (fila190).
 - 2026-11-17 07:23: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-43.md 1d1a64d17908c067a9aa5867da590b0db1ea7c1da85e826e6d1fdbbac949a758
 - 2026-11-17 07:28: Promoção develop -> homolog pedida ao assistente (fila191), para depois do #534: merge commit, como o #521; ele acompanha o portão da homolog. O PR de release homolog -> main eu abro e o dono mescla (decisão A).
+- 2026-11-17 07:33: entrega conferida 8349241cb29c0cb1f36d134bc578b290c443ae44
+- 2026-11-17 07:34: K-401 entregue (8349241c, pronto rc=0; conferida): changelog.test.sh sobre fixture própria scripts/fixtures/changelog-teste.md; juntar 0.3.0 provado numa cópia. Classe C: review, QA e segurança (E7.480 a E7.482).
+- 2026-11-17 07:34: brief selado docs/briefs/105-melhorias-15-11-tech-lead-203.md 78f93e1054d468e2daa444c24653cdfcb67de8e9c8a86b7eb9c11fce68d877d6
+- 2026-11-17 07:34: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-129.md c09c070e3be7f592721e9f0b01e98bba68aadc9538eb05bf4de22dc50b5641a7
+- 2026-11-17 07:34: brief selado docs/briefs/105-melhorias-15-11-security-engineer-49.md e72d3358e7f167c04d37312b27d0127005fbbe8fdd30e2446e98d64191412bbe
