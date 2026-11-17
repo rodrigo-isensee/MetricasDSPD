@@ -2163,3 +2163,4 @@ ORDEM DO DONO (2026-11-17 16:44): "Sim, aumente"
 - 2026-11-17 18:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-228.md 01c5e3a7fef36e2921bc77ccb707912e3c1a497ab2987e7157c99445d7aed1bb
 - 2026-11-17 18:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-229.md 0d829f8f980c88e7e6d51774cc2f7d571ab45e2bfcd24855f0a01b00f86ff41b
 - 2026-11-17 18:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-58.md bbfbf75d7c213f3234ad620e5786bb6bed2d5164da644d784c35469b6565a55d
+- 2026-11-17 18:06: K-405 passos 1 e 2a aprovados nos 4 portões (b67a4cbf; formato do parecer de devops corrigido em e4bb9428). Liberado ao assistente (fila242); PR precisa do rótulo afrouxa-regra do dono.
