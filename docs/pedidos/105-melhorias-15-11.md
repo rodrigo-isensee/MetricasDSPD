@@ -640,6 +640,7 @@
 - E7.475 (agile-coach): retrospectiva parcial da madrugada de 17/11 (K-385, Táticas, K-375, K-366, K-373, K-378, K-399, K-400).
 - E7.476 (agile-coach): K-346: coluna critério de reversão em docs/kanban/melhorias.md para o forge-placar propostas voltar a funcionar.
 - E7.477 (agile-coach): K-346 volta: arquivar M-001 a M-013 em docs/kanban/melhorias-arquivo.md e deixar melhorias.md no formato do placar.
+- E7.478 (tech-lead): juntar o CHANGELOG (chore/changelog-juntar-2026-11-17) antes da promoção develop -> homolog (ordem do dono, decisão A).
 
 ## Decisões
 
@@ -763,6 +764,9 @@ PERGUNTA AO DONO (2026-11-16 21:55): "vm:preparar: cada subida move a data de re
 DECISÃO DO DONO (2026-11-16 21:58): vm:preparar (K-396): A = entra na versão das 03h e a correção da data de referência do Acelerato vem no K-397; B = corrige antes de mesclar. → "A" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segue a fila da meta das 03h: merges na develop, promoção à homolog, PR para a main (merge com --admin pelo assistente, autorizado pelo dono a ele, só com checks verdes). Decisões novas de produto ficam pendentes para a manhã; o resto o time decide e registra. → "Vou dormir toque tudo"
 ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
+ORDEM DO DONO (2026-11-17 07:04): "faca a promocao para hml e depois pra main"
+ORDEM DO DONO (2026-11-17 07:04): "depois copie"
+DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
@@ -1830,3 +1834,6 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:48: K-346 em parte (ee69a5c3): coluna Critério de reversão com 'não declarado' nas 13 linhas; forge-placar propostas sai rc=1 porque M-001 a M-013 são anteriores ao formato (métrica, código:/texto:, datas). Decisão do time (processo, não do dono): arquivar as 13 linhas legadas em docs/kanban/melhorias-arquivo.md sem mudar o conteúdo e deixar melhorias.md só com o formato novo (E7.477, agile-coach).
 - 2026-11-17 06:49: brief selado docs/briefs/105-melhorias-15-11-agile-coach-7.md d9912bd2048024dd4ef334897175fa6b1eeeeb972dd1584bc71c9c48688d3854
 - 2026-11-17 06:50: K-346 feito (5daf48db): 13 linhas antigas em docs/kanban/melhorias-arquivo.md sem mudança; melhorias.md no formato do placar; forge-placar propostas rc=0. Só quadro (classe sem diff de código); PR na develop com o assistente (fila187).
+- 2026-11-17 07:04: Decisão A do dono (07:05): o Jarvis abre o PR de release homolog -> main e o dono valida e mescla; depois, recopiar a pasta Fontes da main nova. #531 (K-400) mesclado 4361687f; #532 (retro) 4d109b60. #533 (K-346) mesclado às 07:02 pela conta rodrigo-isensee com e2e e um job de testes pendentes, fora da fila: não foi o Jarvis nem os agentes do Jarvis (o agile-coach terminou às 06:50, sem PR); a conta é a mesma de todas as sessões, então não dá para saber quem foi daqui.
+- 2026-11-17 07:04: O dono disse: 'eu mesclei' (o #533, K-346, às 07:02).
+- 2026-11-17 07:05: brief selado docs/briefs/105-melhorias-15-11-tech-lead-202.md 985cf744f83a300676042cdc7e9e04517713d99009a708de719d40d5b9b3e875
