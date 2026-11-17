@@ -674,6 +674,8 @@
 - E7.509 (qa-engineer): revalidação do QA do T2 com os prazos aprovados (delta da volta, CT-1).
 - E7.510 (tech-lead): trazer a develop por merge na branch dos prazos do T2 e resolver os 4 conflitos herdados do K-214 pelo lado da branch onde ela só acrescenta.
 - E7.511 (tech-lead): limpeza única autorizada pelo dono de ~/.forge-contrib/wt (worktrees do clone /home/rodrigoisensee/Forge) e das worktrees deste projeto já integradas, com as travas; relatório com o espaço liberado em docs/analises/105-limpeza-worktrees.md.
+- E7.512 (tech-lead): revalidação do review do T7 (delta da volta).
+- E7.513 (qa-engineer): revalidação do QA do T7 (delta da volta).
 
 ## Decisões
 
@@ -1976,3 +1978,6 @@ DECISÃO DO DONO (2026-11-17 12:02): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 12:04: brief selado docs/briefs/105-melhorias-15-11-tech-lead-210.md 59e74f1630a91bf57199f0f509b7021f531efa468f423d2e8fe8f73f45668fba
 - 2026-11-17 12:06: Limpeza automática: o Forge já limpa no passo 7 do forge-fechar (worktree, branch local e remota, só com PR MERGED), mas os merges deste projeto passam pelo assistente com gh e as sessões do Forge usaram a opção sem limpar, então nada era limpo. Projeto: o assistente roda forge-fechar com --limpar depois de cada merge (fila212). Forge: sugestão de varredura segura automática guardada na fila local de sugestões (20261117-120617); o dono a envia do terminal dele (R-CONTRIB).
 - 2026-11-17 12:10: Assistente (fila213): o forge-fechar 0.47.1 só roda no repositório do Forge; ele limpa depois de cada merge com script próprio e as mesmas travas (só PR MERGED, sha do head mesclado, worktree sem --force, nunca develop/homolog/main nem docs/jarvis-2026-10-23). Autorizado pelo dono a ele diretamente.
+- 2026-11-17 12:19: brief selado docs/briefs/105-melhorias-15-11-tech-lead-211.md d4b1136cb42a2f1cc951dd174505b22120dbd1e6806175d537c6c9a3256beab3
+- 2026-11-17 12:19: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-136.md 3c6e41d5ac739f77b206900ad9c7f28a15fc563b712d4d5e2ef8fc2031d39911
+- 2026-11-17 12:19: T7 volta entregue (41c275ef): indicador repetido fora, rótulo 'frentes em andamento'; pronto só com um timeout alheio sob carga. Conferência: só escopo (parecer de UX em docs/ux). Revalidação de review e QA (E7.512, E7.513).
