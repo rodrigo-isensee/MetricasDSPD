@@ -599,6 +599,8 @@
 - E7.434 (qa-engineer): qa-engineer do roteiro da VM depois do S1.
 - E7.435 (tech-lead): tech-lead do K-389.
 - E7.436 (qa-engineer): qa-engineer do K-389.
+- E7.437 (tech-lead): tech-lead do K-398.
+- E7.438 (qa-engineer): qa-engineer do K-398.
 
 ## Decisões
 
@@ -1695,3 +1697,7 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-17 00:13: brief selado docs/briefs/105-melhorias-15-11-tech-lead-189.md 229dab6e0092f264c5a6f819a0e2fff9d534f992e6afcbb714b7f3794dcdefbc
 - 2026-11-17 00:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-118.md e7560ad91e482d4a9ab11101833f593471601b63e804745ede6deece9dc2753d
 - 2026-11-17 00:14: Roteiro aprovado (review e3f0bed7, QA 1fe902b6; receitas provadas). Liberado ao assistente: PR do roteiro e, depois, a promoção develop -> homolog e a main (fila165). K-389 integrado (ec0d232e) e em portões (E7.435, E7.436), próxima versão.
+- 2026-11-17 00:15: entrega conferida a815f6aa74ae696efa38e5440fbc3a3d2c5a875c
+- 2026-11-17 00:15: brief selado docs/briefs/105-melhorias-15-11-tech-lead-190.md aec8d0b503f5ee977636749d16b1802f946cdb09564f08ca77e0094a4cc31594
+- 2026-11-17 00:16: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-119.md 05fc3e137ad48566ca27434df5c882711193a54745e44190ac704e4a08fde1c8
+- 2026-11-17 00:16: K-398 entregue (a815f6aa; test:pg 347/347); review e QA em curso (E7.437, E7.438), próxima versão.
