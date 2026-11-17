@@ -1849,3 +1849,6 @@ DECISÃO DO DONO (2026-11-17 07:04): "A" · atributos: confere=seguro; forge=0.4
 - 2026-11-17 07:34: brief selado docs/briefs/105-melhorias-15-11-tech-lead-203.md 78f93e1054d468e2daa444c24653cdfcb67de8e9c8a86b7eb9c11fce68d877d6
 - 2026-11-17 07:34: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-129.md c09c070e3be7f592721e9f0b01e98bba68aadc9538eb05bf4de22dc50b5641a7
 - 2026-11-17 07:34: brief selado docs/briefs/105-melhorias-15-11-security-engineer-49.md e72d3358e7f167c04d37312b27d0127005fbbe8fdd30e2446e98d64191412bbe
+- 2026-11-17 07:36: K-401: segurança aprovou (8defab68; sem achados; teste não grava fora do temporário nem herda GIT_DIR). Faltam review e QA.
+- 2026-11-17 07:36: K-401: QA aprovou (635291cf; 0 bugs; vermelho: teste da base falha 3 com juntar 0.3.0, o novo passa). Falta o review.
+- 2026-11-17 07:36: K-401: review aprovou (f8c2c3b1; 19 casos iguais). Review, QA e segurança aprovados, head 3bf45b61; merge na develop com o assistente só depois da promoção para a homolog (o fragmento novo reprovaria o conferir-release) (fila192).
