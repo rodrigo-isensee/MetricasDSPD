@@ -1572,3 +1572,5 @@ DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isense
 - 2026-11-16 21:13: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-32.md 0567b8dfc98c186ddd88408cee4020dba5f256355d3050c8fd46a29bc2dea5f1
 - 2026-11-16 21:13: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-33.md 8a67587d314cde3ab80f9b50c824bebea3cfa9045995693fa4024bdac92154dc
 - 2026-11-16 21:13: K-391 (review 43815455, QA a9b2debb) e duas vagas (review 81279fed, QA dd9ff807, devops 521cf334) aprovados; PR e merge com o assistente (fila139), por causa da trava do hook (escopo, regra 27a). S1 e K-394: falta o parecer de devops (E7.396, E7.397).
+- 2026-11-16 21:15: K-394: devops aprovado (af355648); os quatro portões aprovados no head 54a2c06e; liberado ao assistente (fila139).
+- 2026-11-16 21:16: S1: devops aprovado (da8b3de9); os quatro portões aprovados; liberado ao assistente (fila139). Recomendados do devops viram K-396: script e roteiro para gravar critérios do Acelerato e reprojetar a escala na VM.
