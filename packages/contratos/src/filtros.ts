@@ -1,0 +1,87 @@
+import { z } from 'zod'
+import {
+  EQUIPES_SUSTENTACAO,
+  PRIORIDADES,
+  TIPOS_FILTRO,
+  periodoSchema,
+  type Prioridade,
+} from './comum'
+
+/** Slug do nome da equipe (`dim_chamado.equipe`), o mesmo formato do fluxo e do apontamento. */
+const idEquipeSlug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/)
+
+export const tipoFiltroSchema = z.enum(TIPOS_FILTRO)
+export type TipoFiltro = z.infer<typeof tipoFiltroSchema>
+
+/** Ids dos tipos de demanda na URL e nas opções de filtro (spec de UX 2.5). */
+export const TIPO_ID: Record<TipoFiltro, string> = {
+  Incidente: 'incidente',
+  Requisição: 'requisicao',
+  Melhoria: 'melhoria',
+  'Bug interno': 'bug-interno',
+  'Defeito em produção': 'defeito-producao',
+  'Dívida técnica': 'divida-tecnica',
+  'Trabalho de produto': 'trabalho-produto',
+}
+
+/** Id (URL, opções de filtro) -> rótulo do contrato: o único mapa inverso de `TIPO_ID`. */
+export const TIPO_POR_ID: ReadonlyMap<string, TipoFiltro> = new Map(
+  (Object.keys(TIPO_ID) as TipoFiltro[]).map((t) => [TIPO_ID[t], t]),
+)
+
+/**
+ * Filtros do fluxo (BusinessMap). Lista vazia = "Todos" (padrão). Equipe e sistema são ids
+ * (slugs) vindos de `OpcoesFiltro`. Várias equipes = resultado consolidado, nunca comparação.
+ */
+export const filtrosFluxoSchema = z.object({
+  equipe: z.array(z.string()),
+  tipo: z.array(tipoFiltroSchema),
+  sistema: z.array(z.string()),
+  /**
+   * Setores (slug do nome sem sobrenome, `OpcoesFiltroFluxo.setores`; 097, L10b): recorte pelo quadro atual do card. Ausente ou vazio =
+   * "Todos". Só do BusinessMap; nunca bloco, série ou ordenação por setor.
+   */
+  setor: z.array(z.string()).optional(),
+  periodo: periodoSchema,
+})
+export type FiltrosFluxo = z.infer<typeof filtrosFluxoSchema>
+
+/** Filtros da sustentação (Acelerato). Tipo distinto do fluxo de propósito. Sem filtro por agente. */
+export const filtrosSustentacaoSchema = z.object({
+  /** Slugs do nome da equipe (`dim_chamado.equipe`); só slug (os ids antigos saíram, K-287). */
+  equipe: z.array(idEquipeSlug),
+  prioridade: z.array(z.enum(PRIORIDADES)),
+  periodo: periodoSchema,
+})
+export type FiltrosSustentacao = z.infer<typeof filtrosSustentacaoSchema>
+
+export const PERIODOS_PADRAO = ['4s', '12s', '6m', '12m'] as const
+export type PeriodoPadrao = (typeof PERIODOS_PADRAO)[number]
+
+export interface OpcaoFiltro {
+  id: string
+  nome: string
+}
+
+export interface OpcoesFiltroFluxo {
+  dominio: 'businessmap'
+  equipes: OpcaoFiltro[]
+  tipos: OpcaoFiltro[]
+  sistemas: OpcaoFiltro[]
+  /** Setores (id = slug do nome sem sobrenome), ordem alfabética; vazio até o dono mapear os quadros (097, L10a). */
+  setores?: OpcaoFiltro[] | undefined
+  /** Datas limite para o período personalizado (AAAA-MM-DD). */
+  historico: { inicio: string; fim: string }
+}
+
+export interface OpcoesFiltroSustentacao {
+  dominio: 'acelerato'
+  equipes: OpcaoFiltro[]
+  prioridades: OpcaoFiltro[]
+  historico: { inicio: string; fim: string }
+}
+
+export type OpcoesFiltro = OpcoesFiltroFluxo | OpcoesFiltroSustentacao
+
+export type { Prioridade }
+export { EQUIPES_SUSTENTACAO }

@@ -1,0 +1,440 @@
+import { z } from 'zod'
+
+/** Regra de amostra mínima (briefing 4.2): abaixo disto, a estatística não é publicada. */
+export const MINIMO_AMOSTRA = 20
+
+export type Dominio = 'businessmap' | 'acelerato'
+
+/**
+ * Fonte de uma métrica. `pesquisa` (pesquisa trimestral de percepção) é a terceira fonte e fica FORA de
+ * `Dominio` de propósito: `Dominio` tipa amostra, percentil e calibração, e a pesquisa não tem tempo nem
+ * percentil. Assim o compilador impede qualquer mistura com BusinessMap ou Acelerato.
+ */
+export type FonteMetrica = Dominio | 'pesquisa'
+
+/**
+ * Mínimos de publicação da pesquisa de percepção (decisões 24 e 30; só mudam com nova versão de critério, T2.6).
+ * `porAreaDesdeCiclo`: o recorte por área só é publicado a partir deste ciclo (o 1o ciclo é só consolidado).
+ * Abaixo de `MINIMO_AMOSTRA` (20) vale a regra do percentual: só "k de n".
+ */
+export const MINIMOS_PESQUISA = { consolidado: 5, area: 3, porAreaDesdeCiclo: 2 } as const
+
+/** Rótulos fixos da escala de 5 pontos da pesquisa (faixa 1 a 5). Trocar a escala exige nova versão do questionário. */
+export const FAIXAS_ESCALA = [
+  'Discordo totalmente',
+  'Discordo',
+  'Neutro',
+  'Concordo',
+  'Concordo totalmente',
+] as const
+
+/** Granularidade dos cards do BusinessMap. Frente = feature ou pacote (mesmo nível). */
+export const GRANULARIDADES = ['story', 'frente', 'projeto'] as const
+export type Granularidade = (typeof GRANULARIDADES)[number]
+
+export const TIPOS_CARD = [
+  'Incidente',
+  'Requisição',
+  'Melhoria',
+  'Iniciativa',
+  'Bug interno',
+  'Defeito em produção',
+  'Dívida técnica',
+  'Trabalho de produto',
+] as const
+export type TipoCard = (typeof TIPOS_CARD)[number]
+
+/** Tipos oferecidos no filtro do fluxo (Iniciativa é tipo de projeto, só no FL3; spec UX 2.1). */
+export const TIPOS_FILTRO = [
+  'Incidente',
+  'Requisição',
+  'Melhoria',
+  'Bug interno',
+  'Defeito em produção',
+  'Dívida técnica',
+  'Trabalho de produto',
+] as const satisfies readonly TipoCard[]
+
+/** Categorias do tipo de card (H-17, `ref_tipo_card.categoria`, migração 0018). */
+export const CATEGORIAS_TIPO_CARD = [
+  'bug_interno',
+  'defeito_producao',
+  'requisicao',
+  'divida_tecnica',
+  'melhoria',
+  'produto',
+] as const
+export type CategoriaTipoCard = (typeof CATEGORIAS_TIPO_CARD)[number]
+
+/** Tabela fechada única categoria -> rótulo de `dim_card.tipo` (ADR 0024). `produto` = trabalho de produto sem categoria especial. */
+export const TIPO_DA_CATEGORIA: Record<CategoriaTipoCard, TipoCard> = {
+  bug_interno: 'Bug interno',
+  defeito_producao: 'Defeito em produção',
+  requisicao: 'Requisição',
+  divida_tecnica: 'Dívida técnica',
+  melhoria: 'Melhoria',
+  produto: 'Trabalho de produto',
+}
+
+/** Pedido 105 (E7.3, decisão do dono de 2026-11-15 12:36): só estas quatro; Intangível deixou de ser classe. */
+export const CLASSES_SERVICO = ['Urgente', 'Prioritário', 'Prazo fixo', 'Padrão'] as const
+export type ClasseServico = (typeof CLASSES_SERVICO)[number]
+
+/**
+ * Pedido 105 (E7.100, decisões do dono de 2026-11-16): T1, T2, T4, T6, O6 e O24 separam pela prioridade nativa do BusinessMap, não pela
+ * classe de serviço. Nome próprio: não confundir com `PRIORIDADES` (P1 a P5) do Acelerato; as duas fontes nunca se misturam. Card sem
+ * prioridade fica fora da separação e é contado à parte (`semPrioridade`), nunca vira Média por omissão.
+ */
+export const NIVEIS_PRIORIDADE_BM = ['Crítica', 'Alta', 'Média', 'Baixa'] as const
+export type NivelPrioridadeBM = (typeof NIVEIS_PRIORIDADE_BM)[number]
+
+export const PRIORIDADES = ['P1', 'P2', 'P3', 'P4', 'P5'] as const
+export type Prioridade = (typeof PRIORIDADES)[number]
+
+export const EQUIPES_SUSTENTACAO = ['SSSC TOTVS', 'SSSC SENIOR', 'SSSC FLUIG'] as const
+export type EquipeSustentacao = (typeof EQUIPES_SUSTENTACAO)[number]
+
+export const FASES_DETECCAO = [
+  'Desenvolvimento',
+  'Revisão de código',
+  'Teste interno',
+  'Homologação do negócio',
+  'Produção',
+] as const
+export type FaseDeteccao = (typeof FASES_DETECCAO)[number]
+
+/** Pedido 105 (E7.102): as seis faixas de tamanho da régua de cada time, da menor para a maior; a ordem é a do O8 (decisão do dono, 16/11). */
+export const TAMANHOS_REGUA = ['PP', 'P', 'M', 'G', 'GG', 'XG'] as const
+export type TamanhoRegua = (typeof TAMANHOS_REGUA)[number]
+
+/** Motivos habilitados no BusinessMap (decisão B do dono, 2026-11-16): no lugar dos 7 do briefing. Ids 5 e 8 (code review) ficam fora. */
+export const MOTIVOS_BLOQUEIO = [
+  'Aguardando ação interna do time',
+  'Aguardando outro setor/equipe',
+  'Bug identificado',
+  'Parada por repriorização de atividade',
+  'Aguardando publicação GMUD',
+  'Dependências das Áreas - Unifique',
+  'Dependências outro time Dev',
+  'Dependência Externa',
+  'Dependência do próprio time',
+  'Não conformidade',
+  'Aguardando fornecedor',
+] as const
+export type MotivoBloqueio = (typeof MOTIVOS_BLOQUEIO)[number]
+
+/** Motivos de fornecedor (T10, decisão A do dono, 2026-11-16): lista única, nunca o texto repetido. */
+export const MOTIVOS_FORNECEDOR = [
+  'Aguardando fornecedor',
+  'Dependência Externa',
+] as const satisfies readonly MotivoBloqueio[]
+
+/** Motivo sem mapa (id sem entrada ou nulo, P-075-3); texto exato da UX 075 §1. */
+export const MOTIVO_NAO_CLASSIFICADO = 'não classificado' as const
+export const MOTIVOS_BLOQUEIO_PUBLICADOS = [...MOTIVOS_BLOQUEIO, MOTIVO_NAO_CLASSIFICADO] as const
+export type MotivoBloqueioPublicado = (typeof MOTIVOS_BLOQUEIO_PUBLICADOS)[number]
+
+export const ORIGENS_DEMANDA = [
+  'Erro em entrega anterior',
+  'Configuração incorreta',
+  'Falta de treinamento do usuário',
+  'Informação não repassada',
+  'Processo manual que deveria estar automatizado',
+] as const
+export type OrigemDemanda = (typeof ORIGENS_DEMANDA)[number]
+
+export const RESPONSABILIDADES_ATRASO = ['Interno', 'Solicitante', 'Terceiro'] as const
+export type ResponsabilidadeAtraso = (typeof RESPONSABILIDADES_ATRASO)[number]
+
+export const MOTIVOS_ESCALACAO = [
+  'Sem conhecimento técnico no N1',
+  'Sem solução ou contorno conhecido',
+  'Risco de estouro de SLA',
+  'Múltiplos sistemas ou dependências',
+  'Necessidade de atuação especializada',
+] as const
+export type MotivoEscalacao = (typeof MOTIVOS_ESCALACAO)[number]
+
+export const MOTIVOS_ENCERRAMENTO = [
+  'Resolução definitiva',
+  'Contorno aplicado',
+  'Reclassificado, não é incidente',
+  'Encerrado sem retorno',
+  'Duplicado',
+] as const
+export type MotivoEncerramento = (typeof MOTIVOS_ENCERRAMENTO)[number]
+
+/**
+ * Pedido 105 (D2, P3 = A do dono): faixa própria do motivo preenchido que não tem par no domínio fechado (S5 e S6). Separada de
+ * "Não informado" (campo vazio): vazio nunca vira Outro, e Outro nunca é inferido de vazio.
+ */
+export const MOTIVO_OUTRO = 'Outro'
+export const MOTIVOS_ESCALACAO_PUBLICADOS = [...MOTIVOS_ESCALACAO, MOTIVO_OUTRO] as const
+export const MOTIVOS_ENCERRAMENTO_PUBLICADOS = [...MOTIVOS_ENCERRAMENTO, MOTIVO_OUTRO] as const
+
+/** Causa raiz de bug (O17). Valores PROVISÓRIOS do mock: lista fechada final é decisão do usuário (pendente). */
+export const CAUSAS_RAIZ = [
+  'Requisito',
+  'Código',
+  'Configuração',
+  'Dados',
+  'Ambiente',
+  'Integração',
+  'Teste insuficiente',
+] as const
+export type CausaRaiz = (typeof CAUSAS_RAIZ)[number]
+
+/**
+ * Causa raiz do bug do BusinessMap (O27; campo 48 "Causa Raiz", dropdown, coluna `dim_card.causa_raiz`). São os 12 códigos e rótulos
+ * de `docs/architecture/fontes/businessmap-dominio.json`, na ordem do campo no BusinessMap (a ordem neutra do cartão, sem ranking).
+ * Não é `CAUSAS_RAIZ`, que é o domínio provisório do O17 do Acelerato: os dois nunca se misturam. "Não é bug" e "Outros" contam como
+ * causa; só a opção entra na base, a descrição de "Outros" nunca.
+ */
+export const CAUSAS_RAIZ_BUG = [
+  { codigo: 'requisito_mal_definido', rotulo: 'Requisitos mal definidos' },
+  { codigo: 'requisito_alterado', rotulo: 'Requisito alterado' },
+  { codigo: 'erro_logica_codificacao', rotulo: 'Erro de lógica / codificação' },
+  { codigo: 'falha_integracao', rotulo: 'Falha de integração' },
+  { codigo: 'dados_massa_teste', rotulo: 'Dados / massa de teste' },
+  { codigo: 'configuracao_ambiente', rotulo: 'Configuração de ambiente' },
+  { codigo: 'efeito_colateral', rotulo: 'Efeito colateral' },
+  { codigo: 'dependencia_externa', rotulo: 'Dependência externa' },
+  { codigo: 'teste_insuficiente', rotulo: 'Teste insuficiente' },
+  { codigo: 'layout_interface', rotulo: 'Layout / Interface' },
+  { codigo: 'nao_e_bug', rotulo: 'Não é bug' },
+  { codigo: 'outros', rotulo: 'Outros' },
+] as const
+export type CausaRaizBugCodigo = (typeof CAUSAS_RAIZ_BUG)[number]['codigo']
+export type CausaRaizBugRotulo = (typeof CAUSAS_RAIZ_BUG)[number]['rotulo']
+/** Código da causa "Não é bug" (conta na distribuição, D1 do dono de 16/11). */
+export const CAUSA_RAIZ_BUG_NAO_E_BUG: CausaRaizBugCodigo = 'nao_e_bug'
+
+/** Naturezas de entrega do T3, reaproveitadas pelo E7 (`naturezaDe`, CA-23): lista única. */
+export const NATUREZAS_ENTREGA = ['Sustentação', 'Evolução', 'Projetos', 'Dívida técnica'] as const
+export type NaturezaEntrega = (typeof NATUREZAS_ENTREGA)[number]
+
+export const NATUREZAS_PROJETO = ['Manter', 'Evoluir'] as const
+export type NaturezaProjeto = (typeof NATUREZAS_PROJETO)[number]
+
+export const SEVERIDADES = ['Crítica', 'Alta', 'Média', 'Baixa'] as const
+export type Severidade = (typeof SEVERIDADES)[number]
+
+export const NIVEIS_RESOLUCAO = ['N1', 'N2', 'N3', 'Fornecedor'] as const
+export type NivelResolucao = (typeof NIVEIS_RESOLUCAO)[number]
+
+/** Identificadores de métrica do núcleo (mais o bloco "Bloqueados agora" e a Visão geral). */
+export const METRICA_IDS = [
+  'O1',
+  'O2',
+  'BLOQUEADOS',
+  'O3',
+  'O4',
+  'O7',
+  'O9',
+  'O10',
+  'O12',
+  'O15',
+  'O18',
+  'O5',
+  'O6',
+  'O8',
+  'O11',
+  'O13',
+  'O14',
+  'O16',
+  'O17',
+  'O19',
+  'O20',
+  'O21',
+  'O22',
+  'O24',
+  'O25',
+  'O26',
+  'O27',
+  'T1',
+  'T2',
+  'T3',
+  'T4',
+  'T5',
+  'T7',
+  'T9',
+  'T6',
+  'T8',
+  'T10',
+  'T11',
+  'T12',
+  'T13',
+  'T14',
+  'E1',
+  'E2',
+  'E3',
+  'E4',
+  'E5',
+  'E6',
+  'E7',
+  'E8',
+  'E9',
+  'S1',
+  'S2',
+  'S3',
+  'S4',
+  'S5',
+  'S6',
+  'S7',
+  'S8',
+  'S9',
+  'S10',
+  'S11',
+  'S12',
+  'PV1',
+  'EI_FL1',
+  'EI_FL2',
+  'EI_FL3',
+  'EI_SUST',
+  'VISAO_GERAL',
+  'TENDENCIA_FLUXO',
+  'TENDENCIA_SUST',
+] as const
+export type MetricaId = (typeof METRICA_IDS)[number]
+
+/** Intervalo de datas civis (AAAA-MM-DD, fuso America/Sao_Paulo), inclusivo nas duas pontas. */
+export const intervaloSchema = z.object({ inicio: z.string(), fim: z.string() })
+export type Intervalo = z.infer<typeof intervaloSchema>
+
+/**
+ * Janela que acompanha um cálculo (`base.janela`, `estatistica.janela`, `previsao.janela`...): o intervalo e, quando o
+ * cálculo vem de uma janela móvel, a especificação que a gerou (`unidade`/`quantidade`; a biblioteca sempre a emite).
+ * Opcionais: acréscimo compatível, o consumidor que só usa o intervalo não muda (FA-004).
+ */
+export const janelaCalculoSchema = intervaloSchema.extend({
+  unidade: z.enum(['semanas', 'meses']).optional(),
+  quantidade: z.number().optional(),
+})
+export type JanelaCalculo = z.infer<typeof janelaCalculoSchema>
+
+/** Janela móvel de percentis: intervalo + a especificação que a gerou. */
+export const janelaSchema = intervaloSchema.extend({
+  unidade: z.enum(['semanas', 'meses']),
+  quantidade: z.number(),
+})
+export type Janela = z.infer<typeof janelaSchema>
+
+/**
+ * Parâmetro ÚNICO da janela móvel de percentis (briefing: 12 semanas). A biblioteca de cálculo
+ * (`JANELA_POR_GRANULARIDADE`) e todo texto de janela da interface partem desta constante: nunca
+ * se escreve "12 semanas" à mão.
+ */
+export const JANELA_PERCENTIS_PADRAO: Pick<Janela, 'unidade' | 'quantidade'> = {
+  unidade: 'semanas',
+  quantidade: 12,
+}
+
+export const periodoSchema = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.enum(['4s', '12s', '6m', '12m']) }),
+  z.object({ tipo: z.literal('custom'), de: z.string(), ate: z.string() }),
+])
+export type Periodo = z.infer<typeof periodoSchema>
+
+export const marcacaoCriterioSchema = z.object({
+  id: z.string(),
+  data: z.string(),
+  descricao: z.string(),
+})
+export type MarcacaoCriterio = z.infer<typeof marcacaoCriterioSchema>
+
+export const statusMetaSchema = z.enum(['dentro', 'fora', 'sem-referencia'])
+/** `sem-referencia`: não há como avaliar (amostra insuficiente ou meta não numérica). */
+export type StatusMeta = z.infer<typeof statusMetaSchema>
+
+export const percentisSchema = z.object({ p50: z.number(), p85: z.number(), p95: z.number() })
+export type Percentis = z.infer<typeof percentisSchema>
+
+export const percentisComMediaSchema = percentisSchema.extend({ media: z.number() })
+export type PercentisComMedia = z.infer<typeof percentisComMediaSchema>
+
+/**
+ * Estatística de distribuição sujeita à regra dos 20 itens (D8 da spec de UX).
+ * `insuficiente` nunca carrega o valor: a interface mostra "n de 20 itens mínimos".
+ */
+export function estatisticaSchema<T extends z.ZodType>(valor: T) {
+  return z.discriminatedUnion('status', [
+    z.object({
+      status: z.literal('ok'),
+      n: z.number().int().min(MINIMO_AMOSTRA),
+      valor,
+      janela: janelaCalculoSchema,
+    }),
+    z.object({
+      status: z.literal('insuficiente'),
+      n: z
+        .number()
+        .int()
+        .max(MINIMO_AMOSTRA - 1),
+      minimo: z.literal(MINIMO_AMOSTRA),
+      janela: janelaCalculoSchema,
+    }),
+  ])
+}
+export type Estatistica<T> =
+  | { status: 'ok'; n: number; valor: T; janela: JanelaCalculo }
+  | { status: 'insuficiente'; n: number; minimo: typeof MINIMO_AMOSTRA; janela: JanelaCalculo }
+
+/**
+ * Taxa k de n. Abaixo de 20 itens o percentual não é publicado, mas "k de n" permanece.
+ */
+export const taxaSchema = z.discriminatedUnion('status', [
+  z.object({
+    status: z.literal('ok'),
+    k: z.number(),
+    n: z.number().int().min(MINIMO_AMOSTRA),
+    pct: z.number(),
+  }),
+  z.object({
+    status: z.literal('insuficiente'),
+    k: z.number(),
+    n: z
+      .number()
+      .int()
+      .max(MINIMO_AMOSTRA - 1),
+    minimo: z.literal(MINIMO_AMOSTRA),
+  }),
+])
+export type Taxa =
+  | { status: 'ok'; k: number; n: number; pct: number }
+  | { status: 'insuficiente'; k: number; n: number; minimo: typeof MINIMO_AMOSTRA }
+
+/** Base amostral declarada em todo resultado ("Base: 87 itens · 12 semanas"). */
+export const baseAmostralSchema = z.object({
+  n: z.number(),
+  unidade: z.string(),
+  janela: janelaCalculoSchema.nullable(),
+  /** Segunda base do cartão, quando há (ex.: itens concluídos usados como referência). */
+  complemento: z.object({ n: z.number(), unidade: z.string() }).optional(),
+})
+export type BaseAmostral = z.infer<typeof baseAmostralSchema>
+
+/** Mudanças de critério (T2.6): da série exibida e da janela de percentis. */
+export const criteriosSchema = z.object({
+  serie: z.array(marcacaoCriterioSchema),
+  janela: z.array(marcacaoCriterioSchema),
+})
+export type CriteriosResultado = z.infer<typeof criteriosSchema>
+
+export const faixaHistogramaSchema = z.object({
+  rotulo: z.string(),
+  min: z.number(),
+  /** null = faixa aberta ("+20"). */
+  max: z.number().nullable(),
+  contagem: z.number(),
+  /** Empilhamento (ex.: por tipo no O10). Ausente nos histogramas simples. */
+  empilhado: z.array(z.object({ classe: z.string(), contagem: z.number() })).optional(),
+})
+export type FaixaHistograma = z.infer<typeof faixaHistogramaSchema>
+
+export const versaoCriterioSchema = z.object({
+  id: z.string(),
+  data: z.string(),
+  descricao: z.string(),
+  afeta: z.array(z.enum(METRICA_IDS)),
+})
+export type VersaoCriterio = z.infer<typeof versaoCriterioSchema>

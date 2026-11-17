@@ -1,0 +1,1553 @@
+/**
+ * Schemas zod dos resultados de cada métrica. São a fonte da verdade dos DTOs
+ * (os tipos em `metricas.ts` são inferidos daqui). Regras invioláveis refletidas no formato:
+ * nenhum DTO expõe pessoa; equipe nunca é série; estatísticas de distribuição vêm em `Estatistica`.
+ */
+import { z } from 'zod'
+import {
+  CAUSAS_RAIZ,
+  CAUSAS_RAIZ_BUG,
+  NIVEIS_PRIORIDADE_BM,
+  MINIMOS_PESQUISA,
+  NATUREZAS_PROJETO,
+  SEVERIDADES,
+  METRICA_IDS,
+  FASES_DETECCAO,
+  TAMANHOS_REGUA,
+  MOTIVOS_BLOQUEIO_PUBLICADOS,
+  MOTIVOS_ENCERRAMENTO_PUBLICADOS,
+  MOTIVOS_ESCALACAO_PUBLICADOS,
+  NATUREZAS_ENTREGA,
+  NIVEIS_RESOLUCAO,
+  ORIGENS_DEMANDA,
+  PRIORIDADES,
+  TIPOS_CARD,
+  baseAmostralSchema,
+  criteriosSchema,
+  estatisticaSchema,
+  faixaHistogramaSchema,
+  intervaloSchema,
+  janelaCalculoSchema,
+  janelaSchema,
+  marcacaoCriterioSchema,
+  percentisComMediaSchema,
+  percentisSchema,
+  statusMetaSchema,
+  taxaSchema,
+} from './comum'
+import {
+  NOTA_SUSTENTACAO_IDS,
+  notaCartaoIdSchema,
+  notaMotivosIdSchema,
+  notaS12IdSchema,
+  notaS1IdSchema,
+  notaSustentacaoIdSchema,
+} from './origem'
+import { trimestreSchema } from './pesquisa'
+import { paradosSchema } from './tambem'
+
+const iso = z.string() // AAAA-MM-DD
+const mes = z.string() // AAAA-MM
+const tipo = z.enum(TIPOS_CARD)
+/** Nível da prioridade nativa do BusinessMap (a chave `classe` dos resultados guarda o nível; um só ponto troca o domínio). */
+const classe = z.enum(NIVEIS_PRIORIDADE_BM)
+/** Cards sem prioridade (priority nula no BusinessMap): ficam fora da separação por nível e são contados aqui, nunca somados a um nível. */
+const semPrioridade = z.object({
+  n: z.number(),
+  /** Universo da mesma contagem (cartões com e sem prioridade), para a faixa dizer "N de M". */
+  total: z.number(),
+})
+const prioridade = z.enum(PRIORIDADES)
+
+/** Campos presentes em todo resultado. */
+const comum = { base: baseAmostralSchema, criterios: criteriosSchema }
+
+/* ---------- FL1 ---------- */
+export const resultadoO1 = z.object({
+  ...comum,
+  hoje: z.object({
+    total: z.number(),
+    limite: z.number(),
+    bloqueados: z.number().nullable(),
+    acimaDoLimite: z.number(),
+  }),
+  /** Só com exatamente uma equipe selecionada; senão null e usa-se `porTipoColuna`. */
+  porColuna: z
+    .array(
+      z.object({
+        coluna: z.string(),
+        tipoColuna: z.enum(['fila', 'execucao']),
+        itens: z.number(),
+        bloqueados: z.number().nullable(),
+        limite: z.number().nullable(),
+      }),
+    )
+    .nullable(),
+  porTipoColuna: z.array(
+    z.object({
+      tipoColuna: z.enum(['fila', 'execucao']),
+      itens: z.number(),
+      bloqueados: z.number().nullable(),
+    }),
+  ),
+  equipesConsideradas: z.number(),
+  serie: z.array(
+    z.object({
+      data: iso,
+      wip: z.number(),
+      bloqueados: z.number().nullable(),
+      limite: z.number(),
+      acimaDoLimite: z.boolean(),
+    }),
+  ),
+  diasDentroDoLimite: taxaSchema,
+  statusMeta: statusMetaSchema,
+  /** Notas do cartão (H-15 e H-24). Pedido 075, lote 9b: a nota de bloqueio sem dado real saiu do enum. */
+  notas: z.array(notaCartaoIdSchema).optional(),
+})
+
+export const resultadoBloqueados = z.object({
+  ...comum,
+  itens: z.array(
+    z.object({
+      cardId: z.string(),
+      titulo: z.string(),
+      tipo,
+      etapa: z.string(),
+      motivo: z.enum(MOTIVOS_BLOQUEIO_PUBLICADOS),
+      fornecedor: z.string().nullable(),
+      bloqueadoHaDiasUteis: z.number(),
+    }),
+  ),
+})
+
+export const situacaoItem = z.enum(['acima-p95', 'entre-p85-p95', 'dentro', 'sem-referencia'])
+export const resultadoO2 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  /** Eixo x do gráfico de pontos: colunas do fluxo (uma equipe) ou ['Fila', 'Execução']. */
+  etapas: z.array(z.string()),
+  agrupadoPorColuna: z.boolean(),
+  tipos: z.array(
+    z.object({
+      tipo,
+      abertos: z.number(),
+      acimaP85: z.number(),
+      acimaP95: z.number(),
+      referencia: estatisticaSchema(percentisSchema),
+    }),
+  ),
+  /** Tipo com mais itens acima do P85 (aba padrão do seletor local). */
+  tipoSugerido: tipo.nullable(),
+  itens: z.array(
+    z.object({
+      cardId: z.string(),
+      titulo: z.string(),
+      tipo,
+      etapa: z.string(),
+      idadeDiasUteis: z.number(),
+      semMoverHaDiasUteis: z.number(),
+      situacao: situacaoItem,
+      bloqueioMotivo: z.enum(MOTIVOS_BLOQUEIO_PUBLICADOS).nullable(),
+    }),
+  ),
+  acimaP95: z.number(),
+  statusMeta: statusMetaSchema,
+  /** O23 (pedido 011, B2): bloco do O2; obrigatório desde que o cálculo o devolve. */
+  parados: paradosSchema,
+  /** Notas do cartão (H-15 e H-24). Pedido 075, lote 9b: a nota de bloqueio sem dado real saiu do enum. */
+  notas: z.array(notaCartaoIdSchema).optional(),
+})
+
+const serieP85 = z.array(z.object({ semana: iso, n: z.number(), p85: z.number().nullable() }))
+export const resultadoO3 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  /** Notas que o cartão mostra por indicação do servidor (H-24: "SLE não definido"); os textos vivem em `origem.ts`. */
+  notas: z.array(notaCartaoIdSchema).optional(),
+  classes: z.array(
+    z.object({
+      tipo,
+      n: z.number(),
+      estatistica: estatisticaSchema(percentisComMediaSchema),
+      pontos: z.array(
+        z.object({
+          cardId: z.string(),
+          titulo: z.string(),
+          dataEntrega: iso,
+          cicloDiasUteis: z.number(),
+        }),
+      ),
+      serieP85,
+      variacaoP85: z.object({
+        status: z.enum(['ok', 'indisponivel']),
+        atual: z.number().nullable(),
+        anterior: z.number().nullable(),
+        variacaoPct: z.number().nullable(),
+        janelaAnterior: janelaCalculoSchema,
+      }),
+    }),
+  ),
+})
+
+export const resultadoO4 = z.object({
+  ...comum,
+  semanas: z.array(
+    z.object({
+      semana: iso,
+      itens: z.number(),
+      emAndamento: z.boolean(),
+      porTipo: z.array(z.object({ tipo, itens: z.number() })),
+    }),
+  ),
+  janelaFaixa: janelaCalculoSchema,
+  faixa: estatisticaSchema(z.object({ min: z.number(), max: z.number(), mediana: z.number() })),
+})
+
+const saldoSituacao = z.enum(['cresce', 'estavel', 'diminui'])
+export const resultadoO7 = z.object({
+  ...comum,
+  mesesExibidos: z.number(),
+  totais: z.object({ entrou: z.number(), saiu: z.number() }),
+  porTipo: z.array(
+    z.object({
+      tipo,
+      entrou: z.number(),
+      saiu: z.number(),
+      saldoPeriodo: z.number(),
+      /** F4: soma semanal de (chegadas - saídas) no período filtrado; ordena a tabela. */
+      saldoAcumulado: z.number(),
+      situacao: saldoSituacao,
+      /** Saldo acumulado positivo no trimestre (selo "Entrada acima da saída"). */
+      entradaAcimaDaSaidaNoTrimestre: z.boolean(),
+      meses: z.array(
+        z.object({
+          mes,
+          emAndamento: z.boolean(),
+          entrada: z.number(),
+          saida: z.number(),
+          saldoAcumulado: z.number(),
+        }),
+      ),
+    }),
+  ),
+})
+
+const tres = z.object({ cliente: percentisSchema, equipe: percentisSchema, ciclo: percentisSchema })
+const doisP = z.object({ p50: z.number(), p85: z.number() }).nullable()
+export const resultadoO9 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  classes: z.array(
+    z.object({
+      tipo,
+      n: z.number(),
+      relogios: estatisticaSchema(tres.extend({ distanciaClienteCicloP50: z.number() })),
+      histogramas: estatisticaSchema(
+        z.object({
+          cliente: z.array(faixaHistogramaSchema),
+          equipe: z.array(faixaHistogramaSchema),
+          ciclo: z.array(faixaHistogramaSchema),
+        }),
+      ),
+      serieMensal: z.array(
+        z.object({
+          mes,
+          n: z.number(),
+          cliente: doisP,
+          equipe: doisP,
+          ciclo: doisP,
+        }),
+      ),
+    }),
+  ),
+})
+
+const histoEmpilhado = estatisticaSchema(z.object({ faixas: z.array(faixaHistogramaSchema) }))
+export const resultadoO10 = z.object({
+  ...comum,
+  referencia: iso,
+  acimaDe180: z.object({ time: z.number(), cliente: z.number() }),
+  time: z.object({ n: z.number(), histograma: histoEmpilhado }),
+  cliente: z.object({ n: z.number(), histograma: histoEmpilhado }),
+  evolucao: z.array(
+    z.object({
+      tipo,
+      serie: z.array(
+        z.object({
+          mes,
+          n: z.number(),
+          p50: z.number().nullable(),
+          p85: z.number().nullable(),
+        }),
+      ),
+    }),
+  ),
+  statusMeta: statusMetaSchema,
+})
+
+const responsabilidadeOuNao = z.object({
+  Interno: z.number(),
+  Solicitante: z.number(),
+  Terceiro: z.number(),
+  naoClassificado: z.number(),
+})
+export const resultadoO12 = z.object({
+  ...comum,
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      acordos: z.number(),
+      vencidos: z.number(),
+      /** Nulo sem o campo de responsabilidade no quadro (099, Q-099-4 = A): nunca 0. */
+      porResponsabilidade: responsabilidadeOuNao.nullable(),
+      pctVencidos: taxaSchema,
+    }),
+  ),
+  totais: z.object({
+    acordos: z.number(),
+    vencidos: z.number(),
+    porResponsabilidade: responsabilidadeOuNao.nullable(),
+    pctVencidos: taxaSchema,
+  }),
+  /** Nulo sem o campo de responsabilidade no quadro; `motivoResponsabilidade` diz por quê. */
+  vencidosCausaInterna: z.number().nullable(),
+  motivoResponsabilidade: z.string().min(1).nullable(),
+  statusMeta: statusMetaSchema,
+})
+
+export const resultadoO15 = z.object({
+  ...comum,
+  fases: z.array(
+    z.object({
+      fase: z.enum(FASES_DETECCAO),
+      grupo: z.enum(['contido', 'negocio', 'producao']),
+      /** Bugs da fase; `null` abaixo do mínimo de 20 (a fase não publica contagem, só entra no total de `base.n`). */
+      contagem: z.number().int().nullable(),
+    }),
+  ),
+  /**
+   * Bugs do período sem fase de detecção (sem pai na base, pai sem coluna conhecida ou coluna sem fase na tabela aprovada): ficam
+   * fora da conta e a nota do cartão diz quantos (pedido 105, E7.5). `base.n` conta só os que têm fase.
+   */
+  bugsSemFase: z.number().int().min(0),
+  contencao: taxaSchema,
+  escape: taxaSchema,
+  serieMensal: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      n: z.number(),
+      contencao: taxaSchema,
+      escape: taxaSchema,
+    }),
+  ),
+})
+
+const densidade = estatisticaSchema(z.number())
+export const resultadoO18 = z.object({
+  ...comum,
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      /** Preenchido enquanto a janela de 30 dias do mês ainda não fechou. */
+      emApuracaoAte: iso.nullable(),
+      entregues: z.number(),
+      comBug: z.number(),
+      semBug: z.number(),
+      bugs: z.number(),
+      taxaLimpa: taxaSchema,
+      densidadeGeral: densidade,
+      densidadeAfetados: densidade,
+    }),
+  ),
+  totais: z.object({
+    entregues: z.number(),
+    comBug: z.number(),
+    bugs: z.number(),
+    taxaLimpa: taxaSchema,
+    densidadeGeral: densidade,
+    densidadeAfetados: densidade,
+  }),
+})
+
+/* ---------- FL2 ---------- */
+export const resultadoT1 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  semPrioridade,
+  classes: z.array(
+    z.object({
+      classe,
+      n: z.number(),
+      estatistica: estatisticaSchema(
+        z.object({
+          /** Mediana de cada bloco em dias úteis. A soma NÃO é a mediana do total. */
+          blocos: z.object({
+            fila: z.number(),
+            espera: z.number(),
+            execucao: z.number(),
+            homologacao: z.number(),
+          }),
+          total: percentisSchema,
+          /** Mediana da fração fila/total por item (0 a 100). */
+          fracaoFilaPct: z.number(),
+        }),
+      ),
+    }),
+  ),
+})
+
+const etapaT1 = z.enum(['Fila', 'Espera', 'Execução', 'Homologação'])
+export const resultadoT2 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  semPrioridade,
+  classes: z.array(
+    z.object({
+      classe,
+      /** null = "SLE: não publicado" (classe sem SLE publicado ou amostra insuficiente). */
+      sle: z.object({ diasUteis: z.number(), publicadoEm: iso }).nullable(),
+      n: z.number(),
+      dentroDoSle: taxaSchema.nullable(),
+      statusMeta: statusMetaSchema,
+      estouros: z.object({
+        total: z.number(),
+        porEtapa: z.array(z.object({ etapa: etapaT1, contagem: z.number() })),
+      }),
+    }),
+  ),
+})
+
+const natureza = z.enum(NATUREZAS_ENTREGA)
+const medidaAlocacao = z.object({
+  /** itens ou horas úteis em execução. */
+  quantidade: z.number(),
+  pct: z.number().nullable(),
+  desvioPP: z.number().nullable(),
+  statusMeta: statusMetaSchema,
+})
+export const resultadoT3 = z.object({
+  ...comum,
+  status: z.enum(['ok', 'insuficiente']),
+  naturezas: z.array(
+    z.object({
+      natureza,
+      /** Nulo = sem referência vigente (nunca 0): statusMeta sai sem-referencia. */
+      acordadoPct: z.number().nullable(),
+      itens: medidaAlocacao,
+      tempo: medidaAlocacao,
+    }),
+  ),
+})
+
+const faixaSemanal = z.object({
+  min: z.number(),
+  max: z.number(),
+  mediana: z.number(),
+  media: z.number(),
+})
+export const resultadoT4 = z.object({
+  ...comum,
+  semPrioridade,
+  classes: z.array(
+    z.object({
+      classe,
+      n: z.number(),
+      estatistica: estatisticaSchema(
+        z.object({
+          chegada: faixaSemanal,
+          vazao: faixaSemanal,
+          razao: z.number().nullable(),
+          backlog: z.number(),
+          /** null quando a fila cresce (vazão <= chegada). */
+          semanasParaZerar: z.number().nullable(),
+          filaCresce: z.boolean(),
+          saldo: z.number(),
+        }),
+      ),
+      statusMeta: statusMetaSchema,
+      /** Contagens do período (todas as semanas), publicadas mesmo abaixo de 20 itens. */
+      totais: z.object({ chegadas: z.number(), saidas: z.number(), backlog: z.number() }),
+      semanas: z.array(
+        z.object({
+          semana: iso,
+          emAndamento: z.boolean(),
+          chegada: z.number(),
+          vazao: z.number(),
+        }),
+      ),
+    }),
+  ),
+})
+
+const origemOuValor = z.enum(['Demanda de valor', ...ORIGENS_DEMANDA])
+const grupoT5 = z.object({
+  id: z.string(),
+  nome: z.string(),
+  n: z.number(),
+  estatistica: estatisticaSchema(
+    z.object({
+      pctFalha: z.number(),
+      origens: z.array(z.object({ origem: origemOuValor, n: z.number(), pct: z.number() })),
+      origemMaior: z.enum(ORIGENS_DEMANDA).nullable(),
+    }),
+  ),
+})
+export const resultadoT5 = z.object({
+  ...comum,
+  porSistema: z.array(grupoT5),
+  porArea: z.array(grupoT5),
+  /** Variação dos dois sistemas mais afetados contra 6 meses antes (meta -15%). */
+  variacaoSemestre: z.array(
+    z.object({
+      sistema: z.string(),
+      atualPct: z.number().nullable(),
+      anteriorPct: z.number().nullable(),
+      variacaoPct: z.number().nullable(),
+    }),
+  ),
+})
+
+export const resultadoT7 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  kpis: z.object({
+    frentesEmAndamento: z.number(),
+    projetosComFrentes: z.number(),
+    /** Nulo = sem limite vigente (nunca 0). */
+    limiteFrentes: z.number().nullable(),
+    /** Nulo quando não há limite para comparar. */
+    acimaDoLimite: z.boolean().nullable(),
+  }),
+  porProjeto: z.array(
+    z.object({ projetoId: z.string(), projeto: z.string(), abertas: z.number() }),
+  ),
+  idades: z.array(
+    z.object({
+      cardId: z.string(),
+      titulo: z.string(),
+      projeto: z.string(),
+      idadeDiasUteis: z.number(),
+      situacao: situacaoItem,
+    }),
+  ),
+  referencia: estatisticaSchema(percentisSchema),
+  histograma: estatisticaSchema(z.object({ faixas: z.array(faixaHistogramaSchema) })),
+})
+
+export const resultadoT9 = z.object({
+  ...comum,
+  projetos: z.array(
+    z.object({
+      projetoId: z.string(),
+      projeto: z.string(),
+      totalFrentes: z.number(),
+      originais: z.number(),
+      adicionadas: z.number(),
+      concluidas: z.number(),
+      emAndamento: z.number(),
+      aFazer: z.number(),
+      avancoPct: z.number(),
+      /** adicionadas / originais, em %. */
+      crescimentoEscopoPct: z.number(),
+    }),
+  ),
+  projetosComEscopoCrescido: z.number(),
+  /**
+   * Projetos com frentes filhas e sem `iniciado_em`: ficam fora da tabela e da conta, e a nota do cartão diz quantos (pedido 105, D-T9).
+   * Sem início não há como separar frente original de frente adicionada. Opcional só para a mudança ser compatível (a API sempre o envia);
+   * ausente lê-se 0.
+   */
+  projetosSemInicio: z.number().int().min(0).optional(),
+})
+
+/* ---------- FL3 ---------- */
+const segmentoE1 = z.object({
+  /** id do tipo do projeto (Iniciativa, Melhoria): projetos de tipos diferentes nunca se misturam (briefing 4.2, decisão Q4). */
+  chave: z.string(),
+  rotulo: z.string(),
+  /** Projetos do segmento na janela de percentis. */
+  n: z.number(),
+  pontos: z.array(
+    z.object({
+      cardId: z.string(),
+      titulo: z.string(),
+      concluidoEm: iso,
+      trimestre: z.string(),
+      leadTimeDiasUteis: z.number(),
+    }),
+  ),
+  estatistica: estatisticaSchema(
+    z.object({
+      total: percentisSchema,
+      medianaAntesDoInicio: z.number(),
+      medianaExecucao: z.number(),
+      /** Mediana da fração antes do início sobre o total, por projeto (0 a 100). */
+      fracaoAntesPct: z.number(),
+    }),
+  ),
+  variacaoMediana: z.object({
+    status: z.enum(['ok', 'indisponivel']),
+    atual: z.number().nullable(),
+    anterior: z.number().nullable(),
+    variacaoPct: z.number().nullable(),
+  }),
+})
+export const resultadoE1 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  segmentoPor: z.literal('tipo'),
+  /** Uma estatística por tipo de projeto, nunca agregada. A UI mostra um por vez. */
+  segmentos: z.array(segmentoE1),
+})
+
+const categoriaE2 = z.object({
+  categoria: z.string(),
+  tipo: z.enum(['objetivo', 'obrigacao-legal', 'manutencao', 'fora-de-objetivo']),
+  n: z.number(),
+  pct: z.number().nullable(),
+})
+export const resultadoE2 = z.object({
+  ...comum,
+  trimestres: z.array(
+    z.object({
+      trimestre: z.string(),
+      emAndamento: z.boolean(),
+      n: z.number(),
+      segmentos: z.array(categoriaE2),
+      evolucaoVinculada: taxaSchema,
+    }),
+  ),
+  evolucaoVinculada: taxaSchema,
+  statusMeta: statusMetaSchema,
+})
+
+export const resultadoE3 = z.object({
+  ...comum,
+  comFicha: z.object({ k: z.number(), n: z.number() }),
+  semFicha: z.number(),
+  statusMeta: statusMetaSchema,
+  iniciativas: z.array(
+    z.object({
+      cardId: z.string(),
+      nome: z.string(),
+      situacao: z.enum(['em andamento', 'concluída']),
+      ficha: z
+        .object({
+          resultadoEsperado: z.string(),
+          declaradoAntesDoInicio: z.boolean(),
+          unidade: z.string(),
+          ganhoPrevisto: z.number(),
+          ganhoMedido: z.number().nullable(),
+          medida: z.string(),
+          dataDeclaracao: iso,
+        })
+        .nullable(),
+      atingimentoPct: z.number().nullable(),
+    }),
+  ),
+})
+
+/* ---------- Sustentação ---------- */
+const classeS1 = z.object({
+  alvoHoras: z.number(),
+  /** Relógio em que o alvo e a estatística são medidos (Q-099-11): `corrido` (24 h por dia) ou `util` (calendário de expediente). */
+  unidade: z.enum(['corrido', 'util']),
+  /** Unidade em que o PROC escreve o prazo (K-314, Q-099-11): só exibição; alvo e estatística continuam em horas. null = vigência anterior ao K-314. */
+  exibirEm: z.enum(['min', 'h', 'dia']).nullable(),
+  n: z.number(),
+  estatistica: estatisticaSchema(percentisComMediaSchema),
+  /** mediana / alvo (1 = no alvo). null com amostra insuficiente. */
+  razaoMediana: z.number().nullable(),
+  razaoP85: z.number().nullable(),
+  statusMeta: statusMetaSchema,
+})
+export const resultadoS1 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  excecoesForaDaApuracao: z.number(),
+  /**
+   * Pedido 105 (E7.238, decisão B do dono): o S1 mede só os chamados da escala P1 a P5 da matriz. Aqui, os chamados fechados na janela que ficaram fora da conta:
+   * de outras escalas (DSPD-*, SSSC-*, prazos próprios) e sem prioridade (sem prazo). Só contagem, nunca estatística. Aditivo.
+   */
+  foraDaMatriz: z
+    .object({ outrasEscalas: z.number().int().min(0), semPrazo: z.number().int().min(0) })
+    .optional(),
+  /** Horas do dia útil do calendário usado no cálculo (Decisão 13: 8,8 na Sustentação). Aditivo: a web converte horas em dias úteis por este número, nunca por constante. */
+  horasPorDiaUtil: z.number(),
+  /** Tempos em horas, no relógio de `unidade` de cada célula. */
+  prioridades: z.array(
+    z.object({ prioridade, primeiroAtendimento: classeS1, restauracao: classeS1 }),
+  ),
+  /** Pedido 099 (D4, Q-099-5b = A): nota do primeiro atendimento na base real (os textos vivem em `origem.ts`). */
+  notas: z.array(notaS1IdSchema).optional(),
+})
+
+const celulaS2 = z.object({ taxa: taxaSchema, statusMeta: statusMetaSchema })
+const prioridadesS2 = z.array(
+  z.object({ prioridade, primeiroAtendimento: celulaS2, restauracao: celulaS2 }),
+)
+export const resultadoS2 = z.object({
+  ...comum,
+  prioridades: prioridadesS2,
+  /** Pedido 069, L9-a: notas da publicação sem dado (os textos vivem em `origem.ts`). */
+  notas: z.array(notaSustentacaoIdSchema).optional(),
+})
+
+export const resultadoS3 = z.object({
+  ...comum,
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      total: z.number(),
+      porPrioridade: z.array(z.object({ prioridade, n: z.number(), pct: z.number().nullable() })),
+      /** P1 + P2 em %, null com menos de 20 chamados no mês. */
+      p1p2Pct: z.number().nullable(),
+      /** `null` enquanto `prioridade_ajustada_manualmente` não vem da fonte (L9-a, ADR 0026): nunca zero falso. */
+      ajustesManuais: z.number().nullable(),
+    }),
+  ),
+  /** Pedido 105 (D2, A2): o S3 real também traz a nota `s7-nao-igual-vazio` (texto neutro do ajuste, comum ao S7). */
+  notas: z.array(z.enum([...NOTA_SUSTENTACAO_IDS, 's7-nao-igual-vazio'])).optional(),
+  /**
+   * Janela inteira do período filtrado (chamados abertos entre `periodo.inicio` e `periodo.fim`), não a soma de
+   * meses: o volume e a proporção de P1+P2 já calculados pela biblioteca (a tela não soma nem divide).
+   * `p1p2` é k de n; o percentual só com n >= 20 (acréscimo compatível, plano da Sustentação no Operacional).
+   */
+  janela: z.object({ total: z.number(), p1p2: taxaSchema }),
+})
+
+export const resultadoS4 = z.object({
+  ...comum,
+  /** Sempre por prioridade (nunca agregado) e, dentro dela, por nível de resolução. */
+  prioridades: z.array(
+    z.object({
+      prioridade,
+      /** Chamados fechados da prioridade no período. */
+      n: z.number(),
+      niveis: z.array(
+        z.object({
+          nivel: z.enum(NIVEIS_RESOLUCAO),
+          n: z.number(),
+          /** % da prioridade; null com menos de 20 chamados na prioridade. */
+          pct: z.number().nullable(),
+          /** Tempo na etapa de atendimento do nível (horas úteis); null para Fornecedor. Mínimo de 20 na célula prioridade x nível. */
+          tempoEtapa: estatisticaSchema(percentisSchema).nullable(),
+        }),
+      ),
+    }),
+  ),
+})
+
+const distMotivo = <T extends readonly [string, ...string[]]>(valores: T) =>
+  z.object({
+    ...comum,
+    motivos: z.array(
+      z.object({ motivo: z.enum(valores), n: z.number(), pct: z.number().nullable() }),
+    ),
+    evolucao: z.array(
+      z.object({
+        mes,
+        emAndamento: z.boolean(),
+        n: z.number(),
+        motivos: z.array(
+          z.object({ motivo: z.enum(valores), n: z.number(), pct: z.number().nullable() }),
+        ),
+      }),
+    ),
+  })
+/**
+ * Pedido 105 (D2, P1 e P3 do dono): a faixa `Outro` (motivo preenchido sem par no domínio) entra em `motivos`, separada de `naoInformado` (campo
+ * vazio). `foraDoFluxo` = chamados do período e dos filtros fora dos cinco fluxos do PROC, que não entram na métrica (0 quando a base não separa fluxo).
+ */
+const foraDoFluxo = z.number()
+export const resultadoS5 = distMotivo(MOTIVOS_ESCALACAO_PUBLICADOS).extend({
+  /** Escalados (N2, N3 ou fornecedor) sem motivo de escalação: "Não informado", nunca inferido. */
+  naoInformado: z.number(),
+  foraDoFluxo,
+  notas: z.array(notaMotivosIdSchema).optional(),
+})
+export const resultadoS6 = distMotivo(MOTIVOS_ENCERRAMENTO_PUBLICADOS).extend({
+  /** Chamados fechados sem motivo de encerramento ("Não informado"). */
+  naoInformado: z.number(),
+  taxaContorno: taxaSchema,
+  foraDoFluxo,
+})
+
+const blocoS7 = z.object({
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      total: z.number(),
+      ocorrencias: z.number(),
+      pct: taxaSchema,
+    }),
+  ),
+  totais: z.object({ total: z.number(), ocorrencias: z.number() }),
+})
+export const resultadoS7 = z.object({
+  ...comum,
+  foraDoFluxo,
+  notas: z.array(notaMotivosIdSchema).optional(),
+  ajusteDePrioridade: blocoS7.extend({ justificados: z.object({ k: z.number(), n: z.number() }) }),
+  reclassificacaoDeTipo: blocoS7,
+})
+
+/* ---------- Espera invisível ---------- */
+const medianas = z.object({
+  cliente: z.number(),
+  time: z.number(),
+  indicePct: z.number(),
+  acimaDe50: z.boolean(),
+})
+const segmentoEI = z.object({
+  /** id do tipo (FL1: demanda; FL3: projeto) ou da prioridade em minúsculas (SUST); null = nível sem segmentação (FL2). */
+  chave: z.string().nullable(),
+  rotulo: z.string().nullable(),
+  /** Itens do segmento na janela de percentis. */
+  n: z.number(),
+  /** As duas visões ou nenhuma: se qualquer uma tiver < 20 itens do segmento, status = insuficiente. */
+  estatistica: estatisticaSchema(medianas),
+  serie: z.array(
+    z.object({
+      mes,
+      n: z.number(),
+      cliente: z.number().nullable(),
+      time: z.number().nullable(),
+      indicePct: z.number().nullable(),
+    }),
+  ),
+})
+/** Tempo (horas úteis, soma) e chamados que passaram por um grupo de etapas da EI_SUST; contagem, não estatística. */
+const parteEsperaSust = z.object({ chamados: z.number(), horasUteis: z.number() })
+/**
+ * Pedido 105 (E7.243): o que a EI_SUST deixou de fora ou classificou por suposição, na janela de percentis, para o cartão nunca mostrar
+ * zero em silêncio. `filaInicial` conta como espera invisível (P-EI-3); `naoDecididas` ficam como tempo do time; `finais` ficam fora das
+ * duas visões (P-EI-2); `semEtapas` são chamados fechados sem tempo por etapa, fora da estatística.
+ */
+const composicaoEsperaSust = z.object({
+  chamados: z.number(),
+  semEtapas: z.number(),
+  filaInicial: parteEsperaSust,
+  finais: parteEsperaSust,
+  naoDecididas: parteEsperaSust.extend({
+    etapas: z.array(z.object({ etapa: z.string(), chamados: z.number(), horasUteis: z.number() })),
+  }),
+})
+export const resultadoEI = z.object({
+  ...comum,
+  nivel: z.enum(['FL1', 'FL2', 'FL3', 'SUST']),
+  fonte: z.enum(['BusinessMap', 'Acelerato']),
+  granularidade: z.enum(['demanda', 'frente', 'projeto', 'chamado']),
+  unidade: z.enum(['dias-uteis', 'horas-uteis']),
+  janelaPercentis: janelaSchema,
+  /** Eixo da segmentação: FL1 e FL3 por tipo, SUST por prioridade, FL2 sem segmentação (a frente não tem tipo). */
+  segmentoPor: z.enum(['tipo', 'prioridade']).nullable(),
+  /** Nunca agregados: uma estatística e uma série por segmento (briefing 4.2). A UI mostra um por vez. */
+  segmentos: z.array(segmentoEI),
+  /** Só na SUST (Acelerato); ausente nos níveis do BusinessMap. */
+  composicao: composicaoEsperaSust.optional(),
+})
+
+/* ---------- Visão geral ---------- */
+export const alertaCodigo = z.enum([
+  'O2_ACIMA_P95',
+  'O1_WIP_ACIMA_LIMITE',
+  'O12_VENCIDOS_INTERNOS',
+  'O10_BACKLOG_180',
+  'T2_ABAIXO_85',
+  'T4_RAZAO_FORA',
+  'T3_DESVIO',
+  'T9_ESCOPO',
+  'E2_ABAIXO_60',
+  'E3_SEM_RESULTADO',
+  'S2_ABAIXO_90',
+  'S1_MEDIANA_ACIMA_ALVO',
+])
+const indicadorVG = z.object({
+  /** A Visão geral nunca traz a PV1 (pesquisa é outra fonte e não gera alerta): fora do enum. */
+  metrica: z.enum(METRICA_IDS).exclude(['PV1']),
+  /** Código do indicador (métrica, ou métrica_subcorte como S2_P1). */
+  codigo: z.string(),
+  /** Valor principal; null quando insuficiente. */
+  valor: z.number().nullable(),
+  /** Segundo número (ex.: denominador "k de n"). */
+  de: z.number().nullable(),
+  base: z.object({ n: z.number(), unidade: z.string() }),
+  status: z.enum(['dentro', 'fora', 'insuficiente', 'sem-meta']),
+  amostra: z.object({ n: z.number(), minimo: z.number() }).nullable(),
+})
+const nivelVG = z.object({
+  nivel: z.enum(['operacional', 'tatico', 'estrategico', 'sustentacao']),
+  fonte: z.enum(['BusinessMap', 'Acelerato']),
+  status: z.enum(['atencao', 'dentro', 'insuficiente', 'sem-meta']),
+  indicadores: z.array(indicadorVG),
+})
+export const resultadoVisaoGeral = z.object({
+  dataCorte: iso,
+  recortes: z.object({
+    fluxo: intervaloSchema,
+    estrategico: intervaloSchema,
+    sustentacao: intervaloSchema,
+  }),
+  alertas: z.array(
+    z.object({
+      nivel: z.enum(['operacional', 'tatico', 'estrategico', 'sustentacao']),
+      metrica: z.string(),
+      ancora: z.string(),
+      codigo: alertaCodigo,
+      valor: z.number(),
+      de: z.number().nullable(),
+    }),
+  ),
+  niveis: z.array(nivelVG),
+  esperaInvisivel: z.array(
+    z.object({
+      nivel: z.enum(['FL1', 'FL2', 'FL3', 'SUST']),
+      fonte: z.enum(['BusinessMap', 'Acelerato']),
+      unidade: z.enum(['dias-uteis', 'horas-uteis']),
+      /** Um por tipo (FL1, FL3) ou prioridade (SUST); FL2 tem um segmento sem chave. */
+      segmentos: z.array(
+        z.object({
+          chave: z.string().nullable(),
+          rotulo: z.string().nullable(),
+          estatistica: estatisticaSchema(medianas),
+        }),
+      ),
+    }),
+  ),
+})
+
+/* ---------- Métricas complementares (dados mockados; ver docs/architecture/features/metricas-complementares.md) ---------- */
+const tamanho = z.enum([...TAMANHOS_REGUA, 'Sem tamanho'])
+
+/** O5: eficiência de fluxo por tipo. Percentuais 0 a 100. Horas úteis. */
+export const resultadoO5 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  tipos: z.array(
+    z.object({
+      tipo,
+      n: z.number(),
+      estatistica: estatisticaSchema(
+        z.object({
+          /** Mediana das razões por item. */
+          medianaPct: z.number(),
+          /** Razão agregada (soma de horas em execução ÷ soma do ciclo). */
+          agregadaPct: z.number(),
+          horasExecucao: z.number(),
+          horasFila: z.number(),
+          horasBloqueio: z.number(),
+        }),
+      ),
+    }),
+  ),
+})
+
+/** O6: previsibilidade (P85 ÷ P50 do cycle time) por prioridade nativa do BusinessMap. */
+export const resultadoO6 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  semPrioridade,
+  /** Alvo exibido: razão abaixo deste valor. */
+  alvoMax: z.number(),
+  classes: z.array(
+    z.object({
+      classe,
+      n: z.number(),
+      estatistica: estatisticaSchema(
+        z.object({ p50: z.number(), p85: z.number(), razao: z.number() }),
+      ),
+      statusMeta: statusMetaSchema,
+    }),
+  ),
+})
+
+/** O8: tamanho das demandas (tempo em execução, dias úteis), nunca média isolada. */
+export const resultadoO8 = z
+  .object({
+    ...comum,
+    janelaPercentis: janelaSchema,
+    tipos: z.array(
+      z.object({
+        tipo,
+        n: z.number(),
+        estatistica: estatisticaSchema(
+          z.object({
+            mediana: z.number(),
+            media: z.number(),
+            p85: z.number(),
+            /** % dos itens da janela acima do P85 da janela anterior; null sem referência publicável. */
+            acimaP85AnteriorPct: z.number().nullable(),
+          }),
+        ),
+        /**
+         * null = divisão por tamanho sem dado real (pedido 099, A4, Q-099-4): nenhum card tem `tamanho_declarado`; nunca lista vazia nem tudo em "Sem tamanho". O motivo vai em `motivoPorTamanho`.
+         * Com dado (105, E7.102): as seis faixas da régua (PP, P, M, G, GG, XG) sempre, nessa ordem; faixa sem entregas vem com `n` 0 e `mediana` nula ("sem entregas neste tamanho"; nunca 0);
+         * faixa com `n` de 1 a 19 também vem com `mediana` nula (insuficiente). "Sem tamanho" vem por último, só com `n` maior que 0.
+         */
+        porTamanho: z
+          .array(z.object({ tamanho, n: z.number(), mediana: z.number().nullable() }))
+          .nullable(),
+      }),
+    ),
+    /** Motivo de `porTamanho` nulo; null quando a divisão por tamanho é publicada. */
+    motivoPorTamanho: z.string().min(1).nullable(),
+  })
+  // Pedido 105 (L24 (a) do K-359): o motivo é obrigatório só quando NENHUM tipo publica `porTamanho`; com algum tipo publicando, os demais podem ter `porTamanho` nulo e motivo nulo.
+  .superRefine((r, ctx) => {
+    if (
+      r.motivoPorTamanho === null &&
+      r.tipos.length > 0 &&
+      r.tipos.every((t) => t.porTamanho === null)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['motivoPorTamanho'],
+        message: 'porTamanho nulo em todos os tipos exige motivoPorTamanho',
+      })
+    }
+  })
+
+/** O11: composição do backlog (retrato no fim de cada mês). */
+export const resultadoO11 = z.object({
+  ...comum,
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      definicao: z.number(),
+      prontos: z.number(),
+      porTipo: z.array(z.object({ tipo, definicao: z.number(), prontos: z.number() })),
+    }),
+  ),
+  /** Prontos no último retrato ÷ vazão semanal mediana; null sem vazão publicável. */
+  semanasDeBacklogPronto: z.number().nullable(),
+})
+
+/** O13: vazão de defeitos em produção. Sem alvo de volume. */
+export const resultadoO13 = z.object({
+  ...comum,
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      defeitos: z.number(),
+      vazaoTotal: z.number(),
+      pct: taxaSchema,
+    }),
+  ),
+})
+
+const codigosCausaBug = CAUSAS_RAIZ_BUG.map((c) => c.codigo) as [
+  (typeof CAUSAS_RAIZ_BUG)[number]['codigo'],
+  ...(typeof CAUSAS_RAIZ_BUG)[number]['codigo'][],
+]
+const rotulosCausaBug = CAUSAS_RAIZ_BUG.map((c) => c.rotulo) as [
+  (typeof CAUSAS_RAIZ_BUG)[number]['rotulo'],
+  ...(typeof CAUSAS_RAIZ_BUG)[number]['rotulo'][],
+]
+
+/**
+ * O27 (Operacional, fonte BusinessMap): causa raiz dos bugs fechados (concluídos ou descartados) na janela de 12 semanas. Uma coluna por tipo
+ * (Bug interno e Defeito em produção), nunca uma soma dos dois. `n` = bugs fechados do tipo; `naoInformada` = sem causa ou com valor fora do
+ * domínio (fica fora do denominador); `comCausa` = `n - naoInformada`. "Não é bug" e "Outros" são causa como as outras (D1): entram em `causas`
+ * e em `comCausa`. `causas` = as 12 opções na ordem do campo (sem ordenar por tamanho, D4), com `n` e `pct` sobre `comCausa`; `null` abaixo de
+ * 20 bugs com causa (D3), e então só os totais (`n`, `naoEBug`, `naoInformada`) são publicados. `porSistema` é `null` com o motivo até o campo
+ * Sistema afetado existir no BusinessMap. Sem pessoa nem equipe como série; nenhum dado do Acelerato.
+ */
+export const resultadoO27 = z.object({
+  ...comum,
+  porTipo: z.array(
+    z.object({
+      tipo: z.enum(['Bug interno', 'Defeito em produção']),
+      n: z.number().int().min(0),
+      naoEBug: z.number().int().min(0),
+      naoInformada: z.number().int().min(0),
+      comCausa: z.number().int().min(0),
+      causas: z
+        .array(
+          z.object({
+            causa: z.enum(codigosCausaBug),
+            rotulo: z.enum(rotulosCausaBug),
+            n: z.number().int().min(0),
+            pct: z.number(),
+          }),
+        )
+        .nullable(),
+    }),
+  ),
+  porSistema: z.null(),
+  motivoPorSistema: z.string().min(1),
+})
+
+const linhaOrigem = z.object({
+  nome: z.string(),
+  entregues: z.number(),
+  criados: z.number(),
+  porTipo: z.array(z.object({ tipo, entregues: z.number() })),
+})
+const blocoOrigem = z.object({ itens: z.array(linhaOrigem), demais: linhaOrigem.nullable() })
+/** O14: origem da demanda por área solicitante e por sistema (nunca por pessoa). */
+export const resultadoO14 = z.object({
+  ...comum,
+  porArea: blocoOrigem,
+  porSistema: blocoOrigem,
+})
+
+/** O16: estoque e idade de bugs. */
+export const resultadoO16 = z.object({
+  ...comum,
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      entrada: z.number(),
+      correcao: z.number(),
+      estoqueFim: z.number(),
+      /** Bugs com origem informada por entrega concluída no mês; null com menos de 20 entregas. */
+      densidade: z.number().nullable(),
+    }),
+  ),
+  abertosPorSeveridade: z.array(
+    z.object({ severidade: z.enum([...SEVERIDADES, 'Sem severidade']), n: z.number() }),
+  ),
+  /** Os 10 mais antigos, só por id do card (sem pessoa). */
+  maisAntigos: z.array(
+    z.object({
+      cardId: z.string(),
+      tipo,
+      severidade: z.enum([...SEVERIDADES, 'Sem severidade']),
+      idadeDiasUteis: z.number(),
+    }),
+  ),
+})
+
+/**
+ * O17 (Sustentação, fonte Acelerato): incidentes encerrados por causa raiz e por sistema.
+ * Contagem, sem mínimo. Causa raiz: não é contada, é texto livre no Acelerato (ADR 0020; decisão do dono de 16/11, pedido 105, K-372).
+ */
+export const resultadoO17 = z.object({
+  ...comum,
+  /** false = a parte que depende de extensão (causa raiz) não é publicada, nunca 0%. */
+  campoDisponivel: z.boolean(),
+  /** null = causa raiz sem dado real (pedido 099, B' da Q-099-7): nunca lista vazia nem "Não informada" inflado; o motivo vai em `motivoCausaRaiz`. */
+  porCausa: z
+    .array(z.object({ causa: z.enum([...CAUSAS_RAIZ, 'Não informada']), n: z.number() }))
+    .nullable(),
+  /** Motivo de `porCausa` nulo; null quando a causa raiz é publicada. */
+  motivoCausaRaiz: z.string().min(1).nullable(),
+  porSistema: z.array(z.object({ sistema: z.string(), n: z.number() })),
+})
+
+const previsaoTermino = estatisticaSchema(
+  z.object({
+    periodos: percentisSchema,
+    granularidade: z.enum(['dia', 'semana']),
+    itens: z.number(),
+    simulacoes: z.number(),
+  }),
+)
+const previsaoItens = estatisticaSchema(
+  z.object({
+    itens: percentisSchema,
+    granularidade: z.enum(['dia', 'semana']),
+    periodos: z.number(),
+    simulacoes: z.number(),
+  }),
+)
+/** T6: previsão probabilística (Monte Carlo) por prioridade nativa do BusinessMap, só de stories. */
+export const resultadoT6 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  semPrioridade,
+  /** Entradas fixas desta resposta (itens a terminar; semanas disponíveis). */
+  entradas: z.object({ itens: z.array(z.number()), semanas: z.array(z.number()) }),
+  classes: z.array(
+    z.object({
+      classe,
+      /** Itens entregues na janela (base da regra dos 20). */
+      n: z.number(),
+      termino: z.array(z.object({ itens: z.number(), previsao: previsaoTermino })),
+      itens: z.array(z.object({ semanas: z.number(), previsao: previsaoItens })),
+    }),
+  ),
+})
+
+/** T8: sprint (agregado; sem alvo de 100%). */
+export const resultadoT8 = z.object({
+  ...comum,
+  sprints: z.array(
+    z.object({
+      /** Id do card-template pai que representa a sprint no BusinessMap. */
+      sprintId: z.string(),
+      nome: z.string(),
+      inicio: iso,
+      fim: iso,
+      emAndamento: z.boolean(),
+      itens: z.number(),
+      comprometidos: z.number(),
+      entreguesDoComprometido: z.number(),
+      carryOver: z.number(),
+      /** Filhos ligados ao pai depois do início da sprint (entrada não planejada). */
+      entradaNaoPlanejada: z.number(),
+      entreguePct: taxaSchema,
+      naoPlanejadoPct: taxaSchema,
+    }),
+  ),
+  agregado: z.object({ entreguePct: taxaSchema, naoPlanejadoPct: taxaSchema }),
+})
+
+/** E4: projetos iniciados × concluídos por trimestre. */
+export const resultadoE4 = z.object({
+  ...comum,
+  /** false = o campo de origem ainda não vem de fonte (sem extensão): nada é publicado, nunca 0%. */
+  campoDisponivel: z.boolean(),
+  trimestres: z.array(
+    z.object({
+      trimestre: z.string(),
+      emAndamento: z.boolean(),
+      iniciados: z.number(),
+      concluidos: z.number(),
+      emAbertoAcumulado: z.number(),
+      iniciadosPorNatureza: z.array(
+        z.object({ natureza: z.enum(NATUREZAS_PROJETO), n: z.number() }),
+      ),
+    }),
+  ),
+})
+
+/** E5: previsão de término de projetos pela vazão de frentes (Monte Carlo). */
+export const resultadoE5 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  vazaoSemanal: z.object({ n: z.number(), mediana: z.number().nullable() }),
+  projetos: z.array(
+    z.object({
+      projetoId: z.string(),
+      projeto: z.string(),
+      frentesRestantes: z.number(),
+      /** Mostradas sempre ao lado da previsão (T9). */
+      frentesAdicionadasAposInicio: z.number(),
+      previsao: previsaoTermino,
+    }),
+  ),
+})
+
+/** S8: taxa de reabertura de incidentes (reabertura = campo `reincidente` com o ticket anterior). */
+export const resultadoS8 = z.object({
+  ...comum,
+  /** false = o campo de origem ainda não vem de fonte (sem extensão): nada é publicado, nunca 0%. */
+  campoDisponivel: z.boolean(),
+  /** Cobertura do campo `reincidente`: n incidentes com o campo informado de N (nunca ausente = "não"). */
+  cobertura: z.object({ n: z.number(), total: z.number() }),
+  /** Incidentes do período sem resposta no campo (fora do denominador): total menos n; 0 sem extensão. Opcional (pedido 105, E7.237). */
+  semResposta: z.number().int().min(0).optional(),
+  metaMaxPct: z.number(),
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      encerrados: z.number(),
+      /** Incidentes do mês com o campo `reincidente` informado: é o denominador da taxa do mês. */
+      informados: z.number(),
+      reabertos: z.number(),
+      taxa: taxaSchema,
+    }),
+  ),
+  total: taxaSchema,
+  statusMeta: statusMetaSchema,
+})
+
+/** S9: tempo em pendência (horas úteis) por motivo e cumprimento da previsão de retorno. */
+export const resultadoS9 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  porMotivo: z.array(
+    z.object({
+      motivo: z.string(),
+      n: z.number(),
+      estatistica: estatisticaSchema(percentisSchema),
+    }),
+  ),
+  cumprimentoPrevisao: taxaSchema,
+})
+
+/** S10: fila de atribuição (horas úteis em "Aguardando atribuição"), por prioridade. */
+export const resultadoS10 = z.object({
+  ...comum,
+  janelaPercentis: janelaSchema,
+  prioridades: z.array(
+    z.object({
+      prioridade,
+      n: z.number(),
+      estatistica: estatisticaSchema(percentisSchema),
+      histograma: z.array(faixaHistogramaSchema).nullable(),
+      aceitosEm15min: taxaSchema,
+    }),
+  ),
+})
+
+/**
+ * S11: avaliação de Problema em P1, P2 e encerrados por contorno. Pedido 105 (D6a, Decisão 18b do dono no pedido 099): no fluxo do PROC conta o
+ * campo nativo "Avaliação de Problema"; nos fluxos antigo e intermediário, a passagem pela etapa "Causa Raiz" (vale o fluxo do chamado).
+ */
+export const resultadoS11 = z.object({
+  ...comum,
+  /** Pedido 105 (D6a): sempre true; a avaliação vem da base real. A parte sem fonte (a conversão) sai nula com o motivo, nunca 0%. */
+  campoDisponivel: z.boolean(),
+  escopo: taxaSchema,
+  /** Os grupos se sobrepõem (um P1 pode ter contorno); o escopo conta cada chamado uma vez. */
+  porGrupo: z.array(z.object({ grupo: z.enum(['P1', 'P2', 'Contorno']), taxa: taxaSchema })),
+  /** Chamados do escopo sem fluxo ou com fluxo múltiplo: ficam fora do cálculo e são contados (P-S11-1 aberta ao dono). 0 quando a base não separa fluxo. */
+  semFluxo: z.number().int().min(0),
+  /**
+   * Conversão em Registro de Problema pela decisão registrada no chamado (pedido 105, E7.101): "Aberto" no campo "Avaliação de Problema" ÷ avaliações
+   * registradas, só nos fluxos do PROC; abaixo de 20 avaliações vem `insuficiente`, nunca um percentual. A anulabilidade fica por compatibilidade.
+   */
+  conversao: taxaSchema.nullable(),
+  /** Motivo de `conversao` nula; null quando a conversão é publicada (inclusive `insuficiente`). */
+  motivoConversao: z.string().min(1).nullable(),
+  /** Avaliações dos fluxos antigo e intermediário (regra pela etapa, sem valor "Aberto"): ficam fora da conversão e são contadas aqui. */
+  foraDaConversao: z.number().int().min(0).optional(),
+})
+
+/** S12: volume por sistema, reincidência por sistema e exceção de SLA. */
+export const resultadoS12 = z.object({
+  ...comum,
+  /** false = o campo de origem ainda não vem de fonte (sem extensão): nada é publicado, nunca 0%. */
+  campoDisponivel: z.boolean(),
+  /** Cobertura do campo `reincidente` na janela de 12 semanas: n chamados com o campo informado de N (ausente nunca é "não"). */
+  cobertura: z.object({ n: z.number(), total: z.number() }),
+  parametros: z.object({ janelaSemanas: z.number() }),
+  meses: z.array(
+    z.object({
+      mes,
+      emAndamento: z.boolean(),
+      total: z.number(),
+      porSistema: z.array(z.object({ sistema: z.string(), n: z.number() })),
+    }),
+  ),
+  /** Janela de percentis (12 semanas): chamados e reincidentes (campo `reincidente` preenchido) por sistema. */
+  reincidencia: z.array(
+    z.object({
+      sistema: z.string(),
+      chamados: z.number(),
+      /** Chamados do sistema com o campo `reincidente` informado: denominador da proporção. */
+      informados: z.number(),
+      reincidentes: z.number(),
+      proporcao: taxaSchema,
+    }),
+  ),
+  /** Pedido 099 (D9): null = o registro posterior de exceção de SLA não tem fonte (nunca 0%); vem com a nota `excecao-sla-s12-sem-fonte`. */
+  excecaoSla: taxaSchema.nullable(),
+  /** Notas da publicação sem dado (os textos vivem em `origem.ts`). */
+  notas: z.array(notaS12IdSchema).optional(),
+})
+
+/* ---------- Pesquisa de percepção (PV1) ---------- */
+/** Faixa da escala de 5 pontos (rótulos em `FAIXAS_ESCALA`). */
+const faixaEscala = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)])
+
+/**
+ * Bloco da pesquisa (consolidado, área ou ponto da tendência). O mínimo está no schema: com `n` abaixo dele
+ * só existe `base-insuficiente` (sem faixas), então o payload não consegue carregar número que a regra proíbe.
+ * Percentual só com n >= 20 (`taxaSchema`); de 5 a 19 vai só "k de n".
+ */
+function blocoPesquisa<M extends number>(minimo: M) {
+  return z.discriminatedUnion('status', [
+    z.strictObject({
+      status: z.literal('base-insuficiente'),
+      n: z
+        .number()
+        .int()
+        .min(0)
+        .max(minimo - 1),
+      minimo: z.literal(minimo),
+    }),
+    z
+      .strictObject({
+        status: z.literal('publicado'),
+        n: z.number().int().min(minimo),
+        perguntas: z.array(
+          z.strictObject({
+            codigo: z.string(),
+            faixas: z.array(z.strictObject({ faixa: faixaEscala, contagem: taxaSchema })),
+          }),
+        ),
+      })
+      .refine((b) => b.perguntas.every((p) => p.faixas.every((f) => f.contagem.n === b.n)), {
+        message: 'taxa.n diferente do n do bloco',
+      }),
+  ])
+}
+const blocoConsolidado = blocoPesquisa(MINIMOS_PESQUISA.consolidado)
+const blocoArea = blocoPesquisa(MINIMOS_PESQUISA.area)
+/** Bloco do consolidado (mínimo 5). */
+export const blocoPesquisaConsolidado = blocoConsolidado
+
+const areaPublicada = z.strictObject({
+  rotulo: z.string(),
+  /** true = o grupo "Outras áreas" (áreas pequenas somadas). */
+  outras: z.boolean(),
+  bloco: blocoArea.options[1],
+})
+
+export const resultadoPV1 = z.discriminatedUnion('status', [
+  z.strictObject({ status: z.literal('sem-pesquisa'), fonte: z.literal('pesquisa') }),
+  z
+    .strictObject({
+      status: z.literal('ok'),
+      fonte: z.literal('pesquisa'),
+      /** Trimestre vigente mais recente até a dataReferencia (`2026-T3`). */
+      trimestre: trimestreSchema,
+      /** Ordinal entre os trimestres carregados (1 = primeiro ciclo). */
+      ciclo: z.number().int().min(1),
+      questionario: z.strictObject({
+        versaoId: z.string(),
+        vigenteDesde: iso,
+        perguntas: z.array(
+          z.strictObject({ codigo: z.string(), ordem: z.number().int(), texto: z.string() }),
+        ),
+      }),
+      /** Sem meta (decisão 26): "k de n convidados", percentual só com n >= 20. */
+      participacao: z.strictObject({
+        respondentes: z.number().int(),
+        convidados: z.number().int(),
+        taxa: taxaSchema,
+      }),
+      consolidado: blocoConsolidado,
+      porArea: z.discriminatedUnion('status', [
+        z.strictObject({
+          status: z.literal('nao-publicado'),
+          motivo: z.enum(['primeiro-ciclo', 'base-insuficiente']),
+        }),
+        z.strictObject({ status: z.literal('publicado'), areas: z.array(areaPublicada) }),
+      ]),
+      /** Até 4 trimestres vigentes, do mais antigo ao mais recente; cada ponto com o próprio mínimo. */
+      tendencia: z
+        .array(
+          z.strictObject({
+            trimestre: trimestreSchema,
+            versaoId: z.string(),
+            bloco: z.discriminatedUnion('status', [
+              z.strictObject({
+                status: z.literal('base-insuficiente'),
+                n: z
+                  .number()
+                  .int()
+                  .min(0)
+                  .max(MINIMOS_PESQUISA.consolidado - 1),
+                minimo: z.literal(MINIMOS_PESQUISA.consolidado),
+              }),
+              z.strictObject({
+                status: z.literal('publicado'),
+                n: z.number().int().min(MINIMOS_PESQUISA.consolidado),
+                /** "Concordam" = faixas 4 e 5 somadas, por pergunta (U3, provisório). */
+                concordam: z.array(z.strictObject({ codigo: z.string(), contagem: taxaSchema })),
+              }),
+            ]),
+          }),
+        )
+        .max(4),
+      /** Texto escrito pela coordenação para o ciclo vigente; exibido como texto puro. */
+      oQueMudou: z
+        .strictObject({ trimestre: trimestreSchema, texto: z.string().max(500) })
+        .nullable(),
+      criterios: criteriosSchema,
+      base: baseAmostralSchema,
+    })
+    .refine(
+      (r) => {
+        if (r.porArea.status !== 'publicado') return true
+        const a = r.porArea.areas
+        // O primeiro "Outras" tem de ser o último item: isso também impede duas vezes.
+        const iOutras = a.findIndex((x) => x.outras)
+        if (iOutras !== -1 && iOutras !== a.length - 1) return false
+        const nomes = a.filter((x) => !x.outras).map((x) => x.rotulo)
+        const ordenados = [...nomes].sort((x, y) => x.localeCompare(y, 'pt-BR'))
+        return nomes.every((n, i) => n === ordenados[i])
+      },
+      { message: 'áreas em ordem alfabética, com "Outras áreas" por último e uma só vez' },
+    )
+    .refine(
+      (r) => {
+        // A10: consolidado menos as áreas publicadas nunca pode revelar um grupo de 1 ou 2 respondentes.
+        if (r.porArea.status !== 'publicado' || r.consolidado.status !== 'publicado') return true
+        const resto = r.consolidado.n - r.porArea.areas.reduce((t, x) => t + x.bloco.n, 0)
+        return resto < 1 || resto >= MINIMOS_PESQUISA.area
+      },
+      {
+        message:
+          'consolidado menos as áreas publicadas não pode dar 1 ou 2 (supressão complementar)',
+      },
+    ),
+])
+
+export const marcacoes = marcacaoCriterioSchema
+
+/* ---------- Tendência mensal do Resumo do Operacional (ADR 0019) ---------- */
+const mesCivil = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/) // AAAA-MM
+/** Pedido 077, L1a: a janela de 12 semanas do mês começa antes do histórico carregado (sem `.strict()`: A5). */
+const janelaIncompletaTendencia = z.object({ historicoDesde: iso }).optional()
+/** Pedido 077, L8a: o mês começa antes do histórico; o número fica no item, marcado, e só a tela o esconde (P-077-5). */
+const contagemParcialTendencia = z.object({ historicoDesde: iso }).optional()
+const SEM_ESTATISTICA = 'mês com janela incompleta não traz estatística'
+/**
+ * Um ponto por mês-calendário fechado, no máximo 6. Cada ponto é a métrica de origem calculada na data de
+ * referência `fimDoMes` com a janela móvel de 12 semanas (nenhuma fórmula nova); as contagens são do mês.
+ */
+export const resultadoTendenciaFluxo = z.object({
+  ...comum,
+  meses: z.array(
+    z
+      .object({
+        mes: mesCivil,
+        fimDoMes: iso,
+        janelaPercentis: janelaSchema,
+        /** Igual a `O3.classes` no fim do mês: uma estatística por tipo, nunca entre tipos (sem pontos nem série). */
+        p85PorTipo: z.array(
+          z.object({
+            tipo,
+            n: z.number(),
+            estatistica: estatisticaSchema(z.object({ p50: z.number(), p85: z.number() })),
+          }),
+        ),
+        /** Itens de demanda concluídos no mês-calendário (data de conclusão), sempre publicado. */
+        concluidos: z.number(),
+        janelaIncompleta: janelaIncompletaTendencia,
+        contagemParcial: contagemParcialTendencia,
+      })
+      .refine((m) => !m.janelaIncompleta || m.p85PorTipo.length === 0, {
+        message: SEM_ESTATISTICA,
+      }),
+  ),
+})
+
+export const resultadoTendenciaSust = z.object({
+  ...comum,
+  meses: z.array(
+    z
+      .object({
+        mes: mesCivil,
+        fimDoMes: iso,
+        janela: janelaSchema,
+        /** Igual a `S2.prioridades` no fim do mês (12 semanas); prioridade com menos de 20 chamados vem insuficiente. */
+        prioridades: prioridadesS2,
+        /** Chamados abertos no mês-calendário (data de abertura, a base do S3), sempre publicado. */
+        volume: z.number(),
+        janelaIncompleta: janelaIncompletaTendencia,
+        contagemParcial: contagemParcialTendencia,
+      })
+      .refine((m) => !m.janelaIncompleta || m.prioridades.length === 0, {
+        message: SEM_ESTATISTICA,
+      }),
+  ),
+  /** Pedido 077, L6a: ressalva do S2 na tendência de SLA (os textos vivem em `origem.ts`). */
+  notas: z.array(notaSustentacaoIdSchema).optional(),
+})

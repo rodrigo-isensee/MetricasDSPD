@@ -1,0 +1,367 @@
+import {
+  AJUSTE_PRIORIDADE_COM_FONTE, BLOQUEIOS_COM_DADO_REAL, CATALOGO_CARTOES, METRICA_IDS, MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA, MOTIVO_FLUXOS_PROC_NAO_CARREGADOS, corpoSemDadoReal, fonteDaMetrica, origemDaMetrica, type FiltrosFluxo, type FiltrosSustentacao, type MetricaId, type VersaoCriterio,
+} from '@metricas-dspd/contratos';
+import {
+  acelerato, businessmap, calcularMetrica, CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, pesquisa, type Calendario, type ContextosMetricas, type ExtensoesMetricas,
+} from '@metricas-dspd/metricas';
+import type { BaseAC, ExtensaoAC } from '@metricas-dspd/metricas/acelerato';
+import { EXTENSAO_BM_VAZIA, EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonaisDeCards, type ExtensaoTambemBM } from '@metricas-dspd/metricas/businessmap';
+import { AppError } from '../../plataforma/erros.js';
+import type { Esquemas } from '../../plataforma/db/esquemas.js';
+import type { Consultavel } from '../../plataforma/db/pool.js';
+import { resolverTipoDasTransicoes } from '../businessmap/index.js';
+import { lerVersoes, marcaDagua } from '../operacao/index.js';
+import { dataCivil, lerCalendarioVigente, lerEquipesBM, lerSetoresBM, lerTurnosVigentes, lerSistemasBM, lerTimesAtivos, lerVersaoCriterioVigente } from '../referencia/index.js';
+import {
+  comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
+} from './parte-sem-dado.js';
+import type { FontePesquisa } from './fonte-pesquisa.js';
+import { extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
+import {
+  lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerHistoricoDesdeBM, lerLimiteFrentes,
+  lerLimitesWip, lerSle, lerTransicoes, lerVersoesColuna,
+} from './repositorio.js';
+
+export type FiltrosMetrica = FiltrosFluxo | FiltrosSustentacao | Record<string, never>;
+export type Dom = 'businessmap' | 'acelerato';
+export type OpcoesCalculo = { dataReferencia?: string };
+export type Calculo = {
+  resultado: unknown; dataReferencia: string; versaoCriterio: string; chave: string;
+  /** Pedido 060 (P3): `true` = a métrica está fora do mapa real e o `resultado` é o corpo "sem dado real" (motivo, sem número). */
+  semDadoReal?: true;
+};
+
+/** Releitura da marca d'água da coleta (versão de carga): a cada 60 s. */
+export const TTL_VERSAO_MS = 60_000;
+/** Limite de resultados guardados por chave de versão (descarta os mais antigos). */
+export const MAX_RESULTADOS = 500;
+/**
+ * Métricas que leem `config.alvos` (prazos por prioridade); sem a referência o cálculo não tem o que comparar. Só vale no modo mock: no padrão,
+ * o portão do mapa real responde antes ("sem dado real" com o motivo, nunca este 503; pedido 060, Q4). A V1 da Visão geral revê esta lista (V-1).
+ */
+const METRICAS_COM_ALVOS: readonly MetricaId[] = ['S1', 'VISAO_GERAL'];
+/** Métricas de SLA que não contam os chamados sem agente (D-9 do plano 056): a biblioteca recebe a base sem eles. */
+const METRICAS_SEM_AGENTE: readonly MetricaId[] = ['S2', 'TENDENCIA_SUST'];
+/** Pedido 069 (L9-a) e 077 (L6a): métricas que levam a parte sem dado do ajuste de prioridade; o S3 só enquanto `AJUSTE_PRIORIDADE_COM_FONTE` for falso. */
+const METRICAS_COM_AJUSTE_DE_PRIORIDADE: readonly MetricaId[] = ['S3'];
+/** Pedido 105 (D2, P1 = B; D6a): métricas que leem a lista dos cinco fluxos do PROC (o S11 para escolher a regra pelo fluxo); sem a lista na base real o estado é "sem dado real" com o motivo. */
+const METRICAS_COM_FLUXOS_PROC: readonly MetricaId[] = ['S5', 'S6', 'S7', 'S11'];
+/** Por base carregada: a base sem os chamados sem agente (D-9) e a extensão do S8 (D-10). Só da fonte real; a base semeada tem tudo com agente. */
+const EXTRAS_AC = new WeakMap<BaseAC, ExtrasAC>();
+/**
+ * Calendário do domínio (pedido 069, L7-b; ADR 0027): o vigente da referência para a classe; sem linha, `CALENDARIO_PADRAO` (o comportamento anterior).
+ * Turnos (Decisão 13, pedido 099 D3b): só o domínio Acelerato os lê (`ref_calendario_turno`); o BusinessMap fica nos turnos padrão. Sem calendário na
+ * referência, o Acelerato usa `CALENDARIO_SUSTENTACAO_PADRAO` (528 min); com calendário sem turnos gravados, turnos padrão da biblioteca. A construção é da
+ * biblioteca (T2.5): aqui só se entregam os feriados, o deslocamento e os turnos.
+ */
+async function calendarioDaReferencia(db: Consultavel, S: Esquemas | undefined, dominio: Dom, classe: string): Promise<Calendario> {
+  const ref = await lerCalendarioVigente(db, S, dominio, classe);
+  if (ref === null) return dominio === 'acelerato' ? acelerato.CALENDARIO_SUSTENTACAO_PADRAO : CALENDARIO_PADRAO;
+  if (dominio === 'businessmap') return criarCalendario({ feriados: new Set(ref.feriados), offsetMinutos: ref.offsetMinutos });
+  const gravados = await lerTurnosVigentes(db, S, dominio, classe);
+  return criarCalendario({ feriados: new Set(ref.feriados), offsetMinutos: ref.offsetMinutos, turnos: gravados.length > 0 ? gravados : acelerato.TURNOS_SUSTENTACAO });
+}
+const BASE_AC_VAZIA: BaseAC = { chamados: [], etapas: [], config: { alvos: [], criterios: [] } };
+/** Pedido 105 (K-375): base de fallback do BusinessMap; sem limite de frentes (`null`), nunca 0. */
+export const BASE_BM_VAZIA = { cards: [], transicoes: [], bloqueios: [], colunas: [], fichas: [], config: {
+  limite_wip_fluxo: {}, limite_frentes: null, sle: [], alocacao: [], objetivos: [], criterios: [], equipes: [], sistemas: [], areas_internas: [],
+} };
+
+type Marca = { versao: string; finalizadoEm: Date | null };
+type Carga<B> = { versao: string; base: B; finalizadoEm: Date | null; inicio: string | null; cal: Calendario; sleDefinido?: boolean;
+  /** Pedido 077 (L3a): início do histórico carregado (menor `inicio_carga` das cargas iniciais do BusinessMap); ausente = sem carga inicial válida. */
+  historicoDesde?: string };
+type Entrada<B> = { lidoEm: number; carga: Promise<Carga<B>> | null; atual: Carga<B> | null };
+
+/** Fonte de dados da métrica: `fonteDaMetrica` é o ponto único (a PV1 é `pesquisa`, nunca BusinessMap nem Acelerato). */
+const dominioDe = fonteDaMetrica;
+
+/** Chave normalizada: listas ordenadas, ordem das propriedades fixa. */
+export function normalizar(f: FiltrosMetrica): string {
+  const o = f as Partial<FiltrosFluxo & FiltrosSustentacao>;
+  const lista = (l: readonly string[] | undefined): string => [...new Set(l ?? [])].sort().join(',');
+  return JSON.stringify([lista(o.equipe), lista(o.tipo), lista(o.sistema), lista(o.prioridade), o.periodo ?? null, lista(o.setor)]);
+}
+
+/** Métricas complementares (catálogo de cartões): as únicas que leem as extensões (dados fictícios até a coleta real). */
+const COMPLEMENTARES = new Set<MetricaId>(CATALOGO_CARTOES.filter((c) => c.grupo === 'complementar').flatMap((c) => c.metricas));
+
+/** Métricas do pedido 011 que leem a extensão separada `ExtensaoTambemBM` (T11 da fase 1; O22, O26, T13, E6, E8 e T14 da fase 2). */
+const COM_EXTENSAO_TAMBEM = new Set<MetricaId>(['T11', 'O22', 'O26', 'T13', 'E6', 'E8', 'T14']);
+
+export type DepsServico = {
+  db: Consultavel; S?: Esquemas; maxResultados?: number;
+  /** Fonte das extensões das métricas complementares (hoje só o mock; vira tabelas em T1.3/T1.4/T4.2). Sem ela, o cálculo devolve vazio/insuficiente. */
+  extensoes?: () => ExtensoesMetricas;
+  /** Extensão do pedido 011 (T11 e as seis da fase 2), só de mock e lazy: chamada só quando uma dessas métricas é pedida. Sem ela, elas devolvem vazio ou insuficiente. */
+  extensaoTambem?: () => ExtensaoTambemBM;
+  /** Fonte da pesquisa de percepção (PV1): mock agora; no B4, as tabelas `pesq_*`. Sem ela, a PV1 devolve `sem-pesquisa`. */
+  pesquisa?: FontePesquisa;
+  /**
+   * Modo mock explícito (pedido 060, P2): `S` é a base semeada, lida como mock (sem o portão do mapa real), e as extensões acima valem.
+   * Ausente (padrão): `S` é a base real e a métrica fora de `METRICAS_ORIGEM_REAL` responde "sem dado real", sem ler nada.
+   */
+  modoMock?: boolean;
+  /** Registro estruturado (só números e nomes de campo, nunca valor de card). */
+  log?: (contexto: Record<string, unknown>, mensagem: string) => void;
+};
+
+/**
+ * Serviço de métricas: lê as projeções do banco, monta `BaseBM`/`BaseAC` e calcula SÓ pela biblioteca
+ * (`calcularMetrica`). A base fica em memória por versão de carga (marca d'água da coleta, relida a cada 60 s) e o
+ * resultado é guardado por (métrica, filtros, dataReferencia, versão de carga, versão de critério).
+ * Os dois domínios têm carga, versão e cache próprios; só a VISAO_GERAL usa os dois, e só dentro da biblioteca.
+ */
+export class ServicoMetricas {
+  /** Uma carga por domínio (`businessmap`, `acelerato`), sempre da base única configurada em `S`. */
+  private readonly cargas = new Map<string, Entrada<unknown>>();
+  private readonly resultados = new Map<string, Map<string, unknown>>();
+  private readonly criterios = new Map<string, string>();
+  private criteriosEm = -Infinity;
+
+  constructor(private readonly deps: DepsServico) {}
+
+  /** Leitura da base real (padrão) ou da base semeada lida como mock (modo mock explícito). Uma só por processo: nunca as duas. */
+  private get real(): boolean {
+    return this.deps.modoMock !== true;
+  }
+
+  /** Versão de critério mais recente já vigente em `data`; relida junto com as marcas (60 s). */
+  private async versaoCriterio(data: string, agora: number): Promise<string> {
+    if (agora - this.criteriosEm >= TTL_VERSAO_MS) {
+      this.criterios.clear();
+      this.criteriosEm = agora;
+    }
+    const memo = this.criterios.get(data);
+    if (memo !== undefined) return memo;
+    const v = (await lerVersaoCriterioVigente(this.deps.db, data, this.deps.S)) ?? '0';
+    this.criterios.set(data, v);
+    return v;
+  }
+
+  /** Versão de carga: coleta + versão de critério mais recente (nova versão também invalida). Lida ANTES da leitura. */
+  private async marca(dom: Dom): Promise<Marca> {
+    const S = this.deps.S;
+    const m = await marcaDagua(this.deps.db, dom, S);
+    const v = await lerVersaoCriterioVigente(this.deps.db, '9999-12-31', S);
+    return { versao: `${m?.coletaId ?? '0'}:${v ?? '0'}`, finalizadoEm: m?.finalizadoEm ?? null };
+  }
+
+  private async carregarBM({ versao, finalizadoEm }: Marca): Promise<Carga<ReturnType<typeof montarBaseBM>>> {
+    const { db, S } = this.deps;
+    const real = this.real;
+    const [cards, bloqueios] = [await lerCards(db, S), await lerBloqueios(db, S)];
+    // Base real (A4 da E2.67): o tipo da coluna de cada transição é o da versão vigente no dia, resolvido aqui na leitura (o fato não é reescrito).
+    const transicoes = real
+      ? resolverTipoDasTransicoes(await lerTransicoes(db, S, { tipoResolvidoNaLeitura: true }), await lerVersoesColuna(db, S), new Map(cards.map((c) => [c.card_id, c.quadro_id ?? ''])))
+      : await lerTransicoes(db, S);
+    const colunas = real ? await lerColunasReais(db, S) : await lerColunas(db, S);
+    const ref: RefBM = {
+      equipes: real ? await lerTimesAtivos(db, S) : await lerEquipesBM(db, S), sistemas: (await lerSistemasBM(db, S)).map((x) => ({ codigo: x.id, rotulo: x.nome })), limitesWip: await lerLimitesWip(db, S),
+      limiteFrentes: await lerLimiteFrentes(db, S), sle: await lerSle(db, S), alocacao: await lerAlocacao(db, S),
+      objetivos: await lerDominio(db, 'objetivo_estrategico', S), areasInternas: await lerDominio(db, 'area_interna', S),
+      fichas: await lerFichas(db, S), criterios: await lerVersoes(db, 'businessmap', S),
+      // L10b do 097: setor de cada quadro (dicionário versionado, sem sobrenome); nunca o nome do quadro no BusinessMap.
+      setores: await lerSetoresBM(db, S),
+    };
+    const base = montarBaseBM({ cards, transicoes, bloqueios, colunas, ref, real }, {
+      aoDescartarTipo: (quantos) => this.deps.log?.({ cardsForaDoContrato: quantos }, 'cards com tipo fora de TIPOS_CARD ficaram fora do contexto'),
+    });
+    const cal = await calendarioDaReferencia(db, S, 'businessmap', 'fluxo');
+    const primeiro = cards.reduce<number | null>((a, c) => (a === null || c.criado_em.getTime() < a ? c.criado_em.getTime() : a), null);
+    const { desde, ignoradas } = await lerHistoricoDesdeBM(db, S);
+    if (ignoradas > 0) this.deps.log?.({ cargasIgnoradas: ignoradas }, 'carga inicial com parâmetros inválidos ficou fora do início do histórico');
+    return {
+      versao, base, finalizadoEm, inicio: primeiro === null ? null : dataIso(primeiro, CALENDARIO_PADRAO), cal, sleDefinido: ref.sle.length > 0,
+      ...(desde !== undefined ? { historicoDesde: desde } : {}),
+    };
+  }
+
+  private async carregarAC({ versao, finalizadoEm }: Marca): Promise<Carga<BaseAC>> {
+    const { db, S } = this.deps;
+    const chamados = await lerChamados(db, S);
+    const base = montarBaseAC({
+      chamados, etapas: await lerEtapas(db, S), alvos: await lerAlvos(db, S), criterios: await lerVersoes(db, 'acelerato', S), fluxosProc: await lerFluxosProc(db, S),
+    });
+    EXTRAS_AC.set(base, extrasAC(base, chamados));
+    const cal = await calendarioDaReferencia(db, S, 'acelerato', 'sustentacao');
+    const primeiro = chamados.reduce<number | null>((a, c) => (a === null || (c.aberto_em as Date).getTime() < a ? (c.aberto_em as Date).getTime() : a), null);
+    return { versao, base, finalizadoEm, inicio: primeiro === null ? null : dataIso(primeiro, CALENDARIO_PADRAO), cal };
+  }
+
+  /** Carga de um domínio: reaproveita a base enquanto a marca d'água não muda; recarrega e descarta o cache quando muda. */
+  private async carga(dom: 'businessmap', agora: number): Promise<Carga<ReturnType<typeof montarBaseBM>>>;
+  private async carga(dom: 'acelerato', agora: number): Promise<Carga<BaseAC>>;
+  private async carga(dom: Dom, agora: number): Promise<Carga<unknown>> {
+    const chave = dom;
+    const e = this.cargas.get(chave) ?? { lidoEm: -Infinity, carga: null, atual: null };
+    this.cargas.set(chave, e);
+    if (e.carga !== null) return e.carga;
+    if (e.atual !== null && agora - e.lidoEm < TTL_VERSAO_MS) return e.atual;
+    const pendente = (async (): Promise<Carga<unknown>> => {
+      const marca = await this.marca(dom);
+      if (e.atual !== null && e.atual.versao === marca.versao) return e.atual;
+      this.resultados.delete(chave);
+      this.resultados.delete('ambos');
+      return dom === 'businessmap' ? this.carregarBM(marca) : this.carregarAC(marca);
+    })();
+    e.carga = pendente;
+    try {
+      e.atual = await pendente;
+      e.lidoEm = agora;
+      return e.atual;
+    } finally {
+      e.carga = null;
+    }
+  }
+
+  /** PV1: fonte própria (carga, versão de critério e cache próprios); não lê BusinessMap nem Acelerato. Sem fonte configurada: `sem-pesquisa`. */
+  private async calcularPesquisa(id: MetricaId, dataReferencia: string): Promise<Calculo> {
+    const leitura = this.deps.pesquisa === undefined ? null : await this.deps.pesquisa.ler();
+    const vigentes = (leitura?.base.criterios ?? []).filter((c) => c.data <= dataReferencia)
+      .sort((x, y) => `${x.data}|${x.id}`.localeCompare(`${y.data}|${y.id}`));
+    const versaoCriterio = vigentes.at(-1)?.id ?? '0';
+    const chave = `${id}|${leitura?.versao ?? '0'}|${versaoCriterio}|${dataReferencia}`;
+    let mapa = this.resultados.get('pesquisa');
+    if (mapa === undefined) {
+      mapa = new Map();
+      this.resultados.set('pesquisa', mapa);
+    }
+    const pronto = mapa.get(chave);
+    if (pronto !== undefined) return { resultado: pronto, dataReferencia, versaoCriterio, chave };
+    const ctx: ContextosMetricas = {
+      bm: businessmap.criarContextoBM(BASE_BM_VAZIA, dataReferencia, CALENDARIO_PADRAO),
+      ac: acelerato.criarContextoAC(BASE_AC_VAZIA, dataReferencia, CALENDARIO_PADRAO),
+      ...(leitura === null ? {} : { pesq: pesquisa.criarContextoPesquisa(leitura.base, dataReferencia) }),
+    };
+    const resultado = (calcularMetrica as (i: MetricaId, f: unknown, c: ContextosMetricas) => unknown)(id, {}, ctx);
+    mapa.set(chave, resultado);
+    if (mapa.size > (this.deps.maxResultados ?? MAX_RESULTADOS)) mapa.delete(mapa.keys().next().value as string);
+    return { resultado, dataReferencia, versaoCriterio, chave };
+  }
+
+  /**
+   * Aquecimento (SNO-005): carrega as duas bases em memória e roda uma vez cada métrica de fluxo e de sustentação (filtros
+   * padrão), para que a primeira consulta depois de subir não pague a leitura do banco, a indexação nem a compilação a
+   * quente do código. Chamado antes de a API aceitar requisições. Falha de uma métrica não impede a subida: a classe do erro (sem mensagem) volta
+   * na lista e a consulta real o trata como sempre.
+   */
+  async aquecer(agoraDate: Date, filtrosPadrao: (id: MetricaId) => FiltrosMetrica): Promise<{ metricas: number; falhas: { id: MetricaId; erro: string }[] }> {
+    const agora = agoraDate.getTime();
+    await Promise.all([this.carga('businessmap', agora), this.carga('acelerato', agora)]);
+    const falhas: { id: MetricaId; erro: string }[] = [];
+    let metricas = 0;
+    for (const id of METRICA_IDS) {
+      if (dominioDe(id) === 'pesquisa' || this.semDadoReal(id)) continue;
+      try {
+        await this.calcular(id, filtrosPadrao(id), {}, agoraDate);
+        metricas += 1;
+      } catch (e) {
+        falhas.push({ id, erro: (e as Error).constructor.name });
+      }
+    }
+    return { metricas, falhas };
+  }
+
+  /** `true` = a métrica não tem dado real hoje: fora de `METRICAS_ORIGEM_REAL` e sem o modo mock explícito. */
+  private semDadoReal(id: MetricaId): boolean {
+    return this.deps.modoMock !== true && origemDaMetrica(id) !== 'real';
+  }
+
+  async calcular(id: MetricaId, filtros: FiltrosMetrica, op: OpcoesCalculo, agoraDate: Date): Promise<Calculo> {
+    const agora = agoraDate.getTime();
+    const dom = dominioDe(id);
+    const hoje = dataCivil(agoraDate);
+    if (op.dataReferencia !== undefined && op.dataReferencia > hoje) {
+      throw new AppError('VALIDATION_ERROR', 'Parâmetros inválidos.', 400, [{ caminho: 'dataReferencia', mensagem: 'Data futura.' }]);
+    }
+    // Pedido 060 (P3): o mapa de origem é um portão. Fora dele (e fora do modo mock explícito) nada é lido nem calculado: responde o estado
+    // "sem dado real" com o motivo, sem número.
+    const semDado = (): Calculo => ({ resultado: corpoSemDadoReal(id), dataReferencia: op.dataReferencia ?? hoje, versaoCriterio: '0', chave: `${id}|sem-dado-real`, semDadoReal: true });
+    if (this.semDadoReal(id)) return semDado();
+    const real = this.real;
+    if (dom === 'pesquisa') return this.calcularPesquisa(id, op.dataReferencia ?? hoje);
+    const bm = dom === 'acelerato' ? null : await this.carga('businessmap', agora);
+    const ac = dom === 'businessmap' ? null : await this.carga('acelerato', agora);
+    // Pedido 077 (L5, A14): a tendência do fluxo sem carga inicial com sucesso não tem início de histórico; sem ele não se publica a série.
+    if (id === 'TENDENCIA_FLUXO' && this.deps.modoMock !== true && bm?.historicoDesde === undefined) return semDado();
+    if (ac !== null && ac.base.config.alvos.length === 0 && METRICAS_COM_ALVOS.includes(id)) {
+      // L18 (dono, 15/11, E3.298): na API padrão o S1 sem alvos responde "sem dado real" com o motivo; o 503 fica só no modo mock explícito.
+      if (this.deps.modoMock !== true) return { ...semDado(), resultado: { ...corpoSemDadoReal(id), motivo: MOTIVO_ALVOS_NAO_CARREGADOS }, chave: `${id}|sem-alvos` };
+      throw new AppError('REFERENCIA_AUSENTE', 'Referência não carregada: alvos de prioridade (ref_alvo_prioridade).', 503);
+    }
+    // Pedido 105 (E7.238, S1 B do dono): o S1 mede só a escala P1 a P5; chamado com prioridade e sem `escala_p` (reprojeção pendente) = sem dado real, nada presumido.
+    if (ac !== null && this.deps.modoMock !== true && id === 'S1' && ac.base.chamados.some((c) => c.prioridade !== undefined && c.escala_p === undefined)) {
+      return { ...semDado(), resultado: { ...corpoSemDadoReal(id), motivo: MOTIVO_ESCALA_NAO_PROJETADA }, chave: `${id}|sem-escala-p` };
+    }
+    // Pedido 105 (D2, P1 = B): S5, S6 e S7 valem só para os cinco fluxos do PROC; sem a lista na base real nada é presumido.
+    if (ac !== null && this.deps.modoMock !== true && ac.base.config.fluxos_proc === undefined && METRICAS_COM_FLUXOS_PROC.includes(id)) {
+      return { ...semDado(), resultado: { ...corpoSemDadoReal(id), motivo: MOTIVO_FLUXOS_PROC_NAO_CARREGADOS }, chave: `${id}|sem-fluxos-proc` };
+    }
+    // Data de corte (S-a): a informada (fim do dia) ou a da última coleta bem-sucedida; sem coleta, agora. Os dois domínios da
+    // Visão geral usam o mesmo corte (o mais antigo dos dois: nenhum painel mostra dado além da própria coleta).
+    const corteDe = (c: Carga<unknown> | null): string | null =>
+      c === null ? null : op.dataReferencia !== undefined ? `${op.dataReferencia}T23:59:59-03:00` : isoLocal((c.finalizadoEm ?? agoraDate).getTime());
+    const cortes = [corteDe(bm), corteDe(ac)].filter((x): x is string => x !== null).sort();
+    const corte = cortes[0] as string;
+    const dataReferencia = corte.slice(0, 10);
+    const per = (filtros as Partial<FiltrosFluxo>).periodo;
+    if (per?.tipo === 'custom') {
+      const inicio = (bm ?? ac)?.inicio ?? dataReferencia;
+      if (per.de > per.ate || per.de < inicio || per.ate > dataReferencia) {
+        throw new AppError('PERIODO_FORA_DO_HISTORICO', 'Período fora do histórico.', 422, [{ caminho: 'periodo', mensagem: `Use datas entre ${inicio} e ${dataReferencia}, com de <= ate.` }]);
+      }
+    }
+    const versaoCriterio = await this.versaoCriterio(dataReferencia, agora);
+    const versoes = [bm?.versao, ac?.versao].filter((x): x is string => x !== undefined).join('|');
+    const chave = `${id}|${versoes}|${versaoCriterio}|${dataReferencia}|${normalizar(filtros)}`;
+    const cacheKey = dom === 'ambos' ? 'ambos' : dom;
+    let mapa = this.resultados.get(cacheKey);
+    if (mapa === undefined) {
+      mapa = new Map();
+      this.resultados.set(cacheKey, mapa);
+    }
+    const pronto = mapa.get(chave);
+    if (pronto !== undefined) return { resultado: pronto, dataReferencia, versaoCriterio, chave };
+    const extras = ac === null ? undefined : EXTRAS_AC.get(ac.base);
+    const baseAC = ac === null ? BASE_AC_VAZIA : METRICAS_SEM_AGENTE.includes(id) && extras !== undefined ? extras.semAgenteFora : ac.base;
+    // S8 na fonte real (D-10): o campo dos 90 dias vira a extensão da biblioteca; com o modo mock explícito e extensões mockadas vale o mock.
+    const extReal: ExtensaoAC | undefined = id === 'S8' && (real || this.deps.extensoes === undefined) ? extras?.extensao : undefined;
+    const ctxBM = {
+      ...businessmap.criarContextoBM(bm?.base ?? BASE_BM_VAZIA, corte, bm?.cal ?? CALENDARIO_PADRAO),
+      // Pedido 077 (L3a): só a fonte do BusinessMap entrega o início do histórico (só a TENDENCIA_FLUXO o lê; o contexto do Acelerato nunca o recebe).
+      ...(bm?.historicoDesde !== undefined ? { historicoDesde: bm.historicoDesde } : {}),
+    };
+    const ctx: ContextosMetricas = {
+      bm: ctxBM,
+      ac: acelerato.criarContextoAC(baseAC, corte, ac?.cal ?? CALENDARIO_PADRAO),
+      ...(extReal !== undefined ? { ext: { bm: EXTENSAO_BM_VAZIA, ac: extReal } } : {}),
+      ...(COMPLEMENTARES.has(id) && this.deps.extensoes && !real ? { ext: this.deps.extensoes() } : {}),
+      ...(COM_EXTENSAO_TAMBEM.has(id) && this.deps.extensaoTambem && !real ? { tambem: this.deps.extensaoTambem() } : {}),
+      // Pedido 105 (E7.64): na base real o T11 lê `dim_card` (a regra de chegada é da biblioteca); as outras da extensão seguem sem dado real.
+      ...(id === 'T11' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonais: entradasSazonaisDeCards(ctxBM), dadoReal: true } } : {}),
+    };
+    let resultado = (calcularMetrica as (i: MetricaId, f: unknown, c: ContextosMetricas) => unknown)(id, filtros, ctx);
+    // H-24: o SLE do O3 vem da governança (Q-7c); sem ele na base real o O3 sai com os percentis e a nota "SLE não definido".
+    if (id === 'O3' && real && (bm as NonNullable<typeof bm>).sleDefinido !== true) resultado = { ...(resultado as object), notas: ['sle-nao-definido'] };
+    // Pedido 065 (K-205): com o interruptor desligado a parte de bloqueio do O1 sai `null`, nunca zero (sem nota desde o 9b). Ligado no pedido 075 (lote 6b), o ramo não roda e o corte da série do O1 (abaixo) é o único que anula. Só publicação.
+    if (real && !BLOQUEIOS_COM_DADO_REAL) resultado = semParteDeBloqueio(id, resultado);
+    // Pedido 075, lotes 6a e 6b: com o interruptor ligado, a série do O1 não traz bloqueio antes da data da versão de critério (2026-11-01).
+    if (real) resultado = comCorteDaSerieO1(id, resultado, BLOQUEIOS_COM_DADO_REAL);
+    // Pedido 069, L9-a (K-220): sem a fonte de `prioridade_ajustada_manualmente`, o S3 publica `null` com nota e o S2 a nota da exceção de SLA. Só publicação.
+    if (real && !AJUSTE_PRIORIDADE_COM_FONTE && METRICAS_COM_AJUSTE_DE_PRIORIDADE.includes(id)) resultado = semParteDeAjusteDePrioridade(id, resultado);
+    // Pedido 069 (L9-a) e 077 (L6a): a exceção de SLA por registro posterior segue sem fonte; a nota do S2 e da tendência não depende do ajuste de prioridade.
+    if (real) resultado = comNotaExcecaoSlaSemFonte(id, resultado);
+    // Pedido 105 (D2): notas só de publicação do S5 (Risco de estouro de SLA sem fonte) e do S3 e S7 ("Não" e campo vazio não se separam).
+    if (real) resultado = comNotaAjusteNaoIgualVazio(id, comNotaS5SemRisco(id, resultado));
+    // Pedido 099 (D9): o S12 real sem a fonte da exceção de SLA sai `excecaoSla: null` da biblioteca; aqui só a nota. Só publicação.
+    if (real) resultado = comNotaS12SemFonte(id, resultado);
+    // Pedido 099 (D4, Q-099-5b = A): o S1 real traz a nota de que o primeiro atendimento inclui resposta automática. Só publicação.
+    if (real) resultado = comNotaS1PrimeiroAtendimento(id, resultado);
+    mapa.set(chave, resultado);
+    if (mapa.size > (this.deps.maxResultados ?? MAX_RESULTADOS)) mapa.delete(mapa.keys().next().value as string);
+    return { resultado, dataReferencia, versaoCriterio, chave };
+  }
+}
+
+export type { VersaoCriterio };

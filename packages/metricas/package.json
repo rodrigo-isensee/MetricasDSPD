@@ -1,0 +1,28 @@
+{
+  "name": "@metricas-dspd/metricas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core/index.ts",
+    "./regras": "./src/core/regras.ts",
+    "./coletor": "./src/coletor/index.ts",
+    "./businessmap": "./src/businessmap/index.ts",
+    "./acelerato": "./src/acelerato/index.ts",
+    "./pesquisa": "./src/pesquisa/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "TZ=UTC vitest run",
+    "cobertura": "TZ=UTC vitest run --coverage",
+    "pronto": "pnpm run typecheck && pnpm run cobertura"
+  },
+  "dependencies": {
+    "@metricas-dspd/contratos": "workspace:*"
+  },
+  "devDependencies": {
+    "@metricas-dspd/mock": "workspace:*"
+  }
+}

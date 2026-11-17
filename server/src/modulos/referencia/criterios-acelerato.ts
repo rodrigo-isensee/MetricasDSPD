@@ -1,0 +1,114 @@
+import type { Esquemas } from '../../plataforma/db/esquemas.js';
+import type { Consultavel } from '../../plataforma/db/pool.js';
+
+/**
+ * Versões de critério do Acelerato (T2.6; plano 056 §0 D-7 e D-10; data-model §4): cada mudança de critério de cálculo vira uma linha em
+ * `ref_versao_criterio` (domínio `acelerato`) com a data de vigência e as métricas afetadas, para os gráficos marcarem a quebra. Idempotente
+ * pela `referencia`: registrar de novo não duplica. Escrita em `dspd_core` por quem tem privilégio de referência (o migrador); nunca pelo coletor.
+ */
+export type CriterioAcelerato = { referencia: string; descricao: string; motivo: string; metricas: readonly string[] };
+
+export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
+  {
+    referencia: '056:D-7',
+    descricao: 'Tempo por etapa do Acelerato vem do relógio da ferramenta (tempoSla), não de instantes de entrada e saída',
+    motivo: 'Decisão do dono D-7 (pedido 056): a tabela só traz o total por etapa; exceção à D-3. Afeta S4, S9 e S10.',
+    metricas: ['S4', 'S9', 'S10'],
+  },
+  {
+    referencia: '056:D-10',
+    descricao: 'S8 pelo campo "Este problema já ocorreu nos últimos 90 dias?", denominador = todos os criados',
+    motivo: 'Decisão do dono D-10 (pedido 056): o campo cobre cerca de 2,7% dos chamados, então a taxa subestima. Afeta S8.',
+    metricas: ['S8'],
+  },
+  {
+    referencia: '066:S8-com-resposta',
+    descricao: 'S8 conta só os incidentes com resposta (sim ou não) no campo "Este problema já ocorreu nos últimos 90 dias?"; sem resposta fica fora do denominador e abaixo de 20 não publica',
+    motivo: 'Decisão do dono B (pedido 066, 2026-11-04): com 95% dos incidentes sem resposta, a D-10 (denominador = todos os criados) dava 0%. Substitui o denominador da D-10; a série inteira é recalculada pelo critério novo. Afeta S8.',
+    metricas: ['S8'],
+  },
+  {
+    referencia: '069:L9-b-campos-etapa',
+    descricao: 'Coleta passa a ler, do campo de etapa do Acelerato, os campos da fatia F3 (valor só por domínio; texto livre só como "preenchido")',
+    motivo: 'Pedido 069, lote L9-b (ADR 0023, item 4): o SQL versionado ganha duas consultas e os hashes mudam. Só staging: nenhuma métrica muda neste lote.',
+    metricas: [],
+  },
+  {
+    referencia: '069:L9-c-ordem-fluxo',
+    descricao: 'Campo de etapa do Acelerato repetido em várias etapas: vale o valor preenchido da etapa que vem por último no desenho do fluxo; vazio não apaga',
+    motivo: 'Decisão do dono B (pedido 069, 2026-11-05): a lista de campos da etapa não é cronológica; a posição vem da lista etapa_fluxo (pessoas e dono); etapa fora da lista ou empate deixa o campo nulo com contagem. Afeta S5, S6, S7, S9 e S11.',
+    metricas: ['S5', 'S6', 'S7', 'S9', 'S11'],
+  },
+  {
+    referencia: '105:S11-avaliacao-18b',
+    descricao: 'S11 com dado real: no fluxo do PROC conta o campo "Avaliação de Problema" preenchido; nos fluxos antigo e intermediário, a passagem pela etapa "Causa Raiz"; contorno pelo de-para do motivo de encerramento',
+    motivo: 'Decisão 18b do dono (pedido 099), aplicada pelo fluxo do chamado (pedido 105, D6a). Chamado sem fluxo ou com fluxo múltiplo fica fora e é contado; a conversão em Registro de Problema segue sem dado real. Afeta S11.',
+    metricas: ['S11'],
+  },
+  {
+    referencia: '105:S11-conversao-avaliacao',
+    descricao: 'Conversão do S11 pelo campo "Avaliação de Problema": "Aberto" ÷ avaliações registradas, só nos fluxos do PROC; abaixo de 20 avaliações não publica',
+    motivo: 'Decisão do dono (pedido 105, E7.101, 16/11): conversão pela decisão registrada no chamado, não pelo vínculo com o Registro de Problema. "Não aplicável e com justificativa" fica só no denominador; fluxos antigos ficam fora e são contados. Antes a conversão saía nula. Afeta S11.',
+    metricas: ['S11'],
+  },
+  {
+    referencia: '105:S8-so-respondidos',
+    descricao: 'S8 conta só os incidentes com o campo "Este problema já ocorreu nos últimos 90 dias?" respondido (sim ou não); sem resposta sai do denominador e é contado no cartão; abaixo de 20 respondidos não publica',
+    motivo: 'Decisão A do dono (pedido 105, S8, 16/11): substitui a D-10 (sem resposta = não reincidente). Hoje 195 incidentes, 186 sem resposta, 9 "não". Campo novo e opcional semResposta no contrato. Afeta S8.',
+    metricas: ['S8'],
+  },
+  {
+    referencia: '105:EI_SUST',
+    descricao: 'EI_SUST com dado real pelo tempo por etapa: cliente = soma do tempo das etapas, fora as finais; time = cliente menos as esperas da D5a e a fila inicial; etapas não decididas contadas',
+    motivo: 'Decisões do dono (pedido 105, E7.243): P-EI-1 B (time = total menos as esperas da D5a, as que pausam o SLA do S1), P-EI-2 A (Concluído, Encerramento, Causa Raiz e Revisão fora das duas visões, contadas); suposição P-EI-3 (a fila inicial conta como espera invisível). Antes a métrica não era publicada. Afeta EI_SUST.',
+    metricas: ['EI_SUST'],
+  },
+  {
+    referencia: '105:S1-escala-p',
+    descricao: 'S1 mede só os chamados da escala P1 a P5 da matriz; chamados de outras escalas (DSPD-*, SSSC-*, prazos próprios) e sem prazo ficam fora e são contados',
+    motivo: 'Decisão B do dono (pedido 105, E7.238, 16/11): a escala P1 a P5 cobre só 174 chamados; mais de 4.600 usam escalas com prazos próprios. Antes o S1 media todos contra os alvos da matriz. Afeta S1.',
+    metricas: ['S1'],
+  },
+  {
+    referencia: '105:S1-pausa-validacao',
+    descricao: 'S1 pausa o relógio de SLA na etapa "Aguardando Validação": a comparação da etapa passa a ignorar caixa, espaços e acentos; a lista de etapas que pausam não muda',
+    motivo: 'K-389 (A3 do review do EI_SUST, pedido 105, E7.412): a comparação era de caixa exata e a etapa real é "Aguardando Validação", então o SLA não pausava nela. Os chamados que passaram por essa etapa têm o tempo de SLA do S1 recalculado. Afeta S1.',
+    metricas: ['S1'],
+  },
+];
+
+/**
+ * K-308 (ADR 0027, item 7.2; Decisão 25a do dono, pedido 099): etapas sintéticas D-7 montadas com o dia útil de 8 h 48 da Sustentação. Fica FORA de
+ * `CRITERIOS_ACELERATO` de propósito: quem a grava é só o comando `ac:reprojetar-etapas`, na mesma transação da reprojeção, para a marca T2.6 nunca
+ * aparecer num dia em que os intervalos ainda são os de 8 h. A `056:D-7` continua gravada; esta soma uma marca.
+ */
+export const REFERENCIA_D7_528 = '099:D-7-528';
+export const CRITERIO_D7_528: CriterioAcelerato = {
+  referencia: REFERENCIA_D7_528,
+  descricao: 'Etapas sintéticas D-7 montadas com o dia útil de 8 h 48 da Sustentação (o mesmo da medição); o tempo de cada etapa volta a ser o total do Acelerato',
+  motivo: 'Decisão 25a do dono (pedido 099, K-308): desde a Decisão 13 o intervalo era montado em 8 h e medido em 8 h 48. A série inteira é reprojetada pelo critério novo.',
+  metricas: ['S1', 'S4', 'S9', 'S10', 'EI_SUST'],
+};
+
+/** Grava o critério se a `referencia` ainda não existe no domínio `acelerato`. Devolve se gravou agora. */
+async function registrarCriterio(db: Consultavel, S: Esquemas, c: CriterioAcelerato, vigenteDesde: string, agora: Date): Promise<boolean> {
+  const existe = await db.query(`SELECT 1 FROM ${S.core}.ref_versao_criterio WHERE dominio = 'acelerato' AND referencia = $1`, [c.referencia]);
+  if (existe.rows.length > 0) return false;
+  const r = await db.query<{ versao_id: string }>(
+    `INSERT INTO ${S.core}.ref_versao_criterio (vigente_desde, dominio, descricao, motivo, referencia, registrado_em)
+     VALUES ($1, 'acelerato', $2, $3, $4, $5) RETURNING versao_id`, [vigenteDesde, c.descricao, c.motivo, c.referencia, agora.toISOString()]);
+  const id = r.rows[0]!.versao_id;
+  for (const m of c.metricas) await db.query(`INSERT INTO ${S.core}.ref_versao_criterio_metrica (versao_id, metrica_id) VALUES ($1, $2)`, [id, m]);
+  return true;
+}
+
+/** Registra as que faltam, com a data civil `vigenteDesde` (AAAA-MM-DD). Devolve as referências gravadas agora. */
+export async function registrarCriteriosAcelerato(db: Consultavel, S: Esquemas, vigenteDesde: string, agora: Date): Promise<string[]> {
+  const gravadas: string[] = [];
+  for (const c of CRITERIOS_ACELERATO) if (await registrarCriterio(db, S, c, vigenteDesde, agora)) gravadas.push(c.referencia);
+  return gravadas;
+}
+
+/** Registra a `099:D-7-528` (só o comando de reprojeção chama). Idempotente. Devolve se gravou agora. */
+export const registrarCriterioD7528 = (db: Consultavel, S: Esquemas, vigenteDesde: string, agora: Date): Promise<boolean> =>
+  registrarCriterio(db, S, CRITERIO_D7_528, vigenteDesde, agora);

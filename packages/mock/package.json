@@ -1,0 +1,20 @@
+{
+  "name": "@metricas-dspd/mock",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "TZ=UTC vitest run",
+    "cobertura": "TZ=UTC vitest run --coverage",
+    "pronto": "pnpm run typecheck && pnpm run cobertura"
+  },
+  "dependencies": {
+    "@metricas-dspd/contratos": "workspace:*",
+    "@metricas-dspd/metricas": "workspace:*"
+  }
+}

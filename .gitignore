@@ -1,0 +1,35 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+!.env.homolog.example
+*.log
+.DS_Store
+
+# Claude Code: preferências locais de cada pessoa
+.claude/settings.local.json
+
+# Playwright
+e2e/test-results/
+e2e/playwright-report/
+e2e/.auth/
+
+# Builds alternativos
+dist-*/
+
+# Lixo do Lighthouse no WSL
+e2e/C:*
+
+# Backups do banco (dado real): segunda barreira além de DSPD_BACKUP_DIR fora do repositório
+*.dump
+ultimo-backup-ok
+.forge/run/
+
+# Evidencias gravadas pela E2E fora de execucao de QA (E2E_EVIDENCIAS=qa grava na pasta versionada)
+e2e/evidencias-local/
+
+# Saida do comando de consultas de leitura (098 e 099): fica fora do repositorio
+consultas-098-099-*.txt

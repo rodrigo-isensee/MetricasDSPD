@@ -1,0 +1,323 @@
+# Contrato da métrica EI_FL1
+
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL1. Público: time (back-end, front-end, QA). Revisão: 2026-11-16.
+
+<!-- gerado:inicio -->
+Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
+
+## Rota
+
+`GET /api/v1/metricas/EI_FL1` (contrato completo de erros, cabeçalhos e cache: [http.md](../http.md); OpenAPI: [openapi.json](../../api/openapi.json)).
+
+| Parâmetro | Tipo | Obrigatório | Detalhe |
+|---|---|---|---|
+| `equipe` | string | não |  |
+| `setor` | string | não |  |
+| `tipo` | string | não |  |
+| `sistema` | string | não |  |
+| `periodo` | string | não | valores: 4s, 12s, 6m, 12m, custom; padrão: 12s |
+| `de` | string | não | formato: date |
+| `ate` | string | não | formato: date |
+| `dataReferencia` | string | não | formato: date |
+| `page` | integer | não |  |
+| `pageSize` | integer | não |  |
+
+## Filtros
+
+- Atuam nesta métrica: equipe, sistema, periodo.
+- Não atuam: tipo.
+
+## Regras de cálculo
+
+| Campo | Valor |
+|---|---|
+| Domínio | businessmap |
+| Granularidade | story |
+| Segmentação permitida | tipo |
+| Ordem | temporal |
+| Inclui arquivados | true |
+| Mínimo de amostra | 20 itens por classe |
+| Partes sob mínimo | mediana |
+| Referência no briefing | T3.4; 06 EI; Q4 |
+| Status | ok |
+
+## Cartões que usam a métrica
+
+- Painel `operacional`, seção `espera-invisivel`: Espera invisível · Operacional (`ei-fl1`).
+
+## Schema do resultado
+
+JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.EI_FL1`); a fotografia versionada usada no teste de compatibilidade está em [`../snapshots/resultados/EI_FL1.json`](../snapshots/resultados/EI_FL1.json).
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "base": {
+      "type": "object",
+      "properties": {
+        "n": {"type":"number"},
+        "unidade": {"type":"string"},
+        "janela": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "inicio": {"type":"string"},
+                "fim": {"type":"string"},
+                "unidade": {"type":"string","enum":["semanas","meses"]},
+                "quantidade": {"type":"number"}
+              },
+              "required": ["inicio","fim"],
+              "additionalProperties": false
+            },
+            {"type":"null"}
+          ]
+        },
+        "complemento": {
+          "type": "object",
+          "properties": {"n":{"type":"number"},"unidade":{"type":"string"}},
+          "required": ["n","unidade"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["n","unidade","janela"],
+      "additionalProperties": false
+    },
+    "criterios": {
+      "type": "object",
+      "properties": {
+        "serie": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"id":{"type":"string"},"data":{"type":"string"},"descricao":{"type":"string"}},
+            "required": ["id","data","descricao"],
+            "additionalProperties": false
+          }
+        },
+        "janela": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"id":{"type":"string"},"data":{"type":"string"},"descricao":{"type":"string"}},
+            "required": ["id","data","descricao"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["serie","janela"],
+      "additionalProperties": false
+    },
+    "nivel": {"type":"string","enum":["FL1","FL2","FL3","SUST"]},
+    "fonte": {"type":"string","enum":["BusinessMap","Acelerato"]},
+    "granularidade": {"type":"string","enum":["demanda","frente","projeto","chamado"]},
+    "unidade": {"type":"string","enum":["dias-uteis","horas-uteis"]},
+    "janelaPercentis": {
+      "type": "object",
+      "properties": {
+        "inicio": {"type":"string"},
+        "fim": {"type":"string"},
+        "unidade": {"type":"string","enum":["semanas","meses"]},
+        "quantidade": {"type":"number"}
+      },
+      "required": ["inicio","fim","unidade","quantidade"],
+      "additionalProperties": false
+    },
+    "segmentoPor": {"anyOf":[{"type":"string","enum":["tipo","prioridade"]},{"type":"null"}]},
+    "segmentos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chave": {"type":["string","null"]},
+          "rotulo": {"type":["string","null"]},
+          "n": {"type":"number"},
+          "estatistica": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "status": {"type":"string","const":"ok"},
+                  "n": {"type":"integer","minimum":20,"maximum":9007199254740991},
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "cliente": {"type":"number"},
+                      "time": {"type":"number"},
+                      "indicePct": {"type":"number"},
+                      "acimaDe50": {"type":"boolean"}
+                    },
+                    "required": ["cliente","time","indicePct","acimaDe50"],
+                    "additionalProperties": false
+                  },
+                  "janela": {
+                    "type": "object",
+                    "properties": {
+                      "inicio": {"type":"string"},
+                      "fim": {"type":"string"},
+                      "unidade": {"type":"string","enum":["semanas","meses"]},
+                      "quantidade": {"type":"number"}
+                    },
+                    "required": ["inicio","fim"],
+                    "additionalProperties": false
+                  }
+                },
+                "required": ["status","n","valor","janela"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {"type":"string","const":"insuficiente"},
+                  "n": {"type":"integer","minimum":-9007199254740991,"maximum":19},
+                  "minimo": {"type":"number","const":20},
+                  "janela": {
+                    "type": "object",
+                    "properties": {
+                      "inicio": {"type":"string"},
+                      "fim": {"type":"string"},
+                      "unidade": {"type":"string","enum":["semanas","meses"]},
+                      "quantidade": {"type":"number"}
+                    },
+                    "required": ["inicio","fim"],
+                    "additionalProperties": false
+                  }
+                },
+                "required": ["status","n","minimo","janela"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "serie": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mes": {"type":"string"},
+                "n": {"type":"number"},
+                "cliente": {"type":["number","null"]},
+                "time": {"type":["number","null"]},
+                "indicePct": {"type":["number","null"]}
+              },
+              "required": ["mes","n","cliente","time","indicePct"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["chave","rotulo","n","estatistica","serie"],
+        "additionalProperties": false
+      }
+    },
+    "composicao": {
+      "type": "object",
+      "properties": {
+        "chamados": {"type":"number"},
+        "semEtapas": {"type":"number"},
+        "filaInicial": {
+          "type": "object",
+          "properties": {"chamados":{"type":"number"},"horasUteis":{"type":"number"}},
+          "required": ["chamados","horasUteis"],
+          "additionalProperties": false
+        },
+        "finais": {
+          "type": "object",
+          "properties": {"chamados":{"type":"number"},"horasUteis":{"type":"number"}},
+          "required": ["chamados","horasUteis"],
+          "additionalProperties": false
+        },
+        "naoDecididas": {
+          "type": "object",
+          "properties": {
+            "chamados": {"type":"number"},
+            "horasUteis": {"type":"number"},
+            "etapas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "etapa": {"type":"string"},
+                  "chamados": {"type":"number"},
+                  "horasUteis": {"type":"number"}
+                },
+                "required": ["etapa","chamados","horasUteis"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["chamados","horasUteis","etapas"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["chamados","semEtapas","filaInicial","finais","naoDecididas"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "base",
+    "criterios",
+    "nivel",
+    "fonte",
+    "granularidade",
+    "unidade",
+    "janelaPercentis",
+    "segmentoPor",
+    "segmentos"
+  ],
+  "additionalProperties": false
+}
+```
+
+## Exemplo de resposta
+
+Resultado da base fictícia determinística (semente padrão), validado pelo schema acima. Listas com mais de 2 itens aparecem truncadas.
+
+```json
+{
+  "base": {
+    "n": 602,
+    "unidade": "demandas",
+    "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
+  },
+  "criterios": {"serie":[],"janela":[]},
+  "nivel": "FL1",
+  "fonte": "BusinessMap",
+  "granularidade": "demanda",
+  "unidade": "dias-uteis",
+  "janelaPercentis": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12},
+  "segmentoPor": "tipo",
+  "segmentos": [
+    {
+      "chave": "incidente",
+      "rotulo": "Incidente",
+      "n": 80,
+      "estatistica": {
+        "status": "ok",
+        "n": 80,
+        "valor": {"cliente":2.46,"time":1.93,"indicePct":21.71,"acimaDe50":false},
+        "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
+      },
+      "serie": [
+        {"mes":"2026-08","n":79,"cliente":2.42,"time":2,"indicePct":17.39},
+        {"mes":"2026-09","n":75,"cliente":2.26,"time":1.86,"indicePct":17.77}
+      ]
+    },
+    {
+      "chave": "requisicao",
+      "rotulo": "Requisição",
+      "n": 74,
+      "estatistica": {
+        "status": "ok",
+        "n": 74,
+        "valor": {"cliente":8.77,"time":3.35,"indicePct":61.76,"acimaDe50":true},
+        "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
+      },
+      "serie": [
+        {"mes":"2026-08","n":99,"cliente":7.77,"time":3.29,"indicePct":57.6},
+        {"mes":"2026-09","n":86,"cliente":8.33,"time":3.37,"indicePct":59.57}
+      ]
+    }
+  ]
+}
+```
+<!-- gerado:fim -->

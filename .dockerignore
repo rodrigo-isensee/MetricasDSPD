@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/dist-*
+**/coverage
+.git
+.env
+.env.*
+!.env.example
+e2e/test-results
+e2e/playwright-report
+docs/*
+!docs/architecture
+docs/architecture/*
+!docs/architecture/fontes
+.claude
