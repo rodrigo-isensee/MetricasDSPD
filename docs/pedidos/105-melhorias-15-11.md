@@ -1664,3 +1664,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 23:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-186.md 82cd5673e192c401b069848c7a4957119c4b1cd2305202548232452eacfaa9d6
 - 2026-11-16 23:08: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-38.md 4a9c882fd0949033f9e0406d45ddf9ff53bc90e03019ce95e173fde7e15ee686
 - 2026-11-16 23:08: S1: o assistente resolveu o conflito com o #517 (fb20f3fb, só server/package.json com os três scripts); review e devops revalidam (E7.425, E7.426).
+- 2026-11-16 23:12: S1: review (c7872c7a) e devops (34ad0fbf) revalidaram a junção do package.json no head fb20f3fb; #516 liberado (fila158). Texto do roteiro (S1 ainda não está na develop) vira ajuste do devops depois do merge.
