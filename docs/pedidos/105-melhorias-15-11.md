@@ -685,6 +685,10 @@
 - E7.520 (react-frontend): volta do T3: marcas próprias para Habilitador e Trabalho de produto em ORDEM_TIPOS (tema.ts) com teste de unicidade; frase no lugar do gráfico vazio do T3; "% das entregas" e "Entregas" no T3.
 - E7.521 (tech-lead): instalar as dependências na worktree 077 e enviar o parecer de devops do T3, já commitado lá.
 - E7.522 (node-backend): volta única do T3 (review e UX; absorve a E7.520).
+- E7.523 (tech-lead): revalidação do review do T3 (delta da volta).
+- E7.524 (qa-engineer): revalidação do QA do T3 (delta da volta).
+- E7.525 (security-engineer): revalidação da segurança do T3 (delta da volta).
+- E7.526 (ux-designer): revalidação da UX do T3 (delta da volta).
 
 ## Decisões
 
@@ -2016,3 +2020,8 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 13:19: PRs #543, #544 e #545 UNSTABLE por jobs de testes e e2e cancelados (concorrência entre runs, não falha de teste). Pedido ao assistente rodar de novo um por vez (fila217).
 - 2026-11-17 13:27: Assistente (fila219): não é concorrência, é tempo esgotado no CI: 'testes' estoura 15 min no passo de cobertura e 'e2e-parte (2/2)' estoura 30 min (antes 7 a 11 e 16 a 18 min), até no #544 só de docs; último CI verde da develop 808a163c. Fila de merge segurada. Diagnóstico só de leitura dos logs em curso.
 - 2026-11-17 13:30: Diagnóstico do CI (Explore, só leitura): nenhum teste pendurado; runner lento ou disputado (~20 CIs em 5 branches em 1h45, 35 min de fila, typecheck 1,8x mais lento); cobertura (9 min de 15) e e2e 2/2 (16-18 de 30) já estavam perto do teto. Pedido ao assistente (fila220): cancelar runs superados, rodar o #545 sozinho com a fila vazia e seguir um por vez; se estourar com a fila vazia, levo ao dono subir o timeout. Seguro pushes onde der.
+- 2026-11-17 13:30: T3 volta única entregue (15ae9f40; pronto rc=0; web 1911 com asyncUtilTimeout 5000): marcas próprias para Habilitador e Trabalho de produto com teste de unicidade; frase no gráfico vazio; '% das entregas'; afeta corrigido (mais O20, que usa o filtro Tipo) com teste derivado de APLICABILIDADE_FLUXO. Os dois do QA (teste de Iniciativa, 'Dívida técnica' no changelog) não entraram. parecer delta: devops sem mudança; review, QA, segurança e UX revalidam (E7.523 a E7.526).
+- 2026-11-17 13:32: brief selado docs/briefs/105-melhorias-15-11-ux-designer-41.md 8e028d7c4b4e7879ca745bb91b9fa13be21554dec39709f25d67a3edcc3ceaff
+- 2026-11-17 13:33: brief selado docs/briefs/105-melhorias-15-11-tech-lead-214.md fc59eeeb74542d94a85556a4ffe252db7637dcb7cc620c2fd5d245b1f96d4a22
+- 2026-11-17 13:33: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-138.md 1909f29fee2f85b56605042a637bfed489373b6ec227fe67cc76961967c5a4ff
+- 2026-11-17 13:33: brief selado docs/briefs/105-melhorias-15-11-security-engineer-51.md a4cdbb616cbdd5fa984a912dc2cf66a1b9a14c4bacd6bc7d66f1b8ba25c82e6a
