@@ -1818,3 +1818,5 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 06:37: K-400 volta 1 entregue (288a04d7, pronto rc=0; conferida): S5, S6, S7 e S11 só passam a nota com n > 0; teste com 4 casos novos (falham sem a correção). Revalidação do review e do QA pelo delta (E7.473, E7.474); o achado da UX é o que a volta corrige.
 - 2026-11-17 06:38: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-128.md bbd67849d36a4281c028439df4ed7bafe1f988658688562c45cf7caca81d50fb
 - 2026-11-17 06:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-201.md 59592d8bb0c99481203b3c47eba6db1372ed358ea20e75664f959b84709deb59
+- 2026-11-17 06:40: K-400: review revalidado aprovado (11265a3e, com o parecer de UX; mutante S5 morto). Falta a revalidação do QA.
+- 2026-11-17 06:41: K-400: QA revalidado aprovado (6566e8d8; vermelho 4 falham sem a correção; bug 105-001 fechado). Review, QA e UX aprovados; merge na develop com o assistente (fila185).
