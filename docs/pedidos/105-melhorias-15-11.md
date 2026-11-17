@@ -699,6 +699,10 @@
 - E7.534 (tech-lead): review do aumento do timeout do CI.
 - E7.535 (devops-engineer): parecer de devops do aumento do timeout do CI (outra instância).
 - E7.536 (node-backend): T8, sprint no período pela conclusão (decisão 2 = A).
+- E7.537 (tech-lead): revalidação do review do T8.
+- E7.538 (qa-engineer): revalidação do QA do T8.
+- E7.539 (security-engineer): revalidação da segurança do T8.
+- E7.540 (ux-designer): revalidação da UX do T8.
 
 ## Decisões
 
@@ -2065,3 +2069,8 @@ DECISÃO DO DONO (2026-11-17 15:52): "faca suas recomendacoes" · atributos: con
 - 2026-11-17 15:54: brief selado docs/briefs/105-melhorias-15-11-node-backend-105.md 15cb869558dd67fac63513c71b626931f5869b4ee76acaa7f70a0e97c4907d11
 - 2026-11-17 15:55: CI timeout: review aprovou (e52bc202). Falta o devops. T8 E7.536 (sprint no período pela conclusão) disparado.
 - 2026-11-17 15:55: CI timeout: devops aprovou (c08a69de; recomendados: particionar se passar de ~20 e ~35 min; minutos por PR sobem de 75 para 115 no pior caso). Liberado ao assistente como primeiro da fila (fila226); depois update-branch nos #545, #543, #544 e o T3.
+- 2026-11-17 16:18: T8 E7.536 entregue (7c403716): sprint entra no período pela conclusão (first_end), recorte antes de semDatas e acimaDoTeto, sem first_end não conta; teste de 12 semanas; regra na versão de critério e no changelog. A regra antes era sobreposição; o T15 (que extraiu sprintsDoRecorte na branch dele) terá de trazer esta. Revalidação de review, QA, segurança e UX (E7.537 a E7.540); devops sem mudança no domínio.
+- 2026-11-17 16:20: brief selado docs/briefs/105-melhorias-15-11-ux-designer-43.md 4349a15020d412aa790d09214608192ab369f68f2e0431a725ed03347fff79e2
+- 2026-11-17 16:21: brief selado docs/briefs/105-melhorias-15-11-tech-lead-217.md cdf553078cb0eccd1b07ad125e2caa5a117e24ab4e7ecd52a637a4f4b4d5280b
+- 2026-11-17 16:21: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-140.md 06972a11c1d01d196595c0dd893cc83cadaf094e28ee7da662396f5b3686ff0d
+- 2026-11-17 16:21: brief selado docs/briefs/105-melhorias-15-11-security-engineer-53.md 6c71d0a98f1cd50ec7141cee4961469e0d4c546c5243b98591802e0c16ef39a8
