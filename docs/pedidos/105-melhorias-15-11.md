@@ -611,6 +611,7 @@
 - E7.446 (node-backend): K-385: limite de 3000 do texto regra do domínio do BusinessMap e mensagem de erro.
 - E7.447 (tech-lead): tech-lead do K-385.
 - E7.448 (qa-engineer): qa-engineer do K-385.
+- E7.449 (node-backend): K-375: T7 no caminho de reserva (BASE_BM_VAZIA) com limite de frentes "não definido" (null), não 0.
 
 ## Decisões
 
@@ -1737,3 +1738,5 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 03:07: K-385: QA aprovou (0 bugs, vermelho provado), parecer 33c3d88e; recomendado A1: mover a entrada do CHANGELOG.md para changelog.d. Aguardando o review.
 - 2026-11-17 03:08: K-385: review aprovou (parecer cee3c6e5, head 2dd2cf29); A1 (fragmento em changelog.d) fica recomendado, a praticas §9 aceita a entrada direta até a próxima promoção. Merge na develop pelo assistente.
 - 2026-11-17 04:38: K-385 mesclado na develop pelo assistente: #526 d65624e7. Ordem do dono (04:40, pelo assistente): seguir com todas as Táticas na fila normal; homolog e main só com o dono acordado.
+- 2026-11-17 04:42: Inventário das Táticas (Explore, develop d65624e7): prontas T1, T4, T6 (na tela Complementares), T9; parciais esperando o dono T2 (D-T2, SLE), T3 (pergunta 5 da proposta-t3), T7 (limite de frentes), T8 (D-T8 e coleta de sprints); T5 bloqueada por dado (WS1). Lista ao assistente em fila177. Anda agora: K-375 (T7).
+- 2026-11-17 04:44: brief selado docs/briefs/105-melhorias-15-11-node-backend-92.md 7a3cbfdc04844a4c792154bc186255655b1b083249bba1820e6f992dbae1b3b4
