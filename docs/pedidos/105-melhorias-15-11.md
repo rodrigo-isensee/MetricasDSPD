@@ -672,6 +672,7 @@
 - E7.507 (ux-designer): revisão de UX do T7 sem limite.
 - E7.508 (react-frontend): volta do T7 sem limite: tirar o indicador "sem limite" repetido e trocar o rótulo para "frentes em andamento" (UX e review).
 - E7.509 (qa-engineer): revalidação do QA do T2 com os prazos aprovados (delta da volta, CT-1).
+- E7.510 (tech-lead): trazer a develop por merge na branch dos prazos do T2 e resolver os 4 conflitos herdados do K-214 pelo lado da branch onde ela só acrescenta.
 
 ## Decisões
 
@@ -1963,3 +1964,5 @@ DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forg
 - 2026-11-17 11:45: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-135.md 78facec78c7ea2627342fe3cf8ef6bbaa75c5e62968673b2ea7cb0eb701c0693
 - 2026-11-17 11:46: T2 prazos volta entregue (52339d11): CT-1 espera os 4 prazos e nenhuma duplicação; test:pg 357 verdes. Conferência: só escopo (server/package.json da base). parecer delta do review: só o teste do QA. Revalidação do QA (E7.509).
 - 2026-11-17 11:53: T2 prazos: QA revalidado aprovado (6ef8fdda; test:pg 357 verdes; A1 fechado). Merge na develop com o assistente pela regra 27a (fila210). Depois: devops cita o passo bm:ref-sync-sle no roteiro da VM.
+- 2026-11-17 11:55: #543 (T2 prazos) DIRTY: 4 conflitos herdados do K-214 (squash no #541): businessmap-sle.json, server.md, qa-sle-pg.pg.test.ts, sle-businessmap.test.ts. Tech-lead traz a develop (E7.510).
+- 2026-11-17 11:56: brief selado docs/briefs/105-melhorias-15-11-tech-lead-209.md 6f27e0e88555628d44d9338630485eba3cf9f99c4d4b152460f6a8da9695a51d
