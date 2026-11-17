@@ -556,6 +556,10 @@
 - E7.391 (tech-lead): tech-lead da fila de duas vagas.
 - E7.392 (qa-engineer): qa-engineer da fila de duas vagas.
 - E7.393 (devops-engineer): devops-engineer da fila de duas vagas.
+- E7.394 (tech-lead): abrir o PR de feature/105-s1-escala-p1-p5.
+- E7.395 (tech-lead): abrir o PR de fix/105-gerador-sql-seguro.
+- E7.396 (devops-engineer): parecer de devops de feature/105-s1-escala-p1-p5.
+- E7.397 (devops-engineer): parecer de devops de fix/105-gerador-sql-seguro.
 
 ## Decisões
 
@@ -1565,3 +1569,6 @@ DECISÃO DO DONO (2026-11-16 21:07): Fontes para a pasta C:\Users\rodrigo.isense
 - 2026-11-16 21:10: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-107.md 20cbb24c51f73fd5daff4b945b2a28355725e403294b6fc71b9fee8420a94d7f
 - 2026-11-16 21:10: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-31.md 26349b1bf0049494bb42d54f4990a3f44f5cef64b41d072114a66ee96a7b7905
 - 2026-11-16 21:10: S1: review revalidado aprovado (e00c669e); os três portões aprovados no head 07cfc675; PR com o tech-lead e merge com o assistente (fila138). K-394: review (d09593d3) e segurança (27cb0fd1) aprovados no head 54a2c06e; falta o QA. Duas vagas: volta entregue (0813ca6d); review, QA e devops revalidam.
+- 2026-11-16 21:13: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-32.md 0567b8dfc98c186ddd88408cee4020dba5f256355d3050c8fd46a29bc2dea5f1
+- 2026-11-16 21:13: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-33.md 8a67587d314cde3ab80f9b50c824bebea3cfa9045995693fa4024bdac92154dc
+- 2026-11-16 21:13: K-391 (review 43815455, QA a9b2debb) e duas vagas (review 81279fed, QA dd9ff807, devops 521cf334) aprovados; PR e merge com o assistente (fila139), por causa da trava do hook (escopo, regra 27a). S1 e K-394: falta o parecer de devops (E7.396, E7.397).
