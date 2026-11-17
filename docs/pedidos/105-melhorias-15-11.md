@@ -747,6 +747,7 @@
 - E7.582 (tech-lead): revalidação do review do T15 (add0e640).
 - E7.583 (ux-designer): revalidação da UX do T15 (add0e640).
 - E7.584 (qa-engineer): K-413, tirar a lista SLUGS sem uso de e2e/fixtures/constantes.ts.
+- E7.585 (tech-lead): review do K-413 (classe T).
 
 ## Decisões
 
@@ -2204,3 +2205,6 @@ PERGUNTA AO DONO (2026-11-17 19:24): "PERGUNTA: o GitHub parou de rodar o CI (de
 - 2026-11-17 19:08: E7.581 review aprovou o e2e de filtros (5cd315ec); liberado ao assistente para mesclar primeiro (fila248, head e81e514b). E7.583 UX revalidou o T15: aprovado. K-412 e K-413 abertos (recomendados).
 - 2026-11-17 19:10: E7.582 review revalidou o T15: aprovado (add0e640; pareceres em 452ef8b5). T15 liberado ao assistente para depois do T8 (fila249). K-414 aberto (teste da frase).
 - 2026-11-17 19:14: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-148.md 88a50fb70b661884028a7a138c2796ed85d47330ffd822c4c0cfc282d7b1ca6d
+- 2026-11-17 19:24: entrega conferida 90531d9b6928188b32daaa0fe451814bb2b3cea6
+- 2026-11-17 19:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-235.md bcd724f5e6e730152bd078625163c685342f843af9d46671b27280dbbab7a757
+- 2026-11-17 19:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-235.md 862fccae7dffeab12ef34a85fc8b33db41671df785ad033f1fd9f0e4f2779486
