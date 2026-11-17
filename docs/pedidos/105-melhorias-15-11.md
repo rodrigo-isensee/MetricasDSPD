@@ -587,6 +587,8 @@
 - E7.422 (qa-engineer): qa-engineer: revalida o S1 depois da junção.
 - E7.423 (security-engineer): security-engineer: revalida o S1 depois da junção.
 - E7.424 (devops-engineer): devops-engineer: revalida o S1 depois da junção.
+- E7.425 (tech-lead): tech-lead: revalida o S1 depois da junção.
+- E7.426 (devops-engineer): devops-engineer: revalida o S1 depois da junção.
 
 ## Decisões
 
@@ -1658,3 +1660,7 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 23:00: S1: conflito com o EI_SUST resolvido (549dfd8b, pronto rc=0, entrega conferida); os quatro portões revalidam a junção (E7.421 a E7.424).
 - 2026-11-16 23:00: K-389 entregue (0d03649c): pausaOSla compara sem caixa nem acento; critério 105:S1-pausa-validacao. Também mexe em criterios-acelerato.ts: integra a develop e passa pelos portões depois que o S1 entrar, para não revalidar duas vezes (próxima versão).
 - 2026-11-16 23:05: S1: os quatro portões revalidaram a junção no head 549dfd8b; #516 liberado ao assistente (fila155).
+- 2026-11-16 23:05: #517 (vm:preparar) mesclado. #516 (S1) DIRTY só em server/package.json (scripts dos dois lados); o assistente resolve, review e devops revalidam a junção.
+- 2026-11-16 23:07: brief selado docs/briefs/105-melhorias-15-11-tech-lead-186.md 82cd5673e192c401b069848c7a4957119c4b1cd2305202548232452eacfaa9d6
+- 2026-11-16 23:08: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-38.md 4a9c882fd0949033f9e0406d45ddf9ff53bc90e03019ce95e173fde7e15ee686
+- 2026-11-16 23:08: S1: o assistente resolveu o conflito com o #517 (fb20f3fb, só server/package.json com os três scripts); review e devops revalidam (E7.425, E7.426).
