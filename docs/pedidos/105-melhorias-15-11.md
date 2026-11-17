@@ -762,6 +762,7 @@
 - E7.597 (devops-engineer): parecer de devops do CI econômico.
 - E7.598 (security-engineer): parecer de segurança do CI econômico.
 - E7.599 (tech-lead): prova local do lote (opção C do dono): develop mais os 10 PRs aprovados, pronto e e2e completos.
+- E7.600 (tech-lead): review do K-415 (00663887), classe T.
 
 ## Decisões
 
@@ -2244,3 +2245,4 @@ DECISÃO DO DONO (2026-11-17 20:10): Resposta à pergunta B/C com o CI do GitHub
 - 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-security-engineer-55.md f39423a1831b1d7ee1ef952f41bbfa4b9d6554d8dd0b2f80b942cd6bdede86b7
 - 2026-11-17 20:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-62.md a18e9aca2c200a396716a6abbf6464d481fe5b206fd0011a1db9f82bc0a667ab
 - 2026-11-17 20:11: brief selado docs/briefs/105-melhorias-15-11-tech-lead-239.md 55f74169ae7df6a50418076dc7060364bbd1cf7afaaed6c34d48dafd5970a717
+- 2026-11-17 20:20: brief selado docs/briefs/105-melhorias-15-11-tech-lead-240.md fa13a2574afe4b1865744df195c4a4a9755729ff98460a1daf57ecc76596187d
