@@ -625,6 +625,7 @@
 - E7.460 (qa-engineer): QA do K-378.
 - E7.461 (ux-designer): revisão de UX do K-378.
 - E7.462 (tech-lead): commitar na branch do K-378 o parecer de UX gravado sem commit.
+- E7.463 (react-frontend): K-399: O25 com o aviso de preenchimento no cartão vazio (complementoVazio).
 
 ## Decisões
 
@@ -1781,3 +1782,4 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:29: K-378: QA aprovou (5b157a48, head 81719160; 0 bugs, vermelho 2 falham com a base). Falta só commitar o parecer de UX (E7.462, tech-lead).
 - 2026-11-17 05:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-197.md e6112b79192bbc151a7267d960632257884fd57725b976c7d6c93c01ddc1e3c4
 - 2026-11-17 05:30: K-378: parecer de UX commitado (d4b30a0b). Review, QA e UX aprovados; merge na develop com o assistente (fila181).
+- 2026-11-17 05:44: brief selado docs/briefs/105-melhorias-15-11-react-frontend-46.md 8d2f9c1ec97f7e828e2b856860ad6bb1c4812445e743cf226ebf647c08fb4a2d
