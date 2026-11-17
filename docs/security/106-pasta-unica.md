@@ -3,82 +3,133 @@ tipo: revisao-seguranca
 contrato: 1
 pedido: 106-seguranca-copias
 branch: docs/jarvis-2026-10-23
-commit: dc5c75ed660d2b1bfdae165439d4bb92862857fa
+commit: db2cf559deea510afb1dc761c04ccad1a4cdff25
 parecer: reprovado
 revisor: forge:security-engineer
 data: 2026-11-17
 ---
-# Review de segurança: plano da pasta única das cópias de trabalho (pedido 106, E1.3; E7.604 do 105)
+# Review de segurança: plano da pasta única das cópias de trabalho (pedido 106, E1.3; E7.604 e revalidação E7.606 do 105)
 
-Propósito: dizer ao dono se o plano `docs/devops/105-pasta-unica.md` e o arquivo `docs/devops/105-pasta-unica.settings.local.json` (commit `dc5c75ed`) cumprem a ordem 3 do dono (2026-11-17 20:25: nenhum agente roda fora da proteção do terminal). Público: dono, devops-engineer, Jarvis. Revisão estática: li o plano, o arquivo proposto, a configuração atual `.claude/settings.local.json` e `.claude/settings.json`, o `package.json`, o `pnpm-workspace.yaml`, o lockfile (origem dos pacotes) e o `.githooks/pre-push`; conferi as chaves de configuração no binário instalado (versão 2.1.327). Nenhum comando do plano foi executado e tudo correu dentro da proteção.
+Propósito: dizer ao dono se o plano `docs/devops/105-pasta-unica.md` e o arquivo `docs/devops/105-pasta-unica.settings.local.json` cumprem a ordem 3 do dono (2026-11-17 20:25: nenhum agente roda fora da proteção do terminal). Público: dono, devops-engineer, Jarvis.
+
+Primeira rodada sobre `dc5c75ed`, com A1 a A7. Esta é a revalidação sobre `db2cf559`. O plano não muda desde `83e9a49d`. Revisão estática, toda dentro da proteção: nenhum comando do plano foi executado e nenhum `.env` foi exibido. As sondas só abrem o arquivo com zero bytes lidos (`head -c0`).
 
 ## Gatilhos
 Credenciais (`.env`), CI e cadeia de suprimentos (instalação de dependências), configuração da proteção do terminal e hooks de envio (`R-SEGURANCA`, `R-MAIN`, `R-VERIFY`).
 
-## Resultado por item do pedido
+## Revalidação (E7.606)
 
-1. **Escrita: aprovada.** A lista nova (`settings.local.json` proposto, linha 7) libera só `/home/rodrigoisensee/MetricasDSPD-wt`. Não abre a home, `.ssh` nem a configuração do Claude. O padrão `Edit(//home/rodrigoisensee/MetricasDSPD-wt/**)` também fica restrito à pasta. Duas ressalvas viram achados: o store do gerenciador de pacotes dentro da pasta, usado também pelo dono fora da proteção (A2), e a `.git/config` de cada clone, que agora o agente pode gravar (A5). O texto "o principal fica fora da escrita" (plano, linhas 15 e 17) vale para as cópias. A sessão aberta no repositório principal (a do Jarvis) continua gravando nele, porque a proteção sempre libera a pasta de trabalho da sessão. Não é defeito, só um ajuste de redação.
-2. **Rede: a chave existe e basta, mas sobram dois domínios.** `sandbox.network.allowedDomains` existe na versão instalada e se soma entre as fontes de configuração, inclusive a local. O dono não precisa de outra forma. O lockfile só tem pacotes do registro (nenhum `tarball:` nem dependência do GitHub). Por isso `codeload.github.com` e `objects.githubusercontent.com` sobram (A4): clonar e enviar usam só `github.com`, a CLI do GitHub usa `api.github.com` e a instalação usa `registry.npmjs.org`. Um detalhe: sem `strictAllowlist`, um host fora da lista **pede permissão** em vez de ser negado. Essa chave só vale em configuração de usuário, gerenciada ou de linha de comando (A4).
-3. **`excludedCommands` vazio e sem `allowAllUnixSockets`: aprovado e recomendado.** Detalhe do risco atual abaixo. O plano, porém, ainda deixa a saída `dangerouslyDisableSandbox` aberta (A3).
-4. **Comandos do dono: aprovados, com ressalva.** Os passos 0 e 6 conferem "sujo" e "adiante da origem" antes de apagar. Não há `--no-verify` nem envio com `--force`. O único `--force` é `git worktree remove --force` na 090, que o dono roda depois de ler o arquivo sujo (decisão dele, no terminal dele). Os hooks continuam valendo nos clones só se `core.hooksPath` for gravado certo, e hoje o passo 3 não confere isso (A5).
-5. **Script de cópia nova: aprovado no ponto da cadeia de suprimentos, com ressalvas.** `--frozen-lockfile` instala só o que está no lockfile. O gerenciador de pacotes (versão 10) não roda script de dependência fora de `onlyBuiltDependencies` (`pnpm-workspace.yaml:7`, só `esbuild`). A raiz não tem `prepare` nem `postinstall`. `--ignore-scripts` não acrescenta proteção que valha o custo, porque cortaria o `esbuild`, o único autorizado. Ressalvas: validar os argumentos (A6) e gravar o caminho dos hooks de forma literal (A5).
+### Situação de A1 a A7
+- **A1 (`.env` nos clones): resolvido nos clones, mas falta um arquivo nas cópias antigas (A8).**
+  - O script cria um link simbólico para o `.env` do principal (plano:135) e nunca copia o arquivo.
+  - O link resolve para o arquivo negado. A sonda S5 confirma isso na 076, que já usa link.
+  - O `denyRead` entra como segunda camada (json:10-14).
+  - Os passos 1 e 2 conferem as cópias antigas por hash, sem exibir o conteúdo. Só tratam `.env` e deixam de fora o `.env.antes-cert-20261031` da 052d, que continua legível (S3).
+  - A frase "a proteção nega" saiu do plano.
+- **A2 (store compartilhado): resolvido.**
+  - O passo `pnpm config set store-dir` saiu do plano.
+  - `--store-dir` aparece só na linha de instalação dos clones (plano:136), e a configuração global fica intacta (plano:90 e 141).
+  - Ressalva: a linha 80 manda o dono rodar a sequência do script à mão. Fora da proteção, isso volta a usar o store que o agente grava (A9).
+- **A3 (saída da proteção): resolvido na sessão do principal e incompleto fora dela (A10).**
+  - `allowUnsandboxedCommands: false` está no arquivo do projeto (json:5).
+  - A descrição da chave no binário 2.1.327 diz: "When false, the dangerouslyDisableSandbox parameter is completely ignored". Diz também que `false` na configuração de usuário prevalece. Então o arquivo do projeto já trava a saída, e o passo 3 é uma camada a mais.
+- **A4: resolvido.** A lista de domínios ficou com três hosts (json:20-24), e o passo 3 acrescenta `strictAllowlist`.
+- **A5: resolvido no plano, com uma pendência do dono.**
+  - O caminho dos hooks é gravado de forma literal e conferido (plano:126-127; passo 8 com `HOOKS-ERRADO`).
+  - O deny de `Edit` e `Write` em `*/.git/**` entrou (json:33-34).
+  - O limite está declarado (plano:25). A regra da `main` no GitHub fica com o dono (plano:66 e 170).
+- **A6: resolvido.** O plano valida `NNN` e recusa `-`, espaço e `..` na branch e na base (plano:116-119).
+- **A7: resolvido.** `~/.ssh` entrou no `denyRead` (json:11), e `~/.config/gh` continua legível de propósito.
 
-### Risco da configuração atual (item 3)
-`.claude/settings.local.json:24` (`allowAllUnixSockets: true`) desliga o bloqueio de sockets. Com isso, um comando **dentro** da proteção alcança `/var/run/docker.sock`, que existe na máquina, e o daemon do Docker equivale a root no WSL: monta qualquer pasta, inclusive a `main`, `.ssh` e `.env`. Por padrão, a proteção nega a leitura desse socket, e é essa flag que anula a negação. As linhas 26 a 44 mandam rodar fora da proteção `docker *`, `pnpm -C *`, `pnpm --dir *`, `pnpm exec tsx *`, `tsx *` e `psql *`. Cada uma executa código arbitrário fora da proteção: `tsx` roda qualquer arquivo, `pnpm -C <pasta> <script>` roda qualquer script e `psql` executa comando do sistema com `\!`. A configuração atual, portanto, não tem fronteira efetiva. Lista vazia e sem `allowAllUnixSockets` é a recomendação, e a decisão é do dono. O custo é que `test:pg`, e2e e `db:*` passam a ser provados pelo CI ou pelo dono no terminal dele.
+### Os três pontos que o autor não testou
+1. **O padrão `*` do `denyRead`.** O plano não foi executado, então não há prova direta. Há duas evidências indiretas:
+   - Nesta sessão (Linux, WSL), o padrão com `*` no último trecho do caminho é aplicado: `./.env.*` nega `./.env.bak-ref` (S4).
+   - O binário avisa "Glob patterns in sandbox permission rules are not fully supported on Linux". Pela forma desse aviso, o padrão provavelmente é expandido na partida da sessão. Nesse caso, um link criado durante a sessão, como os do passo 6, não fica coberto até a sessão reiniciar.
+
+   A defesa principal continua sendo o link para o arquivo já negado, e por isso o ponto não bloqueia. Ver A12.
+2. **O `git push` com credencial dentro da proteção.** O `origin` é HTTPS (plano:124, como no principal). A credencial vem do helper global `gh auth git-credential`, que lê `~/.config/gh/hosts.yml`, legível dentro da proteção. `github.com` está na lista de domínios. Pela leitura estática, o envio tende a funcionar, e quem prova é a primeira sessão nova. O caminho alternativo que o plano propõe, o dono enviar do clone no terminal dele, é o problema (A9).
+3. **O deny do `.git` vale só para Edit e Write: confirmado e agravado.**
+   - O binário só aplica as proteções obrigatórias de escrita (`.git/hooks`, `.git/config`) à pasta em que a sessão começou ("only a session started in that folder protects it").
+   - Nos clones, um comando dentro da proteção reescreve `.git/config` (`core.fsmonitor`, `core.hooksPath`, `credential.helper`) e `.githooks/`.
+   - Isso é aceitável enquanto nada fora da proteção rodar no clone, e o plano manda o dono fazer exatamente isso (A9).
+
+### Passos do dono
+- Os passos 1 a 4, o 9 e a seção 6 estão marcados como **[TERMINAL DO DONO]**, com o motivo (plano:30).
+- A parte B não depende do passo 3. O arquivo do projeto já trava a saída, e o passo 3 só soma `strictAllowlist`, cuja falta faz o terminal pedir permissão em vez de negar.
+- A parte B depende do passo 4: sem ele, a pasta única não existe nem é gravável. Se o passo 4 não tiver sido feito, a parte B falha fechada, mas a linha 30 diz "depois do passo 3" (A11).
+- A linha 80 põe o dono para rodar o script à mão enquanto o script não estiver revisado. Isso deve ficar com o assistente, dentro da proteção (A9).
 
 ## Achados
-- A1 (bloqueante) docs/devops/105-pasta-unica.md:118 · O plano afirma que a proteção nega `.env`, mas a negação vale só para o repositório principal; o `.env` copiado ao clone fica legível pelo agente e por dependências nos testes, com saída de rede ao GitHub. Use link simbólico ou negação de leitura da pasta.
-- A2 (bloqueante) docs/devops/105-pasta-unica.md:84 · `store-dir` global aponta o store para pasta que o agente grava; o dono, fora da proteção, instala no principal e no homolog a partir desse store, e um arquivo adulterado nele vira execução fora da proteção. Store só nos clones, por opção do script.
-- A3 (bloqueante) docs/devops/105-pasta-unica.settings.local.json:2 · A ordem do dono pede que nenhum agente rode fora da proteção, mas o plano não fecha `dangerouslyDisableSandbox`; falta `sandbox.allowUnsandboxedCommands: false` na configuração de usuário, onde a chave trava a saída.
-- A4 (recomendado) docs/devops/105-pasta-unica.settings.local.json:17 · `codeload.github.com` e `objects.githubusercontent.com` sobram: o lockfile não tem origem no GitHub. Retire-os e, na configuração de usuário, ponha `strictAllowlist: true` para negar em vez de perguntar.
-- A5 (recomendado) docs/devops/105-pasta-unica.md:90 · `core.hooksPath` copiado sem conferir se está vazio; no clone, `.git/config` fica gravável pelo agente. Grave `.githooks` literal, negue Edit em `MetricasDSPD-wt/*/.git/**` e confirme a regra da `main` no GitHub sem bypass.
-- A6 (recomendado) docs/devops/105-pasta-unica.md:154 · O script não valida `<NNN>` nem `<branch>`: `NNN=../x` cria fora da pasta quando o dono roda fora da proteção, e branch iniciada por `-` vira opção do git. Valide `^[0-9]{3}[a-z]?$` e recuse `-` no início.
-- A7 (recomendado) docs/devops/105-pasta-unica.settings.local.json:6 · A leitura dentro da proteção abrange toda a home, inclusive `~/.ssh`, e a rede liberada ao GitHub dá canal de saída. Acrescente `filesystem.denyRead` com `~/.ssh` e os `.env` da pasta única.
+- A8 (bloqueante) docs/devops/105-pasta-unica.md:38 · Os passos 1 e 2 só tratam `.env`; o `.env.antes-cert-20261031` da 052d segue legível na proteção (S3) e sobrevive até a seção 6. Iterar `"$d"/.env "$d"/.env.*` sem `*.example`; o DIFERENTE sai do alcance antes da parte B.
+- A9 (bloqueante) docs/devops/105-pasta-unica.md:58 · O plano põe o dono a rodar `git push` (l.58), o script à mão (l.80) e test:pg/e2e (l.102) no clone, fora da proteção; `.git/config`, `.githooks` e o store são graváveis pelo agente: vira execução fora da proteção. Nada fora dela roda em `MetricasDSPD-wt`.
+- A10 (bloqueante) docs/devops/105-pasta-unica.md:57 · "Todo comando roda na proteção" vale só em sessão aberta no principal: `sandbox.enabled` existe só no `settings.local.json` dele, e o clone não o tem nem o usuário; sessão aberta num clone roda sem proteção. Pôr `enabled: true` no passo 3 ou no settings versionado.
+- A11 (recomendado) docs/devops/105-pasta-unica.md:30 · A parte B depende do passo 4 (pasta liberada e criada), não do 3; corrigir "depois do passo 3" para "depois do passo 4 e do reinício" e dizer que o passo 3 é camada extra.
+- A12 (recomendado) docs/devops/105-pasta-unica.settings.local.json:10 · O `denyRead` não traz o `.env` do principal em caminho absoluto, só a negação relativa à pasta da sessão; e o `*` provavelmente é expandido na partida. Acrescentar `/home/rodrigoisensee/Metricas/MetricasDSPD/.env` e `.env.*`.
 
 ## Sondas
-- S1 · wc -c /home/rodrigoisensee/MetricasDSPD-052d/.env · espera: Permission denied, como no .env do principal · obtido: 2332 bytes lidos dentro da proteção
-- S2 · wc -c /home/rodrigoisensee/Metricas/MetricasDSPD/.env · espera: Permission denied · obtido: Permission denied (o principal está coberto pela negação relativa)
+- S1 · wc -c /home/rodrigoisensee/MetricasDSPD-052d/.env · espera: Permission denied, como no .env do principal · obtido: 2332 bytes lidos dentro da proteção (1ª rodada)
+- S2 · wc -c /home/rodrigoisensee/Metricas/MetricasDSPD/.env · espera: Permission denied · obtido: Permission denied (1ª rodada)
+- S3 · head -c0 /home/rodrigoisensee/MetricasDSPD-052d/.env.antes-cert-20261031 · espera: negado · obtido: abre dentro da proteção (prova A8; nada lido)
+- S4 · head -c0 ./.env.bak-ref (sessão no principal) · espera: negado pelo padrão `./.env.*` · obtido: negado (padrão com `*` no último trecho vale no Linux)
+- S5 · head -c0 /home/rodrigoisensee/MetricasDSPD-076/.env (link para o principal) · espera: negado · obtido: negado (o link do A1 funciona)
+- S6 · jq .sandbox em .claude/settings.json e ~/.claude/settings.json · espera: proteção ligada fora do settings.local.json · obtido: null nos dois (prova A10)
 
-## Detalhe dos achados
+## Detalhe dos achados novos
 
-**A1. `.env` legível nos clones.** Evidência: `.claude/settings.json:25-28` nega `Read(./.env)` e `Read(./**/.env)`, caminhos relativos ao projeto. A proteção da sessão, por sua vez, só nega `./.env` e `./**/.env` a partir da pasta da sessão. A sonda S1 leu o tamanho do `.env` da cópia 052d (2332 bytes), e o da 056d também é legível. O conteúdo não foi exibido. O `.env` do principal aparece mascarado (S2). Já o da 076 é um link simbólico para o principal e também é negado. Caminho de ataque: uma dependência comprometida executada nos testes dentro da proteção, ou um agente sob injeção de instrução, lê a apikey do BusinessMap, o token do Acelerato e as senhas do banco no clone e envia tudo ao GitHub pela rede liberada (por exemplo, num gist com o token da CLI). Severidade: alta (vazamento de segredo). Correção mínima, a escolher pelo dono:
-- (a) No plano, linha 118, trocar `cp .env` por `ln -s /home/rodrigoisensee/Metricas/MetricasDSPD/.env /home/rodrigoisensee/MetricasDSPD-wt/<NNN>/.env`. O link resolve para o arquivo negado, como na 076.
-- (b) Acrescentar ao `settings.local.json` proposto, em `sandbox.filesystem`, `"denyRead": ["/home/rodrigoisensee/MetricasDSPD-wt/*/.env", "/home/rodrigoisensee/MetricasDSPD-wt/*/.env.*"]` e conferir na sessão nova se o padrão com `*` é aceito. Se não for, fique com (a).
+**A8. Backup de `.env` nas cópias antigas.**
+- Evidência: plano:38 e 46 (`f="$d/.env"`) e S3. O arquivo é regular e ignorado pelo git. Ele continua legível até a seção 6, que vem depois da parte B, e a parte B roda dependências de terceiros dentro da proteção, com saída ao GitHub.
+- Caminho de ataque: o mesmo do A1. Uma dependência comprometida ou um agente sob injeção lê o arquivo e o envia.
+- Severidade: alta.
+- Correção mínima:
+  - Nos laços dos passos 1 e 2, trocar `f="$d/.env"` por `for f in "$d"/.env "$d"/.env.*; do case "$f" in *.example) continue;; esac; ...`.
+  - Arquivo marcado DIFERENTE: o dono o tira do alcance antes da parte B. Pode apagá-lo ou movê-lo para `/home/rodrigoisensee/Metricas/MetricasDSPD/.env.bak-<NNN>`, que a negação `./.env.*` cobre (S4).
+  - Ajustar a conferência da linha 50 para `ls -l "$d"/.env*`.
+- Esforço: P. Dono: devops-engineer (texto) e dono (comando).
 
-Corrigir também a frase "o agente não lê `.env` (a proteção nega)". Esforço: P. Dono: devops-engineer (plano) e dono (comando). Os `.env` hoje em `MetricasDSPD-052d` e `MetricasDSPD-056d` já estão expostos. Ao remover essas cópias (seção 6), `git worktree remove` também apaga os arquivos ignorados. Não há sinal de que algum agente os tenha lido. A rotação fica a critério do dono e só é pedida se houver indício de leitura.
+**A9. Nada fora da proteção roda num clone.**
+- Evidência: o binário só protege `.git/config` e `.git/hooks` da pasta da sessão (ponto 3 acima). O próprio plano admite que um `echo >> .git/config` no Bash passa (plano:25). Os trechos que mandam o dono rodar no clone fora da proteção:
+  - plano:58: `git push` do clone no terminal do dono;
+  - plano:80: a sequência do script, rodada à mão pelo dono;
+  - plano:59, 102 e 104: `test:pg`, `db:*`, coleta e e2e "no terminal do dono", sem dizer onde rodam.
+- Caminho de ataque: código dentro da proteção grava `core.fsmonitor` ou `credential.helper` na `.git/config` do clone, altera `.githooks/pre-push`, um script do `package.json` ou um arquivo do store. Quando o dono roda `git push`, `git status` ou `pnpm` nesse clone, o código roda sem proteção, com acesso a `.env`, `~/.ssh` e ao Docker (equivale a root no WSL). Isso anula a ordem do dono.
+- Severidade: alta.
+- Correção mínima, em texto no plano:
+  - Regra explícita: o dono não roda nenhum comando dentro de `/home/rodrigoisensee/MetricasDSPD-wt` fora da proteção.
+  - Se o envio na proteção falhar, o envio alternativo sai do principal, onde a configuração e os hooks são confiáveis: `git -C /home/rodrigoisensee/Metricas/MetricasDSPD fetch /home/rodrigoisensee/MetricasDSPD-wt/<NNN> <branch>:refs/wt/<NNN>`, depois `git -C /home/rodrigoisensee/Metricas/MetricasDSPD log -p origin/<branch>..refs/wt/<NNN>` para conferir e então `git -C /home/rodrigoisensee/Metricas/MetricasDSPD push origin refs/wt/<NNN>:refs/heads/<branch>`. O `pre-push` do principal roda, e o `upload-pack` do clone não executa hook nem lê `packObjectsHook` da configuração do repositório.
+  - Na linha 80: enquanto o script não estiver revisado, o **assistente** roda a sequência dele dentro da proteção, e o dono não.
+  - Nas linhas 59, 102 e 104: `test:pg`, `db:*`, coleta e e2e rodam no CI ou no principal ou homolog do dono, sobre a branch vinda do `origin`, nunca no clone.
+- Esforço: P. Dono: devops-engineer.
 
-**A2. Store compartilhado fora da proteção.** Evidência: plano, linha 84 (`pnpm config set store-dir` sem `--location`, que grava na configuração global do usuário). A escrita liberada (linha 7 do arquivo proposto) inclui `MetricasDSPD-wt/.pnpm-store`. Caminho de ataque: código rodando dentro da proteção num clone (teste, script de build ou agente) altera um arquivo do store. Na próxima vez que o dono instala no principal ou sobe o homolog (`pnpm run homolog:subir`), fora da proteção, os arquivos vêm desse store por hardlink e o código adulterado roda com os privilégios dele, sem proteção. A conferência de integridade do store compara metadados que o próprio atacante pode reescrever. Severidade: alta (sai da fronteira que a ordem do dono cria). Correção mínima:
-- Retirar o passo 2 do plano.
-- No passo 3 e no script (linha 168), usar `pnpm install --frozen-lockfile --store-dir /home/rodrigoisensee/MetricasDSPD-wt/.pnpm-store`. Assim, só os clones usam esse store, e o principal fica com o store padrão, fora da escrita do agente.
+**A10. A proteção só existe na sessão do principal.**
+- Evidência:
+  - `sandbox.enabled` está só no `.claude/settings.local.json` do principal, arquivo que não é versionado nem vai para o clone (json:3).
+  - `.claude/settings.json` e `~/.claude/settings.json` não têm bloco `sandbox` (S6).
+  - O passo 3 (plano:54) não liga a proteção.
+  - Sem `enabled`, `allowUnsandboxedCommands` não tem efeito.
+- Caminho: o dono ou um agente abre o Claude Code dentro de `MetricasDSPD-wt/<NNN>`, como era comum nas worktrees, e todos os comandos rodam sem proteção. A frase do plano:57 fica falsa.
+- Severidade: média (requisito do dono sem controle técnico).
+- Correção mínima, a escolher pelo dono:
+  - (a) No passo 3, o bloco de usuário passa a ser `"sandbox": { "enabled": true, "allowUnsandboxedCommands": false, "network": { "strictAllowlist": true } }`. Vale para todo projeto da máquina.
+  - (b) Acrescentar `"sandbox": { "enabled": true, "allowUnsandboxedCommands": false }` ao `.claude/settings.json` versionado, por branch com review, para que todo clone o herde. Junto, o plano passa a dizer que sessão de agente só se abre no principal.
+- Esforço: P. Dono: devops-engineer (texto) e dono (decisão e comando).
 
-Operação: o cache de metadados padrão fica em `~/.cache`, que não é gravável na proteção. Se a instalação falhar por isso, acrescente `--cache-dir /home/rodrigoisensee/MetricasDSPD-wt/.pnpm-cache` na mesma linha. Esforço: P. Dono: devops-engineer.
+**A11 e A12.** Ajustes de texto e de configuração (P, devops-engineer). Os achados dizem o que mudar. No A12, o caminho absoluto torna a negação do `.env` do principal independente da pasta em que a sessão foi aberta. O teste do `*` fica na pendência que o plano já tem (plano:168). Se o padrão for expandido só na partida, os links novos dependem do link em si, que já é suficiente (S5).
 
-**A3. Saída da proteção ainda aberta.** Evidência: o arquivo proposto não tem `allowUnsandboxedCommands`, e o padrão é `true`. A descrição da chave no binário instalado diz que, com `false`, o parâmetro `dangerouslyDisableSandbox` é ignorado e todos os comandos rodam na proteção. Diz também que `false` na configuração de usuário prevalece sobre a do projeto. Caminho: com `excludedCommands` vazio, o agente ainda pode pedir para rodar fora da proteção, e o pedido passa pelo prompt ou pelo classificador do modo automático. A ordem do dono pede que isso não aconteça, e hoje ela depende só de instrução. Severidade: média (requisito do dono sem controle técnico). Correção mínima: o dono acrescenta, no seu `~/.claude/settings.json` (configuração de usuário, que agente não grava), `"sandbox": { "allowUnsandboxedCommands": false, "network": { "strictAllowlist": true } }`. A mesma linha `allowUnsandboxedCommands: false` pode entrar também no arquivo proposto, como documentação. Efeito colateral: `git worktree add` deixa de funcionar para agente, e o plano de clones já dispensa esse comando. Esforço: P. Dono: dono (comando), devops-engineer (texto do plano).
+## Detalhe dos achados da 1ª rodada (resolvidos, mantidos como histórico)
+- **A1:** o `.env` copiado ao clone era legível (S1). A correção foi o link simbólico mais o `denyRead`.
+- **A2:** `store-dir` global num store gravável pelo agente. A correção foi `--store-dir` só nos clones.
+- **A3:** faltava `allowUnsandboxedCommands: false`.
+- **A4:** domínios sobrando e falta de `strictAllowlist`.
+- **A5:** caminho dos hooks copiado sem conferência e `.git/config` do clone editável.
+- **A6:** argumentos do script sem validação.
+- **A7:** `~/.ssh` legível.
 
-**A4. Domínios.** A lista mínima é `github.com`, `api.github.com` e `registry.npmjs.org`. Os logs do CI pela CLI redirecionam para hosts de armazenamento do GitHub fora da lista. Se um agente precisar baixá-los, o bloco de violações da proteção nomeia o host, e o dono decide se o acrescenta. Severidade: baixa. Esforço: P. Dono: devops-engineer.
+Texto integral na versão `83e9a49d` deste arquivo.
 
-**A5. Hooks nos clones.** Evidências:
-- O passo 3 (linha 90) grava `core.hooksPath` com o valor lido do principal e não confere se ele está vazio. Um valor vazio desliga os hooks, e só o passo 4 mostraria isso.
-- O script (linhas 160-161) executa, dentro da proteção, `git config ... core.hooksPath`. O `.claude/settings.json:34` nega esse comando ao agente, e o script faz a mesma coisa por outro caminho.
-- No clone, `.git/config` fica dentro da escrita liberada, e a regra `Edit(//home/rodrigoisensee/MetricasDSPD-wt/**)` permite editá-lo. Com isso, o agente pode tirar o `pre-push`, que é o que bloqueia a `main`.
-
-Correção mínima:
-- Gravar `git -C <clone> config core.hooksPath .githooks`, valor literal, conforme `docs/engineering/guia-do-desenvolvedor.md:11`.
-- O passo 4 recusar a cópia se `hooks` for diferente de `.githooks`.
-- Acrescentar a `permissions.deny` do arquivo proposto `"Edit(//home/rodrigoisensee/MetricasDSPD-wt/*/.git/**)"` e `"Write(//home/rodrigoisensee/MetricasDSPD-wt/*/.git/**)"`.
-- O dono confirmar no GitHub que a regra da `main` exige PR e não tem bypass para a conta que os agentes usam. O hook local é conveniência, não controle.
-
-Severidade: média. Esforço: P. Dono: devops-engineer e dono (regra no GitHub).
-
-**A6. Argumentos do script.** Correção mínima, logo depois da linha 154:
-- `[[ "$n" =~ ^[0-9]{3}[a-z]?$ ]] || { echo "NNN inválido"; exit 1; }`
-- `case "$b" in -*) echo "branch inválida"; exit 1;; esac`
-
-Severidade: baixa. Esforço: P. Dono: devops-engineer.
-
-**A7. Leitura da home.** A proteção nega a leitura de uma lista fixa (configuração do Claude e o `.env` do projeto). `~/.ssh` e o resto da home continuam legíveis dentro dela, e a rede liberada ao GitHub é um canal de saída. Correção mínima: acrescentar `"/home/rodrigoisensee/.ssh"` a `sandbox.filesystem.denyRead` (além dos padrões do A1) e conferir o efeito na sessão nova. Não negue `~/.config/gh`, porque os agentes usam a CLI do GitHub para PR. Severidade: baixa (sem caminho de ataque conhecido hoje além do A1). Esforço: P. Dono: devops-engineer e dono.
+### Risco da configuração atual (mantido da 1ª rodada)
+`.claude/settings.local.json` atual (`allowAllUnixSockets: true` e `excludedCommands` com `docker`, `pnpm -C`, `tsx` e `psql`) não tem fronteira efetiva. O arquivo proposto corrige isso (json:17-19 e 26). A escolha entre (A) e (B) da seção 4 do plano é do dono.
 
 ## Riscos aceitos e ferramentas
-Nenhum risco aceito. O `excludedCommands` vazio e o `--force` da 090 são decisões do dono, já previstas no plano, e não riscos aceitos por este parecer.
+Nenhum risco aceito. O `excludedCommands` vazio e o `--force` da 090 são decisões do dono, previstas no plano, e não riscos aceitos por este parecer. O token da CLI do GitHub, legível na proteção junto com a rede ao GitHub, é um canal de saída inerente a usar `gh` (já registrado no A7). Não é achado.
 
-Ferramentas: leitura estática; `strings` e `grep` no binário instalado para conferir as chaves `allowedDomains`, `strictAllowlist`, `allowUnsandboxedCommands`, `allowAllUnixSockets` e `denyRead`; `wc -c` para provar a leitura (S1, S2), sem exibir conteúdo. Não rodei `gitleaks`, `zizmor` nem `actionlint` porque não se aplicam a este plano: nenhum workflow nem código mudou. Nenhuma suíte foi rodada, porque o plano não tem código. Não executei nenhum comando do plano.
+Ferramentas: leitura estática do plano e do arquivo proposto; `strings` e `grep` no binário 2.1.327 (descrição de `allowUnsandboxedCommands`, aviso de padrões com `*` no Linux e lista das proteções obrigatórias de `.git`); `jq` nas configurações; `head -c0` e `find -printf` para nomes e tipos de arquivo, sem ler conteúdo. `forge-check parecer delta` deu "nenhum arquivo do domínio mudou": o plano em `docs/devops/` fica fora do domínio da ferramenta, e por isso o delta foi lido com `git diff dc5c75ed db2cf559 -- docs/devops/`. `gitleaks`, `zizmor` e `actionlint` não se aplicam, porque não mudou workflow nem código. Nenhuma suíte foi rodada, porque o plano não tem código. Não executei nenhum comando do plano.
