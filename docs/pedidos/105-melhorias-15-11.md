@@ -1638,3 +1638,4 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:41: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-113.md 58e251ff05aed6bf058b5070ec646b3903c6dc800342ddfe2f247b731270ba71
 - 2026-11-16 22:41: #509: o assistente resolveu o conflito com o #505 (3aeaeb81: CHANGELOG e MOTIVO_ORIGEM_MOCK); review e QA revalidam a junção (E7.417, E7.418).
 - 2026-11-16 22:44: K-397: QA aprovado (664a81d4; test:pg 342/342; marca d’água igual na 2ª reprojeção); liberado ao assistente depois do #517 (fila151). Recomendado do review: texto do efeito colateral no roteiro da VM vira cartão.
+- 2026-11-16 22:47: #509: review (88d695da) e QA (3adde005) aprovaram a junção do assistente no head 3aeaeb81; liberado (fila152).
