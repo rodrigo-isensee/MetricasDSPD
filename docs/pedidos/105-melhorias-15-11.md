@@ -748,6 +748,8 @@
 - E7.583 (ux-designer): revalidação da UX do T15 (add0e640).
 - E7.584 (qa-engineer): K-413, tirar a lista SLUGS sem uso de e2e/fixtures/constantes.ts.
 - E7.585 (tech-lead): review do K-413 (classe T).
+- E7.586 (react-frontend): K-412 e K-414, pergunta do catálogo do T15 e teste da frase do filtro de time.
+- E7.587 (devops-engineer): K-411, três ajustes de texto no roteiro do dono.
 
 ## Decisões
 
@@ -2209,3 +2211,5 @@ PERGUNTA AO DONO (2026-11-17 19:24): "PERGUNTA: o GitHub parou de rodar o CI (de
 - 2026-11-17 19:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-235.md bcd724f5e6e730152bd078625163c685342f843af9d46671b27280dbbab7a757
 - 2026-11-17 19:25: brief selado docs/briefs/105-melhorias-15-11-tech-lead-235.md 862fccae7dffeab12ef34a85fc8b33db41671df785ad033f1fd9f0e4f2779486
 - 2026-11-17 19:26: E7.585 review aprovou o K-413 (90531d9b; parecer em 07122a10); liberado ao assistente para quando o CI voltar (fila251). A1 recomendado: o resto de SLUGS também não é usado (fica no K-413 como nota).
+- 2026-11-17 19:30: brief selado docs/briefs/105-melhorias-15-11-react-frontend-54.md 286fe95895674479463cc8ba0b1dd0b67d14ce676cd6d3c007a821ea0c6086f3
+- 2026-11-17 19:30: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-59.md 9701fbe2e8a6d4df8be71638a2e605fd80625d97f056119240512839f8b42cb5
