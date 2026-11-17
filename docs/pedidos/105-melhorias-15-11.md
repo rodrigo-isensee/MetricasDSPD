@@ -677,6 +677,11 @@
 - E7.512 (tech-lead): revalidação do review do T7 (delta da volta).
 - E7.513 (qa-engineer): revalidação do QA do T7 (delta da volta).
 - E7.514 (node-backend): T8: renumerar a migração 0041 do T8 para 0042 (o T3 usa a 0041), regenerar deploy/sql e checksums.
+- E7.515 (tech-lead): review do T3 com o Habilitador.
+- E7.516 (qa-engineer): QA do T3 com o Habilitador.
+- E7.517 (security-engineer): segurança do T3 com o Habilitador (migração 0041).
+- E7.518 (devops-engineer): devops do T3 com o Habilitador (deploy/sql e migração).
+- E7.519 (ux-designer): revisão de UX do T3 com o Habilitador.
 
 ## Decisões
 
@@ -1989,3 +1994,9 @@ ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 - 2026-11-17 12:30: T2 prazos: develop trazida por merge pelo tech-lead (abcc1775; test:pg 357 verdes; pronto rc=0). parecer delta: QA nenhum arquivo; review só o teste do QA. Head liberado ao assistente (fila216). Leva 1: T2 e T7 com o assistente; falta o T3.
 - 2026-11-17 12:52: T8 entregue (3cd6fc83, pronto rc=0 na 5a): janela first_start a first_end do card Sprint, teto 30 dias úteis, foraDaConta, comprometido x entregue, carry-over e não planejado (filho criado depois do início), mínimo 20; dim_sprint e fato_sprint_filho (só ids e instantes) na migração 0041; T8 no mapa real. CONFLITO: o T3 (ainda sem push) também criou a 0041. Decisão técnica: T3 fica com a 0041 (leva 1) e o T8 renumera para 0042 (E7.514) antes dos portões.
 - 2026-11-17 12:52: brief selado docs/briefs/105-melhorias-15-11-node-backend-101.md a2185db27a5aa10a074234823f26faed6e8b03c7efd53cc3cdb3a846a4492f1d
+- 2026-11-17 12:58: brief selado docs/briefs/105-melhorias-15-11-ux-designer-40.md 326122e7f66f0398651f7c9e8a60da5973b484ea18392cee2692c6a8fd4df7fc
+- 2026-11-17 12:59: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-137.md 5d4d3c10b34ca2611edecd8130c2929a105d3e496b5bddf6d023d8fefa61ec37
+- 2026-11-17 12:59: brief selado docs/briefs/105-melhorias-15-11-security-engineer-50.md f18f8429958a5e7832d8544e53a18b7e79893be4700d0a222d4f5ef3c0987c29
+- 2026-11-17 13:00: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-45.md 6f83c0af6b17c9b88dd88e9ea672a1391e08234b4da2da283e1b7ae202c77096
+- 2026-11-17 13:00: T8 renumerado para 0042 (453348a2); o teste de numeração sequencial só fica verde depois que o T3 (0041) entrar na develop: ordem de merge T3 antes do T8, e o T8 traz a develop antes dos portões finais. T3 (dbf457a1) conferido: só escopo (snapshots de contrato); classe C: review, QA, segurança, devops e UX (E7.515 a E7.519).
+- 2026-11-17 13:00: brief selado docs/briefs/105-melhorias-15-11-tech-lead-212.md b24b32f2be0cb001c81a51d801f5974ceb7322fddeb7502047bc84f05cf9f166
