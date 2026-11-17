@@ -624,6 +624,7 @@
 - E7.459 (tech-lead): review do K-378.
 - E7.460 (qa-engineer): QA do K-378.
 - E7.461 (ux-designer): revisão de UX do K-378.
+- E7.462 (tech-lead): commitar na branch do K-378 o parecer de UX gravado sem commit.
 
 ## Decisões
 
@@ -1777,3 +1778,5 @@ ORDEM DO DONO (2026-11-17 04:38): "depois continue tudo as taticas"
 - 2026-11-17 05:27: K-378: UX aprovou (E7.461; 1 baixo: com recorte vazio a faixa é redundante), parecer sem commit na 067 para o tech-lead commitar. Review e QA em curso.
 - 2026-11-17 05:28: K-378: review aprovou (1244bb0a; A1 recomendado: comentário 'a contagem aparece sempre' em SemPrioridade.tsx:13); parecer de UX ainda sem commit (gravado depois do review). Falta o QA; depois o tech-lead commita o parecer de UX.
 - 2026-11-17 05:28: K-373: review aprovou (ba8900c4, parecer de UX commitado; desvio de escopo aceito; O22 fica fora; A1: O25 entra em cartão novo K-399; A2 teto 245 linhas; A3 JSDoc solto). Review, QA e UX aprovados; merge na develop com o assistente pela regra 27a (fila180).
+- 2026-11-17 05:29: K-378: QA aprovou (5b157a48, head 81719160; 0 bugs, vermelho 2 falham com a base). Falta só commitar o parecer de UX (E7.462, tech-lead).
+- 2026-11-17 05:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-197.md e6112b79192bbc151a7267d960632257884fd57725b976c7d6c93c01ddc1e3c4
