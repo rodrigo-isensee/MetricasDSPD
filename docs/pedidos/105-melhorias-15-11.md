@@ -820,6 +820,7 @@ DECISÃO DO DONO (2026-11-17 11:32): "e isso" · atributos: confere=seguro; forg
 DECISÃO DO DONO (2026-11-17 11:58): "sim" · atributos: confere=seguro; forge=0.47.1
 ORDEM DO DONO (2026-11-17 11:59): "A pasta ~/.forge-contrib/wt  Peça ao tech-lead para apagar só as cópias de branches que já entraram na develop ou foram fechadas, sem trabalho pendente: nada sem commit e nada que não esteja na origem. Mantenha as dos itens abertos. Depois me diga quanto espaço liberou. E que a limpeza aconteça sozinha ao fim de cada item, para o Forge e para os projetos."
 DECISÃO DO DONO (2026-11-17 12:02): "A" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-17 12:23): "o trabalho e focado neste projeto"
 
 ## Histórico
 - 2026-11-15 10:40: pedido aberto pelo Jarvis para as melhorias recomendadas, separado do 099 (o brief do 099 não cabe mais no teto de 10000 caracteres).
