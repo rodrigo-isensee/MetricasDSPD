@@ -578,6 +578,7 @@
 - E7.413 (node-backend): K-393: separar não preenchido de preenchido errado nas notas de dado ausente.
 - E7.414 (tech-lead): tech-lead do K-397.
 - E7.415 (qa-engineer): qa-engineer do K-397.
+- E7.416 (tech-lead): S1: integrar a develop e resolver o conflito do CHANGELOG (PR 505).
 
 ## Decisões
 
@@ -1629,3 +1630,5 @@ ORDEM DO DONO (2026-11-16 21:59): Dono indisponível até de manhã. O time segu
 - 2026-11-16 22:29: brief selado docs/briefs/105-melhorias-15-11-tech-lead-180.md be5685fdba8586ff3672a3f2cffee56557bab67a6bc4313fd868ea0198522253
 - 2026-11-16 22:29: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-112.md 8c12604202a5376fb9e2a3c9440909b430e9fa8dc8d61a7e39b68a6299397914
 - 2026-11-16 22:29: K-397 entregue (abd6ce6f): reprojeções sem mudança não gravam ctl_coleta; review e QA em curso (E7.414, E7.415). K-389 e K-393 em andamento.
+- 2026-11-16 22:38: brief selado docs/briefs/105-melhorias-15-11-tech-lead-181.md 15eee0d431b39a41b5d75eae4e9d6a3f5ede34f3cf4c975aff05ebbeef092ce0
+- 2026-11-16 22:39: Mesclados: #505 (EI_SUST), #514 (duas vagas), #515 (K-394). #516 (S1) DIRTY com o EI_SUST em criterios-acelerato; tech-lead resolve (E7.416). K-397: review aprovado (df5bfd48).
