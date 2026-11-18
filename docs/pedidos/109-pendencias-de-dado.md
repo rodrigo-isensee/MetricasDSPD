@@ -24,6 +24,7 @@
 - E1.8 (react-frontend): K-416 pela medida (fila296): o índice de seções fica abaixo do cabeçalho fixo (sticky com top igual à altura do cabeçalho, ou outra forma que tire o índice da área coberta); descarta o diff de palpite.
 - E1.9 (tech-lead): review do K-416 corrigido (diff sem commit na 092), em paralelo à medida local.
 - E1.10 (react-frontend): volta 1 do K-416 com o A1 do review r2 (a folga de rolagem soma a altura do índice fixo, variável --h-indice; foco não fica coberto) e o A2 e o A3.
+- E1.11 (tech-lead): delta do review do K-416 depois da volta 1 (dcc54314), parecer na própria branch.
 
 ## Fora do escopo
 
@@ -48,3 +49,5 @@ PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fi
 - 2026-11-18 02:34: E1.8 entregue (react-frontend-3, sem commit na 092): índice sticky abaixo do cabeçalho e dos filtros (md para cima, top pelas variáveis --h-cabecalho e --h-filtros, z-20); diff de palpite desfeito. Medida local pedida ao assistente (fila298); review do tech-lead depois da medida.
 - 2026-11-18 02:36: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-2.md b054578be550662925d27dd619a2e22d3f93a8d093da4b2d3ce51f4e0af9c408
 - 2026-11-18 02:40: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-4.md 1a1a3799f1c763bc63bc3dd9b9cd1e49030273963fefd2dcbe390b7ec50a4018
+- 2026-11-18 02:45: volta 1 medida pelo assistente (fila302-ASSISTENTE): vitest 6/6, tsc rc 0, CT-65 escuro 1/1 e apontamento-qa.spec.ts 55/55 sem retry; commit local dcc54314 na fix/109-k416-alvo-toque.
+- 2026-11-18 02:46: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-3.md c8e530ec1d4c2390048c61e5bc5e67e143b9bc793548ff1ad83df4c8251cd574
