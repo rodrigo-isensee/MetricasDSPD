@@ -62,3 +62,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 - 2026-11-17 21:41: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-5.md 86e6498d4b53731d8d598bcfc516472aa77b83228e2ef4fcb29097e09814bc29
 - 2026-11-17 21:41: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-2.md c0278a65f29a7fec6b2c8dfaaa842773c79e46e709733ca3da675a65b78e7b6c
 - 2026-11-17 21:44: Revalidação do runs-on próprio: review e devops aprovaram; segurança aprovou o diff e mantém A1 (runner v2 sem sonda nem prova do JIT, depende do sudo do dono) como condição do merge. Commit, push e PR pedidos ao assistente (fila284), sem merge.
+- 2026-11-17 21:46: PR #551 aberto pelo assistente (ci/107-runs-on-proprio, head 3bd8fcc7), rótulo afrouxa-regra com a frase do dono em comentário; sem merge até o sudo do dono, a sonda, a prova do JIT, a segurança e o CI verde nos runners próprios.
