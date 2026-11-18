@@ -47,6 +47,7 @@
 - E2.33 (qa-engineer): QA do APM no mesmo head.
 - E2.34 (security-engineer): segurança do APM no mesmo head (dependência nova e configuração obrigatória).
 - E2.35 (security-engineer): K-420, encurtar a sonda S4 de docs/security/107-runs-on-proprio.md (worktree 110-k420).
+- E2.36 (node-backend): volta 1 do APM com os achados dos três portões: A1 bloqueante do review (partida por --import com o loader do agente, instrumentação de fastify e pg provada por teste com URL falsa) e A2 a A4; A2 do QA (teste que prende a ordem de partida); A1 e A2 da segurança.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -123,3 +124,4 @@ PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skil
 - 2026-11-18 13:18: brief selado docs/briefs/110-ship-to-production-devops-engineer-6.md e6d8e2d09af6139499cd537105d5233827a366c46f934e89ffad1c9faef92186
 - 2026-11-18 13:21: O DevOps (Kleberson Sartori) mesclou na develop do GitDev o .gitlab-ci.yml (7891f61f, MR ci-pipeline), que inclui o pipeline mantido em devops/pipelines (protheus/metricas-dspd/index.yml); conferência dos jobs pedida ao assistente (fila375).
 - 2026-11-18 13:22: brief selado docs/briefs/110-ship-to-production-security-engineer-6.md eabc563d7028178841a8f652cb871ee706ed5098cc15efab67307856efa202a7
+- 2026-11-18 13:24: brief selado docs/briefs/110-ship-to-production-node-backend-11.md 8aeb1724d88e9c7f9501557a80b12a5c46f9ce0ca58c0cebb054f1e9916b51ec
