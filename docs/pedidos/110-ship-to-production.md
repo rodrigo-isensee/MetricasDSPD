@@ -39,4 +39,4 @@ PERGUNTA AO DONO (2026-11-18 10:03): docs/architecture/110-divisao-repositorios.
 - 2026-11-18 09:56: Link do front-end no GitDev passado pelo dono: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd-frontend
 - 2026-11-18 09:57: brief selado docs/briefs/110-ship-to-production-software-architect-1.md cdef9774eae419de97c8fba91294958253c68ac9ad6eb2959d3c3e42bf53889b
 - 2026-11-18 10:03: brief selado docs/briefs/110-ship-to-production-software-architect-2.md 55fb475645bec258dd4cb900c627fe832840015146c85ecea019cf99caeb1dd2
-- 2026-11-18 10:15: E2.3 entregue (software-architect-2): ADR do runtime em Kubernetes como proposta. O Jarvis renumerou para 0033, porque o plano 098 reserva a 0031 e a 0032; arquivo docs/architecture/adr/0033-runtime-kubernetes-devops-unifique.md.
+- 2026-11-18 10:06: E2.3 entregue (software-architect-2): ADR do runtime em Kubernetes como proposta. O Jarvis renumerou para 0033, porque o plano 098 reserva a 0031 e a 0032; arquivo docs/architecture/adr/0033-runtime-kubernetes-devops-unifique.md.
