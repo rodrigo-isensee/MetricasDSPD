@@ -428,3 +428,4 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 19:25: 2026-11-18 19:25 E2.119: review da F5 aprovado no c32f350c (A1 recomendado: o filtro também tira a fonte das tarefas agendadas; quando o WS2 trouxer a tarefa do Acelerato, revisar). Falta o QA.
 - 2026-11-18 19:25: 2026-11-18 19:25 E2.120: QA da F5 aprovado no c32f350c (12 testes; mutante sem o filtro cai; A1 recomendado: só acelerato deixa o worker ocioso sem teste que fixe). fila449: F5 para a develop depois do lote 2 e do APM.
 - 2026-11-18 19:29: 2026-11-18 19:29 fila de merges: forge/upgrade-0.47.7 mesclado na develop (!16, 560755da, P-110-18, pronto rc 0, pg 362), fora da ordem do 110 (era da fila antiga); fila451 reafirma a ordem.
+- 2026-11-18 19:30: 2026-11-18 19:30 fila451: fila antiga pausada de novo (K-416 com merge local c80cc8e3 na MetricasDSPD-092, sem push); verificações do lote 2, APM, F5, pacotes e marco zero na fila do suite-unica (2 vagas).
