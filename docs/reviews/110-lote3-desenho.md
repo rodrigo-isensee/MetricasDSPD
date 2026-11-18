@@ -3,8 +3,8 @@ tipo: review
 contrato: 1
 pedido: 110-ship-to-production
 branch: docs/jarvis-2026-10-23
-commit: c1370d9fb162703c2be973dd4068a95b1314f212
-parecer: reprovado
+commit: a2bf8f3989f263c5acdbd0ffc6e848374cf1737a
+parecer: aprovado
 revisor: tech-lead
 data: 2026-11-18
 ---
@@ -77,3 +77,24 @@ Objeto: `docs/architecture/110-lote3-jobs.md` (commit `82188021`, E2.99, do `sof
 4. Seção 3.3: o fallback sai e os testes usam um servidor HTTP local (A6); o teste pg do F0 consulta em laço com prazo (A8).
 5. F6: o intervalo do teste começa em 2019-02-17 (A4). Avisar já o `node-backend` do E2.100.
 6. Para o DevOps (K-423): saída 143 e `SuccessExitStatus` (A7), e a mudança de 1 para 3 no BM.
+
+## Delta
+Revalidação da volta E2.102 (E2.138). Li só `git diff 82188021 a2bf8f39 -- docs/architecture/110-lote3-jobs.md`; o arquivo não mudou depois de `a2bf8f39` até `4bbc99d1`. O que já estava aprovado não foi reaberto.
+
+**Veredito novo: aprovado.** Os dois bloqueantes foram fechados e os recomendados entraram no texto. O `node-backend` pode abrir F0, e as outras fatias seguem a ordem da seção 5.
+
+- A1 (fechado): a seção 4 traz a tabela com uma branch e um PR por fatia (`feature/110-l3-f0-job` … `feature/110-l3-f7-scripts`), com F0 mesclado na `develop` antes de F1 a F4 e F7 depois de F1 e F2. A fatia que passar de 150 linhas se divide antes de abrir o PR. A seção 5 diz o mesmo e põe review e QA em cada PR de fatia. Os cortes por arquivo não mudaram.
+- A4 (fechado): o teste do F6 vale a partir de 2019-02-17 e cita a sonda S1. A sonda S3 abaixo confirma que o intervalo novo não diverge em nenhum instante. A alternativa com -03:00 fixo ficou registrada como opção e não foi adotada: é decisão do arquiteto, como o parecer deixava.
+- A2 (incorporado): seção 2, `process.exit(143)` ao fim do teto, sem drenar no sinal, e o job roda com `node` direto como PID 1, sem `pnpm`. Na 3.3, o `aoSair` só fecha pools, e há um teste novo de unidade em que o `finally` não roda e o código não vira 0.
+- A3 (incorporado): na 3.4, a trava nova fica só em volta de `projetarAcelerato`, depois do coletor, e entrou o teste (c2), em que a coleta sem concorrência sai 0 e projeta.
+- A5 (incorporado): o R-4 foi reescrito (sai 1 depois de 5 s pelo `connectionTimeoutMillis`; `max: 2` continua) e o teste (c) afirma o código 0.
+- A6 (incorporado): o fallback por `AbortSignal` saiu. F3 e F4 usam um servidor HTTP local pela URL do `.env` do teste, e o corte não muda.
+- A7 (incorporado): está como nota para a ficha do DevOps (K-423), com `SuccessExitStatus=143` e a mudança de 1 para 3 no BM. O código não muda.
+- A8 (incorporado): o teste pg do F0 consulta em laço a cada 100 ms, com prazo de 5 s, e estourar o prazo é falha.
+- Seção 7 (Histórico): registra E2.99 e E2.102, achado por achado, e diz que nenhuma decisão do dono nem regra de cálculo mudou. Confere com o diff.
+
+### Achados do delta
+Nenhum.
+
+### Sondas do delta
+- S3 · `Intl` America/Sao_Paulo contra `Date.now()-3h`, a cada 15 min, de 2019-02-17T00:00Z a 2027-01-01 (node) · espera: 0 divergências (premissa do teste do F6 corrigido) · obtido: n=276000, divergencias=0
