@@ -33,6 +33,7 @@
 - E1.19 (security-engineer): revalidação da segurança do runs-on próprio.
 - E1.20 (security-engineer): decisão do falso positivo do multicast na sonda do runner v2 (A ou B).
   - Decisão (security-engineer, 18/11): opção B. Tira 224.0.0.1:80 da lista TCP do rede-teste.sh e prova o 224/4 pela regra. O rc 28 segue exigido nos demais alvos. A15: o runner-rede.sh confere cada faixa com iptables -C antes da marca (devops escreve, dono roda). Parecer em docs/security/107-runner-proprio.md.
+- E1.21 (security-engineer): reconferência do runner v2 com a sonda só ok, a prova do JIT e o incidente das vagas (fila296); diz se o #551 pode mesclar com o CI verde.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -67,3 +68,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 - 2026-11-17 21:46: PR #551 aberto pelo assistente (ci/107-runs-on-proprio, head 3bd8fcc7), rótulo afrouxa-regra com a frase do dono em comentário; sem merge até o sudo do dono, a sonda, a prova do JIT, a segurança e o CI verde nos runners próprios.
 - 2026-11-18 02:10: Dono: 'rodei o comando' (sudo ./runner-rede.sh); marca /run/metricas-ci.ok de 18/11 02:08. Assistente segue com a sonda e a prova do JIT (fila292); depois a segurança reconfere e o #551 roda nos runners próprios.
 - 2026-11-18 02:11: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-3.md 0e6b37f8f781a7a4345ecb40b863d73336912b514e034356fe51b82d361ca6b5
+- 2026-11-18 02:30: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-4.md a88605478cf09c0735f7e52a3ed913b3a31ea4793111ad37b23c11d36dcc7d58

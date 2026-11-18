@@ -21,6 +21,7 @@
 - E1.5 (react-frontend): K-416, alvo de toque dos links #secao-* no tema escuro (CT-65), só edição, sem rodar pnpm.
 - E1.6 (tech-lead): review do K-416 (diff sem commit na 092), parecer no repositório principal.
 - E1.7 (agile-coach): conciliar a coluna Pronto para fazer do KANBAN.md com a develop (cartões já mesclados saem para Pronto com o PR; os de fato abertos ficam, com dependência e prioridade para métricas operacionais, Acelerato e Apontamento).
+- E1.8 (react-frontend): K-416 pela medida (fila296): o índice de seções fica abaixo do cabeçalho fixo (sticky com top igual à altura do cabeçalho, ou outra forma que tire o índice da área coberta); descarta o diff de palpite.
 
 ## Fora do escopo
 
@@ -40,3 +41,4 @@ PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fi
 - 2026-11-18 00:08: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-1.md 918ab152fee761bf62bd26775aa4bc1ca6184148443ce168fdcbe96615956b5c
 - 2026-11-18 00:10: K-416: review reprovou a correção (palpite sem medida do axe). Causa provável: o cabeçalho fixo (AppShell.tsx:101) cobre os links #secao-* depois da rolagem; o tema não é a causa. Fica parado até o CI do PR rodar o e2e da linha 798 e o trace.zip mostrar o nó e o espaço; aí a correção vem com a medida.
 - 2026-11-18 02:22: brief selado docs/briefs/109-pendencias-de-dado-agile-coach-1.md b866fddd3d8ae68ef10c147fc2d97ad6484979a1ba8290f92054f912f315bcb5
+- 2026-11-18 02:30: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-2.md a3e4c011d2d9f6da92be7193700a1069bef59e54a8018b367fafc1b071b0db68
