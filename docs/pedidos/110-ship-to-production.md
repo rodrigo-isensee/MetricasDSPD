@@ -138,6 +138,8 @@
 - E2.125 (software-architect): ADR 0003, A1 e A2 do review E2.123: "nova alta só por decisão do dono" e a leitura que conta no critério de reversão (gate de bundle do CI no commit promovido).
 - E2.126 (node-backend): tirar packages/metricas/src/businessmap/testing.ts (só para testes, fora de exports, importado só por testes) do build do pacote @metricas-dspd/metricas, para não ir ao .tgz, sem mudar os testes que o usam.
 - E2.127 (tech-lead): delta do review do K-426 (diff sem commit sobre f2ecd021 (outro repositório) em e2e/scripts/tamanho-bundle.mjs e web/scripts/size.mjs) com a P-110-32 = B.
+- E2.128 (node-backend): fatia F0 do lote 3 (contrato de job): server/src/plataforma/job.ts, descarregarApm em plataforma/apm.ts e os testes, como em docs/architecture/110-lote3-jobs.md.
+- E2.129 (devops-engineer): lote 5a do back-end (docs/devops/110-lote5-imagem.md, seção 6): server/Dockerfile com digest, NODE_ENV, HEALTHCHECK e COPY seletivo; .dockerignore; healthcheck desligado em migrate, coleta e worker nos compose; parecer de devops.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -463,3 +465,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:24: brief selado docs/briefs/110-ship-to-production-tech-lead-33.md 9d6451877c5b9f941494524fde90bfb666fe206c5d6e0eaaa884ae9458a9b41f
 - 2026-11-18 20:27: 2026-11-18 20:27 E2.127: delta do review do K-426 aprovado (F8 = graficos-* + charts-* nos dois scripts, teto 135 como a ADR 0003; ramos de falha provados em cópia; A3 recomendado: guarda de F8 vazio no size.mjs). fila461: K-426 na série depois do marco zero.
 - 2026-11-18 20:32: 2026-11-18 20:32 fila de merges: APM mesclado na develop (!19, 258ad0bd, P-110-18, pronto rc 0, pg 362). F0 do lote 3 e lote 5a liberados (worktrees da fila450).
+- 2026-11-18 20:33: brief selado docs/briefs/110-ship-to-production-node-backend-27.md b5793bd26a1885c0734fde6d5ed17d94a72805b827dee5eb4ae39bf2ef769a95
+- 2026-11-18 20:33: brief selado docs/briefs/110-ship-to-production-devops-engineer-22.md 95300e7a89da12b95124d60c251cb064c4f9d0753a6d02ce6e12108aff48c538
