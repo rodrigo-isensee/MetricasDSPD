@@ -65,7 +65,7 @@
 - E2.51 (qa-engineer): QA dos pacotes no mesmo head.
 - E2.52 (security-engineer): segurança dos pacotes no mesmo head (pacotes públicos, ADR 0020, nada do coletor no .tgz).
 - E2.53 (node-backend): volta 1 dos pacotes com os achados dos três portões: A1 bloqueante da segurança (publishConfig.registry do GitDev nos 3 package.json, sem token), A1 bloqueante do review e A4 da segurança (roteiro sem private), A2 (path do coletor no mock), A3 da segurança (prepack com build).
-- E2.54 (tech-lead): passo 4 da divisão: raiz nova do repositório do front-end (package.json com web e e2e, eslint, tsconfig base, prettier, .npmrc do registro do GitDev sem token, CLAUDE.md mínimo, .githooks, docker/web com contexto na raiz) na worktree do front, sobre a história filtrada.
+- E2.54 (react-frontend): passo 4 da divisão: raiz nova do repositório do front-end (package.json com web e e2e, eslint, tsconfig base, prettier, .npmrc do registro do GitDev sem token, CLAUDE.md mínimo, .githooks, docker/web com contexto na raiz) na worktree do front, sobre a história filtrada.
 - E2.55 (devops-engineer): lote 6, ficha de implantação docs/implantacao.txt (nível 4 da skill ship-to-production), com as respostas do dono e a lista do que ainda falta.
 - E2.56 (devops-engineer): comandos dos jobs agendados de coleta real (BusinessMap e Acelerato) para o Kubernetes e para a VM provisória.
 
@@ -180,3 +180,4 @@ DECISÃO DO DONO (2026-11-18 14:10): P-110-15 (pergunta 2 da ficha): endereços 
 - 2026-11-18 14:05: brief selado docs/briefs/110-ship-to-production-devops-engineer-11.md e317232ff7b5ca1383d719a12faac553b88b496ababc9d740626edd2b3a99e9b
 - 2026-11-18 14:06: Assistente com glab: o pipeline do DevOps só tem o job publish-homolog (publica os pacotes), não roda os nossos testes; só a main está protegida (develop e homolog não); merge_method=merge, squash opcional; registro npm = projeto 893. O Kleberson mesclou feature/110-l3-pacotes direto na homolog (b54584d1) e o pipeline publicou contratos, metricas e mock 0.1.0; o assistente conferiu os 3 .tgz publicados: nada do coletor, nenhum teste, sem private (ADR 0020 respeitada). A homolog ficou à frente da develop.
 - 2026-11-18 14:06: brief selado docs/briefs/110-ship-to-production-devops-engineer-12.md 9ab87302b9b2a6f2e77769c9361550ddbc28723b2baf82e936274de095ea8649
+- 2026-11-18 14:11: brief selado docs/briefs/110-ship-to-production-react-frontend-1.md 6597ad4f6498b2aeca8ca38c92d75c93a8c3f530c3caa36a4549371a1d8598c9
