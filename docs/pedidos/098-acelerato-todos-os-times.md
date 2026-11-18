@@ -29,6 +29,7 @@
 - E1.14 (qa-engineer): delta do QA do B1 no head 34793256.
 - E1.15 (tech-lead): delta do review do B1 no mesmo head.
 - E1.16 (security-engineer): delta da segurança do B1 no mesmo head.
+- E1.17 (node-backend): resolver o conflito do merge da develop (T8) em server/tests/migracoes.ts, 0042 antes da 0043; o checksums.json o assistente regenera.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -85,3 +86,4 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-4.md 4c599db5dc9da2da701a78a093bdf3fd9276bb98e883f2161926eab32620c0fe
 - 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-2.md 49fcaf6080445d489f756b0a06e6dea4af7dbe23f20d1e8f85f6cd71336a8f06
 - 2026-11-18 06:44: deltas do B1 no head 34793256: review aprovado (A5: PR com teto excedido, 171 linhas), segurança aprovada, QA reprovado só pelo A7 (falta a 0042 do T8, esperado). B1 entra na fila logo depois do T8, com a branch atualizada e o QA revalidando o A7 no CI do PR (fila325).
+- 2026-11-18 09:51: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-5.md 9e0fee2f1aa3b5d32c41a1d9ede7df9926e0d40db2ce6ac7fcd9184a8d223fcf
