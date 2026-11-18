@@ -124,6 +124,7 @@ DECISÃO DO DONO (2026-11-18 14:18): P-110-21 (pergunta 7 da ficha): horários m
 DECISÃO DO DONO (2026-11-18 14:19): P-110-22 (pergunta 8 da ficha): o dono autoriza janelas de reprocessamento do Acelerato fora do horário de coleta (ex.: 20h às 05h), com aviso de 1 dia útil; a coleta do Acelerato fica parada só durante a janela → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:20): P-110-23 (pergunta 9 da ficha): 2 réplicas da api e 2 da web no Kubernetes; os jobs de coleta sem réplica → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:21): P-110-24 (perguntas 1 e 5 da ficha): o dono é o dono técnico e contato; ele fornece ao cofre os valores do BusinessMap e do MySQL do Acelerato; o certificado do Acelerato entra como variável (ACELERATO_MYSQL_TLS_CERT_PEM); senhas dos papéis pelo DBA, sal gerado uma vez, APM pelo DevOps → "1- Eu, 2- Eu, 3 - como variavel" · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 14:24): P-110-25: PESSOA_ELIMINADA_SAL diferente por ambiente (homologação e produção), gerado uma vez cada e guardado no cofre do DevOps → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
