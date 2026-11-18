@@ -19,6 +19,7 @@
 - E1.3 (security-engineer): parecer de segurança do plano (lista de escrita, rede, excludedCommands).
 - E1.4 (dono): rodar os comandos no terminal dele.
 - E1.5 (devops-engineer): conferir, dentro da proteção, que commit, testes e pronto rodam numa cópia da pasta única.
+- E1.6 (security-engineer): parecer de segurança dos comandos da opção C (docs/devops/106-cofre.md) antes de o dono rodar.
 
 ## Fora do escopo
 - Qualquer mudança no repositório do Forge (diretriz do dono: projeto não mexe no Forge, só sugere) · `confirmado`
@@ -40,3 +41,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta à pergunta de como proteger os ar
 - 2026-11-17 20:39: Segurança reprovou o plano (docs/security/106-pasta-unica.md): A1 .env copiado nos clones fica legível na proteção (052d e 056d já expõem hoje), A2 store-dir global, A3 falta allowUnsandboxedCommands false no settings do dono. Volta E7.605 ao devops; comandos ao assistente só depois da aprovação.
 - 2026-11-17 20:40: Assistente (fila264): não muda o ~/.claude/settings.json do dono (allowUnsandboxedCommands false, A3); esse passo fica para o dono de manhã. O resto dos comandos ele roda um por vez, conferindo, e devolve antes de apagar dado sem cópia.
 - 2026-11-17 20:57: Revalidação 2 reprovou (648abe4b): A13 segredos fora das cópias legíveis na proteção (~/.env-metricas-*, ~/backups-metricas com dumps e roles-*.sql, listas.json, .env de Metricas/MetricasDSPD-demo); A14 dono ainda rodaria em cópia gravável. Terceira reprovação: pela regra das 2 tentativas, o plano para e vira decisão do dono de manhã (cofre único com leitura negada por caminho no settings dele).
+- 2026-11-17 21:50: brief selado docs/briefs/106-seguranca-copias-security-engineer-1.md 2f9a6056c5e7e7d7a8e9a98cf7aa75a53e4e0ee6946280a873ea7d79809648f3
