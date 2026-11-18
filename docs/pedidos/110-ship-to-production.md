@@ -53,3 +53,4 @@ DECISÃO DO DONO (2026-11-18 11:18): P-110-10: juntar sem force (merge --allow-u
 - 2026-11-18 10:18: brief selado docs/briefs/110-ship-to-production-software-architect-3.md 14ebf59514fa4e1a0b3f8ae63481a12d412786fc65f2ce74c5c8612270fc1386
 - 2026-11-18 11:46: GitDev sincronizado sem force (fila354-ASSISTENTE): develop ab7c0dae e homolog b5d15db5 com a árvore igual ao GitHub e os 2 commits do Matheus na história; 9 branches de trabalho e 4 tags enviadas. main pronta em c4b1fb3d, à espera do push do dono.
 - 2026-11-18 12:24: main no GitDev por MR !1 (sync/github-main), aberto pelo assistente a pedido do dono; o dono aprova e mescla. Dono liberou ~/MetricasDSPD-wt; worktrees dos lotes 1 e 2 pedidas (fila357).
+- 2026-11-18 12:24: Dono respondeu 'pronto' sobre o MR !1 da main no GitDev; pedida a conferência e a troca do origin para o GitDev (fila358).
