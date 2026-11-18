@@ -32,6 +32,7 @@
 - E2.18 (tech-lead): delta do review do lote 2 depois da volta de documentação (ADR 0023 §3, 105, 061 e runbook; diff sem commit sobre 49967f0a).
 - E2.19 (devops-engineer): normalização do GitDev: inventário de tudo no repositório que depende do GitHub (.github, gh nos scripts, hooks, docs, CLAUDE.md, fila de merge) e proposta do que muda; lista das configurações do projeto no GitDev (branch padrão, branches protegidas, regras de MR, rótulos) para o dono ou o assistente aplicar; sem escrever pipeline (é do DevOps da Unifique).
 - E2.20 (software-architect): HA01 do worker: o que o consumidor da outbox (consumidorColetaConcluida) faz de fato em produção, se tem efeito real e se o worker vira deployable na ficha; recomendação com evidência.
+- E2.21 (node-backend): volta 2 do passo 2: o lint do pronto não enxerga packages/empacotar.mjs e packages/provar-empacotado.mjs (parsing error do project service).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -91,3 +92,5 @@ PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skil
 - 2026-11-18 12:42: brief selado docs/briefs/110-ship-to-production-tech-lead-3.md 88b7f41fe928406a3eefa10946889ea721f7f72eaab2f9bfe23ecc1372a2b494
 - 2026-11-18 12:44: brief selado docs/briefs/110-ship-to-production-devops-engineer-4.md b24e7c911e4a6faa2b677c29a0115f83950329b2d0c5deb1f88f54b3d6ccbd3e
 - 2026-11-18 12:51: brief selado docs/briefs/110-ship-to-production-software-architect-5.md 87edf5d2c4c8d2da44b26103fee709d45348defb7936e29201a622ce2c1068e4
+- 2026-11-18 12:53: prova do passo 2 da divisão (fila366-ASSISTENTE): oráculo IGUAL. Web 119 arquivos e 1928 testes com os pacotes .tgz, os três hashes da base mock iguais, Node ESM e tsc nodenext rc 0. Só o lint do pronto falhou nos dois .mjs novos.
+- 2026-11-18 12:53: brief selado docs/briefs/110-ship-to-production-node-backend-6.md 1a2998a911aeb513c26fd696ab3b30b1dd6ed11ce7ace6ab33c92feda9ec8a02
