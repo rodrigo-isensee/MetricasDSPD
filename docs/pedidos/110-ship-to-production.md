@@ -65,6 +65,8 @@
 - E2.51 (qa-engineer): QA dos pacotes no mesmo head.
 - E2.52 (security-engineer): segurança dos pacotes no mesmo head (pacotes públicos, ADR 0020, nada do coletor no .tgz).
 - E2.53 (node-backend): volta 1 dos pacotes com os achados dos três portões: A1 bloqueante da segurança (publishConfig.registry do GitDev nos 3 package.json, sem token), A1 bloqueante do review e A4 da segurança (roteiro sem private), A2 (path do coletor no mock), A3 da segurança (prepack com build).
+- E2.54 (tech-lead): passo 4 da divisão: raiz nova do repositório do front-end (package.json com web e e2e, eslint, tsconfig base, prettier, .npmrc do registro do GitDev sem token, CLAUDE.md mínimo, .githooks, docker/web com contexto na raiz) na worktree do front, sobre a história filtrada.
+- E2.55 (devops-engineer): lote 6, ficha de implantação docs/implantacao.txt (nível 4 da skill ship-to-production), com as respostas do dono e a lista do que ainda falta.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -104,6 +106,7 @@ DECISÃO DO DONO (2026-11-18 13:45): o pipeline do GitDev roda primeiro sem os t
 DECISÃO DO DONO (2026-11-18 13:49): respostas à lista do DevOps: 1 os testes entram no pipeline na próxima etapa; 2 a publicação dos pacotes sai do pipeline do back-end; 3 o front instala os pacotes pelo GitLab; 4 Kubernetes, 5 banco e 6 cofre ficam com o DevOps; 7 a rede é interna; 8 os valores do APM vão no cofre; 9 não há ferramenta da empresa para vigiar dependências → "1- sim na proxima vai rodar por enquanto nao e necessario, 2 -sim, 3- sim vai instalar pelo kitlab,4 5 e 6 o devs vao fazer.7 -sim interno, 8- sim vai no cofre, 9- nao tem ferramenta." · atributos: confere=seguro; forge=0.47.4
 ORDEM DO DONO (2026-11-18 13:54): pelo assistente do app: o 110-l3 (pacotes sem private) foi enviado sem a prova final (o pronto com os 3 testes da ADR 0020 não rodou nesta versão); os portões ainda precisam passar antes do merge → "envie os pacotes / salte a prova e envie agora"
 DECISÃO DO DONO (2026-11-18 13:55): a biblioteca continua publicada a partir do back-end (sem terceiro repositório); reconfirma a P-110-2 → "A" · atributos: confere=seguro; forge=0.47.4
+ORDEM DO DONO (2026-11-18 14:05): prioridade: subir o código do front-end para protheus/metricas-dspd-frontend antes do resto (passo 4 da divisão antes da publicação dos pacotes); depois terminar a ficha de implantação (lote 6) → "preciso que por primeiro suba o codigo do front end | ai termine a ficha de implantacao"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
