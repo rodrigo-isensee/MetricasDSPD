@@ -297,3 +297,4 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 - 2026-11-18 16:25: 2026-11-18 16:25 fila415: K-424 do front commitado, feature/110-front-k424 = f9d55eb9 (outro repositório). Portões E2.88 e E2.89.
 - 2026-11-18 16:25: brief selado docs/briefs/110-ship-to-production-tech-lead-18.md 21be3908ad097c3900152f1afd96ed3c95843ddb9ed19153cd7ceb722d7eb01c
 - 2026-11-18 16:25: brief selado docs/briefs/110-ship-to-production-qa-engineer-13.md 813cb4ff0e041664a2fe8fa47eb3a722b3a21a0e4040289cb0bc9bc46397b94e
+- 2026-11-18 16:26: 2026-11-18 16:26 E2.87: roteiro de smoke em docs/qa/110-smoke-homologacao.md (parte A no navegador, 10 passos; parte B curl e kubectl para o DevOps; homolog e produção por BASE). Não executado (sem acesso ao cluster).
