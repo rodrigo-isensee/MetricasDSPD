@@ -229,3 +229,4 @@ DECISÃO DO DONO (2026-11-18 15:10): P-110-26: no front, o .githooks/pre-push de
 - 2026-11-18 15:08: 2026-11-18 15:08 E2.69 delta do review do MR !7 aprovado (A1, A3, A4 resolvidos; A5 a A7 recomendados vão a cartão). fila401: assistente commita as voltas e o parecer e envia, sem mesclar.
 - 2026-11-18 15:10: 2026-11-18 15:10 fila401: voltas e parecer do MR !7 commitados e enviados, head aea51356595431c9d466d465e9c1d3944aa87fd0 (outro repositório: GitDev); pipeline 191730 com 0 jobs e sem erro de yaml (caso P-110-18); não mesclado, aguardando o dono.
 - 2026-11-18 15:11: 2026-11-18 15:11 fila402: assistente cria feature/110-front-prepush no front e tira do pre-push as chamadas aos scripts do back-end (P-110-26); MR para a develop do front sem mesclar, depois review.
+- 2026-11-18 15:16: brief selado docs/briefs/110-ship-to-production-devops-engineer-16.md dc19eec02be6c2641fb254618e21299d9a6dc67922e3a5a9539741cc63a0dbe1
