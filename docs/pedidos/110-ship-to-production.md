@@ -68,6 +68,7 @@
 - E2.54 (react-frontend): passo 4 da divisão: raiz nova do repositório do front-end (package.json com web e e2e, eslint, tsconfig base, prettier, .npmrc do registro do GitDev sem token, CLAUDE.md mínimo, .githooks, docker/web com contexto na raiz) na worktree do front, sobre a história filtrada.
 - E2.55 (devops-engineer): lote 6, ficha de implantação docs/implantacao.txt (nível 4 da skill ship-to-production), com as respostas do dono e a lista do que ainda falta.
 - E2.56 (devops-engineer): comandos dos jobs agendados de coleta real (BusinessMap e Acelerato) para o Kubernetes e para a VM provisória.
+- E2.57 (devops-engineer): ficha de implantação atualizada com as respostas do dono (P-110-12 a P-110-24) e a lista do que ainda falta para virar docs/implantacao.txt.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -122,6 +123,7 @@ DECISÃO DO DONO (2026-11-18 14:17): P-110-20 (pergunta 6 da ficha): a homologa�
 DECISÃO DO DONO (2026-11-18 14:18): P-110-21 (pergunta 7 da ficha): horários mantidos em America/Sao_Paulo, em produção e homologação: BusinessMap 06:00 diário, Acelerato 06:30 diário, releitura do Acelerato domingo 07:30, referências domingo 05:00 → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:19): P-110-22 (pergunta 8 da ficha): o dono autoriza janelas de reprocessamento do Acelerato fora do horário de coleta (ex.: 20h às 05h), com aviso de 1 dia útil; a coleta do Acelerato fica parada só durante a janela → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:20): P-110-23 (pergunta 9 da ficha): 2 réplicas da api e 2 da web no Kubernetes; os jobs de coleta sem réplica → "A" · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 14:21): P-110-24 (perguntas 1 e 5 da ficha): o dono é o dono técnico e contato; ele fornece ao cofre os valores do BusinessMap e do MySQL do Acelerato; o certificado do Acelerato entra como variável (ACELERATO_MYSQL_TLS_CERT_PEM); senhas dos papéis pelo DBA, sal gerado uma vez, APM pelo DevOps → "1- Eu, 2- Eu, 3 - como variavel" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
