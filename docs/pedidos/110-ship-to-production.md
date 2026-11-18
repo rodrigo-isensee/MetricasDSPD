@@ -81,6 +81,11 @@
 - E2.67 (tech-lead): volta 1 do MR !7: proteção das branches no GitDev escrita como alvo, não como feita (A1 bloqueante em CLAUDE.md:61, praticas.md:121, guia-do-desenvolvedor.md:163, fluxo-homologacao.md:189), A3 (homolog.yml e rodada noturna no presente em praticas.md:136-137) e A4 (título "feito pelo dono" em fluxo-homologacao.md:174).
 - E2.68 (tech-lead): mesma classe do A1 em docs/engineering/praticas.md:129 (develop e homolog dadas como protegidas).
 - E2.69 (tech-lead): delta do review do MR !7 depois das voltas, por instância independente.
+- E2.70 (tech-lead): review do MR !4 do front (pre-push sem os scripts do back-end, P-110-26), de ca063160 (outro repositório) a 92ae74fd (outro repositório).
+- E2.71 (qa-engineer): QA do MR !4 do front no mesmo intervalo.
+- E2.72 (devops-engineer): lote 5 do front (docs/devops/110-lote5-imagem.md, seções 2, 3, 4 e 6): template do nginx com API_UPSTREAM, nginx-unprivileged na 8080 por digest, HEALTHCHECK, .dockerignore e parecer de devops, na branch feature/110-front-lote5.
+- E2.73 (node-backend): APONTAMENTO_HOSTS (P-110-27): lista de nomes aceitos por ambiente, lida em runtime, comparação exata de Host e Origin, com testes e .env.example.
+- E2.74 (software-architect): revisão da ADR 0020 rev. 4 (R4-5) e da ADR 0018 (D-1) para a P-110-27.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -234,3 +239,7 @@ DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a ace
 - 2026-11-18 15:16: brief selado docs/briefs/110-ship-to-production-devops-engineer-16.md dc19eec02be6c2641fb254618e21299d9a6dc67922e3a5a9539741cc63a0dbe1
 - 2026-11-18 15:20: 2026-11-18 15:20 E2.37: desenho do lote 5 em docs/devops/110-lote5-imagem.md: compilar o server com tsc em 5a/5b (tsx como rede), HEALTHCHECK live no server e / no web, nginx-unprivileged com API_UPSTREAM no front (lote no repositório do front), prova descartável antes do 5b (coletor fora do build dos pacotes, 43 migrações .ts).
 - 2026-11-18 15:21: 2026-11-18 15:21 front: outra pessoa mesclou !3 (pipeline do front) e !1 develop->homolog apagando a develop; !2 fechado sem merge; homolog do front = ca063160 (outro repositório). Time recria a develop do front a partir da homolog (fila405); MR do pre-push (d0870eed, pronto verde) vai para a develop nova.
+- 2026-11-18 15:31: brief selado docs/briefs/110-ship-to-production-node-backend-16.md aed2e6df6f1f57c3ae68bd6d360eeed690aec23601d0c119c070a872cef090f2
+- 2026-11-18 15:33: brief selado docs/briefs/110-ship-to-production-tech-lead-15.md b767fce91bb693b58398a0f1036dc0e36217cc5da1ff45fcd757c67f94dabc94
+- 2026-11-18 15:33: brief selado docs/briefs/110-ship-to-production-qa-engineer-9.md db10c18b140afcfea04ef0d3f105c3c2df67ae5cfaed24dc0a032202f05d7d51
+- 2026-11-18 15:33: brief selado docs/briefs/110-ship-to-production-devops-engineer-17.md 307832fb576bb309b252f2b3e1da65d86e6efe259d5209f08a6c1a3d4dee358c
