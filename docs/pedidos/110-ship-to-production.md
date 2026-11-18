@@ -106,6 +106,7 @@
 - E2.93 (tech-lead): delta do review do APONTAMENTO_HOSTS (bb4d317e..696d4e9f) e alinhamento com a ADR 0020 R7 da branch docs/110-adr-apontamento-hosts.
 - E2.94 (qa-engineer): delta do QA do APONTAMENTO_HOSTS no mesmo intervalo.
 - E2.95 (security-engineer): delta da segurança do APONTAMENTO_HOSTS no mesmo intervalo.
+- E2.96 (tech-lead): delta do review do worker: o teste novo de server/tests/outbox-drenar.test.ts (sem commit sobre 86e798f0) que cobre o ramo processar ?? processarOutbox de drenar.ts.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -171,6 +172,7 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 PERGUNTA AO DONO (2026-11-18 16:48): P-110-29: a regra inviolável T2.6 manda marcar nos gráficos toda mudança de critério com data. Leituras: A) as mudanças de critério registradas durante o desenvolvimento deixam de contar; o marco zero do sistema passa a ser 2026-11-19 e só mudanças a partir dele geram o aviso (recomendado); B) o aviso some de vez (contra a T2.6, exigiria mudar a regra do briefing); C) a data das mudanças atuais passa a ser 2026-11-19 (o aviso some hoje e volta nas séries que cruzarem amanhã). → "retire o aviso Esta série atravessa uma mudança de critério. Não compare antes e depois diretamente das metricas ele deve comecar a valer a partir de amanha."
 DECISÃO DO DONO (2026-11-18 16:50): P-110-29 = A: 2026-11-19 é o marco zero do sistema para a T2.6: as mudanças de critério registradas antes dele (desenvolvimento) não geram mais o aviso 'Esta série atravessa uma mudança de critério'; o registro delas fica (nunca sobrescrever histórico); mudanças a partir de 2026-11-19 voltam a gerar o aviso. → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 17:12): P-110-30: o banco de homologação (separado da produção) já foi criado pelo DBA e as senhas estão no cofre; sai da lista de pendências do dono e da ficha. → "Pedir ao DBA o banco de homologação e cuidar das senhas no cofre.: isso ja esta certo o dba fez la" · atributos: confere=seguro; forge=0.47.4
+ORDEM DO DONO (2026-11-18 17:14): O-110-31: prioridade ao pedido 110 (ship-to-production do claude-dev) antes de qualquer outro trabalho; a fila antiga e o porte das entregas antigas para o front ficam para depois. Contexto: o dono informou que a produção já está sendo feita (DevOps). → "preciso acabar as mudancas do claude-dev antes"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -328,3 +330,5 @@ DECISÃO DO DONO (2026-11-18 17:12): P-110-30: o banco de homologação (separad
 - 2026-11-18 17:11: 2026-11-18 17:11 E2.95: delta da segurança do APONTAMENTO_HOSTS aprovado no 696d4e9f (nove formas de IP recusadas, R7-4 com HOST em todas as formas, mensagens sem eco; recomendados A4 smoke no ambiente, A5 1º marcador da R7-4 na ADR, A6 literais nos testes, vão ao K-427). Três portões verdes. fila426: commit dos pareceres, MRs do código e das ADRs para a develop e promoção develop -> homolog.
 - 2026-11-18 17:11: 2026-11-18 17:11 dono: "fiz os merges" (quais MRs: conferência pedida ao assistente na fila427).
 - 2026-11-18 17:12: 2026-11-18 17:12 dono: "ja esta hml funcionando" (homologação no cluster em pé, com o banco do DBA e as senhas do cofre).
+- 2026-11-18 17:13: 2026-11-18 17:13 E2.90: ramo descoberto era o.processar ?? processarOutbox em operacao/drenar.ts; teste novo em outbox-drenar.test.ts (sem commit); pronto rc 0 com 100% em statements, branches, functions e lines. Delta do review E2.96.
+- 2026-11-18 17:14: 2026-11-18 17:14 fila427: o dono mesclou !7 (ce8760fb), !6 K-420 (f25e6ebf) e !3 lote 1 (b5b4f6b6) na develop do back-end; develop = b5b4f6b6, homolog = b54584d1, main = bf3a4deb. Dono: "a producao ja ta sendo feita". fila428: fila do assistente repriorizada para o 110.
