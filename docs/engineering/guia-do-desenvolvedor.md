@@ -160,7 +160,7 @@ flowchart LR
 | `e2e` | Playwright Chromium (`--with-deps`), inclui axe nos dois temas | só PR (e disparo manual) |
 | `perf` | `test:perf` + Lighthouse | PR para `main`, agendado 1x/noite e disparo manual |
 
-Proteção: `develop`, `homolog` e `main` são branches protegidas no GitDev (sem push direto nem force push; merge por MR; na `main` só o usuário mescla); os checks exigidos voltam quando os testes entrarem no pipeline ("Pipelines must succeed"). Não há Dependabot no GitDev. Localmente, o hook `pre-push` roda lint e typecheck antes de enviar (e continua bloqueando a `main`). Falha no pipeline: o log do job na página do pipeline do MR no GitDev.
+Proteção (alvo): `develop`, `homolog` e `main` protegidas no GitDev (sem push direto nem force push; merge por MR; na `main` só o usuário mescla); hoje só a `main` está protegida, e a de `develop` e `homolog` está pedida ao DevOps; os checks exigidos voltam quando os testes entrarem no pipeline ("Pipelines must succeed"). Não há Dependabot no GitDev. Localmente, o hook `pre-push` roda lint e typecheck antes de enviar (e continua bloqueando a `main`). Falha no pipeline: o log do job na página do pipeline do MR no GitDev.
 
 ## 9. Solução de problemas
 

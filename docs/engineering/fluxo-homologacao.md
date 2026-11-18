@@ -38,7 +38,7 @@ Regras:
 | develop → homolog | `tech-lead`, com o Jarvis abrindo o PR; o usuário é avisado | é rotina de time, sem decisão de produto; os gates automáticos decidem |
 | homolog → main | **somente o usuário** | a main é do usuário (CLAUDE.md); é a validação de negócio |
 
-Ressalva: no GitDev, quem mescla é quem a branch protegida deixa ("Allowed to merge"): na `main`, só o usuário; em `develop` e `homolog`, o papel que mescla (o tech-lead envia `develop` e `homolog`, decisão do dono P-110-10). Se o token do assistente tem `Maintainer` ou só `Developer` é pergunta aberta ao dono (`docs/devops/110-gitdev-normalizar.md` §2.7); nenhum agente mescla na `main`, e o merge de MR pelo assistente passa pelo prompt de permissão.
+Ressalva: no GitDev, quem mescla é quem a branch protegida deixa ("Allowed to merge"): na `main`, só o usuário; em `develop` e `homolog`, quando protegidas (alvo: hoje só a `main` está protegida, e a de `develop` e `homolog` está pedida ao DevOps), o papel que mescla (o tech-lead envia `develop` e `homolog`, decisão do dono P-110-10). Se o token do assistente tem `Maintainer` ou só `Developer` é pergunta aberta ao dono (`docs/devops/110-gitdev-normalizar.md` §2.7); nenhum agente mescla na `main`, e o merge de MR pelo assistente passa pelo prompt de permissão.
 
 ## 4. Gates e checks por branch
 
@@ -62,7 +62,7 @@ O job que substitui o antigo `homolog-aprovada` (a escrever pelo DevOps; `docs/d
 
 ## 5. Proteção de branch (GitDev)
 
-Settings > Repository > Protected branches (detalhe e estado em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2, a conferir no GitDev):
+Alvo: as regras abaixo; hoje só a `main` está protegida, e a proteção de `develop` e `homolog` está pedida ao DevOps. Settings > Repository > Protected branches (detalhe e estado em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2, a conferir no GitDev):
 
 | Branch | Regras |
 |---|---|
@@ -72,7 +72,7 @@ Settings > Repository > Protected branches (detalhe e estado em `docs/devops/110
 
 - "Pipelines must succeed" só liga quando o pipeline tiver os testes: antes disso bloquearia todo MR. Até lá vale a regra P-110-18 (§15).
 - O gate vive em **scripts do repositório** (`pnpm run ...`); o pipeline só decide quando chamá-los.
-- O hook `.githooks/pre-push` passa a recusar `homolog` também? **Não**: ele bloqueia só a `main`; homolog é bloqueada pela proteção de branch. (Se o usuário quiser homolog só por MR local também, é uma linha no hook.)
+- O hook `.githooks/pre-push` passa a recusar `homolog` também? **Não**: ele bloqueia só a `main`; a `homolog` será bloqueada pela proteção de branch (alvo: hoje só a `main` está protegida, e a de `develop` e `homolog` está pedida ao DevOps). (Se o usuário quiser homolog só por MR local também, é uma linha no hook.)
 
 ## 6. Hotfix
 
@@ -171,7 +171,7 @@ Observações do desenho (alvo do pipeline novo):
 - Status de commit não serve de evidência (qualquer um publica um): a evidência é o job do pipeline do sha.
 - Pendente (fora do mínimo útil; é cartão visível: M7 E2E contra a pilha implantada, M8 conferir origem `develop` no PR para `homolog`, M5 endurecimento do Compose): etapas H3 completa (contrato e paridade por HTTP), H4 contra o ambiente, H5 contra o Postgres de homologação, H6, H7, tags `-rc`, CHANGELOG e workflow de release.
 
-## 14. Roteiro: proteção de branches no GitDev (feito pelo dono)
+## 14. Roteiro: proteção de branches no GitDev (a aplicar pelo dono)
 
 Aplicação pelo dono (`R-CONFORMIDADE`; nenhum agente altera a proteção). Os passos e as opções que dependem da edição do GitDev (Free ou Premium) estão em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2; aqui fica o resumo.
 
@@ -186,7 +186,7 @@ Aplicação pelo dono (`R-CONFORMIDADE`; nenhum agente altera a proteção). Os 
 
 ## 15. Proteção da `develop` e merge sem testes no pipeline
 
-A `develop` é branch protegida no GitDev (§14): sem push direto, sem force push, merge só por MR, com squash. Os checks exigidos (alvo) são os nomes de job da §4, gate 1: `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `perf` não entra (só roda em MR para `homolog` e `main` e travaria todo MR para a `develop`); `seguranca` segue informativo até o dono decidir torná-lo bloqueante.
+Alvo: a `develop` protegida no GitDev (§14), sem push direto, sem force push, merge só por MR, com squash; hoje só a `main` está protegida, e a proteção de `develop` e `homolog` está pedida ao DevOps. Os checks exigidos (alvo) são os nomes de job da §4, gate 1: `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `perf` não entra (só roda em MR para `homolog` e `main` e travaria todo MR para a `develop`); `seguranca` segue informativo até o dono decidir torná-lo bloqueante.
 
 **Hoje** os testes não rodam no pipeline (decisão do dono, 2026-11-18), e o único job do DevOps (publicação para homologação) não roda em MR: o pipeline de MR termina `failed` sem nenhum job. Até o DevOps acertar o pipeline de MR, vale a decisão do dono P-110-18: o MR só é mesclado quando o pipeline de MR for **exatamente** esse caso (`failed`, 0 jobs, sem erro de YAML, conferido a cada MR) **e** a suíte local verde (`pnpm run pronto`) estiver anexada ao MR; qualquer outro `failed` bloqueia. O pedido de um job ou regra para MR fica com o DevOps.
 
