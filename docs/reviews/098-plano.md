@@ -75,3 +75,24 @@ Sim, como pergunta curta, mas não trava código. Com a correção de A1, o B2 �
 
 ## Veredito
 Reprovado por A1, A2 e A3, todos de texto do plano (§2.1, §3.3, §5). B1 e A3 podem começar já: nenhum achado bloqueante os alcança. Na volta, a revalidação lê só o delta das linhas 49, 117 a 119, 149 e 154 do plano e a coluna "Segurança" do §4.
+
+## Delta
+Lido: `git diff 5b37312f..628f7281 -- docs/architecture/features/098-plano.md` (51 linhas a mais, 28 a menos; a §8 lista a mudança por achado), conferido contra `origin/develop` por `git show` (só leitura). Nada fora do delta foi relido.
+
+| Achado | Situação | Conferência |
+|---|---|---|
+| A1 | resolvido | §3.3 (plano:117-124), §1, §0, §4 (B3), T-B2.2 e S-1: o código não escolhe o motivo. `ref_workflow` ganha `comMotivo`; a mudança de `nivel` vinda da exceção é `semantica` e, sem motivo, vai a `pendentes` e a carga recusa (`referencia.ts:243` e `310-313`, que já citam `tabela:chave`); o `--motivo-chave` aceita `ref_workflow` e chave `79\|333` (`coleta-comando.ts:27`, chave `quadro_id\|workflow_id` por `chaveDe`, `referencia.ts:197`). O `vigenteEm` (`referencia.ts:361-369`) já distingue `correcao` de `processo` pela coluna `motivo`. |
+| A2 | resolvido | §0, §1, §3.3 e T-B2.3: granularidade `frente` (`normalizador.ts:167`). |
+| A3 | resolvido | §2.1 e T-A4.1: a Q4 filtra também por equipe; o total pode subir e vai ao dono como número novo; "menor que antes" só para 7, 9 e 332, por consulta de leitura do dono. |
+| A4 | resolvido | Versão `098:wf333-nivel-feature` retirada; referência no `base` da exceção e no ADR 0032. |
+| A5 | resolvido | 0043 (B1) e 0044 (B2), com renumeração pelo `forge-check sobreposicao` sem mudar conteúdo. |
+| A6 | resolvido | Teste unitário em TS com `slug.ts` (T-B1.2a) e checagem SQL dos times 1 a 3 no `up` (T-B1.2). |
+| A7 | resolvido | Down apaga `correcao-098-E4`, reabre com o gatilho desligado só na transação e o religa; T-B1.5 prova o gatilho ativo depois do down. |
+| A8 | resolvido | Caminhos completos e testes existentes no §4. |
+| A9 | resolvido | A nota `workflow_sem_time` fica e é contada, como no quadro 35 (comentário H-1 em `normalizador.ts:324`); T-B2.3 a cobre. |
+| A10 | resolvido | Parágrafo e coluna "Segurança" do §4: todo lote com diff leva `revisao-seguranca`; B3 é operação sem diff. |
+
+Achado novo do delta:
+- A11 (recomendado) docs/architecture/features/098-plano.md:141 · No B3, `--motivo-chave=ref_workflow:79|333=...` tem `|`, que o shell lê como pipe; o brief da operação deve trazer o argumento entre aspas simples (`'--motivo-chave=ref_workflow:79|333=correcao'`). Não muda o código do B2.
+
+Veredito do delta: **aprovado**. A1, A2 e A3 resolvidos no texto do plano; A4 a A10 atendidos; A11 vai ao brief do B3. B0, B1, B2, A2 e A3 podem abrir pela ordem da tabela "Corte em branches"; a classe de cada lote fica como acima, confirmada por `forge-check classe` no head de cada PR.
