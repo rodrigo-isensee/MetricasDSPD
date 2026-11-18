@@ -17,7 +17,7 @@ Autor: devops-engineer. Nada foi executado, nenhum conteúdo de `.env` ou dump f
 - `.env` e `.env.*` de: `~/Metricas/MetricasDSPD-demo/` (`.env`); `~/Metricas/MetricasDSPD/` (`.env`, `.env.antes-cert-20261031`, `.env.bak-20261110-171913`, `.env.bak-apontamento`, `.env.bak-ref`); `~/MetricasDSPD-052d/` (`.env`, `.env.antes-cert-20261031`); `~/MetricasDSPD-056d/` (`.env`); `~/MetricasDSPD-076/` (`.env`); `~/assistente-wt-base/` (`.env`)
 - `~/.ssh`
 
-A C.5 usa 19 caminhos de arquivo (6 soltos na home, 1 dentro de cada pasta de backup e de listas, 1 da demo, 5 do principal, 2 da 052d, 1 da 056d, 1 da 076, 1 da assistente-wt-base), mais `~/.ssh` e as duas pastas novas, que são provadas como pasta.
+A C.5 usa 17 caminhos de arquivo no passo 2 (6 soltos na home, 1 da demo, 5 do principal, 2 da 052d, 1 da 056d, 1 da 076, 1 da assistente-wt-base; os arquivos dentro de `~/backups-metricas` e `~/metricas-dspd-acelerato-listas` só entram no passo 1, como existência), mais `~/.ssh` e as duas pastas novas, que são provadas como pasta.
 
 ### C.2 Bloco do `~/.claude/settings.json` do dono
 Chaves: `sandbox.enabled`, `sandbox.allowUnsandboxedCommands` e `sandbox.filesystem.denyRead`; mais `permissions.deny` com `Read(...)` para a ferramenta Read, porque o `denyRead` do sandbox cobre o `Bash` e o `permissions.deny` cobre as ferramentas de arquivo.
@@ -115,6 +115,7 @@ Reinicie a sessão do Claude Code (abra uma nova) para valer; sessões já abert
 
 ### C.4 O que fica de fora pela opção C, e o risco
 - **Senha em arquivo novo fora da lista fica legível.** O bloqueio é por caminho e por padrão de nome: um dump, uma lista, uma chave ou um `.env` com outro nome (por exemplo `segredos.txt`, `*.pem`, `*.dump`, `credenciais.json`) em pasta nova, criado depois, não é coberto, e o agente o lê. Os padrões ancorados protegem só nomes que começam por `.env`, na home, nas pastas de primeiro nível (`~/*/`) e em `~/Metricas/*/`. Um `.env` mais fundo, como `server/.env` numa cópia irmã, segue aberto até alguém acrescentá-lo. `Read(**/.env*)` vale só a partir da pasta onde a sessão abre.
+- **O curinga vale só para o que existe quando a sessão abre (A8).** No Linux, cada padrão com curinga do `denyRead` (`~/.env*`, `~/*/.env*`, `~/Metricas/*/.env*` e os `~/.env-...-*`) é expandido nos caminhos que existem ao montar a proteção. Um `.env` ou dump criado com a sessão aberta fica legível ao Bash até a próxima sessão: depois de criar um arquivo novo, abra uma sessão nova. A regra `Read(...)` não muda.
 - Nada é movido, então o risco de os arquivos estarem na pasta do projeto e em worktrees continua: quem está fora do sandbox (o terminal do dono) lê tudo normalmente, e a proteção vale só para o que o agente roda.
 - Pastas fora de `$HOME` (`/mnt/c`) e arquivos a mais de 3 níveis de profundidade não foram varridos.
 - **Dado exportado sem prefixo de credencial.** A varredura de tempos em tempos (abaixo) olha também pastas com `*.json` ou dumps fora de projeto, e não só nomes de credencial. Alternativa sem custo, decisão do dono: apagar `~/.lixeira-metricas` (a opção B foi descartada só para os segredos).
@@ -181,8 +182,6 @@ for f in \
   /home/rodrigoisensee/.env-052d-antes-quadros \
   /home/rodrigoisensee/.env-056d-antes-pesquisa \
   /home/rodrigoisensee/.env-056d-antes-pgref \
-  /home/rodrigoisensee/backups-metricas/ultimo-backup-ok \
-  /home/rodrigoisensee/metricas-dspd-acelerato-listas/2026-10-31T21-51-30-704Z/listas.json \
   /home/rodrigoisensee/Metricas/MetricasDSPD-demo/.env \
   /home/rodrigoisensee/Metricas/MetricasDSPD/.env \
   /home/rodrigoisensee/Metricas/MetricasDSPD/.env.antes-cert-20261031 \
@@ -209,7 +208,7 @@ for f in \
   fi
 done
 ```
-Esperado: 23 linhas `recusado` (os 19 caminhos da C.1 e os 4 `.env-teste-bloqueio`), nenhuma `LEGIVEL` e nenhuma `INCONCLUSIVO`.
+Esperado: 21 linhas `recusado` (17 caminhos da C.1 e os 4 `.env-teste-bloqueio`; os arquivos dentro das pastas negadas ficam para o passo 3, porque a pasta negada aparece vazia e daria `No such file`), nenhuma `LEGIVEL` e nenhuma `INCONCLUSIVO`.
 
 **Passo 3. Pastas (`~/.ssh`, `~/backups-metricas`, `~/metricas-dspd-acelerato-listas`, `~/.lixeira-metricas`, `~/metricas-dspd-spike-bm`).** Pasta negada aparece **vazia** na sessão; a prova é a contagem zero enquanto o terminal do dono vê mais que zero.
 ```

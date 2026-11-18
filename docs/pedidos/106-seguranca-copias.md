@@ -23,6 +23,7 @@
 - E1.7 (devops-engineer): volta dos comandos da opção C (A1 padrões ancorados, A2 lixeira e spike, A3 C.5 que prova; A4 a A6).
 - E1.8 (security-engineer): revalidação de segurança dos comandos da opção C.
 - E1.9 (devops-engineer): opção C, A7 (passo 2 da C.5 sem os arquivos de pastas negadas, 21 recusados) e A8 (limite do curinga).
+- E1.10 (security-engineer): revalidação 2 da opção C (só A7 e A8).
 
 ## Fora do escopo
 - Qualquer mudança no repositório do Forge (diretriz do dono: projeto não mexe no Forge, só sugere) · `confirmado`
@@ -48,3 +49,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta à pergunta de como proteger os ar
 - 2026-11-17 22:02: brief selado docs/briefs/106-seguranca-copias-devops-engineer-1.md 6e3c4831f3238eec0ab9a139789e120d019bed6822168146d04147940f075542
 - 2026-11-17 22:05: brief selado docs/briefs/106-seguranca-copias-security-engineer-2.md 7580d9f6d793e24f284d0b2f8a48041259461c178d578f7b66e4f882698a91d1
 - 2026-11-17 22:10: brief selado docs/briefs/106-seguranca-copias-devops-engineer-2.md 65d94bd7dae8353eacb9bef9d35eca6f55079357695ef4de020aa9c1a9604683
+- 2026-11-17 22:10: brief selado docs/briefs/106-seguranca-copias-security-engineer-3.md 407dcb6533a6862baedfb08d7b03b68fe5be67714853681ee0ccec532a84cd34
