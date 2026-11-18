@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.build.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "paths": {
+      "@metricas-dspd/contratos": ["../contratos/dist/index.d.ts"],
+      "@metricas-dspd/contratos/validacao": ["../contratos/dist/validacao.d.ts"],
+      "@metricas-dspd/metricas": ["../metricas/dist/index.d.ts"],
+      "@metricas-dspd/metricas/core": ["../metricas/dist/core/index.d.ts"],
+      "@metricas-dspd/metricas/regras": ["../metricas/dist/core/regras.d.ts"],
+      "@metricas-dspd/metricas/coletor": ["../metricas/dist/coletor/index.d.ts"],
+      "@metricas-dspd/metricas/businessmap": ["../metricas/dist/businessmap/index.d.ts"],
+      "@metricas-dspd/metricas/acelerato": ["../metricas/dist/acelerato/index.d.ts"],
+      "@metricas-dspd/metricas/pesquisa": ["../metricas/dist/pesquisa/index.d.ts"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}
