@@ -109,6 +109,7 @@ ORDEM DO DONO (2026-11-18 13:54): pelo assistente do app: o 110-l3 (pacotes sem 
 DECISÃO DO DONO (2026-11-18 13:55): a biblioteca continua publicada a partir do back-end (sem terceiro repositório); reconfirma a P-110-2 → "A" · atributos: confere=seguro; forge=0.47.4
 ORDEM DO DONO (2026-11-18 14:05): prioridade: subir o código do front-end para protheus/metricas-dspd-frontend antes do resto (passo 4 da divisão antes da publicação dos pacotes); depois terminar a ficha de implantação (lote 6) → "preciso que por primeiro suba o codigo do front end | ai termine a ficha de implantacao"
 ORDEM DO DONO (2026-11-18 14:06): comandos dos jobs agendados de coleta real (BusinessMap e Acelerato) para o Kubernetes (CronJob) e para a VM provisória, com horário, fuso, variáveis e comportamento em falha → "tambem crie os comandos para rodar os crons que buscam os dados reais do acelerato e do Bm"
+DECISÃO DO DONO (2026-11-18 14:09): P-110-12: no Kubernetes a migração roda sozinha a cada versão nova, sem confirmação manual, e o backup antes da troca fica com o DBA ou o DevOps; na VM provisória a confirmação manual de backup continua → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
