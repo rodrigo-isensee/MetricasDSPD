@@ -51,6 +51,7 @@
 - E2.37 (devops-engineer): desenho do lote 5 (imagem): compilar o server para JS (com o que o passo 2 da divisão já provou nos pacotes) ou manter tsx como ⚠️, HEALTHCHECK, nginx com upstream por variável, front sem root, .dockerignore; recomendação com custo, risco e a ordem, sem implementar.
 - E2.38 (node-backend): volta 4 do passo 2: os 3 testes da ADR 0020 ainda falham porque o "!dist/coletor" do files do package.json de metricas contém a palavra coletor; tirar o coletor do pacote sem citar o nome no package.json.
 - E2.39 (devops-engineer): plano do ambiente de homologação na VM provisória (P-110-13 = A): segundo ambiente ao lado da produção, alimentado pela branch homolog do GitDev; o que existe (docker-compose.homolog.yml, homolog:subir, roteiro 105) e o que falta; o passo a passo para o dono, o que é do DBA e o que o time faz.
+- E2.40 (node-backend): volta 2 do worker: outbox-drenar.pg.test.ts:27 falha (o evento do teste fica pendente porque o lote de 20 pega pendentes de outros testes no banco compartilhado).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -134,3 +135,4 @@ DECISÃO DO DONO (2026-11-18 13:31): P-110-13: a homologação roda na VM provis
 - 2026-11-18 13:29: brief selado docs/briefs/110-ship-to-production-devops-engineer-7.md 5d204506cbb7464851b7e3f7ddf0cb9d4423fabecd8d5ea20c6abc7920227d42
 - 2026-11-18 13:30: brief selado docs/briefs/110-ship-to-production-node-backend-12.md 2b64a615dc7cd12a07b63c6729c80f3b7ba2feda64b0165076f40eb420747194
 - 2026-11-18 13:31: brief selado docs/briefs/110-ship-to-production-devops-engineer-8.md 76d3748d1b7d3bcb33c40e131fb3f3fe85ed7636733042cb436b0b251de9494b
+- 2026-11-18 13:34: brief selado docs/briefs/110-ship-to-production-node-backend-13.md 4d0cb4cc3efd671d5a0f6ff87aeff846d7f1fd7c5ff958d9c9645354fc6f059c
