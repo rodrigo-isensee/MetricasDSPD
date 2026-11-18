@@ -20,6 +20,7 @@
 - E1.5 (software-architect): corrigir o plano com os bloqueantes A1 a A3 e os 7 recomendados do docs/reviews/098-plano.md.
 - E1.6 (node-backend): lote B1 (migração com os nomes reais dos times) na worktree /home/rodrigoisensee/MetricasDSPD-052h, em paralelo à E1.5.
 - E1.7 (tech-lead): delta do review do plano 098 depois da correção (seção 8).
+- E1.8 (node-backend): volta 1 do B1 com as 3 falhas da medida (fila306-ASSISTENTE): texto do RAISE com slug, colisão de vigência no T-B1.5 e contagem de grants em referencia-times.pg.test.ts:172.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -64,3 +65,4 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 03:07: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-2.md aab6b7e22fb1b54de9490cd6b5e93892ef96b7349bc5a58ed72b83f35b48970e
 - 2026-11-18 03:09: E1.6 entregue (node-backend-1, sem commit na 052h): migração 0043_bm_nomes_times, validações em TS e SQL, down com gatilho desligado só na transação, testes T-B1.1 a T-B1.5. Teste pedido ao assistente (fila306). O teste sequenciais falha até a 0042 do T8 chegar à develop: o B1 entra depois do T8.
 - 2026-11-18 03:09: E1.7 aprovado (tech-lead-2, seção Delta de docs/reviews/098-plano.md sobre 628f7281). A11 recomendado: aspas simples no --motivo-chave do B3. O frontmatter do parecer segue com o veredito antigo (o brief de delta não autorizava trocá-lo); o veredito vale pela seção Delta. B0 (ADR) e A3 (texto) esperam pasta liberada (item 6 da lista do dono).
+- 2026-11-18 03:14: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-2.md e07ccdf38635c1622cff935329fcdf1f9cd3fc69a9103cb23ea9f37b6929781b
