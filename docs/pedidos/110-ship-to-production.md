@@ -90,6 +90,7 @@
 - E2.77 (qa-engineer): QA do lote 5 do front no mesmo intervalo.
 - E2.78 (security-engineer): segurança do lote 5 do front no mesmo intervalo.
 - E2.79 (devops-engineer): revalidação curta do parecer de devops do lote 5 do front no 661b7bb6 (outro repositório) (digests fixados), com os recomendados da segurança (A1 a A4) e do review (A2) registrados para o pipeline e o Kubernetes.
+- E2.80 (devops-engineer): ficha com o endereço de produção metricas-dspd.prd.redeunifique.com.br (P-110-28) e o APONTAMENTO_HOSTS de produção.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -151,6 +152,7 @@ DECISÃO DO DONO (2026-11-18 14:25): campo Dono / contato da ficha: Rodrigo Isen
 DECISÃO DO DONO (2026-11-18 15:10): P-110-26: no front, o .githooks/pre-push deixa de chamar os dois scripts do back-end (front e back independentes); nada é copiado. → "A" · atributos: confere=seguro; forge=0.47.4
 PERGUNTA AO DONO (2026-11-18 15:24): P-110-27: a aba Apontamento em https://metricas-dspd.homol.redeunifique.com.br dá HTTP 421 porque a API só aceita a aba em localhost/127.0.0.1/::1 ou um IP privado (ADR 0020 rev. 4, R4-5, proteção contra DNS rebinding; ADR 0018 D-1 loopback até o SSO). Pergunta ao dono: A) liberar a aba nos endereços oficiais de homolog e produção por configuração (lista fechada, nomes de pessoa desligados, revisão de segurança); B) manter a aba fechada fora da máquina local até haver SSO. Recomendação A. O endereço real de homolog também difere do da ficha (metricasdspd.hml). → "porque estou com esse erro em hml?"
 DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a aceitar, além de localhost/127.0.0.1/::1 e APONTAMENTO_REDE_LOCAL, os nomes de APONTAMENTO_HOSTS (lista por ambiente, lida em runtime, comparação exata de Host e Origin, sem sufixo nem curinga); o proxy do DevOps repassa o Host original. Revisa ADR 0020 rev. 4 R4-5 e ADR 0018 D-1. → "Precisamos de uma variável com os nomes aceitos (ex.: APONTAMENTO_HOSTS=metricas-dspd.homol.redeunifique.com.br), lida em runtime, para cadastrarmos por ambiente. Comparação exata continua valendo." · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metricas-dspd.prd.redeunifique.com.br (homologação metricas-dspd.homol.redeunifique.com.br); entra na ficha e no APONTAMENTO_HOSTS de produção. → "metricas-dspd.prd.redeunifique.com.br" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -264,3 +266,4 @@ DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a ace
 - 2026-11-18 15:56: 2026-11-18 15:56 E2.78: segurança do lote 5 do front aprovada no 661b7bb6 (outro repositório) (A1 prova da imagem no CI, A2 digest e trivy, A3 Ingress com Host original, A4 emptyDir com readOnlyRootFilesystem; 110-front-raiz.md:29 sem nota). Três portões verdes; E2.79 revalida o parecer de devops.
 - 2026-11-18 15:56: brief selado docs/briefs/110-ship-to-production-devops-engineer-19.md edb676740e702859e1aee6df7830410b8e68c1c8527d481f0bc7bd99f8fd573f
 - 2026-11-18 15:58: 2026-11-18 15:58 E2.79: parecer de devops do lote 5 do front revalidado no 661b7bb6 (outro repositório), pendências do DevOps (prova da imagem no CI, digest e trivy, Ingress com Host original, emptyDir) registradas; wget --spider aplicado no HEALTHCHECK. fila411: assistente commita, atualiza com a develop do front e mescla.
+- 2026-11-18 16:03: brief selado docs/briefs/110-ship-to-production-devops-engineer-20.md f5a8d89222f72b004b521596a191b5278f5f746cf687d47ff40b292a76b34a00
