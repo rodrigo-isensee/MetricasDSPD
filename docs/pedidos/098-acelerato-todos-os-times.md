@@ -21,6 +21,9 @@
 - E1.6 (node-backend): lote B1 (migração com os nomes reais dos times) na worktree /home/rodrigoisensee/MetricasDSPD-052h, em paralelo à E1.5.
 - E1.7 (tech-lead): delta do review do plano 098 depois da correção (seção 8).
 - E1.8 (node-backend): volta 1 do B1 com as 3 falhas da medida (fila306-ASSISTENTE): texto do RAISE com slug, colisão de vigência no T-B1.5 e contagem de grants em referencia-times.pg.test.ts:172.
+- E1.9 (tech-lead): review do B1 (classe N) no head 856804d2.
+- E1.10 (qa-engineer): QA do B1 no mesmo head.
+- E1.11 (security-engineer): segurança do B1 (gatilho migração) no mesmo head.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -66,3 +69,5 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 03:09: E1.6 entregue (node-backend-1, sem commit na 052h): migração 0043_bm_nomes_times, validações em TS e SQL, down com gatilho desligado só na transação, testes T-B1.1 a T-B1.5. Teste pedido ao assistente (fila306). O teste sequenciais falha até a 0042 do T8 chegar à develop: o B1 entra depois do T8.
 - 2026-11-18 03:09: E1.7 aprovado (tech-lead-2, seção Delta de docs/reviews/098-plano.md sobre 628f7281). A11 recomendado: aspas simples no --motivo-chave do B3. O frontmatter do parecer segue com o veredito antigo (o brief de delta não autorizava trocá-lo); o veredito vale pela seção Delta. B0 (ADR) e A3 (texto) esperam pasta liberada (item 6 da lista do dono).
 - 2026-11-18 03:14: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-2.md e07ccdf38635c1622cff935329fcdf1f9cd3fc69a9103cb23ea9f37b6929781b
+- 2026-11-18 03:19: entrega conferida 856804d29c3c5644f0544447c901e40d673b70b0
+- 2026-11-18 03:21: B1 medido pelo assistente (fila307-ASSISTENTE: vitest 35/36, só a falha esperada sequenciais; pg 368/368; tsc ok), commit local 856804d2; entrega conferida (forge-check entrega: cumpriu). Classe N (gatilho migração): review, QA e segurança. Os briefs dos portões não selam com a branch só local (o selo exige a branch no remoto), e o envio espera a ordem do dono de não enviar branch; o CI da develop roda em todo push. Os portões do B1 saem depois do #551, que restringe os gatilhos do CI.
