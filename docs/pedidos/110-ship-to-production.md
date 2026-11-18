@@ -151,6 +151,7 @@
 - E2.138 (tech-lead): delta do review do desenho do lote 3 depois da volta E2.102 (A1 uma branch por fatia, A4 teste do F6 desde 2019-02-17, recomendados incorporados).
 - E2.139 (node-backend): F2, escrever server/tests/ref-sync-tudo.pg.test.ts (duas execuções no mesmo dia, a segunda sem linha nova em todos os passos), sem rodar; o assistente roda.
 - E2.140 (software-architect): desenho do lote 3, seção 3.3: o teste pg do F3 usa servidor https local (BUSINESSMAP_URL_BASE exige https) e o do F4 não tem origem HTTP (Acelerato é MySQL com TLS fixado); redesenhar a prova do SIGTERM na coleta do Acelerato.
+- E2.141 (node-backend): F3, o pg coleta-bm-sinal.pg.test.ts falha no Postgres real ("a segunda página não foi pedida", 60 s, linha 104); achar a causa no teste (ou no código) e corrigir.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -499,3 +500,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:53: 2026-11-18 20:53 E2.137: F4 entregue sem commit (coleta e projeção do Acelerato com a trava só em volta de projetarAcelerato; três reprojeções dentro da trava com max: 2, trava ocupada sai 3; testes unit e dois pg escritos; cobertura 100%). Lacuna: o pg de SIGTERM no meio da coleta do Acelerato não tem origem HTTP (é MySQL com TLS). fila469: commit e pg. E2.139: pg do F2. E2.140: arquiteto corrige a seção 3.3.
 - 2026-11-18 20:53: brief selado docs/briefs/110-ship-to-production-node-backend-32.md 7eaf48a61a936c162f70dfaec7dec1f3926d1ab5b1eb7e820b27b4eb5b64377c
 - 2026-11-18 20:53: brief selado docs/briefs/110-ship-to-production-software-architect-13.md c74f5eaadc421e9e9984a56c3f048895619b9d05600c6bc9078a3f95a8b41d33
+- 2026-11-18 20:54: 2026-11-18 20:54 fila468: F3 commitada local b60a2162; coleta-bm-sinal.pg.test.ts falhou contra Postgres ('a segunda página não foi pedida', 60 s). E2.141 ao node-backend.
+- 2026-11-18 20:54: brief selado docs/briefs/110-ship-to-production-node-backend-33.md ebd3a5d9c84ac89bf628041f9f1250e3b3ca1f9e34245d3bd7a539b1aebf45c4
