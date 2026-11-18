@@ -102,6 +102,7 @@
 - E2.89 (qa-engineer): QA do K-424 do front no mesmo intervalo.
 - E2.90 (node-backend): worker depois do merge da develop (86e798f0): cobertura de branches do server 99.97% (4697/4698) reprova o pronto; achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
 - E2.91 (react-frontend): K-426 no front: F8 de gráficos com a mesma medida no gate.mjs e no pronto, hash-base do e2e/package.json resolvido, verificar-fronteiras sem verificação que passa vazia.
+- E2.92 (node-backend): marco zero da T2.6 em 2026-11-19 (P-110-29 = A): versões de critério anteriores ao marco não geram marcação nos gráficos; o registro delas fica; a partir do marco, toda mudança volta a marcar.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -165,6 +166,7 @@ PERGUNTA AO DONO (2026-11-18 15:24): P-110-27: a aba Apontamento em https://metr
 DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a aceitar, além de localhost/127.0.0.1/::1 e APONTAMENTO_REDE_LOCAL, os nomes de APONTAMENTO_HOSTS (lista por ambiente, lida em runtime, comparação exata de Host e Origin, sem sufixo nem curinga); o proxy do DevOps repassa o Host original. Revisa ADR 0020 rev. 4 R4-5 e ADR 0018 D-1. → "Precisamos de uma variável com os nomes aceitos (ex.: APONTAMENTO_HOSTS=metricas-dspd.homol.redeunifique.com.br), lida em runtime, para cadastrarmos por ambiente. Comparação exata continua valendo." · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metricas-dspd.prd.redeunifique.com.br (homologação metricas-dspd.homol.redeunifique.com.br); entra na ficha e no APONTAMENTO_HOSTS de produção. → "metricas-dspd.prd.redeunifique.com.br" · atributos: confere=seguro; forge=0.47.4
 PERGUNTA AO DONO (2026-11-18 16:48): P-110-29: a regra inviolável T2.6 manda marcar nos gráficos toda mudança de critério com data. Leituras: A) as mudanças de critério registradas durante o desenvolvimento deixam de contar; o marco zero do sistema passa a ser 2026-11-19 e só mudanças a partir dele geram o aviso (recomendado); B) o aviso some de vez (contra a T2.6, exigiria mudar a regra do briefing); C) a data das mudanças atuais passa a ser 2026-11-19 (o aviso some hoje e volta nas séries que cruzarem amanhã). → "retire o aviso Esta série atravessa uma mudança de critério. Não compare antes e depois diretamente das metricas ele deve comecar a valer a partir de amanha."
+DECISÃO DO DONO (2026-11-18 16:50): P-110-29 = A: 2026-11-19 é o marco zero do sistema para a T2.6: as mudanças de critério registradas antes dele (desenvolvimento) não geram mais o aviso 'Esta série atravessa uma mudança de critério'; o registro delas fica (nunca sobrescrever histórico); mudanças a partir de 2026-11-19 voltam a gerar o aviso. → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -309,3 +311,4 @@ PERGUNTA AO DONO (2026-11-18 16:48): P-110-29: a regra inviolável T2.6 manda ma
 - 2026-11-18 16:40: 2026-11-18 16:40 fila416: K-424 do front mesclado (MR !6, P-110-18, pronto rc 0); develop do front = d2c24572 (outro repositório). fila420: worktree para o K-426.
 - 2026-11-18 16:41: 2026-11-18 16:41 E2.85: volta 1 do APONTAMENTO_HOSTS entregue (recusa IP, R7-4 na partida, testes novos 176 do módulo, doc da API); server 2647 testes e 100%; pronto rc 1 só por percepcao.test.tsx do web sob carga (passa isolado, fora do diff). fila421: assistente commita, repete o pronto e envia.
 - 2026-11-18 16:42: brief selado docs/briefs/110-ship-to-production-react-frontend-4.md da7f1258bdaee8281615131a519fe865775748ee912b45895e0e5f5c2f65d9b8
+- 2026-11-18 16:53: brief selado docs/briefs/110-ship-to-production-node-backend-19.md f435b4d72aa3df7452d39a41bd7904fadac54e7d89f79fc60030a7a0df894986
