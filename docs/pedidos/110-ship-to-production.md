@@ -18,6 +18,7 @@
 - E2.4 (software-architect): ADR da biblioteca publicada no registry npm do GitDev (P-110-2 = A), como proposta, reabrindo a ADR 0011 (TS-fonte sem build), com o plano do empacotamento em JS e .d.ts dos três pacotes na mesma versão.
 - E2.5 (devops-engineer): lote 1 do plano 110 na worktree ~/MetricasDSPD-wt/110-l1 (feature/110-l1-env-e-docs): variáveis faltantes dos .env.example propostas em docs/devops/110-env-exemplo-proposto.md (o assistente aplica) e notas nos docs da VM e da homologação.
 - E2.6 (node-backend): lote 2 do plano 110 na worktree ~/MetricasDSPD-wt/110-l2 (feature/110-l2-pem-acelerato): PEM do Acelerato por conteúdo de variável (config.ts e tls.ts) com testes de partida.
+- E2.7 (node-backend): volta 1 do lote 2: a lista de variáveis faltantes da coleta ac deixou de citar o certificado quando nem FILE nem PEM existem (coleta-nomes-env.test.ts:27).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -58,3 +59,4 @@ DECISÃO DO DONO (2026-11-18 11:18): P-110-10: juntar sem force (merge --allow-u
 - 2026-11-18 12:24: Dono respondeu 'pronto' sobre o MR !1 da main no GitDev; pedida a conferência e a troca do origin para o GitDev (fila358).
 - 2026-11-18 12:25: brief selado docs/briefs/110-ship-to-production-devops-engineer-3.md fd1c4ff63c0554d7026b314e2e071618576bc5a5025810f4140ef4dd335b7934
 - 2026-11-18 12:25: brief selado docs/briefs/110-ship-to-production-node-backend-1.md 9ed3960e95cab01ecfbf8437f49ca06690c6cd2c01341ac04719dfd57f712266
+- 2026-11-18 12:30: brief selado docs/briefs/110-ship-to-production-node-backend-2.md 455ef365eed60797bbc2d2876f309b96586eb5a251c04d84e279a38a2ad91317
