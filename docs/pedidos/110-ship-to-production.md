@@ -213,3 +213,6 @@ DECISÃO DO DONO (2026-11-18 14:25): campo Dono / contato da ficha: Rodrigo Isen
 - 2026-11-18 14:45: E2.60: ref-sync-sle não entra na rotina semanal; roda uma vez por release no preparo da versão (vm:preparar na VM; no Kubernetes, no comando de preparo do lote 3), porque o arquivo de prazos vai dentro da imagem e só muda com release (docs/architecture/110-ref-sync-sle.md). Corrigir docs/devops/110-crons-coleta.md:95 no K-423.
 - 2026-11-18 14:50: brief selado docs/briefs/110-ship-to-production-devops-engineer-15.md ab312e479587640d8095d9d73e37e373bcc0b70bfd0091033710104575be1cb2
 - 2026-11-18 14:51: brief selado docs/briefs/110-ship-to-production-tech-lead-9.md 9b2fdde954806d096611ae33b83e3ca1f2081549fa1da3006815360a36a80322
+- 2026-11-18 14:54: brief selado docs/briefs/110-ship-to-production-tech-lead-10.md ac5f552e0a8f500b0bc78deb646a1fd34aae7089f47f851550700beb930273aa
+- 2026-11-18 14:54: brief selado docs/briefs/110-ship-to-production-qa-engineer-8.md 63a23eed25579ceafa402a49d8b6ad848d8ef49578689a0a064695dc04597ad6
+- 2026-11-18 14:55: brief selado docs/briefs/110-ship-to-production-security-engineer-10.md 5d17d3642814407597a50a6abd234a1daaddc05c0bf5ad9dae2ed21f7274a55f
