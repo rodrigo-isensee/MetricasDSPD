@@ -59,6 +59,7 @@ PERGUNTA AO DONO (2026-11-18 11:17): fila352-ASSISTENTE-comparacao → "P-110-10
 DECISÃO DO DONO (2026-11-18 11:18): P-110-10: juntar sem force (merge --allow-unrelated-histories da origin/X sobre a gitlab/X em main, homolog e develop); develop e homolog o assistente envia; main o dono envia → "A, temos que levar os fontes mais atualizados para la ja com tudo que esta na main, homolog e dev. Para continuar o trabalho." · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositórios separados no GitDev (protheus/metricas-dspd e protheus/metricas-dspd-frontend), não só pipelines separados → "repositorios separados conforme te mandei" · atributos: confere=seguro; forge=0.47.4
 ORDEM DO DONO (2026-11-18 12:44): prioridade: lotes do plano 110 (ship-to-production) e deixar o projeto no GitDev normalizado (configurações, proteção de branches, referências ao GitHub no repositório) → "foque em fazer as coisas que o cluade dev pediu e normalizar o gitlab"
+PERGUNTA AO DONO (2026-11-18 12:44): mensagem do dono depois da decisão P-110-1 = A → "P-110-11: 'em cima da main do git lab vai rodar a producao em uma vm' muda a decisão do Kubernetes (P-110-1 = A)? A: a VM é a produção provisória agora, a partir da main do GitDev, e o Kubernetes do DevOps vem depois (o plano 110 segue). B: a VM é a produção definitiva; o Kubernetes sai, e a ADR 0033 e os lotes de imagem e ficha mudam."
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -85,3 +86,4 @@ ORDEM DO DONO (2026-11-18 12:44): prioridade: lotes do plano 110 (ship-to-produc
 - 2026-11-18 12:41: brief selado docs/briefs/110-ship-to-production-software-architect-4.md d46e40d7a0ee0aee71e5bde468ceabc72d64e9d8c39e47f8018ab5a37682d9a3
 - 2026-11-18 12:41: brief selado docs/briefs/110-ship-to-production-node-backend-5.md 4cea4662f62c226aa5b9c36614adcf5706bf41a24196e1edeb5220e8634ec0d5
 - 2026-11-18 12:42: brief selado docs/briefs/110-ship-to-production-tech-lead-3.md 88b7f41fe928406a3eefa10946889ea721f7f72eaab2f9bfe23ecc1372a2b494
+- 2026-11-18 12:44: brief selado docs/briefs/110-ship-to-production-devops-engineer-4.md b24e7c911e4a6faa2b677c29a0115f83950329b2d0c5deb1f88f54b3d6ccbd3e
