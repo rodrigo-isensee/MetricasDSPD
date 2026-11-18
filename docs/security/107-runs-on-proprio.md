@@ -99,8 +99,11 @@ Confiro na prova do A1 que a imagem `metricas-runner:v2` em uso foi construída 
 - S1 · ls -ld /run/metricas-ci.ok ~/.metricas-runner (revalidação, 2026-11-17) · espera: marca da rede e diretório das vagas presentes (v2 no ar) · obtido: No such file or directory nos dois (A1)
 - S2 · grep -n -E 'privileged|2375' ~/runner-metricas/runner-subir.sh; ls -ld /tmp/metricas-runner-work-* · espera: nada (v1 fora) · obtido: nada nos dois (v1 fora da máquina; saída do GitHub não conferida, A1)
 - S3 · grep -n -E '^  smoke:|runs-on' .github/workflows/homolog.yml (smoke) · espera: smoke com compose fora do runner próprio · obtido: smoke em homolog.yml:236 com runs-on: ubuntu-latest (A2 fechado)
-- S4 · grep -n -E 'secrets\.|pull_request_target|continue-on-error|privileged|docker' .github/workflows/*.yml .github/actions/*/action.yml · espera: sem segredo, sem pull_request_target, só o continue-on-error antigo, docker só em job hospedado · obtido: igual ao esperado (ci.yml:284 e :176; os demais são caminhos docker/)
+- S4 · grep -n -E 'secrets\.|pull_request_target|continue-on-error|privileged|docker' .github/workflows/*.yml .github/actions/*/action.yml · espera: sem segredo nem pull_request_target, docker só hospedado · obtido: igual (nota S4)
 - S5 · grep -n "temPortaoVerde" tools/homolog/src/aprovacao.ts · espera: o portão que libera a main só aceita execução de push · obtido: :99 temPortaoVerde(api, execucoes, ponta, ['push'])
+
+## Nota da sonda S4
+a espera completa é sem segredo, sem `pull_request_target`, só o `continue-on-error` antigo e `docker` só em job hospedado; o obtido foi igual ao esperado (`ci.yml:284` e `:176`; os demais acertos são caminhos `docker/`).
 
 ## Detalhe dos achados
 **A1 (alta enquanto não cumprido).**
