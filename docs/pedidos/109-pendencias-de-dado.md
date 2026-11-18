@@ -31,3 +31,4 @@
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono).
 - 2026-11-17 21:21: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-1.md b38cafd47da5d38ee7fe9a5748595616824b3443ac9e3042909cfa4e7967a8e3
+- 2026-11-17 22:31: brief selado docs/briefs/109-pendencias-de-dado-software-architect-1.md 3e5e903bc8b57b4511ad96048b2c358601b93eb179530aabcf01853cd9e19e95
