@@ -73,6 +73,7 @@
 - E2.59 (react-frontend): volta 1 da raiz do front: format:check (tirar e2e como no monorepo ou formatar), regras próprias do eslint do monorepo que o web/src/test/lint.meta.test.ts confere (22 falhas), e2e/tests-api sem importar server/, .githooks/pre-push sem os scripts do back-end, .dockerignore (K-424).
 - E2.60 (software-architect): ref-sync-sle.ts entra na rotina semanal das referências ou não (quarta pendência da ficha); recomendação com evidência.
 - E2.61 (devops-engineer): ficha com o link do front (develop do metricas-dspd-frontend) e o ref-sync-sle no preparo de cada versão (docs/architecture/110-ref-sync-sle.md); corrigir docs/devops/110-crons-coleta.md:95.
+- E2.62 (tech-lead): lote B da normalização do GitDev (docs/devops/110-gitdev-normalizar.md): docs de engenharia sem GitHub (fluxo-homologacao, README, guia-do-desenvolvedor, praticas, operacao-banco, ci-metricas) e o CLAUDE.md com o fluxo no GitDev e o Acelerato pela tabela MySQL (ADR 0023, decisão do dono), na worktree ~/MetricasDSPD-wt/110-docs.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
