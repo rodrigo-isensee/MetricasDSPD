@@ -31,6 +31,7 @@
 - E2.17 (node-backend): volta 1 do passo 2 da divisão: TS18003 no build de contratos (include, exclude, outDir e rootDir declarados só na base herdada resolvem a partir de packages/).
 - E2.18 (tech-lead): delta do review do lote 2 depois da volta de documentação (ADR 0023 §3, 105, 061 e runbook; diff sem commit sobre 49967f0a).
 - E2.19 (devops-engineer): normalização do GitDev: inventário de tudo no repositório que depende do GitHub (.github, gh nos scripts, hooks, docs, CLAUDE.md, fila de merge) e proposta do que muda; lista das configurações do projeto no GitDev (branch padrão, branches protegidas, regras de MR, rótulos) para o dono ou o assistente aplicar; sem escrever pipeline (é do DevOps da Unifique).
+- E2.20 (software-architect): HA01 do worker: o que o consumidor da outbox (consumidorColetaConcluida) faz de fato em produção, se tem efeito real e se o worker vira deployable na ficha; recomendação com evidência.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -61,6 +62,7 @@ DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositór
 ORDEM DO DONO (2026-11-18 12:44): prioridade: lotes do plano 110 (ship-to-production) e deixar o projeto no GitDev normalizado (configurações, proteção de branches, referências ao GitHub no repositório) → "foque em fazer as coisas que o cluade dev pediu e normalizar o gitlab"
 PERGUNTA AO DONO (2026-11-18 12:44): mensagem do dono depois da decisão P-110-1 = A → "P-110-11: 'em cima da main do git lab vai rodar a producao em uma vm' muda a decisão do Kubernetes (P-110-1 = A)? A: a VM é a produção provisória agora, a partir da main do GitDev, e o Kubernetes do DevOps vem depois (o plano 110 segue). B: a VM é a produção definitiva; o Kubernetes sai, e a ADR 0033 e os lotes de imagem e ficha mudam."
 DECISÃO DO DONO (2026-11-18 12:49): P-110-11: a VM é a produção provisória agora, a partir da main do GitDev; o Kubernetes do DevOps da Unifique vem depois; o plano 110 segue → "A" · atributos: confere=seguro; forge=0.47.4
+PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skill → "P-110-12: no Kubernetes, a migração do banco roda sozinha a cada versão nova, sem a confirmação manual de backup, e o backup antes da troca fica com o DBA ou o DevOps (A, recomendado; na VM provisória a trava manual continua como hoje), ou a confirmação manual continua também no Kubernetes (B; o DevOps tende a devolver o chamado)?"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
