@@ -21,6 +21,8 @@ export type DepsApontamento = {
   nomesReais: boolean;
   /** `APONTAMENTO_REDE_LOCAL`: único endereço privado aceito além do loopback no `Host` e no `Origin`. */
   redeLocal?: string;
+  /** `APONTAMENTO_HOSTS`: nomes DNS oficiais do ambiente, aceitos no `Host` e no `Origin` (comparação exata). */
+  hosts?: readonly string[];
 };
 
 /** Mesmo schema do contrato, mais a recusa de valor repetido nas listas (`pessoa=p1,p1`, CA-AP-6). */
@@ -47,7 +49,7 @@ function tratarErroDaAba(erro: Error, req: FastifyRequest, resposta: FastifyRepl
 export const serializadorDaAba = { req: (req: { method?: string; url?: string }): string => `${req.method ?? '?'} ${(req.url ?? '').split('?')[0]!}` };
 
 export async function rotasApontamento(app: FastifyInstance, deps: DepsApontamento): Promise<void> {
-  const aceitos = nomesAceitos(deps.redeLocal);
+  const aceitos = nomesAceitos(deps.redeLocal, deps.hosts);
   await app.register(async (i) => {
     i.setErrorHandler(tratarErroDaAba);
     // Nada de cache em resposta alguma da aba (CA-AP-7), nem a 421, a 400 ou a 500.

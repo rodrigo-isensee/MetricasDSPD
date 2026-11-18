@@ -25,6 +25,16 @@ export type Fonte = (typeof FONTES)[number];
  * (CIDR), lista, nome de host e endereço público.
  */
 const octeto = '(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)';
+// P-110-27: nome DNS sem esquema, sem porta e sem curinga (rótulos de 1 a 63 caracteres; total até 253). Comparado em minúscula.
+const NOME_DNS = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$/i;
+// R7-2: o último rótulo começa por letra, o que recusa IPv4 (inclusive 0.0.0.0), inteiro decimal (2130706433) e IPv6; IP tem lugar próprio em APONTAMENTO_REDE_LOCAL.
+const ULTIMO_ROTULO_COM_LETRA = /(?:^|\.)[a-z][^.]*$/i;
+const MSG_NOMES = 'lista de nomes DNS separados por vírgula, sem IP, esquema, porta ou curinga';
+const listaDeNomes = z.preprocess(
+  (v) => (typeof v === 'string' ? (v.trim() === '' ? undefined : v.split(',').map((n) => n.trim())) : v),
+  // Mensagem fixa: o valor recebido nunca entra no erro.
+  z.array(z.string().regex(NOME_DNS, MSG_NOMES).regex(ULTIMO_ROTULO_COM_LETRA, MSG_NOMES).transform((n) => n.toLowerCase())).optional(),
+);
 const IPV4_PRIVADO = new RegExp(`^(?:10\\.${octeto}\\.${octeto}\\.${octeto}|172\\.(?:1[6-9]|2\\d|3[01])\\.${octeto}\\.${octeto}|192\\.168\\.${octeto}\\.${octeto})$`);
 /** Endereços em que o servidor pode escutar com o nome real ligado (R4-5): só a própria máquina. */
 const HOSTS_LOOPBACK = ['127.0.0.1', '::1'] as const;
@@ -46,12 +56,18 @@ const esquemaApi = z.object({
   APONTAMENTO_NOMES: z.enum(['0', '1']).default('0'),
   APONTAMENTO_REDE_LOCAL: vazioIndefinido(z.string().regex(IPV4_PRIVADO, 'um IPv4 privado específico').optional()),
   APONTAMENTO_PUBLICACAO_LOOPBACK: vazioIndefinido(z.literal('1').optional()),
+  // P-110-27: nomes DNS oficiais aceitos no `Host` e no `Origin` da aba (comparação exata); não afeta `escutaSegura`. Vazia ou ausente = só os locais.
+  APONTAMENTO_HOSTS: listaDeNomes,
 }).superRefine((v, ctx) => {
   // Guarda de partida (R4-5): com o nome real ligado, a API só escuta onde só o dono (ou a rede local declarada) a alcança.
   const escutaSegura = (HOSTS_LOOPBACK as readonly string[]).includes(v.HOST) || v.HOST === v.APONTAMENTO_REDE_LOCAL
     || (v.HOST === '0.0.0.0' && v.APONTAMENTO_PUBLICACAO_LOOPBACK === '1');
   if (v.APONTAMENTO_NOMES === '1' && !escutaSegura) {
     ctx.addIssue({ code: 'custom', path: ['HOST'], message: 'APONTAMENTO_NOMES=1 exige HOST em 127.0.0.1, ::1 ou APONTAMENTO_REDE_LOCAL (ou 0.0.0.0 com APONTAMENTO_PUBLICACAO_LOOPBACK=1)' });
+  }
+  // R7-4: lista preenchida é o sinal de ambiente compartilhado; nome real nele expõe pessoa na rede interna. Mensagem fixa, sem valor.
+  if (v.APONTAMENTO_NOMES === '1' && v.APONTAMENTO_HOSTS !== undefined) {
+    ctx.addIssue({ code: 'custom', path: ['APONTAMENTO_NOMES'], message: 'APONTAMENTO_NOMES=1 não pode ser usada com APONTAMENTO_HOSTS preenchida' });
   }
   if ((v.PG_WEBHOOK_URL === undefined) !== (v.WEBHOOK_BM_SEGREDO === undefined)) {
     ctx.addIssue({ code: 'custom', path: [v.PG_WEBHOOK_URL === undefined ? 'PG_WEBHOOK_URL' : 'WEBHOOK_BM_SEGREDO'], message: 'defina as duas do webhook ou nenhuma' });

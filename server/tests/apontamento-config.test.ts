@@ -127,3 +127,33 @@ describe('lint do pool (R4-5): só o módulo da aba o conhece; diretiva inline p
     expect(bloco.map((x) => x.ruleId)).toContain('no-restricted-imports');
   });
 });
+
+describe('APONTAMENTO_HOSTS (P-110-27)', () => {
+  it('ausente ou vazia = indefinida; lista aceita, em minúscula, com espaços tolerados', () => {
+    expect(cfg({}).APONTAMENTO_HOSTS).toBeUndefined();
+    expect(cfg({ APONTAMENTO_HOSTS: '' }).APONTAMENTO_HOSTS).toBeUndefined();
+    expect(cfg({ APONTAMENTO_HOSTS: 'Metricas-DSPD.homol.redeunifique.com.br, outro.exemplo.com' }).APONTAMENTO_HOSTS).toEqual(['metricas-dspd.homol.redeunifique.com.br', 'outro.exemplo.com']);
+  });
+  for (const valor of ['https://a.exemplo.com', 'a.exemplo.com:3000', '*.exemplo.com', 'a.exemplo.com/x', 'a b.com', 'a.exemplo.com,', ',a.com', '-a.com', 'a..com', 'a_b.com', 'SEGREDO-110@x.com', '0.0.0.0', '10.0.0.5', '8.8.8.8', '127.0.0.1', '2130706433', '::1', '[::1]', '.redeunifique.com.br', 'a,,b', 'a.com.', 'a.com,10.0.0.5', '1.2.3.4.5', 'a.1'])
+    it(`valor inválido recusa a partida sem ecoar o valor: "${valor}"`, () => {
+      const msg = recusa({ APONTAMENTO_HOSTS: valor });
+      expect(msg).toContain('APONTAMENTO_HOSTS');
+      expect(msg).not.toContain('SEGREDO-110');
+      expect(msg).not.toContain(valor);
+    });
+  it('rótulos com dígito e último rótulo com letra seguem aceitos', () => {
+    expect(cfg({ APONTAMENTO_HOSTS: 'metricas-dspd.prd.redeunifique.com.br,10a.exemplo.com,localhost' }).APONTAMENTO_HOSTS)
+      .toEqual(['metricas-dspd.prd.redeunifique.com.br', '10a.exemplo.com', 'localhost']);
+  });
+  it('R7-4: APONTAMENTO_NOMES=1 com a lista preenchida recusa a partida, em qualquer escuta, com mensagem fixa', () => {
+    for (const extra of [{ HOST: '127.0.0.1' }, { HOST: '0.0.0.0', APONTAMENTO_PUBLICACAO_LOOPBACK: '1' }] as Record<string, string>[]) {
+      const msg = recusa({ ...extra, APONTAMENTO_NOMES: '1', APONTAMENTO_HOSTS: 'segredo-110.exemplo.com' });
+      expect(msg).toContain('APONTAMENTO_NOMES');
+      expect(msg).not.toContain('segredo-110');
+    }
+    expect(cfg({ HOST: '127.0.0.1', APONTAMENTO_NOMES: '1', APONTAMENTO_HOSTS: '' }).APONTAMENTO_NOMES).toBe('1');
+  });
+  it('não muda a guarda de escuta de APONTAMENTO_NOMES', () => {
+    expect(recusa({ APONTAMENTO_NOMES: '1', APONTAMENTO_HOSTS: 'a.exemplo.com' })).toContain('HOST');
+  });
+});
