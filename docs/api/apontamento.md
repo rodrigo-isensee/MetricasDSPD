@@ -97,7 +97,7 @@ Formato `{ "error": { "code", "message", "details" } }`. **Nunca** devolve o val
 | Status | Quando | Corpo |
 |---|---|---|
 | 400 | consulta inválida (chave desconhecida, `pessoa` com nome, `p0`, valor repetido, janela acima do máximo, só um limite, data impossível, lista acima do teto) | `code: "VALIDATION_ERROR"`, `message: "Parâmetros inválidos."`, `details: [{ "path": "pessoa.0", "code": "invalid_format" }]` (só `path` e `code`; nenhuma consulta ao banco é feita) |
-| 421 | `Host` fora da lista fechada (`localhost`, `127.0.0.1`, `::1` e o `APONTAMENTO_REDE_LOCAL` declarado) ou `Origin` presente que não seja `http(s)` de um desses nomes | **sem corpo**; comparação exata, sem sufixo nem curinga; a porta não entra; vale com o interruptor ligado ou desligado |
+| 421 | `Host` fora da lista fechada (`localhost`, `127.0.0.1`, `::1`, o `APONTAMENTO_REDE_LOCAL` declarado e os nomes de `APONTAMENTO_HOSTS`) ou `Origin` presente que não seja `http(s)` de um desses nomes | **sem corpo**; comparação exata, sem sufixo nem curinga; a porta não entra; vale com o interruptor ligado ou desligado |
 | 500 | falha do banco ou resposta fora do contrato | `code: "INTERNAL_ERROR"`, `message: "Erro interno."`; sem detalhe interno |
 
 O registro de requisição da aba leva só método e caminho (sem consulta, sem `Host`); a falha do banco registra só a classe do erro e o SQLSTATE.
@@ -109,6 +109,7 @@ O registro de requisição da aba leva só método e caminho (sem consulta, sem 
 | `PG_APONTAMENTO_URL` | URL do papel `dspd_api_apontamento`; sem ela a rota não existe. O pool é aberto só em `server/src/modulos/apontamento/`. |
 | `APONTAMENTO_NOMES` | `0` (padrão, "Pessoa n") ou `1` (nome real). Valor vazio ou diferente de `0` e `1` recusa a partida. |
 | `APONTAMENTO_REDE_LOCAL` | um único IPv4 privado (10/8, 172.16/12, 192.168/16) aceito no `Host` e no `Origin`; recusa `0.0.0.0`, `::`, faixa, lista, nome de host e endereço público. |
+| `APONTAMENTO_HOSTS` | lista de nomes DNS oficiais do ambiente, separados por vírgula, aceitos no `Host` e no `Origin` (comparação exata, em minúscula, sem sufixo nem curinga; a porta não entra). Ausente ou vazia = só os nomes locais. Recusa a partida: IP (IPv4, `0.0.0.0`, inteiro decimal, IPv6), curinga, esquema, porta, caminho, ponto no início ou no fim, item vazio; o último rótulo começa por letra. A mensagem cita só o nome da variável. **Não pode ser combinada com `APONTAMENTO_NOMES=1`** (a partida falha, citando `APONTAMENTO_NOMES`): lista preenchida marca ambiente compartilhado, onde o nome real nunca é ligado. |
 | `APONTAMENTO_PUBLICACAO_LOOPBACK` | `1` declara que a porta é publicada só em loopback (necessário no contêiner, onde a API escuta `0.0.0.0`). |
 
 **Guarda de partida:** com `APONTAMENTO_NOMES=1`, `HOST` precisa ser `127.0.0.1`, `::1` ou o `APONTAMENTO_REDE_LOCAL`, ou `0.0.0.0` com `APONTAMENTO_PUBLICACAO_LOOPBACK=1`; senão a partida falha, citando a variável (nunca o valor). Homologação, CI e servidor nunca ligam o nome real (testes sobre os arquivos de compose e de CI). Com o nome real ligado e `APONTAMENTO_REDE_LOCAL`, qualquer máquina da rede local lê a aba com nome, sem autenticação, até o login pelo AD (consequência das decisões "C" e P-1 do dono, ADR 0020 R4-5).

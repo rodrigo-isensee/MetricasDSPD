@@ -62,12 +62,12 @@ function banco(op: Opcoes = {}) {
   return criarDublePg(responder);
 }
 
-async function montar(op: Opcoes & { nomesReais?: boolean; redeLocal?: string } = {}) {
+async function montar(op: Opcoes & { nomesReais?: boolean; redeLocal?: string; hosts?: string[] } = {}) {
   const db = banco(op);
   const logs: string[] = [];
   const app = await buildApp({
     db: db.pool, agora: () => AGORA, nivelLog: 'info', destinoLog: { write: (m) => { logs.push(m); } },
-    S: op.S, apontamento: { pool: db.pool, nomesReais: op.nomesReais ?? false, redeLocal: op.redeLocal },
+    S: op.S, apontamento: { pool: db.pool, nomesReais: op.nomesReais ?? false, redeLocal: op.redeLocal, hosts: op.hosts },
   });
   return { app, db, logs };
 }
@@ -385,6 +385,70 @@ describe('Host e Origin (R4-5, CT-84)', () => {
     expect((await get(com.app, '/api/apontamento', { host: '192.168.1.20:3000', origin: 'http://192.168.1.20:3000' })).statusCode).toBe(200);
     expect((await get(com.app, '/api/apontamento', { host: '192.168.1.21' })).statusCode).toBe(421);
     await com.app.close();
+  });
+});
+
+describe('APONTAMENTO_HOSTS (P-110-27)', () => {
+  const hosts = ['metricas-dspd.homol.redeunifique.com.br'];
+  const oficial = 'metricas-dspd.homol.redeunifique.com.br';
+  it('nome listado aceito em Host e Origin (porta e maiúsculas à parte); os locais seguem valendo', async () => {
+    const { app } = await montar({ linhas: [], hosts });
+    expect((await get(app, '/api/apontamento', { host: oficial })).statusCode).toBe(200);
+    expect((await get(app, '/api/apontamento', { host: `${oficial.toUpperCase()}:443`, origin: `https://${oficial}` })).statusCode).toBe(200);
+    expect((await get(app, '/api/apontamento', { host: 'localhost:3000' })).statusCode).toBe(200);
+    await app.close();
+  });
+  for (const [nome, cab] of [
+    ['subdomínio no Host', { host: `x.${oficial}` }],
+    ['sufixo no Host', { host: `${oficial}.atacante.invalido` }],
+    ['nome parecido no Host', { host: 'metricas-dspd.homol.redeunifique.com' }],
+    ['prefixo no Host', { host: `x${oficial}` }],
+    ['subdomínio no Origin', { host: oficial, origin: `https://x.${oficial}` }],
+    ['sufixo no Origin', { host: oficial, origin: `https://${oficial}.atacante.invalido` }],
+    ['nome parecido no Origin', { host: oficial, origin: 'https://metricas-dspd.homol.redeunifique.co' }],
+  ] as const)
+    it(`421: ${nome}`, async () => {
+      const { app, logs } = await montar({ linhas: [], hosts });
+      const r = await get(app, '/api/apontamento', { ...cab });
+      expect(r.statusCode).toBe(421);
+      expect(r.body).toBe('');
+      expect(logs.join('')).not.toContain(cab.host);
+      if ('origin' in cab) expect(logs.join('')).not.toContain(cab.origin);
+      await app.close();
+    });
+  const casos421 = [
+    ['Host pai', { host: 'homol.redeunifique.com.br' }],
+    ['Host atacante com a lista', { host: 'atacante.exemplo' }],
+    ['Origin atacante com Host aceito', { host: oficial, origin: 'https://atacante.exemplo' }],
+  ] as const;
+  for (const nomesReais of [false, true])
+    for (const [nome, cab] of casos421)
+      it(`421 sem corpo e sem eco no log: ${nome} (APONTAMENTO_NOMES ${nomesReais ? 'ligado' : 'desligado'})`, async () => {
+        const { app, logs } = await montar({ linhas: [], hosts, nomesReais, redeLocal: undefined });
+        const r = await get(app, '/api/apontamento', { ...cab });
+        expect(r.statusCode).toBe(421);
+        expect(r.body).toBe('');
+        expect(logs.join('')).not.toContain(cab.host);
+        if ('origin' in cab) expect(logs.join('')).not.toContain(cab.origin);
+        await app.close();
+      });
+  it('nome de produção (P-110-28) e lista de dois nomes; com APONTAMENTO_NOMES ligado também', async () => {
+    const prd = 'metricas-dspd.prd.redeunifique.com.br';
+    for (const nomesReais of [false, true]) {
+      const { app } = await montar({ linhas: [], hosts: [oficial, prd], nomesReais });
+      expect((await get(app, '/api/apontamento', { host: prd, origin: `https://${prd}` })).statusCode).toBe(200);
+      expect((await get(app, '/api/apontamento', { host: oficial })).statusCode).toBe(200);
+      expect((await get(app, '/api/apontamento', { host: `x.${prd}` })).statusCode).toBe(421);
+      await app.close();
+    }
+  });
+  it('lista vazia ou ausente = comportamento de hoje', async () => {
+    for (const h of [undefined, []]) {
+      const { app } = await montar({ linhas: [], hosts: h });
+      expect((await get(app, '/api/apontamento', { host: oficial })).statusCode).toBe(421);
+      expect((await get(app, '/api/apontamento', { host: 'localhost' })).statusCode).toBe(200);
+      await app.close();
+    }
   });
 });
 
