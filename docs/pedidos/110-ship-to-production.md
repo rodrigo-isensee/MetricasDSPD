@@ -30,6 +30,7 @@
 - E2.16 (software-architect): volta do lote 2 pelo A1 bloqueante do review (ADR 0023 §3 com nota datada: exatamente uma fonte do certificado, FILE ou PEM) e o A3 (plano 110 e docs de devops 105, 061 e runbook alinhados ao _CERT_PEM em memória) e o A1 da segurança.
 - E2.17 (node-backend): volta 1 do passo 2 da divisão: TS18003 no build de contratos (include, exclude, outDir e rootDir declarados só na base herdada resolvem a partir de packages/).
 - E2.18 (tech-lead): delta do review do lote 2 depois da volta de documentação (ADR 0023 §3, 105, 061 e runbook; diff sem commit sobre 49967f0a).
+- E2.19 (devops-engineer): normalização do GitDev: inventário de tudo no repositório que depende do GitHub (.github, gh nos scripts, hooks, docs, CLAUDE.md, fila de merge) e proposta do que muda; lista das configurações do projeto no GitDev (branch padrão, branches protegidas, regras de MR, rótulos) para o dono ou o assistente aplicar; sem escrever pipeline (é do DevOps da Unifique).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -57,6 +58,7 @@ DECISÃO DO DONO (2026-11-18 10:14): P-110-9: o GitDev passa a ser o único luga
 PERGUNTA AO DONO (2026-11-18 11:17): fila352-ASSISTENTE-comparacao → "P-110-10: o GitDev tem só uma cópia sem história da main de 17/11 (2 commits do Matheus). A: juntar sem force, com um merge que traz toda a história do GitHub por cima da cópia e preserva os 2 commits (recomendado; a main você empurra). B: substituir por force push, apagando os 2 commits (o time não usa force; teria de ser você, liberando force nas branches protegidas)."
 DECISÃO DO DONO (2026-11-18 11:18): P-110-10: juntar sem force (merge --allow-unrelated-histories da origin/X sobre a gitlab/X em main, homolog e develop); develop e homolog o assistente envia; main o dono envia → "A, temos que levar os fontes mais atualizados para la ja com tudo que esta na main, homolog e dev. Para continuar o trabalho." · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositórios separados no GitDev (protheus/metricas-dspd e protheus/metricas-dspd-frontend), não só pipelines separados → "repositorios separados conforme te mandei" · atributos: confere=seguro; forge=0.47.4
+ORDEM DO DONO (2026-11-18 12:44): prioridade: lotes do plano 110 (ship-to-production) e deixar o projeto no GitDev normalizado (configurações, proteção de branches, referências ao GitHub no repositório) → "foque em fazer as coisas que o cluade dev pediu e normalizar o gitlab"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
