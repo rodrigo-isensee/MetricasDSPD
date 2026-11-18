@@ -49,6 +49,7 @@
 - E2.35 (security-engineer): K-420, encurtar a sonda S4 de docs/security/107-runs-on-proprio.md (worktree 110-k420).
 - E2.36 (node-backend): volta 1 do APM com os achados dos três portões: A1 bloqueante do review (partida por --import com o loader do agente, instrumentação de fastify e pg provada por teste com URL falsa) e A2 a A4; A2 do QA (teste que prende a ordem de partida); A1 e A2 da segurança.
 - E2.37 (devops-engineer): desenho do lote 5 (imagem): compilar o server para JS (com o que o passo 2 da divisão já provou nos pacotes) ou manter tsx como ⚠️, HEALTHCHECK, nginx com upstream por variável, front sem root, .dockerignore; recomendação com custo, risco e a ordem, sem implementar.
+- E2.38 (node-backend): volta 4 do passo 2: os 3 testes da ADR 0020 ainda falham porque o "!dist/coletor" do files do package.json de metricas contém a palavra coletor; tirar o coletor do pacote sem citar o nome no package.json.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
