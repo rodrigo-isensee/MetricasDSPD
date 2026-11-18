@@ -14,6 +14,7 @@ import { renderizarCartao } from '@/test/helpers'
 import { CartaoO19, CartaoO25 } from './operacionais'
 import { CartaoE6 } from './estrategicas'
 import { CartaoS11, CartaoS8 } from './sustentacao'
+import { limiteEspera } from '@/test/espera'
 
 // K-373 (pedido 105, E7.450): o cartão em estado vazio (base.n = 0) mostra a nota de exclusão que a
 // métrica já tem no corpo; sem itens de fora, nenhuma nota.
@@ -37,7 +38,7 @@ const CASOS: {
       x.base.n = 0
       x.abertosForaDaSoma = fora
     },
-    texto: /2 bloqueios ainda abertos não entram na soma/,
+    texto: /^Fora da conta: 2 bloqueios ainda abertos não entram na soma/,
   },
   {
     id: 'O25',
@@ -50,8 +51,7 @@ const CASOS: {
       x.base.n = 0
       x.avisoPreenchimento = { itens: fora }
     },
-    texto:
-      /Aviso de preenchimento: 2 cards têm motivo de descarte sem estar descartado nem excluído; fora da taxa/,
+    texto: /^Fora da conta: 2 cards têm motivo de descarte sem estar descartado nem excluído\./,
   },
   {
     id: 'E6',
@@ -63,7 +63,7 @@ const CASOS: {
       x.base.n = 0
       x.semData = fora
     },
-    texto: /2 projetos concluídos sem data comprometida registrada ficaram fora desta conta/,
+    texto: /^Fora da conta: 2 projetos concluídos sem data comprometida registrada\./,
   },
   {
     id: 'S8',
@@ -75,7 +75,7 @@ const CASOS: {
       x.cobertura = { n: 0, total: fora }
       x.semResposta = fora
     },
-    texto: /2 incidentes sem resposta no campo/,
+    texto: /^Fora da conta: 2 incidentes sem resposta no campo/,
   },
   {
     id: 'S11',
@@ -86,7 +86,7 @@ const CASOS: {
       x.base.n = 0
       x.semFluxo = fora
     },
-    texto: /2 chamados ficaram fora desta métrica/,
+    texto: /^Fora da conta: 2 chamados (não têm|são de outro)/,
   },
   {
     id: 'S5',
@@ -97,7 +97,7 @@ const CASOS: {
       x.base.n = 0
       x.foraDoFluxo = fora
     },
-    texto: /2 chamados ficaram fora desta métrica/,
+    texto: /^Fora da conta: 2 chamados (não têm|são de outro)/,
   },
   {
     id: 'S6',
@@ -108,7 +108,7 @@ const CASOS: {
       x.base.n = 0
       x.foraDoFluxo = fora
     },
-    texto: /2 chamados ficaram fora desta métrica/,
+    texto: /^Fora da conta: 2 chamados (não têm|são de outro)/,
   },
   {
     id: 'S7',
@@ -119,7 +119,7 @@ const CASOS: {
       x.base.n = 0
       x.foraDoFluxo = fora
     },
-    texto: /2 chamados ficaram fora desta métrica/,
+    texto: /^Fora da conta: 2 chamados (não têm|são de outro)/,
   },
   {
     id: 'S1',
@@ -130,7 +130,7 @@ const CASOS: {
       x.base.n = 0
       x.foraDaMatriz = { outrasEscalas: fora, semPrazo: 0 }
     },
-    texto: /Fora da conta: 2 de outras escalas/,
+    texto: /^Fora da conta: 2 de outras escalas/,
   },
 ]
 
@@ -139,7 +139,9 @@ async function vazio(caso: (typeof CASOS)[number], fora: number) {
     fonte: new FonteAjustada({ [caso.id]: (x: Dto) => caso.esvaziar(x, fora) }),
   })
   const el = await screen.findByTestId(`metrica-${caso.id}`)
-  await waitFor(() => expect(el).toHaveAttribute('data-estado', 'vazio'), { timeout: 8000 })
+  await waitFor(() => expect(el).toHaveAttribute('data-estado', 'vazio'), {
+    timeout: limiteEspera(8000),
+  })
   return el
 }
 
@@ -148,7 +150,7 @@ describe('K-373: cartão vazio mostra a nota de exclusão da métrica', () => {
     it(`${caso.id}: vazio com itens de fora mostra a nota`, async () => {
       const el = await vazio(caso, 2)
       if (caso.testid) expect(within(el).getByTestId(caso.testid)).toHaveTextContent(caso.texto)
-      else expect(el).toHaveTextContent(caso.texto)
+      else expect(within(el).getByText(caso.texto)).toBeInTheDocument()
     })
 
     it(`${caso.id}: vazio sem itens de fora não mostra a nota`, async () => {

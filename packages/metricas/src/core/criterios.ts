@@ -349,6 +349,66 @@ export const VERSAO_CRITERIO_O27_CAUSA_RAIZ_BUG: VersaoCriterio = {
   afeta: ['O27'],
 }
 
+/**
+ * Pedido 105 (E7.499, D-T8 "A" do dono, 2026-11-17): o T8 passa a ler o dado real do BusinessMap. A janela da sprint vai do primeiro início ao primeiro
+ * fim de execução do próprio card Sprint; janela com mais de 30 dias úteis, ou sem as duas datas, fica fora da conta (contada à parte); sem a data do vínculo,
+ * "não planejado" é o filho criado depois do início da sprint; abaixo de 20 sprints no recorte não se publica; a sprint entra no período pela conclusão (first_end dentro do período, E7.536, decisão 2 = A), o recorte vem antes da contagem de fora da conta e sprint sem first_end fica de fora até concluir. Data do PR (a do merge corrige se escorregar).
+ */
+export const VERSAO_CRITERIO_T8_DADO_REAL: VersaoCriterio = {
+  id: 'criterio-2026-11-17-t8-dado-real',
+  data: '2026-11-17',
+  descricao:
+    'T8 passou a ser calculado com o dado real do BusinessMap: a sprint vai do primeiro início à primeira conclusão de execução do card Sprint (mais de 30 dias úteis, ou sem as duas datas, fica fora da conta e é contada); entrada não planejada é o filho criado depois do início da sprint; sem publicar com menos de 20 sprints; a sprint entra no período pela conclusão (primeira conclusão dentro do período), a contagem de fora da conta considera só as sprints do período e a sprint sem primeira conclusão fica de fora até concluir',
+  afeta: ['T8'],
+}
+
+/**
+ * Pedido 105 (E7.496, T3 = A do dono, 2026-11-17): o Enabler deixou "Trabalho de produto" e virou a categoria Habilitador em todo o painel (filtro Tipo,
+ * P85 por tipo da tendência, O24 e T13 por tipo, e toda métrica segmentada por tipo). O T3 passou ao dado real com quatro fatias pelo tipo do card (Produto,
+ * Habilitador, Correção em produção, Saúde técnica e de processo = Dívida técnica + Melhoria), sem acordado, desvio nem selo de meta; fatia com menos de
+ * 20 entregas mostra só a contagem. A coluna `dim_card.tipo` muda para os cards Enabler com o `bm:ref-sync` e a reprojeção (versão nova em `dim_card_versao`,
+ * nada sobrescrito). Data do PR (a do merge corrige se escorregar).
+ */
+export const VERSAO_CRITERIO_HABILITADOR_T3: VersaoCriterio = {
+  id: 'criterio-2026-11-17-habilitador-t3',
+  data: '2026-11-17',
+  descricao:
+    'O tipo Enabler passou a ser a categoria Habilitador (antes dentro de Trabalho de produto) no filtro Tipo e em toda métrica segmentada por tipo; o T3 passou ao dado real com as fatias Produto, Habilitador, Correção em produção e Saúde técnica e de processo, e a fatia com menos de 20 entregas mostra só a contagem',
+  afeta: [
+    'O1',
+    'O2',
+    'O3',
+    'O4',
+    'O5',
+    'O6',
+    'O7',
+    'O8',
+    'O9',
+    'O10',
+    'O11',
+    'O14',
+    'O19',
+    'O20',
+    'O21',
+    'O22',
+    'O24',
+    'O25',
+    'O26',
+    'T1',
+    'T2',
+    'T3',
+    'T4',
+    'T5',
+    'T10',
+    'T11',
+    'T12',
+    'T13',
+    'BLOQUEADOS',
+    'EI_FL1',
+    'TENDENCIA_FLUXO',
+  ],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -379,6 +439,8 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_T11_DADO_REAL,
   VERSAO_CRITERIO_O12_RESPONSABILIDADE_DADO_REAL,
   VERSAO_CRITERIO_O27_CAUSA_RAIZ_BUG,
+  VERSAO_CRITERIO_HABILITADOR_T3,
+  VERSAO_CRITERIO_T8_DADO_REAL,
 ]
 
 /**

@@ -17,7 +17,7 @@ import {
   MOTIVOS_BLOQUEIO_PUBLICADOS,
   MOTIVOS_ENCERRAMENTO_PUBLICADOS,
   MOTIVOS_ESCALACAO_PUBLICADOS,
-  NATUREZAS_ENTREGA,
+  FATIAS_T3,
   NIVEIS_RESOLUCAO,
   ORIGENS_DEMANDA,
   PRIORIDADES,
@@ -421,24 +421,23 @@ export const resultadoT2 = z.object({
   ),
 })
 
-const natureza = z.enum(NATUREZAS_ENTREGA)
-const medidaAlocacao = z.object({
-  /** itens ou horas úteis em execução. */
+/** Pedido 105 (E7.496): a fatia do T3 traz a contagem sempre; o percentual só quando a fatia tem 20 entregas ou mais (nulo = "menos de 20 entregas"). */
+const medidaFatia = z.object({
+  /** itens ou dias úteis em execução. */
   quantidade: z.number(),
   pct: z.number().nullable(),
-  desvioPP: z.number().nullable(),
-  statusMeta: statusMetaSchema,
 })
 export const resultadoT3 = z.object({
   ...comum,
   status: z.enum(['ok', 'insuficiente']),
+  /** As quatro fatias, na ordem de `FATIAS_T3`. Sem acordado, desvio nem selo de meta (D-T3b). */
   naturezas: z.array(
     z.object({
-      natureza,
-      /** Nulo = sem referência vigente (nunca 0): statusMeta sai sem-referencia. */
-      acordadoPct: z.number().nullable(),
-      itens: medidaAlocacao,
-      tempo: medidaAlocacao,
+      natureza: z.enum(FATIAS_T3),
+      /** Fatia com menos de 20 entregas: só a contagem, sem percentual de itens nem de tempo; nunca somada a outra. */
+      abaixoDe20: z.boolean(),
+      itens: medidaFatia,
+      tempo: medidaFatia,
     }),
   ),
 })
@@ -862,7 +861,6 @@ export const alertaCodigo = z.enum([
   'O10_BACKLOG_180',
   'T2_ABAIXO_85',
   'T4_RAZAO_FORA',
-  'T3_DESVIO',
   'T9_ESCOPO',
   'E2_ABAIXO_60',
   'E3_SEM_RESULTADO',
@@ -1201,6 +1199,22 @@ export const resultadoT8 = z.object({
     }),
   ),
   agregado: z.object({ entreguePct: taxaSchema, naoPlanejadoPct: taxaSchema }),
+  /**
+   * Pedido 105 (E7.499, D-T8 "A"): só com dado real. Sprints que ficam fora da conta, contadas à parte: `semDatas` = sem primeiro início ou sem primeira
+   * conclusão de execução; `acimaDoTeto` = janela com mais de `tetoDiasUteis` dias úteis. Ausente = dado fictício (a sprint do mock tem sempre as duas datas).
+   */
+  foraDaConta: z
+    .object({
+      semDatas: z.number().int().min(0),
+      acimaDoTeto: z.number().int().min(0),
+      tetoDiasUteis: z.number().int().min(1),
+    })
+    .optional(),
+  /**
+   * Pedido 105 (E7.499): sprints que entram na conta no recorte (datas válidas, dentro do teto, com itens do filtro). Abaixo do mínimo da biblioteca (20) nenhuma
+   * estatística é publicada: `sprints` vai vazia e `agregado` insuficiente. Ausente = dado fictício.
+   */
+  sprintsNoRecorte: z.number().int().min(0).optional(),
 })
 
 /** E4: projetos iniciados × concluídos por trimestre. */
