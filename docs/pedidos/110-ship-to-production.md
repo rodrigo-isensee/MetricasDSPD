@@ -209,3 +209,4 @@ DECISÃO DO DONO (2026-11-18 14:25): campo Dono / contato da ficha: Rodrigo Isen
 - 2026-11-18 14:43: brief selado docs/briefs/110-ship-to-production-software-architect-6.md 30b136ab5231b5442d7dffdab6bc5be858e46ae0293c4aa5a9b300ae371b3bf1
 - 2026-11-18 14:45: E2.60: ref-sync-sle não entra na rotina semanal; roda uma vez por release no preparo da versão (vm:preparar na VM; no Kubernetes, no comando de preparo do lote 3), porque o arquivo de prazos vai dentro da imagem e só muda com release (docs/architecture/110-ref-sync-sle.md). Corrigir docs/devops/110-crons-coleta.md:95 no K-423.
 - 2026-11-18 14:50: brief selado docs/briefs/110-ship-to-production-devops-engineer-15.md ab312e479587640d8095d9d73e37e373bcc0b70bfd0091033710104575be1cb2
+- 2026-11-18 14:51: brief selado docs/briefs/110-ship-to-production-tech-lead-9.md 9b2fdde954806d096611ae33b83e3ca1f2081549fa1da3006815360a36a80322
