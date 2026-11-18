@@ -34,6 +34,8 @@
 - E1.20 (security-engineer): decisão do falso positivo do multicast na sonda do runner v2 (A ou B).
   - Decisão (security-engineer, 18/11): opção B. Tira 224.0.0.1:80 da lista TCP do rede-teste.sh e prova o 224/4 pela regra. O rc 28 segue exigido nos demais alvos. A15: o runner-rede.sh confere cada faixa com iptables -C antes da marca (devops escreve, dono roda). Parecer em docs/security/107-runner-proprio.md.
 - E1.21 (security-engineer): reconferência do runner v2 com a sonda só ok, a prova do JIT e o incidente das vagas (fila296); diz se o #551 pode mesclar com o CI verde.
+- E1.22 (devops-engineer): delta de devops do #551 no head novo (format do artefatos.test.ts e --workers=3 no test:chromium do ci.yml e do homolog.yml, contra o OOM do e2e nas vagas de 4 GB).
+- E1.23 (security-engineer): delta de segurança do #551 no mesmo head, em paralelo ao E1.22.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -70,3 +72,5 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 - 2026-11-18 02:11: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-3.md 0e6b37f8f781a7a4345ecb40b863d73336912b514e034356fe51b82d361ca6b5
 - 2026-11-18 02:30: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-4.md a88605478cf09c0735f7e52a3ed913b3a31ea4793111ad37b23c11d36dcc7d58
 - 2026-11-18 02:40: E1.21 aprovado (security-engineer-4): runner v2 cumpre o parecer; #551 pode mesclar com o CI verde do run novo. Abertos sem bloquear: A14, A15, A16 (runner-rede.sh se recusa a rodar com vaga no ar).
+- 2026-11-18 02:38: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-6.md a265b10d12d1f3e701929e3124b3661a45943fa2af33f2fe9f6ff4d88bdfd633
+- 2026-11-18 02:38: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-5.md 9d9a7589a23dda356c06f2fa906bd08de541886346c03e47e6301da1d1f9d571
