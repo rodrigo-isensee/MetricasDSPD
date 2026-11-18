@@ -1,14 +1,29 @@
 import { test, expect, rodarAxe } from '../fixtures/base'
 import { ROTAS } from '../fixtures/constantes'
-import { semParteDeAjusteDePrioridade } from '../../server/src/modulos/metricas/parte-sem-dado.js'
 
-// QA 069 L9-a (K-220), plano em docs/qa/069-z7-l9a.md. Roda contra a SPA em VITE_FONTE=api e a API de teste
-// `server/tests/pg/api-stub-065.ts` (E2E_API_URL=http://127.0.0.1:3199), que serve S3 e S2 do núcleo do mock (com número).
-// O stub não aplica a regra do L9-a; a spec intercepta S3 e S2 e passa a resposta pela MESMA função do servidor
-// (`semParteDeAjusteDePrioridade`, importada sem cópia). O portão `real && !AJUSTE_PRIORIDADE_COM_FONTE` do servico.ts fica
-// com o teste pg (painel-real-f6), que roda na CI. Sem banco.
+// QA 069 L9-a (K-220). Roda contra a SPA em VITE_FONTE=api e uma API de teste (E2E_API_URL=http://127.0.0.1:3199)
+// que serve S3 e S2 do núcleo do mock (com número). A API de teste não aplica a regra do L9-a; a spec intercepta S3 e
+// S2 e aplica a regra de publicação abaixo. No front ela é uma constante local: o e2e não importa o servidor (nem
+// pacote interno, regra do eslint) e nenhum pacote publicado 0.1.0 expõe a função `semParteDeAjusteDePrioridade`
+// (que vivia em server/src/modulos/metricas/parte-sem-dado.ts). Só publicação: nada é recalculado.
 const NOTA_S3 = 'Ajustes manuais de prioridade: sem dado real'
 const NOTA_S2 = 'Chamados abertos no sistema depois do atendimento ficam de fora do cálculo.'
+
+type Linha = Record<string, unknown>
+
+const comNota = (r: Linha, nota: string): Linha => {
+  const atuais = (r.notas as string[] | undefined) ?? []
+  return { ...r, notas: atuais.includes(nota) ? atuais : [...atuais, nota] }
+}
+
+function semParteDeAjusteDePrioridade(id: 'S3' | 'S2', resultado: unknown): unknown {
+  const r = resultado as Linha
+  if (id === 'S3') {
+    const meses = (r.meses as Linha[]).map((m) => ({ ...m, ajustesManuais: null }))
+    return comNota({ ...r, meses }, 'ajuste-prioridade-sem-dado-real')
+  }
+  return comNota(r, 'excecao-sla-sem-fonte')
+}
 
 async function aplicarRegraDoServidor(
   page: import('@playwright/test').Page,
