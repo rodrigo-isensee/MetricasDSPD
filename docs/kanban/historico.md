@@ -903,3 +903,16 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-15T03:17:16-03:00 | K-337 | Entrada | Aguardando sua validação | PR 437 na fila (conciliação E3.280, 15/11) · custo do trecho: lacuna |
 | 2026-11-15T03:17:17-03:00 | K-126 | Entrada | Aguardando sua validação | PR 432 na fila (conciliação E3.280, 15/11) · custo do trecho: 11645245069 tokens |
 | 2026-11-15T03:17:42-03:00 | K-314 | Entrada | Aguardando sua validação | F1 no PR 435 na fila (conciliação E3.280, 15/11) · custo do trecho: lacuna |
+| 2026-11-18T02:25:29-03:00 | K-249 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:25:29-03:00 | K-289 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:25:30-03:00 | K-302 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:25:30-03:00 | K-303 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: 5051929243 tokens · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:26:25-03:00 | K-328 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:26:26-03:00 | K-326 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:26:26-03:00 | K-297 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: 5051929243 tokens · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:26:51-03:00 | K-299 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: 5051929243 tokens · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:27:13-03:00 | K-308 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: 5051929243 tokens · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:27:34-03:00 | K-319 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: 5051995711 tokens · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:27:54-03:00 | K-318 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: 5052063118 tokens · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:28:18-03:00 | K-275 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-18T02:28:18-03:00 | K-276 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
