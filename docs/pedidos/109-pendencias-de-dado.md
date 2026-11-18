@@ -11,6 +11,7 @@
 - E3. K-376: E5 lê adicionado_apos_inicio_pai, que a base real nunca grava; alinhar à regra do T9 · `técnico`
 - E4. A1 do review do K-413: o resto de SLUGS em e2e/fixtures/constantes.ts também não é usado · `técnico`
 - E5. K-416: alvo de toque dos links #secao-* no tema escuro (CT-65 do e2e), defeito já existente na develop · `técnico`
+- E6. Quadro: conciliar a coluna Pronto para fazer do KANBAN.md com a develop (cartões já mesclados seguiam como abertos; mesmo erro do K-376) · `técnico`
 
 ## Etapas
 - E1.1 (software-architect): K-408, confirmar ou propor o histórico do dim_sprint.
@@ -19,6 +20,7 @@
 - E1.4 (node-backend): T5 com dado real, quando houver 20 itens por recorte.
 - E1.5 (react-frontend): K-416, alvo de toque dos links #secao-* no tema escuro (CT-65), só edição, sem rodar pnpm.
 - E1.6 (tech-lead): review do K-416 (diff sem commit na 092), parecer no repositório principal.
+- E1.7 (agile-coach): conciliar a coluna Pronto para fazer do KANBAN.md com a develop (cartões já mesclados saem para Pronto com o PR; os de fato abertos ficam, com dependência e prioridade para métricas operacionais, Acelerato e Apontamento).
 
 ## Fora do escopo
 
@@ -37,3 +39,4 @@ PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fi
 - 2026-11-17 22:39: K-376 já estava resolvido na develop pelo #491 (7d7ea285, E5 pela regra do T9, frenteAdicionadaAposInicio). ERRO-JARVIS: pedi uma cópia de trabalho para um cartão já resolvido, sem conferir a develop antes (repete o erro do K-375). Cópia 093 liberada para remoção; cartão fechado.
 - 2026-11-18 00:08: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-1.md 918ab152fee761bf62bd26775aa4bc1ca6184148443ce168fdcbe96615956b5c
 - 2026-11-18 00:10: K-416: review reprovou a correção (palpite sem medida do axe). Causa provável: o cabeçalho fixo (AppShell.tsx:101) cobre os links #secao-* depois da rolagem; o tema não é a causa. Fica parado até o CI do PR rodar o e2e da linha 798 e o trace.zip mostrar o nó e o espaço; aí a correção vem com a medida.
+- 2026-11-18 02:22: brief selado docs/briefs/109-pendencias-de-dado-agile-coach-1.md b866fddd3d8ae68ef10c147fc2d97ad6484979a1ba8290f92054f912f315bcb5
