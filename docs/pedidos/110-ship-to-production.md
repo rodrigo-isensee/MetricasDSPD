@@ -127,6 +127,8 @@
 - E2.114 (qa-engineer): QA do marco zero no mesmo head.
 - E2.115 (node-backend): lote 2 depois do merge da develop (5b266461): cobertura de branches do server 99.97% (4720/4721); achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
 - E2.116 (tech-lead): delta do review do lote 2: o teste novo de server/tests/acelerato-config-tls.test.ts (9822af5d) que cobre o ramo do PEM inválido com as duas fontes.
+- E2.117 (tech-lead): delta do review do APM depois do merge da develop (a068a956..e7b8d8e3).
+- E2.118 (devops-engineer): delta do devops do APM no mesmo intervalo (docker-compose.prod.yml sem o worker e com o --import na coleta; .env.example).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -412,3 +414,7 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 19:11: 2026-11-18 19:11 fila de merges: F6 do lote 3 mesclada na develop (!15, P-110-18; pronto rc 0, web com 3 testes lentos que passam isolados; pg 362). fila446: commit do teste do lote 2 e push antes do delta do review.
 - 2026-11-18 19:14: brief selado docs/briefs/110-ship-to-production-tech-lead-28.md d00e448c7cc8abab89b9d4520659d1e2d434c52fa85d685929d4cf1a83e242bc
 - 2026-11-18 19:14: 2026-11-18 19:14 fila446: teste do lote 2 commitado e enviado, feature/110-l2-pem-acelerato = 9822af5d; delta do review E2.116.
+- 2026-11-18 19:17: 2026-11-18 19:17 fila441: APM e7b8d8e3 enviado; .env.example sem nome repetido entre linhas ativas (DSPD_PWD_MIGRADOR ativa e comentada, como na develop); server 2679 e pg 362 verdes; web com 4 testes lentos que passam isolados. Deltas E2.117 e E2.118.
+- 2026-11-18 19:18: brief selado docs/briefs/110-ship-to-production-tech-lead-29.md 8774f44d4eadd4bf1ded93b951f363b080e1cf410d0b933bccd27ce14299b2b1
+- 2026-11-18 19:18: brief selado docs/briefs/110-ship-to-production-devops-engineer-21.md 34c5ebc7337cd091e7c22c2eac53e18d94586050e92e35ccce0e408e2bb7e4d1
+- 2026-11-18 19:18: 2026-11-18 19:18 E2.116: delta do review do lote 2 aprovado no 9822af5d (merge da develop sem desfazer o lote; teste novo derruba o mutante). fila447: lote 2 para a develop.
