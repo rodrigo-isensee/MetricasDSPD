@@ -28,9 +28,9 @@ Review independente: esta instância não escreveu a mudança. Intervalo lido: `
 - A2 (recomendado) docs/devops/110-gitdev-normalizar.md:109 · link para docs/devops/110-env-exemplo-proposto.md, que só existe no lote 1 (e31d2081), ainda não mesclado. Mesclar depois do lote 1 ou citar "(lote 1)".
 - A3 (recomendado) docs/engineering/praticas.md:136 · as linhas 136 e 137 (homolog.yml portão e noturno) seguem no presente; marcar como alvo do antigo homolog.yml, como a linha 135 faz com o ci.yml.
 - A4 (recomendado) docs/engineering/fluxo-homologacao.md:174 · o título "(feito pelo dono)" dá a proteção como aplicada; usar "(a aplicar pelo dono)". Fecha junto com A1.
-- A5 (recomendado) docs/engineering/fluxo-homologacao.md:103 · "Tags protegidas." no presente, sem registro no Histórico (14:06 cita só branches) e com o inventário "a aplicar/conferir" (110-gitdev-normalizar.md:113); mesma classe do A1. E o padrão `v*` da §14 item 4 ("criação só pelo dono") pega também `vX.Y.Z-rc.N`, que esta linha dá ao tech-lead. Escrever como alvo e restringir o padrão (ex.: tags finais) ou mudar quem cria a `-rc`.
+- A5 (recomendado) docs/engineering/fluxo-homologacao.md:103 · "Tags protegidas." no presente, sem registro (mesma classe do A1); e o padrão `v*` da §14 item 4 pega também a `-rc` que esta linha dá ao tech-lead. Escrever como alvo e restringir o padrão ou mudar quem cria a `-rc` (detalhe abaixo).
 - A6 (recomendado) docs/engineering/fluxo-homologacao.md:151 · "Migração para o GitDev, reaplicando §5 (feita em 2026-11-18...)": o "feita" pode ser lido como a §5 reaplicada. Sugestão: "migração feita em 2026-11-18; a reaplicação da §5 segue a §14".
-- A7 (recomendado) CLAUDE.md:61 · "a de `develop` e `homolog` está pedida ao DevOps" (repetido em praticas.md:121 e :129, guia-do-desenvolvedor.md:163, fluxo-homologacao.md:41, :64, :75 e :189) não tem registro no pedido 110 nem no KANBAN; a §14 diz "a aplicar pelo dono". Registrar o pedido no Histórico ou escrever "a pedir ao DevOps pelo dono".
+- A7 (recomendado) CLAUDE.md:61 · "a de `develop` e `homolog` está pedida ao DevOps" (e em mais 7 lugares, detalhe abaixo) não tem registro no pedido 110 nem no KANBAN; a §14 diz "a aplicar pelo dono". Registrar o pedido no Histórico ou escrever "a pedir ao DevOps pelo dono".
 
 ### Detalhe de A1
 A afirmação aparece no presente em quatro lugares: `CLAUDE.md:61` ("`develop`, `homolog` e `main` são branches protegidas no GitDev (sem push direto nem force push...)"), `docs/engineering/praticas.md:121`, `docs/engineering/guia-do-desenvolvedor.md:163` e `docs/engineering/fluxo-homologacao.md:189`.
@@ -40,6 +40,12 @@ A última leitura registrada do GitDev diz o contrário: "só a main está prote
 O risco: um agente que lê o CLAUDE.md conclui que o push direto em `develop` e `homolog` está barrado, e hoje não está.
 
 Sugestão: "a `main` é protegida no GitDev; `develop` e `homolog` ainda não (alvo: as três, roteiro em `fluxo-homologacao.md` §14, aplicado pelo dono)". Quando o dono aplicar a proteção, o texto volta ao presente.
+
+### Detalhe de A5
+`docs/engineering/fluxo-homologacao.md:103` diz "Tags protegidas." no presente, mas o Histórico do pedido (14:06) cita só branches e o inventário (`docs/devops/110-gitdev-normalizar.md:113`) dá as configurações como "a aplicar/conferir". O padrão `v*` da §14 item 4 ("criação só pelo dono") pega também `vX.Y.Z-rc.N`, que esta linha dá ao tech-lead. Sugestão: escrever como alvo e restringir o padrão (ex.: só tags finais) ou mudar quem cria a `-rc`.
+
+### Detalhe de A7
+A frase "a de `develop` e `homolog` está pedida ao DevOps" se repete em `praticas.md:121` e `:129`, `guia-do-desenvolvedor.md:163` e `fluxo-homologacao.md:41`, `:64`, `:75` e `:189`.
 
 ## Links
 Conferi todos os links relativos e caminhos citados nos 8 arquivos (`](...)` e caminhos entre crases sob `docs/`, `tools/`, `.github/`, `.githooks/`, `server/` e `web/`). Só dois não abrem:

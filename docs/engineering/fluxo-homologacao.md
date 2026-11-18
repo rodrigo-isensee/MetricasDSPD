@@ -40,7 +40,7 @@ Regras:
 | develop → homolog | `tech-lead`, com o Jarvis abrindo o PR; o usuário é avisado | é rotina de time, sem decisão de produto; os gates automáticos decidem |
 | homolog → main | **somente o usuário** | a main é do usuário (CLAUDE.md); é a validação de negócio |
 
-Ressalva: no GitDev, quem mescla é quem a branch protegida deixa ("Allowed to merge"): na `main`, só o usuário; em `develop` e `homolog`, quando protegidas (alvo: hoje só a `main` está protegida, e a de `develop` e `homolog` está pedida ao DevOps), o papel que mescla (o tech-lead envia `develop` e `homolog`, decisão do dono P-110-10). Se o token do assistente tem `Maintainer` ou só `Developer` é pergunta aberta ao dono (`docs/devops/110-gitdev-normalizar.md` §2.7); nenhum agente mescla na `main`, e o merge de MR pelo assistente passa pelo prompt de permissão.
+Ressalva: no GitDev, quem mescla é quem a branch protegida deixa ("Allowed to merge"): na `main`, só o usuário; em `develop` e `homolog`, quando protegidas (alvo: hoje só a `main` está protegida, e a de `develop` e `homolog` fica a pedir ao DevOps), o papel que mescla (o tech-lead envia `develop` e `homolog`, decisão do dono P-110-10). Se o token do assistente tem `Maintainer` ou só `Developer` é pergunta aberta ao dono (`docs/devops/110-gitdev-normalizar.md` §2.7); nenhum agente mescla na `main`, e o merge de MR pelo assistente passa pelo prompt de permissão.
 
 ## 4. Gates e checks por branch
 
@@ -64,7 +64,7 @@ O job que substitui o antigo `homolog-aprovada` (a escrever pelo DevOps; `docs/d
 
 ## 5. Proteção de branch (GitDev)
 
-Alvo: as regras abaixo; hoje só a `main` está protegida, e a proteção de `develop` e `homolog` está pedida ao DevOps. Settings > Repository > Protected branches (detalhe e estado em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2, a conferir no GitDev):
+Alvo: as regras abaixo; hoje só a `main` está protegida, e a proteção de `develop` e `homolog` fica a pedir ao DevOps. Settings > Repository > Protected branches (detalhe e estado em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2, a conferir no GitDev):
 
 | Branch | Regras |
 |---|---|
@@ -74,7 +74,7 @@ Alvo: as regras abaixo; hoje só a `main` está protegida, e a proteção de `de
 
 - "Pipelines must succeed" só liga quando o pipeline tiver os testes: antes disso bloquearia todo MR. Até lá vale a regra P-110-18 (§15).
 - O gate vive em **scripts do repositório** (`pnpm run ...`); o pipeline só decide quando chamá-los.
-- O hook `.githooks/pre-push` passa a recusar `homolog` também? **Não**: ele bloqueia só a `main`; a `homolog` será bloqueada pela proteção de branch (alvo: hoje só a `main` está protegida, e a de `develop` e `homolog` está pedida ao DevOps). (Se o usuário quiser homolog só por MR local também, é uma linha no hook.)
+- O hook `.githooks/pre-push` passa a recusar `homolog` também? **Não**: ele bloqueia só a `main`; a `homolog` será bloqueada pela proteção de branch (alvo: hoje só a `main` está protegida, e a de `develop` e `homolog` fica a pedir ao DevOps). (Se o usuário quiser homolog só por MR local também, é uma linha no hook.)
 
 ## 6. Hotfix
 
@@ -102,7 +102,7 @@ Regras:
 ## 8. Versionamento, tags e notas de versão
 
 - **SemVer** `vMAJOR.MINOR.PATCH` aplicado **na promoção para a main**: `feat` → MINOR, `fix`/`perf` → PATCH, `BREAKING CHANGE` (ou mudança de contrato da API, de critério de cálculo ou de esquema não retrocompatível) → MAJOR. Enquanto for `0.x`, MINOR absorve o que seria MAJOR.
-- Pré-releases em homolog: tag `vX.Y.Z-rc.N` no HEAD de `homolog` a cada candidata; a tag final `vX.Y.Z` vai no commit de merge na `main`. Quem tagueia: o tech-lead cria a tag `-rc`; a tag final é criada pelo usuário ou automaticamente por workflow ao mesclar na `main` (workflow com permissão de tag, não de branch). Tags protegidas.
+- Pré-releases em homolog: tag `vX.Y.Z-rc.N` no HEAD de `homolog` a cada candidata; a tag final `vX.Y.Z` vai no commit de merge na `main`. Quem tagueia: o tech-lead cria a tag `-rc`; a tag final é criada pelo usuário ou automaticamente por workflow ao mesclar na `main` (workflow com permissão de tag, não de branch). Tags protegidas: alvo, hoje não conferido no GitDev (roteiro na §14, item 4).
 - **CHANGELOG.md** (raiz), montado dos **fragmentos** `changelog.d/<branch>.md` que cada PR grava (K-377; Conventional Commits não alimentam mais o arquivo, e `git-cliff` não é usado). Seções: Adicionado (feat), Corrigido (fix), Desempenho (perf), Mudanças que quebram, **Mudanças de critério de cálculo** (conforme T2.6, com data), Dependências e Forge e Ações do dono (lista fechada em `scripts/changelog.mjs`). Quem junta é o `tech-lead`: `pnpm run changelog juntar <versão> <data>` numa branch `chore/changelog-juntar-*` da `develop`, por **PR para a `develop` (squash)** antes da promoção; ninguém commita na `homolog`. O CHANGELOG chega à `homolog` pela promoção e as notas são revisadas pelo usuário no PR para a main. Detalhe em `praticas.md` (CHANGELOG por fragmentos).
 - Notas de versão no PR para a main = trecho novo do CHANGELOG + parecer do QA + riscos + roteiro de rollback.
 - Impacto em quem consome: a versão exposta pela API/UI/rodapé vem do `package.json` raiz (uma fonte).
@@ -150,7 +150,7 @@ Perguntas que só o usuário responde:
 
 ## 12. Ordem sugerida de implantação
 
-1. Usuário aprova (itens 1–5 acima). 2. Criar `homolog` a partir da `develop` e a proteção. 3. Checks obrigatórios na `develop` (§15). 4. Pipeline com os jobs da §10, pelo DevOps, com QA. 5. Ambiente de homologação (arquiteto). 6. Primeira promoção de ensaio com tag `v0.x.0-rc.1`. 7. Migração para o GitDev, reaplicando §5 (feita em 2026-11-18, pedido 110; os testes no pipeline ficam para a etapa seguinte).
+1. Usuário aprova (itens 1–5 acima). 2. Criar `homolog` a partir da `develop` e a proteção. 3. Checks obrigatórios na `develop` (§15). 4. Pipeline com os jobs da §10, pelo DevOps, com QA. 5. Ambiente de homologação (arquiteto). 6. Primeira promoção de ensaio com tag `v0.x.0-rc.1`. 7. Migração para o GitDev: o repositório foi migrado em 2026-11-18 (pedido 110); a reaplicação da §5 no GitDev ainda falta e segue o roteiro da §14, a aplicar pelo dono; os testes no pipeline ficam para a etapa seguinte.
 
 ## 13. O que está implementado e como usar
 
@@ -183,12 +183,12 @@ Aplicação pelo dono (`R-CONFORMIDADE`; nenhum agente altera a proteção). Os 
    - `homolog`: push `No one`; merge `Maintainers` (tech-lead).
    - `main`: push `No one`; merge só o usuário (dono).
 3. **Merge requests** (Settings > Merge requests): método merge commit no projeto; squash por MR para a `develop`; sem squash nas promoções `develop` → `homolog` e `homolog` → `main`; "All threads must be resolved" ligado; fast-forward desligado; 1 aprovação do dono na `main`. "Pipelines must succeed" só junto com os testes no pipeline (§15).
-4. **Tags `v*` protegidas** (criação só pelo dono).
+4. **Tags de versão protegidas** (alvo, hoje não conferido): a tag final `vX.Y.Z` é criada só pelo dono (ou pelo workflow de release na `main`); a pré-release `vX.Y.Z-rc.N` é criada pelo tech-lead, como no restante deste fluxo (§8, §11 item 3 e §12). Um padrão único `v*` com criação só pelo dono pegaria também as `-rc`; o padrão que separa as duas é escolhido pelo dono na aplicação.
 5. **Conferência:** abra um MR de teste `develop` → `homolog` e confira que o merge segue as regras acima; depois de mesclado, confira o pipeline da `homolog` no GitDev.
 
 ## 15. Proteção da `develop` e merge sem testes no pipeline
 
-Alvo: a `develop` protegida no GitDev (§14), sem push direto, sem force push, merge só por MR, com squash; hoje só a `main` está protegida, e a proteção de `develop` e `homolog` está pedida ao DevOps. Os checks exigidos (alvo) são os nomes de job da §4, gate 1: `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `perf` não entra (só roda em MR para `homolog` e `main` e travaria todo MR para a `develop`); `seguranca` segue informativo até o dono decidir torná-lo bloqueante.
+Alvo: a `develop` protegida no GitDev (§14), sem push direto, sem force push, merge só por MR, com squash; hoje só a `main` está protegida, e a proteção de `develop` e `homolog` fica a pedir ao DevOps. Os checks exigidos (alvo) são os nomes de job da §4, gate 1: `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `perf` não entra (só roda em MR para `homolog` e `main` e travaria todo MR para a `develop`); `seguranca` segue informativo até o dono decidir torná-lo bloqueante.
 
 **Hoje** os testes não rodam no pipeline (decisão do dono, 2026-11-18), e o único job do DevOps (publicação para homologação) não roda em MR: o pipeline de MR termina `failed` sem nenhum job. Até o DevOps acertar o pipeline de MR, vale a decisão do dono P-110-18: o MR só é mesclado quando o pipeline de MR for **exatamente** esse caso (`failed`, 0 jobs, sem erro de YAML, conferido a cada MR) **e** a suíte local verde (`pnpm run pronto`) estiver anexada ao MR; qualquer outro `failed` bloqueia. O pedido de um job ou regra para MR fica com o DevOps.
 
