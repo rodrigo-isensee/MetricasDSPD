@@ -38,6 +38,7 @@ DECISÃO DO DONO (2026-11-18 10:11): P-110-4: o projeto do front-end nasce com a
 PERGUNTA AO DONO (2026-11-18 10:11): docs/architecture/110-divisao-repositorios.md; a pergunta é ao DevOps da Unifique pelo dono → "P-110-7: o pipeline do front-end poderá baixar a imagem da API do registry de contêiner do GitDev para rodar os testes e2e que conferem a API (A, recomendado; sem isso esses controles saem do portão do front), ou não (B)?"
 DECISÃO DO DONO (2026-11-18 10:13): P-110-7: o pipeline do front-end usa a imagem da API do registry do GitDev; os testes e2e que conferem a API rodam com Testcontainers → "A, roda tudo com testcontainers" · atributos: confere=seguro; forge=0.47.4
 PERGUNTA AO DONO (2026-11-18 10:13): fila de merge está segura no GitHub desde 09:56 → "P-110-9: a partir de quando o GitDev passa a ser o único lugar de trabalho? A (recomendado): agora; o GitHub congela só para leitura, a fila de merge e o CI passam ao GitDev depois de trazer para lá o que entrou no GitHub. B: só depois da divisão em dois projetos; até lá, tudo segue no GitHub."
+DECISÃO DO DONO (2026-11-18 10:14): P-110-9: o GitDev passa a ser o único lugar de trabalho agora; trazer ao GitDev o que entrou no GitHub depois da migração; o GitHub congela só para leitura; fila de merge e CI passam ao GitDev → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
