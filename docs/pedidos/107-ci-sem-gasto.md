@@ -33,6 +33,8 @@
 
 ## Decisões do usuário (registro literal)
 - decisões: no pedido 105 (DECISÃO DO DONO de 2026-11-17 19:47, "voce nao deve fazer nada que gasta dinheiro..."; ORDEM DO DONO de 2026-11-17 20:25; DECISÃO de 20:26, "isso").
+DECISÃO DO DONO (2026-11-17 21:02): Repassado pelo assistente (fila269): o dono autorizou montar runners próprios do GitHub Actions nesta máquina, sem custo (3 runners wsl-metricas em contêiner com Docker próprio dind; teste verde em 48 s). Falta trocar runs-on no ci.yml e homolog.yml (arquivo protegido, rótulo afrouxa-regra do dono) e o parecer de segurança do runner. → "Monte" · atributos: confere=seguro; forge=0.47.1
+ORDEM DO DONO (2026-11-17 21:04): Repassada pelo assistente (fila270): prioridade agora é o PR mínimo que troca o runs-on do ci.yml e do homolog.yml para [self-hosted, metricas]. 'kit ar' lido como erro de ditado, sem mudar o sentido. → "Depois de kit ar faca tudo para o projeto voltar a andar sem gastar dinheiro"
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono). Branches já existentes: ci/105-ci-economia (7e404e5f, 4 portões aprovados), ci/105-k405-diagnostico (#549, segurado).
