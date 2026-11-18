@@ -50,6 +50,7 @@
 - E2.36 (node-backend): volta 1 do APM com os achados dos três portões: A1 bloqueante do review (partida por --import com o loader do agente, instrumentação de fastify e pg provada por teste com URL falsa) e A2 a A4; A2 do QA (teste que prende a ordem de partida); A1 e A2 da segurança.
 - E2.37 (devops-engineer): desenho do lote 5 (imagem): compilar o server para JS (com o que o passo 2 da divisão já provou nos pacotes) ou manter tsx como ⚠️, HEALTHCHECK, nginx com upstream por variável, front sem root, .dockerignore; recomendação com custo, risco e a ordem, sem implementar.
 - E2.38 (node-backend): volta 4 do passo 2: os 3 testes da ADR 0020 ainda falham porque o "!dist/coletor" do files do package.json de metricas contém a palavra coletor; tirar o coletor do pacote sem citar o nome no package.json.
+- E2.39 (devops-engineer): plano do ambiente de homologação na VM provisória (P-110-13 = A): segundo ambiente ao lado da produção, alimentado pela branch homolog do GitDev; o que existe (docker-compose.homolog.yml, homolog:subir, roteiro 105) e o que falta; o passo a passo para o dono, o que é do DBA e o que o time faz.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -83,6 +84,7 @@ DECISÃO DO DONO (2026-11-18 12:49): P-110-11: a VM é a produção provisória 
 PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skill → "P-110-12: no Kubernetes, a migração do banco roda sozinha a cada versão nova, sem a confirmação manual de backup, e o backup antes da troca fica com o DBA ou o DevOps (A, recomendado; na VM provisória a trava manual continua como hoje), ou a confirmação manual continua também no Kubernetes (B; o DevOps tende a devolver o chamado)?"
 ORDEM DO DONO (2026-11-18 13:29): prioridade agora: ambiente de homologação → "foque em montar um ambeinte de hml"
 PERGUNTA AO DONO (2026-11-18 13:29): ordem do dono de focar no ambiente de homologação → "P-110-13: onde a homologação deve rodar? A: na VM provisória, como um segundo ambiente ao lado da produção (outro projeto do Compose, outra porta e outro banco), alimentado pela branch homolog do GitDev (recomendado: fica pronto com o que já existe). B: só local, na máquina do dono (pnpm run homolog:subir, que já existe). C: no Kubernetes do DevOps (depende deles)."
+DECISÃO DO DONO (2026-11-18 13:31): P-110-13: a homologação roda na VM provisória, como segundo ambiente ao lado da produção (outro projeto do Compose, outra porta, outro banco), alimentada pela branch homolog do GitDev → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
