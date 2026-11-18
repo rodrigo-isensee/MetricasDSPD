@@ -774,6 +774,7 @@
 - E7.609 (devops-engineer): comandos prontos do cofre único das senhas (opção A recomendada ao dono; A13 a A16 da segurança).
 - E7.610 (security-engineer): parecer de segurança do runner próprio sem custo (~/runner-metricas).
 - E7.611 (devops-engineer): runs-on do ci.yml e do homolog.yml para [self-hosted, metricas], mudança mínima (ordem do dono, sem gasto).
+- E7.612 (devops-engineer): opção C do dono, comandos para bloquear a leitura dos segredos onde estão (configuração do Claude do dono).
 
 ## Decisões
 
@@ -2271,3 +2272,4 @@ DECISÃO DO DONO (2026-11-17 20:26): Confirma o recibo das 7 ordens de 17/11 à 
 - 2026-11-17 21:01: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-67.md f428057c855cff47278c1ef09c5246386a44597274f3ef03c73566c562e1992c
 - 2026-11-17 21:03: brief selado docs/briefs/105-melhorias-15-11-security-engineer-59.md 213a481472fe9a04f67a971f8fbcd420218aa174cd6afbaffb3c5c222429af0b
 - 2026-11-17 21:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-68.md e5a3b7d94308cf2b06a18dc885f5c85607c90e29196b8b1965220bf803364050
+- 2026-11-17 21:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-69.md 4d5c08667c22ab390c308b8b2a9d9a1c0fe3cf0bb8878d39189c6a7fb876a66f
