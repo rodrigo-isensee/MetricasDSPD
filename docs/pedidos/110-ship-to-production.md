@@ -148,6 +148,7 @@
 - E2.135 (node-backend): fatia F2 do lote 3 (agregador ref-sync-tudo).
 - E2.136 (node-backend): fatia F3 do lote 3 (coleta do BusinessMap com o contrato de job).
 - E2.137 (node-backend): fatia F4 do lote 3 (coleta do Acelerato e reprojeções com a trava e o contrato de job).
+- E2.138 (tech-lead): delta do review do desenho do lote 3 depois da volta E2.102 (A1 uma branch por fatia, A4 teste do F6 desde 2019-02-17, recomendados incorporados).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -487,3 +488,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:47: brief selado docs/briefs/110-ship-to-production-node-backend-29.md c10e5f0cd76c02d0c26067fc1ff8a5b2fbac13d1f95ca1402c59a73e5fbd019e
 - 2026-11-18 20:47: brief selado docs/briefs/110-ship-to-production-node-backend-30.md 1422a791218f3f07e09b65fdec27bd524e493a94287898bddc8e6cd66c43a2a6
 - 2026-11-18 20:47: brief selado docs/briefs/110-ship-to-production-node-backend-31.md 544dfe08c88331b50006825e874c8d9f7f18571da3767c000b45df2af9a41349
+- 2026-11-18 20:51: 2026-11-18 20:51 E2.135: F2 entregue sem commit (ref-sync-tudo.ts roda os quatro passos por executarEntrada, para no primeiro erro nomeando o passo, data opcional, SIGTERM repassado; 4 testes unit, cobertura 100%); o teste pg ref-sync-tudo.pg.test.ts não foi escrito (sem PG_TESTE_URL): volta ao autor para escrever, com o assistente rodando. E2.138: delta do review do desenho para fechar o parecer.
+- 2026-11-18 20:51: brief selado docs/briefs/110-ship-to-production-tech-lead-34.md d9ba6f24eaf3705ef1b0006b883bddc073c814041752151ff00a7b95171947fa
