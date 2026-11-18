@@ -27,6 +27,7 @@
 - E2.13 (tech-lead): review do lote 2 (feature/110-l2-pem-acelerato, 49967f0a).
 - E2.14 (qa-engineer): QA do lote 2 no mesmo head.
 - E2.15 (security-engineer): segurança do lote 2 (TLS do Acelerato e .env.example) no mesmo head.
+- E2.16 (software-architect): volta do lote 2 pelo A1 bloqueante do review (ADR 0023 §3 com nota datada: exatamente uma fonte do certificado, FILE ou PEM) e o A3 (plano 110 e docs de devops 105, 061 e runbook alinhados ao _CERT_PEM em memória) e o A1 da segurança.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -77,3 +78,4 @@ DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositór
 - 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-tech-lead-2.md c9567ebe862e8d45156ac2090c67c19e97823ed1215bd4f7fef844cb034ebc81
 - 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-2.md ceb3fde6f80cf11b4f61549fd0582c2642f16b141624912368049a1a5b10c0a0
 - 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-security-engineer-2.md a7dcbc2d44b6cdec607cb27794419e09f9f79332390169c78d0abd39c8c88d7d
+- 2026-11-18 12:41: brief selado docs/briefs/110-ship-to-production-software-architect-4.md d46e40d7a0ee0aee71e5bde468ceabc72d64e9d8c39e47f8018ab5a37682d9a3
