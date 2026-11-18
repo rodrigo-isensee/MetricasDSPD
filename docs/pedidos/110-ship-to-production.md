@@ -133,3 +133,4 @@ DECISÃO DO DONO (2026-11-18 13:31): P-110-13: a homologação roda na VM provis
 - 2026-11-18 13:24: brief selado docs/briefs/110-ship-to-production-node-backend-11.md 8aeb1724d88e9c7f9501557a80b12a5c46f9ce0ca58c0cebb054f1e9916b51ec
 - 2026-11-18 13:29: brief selado docs/briefs/110-ship-to-production-devops-engineer-7.md 5d204506cbb7464851b7e3f7ddf0cb9d4423fabecd8d5ea20c6abc7920227d42
 - 2026-11-18 13:30: brief selado docs/briefs/110-ship-to-production-node-backend-12.md 2b64a615dc7cd12a07b63c6729c80f3b7ba2feda64b0165076f40eb420747194
+- 2026-11-18 13:31: brief selado docs/briefs/110-ship-to-production-devops-engineer-8.md 76d3748d1b7d3bcb33c40e131fb3f3fe85ed7636733042cb436b0b251de9494b
