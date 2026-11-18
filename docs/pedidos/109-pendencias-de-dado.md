@@ -18,6 +18,7 @@
 - E1.3 (qa-engineer): resto de SLUGS.
 - E1.4 (node-backend): T5 com dado real, quando houver 20 itens por recorte.
 - E1.5 (react-frontend): K-416, alvo de toque dos links #secao-* no tema escuro (CT-65), só edição, sem rodar pnpm.
+- E1.6 (tech-lead): review do K-416 (diff sem commit na 092), parecer no repositório principal.
 
 ## Fora do escopo
 
@@ -34,3 +35,4 @@ PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fi
 - 2026-11-17 21:21: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-1.md b38cafd47da5d38ee7fe9a5748595616824b3443ac9e3042909cfa4e7967a8e3
 - 2026-11-17 22:31: brief selado docs/briefs/109-pendencias-de-dado-software-architect-1.md 3e5e903bc8b57b4511ad96048b2c358601b93eb179530aabcf01853cd9e19e95
 - 2026-11-17 22:39: K-376 já estava resolvido na develop pelo #491 (7d7ea285, E5 pela regra do T9, frenteAdicionadaAposInicio). ERRO-JARVIS: pedi uma cópia de trabalho para um cartão já resolvido, sem conferir a develop antes (repete o erro do K-375). Cópia 093 liberada para remoção; cartão fechado.
+- 2026-11-18 00:08: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-1.md 918ab152fee761bf62bd26775aa4bc1ca6184148443ce168fdcbe96615956b5c
