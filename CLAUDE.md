@@ -21,7 +21,7 @@ Projeto full-stack: back-end em Node.js (`server/`), front-end em React (`web/`)
 - Mudança de critério de cálculo é registrada com data e marcada nos gráficos (T2.6).
 - Dúvida de regra de negócio **não se resolve por inferência**: vira pergunta ao usuário, nunca decisão no código.
 - Ordem obrigatória: configuração (WS1, WS4) → coleta (WS2, WS5) → painéis (WS3).
-- Credenciais (apikey do BusinessMap, usuário e senha do MySQL do Acelerato, usuários do PostgreSQL) só em `.env`, nunca no código. O Acelerato é lido somente pela tabela MySQL do time de ciência de dados, em transação só de leitura (ADR 0023); nada é escrito no Acelerato. Essa tabela traz dados de pessoa (nome, e-mail, ids de usuário) e texto livre (título, descrição): o coletor aplica uma lista fechada de campos (allow-list) na fronteira, e nome, e-mail, `usuarioKey`, descrição e título do chamado nunca chegam ao staging nem a outra tabela. A API do projeto (papel `dspd_api`) não lê colunas de pessoa (GRANT por coluna).
+- Credenciais (apikey do BusinessMap, usuário e senha do MySQL do Acelerato, usuários do PostgreSQL) só em `.env`, nunca no código. O Acelerato é lido somente pela tabela MySQL do time de ciência de dados, com TLS exigido e o certificado do servidor fixado pela impressão SHA-256, em transação só de leitura (ADR 0023; decisão do dono P-110-16); nada é escrito no Acelerato. Essa tabela traz dados de pessoa (nome, e-mail, ids de usuário) e texto livre (título, descrição): o coletor aplica uma lista fechada de campos (allow-list) na fronteira, e nome, e-mail, `usuarioKey`, descrição e título do chamado nunca chegam ao staging nem a outra tabela. A API do projeto (papel `dspd_api`) não lê colunas de pessoa (GRANT por coluna).
 
 ## O que é código e o que não é
 Frentes de implementação pelo time: WS2 (coletor e base analítica), WS3 (painéis do fluxo), WS5 (painéis de sustentação) e as automações externas da T4.3. As frentes WS1, WS4 e WS6 são configuração de ferramenta e governança feitas por pessoas; o time pode gerar apoio (relatórios, roteiros de teste, consultas), mas não as executa.
@@ -35,6 +35,8 @@ Este projeto é desenvolvido pela fábrica **Forge** (plugin `forge@forge`, http
 - Teto de recursos: o do Forge (estação WSL com 8 GB e 8 núcleos) vale como está.
 - Orçamento de performance: ADR 0003.
 - Branches: `feature/*` → `develop` → `homolog` → `main` (abaixo), em vez do fluxo padrão da fábrica.
+- Repositório: a origem do trabalho é o GitDev (`origin`, `protheus/metricas-dspd`; o front-end em `protheus/metricas-dspd-frontend`), por merge request (MR). O GitHub (remote `github`) está congelado, só leitura (decisão do dono P-110-9); `.github/` não roda mais e sai depois que o pipeline do GitDev cobrir o que ele fazia.
+- Pipeline: mantido pelo DevOps da Unifique em `devops/pipelines` (o `.gitlab-ci.yml` só o inclui; mudança de pipeline é pedido ao DevOps). Os testes ainda não rodam nele (decisão do dono, 2026-11-18): a suíte local verde (`pnpm run pronto`) é rodada antes de cada merge e anexada ao MR. Enquanto o pipeline de MR terminar `failed` sem nenhum job, o MR só é mesclado se for exatamente esse caso (0 jobs, sem erro de YAML, conferido a cada MR) e com a suíte local anexada (P-110-18).
 - Comando de pronto: `pnpm run pronto`.
 - Lint da raiz (`pnpm run lint`): roda com heap de 4 GB (`--max-old-space-size=4096` no script), porque o eslint com regras de tipo sobre web, packages, tools e e2e estoura o heap padrão do Node (bug FORGE0442-001). O server tem lint próprio.
 
@@ -47,16 +49,16 @@ Este projeto é desenvolvido pela fábrica **Forge** (plugin `forge@forge`, http
 1. `software-architect` + `tech-lead`: plano técnico, modelagem, ADRs e práticas.
 2. `tech-lead` cria a branch; `node-backend` e `react-frontend` implementam; `qa-engineer` prepara os testes em paralelo.
 3. `tech-lead` faz code review de toda entrega.
-4. `qa-engineer` testa — **todo desenvolvimento passa pelo QA**, sem exceção. Nenhuma branch é enviada sem o parecer do QA em `docs/qa/`; "enviada" quer dizer o pull request para a `develop`, que só abre com esse parecer. O push da feature branch para o remoto é liberado antes dele (decisão do usuário de 2026-10-27, vale para todas as branches).
+4. `qa-engineer` testa — **todo desenvolvimento passa pelo QA**, sem exceção. Nenhuma branch é enviada sem o parecer do QA em `docs/qa/`; "enviada" quer dizer o merge request para a `develop`, que só abre com esse parecer. O push da feature branch para o remoto é liberado antes dele (decisão do usuário de 2026-10-27, vale para todas as branches).
 5. `ux-designer` revisa a interface implementada.
-6. `tech-lead` envia a branch e prepara o pull request para a `develop` (squash); mesclado por ele depois de review e QA.
-7. **Homologação** (`docs/engineering/fluxo-homologacao.md`): o `tech-lead` promove `develop` → `homolog` por PR (merge commit); o push em `homolog` dispara o portão da CI (suíte completa, migração a partir da main, smoke) e uma rodada noturna agendada na CI. Documentação passa por `homolog` rodando só `docs:check`. O ambiente local de homologação sobe sob demanda (`pnpm run homolog:subir`).
-8. **O usuário valida e faz o merge na `main`** do PR de release `homolog` → `main` (merge commit), liberado pelo check `homolog-aprovada` (candidato = ponta de `homolog`, portão verde; a rodada noturna é informativa por enquanto e será religada quando o usuário decidir). Release sob demanda; validação manual só quando a release muda a interface.
+6. `tech-lead` envia a branch e abre o merge request para a `develop` (squash); mesclado por ele depois de review e QA.
+7. **Homologação** (`docs/engineering/fluxo-homologacao.md`): o `tech-lead` promove `develop` → `homolog` por MR (merge commit); o push em `homolog` dispara o pipeline do GitDev (hoje a publicação para homologação; a suíte, a migração a partir da main e o smoke entram quando os testes chegarem ao pipeline). O ambiente local de homologação sobe sob demanda (`pnpm run homolog:subir`).
+8. **O usuário valida e faz o merge na `main`** do MR de release `homolog` → `main` (merge commit). Candidato = ponta de `homolog` com a suíte verde; enquanto o pipeline não tiver um job que confira isso, a conferência é do `tech-lead`, registrada no MR, e do usuário ao mesclar. Release sob demanda; validação manual só quando a release muda a interface.
 
 Correções e tarefas técnicas sem impacto de interface pulam o upstream, mas nunca o code review e o QA.
 
 ## A main é do usuário
-Nenhum agente faz commit, merge ou push na `main`. Toda mudança chega lá por pull request validado e mesclado pelo usuário: o PR de release `homolog` → `main`, e só ele (hotfix sai da `main` com aprovação do usuário e volta a `homolog` e `develop` por PR). O fluxo é `feature/*` → `develop` → `homolog` → `main`; nada pula degrau e ninguém commita direto em `homolog` ou `main`. O `tech-lead` mescla em `develop` e em `homolog`; o usuário, na `main`. O hook `.githooks/pre-push` bloqueia envios para a `main`; `develop` e `homolog` são protegidas no GitHub.
+Nenhum agente faz commit, merge ou push na `main`. Toda mudança chega lá por merge request validado e mesclado pelo usuário: o MR de release `homolog` → `main`, e só ele (hotfix sai da `main` com aprovação do usuário e volta a `homolog` e `develop` por MR). O fluxo é `feature/*` → `develop` → `homolog` → `main`; nada pula degrau e ninguém commita direto em `homolog` ou `main`. O `tech-lead` mescla em `develop` e em `homolog`; o usuário, na `main`. O hook `.githooks/pre-push` bloqueia envios para a `main`; `develop`, `homolog` e `main` são branches protegidas no GitDev (sem push direto nem force push; na `main` só o usuário mescla).
 
 ## Quadro de atividades
 Todas as atividades do time ficam visíveis no `KANBAN.md` (raiz), atualizado pelo Jarvis a cada mudança de estado. O `agile-coach` cuida das políticas do quadro, das métricas de fluxo e das retrospectivas.

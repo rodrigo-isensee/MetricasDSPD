@@ -1,6 +1,7 @@
 # Fluxo de branches e gates: develop → homolog → main
 
 Status: **aprovado pelo usuário em 2026-10-12** (decisões em [`docs/alinhamentos/2026-10-12-homologacao.md`](../alinhamentos/2026-10-12-homologacao.md), que prevalecem sobre as propostas e perguntas abaixo). Mínimo útil implementado (HM-01 a HM-03, etapas H1, H2, H3 parcial e H8 parcial): §13. `praticas.md` §9 e §10 apontam para este documento.
+**GitDev (pedido 110, 2026-11-18):** o repositório vive no GitDev (`origin`, `protheus/metricas-dspd`; front-end em `protheus/metricas-dspd-frontend`) e toda promoção é por merge request (MR); o GitHub está congelado, só leitura (decisão do dono P-110-9), e os workflows de `.github/` não rodam mais. O pipeline é do DevOps da Unifique (`devops/pipelines`, incluído pelo `.gitlab-ci.yml`); os testes ainda não rodam nele (decisão do dono): antes de cada merge a suíte local `pnpm run pronto` roda verde e vai anexada ao MR, e um pipeline de MR `failed` só é aceito no caso exato de 0 jobs sem erro de YAML (P-110-18). Os gates abaixo descrevem o alvo que o pipeline novo deve cobrir, com os mesmos nomes de job; o inventário e as configurações do GitDev estão em `docs/devops/110-gitdev-normalizar.md`.
 Autor: tech-lead. O ambiente de homologação (infra, dados, URL, deploy) é desenhado em [`docs/architecture/features/homologacao.md`](../architecture/features/homologacao.md) e não é repetido aqui; este documento trata só de branches, gates, versionamento e rollback.
 
 ## 1. Pedido e princípio
@@ -37,48 +38,48 @@ Regras:
 | develop → homolog | `tech-lead`, com o Jarvis abrindo o PR; o usuário é avisado | é rotina de time, sem decisão de produto; os gates automáticos decidem |
 | homolog → main | **somente o usuário** | a main é do usuário (CLAUDE.md); é a validação de negócio |
 
-Ressalva: `gh pr merge` hoje é "do usuário" para qualquer PR (jarvis.md). Para o tech-lead mesclar nos dois primeiros degraus, é preciso aprovação explícita e a redação do jarvis.md muda (ver §10). Na proteção de branch, o bypass fica restrito: nenhum agente pode mesclar na `main`. Identidade (I5, decisão do usuário): no GitHub corporativo os agentes usarão uma conta de serviço com escrita e sem permissão de mesclar na `main` (o ruleset exige a aprovação do usuário). Até a migração, os agentes seguem na conta do usuário, e a proteção é o prompt de permissão do `gh pr merge` mais as regras dos agentes, com o `homolog-aprovada` corrigido (I1 a I4).
+Ressalva: no GitDev, quem mescla é quem a branch protegida deixa ("Allowed to merge"): na `main`, só o usuário; em `develop` e `homolog`, o papel que mescla (o tech-lead envia `develop` e `homolog`, decisão do dono P-110-10). Se o token do assistente tem `Maintainer` ou só `Developer` é pergunta aberta ao dono (`docs/devops/110-gitdev-normalizar.md` §2.7); nenhum agente mescla na `main`, e o merge de MR pelo assistente passa pelo prompt de permissão.
 
 ## 4. Gates e checks por branch
 
-Nomes dos jobs obrigatórios atuais **não mudam**: `rapida`, `testes`, `banco`, `build`, `e2e`. Só o *quando* rodam muda. Na `develop`, a proteção é o ruleset 25003880 da §15 (nove checks, incluindo `filtro`, `openapi`, `imagem` e `seguranca`; sem `perf`); a regra de `homolog` e `main` segue abaixo.
+**Hoje** nenhum destes checks roda no pipeline (os testes entram depois, decisão do dono); vale a suíte local anexada ao MR (P-110-18). A tabela é o **alvo** do pipeline do DevOps: os nomes dos jobs não mudam (`rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`, `perf`), e quando eles existirem a `develop` passa a exigi-los por "Pipelines must succeed" (§15).
 
-| Gate | Evento | Obrigatório para mesclar | Roda |
+| Gate | Evento | Obrigatório para mesclar (alvo) | Roda |
 |---|---|---|---|
-| 1. PR → `develop` | `pull_request` base `develop` | os nove checks da §15 (`rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`); `banco` pulado pelo `filtro` conta como sucesso | rápido: feedback em minutos |
-| 2. PR → `homolog` | `pull_request` base `homolog` | **todos**: `rapida`, `testes`, `banco` (sem o filtro: sempre), `build`, `e2e`, `openapi`, `imagem`, `perf` (perf + Lighthouse; roda em PR para `homolog` e para `main`) | suíte completa; o `banco` com migrações do zero **e** sobre cópia do esquema de homolog (migração forward-only ensaiada) |
-| 2b. após o merge em `homolog` | `push` em `homolog` | portão do `homolog.yml`: qualidade, banco, e2e, perf/Lighthouse, migração e smoke da pilha (E2E contra o ambiente implantado fica pendente, H4) | job `portao <sha>` (não obrigatório para PR; é o que alimenta o gate 3) |
-| 3. PR → `main` | `pull_request` base `main` | `rapida`, `testes`, `banco`, `build`, `e2e`, `perf` (já é assim hoje) **+** o check `homolog-aprovada` (abaixo) | revalidação barata; a prova pesada já foi feita em homolog |
+| 1. MR → `develop` | pipeline de MR, destino `develop` | `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `banco` pulado pelo `filtro` conta como sucesso | rápido: feedback em minutos |
+| 2. MR → `homolog` | pipeline de MR, destino `homolog` | **todos**: `rapida`, `testes`, `banco` (sem o filtro: sempre), `build`, `e2e`, `openapi`, `imagem`, `perf` (perf + Lighthouse; roda em MR para `homolog` e para `main`) | suíte completa; o `banco` com migrações do zero **e** sobre cópia do esquema de homolog (migração forward-only ensaiada) |
+| 2b. após o merge em `homolog` | pipeline de branch `homolog` | hoje: a publicação para homologação do DevOps; alvo: portão com qualidade, banco, e2e, perf/Lighthouse, migração e smoke da pilha (E2E contra o ambiente implantado fica pendente, H4) | não obrigatório para MR; é o que alimenta o gate 3 |
+| 3. MR → `main` | pipeline de MR, destino `main` | `rapida`, `testes`, `banco`, `build`, `e2e`, `perf` **+** o job que substitui o antigo `homolog-aprovada` (abaixo) | revalidação barata; a prova pesada já foi feita em homolog |
 
-Critério de promoção `homolog` → `main` (check `homolog-aprovada` + decisão humana):
+Critério de promoção `homolog` → `main` (hoje conferido pelo `tech-lead` no MR e pelo usuário ao mesclar; depois, por um job do pipeline + decisão humana):
 1. O commit candidato é exatamente o HEAD de `homolog` (sem commit novo desde o início do soak).
-2. O portão (execução `push` do `homolog.yml`) verde nesse commit. **A rodada noturna (execução `schedule`, 02:30 BRT) é informativa por enquanto**, sem bloquear (decisão do usuário, 2026-10-12); religar quando o usuário decidir, trocando `EXIGIR_NOTURNA` para `true` em `tools/homolog/src/aprovacao.ts`. Quando religada: noite completa em homolog sem falha. Mudança só de docs também passa por homolog e roda só o `docs:check` (H-2); não há rótulo de dispensa.
+2. A suíte verde nesse commit (hoje a local, anexada ao MR; depois, o portão do pipeline de `homolog`). A rodada noturna agendada é informativa por enquanto (decisão do usuário, 2026-10-12) e só volta com um Schedule do GitDev e a troca de `EXIGIR_NOTURNA` para `true` em `tools/homolog/src/aprovacao.ts`. Mudança só de docs também passa por homolog; não há rótulo de dispensa.
 3. Se a mudança toca coleta ou migração: pelo menos um ciclo de carga incremental completo em homolog, com a contagem de linhas conferida e histórico intacto (cards arquivados e excluídos presentes).
 4. Parecer do QA da candidata em `docs/qa/` e notas de versão no PR.
 5. **Aprovação do usuário**: ele revisa e mescla.
 
-O check `homolog-aprovada` é um workflow que consulta, pela API de Actions, as **execuções concluídas com sucesso** do `homolog.yml` (job `portao <sha>`); falha se faltarem ou se HEAD diferir. Não usa status de commit (qualquer um publica um). A regra executada é a do código da **base** do PR (`main`), nunca a da branch candidata. Ele **não** substitui o julgamento do usuário; evita que se mescle sem a evidência. Limite conhecido: o GitHub não tem regra nativa de "origem só `homolog`", então a origem é conferida por este check (PR de fork é recusado); o YAML do check vem do merge ref, e por isso `.github/**` e `tools/homolog/**` pedem revisão atenta do usuário (CODEOWNERS quando houver).
+O job que substitui o antigo `homolog-aprovada` (a escrever pelo DevOps; `docs/devops/110-gitdev-normalizar.md` §2.3) falha se o MR para a `main` não tiver origem `homolog` ou `hotfix/*` (`CI_MERGE_REQUEST_SOURCE_BRANCH_NAME`) ou se o portão do sha candidato não estiver verde; a regra de decisão já existe em `tools/homolog/src/aprovacao.ts`. Ele **não** substitui o julgamento do usuário; evita que se mescle sem a evidência. Limite conhecido: o GitDev não tem regra nativa de "origem só `homolog`"; até o job existir, a origem é conferida pelo `tech-lead` no MR e pelo usuário ao mesclar. `.gitlab-ci.yml` e `tools/homolog/**` pedem revisão atenta do usuário (CODEOWNERS quando houver).
 
-## 5. Proteção de branch (GitHub; portável)
+## 5. Proteção de branch (GitDev)
+
+Settings > Repository > Protected branches (detalhe e estado em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2, a conferir no GitDev):
 
 | Branch | Regras |
 |---|---|
-| `main` | já existe (PR + checks). Acrescentar: check `homolog-aprovada` (é ele que confere a origem `homolog` ou `hotfix/*`; o GitHub não tem regra nativa para isso); 1 aprovação do usuário (dono); sem force-push, sem deleção; sem bypass para agentes; histórico linear **não** exigido (usa merge commit). |
-| `homolog` | PR obrigatório; checks do gate 2; sem force-push e sem deleção; branch deletada nunca. Mescla por tech-lead ou usuário. |
-| `develop` | Ruleset 25003880 "develop: PR, squash, checks" (§15): PR obrigatório (0 aprovações), só squash, nove checks obrigatórios, `strict` ligado; sem force-push e sem deleção. |
+| `main` | push `No one`; merge só do usuário (dono); force push desligado; MR de release com merge commit; 1 aprovação do dono. A origem `homolog` ou `hotfix/*` é conferida pelo `tech-lead` e pelo usuário até o job do pipeline (§4). |
+| `homolog` | push `No one`; merge por MR (tech-lead ou usuário); force push desligado; merge commit, sem squash; branch nunca deletada. |
+| `develop` | push `No one`; merge por MR (tech-lead); force push desligado; squash por MR (§15). |
 
-Portabilidade (Git corporativo na terça):
-- **GitLab**: branches protegidas + "Merge request approvals" + "Pipelines must succeed"; os jobs viram `.gitlab-ci.yml` com `rules: if $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "homolog"`; cron = pipeline schedule; `environments` + `deploy` para homolog; "Fast-forward merge" disponível (ver §7). Tags protegidas.
-- **Azure DevOps**: *branch policies* (reviewers, build validation por branch, status checks) e *Pipelines* com `trigger`/`pr` filtrados por branch; cron = schedule; *Environments* com aprovação para a promoção a main; estratégia de merge "Semi-linear" ou "Merge (no fast-forward)".
-- Para facilitar a troca: o gate vive em **scripts do repositório** (`pnpm run ...`), e o YAML só decide quando chamá-los; nenhuma lógica de gate dentro de actions específicas do GitHub, exceto o `homolog-aprovada`, que precisa ser reescrito na plataforma nova (consulta a status de pipeline).
-- O hook `.githooks/pre-push` passa a recusar `homolog` também? **Não**: ele bloqueia só a `main`; homolog é bloqueada pela proteção de branch. (Se o usuário quiser homolog só por PR local também, é uma linha no hook.)
+- "Pipelines must succeed" só liga quando o pipeline tiver os testes: antes disso bloquearia todo MR. Até lá vale a regra P-110-18 (§15).
+- O gate vive em **scripts do repositório** (`pnpm run ...`); o pipeline só decide quando chamá-los.
+- O hook `.githooks/pre-push` passa a recusar `homolog` também? **Não**: ele bloqueia só a `main`; homolog é bloqueada pela proteção de branch. (Se o usuário quiser homolog só por MR local também, é uma linha no hook.)
 
 ## 6. Hotfix
 
 Defeito em produção, urgente demais para esperar o ciclo:
 1. `hotfix/<slug>` sai da `main` (que é o que está em produção).
-2. PR para `main`, com os checks do gate 3 e **aprovação do usuário**, sem soak. O `homolog-aprovada` só aprova `hotfix/*` que (a) seja do próprio repositório, (b) saia da ponta atual da `main` (`behind_by == 0`), (c) tenha de 1 a 10 commits novos (conteúdo maior vai por homolog) e (d) tenha o workflow `CI` completo verde para o SHA do PR (reexecute o check depois do CI). O check emite aviso `HOTFIX sem soak` e resumo no job.
-3. Imediatamente depois, o tech-lead leva a correção às demais branches: PR `main` → `homolog` e depois `main` → `develop` (merge commit, mesma correção, sem cherry-pick, para o git reconhecer que já está lá).
+2. MR para `main`, com a suíte verde e **aprovação do usuário**, sem soak. Só vale `hotfix/*` que (a) seja do próprio repositório, (b) saia da ponta atual da `main`, (c) tenha de 1 a 10 commits novos (conteúdo maior vai por homolog) e (d) tenha a suíte completa verde para o SHA do MR (hoje a local, anexada ao MR). Quem confere é o `tech-lead` no MR, até o job do pipeline (§4) fazer isso.
+3. Imediatamente depois, o tech-lead leva a correção às demais branches: MR `main` → `homolog` e depois `main` → `develop` (merge commit, mesma correção, sem cherry-pick, para o git reconhecer que já está lá).
 4. Tag de patch (`vX.Y.Z+1`).
 
 Correção **não urgente** não é hotfix: entra pelo fluxo normal, como qualquer `fix/`.
@@ -93,7 +94,7 @@ Regras:
 - `develop → homolog` e `homolog → main` são sempre **para frente**; as branches só divergem pelos commits de merge de promoção, e o git resolve com o merge-base correto.
 - Só há fluxo reverso em duas situações: hotfix (§6) e ressincronização pós-release, em que o tech-lead faz `main → homolog → develop` por PR com a mensagem `chore(release): sincroniza vX.Y.Z`. Fazer isso **uma vez por release**, nunca por PR de feature.
 - Nunca commitar direto em `homolog` ou `main`; nunca `rebase` nem `force` nelas.
-- Alternativa limpa quando houver Git corporativo com *fast-forward merge* (GitLab) ou *semi-linear* (Azure): promover `develop → homolog → main` por fast-forward torna as três branches idênticas no instante da promoção e elimina a ressincronização. No GitHub não existe merge fast-forward pelo botão, por isso a recomendação acima.
+- O GitDev oferece *fast-forward merge*: promover `develop → homolog → main` por fast-forward deixaria as três branches idênticas no instante da promoção e eliminaria a ressincronização, mas o projeto fica com merge commit (fast-forward desligado, `docs/devops/110-gitdev-normalizar.md` §2.2); trocar é decisão do usuário.
 - Feature → develop em **squash**: um commit por cartão, mensagem em Conventional Commits, o que alimenta o CHANGELOG (§8). (Hoje o histórico mostra merge de PR; mudar para squash é decisão do usuário, ver perguntas.)
 
 ## 8. Versionamento, tags e notas de versão
@@ -111,15 +112,16 @@ Regras:
 - **Banco**: migrações são forward-only com caminho de volta (praticas): reversão de esquema só com a migração `down` ensaiada no gate 2 (`banco` sobre cópia). Dado nunca é apagado para voltar atrás (histórico não é sobrescrito): se uma migração destrutiva for necessária, vira ADR e aprovação do usuário. Rollback de código **não** desfaz carga já feita; a carga incremental é idempotente e reprocessável.
 - Janela: se a candidata falhar no gate 3 (usuário recusa), `homolog` não é revertida; corrige-se para frente com `fix/` e nova candidata.
 
-## 10. Mudanças no CI (sem renomear os obrigatórios)
+## 10. O que o pipeline novo deve cobrir (sem renomear os jobs)
 
-1. `on.pull_request` passa a listar `branches: [develop, homolog, main]`; `push` em `homolog` e `main` para o deploy/tag; `push` em outras branches continua (feedback do autor).
-2. `banco`: o `filtro` continua para base `develop`; para base `homolog` ou `main` o job roda sempre (`if: needs.filtro.outputs.banco == 'true' || github.base_ref != 'develop'`). Mesmo nome, mesmo job.
-3. `perf`: condição passa de `base_ref == 'main'` para `base_ref in (homolog, main)` (feito); a rodada noturna do `homolog.yml` roda contra a ponta de `homolog`.
-4. `e2e` mantém o nome; o `e2e-homolog` do portão roda hoje contra o mock (E2E contra o ambiente implantado: pendente, H4).
-5. Job novo `homolog-aprovada` (apenas para PR com base `main`).
-6. Job novo `release` (push em `main`): cria a tag e a release com o trecho do CHANGELOG; permissões mínimas `contents: write` só nele.
-7. `concurrency` já separa por PR/ref: sem mudança.
+Alvo para o pipeline do DevOps (`devops/pipelines`); o time só revisa. Era o desenho do antigo `ci.yml`:
+1. Pipeline de MR para os destinos `develop`, `homolog` e `main`; pipeline de branch em `homolog` e `main` para o deploy e a tag; push em outras branches continua (feedback do autor).
+2. `banco`: o `filtro` continua para destino `develop`; para destino `homolog` ou `main` o job roda sempre (`$CI_MERGE_REQUEST_TARGET_BRANCH_NAME != "develop"`). Mesmo nome, mesmo job.
+3. `perf`: só em MR para `homolog` e `main`; a rodada noturna (Schedule do GitDev) roda contra a ponta de `homolog`.
+4. `e2e` mantém o nome; o `e2e-homolog` do portão roda contra o mock (E2E contra o ambiente implantado: pendente, H4).
+5. Job que substitui o `homolog-aprovada` (apenas em MR com destino `main`, §4).
+6. Job `release` (pipeline da `main`): cria a tag e a release com o trecho do CHANGELOG; permissão de tag só nele.
+7. Pipelines antigos da mesma branch cancelados (`interruptible`).
 
 Duração: o gate 2 deve caber em ~30 min; se `perf` estourar, o `perf` completo fica só no cron e o gate 2 roda a versão curta (decisão com o QA).
 
@@ -130,23 +132,23 @@ Mudanças que exigem **aprovação do usuário** antes de valer:
 2. `.claude/agents/jarvis.md` (Versionamento): hoje diz "a `develop` é a branch de PR para a `main`" e "`gh pr merge` é do usuário"; passa a: develop → homolog → main, tech-lead mescla até `homolog`.
 3. `.claude/agents/tech-lead.md`: responsabilidade de mesclar PRs nos dois primeiros degraus, tags `-rc`, ressincronização.
 4. `docs/engineering/praticas.md` §9 e §10 (hoje descrevem outra era: `feature/dashboard-mock`; já desatualizados) e a skill `engineering-practices`.
-5. Proteção de branch no GitHub (e depois no Git corporativo): criar `homolog`, checks obrigatórios na `develop`, `homolog-aprovada` na `main`, tags protegidas.
+5. Proteção de branch no GitDev: `develop`, `homolog` e `main` protegidas, checks obrigatórios quando os testes entrarem no pipeline, job de release na `main`, tags protegidas.
 6. Hook `.githooks/pre-push`: opcional (homolog).
 7. Workflow `ci.yml` (jobs novos e condições), com o QA.
 
 Perguntas que só o usuário responde:
-1. **Quem mescla `develop → homolog`**: o tech-lead (proposta) ou você? Aceita que agentes mesclem por `gh pr merge` nesses dois degraus?
+1. **Quem mescla `develop → homolog`**: o tech-lead (proposta) ou você? Aceita que agentes mesclem o MR nesses dois degraus?
 2. **Soak**: 1 noite/24 h é suficiente? Mais para mudanças de coleta ou de critério de cálculo? Dispensa para docs?
 3. **Feature → develop em squash** (changelog limpo) ou manter merge de PR como hoje?
 4. **Congelamento**: aceita não promover novas features à `homolog` enquanto a candidata aguarda a sua validação, ou prefere promover em fluxo contínuo e validar a ponta?
 5. **Hotfix**: pode ir direto para a `main` com sua aprovação, sem soak, tendo homolog só depois?
 6. **Quem cria a tag final**: você, manualmente, ou o workflow ao mesclar?
-7. **Git corporativo na terça**: é GitHub Enterprise, GitLab ou Azure DevOps? Há runners, ambiente de homologação e aprovações nativas? Os checks e o cron (perf noturno) precisam ser recriados lá; sugiro migrar depois de aprovar este fluxo, não no meio.
+7. **Git corporativo**: respondida, é o GitDev (GitLab), único lugar de trabalho desde 2026-11-18 (P-110-9); os checks e o agendamento noturno são recriados no pipeline do DevOps.
 8. Existem ambiente e dados de homologação já definidos (o arquiteto precisa disso), e a fonte do Acelerato em homolog é a mesma (somente leitura)?
 
 ## 12. Ordem sugerida de implantação
 
-1. Usuário aprova (itens 1–5 acima). 2. Criar `homolog` a partir da `develop` e a proteção. 3. Checks obrigatórios na `develop` (ruleset 25003880, nove checks, §15). 4. Ajustes no `ci.yml` (§10) com QA. 5. Ambiente de homologação (arquiteto). 6. Primeira promoção de ensaio com tag `v0.x.0-rc.1`. 7. Migração para o Git corporativo, reaplicando §5.
+1. Usuário aprova (itens 1–5 acima). 2. Criar `homolog` a partir da `develop` e a proteção. 3. Checks obrigatórios na `develop` (§15). 4. Pipeline com os jobs da §10, pelo DevOps, com QA. 5. Ambiente de homologação (arquiteto). 6. Primeira promoção de ensaio com tag `v0.x.0-rc.1`. 7. Migração para o GitDev, reaplicando §5 (feita em 2026-11-18, pedido 110; os testes no pipeline ficam para a etapa seguinte).
 
 ## 13. O que está implementado e como usar
 
@@ -154,65 +156,42 @@ Perguntas que só o usuário responde:
 |---|---|
 | Ambiente Docker Compose separado (projeto `metricasdspd-homolog`, portas 15432/13000/18080 só em `127.0.0.1`, volume próprio, limites de memória, sem webhook, sem senha padrão) | `docker-compose.homolog.yml`, `.env.homolog.example` |
 | Comandos (lógica testada, cobertura 100%) | `pnpm run homolog:subir`, `homolog:derrubar [-- --volume]`, `homolog:smoke`, `homolog:migracao -- --origem <dir da main> --destino .`; código em `tools/homolog/` |
-| Portão no push em `homolog` e rodada noturna na CI (02:30 BRT) | `.github/workflows/homolog.yml` (o job `portao <sha>` das execuções `push` e `schedule` é a evidência) |
-| Check `homolog-aprovada` (PR para a `main`) | `.github/workflows/homolog-aprovada.yml` |
+| Pipeline no push em `homolog` | pipeline do DevOps (`devops/pipelines`, incluído pelo `.gitlab-ci.yml`): hoje a publicação para homologação; portão com os testes e rodada noturna (Schedule) quando os testes entrarem |
+| Regra de aprovação do MR para a `main` | lógica em `tools/homolog/src/aprovacao.ts`; o job do pipeline que a usa é do DevOps (§4). Os antigos `.github/workflows/homolog.yml`, `homolog-aprovada.yml` e `homolog-reavalia.yml` não rodam mais (GitHub congelado) e saem quando o pipeline os cobrir |
 
 Uso local (sob demanda, nunca em rotina; respeite o teto de recursos): `cp .env.homolog.example .env.homolog`, preencha as senhas (12+ caracteres, nada de `*_dev`), `chmod 600 .env.homolog`, `pnpm run homolog:subir` (build, migração, seed mock e smoke), abrir `http://127.0.0.1:18080`, `pnpm run homolog:derrubar` ao terminar (o volume é preservado; `-- --volume` apaga os dados). Só mock até as integrações (H-7).
 
 Volume local de homologação criado antes da migração 0013 (papel `dspd_pesquisa`): o `db:migrate` falha com "Papéis ausentes". Defina `DSPD_PWD_PESQUISA` (forte, obrigatória) no `.env.homolog` e rode `docker/postgres/reparar-papeis.sh` como administrador, ou recrie o volume (`homolog:derrubar -- --volume`). Passo descrito em [`carga-da-pesquisa-de-percepcao.md`](carga-da-pesquisa-de-percepcao.md).
 
-Observações do desenho:
-- O `schedule` do GitHub só dispara com o workflow na branch padrão (`main`): a rodada noturna começa a valer depois da primeira release com este arquivo. Até lá, `workflow_dispatch` em `homolog` faz o papel da noturna (ver abaixo).
-- O check `homolog-aprovada` não é reexecutado sozinho quando a noturna termina: use "Re-run jobs" no PR depois dela.
+Observações do desenho (alvo do pipeline novo):
 - Documentação pura (só `docs/` e `.md` da raiz) roda só `docs:check` no portão (H-2); a noturna classifica pelo diff contra a `main`.
-- `hotfix/*` segue as regras do §6 em `homolog-aprovada` (sem soak, com aviso); vale a aprovação do usuário no PR.
-- O portão de um push só de docs compara com o push anterior (`github.event.before`); a noturna compara com a `main` e fecha a lacuna, e `homolog-aprovada` só voltará a exigir as duas quando `EXIGIR_NOTURNA` for religada (hoje a noturna é informativa).
-- Sem corrida com o portão (K-108, sem espera paga): `homolog-aprovada` avalia o estado atual do portão do sha (ponta de `homolog` com portão verde = aprova; em curso ou ainda não listado = falha com "portão ainda não terminou", `timeout-minutes: 5`). Ao fim do workflow `Homologação` (push em `homolog`), `homolog-reavalia.yml` (`workflow_run`) reexecuta, por `gh api -X POST .../rerun`, a execução de `homolog-aprovada` do PR aberto para a `main` com o mesmo head, e ela reavalia com o portão concluído. Custo: segundos de Actions por release. Os dois arquivos só valem com o `homolog-reavalia.yml` na `main` (`workflow_run` só dispara do arquivo na branch padrão): na primeira release o usuário usa "Re-run jobs" depois do portão.
-- `homolog-aprovada` vale para o instante em que rodou: no PR de release, use **Re-run jobs imediatamente antes do merge** (uma noturna que falhe depois no mesmo SHA só aparece assim).
-- Primeira release: o `schedule` só existe com o arquivo na `main`. Enquanto `homolog.yml` não estiver na `main`, uma execução manual (`workflow_dispatch`, ref `homolog`) do `homolog.yml` vale como a noturna; a regra se desliga sozinha quando o arquivo chegar à `main`. Também nessa release a regra do check ainda não está na base: o job passa com aviso e a conferência é manual do usuário.
-- Status de commit `homolog-portao`/`homolog-noturna` não existem mais (eram falsificáveis).
+- `hotfix/*` segue as regras do §6 (sem soak); vale a aprovação do usuário no MR.
+- O portão de um push só de docs compara com o push anterior (`CI_COMMIT_BEFORE_SHA`); a noturna compara com a `main` e fecha a lacuna.
+- O job de aprovação vale para o instante em que rodou: no MR de release, rode o pipeline de novo imediatamente antes do merge. No GitDev, o pipeline de MR revalida a cada push no MR, sem o `homolog-reavalia` do GitHub.
+- Status de commit não serve de evidência (qualquer um publica um): a evidência é o job do pipeline do sha.
 - Pendente (fora do mínimo útil; é cartão visível: M7 E2E contra a pilha implantada, M8 conferir origem `develop` no PR para `homolog`, M5 endurecimento do Compose): etapas H3 completa (contrato e paridade por HTTP), H4 contra o ambiente, H5 contra o Postgres de homologação, H6, H7, tags `-rc`, CHANGELOG e workflow de release.
 
-## 14. Roteiro: proteção de branches no GitHub (feito pelo administrador)
+## 14. Roteiro: proteção de branches no GitDev (feito pelo dono)
 
-Pré-requisitos: ter este PR mesclado em `develop` e criar a branch `homolog` a partir da `develop` (`Branches` > `New branch`). Depois, em **Settings > Branches > Add branch ruleset** (ou "Branch protection rule", se o repositório não tiver rulesets). Os nomes dos checks aparecem na busca depois da primeira execução do workflow.
+Aplicação pelo dono (`R-CONFORMIDADE`; nenhum agente altera a proteção). Os passos e as opções que dependem da edição do GitDev (Free ou Premium) estão em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2; aqui fica o resumo.
 
-1. **`develop`** (alvo: `develop`)
-   - Vale a §15 (única proteção da `develop`): o ruleset 25003880, com PR obrigatório, só squash, os nove checks e "Require branches to be up to date" (`strict`) ligado.
-   - Block force pushes; restrict deletions (já no ruleset).
-2. **`homolog`** (alvo: `homolog`)
-   - Require a pull request before merging; apenas de `develop` (ruleset: restrinja a origem se a versão do GitHub permitir; senão, conferência do tech-lead).
-   - Require status checks: `rapida`, `testes`, `banco`, `build`, `e2e`, `openapi`, `imagem`, `perf` (no PR de promoção o `banco` roda sempre; `perf` inclui o Lighthouse).
-   - Block force pushes; restrict deletions.
-   - Allowed merge methods: **Merge commit**.
-   - O portão `portao` roda **depois** do merge (push): não o exija no PR; ele alimenta `homolog-aprovada`.
-3. **`main`** (já protegida; acrescentar)
-   - **Primeira release, sem `homolog-aprovada` obrigatório:** o usuário mescla com a justificativa no PR (o `schedule` ainda não existe na `main`). **Depois dela**, acrescentar `homolog-aprovada` aos checks obrigatórios (mantendo `rapida`, `testes`, `banco`, `build`, `e2e`).
-   - Require 1 approval (o usuário); sem bypass para agentes; block force pushes; restrict deletions.
-   - Allowed merge methods: **Merge commit**.
-4. **Permissões:** o tech-lead precisa de permissão de escrita para mesclar em `develop` e `homolog`; ninguém além do usuário mescla na `main` (Restrict who can merge, se disponível). Em **Settings > Actions > General**, confirme "Workflow permissions: Read repository contents" (os workflows só pedem leitura; `homolog-aprovada` usa `actions: read`).
-5. **Conferência:** abra um PR de teste `develop` → `homolog` e veja os checks; depois de mesclado, confira em **Actions** a execução do workflow "Homologação" para o commit da `homolog` (job `portao <sha>` verde).
+1. **Branch padrão:** `develop` (Settings > Repository > Default branch).
+2. **Protected branches** (Settings > Repository > Protected branches), as três com force push desligado:
+   - `develop`: push `No one`; merge `Maintainers` (o tech-lead mescla).
+   - `homolog`: push `No one`; merge `Maintainers` (tech-lead).
+   - `main`: push `No one`; merge só o usuário (dono).
+3. **Merge requests** (Settings > Merge requests): método merge commit no projeto; squash por MR para a `develop`; sem squash nas promoções `develop` → `homolog` e `homolog` → `main`; "All threads must be resolved" ligado; fast-forward desligado; 1 aprovação do dono na `main`. "Pipelines must succeed" só junto com os testes no pipeline (§15).
+4. **Tags `v*` protegidas** (criação só pelo dono).
+5. **Conferência:** abra um MR de teste `develop` → `homolog` e confira que o merge segue as regras acima; depois de mesclado, confira o pipeline da `homolog` no GitDev.
 
-## 15. Proteção da `develop`: ruleset 25003880 (pedido 042, K-148)
+## 15. Proteção da `develop` e merge sem testes no pipeline
 
-Decisão do dono (2026-10-27, opção B): vale só o ruleset **25003880 "develop: PR, squash, checks"**; a proteção clássica de branch não é usada e nenhum comando PUT nela se roda. A `develop` só aceita merge com os checks da CI verdes, para que um PR com a CI vermelha ou em curso (caso do #133, pedido 036) não entre mais.
+A `develop` é branch protegida no GitDev (§14): sem push direto, sem force push, merge só por MR, com squash. Os checks exigidos (alvo) são os nomes de job da §4, gate 1: `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `perf` não entra (só roda em MR para `homolog` e `main` e travaria todo MR para a `develop`); `seguranca` segue informativo até o dono decidir torná-lo bloqueante.
 
-**Estado do ruleset** (lido por GET em 2026-10-27): `deletion` e `non_fast_forward` (sem deleção, sem force push); `pull_request` (0 aprovações, só merge **squash**); `required_status_checks` com `strict` ligado e, hoje, `rapida`, `testes`, `build`, `e2e`; bypass do papel de administrador em modo `pull_request`.
+**Hoje** os testes não rodam no pipeline (decisão do dono, 2026-11-18), e o único job do DevOps (publicação para homologação) não roda em MR: o pipeline de MR termina `failed` sem nenhum job. Até o DevOps acertar o pipeline de MR, vale a decisão do dono P-110-18: o MR só é mesclado quando o pipeline de MR for **exatamente** esse caso (`failed`, 0 jobs, sem erro de YAML, conferido a cada MR) **e** a suíte local verde (`pnpm run pronto`) estiver anexada ao MR; qualquer outro `failed` bloqueia. O pedido de um job ou regra para MR fica com o DevOps.
 
-**Checks exigidos** (nomes dos jobs de `.github/workflows/ci.yml`), nove: `rapida`, `testes`, `build`, `e2e`, `filtro`, `banco`, `openapi`, `imagem`, `seguranca`. Faltam os cinco últimos (`filtro`, `banco`, `openapi`, `imagem`, `seguranca`).
+**Quando os testes entrarem no pipeline:** ligar "Pipelines must succeed" e conferir que os nomes de job batem com a lista acima (job renomeado muda o que é exigido). Confirmar que o token dos agentes não tem papel que mescle ignorando o pipeline.
 
-- `banco` fica "skipped" **só no run de PR** (no run de push ele roda) quando o filtro de caminho não vê mudança em `server/`, `packages/` ou migrações; o GitHub conta check pulado como sucesso, então ele não trava o PR.
-- O `ci.yml` roda em `push` e em `pull_request`, então o mesmo sha recebe dois check runs de mesmo nome (no #142, `e2e` pulado no push e passou no PR; `banco` o inverso). Não está provado que o GitHub segure o merge pelo `e2e` do PR em curso se o do push já constar como pulado; por isso a conferência abaixo tem um passo de prova.
-- `seguranca` continua **informativo** (`continue-on-error: true` no `ci.yml`, que não muda): exigi-lo só garante que o job rodou, não que não há segredo nem vulnerabilidade. Torná-lo bloqueante é decisão à parte, do dono.
-- `strict` fica **ligado**, como está no ruleset: o PR precisa estar atualizado com a `develop` antes do merge (custo: nova rodada de CI quando outro merge entra antes).
-- Risco conhecido, decidido pelo dono: o ruleset tem bypass do papel de administrador em modo `pull_request`; o administrador (o dono) ou token com esse papel mescla um PR ignorando os checks. Confirmar que o token dos agentes não tem papel de administrador.
-- `perf` **não** entra: só roda em PR para `homolog`/`main`, no `schedule` e no `workflow_dispatch`; exigi-lo travaria todo PR para a `develop`, porque ele nunca é produzido.
+**Rollback:** desligar "Pipelines must succeed" nas mesmas Settings volta à regra P-110-18.
 
-**Como aplicar (dono, `R-CONFORMIDADE`; nenhum agente altera a proteção):**
-1. GitHub > repositório > Settings > Rules > Rulesets > "develop: PR, squash, checks".
-2. Na regra "Require status checks to pass", "Add checks" e escolher `filtro`, `banco`, `openapi`, `imagem` e `seguranca` (aparecem na busca por já terem rodado em PRs).
-3. Manter os quatro atuais, `strict` ligado e o resto como está; "Save changes".
-
-**Conferência depois de aplicar:** ler o ruleset (GET em `repos/rodrigo-isensee/MetricasDSPD/rulesets/25003880`) e ver os nove nomes em `required_status_checks`. Depois, abrir um PR para a `develop` e ver o merge bloqueado enquanto o `e2e` do PR está em curso (prova de que o check de push, já pulado no mesmo sha, não o libera). Renomear, criar ou remover job no `ci.yml` exige atualizar a lista do ruleset junto (job renomeado deixa o check esperado para sempre e trava os PRs).
-
-**Rollback:** nas mesmas Settings do ruleset, remover os cinco checks acrescentados (volta aos quatro anteriores).
+O desenho anterior (ruleset 25003880 do GitHub, pedido 042) é histórico: está nos pareceres `docs/security/042-protecao-develop-r2.md` e no git.

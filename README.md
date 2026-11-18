@@ -26,7 +26,7 @@ A coleta agendada (BusinessMap 06:00, Acelerato 06:30, releitura de domingo) rod
 
 ## CI
 
-GitHub Actions (`.github/workflows/ci.yml`): jobs `rapida`, `testes`, `banco`, `build`, `e2e` e `perf`; obrigatórios na `main`. Detalhes e diagrama em [`docs/engineering/guia-do-desenvolvedor.md`](docs/engineering/guia-do-desenvolvedor.md). O hook `pre-push` roda lint e typecheck.
+Pipeline do GitDev, mantido pelo DevOps da Unifique em `devops/pipelines` (o `.gitlab-ci.yml` deste repositório só o inclui; mudança de pipeline é pedido ao DevOps). Os testes ainda não rodam no pipeline (decisão do dono): antes de cada merge roda-se `pnpm run pronto` localmente e a saída verde vai anexada ao merge request. O `.github/` é do GitHub congelado (só leitura) e não roda mais. Detalhes em [`docs/engineering/guia-do-desenvolvedor.md`](docs/engineering/guia-do-desenvolvedor.md). O hook `pre-push` roda lint e typecheck.
 
 ## Estrutura
 - `web/`: aplicação React (painéis, componentes, camada de dados). Guia: `web/README-dev.md`.
