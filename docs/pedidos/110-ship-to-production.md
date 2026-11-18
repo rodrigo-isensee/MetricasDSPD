@@ -200,3 +200,4 @@ DECISÃO DO DONO (2026-11-18 14:25): campo Dono / contato da ficha: Rodrigo Isen
 - 2026-11-18 14:14: Raiz do front escrita (react-frontend-1, E2.54); pendências: .dockerignore, .githooks/pre-push com scripts do back-end, e2e tests-api importando server/, scripts gate e hash-base-mock e verificar-fronteiras apontando para packages e docs/qa, testcontainers nos projetos *-api (dependência nova, passa pela segurança).
 - 2026-11-18 14:21: brief selado docs/briefs/110-ship-to-production-devops-engineer-13.md 54bb70abf9360284b501eb8fa1f27f9a64cafd62dfb6e433351e4ae6ab10c7d2
 - 2026-11-18 14:25: brief selado docs/briefs/110-ship-to-production-devops-engineer-14.md ee3948efa8390cf6557bef45fdd0c2fba794bc806eec2f5ac2dcbf04c3651093
+- 2026-11-18 14:31: brief selado docs/briefs/110-ship-to-production-react-frontend-2.md a902bb341e74b4ee026e5ce3b6600569696827f01e4b602111aa56b53b22b602
