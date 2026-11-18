@@ -14,6 +14,7 @@
 - E1.1 (devops-engineer): triagem nível 1, só leitura, em docs/devops/110-ship-to-production-triagem.md.
 - E2.1 (devops-engineer): plano completo das 9 dimensões em docs/devops/110-plano.md: nível 2 de cada uma, o que muda, quem faz (time, dono ou DevOps da Unifique), ordem, custo e o que conflita com ADR e decisões já registradas.
 - E2.2 (software-architect): plano da divisão do monorepo em dois projetos no GitDev (protheus/metricas-dspd para o back-end e protheus/metricas-dspd-frontend para o front-end): o que vai para cada lado, a biblioteca packages/metricas, o contrato da API, os testes e2e, a história do git e a ordem, sem mover nada.
+- E2.3 (software-architect): ADR nova do runtime em Kubernetes (P-110-1 = A), como proposta, com o que ela substitui nas ADRs 0010, 0013, 0014 e 0018 e no pedido 105 (VM, K-340).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -37,3 +38,4 @@ PERGUNTA AO DONO (2026-11-18 10:03): docs/architecture/110-divisao-repositorios.
 - 2026-11-18 09:51: brief selado docs/briefs/110-ship-to-production-devops-engineer-2.md cf0699b0ddaf034b45a5ebf6f2850b8b7b108c55f4932377b77be25842482b35
 - 2026-11-18 09:56: Link do front-end no GitDev passado pelo dono: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd-frontend
 - 2026-11-18 09:57: brief selado docs/briefs/110-ship-to-production-software-architect-1.md cdef9774eae419de97c8fba91294958253c68ac9ad6eb2959d3c3e42bf53889b
+- 2026-11-18 10:03: brief selado docs/briefs/110-ship-to-production-software-architect-2.md 55fb475645bec258dd4cb900c627fe832840015146c85ecea019cf99caeb1dd2
