@@ -1,5 +1,7 @@
 # Fluxo de branches e gates: develop → homolog → main
 
+> **Nota (pedido 110):** o runtime de homologação e produção passa ao Kubernetes do DevOps da Unifique (ADR 0033, proposta). Este documento fica como histórico; a homologação local em Compose (ADR 0018) não substitui a homologação do DevOps.
+
 Status: **aprovado pelo usuário em 2026-10-12** (decisões em [`docs/alinhamentos/2026-10-12-homologacao.md`](../alinhamentos/2026-10-12-homologacao.md), que prevalecem sobre as propostas e perguntas abaixo). Mínimo útil implementado (HM-01 a HM-03, etapas H1, H2, H3 parcial e H8 parcial): §13. `praticas.md` §9 e §10 apontam para este documento.
 Autor: tech-lead. O ambiente de homologação (infra, dados, URL, deploy) é desenhado em [`docs/architecture/features/homologacao.md`](../architecture/features/homologacao.md) e não é repetido aqui; este documento trata só de branches, gates, versionamento e rollback.
 
