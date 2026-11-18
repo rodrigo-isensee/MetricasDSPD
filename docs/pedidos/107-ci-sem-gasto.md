@@ -36,6 +36,7 @@
 - E1.21 (security-engineer): reconferência do runner v2 com a sonda só ok, a prova do JIT e o incidente das vagas (fila296); diz se o #551 pode mesclar com o CI verde.
 - E1.22 (devops-engineer): delta de devops do #551 no head novo (format do artefatos.test.ts e --workers=3 no test:chromium do ci.yml e do homolog.yml, contra o OOM do e2e nas vagas de 4 GB).
 - E1.23 (security-engineer): delta de segurança do #551 no mesmo head, em paralelo ao E1.22.
+- E1.24 (devops-engineer): K-418, diagnóstico e proposta para o SIS-INV-03 e o IF-I05 sensíveis à carga das vagas (só leitura e parecer).
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -76,3 +77,4 @@ PERGUNTA AO DONO (2026-11-18 02:39): fila300 do assistente; a ordem 4 do dono ex
 - 2026-11-18 02:38: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-6.md a265b10d12d1f3e701929e3124b3661a45943fa2af33f2fe9f6ff4d88bdfd633
 - 2026-11-18 02:38: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-5.md 9d9a7589a23dda356c06f2fa906bd08de541886346c03e47e6301da1d1f9d571
 - 2026-11-18 03:54: impasse #551 x #550 (fila310-ASSISTENTE): o e2e-parte 2/2 do #551 falha em IF-00 e IF-I01 pela develop vermelha desde o T3 (#547); o #550 corrige, mas seu CI roda pelo workflow da develop (cobrança). Decisão técnica do Jarvis (opção A do assistente): base do #550 vira ci/107-runs-on-proprio, merge do #550 nela com CI verde, depois o #551 inteiro na develop. B (cherry-pick) e C (aceitar as falhas) descartadas.
+- 2026-11-18 05:05: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-7.md 4b395809b55f621cd1a1a0d2f71a23e166282e2fff4eec368b3a3908f960dded
