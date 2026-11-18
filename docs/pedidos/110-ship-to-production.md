@@ -394,3 +394,4 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:21: 2026-11-18 18:21 fila439: o assistente já tinha resolvido o merge do APM antes do aviso: commit de merge local e7b8d8e3 (não enviado; .env.example com os dois blocos, compose de produção sem o worker). O node-backend do E2.111 confere essa resolução e roda o pronto. Fila: lote 2, K-427, F6, pacotes.
 - 2026-11-18 18:32: 2026-11-18 18:32 fila de merges: K-427 mesclado na develop (!13, P-110-18, pronto rc 0, pg 361).
 - 2026-11-18 18:32: 2026-11-18 18:32 develop = b390d302 (com K-427).
+- 2026-11-18 18:33: 2026-11-18 18:33 fila436: marco zero commitado e enviado, feature/110-marco-zero-criterio = ecddb0c4 (merge da develop b390d302); pronto rc 1 só em tools/docs-contratos: PV1.md e TENDENCIA_SUST.md gerados desatualizados pela mudança em criterios.ts. fila440: docs:gerar e commit dos dois.
