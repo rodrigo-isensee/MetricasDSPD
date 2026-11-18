@@ -107,6 +107,8 @@
 - E2.94 (qa-engineer): delta do QA do APONTAMENTO_HOSTS no mesmo intervalo.
 - E2.95 (security-engineer): delta da segurança do APONTAMENTO_HOSTS no mesmo intervalo.
 - E2.96 (tech-lead): delta do review do worker: o teste novo de server/tests/outbox-drenar.test.ts (282c69f7, sobre o merge da develop) que cobre o ramo processar ?? processarOutbox de drenar.ts.
+- E2.97 (tech-lead): review do K-426 do front, de d2c24572 (outro repositório) a f2ecd021 (outro repositório).
+- E2.98 (qa-engineer): QA do K-426 do front no mesmo intervalo.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -335,3 +337,6 @@ ORDEM DO DONO (2026-11-18 17:14): O-110-31: prioridade ao pedido 110 (ship-to-pr
 - 2026-11-18 17:16: 2026-11-18 17:16 fila428: worker com o teste e o merge da develop enviado, feature/110-worker-fora-da-producao = 282c69f7; fila do assistente: fila426, worker após o delta, APM, lote 2, pacotes; porte e fila antiga pausados.
 - 2026-11-18 17:16: brief selado docs/briefs/110-ship-to-production-tech-lead-20.md 310a74201519808df55ce41b93184a3e02320ec49fdc7d45dc67931b242345a5
 - 2026-11-18 17:18: 2026-11-18 17:18 E2.96: delta do review do worker aprovado no 282c69f7 (merge da develop só trouxe o .gitlab-ci.yml; teste novo sem banco nem relógio; worker segue fora do compose de produção). fila429: worker liberado para a develop depois da fila426.
+- 2026-11-18 17:18: 2026-11-18 17:18 fila423: K-426 commitado, feature/110-front-k426 = f2ecd021 (outro repositório); pronto do front rc 0, gate rc 0 (F8 127.32 KB). Portões E2.97 e E2.98.
+- 2026-11-18 17:18: brief selado docs/briefs/110-ship-to-production-tech-lead-21.md 24718e3920611c9931b13bfae7390ca528407cf671cfbb550adb74ec6881565c
+- 2026-11-18 17:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-15.md dfb45f1b66e998d8f85bf482584a4852a6a3ad2e49f9d9e4a27a364d3363292c
