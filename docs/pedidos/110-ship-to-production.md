@@ -243,3 +243,5 @@ DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a ace
 - 2026-11-18 15:33: brief selado docs/briefs/110-ship-to-production-tech-lead-15.md b767fce91bb693b58398a0f1036dc0e36217cc5da1ff45fcd757c67f94dabc94
 - 2026-11-18 15:33: brief selado docs/briefs/110-ship-to-production-qa-engineer-9.md db10c18b140afcfea04ef0d3f105c3c2df67ae5cfaed24dc0a032202f05d7d51
 - 2026-11-18 15:33: brief selado docs/briefs/110-ship-to-production-devops-engineer-17.md 307832fb576bb309b252f2b3e1da65d86e6efe259d5209f08a6c1a3d4dee358c
+- 2026-11-18 15:34: 2026-11-18 15:34 E2.71: QA do MR !4 do front aprovado (0 bugs; main bloqueada rc 1, develop rc 0, bash -n ok); parecer docs/qa/110-front-prepush.md na pasta do front, sem commit.
+- 2026-11-18 15:35: 2026-11-18 15:35 E2.70: review do MR !4 do front aprovado (A1 linha em branco dupla, A2 confirmar que o pipeline do front roda lint e typecheck: recomendados, vão ao K-424). fila407: assistente commita os pareceres e mescla o !4 na develop do front conforme o pipeline.
