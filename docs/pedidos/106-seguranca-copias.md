@@ -22,6 +22,7 @@
 - E1.6 (security-engineer): parecer de segurança dos comandos da opção C (docs/devops/106-cofre.md) antes de o dono rodar.
 - E1.7 (devops-engineer): volta dos comandos da opção C (A1 padrões ancorados, A2 lixeira e spike, A3 C.5 que prova; A4 a A6).
 - E1.8 (security-engineer): revalidação de segurança dos comandos da opção C.
+- E1.9 (devops-engineer): opção C, A7 (passo 2 da C.5 sem os arquivos de pastas negadas, 21 recusados) e A8 (limite do curinga).
 
 ## Fora do escopo
 - Qualquer mudança no repositório do Forge (diretriz do dono: projeto não mexe no Forge, só sugere) · `confirmado`
@@ -46,3 +47,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta à pergunta de como proteger os ar
 - 2026-11-17 21:50: brief selado docs/briefs/106-seguranca-copias-security-engineer-1.md 2f9a6056c5e7e7d7a8e9a98cf7aa75a53e4e0ee6946280a873ea7d79809648f3
 - 2026-11-17 22:02: brief selado docs/briefs/106-seguranca-copias-devops-engineer-1.md 6e3c4831f3238eec0ab9a139789e120d019bed6822168146d04147940f075542
 - 2026-11-17 22:05: brief selado docs/briefs/106-seguranca-copias-security-engineer-2.md 7580d9f6d793e24f284d0b2f8a48041259461c178d578f7b66e4f882698a91d1
+- 2026-11-17 22:10: brief selado docs/briefs/106-seguranca-copias-devops-engineer-2.md 65d94bd7dae8353eacb9bef9d35eca6f55079357695ef4de020aa9c1a9604683
