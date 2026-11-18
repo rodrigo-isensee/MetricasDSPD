@@ -1,4 +1,5 @@
 import { pino } from 'pino';
+import { hojeEmBrasilia } from '../plataforma/data.js';
 import { carregarConfigRef } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -13,7 +14,7 @@ import {
 // com o hash do arquivo. Depois grava os alvos de prioridade (`ref_alvo_prioridade`, D3 do pedido 099) do arquivo versionado
 // `docs/architecture/fontes/acelerato-alvos.json`, com a unidade de cada prazo, na mesma data de vigência. Os dois arquivos são lidos e validados
 // antes de qualquer escrita. Usa o papel `dspd_ref`; idempotente. Imprime só contagens e os hashes: nunca a URL, a senha nem o texto do erro do banco.
-const dia = process.argv[2] ?? new Date(Date.now() - 3 * 3_600_000).toISOString().slice(0, 10);
+const dia = process.argv[2] ?? hojeEmBrasilia(new Date());
 if (!dataCivilValida(dia) || process.argv.length > 3) {
   process.stderr.write('uso: ac:ref-sync [AAAA-MM-DD]\n');
   process.exit(2);

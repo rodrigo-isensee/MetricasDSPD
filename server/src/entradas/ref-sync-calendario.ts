@@ -1,4 +1,5 @@
 import { pino } from 'pino';
+import { hojeEmBrasilia } from '../plataforma/data.js';
 import { carregarConfigRef } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -10,7 +11,7 @@ import { ErroCalendario, dataCivilValida, lerCalendario, sincronizarCalendario }
 // feriados do arquivo versionado `docs/architecture/fontes/calendario.json` (ADR 0027), com a vigência (padrão: hoje, horário de Brasília) e uma
 // versão de critério (T2.6) por domínio com o hash do arquivo. Usa o papel `dspd_ref`; idempotente; feriado gravado nunca muda. Imprime só
 // contagens e o hash: nunca a URL, a senha nem o texto do erro do banco.
-const dia = process.argv[2] ?? new Date(Date.now() - 3 * 3_600_000).toISOString().slice(0, 10);
+const dia = process.argv[2] ?? hojeEmBrasilia(new Date());
 if (!dataCivilValida(dia) || process.argv.length > 3) {
   process.stderr.write('uso: ref:sync-calendario [AAAA-MM-DD]\n');
   process.exit(2);

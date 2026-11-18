@@ -1,3 +1,4 @@
+import { hojeEmBrasilia } from '../plataforma/data.js';
 import { carregarConfigMigrar } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -7,7 +8,7 @@ import { registrarCriteriosAcelerato } from '../modulos/referencia/index.js';
 // Entrada `criterios-ac [AAAA-MM-DD]`: registra em `ref_versao_criterio` as marcas da D-7 e da D-10 (T2.6) com a data de vigência (padrão:
 // hoje, horário de Brasília). Usa o migrador (dono da referência); idempotente. Imprime só as referências gravadas; em erro, só a categoria
 // (nunca a URL, a senha nem o texto do erro do banco), como os irmãos `reprojetar-*-ac`.
-const dia = process.argv[2] ?? new Date(Date.now() - 3 * 3_600_000).toISOString().slice(0, 10);
+const dia = process.argv[2] ?? hojeEmBrasilia(new Date());
 if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) {
   process.stderr.write('uso: criterios-ac.ts [AAAA-MM-DD]\n');
   process.exit(2);

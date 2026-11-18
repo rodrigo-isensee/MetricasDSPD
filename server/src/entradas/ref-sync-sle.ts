@@ -1,4 +1,5 @@
 import { pino } from 'pino';
+import { hojeEmBrasilia } from '../plataforma/data.js';
 import { carregarConfigRef } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -14,7 +15,7 @@ if (process.argv.length > 2) {
   process.stderr.write('uso: bm:ref-sync-sle\n');
   process.exit(2);
 }
-const hoje = new Date(Date.now() - 3 * 3_600_000).toISOString().slice(0, 10);
+const hoje = hojeEmBrasilia(new Date());
 let pool: ReturnType<typeof criarPool> | undefined;
 try {
   const cfg = carregarConfigRef();
