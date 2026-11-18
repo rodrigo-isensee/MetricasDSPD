@@ -29,6 +29,8 @@ ORDEM DO DONO (2026-11-18 09:51): plano das 9 dimensões da triagem; executar o 
 ORDEM DO DONO (2026-11-18 09:54): conectar o repositório ao GitLab (GitDev), atualizar com o que entrou no GitHub depois da migração e seguir o plano do ship-to-production → "eu migrei para o git lab e o proejto esta no link, me aju de a conectar la e atualizar o projeto e fazer as mudancas | https://gitdev02.redeunifique.com.br/protheus/metricas-dspd"
 PERGUNTA AO DONO (2026-11-18 09:56): plano docs/devops/110-plano.md, lista B → "P-110-1: o runtime de homologação e produção passa a ser o Kubernetes do DevOps da Unifique (A: sim, a VM, o Compose de produção e o K-340 se encerram, e o time escreve a ADR nova) ou fica a VM (B: o chamado volta do DevOps)? Recomendação: A."
 DECISÃO DO DONO (2026-11-18 09:56): gitdev02 protheus/metricas-dspd recebe o back-end; um segundo projeto no GitDev recebe o front-end (link a caminho) → "esse que te passei vai ser de back end, vou te passar um para front porque o padrao pede separado" · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 10:03): P-110-1: o runtime de homologação e produção passa a ser o Kubernetes do DevOps da Unifique; a VM, o Compose de produção e o K-340 se encerram; o time escreve a ADR nova → "A" · atributos: confere=seguro; forge=0.47.4
+PERGUNTA AO DONO (2026-11-18 10:03): docs/architecture/110-divisao-repositorios.md → "P-110-2: a biblioteca de cálculo (contratos, metricas, mock) vai para o front-end como pacote publicado no registry npm do GitDev a partir do back-end (A, recomendado), ou como dependência git por tag (B)?"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
