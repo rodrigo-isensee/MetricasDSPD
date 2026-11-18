@@ -139,6 +139,7 @@ DECISÃO DO DONO (2026-11-18 14:21): P-110-24 (perguntas 1 e 5 da ficha): o dono
 DECISÃO DO DONO (2026-11-18 14:24): P-110-25: PESSOA_ELIMINADA_SAL diferente por ambiente (homologação e produção), gerado uma vez cada e guardado no cofre do DevOps → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:25): campo Dono / contato da ficha: Rodrigo Isensee, Coordenador de Sistemas Corporativos → "Sou Coordenador de Sistemas Corporativos" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 15:10): P-110-26: no front, o .githooks/pre-push deixa de chamar os dois scripts do back-end (front e back independentes); nada é copiado. → "A" · atributos: confere=seguro; forge=0.47.4
+PERGUNTA AO DONO (2026-11-18 15:24): P-110-27: a aba Apontamento em https://metricas-dspd.homol.redeunifique.com.br dá HTTP 421 porque a API só aceita a aba em localhost/127.0.0.1/::1 ou um IP privado (ADR 0020 rev. 4, R4-5, proteção contra DNS rebinding; ADR 0018 D-1 loopback até o SSO). Pergunta ao dono: A) liberar a aba nos endereços oficiais de homolog e produção por configuração (lista fechada, nomes de pessoa desligados, revisão de segurança); B) manter a aba fechada fora da máquina local até haver SSO. Recomendação A. O endereço real de homolog também difere do da ficha (metricasdspd.hml). → "porque estou com esse erro em hml?"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
