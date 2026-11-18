@@ -135,9 +135,11 @@ Parte da definição de pronto: todo nó `rules/` e `scenarios/` de `docs/especi
 - **Um arquivo de teste para poucos nós.** O plugin guarda o digest do arquivo inteiro: qualquer edição nele marca desvio em todos os nós ligados. Arquivo agregador com 20 nós = 20 falsos alarmes por um `it` alheio.
 - **O que confere o quê.** `spec-check` (Node, local e CI): citação sem nó, nó sem teste, ligação sem citação, citação sem ligação, arquivo ou nó ligado inexistente. Não recalcula digests. O desvio (`trace.py --check`) é só local: o hook `pre-push` o roda se achar `trace.py` sob `~/.claude/plugins`; sem plugin, segue em silêncio.
 
-## CI (GitHub Actions)
+## CI (pipeline do GitDev)
 
-Workflow `.github/workflows/ci.yml`; custo zero (repositório público). Os nomes dos jobs são estáveis porque a proteção da `main` os referencia. Execuções antigas da mesma branch são canceladas (`concurrency`).
+**Estado atual (pedido 110, 2026-11-18):** o repositório vive no GitDev (`origin`); o GitHub está congelado, só leitura (P-110-9), e o `.github/workflows/ci.yml` descrito abaixo **não roda mais**. O pipeline é do DevOps da Unifique (`devops/pipelines`, incluído pelo `.gitlab-ci.yml`; mudança é pedido ao DevOps, não edição aqui). Os testes ainda não rodam nele (decisão do dono): a suíte local `pnpm run pronto` é rodada antes de cada merge e anexada ao merge request. Enquanto o pipeline de MR terminar `failed` sem nenhum job, o MR só é mesclado se for exatamente esse caso (0 jobs, sem erro de YAML) e com a suíte local verde anexada (P-110-18). Franquia de minutos e varredura de dependências do GitDev: perguntas abertas ao DevOps (não há ferramenta da empresa para vigiar dependências; até lá o `pnpm audit` local é a rede).
+
+Referência dos jobs que o pipeline novo deve preservar (nomes e o que rodam, do antigo `ci.yml`; execuções antigas da mesma branch eram canceladas por `concurrency`):
 
 ```mermaid
 flowchart LR
@@ -158,7 +160,7 @@ flowchart LR
 | `e2e` | Playwright Chromium (`--with-deps`), inclui axe nos dois temas | só PR (e disparo manual) |
 | `perf` | `test:perf` + Lighthouse | PR para `main`, agendado 1x/noite e disparo manual |
 
-Proteção: `rapida`, `testes`, `banco`, `build` e `e2e` são obrigatórios só na `main`; a `develop` aceita push direto. Dependabot (`.github/dependabot.yml`): npm semanal e Actions mensal, com dev agrupado. Localmente, o hook `pre-push` roda lint e typecheck antes de enviar (e continua bloqueando a `main`). Falha no CI: `gh run view --log-failed`.
+Proteção (alvo): `develop`, `homolog` e `main` protegidas no GitDev (sem push direto nem force push; merge por MR; na `main` só o usuário mescla); hoje só a `main` está protegida, e a de `develop` e `homolog` está pedida ao DevOps; os checks exigidos voltam quando os testes entrarem no pipeline ("Pipelines must succeed"). Não há Dependabot no GitDev. Localmente, o hook `pre-push` roda lint e typecheck antes de enviar (e continua bloqueando a `main`). Falha no pipeline: o log do job na página do pipeline do MR no GitDev.
 
 ## 9. Solução de problemas
 
