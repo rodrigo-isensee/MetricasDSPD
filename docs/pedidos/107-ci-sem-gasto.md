@@ -24,6 +24,9 @@
 - E1.10 (devops-engineer): cartão do A2 da segurança: homolog-aprovada do hotfix exige o job build em sucesso (tools/homolog/src/aprovacao.ts:145).
 - E1.11 (devops-engineer): runner v2, ajustes A10 a A14 da revalidação de segurança e ordem de aplicação para o assistente (remover v1, aplicar v2, sonda, job de prova).
 - E1.12 (devops-engineer): workflows para o runner v2 (runs-on, sem services e container, gitleaks binário, docker build e homolog-aprovada em ubuntu-latest), na 091, sem git.
+- E1.13 (tech-lead): review do runs-on próprio (091) e decisão do migracao-smoke.
+- E1.14 (devops-engineer): parecer de devops do runs-on próprio.
+- E1.15 (security-engineer): parecer de segurança do runs-on próprio.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -46,3 +49,6 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 - 2026-11-17 21:22: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-1.md f42d5c75c27ec60bab3cef6b639400e83eb90804df153e0d77c851182d740ed1
 - 2026-11-17 21:26: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-2.md f1b2854ea032ea8e67d3332298ecc223af02e2ddae6be0d23b4e75cb696a4605
 - 2026-11-17 21:27: Assistente (fila281): v1 removido (contêineres, volumes, imagens, 3 registros no GitHub, pastas; scripts movidos para ~/runner-metricas-v1-desativado). v2 parado no passo 7.2: runner-rede.sh precisa de sudo, que o assistente não tem; fica com o dono de manhã, junto com a conferência das rotas de VPN (BLOQ_EXTRA).
+- 2026-11-17 21:33: brief selado docs/briefs/107-ci-sem-gasto-tech-lead-1.md 8282aa896a759e8b9288d50151a1ee9227efedbdd52795cba5f7b8ba5443ce76
+- 2026-11-17 21:33: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-3.md d122f062bda7075a7fa9ef66c9f37783d3006de1da7c2b4725a818d0387d3256
+- 2026-11-17 21:33: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-1.md 4f52be032e212372683019d7ab6c65bb58fc286e3777f85c3209714ab1def490
