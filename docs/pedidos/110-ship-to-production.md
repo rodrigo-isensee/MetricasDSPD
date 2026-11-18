@@ -216,3 +216,4 @@ DECISÃO DO DONO (2026-11-18 14:25): campo Dono / contato da ficha: Rodrigo Isen
 - 2026-11-18 14:54: brief selado docs/briefs/110-ship-to-production-tech-lead-10.md ac5f552e0a8f500b0bc78deb646a1fd34aae7089f47f851550700beb930273aa
 - 2026-11-18 14:54: brief selado docs/briefs/110-ship-to-production-qa-engineer-8.md 63a23eed25579ceafa402a49d8b6ad848d8ef49578689a0a064695dc04597ad6
 - 2026-11-18 14:55: brief selado docs/briefs/110-ship-to-production-security-engineer-10.md 5d17d3642814407597a50a6abd234a1daaddc05c0bf5ad9dae2ed21f7274a55f
+- 2026-11-18 14:56: E2.62 entregue (tech-lead-9, sem commit na 110-docs): CLAUDE.md (Acelerato pela tabela MySQL com TLS fixado, ADR 0023; fluxo no GitDev por MR; pipeline do DevOps sem testes e suíte local anexada ao MR), README e 5 docs de engenharia sem GitHub. MR para a develop vai ao dono antes do merge por causa do CLAUDE.md.
