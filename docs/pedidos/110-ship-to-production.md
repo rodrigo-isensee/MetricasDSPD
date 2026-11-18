@@ -376,3 +376,4 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:01: brief selado docs/briefs/110-ship-to-production-tech-lead-26.md 726eb2ebbbdb7ef29c41ff8e3d0644fe6e78403f5b49ecfa441dbe32ea1d50da
 - 2026-11-18 18:02: 2026-11-18 18:02 E2.108: A5 e A7 de docs/reviews/110-gitdev-e-claude.md encurtados (detalhe no corpo); forge-check docs rc 0. fila434: K-425 para a develop.
 - 2026-11-18 18:03: 2026-11-18 18:03 E2.107: QA do K-427 aprovado (68 testes; 5 mutantes de config.ts, os casos novos derrubam 4 e o quinto é guarda dupla). fila435: K-427 para a develop depois do K-425.
+- 2026-11-18 18:05: 2026-11-18 18:05 fila434: K-425 mesclado na develop (!11, c1597fca, P-110-18); develop = 1e8a014c.
