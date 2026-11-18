@@ -119,6 +119,7 @@ DECISÃO DO DONO (2026-11-18 14:15): P-110-18: até o DevOps acertar o pipeline 
 DECISÃO DO DONO (2026-11-18 14:16): P-110-19: para instalar os pacotes do registro do GitDev, usar só durante o install o token que o glab do dono já guarda (variável de ambiente no momento do comando, nunca em arquivo do repositório nem em mensagem) → "B" · atributos: confere=rapido; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:17): P-110-15 corrigida: endereços internos metricasdspd.prod (produção) e metricasdspd.hml (homologação), com D → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:17): P-110-20 (pergunta 6 da ficha): a homologação na VM roda com coleta real desde o início (fase 2 do docs/devops/110-homologacao-vm.md), com banco separado do DBA e senhas diferentes das da produção → "B" · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 14:18): P-110-21 (pergunta 7 da ficha): horários mantidos em America/Sao_Paulo, em produção e homologação: BusinessMap 06:00 diário, Acelerato 06:30 diário, releitura do Acelerato domingo 07:30, referências domingo 05:00 → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
