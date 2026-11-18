@@ -126,7 +126,7 @@
 - E2.113 (tech-lead): review do marco zero (feature/110-marco-zero-criterio, ecddb0c4) contra a P-110-29 e a T2.6.
 - E2.114 (qa-engineer): QA do marco zero no mesmo head.
 - E2.115 (node-backend): lote 2 depois do merge da develop (5b266461): cobertura de branches do server 99.97% (4720/4721); achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
-- E2.116 (tech-lead): delta do review do lote 2: o teste novo de server/tests/acelerato-config-tls.test.ts (sem commit sobre 5b266461) que cobre o ramo do PEM inválido com as duas fontes.
+- E2.116 (tech-lead): delta do review do lote 2: o teste novo de server/tests/acelerato-config-tls.test.ts (9822af5d) que cobre o ramo do PEM inválido com as duas fontes.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -410,3 +410,5 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:57: 2026-11-18 18:57 fila445: confirmado ao assistente refazer a partir do 26eb2852 com a volta 1 e os pareceres, merge da develop, pronto, pack e push na feature/110-l3-pacotes.
 - 2026-11-18 19:10: 2026-11-18 19:10 E2.115: ramo descoberto do lote 2 era o else de if (!nomes.includes(n)) em acelerato/config.ts (duas fontes do certificado com PEM inválido); teste novo em acelerato-config-tls.test.ts; cobertura do server 100% (2666 testes). Delta do review E2.116.
 - 2026-11-18 19:11: 2026-11-18 19:11 fila de merges: F6 do lote 3 mesclada na develop (!15, P-110-18; pronto rc 0, web com 3 testes lentos que passam isolados; pg 362). fila446: commit do teste do lote 2 e push antes do delta do review.
+- 2026-11-18 19:14: brief selado docs/briefs/110-ship-to-production-tech-lead-28.md d00e448c7cc8abab89b9d4520659d1e2d434c52fa85d685929d4cf1a83e242bc
+- 2026-11-18 19:14: 2026-11-18 19:14 fila446: teste do lote 2 commitado e enviado, feature/110-l2-pem-acelerato = 9822af5d; delta do review E2.116.
