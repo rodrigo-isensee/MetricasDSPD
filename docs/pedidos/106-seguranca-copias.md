@@ -33,6 +33,7 @@
 ORDEM DO DONO (2026-11-17 20:38): Comandos da pasta única (docs/devops/105-pasta-unica.md): quem roda é o assistente do app, no lugar do dono. → "Peça ao assistente e ele roda tudo"
 ORDEM DO DONO (2026-11-17 20:56): Conferido agora sem ler conteúdo: .gitignore ignora .env e .env.* (exceto os .example); o git só tem .env.example, .env.homolog.example, server/.env.example e web/.env.example. Falta ignorar *.pem, *.key, .pgpass, .netrc e .npmrc e uma trava contra senha no commit. → "Nada dos env e senha devem ir para o git"
 PERGUNTA AO DONO (2026-11-17 20:57): "PERGUNTA (de manhã): onde guardar os segredos da máquina (.env, cópias antigas de .env, dumps e roles da base, listas do Acelerato) e travar a leitura deles pelos agentes. Recomendação do time: um cofre só, /home/rodrigoisensee/cofre-metricas, com leitura negada por caminho no ~/.claude/settings.json do dono, mais a proteção ligada para toda sessão; o dono move os arquivos e liga a configuração no terminal dele."
+DECISÃO DO DONO (2026-11-17 21:06): Resposta à pergunta de como proteger os arquivos de senha da máquina: C = só bloquear a leitura onde estão, sem mover nada (A cofre único e B apagar o que não serve, descartadas). → "C" · atributos: confere=seguro; forge=0.47.1
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono: no máximo 50 etapas por pedido, por tema). A etapa E7.602 do 105 continua lá até o devops entregar; a revisão e o resto andam aqui.
