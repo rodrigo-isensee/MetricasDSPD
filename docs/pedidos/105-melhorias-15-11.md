@@ -2281,3 +2281,4 @@ DECISÃO DO DONO (2026-11-17 20:26): Confirma o recibo das 7 ordens de 17/11 à 
 - 2026-11-17 21:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-151.md a500da15a487c34bcaf4a0e2e6751e8ec3985a86ee49f117aeff88dd40e0cb7f
 - 2026-11-17 21:14: brief selado docs/briefs/105-melhorias-15-11-security-engineer-60.md 5af400b05daa193b89fe5693814b054a2d144b02d38041d8d3994548a75004d7
 - 2026-11-17 21:16: brief selado docs/briefs/105-melhorias-15-11-tech-lead-241.md 68147e20023e3d5ec0c412505751e7182b0ff0d744a370455d3198f445e5e518
+- 2026-11-17 22:55: Pedido 105 fechado: retrospectiva final em docs/retros/105-final.md; o que falta segue nos pedidos 106 (segurança das cópias), 107 (CI sem gasto), 108 (Táticas: merge e promoção) e 109 (pendências de dado).
