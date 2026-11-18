@@ -41,6 +41,7 @@
 - E1.26 (devops-engineer): parecer do #555 (volta ao ubuntu-latest), conferir que os 5 arquivos ficam idênticos ao estado antes do 107.
 - E1.27 (security-engineer): parecer de segurança do #555, no mesmo head.
 - E1.28 (tech-lead): review do #555, no mesmo head.
+- E1.29 (agile-coach): retrospectiva do pedido 107 (CI sem gasto: runner próprio, impasse #551 x #550, repositório público, volta ao ubuntu-latest, migração ao GitDev), com o placar e as melhorias.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -94,3 +95,4 @@ DECISÃO DO DONO (2026-11-18 08:46): pelo assistente do app, P-107-PUBLICO = A: 
 - 2026-11-18 08:46: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-8.md 05e12ba780102ef0f5b38f2e5ca8951696bb4f703506489bf5db4ec2c34ea56f
 - 2026-11-18 08:49: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-7.md a9156cfd2bc27a9754e27ffb651eb9bce16991b6cb40879a015413e7e0fb2285
 - 2026-11-18 08:57: brief selado docs/briefs/107-ci-sem-gasto-tech-lead-3.md 3af10703cb6701b1483cbcca83e53f9e796b72624b6ad0d7161d24e93f4f9c4b
+- 2026-11-18 10:52: brief selado docs/briefs/107-ci-sem-gasto-agile-coach-1.md 2a6acb357b0ccabccb5f490742df7678d6163872b2a67b8fb56dbf6292ec07e5
