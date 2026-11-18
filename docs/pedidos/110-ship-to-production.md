@@ -92,6 +92,9 @@
 - E2.79 (devops-engineer): revalidação curta do parecer de devops do lote 5 do front no 661b7bb6 (outro repositório) (digests fixados), com os recomendados da segurança (A1 a A4) e do review (A2) registrados para o pipeline e o Kubernetes.
 - E2.80 (devops-engineer): ficha com o endereço de produção metricas-dspd.prd.redeunifique.com.br (P-110-28) e o APONTAMENTO_HOSTS de produção.
 - E2.81 (react-frontend): K-424 no front: renomear a função local da spec 069-l9a, .prettierignore e .env.example na raiz, format:check cobrindo e2e (ou e2e fora dele, como no monorepo, escrito), scripts gate/hash-base-mock/verificar-fronteiras sem caminhos de packages e docs/qa que não existem no front.
+- E2.82 (tech-lead): review do APONTAMENTO_HOSTS (709e15e2..bb4d317e) e da coerência com as ADRs da branch docs/110-adr-apontamento-hosts.
+- E2.83 (qa-engineer): QA do APONTAMENTO_HOSTS no mesmo head.
+- E2.84 (security-engineer): segurança do APONTAMENTO_HOSTS no mesmo head, com as ADRs.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -269,6 +272,10 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 - 2026-11-18 15:58: 2026-11-18 15:58 E2.79: parecer de devops do lote 5 do front revalidado no 661b7bb6 (outro repositório), pendências do DevOps (prova da imagem no CI, digest e trivy, Ingress com Host original, emptyDir) registradas; wget --spider aplicado no HEALTHCHECK. fila411: assistente commita, atualiza com a develop do front e mescla.
 - 2026-11-18 16:03: brief selado docs/briefs/110-ship-to-production-devops-engineer-20.md f5a8d89222f72b004b521596a191b5278f5f746cf687d47ff40b292a76b34a00
 - 2026-11-18 16:04: 2026-11-18 16:04 E2.80: ficha com produção metricas-dspd.prd.redeunifique.com.br (APONTAMENTO_HOSTS, exposição, pontos do DevOps). Pendências da ficha desatualizadas a revisar depois do merge do lote 5 do front (nginx do front e front já sobem no repositório separado).
-- 2026-11-18 16:05: 2026-11-18 16:05 E2.73: APONTAMENTO_HOSTS implementado sem commit (config, hosts.ts, rota, testes 154 do módulo, pronto rc 0 com 100%). fila413: assistente commita e envia; depois review, QA e segurança no head, junto com as ADRs (9f386816).
+- 2026-11-18 16:05: 2026-11-18 16:05 E2.73: APONTAMENTO_HOSTS implementado sem commit (config, hosts.ts, rota, testes 154 do módulo, pronto rc 0 com 100%). fila413: assistente commita e envia; depois review, QA e segurança no head, junto com as ADRs.
 - 2026-11-18 16:07: 2026-11-18 16:07 fila411: lote 5 do front mesclado na develop do front pela P-110-18 (pipeline 191789 sem jobs, pronto rc 0); develop do front = c96ae08a (outro repositório). fila412: worktree front-k424 pronta para o K-424 (E2.81).
 - 2026-11-18 16:07: brief selado docs/briefs/110-ship-to-production-react-frontend-3.md 690e5b0f40041ef1e91ee3701fa60f005643b67f4dc0a40caf2c77ef388d2364
+- 2026-11-18 16:09: 2026-11-18 16:09 fila413: APONTAMENTO_HOSTS commitado e enviado, feature/110-apontamento-hosts = bb4d317e (9 arquivos, +78 -8). Portões E2.82 a E2.84 no mesmo head.
+- 2026-11-18 16:09: brief selado docs/briefs/110-ship-to-production-tech-lead-17.md 0b4007c951c06c53630b864e1a9bb6ecbb5d080cb630e740078fbf5ef9ffdfa9
+- 2026-11-18 16:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-11.md 053a28b45c56d1ad989cb1324f588fda788031667eb7f7add56478c9c8bdd0a0
+- 2026-11-18 16:09: brief selado docs/briefs/110-ship-to-production-security-engineer-12.md a58c85d46794f9d4a7b9a039e1d1d914bb728ed62b6a431f1f625b7f28f8407c
