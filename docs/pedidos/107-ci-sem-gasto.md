@@ -38,6 +38,8 @@
 - E1.23 (security-engineer): delta de segurança do #551 no mesmo head, em paralelo ao E1.22.
 - E1.24 (devops-engineer): K-418, diagnóstico e proposta para o SIS-INV-03 e o IF-I05 sensíveis à carga das vagas (só leitura e parecer).
 - E1.25 (security-engineer): o dono tornou o repositório público (18/11 manhã); decidir se as vagas próprias continuam (fork PR em runner próprio) ou se o CI volta ao ubuntu-latest, grátis em repositório público.
+- E1.26 (devops-engineer): parecer do #555 (volta ao ubuntu-latest), conferir que os 5 arquivos ficam idênticos ao estado antes do 107.
+- E1.27 (security-engineer): parecer de segurança do #555, no mesmo head.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -57,6 +59,7 @@ PERGUNTA AO DONO (2026-11-18 02:39): fila300 do assistente; a ordem 4 do dono ex
 DECISÃO DO DONO (2026-11-18 05:29): P-107-IMAGEM, pelo assistente do app: aceitar no #551 o job imagem que não inicia pela cobrança e mesclar; vale só para o #551, outro PR com imagem ligado volta ao dono → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 08:45): exigir aprovação para toda pessoa de fora (approval_policy all_external_contributors) nos workflows de PR de fork, com o repositório público → "sim" · atributos: confere=seguro; forge=0.47.4
 PERGUNTA AO DONO (2026-11-18 08:45): parecer E1.25 da segurança → "P-107-PUBLICO: com o repositório público, A) o CI volta às máquinas do GitHub (agora grátis) e as vagas próprias são desligadas assim que essa mudança entrar, ficando no ar até lá só com a aprovação obrigatória para gente de fora; B) as vagas próprias continuam, com risco aceito por você (A17). Recomendação: A."
+DECISÃO DO DONO (2026-11-18 08:46): pelo assistente do app, P-107-PUBLICO = A: CI volta ao ubuntu-latest (PR #555) e as vagas próprias são desligadas depois do merge → "CI no GitHub de novo" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono). Branches já existentes: ci/105-ci-economia (7e404e5f, 4 portões aprovados), ci/105-k405-diagnostico (#549, segurado).
@@ -87,3 +90,4 @@ PERGUNTA AO DONO (2026-11-18 08:45): parecer E1.25 da segurança → "P-107-PUBL
 - 2026-11-18 05:28: #551 mesclado na develop pelo assistente (a597ef39, squash, leva o #550). Daqui em diante o CI dos PRs roda nas vagas próprias. A fila segue um por vez.
 - 2026-11-18 08:36: O dono tornou o repositório público de novo para acelerar (mensagem: tornei o repositorio publico de novo paara acelerar).
 - 2026-11-18 08:36: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-6.md 1dd1e2ad593c172d8c3da580b2d97b1ca02edea63609f162c29d1792b508a2a3
+- 2026-11-18 08:46: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-8.md 05e12ba780102ef0f5b38f2e5ca8951696bb4f703506489bf5db4ec2c34ea56f
