@@ -10,12 +10,14 @@
 - E2. K-408: histórico das datas do dim_sprint (a segurança do T8 achou aceitável como projeção com staging append-only; o arquiteto confirma) · `técnico`
 - E3. K-376: E5 lê adicionado_apos_inicio_pai, que a base real nunca grava; alinhar à regra do T9 · `técnico`
 - E4. A1 do review do K-413: o resto de SLUGS em e2e/fixtures/constantes.ts também não é usado · `técnico`
+- E5. K-416: alvo de toque dos links #secao-* no tema escuro (CT-65 do e2e), defeito já existente na develop · `técnico`
 
 ## Etapas
 - E1.1 (software-architect): K-408, confirmar ou propor o histórico do dim_sprint.
 - E1.2 (node-backend): K-376.
 - E1.3 (qa-engineer): resto de SLUGS.
 - E1.4 (node-backend): T5 com dado real, quando houver 20 itens por recorte.
+- E1.5 (react-frontend): K-416, alvo de toque dos links #secao-* no tema escuro (CT-65), só edição, sem rodar pnpm.
 
 ## Fora do escopo
 
@@ -28,3 +30,4 @@
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono).
+- 2026-11-17 21:21: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-1.md b38cafd47da5d38ee7fe9a5748595616824b3443ac9e3042909cfa4e7967a8e3
