@@ -5,7 +5,7 @@ import { ROTAS } from '../fixtures/constantes'
 // que serve S3 e S2 do núcleo do mock (com número). A API de teste não aplica a regra do L9-a; a spec intercepta S3 e
 // S2 e aplica a regra de publicação abaixo. No front ela é uma constante local: o e2e não importa o servidor (nem
 // pacote interno, regra do eslint) e nenhum pacote publicado 0.1.0 expõe a função `semParteDeAjusteDePrioridade`
-// (que vivia em server/src/modulos/metricas/parte-sem-dado.ts). Só publicação: nada é recalculado.
+// (hoje parte-sem-dado.ts do servidor; o nome aqui é outro de propósito: é dublê de teste, não a regra). Só publicação: nada é recalculado.
 const NOTA_S3 = 'Ajustes manuais de prioridade: sem dado real'
 const NOTA_S2 = 'Chamados abertos no sistema depois do atendimento ficam de fora do cálculo.'
 
@@ -16,7 +16,8 @@ const comNota = (r: Linha, nota: string): Linha => {
   return { ...r, notas: atuais.includes(nota) ? atuais : [...atuais, nota] }
 }
 
-function semParteDeAjusteDePrioridade(id: 'S3' | 'S2', resultado: unknown): unknown {
+// Dublê de teste: imita a publicação do servidor (servico.ts) só para a verificação; não é regra de cálculo.
+function imitarPublicacaoSemDadoDoServidor(id: 'S3' | 'S2', resultado: unknown): unknown {
   const r = resultado as Linha
   if (id === 'S3') {
     const meses = (r.meses as Linha[]).map((m) => ({ ...m, ajustesManuais: null }))
@@ -33,7 +34,7 @@ async function aplicarRegraDoServidor(
   await page.route(new RegExp(`/api/v1/metricas/${id}(\\?.*)?$`), async (route) => {
     const resposta = await route.fetch()
     const corpo = await resposta.json()
-    const saida = semParteDeAjusteDePrioridade(id, corpo)
+    const saida = imitarPublicacaoSemDadoDoServidor(id, corpo)
     capturas.push(saida)
     await route.fulfill({ response: resposta, json: saida })
   })

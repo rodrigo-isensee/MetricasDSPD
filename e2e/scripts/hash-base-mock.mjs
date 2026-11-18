@@ -1,14 +1,11 @@
 #!/usr/bin/env node
 // Hash da base mock (decisão D3 / ADR 0002, passo 1 e 4): antes e depois da extração para pacotes o hash TEM de ser igual.
-// Uso:
-//   node scripts/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-antes.json   (antes da extração)
-//   node scripts/hash-base-mock.mjs --comparar ../docs/qa/evidencias/hash-base-antes.json (depois; sai com 1 se diferir)
-//   node scripts/hash-base-mock.mjs                                                       (só imprime)
-// Localiza o gerador sozinho: packages/mock/src/index.ts (depois) ou web/src/mock/index.ts (antes). `--mock <caminho>` força.
-// Carrega o TypeScript com o Vite de web/ (mesmos aliases do app), sem escrever nada em web/ nem em packages/.
+// Uso: node scripts/hash-base-mock.mjs --mock <index.ts> [--salvar <arq.json> | --comparar <arq.json>]
+// O gerador (gerarBaseMock e prng.ts) não vive neste repositório, vem do back-end: `--mock` é obrigatório.
+// Carrega o TypeScript com o Vite de web/ (mesmos aliases do app), sem escrever nada em web/.
 // O hash usa EXATAMENTE a função do teste de determinismo (`hashJson` de prng.ts): FNV-1a de JSON.stringify.
 // Também imprime o hash por domínio (BM e AC), para localizar de onde veio uma divergência.
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -18,18 +15,17 @@ const raiz = resolve(aqui, '..', '..');
 const args = process.argv.slice(2);
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 
-const mockIndex = opt('--mock')
-  ? resolve(opt('--mock'))
-  : existsSync(join(raiz, 'packages/mock/src/index.ts'))
-    ? join(raiz, 'packages/mock/src/index.ts')
-    : join(raiz, 'web/src/mock/index.ts');
+if (!opt('--mock')) {
+  console.error('Informe --mock <index.ts do gerador>: ele não vive neste repositório.');
+  process.exit(2);
+}
+const mockIndex = resolve(opt('--mock'));
 const prngPath = join(dirname(mockIndex), 'prng.ts');
-const layout = mockIndex.includes('packages/mock') ? 'pacotes' : 'web';
 
-// o Vite vem de web/ (ou da raiz, após a extração com hoisting)
+// o Vite vem de web/ (ou da raiz, com hoisting)
 const requireDe = (base) => createRequire(pathToFileURL(join(base, 'package.json')));
 let vite;
-for (const base of [join(raiz, 'web'), raiz, join(raiz, 'packages/mock')]) {
+for (const base of [join(raiz, 'web'), raiz]) {
   try {
     vite = await import(pathToFileURL(requireDe(base).resolve('vite')).href);
     break;
@@ -59,7 +55,6 @@ try {
   const base = mod.gerarBaseMock(); // semente e `hoje` padrão (CONFIG_PADRAO)
   const geracaoMs = Math.round(performance.now() - t0);
   const r = {
-    layout,
     mock: mockIndex.replace(raiz + '/', ''),
     semente: base.config?.semente,
     hashBase: prng.hashJson(base),

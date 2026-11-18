@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Verificação independente (do lint) da separação BusinessMap x Acelerato e das fronteiras do ADR 0001/0002.
 // Lê só texto (imports estáticos, dinâmicos e `export ... from`), sem executar nada. Sai com 1 se achar violação.
-// Funciona nos dois layouts: antes da extração (web/src/...) e depois (packages/*/src/...).
+// Só o layout do front (web/src/...); pastas que não existem são ignoradas.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,8 +26,8 @@ const resolveAlvo = (arq, spec) => {
 const violacoes = [];
 // [rótulo, pastas do lado A, pastas do lado B, padrões de pacote proibidos de A->B e B->A]
 const pares = [
-  ['metricas: businessmap x acelerato', ['web/src/lib/metrics/businessmap', 'packages/metricas/src/businessmap'], ['web/src/lib/metrics/acelerato', 'packages/metricas/src/acelerato'], [/@metricas-dspd\/metricas\/(businessmap|acelerato)/]],
-  ['mock: businessmap x acelerato', ['web/src/mock/businessmap', 'packages/mock/src/businessmap'], ['web/src/mock/acelerato', 'packages/mock/src/acelerato'], []],
+  ['metricas: businessmap x acelerato', ['web/src/lib/metrics/businessmap'], ['web/src/lib/metrics/acelerato'], [/@metricas-dspd\/metricas\/(businessmap|acelerato)/]],
+  ['mock: businessmap x acelerato', ['web/src/mock/businessmap'], ['web/src/mock/acelerato'], []],
 ];
 for (const [rotulo, ladoA, ladoB, pacotes] of pares) {
   const A = caminhos(...ladoA);
@@ -44,7 +44,7 @@ for (const [rotulo, ladoA, ladoB, pacotes] of pares) {
 }
 
 // Arquivos de acelerato que importam QUALQUER arquivo de businessmap (ex.: ../businessmap/catalogos), mesmo fora das pastas acima.
-for (const base of caminhos('web/src', 'packages')) for (const arq of listar(base)) {
+for (const base of caminhos('web/src')) for (const arq of listar(base)) {
   const rel = relative(raiz, arq);
   const ehAc = /\/acelerato\//.test(rel) && !/\/businessmap\//.test(rel);
   const ehBm = /\/businessmap\//.test(rel) && !/\/acelerato\//.test(rel);
@@ -68,7 +68,7 @@ for (const arq of listar(join(raiz, 'web/src'))) {
 
 // Globals proibidos em metricas/mock (aleatoriedade e tempo injetados).
 const proibidos = /\bMath\.random\b|\bDate\.now\b|\bnew Date\(\s*\)|\.(getHours|getDay|getDate|getMonth|getFullYear|getMinutes)\(/;
-for (const base of caminhos('web/src/lib/metrics', 'web/src/mock', 'packages/metricas/src', 'packages/mock/src'))
+for (const base of caminhos('web/src/lib/metrics', 'web/src/mock'))
   for (const arq of listar(base)) {
     if (/\.test\.ts$/.test(arq)) continue;
     readFileSync(arq, 'utf8').split('\n').forEach((l, i) => {

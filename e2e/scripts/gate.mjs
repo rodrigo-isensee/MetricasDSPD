@@ -1,15 +1,13 @@
 #!/usr/bin/env node
-// Gate do autor: fronteiras + hash da base mock (vs fase A) + tamanho do bundle. Node puro.
+// Gate do autor: fronteiras + tamanho do bundle. O hash da base mock fica fora: o gerador vive no back-end. Node puro.
 // Pré-requisito: na raiz, pnpm run pronto (ou pnpm run check e pnpm run build). Uso: cd e2e && pnpm run gate
 import { spawnSync } from 'node:child_process';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
-const ref = resolve(aqui, '..', '..', 'docs/qa/evidencias/hash-base-fase-a.json');
 const etapas = [
   ['fronteiras', 'verificar-fronteiras.mjs', []],
-  ['hash da base mock (vs fase A)', 'hash-base-mock.mjs', ['--comparar', ref]],
   ['tamanho do bundle', 'tamanho-bundle.mjs', []],
 ];
 const res = [];
