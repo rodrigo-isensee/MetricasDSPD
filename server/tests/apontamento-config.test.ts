@@ -134,7 +134,7 @@ describe('APONTAMENTO_HOSTS (P-110-27)', () => {
     expect(cfg({ APONTAMENTO_HOSTS: '' }).APONTAMENTO_HOSTS).toBeUndefined();
     expect(cfg({ APONTAMENTO_HOSTS: 'Metricas-DSPD.homol.redeunifique.com.br, outro.exemplo.com' }).APONTAMENTO_HOSTS).toEqual(['metricas-dspd.homol.redeunifique.com.br', 'outro.exemplo.com']);
   });
-  for (const valor of ['https://a.exemplo.com', 'a.exemplo.com:3000', '*.exemplo.com', 'a.exemplo.com/x', 'a b.com', 'a.exemplo.com,', ',a.com', '-a.com', 'a..com', 'a_b.com', 'SEGREDO-110@x.com', '0.0.0.0', '10.0.0.5', '8.8.8.8', '127.0.0.1', '2130706433', '::1', '[::1]', '.redeunifique.com.br', 'a,,b', 'a.com.', 'a.com,10.0.0.5', '1.2.3.4.5', 'a.1'])
+  for (const valor of ['https://a.exemplo.com', 'a.exemplo.com:3000', '*.exemplo.com', 'a.exemplo.com/x', 'a b.com', 'a.exemplo.com,', ',a.com', '-a.com', 'a..com', 'a_b.com', 'SEGREDO-110@x.com', '0.0.0.0', '10.0.0.5', '8.8.8.8', '127.0.0.1', '2130706433', '::1', '[::1]', '.redeunifique.com.br', 'a,,b', 'a.com.', 'a.com,10.0.0.5', '1.2.3.4.5', 'a.1', '::', 'a, ,b', 'a b.exemplo.com'])
     it(`valor inválido recusa a partida sem ecoar o valor: "${valor}"`, () => {
       const msg = recusa({ APONTAMENTO_HOSTS: valor });
       expect(msg).toContain('APONTAMENTO_HOSTS');
