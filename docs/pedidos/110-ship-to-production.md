@@ -101,6 +101,7 @@
 - E2.88 (tech-lead): review do K-424 do front, de c96ae08a (outro repositório) a f9d55eb9 (outro repositório).
 - E2.89 (qa-engineer): QA do K-424 do front no mesmo intervalo.
 - E2.90 (node-backend): worker depois do merge da develop (86e798f0): cobertura de branches do server 99.97% (4697/4698) reprova o pronto; achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
+- E2.91 (react-frontend): K-426 no front: F8 de gráficos com a mesma medida no gate.mjs e no pronto, hash-base do e2e/package.json resolvido, verificar-fronteiras sem verificação que passa vazia.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -306,3 +307,4 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 - 2026-11-18 16:40: 2026-11-18 16:40 achado: fix/109-k416-alvo-toque, test/105-k413-slugs, feat/105-tamanho-sprints e test/105-k412-k414-t15-texto têm mudanças em web/ e e2e/, que agora vivem no repositório do front; mesclar só no back-end deixaria o front sem elas. fila419: o assistente porta a parte web/e2e de cada uma para feature/110-front-k417 no front (o K-417 vai na mesma branch, mesmo arquivo do K-416), com pronto e portões depois.
 - 2026-11-18 16:40: 2026-11-18 16:40 fila416: K-424 do front mesclado (MR !6, P-110-18, pronto rc 0); develop do front = d2c24572 (outro repositório). fila420: worktree para o K-426.
 - 2026-11-18 16:41: 2026-11-18 16:41 E2.85: volta 1 do APONTAMENTO_HOSTS entregue (recusa IP, R7-4 na partida, testes novos 176 do módulo, doc da API); server 2647 testes e 100%; pronto rc 1 só por percepcao.test.tsx do web sob carga (passa isolado, fora do diff). fila421: assistente commita, repete o pronto e envia.
+- 2026-11-18 16:42: brief selado docs/briefs/110-ship-to-production-react-frontend-4.md da7f1258bdaee8281615131a519fe865775748ee912b45895e0e5f5c2f65d9b8
