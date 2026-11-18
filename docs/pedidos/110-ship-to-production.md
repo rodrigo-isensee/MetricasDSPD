@@ -119,6 +119,8 @@
 - E2.106 (tech-lead): review independente do K-425 (diff sem commit sobre d4ef5112 em CLAUDE.md e docs/engineering), por instância que não foi a autora.
 - E2.107 (qa-engineer): QA do K-427 (diff sem commit sobre d4ef5112 em server/tests/apontamento-config.test.ts).
 - E2.108 (tech-lead): encurtar os achados A5 e A7 de docs/reviews/110-gitdev-e-claude.md para até 300 caracteres, sem mudar o sentido, na branch do K-425.
+- E2.109 (tech-lead): review da F6 do lote 3 (feature/110-lote3-f6-fuso, 28c8b7e8).
+- E2.110 (qa-engineer): QA da F6 do lote 3 no mesmo head.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -378,3 +380,6 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:03: 2026-11-18 18:03 E2.107: QA do K-427 aprovado (68 testes; 5 mutantes de config.ts, os casos novos derrubam 4 e o quinto é guarda dupla). fila435: K-427 para a develop depois do K-425.
 - 2026-11-18 18:05: 2026-11-18 18:05 fila434: K-425 mesclado na develop (!11, c1597fca, P-110-18); develop = 1e8a014c.
 - 2026-11-18 18:11: 2026-11-18 18:11 E2.92: marco zero entregue sem commit (MARCO_ZERO_CRITERIO = 2026-11-19 em criterios.ts, parâmetro opcional marco em marcacoesNoPeriodo e criteriosDe; teste novo; setup dos testes legados com sem marco; 4 testes do server passam a esperar ausência de marca com o registro intacto). Biblioteca 1504, server 2603 com 100%, web 1928 sem cobertura; rc do pronto completo não capturado. fila436.
+- 2026-11-18 18:17: 2026-11-18 18:17 fila432: F6 commitada e enviada, feature/110-lote3-f6-fuso = 28c8b7e8 (com merge da develop 1e8a014c); pronto rc 0 (server 2673). Portões E2.109 e E2.110.
+- 2026-11-18 18:17: brief selado docs/briefs/110-ship-to-production-tech-lead-27.md 7301f21a50d720ab27fc588c919fb0bd5a5b097f5457b7667bfc3c0db71c4041
+- 2026-11-18 18:17: brief selado docs/briefs/110-ship-to-production-qa-engineer-17.md b203f7e18f968bd88492cd91c21d57ae713443dd9a673d546e13453d13183d10
