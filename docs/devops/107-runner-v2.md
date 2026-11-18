@@ -460,3 +460,17 @@ grep -n -E 'privileged|2375' ~/runner-metricas/runner-subir.sh
 ```
 
 Pendências honestas: não rodei nada do runner; `generate-jitconfig` (rótulos, `runner_group_id=1`, leitura de `ACTIONS_RUNNER_INPUT_JITCONFIG`), a resolução de DNS pela rede fechada, o `installdependencies.sh` sobre a base do Playwright, o `postgresql-17` do PGDG e os alvos `240.0.0.1` e `224.0.0.1` do modo `amplo` precisam ser validados na primeira execução. Os scripts moram fora do repositório; sugiro um cartão para versioná-los (ex.: `ops/runner/`). Se o `rede-teste.sh` recusar um job legítimo por lentidão, aumente o `-m` antes de pensar em afrouxar a regra.
+
+## Delta do #551 (E1.22): `--workers=3` no e2e e prettier no `artefatos.test.ts`
+
+Revisado em `ci/107-runs-on-proprio`, commit `6b4c9b32` (só leitura): `ci.yml:221` e `homolog.yml:142` ganham `--workers=3` no `test:chromium` (partes 1/2 e 2/2), e `tools/homolog/src/artefatos.test.ts:141` troca as aspas da asserção por uma forma que o prettier aceita (mesma string, mesma asserção).
+
+**Parecer: aprovado.**
+
+- **O `playwright.config` respeita a linha de comando?** Sim. `e2e/playwright.config.ts:19` define `workers: CI ? undefined : WORKERS_LOCAL`; na CI fica sem valor e o Playwright usa o número de núcleos que o contêiner enxerga (8, os do host). Os projetos que o `test:chromium` roda (`chromium` e `chromium-semente-alt`) não fixam `workers`; só `perf` e `perf-api`, fora deste script, fixam 1. O comentário da linha 15 diz que `--workers` na linha de comando prevalece. O `test:chromium` do `e2e/package.json` é `playwright test --project=chromium --project=chromium-semente-alt`, e o `pnpm run` repassa `--shard` e `--workers` ao fim.
+- **A causa do rc 137 está certa?** Sim: 8 workers, cada um com um Chromium, sob `--memory 4g --memory-swap 4g` (A4), sem swap, dá morte por OOM do cgroup.
+- **3 workers cabem na vaga?** Cabem, por estimativa, não por medição. A vaga tem `--cpus 3`, então 3 workers é um por CPU. Memória: sobram menos de 4 GB depois do servidor da aplicação e do Postgres do job, divididos entre 3 Chromium e os processos Node dos workers; a margem é razoável, não folgada. `--shm-size 1g` cobre o `/dev/shm` de 3 navegadores. Não rodei o e2e: o pico real fica para a primeira execução. Se ainda sair 137, o passo seguinte é `--workers=2`, não subir a memória da vaga.
+- **Efeito no tempo do e2e:** mais lento que um e2e que tivesse 8 núcleos, mas 8 workers em 3 CPUs só trocava contexto e acabava morto. Com 3 workers em 3 CPUs o e2e fica limitado a 3 núcleos; o shard em 2 partes continua e cada parte roda em sua vaga, em paralelo. Sem medição não declaro o número: meça com `gh run list` e `gh run view` na primeira execução e registre no checkpoint de release (variação acima de 20% abre cartão). Custo em dinheiro: zero (runner próprio, `R-CUSTO`).
+- **Regras:** a mudança só acrescenta um argumento fixo, sem interpolar entrada não confiável, sem `continue-on-error`, sem teste pulado e sem afrouxar check (`R-VERIFY`). Nenhuma permissão ou segredo mudou.
+- **Arquivo protegido:** o diff mexe em `.github/workflows/`; o `tech-lead` confere se a catraca pede o rótulo `afrouxa-regra` do dono no PR (a mudança não afrouxa regra, mas o arquivo é protegido).
+- **Lacunas:** `actionlint` e `shellcheck` não foram rodados nesta passada; o diff é de uma linha por arquivo, sem sintaxe nova.
