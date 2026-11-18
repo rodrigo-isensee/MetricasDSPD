@@ -418,3 +418,5 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 19:18: brief selado docs/briefs/110-ship-to-production-tech-lead-29.md 8774f44d4eadd4bf1ded93b951f363b080e1cf410d0b933bccd27ce14299b2b1
 - 2026-11-18 19:18: brief selado docs/briefs/110-ship-to-production-devops-engineer-21.md 34c5ebc7337cd091e7c22c2eac53e18d94586050e92e35ccce0e408e2bb7e4d1
 - 2026-11-18 19:18: 2026-11-18 19:18 E2.116: delta do review do lote 2 aprovado no 9822af5d (merge da develop sem desfazer o lote; teste novo derruba o mutante). fila447: lote 2 para a develop.
+- 2026-11-18 19:19: 2026-11-18 19:19 E2.118: delta do devops do APM aprovado no e7b8d8e3 (compose de produção sem worker, coleta e api com o --import, homolog mantém o worker; sem credencial no compose).
+- 2026-11-18 19:21: 2026-11-18 19:21 E2.117: delta do review do APM aprovado no e7b8d8e3 (nada do APM perdido, nada da develop desfeito; 27 variáveis ativas sem repetição). fila448: APM para a develop.
