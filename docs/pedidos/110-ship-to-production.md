@@ -115,6 +115,7 @@
 - E2.102 (software-architect): volta do desenho do lote 3 com o parecer docs/reviews/110-lote3-desenho.md: A1 uma branch e um PR por fatia (F0 primeiro), A4 teste do F6 a partir de 2019-02-17, e os recomendados A2, A3, A5, A6 e A8 no texto.
 - E2.103 (tech-lead): K-425, recomendados A5 a A7 do review do MR !7 em docs/engineering/fluxo-homologacao.md (tags v* como alvo e a -rc do tech-lead, a linha 151, e "pedida ao DevOps" escrita como a pedir).
 - E2.104 (node-backend): K-427, literais ::, "a, ,b" e "a b.exemplo.com" nos testes do APONTAMENTO_HOSTS (review A7, segurança A6).
+- E2.105 (tech-lead): review do K-427 (diff sem commit sobre d4ef5112 em server/tests/apontamento-config.test.ts).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -362,3 +363,5 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 17:52: 2026-11-18 17:52 E2.100: F6 do lote 3 entregue sem commit (hojeEmBrasilia em plataforma/data.ts nas 8 entradas; teste de 26 casos, equivalência desde 2019-02-18, já cumpre o A4); pronto sem rc capturado (log sem falhas). fila432: assistente commita, atualiza com a develop, roda o pronto e envia; depois review e QA.
 - 2026-11-18 17:57: brief selado docs/briefs/110-ship-to-production-tech-lead-23.md b1dae18bee845cad13ed4f06daecc01a0b01c053d6b61f4e92f70694e4d4e2f7
 - 2026-11-18 17:57: brief selado docs/briefs/110-ship-to-production-node-backend-21.md 919d95625ab8787fd3466465220db69fa1cbb7fa74f2bd41dea5c9102665449d
+- 2026-11-18 17:58: 2026-11-18 17:58 E2.104: K-427 entregue sem commit (três literais recusados nos testes; 491 testes, rc 0; sem mudança de produção). Review E2.105 no diff.
+- 2026-11-18 17:58: brief selado docs/briefs/110-ship-to-production-tech-lead-24.md 960f4bbf4d2c50550716794f334937a1fadf21565ed3c618927f1d680c98f9bf
