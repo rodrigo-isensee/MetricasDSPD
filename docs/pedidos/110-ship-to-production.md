@@ -194,3 +194,4 @@ DECISÃO DO DONO (2026-11-18 14:21): P-110-24 (perguntas 1 e 5 da ficha): o dono
 - 2026-11-18 14:06: brief selado docs/briefs/110-ship-to-production-devops-engineer-12.md 9ab87302b9b2a6f2e77769c9361550ddbc28723b2baf82e936274de095ea8649
 - 2026-11-18 14:11: brief selado docs/briefs/110-ship-to-production-react-frontend-1.md 6597ad4f6498b2aeca8ca38c92d75c93a8c3f530c3caa36a4549371a1d8598c9
 - 2026-11-18 14:14: Raiz do front escrita (react-frontend-1, E2.54); pendências: .dockerignore, .githooks/pre-push com scripts do back-end, e2e tests-api importando server/, scripts gate e hash-base-mock e verificar-fronteiras apontando para packages e docs/qa, testcontainers nos projetos *-api (dependência nova, passa pela segurança).
+- 2026-11-18 14:21: brief selado docs/briefs/110-ship-to-production-devops-engineer-13.md 54bb70abf9360284b501eb8fa1f27f9a64cafd62dfb6e433351e4ae6ab10c7d2
