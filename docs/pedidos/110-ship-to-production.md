@@ -64,6 +64,7 @@
 - E2.50 (tech-lead): review dos pacotes da biblioteca (feature/110-l3-pacotes, 26eb2852).
 - E2.51 (qa-engineer): QA dos pacotes no mesmo head.
 - E2.52 (security-engineer): segurança dos pacotes no mesmo head (pacotes públicos, ADR 0020, nada do coletor no .tgz).
+- E2.53 (node-backend): volta 1 dos pacotes com os achados dos três portões: A1 bloqueante da segurança (publishConfig.registry do GitDev nos 3 package.json, sem token), A1 bloqueante do review e A4 da segurança (roteiro sem private), A2 (path do coletor no mock), A3 da segurança (prepack com build).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -167,3 +168,4 @@ DECISÃO DO DONO (2026-11-18 13:55): a biblioteca continua publicada a partir do
 - 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-tech-lead-8.md de0191b46dfd17ecac26a562dfaab0ca36d003722456b0bf0a0022c362898dfc
 - 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-7.md 19e7af7891a3e8570c2945e6b59a0d814598eb683d5ae801f12bd3947c5be9ef
 - 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-security-engineer-9.md 28b034841c3428a53224842695719142fae2cfd88c37776ef3a9aa8a35ea343a
+- 2026-11-18 14:01: brief selado docs/briefs/110-ship-to-production-node-backend-15.md 19bab7a3dc19edfe9e35457f357fb7bb49779aa261c6115e5f30985bb1fb504a
