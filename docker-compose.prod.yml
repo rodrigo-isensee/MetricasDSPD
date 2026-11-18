@@ -55,19 +55,8 @@ services:
       retries: 20
       start_period: 5s
 
-  worker:
-    <<: *servidor
-    command: ["node", "--import", "tsx", "src/entradas/worker.ts"]
-    environment:
-      NODE_EXTRA_CA_CERTS: /segredos-db/ca.pem
-      PG_COLETOR_URL: postgres://dspd_coletor:${DSPD_PWD_COLETOR:?defina DSPD_PWD_COLETOR}@${DB_HOST:?defina DB_HOST}:${DB_PORT:-5432}/${DB_NOME:-metricas}?sslmode=verify-full
-      LOG_LEVEL: ${LOG_LEVEL:-info}
-    volumes:
-      - ${DB_CA_ARQUIVO:?defina DB_CA_ARQUIVO (PEM da CA do banco)}:/segredos-db/ca.pem:ro
-    depends_on:
-      migrate: { condition: service_completed_successfully }
-    restart: unless-stopped
-    logging: *log
+  # Sem serviço `worker` em produção (pedido 110, docs/architecture/110-worker.md): cada job de coleta do BusinessMap drena a
+  # outbox da fonte ao terminar. O worker segue em docker-compose.yml e docker-compose.homolog.yml.
 
   # Coleta agendada (deploy/systemd/): `docker compose --profile coleta run --rm coleta <script> [args]`.
   # Única que recebe a apikey do BusinessMap, a senha do MySQL do Acelerato e PESSOA_ELIMINADA_SAL, vindas do COLETA_ENV_FILE (600) do host.

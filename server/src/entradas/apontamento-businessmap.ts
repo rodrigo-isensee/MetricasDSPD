@@ -4,6 +4,7 @@ import { pino } from 'pino';
 import {
   analisarArgumentosApontamento, ErroColetaBm, executarApontamento, montarDepsApontamento,
 } from '../modulos/businessmap/index.js';
+import { drenarOutboxBusinessMap } from '../modulos/operacao/index.js';
 import { carregarConfigApontamentoBusinessMap } from '../plataforma/config.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -24,11 +25,14 @@ try {
   }
 }
 let pool: ReturnType<typeof criarPool> | undefined;
+let drenar: (() => Promise<unknown>) | undefined;
 try {
   const modo = analisarArgumentosApontamento(process.argv.slice(2));
   const cfg = carregarConfigApontamentoBusinessMap();
   const log = pino(opcoesLog(cfg.LOG_LEVEL));
   pool = criarPool(cfg.PG_COLETOR_URL, { statementTimeoutMs: 120_000, log: (msg, ctx) => log.warn(ctx, msg) });
+  // Pedido 110 (E2.22): sem worker em produção, o job drena a outbox da fonte ao terminar, também no erro (roda no finally).
+  drenar = () => drenarOutboxBusinessMap({ pool: pool!, S: montarEsquemas(cfg.DSPD_SCHEMA_PREFIXO), agora: () => new Date(), log });
   const cliente = criarClienteHttp(
     { urlBase: cfg.BUSINESSMAP_URL_BASE, apikey: cfg.BUSINESSMAP_APIKEY, limitePorMinuto: cfg.BUSINESSMAP_LIMITE_POR_MINUTO, timeoutMs: cfg.BUSINESSMAP_TIMEOUT_MS, paginaTamanho: cfg.BUSINESSMAP_PAGINA_TAMANHO },
     { log: (e) => log.debug(e, 'businessmap') },
@@ -45,5 +49,6 @@ try {
   process.stderr.write(`bm:apontamento falhou: ${codigo}${e instanceof ErroColetaBm ? ` (${e.message})` : ''}\n`);
   process.exitCode = e instanceof ErroColetaBm && e.codigo === 'uso' ? 2 : 1;
 } finally {
+  await drenar?.();
   await pool?.end();
 }

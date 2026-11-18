@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pino } from 'pino';
 import { analisarArgumentos, AVISO_APONTAMENTO_SEM_SAL, coletarApontamentos, coletarToque, ErroColetaBm, executarColeta, lerConferencia, montarDepsApontamento } from '../modulos/businessmap/index.js';
+import { drenarOutboxBusinessMap } from '../modulos/operacao/index.js';
 import { categoriaDoErro, ErroConfiguracao } from '../plataforma/categoria-erro.js';
 import { carregarConfigColetaBusinessMap } from '../plataforma/config.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
@@ -24,6 +25,7 @@ try {
 }
 let poolColetor: ReturnType<typeof criarPool> | undefined;
 let poolRef: ReturnType<typeof criarPool> | undefined;
+let drenar: (() => Promise<unknown>) | undefined;
 try {
   const args = analisarArgumentos(process.argv.slice(2));
   const cfg = carregarConfigColetaBusinessMap();
@@ -36,6 +38,8 @@ try {
     { log: (e) => log.debug(e, 'businessmap') },
   );
   const S = montarEsquemas(cfg.DSPD_SCHEMA_PREFIXO);
+  // Pedido 110 (E2.22): sem worker em produção, o job drena a outbox da fonte ao terminar, também quando a coleta falha e relança (roda no finally).
+  drenar = () => drenarOutboxBusinessMap({ pool: poolColetor!, S, agora: () => new Date(), log });
   const hostBase = new URL(cfg.BUSINESSMAP_URL_BASE).host;
   const sal = cfg.PESSOA_ELIMINADA_SAL;
   const r = await executarColeta({
@@ -61,5 +65,6 @@ try {
   process.stderr.write(`bm:coleta falhou: ${codigo}${e instanceof ErroColetaBm ? ` (${e.message})` : ''}\n`);
   process.exitCode = e instanceof ErroColetaBm && e.codigo === 'uso' ? 2 : 1;
 } finally {
+  await drenar?.();
   await Promise.all([poolColetor?.end(), poolRef?.end()]);
 }
