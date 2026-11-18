@@ -24,6 +24,7 @@
 - E1.9 (tech-lead): review do B1 (classe N) no head 856804d2.
 - E1.10 (qa-engineer): QA do B1 no mesmo head.
 - E1.11 (security-engineer): segurança do B1 (gatilho migração) no mesmo head.
+- E1.12 (node-backend): volta 2 do B1 com os achados dos três portões numa volta única: QA A1 a A6, review A2 a A4, segurança A1 e A2.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -74,3 +75,4 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 05:37: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-3.md 1ff1b67157b88ca5f77703f923adc872d78ae98488f8347f450c62dd99976181
 - 2026-11-18 05:37: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-1.md 5542582780cbe50a55091f7e92688d89bcb9eaba2d3ec0f09f748da3ea611d98
 - 2026-11-18 05:37: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-1.md 41aa63d1a849537052c5f3c0f025d3d6a3038d7eb1b2e18728ca748070ef4a20
+- 2026-11-18 05:41: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-3.md 4d4bfeee3c41533c60cc1b462433f271a7cb73c1b77b4083f3e3d13aa0e78ac3
