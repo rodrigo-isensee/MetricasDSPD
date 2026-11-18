@@ -47,3 +47,4 @@ PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fi
 - 2026-11-18 02:31: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-3.md 6a7aaf394e23f3768c27083d054826d7125fe397a06c82cbc29f44d36d8bff34
 - 2026-11-18 02:34: E1.8 entregue (react-frontend-3, sem commit na 092): índice sticky abaixo do cabeçalho e dos filtros (md para cima, top pelas variáveis --h-cabecalho e --h-filtros, z-20); diff de palpite desfeito. Medida local pedida ao assistente (fila298); review do tech-lead depois da medida.
 - 2026-11-18 02:36: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-2.md b054578be550662925d27dd619a2e22d3f93a8d093da4b2d3ce51f4e0af9c408
+- 2026-11-18 02:40: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-4.md 1a1a3799f1c763bc63bc3dd9b9cd1e49030273963fefd2dcbe390b7ec50a4018
