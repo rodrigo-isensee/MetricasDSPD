@@ -18,6 +18,8 @@ Revisão estática, toda dentro da proteção do terminal. Lidos: `~/runner-metr
 CI e execução de código não revisado na máquina do dono, credenciais (token do `gh` do dono, credenciais do runner, `.env`, cofre), cadeia de suprimentos (dependências executadas nos testes), isolamento da proteção do terminal (ordem do dono: tudo dentro da proteção) (`R-SEGURANCA`, `R-MAIN`).
 
 ## Resumo
+**Delta do #551 (2026-11-18, E1.23): o aprovado vale no head novo.** O `6b4c9b32` (sobre o `3bd8fcc7`) só acrescenta `--workers=3` ao e2e e troca as aspas de uma string num teste. Não toca `runs-on`, permissões, segredos nem gatilhos. Detalhe na seção "Delta do #551 no head novo (E1.23)".
+
 **Reconferência (2026-11-18, E1.21): aprovado.** O v2 está aplicado e o v1 foi removido. A sonda só deu `ok:`, com as checagens de A13. A prova do JIT (A10) rodou num job real e contou 3. A opção B está cumprida. O incidente das vagas não muda nada de segurança. Do lado do runner, o #551 pode mesclar com o CI verde do run novo. Ficam 3 recomendados em aberto (A14, A15 e A16), que não bloqueiam. Detalhe na seção "Reconferência do runner v2 (E1.21)".
 
 **Primeira rodada (2026-11-17): reprovado.** O desenho tem boas decisões (nada de `/home`, `~/.ssh` nem o socket do Docker da máquina montados; Postgres do job dentro do dind; token de registro não impresso; actions fixadas por SHA; nenhum `pull_request_target`; nenhum segredo de repositório nos jobs). Mas o contêiner `metricas-dind-N` roda `--privileged` e o job controla esse Docker sem restrição. Na prática, **qualquer código que roda no job vira root na VM do WSL do dono**, fora da proteção do terminal. Esse código pode ser o de qualquer branch, inclusive as dos agentes, ou o de uma dependência maliciosa chamada pelos testes. A troca de `runs-on` para `[self-hosted, metricas]` **não pode entrar** antes de A1 a A3 resolvidos ou de um aceite do dono (`riscos-aceitos`, `R-DECISAO`).
@@ -184,6 +186,20 @@ O complemento A15 está escrito e certo em `runner-rede.sh:24-31`: confere cada 
 
 ### O #551 pode mesclar com o CI verde?
 **Do lado do runner, sim**, com o CI verde do run novo. Os jobs interrompidos às 02:26 não contam. Esta reconferência não substitui os portões próprios do #551: o review do tech-lead e os pareceres de devops e de segurança do `runs-on` (E1.13 a E1.19). Continuam valendo dois pontos: o `homolog-aprovada` fica em `ubuntu-latest`, salvo aceite do dono (A14), e nenhum `--privileged`, `--cap-add` ou `seccomp=unconfined` entra para destravar job (pergunta 2).
+
+## Delta do #551 no head novo (E1.23, 2026-11-18)
+
+Lido: `git show 6b4c9b32a9d6f83b7c97af13477ad9543048d467` (`ci/107-runs-on-proprio`, fila299), cujo pai é o `3bd8fcc7405323d9645954a20646d3520e350a47`. O `git diff 3bd8fcc7 6b4c9b32 --stat` dá 3 arquivos, com 3 linhas trocadas por 3. Só leitura, sem docker, sem token e sem `.env`.
+
+| Linha | O que muda | Efeito de segurança |
+|---|---|---|
+| `.github/workflows/ci.yml:221` | `--workers=3` ao fim do `test:chromium --shard=${{ matrix.parte }}/2` | Nenhum. A expressão já existia e vem de `matrix.parte: [1, 2]` (`ci.yml:205`), um valor fixo que não aceita entrada externa. Limitar os workers reduz o uso de memória dentro do teto de 4 GiB da vaga (A4) e não afrouxa nada. |
+| `.github/workflows/homolog.yml:142` | o mesmo, no `e2e-parte` de homolog (`matrix.parte: [1, 2]`, `:129`) | Nenhum, pelo mesmo motivo. |
+| `tools/homolog/src/artefatos.test.ts:141` | aspas do prettier na string esperada | Nenhum. A string comparada é a mesma, e o teste continua exigindo o mesmo trecho do `homolog.yml`. |
+
+**Respostas:** o delta **não muda** `runs-on`, `permissions:`, segredos (`secrets.`) nem gatilhos (`on:` e `if:`). Também não muda ações, SHAs, imagens nem o runner. O único caminho que uma flag nova na linha de `run:` poderia abrir seria injeção pela expressão, e ele não existe aqui, porque o valor vem da matriz fixa.
+
+**O parecer aprovado vale no head novo:** sim, sem achado novo e sem mudar o estado de A1 a A16. Como antes, isso não substitui o CI verde do run novo nem os portões do tech-lead e do devops (E1.22). Continuam valendo o `homolog-aprovada` em `ubuntu-latest` (A14) e a proibição de `--privileged`, `--cap-add` e `seccomp=unconfined`. Recomendação ao devops, sem bloquear: se o OOM (rc 137) voltar, a correção é baixar os workers ou dividir em mais partes, nunca soltar o limite de memória da vaga.
 
 ## Achados
 - A1 (bloqueante) ~/runner-metricas/runner-subir.sh:18 · dind --privileged dava root na VM do WSL ao código do job. Fechado na E1.21: v1 removido (fila281; S10, S11), v2 sem dind nem Docker, sonda só ok com CapEff/CapBnd zero, NoNewPrivs 1, Seccomp 2 e uid 10001 no job real.
