@@ -43,6 +43,9 @@
 - E2.29 (devops-engineer): devops do worker no mesmo head (docker-compose.prod.yml).
 - E2.30 (node-backend): volta 1 do worker com os achados dos portões: A1 bloqueante do review (drenar no finally, antes do pool.end, nas 3 entradas), A2 do review (worker.ts usa consumidoresBusinessMap), A1 e A2 do QA (teste de que as 3 entradas drenam, inclusive com erro interno, e teste pg com a outbox real).
 - E2.31 (devops-engineer): A3 do review e A1 da segurança: docs/devops/105-implantacao-vm.md sem o worker em produção (linhas 94, 225, 243, 244 e 262), depois da E2.30.
+- E2.32 (tech-lead): review do APM (feature/110-apm, d6e29b4b).
+- E2.33 (qa-engineer): QA do APM no mesmo head.
+- E2.34 (security-engineer): segurança do APM no mesmo head (dependência nova e configuração obrigatória).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -113,3 +116,6 @@ PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skil
 - 2026-11-18 13:13: brief selado docs/briefs/110-ship-to-production-security-engineer-4.md 4e174944125da7c4579103e31960111daaeb6901803e1a024fedc97a14f06221
 - 2026-11-18 13:13: brief selado docs/briefs/110-ship-to-production-devops-engineer-5.md 094a9e835b8841e7b0b50da2e4db950055c3a8f2bbee58031d2659ae92635419
 - 2026-11-18 13:16: brief selado docs/briefs/110-ship-to-production-node-backend-10.md 77ce647ec9281afde0278b1390943b0bf237aa826abb834c7a6d38864bd197c7
+- 2026-11-18 13:17: brief selado docs/briefs/110-ship-to-production-tech-lead-5.md a03e2430da5e7ae004d2f1ab6914c2cca11e59ae46527f502be1e1ac9ba227e0
+- 2026-11-18 13:17: brief selado docs/briefs/110-ship-to-production-qa-engineer-4.md 1f4618e0e75a53f1b6744f0d048a3535942b5d299be4c9f3bed021dce62228c0
+- 2026-11-18 13:17: brief selado docs/briefs/110-ship-to-production-security-engineer-5.md 7124abd39f166aa5db2b1318dba13b1f6c7b8e80b1024b0c9ff7e43cbcb96247
