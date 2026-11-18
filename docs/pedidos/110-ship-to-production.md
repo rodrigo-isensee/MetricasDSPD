@@ -35,6 +35,7 @@
 - E2.21 (node-backend): volta 2 do passo 2: o lint do pronto não enxerga packages/empacotar.mjs e packages/provar-empacotado.mjs (parsing error do project service).
 - E2.22 (node-backend): worker fora da produção (docs/architecture/110-worker.md) na worktree ~/MetricasDSPD-wt/110-l4-worker.
 - E2.23 (security-engineer): parecer prévio da dependência nova elastic-apm-node (lote 4), antes de entrar no server.
+- E2.24 (node-backend): lote 4, agente Elastic APM no server pela configuração obrigatória de docs/security/110-elastic-apm.md, na worktree ~/MetricasDSPD-wt/110-l5-apm.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
