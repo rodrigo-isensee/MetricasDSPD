@@ -503,3 +503,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:54: 2026-11-18 20:54 fila468: F3 commitada local b60a2162; coleta-bm-sinal.pg.test.ts falhou contra Postgres ('a segunda página não foi pedida', 60 s). E2.141 ao node-backend.
 - 2026-11-18 20:54: brief selado docs/briefs/110-ship-to-production-node-backend-33.md ebd3a5d9c84ac89bf628041f9f1250e3b3ca1f9e34245d3bd7a539b1aebf45c4
 - 2026-11-18 20:55: 2026-11-18 20:55 fila469: F4 commitada local f68212d7; os dois pg verdes contra Postgres (coleta com trava ocupada sai 3 sem projetar; três reprojeções saem 3 com a trava ocupada e não travam o pool com ela livre).
+- 2026-11-18 20:55: 2026-11-18 20:55 E2.139: ref-sync-tudo.pg.test.ts escrito (duas execuções no mesmo dia, a segunda com zero inseridos e fechados em todos os passos e contagens de ref_* iguais); pula sem PG_TESTE_URL. fila470: commit da F2 e pg pelo assistente.
