@@ -42,3 +42,4 @@ DECISÃO DO DONO (2026-11-17 20:45): Resposta à pergunta 1 ou 2 (pular o CI ou 
 - 2026-11-17 22:54: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-1.md 2a0cca86e1fa3d998a5d11edab4b8584cadbcb44daf04a68c28d40e916ec4b23
 - 2026-11-17 22:58: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-2.md 7447aa3595b45d13800db39a1293bfcacd876bda25f6633cbdba05c879fa19e2
 - 2026-11-17 23:04: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-3.md ebd0b017071251124186a2a525c26286e3b03c7d991e27f1a705cdfb89bde6ea
+- 2026-11-18 00:07: Forge atualizado de 0.47.1 para 0.47.4 pelo assistente (regra permanente do dono), em worktree limpa da develop; arquivos do projeto na branch local forge/upgrade-0.47.4, sem push nem PR (ordem de não enviar até o CI sem custo). Entra na fila depois do #551. Os agentes encerrados no reinício (K-366, T3, T7, T8) eram esperas antigas de trabalho já concluído; nada a redistribuir.
