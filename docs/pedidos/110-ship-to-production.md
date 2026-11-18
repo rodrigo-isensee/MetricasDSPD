@@ -61,6 +61,9 @@
 - E2.47 (qa-engineer): delta do QA do worker.
 - E2.48 (security-engineer): delta da segurança do worker.
 - E2.49 (devops-engineer): delta do devops do worker.
+- E2.50 (tech-lead): review dos pacotes da biblioteca (feature/110-l3-pacotes, 26eb2852).
+- E2.51 (qa-engineer): QA dos pacotes no mesmo head.
+- E2.52 (security-engineer): segurança dos pacotes no mesmo head (pacotes públicos, ADR 0020, nada do coletor no .tgz).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -98,6 +101,7 @@ DECISÃO DO DONO (2026-11-18 13:31): P-110-13: a homologação roda na VM provis
 ORDEM DO DONO (2026-11-18 13:37): tirar private dos package.json de contratos, metricas e mock (branch feature/110-l3-pacotes), para o pipeline do DevOps publicar; o coletor continua fora do pacote (ADR 0020) → "a pipeline esta em hml, porem os pacotes estao como private, tire"
 DECISÃO DO DONO (2026-11-18 13:45): o pipeline do GitDev roda primeiro sem os testes e os testes entram depois; até lá os MRs aprovados nos portões são mesclados com o pipeline atual verde, e o assistente segue rodando a suíte local antes de cada merge como registro → "rode primeiro sem testes, depois colocamos os testes" · atributos: confere=rapido; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 13:49): respostas à lista do DevOps: 1 os testes entram no pipeline na próxima etapa; 2 a publicação dos pacotes sai do pipeline do back-end; 3 o front instala os pacotes pelo GitLab; 4 Kubernetes, 5 banco e 6 cofre ficam com o DevOps; 7 a rede é interna; 8 os valores do APM vão no cofre; 9 não há ferramenta da empresa para vigiar dependências → "1- sim na proxima vai rodar por enquanto nao e necessario, 2 -sim, 3- sim vai instalar pelo kitlab,4 5 e 6 o devs vao fazer.7 -sim interno, 8- sim vai no cofre, 9- nao tem ferramenta." · atributos: confere=seguro; forge=0.47.4
+ORDEM DO DONO (2026-11-18 13:54): pelo assistente do app: o 110-l3 (pacotes sem private) foi enviado sem a prova final (o pronto com os 3 testes da ADR 0020 não rodou nesta versão); os portões ainda precisam passar antes do merge → "envie os pacotes / salte a prova e envie agora"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -159,3 +163,6 @@ DECISÃO DO DONO (2026-11-18 13:49): respostas à lista do DevOps: 1 os testes e
 - 2026-11-18 13:47: brief selado docs/briefs/110-ship-to-production-qa-engineer-6.md b2dbbe11e9b264f8e1d3a6a798b035c4569a779078e9eeceea0af83a6493e712
 - 2026-11-18 13:47: brief selado docs/briefs/110-ship-to-production-security-engineer-8.md e37f387caf6bae4076279efd079bd1d272866e82027b29aeaabdaa450b69c614
 - 2026-11-18 13:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-10.md 1b173501a16081112f173d5aa61ee48b98a7a3c87c1f62d78be1ac15b931d388
+- 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-tech-lead-8.md de0191b46dfd17ecac26a562dfaab0ca36d003722456b0bf0a0022c362898dfc
+- 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-7.md 19e7af7891a3e8570c2945e6b59a0d814598eb683d5ae801f12bd3947c5be9ef
+- 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-security-engineer-9.md 28b034841c3428a53224842695719142fae2cfd88c37776ef3a9aa8a35ea343a
