@@ -9,8 +9,8 @@ Decidir pela evidência se o worker existe em produção.
 
 ## Entregar
 - "E2.20 (software-architect): HA01 do worker: o que o consumidor da outbox (consumidorColetaConcluida) faz de fato em produção, se tem efeito real e se o worker vira deployable na ficha; recomendação com evidência." (E2.20)
-- (E2.20, E2) (E1) nada aqui. (E2) O plano docs/devops/110-plano.md (linhas 18 e 23) deixa aberto o HA01 da skill ship-to-production: o worker roda com tarefas vazias (server/src/entradas/worker.ts:16-24) e só consome a outbox de coleta concluída (consumidorColetaConcluida). Lendo o código no repositório principal, responda numa seção nova curta de docs/devops/110-plano.md: o que esse consumidor faz de fato (que tabela ou efeito), quem publica na outbox, o que acontece em produção se o worker não existir, se ele precisa de mais de uma réplica, e a recomendação (deployable na ficha ou não; se não, o que muda no Compose e no código), com arquivo:linha. Edit, sem commit, sem dangerouslyDisableSandbox, sem ler .env. Sem commit.
-- arquivos: docs/devops/
+- (E2.20, E2) (E1) nada aqui. (E2) O plano docs/devops/110-plano.md (linhas 18 e 23) deixa aberto o HA01 da skill ship-to-production: o worker roda com tarefas vazias (server/src/entradas/worker.ts:16-24) e só consome a outbox de coleta concluída (consumidorColetaConcluida). Lendo o código no repositório principal, responda em docs/architecture/110-worker.md (curto): o que esse consumidor faz de fato (que tabela ou efeito), quem publica na outbox, o que acontece em produção se o worker não existir, se ele precisa de mais de uma réplica, e a recomendação (deployable na ficha ou não; se não, o que muda no Compose e no código), com arquivo:linha. Write, sem commit, sem dangerouslyDisableSandbox, sem ler .env. Sem commit.
+- arquivos: docs/architecture/
 
 ## Ler
 - comece por `forge-check proximo 110-ship-to-production` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
@@ -45,7 +45,7 @@ Decidir pela evidência se o worker existe em produção.
 ## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
 
 ## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
-- PQ-1 (arquivo): `test -e docs/devops/110-plano.md`
+- PQ-1 (arquivo): `test -e docs/architecture/110-worker.md`
 
 ## Formas aceitas pelos hooks (copie, não reescreva)
 - commit com mensagem de uma linha: `git commit -m 'tipo(escopo): descrição'`
