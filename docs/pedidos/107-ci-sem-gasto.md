@@ -27,6 +27,7 @@
 - E1.13 (tech-lead): review do runs-on próprio (091) e decisão do migracao-smoke.
 - E1.14 (devops-engineer): parecer de devops do runs-on próprio.
 - E1.15 (security-engineer): parecer de segurança do runs-on próprio.
+- E1.16 (devops-engineer): volta do runs-on próprio (migracao e smoke separados, artefatos.test.ts, gitleaks fechado, filtro do imagem).
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -52,3 +53,5 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 - 2026-11-17 21:33: brief selado docs/briefs/107-ci-sem-gasto-tech-lead-1.md 8282aa896a759e8b9288d50151a1ee9227efedbdd52795cba5f7b8ba5443ce76
 - 2026-11-17 21:33: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-3.md d122f062bda7075a7fa9ef66c9f37783d3006de1da7c2b4725a818d0387d3256
 - 2026-11-17 21:33: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-1.md 4f52be032e212372683019d7ab6c65bb58fc286e3777f85c3209714ab1def490
+- 2026-11-17 21:39: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-4.md d564c94872dee1f39daec6ec5eb2479cc9badba3104fe9ab12933b1b450d312a
+- 2026-11-17 21:39: Portões do runs-on próprio (091, sem commit): review, devops e segurança reprovaram. Comum: migracao-smoke usa docker compose e o runner não tem Docker (decisão: separar migracao no runner e smoke em ubuntu-latest só na promoção); artefatos.test.ts procura o docker run do restauracao.yml. Segurança: runner v2 ainda sem sonda e sem prova do JIT (falta o sudo do dono). Volta E1.16 ao devops. ERRO-JARVIS: os briefs proibiram git até para leitura.
