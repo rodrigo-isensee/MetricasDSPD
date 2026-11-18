@@ -18,6 +18,7 @@
 - E1.5 (assistente do app): PR develop → homolog com o portão verde.
 - E1.6 (dono): merge na main.
 - E1.7 (agile-coach): retrospectiva curta da release.
+- E1.8 (agile-coach): destravar o ciclo de melhoria (12 propostas abertas contra o máximo de 1): manter, reverter ou arquivar cada uma pela métrica.
 
 ## Fora do escopo
 - T5 (depende de dado no BusinessMap): pedido 109 · `confirmado`
@@ -38,3 +39,4 @@ DECISÃO DO DONO (2026-11-17 20:45): Resposta à pergunta 1 ou 2 (pular o CI ou 
 - 2026-11-17 21:04: Prova local do lote (E7.599): pronto verde; e2e com 6 falhas: 5 do T15 (COMP-01 em 1280 e 375 px, COMP-12, COMP-10, SIS-CONS-01: o e2e espera 66 métricas e 7 cartões no Tático, o T15 traz 67 e 8; o T15 não atualizou o e2e) e 1 já existente na develop (CT-65 tema escuro, alvo de toque pequeno nos links #secao-*). T15 e K-412/414/415 não mesclam até corrigir. ERRO: o agente da prova continuou depois que o assistente parou os processos (rodou fora da proteção e enviou a branch docs/105-prova-local-lote, contra as ordens 1 e 3).
 - 2026-11-17 21:17: T15: e2e corrigido pelo QA (E7.614, 2 arquivos, 66 para 67 e 7 para 8) e aprovado pelo review (E7.616, sem achados), sem rodar pnpm; commit local pedido ao assistente (fila276), sem push até o CI sem custo.
 - 2026-11-17 22:54: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-1.md 2a0cca86e1fa3d998a5d11edab4b8584cadbcb44daf04a68c28d40e916ec4b23
+- 2026-11-17 22:58: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-2.md 7447aa3595b45d13800db39a1293bfcacd876bda25f6633cbdba05c879fa19e2
