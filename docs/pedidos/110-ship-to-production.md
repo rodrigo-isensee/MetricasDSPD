@@ -149,6 +149,8 @@
 - E2.136 (node-backend): fatia F3 do lote 3 (coleta do BusinessMap com o contrato de job).
 - E2.137 (node-backend): fatia F4 do lote 3 (coleta do Acelerato e reprojeções com a trava e o contrato de job).
 - E2.138 (tech-lead): delta do review do desenho do lote 3 depois da volta E2.102 (A1 uma branch por fatia, A4 teste do F6 desde 2019-02-17, recomendados incorporados).
+- E2.139 (node-backend): F2, escrever server/tests/ref-sync-tudo.pg.test.ts (duas execuções no mesmo dia, a segunda sem linha nova em todos os passos), sem rodar; o assistente roda.
+- E2.140 (software-architect): desenho do lote 3, seção 3.3: o teste pg do F3 usa servidor https local (BUSINESSMAP_URL_BASE exige https) e o do F4 não tem origem HTTP (Acelerato é MySQL com TLS fixado); redesenhar a prova do SIGTERM na coleta do Acelerato.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -494,3 +496,6 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:52: 2026-11-18 20:52 E2.136: F3 entregue sem commit (coleta-businessmap com instalarSinais depois dos pools; sinal não drena a outbox; trava ocupada sai 3; teste unit de contrato e pg com SIGTERM no meio da coleta por servidor https local, porque BUSINESSMAP_URL_BASE exige https; cobertura 100%). fila468: commit e pg pelo assistente. O desenho (seção 3.3) fala em HTTP local: corrigir para https em F3 e F4.
 - 2026-11-18 20:53: 2026-11-18 20:53 fila467: F1 commitada local 61cc2a2f; preparar-versao.pg.test.ts verde contra Postgres (2 testes: migrar com URL inválida sai 1 sem vazar; preparar-versao duas vezes não grava linha nova).
 - 2026-11-18 20:53: 2026-11-18 20:53 E2.138: delta do review do desenho do lote 3 aprovado (A1 e A4 resolvidos; sonda S3 sem divergência de 2019-02-17 a 2027).
+- 2026-11-18 20:53: 2026-11-18 20:53 E2.137: F4 entregue sem commit (coleta e projeção do Acelerato com a trava só em volta de projetarAcelerato; três reprojeções dentro da trava com max: 2, trava ocupada sai 3; testes unit e dois pg escritos; cobertura 100%). Lacuna: o pg de SIGTERM no meio da coleta do Acelerato não tem origem HTTP (é MySQL com TLS). fila469: commit e pg. E2.139: pg do F2. E2.140: arquiteto corrige a seção 3.3.
+- 2026-11-18 20:53: brief selado docs/briefs/110-ship-to-production-node-backend-32.md 7eaf48a61a936c162f70dfaec7dec1f3926d1ab5b1eb7e820b27b4eb5b64377c
+- 2026-11-18 20:53: brief selado docs/briefs/110-ship-to-production-software-architect-13.md c74f5eaadc421e9e9984a56c3f048895619b9d05600c6bc9078a3f95a8b41d33
