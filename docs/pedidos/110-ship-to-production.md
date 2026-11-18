@@ -134,6 +134,7 @@
 - E2.121 (react-frontend): volta do K-426 com a P-110-32 = B: F8 = graficos-* + charts-* (ADR 0003) no gate (e2e/scripts/tamanho-bundle.mjs) e no pronto (web/scripts/size.mjs), teto 135 KB nos dois.
 - E2.122 (software-architect): ADR 0003 revisada: teto do F8 de 130 para 135 KB (P-110-32), com data e motivo.
 - E2.123 (tech-lead): review da revisão da ADR 0003 (teto do F8 em 135 KB), diff sem commit sobre 560755da.
+- E2.124 (node-backend): pacotes no 8022e964: formatar (prettier) os 3 package.json da volta 1 que reprovam o format:check do pronto, e dizer se dist/businessmap/testing.* no .tgz de @metricas-dspd/metricas é código de teste ou API pública da biblioteca.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -442,3 +443,6 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 19:41: 2026-11-18 19:41 E2.122: ADR 0003 revisada sem commit (F8 < 135 KB desde 2026-11-18, soma de graficos-* e charts-*, motivo e efeito; critério de reversão proposto: volta a 130 KB abaixo de 128 KB em duas releases). Review E2.123.
 - 2026-11-18 19:41: brief selado docs/briefs/110-ship-to-production-tech-lead-32.md cbeb9075f643d13cb3faca4e12c10db062d70cac2d52fb1bc9a7fa25339a0aab
 - 2026-11-18 19:41: 2026-11-18 19:41 E2.114: QA do marco zero aprovado no 78fee612 (biblioteca 1504, 4 testes do server 77; fronteira 18 e 19/11; mutante sem marco derruba os 5 testes do marco). Falta o review.
+- 2026-11-18 19:45: 2026-11-18 19:45 fila445: pacotes com a volta 1 e os pareceres, feature/110-l3-pacotes = 8022e964 (merge da develop b390d302); pack dos 3 sem publicar, registry do GitDev no package.json de cada .tgz, nada de coletor; pronto rc 1 só por prettier nos 3 package.json; dist/businessmap/testing.* no .tgz de metricas a esclarecer. E2.124 ao node-backend.
+- 2026-11-18 19:47: brief selado docs/briefs/110-ship-to-production-node-backend-25.md faa21275fae85b21dfa7f6d94078a53683b4a1bab187fbdc1d1c0b443654af07
+- 2026-11-18 19:47: 2026-11-18 19:47 E2.113: review do marco zero aprovado no 78fee612 (único ponto de marcação; registro visível no catálogo, nas notas e no X-Versao-Criterio; páginas geradas só perderam o exemplo JSON; sem versão nova do pacote agora; recomendados A1 setup global, A2 asserções fracas, A3 o mock não mostra mais marca). fila453: marco zero para a develop.
