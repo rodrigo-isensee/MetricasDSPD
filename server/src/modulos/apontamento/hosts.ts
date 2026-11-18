@@ -4,8 +4,9 @@
 /** Nomes sempre aceitos; o endereço de `APONTAMENTO_REDE_LOCAL` entra quando declarado. IPv6 sem colchetes (a comparação tira os colchetes). */
 export const NOMES_LOCAIS = ['localhost', '127.0.0.1', '::1'] as const;
 
-export function nomesAceitos(redeLocal?: string): ReadonlySet<string> {
-  return new Set<string>(redeLocal === undefined ? NOMES_LOCAIS : [...NOMES_LOCAIS, redeLocal]);
+/** `hosts` = `APONTAMENTO_HOSTS` (nomes DNS oficiais do ambiente, P-110-27); entram em minúscula e na comparação exata, sem sufixo nem curinga. */
+export function nomesAceitos(redeLocal?: string, hosts: readonly string[] = []): ReadonlySet<string> {
+  return new Set<string>([...NOMES_LOCAIS, ...(redeLocal === undefined ? [] : [redeLocal]), ...hosts.map((h) => h.toLowerCase())]);
 }
 
 const HOST = /^(\[[0-9a-f:.]+\]|[^:/\s[\]]+)(?::\d{1,5})?$/i;

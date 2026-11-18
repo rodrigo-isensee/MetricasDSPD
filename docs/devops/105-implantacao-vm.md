@@ -1,5 +1,7 @@
 # Implantação na VM da empresa (pedido 105, E7.244)
 
+> **Nota (pedido 110):** o runtime de homologação e produção passa ao Kubernetes do DevOps da Unifique (ADR 0033, proposta). Este documento fica como histórico do formato VM; não é mais o roteiro de produção.
+
 Para quem não é desenvolvedor. Responde as três perguntas do git da empresa: variáveis de ambiente, comandos de produção e homologação, tecnologia base. Vale para o que será usado: **Operacional** (BusinessMap), **Apontamento** (horas do BusinessMap) e **Sustentação** (Acelerato). A versão sobe inteira, sem desligar abas (decisão do dono). Em produção vale só o `docker-compose.prod.yml` (seção 7); este documento é o único da implantação (E7.244, E7.246 e E7.270 fundidos).
 
 Regras que valem em tudo: nenhum valor secreto neste documento (só nomes); BusinessMap e Acelerato nunca se misturam; nada aqui foi executado na VM. Onde o projeto não tem a resposta, está marcado **LACUNA**.

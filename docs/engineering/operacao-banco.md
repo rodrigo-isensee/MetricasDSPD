@@ -84,9 +84,9 @@ Para a restauração de domingo, repita trocando `db-backup.sh` por `db-restaura
 
 ## Teste de restauração na CI
 
-`.github/workflows/restauracao.yml` (`workflow_dispatch` e mensal, dia 1 às 04:00 de Brasília): sobe um PostgreSQL 17 descartável, migra, semeia o mock, roda o **mesmo** `db-backup.sh` e `db-restaurar-verificada.sh` com `DSPD_COMPARAR_COM_VIVO=1`. Só dado fictício.
+O antigo `.github/workflows/restauracao.yml` (mensal, dia 1 às 04:00 de Brasília) subia um PostgreSQL 17 descartável, migrava, semeava o mock e rodava o **mesmo** `db-backup.sh` e `db-restaurar-verificada.sh` com `DSPD_COMPARAR_COM_VIVO=1`. Só dado fictício.
 
-**Quando dispara:** o agendamento (`schedule`) só vale a partir da branch padrão, a `main`; portanto o disparo mensal só começa depois da primeira release com este workflow. Antes disso, e a qualquer momento, rode por `workflow_dispatch` (Actions, Restauração verificada, Run workflow, escolhendo a branch). Rode uma vez por `workflow_dispatch` antes de contar com ele.
+**Estado atual (pedido 110):** o GitHub está congelado (só leitura) e este workflow **não roda mais**. O teste mensal passa a um agendamento (Schedule) do pipeline do GitDev, pedido ao DevOps da Unifique (`devops/pipelines`), com o mesmo roteiro acima. Até ele existir, o teste de restauração é rodado à mão, com os mesmos scripts e só dado fictício, e o resultado é registrado no pedido.
 
 ## Timeouts e higiene de conexão (C3)
 

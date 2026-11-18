@@ -2,6 +2,8 @@
 
 Medido em 2026-10-11 sobre os últimos 20 runs do workflow `CI` (`gh run list` e `gh run view --json jobs`; duração = `startedAt` a `completedAt` do job; jobs pulados excluídos). Rotina de comparação: `praticas.md` §10.1.
 
+Desde o pedido 110 (2026-11-18) o repositório vive no GitDev e o GitHub está congelado: as medições abaixo são histórico do GitHub Actions. As próximas medem os pipelines do GitDev (página de pipelines ou API `/api/v4/projects/:id/pipelines`) e só fazem sentido quando os testes entrarem no pipeline.
+
 | Job | Execuções | Média (s) | p95 (s) | Falhas |
 |---|---|---|---|---|
 | filtro | 20 | 6 | 7 | 0 |
