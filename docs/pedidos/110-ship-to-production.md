@@ -13,6 +13,7 @@
 ## Etapas
 - E1.1 (devops-engineer): triagem nível 1, só leitura, em docs/devops/110-ship-to-production-triagem.md.
 - E2.1 (devops-engineer): plano completo das 9 dimensões em docs/devops/110-plano.md: nível 2 de cada uma, o que muda, quem faz (time, dono ou DevOps da Unifique), ordem, custo e o que conflita com ADR e decisões já registradas.
+- E2.2 (software-architect): plano da divisão do monorepo em dois projetos no GitDev (protheus/metricas-dspd para o back-end e protheus/metricas-dspd-frontend para o front-end): o que vai para cada lado, a biblioteca packages/metricas, o contrato da API, os testes e2e, a história do git e a ordem, sem mover nada.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -32,3 +33,5 @@ DECISÃO DO DONO (2026-11-18 09:56): gitdev02 protheus/metricas-dspd recebe o ba
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
 - 2026-11-18 09:51: brief selado docs/briefs/110-ship-to-production-devops-engineer-2.md cf0699b0ddaf034b45a5ebf6f2850b8b7b108c55f4932377b77be25842482b35
+- 2026-11-18 09:56: Link do front-end no GitDev passado pelo dono: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd-frontend
+- 2026-11-18 09:57: brief selado docs/briefs/110-ship-to-production-software-architect-1.md cdef9774eae419de97c8fba91294958253c68ac9ad6eb2959d3c3e42bf53889b
