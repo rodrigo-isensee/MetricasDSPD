@@ -131,6 +131,8 @@
 - E2.118 (devops-engineer): delta do devops do APM no mesmo intervalo (docker-compose.prod.yml sem o worker e com o --import na coleta; .env.example).
 - E2.119 (tech-lead): review da F5 do lote 3 (feature/110-l3-f5-worker-fontes, c32f350c).
 - E2.120 (qa-engineer): QA da F5 do lote 3 no mesmo head.
+- E2.121 (react-frontend): volta do K-426 com a P-110-32 = B: F8 = graficos-* + charts-* (ADR 0003) no gate (e2e/scripts/tamanho-bundle.mjs) e no pronto (web/scripts/size.mjs), teto 135 KB nos dois.
+- E2.122 (software-architect): ADR 0003 revisada: teto do F8 de 130 para 135 KB (P-110-32), com data e motivo.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -199,6 +201,7 @@ DECISÃO DO DONO (2026-11-18 17:12): P-110-30: o banco de homologação (separad
 ORDEM DO DONO (2026-11-18 17:14): O-110-31: prioridade ao pedido 110 (ship-to-production do claude-dev) antes de qualquer outro trabalho; a fila antiga e o porte das entregas antigas para o front ficam para depois. Contexto: o dono informou que a produção já está sendo feita (DevOps). → "preciso acabar as mudancas do claude-dev antes"
 PERGUNTA AO DONO (2026-11-18 17:23): P-110-32: o pacote de gráficos do front tem 134 KB comprimido, acima do teto de 130 KB da ADR 0003 (estouro antigo, escondido por uma medição estreita). A) reduzir o pacote até caber em 130 KB (tarefa do time, sem mexer no teto); B) subir o teto para 135 KB com registro na ADR 0003 (recomendado: 4 KB é cerca de 3%, impacto de carregamento desprezível na rede interna, e libera o 110 sem retrabalho). → "(pergunta do Jarvis)"
 ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do app, 17:48): terminar o 110; cada leva que entrar na develop é promovida à homolog (publicação continua com o pipeline manual do DevOps); depois do 110, voltar ao backlog de cards; nada na main. P-110-32 (teto dos gráficos) segue pendente e só segura o K-426. → "vou ficar fora por umas horas, faca todas as mudancas necessarias, menos a main. Quando acabar tudo atualize os fontes e volte para o backlog de cards e continue sempre subindo no gitlab na homologacao"
+DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráficos, Recharts + components/charts, gzip) passa de 130 KB para 135 KB, registrado na ADR 0003; o gate do front e o tamanho do pronto passam a medir o F8 como a ADR define (graficos-* + charts-*). → "B" · atributos: confere=barato; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -433,3 +436,4 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 19:37: brief selado docs/briefs/110-ship-to-production-qa-engineer-19.md b5e93964842d434c45dddf2a88a6de5eab4915ff113a6394f2b8531ed4fd1175
 - 2026-11-18 19:38: 2026-11-18 19:38 fila440: páginas PV1 e TENDENCIA_SUST regeneradas (4+, 28-); pronto rc 0; feature/110-marco-zero-criterio = 78fee612. Portões E2.113 e E2.114 no 78fee612.
 - 2026-11-18 19:38: 2026-11-18 19:38 dono: "A 6 o dev ops já fez tudo" (DevOps publicou as homolog do back e do front, cadastrou APONTAMENTO_HOSTS e ajustou a porta 8080 e o API_UPSTREAM do front).
+- 2026-11-18 19:39: brief selado docs/briefs/110-ship-to-production-react-frontend-5.md 1e3199127cca234627e2992021aed90bf99e9dbff6ffcdd5ba8e34fa14037903
