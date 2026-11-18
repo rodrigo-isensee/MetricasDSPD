@@ -19,6 +19,7 @@
 - E1.4 (tech-lead): review do plano docs/architecture/features/098-plano.md e a classe de cada lote (forge-check classe), com o corte em branches por arquivo.
 - E1.5 (software-architect): corrigir o plano com os bloqueantes A1 a A3 e os 7 recomendados do docs/reviews/098-plano.md.
 - E1.6 (node-backend): lote B1 (migração com os nomes reais dos times) na worktree /home/rodrigoisensee/MetricasDSPD-052h, em paralelo à E1.5.
+- E1.7 (tech-lead): delta do review do plano 098 depois da correção (seção 8).
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -59,3 +60,4 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 03:02: E1.4 reprovado (tech-lead-1, docs/reviews/098-plano.md): 3 bloqueantes de texto (motivo do 333 decidido no código; granularidade feature inexistente, é frente; contagem pode subir). B1 e A3 podem começar. Classes: B0 T, B1 N, B2 N, A2 N, A3 T ou N; todo PR do 098 com parecer de segurança. S-1 vai ao dono, sem travar código.
 - 2026-11-18 03:02: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-4.md 75a6bab74fb94c1d8888c1460aa96ef3a432d934e4b3b6869a36bac37f5f1b58
 - 2026-11-18 03:02: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-1.md de5886c25a26071e20833cae14c63c4655f166d3cfb45b5a8d61a64b29b025d2
+- 2026-11-18 03:07: E1.5 entregue (software-architect-4): plano corrigido, seção 8 por achado; migrações 0043 (B1) e 0044 (B2). Conferido pelo Jarvis: 0043 e 0044 livres em todas as branches locais e remotas do 105 e do 109.
