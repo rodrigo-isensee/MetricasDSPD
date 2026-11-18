@@ -29,6 +29,7 @@
 - E2.15 (security-engineer): segurança do lote 2 (TLS do Acelerato e .env.example) no mesmo head.
 - E2.16 (software-architect): volta do lote 2 pelo A1 bloqueante do review (ADR 0023 §3 com nota datada: exatamente uma fonte do certificado, FILE ou PEM) e o A3 (plano 110 e docs de devops 105, 061 e runbook alinhados ao _CERT_PEM em memória) e o A1 da segurança.
 - E2.17 (node-backend): volta 1 do passo 2 da divisão: TS18003 no build de contratos (include, exclude, outDir e rootDir declarados só na base herdada resolvem a partir de packages/).
+- E2.18 (tech-lead): delta do review do lote 2 depois da volta de documentação (ADR 0023 §3, 105, 061 e runbook; diff sem commit sobre 49967f0a).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -81,3 +82,4 @@ DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositór
 - 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-security-engineer-2.md a7dcbc2d44b6cdec607cb27794419e09f9f79332390169c78d0abd39c8c88d7d
 - 2026-11-18 12:41: brief selado docs/briefs/110-ship-to-production-software-architect-4.md d46e40d7a0ee0aee71e5bde468ceabc72d64e9d8c39e47f8018ab5a37682d9a3
 - 2026-11-18 12:41: brief selado docs/briefs/110-ship-to-production-node-backend-5.md 4cea4662f62c226aa5b9c36614adcf5706bf41a24196e1edeb5220e8634ec0d5
+- 2026-11-18 12:42: brief selado docs/briefs/110-ship-to-production-tech-lead-3.md 88b7f41fe928406a3eefa10946889ea721f7f72eaab2f9bfe23ecc1372a2b494
