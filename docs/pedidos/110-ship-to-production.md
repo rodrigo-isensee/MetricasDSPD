@@ -137,6 +137,7 @@
 - E2.124 (node-backend): pacotes no 8022e964: formatar (prettier) os 3 package.json da volta 1 que reprovam o format:check do pronto, e dizer se dist/businessmap/testing.* no .tgz de @metricas-dspd/metricas é código de teste ou API pública da biblioteca.
 - E2.125 (software-architect): ADR 0003, A1 e A2 do review E2.123: "nova alta só por decisão do dono" e a leitura que conta no critério de reversão (gate de bundle do CI no commit promovido).
 - E2.126 (node-backend): tirar packages/metricas/src/businessmap/testing.ts (só para testes, fora de exports, importado só por testes) do build do pacote @metricas-dspd/metricas, para não ir ao .tgz, sem mudar os testes que o usam.
+- E2.127 (tech-lead): delta do review do K-426 (diff sem commit sobre f2ecd021 (outro repositório) em e2e/scripts/tamanho-bundle.mjs e web/scripts/size.mjs) com a P-110-32 = B.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -458,3 +459,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:12: brief selado docs/briefs/110-ship-to-production-node-backend-26.md aa9ee942e2b3f34d3b634fe63bfbadb025f5dba8399a5f453d913418d74ed696
 - 2026-11-18 20:14: 2026-11-18 20:14 E2.126: testing.ts fora do build de metricas (tsconfig.build.json; .tgz com 249 entradas sem testing; typecheck, 194 testes do pacote e 23 do server verdes). O agente tentou git stash por engano (falhou, sistema somente leitura, sem efeito); vai ao aprendizado na retrospectiva. fila458: commit, pronto, pack e push.
 - 2026-11-18 20:17: 2026-11-18 20:17 fila de merges: F5 e APM com pronto vermelho só por tempo esgotado (testes de 30 a 100 s; carga da máquina 37); pg verde (362) nos dois. fila459: uma suíte por vez, ordem APM, F5, marco zero, pacotes; isolado anexado se ainda cair por tempo.
+- 2026-11-18 20:23: 2026-11-18 20:23 E2.121: K-426 com a P-110-32 = B sem commit (F8 = graficos-* + charts-* nos dois scripts, teto 135; F8 134.14 KB; gate rc 0, pronto rc 0 com 1928 testes). Delta do review E2.127.
+- 2026-11-18 20:24: brief selado docs/briefs/110-ship-to-production-tech-lead-33.md 9d6451877c5b9f941494524fde90bfb666fe206c5d6e0eaaa884ae9458a9b41f
