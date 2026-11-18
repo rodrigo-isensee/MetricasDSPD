@@ -452,3 +452,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 19:50: 2026-11-18 19:50 fila de merges: lote 2 parado por timeout de 30 s no pg em projetor-businessmap.pg.test.ts (fora do lote); fila454: isolado e, se passar, mescla.
 - 2026-11-18 19:50: 2026-11-18 19:50 E2.125: ADR 0003 com A1 (nova alta só por decisão do dono) e A2 (vale o gate de bundle do CI no commit promovido à homolog). fila455: ADR para a develop.
 - 2026-11-18 19:51: 2026-11-18 19:51 fila454: o isolado do pg não rodou (no configuration file provided: compose fora da pasta), não é falha do lote 2; fila456 corrige o comando; a fila447 roda a suíte de novo.
+- 2026-11-18 20:09: 2026-11-18 20:09 fila455: ADR 0003 mesclada (!17, c04a8df6). fila454: lote 2 mesclado (!18, 5722059d; suíte pg com 1 tempo esgotado fora do lote, o arquivo isolado passou com 21 testes); develop = 5722059d.
