@@ -60,6 +60,7 @@ DECISÃO DO DONO (2026-11-18 11:18): P-110-10: juntar sem force (merge --allow-u
 DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositórios separados no GitDev (protheus/metricas-dspd e protheus/metricas-dspd-frontend), não só pipelines separados → "repositorios separados conforme te mandei" · atributos: confere=seguro; forge=0.47.4
 ORDEM DO DONO (2026-11-18 12:44): prioridade: lotes do plano 110 (ship-to-production) e deixar o projeto no GitDev normalizado (configurações, proteção de branches, referências ao GitHub no repositório) → "foque em fazer as coisas que o cluade dev pediu e normalizar o gitlab"
 PERGUNTA AO DONO (2026-11-18 12:44): mensagem do dono depois da decisão P-110-1 = A → "P-110-11: 'em cima da main do git lab vai rodar a producao em uma vm' muda a decisão do Kubernetes (P-110-1 = A)? A: a VM é a produção provisória agora, a partir da main do GitDev, e o Kubernetes do DevOps vem depois (o plano 110 segue). B: a VM é a produção definitiva; o Kubernetes sai, e a ADR 0033 e os lotes de imagem e ficha mudam."
+DECISÃO DO DONO (2026-11-18 12:49): P-110-11: a VM é a produção provisória agora, a partir da main do GitDev; o Kubernetes do DevOps da Unifique vem depois; o plano 110 segue → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
