@@ -3,7 +3,7 @@ IMPLANTAÇÃO — MetricasDSPD (métricas ágeis do DSPD) — PROPOSTA, NÃO PRO
 Repositório back-end: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd
 Repositório front-end: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd-frontend
 MR/branch: branches homolog (homologação) e main (produção) do repositório back-end; front-end no repositório próprio (link da branch final a informar pelo dono quando o chamado abrir)
-Dono / contato: Rodrigo Isensee (dono do pedido; dono técnico e contato) — área a confirmar
+Dono / contato: Rodrigo Isensee, Coordenador de Sistemas Corporativos (dono técnico e contato)
 Homologação: branch homolog, com coleta real e banco separado do DBA (senhas diferentes das de produção); produção: branch main
 Runtime: Kubernetes do DevOps; VM provisória só até a entrada no cluster
 
@@ -37,7 +37,7 @@ VARIÁVEIS (valor literal ou origem; nunca valor de credencial)
 - PG_REF_URL: DBA/DevOps fornece (papel dspd_ref) — jobs de coleta e referências
 - APONTAMENTO_NOMES: 0
 - BUSINESSMAP_* (URL_BASE, APIKEY, QUADROS_IDS, LIMITE_POR_MINUTO, TIMEOUT_MS, PAGINA_TAMANHO): dono (Rodrigo Isensee) fornece ao cofre — só no job BusinessMap, em homologação e produção
-- PESSOA_ELIMINADA_SAL: gerado uma vez com "openssl rand -hex 32" e entregue ao cofre (quem gera: confirmar, ver perguntas) — só no job BusinessMap
+- PESSOA_ELIMINADA_SAL: gerar uma vez por ambiente (homologação e produção diferentes), guardado no cofre do DevOps (P-110-25) — só no job BusinessMap
 - ACELERATO_MYSQL_* (HOST, PORT, DATABASE, USER, PASSWORD, TLS_SHA256, MAX_EXEC_MS, MARGEM_HORAS): dono fornece ao cofre — só no job Acelerato, em homologação e produção
 - ACELERATO_MYSQL_TLS_CERT_PEM: dono fornece, entra como variável (conteúdo do PEM); TLS_CERT_FILE não é usada — só no job Acelerato
 - ELASTIC_APM_*: DevOps fornece, valores no cofre

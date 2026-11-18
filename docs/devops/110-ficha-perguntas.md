@@ -18,7 +18,7 @@ Só o dono responde. A ficha `docs/devops/110-ficha-implantacao.txt` só vira `d
 
 ## Ainda faltam
 
-1. Link da branch ou do MR que o DevOps deve ler (cabeçalho da ficha) e a área do dono para o campo "Dono / contato".
-2. Quem gera o sal PESSOA_ELIMINADA_SAL: a resposta "Eu" cobre as perguntas 1 e 2 do bloco de origem, mas o sal e o "gerado uma vez" não ficaram nomeados; confirmar que é o dono e que o mesmo sal vale em homologação e produção, ou um por ambiente.
+1. RESPONDIDA: o contato é Rodrigo Isensee, Coordenador de Sistemas Corporativos (dono técnico e contato), já na ficha. Link da branch ou do MR que o DevOps deve ler: sem resposta registrada aqui.
+2. RESPONDIDA (P-110-25): o sal PESSOA_ELIMINADA_SAL é gerado uma vez por ambiente (homologação e produção diferentes), guardado no cofre do DevOps.
 3. O CLAUDE.md ainda diz "API pública, só GET" para o Acelerato; o dono aprovou alinhá-lo à ADR 0023 (P-110-16), falta o tech-lead aplicar a mudança.
 4. Releitura do Acelerato no domingo e jobs de referências já valem; decidir se `ref-sync-sle.ts` entra na rotina semanal (hoje manual, `docs/devops/110-crons-coleta.md` item 2 das pendências).
