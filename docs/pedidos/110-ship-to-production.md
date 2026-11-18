@@ -172,3 +172,4 @@ ORDEM DO DONO (2026-11-18 14:05): prioridade: subir o código do front-end para 
 - 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-7.md 19e7af7891a3e8570c2945e6b59a0d814598eb683d5ae801f12bd3947c5be9ef
 - 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-security-engineer-9.md 28b034841c3428a53224842695719142fae2cfd88c37776ef3a9aa8a35ea343a
 - 2026-11-18 14:01: brief selado docs/briefs/110-ship-to-production-node-backend-15.md 19bab7a3dc19edfe9e35457f357fb7bb49779aa261c6115e5f30985bb1fb504a
+- 2026-11-18 14:05: brief selado docs/briefs/110-ship-to-production-devops-engineer-11.md e317232ff7b5ca1383d719a12faac553b88b496ababc9d740626edd2b3a99e9b
