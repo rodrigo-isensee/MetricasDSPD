@@ -77,6 +77,7 @@
 - E2.63 (tech-lead): review da raiz do front (301e0d56..0679f037).
 - E2.64 (qa-engineer): QA da raiz do front no mesmo intervalo.
 - E2.65 (security-engineer): segurança da raiz do front (.npmrc, .gitleaksignore, Dockerfile com segredo montado, dependências) no mesmo intervalo.
+- E2.66 (tech-lead): review independente do MR !7 (docs do GitDev e CLAUDE.md, e9e5a24b), por instância que não foi a autora.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
