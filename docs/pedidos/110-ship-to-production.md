@@ -383,3 +383,4 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:17: 2026-11-18 18:17 fila432: F6 commitada e enviada, feature/110-lote3-f6-fuso = 28c8b7e8 (com merge da develop 1e8a014c); pronto rc 0 (server 2673). Portões E2.109 e E2.110.
 - 2026-11-18 18:17: brief selado docs/briefs/110-ship-to-production-tech-lead-27.md 7301f21a50d720ab27fc588c919fb0bd5a5b097f5457b7667bfc3c0db71c4041
 - 2026-11-18 18:17: brief selado docs/briefs/110-ship-to-production-qa-engineer-17.md b203f7e18f968bd88492cd91c21d57ae713443dd9a673d546e13453d13183d10
+- 2026-11-18 18:18: 2026-11-18 18:18 fila de merges: worker mesclado na develop (!12, P-110-18, pronto rc 0, pg 362). F5 do lote 3 liberada.
