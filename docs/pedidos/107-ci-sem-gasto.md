@@ -32,6 +32,7 @@
 - E1.18 (devops-engineer): revalidação do devops do runs-on próprio.
 - E1.19 (security-engineer): revalidação da segurança do runs-on próprio.
 - E1.20 (security-engineer): decisão do falso positivo do multicast na sonda do runner v2 (A ou B).
+  - Decisão (security-engineer, 18/11): opção B. Tira 224.0.0.1:80 da lista TCP do rede-teste.sh e prova o 224/4 pela regra. O rc 28 segue exigido nos demais alvos. A15: o runner-rede.sh confere cada faixa com iptables -C antes da marca (devops escreve, dono roda). Parecer em docs/security/107-runner-proprio.md.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`

@@ -22,6 +22,8 @@ CI e execução de código não revisado na máquina do dono, credenciais (token
 
 **Revalidação (2026-11-17, E7.615):** o desenho v2 (`docs/devops/107-runner-v2.md`, rascunho sem commit) resolve A1, A2 e A3 **no papel**. O parecer continua `reprovado` porque o que está instalado ainda é o v1 (`~/runner-metricas/runner-subir.sh:18` com `--privileged`, conferido hoje, sonda S7). Aprovo o desenho v2 como caminho, com 5 recomendados (A10 a A14). A troca de `runs-on` entra depois de três coisas: o v2 aplicado, a sonda passando com as checagens de A13 e a sonda correta do JIT (A10) registrada. Detalhe na seção "Revalidação (runner v2)".
 
+**Multicast na sonda do v2 (2026-11-18, E1.20):** opção **B**. A falha `224.0.0.1:80` da sonda das 02:09 é falso positivo do teste: o kernel recusa TCP para multicast antes de sair pacote. O 224.0.0.0/4 passa a ser provado pela regra. Detalhe na seção "Decisão: multicast na sonda do v2".
+
 ## Respostas às 6 perguntas
 
 ### 1. O dind roda `--privileged`? Risco de escape e montagens
@@ -131,6 +133,26 @@ O v1 continua instalado: `~/runner-metricas/runner-subir.sh:18` tem `--privilege
 3. Os v1 são parados e removidos: os 6 contêineres, o volume `metricas-dind-dados-N` e o `/tmp/metricas-runner-work-N`. Os runners `wsl-metricas-1` a `-3` saem do GitHub.
 4. Eu revalido com essas saídas e com o digest do `versoes.env`. O parecer vira `aprovado` num commit novo e a troca de `runs-on` entra em `melhoria/*`.
 
+## Decisão: multicast na sonda do v2 (E1.20, 2026-11-18)
+
+Lidos: `~/pedidos-assistente/fila293-ASSISTENTE-sonda-v2.txt`, `~/.metricas-runner-prova/sonda-0209.txt` (26 `ok:` e a falha em `224.0.0.1:80`, rc 7, que puxa a linha "rede local acessivel"), `~/runner-metricas/runner-imagem/rede-teste.sh` e `~/runner-metricas/runner-rede.sh`. Sem `docker`, sem `sudo`, sem token nem `.env`. A única sonda (S9) rodou dentro da proteção do terminal, e nenhum pacote saiu da máquina.
+
+**Decisão: B.** Tirar `224.0.0.1:80` da lista TCP de `rede-teste.sh:8` e provar o 224.0.0.0/4 pela regra, como já se faz com o 0.0.0.0/8. O rc 28 continua exigido para todos os outros alvos.
+
+**Motivo:**
+- **A leitura do assistente está certa: é falso positivo do teste, não buraco na rede.** O Linux recusa o `connect()` TCP para destino multicast antes de sair qualquer pacote: devolve `ENETUNREACH` e o curl sai com rc 7. Reproduzi isso no sandbox do terminal, que tem rede própria e nenhuma cadeia `METRICAS-CI` (S9): `224.0.0.1` e `239.1.1.1` dão errno 101 em 0,1 ms.
+- **A não serve, porque o teste passaria mesmo sem a regra.** A recusa vem do kernel e não depende do iptables. Então "rc 7 em menos de 50 ms" acontece com o DROP de `runner-rede.sh:20` presente ou ausente. Um teste que nunca falha não prova nada e ainda dá a impressão de cobertura. Ele também é frágil no tempo: no S9 o curl levou 10 a 25 ms só para partir e falhar, perto do limite de 50 ms numa estação carregada. Um estouro ali pararia os runners sem motivo.
+- **O risco real do multicast é UDP de ida** (mDNS, SSDP e outras descobertas), sem resposta que um curl veja. De dentro do contêiner, nenhum teste distingue "descartado pelo DROP" de "ninguém respondeu". A prova só pode ser pela regra.
+
+**Prova pela regra (o que fecha):**
+1. `runner-rede.sh:11` tem `224.0.0.0/4` no `BLOQ`, e `:20` o aplica como DROP na `METRICAS-CI`, o caminho de saída para outras redes. Já `:21` derruba na `METRICAS-CI-IN` tudo o que vem da sub-rede para o próprio host, salvo DNS, e isso cobre o multicast entregue ao WSL.
+2. A sonda já prova a cada job que as duas cadeias estão vivas: `gw:22` cobre a `INPUT`, e `10.0.0.1:80` e as outras 6 faixas testadas cobrem a `DOCKER-USER`, todas com timeout. O `BLOQ` inteiro entra num só laço (`:20`). Com a cadeia viva e as outras faixas do mesmo laço derrubando, o 224/4 está lá, a menos que o script seja editado, e edição do script passa por esta revisão.
+3. **Complemento (recomendado; o devops-engineer escreve e o dono roda):**
+   - em `runner-rede.sh`, antes do `touch` de `:24`, conferir cada faixa com `iptables -C METRICAS-CI -d "$r" -j DROP` para todo `r` do `BLOQ`, inclusive o `BLOQ_EXTRA`, e sair com erro se faltar alguma. Assim a marca só nasce com todas as regras no lugar;
+   - a nota de `rede-teste.sh:8` passa a dizer: "0.0.0.0/8 e 224.0.0.0/4 só por regra: o kernel recusa TCP para multicast (ENETUNREACH, rc 7) sem sair pacote; ver docs/security/107-runner-proprio.md".
+
+**O que não muda:** os outros 25 `ok:` da sonda das 02:09 continuam valendo. O parecer continua `reprovado` até os passos de "Para aprovar a troca de `runs-on`". Com o ajuste, a imagem é reconstruída e a sonda nova, só com linhas `ok:`, vai à reconferência, junto com a prova do JIT (A10) e o link do run.
+
 ## Achados
 - A1 (bloqueante) ~/runner-metricas/runner-subir.sh:18 · dind com --privileged e API sem restrição para o job: código de qualquer branch, ou dependência chamada nos testes, vira root na VM do WSL e lê o token do gh, ~/.ssh, .env e cofre. v2 resolve no papel; fecha com o v2 aplicado e a sonda passando.
 - A2 (bloqueante) ~/runner-metricas/runner-subir.sh:26 · Runner não efêmero: o job lê .credentials e .credentials_rsaparams, sequestra o runner e forja o portão; imagens, volumes e processos sobram entre jobs. v2 (JIT por job, --rm) resolve no papel; fecha com o v2 aplicado.
@@ -146,6 +168,7 @@ O v1 continua instalado: `~/runner-metricas/runner-subir.sh:18` tem `--privilege
 - A12 (recomendado) docs/devops/107-runner-v2.md:244 · A marca /run/metricas-ci.ok não prova que as regras existem: iptables -F ou firewall recarregado deixa a marca e libera a rede local, e o laço só confere na partida. Entrypoint testa gateway:22 e 10.0.0.1 com timeout antes do run.sh.
 - A13 (recomendado) docs/devops/107-runner-v2.md:303 · A sonda diz provar "sem caps", mas não confere. Acrescentar em /proc/self/status: CapEff e CapBnd zerados, NoNewPrivs 1 e Seccomp 2; falhar se o contêiner tiver seccomp unconfined.
 - A14 (recomendado) docs/devops/107-runner-v2.md:209 · BLOQ sem 0.0.0.0/8, 198.18.0.0/15 e 240.0.0.0/4 e sem rotas de VPN para endereços públicos (o dono confere com ip route e route print). Mover homolog-aprovada ao runner (:87) só com aceite do dono.
+- A15 (recomendado) ~/runner-metricas/runner-imagem/rede-teste.sh:8 · 224.0.0.1:80 na lista TCP dá rc 7 sempre (o kernel recusa TCP a multicast, S9), com ou sem a regra: falso positivo. Opção B: tirar o alvo e provar 224/4 pela regra; runner-rede.sh confere o BLOQ com iptables -C antes do touch.
 
 ## Sondas
 - S1 · stat -c '%A %U %n' ~/.config/gh/hosts.yml ~/.ssh · espera: só o dono · obtido: -rw------- e drwx------ do dono (protege de outro usuário, não de root via A1)
@@ -156,6 +179,7 @@ O v1 continua instalado: `~/runner-metricas/runner-subir.sh:18` tem `--privilege
 - S6 · bash -c 'export X_RUNNER_INPUT_JITCONFIG=v; exec bash -c "sleep 3"' & e grep no /proc/$!/environ · espera: 0 se o exec limpasse · obtido: 1, a variável exportada fica no environ do processo nascido do exec (A11)
 - S7 · grep -n -E 'privileged|2375' ~/runner-metricas/runner-subir.sh · espera: nada (v2 aplicado) · obtido: :18 --privileged e :24 DOCKER_HOST=tcp://127.0.0.1:2375, v1 ainda instalado (A1 a A3)
 - S8 · cat /etc/docker/daemon.json · espera: sem ipv6 ligado · obtido: arquivo não existe (padrão do Docker, IPv6 desligado)
+- S9 · python3 -I com socket.connect(("224.0.0.1",80)) e ("239.1.1.1",80), e curl --noproxy '*' -m 3 nos mesmos, no sandbox do terminal sem cadeia METRICAS-CI · espera: timeout se a recusa dependesse do iptables · obtido: errno 101 ENETUNREACH em 0,1 ms e curl rc 7 em 10 a 25 ms, sem regra nenhuma (A15)
 
 ## Riscos aceitos e ferramentas
 - Nenhum risco aceito pelo dono. `riscos-aceitos` depende do aceite do dono com `commit:` igual a este parecer, pedido pelo Jarvis (`R-SEGURANCA`, `R-DECISAO`). Na revalidação, eu classifico como residual baixo, sem exigir aceite formal, o kernel compartilhado (pergunta 2) e o JIT legível pelo próprio job (A11). Mover o `homolog-aprovada` ao runner pede aceite do dono (A14).
