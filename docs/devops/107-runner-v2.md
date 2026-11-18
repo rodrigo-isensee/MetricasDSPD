@@ -504,3 +504,50 @@ Alternativas avaliadas:
 - Review (`R-REVIEW`): mudança em arquivo de teste (QA, com code review do tech-lead) e, no item 3, em `e2e/playwright.config.ts` (parecer de devops). Não toca `.github/`, então não pede o rótulo `afrouxa-regra`. Alargar o timeout não afrouxa o teste (`R-VERIFY`): nenhuma asserção sai, nenhum teste é pulado, sem `continue-on-error`. O revisor confere só que o diff se limita a `test.setTimeout` (e ao `timeout` do config, se houver) e que nenhuma asserção mudou.
 - Segurança (`R-SEGURANCA`): sem gatilho. Não há dado, credencial, permissão, rede ou dependência envolvidos.
 - Lacuna: não li o relatório Playwright (artefato `e2e-relatorio-2`) com o tempo por etapa; a divisão do tempo entre os 4 painéis é inferida do código.
+
+## Parecer do #555 (E1.26): CI de volta ao `ubuntu-latest`
+
+Revisado em `origin/ci/107-volta-ubuntu-latest` (só leitura: `git diff`, `git show`, `git log`), head `77124030`, dois commits sobre `269f105f` (develop): `050b1b9c` (workflows, action e teste) e `77124030` (formato do item de changelog). Decisão do dono, no pedido 107: "CI no GitHub de novo", com o repositório público (runners hospedados sem custo, `R-CUSTO`).
+
+**Parecer: aprovado.** Frontmatter de revisão fica para o commit do parecer, que não faço aqui (brief: sem commit).
+
+### Os 5 arquivos ficam idênticos ao estado anterior ao 107
+
+O primeiro commit do `runs-on` próprio chegou à develop como o squash `a597ef39` (#551); o pai dele é `acb62951`.
+
+- `git diff acb62951 origin/ci/107-volta-ubuntu-latest -- .github/workflows/ci.yml .github/workflows/homolog.yml .github/workflows/restauracao.yml .github/actions tools/homolog/src/artefatos.test.ts` sai **vazio** (`--stat` sem linhas, rc 0). Vale também para a action do Playwright e, de brinde, para `.github/actions/preparar`.
+- O `--workers=3` do #551 (delta E1.22) some junto: `grep workers` no `ci.yml` da branch não acha nada. O `test:chromium` volta a não passar `--workers`.
+- Resultado da volta no `ci.yml`: `services: postgres`, `container:` do Playwright (digest fixado), gitleaks em contêiner e o job único `migracao-smoke` voltam; `ubuntu-latest` e `ubuntu-24.04` (jobs do Playwright, K-269) voltam; `grep self-hosted` em `.github/` da branch não acha nada. O `timeout-minutes` 25 (testes) e 45 (e2e-parte) já estavam no `acb62951`: não vieram do runner próprio.
+
+### O que fica e o que mais muda
+
+- **Fica o #550** (e2e do habilitador): `e2e/tests/intensivo-filtros.spec.ts` (o `habilitador` em `TIPOS`, que o #551 só carregou consigo) e `docs/reviews/105-e2e-habilitador.md`. A diferença contra `acb62951` nesses caminhos é exatamente o conteúdo do #550.
+- **Ficam os docs do 107**: `docs/devops/107-runs-on-proprio-revisao.md`, `docs/reviews/107-runs-on-proprio.md`, `docs/security/107-runs-on-proprio.md` e `changelog.d/ci-107-runs-on-proprio.md` não são tocados. Este arquivo (`107-runner-v2.md`) e `docs/security/107-runner-proprio.md` também: o v2 vira histórico.
+- **Muda além dos 5 arquivos:** só `changelog.d/ci-107-volta-ubuntu-latest.md` (novo, categoria "Alterado"; texto confere com o que o diff faz). Contra `a597ef39` aparecem também `changelog.d/ci-105-timeout-testes.md`, `docs/devops/105-implantacao-vm.md`, `docs/qa/105-k407-roteiro-vm.md`, `docs/reviews/105-ci-esperas-explicitas.md`, `docs/reviews/105-k407-roteiro-vm.md` e os testes do `web/`: são do #548 e #552, que já estão no ancestral `269f105f` e não são mudança da branch (`git log origin/develop..origin/ci/107-volta-ubuntu-latest` lista só os 2 commits acima).
+- **Regras:** nenhum `continue-on-error`, `[skip ci]` ou teste pulado entra (`R-VERIFY`: o diff é a reversão exata de um estado já revisado); nenhuma escrita na `main` (`R-MAIN`); sem serviço pago (`R-CUSTO`).
+- **Arquivo protegido:** o diff mexe em `.github/workflows/` e na action do Playwright. Como a volta restaura o estado anterior, a catraca pode ou não pedir `afrouxa-regra`; o `tech-lead` confere no PR. Quem envia é o dono (o token do bot não tem o escopo `workflow`).
+
+### O que se perde
+
+- **`--workers=3` do e2e.** Foi paliativo da vaga de 6 GB/6 CPUs (8 workers morriam por OOM). Sai com o runner próprio e não precisa voltar: o `playwright.config.ts:19` deixa `workers` indefinido na CI e o Playwright escolhe pelos núcleos do runner.
+- **O e2e cabe no `ubuntu-latest` sem OOM?** Por evidência histórica, sim; não medi agora. O runner hospedado padrão de repositório público tem 4 vCPU e 16 GB (confira a documentação vigente do GitHub; não consultei). O e2e rodava nele antes do 107 (estado `acb62951`, `timeout-minutes: 45` na e2e-parte) sem o OOM, que só apareceu com o teto de 4 GB por vaga. Com `workers` indefinido, o Playwright usa metade dos núcleos (2 workers em 4 vCPU, regra da ferramenta, não verificada aqui), muito abaixo dos 8 que morreram. Se a primeira rodada mostrar rc 137, o passo é `--workers=2` explícito, nunca runner pago.
+- **Velocidade e fila.** Sem fila de 2 vagas: os ~11 jobs do `ci.yml` rodam em paralelo no hospedado (ganho). O e2e fica limitado a 4 vCPU por parte, sem o teto de carga que quebrava SIS-INV-03 e IF-I05 (K-418): o diagnóstico lá era orçamento de 30 s sensível à carga das vagas; com a carga normal do hospedado o risco cai, mas a causa (teto fixo) continua no teste (`qa-engineer`).
+- **Minutos da franquia.** Repositório público: minutos de runner hospedado sem custo; a franquia de 2.000 min/mês era de repositório privado. Meço no checkpoint de release (`gh run list`), como manda a skill.
+- **Postura de segurança.** O runner hospedado é efêmero por desenho, sem montar nada do host do dono: sai a superfície de rede e kernel compartilhado da seção 1. Em compensação, repositório público exige a aprovação obrigatória para PR de fora (decidida pelo dono em `381b3fa0`), que é do dono configurar (`R-CONFORMIDADE`); não verifiquei se já está ativa.
+- **Perde-se o trabalho do v2** (scripts em `~/runner-metricas/`, imagem `metricas-runner:v2`, rede `metricas-ci`): fica só como histórico.
+
+### Plano de desligar as vagas (dono, no terminal dele; nada aqui foi executado)
+
+Ordem: só depois do merge da branch na develop **e** do merge da develop nas branches abertas que ainda tenham `runs-on: [self-hosted, metricas]` (branch aberta sobre o #551 continua pedindo vaga; sem vaga o job fica na fila para sempre).
+
+1. Conferir que não resta uso: `gh api repos/rodrigo-isensee/MetricasDSPD/actions/runs --jq '.workflow_runs[] | select(.status=="queued" or .status=="in_progress") | "\(.id) \(.name) \(.head_branch)"'` e `git grep -n 'self-hosted' origin/develop -- .github` (esperado: vazio).
+2. Parar as vagas: `~/runner-metricas/runner-parar.sh` (cancela job em andamento; confira o passo 1 antes) e encerrar a sessão `tmux kill-session -t runners-metricas`.
+3. Remover os runners do GitHub (os `wsl-metricas-N-<ts>` efêmeros somem sozinhos; confira): `gh api repos/rodrigo-isensee/MetricasDSPD/actions/runners --jq '.runners[] | "\(.id)  \(.name)  \(.status)"'` e, para cada restante, `gh api -X DELETE repos/rodrigo-isensee/MetricasDSPD/actions/runners/ID`.
+4. Remover o que o v2 criou: `docker ps -a --filter label=metricas-runner=1 -q` (vazio), `docker rmi metricas-runner:v2`, `docker network rm metricas-ci`. As regras: com a rede removida, `sudo iptables -D DOCKER-USER -s 172.30.77.0/24 -j METRICAS-CI` e `sudo iptables -D INPUT -s 172.30.77.0/24 -j METRICAS-CI-IN`, depois `-F` e `-X` das duas cadeias, e `sudo rm -f /run/metricas-ci.ok`. Reiniciar o WSL já apaga as regras e a marca.
+5. Devolver recurso: o teto de 12 GB/12 CPUs das vagas volta ao WSL do dono; confirmar que `docker ps` não lista `metricas-*`.
+6. Conferir no GitHub (Settings, Actions, Runners) que a lista está vazia. Mudar configuração do repositório é do dono (`R-CONFORMIDADE`).
+7. Os scripts em `~/runner-metricas/` podem ficar arquivados fora do repositório; não versionar (cartão `ops/runner/` sugerido acima fica cancelado).
+
+### Lacunas
+
+`actionlint` e `shellcheck` não foram rodados (git só leitura; não verifiquei se estão no PATH); como o diff dos workflows contra `acb62951` é vazio, o risco de sintaxe é o do estado já em uso. Não medi tempo nem OOM do e2e no hospedado: fica para a primeira rodada do PR e o checkpoint de release.
