@@ -37,6 +37,10 @@
 - E2.23 (security-engineer): parecer prévio da dependência nova elastic-apm-node (lote 4), antes de entrar no server.
 - E2.24 (node-backend): lote 4, agente Elastic APM no server pela configuração obrigatória de docs/security/110-elastic-apm.md, na worktree ~/MetricasDSPD-wt/110-l5-apm.
 - E2.25 (node-backend): volta 3 do passo 2: tirar ./coletor do publishConfig.exports de metricas (ADR 0020: o coletor não pode ser público; o servidor segue no workspace) e ajustar o roteiro e o provar-empacotado.mjs para não importar metricas/coletor.
+- E2.26 (tech-lead): review do worker fora da produção (classe C, 4805196d).
+- E2.27 (qa-engineer): QA do worker no mesmo head.
+- E2.28 (security-engineer): segurança do worker no mesmo head.
+- E2.29 (devops-engineer): devops do worker no mesmo head (docker-compose.prod.yml).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -102,3 +106,7 @@ PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skil
 - 2026-11-18 12:59: brief selado docs/briefs/110-ship-to-production-security-engineer-3.md 89ddd604e9c1ba95da945f990f45a784ad12893eda95917c9ea7664816560ce7
 - 2026-11-18 13:04: brief selado docs/briefs/110-ship-to-production-node-backend-8.md 7c6cd3a5321141fba18a2707ccda11542d183cc5318c8f80a9081b5d6d12de62
 - 2026-11-18 13:10: brief selado docs/briefs/110-ship-to-production-node-backend-9.md ee7a841235a903c20b15faf20ad61fceea68992c4fa74644d57fa5565b9b80ed
+- 2026-11-18 13:12: brief selado docs/briefs/110-ship-to-production-tech-lead-4.md 7f92c2cd9ca9d4134c7ff2065cc4f3e5ba842e632a2748334f5df068ef6fe396
+- 2026-11-18 13:12: brief selado docs/briefs/110-ship-to-production-qa-engineer-3.md 00d55df48721005c1de2c6b3c5cad82d0511d9e3dda45fb325114e0ef265e476
+- 2026-11-18 13:13: brief selado docs/briefs/110-ship-to-production-security-engineer-4.md 4e174944125da7c4579103e31960111daaeb6901803e1a024fedc97a14f06221
+- 2026-11-18 13:13: brief selado docs/briefs/110-ship-to-production-devops-engineer-5.md 094a9e835b8841e7b0b50da2e4db950055c3a8f2bbee58031d2659ae92635419
