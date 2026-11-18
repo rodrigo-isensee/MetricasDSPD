@@ -19,6 +19,7 @@
 - E2.5 (devops-engineer): lote 1 do plano 110 na worktree ~/MetricasDSPD-wt/110-l1 (feature/110-l1-env-e-docs): variáveis faltantes dos .env.example propostas em docs/devops/110-env-exemplo-proposto.md (o assistente aplica) e notas nos docs da VM e da homologação.
 - E2.6 (node-backend): lote 2 do plano 110 na worktree ~/MetricasDSPD-wt/110-l2 (feature/110-l2-pem-acelerato): PEM do Acelerato por conteúdo de variável (config.ts e tls.ts) com testes de partida.
 - E2.7 (node-backend): volta 1 do lote 2: a lista de variáveis faltantes da coleta ac deixou de citar o certificado quando nem FILE nem PEM existem (coleta-nomes-env.test.ts:27).
+- E2.8 (node-backend): passo 2 da divisão (docs/architecture/110-divisao-repositorios.md e ADR 0034): empacotar contratos, metricas e mock em JS e .d.ts, versão única, e provar no monorepo que a web funciona consumindo os pacotes empacotados (pnpm pack, sem registry), com o mesmo número de testes e o mesmo hash da base mock.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -45,6 +46,7 @@ PERGUNTA AO DONO (2026-11-18 10:13): fila de merge está segura no GitHub desde 
 DECISÃO DO DONO (2026-11-18 10:14): P-110-9: o GitDev passa a ser o único lugar de trabalho agora; trazer ao GitDev o que entrou no GitHub depois da migração; o GitHub congela só para leitura; fila de merge e CI passam ao GitDev → "A" · atributos: confere=seguro; forge=0.47.4
 PERGUNTA AO DONO (2026-11-18 11:17): fila352-ASSISTENTE-comparacao → "P-110-10: o GitDev tem só uma cópia sem história da main de 17/11 (2 commits do Matheus). A: juntar sem force, com um merge que traz toda a história do GitHub por cima da cópia e preserva os 2 commits (recomendado; a main você empurra). B: substituir por force push, apagando os 2 commits (o time não usa force; teria de ser você, liberando force nas branches protegidas)."
 DECISÃO DO DONO (2026-11-18 11:18): P-110-10: juntar sem force (merge --allow-unrelated-histories da origin/X sobre a gitlab/X em main, homolog e develop); develop e homolog o assistente envia; main o dono envia → "A, temos que levar os fontes mais atualizados para la ja com tudo que esta na main, homolog e dev. Para continuar o trabalho." · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositórios separados no GitDev (protheus/metricas-dspd e protheus/metricas-dspd-frontend), não só pipelines separados → "repositorios separados conforme te mandei" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
