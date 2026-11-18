@@ -141,6 +141,9 @@
 - E2.128 (node-backend): fatia F0 do lote 3 (contrato de job): server/src/plataforma/job.ts, descarregarApm em plataforma/apm.ts e os testes, como em docs/architecture/110-lote3-jobs.md.
 - E2.129 (devops-engineer): lote 5a do back-end (docs/devops/110-lote5-imagem.md, seção 6): server/Dockerfile com digest, NODE_ENV, HEALTHCHECK e COPY seletivo; .dockerignore; healthcheck desligado em migrate, coleta e worker nos compose; parecer de devops.
 - E2.130 (devops-engineer): lote 5a, healthcheck desligado também no docker-compose.yml de desenvolvimento (migrate, coleta e worker herdam o HEALTHCHECK da imagem).
+- E2.131 (tech-lead): review do lote 5a (diff sem commit sobre 258ad0bd na worktree 110-l5a).
+- E2.132 (qa-engineer): QA estático do lote 5a no mesmo diff, com o roteiro que o CI deve rodar na imagem.
+- E2.133 (security-engineer): segurança do lote 5a no mesmo diff.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -472,3 +475,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:35: 2026-11-18 20:35 GitDev inacessível desde ~20:33 (SSH 2244 No route to host, também do Windows; API e login com HTTP 403); os avisos de F5 e marco zero mesclados eram falsos (o script leu o erro como merge). Série parada; o assistente corrige a checagem para merge-base. Provável queda da VPN do dono. Trabalho local (F0, lote 5a) segue.
 - 2026-11-18 20:36: 2026-11-18 20:36 E2.129: lote 5a sem commit (Dockerfile com cópia seletiva, NODE_ENV, HEALTHCHECK em /health/live, CMD com os dois --import; .dockerignore; healthcheck desligado em migrate, coleta e worker em prod e homolog; parecer aprovado com o que o CI deve provar). Lacunas: digest da base (o assistente fixa) e --frozen-lockfile com manifestos parciais só provado no CI. E2.130 estende ao compose de desenvolvimento.
 - 2026-11-18 20:36: brief selado docs/briefs/110-ship-to-production-devops-engineer-23.md a0fa865c4acf1d5a80965883990f9001c781fb8cf268fd01c28e7ba3a19c5962
+- 2026-11-18 20:37: 2026-11-18 20:37 E2.130: healthcheck desligado também no compose de desenvolvimento (migrate, worker, coleta). Portões do lote 5a (E2.131 a E2.133) no diff sem commit, enquanto o GitDev está fora.
+- 2026-11-18 20:38: 2026-11-18 20:38 portões do lote 5a esperam o GitDev: o selo do brief de review exige a branch no remoto, e o push falha (GitDev fora). Briefs refeitos quando o push sair.
