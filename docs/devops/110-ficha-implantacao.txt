@@ -2,9 +2,9 @@ IMPLANTAÇÃO — MetricasDSPD (métricas ágeis do DSPD) — PROPOSTA, NÃO PRO
 
 Repositório back-end: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd
 Repositório front-end: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd-frontend
-MR/branch: a informar pelo dono (pergunta 1)
-Dono / contato: a informar pelo dono (pergunta 1)
-Homologação: branch homolog (dados fictícios, sem coletas); produção: branch main
+MR/branch: branches homolog (homologação) e main (produção) do repositório back-end; front-end no repositório próprio (link da branch final a informar pelo dono quando o chamado abrir)
+Dono / contato: Rodrigo Isensee (dono do pedido; dono técnico e contato) — área a confirmar
+Homologação: branch homolog, com coleta real e banco separado do DBA (senhas diferentes das de produção); produção: branch main
 Runtime: Kubernetes do DevOps; VM provisória só até a entrada no cluster
 
 IMAGENS
@@ -16,52 +16,54 @@ COMPONENTES
 - web: imagem frontend — nginx — porta 80 (8080 quando sem root) — health /health — réplicas 2
 - worker: NÃO entra em produção (docs/architecture/110-worker.md); a outbox é drenada pelos jobs de coleta
 
-JOBS (horário de Brasília)
-- migrar: comando "node --import tsx src/entradas/migrar.ts" — a cada pod novo da api — idempotente, com lock no banco
+JOBS (horário de Brasília, America/Sao_Paulo; mesmos horários em produção e homologação; sem réplica; comandos conforme docs/devops/110-crons-coleta.md)
+- migrar: comando "node --import tsx src/entradas/migrar.ts" — a cada versão nova, automática, sem confirmação manual (decisão do dono; o backup antes da troca é do DBA ou do DevOps) — idempotente, com lock no banco
 - coleta BusinessMap: comando "node --import tsx src/entradas/coleta-businessmap.ts incremental --projetar" — cron 0 6 * * * — tempo máx. 2h
 - coleta Acelerato: comando "node --import tsx src/entradas/coleta.ts ac" — cron 30 6 * * * — tempo máx. 2h
 - releitura Acelerato: comando "node --import tsx src/entradas/coleta.ts ac --releitura" — cron 30 7 * * 0 — tempo máx. 2h
-- referências: quatro comandos ref-sync-* em sequência (agregador ainda não existe) — cron 0 5 * * 0 — tempo máx. 2h
+- referências: quatro comandos em sequência, "sh -c" com && (agregador ainda não existe): ref-sync-businessmap.ts, ref-sync-ac.ts, ref-sync-calendario.ts, ref-sync-apontamento.ts (todos "node --import tsx src/entradas/<nome>") — cron 0 5 * * 0 — tempo máx. 2h
+- janela de reprocessamento do Acelerato: autorizada pelo dono fora do horário de coleta (ex.: 20h às 05h), com aviso de 1 dia útil; a coleta do Acelerato fica parada só durante a janela
 
 VARIÁVEIS (valor literal ou origem; nunca valor de credencial)
 - NODE_ENV: production
 - PORT: 3000
 - HOST: 0.0.0.0
 - LOG_LEVEL: homolog debug | prod info
-- DSPD_MODO_MOCK: homolog homologacao | prod não definir
-- PG_API_URL: DevOps fornece (papel dspd_api, TLS verify-full) — api
-- PG_APONTAMENTO_URL: DevOps fornece (papel dspd_api_apontamento) — api
-- PG_MIGRADOR_URL: DevOps fornece (papel dspd_migrador) — migrar
-- PG_COLETOR_URL: DevOps fornece (papel dspd_coletor) — jobs de coleta
-- PG_REF_URL: DevOps fornece (papel dspd_ref) — jobs de coleta e referências
+- DSPD_MODO_MOCK: não definir em nenhum ambiente (a homologação passou a coletar de verdade)
+- PG_API_URL: DBA/DevOps fornece (papel dspd_api, TLS verify-full) — api; banco e senhas distintos em homolog e prod
+- PG_APONTAMENTO_URL: DBA/DevOps fornece (papel dspd_api_apontamento) — api
+- PG_MIGRADOR_URL: DBA/DevOps fornece (papel dspd_migrador) — migrar
+- PG_COLETOR_URL: DBA/DevOps fornece (papel dspd_coletor) — jobs de coleta
+- PG_REF_URL: DBA/DevOps fornece (papel dspd_ref) — jobs de coleta e referências
 - APONTAMENTO_NOMES: 0
-- BUSINESSMAP_* (URL_BASE, APIKEY, QUADROS_IDS, LIMITE_POR_MINUTO, TIMEOUT_MS, PAGINA_TAMANHO): dono fornece — só no job BusinessMap, só em produção
-- PESSOA_ELIMINADA_SAL: gerar com "openssl rand -hex 32", dono guarda no cofre — só no job BusinessMap, só em produção
-- ACELERATO_MYSQL_* (HOST, PORT, DATABASE, USER, PASSWORD, TLS_SHA256, MAX_EXEC_MS, MARGEM_HORAS): dono fornece — só no job Acelerato, só em produção
-- ACELERATO_MYSQL_TLS_CERT_PEM: dono fornece (PEM por conteúdo; ou TLS_CERT_FILE, só uma das duas) — só no job Acelerato
+- BUSINESSMAP_* (URL_BASE, APIKEY, QUADROS_IDS, LIMITE_POR_MINUTO, TIMEOUT_MS, PAGINA_TAMANHO): dono (Rodrigo Isensee) fornece ao cofre — só no job BusinessMap, em homologação e produção
+- PESSOA_ELIMINADA_SAL: gerado uma vez com "openssl rand -hex 32" e entregue ao cofre (quem gera: confirmar, ver perguntas) — só no job BusinessMap
+- ACELERATO_MYSQL_* (HOST, PORT, DATABASE, USER, PASSWORD, TLS_SHA256, MAX_EXEC_MS, MARGEM_HORAS): dono fornece ao cofre — só no job Acelerato, em homologação e produção
+- ACELERATO_MYSQL_TLS_CERT_PEM: dono fornece, entra como variável (conteúdo do PEM); TLS_CERT_FILE não é usada — só no job Acelerato
 - ELASTIC_APM_*: DevOps fornece, valores no cofre
 - API_UPSTREAM (web): DevOps fornece (endereço interno da api; ainda não existe no nginx, ver pendências)
-- VITE_FONTE (build do front): homolog mock | prod api
+- VITE_FONTE (build do front): api em homolog e prod (homologação não é mais fictícia)
 - VITE_API_BASE (build do front): /api (mesma origem)
 
 BANCO
-- PostgreSQL 17 — banco metricas (um só) — migration: "node --import tsx src/entradas/migrar.ts" na api
+- PostgreSQL 17 — banco metricas, um por ambiente (homologação com banco separado do DBA) — migration: "node --import tsx src/entradas/migrar.ts" na api
 - Papéis e banco criados pelo DBA com deploy/sql (00_papeis_e_banco.sql, 9000_grants.sql); a migração só aplica o schema como dspd_migrador
-- Migration pesada: reprojeções do Acelerato (migração 0040) exigem coleta parada — janela com o DBA
+- Migration pesada: reprojeções do Acelerato (migração 0040) exigem coleta parada — janela autorizada fora do horário de coleta, aviso de 1 dia útil, combinada com o DBA
 - Arquivos: nenhum
 - One-shot: preparo (referências, reprojeções, critérios) hoje encadeado em vm-preparar; ainda não separado em comandos únicos
 
 EXPOSIÇÃO
-- interno (rede corporativa) — homolog e prod: hostname a definir pelo dono — autenticação: a definir pelo dono (hoje o sistema não tem login)
+- interno (rede corporativa) — hostnames metricasdspd.prod (produção) e metricasdspd.hml (homologação) — autenticação: nenhuma por enquanto, só rede interna (SSO fica para depois)
 - Não públicos: /api/v1/apontamento*; /health/* só para a plataforma
 - Particularidades: nenhuma (sem WebSocket nem upload); a web repassa /api e /health à api mantendo o cabeçalho Host
-- Saídas: BusinessMap (HTTPS 443, só prod); MySQL do Acelerato (host e porta do dono, TLS fixado por impressão, só prod); PostgreSQL da empresa; servidor APM
+- Saídas: BusinessMap (HTTPS 443, homolog e prod); MySQL do Acelerato (tabela MySQL, ADR 0023, só leitura, host e porta do dono, TLS fixado por impressão, homolog e prod); PostgreSQL da empresa; servidor APM
 
 PONTOS PARA O DEVOPS
 - Kubernetes, banco, cofre e APM ficam com o DevOps (resposta do dono de 18/11)
 - CA interna do banco: a aplicação só confia nela por NODE_EXTRA_CA_CERTS; embutir na imagem final ou montar no pod
 - Cofre separado por fonte: credenciais do BusinessMap e do Acelerato nunca no mesmo job
-- Pacotes contratos, metricas e mock publicados no registry npm do GitDev pelo pipeline do back-end, mesma versão; o front instala de lá
+- Pacotes contratos, metricas e mock publicados no registry npm do GitDev (projeto 893) pelo pipeline do back-end, mesma versão (0.1.0 já publicados); o front instala de lá
+- Front-end em protheus/metricas-dspd-frontend
 - Pipeline do front baixa a imagem da API do registry do GitDev para os testes e2e (Testcontainers)
 - Pipeline roda primeiro sem testes; os testes entram na etapa seguinte
 - Sem cliente externo, app móvel, allowlist de IP nem prefixo de caminho; hostname ainda não publicado
@@ -74,4 +76,5 @@ PENDÊNCIAS
 - Agregador das referências e contrato dos jobs (idempotência, SIGTERM, saída diferente de zero) por provar (lote 3)
 - .env.example ainda sem PORT, HOST, WORKER_*, DB_* e variável do PEM (lote 1, em review)
 - Pacotes da biblioteca e o front-end em repositório separado ainda sem publicar nem subir
-- Dono técnico, hostname, autenticação, origem dos valores e backup antes da migração: ver docs/devops/110-ficha-perguntas.md
+- Imagem ainda em tsx declarada como pendência no chamado (decisão do dono); a ficha atualiza os comandos quando o lote 5 compilar
+- Restam poucas confirmações do dono: ver docs/devops/110-ficha-perguntas.md
