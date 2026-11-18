@@ -39,3 +39,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono). Branches já existentes: ci/105-ci-economia (7e404e5f, 4 portões aprovados), ci/105-k405-diagnostico (#549, segurado).
+- 2026-11-17 21:07: Segurança reprovou o runner próprio (docs/security/107-runner-proprio.md): A1 dind --privileged (job vira root na VM, alcança token do gh, ssh, .env, banco), A2 runner não efêmero (credenciais legíveis, sequestro), A3 API do Docker em 0.0.0.0:2375 sem TLS. Pedido ao assistente parar os 6 contêineres já (fila274); runs-on (091, 20 linhas trocadas, sem commit) espera o runner corrigido e revalidado.
