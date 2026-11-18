@@ -393,3 +393,4 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:20: brief selado docs/briefs/110-ship-to-production-node-backend-23.md f3f4ba8d8308598f433889fc83d938b3a4ae6fcb892d9e9843781c5becd3f027
 - 2026-11-18 18:21: 2026-11-18 18:21 fila439: o assistente já tinha resolvido o merge do APM antes do aviso: commit de merge local e7b8d8e3 (não enviado; .env.example com os dois blocos, compose de produção sem o worker). O node-backend do E2.111 confere essa resolução e roda o pronto. Fila: lote 2, K-427, F6, pacotes.
 - 2026-11-18 18:32: 2026-11-18 18:32 fila de merges: K-427 mesclado na develop (!13, P-110-18, pronto rc 0, pg 361).
+- 2026-11-18 18:32: 2026-11-18 18:32 develop = b390d302 (com K-427).
