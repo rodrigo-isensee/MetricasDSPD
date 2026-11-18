@@ -23,7 +23,7 @@ describe('coleta ac sem ambiente', () => {
     const r = rodar('coleta');
     expect(r.status).toBe(1);
     expect(r.stderr).toContain('coleta ac falhou: configuração: ');
-    for (const nome of ['PG_COLETOR_URL', 'ACELERATO_MYSQL_HOST', 'ACELERATO_MYSQL_PORT', 'ACELERATO_MYSQL_DATABASE', 'ACELERATO_MYSQL_USER', 'ACELERATO_MYSQL_PASSWORD', 'ACELERATO_MYSQL_TLS_SHA256', 'ACELERATO_MYSQL_TLS_CERT_FILE']) {
+    for (const nome of ['PG_COLETOR_URL', 'ACELERATO_MYSQL_HOST', 'ACELERATO_MYSQL_PORT', 'ACELERATO_MYSQL_DATABASE', 'ACELERATO_MYSQL_USER', 'ACELERATO_MYSQL_PASSWORD', 'ACELERATO_MYSQL_TLS_SHA256', 'ACELERATO_MYSQL_TLS_CERT_FILE', 'ACELERATO_MYSQL_TLS_CERT_PEM']) {
       expect(r.stderr).toContain(nome);
     }
     expect(r.stderr).not.toContain('erro-interno');

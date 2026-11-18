@@ -38,7 +38,7 @@ Códigos de saída: `0` ok; `3` coleta parcial, `em-uso` ou worklog que falhou; 
 Variáveis (só nomes):
 - Comuns: `PG_COLETOR_URL`, `DSPD_SCHEMA_PREFIXO`, `LOG_LEVEL`.
 - BusinessMap: `BUSINESSMAP_URL_BASE`, `BUSINESSMAP_APIKEY`, `BUSINESSMAP_QUADROS_IDS`, `BUSINESSMAP_LIMITE_POR_MINUTO` (teto 25), `BUSINESSMAP_TIMEOUT_MS`, `BUSINESSMAP_PAGINA_TAMANHO`, `PG_REF_URL` ou `DSPD_PWD_REF`, `PESSOA_ELIMINADA_SAL` (32 caracteres ou mais).
-- Acelerato (leitura de tabela MySQL, ADR 0023): `ACELERATO_MYSQL_HOST`, `_PORT`, `_DATABASE`, `_USER`, `_PASSWORD`, `_TLS_SHA256`, `_TLS_CERT_FILE`, `_MAX_EXEC_MS`, `_MARGEM_HORAS`. Com `NODE_TLS_REJECT_UNAUTHORIZED=0` a partida é recusada.
+- Acelerato (leitura de tabela MySQL, ADR 0023): `ACELERATO_MYSQL_HOST`, `_PORT`, `_DATABASE`, `_USER`, `_PASSWORD`, `_TLS_SHA256`, `_TLS_CERT_FILE` ou `_TLS_CERT_PEM` (exatamente uma das duas: arquivo em desenvolvimento local, conteúdo em memória em produção; nota de 2026-11-18, pedido 110, ADR 0023 §3), `_MAX_EXEC_MS`, `_MARGEM_HORAS`. Com `NODE_TLS_REJECT_UNAUTHORIZED=0` a partida é recusada.
 - Pesquisa: `PG_PESQUISA_URL` (papel `dspd_pesquisa`).
 - Os programas `bm:*` leem o `.env` da raiz com `process.loadEnvFile`; sem arquivo (ENOENT) seguem com o ambiente do processo, o que serve a container e CI.
 

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ErroConfiguracao } from '../../plataforma/categoria-erro.js';
 import { carregarConfigWorker, type ConfigWorker } from '../../plataforma/config.js';
 import { ErroColeta } from './erros.js';
-import { normalizarImpressao } from './tls.js';
+import { impressaoDoPem, normalizarImpressao, normalizarPemDeVariavel } from './tls.js';
 
 /**
  * Configuração da leitura do MySQL (ADR 0023, itens 1 e 3), validada na partida. Host, porta, banco, usuário e senha
@@ -12,13 +12,23 @@ import { normalizarImpressao } from './tls.js';
 export const VARIAVEIS_ACELERATO = [
   'ACELERATO_MYSQL_HOST', 'ACELERATO_MYSQL_PORT', 'ACELERATO_MYSQL_DATABASE', 'ACELERATO_MYSQL_USER',
   'ACELERATO_MYSQL_PASSWORD', 'ACELERATO_MYSQL_TLS_SHA256', 'ACELERATO_MYSQL_TLS_CERT_FILE',
-  'ACELERATO_MYSQL_MAX_EXEC_MS', 'ACELERATO_MYSQL_MARGEM_HORAS',
+  'ACELERATO_MYSQL_TLS_CERT_PEM', 'ACELERATO_MYSQL_MAX_EXEC_MS', 'ACELERATO_MYSQL_MARGEM_HORAS',
 ] as const;
 
 const impressao = z.string().transform((v, ctx) => {
   const n = normalizarImpressao(v);
   if (n === null) ctx.addIssue({ code: 'custom', message: 'impressão inválida' });
   return n ?? '';
+});
+
+/** PEM por conteúdo: tem de ser um certificado X.509 legível (falha cedo, na partida); o conteúdo nunca vai à mensagem. */
+const pemConteudo = z.string().max(16_384).transform((v, ctx) => {
+  try {
+    impressaoDoPem(normalizarPemDeVariavel(v));
+  } catch {
+    ctx.addIssue({ code: 'custom', message: 'PEM inválido' });
+  }
+  return v;
 });
 
 const esquema = z.object({
@@ -28,7 +38,8 @@ const esquema = z.object({
   ACELERATO_MYSQL_USER: z.string().min(1).max(64),
   ACELERATO_MYSQL_PASSWORD: z.string().min(1).max(256),
   ACELERATO_MYSQL_TLS_SHA256: impressao,
-  ACELERATO_MYSQL_TLS_CERT_FILE: z.string().min(1).max(1024),
+  ACELERATO_MYSQL_TLS_CERT_FILE: z.string().min(1).max(1024).optional(),
+  ACELERATO_MYSQL_TLS_CERT_PEM: pemConteudo.optional(),
   ACELERATO_MYSQL_MAX_EXEC_MS: z.coerce.number().int().min(1000).max(600_000).default(120_000),
   ACELERATO_MYSQL_MARGEM_HORAS: z.coerce.number().int().min(1).max(168).default(24),
 });
@@ -40,7 +51,10 @@ export type ConfigAcelerato = {
   usuario: string;
   senha: string;
   tlsSha256: string;
-  tlsCertFile: string;
+  /** Caminho do PEM (desenvolvimento local). Exatamente um entre `tlsCertFile` e `tlsCertPem`. */
+  tlsCertFile?: string;
+  /** Conteúdo do PEM numa variável de ambiente (produção). */
+  tlsCertPem?: string;
   maxExecMs: number;
   margemHoras: number;
 };
@@ -53,11 +67,19 @@ export function carregarConfigAcelerato(env: NodeJS.ProcessEnv = process.env): C
   const r = esquema.safeParse(bruto);
   // A recusa do TLS não interrompe a validação: a lista de nomes sai completa (K-311).
   const nomes = [...(tlsDesligado ? ['NODE_TLS_REJECT_UNAUTHORIZED'] : []), ...(r.success ? [] : variaveisInvalidas(r.error))];
+  // Exatamente uma fonte do certificado: nenhuma ou as duas é recusado, citando os dois nomes.
+  // Conta pelo ambiente bruto, para a lista sair completa também quando outras variáveis falham (sem duplicar nome já citado).
+  const fontes = [bruto.ACELERATO_MYSQL_TLS_CERT_FILE, bruto.ACELERATO_MYSQL_TLS_CERT_PEM].filter((x) => x !== undefined).length;
+  if (fontes !== 1) {
+    for (const n of ['ACELERATO_MYSQL_TLS_CERT_FILE', 'ACELERATO_MYSQL_TLS_CERT_PEM']) if (!nomes.includes(n)) nomes.push(n);
+  }
   if (!r.success || nomes.length > 0) throw new ErroColeta('configuracao-invalida', { coluna: nomes.join(',') });
   const v = r.data;
   return {
     host: v.ACELERATO_MYSQL_HOST, porta: v.ACELERATO_MYSQL_PORT, banco: v.ACELERATO_MYSQL_DATABASE, usuario: v.ACELERATO_MYSQL_USER,
-    senha: v.ACELERATO_MYSQL_PASSWORD, tlsSha256: v.ACELERATO_MYSQL_TLS_SHA256, tlsCertFile: v.ACELERATO_MYSQL_TLS_CERT_FILE,
+    senha: v.ACELERATO_MYSQL_PASSWORD, tlsSha256: v.ACELERATO_MYSQL_TLS_SHA256,
+    ...(v.ACELERATO_MYSQL_TLS_CERT_FILE !== undefined ? { tlsCertFile: v.ACELERATO_MYSQL_TLS_CERT_FILE } : {}),
+    ...(v.ACELERATO_MYSQL_TLS_CERT_PEM !== undefined ? { tlsCertPem: v.ACELERATO_MYSQL_TLS_CERT_PEM } : {}),
     maxExecMs: v.ACELERATO_MYSQL_MAX_EXEC_MS, margemHoras: v.ACELERATO_MYSQL_MARGEM_HORAS,
   };
 }
