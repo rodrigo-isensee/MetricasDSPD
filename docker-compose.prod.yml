@@ -63,7 +63,7 @@ services:
   coleta:
     <<: *servidor
     profiles: ["coleta"]
-    entrypoint: ["node", "--import", "tsx"]
+    entrypoint: ["node", "--import", "tsx", "--import", "./src/entradas/apm-partida.ts"]
     command: ["src/entradas/coleta-businessmap.ts", "incremental", "--projetar"]
     env_file:
       - path: ${COLETA_ENV_FILE:-/etc/metricas-dspd/coleta.env}
