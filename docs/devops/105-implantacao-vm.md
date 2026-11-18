@@ -4,6 +4,8 @@
 
 Para quem não é desenvolvedor. Responde as três perguntas do git da empresa: variáveis de ambiente, comandos de produção e homologação, tecnologia base. Vale para o que será usado: **Operacional** (BusinessMap), **Apontamento** (horas do BusinessMap) e **Sustentação** (Acelerato). A versão sobe inteira, sem desligar abas (decisão do dono). Em produção vale só o `docker-compose.prod.yml` (seção 7); este documento é o único da implantação (E7.244, E7.246 e E7.270 fundidos).
 
+Nota (2026-11-18, pedido 110): o `worker` não roda em produção; o `docker-compose.prod.yml` não tem o serviço, e cada job de coleta do BusinessMap drena a outbox da fonte ao terminar. O worker segue só nos Compose de desenvolvimento e homologação. Motivo e decisão: `docs/architecture/110-worker.md` (repositório principal).
+
 Regras que valem em tudo: nenhum valor secreto neste documento (só nomes); BusinessMap e Acelerato nunca se misturam; nada aqui foi executado na VM. Onde o projeto não tem a resposta, está marcado **LACUNA**.
 
 ## 1. Variáveis de ambiente (só nomes)
@@ -93,7 +95,7 @@ Todos na pasta do projeto na VM, na versão liberada pelo dono (`R-MAIN`: nunca 
    1. **Versão com migração nova?** Compare `ls server/migrations` (versão liberada) com `SELECT count(*) FROM dspd_core.pgmigrations;`. Há migração a mais: faça o **backup agora** (item 8) e anote que o dia foi confirmado. A volta segura é restaurar um backup anterior à migração (seção 6, "Volta"); backup tirado depois do `up` já tem a migração dentro. Sem migração nova, pule o backup. **Antes do `up`, a coleta do Acelerato precisa estar parada** (`systemctl stop metricas-coleta-acelerato.timer metricas-coleta-acelerato-releitura.timer` e espere o serviço em execução acabar): o `vm:preparar` roda as reprojeções (etapas, fluxo, escala) e uma coleta no meio delas mistura as regras. Religue só depois de conferir o resumo (item 4 abaixo).
    2. `docker compose -f docker-compose.prod.yml config -q` e `build`.
    3. `docker compose -f docker-compose.prod.yml up -d` (com migração nova: `DSPD_BACKUP_CONFIRMADO=$(TZ=America/Sao_Paulo date +%F) docker compose -f docker-compose.prod.yml up -d`, só **depois** do backup bom de hoje). O `vm:preparar` **recusa migrar** se houver migração pendente sobre base com dados e a data de hoje (Brasília) não estiver nessa variável: a mensagem diz o que fazer e a API não sobe. Base virgem e versão sem migração nova não pedem confirmação.
-   4. **Conferir o resumo do `vm:preparar`:** `docker compose -f docker-compose.prod.yml logs migrate`. Sucesso termina com `vm:preparar: ok, 9 passo(s): ...` e o texto do próximo passo. Falha termina com `vm:preparar: FALHOU no passo "<nome>" (código N)`: nada depois dele rodou, a API e o worker não sobem (`depends_on`), e repetir o `up` depois de corrigir é seguro. A mensagem do passo traz só a categoria (autenticação, conexão, configuração, outro), nunca URL nem senha.
+   4. **Conferir o resumo do `vm:preparar`:** `docker compose -f docker-compose.prod.yml logs migrate`. Sucesso termina com `vm:preparar: ok, 9 passo(s): ...` e o texto do próximo passo. Falha termina com `vm:preparar: FALHOU no passo "<nome>" (código N)`: nada depois dele rodou, a API não sobe (`depends_on`), e repetir o `up` depois de corrigir é seguro. A mensagem do passo traz só a categoria (autenticação, conexão, configuração, outro), nunca URL nem senha.
    5. O painel fica em `http://127.0.0.1:8080`, a API em `127.0.0.1:3000` (health em `/health/ready`). **Não use `pnpm run stack:up` em servidor**: ele sobe o Compose de desenvolvimento (banco local, senhas `_dev`).
 3. **O que o `vm:preparar` faz** (`server/src/entradas/vm-preparar.ts`; fora do Docker, `pnpm run vm:preparar` com `PG_MIGRADOR_URL` e `PG_REF_URL` terminando em `?sslmode=verify-full` e `NODE_EXTRA_CA_CERTS=<PEM da CA do banco>`; carrega o `.env` da raiz se existir, e variável já no ambiente vale mais). Em ordem, parando no primeiro erro e nomeando o passo; cada um idempotente, nenhum chama BusinessMap nem Acelerato:
    1. `migrar` (migrações e GRANTs, papel migrador; antes dele, a conferência do backup acima);
@@ -224,7 +226,7 @@ Cuidados: (1) o banco precisa estar em UTC (o `00` já define); (2) o migrador n
 `docker-compose.prod.yml` é o único que vale em produção.
 
 - Sem serviço `postgres` e sem senha padrão: `DB_HOST`, `DB_CA_ARQUIVO` e os cinco `DSPD_PWD_*` usam `${VAR:?}`; sem valor, o Compose recusa montar.
-- **TLS:** as URLs levam `sslmode=verify-full`, fixo. No cliente do banco da stack (`pg` 8) `require` já vale `verify-full` (valida cadeia e nome do host), então não existe modo "TLS sem validar" e **nunca se baixa o `sslmode`** (`disable`, `no-verify`). Falha de conexão é CA errada ou `DB_HOST` fora do certificado, nunca motivo para afrouxar. A CA entra por `DB_CA_ARQUIVO` (PEM no host, montado só leitura em `/segredos-db/ca.pem`) e `NODE_EXTRA_CA_CERTS`, em `migrate`, `api`, `worker` e `coleta`. Combine a CA e o nome com o DBA.
+- **TLS:** as URLs levam `sslmode=verify-full`, fixo. No cliente do banco da stack (`pg` 8) `require` já vale `verify-full` (valida cadeia e nome do host), então não existe modo "TLS sem validar" e **nunca se baixa o `sslmode`** (`disable`, `no-verify`). Falha de conexão é CA errada ou `DB_HOST` fora do certificado, nunca motivo para afrouxar. A CA entra por `DB_CA_ARQUIVO` (PEM no host, montado só leitura em `/segredos-db/ca.pem`) e `NODE_EXTRA_CA_CERTS`, em `migrate`, `api` e `coleta`. Combine a CA e o nome com o DBA.
 - Webhook do BusinessMap desligado (sem `PG_WEBHOOK_URL`); `APONTAMENTO_NOMES` fixo em `0`; portas só em `127.0.0.1` (o HTTPS é do proxy da empresa).
 - **Quem usa o Docker:** estar no grupo `docker` equivale a ser root (lê os `.env`). Só o administrador responsável (o dono e, no máximo, um substituto nomeado); desenvolvedores e contas de serviço não. Rever `getent group docker` a cada release.
 
@@ -242,8 +244,8 @@ curl -fsS http://127.0.0.1:3000/health/ready
 
 As unidades de `deploy/systemd/` já fixam `COMPOSE_FILE` e `COMPOSE_ENV_FILES` e exigem o `/etc/metricas-dspd/host.env` (sem `-`): sem ele a unidade falha em vez de cair no Compose de desenvolvimento. O `host.env` traz o `AVISO_EMAIL`.
 
-- **Reinício da VM:** `api`, `worker` e `web` têm `restart: unless-stopped` e voltam sozinhos com o Docker; `migrate` e `coleta` são pontuais (`restart: "no"`; a coleta é do systemd).
-- **Log dos contêineres:** driver `json-file` com teto de 5 arquivos de 10 MB por serviço (`x-log` no compose), para não encher o disco. Ler: `docker compose -f docker-compose.prod.yml logs --tail 200 api` (ou `worker`, `web`). A retenção de 30 dias pedida é do log da VM (`journalctl`), não dos contêineres.
+- **Reinício da VM:** `api` e `web` têm `restart: unless-stopped` e voltam sozinhos com o Docker; `migrate` e `coleta` são pontuais (`restart: "no"`; a coleta é do systemd).
+- **Log dos contêineres:** driver `json-file` com teto de 5 arquivos de 10 MB por serviço (`x-log` no compose), para não encher o disco. Ler: `docker compose -f docker-compose.prod.yml logs --tail 200 api` (ou `web`). A retenção de 30 dias pedida é do log da VM (`journalctl`), não dos contêineres.
 
 **Pós-deploy** (antes de ligar ou religar os timers):
 
@@ -261,7 +263,7 @@ API pronta, painel respondendo e uma coleta de teste sem erro; só então `syste
 
 **Rollback, nesta ordem** (a migração vem antes do código; senão o `migrate` do código antigo roda sobre um banco já migrado):
 0. Pare os timers de coleta, para nenhuma rodada escrever no banco durante a restauração: `systemctl stop metricas-coleta-businessmap.timer metricas-coleta-acelerato.timer metricas-coleta-acelerato-releitura.timer metricas-referencias.timer` (e espere terminar a coleta em curso: `systemctl list-units 'metricas-*' --state=running`).
-1. `docker compose -f docker-compose.prod.yml down` (API e worker param; o banco é da empresa e fica).
+1. `docker compose -f docker-compose.prod.yml down` (a API e o painel param; o banco é da empresa e fica).
 2. Banco: **restaurar o backup anterior à migração** (volta segura, seção 6) ou, **só se a última migração aplicada for a 0040 ou a 0041**, `DSPD_PERMITIR_DOWN=1 pnpm run db:migrate down 1` (um só; com a 0041 aplicada ela é a última e o `down 1` só passa sem linha `habilitador`, senão é só restaurar o backup, ver "Reversão da migração 0041" acima) com o backup do dia confirmado (mesmos `PG_MIGRADOR_URL` com `verify-full` e `NODE_EXTRA_CA_CERTS` do item 3 da seção 2.1).
 3. `git checkout <tag anterior>`, `docker compose -f docker-compose.prod.yml build` e `docker compose -f docker-compose.prod.yml up -d`.
 4. Conferir como no pós-deploy (`/health/ready` e o painel em `127.0.0.1:8080`); depois religue os quatro timers do passo 0 (`systemctl start` de cada `.timer`).
