@@ -777,6 +777,7 @@
 - E7.612 (devops-engineer): opção C do dono, comandos para bloquear a leitura dos segredos onde estão (configuração do Claude do dono).
 - E7.613 (devops-engineer): runner próprio corrigido (A1 a A3 e recomendados da segurança), desenho e script para o assistente aplicar.
 - E7.614 (qa-engineer): T15, e2e atualizado para a métrica nova (5 falhas da prova local), só edição, sem rodar pnpm.
+- E7.615 (security-engineer): revalidação de segurança do runner corrigido (docs/devops/107-runner-v2.md).
 
 ## Decisões
 
