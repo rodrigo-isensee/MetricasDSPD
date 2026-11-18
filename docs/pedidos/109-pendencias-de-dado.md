@@ -51,3 +51,4 @@ PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fi
 - 2026-11-18 02:40: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-4.md 1a1a3799f1c763bc63bc3dd9b9cd1e49030273963fefd2dcbe390b7ec50a4018
 - 2026-11-18 02:45: volta 1 medida pelo assistente (fila302-ASSISTENTE): vitest 6/6, tsc rc 0, CT-65 escuro 1/1 e apontamento-qa.spec.ts 55/55 sem retry; commit local dcc54314 na fix/109-k416-alvo-toque.
 - 2026-11-18 02:46: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-3.md c8e530ec1d4c2390048c61e5bc5e67e143b9bc793548ff1ad83df4c8251cd574
+- 2026-11-18 02:50: E1.11 aprovado (tech-lead, r3 em dcc54314). Entra na fila depois do #551. A4 recomendado (seletor barra-filtros inexistente no Apontamento, apontamento-qa.spec.ts:823) vira cartão K-417.
