@@ -135,6 +135,7 @@
 - E2.122 (software-architect): ADR 0003 revisada: teto do F8 de 130 para 135 KB (P-110-32), com data e motivo.
 - E2.123 (tech-lead): review da revisão da ADR 0003 (teto do F8 em 135 KB), diff sem commit sobre 560755da.
 - E2.124 (node-backend): pacotes no 8022e964: formatar (prettier) os 3 package.json da volta 1 que reprovam o format:check do pronto, e dizer se dist/businessmap/testing.* no .tgz de @metricas-dspd/metricas é código de teste ou API pública da biblioteca.
+- E2.125 (software-architect): ADR 0003, A1 e A2 do review E2.123: "nova alta só por decisão do dono" e a leitura que conta no critério de reversão (gate de bundle do CI no commit promovido).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -446,3 +447,6 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 19:45: 2026-11-18 19:45 fila445: pacotes com a volta 1 e os pareceres, feature/110-l3-pacotes = 8022e964 (merge da develop b390d302); pack dos 3 sem publicar, registry do GitDev no package.json de cada .tgz, nada de coletor; pronto rc 1 só por prettier nos 3 package.json; dist/businessmap/testing.* no .tgz de metricas a esclarecer. E2.124 ao node-backend.
 - 2026-11-18 19:47: brief selado docs/briefs/110-ship-to-production-node-backend-25.md faa21275fae85b21dfa7f6d94078a53683b4a1bab187fbdc1d1c0b443654af07
 - 2026-11-18 19:47: 2026-11-18 19:47 E2.113: review do marco zero aprovado no 78fee612 (único ponto de marcação; registro visível no catálogo, nas notas e no X-Versao-Criterio; páginas geradas só perderam o exemplo JSON; sem versão nova do pacote agora; recomendados A1 setup global, A2 asserções fracas, A3 o mock não mostra mais marca). fila453: marco zero para a develop.
+- 2026-11-18 19:48: 2026-11-18 19:48 E2.123: review da ADR 0003 aprovado (critério de reversão é técnico e cabe ao time; recomendados A1 nova alta só por decisão do dono, A2 qual leitura conta; folga de 0.86 KB). E2.125 aplica A1 e A2.
+- 2026-11-18 19:49: brief selado docs/briefs/110-ship-to-production-software-architect-12.md 14fecb5ccba3c08db4a7d5b5ef0225e54323b4ad429686dca5aec6dd78c3af57
+- 2026-11-18 19:50: 2026-11-18 19:50 fila de merges: lote 2 parado por timeout de 30 s no pg em projetor-businessmap.pg.test.ts (fora do lote); fila454: isolado e, se passar, mescla.
