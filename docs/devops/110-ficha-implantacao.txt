@@ -42,7 +42,7 @@ VARIÁVEIS (valor literal ou origem; nunca valor de credencial)
 - ACELERATO_MYSQL_TLS_CERT_PEM: dono fornece, entra como variável (conteúdo do PEM); TLS_CERT_FILE não é usada — só no job Acelerato
 - ELASTIC_APM_*: DevOps fornece, valores no cofre
 - API_UPSTREAM (web): endereço da API com esquema, padrão http://api:3000 na imagem; o DevOps define por ambiente (ConfigMap); usado no proxy_pass do nginx do front (docs/devops/110-lote5-imagem.md, seção 3)
-- APONTAMENTO_HOSTS (api): nomes aceitos pela aba Apontamento, separados por vírgula, sem esquema, porta nem curinga; comparação exata de Host e Origin (P-110-27); não é segredo; por ambiente: homolog = metricas-dspd.homol.redeunifique.com.br; produção = a definir pelo dono (pendência)
+- APONTAMENTO_HOSTS (api): nomes aceitos pela aba Apontamento, separados por vírgula, sem esquema, porta nem curinga; comparação exata de Host e Origin (P-110-27); não é segredo; por ambiente: homolog = metricas-dspd.homol.redeunifique.com.br; produção = metricas-dspd.prd.redeunifique.com.br (P-110-28)
 - VITE_FONTE (build do front): api em homolog e prod (homologação não é mais fictícia)
 - VITE_API_BASE (build do front): /api (mesma origem)
 
@@ -55,7 +55,7 @@ BANCO
 - ref-sync-sle: roda no preparo de cada versão, junto das referências do BusinessMap (depois do ref-sync-businessmap, antes do ref-sync-ac), e não no cron semanal: o prazo só muda com o JSON da imagem (docs/architecture/110-ref-sync-sle.md); sem credencial de fonte, papel dspd_ref; comando "node --import tsx src/entradas/ref-sync-sle.ts"
 
 EXPOSIÇÃO
-- interno (rede corporativa) — hostnames: homologação metricas-dspd.homol.redeunifique.com.br (real); produção a definir pelo dono (pendência) — autenticação: nenhuma por enquanto, só rede interna (SSO fica para depois)
+- interno (rede corporativa) — hostnames: homologação metricas-dspd.homol.redeunifique.com.br (real); produção metricas-dspd.prd.redeunifique.com.br (P-110-28) — autenticação: nenhuma por enquanto, só rede interna (SSO fica para depois)
 - Não públicos: /api/v1/apontamento*; /health/* só para a plataforma
 - Particularidades: nenhuma (sem WebSocket nem upload); a web repassa /api e /health à api mantendo o cabeçalho Host; o proxy do DevOps também repassa o Host original (sem isso a aba Apontamento recusa com 421, P-110-27)
 - Saídas: BusinessMap (HTTPS 443, homolog e prod); MySQL do Acelerato (tabela MySQL, ADR 0023, só leitura, host e porta do dono, TLS fixado por impressão, homolog e prod); PostgreSQL da empresa; servidor APM
@@ -68,12 +68,11 @@ PONTOS PARA O DEVOPS
 - Front-end em protheus/metricas-dspd-frontend
 - Pipeline do front baixa a imagem da API do registry do GitDev para os testes e2e (Testcontainers)
 - Pipeline roda primeiro sem testes; os testes entram na etapa seguinte
-- Sem cliente externo, app móvel, allowlist de IP nem prefixo de caminho; hostname de homologação publicado (metricas-dspd.homol.redeunifique.com.br), o de produção a definir pelo dono
+- Sem cliente externo, app móvel, allowlist de IP nem prefixo de caminho; hostnames publicados: homologação metricas-dspd.homol.redeunifique.com.br e produção metricas-dspd.prd.redeunifique.com.br (P-110-28)
 - Agentes APM ativos só com ELASTIC_APM_SERVER_URL; sem corpo de requisição
 
 PENDÊNCIAS
 - Imagem do back-end ainda executa TypeScript por tsx, sem HEALTHCHECK e com base sem digest (lote 5)
-- Hostname de produção a definir pelo dono (entra no APONTAMENTO_HOSTS de produção)
 - nginx do front com upstream fixo e como root: lote 5 troca por API_UPSTREAM e porta 8080 sem root; confirmar na imagem publicada
 - vm-preparar ainda encadeia migração, referências e reprojeções, com trava manual DSPD_BACKUP_CONFIRMADO (lote 3)
 - Agregador das referências e contrato dos jobs (idempotência, SIGTERM, saída diferente de zero) por provar (lote 3)
