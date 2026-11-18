@@ -776,6 +776,7 @@
 - E7.611 (devops-engineer): runs-on do ci.yml e do homolog.yml para [self-hosted, metricas], mudança mínima (ordem do dono, sem gasto).
 - E7.612 (devops-engineer): opção C do dono, comandos para bloquear a leitura dos segredos onde estão (configuração do Claude do dono).
 - E7.613 (devops-engineer): runner próprio corrigido (A1 a A3 e recomendados da segurança), desenho e script para o assistente aplicar.
+- E7.614 (qa-engineer): T15, e2e atualizado para a métrica nova (5 falhas da prova local), só edição, sem rodar pnpm.
 
 ## Decisões
 
@@ -2275,3 +2276,4 @@ DECISÃO DO DONO (2026-11-17 20:26): Confirma o recibo das 7 ordens de 17/11 à 
 - 2026-11-17 21:05: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-68.md e5a3b7d94308cf2b06a18dc885f5c85607c90e29196b8b1965220bf803364050
 - 2026-11-17 21:07: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-69.md 4d5c08667c22ab390c308b8b2a9d9a1c0fe3cf0bb8878d39189c6a7fb876a66f
 - 2026-11-17 21:09: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-70.md e802fc7052b8bbfa2a9c8a1b5e92161f2c783056b003f518ef3596e3120cb086
+- 2026-11-17 21:13: brief selado docs/briefs/105-melhorias-15-11-qa-engineer-151.md a500da15a487c34bcaf4a0e2e6751e8ec3985a86ee49f117aeff88dd40e0cb7f
