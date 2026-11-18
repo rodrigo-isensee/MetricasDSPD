@@ -69,8 +69,11 @@ Também em `coleta.env`. Só leitura, e o certificado do servidor é obrigatóri
 | `ACELERATO_MYSQL_HOST`, `_PORT`, `_DATABASE` | Onde está o banco do Acelerato | Sim | `.env.example` |
 | `ACELERATO_MYSQL_USER`, `_PASSWORD` | Conta de leitura | Sim | `.env.example` |
 | `ACELERATO_MYSQL_TLS_SHA256` | Impressão digital do certificado do servidor | Sim | `.env.example` |
-| `ACELERATO_MYSQL_TLS_CERT_FILE` | Caminho do certificado (`/segredos/acelerato.pem` no Docker) | Sim | `.env.example` |
+| `ACELERATO_MYSQL_TLS_CERT_FILE` | Caminho do certificado (`/segredos/acelerato.pem` no Docker) | Uma das duas (abaixo) | `.env.example` |
+| `ACELERATO_MYSQL_TLS_CERT_PEM` | Conteúdo PEM do certificado, mantido em memória (sem arquivo no disco) | Uma das duas (abaixo) | `.env.example` |
 | `ACELERATO_MYSQL_MAX_EXEC_MS`, `_MARGEM_HORAS` | Tempo máximo (120000) e margem de releitura (24) | Não | `.env.example` |
+
+Certificado (nota de 2026-11-18, pedido 110, ADR 0023 §3): defina exatamente uma fonte, `_TLS_CERT_FILE` (arquivo, desenvolvimento local) ou `_TLS_CERT_PEM` (conteúdo, produção); nenhuma ou as duas recusam a partida. A impressão `_TLS_SHA256` é obrigatória e continua a autoridade.
 
 ### 1.5 Do servidor (não vêm de `.env.example`)
 

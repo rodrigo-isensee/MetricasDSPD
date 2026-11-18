@@ -1,5 +1,5 @@
 import { pino } from 'pino';
-import { carregarConfigColetaAcelerato, coletarAcelerato, ErroColeta, prepararTls, projetarAcelerato } from '../modulos/acelerato/index.js';
+import { carregarConfigColetaAcelerato, coletarAcelerato, ErroColeta, prepararTlsDaConfig, projetarAcelerato } from '../modulos/acelerato/index.js';
 import { categoriaDoErro, ErroConfiguracao } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
@@ -19,7 +19,7 @@ let pool: ReturnType<typeof criarPool> | undefined;
 try {
   const { worker, config } = carregarConfigColetaAcelerato();
   const S = montarEsquemas(worker.DSPD_SCHEMA_PREFIXO);
-  const tls = prepararTls(config.tlsSha256, config.tlsCertFile);
+  const tls = prepararTlsDaConfig(config.tlsSha256, config);
   const log = pino(opcoesLog(worker.LOG_LEVEL));
   pool = criarPool(worker.PG_COLETOR_URL, { statementTimeoutMs: 60_000, log: (msg, ctx) => log.warn(ctx, msg) });
   const r = await coletarAcelerato({

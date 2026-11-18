@@ -25,6 +25,30 @@ export function impressaoDoPem(pem: string): string {
 
 export type TlsPreparado = { pem: string; impressao: string };
 
+/** PEM vindo de variável de ambiente: aceita `\n` literal (painéis de segredo que não guardam quebra de linha) e apara as pontas. */
+export function normalizarPemDeVariavel(valor: string): string {
+  return `${valor.replaceAll('\\n', '\n').trim()}\n`;
+}
+
+/** Fonte do certificado: caminho de arquivo (desenvolvimento local) OU conteúdo PEM (variável de ambiente; produção). */
+export type FonteCertificado = { tlsCertFile?: string; tlsCertPem?: string };
+
+/**
+ * Na partida, pela fonte configurada: conteúdo PEM (se presente) ou caminho de arquivo. Mesmas recusas de
+ * `prepararTls`; nunca ecoa o conteúdo do PEM.
+ */
+export function prepararTlsDaConfig(
+  impressaoFixada: string, fonte: FonteCertificado, ler?: (caminho: string) => string,
+): TlsPreparado {
+  if (fonte.tlsCertPem !== undefined) {
+    const pem = normalizarPemDeVariavel(fonte.tlsCertPem);
+    if (impressaoDoPem(pem) !== impressaoFixada) throw new ErroColeta('tls-impressao-diferente');
+    return { pem, impressao: impressaoFixada };
+  }
+  if (fonte.tlsCertFile === undefined) throw new ErroColeta('tls-configuracao');
+  return prepararTls(impressaoFixada, fonte.tlsCertFile, ler);
+}
+
 /**
  * Na partida: lê o PEM, calcula a impressão e RECUSA se não for igual à fixada. A impressão é a autoridade; o arquivo
  * sozinho não muda a confiança. Nunca ecoa o conteúdo do arquivo nem o valor das impressões.
