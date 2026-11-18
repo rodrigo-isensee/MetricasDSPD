@@ -246,8 +246,11 @@ gw="$(ip route | awk '/^default/{print $3; exit}')"
 alvos=("$gw:22" 10.0.0.1:80)
 if [ "${1:-}" = amplo ]; then
   alvos+=("$gw:80" 172.16.0.1:80 192.168.0.1:80 169.254.169.254:80 100.64.0.1:80 \
-          198.18.0.1:80 240.0.0.1:80 224.0.0.1:80)   # 198.18/15 e 240/4 (A14); 0.0.0.0/8 so por regra, ver nota
+          198.18.0.1:80 240.0.0.1:80)   # 198.18/15 e 240/4 (A14); 0.0.0.0/8 e 224.0.0.0/4 so por regra, ver nota
 fi
+# Nota (E1.20): 0.0.0.0/8 e 224.0.0.0/4 ficam provados pela regra do runner-rede.sh (BLOQ + iptables -C, A15), nao aqui:
+# o kernel recusa localmente o connect() TCP para esses destinos (multicast: errno 101, curl rc 7 em 0 ms), sem pacote
+# sair, entao o DROP nunca seria exercitado e o timeout (rc 28) nunca viria. Todos os alvos acima continuam exigindo rc 28.
 d="$(mktemp -d)"
 for a in "${alvos[@]}"; do
   ( curl -s -m 3 -o /dev/null "http://$a"; echo $? >"$d/${a//[:.]/_}" ) &
@@ -290,6 +293,13 @@ for r in $BLOQ; do iptables -A METRICAS-CI -d "$r" -j DROP; done      # saida pa
 iptables -A METRICAS-CI-IN -j DROP                                    # servicos do proprio host (gateway)
 iptables -C DOCKER-USER -s "$SUB" -j METRICAS-CI 2>/dev/null || iptables -I DOCKER-USER 1 -s "$SUB" -j METRICAS-CI
 iptables -C INPUT -s "$SUB" -j METRICAS-CI-IN 2>/dev/null || iptables -I INPUT 1 -s "$SUB" -j METRICAS-CI-IN
+# A15: confere cada faixa do BLOQ/BLOQ_EXTRA e os ganchos antes de criar a marca; faltando algo, sai com erro e sem marca
+falta=0
+for r in $BLOQ; do iptables -C METRICAS-CI -d "$r" -j DROP 2>/dev/null || { echo "falta DROP para $r" >&2; falta=1; }; done
+iptables -C METRICAS-CI-IN -j DROP 2>/dev/null || { echo 'falta DROP em METRICAS-CI-IN' >&2; falta=1; }
+iptables -C DOCKER-USER -s "$SUB" -j METRICAS-CI 2>/dev/null || { echo 'falta gancho DOCKER-USER' >&2; falta=1; }
+iptables -C INPUT -s "$SUB" -j METRICAS-CI-IN 2>/dev/null || { echo 'falta gancho INPUT' >&2; falta=1; }
+[ "$falta" = 0 ] || { rm -f /run/metricas-ci.ok; echo 'regras incompletas: marca NAO criada' >&2; exit 1; }
 touch /run/metricas-ci.ok
 echo 'rede metricas-ci pronta'
 ```
