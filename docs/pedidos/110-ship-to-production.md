@@ -118,6 +118,7 @@ PERGUNTA AO DONO (2026-11-18 14:13): fila385-ASSISTENTE-k420-bloqueio → "P-110
 DECISÃO DO DONO (2026-11-18 14:15): P-110-18: até o DevOps acertar o pipeline de MR, mesclar quando o pipeline de MR for exatamente o caso failed sem nenhum job e sem erro de YAML (conferido a cada MR) e a suíte local verde estiver anexada ao MR; pedir ao DevOps um job ou regra para MR → "A" · atributos: confere=rapido; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:16): P-110-19: para instalar os pacotes do registro do GitDev, usar só durante o install o token que o glab do dono já guarda (variável de ambiente no momento do comando, nunca em arquivo do repositório nem em mensagem) → "B" · atributos: confere=rapido; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:17): P-110-15 corrigida: endereços internos metricasdspd.prod (produção) e metricasdspd.hml (homologação), com D → "A" · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 14:17): P-110-20 (pergunta 6 da ficha): a homologação na VM roda com coleta real desde o início (fase 2 do docs/devops/110-homologacao-vm.md), com banco separado do DBA e senhas diferentes das da produção → "B" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
