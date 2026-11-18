@@ -121,6 +121,8 @@
 - E2.108 (tech-lead): encurtar os achados A5 e A7 de docs/reviews/110-gitdev-e-claude.md para até 300 caracteres, sem mudar o sentido, na branch do K-425.
 - E2.109 (tech-lead): review da F6 do lote 3 (feature/110-lote3-f6-fuso, 28c8b7e8).
 - E2.110 (qa-engineer): QA da F6 do lote 3 no mesmo head.
+- E2.111 (node-backend): APM atualizado com a develop (7d7a5981): resolver os conflitos em .env.example (variáveis do lote 1 e do APM juntas) e docker-compose.prod.yml (sem o serviço worker, que saiu da produção, e com o --import do APM nos serviços que ficam).
+- E2.112 (node-backend): fatia F5 do lote 3 (K-422): server/src/entradas/worker.ts e server/tests/worker-fontes.test.ts, como em docs/architecture/110-lote3-jobs.md.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -385,3 +387,7 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:17: brief selado docs/briefs/110-ship-to-production-qa-engineer-17.md b203f7e18f968bd88492cd91c21d57ae713443dd9a673d546e13453d13183d10
 - 2026-11-18 18:18: 2026-11-18 18:18 fila de merges: worker mesclado na develop (!12, P-110-18, pronto rc 0, pg 362). F5 do lote 3 liberada.
 - 2026-11-18 18:18: 2026-11-18 18:18 fila de merges: APM parado por mudança local em docs/pedidos/110 que é do checkout do quadro do Jarvis, não da worktree 110-l5-apm (limpa); fila438 libera a retomada.
+- 2026-11-18 18:19: 2026-11-18 18:19 E2.110: QA da F6 aprovado no 28c8b7e8 (26 testes nos três TZ; fronteiras da meia-noite e do fim do horário de verão; mutante com hora local do processo cai).
+- 2026-11-18 18:20: 2026-11-18 18:20 E2.109: review da F6 aprovado (A1 nome do teste ainda diz de 2019 a 2026, A2 nome da branch no desenho; recomendados). F6 para a develop (fila439). APM com conflito em .env.example e docker-compose.prod.yml contra a develop 7d7a5981: E2.111 ao node-backend. F5 (E2.112) na worktree 110-l3-f5.
+- 2026-11-18 18:20: brief selado docs/briefs/110-ship-to-production-node-backend-22.md d8bb4d38bd2e1deefcd0bfe829afc65eca102d63608dac563fd7c3111bb8567d
+- 2026-11-18 18:20: brief selado docs/briefs/110-ship-to-production-node-backend-23.md f3f4ba8d8308598f433889fc83d938b3a4ae6fcb892d9e9843781c5becd3f027
