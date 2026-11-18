@@ -40,6 +40,7 @@
 - E1.25 (security-engineer): o dono tornou o repositório público (18/11 manhã); decidir se as vagas próprias continuam (fork PR em runner próprio) ou se o CI volta ao ubuntu-latest, grátis em repositório público.
 - E1.26 (devops-engineer): parecer do #555 (volta ao ubuntu-latest), conferir que os 5 arquivos ficam idênticos ao estado antes do 107.
 - E1.27 (security-engineer): parecer de segurança do #555, no mesmo head.
+- E1.28 (tech-lead): review do #555, no mesmo head.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -91,3 +92,5 @@ DECISÃO DO DONO (2026-11-18 08:46): pelo assistente do app, P-107-PUBLICO = A: 
 - 2026-11-18 08:36: O dono tornou o repositório público de novo para acelerar (mensagem: tornei o repositorio publico de novo paara acelerar).
 - 2026-11-18 08:36: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-6.md 1dd1e2ad593c172d8c3da580b2d97b1ca02edea63609f162c29d1792b508a2a3
 - 2026-11-18 08:46: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-8.md 05e12ba780102ef0f5b38f2e5ca8951696bb4f703506489bf5db4ec2c34ea56f
+- 2026-11-18 08:49: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-7.md a9156cfd2bc27a9754e27ffb651eb9bce16991b6cb40879a015413e7e0fb2285
+- 2026-11-18 08:57: brief selado docs/briefs/107-ci-sem-gasto-tech-lead-3.md 3af10703cb6701b1483cbcca83e53f9e796b72624b6ad0d7161d24e93f4f9c4b
