@@ -771,6 +771,7 @@
 - E7.606 (security-engineer): revalidação de segurança do plano da pasta única.
 - E7.607 (devops-engineer): volta 2 do plano da pasta única (A8 .env* das cópias, A9 nada fora da proteção nos clones, A10 sandbox ligado para toda sessão; A11 e A12).
 - E7.608 (security-engineer): revalidação 2 do plano da pasta única.
+- E7.609 (devops-engineer): comandos prontos do cofre único das senhas (opção A recomendada ao dono; A13 a A16 da segurança).
 
 ## Decisões
 
@@ -2265,3 +2266,4 @@ DECISÃO DO DONO (2026-11-17 20:26): Confirma o recibo das 7 ordens de 17/11 à 
 - 2026-11-17 20:41: brief selado docs/briefs/105-melhorias-15-11-security-engineer-57.md 04e6da2ca506ca3fa703bb577b9892d4d2e7c5c38c5c94d0ed19feb3e52b124a
 - 2026-11-17 20:49: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-66.md 70e52087df1e416ce82576a21949a7d88671b7945d5efa349720d6c3aed0b412
 - 2026-11-17 20:52: brief selado docs/briefs/105-melhorias-15-11-security-engineer-58.md 3c17bdcc1e7712425393de394c9880c7a3163a31d1f69a085ab8fb59e8d18bc8
+- 2026-11-17 21:01: brief selado docs/briefs/105-melhorias-15-11-devops-engineer-67.md f428057c855cff47278c1ef09c5246386a44597274f3ef03c73566c562e1992c
