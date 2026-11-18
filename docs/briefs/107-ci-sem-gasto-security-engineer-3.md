@@ -1,0 +1,58 @@
+Agente destino: forge:security-engineer
+Pedido: 107-ci-sem-gasto
+Tipo: codigo
+Branch: docs/jarvis-2026-10-23   Base: develop   Base-sha: ae009a75d4383c3d6c9a8ba4851f9b5b2ba5dbb8
+Etapa: codigo   Cobre: E1.20
+
+## Objetivo
+Decidir o falso positivo do multicast na sonda do runner v2.
+
+## Entregar
+- "E1.20 (security-engineer): decisão do falso positivo do multicast na sonda do runner v2 (A ou B)." (E1.20)
+- (E1.20, E8) (E1) (E2) (E3) (E4) (E5) (E6) (E7) nada aqui. Leia /home/rodrigoisensee/pedidos-assistente/fila293-ASSISTENTE-sonda-v2.txt e a saída ~/.metricas-runner-prova/sonda-0209.txt: a sonda deu 26 ok e 1 falha (224.0.0.1:80 com rc 7 em 0 ms, recusa local do kernel para TCP multicast). Escolha A (aceitar rc 7 em menos de 50 ms só para 224.0.0.0/4) ou B (tirar 224.0.0.1:80 da lista TCP e provar o 224/4 pela regra, como o 0.0.0.0/8), ou outra, com o motivo, numa seção nova de docs/security/107-runner-proprio.md (Write, sem commit). Só leitura dentro da proteção, sem docker, sem dangerouslyDisableSandbox, sem ler token nem .env. Sem commit.
+- arquivos: docs/security/
+
+## Ler
+- comece por `forge-check proximo 107-ci-sem-gasto` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
+- docs/pedidos/107-ci-sem-gasto.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
+
+## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
+- decisões: pedido 107-ci-sem-gasto até f33c38fa281da081b952b03e3de26e1e59361384adf8f3502e0062000f8bd53a (2 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/107-ci-sem-gasto.md; valem todas, leia-as nas fontes)
+- Erro recorrente deste destino (forge-check, 30 dias): forma em 6 entregas · evita: envie a saída de `forge-check brief mensagem` (cabeçalho, caminho e hash; R-BRIEF)
+- Erro recorrente deste destino (forge-check, 30 dias): base em 4 entregas · evita: gere o brief de novo com `--branch`, para o Base-sha real (BRIEF-BASE-ATUAL)
+- Erro recorrente deste destino (forge-check, 30 dias): escopo em 2 entregas · evita: cada item do Entregar cita a etapa `(E<n>)` do pedido; só corta com a marca de corte (R-BRIEF, R-DECISAO)
+
+## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
+- "E1.1"
+- "E1.5"
+- "E1.6"
+- "E1.8"
+- "E1.9"
+- "E1.10"
+- "E1.11"
+- "E1.12"
+- "E1.13"
+- "E1.14"
+- "E1.15"
+- "E1.16"
+- "E1.17"
+- "E1.18"
+- "E1.19"
+
+## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
+
+## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
+- PQ-1 (arquivo): `test -e docs/security/107-runner-proprio.md`
+
+## Formas aceitas pelos hooks (copie, não reescreva)
+- commit com mensagem de uma linha: `git commit -m 'tipo(escopo): descrição'`
+- commit com mensagem em heredoc (só <<'EOF' exato):
+```
+git commit -m "$(cat <<'EOF'
+tipo(escopo): descrição
+EOF
+)"
+```
+
+## Relatório
+Até 8 linhas, resultado real; depois o bloco `Provas:`, uma linha por `PQ-n` com a saída copiada da ferramenta, ou "não cumprido" e o motivo. Última linha: `Melhoria vista:` com o problema e a evidência, ou `nenhuma` (`R-DECISAO`).

@@ -31,6 +31,7 @@
 - E1.17 (tech-lead): revalidação do review do runs-on próprio.
 - E1.18 (devops-engineer): revalidação do devops do runs-on próprio.
 - E1.19 (security-engineer): revalidação da segurança do runs-on próprio.
+- E1.20 (security-engineer): decisão do falso positivo do multicast na sonda do runner v2 (A ou B).
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -64,3 +65,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 - 2026-11-17 21:44: Revalidação do runs-on próprio: review e devops aprovaram; segurança aprovou o diff e mantém A1 (runner v2 sem sonda nem prova do JIT, depende do sudo do dono) como condição do merge. Commit, push e PR pedidos ao assistente (fila284), sem merge.
 - 2026-11-17 21:46: PR #551 aberto pelo assistente (ci/107-runs-on-proprio, head 3bd8fcc7), rótulo afrouxa-regra com a frase do dono em comentário; sem merge até o sudo do dono, a sonda, a prova do JIT, a segurança e o CI verde nos runners próprios.
 - 2026-11-18 02:10: Dono: 'rodei o comando' (sudo ./runner-rede.sh); marca /run/metricas-ci.ok de 18/11 02:08. Assistente segue com a sonda e a prova do JIT (fila292); depois a segurança reconfere e o #551 roda nos runners próprios.
+- 2026-11-18 02:11: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-3.md 0e6b37f8f781a7a4345ecb40b863d73336912b514e034356fe51b82d361ca6b5
