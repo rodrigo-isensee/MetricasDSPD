@@ -37,6 +37,7 @@
 - E1.22 (devops-engineer): delta de devops do #551 no head novo (format do artefatos.test.ts e --workers=3 no test:chromium do ci.yml e do homolog.yml, contra o OOM do e2e nas vagas de 4 GB).
 - E1.23 (security-engineer): delta de segurança do #551 no mesmo head, em paralelo ao E1.22.
 - E1.24 (devops-engineer): K-418, diagnóstico e proposta para o SIS-INV-03 e o IF-I05 sensíveis à carga das vagas (só leitura e parecer).
+- E1.25 (security-engineer): o dono tornou o repositório público (18/11 manhã); decidir se as vagas próprias continuam (fork PR em runner próprio) ou se o CI volta ao ubuntu-latest, grátis em repositório público.
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -82,3 +83,5 @@ DECISÃO DO DONO (2026-11-18 05:29): P-107-IMAGEM, pelo assistente do app: aceit
 - 2026-11-18 05:07: E1.24 entregue (devops-engineer-7): causa do K-418 é o teto padrão de 30 s por teste; correção proposta, sem tirar asserção: test.setTimeout(180_000) no SIS-INV-03 e 90_000 no IF-I05 e IF-I06 (dono qa-engineer); review e QA, sem gatilho de segurança. Implementação espera pasta de trabalho livre (item 6 da lista do dono).
 - 2026-11-18 05:25: CI do #551 (run 44259290497, head ac35e6ce, com o #550 dentro) todo verde nas vagas próprias, exceto imagem: não iniciou pela cobrança (0 passos, 2 s, anotação de pagamento). Pronto para o merge na develop; espera só a resposta do dono à P-107-IMAGEM.
 - 2026-11-18 05:28: #551 mesclado na develop pelo assistente (a597ef39, squash, leva o #550). Daqui em diante o CI dos PRs roda nas vagas próprias. A fila segue um por vez.
+- 2026-11-18 08:36: O dono tornou o repositório público de novo para acelerar (mensagem: tornei o repositorio publico de novo paara acelerar).
+- 2026-11-18 08:36: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-6.md 1dd1e2ad593c172d8c3da580b2d97b1ca02edea63609f162c29d1792b508a2a3
