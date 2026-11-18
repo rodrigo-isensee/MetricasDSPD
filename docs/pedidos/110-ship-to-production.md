@@ -467,3 +467,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:32: 2026-11-18 20:32 fila de merges: APM mesclado na develop (!19, 258ad0bd, P-110-18, pronto rc 0, pg 362). F0 do lote 3 e lote 5a liberados (worktrees da fila450).
 - 2026-11-18 20:33: brief selado docs/briefs/110-ship-to-production-node-backend-27.md b5793bd26a1885c0734fde6d5ed17d94a72805b827dee5eb4ae39bf2ef769a95
 - 2026-11-18 20:33: brief selado docs/briefs/110-ship-to-production-devops-engineer-22.md 95300e7a89da12b95124d60c251cb064c4f9d0753a6d02ce6e12108aff48c538
+- 2026-11-18 20:34: 2026-11-18 20:34 F0 (E2.128) e lote 5a (E2.129) disparados nas worktrees 110-l3-f0 e 110-l5a (base 258ad0bd; push das branches vazias falhou por rede do WSL na 2244). A fila do assistente pulou F5 e marco zero como já mesclados, sem registro de MR: fila463 e fila464 pedem a conferência por merge-base.
