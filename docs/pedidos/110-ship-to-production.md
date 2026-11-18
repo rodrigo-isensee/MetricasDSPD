@@ -130,3 +130,4 @@ PERGUNTA AO DONO (2026-11-18 13:29): ordem do dono de focar no ambiente de homol
 - 2026-11-18 13:22: brief selado docs/briefs/110-ship-to-production-security-engineer-6.md eabc563d7028178841a8f652cb871ee706ed5098cc15efab67307856efa202a7
 - 2026-11-18 13:24: brief selado docs/briefs/110-ship-to-production-node-backend-11.md 8aeb1724d88e9c7f9501557a80b12a5c46f9ce0ca58c0cebb054f1e9916b51ec
 - 2026-11-18 13:29: brief selado docs/briefs/110-ship-to-production-devops-engineer-7.md 5d204506cbb7464851b7e3f7ddf0cb9d4423fabecd8d5ea20c6abc7920227d42
+- 2026-11-18 13:30: brief selado docs/briefs/110-ship-to-production-node-backend-12.md 2b64a615dc7cd12a07b63c6729c80f3b7ba2feda64b0165076f40eb420747194
