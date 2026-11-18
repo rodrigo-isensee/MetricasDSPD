@@ -437,3 +437,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 19:38: 2026-11-18 19:38 fila440: páginas PV1 e TENDENCIA_SUST regeneradas (4+, 28-); pronto rc 0; feature/110-marco-zero-criterio = 78fee612. Portões E2.113 e E2.114 no 78fee612.
 - 2026-11-18 19:38: 2026-11-18 19:38 dono: "A 6 o dev ops já fez tudo" (DevOps publicou as homolog do back e do front, cadastrou APONTAMENTO_HOSTS e ajustou a porta 8080 e o API_UPSTREAM do front).
 - 2026-11-18 19:39: brief selado docs/briefs/110-ship-to-production-react-frontend-5.md 1e3199127cca234627e2992021aed90bf99e9dbff6ffcdd5ba8e34fa14037903
+- 2026-11-18 19:39: brief selado docs/briefs/110-ship-to-production-software-architect-11.md 5afbc0fa306a9d879ada0e0f594254f91143fe85809afd29ec875b1cc3367aac
