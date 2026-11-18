@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { hojeEmBrasilia } from '../data.js';
 
 /** Arquivo que `scripts/db-backup.sh` grava (só depois de verificar o dump) com a data do último backup bom, em Brasília. */
 export const ARQUIVO_BACKUP_OK = 'ultimo-backup-ok';
 
-/** Data civil (AAAA-MM-DD) em America/Sao_Paulo: o "dia" do backup é o de Brasília, não o UTC. */
-export const hojeEmBrasilia = (agora: Date): string =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(agora);
+// O "dia" do backup é o de Brasília, não o UTC (função em `plataforma/data.ts`, reexportada aqui).
+export { hojeEmBrasilia };
 
 export type EntradaTravaDown = {
   comando: string;
