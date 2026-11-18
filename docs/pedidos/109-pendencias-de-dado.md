@@ -23,6 +23,7 @@
 - E1.7 (agile-coach): conciliar a coluna Pronto para fazer do KANBAN.md com a develop (cartões já mesclados saem para Pronto com o PR; os de fato abertos ficam, com dependência e prioridade para métricas operacionais, Acelerato e Apontamento).
 - E1.8 (react-frontend): K-416 pela medida (fila296): o índice de seções fica abaixo do cabeçalho fixo (sticky com top igual à altura do cabeçalho, ou outra forma que tire o índice da área coberta); descarta o diff de palpite.
 - E1.9 (tech-lead): review do K-416 corrigido (diff sem commit na 092), em paralelo à medida local.
+- E1.10 (react-frontend): volta 1 do K-416 com o A1 do review r2 (a folga de rolagem soma a altura do índice fixo, variável --h-indice; foco não fica coberto) e o A2 e o A3.
 
 ## Fora do escopo
 
