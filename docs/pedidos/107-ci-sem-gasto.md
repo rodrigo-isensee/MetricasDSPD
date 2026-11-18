@@ -13,6 +13,7 @@
 - E5. Estimativa de minutos por dia antes e depois (base: medição de 17/11 em docs/devops/105-k405-diagnostico.md, seção 6) · `técnico`
 - E6. Os recomendados dos portões do CI econômico (A1 falha aberta no passo p, A2 base do push na develop, A3 praticas §10) · `técnico`
 - E7. K-405 reduzido: só o passo "Medir o runner" e o maxWorkers por ambiente, sem separar o web, para não aumentar minutos · `técnico`
+- E8. Runner próprio sem custo e isolado (decisão do dono "Monte"; segurança: docs/security/107-runner-proprio.md) · `confirmado`
 
 ## Etapas
 - E1.1 (devops-engineer): completar a ci/105-ci-economia (já aprovada nos 4 portões no 06aecfda) com E3, E4 e E6 e a estimativa E5, só localmente (sem push até a cota voltar).
@@ -21,6 +22,7 @@
 - E1.7 (tech-lead) ∥ E1.8 (devops-engineer): revalidação do K-405 reduzido.
 - E1.9 (assistente do app, quando a cota voltar): o CI econômico entra primeiro, com o rótulo afrouxa-regra do dono.
 - E1.10 (devops-engineer): cartão do A2 da segurança: homolog-aprovada do hotfix exige o job build em sucesso (tools/homolog/src/aprovacao.ts:145).
+- E1.11 (devops-engineer): runner v2, ajustes A10 a A14 da revalidação de segurança e ordem de aplicação para o assistente (remover v1, aplicar v2, sonda, job de prova).
 
 ## Fora do escopo
 - Pagar, regularizar a cobrança ou subir o limite de gasto do GitHub (decisão do dono: "voce nao deve fazer nada que gasta dinheiro") · `confirmado`
@@ -40,3 +42,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono). Branches já existentes: ci/105-ci-economia (7e404e5f, 4 portões aprovados), ci/105-k405-diagnostico (#549, segurado).
 - 2026-11-17 21:07: Segurança reprovou o runner próprio (docs/security/107-runner-proprio.md): A1 dind --privileged (job vira root na VM, alcança token do gh, ssh, .env, banco), A2 runner não efêmero (credenciais legíveis, sequestro), A3 API do Docker em 0.0.0.0:2375 sem TLS. Pedido ao assistente parar os 6 contêineres já (fila274); runs-on (091, 20 linhas trocadas, sem commit) espera o runner corrigido e revalidado.
+- 2026-11-17 21:22: brief selado docs/briefs/107-ci-sem-gasto-devops-engineer-1.md f42d5c75c27ec60bab3cef6b639400e83eb90804df153e0d77c851182d740ed1
