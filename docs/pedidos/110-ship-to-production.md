@@ -109,6 +109,7 @@
 - E2.96 (tech-lead): delta do review do worker: o teste novo de server/tests/outbox-drenar.test.ts (282c69f7, sobre o merge da develop) que cobre o ramo processar ?? processarOutbox de drenar.ts.
 - E2.97 (tech-lead): review do K-426 do front, de d2c24572 (outro repositório) a f2ecd021 (outro repositório).
 - E2.98 (qa-engineer): QA do K-426 do front no mesmo intervalo.
+- E2.99 (software-architect): desenho do lote 3 (jobs e migração) pronto para implementar logo depois de worker e APM na develop: separar vm-preparar em migrar e preparo de uma vez por versão (com o ref-sync-sle), agregador ref-sync-tudo, contrato dos jobs (idempotência, SIGTERM, código de saída, marca d'água, fuso America/Sao_Paulo), proteção contra reprojeção com coleta ativa, K-422 (WORKER_FONTES e o consumidor do Acelerato) e as partes de servidor do K-423; arquivos por lote, testes e a ordem.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -175,6 +176,7 @@ PERGUNTA AO DONO (2026-11-18 16:48): P-110-29: a regra inviolável T2.6 manda ma
 DECISÃO DO DONO (2026-11-18 16:50): P-110-29 = A: 2026-11-19 é o marco zero do sistema para a T2.6: as mudanças de critério registradas antes dele (desenvolvimento) não geram mais o aviso 'Esta série atravessa uma mudança de critério'; o registro delas fica (nunca sobrescrever histórico); mudanças a partir de 2026-11-19 voltam a gerar o aviso. → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 17:12): P-110-30: o banco de homologação (separado da produção) já foi criado pelo DBA e as senhas estão no cofre; sai da lista de pendências do dono e da ficha. → "Pedir ao DBA o banco de homologação e cuidar das senhas no cofre.: isso ja esta certo o dba fez la" · atributos: confere=seguro; forge=0.47.4
 ORDEM DO DONO (2026-11-18 17:14): O-110-31: prioridade ao pedido 110 (ship-to-production do claude-dev) antes de qualquer outro trabalho; a fila antiga e o porte das entregas antigas para o front ficam para depois. Contexto: o dono informou que a produção já está sendo feita (DevOps). → "preciso acabar as mudancas do claude-dev antes"
+PERGUNTA AO DONO (2026-11-18 17:23): P-110-32: o pacote de gráficos do front tem 134 KB comprimido, acima do teto de 130 KB da ADR 0003 (estouro antigo, escondido por uma medição estreita). A) reduzir o pacote até caber em 130 KB (tarefa do time, sem mexer no teto); B) subir o teto para 135 KB com registro na ADR 0003 (recomendado: 4 KB é cerca de 3%, impacto de carregamento desprezível na rede interna, e libera o 110 sem retrabalho). → "(pergunta do Jarvis)"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -340,3 +342,5 @@ ORDEM DO DONO (2026-11-18 17:14): O-110-31: prioridade ao pedido 110 (ship-to-pr
 - 2026-11-18 17:18: 2026-11-18 17:18 fila423: K-426 commitado, feature/110-front-k426 = f2ecd021 (outro repositório); pronto do front rc 0, gate rc 0 (F8 127.32 KB). Portões E2.97 e E2.98.
 - 2026-11-18 17:18: brief selado docs/briefs/110-ship-to-production-tech-lead-21.md 24718e3920611c9931b13bfae7390ca528407cf671cfbb550adb74ec6881565c
 - 2026-11-18 17:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-15.md dfb45f1b66e998d8f85bf482584a4852a6a3ad2e49f9d9e4a27a364d3363292c
+- 2026-11-18 17:22: brief selado docs/briefs/110-ship-to-production-software-architect-9.md 0763b2a40bdf6138635237bcab3ee37a2f743b1e15c9389b6e2959eda5bfdfba
+- 2026-11-18 17:23: 2026-11-18 17:23 E2.97: review do K-426 reprovado: pela ADR 0003:34 o F8 é Recharts + components/charts, então o charts-* conta; F8 real 134.14 KB contra teto 130 (estouro já existia; o pronto do web/scripts/size.mjs também mede só graficos-*). A1 bloqueante vira decisão do dono (reduzir o chunk ou mudar o teto); A2 recomendado (regra BM x AC lê 372 arquivos sem pasta acelerato/businessmap).
