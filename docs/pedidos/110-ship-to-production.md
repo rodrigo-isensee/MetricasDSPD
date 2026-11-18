@@ -74,6 +74,9 @@
 - E2.60 (software-architect): ref-sync-sle.ts entra na rotina semanal das referências ou não (quarta pendência da ficha); recomendação com evidência.
 - E2.61 (devops-engineer): ficha com o link do front (develop do metricas-dspd-frontend) e o ref-sync-sle no preparo de cada versão (docs/architecture/110-ref-sync-sle.md); corrigir docs/devops/110-crons-coleta.md:95.
 - E2.62 (tech-lead): lote B da normalização do GitDev (docs/devops/110-gitdev-normalizar.md): docs de engenharia sem GitHub (fluxo-homologacao, README, guia-do-desenvolvedor, praticas, operacao-banco, ci-metricas) e o CLAUDE.md com o fluxo no GitDev e o Acelerato pela tabela MySQL (ADR 0023, decisão do dono), na worktree ~/MetricasDSPD-wt/110-docs.
+- E2.63 (tech-lead): review da raiz do front (301e0d56..0679f037).
+- E2.64 (qa-engineer): QA da raiz do front no mesmo intervalo.
+- E2.65 (security-engineer): segurança da raiz do front (.npmrc, .gitleaksignore, Dockerfile com segredo montado, dependências) no mesmo intervalo.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
