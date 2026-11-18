@@ -57,6 +57,10 @@
 - E2.43 (qa-engineer): delta do QA do APM no mesmo intervalo.
 - E2.44 (security-engineer): delta da segurança do APM no mesmo intervalo.
 - E2.45 (devops-engineer): devops do APM (classe C agora: Dockerfile e os dois compose com --import), no head 1a01ae22.
+- E2.46 (tech-lead): delta do review do worker (4805196d..e6b944cf).
+- E2.47 (qa-engineer): delta do QA do worker.
+- E2.48 (security-engineer): delta da segurança do worker.
+- E2.49 (devops-engineer): delta do devops do worker.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -150,3 +154,7 @@ DECISÃO DO DONO (2026-11-18 13:45): o pipeline do GitDev roda primeiro sem os t
 - 2026-11-18 13:42: brief selado docs/briefs/110-ship-to-production-qa-engineer-5.md c53000998f7ab6bfb57a81a84d59254c74f85652a48c75aea297c53911f4c256
 - 2026-11-18 13:42: brief selado docs/briefs/110-ship-to-production-security-engineer-7.md ffdee366d9c11ccc26662fe5f978cf4990645d58281d2c635cf355e67cc5aba7
 - 2026-11-18 13:42: brief selado docs/briefs/110-ship-to-production-devops-engineer-9.md 99a634169727b640d835cfd3081a2074448a42d7ed06813dc96b9be557658789
+- 2026-11-18 13:47: brief selado docs/briefs/110-ship-to-production-tech-lead-7.md 6db669921ab78267d8e79e2be4ab8f1be697bd69d5e2de3d2b0936eb14c26d92
+- 2026-11-18 13:47: brief selado docs/briefs/110-ship-to-production-qa-engineer-6.md b2dbbe11e9b264f8e1d3a6a798b035c4569a779078e9eeceea0af83a6493e712
+- 2026-11-18 13:47: brief selado docs/briefs/110-ship-to-production-security-engineer-8.md e37f387caf6bae4076279efd079bd1d272866e82027b29aeaabdaa450b69c614
+- 2026-11-18 13:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-10.md 1b173501a16081112f173d5aa61ee48b98a7a3c87c1f62d78be1ac15b931d388
