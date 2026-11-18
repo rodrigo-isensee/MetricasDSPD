@@ -86,6 +86,9 @@
 - E2.72 (devops-engineer): lote 5 do front (docs/devops/110-lote5-imagem.md, seções 2, 3, 4 e 6): template do nginx com API_UPSTREAM, nginx-unprivileged na 8080 por digest, HEALTHCHECK, .dockerignore e parecer de devops, na branch feature/110-front-lote5.
 - E2.73 (node-backend): APONTAMENTO_HOSTS (P-110-27): lista de nomes aceitos por ambiente, lida em runtime, comparação exata de Host e Origin, com testes e .env.example.
 - E2.74 (software-architect): revisão da ADR 0020 rev. 4 (R4-5) e da ADR 0018 (D-1) para a P-110-27.
+- E2.76 (tech-lead): review do lote 5 do front, de ca063160 (outro repositório) a 661b7bb6 (outro repositório).
+- E2.77 (qa-engineer): QA do lote 5 do front no mesmo intervalo.
+- E2.78 (security-engineer): segurança do lote 5 do front no mesmo intervalo.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -251,3 +254,7 @@ DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a ace
 - 2026-11-18 15:41: brief selado docs/briefs/110-ship-to-production-devops-engineer-18.md f819b32568454513090a629d7de274902cb09fb1fef8b08710248feb497d61d7
 - 2026-11-18 15:44: 2026-11-18 15:44 E2.75: ficha (homolog metricas-dspd.homol.redeunifique.com.br, APONTAMENTO_HOSTS, API_UPSTREAM, porta 8080 do front, Host original no proxy; hostname de produção pendente do dono) e 110-crons-coleta.md (APM por --import) atualizados. K-421 fica: os roteiros 104/105 só existem na branch docs/105-k411-roteiro-dono-texto, ainda não mesclada (fila394).
 - 2026-11-18 15:49: brief selado docs/briefs/110-ship-to-production-software-architect-7.md 3564caff6d38e07de6b3817ba4c494bf3d834fc6d42f20a7576a6c3cc4bcce34
+- 2026-11-18 15:53: brief selado docs/briefs/110-ship-to-production-tech-lead-16.md c7f0d1e35ce269bf79146f67b884fbcab8b5a59b1abde859dc3d3b7e95e8c1c4
+- 2026-11-18 15:53: brief selado docs/briefs/110-ship-to-production-qa-engineer-10.md b2a7808a6a881c169208fa805f677b41142900f523b36f07067da18fe45af8d6
+- 2026-11-18 15:53: brief selado docs/briefs/110-ship-to-production-security-engineer-11.md e6f864f8844e953f861cd291c3b67e8fa3f8ad2f654e6d63a824977b1e3a2a7e
+- 2026-11-18 15:53: 2026-11-18 15:53 fila408: lote 5 do front com digests e pronto verde, feature/110-front-lote5 = 661b7bb6 (outro repositório); imagem não construída no WSL (sem BuildKit), prova no pipeline. E2.74: ADR 0020 revisão 7 e ADR 0018 revisão 1 da D-1 sem commit na worktree 110-adr-hosts (R7-2 regra de validação a alinhar no review do E2.73; R7-4 recomendação à segurança).
