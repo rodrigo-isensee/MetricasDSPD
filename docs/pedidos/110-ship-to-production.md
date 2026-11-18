@@ -67,6 +67,7 @@
 - E2.53 (node-backend): volta 1 dos pacotes com os achados dos três portões: A1 bloqueante da segurança (publishConfig.registry do GitDev nos 3 package.json, sem token), A1 bloqueante do review e A4 da segurança (roteiro sem private), A2 (path do coletor no mock), A3 da segurança (prepack com build).
 - E2.54 (tech-lead): passo 4 da divisão: raiz nova do repositório do front-end (package.json com web e e2e, eslint, tsconfig base, prettier, .npmrc do registro do GitDev sem token, CLAUDE.md mínimo, .githooks, docker/web com contexto na raiz) na worktree do front, sobre a história filtrada.
 - E2.55 (devops-engineer): lote 6, ficha de implantação docs/implantacao.txt (nível 4 da skill ship-to-production), com as respostas do dono e a lista do que ainda falta.
+- E2.56 (devops-engineer): comandos dos jobs agendados de coleta real (BusinessMap e Acelerato) para o Kubernetes e para a VM provisória.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -107,6 +108,7 @@ DECISÃO DO DONO (2026-11-18 13:49): respostas à lista do DevOps: 1 os testes e
 ORDEM DO DONO (2026-11-18 13:54): pelo assistente do app: o 110-l3 (pacotes sem private) foi enviado sem a prova final (o pronto com os 3 testes da ADR 0020 não rodou nesta versão); os portões ainda precisam passar antes do merge → "envie os pacotes / salte a prova e envie agora"
 DECISÃO DO DONO (2026-11-18 13:55): a biblioteca continua publicada a partir do back-end (sem terceiro repositório); reconfirma a P-110-2 → "A" · atributos: confere=seguro; forge=0.47.4
 ORDEM DO DONO (2026-11-18 14:05): prioridade: subir o código do front-end para protheus/metricas-dspd-frontend antes do resto (passo 4 da divisão antes da publicação dos pacotes); depois terminar a ficha de implantação (lote 6) → "preciso que por primeiro suba o codigo do front end | ai termine a ficha de implantacao"
+ORDEM DO DONO (2026-11-18 14:06): comandos dos jobs agendados de coleta real (BusinessMap e Acelerato) para o Kubernetes (CronJob) e para a VM provisória, com horário, fuso, variáveis e comportamento em falha → "tambem crie os comandos para rodar os crons que buscam os dados reais do acelerato e do Bm"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -173,3 +175,4 @@ ORDEM DO DONO (2026-11-18 14:05): prioridade: subir o código do front-end para 
 - 2026-11-18 13:55: brief selado docs/briefs/110-ship-to-production-security-engineer-9.md 28b034841c3428a53224842695719142fae2cfd88c37776ef3a9aa8a35ea343a
 - 2026-11-18 14:01: brief selado docs/briefs/110-ship-to-production-node-backend-15.md 19bab7a3dc19edfe9e35457f357fb7bb49779aa261c6115e5f30985bb1fb504a
 - 2026-11-18 14:05: brief selado docs/briefs/110-ship-to-production-devops-engineer-11.md e317232ff7b5ca1383d719a12faac553b88b496ababc9d740626edd2b3a99e9b
+- 2026-11-18 14:06: Assistente com glab: o pipeline do DevOps só tem o job publish-homolog (publica os pacotes), não roda os nossos testes; só a main está protegida (develop e homolog não); merge_method=merge, squash opcional; registro npm = projeto 893. O Kleberson mesclou feature/110-l3-pacotes direto na homolog (b54584d1) e o pipeline publicou contratos, metricas e mock 0.1.0; o assistente conferiu os 3 .tgz publicados: nada do coletor, nenhum teste, sem private (ADR 0020 respeitada). A homolog ficou à frente da develop.
