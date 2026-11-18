@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Claude Code: preferências locais de cada pessoa
+.claude/settings.local.json
+
+# Playwright
+e2e/test-results/
+e2e/playwright-report/
+e2e/perf-results/
+e2e/.auth/
+
+# Builds alternativos
+dist-*/
+
+# Lixo do Lighthouse no WSL
+e2e/C:*
