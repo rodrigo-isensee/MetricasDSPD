@@ -89,6 +89,7 @@
 - E2.76 (tech-lead): review do lote 5 do front, de ca063160 (outro repositório) a 661b7bb6 (outro repositório).
 - E2.77 (qa-engineer): QA do lote 5 do front no mesmo intervalo.
 - E2.78 (security-engineer): segurança do lote 5 do front no mesmo intervalo.
+- E2.79 (devops-engineer): revalidação curta do parecer de devops do lote 5 do front no 661b7bb6 (outro repositório) (digests fixados), com os recomendados da segurança (A1 a A4) e do review (A2) registrados para o pipeline e o Kubernetes.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -260,3 +261,5 @@ DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a ace
 - 2026-11-18 15:53: 2026-11-18 15:53 fila408: lote 5 do front com digests e pronto verde, feature/110-front-lote5 = 661b7bb6 (outro repositório); imagem não construída no WSL (sem BuildKit), prova no pipeline. E2.74: ADR 0020 revisão 7 e ADR 0018 revisão 1 da D-1 sem commit na worktree 110-adr-hosts (R7-2 regra de validação a alinhar no review do E2.73; R7-4 recomendação à segurança).
 - 2026-11-18 15:54: 2026-11-18 15:54 fila410: ADRs 0020 e 0018 da P-110-27 commitadas, docs/110-adr-apontamento-hosts = 9f386816 (GitDev), revisão junto com o E2.73. E2.77: QA do lote 5 do front aprovado (estático, 0 bugs; roteiro V1-V6 para o pipeline; A1 parecer de devops defasado, A2 110-front-raiz.md:29; fora do lote: compose do back-end com web na 80 e sem API_UPSTREAM, vai ao lote 5a).
 - 2026-11-18 15:56: 2026-11-18 15:56 E2.76: review do lote 5 do front aprovado no 661b7bb6 (outro repositório) (A1 parecer de devops a revalidar no head, A2 wget --spider, A3 110-front-raiz.md:29; prova da imagem é condição de release, sem job de imagem no front).
+- 2026-11-18 15:56: 2026-11-18 15:56 E2.78: segurança do lote 5 do front aprovada no 661b7bb6 (outro repositório) (A1 prova da imagem no CI, A2 digest e trivy, A3 Ingress com Host original, A4 emptyDir com readOnlyRootFilesystem; 110-front-raiz.md:29 sem nota). Três portões verdes; E2.79 revalida o parecer de devops.
+- 2026-11-18 15:56: brief selado docs/briefs/110-ship-to-production-devops-engineer-19.md edb676740e702859e1aee6df7830410b8e68c1c8527d481f0bc7bd99f8fd573f
