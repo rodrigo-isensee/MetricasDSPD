@@ -9,6 +9,7 @@ Estado: vigente
 - Alteração 2026-10-15 (pedido 011, emenda A11 da ata `docs/alinhamentos/2026-10-14-revisao-desenho-011.md`): seção "Emenda C4 (pedido 011)", com critério de reversão e leitura próprios. Só o C4 muda; o orçamento móvel e os demais itens ficam como estão. Pré-condição do cartão B12
 - Alteração 2026-10-16 (pedido 011, ata `docs/alinhamentos/2026-10-16-c4-operacional.md`, parecer `docs/architecture/notas/c4-operacional-011.md`): a "Emenda C4" passa a fixar a composição de C4-fechada, C4-aberta e `VISAO_GERAL`; as leituras do B12 (559/636 ms) ficam invalidadas; o critério de reversão é reescrito. Só o C4 muda
 - Alteração 2026-10-23 (pedido 041, etapa E2.3, cartão K-138; decisão do dono F4 = A): seção "Medição do F4 (pedido 041)", com critério de reversão e leitura próprios. Muda só a regra de medição do F4 (a primeira medição a frio sai da amostra do p95 e é reportada à parte; o p95 só vale com n >= 20 medições). O limite de 100 ms e todos os demais itens e regras (C3, C4, A1 e os outros) ficam como estão
+- Alteração 2026-11-18 (pedido 110, etapa E2.122; decisão do dono P-110-32 = B): seção "Teto do F8 (pedido 110)", com critério de reversão e leitura próprios. Só o teto do F8 muda (de 130 para 135 KB gzip); os demais itens e regras ficam como estão
 
 ## Contexto
 O pedido 003 exige um orçamento de performance específico do projeto, registrado em ADR, e medições reais contra ele ("medição real ou pendente, nunca ok sem número"). O orçamento padrão do Jarvis (LCP < 2,5 s, bundle < 250 KB, API p95 < 300 ms, banco p95 < 500 ms) é genérico. Este sistema tem características próprias:
@@ -32,7 +33,7 @@ Valores são p95 na máquina de referência, salvo indicação. "Bloqueia" = ite
 | F5 | Troca de filtro: painel inteiro atualizado, sem a latência simulada | < 500 ms | sim |
 | F6 | Bundle JS inicial (gzip) | < 200 KB | sim |
 | F7 | Chunk de cada rota (gzip, sem gráficos e sem mock) | < 60 KB | não (alerta) |
-| F8 | Chunk de gráficos (Recharts + `components/charts`, gzip) | < 130 KB, carregado só por rotas com gráfico | sim |
+| F8 | Chunk de gráficos (Recharts + `components/charts`, gzip) | < 135 KB, carregado só por rotas com gráfico (até 2026-11-18: < 130 KB; ver "Teto do F8 (pedido 110)"). Medido como a soma dos chunks `graficos-*` e `charts-*` | sim |
 | F9 | Chunk do mock + biblioteca (`@metricas-dspd/mock` + `@metricas-dspd/metricas`, gzip) | < 120 KB, fora do inicial, por `import()` dinâmico | sim (fora do inicial); tamanho: alerta |
 | F10 | Lighthouse (desktop) | Performance ≥ 90, Acessibilidade ≥ 95 | sim |
 | F11 | Chunk `exportar-pdf` (jsPDF + desenhista, gzip; pedido 008) | < 150 KB, só por `import()` ao clicar em "Gerar arquivo"; nunca no inicial (F6) nem em chunk de rota | sim (fora do inicial); tamanho: bloqueia |
@@ -237,6 +238,17 @@ Alternativas consideradas (para esta mudança): **subir o limite do F4** (descar
 
 **Critério de reversão (desta mudança):** se uma leitura do F4 pela regra nova (n >= 20, sem a primeira) passar em 10 de 10 repetições isoladas, mas a primeira medição a frio reportada à parte ficar acima de 100 ms em 3 ou mais dessas 10 repetições **e** houver relato do usuário de demora percebida na primeira troca de filtro do painel, o custo a frio deixou de ser ruído de medida e passa a ser experiência do usuário: a primeira medição volta a ter limite próprio (por alteração desta ADR), sem voltar a misturá-la à amostra do p95.
 
+### Teto do F8 (pedido 110, 2026-11-18)
+**Revisão datada (2026-11-18, pedido 110, etapa E2.122, decisão do dono P-110-32 = B).** O teto do F8 (pacote de gráficos: Recharts + `components/charts`, gzip) passa de **130 KB** para **135 KB**. Leituras do F8 anteriores a esta data foram feitas com a medição antiga (abaixo) e não se comparam diretamente com as novas sem essa marca (CLAUDE.md, T2.6).
+
+Motivo: a medição do front contava só o chunk do fornecedor (Recharts, `graficos-*`) e escondia cerca de 4 KB do código de gráficos do próprio app (`components/charts`, chunk `charts-*`), que a definição do F8 sempre incluiu. Somados os dois, o F8 real é **134,14 KB** gzip: acima dos 130 KB, sem que o pacote tenha crescido de fato; o que mudou foi enxergar o que já estava lá.
+
+Efeito: o gate de bundle (script `size`, CI) e o pronto do front passam a **somar `graficos-*` e `charts-*`** na leitura do F8 e comparam a soma com 135 KB. O F8 continua bloqueante e carregado só por rotas com gráfico; F6, F7, F9, F11 e as demais regras não mudam.
+
+Alternativas consideradas (para esta mudança): **manter 130 KB e cortar o pacote de gráficos agora** (não adotada pelo dono: P-110-32 = B); **continuar medindo só o chunk do fornecedor** (descartada: esconde parte do que o F8 define e deixa a regressão do código do app sem portão).
+
+**Critério de reversão (teto do F8):** se a leitura do F8 pela soma `graficos-*` + `charts-*` ficar abaixo de 128 KB gzip em duas releases seguidas, a folga voltou e o teto retorna a 130 KB por alteração desta ADR; a leitura que conta é a do gate de bundle do CI no commit promovido à `homolog` de cada release (não o pronto local); se passar de 135 KB, é item fora do orçamento (regra "O que bloqueia a entrega"), com remédio (importação por submódulo do Recharts, ver Consequências); nova alta só por decisão do dono (pergunta ao usuário), nunca pelo time.
+
 ## Alternativas consideradas
 - **Orçamento padrão do Jarvis sem ajuste** (LCP < 2,5 s, bundle < 250 KB, troca de filtro < 200 ms/1 s): simples, mas folgado demais para uma SPA interna de desktop com dados em memória; não cobre o cálculo da biblioteca, que é o gargalo real medido (O1 a frio, `VISAO_GERAL`). Descartado.
 - **Medir só no CI**: automático, mas máquinas de CI variam muito; geraria falhas aleatórias ou limites tão folgados que nada pegariam. Adotado o modelo misto: limites folgados no CI para regressão grosseira e valor do orçamento na máquina de referência na pré-entrega.
@@ -281,6 +293,8 @@ Vale para o projeto `perf-movel` e a configuração móvel do Lighthouse (ferram
 ## Critério de reversão
 Da medição do F4 (041): ver a seção "Medição do F4 (pedido 041, 2026-10-23)".
 
+Do teto do F8 (110): ver a seção "Teto do F8 (pedido 110, 2026-11-18)".
+
 Do orçamento móvel: se a leitura da fatia 1 mostrar F1m < 2,5 s **e** F12 < 500 KB em `/operacional` sem a carga por proximidade (F13 desligada), F13 sai do orçamento e do código, porque a economia de rede não justifica a diferença de comportamento entre faixas.
 
 ## Leituras
@@ -292,3 +306,4 @@ Do orçamento móvel: se a leitura da fatia 1 mostrar F1m < 2,5 s **e** F12 < 50
 | 2026-10-23 | Mudança da regra de medição do F4 (041, decisão do dono F4 = A). Base: 10 repetições isoladas pela regra antiga, 6 falhas, mediana 49 a 76 ms, p95 de n = 3 a 11 igual ao máximo (`docs/qa/041-estabilidade.md`, seção 5). Ainda sem leitura pela regra nova | pendente (QA mede na E4 do 041: p95 com n >= 20 sem a primeira, primeira reportada à parte) |
 | 2026-10-15 | **INVÁLIDA (composição errada e carga sem registro; não aciona o critério de reversão).** B12, leitura da emenda C4 (CPU time, mediana de 5 contextos novos, extensões já geradas, filtros 12s e 12m; teste `packages/mock/src/orcamentoC4.test.ts`). Fechada/aberta: Operacional 559/636 ms (12s) e 516/577 ms (12m); Tático 165/176 e 172/184; Estratégico 126/131 e 141/147. Gerador lazy 13 a 15 ms. C3 a frio dos ids novos: ver acima, todos < 50 ms (O20 35 ms o maior). **Operacional fora do orçamento nas duas condições**: a fechada (20 métricas anteriores ao 011 + `VISAO_GERAL`, 559 ms) já passa de 300 ms sem nenhuma métrica do 011; as 5 novas somam 61 a 77 ms. Maiores custos a frio no Operacional: `VISAO_GERAL` 158 ms, O1 126 ms, O20 55 ms. Limite de CI (900 ms): dentro nas 12 medições | **invalidada em 2026-10-16.** Motivos: (1) a composição somou a `VISAO_GERAL` (da rota `/`) e as 7 complementares anteriores ao 011, que já eram lazy; (2) foi medida sob contenção, sem registro de load nem de fator (o teste chega a fator 2,0); (3) os 559 e 636 ms não se reproduzem com a máquina ociosa (ata de 2026-10-16). O critério de reversão não foi acionado por esta leitura. Os números por id (C3 a frio, gerador lazy) seguem como relatados |
 | 2026-10-27 | Leitura do F4 pela regra nova (041; medição a frio, decisão do dono de 2026-10-27, opção A). A primeira medição, reportada à parte, ficou acima de 100 ms em 9 de 10 repetições (48 a 145 ms, mediana cerca de 126 ms). Fonte: parecer de QA do 041 (`docs/qa/041-estabilidade.md`). A 2ª condição do critério de reversão (seção "Medição do F4": relato do usuário de demora percebida na primeira troca de filtro) não se cumpre: o dono não percebe demora | manter; critério de reversão não acionado; a primeira medição segue informativa |
+| 2026-11-18 | Teto do F8 de 130 para 135 KB (110, decisão do dono P-110-32 = B). F8 real pela soma `graficos-*` + `charts-*`: 134,14 KB gzip (a medição antiga, só o chunk do fornecedor, escondia cerca de 4 KB de `components/charts`) | ajustar; teto novo vigente, 0,86 KB de folga |
