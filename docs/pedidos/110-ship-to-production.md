@@ -112,6 +112,7 @@ ORDEM DO DONO (2026-11-18 14:06): comandos dos jobs agendados de coleta real (Bu
 DECISÃO DO DONO (2026-11-18 14:09): P-110-12: no Kubernetes a migração roda sozinha a cada versão nova, sem confirmação manual, e o backup antes da troca fica com o DBA ou o DevOps; na VM provisória a confirmação manual de backup continua → "A" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:09): P-110-14 (pergunta 3 da ficha): sem login por enquanto; o sistema fica disponível só na rede interna; SSO fica para depois → "B, neste momento nao precisa esta disponivel so na rede interna" · atributos: confere=seguro; forge=0.47.4
 DECISÃO DO DONO (2026-11-18 14:10): P-110-15 (pergunta 2 da ficha): endereços internos metricasdsps.prod (produção) e metricasdsps.hml (homologação); grafia dsps a confirmar com o dono (o projeto é DSPD) → "metricasdsps.prod ou .hml" · atributos: confere=seguro; forge=0.47.4
+DECISÃO DO DONO (2026-11-18 14:12): P-110-16 (pergunta 11 da ficha): o Acelerato é lido pela tabela MySQL com TLS fixado (ADR 0023, como o código faz), só leitura; o CLAUDE.md é atualizado com o ok do dono → "A" · atributos: confere=seguro; forge=0.47.4
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
