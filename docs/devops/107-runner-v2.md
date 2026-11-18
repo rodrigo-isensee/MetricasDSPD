@@ -476,3 +476,31 @@ Revisado em `ci/107-runs-on-proprio`, commit `6b4c9b32` (só leitura): `ci.yml:2
 - **Regras:** a mudança só acrescenta um argumento fixo, sem interpolar entrada não confiável, sem `continue-on-error`, sem teste pulado e sem afrouxar check (`R-VERIFY`). Nenhuma permissão ou segredo mudou.
 - **Arquivo protegido:** o diff mexe em `.github/workflows/`; o `tech-lead` confere se a catraca pede o rótulo `afrouxa-regra` do dono no PR (a mudança não afrouxa regra, mas o arquivo é protegido).
 - **Lacunas:** `actionlint` e `shellcheck` não foram rodados nesta passada; o diff é de uma linha por arquivo, sem sintaxe nova.
+
+## K-418 (E1.24): SIS-INV-03 e IF-I05 sensíveis à carga das vagas (diagnóstico e proposta, só leitura)
+
+Lido: `fila314-ASSISTENTE-551-status.txt`, o log `551-e2e2-ac35e6ce.log` e, em `origin/develop`, `intensivo-sistemico.spec.ts`, `intensivo-filtros.spec.ts`, `e2e/playwright.config.ts` e o job `e2e-parte` do `ci.yml`. Nada foi rodado nem alterado fora deste arquivo.
+
+**Causa.** O teste, não o código, tem um orçamento de tempo de parede fixo que não escala com a carga:
+- O `playwright.config.ts` não define `timeout`: vale o padrão de 30 s por teste, com `retries: 1` na CI.
+- SIS-INV-03 (`intensivo-sistemico.spec.ts:329`) faz, dentro desse único teste de 30 s, 4 `goto` de painéis, 4 chamadas a `prontos()` (linha 33; cada uma com `poll` de até 30 s), 4 `abrirMaisMetricas` (clica todos os `details` e chama `prontos()` de novo), a leitura do `innerText` de cada cartão (uma ida ao navegador por cartão) e mais 2 `goto` do EI-SUST. Ao contrário do SIS-CONS-01, que declara `test.setTimeout(400_000)`, este não declara nada. Os `timeout: 30_000` internos de `prontos()` não valem: o teto real é o do teste. O log mostra "Test timeout of 30000ms exceeded" (31 s) nas duas tentativas.
+- IF-I05 (`intensivo-filtros.spec.ts:615`) liga `Emulation.setCPUThrottlingRate` 6x e espera até 30 s (`expect.poll`) dentro do mesmo teste de 30 s, que já gastou parte com `goto` e `retrato`: 34,5 s na 1a tentativa, passou no retry. Com 3 workers em 3 CPUs e a vaga vizinha cheia (load do WSL ~8), a CPU efetiva do Chromium cai e o 6x vira mais que 6x.
+- Prova de que não é código: o merge `ac35e6ce` tem a mesma árvore que o #550 testou (`6b4c9b32` + `e81e514b`), e lá o e2e-parte 2/2 passou inteiro (07:13 a 07:30, run 44255198471). Mesma suíte, mesma vaga, resultado conforme a carga.
+
+**Menor correção sem afrouxar o teste (recomendada).** Nenhuma asserção muda; muda o orçamento de tempo, declarado por teste, como o SIS-CONS-01 já faz:
+1. SIS-INV-03: `test.setTimeout(180_000)` no início do teste. Cada `prontos()` já espera por estado (`data-estado`, `aria-busy`), que é o certo; só o teto do teste estava curto. Dono: `qa-engineer` (conteúdo de teste), uma linha.
+2. IF-I05 (e, por consistência, IF-I06, mesmo desenho): `test.setTimeout(90_000)`. O `poll` de 30 s fica como está e o teste deixa de morrer antes dele. Dono: `qa-engineer`.
+3. Opcional, em `e2e/playwright.config.ts` (dono: `devops-engineer`): `timeout: CI ? 60_000 : 30_000` como teto geral na CI, se aparecer um terceiro teste sensível. Começar pelos dois acima evita mudar o padrão de todos.
+
+Alternativas avaliadas:
+- Workers por shard: o `--workers=3` (E1.22) já é um por CPU da vaga. Baixar para 2 reduz a disputa, mas alonga a parte 2/2 (hoje 17,5 min) em até cerca de 1/3 e não elimina a dependência de parede. Reserva, se os itens 1 e 2 não bastarem.
+- Mais shards: 3 partes em vez de 2 encurtam cada parte, mas com 2 vagas só deslocam a carga. Não resolve o teto fixo.
+- Vaga única de 12 GB/12 CPUs: tira a disputa entre vagas, mas serializa as partes (cerca de 2 x 17 min) e foge da decisão A4 (2 vagas de 6 GB/6 CPUs). Só como paliativo, fora do repositório.
+- Rerun `--failed` com a fila vazia: paliativo operacional. O `retries: 1` cobre o IF-I05 (flaky), mas não o SIS-INV-03, que falha nas duas tentativas.
+
+**Efeito esperado no CI.** Teste que passa não fica mais lento: o teto só atinge quem estoura. Rodadas que hoje falham por timeout deixam de exigir rerun (cerca de 17 min de vaga cada). Não declaro número de ganho sem medir: confira por `gh run list` no checkpoint de release (variação acima de 20% abre cartão). Custo em dinheiro: zero.
+
+**O que pede review e segurança.**
+- Review (`R-REVIEW`): mudança em arquivo de teste (QA, com code review do tech-lead) e, no item 3, em `e2e/playwright.config.ts` (parecer de devops). Não toca `.github/`, então não pede o rótulo `afrouxa-regra`. Alargar o timeout não afrouxa o teste (`R-VERIFY`): nenhuma asserção sai, nenhum teste é pulado, sem `continue-on-error`. O revisor confere só que o diff se limita a `test.setTimeout` (e ao `timeout` do config, se houver) e que nenhuma asserção mudou.
+- Segurança (`R-SEGURANCA`): sem gatilho. Não há dado, credencial, permissão, rede ou dependência envolvidos.
+- Lacuna: não li o relatório Playwright (artefato `e2e-relatorio-2`) com o tempo por etapa; a divisão do tempo entre os 4 painéis é inferida do código.
