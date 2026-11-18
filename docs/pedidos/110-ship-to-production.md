@@ -20,6 +20,7 @@
 - E2.6 (node-backend): lote 2 do plano 110 na worktree ~/MetricasDSPD-wt/110-l2 (feature/110-l2-pem-acelerato): PEM do Acelerato por conteúdo de variável (config.ts e tls.ts) com testes de partida.
 - E2.7 (node-backend): volta 1 do lote 2: a lista de variáveis faltantes da coleta ac deixou de citar o certificado quando nem FILE nem PEM existem (coleta-nomes-env.test.ts:27).
 - E2.8 (node-backend): passo 2 da divisão (docs/architecture/110-divisao-repositorios.md e ADR 0034): empacotar contratos, metricas e mock em JS e .d.ts, versão única, e provar no monorepo que a web funciona consumindo os pacotes empacotados (pnpm pack, sem registry), com o mesmo número de testes e o mesmo hash da base mock.
+- E2.9 (node-backend): volta 2 do lote 2: lint barrou o envio (acelerato-config-tls.test.ts:99 e :120, _arquivo sem uso).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -62,3 +63,5 @@ DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositór
 - 2026-11-18 12:25: brief selado docs/briefs/110-ship-to-production-devops-engineer-3.md fd1c4ff63c0554d7026b314e2e071618576bc5a5025810f4140ef4dd335b7934
 - 2026-11-18 12:25: brief selado docs/briefs/110-ship-to-production-node-backend-1.md 9ed3960e95cab01ecfbf8437f49ca06690c6cd2c01341ac04719dfd57f712266
 - 2026-11-18 12:30: brief selado docs/briefs/110-ship-to-production-node-backend-2.md 455ef365eed60797bbc2d2876f309b96586eb5a251c04d84e279a38a2ad91317
+- 2026-11-18 12:32: brief selado docs/briefs/110-ship-to-production-node-backend-3.md 80218aa4518830ac894f1b41731c47870ebaf3699fda553397185c5c1fbfab63
+- 2026-11-18 12:32: brief selado docs/briefs/110-ship-to-production-node-backend-4.md a46ccab2d23ed3784147c44717c5937fe8b1e886ebccf35fad9fbca992eff85c
