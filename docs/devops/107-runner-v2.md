@@ -93,6 +93,8 @@ Não há dockerd no desenho: nada de `2375`, nem socket compartilhado. Se um dia
 | A8 `pgci` | O `restauracao.yml` deixa de usar `docker run pgci`: roda no runner com o Postgres local (ver seção 6). |
 | `--user`, sudo | Usuário `runner` uid 10001; `sudo` removido da imagem; `no-new-privileges` e `--cap-drop ALL`. |
 
+> **Operação (2026-11-18, dentro do A4):** com 3 vagas de 4 GB/3 CPUs, a cobertura do web (jsdom) e a do servidor, que rodam juntas, e o e2e estouraram tempo por falta de recurso (falhas espalhadas, testes de 40 a 150 s; e2e com 8 workers morto por OOM). Passou a 2 vagas de 6 GB/6 CPUs (o mesmo teto de 12 GB): `MEM=6g CPUS=6 runner-subir.sh 2`, na sessão tmux `runners-metricas` (vagas filhas de uma chamada `wsl.exe` morrem quando ela termina). O e2e roda com `--workers=3` (#551). Teste local pesado na mesma máquina só sem job nas vagas.
+
 Não feito, de propósito: `--read-only` (o runner grava `_work`, `_diag`, cache de ferramentas e o `pgdata`; ficaria um mar de `tmpfs`), e IPv6 (a rede é só IPv4; o Docker não habilita IPv6 por padrão: conferir que o `daemon.json` do dono não o liga).
 
 ## 5. O que muda nos workflows e o custo
