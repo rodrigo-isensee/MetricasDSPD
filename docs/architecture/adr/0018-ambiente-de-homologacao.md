@@ -2,7 +2,7 @@
 - Status: **vigente** (decisão do usuário em 2026-10-12, [`alinhamentos/2026-10-12-homologacao.md`](../../alinhamentos/2026-10-12-homologacao.md); onde divergir do texto abaixo, a decisão prevalece: fluxo `develop` → `homolog` → `main` por PR de merge, rotina noturna na CI hospedada e não no Windows (H-5), `perf` e Lighthouse no PR para `homolog` e no portão, fluxo em `docs/engineering/fluxo-homologacao.md`)
 - Data: 2026-10-12
 - Substitui parcialmente: ADR 0010 (linha "homologação" da tabela de ambientes e o job `deploy` para homologação), ADR 0014 §"Execução" (passa a haver um segundo projeto Compose). A linha "homologação" da ADR 0013 continua sendo o alvo de nuvem futuro.
-- Não muda: custo zero (ADR 0014), loopback até o SSO (D-1), webhook desligado (D-2), a `main` é do usuário, o portão de code review e QA por entrega.
+- Não muda: custo zero (ADR 0014), loopback até o SSO (D-1), webhook desligado (D-2), a `main` é do usuário, o portão de code review e QA por entrega. **D-1 revista em 2026-11-18 (Revisão 1, pedido 110, abaixo):** os ambientes compartilhados de homologação e produção ficam só na rede interna, sem login, até o SSO; o loopback continua para o ambiente local da máquina do usuário.
 - Plano técnico: [`features/homologacao.md`](../features/homologacao.md)
 
 ## Contexto
@@ -31,3 +31,29 @@ O usuário pediu "um ambiente e uma branch para homologação; sempre vamos subi
 - **Mais fácil:** testar a pilha implantada de verdade (nginx, proxy, papéis e GRANTs, migração sobre estado anterior, backup e restauração) sem gastar nada; mudar de Git sem refazer a homologação; reproduzir localmente qualquer falha do CI com o mesmo comando.
 - **Mais difícil:** um passo a mais até a `main` (release em lote); um segundo conjunto de imagens e um volume no disco do WSL; reverter uma feature já em `homolog` exige `revert` e, para reintroduzi-la, "revert do revert".
 - **Riscos:** notebook desligado ou suspenso de madrugada (a suíte noturna não roda; o executor efêmero cobre enquanto houver CI); execução noturna disputar memória com algo esquecido aberto (o script aborta pelo teto do Jarvis); `homolog` divergir da `main` (verificação no script e no PR de release); migração aplicada em homologação e depois rejeitada (restauração do backup pré-implantação, ver plano §4).
+
+## Revisão 1 (2026-11-18, pedido 110, E2.74): D-1 passa a "só rede interna até o SSO" nos ambientes compartilhados
+
+Estado da revisão: **vigente por decisão do dono**. O texto acima fica como registro; onde divergir, vale esta revisão.
+
+Decisões do dono que a motivam (pedido 110, `## Decisões do usuário`): **P-110-1 = A** e **P-110-11 = A** (homologação e produção no Kubernetes do DevOps, com a VM como produção provisória; ADR 0033 do pedido 110); **P-110-13 = A** (homologação fora da máquina do usuário, alimentada pela branch `homolog`); **P-110-14** (2026-11-18 14:09: "sem login por enquanto; o sistema fica disponível só na rede interna; SSO fica para depois"); **P-110-27 = A** (2026-11-18 15:25: a aba Apontamento aceita os nomes oficiais de cada ambiente, `APONTAMENTO_HOSTS`, ADR 0020 revisão 7).
+
+**Por que a revisão (evidência de execução).** A D-1 ("loopback até o SSO") supunha a homologação na máquina do usuário, com portas só em `127.0.0.1` (item 3). Com a homologação no cluster, o painel é aberto pelo nome interno `https://metricas-dspd.homol.redeunifique.com.br`, e a aba Apontamento, que ainda seguia a D-1 pela ADR 0020 R4-5, respondeu **HTTP 421** (pergunta P-110-27, 2026-11-18 15:24).
+
+**RV1-1. D-1 revista.** Nos ambientes **compartilhados** (homologação e produção no cluster ou na VM provisória), o sistema é servido **só na rede interna**, sem login, até o SSO (P-110-14). O alcance de rede (ingress sem publicação na internet) é controle do DevOps. A aba Apontamento segue a mesma regra, pela lista fechada de nomes por ambiente da ADR 0020 revisão 7, com nomes de pessoa desligados (`APONTAMENTO_NOMES`, P-1 do pedido 059).
+
+**RV1-2. O que continua.** O ambiente **local** de homologação (`pnpm run homolog:subir`, item 3) continua com portas só em `127.0.0.1`. Continua rejeitada qualquer hospedagem na internet (alternativa "Hospedagem gratuita": o motivo, sem SSO o ambiente ficaria na internet, segue valendo). Dado real nunca vai ao runner hospedado (item 4). D-2, custo zero e a `main` do usuário não mudam por esta revisão.
+
+**Afrouxa?** Sim: D-1 (loopback) passa a rede interna nos ambientes compartilhados. Decidido pelo dono (P-110-13, P-110-14, P-110-27). Nada em `docs/regras/` nem em `tests/config.json` muda.
+
+**Risco residual.** Sem SSO, qualquer pessoa na rede interna que chegue ao nome do ambiente vê o painel e a aba Apontamento (pseudonimizada, "Pessoa n"; ADR 0020 revisão 7, risco (a)). A checagem de `Host` da aba barra DNS rebinding, não é autenticação.
+
+**Alternativas (RV1).** (a) Manter a D-1 e deixar homologação e produção acessíveis só por túnel ou na máquina do usuário: contraria P-110-1, P-110-13 e P-110-14; preterida pelo dono. (b) Esperar o SSO para abrir os ambientes: idem, e é a opção B da P-110-27, recusada.
+
+**Critério de reversão (RV1).** Rever se (i) algum nome dos ambientes compartilhados responder de fora da rede interna (teste do DevOps ou auditoria): volta ao dono, com a aba Apontamento fechada até o SSO; (ii) o SSO entrar (a D-1 passa a ler "rede interna com login", e esta revisão é substituída).
+
+## Leituras
+| Data | Medida | Veredito (manter, ajustar, reverter) |
+|---|---|---|
+| 2026-10-12 | Decisão do usuário (alinhamento de 2026-10-12); ADR sem tabela de leituras até a revisão 1 | manter |
+| 2026-11-18 | Revisão 1 (pedido 110, E2.74): homologação no cluster por nome interno; a aba Apontamento respondeu 421 em `https://metricas-dspd.homol.redeunifique.com.br`; D-1 passa a "só rede interna até o SSO" nos ambientes compartilhados | ajustar (D-1); nova leitura quando o DevOps confirmar que os nomes não respondem de fora da rede interna |
