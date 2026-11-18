@@ -86,6 +86,7 @@
 - E2.72 (devops-engineer): lote 5 do front (docs/devops/110-lote5-imagem.md, seções 2, 3, 4 e 6): template do nginx com API_UPSTREAM, nginx-unprivileged na 8080 por digest, HEALTHCHECK, .dockerignore e parecer de devops, na branch feature/110-front-lote5.
 - E2.73 (node-backend): APONTAMENTO_HOSTS (P-110-27): lista de nomes aceitos por ambiente, lida em runtime, comparação exata de Host e Origin, com testes e .env.example.
 - E2.74 (software-architect): revisão da ADR 0020 rev. 4 (R4-5) e da ADR 0018 (D-1) para a P-110-27.
+- E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -247,3 +248,4 @@ DECISÃO DO DONO (2026-11-18 15:25): P-110-27 = A: a aba Apontamento passa a ace
 - 2026-11-18 15:35: 2026-11-18 15:35 E2.70: review do MR !4 do front aprovado (A1 linha em branco dupla, A2 confirmar que o pipeline do front roda lint e typecheck: recomendados, vão ao K-424). fila407: assistente commita os pareceres e mescla o !4 na develop do front conforme o pipeline.
 - 2026-11-18 15:35: 2026-11-18 15:35 E2.72: lote 5 do front implementado sem commit (template do nginx com API_UPSTREAM, nginx-unprivileged na 8080, HEALTHCHECK, .dockerignore, parecer de devops); digests não obtidos no sandbox. fila408: assistente fixa digests, prova a imagem, roda o pronto, commita e envia; depois os portões. docs/security/110-front-raiz.md:29 cita nginx.conf (security atualiza no portão).
 - 2026-11-18 15:36: 2026-11-18 15:36 fila407: MR !4 do front mesclado na develop do front pela P-110-18 (pipeline 191761 com 0 jobs, pronto rc 0); develop do front = 8c1e3193 (outro repositório). P-110-26 entregue.
+- 2026-11-18 15:41: brief selado docs/briefs/110-ship-to-production-devops-engineer-18.md f819b32568454513090a629d7de274902cb09fb1fef8b08710248feb497d61d7
