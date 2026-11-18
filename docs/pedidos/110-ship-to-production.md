@@ -103,6 +103,9 @@
 - E2.90 (node-backend): worker depois do merge da develop (86e798f0): cobertura de branches do server 99.97% (4697/4698) reprova o pronto; achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
 - E2.91 (react-frontend): K-426 no front: F8 de gráficos com a mesma medida no gate.mjs e no pronto, hash-base do e2e/package.json resolvido, verificar-fronteiras sem verificação que passa vazia.
 - E2.92 (node-backend): marco zero da T2.6 em 2026-11-19 (P-110-29 = A): versões de critério anteriores ao marco não geram marcação nos gráficos; o registro delas fica; a partir do marco, toda mudança volta a marcar.
+- E2.93 (tech-lead): delta do review do APONTAMENTO_HOSTS (bb4d317e..696d4e9f) e alinhamento com a ADR 0020 R7 da branch docs/110-adr-apontamento-hosts.
+- E2.94 (qa-engineer): delta do QA do APONTAMENTO_HOSTS no mesmo intervalo.
+- E2.95 (security-engineer): delta da segurança do APONTAMENTO_HOSTS no mesmo intervalo.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -313,3 +316,8 @@ DECISÃO DO DONO (2026-11-18 16:50): P-110-29 = A: 2026-11-19 é o marco zero do
 - 2026-11-18 16:42: brief selado docs/briefs/110-ship-to-production-react-frontend-4.md da7f1258bdaee8281615131a519fe865775748ee912b45895e0e5f5c2f65d9b8
 - 2026-11-18 16:53: brief selado docs/briefs/110-ship-to-production-node-backend-19.md f435b4d72aa3df7452d39a41bd7904fadac54e7d89f79fc60030a7a0df894986
 - 2026-11-18 17:01: 2026-11-18 17:01 E2.91: K-426 entregue sem commit: F8 do gate somava charts-* (código do app, 6.82 KB) ao graficos-*; agora mede igual ao pronto (127.32 KB); hash-base usa @metricas-dspd/mock do node_modules; verificar-fronteiras lê web/src e falha se uma regra ler zero arquivos. Gate rc 0; pronto cortado por tempo na sandbox do agente. Se charts-* deve contar no F8 é decisão técnica do tech-lead no review (ADR 0003). fila423.
+- 2026-11-18 17:05: 2026-11-18 17:05 fila421: volta 1 do APONTAMENTO_HOSTS commitada com os pareceres, feature/110-apontamento-hosts = 696d4e9f; pronto rc 1 (pacote e teste a confirmar, fila424). Deltas E2.93 a E2.95 em paralelo.
+- 2026-11-18 17:05: brief selado docs/briefs/110-ship-to-production-tech-lead-19.md 1b4a47a55f9adac33e2b65efe343438fd1bf3de346ff7691a79e5c5e9431b0dc
+- 2026-11-18 17:05: brief selado docs/briefs/110-ship-to-production-qa-engineer-14.md 8e7eea32c7b0355b9d410d2261f125397aec95d812ec3f97e4677676545ff9d7
+- 2026-11-18 17:05: brief selado docs/briefs/110-ship-to-production-security-engineer-13.md c199e1666cd87b9ba3e96433ae1e1f3466d9b8bd0996b032e4c005aac2f4444e
+- 2026-11-18 17:06: 2026-11-18 17:06 fila421: pronto rc 1 do APONTAMENTO_HOSTS veio do web (tatico.test.tsx T7 F1 e visao-geral/ramos.test.tsx:127, findByTestId), fora do diff; server inteiro verde (2647); vitest do web levou 747 s sob carga; isolado em fila425. Porte: o assistente parou por ver mudança staged na front-k417, que é o próprio porte do K-416 (5 arquivos web/e2e); liberado.
