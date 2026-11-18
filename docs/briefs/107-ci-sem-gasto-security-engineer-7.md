@@ -9,7 +9,7 @@ Parecer de segurança do #555 (CI de volta ao ubuntu-latest).
 
 ## Entregar
 - "E1.27 (security-engineer): parecer de segurança do #555, no mesmo head." (E1.27)
-- (E1.27, E8) (E1) (E2) (E3) (E4) (E5) (E6) (E7) nada aqui. (E8) Leia a seção Parecer do #555 (E1.26) no fim de docs/devops/107-runner-v2.md, que confere que os 5 arquivos voltam idênticos ao estado anterior ao 107. Revise a branch origin/ci/107-volta-ubuntu-latest (git diff, só leitura) quanto a permissões, gatilhos, segredos e actions fixadas por sha, iguais ao estado anterior que já era aprovado, e ao plano de desligar as vagas, inclusive a ordem e a remoção dos runners no GitHub. Diga numa seção nova curta de docs/security/107-runner-proprio.md se o #555 pode mesclar e o que fecha do A17. Write, git só leitura, sem docker, sem commit, sem dangerouslyDisableSandbox, sem ler token nem .env. Sem commit.
+- (E1.27, E8) (E1) (E2) (E3) (E4) (E5) (E6) (E7) nada aqui. (E8) Leia a seção Parecer do #555 do devops no fim de docs/devops/107-runner-v2.md, que confere que os 5 arquivos voltam idênticos ao estado anterior ao 107. Revise a branch origin/ci/107-volta-ubuntu-latest (git diff, só leitura) quanto a permissões, gatilhos, segredos e actions fixadas por sha, iguais ao estado anterior que já era aprovado, e ao plano de desligar as vagas, inclusive a ordem e a remoção dos runners no GitHub. Diga numa seção nova curta de docs/security/107-runner-proprio.md se o #555 pode mesclar e o que fecha do A17. Write, git só leitura, sem docker, sem commit, sem dangerouslyDisableSandbox, sem ler token nem .env. Sem commit.
 - arquivos: docs/security/
 
 ## Ler
