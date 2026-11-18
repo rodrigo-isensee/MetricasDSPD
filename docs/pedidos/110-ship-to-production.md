@@ -53,6 +53,10 @@
 - E2.39 (devops-engineer): plano do ambiente de homologação na VM provisória (P-110-13 = A): segundo ambiente ao lado da produção, alimentado pela branch homolog do GitDev; o que existe (docker-compose.homolog.yml, homolog:subir, roteiro 105) e o que falta; o passo a passo para o dono, o que é do DBA e o que o time faz.
 - E2.40 (node-backend): volta 2 do worker: outbox-drenar.pg.test.ts:27 falha (o evento do teste fica pendente porque o lote de 20 pega pendentes de outros testes no banco compartilhado).
 - E2.41 (node-backend): tirar "private": true de packages/contratos, metricas e mock (ordem do dono: o pipeline está em homologação e os pacotes não podem ser privados), mantendo o coletor fora do pacote e a versão única.
+- E2.42 (tech-lead): delta do review do APM (d6e29b4b..1a01ae22).
+- E2.43 (qa-engineer): delta do QA do APM no mesmo intervalo.
+- E2.44 (security-engineer): delta da segurança do APM no mesmo intervalo.
+- E2.45 (devops-engineer): devops do APM (classe C agora: Dockerfile e os dois compose com --import), no head 1a01ae22.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -141,3 +145,7 @@ ORDEM DO DONO (2026-11-18 13:37): tirar private dos package.json de contratos, m
 - 2026-11-18 13:38: brief selado docs/briefs/110-ship-to-production-node-backend-14.md 738d0d63fedc320b8b7271d596d303c409f789aa75d0619e1ee8de8fd6fb103b
 - 2026-11-18 13:39: Dono: os pontos 1 a 4 da lista ao DevOps foram feitos com o DevOps (pipeline no GitDev, branches protegidas, registro npm e registro de imagens) - mensagem: com o devops foram feitos.
 - 2026-11-18 13:39: Dono: o registro npm do GitDev não precisa de token (mensagem: 3- nao precisa de token).
+- 2026-11-18 13:41: brief selado docs/briefs/110-ship-to-production-tech-lead-6.md e978f1412c6081b38d8863bd468537f096db2166387cf4ebf0eae5b8fdadeac8
+- 2026-11-18 13:42: brief selado docs/briefs/110-ship-to-production-qa-engineer-5.md c53000998f7ab6bfb57a81a84d59254c74f85652a48c75aea297c53911f4c256
+- 2026-11-18 13:42: brief selado docs/briefs/110-ship-to-production-security-engineer-7.md ffdee366d9c11ccc26662fe5f978cf4990645d58281d2c635cf355e67cc5aba7
+- 2026-11-18 13:42: brief selado docs/briefs/110-ship-to-production-devops-engineer-9.md 99a634169727b640d835cfd3081a2074448a42d7ed06813dc96b9be557658789
