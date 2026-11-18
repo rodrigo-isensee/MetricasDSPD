@@ -19,6 +19,7 @@
 - E1.6 (dono): merge na main.
 - E1.7 (agile-coach): retrospectiva curta da release.
 - E1.8 (agile-coach): destravar o ciclo de melhoria (12 propostas abertas contra o máximo de 1): manter, reverter ou arquivar cada uma pela métrica.
+- E1.9 (agile-coach): uma proposta de melhoria do projeto, com métrica, das lições de 17/11.
 
 ## Fora do escopo
 - T5 (depende de dado no BusinessMap): pedido 109 · `confirmado`
@@ -40,3 +41,4 @@ DECISÃO DO DONO (2026-11-17 20:45): Resposta à pergunta 1 ou 2 (pular o CI ou 
 - 2026-11-17 21:17: T15: e2e corrigido pelo QA (E7.614, 2 arquivos, 66 para 67 e 7 para 8) e aprovado pelo review (E7.616, sem achados), sem rodar pnpm; commit local pedido ao assistente (fila276), sem push até o CI sem custo.
 - 2026-11-17 22:54: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-1.md 2a0cca86e1fa3d998a5d11edab4b8584cadbcb44daf04a68c28d40e916ec4b23
 - 2026-11-17 22:58: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-2.md 7447aa3595b45d13800db39a1293bfcacd876bda25f6633cbdba05c879fa19e2
+- 2026-11-17 23:04: brief selado docs/briefs/108-taticas-merge-e-promocao-agile-coach-3.md ebd0b017071251124186a2a525c26286e3b03c7d991e27f1a705cdfb89bde6ea
