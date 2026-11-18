@@ -117,6 +117,7 @@
 - E2.104 (node-backend): K-427, literais ::, "a, ,b" e "a b.exemplo.com" nos testes do APONTAMENTO_HOSTS (review A7, segurança A6).
 - E2.105 (tech-lead): review do K-427 (diff sem commit sobre d4ef5112 em server/tests/apontamento-config.test.ts).
 - E2.106 (tech-lead): review independente do K-425 (diff sem commit sobre d4ef5112 em CLAUDE.md e docs/engineering), por instância que não foi a autora.
+- E2.107 (qa-engineer): QA do K-427 (diff sem commit sobre d4ef5112 em server/tests/apontamento-config.test.ts).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -368,3 +369,5 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 17:58: brief selado docs/briefs/110-ship-to-production-tech-lead-24.md 960f4bbf4d2c50550716794f334937a1fadf21565ed3c618927f1d680c98f9bf
 - 2026-11-18 17:59: 2026-11-18 17:59 E2.103: K-425 entregue sem commit (tags de versão e reaplicação da seção 5 como alvo; 'fica a pedir ao DevOps' em 8 lugares; 4 arquivos, 11 linhas). Review independente E2.106.
 - 2026-11-18 17:59: brief selado docs/briefs/110-ship-to-production-tech-lead-25.md f7c3f9c0e41e3426f44bb6b98c0090b8b5d753baa1daf01c5e81c3fd33eeb024
+- 2026-11-18 18:00: 2026-11-18 18:00 E2.105: review do K-427 aprovado (só testes, sem achado). forge-check docs dá rc 1 por docs/reviews/110-gitdev-e-claude.md (A5 e A7 acima de 300 caracteres): encurtar no K-425. QA E2.107.
+- 2026-11-18 18:00: brief selado docs/briefs/110-ship-to-production-qa-engineer-16.md a12d2170fe64e657b7979d8c17fc7706911a9cbba92f355d1bf00ee79d99438a
