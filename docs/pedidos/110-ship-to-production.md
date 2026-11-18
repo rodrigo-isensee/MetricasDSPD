@@ -34,6 +34,8 @@ DECISÃO DO DONO (2026-11-18 10:03): P-110-1: o runtime de homologação e produ
 PERGUNTA AO DONO (2026-11-18 10:03): docs/architecture/110-divisao-repositorios.md → "P-110-2: a biblioteca de cálculo (contratos, metricas, mock) vai para o front-end como pacote publicado no registry npm do GitDev a partir do back-end (A, recomendado), ou como dependência git por tag (B)?"
 DECISÃO DO DONO (2026-11-18 10:08): P-110-2: a biblioteca (contratos, metricas, mock) vai ao front-end como pacote publicado no registry npm do GitDev a partir do back-end, os três na mesma versão → "A" · atributos: confere=seguro; forge=0.47.4
 PERGUNTA AO DONO (2026-11-18 10:08): docs/architecture/110-divisao-repositorios.md → "P-110-4: no projeto do front-end, preservar a história do git (cópia filtrada só com web e e2e, A, recomendado) ou começar com um commit único (B)?"
+DECISÃO DO DONO (2026-11-18 10:11): P-110-4: o projeto do front-end nasce com a história do git preservada (cópia filtrada só com web e e2e, git filter-repo num clone descartável) → "A" · atributos: confere=seguro; forge=0.47.4
+PERGUNTA AO DONO (2026-11-18 10:11): docs/architecture/110-divisao-repositorios.md; a pergunta é ao DevOps da Unifique pelo dono → "P-110-7: o pipeline do front-end poderá baixar a imagem da API do registry de contêiner do GitDev para rodar os testes e2e que conferem a API (A, recomendado; sem isso esses controles saem do portão do front), ou não (B)?"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
