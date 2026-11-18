@@ -27,6 +27,7 @@
 
 ## Decisões do usuário (registro literal)
 - decisões: no pedido 105 (fontes 1 e 2 de 9, campos sendo criados no BusinessMap; "desculpa a t7 era a resposta da t5": os campos são obrigatórios e serão preenchidos).
+PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fim real de uma Sprint muda depois (no BusinessMap), o T8 e o T15 de períodos passados devem recalcular (A, como todas as outras métricas hoje; recomendado) ou ficar congelados como foram publicados (B, exige uma tabela de versões da sprint, custo médio)?"
 
 ## Histórico
 - 2026-11-17 20:40: pedido aberto pela divisão do pedido 105 (ordem 6 do dono).
