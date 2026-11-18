@@ -62,3 +62,4 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 03:02: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-1.md de5886c25a26071e20833cae14c63c4655f166d3cfb45b5a8d61a64b29b025d2
 - 2026-11-18 03:07: E1.5 entregue (software-architect-4): plano corrigido, seção 8 por achado; migrações 0043 (B1) e 0044 (B2). Conferido pelo Jarvis: 0043 e 0044 livres em todas as branches locais e remotas do 105 e do 109.
 - 2026-11-18 03:07: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-2.md aab6b7e22fb1b54de9490cd6b5e93892ef96b7349bc5a58ed72b83f35b48970e
+- 2026-11-18 03:09: E1.6 entregue (node-backend-1, sem commit na 052h): migração 0043_bm_nomes_times, validações em TS e SQL, down com gatilho desligado só na transação, testes T-B1.1 a T-B1.5. Teste pedido ao assistente (fila306). O teste sequenciais falha até a 0042 do T8 chegar à develop: o B1 entra depois do T8.
