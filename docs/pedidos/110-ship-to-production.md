@@ -52,6 +52,7 @@
 - E2.38 (node-backend): volta 4 do passo 2: os 3 testes da ADR 0020 ainda falham porque o "!dist/coletor" do files do package.json de metricas contém a palavra coletor; tirar o coletor do pacote sem citar o nome no package.json.
 - E2.39 (devops-engineer): plano do ambiente de homologação na VM provisória (P-110-13 = A): segundo ambiente ao lado da produção, alimentado pela branch homolog do GitDev; o que existe (docker-compose.homolog.yml, homolog:subir, roteiro 105) e o que falta; o passo a passo para o dono, o que é do DBA e o que o time faz.
 - E2.40 (node-backend): volta 2 do worker: outbox-drenar.pg.test.ts:27 falha (o evento do teste fica pendente porque o lote de 20 pega pendentes de outros testes no banco compartilhado).
+- E2.41 (node-backend): tirar "private": true de packages/contratos, metricas e mock (ordem do dono: o pipeline está em homologação e os pacotes não podem ser privados), mantendo o coletor fora do pacote e a versão única.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -86,6 +87,7 @@ PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skil
 ORDEM DO DONO (2026-11-18 13:29): prioridade agora: ambiente de homologação → "foque em montar um ambeinte de hml"
 PERGUNTA AO DONO (2026-11-18 13:29): ordem do dono de focar no ambiente de homologação → "P-110-13: onde a homologação deve rodar? A: na VM provisória, como um segundo ambiente ao lado da produção (outro projeto do Compose, outra porta e outro banco), alimentado pela branch homolog do GitDev (recomendado: fica pronto com o que já existe). B: só local, na máquina do dono (pnpm run homolog:subir, que já existe). C: no Kubernetes do DevOps (depende deles)."
 DECISÃO DO DONO (2026-11-18 13:31): P-110-13: a homologação roda na VM provisória, como segundo ambiente ao lado da produção (outro projeto do Compose, outra porta, outro banco), alimentada pela branch homolog do GitDev → "A" · atributos: confere=seguro; forge=0.47.4
+ORDEM DO DONO (2026-11-18 13:37): tirar private dos package.json de contratos, metricas e mock (branch feature/110-l3-pacotes), para o pipeline do DevOps publicar; o coletor continua fora do pacote (ADR 0020) → "a pipeline esta em hml, porem os pacotes estao como private, tire"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
