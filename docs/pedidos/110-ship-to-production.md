@@ -99,3 +99,4 @@ PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skil
 - 2026-11-18 12:53: brief selado docs/briefs/110-ship-to-production-node-backend-6.md 1a2998a911aeb513c26fd696ab3b30b1dd6ed11ce7ace6ab33c92feda9ec8a02
 - 2026-11-18 12:59: brief selado docs/briefs/110-ship-to-production-node-backend-7.md bc0f32d64861c4ccac6ac3dc361c6f8428070d273df824d7cccf8225a73cd9c2
 - 2026-11-18 12:59: brief selado docs/briefs/110-ship-to-production-security-engineer-3.md 89ddd604e9c1ba95da945f990f45a784ad12893eda95917c9ea7664816560ce7
+- 2026-11-18 13:04: brief selado docs/briefs/110-ship-to-production-node-backend-8.md 7c6cd3a5321141fba18a2707ccda11542d183cc5318c8f80a9081b5d6d12de62
