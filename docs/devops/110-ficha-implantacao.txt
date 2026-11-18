@@ -2,7 +2,7 @@ IMPLANTAÇÃO — MetricasDSPD (métricas ágeis do DSPD) — PROPOSTA, NÃO PRO
 
 Repositório back-end: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd
 Repositório front-end: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd-frontend
-MR/branch: branches homolog (homologação) e main (produção) do repositório back-end; front-end no repositório próprio (link da branch final a informar pelo dono quando o chamado abrir)
+MR/branch: branches homolog (homologação) e main (produção) do repositório back-end; front-end no repositório próprio, branch develop: https://gitdev02.redeunifique.com.br/protheus/metricas-dspd-frontend/-/tree/develop
 Dono / contato: Rodrigo Isensee, Coordenador de Sistemas Corporativos (dono técnico e contato)
 Homologação: branch homolog, com coleta real e banco separado do DBA (senhas diferentes das de produção); produção: branch main
 Runtime: Kubernetes do DevOps; VM provisória só até a entrada no cluster
@@ -51,6 +51,7 @@ BANCO
 - Migration pesada: reprojeções do Acelerato (migração 0040) exigem coleta parada — janela autorizada fora do horário de coleta, aviso de 1 dia útil, combinada com o DBA
 - Arquivos: nenhum
 - One-shot: preparo (referências, reprojeções, critérios) hoje encadeado em vm-preparar; ainda não separado em comandos únicos
+- ref-sync-sle: roda no preparo de cada versão, junto das referências do BusinessMap (depois do ref-sync-businessmap, antes do ref-sync-ac), e não no cron semanal: o prazo só muda com o JSON da imagem (docs/architecture/110-ref-sync-sle.md); sem credencial de fonte, papel dspd_ref; comando "node --import tsx src/entradas/ref-sync-sle.ts"
 
 EXPOSIÇÃO
 - interno (rede corporativa) — hostnames metricasdspd.prod (produção) e metricasdspd.hml (homologação) — autenticação: nenhuma por enquanto, só rede interna (SSO fica para depois)
