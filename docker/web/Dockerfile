@@ -2,7 +2,8 @@
 # O @metricas-dspd/* vem do registry npm do GitDev (.npmrc da raiz, sem token). O token de leitura entra só como
 # segredo de build, nunca como ARG/ENV nem camada da imagem:
 #   docker build -f docker/web/Dockerfile --secret id=npmrc,src=$HOME/.npmrc -t metricas-dspd-web .
-FROM node:24-slim AS build
+# Base do build fixada por digest (18/11/2026).
+FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS build
 ENV CI=true
 RUN corepack enable
 WORKDIR /repo
@@ -13,7 +14,12 @@ ENV VITE_FONTE=$VITE_FONTE
 COPY . .
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc pnpm install --frozen-lockfile --filter "@metricas-dspd/web..." && pnpm --filter @metricas-dspd/web build
 
-FROM nginx:alpine
-COPY docker/web/nginx.conf /etc/nginx/conf.d/default.conf
+# Sem root, na 8080. Base fixada por digest (18/11/2026); para atualizar: docker buildx imagetools inspect (docs/devops/110-front-lote5.md).
+FROM nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+# Endereço da API atrás do proxy, com esquema. Troca por ambiente via environment (compose) ou ConfigMap (Kubernetes).
+ENV API_UPSTREAM=http://api:3000
+COPY docker/web/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /repo/web/dist /usr/share/nginx/html
-EXPOSE 80
+EXPOSE 8080
+# Só o próprio nginx (/); /health faria proxy para a API e misturaria as duas camadas.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -q --spider http://127.0.0.1:8080/ || exit 1
