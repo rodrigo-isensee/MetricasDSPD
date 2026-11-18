@@ -123,7 +123,7 @@
 - E2.110 (qa-engineer): QA da F6 do lote 3 no mesmo head.
 - E2.111 (node-backend): APM atualizado com a develop (7d7a5981): resolver os conflitos em .env.example (variáveis do lote 1 e do APM juntas) e docker-compose.prod.yml (sem o serviço worker, que saiu da produção, e com o --import do APM nos serviços que ficam).
 - E2.112 (node-backend): fatia F5 do lote 3 (K-422): server/src/entradas/worker.ts e server/tests/worker-fontes.test.ts, como em docs/architecture/110-lote3-jobs.md.
-- E2.113 (tech-lead): review do marco zero (feature/110-marco-zero-criterio, ecddb0c4) contra a P-110-29 e a T2.6.
+- E2.113 (tech-lead): review do marco zero (feature/110-marco-zero-criterio, 78fee612) contra a P-110-29 e a T2.6.
 - E2.114 (qa-engineer): QA do marco zero no mesmo head.
 - E2.115 (node-backend): lote 2 depois do merge da develop (5b266461): cobertura de branches do server 99.97% (4720/4721); achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
 - E2.116 (tech-lead): delta do review do lote 2: o teste novo de server/tests/acelerato-config-tls.test.ts (9822af5d) que cobre o ramo do PEM inválido com as duas fontes.
@@ -429,3 +429,6 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 19:25: 2026-11-18 19:25 E2.120: QA da F5 aprovado no c32f350c (12 testes; mutante sem o filtro cai; A1 recomendado: só acelerato deixa o worker ocioso sem teste que fixe). fila449: F5 para a develop depois do lote 2 e do APM.
 - 2026-11-18 19:29: 2026-11-18 19:29 fila de merges: forge/upgrade-0.47.7 mesclado na develop (!16, 560755da, P-110-18, pronto rc 0, pg 362), fora da ordem do 110 (era da fila antiga); fila451 reafirma a ordem.
 - 2026-11-18 19:30: 2026-11-18 19:30 fila451: fila antiga pausada de novo (K-416 com merge local c80cc8e3 na MetricasDSPD-092, sem push); verificações do lote 2, APM, F5, pacotes e marco zero na fila do suite-unica (2 vagas).
+- 2026-11-18 19:37: brief selado docs/briefs/110-ship-to-production-tech-lead-31.md 7d276d36a70e7b1a8393afd5cdf9e1829dd9b0d576d426cba484f719102ea67a
+- 2026-11-18 19:37: brief selado docs/briefs/110-ship-to-production-qa-engineer-19.md b5e93964842d434c45dddf2a88a6de5eab4915ff113a6394f2b8531ed4fd1175
+- 2026-11-18 19:38: 2026-11-18 19:38 fila440: páginas PV1 e TENDENCIA_SUST regeneradas (4+, 28-); pronto rc 0; feature/110-marco-zero-criterio = 78fee612. Portões E2.113 e E2.114 no 78fee612.
