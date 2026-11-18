@@ -78,6 +78,7 @@
 - E2.64 (qa-engineer): QA da raiz do front no mesmo intervalo.
 - E2.65 (security-engineer): segurança da raiz do front (.npmrc, .gitleaksignore, Dockerfile com segredo montado, dependências) no mesmo intervalo.
 - E2.66 (tech-lead): review independente do MR !7 (docs do GitDev e CLAUDE.md, e9e5a24b), por instância que não foi a autora.
+- E2.67 (tech-lead): volta 1 do MR !7: proteção das branches no GitDev escrita como alvo, não como feita (A1 bloqueante em CLAUDE.md:61, praticas.md:121, guia-do-desenvolvedor.md:163, fluxo-homologacao.md:189), A3 (homolog.yml e rodada noturna no presente em praticas.md:136-137) e A4 (título "feito pelo dono" em fluxo-homologacao.md:174).
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
