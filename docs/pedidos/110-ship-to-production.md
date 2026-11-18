@@ -71,6 +71,7 @@
 - E2.57 (devops-engineer): ficha de implantação atualizada com as respostas do dono (P-110-12 a P-110-24) e a lista do que ainda falta para virar docs/implantacao.txt.
 - E2.58 (devops-engineer): ficha com o contato (Rodrigo Isensee, Coordenador de Sistemas Corporativos) e o sal por ambiente (P-110-25).
 - E2.59 (react-frontend): volta 1 da raiz do front: format:check (tirar e2e como no monorepo ou formatar), regras próprias do eslint do monorepo que o web/src/test/lint.meta.test.ts confere (22 falhas), e2e/tests-api sem importar server/, .githooks/pre-push sem os scripts do back-end, .dockerignore (K-424).
+- E2.60 (software-architect): ref-sync-sle.ts entra na rotina semanal das referências ou não (quarta pendência da ficha); recomendação com evidência.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
