@@ -1,0 +1,222 @@
+import { Barras } from '@/components/charts'
+import {
+  CartaoMetrica,
+  ModoTabelaContext,
+  StatusMeta,
+  TabelaDados,
+  useModoTabela,
+} from '@/components/ui'
+import type { FiltrosSustentacao, ResultadoS1 } from '@metricas-dspd/contratos'
+import { entradaDoCatalogo } from '@/content/catalogo-metricas'
+import { useMetrica } from '@/data'
+import { fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
+import { fmtPrazo } from '../formatar'
+import { NOTAS_SUSTENTACAO } from '../notas'
+import { TextoInsuficiente } from './comuns'
+import { LeiaJunto } from '@/features/complementares/LeiaJunto'
+
+type Linha = ResultadoS1['prioridades'][number]
+type Classe = Linha['restauracao']
+type Medida = 'primeiroAtendimento' | 'restauracao'
+
+const MEDIDAS: { chave: Medida; titulo: string; sigla: string }[] = [
+  { chave: 'primeiroAtendimento', titulo: 'Primeiro atendimento', sigla: 'MTTA' },
+  { chave: 'restauracao', titulo: 'Restauração', sigla: 'MTTR' },
+]
+
+/** Todo número da célula (alvo e estatísticas) sai na unidade e no relógio do alvo da própria célula (K-314). */
+const prazo = (c: Classe, h: number, hd: number) => fmtPrazo(h, c.exibirEm, c.unidade, hd)
+
+const celula = (c: Classe, campo: 'p50' | 'p85' | 'p95' | 'media', hd: number) =>
+  c.estatistica.status === 'ok' ? prazo(c, c.estatistica.valor[campo], hd) : '—'
+
+function Bloco({
+  medida,
+  linhas,
+  horasPorDiaUtil,
+}: {
+  medida: (typeof MEDIDAS)[number]
+  linhas: readonly Linha[]
+  horasPorDiaUtil: number
+}) {
+  const ctx = useModoTabela()
+  const modo = ctx.modo
+  const k = medida.sigla
+  return (
+    <ModoTabelaContext.Provider value={{ ...ctx, codigo: `S1-${k}` }}>
+      <section aria-label={`${medida.titulo} (${k})`} data-testid={`s1-${k.toLowerCase()}`}>
+        <h4 className="mb-1 text-sm font-semibold">
+          {medida.titulo} ({k})
+        </h4>
+        <Barras
+          orientacao="horizontal"
+          descricao={`${medida.titulo}: tempo como proporção do alvo de cada prioridade`}
+          unidade="% do alvo"
+          formatar={(v) => fmtPct(v, 0)}
+          larguraRotulos={170}
+          altura={230}
+          categorias={linhas.map((l) => {
+            const c = l[medida.chave]
+            return {
+              rotulo: `${l.prioridade} · alvo ${prazo(c, c.alvoHoras, horasPorDiaUtil)}`,
+              valores: {
+                p50: c.razaoMediana === null ? null : c.razaoMediana * 100,
+                p85: c.razaoP85 === null ? null : c.razaoP85 * 100,
+              },
+            }
+          })}
+          series={[
+            { chave: 'p50', rotulo: 'Mediana' },
+            { chave: 'p85', rotulo: 'P85' },
+          ]}
+          referencias={[{ valor: 100, rotulo: 'Alvo (100%)' }]}
+        />
+        {modo === 'grafico' && (
+          <ul className="mt-1 text-sm">
+            {linhas.map((l) => {
+              const c = l[medida.chave]
+              return c.estatistica.status === 'insuficiente' ? (
+                <li key={l.prioridade}>
+                  {l.prioridade}:{' '}
+                  <TextoInsuficiente
+                    n={c.n}
+                    testid={`s1-insuficiente-${k.toLowerCase()}-${l.prioridade.toLowerCase()}`}
+                  />
+                </li>
+              ) : null
+            })}
+          </ul>
+        )}
+        <div className="mt-2">
+          <TabelaDados
+            codigo={`S1-${k}-detalhe`}
+            legenda={`${medida.titulo}: alvo, mediana, P85, P95 e média por prioridade (a média nunca aparece sozinha)`}
+            colunas={[
+              { chave: 'p', titulo: 'Prioridade' },
+              { chave: 'alvo', titulo: 'Alvo', alinhar: 'direita' },
+              { chave: 'p50', titulo: 'Mediana', alinhar: 'direita' },
+              { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
+              { chave: 'p95', titulo: 'P95', alinhar: 'direita' },
+              { chave: 'media', titulo: 'Média (referência)', alinhar: 'direita' },
+              { chave: 'base', titulo: 'Base', alinhar: 'direita' },
+              { chave: 'status', titulo: 'Situação' },
+            ]}
+            linhas={linhas.map((l) => {
+              const c = l[medida.chave]
+              return {
+                p: l.prioridade,
+                alvo: prazo(c, c.alvoHoras, horasPorDiaUtil),
+                p50: celula(c, 'p50', horasPorDiaUtil),
+                p85: celula(c, 'p85', horasPorDiaUtil),
+                p95: celula(c, 'p95', horasPorDiaUtil),
+                media: celula(c, 'media', horasPorDiaUtil),
+                base: `${fmtInteiro(c.n)} chamados`,
+                status:
+                  c.statusMeta === 'sem-referencia' ? (
+                    <TextoInsuficiente n={c.n} />
+                  ) : (
+                    <StatusMeta
+                      status={c.statusMeta}
+                      texto={
+                        c.statusMeta === 'dentro'
+                          ? 'Mediana dentro do alvo'
+                          : 'Mediana acima do alvo'
+                      }
+                    />
+                  ),
+              }
+            })}
+          />
+        </div>
+      </section>
+    </ModoTabelaContext.Provider>
+  )
+}
+
+type ForaDaMatriz = { outrasEscalas: number; semPrazo: number } | undefined
+
+/** S1: o que ficou fora da conta (outras escalas e sem prazo); a nota vale no corpo e no estado vazio (K-373). */
+function notaForaDaMatriz(f: ForaDaMatriz, vazio = false) {
+  return (
+    <p className="text-sm text-texto-2" data-testid="s1-fora-da-matriz">
+      {f !== undefined && vazio
+        ? `Fora da conta: ${fmtInteiro(f.outrasEscalas)} de outras escalas (DSPD-*, SSSC-*, com prazos próprios) e ${fmtInteiro(f.semPrazo)} sem prazo. Mede só os chamados da escala P1 a P5 da matriz.`
+        : f === undefined
+          ? 'Mede só os chamados da escala P1 a P5 da matriz.'
+          : `Mede só os chamados da escala P1 a P5 da matriz. Fora da conta: ${fmtInteiro(f.outrasEscalas)} de outras escalas (DSPD-*, SSSC-*, com prazos próprios) e ${fmtInteiro(f.semPrazo)} sem prazo.`}
+    </p>
+  )
+}
+
+export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
+  const m = entradaDoCatalogo('S1')
+  const q = useMetrica('S1', filtros)
+  const d = q.dados
+  const primeira = d?.prioridades.find((l) => l.restauracao.estatistica.status === 'ok')
+  const e = primeira?.restauracao.estatistica
+  const leitura =
+    d &&
+    (primeira && e?.status === 'ok'
+      ? `${primeira.prioridade}: metade dos chamados restaura em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85% em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
+      : 'Nenhuma prioridade tem 20 chamados para publicar mediana e P85.')
+  const todasInsuf = d?.prioridades.every(
+    (l) => l.restauracao.estatistica.status === 'insuficiente',
+  )
+  return (
+    <CartaoMetrica
+      codigo="S1"
+      titulo={m.nome}
+      pergunta={m.pergunta}
+      estado={q.estado}
+      atualizando={q.atualizando}
+      {...(d
+        ? {
+            base: d.base,
+            criterios: d.criterios,
+            baseVariante: todasInsuf ? ('insuficiente' as const) : ('ok' as const),
+            janelaPercentis: {
+              unidade: d.janelaPercentis.unidade,
+              quantidade: d.janelaPercentis.quantidade,
+            },
+            periodo: filtros.periodo,
+          }
+        : {})}
+      {...(leitura ? { leitura } : {})}
+      notasDoCartao={d?.notas}
+      nota={NOTAS_SUSTENTACAO.S1 as NonNullable<(typeof NOTAS_SUSTENTACAO)[string]>}
+      meta={m.meta}
+      fonte={m.fonte}
+      granularidade={m.granularidade}
+      onTentarDeNovo={q.recarregar}
+      erro={q.erro}
+      className="lg:col-span-12"
+      {...(d?.foraDaMatriz && d.foraDaMatriz.outrasEscalas + d.foraDaMatriz.semPrazo > 0
+        ? { complementoVazio: notaForaDaMatriz(d.foraDaMatriz, true) }
+        : {})}
+    >
+      {d && (
+        <div className="flex flex-col gap-6">
+          <p className="text-sm text-texto-2" data-testid="s1-excecoes">
+            {fmtInteiro(d.excecoesForaDaApuracao)}{' '}
+            {d.excecoesForaDaApuracao === 1 ? 'chamado aberto' : 'chamados abertos'} depois do
+            atendimento (de fora do cálculo). Hoje essa marca não vem do Acelerato, então nenhum
+            chamado sai do cálculo por esse motivo.
+          </p>
+          {notaForaDaMatriz(d.foraDaMatriz)}
+          <p className="text-sm text-texto-2" data-testid="s1-dia-util">
+            Dia útil da Sustentação: {fmtNumero(d.horasPorDiaUtil, 2)} h.
+          </p>
+          {MEDIDAS.map((medida) => (
+            <Bloco
+              key={medida.chave}
+              medida={medida}
+              linhas={d.prioridades}
+              horasPorDiaUtil={d.horasPorDiaUtil}
+            />
+          ))}
+          <LeiaJunto id="s1" />
+        </div>
+      )}
+    </CartaoMetrica>
+  )
+}

@@ -1,0 +1,429 @@
+import { useState } from 'react'
+import { TEXTO_NOTA_S12, type FiltrosSustentacao } from '@metricas-dspd/contratos'
+import { Barras, Histograma } from '@/components/charts'
+import {
+  AmostraInsuficiente,
+  CelulaInsuficiente,
+  EstadoSemDadoReal,
+  SeletorLocal,
+  StatusMeta,
+  TabelaDados,
+} from '@/components/ui'
+import { useMetrica } from '@/data'
+import { fmtInteiro, fmtMes, fmtPct, textoJanela } from '@/lib/formatar'
+import { textoTaxa } from '@/features/painel/propsCartao'
+import { fmtHU } from '@/features/sustentacao/formatar'
+import { CartaoComplementar } from './CartaoComplementar'
+import { NotaForaDoFluxo } from '@/features/sustentacao/components/comuns'
+import { CampoSemFonte, Leia } from './comuns'
+
+interface P {
+  filtros: FiltrosSustentacao
+}
+
+/** O17: causa raiz e concentração por sistema dos incidentes encerrados (Acelerato). */
+export function CartaoO17({ filtros }: P) {
+  const q = useMetrica('O17', filtros)
+  const d = q.dados
+  const topo = d?.porCausa?.reduce((a, b) => (b.n > a.n ? b : a), { causa: '', n: -1 })
+  return (
+    <CartaoComplementar
+      id="O17"
+      q={q}
+      semFonteParcial
+      leitura={
+        topo && topo.n > 0
+          ? `A causa raiz mais frequente é ${topo.causa}, com ${fmtInteiro(topo.n)} incidentes.`
+          : undefined
+      }
+    >
+      {(r) => (
+        <div className="flex flex-col gap-3">
+          <h4 className="text-sm font-semibold text-texto">Por causa raiz</h4>
+          {r.porCausa === null ? (
+            <EstadoSemDadoReal
+              codigo="O17-causa-raiz"
+              motivo={r.motivoCausaRaiz ?? 'causa raiz sem dado real'}
+            />
+          ) : (
+            <Barras
+              descricao="Incidentes encerrados por causa raiz"
+              orientacao="horizontal"
+              unidade="incidentes"
+              semLegenda
+              larguraRotulos={140}
+              categorias={r.porCausa.map((c) => ({ rotulo: c.causa, valores: { n: c.n } }))}
+              series={[{ chave: 'n', rotulo: 'Incidentes' }]}
+            />
+          )}
+          <h4 className="text-sm font-semibold text-texto">Por sistema</h4>
+          <Barras
+            descricao="Incidentes encerrados por sistema"
+            orientacao="horizontal"
+            unidade="incidentes"
+            semLegenda
+            larguraRotulos={140}
+            categorias={r.porSistema.map((c) => ({ rotulo: c.sistema, valores: { n: c.n } }))}
+            series={[{ chave: 'n', rotulo: 'Incidentes' }]}
+          />
+          {r.porCausa !== null && <Leia>A lista de causas é uma proposta do time.</Leia>}
+        </div>
+      )}
+    </CartaoComplementar>
+  )
+}
+
+/** S8: quantos incidentes ficaram sem resposta no campo (campo `semResposta`; sem ele, total menos com resposta). */
+function textoSemResposta(r: {
+  semResposta?: number | undefined
+  cobertura: { n: number; total: number }
+}): string {
+  const sem = r.semResposta ?? r.cobertura.total - r.cobertura.n
+  return `${fmtInteiro(sem)} ${sem === 1 ? 'incidente sem resposta' : 'incidentes sem resposta'} no campo.`
+}
+
+/** S8: taxa de reabertura de incidentes, com a referência do briefing. */
+export function CartaoS8({ filtros }: P) {
+  const q = useMetrica('S8', filtros)
+  const d = q.dados
+  return (
+    <CartaoComplementar
+      id="S8"
+      q={q}
+      baseVariante={d?.total.status === 'ok' ? 'ok' : 'insuficiente'}
+      complementoVazio={(r) =>
+        (r.semResposta ?? r.cobertura.total - r.cobertura.n) > 0 && (
+          <p className="text-sm" data-testid="s8-nota-vazio">
+            Fora da conta: {textoSemResposta(r)}
+          </p>
+        )
+      }
+      leitura={
+        d?.total.status === 'ok'
+          ? `${textoTaxa(d.total)} dos incidentes com resposta no campo de reincidência são reincidentes. Sem resposta fica fora da conta.`
+          : undefined
+      }
+    >
+      {(r) => (
+        <div className="flex flex-col gap-3">
+          <Barras
+            descricao="Taxa de reincidência de incidentes por mês, pelo mês de abertura"
+            unidade="% reincidentes"
+            semLegenda
+            formatar={(v) => fmtPct(v, 1)}
+            categorias={r.meses.map((m) => ({
+              rotulo: fmtMes(m.mes),
+              emAndamento: m.emAndamento,
+              valores: { taxa: m.taxa.status === 'ok' ? m.taxa.pct : null },
+            }))}
+            series={[{ chave: 'taxa', rotulo: '% reincidentes' }]}
+            referencias={[
+              { valor: r.metaMaxPct, rotulo: `Referência: abaixo de ${fmtPct(r.metaMaxPct)}` },
+            ]}
+          />
+          {r.cobertura.n < r.cobertura.total && (
+            <p className="text-sm text-atencao" data-testid="cobertura-S8">
+              Com resposta em {fmtInteiro(r.cobertura.n)} de {fmtInteiro(r.cobertura.total)}{' '}
+              incidentes. A taxa considera só os que têm resposta (sim ou não).{' '}
+              <span data-testid="sem-resposta-S8">{textoSemResposta(r)}</span>
+            </p>
+          )}
+          <TabelaDados
+            codigo="S8-meses"
+            legenda="Incidentes com resposta no campo de reincidência (denominador da taxa), por mês de abertura"
+            colunas={[
+              { chave: 'm', titulo: 'Mês' },
+              { chave: 'i', titulo: 'Com resposta', alinhar: 'direita' },
+              { chave: 'r', titulo: 'Reincidentes', alinhar: 'direita' },
+              { chave: 't', titulo: 'Taxa', alinhar: 'direita' },
+            ]}
+            linhas={r.meses.map((m) => ({
+              m: fmtMes(m.mes),
+              i: fmtInteiro(m.informados),
+              r: fmtInteiro(m.reabertos),
+              t: textoTaxa(m.taxa),
+            }))}
+          />
+          {r.total.status === 'ok' ? (
+            <StatusMeta
+              status={r.statusMeta}
+              texto={r.statusMeta === 'dentro' ? 'Abaixo de 5%' : 'Acima de 5%'}
+            />
+          ) : (
+            <AmostraInsuficiente
+              n={r.total.n}
+              codigo="S8"
+              oQue="A taxa de reincidência"
+              acoes={
+                <span data-testid="s8-falta-campo">
+                  Falta preencher no Acelerato o campo &quot;Este problema já ocorreu nos últimos 90
+                  dias?&quot; dos incidentes. A taxa volta a ser publicada quando houver 20
+                  incidentes com resposta (sim ou não).
+                </span>
+              }
+            />
+          )}
+        </div>
+      )}
+    </CartaoComplementar>
+  )
+}
+
+/** S9: tempo em pendência por motivo (horas úteis) e cumprimento da previsão de retorno. */
+export function CartaoS9({ filtros }: P) {
+  const q = useMetrica('S9', filtros)
+  const d = q.dados
+  const ok = d?.porMotivo.filter((m) => m.estatistica.status === 'ok') ?? []
+  return (
+    <CartaoComplementar
+      id="S9"
+      q={q}
+      semTabela
+      periodo={filtros.periodo}
+      janelaPercentis={d?.janelaPercentis}
+      baseVariante={ok.length === 0 ? 'insuficiente' : 'ok'}
+      leitura={
+        d
+          ? `Retorno dentro da previsão em ${textoTaxa(d.cumprimentoPrevisao)} das pendências com previsão. Janela de ${textoJanela(d.janelaPercentis)}.`
+          : undefined
+      }
+    >
+      {(r) => (
+        <TabelaDados
+          codigo="S9"
+          legenda="Horas úteis em Pendente, por motivo: P50, P85 e P95"
+          colunas={[
+            { chave: 'm', titulo: 'Motivo' },
+            { chave: 'n', titulo: 'Pendências', alinhar: 'direita' },
+            { chave: 'p50', titulo: 'P50', alinhar: 'direita' },
+            { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
+            { chave: 'p95', titulo: 'P95', alinhar: 'direita' },
+          ]}
+          linhas={r.porMotivo.map((m) => {
+            const v = m.estatistica.status === 'ok' ? m.estatistica.valor : undefined
+            const c = (k: 'p50' | 'p85' | 'p95') => (v ? fmtHU(v[k]) : <CelulaInsuficiente />)
+            return { m: m.motivo, n: fmtInteiro(m.n), p50: c('p50'), p85: c('p85'), p95: c('p95') }
+          })}
+        />
+      )}
+    </CartaoComplementar>
+  )
+}
+
+/** S10: fila de atribuição por prioridade (percentis, histograma e % aceito em até 15 min). */
+export function CartaoS10({ filtros }: P) {
+  const q = useMetrica('S10', filtros)
+  const [prioridade, setPrioridade] = useState<string | null>(null)
+  const d = q.dados
+  const atual = d?.prioridades.find((p) => p.prioridade === prioridade) ?? d?.prioridades[0]
+  const algumaOk = !!d?.prioridades.some((p) => p.estatistica.status === 'ok')
+  return (
+    <CartaoComplementar
+      id="S10"
+      q={q}
+      periodo={filtros.periodo}
+      janelaPercentis={d?.janelaPercentis}
+      baseVariante={algumaOk ? 'ok' : 'insuficiente'}
+    >
+      {(r) =>
+        atual && (
+          <SeletorLocal
+            codigo="S10"
+            rotulo="Prioridade"
+            valor={atual.prioridade}
+            onChange={setPrioridade}
+            itens={r.prioridades.map((p) => ({
+              valor: p.prioridade,
+              rotulo: p.prioridade,
+              contagem: p.n,
+              insuficiente: p.estatistica.status === 'insuficiente',
+            }))}
+          >
+            <div className="mt-3 flex flex-col gap-3">
+              {atual.estatistica.status === 'ok' ? (
+                <>
+                  <p className="text-sm font-medium" data-testid="percentis-S10">
+                    P50 {fmtHU(atual.estatistica.valor.p50)} · P85{' '}
+                    {fmtHU(atual.estatistica.valor.p85)} · P95 {fmtHU(atual.estatistica.valor.p95)}
+                  </p>
+                  {atual.histograma && (
+                    <Histograma
+                      faixas={atual.histograma}
+                      unidadeX="horas úteis"
+                      unidadeY="chamados"
+                      descricao={`Horas úteis em Aguardando atribuição, ${atual.prioridade}`}
+                    />
+                  )}
+                </>
+              ) : (
+                <AmostraInsuficiente n={atual.n} codigo="S10" oQue="Percentis e histograma" />
+              )}
+              <p className="text-sm">
+                Aceitos em até 15 minutos: {textoTaxa(atual.aceitosEm15min)}.
+              </p>
+            </div>
+          </SeletorLocal>
+        )
+      }
+    </CartaoComplementar>
+  )
+}
+
+const textoAvaliacoes = (n: number) => `${fmtInteiro(n)} ${n === 1 ? 'avaliação' : 'avaliações'}`
+
+/** S11: avaliação de Problema em P1, P2 e encerrados por contorno. */
+export function CartaoS11({ filtros }: P) {
+  const q = useMetrica('S11', filtros)
+  const d = q.dados
+  const celula = (t: Parameters<typeof textoTaxa>[0]) =>
+    t.status === 'ok' ? textoTaxa(t) : `${fmtInteiro(t.k)} de ${fmtInteiro(t.n)}`
+  return (
+    <CartaoComplementar
+      id="S11"
+      q={q}
+      semTabela
+      baseVariante={d?.escopo.status === 'ok' ? 'ok' : 'insuficiente'}
+      complementoVazio={(r) =>
+        r.semFluxo > 0 ? (
+          <NotaForaDoFluxo n={r.semFluxo} testid="s11-fora-do-fluxo" variante="sem-fluxo" vazio />
+        ) : null
+      }
+      leitura={
+        d
+          ? `${textoTaxa(d.escopo)} dos chamados P1, P2 e encerrados por contorno têm avaliação de Problema.`
+          : undefined
+      }
+    >
+      {(r) => {
+        const conversao = r.conversao
+        const fora = r.foraDaConversao ?? 0
+        return (
+          <div className="flex flex-col gap-3">
+            <TabelaDados
+              codigo="S11"
+              legenda="Chamados com avaliação de Problema registrada, por grupo (os grupos se sobrepõem)"
+              colunas={[
+                { chave: 'g', titulo: 'Grupo' },
+                { chave: 't', titulo: 'Com avaliação', alinhar: 'direita' },
+              ]}
+              linhas={r.porGrupo.map((g) => ({
+                g: g.grupo === 'Contorno' ? 'Encerrados por contorno' : g.grupo,
+                t: celula(g.taxa),
+              }))}
+            />
+            <Leia>
+              Um chamado pode estar em mais de um grupo; o total do escopo conta cada um uma vez.
+            </Leia>
+            {conversao === null && r.motivoConversao !== null && (
+              <Leia>{`Avaliações que viraram Registro de Problema: sem dado real. ${r.motivoConversao}`}</Leia>
+            )}
+            {conversao !== null && (
+              <div className="flex flex-col gap-1" data-testid="s11-conversao">
+                <p className="text-sm font-medium">
+                  Avaliações que viraram Registro de Problema:{' '}
+                  {conversao.status === 'ok'
+                    ? textoTaxa(conversao)
+                    : `Amostra insuficiente (${textoAvaliacoes(conversao.n)})`}
+                </p>
+                <Leia>
+                  {conversao.status === 'ok'
+                    ? `Mostra quantas avaliações de Problema terminaram em Registro de Problema aberto, pela decisão registrada no chamado. "Não aplicável" entra no total, mas não conta como aberto. Base: ${textoAvaliacoes(conversao.n)}.`
+                    : `A conversão ainda não é mostrada: há ${textoAvaliacoes(conversao.n)} registradas e são precisas pelo menos 20. Isto não significa zero.`}
+                  {fora > 0 &&
+                    ` ${textoAvaliacoes(fora)} ${fora === 1 ? 'ficou fora da conversão: esse chamado não tem' : 'ficaram fora da conversão: esses chamados não têm'} decisão registrada no campo.`}
+                </Leia>
+              </div>
+            )}
+            <NotaForaDoFluxo n={r.semFluxo} testid="s11-fora-do-fluxo" variante="sem-fluxo" />
+          </div>
+        )
+      }}
+    </CartaoComplementar>
+  )
+}
+
+type R12 = NonNullable<ReturnType<typeof useMetrica<'S12'>>['dados']>
+
+const totaisPorSistema = (d: R12): [string, number][] => {
+  const totais = new Map<string, number>()
+  for (const m of d.meses)
+    for (const x of m.porSistema) totais.set(x.sistema, (totais.get(x.sistema) ?? 0) + x.n)
+  return [...totais.entries()].sort((a, b) => b[1] - a[1])
+}
+
+/** Exceção de SLA sem dado mostra "sem dado" (padrão do painel), nunca 0%. */
+export const leituraS12 = (d: R12, [sistema, n]: [string, number]) =>
+  `${sistema} é o sistema com mais chamados no período: ${fmtInteiro(n)}. Chamados abertos no sistema depois do atendimento: ${d.excecaoSla ? textoTaxa(d.excecaoSla) : 'sem dado (hoje essa marca não vem do Acelerato)'}.`
+
+const TEXTO_S12_REINCIDENCIA_SEM_FONTE =
+  'Reincidência: sem dado. O campo de reincidência ainda não vem da coleta, por isso a proporção não é publicada. Isto não significa zero. O volume por sistema acima é dado real.'
+
+/** S12: volume por sistema, reincidência e exceção de SLA por registro posterior. */
+export function CartaoS12({ filtros }: P) {
+  const q = useMetrica('S12', filtros)
+  const d = q.dados
+  const ordenados = d ? totaisPorSistema(d) : []
+  return (
+    <CartaoComplementar
+      id="S12"
+      q={q}
+      leitura={d && ordenados[0] ? leituraS12(d, ordenados[0]) : undefined}
+      semFonteParcial
+    >
+      {(r) => (
+        <div className="flex flex-col gap-3">
+          <Barras
+            descricao="Chamados por sistema no período (soma dos meses)"
+            orientacao="horizontal"
+            unidade="chamados"
+            semLegenda
+            larguraRotulos={140}
+            categorias={ordenados.map(([sistema, n]) => ({ rotulo: sistema, valores: { n } }))}
+            series={[{ chave: 'n', rotulo: 'Chamados' }]}
+          />
+          {r.campoDisponivel ? (
+            <>
+              <TabelaDados
+                codigo="S12-reincidencia"
+                legenda={`Reincidência por sistema nas últimas ${fmtInteiro(r.parametros.janelaSemanas)} semanas`}
+                vazio="Nenhum chamado na janela."
+                colunas={[
+                  { chave: 's', titulo: 'Sistema' },
+                  { chave: 'n', titulo: 'Chamados', alinhar: 'direita' },
+                  { chave: 'i', titulo: 'Com campo informado', alinhar: 'direita' },
+                  { chave: 'r', titulo: 'Reincidentes', alinhar: 'direita' },
+                  { chave: 'p', titulo: 'Proporção', alinhar: 'direita' },
+                ]}
+                linhas={r.reincidencia.map((x) => ({
+                  s: x.sistema,
+                  n: fmtInteiro(x.chamados),
+                  i: fmtInteiro(x.informados),
+                  r: fmtInteiro(x.reincidentes),
+                  p: textoTaxa(x.proporcao),
+                }))}
+              />
+              {r.cobertura.n < r.cobertura.total && (
+                <p className="text-sm text-atencao" data-testid="cobertura-S12">
+                  Campo preenchido em {fmtInteiro(r.cobertura.n)} de {fmtInteiro(r.cobertura.total)}{' '}
+                  chamados. A proporção considera só o que foi informado.
+                </p>
+              )}
+            </>
+          ) : (
+            <CampoSemFonte codigo="S12" texto={TEXTO_S12_REINCIDENCIA_SEM_FONTE} />
+          )}
+          {r.excecaoSla === null && (
+            <p className="text-sm text-texto-2" data-testid="nota-S12-excecao-sla">
+              {(r.notas?.length ? r.notas : (['excecao-sla-s12-sem-fonte'] as const))
+                .map((id) => TEXTO_NOTA_S12[id])
+                .join(' ')}
+            </p>
+          )}
+          <Leia>
+            Por sistema, nunca por pessoa. Reincidente é o chamado com ticket anterior informado.
+          </Leia>
+        </div>
+      )}
+    </CartaoComplementar>
+  )
+}

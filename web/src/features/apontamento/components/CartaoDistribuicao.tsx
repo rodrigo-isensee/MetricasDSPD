@@ -1,0 +1,230 @@
+import { useState } from 'react'
+import { ID_SEM_PROJETO } from '@metricas-dspd/contratos'
+import { Barras } from '@/components/charts'
+import { AmostraInsuficiente, Botao, CelulaInsuficiente, TabelaDados } from '@/components/ui'
+import { fmtInteiro, fmtNumero } from '@/lib/formatar'
+import { useDadosAba } from '../dados'
+import { alturaGrafico, dezMaiores, separarSemProjeto } from '../dezMaiores'
+import { fmtApontamentos, fmtHoras } from '../formatar'
+import { CARTOES, INCOMPLETO, MAIORES, RESUMO_PROJETO, SUBGRUPO_SEM_COMENTARIO } from '../textos'
+import type { LinhaDistribuicao, RespostaApontamento } from '../types'
+import { SeloHorasIncompletas, temIncompleto } from './AvisoRegistroIncompleto'
+import { CartaoApontamento } from './CartaoApontamento'
+
+type Bloco = 'projeto' | 'tipo' | 'subgrupo'
+
+const CFG: Record<
+  Bloco,
+  {
+    codigo: string
+    titulo: string
+    chave: 'porProjeto' | 'porTipo' | 'porSubgrupo'
+    coluna: string
+  }
+> = {
+  projeto: {
+    codigo: 'AP-PROJETO',
+    titulo: 'Horas por projeto',
+    chave: 'porProjeto',
+    coluna: 'Projeto',
+  },
+  tipo: { codigo: 'AP-TIPO', titulo: 'Horas por tipo', chave: 'porTipo', coluna: 'Tipo' },
+  subgrupo: {
+    codigo: 'AP-SUBGRUPO',
+    titulo: 'Horas por subgrupo',
+    chave: 'porSubgrupo',
+    coluna: 'Subgrupo',
+  },
+}
+
+const rotuloLinha = (l: LinhaDistribuicao): string =>
+  l.foraDoEscopo ? `${l.rotulo} (Fora dos quadros coletados)` : l.rotulo
+
+function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
+  const cfg = CFG[bloco]
+  const recebidas = r.distribuicao[cfg.chave]
+  const [verTodos, setVerTodos] = useState(false)
+  // AP-PROJETO: a linha sem projeto sai das dez vagas e das contagens e fica fixa no fim (097, K-341, decisão 3a).
+  const { projetos, semProjeto } =
+    bloco === 'projeto'
+      ? separarSemProjeto(recebidas)
+      : { projetos: recebidas, semProjeto: undefined }
+  const corte = bloco === 'projeto' ? dezMaiores(projetos) : undefined
+  const cortado = corte !== undefined && corte.demais.quantidade > 0
+  const projetosMostrados = corte && cortado && !verTodos ? corte.visiveis : projetos
+  // A tabela de dados leva a linha sem projeto por último; o gráfico só tem projetos.
+  const linhas = semProjeto ? [...projetosMostrados, semProjeto] : projetosMostrados
+  const n = r.distribuicao.base.n
+  const incompletos = new Set(
+    bloco === 'projeto' && temIncompleto(r.registroIncompleto)
+      ? r.registroIncompleto.projetoIds
+      : [],
+  )
+  const comSelo = recebidas.filter((l) => incompletos.has(l.id))
+  const demaisIncompleto =
+    corte !== undefined && projetos.slice(corte.visiveis.length).some((l) => incompletos.has(l.id))
+  const grafico = (
+    <Barras
+      orientacao="horizontal"
+      descricao={`${cfg.titulo} (horas apontadas)`}
+      unidade="h"
+      formatar={(v) => fmtNumero(v, 1)}
+      larguraRotulos={200}
+      altura={alturaGrafico(projetosMostrados.length)}
+      semLegenda
+      categorias={projetosMostrados.map((l) => ({
+        rotulo: rotuloLinha(l),
+        valores: { h: l.segundos / 3600 },
+      }))}
+      series={[{ chave: 'h', rotulo: 'Horas apontadas', cor: 1 }]}
+    />
+  )
+  return (
+    <div className="flex flex-col gap-3">
+      {bloco === 'subgrupo' && (
+        <p className="text-sm text-texto-2" data-testid="explicacao-sem-comentario">
+          {SUBGRUPO_SEM_COMENTARIO.explicacao}
+        </p>
+      )}
+      {cortado && (
+        <p role="status" className="text-sm text-texto-2" data-testid="projetos-mostrando">
+          {verTodos ? MAIORES.mostrandoTodos(projetos.length) : MAIORES.mostrando(projetos.length)}
+        </p>
+      )}
+      {projetosMostrados.length === 0 ? null : cortado && verTodos ? (
+        <div
+          role="region"
+          tabIndex={0}
+          aria-label={MAIORES.regiao}
+          className="max-h-[360px] overflow-y-auto"
+          data-testid="projetos-todos"
+        >
+          {grafico}
+        </div>
+      ) : (
+        grafico
+      )}
+      {cortado && !verTodos && (
+        <p className="flex flex-wrap items-center gap-2 text-sm" data-testid="projetos-demais">
+          {MAIORES.demais(corte.demais.quantidade, fmtHoras(corte.demais.segundos))}
+          {demaisIncompleto && <SeloHorasIncompletas />}
+        </p>
+      )}
+      {cortado && (
+        <div>
+          <Botao className="text-xs" onClick={() => setVerTodos((v) => !v)}>
+            {verTodos ? MAIORES.verMaiores : MAIORES.verTodos(projetos.length)}
+          </Botao>
+        </div>
+      )}
+      {semProjeto && (
+        <p className="text-sm text-texto-2" data-testid="linha-sem-projeto">
+          {MAIORES.semProjeto(rotuloLinha(semProjeto), fmtHoras(semProjeto.segundos))}
+        </p>
+      )}
+      {comSelo.length > 0 && (
+        <ul
+          className="flex flex-col gap-1 text-sm"
+          aria-label={INCOMPLETO.projetosComSelo}
+          data-testid="selos-projeto-incompleto"
+        >
+          {comSelo.map((l) => (
+            <li key={l.id} className="flex flex-wrap items-center gap-2 break-words">
+              <span>{rotuloLinha(l)}</span>
+              <SeloHorasIncompletas />
+            </li>
+          ))}
+        </ul>
+      )}
+      {n < 20 && <AmostraInsuficiente n={n} codigo={cfg.codigo} oQue="Os percentuais" />}
+      <TabelaDados
+        codigo={`${cfg.codigo}-detalhe`}
+        legenda={`${cfg.titulo}: horas, apontamentos e parte das horas; a parte só aparece com 20 apontamentos ou mais`}
+        colunas={[
+          { chave: 'r', titulo: cfg.coluna },
+          { chave: 'h', titulo: 'Horas', alinhar: 'direita' },
+          { chave: 'a', titulo: 'Apontamentos', alinhar: 'direita' },
+          { chave: 'p', titulo: 'Parte das horas', alinhar: 'direita' },
+          ...(comSelo.length > 0 ? [{ chave: 'o', titulo: INCOMPLETO.colunaObservacao }] : []),
+        ]}
+        linhas={linhas.map((l) => ({
+          r: rotuloLinha(l),
+          h: fmtHoras(l.segundos),
+          a: fmtInteiro(l.apontamentos),
+          p:
+            l.participacao.status === 'ok' ? (
+              `${fmtNumero(l.participacao.pct, 0)}%`
+            ) : (
+              <CelulaInsuficiente />
+            ),
+          o: incompletos.has(l.id) ? INCOMPLETO.selo : '',
+        }))}
+      />
+    </div>
+  )
+}
+
+export function CartaoDistribuicao({ bloco }: { bloco: Bloco }) {
+  const d = useDadosAba()
+  const r = d.resposta
+  const cfg = CFG[bloco]
+  const linhas = r?.distribuicao[cfg.chave] ?? []
+  // A frase de leitura nunca escolhe a linha sem projeto (097, decisão 1a, A1 do review da E4.72).
+  const topo = linhas
+    .filter((l) => l.id !== ID_SEM_PROJETO)
+    .reduce<LinhaDistribuicao | undefined>(
+      (m, l) => (m === undefined || l.segundos > m.segundos ? l : m),
+      undefined,
+    )
+  const leitura = topo
+    ? `${rotuloLinha(topo)} reúne a maior parte das horas apontadas: ${fmtHoras(topo.segundos)}${
+        topo.participacao.status === 'ok'
+          ? ` (${fmtNumero(topo.participacao.pct, 0)}%)`
+          : ` em ${fmtApontamentos(topo.apontamentos)}`
+      }.`
+    : undefined
+  // Resumo do AP-PROJETO recolhido (CA-32: total de projetos e de horas, nunca por pessoa, equipe ou setor).
+  const totalSegundos = linhas.reduce((t, l) => t + l.segundos, 0)
+  const projetos = linhas.filter((l) => l.id !== ID_SEM_PROJETO).length
+  const resumoRecolhido =
+    bloco === 'projeto'
+      ? RESUMO_PROJETO(
+          projetos,
+          fmtHoras(totalSegundos),
+          linhas.some((l) => l.id === ID_SEM_PROJETO),
+        )
+      : undefined
+  const marcasDicionario = (r?.criterios ?? []).filter((c) => c.id.startsWith('dicionario'))
+  return (
+    <CartaoApontamento
+      codigo={cfg.codigo}
+      titulo={cfg.titulo}
+      texto={CARTOES[bloco]}
+      leitura={leitura}
+      comoLerExtra={
+        bloco === 'projeto' && temIncompleto(r?.registroIncompleto) ? INCOMPLETO.comoLer : undefined
+      }
+      base={r ? { n: r.distribuicao.base.n, unidade: 'apontamentos' } : undefined}
+      baseInsuficiente={!!r && r.distribuicao.base.n < 20}
+      {...(bloco === 'subgrupo'
+        ? { criterios: marcasDicionario, familiaCriterio: 'dicionario' as const }
+        : {})}
+      {...(bloco === 'subgrupo'
+        ? {
+            acoes: (
+              <Botao
+                className="text-xs"
+                onClick={() => d.definirLista('subgrupo', ['nao-classificado'])}
+              >
+                {SUBGRUPO_SEM_COMENTARIO.atalho}
+              </Botao>
+            ),
+          }
+        : {})}
+      resumoRecolhido={resumoRecolhido}
+      className={bloco === 'projeto' ? 'lg:col-span-12' : 'lg:col-span-6'}
+    >
+      {(r) => <Corpo bloco={bloco} r={r} />}
+    </CartaoApontamento>
+  )
+}

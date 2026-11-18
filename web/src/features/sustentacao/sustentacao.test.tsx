@@ -1,0 +1,399 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { TEXTO_NOTA_S1 } from '@metricas-dspd/contratos'
+import { describe, expect, it } from 'vitest'
+import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { fmtPrazo, fmtHU } from './formatar'
+import { NotaForaDoFluxo } from './components/comuns'
+import { limiteEspera } from '@/test/espera'
+
+/** A Sustentação está em calibração no cenário padrão (sem Dentro/Fora); estes casos exigem as metas avaliadas. */
+const SEM_CALIBRACAO = '/sustentacao?mock=sem-calibracao'
+
+async function cartao(codigo: string, url = '/sustentacao') {
+  const r = renderizarApp(url)
+  const el = await screen.findByTestId(`metrica-${codigo}`)
+  await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+    timeout: limiteEspera(8000),
+  })
+  return { ...r, el: el }
+}
+
+describe('formatação do prazo do S1 (K-314, Q-099-11)', () => {
+  it('cada prazo na unidade e no relógio do PROC (os 10 prazos, dia útil de 8,8 h)', () => {
+    expect(fmtPrazo(0.25, 'min', 'corrido', 8.8)).toBe('15 min corridos')
+    expect(fmtPrazo(0.5, 'min', 'corrido', 8.8)).toBe('30 min corridos')
+    expect(fmtPrazo(4, 'h', 'corrido', 8.8)).toBe('4 h corridas')
+    expect(fmtPrazo(8, 'h', 'util', 8.8)).toBe('8 h úteis')
+    expect(fmtPrazo(2, 'h', 'util', 8.8)).toBe('2 h úteis')
+    expect(fmtPrazo(17.6, 'dia', 'util', 8.8)).toBe('2 dias úteis')
+    expect(fmtPrazo(4, 'h', 'util', 8.8)).toBe('4 h úteis')
+    expect(fmtPrazo(44, 'dia', 'util', 8.8)).toBe('5 dias úteis')
+    expect(fmtPrazo(8.8, 'dia', 'util', 8.8)).toBe('1 dia útil')
+    expect(fmtPrazo(88, 'dia', 'util', 8.8)).toBe('10 dias úteis')
+  })
+
+  it('duas casas sem zeros sobrando; singular até 1,0', () => {
+    expect(fmtPrazo(4, 'dia', 'util', 8.8)).toBe('0,45 dia útil')
+    expect(fmtPrazo(13.2, 'dia', 'util', 8.8)).toBe('1,5 dias úteis')
+    expect(fmtPrazo(1, 'h', 'corrido', 8.8)).toBe('1 h corrida')
+    expect(fmtPrazo(0.5, 'h', 'util', 8.8)).toBe('0,5 h útil')
+    expect(fmtPrazo(1 / 60, 'min', 'corrido', 8.8)).toBe('1 min corrido')
+  })
+
+  it('converte dias pelo horasPorDiaUtil do resultado, sem constante', () => {
+    expect(fmtPrazo(17.6, 'dia', 'util', 8)).toBe('2,2 dias úteis')
+    expect(fmtPrazo(8.8, 'dia', 'util', 8)).toBe('1,1 dias úteis')
+  })
+
+  it('sem unidade de exibição (vigência anterior ao K-314): horas com o rótulo do relógio, sem deduzir pelo valor', () => {
+    expect(fmtPrazo(17.6, null, 'util', 8.8)).toBe('17,6 h úteis')
+    expect(fmtPrazo(0.25, null, 'corrido', 8.8)).toBe('0,25 h corrida')
+    expect(fmtPrazo(8.8, null, 'util', 8.8)).toBe('8,8 h úteis')
+  })
+
+  it('fmtHU segue em h úteis (S4, S9, S10)', () => {
+    expect(fmtHU(0.25)).toBe('0,25 h úteis')
+    expect(fmtHU(26.4)).toBe('26,4 h úteis')
+  })
+})
+
+describe('S3 e S2 sem zero falso (pedido 069, L9-a)', () => {
+  it('S3 com ajustesManuais nulo mostra "sem dado" na tabela e a nota; nunca 0', async () => {
+    const fonte = Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r) as Record<string, unknown> & { meses: object[] }
+          if (id === 'S3') {
+            c.meses = c.meses.map((m) => ({ ...m, ajustesManuais: null }))
+            c.notas = ['ajuste-prioridade-sem-dado-real']
+          }
+          if (id === 'S2') c.notas = ['excecao-sla-sem-fonte']
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+    renderizarApp('/sustentacao?mock=sem-calibracao', fonte)
+    const s3 = await screen.findByTestId('metrica-S3', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(s3).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
+    const tabela = within(s3).getByTestId('tabela-S3-resumo')
+    expect(tabela).toHaveTextContent('sem dado')
+    expect(within(s3).getByTestId('notas-cartao-S3')).toHaveTextContent(
+      'Ajustes manuais de prioridade: sem dado real',
+    )
+    const s2 = await screen.findByTestId('metrica-S2', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() =>
+      expect(within(s2).getByTestId('notas-cartao-S2')).toHaveTextContent(
+        'Chamados abertos no sistema depois do atendimento ficam de fora do cálculo.',
+      ),
+    )
+  })
+})
+
+describe('S1 com a nota da Q-099-5b (pedido 099)', () => {
+  it('mostra no cartão o texto da nota que o resultado indica', async () => {
+    const fonte = Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r)
+          if (id === 'S1') c.notas = ['primeiro-atendimento-inclui-automatica']
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+    renderizarApp('/sustentacao?mock=sem-calibracao', fonte)
+    const s1 = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(
+      () =>
+        expect(within(s1).getByTestId('notas-cartao-S1')).toHaveTextContent(
+          TEXTO_NOTA_S1['primeiro-atendimento-inclui-automatica'],
+        ),
+      { timeout: limiteEspera(8000) },
+    )
+  })
+})
+
+describe('S1 com a contagem de fora da matriz (pedido 105, E7.238)', () => {
+  it('mostra cada número no seu lugar: outras escalas e sem prazo', async () => {
+    const fonte = Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r)
+          if (id === 'S1') c.foraDaMatriz = { outrasEscalas: 7, semPrazo: 3 }
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+    renderizarApp('/sustentacao?mock=sem-calibracao', fonte)
+    const s1 = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(
+      () =>
+        expect(within(s1).getByTestId('s1-fora-da-matriz')).toHaveTextContent(
+          'Fora da conta: 7 de outras escalas (DSPD-*, SSSC-*, com prazos próprios) e 3 sem prazo.',
+        ),
+      { timeout: limiteEspera(8000) },
+    )
+  })
+})
+
+describe('S1 sem a contagem de fora da matriz (pedido 105, E7.238)', () => {
+  it('resultado sem foraDaMatriz mostra só o aviso da escala P1 a P5, sem número', async () => {
+    const fonte = Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r)
+          if (id === 'S1') delete c.foraDaMatriz
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+    renderizarApp('/sustentacao?mock=sem-calibracao', fonte)
+    const s1 = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(
+      () =>
+        expect(within(s1).getByTestId('s1-fora-da-matriz')).toHaveTextContent(
+          /^Mede só os chamados da escala P1 a P5 da matriz\.$/,
+        ),
+      { timeout: limiteEspera(8000) },
+    )
+  })
+})
+
+describe('painel Sustentação', () => {
+  it('mostra "Pede atenção no período" com link para S2 (SUS-01)', async () => {
+    renderizarApp('/sustentacao?mock=sem-calibracao')
+    const faixa = await screen.findByTestId('faixa-atencao', undefined, {
+      timeout: limiteEspera(8000),
+    })
+    expect(faixa).toHaveTextContent('Pede atenção no período')
+    const hrefs = () =>
+      within(faixa)
+        .queryAllByRole('link')
+        .map((l) => l.getAttribute('href'))
+    await waitFor(() => expect(hrefs()).toEqual(expect.arrayContaining(['#s2'])), {
+      timeout: limiteEspera(8000),
+    })
+  })
+
+  it('mostra os sete cartões com fonte Acelerato e granularidade chamado, e nada do BusinessMap', async () => {
+    renderizarApp('/sustentacao')
+    for (const c of ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7']) {
+      const el = await screen.findByTestId(`metrica-${c}`)
+      await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+        timeout: limiteEspera(8000),
+      })
+      expect(el).toHaveAttribute('id', c.toLowerCase())
+      expect(within(el).getByText('Fonte: Acelerato')).toBeInTheDocument()
+      expect(within(el).getByText('Granularidade: chamado')).toBeInTheDocument()
+      expect(within(el).queryByText(/BusinessMap/)).toBeNull()
+    }
+    // CA-8: minutos só no S1 (P1 e P2, primeiro atendimento, corridos); fora dele, nem minutos nem horas corridas.
+    for (const c of ['S2', 'S3', 'S4', 'S5', 'S6', 'S7']) {
+      const el = screen.getByTestId(`metrica-${c}`)
+      expect(within(el).queryByText(/minutos|(?<!8 h 48 )\bmin\b|horas corridas/)).toBeNull()
+    }
+    const mtta = within(screen.getByTestId('metrica-S1')).getByTestId('s1-mtta')
+    expect(within(mtta).queryByText(/minutos|\bmin\b(?! corridos)/)).toBeNull()
+  })
+
+  it('S1: sempre por prioridade; P1 com amostra insuficiente sem barra; exceções à parte; alvo com status em ícone e texto', async () => {
+    const { el } = await cartao('S1', SEM_CALIBRACAO)
+    const mttr = within(el).getByTestId('s1-mttr')
+    expect(within(mttr).getByTestId('s1-insuficiente-mttr-p1')).toHaveTextContent(
+      'Amostra insuficiente (10 de 20 itens mínimos)',
+    )
+    expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
+      /\d+ chamados abertos depois do atendimento \(de fora do cálculo\)/,
+    )
+    expect(within(el).getByTestId('s1-fora-da-matriz')).toHaveTextContent(
+      /Mede só os chamados da escala P1 a P5 da matriz\. Fora da conta: \d+ de outras escalas \(DSPD-\*, SSSC-\*, com prazos próprios\) e \d+ sem prazo\./,
+    )
+    const tabela = within(mttr).getByTestId('tabela-S1-MTTR-detalhe')
+    expect(within(tabela).getByRole('row', { name: /^P2/ })).toHaveTextContent(
+      'Mediana dentro do alvo',
+    )
+    expect(within(tabela).getByRole('row', { name: /^P4/ })).toHaveTextContent(/dias? úteis/)
+    expect(within(tabela).getByRole('row', { name: /^P1/ })).toHaveTextContent(
+      'Amostra insuficiente',
+    )
+    // a média só aparece ao lado da mediana, nunca sozinha
+    expect(
+      within(tabela).getByRole('columnheader', { name: 'Média (referência)' }),
+    ).toBeInTheDocument()
+    expect(within(tabela).getByRole('columnheader', { name: 'Mediana' })).toBeInTheDocument()
+  })
+
+  it('S2: primeiro atendimento e restauração separados, com "k de n" e status por célula', async () => {
+    const { el } = await cartao('S2', SEM_CALIBRACAO)
+    const t = within(el).getByTestId('tabela-S2-detalhe')
+    const p2 = within(t).getByRole('row', { name: /^P2/ })
+    expect(p2).toHaveTextContent('89,6% · 146 de 163')
+    expect(p2).toHaveTextContent('74,2% · 121 de 163')
+    expect(p2).toHaveTextContent('Abaixo de 90%')
+    expect(within(t).getByRole('row', { name: /^P5/ })).toHaveTextContent('Acima de 90%')
+  })
+
+  it('S2: célula com menos de 20 chamados perde o percentual e mantém "k de n"', async () => {
+    const { el } = await cartao('S2', '/sustentacao?periodo=4s')
+    const t = within(el).getByTestId('tabela-S2-detalhe')
+    const insuf = within(t).getAllByText(/Amostra insuficiente \(\d+ de 20 itens mínimos\)/)
+    expect(insuf.length).toBeGreaterThan(0)
+    const linha = insuf[0]?.closest('tr') as HTMLElement
+    expect(linha.textContent).toMatch(/\d+ de \d+/)
+    expect(linha.textContent).not.toMatch(/%/)
+  })
+
+  it('S3: absoluto por padrão e proporção pela URL, com ajustes manuais na tabela', async () => {
+    const { el, roteador } = await cartao('S3')
+    expect(within(el).getByRole('button', { name: 'Absoluto' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(within(el).getByTestId('tabela-S3-resumo')).toHaveTextContent(
+      'Ajustes manuais de prioridade no mês (S7)',
+    )
+    await userEvent.click(within(el).getByRole('button', { name: 'Proporção' }))
+    expect(roteador.state.location.search).toContain('s3=proporcao')
+    expect(within(el).getByRole('button', { name: 'Proporção' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
+
+  it('S4: uma prioridade por vez, sem aba "Todos"; célula prioridade x nível com menos de 20 não mostra tempo', async () => {
+    const { el } = await cartao('S4')
+    const abas = within(el).getAllByRole('tab')
+    expect(abas.map((a) => a.textContent.replace(/\s*\(.*$/, ''))).toEqual([
+      'P1',
+      'P2',
+      'P3',
+      'P4',
+      'P5',
+    ])
+    expect(within(el).queryByRole('tab', { name: /todos/i })).toBeNull()
+    await userEvent.click(within(el).getByRole('tab', { name: /^P2/ }))
+    const t = within(el).getByTestId('tabela-S4-detalhe')
+    expect(within(t).getByRole('row', { name: /^N1/ })).toHaveTextContent(/h úteis/)
+    expect(within(t).getByRole('row', { name: /^N3/ })).toHaveTextContent('Amostra insuficiente')
+    expect(within(t).getByRole('row', { name: /^Fornecedor/ })).toHaveTextContent('não se aplica')
+    expect(
+      within(el).getByText('Leia ao lado de S1 (tempo) e da reabertura; sem meta isolada.'),
+    ).toBeInTheDocument()
+    expect(within(el).queryByText(/ranking/i)).toBeNull()
+  })
+
+  it('S5: cinco motivos do domínio fechado, a faixa Outro e alternador de evolução', async () => {
+    const { el, roteador } = await cartao('S5')
+    const t = within(el).getByTestId('tabela-S5-detalhe')
+    expect(within(t).getAllByRole('row')).toHaveLength(8) // cabeçalho + 5 motivos + "Outro" + "Não informado"
+    expect(
+      within(t).getByText(/Sem conhecimento técnico no N1 \(Foco da meta\)/),
+    ).toBeInTheDocument()
+    await userEvent.click(within(el).getByRole('button', { name: 'Evolução mensal' }))
+    expect(roteador.state.location.search).toContain('s5=evolucao')
+  })
+
+  it('S6: cinco motivos (a vírgula faz parte do rótulo), "Outro" e "Não informado" à parte e taxa de contorno', async () => {
+    const { el } = await cartao('S6')
+    const t = within(el).getByTestId('tabela-S6-detalhe')
+    const linhas = within(t).getAllByRole('row').slice(1)
+    expect(linhas).toHaveLength(7) // 5 motivos + "Outro" + "Não informado"
+    expect(
+      within(t).getByRole('row', { name: /Reclassificado, não é incidente/ }),
+    ).toBeInTheDocument()
+    expect(within(t).getByRole('row', { name: /Não informado/ })).toBeInTheDocument()
+    expect(within(t).getByRole('row', { name: /^Outro/ })).toBeInTheDocument()
+    expect(within(el).getByTestId('s6-taxa-contorno')).toHaveTextContent('Taxa de contorno')
+  })
+
+  it('S7: dois blocos separados (prioridade e tipo), com "k de n" de justificativa e status só nele', async () => {
+    const { el } = await cartao('S7')
+    expect(within(el).getByTestId('s7-prioridade')).toBeInTheDocument()
+    expect(within(el).getByTestId('s7-tipo')).toBeInTheDocument()
+    expect(within(el).getByTestId('s7-justificados')).toHaveTextContent(/Justificados: \d+ de \d+/)
+    expect(within(within(el).getByTestId('s7-tipo')).queryByText(/justificad/i)).toBeNull()
+  })
+
+  it('erro em um cartão não derruba os outros e "Tentar de novo" o recupera', async () => {
+    renderizarApp('/sustentacao?mock=erro-uma-vez:s2')
+    const s2 = await screen.findByTestId('metrica-S2')
+    await waitFor(() => expect(s2).toHaveAttribute('data-estado', 'erro'), {
+      timeout: limiteEspera(8000),
+    })
+    const s3 = await screen.findByTestId('metrica-S3')
+    await waitFor(() => expect(s3).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
+    await userEvent.click(within(s2).getByRole('button', { name: /Tentar de novo/ }))
+    await waitFor(() => expect(s2).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
+  })
+
+  it('mock=vazio: cada cartão mostra o estado vazio com orientação', async () => {
+    renderizarApp('/sustentacao?mock=vazio')
+    expect(
+      await screen.findByTestId('estado-vazio-S1', undefined, { timeout: limiteEspera(8000) }),
+    ).toBeInTheDocument()
+    expect(
+      await screen.findByTestId('estado-vazio-S4', undefined, { timeout: limiteEspera(8000) }),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('faixa "Pede atenção" nos três estados (K-047)', () => {
+  it('carregando: avisa que está verificando e nunca diz "Nada pede atenção"', async () => {
+    renderizarApp('/sustentacao?mock=carregando')
+    const faixa = await screen.findByTestId('faixa-atencao')
+    expect(within(faixa).getByTestId('faixa-atencao-carregando')).toBeInTheDocument()
+    expect(faixa).not.toHaveTextContent('Nada pede atenção')
+  })
+
+  it('erro em uma métrica da faixa: mensagem com "Tentar de novo", sem "Nada pede atenção"', async () => {
+    renderizarApp('/sustentacao?mock=erro:s2')
+    const erro = await screen.findByTestId('faixa-atencao-erro', undefined, {
+      timeout: limiteEspera(8000),
+    })
+    expect(within(erro).getByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument()
+    expect(screen.getByTestId('faixa-atencao')).not.toHaveTextContent('Nada pede atenção')
+  })
+
+  it('sucesso: mostra os itens e nenhum estado de carregando ou erro', async () => {
+    renderizarApp(SEM_CALIBRACAO)
+    const faixa = await screen.findByTestId('faixa-atencao')
+    await waitFor(() => expect(within(faixa).queryAllByRole('link').length).toBeGreaterThan(0), {
+      timeout: limiteEspera(8000),
+    })
+    expect(screen.queryByTestId('faixa-atencao-carregando')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('faixa-atencao-erro')).not.toBeInTheDocument()
+  })
+})
+
+describe('nota de fora do fluxo (pedido 105, D2)', () => {
+  it('mostra quantos chamados ficaram fora da métrica, no singular e no plural, e some com zero', () => {
+    const { rerender } = render(<NotaForaDoFluxo n={1} testid="nota" />)
+    expect(screen.getByTestId('nota')).toHaveTextContent(
+      '1 chamado ficou fora desta métrica: é de outro fluxo, não tem fluxo ou tem mais de um. Ela vale só para os cinco fluxos do PROC.',
+    )
+    rerender(<NotaForaDoFluxo n={1234} testid="nota" />)
+    expect(screen.getByTestId('nota')).toHaveTextContent(
+      '1.234 chamados ficaram fora desta métrica: são de outro fluxo, não têm fluxo ou têm mais de um. Ela vale só para os cinco fluxos do PROC.',
+    )
+    rerender(<NotaForaDoFluxo n={0} testid="nota" />)
+    expect(screen.queryByTestId('nota')).toBeNull()
+  })
+})

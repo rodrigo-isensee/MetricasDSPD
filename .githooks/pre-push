@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Bloqueia envio para a main: ela só muda por pull request validado e mesclado pelo usuário.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "pre-push: envio para a main bloqueado. Abra um pull request; o usuário valida e faz o merge." >&2
+    exit 1
+  fi
+done
+
+# Checagem rápida antes de enviar (lint + typecheck); o resto fica com o CI.
+# Com alterações não commitadas (ex.: outro agente trabalhando na mesma árvore), uma falha pode não ser do commit
+# enviado: nesse caso só avisa, e o CI valida o commit de verdade.
+if ! { bash scripts/lint-alterados.sh && bash scripts/typecheck-alterados.sh; } >&2; then
+  if [ -n "$(git status --porcelain)" ]; then
+    echo "pre-push: lint/typecheck falharam com a árvore suja; seguindo (o CI valida o commit enviado)." >&2
+  else
+    echo "pre-push: lint/typecheck falharam; corrija antes de enviar." >&2
+    exit 1
+  fi
+fi
+
+# Desvio spec<->código: se o plugin Siegard estiver instalado nesta máquina, roda o --check dele (só local;
+# o CI não roda Python). Plugin ausente ou sem siegard-trace.json: segue em silêncio.
+trace_py="$(find "$HOME/.claude/plugins" -name trace.py -path '*siegard*' 2>/dev/null | head -n 1)"
+if [ -n "$trace_py" ] && [ -f siegard-trace.json ] && command -v python3 >/dev/null; then
+  for alvo in $(python3 -c 'import json;print(" ".join(json.load(open("siegard.json")).get("targets",{}).values()))' 2>/dev/null); do
+    python3 -B "$trace_py" --check "$alvo" >&2 || { echo "pre-push: desvio spec<->código (trace.py --check $alvo); revise e religue com --bind." >&2; exit 1; }
+  done
+fi
+exit 0
