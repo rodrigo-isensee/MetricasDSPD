@@ -100,6 +100,7 @@
 - E2.87 (qa-engineer): roteiro de smoke da homologação no cluster (metricas-dspd.homol.redeunifique.com.br), para o dono e o DevOps rodarem depois de cada promoção: painéis abrem, aba Apontamento 200 com APONTAMENTO_HOSTS e 421 com Host forjado, front na 8080 com API_UPSTREAM, health, sem dado de pessoa visível.
 - E2.88 (tech-lead): review do K-424 do front, de c96ae08a (outro repositório) a f9d55eb9 (outro repositório).
 - E2.89 (qa-engineer): QA do K-424 do front no mesmo intervalo.
+- E2.90 (node-backend): worker depois do merge da develop (86e798f0): cobertura de branches do server 99.97% (4697/4698) reprova o pronto; achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -300,3 +301,5 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 - 2026-11-18 16:26: 2026-11-18 16:26 E2.87: roteiro de smoke em docs/qa/110-smoke-homologacao.md (parte A no navegador, 10 passos; parte B curl e kubectl para o DevOps; homolog e produção por BASE). Não executado (sem acesso ao cluster).
 - 2026-11-18 16:27: 2026-11-18 16:27 E2.89: QA do K-424 do front aprovado com ressalva: fronteiras rc 0, hash-base sem --mock rc 2 com mensagem clara; gate.mjs reprova F8 (133.81 KB contra 130) sobre o web/dist existente, enquanto o pronto do autor mediu F8 127.32 KB ok; diferença a investigar em cartão (pronto e gate devem concordar). Spec L9-a só roda com a API do back-end.
 - 2026-11-18 16:28: 2026-11-18 16:27 E2.88: review do K-424 do front aprovado (A1 hash-base chamado sem --mock, A2 verificações BM x AC e de tempo do verificar-fronteiras olham pastas que o front não tem; recomendados, vão ao K-426 com a diferença do F8). fila416: assistente commita e mescla na develop do front.
+- 2026-11-18 16:34: 2026-11-18 16:34 fila de merges: worker não mesclado; depois do merge da develop (86e798f0) o pronto do server reprova por cobertura de branches 99.97% (4697/4698); suíte pg verde (362). E2.90 ao node-backend.
+- 2026-11-18 16:34: brief selado docs/briefs/110-ship-to-production-node-backend-18.md 0d647cbbcbd18e66d4ccaf32c6b380e44fa2cd80ad5d11629b2d3b2dc493b75c
