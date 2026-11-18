@@ -17,6 +17,8 @@
 
 - E1.3 (software-architect): plano técnico de implementação de E1, E3 e E4 com as decisões 6 a 11 do dono, em lotes por arquivo, para o tech-lead dar a classe.
 - E1.4 (tech-lead): review do plano docs/architecture/features/098-plano.md e a classe de cada lote (forge-check classe), com o corte em branches por arquivo.
+- E1.5 (software-architect): corrigir o plano com os bloqueantes A1 a A3 e os 7 recomendados do docs/reviews/098-plano.md.
+- E1.6 (node-backend): lote B1 (migração com os nomes reais dos times) na worktree /home/rodrigoisensee/MetricasDSPD-052h, em paralelo à E1.5.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -39,6 +41,7 @@ DECISÃO DO DONO (2026-11-12 15:51): Decisão 9: 9a, os times 22 (wf 65) e 23 (w
 DECISÃO DO DONO (2026-11-12 15:51): Decisão 10 (P-098-5, workflow 333 Pequenas Melhorias do quadro 79): não vira time. Volta ao dono a consequência: hoje card de story em workflow sem linha na tabela de times fica fora de todo o fluxo (discovery 098 §3), não só do filtro de equipe. → "este nao e time" · atributos: confere=seguro
 DECISÃO DO DONO (2026-11-12 15:52): Decisão 10 fechada: o workflow 333 Pequenas Melhorias (quadro 79) é de features, não de stories; não é time; uma feature pode ter mais de um time. A C-BM3 o classificou como workflow de story: o arquiteto corrige no plano do B1 (nível feature, sem linha de time, feature nunca no mesmo histograma que story) e só volta ao dono se aparecer regra nova. → "esse cards sao de features, features podem ter mais de um time" · atributos: confere=seguro
 DECISÃO DO DONO (2026-11-12 15:53): Decisão 11 (P-098-2): 11a, recalcular a série histórica inteira da Sustentação com todos os times do recorte, com a marca 098:recorte-todos-os-times na data da mudança (T2.6). → "A" · atributos: confere=seguro
+PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, só o B3 → "P-098-S1: o workflow 333 (Pequenas Melhorias, quadro 79) sempre foi de features (correção: vale desde 2026-11-10, sem marca nos gráficos) ou passou a ser de features numa data (processo: marca nas métricas do fluxo nessa data)? Recomendação: correção, pela sua frase 'esses cards são de features'."
 
 ## Histórico
 - 2026-11-11 13:35: pedido aberto pelo Jarvis a partir do 097.
@@ -53,3 +56,6 @@ DECISÃO DO DONO (2026-11-12 15:53): Decisão 11 (P-098-2): 11a, recalcular a s�
 - 2026-11-18 02:44: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-3.md cf3af0b09d512f2b310d9c93912fa864a7f34a45ff260f98d4d631ea89d21af6
 - 2026-11-18 02:51: E1.3 entregue (software-architect-3): plano em lotes B0 (ADR 0032), B1 (migração 0042, 45 nomes), B2 (workflow 333 como feature, 0043), A2 (recorte orgs 3 e 13, marca 098:recorte-todos-os-times), A3 (texto). Suposição S-1: o 333 como correção. P-098-3 e a rodada D3 do dono bloqueiam o A1 e o A4, não o código.
 - 2026-11-18 02:52: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-1.md ccb65f849bd8f06996163997ecd09e0538b2051e740c20bf3f6d60628009efc6
+- 2026-11-18 03:02: E1.4 reprovado (tech-lead-1, docs/reviews/098-plano.md): 3 bloqueantes de texto (motivo do 333 decidido no código; granularidade feature inexistente, é frente; contagem pode subir). B1 e A3 podem começar. Classes: B0 T, B1 N, B2 N, A2 N, A3 T ou N; todo PR do 098 com parecer de segurança. S-1 vai ao dono, sem travar código.
+- 2026-11-18 03:02: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-4.md 75a6bab74fb94c1d8888c1460aa96ef3a432d934e4b3b6869a36bac37f5f1b58
+- 2026-11-18 03:02: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-1.md de5886c25a26071e20833cae14c63c4655f166d3cfb45b5a8d61a64b29b025d2
