@@ -21,6 +21,12 @@
 - E2.7 (node-backend): volta 1 do lote 2: a lista de variáveis faltantes da coleta ac deixou de citar o certificado quando nem FILE nem PEM existem (coleta-nomes-env.test.ts:27).
 - E2.8 (node-backend): passo 2 da divisão (docs/architecture/110-divisao-repositorios.md e ADR 0034): empacotar contratos, metricas e mock em JS e .d.ts, versão única, e provar no monorepo que a web funciona consumindo os pacotes empacotados (pnpm pack, sem registry), com o mesmo número de testes e o mesmo hash da base mock.
 - E2.9 (node-backend): volta 2 do lote 2: lint barrou o envio (acelerato-config-tls.test.ts:99 e :120, _arquivo sem uso).
+- E2.10 (tech-lead): review do lote 1 (feature/110-l1-env-e-docs, e31d2081).
+- E2.11 (qa-engineer): QA do lote 1 no mesmo head.
+- E2.12 (security-engineer): segurança do lote 1 (gatilho .env.example) no mesmo head.
+- E2.13 (tech-lead): review do lote 2 (feature/110-l2-pem-acelerato, 49967f0a).
+- E2.14 (qa-engineer): QA do lote 2 no mesmo head.
+- E2.15 (security-engineer): segurança do lote 2 (TLS do Acelerato e .env.example) no mesmo head.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -65,3 +71,9 @@ DECISÃO DO DONO (2026-11-18 12:31): P-110-3: back-end e front-end em repositór
 - 2026-11-18 12:30: brief selado docs/briefs/110-ship-to-production-node-backend-2.md 455ef365eed60797bbc2d2876f309b96586eb5a251c04d84e279a38a2ad91317
 - 2026-11-18 12:32: brief selado docs/briefs/110-ship-to-production-node-backend-3.md 80218aa4518830ac894f1b41731c47870ebaf3699fda553397185c5c1fbfab63
 - 2026-11-18 12:32: brief selado docs/briefs/110-ship-to-production-node-backend-4.md a46ccab2d23ed3784147c44717c5937fe8b1e886ebccf35fad9fbca992eff85c
+- 2026-11-18 12:35: brief selado docs/briefs/110-ship-to-production-tech-lead-1.md 8ab7e0ce8a7cd660aec40bb4c3b91c48b25125c9fe02207aaeeb216329779204
+- 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-1.md 698f46950f3429c3c36fb657f369869e6a68f8739efdce3eb0e5bd35365d1d24
+- 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-security-engineer-1.md 4b5b6f5c24670f64f7c4b911a34d43265817a480ce971172b480b7a5dc302361
+- 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-tech-lead-2.md c9567ebe862e8d45156ac2090c67c19e97823ed1215bd4f7fef844cb034ebc81
+- 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-2.md ceb3fde6f80cf11b4f61549fd0582c2642f16b141624912368049a1a5b10c0a0
+- 2026-11-18 12:36: brief selado docs/briefs/110-ship-to-production-security-engineer-2.md a7dcbc2d44b6cdec607cb27794419e09f9f79332390169c78d0abd39c8c88d7d
