@@ -2,7 +2,9 @@
 
 Pedido: 107-ci-sem-gasto (E7.613 do 105). Autor: devops-engineer. Data: 2026-11-17. Rascunho sem commit; não é parecer de revisão. Responde a `docs/security/107-runner-proprio.md` (reprovado: A1 a A3 bloqueantes, A4 a A9 recomendados). Leitor: assistente do app (aplica), security-engineer (revalida), dono (executa no terminal dele), tech-lead (workflows).
 
-Nada foi executado: só leitura de arquivos. Nenhum `docker`, runner, token ou `.env` tocado. Os scripts abaixo passaram por `bash -n`/`shellcheck` quando disponíveis (ver relatório); **não foram rodados**. O que depende de rodar está marcado "validar".
+Revisão 2 (2026-11-17, E1.11): ajustes A10 a A14 da revalidação em `docs/security/107-runner-proprio.md` (aceita o desenho no papel), remoção do v1 e ordem de aplicação (seção 7). Mudou: seções 2 (A10, A11), 6.2 a 6.7 (A12, A13, A14), 7 e a nova 7.1 (remover o v1).
+
+Nada do runner foi executado: só leitura de arquivos. Nenhum `docker`, runner, token ou `.env` tocado. Só o comando da prova do JIT (A10) foi rodado, com variável fictícia e processos locais (seção 2). Os scripts abaixo passaram por `bash -n`/`shellcheck` quando disponíveis (ver relatório); **não foram rodados**. O que depende de rodar está marcado "validar".
 
 ## 1. Decisão: A1 (nada de `--privileged`)
 
@@ -44,9 +46,37 @@ WSL (dono)                      rede docker "metricas-ci" 172.30.77.0/24 (só sa
 
 ## 2. A2 (efêmero, token de uso único fora de `-e` e de arquivo)
 
-- Registro por **configuração JIT** (`generate-jitconfig`): vale para um runner e um job; o runner some do GitHub ao terminar. O `gh` do dono, que só existe no host, gera o JIT; o valor vai ao contêiner por **stdin** (`printf ... | docker run -i`), lido pelo entrypoint e passado ao runner por variável de ambiente do processo (`ACTIONS_RUNNER_INPUT_JITCONFIG`), nunca em `-e`, em argumento, em arquivo, nem em `docker inspect`. O token de registro de 1 hora deixa de existir (A9).
-- Não há `.credentials` persistente; a credencial vive na memória do runner e morre com o contêiner. O contêiner é recriado a cada job (`docker run --rm`).
-- Validar (condição para a segurança aprovar): no primeiro job real, um passo `tr '\0' '\n' </proc/*/environ 2>/dev/null | grep -c JITCONFIG` deve dar 0 nos processos do job. Se der mais que 0, o runner não limpa a variável: trocar para `--jitconfig` por argumento não resolve (aparece em `/proc/*/cmdline`); a saída é o JIT por arquivo em `tmpfs` apagado antes do `exec` (ajuste de 3 linhas no entrypoint). Mesmo no pior caso, o valor só serve para o runner daquele job.
+- Registro por **configuração JIT** (`generate-jitconfig`): vale para um runner e um job; o runner some do GitHub ao terminar. O `gh` do dono, que só existe no host, gera o JIT; o valor vai ao contêiner por **stdin** (`printf ... | docker run -i`), lido pelo entrypoint e passado ao runner por variável de ambiente do processo (`ACTIONS_RUNNER_INPUT_JITCONFIG`). Nunca vai em `-e`, em argumento, em arquivo nem em `docker inspect`. **Ele fica visível em `/proc/<pid>/environ` dentro do contêiner** (ver A11 abaixo). O token de registro de 1 hora deixa de existir (A9).
+- Não há `.credentials` persistente em disco; a credencial vive na memória do runner e morre com o contêiner. O contêiner é recriado a cada job (`docker run --rm`).
+
+### A11: o JIT fica legível pelo job (risco residual registrado)
+
+- O `entrypoint.sh` exporta a variável e faz `exec run.sh`. O `run.sh` e o `run-helper.sh` são bash que chamam o próximo sem `exec` e ficam vivos durante o job, e o `Runner.Listener` nasce com a variável. O bloco `environ` inicial de cada processo fica em `/proc/<pid>/environ` até o processo morrer, e todos eles têm o uid 10001, o mesmo dos passos do job. A afirmação anterior deste texto ("nunca em /proc") estava errada.
+- **Dá para limpar? Não, dentro do contêiner.** `unset` no entrypoint não altera o `environ` de um processo já criado por `exec`; um passo do job não consegue apagar o `environ` dos outros processos; trocar para `--jitconfig` por argumento só move o valor para `/proc/*/cmdline`; o arquivo em `tmpfs` apagado antes do `exec` não resolve pelo mesmo motivo (mesmo uid). A segurança concluiu o mesmo (A11) e não exige o esforço.
+- **Impacto: baixo.** O JIT vale para um runner e um job, e esse job já é o código em execução. O runner some do GitHub ao terminar e o valor não sobrevive ao contêiner. Ler o valor não dá job de outra branch, não dá o portão de `homolog`, não dá acesso ao host. Risco aceito como residual baixo pela segurança, sem aceite formal do dono. Mantém-se o aviso: **nenhum segredo de maior alcance pode entrar neste contêiner** (`-e`, montagem ou arquivo), porque o job o leria do mesmo jeito.
+
+### A10: a prova do JIT num job real
+
+O comando antigo (`tr ... </proc/*/environ`) não provava nada: o bash recusa um glob com vários arquivos num redirecionamento ("ambiguous redirect"), o `tr` não roda e o `grep -c` imprime 0 sempre. Comando correto, para um passo de um job real no runner:
+
+```bash
+for f in /proc/[0-9]*/environ; do tr '\0' '\n' <"$f" 2>/dev/null; done | grep -c '^ACTIONS_RUNNER_INPUT_JITCONFIG='
+```
+
+Resultado esperado: **maior que 0** (o risco da A11 já está aceito; o número confirma o desenho, não é falha). O valor da variável nunca é impresso: `grep -c` só conta.
+
+Testado antes, aqui, com variável fictícia (`X_RUNNER_INPUT_JITCONFIG`, só processos locais, sem runner):
+- forma antiga, caso que deve falhar: `bash: /proc/*/environ: ambiguous redirect` e contagem `0`, mesmo com a variável presente em processos vivos;
+- forma nova com a variável presente: contagem `5`;
+- forma nova sem a variável (depois que os processos do teste anterior morreram): contagem `0` e código de saída 1 do `grep`, então a forma nova distingue "tem" de "não tem".
+
+No job de prova (seção 7, passo 4) o passo guarda o número e o confere, sem `continue-on-error`:
+
+```bash
+n=$(for f in /proc/[0-9]*/environ; do tr '\0' '\n' <"$f" 2>/dev/null; done | grep -c '^ACTIONS_RUNNER_INPUT_JITCONFIG=' || true)
+echo "JITCONFIG visivel em $n environ"
+test "$n" -gt 0   # esperado: o job fica verde so se a contagem for maior que 0
+```
 
 ## 3. A3 (sem API do Docker em TCP)
 
@@ -133,7 +163,7 @@ RUN test "${GITLEAKS_SHA256}" != RESOLVER \
 RUN useradd -m -u 10001 -s /bin/bash runner
 COPY --from=runner --chown=runner:runner /home/runner /home/runner
 RUN /home/runner/bin/installdependencies.sh && rm -rf /var/lib/apt/lists/*
-COPY --chmod=0755 pg-start.sh entrypoint.sh sonda.sh /opt/
+COPY --chmod=0755 pg-start.sh entrypoint.sh sonda.sh rede-teste.sh /opt/
 ENV PATH=/usr/lib/postgresql/17/bin:$PATH \
     RUNNER_ALLOW_RUNASROOT=0 \
     ACTIONS_RUNNER_PRINT_LOG_TO_STDOUT=1
@@ -157,10 +187,16 @@ pg_isready -h 127.0.0.1 -p 5432 -U postgres
 
 ### 6.4 `runner-imagem/entrypoint.sh`
 
+A12: a cada job, antes de ler o JIT e de subir o runner, o entrypoint confere as **regras de rede de fato** (alvos que devem dar timeout), não a marca `/run/metricas-ci.ok`. Um `iptables -F` deixa a marca e libera a rede local; aqui o contêiner sai com erro. Custo: cerca de 2 s por alvo em sequência, até uns 10 s no pior caso (alvos em paralelo no `rede-teste.sh`, ver 6.5a, caem para uns 3 s).
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-if [ "${1:-}" = sonda ]; then exec /opt/sonda.sh; fi
+case "${1:-}" in
+  sonda) exec /opt/sonda.sh ;;
+  rede)  exec /opt/rede-teste.sh ;;   # so a conferencia de rede (o laco usa antes de gerar o JIT)
+esac
+/opt/rede-teste.sh || { echo 'rede local acessivel: regras do runner-rede.sh ausentes; job recusado' >&2; exit 1; }
 IFS= read -r jit || true            # JIT por stdin: nunca por -e, argumento ou arquivo
 [ -n "${jit:-}" ] || { echo 'sem configuracao JIT no stdin' >&2; exit 1; }
 /opt/pg-start.sh
@@ -184,16 +220,49 @@ if env | grep -Eiq 'JITCONFIG|RUNNER_TOKEN|GH_TOKEN|GITHUB_TOKEN'; then falha 't
 /opt/pg-start.sh >/dev/null && passa 'postgres 17 no ar' || falha 'postgres'
 [ "$(cat /sys/fs/cgroup/memory.max)" != max ] && passa "memoria limitada ($(cat /sys/fs/cgroup/memory.max))" || falha 'sem limite de memoria'
 [ "$(cat /sys/fs/cgroup/pids.max)" != max ] && passa "pids limitado ($(cat /sys/fs/cgroup/pids.max))" || falha 'sem limite de pids'
-gw="$(ip route | awk '/^default/{print $3; exit}')"
-for alvo in "$gw:22" 10.0.0.1:80 172.16.0.1:80 192.168.0.1:80 169.254.169.254:80 100.64.0.1:80; do
-  curl -s -m 4 -o /dev/null "http://$alvo" ; rc=$?
-  [ "$rc" = 28 ] && passa "bloqueado (timeout): $alvo" || falha "alcancavel ou rejeitado (rc=$rc): $alvo"
-done
+/opt/rede-teste.sh amplo >/tmp/rede.out 2>&1; rc=$?; cat /tmp/rede.out
+[ "$rc" = 0 ] && passa 'rede local e faixas privadas bloqueadas' || falha 'rede local acessivel'
+# A13: o estado de fato do contêiner, nao so o desenho (campos de /proc/self/status)
+st() { awk -v k="$1:" '$1==k{print $2}' /proc/self/status; }
+[ "$(st CapEff)" = 0000000000000000 ] && passa 'CapEff zerado' || falha "CapEff=$(st CapEff)"
+[ "$(st CapBnd)" = 0000000000000000 ] && passa 'CapBnd zerado' || falha "CapBnd=$(st CapBnd)"
+[ "$(st NoNewPrivs)" = 1 ] && passa 'NoNewPrivs=1' || falha "NoNewPrivs=$(st NoNewPrivs)"
+[ "$(st Seccomp)" = 2 ] && passa 'Seccomp=2 (filtro ativo)' || falha "Seccomp=$(st Seccomp) (0 = unconfined)"
 curl -sf -m 15 -o /dev/null -I https://github.com && passa 'internet (github.com) ok' || falha 'sem internet'
 [ -x "$(command -v gitleaks)" ] && passa "gitleaks $(gitleaks version)" || falha 'gitleaks ausente'
 [ -d "${PLAYWRIGHT_BROWSERS_PATH:-/ms-playwright}" ] && passa 'navegadores do Playwright presentes' || falha 'sem navegadores'
 exit "$ok"
 ```
+
+A sonda agora confere (A13) `CapEff`/`CapBnd` zerados, `NoNewPrivs 1` e `Seccomp 2` em `/proc/self/status`. `Seccomp 0` significa contêiner `unconfined`: falha. Para a sonda do JIT (A10) não há checagem aqui: o `JITCONFIG` só existe no modo job, então a prova é o passo do job real da seção 2. A linha antiga `env | grep JITCONFIG` fica só como garantia de que o modo `sonda` não recebe token.
+
+### 6.5a `runner-imagem/rede-teste.sh` (A12 e A14; usado pelo entrypoint, pela sonda e pelo laço)
+
+```bash
+#!/usr/bin/env bash
+# Sai 0 so se todo alvo fechado der timeout (curl rc 28 = pacote descartado pelo DROP). Alvos em paralelo.
+# Sem argumento: o minimo do entrypoint (gateway:22 e 10.0.0.1:80, ~3 s). Com "amplo": todas as faixas do BLOQ (sonda).
+gw="$(ip route | awk '/^default/{print $3; exit}')"
+alvos=("$gw:22" 10.0.0.1:80)
+if [ "${1:-}" = amplo ]; then
+  alvos+=("$gw:80" 172.16.0.1:80 192.168.0.1:80 169.254.169.254:80 100.64.0.1:80 \
+          198.18.0.1:80 240.0.0.1:80 224.0.0.1:80)   # 198.18/15 e 240/4 (A14); 0.0.0.0/8 so por regra, ver nota
+fi
+d="$(mktemp -d)"
+for a in "${alvos[@]}"; do
+  ( curl -s -m 3 -o /dev/null "http://$a"; echo $? >"$d/${a//[:.]/_}" ) &
+done
+wait
+ok=0
+for a in "${alvos[@]}"; do
+  rc="$(cat "$d/${a//[:.]/_}")"
+  if [ "$rc" = 28 ]; then echo "ok: bloqueado (timeout): $a"; else echo "FALHA: alcancavel ou rejeitado (rc=$rc): $a"; ok=1; fi
+done
+rm -rf "$d"
+exit "$ok"
+```
+
+Nota (validar): `0.0.0.0/8` não tem alvo de teste porque o kernel recusa localmente (rc 7), o que não diz nada sobre a regra; ela vale pela regra no `BLOQ`, conferida com `iptables -S METRICAS-CI`. Se o kernel do WSL também recusar `240.0.0.1` ou `224.0.0.1` localmente (rc 7), o alvo sai do modo `amplo` na primeira execução (não é lacuna, a regra continua no `BLOQ`).
 
 ### 6.6 `runner-rede.sh` (o dono roda com sudo; recria a cada boot do WSL)
 
@@ -206,7 +275,9 @@ NET=metricas-ci
 SUB=172.30.77.0/24
 docker network inspect "$NET" >/dev/null 2>&1 \
   || docker network create --driver bridge --subnet "$SUB" -o com.docker.network.bridge.enable_icc=false "$NET" >/dev/null
-BLOQ='10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 100.64.0.0/10 224.0.0.0/4'
+# A14: acrescentados 0.0.0.0/8, 198.18.0.0/15 e 240.0.0.0/4. Rotas de VPN corporativa para enderecos PUBLICOS nao
+# estao aqui: o dono confere (ip route no WSL e route print no Windows, com a VPN ligada) e acrescenta o que aparecer, ex. BLOQ_EXTRA="203.0.113.0/24"
+BLOQ="10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 100.64.0.0/10 224.0.0.0/4 0.0.0.0/8 198.18.0.0/15 240.0.0.0/4 ${BLOQ_EXTRA:-}"
 for CH in METRICAS-CI METRICAS-CI-IN; do iptables -N "$CH" 2>/dev/null || iptables -F "$CH"; done
 # DNS dos resolvers do host (podem estar em faixa privada)
 for ns in $(awk '/^nameserver/{print $2}' /etc/resolv.conf); do
@@ -241,7 +312,8 @@ flags=(--rm --init -i --network "$NET" --label metricas-runner=1
   --cap-drop ALL --security-opt no-new-privileges
   --memory "$MEM" --memory-swap "$MEM" --cpus "$CPUS" --pids-limit "$PIDS" --shm-size 1g)
 
-[ -e /run/metricas-ci.ok ] || { echo 'rede nao preparada: rode "sudo ./runner-rede.sh" (some a cada boot do WSL)' >&2; exit 1; }
+marca() { [ -e /run/metricas-ci.ok ] || { echo 'rede nao preparada: rode "sudo ./runner-rede.sh" (some a cada boot do WSL)' >&2; return 1; }; }
+marca || exit 1
 
 construir() {
   # shellcheck disable=SC1091
@@ -262,6 +334,10 @@ jit() {  # imprime so o valor codificado; nunca o grava nem o loga
 vaga() {  # laco de uma vaga: JIT novo -> contêiner novo -> 1 job -> contêiner some
   local i=$1 enc
   while [ ! -e "$RUN/parar" ]; do
+    # A12: marca a cada volta e, antes de gerar o JIT, a conferencia das regras de fato (evita runner orfao no GitHub)
+    if ! marca || ! docker run "${flags[@]}" --name "metricas-rede-$i" "$IMG" rede </dev/null >/dev/null 2>&1; then
+      echo "$(date +%T) rede sem regras (marca ou teste de rede falhou); vaga $i em espera" >&2; sleep 30; continue
+    fi
     if enc="$(jit "wsl-metricas-$i-$(date +%s)")"; then
       printf '%s\n' "$enc" | docker run "${flags[@]}" --name "metricas-runner-$i" "$IMG" || sleep 5
     else
@@ -297,12 +373,76 @@ for f in "$RUN"/vaga-*.pid; do [ -e "$f" ] && kill "$(cat "$f")" 2>/dev/null; rm
 docker ps -q --filter label=metricas-runner=1 | xargs -r docker stop
 ```
 
-## 7. Como aplicar e provar (ordem)
+## 7. Ordem para o assistente (remover v1, aplicar v2, sonda, job de prova, só então o PR)
 
-1. Preencher `versoes.env` (digest do runner, versão e sha256 do gitleaks).
-2. `sudo ./runner-rede.sh` (dono), depois `./runner-subir.sh --sonda`: a saída deve ter só linhas `ok:` e código de saída 0. Esta é a prova de A1 (sem root, sem docker, sem caps), A3 (sem dockerd), A4 e A6, antes de ligar qualquer vaga.
-3. `./runner-subir.sh 3`; no `gh api repos/<repo>/actions/runners` aparecem runners `wsl-metricas-N-<ts>` só enquanto esperam ou rodam (somem sozinhos).
-4. Enviar `docs/devops/107-runner-v2.md` e os scripts à segurança para revalidar (A1 a A3 e A9; incluindo a verificação do `JITCONFIG` na seção 2).
-5. Só depois: branch `melhoria/*` com os ajustes da seção 5 (devops prepara, tech-lead revisa, dono envia o workflow).
+Tudo no terminal do dono, dentro da proteção. Não pule nem reordene: o v2 usa os mesmos nomes `metricas-runner-N` do v1, então o v1 sai primeiro.
 
-Pendências honestas: não rodei nada; `generate-jitconfig` (rótulos, `runner_group_id=1`, leitura de `ACTIONS_RUNNER_INPUT_JITCONFIG`), a resolução de DNS pela rede fechada, o `installdependencies.sh` sobre a base do Playwright e o `postgresql-17` do PGDG precisam ser validados na primeira execução. Os scripts moram fora do repositório; sugiro um cartão para versioná-los (ex.: `ops/runner/`).
+1. **Remover o v1** (seção 7.1: listar, conferir, remover runners do GitHub, contêineres, volumes, imagens e a pasta de trabalho).
+2. **Aplicar o v2:** substituir `~/runner-metricas/` pelos scripts da seção 6 (incluindo `runner-imagem/rede-teste.sh`) e preencher `runner-imagem/versoes.env` (digest do runner, versão e sha256 do gitleaks). O dono confere `ip route` e `route print` (com a VPN ligada) e, se houver rota de VPN para endereço público, exporta `BLOQ_EXTRA` (A14). Depois `sudo ./runner-rede.sh` (cria a rede, as regras e a marca).
+3. **Sonda:** `./runner-subir.sh --sonda`. Passa só se **todas** as linhas forem `ok:` e o código de saída for 0 (inclui caps, `NoNewPrivs`, `Seccomp` e as faixas de rede). Qualquer `FALHA:` pára tudo; nada sobe. Conferir também `sudo iptables -S METRICAS-CI` (as 9 faixas mais DNS).
+4. **Job real de prova numa branch descartável** (nunca `develop`, `homolog` nem `main`; apagada depois), com `./runner-subir.sh 3` rodando e `runs-on: [self-hosted, metricas]`. Passos que imprimem, sem segredo: `id -u` (esperado 10001), `command -v docker` (nada), o bloco da prova do JIT da seção 2 (A10; contagem maior que 0), `/opt/rede-teste.sh amplo` (saída 0) e `pg_isready -h 127.0.0.1`. A saída do job vai ao relatório e à segurança. Conferir em `gh api repos/<repo>/actions/runners` que os runners `wsl-metricas-N-<ts>` somem ao terminar. Esta branch mexe em `.github/`: o hook `conformidade` pode exigir o prefixo `melhoria/` (ex.: `melhoria/runner-v2-prova`); o tech-lead orienta o nome.
+5. **Revalidação da segurança** com as saídas dos passos 3 e 4 e o digest do `versoes.env`; o parecer vira `aprovado` em commit novo.
+6. **Só então o PR do `runs-on`** (branch `melhoria/*` com os ajustes da seção 5; devops prepara, tech-lead revisa, dono envia o workflow). O `homolog-aprovada` só vai ao runner com aceite do dono.
+
+### 7.1 Remover o v1 (comando a comando; sem `--force` cego)
+
+O v1 criou, por vaga N de 1 a 3: contêiner `metricas-dind-N` (`--privileged`), contêiner `metricas-runner-N`, volume `metricas-dind-dados-N` e a pasta `/tmp/metricas-runner-work-N` (modo 777). Mais a imagem `metricas-runner:2.338.2`, a `docker:27.5.1-dind` e, de uma montagem ainda mais antiga, possivelmente `metricas-runner` e `metricas-dind` sem número. No GitHub: runners `wsl-metricas-1` a `-3`.
+
+**a) Listar primeiro e conferir que só aparece coisa do v1** (nada é apagado aqui):
+
+```bash
+docker ps -a --filter 'name=^metricas-' --format '{{.ID}}  {{.Names}}  {{.Image}}  {{.Status}}'
+docker volume ls --filter 'name=metricas-dind-dados' --format '{{.Name}}'
+docker images --format '{{.Repository}}:{{.Tag}}  {{.ID}}'
+ls -ld /tmp/metricas-runner-work-1 /tmp/metricas-runner-work-2 /tmp/metricas-runner-work-3
+gh api repos/rodrigo-isensee/MetricasDSPD/actions/runners --jq '.runners[] | "\(.id)  \(.name)  \(.status)  busy=\(.busy)"'
+```
+
+Se algum runner estiver `busy=true`, espere o job acabar. Se a lista de contêineres trouxer algo que não seja `metricas-runner*` ou `metricas-dind*`, pare e pergunte; os comandos abaixo usam nomes explícitos, sem curinga.
+
+**b) Remover os runners do GitHub** (um por vez, pelo id da listagem; só `wsl-metricas-1` a `-3`):
+
+```bash
+gh api -X DELETE repos/rodrigo-isensee/MetricasDSPD/actions/runners/ID
+```
+
+**c) Parar e remover os contêineres** (primeiro os runners, depois os dind). `docker rm` sem `-f` recusa contêiner que não parou, que é o desejado:
+
+```bash
+docker stop metricas-runner-1 metricas-runner-2 metricas-runner-3
+docker rm metricas-runner-1 metricas-runner-2 metricas-runner-3
+docker stop metricas-dind-1 metricas-dind-2 metricas-dind-3
+docker rm metricas-dind-1 metricas-dind-2 metricas-dind-3
+```
+
+Se a listagem (a) mostrou os da montagem antiga, o mesmo com `docker stop` e `docker rm` para `metricas-runner` e `metricas-dind`.
+
+**d) Remover os volumes** (só depois dos contêineres; `docker volume rm` recusa volume em uso):
+
+```bash
+docker volume rm metricas-dind-dados-1 metricas-dind-dados-2 metricas-dind-dados-3
+```
+
+**e) Remover as imagens.** A `docker:27.5.1-dind` só sai se a listagem (a) não mostrar outro contêiner que a use:
+
+```bash
+docker rmi metricas-runner:2.338.2
+docker rmi docker:27.5.1-dind
+```
+
+**f) Remover a pasta de trabalho do host** (confira o caminho com o `ls -ld` do passo a):
+
+```bash
+rm -r /tmp/metricas-runner-work-1 /tmp/metricas-runner-work-2 /tmp/metricas-runner-work-3
+```
+
+**g) Conferir que acabou** (as quatro primeiras devem sair vazias; a última, só depois de trocar pelo v2, sem saída):
+
+```bash
+docker ps -a --filter 'name=^metricas-' -q
+docker volume ls --filter 'name=metricas-dind-dados' -q
+gh api repos/rodrigo-isensee/MetricasDSPD/actions/runners --jq '.runners[].name'
+grep -n -E 'privileged|2375' ~/runner-metricas/runner-subir.sh
+```
+
+Pendências honestas: não rodei nada do runner; `generate-jitconfig` (rótulos, `runner_group_id=1`, leitura de `ACTIONS_RUNNER_INPUT_JITCONFIG`), a resolução de DNS pela rede fechada, o `installdependencies.sh` sobre a base do Playwright, o `postgresql-17` do PGDG e os alvos `240.0.0.1` e `224.0.0.1` do modo `amplo` precisam ser validados na primeira execução. Os scripts moram fora do repositório; sugiro um cartão para versioná-los (ex.: `ops/runner/`). Se o `rede-teste.sh` recusar um job legítimo por lentidão, aumente o `-m` antes de pensar em afrouxar a regra.
