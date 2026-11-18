@@ -106,7 +106,7 @@
 - E2.93 (tech-lead): delta do review do APONTAMENTO_HOSTS (bb4d317e..696d4e9f) e alinhamento com a ADR 0020 R7 da branch docs/110-adr-apontamento-hosts.
 - E2.94 (qa-engineer): delta do QA do APONTAMENTO_HOSTS no mesmo intervalo.
 - E2.95 (security-engineer): delta da segurança do APONTAMENTO_HOSTS no mesmo intervalo.
-- E2.96 (tech-lead): delta do review do worker: o teste novo de server/tests/outbox-drenar.test.ts (sem commit sobre 86e798f0) que cobre o ramo processar ?? processarOutbox de drenar.ts.
+- E2.96 (tech-lead): delta do review do worker: o teste novo de server/tests/outbox-drenar.test.ts (282c69f7, sobre o merge da develop) que cobre o ramo processar ?? processarOutbox de drenar.ts.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -332,3 +332,5 @@ ORDEM DO DONO (2026-11-18 17:14): O-110-31: prioridade ao pedido 110 (ship-to-pr
 - 2026-11-18 17:12: 2026-11-18 17:12 dono: "ja esta hml funcionando" (homologação no cluster em pé, com o banco do DBA e as senhas do cofre).
 - 2026-11-18 17:13: 2026-11-18 17:13 E2.90: ramo descoberto era o.processar ?? processarOutbox em operacao/drenar.ts; teste novo em outbox-drenar.test.ts (sem commit); pronto rc 0 com 100% em statements, branches, functions e lines. Delta do review E2.96.
 - 2026-11-18 17:14: 2026-11-18 17:14 fila427: o dono mesclou !7 (ce8760fb), !6 K-420 (f25e6ebf) e !3 lote 1 (b5b4f6b6) na develop do back-end; develop = b5b4f6b6, homolog = b54584d1, main = bf3a4deb. Dono: "a producao ja ta sendo feita". fila428: fila do assistente repriorizada para o 110.
+- 2026-11-18 17:16: 2026-11-18 17:16 fila428: worker com o teste e o merge da develop enviado, feature/110-worker-fora-da-producao = 282c69f7; fila do assistente: fila426, worker após o delta, APM, lote 2, pacotes; porte e fila antiga pausados.
+- 2026-11-18 17:16: brief selado docs/briefs/110-ship-to-production-tech-lead-20.md 310a74201519808df55ce41b93184a3e02320ec49fdc7d45dc67931b242345a5
