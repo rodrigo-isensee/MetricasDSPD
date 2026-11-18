@@ -84,3 +84,4 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-2.md f876b7404082f9915e678ae0371c5324cac61e05e9d10d7a0d235d52a32964e2
 - 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-4.md 4c599db5dc9da2da701a78a093bdf3fd9276bb98e883f2161926eab32620c0fe
 - 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-2.md 49fcaf6080445d489f756b0a06e6dea4af7dbe23f20d1e8f85f6cd71336a8f06
+- 2026-11-18 06:44: deltas do B1 no head 34793256: review aprovado (A5: PR com teto excedido, 171 linhas), segurança aprovada, QA reprovado só pelo A7 (falta a 0042 do T8, esperado). B1 entra na fila logo depois do T8, com a branch atualizada e o QA revalidando o A7 no CI do PR (fila325).
