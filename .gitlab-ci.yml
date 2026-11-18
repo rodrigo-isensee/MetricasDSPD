@@ -1,0 +1,7 @@
+# Pipeline mantido pelo time DevOps em devops/pipelines (protheus/metricas-dspd-frontend).
+# Alterações de pipeline: pedir ao DevOps, não editar aqui.
+include:
+  - project: 'devops/pipelines'
+    ref: main
+    file:
+      - '/protheus/metricas-dspd-frontend/index.yml'
