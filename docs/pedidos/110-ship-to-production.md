@@ -113,6 +113,8 @@
 - E2.100 (node-backend): fatia F6 do lote 3 (docs/architecture/110-lote3-jobs.md, seção 4): dia civil de America/Sao_Paulo por hojeEmBrasilia nas entradas ref-sync-* e criterios-*, com o teste de fuso.
 - E2.101 (tech-lead): revisão do desenho do lote 3 (docs/architecture/110-lote3-jobs.md) antes das fatias F0 a F5 e F7: contrato de job, cortes por arquivo, riscos e classe de cada fatia.
 - E2.102 (software-architect): volta do desenho do lote 3 com o parecer docs/reviews/110-lote3-desenho.md: A1 uma branch e um PR por fatia (F0 primeiro), A4 teste do F6 a partir de 2019-02-17, e os recomendados A2, A3, A5, A6 e A8 no texto.
+- E2.103 (tech-lead): K-425, recomendados A5 a A7 do review do MR !7 em docs/engineering/fluxo-homologacao.md (tags v* como alvo e a -rc do tech-lead, a linha 151, e "pedida ao DevOps" escrita como a pedir).
+- E2.104 (node-backend): K-427, literais ::, "a, ,b" e "a b.exemplo.com" nos testes do APONTAMENTO_HOSTS (review A7, segurança A6).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -358,3 +360,5 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 17:45: 2026-11-18 17:45 fila426: APONTAMENTO_HOSTS mesclado na develop (!8, 1bdd19b0), ADRs (!9, c6591387) e develop -> homolog (!10, 9bf51fa2, merge commit, develop preservada); develop = d4ef5112, homolog = 9bf51fa2. Server 2647 e pg 361 verdes; web falhou só por tempo em percepcao.test.tsx e passou isolado (38). Pipelines 191840, 191843 e 191844 failed: detalhe pedido na fila431 (o 191844 publica a homologação).
 - 2026-11-18 17:46: 2026-11-18 17:46 fila431: pipelines 191840, 191843, 191844 e 191847 (push da homolog) com 0 jobs, sem erro de yaml; o push na homolog não publica nada. Homologação é publicada por Run pipeline manual na branch homolog (source web, kleberson.sartori; jobs publish-homolog, build-homolog, deploy-homolog). Pendência do DevOps: rodar o pipeline manual em 9bf51fa2 e cadastrar APONTAMENTO_HOSTS.
 - 2026-11-18 17:52: 2026-11-18 17:52 E2.100: F6 do lote 3 entregue sem commit (hojeEmBrasilia em plataforma/data.ts nas 8 entradas; teste de 26 casos, equivalência desde 2019-02-18, já cumpre o A4); pronto sem rc capturado (log sem falhas). fila432: assistente commita, atualiza com a develop, roda o pronto e envia; depois review e QA.
+- 2026-11-18 17:57: brief selado docs/briefs/110-ship-to-production-tech-lead-23.md b1dae18bee845cad13ed4f06daecc01a0b01c053d6b61f4e92f70694e4d4e2f7
+- 2026-11-18 17:57: brief selado docs/briefs/110-ship-to-production-node-backend-21.md 919d95625ab8787fd3466465220db69fa1cbb7fa74f2bd41dea5c9102665449d
