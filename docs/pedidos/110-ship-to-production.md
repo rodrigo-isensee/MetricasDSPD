@@ -153,6 +153,7 @@
 - E2.140 (software-architect): desenho do lote 3, seção 3.3: o teste pg do F3 usa servidor https local (BUSINESSMAP_URL_BASE exige https) e o do F4 não tem origem HTTP (Acelerato é MySQL com TLS fixado); redesenhar a prova do SIGTERM na coleta do Acelerato.
 - E2.141 (node-backend): F3, o pg coleta-bm-sinal.pg.test.ts falha no Postgres real ("a segunda página não foi pedida", 60 s, linha 104); achar a causa no teste (ou no código) e corrigir.
 - E2.142 (node-backend): F4, escrever server/tests/coleta-ac-sinal.pg.test.ts como o desenho corrigido (seção 3.3): servidor TCP local que aceita e não manda o handshake do MySQL, SIGTERM com a trava tomada no meio da leitura, saída 143, trava livre em laço com prazo, nada gravado.
+- E2.143 (node-backend): F2, o ref-sync-tudo.pg.test.ts falha no Postgres real: bm:ref-sync-apontamento recusa porque o tipo de card "Kaizen" não existe em ref_tipo_card; preparar o banco do teste como o passo exige (ou provar que é falha do agregador).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -507,3 +508,6 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:55: 2026-11-18 20:55 E2.139: ref-sync-tudo.pg.test.ts escrito (duas execuções no mesmo dia, a segunda com zero inseridos e fechados em todos os passos e contagens de ref_* iguais); pula sem PG_TESTE_URL. fila470: commit da F2 e pg pelo assistente.
 - 2026-11-18 20:56: 2026-11-18 20:56 E2.140: desenho do lote 3 corrigido (F3 com https local; F4 com servidor TCP local sem handshake do MySQL como prova do SIGTERM no meio da leitura; opções descartadas registradas). E2.142: pg do F4.
 - 2026-11-18 20:56: brief selado docs/briefs/110-ship-to-production-node-backend-34.md 423e3c93b9880c99b738e87c896cb3ffa574277f995912f21e30659f7ba7aca5
+- 2026-11-18 20:56: 2026-11-18 20:56 fila470: F2 commitada local d54b7bc7; ref-sync-tudo.pg.test.ts falhou contra Postgres (bm:ref-sync-apontamento: tipo de card Kaizen não existe em ref_tipo_card no banco do teste). E2.143 ao node-backend.
+- 2026-11-18 20:56: brief selado docs/briefs/110-ship-to-production-node-backend-35.md a004e22932bf0cc5e1a2c951372df4f5965ebfd0db23ef17566d9ca14e20c7d4
+- 2026-11-18 20:57: 2026-11-18 20:57 E2.141: causa da falha do pg da F3 era o teste (banco novo sem marca dagua; a coleta incremental sai antes do primeiro GET); teste corrigido com semente, card recente e falha rápida com stderr do filho. fila471: commit e pg de novo.
