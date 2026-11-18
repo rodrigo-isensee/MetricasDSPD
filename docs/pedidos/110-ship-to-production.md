@@ -15,6 +15,7 @@
 - E2.1 (devops-engineer): plano completo das 9 dimensões em docs/devops/110-plano.md: nível 2 de cada uma, o que muda, quem faz (time, dono ou DevOps da Unifique), ordem, custo e o que conflita com ADR e decisões já registradas.
 - E2.2 (software-architect): plano da divisão do monorepo em dois projetos no GitDev (protheus/metricas-dspd para o back-end e protheus/metricas-dspd-frontend para o front-end): o que vai para cada lado, a biblioteca packages/metricas, o contrato da API, os testes e2e, a história do git e a ordem, sem mover nada.
 - E2.3 (software-architect): ADR nova do runtime em Kubernetes (P-110-1 = A), como proposta, com o que ela substitui nas ADRs 0010, 0013, 0014 e 0018 e no pedido 105 (VM, K-340).
+- E2.4 (software-architect): ADR da biblioteca publicada no registry npm do GitDev (P-110-2 = A), como proposta, reabrindo a ADR 0011 (TS-fonte sem build), com o plano do empacotamento em JS e .d.ts dos três pacotes na mesma versão.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -47,3 +48,4 @@ DECISÃO DO DONO (2026-11-18 10:14): P-110-9: o GitDev passa a ser o único luga
 - 2026-11-18 09:57: brief selado docs/briefs/110-ship-to-production-software-architect-1.md cdef9774eae419de97c8fba91294958253c68ac9ad6eb2959d3c3e42bf53889b
 - 2026-11-18 10:03: brief selado docs/briefs/110-ship-to-production-software-architect-2.md 55fb475645bec258dd4cb900c627fe832840015146c85ecea019cf99caeb1dd2
 - 2026-11-18 10:06: E2.3 entregue (software-architect-2): ADR do runtime em Kubernetes como proposta. O Jarvis renumerou para 0033, porque o plano 098 reserva a 0031 e a 0032; arquivo docs/architecture/adr/0033-runtime-kubernetes-devops-unifique.md.
+- 2026-11-18 10:18: brief selado docs/briefs/110-ship-to-production-software-architect-3.md 14ebf59514fa4e1a0b3f8ae63481a12d412786fc65f2ce74c5c8612270fc1386
