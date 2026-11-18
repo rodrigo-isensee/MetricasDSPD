@@ -123,6 +123,8 @@
 - E2.110 (qa-engineer): QA da F6 do lote 3 no mesmo head.
 - E2.111 (node-backend): APM atualizado com a develop (7d7a5981): resolver os conflitos em .env.example (variáveis do lote 1 e do APM juntas) e docker-compose.prod.yml (sem o serviço worker, que saiu da produção, e com o --import do APM nos serviços que ficam).
 - E2.112 (node-backend): fatia F5 do lote 3 (K-422): server/src/entradas/worker.ts e server/tests/worker-fontes.test.ts, como em docs/architecture/110-lote3-jobs.md.
+- E2.113 (tech-lead): review do marco zero (feature/110-marco-zero-criterio, ecddb0c4) contra a P-110-29 e a T2.6.
+- E2.114 (qa-engineer): QA do marco zero no mesmo head.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
