@@ -97,6 +97,7 @@
 - E2.84 (security-engineer): segurança do APONTAMENTO_HOSTS no mesmo head, com as ADRs.
 - E2.85 (node-backend): volta 1 do APONTAMENTO_HOSTS com os achados dos três portões: recusar IP na variável (R7-2), recusar APONTAMENTO_NOMES=1 com APONTAMENTO_HOSTS preenchida (R7-4), testes R7-5 que faltam, docs/api/apontamento.md.
 - E2.86 (software-architect): ADR 0020 revisão 7: R7-4 de recomendação a regra e a normalização de espaços em volta de cada item escrita na R7-2.
+- E2.87 (qa-engineer): roteiro de smoke da homologação no cluster (metricas-dspd.homol.redeunifique.com.br), para o dono e o DevOps rodarem depois de cada promoção: painéis abrem, aba Apontamento 200 com APONTAMENTO_HOSTS e 421 com Host forjado, front na 8080 com API_UPSTREAM, health, sem dado de pessoa visível.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -289,3 +290,5 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 - 2026-11-18 16:16: 2026-11-18 16:16 E2.86: ADR 0020 revisão 7 alinhada (R7-2 aparar espaços e recusar IP de qualquer forma; R7-4 vira regra; R7-5 com os casos novos e o smoke 200/421 no ambiente). fila414: assistente commita e envia.
 - 2026-11-18 16:17: 2026-11-18 16:17 fila414: ADR 0020 alinhada commitada, docs/110-adr-apontamento-hosts = d4ff4dc2 (GitDev).
 - 2026-11-18 16:20: 2026-11-18 16:20 fila de merges do back-end caiu às 15:57 sem merge (a guarda de lint órfão matou o grupo do teste do worker); o assistente relata que o dono liberou GUARDA_ISENTA=1 nos scripts longos de teste e merge dele, com a regra do preso >20 min mantida; fila religada às 16:19 na mesma ordem (worker, APM, K-420, lote 2, lote 1, K-416, fila antiga, pacotes).
+- 2026-11-18 16:24: brief selado docs/briefs/110-ship-to-production-qa-engineer-12.md 1b3b9ebeaefa6b1b87fb626d72538838bae76aee5fac605ab26e42171a94530e
+- 2026-11-18 16:24: 2026-11-18 16:24 E2.81: K-424 do front entregue sem commit em front-k424 (spec com dublê nomeado, .prettierignore e .env.example na raiz, format sem e2e como no monorepo, gate/fronteiras/hash-base sem packages e docs/qa; pronto rc 0). fila415: assistente commita; depois review e QA.
