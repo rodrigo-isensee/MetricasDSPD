@@ -95,6 +95,8 @@
 - E2.82 (tech-lead): review do APONTAMENTO_HOSTS (709e15e2..bb4d317e) e da coerência com as ADRs da branch docs/110-adr-apontamento-hosts.
 - E2.83 (qa-engineer): QA do APONTAMENTO_HOSTS no mesmo head.
 - E2.84 (security-engineer): segurança do APONTAMENTO_HOSTS no mesmo head, com as ADRs.
+- E2.85 (node-backend): volta 1 do APONTAMENTO_HOSTS com os achados dos três portões: recusar IP na variável (R7-2), recusar APONTAMENTO_NOMES=1 com APONTAMENTO_HOSTS preenchida (R7-4), testes R7-5 que faltam, docs/api/apontamento.md.
+- E2.86 (software-architect): ADR 0020 revisão 7: R7-4 de recomendação a regra e a normalização de espaços em volta de cada item escrita na R7-2.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -279,3 +281,8 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 - 2026-11-18 16:09: brief selado docs/briefs/110-ship-to-production-tech-lead-17.md 0b4007c951c06c53630b864e1a9bb6ecbb5d080cb630e740078fbf5ef9ffdfa9
 - 2026-11-18 16:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-11.md 053a28b45c56d1ad989cb1324f588fda788031667eb7f7add56478c9c8bdd0a0
 - 2026-11-18 16:09: brief selado docs/briefs/110-ship-to-production-security-engineer-12.md a58c85d46794f9d4a7b9a039e1d1d914bb728ed62b6a431f1f625b7f28f8407c
+- 2026-11-18 16:11: 2026-11-18 16:11 E2.83: QA do APONTAMENTO_HOSTS reprovado: A1 bloqueante, config.ts:28 aceita IP (0.0.0.0, 10.1.2.3, 127.0.0.1) contra a R7-2; A2 recomendado, testes R7-5 que faltam. Caso do dono passa (200 com a variável, 421 sem). Volta única ao autor depois do review e da segurança.
+- 2026-11-18 16:12: 2026-11-18 16:12 E2.82: review do APONTAMENTO_HOSTS reprovado: A1 regex aceita IP (R7-2), A2 e A3 testes R7-5 de partida e de rota, A4 docs/api/apontamento.md:100 e :111 sem APONTAMENTO_HOSTS; recomendados A5 (normalização de espaços explícita) e A6 (log do Origin recusado).
+- 2026-11-18 16:15: 2026-11-18 16:15 E2.84: segurança do APONTAMENTO_HOSTS reprovada: A1 IP aceito (R7-2), A2 APONTAMENTO_NOMES=1 aceito com APONTAMENTO_HOSTS preenchida (R7-4 vira regra); A3 testes R7-5, A4 smoke do Host original no ambiente. Volta única E2.85 ao node-backend (instância nova, sem SendMessage nesta sessão) e E2.86 ao arquiteto na branch das ADRs, em paralelo.
+- 2026-11-18 16:15: brief selado docs/briefs/110-ship-to-production-node-backend-17.md 4d290f6c0a8b915a741653b5dcaeffba102bc386297c4b12aff7b07e007b88e4
+- 2026-11-18 16:15: brief selado docs/briefs/110-ship-to-production-software-architect-8.md 82e2cb188a9cd7b5b3f56ca14062363b8cbb885f650dd604b484524e692db812
