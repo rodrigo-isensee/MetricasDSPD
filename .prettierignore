@@ -1,0 +1,7 @@
+node_modules
+dist
+build
+coverage
+pnpm-lock.yaml
+# e2e usa ponto e vírgula (playwright.config.ts) e fica fora do prettier, como no monorepo
+e2e
