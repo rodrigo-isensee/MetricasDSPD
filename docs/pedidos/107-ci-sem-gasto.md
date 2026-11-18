@@ -69,3 +69,4 @@ DECISÃO DO DONO (2026-11-17 21:06): Resposta do dono ao assistente (fila273): o
 - 2026-11-18 02:10: Dono: 'rodei o comando' (sudo ./runner-rede.sh); marca /run/metricas-ci.ok de 18/11 02:08. Assistente segue com a sonda e a prova do JIT (fila292); depois a segurança reconfere e o #551 roda nos runners próprios.
 - 2026-11-18 02:11: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-3.md 0e6b37f8f781a7a4345ecb40b863d73336912b514e034356fe51b82d361ca6b5
 - 2026-11-18 02:30: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-4.md a88605478cf09c0735f7e52a3ed913b3a31ea4793111ad37b23c11d36dcc7d58
+- 2026-11-18 02:40: E1.21 aprovado (security-engineer-4): runner v2 cumpre o parecer; #551 pode mesclar com o CI verde do run novo. Abertos sem bloquear: A14, A15, A16 (runner-rede.sh se recusa a rodar com vaga no ar).

@@ -3,10 +3,10 @@ tipo: revisao-seguranca
 contrato: 1
 pedido: 107-ci-sem-gasto
 branch: docs/jarvis-2026-10-23
-commit: 10dd282d5cf186dedbc729d2f89a231ede10fb03
-parecer: reprovado
+commit: 31da64dadf9d265758e50a8d4b91c1bfdf439990
+parecer: aprovado
 revisor: forge:security-engineer
-data: 2026-11-17
+data: 2026-11-18
 ---
 # Review de segurança: runner próprio do GitHub Actions sem custo (pedido 107; E7.610 e E7.615 do 105)
 
@@ -18,7 +18,9 @@ Revisão estática, toda dentro da proteção do terminal. Lidos: `~/runner-metr
 CI e execução de código não revisado na máquina do dono, credenciais (token do `gh` do dono, credenciais do runner, `.env`, cofre), cadeia de suprimentos (dependências executadas nos testes), isolamento da proteção do terminal (ordem do dono: tudo dentro da proteção) (`R-SEGURANCA`, `R-MAIN`).
 
 ## Resumo
-**Reprovado.** O desenho tem boas decisões (nada de `/home`, `~/.ssh` nem o socket do Docker da máquina montados; Postgres do job dentro do dind; token de registro não impresso; actions fixadas por SHA; nenhum `pull_request_target`; nenhum segredo de repositório nos jobs). Mas o contêiner `metricas-dind-N` roda `--privileged` e o job controla esse Docker sem restrição. Na prática, **qualquer código que roda no job vira root na VM do WSL do dono**, fora da proteção do terminal. Esse código pode ser o de qualquer branch, inclusive as dos agentes, ou o de uma dependência maliciosa chamada pelos testes. A troca de `runs-on` para `[self-hosted, metricas]` **não pode entrar** antes de A1 a A3 resolvidos ou de um aceite do dono (`riscos-aceitos`, `R-DECISAO`).
+**Reconferência (2026-11-18, E1.21): aprovado.** O v2 está aplicado e o v1 foi removido. A sonda só deu `ok:`, com as checagens de A13. A prova do JIT (A10) rodou num job real e contou 3. A opção B está cumprida. O incidente das vagas não muda nada de segurança. Do lado do runner, o #551 pode mesclar com o CI verde do run novo. Ficam 3 recomendados em aberto (A14, A15 e A16), que não bloqueiam. Detalhe na seção "Reconferência do runner v2 (E1.21)".
+
+**Primeira rodada (2026-11-17): reprovado.** O desenho tem boas decisões (nada de `/home`, `~/.ssh` nem o socket do Docker da máquina montados; Postgres do job dentro do dind; token de registro não impresso; actions fixadas por SHA; nenhum `pull_request_target`; nenhum segredo de repositório nos jobs). Mas o contêiner `metricas-dind-N` roda `--privileged` e o job controla esse Docker sem restrição. Na prática, **qualquer código que roda no job vira root na VM do WSL do dono**, fora da proteção do terminal. Esse código pode ser o de qualquer branch, inclusive as dos agentes, ou o de uma dependência maliciosa chamada pelos testes. A troca de `runs-on` para `[self-hosted, metricas]` **não pode entrar** antes de A1 a A3 resolvidos ou de um aceite do dono (`riscos-aceitos`, `R-DECISAO`).
 
 **Revalidação (2026-11-17, E7.615):** o desenho v2 (`docs/devops/107-runner-v2.md`, rascunho sem commit) resolve A1, A2 e A3 **no papel**. O parecer continua `reprovado` porque o que está instalado ainda é o v1 (`~/runner-metricas/runner-subir.sh:18` com `--privileged`, conferido hoje, sonda S7). Aprovo o desenho v2 como caminho, com 5 recomendados (A10 a A14). A troca de `runs-on` entra depois de três coisas: o v2 aplicado, a sonda passando com as checagens de A13 e a sonda correta do JIT (A10) registrada. Detalhe na seção "Revalidação (runner v2)".
 
@@ -153,22 +155,53 @@ Lidos: `~/pedidos-assistente/fila293-ASSISTENTE-sonda-v2.txt`, `~/.metricas-runn
 
 **O que não muda:** os outros 25 `ok:` da sonda das 02:09 continuam valendo. O parecer continua `reprovado` até os passos de "Para aprovar a troca de `runs-on`". Com o ajuste, a imagem é reconstruída e a sonda nova, só com linhas `ok:`, vai à reconferência, junto com a prova do JIT (A10) e o link do run.
 
+## Reconferência do runner v2 (E1.21, 2026-11-18)
+
+Lidos: `~/pedidos-assistente/fila296-ASSISTENTE-sonda-prova-k416.txt` (parte fila294 e INCIDENTE), `~/.metricas-runner-prova/sonda.txt`, `~/.metricas-runner-prova/prova.log`, `~/runner-metricas/runner-imagem/rede-teste.sh` e o commit `0eca83a6` (`docs/devops/107-runner-v2.md`). Para conferir o que esses textos citam, li também os outros arquivos de `~/runner-metricas/` (estado de 02:18), o relato `fila281-ASSISTENTE-v1-removido.txt` e os logs das vagas, destes só contagens (S12). Não rodei `docker` nem `sudo`. Não li token nem `.env`.
+
+### Os 4 passos de "Para aprovar a troca de `runs-on`"
+| Passo | Situação | Evidência |
+|---|---|---|
+| 1. v2 aplicado, `versoes.env` preenchido, sonda só `ok:` com A13 | **Cumprido** | `sonda.txt`: 25 linhas `ok:`, nenhuma `FALHA`, rc 0. Inclui `CapEff`/`CapBnd` zerados, `NoNewPrivs=1`, `Seccomp=2`, memória 4 GiB, pids 2048 e 9 alvos com timeout. `runner-subir.sh` não tem mais `privileged` nem `2375` (S10). |
+| 2. Prova do JIT (A10) num job real | **Cumprido** | `prova.log`, run 44243488758: o passo usa o laço por `/proc/[0-9]*/environ`, sem `continue-on-error`, e conta **3**. São os 3 processos previstos em A11 (`run.sh`, `run-helper.sh` e `Runner.Listener`). O mesmo job deu `id -u` 10001, sem docker, `rede-teste.sh amplo` com 9 timeouts e Postgres em `127.0.0.1:5432`. O runner se chama `wsl-metricas-3-<ts>`, um nome de JIT. O `GITHUB_TOKEN` só tem leitura. |
+| 3. v1 removido | **Cumprido, pelo relato** | O `fila281` lista 6 contêineres, 4 volumes, 2 imagens e os runners 22 a 24 removidos do GitHub, com 0 runners no repositório. Confirmei o que dá para ver sem docker e sem token: nenhum `/tmp/metricas-runner-work-*` (S11) e os scripts do v1 fora de uso em `~/runner-metricas-v1-desativado`. Contêineres, volumes e o registro no GitHub valem pelo relato. |
+| 4. Digest do `versoes.env` | **Cumprido, com uma lacuna** | `versoes.env:3` fixa `actions-runner:2.338.2@sha256:6d0b…1300`, e `:5-6` fixam o gitleaks 8.30.1 com sha256, conferido no build por `sha256sum -c` (`Dockerfile:21-23`). A base do Playwright também está fixada por digest (`Dockerfile:4`). Não conferi o digest contra o registro, porque isso pede rede ou docker. Fixado, ele impede que a base seja trocada sem aviso. |
+
+**A12 e A13, de fato:** `entrypoint.sh:7` testa a rede antes de ler o JIT. `runner-subir.sh:39` confere a marca e a rede a cada volta da vaga, antes de gerar o JIT. `sonda.sh:16-20` lê o `/proc/self/status`. Os logs das vagas não têm nenhum "rede sem regras" nem "job recusado", e o JIT aparece mascarado (`'***'`, S12).
+
+**Desvio do `COPY` no Dockerfile** (`Dockerfile:29-30`, no lugar do `COPY --chmod` do doc): os scripts de `/opt` ficam com dono root e modo 0755, e o job não os altera. O `/home/runner`, que é do uid 10001 (`:27`), o job altera, mas só no próprio contêiner, que é `--rm`. Sem efeito.
+
+### Opção B
+**Cumprida.** `rede-teste.sh:5-8` não tem mais o `224.0.0.1`, e a nota de `:10-12` diz o que foi pedido. A sonda e o job de prova só deram `ok:`. Os itens 1 e 2 da "prova pela regra" continuam valendo (`runner-rede.sh:11`, `:20` e `:21`).
+
+O complemento A15 está escrito e certo em `runner-rede.sh:24-31`: confere cada faixa do `BLOQ` e do `BLOQ_EXTRA`, o DROP da `METRICAS-CI-IN` e os dois ganchos, e sem eles não cria a marca. Mas **não rodou**: a marca atual nasceu sem essa conferência. Não bloqueia, porque os 9 timeouts provam as duas cadeias vivas. Fica como recomendado em aberto, para a próxima vez que o dono rodar `sudo ./runner-rede.sh`.
+
+### Incidente das vagas (02:26)
+- **A morte das vagas não tem efeito de segurança.** Os contêineres eram `--rm` e sumiram. O JIT é de uso único e nunca foi gravado em disco (`runner-subir.sh:28-47`); nos logs ele aparece mascarado. Os 3 runners órfãos (offline e busy) não podem ser retomados por ninguém, porque a credencial morreu com o contêiner. O GitHub os descarta.
+- **A troca de `nohup` para tmux não muda nada.** Ela troca só o pai dos laços. Os controles valem a cada volta e a cada job (marca, `rede-teste.sh`, JIT novo, `--rm`), não na partida. Uma vaga que reinicia passa pelos mesmos testes. Recomendado ao devops-engineer: o doc e o `runner-subir.sh:58` ainda dizem `nohup`, e devem passar a dizer tmux, para o dono não reabrir as vagas do jeito que morre.
+- **Os jobs do #551 começaram antes da reconferência.** É desvio de ordem do passo 4, sem efeito de segurança. Eles rodaram depois da sonda (02:19) e da prova (05:23 UTC, 02:23 local), no mesmo estado que esta reconferência aprova, com o código do próprio PR. Não reabre nada e não é preciso parar as vagas. Para a próxima mudança de runner: as vagas sobem só para o job de prova até a reconferência.
+- **Achado novo, recomendado (A16):** `runner-rede.sh:12` esvazia `METRICAS-CI` e `METRICAS-CI-IN` com `iptables -F` e as remonta, mas os ganchos continuam apontando para elas. Se houver vaga no ar, um job em andamento fica sem DROP nesse intervalo e alcança a rede local. Isso acontece justamente na próxima execução, para rodar A15. O `para-o-dono-de-manha.md` já manda parar os runners antes. Correção mínima: o script recusar rodar enquanto houver contêiner com `label=metricas-runner=1` no ar. Dono: devops-engineer escreve, o dono roda.
+
+### O #551 pode mesclar com o CI verde?
+**Do lado do runner, sim**, com o CI verde do run novo. Os jobs interrompidos às 02:26 não contam. Esta reconferência não substitui os portões próprios do #551: o review do tech-lead e os pareceres de devops e de segurança do `runs-on` (E1.13 a E1.19). Continuam valendo dois pontos: o `homolog-aprovada` fica em `ubuntu-latest`, salvo aceite do dono (A14), e nenhum `--privileged`, `--cap-add` ou `seccomp=unconfined` entra para destravar job (pergunta 2).
+
 ## Achados
-- A1 (bloqueante) ~/runner-metricas/runner-subir.sh:18 · dind com --privileged e API sem restrição para o job: código de qualquer branch, ou dependência chamada nos testes, vira root na VM do WSL e lê o token do gh, ~/.ssh, .env e cofre. v2 resolve no papel; fecha com o v2 aplicado e a sonda passando.
-- A2 (bloqueante) ~/runner-metricas/runner-subir.sh:26 · Runner não efêmero: o job lê .credentials e .credentials_rsaparams, sequestra o runner e forja o portão; imagens, volumes e processos sobram entre jobs. v2 (JIT por job, --rm) resolve no papel; fecha com o v2 aplicado.
-- A3 (bloqueante) ~/runner-metricas/runner-subir.sh:20 · dockerd do dind escuta 0.0.0.0:2375 sem TLS na bridge padrão: o job de um runner controla o Docker dos outros dois. v2 (sem dockerd, enable_icc=false) resolve no papel; fecha com o v2 aplicado e o v1 removido.
+- A1 (bloqueante) ~/runner-metricas/runner-subir.sh:18 · dind --privileged dava root na VM do WSL ao código do job. Fechado na E1.21: v1 removido (fila281; S10, S11), v2 sem dind nem Docker, sonda só ok com CapEff/CapBnd zero, NoNewPrivs 1, Seccomp 2 e uid 10001 no job real.
+- A2 (bloqueante) ~/runner-metricas/runner-subir.sh:26 · Runner persistente com credenciais legíveis pelo job. Fechado na E1.21: JIT por job e --rm (runner-subir.sh:35-48), sonda "sem credencial em disco", runner wsl-metricas-3-<ts> no job de prova e v1 fora do GitHub (fila281).
+- A3 (bloqueante) ~/runner-metricas/runner-subir.sh:20 · dockerd do dind em 0.0.0.0:2375 sem TLS. Fechado na E1.21: sem dockerd no v2 (sonda e job de prova "sem docker"), rede metricas-ci com enable_icc=false (runner-rede.sh:8) e v1 removido.
 - A4 (recomendado) ~/runner-metricas/runner-subir.sh:23 · Sem --memory, --cpus e --pids-limit: um job em laço trava a estação do dono. Resolvido no v2 (107-runner-v2.md:242).
 - A5 (recomendado) ~/runner-metricas/runner-subir.sh:16 · Diretório de trabalho do host com chmod 777 em /tmp. Resolvido no v2: sem diretório no host.
 - A6 (recomendado) ~/runner-metricas/runner-subir.sh:24 · Job alcança a rede local e corporativa pela NAT do WSL. Resolvido no v2 (rede metricas-ci e runner-rede.sh), com as ressalvas de A12 e A14.
-- A7 (recomendado) .github/workflows/ci.yml:297 · Imagens por tag (gitleaks:latest, dind, actions-runner). No v2, o versoes.env aborta com RESOLVER e o gitleaks vira binário com sha256; fecha com os valores preenchidos.
+- A7 (recomendado) .github/workflows/ci.yml:297 · Imagens por tag. Fechado no runner na E1.21: versoes.env:3 com digest, :5-6 gitleaks 8.30.1 com sha256 conferido no build (Dockerfile:21-23). Digest não conferido contra o registro (lacuna); o ci.yml segue no #551.
 - A8 (recomendado) .github/workflows/restauracao.yml:46 · Contêiner pgci não removido. No v2, o restauracao.yml deixa de usar Docker (107-runner-v2.md:76); fecha com o workflow ajustado.
 - A9 (recomendado) ~/runner-metricas/runner-subir.sh:25 · Token de registro por -e, visível em docker inspect e /proc/1/environ. Resolvido no v2: JIT por stdin, com a ressalva de A11.
-- A10 (recomendado) docs/devops/107-runner-v2.md:49 · A prova do JIT usa </proc/*/environ: o bash recusa (ambiguous redirect) e grep -c dá 0 sempre (S5). A sonda (:183) só olha o próprio env. Usar o laço por /proc/[0-9]*/environ num job real.
+- A10 (recomendado) docs/devops/107-runner-v2.md:49 · A prova do JIT dava 0 sempre (S5). Fechado na E1.21: o job real 44243488758 usou o laço por /proc/[0-9]*/environ, sem continue-on-error, e contou 3 (run.sh, run-helper.sh e Listener, como A11 previa).
 - A11 (recomendado) docs/devops/107-runner-v2.md:167 · O JIT exportado antes do exec fica no /proc/<pid>/environ do run.sh, run-helper.sh e Listener, que têm o uid do job (S6). Impacto baixo (vale só para o job atual). Corrigir a afirmação em :47 e registrar o risco residual.
-- A12 (recomendado) docs/devops/107-runner-v2.md:244 · A marca /run/metricas-ci.ok não prova que as regras existem: iptables -F ou firewall recarregado deixa a marca e libera a rede local, e o laço só confere na partida. Entrypoint testa gateway:22 e 10.0.0.1 com timeout antes do run.sh.
-- A13 (recomendado) docs/devops/107-runner-v2.md:303 · A sonda diz provar "sem caps", mas não confere. Acrescentar em /proc/self/status: CapEff e CapBnd zerados, NoNewPrivs 1 e Seccomp 2; falhar se o contêiner tiver seccomp unconfined.
-- A14 (recomendado) docs/devops/107-runner-v2.md:209 · BLOQ sem 0.0.0.0/8, 198.18.0.0/15 e 240.0.0.0/4 e sem rotas de VPN para endereços públicos (o dono confere com ip route e route print). Mover homolog-aprovada ao runner (:87) só com aceite do dono.
-- A15 (recomendado) ~/runner-metricas/runner-imagem/rede-teste.sh:8 · 224.0.0.1:80 na lista TCP dá rc 7 sempre (o kernel recusa TCP a multicast, S9), com ou sem a regra: falso positivo. Opção B: tirar o alvo e provar 224/4 pela regra; runner-rede.sh confere o BLOQ com iptables -C antes do touch.
+- A12 (recomendado) docs/devops/107-runner-v2.md:244 · A marca não provava as regras. Fechado na E1.21: entrypoint.sh:7 testa a rede antes de ler o JIT, e runner-subir.sh:39 confere a marca e a rede a cada volta; nenhum "rede sem regras" nos logs das vagas.
+- A13 (recomendado) docs/devops/107-runner-v2.md:303 · A sonda não conferia caps. Fechado na E1.21: sonda.sh:16-20 lê CapEff, CapBnd, NoNewPrivs e Seccomp, e a sonda das 02:19 deu ok nos quatro.
+- A14 (recomendado) docs/devops/107-runner-v2.md:209 · 0/8, 198.18/15 e 240/4 entraram (runner-rede.sh:11; 198.18 e 240 com timeout na sonda). Em aberto: rotas de VPN para endereço público (BLOQ_EXTRA), que o dono confere com ip route e route print. homolog-aprovada no runner só com aceite.
+- A15 (recomendado) ~/runner-metricas/runner-imagem/rede-teste.sh:8 · B cumprida: 224.0.0.1 saiu da lista TCP (:5-8, nota :10-12) e a sonda só deu ok. Em aberto: a conferência por iptables -C (runner-rede.sh:24-31) está escrita e certa, mas não rodou; a marca atual nasceu sem ela.
+- A16 (recomendado) ~/runner-metricas/runner-rede.sh:12 · iptables -F esvazia METRICAS-CI e METRICAS-CI-IN com os ganchos no lugar: um job em andamento fica sem DROP até a remontagem. Recusar rodar com contêiner label=metricas-runner=1 no ar; hoje só o para-o-dono manda parar antes.
 
 ## Sondas
 - S1 · stat -c '%A %U %n' ~/.config/gh/hosts.yml ~/.ssh · espera: só o dono · obtido: -rw------- e drwx------ do dono (protege de outro usuário, não de root via A1)
@@ -180,7 +213,11 @@ Lidos: `~/pedidos-assistente/fila293-ASSISTENTE-sonda-v2.txt`, `~/.metricas-runn
 - S7 · grep -n -E 'privileged|2375' ~/runner-metricas/runner-subir.sh · espera: nada (v2 aplicado) · obtido: :18 --privileged e :24 DOCKER_HOST=tcp://127.0.0.1:2375, v1 ainda instalado (A1 a A3)
 - S8 · cat /etc/docker/daemon.json · espera: sem ipv6 ligado · obtido: arquivo não existe (padrão do Docker, IPv6 desligado)
 - S9 · python3 -I com socket.connect(("224.0.0.1",80)) e ("239.1.1.1",80), e curl --noproxy '*' -m 3 nos mesmos, no sandbox do terminal sem cadeia METRICAS-CI · espera: timeout se a recusa dependesse do iptables · obtido: errno 101 ENETUNREACH em 0,1 ms e curl rc 7 em 10 a 25 ms, sem regra nenhuma (A15)
+- S10 · grep -c -E 'privileged|2375' ~/runner-metricas/runner-subir.sh · espera: 0 (v2 aplicado) · obtido: 0 (A1, A3)
+- S11 · ls -ld /tmp/metricas-runner-work-* · espera: nada · obtido: "No such file or directory" (A1, A5)
+- S12 · grep -c 'rede sem regras', 'job recusado' e -i 'jitconfig' em ~/.metricas-runner/log/vaga-{1,2,3}.log, com as linhas de jitconfig redigidas por sed · espera: 0, 0 e valor nunca impresso · obtido: 0, 0 e 4 por vaga, todas "Removing env var" ou "Env arg 'jitconfig': '***'" (A2, A12)
 
 ## Riscos aceitos e ferramentas
-- Nenhum risco aceito pelo dono. `riscos-aceitos` depende do aceite do dono com `commit:` igual a este parecer, pedido pelo Jarvis (`R-SEGURANCA`, `R-DECISAO`). Na revalidação, eu classifico como residual baixo, sem exigir aceite formal, o kernel compartilhado (pergunta 2) e o JIT legível pelo próprio job (A11). Mover o `homolog-aprovada` ao runner pede aceite do dono (A14).
-- Lacunas, sem instalar nada: `zizmor`, `actionlint`, `shellcheck` e `trivy` não foram rodados por mim. A configuração de fork e de Actions do repositório, a versão do Docker da máquina e a modalidade de `iptables` (legacy ou nft) não foram lidas, porque exigiriam o token, o `docker` ou `sudo`. Ficam para o dono conferir e para a sonda provar. O comportamento do `run.sh` da actions/runner foi lido do fonte público, não da imagem fixada: conferir na imagem do `versoes.env`.
+- Nenhum risco aceito pelo dono, e o `aprovado` não depende de nenhum. Classifico como residual baixo, sem exigir aceite formal: o kernel compartilhado (pergunta 2) e o JIT legível pelo próprio job (A11, provado com 3 no job real). Mover o `homolog-aprovada` ao runner pede aceite do dono (A14).
+- Ficam abertos, sem bloquear: A14 (rotas de VPN no `BLOQ_EXTRA`), A15 (rodar a conferência por `iptables -C`) e A16 (o `runner-rede.sh` recusar rodar com vaga no ar). O A15 roda depois do A16, ou com as vagas paradas antes (`runner-parar.sh`).
+- Lacunas, sem instalar nada: `zizmor`, `actionlint`, `shellcheck` e `trivy` não foram rodados por mim. Não li a configuração de fork e de Actions do repositório, a versão do Docker da máquina, a modalidade de `iptables` (legacy ou nft) nem a lista de runners no GitHub, porque isso exigiria o token, o `docker` ou `sudo`. Os digests de `versoes.env` não foram conferidos contra o registro. Na E1.21, a remoção dos contêineres, volumes e registros do v1 vale pelo relato do assistente (`fila281`). O comportamento do `run.sh` da actions/runner foi lido do fonte público. A contagem 3 no job real é coerente com ele.
