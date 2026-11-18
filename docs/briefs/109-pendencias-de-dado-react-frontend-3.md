@@ -1,7 +1,7 @@
 Agente destino: forge:react-frontend
 Pedido: 109-pendencias-de-dado
 Tipo: codigo
-Branch: docs/jarvis-2026-10-23   Base: develop   Base-sha: ae009a75d4383c3d6c9a8ba4851f9b5b2ba5dbb8
+Branch: fix/109-k416-alvo-toque   Base: develop   Base-sha: acb62951646cfebc2243c8429e1f6582bc9d1175
 Etapa: codigo   Cobre: E1.8
 
 ## Objetivo
