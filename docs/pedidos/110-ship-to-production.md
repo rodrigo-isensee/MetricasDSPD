@@ -125,6 +125,7 @@
 - E2.112 (node-backend): fatia F5 do lote 3 (K-422): server/src/entradas/worker.ts e server/tests/worker-fontes.test.ts, como em docs/architecture/110-lote3-jobs.md.
 - E2.113 (tech-lead): review do marco zero (feature/110-marco-zero-criterio, ecddb0c4) contra a P-110-29 e a T2.6.
 - E2.114 (qa-engineer): QA do marco zero no mesmo head.
+- E2.115 (node-backend): lote 2 depois do merge da develop (5b266461): cobertura de branches do server 99.97% (4720/4721); achar o ramo descoberto e cobri-lo com teste, sem baixar o limite.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -400,3 +401,6 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 18:41: 2026-11-18 18:41 E2.111: node-backend conferiu o merge e7b8d8e3 do APM (compose de produção sem worker e com o --import na coleta); não leu .env.example (sandbox; possível DSPD_PWD_MIGRADOR repetido) e não pegou o rc do pronto. fila441: assistente confere o .env.example, roda pronto e pg e envia.
 - 2026-11-18 18:44: 2026-11-18 18:44 E2.112: F5 (K-422) entregue sem commit: worker.ts filtra WORKER_FONTES pelos consumidores e avisa a fonte ignorada na partida (+5/-2); teste worker-fontes (2 casos). pronto rc 0 (captura sem a parte do server). fila442.
 - 2026-11-18 18:46: 2026-11-18 18:46 fila442: o assistente encerrou 4 prontos órfãos de agentes (2 na 110-l3-f5, 2 na 110-l5-apm) na fila do suite-unica; seguem os dele: lote 2, F6, marco zero, verificação do APM e7b8d8e3 e a F5 armada.
+- 2026-11-18 18:54: 2026-11-18 18:54 fila de merges: lote 2 não mesclado, cobertura de branches do server 99.97% (4720/4721) depois do merge da develop (5b266461, local); E2.115 ao node-backend. Pacotes: o assistente pulou por ver a branch já mesclada (26eb2852 entrou via homolog), mas a volta 1 do registry (publishConfig, prepack, roteiro) e os três pareceres seguem sem commit na worktree 110-l3.
+- 2026-11-18 18:54: brief selado docs/briefs/110-ship-to-production-node-backend-24.md e341301caa8d127156d49b41c0b25c83414af3ee62d83fe251a0f7d97dfb080c
+- 2026-11-18 18:55: 2026-11-18 18:55 promoção develop -> homolog do back-end (!14, e17ea724, 6 commits: worker, K-425, K-427 e anteriores); develop = b390d302 preservada; homolog = e17ea724; publicar segue com o pipeline manual do DevOps. Pacotes: origin/feature/110-l3-pacotes não existe mais; fila443 leva a volta 1 do registry e os pareceres para feature/110-l3-pacotes-volta1.
