@@ -274,6 +274,10 @@ Nota (validar): `0.0.0.0/8` não tem alvo de teste porque o kernel recusa localm
 # Rede "metricas-ci" so com saida para a internet. Uso: sudo ./runner-rede.sh
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo 'rode com sudo' >&2; exit 1; }
+# A16: o passo abaixo esvazia as cadeias (iptables -F); com vaga no ar, um job ficaria sem bloqueio nesse intervalo.
+if docker ps -q --filter label=metricas-runner=1 | grep -q .; then
+  echo 'ha conteiner metricas-runner no ar: pare as vagas antes (runner-parar.sh) e religue depois' >&2; exit 1
+fi
 NET=metricas-ci
 SUB=172.30.77.0/24
 docker network inspect "$NET" >/dev/null 2>&1 \
