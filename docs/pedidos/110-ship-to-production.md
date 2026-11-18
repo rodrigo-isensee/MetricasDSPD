@@ -129,6 +129,8 @@
 - E2.116 (tech-lead): delta do review do lote 2: o teste novo de server/tests/acelerato-config-tls.test.ts (9822af5d) que cobre o ramo do PEM inválido com as duas fontes.
 - E2.117 (tech-lead): delta do review do APM depois do merge da develop (a068a956..e7b8d8e3).
 - E2.118 (devops-engineer): delta do devops do APM no mesmo intervalo (docker-compose.prod.yml sem o worker e com o --import na coleta; .env.example).
+- E2.119 (tech-lead): review da F5 do lote 3 (feature/110-l3-f5-worker-fontes, c32f350c).
+- E2.120 (qa-engineer): QA da F5 do lote 3 no mesmo head.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -420,3 +422,6 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 19:18: 2026-11-18 19:18 E2.116: delta do review do lote 2 aprovado no 9822af5d (merge da develop sem desfazer o lote; teste novo derruba o mutante). fila447: lote 2 para a develop.
 - 2026-11-18 19:19: 2026-11-18 19:19 E2.118: delta do devops do APM aprovado no e7b8d8e3 (compose de produção sem worker, coleta e api com o --import, homolog mantém o worker; sem credencial no compose).
 - 2026-11-18 19:21: 2026-11-18 19:21 E2.117: delta do review do APM aprovado no e7b8d8e3 (nada do APM perdido, nada da develop desfeito; 27 variáveis ativas sem repetição). fila448: APM para a develop.
+- 2026-11-18 19:23: 2026-11-18 19:23 fila442: F5 commitada e enviada, feature/110-l3-f5-worker-fontes = c32f350c (merge da develop cefdfc3d); pronto rc 0 (server 2667). Portões E2.119 e E2.120.
+- 2026-11-18 19:23: brief selado docs/briefs/110-ship-to-production-tech-lead-30.md 3ef967c85aa6d2f206b46bd8b5ea85a3cd93cd1d1b24774ef04cf65b8a64d6fc
+- 2026-11-18 19:23: brief selado docs/briefs/110-ship-to-production-qa-engineer-18.md 5007f8dac6a9557991195bed37fbd1c49ab4f2f1c02c0be429d3bf1e9d9e94ea
