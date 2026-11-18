@@ -26,6 +26,9 @@
 - E1.11 (security-engineer): segurança do B1 (gatilho migração) no mesmo head.
 - E1.12 (node-backend): volta 2 do B1 com os achados dos três portões numa volta única: QA A1 a A6, review A2 a A4, segurança A1 e A2.
 - E1.13 (node-backend): volta 3 do B1: o arranjo do T-B1.2 em nomes-times.pg.test.ts:187 viola ref_time_workflow_motivo_fora_check (fila323-ASSISTENTE).
+- E1.14 (qa-engineer): delta do QA do B1 no head 34793256.
+- E1.15 (tech-lead): delta do review do B1 no mesmo head.
+- E1.16 (security-engineer): delta da segurança do B1 no mesmo head.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -78,3 +81,6 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 05:37: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-1.md 41aa63d1a849537052c5f3c0f025d3d6a3038d7eb1b2e18728ca748070ef4a20
 - 2026-11-18 05:41: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-3.md 4d4bfeee3c41533c60cc1b462433f271a7cb73c1b77b4083f3e3d13aa0e78ac3
 - 2026-11-18 06:25: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-4.md 01cd820453753afb064e53989df68fba4b779aa3883c50c24eefd72226586bf7
+- 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-2.md f876b7404082f9915e678ae0371c5324cac61e05e9d10d7a0d235d52a32964e2
+- 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-4.md 4c599db5dc9da2da701a78a093bdf3fd9276bb98e883f2161926eab32620c0fe
+- 2026-11-18 06:41: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-2.md 49fcaf6080445d489f756b0a06e6dea4af7dbe23f20d1e8f85f6cd71336a8f06
