@@ -91,6 +91,7 @@
 - E2.78 (security-engineer): segurança do lote 5 do front no mesmo intervalo.
 - E2.79 (devops-engineer): revalidação curta do parecer de devops do lote 5 do front no 661b7bb6 (outro repositório) (digests fixados), com os recomendados da segurança (A1 a A4) e do review (A2) registrados para o pipeline e o Kubernetes.
 - E2.80 (devops-engineer): ficha com o endereço de produção metricas-dspd.prd.redeunifique.com.br (P-110-28) e o APONTAMENTO_HOSTS de produção.
+- E2.81 (react-frontend): K-424 no front: renomear a função local da spec 069-l9a, .prettierignore e .env.example na raiz, format:check cobrindo e2e (ou e2e fora dele, como no monorepo, escrito), scripts gate/hash-base-mock/verificar-fronteiras sem caminhos de packages e docs/qa que não existem no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -269,3 +270,5 @@ DECISÃO DO DONO (2026-11-18 16:03): P-110-28: endereço de produção é metric
 - 2026-11-18 16:03: brief selado docs/briefs/110-ship-to-production-devops-engineer-20.md f5a8d89222f72b004b521596a191b5278f5f746cf687d47ff40b292a76b34a00
 - 2026-11-18 16:04: 2026-11-18 16:04 E2.80: ficha com produção metricas-dspd.prd.redeunifique.com.br (APONTAMENTO_HOSTS, exposição, pontos do DevOps). Pendências da ficha desatualizadas a revisar depois do merge do lote 5 do front (nginx do front e front já sobem no repositório separado).
 - 2026-11-18 16:05: 2026-11-18 16:05 E2.73: APONTAMENTO_HOSTS implementado sem commit (config, hosts.ts, rota, testes 154 do módulo, pronto rc 0 com 100%). fila413: assistente commita e envia; depois review, QA e segurança no head, junto com as ADRs (9f386816).
+- 2026-11-18 16:07: 2026-11-18 16:07 fila411: lote 5 do front mesclado na develop do front pela P-110-18 (pipeline 191789 sem jobs, pronto rc 0); develop do front = c96ae08a (outro repositório). fila412: worktree front-k424 pronta para o K-424 (E2.81).
+- 2026-11-18 16:07: brief selado docs/briefs/110-ship-to-production-react-frontend-3.md 690e5b0f40041ef1e91ee3701fa60f005643b67f4dc0a40caf2c77ef388d2364
