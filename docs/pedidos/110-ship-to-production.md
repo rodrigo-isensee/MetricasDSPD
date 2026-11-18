@@ -116,6 +116,7 @@
 - E2.103 (tech-lead): K-425, recomendados A5 a A7 do review do MR !7 em docs/engineering/fluxo-homologacao.md (tags v* como alvo e a -rc do tech-lead, a linha 151, e "pedida ao DevOps" escrita como a pedir).
 - E2.104 (node-backend): K-427, literais ::, "a, ,b" e "a b.exemplo.com" nos testes do APONTAMENTO_HOSTS (review A7, segurança A6).
 - E2.105 (tech-lead): review do K-427 (diff sem commit sobre d4ef5112 em server/tests/apontamento-config.test.ts).
+- E2.106 (tech-lead): review independente do K-425 (diff sem commit sobre d4ef5112 em CLAUDE.md e docs/engineering), por instância que não foi a autora.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -365,3 +366,5 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 17:57: brief selado docs/briefs/110-ship-to-production-node-backend-21.md 919d95625ab8787fd3466465220db69fa1cbb7fa74f2bd41dea5c9102665449d
 - 2026-11-18 17:58: 2026-11-18 17:58 E2.104: K-427 entregue sem commit (três literais recusados nos testes; 491 testes, rc 0; sem mudança de produção). Review E2.105 no diff.
 - 2026-11-18 17:58: brief selado docs/briefs/110-ship-to-production-tech-lead-24.md 960f4bbf4d2c50550716794f334937a1fadf21565ed3c618927f1d680c98f9bf
+- 2026-11-18 17:59: 2026-11-18 17:59 E2.103: K-425 entregue sem commit (tags de versão e reaplicação da seção 5 como alvo; 'fica a pedir ao DevOps' em 8 lugares; 4 arquivos, 11 linhas). Review independente E2.106.
+- 2026-11-18 17:59: brief selado docs/briefs/110-ship-to-production-tech-lead-25.md f7c3f9c0e41e3426f44bb6b98c0090b8b5d753baa1daf01c5e81c3fd33eeb024
