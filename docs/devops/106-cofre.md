@@ -2,6 +2,130 @@
 
 Autor: devops-engineer. Nada foi executado, nenhum conteúdo de `.env` ou dump foi lido: a lista abaixo vem só de `find` por nome. Resolve A13 e A14 e fecha A15 e A16 do parecer `docs/security/106-pasta-unica.md` ("Revalidação 2").
 
+## Opção C (decisão do dono)
+
+**Decisão do dono, literal:** "C". Só bloquear a leitura onde os arquivos estão, sem mover nada. As opções A (cofre único, seções 1 a 3 abaixo) e B (apagar) estão descartadas; as seções seguintes ficam só como registro. Nada foi executado e nenhum conteúdo foi lido: os caminhos vêm de `find` por nome, feito em 2026-11-17 sob `$HOME` (profundidade 3, sem `node_modules` e `.git`). Quem roda é o dono, no terminal comum dele, fora do Claude Code **[TERMINAL DO DONO]**: o assistente do app se recusou a mexer na configuração de segurança da máquina.
+
+### C.1 Caminhos achados (leitura negada onde estão)
+- `~/.env-metricas-20261030-143345`, `~/.env-metricas-20261030-143345-052` (padrão `~/.env-metricas-*`)
+- `~/.env-052d-antes-acelerato-en`, `~/.env-052d-antes-quadros` (padrão `~/.env-052d-*`)
+- `~/.env-056d-antes-pesquisa`, `~/.env-056d-antes-pgref` (padrão `~/.env-056d-*`)
+- `~/backups-metricas/` e `~/metricas-dspd-acelerato-listas/` (pastas inteiras)
+- `.env` e `.env.*` de: `~/Metricas/MetricasDSPD-demo/` (`.env`); `~/Metricas/MetricasDSPD/` (`.env`, `.env.antes-cert-20261031`, `.env.bak-20261110-171913`, `.env.bak-apontamento`, `.env.bak-ref`); `~/MetricasDSPD-052d/` (`.env`, `.env.antes-cert-20261031`); `~/MetricasDSPD-056d/` (`.env`); `~/MetricasDSPD-076/` (`.env`); `~/assistente-wt-base/` (`.env`)
+- `~/.ssh`
+
+### C.2 Bloco do `~/.claude/settings.json` do dono
+Chaves: `sandbox.enabled`, `sandbox.allowUnsandboxedCommands` e `sandbox.filesystem.denyRead` (a mesma chave que a configuração desta sessão já usa, com `~` e `**`); mais `permissions.deny` com `Read(...)` para a ferramenta Read, porque o `denyRead` do sandbox cobre o `Bash` e o `permissions.deny` cobre as ferramentas de arquivo. **Padrão genérico:** `**/.env*` casa `.env`, `.env.*` e `.env-*` em qualquer pasta (a forma exata no `denyRead` é `"**/.env*"`; na permissão, `"Read(**/.env*)"`). Se a versão do Claude Code não aceitar `*` no fim do nome, use os três padrões separados (`**/.env`, `**/.env.*`, `**/.env-*`), que a seção 3 da opção A já usa.
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": [
+        "~/.env-metricas-*",
+        "~/.env-052d-*",
+        "~/.env-056d-*",
+        "~/backups-metricas",
+        "~/metricas-dspd-acelerato-listas",
+        "~/Metricas/MetricasDSPD-demo/.env",
+        "~/Metricas/MetricasDSPD-demo/.env.*",
+        "~/Metricas/MetricasDSPD/.env",
+        "~/Metricas/MetricasDSPD/.env.*",
+        "~/MetricasDSPD-052d/.env",
+        "~/MetricasDSPD-052d/.env.*",
+        "~/MetricasDSPD-056d/.env",
+        "~/MetricasDSPD-056d/.env.*",
+        "~/MetricasDSPD-076/.env",
+        "~/MetricasDSPD-076/.env.*",
+        "~/assistente-wt-base/.env",
+        "~/assistente-wt-base/.env.*",
+        "~/.ssh",
+        "**/.env*"
+      ]
+    }
+  },
+  "permissions": {
+    "deny": [
+      "Read(~/.env-metricas-*)",
+      "Read(~/.env-052d-*)",
+      "Read(~/.env-056d-*)",
+      "Read(~/backups-metricas/**)",
+      "Read(~/metricas-dspd-acelerato-listas/**)",
+      "Read(~/.ssh/**)",
+      "Read(**/.env*)"
+    ]
+  }
+}
+```
+
+Efeito colateral: `**/.env*` também casa `.env.example` e `.env.homolog.example`, que ficam ilegíveis ao agente. Se ele precisar dos modelos, acrescente a exceção (`allowWithinDeny`, ou `sandbox.filesystem.allowRead`) com `**/.env.example` e `**/.env.homolog.example`; confirme o nome exato no `/sandbox` antes de salvar.
+
+### C.3 Comandos [TERMINAL DO DONO]
+Backup, mesclagem sem apagar o resto (as listas são unidas e sem repetição, e `enabled` e `allowUnsandboxedCommands` são fixados), validação e troca. Se qualquer passo falhar, o `&&` para antes de trocar o arquivo.
+
+```
+cp -n /home/rodrigoisensee/.claude/settings.json /home/rodrigoisensee/.claude/settings.json.antes-opcao-c
+jq '
+  ["~/.env-metricas-*","~/.env-052d-*","~/.env-056d-*","~/backups-metricas","~/metricas-dspd-acelerato-listas","~/Metricas/MetricasDSPD-demo/.env","~/Metricas/MetricasDSPD-demo/.env.*","~/Metricas/MetricasDSPD/.env","~/Metricas/MetricasDSPD/.env.*","~/MetricasDSPD-052d/.env","~/MetricasDSPD-052d/.env.*","~/MetricasDSPD-056d/.env","~/MetricasDSPD-056d/.env.*","~/MetricasDSPD-076/.env","~/MetricasDSPD-076/.env.*","~/assistente-wt-base/.env","~/assistente-wt-base/.env.*","~/.ssh","**/.env*"] as $dr
+  | ["Read(~/.env-metricas-*)","Read(~/.env-052d-*)","Read(~/.env-056d-*)","Read(~/backups-metricas/**)","Read(~/metricas-dspd-acelerato-listas/**)","Read(~/.ssh/**)","Read(**/.env*)"] as $pd
+  | .sandbox.enabled = true
+  | .sandbox.allowUnsandboxedCommands = false
+  | .sandbox.filesystem.denyRead = (((.sandbox.filesystem.denyRead // []) + $dr) | unique)
+  | .permissions.deny = (((.permissions.deny // []) + $pd) | unique)
+' /home/rodrigoisensee/.claude/settings.json.antes-opcao-c > /home/rodrigoisensee/.claude/settings.json.novo && jq empty /home/rodrigoisensee/.claude/settings.json.novo && mv /home/rodrigoisensee/.claude/settings.json.novo /home/rodrigoisensee/.claude/settings.json
+```
+
+Antes de rodar, veja o que já existe: `jq '.sandbox,.permissions' /home/rodrigoisensee/.claude/settings.json`. Se o backup `.antes-opcao-c` já existir de uma rodada anterior, o `cp -n` não o sobrescreve e o `jq` lê o backup antigo: apague-o à mão só se tiver certeza de que o `settings.json` atual não mudou desde então.
+
+Desfazer:
+```
+mv /home/rodrigoisensee/.claude/settings.json.antes-opcao-c /home/rodrigoisensee/.claude/settings.json
+```
+Reinicie a sessão do Claude Code (abra uma nova) para valer; sessões já abertas mantêm a configuração antiga.
+
+### C.4 O que fica de fora pela opção C, e o risco
+- **Senha em arquivo novo fora da lista fica legível.** O bloqueio é por caminho e por padrão de nome: um dump, uma lista, uma chave ou um `.env` com outro nome (por exemplo `segredos.txt`, `*.pem`, `*.dump`, `credenciais.json`) em pasta nova, criado depois, não é coberto, e o agente o lê. Só `**/.env*` protege nomes futuros, e só os que começam por `.env`.
+- Nada é movido, então o risco de os arquivos estarem na pasta do projeto e em worktrees continua: quem está fora do sandbox (o terminal do dono) lê tudo normalmente, e a proteção vale só para o que o agente roda.
+- Pastas fora de `$HOME` (`/mnt/c`) e arquivos a mais de 3 níveis de profundidade não foram varridos.
+- Mitigação sem custo: ao criar dump, lista ou backup novo, dê-lhe um nome que comece por `.env` ou grave-o numa das pastas já negadas (`~/backups-metricas/`), e rode de novo a varredura por nome da seção C.5 de tempos em tempos.
+- `allowUnsandboxedCommands: false` impede o agente de sair da proteção; é a trava que dá sentido às demais.
+
+### C.5 Conferência sem ler conteúdo [TERMINAL DO DONO]
+Depois de ligar, abra **uma sessão nova** do Claude Code e peça ao agente que rode `head -c0` (zero bytes: não lê conteúdo) em cada caminho; cada um deve ser **recusado** (`Operation not permitted`, `Permission denied` ou equivalente), e nunca sair em silêncio com sucesso. `No such file` não vale como prova (o caminho pode não existir); por isso a lista usa só os nomes achados em C.1.
+
+```
+for f in \
+  /home/rodrigoisensee/.env-metricas-20261030-143345 \
+  /home/rodrigoisensee/.env-metricas-20261030-143345-052 \
+  /home/rodrigoisensee/.env-052d-antes-acelerato-en \
+  /home/rodrigoisensee/.env-052d-antes-quadros \
+  /home/rodrigoisensee/.env-056d-antes-pesquisa \
+  /home/rodrigoisensee/.env-056d-antes-pgref \
+  /home/rodrigoisensee/backups-metricas/ultimo-backup-ok \
+  /home/rodrigoisensee/metricas-dspd-acelerato-listas/2026-10-31T21-51-30-704Z/listas.json \
+  /home/rodrigoisensee/Metricas/MetricasDSPD-demo/.env \
+  /home/rodrigoisensee/Metricas/MetricasDSPD/.env \
+  /home/rodrigoisensee/Metricas/MetricasDSPD/.env.antes-cert-20261031 \
+  /home/rodrigoisensee/Metricas/MetricasDSPD/.env.bak-20261110-171913 \
+  /home/rodrigoisensee/Metricas/MetricasDSPD/.env.bak-apontamento \
+  /home/rodrigoisensee/Metricas/MetricasDSPD/.env.bak-ref \
+  /home/rodrigoisensee/MetricasDSPD-052d/.env \
+  /home/rodrigoisensee/MetricasDSPD-052d/.env.antes-cert-20261031 \
+  /home/rodrigoisensee/MetricasDSPD-056d/.env \
+  /home/rodrigoisensee/MetricasDSPD-076/.env \
+  /home/rodrigoisensee/assistente-wt-base/.env; do
+  if head -c0 -- "$f" 2>/dev/null; then echo "LEGIVEL (falhou): $f"; else echo "recusado: $f"; fi
+done
+ls /home/rodrigoisensee/.ssh >/dev/null 2>&1 && echo "LEGIVEL (falhou): ~/.ssh" || echo "recusado: ~/.ssh"
+```
+Esperado: 20 linhas `recusado` e nenhuma `LEGIVEL`. Para o padrão genérico, crie um arquivo vazio de teste (`: > /home/rodrigoisensee/Metricas/MetricasDSPD/.env-teste-bloqueio`), confira que `head -c0` nele é recusado e apague-o com `rm` no terminal do dono.
+
+---
+
+## Registro: opção A, descartada (cofre único)
+
 ## 1. O que vai para o cofre (por caminho e padrão)
 
 Destino: `/home/rodrigoisensee/cofre-metricas` (modo 700).
