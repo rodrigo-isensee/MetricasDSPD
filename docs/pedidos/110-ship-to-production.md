@@ -36,6 +36,7 @@
 - E2.22 (node-backend): worker fora da produção (docs/architecture/110-worker.md) na worktree ~/MetricasDSPD-wt/110-l4-worker.
 - E2.23 (security-engineer): parecer prévio da dependência nova elastic-apm-node (lote 4), antes de entrar no server.
 - E2.24 (node-backend): lote 4, agente Elastic APM no server pela configuração obrigatória de docs/security/110-elastic-apm.md, na worktree ~/MetricasDSPD-wt/110-l5-apm.
+- E2.25 (node-backend): volta 3 do passo 2: tirar ./coletor do publishConfig.exports de metricas (ADR 0020: o coletor não pode ser público; o servidor segue no workspace) e ajustar o roteiro e o provar-empacotado.mjs para não importar metricas/coletor.
 
 ## Fora do escopo
 - Níveis 2, 3 e 4 (explicação, mudança de código e ficha) até o dono escolher a dimensão.
@@ -100,3 +101,4 @@ PERGUNTA AO DONO (2026-11-18 12:50): K-396 e trava C2 contra a regra R04 da skil
 - 2026-11-18 12:59: brief selado docs/briefs/110-ship-to-production-node-backend-7.md bc0f32d64861c4ccac6ac3dc361c6f8428070d273df824d7cccf8225a73cd9c2
 - 2026-11-18 12:59: brief selado docs/briefs/110-ship-to-production-security-engineer-3.md 89ddd604e9c1ba95da945f990f45a784ad12893eda95917c9ea7664816560ce7
 - 2026-11-18 13:04: brief selado docs/briefs/110-ship-to-production-node-backend-8.md 7c6cd3a5321141fba18a2707ccda11542d183cc5318c8f80a9081b5d6d12de62
+- 2026-11-18 13:10: brief selado docs/briefs/110-ship-to-production-node-backend-9.md ee7a841235a903c20b15faf20ad61fceea68992c4fa74644d57fa5565b9b80ed
