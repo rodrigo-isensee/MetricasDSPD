@@ -71,3 +71,6 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 03:14: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-2.md e07ccdf38635c1622cff935329fcdf1f9cd3fc69a9103cb23ea9f37b6929781b
 - 2026-11-18 03:19: entrega conferida 856804d29c3c5644f0544447c901e40d673b70b0
 - 2026-11-18 03:21: B1 medido pelo assistente (fila307-ASSISTENTE: vitest 35/36, só a falha esperada sequenciais; pg 368/368; tsc ok), commit local 856804d2; entrega conferida (forge-check entrega: cumpriu). Classe N (gatilho migração): review, QA e segurança. Os briefs dos portões não selam com a branch só local (o selo exige a branch no remoto), e o envio espera a ordem do dono de não enviar branch; o CI da develop roda em todo push. Os portões do B1 saem depois do #551, que restringe os gatilhos do CI.
+- 2026-11-18 05:37: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-3.md 1ff1b67157b88ca5f77703f923adc872d78ae98488f8347f450c62dd99976181
+- 2026-11-18 05:37: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-1.md 5542582780cbe50a55091f7e92688d89bcb9eaba2d3ec0f09f748da3ea611d98
+- 2026-11-18 05:37: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-1.md 41aa63d1a849537052c5f3c0f025d3d6a3038d7eb1b2e18728ca748070ef4a20
