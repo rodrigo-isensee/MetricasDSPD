@@ -96,3 +96,4 @@ DECISÃO DO DONO (2026-11-18 08:46): pelo assistente do app, P-107-PUBLICO = A: 
 - 2026-11-18 08:49: brief selado docs/briefs/107-ci-sem-gasto-security-engineer-7.md a9156cfd2bc27a9754e27ffb651eb9bce16991b6cb40879a015413e7e0fb2285
 - 2026-11-18 08:57: brief selado docs/briefs/107-ci-sem-gasto-tech-lead-3.md 3af10703cb6701b1483cbcca83e53f9e796b72624b6ad0d7161d24e93f4f9c4b
 - 2026-11-18 10:52: brief selado docs/briefs/107-ci-sem-gasto-agile-coach-1.md 2a6acb357b0ccabccb5f490742df7678d6163872b2a67b8fb56dbf6292ec07e5
+- 2026-11-18 10:53: Retrospectiva gravada em docs/retros/107-ci-sem-gasto.md (agile-coach-1). Pedido fechado: CI de volta ao ubuntu-latest com o repositório público (#555), vagas próprias desligadas e lista de runners vazia.
