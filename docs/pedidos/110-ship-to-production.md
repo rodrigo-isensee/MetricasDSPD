@@ -136,6 +136,7 @@
 - E2.123 (tech-lead): review da revisão da ADR 0003 (teto do F8 em 135 KB), diff sem commit sobre 560755da.
 - E2.124 (node-backend): pacotes no 8022e964: formatar (prettier) os 3 package.json da volta 1 que reprovam o format:check do pronto, e dizer se dist/businessmap/testing.* no .tgz de @metricas-dspd/metricas é código de teste ou API pública da biblioteca.
 - E2.125 (software-architect): ADR 0003, A1 e A2 do review E2.123: "nova alta só por decisão do dono" e a leitura que conta no critério de reversão (gate de bundle do CI no commit promovido).
+- E2.126 (node-backend): tirar packages/metricas/src/businessmap/testing.ts (só para testes, fora de exports, importado só por testes) do build do pacote @metricas-dspd/metricas, para não ir ao .tgz, sem mudar os testes que o usam.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -453,3 +454,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 19:50: 2026-11-18 19:50 E2.125: ADR 0003 com A1 (nova alta só por decisão do dono) e A2 (vale o gate de bundle do CI no commit promovido à homolog). fila455: ADR para a develop.
 - 2026-11-18 19:51: 2026-11-18 19:51 fila454: o isolado do pg não rodou (no configuration file provided: compose fora da pasta), não é falha do lote 2; fila456 corrige o comando; a fila447 roda a suíte de novo.
 - 2026-11-18 20:09: 2026-11-18 20:09 fila455: ADR 0003 mesclada (!17, c04a8df6). fila454: lote 2 mesclado (!18, 5722059d; suíte pg com 1 tempo esgotado fora do lote, o arquivo isolado passou com 21 testes); develop = 5722059d.
+- 2026-11-18 20:11: 2026-11-18 20:11 E2.124: o assistente já tinha formatado os 3 package.json (eb36cf5b); format:check rc 0. testing.ts de metricas é código de teste (só testes o importam, fora de exports) e vai ao .tgz por files: dist. E2.126 exclui do build.
+- 2026-11-18 20:12: brief selado docs/briefs/110-ship-to-production-node-backend-26.md aa9ee942e2b3f34d3b634fe63bfbadb025f5dba8399a5f453d913418d74ed696
