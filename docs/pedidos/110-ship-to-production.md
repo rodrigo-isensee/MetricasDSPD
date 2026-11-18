@@ -118,6 +118,7 @@
 - E2.105 (tech-lead): review do K-427 (diff sem commit sobre d4ef5112 em server/tests/apontamento-config.test.ts).
 - E2.106 (tech-lead): review independente do K-425 (diff sem commit sobre d4ef5112 em CLAUDE.md e docs/engineering), por instância que não foi a autora.
 - E2.107 (qa-engineer): QA do K-427 (diff sem commit sobre d4ef5112 em server/tests/apontamento-config.test.ts).
+- E2.108 (tech-lead): encurtar os achados A5 e A7 de docs/reviews/110-gitdev-e-claude.md para até 300 caracteres, sem mudar o sentido, na branch do K-425.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -371,3 +372,5 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 - 2026-11-18 17:59: brief selado docs/briefs/110-ship-to-production-tech-lead-25.md f7c3f9c0e41e3426f44bb6b98c0090b8b5d753baa1daf01c5e81c3fd33eeb024
 - 2026-11-18 18:00: 2026-11-18 18:00 E2.105: review do K-427 aprovado (só testes, sem achado). forge-check docs dá rc 1 por docs/reviews/110-gitdev-e-claude.md (A5 e A7 acima de 300 caracteres): encurtar no K-425. QA E2.107.
 - 2026-11-18 18:00: brief selado docs/briefs/110-ship-to-production-qa-engineer-16.md a12d2170fe64e657b7979d8c17fc7706911a9cbba92f355d1bf00ee79d99438a
+- 2026-11-18 18:01: 2026-11-18 18:01 E2.106: review independente do K-425 aprovado, sem achados; forge-check docs rc 1 só por 110-gitdev-e-claude.md (A5 e A7 longos), E2.108 encurta na mesma branch.
+- 2026-11-18 18:01: brief selado docs/briefs/110-ship-to-production-tech-lead-26.md 726eb2ebbbdb7ef29c41ff8e3d0644fe6e78403f5b49ecfa441dbe32ea1d50da
