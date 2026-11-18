@@ -27,6 +27,7 @@
 - E1.11 (tech-lead): delta do review do K-416 depois da volta 1 (dcc54314), parecer na própria branch.
 - E1.12 (react-frontend): volta 2 do K-416: o índice sticky cobre alvos da Sustentação no CI do #553 (COMP-01 em complementares.spec.ts:48 e espera-invisivel-nos-paineis.spec.ts:82, axe target-size partiallyObscured).
 - E1.13 (tech-lead): delta do review do K-416 depois da volta 2 (9ebb7c6e..910cbab7).
+- E1.14 (tech-lead): veredito final do K-416 com o CI do head 2c769d90 todo verde (delta de código zero).
 
 ## Fora do escopo
 
@@ -56,3 +57,4 @@ PERGUNTA AO DONO (2026-11-17 22:34): "PERGUNTA (K-408): quando o início ou o fi
 - 2026-11-18 02:50: E1.11 aprovado (tech-lead, r3 em dcc54314). Entra na fila depois do #551. A4 recomendado (seletor barra-filtros inexistente no Apontamento, apontamento-qa.spec.ts:823) vira cartão K-417.
 - 2026-11-18 07:17: brief selado docs/briefs/109-pendencias-de-dado-react-frontend-5.md 36856e1bf562be9deb91fe8ff22578c1350420045a72884069f937b5c1b561a2
 - 2026-11-18 08:10: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-4.md b759e14c2dfdf0d287cf825f5b3ad2d10ccb997debec89ddcb0b1508886a6094
+- 2026-11-18 09:42: brief selado docs/briefs/109-pendencias-de-dado-tech-lead-5.md 4313ac84462a511739c5aaa34b3b62ae719df51ff2020662ae49e1101ad184fc
