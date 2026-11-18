@@ -140,3 +140,4 @@ ORDEM DO DONO (2026-11-18 13:37): tirar private dos package.json de contratos, m
 - 2026-11-18 13:34: brief selado docs/briefs/110-ship-to-production-node-backend-13.md 4d0cb4cc3efd671d5a0f6ff87aeff846d7f1fd7c5ff958d9c9645354fc6f059c
 - 2026-11-18 13:38: brief selado docs/briefs/110-ship-to-production-node-backend-14.md 738d0d63fedc320b8b7271d596d303c409f789aa75d0619e1ee8de8fd6fb103b
 - 2026-11-18 13:39: Dono: os pontos 1 a 4 da lista ao DevOps foram feitos com o DevOps (pipeline no GitDev, branches protegidas, registro npm e registro de imagens) - mensagem: com o devops foram feitos.
+- 2026-11-18 13:39: Dono: o registro npm do GitDev não precisa de token (mensagem: 3- nao precisa de token).
