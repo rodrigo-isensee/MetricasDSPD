@@ -511,3 +511,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:56: 2026-11-18 20:56 fila470: F2 commitada local d54b7bc7; ref-sync-tudo.pg.test.ts falhou contra Postgres (bm:ref-sync-apontamento: tipo de card Kaizen não existe em ref_tipo_card no banco do teste). E2.143 ao node-backend.
 - 2026-11-18 20:56: brief selado docs/briefs/110-ship-to-production-node-backend-35.md a004e22932bf0cc5e1a2c951372df4f5965ebfd0db23ef17566d9ca14e20c7d4
 - 2026-11-18 20:57: 2026-11-18 20:57 E2.141: causa da falha do pg da F3 era o teste (banco novo sem marca dagua; a coleta incremental sai antes do primeiro GET); teste corrigido com semente, card recente e falha rápida com stderr do filho. fila471: commit e pg de novo.
+- 2026-11-18 20:57: 2026-11-18 20:57 E2.142: coleta-ac-sinal.pg.test.ts escrito (servidor TCP sem handshake, SIGTERM no meio da leitura, 143, trava livre, nada gravado; falha rápida com stderr mascarado). fila472: commit e pg.
