@@ -392,6 +392,7 @@
 - E2.379 (qa-engineer): QA do resumo em linguagem simples.
 - E2.380 (react-frontend): volta única do resumo (review A1 e A2, UX A1 a A9).
 - E2.381 (react-frontend): termos, pacote inicial acima do orçamento (202 KB de 200).
+- E2.382 (node-backend): K-342, testes pg de setor no lote 2.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1394,3 +1395,5 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 19:16: E2.377 review do resumo reprovado só pelo A1 (mesmo da UX: m=1 k=0 diz 'passou do prazo'); A2 ('Ele' sem antecedente), A3 (teto 356 linhas, declarar no PR). E2.380 volta única com review e UX.
 - 2026-11-19 19:20: brief selado docs/briefs/110-ship-to-production-react-frontend-35.md dafbe57316cd5f0abe2f05fd43f0db87187191e86c118a428caed852763f4605
 - 2026-11-19 19:21: fila714: termos passaram testes e cobertura; caiu só no orçamento do pacote inicial (F6 202,19 KB de 200, ADR 0003). E2.381 reduz sem mexer no orçamento. E2.380 volta do resumo feita (frases m=1, período de ajuste sem prefixo, A3 a A9; 8 arquivos de teste, tsc, eslint, prettier rc 0); fila724: commits; depois deltas.
+- 2026-11-19 19:35: brief selado docs/briefs/110-ship-to-production-node-backend-85.md 339dcd9dbe383d8354013b61a417227ae047e5b22787f0c0e33c85de88ec496f
+- 2026-11-19 19:36: fila712: lote 2 do back vermelho: pg 4 falhas (3 de setor do K-342 com os nomes na develop; 1 contagem 135 do vocabulário), prettier do ei-sust.test (vocabulário), e2e SIS-INV-03 por tempo. E1.39 corrige o vocabulário; fila725: assistente traz a develop ao K-342 antes da E2.382; bl1 e ac-colunas (dcc78d73) podem ir sozinhos; Expandir: conflito só no pnpm-lock, regenerar. Resumo commitado em 388ac1b2 (fila724).
