@@ -193,6 +193,10 @@
 - E2.180 (tech-lead): delta do review do lote 5b (77856461..86bf175a).
 - E2.181 (tech-lead): delta do review dos pacotes (8022e964..717c4e13).
 - E2.182 (security-engineer): delta da segurança dos pacotes no mesmo head.
+- E2.183 (tech-lead): review da F1 (8f3b12b0..39755540).
+- E2.184 (qa-engineer): QA da F1 no mesmo head.
+- E2.185 (tech-lead): review da F2 depois da volta.
+- E2.186 (qa-engineer): QA da F2 no mesmo head.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -639,3 +643,7 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:41: fila-gitdev 22:39: marco zero mesclado na develop pelo MR !21 (squash), develop = f80224a2; pipeline do MR failed sem jobs (P-110-18), pronto rc 0, pg 362 verdes. fila492: parecer do 5b commitado, 5b = 408c3506. fila491: pacotes = 717c4e13 no remoto; deltas E2.181 e E2.182.
 - 2026-11-18 22:41: E2.170: volta da F1 sem commit (vm-preparar e preparar-versao com esperarFilho e teto 25 s; preparar-versao recusa argumento e --help com saída 2 e uma linha de uso; teste de processo real; cobertura 100%). E2.171: volta da F2 sem commit (ref-sync-tudo com esperarFilho e teto 25 s, teste da chamada; cobertura 100%). fila493: commit, pg e push; depois review e QA da F1 e da F2.
 - 2026-11-18 22:41: Promoção do back develop -> homolog: MR !22 mesclado (merge commit 7ab6e724, 14 commits, com F5 e marco zero); develop mantida em f80224a2. Publicar no ambiente: pipeline manual do DevOps na homolog (aviso ao dono). Front: promoção depois do K-426.
+- 2026-11-18 22:41: E2.177: delta do QA da F0 aprovado no 8f3b12b0 (job 22 verdes; mutante de esperarFilho morre por prazo). F0 aprovada nos três portões. fila494: pareceres, MR e merge da F0, depois F3 e F4 trazendo a develop, com os pg de cada uma; promoção do back de novo depois do lote.
+- 2026-11-18 22:42: brief selado docs/briefs/110-ship-to-production-tech-lead-54.md c164ff1bd711b29db702c86845badbcecc7deb9b86867895a061a8c52f95a9ff
+- 2026-11-18 22:42: brief selado docs/briefs/110-ship-to-production-qa-engineer-26.md 24a8b1584b327c1ce795019ba28ee9cf238618c3ee4de0ca28b82925f6dcf64e
+- 2026-11-18 22:43: fila493: F1 commitada, preparar-versao.pg rc 0 (2 verdes), F1 = 39755540; review E2.183 e QA E2.184 disparados. F2 em andamento no assistente. fila494 armada: K-426, pacotes (só pronto, pack e push), systemd, 5a, promoção; depois F0, F3, F4 e promoção do back.
