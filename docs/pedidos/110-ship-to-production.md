@@ -258,6 +258,7 @@
 - E2.245 (node-backend): volta do 5c: teste da ordem de partida do APM no modo compilado; conferir que api, worker e coleta carregam a partida.
 - E2.246 (node-backend): volta do 5c: cobertura do server de volta a 100%.
 - E2.247 (devops-engineer): K-421, roteiros do dono sem o worker em produção.
+- E2.248 (tech-lead): review do K-421.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -908,3 +909,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 05:33: fila-gitdev 05:33: lote 5c (imagem do servidor compilada, sem tsx) mesclado na develop pelo MR !47 (squash), develop = 9079d3d7; pronto rc 0, pg 372 verdes. Lote 5 completo na develop. Do 110 resta: T15 e K-412/414/415 (decisão do dono), publicação manual da homolog pelo DevOps, smoke do K-427, pergunta da publicação na main (depois da do T15), porte do T15 ao front (depois da publicação dos pacotes) e a retrospectiva final.
 - 2026-11-19 05:36: fila574: docker build na develop 9079d3d7 rc 0. Promoção do back develop -> homolog: MR !48 mesclado (24a5a143, 2 commits: 5c); develop mantida em 9079d3d7. Lote 3 e lote 5 inteiros na homolog.
 - 2026-11-19 05:52: brief selado docs/briefs/110-ship-to-production-devops-engineer-33.md 739943ebd22b463d4c77381d91dd41963efbd92ed0860e3c23338720ef1142e1
+- 2026-11-19 05:53: E2.247: K-421 feito sem commit (105-roteiro-dono: produção sem worker, coleta pelos timers do systemd com dist/entradas, trava resolvida parando os timers, receita A parando só api e web; 104-roteiro-dono: produção recria só api e web); parecer de devops aprovado; forge-check docs rc 0. fila577: commit e push; review depois.
+- 2026-11-19 05:53: brief selado docs/briefs/110-ship-to-production-tech-lead-79.md ee23b8a9c7d7a4dca3a026bc3003a037a6cce40e02321ae20ca956f866cdf015
