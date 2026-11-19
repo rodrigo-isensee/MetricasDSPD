@@ -332,6 +332,7 @@
 - E2.319 (tech-lead): delta do review do K-215 no back.
 - E2.320 (qa-engineer): delta do QA do K-342.
 - E2.321 (node-backend): Visão geral com dado real (P-110-52).
+- E2.322 (react-frontend): fecho do front das equipes com o tipo do contrato 0.3.0.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1180,3 +1181,5 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 13:59: Coleta do Acelerato na homologação (rodada pelo dono): fora-do-recorte no chamado 3214. 098 E1.23 (node-backend): conferirRecorte (allow-list.ts:107) exige nome exato igual ao rótulo do acelerato-dominio.json; causa provável: rótulos do A2 vindos das consultas de análise divergem do texto da origem; correção: rótulos exatos, PR, deploy, ac:ref-sync e coleta. Consulta só leitura dos nomes pedida ao assistente (fila650).
 - 2026-11-19 13:59: Equipes integradas: MR !58 na develop (5dad5103), sem pipeline (P-110-42), pronto rc 0 (web com um timeout isolado que passou sozinho), pg 375/375, e2e 96/96. Promoção e publicação dos pacotes 0.3.0 seguem.
 - 2026-11-19 14:01: Dono (14:01): os dois primeiros comandos da operação do A2 na homologação (ref-sync-ac.js e criterios-ac.js 2026-11-19) rodaram; só a coleta falhou (fora-do-recorte no 3214), o que confirma o diagnóstico E1.23 (rótulos divergentes).
+- 2026-11-19 14:07: Equipes no ar na homologação: pipeline 192276 (4f7b60a6), build, publish e deploy success às 14:05; pacotes 0.3.0 no registry. Janela aberta: front da homolog em 0.2.0 strict recusa setorId; front das equipes em prioridade (fila652).
+- 2026-11-19 14:08: brief selado docs/briefs/110-ship-to-production-react-frontend-16.md 1e40bbb18091649b169734f8fb0c9d9e54644fbfa9b08fb256c7f59e2815a240
