@@ -150,5 +150,49 @@ rcL=$?
 [ "$rcL" -eq 1 ] && grep -q "link simbólico" "$TMP/errL"
 verifica "vaga que é link simbólico é recusada (rc=$rcL)" $?
 
+# 8) endurecimento (K-175 e K-176).
+# 8a) o filho não recebe o fd 9, e um órfão dele não segura a vaga depois do fim.
+export METRICAS_DSPD_SUITE_LOCK="$TMP/trava8"
+bash scripts/suite-unica.sh bash -c '[ ! -e /dev/fd/9 ]'
+verifica "o filho recebe o fd 9 fechado" $?
+METRICAS_DSPD_SUITE_VAGAS=1 bash scripts/suite-unica.sh bash -c 'sleep 4 & echo $! >"$0"' "$TMP/orfao.pid"
+METRICAS_DSPD_SUITE_VAGAS=1 timeout 2 bash scripts/suite-unica.sh true 2>/dev/null
+verifica "órfão do comando não segura a vaga (rc=$?)" $?
+kill "$(cat "$TMP/orfao.pid")" 2>/dev/null
+# 8b) a marca de não aninhar chega ao filho.
+[ "$(bash scripts/suite-unica.sh bash -c 'echo "${METRICAS_DSPD_SUITE_SEGURA:-}"')" = "1" ]
+verifica "o filho recebe a marca de não aninhar" $?
+# 8c) retorno do flock conferido: erro que não é vaga ocupada recusa em vez de rodar sem trava.
+mkdir "$TMP/bin"
+printf '#!/bin/bash\nexit 2\n' >"$TMP/bin/flock"
+chmod +x "$TMP/bin/flock"
+PATH="$TMP/bin:$PATH" bash scripts/suite-unica.sh touch "$TMP/rodou" 2>"$TMP/errF"
+rcF=$?
+[ "$rcF" -eq 1 ] && [ ! -e "$TMP/rodou" ] && grep -q "flock falhou" "$TMP/errF"
+verifica "flock com erro: recusa e não roda o comando (rc=$rcF)" $?
+# 8d) espera com teto, e teto inválido.
+export METRICAS_DSPD_SUITE_VAGAS=1
+bash scripts/suite-unica.sh sleep 4 2>/dev/null &
+pT=$!
+sleep 0.5
+METRICAS_DSPD_SUITE_ESPERA_MAX=1 bash scripts/suite-unica.sh true 2>"$TMP/errT"
+rcT=$?
+[ "$rcT" -eq 1 ] && grep -q "desisti" "$TMP/errT"
+verifica "espera acima do teto desiste (rc=$rcT)" $?
+# 8e) registro de cada espera: quem segurava e quanto esperou.
+[ ! -e "$TMP/trava8-esperas.log" ]
+verifica "espera que desistiu não gera registro de espera concluída" $?
+METRICAS_DSPD_SUITE_ESPERA_MAX=30 bash scripts/suite-unica.sh true 2>/dev/null
+rcR=$?
+wait "$pT"
+grep -Eq 'pid [0-9]+ esperou [0-9]+s por \[1\] pid [0-9]+ em .*: true' "$TMP/trava8-esperas.log" 2>/dev/null
+verifica "espera concluída registrada com quem segurava e quanto esperou (rc=$rcR)" $?
+unset METRICAS_DSPD_SUITE_VAGAS
+for v in 0 abc 86401 01; do
+  METRICAS_DSPD_SUITE_ESPERA_MAX="$v" bash scripts/suite-unica.sh true 2>/dev/null
+  [ "$?" -eq 2 ]
+  verifica "teto de espera $v é recusado (rc=2)" $?
+done
+
 [ "$falhas" -eq 0 ] && echo "suite-unica.test: tudo certo" || echo "suite-unica.test: $falhas falha(s)"
 exit "$falhas"

@@ -286,6 +286,30 @@ describe('429 e limite por minuto', () => {
   });
 });
 
+describe('429 esgotado seguido de erro de rede', () => {
+  it('a mensagem final cita só a última falha (erro de rede), não o limite de 429', async () => {
+    let n = 0;
+    const fetchImpl = (async () => {
+      n += 1;
+      if (n <= 6) return new Response('{}', { status: 429 });
+      throw new TypeError('fetch failed');
+    }) as typeof fetch;
+    const cliente = criarCliente(lerConfig(env('http://127.0.0.1:1')), { fetchImpl, dormir: dormirFalso(), agora: () => 0 });
+    await expect(cliente.get('/workspaces')).rejects.toThrow('GET /workspaces: erro de rede (3 tentativas)');
+    expect(n).toBe(8);
+  });
+});
+
+describe('cabeçalho do relatório', () => {
+  it('promete só leitura, sem campos de pessoa, e pede conferir os nomes antes de colar', async () => {
+    const s = await servir(estrutura);
+    const r = await diagnosticar({ env: env(s.urlBase), dormir: dormirFalso() });
+    expect(r.saida).toContain(
+      'Só leitura: sem cards, sem campos de pessoa, sem valores de campos; confira os nomes de quadro, coluna e raia antes de colar.',
+    );
+  });
+});
+
 describe('redirecionamento', () => {
   it('302 para outro host: o segundo servidor não recebe pedido nem chave e a seção diz indisponivel', async () => {
     const outro = await servir(estrutura);
@@ -420,6 +444,10 @@ describe('reduzir e linhas', () => {
     expect(l[0]?.startsWith('- name=a b c d')).toBe(true);
     expect(l[0]?.length).toBeLessThan(160);
     expect(l.slice(1)).toEqual(['  - columns:', '    - (sem campos permitidos)', '      - lanes:', '        - lane_id=1']);
+  });
+
+  it('nó raiz sem campos aparece como raiz, não como nó filho vazio', () => {
+    expect(linhas({ campos: {}, filhos: { lanes: [{ campos: { lane_id: 1 }, filhos: {} }] } })[0]).toBe('- (raiz, sem campos permitidos)');
   });
 
   it('ErroDiagnostico guarda o tipo', () => {
