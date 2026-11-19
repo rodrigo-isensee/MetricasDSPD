@@ -190,6 +190,7 @@
 - E2.177 (qa-engineer): delta do QA da F0 no mesmo head.
 - E2.178 (security-engineer): delta da segurança da F0 no mesmo head.
 - E2.179 (devops-engineer): recomendados do lote 5a numa branch nova depois do merge: testes dos pacotes fora do contexto da imagem, comentário do Dockerfile, ecossistema docker no dependabot.
+- E2.180 (tech-lead): delta do review do lote 5b (77856461..86bf175a).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -624,3 +625,7 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:34: brief selado docs/briefs/110-ship-to-production-tech-lead-51.md 7305ab1f4eac33c4cb5c925cc050cb11f923bcfa766b7e66c7b36feab33b8703
 - 2026-11-18 22:34: brief selado docs/briefs/110-ship-to-production-qa-engineer-25.md e5421cf13bf39bace79189251127c789bf8f02a16ca74c39bd17233841f56936
 - 2026-11-18 22:34: brief selado docs/briefs/110-ship-to-production-security-engineer-24.md 33434adee2ab7b93de4ccec4dcf6d0e835e0ca3ad62253f18e0356a383e3781a
+- 2026-11-18 22:35: brief selado docs/briefs/110-ship-to-production-tech-lead-52.md 3a50bda27c9cdbd64b72d24d7fdc5cbf1246501318dc7bed6bc01703b9c7bf66
+- 2026-11-18 22:36: brief selado docs/briefs/110-ship-to-production-node-backend-41.md 0b38d2010a68b2802d4fe0bccd105bf94fe17792ce4ba3d9a5d3fa0090b92040
+- 2026-11-18 22:36: brief selado docs/briefs/110-ship-to-production-node-backend-42.md 3bb9fc4439578a8694f1823eff679cca6ba218a6594283f7f3b529ff8750f3d5
+- 2026-11-18 22:37: fila488: volta do 5b commitada, build do server rc 0, 5b = 86bf175a; E2.180 delta do review. fila486/487: pareceres commitados, systemd = 2678ae03 e 5a = 625b5a13; merges na série. fila490: F0 nova mesclada na F1 (a878b8b4) e na F2 (152eaeb0), typecheck rc 0; voltas E2.170 e E2.171 disparadas. fila491: push dos 2 commits locais dos pacotes; pacotes fora da série até o delta dos portões.
