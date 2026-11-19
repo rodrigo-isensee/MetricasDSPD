@@ -365,6 +365,7 @@
 - E2.352 (node-backend): lote 3 sem troca de versão e com a develop, para os portões.
 - E2.353 (react-frontend): termos, semanal.test (O15 e O18) vermelho no pronto.
 - E2.354 (ux-designer): textos dos cartões de resumo em linguagem simples (pedido do dono com print do S1).
+- E2.355 (node-backend): O22 com Bug interno fora (P4) e ligado no contrato com a nota (P2).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1293,3 +1294,6 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 16:34: E2.349 O22 parcial: carga e leitura do primeiro toque prontas (pronto de metricas 1525 e server 2783 rc 0, cobertura 100%); filtro do Bug interno em toque-coleta.ts (EXCLUIR_BUG_INTERNO_DA_CARGA, falta ligar pela P4 A); falta ligar o O22 no contrato (METRICAS_ORIGEM_REAL, nota de fora do cálculo, 0.5.0) e o cartão no front; marco zero da versão de critério a decidir pelo tech-lead. Merge da develop pelo assistente (fila684). Lote 3 em 0b68d224 (fila683). E2.354 UX dos cartões de resumo pela ordem do dono.
 - 2026-11-19 16:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-59.md a2a58087f63ea53adedc164730fd86d807e37b32ad4d12c8a1b54c161751dca2
 - 2026-11-19 16:36: E2.353: semanal.test.tsx 23 de 23 isolado; a falha do pronto foi tempo sob carga (findBy 5 s, load 9 a 14). fila686: pronto do web de novo sem concorrência. E2.350 delta do QA dos termos em 9cf29fb6.
+- 2026-11-19 16:37: E2.354 UX: docs/ux/110-resumo-linguagem-simples.md na worktree front-termos (sem commit): texto novo de todos os cartões do resumo (S1, S2, S3, O2, O3, O4, O12), leitura bom ou ruim, Em calibração vira 'Período de ajuste', 5 termos novos, CA-1 a CA-16. Perguntas: P-1 o que são P1 e P2 na Sustentação; P-2 títulos dos blocos. Implementação em branch nova do front depois do merge dos termos (mesmos arquivos).
+- 2026-11-19 16:37: brief selado docs/briefs/110-ship-to-production-node-backend-81.md ec0e51b281cee8db33e1c5b645f9f59b1eb82497a8e9fa6efadf2517595e2c42
+- 2026-11-19 16:38: fila685: O22 commitado e com a develop (feature/105-o22-b7c-b8 f3a4be53). E2.355: Bug interno fora (P4) e O22 ligado no contrato com a nota (P2), sem trocar versão (0.5.0).
