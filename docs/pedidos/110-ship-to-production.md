@@ -319,6 +319,7 @@
 - E2.306 (node-backend): volta única do K-342 com review e QA.
 - E2.307 (node-backend): volta única do K-215 no back (openapi, metricas.md, changelog).
 - E2.308 (qa-engineer): segunda volta do caso pg das equipes (asserção restrita ao arranjo).
+- E2.309 (ux-designer): especificação do que falta da E8 (Visão geral por fonte e continuidade no Apontamento) pela P-110-37.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1136,3 +1137,5 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 12:09: fila628 equipes: pronto e pg verdes; e2e de complementares com 2 timeouts de 30 s em COMP-01 (1280 e 375 px) sob carga, o mesmo e2e deu 96/96 às 09:50 no mesmo código de produção; rerun isolado pedido (fila637).
 - 2026-11-19 12:10: brief selado docs/briefs/110-ship-to-production-qa-engineer-52.md e2440a9507096702a0b1bcfccecf49c1376521dd5d251833f137f62cda4e236d
 - 2026-11-19 12:12: E2.308 (qa-engineer): asserção final do caso pg restrita às equipes do arranjo (ids 95101 a 95109), com guarda de tamanho; conferido contra a 0019 (só ref_time e ref_time_workflow, chaves sem colisão). Commit e rodada nova pedidos (fila639). fila629: A2 com pareceres commitados c78c1786, merge em curso.
+- 2026-11-19 12:16: E2.305 (react-frontend): volta do Expandir com os bloqueantes de review, QA e UX (código e legenda fora de cartão, corte só com limite, scrollIntoView pós-render) e recomendados (helpers, testid da contagem, teste do O2 com 14); suíte do web 1955 rc 0, tsc, eslint e prettier rc 0. Commit pedido (fila640); depois delta dos três portões.
+- 2026-11-19 12:19: brief selado docs/briefs/110-ship-to-production-ux-designer-4.md 08b0b66671c8dd89f5f2a77bfc99d18bc57f645f87f14a755e9ab19dffb52cda
