@@ -155,6 +155,8 @@
 - E2.142 (node-backend): F4, escrever server/tests/coleta-ac-sinal.pg.test.ts como o desenho corrigido (seção 3.3): servidor TCP local que aceita e não manda o handshake do MySQL, SIGTERM com a trava tomada no meio da leitura, saída 143, trava livre em laço com prazo, nada gravado.
 - E2.143 (node-backend): F2, o ref-sync-tudo.pg.test.ts falha no Postgres real: bm:ref-sync-apontamento recusa porque o tipo de card "Kaizen" não existe em ref_tipo_card; preparar o banco do teste como o passo exige (ou provar que é falha do agregador).
 - E2.144 (devops-engineer): K-423, parte de docs: 110-crons-coleta.md e a ficha com o contrato de job do lote 3 (códigos de saída 0/1/2/3/4/143, 3 = trava ocupada não é falha, SIGTERM com teto, SuccessExitStatus=143 nos timers da VM, ref-sync-tudo no agendamento semanal, preparar-versao por release, alertas por código de saída no Kubernetes).
+- E2.145 (node-backend): prova descartável do lote 5b: o server compila com tsc para dist (com o coletor dos pacotes e as migrações) e api, coleta e migrar sobem de dist com node direto; relatório com o que quebra e o que o 5b precisa.
+- E2.146 (devops-engineer): K-423, SuccessExitStatus=143 nas units de coleta e referências de deploy/systemd (e, se cabível, 3 como sucesso), com parecer de devops.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -519,3 +521,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:59: 2026-11-18 20:59 fila473: F2 com o teste corrigido, local d2f2c003; ref-sync-tudo.pg.test.ts verde contra Postgres (segunda execução no mesmo dia sai 0 sem linha nova). As quatro fatias F1 a F4 prontas e provadas localmente; review e QA de cada uma depois do push (o selo exige a branch no remoto).
 - 2026-11-18 21:02: brief selado docs/briefs/110-ship-to-production-devops-engineer-24.md 866401ada3f52c1d85452042b61958740e7d2ae2c9488d9d5a66c154b844ede3
 - 2026-11-18 21:04: 2026-11-18 21:04 E2.144: K-423 docs feitos (110-crons-coleta.md e ficha com a tabela de códigos de saída, alerta só para 1, 2 e 4, concurrencyPolicy Forbid, SuccessExitStatus=143 na VM, ref-sync-tudo semanal e preparar-versao por release, marcados como vindos do lote 3). Falta aplicar SuccessExitStatus em deploy/systemd (com parecer de devops).
+- 2026-11-18 21:08: brief selado docs/briefs/110-ship-to-production-devops-engineer-25.md b433175a44af194497db41936533cf9cc4dd0df35378bda4b9b025c0e5272ce7
+- 2026-11-18 21:08: brief selado docs/briefs/110-ship-to-production-node-backend-36.md 53816dc1bf87efff0334e8d0b0e4d17df5e7340d7d41be594769c00e4e6cd662
