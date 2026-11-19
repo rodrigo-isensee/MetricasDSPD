@@ -356,6 +356,7 @@
 - E2.343 (tech-lead): review dos termos autoexplicativos.
 - E2.344 (ux-designer): delta da UX dos termos.
 - E2.345 (qa-engineer): QA dos termos autoexplicativos.
+- E2.346 (react-frontend): teste da faixa parcial da Visão geral (A1 do delta do QA).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1257,3 +1258,7 @@ DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização 
 - 2026-11-19 15:42: brief selado docs/briefs/110-ship-to-production-tech-lead-104.md 870e2436cf5c914c301e267d10a6a53af9e2930b5d013d89dc057c2e5742dea9
 - 2026-11-19 15:42: brief selado docs/briefs/110-ship-to-production-ux-designer-10.md 00eb0d714b12b3706ded99d1a9f8974a876f0b037ce03602b789cb8c83a0a09e
 - 2026-11-19 15:42: E2.342 delta da UX da Visão geral aprovado (A8 recomendado, estética). Disparados E2.343 review e E2.344 delta da UX dos termos em 34906eeb; E2.345 QA dos termos depois do QA da Visão geral (carga).
+- 2026-11-19 15:43: E2.340 delta do review da Visão geral aprovado em 32b3a368 (A1 resolvido, front aprovado, versão 0.4.0 no commit do lote, pode ir à develop com o front; A4 recomendado: predicado do S1 duplicado). Falta o delta do QA E2.341.
+- 2026-11-19 15:44: E2.344 delta da UX dos termos aprovado em 34906eeb (A8 desvio aceito, A10 parcial aceito, A11 recomendado: legenda 'acima do P95' do O3 sem dica). Faltam review E2.343 e QA E2.345.
+- 2026-11-19 15:47: brief selado docs/briefs/110-ship-to-production-react-frontend-24.md 872713969815b2475686527be6a92f9c06e1cc4c50a5d2cb97f95d92d114206b
+- 2026-11-19 15:47: E2.341 delta do QA da Visão geral reprovado só pelo A1: teste da faixa parcial fraco (mutante estado='ok' sobrevive; os alertas da fixture ficam). Código certo; 6 arquivos e mutante (a) ok. E2.346 corrige o teste.
