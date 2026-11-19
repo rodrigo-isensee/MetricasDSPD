@@ -217,6 +217,8 @@
 - E2.204 (tech-lead): review do K-417 no front (seletor da barra de filtros do Apontamento).
 - E2.205 (qa-engineer): QA incremental, só leitura, do commit do T15 que mudou texto da interface depois do QA.
 - E2.206 (node-backend): passo 2 do porte do T15 sobre a develop (opção A, com web e e2e), sem a data da versão de critério do T15 (pergunta ao dono), e versão nova dos três pacotes.
+- E2.207 (tech-lead): review do porte do T15 por identidade com o aprovado.
+- E2.208 (qa-engineer): QA do porte do T15.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -731,3 +733,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-18 23:31: Promoção do back develop -> homolog: merge do MR !26 recusado pelo GitDev com 405 Method Not Allowed; o assistente parou. fila516: diagnóstico só leitura (status do MR, conflitos, pipeline, proteção da homolog).
 - 2026-11-18 23:32: E2.206: porte do T15 aplicado sem commit (51 arquivos, git apply limpo sobre a develop 60065a29; marco zero intacto; versão 0.2.0 nos três pacotes; sem migração nova); typecheck rc 0, metricas 1516, contratos 240, server 284 nos 5 arquivos do T15, web complementares 396, todos verdes. Linha pendente do dono: VERSAO_CRITERIO_T15_TAMANHO_SPRINT em packages/metricas/src/core/criterios.ts com data 2026-11-17. fila518: commit, push, pronto, pg e e2e.
 - 2026-11-18 23:32: fila516/517: o 405 do !26 é conflito, não proteção (homolog sem regra; só a main é protegida). Conflito em 6 arquivos dos pacotes: a homolog tem o passo 2 que entrou direto pelo !5 e a develop tem a volta 1 por cima, por outro caminho. Decisão técnica do Jarvis pelo fluxo (nada pula a develop): branch chore/110-sync-homolog da develop com merge da homolog ficando com a versão da develop nos 6 (diff contra a develop vazio), MR para a develop por merge commit, e então o !26. fila519.
+- 2026-11-18 23:36: brief selado docs/briefs/110-ship-to-production-tech-lead-68.md ab9a277a9d978c54da9f964b561bede8d687a071e10f1a82d95cfa69e197cf46
+- 2026-11-18 23:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-37.md 926a90a4e32d60bb0f17af58318b4f49ed0929e02cc34de5a9f229769b92bdb9
