@@ -1,20 +1,21 @@
 Agente destino: forge:qa-engineer
 Pedido: 110-ship-to-production
 Tipo: review
-Branch: fix/k416-alvo-toque   Base: develop   Base-sha: 9f5076a8a067691529ccf97271b2eec72d088de3
+Branch: feature/110-l3-f0-job   Base: develop   Base-sha: 258ad0bdef9a29d659888a0e29248fc9990d50d1
 Etapa: review   Cobre: E2.198
-Revisar-sha: e1e31d0ab1680318da25ae8d5c63fabb8d4eced7
+Revisar-sha: 8f3b12b0d01c3296dce1ae1e75e84560abdc2f71
 
 ## Objetivo
 QA do porte do K-416 no front.
 
 ## Entregar
 - "E2.198 (qa-engineer): QA do porte do K-416 no front." (E2.198)
-- (E2.198, E2) (E1) nada aqui. (E2) Na worktree do front /home/rodrigoisensee/MetricasDSPD-wt/front-k416 (head e1e31d0a (outro repositório)), rode só o teste unit web/src/features/operacional/indice.test.tsx e o typecheck do web, um de cada vez (uma suíte por vez na máquina). Se o ambiente tiver navegador do Playwright instalado, rode só o caso CT-65 de e2e/tests/apontamento-qa.spec.ts no tema escuro; se não tiver, diga e deixe para o assistente. Cole as saídas com rc e grave docs/qa/k416-porte-front.md na worktree com o commit e1e31d0a (outro repositório). Pode usar pnpm só para isso. Write, git só leitura, sem commit, sem dangerouslyDisableSandbox, sem ler .env. Sem commit.
+- (E2.198, E2) (E1) nada aqui. (E2) Na worktree do front /home/rodrigoisensee/MetricasDSPD-wt/front-k416 (head e1e31d0a (outro repositório)), rode só o teste unit web/src/features/operacional/indice.test.tsx e o typecheck do web, um de cada vez (uma suíte por vez na máquina). Se o ambiente tiver navegador do Playwright instalado, rode só o caso CT-65 de e2e/tests/apontamento-qa.spec.ts no tema escuro; se não tiver, diga e deixe para o assistente. Cole as saídas com rc e grave docs/qa/k416-porte-front.md na worktree com o commit e1e31d0a (outro repositório). Pode usar pnpm só para isso. Write, git só leitura, sem commit, sem dangerouslyDisableSandbox, sem ler .env. O brief é selado a partir de uma branch do back só para o carimbo; o que se revisa é a branch do front citada. Sem commit.
 
 ## Ler
 - comece por `forge-check proximo 110-ship-to-production --etapa E2.198` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
 - docs/pedidos/110-ship-to-production.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
+- revalidação (H3, R-REVIEW): na worktree /home/rodrigoisensee/MetricasDSPD-wt/front-k416 leia só a saída de forge-check parecer delta sobre o seu parecer anterior (citado no Entregar); fora do domínio do parecer nada se relê
 
 ## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
 - decisões: pedido 110-ship-to-production até 71b2b7588c4b5e2e2c6909405835047e67e8a882821a229e1fda5293d43284a4 (34 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/110-ship-to-production.md; valem todas, leia-as nas fontes)
@@ -35,7 +36,7 @@ QA do porte do K-416 no front.
 ## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
 
 ## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
-- PQ-1 (push): `git ls-remote origin refs/heads/fix/k416-alvo-toque` igual ao head local
+- PQ-1 (push): `git ls-remote origin refs/heads/feature/110-l3-f0-job` igual ao head local
 - aprova só com o CI do head todo verde, e2e incluso (`gh pr checks <n>`), quando houver PR; sem PR, a suíte fica para o CI do PR
 - PQ-N (cmd): `forge-check docs` · espera: rc=0
 

@@ -209,6 +209,7 @@
 - E2.196 (qa-engineer): QA do porte do K-413 no front.
 - E2.197 (tech-lead): review do porte do K-416 ao front.
 - E2.198 (qa-engineer): QA do porte do K-416 no front.
+- E2.199 (devops-engineer): volta dos recomendados do 5a: troca do digest manual pela revisão semanal, sem Dependabot (GitDev), testing.ts fora do contexto.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -690,3 +691,9 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 23:06: E2.192: review da correção da R7-4 na ADR 0020 aprovado no 0aa1fdf5 (texto confere com config.ts:63-70 e 33-34; sem achado). K-427 ADR pronto para a develop.
 - 2026-11-18 23:06: E2.193: review dos recomendados do 5a reprovado no 45aeb414 por A1: o comentário do Dockerfile promete atualização pelo Dependabot, que não roda no GitDev (P-110-9; 110-gitdev-normalizar.md:29 marca o dependabot.yml para REMOVER); recomendados A2 tirar o bloco docker do dependabot.yml e virar nota, A3 testing.ts de metricas ainda entra na imagem. Erro meu no brief E2.179 (pedi o dependabot sem cruzar com a normalização): vai ao aprendizado. Volta do devops depois do parecer de segurança E2.194.
 - 2026-11-18 23:06: fila503: F7 com F1 e F2 aprovadas mescladas, typecheck rc 0, F7 = 72042e31; review E2.165 e QA E2.166. fila502: K-413 portado ao front (feat/k413-slugs = 1372a1aa) e K-416 (fix/k416-alvo-toque = e1e31d0a), aplicados limpos; fila504 pede o fetch do front no repositório principal para os portões E2.195 a E2.198.
+- 2026-11-18 23:08: brief selado docs/briefs/110-ship-to-production-tech-lead-63.md c676c68181f1b94e7510d8f7acdb3696cd036f6073acddf35f3d037e7bd6b9c5
+- 2026-11-18 23:08: brief selado docs/briefs/110-ship-to-production-qa-engineer-32.md 61cd7debc6216a6b09702702c0cfe08e503baddab6374d2fb604f14e3276aa87
+- 2026-11-18 23:08: brief selado docs/briefs/110-ship-to-production-tech-lead-64.md 1add2ac5d4c1f4b8872db007d24250bec0ad72e307be3d6175591ca73e838e17
+- 2026-11-18 23:08: brief selado docs/briefs/110-ship-to-production-qa-engineer-33.md 8540818eb8c64e31af432ca00192546cfbeddfaefe61223c06ce8979af8ae93b
+- 2026-11-18 23:09: brief selado docs/briefs/110-ship-to-production-devops-engineer-29.md 09c03045f563d34bc989aca1a0c4bb69c55437cdd50c480645b9f2c75a0b85ef
+- 2026-11-18 23:09: E2.165 e E2.166: F7 aprovada no 72042e31 (review: 3 linhas de configuração no padrão dos vizinhos, merges da F1 e da F2 sem mudança; QA: preparar:versao --help e ref:sync-tudo inválido saem 2, atalho da raiz igual, 13 testes verdes). fila506: merge depois da F2 e promoção do back. E2.194: segurança dos recomendados do 5a aprovada (A3 resolvido; A4 recomendado: dependabot sem efeito no GitDev, troca manual pela revisão 10.1). E2.199 volta do devops. E2.195 a E2.198 portões do K-413 e do K-416 no front disparados.
