@@ -294,6 +294,8 @@
 - E2.281 (node-backend): implementação da P-110-36 pelo desenho E2.276.
 - E2.282 (security-engineer): parecer de segurança do desenho da P-110-36.
 - E2.283 (node-backend): porte do K-215 (lista longa) ao back do GitDev.
+- E2.284 (ux-designer): especificação do pedido do dono de 19/11 09:06, conteúdo grande com 10 linhas e Expandir, expandido com Recolher.
+- E2.285 (react-frontend): implementação do E2.284 no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1049,3 +1051,5 @@ DECISÃO DO DONO (2026-11-19 09:03): P-110-40 (098 A2): as 22 equipes do recorte
 - 2026-11-19 08:59: E2.281 (node-backend): P-110-36 implementada em urg-apont-nomes (faixas-ip.ts, guarda R8-1 em config.ts, rede.ts com X-Forwarded-For da direita para a esquerda, rota com Pessoa n fora da rede interna e log sem IP, nginx.conf do back, revisões das ADRs 0020 (rev. 8) e 0018 (rev. 2), ficha docs/devops/110-ficha-apontamento-nomes.md, .env.example só com nomes); 226 testes rc 0, typecheck, lint, format e docs rc 0. Pendentes: segurança (S-3, S-4), DevOps (C-1 a C-3 e smokes S-A, S-B antes de ligar), nginx do front no repositório do front. O agente tentou git stash (barrado pelo hook). Commit pedido (fila615).
 - 2026-11-19 09:01: E2.282 (security-engineer): parecer do desenho da P-110-36 reprovado só por A1 (falta a contraprova S-B2 com cabeçalhos forjados: X-Forwarded-For simples e duplicado, X-Real-IP, Forwarded for=); A2 a A8 recomendados; prefixo /16 aceito; faixas 100.64/10 ou públicas da empresa viram pergunta; sem S-B verde, APONTAMENTO_NOMES fica 0. Volta ao node-backend junto com review e QA da E2.281.
 - 2026-11-19 09:01: 098 E1.18 (node-backend): A2 feito em 098-a2 (acelerato-dominio.json com organizações 3 e 13 e 22 equipes, marca 098:recorte-todos-os-times nas 15 métricas de sustentação, apoio-l9c sem número fixo); 636 testes rc 0, tsc e eslint rc 0. Pergunta ao dono a levar: as 22 equipes incluem os marcadores REMOVER EQUIPE e 00. Geral. Falta a segurança do plano (CP-allowlist) e, depois do merge, ac:ref-sync e coleta ac --reconhecer-mudanca no ambiente. Commit pedido (fila616).
+- 2026-11-19 09:05: 098 E1.19 (node-backend): REMOVER EQUIPE (código 10) e 00. Geral (código 1) fora do recorte, 20 equipes; motivo da versão de critério com a P-110-40 (379 caracteres); testes falham se um dos dois voltar; vitest 18, 17 e 6 rc 0, tsc e eslint rc 0. Commit pedido (fila617, substitui a 616).
+- 2026-11-19 09:06: brief selado docs/briefs/110-ship-to-production-ux-designer-2.md 035f84004ec15237ee3a8b69524938b6a28d43b1287356171a502a5c44b03978
