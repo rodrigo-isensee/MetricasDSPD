@@ -376,6 +376,7 @@
 - E2.363 (tech-lead): review do lote 3.
 - E2.364 (node-backend): volta do lote 3 (hashes do web e do gate, A3 a A6).
 - E2.365 (tech-lead): delta do review do lote 3.
+- E2.366 (qa-engineer): QA do lote 3.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1334,3 +1335,5 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:52: fila704: lote 3 commitado local (43be8896 review, 029e780f volta); push rc 143 (pre-push encerrado); fila706: repetir o push.
 - 2026-11-19 17:56: brief selado docs/briefs/110-ship-to-production-tech-lead-109.md 15d6cb4405579b309d4c086707a85c7c0d48dc90c518aefe0b9cda4f2f2a5703
 - 2026-11-19 17:56: fila704: lote 3 no remoto em 029e780f (push repetido com a isenção do pre-push). E2.365 delta do review disparado.
+- 2026-11-19 17:59: brief selado docs/briefs/110-ship-to-production-qa-engineer-61.md 800265935a7192f1e2c06fc89bc310213a040b2a01840f4482bd47ea59795ece
+- 2026-11-19 17:59: E2.365 delta do review do lote 3 aprovado em 029e780f (A1 a A6 resolvidos). E2.366 QA do lote 3 e E1.34 QA do vocabulário (8b85819f) disparados.
