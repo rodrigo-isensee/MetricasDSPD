@@ -1,7 +1,7 @@
 Agente destino: forge:node-backend
 Pedido: 110-ship-to-production
 Tipo: codigo
-Branch: fix/110-k342-setores-fechados   Base: develop   Base-sha: d6b64938bd2c9b52e734432ce198a1215f6154f4
+Branch: feature/110-l3-f0-job   Base: develop   Base-sha: e8d02446c7500817987acb146584a5eccf47d13f
 Etapa: codigo   Cobre: E2.382
 
 ## Objetivo
@@ -9,7 +9,7 @@ K-342 (setores fechados): o lote 2 do back caiu em três testes pg com setor, ju
 
 ## Entregar
 - "E2.382 (node-backend): K-342, testes pg de setor no lote 2." (E2.382)
-- (E2.382, E2) (E1) nada aqui. (E2) Na worktree /home/rodrigoisensee/MetricasDSPD-wt/k342-setores (head 189fa2f3). No lote de integração do assistente (develop a80c3d5a (outro repositório), que já tem os nomes no Apontamento e as equipes com setorId, + esta branch), caíram em /tmp/claude-1000/-home-rodrigoisensee-Metricas-MetricasDSPD/8d6fd14f-fc90-4151-b4fc-19ec09d74f34/scratchpad/110-lote2/pg.log: server/tests/apontamento-rota.pg.test.ts 'filtro por setor ponta a ponta com o papel da aba' (esperava ['sem-setor','setor-alfa-teste-097'], veio só ['sem-setor']) e 'cards incompletos filtrados por setor ponta a ponta' (esperava ['9710000002'], veio []); server/tests/opcoes-equipes-nome-setor.pg.test.ts 'opcoesFiltro de ponta a ponta' (a opção workflow-95101 perdeu o setorId). Provável causa: o setor de teste dos fixtures cai na lista SETORES_FECHADOS (23, 24, 25, 27, 31, 79) ou a recusa e o descarte do K-342 tiram o setor do quadro na leitura. Traga a develop (git fetch origin; git merge origin/develop, sem rebase; se o sandbox recusar o git, pare e diga) e corrija: o comportamento do K-342 continua (setor fechado fora), mas os fixtures desses testes usam setor aberto, ou o código não descarta setor aberto. Confira por leitura e rode os testes não-pg vizinhos (apontamento, opcoes) e o lint; cole os rc. Sem commit, sem push, sem git stash, sem dangerouslyDisableSandbox, sem ler .env. Sem commit.
+- (E2.382, E2) (E1) nada aqui. (E2) Na worktree /home/rodrigoisensee/MetricasDSPD-wt/k342-setores (branch real fix/110-k342-setores-fechados, head local 91540c47 (outro repositório), já com a develop trazida pelo assistente; a branch deste selo é só carimbo). No lote de integração do assistente (develop a80c3d5a (outro repositório), que já tem os nomes no Apontamento e as equipes com setorId, + esta branch), caíram em /tmp/claude-1000/-home-rodrigoisensee-Metricas-MetricasDSPD/8d6fd14f-fc90-4151-b4fc-19ec09d74f34/scratchpad/110-lote2/pg.log: server/tests/apontamento-rota.pg.test.ts 'filtro por setor ponta a ponta com o papel da aba' (esperava ['sem-setor','setor-alfa-teste-097'], veio só ['sem-setor']) e 'cards incompletos filtrados por setor ponta a ponta' (esperava ['9710000002'], veio []); server/tests/opcoes-equipes-nome-setor.pg.test.ts 'opcoesFiltro de ponta a ponta' (a opção workflow-95101 perdeu o setorId). Provável causa: o setor de teste dos fixtures cai na lista SETORES_FECHADOS (23, 24, 25, 27, 31, 79) ou a recusa e o descarte do K-342 tiram o setor do quadro na leitura. Corrija: o comportamento do K-342 continua (setor fechado fora), mas os fixtures desses testes usam setor aberto, ou o código não descarta setor aberto. Confira por leitura e rode os testes não-pg vizinhos (apontamento, opcoes) e o lint; cole os rc. Sem commit, sem push, sem git stash, sem dangerouslyDisableSandbox, sem ler .env. Sem commit.
 - arquivos: server/
 
 ## Ler
@@ -38,8 +38,8 @@ K-342 (setores fechados): o lote 2 do back caiu em três testes pg com setor, ju
 ## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
 
 ## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
-- PQ-1 (push): `git ls-remote origin refs/heads/fix/110-k342-setores-fechados` igual ao head local
-- PQ-2 (cmd, do autor): `forge-check entrega 110-ship-to-production --branch fix/110-k342-setores-fechados --base develop --base-sha d6b64938bd2c9b52e734432ce198a1215f6154f4 --etapa codigo` · espera: rc=0
+- PQ-1 (push): `git ls-remote origin refs/heads/feature/110-l3-f0-job` igual ao head local
+- PQ-2 (cmd, do autor): `forge-check entrega 110-ship-to-production --branch feature/110-l3-f0-job --base develop --base-sha e8d02446c7500817987acb146584a5eccf47d13f --etapa codigo` · espera: rc=0
 
 ## Formas aceitas pelos hooks (copie, não reescreva)
 - commit com mensagem de uma linha: `git commit -m 'tipo(escopo): descrição'`

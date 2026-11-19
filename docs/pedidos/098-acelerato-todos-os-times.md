@@ -160,3 +160,4 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-19 18:07: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-6.md 70be3d895deea3f6099e03f7f8ade82ba232543619f9af85963a8b93e43bec6a
 - 2026-11-19 18:09: E1.38 delta do QA aprovado em d33b7abd. Vocabulário com review, segurança e QA aprovados; entra no lote 2 do back (fila711). Depois da publicação: ref-sync e criterios com 2026-11-19 e coleta ac --releitura --reconhecer-mudanca pelo DevOps.
 - 2026-11-19 19:35: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-14.md d54a5ff781a5ce0206901001e3ca23e7eae0c7c8c847b5174690ee7560905386
+- 2026-11-19 19:38: E1.39: prettier do ei-sust.test e contagem 169 no dominio-acelerato.pg.test; format:check e lint rc 0. fila727: commit e próximo lote.
