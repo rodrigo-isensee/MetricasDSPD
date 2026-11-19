@@ -837,3 +837,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 01:49: E2.231: na F4, reprojecao-trava.pg.test.ts vazava (reprojeções gravando com commit no esquema da suíte) e passou para esquema próprio; coleta-ac-sinal já isolado e coleta-ac-trava só lê; typecheck rc 0. fila560: commit antes do merge da F4 e suíte pg inteira verde.
 - 2026-11-19 01:54: brief selado docs/briefs/110-ship-to-production-node-backend-50.md 0496dab0669306fd1a8e55a5dcc7f55a472f00815129a90612f96e6376ca47ab
 - 2026-11-19 01:54: brief selado docs/briefs/110-ship-to-production-node-backend-51.md 5032a491d0d90e29079e392a9e7d2446836a95b259ab5d1cd71554e5252a325c
+- 2026-11-19 01:55: E2.233: o pg ref-sync-tudo da F2 já usa esquema próprio (prefixoDeTeste, migrar com prefixo, filho com o prefixo novo, DROP SCHEMA no fim); não vaza, nada mudou; typecheck rc 0.
+- 2026-11-19 01:55: fila-gitdev 01:55: K-410 (backlog anterior) mesclado na develop pelo MR !33 (squash), develop = 5a503179; pronto rc 0, pg 363 verdes.
