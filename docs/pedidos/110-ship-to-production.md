@@ -408,6 +408,7 @@
 - E2.395 (node-backend): K-342, ordem esperada no teste pg de setor.
 - E2.396 (node-backend): volta única dos times de fluxos ativos (review A1 a A4).
 - E2.397 (tech-lead): delta do review dos times de fluxos ativos.
+- E2.398 (node-backend): O14 agrupado pela Origem da demanda (campo 49).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -513,6 +514,7 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 ORDEM DO DONO (2026-11-19 19:47): Filtro de times (Equipe) do fluxo BusinessMap: só os times de workflows ativos. → "uma correcao, nos times so podem aparecer dos fluxos queestao ativos..."
 DECISÃO DO DONO (2026-11-19 19:55): Expandir/Recolher: a lista ou tabela recolhida mostra 5 linhas (antes 10); os gráficos grandes seguem nascendo recolhidos. → "quero que mostre 5 linhas e nao dez quando recolhido" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de workflows habilitados no BusinessMap (is_enabled); guardar o campo em ref_workflow com vigência e filtrar em lerTimesOpcoes; histórico intacto. → "A" · atributos: confere=seguro; forge=0.47.9
+DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo 49 do BusinessMap 'Origem da demanda' (6 opções), em vez de área e sistema, que não estão preenchidos. → "A" · atributos: confere=seguro; forge=0.47.9
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1454,3 +1456,5 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:33: E2.396 volta dos times ativos: filtro só em lerTimesOpcoes (lerTimesAtivos intacta, histórico do O1 preservado), migração renumerada para 0044 (43 reservada à 098-b1, documentado no teste estático), deploy/sql 0044 gerado e consolidado montado à mão (db:sql não roda no sandbox), teste do reduzir; pronto do server rc 0. fila738: db:sql fora do sandbox, commits; depois delta do review.
 - 2026-11-19 20:35: brief selado docs/briefs/110-ship-to-production-tech-lead-117.md b0226ae46996a248c6bcf05bebfa5af1044a7970ea6b3203041ff27aa4732355
 - 2026-11-19 20:35: fila738: db:sql rodado (consolidado igual ao montado, grants sem mudança); times ativos em cf237117. E2.397 delta do review disparado. Pergunta ao dono: O14 por Origem da demanda (campo 49) em vez de área e sistema.
+- 2026-11-19 20:37: E2.397 delta do review dos times ativos aprovado em cf237117. A5 (checkOrder das migrações): decisão técnica do Jarvis, a 0044 fica e a feature/098-b1-nomes-times renumera a 0043 dela para 0045 quando vier. Times ativos liberados para o lote seguinte ao lote 2 (fila739).
+- 2026-11-19 20:45: brief selado docs/briefs/110-ship-to-production-node-backend-89.md 81d51d982800b100f9706d16c5d0b3cc2729ab5be673b7f38df709dab02e410d
