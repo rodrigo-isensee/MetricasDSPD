@@ -11,8 +11,7 @@ export type Passo = { nome: string; entrada: string; opcional?: boolean };
  * Fora de propósito: a primeira carga e o que só funciona depois dela: `bm:criterios-classe-servico` (só grava depois) e
  * `bm:ref-sync-apontamento` (recusa com "o tipo de card ... não existe em ref_tipo_card" numa base sem cards; já roda no timer semanal de referências).
  */
-export const PASSOS: readonly Passo[] = [
-  { nome: 'migrar', entrada: 'migrar' },
+export const PASSOS_PREPARO: readonly Passo[] = [
   { nome: 'ref:sync-calendario', entrada: 'ref-sync-calendario' },
   { nome: 'bm:ref-sync', entrada: 'ref-sync-businessmap' },
   { nome: 'bm:ref-sync-sle', entrada: 'ref-sync-sle' },
@@ -22,6 +21,9 @@ export const PASSOS: readonly Passo[] = [
   { nome: 'ac:reprojetar-escala', entrada: 'reprojetar-escala-ac', opcional: true },
   { nome: 'ac:criterios', entrada: 'criterios-ac' },
 ];
+
+/** A VM: `migrar` (com a confirmação de backup, só aqui, P-110-12) e depois o preparo. No Kubernetes `migrar` e `preparar-versao` são dois comandos. */
+export const PASSOS: readonly Passo[] = [{ nome: 'migrar', entrada: 'migrar' }, ...PASSOS_PREPARO];
 
 /** Nomes das migrações do diretório, como o runner os registra em `pgmigrations` (sem extensão; ignora oculto e `.json`). */
 export const nomesDeMigracao = (arquivos: readonly string[]): string[] =>
@@ -73,3 +75,8 @@ export const PROXIMO_PASSO =
   'Base preparada. Próximo passo (manual, com o dono presente; não faz parte da subida): primeira carga do BusinessMap ' +
   '(`bm:coleta carga-inicial --projetar`), do Apontamento (`bm:apontamento carga-inicial`) e do Acelerato (`coleta ac`); só depois ' +
   '`bm:ref-sync-apontamento`, `bm:criterios-classe-servico AAAA-MM-DD` e ligar os timers. Os usuários do banco (00_papeis_e_banco.sql) seguem com o DBA.';
+
+/** Texto final do `preparar-versao` (Kubernetes): sem timer; a primeira carga segue manual, com o dono. */
+export const PROXIMO_PASSO_VERSAO =
+  'Base preparada para esta versão. Primeira carga e `bm:ref-sync-apontamento` ficam fora (manual, com o dono presente); ' +
+  'se um passo de reprojeção saiu 3 (coleta do Acelerato rodando), repita o Job fora do horário de coleta.';

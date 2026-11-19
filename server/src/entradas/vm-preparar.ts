@@ -1,8 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { carregarConfigMigrar } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
+import { CODIGO, esperarFilho, executarEntrada, instalarSinais } from '../plataforma/job.js';
 import { DIR_MIGRACOES } from '../plataforma/db/migrar.js';
 import { criarPool } from '../plataforma/db/pool.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
@@ -36,6 +36,7 @@ const confirmarBackup = async (): Promise<void> => {
   }
 };
 
+const sinal = instalarSinais('vm-preparar', esperarFilho, { tetoMs: 25_000 }); // teto acima dos 20 s do SIGKILL do filho (review A2)
 const passos = PASSOS.filter((p) => !p.opcional || existsSync(`${dirServidor}src/entradas/${p.entrada}.ts`));
 const r = await executarPassos(passos, async (p, i, total) => {
   process.stdout.write(`vm:preparar: passo ${i}/${total} ${p.nome}\n`);
@@ -47,12 +48,11 @@ const r = await executarPassos(passos, async (p, i, total) => {
       return 1;
     }
   }
-  const f = spawnSync(process.execPath, ['--import', 'tsx', `src/entradas/${p.entrada}.ts`], { cwd: dirServidor, stdio: 'inherit', env: process.env });
-  return f.status ?? 1;
+  return executarEntrada(p.entrada, [], sinal);
 });
 if (!r.ok) {
   aviso(`FALHOU no passo "${r.falhou}" (código ${r.codigo}); passos feitos: ${r.feitos.join(', ') || 'nenhum'}. Nada depois dele rodou; repita o comando depois de corrigir.`);
-  process.exitCode = 1;
+  process.exitCode = r.codigo === CODIGO.SIGTERM ? CODIGO.SIGTERM : CODIGO.ERRO;
 } else {
   process.stdout.write(`vm:preparar: ok, ${r.feitos.length} passo(s): ${r.feitos.join(', ')}\n${PROXIMO_PASSO}\n`);
 }

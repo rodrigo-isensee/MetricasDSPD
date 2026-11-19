@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PASSOS, PROXIMO_PASSO, estadoDasMigracoes, executarPassos, nomesDeMigracao, recusaDeBackup } from '../src/plataforma/db/vm-preparar.js';
+import { PASSOS, PASSOS_PREPARO, PROXIMO_PASSO, estadoDasMigracoes, executarPassos, nomesDeMigracao, recusaDeBackup } from '../src/plataforma/db/vm-preparar.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 
 const S = montarEsquemas('');
@@ -17,6 +18,25 @@ describe('vm:preparar, ordem e conteúdo dos passos', () => {
     expect(nomes.join(' ')).not.toMatch(/coleta|carga|classe-servico/);
     expect(PASSOS.filter((p) => p.opcional).map((p) => p.nome)).toEqual(['ac:reprojetar-escala']);
     expect(PROXIMO_PASSO).toContain('primeira carga');
+  });
+});
+
+describe('PASSOS_PREPARO (F1)', () => {
+  const nomes = PASSOS_PREPARO.map((p) => p.nome);
+  it('PASSOS = migrar + PASSOS_PREPARO; o preparo não tem migrar', () => {
+    expect(PASSOS).toEqual([{ nome: 'migrar', entrada: 'migrar' }, ...PASSOS_PREPARO]);
+    expect(nomes).not.toContain('migrar');
+  });
+  it('bm:ref-sync-sle vem depois de bm:ref-sync e antes de ac:ref-sync; sem primeira carga', () => {
+    expect(nomes.indexOf('bm:ref-sync-sle')).toBe(nomes.indexOf('bm:ref-sync') + 1);
+    expect(nomes.indexOf('bm:ref-sync-sle')).toBeLessThan(nomes.indexOf('ac:ref-sync'));
+    expect(nomes.join(' ')).not.toMatch(/coleta|carga|classe-servico|apontamento/);
+  });
+  it('preparar-versao não pede confirmação de backup (não lê DSPD_BACKUP_*) e usa o contrato de job', () => {
+    const fonte = readFileSync(new URL('../src/entradas/preparar-versao.ts', import.meta.url), 'utf8');
+    expect(fonte).not.toMatch(/DSPD_BACKUP|recusaDeBackup|lerConfirmacaoBackup/);
+    expect(fonte).toContain('executarEntrada');
+    expect(fonte).not.toContain('spawnSync');
   });
 });
 

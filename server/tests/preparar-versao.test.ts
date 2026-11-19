@@ -1,0 +1,24 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { ambienteFilho } from './ajuda-cli-filho.js';
+
+const ENTRADA = new URL('../src/entradas/preparar-versao.ts', import.meta.url).pathname;
+const TSX = import.meta.resolve('tsx');
+
+describe('preparar-versao, argumentos', () => {
+  it.each([['--help'], ['qualquer'], ['--x', 'y']])('recusa %j com saída 2 e uma linha de uso, sem rodar passo', (...args) => {
+    const r = spawnSync(process.execPath, ['--import', TSX, ENTRADA, ...args], { env: ambienteFilho({}), encoding: 'utf8', timeout: 60_000 });
+    expect(r.status).toBe(2);
+    expect(r.stderr.trim().split('\n')).toEqual(['uso: preparar-versao (sem argumentos)']);
+    expect(r.stdout).not.toContain('passo');
+  });
+});
+
+describe('agregadores esperam o filho (review A2)', () => {
+  it.each(['preparar-versao', 'vm-preparar'])('%s usa esperarFilho com teto acima dos 20 s do filho', (nome) => {
+    const fonte = readFileSync(new URL(`../src/entradas/${nome}.ts`, import.meta.url), 'utf8');
+    expect(fonte).toMatch(/instalarSinais\('[a-z-]+', esperarFilho, \{ tetoMs: 25_000 \}\)/);
+    expect(fonte).not.toContain('async () => undefined');
+  });
+});
