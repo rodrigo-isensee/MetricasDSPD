@@ -268,6 +268,7 @@
 - E2.255 (qa-engineer): QA da data do T15 (P-110-33).
 - E2.256 (software-architect): ADR 0034 ajustada à P-110-34 (estável publicada da homolog; sem rc obrigatório; controle da main do front só estável dispensado).
 - E2.257 (node-backend): versão dos três pacotes de 0.2.0-rc.1 para 0.2.0 na cadeia do T15 (P-110-34).
+- E2.258 (tech-lead): delta do review da versão 0.2.0 e do changelog do T15 (A1 da E2.254).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -936,3 +937,4 @@ DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) d
 - 2026-11-19 06:17: E2.253: VERSOES_DO_MARCO_ZERO com o id da T15 em criterios.ts, excluída do filtro >= marco; testes no módulo real (T15 de 19/11 não marca, outra versão de 19/11 marca, versão de 20/11 marca); marco-zero 7, criterios 10, t15 4 verdes, typecheck rc 0. fila580: commit, push, pronto, pg e e2e de métricas.
 - 2026-11-19 06:19: brief selado docs/briefs/110-ship-to-production-tech-lead-81.md c6880631286da5ca62707ebe2c51241a0a1b09737f9755c1e2a6d5c07055b8cc
 - 2026-11-19 06:20: brief selado docs/briefs/110-ship-to-production-qa-engineer-43.md fdbf5ccded0c59db7f77f5397ddf8cd012ee0c650f2afaaf53aa2d4b9ac19688
+- 2026-11-19 06:23: brief selado docs/briefs/110-ship-to-production-software-architect-19.md c7a1fddf84ad1566a1ccbfd6fe385563fc6e6055c6d2065db5fa0edbc0613d0c
