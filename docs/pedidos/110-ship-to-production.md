@@ -380,6 +380,7 @@
 - E2.367 (ux-designer): texto do cartão O22 com dado real e a nota de fora do cálculo.
 - E2.368 (react-frontend): Expandir, cobertura de ramos a 100%.
 - E2.369 (react-frontend): E8 A1, equipe do fluxo segue para o Apontamento.
+- E2.370 (react-frontend): termos, 1 ramo sem cobertura em CartaoO2.tsx.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1353,3 +1354,5 @@ DECISÃO DO DONO (2026-11-19 18:23): Nos textos da tela, cada prioridade aparece
 - 2026-11-19 18:14: brief selado docs/briefs/110-ship-to-production-react-frontend-30.md 19c50a46f640ffdf4ab0aa3e31ef98c213e45b67eff5b9b82a93581b412b2327
 - 2026-11-19 18:14: E2.367 UX do cartão O22 real (docs/ux/110-o22-cartao-real.md): título 'Tempo até a primeira atualização do pedido', leitura com 'quanto menor, melhor', nota de fora do cálculo sem 'autor', estado sem dados antes da carga, CA-1 a CA-15; achados: texto 'só o comentário conta' errado, cartão em branco com porTipo vazio, mock sem foraDoCalculo. Perguntas P-1 (trocar o título, recomendo sim) e P-2 (nota é total, recomendo manter).
 - 2026-11-19 18:22: E2.368 Expandir: ramo descoberto em ExpandirLinhas.tsx (rodapé solto) coberto por 1 teste, sem código de produção (delta só de teste, sem nova revisão); CartaoMetrica.tsx:177 fora do diff pode aparecer. fila712: commit e pronto na vez da trava.
+- 2026-11-19 18:24: brief selado docs/briefs/110-ship-to-production-react-frontend-31.md 748eac21eed0b178c6b5e82a4d079a23f6231f3a330f0f31b16e959e9807941e
+- 2026-11-19 18:25: fila707: com espera de 15 s todos os testes do web dos termos passaram; caiu só por 1 ramo em CartaoO2.tsx (5973 de 5974). E2.370 cobre.
