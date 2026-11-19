@@ -191,6 +191,8 @@
 - E2.178 (security-engineer): delta da segurança da F0 no mesmo head.
 - E2.179 (devops-engineer): recomendados do lote 5a numa branch nova depois do merge: testes dos pacotes fora do contexto da imagem, comentário do Dockerfile, ecossistema docker no dependabot.
 - E2.180 (tech-lead): delta do review do lote 5b (77856461..86bf175a).
+- E2.181 (tech-lead): delta do review dos pacotes (8022e964..717c4e13).
+- E2.182 (security-engineer): delta da segurança dos pacotes no mesmo head.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -629,3 +631,11 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:36: brief selado docs/briefs/110-ship-to-production-node-backend-41.md 0b38d2010a68b2802d4fe0bccd105bf94fe17792ce4ba3d9a5d3fa0090b92040
 - 2026-11-18 22:36: brief selado docs/briefs/110-ship-to-production-node-backend-42.md 3bb9fc4439578a8694f1823eff679cca6ba218a6594283f7f3b529ff8750f3d5
 - 2026-11-18 22:37: fila488: volta do 5b commitada, build do server rc 0, 5b = 86bf175a; E2.180 delta do review. fila486/487: pareceres commitados, systemd = 2678ae03 e 5a = 625b5a13; merges na série. fila490: F0 nova mesclada na F1 (a878b8b4) e na F2 (152eaeb0), typecheck rc 0; voltas E2.170 e E2.171 disparadas. fila491: push dos 2 commits locais dos pacotes; pacotes fora da série até o delta dos portões.
+- 2026-11-18 22:37: E2.178: delta da segurança da F0 aprovado no 8f3b12b0 (nome da entrada validado; parâmetro comando é função do código, não reabre o caminho; spawn sem shell). Faltam os deltas de review e QA da F0.
+- 2026-11-18 22:37: E2.176: delta do review da F0 aprovado no 8f3b12b0 (A1 a A4 resolvidos; desvio do parâmetro comando aceito com a condição de nenhum chamador em src passá-lo; A5 recomendado: a asserção ESRCH do teste do agregador confere o pid do pai). Padrão para F1 e F2: instalarSinais com esperarFilho e tetoMs 25000, filho no padrão de 20 s; systemd sem TimeoutStopSec usa 90 s. Falta o delta do QA da F0.
+- 2026-11-18 22:39: E2.180: delta do review do 5b aprovado no 86bf175a (A1, A3, A6 e os recomendados de QA e segurança resolvidos; A2, A4, A5 recomendados). Lote 5b aprovado nos três portões; entra depois do 5a e da F1 (conflito em migrar.ts). fila492: commit do parecer.
+- 2026-11-18 22:40: brief selado docs/briefs/110-ship-to-production-security-engineer-25.md cbd1b29c14e133e127c99b9e0bd1c3338ba13b25542fe73e03b4a138d615de7d
+- 2026-11-18 22:40: brief selado docs/briefs/110-ship-to-production-tech-lead-53.md a942bf485976f3bfdd50d71f73a520f765556d47a9003c64030284cf77f141fc
+- 2026-11-18 22:41: fila-gitdev 22:39: marco zero mesclado na develop pelo MR !21 (squash), develop = f80224a2; pipeline do MR failed sem jobs (P-110-18), pronto rc 0, pg 362 verdes. fila492: parecer do 5b commitado, 5b = 408c3506. fila491: pacotes = 717c4e13 no remoto; deltas E2.181 e E2.182.
+- 2026-11-18 22:41: E2.170: volta da F1 sem commit (vm-preparar e preparar-versao com esperarFilho e teto 25 s; preparar-versao recusa argumento e --help com saída 2 e uma linha de uso; teste de processo real; cobertura 100%). E2.171: volta da F2 sem commit (ref-sync-tudo com esperarFilho e teto 25 s, teste da chamada; cobertura 100%). fila493: commit, pg e push; depois review e QA da F1 e da F2.
+- 2026-11-18 22:41: Promoção do back develop -> homolog: MR !22 mesclado (merge commit 7ab6e724, 14 commits, com F5 e marco zero); develop mantida em f80224a2. Publicar no ambiente: pipeline manual do DevOps na homolog (aviso ao dono). Front: promoção depois do K-426.
