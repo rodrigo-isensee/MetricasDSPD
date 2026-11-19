@@ -477,6 +477,7 @@ DECISÃO DO DONO (2026-11-19 15:56): O22 P3: a carga do passado roda em 1 ou 2 n
 DECISÃO DO DONO (2026-11-19 16:08): O22 P4: cards do tipo Bug interno ficam fora da carga do passado do O22. → "A, bug interno nao entra nos indicadores de incidentes do documento que enviei" · atributos: confere=seguro; forge=0.47.9
 ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades com mediana de restauração acima do alvo', '0 de 3 prioridades avaliadas', 'Em calibração: sem avaliação de meta'). → "esse tipo de frase nao pode ter, precisa ser explicado o que é, nao consigo entender o que isso quer dizer."
 ORDEM DO DONO (2026-11-19 18:04): Sobre a fila de junções do assistente, uma por vez. → "nao conseguimos fazer mais de um por vez que nao mexa nos mesmoas arquivos?"
+DECISÃO DO DONO (2026-11-19 18:18): Perguntas do cartão O22 (E2.367): P-1 trocar o título 'Primeiro toque' por 'Tempo até a primeira atualização do pedido' = sim; P-2 a nota de fora do cálculo mostra só o total do filtro, não por tipo = manter. Vale também para as perguntas do resumo em linguagem simples (E2.354): P-1 'P1 e P2' na Sustentação = 'as duas prioridades mais urgentes'; P-2 títulos dos blocos 'Projetos em andamento' e 'Chamados de suporte' = trocar. → "faca suas recomendacoes" · atributos: confere=seguro; forge=0.47.9
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
