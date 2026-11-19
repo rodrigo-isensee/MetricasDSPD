@@ -251,6 +251,8 @@
 - E2.238 (devops-engineer): 5c: units da VM e runbooks apontando para dist/entradas.
 - E2.239 (tech-lead): review do lote 5c.
 - E2.240 (security-engineer): segurança do lote 5c.
+- E2.241 (node-backend): volta do 5c: arquivo da entrada nos dois modos para os passos opcionais do preparo; comentário do apm-partida.
+- E2.242 (devops-engineer): volta do 5c: arquivos da imagem com dono root e só leitura para node, prosa do runbook, e o compose de produção no docker compose config.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -882,3 +884,6 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 04:13: brief selado docs/briefs/110-ship-to-production-tech-lead-77.md e4e1af79be387a7e03c16a8a5752f7a8b636b09dbf50f39197abbc0b4915d7e0
 - 2026-11-19 04:13: brief selado docs/briefs/110-ship-to-production-security-engineer-27.md 2f016768d7b0da695443bb9395c83375e35c3b575d85ce597f065687bb5b309c
 - 2026-11-19 04:13: fila570: 5c commitado e enviado, feature/110-lote5c-imagem-compilada = 21f1eaf8 (lock só com a troca do tsx); provas fora do sandbox em andamento; review E2.239 e segurança E2.240 disparados.
+- 2026-11-19 04:16: E2.239: review do 5c reprovado no 21f1eaf8 por A1/A2: vm-preparar.ts:40 e preparar-versao.ts:15 só rodam o passo opcional se existir src/entradas/x.ts; na imagem compilada o ac:reprojetar-escala some sem aviso (8 passos em vez de 9). Sugestão: arquivoDaEntrada em job.ts usada pelas duas, com teste dos dois modos e mutante. Recomendados A3 comentário de apm-partida.ts com tsx, A4 prosa do runbook com .ts. Resto conforme o desenho; nada de produção fora da imagem. Volta única com a segurança E2.240.
+- 2026-11-19 04:16: brief selado docs/briefs/110-ship-to-production-node-backend-55.md a262d2acaa5597fb81f8ba474b61213d32c2bb66776a9a6980252a464ab4b4d3
+- 2026-11-19 04:17: Provas do 5c (fila570): build rc 0, usuário 1000, imagem de 684 MB para 422 MB; api de dist com /health/live 200 e healthy; migrate de dist-migrations aplicou 42 migrações e a segunda execução 0; tsx ausente; coleta inválida sai 2; compose config rc 0 em desenvolvimento e homologação e rc 1 em produção por volume fictício das variáveis de teste (a conferir pelo devops); trivy e osv-scanner não instalados (baixar fica para o dono). E2.240: segurança do 5c aprovada (recomendados A1 código da imagem com dono node, A2 o mesmo defeito do passo opcional). E2.241 node-backend, depois E2.242 devops.
