@@ -1306,3 +1306,5 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 16:53: brief selado docs/briefs/110-ship-to-production-qa-engineer-60.md cf4f6839e3e7f1ddd5ece864bc370eaaf8b0e1e6ce5524dd9dde4a8b8c37cfad
 - 2026-11-19 16:53: brief selado docs/briefs/110-ship-to-production-security-engineer-30.md 600770f4ac5ef284139e2f2a4c87890b61c2ef310ba4be91574f117249e4105b
 - 2026-11-19 16:53: fila690: O22 em e9f14598. Portões disparados: E2.356 review, E2.357 QA, E2.358 segurança.
+- 2026-11-19 16:55: E2.358 segurança do O22 aprovada em e9f14598, sem achados (user_id não sai da coleta; leituras novas só card_id e toque_situacao). Notas ao review: server.md:243 diz false mas o código está true; comentário velho em primeiro-toque-servico.test.ts:2.
+- 2026-11-19 16:56: E2.357 QA do O22 aprovado em e9f14598 (6 arquivos rc 0; mutantes a, b, c, d mortos); A1 recomendado: teste do serviço não confere foraDoCalculo na base real (servico.ts:354). Falta o review E2.356.
