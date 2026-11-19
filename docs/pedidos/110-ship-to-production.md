@@ -244,6 +244,7 @@
 - E2.231 (node-backend): F4: conferir e isolar os pg que gravam no esquema compartilhado da suíte (mesmo achado da F3).
 - E2.232 (node-backend): F1: conferir e isolar o pg do preparar-versao.
 - E2.233 (node-backend): F2: conferir e isolar o pg do ref-sync-tudo.
+- E2.234 (tech-lead): delta do review do 5b depois de trazer a develop (migrar.ts com a F1).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -855,3 +856,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 03:11: Promoção do back develop -> homolog: MR !42 mesclado (7a8e927f, 14 commits: F3, F4, F1, F2, K-411, K-427 ADR, ADR 0034); develop mantida em ee33d2d2.
 - 2026-11-19 03:27: fila-gitdev 03:27: F7 do lote 3 (scripts preparar:versao e ref:sync-tudo) mesclada na develop pelo MR !43 (squash), develop = 2547e14e; pronto rc 0, pg 372 verdes. Lote 3 inteiro (F0 a F7) na develop. Falta o 5b.
 - 2026-11-19 03:29: Promoção do back develop -> homolog: MR !44 mesclado (660fefef, 2 commits: F7); develop mantida em 2547e14e. Lote 3 inteiro na homolog.
+- 2026-11-19 03:29: brief selado docs/briefs/110-ship-to-production-tech-lead-76.md 704e042f072593b319d7a03a3f457f3858ecc5d023fe6f98d646b294e0853e94
+- 2026-11-19 03:29: fila496/5b: develop trazida no 5b; conflitos de .dockerignore, Dockerfile e parecer do 5a com a develop; migrar.ts resolvido como o review indicou (recusa de argumento antes, try/catch da F1 depois); typecheck rc 0, migrar 5 verdes; 5b = 61e72d24, sem MR. E2.234 delta do review.
