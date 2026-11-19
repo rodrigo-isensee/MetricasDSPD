@@ -227,6 +227,7 @@
 - E2.214 (software-architect): decisão técnica da publicação dos pacotes: estável da homolog (ajusta a ADR 0034) ou rc da homolog e estável da main.
 - E2.215 (qa-engineer): K-428, reporter html do Playwright do front sai rc 1 depois de caso verde.
 - E2.216 (node-backend): volta do porte do T15: versão 0.2.0-rc.1 nos três pacotes (decisão técnica E2.214).
+- E2.217 (tech-lead): review do K-428 no front (Playwright em versão exata).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -769,3 +770,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:04: fila529: lock do front com só @playwright/test e playwright de 1.65.1 para 1.64.1 (conferido pelo Jarvis no git diff da worktree front-k428); fila531 libera o commit.
 - 2026-11-19 00:05: fila529: com a 1.64.1 o CT-65 do Apontamento falhou só no caso do tema escuro por target-size nos links #secao-*, que é o defeito do K-416, ainda fora da develop do front; os outros 3 passaram e o reporter html terminou sem TypeError. fila532: commit e prova com outro caso verde.
 - 2026-11-19 00:07: fila530: o pipeline do back só inclui o projeto devops/pipelines (sem acesso de leitura para o assistente); três Run pipeline manuais anteriores na homolog terminaram success com publish-homolog success com a 0.1.0 já publicada, então republicar não trava. Aviso ao dono: pode pedir ao DevOps a publicação manual da homolog do back (52e12178). T15 = 2a2d972d com 0.2.0-rc.1; K-412/414/415 = 4ee2301f com o T15 novo mesclado.
+- 2026-11-19 00:10: brief selado docs/briefs/110-ship-to-production-tech-lead-70.md 8309f6f49e70d57e69d15a9706694d6fd901702b20728549499dda2a15d8f31b
+- 2026-11-19 00:10: fila533: o rc 1 da fila532 era grep sem casar (No tests found); refeito no head c10058c2 com o reporter do config: COMP-01 8 verdes, rc 0, sem TypeError. Review E2.217.
