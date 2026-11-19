@@ -818,3 +818,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:43: fila-gitdev 00:42: recomendados do lote 5a mesclados na develop pelo MR !29 (squash), develop = db3f0567; pronto rc 0, pg 363 verdes.
 - 2026-11-19 00:48: fila-gitdev 00:47: K-429 não mesclado: pronto rc 1 só no format:check (prettier em packages/metricas/src/versao-unica.test.ts); pg 363 verdes. fila549: prettier só nesse arquivo, conferência de que é só formatação, commit e volta à fila.
 - 2026-11-19 00:49: Promoção do back develop -> homolog: MR !30 mesclado (aa593f91, 2 commits: recomendados do lote 5a); develop mantida em db3f0567. Publicar: pipeline manual do DevOps.
+- 2026-11-19 00:54: fila545: e2e de complementares e intensivo-sistemico inteiro na cadeia do T15 (f71e9395, com T15, K-412/414/415 e o SIS-CONS-06 ajustado ao marco zero): 96 verdes, rc 0. A cadeia está pronta; só falta a decisão do dono sobre a data do critério do T15.
+- 2026-11-19 01:06: fila-gitdev 01:06: K-429 mesclado na develop pelo MR !31 (squash), develop = c7fe01a3; pronto rc 0, pg 363 verdes.
