@@ -330,6 +330,7 @@
 - E2.317 (react-frontend): volta do front das equipes (cascata em todos os caminhos; 0.3.0 quando publicada).
 - E2.318 (node-backend): volta do nome no Apontamento, ramo sem teste e caso do QA A1.
 - E2.319 (tech-lead): delta do review do K-215 no back.
+- E2.320 (qa-engineer): delta do QA do K-342.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1168,3 +1169,5 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 13:23: brief selado docs/briefs/110-ship-to-production-node-backend-75.md c390b84f4c4465c73a9aaf7b9d0fed0c398eaa049cc6439d34b5beb451cf8793
 - 2026-11-19 13:24: fila630 nome no Apontamento: pg 372/372 e e2e 96/96; pronto do server caiu só em cobertura de branches (faixas-ip.ts, 13 de 14 ramos); volta E2.318 ao node-backend com o A1 do QA E2.294. Equipes (fila644) entram agora na rodada.
 - 2026-11-19 13:25: brief selado docs/briefs/110-ship-to-production-tech-lead-99.md 60cfa93de37155f091388d5e3f54838c052d986910697cf6849de5599c060406
+- 2026-11-19 13:26: E2.317 (react-frontend): cascata setor para equipe em todos os caminhos (comCascata em useFiltros: URL, lerAgora e aplicar), A4 e A5; 192 testes de filtros, tsc, eslint e prettier rc 0 (com node_modules emprestado do front-expandir, sem token do registry). A1 e A2 (0.3.0 e tipo do contrato) esperam a publicação: o assistente fixa e instala, depois o agente tira os casts (fila645).
+- 2026-11-19 13:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-54.md 404b3cf598251b5febe441266dcc907a79ac08ab3409731be0b5829882d3152e
