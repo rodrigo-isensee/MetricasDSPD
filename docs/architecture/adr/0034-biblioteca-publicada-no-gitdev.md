@@ -32,6 +32,12 @@ Propósito: fixar como `@metricas-dspd/contratos`, `@metricas-dspd/metricas` e `
    - Pré-release `X.Y.Z-rc.N`: publicada a partir de `homolog`, para o front integrar e homologar contra a API que está em homologação.
    - A imagem da API publicada no registry de contêiner do GitDev recebe a mesma etiqueta da versão dos pacotes daquele commit (`X.Y.Z` ou `X.Y.Z-rc.N`), além das etiquetas que o DevOps usar. É o que liga "versão do contrato" a "API que a implementa".
    - Ordem: back-end antes do front. O front só sobe a versão fixada depois que a API daquela versão estiver no ambiente (seção 3 do documento de divisão; regras de compatibilidade da ADR 0007 inalteradas: `/api/v1`, campo novo opcional, incompatível vai a `/api/v2` em paralelo).
+   - **Mecanismo (decisão técnica E2.214, 2026-11-19 00:02, opção B):**
+     - Em `develop` e `homolog`, a `version` dos três pacotes no git leva sempre o sufixo `-rc.N` (ex.: `0.2.0-rc.1`). O commit de release, que vai no PR `homolog` → `main`, tira o sufixo; a `main` só recebe versão estável.
+     - O job `publish-homolog` deve recusar versão sem `-rc` (sai com erro e não publica). **Pendente:** mecanismo de pipeline do DevOps da Unifique, sujeito à pergunta ao dono abaixo; não existe ainda.
+     - Um job na `main` publica a estável `X.Y.Z` depois do merge do dono. **Pendente:** mecanismo de pipeline do DevOps da Unifique, sujeito à mesma pergunta; não existe ainda.
+     - Pergunta ao dono (depois da data do T15): pedir ao DevOps o job de publicação na `main` e a trava no `publish-homolog` (recomendado) ou aceitar a estável publicada da `homolog`. Até a resposta, a `homolog` publica só `-rc.N` por disciplina da `version` no git; o passo 4 do T15 (`0.2.0-rc.1` da `homolog`) não depende do dono.
+   - **Exceção registrada:** a `0.1.0` estável saiu da `homolog` em `b54584d1`, em 2026-11-18, antes deste mecanismo. Versão publicada é imutável (item 4): ela fica no registry e não é republicada nem removida. A próxima versão segue o mecanismo acima.
 6. **Consumo no front.**
    - `@metricas-dspd/contratos` em `dependencies`; `@metricas-dspd/metricas` e `@metricas-dspd/mock` em `devDependencies` (o build com `VITE_FONTE=api` não os inclui; a G1 da ADR 0030 continua provando, agora também por declaração de dependência).
    - Versão **exata** (sem `^` nem `~`), a mesma nos três; o lock com `integrity` vai ao git. Um teste do `pronto` do front confere que as três versões declaradas são iguais.
@@ -110,3 +116,4 @@ A prova do item 9 não fechar: o `pnpm run pronto` ou o E2E da `web/` do monorep
 | Data | Medida | Veredito (manter, ajustar, reverter) |
 |---|---|---|
 | 2026-12-18 | resultado da prova do item 9 (contagem de testes por projeto Playwright e hash antes × depois; publicação e instalação aceitas pelo registry) e duração do E2E `*-api` com Testcontainers | pendente |
+| a cada publicação | versão sem `-rc` publicada fora da `main` (no registry, versão estável cujo job de origem não é o da `main`), exceto a `0.1.0` registrada no item 5 | pendente |
