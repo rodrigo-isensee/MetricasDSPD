@@ -406,6 +406,7 @@
 - E2.393 (tech-lead): delta do review do Expandir com 5 linhas.
 - E2.394 (qa-engineer): delta do QA do Expandir com 5 linhas.
 - E2.395 (node-backend): K-342, ordem esperada no teste pg de setor.
+- E2.396 (node-backend): volta única dos times de fluxos ativos (review A1 a A4).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1445,3 +1446,6 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:22: E2.392 segurança dos times ativos aprovada em b2e11a94, sem achados (coluna sem pessoa, GRANT coerente, allow-list só is_enabled). A falha única do teste E2.389 vista pela segurança coincide com o mutante (c) do QA rodando na mesma worktree (habilitado nulo): não é instabilidade. Falta o review E2.390.
 - 2026-11-19 20:23: brief selado docs/briefs/110-ship-to-production-node-backend-87.md 142d60c6b5f2c4e646d0ec804e732ca7ad6f422d9b5fa54d32a74758a4fb8b3a
 - 2026-11-19 20:24: fila730: lote 2 do back (K-342 5fb892cd, bl1, vocabulário): pronto e e2e verdes; pg com 1 falha só de ordem esperada (plataformas antes de sem-setor) no teste do K-342. E2.395 ajusta a expectativa.
+- 2026-11-19 20:24: E2.395: expectativa do teste pg ajustada para ['plataformas','sem-setor'] (o teste ordena os ids); lint rc 0. fila736: commit e lote 2 de novo.
+- 2026-11-19 20:25: brief selado docs/briefs/110-ship-to-production-node-backend-88.md 256c6207f2a99fdb03cd8dca82f498a2dbc4bb6ae593d7e5bb63a06026473d7e
+- 2026-11-19 20:25: E2.390 review dos times ativos reprovado: A1 filtro em lerTimesAtivos mudaria o histórico do O1 (fica só em lerTimesOpcoes); A2 migração 0043 reservada à feature/098-b1-nomes-times (renumerar para 0044); A3 deploy/sql; A4 teste do reduzir. E2.396 volta única.
