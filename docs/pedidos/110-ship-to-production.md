@@ -1377,3 +1377,5 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 19:02: brief selado docs/briefs/110-ship-to-production-tech-lead-111.md e7557aa97e90e0cc4c10852c4141f1e50b30b8a856d4f8f2cc5e83c9bd9dccef
 - 2026-11-19 19:02: brief selado docs/briefs/110-ship-to-production-qa-engineer-63.md ecd38d1e1835610b051bc94245bd23de27861d52fc16b22e505a2e89ca217573
 - 2026-11-19 19:03: fila718: E8 A1 em 84b88249 (pareceres e volta). E2.375 delta do review e E2.376 delta do QA disparados. Dono tem acesso ao Rancher: instruções de onde ligar os nomes (ConfigMap da api no namespace homolog-metricas-dspd; deployment com reloader; Helm pode reverter, DevOps fixa nos valores); APONTAMENTO_PROXIES ajustado para 10.244.0.0/16 (rede dos pods vista no print).
+- 2026-11-19 19:04: E2.375 delta do review do E8 A1 aprovado em 84b88249 (A1 a A5 resolvidos). fila709: lote 1 do back na develop (nomes !62 e lote 5 !63, develop a80c3d5a; pronto, pg 375 e e2e 96 rc 0); promoção e publicação em andamento.
+- 2026-11-19 19:07: E2.376 delta do QA do E8 A1 aprovado em 84b88249 (12 e 62 rc 0; mutantes c, c2, e mortos). E8 A1 liberado (fila719).
