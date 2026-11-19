@@ -154,6 +154,7 @@
 - E2.141 (node-backend): F3, o pg coleta-bm-sinal.pg.test.ts falha no Postgres real ("a segunda página não foi pedida", 60 s, linha 104); achar a causa no teste (ou no código) e corrigir.
 - E2.142 (node-backend): F4, escrever server/tests/coleta-ac-sinal.pg.test.ts como o desenho corrigido (seção 3.3): servidor TCP local que aceita e não manda o handshake do MySQL, SIGTERM com a trava tomada no meio da leitura, saída 143, trava livre em laço com prazo, nada gravado.
 - E2.143 (node-backend): F2, o ref-sync-tudo.pg.test.ts falha no Postgres real: bm:ref-sync-apontamento recusa porque o tipo de card "Kaizen" não existe em ref_tipo_card; preparar o banco do teste como o passo exige (ou provar que é falha do agregador).
+- E2.144 (devops-engineer): K-423, parte de docs: 110-crons-coleta.md e a ficha com o contrato de job do lote 3 (códigos de saída 0/1/2/3/4/143, 3 = trava ocupada não é falha, SIGTERM com teto, SuccessExitStatus=143 nos timers da VM, ref-sync-tudo no agendamento semanal, preparar-versao por release, alertas por código de saída no Kubernetes).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -516,3 +517,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 20:58: 2026-11-18 20:58 fila472: F4 com o teste do SIGTERM, local ece91f7c; coleta-ac-sinal.pg.test.ts verde contra Postgres (143, trava livre, nada gravado).
 - 2026-11-18 20:58: 2026-11-18 20:58 E2.143: a falha do pg da F2 era do banco do teste (ref_tipo_card vazio; em produção vem do bm:ref-sync pela API real); o teste semeia Kaizen e Incidente de Produção; nenhum arquivo de produção mudou. fila473: commit e pg de novo.
 - 2026-11-18 20:59: 2026-11-18 20:59 fila473: F2 com o teste corrigido, local d2f2c003; ref-sync-tudo.pg.test.ts verde contra Postgres (segunda execução no mesmo dia sai 0 sem linha nova). As quatro fatias F1 a F4 prontas e provadas localmente; review e QA de cada uma depois do push (o selo exige a branch no remoto).
+- 2026-11-18 21:02: brief selado docs/briefs/110-ship-to-production-devops-engineer-24.md 866401ada3f52c1d85452042b61958740e7d2ae2c9488d9d5a66c154b844ede3
