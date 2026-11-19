@@ -384,6 +384,7 @@
 - E2.371 (tech-lead): review do E8 A1.
 - E2.372 (qa-engineer): QA do E8 A1.
 - E2.373 (react-frontend): resumo em linguagem simples e texto da Sustentação para todos os times.
+- E2.374 (react-frontend): volta única do E8 A1 (review A1 a A5, QA A1 a A3).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1367,3 +1368,5 @@ DECISÃO DO DONO (2026-11-19 18:42): Q-E8-1: sem-time e nomes antigos de time do
 - 2026-11-19 18:34: E2.371 review do E8 A1 reprovado por A1 (ApontamentoPage.tsx:74 descarta a equipe a cada resposta; trocar o período apaga a escolha, contra o CA-20); A2 a A5 recomendados. Volta única depois do QA E2.372.
 - 2026-11-19 18:43: fila715: worktree front-resumo (feature/110-resumo-linguagem-simples) empilhada sobre os termos, para implementar E2.354 (resumo em linguagem simples, com os nomes das prioridades do processo de incidente e os títulos dos blocos) e o A3 do 098 (texto da Sustentação) sem esperar o merge dos termos.
 - 2026-11-19 18:44: brief selado docs/briefs/110-ship-to-production-react-frontend-32.md 72d609af92ce7799996b140fa0ab45e5b2865663c90b2493117991e80b0a832c
+- 2026-11-19 18:46: brief selado docs/briefs/110-ship-to-production-react-frontend-33.md 8e20c20610960537837929ed1603546990d6b202a58118480e3c878487926aff
+- 2026-11-19 18:46: E2.372 QA do E8 A1 reprovado: mutantes sobreviventes (sem-time na memória, ponte com sem-time, aviso sem role=status e sem teclado). E2.374 volta única com review A1 a A5 e QA A1 a A3.
