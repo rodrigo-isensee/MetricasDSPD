@@ -1327,3 +1327,4 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:33: E2.362: os 3 testes do pronto dos termos passam isolados (S10 1,5 s, O18 2,9 s, Pede atenção 1,0 s): carga, não regressão. fila700: pronto de novo com a máquina sem testes de agentes; o Jarvis não dispara teste até o fim.
 - 2026-11-19 17:36: brief selado docs/briefs/110-ship-to-production-tech-lead-108.md 164cfdec955555000c562c5f1c53cb773e0857fa2f7dec068050a859f50603a8
 - 2026-11-19 17:40: E2.363 review do lote 3 reprovado por A1 (hash velho do mock no paridade do web) e A2 (hashBase velho no e2e gate); A3 a A6 recomendados; pode entrar na 0.4.0 depois da volta. E2.364 selada; dispara depois da publicação dos termos (máquina livre para o pronto do assistente).
+- 2026-11-19 17:40: brief selado docs/briefs/110-ship-to-production-node-backend-84.md fa72dd03a1b52ec879ee3067638ee63d50b015dbb5e360aff7bad2def678f845
