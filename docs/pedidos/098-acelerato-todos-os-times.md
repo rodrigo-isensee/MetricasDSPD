@@ -41,6 +41,7 @@
 - E1.26 (qa-engineer): QA dos rótulos da origem.
 - E1.27 (software-architect): vocabulário dos times novos (A1 e D3) a partir da coleta 10.
 - E1.28 (ux-designer): A3, texto do recorte da Sustentação para todos os times.
+- E1.29 (software-architect): de-para de categorias e de status e etapas com os valores reais.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -120,3 +121,4 @@ DECISÃO DO DONO (2026-11-19 16:22): P-098-3: com a contagem da coleta 10 (6343 
 - 2026-11-19 16:43: Dono: 'pode rodar eu nao tenho acesso ao banco'. fila688: pedido ao assistente para rodar a consulta só de leitura das prioridades (sem pessoa) com as credenciais de leitura que ele já usa; senão, lote V (ac:apoio-vocabulario). E1.28 UX do texto do recorte (A3) disparada.
 - 2026-11-19 16:44: E1.28 UX do A3 entregue (docs/ux/098-a3-texto-recorte.md): 'Chamados de todos os times de sustentação do DSPD no Acelerato, excluídos os removidos.' e nota dos não cadastrados; CA-1 a CA-7; e2e b3-sust-ei-vg e visoes.test mudam. Implementação no front junto com o resumo em linguagem simples, depois dos termos.
 - 2026-11-19 16:48: fila688: prioridades do recorte (6371 chamados): só SSSC - PADRAO (1028, 9 times), PROJETO NOVA ERA - PADRÃO (1) e CONTABILIDADE - PADRÃO (1) sem mapa; 31 nulos. P-098-V1 ao dono: PADRÃO = P4 (recomendação), P3 ou sem prioridade. fila689: consultas de categorias e status para a V2 e a V3.
+- 2026-11-19 16:51: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-6.md 7c5915ac1cf52db83fa05bdbd0f285e58d4a6a91f51e324a135f6a3629c23c8e
