@@ -73,8 +73,8 @@ importers:
   web:
     dependencies:
       '@metricas-dspd/contratos':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@tanstack/react-query':
         specifier: ^5.107.1
         version: 5.108.0(@types/react@19.3.0)(react@19.3.1)
@@ -104,11 +104,11 @@ importers:
         version: 4.6.7
     devDependencies:
       '@metricas-dspd/metricas':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@metricas-dspd/mock':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.0
+        version: 0.3.0
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.3.8(@types/node@26.6.6)(jiti@2.7.0))
@@ -463,14 +463,14 @@ packages:
     resolution: {integrity: sha512-j37dj/h6p6pots1L7pLPPNuABEEu9WP4OYg9pW1g+nYG331j0+3canE9OagtYdytYvdSAMG+2fKU5cxep6LgjA==}
     engines: {node: '>=22.12.0'}
 
-  '@metricas-dspd/contratos@0.2.0':
-    resolution: {integrity: sha1-PiRwJ5ZMKNlg0ekE+6MX2yhxfms=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/contratos/-/@metricas-dspd/contratos-0.2.0.tgz}
+  '@metricas-dspd/contratos@0.3.0':
+    resolution: {integrity: sha1-CT6bBZD7pQHS/wW1ehJz5ABKgSs=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/contratos/-/@metricas-dspd/contratos-0.3.0.tgz}
 
-  '@metricas-dspd/metricas@0.2.0':
-    resolution: {integrity: sha1-XW1F36PPlsMqsi2+8J/Cm6uJNMc=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/metricas/-/@metricas-dspd/metricas-0.2.0.tgz}
+  '@metricas-dspd/metricas@0.3.0':
+    resolution: {integrity: sha1-CtREZVe3FFQKWgEhASIBWCGptM0=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/metricas/-/@metricas-dspd/metricas-0.3.0.tgz}
 
-  '@metricas-dspd/mock@0.2.0':
-    resolution: {integrity: sha1-f2fLwNa/1V6TeuBaEn1rlRkoNp0=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/mock/-/@metricas-dspd/mock-0.2.0.tgz}
+  '@metricas-dspd/mock@0.3.0':
+    resolution: {integrity: sha1-RwesczJq9+1yrLnZ9P8dSXXqeTQ=, tarball: https://gitdev02.redeunifique.com.br/api/v4/projects/893/packages/npm/@metricas-dspd/mock/-/@metricas-dspd/mock-0.3.0.tgz}
 
   '@napi-rs/canvas-android-arm64@0.1.100':
     resolution: {integrity: sha512-hjhCKhntPv9+t4ckHymdx0phYNcVW+GKQR6Lzw2zE+pOVjOplSmtx9nNNknTjbEDLcuLZqA1y8ufKg1XfgftzQ==}
@@ -5237,18 +5237,18 @@ snapshots:
     dependencies:
       '@chevrotain/types': 13.2.0
 
-  '@metricas-dspd/contratos@0.2.0':
+  '@metricas-dspd/contratos@0.3.0':
     dependencies:
       zod: 4.6.7
 
-  '@metricas-dspd/metricas@0.2.0':
+  '@metricas-dspd/metricas@0.3.0':
     dependencies:
-      '@metricas-dspd/contratos': 0.2.0
+      '@metricas-dspd/contratos': 0.3.0
 
-  '@metricas-dspd/mock@0.2.0':
+  '@metricas-dspd/mock@0.3.0':
     dependencies:
-      '@metricas-dspd/contratos': 0.2.0
-      '@metricas-dspd/metricas': 0.2.0
+      '@metricas-dspd/contratos': 0.3.0
+      '@metricas-dspd/metricas': 0.3.0
 
   '@napi-rs/canvas-android-arm64@0.1.100':
     optional: true

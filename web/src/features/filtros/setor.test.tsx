@@ -296,3 +296,105 @@ describe('setor no codec e nos painéis (097 L11)', () => {
     expect(PAINEIS.sustentacao.params).not.toContain('setor')
   })
 })
+
+describe('cascata Setor para Equipe (110, E2.270)', () => {
+  class FonteCascata extends FonteSetor {
+    override async opcoesFiltro<D extends Dominio>(
+      dominio: D,
+    ): Promise<Extract<OpcoesFiltro, { dominio: D }>> {
+      const r = await super.opcoesFiltro(dominio)
+      if (r.dominio !== 'businessmap') return r
+      return {
+        ...r,
+        equipes: [
+          { id: 'eq-plat', nome: 'Plataformas Web', setorId: slug('Plataformas') },
+          {
+            id: 'eq-corp',
+            nome: 'Sistemas Corporativos ERP',
+            setorId: slug('Sistemas Corporativos'),
+          },
+          { id: 'eq-mkt', nome: 'Marketing Digital', setorId: slug('Marketing e Vendas') },
+        ],
+      }
+    }
+  }
+
+  it('com setor escolhido, a lista de Equipe mostra só as equipes dele', async () => {
+    renderizarBarra('/operacional?setor=plataformas', new FonteCascata())
+    await userEvent.click(await botaoSetor(/^Equipe:/))
+    const d = await screen.findByRole('dialog', { name: 'Equipe' })
+    expect(within(d).getByRole('checkbox', { name: 'Plataformas Web' })).toBeTruthy()
+    expect(within(d).queryByRole('checkbox', { name: 'Sistemas Corporativos ERP' })).toBeNull()
+  })
+
+  it('ao trocar o setor, a equipe de outro setor sai da seleção e o anúncio acessível avisa', async () => {
+    const r = renderizarBarra('/operacional?equipe=eq-plat', new FonteCascata())
+    await marcar('Sistemas Corporativos')
+    await waitFor(() => expect(busca(r).get('equipe')).toBeNull())
+    expect(busca(r).get('setor')).toBe('sistemas-corporativos')
+    const status = await screen.findAllByRole('status')
+    expect(status.some((s) => /Plataformas Web saiu da seleção/.test(s.textContent))).toBe(true)
+  })
+
+  it('duas equipes que saem da seleção: o anúncio usa o plural', async () => {
+    const r = renderizarBarra('/operacional?equipe=eq-plat,eq-mkt', new FonteCascata())
+    await marcar('Sistemas Corporativos')
+    await waitFor(() => expect(busca(r).get('equipe')).toBeNull())
+    const status = await screen.findAllByRole('status')
+    expect(
+      status.some((s) =>
+        /Plataformas Web e Marketing Digital saíram da seleção: não pertencem ao setor escolhido/.test(
+          s.textContent,
+        ),
+      ),
+    ).toBe(true)
+  })
+
+  it('remover o chip de um de dois setores tira a equipe que era só dele', async () => {
+    const r = renderizarBarra(
+      '/operacional?setor=plataformas,sistemas-corporativos&equipe=eq-plat,eq-corp',
+      new FonteCascata(),
+    )
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Remover filtro Setor: Sistemas Corporativos' }),
+    )
+    await waitFor(() => expect(busca(r).get('setor')).toBe('plataformas'))
+    expect(busca(r).get('equipe')).toBe('eq-plat')
+  })
+
+  it('link com setor e equipe de outro setor: a URL é corrigida e a equipe não vale', async () => {
+    const r = renderizarBarra('/operacional?setor=plataformas&equipe=eq-corp', new FonteCascata())
+    await waitFor(() => expect(busca(r).has('equipe')).toBe(false))
+    expect(busca(r).get('setor')).toBe('plataformas')
+    expect(screen.queryByTestId('chip-filtro-equipe')).toBeNull()
+  })
+
+  it('Sustentação (Acelerato): a equipe escolhida fica, mesmo que a opção traga setorId', async () => {
+    class FonteSust extends MockFonteMetricas {
+      constructor() {
+        super({ latenciaMs: 0 })
+      }
+      override async opcoesFiltro<D extends Dominio>(
+        dominio: D,
+      ): Promise<Extract<OpcoesFiltro, { dominio: D }>> {
+        const r = await super.opcoesFiltro(dominio)
+        if (r.dominio !== 'acelerato') return r
+        return {
+          ...r,
+          equipes: r.equipes.map((o) => ({ ...o, setorId: 'plataformas' })),
+        }
+      }
+    }
+    const r = renderizarBarra('/sustentacao?equipe=sssc-fluig&prioridade=p1', new FonteSust())
+    await userEvent.click(
+      await screen.findByRole('button', { name: /^Prioridade:/ }, { timeout: limiteEspera(8000) }),
+    )
+    const d = await screen.findByRole('dialog', { name: 'Prioridade' })
+    await userEvent.click(within(d).getByRole('checkbox', { name: 'P2' }))
+    await waitFor(() => expect(busca(r).get('prioridade')?.split(',').sort()).toEqual(['p1', 'p2']))
+    expect(busca(r).get('equipe')).toBe('sssc-fluig')
+    expect(screen.queryAllByRole('status').some((s) => /saiu da seleção/.test(s.textContent))).toBe(
+      false,
+    )
+  })
+})
