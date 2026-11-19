@@ -391,6 +391,7 @@
 - E2.378 (ux-designer): revisão de UX do resumo em linguagem simples.
 - E2.379 (qa-engineer): QA do resumo em linguagem simples.
 - E2.380 (react-frontend): volta única do resumo (review A1 e A2, UX A1 a A9).
+- E2.381 (react-frontend): termos, pacote inicial acima do orçamento (202 KB de 200).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1391,3 +1392,5 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 19:13: E2.378 UX do resumo: A1 (frase com uma prioridade lida como ruim) e A2 (prefixo Bom/Atenção no período de ajuste contradiz o selo) bloqueantes; A3 a A9 recomendados. Volta única depois do review E2.377.
 - 2026-11-19 19:15: brief selado docs/briefs/110-ship-to-production-react-frontend-34.md 8998f84d32d94ceac7f5a99fc1e186613a82e12f508e0bef30f31ed6264438dd
 - 2026-11-19 19:16: E2.377 review do resumo reprovado só pelo A1 (mesmo da UX: m=1 k=0 diz 'passou do prazo'); A2 ('Ele' sem antecedente), A3 (teto 356 linhas, declarar no PR). E2.380 volta única com review e UX.
+- 2026-11-19 19:20: brief selado docs/briefs/110-ship-to-production-react-frontend-35.md dafbe57316cd5f0abe2f05fd43f0db87187191e86c118a428caed852763f4605
+- 2026-11-19 19:21: fila714: termos passaram testes e cobertura; caiu só no orçamento do pacote inicial (F6 202,19 KB de 200, ADR 0003). E2.381 reduz sem mexer no orçamento. E2.380 volta do resumo feita (frases m=1, período de ajuste sem prefixo, A3 a A9; 8 arquivos de teste, tsc, eslint, prettier rc 0); fila724: commits; depois deltas.
