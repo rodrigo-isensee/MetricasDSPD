@@ -210,6 +210,7 @@
 - E2.197 (tech-lead): review do porte do K-416 ao front.
 - E2.198 (qa-engineer): QA do porte do K-416 no front.
 - E2.199 (devops-engineer): volta dos recomendados do 5a: troca do digest manual pela revisão semanal, sem Dependabot (GitDev), testing.ts fora do contexto.
+- E2.200 (tech-lead): delta do review dos recomendados do 5a (45aeb414..68de757e).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -701,3 +702,5 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 23:10: E2.199: volta dos recomendados do 5a sem commit (comentário do Dockerfile: troca manual do digest pela revisão semanal 10.1; dependabot.yml igual à base; testing.ts fora do contexto; parecer de devops regravado); forge-check docs rc 0. fila508: commit e push; delta do review depois.
 - 2026-11-18 23:10: E2.196: QA do porte do K-413 aprovado com ressalva (git grep: SLUGS sem consumidor; typecheck e lint sem veredito por falta de node_modules na worktree do front; A1 recomendado: remover a constante SLUGS inteira em outro cartão). Typecheck e lint pelo assistente na fila507.
 - 2026-11-18 23:11: E2.195: review do porte do K-413 no front aprovado no 1372a1aa (mesma remoção do aprovado 90531d9b; SLUGS.tipos sem consumidor; recomendados A1 mensagem do squash cita SLUGS.tipos, A2 PR cita 90531d9b e 07122a10). Merge no front depois do typecheck e lint do e2e pelo assistente (fila507).
+- 2026-11-18 23:12: E2.197: review do porte do K-416 no front aprovado no e1e31d0a (patch idêntico ao aprovado 910cbab7 da r4, mesmos blobs na base e no head; A1 recomendado herdado: seletor barra-filtros morto em apontamento-qa.spec.ts:823, que é o K-417). QA E2.198 conclui com as saídas da fila507.
+- 2026-11-18 23:12: brief selado docs/briefs/110-ship-to-production-tech-lead-65.md 89fec722c7ec2752591e6d5ca2ba55904789f11c7e4d501cd6c20841745f31b6
