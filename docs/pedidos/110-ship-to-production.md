@@ -556,3 +556,4 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:09: brief selado docs/briefs/110-ship-to-production-security-engineer-15.md 97738cbd397d87f8a04418c68d47af8a1c03a2c729306c7d157d3816856da2b4
 - 2026-11-18 22:10: 2026-11-18 22:10 pushes: systemd 4e45d74c no remoto; F1 a F4, F7 e 5b com push rc 1 (motivo pedido na fila482). Portões da F0 e do lote 5a em paralelo; E2.153 review do systemd.
 - 2026-11-18 22:10: brief selado docs/briefs/110-ship-to-production-tech-lead-37.md d1c8091c2ad35d533b80b86e974a9d35008225da6619df4a4ed1de6b3837d9d9
+- 2026-11-18 22:12: 2026-11-18 22:12 E2.151: QA da F0 aprovado no d2cad49e (job 17, apm 12; mutante do 143 morre). Faltam review e segurança da F0.
