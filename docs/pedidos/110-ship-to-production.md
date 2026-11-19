@@ -328,6 +328,7 @@
 - E2.315 (node-backend): volta da correção das equipes, teste do ramo descoberto de equipesDeTimes.
 - E2.316 (tech-lead): review do front da correção das equipes (cascata setor para equipe).
 - E2.317 (react-frontend): volta do front das equipes (cascata em todos os caminhos; 0.3.0 quando publicada).
+- E2.318 (node-backend): volta do nome no Apontamento, ramo sem teste e caso do QA A1.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1163,3 +1164,5 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 13:17: brief selado docs/briefs/110-ship-to-production-tech-lead-98.md 3a6832b5dd0da38d3f9b805307b9fce428dba3ddfd1360f465f1103bb3af708a
 - 2026-11-19 13:20: brief selado docs/briefs/110-ship-to-production-react-frontend-15.md 265911b2a1a40929761637b506cb8cd5aa92f802c9d4998cf4afc0745f4c5820
 - 2026-11-19 13:20: E2.316 (tech-lead): front das equipes reprovado por A1 (fixar 0.3.0 e lock), A2 (tipo do contrato no lugar do cast) e A3 (cascata só no definir; remover chip e link deixam equipe de fora); A4 e A5 recomendados. Volta E2.317 disparada (A3 a A5 agora; A1 e A2 quando a 0.3.0 estiver no registry).
+- 2026-11-19 13:23: brief selado docs/briefs/110-ship-to-production-node-backend-75.md c390b84f4c4465c73a9aaf7b9d0fed0c398eaa049cc6439d34b5beb451cf8793
+- 2026-11-19 13:24: fila630 nome no Apontamento: pg 372/372 e e2e 96/96; pronto do server caiu só em cobertura de branches (faixas-ip.ts, 13 de 14 ramos); volta E2.318 ao node-backend com o A1 do QA E2.294. Equipes (fila644) entram agora na rodada.
