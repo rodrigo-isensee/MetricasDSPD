@@ -853,3 +853,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 03:10: fila-gitdev 03:10: F2 do lote 3 (agregador ref-sync-tudo) mesclada na develop pelo MR !41 (squash), develop = ee33d2d2; pronto rc 0, pg 372 verdes. Do lote 3 faltam F7 e depois o 5b.
 - 2026-11-19 03:11: F7: conflito em arquivos da F1 e da F2 (pareceres da F2 e o pg isolado do preparar-versao), porque a F7 traz por merge as versões antigas delas; fila565 estende a regra: arquivos de F0, F1 e F2 ficam com a develop; diff só com os scripts e os pareceres da F7.
 - 2026-11-19 03:11: Promoção do back develop -> homolog: MR !42 mesclado (7a8e927f, 14 commits: F3, F4, F1, F2, K-411, K-427 ADR, ADR 0034); develop mantida em ee33d2d2.
+- 2026-11-19 03:27: fila-gitdev 03:27: F7 do lote 3 (scripts preparar:versao e ref:sync-tudo) mesclada na develop pelo MR !43 (squash), develop = 2547e14e; pronto rc 0, pg 372 verdes. Lote 3 inteiro (F0 a F7) na develop. Falta o 5b.
