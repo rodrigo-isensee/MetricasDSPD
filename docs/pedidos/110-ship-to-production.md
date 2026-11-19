@@ -259,6 +259,7 @@
 - E2.246 (node-backend): volta do 5c: cobertura do server de volta a 100%.
 - E2.247 (devops-engineer): K-421, roteiros do dono sem o worker em produção.
 - E2.248 (tech-lead): review do K-421.
+- E2.249 (devops-engineer): volta do K-421: postgres fora do compose de produção, receita A sem caminho falso para a VM, ps com -f, espera da coleta em curso.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -911,3 +912,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 05:52: brief selado docs/briefs/110-ship-to-production-devops-engineer-33.md 739943ebd22b463d4c77381d91dd41963efbd92ed0860e3c23338720ef1142e1
 - 2026-11-19 05:53: E2.247: K-421 feito sem commit (105-roteiro-dono: produção sem worker, coleta pelos timers do systemd com dist/entradas, trava resolvida parando os timers, receita A parando só api e web; 104-roteiro-dono: produção recria só api e web); parecer de devops aprovado; forge-check docs rc 0. fila577: commit e push; review depois.
 - 2026-11-19 05:53: brief selado docs/briefs/110-ship-to-production-tech-lead-79.md ee23b8a9c7d7a4dca3a026bc3003a037a6cce40e02321ae20ca956f866cdf015
+- 2026-11-19 05:56: brief selado docs/briefs/110-ship-to-production-devops-engineer-34.md 3a36e32519af1a501f6e76aeb11a32ed4cd18612967d8a62910b8d188cc57c02
+- 2026-11-19 05:56: E2.248: review do K-421 reprovado no 999f44d8: A1 105-roteiro-dono:38 diz que o compose de produção tem postgres (não tem); A2 a receita A ganhou um caminho para a VM com docker compose exec no postgres, que não existe lá, e parada de timers que a 0.1 não faz; recomendados A3 ps sem -f no 104:93, A4 esperar a coleta em curso depois de parar o timer. E2.249 volta ao devops.
