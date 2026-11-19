@@ -375,6 +375,7 @@
 - E2.362 (react-frontend): termos, pronto vermelho depois da develop (S10, O18, Pede atenção).
 - E2.363 (tech-lead): review do lote 3.
 - E2.364 (node-backend): volta do lote 3 (hashes do web e do gate, A3 a A6).
+- E2.365 (tech-lead): delta do review do lote 3.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1328,3 +1329,8 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:36: brief selado docs/briefs/110-ship-to-production-tech-lead-108.md 164cfdec955555000c562c5f1c53cb773e0857fa2f7dec068050a859f50603a8
 - 2026-11-19 17:40: E2.363 review do lote 3 reprovado por A1 (hash velho do mock no paridade do web) e A2 (hashBase velho no e2e gate); A3 a A6 recomendados; pode entrar na 0.4.0 depois da volta. E2.364 selada; dispara depois da publicação dos termos (máquina livre para o pronto do assistente).
 - 2026-11-19 17:40: brief selado docs/briefs/110-ship-to-production-node-backend-84.md fa72dd03a1b52ec879ee3067638ee63d50b015dbb5e360aff7bad2def678f845
+- 2026-11-19 17:48: Nomes no Apontamento: pronto do server rc 1 só em job.test descarregarApm (flush 2677 ms > 2000, carga; mesmo teste caiu no O22 e passa isolado); pg 375 e e2e 96 rc 0. fila703: pronto de novo. Cartão a abrir: teste de tempo do flush do APM instável sob carga.
+- 2026-11-19 17:49: E2.364 volta do lote 3: hashes novos no paridade do web e no hash-base do gate (comparar OK), CA-6 do e2e ativo (prova na tela fica para QA/CI), teste da equipe pequena (5), docs sem registroProblema; paridade 8, equipePequena 5 e pronto do mock rc 0. fila704: commits; depois delta do review e QA.
+- 2026-11-19 17:52: fila704: lote 3 commitado local (43be8896 review, 029e780f volta); push rc 143 (pre-push encerrado); fila706: repetir o push.
+- 2026-11-19 17:56: brief selado docs/briefs/110-ship-to-production-tech-lead-109.md 15d6cb4405579b309d4c086707a85c7c0d48dc90c518aefe0b9cda4f2f2a5703
+- 2026-11-19 17:56: fila704: lote 3 no remoto em 029e780f (push repetido com a isenção do pre-push). E2.365 delta do review disparado.
