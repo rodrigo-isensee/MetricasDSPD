@@ -366,6 +366,9 @@
 - E2.353 (react-frontend): termos, semanal.test (O15 e O18) vermelho no pronto.
 - E2.354 (ux-designer): textos dos cartões de resumo em linguagem simples (pedido do dono com print do S1).
 - E2.355 (node-backend): O22 com Bug interno fora (P4) e ligado no contrato com a nota (P2).
+- E2.356 (tech-lead): review do O22.
+- E2.357 (qa-engineer): QA do O22.
+- E2.358 (security-engineer): segurança do O22.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1299,3 +1302,7 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 16:38: fila685: O22 commitado e com a develop (feature/105-o22-b7c-b8 f3a4be53). E2.355: Bug interno fora (P4) e O22 ligado no contrato com a nota (P2), sem trocar versão (0.5.0).
 - 2026-11-19 16:39: E2.350 delta do QA dos termos aprovado em 9cf29fb6 (previsao-termos 2, TermoDica 10, preferencias 39; mutante (a) morto). Frontmatter do parecer ficou com o veredito antigo; a seção Delta E2.350 vale. fila687: merge e publicação dos termos com o pronto verde. Dono pediu de-para das prioridades do Acelerato; consulta só de leitura passada a ele.
 - 2026-11-19 16:50: E2.355 O22: Bug interno fora (true, provado na carga, incremental e portão); O22 em METRICAS_ORIGEM_REAL com foraDoCalculo {leituraIncompleta, origemPendente} (nome sem 'autor' pela trava de pessoa); openapi e docs gerados; pronto de contratos 240, metricas 1526 e server rc 0. Para o review: versão de critério no marco zero (recomendação do autor: incluir). fila690: commit; portões depois (review, QA, segurança).
+- 2026-11-19 16:52: brief selado docs/briefs/110-ship-to-production-tech-lead-106.md 2464958fd62a35f219587df785b5c50fc58eb842bfcdf6e6fc312589185a8b94
+- 2026-11-19 16:53: brief selado docs/briefs/110-ship-to-production-qa-engineer-60.md cf4f6839e3e7f1ddd5ece864bc370eaaf8b0e1e6ce5524dd9dde4a8b8c37cfad
+- 2026-11-19 16:53: brief selado docs/briefs/110-ship-to-production-security-engineer-30.md 600770f4ac5ef284139e2f2a4c87890b61c2ef310ba4be91574f117249e4105b
+- 2026-11-19 16:53: fila690: O22 em e9f14598. Portões disparados: E2.356 review, E2.357 QA, E2.358 segurança.
