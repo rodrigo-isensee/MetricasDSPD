@@ -249,6 +249,8 @@
 - E2.236 (node-backend): volta do 5b: packages/build-imagem.mjs no include do packages/tsconfig.json (lint).
 - E2.237 (node-backend): 5c: comandoDoFilho escolhe dist/.js compilado ou tsx/.ts em desenvolvimento; tsx para devDependencies.
 - E2.238 (devops-engineer): 5c: units da VM e runbooks apontando para dist/entradas.
+- E2.239 (tech-lead): review do lote 5c.
+- E2.240 (security-engineer): segurança do lote 5c.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -875,3 +877,8 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 04:06: brief selado docs/briefs/110-ship-to-production-node-backend-54.md 9fe2a2538c8a80d5b6508d987f28a1c8fffe0a31d97f2607e61a752611e86a93
 - 2026-11-19 04:06: brief selado docs/briefs/110-ship-to-production-devops-engineer-31.md 84cd99946f5e4403f65400e1a93cddee701de39f41aa7a68337875eab3e18a70
 - 2026-11-19 04:07: E2.235: 5c feito sem commit (Dockerfile em cinco estágios com build, prod, montagem e final só com dist; compose dos três ambientes com dist e DIR_MIGRACOES); parecer de devops reprovado com 3 bloqueantes: comandoDoFilho ainda chama tsx e src (E2.237, node-backend), tsx em dependencies (E2.237), units da VM e runbooks com src/entradas (E2.238, devops; decisão técnica do Jarvis: entra neste lote, antes de produção).
+- 2026-11-19 04:08: E2.237: comandoDoFilho escolhe dist/entradas/x.js quando o próprio job roda compilado e tsx com .ts em desenvolvimento (validação do nome nos dois modos; filho compilado sem o --import do APM, como antes); tsx movido para devDependencies; job 22 verdes, typecheck rc 0; falta o lock (pnpm install --lockfile-only) pelo assistente. E2.238 ao devops.
+- 2026-11-19 04:09: E2.238: as 4 units que chamam entradas e os dois runbooks apontam para dist/entradas/x.js; A3 do parecer do 5c resolvido; A1 e A2 resolvidos pelo node-backend na E2.237. fila570: lock, commit, push e as provas fora do sandbox (build, api de dist com /health/live 200, migrate de dist-migrations, tsx ausente, compose config).
+- 2026-11-19 04:13: brief selado docs/briefs/110-ship-to-production-tech-lead-77.md e4e1af79be387a7e03c16a8a5752f7a8b636b09dbf50f39197abbc0b4915d7e0
+- 2026-11-19 04:13: brief selado docs/briefs/110-ship-to-production-security-engineer-27.md 2f016768d7b0da695443bb9395c83375e35c3b575d85ce597f065687bb5b309c
+- 2026-11-19 04:13: fila570: 5c commitado e enviado, feature/110-lote5c-imagem-compilada = 21f1eaf8 (lock só com a troca do tsx); provas fora do sandbox em andamento; review E2.239 e segurança E2.240 disparados.
