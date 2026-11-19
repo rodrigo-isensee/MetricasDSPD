@@ -262,6 +262,7 @@
 - E2.249 (devops-engineer): volta do K-421: postgres fora do compose de produção, receita A sem caminho falso para a VM, ps com -f, espera da coleta em curso.
 - E2.250 (tech-lead): delta do review do K-421.
 - E2.251 (node-backend): T15 com a data do critério em 2026-11-19 (P-110-33), sem marcação nos gráficos.
+- E2.252 (software-architect): como cumprir P-110-33 (T15 sem marcação) sem mudar a P-110-29 para as outras métricas.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -921,3 +922,5 @@ DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprin
 - 2026-11-19 05:58: brief selado docs/briefs/110-ship-to-production-tech-lead-80.md bd34cec5461b2ff673eb55e472f4ea720a50372ccf84cbb166af709190ec5f1a
 - 2026-11-19 05:59: E2.250: delta do review do K-421 aprovado no b599c695 (A1 a A4 resolvidos; a espera pela coleta do BusinessMap basta porque a trava é por fonte). fila579: merge e promoção do back.
 - 2026-11-19 06:13: brief selado docs/briefs/110-ship-to-production-node-backend-58.md 870a560b4b342dcfde01aec0a78fa686dc0d9fa5abc30d94eaaa314d7223846c
+- 2026-11-19 06:15: brief selado docs/briefs/110-ship-to-production-software-architect-18.md 2407d8618885d29b20ad48b7ec4c6dbdec71b12764c3b264737b751391f98e0f
+- 2026-11-19 06:15: fila-gitdev 06:14: K-421 mesclado na develop pelo MR !49 (squash), develop = f83f2af4; pronto rc 0, pg 372 verdes. E2.251: T15 com data 2026-11-19 sem commit, mas a regra do marco (v.data >= marco) faz a versão do dia do marco marcar; E2.252 ao arquiteto para cumprir P-110-33 sem mudar P-110-29.
