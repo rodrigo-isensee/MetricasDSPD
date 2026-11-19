@@ -1,15 +1,33 @@
 {
   "name": "@metricas-dspd/contratos",
-  "private": true,
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./validacao": "./src/validacao.ts"
   },
+  "publishConfig": {
+    "registry": "https://gitdev02.redeunifique.com.br/api/v4/projects/protheus%2Fmetricas-dspd/packages/npm/",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./validacao": {
+        "types": "./dist/validacao.d.ts",
+        "import": "./dist/validacao.js"
+      },
+      "./openapi.json": "./dist/openapi.json"
+    }
+  },
   "scripts": {
+    "prepack": "pnpm run build",
     "typecheck": "tsc --noEmit -p .",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node ../empacotar.mjs . --copiar ../../docs/api/openapi.json:dist/openapi.json",
     "test": "TZ=UTC vitest run --passWithNoTests",
     "cobertura": "TZ=UTC vitest run --coverage",
     "pronto": "pnpm run typecheck && pnpm run cobertura"

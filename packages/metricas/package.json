@@ -1,9 +1,11 @@
 {
   "name": "@metricas-dspd/metricas",
-  "private": true,
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./core": "./src/core/index.ts",
@@ -13,8 +15,39 @@
     "./acelerato": "./src/acelerato/index.ts",
     "./pesquisa": "./src/pesquisa/index.ts"
   },
+  "publishConfig": {
+    "registry": "https://gitdev02.redeunifique.com.br/api/v4/projects/protheus%2Fmetricas-dspd/packages/npm/",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./core": {
+        "types": "./dist/core/index.d.ts",
+        "import": "./dist/core/index.js"
+      },
+      "./regras": {
+        "types": "./dist/core/regras.d.ts",
+        "import": "./dist/core/regras.js"
+      },
+      "./businessmap": {
+        "types": "./dist/businessmap/index.d.ts",
+        "import": "./dist/businessmap/index.js"
+      },
+      "./acelerato": {
+        "types": "./dist/acelerato/index.d.ts",
+        "import": "./dist/acelerato/index.js"
+      },
+      "./pesquisa": {
+        "types": "./dist/pesquisa/index.d.ts",
+        "import": "./dist/pesquisa/index.js"
+      }
+    }
+  },
   "scripts": {
+    "prepack": "pnpm run build",
     "typecheck": "tsc --noEmit -p .",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node ../empacotar.mjs .",
     "test": "TZ=UTC vitest run",
     "cobertura": "TZ=UTC vitest run --coverage",
     "pronto": "pnpm run typecheck && pnpm run cobertura"
