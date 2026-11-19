@@ -231,6 +231,9 @@
 - E2.218 (node-backend): K-429, teste de versão única nos três pacotes.
 - E2.219 (software-architect): ADR 0034 com a exceção da 0.1.0 e o mecanismo de publicação da E2.214.
 - E2.220 (qa-engineer): K-430, Playwright na mesma versão de patch e guarda no pronto do e2e do front.
+- E2.221 (tech-lead): review da ADR 0034 atualizada.
+- E2.222 (tech-lead): review do K-429.
+- E2.223 (tech-lead): review do K-430 no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -782,3 +785,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:19: E2.219: ADR 0034 atualizada sem commit (item 5 com o mecanismo de pré-release e os dois mecanismos de pipeline marcados como pendentes do DevOps e do dono; exceção da 0.1.0 registrada; leitura nova de versão sem rc fora da main); o arquiteto não tem shell, o Jarvis conferiu: diff só na ADR, 7 linhas, forge-check docs sem acusar a ADR. fila536: commit; review depois.
 - 2026-11-19 00:19: E2.218: K-429 feito sem commit (packages/metricas/src/versao-unica.test.ts lê os três package.json e falha nomeando o divergente; roda no vitest do pacote, que o pronto já chama); teste rc 0 com os três em 0.1.0; mutante com mock 0.2.0 cai nomeando mock. fila537: commit; review e QA depois.
 - 2026-11-19 00:19: E2.220: K-430 feito sem commit no front (@playwright/test em 1.64.0 igual ao override do core, chromium 1248 o mesmo; guarda e2e/scripts/verificar-playwright-versao.mjs no pronto do e2e, falha nomeando os pacotes, 5 testes verdes); a guarda falha de propósito até o lock ser regenerado. fila538: lock, pronto do e2e, caso verde, commit e push; review depois.
+- 2026-11-19 00:20: brief selado docs/briefs/110-ship-to-production-tech-lead-71.md 21939633fe06f559dc9fcacfd0308ab6b8266a30ce9e6c5a2127423858bd45b6
