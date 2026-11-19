@@ -400,6 +400,9 @@
 - E2.387 (software-architect): levantamento para o filtro de times só de fluxos ativos.
 - E2.388 (react-frontend): Expandir com 5 linhas recolhido.
 - E2.389 (node-backend): filtro de times só de workflows habilitados no BusinessMap.
+- E2.390 (tech-lead): review dos times de fluxos ativos.
+- E2.391 (qa-engineer): QA dos times de fluxos ativos.
+- E2.392 (security-engineer): segurança dos times de fluxos ativos.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1426,3 +1429,8 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:07: E2.386 Expandir: Leia junto fica dentro do corpo recolhido pela spec (linha 16), o COMP-13 expande antes de contar (passou sozinho); helpers.test com 3 testes (14 de 14 ramos); tsc rc 0. E2.388 (5 linhas) disparado na mesma worktree.
 - 2026-11-19 20:08: E2.387 levantamento (docs/architecture/110-times-de-fluxos-ativos.md): A = is_enabled do workflow no BusinessMap (o coletor já chama o endpoint e descarta o campo; migração de coluna com vigência, filtro em lerTimesOpcoes; confirmar o campo numa leitura real); B = movimento nas últimas 12 semanas só com consulta (risco médio). Recomendação A; aguarda o dono.
 - 2026-11-19 20:10: brief selado docs/briefs/110-ship-to-production-node-backend-86.md 865b35af6ba8d2c9e70997bf40679b1b7e85c13f60e6b84fb947221921fccf54
+- 2026-11-19 20:16: E2.389 times de fluxos ativos: ref_workflow.habilitado (migração 0043, nulo conta como habilitado), coleta grava, diagnóstico aceita is_enabled, lerTimesOpcoes e lerTimesAtivos filtram; testes unitários e pg (pg não rodou aqui); pronto do server rc 0. Falta confirmar o campo is_enabled numa leitura real. fila734: commit; depois review, QA e segurança (banco).
+- 2026-11-19 20:16: E2.388 Expandir com 5 linhas: LIMITE_LINHAS = 5 num ponto único, textos derivados, S5 e S6 da Sustentação expandem antes de contar, spec atualizada; 16 arquivos de teste, tsc e COMP-13 rc 0. fila735: commit; depois deltas de review e QA.
+- 2026-11-19 20:18: brief selado docs/briefs/110-ship-to-production-tech-lead-115.md 58a1f91b6a625d38656ee51460fe894b4d9c5a787fe40c7e28ce668501f505e8
+- 2026-11-19 20:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-65.md 146021b43faba2fb03800290987e08cf7efa7ead649bcdca059432b1726c1b3a
+- 2026-11-19 20:18: brief selado docs/briefs/110-ship-to-production-security-engineer-31.md 6206d32e376d17beaf022e247b31469b6fdbab3d5b401b45f7cdf4799bba78ad
