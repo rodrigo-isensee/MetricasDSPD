@@ -849,3 +849,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 02:30: fila-gitdev 02:30: F3 do lote 3 (coleta do BusinessMap com o contrato de job) mesclada na develop pelo MR !37 (squash), develop = 8bd7f7e8; pronto rc 0, pg 369 verdes.
 - 2026-11-19 02:31: fila539: ADR 0034 atualizada (publicação com pré-release na homolog e estável na main; exceção da 0.1.0) mesclada na develop pelo MR !38 (squash), develop = a66c5a9d; docs:check rc 0.
 - 2026-11-19 02:43: fila-gitdev 02:43: F1 do lote 3 (migrar e preparo de uma vez por versão) mesclada na develop pelo MR !39 (squash), develop = a1098dad; pronto rc 0, pg 371 verdes.
+- 2026-11-19 02:55: fila-gitdev 02:55: K-411 (backlog anterior, texto do roteiro do dono) mesclado na develop pelo MR !40 (squash), develop = b6630d1e; pronto rc 0, pg 371 verdes. Do backlog anterior do back só falta o T15 (com K-412/414/415), que espera a decisão do dono.
