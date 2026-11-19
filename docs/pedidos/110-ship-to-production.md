@@ -667,3 +667,8 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:50: fila497: pacotes sem falha real (o script do assistente leu o grep -c 0 como erro); pareceres commitados 70bb572c, develop trazida ed1b07de; merges agora com trava única: systemd, pacotes, 5a, F0, F3, F4, F1.
 - 2026-11-18 22:50: E2.187: volta da F2 sem commit (principal com costura executar e instalar; teste da data nos quatro passos mata o mutante; uso semanal sem data; erro de spawn com linha fixa); 8 testes, cobertura 100%. fila498: commit, pg e push; deltas E2.188 e E2.189.
 - 2026-11-18 22:55: brief selado docs/briefs/110-ship-to-production-tech-lead-56.md b6766d7048b8977c4d8a84a54bf38302c8a568eaf5856d330fc00ca12bda34bb
+- 2026-11-18 22:59: brief selado docs/briefs/110-ship-to-production-devops-engineer-28.md 8959d8fcb0e07b49ad07685eeae5fdb54e37d7bb701356d748f22fbb900d09ae
+- 2026-11-18 23:00: brief selado docs/briefs/110-ship-to-production-software-architect-14.md 49b7e969dce9501812cf19596afb7d64c8a7edd8ee2b17dbd29e64c58999c3fe
+- 2026-11-18 23:00: brief selado docs/briefs/110-ship-to-production-tech-lead-57.md 1bd6cb408229433fbb4bfe5bdf25dfc0675f328e2d1f289bef562b2bc3f9bca9
+- 2026-11-18 23:00: brief selado docs/briefs/110-ship-to-production-qa-engineer-28.md 830bf4348f341d7653a6c14ab8ae479945f895aa7e621b61f13cf05eb96c59d8
+- 2026-11-18 23:01: fila499: worktrees 110-l5a2 (fix/110-lote5a-recomendados, 625b5a13) e 110-k427adr (docs/110-k427-adr-r7-4, f80224a2) criadas e enviadas; E2.179 (devops) e E2.191 (arquiteto) disparados. E2.190 plano de porte do backlog com o tech-lead. fila498: volta da F2 commitada, pg rc 0, F2 = 27e62a35; deltas E2.188 e E2.189.
