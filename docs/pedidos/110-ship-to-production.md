@@ -371,6 +371,7 @@
 - E2.358 (security-engineer): segurança do O22.
 - E2.359 (node-backend): volta única do O22 (A1 a A6 do review, A1 do QA).
 - E2.360 (tech-lead): delta do review do O22.
+- E2.361 (node-backend): lote 3 com a develop, testes e pronto.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1316,3 +1317,4 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:07: brief selado docs/briefs/110-ship-to-production-tech-lead-107.md 5ff0339ef71c992e0d8c1ec5b9be07ac55d989bb81f80b94b3521f32aeac40fa
 - 2026-11-19 17:07: fila693: O22 em ff5bc55f (pareceres e volta). E2.360 delta do review. Dono perguntou em qual fluxo está a categoria SSSC-DEV-INCIDENTE-PROTHEUS (equipe 202, 80 chamados): fila694 pede o workflow ao assistente.
 - 2026-11-19 17:09: E2.360 delta do review do O22 aprovado em ff5bc55f (A1 a A6 resolvidos; A7 recomendado vai no PR). O22 com review, QA e segurança aprovados; entra na 0.5.0. Falta o cartão do front (nota de fora do cálculo). fila695: commit do parecer.
+- 2026-11-19 17:15: brief selado docs/briefs/110-ship-to-production-node-backend-83.md 9b8356f4e2fa763affee7f8b2b70f3dbb6a9c0895283927bea77dd172dfa3c4c
