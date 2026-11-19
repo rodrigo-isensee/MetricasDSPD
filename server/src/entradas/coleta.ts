@@ -3,6 +3,8 @@ import { carregarConfigColetaAcelerato, coletarAcelerato, ErroColeta, prepararTl
 import { categoriaDoErro, ErroConfiguracao } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
+import { comTravaDaFonte } from '../plataforma/db/trava.js';
+import { CODIGO, instalarSinais } from '../plataforma/job.js';
 import { opcoesLog } from '../plataforma/log.js';
 
 // Entrada do `pnpm coleta ac [--releitura] [--reconhecer-mudanca]`: coleta manual do Acelerato (plano 056 §4.4), só na máquina
@@ -12,7 +14,7 @@ const [fonte, ...opcoes] = process.argv.slice(2);
 const conhecidas = ['--releitura', '--reconhecer-mudanca'];
 if (fonte !== 'ac' || opcoes.some((o) => !conhecidas.includes(o))) {
   process.stderr.write('uso: pnpm coleta ac [--releitura] [--reconhecer-mudanca]\n');
-  process.exit(2);
+  process.exit(CODIGO.USO);
 }
 const releitura = opcoes.includes('--releitura');
 let pool: ReturnType<typeof criarPool> | undefined;
@@ -22,16 +24,21 @@ try {
   const tls = prepararTlsDaConfig(config.tlsSha256, config);
   const log = pino(opcoesLog(worker.LOG_LEVEL));
   pool = criarPool(worker.PG_COLETOR_URL, { statementTimeoutMs: 60_000, log: (msg, ctx) => log.warn(ctx, msg) });
+  const p = pool;
+  instalarSinais('coleta-ac', () => p.end());
   const r = await coletarAcelerato({
     pool, config, tls, S, agora: () => new Date(), log, reconhecerMudanca: opcoes.includes('--reconhecer-mudanca'),
   }, releitura ? 'releitura' : 'incremental');
   // F2: projeta o staging na dimensão e nos intervalos por etapa (independente e repetível; só roda depois de uma coleta concluída).
-  const projecao = r.estado === 'ok' ? await projetarAcelerato(pool, S, () => new Date()) : null;
+  // F4: a projeção toma a trava da fonte numa chamada própria, depois que o coletor soltou a dele (aninhar faria a coleta sair 3 sempre).
+  // Com uma reprojeção em curso a trava não vem: a projeção fica para a próxima coleta e o job sai 3.
+  const travada = r.estado === 'ok' ? await comTravaDaFonte(pool, 'acelerato', () => projetarAcelerato(p, S, () => new Date())) : null;
+  const projecao = travada?.executou ? travada.valor : null;
   process.stdout.write(`${JSON.stringify({ coleta: r, projecao }, null, 2)}\n`);
   if (r.estado === 'ok' && r.foraOrganizacoes !== null && r.foraOrganizacoes > 0) {
     process.stderr.write(`ATENÇÃO: ${r.foraOrganizacoes} chamado(s) SSSC das equipes ficam fora das organizações do recorte; leve ao dono antes de publicar o painel (ADR 0023, item 5).\n`);
   }
-  process.exitCode = r.estado === 'ok' ? 0 : 3;
+  process.exitCode = r.estado === 'ok' && travada?.executou ? CODIGO.OK : CODIGO.PARCIAL;
 } catch (e) {
   // Configuração ausente ou inválida: só os NOMES das variáveis (K-304), nunca o valor.
   const detalhe = e instanceof ErroConfiguracao ? categoriaDoErro(e) : JSON.stringify(e instanceof ErroColeta ? e.paraLog() : { codigo: 'erro-interno' });
