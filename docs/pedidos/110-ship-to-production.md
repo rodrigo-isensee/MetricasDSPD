@@ -263,6 +263,7 @@
 - E2.250 (tech-lead): delta do review do K-421.
 - E2.251 (node-backend): T15 com a data do critério em 2026-11-19 (P-110-33), sem marcação nos gráficos.
 - E2.252 (software-architect): como cumprir P-110-33 (T15 sem marcação) sem mudar a P-110-29 para as outras métricas.
+- E2.253 (node-backend): T15 na lista nominal das versões do marco zero, sem marcação (P-110-33, opção a da E2.252).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -925,3 +926,5 @@ DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprin
 - 2026-11-19 06:15: brief selado docs/briefs/110-ship-to-production-software-architect-18.md 2407d8618885d29b20ad48b7ec4c6dbdec71b12764c3b264737b751391f98e0f
 - 2026-11-19 06:15: fila-gitdev 06:14: K-421 mesclado na develop pelo MR !49 (squash), develop = f83f2af4; pronto rc 0, pg 372 verdes. E2.251: T15 com data 2026-11-19 sem commit, mas a regra do marco (v.data >= marco) faz a versão do dia do marco marcar; E2.252 ao arquiteto para cumprir P-110-33 sem mudar P-110-29.
 - 2026-11-19 06:15: Promoção do back develop -> homolog: MR !50 mesclado (ccea1a00, 2 commits: K-421); develop mantida em f83f2af4.
+- 2026-11-19 06:16: E2.252: decisão técnica do arquiteto: opção (a), a T15 faz parte do marco zero por uma lista nominal de versões do marco (só o id da T15), excluída do filtro >= marco, que continua valendo para as outras versões; cumpre P-110-33 (data 19/11, sem marcação) e P-110-29 sem regra nova geral. (b) gravaria data falsa no registro da T2.6; (c) mudaria a P-110-29. A data da T15 só abre a janela de calibração de 60 dias (19/11 a 17/01). E2.253 ao node-backend.
+- 2026-11-19 06:16: brief selado docs/briefs/110-ship-to-production-node-backend-59.md f038c8ebddb0c69211c2f6ce8b6d93104af313713004e0c244a47cdfe1c71f4d
