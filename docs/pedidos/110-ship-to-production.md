@@ -397,6 +397,7 @@
 - E2.384 (tech-lead): delta do review do resumo.
 - E2.385 (ux-designer): delta da UX do resumo.
 - E2.386 (react-frontend): Expandir, ramo do helpers e Leia junto do T9 recolhido.
+- E2.387 (software-architect): levantamento para o filtro de times só de fluxos ativos.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1416,3 +1417,5 @@ DECISÃO DO DONO (2026-11-19 19:55): Expandir/Recolher: a lista ou tabela recolh
 - 2026-11-19 19:49: E2.384 delta do review do resumo aprovado em 388ac1b2 (A1 e A2 resolvidos; A3 teto 356 no PR; A4 recomendado: prefixo tirado por regex). E2.379 QA do resumo disparado.
 - 2026-11-19 19:54: brief selado docs/briefs/110-ship-to-production-react-frontend-36.md 98a454304ac77e9867ec64a8fda2cfe3b4df620c7537bc57e6879bd116a2d620
 - 2026-11-19 19:54: fila722: Expandir (1c857660) vermelho: 1 ramo em src/test/helpers.tsx e e2e COMP-13 sem os links do Leia junto do T9 (provável: cartão grande recolhido esconde o Leia junto). E2.386 corrige.
+- 2026-11-19 19:56: E2.379 QA do resumo aprovado em 388ac1b2 (7 arquivos; mutantes a, b, c mortos; varredura de jargão pega mediana e S1). Resumo liberado (fila732), depois dos termos.
+- 2026-11-19 20:04: brief selado docs/briefs/110-ship-to-production-software-architect-25.md 44dcc802036c70763dcdf791fd772a82bf6ff939bc4bb73e1fb6341ad6a72942
