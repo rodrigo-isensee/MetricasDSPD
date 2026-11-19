@@ -264,6 +264,8 @@
 - E2.251 (node-backend): T15 com a data do critério em 2026-11-19 (P-110-33), sem marcação nos gráficos.
 - E2.252 (software-architect): como cumprir P-110-33 (T15 sem marcação) sem mudar a P-110-29 para as outras métricas.
 - E2.253 (node-backend): T15 na lista nominal das versões do marco zero, sem marcação (P-110-33, opção a da E2.252).
+- E2.254 (tech-lead): review da data do T15 (P-110-33).
+- E2.255 (qa-engineer): QA da data do T15 (P-110-33).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -928,3 +930,6 @@ DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprin
 - 2026-11-19 06:15: Promoção do back develop -> homolog: MR !50 mesclado (ccea1a00, 2 commits: K-421); develop mantida em f83f2af4.
 - 2026-11-19 06:16: E2.252: decisão técnica do arquiteto: opção (a), a T15 faz parte do marco zero por uma lista nominal de versões do marco (só o id da T15), excluída do filtro >= marco, que continua valendo para as outras versões; cumpre P-110-33 (data 19/11, sem marcação) e P-110-29 sem regra nova geral. (b) gravaria data falsa no registro da T2.6; (c) mudaria a P-110-29. A data da T15 só abre a janela de calibração de 60 dias (19/11 a 17/01). E2.253 ao node-backend.
 - 2026-11-19 06:16: brief selado docs/briefs/110-ship-to-production-node-backend-59.md f038c8ebddb0c69211c2f6ce8b6d93104af313713004e0c244a47cdfe1c71f4d
+- 2026-11-19 06:17: E2.253: VERSOES_DO_MARCO_ZERO com o id da T15 em criterios.ts, excluída do filtro >= marco; testes no módulo real (T15 de 19/11 não marca, outra versão de 19/11 marca, versão de 20/11 marca); marco-zero 7, criterios 10, t15 4 verdes, typecheck rc 0. fila580: commit, push, pronto, pg e e2e de métricas.
+- 2026-11-19 06:19: brief selado docs/briefs/110-ship-to-production-tech-lead-81.md c6880631286da5ca62707ebe2c51241a0a1b09737f9755c1e2a6d5c07055b8cc
+- 2026-11-19 06:20: brief selado docs/briefs/110-ship-to-production-qa-engineer-43.md fdbf5ccded0c59db7f77f5397ddf8cd012ee0c650f2afaaf53aa2d4b9ac19688
