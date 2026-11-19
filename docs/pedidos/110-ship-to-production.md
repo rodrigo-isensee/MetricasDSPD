@@ -315,6 +315,9 @@
 - E2.302 (qa-engineer): QA do K-342.
 - E2.303 (tech-lead): review do K-215 no back.
 - E2.304 (qa-engineer): QA do K-215 no back.
+- E2.305 (react-frontend): volta única do Expandir com review, QA e UX.
+- E2.306 (node-backend): volta única do K-342 com review e QA.
+- E2.307 (node-backend): volta única do K-215 no back (openapi, metricas.md, changelog).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1119,3 +1122,11 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 11:47: E2.293 (tech-lead): nome no Apontamento aprovado em eac0eb9e, 7 recomendados (A2 a A4, A5 do back, A6 e A8 da segurança; textos da ficha e da ADR com a P-110-51; ficha de implantação 110-ficha-implantacao.txt só na branch do Jarvis). E2.294 (qa-engineer): aprovado, 226 testes, mutantes mortos, A1 recomendado (caso com lixo à esquerda no X-Forwarded-For). Merge pedido (fila630); recomendados numa volta depois. E2.297 (ux-designer): Expandir com A1 e A2 bloqueantes (nome igual fora do cartão; scrollIntoView antes do render) e A3 a A8 recomendados; volta junto com review e QA.
 - 2026-11-19 11:51: E2.295 (tech-lead): Expandir reprovado por A1 (codigo não repassado fora de cartão, nome e testid repetidos) e A2 (aria-describedby sem texto em tabela sem limite); A3 e A4 recomendados (teto H1 excedido: teto excedido no PR ou separar). E2.300 (node-backend): parado sem código; o plano do O22 tem P1 a P4 ao dono sem resposta (P2 card encerrado com uma atualização fica fora e contado; P4 Bug interno fora da carga; P3 sem coleta diária na janela da carga; P1 não bloqueia). Busca bfs de plano-o22 pela raiz pesou a máquina; pedido ao assistente que a encerre (fila632).
 - 2026-11-19 11:53: VPN caiu às 11:51 (GitDev, homologação e Acelerato fora); o assistente suspendeu as filas 629, 630, 613 e 620 e retoma na ordem. E2.298 (node-backend): ac:apoio-colunas pronto (83 linhas, 4 testes, tsc e eslint dos tocados rc 0); commit e execução pedidos (fila633). E2.299 (node-backend): O14 no mapa real (regra dos 20, semCampo obrigatório no contrato, testes 30 e 26 rc 0); pergunta ao dono: agrupar o O14 pelo campo 49 (origem da demanda) em vez de área e sistema, que não estão ligados; commit pedido (fila634). Pergunta ao dono feita: P2 do O22.
+- 2026-11-19 11:54: brief selado docs/briefs/110-ship-to-production-tech-lead-95.md 6bfde65ed9b539944b4bd6bf46580b8f844bafd3147f7425c37efba78e6ecb97
+- 2026-11-19 11:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-50.md 66172df41014f27a9db2e7dfb38cbe5146104f9ac71d892129964a16d54e961e
+- 2026-11-19 11:55: brief selado docs/briefs/110-ship-to-production-tech-lead-96.md 0b1cb871ca2e3a7c78f233a1a994158e9ee7bca62a8283a12d39d87488bf2329
+- 2026-11-19 11:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-51.md 6b67f708b71fa5ddadb595b230b36aef60a25e00693faab6f72563910d1d7719
+- 2026-11-19 12:04: brief selado docs/briefs/110-ship-to-production-react-frontend-14.md 370c6589fa9d73e5a0b52ac392f7f2fb3690f6c9183d72c2aa809f6b112ebd01
+- 2026-11-19 12:04: brief selado docs/briefs/110-ship-to-production-node-backend-71.md f1a1b83b96ebffb7693bc0f20e8be96c21e9d9ffdf34da352d95199aba72696d
+- 2026-11-19 12:05: brief selado docs/briefs/110-ship-to-production-node-backend-72.md 95540ecdeab6da56f92aba62ba61e40e9b414f66c6e8ec9e21c4397540d925ca
+- 2026-11-19 12:05: Portões: K-342 review aprovado (A1 a A5 recomendados) e QA reprovado (mutante de sétimo setor sobrevive); volta única E2.306. K-215 back review reprovado só por docs (openapi.json, metricas.md, changelog) e QA aprovado; volta única E2.307; versão: 0.3.0 só equipes, K-215 back, A2 e lote 3 na 0.4.0, front do K-215 fixa 0.4.0. Expandir: review e UX com bloqueantes, QA reprovado pelo mesmo A1 (nome e testid fora de cartão); volta única E2.305.
