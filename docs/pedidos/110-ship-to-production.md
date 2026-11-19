@@ -253,6 +253,8 @@
 - E2.240 (security-engineer): segurança do lote 5c.
 - E2.241 (node-backend): volta do 5c: arquivo da entrada nos dois modos para os passos opcionais do preparo; comentário do apm-partida.
 - E2.242 (devops-engineer): volta do 5c: arquivos da imagem com dono root e só leitura para node, prosa do runbook, e o compose de produção no docker compose config.
+- E2.243 (tech-lead): delta do review do 5c.
+- E2.244 (security-engineer): delta da segurança do 5c.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -890,3 +892,7 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 04:17: fila570 acertos: as duas falhas eram das provas do assistente: o migrate aplicou 42 migrações (dist-migrations tem 43 arquivos, um é o checksums.json) e é idempotente; o compose de produção dá rc 0 com caminhos fictícios. Todas as provas P1 a P6 verdes; P7 (trivy, osv-scanner) sem ferramenta instalada, decisão do dono.
 - 2026-11-19 04:19: brief selado docs/briefs/110-ship-to-production-devops-engineer-32.md b4e31d8a19d06e57397eaa1a2b14c11f77059b175bc3cdf4610008c9c5738a91
 - 2026-11-19 04:19: E2.241: passos opcionais do preparo por arquivoDaEntrada, entradaExiste e passosPresentes em job.ts (dist/x.js ou src/x.ts), usados por vm-preparar e preparar-versao; comentário do apm-partida com os dois modos; job 26, vm-preparar 15, preparar-versao 7 verdes; mutante da guarda morre; typecheck e eslint rc 0. E2.242 ao devops.
+- 2026-11-19 04:20: E2.242: código da imagem com dono root e só leitura para node (nenhuma entrada de produção grava na imagem); prosa do runbook com dist; parecer de devops do 5c aprovado (A4 recomendado: scripts start e bm com tsx, só desenvolvimento). fila571: commit, push, provas repetidas com dono root e vm-preparar com o passo opcional.
+- 2026-11-19 04:25: brief selado docs/briefs/110-ship-to-production-tech-lead-78.md 7f901d20e22c40a117303a8e047d4bf21e179b589425c5db7e4cc50dbc13f260
+- 2026-11-19 04:25: brief selado docs/briefs/110-ship-to-production-security-engineer-28.md e34262f75f30f4b3a51739fcc6c908685f876e3f1cdf09ef18bde513a0ddcc9e
+- 2026-11-19 04:25: fila571: volta do 5c commitada, 5c = 1fae94f4; provas no head: build rc 0 (414 MB), /health/live 200, processo uid 1000, dist root:root 755 sem escrita, tsx ausente; vm-preparar na imagem contra Postgres descartável rc 0 com 9 passos, incluindo ac:reprojetar-escala. E2.243 e E2.244 deltas.
