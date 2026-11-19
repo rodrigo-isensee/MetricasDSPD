@@ -18,6 +18,8 @@ describe('entrada ac:reprojetar-etapas: configuração', () => {
   })
 })
 
+let ocupada = false
+
 describe('entrada ac:reprojetar-etapas: execução com dublês (sem banco)', () => {
   afterEach(() => {
     process.exitCode = undefined
@@ -25,6 +27,8 @@ describe('entrada ac:reprojetar-etapas: execução com dublês (sem banco)', () 
     vi.resetModules()
     vi.doUnmock('../src/plataforma/config.js')
     vi.doUnmock('../src/plataforma/db/pool.js')
+    vi.doUnmock('../src/plataforma/db/trava.js')
+    ocupada = false
     vi.doUnmock('../src/modulos/acelerato/index.js')
   })
 
@@ -41,6 +45,9 @@ describe('entrada ac:reprojetar-etapas: execução com dublês (sem banco)', () 
       }),
     }))
     vi.doMock('../src/plataforma/db/pool.js', () => ({ criarPool }))
+    vi.doMock('../src/plataforma/db/trava.js', () => ({
+      comTravaDaFonte: async (_p: unknown, fonte: string, fn: () => Promise<unknown>) => (ocupada || fonte !== 'acelerato' ? { executou: false } : { executou: true, valor: await fn() }),
+    }))
     vi.doMock('../src/modulos/acelerato/index.js', () => ({
       ErroReprojecao,
       reprojetarEtapasAcelerato,
@@ -82,6 +89,16 @@ describe('entrada ac:reprojetar-etapas: execução com dublês (sem banco)', () 
     const texto = r.erro.mock.calls.map((c) => String(c[0])).join('')
     expect(texto).toBe('ac:reprojetar-etapas falhou: autenticação\n')
     expect(texto).not.toContain('segredo')
+    expect(r.saida).not.toHaveBeenCalled()
+    expect(r.end).toHaveBeenCalledOnce()
+  })
+
+  it('trava da fonte ocupada (coleta em andamento): sai 3, texto fixo, sem chamar a reprojeção, sem saída e fechando o pool', async () => {
+    ocupada = true
+    const r = await rodar(() => Promise.resolve({}))
+    expect(process.exitCode).toBe(3)
+    expect(r.reprojetarEtapasAcelerato).not.toHaveBeenCalled()
+    expect(r.erro.mock.calls.map((c) => String(c[0])).join('')).toBe('ac:reprojetar-etapas falhou: coleta do Acelerato em andamento\n')
     expect(r.saida).not.toHaveBeenCalled()
     expect(r.end).toHaveBeenCalledOnce()
   })
