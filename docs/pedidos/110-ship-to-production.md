@@ -369,6 +369,7 @@
 - E2.356 (tech-lead): review do O22.
 - E2.357 (qa-engineer): QA do O22.
 - E2.358 (security-engineer): segurança do O22.
+- E2.359 (node-backend): volta única do O22 (A1 a A6 do review, A1 do QA).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1308,3 +1309,5 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 16:53: fila690: O22 em e9f14598. Portões disparados: E2.356 review, E2.357 QA, E2.358 segurança.
 - 2026-11-19 16:55: E2.358 segurança do O22 aprovada em e9f14598, sem achados (user_id não sai da coleta; leituras novas só card_id e toque_situacao). Notas ao review: server.md:243 diz false mas o código está true; comentário velho em primeiro-toque-servico.test.ts:2.
 - 2026-11-19 16:56: E2.357 QA do O22 aprovado em e9f14598 (6 arquivos rc 0; mutantes a, b, c, d mortos); A1 recomendado: teste do serviço não confere foraDoCalculo na base real (servico.ts:354). Falta o review E2.356.
+- 2026-11-19 16:58: brief selado docs/briefs/110-ship-to-production-node-backend-82.md d767441b06a83851de5b8695c8dfc60e2cfa063917ac56aec78f3db7cf963e0e
+- 2026-11-19 16:58: E2.356 review do O22 reprovado por A1 (versão de critério fora do marco zero), A2 (server.md diz false), A3 (falta changelog); A4 a A7 recomendados (A7: risco de O22 com 0 tocados se a release chegar à main antes da carga; registrar no PR). Decisões: marco zero sim; contrato na 0.5.0. Frontmatter do parecer do QA corrigido pelo Jarvis de 'aprovado-com-recomendacao' para 'aprovado' (formato do R-QA, mesmo veredito). E2.359 volta única.
