@@ -273,6 +273,14 @@
 - E2.260 (react-frontend): porte do T15 e de K-412, K-414 e K-415 ao repositório do front, com os pacotes 0.2.0 (P-110-33, P-110-34).
 - E2.261 (agile-coach): retro parcial da manhã de 19/11.
 - E2.262 (tech-lead): triagem dos cartões abertos em lotes executáveis sem o dono (O-110-35, ordem de 19/11).
+- E2.263 (react-frontend): lote 2 do backlog, K-300 e K-338, no front.
+- E2.264 (qa-engineer): lote 4 do backlog, K-418, K-120, K-233 e o mermaid-cli do K-424, no front.
+- E2.265 (software-architect): lote 1 do backlog, desenho do K-408, ADR 0030 do K-291 e plano do K-174.
+- E2.266 (node-backend): lote 3 do backlog, K-374 e K-298 na semente do mock, pacotes 0.3.0.
+- E2.267 (node-backend): lote 5 do backlog, K-186, K-175 e K-176.
+- E2.268 (tech-lead): lote 6 do backlog, K-301, K-137, K-125 e K-331.
+- E2.269 (node-backend): urgente do dono, nome da equipe no filtro em vez do número do workflow e equipes só do setor escolhido, lado do back.
+- E2.270 (react-frontend): urgente do dono, mesmo defeito, lado do front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -977,3 +985,13 @@ DECISÃO DO DONO (2026-11-19 08:04): P-110-35: promover o front develop para hom
 - 2026-11-19 08:02: ORDEM DO DONO (08:01): suba tudo na dev, depois promova para hml. fila597: conferir develop à frente da homolog no back e no front e promover; feature/105-t15-front fica fora até os pacotes 0.2.0 existirem no registry (sem eles install e build do front quebram).
 - 2026-11-19 08:03: fila597: back sem nada a promover (develop d6b64938 e homolog 256fc777 com o mesmo conteúdo). Front: MR !18 (feature/105-t15-front) mesclado na develop do front às 08:02 pela conta do dono, merge 385b533 (outro repositório), sem portões do front e com pacotes 0.2.0 ausentes do registry; promoção do front não feita. Pergunta ao dono: promover o front agora ou esperar a 0.2.0.
 - 2026-11-19 08:05: Promoção do front !19 develop para homolog (merge 99e1acc2 (outro repositório), T15 do front com pacotes 0.2.0) pela P-110-35; pipeline 192122 failed como as anteriores. Portões do front (pronto, review, QA) do T15 ficam para quando a 0.2.0 estiver no registry.
+- 2026-11-19 08:09: brief selado docs/briefs/110-ship-to-production-react-frontend-9.md f06193bb8de20f47e6a5c38bf0b06bdc8bbce0fa34d1434c651a3b6021a5cda1
+- 2026-11-19 08:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-44.md 77e966649d4ff7b3bd4a6be6f3105b7026c3e0fdeda13b7fa132a50926337350
+- 2026-11-19 08:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-44.md df52834c999b78697243fc64ea252edb5cb03561cbf8ace2ade9ae29333ba16a
+- 2026-11-19 08:10: brief selado docs/briefs/110-ship-to-production-software-architect-20.md f7b43a75da28e802cbe5e1af558a8c02ce6b85967f1c341e4189e07bd33f6ef9
+- 2026-11-19 08:10: brief selado docs/briefs/110-ship-to-production-node-backend-61.md 856cf6887a3aa6dc4a5ef39a847ddbd7ca22f449bf082fa3d171dcba246e6922
+- 2026-11-19 08:10: brief selado docs/briefs/110-ship-to-production-node-backend-62.md 15d70875fbd68d868a208f0aa3956ff8dcdf3826b762829c7953e377b7ac3270
+- 2026-11-19 08:12: brief selado docs/briefs/110-ship-to-production-node-backend-63.md dc4137a8e6a862d2131bf6e7e078ad90949e453e6bf8acfec9333a99f792c1a8
+- 2026-11-19 08:12: brief selado docs/briefs/110-ship-to-production-react-frontend-10.md 38cca81b5ae026d72e066aefcf737f8435234edf6d6c8d751f308f8b754cca39
+- 2026-11-19 08:13: ORDEM DO DONO (08:10): os filtros por equipe ficaram com o número do workflow e não com o nome da equipe, correção urgente. (08:11): quando filtrar o setor só podem aparecer as equipes abaixo do setor. E2.269 (node-backend, fix/110-equipe-nome) e E2.270 (react-frontend, fix/110-equipe-nome-front) disparados em paralelo.
+- 2026-11-19 08:13: Backlog: E2.263 (lote 2, K-300; K-338 já estava no código pelo K-336) e E2.264 (lote 4, K-418, K-120, K-233, K-424) feitos sem install; commits pedidos (fila602). E2.265 (lote 1), E2.266 (lote 3) e E2.267 (lote 5) disparados; E2.268 (lote 6) com brief reprovado, a refazer.
