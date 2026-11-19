@@ -157,3 +157,4 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-19 18:03: E1.34 QA do vocabulário reprovado por A1 (dominio-acelerato.test espera 164 categorias, arquivo tem 169) e A2 (acelerato-listas.md diz 164); mutantes a a e mortos; os outros 5 arquivos rc 0. E1.37 volta.
 - 2026-11-19 18:04: E1.37: contagem 169 no teste e na lista; dominio-acelerato 36, real 22, qa 3 rc 0. fila710: commits; depois delta do QA.
 - 2026-11-19 18:07: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-6.md 70be3d895deea3f6099e03f7f8ade82ba232543619f9af85963a8b93e43bec6a
+- 2026-11-19 18:09: E1.38 delta do QA aprovado em d33b7abd. Vocabulário com review, segurança e QA aprovados; entra no lote 2 do back (fila711). Depois da publicação: ref-sync e criterios com 2026-11-19 e coleta ac --releitura --reconhecer-mudanca pelo DevOps.

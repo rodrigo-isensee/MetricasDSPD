@@ -377,6 +377,8 @@
 - E2.364 (node-backend): volta do lote 3 (hashes do web e do gate, A3 a A6).
 - E2.365 (tech-lead): delta do review do lote 3.
 - E2.366 (qa-engineer): QA do lote 3.
+- E2.367 (ux-designer): texto do cartão O22 com dado real e a nota de fora do cálculo.
+- E2.368 (react-frontend): Expandir, cobertura de ramos a 100%.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1341,3 +1343,6 @@ ORDEM DO DONO (2026-11-19 18:04): Sobre a fila de junções do assistente, uma p
 - 2026-11-19 18:02: Decisão técnica do Jarvis (fila707): o pronto dos termos caiu quatro vezes, cada vez num teste diferente de espera assíncrona (S10, O18, Pede atenção, equipe.test); os isolados passam. Rodar o teste da vez sozinho e, se passar, o pronto com METRICAS_DSPD_ESPERA_ASYNC_MS=15000 (variável do vite.config.ts; não muda asserção). Cartão: estabilizar testes lentos do web e o flush do APM.
 - 2026-11-19 18:02: E2.366 QA do lote 3 aprovado em 029e780f (4 comandos ok; mutantes a, b, c mortos; CA-6 do e2e fica para o CI; A1 recomendado). Lote 3 pronto para a 0.4.0 (fila708). Os .env*.example aparecem modificados no git status do repositório principal só porque o sandbox nega a leitura deles; nada mudou.
 - 2026-11-19 18:04: fila709: junções do back em lotes de até 3 branches aprovadas sem arquivo em comum, uma rodada de pronto, pg e e2e por lote (diretriz 32, lote de até 3 na develop); primeiro lote: nomes, K-342 e lote 5.
+- 2026-11-19 18:12: brief selado docs/briefs/110-ship-to-production-ux-designer-12.md f36bfabdb43ef46dbda8b45eac09c63dcdb56d73dcacf9516f8621b18e1733c9
+- 2026-11-19 18:12: brief selado docs/briefs/110-ship-to-production-react-frontend-29.md 0e86ae1c5f51b168e20319deefcb8aafa3d57a22e0d1c03f5ea29e03785319fc
+- 2026-11-19 18:13: fila640: pronto do Expandir rc 1 só por cobertura de ramos (99,94%); E2.368 cobre. fila620: lote 1 (bl1) com docs commitados (a7a6ed99). E2.367 UX do cartão O22 real disparado.
