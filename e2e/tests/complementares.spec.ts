@@ -1,7 +1,7 @@
 import { test, expect, rodarAxe } from '../fixtures/base'
 import type { Page } from '@playwright/test'
 
-// QA metricas-complementares: seção "Mais métricas deste painel", Leia junto, catálogo (66), preferências, axe AA a 375 e 1280.
+// QA metricas-complementares: seção "Mais métricas deste painel", Leia junto, catálogo (67), preferências, axe AA a 375 e 1280.
 const CHAVE = 'metricas-dspd:preferencias:v1'
 
 // Só estes cartões têm `status` 'mock' no contrato (falta fonte real): só eles trazem o selo "Dados fictícios". O S12 saiu daqui no D9 (pedido 099): é real só com o volume. O S11 saiu no pedido 105 (avaliação real).
@@ -9,7 +9,7 @@ const MOCK = new Set(['O22', 'O26', 'T13', 'T14', 'E4', 'E6', 'E8', 'S8'])
 
 const PAINEIS = [
   { rota: '/operacional?cadencia=semanal', n: 15, ids: ['O5', 'O6', 'O8', 'O19', 'O22', 'O20', 'O24', 'O21', 'O25', 'O26', 'O11', 'O13', 'O14', 'O16', 'O27'] },
-  { rota: '/tatico', n: 7, ids: ['T6', 'T8', 'T11', 'T12', 'T10', 'T13', 'T14'] },
+  { rota: '/tatico', n: 8, ids: ['T6', 'T8', 'T15', 'T11', 'T12', 'T10', 'T13', 'T14'] },
   { rota: '/estrategico', n: 6, ids: ['E9', 'E4', 'E5', 'E6', 'E7', 'E8'] },
   { rota: '/operacional?cadencia=sustentacao', n: 6, ids: ['O17', 'S8', 'S9', 'S10', 'S11', 'S12'] },
 ] as const
@@ -138,14 +138,14 @@ test.describe('complementares: fluxos a 1280 px', () => {
     await expect(cartao.getByRole('heading', { name: 'Eficiência de fluxo' })).toBeFocused()
   })
 
-  test('COMP-12 catálogo: O17 está na Sustentação (Acelerato) e a coluna Dados diz "Real" ou "Sem dado real" nas 66', async ({ page }) => {
+  test('COMP-12 catálogo: O17 está na Sustentação (Acelerato) e a coluna Dados diz "Real" ou "Sem dado real" nas 67', async ({ page }) => {
     await page.goto('/metricas')
     await expect(page.getByRole('row', { name: /^O17 .*Sustentação.*Acelerato/ })).toContainText('Real')
     await expect(page.getByRole('row', { name: /^O5 / })).toContainText('Real')
     await expect(page.getByRole('row', { name: /^O3 / })).toContainText('Real')
     const reais = await page.getByRole('cell', { name: 'Real', exact: true }).count()
     const semDado = await page.getByRole('cell', { name: 'Sem dado real', exact: true }).count()
-    expect(reais + semDado).toBe(66)
+    expect(reais + semDado).toBe(67)
     await expect(page.getByRole('cell', { name: 'Fictícios', exact: true })).toHaveCount(0)
     await expect(page.getByRole('cell', { name: 'Da coleta', exact: true })).toHaveCount(0)
   })
@@ -194,11 +194,11 @@ test.describe('complementares: fluxos a 1280 px', () => {
   })
 
   test('COMP-10 tudo oculto: a seção vira uma linha de aviso, nunca some calada', async ({ page, painel }) => {
-    await guardar(page, { tatico: ['t6', 't8', 't10', 't11', 't12', 't13', 't14'] })
+    await guardar(page, { tatico: ['t6', 't8', 't15', 't10', 't11', 't12', 't13', 't14'] })
     await painel.ir('/tatico')
     await painel.esperarPronto()
     await expect(page.getByTestId('mais-metricas')).toHaveCount(0)
-    await expect(page.getByTestId('mais-metricas-ocultas')).toHaveText('7 complementares ocultas pelas suas preferências.')
+    await expect(page.getByTestId('mais-metricas-ocultas')).toHaveText('8 complementares ocultas pelas suas preferências.')
   })
 
   test('COMP-11 "Restaurar padrão" volta tudo e abre a seção no painel', async ({ page, painel }) => {

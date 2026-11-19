@@ -31,7 +31,7 @@ export const VERSAO_CRITERIO_PARADOS_V1: VersaoCriterio = {
  * T11 (B11b): conta demandas criadas por mês, não usa `descartado()` nem o `ativo` do descarte.
  * Fase 2 do pedido 011 (O22, O26, T13, T14, E6 e E8): nasceram com o descarte nativo já vigente (nunca existiram com o
  * critério anterior), então nenhuma marcação de "mudou o critério" faz sentido nelas.
- * O27 (pedido 105, E7.218): nasceu com o descarte nativo vigente; tem a sua própria versão de critério.
+ * O27 (pedido 105, E7.218) e T15 (pedido 105, E7.504): nasceram com o descarte nativo vigente; têm a sua própria versão de critério.
  */
 export const NASCIDAS_DEPOIS_DO_DESCARTE_NATIVO: readonly MetricaId[] = [
   'T11',
@@ -42,6 +42,7 @@ export const NASCIDAS_DEPOIS_DO_DESCARTE_NATIVO: readonly MetricaId[] = [
   'E6',
   'E8',
   'O27',
+  'T15',
 ]
 
 /** `afeta` do descarte nativo, derivado do catálogo: toda métrica de fonte BusinessMap, menos as nascidas depois. */
@@ -409,6 +410,18 @@ export const VERSAO_CRITERIO_HABILITADOR_T3: VersaoCriterio = {
   ],
 }
 
+/**
+ * Pedido 105 (E7.504, dono, 2026-11-17): métrica nova T15, tamanho das sprints. Duração da sprint em dias úteis (primeiro início à primeira conclusão do card Sprint, a mesma
+ * janela do T8, teto de 30 dias úteis), com P50, P85 e a média juntos; recorte pelo filtro de time (mais de um time ou nenhum: as sprints se somam); abaixo de 20 sprints só a contagem. Data do critério = 2026-11-19 (P-110-33 = A, dono): conta a partir do marco zero.
+ */
+export const VERSAO_CRITERIO_T15_TAMANHO_SPRINT: VersaoCriterio = {
+  id: 'criterio-2026-11-19-t15-tamanho-sprint',
+  data: '2026-11-19',
+  descricao:
+    'T15 (tamanho das sprints) passou a existir: duração da sprint em dias úteis, do primeiro início à primeira conclusão do card Sprint (a mesma janela do T8; mais de 30 dias úteis, ou sem as duas datas, fica fora da conta e é contada), com P50, P85 e a média; sem publicar com menos de 20 sprints',
+  afeta: ['T15'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -441,6 +454,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O27_CAUSA_RAIZ_BUG,
   VERSAO_CRITERIO_HABILITADOR_T3,
   VERSAO_CRITERIO_T8_DADO_REAL,
+  VERSAO_CRITERIO_T15_TAMANHO_SPRINT,
 ]
 
 /**
@@ -456,9 +470,16 @@ export const ORIGEM_DA_TENDENCIA: Readonly<Partial<Record<MetricaId, readonly Me
  * Marco zero da T2.6 (P-110-29 = A): versões de critério com data anterior a este dia (mudanças feitas durante o
  * desenvolvimento) não geram marcação nos gráficos, nem na série nem na janela de percentis. O registro delas
  * permanece intacto (VersaoCriterio, ref_versao_criterio; nunca sobrescrever histórico) e segue aparecendo onde a
- * lista de versões é mostrada. Versões com data igual ou posterior ao marco marcam normalmente.
+ * lista de versões é mostrada. Versões com data igual ou posterior ao marco marcam normalmente, salvo a exceção nominal
+ * abaixo: a T15 (P-110-33, opção a da E2.252) nasceu no dia do marco e faz parte do marco zero, sem marcação.
  */
 export const MARCO_ZERO_CRITERIO = '2026-11-19'
+
+/**
+ * Versões de critério que fazem parte do marco zero mesmo com data igual ao marco: não marcam (P-110-33). Lista nominal,
+ * no padrão da NASCIDAS_DEPOIS_DO_DESCARTE_NATIVO; as demais versões seguem a regra de data (>= marco).
+ */
+export const VERSOES_DO_MARCO_ZERO: readonly string[] = ['criterio-2026-11-19-t15-tamanho-sprint']
 
 /**
  * Mudanças de critério de cálculo (T2.6). A lista vive na configuração da base; aqui só se
@@ -480,6 +501,7 @@ export function marcacoesNoPeriodo(
   return todas
     .filter((v) => v.afeta.some((m) => alvos.includes(m)))
     .filter((v) => v.data.slice(0, 10) >= marco)
+    .filter((v) => !VERSOES_DO_MARCO_ZERO.includes(v.id))
     .filter((v) => {
       const d = diaDeIso(v.data)
       return d > a && d <= b
