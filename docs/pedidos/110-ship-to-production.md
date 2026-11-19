@@ -404,6 +404,7 @@
 - E2.391 (qa-engineer): QA dos times de fluxos ativos.
 - E2.392 (security-engineer): segurança dos times de fluxos ativos.
 - E2.393 (tech-lead): delta do review do Expandir com 5 linhas.
+- E2.394 (qa-engineer): delta do QA do Expandir com 5 linhas.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1437,3 +1438,6 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:18: brief selado docs/briefs/110-ship-to-production-security-engineer-31.md 6206d32e376d17beaf022e247b31469b6fdbab3d5b401b45f7cdf4799bba78ad
 - 2026-11-19 20:19: brief selado docs/briefs/110-ship-to-production-tech-lead-116.md 3bb6e6b3834a25b92de7a42a07cb18a6d4b2a983dfff95604e8bde8df1e43412
 - 2026-11-19 20:19: fila735: Expandir em 1a731420. Portões: E2.390 review, E2.391 QA, E2.392 segurança dos times ativos (b2e11a94; a 0043 está livre); E2.393 delta do review do Expandir.
+- 2026-11-19 20:21: E2.391 QA dos times ativos aprovado em b2e11a94 (4 arquivos rc 0; mutantes da coleta mortos; os do SQL só o pg mata: A1 recomendado, conferir o pg no lote do assistente).
+- 2026-11-19 20:22: brief selado docs/briefs/110-ship-to-production-qa-engineer-66.md 194fdcd822b64c4ae9ae6500e53bc0c8be4391466d5e318c0058f38801e3f06b
+- 2026-11-19 20:22: E2.393 delta do review do Expandir aprovado em 1a731420 (LIMITE_LINHAS = 5 num ponto, COMP-13 conforme a spec; A5 recomendado: spec ainda diz '10 primeiras' na linha 28). E2.394 delta do QA disparado.
