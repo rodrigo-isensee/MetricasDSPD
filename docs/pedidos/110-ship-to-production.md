@@ -286,6 +286,11 @@
 - E2.273 (tech-lead): review da correção urgente do back (equipe pelo nome e setor).
 - E2.274 (qa-engineer): QA da correção urgente do back (equipe pelo nome e setor).
 - E2.275 (node-backend): volta 1 da correção das equipes, pacotes 0.3.0 e changelog (A1 da E2.273).
+- E2.276 (software-architect): desenho da P-110-36, nome no Apontamento da homologação só para a rede interna.
+- E2.277 (tech-lead): review do lote 1 do backlog (ADR 0035, ADR 0030, plano do K-174).
+- E2.278 (tech-lead): review do lote 5 do backlog (K-186, K-175, K-176).
+- E2.279 (qa-engineer): QA do lote 5 do backlog.
+- E2.280 (tech-lead): delta do review da correção das equipes (0.3.0 e changelog).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1019,3 +1024,12 @@ DECISÃO DO DONO (2026-11-19 08:19): P-110-36: nome da pessoa na aba Apontamento
 - 2026-11-19 08:28: E2.271 (tech-lead): levantamento das correções de 16/11 em diante em docs/engineering/110-correcoes-da-semana.md (24 itens). Não no ar: equipe pelo nome e equipes do setor (só branch), Acelerato com todos os setores e equipes (não começou; lote A2 do 098, coletor.ts:57 só 3 equipes), nome no Apontamento (guarda R7-4 em config.ts:68-70 recusa APONTAMENTO_NOMES=1 com APONTAMENTO_HOSTS; pede revisão das ADRs 0020 e 0018, guarda e segurança). Parcial: .gitignore sem *.pem, *.key, .pgpass, .netrc, .npmrc (106). Risco: front no ar com contratos 0.1.0 strict contra back 0.2.0.
 - 2026-11-19 08:28: E2.273 (tech-lead): review reprovado só pelo A1 (pacotes 0.3.0 e changelog); ordem: back na develop e homolog publica 0.3.0, front fixa 0.3.0, só então produção; lote 3 do backlog passa a 0.4.0. E2.274 (qa-engineer): QA aprovado, mutantes a1, a2, b, c mortos, a3 só morre no pg (teste pg escrito, sem rodar). E2.275 volta disparada.
 - 2026-11-19 08:28: 098 retomado: B1 (feature/098-b1-nomes-times, review e segurança aprovados em 18/11, QA esperava o T8) e A2 (recorte de todos os times) com worktrees pedidas (fila609).
+- 2026-11-19 08:32: E2.266 (node-backend): lote 3 feito sem commit em bl3 (K-374 sem consumidor removido, K-298 Marketing e Vendas com menos de 20 itens, hashes do mock regravados, pacotes em 0.3.0; testes mock 265 e metricas 1524 rc 0). Pela E2.273 a 0.3.0 é da correção das equipes: o lote 3 volta para 0.4.0 depois que a correção entrar na develop (merge da develop e troca de versão na mesma volta). Pendência do front: web/src/data/mock/nucleoMock.paridade.test.ts:183 e :191 com o hash antigo c2340ec0 e o test.skip do CA-6.
+- 2026-11-19 08:42: brief selado docs/briefs/110-ship-to-production-software-architect-21.md 56aac7b6773cd048e2156fbccb37f301c90a91690daea497d73108c86bf6b32e
+- 2026-11-19 08:42: brief selado docs/briefs/110-ship-to-production-software-architect-21.md 2525a307f3bc0132ebfb14d76d1f42fef0b58b0e5afee883159320e90de81f87
+- 2026-11-19 08:43: Dono (08:40): a publicação agora roda sozinha a cada push na homolog (DevOps ligou). Consequência: cada promoção para a homolog publica e põe no ar; a ordem da correção das equipes (back 0.3.0 publica os pacotes, depois o front fixado em 0.3.0) vale na homolog, com a janela curta aceita na E2.273.
+- 2026-11-19 08:43: E2.276 (software-architect): desenho da P-110-36 disparado, escrevendo docs/architecture/110-p110-36-nomes-homolog.md no repositório principal.
+- 2026-11-19 08:45: brief selado docs/briefs/110-ship-to-production-tech-lead-89.md cfbec76ceae285fc0cb7b47e633e382c3bf3b297dc9098ab1a314c707a42ef84
+- 2026-11-19 08:45: brief selado docs/briefs/110-ship-to-production-tech-lead-90.md fdc9defe9d5ac8c17238cbcdbc8791a0eb02687595a0dbd8be1ba5ac85a3bb31
+- 2026-11-19 08:46: brief selado docs/briefs/110-ship-to-production-qa-engineer-46.md 38ad360da298308654359d1f2c960d8499acc21915932ef6e6d81bb5855c748b
+- 2026-11-19 08:46: brief selado docs/briefs/110-ship-to-production-tech-lead-91.md e514f060479ad202ef16361986f6a74634918789c6719450b840aba74851a75f
