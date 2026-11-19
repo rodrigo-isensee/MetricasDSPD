@@ -159,6 +159,7 @@
 - E2.146 (devops-engineer): K-423, SuccessExitStatus=143 nas units de coleta e referências de deploy/systemd (e, se cabível, 3 como sucesso), com parecer de devops.
 - E2.147 (node-backend): lote 5b, servidor compilado na imagem, seguindo a prova docs/architecture/110-lote5b-prova.md: tsconfig de build do server, migrações compiladas, DIR_MIGRACOES por variável, build dos pacotes com o coletor, scripts de build, .gitignore de dist; sem mexer no Dockerfile (o devops troca o CMD depois).
 - E2.148 (node-backend): fatia F7 do lote 3: scripts preparar:versao e ref:sync-tudo no server/package.json e o atalho na raiz, como em docs/architecture/110-lote3-jobs.md.
+- E2.149 (agile-coach): retrospectiva parcial do 110 (18/11, tarde e noite), enquanto o GitDev está fora: fluxo, retrabalho e erros que se repetiram, com ações; não fecha o pedido.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -537,3 +538,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 21:27: 2026-11-18 21:27 E2.148: F7 sem commit (scripts preparar:versao e ref:sync-tudo no server, atalho na raiz; ref:sync-tudo inválido sai 2). Achado para a F1: preparar-versao.ts não recusa argumento (roda os passos e sai 1 sem PG_REF_URL); entra na volta da F1 depois do review. fila479: commit local.
 - 2026-11-18 21:27: 2026-11-18 21:27 fila479: F7 commitada local a7afc745. Tudo do 110 commitado localmente; esperando o GitDev para push, portões e merges.
 - 2026-11-18 21:41: 2026-11-18 21:41 GitDev ainda fora às 21:41 (SSH 2244 sem rota, API 403); o assistente testa a cada minuto e faz os pushes armados quando voltar.
+- 2026-11-18 21:56: brief selado docs/briefs/110-ship-to-production-agile-coach-1.md 6bd67af71d4ccb8cc308c3e8d0f1b2aa90b7af5e45dcdd83296d26367b5d27ce
