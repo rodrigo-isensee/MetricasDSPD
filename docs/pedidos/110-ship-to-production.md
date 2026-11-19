@@ -228,6 +228,9 @@
 - E2.215 (qa-engineer): K-428, reporter html do Playwright do front sai rc 1 depois de caso verde.
 - E2.216 (node-backend): volta do porte do T15: versão 0.2.0-rc.1 nos três pacotes (decisão técnica E2.214).
 - E2.217 (tech-lead): review do K-428 no front (Playwright em versão exata).
+- E2.218 (node-backend): K-429, teste de versão única nos três pacotes.
+- E2.219 (software-architect): ADR 0034 com a exceção da 0.1.0 e o mecanismo de publicação da E2.214.
+- E2.220 (qa-engineer): K-430, Playwright na mesma versão de patch e guarda no pronto do e2e do front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -773,3 +776,6 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:10: brief selado docs/briefs/110-ship-to-production-tech-lead-70.md 8309f6f49e70d57e69d15a9706694d6fd901702b20728549499dda2a15d8f31b
 - 2026-11-19 00:10: fila533: o rc 1 da fila532 era grep sem casar (No tests found); refeito no head c10058c2 com o reporter do config: COMP-01 8 verdes, rc 0, sem TypeError. Review E2.217.
 - 2026-11-19 00:12: E2.217: review do K-428 aprovado no c10058c2 do front (versão exata é a correção certa; subir o override trocaria o core e o navegador; recomendados A1 alinhar o patch do core 1.64.0 com o 1.64.1, A2 guarda no pronto do e2e contra versões diferentes no lock: viram o cartão K-430). fila534: merge depois do K-417; promoção do front com K-413, K-416, K-417 e K-428.
+- 2026-11-19 00:17: brief selado docs/briefs/110-ship-to-production-node-backend-46.md 4fbb4e4722830fa72082a8a1b82be43a6e172f72f7bf4de5b0a471ef8d600775
+- 2026-11-19 00:17: brief selado docs/briefs/110-ship-to-production-software-architect-17.md 50a89f80bcd7a4bf6f5bc0e44e139a9efe83362d0a451a984b2b7e1f2fc10cef
+- 2026-11-19 00:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-40.md 0ce8a2a7b4baaae054eb5ff1b5ce91f1ce635018985cbc2ff5f4cdde32ff4416
