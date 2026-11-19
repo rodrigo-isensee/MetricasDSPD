@@ -403,6 +403,7 @@
 - E2.390 (tech-lead): review dos times de fluxos ativos.
 - E2.391 (qa-engineer): QA dos times de fluxos ativos.
 - E2.392 (security-engineer): segurança dos times de fluxos ativos.
+- E2.393 (tech-lead): delta do review do Expandir com 5 linhas.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1434,3 +1435,5 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:18: brief selado docs/briefs/110-ship-to-production-tech-lead-115.md 58a1f91b6a625d38656ee51460fe894b4d9c5a787fe40c7e28ce668501f505e8
 - 2026-11-19 20:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-65.md 146021b43faba2fb03800290987e08cf7efa7ead649bcdca059432b1726c1b3a
 - 2026-11-19 20:18: brief selado docs/briefs/110-ship-to-production-security-engineer-31.md 6206d32e376d17beaf022e247b31469b6fdbab3d5b401b45f7cdf4799bba78ad
+- 2026-11-19 20:19: brief selado docs/briefs/110-ship-to-production-tech-lead-116.md 3bb6e6b3834a25b92de7a42a07cb18a6d4b2a983dfff95604e8bde8df1e43412
+- 2026-11-19 20:19: fila735: Expandir em 1a731420. Portões: E2.390 review, E2.391 QA, E2.392 segurança dos times ativos (b2e11a94; a 0043 está livre); E2.393 delta do review do Expandir.
