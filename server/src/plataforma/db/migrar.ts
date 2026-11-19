@@ -5,7 +5,8 @@ import { gerarGrants, PAPEIS, type Catalogo } from './grants.js';
 import { montarEsquemas, type Esquemas } from './esquemas.js';
 import type { Consultavel } from './pool.js';
 
-export const DIR_MIGRACOES = fileURLToPath(new URL('../../../migrations', import.meta.url));
+/** Pasta das migrações: `server/migrations` (`.ts`, via tsx) por padrão; a imagem compilada aponta `DIR_MIGRACOES` para `server/dist-migrations` (`.js`). Vazia vale como ausente (nunca o diretório corrente). */
+export const DIR_MIGRACOES = (process.env.DIR_MIGRACOES || undefined) ?? fileURLToPath(new URL('../../../migrations', import.meta.url));
 /** Migração nunca espera mais que isto por um lock (outro DDL ou sessão presa): falha e o operador decide. */
 export const LOCK_TIMEOUT_MIGRADOR = '5s';
 export type Direcao = 'up' | 'down';

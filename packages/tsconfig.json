@@ -6,5 +6,5 @@
     "allowJs": true,
     "checkJs": true
   },
-  "include": ["empacotar.mjs", "provar-empacotado.mjs"]
+  "include": ["empacotar.mjs", "provar-empacotado.mjs", "build-imagem.mjs"]
 }

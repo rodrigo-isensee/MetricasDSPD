@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-migrations/
 build/
 coverage/
 .env
@@ -33,3 +34,6 @@ e2e/evidencias-local/
 
 # Saida do comando de consultas de leitura (098 e 099): fica fora do repositorio
 consultas-098-099-*.txt
+
+# Pacotes gerados por empacotamento
+*.tgz
