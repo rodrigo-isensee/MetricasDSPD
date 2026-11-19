@@ -50,6 +50,7 @@
 - E1.35 (software-architect): A1 documentos: ADR 0031, support-team, linguagem ubíqua e acelerato-listas.
 - E1.36 (node-backend): volta do review do vocabulário (A2, A4, A5; A1 resolvido pelo dono).
 - E1.37 (node-backend): volta do QA do vocabulário (contagem de 169 categorias).
+- E1.38 (qa-engineer): delta do QA do vocabulário.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -154,3 +155,5 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-19 17:59: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-5.md ce12ec1d2ac618042af1fa45ab5adaeb8fc2c1792de883b37f9468ba8fd370a5
 - 2026-11-19 18:03: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-13.md 06cf4360a4a0f8417b97327f934e1af0719d6ae850184b0315bc1d28c10cc57e
 - 2026-11-19 18:03: E1.34 QA do vocabulário reprovado por A1 (dominio-acelerato.test espera 164 categorias, arquivo tem 169) e A2 (acelerato-listas.md diz 164); mutantes a a e mortos; os outros 5 arquivos rc 0. E1.37 volta.
+- 2026-11-19 18:04: E1.37: contagem 169 no teste e na lista; dominio-acelerato 36, real 22, qa 3 rc 0. fila710: commits; depois delta do QA.
+- 2026-11-19 18:07: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-6.md 70be3d895deea3f6099e03f7f8ade82ba232543619f9af85963a8b93e43bec6a
