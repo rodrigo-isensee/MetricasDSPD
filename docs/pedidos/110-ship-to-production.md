@@ -256,6 +256,7 @@
 - E2.243 (tech-lead): delta do review do 5c.
 - E2.244 (security-engineer): delta da segurança do 5c.
 - E2.245 (node-backend): volta do 5c: teste da ordem de partida do APM no modo compilado; conferir que api, worker e coleta carregam a partida.
+- E2.246 (node-backend): volta do 5c: cobertura do server de volta a 100%.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -901,3 +902,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 04:27: E2.243: delta do review do 5c aprovado no 1fae94f4 (A1 a A4 resolvidos; filtro dos passos opcionais num lugar só; nada de produção grava na imagem). Lote 5c aprovado nos portões. fila572: merge, docker build e promoção do back.
 - 2026-11-19 04:38: brief selado docs/briefs/110-ship-to-production-node-backend-56.md ab27339a8e6cce0035e1774bb002f857b90388d447bfbdf194931280e59cf813
 - 2026-11-19 04:39: fila572: 5c não mesclado: apm-partida.test.ts esperava o comando antigo com tsx. E2.245: teste atualizado para o modo compilado (5 verdes); api, worker de homologação e coleta de produção carregam a partida compilada antes da entrada; o compose de desenvolvimento já não carregava a partida no worker e na coleta antes do 5c (nota para o devops, sem bloqueio). fila573: commit e de volta à fila.
+- 2026-11-19 04:49: brief selado docs/briefs/110-ship-to-production-node-backend-57.md fcd3fe98baddd6222b6dd404ec09f09aa2d914016127af39d5cb9a8d74232d38
+- 2026-11-19 04:53: fila573: 5c não mesclado de novo: cobertura do server 99.98% (o padrão do verificador de passosPresentes nunca rodava). E2.246: teste de comportamento sem verificador (opcional com arquivo fica, sem arquivo sai, obrigatório fica); cobertura 100%, rc 0. fila574: commit e de volta à fila.
