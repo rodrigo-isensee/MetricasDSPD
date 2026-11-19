@@ -361,6 +361,7 @@
 - E2.348 (react-frontend): teste do uso das dicas de previsão (A1 do QA dos termos).
 - E2.349 (node-backend): O22 carga do passado B7c e cartão B8 com P2 e P3 do dono.
 - E2.350 (qa-engineer): delta do QA dos termos (testes da previsão e Enter).
+- E2.351 (react-frontend): termos, pronto (Ajuda CA-4) e e2e COMP-13 vermelhos.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1278,3 +1279,5 @@ DECISÃO DO DONO (2026-11-19 16:08): O22 P4: cards do tipo Bug interno ficam for
 - 2026-11-19 15:56: E2.347 plano da 0.4.0: entram K-215 back, lote 3 (se aprovado a tempo) e a Visão geral, nessa ordem; troca de versão num commit só no topo da fix/110-visao-geral-real; nenhuma promoção do back entre o merge do K-215 e a 0.4.0; back antes do front (resultadoVisaoGeral não é estrito); web/ do back congelado; termos no front antes, depois fix/110-visao-geral-front em 0.4.0. O14 vai para a 0.5.0. fila680.
 - 2026-11-19 15:57: E2.348: previsao-termos.test.tsx (T6 e E5 com termos de previsão; mutação derruba os 2) e Enter na TermoDica; typecheck rc 0. fila681: commit, pronto e e2e; delta do QA no head novo.
 - 2026-11-19 16:02: brief selado docs/briefs/110-ship-to-production-node-backend-79.md f36b1cced54af9386fd0d40064e1a8a53a9627d890beca84a97e0e2ceb72089e
+- 2026-11-19 16:12: brief selado docs/briefs/110-ship-to-production-react-frontend-26.md 1c7ea0e918bb71b29062bb07965afacdc02349344cf5c5f365dec6de8d45c089
+- 2026-11-19 16:12: fila681: termos em 877bcd1e; pronto do web rc 1 (preferencias.test CA-4: dia útil na Ajuda) e e2e COMP-13 ('Leia junto') rc 1. E2.351 corrige; o delta do QA E2.350 fica para o head da volta.
