@@ -202,6 +202,13 @@
 - E2.189 (qa-engineer): delta do QA da F2 no mesmo head.
 - E2.190 (tech-lead): plano de porte do backlog de antes da migração ao GitDev (O-110-35), só leitura: o que já está na develop, o que vai ao repositório do front, deltas entre aprovado e GitDev, conflitos e revalidações.
 - E2.191 (software-architect): K-427, 1º marcador da R7-4 na ADR 0020 diz que a guarda lê APONTAMENTO_HOSTS (A5 da segurança).
+- E2.192 (tech-lead): review da correção da R7-4 na ADR 0020 (K-427).
+- E2.193 (tech-lead): review dos recomendados do lote 5a (branch fix/110-lote5a-recomendados).
+- E2.194 (security-engineer): segurança dos recomendados do lote 5a no mesmo head.
+- E2.195 (tech-lead): review do porte do K-413 ao front (feat/k413-slugs).
+- E2.196 (qa-engineer): QA do porte do K-413 no front.
+- E2.197 (tech-lead): review do porte do K-416 ao front.
+- E2.198 (qa-engineer): QA do porte do K-416 no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -672,3 +679,14 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 23:00: brief selado docs/briefs/110-ship-to-production-tech-lead-57.md 1bd6cb408229433fbb4bfe5bdf25dfc0675f328e2d1f289bef562b2bc3f9bca9
 - 2026-11-18 23:00: brief selado docs/briefs/110-ship-to-production-qa-engineer-28.md 830bf4348f341d7653a6c14ab8ae479945f895aa7e621b61f13cf05eb96c59d8
 - 2026-11-18 23:01: fila499: worktrees 110-l5a2 (fix/110-lote5a-recomendados, 625b5a13) e 110-k427adr (docs/110-k427-adr-r7-4, f80224a2) criadas e enviadas; E2.179 (devops) e E2.191 (arquiteto) disparados. E2.190 plano de porte do backlog com o tech-lead. fila498: volta da F2 commitada, pg rc 0, F2 = 27e62a35; deltas E2.188 e E2.189.
+- 2026-11-18 23:01: E2.191: 1º marcador da R7-4 na ADR 0020 corrigido sem commit (guarda lê APONTAMENTO_HOSTS e recusa APONTAMENTO_NOMES=1 com ela definida; vazia conta como ausente, conferido em config.ts:69); o arquiteto não tem shell, o Jarvis rodou forge-check docs na worktree: rc 0. fila500: commit e push; review E2.192.
+- 2026-11-18 23:01: fila-gitdev 23:01: systemd mesclado na develop pelo MR !23 (squash), develop = 9f5076a8; pipeline failed sem jobs (P-110-18), pronto rc 0, pg 362 verdes. K-423 systemd na develop.
+- 2026-11-18 23:01: E2.179: recomendados do 5a sem commit (.dockerignore tira packages/**/*.test.ts e vitest.config.ts; comentário do digest no Dockerfile; ecossistema docker no dependabot.yml, que é configuração do GitHub e não roda no GitDev: o review decide se fica); parecer de devops aprovado, forge-check docs rc 0. fila501: commit e push; review e segurança depois.
+- 2026-11-18 23:02: brief selado docs/briefs/110-ship-to-production-tech-lead-58.md b371f49422dd47e72bb55d2cb664d0eb9ba27685e9f70fbaf4d48432f32c54b3
+- 2026-11-18 23:03: brief selado docs/briefs/110-ship-to-production-security-engineer-26.md 9f6cc16dad9b19014bca6677a40b888478738955f09bcbca3092f8823cf27df8
+- 2026-11-18 23:04: brief selado docs/briefs/110-ship-to-production-tech-lead-59.md 02d6a69f636174b2bb8f2d9041ce13eed9a3cdc6208cce025218b2963b024167
+- 2026-11-18 23:06: brief selado docs/briefs/110-ship-to-production-tech-lead-62.md 75340aa2f6cd02e1090412d93f8f38e7cdbd146ef5ed643a0cb414ce99918690
+- 2026-11-18 23:06: brief selado docs/briefs/110-ship-to-production-qa-engineer-31.md 9a613d55bd6ad57d93e270de5919a2c78377eaa924dee1a9b0d37caa1790c483
+- 2026-11-18 23:06: E2.192: review da correção da R7-4 na ADR 0020 aprovado no 0aa1fdf5 (texto confere com config.ts:63-70 e 33-34; sem achado). K-427 ADR pronto para a develop.
+- 2026-11-18 23:06: E2.193: review dos recomendados do 5a reprovado no 45aeb414 por A1: o comentário do Dockerfile promete atualização pelo Dependabot, que não roda no GitDev (P-110-9; 110-gitdev-normalizar.md:29 marca o dependabot.yml para REMOVER); recomendados A2 tirar o bloco docker do dependabot.yml e virar nota, A3 testing.ts de metricas ainda entra na imagem. Erro meu no brief E2.179 (pedi o dependabot sem cruzar com a normalização): vai ao aprendizado. Volta do devops depois do parecer de segurança E2.194.
+- 2026-11-18 23:06: fila503: F7 com F1 e F2 aprovadas mescladas, typecheck rc 0, F7 = 72042e31; review E2.165 e QA E2.166. fila502: K-413 portado ao front (feat/k413-slugs = 1372a1aa) e K-416 (fix/k416-alvo-toque = e1e31d0a), aplicados limpos; fila504 pede o fetch do front no repositório principal para os portões E2.195 a E2.198.
