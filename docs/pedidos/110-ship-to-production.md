@@ -164,6 +164,24 @@
 - E2.151 (qa-engineer): QA da F0 no mesmo head.
 - E2.152 (security-engineer): segurança da F0 no mesmo head (delta de plataforma/apm.ts com descarregarApm).
 - E2.153 (tech-lead): review do ajuste dos timers da VM (fix/110-systemd-143, 4e45d74c).
+- E2.154 (devops-engineer): volta do systemd: formato do A2 do parecer docs/devops/110-systemd-143.md (arquivo:linha), commit do parecer no head, e a linha 19 de docs/devops/110-crons-coleta.md em dia com as 4 units e o smoke (A1, A2 do review).
+- E2.155 (devops-engineer): volta do lote 5a: linha A2 do parecer para Detalhes, commit do parecer no head, .dockerignore com **/.env, packages/*/tests e o código de web, e2e e tools fora do contexto (manifestos ficam).
+- E2.156 (node-backend): volta da F0 com os recomendados do review e da segurança: agregador espera o filho no sinal (o pai não sai 143 com o filho vivo; SIGKILL do filho no teto), filho morto por sinal não repassado não vira 143, flush do APM com teto próprio de 2 s, teste do finally que prove algo, nome da entrada validado.
+- E2.157 (tech-lead): review da F2 (feature/110-l3-f2-ref-sync-tudo, d2f2c003).
+- E2.158 (qa-engineer): QA da F2 no mesmo head.
+- E2.159 (tech-lead): review da F3 (feature/110-l3-f3-coleta-bm, 17770328).
+- E2.160 (qa-engineer): QA da F3 no mesmo head.
+- E2.161 (security-engineer): segurança da F3 no mesmo head.
+- E2.162 (tech-lead): review da F4 (feature/110-l3-f4-acelerato, ece91f7c).
+- E2.163 (qa-engineer): QA da F4 no mesmo head.
+- E2.164 (security-engineer): segurança da F4 no mesmo head.
+- E2.165 (tech-lead): review da F7 (feature/110-l3-f7-scripts, a7afc745).
+- E2.166 (qa-engineer): QA da F7 no mesmo head.
+- E2.167 (tech-lead): review do lote 5b (feature/110-lote5b-compilar, 77856461).
+- E2.168 (qa-engineer): QA do lote 5b no mesmo head.
+- E2.169 (security-engineer): segurança do lote 5b no mesmo head.
+- E2.170 (node-backend): volta da F1: F0 nova mesclada, vm-preparar e preparar-versao no padrão do agregador que espera o filho, preparar-versao recusa argumento e --help com saída 2 e uso, com teste.
+- E2.171 (node-backend): volta da F2: F0 nova mesclada, ref-sync-tudo no padrão do agregador que espera o filho, com teste.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -559,3 +577,19 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:12: 2026-11-18 22:12 E2.151: QA da F0 aprovado no d2cad49e (job 17, apm 12; mutante do 143 morre). Faltam review e segurança da F0.
 - 2026-11-18 22:12: 2026-11-18 22:12 E2.132: QA estático do lote 5a aprovado no 0dfb92cc (healthcheck em /health/live, serviços sem HTTP desligados, nada do runtime fora da imagem; roteiro de CI em 7 passos; A1 openapi.json fora da imagem e A2 packages/*/tests na imagem, recomendados). O forge-check docs recusa a marca (resolvido, E2.130) do A2 em docs/devops/110-lote5a.md: o devops corrige o formato depois dos portões.
 - 2026-11-18 22:12: 2026-11-18 22:12 E2.133: segurança do lote 5a aprovada no 0dfb92cc (sem root, cópia seletiva sem .env/.git/testes do server, sem segredo de build, healthcheck sem shell; recomendados A1 digest, A2 .dockerignore com **/.env, A3 packages/*/tests na imagem). Falta o review do 5a; depois uma volta curta do devops com o formato do A2 do parecer e os recomendados A2/A3.
+- 2026-11-18 22:16: fila482: rc 1 era o pre-push (lint e typecheck) sob carga de 10 envios simultâneos; refeitos um por vez, sem --no-verify: F1 61cc2a2f, F2 d2f2c003, F3 17770328, F4 ece91f7c, F7 a7afc745, 5b 77856461 no remoto.
+- 2026-11-18 22:16: E2.152: segurança da F0 aprovada no d2cad49e (descarregarApm sai antes do import sem ELASTIC_APM_SERVER_URL; spawn sem shell; log de sinal sem dado; A1 recomendado: validar o nome da entrada só com letras minúsculas, dígitos e hífen). Nota ao tech-lead: o timer do SIGKILL do filho morre com o pai em 2 s.
+- 2026-11-18 22:16: E2.153: review do systemd reprovado só por formato (A4: A2 do parecer de devops sem arquivo:linha, forge-check docs rc 1); config correta, manter o 3 como falha aprovado; recomendados A1 smoke só depois do lote 3 na VM (hoje sai 137), A2 smoke confere o container parado, A3 docs/devops/110-crons-coleta.md linha 19 desatualizada. E2.154 devops corrige.
+- 2026-11-18 22:16: E2.131: review do lote 5a reprovado só por formato (A1: linha A2 resolvido E2.130 do parecer de devops fora do formato); código correto; recomendados A2 commit do parecer de devops no head, A3 digest, A4 .dockerignore com web, e2e e tools só pelos manifestos. E2.155 devops corrige junto dos recomendados da segurança.
+- 2026-11-18 22:17: brief selado docs/briefs/110-ship-to-production-devops-engineer-26.md 80563c79484b3c66441d264cd05f7f60b59a1c31c1dda47f7ccadc5349ca9de8
+- 2026-11-18 22:17: brief selado docs/briefs/110-ship-to-production-devops-engineer-27.md e0384f964bf5ca63390546a442ab474c7a96b4bf20e7a9905f22940beebae697
+- 2026-11-18 22:17: brief selado docs/briefs/110-ship-to-production-node-backend-39.md a406f0252b09dfa26b172152540068d8178b88d42e112e562bf1829ec92f0854
+- 2026-11-18 22:18: brief selado docs/briefs/110-ship-to-production-tech-lead-38.md ad1155d6e8682953d85af2f62495c67aa86fff12e152acadea76eca1c7fb7bb0
+- 2026-11-18 22:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-22.md 99bca1ed4dabd016cd6b57087bd76fd96b65135a56de50f7119a107a80e662c0
+- 2026-11-18 22:19: brief selado docs/briefs/110-ship-to-production-security-engineer-16.md c78996d954bee2360b1b4dca9e22b8fdcfe7a70582e033ed25602caed014567c
+- 2026-11-18 22:19: brief selado docs/briefs/110-ship-to-production-tech-lead-39.md 592bc17d7ef7a3086c5b6072e00be15cd12ff6f37d67604339ff4df7ddb77ef0
+- 2026-11-18 22:19: brief selado docs/briefs/110-ship-to-production-qa-engineer-23.md e6656d76bd7bb1054cbb556b1ea3b0fea37cc8a9d8ecce22d72da4653dd7f14c
+- 2026-11-18 22:19: brief selado docs/briefs/110-ship-to-production-security-engineer-17.md 100f9a737a0d518e2b5a166ba6a5d99693602fbb33ee269d5b4678705edc7d5a
+- 2026-11-18 22:19: brief selado docs/briefs/110-ship-to-production-tech-lead-40.md 69999334645df9eede7628294c6b2b1be8e3d801f3cf9bdb76c5bff3e4fbfbd2
+- 2026-11-18 22:19: brief selado docs/briefs/110-ship-to-production-qa-engineer-24.md 3f6bfdf652ec5d85cf45ddfcf2bb3614251b47ca9cf91d87ed2ea148798cee78
+- 2026-11-18 22:19: brief selado docs/briefs/110-ship-to-production-security-engineer-18.md 2d70682fa3dba87d1adf21389d624f327654aab47c01303bc35222f747fa7e1d
