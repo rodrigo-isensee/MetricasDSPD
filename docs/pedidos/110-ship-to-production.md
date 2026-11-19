@@ -245,6 +245,8 @@
 - E2.232 (node-backend): F1: conferir e isolar o pg do preparar-versao.
 - E2.233 (node-backend): F2: conferir e isolar o pg do ref-sync-tudo.
 - E2.234 (tech-lead): delta do review do 5b depois de trazer a develop (migrar.ts com a F1).
+- E2.235 (devops-engineer): lote 5c: server/Dockerfile com estágio de build por tsc, imagem só com dist e dependências de produção, CMD e commands dos compose sem tsx.
+- E2.236 (node-backend): volta do 5b: packages/build-imagem.mjs no include do packages/tsconfig.json (lint).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -858,3 +860,7 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 03:29: Promoção do back develop -> homolog: MR !44 mesclado (660fefef, 2 commits: F7); develop mantida em 2547e14e. Lote 3 inteiro na homolog.
 - 2026-11-19 03:29: brief selado docs/briefs/110-ship-to-production-tech-lead-76.md 704e042f072593b319d7a03a3f457f3858ecc5d023fe6f98d646b294e0853e94
 - 2026-11-19 03:29: fila496/5b: develop trazida no 5b; conflitos de .dockerignore, Dockerfile e parecer do 5a com a develop; migrar.ts resolvido como o review indicou (recusa de argumento antes, try/catch da F1 depois); typecheck rc 0, migrar 5 verdes; 5b = 61e72d24, sem MR. E2.234 delta do review.
+- 2026-11-19 03:31: E2.234: delta do review do 5b aprovado no 61e72d24 (migrar.ts só ganha o guarda do 5b antes de carregar a configuração, try/catch da F1 igual; Dockerfile, .dockerignore e parecer do 5a iguais à develop; 18 arquivos, todos do 5b). fila567: merge, docker build na develop e promoção do back.
+- 2026-11-19 03:35: Lote 5 pendente depois do 5b: item 2 do desenho do lote 5 (110-lote5-imagem, linha 113): server/Dockerfile com estágio de build por tsc, imagem final só com dist e dependências de produção, CMD e commands dos compose sem tsx (linha 83), com a prova da linha 126. fila568: worktree 110-l5c depois do merge do 5b; E2.235 ao devops.
+- 2026-11-19 03:37: brief selado docs/briefs/110-ship-to-production-node-backend-52.md ac3f30dade14463e1e949f88754f37e15127083a69e0a0d0e3b258331bb620a0
+- 2026-11-19 03:37: fila567: 5b não mesclado: pg 372 verdes, mas o lint do pronto falhou: packages/build-imagem.mjs fora do project service (a develop trouxe packages/tsconfig.json com include só de empacotar.mjs e provar-empacotado.mjs). E2.236 volta ao node-backend.
