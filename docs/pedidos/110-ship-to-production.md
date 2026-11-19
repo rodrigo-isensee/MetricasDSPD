@@ -409,6 +409,7 @@
 - E2.396 (node-backend): volta única dos times de fluxos ativos (review A1 a A4).
 - E2.397 (tech-lead): delta do review dos times de fluxos ativos.
 - E2.398 (node-backend): O14 agrupado pela Origem da demanda (campo 49).
+- E2.399 (react-frontend): conflito do Expandir com os termos na develop do front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1460,3 +1461,6 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 20:45: brief selado docs/briefs/110-ship-to-production-node-backend-89.md 81d51d982800b100f9706d16c5d0b3cc2729ab5be673b7f38df709dab02e410d
 - 2026-11-19 20:46: Dono 20:45: O14 por Origem da demanda (A); E2.398 disparado. forge/upgrade-0.47.9: push barrado pelo pre-push.local (prettier acusa 2399 arquivos); parada até amanhã para o tech-lead (fila740).
 - 2026-11-19 20:48: Termos autoexplicativos publicados na homologação (front, pipeline 192432, deploy 20:47, homolog dcdd877c): P50, P85 e P95 com legenda nos gráficos, dicas, como ler a métrica e glossário na Ajuda.
+- 2026-11-19 20:49: fila678: worktree visao-geral-front (fix/110-visao-geral-front, d0a5028, já com os termos). A tela da Visão geral espera os contratos 0.4.0 publicados (semDadoReal) para tipar; o porte começa depois da 0.4.0 (plano E2.347).
+- 2026-11-19 20:50: fila722: Expandir em conflito com a develop do front depois dos termos (TabelaDados.tsx, CartaoT7.tsx). fila741: o assistente deixa o merge com marcadores e um react-frontend resolve; E8 A1 passa na frente.
+- 2026-11-19 20:51: brief selado docs/briefs/110-ship-to-production-react-frontend-38.md 75c59ba226076d5892818bd6842c16da8d89f38fb1d3b7f3bb794339f507a11d
