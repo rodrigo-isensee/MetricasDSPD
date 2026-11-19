@@ -752,3 +752,6 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-18 23:52: brief selado docs/briefs/110-ship-to-production-tech-lead-69.md 5c777573cbb5d7a01dd1c2e86beb7d1b6eb384e15d8379b882665b0f1e9227c1
 - 2026-11-18 23:52: brief selado docs/briefs/110-ship-to-production-qa-engineer-38.md 6bb543ea821d14ce495fb548a84d3233cded49105801ee990fc9fae9a8638258
 - 2026-11-18 23:52: brief selado docs/briefs/110-ship-to-production-ux-designer-1.md 1f620767470c37be0942633075ce17decf3e66210d918cb32ac2f6242f4b8505
+- 2026-11-18 23:53: E2.213: revisão de UX da frase da média no T15 sem achado (média só junto de P50 e P85; abaixo de 20 só a contagem; oQueE do T15 igual ao texto proposto no K-415); o agente não tem shell, o Jarvis conferiu o head 8cde67ab e o forge-check docs não acusa o parecer de UX.
+- 2026-11-18 23:54: E2.211: review do porte do K-412/K-414/K-415 aprovado no 8cde67ab, sem achados (parte portada idêntica ao aprovado; só as 10 linhas novas de A2/A3 diferem; A3 em previsao.tsx:279 só com status ok). Falta o QA E2.212.
+- 2026-11-18 23:55: E2.212: QA do porte do K-412/K-414/K-415 aprovado no 8cde67ab (t15-tamanho-sprints 3, notas 3, catálogo 6 verdes; A1, A2 e A3 do E2.205 fechados; mutante do A3 morre). Aprovado nos três portões. fila527: pareceres; merge logo depois do T15, que espera o dono.
