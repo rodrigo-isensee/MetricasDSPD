@@ -37,6 +37,8 @@
 - E1.22 (security-engineer): segurança do A2.
 - E1.23 (node-backend): diagnóstico do fora-do-recorte na coleta da homologação depois do A2.
 - E1.24 (node-backend): rótulos do recorte iguais ao texto da origem e erro fora-do-recorte com o campo.
+- E1.25 (tech-lead): review dos rótulos da origem.
+- E1.26 (qa-engineer): QA dos rótulos da origem.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -101,3 +103,5 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-19 09:52: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-3.md 97981e4214d9fdb3a857acd17abeff9ebacbc0eadb439cee8c55fe8fca44884a
 - 2026-11-19 13:57: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-8.md 92f1b58dabe939e40d99ad1badd70dcb1d01635e2b1bd2250a03fd7768e3124d
 - 2026-11-19 14:05: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-9.md 8736a9997951d314dae461dee34a10b0dff39dcb9076399871e90511fd37a56b
+- 2026-11-19 14:10: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-6.md d050985216573fa30a5af33d3aa4b3e2de47d37f55b1117aee47fa7974aacbd9
+- 2026-11-19 14:10: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-4.md aac7463b975e3cef3e5a4ff71a06ad485ec6d9b9875de650c1d451f32d4eff0c
