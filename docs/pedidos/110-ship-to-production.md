@@ -302,6 +302,7 @@
 - E2.289 (react-frontend): volta do Expandir pela P-110-41 (botão do cartão inteiro fica, gráficos grandes abrem recolhidos).
 - E2.290 (software-architect): consulta das colunas do Acelerato (P-110-46), conferência dos campos do BusinessMap (P-110-47) e opções do O22 (P-110-49).
 - E2.291 (node-backend): K-342, os 6 setores fechados no código (P-110-50).
+- E2.292 (qa-engineer): volta do teste pg da correção das equipes (arranjo contra ck_ref_time_workflow_time).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -392,6 +393,7 @@ DECISÃO DO DONO (2026-11-19 09:37): P-110-47 (Q5 da E2.288, O14, O12, O8 por ta
 DECISÃO DO DONO (2026-11-19 09:38): P-110-48 (Q6 da E2.288, O27): recoleta completa dos bugs do BusinessMap; A autorizada na homologação fora do horário da coleta e depois na produção (recomendado), B esperar → "A" · atributos: confere=seguro; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 09:38): P-110-49 (Q7 da E2.288, O22 primeiro toque): A o arquiteto desenha as opções de fonte (primeiro movimento, comentário, atribuição depois da criação) e o dono escolhe antes do código (recomendado), B sem dado real por ora → "A" · atributos: confere=seguro; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 09:39): P-110-50 (Q8 da E2.288, K-342): fechar a lista dos 6 setores no código (setor novo exige mudança de código; protege a cascata setor para equipe), A sim (recomendado), B manter aberta pelo dicionário → "A" · atributos: confere=seguro; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da homologação; A seguir sem o DevOps com o nome desligado até o teste S-B e S-B2 (recomendado), B ligar o nome sem esse teste, risco apresentado ao dono e aceito por ele: se a VPN ou a borda trocarem o IP de origem, todo usuário da VPN vê nomes e horas; sistema só acessível pela VPN (P-110-43) → "B" · atributos: confere=rapido; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1089,3 +1091,7 @@ DECISÃO DO DONO (2026-11-19 09:39): P-110-50 (Q8 da E2.288, K-342): fechar a li
 - 2026-11-19 09:40: brief selado docs/briefs/110-ship-to-production-software-architect-23.md b52f5c842a2976a2b59f532d42bae31ca43f44cf1ee246661b013d52dd986436
 - 2026-11-19 09:40: brief selado docs/briefs/110-ship-to-production-software-architect-23.md 7eff28f21dd792af99ead79b3e3530853fe7df8d2d4f44af322f560fa562ce72
 - 2026-11-19 09:41: brief selado docs/briefs/110-ship-to-production-node-backend-67.md 1dd93693fc25ecf0c3132f84c176ab9c25a8517b6af7c15be3f92aadc327ecf6
+- 2026-11-19 09:47: E2.290 (software-architect): desenho em docs/architecture/110-consultas-e-o22.md: ac:apoio-colunas a escrever (INFORMATION_SCHEMA, só nomes e tipos); campo 49 do O14 ligado, falta o O14 no mapa real (origem.ts:184); O12 ligado, depende do preenchimento; O8 por tamanho usa size; Sistema, Objetivo e Área sem opções nem recoleta; O22 já decidido em 16/11 05:54 (pedido 105), faltam B7c e B8; a pergunta Q7 de hoje era desnecessária. E2.291 (node-backend): K-342 feito em k342-setores (SETORES_FECHADOS com 23, 24, 25, 27, 31 e 79; recusa na carga, descarte na leitura; testes 111, 114 e 28 rc 0; tentou git stash, falhou sem efeito). Commit pedido (fila626). Worktrees de ac-colunas, O14 e O22 pedidas (fila625).
+- 2026-11-19 09:49: E2.289 (react-frontend): botão do cartão inteiro fica com nome Recolher/Expandir cartão; cartões grandes (corpo acima de 1000 px: O2, E2, E3, S1, T7, T9) abrem sempre recolhidos, sem memória do navegador; CA-6 e CA-7 reescritos pela P-110-41; suíte do web 1951 testes rc 0, tsc, eslint e prettier rc 0; o Restaurar não conta os grandes. Commit pedido (fila627).
+- 2026-11-19 09:51: brief selado docs/briefs/110-ship-to-production-qa-engineer-47.md 31cfd1e8f684630842ce4ea9b469fc763c8f3da6692128e11aa7756b0ff925df
+- 2026-11-19 09:53: E2.292 (qa-engineer): arranjo do caso pg corrigido (95205 fora sem time); o filtro situacao time do repositorio.ts:38 fica sem caso porque a restrição do banco o torna redundante. O QA viu complementares.test.ts com 2 falhas (O8 e O17 com marcacoesNoPeriodo vazio) rodando sozinho; o Jarvis rodou o mesmo arquivo em urg-equipe-nome e deu 28 de 28 rc 0 (suspeita: dependência de fuso ou data no ambiente do agente; cartão a abrir). Commit e merge pedidos (fila628). A2 do 098 commitado da131a43; review, QA e segurança disparados (098 E1.20 a E1.22). Nomes no Apontamento commitados eac0eb9e.
