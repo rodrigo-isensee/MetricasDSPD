@@ -160,6 +160,9 @@
 - E2.147 (node-backend): lote 5b, servidor compilado na imagem, seguindo a prova docs/architecture/110-lote5b-prova.md: tsconfig de build do server, migrações compiladas, DIR_MIGRACOES por variável, build dos pacotes com o coletor, scripts de build, .gitignore de dist; sem mexer no Dockerfile (o devops troca o CMD depois).
 - E2.148 (node-backend): fatia F7 do lote 3: scripts preparar:versao e ref:sync-tudo no server/package.json e o atalho na raiz, como em docs/architecture/110-lote3-jobs.md.
 - E2.149 (agile-coach): retrospectiva parcial do 110 (18/11, tarde e noite), enquanto o GitDev está fora: fluxo, retrabalho e erros que se repetiram, com ações; não fecha o pedido.
+- E2.150 (tech-lead): review da F0 do lote 3 (feature/110-l3-f0-job, d2cad49e).
+- E2.151 (qa-engineer): QA da F0 no mesmo head.
+- E2.152 (security-engineer): segurança da F0 no mesmo head (delta de plataforma/apm.ts com descarregarApm).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -541,3 +544,10 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 21:56: brief selado docs/briefs/110-ship-to-production-agile-coach-1.md 6bd67af71d4ccb8cc308c3e8d0f1b2aa90b7af5e45dcdd83296d26367b5d27ce
 - 2026-11-18 21:58: 2026-11-18 21:58 E2.149: retro parcial do 110 em docs/retros/110-parcial-18-11-noite.md (11 itens na develop, lead time de 6 a 100 min; 3 itens devolvidos; 7 erros com causa, ação e dono: carga da máquina, checagem de já mesclado, git stash, briefs sem commit pedindo push, agentes sem shell, pg sem banco, develop do front apagada). Pedido não fechado.
 - 2026-11-18 22:06: 2026-11-18 22:06 dono: "git voltyou" (GitDev de volta). fila481: pushes de todas as branches armadas, série de merges (F5, marco zero, K-426 do front, pacotes) com promoção à homolog, e portões das branches novas.
+- 2026-11-18 22:08: 2026-11-18 22:08 pushes: feature/110-l3-f0-job = d2cad49e e feature/110-lote5a-imagem = 0dfb92cc no GitDev. Portões da F0 (E2.150 a E2.152) e do lote 5a (E2.131 a E2.133).
+- 2026-11-18 22:08: brief selado docs/briefs/110-ship-to-production-tech-lead-35.md 4ec7fd4e5409ae0c559345e007ec9c9055f246a743020fca8972e5b7fc55d302
+- 2026-11-18 22:08: brief selado docs/briefs/110-ship-to-production-qa-engineer-20.md a6be00287fc565fe60b5823312cd09d311e677c6fe6fa1d26dc33157366d2e3a
+- 2026-11-18 22:08: brief selado docs/briefs/110-ship-to-production-security-engineer-14.md b843346de9caf6a2b9f547347f0539d467452a239f943906bbfe7b8084a2afaf
+- 2026-11-18 22:09: brief selado docs/briefs/110-ship-to-production-tech-lead-36.md b4550012023aa922b85a510b54d9a42559267fe9681460451b8529ddf28a0c84
+- 2026-11-18 22:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-21.md 534b1c209cfa2aecf45053ef034ecdc05e26cdcf9efe337e340841ce598fb2e1
+- 2026-11-18 22:09: brief selado docs/briefs/110-ship-to-production-security-engineer-15.md 97738cbd397d87f8a04418c68d47af8a1c03a2c729306c7d157d3816856da2b4
