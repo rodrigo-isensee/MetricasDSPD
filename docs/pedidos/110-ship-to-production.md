@@ -473,6 +473,7 @@ DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização 
 DECISÃO DO DONO (2026-11-19 15:56): O22 P3: a carga do passado roda em 1 ou 2 noites logo depois do merge na main, sem a coleta diária nessas janelas. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 16:08): O22 P4: cards do tipo Bug interno ficam fora da carga do passado do O22. → "A, bug interno nao entra nos indicadores de incidentes do documento que enviei" · atributos: confere=seguro; forge=0.47.9
 ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades com mediana de restauração acima do alvo', '0 de 3 prioridades avaliadas', 'Em calibração: sem avaliação de meta'). → "esse tipo de frase nao pode ter, precisa ser explicado o que é, nao consigo entender o que isso quer dizer."
+ORDEM DO DONO (2026-11-19 18:04): Sobre a fila de junções do assistente, uma por vez. → "nao conseguimos fazer mais de um por vez que nao mexa nos mesmoas arquivos?"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1339,3 +1340,4 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:59: E2.365 delta do review do lote 3 aprovado em 029e780f (A1 a A6 resolvidos). E2.366 QA do lote 3 e E1.34 QA do vocabulário (8b85819f) disparados.
 - 2026-11-19 18:02: Decisão técnica do Jarvis (fila707): o pronto dos termos caiu quatro vezes, cada vez num teste diferente de espera assíncrona (S10, O18, Pede atenção, equipe.test); os isolados passam. Rodar o teste da vez sozinho e, se passar, o pronto com METRICAS_DSPD_ESPERA_ASYNC_MS=15000 (variável do vite.config.ts; não muda asserção). Cartão: estabilizar testes lentos do web e o flush do APM.
 - 2026-11-19 18:02: E2.366 QA do lote 3 aprovado em 029e780f (4 comandos ok; mutantes a, b, c mortos; CA-6 do e2e fica para o CI; A1 recomendado). Lote 3 pronto para a 0.4.0 (fila708). Os .env*.example aparecem modificados no git status do repositório principal só porque o sandbox nega a leitura deles; nada mudou.
+- 2026-11-19 18:04: fila709: junções do back em lotes de até 3 branches aprovadas sem arquivo em comum, uma rodada de pronto, pg e e2e por lote (diretriz 32, lote de até 3 na develop); primeiro lote: nomes, K-342 e lote 5.
