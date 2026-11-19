@@ -128,3 +128,31 @@ export async function iniciarApm(
   agente.addSpanFilter(filtroSpan);
   return true;
 }
+
+export interface AgenteFlush {
+  flush(cb: (erro?: Error | null) => void): unknown;
+}
+
+/**
+ * Lote 3 (F0): manda a última transação antes de o job sair. Só age com `ELASTIC_APM_SERVER_URL`; sem ela o pacote nem é importado.
+ * Espera o `flush` por no máximo `tetoMs` (2 s) e nunca lança: falha de APM não muda o código de saída do job. Devolve `true` se o flush terminou a tempo.
+ * Só o caminho do sinal chama esta função. Na saída normal o envio depende do `beforeExit` do agente (o cliente HTTP 4.18.0 encerra nele,
+ * `lib/apm-client/http-apm-client/index.js:62-83`): job que sai normal usa `exitCode`, nunca `process.exit(0)`, que pularia o `beforeExit`.
+ */
+export async function descarregarApm(
+  env: Ambiente = process.env,
+  carregar: () => Promise<{ default: AgenteFlush }> = () => import('elastic-apm-node') as unknown as Promise<{ default: AgenteFlush }>,
+  tetoMs = 2000,
+): Promise<boolean> {
+  if (!env.ELASTIC_APM_SERVER_URL) return false;
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    const agente = (await carregar()).default;
+    const teto = new Promise<boolean>((resolver) => { timer = setTimeout(() => resolver(false), tetoMs); });
+    return await Promise.race([new Promise<boolean>((resolver) => agente.flush((erro) => resolver(!erro))), teto]);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
