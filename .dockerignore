@@ -25,7 +25,9 @@ tools/homolog/*
 !tools/homolog/package.json
 tools/spec-check/*
 !tools/spec-check/package.json
-packages/*/tests
+packages/**/*.test.ts
+packages/metricas/src/businessmap/testing.ts
+packages/*/vitest.config.ts
 .github
 .githooks
 deploy

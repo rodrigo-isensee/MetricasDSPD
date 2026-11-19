@@ -1,7 +1,7 @@
 # Imagem única do servidor (ADR 0014): várias entradas (api, worker, migrar) pelo comando.
 # Contexto de build: a RAIZ do repositório.  docker build -f server/Dockerfile -t metricas-dspd-server .
-# LACUNA (sem rede na entrega): a base está por TAG, sem digest. O assistente fixa com `docker buildx imagetools inspect node:24-slim` e troca os dois
-# FROM por `node:24-slim@sha256:<digest>` (tag em comentário); o Dependabot de `docker` mantém depois.
+# Base node:24-slim fixada por digest nos dois FROM (mesmo valor). A troca do digest é manual, pela revisão semanal de dependências
+# (docs/engineering/praticas.md, seção 10.1), por MR `chore/` que troca os dois FROM juntos (`docker buildx imagetools inspect node:24-slim`).
 FROM node:24-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS deps
 ENV CI=true
 RUN corepack enable
