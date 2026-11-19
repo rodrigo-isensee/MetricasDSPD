@@ -270,6 +270,7 @@
 - E2.257 (node-backend): versão dos três pacotes de 0.2.0-rc.1 para 0.2.0 na cadeia do T15 (P-110-34).
 - E2.258 (tech-lead): delta do review da versão 0.2.0 e do changelog do T15 (A1 da E2.254).
 - E2.259 (tech-lead): review da ADR 0034 ajustada à P-110-34.
+- E2.260 (react-frontend): porte do T15 e de K-412, K-414 e K-415 ao repositório do front, com os pacotes 0.2.0 (P-110-33, P-110-34).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -960,3 +961,4 @@ DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) d
 - 2026-11-19 06:46: E2.256/E2.259 integradas: MR !51 (ADR 0034 pela P-110-34) mesclado na develop por squash; pipeline 192100 sem jobs (P-110-18), pronto rc 0, pg 372/372.
 - 2026-11-19 06:47: Promoção do back !52 develop para homolog (merge d3035f8d, 2 commits, ADR 0034 da P-110-34); pipeline 192102 failed como nas promoções anteriores; publicação no ambiente segue com o DevOps.
 - 2026-11-19 06:53: Branch forge/upgrade-0.47.7 encerrada sem PR: vazio: sim ref c2a5ea0c6168de6d36759bda342168ead70a3e8f base e474b76db77547be775facf8f5a2b7b431be4079 árvore ec8c67fff0938f375d40d03b3bcb2aba2e208440 (a develop já tem o conteúdo de forge/upgrade-0.47.7); a develop já está em 0.47.7 pelo MR !16; branch e worktree ficam até a limpeza normal.
+- 2026-11-19 07:18: brief selado docs/briefs/110-ship-to-production-react-frontend-8.md 7f2096ee88a543dc1e63dece3d823a15950288305c47fc1f45d0aa654ff19ee5
