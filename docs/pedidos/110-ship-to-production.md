@@ -390,6 +390,7 @@
 - E2.377 (tech-lead): review do resumo em linguagem simples.
 - E2.378 (ux-designer): revisão de UX do resumo em linguagem simples.
 - E2.379 (qa-engineer): QA do resumo em linguagem simples.
+- E2.380 (react-frontend): volta única do resumo (review A1 e A2, UX A1 a A9).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1386,3 +1387,7 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 19:10: E2.373 resumo em linguagem simples e A3 do 098 feitos (todos os cartões, prioridades com nome do processo de incidente, blocos renomeados, 'Período de ajuste', textos em termos.ts, Sustentação para todos os times); teste novo linguagem-simples (CA-1 a CA-16) e 25 arquivos de teste verdes um por vez; tsc, eslint, prettier rc 0; 4 specs e2e atualizados sem rodar. fila720: commits; portões depois (review, QA, UX).
 - 2026-11-19 19:11: brief selado docs/briefs/110-ship-to-production-tech-lead-112.md 2d6a215a5c56fde0e8ee8179566e9ae3d5e56ed3446ea36a03b5c7075e1b6f11
 - 2026-11-19 19:11: brief selado docs/briefs/110-ship-to-production-ux-designer-13.md 9541b52deb1f9fb3b866aeb4aed1ac65830a85482bd970948acd3f2bee5c27cb
+- 2026-11-19 19:13: fila643: o MR 1 recortado do Expandir caiu no pronto. Decisão técnica do Jarvis (A3/A4 do review: teto excedido no PR ou separar): um MR só da feature/110-expandir-10-linhas com o teto declarado (fila722).
+- 2026-11-19 19:13: E2.378 UX do resumo: A1 (frase com uma prioridade lida como ruim) e A2 (prefixo Bom/Atenção no período de ajuste contradiz o selo) bloqueantes; A3 a A9 recomendados. Volta única depois do review E2.377.
+- 2026-11-19 19:15: brief selado docs/briefs/110-ship-to-production-react-frontend-34.md 8998f84d32d94ceac7f5a99fc1e186613a82e12f508e0bef30f31ed6264438dd
+- 2026-11-19 19:16: E2.377 review do resumo reprovado só pelo A1 (mesmo da UX: m=1 k=0 diz 'passou do prazo'); A2 ('Ele' sem antecedente), A3 (teto 356 linhas, declarar no PR). E2.380 volta única com review e UX.
