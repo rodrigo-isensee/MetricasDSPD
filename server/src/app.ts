@@ -3,7 +3,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import {
   jsonSchemaTransform, serializerCompiler, validatorCompiler,
 } from 'fastify-type-provider-zod';
-import { rotasApontamento } from './modulos/apontamento/index.js';
+import { rotasApontamento, type RedeDaAba } from './modulos/apontamento/index.js';
 import { rotasWebhook } from './modulos/businessmap/index.js';
 import { ServicoMetricas, criarFontePesquisaReal, filtrosPadraoDe, rotasMetricas, type FontePesquisa } from './modulos/metricas/index.js';
 import type { ExtensoesMetricas } from './modulos/metricas/index.js';
@@ -28,7 +28,7 @@ export type DepsApp = {
    * Aba Apontamento (pedido 059, ADR 0020 revisão 4): pool do papel `dspd_api_apontamento` e o interruptor `APONTAMENTO_NOMES`. Sem isto a rota
    * `GET /api/apontamento` não existe. `redeLocal` = `APONTAMENTO_REDE_LOCAL`, aceito no `Host` e no `Origin` além do loopback.
    */
-  apontamento?: { pool: Consultavel; nomesReais: boolean; redeLocal?: string; hosts?: readonly string[] };
+  apontamento?: { pool: Consultavel; nomesReais: boolean; redeLocal?: string; hosts?: readonly string[]; rede?: RedeDaAba };
   nivelLog?: string;
   /**
    * Modo mock (pedido 060, P2): só por ativação explícita, na homologação (`DSPD_MODO_MOCK=homologacao`) e nos testes e E2E (injeção). Liga o
@@ -122,7 +122,7 @@ export async function buildApp(deps: DepsApp): Promise<FastifyInstance> {
     await rotasOperacao(i, { db: deps.db, S: deps.S, agora: deps.agora });
     await rotasMetricas(i, { servico, agora: deps.agora });
   }, { prefix: '/api/v1' });
-  if (deps.apontamento) await rotasApontamento(app, { db: deps.apontamento.pool, S: deps.S, agora: deps.agora, nomesReais: deps.apontamento.nomesReais, redeLocal: deps.apontamento.redeLocal, hosts: deps.apontamento.hosts });
+  if (deps.apontamento) await rotasApontamento(app, { db: deps.apontamento.pool, S: deps.S, agora: deps.agora, nomesReais: deps.apontamento.nomesReais, redeLocal: deps.apontamento.redeLocal, hosts: deps.apontamento.hosts, rede: deps.apontamento.rede });
   if (deps.webhook) await rotasWebhook(app, { pool: deps.webhook.pool, segredo: deps.webhook.segredo, agora: deps.agora, S: deps.S });
   return app;
 }

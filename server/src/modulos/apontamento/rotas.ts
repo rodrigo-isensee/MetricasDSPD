@@ -6,6 +6,7 @@ import { AppError, erroSchema, tratarErro } from '../../plataforma/erros.js';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { nomesAceitos, origemPermitida } from './hosts.js';
+import { clienteNaRedeInterna, type RedeDaAba } from './rede.js';
 import { montarApontamento } from './servico.js';
 
 // Pedido 059 (K-193), ADR 0020 revisão 4, R4-5: rota única `GET /api/apontamento` (docs/api/apontamento.md). Consulta estrita (chave desconhecida = 400),
@@ -23,6 +24,8 @@ export type DepsApontamento = {
   redeLocal?: string;
   /** `APONTAMENTO_HOSTS`: nomes DNS oficiais do ambiente, aceitos no `Host` e no `Origin` (comparação exata). */
   hosts?: readonly string[];
+  /** `APONTAMENTO_REDE_INTERNA` e `APONTAMENTO_PROXIES` (P-110-36): se presente, o nome real só sai para cliente da rede interna, conferido por pedido. */
+  rede?: RedeDaAba;
 };
 
 /** Mesmo schema do contrato, mais a recusa de valor repetido nas listas (`pessoa=p1,p1`, CA-AP-6). */
@@ -71,7 +74,10 @@ export async function rotasApontamento(app: FastifyInstance, deps: DepsApontamen
       },
     }, async (req) => {
       try {
-        return await montarApontamento({ db: deps.db, S: deps.S ?? esquemasDoAmbiente(), agora: deps.agora, nomesReais: deps.nomesReais }, req.query);
+        // P-110-36: lê o socket cru (independente de `trustProxy`); qualquer dúvida oculta o nome. Nenhum endereço vai ao log.
+        const nomesReais = deps.nomesReais && (deps.rede === undefined || clienteNaRedeInterna(req.raw.socket.remoteAddress, req.headers['x-forwarded-for'], deps.rede));
+        if (deps.nomesReais && !nomesReais) req.log.info({ codigo: 'nome-oculto-fora-da-rede' }, 'nome da pessoa ocultado: cliente fora da rede interna');
+        return await montarApontamento({ db: deps.db, S: deps.S ?? esquemasDoAmbiente(), agora: deps.agora, nomesReais }, req.query);
       } catch (e) {
         // Só a classe e o SQLSTATE vão ao log: a mensagem do driver pode trazer valor (nome, id) e nunca é repassada.
         req.log.error({ erro: (e as Error).constructor.name, sqlstate: (e as { code?: unknown }).code }, 'falha na consulta da aba Apontamento');

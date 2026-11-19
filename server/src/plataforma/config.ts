@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { PREFIXO_VALIDO } from './db/esquemas.js';
 import { urlDoPapel } from './db/pool.js';
 import { ErroConfiguracao } from './categoria-erro.js';
+import { faixaPrivada } from './faixas-ip.js';
 
 /**
  * Configuração por variáveis de ambiente, validada na inicialização (falha rápida). Cada entrada lê só o que usa:
@@ -35,6 +36,11 @@ const listaDeNomes = z.preprocess(
   // Mensagem fixa: o valor recebido nunca entra no erro.
   z.array(z.string().regex(NOME_DNS, MSG_NOMES).regex(ULTIMO_ROTULO_COM_LETRA, MSG_NOMES).transform((n) => n.toLowerCase())).optional(),
 );
+// P-110-36 (R8-1): faixas CIDR IPv4 privadas; as dos proxies com prefixo mínimo /16 (a confirmar com a rede de pods real, ponto S-3). Mensagem fixa, sem valor.
+const listaDeFaixas = (prefixoMin: number) => z.preprocess(
+  (v) => (typeof v === 'string' ? (v.trim() === '' ? undefined : v.split(',').map((n) => n.trim())) : v),
+  z.array(z.string().refine((f) => faixaPrivada(f, prefixoMin) !== null, 'lista de faixas CIDR IPv4 privadas separadas por vírgula')).optional(),
+);
 const IPV4_PRIVADO = new RegExp(`^(?:10\\.${octeto}\\.${octeto}\\.${octeto}|172\\.(?:1[6-9]|2\\d|3[01])\\.${octeto}\\.${octeto}|192\\.168\\.${octeto}\\.${octeto})$`);
 /** Endereços em que o servidor pode escutar com o nome real ligado (R4-5): só a própria máquina. */
 const HOSTS_LOOPBACK = ['127.0.0.1', '::1'] as const;
@@ -58,16 +64,25 @@ const esquemaApi = z.object({
   APONTAMENTO_PUBLICACAO_LOOPBACK: vazioIndefinido(z.literal('1').optional()),
   // P-110-27: nomes DNS oficiais aceitos no `Host` e no `Origin` da aba (comparação exata); não afeta `escutaSegura`. Vazia ou ausente = só os locais.
   APONTAMENTO_HOSTS: listaDeNomes,
+  // P-110-36: origem do cliente que pode ver o nome real em ambiente compartilhado. As duas juntas ou nenhuma; só a `api` lê.
+  APONTAMENTO_REDE_INTERNA: listaDeFaixas(0),
+  APONTAMENTO_PROXIES: listaDeFaixas(16),
 }).superRefine((v, ctx) => {
   // Guarda de partida (R4-5): com o nome real ligado, a API só escuta onde só o dono (ou a rede local declarada) a alcança.
   const escutaSegura = (HOSTS_LOOPBACK as readonly string[]).includes(v.HOST) || v.HOST === v.APONTAMENTO_REDE_LOCAL
     || (v.HOST === '0.0.0.0' && v.APONTAMENTO_PUBLICACAO_LOOPBACK === '1');
-  if (v.APONTAMENTO_NOMES === '1' && !escutaSegura) {
+  const comRede = v.APONTAMENTO_REDE_INTERNA !== undefined && v.APONTAMENTO_PROXIES !== undefined;
+  // R8-1: em ambiente compartilhado (APONTAMENTO_HOSTS) com as duas listas, o perímetro é a conferência por pedido e a guarda de escuta não se aplica.
+  if (v.APONTAMENTO_NOMES === '1' && !escutaSegura && !(v.APONTAMENTO_HOSTS !== undefined && comRede)) {
     ctx.addIssue({ code: 'custom', path: ['HOST'], message: 'APONTAMENTO_NOMES=1 exige HOST em 127.0.0.1, ::1 ou APONTAMENTO_REDE_LOCAL (ou 0.0.0.0 com APONTAMENTO_PUBLICACAO_LOOPBACK=1)' });
   }
-  // R7-4: lista preenchida é o sinal de ambiente compartilhado; nome real nele expõe pessoa na rede interna. Mensagem fixa, sem valor.
-  if (v.APONTAMENTO_NOMES === '1' && v.APONTAMENTO_HOSTS !== undefined) {
-    ctx.addIssue({ code: 'custom', path: ['APONTAMENTO_NOMES'], message: 'APONTAMENTO_NOMES=1 não pode ser usada com APONTAMENTO_HOSTS preenchida' });
+  // R8-1 (substitui a R7-4): nome real com lista de hosts (ambiente compartilhado) só com as duas listas de origem. Mensagem fixa, sem valor.
+  if (v.APONTAMENTO_NOMES === '1' && v.APONTAMENTO_HOSTS !== undefined && !comRede) {
+    for (const path of ['APONTAMENTO_NOMES', 'APONTAMENTO_REDE_INTERNA', 'APONTAMENTO_PROXIES'] as const)
+      ctx.addIssue({ code: 'custom', path: [path], message: 'APONTAMENTO_NOMES=1 com APONTAMENTO_HOSTS exige APONTAMENTO_REDE_INTERNA e APONTAMENTO_PROXIES' });
+  }
+  if ((v.APONTAMENTO_REDE_INTERNA === undefined) !== (v.APONTAMENTO_PROXIES === undefined)) {
+    ctx.addIssue({ code: 'custom', path: [v.APONTAMENTO_REDE_INTERNA === undefined ? 'APONTAMENTO_REDE_INTERNA' : 'APONTAMENTO_PROXIES'], message: 'defina APONTAMENTO_REDE_INTERNA e APONTAMENTO_PROXIES juntas ou nenhuma' });
   }
   if ((v.PG_WEBHOOK_URL === undefined) !== (v.WEBHOOK_BM_SEGREDO === undefined)) {
     ctx.addIssue({ code: 'custom', path: [v.PG_WEBHOOK_URL === undefined ? 'PG_WEBHOOK_URL' : 'WEBHOOK_BM_SEGREDO'], message: 'defina as duas do webhook ou nenhuma' });
