@@ -350,6 +350,9 @@
 - E2.337 (react-frontend): volta da UX da Visão geral real (A1 bloqueante e A2 a A7).
 - E2.338 (react-frontend): volta da UX dos termos (A1 bloqueante da previsão e recomendados).
 - E2.339 (react-frontend): typecheck do front da Visão geral (pre-push recusou).
+- E2.340 (tech-lead): delta do review da Visão geral real.
+- E2.341 (qa-engineer): delta do QA da Visão geral real.
+- E2.342 (ux-designer): delta da UX da Visão geral real.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1243,3 +1246,8 @@ DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização 
 - 2026-11-19 15:32: fila670: front das equipes mesclado na develop do front (MR !22, develop ec2196a, lock 0.3.0 mantido); promoção e publicação em andamento. Decisão A do O22 P2 gravada.
 - 2026-11-19 15:34: brief selado docs/briefs/110-ship-to-production-react-frontend-23.md 475cc5adb6916ca41c9423f8cf62acf59fc74379cde4c0d7cf4f989459a0d938
 - 2026-11-19 15:34: fila674: commits b1dd3116 (UX) e a0984cd5 (web) locais; pre-push recusou por typecheck do web (tsc -b, 3 erros em VisaoGeralPage.tsx; o autor tinha rodado tsc --noEmit sem -p). E2.339 corrige.
+- 2026-11-19 15:39: Front das equipes publicado na homologação (pipeline 192319, deploy 15:37, homolog 3345dda2): conserta os filtros Setor e Equipe. E2.338 volta da UX dos termos feita (A1 previsão com termos próprios, A2 a A6, A8, A10); tsc -b rc 0; fila677: commit.
+- 2026-11-19 15:40: brief selado docs/briefs/110-ship-to-production-tech-lead-103.md a8a6a25d7508894083370e194ba857b260a9cdeebf5a02209384e19f88835901
+- 2026-11-19 15:40: brief selado docs/briefs/110-ship-to-production-qa-engineer-57.md 08a5f6745f08f8241180168d65019ee1a329dd60bec42b610fce185dba47132c
+- 2026-11-19 15:41: brief selado docs/briefs/110-ship-to-production-ux-designer-9.md 8441766fa915103d90b48e34aa3b137d3f3567bb657cdb029710dc6d31fc4b6a
+- 2026-11-19 15:41: Portões da Visão geral no head 32b3a368: E2.340 delta do review, E2.341 delta do QA, E2.342 delta da UX. Termos commitados (feature/110-termos-autoexplicativos 34906eeb).
