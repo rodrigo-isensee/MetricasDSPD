@@ -535,3 +535,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 21:26: 2026-11-18 21:26 fila478: worktree 110-l3-f7 local (F2 com merge da F1, 870b0776). E2.148: F7.
 - 2026-11-18 21:26: brief selado docs/briefs/110-ship-to-production-node-backend-38.md 7a03e9b202a539375d0b6b3f2b2ca83361145ecfd16512f2a68c2bdd9c2908fc
 - 2026-11-18 21:27: 2026-11-18 21:27 E2.148: F7 sem commit (scripts preparar:versao e ref:sync-tudo no server, atalho na raiz; ref:sync-tudo inválido sai 2). Achado para a F1: preparar-versao.ts não recusa argumento (roda os passos e sai 1 sem PG_REF_URL); entra na volta da F1 depois do review. fila479: commit local.
+- 2026-11-18 21:27: 2026-11-18 21:27 fila479: F7 commitada local a7afc745. Tudo do 110 commitado localmente; esperando o GitDev para push, portões e merges.
