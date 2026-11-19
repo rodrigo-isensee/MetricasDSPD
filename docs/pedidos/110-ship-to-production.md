@@ -1409,3 +1409,6 @@ ORDEM DO DONO (2026-11-19 19:47): Filtro de times (Equipe) do fluxo BusinessMap:
 - 2026-11-19 19:43: E2.383 delta do review dos termos aprovado em 5a707578 (nenhum texto visível muda; asserções iguais). fila731: pronto, e2e, merge e publicação dos termos.
 - 2026-11-19 19:47: brief selado docs/briefs/110-ship-to-production-tech-lead-114.md 408b3750f40f6867eb675845e2765ba828238565e2a0d8536759dfbfd3191287
 - 2026-11-19 19:47: brief selado docs/briefs/110-ship-to-production-ux-designer-14.md 16c925e37ca087a8ec2c701dd870ce1a7718db1c80263b9a1649c8085fd9dd21
+- 2026-11-19 19:48: E2.385 delta da UX do resumo aprovado em 388ac1b2 (A1 a A9 atendidos; A10 recomendado: 'n=14' solto em SerieMensal.tsx:45). Pergunta ao dono: o que é fluxo ativo no filtro de times (A habilitado no BusinessMap, B com movimento recente).
+- 2026-11-19 19:49: brief selado docs/briefs/110-ship-to-production-qa-engineer-64.md 3d8acaf5caa593a76ef12e5c2988c7e2c39edd0a26c0a479c44bbde8b440c03d
+- 2026-11-19 19:49: E2.384 delta do review do resumo aprovado em 388ac1b2 (A1 e A2 resolvidos; A3 teto 356 no PR; A4 recomendado: prefixo tirado por regex). E2.379 QA do resumo disparado.
