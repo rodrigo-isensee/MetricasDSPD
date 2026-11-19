@@ -75,6 +75,12 @@ export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
     motivo: 'K-389 (A3 do review do EI_SUST, pedido 105, E7.412): a comparação era de caixa exata e a etapa real é "Aguardando Validação", então o SLA não pausava nela. Os chamados que passaram por essa etapa têm o tempo de SLA do S1 recalculado. Afeta S1.',
     metricas: ['S1'],
   },
+  {
+    referencia: '098:recorte-todos-os-times',
+    descricao: 'Sustentação passa a todos os times do tipo DSPD - SSSC nas organizações 3 e 13; a série inteira é recalculada pelo recorte novo',
+    motivo: 'Decisões do dono (pedido 098): P-098-1 (a) todos os times, 6 (organizações 3 e 13; a 8 fica fora) e 11 (a série inteira é recalculada). O recorte passa de 3 para 20 equipes e de 1 para 2 organizações. Afeta todas as métricas da Sustentação que leem dim_chamado.',
+    metricas: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'O17', 'EI_SUST', 'TENDENCIA_SUST'],
+  },
 ];
 
 /**

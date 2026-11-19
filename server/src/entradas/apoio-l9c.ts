@@ -1,4 +1,5 @@
 import { executarApoioL9c } from '../apoio/apoio-l9c.js';
+import { lerDominio } from '../modulos/referencia/index.js';
 import { carregarConfigAcelerato, comSessaoMysql, ErroColeta, prepararTlsDaConfig } from '../modulos/acelerato/index.js';
 
 // Entrada `pnpm --filter @metricas-dspd/server ac:apoio-l9c`: consultas A e B do L9-c (docs/analises/069-l9c-ordem.md §8), SÓ LEITURA, no MySQL do
@@ -7,7 +8,9 @@ import { carregarConfigAcelerato, comSessaoMysql, ErroColeta, prepararTlsDaConfi
 try {
   const config = carregarConfigAcelerato();
   const tls = prepararTlsDaConfig(config.tlsSha256, config);
-  const r = await comSessaoMysql(config, tls, (sessao) => executarApoioL9c(sessao));
+  const d = lerDominio().arquivo.dominios; // recorte do dicionário versionado (o mesmo que o ac:ref-sync grava em ref_dominio)
+  const recorte = { tipo: Number(d.tipo_recorte![0]!.codigo), organizacoes: d.organizacao_recorte!.map((x) => Number(x.codigo)), equipes: d.equipe!.map((x) => Number(x.codigo)) };
+  const r = await comSessaoMysql(config, tls, (sessao) => executarApoioL9c(sessao, recorte));
   process.stdout.write(`${JSON.stringify(r, null, 2)}\n`);
 } catch (e) {
   const detalhe = e instanceof ErroColeta ? e.paraLog() : { codigo: 'erro-interno' };

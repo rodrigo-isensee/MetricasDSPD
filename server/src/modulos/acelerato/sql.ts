@@ -76,7 +76,7 @@ export const Q7_CAMPOS_ETAPA_PREENCHIDO = [
   'WHERE c.ticket_key IN (<chaves>) AND f.nome IN (<nomes>)',
 ].join('\n');
 
-/** Contagem dos chamados SSSC das equipes fora das organizações do recorte (A2 do review). Só um número. */
+/** Contagem dos chamados SSSC das equipes do recorte fora das organizações do recorte (A2 do review). Só um número. */
 export const Q4_FORA_ORGANIZACOES = [
   'SELECT COUNT(*) AS n FROM ACELERATO_CHAMADOS',
   'WHERE tipo_ticket_key IN (<tipos>) AND equipe_key IN (<equipes>) AND organizacao_key NOT IN (<organizacoes>)',
