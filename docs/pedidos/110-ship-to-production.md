@@ -379,6 +379,7 @@
 - E2.366 (qa-engineer): QA do lote 3.
 - E2.367 (ux-designer): texto do cartão O22 com dado real e a nota de fora do cálculo.
 - E2.368 (react-frontend): Expandir, cobertura de ramos a 100%.
+- E2.369 (react-frontend): E8 A1, equipe do fluxo segue para o Apontamento.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1346,3 +1347,5 @@ ORDEM DO DONO (2026-11-19 18:04): Sobre a fila de junções do assistente, uma p
 - 2026-11-19 18:12: brief selado docs/briefs/110-ship-to-production-ux-designer-12.md f36bfabdb43ef46dbda8b45eac09c63dcdb56d73dcacf9516f8621b18e1733c9
 - 2026-11-19 18:12: brief selado docs/briefs/110-ship-to-production-react-frontend-29.md 0e86ae1c5f51b168e20319deefcb8aafa3d57a22e0d1c03f5ea29e03785319fc
 - 2026-11-19 18:13: fila640: pronto do Expandir rc 1 só por cobertura de ramos (99,94%); E2.368 cobre. fila620: lote 1 (bl1) com docs commitados (a7a6ed99). E2.367 UX do cartão O22 real disparado.
+- 2026-11-19 18:14: brief selado docs/briefs/110-ship-to-production-react-frontend-30.md 19c50a46f640ffdf4ab0aa3e31ef98c213e45b67eff5b9b82a93581b412b2327
+- 2026-11-19 18:14: E2.367 UX do cartão O22 real (docs/ux/110-o22-cartao-real.md): título 'Tempo até a primeira atualização do pedido', leitura com 'quanto menor, melhor', nota de fora do cálculo sem 'autor', estado sem dados antes da carga, CA-1 a CA-15; achados: texto 'só o comentário conta' errado, cartão em branco com porTipo vazio, mock sem foraDoCalculo. Perguntas P-1 (trocar o título, recomendo sim) e P-2 (nota é total, recomendo manter).
