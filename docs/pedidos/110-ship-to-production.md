@@ -347,6 +347,7 @@
 - E2.334 (tech-lead): delta do review do front das equipes depois da cobertura.
 - E2.335 (ux-designer): revisão de UX dos termos autoexplicativos.
 - E2.336 (ux-designer): revisão de UX da Visão geral com dado real.
+- E2.337 (react-frontend): volta da UX da Visão geral real (A1 bloqueante e A2 a A7).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1231,3 +1232,5 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 15:18: E2.334 delta do review do front das equipes aprovado em d03d20b0 (ramos mortos confirmados; A8 recomendado: o anúncio lista as equipes na ordem das opções). fila670: commit do parecer, merge, promoção e publicação.
 - 2026-11-19 15:26: brief selado docs/briefs/110-ship-to-production-ux-designer-7.md ab03f75326c3d88cd13c12fd5efe53217897b8cba3650b2f3b4ff69491693d49
 - 2026-11-19 15:26: brief selado docs/briefs/110-ship-to-production-ux-designer-8.md e3fbf89ab1179c5172c691c15310d1dcda48c33eb8b920577d3c65145bc2d57e
+- 2026-11-19 15:28: brief selado docs/briefs/110-ship-to-production-react-frontend-21.md 2e505501b2c664beda8ae7e6b33c6ca1156ff154d3c50b23d6a11af22aac8737
+- 2026-11-19 15:28: E2.336 UX da Visão geral real: A1 bloqueante (Pede atenção dizia 'Nada pede atenção agora' ao lado de partes sem dado), A2 a A7 recomendados; forge-check docs rc 0 na worktree. E2.337 volta única ao front; fila666 segurada (fila672).
