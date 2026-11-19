@@ -239,6 +239,7 @@
 - E2.226 (tech-lead): delta do review do K-429.
 - E2.227 (qa-engineer): volta do K-430: test:guardas no pronto do e2e do front.
 - E2.228 (tech-lead): delta do review do K-430 no front.
+- E2.229 (agile-coach): retrospectiva parcial do 110 da madrugada de 19/11 (erros que se repetiram, ações e donos), sem fechar o pedido.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -812,3 +813,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:31: F3: conflito com a develop em job.ts, apm.ts e job-sinal.ts, porque a F3 saiu da F0 antiga e a develop tem a F0 nova por squash; fila546: ficar com a versão da develop nos arquivos da F0, conferir que o diff contra a develop só tem a fatia, typecheck, unit, pg, pronto e merge; o mesmo na F4.
 - 2026-11-19 00:31: E2.228: delta do review do K-430 aprovado no 7ee99704 do front (pronto do e2e chama os testes da guarda; 5 de 5 rodados pelo revisor). fila547: merge depois do K-428 e promoção do front. fila545: SIS-CONS-06 commitado na cadeia do T15, feat/105-k412-k414-k415-porte = f71e9395; e2e completo da cadeia na fila.
 - 2026-11-19 00:31: Promoção do front develop -> homolog: MR !12 mesclado (4cc0a52b, 4 commits, com K-413 e K-416); develop do front mantida em 91ebacf9. Publicar: pipeline manual do DevOps no front (aviso ao dono). K-417, K-428 e K-430 vão na próxima promoção do front.
+- 2026-11-19 00:35: brief selado docs/briefs/110-ship-to-production-agile-coach-2.md f992a17f1946af1f81a3251b9a6657822d198f3eba389ae41de5656228154beb
