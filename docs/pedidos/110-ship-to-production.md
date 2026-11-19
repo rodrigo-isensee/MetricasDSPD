@@ -846,3 +846,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 02:15: fila-gitdev 02:14: F4 do lote 3 (Acelerato dentro da trava) mesclada na develop pelo MR !35 (squash), develop = 0d7fc85e; pronto rc 0, pg 368 verdes (com os pg isolados).
 - 2026-11-19 02:17: fila559: F3 com o pg em esquema próprio: suíte pg inteira 364 verdes; teste commitado, F3 = e6039dc9, de volta à fila de merges. fila563: K-411 preso na worktree antiga MetricasDSPD-087; fila564 manda usar a worktree se estiver limpa.
 - 2026-11-19 02:18: fila505: K-427 (correção da R7-4 na ADR 0020) mesclado na develop pelo MR !36 (squash), develop = dd743adb; docs:check rc 0. Do K-427 resta só o smoke 200/421 no ambiente pelo DevOps.
+- 2026-11-19 02:30: fila-gitdev 02:30: F3 do lote 3 (coleta do BusinessMap com o contrato de job) mesclada na develop pelo MR !37 (squash), develop = 8bd7f7e8; pronto rc 0, pg 369 verdes.
