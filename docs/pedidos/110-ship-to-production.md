@@ -1337,3 +1337,4 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:56: fila704: lote 3 no remoto em 029e780f (push repetido com a isenção do pre-push). E2.365 delta do review disparado.
 - 2026-11-19 17:59: brief selado docs/briefs/110-ship-to-production-qa-engineer-61.md 800265935a7192f1e2c06fc89bc310213a040b2a01840f4482bd47ea59795ece
 - 2026-11-19 17:59: E2.365 delta do review do lote 3 aprovado em 029e780f (A1 a A6 resolvidos). E2.366 QA do lote 3 e E1.34 QA do vocabulário (8b85819f) disparados.
+- 2026-11-19 18:02: Decisão técnica do Jarvis (fila707): o pronto dos termos caiu quatro vezes, cada vez num teste diferente de espera assíncrona (S10, O18, Pede atenção, equipe.test); os isolados passam. Rodar o teste da vez sozinho e, se passar, o pronto com METRICAS_DSPD_ESPERA_ASYNC_MS=15000 (variável do vite.config.ts; não muda asserção). Cartão: estabilizar testes lentos do web e o flush do APM.
