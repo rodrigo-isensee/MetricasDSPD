@@ -340,6 +340,8 @@
 - E2.327 (react-frontend): termos autoexplicativos no front pela E2.324.
 - E2.328 (tech-lead): review do back da Visão geral real.
 - E2.329 (qa-engineer): QA do back da Visão geral real.
+- E2.330 (node-backend): volta do A1 do review da Visão geral real (S1 sem escala_p).
+- E2.331 (react-frontend): segunda entrega dos termos (CA-9 a CA-12, CA-17).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1206,3 +1208,8 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 14:26: brief selado docs/briefs/110-ship-to-production-tech-lead-101.md ec80a51c1b1d49f33b08b623db61656b07932a3db034c9e9d8b37c5b03b1cd83
 - 2026-11-19 14:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-56.md 360c379f2b658c053b0c06d520decbfa04cb32eb325301de40f73687d8d562b3
 - 2026-11-19 14:27: E2.326 (tech-lead): delta do front das equipes aprovado em b4b95fa5 (outro repositório); A6 (OpcoesFiltroFluxo sem setorId no contrato) e A7 (remover o chip do setor tira a equipe sem aviso) recomendados. Falta o QA E2.325. Portões do back da Visão geral disparados (E2.328, E2.329).
+- 2026-11-19 14:29: Dono (14:28): na homologação os filtros Setor e Equipe mostram Não foi possível carregar as opções; é a janela prevista na E2.273 (front 0.2.0 strict recusa o setorId do back 0.3.0). Front das equipes em prioridade máxima (fila660).
+- 2026-11-19 14:44: E2.328 review da Visão geral real: reprovado só pelo A1 (S1 sem escala_p calcula com escala presumida); A2 e A3 recomendados; contrato na 0.4.0; não sobe a homolog sem o front que lê semDadoReal. Volta única ao autor depois do QA E2.329.
+- 2026-11-19 14:46: brief selado docs/briefs/110-ship-to-production-node-backend-78.md 6963e64253f03b1e2c6d5f66a9d602154e9c1a520a91a02b959d34a82d13a15f
+- 2026-11-19 14:47: brief selado docs/briefs/110-ship-to-production-react-frontend-18.md d1ab737b4011a96f7b41f8614a76674aeb1ca23c39fba43468e967f7d4f8a7b5
+- 2026-11-19 14:47: Reinício da sessão 14:39: redisparados E2.325, E2.327, E2.328 e E2.329. E2.329 QA da Visão geral aprovado. E2.327 termos: primeira entrega (legendas em O2, O3, T7, E1, Ajuda, mínimo de 20); P90 não existe no web. E2.330 volta do A1 e E2.331 segunda entrega dos termos disparadas.
