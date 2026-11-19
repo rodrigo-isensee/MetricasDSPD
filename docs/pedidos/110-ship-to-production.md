@@ -385,6 +385,8 @@
 - E2.372 (qa-engineer): QA do E8 A1.
 - E2.373 (react-frontend): resumo em linguagem simples e texto da Sustentação para todos os times.
 - E2.374 (react-frontend): volta única do E8 A1 (review A1 a A5, QA A1 a A3).
+- E2.375 (tech-lead): delta do review do E8 A1.
+- E2.376 (qa-engineer): delta do QA do E8 A1.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1371,3 +1373,7 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 18:44: brief selado docs/briefs/110-ship-to-production-react-frontend-32.md 72d609af92ce7799996b140fa0ab45e5b2865663c90b2493117991e80b0a832c
 - 2026-11-19 18:46: brief selado docs/briefs/110-ship-to-production-react-frontend-33.md 8e20c20610960537837929ed1603546990d6b202a58118480e3c878487926aff
 - 2026-11-19 18:46: E2.372 QA do E8 A1 reprovado: mutantes sobreviventes (sem-time na memória, ponte com sem-time, aviso sem role=status e sem teclado). E2.374 volta única com review A1 a A5 e QA A1 a A3.
+- 2026-11-19 19:01: E2.374 volta do E8 A1: equipe validada só na chegada (review A1), memória nula com opções carregando ou erro (A2), rótulo sem duplicar (A4), comentário do cast (A5); testes 8 para 12 provando pela memória do fluxo, período não apaga equipe, teclado e role=status; mutantes dos bloqueantes mortos; A2 do review sem teste (recomendado). Testes dos 5 arquivos, tsc e eslint rc 0. fila718: commits; depois deltas do review e do QA.
+- 2026-11-19 19:02: brief selado docs/briefs/110-ship-to-production-tech-lead-111.md e7557aa97e90e0cc4c10852c4141f1e50b30b8a856d4f8f2cc5e83c9bd9dccef
+- 2026-11-19 19:02: brief selado docs/briefs/110-ship-to-production-qa-engineer-63.md ecd38d1e1835610b051bc94245bd23de27861d52fc16b22e505a2e89ca217573
+- 2026-11-19 19:03: fila718: E8 A1 em 84b88249 (pareceres e volta). E2.375 delta do review e E2.376 delta do QA disparados. Dono tem acesso ao Rancher: instruções de onde ligar os nomes (ConfigMap da api no namespace homolog-metricas-dspd; deployment com reloader; Helm pode reverter, DevOps fixa nos valores); APONTAMENTO_PROXIES ajustado para 10.244.0.0/16 (rede dos pods vista no print).
