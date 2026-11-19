@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hojeEmBrasilia } from '../plataforma/data.js';
 import { carregarConfigMigrar } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -18,7 +19,7 @@ try {
     process.exit(2);
   }
 }
-const dia = process.argv[2] ?? new Date(Date.now() - 3 * 3_600_000).toISOString().slice(0, 10);
+const dia = process.argv[2] ?? hojeEmBrasilia(new Date());
 if (!dataCivilValida(dia) || process.argv.length > 3) {
   process.stderr.write('uso: bm:criterios-apontamento [AAAA-MM-DD]\n');
   process.exit(2);

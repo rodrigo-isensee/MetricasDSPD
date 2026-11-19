@@ -453,6 +453,14 @@ export const ORIGEM_DA_TENDENCIA: Readonly<Partial<Record<MetricaId, readonly Me
 }
 
 /**
+ * Marco zero da T2.6 (P-110-29 = A): versões de critério com data anterior a este dia (mudanças feitas durante o
+ * desenvolvimento) não geram marcação nos gráficos, nem na série nem na janela de percentis. O registro delas
+ * permanece intacto (VersaoCriterio, ref_versao_criterio; nunca sobrescrever histórico) e segue aparecendo onde a
+ * lista de versões é mostrada. Versões com data igual ou posterior ao marco marcam normalmente.
+ */
+export const MARCO_ZERO_CRITERIO = '2026-11-19'
+
+/**
  * Mudanças de critério de cálculo (T2.6). A lista vive na configuração da base; aqui só se
  * decide quais cruzam um período. Percentil tipo 7 e janela de 12 semanas são o critério v1.
  */
@@ -460,6 +468,7 @@ export function marcacoesNoPeriodo(
   metrica: MetricaId,
   periodo: Intervalo,
   versoes: readonly VersaoCriterio[],
+  marco: string = MARCO_ZERO_CRITERIO,
 ): MarcacaoCriterio[] {
   const a = diaDeIso(periodo.inicio)
   const b = diaDeIso(periodo.fim)
@@ -470,6 +479,7 @@ export function marcacoesNoPeriodo(
   const alvos: readonly MetricaId[] = [metrica, ...(ORIGEM_DA_TENDENCIA[metrica] ?? [])]
   return todas
     .filter((v) => v.afeta.some((m) => alvos.includes(m)))
+    .filter((v) => v.data.slice(0, 10) >= marco)
     .filter((v) => {
       const d = diaDeIso(v.data)
       return d > a && d <= b
@@ -483,9 +493,10 @@ export function criteriosDe(
   serie: Intervalo,
   janela: Intervalo,
   versoes: readonly VersaoCriterio[],
+  marco: string = MARCO_ZERO_CRITERIO,
 ) {
   return {
-    serie: marcacoesNoPeriodo(metrica, serie, versoes),
-    janela: marcacoesNoPeriodo(metrica, janela, versoes),
+    serie: marcacoesNoPeriodo(metrica, serie, versoes, marco),
+    janela: marcacoesNoPeriodo(metrica, janela, versoes, marco),
   }
 }

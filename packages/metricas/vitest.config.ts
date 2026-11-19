@@ -6,6 +6,7 @@ export default defineConfig({
     globals: true,
     include: ['src/**/*.test.ts'],
     testTimeout: 15000,
+    setupFiles: ['src/testes-marco-zero.setup.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'json-summary', 'html'],

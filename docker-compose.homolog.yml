@@ -64,7 +64,7 @@ services:
   worker:
     build: { context: ., dockerfile: server/Dockerfile }
     mem_limit: 256m
-    command: ["node", "--import", "tsx", "src/entradas/worker.ts"]
+    command: ["node", "--import", "tsx", "--import", "./src/entradas/apm-partida.ts", "src/entradas/worker.ts"]
     environment:
       PG_COLETOR_URL: postgres://dspd_coletor:${DSPD_PWD_COLETOR:?defina no .env.homolog}@postgres:5432/metricas
       LOG_LEVEL: ${LOG_LEVEL:-info}

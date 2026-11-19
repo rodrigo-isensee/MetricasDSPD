@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { classificarErroDriver, comSessaoMysql, opcoesConexao } from '../src/modulos/acelerato/cliente-mysql.js';
 import { carregarConfigAcelerato, ErroColeta, prepararTls, VARIAVEIS_ACELERATO } from '../src/modulos/acelerato/index.js';
 import { Q5_SAIDA, expandir } from '../src/modulos/acelerato/sql.js';
-import { opcoesSsl, impressaoDoPem, normalizarImpressao } from '../src/modulos/acelerato/tls.js';
+import { opcoesSsl, impressaoDoPem, normalizarImpressao, prepararTlsDaConfig } from '../src/modulos/acelerato/tls.js';
 import { CONFIG, IMPRESSAO, TLS, criarMysqlFalso } from './acelerato-duble.js';
 import { gerarCertificado, servidorMysqlFalso, temOpenssl, type Certificado } from './acelerato-tls-helper.js';
 
@@ -32,7 +32,9 @@ describe('CT-10: configuração', () => {
     'ACELERATO_MYSQL_TLS_SHA256', 'ACELERATO_MYSQL_TLS_CERT_FILE'])('sem %s: recusa, citando só o nome, sem valor padrão', (nome) => {
     for (const env of [{ ...ENV_OK, [nome]: undefined }, { ...ENV_OK, [nome]: '' }]) {
       const e = erroDe(env);
-      expect(e).toMatchObject({ codigo: 'configuracao-invalida', coluna: nome });
+      // Sem o caminho do certificado, falta a fonte inteira: a recusa cita os dois nomes (arquivo e conteúdo).
+      const esperado = nome === 'ACELERATO_MYSQL_TLS_CERT_FILE' ? 'ACELERATO_MYSQL_TLS_CERT_FILE,ACELERATO_MYSQL_TLS_CERT_PEM' : nome;
+      expect(e).toMatchObject({ codigo: 'configuracao-invalida', coluna: esperado });
       expect(JSON.stringify(e)).not.toContain('SENHA-DE-TESTE-056');
     }
   });
@@ -91,6 +93,49 @@ describe('impressão digital e certificado (CT-13, parte sem rede)', () => {
     expect(() => prepararTls(IMPRESSAO, join(dir, 'srv.pem'))).toThrowError(expect.objectContaining({ codigo: 'tls-impressao-diferente' }));
     expect(() => prepararTls(cert.impressao, join(dir, 'nao-existe.pem'))).toThrowError(expect.objectContaining({ codigo: 'tls-configuracao' }));
     expect(prepararTls(cert.impressao, 'qualquer', () => cert.pem).pem).toBe(cert.pem);
+  });
+
+  comCert('PEM por conteúdo (ACELERATO_MYSQL_TLS_CERT_PEM): a configuração aceita só o PEM, sem o caminho, e a partida confere a impressão', () => {
+    const semArquivo = { ...ENV_OK, ACELERATO_MYSQL_TLS_CERT_FILE: undefined };
+    const env = { ...semArquivo, ACELERATO_MYSQL_TLS_SHA256: cert.impressao, ACELERATO_MYSQL_TLS_CERT_PEM: cert.pem };
+    const config = carregarConfigAcelerato(env);
+    expect(config.tlsCertPem).toBe(cert.pem);
+    expect(config.tlsCertFile).toBeUndefined();
+    expect(prepararTlsDaConfig(config.tlsSha256, config)).toEqual({ pem: `${cert.pem.trim()}\n`, impressao: cert.impressao });
+    // quebras de linha escritas como \n literal (painel de segredo de uma linha) também servem
+    const umaLinha = carregarConfigAcelerato({ ...env, ACELERATO_MYSQL_TLS_CERT_PEM: cert.pem.trim().replaceAll('\n', '\\n') });
+    expect(prepararTlsDaConfig(umaLinha.tlsSha256, umaLinha).impressao).toBe(cert.impressao);
+    // impressão fixada diferente do PEM: recusa na partida
+    expect(() => prepararTlsDaConfig(IMPRESSAO, config)).toThrowError(expect.objectContaining({ codigo: 'tls-impressao-diferente' }));
+  });
+
+  comCert('modo arquivo (desenvolvimento local) continua valendo pela mesma função de partida', () => {
+    const config = carregarConfigAcelerato({ ...ENV_OK, ACELERATO_MYSQL_TLS_SHA256: cert.impressao, ACELERATO_MYSQL_TLS_CERT_FILE: join(dir, 'srv.pem') });
+    expect(config.tlsCertPem).toBeUndefined();
+    expect(prepararTlsDaConfig(config.tlsSha256, config).pem).toBe(cert.pem);
+    expect(() => prepararTlsDaConfig(config.tlsSha256, { tlsCertFile: join(dir, 'nao-existe.pem') })).toThrowError(expect.objectContaining({ codigo: 'tls-configuracao' }));
+  });
+
+  comCert('erros de partida do PEM: inválido, vazio, as duas fontes ou nenhuma; só nomes, nunca o conteúdo', () => {
+    const semArquivo = { ...ENV_OK, ACELERATO_MYSQL_TLS_CERT_FILE: undefined };
+    const dois = 'ACELERATO_MYSQL_TLS_CERT_FILE,ACELERATO_MYSQL_TLS_CERT_PEM';
+    const lixo = 'CONTEUDO-SECRETO-NAO-E-CERTIFICADO';
+    const invalido = erroDe({ ...semArquivo, ACELERATO_MYSQL_TLS_CERT_PEM: lixo });
+    expect(invalido).toMatchObject({ codigo: 'configuracao-invalida' });
+    expect(invalido.coluna).toContain('ACELERATO_MYSQL_TLS_CERT_PEM');
+    expect(`${invalido.message}${JSON.stringify(invalido)}${invalido.stack}`).not.toContain(lixo);
+    expect(erroDe({ ...semArquivo, ACELERATO_MYSQL_TLS_CERT_PEM: '' }).coluna).toBe(dois);
+    expect(erroDe({ ...semArquivo }).coluna).toBe(dois);
+    expect(erroDe({ ...ENV_OK, ACELERATO_MYSQL_TLS_CERT_PEM: cert.pem }).coluna).toBe(dois);
+    expect(() => prepararTlsDaConfig(IMPRESSAO, {})).toThrowError(expect.objectContaining({ codigo: 'tls-configuracao' }));
+    expect(() => prepararTlsDaConfig(IMPRESSAO, { tlsCertPem: lixo })).toThrowError(expect.objectContaining({ codigo: 'tls-configuracao' }));
+  });
+
+  it('as duas fontes com o PEM inválido: o nome do PEM sai uma só vez, sem duplicar, e o conteúdo não vaza', () => {
+    const lixo = 'CONTEUDO-SECRETO-NAO-E-CERTIFICADO';
+    const e = erroDe({ ...ENV_OK, ACELERATO_MYSQL_TLS_CERT_PEM: lixo });
+    expect(e.coluna).toBe('ACELERATO_MYSQL_TLS_CERT_PEM,ACELERATO_MYSQL_TLS_CERT_FILE');
+    expect(`${e.message}${JSON.stringify(e)}`).not.toContain(lixo);
   });
 
   it('opções do TLS: verificação ligada, nunca rejectUnauthorized falso; a conferência de nome é trocada pela de impressão', () => {

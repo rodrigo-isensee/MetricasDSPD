@@ -21,4 +21,4 @@ USER node
 WORKDIR /repo/server
 EXPOSE 3000
 # Padrão: a API. O Compose troca o comando para o worker e para a migração.
-CMD ["node", "--import", "tsx", "src/entradas/api.ts"]
+CMD ["node", "--import", "tsx", "--import", "./src/entradas/apm-partida.ts", "src/entradas/api.ts"]

@@ -1,4 +1,5 @@
 import { pino } from 'pino';
+import { hojeEmBrasilia } from '../plataforma/data.js';
 import { carregarConfigRef } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
@@ -11,7 +12,7 @@ import { ErroDominio, dataCivilValida } from '../modulos/referencia/index.js';
 // e os domínios do arquivo versionado `docs/architecture/fontes/businessmap-dominio.json`, com vigência (padrão: hoje, horário de Brasília) e versão de
 // critério (T2.6) com o hash do arquivo. Usa o papel `dspd_ref` (`PG_REF_URL`); idempotente; grava por campo (K-383): o campo mudado que já tem vigência aberta na data é recusado e listado em `recusados`, os outros gravam. Não chama a API do BusinessMap nem lê a apikey. O caminho do
 // arquivo é constante (o único argumento é a data). Imprime só contagens e o hash: nunca a URL, a senha nem o texto do erro do banco.
-const dia = process.argv[2] ?? new Date(Date.now() - 3 * 3_600_000).toISOString().slice(0, 10);
+const dia = process.argv[2] ?? hojeEmBrasilia(new Date());
 if (!dataCivilValida(dia) || process.argv.length > 3) {
   process.stderr.write('uso: bm:ref-sync [AAAA-MM-DD]\n');
   process.exit(2);

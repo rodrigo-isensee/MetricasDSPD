@@ -73,10 +73,10 @@ describe('TENDENCIA_SUST no mapa real (pedido 077, L7)', () => {
     expect(com.corpo).toEqual(sem.corpo);
   });
 
-  it('a marca da virada aparece em criterios', async () => {
+  it('a marca da virada, anterior ao marco zero da T2.6 (P-110-29), não aparece em criterios', async () => {
     const { corpo } = await consultar();
     const v = VERSAO_CRITERIO_TENDENCIA_SUST_DADO_REAL;
-    expect([...corpo.criterios.serie, ...corpo.criterios.janela]).toContainEqual(expect.objectContaining({ id: v.id, data: v.data }));
+    expect([...corpo.criterios.serie, ...corpo.criterios.janela]).not.toContainEqual(expect.objectContaining({ id: v.id }));
   });
 
   it('a nota da exceção de SLA sem fonte vem no resultado real (CA-8 de ponta a ponta)', async () => {
