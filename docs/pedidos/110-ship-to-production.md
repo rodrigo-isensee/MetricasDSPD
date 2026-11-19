@@ -234,6 +234,7 @@
 - E2.221 (tech-lead): review da ADR 0034 atualizada.
 - E2.222 (tech-lead): review do K-429.
 - E2.223 (tech-lead): review do K-430 no front.
+- E2.224 (node-backend): volta do K-429 com A1 (sem variável de ambiente, função divergentes testada) e A2 (version ausente falha).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -786,3 +787,8 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:19: E2.218: K-429 feito sem commit (packages/metricas/src/versao-unica.test.ts lê os três package.json e falha nomeando o divergente; roda no vitest do pacote, que o pronto já chama); teste rc 0 com os três em 0.1.0; mutante com mock 0.2.0 cai nomeando mock. fila537: commit; review e QA depois.
 - 2026-11-19 00:19: E2.220: K-430 feito sem commit no front (@playwright/test em 1.64.0 igual ao override do core, chromium 1248 o mesmo; guarda e2e/scripts/verificar-playwright-versao.mjs no pronto do e2e, falha nomeando os pacotes, 5 testes verdes); a guarda falha de propósito até o lock ser regenerado. fila538: lock, pronto do e2e, caso verde, commit e push; review depois.
 - 2026-11-19 00:20: brief selado docs/briefs/110-ship-to-production-tech-lead-71.md 21939633fe06f559dc9fcacfd0308ab6b8266a30ce9e6c5a2127423858bd45b6
+- 2026-11-19 00:21: brief selado docs/briefs/110-ship-to-production-tech-lead-72.md 2b3c14a96d2bd51a6a3859628716b2b87cead19ece6da450ad87d4cdf8cc0505
+- 2026-11-19 00:22: E2.221: review da ADR 0034 aprovado no 28752925, sem achados (só a ADR, 7 linhas; bate com a E2.214; mecanismos de pipeline marcados como pendentes; b54584d1 confere). fila539: merge na fila do back.
+- 2026-11-19 00:23: fila518: T15 portado com pronto rc 0 (server 2721) e pg 362 verdes; e2e de complementares e intensivo-sistemico com 95 verdes e 1 vermelho: SIS-CONS-06 (T2.6) acusa 15 cartões afetados pela mudança de critério sem aviso em 12 meses (O7, O9, O10, T1, EI-FL1 a 3, S1 a S7, EI-SUST), provável efeito do marco zero de 19/11 que entrou sem e2e local. fila538: K-430 com lock certo e pronto do e2e rc 0, mas COMP-01 com ERR_CONNECTION_REFUSED (rodou junto com o e2e do T15 na mesma porta). fila540: repetir o COMP-01 sozinho e rodar o SIS-CONS-06 na develop atual.
+- 2026-11-19 00:23: brief selado docs/briefs/110-ship-to-production-node-backend-47.md e2acb85ee74b6586409dea0be67d2566b16ccfd2e237485f7685d930aa07a8b1
+- 2026-11-19 00:24: E2.222: review do K-429 aprovado no ea7314ee (lugar certo no vitest de metricas, fora da cobertura com razão; recomendados A1 tirar a variável de ambiente e testar uma função divergentes com objetos fixos, A2 version ausente vira a string undefined). E2.224 volta curta. fila509/541: recomendados do 5a em conflito com a develop só pelo squash do 5a; resolver ficando com o lado da branch e conferir o diff contra a develop.
