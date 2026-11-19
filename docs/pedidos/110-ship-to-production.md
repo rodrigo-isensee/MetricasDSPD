@@ -964,3 +964,6 @@ DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) d
 - 2026-11-19 07:18: brief selado docs/briefs/110-ship-to-production-react-frontend-8.md 7f2096ee88a543dc1e63dece3d823a15950288305c47fc1f45d0aa654ff19ee5
 - 2026-11-19 07:19: E2.260 (react-frontend): porte do T15 e de K-412, K-414 e K-415 aplicado no front (14 arquivos sem adaptação, git apply limpo) e web/package.json com os pacotes em 0.2.0; sem install nem testes até a publicação de homologação dos pacotes; commit e push pedidos ao assistente (fila591).
 - 2026-11-19 07:19: Cadeia do T15 integrada: MR !53 na develop por squash (033d1750); pipeline 192106 sem jobs (P-110-18), pronto rc 0, pg 372/372, e2e de métricas 96/96. Pacotes 0.2.0 na develop.
+- 2026-11-19 07:20: fila591 (assistente): porte do T15 no front commitado e enviado, feature/105-t15-front em 33b3ddb1 (outro repositório), sem MR até a publicação dos pacotes 0.2.0.
+- 2026-11-19 07:20: Promoção do back com o T15 pedida ao assistente (fila592).
+- 2026-11-19 07:20: Promoção do back !54 develop para homolog (merge 256fc777, T15 e pacotes 0.2.0); pipeline 192110 failed como nas promoções anteriores; publicação dos pacotes 0.2.0 e do ambiente segue com o DevOps (pipeline manual).
