@@ -848,3 +848,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 02:18: fila505: K-427 (correção da R7-4 na ADR 0020) mesclado na develop pelo MR !36 (squash), develop = dd743adb; docs:check rc 0. Do K-427 resta só o smoke 200/421 no ambiente pelo DevOps.
 - 2026-11-19 02:30: fila-gitdev 02:30: F3 do lote 3 (coleta do BusinessMap com o contrato de job) mesclada na develop pelo MR !37 (squash), develop = 8bd7f7e8; pronto rc 0, pg 369 verdes.
 - 2026-11-19 02:31: fila539: ADR 0034 atualizada (publicação com pré-release na homolog e estável na main; exceção da 0.1.0) mesclada na develop pelo MR !38 (squash), develop = a66c5a9d; docs:check rc 0.
+- 2026-11-19 02:43: fila-gitdev 02:43: F1 do lote 3 (migrar e preparo de uma vez por versão) mesclada na develop pelo MR !39 (squash), develop = a1098dad; pronto rc 0, pg 371 verdes.
