@@ -241,6 +241,7 @@
 - E2.228 (tech-lead): delta do review do K-430 no front.
 - E2.229 (agile-coach): retrospectiva parcial do 110 da madrugada de 19/11 (erros que se repetiram, ações e donos), sem fechar o pedido.
 - E2.230 (node-backend): volta da F3: o pg coleta-bm-sinal isola o que semeia, para não contaminar o referencia-businessmap na suíte.
+- E2.231 (node-backend): F4: conferir e isolar os pg que gravam no esquema compartilhado da suíte (mesmo achado da F3).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -829,3 +830,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 01:43: fila-gitdev 01:43: F3 não mesclada: pronto rc 0, mas pg com 2 falhas em referencia-businessmap.pg.test.ts (datas de vigência), arquivo que a F3 não toca; a mesma suíte passou às 00:49 e 01:06. fila558: rodar o arquivo sozinho na F3 e, se falhar, na develop, para separar interferência de outra suíte pg de dependência da data.
 - 2026-11-19 01:44: brief selado docs/briefs/110-ship-to-production-node-backend-48.md 1784b9e9104a29ef3570f5dd310f83090a41d5d1c3c3ce2b7e483cbcb09554c7
 - 2026-11-19 01:44: F3: hipótese do assistente para o pg vermelho: coleta-bm-sinal.pg.test.ts (da F3) deixa marca dagua, card e referências no banco da suíte e o referencia-businessmap.pg.test.ts, rodando depois, vê a carga de hoje. E2.230 volta ao node-backend para isolar o pg da F3. A fila segue com F4, F1, F2, F7.
+- 2026-11-19 01:46: E2.230: causa confirmada: o filho coletor do coleta-bm-sinal grava com commit no esquema compartilhado da suíte (inclusive ref_tipo_card e ref_versao_criterio, que não aceitam DELETE); correção: o teste passa a usar esquema próprio (prefixoDeTeste, migrar com prefixo, DROP SCHEMA no fim), como acelerato-escala-p e apontamento; typecheck rc 0; pg pelo assistente. fila559.
+- 2026-11-19 01:48: brief selado docs/briefs/110-ship-to-production-node-backend-49.md cc5e8ad5261566616c7e64eb3a743078e6fe8d33a09e38a34618377824325198
