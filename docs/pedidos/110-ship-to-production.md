@@ -220,6 +220,7 @@
 - E2.207 (tech-lead): review do porte do T15 por identidade com o aprovado.
 - E2.208 (qa-engineer): QA do porte do T15.
 - E2.209 (react-frontend): porte do K-412, K-414 e K-415 (textos do T15) sobre o porte do T15, com A2 e A3 do QA incremental.
+- E2.210 (react-frontend): volta do porte do K-412/414/415: erro de lint no teste do T15 e prova do mutante do A3.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -741,3 +742,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-18 23:38: E2.208: QA do porte do T15 aprovado no 58e0b093 (t15 4, t15-tamanho-sprints 3, paridade do nucleoMock 8, todos verdes; os dois recomendados do QA original resolvidos; os três do E2.205 seguem recomendados e vão com K-412/414/415). Porte do T15 aprovado nos portões; merge espera a resposta do dono sobre a data do critério e o pronto, pg e e2e do assistente (fila521).
 - 2026-11-18 23:43: fila521: pareceres do porte do T15 commitados, feat/105-t15-porte = dea4cb72; pronto, pg e e2e na fila do assistente; sem MR até a decisão do dono. fila522: worktree 105-k412-porte sobre o T15 para portar K-412/K-414/K-415 (eb3cb753) com os recomendados A2 e A3 do E2.205 (corte por arquivo: mesmos arquivos do T15).
 - 2026-11-18 23:45: brief selado docs/briefs/110-ship-to-production-react-frontend-6.md c3041efff0a28dfe4dd0a940966b4d42e4f6087de86c1b8f03a00544ebd4d952
+- 2026-11-18 23:47: E2.209: porte de K-412, K-414 e K-415 sem commit (delta aprovado aplicado limpo nos 5 arquivos; A2 asserta a frase da média e a legenda; A3: a frase A média só vale lida com o P50 e o P85 só aparece com 20 sprints ou mais, o resto do bloco Leia continua; teste abaixo de 20 sem depender de maiúscula); complementares 397 e catalogo 6 verdes. Falta provar que o teste do A3 cai sem a correção. fila524: commit com o parecer aprovado do GitHub; depois review, QA e UX (A3 muda a tela).
+- 2026-11-18 23:49: brief selado docs/briefs/110-ship-to-production-react-frontend-7.md 10ae6bea7e78aef0b12c04326d90ba89207fd3057769c828c24d491fd8874afe
