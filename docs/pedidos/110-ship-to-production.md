@@ -382,6 +382,7 @@
 - E2.369 (react-frontend): E8 A1, equipe do fluxo segue para o Apontamento.
 - E2.370 (react-frontend): termos, 1 ramo sem cobertura em CartaoO2.tsx.
 - E2.371 (tech-lead): review do E8 A1.
+- E2.372 (qa-engineer): QA do E8 A1.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1359,3 +1360,4 @@ DECISÃO DO DONO (2026-11-19 18:23): Nos textos da tela, cada prioridade aparece
 - 2026-11-19 18:25: fila707: com espera de 15 s todos os testes do web dos termos passaram; caiu só por 1 ramo em CartaoO2.tsx (5973 de 5974). E2.370 cobre.
 - 2026-11-19 18:27: E2.369 E8 A1 feito (CA-110-E8-17 a 24): equipe da memória do fluxo segue ao Apontamento e volta; equipe inexistente ignorada com aviso; sem-time e slug histórico ficam só no Apontamento (recomendação da Q-E8-1, a confirmar). Testes: continuidade 8, filtro-setor 10, barra-e-ramos 28, rota 1, apontamento 62, visoes 19; tsc e eslint rc 0. fila713: commit.
 - 2026-11-19 18:29: brief selado docs/briefs/110-ship-to-production-tech-lead-110.md 20df9cadf4135b0897949e8efb605f4bd37a39868c7013705169b3d9de4883d5
+- 2026-11-19 18:33: brief selado docs/briefs/110-ship-to-production-qa-engineer-62.md 6162c34660f0b76461fda75951d3b629f8629897d4819d6cf01b05b022797ff4
