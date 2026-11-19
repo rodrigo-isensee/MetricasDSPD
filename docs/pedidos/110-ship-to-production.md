@@ -393,6 +393,7 @@
 - E2.380 (react-frontend): volta única do resumo (review A1 e A2, UX A1 a A9).
 - E2.381 (react-frontend): termos, pacote inicial acima do orçamento (202 KB de 200).
 - E2.382 (node-backend): K-342, testes pg de setor no lote 2.
+- E2.383 (tech-lead): delta do review dos termos depois da redução do pacote.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1399,3 +1400,6 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 19:36: fila712: lote 2 do back vermelho: pg 4 falhas (3 de setor do K-342 com os nomes na develop; 1 contagem 135 do vocabulário), prettier do ei-sust.test (vocabulário), e2e SIS-INV-03 por tempo. E1.39 corrige o vocabulário; fila725: assistente traz a develop ao K-342 antes da E2.382; bl1 e ac-colunas (dcc78d73) podem ir sozinhos; Expandir: conflito só no pnpm-lock, regenerar. Resumo commitado em 388ac1b2 (fila724).
 - 2026-11-19 19:38: fila633: ac:apoio-colunas commitado (dcc78d73), mas falhou com 'rede' pelo driver do Node enquanto o script de consultas conecta; colunas lidas pelo script (fila726). Cartão: conexão do comando ac:apoio-colunas (TLS, host, timeout); branch sem MR até lá.
 - 2026-11-19 19:39: brief selado docs/briefs/110-ship-to-production-node-backend-85.md 31721a9e2650d38b12e2552661d83ab0cbcbf184f6472d4b50b6723c8ff5c5ac
+- 2026-11-19 19:40: E2.381: pacote inicial dos termos de 202,19 para 192,16 KB (textos longos em chunk sob demanda por React.lazy, termos-base com a parte curta, imports diretos no lugar do barrel); F8 134,15, F11 132,77 ok; testes de termos e regressão por diretório verdes; tsc, eslint, prettier ok. fila729: commit; depois delta do review (código de produção mudou).
+- 2026-11-19 19:41: E2.382 K-342: causa nos fixtures (quadros fora da lista fechada, descartados por desenho); testes pg passam a usar 27 e 23; 576 testes não-pg e eslint rc 0; pg fica para o lote. fila730: commit e lote 2 de novo (K-342, bl1, vocabulário).
+- 2026-11-19 19:41: brief selado docs/briefs/110-ship-to-production-tech-lead-113.md 02066ec8ce2d02e568582b4bc3fc58695ebcaefa99c6680027aa5cd3fee7b8bf
