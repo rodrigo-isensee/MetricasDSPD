@@ -325,6 +325,7 @@
 - E2.312 (tech-lead): delta do review do Expandir.
 - E2.313 (qa-engineer): delta do QA do Expandir.
 - E2.314 (ux-designer): delta da revisão de interface do Expandir.
+- E2.315 (node-backend): volta da correção das equipes, teste do ramo descoberto de equipesDeTimes.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1154,3 +1155,5 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 13:01: brief selado docs/briefs/110-ship-to-production-qa-engineer-53.md 829e3d41ff2d46dee4704bd34a3400a55f4014718d3b3c63397fbc691dd4685d
 - 2026-11-19 13:01: brief selado docs/briefs/110-ship-to-production-ux-designer-5.md 5b18dea17ff5a45ab29608934596de23db264ee1c5fdf7d9599ec42fdc434d6b
 - 2026-11-19 13:02: Equipes (fila639) com pg 375/375 e e2e 96/96 em fc5c4827; pronto caiu só em plataforma2 gerado = versionado (openapi.json sem setorId); E2.311 (node-backend) regenera. Expandir: volta commitada 40a8fd70 (outro repositório); deltas de review, QA e UX disparados (E2.312 a E2.314).
+- 2026-11-19 13:04: brief selado docs/briefs/110-ship-to-production-node-backend-74.md 8bb1998a1783f0effb9c519ae99da305cb860ccaf53c8897174523b7b0d62c86
+- 2026-11-19 13:05: Expandir aprovado nos três deltas (E2.312 review, E2.313 QA com mutante M4, E2.314 UX) em 40a8fd70 (outro repositório); tech-lead separa em dois MRs pelo teto H1 (cartões grandes recolhidos, cerca de 45 linhas; Expandir com teto: excedido, cerca de 215). Merge pedido (fila643).
