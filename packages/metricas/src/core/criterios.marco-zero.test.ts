@@ -1,0 +1,50 @@
+import { describe, expect, it, vi } from 'vitest'
+import type { VersaoCriterio } from '@metricas-dspd/contratos'
+
+// Módulo real: o setup global troca o marco por "sem marco" só para os testes legados de cálculo.
+const real = await vi.importActual<typeof import('./criterios')>('./criterios')
+const { MARCO_ZERO_CRITERIO, marcacoesNoPeriodo, criteriosDe } = real
+
+const v = (id: string, data: string): VersaoCriterio => ({
+  id,
+  data,
+  descricao: id,
+  afeta: ['O9'],
+})
+
+describe('marco zero da T2.6 (P-110-29 = A)', () => {
+  const periodo = { inicio: '2026-10-01', fim: '2026-12-31' }
+
+  it('o marco é 2026-11-19', () => {
+    expect(MARCO_ZERO_CRITERIO).toBe('2026-11-19')
+  })
+
+  it('versão anterior ao marco não marca', () => {
+    expect(marcacoesNoPeriodo('O9', periodo, [v('antiga', '2026-11-18')])).toEqual([])
+  })
+
+  it('versão no marco e depois do marco marca', () => {
+    const ids = marcacoesNoPeriodo('O9', periodo, [
+      v('depois', '2026-12-01'),
+      v('no-marco', '2026-11-19'),
+    ]).map((m) => m.id)
+    expect(ids).toEqual(['no-marco', 'depois'])
+  })
+
+  it('série e janela de uma série que cruza só versões antigas ficam sem aviso, sem apagar o registro', () => {
+    const versoes = [v('a', '2026-10-14'), v('b', '2026-11-10')]
+    const c = criteriosDe('O9', periodo, periodo, versoes)
+    expect(c).toEqual({ serie: [], janela: [] })
+    expect(versoes).toHaveLength(2)
+  })
+
+  it('mistura: só as versões do marco em diante entram, em ordem de data', () => {
+    const c = criteriosDe('O9', periodo, periodo, [
+      v('nova', '2026-12-02'),
+      v('velha', '2026-11-10'),
+      v('marco', '2026-11-19'),
+    ])
+    expect(c.serie.map((m) => m.id)).toEqual(['marco', 'nova'])
+    expect(c.janela.map((m) => m.id)).toEqual(['marco', 'nova'])
+  })
+})

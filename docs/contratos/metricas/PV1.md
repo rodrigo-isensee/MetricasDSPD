@@ -1,6 +1,6 @@
 # Contrato da métrica PV1
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica PV1. Público: time (back-end, front-end, QA). Revisão: 2026-10-13.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica PV1. Público: time (back-end, front-end, QA). Revisão: 2026-11-18.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -581,16 +581,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
     }
   ],
   "oQueMudou": {"trimestre":"2026-T3","texto":"Publicamos a agenda de manutenção com antecedência."},
-  "criterios": {
-    "serie": [
-      {
-        "id": "pesquisa-q-v2",
-        "data": "2026-04-01",
-        "descricao": "Questionário v2: texto da pergunta sobre informação ajustado."
-      }
-    ],
-    "janela": []
-  },
+  "criterios": {"serie":[],"janela":[]},
   "base": {"n":24,"unidade":"respostas","janela":null}
 }
 ```
