@@ -373,6 +373,7 @@
 - E2.360 (tech-lead): delta do review do O22.
 - E2.361 (node-backend): lote 3 com a develop, testes e pronto.
 - E2.362 (react-frontend): termos, pronto vermelho depois da develop (S10, O18, Pede atenção).
+- E2.363 (tech-lead): review do lote 3.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1323,3 +1324,4 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:25: fila687: termos com a develop do front (b82cbbf2); pronto do web rc 1 em ramos S10, semanal O18 e sustentacao ramos (Pede atenção singular); e2e 30 rc 0. E2.362 separa tempo de regressão. Vocabulário do Acelerato em 409cca1b: E1.32 review e E1.33 segurança disparados; QA depois (carga).
 - 2026-11-19 17:32: E2.361 lote 3: merge da develop sem quebra; cobertura do mock coberta com um teste (sem código de produção); pronto de metricas (2ª rodada, timeout intermitente de complementares.test sob carga), mock e server rc 0. fila699: commit; portões depois.
 - 2026-11-19 17:33: E2.362: os 3 testes do pronto dos termos passam isolados (S10 1,5 s, O18 2,9 s, Pede atenção 1,0 s): carga, não regressão. fila700: pronto de novo com a máquina sem testes de agentes; o Jarvis não dispara teste até o fim.
+- 2026-11-19 17:36: brief selado docs/briefs/110-ship-to-production-tech-lead-108.md 164cfdec955555000c562c5f1c53cb773e0857fa2f7dec068050a859f50603a8
