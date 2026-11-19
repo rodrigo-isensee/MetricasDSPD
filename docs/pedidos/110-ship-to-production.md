@@ -951,3 +951,8 @@ DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) d
 - 2026-11-19 06:31: brief selado docs/briefs/110-ship-to-production-node-backend-60.md daf0b823c94aa52b69d7c3cf59bf26b0526f4c55d4a58bcb2752462304825bf1
 - 2026-11-19 06:32: fila580 (assistente) em e171fe25: suíte pg rc 0 (362/362), e2e complementares e intensivo-sistemico rc 0 (96), pronto rc 1 só por prettier em criterios.marco-zero.test.ts.
 - 2026-11-19 06:32: E2.257 (node-backend): brief 60 selado e disparado: versão 0.2.0 nos três pacotes, A1 do changelog e prettier do teste do marco zero.
+- 2026-11-19 06:35: E2.257 (node-backend): versão 0.2.0 nos três pacotes, A1 do changelog com o id de 19/11 (git grep do id antigo vazio), prettier no teste do marco zero; lint rc 0, teste do marco zero 7/7; sem commit; commit, push e pronto pedidos ao assistente (fila584).
+- 2026-11-19 06:38: brief selado docs/briefs/110-ship-to-production-tech-lead-83.md 9e49674552314034ce6ec418c184f84cd0432362e2deedc09408121d2a6fef43
+- 2026-11-19 06:41: fila585 (assistente): commit 91336ab4 da E2.257 com os pareceres E2.254 e E2.255, push rc 0.
+- 2026-11-19 06:41: E2.258 (tech-lead): delta do review aprovado em 91336ab4; A1 resolvido, versão 0.2.0 sem colisão com o registry (só 0.1.0 publicada).
+- 2026-11-19 06:41: forge-check entrega --etapa codigo em 91336ab4: não cumpriu por escopo da cadeia inteira (10 commits do porte do T15 além do brief 60), ref local de origin desatualizada (sandbox sem fetch; remoto em 91336ab4 pelo assistente) e parecer sem commit na worktree; mérito coberto por review e QA. MR e merge pedidos ao assistente (fila586).
