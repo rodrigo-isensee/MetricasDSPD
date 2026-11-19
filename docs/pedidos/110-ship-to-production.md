@@ -235,6 +235,8 @@
 - E2.222 (tech-lead): review do K-429.
 - E2.223 (tech-lead): review do K-430 no front.
 - E2.224 (node-backend): volta do K-429 com A1 (sem variável de ambiente, função divergentes testada) e A2 (version ausente falha).
+- E2.225 (qa-engineer): SIS-CONS-06 do e2e do back alinhado ao marco zero da T2.6 (P-110-29), no fim da cadeia do T15.
+- E2.226 (tech-lead): delta do review do K-429.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -795,3 +797,6 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:24: E2.224: volta do K-429 sem commit (sem VERSAO_UNICA_RAIZ; função divergentes testada com objetos fixos; version ausente ou vazia falha nomeando o pacote); 5 testes verdes. fila542: commit e push; delta do review depois.
 - 2026-11-19 00:25: brief selado docs/briefs/110-ship-to-production-tech-lead-73.md bad30ec7ca9d2601cc20b1caa9c7ebd05540b704f1b3e48d4d8fc6bca8c90741
 - 2026-11-19 00:25: fila540 item 1: K-430 com COMP-01 sozinho 8 verdes, rc 0; commit e push, fix/k430-playwright-versao = 0dbf221e. Review E2.223. Item 2 (SIS-CONS-06 na develop) pendente.
+- 2026-11-19 00:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-41.md 06c4d9cf25db75548b1dd3d3445f15876e4a12768965412c563a50dc47a0dccc
+- 2026-11-19 00:27: brief selado docs/briefs/110-ship-to-production-tech-lead-74.md 239e1216d09ff7b48e5bd37099d7a8991cbf5dea969a8cb4ab786a639c6bae09
+- 2026-11-19 00:27: fila540 item 2: SIS-CONS-06 falha também na develop atual sem o T15 (mesmos 15 cartões): causa é o marco zero (P-110-29 = A, versões anteriores a 19/11 não marcam) e o e2e ainda espera as marcações de março e junho; o marco zero entrou sem e2e local (lição para a retro). E2.225 ajusta o caso na cadeia do T15. fila542: K-429 com a volta, 819c409c; E2.226 delta do review.
