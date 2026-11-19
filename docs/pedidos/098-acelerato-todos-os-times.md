@@ -40,6 +40,7 @@
 - E1.25 (tech-lead): review dos rótulos da origem.
 - E1.26 (qa-engineer): QA dos rótulos da origem.
 - E1.27 (software-architect): vocabulário dos times novos (A1 e D3) a partir da coleta 10.
+- E1.28 (ux-designer): A3, texto do recorte da Sustentação para todos os times.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -115,3 +116,5 @@ DECISÃO DO DONO (2026-11-19 16:22): P-098-3: com a contagem da coleta 10 (6343 
 - 2026-11-19 16:18: Coleta 10 na homologação: estado ok, 6343 chamados lidos, 1197 novos, 32385 etapas (5435 novas), foraDoRecorte 0; projeção 11 com 1197 chamados. Aviso ADR: 628 chamados SSSC das equipes fora das organizações do recorte (orgs 3 e 13, decisão 6 de 12/11; a 8 fica fora). Contagens fora do domínio a analisar pelo time: etapa 3614, workflow 1166, prioridade 1031 (prioridade fora da escala_p 1031), categoria 716, status 195, tipo de prioridade 213, sem etapas 373. P-098-3 levada ao dono com a contagem.
 - 2026-11-19 16:24: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-5.md 01022a1db6e28c6008bf77c4958c4b0805eae52e8a606bc9a43ac8c6d468adbb
 - 2026-11-19 16:33: E1.27 entregue (docs/architecture/098-d3-vocabulario.md): a coleta 10 passou o critério de reversão R1 (prioridade 16,3%, categoria 11,3%, acima de 5%); P-098-V0 ao dono (recomendação A: fica na homologação, produção só com o vocabulário e coleta abaixo de 5%); V1 a V5 depois do ac:apoio-vocabulario (comando novo, só SELECT em sessão READ ONLY); runbook do A4 corrigido para coleta ac --releitura --reconhecer-mudanca. Achado: o CLAUDE.md diz API só com GET, mas o ADR 0023 e o código leem a tabela MySQL.
+- 2026-11-19 16:43: brief selado docs/briefs/098-acelerato-todos-os-times-ux-designer-1.md 5d6ffb98c675a537812560fafa118852c07fba088ee1c32ac7bbc652b5714e9f
+- 2026-11-19 16:43: Dono: 'pode rodar eu nao tenho acesso ao banco'. fila688: pedido ao assistente para rodar a consulta só de leitura das prioridades (sem pessoa) com as credenciais de leitura que ele já usa; senão, lote V (ac:apoio-vocabulario). E1.28 UX do texto do recorte (A3) disparada.
