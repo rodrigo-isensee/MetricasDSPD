@@ -333,6 +333,7 @@
 - E2.320 (qa-engineer): delta do QA do K-342.
 - E2.321 (node-backend): Visão geral com dado real (P-110-52).
 - E2.322 (react-frontend): fecho do front das equipes com o tipo do contrato 0.3.0.
+- E2.323 (node-backend): volta da Visão geral real (eslint do pre-push e documentos gerados).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1185,3 +1186,4 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 14:08: brief selado docs/briefs/110-ship-to-production-react-frontend-16.md 1e40bbb18091649b169734f8fb0c9d9e54644fbfa9b08fb256c7f59e2815a240
 - 2026-11-19 14:09: 098 E1.24 (node-backend): só a equipe 103 divergia (origem PROJETO NOVA ERA com espaço final); tipo e organizações já idênticos; erro fora-do-recorte passa a citar a coluna sem valor; equipes 27, 261, 342 e 343 do recorte sem chamado na consulta ficam; testes 34, 19 e 17, tsc e eslint rc 0. Commit pedido (fila653).
 - 2026-11-19 14:09: E2.321 (node-backend): Visão geral com dado real nas partes reais (Operacional O2, O1, BLOQUEADOS, O10, O12; Tático T2, T4, T9; Sustentação S2, S1, S2_P1; EI_FL1 e EI_SUST); Estratégico, FL2 e FL3 saem em semDadoReal sem número; O1 sem limite vira sem-meta; contrato com campo opcional semDadoReal; pronto do server rc 0, cobertura 100%. Pendências: docs:gerar (snapshots e docs/contratos), metricas.md, versão dos pacotes, front tratar a ausência do Estratégico e o semDadoReal, e o S1 da Visão geral sem o portão de escala_p (regra). Commit pedido (fila654).
+- 2026-11-19 14:11: brief selado docs/briefs/110-ship-to-production-node-backend-77.md 27b2d4fb6a1a2ddfa76bbf4cb745dafdf2ea25130dd45353cb0a388d4e84d7ca
