@@ -539,3 +539,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 21:27: 2026-11-18 21:27 fila479: F7 commitada local a7afc745. Tudo do 110 commitado localmente; esperando o GitDev para push, portões e merges.
 - 2026-11-18 21:41: 2026-11-18 21:41 GitDev ainda fora às 21:41 (SSH 2244 sem rota, API 403); o assistente testa a cada minuto e faz os pushes armados quando voltar.
 - 2026-11-18 21:56: brief selado docs/briefs/110-ship-to-production-agile-coach-1.md 6bd67af71d4ccb8cc308c3e8d0f1b2aa90b7af5e45dcdd83296d26367b5d27ce
+- 2026-11-18 21:58: 2026-11-18 21:58 E2.149: retro parcial do 110 em docs/retros/110-parcial-18-11-noite.md (11 itens na develop, lead time de 6 a 100 min; 3 itens devolvidos; 7 erros com causa, ação e dono: carga da máquina, checagem de já mesclado, git stash, briefs sem commit pedindo push, agentes sem shell, pg sem banco, develop do front apagada). Pedido não fechado.
