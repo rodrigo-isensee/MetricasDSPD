@@ -299,6 +299,7 @@
 - E2.286 (react-frontend): porte da tela do K-215 ao front do GitDev.
 - E2.287 (software-architect): volta do lote 1 (A1, A2 do review E2.277 e a P-110-38).
 - E2.288 (tech-lead): lista do que falta para Acelerato, operacional e Apontamento ficarem redondos (ordem do dono de 19/11 09:21).
+- E2.289 (react-frontend): volta do Expandir pela P-110-41 (botão do cartão inteiro fica, gráficos grandes abrem recolhidos).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1070,3 +1071,7 @@ DECISÃO DO DONO (2026-11-19 09:17): P-110-42: MR sem pipeline criado (desde 08:
 - 2026-11-19 09:21: ORDEM DO DONO (09:21): deixe tudo redondo das métricas do Acelerato, operacionais e apontamento primeiro. Depois volte para as táticas. E2.288 (tech-lead): levantamento do que falta nas três áreas.
 - 2026-11-19 09:21: brief selado docs/briefs/110-ship-to-production-tech-lead-92.md 8a5401a75d8f4fbabec5c9580bbd6d408c312b46e2d3029850c9316a94b07f25
 - 2026-11-19 09:21: brief selado docs/briefs/110-ship-to-production-tech-lead-92.md 1b15ed0633d4b8426b618c72add30d1e717e0f94d3b8a0dddab46c12cff329b2
+- 2026-11-19 09:22: brief selado docs/briefs/110-ship-to-production-react-frontend-13.md 4d34e5b7fe1c7781ae2b2bc9965223574ec2e6c39c3f687ff12734d3d8228a8a
+- 2026-11-19 09:22: brief selado docs/briefs/110-ship-to-production-react-frontend-13.md 8aeaae776fe35d15844b7cd983743e7599206a7111dcf49ba880e5d6afb725ac
+- 2026-11-19 09:23: brief selado docs/briefs/110-ship-to-production-react-frontend-13.md f31ce46e6b790359266c920e8925f7dcd97c9d797fedf55fda6d9d2f5f19a5fa
+- 2026-11-19 09:23: E2.285 (react-frontend): 10 linhas com Expandir em 7 tabelas (O2, Bloqueados, T5, T7, Motivos, Falhas recentes, Mudanças de critério), componente ExpandirLinhas, anunciar no ContextoPainel; 11 testes novos, suíte do web 1944 de 1946 antes de duas correções, depois rerun verde; tsc, eslint e prettier rc 0; CartaoDistribuicao e demais tabelas sem corte nesta entrega. E2.289 volta pela P-110-41 disparada. fila622: front !20 na develop, promoção !21 e publicação do front em curso.
