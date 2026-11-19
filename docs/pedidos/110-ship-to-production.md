@@ -822,3 +822,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 01:06: fila-gitdev 01:06: K-429 mesclado na develop pelo MR !31 (squash), develop = c7fe01a3; pronto rc 0, pg 363 verdes.
 - 2026-11-19 01:07: F3: conferência do diff --stat contra a develop só com arquivos da F3 (fila554 libera). F2: conflito add/add nos pareceres da F0; fila555 estende a regra: todo arquivo da F0, código ou parecer, fica com a versão da develop; vale para F1, F2, F7 e 5b.
 - 2026-11-19 01:13: fila534: K-428 mesclado na develop do front pelo MR !13 (squash), develop do front = f3684046; pronto do front rc 0. fila552: o K-417 abortou pela conferência antiga do script do front (o stat final só tinha o seletor e o parecer); fila556 manda aplicar a conferência nova no front e seguir.
+- 2026-11-19 01:13: Promoção do front develop -> homolog: MR !14 mesclado (912e621e, 2 commits, com o K-428); develop do front mantida em f3684046. K-417 e K-430 na próxima.
