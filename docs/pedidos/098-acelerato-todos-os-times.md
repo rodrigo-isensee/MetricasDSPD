@@ -42,6 +42,7 @@
 - E1.27 (software-architect): vocabulário dos times novos (A1 e D3) a partir da coleta 10.
 - E1.28 (ux-designer): A3, texto do recorte da Sustentação para todos os times.
 - E1.29 (software-architect): de-para de categorias e de status e etapas com os valores reais.
+- E1.30 (node-backend): vocabulário parte 1: categorias, grafias de status e PADRÃO = P4.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -67,6 +68,7 @@ DECISÃO DO DONO (2026-11-12 15:53): Decisão 11 (P-098-2): 11a, recalcular a s�
 PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, só o B3 → "P-098-S1: o workflow 333 (Pequenas Melhorias, quadro 79) sempre foi de features (correção: vale desde 2026-11-10, sem marca nos gráficos) ou passou a ser de features numa data (processo: marca nas métricas do fluxo nessa data)? Recomendação: correção, pela sua frase 'esses cards são de features'."
 DECISÃO DO DONO (2026-11-19 14:52): Coleta do Acelerato na homologação: exceção para a vigência aberta hoje (19/11), para o ref-sync com o rótulo corrigido da equipe 103 passar ainda hoje, em vez de esperar 20/11. → "B" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 16:22): P-098-3: com a contagem da coleta 10 (6343 chamados, 1197 novos, 0 fora do recorte, 628 SSSC fora das organizações 3 e 13), liberar o painel do Acelerato com os times novos; os 628 seguem fora. → "A" · atributos: confere=seguro; forge=0.47.9
+DECISÃO DO DONO (2026-11-19 17:00): P-098-V1: as prioridades PADRÃO do Acelerato (SSSC - PADRAO, 1028 chamados em 9 times; PROJETO NOVA ERA - PADRÃO; CONTABILIDADE - PADRÃO) valem P4, como NORMAL, com o prazo da matriz do DSPD. → "A" · atributos: confere=seguro; forge=0.47.9
 
 ## Histórico
 - 2026-11-11 13:35: pedido aberto pelo Jarvis a partir do 097.
@@ -123,3 +125,4 @@ DECISÃO DO DONO (2026-11-19 16:22): P-098-3: com a contagem da coleta 10 (6343 
 - 2026-11-19 16:48: fila688: prioridades do recorte (6371 chamados): só SSSC - PADRAO (1028, 9 times), PROJETO NOVA ERA - PADRÃO (1) e CONTABILIDADE - PADRÃO (1) sem mapa; 31 nulos. P-098-V1 ao dono: PADRÃO = P4 (recomendação), P3 ou sem prioridade. fila689: consultas de categorias e status para a V2 e a V3.
 - 2026-11-19 16:51: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-6.md 7c5915ac1cf52db83fa05bdbd0f285e58d4a6a91f51e324a135f6a3629c23c8e
 - 2026-11-19 16:56: E1.29 de-para (docs/architecture/098-de-para-categorias-etapas.md): 29 categorias novas (715 chamados) entram sem pergunta pela regra de 31/10 (categoria cai para perto de 0%); TESTADEV444 fora; 4 grafias de status entram sem pergunta; 17 nomes de status (166 chamados) em 4 famílias vão ao dono (Q1 classes, Q2 esperas, Q3 SSSC-DEV-INCIDENTE-PROTHEUS como incidente); GMUD, ATU, ADM, M e R de outras áreas (628) sem natureza sem pergunta. Ressalvas: a consulta não agrupa por byte (6 nomes a conferir) e as etapas do histórico pedem a V3.
+- 2026-11-19 17:01: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-10.md d5ca3fc6bfbd1e6c94b1ad06ef05d7de82047a53922384f605e287e0c1f54f1f
