@@ -99,6 +99,26 @@ describe('registroChamado (Q1 -> staging)', () => {
     expect(fora.ticket_key).toBe(900000002);
   });
 
+  it('fora-do-recorte diz qual campo divergiu (só o nome da coluna, sem valor)', () => {
+    const casos: [Record<string, unknown>, string][] = [
+      [{ tipo_ticket_key: D.tipoTicketKeyFora }, 'tipo_ticket_key'], [{ tipo_ticket: 'MARCADOR-X' }, 'tipo_ticket'],
+      [{ organizacao_key: D.organizacaoKeyFora }, 'organizacao_key'], [{ organizacao: 'MARCADOR-X' }, 'organizacao'],
+      [{ equipe_key: D.equipeKeyFora }, 'equipe_key'], [{ equipe: 'MARCADOR-X' }, 'equipe'],
+    ];
+    for (const [sobre, coluna] of casos) {
+      const e = erroDe(() => lido(sobre));
+      expect(e).toMatchObject({ codigo: 'fora-do-recorte', idOrigem: '900000001', coluna });
+      expect(JSON.stringify(e)).not.toContain('MARCADOR');
+    }
+  });
+
+  it('rótulos do dicionário iguais ao texto da origem, com o espaço final da equipe 103', () => {
+    const listas: ListasRecorte = { ...LISTAS, equipes: new Map([[103, 'PROJETO NOVA ERA ']]) };
+    const base = projetada({ equipe_key: 103, equipe: 'PROJETO NOVA ERA ' });
+    expect(() => registroChamado(base, listas, new Contadores())).not.toThrow();
+    expect(erroDe(() => registroChamado({ ...base, equipe: 'PROJETO NOVA ERA' }, listas, new Contadores()))).toMatchObject({ codigo: 'fora-do-recorte', coluna: 'equipe' });
+  });
+
   it('CT-05: status, prioridade e categoria só entram por domínio fechado; fora vira nulo com contagem, sem o valor', () => {
     const c = new Contadores();
     const longo = `MARCADOR-056-TEXTO-LIVRE ${'x'.repeat(200)}`;

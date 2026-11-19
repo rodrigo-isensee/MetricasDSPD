@@ -101,10 +101,17 @@ export type ChamadoLido = {
 /** Confere uma chave e o nome que a acompanha contra a lista vigente: fora dela a coleta falha fechado (CA-11). */
 function conferirRecorte(v: z.output<typeof esquemaChamado>, listas: ListasRecorte): void {
   const id = String(v.ticket_key);
-  const pares: [ReadonlyMap<number, string>, number, string][] = [
-    [listas.tipos, v.tipo_ticket_key, v.tipo_ticket], [listas.organizacoes, v.organizacao_key, v.organizacao], [listas.equipes, v.equipe_key, v.equipe],
+  /** Por campo: a coluna da chave e a do nome; o erro cita só o nome da coluna que divergiu, nunca o valor. */
+  const pares: [ReadonlyMap<number, string>, number, string, string, string][] = [
+    [listas.tipos, v.tipo_ticket_key, v.tipo_ticket, 'tipo_ticket_key', 'tipo_ticket'],
+    [listas.organizacoes, v.organizacao_key, v.organizacao, 'organizacao_key', 'organizacao'],
+    [listas.equipes, v.equipe_key, v.equipe, 'equipe_key', 'equipe'],
   ];
-  for (const [lista, k, nome] of pares) if (lista.get(k) !== nome) throw new ErroColeta('fora-do-recorte', { entidade: 'chamado', idOrigem: id });
+  for (const [lista, k, nome, colunaChave, colunaNome] of pares) {
+    const esperado = lista.get(k);
+    if (esperado === undefined) throw new ErroColeta('fora-do-recorte', { entidade: 'chamado', idOrigem: id, coluna: colunaChave });
+    if (esperado !== nome) throw new ErroColeta('fora-do-recorte', { entidade: 'chamado', idOrigem: id, coluna: colunaNome });
+  }
 }
 
 /** Linha da Q1 -> registro do staging. Falha fechado em coluna fora da lista, valor inválido ou linha fora do recorte. */
