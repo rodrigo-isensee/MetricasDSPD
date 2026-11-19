@@ -343,6 +343,7 @@
 - E2.330 (node-backend): volta do A1 do review da Visão geral real (S1 sem escala_p).
 - E2.331 (react-frontend): segunda entrega dos termos (CA-9 a CA-12, CA-17).
 - E2.332 (react-frontend): front da Visão geral lê semDadoReal (partes sem dado real com o motivo, em vez de sumir).
+- E2.333 (react-frontend): front das equipes, cobertura de ramos a 100% (pronto caiu em 99,93%).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1217,3 +1218,5 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 14:49: E2.325 QA do front das equipes aprovado (0 bloqueantes; A1 recomendado: anúncio acessível ao remover o chip de setor, cartão baixo). Pedido ao assistente: commit dos pareceres, merge, promoção e publicação na frente de tudo (fila662).
 - 2026-11-19 14:54: E2.330 A1 da Visão geral feito: s1SemEscala no modo real omite S1 e o alerta, parte S1 em semDadoReal; contrato com S1 no enum, openapi e docs regenerados; pronto do server rc 0 (2790 testes, cobertura 100%). fila664: commit dos pareceres e da volta. Depois: delta do review e do QA e o front que lê semDadoReal na mesma branch.
 - 2026-11-19 14:57: brief selado docs/briefs/110-ship-to-production-react-frontend-19.md 44e6a7da57b1034b853d30a6cfb6d1e138ac1f9fcc359947eecc749ac36c1b98
+- 2026-11-19 15:00: brief selado docs/briefs/110-ship-to-production-react-frontend-20.md a095a41f504bfdc5d5bad6618fb4f359a558441af8f9928b41356c8878ef5fc3
+- 2026-11-19 15:00: fila660: pronto do front das equipes rc 1 só por cobertura de ramos (99,93%, 4 de 5933; 1944 testes verdes); e2e de complementares rc 0. E2.333 (react-frontend) cobre os ramos; o assistente segue com os rótulos (fila665).
