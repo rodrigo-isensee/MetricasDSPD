@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Gate do autor: fronteiras + tamanho do bundle. O hash da base mock fica fora: o gerador vive no back-end. Node puro.
+// Gate do autor: fronteiras + tamanho do bundle. O hash da base mock fica fora (sem linha de base neste repositório; pnpm run hash-base usa o pacote @metricas-dspd/mock). Node puro.
 // Pré-requisito: na raiz, pnpm run pronto (ou pnpm run check e pnpm run build). Uso: cd e2e && pnpm run gate
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';

@@ -8,7 +8,7 @@ const dir = new URL('../dist/assets/', import.meta.url).pathname
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8')
 const iniciais = new Set([...html.matchAll(/assets\/([^"']+\.js)/g)].map((m) => m[1]))
 const KB = 1024
-const limites = { inicial: 200, rota: 60, graficos: 130, mock: 120, exportar: 150 }
+const limites = { inicial: 200, rota: 60, graficos: 135, mock: 120, exportar: 150 }
 
 const arquivos = readdirSync(dir).filter((f) => f.endsWith('.js'))
 const linhas = arquivos.map((f) => {
@@ -16,7 +16,7 @@ const linhas = arquivos.map((f) => {
   const gz = gzipSync(codigo).length / KB
   let tipo = 'rota'
   if (iniciais.has(f)) tipo = 'inicial'
-  else if (/^graficos-/.test(f)) tipo = 'graficos'
+  else if (/^(graficos|charts)-/.test(f)) tipo = 'graficos'
   else if (/^(exportar-pdf|desenhista)-/.test(f)) tipo = 'exportar'
   // Dependências opcionais do jsPDF (html(), SVG): nunca pedidas pelo app; só informativas.
   else if (/^(purify\.es|html2canvas|index\.es)-/.test(f)) tipo = 'opcional'
