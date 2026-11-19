@@ -405,6 +405,7 @@
 - E2.392 (security-engineer): segurança dos times de fluxos ativos.
 - E2.393 (tech-lead): delta do review do Expandir com 5 linhas.
 - E2.394 (qa-engineer): delta do QA do Expandir com 5 linhas.
+- E2.395 (node-backend): K-342, ordem esperada no teste pg de setor.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1441,3 +1442,6 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:21: E2.391 QA dos times ativos aprovado em b2e11a94 (4 arquivos rc 0; mutantes da coleta mortos; os do SQL só o pg mata: A1 recomendado, conferir o pg no lote do assistente).
 - 2026-11-19 20:22: brief selado docs/briefs/110-ship-to-production-qa-engineer-66.md 194fdcd822b64c4ae9ae6500e53bc0c8be4391466d5e318c0058f38801e3f06b
 - 2026-11-19 20:22: E2.393 delta do review do Expandir aprovado em 1a731420 (LIMITE_LINHAS = 5 num ponto, COMP-13 conforme a spec; A5 recomendado: spec ainda diz '10 primeiras' na linha 28). E2.394 delta do QA disparado.
+- 2026-11-19 20:22: E2.392 segurança dos times ativos aprovada em b2e11a94, sem achados (coluna sem pessoa, GRANT coerente, allow-list só is_enabled). A falha única do teste E2.389 vista pela segurança coincide com o mutante (c) do QA rodando na mesma worktree (habilitado nulo): não é instabilidade. Falta o review E2.390.
+- 2026-11-19 20:23: brief selado docs/briefs/110-ship-to-production-node-backend-87.md 142d60c6b5f2c4e646d0ec804e732ca7ad6f422d9b5fa54d32a74758a4fb8b3a
+- 2026-11-19 20:24: fila730: lote 2 do back (K-342 5fb892cd, bl1, vocabulário): pronto e e2e verdes; pg com 1 falha só de ordem esperada (plataformas antes de sem-setor) no teste do K-342. E2.395 ajusta a expectativa.
