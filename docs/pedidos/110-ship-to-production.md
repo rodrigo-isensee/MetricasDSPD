@@ -344,6 +344,7 @@
 - E2.331 (react-frontend): segunda entrega dos termos (CA-9 a CA-12, CA-17).
 - E2.332 (react-frontend): front da Visão geral lê semDadoReal (partes sem dado real com o motivo, em vez de sumir).
 - E2.333 (react-frontend): front das equipes, cobertura de ramos a 100% (pronto caiu em 99,93%).
+- E2.334 (tech-lead): delta do review do front das equipes depois da cobertura.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1222,3 +1223,6 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 15:00: fila660: pronto do front das equipes rc 1 só por cobertura de ramos (99,93%, 4 de 5933; 1944 testes verdes); e2e de complementares rc 0. E2.333 (react-frontend) cobre os ramos; o assistente segue com os rótulos (fila665).
 - 2026-11-19 15:01: E2.332 front da Visão geral: partes sem dado real aparecem no lugar com título, 'Sem dado real ainda' e a frase do motivo; aviso quando tudo vazio; mock igual. 23 testes de visao-geral, tsc, eslint e prettier rc 0. fila666: commit. Depois: delta do review e do QA e revisão de UX dos textos.
 - 2026-11-19 15:02: fila664: Visão geral back com a volta do A1 em 6e46d37b (pareceres em 8b359004). Cobertura do front das equipes: BarraFiltros.tsx 114/118 ramos (fila662), com a E2.333. Portões da Visão geral (delta do review e do QA, UX) numa passada só no head com o front (fila666).
+- 2026-11-19 15:02: E2.331 termos, segunda entrega: dica no th de 30 colunas, NumeroGrande com leitura expandida, Pede atenção e Visão geral com dica, LegendaPrevisao em T6 e E5, teste estático CA-17 por lista fechada de arquivos; P-2 (repetições do Monte Carlo) segue aberta. 18 arquivos de teste, tsc, eslint, prettier rc 0. fila667: commit. Cruza VisaoGeralPage.tsx e textos.ts com a Visão geral real: ela entra primeiro.
+- 2026-11-19 15:15: E2.333: os 4 ramos estavam em BarraFiltros.tsx (plural do anúncio, agora com teste; dois ?? mortos simplificados). 13 arquivos de filtros, tsc, eslint, prettier rc 0. fila668: commit, push e pronto; delta do review no novo head.
+- 2026-11-19 15:17: brief selado docs/briefs/110-ship-to-production-tech-lead-102.md aa9c904fd67983a3284e312c943a39495b4464feb1afad5f2fd4246a35e88ddd
