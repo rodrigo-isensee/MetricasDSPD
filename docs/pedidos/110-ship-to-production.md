@@ -269,6 +269,7 @@
 - E2.256 (software-architect): ADR 0034 ajustada à P-110-34 (estável publicada da homolog; sem rc obrigatório; controle da main do front só estável dispensado).
 - E2.257 (node-backend): versão dos três pacotes de 0.2.0-rc.1 para 0.2.0 na cadeia do T15 (P-110-34).
 - E2.258 (tech-lead): delta do review da versão 0.2.0 e do changelog do T15 (A1 da E2.254).
+- E2.259 (tech-lead): review da ADR 0034 ajustada à P-110-34.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -938,3 +939,12 @@ DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) d
 - 2026-11-19 06:19: brief selado docs/briefs/110-ship-to-production-tech-lead-81.md c6880631286da5ca62707ebe2c51241a0a1b09737f9755c1e2a6d5c07055b8cc
 - 2026-11-19 06:20: brief selado docs/briefs/110-ship-to-production-qa-engineer-43.md fdbf5ccded0c59db7f77f5397ddf8cd012ee0c650f2afaaf53aa2d4b9ac19688
 - 2026-11-19 06:23: brief selado docs/briefs/110-ship-to-production-software-architect-19.md c7a1fddf84ad1566a1ccbfd6fe385563fc6e6055c6d2065db5fa0edbc0613d0c
+- 2026-11-19 06:24: E2.254 (tech-lead): review reprovado em e171fe25 por um achado, A1 changelog.d/feat-105-tamanho-sprints.md:3 com o id antigo do critério do T15; código conferido contra P-110-29, P-110-33 e E2.252. Volta ao node-backend junto da E2.257.
+- 2026-11-19 06:24: E2.255 (qa-engineer): QA aprovado em e171fe25; testes de critérios e T15 verdes, mutantes M1 e M2 mortos.
+- 2026-11-19 06:24: E2.256 (software-architect): brief 19 selado e disparado na worktree 110-adr34b (base f83f2af4).
+- 2026-11-19 06:24: Melhoria vista (E2.254): renomear id de critério pede git grep do id antigo no repositório inteiro, changelog.d incluso; ls-remote pelo SSH do gitdev02 não funciona no sandbox dos agentes, a PQ de push fica com o assistente.
+- 2026-11-19 06:25: E2.256 (software-architect): ADR 0034 editada pela P-110-34 (item 5 estável da homolog com rc opcional, item 6 sem o controle da main do front, seção Revisões); sem commit porque o agente não tinha shell; forge-check docs rc=0 conferido pelo Jarvis; commit e push pedidos ao assistente (fila582).
+- 2026-11-19 06:25: Melhoria vista (E2.256): o software-architect não tem shell; brief que pede commit ao arquiteto deve deixar o commit com o assistente.
+- 2026-11-19 06:26: brief selado docs/briefs/110-ship-to-production-tech-lead-82.md f975891b8922dc694572fafdc1100637ecb981c231a8b96e0f9d58e0ea0f9481
+- 2026-11-19 06:27: E2.259 (tech-lead): review da ADR 0034 aprovado em e04e9f69, sem achados; commit do parecer, MR e merge na develop pedidos ao assistente (fila583).
+- 2026-11-19 06:27: Melhoria vista (E2.259): forge-check proximo dá branch não verificável e aponta E1.1 em pedido com muitos briefs de branches diferentes.
