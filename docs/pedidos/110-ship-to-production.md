@@ -255,6 +255,7 @@
 - E2.242 (devops-engineer): volta do 5c: arquivos da imagem com dono root e só leitura para node, prosa do runbook, e o compose de produção no docker compose config.
 - E2.243 (tech-lead): delta do review do 5c.
 - E2.244 (security-engineer): delta da segurança do 5c.
+- E2.245 (node-backend): volta do 5c: teste da ordem de partida do APM no modo compilado; conferir que api, worker e coleta carregam a partida.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -898,3 +899,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 04:25: fila571: volta do 5c commitada, 5c = 1fae94f4; provas no head: build rc 0 (414 MB), /health/live 200, processo uid 1000, dist root:root 755 sem escrita, tsx ausente; vm-preparar na imagem contra Postgres descartável rc 0 com 9 passos, incluindo ac:reprojetar-escala. E2.243 e E2.244 deltas.
 - 2026-11-19 04:26: E2.244: delta da segurança do 5c aprovado no 1fae94f4 (A1 resolvido: código root e só leitura, nenhuma entrada de produção grava em disco; arquivoDaEntrada com a mesma validação do nome, spawn sem shell). Falta o delta do review E2.243.
 - 2026-11-19 04:27: E2.243: delta do review do 5c aprovado no 1fae94f4 (A1 a A4 resolvidos; filtro dos passos opcionais num lugar só; nada de produção grava na imagem). Lote 5c aprovado nos portões. fila572: merge, docker build e promoção do back.
+- 2026-11-19 04:38: brief selado docs/briefs/110-ship-to-production-node-backend-56.md ab27339a8e6cce0035e1774bb002f857b90388d447bfbdf194931280e59cf813
+- 2026-11-19 04:39: fila572: 5c não mesclado: apm-partida.test.ts esperava o comando antigo com tsx. E2.245: teste atualizado para o modo compilado (5 verdes); api, worker de homologação e coleta de produção carregam a partida compilada antes da entrada; o compose de desenvolvimento já não carregava a partida no worker e na coleta antes do 5c (nota para o devops, sem bloqueio). fila573: commit e de volta à fila.
