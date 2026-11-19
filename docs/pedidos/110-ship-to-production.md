@@ -237,6 +237,7 @@
 - E2.224 (node-backend): volta do K-429 com A1 (sem variável de ambiente, função divergentes testada) e A2 (version ausente falha).
 - E2.225 (qa-engineer): SIS-CONS-06 do e2e do back alinhado ao marco zero da T2.6 (P-110-29), no fim da cadeia do T15.
 - E2.226 (tech-lead): delta do review do K-429.
+- E2.227 (qa-engineer): volta do K-430: test:guardas no pronto do e2e do front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -800,3 +801,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-41.md 06c4d9cf25db75548b1dd3d3445f15876e4a12768965412c563a50dc47a0dccc
 - 2026-11-19 00:27: brief selado docs/briefs/110-ship-to-production-tech-lead-74.md 239e1216d09ff7b48e5bd37099d7a8991cbf5dea969a8cb4ab786a639c6bae09
 - 2026-11-19 00:27: fila540 item 2: SIS-CONS-06 falha também na develop atual sem o T15 (mesmos 15 cartões): causa é o marco zero (P-110-29 = A, versões anteriores a 19/11 não marcam) e o e2e ainda espera as marcações de março e junho; o marco zero entrou sem e2e local (lição para a retro). E2.225 ajusta o caso na cadeia do T15. fila542: K-429 com a volta, 819c409c; E2.226 delta do review.
+- 2026-11-19 00:28: brief selado docs/briefs/110-ship-to-production-qa-engineer-42.md 34a07d21a76e08789f728c2352e290b2b20ac96be40e765fd98bfd6849eba587
+- 2026-11-19 00:28: E2.223: review do K-430 aprovado no 0dbf221e do front (A1 e A2 do K-428 fechados; guarda com 5 testes, 4 de 5 mutantes mortos, o que sobra não muda o resultado; recomendado A1: test:guardas fora do pronto). E2.227 volta curta.
