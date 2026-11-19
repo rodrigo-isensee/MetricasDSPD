@@ -70,6 +70,7 @@ DECISÃO DO DONO (2026-11-19 14:52): Coleta do Acelerato na homologação: exce�
 DECISÃO DO DONO (2026-11-19 16:22): P-098-3: com a contagem da coleta 10 (6343 chamados, 1197 novos, 0 fora do recorte, 628 SSSC fora das organizações 3 e 13), liberar o painel do Acelerato com os times novos; os 628 seguem fora. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 17:00): P-098-V1: as prioridades PADRÃO do Acelerato (SSSC - PADRAO, 1028 chamados em 9 times; PROJETO NOVA ERA - PADRÃO; CONTABILIDADE - PADRÃO) valem P4, como NORMAL, com o prazo da matriz do DSPD. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 17:02): Q1 (P-098-V3a): etapas novas dos times de desenvolvimento e mudança: trabalho (Em Desenvolvimento, Em Preparação, Code Review, Em Testes e parecidas, Projeto em Execução, Validação DSPD SSVO) conta como tempo do time; entrada (Nova GMUD, To-Do) como fila inicial, igual a Novo; fim (Projeto Concluído, Não Aprovado / Cancelado) para o relógio, igual a Concluído. → "A" · atributos: confere=seguro; forge=0.47.9
+DECISÃO DO DONO (2026-11-19 17:04): Q2 (P-098-V3b): Aguardando Atualização, Aguardando RDM, Aguardando Teste e Aguardando Execução não pausam o prazo; ficam como espera não decidida, separadas na espera invisível, igual a Aguardando Mudança e Aguardando Aprovação. → "A" · atributos: confere=seguro; forge=0.47.9
 
 ## Histórico
 - 2026-11-11 13:35: pedido aberto pelo Jarvis a partir do 097.
