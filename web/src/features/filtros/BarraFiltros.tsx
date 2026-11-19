@@ -6,6 +6,7 @@ import type { FiltrosFluxo, FiltrosSustentacao, OpcaoFiltro } from '@metricas-ds
 import { TIPO_ID, TIPO_POR_ID } from '@metricas-dspd/contratos'
 import { AvisoFiltrosInvalidos } from './AvisoFiltrosInvalidos'
 import { ChipsFiltros } from './ChipsFiltros'
+import { equipesDoSetor, equipesForaDoSetor } from './cascataSetor'
 import { FiltroMulti, escLimpaBuscaFocada } from './FiltroMulti'
 import { FiltroPeriodo } from './FiltroPeriodo'
 import { ROTULO_FILTRO, rotuloDoFiltro } from './paineis'
@@ -71,7 +72,7 @@ function Controles({ uso, variante }: { uso: Uso; variante: 'popover' | 'lista' 
         <FiltroMulti
           id="equipe"
           rotulo={rotuloEquipe}
-          opcoes={opcoes?.equipes ?? []}
+          opcoes={equipesDoSetor(opcoes?.equipes ?? [], bm ? f.setor : undefined)}
           vazio={sem('equipes', 'f')}
           aoTentar={aoTentar}
           tentando={tentando}
@@ -170,6 +171,8 @@ export function BarraFiltros({
   const idLegenda = useId()
   const [folha, setFolha] = useState(false)
   const [interagiu, setInteragiu] = useState(false)
+  // Equipes que saíram da seleção ao trocar o setor: entram no anúncio acessível (110, E2.270).
+  const [saiuDaSelecao, setSaiuDaSelecao] = useState<string[]>([])
   const barra = useRef<HTMLDivElement>(null)
   // A folha mobile inteira conta como UMA mudança de histórico: a primeira empilha, as demais substituem.
   const mudouNaFolha = useRef(false)
@@ -183,24 +186,54 @@ export function BarraFiltros({
   // Equipes somadas no resultado: seleção, ou todas (padrão) quando o painel tem filtro de equipe.
   const reservaAviso = uso.config.filtros.includes('equipe') && f.equipe.length === 0 && !uso.opcoes
   const equipes = uso.config.filtros.includes('equipe')
-    ? f.equipe.length || (uso.opcoes?.equipes.length ?? 0)
+    ? f.equipe.length ||
+      equipesDoSetor(
+        uso.opcoes?.equipes ?? [],
+        uso.opcoes?.dominio === 'businessmap' ? f.setor : undefined,
+      ).length
     : 0
 
   // Anúncio agrupado por filtro: "Equipe: A e B. Período: Últimas 4 semanas."
   const grupos = new Map<string, string[]>()
   for (const c of uso.chips) grupos.set(c.rotulo, [...(grupos.get(c.rotulo) ?? []), c.valor])
   const resumo = [...grupos].map(([rotulo, valores]) => `${rotulo}: ${listaE(valores)}`).join('. ')
-  const anuncio = n === 0 ? 'Filtros limpos.' : `Filtros atualizados. ${resumo}.`
+  const base = n === 0 ? 'Filtros limpos.' : `Filtros atualizados. ${resumo}.`
+  const anuncio =
+    saiuDaSelecao.length > 0
+      ? `${base} ${rotuloDoFiltro('equipe', uso.config.dominio)} ${listaE(saiuDaSelecao)} ${saiuDaSelecao.length > 1 ? 'saíram' : 'saiu'} da seleção: não ${saiuDaSelecao.length > 1 ? 'pertencem' : 'pertence'} ao setor escolhido.`
+      : base
 
   const envolver =
     <A extends unknown[]>(fn: (...a: A) => void) =>
     (...a: A) => {
       setInteragiu(true)
+      setSaiuDaSelecao([])
       fn(...a)
     }
+  // Cascata: a seleção é ajustada em useFiltros (todo caminho); aqui só o aviso de quem saiu (110, E2.270).
+  const definirComAviso = (
+    parcial: Partial<FiltrosFluxo & FiltrosSustentacao>,
+    op?: { replace?: boolean },
+  ) => {
+    const o = uso.opcoes
+    const fora =
+      'setor' in parcial && o?.dominio === 'businessmap'
+        ? equipesForaDoSetor(o.equipes, f.equipe, parcial.setor)
+        : []
+    // Só ids que a leitura já validou contra as opções chegam aqui: o nome vem sempre da própria opção.
+    const nomes =
+      o?.dominio === 'businessmap'
+        ? o.equipes.filter((e) => fora.includes(e.id)).map((e) => e.nome)
+        : []
+    setSaiuDaSelecao(nomes)
+    ;(uso.definir as (p: unknown, o?: unknown) => void)(parcial, op)
+  }
   const usoA: Uso = {
     ...uso,
-    definir: envolver(uso.definir as (...a: unknown[]) => void) as Uso['definir'],
+    definir: ((parcial: Partial<FiltrosFluxo & FiltrosSustentacao>, op?: { replace?: boolean }) => {
+      setInteragiu(true)
+      definirComAviso(parcial, op)
+    }) as Uso['definir'],
     remover: envolver(uso.remover),
     limpar: envolver(uso.limpar),
   }

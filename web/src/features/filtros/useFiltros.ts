@@ -13,6 +13,7 @@ import {
   paramsDeFluxo,
   textoBusca,
 } from './codec'
+import { equipesForaDoSetor } from './cascataSetor'
 import { buscaVigente, invalidosPendentes, registrarBusca } from './buscaPendente'
 import { useMemoriaAtual, useMemoriaFiltros } from './memoria'
 import {
@@ -103,6 +104,23 @@ function useBase(painel: PainelId, prefixo: string) {
 /** Nome pelo id; sem opções carregadas (ou id desconhecido), mostra o próprio id. */
 const rotuloDe = (lista: readonly { id: string; nome: string }[] | undefined, id: string): string =>
   lista?.find((x) => x.id === id)?.nome ?? id
+
+/**
+ * Cascata setor para equipe (110, E2.270): a equipe escolhida que não é do(s) setor(es) escolhido(s) sai
+ * da seleção. Vale para todo caminho (definir, remover chip, link, memória): passa por leitura e aplicar.
+ */
+function comCascata<F extends FiltrosFluxo | FiltrosSustentacao>(
+  filtros: F,
+  opcoes: OpcoesFiltro | undefined,
+): F {
+  if (opcoes?.dominio !== 'businessmap') return filtros
+  const f = filtros as FiltrosFluxo
+  if (!f.setor || f.setor.length === 0 || f.equipe.length === 0) return filtros
+  const fora = equipesForaDoSetor(opcoes.equipes, f.equipe, f.setor)
+  return fora.length === 0
+    ? filtros
+    : { ...filtros, equipe: f.equipe.filter((id) => !fora.includes(id)) }
+}
 
 function chipsDe(
   filtros: FiltrosFluxo | FiltrosSustentacao,
@@ -198,13 +216,12 @@ export function useFiltros(
     [config],
   )
 
-  const leitura = useMemo(
-    () =>
-      ehSust
-        ? lerSustentacao(params, opcoes, config.periodoPadrao, prefixo, restricao)
-        : lerFluxo(params, opcoes, config.periodoPadrao, prefixo, restricao),
-    [params, opcoes, config.periodoPadrao, ehSust, prefixo, restricao],
-  )
+  const leitura = useMemo(() => {
+    const l = ehSust
+      ? lerSustentacao(params, opcoes, config.periodoPadrao, prefixo, restricao)
+      : lerFluxo(params, opcoes, config.periodoPadrao, prefixo, restricao)
+    return { ...l, filtros: comCascata(l.filtros, opcoes) }
+  }, [params, opcoes, config.periodoPadrao, ehSust, prefixo, restricao])
 
   // Filtros que o painel não oferece (equipe e tipo no Estratégico) não entram nos cálculos.
   const efetivo = useMemo(() => {
@@ -339,16 +356,19 @@ export function useFiltros(
   )
   const lerAgora = useCallback(
     () =>
-      (ehSust
-        ? lerSustentacao(paramsVigentes(), opcoes, config.periodoPadrao, prefixo, restricao)
-        : lerFluxo(paramsVigentes(), opcoes, config.periodoPadrao, prefixo, restricao)
-      ).filtros as FiltrosFluxo & FiltrosSustentacao,
+      comCascata(
+        (ehSust
+          ? lerSustentacao(paramsVigentes(), opcoes, config.periodoPadrao, prefixo, restricao)
+          : lerFluxo(paramsVigentes(), opcoes, config.periodoPadrao, prefixo, restricao)
+        ).filtros,
+        opcoes,
+      ) as FiltrosFluxo & FiltrosSustentacao,
     [paramsVigentes, opcoes, config.periodoPadrao, ehSust, prefixo, restricao],
   )
 
   const aplicar = useCallback(
     (bruto: FiltrosFluxo | FiltrosSustentacao, replace: boolean) => {
-      const novo = colapsarTodos(bruto, opcoes, ehSust)
+      const novo = comCascata(colapsarTodos(bruto, opcoes, ehSust), opcoes)
       const p = ehSust
         ? escreverSustentacao(
             paramsVigentes(),
