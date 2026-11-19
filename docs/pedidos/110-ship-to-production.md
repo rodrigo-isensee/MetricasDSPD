@@ -349,6 +349,7 @@
 - E2.336 (ux-designer): revisão de UX da Visão geral com dado real.
 - E2.337 (react-frontend): volta da UX da Visão geral real (A1 bloqueante e A2 a A7).
 - E2.338 (react-frontend): volta da UX dos termos (A1 bloqueante da previsão e recomendados).
+- E2.339 (react-frontend): typecheck do front da Visão geral (pre-push recusou).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -441,6 +442,7 @@ DECISÃO DO DONO (2026-11-19 09:38): P-110-49 (Q7 da E2.288, O22 primeiro toque)
 DECISÃO DO DONO (2026-11-19 09:39): P-110-50 (Q8 da E2.288, K-342): fechar a lista dos 6 setores no código (setor novo exige mudança de código; protege a cascata setor para equipe), A sim (recomendado), B manter aberta pelo dicionário → "A" · atributos: confere=seguro; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da homologação; A seguir sem o DevOps com o nome desligado até o teste S-B e S-B2 (recomendado), B ligar o nome sem esse teste, risco apresentado ao dono e aceito por ele: se a VPN ou a borda trocarem o IP de origem, todo usuário da VPN vê nomes e horas; sistema só acessível pela VPN (P-110-43) → "B" · atributos: confere=rapido; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazia porque VISAO_GERAL está fora de METRICAS_ORIGEM_REAL; A ligar agora os resumos que já têm dado real (operacional, tático, sustentação) e mostrar sem dado no resto (recomendado), B deixar para depois → "A" · atributos: confere=rapido; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização só (o próprio fechamento) fica fora do cálculo do tempo até a primeira atualização e é contado numa nota. → "A" · atributos: confere=seguro; forge=0.47.9
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1237,3 +1239,7 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 15:28: E2.336 UX da Visão geral real: A1 bloqueante (Pede atenção dizia 'Nada pede atenção agora' ao lado de partes sem dado), A2 a A7 recomendados; forge-check docs rc 0 na worktree. E2.337 volta única ao front; fila666 segurada (fila672).
 - 2026-11-19 15:29: brief selado docs/briefs/110-ship-to-production-react-frontend-22.md aec55e4dbf6d5b2d84784077e93b378c6b6621af6e7de53e8f2a66732c175111
 - 2026-11-19 15:29: E2.335 UX dos termos: A1 bloqueante (colunas P50/P85/P95 da previsão com dica de tempo de ciclo), 9 recomendados. E2.338 volta única com A1, A2 a A6, A8 e A10; fila667 segurada (fila673).
+- 2026-11-19 15:30: E2.337 volta da UX da Visão geral: A1 (faixa parcial com semDadoReal, com teste) e A2 a A7 feitos; 24 testes de visao-geral, tsc, eslint, prettier rc 0. fila674 substitui a fila666: commit e push; depois delta do review, do QA e da UX no head novo.
+- 2026-11-19 15:32: fila670: front das equipes mesclado na develop do front (MR !22, develop ec2196a, lock 0.3.0 mantido); promoção e publicação em andamento. Decisão A do O22 P2 gravada.
+- 2026-11-19 15:34: brief selado docs/briefs/110-ship-to-production-react-frontend-23.md 475cc5adb6916ca41c9423f8cf62acf59fc74379cde4c0d7cf4f989459a0d938
+- 2026-11-19 15:34: fila674: commits b1dd3116 (UX) e a0984cd5 (web) locais; pre-push recusou por typecheck do web (tsc -b, 3 erros em VisaoGeralPage.tsx; o autor tinha rodado tsc --noEmit sem -p). E2.339 corrige.
