@@ -948,3 +948,6 @@ DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) d
 - 2026-11-19 06:26: brief selado docs/briefs/110-ship-to-production-tech-lead-82.md f975891b8922dc694572fafdc1100637ecb981c231a8b96e0f9d58e0ea0f9481
 - 2026-11-19 06:27: E2.259 (tech-lead): review da ADR 0034 aprovado em e04e9f69, sem achados; commit do parecer, MR e merge na develop pedidos ao assistente (fila583).
 - 2026-11-19 06:27: Melhoria vista (E2.259): forge-check proximo dá branch não verificável e aponta E1.1 em pedido com muitos briefs de branches diferentes.
+- 2026-11-19 06:31: brief selado docs/briefs/110-ship-to-production-node-backend-60.md daf0b823c94aa52b69d7c3cf59bf26b0526f4c55d4a58bcb2752462304825bf1
+- 2026-11-19 06:32: fila580 (assistente) em e171fe25: suíte pg rc 0 (362/362), e2e complementares e intensivo-sistemico rc 0 (96), pronto rc 1 só por prettier em criterios.marco-zero.test.ts.
+- 2026-11-19 06:32: E2.257 (node-backend): brief 60 selado e disparado: versão 0.2.0 nos três pacotes, A1 do changelog e prettier do teste do marco zero.
