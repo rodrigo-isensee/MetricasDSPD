@@ -338,6 +338,8 @@
 - E2.325 (qa-engineer): QA do front das equipes.
 - E2.326 (tech-lead): delta do review do front das equipes.
 - E2.327 (react-frontend): termos autoexplicativos no front pela E2.324.
+- E2.328 (tech-lead): review do back da Visão geral real.
+- E2.329 (qa-engineer): QA do back da Visão geral real.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1201,3 +1203,6 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 14:21: brief selado docs/briefs/110-ship-to-production-tech-lead-100.md 3374f63db5e271c93675c4004c559fbe72cfb9412ca8b2131a1e53c86955746d
 - 2026-11-19 14:21: brief selado docs/briefs/110-ship-to-production-react-frontend-17.md 7de564f1abb5dccc3b57c39331470e46e1d258a1b54c8932c11371e0b88b6a57
 - 2026-11-19 14:22: PEDIDO DO DONO (14:23): vi no operacional (o P90), mas peça ao UX para deixar esses caras com as legendas claras e descrito no como ler a métrica. Entra na E2.327 (react-frontend) e na revisão de UX: legendas e o como ler de cada cartão; o P90 do operacional vai ao QA localizar (o sistema só deveria ter P50, P85 e P95).
+- 2026-11-19 14:26: brief selado docs/briefs/110-ship-to-production-tech-lead-101.md ec80a51c1b1d49f33b08b623db61656b07932a3db034c9e9d8b37c5b03b1cd83
+- 2026-11-19 14:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-56.md 360c379f2b658c053b0c06d520decbfa04cb32eb325301de40f73687d8d562b3
+- 2026-11-19 14:27: E2.326 (tech-lead): delta do front das equipes aprovado em b4b95fa5 (outro repositório); A6 (OpcoesFiltroFluxo sem setorId no contrato) e A7 (remover o chip do setor tira a equipe sem aviso) recomendados. Falta o QA E2.325. Portões do back da Visão geral disparados (E2.328, E2.329).
