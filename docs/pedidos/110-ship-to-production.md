@@ -281,6 +281,10 @@
 - E2.268 (tech-lead): lote 6 do backlog, K-301, K-137, K-125 e K-331.
 - E2.269 (node-backend): urgente do dono, nome da equipe no filtro em vez do número do workflow e equipes só do setor escolhido, lado do back.
 - E2.270 (react-frontend): urgente do dono, mesmo defeito, lado do front.
+- E2.271 (tech-lead): levantamento das correções pedidas pelo dono na semana e se cada uma está aplicada e no ar.
+- E2.272 (tech-lead): correções pedidas pelo dono de 12 a 15/11 e se chegaram do GitHub ao GitDev.
+- E2.273 (tech-lead): review da correção urgente do back (equipe pelo nome e setor).
+- E2.274 (qa-engineer): QA da correção urgente do back (equipe pelo nome e setor).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -356,6 +360,7 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprints) conta a partir de 19/11, junto com o marco zero, sem marcação extra nos gráficos (recomendação do Jarvis). → "A" · atributos: confere=seguro; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) dos pacotes compartilhados continua saindo da publicação de homologação do DevOps; a ADR 0034 é ajustada à prática e o controle de a main do front usar só versão estável fica dispensado (contra a recomendação A do Jarvis). → "B" · atributos: confere=rapido; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 08:04): P-110-35: promover o front develop para homolog agora com o T15 (pacotes 0.2.0 ainda fora do registry); A esperar (recomendado), B promover agora; dono escolheu B → "a parte de front tambem porque o erro nos apontamento continue" · atributos: confere=rapido; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 08:19): P-110-36: nome da pessoa na aba Apontamento em homologação; A ligar já com acesso restrito à rede interna (recomendado), B ligar sem restrição, C manter até o login pelo AD; complemento do dono: login pelo ad nao precisa agora; revê a decisão de 2026-11-01 do pedido 059 (P-1 da segurança) → "A" · atributos: confere=seguro; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -995,3 +1000,17 @@ DECISÃO DO DONO (2026-11-19 08:04): P-110-35: promover o front develop para hom
 - 2026-11-19 08:12: brief selado docs/briefs/110-ship-to-production-react-frontend-10.md 38cca81b5ae026d72e066aefcf737f8435234edf6d6c8d751f308f8b754cca39
 - 2026-11-19 08:13: ORDEM DO DONO (08:10): os filtros por equipe ficaram com o número do workflow e não com o nome da equipe, correção urgente. (08:11): quando filtrar o setor só podem aparecer as equipes abaixo do setor. E2.269 (node-backend, fix/110-equipe-nome) e E2.270 (react-frontend, fix/110-equipe-nome-front) disparados em paralelo.
 - 2026-11-19 08:13: Backlog: E2.263 (lote 2, K-300; K-338 já estava no código pelo K-336) e E2.264 (lote 4, K-418, K-120, K-233, K-424) feitos sem install; commits pedidos (fila602). E2.265 (lote 1), E2.266 (lote 3) e E2.267 (lote 5) disparados; E2.268 (lote 6) com brief reprovado, a refazer.
+- 2026-11-19 08:14: brief selado docs/briefs/110-ship-to-production-tech-lead-85.md 12b9e371c1407094c80ad546631166207db0e54d7c3e6c8c27ff6981bc2045c5
+- 2026-11-19 08:15: E2.270 (react-frontend): rótulo da equipe não é defeito do front (exibe opcao.nome vindo de /filtros/businessmap; o número sai do back em opcoesFiltro); cascata setor para equipe feita em web/src/features/filtros/cascataSetor.ts e BarraFiltros.tsx esperando equipes[].setorId no contrato (nova versão de contratos, schema strict); testes novos sem rodar (sem install). Sem commit; alinhamento do nome do campo com o E2.269.
+- 2026-11-19 08:16: E2.267 (node-backend): K-186, K-175 e K-176 feitos em bl5 (4 arquivos, cerca de 39 linhas fora testes); teste do diagnóstico 33 rc 0, suite-unica.test.sh rc 0, eslint dos tocados rc 0; teto padrão da espera 3600 s escolhido pelo autor (vai ao review). O agente tentou git stash, que falhou sem efeito (regra do dono: sem stash); commit pedido ao assistente (fila604).
+- 2026-11-19 08:16: Dono (08:16): DevOps diz que a publicação não está travada; fila603 pede ao assistente a conferência só leitura de pipelines, deployments, bundle no ar e registry.
+- 2026-11-19 08:16: E2.265 (software-architect): ADR 0035 proposta (dim_sprint_versao só de inserção, migração 0043 prevista, testes V1 a V11), ADR 0030 ajustada (K-291) e plano do K-174 (passo 1: conferir o schema antes de gerar a base mock em insumos.ts). A 0043 depende da pergunta K-408 do pedido 109 ao dono (2026-11-17 22:34), ainda sem resposta, e de três contagens só leitura no staging; migração passa pelo security-engineer. Commit pedido ao assistente (fila605).
+- 2026-11-19 08:18: fila603 (assistente, 08:17): publicação de homologação rodada pelo DevOps por disparo manual (origem web): back 192135 com build, publish e deploy ok (deploy 9357 de 256fc777 às 08:14; pacotes 0.2.0 no registry às 08:14); front 192136 falhou no build e o deploy 9358 ficou skipped; o front no ar segue o de 18/11 15:06. Pipelines de push e de MR continuam com 0 jobs (o automático não existe; a publicação é por disparo manual). fila606: lock do front com 0.2.0 (urgente).
+- 2026-11-19 08:18: E2.269 (node-backend): causa do número do workflow: a carga inicial 0019 gravou 47 times como Workflow id em ref_time.nome; lerTimesOpcoes passa a usar ref_workflow.nome quando o nome é provisório, id estável; setorId pelo setor_quadro de ref_dominio, sem inferência; contrato opcaoEquipe com setorId opcional (versão não subida). Testes rc 0. Sequência obrigatória: contratos com setorId publicados e front fixado antes do deploy do back (schema strict do front rejeita campo novo). Commits pedidos (fila607).
+- 2026-11-19 08:18: PEDIDO DO DONO (08:18): na aba apontamento deve aparecer o nome da pessoa, eu já tinha te pedido isso, corrija. Conflita com a DECISÃO DO DONO de 2026-11-01 (pedido 059, P-1 da segurança): nome real só na máquina do dono ou rede local sob controle dele, desligado em qualquer outro ambiente até o login pelo AD. Pergunta ao dono.
+- 2026-11-19 08:19: brief selado docs/briefs/110-ship-to-production-tech-lead-86.md fa09ad99a17debd75c23e1a7feabc43d00b916afdb9022db898c61e59163ebe2
+- 2026-11-19 08:21: brief selado docs/briefs/110-ship-to-production-tech-lead-87.md 8b76c30d0818f0fb35e45d9336813fc77e29e594ca27763b0f012c63e89e7702
+- 2026-11-19 08:21: brief selado docs/briefs/110-ship-to-production-tech-lead-87.md 0076e4fc54438d16879459bbc6ffdce84c49350dbd19cb8f10e9d1be0588518e
+- 2026-11-19 08:21: brief selado docs/briefs/110-ship-to-production-tech-lead-87.md f877562b721bd083a29533ada077191915957ff32edb5ba9e9a1d876830abdd4
+- 2026-11-19 08:22: brief selado docs/briefs/110-ship-to-production-tech-lead-88.md a1190d3815fa6fb155879c6c58871b4fa716b55a1481e9e55c1cb828d8758af7
+- 2026-11-19 08:22: brief selado docs/briefs/110-ship-to-production-qa-engineer-45.md 94a45d712a23073878df2a33714b5fbd7fb3d0fb368265d26fa0317c2d94f266
