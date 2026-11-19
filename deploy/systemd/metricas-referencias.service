@@ -19,3 +19,5 @@ ExecStart=/usr/bin/docker compose --profile coleta run --rm coleta src/entradas/
 ExecStart=/usr/bin/docker compose --profile coleta run --rm coleta src/entradas/ref-sync-calendario.ts
 ExecStart=/usr/bin/docker compose --profile coleta run --rm coleta src/entradas/ref-sync-apontamento.ts
 TimeoutStartSec=30min
+# Parada pedida (systemctl stop em deploy ou reboot) sai 143: nao e falha, nao dispara o OnFailure. O 3 (parcial ou trava) segue como falha (docs/devops/110-systemd-143.md).
+SuccessExitStatus=143

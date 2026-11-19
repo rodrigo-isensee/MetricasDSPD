@@ -13,3 +13,5 @@ Environment=COMPOSE_ENV_FILES=/etc/metricas-dspd/compose.env
 EnvironmentFile=/etc/metricas-dspd/host.env
 ExecStart=/usr/bin/docker compose --profile coleta run --rm coleta src/entradas/coleta.ts ac --releitura
 TimeoutStartSec=3h
+# Parada pedida (systemctl stop em deploy ou reboot) sai 143: nao e falha, nao dispara o OnFailure. O 3 (parcial ou trava) segue como falha (docs/devops/110-systemd-143.md).
+SuccessExitStatus=143
