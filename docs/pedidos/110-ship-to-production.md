@@ -399,6 +399,7 @@
 - E2.386 (react-frontend): Expandir, ramo do helpers e Leia junto do T9 recolhido.
 - E2.387 (software-architect): levantamento para o filtro de times só de fluxos ativos.
 - E2.388 (react-frontend): Expandir com 5 linhas recolhido.
+- E2.389 (node-backend): filtro de times só de workflows habilitados no BusinessMap.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1424,3 +1425,4 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:07: brief selado docs/briefs/110-ship-to-production-react-frontend-37.md eb919a2312693c6af1b80c102e0c93425a152bbcc123ae9431592b6ba3fd54aa
 - 2026-11-19 20:07: E2.386 Expandir: Leia junto fica dentro do corpo recolhido pela spec (linha 16), o COMP-13 expande antes de contar (passou sozinho); helpers.test com 3 testes (14 de 14 ramos); tsc rc 0. E2.388 (5 linhas) disparado na mesma worktree.
 - 2026-11-19 20:08: E2.387 levantamento (docs/architecture/110-times-de-fluxos-ativos.md): A = is_enabled do workflow no BusinessMap (o coletor já chama o endpoint e descarta o campo; migração de coluna com vigência, filtro em lerTimesOpcoes; confirmar o campo numa leitura real); B = movimento nas últimas 12 semanas só com consulta (risco médio). Recomendação A; aguarda o dono.
+- 2026-11-19 20:10: brief selado docs/briefs/110-ship-to-production-node-backend-86.md 865b35af6ba8d2c9e70997bf40679b1b7e85c13f60e6b84fb947221921fccf54
