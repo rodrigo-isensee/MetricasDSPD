@@ -48,6 +48,7 @@
 - E1.33 (security-engineer): segurança do vocabulário dos times novos.
 - E1.34 (qa-engineer): QA do vocabulário dos times novos.
 - E1.35 (software-architect): A1 documentos: ADR 0031, support-team, linguagem ubíqua e acelerato-listas.
+- E1.36 (node-backend): volta do review do vocabulário (A2, A4, A5; A1 resolvido pelo dono).
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -147,3 +148,4 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-19 17:36: E1.32 review do vocabulário reprovado só pelo A1: PADRÃO entra como NORMAL (P4, fora do S1, escala_p falso), mas a decisão citou 'prazo da matriz'; ambiguidade da pergunta do Jarvis; nova pergunta ao dono (A: igual NORMAL, fora do S1; B: entra no S1). Recomendados A2 a A5. Runbook: ac:ref-sync 2026-11-19, ac:criterios 2026-11-19, coleta ac --releitura --reconhecer-mudanca. Fora do diff: a regra de incidente do dono olha a organização, o código só o prefixo (item próprio).
 - 2026-11-19 17:36: E1.35 documentos do A1: ADR 0031 (recorte, PADRÃO = P4, classes Q1/Q2, Q3, regra de incidente literal; abertos V0, V4, V5), support-team (20 equipes), linguagem ubíqua e acelerato-listas §4 a §12. Lacuna de código: naturezaDaCategoria não olha a organização; precisa de consulta só de leitura antes. fila701: commits.
 - 2026-11-19 17:39: fila702: todos os 2366 chamados SSSC-I-* do recorte estão na organização 3; nenhum na 13. A regra de incidente do dono e o código (prefixo) dão o mesmo resultado hoje; olhar a organização no código fica como melhoria para quando outros times abrirem incidentes (cartão baixo).
+- 2026-11-19 17:46: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-12.md 1cc2c60bd4f374f58423ac6ed91d3775211a8af39318540793aebff325e8b2d5
