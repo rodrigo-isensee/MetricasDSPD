@@ -97,3 +97,12 @@ describe('executarPassos', () => {
     expect(vistos).toEqual(['a', 'b']);
   });
 });
+
+describe('passo opcional na imagem compilada (review A1)', () => {
+  it('ac:reprojetar-escala segue na lista quando só existe dist/entradas/<x>.js', async () => {
+    const { passosPresentes } = await import('../src/plataforma/job.js');
+    const so = (e: string): boolean => e === 'reprojetar-escala-ac' || !PASSOS.find((p) => p.entrada === e)?.opcional;
+    expect(passosPresentes(PASSOS, so).map((p) => p.nome)).toContain('ac:reprojetar-escala');
+    expect(passosPresentes(PASSOS, () => false).map((p) => p.nome)).not.toContain('ac:reprojetar-escala');
+  });
+});

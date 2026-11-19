@@ -123,8 +123,8 @@ Todos na pasta do projeto na VM, na versão liberada pelo dono (`R-MAIN`: nunca 
    - Apontamento: depois da carga de cards, `bm:ref-sync-apontamento` (item 4) e então `pnpm --filter @metricas-dspd/server run bm:apontamento carga-inicial`
    - Acelerato: `pnpm run coleta ac`
 6. **Coletas diárias, agendadas pelo systemd** (`deploy/systemd/`, instalação no `docs/devops/runbook-coleta-diaria.md`, item 4):
-   - BusinessMap, todo dia 06:00: `src/entradas/coleta-businessmap.ts incremental --projetar`. O Apontamento incremental roda como etapa desta coleta (comentário em `server/src/entradas/apontamento-businessmap.ts`), sem timer próprio.
-   - Acelerato, todo dia 06:30: `src/entradas/coleta.ts ac`; releitura aos domingos 07:30: `coleta.ts ac --releitura`.
+   - BusinessMap, todo dia 06:00: `dist/entradas/coleta-businessmap.js incremental --projetar`. O Apontamento incremental roda como etapa desta coleta (comentário em `server/src/entradas/apontamento-businessmap.ts`), sem timer próprio.
+   - Acelerato, todo dia 06:30: `dist/entradas/coleta.js ac`; releitura aos domingos 07:30: `coleta.js ac --releitura`.
    - Ligar: `systemctl enable --now metricas-coleta-businessmap.timer metricas-coleta-acelerato.timer metricas-coleta-acelerato-releitura.timer metricas-referencias.timer` (este, domingo 05:00, roda as quatro sincronizações de referência); conferir com `systemctl list-timers 'metricas-*'` (o padrão `metricas-coleta-*` não lista o `metricas-referencias.timer`).
    - Falha: e-mail ao `AVISO_EMAIL`; log em `journalctl -u metricas-coleta-businessmap.service`.
 7. **Parar:** `docker compose -f docker-compose.prod.yml down` (o banco é da empresa; os dados ficam lá).

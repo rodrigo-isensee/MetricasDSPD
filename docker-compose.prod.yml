@@ -19,8 +19,9 @@ services:
     <<: *servidor
     # Decisão do dono (K-396): a subida deixa a base pronta. `vm:preparar` migra e roda as listas de referência, as reprojeções e os critérios, nessa
     # ordem e parando no primeiro erro (nomeia o passo); idempotente, sem primeira carga. Docs: docs/devops/105-implantacao-vm.md, seção 2.1.
-    command: ["node", "--import", "tsx", "src/entradas/vm-preparar.ts"]
+    command: ["node", "dist/entradas/vm-preparar.js"]
     environment:
+      DIR_MIGRACOES: /repo/server/dist-migrations
       NODE_EXTRA_CA_CERTS: /segredos-db/ca.pem
       PG_MIGRADOR_URL: postgres://dspd_migrador:${DSPD_PWD_MIGRADOR:?defina DSPD_PWD_MIGRADOR}@${DB_HOST:?defina DB_HOST}:${DB_PORT:-5432}/${DB_NOME:-metricas}?sslmode=verify-full
       # Listas de referência (bm:ref-sync, ac:ref-sync, calendário, apontamento): papel dspd_ref, só INSERT de vigência nas tabelas ref_.
@@ -65,8 +66,8 @@ services:
   coleta:
     <<: *servidor
     profiles: ["coleta"]
-    entrypoint: ["node", "--import", "tsx", "--import", "./src/entradas/apm-partida.ts"]
-    command: ["src/entradas/coleta-businessmap.ts", "incremental", "--projetar"]
+    entrypoint: ["node", "--import", "./dist/entradas/apm-partida.js"]
+    command: ["dist/entradas/coleta-businessmap.js", "incremental", "--projetar"]
     env_file:
       - path: ${COLETA_ENV_FILE:-/etc/metricas-dspd/coleta.env}
         required: false

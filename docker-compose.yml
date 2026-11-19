@@ -30,8 +30,9 @@ services:
 
   migrate:
     build: { context: ., dockerfile: server/Dockerfile }
-    command: ["node", "--import", "tsx", "src/entradas/migrar.ts"]
+    command: ["node", "dist/entradas/migrar.js"]
     environment:
+      DIR_MIGRACOES: /repo/server/dist-migrations
       PG_MIGRADOR_URL: postgres://dspd_migrador:${DSPD_PWD_MIGRADOR:-migrador_dev}@postgres:5432/metricas
     depends_on:
       postgres: { condition: service_healthy }
@@ -65,7 +66,7 @@ services:
   # O worker só recebe a credencial dspd_coletor.
   worker:
     build: { context: ., dockerfile: server/Dockerfile }
-    command: ["node", "--import", "tsx", "src/entradas/worker.ts"]
+    command: ["node", "dist/entradas/worker.js"]
     environment:
       PG_COLETOR_URL: postgres://dspd_coletor:${DSPD_PWD_COLETOR:-coletor_dev}@postgres:5432/metricas
       LOG_LEVEL: ${LOG_LEVEL:-info}
@@ -79,8 +80,8 @@ services:
   coleta:
     profiles: ["coleta"]
     build: { context: ., dockerfile: server/Dockerfile }
-    entrypoint: ["node", "--import", "tsx"]
-    command: ["src/entradas/coleta-businessmap.ts", "incremental", "--projetar"]
+    entrypoint: ["node"]
+    command: ["dist/entradas/coleta-businessmap.js", "incremental", "--projetar"]
     env_file:
       - path: ${COLETA_ENV_FILE:-/etc/metricas-dspd/coleta.env}
         required: false

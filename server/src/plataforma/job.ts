@@ -1,5 +1,6 @@
 // Contrato dos jobs (lote 3, F0; docs/architecture/110-lote3-jobs.md, seções 2 e 3.3): sinais, códigos de saída e execução de entrada.
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { descarregarApm } from './apm.js';
 
@@ -8,11 +9,35 @@ export const CODIGO = { OK: 0, ERRO: 1, USO: 2, PARCIAL: 3, RECUSA: 4, SIGTERM: 
 
 const DIR_SERVIDOR = fileURLToPath(new URL('../../', import.meta.url));
 
-/** O comando do filho fica aqui, num lugar só: o lote 5 (JS compilado) troca esta função. */
-export const comandoDoFilho = (entrada: string): string[] => {
+/** Compilado (o próprio módulo é `.js`, em `dist`) ou em desenvolvimento (`.ts`, via tsx). O teste passa `compilado` à mão. */
+const EM_DIST = import.meta.url.endsWith('.js');
+
+/**
+ * O comando do filho fica aqui, num lugar só. Compilado (imagem, lote 5c): `dist/entradas/<x>.js`, sem tsx.
+ * Em desenvolvimento: `--import tsx src/entradas/<x>.ts`. O filho não carrega o APM (entradas sem o `--import` do APM
+ * rodam sem ele, por decisão de escopo; ver `entradas/apm-partida.ts`).
+ */
+export const comandoDoFilho = (entrada: string, compilado: boolean = EM_DIST): string[] =>
+  compilado ? [arquivoDaEntrada(entrada, true)] : ['--import', 'tsx', arquivoDaEntrada(entrada, false)];
+
+/**
+ * O arquivo da entrada, relativo a `server/`, nos dois modos: `dist/entradas/<x>.js` (compilado; a imagem não tem `src`) ou
+ * `src/entradas/<x>.ts` (desenvolvimento). Mesma validação do nome nos dois modos.
+ */
+export const arquivoDaEntrada = (entrada: string, compilado: boolean = EM_DIST): string => {
   if (!/^[a-z0-9-]+$/.test(entrada)) throw new Error(`nome de entrada inválido: ${JSON.stringify(entrada)} (só letras minúsculas, dígitos e hífen)`);
-  return ['--import', 'tsx', `src/entradas/${entrada}.ts`];
+  return compilado ? `dist/entradas/${entrada}.js` : `src/entradas/${entrada}.ts`;
 };
+
+/** A entrada existe neste modo? `dir` é `server/` com a barra final (o teste passa uma pasta de teste). */
+export const entradaExiste = (entrada: string, compilado: boolean = EM_DIST, dir: string = DIR_SERVIDOR): boolean =>
+  existsSync(dir + arquivoDaEntrada(entrada, compilado));
+
+/** Passos do preparo que valem nesta versão: o passo opcional só entra se o arquivo da sua entrada existir (nos dois modos). */
+export const passosPresentes = <T extends { entrada: string; opcional?: boolean }>(
+  passos: readonly T[],
+  existe: (entrada: string) => boolean = (e) => entradaExiste(e),
+): T[] => passos.filter((p) => !p.opcional || existe(p.entrada));
 
 /** Teto do flush do APM no sinal (seção 3.6): próprio e fixo, independente do teto do sinal. */
 const TETO_FLUSH_MS = 2000;
@@ -77,7 +102,7 @@ export function executarEntrada(
   args: readonly string[] = [],
   sinal?: AbortSignal,
   tetoMs = 20_000,
-  comando: (entrada: string) => string[] = comandoDoFilho,
+  comando: (entrada: string) => string[] = (e) => comandoDoFilho(e),
 ): Promise<number> {
   const fim = new Promise<number>((resolver, rejeitar) => {
     const filho = spawn(process.execPath, [...comando(entrada), ...args], { cwd: DIR_SERVIDOR, stdio: 'inherit', env: process.env });
