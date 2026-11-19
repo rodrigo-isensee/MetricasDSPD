@@ -318,6 +318,7 @@
 - E2.305 (react-frontend): volta única do Expandir com review, QA e UX.
 - E2.306 (node-backend): volta única do K-342 com review e QA.
 - E2.307 (node-backend): volta única do K-215 no back (openapi, metricas.md, changelog).
+- E2.308 (qa-engineer): segunda volta do caso pg das equipes (asserção restrita ao arranjo).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1130,3 +1131,8 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 12:04: brief selado docs/briefs/110-ship-to-production-node-backend-71.md f1a1b83b96ebffb7693bc0f20e8be96c21e9d9ffdf34da352d95199aba72696d
 - 2026-11-19 12:05: brief selado docs/briefs/110-ship-to-production-node-backend-72.md 95540ecdeab6da56f92aba62ba61e40e9b414f66c6e8ec9e21c4397540d925ca
 - 2026-11-19 12:05: Portões: K-342 review aprovado (A1 a A5 recomendados) e QA reprovado (mutante de sétimo setor sobrevive); volta única E2.306. K-215 back review reprovado só por docs (openapi.json, metricas.md, changelog) e QA aprovado; volta única E2.307; versão: 0.3.0 só equipes, K-215 back, A2 e lote 3 na 0.4.0, front do K-215 fixa 0.4.0. Expandir: review e UX com bloqueantes, QA reprovado pelo mesmo A1 (nome e testid fora de cartão); volta única E2.305.
+- 2026-11-19 12:08: E2.307 (node-backend): K-215 back com openapi regenerado (plataforma2 35/35, openapi:verificar em dia), metricas.md e changelog; CAMPOS_RECORTE reaproveitado; opcoes-recorte 10/10. Commit pedido (fila635); depois delta do review.
+- 2026-11-19 12:08: E2.306 (node-backend): K-342 com teste dos 6 pares exatos e ROTULOS_SETOR derivado, logger pino só com códigos, A3 a A5 do review; testes 106, 9 e 111 rc 0, tsc e eslint rc 0. Commit pedido (fila636); depois delta do QA.
+- 2026-11-19 12:09: fila628 equipes: pronto e pg verdes; e2e de complementares com 2 timeouts de 30 s em COMP-01 (1280 e 375 px) sob carga, o mesmo e2e deu 96/96 às 09:50 no mesmo código de produção; rerun isolado pedido (fila637).
+- 2026-11-19 12:10: brief selado docs/briefs/110-ship-to-production-qa-engineer-52.md e2440a9507096702a0b1bcfccecf49c1376521dd5d251833f137f62cda4e236d
+- 2026-11-19 12:12: E2.308 (qa-engineer): asserção final do caso pg restrita às equipes do arranjo (ids 95101 a 95109), com guarda de tamanho; conferido contra a 0019 (só ref_time e ref_time_workflow, chaves sem colisão). Commit e rodada nova pedidos (fila639). fila629: A2 com pareceres commitados c78c1786, merge em curso.
