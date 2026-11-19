@@ -226,6 +226,7 @@
 - E2.213 (ux-designer): revisão de UX da frase da média no cartão do T15.
 - E2.214 (software-architect): decisão técnica da publicação dos pacotes: estável da homolog (ajusta a ADR 0034) ou rc da homolog e estável da main.
 - E2.215 (qa-engineer): K-428, reporter html do Playwright do front sai rc 1 depois de caso verde.
+- E2.216 (node-backend): volta do porte do T15: versão 0.2.0-rc.1 nos três pacotes (decisão técnica E2.214).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -758,3 +759,6 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-18 23:54: E2.211: review do porte do K-412/K-414/K-415 aprovado no 8cde67ab, sem achados (parte portada idêntica ao aprovado; só as 10 linhas novas de A2/A3 diferem; A3 em previsao.tsx:279 só com status ok). Falta o QA E2.212.
 - 2026-11-18 23:55: E2.212: QA do porte do K-412/K-414/K-415 aprovado no 8cde67ab (t15-tamanho-sprints 3, notas 3, catálogo 6 verdes; A1, A2 e A3 do E2.205 fechados; mutante do A3 morre). Aprovado nos três portões. fila527: pareceres; merge logo depois do T15, que espera o dono.
 - 2026-11-19 00:00: brief selado docs/briefs/110-ship-to-production-software-architect-16.md 1929f6014d9bec37e2fd6462f9dec6af810de10596de8391d0039f8716f8d8c9
+- 2026-11-19 00:01: brief selado docs/briefs/110-ship-to-production-qa-engineer-39.md cb7a239c5f486ce85a5b3ee266ba19e412ed1dd345284a0cf613ede92601c8f6
+- 2026-11-19 00:02: E2.214: decisão técnica do arquiteto: opção B, a homolog publica pré-release (0.2.0-rc.1) e a estável sai da main, como a ADR 0034:31-32 já diz; a ADR ganha o registro da exceção da 0.1.0 (estável publicada da homolog em b54584d1) e o mecanismo (rc no git até o release, trava no publish-homolog contra versão sem rc, job de publicação na main). O passo 4 do T15 (rc.1 da homolog) não depende do dono. Pergunta ao dono, depois da data do T15: pedir ao DevOps o job de publicação na main e a trava no publish-homolog (recomendado) ou aceitar a estável publicada da homolog. E2.216: volta do porte do T15 para 0.2.0-rc.1.
+- 2026-11-19 00:02: brief selado docs/briefs/110-ship-to-production-node-backend-45.md e19a9b3f8a7a8c0908a16e3b72f471b5d91082fa327c314026cb8f7482a5662c
