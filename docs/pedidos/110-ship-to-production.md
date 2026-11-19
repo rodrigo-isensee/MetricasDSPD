@@ -1213,3 +1213,4 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 14:46: brief selado docs/briefs/110-ship-to-production-node-backend-78.md 6963e64253f03b1e2c6d5f66a9d602154e9c1a520a91a02b959d34a82d13a15f
 - 2026-11-19 14:47: brief selado docs/briefs/110-ship-to-production-react-frontend-18.md d1ab737b4011a96f7b41f8614a76674aeb1ca23c39fba43468e967f7d4f8a7b5
 - 2026-11-19 14:47: Reinício da sessão 14:39: redisparados E2.325, E2.327, E2.328 e E2.329. E2.329 QA da Visão geral aprovado. E2.327 termos: primeira entrega (legendas em O2, O3, T7, E1, Ajuda, mínimo de 20); P90 não existe no web. E2.330 volta do A1 e E2.331 segunda entrega dos termos disparadas.
+- 2026-11-19 14:49: E2.325 QA do front das equipes aprovado (0 bloqueantes; A1 recomendado: anúncio acessível ao remover o chip de setor, cartão baixo). Pedido ao assistente: commit dos pareceres, merge, promoção e publicação na frente de tudo (fila662).
