@@ -387,6 +387,9 @@
 - E2.374 (react-frontend): volta única do E8 A1 (review A1 a A5, QA A1 a A3).
 - E2.375 (tech-lead): delta do review do E8 A1.
 - E2.376 (qa-engineer): delta do QA do E8 A1.
+- E2.377 (tech-lead): review do resumo em linguagem simples.
+- E2.378 (ux-designer): revisão de UX do resumo em linguagem simples.
+- E2.379 (qa-engineer): QA do resumo em linguagem simples.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1380,3 +1383,6 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 19:04: E2.375 delta do review do E8 A1 aprovado em 84b88249 (A1 a A5 resolvidos). fila709: lote 1 do back na develop (nomes !62 e lote 5 !63, develop a80c3d5a; pronto, pg 375 e e2e 96 rc 0); promoção e publicação em andamento.
 - 2026-11-19 19:07: E2.376 delta do QA do E8 A1 aprovado em 84b88249 (12 e 62 rc 0; mutantes c, c2, e mortos). E8 A1 liberado (fila719).
 - 2026-11-19 19:09: Lote 1 do back publicado na homologação (pipeline 192423, deploy 19:08, homolog 29412f92): nomes no Apontamento e lote 5. Variáveis da api ficam no Secret homolog-metricas-dspd-backend-secret, sincronizado do OpenBao (homolog-metricas-dspd-openbao-secret); a edição no Rancher é desfeita pela sincronização: os 3 valores entram no OpenBao (DevOps ou dono).
+- 2026-11-19 19:10: E2.373 resumo em linguagem simples e A3 do 098 feitos (todos os cartões, prioridades com nome do processo de incidente, blocos renomeados, 'Período de ajuste', textos em termos.ts, Sustentação para todos os times); teste novo linguagem-simples (CA-1 a CA-16) e 25 arquivos de teste verdes um por vez; tsc, eslint, prettier rc 0; 4 specs e2e atualizados sem rodar. fila720: commits; portões depois (review, QA, UX).
+- 2026-11-19 19:11: brief selado docs/briefs/110-ship-to-production-tech-lead-112.md 2d6a215a5c56fde0e8ee8179566e9ae3d5e56ed3446ea36a03b5c7075e1b6f11
+- 2026-11-19 19:11: brief selado docs/briefs/110-ship-to-production-ux-designer-13.md 9541b52deb1f9fb3b866aeb4aed1ac65830a85482bd970948acd3f2bee5c27cb
