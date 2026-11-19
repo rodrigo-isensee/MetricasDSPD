@@ -1,11 +1,11 @@
 import { spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { descarregarApm, type AgenteFlush } from '../src/plataforma/apm.js';
-import { CODIGO, comandoDoFilho, esperarFilho, executarEntrada, instalarSinais } from '../src/plataforma/job.js';
+import { CODIGO, arquivoDaEntrada, comandoDoFilho, entradaExiste, esperarFilho, executarEntrada, instalarSinais, passosPresentes } from '../src/plataforma/job.js';
 
 const costura = (): string[] => ['--import', 'tsx', 'tests/fixtures/job-sinal.ts'];
 const rodar = (args: string[], sinal?: AbortSignal, tetoMs?: number): Promise<number> => executarEntrada('fixture', args, sinal, tetoMs, costura);
@@ -27,12 +27,44 @@ afterEach(() => {
 describe('CODIGO e comando do filho', () => {
   it('constantes do contrato e comando num lugar só', () => {
     expect(CODIGO).toEqual({ OK: 0, ERRO: 1, USO: 2, PARCIAL: 3, RECUSA: 4, SIGTERM: 143 });
+    expect(comandoDoFilho('x', false)).toEqual(['--import', 'tsx', 'src/entradas/x.ts']);
+    expect(comandoDoFilho('x', true)).toEqual(['dist/entradas/x.js']);
     expect(comandoDoFilho('x')).toEqual(['--import', 'tsx', 'src/entradas/x.ts']);
   });
   it('nome da entrada só com minúsculas, dígitos e hífen', async () => {
-    expect(comandoDoFilho('ref-sync-2')[2]).toBe('src/entradas/ref-sync-2.ts');
-    for (const ruim of ['../x', 'a/b', 'A', 'x.y', '', 'a b']) expect(() => comandoDoFilho(ruim)).toThrow(/inválido/);
+    expect(comandoDoFilho('ref-sync-2', false)[2]).toBe('src/entradas/ref-sync-2.ts');
+    expect(comandoDoFilho('ref-sync-2', true)[0]).toBe('dist/entradas/ref-sync-2.js');
+    for (const ruim of ['../x', 'a/b', 'A', 'x.y', '', 'a b']) for (const modo of [false, true]) expect(() => comandoDoFilho(ruim, modo)).toThrow(/inválido/);
     await expect(executarEntrada('../x')).rejects.toThrow(/inválido/);
+  });
+});
+
+describe('arquivo da entrada e passos opcionais do preparo', () => {
+  it('arquivo nos dois modos, com a mesma validação do nome', () => {
+    expect(arquivoDaEntrada('x', true)).toBe('dist/entradas/x.js');
+    expect(arquivoDaEntrada('x', false)).toBe('src/entradas/x.ts');
+    for (const ruim of ['../x', 'A', '']) for (const modo of [false, true]) expect(() => arquivoDaEntrada(ruim, modo)).toThrow(/inválido/);
+  });
+  it('entradaExiste olha o arquivo do modo: a imagem compilada só tem dist', () => {
+    const raiz = mkdtempSync(join(tmpdir(), 'entrada-'));
+    mkdirSync(join(raiz, 'dist/entradas'), { recursive: true });
+    writeFileSync(join(raiz, 'dist/entradas/so-dist.js'), '');
+    expect(entradaExiste('so-dist', true, `${raiz}/`)).toBe(true);
+    expect(entradaExiste('so-dist', false, `${raiz}/`)).toBe(false);
+    expect(entradaExiste('ausente', true, `${raiz}/`)).toBe(false);
+  });
+  it('passo opcional sem arquivo sai; com arquivo fica; o obrigatório fica sempre (a guarda)', () => {
+    const passos = [{ entrada: 'a' }, { entrada: 'b', opcional: true }, { entrada: 'c', opcional: true }];
+    expect(passosPresentes(passos, (e) => e === 'b').map((p) => p.entrada)).toEqual(['a', 'b']);
+    expect(passosPresentes(passos, () => false).map((p) => p.entrada)).toEqual(['a']);
+    expect(passosPresentes(passos, () => true)).toHaveLength(3);
+  });
+  it('o passo opcional real do preparo existe em src (desenvolvimento)', () => {
+    expect(entradaExiste('reprojetar-escala-ac', false)).toBe(true);
+  });
+  it('passosPresentes sem verificador usa o disco: o opcional com arquivo fica, o sem arquivo sai', () => {
+    const passos = [{ entrada: 'reprojetar-escala-ac', opcional: true }, { entrada: 'entrada-que-nao-existe', opcional: true }, { entrada: 'obrigatoria' }];
+    expect(passosPresentes(passos).map((p) => p.entrada)).toEqual(['reprojetar-escala-ac', 'obrigatoria']);
   });
 });
 

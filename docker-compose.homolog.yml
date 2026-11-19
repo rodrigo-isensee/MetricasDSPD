@@ -34,8 +34,9 @@ services:
   migrate:
     build: { context: ., dockerfile: server/Dockerfile }
     mem_limit: 384m
-    command: ["node", "--import", "tsx", "src/entradas/migrar.ts"]
+    command: ["node", "dist/entradas/migrar.js"]
     environment:
+      DIR_MIGRACOES: /repo/server/dist-migrations
       PG_MIGRADOR_URL: postgres://dspd_migrador:${DSPD_PWD_MIGRADOR:?defina no .env.homolog}@postgres:5432/metricas
     depends_on:
       postgres: { condition: service_healthy }
@@ -66,7 +67,7 @@ services:
   worker:
     build: { context: ., dockerfile: server/Dockerfile }
     mem_limit: 256m
-    command: ["node", "--import", "tsx", "--import", "./src/entradas/apm-partida.ts", "src/entradas/worker.ts"]
+    command: ["node", "--import", "./dist/entradas/apm-partida.js", "dist/entradas/worker.js"]
     environment:
       PG_COLETOR_URL: postgres://dspd_coletor:${DSPD_PWD_COLETOR:?defina no .env.homolog}@postgres:5432/metricas
       LOG_LEVEL: ${LOG_LEVEL:-info}

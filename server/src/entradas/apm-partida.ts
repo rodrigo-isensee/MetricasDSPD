@@ -1,4 +1,5 @@
-// Partida do Elastic APM: carregada por `node --import ./src/entradas/apm-partida.ts` (depois de `--import tsx`), ANTES da entrada.
+// Partida do Elastic APM: na imagem compilada (sem tsx) é `node --import ./dist/entradas/apm-partida.js`; em desenvolvimento,
+// `node --import tsx --import ./src/entradas/apm-partida.ts`. Sempre carregada ANTES da entrada.
 // Nunca por import estático: o await de nível superior não segura os imports irmãos, e `pg`/`fastify` (ESM) só são instrumentados
 // com o loader `elastic-apm-node/loader.mjs` registrado antes deles. Vale para qualquer entrada iniciada assim (api, worker,
 // bm:coleta); as que não têm o `--import` (coleta.ts do Acelerato, ref-sync-*) rodam sem APM, por decisão de escopo.

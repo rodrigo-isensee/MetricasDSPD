@@ -36,9 +36,11 @@ describe('partida do APM por --import (integração, URL falsa)', () => {
 
 describe('ordem de partida do APM (QA A2)', () => {
   const ler = (...p: string[]): string => readFileSync(join(...p), 'utf8');
-  // Comando que sobe api, worker ou coleta: `--import tsx` e depois a partida, ambos antes da entrada.
-  const comPartida = (linha: string): boolean => {
-    const i = linha.indexOf('"tsx"') >= 0 ? linha.indexOf('"tsx"') : linha.indexOf('tsx');
+  // Modo compilado (imagem e Compose): `node --import ./dist/entradas/apm-partida.js` e só depois a entrada em dist/.
+  const PARTIDA_DIST = './dist/entradas/apm-partida.js';
+  // Modo desenvolvimento (start:*): tsx e depois a partida .ts, ambos antes da entrada.
+  const comPartidaDev = (linha: string): boolean => {
+    const i = linha.indexOf('tsx');
     const p = linha.indexOf(PARTIDA);
     return i >= 0 && p > i;
   };
@@ -52,23 +54,26 @@ describe('ordem de partida do APM (QA A2)', () => {
   it('Dockerfile, Compose de produção e de homologação e start:* carregam a partida antes da entrada', () => {
     const dockerfile = ler(servidor, 'Dockerfile').split('\n').filter((l) => l.startsWith('CMD'));
     expect(dockerfile).toHaveLength(1);
-    expect(comPartida(dockerfile[0] as string)).toBe(true);
-    expect((dockerfile[0] as string).indexOf(PARTIDA)).toBeLessThan((dockerfile[0] as string).indexOf('src/entradas/api.ts'));
+    const cmd = dockerfile[0] as string;
+    expect(cmd).toContain(`"--import", "${PARTIDA_DIST}"`);
+    expect(cmd).not.toContain('tsx');
+    expect(cmd.indexOf(PARTIDA_DIST)).toBeLessThan(cmd.indexOf('dist/entradas/api.js'));
 
     for (const arq of ['docker-compose.prod.yml', 'docker-compose.homolog.yml']) {
-      const linhas = ler(raiz, arq).split('\n').filter((l) => /src\/entradas\/worker\.ts|entrypoint: \["node"/.test(l));
+      const linhas = ler(raiz, arq).split('\n').filter((l) => /dist\/entradas\/worker\.js|entrypoint: \["node"/.test(l));
       expect(linhas.length).toBeGreaterThan(0);
       for (const l of linhas) {
-        expect(comPartida(l), `${arq}: ${l}`).toBe(true);
-        if (l.includes('worker.ts')) expect(l.indexOf(PARTIDA)).toBeLessThan(l.indexOf('src/entradas/worker.ts'));
+        expect(l, `${arq}: ${l}`).toContain(`"--import", "${PARTIDA_DIST}"`);
+        expect(l).not.toContain('tsx');
+        if (l.includes('worker.js')) expect(l.indexOf(PARTIDA_DIST)).toBeLessThan(l.indexOf('dist/entradas/worker.js'));
       }
     }
-    expect(ler(raiz, 'docker-compose.prod.yml')).toMatch(/entrypoint: \["node", "--import", "tsx", "--import", "\.\/src\/entradas\/apm-partida\.ts"\]/);
+    expect(ler(raiz, 'docker-compose.prod.yml')).toMatch(/entrypoint: \["node", "--import", "\.\/dist\/entradas\/apm-partida\.js"\]/);
 
     const scripts = (JSON.parse(ler(servidor, 'package.json')) as { scripts: Record<string, string> }).scripts;
     for (const nome of ['start:api', 'start:worker', 'bm:coleta']) {
       const s = scripts[nome] as string;
-      expect(comPartida(s), nome).toBe(true);
+      expect(comPartidaDev(s), nome).toBe(true);
       expect(s.indexOf(PARTIDA)).toBeLessThan(s.lastIndexOf('src/entradas/'));
     }
   });

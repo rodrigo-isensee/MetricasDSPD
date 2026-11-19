@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { carregarConfigMigrar } from '../plataforma/config.js';
 import { categoriaDoErro } from '../plataforma/categoria-erro.js';
-import { CODIGO, esperarFilho, executarEntrada, instalarSinais } from '../plataforma/job.js';
+import { CODIGO, esperarFilho, executarEntrada, instalarSinais, passosPresentes } from '../plataforma/job.js';
 import { DIR_MIGRACOES } from '../plataforma/db/migrar.js';
 import { criarPool } from '../plataforma/db/pool.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
@@ -16,7 +16,6 @@ import { PASSOS, PROXIMO_PASSO, estadoDasMigracoes, executarPassos, nomesDeMigra
 // (nunca URL, senha nem texto de erro do banco: a falha da conferência sai só por categoria).
 class RecusaDeBackup extends Error {}
 const aviso = (m: string): void => void process.stderr.write(`vm:preparar: ${m}\n`);
-const dirServidor = fileURLToPath(new URL('../..', import.meta.url));
 const envRaiz = fileURLToPath(new URL('../../../.env', import.meta.url));
 if (existsSync(envRaiz)) process.loadEnvFile(envRaiz);
 
@@ -37,7 +36,7 @@ const confirmarBackup = async (): Promise<void> => {
 };
 
 const sinal = instalarSinais('vm-preparar', esperarFilho, { tetoMs: 25_000 }); // teto acima dos 20 s do SIGKILL do filho (review A2)
-const passos = PASSOS.filter((p) => !p.opcional || existsSync(`${dirServidor}src/entradas/${p.entrada}.ts`));
+const passos = passosPresentes(PASSOS);
 const r = await executarPassos(passos, async (p, i, total) => {
   process.stdout.write(`vm:preparar: passo ${i}/${total} ${p.nome}\n`);
   if (p.nome === 'migrar') {

@@ -22,3 +22,11 @@ describe('agregadores esperam o filho (review A2)', () => {
     expect(fonte).not.toContain('async () => undefined');
   });
 });
+
+describe('passo opcional nos dois modos (review A1 e A2)', () => {
+  it.each(['preparar-versao', 'vm-preparar'])('%s filtra por passosPresentes, sem procurar src/entradas à mão', (nome) => {
+    const fonte = readFileSync(new URL(`../src/entradas/${nome}.ts`, import.meta.url), 'utf8');
+    expect(fonte).toMatch(/passosPresentes\(PASSOS(_PREPARO)?\)/);
+    expect(fonte).not.toMatch(/existsSync\(`\$\{dirServidor\}src/);
+  });
+});

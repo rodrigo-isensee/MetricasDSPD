@@ -10,13 +10,13 @@ Horários em America/Sao_Paulo (o fuso está na própria unidade, o relógio do 
 
 | Unidade (`deploy/systemd/`) | Quando | Comando dentro do container |
 |---|---|---|
-| `metricas-coleta-businessmap.timer` | todo dia 06:00 | `src/entradas/coleta-businessmap.ts incremental --projetar` |
-| `metricas-coleta-acelerato.timer` | todo dia 06:30 | `src/entradas/coleta.ts ac` |
-| `metricas-coleta-acelerato-releitura.timer` | domingo 07:30 | `src/entradas/coleta.ts ac --releitura` |
-| `metricas-referencias.timer` | domingo 05:00 | em sequência: `ref-sync-businessmap.ts`, `ref-sync-ac.ts`, `ref-sync-calendario.ts`, `ref-sync-apontamento.ts` (todas em `src/entradas/`) |
+| `metricas-coleta-businessmap.timer` | todo dia 06:00 | `dist/entradas/coleta-businessmap.js incremental --projetar` |
+| `metricas-coleta-acelerato.timer` | todo dia 06:30 | `dist/entradas/coleta.js ac` |
+| `metricas-coleta-acelerato-releitura.timer` | domingo 07:30 | `dist/entradas/coleta.js ac --releitura` |
+| `metricas-referencias.timer` | domingo 05:00 | em sequência: `ref-sync-businessmap.js`, `ref-sync-ac.js`, `ref-sync-calendario.js`, `ref-sync-apontamento.js` (todas em `dist/entradas/`) |
 | `metricas-coleta-falha@.service` | `OnFailure=` de cada serviço acima | e-mail ao dono |
 
-Cada serviço chama `docker compose --profile coleta run --rm coleta <script> [args]` (serviço `coleta` do `docker-compose.yml`, imagem do servidor, sem porta publicada). O **Apontamento** (horas do BusinessMap) não tem timer próprio: o incremental roda como etapa do `coleta-businessmap.ts incremental` das 06:00, desde que `PESSOA_ELIMINADA_SAL` esteja no `coleta.env` e a carga inicial do Apontamento (item 4a) já tenha sido feita. As referências (dicionários do BusinessMap e do Acelerato, calendário e subgrupos do Apontamento) rodam toda semana na unidade `metricas-referencias` (domingo 05:00); ela só usa o banco (papel `dspd_ref`), não chama BusinessMap nem Acelerato e não leva credencial no arquivo da unidade. O container `coleta` recebe o `coleta.env` inteiro (apikey, senha do MySQL, sal), embora esses scripts só leiam o banco; o Compose já define `PG_REF_URL` do `dspd_ref` a partir de `DSPD_PWD_REF`, então **não** ponha `PG_REF_URL` no `coleta.env` (nunca com a URL do migrador nem a do coletor). Com `Persistent=true`, se a VM estiver desligada no domingo a unidade roda no boot, talvez junto da coleta; os scripts são idempotentes. A carga inicial (BusinessMap, Apontamento, Acelerato), `bm:criterios-classe-servico` (usa o papel migrador, que o container de coleta não recebe, e grava uma vez só) e a pesquisa de percepção NÃO são agendados: são manuais, com o dono presente (ADR 0022 item 4; ADR 0023 §8).
+Cada serviço chama `docker compose --profile coleta run --rm coleta <script> [args]` (serviço `coleta` do `docker-compose.yml`, imagem do servidor, sem porta publicada). O **Apontamento** (horas do BusinessMap) não tem timer próprio: o incremental roda como etapa do `dist/entradas/coleta-businessmap.js incremental` das 06:00, desde que `PESSOA_ELIMINADA_SAL` esteja no `coleta.env` e a carga inicial do Apontamento (item 4a) já tenha sido feita. As referências (dicionários do BusinessMap e do Acelerato, calendário e subgrupos do Apontamento) rodam toda semana na unidade `metricas-referencias` (domingo 05:00); ela só usa o banco (papel `dspd_ref`), não chama BusinessMap nem Acelerato e não leva credencial no arquivo da unidade. O container `coleta` recebe o `coleta.env` inteiro (apikey, senha do MySQL, sal), embora esses scripts só leiam o banco; o Compose já define `PG_REF_URL` do `dspd_ref` a partir de `DSPD_PWD_REF`, então **não** ponha `PG_REF_URL` no `coleta.env` (nunca com a URL do migrador nem a do coletor). Com `Persistent=true`, se a VM estiver desligada no domingo a unidade roda no boot, talvez junto da coleta; os scripts são idempotentes. A carga inicial (BusinessMap, Apontamento, Acelerato), `bm:criterios-classe-servico` (usa o papel migrador, que o container de coleta não recebe, e grava uma vez só) e a pesquisa de percepção NÃO são agendados: são manuais, com o dono presente (ADR 0022 item 4; ADR 0023 §8).
 
 ## 2. Pré-requisitos na VM
 
@@ -56,12 +56,12 @@ systemd-analyze verify /etc/systemd/system/metricas-coleta-*.service /etc/system
 
 ### 4a. Primeira carga do Apontamento (manual, só na primeira vez)
 
-O Apontamento depende de três coisas, nesta ordem: (1) banco migrado; (2) carga de cards do BusinessMap feita (`coleta-businessmap.ts carga-inicial --projetar`); (3) dicionário de subgrupos carregado (`ref-sync-apontamento.ts`). Só então:
+O Apontamento depende de três coisas, nesta ordem: (1) banco migrado; (2) carga de cards do BusinessMap feita (`dist/entradas/coleta-businessmap.js carga-inicial --projetar`); (3) dicionário de subgrupos carregado (`dist/entradas/ref-sync-apontamento.js`). Só então:
 
 ```
 cd /opt/metricas-dspd
-docker compose --profile coleta run --rm coleta src/entradas/ref-sync-apontamento.ts
-docker compose --profile coleta run --rm coleta src/entradas/apontamento-businessmap.ts carga-inicial
+docker compose --profile coleta run --rm coleta dist/entradas/ref-sync-apontamento.js
+docker compose --profile coleta run --rm coleta dist/entradas/apontamento-businessmap.js carga-inicial
 ```
 
 A `carga-inicial` do Apontamento roda **uma vez**, com o dono presente, e exige `PESSOA_ELIMINADA_SAL` (sem o sal ela se recusa a partir). Depois dela o incremental diário já inclui o Apontamento (`bm:coleta incremental`, timer das 06:00): não agende nem rode a `carga-inicial` de novo. Conferir pelo item 6 que a execução do BusinessMap ficou ok e, no log, as contagens do worklog (só números; nunca nome nem id de pessoa).
