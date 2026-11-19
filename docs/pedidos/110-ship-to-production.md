@@ -530,3 +530,4 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 21:16: 2026-11-18 21:16 fila476: lote 5a commitado local 0dfb92cc; worktree 110-l5b do lote 5b a partir dele. E2.147: parte de código do 5b.
 - 2026-11-18 21:16: brief selado docs/briefs/110-ship-to-production-node-backend-37.md df3dcdb49b00461fd80959d561d7d6a3c3adbf4e5a7e367832a1942ed69bd09f
 - 2026-11-18 21:21: 2026-11-18 21:21 E2.147: lote 5b (código) sem commit: tsconfig de build do server e das migrações (42 .js com import reescrito), DIR_MIGRACOES por variável, migrar --help sai 2, build-imagem dos pacotes com o coletor, scripts build, .gitignore; testes novos; build, lint, typecheck e cobertura 100% verdes. Não provado: migração real dos .js contra banco e o build:servidor da raiz (reescreve exports). fila477: commit local.
+- 2026-11-18 21:21: 2026-11-18 21:21 fila477: lote 5b commitado local 77856461; push armado para a volta do GitDev.
