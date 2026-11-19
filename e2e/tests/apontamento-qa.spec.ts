@@ -820,7 +820,7 @@ test.describe('acessibilidade automática (CT-65, WCAG 2.2 AA)', () => {
       const base = (s: string) => document.querySelector(s)?.getBoundingClientRect().bottom ?? 0
       return Math.max(
         base('header'),
-        base('[data-testid="barra-filtros"]'),
+        base('[data-testid="barra-filtros-apontamento"]'),
         base('nav[aria-label="Ir para"]'),
       )
     })
