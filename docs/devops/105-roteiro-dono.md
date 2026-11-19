@@ -35,7 +35,7 @@ Rode **dessa pasta, no ramo `main`**, um comando por vez (todos os `cd` do rotei
 
 ### 0.1 A coleta agendada precisa parar? Sim, só se você mesmo criou uma
 
-O repositório não instala agenda de coleta nesta máquina: o `worker` do Compose tem a lista de tarefas agendadas vazia (`server/src/entradas/worker.ts`), e os timers de `deploy/systemd/` e o serviço `coleta` (perfil `coleta` do Compose) são da VM. Se você criou uma agenda de coleta aqui:
+O repositório não instala agenda de coleta nesta máquina: a produção não tem `worker` (pedido 110: `docker-compose.prod.yml` só tem `migrate`, `api`, `web` e o serviço `coleta` do perfil `coleta`; também não há `postgres` lá, o banco é da empresa); na VM, produção provisória, a coleta é dos timers do systemd de `deploy/systemd/` (`metricas-coleta-*.timer`), que rodam `dist/entradas/*.js`. O `worker` só existe nos Compose de desenvolvimento e homologação, com a lista de tarefas agendadas vazia (`server/src/entradas/worker.ts`). Se você criou uma agenda de coleta aqui:
 
 1. Agendador de Tarefas do Windows: procure tarefas que chamem a coleta (BusinessMap ou Acelerato) e use "Desabilitar". Anote os nomes.
 2. Cron do WSL: `crontab -l`; se houver linha de coleta, `crontab -e` e ponha `#` na frente (anote qual).
@@ -109,7 +109,7 @@ Rode **uma vez**, com a coleta parada, **depois do `db:migrate` (0.2) e antes da
 - Tempo: **a confirmar**; limite de 25 chamadas por minuto, então espere de minutos a algumas dezenas de minutos. **Não interrompa.** Se for interrompida, rodar o mesmo comando de novo retoma de onde parou (retomada por página).
 - Deve mostrar: JSON com `"estado": "sucesso"` e rc=0. `rc=3` é parcial (estado diferente de `sucesso` ou falha na etapa do apontamento): os cards foram gravados mesmo assim; copie o JSON e avise. Repetir é seguro.
 - Se der erro:
-  - `bm:coleta falhou: trava (...)`: outra coleta ou projeção está em andamento. Espere terminar (ou pare o worker/agenda) e rode de novo.
+  - `bm:coleta falhou: trava (...)`: outra coleta ou projeção está em andamento. Espere terminar (ou, na VM, pare os timers com `sudo systemctl stop 'metricas-coleta-*.timer'` e espere a coleta em curso acabar: `systemctl is-active metricas-coleta-businessmap.service` deve responder `inactive`; nesta máquina, a agenda que você criou) e rode de novo.
   - `bm:coleta falhou: uso`: a linha de uso é impressa; confira o que digitou.
   - `esquema-com-seed`: a base recebeu dado de mock; pare e avise (não limpe por conta própria).
   - Mensagens trazem só a categoria (nunca texto da API). `erro-interno`: mande o código.
@@ -215,7 +215,7 @@ Só se algo der errado depois do `db:migrate` do passo 0.2. A subida aplica **qu
    Deve terminar com `[backup] ok: ...` e rc=0; isso grava `ultimo-backup-ok` com a data de hoje na pasta. A senha vem do `~/.pgpass` ou de `PGPASSWORD` no ambiente; não escreva a senha no comando. Um backup tirado **depois** do `db:migrate` já tem as quatro migrações dentro e não serve para a receita A.
    **Atenção à porta:** `scripts/db-backup.sh` lê **`PGPORT`** (padrão 5432), não `PG_PORT`, que é o nome usado no `.env` pelo `db:migrate`. Com o Compose na porta padrão não muda nada; se o seu `.env` tem `PG_PORT` diferente de 5432, exporte também `PGPORT` com o mesmo valor, senão o backup mira a porta errada.
 
-2. **Receita A, recomendada (0038 a 0041 juntas, ou só uma delas): restaurar o backup anterior à subida.** Tira as **quatro** migrações de uma vez e perde **tudo o que entrou no banco depois daquele backup** (coletas, cartões, o que a reprojeção gravou). Decisão do Jarvis (item 4 abaixo). Com a coleta do Acelerato parada (0.1) e os serviços que usam o banco parados (`docker compose stop api worker coleta web`; o `postgres` fica de pé), use o `.dump` mais recente anterior à subida em `~/backups-metricas/`:
+2. **Receita A, recomendada (0038 a 0041 juntas, ou só uma delas): restaurar o backup anterior à subida.** Tira as **quatro** migrações de uma vez e perde **tudo o que entrou no banco depois daquele backup** (coletas, cartões, o que a reprojeção gravou). Decisão do Jarvis (item 4 abaixo). Com a coleta do Acelerato parada (0.1) e os serviços que usam o banco parados (`docker compose stop api worker coleta web`; o `postgres` fica de pé). **Esta receita é só do Compose local de desenvolvimento.** Na VM de produção o Compose não tem `postgres` (o banco é da empresa) e a restauração não é por `docker compose exec`: siga o rollback da seção 7 de `docs/devops/105-implantacao-vm.md`. Em desenvolvimento, use o `.dump` mais recente anterior à subida em `~/backups-metricas/`:
 ```
 docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 -d postgres -c "DROP DATABASE metricas WITH (FORCE)"
 docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 -d postgres -c "CREATE DATABASE metricas ENCODING 'UTF8' TEMPLATE template0"
