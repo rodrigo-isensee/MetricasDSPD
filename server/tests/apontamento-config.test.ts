@@ -13,6 +13,8 @@ const recusa = (extra: Record<string, string>): string => {
   throw new Error('a partida deveria ter sido recusada');
 };
 
+const REDE = { APONTAMENTO_REDE_INTERNA: '10.0.0.0/8,192.168.0.0/16', APONTAMENTO_PROXIES: '10.244.0.0/16' };
+
 describe('APONTAMENTO_NOMES (padrão desligado)', () => {
   it('ausente = desligado; 0 e 1 são aceitos; a rota só existe com PG_APONTAMENTO_URL', () => {
     expect(cfg({}).APONTAMENTO_NOMES).toBe('0');
@@ -80,6 +82,12 @@ describe('arquivos de compose e de CI (R4-5)', () => {
     }
     expect(ler('docker-compose.yml')).toContain('APONTAMENTO_PUBLICACAO_LOOPBACK: "1"');
   });
+  it('P-110-36 (C4): produção segue com APONTAMENTO_NOMES "0" literal e sem as listas de origem; o nginx anexa o X-Forwarded-For', () => {
+    const prod = ler('docker-compose.prod.yml');
+    expect(prod).toContain('APONTAMENTO_NOMES: "0"');
+    expect(prod).not.toMatch(/APONTAMENTO_REDE_INTERNA|APONTAMENTO_PROXIES/);
+    expect(ler('docker/web/nginx.conf')).toMatch(/location \/api\/ \{[^}]*proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;/);
+  });
   it('o nginx do painel repassa o Host original para a validação de Host valer atrás dele', () => {
     expect(ler('docker/web/nginx.conf')).toMatch(/location \/api\/ \{[^}]*proxy_set_header Host \$host;/);
   });
@@ -145,15 +153,51 @@ describe('APONTAMENTO_HOSTS (P-110-27)', () => {
     expect(cfg({ APONTAMENTO_HOSTS: 'metricas-dspd.prd.redeunifique.com.br,10a.exemplo.com,localhost' }).APONTAMENTO_HOSTS)
       .toEqual(['metricas-dspd.prd.redeunifique.com.br', '10a.exemplo.com', 'localhost']);
   });
-  it('R7-4: APONTAMENTO_NOMES=1 com a lista preenchida recusa a partida, em qualquer escuta, com mensagem fixa', () => {
-    for (const extra of [{ HOST: '127.0.0.1' }, { HOST: '0.0.0.0', APONTAMENTO_PUBLICACAO_LOOPBACK: '1' }] as Record<string, string>[]) {
+  it('R8-1 (troca a R7-4): APONTAMENTO_NOMES=1 com a lista de hosts e SEM as listas de origem recusa a partida, em qualquer escuta, com mensagem fixa', () => {
+    for (const extra of [{ HOST: '127.0.0.1' }, { HOST: '0.0.0.0', APONTAMENTO_PUBLICACAO_LOOPBACK: '1' }, { HOST: '0.0.0.0' }] as Record<string, string>[]) {
       const msg = recusa({ ...extra, APONTAMENTO_NOMES: '1', APONTAMENTO_HOSTS: 'segredo-110.exemplo.com' });
-      expect(msg).toContain('APONTAMENTO_NOMES');
+      expect(msg).toContain('APONTAMENTO_REDE_INTERNA');
       expect(msg).not.toContain('segredo-110');
     }
     expect(cfg({ HOST: '127.0.0.1', APONTAMENTO_NOMES: '1', APONTAMENTO_HOSTS: '' }).APONTAMENTO_NOMES).toBe('1');
   });
-  it('não muda a guarda de escuta de APONTAMENTO_NOMES', () => {
-    expect(recusa({ APONTAMENTO_NOMES: '1', APONTAMENTO_HOSTS: 'a.exemplo.com' })).toContain('HOST');
+  it('sem APONTAMENTO_HOSTS a guarda de escuta da R4-5 segue valendo, com ou sem as listas', () => {
+    expect(recusa({ APONTAMENTO_NOMES: '1' })).toContain('HOST');
+    expect(recusa({ APONTAMENTO_NOMES: '1', ...REDE })).toContain('HOST');
+  });
+});
+
+describe('P-110-36: APONTAMENTO_REDE_INTERNA e APONTAMENTO_PROXIES (R8-1)', () => {
+  const ligado = { APONTAMENTO_NOMES: '1', APONTAMENTO_HOSTS: 'segredo-110.exemplo.com', HOST: '0.0.0.0' };
+  it('aceita o nome real em ambiente compartilhado com as duas listas, sem guarda de escuta', () => {
+    const c = cfg({ ...ligado, ...REDE });
+    expect(c.APONTAMENTO_REDE_INTERNA).toEqual(['10.0.0.0/8', '192.168.0.0/16']);
+    expect(c.APONTAMENTO_PROXIES).toEqual(['10.244.0.0/16']);
+  });
+  for (const extra of [{ APONTAMENTO_REDE_INTERNA: '' }, { APONTAMENTO_REDE_INTERNA: '  ' }, { APONTAMENTO_REDE_INTERNA: ',' }, { APONTAMENTO_PROXIES: '' }, { APONTAMENTO_PROXIES: ',' }])
+    it(`lista vazia recusa a partida: ${JSON.stringify(extra)}`, () => {
+      const msg = recusa({ ...ligado, ...REDE, ...extra });
+      expect(msg).toMatch(/APONTAMENTO_(REDE_INTERNA|PROXIES)/);
+      expect(msg).not.toContain('segredo-110');
+    });
+  for (const valor of ['0.0.0.0/0', '8.8.8.0/24', '10.0.0.0/7', '172.16.0.0/11', '172.32.0.0/16', '10.1.2.3', '10.0.0.0/33', '10.0.0.0/08', 'fd00::/8', 'rede.exemplo.com', '10.0.0.0/8,,192.168.0.0/16', '10.0.0.256/16', '192.168.0.0/16 x'])
+    for (const nome of ['APONTAMENTO_REDE_INTERNA', 'APONTAMENTO_PROXIES'])
+      it(`${nome}="${valor}" recusa sem ecoar o valor (mesmo com o nome real desligado)`, () => {
+        const msg = recusa({ ...REDE, [nome]: valor });
+        expect(msg).toContain(nome);
+        expect(msg).not.toContain(valor);
+      });
+  it('proxies exigem prefixo mínimo /16; a rede interna aceita /8', () => {
+    expect(recusa({ ...REDE, APONTAMENTO_PROXIES: '10.0.0.0/8' })).toContain('APONTAMENTO_PROXIES');
+    expect(cfg({ ...REDE, APONTAMENTO_REDE_INTERNA: '172.16.0.0/12' }).APONTAMENTO_REDE_INTERNA).toEqual(['172.16.0.0/12']);
+  });
+  it('uma lista sem a outra recusa, com o interruptor ligado ou desligado', () => {
+    for (const nomes of ['0', '1']) {
+      expect(recusa({ APONTAMENTO_NOMES: nomes, APONTAMENTO_REDE_INTERNA: '10.0.0.0/8' })).toContain('APONTAMENTO_PROXIES');
+      expect(recusa({ APONTAMENTO_NOMES: nomes, APONTAMENTO_PROXIES: '10.244.0.0/16' })).toContain('APONTAMENTO_REDE_INTERNA');
+    }
+  });
+  it('desligado, as listas são aceitas e sem efeito', () => {
+    expect(cfg({ APONTAMENTO_NOMES: '0', ...REDE }).APONTAMENTO_NOMES).toBe('0');
   });
 });

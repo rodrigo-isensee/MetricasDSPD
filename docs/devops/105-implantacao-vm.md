@@ -41,7 +41,7 @@ Os endereços `PG_*_URL` embutem a senha: por isso ficam só no `.env` e nunca e
 | `API_PORT` | Porta da API no servidor (padrão 3000, só em 127.0.0.1) | Não | `.env.example` |
 | `WEB_PORT` | Porta do painel (padrão 8080, só em 127.0.0.1) | Não | `.env.example` |
 | `LOG_LEVEL` | Nível de detalhe do log (padrão `info`) | Não | `.env.example` |
-| `APONTAMENTO_NOMES` | `0` (padrão): a aba Apontamento mostra "Pessoa n". `1`: nome real | Não. **Deixe `0` no servidor**: o próprio arquivo diz "nunca em homologação, CI ou servidor" | `.env.example` |
+| `APONTAMENTO_NOMES` | `0` (padrão): a aba Apontamento mostra "Pessoa n". `1`: nome real | Não. **Deixe `0` no servidor** (a VM é produção provisória). A homologação do DevOps liga com `APONTAMENTO_REDE_INTERNA` e `APONTAMENTO_PROXIES`, pela ficha `docs/devops/110-ficha-apontamento-nomes.md` (P-110-36) | `.env.example` |
 | `PG_APONTAMENTO_URL`, `APONTAMENTO_REDE_LOCAL`, `APONTAMENTO_PUBLICACAO_LOOPBACK` | Só para a API rodando fora do Docker ou com nome real. No Docker o `docker-compose.yml` já monta | Não | `.env.example` |
 | `WEBHOOK_BM_SEGREDO` (e `PG_WEBHOOK_URL`) | Liga o recebimento de avisos do BusinessMap (16+ caracteres) | Não; não faz parte do que será usado | `.env.example` |
 | `DADOS_FONTE`, `MOCK_SEMENTE`, `DSPD_SCHEMA_PREFIXO`, `DSPD_SCHEMA_PREFIXO_SEED` | Dados fictícios e testes | Não (desenvolvimento; a API recusa `DADOS_FONTE` e `DSPD_SCHEMA_PREFIXO_SEED`) | `.env.example` |

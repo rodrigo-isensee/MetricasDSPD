@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { montarEsquemas, S_PADRAO } from '../src/plataforma/db/esquemas.js';
 import { nomeDoOrigin, nomesAceitos, origemPermitida } from '../src/modulos/apontamento/hosts.js';
-import { abrirPoolApontamento } from '../src/modulos/apontamento/index.js';
+import { abrirPoolApontamento, criarRede, type RedeDaAba } from '../src/modulos/apontamento/index.js';
 import { serializadorDaAba } from '../src/modulos/apontamento/rotas.js';
 import { criarDublePg, type Chamada, type Resposta } from './duble-pg.js';
 
@@ -62,12 +62,12 @@ function banco(op: Opcoes = {}) {
   return criarDublePg(responder);
 }
 
-async function montar(op: Opcoes & { nomesReais?: boolean; redeLocal?: string; hosts?: string[] } = {}) {
+async function montar(op: Opcoes & { nomesReais?: boolean; redeLocal?: string; hosts?: string[]; rede?: RedeDaAba } = {}) {
   const db = banco(op);
   const logs: string[] = [];
   const app = await buildApp({
     db: db.pool, agora: () => AGORA, nivelLog: 'info', destinoLog: { write: (m) => { logs.push(m); } },
-    S: op.S, apontamento: { pool: db.pool, nomesReais: op.nomesReais ?? false, redeLocal: op.redeLocal, hosts: op.hosts },
+    S: op.S, apontamento: { pool: db.pool, nomesReais: op.nomesReais ?? false, redeLocal: op.redeLocal, hosts: op.hosts, rede: op.rede },
   });
   return { app, db, logs };
 }
@@ -800,5 +800,58 @@ describe('setor no apontamento: filtro pelo quadro do card, so recorte (097 K-33
     const dic = db.chamadas.find((x) => x.texto.includes('FROM dspd_bm.ref_dominio'))!;
     expect(dic.valores).toEqual(['setor_quadro']);
     expect(dic.texto).not.toMatch(/\*/);
+  });
+});
+
+describe('P-110-36: o nome real só para a rede interna (R8-2)', () => {
+  const rede = criarRede(['10.0.0.0/8'], ['10.244.0.0/16']);
+  const hosts = ['metricas.homol.exemplo.com'];
+  const pedir = (app: Awaited<ReturnType<typeof montar>>['app'], remoteAddress: string, xff?: string, host = hosts[0]!) =>
+    app.inject({ method: 'GET', url: '/api/apontamento', remoteAddress, headers: { host, ...(xff === undefined ? {} : { 'x-forwarded-for': xff }) } });
+  const nomes = { '1': MARCADOR_NOME };
+  const rotulos = (corpo: ReturnType<typeof respostaApontamentoSchema.parse>): string[] => corpo.opcoes.pessoas.map((p) => p.rotulo);
+
+  it('da rede interna: o nome aparece; de fora ou com XFF forjado: "Pessoa n", 200 e a mesma forma', async () => {
+    const { app, logs } = await montar({ nomesReais: true, nomes, rede, hosts });
+    const interno = await pedir(app, '10.244.1.7', '10.20.1.5');
+    expect(interno.statusCode).toBe(200);
+    expect(interno.body).toContain(MARCADOR_NOME);
+    expect(logs.join('')).not.toContain('nome-oculto-fora-da-rede');
+    const nomesFora: string[][] = [];
+    for (const xff of ['200.1.2.3', '10.20.1.5, 200.1.2.3', undefined]) {
+      const r = await pedir(app, '10.244.1.7', xff);
+      expect(r.statusCode, String(xff)).toBe(200);
+      expect(r.body).not.toContain(MARCADOR_NOME);
+      const corpo = respostaApontamentoSchema.parse(r.json());
+      expect(corpo.nomesReais).toBe(false);
+      nomesFora.push(rotulos(corpo));
+      expect(r.headers['cache-control']).toBe('no-store');
+    }
+    expect(nomesFora[0]).toEqual(nomesFora[1]);
+    expect(Object.keys(interno.json())).toEqual(Object.keys(JSON.parse((await pedir(app, '10.244.1.7', '200.1.2.3')).body) as object));
+    expect(interno.headers['cache-control']).toBe('no-store');
+    await app.close();
+  });
+  it('interruptor desligado com cliente interno: sem nome', async () => {
+    const { app } = await montar({ nomesReais: false, nomes, rede, hosts });
+    expect((await pedir(app, '10.244.1.7', '10.20.1.5')).body).not.toContain(MARCADOR_NOME);
+    await app.close();
+  });
+  it('Host fora da lista com cliente interno: 421 sem corpo (a ordem dos controles não muda)', async () => {
+    const { app } = await montar({ nomesReais: true, nomes, rede, hosts });
+    const r = await pedir(app, '10.244.1.7', '10.20.1.5', 'outro.exemplo.com');
+    expect(r.statusCode).toBe(421);
+    expect(r.body).toBe('');
+    await app.close();
+  });
+  it('log: nenhum IP; a linha `nome-oculto-fora-da-rede` só no caso de fora', async () => {
+    const { app, logs } = await montar({ nomesReais: true, nomes, rede, hosts });
+    await pedir(app, '10.244.1.7', '10.20.1.5');
+    expect(logs.join('')).not.toContain('nome-oculto-fora-da-rede');
+    await pedir(app, '10.244.9.9', '203.0.113.77');
+    const log = logs.join('');
+    expect(log).toContain('nome-oculto-fora-da-rede');
+    for (const ip of ['10.244.1.7', '10.20.1.5', '10.244.9.9', '203.0.113.77']) expect(log, ip).not.toContain(ip);
+    await app.close();
   });
 });
