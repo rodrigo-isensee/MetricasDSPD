@@ -158,6 +158,7 @@
 - E2.145 (node-backend): prova descartável do lote 5b: o server compila com tsc para dist (com o coletor dos pacotes e as migrações) e api, coleta e migrar sobem de dist com node direto; relatório com o que quebra e o que o 5b precisa.
 - E2.146 (devops-engineer): K-423, SuccessExitStatus=143 nas units de coleta e referências de deploy/systemd (e, se cabível, 3 como sucesso), com parecer de devops.
 - E2.147 (node-backend): lote 5b, servidor compilado na imagem, seguindo a prova docs/architecture/110-lote5b-prova.md: tsconfig de build do server, migrações compiladas, DIR_MIGRACOES por variável, build dos pacotes com o coletor, scripts de build, .gitignore de dist; sem mexer no Dockerfile (o devops troca o CMD depois).
+- E2.148 (node-backend): fatia F7 do lote 3: scripts preparar:versao e ref:sync-tudo no server/package.json e o atalho na raiz, como em docs/architecture/110-lote3-jobs.md.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -531,3 +532,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 21:16: brief selado docs/briefs/110-ship-to-production-node-backend-37.md df3dcdb49b00461fd80959d561d7d6a3c3adbf4e5a7e367832a1942ed69bd09f
 - 2026-11-18 21:21: 2026-11-18 21:21 E2.147: lote 5b (código) sem commit: tsconfig de build do server e das migrações (42 .js com import reescrito), DIR_MIGRACOES por variável, migrar --help sai 2, build-imagem dos pacotes com o coletor, scripts build, .gitignore; testes novos; build, lint, typecheck e cobertura 100% verdes. Não provado: migração real dos .js contra banco e o build:servidor da raiz (reescreve exports). fila477: commit local.
 - 2026-11-18 21:21: 2026-11-18 21:21 fila477: lote 5b commitado local 77856461; push armado para a volta do GitDev.
+- 2026-11-18 21:26: 2026-11-18 21:26 fila478: worktree 110-l3-f7 local (F2 com merge da F1, 870b0776). E2.148: F7.
+- 2026-11-18 21:26: brief selado docs/briefs/110-ship-to-production-node-backend-38.md 7a03e9b202a539375d0b6b3f2b2ca83361145ecfd16512f2a68c2bdd9c2908fc
