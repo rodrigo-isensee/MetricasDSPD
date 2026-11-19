@@ -296,6 +296,8 @@
 - E2.283 (node-backend): porte do K-215 (lista longa) ao back do GitDev.
 - E2.284 (ux-designer): especificação do pedido do dono de 19/11 09:06, conteúdo grande com 10 linhas e Expandir, expandido com Recolher.
 - E2.285 (react-frontend): implementação do E2.284 no front.
+- E2.286 (react-frontend): porte da tela do K-215 ao front do GitDev.
+- E2.287 (software-architect): volta do lote 1 (A1, A2 do review E2.277 e a P-110-38).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -376,6 +378,8 @@ DECISÃO DO DONO (2026-11-19 08:56): P-110-37 (E8 do pedido 097, filtro Equipe e
 DECISÃO DO DONO (2026-11-19 08:57): P-110-38 (pergunta K-408 do pedido 109, de 2026-11-17 22:34): quando o início ou o fim real de uma Sprint muda depois no BusinessMap, T8 e T15 de períodos passados recalculam (A, como as outras métricas; recomendado) ou ficam congelados (B, tabela de versões da sprint); com A a ADR 0035 fica como proposta guardada e a migração não é escrita → "A" · atributos: confere=barato; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 08:59): P-110-39 (K-309, pergunta do pedido 102): proteção de envio de código adaptada ao GitLab; A o time prepara a versão do pre-push para o GitLab e deixa pronta para o dono aplicar com um comando, main segue bloqueada; B deixar como está → "A" · atributos: confere=seguro; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 09:03): P-110-40 (098 A2): as 22 equipes do recorte do Acelerato incluem os marcadores REMOVER EQUIPE e 00. Geral; A tirar as duas dos filtros e das métricas (recomendado), B manter → "A" · atributos: confere=seguro; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 09:15): P-110-41 (P-1 da UX E2.284): o Recolher do cartão inteiro sai (A) ou fica (B); dono: o Expandir/Recolher do cartão fica, e os gráficos grandes sempre abrem recolhidos → "Deixa Expandir/Recolher mas os graficos grandes sempre carregam recolhidos como pedi" · atributos: confere=rapido; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 09:17): P-110-42: MR sem pipeline criado (desde 08:17 nenhum pipeline nos dois projetos); A juntar com pronto, pg e e2e locais verdes como no caso de 0 jobs (P-110-18), B esperar o DevOps; resposta do dono lida como A, e o DevOps liberou o time a disparar a publicação da homologação (pipeline manual da ref homolog) depois de cada promoção → "A publicacao em hml foi liberado pelo devops para ser feito por nos entao podemos fazer" · atributos: confere=rapido; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1053,3 +1057,6 @@ DECISÃO DO DONO (2026-11-19 09:03): P-110-40 (098 A2): as 22 equipes do recorte
 - 2026-11-19 09:01: 098 E1.18 (node-backend): A2 feito em 098-a2 (acelerato-dominio.json com organizações 3 e 13 e 22 equipes, marca 098:recorte-todos-os-times nas 15 métricas de sustentação, apoio-l9c sem número fixo); 636 testes rc 0, tsc e eslint rc 0. Pergunta ao dono a levar: as 22 equipes incluem os marcadores REMOVER EQUIPE e 00. Geral. Falta a segurança do plano (CP-allowlist) e, depois do merge, ac:ref-sync e coleta ac --reconhecer-mudanca no ambiente. Commit pedido (fila616).
 - 2026-11-19 09:05: 098 E1.19 (node-backend): REMOVER EQUIPE (código 10) e 00. Geral (código 1) fora do recorte, 20 equipes; motivo da versão de critério com a P-110-40 (379 caracteres); testes falham se um dos dois voltar; vitest 18, 17 e 6 rc 0, tsc e eslint rc 0. Commit pedido (fila617, substitui a 616).
 - 2026-11-19 09:06: brief selado docs/briefs/110-ship-to-production-ux-designer-2.md 035f84004ec15237ee3a8b69524938b6a28d43b1287356171a502a5c44b03978
+- 2026-11-19 09:10: brief selado docs/briefs/110-ship-to-production-react-frontend-11.md d177151ec04c23b0f52b906d9bd91d36eca5e8141e52dcca7bcd814e6ed5c9b4
+- 2026-11-19 09:14: brief selado docs/briefs/110-ship-to-production-software-architect-22.md b55158b6e11d1ff2f053e84c4322824b49893fbf5b8c4cd683c64f4ded6f1def
+- 2026-11-19 09:17: brief selado docs/briefs/110-ship-to-production-react-frontend-12.md 5c9190b19ba2e1f0857d9eb9bb9cc0270f59ac0a011d70184b7632c3dab42660
