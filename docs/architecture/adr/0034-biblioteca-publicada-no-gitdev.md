@@ -28,20 +28,19 @@ Propósito: fixar como `@metricas-dspd/contratos`, `@metricas-dspd/metricas` e `
 4. **Versão única.** Os três pacotes têm sempre a mesma `version` (semver). Uma publicação publica os três, nessa versão; `pnpm publish -r` troca `workspace:*` pela versão exata, então `mock@X` depende de `metricas@X` e `contratos@X`. Um teste do `pronto` do back-end confere que as três versões são iguais (oráculo: o teste falha com versões diferentes). Mudança só de `metricas` também sobe a versão dos três. Versão publicada é imutável: corrigir é publicar a seguinte.
 5. **Quem publica e quando.**
    - Publica só o pipeline do back-end no GitDev, com token de publicação do cofre; nenhuma estação publica depois da prova inicial (item 9).
-   - Versão estável `X.Y.Z`: publicada a partir de `main`, depois do merge do dono no PR de release, quando a versão dos pacotes mudou nesse release.
-   - Pré-release `X.Y.Z-rc.N`: publicada a partir de `homolog`, para o front integrar e homologar contra a API que está em homologação.
+   - Versão estável `X.Y.Z`: publicada a partir de `homolog`, pela publicação de homologação do DevOps, quando a versão dos pacotes mudou (P-110-34, revisão de 2026-11-19). Não há rc obrigatório antes da estável.
+   - Pré-release `X.Y.Z-rc.N`: opcional, a partir de `homolog`, quando o time quiser uma candidata antes da estável; não é passo exigido.
    - A imagem da API publicada no registry de contêiner do GitDev recebe a mesma etiqueta da versão dos pacotes daquele commit (`X.Y.Z` ou `X.Y.Z-rc.N`), além das etiquetas que o DevOps usar. É o que liga "versão do contrato" a "API que a implementa".
    - Ordem: back-end antes do front. O front só sobe a versão fixada depois que a API daquela versão estiver no ambiente (seção 3 do documento de divisão; regras de compatibilidade da ADR 0007 inalteradas: `/api/v1`, campo novo opcional, incompatível vai a `/api/v2` em paralelo).
-   - **Mecanismo (decisão técnica E2.214, 2026-11-19 00:02, opção B):**
-     - Em `develop` e `homolog`, a `version` dos três pacotes no git leva sempre o sufixo `-rc.N` (ex.: `0.2.0-rc.1`). O commit de release, que vai no PR `homolog` → `main`, tira o sufixo; a `main` só recebe versão estável.
-     - O job `publish-homolog` deve recusar versão sem `-rc` (sai com erro e não publica). **Pendente:** mecanismo de pipeline do DevOps da Unifique, sujeito à pergunta ao dono abaixo; não existe ainda.
-     - Um job na `main` publica a estável `X.Y.Z` depois do merge do dono. **Pendente:** mecanismo de pipeline do DevOps da Unifique, sujeito à mesma pergunta; não existe ainda.
-     - Pergunta ao dono (depois da data do T15): pedir ao DevOps o job de publicação na `main` e a trava no `publish-homolog` (recomendado) ou aceitar a estável publicada da `homolog`. Até a resposta, a `homolog` publica só `-rc.N` por disciplina da `version` no git; o passo 4 do T15 (`0.2.0-rc.1` da `homolog`) não depende do dono.
-   - **Exceção registrada:** a `0.1.0` estável saiu da `homolog` em `b54584d1`, em 2026-11-18, antes deste mecanismo. Versão publicada é imutável (item 4): ela fica no registry e não é republicada nem removida. A próxima versão segue o mecanismo acima.
+   - **Mecanismo (P-110-34, 2026-11-19 06:20, opção B; substitui o da E2.214, registrado em "Revisões"):**
+     - A `version` dos três pacotes no git é a que será publicada pela `homolog`: estável `X.Y.Z` quando o time decide liberar, `X.Y.Z-rc.N` só se quiser uma candidata antes. O PR `homolog` → `main` não precisa tirar sufixo.
+     - Publica o job de publicação de homologação do DevOps; não há job de publicação na `main` nem trava que recuse versão sem `-rc` na `homolog`.
+     - A imutabilidade (item 4) continua: versão já publicada não se republica.
+   - A `0.1.0` estável, publicada da `homolog` em `b54584d1` em 2026-11-18, deixa de ser exceção: segue a mesma regra.
 6. **Consumo no front.**
    - `@metricas-dspd/contratos` em `dependencies`; `@metricas-dspd/metricas` e `@metricas-dspd/mock` em `devDependencies` (o build com `VITE_FONTE=api` não os inclui; a G1 da ADR 0030 continua provando, agora também por declaração de dependência).
    - Versão **exata** (sem `^` nem `~`), a mesma nos três; o lock com `integrity` vai ao git. Um teste do `pronto` do front confere que as três versões declaradas são iguais.
-   - Na `main` do front, só versão estável; pré-release só em `develop` e `homolog`. Oráculo: verificação no pipeline do front falha se a `main` tiver `-rc` nos três pacotes.
+   - A verificação de "só versão estável na `main` do front" foi dispensada pelo dono (P-110-34); não é passo obrigatório do pipeline do front. Pré-release fixada no front continua possível em qualquer branch.
    - `.npmrc` do front aponta o escopo `@metricas-dspd` ao endpoint de projeto do back-end, com o token só por variável (`${...}`), nunca valor no arquivo.
 7. **Contrato da API dentro do pacote.** Os schemas zod de `contratos` seguem como a fonte do contrato (ADR 0007). O `docs/api/openapi.json` (gerado das rotas, conferido por `openapi:verificar`) é copiado no build de publicação para `@metricas-dspd/contratos/openapi.json`. O front, o QA e o DevOps leem o contrato da versão que fixaram. O caminho no servidor (`server/src/entradas/openapi.ts`) não muda.
 8. **E2E da API no front com Testcontainers (P-110-7 = A).**
@@ -89,7 +88,7 @@ Propósito: fixar como `@metricas-dspd/contratos`, `@metricas-dspd/metricas` e `
   - dependências novas (`testcontainers`; empacotador, se houver);
   - Docker no pipeline do front;
   - o pacote publicado não leva teste, fixture com dado de pessoa nem `.env`. `files: ["dist"]` limita o que sai; oráculo: `npm pack --dry-run` lista só `dist/`, `package.json` e, em `contratos`, `openapi.json`.
-- **Afrouxa regra:** não. Nenhum texto de `docs/regras/`, item de `tests/config.json` ou controle sai. G1, G3, A1, lint de fronteiras, paridade e `openapi:verificar` mudam de lugar e continuam rodando.
+- **Afrouxa regra:** sim, na revisão de 2026-11-19: sai o controle proposto "só versão estável na `main` do front" e a trava de `-rc` no `publish-homolog` (nenhum dos dois chegou a existir). Decidido pelo dono em P-110-34 (`R-DECISAO`). Nenhum texto de `docs/regras/` nem item de `tests/config.json` sai. G1, G3, A1, lint de fronteiras, paridade e `openapi:verificar` mudam de lugar e continuam rodando.
 - **Fica para o DevOps da Unifique** (pela ficha, pedido do dono):
   - registry npm no projeto `protheus/metricas-dspd`, com o endpoint de projeto e o escopo confirmados;
   - recusa de versão duplicada;
@@ -101,7 +100,7 @@ Propósito: fixar como `@metricas-dspd/contratos`, `@metricas-dspd/metricas` e `
 
 ## Por que o existente não basta
 
-Mecanismos novos: build e publicação dos pacotes, teste de versão única, verificação de pré-release na `main` do front e Testcontainers no e2e do front.
+Mecanismos novos: build e publicação dos pacotes, teste de versão única e Testcontainers no e2e do front. (A verificação de pré-release na `main` do front saiu na revisão de 2026-11-19, P-110-34.)
 - `workspace:*` é o que hoje garante a biblioteca única, e só resolve dentro de um repositório (`web/package.json:23-25`). Com dois projetos, decisão do dono de 09:56, o front não enxerga `packages/`.
 - Exports em `.ts` (`packages/metricas/package.json:7-14`) dependem do `tsconfig.base.json` da raiz (`moduleResolution: bundler`, `allowImportingTsExtensions`) e de imports sem extensão, que não carregam em Node ESM fora de um empacotador.
 - `scripts/com-api-mock.sh` sobe a API a partir do fonte do servidor, que não existe no repositório do front. Não há `testcontainers` no `pnpm-lock.yaml` (busca sem ocorrência).
@@ -116,4 +115,20 @@ A prova do item 9 não fechar: o `pnpm run pronto` ou o E2E da `web/` do monorep
 | Data | Medida | Veredito (manter, ajustar, reverter) |
 |---|---|---|
 | 2026-12-18 | resultado da prova do item 9 (contagem de testes por projeto Playwright e hash antes × depois; publicação e instalação aceitas pelo registry) e duração do E2E `*-api` com Testcontainers | pendente |
-| a cada publicação | versão sem `-rc` publicada fora da `main` (no registry, versão estável cujo job de origem não é o da `main`), exceto a `0.1.0` registrada no item 5 | pendente |
+| a cada publicação | versão publicada por job que não é o de publicação de homologação do back-end, ou versão já existente republicada (item 4) | pendente |
+
+## Revisões
+
+### 2026-11-19 · P-110-34 (decisão do dono)
+
+- Decisão: `DECISÃO DO DONO (2026-11-19 06:20): P-110-34`, opção B, contra a recomendação A do Jarvis, em `docs/pedidos/110-ship-to-production.md` (`## Decisões`): a versão estável dos pacotes compartilhados continua saindo da publicação de homologação do DevOps; a ADR se ajusta à prática; o controle de a `main` do front usar só versão estável fica dispensado.
+- Mudou: item 5 (estável publicada da `homolog`; rc opcional; sem job na `main` nem trava no `publish-homolog`; a `0.1.0` deixa de ser exceção), item 6 (verificação de "só estável na `main` do front" retirada), "Afrouxa regra", "Por que o existente não basta" e a segunda linha de Leituras.
+- Texto anterior, mantido como histórico (mecanismo da decisão técnica E2.214, 2026-11-19 00:02, opção B):
+  - Item 5: "Versão estável `X.Y.Z`: publicada a partir de `main`, depois do merge do dono no PR de release" e "Pré-release `X.Y.Z-rc.N`: publicada a partir de `homolog`".
+  - Em `develop` e `homolog`, a `version` levava sempre `-rc.N`; o commit de release tirava o sufixo; a `main` só recebia estável.
+  - O job `publish-homolog` deveria recusar versão sem `-rc`; um job na `main` publicaria a estável depois do merge do dono (os dois pendentes no DevOps, nunca criados).
+  - A `0.1.0` estável da `homolog` (`b54584d1`) era exceção registrada.
+  - Item 6: "Na `main` do front, só versão estável; pré-release só em `develop` e `homolog`. Oráculo: verificação no pipeline do front falha se a `main` tiver `-rc` nos três pacotes."
+  - Leitura: "versão sem `-rc` publicada fora da `main`".
+- Consequência: some o passo de release que tirava o sufixo e o job que faltava no DevOps; perde-se a garantia por pipeline de que o que vai à produção do front passou por uma candidata. A ligação versão do contrato × imagem da API (item 5) e a imutabilidade (item 4) não mudam.
+- Reabre se: uma versão estável publicada da `homolog` chegar à produção do front e precisar ser substituída por defeito que uma candidata `-rc` em homologação teria mostrado.
