@@ -240,6 +240,7 @@
 - E2.227 (qa-engineer): volta do K-430: test:guardas no pronto do e2e do front.
 - E2.228 (tech-lead): delta do review do K-430 no front.
 - E2.229 (agile-coach): retrospectiva parcial do 110 da madrugada de 19/11 (erros que se repetiram, ações e donos), sem fechar o pedido.
+- E2.230 (node-backend): volta da F3: o pg coleta-bm-sinal isola o que semeia, para não contaminar o referencia-businessmap na suíte.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -825,3 +826,6 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 01:13: Promoção do front develop -> homolog: MR !14 mesclado (912e621e, 2 commits, com o K-428); develop do front mantida em f3684046. K-417 e K-430 na próxima.
 - 2026-11-19 01:25: fila-gitdev 01:25: K-406 (backlog anterior) mesclado na develop pelo MR !32 (squash), develop = 51517b2d; pronto rc 0, pg 363 verdes.
 - 2026-11-19 01:31: fila552: K-417 mesclado na develop do front pelo MR !15 (squash), develop do front = 021a1989; pronto do front rc 0.
+- 2026-11-19 01:43: fila-gitdev 01:43: F3 não mesclada: pronto rc 0, mas pg com 2 falhas em referencia-businessmap.pg.test.ts (datas de vigência), arquivo que a F3 não toca; a mesma suíte passou às 00:49 e 01:06. fila558: rodar o arquivo sozinho na F3 e, se falhar, na develop, para separar interferência de outra suíte pg de dependência da data.
+- 2026-11-19 01:44: brief selado docs/briefs/110-ship-to-production-node-backend-48.md 1784b9e9104a29ef3570f5dd310f83090a41d5d1c3c3ce2b7e483cbcb09554c7
+- 2026-11-19 01:44: F3: hipótese do assistente para o pg vermelho: coleta-bm-sinal.pg.test.ts (da F3) deixa marca dagua, card e referências no banco da suíte e o referencia-businessmap.pg.test.ts, rodando depois, vê a carga de hoje. E2.230 volta ao node-backend para isolar o pg da F3. A fila segue com F4, F1, F2, F7.
