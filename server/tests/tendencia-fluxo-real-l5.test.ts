@@ -113,9 +113,9 @@ describe('TENDENCIA_FLUXO no mapa real (pedido 077, L5)', () => {
     expect((await consultar(U, { desde: D })).corpo.meses).toHaveLength(6);
   });
 
-  it('a marca da virada aparece em criterios', async () => {
+  it('a marca da virada, anterior ao marco zero da T2.6 (P-110-29), não aparece em criterios', async () => {
     const { corpo } = await consultar(U, { desde: D });
     const v = VERSAO_CRITERIO_TENDENCIA_FLUXO_DADO_REAL;
-    expect([...corpo.criterios.serie, ...corpo.criterios.janela]).toContainEqual(expect.objectContaining({ id: v.id, data: v.data }));
+    expect([...corpo.criterios.serie, ...corpo.criterios.janela]).not.toContainEqual(expect.objectContaining({ id: v.id }));
   });
 });

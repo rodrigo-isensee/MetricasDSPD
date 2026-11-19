@@ -638,11 +638,11 @@ describe('pedido 075 6b: bloqueios com dado real na base real', () => {
     expect(semParteDeBloqueio('O5', { a: 1 })).toEqual({ a: 1 });
   });
 
-  it('S10: a versão de critério dos bloqueios marca O1, O2, O5, O19 e BLOQUEADOS quando a data (2026-11-01) cruza o período', async () => {
+  it('S10: a versão de critério dos bloqueios (2026-11-01, anterior ao marco zero da T2.6) não marca O1, O2, O5, O19 nem BLOQUEADOS', async () => {
     const { marcacoesNoPeriodo } = await import('@metricas-dspd/metricas');
     for (const id of ['O1', 'O2', 'O5', 'O19', 'BLOQUEADOS'] as MetricaId[]) {
       const m = marcacoesNoPeriodo(id, { inicio: '2026-10-01', fim: '2026-11-10' }, []);
-      expect(m.map((x) => x.id), id).toContain('criterio-2026-11-01-bloqueio-com-dado-real');
+      expect(m.map((x) => x.id), id).not.toContain('criterio-2026-11-01-bloqueio-com-dado-real');
     }
     expect(marcacoesNoPeriodo('O3', { inicio: '2026-10-01', fim: '2026-11-10' }, []).map((x) => x.id)).not.toContain('criterio-2026-11-01-bloqueio-com-dado-real');
   });
