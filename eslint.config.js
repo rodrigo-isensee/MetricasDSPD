@@ -143,7 +143,11 @@ export default tseslint.config(
     ignores: ['e2e/**'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
-      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+      parserOptions: {
+        // Os .mjs de empacotamento (ADR 0034) entram pelo packages/tsconfig.json (strict, checkJs).
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
     plugins: { 'react-hooks': reactHooks, 'jsx-a11y': jsxA11y },
     rules: {
