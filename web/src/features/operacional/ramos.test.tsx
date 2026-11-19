@@ -125,6 +125,20 @@ describe('O2: idade do WIP', () => {
     )
   })
 
+  it('sem janela no DTO, a legenda de percentis usa a janela padrão', async () => {
+    renderizarCartao(<CartaoO2 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        O2: (r: { janelaPercentis?: unknown }) => {
+          delete r.janelaPercentis
+        },
+      }),
+    })
+    const el = await pronto('O2')
+    expect(within(el).getByTestId('legenda-percentis')).toHaveTextContent(
+      /Últimas 12 semanas · só itens entregues/,
+    )
+  })
+
   it('com todos os itens na página, não mostra o aviso de amostra', async () => {
     renderizarCartao(<CartaoO2 filtros={FILTROS_FLUXO} />, {
       fonte: new FonteAjustada({
@@ -148,7 +162,7 @@ describe('O2: idade do WIP', () => {
     })
     const el = await pronto('O2')
     expect(within(el).getByTestId('leitura-O2')).toHaveTextContent(
-      /^Nenhum item está acima do P95 do seu tipo\.$/,
+      /^Nenhum item está acima do P95 do seu tipo \(limite que 95 de cada 100 itens já entregues respeitaram\)\.$/,
     )
   })
 
@@ -163,7 +177,7 @@ describe('O2: idade do WIP', () => {
     })
     const el = await pronto('O2')
     expect(within(el).getByTestId('leitura-O2')).toHaveTextContent(
-      /^3 itens estão acima do P95 do seu tipo\. O mais velho entre eles/,
+      /^3 itens estão acima do P95 do seu tipo \(limite que 95 de cada 100 itens já entregues respeitaram\)\. O mais velho entre eles/,
     )
   })
 

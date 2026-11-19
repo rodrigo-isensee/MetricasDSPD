@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import type { Dominio } from '@metricas-dspd/contratos'
-import { Icone } from '@/components/ui'
+import { Icone } from '@/components/ui/Icone'
 import { NOME_FONTE } from './fontes'
 
 /** Nunca houve coleta ok: não é "filtro sem dados" nem erro (CA-09, W5). */

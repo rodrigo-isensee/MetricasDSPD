@@ -9,6 +9,7 @@ import {
   EstadoSemDadoReal,
   SeloOrigem,
   StatusMeta,
+  TermoDica,
   useCalibracaoPronta,
   useEmCalibracao,
   useOrigemCartao,
@@ -31,6 +32,8 @@ import {
   ROTA_DO_NIVEL,
   resumirEspera,
   textoAlerta,
+  termoAlerta,
+  termoIndicador,
   textoIndicador,
   type Indicador,
 } from './textos'
@@ -98,7 +101,10 @@ function CartaoNivel({ n }: { n: Nivel }) {
             data-testid={`indicador-${i.codigo}`}
             className="flex flex-col gap-0.5"
           >
-            <span>{textoIndicador(i)}</span>
+            <span className="flex items-center gap-1">
+              {textoIndicador(i)}
+              {termoIndicador(i) && <TermoDica id={termoIndicador(i) as string} />}
+            </span>
             <span className="flex flex-wrap items-center gap-x-2 text-xs text-texto-2">
               <StatusIndicador i={i} />
               {i.status !== 'insuficiente' && `em ${fmtInteiro(i.base.n)} ${i.base.unidade}`}
@@ -214,6 +220,7 @@ export default function VisaoGeralPage() {
       texto: `${NOME_DO_NIVEL[a.nivel]}: ${textoAlerta(a)}`,
       para: destinoAlerta(a),
       codigo: a.metrica,
+      ...(termoAlerta(a) ? { termo: termoAlerta(a) as string } : {}),
     })) ?? []
   const fluxo = d?.esperaInvisivel.filter((e) => e.fonte === 'BusinessMap') ?? []
   const sust = d?.esperaInvisivel.filter((e) => e.fonte === 'Acelerato') ?? []

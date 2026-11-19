@@ -8,7 +8,8 @@ import {
   type RefObject,
   type ReactNode,
 } from 'react'
-import { Botao, Icone } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
 import type { OpcaoFiltro } from '@metricas-dspd/contratos'
 import { VALIDADE_MS } from './buscaPendente'
 

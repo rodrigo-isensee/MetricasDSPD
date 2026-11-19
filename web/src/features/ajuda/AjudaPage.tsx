@@ -2,66 +2,21 @@ import { CabecalhoPainel } from '@/components/ui'
 import { useCriterios, useDataReferencia, useFonte } from '@/data'
 import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { fmtData, textoJanela } from '@/lib/formatar'
+import { Link } from 'react-router'
+import { TERMOS, type Termo } from '@/content/termos'
 
-const GLOSSARIO: readonly { termo: string; definicao: string }[] = [
-  {
-    termo: 'WIP',
-    definicao:
-      'Itens em andamento: já começaram e ainda não foram entregues. Itens em fila e bloqueados contam.',
-  },
-  {
-    termo: 'Cycle time (tempo de ciclo)',
-    definicao: 'Tempo entre o início efetivo e a entrega, em dias úteis.',
-  },
-  {
-    termo: 'Lead time do cliente',
-    definicao: 'Tempo da entrada do pedido até a entrega.',
-  },
-  {
-    termo: 'Lead time da equipe',
-    definicao: 'Tempo do compromisso da equipe até a entrega.',
-  },
-  {
-    termo: 'SLE',
-    definicao:
-      'Prazo esperado de entrega por prioridade: o P85 publicado, com a data da publicação.',
-  },
-  {
-    termo: 'SLA',
-    definicao:
-      'Prazo de atendimento e de restauração dos chamados da Sustentação, definido pela matriz Impacto × Urgência.',
-  },
-  { termo: 'MTTA', definicao: 'Tempo até o primeiro atendimento do chamado.' },
-  { termo: 'MTTR', definicao: 'Tempo até a restauração validada do chamado.' },
-  {
-    termo: 'Aging',
-    definicao: 'Idade de um item ainda em andamento: do início até a data de corte, em dias úteis.',
-  },
-  { termo: 'Vazão', definicao: 'Demandas entregáveis ao solicitante concluídas por semana.' },
-  {
-    termo: 'Espera invisível',
-    definicao:
-      'A fração do tempo do cliente que acontece fora da gestão do time: (visão do cliente − visão do time) ÷ visão do cliente, sobre as medianas.',
-  },
-  {
-    termo: 'Contenção',
-    definicao: 'Bugs detectados antes da homologação ÷ total de bugs.',
-  },
-  { termo: 'Escape', definicao: 'Bugs encontrados em produção ÷ total de bugs.' },
-  {
-    termo: 'Densidade',
-    definicao: 'Quantidade de bugs em relação às entregas, olhada entre as entregas afetadas.',
-  },
-  {
-    termo: 'Objetivo estratégico',
-    definicao: 'O objetivo do projeto de origem, ao qual a capacidade entregue é atribuída.',
-  },
-  {
-    termo: 'Frente',
-    definicao: 'Feature ou pacote de entrega que reúne stories; entre a story e o projeto.',
-  },
-  { termo: 'Projeto', definicao: 'Iniciativa que reúne frentes; o nível estratégico.' },
+const GRUPOS: readonly { grupo: Termo['grupo']; titulo: string }[] = [
+  { grupo: 'numeros', titulo: 'Como lemos os números' },
+  { grupo: 'fluxo', titulo: 'Termos do fluxo' },
 ]
+
+function Ancora({ id, children }: { id: string; children: string }) {
+  return (
+    <Link to={`#termo-${id}`} className="text-acento underline">
+      {children}
+    </Link>
+  )
+}
 
 /** Ajuda: regras de uso, como lemos os números, fontes, glossário e mudanças de critério (#criterios). */
 export default function AjudaPage() {
@@ -92,13 +47,24 @@ export default function AjudaPage() {
           comparam.
         </p>
       </section>
+      <section id="percentis" tabIndex={-1} className="outline-none">
+        <h2 className="text-lg font-bold">Percentis, em linguagem simples</h2>
+        <p>
+          Imagine 100 entregas ordenadas da mais rápida para a mais lenta. A 50ª é o P50; a 85ª, o
+          P85; a 95ª, o P95. Se o P85 é 9 dias úteis, 85 das 100 entregas levaram 9 dias úteis ou
+          menos.
+        </p>
+      </section>
       <section>
         <h2 className="text-lg font-bold">Como lemos os números</h2>
         <p>
-          Percentis 50/85/95, janela móvel de {textoJanela(JANELA_PERCENTIS_PADRAO)}, mínimo de 20
-          itens e média nunca sozinha. No fluxo de projeto o tempo é em dias úteis (1 dia útil = 8
-          h). Na Sustentação o tempo é em horas úteis, e P4 e P5 em dias úteis (1 dia útil = 8 h 48
-          min).
+          Usamos <Ancora id="p50">P50</Ancora>, <Ancora id="p85">P85</Ancora> e{' '}
+          <Ancora id="p95">P95</Ancora> numa <Ancora id="janela">janela móvel</Ancora> de{' '}
+          {textoJanela(JANELA_PERCENTIS_PADRAO)}, com{' '}
+          <Ancora id="minimo-20">mínimo de itens</Ancora> e <Ancora id="media">média</Ancora> nunca
+          sozinha. O tempo do fluxo de projeto é em <Ancora id="dias-uteis">dias úteis</Ancora>; o
+          da Sustentação, em <Ancora id="horas-uteis">horas úteis</Ancora> (nas prioridades P4 e P5
+          do chamado, em dias úteis).
         </p>
       </section>
       <section id="resumo" tabIndex={-1} className="outline-none">
@@ -124,14 +90,19 @@ export default function AjudaPage() {
       </section>
       <section id="glossario" tabIndex={-1} className="outline-none">
         <h2 className="text-lg font-bold">Glossário</h2>
-        <dl className="m-0 grid gap-2 text-sm">
-          {GLOSSARIO.map((g) => (
-            <div key={g.termo}>
-              <dt className="font-semibold">{g.termo}</dt>
-              <dd className="m-0 text-texto-2">{g.definicao}</dd>
-            </div>
-          ))}
-        </dl>
+        {GRUPOS.map(({ grupo, titulo }) => (
+          <div key={grupo}>
+            <h3 className="mt-2 font-semibold">{titulo}</h3>
+            <dl className="m-0 grid gap-2 text-sm">
+              {TERMOS.filter((t) => t.grupo === grupo).map((t) => (
+                <div key={t.id} id={`termo-${t.id}`} tabIndex={-1} className="outline-none">
+                  <dt className="font-semibold">{t.rotulo}</dt>
+                  <dd className="m-0 text-texto-2">{t.curto}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </section>
       <section id="criterios" tabIndex={-1} className="outline-none">
         <h2 className="text-lg font-bold">Mudanças de critério</h2>

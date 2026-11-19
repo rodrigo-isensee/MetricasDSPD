@@ -1,4 +1,5 @@
-import { Botao, Icone } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
 
 const PERIODO_PERSONALIZADO = 'período personalizado'
 

@@ -1,5 +1,6 @@
 import clsx from 'clsx'
 import { JANELA_PERCENTIS_PADRAO, MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
+import { PORQUE_MINIMO } from '@/content/termos-base'
 import { fmtInteiro, textoJanela } from '@/lib/formatar'
 import { Botao } from './Botao'
 import { filtrosUnicos, useContextoPainel } from './ContextoPainel'
@@ -82,6 +83,7 @@ export function AmostraInsuficiente({
         <p className="mt-1">
           Só publicamos {oQue ? oQue.toLowerCase() : 'esta estatística'} com pelo menos{' '}
           {MINIMO_AMOSTRA} itens. Aqui há {fmtInteiro(n)} {n === 1 ? 'item' : 'itens'} ({texto}).
+          <span className="mt-1 block">{PORQUE_MINIMO}</span>
         </p>
       )}
       <div className="mt-2 flex items-center gap-2">

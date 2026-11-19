@@ -1,7 +1,8 @@
 import { Dialog } from 'radix-ui'
 import { Link } from 'react-router'
-import { Botao, Icone } from '@/components/ui'
-import { usePreferenciasPainel, type PreferenciasPainel } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
+import { usePreferenciasPainel, type PreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
 /** Seções do painel na ordem do catálogo, com os cartões de cada uma (só do grupo pedido). */
 export function secoesDoPainel(

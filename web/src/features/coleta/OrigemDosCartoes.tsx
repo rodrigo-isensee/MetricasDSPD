@@ -7,7 +7,9 @@ import {
   type MetricaId,
   type PainelComCartoes,
 } from '@metricas-dspd/contratos'
-import { Icone, idDeMetrica, ProvedorOrigemCartoes, type OrigemCartao } from '@/components/ui'
+import { Icone } from '@/components/ui/Icone'
+import { idDeMetrica } from '@/components/ui/Calibracao'
+import { ProvedorOrigemCartoes, type OrigemCartao } from '@/components/ui/Ficticios'
 import { useFonte } from '@/data'
 import { plural } from '@/lib/formatar'
 

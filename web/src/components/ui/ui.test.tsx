@@ -332,3 +332,15 @@ describe('SeletorCadencia', () => {
     expect(onIntencao).toHaveBeenCalledWith('a')
   })
 })
+
+describe('AmostraInsuficiente: o porquê do mínimo', () => {
+  it('CA-13: explica por que menos de 20 itens não publica percentil', () => {
+    render(<AmostraInsuficiente n={12} oQue="Percentis" />)
+    expect(
+      screen.getByText(
+        'Com menos de 20 itens, o percentil muda muito de uma semana para outra e enganaria.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/P50|P85|P95/)).toBeNull()
+  })
+})

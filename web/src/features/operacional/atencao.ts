@@ -21,6 +21,7 @@ export function itensDiaria(
       codigo: 'O2',
       para: '#o2',
       texto: `${fmtInteiro(o2.acimaP95)} ${plural(o2.acimaP95, 'item acima', 'itens acima')} do P95`,
+      termo: 'acima-p95',
     })
   if (bloqueados && bloqueados.itens.length > 0)
     itens.push({
@@ -55,6 +56,7 @@ export function itensSemanal(
       id: 'o3',
       codigo: 'O3',
       para: '#o3',
+      termo: 'variacao-p85',
       texto: `P85 do tempo de ciclo subiu: ${subiu
         .map((c) => `${c.tipo} (+${fmtPct(c.variacaoP85.variacaoPct as number, 0)})`)
         .join(', ')}`,

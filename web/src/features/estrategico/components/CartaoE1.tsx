@@ -1,6 +1,8 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, Dispersao } from '@/components/charts'
 import { AmostraInsuficiente, CartaoMetrica, NumeroGrande, SeletorLocal } from '@/components/ui'
+import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
+import { leituraPercentil } from '@/content/termos-base'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { propsCartao } from '@/features/painel/propsCartao'
@@ -24,7 +26,7 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
       ? undefined
       : e.status === 'ok'
         ? `A mediana do lead time dos projetos de ${seg.rotulo} é ${fmtDiasUteis(e.valor.total.p50, 0)}. ${fmtPct(e.valor.fracaoAntesPct)} desse tempo passa antes de o trabalho começar.`
-        : `Foram concluídos ${fmtInteiro(e.n)} projetos de ${seg.rotulo} nas últimas ${textoJanela((d as NonNullable<typeof d>).janelaPercentis)}. Abaixo de 20 não publicamos mediana nem P85; cada projeto aparece como ponto.`
+        : `Foram concluídos ${fmtInteiro(e.n)} projetos de ${seg.rotulo} nas últimas ${textoJanela((d as NonNullable<typeof d>).janelaPercentis)}. Abaixo de 20 não publicamos mediana nem P85 (o prazo em que 85 de cada 100 projetos terminaram); cada projeto aparece como ponto.`
   return (
     <CartaoMetrica
       {...propsCartao('E1', q, NOTAS_ESTRATEGICO.E1)}
@@ -78,18 +80,21 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
                           referencias: [
                             {
                               valor: e.valor.total.p50,
-                              rotulo: 'Mediana',
-                              traco: 'tracejado' as const,
+                              rotulo: 'P50 (mediana)',
+                              traco: 'pontilhado' as const,
                             },
                             {
                               valor: e.valor.total.p85,
                               rotulo: 'P85',
-                              traco: 'pontilhado' as const,
+                              traco: 'tracejado' as const,
                             },
                           ],
                         }
                       : {})}
                   />
+                )}
+                {seg.pontos.length > 0 && e.status === 'ok' && (
+                  <LegendaPercentis percentis={['p50', 'p85']} janela={d.janelaPercentis} />
                 )}
                 {e.status === 'ok' ? (
                   <>
@@ -97,12 +102,14 @@ export function CartaoE1({ filtros }: { filtros: FiltrosFluxo }) {
                       <NumeroGrande
                         valor={fmtInteiro(e.valor.total.p50)}
                         rotulo="mediana, dias úteis"
+                        termo="mediana"
                         textoCompleto={`Mediana: ${fmtDiasUteis(e.valor.total.p50, 0)}`}
                       />
                       <NumeroGrande
                         valor={fmtInteiro(e.valor.total.p85)}
                         rotulo="P85, dias úteis"
-                        textoCompleto={`P85: ${fmtDiasUteis(e.valor.total.p85, 0)}`}
+                        termo="p85"
+                        textoCompleto={leituraPercentil('p85', fmtDiasUteis(e.valor.total.p85, 0))}
                       />
                       <NumeroGrande
                         valor={fmtPct(e.valor.fracaoAntesPct)}

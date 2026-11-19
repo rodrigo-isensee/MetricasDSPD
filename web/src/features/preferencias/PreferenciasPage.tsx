@@ -8,7 +8,8 @@ import {
   cartoesDoPainel,
   type PainelComCartoes,
 } from '@metricas-dspd/contratos'
-import { Botao, Icone } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
 import { usePreferencias } from './ProvedorPreferencias'
 
 function GrupoPainel({ painel }: { painel: PainelComCartoes }) {

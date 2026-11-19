@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { Botao, Secao } from '@/components/ui'
-import { usePreferenciasPainel } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Secao } from '@/components/ui/Secao'
+import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
 /**
  * `Secao` que conhece o recorte: com todos os cartões dela ocultos mostra a orientação para voltar;

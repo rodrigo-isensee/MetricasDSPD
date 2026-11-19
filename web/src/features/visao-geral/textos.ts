@@ -53,6 +53,16 @@ export function textoAlerta(a: Alerta): string {
   }
 }
 
+/** Termo da fonte única citado na frase do alerta (dica ao lado, CA-11). */
+export function termoAlerta(a: Alerta): string | undefined {
+  return a.codigo === 'O2_ACIMA_P95' ? 'acima-p95' : undefined
+}
+
+/** Termo da fonte única citado na frase do indicador (dica ao lado, CA-11). */
+export function termoIndicador(i: Indicador): string | undefined {
+  return i.status !== 'insuficiente' && i.codigo === 'O2' ? 'acima-p95' : undefined
+}
+
 /** Frase de um indicador do cartão de nível. Nunca um número quando a amostra é insuficiente (B3). */
 export function textoIndicador(i: Indicador): string {
   if (i.status === 'insuficiente') {

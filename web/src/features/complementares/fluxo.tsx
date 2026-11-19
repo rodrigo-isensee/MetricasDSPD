@@ -213,7 +213,7 @@ export function CartaoO8({ filtros }: P) {
                 { chave: 'tipo', titulo: 'Tipo' },
                 { chave: 'n', titulo: 'Itens', alinhar: 'direita' },
                 { chave: 'mediana', titulo: 'Mediana', alinhar: 'direita' },
-                { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
+                { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
                 { chave: 'media', titulo: 'Média (só com mediana e P85)', alinhar: 'direita' },
                 { chave: 'acima', titulo: 'Acima do P85 anterior', alinhar: 'direita' },
               ]}

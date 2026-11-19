@@ -1,3 +1,4 @@
+import { textoTermo } from '@/content/termos'
 import type { TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Operacional: um objeto por métrica, texto da spec de UX (seção 4). */
@@ -19,8 +20,7 @@ export const NOTAS_OPERACIONAL: Record<
     oQueE: 'A idade de cada item ainda em andamento, posicionado na etapa onde está.',
     comoSeCalcula:
       'Dias úteis desde o início (primeira entrada em coluna de execução) até a data de corte; percentis calculados com os itens concluídos do tipo na janela de percentis. O destaque "sem mover" conta itens em andamento sem mudar de coluna há mais de 5 dias úteis; o percentual só sai com 20 itens em andamento ou mais, senão "k de n".',
-    comoLer:
-      'Percorra da direita para a esquerda; comece pelos itens acima da linha de 85%. A pergunta é "o que precisa acontecer hoje para este item andar?".',
+    comoLer: `Percorra da direita para a esquerda; comece pelos itens acima da linha do P85. A pergunta é "o que precisa acontecer hoje para este item andar?". P50: ${textoTermo('p50')} P85: ${textoTermo('p85')} P95: ${textoTermo('p95')}`,
     meta: 'Nenhum item acima do P95 sem plano de ação.',
     cuidados:
       'É um retrato de hoje e só olha o que ainda dá para salvar; não substitui o tempo de ciclo.',
@@ -38,13 +38,13 @@ export const NOTAS_OPERACIONAL: Record<
     oQueE: 'Tempo entre o início efetivo e a entrega.',
     comoSeCalcula:
       'Dias úteis, da primeira entrada em coluna de execução até a entrega em produção, para os itens concluídos na janela de percentis; descartados saem; subtarefas não contam.',
-    comoLer: 'Por percentil, não pela média: "85% em até Y dias" é a afirmação negociável.',
+    comoLer: `Por percentil, não pela média: "85% em até Y dias" é a afirmação negociável. P50: ${textoTermo('p50')} P85: ${textoTermo('p85')} P95: ${textoTermo('p95')}`,
     meta: 'Reduzir o P85 em 20% no semestre.',
     cuidados:
       'Nunca misture tipos (um incidente de 4 horas e um projeto de 40 dias não têm distribuição comum); abaixo de 20 itens não há percentil.',
   },
   O4: {
-    oQueE: 'Demandas entregáveis ao solicitante concluídas por semana.',
+    oQueE: textoTermo('vazao'),
     comoSeCalcula:
       'Contagem por semana de entrega; subtarefas não contam; reabertos reabrem o original.',
     comoLer: 'Olhe a faixa, não só a média; ela é a base das previsões.',
@@ -76,7 +76,7 @@ export const NOTAS_OPERACIONAL: Record<
     comoSeCalcula:
       'Data de corte menos entrada (criação do card), em dias corridos; só itens sem início.',
     comoLer:
-      'A barra da direita é a mais importante: item parado há mais de 180 dias provavelmente não será feito.',
+      'A barra da direita é a mais importante: item parado há mais de 180 dias provavelmente não será feito. Nas linhas de evolução, P50 (mediana) é a idade que metade dos itens parados não passa e P85 é a idade que 85 de cada 100 não passam.',
     meta: 'Nenhum item acima de 180 dias sem decisão explícita de manter ou encerrar.',
     cuidados:
       'A visão do cliente costuma ter os itens mais velhos porque ninguém arquiva o pedido de outra pessoa; exige que o card nasça na chegada do pedido.',

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { ResultadoO2Paginado } from '@metricas-dspd/contratos/validacao'
 import {
   MOTIVO_NAO_CLASSIFICADO,
@@ -16,7 +16,9 @@ import {
   MotivoBloqueio,
   SeletorLocal,
   TabelaDados,
+  TermoDica,
 } from '@/components/ui'
+import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import {
@@ -31,12 +33,20 @@ import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 
 const VALORES = TIPOS_CARD.map(slug)
-const SITUACAO = {
-  'acima-p95': 'Acima do P95 do tipo',
-  'entre-p85-p95': 'Entre P85 e P95',
+const SITUACAO: Record<string, ReactNode> = {
+  'acima-p95': (
+    <>
+      Acima do P95 do tipo <TermoDica id="acima-p95" />
+    </>
+  ),
+  'entre-p85-p95': (
+    <>
+      Entre P85 e P95 <TermoDica id="entre-p85-p95" />
+    </>
+  ),
   dentro: 'Dentro do esperado',
   'sem-referencia': 'Sem referência: amostra insuficiente',
-} as const
+}
 type Ordem = 'idade' | 'parado'
 
 /** O2: idade do WIP. Pontos do tipo escolhido contra as linhas de percentil do tipo; a lista traz todos os tipos. */
@@ -69,8 +79,8 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
   const naoClass = lista.some((i) => i.bloqueioMotivo === MOTIVO_NAO_CLASSIFICADO)
   const leitura = d
     ? d.acimaP95 > 0 && maisAcima
-      ? `${fmtInteiro(d.acimaP95)} ${plural(d.acimaP95, 'item está', 'itens estão')} acima do P95 do seu tipo. O mais velho entre eles tem ${fmtDiasUteis(maisAcima.idadeDiasUteis, 0)} e está em "${maisAcima.etapa}".`
-      : `Nenhum item está acima do P95 do seu tipo.${mais ? ` O mais velho tem ${fmtDiasUteis(mais.idadeDiasUteis, 0)} e está em "${mais.etapa}".` : ''}`
+      ? `${fmtInteiro(d.acimaP95)} ${plural(d.acimaP95, 'item está', 'itens estão')} acima do P95 do seu tipo (limite que 95 de cada 100 itens já entregues respeitaram). O mais velho entre eles tem ${fmtDiasUteis(maisAcima.idadeDiasUteis, 0)} e está em "${maisAcima.etapa}".`
+      : `Nenhum item está acima do P95 do seu tipo (limite que 95 de cada 100 itens já entregues respeitaram).${mais ? ` O mais velho tem ${fmtDiasUteis(mais.idadeDiasUteis, 0)} e está em "${mais.etapa}".` : ''}`
     : undefined
   const forma = (s: (typeof itens)[number]): FormaPonto =>
     s.situacao === 'acima-p95'
@@ -125,11 +135,25 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
                 }
                 legendaFormas={{
                   circulo: 'até o P85',
-                  losango: 'entre o P85 e o P95',
-                  triangulo: 'acima do P95',
+                  losango: (
+                    <>
+                      entre o P85 e o P95 <TermoDica id="entre-p85-p95" />
+                    </>
+                  ),
+                  triangulo: (
+                    <>
+                      acima do P95 <TermoDica id="acima-p95" />
+                    </>
+                  ),
                   ...(doTipo.some((i) => i.bloqueioMotivo) ? { anel: 'bloqueado' } : {}),
                 }}
               />
+              {ref?.status === 'ok' && (
+                <LegendaPercentis
+                  percentis={['p50', 'p85', 'p95']}
+                  {...(janela ? { janela } : {})}
+                />
+              )}
               {ref?.status === 'insuficiente' && (
                 <AmostraInsuficiente
                   n={ref.n}

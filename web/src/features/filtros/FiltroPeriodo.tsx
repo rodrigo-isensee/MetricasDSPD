@@ -1,6 +1,7 @@
 import { Popover } from 'radix-ui'
 import { useId, useState } from 'react'
-import { Botao, Icone } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
 import type { Periodo } from '@metricas-dspd/contratos'
 import type { PeriodoPadrao } from '@metricas-dspd/contratos'
 import { fmtData } from '@/lib/formatar'

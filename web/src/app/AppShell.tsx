@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useMatches, type Location } from 'react-router'
-import { Icone, TituloErroContext } from '@/components/ui'
+import { Icone } from '@/components/ui/Icone'
+import { TituloErroContext } from '@/components/ui/TituloErro'
 import { useFonte } from '@/data'
 import { CalibracaoDasFontes } from '@/features/coleta/CalibracaoDasFontes'
 import { OrigemDosCartoes } from '@/features/coleta/OrigemDosCartoes'

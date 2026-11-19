@@ -1,7 +1,8 @@
 import { fmtData } from '@/lib/formatar'
-import { Botao, Icone } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
 import { useCriterios } from '@/data'
-import type { PreferenciasPainel } from '@/components/ui'
+import type { PreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
 /** Mudança de critério em métrica oculta nunca some: gera aviso no painel com "Mostrar X" (CA-11). */
 export function AvisosCriterioOcultas({ p }: { p: PreferenciasPainel }) {

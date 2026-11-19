@@ -1,3 +1,4 @@
+import { textoTermo } from '@/content/termos'
 import type { TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Tático (spec de UX, seção 4). */
@@ -51,7 +52,7 @@ export const NOTAS_TATICO = {
     oQueE: 'WIP, envelhecimento e tempo de ciclo de features e pacotes.',
     comoSeCalcula:
       'Mesmas definições do nível operacional, na granularidade de frente (feature e pacote contam igual).',
-    comoLer: 'Um time pode ter WIP baixo de stories e estar dividido entre seis frentes.',
+    comoLer: `Um time pode ter WIP baixo de stories e estar dividido entre seis frentes. P50: ${textoTermo('p50')} P85: ${textoTermo('p85')} P95: ${textoTermo('p95')}`,
     meta: 'Sem limite de frentes, por decisão do dono.',
     cuidados:
       'Frente que não cabe em 1 ou 2 sprints precisa ser quebrada; a granularidade de frente nunca entra no histograma de story.',

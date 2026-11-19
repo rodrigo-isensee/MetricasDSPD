@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router'
-import { Icone } from '@/components/ui'
+import { Icone } from '@/components/ui/Icone'
 import { plural } from '@/lib/formatar'
 import { contarAtivos } from './contarAtivos'
 

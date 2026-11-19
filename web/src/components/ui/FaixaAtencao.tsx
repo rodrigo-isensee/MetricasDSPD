@@ -2,6 +2,7 @@ import { useId, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { useCalibracaoPronta, useEmCalibracao } from './Calibracao'
 import { Icone } from './Icone'
+import { TermoDica } from './TermoDica'
 import { usePreferenciasPainel } from './PreferenciasPainel'
 
 export interface ItemAtencao {
@@ -12,6 +13,8 @@ export interface ItemAtencao {
   /** Código do cartão para o rótulo do link ("Ver O2"); padrão: o `id` em maiúsculas. */
   codigo?: string
   rotuloLink?: string
+  /** Id do termo em `content/termos.ts` citado na frase: dica ao lado, fora do link (CA-11). */
+  termo?: string
 }
 
 /** Títulos da faixa por painel (spec 7.3): Visão geral e Operacional "hoje", Tático e Sustentação "na semana", Estratégico "agora". */
@@ -171,6 +174,7 @@ export function FaixaAtencao({
                   >
                     <Icone nome="alerta" className="size-4 text-alerta" />
                     <span>{i.texto}</span>
+                    {i.termo && <TermoDica id={i.termo} />}
                     <span className="rounded border border-borda-controle px-1.5 text-xs font-semibold">
                       métrica oculta
                     </span>
@@ -198,7 +202,7 @@ export function FaixaAtencao({
             const cls =
               'alvo inline-flex max-w-full items-center gap-2 rounded-md border border-borda bg-superficie-2 px-3 py-1.5 text-sm text-texto hover:bg-acento-fundo'
             return (
-              <li key={i.id} className="min-w-0 max-w-full">
+              <li key={i.id} className="flex min-w-0 max-w-full items-center gap-1">
                 {interno ? (
                   <a href={i.para} className={cls}>
                     {conteudo}
@@ -208,6 +212,7 @@ export function FaixaAtencao({
                     {conteudo}
                   </Link>
                 )}
+                {i.termo && <TermoDica id={i.termo} />}
               </li>
             )
           })}
