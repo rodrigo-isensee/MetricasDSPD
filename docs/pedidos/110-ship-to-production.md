@@ -1315,3 +1315,4 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 17:04: E2.359 volta do O22: A1 a A6 feitos (marco zero com teste 8/8, server.md, changelog, teste do foraDoCalculo 1/1, sem vi.mock, DTO no desenho); pronto de metricas e server rc 0. fila693: commits. Depois: delta do review.
 - 2026-11-19 17:07: brief selado docs/briefs/110-ship-to-production-tech-lead-107.md 5ff0339ef71c992e0d8c1ec5b9be07ac55d989bb81f80b94b3521f32aeac40fa
 - 2026-11-19 17:07: fila693: O22 em ff5bc55f (pareceres e volta). E2.360 delta do review. Dono perguntou em qual fluxo está a categoria SSSC-DEV-INCIDENTE-PROTHEUS (equipe 202, 80 chamados): fila694 pede o workflow ao assistente.
+- 2026-11-19 17:09: E2.360 delta do review do O22 aprovado em ff5bc55f (A1 a A6 resolvidos; A7 recomendado vai no PR). O22 com review, QA e segurança aprovados; entra na 0.5.0. Falta o cartão do front (nota de fora do cálculo). fila695: commit do parecer.

@@ -43,6 +43,7 @@
 - E1.28 (ux-designer): A3, texto do recorte da Sustentação para todos os times.
 - E1.29 (software-architect): de-para de categorias e de status e etapas com os valores reais.
 - E1.30 (node-backend): vocabulário parte 1: categorias, grafias de status e PADRÃO = P4.
+- E1.31 (node-backend): vocabulário parte 2: etapas com Q1 e Q2 do dono.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -128,3 +129,5 @@ DECISÃO DO DONO (2026-11-19 17:04): Q2 (P-098-V3b): Aguardando Atualização, A
 - 2026-11-19 16:51: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-6.md 7c5915ac1cf52db83fa05bdbd0f285e58d4a6a91f51e324a135f6a3629c23c8e
 - 2026-11-19 16:56: E1.29 de-para (docs/architecture/098-de-para-categorias-etapas.md): 29 categorias novas (715 chamados) entram sem pergunta pela regra de 31/10 (categoria cai para perto de 0%); TESTADEV444 fora; 4 grafias de status entram sem pergunta; 17 nomes de status (166 chamados) em 4 famílias vão ao dono (Q1 classes, Q2 esperas, Q3 SSSC-DEV-INCIDENTE-PROTHEUS como incidente); GMUD, ATU, ADM, M e R de outras áreas (628) sem natureza sem pergunta. Ressalvas: a consulta não agrupa por byte (6 nomes a conferir) e as etapas do histórico pedem a V3.
 - 2026-11-19 17:01: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-10.md d5ca3fc6bfbd1e6c94b1ad06ef05d7de82047a53922384f605e287e0c1f54f1f
+- 2026-11-19 17:10: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-11.md e6b05dc1e4f0710964146ec643e453f22f28f78b8909762738a782ac11327cfa
+- 2026-11-19 17:10: E1.30 vocabulário parte 1 feito (29 categorias, 3 PADRÃO = P4, 3 grafias de status; Em Analise não conferida; pronto do server rc 0). fila696: commit. E1.31 parte 2 (etapas Q1 e Q2) selada; dispara depois do commit.
