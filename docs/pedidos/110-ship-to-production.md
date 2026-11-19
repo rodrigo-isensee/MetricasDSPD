@@ -381,6 +381,7 @@
 - E2.368 (react-frontend): Expandir, cobertura de ramos a 100%.
 - E2.369 (react-frontend): E8 A1, equipe do fluxo segue para o Apontamento.
 - E2.370 (react-frontend): termos, 1 ramo sem cobertura em CartaoO2.tsx.
+- E2.371 (tech-lead): review do E8 A1.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1356,3 +1357,5 @@ DECISÃO DO DONO (2026-11-19 18:23): Nos textos da tela, cada prioridade aparece
 - 2026-11-19 18:22: E2.368 Expandir: ramo descoberto em ExpandirLinhas.tsx (rodapé solto) coberto por 1 teste, sem código de produção (delta só de teste, sem nova revisão); CartaoMetrica.tsx:177 fora do diff pode aparecer. fila712: commit e pronto na vez da trava.
 - 2026-11-19 18:24: brief selado docs/briefs/110-ship-to-production-react-frontend-31.md 748eac21eed0b178c6b5e82a4d079a23f6231f3a330f0f31b16e959e9807941e
 - 2026-11-19 18:25: fila707: com espera de 15 s todos os testes do web dos termos passaram; caiu só por 1 ramo em CartaoO2.tsx (5973 de 5974). E2.370 cobre.
+- 2026-11-19 18:27: E2.369 E8 A1 feito (CA-110-E8-17 a 24): equipe da memória do fluxo segue ao Apontamento e volta; equipe inexistente ignorada com aviso; sem-time e slug histórico ficam só no Apontamento (recomendação da Q-E8-1, a confirmar). Testes: continuidade 8, filtro-setor 10, barra-e-ramos 28, rota 1, apontamento 62, visoes 19; tsc e eslint rc 0. fila713: commit.
+- 2026-11-19 18:29: brief selado docs/briefs/110-ship-to-production-tech-lead-110.md 20df9cadf4135b0897949e8efb605f4bd37a39868c7013705169b3d9de4883d5
