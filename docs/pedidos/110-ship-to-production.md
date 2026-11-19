@@ -266,6 +266,8 @@
 - E2.253 (node-backend): T15 na lista nominal das versões do marco zero, sem marcação (P-110-33, opção a da E2.252).
 - E2.254 (tech-lead): review da data do T15 (P-110-33).
 - E2.255 (qa-engineer): QA da data do T15 (P-110-33).
+- E2.256 (software-architect): ADR 0034 ajustada à P-110-34 (estável publicada da homolog; sem rc obrigatório; controle da main do front só estável dispensado).
+- E2.257 (node-backend): versão dos três pacotes de 0.2.0-rc.1 para 0.2.0 na cadeia do T15 (P-110-34).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -339,6 +341,7 @@ ORDEM DO DONO (2026-11-18 22:10): O-110-34: paralelismo máximo dentro do teto d
 ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao backlog anterior à migração para o GitLab (pedidos e cartões que estavam em andamento ou na fila antes do 110), além da fila antiga e do porte das entregas para o front. → "depois retorne ao backlog de antes de migrarmos pro gitlab"
 PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com o marco zero; é métrica nova, sem antes e depois para comparar. → "A métrica nova de tamanho das sprints (T15) foi aprovada com data de critério 17/11, antes do marco zero de 19/11. Ela deve começar a contar a partir do marco zero (19/11, sem marcação extra nos gráficos) ou a partir do dia em que entrar no sistema (com marcação nos gráficos)?"
 DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprints) conta a partir de 19/11, junto com o marco zero, sem marcação extra nos gráficos (recomendação do Jarvis). → "A" · atributos: confere=seguro; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) dos pacotes compartilhados continua saindo da publicação de homologação do DevOps; a ADR 0034 é ajustada à prática e o controle de a main do front usar só versão estável fica dispensado (contra a recomendação A do Jarvis). → "B" · atributos: confere=rapido; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
