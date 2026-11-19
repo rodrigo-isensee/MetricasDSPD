@@ -247,6 +247,8 @@
 - E2.234 (tech-lead): delta do review do 5b depois de trazer a develop (migrar.ts com a F1).
 - E2.235 (devops-engineer): lote 5c: server/Dockerfile com estágio de build por tsc, imagem só com dist e dependências de produção, CMD e commands dos compose sem tsx.
 - E2.236 (node-backend): volta do 5b: packages/build-imagem.mjs no include do packages/tsconfig.json (lint).
+- E2.237 (node-backend): 5c: comandoDoFilho escolhe dist/.js compilado ou tsx/.ts em desenvolvimento; tsx para devDependencies.
+- E2.238 (devops-engineer): 5c: units da VM e runbooks apontando para dist/entradas.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -869,3 +871,7 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 03:43: E2.236: build-imagem.mjs tipado (unknown e cast por JSDoc, padrão do provar-empacotado.mjs); eslint do arquivo rc 0, tsc dos pacotes rc 0, lint da raiz rc 0; build-imagem sem --trocar-exports rc 0. fila569: commit e de volta à fila567.
 - 2026-11-19 03:59: fila-gitdev 03:58: lote 5b (servidor e migrações compiláveis) mesclado na develop pelo MR !45 (squash), develop = d0d738e0; pronto rc 0, pg 372 verdes. Falta o 5c (Dockerfile com dist).
 - 2026-11-19 04:02: fila569: docker build do server/Dockerfile na develop d0d738e0 rc 0. Promoção do back develop -> homolog: MR !46 mesclado (bbfcfbb7, 2 commits: 5b); develop mantida em d0d738e0.
+- 2026-11-19 04:02: brief selado docs/briefs/110-ship-to-production-devops-engineer-30.md a731ad3e5dcd963a1ea2fbdfc02eef962830d4d4a057979793e53678d9eaec65
+- 2026-11-19 04:06: brief selado docs/briefs/110-ship-to-production-node-backend-54.md 9fe2a2538c8a80d5b6508d987f28a1c8fffe0a31d97f2607e61a752611e86a93
+- 2026-11-19 04:06: brief selado docs/briefs/110-ship-to-production-devops-engineer-31.md 84cd99946f5e4403f65400e1a93cddee701de39f41aa7a68337875eab3e18a70
+- 2026-11-19 04:07: E2.235: 5c feito sem commit (Dockerfile em cinco estágios com build, prod, montagem e final só com dist; compose dos três ambientes com dist e DIR_MIGRACOES); parecer de devops reprovado com 3 bloqueantes: comandoDoFilho ainda chama tsx e src (E2.237, node-backend), tsx em dependencies (E2.237), units da VM e runbooks com src/entradas (E2.238, devops; decisão técnica do Jarvis: entra neste lote, antes de produção).
