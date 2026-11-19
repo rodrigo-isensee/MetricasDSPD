@@ -219,6 +219,7 @@
 - E2.206 (node-backend): passo 2 do porte do T15 sobre a develop (opção A, com web e e2e), sem a data da versão de critério do T15 (pergunta ao dono), e versão nova dos três pacotes.
 - E2.207 (tech-lead): review do porte do T15 por identidade com o aprovado.
 - E2.208 (qa-engineer): QA do porte do T15.
+- E2.209 (react-frontend): porte do K-412, K-414 e K-415 (textos do T15) sobre o porte do T15, com A2 e A3 do QA incremental.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -737,3 +738,6 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-18 23:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-37.md 926a90a4e32d60bb0f17af58318b4f49ed0929e02cc34de5a9f229769b92bdb9
 - 2026-11-18 23:37: fila509: K-413 mesclado na develop do front pelo MR !10 (squash), develop do front = 309eb2fe; pronto do front rc 0; pipeline sem jobs (P-110-18).
 - 2026-11-18 23:38: E2.207: review do porte do T15 aprovado no 58e0b093, sem achados (patch idêntico ao aprovado cb93e59e..c71aa0db, fora as três versões 0.2.0; 51 arquivos presentes; nenhuma migração; criterios.ts:419 com a data pendente do dono registrada). Falta o QA E2.208 e a resposta do dono.
+- 2026-11-18 23:38: E2.208: QA do porte do T15 aprovado no 58e0b093 (t15 4, t15-tamanho-sprints 3, paridade do nucleoMock 8, todos verdes; os dois recomendados do QA original resolvidos; os três do E2.205 seguem recomendados e vão com K-412/414/415). Porte do T15 aprovado nos portões; merge espera a resposta do dono sobre a data do critério e o pronto, pg e e2e do assistente (fila521).
+- 2026-11-18 23:43: fila521: pareceres do porte do T15 commitados, feat/105-t15-porte = dea4cb72; pronto, pg e e2e na fila do assistente; sem MR até a decisão do dono. fila522: worktree 105-k412-porte sobre o T15 para portar K-412/K-414/K-415 (eb3cb753) com os recomendados A2 e A3 do E2.205 (corte por arquivo: mesmos arquivos do T15).
+- 2026-11-18 23:45: brief selado docs/briefs/110-ship-to-production-react-frontend-6.md c3041efff0a28dfe4dd0a940966b4d42e4f6087de86c1b8f03a00544ebd4d952
