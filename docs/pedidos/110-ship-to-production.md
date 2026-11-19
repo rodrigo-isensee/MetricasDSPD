@@ -321,6 +321,10 @@
 - E2.308 (qa-engineer): segunda volta do caso pg das equipes (asserção restrita ao arranjo).
 - E2.309 (ux-designer): especificação do que falta da E8 (Visão geral por fonte e continuidade no Apontamento) pela P-110-37.
 - E2.310 (software-architect): contrato da Visão geral com Equipe por fonte (E8 restante).
+- E2.311 (node-backend): volta da correção das equipes, openapi regenerado e metricas.md com setorId.
+- E2.312 (tech-lead): delta do review do Expandir.
+- E2.313 (qa-engineer): delta do QA do Expandir.
+- E2.314 (ux-designer): delta da revisão de interface do Expandir.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1142,3 +1146,11 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 12:19: brief selado docs/briefs/110-ship-to-production-ux-designer-4.md 08b0b66671c8dd89f5f2a77bfc99d18bc57f645f87f14a755e9ab19dffb52cda
 - 2026-11-19 12:27: brief selado docs/briefs/110-ship-to-production-software-architect-24.md 5946c9d62f02a1ff7c81510e29b5d0c80df92710aae7bd0e0517eb9cc0099e76
 - 2026-11-19 12:33: E2.310 (software-architect): contrato da E8 em docs/architecture/110-e8-visao-geral-por-fonte.md; a Visão geral não tem dado real hoje (VISAO_GERAL fora de METRICAS_ORIGEM_REAL), então o filtro por fonte só mostra número no mock até uma decisão V-1; E8 entra na 0.5.0; slug do Apontamento é o mesmo do fluxo. Pela ordem do dono (Acelerato, operacional e Apontamento primeiro), a Visão geral fica para depois; a continuidade no Apontamento (A1, RF-4) espera a Q-E8-1 da UX.
+- 2026-11-19 12:41: 098 A2 integrado: MR !56 na develop (63fb9054), sem pipeline (P-110-42), pronto rc 0, pg 372/372, e2e 96/96. Promoção e publicação seguem; depois a operação do recorte (ac:ref-sync, criterios-ac, coleta ac --reconhecer-mudanca) no ambiente de homologação.
+- 2026-11-19 12:43: Operação do A2 na homologação: o assistente não tem credencial da base da homologação (ambiente do DevOps) e o compose de homolog não roda vm:preparar; ac:ref-sync, ac:criterios e coleta ac --reconhecer-mudanca ficam com o DevOps (mensagem pronta ao dono).
+- 2026-11-19 12:48: A2 do Acelerato no ar na homologação: promoção !57 (303d4d1a), pipeline 192247 com build, publish e deploy success às 12:47; health 200. Falta a operação do recorte pelo DevOps (mensagem ao dono com ac:ref-sync, ac:criterios 2026-11-19 e pnpm run coleta ac --reconhecer-mudanca).
+- 2026-11-19 13:00: brief selado docs/briefs/110-ship-to-production-node-backend-73.md 8da6258ae87f691fded963b41f85167ec5067fcba9a85d21762a10276000695e
+- 2026-11-19 13:01: brief selado docs/briefs/110-ship-to-production-tech-lead-97.md 8361e61c9b822706bd9077b920d74b10684efa6c5f2396ce33521be42106f9c3
+- 2026-11-19 13:01: brief selado docs/briefs/110-ship-to-production-qa-engineer-53.md 829e3d41ff2d46dee4704bd34a3400a55f4014718d3b3c63397fbc691dd4685d
+- 2026-11-19 13:01: brief selado docs/briefs/110-ship-to-production-ux-designer-5.md 5b18dea17ff5a45ab29608934596de23db264ee1c5fdf7d9599ec42fdc434d6b
+- 2026-11-19 13:02: Equipes (fila639) com pg 375/375 e e2e 96/96 em fc5c4827; pronto caiu só em plataforma2 gerado = versionado (openapi.json sem setorId); E2.311 (node-backend) regenera. Expandir: volta commitada 40a8fd70 (outro repositório); deltas de review, QA e UX disparados (E2.312 a E2.314).
