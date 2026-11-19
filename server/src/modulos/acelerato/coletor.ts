@@ -54,7 +54,7 @@ export type ResultadoColeta =
       etapas: { lidos: number; inseridos: number; jaExistentes: number };
       foraDoRecorte: number;
       ausentes: number;
-      /** Chamados SSSC das 3 equipes fora das organizações do recorte (só contagem); `null` se não foi medido nesta coleta. */
+      /** Chamados SSSC das equipes do recorte fora das organizações do recorte (só contagem); `null` se não foi medido nesta coleta. */
       foraOrganizacoes: number | null;
       contagens: Record<string, number>;
       sincronizadoEmMax: string | null;

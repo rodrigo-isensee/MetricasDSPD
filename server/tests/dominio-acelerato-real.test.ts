@@ -90,9 +90,16 @@ describe('E4.42: o arquivo de domínio traz etapa, prioridade e natureza_prefixo
       { codigo: 'SSSC-R-', rotulo: 'requisicao' }, { codigo: 'SSSC-R ', rotulo: 'requisicao' },
     ]);
   });
-  it('recorte (decisão b): só a organização 3', () => {
-    expect(dominios.organizacao_recorte).toHaveLength(1);
-    expect(dominios.organizacao_recorte![0]!.codigo).toBe('3');
+  it('recorte (pedido 098, decisão 6): organizações 3 e 13 (a 8 fica fora) e as 20 equipes do tipo 23, sem REMOVER EQUIPE e 00. Geral (P-110-40)', () => {
+    expect(dominios.organizacao_recorte!.map((i) => i.codigo)).toEqual(['3', '13']);
+    expect(dominios.tipo_recorte!.map((i) => i.codigo)).toEqual(['23']);
+    expect(dominios.equipe).toHaveLength(20);
+    expect(new Set(dominios.equipe!.map((i) => i.codigo)).size).toBe(20);
+    const rotulos = dominios.equipe!.map((i) => i.rotulo);
+    expect(rotulos).not.toContain('REMOVER EQUIPE');
+    expect(rotulos).not.toContain('00. Geral');
+    expect(dominios.equipe!.map((i) => i.codigo)).not.toContain('10');
+    expect(dominios.equipe!.map((i) => i.codigo)).not.toContain('1');
   });
   it('a versão de critério (T2.6) cita a correção e a data', () => {
     const v = lerDominio().arquivo.versao_criterio;

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CONSULTA_A, CONSULTA_B, RECORTE_APOIO, executarApoioL9c } from '../src/apoio/apoio-l9c.js';
+import { CONSULTA_A, CONSULTA_B, executarApoioL9c, type RecorteApoio } from '../src/apoio/apoio-l9c.js';
+import { lerDominio } from '../src/modulos/referencia/index.js';
 import type { SessaoMysql } from '../src/modulos/acelerato/cliente-mysql.js';
 import { NOMES_ETAPA_LISTA } from '../src/modulos/acelerato/listas-fechadas.js';
 import { CONSULTAS, sqlSha256, textoVersionado } from '../src/modulos/acelerato/sql.js';
@@ -15,7 +16,7 @@ describe('estrutura das duas consultas', () => {
     expect(q).not.toMatch(/\b(INSERT|UPDATE|DELETE|DROP|LOAD|ALTER|CREATE|TRUNCATE|GRANT|UNION|LIKE|OFFSET)\b|\*\s*FROM|\w\.\*/i);
     expect(q).toContain('f.nome IN (<nomes>)');
     expect(q).toContain('c.equipe_key IN (<equipes>)');
-    expect(q).toContain('c.tipo_ticket_key = ? AND c.organizacao_key = ?');
+    expect(q).toContain('c.tipo_ticket_key = ? AND c.organizacao_key IN (<organizacoes>)');
     for (const n of NOMES_ETAPA_LISTA) expect(q).not.toContain(n);
     const semCaminhos = q.replace(/PATH '[^']*'/g, '').replace(/NULLIF\(TRIM\(f\.valor\), ''\)/, '');
     expect(semCaminhos.replace(/JSON_TABLE\(c\.\w+, '[^']*'/g, '')).not.toMatch(/'/);
@@ -58,6 +59,9 @@ const sessaoFalsa = (a: unknown[], b: unknown[]) => {
   };
   return { sessao, pedidos };
 };
+/** T-A2.2 (pedido 098): o recorte vem das listas do dicionário versionado (organizações 3 e 13, 20 equipes); nenhum número fixo no código. */
+const doc = lerDominio().arquivo.dominios;
+const RECORTE_APOIO: RecorteApoio = { tipo: Number(doc.tipo_recorte![0]!.codigo), organizacoes: doc.organizacao_recorte!.map((x) => Number(x.codigo)), equipes: doc.equipe!.map((x) => Number(x.codigo)) };
 const A_OK = { itens: 1, sem_chave: 0, casa_etapa_key: 0, igual_status_atual: 0 };
 
 describe('executarApoioL9c com conexão falsa', () => {
@@ -66,17 +70,17 @@ describe('executarApoioL9c com conexão falsa', () => {
       [{ itens: '120', sem_chave: '3', casa_etapa_key: '100', igual_status_atual: '40' }],
       [{ nome: 'Motivo da Escalação:', chamados: 5 }, { nome: 'Avaliação de Problema', chamados: '2' }],
     );
-    const r = await executarApoioL9c(sessao);
+    const r = await executarApoioL9c(sessao, RECORTE_APOIO);
     expect(r.a).toEqual({ itens: 120, sem_chave: 3, casa_etapa_key: 100, igual_status_atual: 40 });
     expect(r.b.map((x) => x.campo)).toEqual([...NOMES_ETAPA_LISTA]);
     expect(Object.fromEntries(r.b.map((x) => [x.campo, x.chamados]))).toMatchObject({ 'Motivo da Escalação:': 5, 'Avaliação de Problema': 2, 'Motivo de Pendência': 0 });
     expect(pedidos).toHaveLength(2);
     expect(pedidos.every((p) => p.sql.startsWith('SELECT') && !p.sql.includes('<') && !p.sql.includes(';'))).toBe(true);
-    for (const p of pedidos) expect(p.valores).toEqual([RECORTE_APOIO.tipo, RECORTE_APOIO.organizacao, ...RECORTE_APOIO.equipes, ...NOMES_ETAPA_LISTA]);
+    for (const p of pedidos) expect(p.valores).toEqual([RECORTE_APOIO.tipo, ...RECORTE_APOIO.organizacoes, ...RECORTE_APOIO.equipes, ...NOMES_ETAPA_LISTA]);
     expect(Object.keys(r)).toEqual(['a', 'b']);
   });
   it('soma sem nenhuma linha (nulo) conta zero; sem chamado com valores diferentes, todos os campos dão zero', async () => {
-    const r = await executarApoioL9c(sessaoFalsa([{ itens: 0, sem_chave: null, casa_etapa_key: null, igual_status_atual: null }], []).sessao);
+    const r = await executarApoioL9c(sessaoFalsa([{ itens: 0, sem_chave: null, casa_etapa_key: null, igual_status_atual: null }], []).sessao, RECORTE_APOIO);
     expect(r.a).toEqual({ itens: 0, sem_chave: 0, casa_etapa_key: 0, igual_status_atual: 0 });
     expect(r.b.every((x) => x.chamados === 0)).toBe(true);
   });
@@ -89,10 +93,26 @@ describe('executarApoioL9c com conexão falsa', () => {
     ['B com nome fora da lista fechada', [A_OK], [{ nome: 'MARCADOR-L9C', chamados: 1 }], 'apoio_l9c_b', 'nome'],
     ['B com coluna a mais', [A_OK], [{ nome: 'Motivo da Escalação:', chamados: 1, valor: 'MARCADOR-L9C' }], 'apoio_l9c_b', 'valor'],
   ])('%s: falha fechado dados-invalidos, citando só o nome da coluna, sem o valor', async (_n, a, b, entidade, coluna) => {
-    const erro = (await executarApoioL9c(sessaoFalsa(a, b).sessao).catch((e: unknown) => e)) as { codigo: string; entidade: string; coluna?: string; message: string };
+    const erro = (await executarApoioL9c(sessaoFalsa(a, b).sessao, RECORTE_APOIO).catch((e: unknown) => e)) as { codigo: string; entidade: string; coluna?: string; message: string };
     expect(erro).toMatchObject({ codigo: 'dados-invalidos', entidade });
     expect(erro.coluna).toBe(coluna);
     expect(JSON.stringify(erro) + erro.message).not.toContain('MARCADOR-L9C');
+  });
+});
+
+describe('T-A2.2: o recorte do apoio é o do dicionário (098)', () => {
+  it('duas organizações (3 e 13) e 20 equipes do tipo 23, expandidas em placeholders', async () => {
+    expect(RECORTE_APOIO.organizacoes).toEqual([3, 13]);
+    expect(RECORTE_APOIO.equipes).toHaveLength(20);
+    expect(RECORTE_APOIO.equipes).not.toContain(10);
+    expect(RECORTE_APOIO.equipes).not.toContain(1);
+    const { sessao, pedidos } = sessaoFalsa([A_OK], []);
+    await executarApoioL9c(sessao, RECORTE_APOIO);
+    expect(pedidos[0]!.sql).toContain('c.organizacao_key IN (?, ?)');
+    expect(pedidos[0]!.sql.match(/equipe_key IN \(([^)]*)\)/)![1]!.split(',')).toHaveLength(20);
+  });
+  it('o código não fixa número de recorte', () => {
+    expect(ler('../src/apoio/apoio-l9c.ts')).not.toMatch(/RECORTE_APOIO|organizacao: 3|\[7, 9, 332\]/);
   });
 });
 
@@ -102,6 +122,7 @@ describe('entrada e package.json', () => {
     expect(pacote.scripts['ac:apoio-l9c']).toBe('tsx src/entradas/apoio-l9c.ts');
     const entrada = ler('../src/entradas/apoio-l9c.ts');
     expect(entrada).toContain('comSessaoMysql');
+    expect(entrada).toContain('lerDominio');
     expect(entrada).not.toMatch(/criarPool|PG_|INSERT|UPDATE|DELETE|console\.|config\.(senha|host|usuario)/);
     expect(ler('../src/apoio/apoio-l9c.ts')).not.toMatch(/process\.env|console\.|criarPool/);
   });

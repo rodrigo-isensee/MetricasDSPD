@@ -11,8 +11,8 @@ import { ErroColeta, NOMES_ETAPA_LISTA, expandir, type SessaoMysql } from '../mo
  * mesmo campo (os que a ordem do fluxo decide). A consulta C do desenho (chamado com etapas de mais de um workflow) não faz parte desta entrega.
  */
 
-/** Recorte da §8 do desenho (o mesmo da consulta de apoio entregue ao dono), por placeholder: tipo, organização e equipes do SSSC. É o recorte de 2026-11-05, constante do código: a coleta lê o recorte de ref_dominio, então se a lista do recorte mudar as contagens divergem (A3 do review). */
-export const RECORTE_APOIO = { tipo: 23, organizacao: 3, equipes: [7, 9, 332] } as const;
+/** Recorte do Acelerato (tipo, organizações e equipes): vem das listas do dicionário versionado (pedido 098), nunca de número fixo no código. */
+export type RecorteApoio = { tipo: number; organizacoes: readonly number[]; equipes: readonly number[] };
 
 export const CONSULTA_A = [
   'SELECT COUNT(*) AS itens, SUM(f.k IS NULL) AS sem_chave,',
@@ -20,7 +20,7 @@ export const CONSULTA_A = [
   '       SUM(f.k = c.status_key) AS igual_status_atual',
   'FROM ACELERATO_CHAMADOS c,',
   "     JSON_TABLE(c.campos_personalizados_etapa, '$[*]' COLUMNS (nome VARCHAR(255) PATH '$.nome', k BIGINT PATH '$.kanbanStatusKey')) f",
-  'WHERE c.tipo_ticket_key = ? AND c.organizacao_key = ? AND c.equipe_key IN (<equipes>)',
+  'WHERE c.tipo_ticket_key = ? AND c.organizacao_key IN (<organizacoes>) AND c.equipe_key IN (<equipes>)',
   '  AND f.nome IN (<nomes>)',
 ].join('\n');
 
@@ -29,7 +29,7 @@ export const CONSULTA_B = [
   'FROM (SELECT c.ticket_key, f.nome',
   '      FROM ACELERATO_CHAMADOS c,',
   "           JSON_TABLE(c.campos_personalizados_etapa, '$[*]' COLUMNS (nome VARCHAR(255) PATH '$.nome', valor VARCHAR(80) PATH '$.valor')) f",
-  '      WHERE c.tipo_ticket_key = ? AND c.organizacao_key = ? AND c.equipe_key IN (<equipes>)',
+  '      WHERE c.tipo_ticket_key = ? AND c.organizacao_key IN (<organizacoes>) AND c.equipe_key IN (<equipes>)',
   '        AND f.nome IN (<nomes>)',
   '      GROUP BY c.ticket_key, f.nome',
   "      HAVING COUNT(DISTINCT NULLIF(TRIM(f.valor), '')) >= 2) x",
@@ -55,15 +55,15 @@ function falhar(e: z.ZodError, entidade: string): never {
   throw new ErroColeta('dados-invalidos', { entidade, ...(typeof nome === 'string' ? { coluna: nome } : {}) });
 }
 
-const parametros = (): unknown[] => [RECORTE_APOIO.tipo, RECORTE_APOIO.organizacao, ...RECORTE_APOIO.equipes, ...NOMES_ETAPA_LISTA];
-const tamanhos = { equipes: RECORTE_APOIO.equipes.length, nomes: NOMES_ETAPA_LISTA.length };
+const parametros = (r: RecorteApoio): unknown[] => [r.tipo, ...r.organizacoes, ...r.equipes, ...NOMES_ETAPA_LISTA];
+const tamanhos = (r: RecorteApoio) => ({ organizacoes: r.organizacoes.length, equipes: r.equipes.length, nomes: NOMES_ETAPA_LISTA.length });
 
-export async function executarApoioL9c(sessao: SessaoMysql): Promise<ResultadoApoioL9c> {
-  const linhasA = await sessao.consultar(expandir(CONSULTA_A, tamanhos), parametros());
+export async function executarApoioL9c(sessao: SessaoMysql, recorte: RecorteApoio): Promise<ResultadoApoioL9c> {
+  const linhasA = await sessao.consultar(expandir(CONSULTA_A, tamanhos(recorte)), parametros(recorte));
   const a = esquemaA.safeParse(linhasA.length === 1 ? linhasA[0] : null); // um agregado sem GROUP BY devolve exatamente uma linha
   if (!a.success) return falhar(a.error, 'apoio_l9c_a');
   const porCampo = new Map<string, number>();
-  for (const linha of await sessao.consultar(expandir(CONSULTA_B, tamanhos), parametros())) {
+  for (const linha of await sessao.consultar(expandir(CONSULTA_B, tamanhos(recorte)), parametros(recorte))) {
     const b = esquemaB.safeParse(linha);
     if (!b.success) return falhar(b.error, 'apoio_l9c_b');
     porCampo.set(b.data.nome, b.data.chamados);
