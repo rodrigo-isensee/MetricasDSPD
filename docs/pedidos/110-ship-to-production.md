@@ -370,6 +370,7 @@
 - E2.357 (qa-engineer): QA do O22.
 - E2.358 (security-engineer): segurança do O22.
 - E2.359 (node-backend): volta única do O22 (A1 a A6 do review, A1 do QA).
+- E2.360 (tech-lead): delta do review do O22.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1312,3 +1313,5 @@ ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades
 - 2026-11-19 16:58: brief selado docs/briefs/110-ship-to-production-node-backend-82.md d767441b06a83851de5b8695c8dfc60e2cfa063917ac56aec78f3db7cf963e0e
 - 2026-11-19 16:58: E2.356 review do O22 reprovado por A1 (versão de critério fora do marco zero), A2 (server.md diz false), A3 (falta changelog); A4 a A7 recomendados (A7: risco de O22 com 0 tocados se a release chegar à main antes da carga; registrar no PR). Decisões: marco zero sim; contrato na 0.5.0. Frontmatter do parecer do QA corrigido pelo Jarvis de 'aprovado-com-recomendacao' para 'aprovado' (formato do R-QA, mesmo veredito). E2.359 volta única.
 - 2026-11-19 17:04: E2.359 volta do O22: A1 a A6 feitos (marco zero com teste 8/8, server.md, changelog, teste do foraDoCalculo 1/1, sem vi.mock, DTO no desenho); pronto de metricas e server rc 0. fila693: commits. Depois: delta do review.
+- 2026-11-19 17:07: brief selado docs/briefs/110-ship-to-production-tech-lead-107.md 5ff0339ef71c992e0d8c1ec5b9be07ac55d989bb81f80b94b3521f32aeac40fa
+- 2026-11-19 17:07: fila693: O22 em ff5bc55f (pareceres e volta). E2.360 delta do review. Dono perguntou em qual fluxo está a categoria SSSC-DEV-INCIDENTE-PROTHEUS (equipe 202, 80 chamados): fila694 pede o workflow ao assistente.
