@@ -359,6 +359,8 @@
 - E2.346 (react-frontend): teste da faixa parcial da Visão geral (A1 do delta do QA).
 - E2.347 (tech-lead): plano da 0.4.0 e da Visão geral no back e no front.
 - E2.348 (react-frontend): teste do uso das dicas de previsão (A1 do QA dos termos).
+- E2.349 (node-backend): O22 carga do passado B7c e cartão B8 com P2 e P3 do dono.
+- E2.350 (qa-engineer): delta do QA dos termos (testes da previsão e Enter).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -452,6 +454,7 @@ DECISÃO DO DONO (2026-11-19 09:39): P-110-50 (Q8 da E2.288, K-342): fechar a li
 DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da homologação; A seguir sem o DevOps com o nome desligado até o teste S-B e S-B2 (recomendado), B ligar o nome sem esse teste, risco apresentado ao dono e aceito por ele: se a VPN ou a borda trocarem o IP de origem, todo usuário da VPN vê nomes e horas; sistema só acessível pela VPN (P-110-43) → "B" · atributos: confere=rapido; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazia porque VISAO_GERAL está fora de METRICAS_ORIGEM_REAL; A ligar agora os resumos que já têm dado real (operacional, tático, sustentação) e mostrar sem dado no resto (recomendado), B deixar para depois → "A" · atributos: confere=rapido; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização só (o próprio fechamento) fica fora do cálculo do tempo até a primeira atualização e é contado numa nota. → "A" · atributos: confere=seguro; forge=0.47.9
+DECISÃO DO DONO (2026-11-19 15:56): O22 P3: a carga do passado roda em 1 ou 2 noites logo depois do merge na main, sem a coleta diária nessas janelas. → "A" · atributos: confere=seguro; forge=0.47.9
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1271,3 +1274,6 @@ DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização 
 - 2026-11-19 15:52: fila679: fix/110-visao-geral-real em 7bae7991 (deltas de review, QA e UX e o teste da faixa). Aguarda o plano E2.347 para MR.
 - 2026-11-19 15:55: brief selado docs/briefs/110-ship-to-production-react-frontend-25.md 9c405a96ec55f5dd931cf99582625c88ca040942e132fdaedfc716b6116b1e9f
 - 2026-11-19 15:55: E2.345 QA dos termos reprovado só pelo A1: falta teste do uso das dicas de previsão em T6 e E5 (mutante (a) sobrevive); (b), (c), (d) mortos, 8 arquivos rc 0. E2.348 corrige. Pergunta ao dono: P3 do plano do O22 (carga do passado em 1 ou 2 noites sem a coleta diária).
+- 2026-11-19 15:56: E2.347 plano da 0.4.0: entram K-215 back, lote 3 (se aprovado a tempo) e a Visão geral, nessa ordem; troca de versão num commit só no topo da fix/110-visao-geral-real; nenhuma promoção do back entre o merge do K-215 e a 0.4.0; back antes do front (resultadoVisaoGeral não é estrito); web/ do back congelado; termos no front antes, depois fix/110-visao-geral-front em 0.4.0. O14 vai para a 0.5.0. fila680.
+- 2026-11-19 15:57: E2.348: previsao-termos.test.tsx (T6 e E5 com termos de previsão; mutação derruba os 2) e Enter na TermoDica; typecheck rc 0. fila681: commit, pronto e e2e; delta do QA no head novo.
+- 2026-11-19 16:02: brief selado docs/briefs/110-ship-to-production-node-backend-79.md f36b1cced54af9386fd0d40064e1a8a53a9627d890beca84a97e0e2ceb72089e
