@@ -21,7 +21,11 @@ JOBS (horário de Brasília, America/Sao_Paulo; mesmos horários em produção e
 - coleta BusinessMap: comando "node --import tsx src/entradas/coleta-businessmap.ts incremental --projetar" — cron 0 6 * * * — tempo máx. 2h
 - coleta Acelerato: comando "node --import tsx src/entradas/coleta.ts ac" — cron 30 6 * * * — tempo máx. 2h
 - releitura Acelerato: comando "node --import tsx src/entradas/coleta.ts ac --releitura" — cron 30 7 * * 0 — tempo máx. 2h
-- referências: quatro comandos em sequência, "sh -c" com && (agregador ainda não existe): ref-sync-businessmap.ts, ref-sync-ac.ts, ref-sync-calendario.ts, ref-sync-apontamento.ts (todos "node --import tsx src/entradas/<nome>") — cron 0 5 * * 0 — tempo máx. 2h
+- referências: um só comando, "node --import tsx src/entradas/ref-sync-tudo.ts" (ref-sync-tudo roda calendário, ref-sync-businessmap, ref-sync-ac e ref-sync-apontamento e para no primeiro erro; vem com o lote 3 e ainda não está na develop: até lá, "sh -c" com && dos quatro, ref-sync-businessmap.ts, ref-sync-ac.ts, ref-sync-calendario.ts, ref-sync-apontamento.ts, todos "node --import tsx src/entradas/<nome>") — cron 0 5 * * 0 — tempo máx. 2h
+- preparar-versao: comando "node --import tsx src/entradas/preparar-versao.ts" (vem com o lote 3, ainda não está na develop) — Job de execução única, uma vez por release, depois do migrar e separado dele; inclui ref-sync-sle e reprojeções; sem confirmação de backup; não é cron
+- CONTRATO DE JOB (migrar, preparar-versao, ref-sync-tudo, coletas e releitura; docs/devops/110-crons-coleta.md, seção 1): código de saída 0 ok; 1 erro (banco, configuração, fonte, TLS); 2 uso (argumento inválido, .env ilegível); 3 parcial ou trava ocupada / coleta em andamento (NÃO é falha, não alertar); 4 recusa de regra sem gravar; 143 parada pedida por SIGTERM, com teto de 2 s antes de sair (NÃO é falha). Hoje o BusinessMap ainda sai 1 com a trava ocupada; passa a 3 com o lote 3
+- Kubernetes: alerta só para os códigos 1, 2 e 4; concurrencyPolicy Forbid em todo CronJob; command "node --import tsx ..." direto, sem pnpm, para o SIGTERM chegar ao processo
+- VM provisória: SuccessExitStatus=143 nas units de coleta e de releitura, para parada pedida (deploy, reboot) não disparar o e-mail de falha
 - janela de reprocessamento do Acelerato: autorizada pelo dono fora do horário de coleta (ex.: 20h às 05h), com aviso de 1 dia útil; a coleta do Acelerato fica parada só durante a janela
 
 VARIÁVEIS (valor literal ou origem; nunca valor de credencial)
@@ -51,7 +55,7 @@ BANCO
 - Papéis e banco criados pelo DBA com deploy/sql (00_papeis_e_banco.sql, 9000_grants.sql); a migração só aplica o schema como dspd_migrador
 - Migration pesada: reprojeções do Acelerato (migração 0040) exigem coleta parada — janela autorizada fora do horário de coleta, aviso de 1 dia útil, combinada com o DBA
 - Arquivos: nenhum
-- One-shot: preparo (referências, reprojeções, critérios) hoje encadeado em vm-preparar; ainda não separado em comandos únicos
+- One-shot: preparo (referências, reprojeções, critérios) hoje encadeado em vm-preparar; o lote 3 separa em migrar (por versão) e preparar-versao (uma vez por release), ainda não na develop
 - ref-sync-sle: roda no preparo de cada versão, junto das referências do BusinessMap (depois do ref-sync-businessmap, antes do ref-sync-ac), e não no cron semanal: o prazo só muda com o JSON da imagem (docs/architecture/110-ref-sync-sle.md); sem credencial de fonte, papel dspd_ref; comando "node --import tsx src/entradas/ref-sync-sle.ts"
 
 EXPOSIÇÃO
@@ -75,7 +79,7 @@ PENDÊNCIAS
 - Imagem do back-end ainda executa TypeScript por tsx, sem HEALTHCHECK e com base sem digest (lote 5)
 - nginx do front com upstream fixo e como root: lote 5 troca por API_UPSTREAM e porta 8080 sem root; confirmar na imagem publicada
 - vm-preparar ainda encadeia migração, referências e reprojeções, com trava manual DSPD_BACKUP_CONFIRMADO (lote 3)
-- Agregador das referências e contrato dos jobs (idempotência, SIGTERM, saída diferente de zero) por provar (lote 3)
+- ref-sync-tudo, preparar-versao e contrato dos jobs (idempotência, SIGTERM com 143, trava ocupada = 3) por chegar à develop e provar (lote 3, K-423)
 - .env.example ainda sem PORT, HOST, WORKER_*, DB_* e variável do PEM (lote 1, em review)
 - Pacotes da biblioteca e o front-end em repositório separado ainda sem publicar nem subir
 - Imagem ainda em tsx declarada como pendência no chamado (decisão do dono); a ficha atualiza os comandos quando o lote 5 compilar
