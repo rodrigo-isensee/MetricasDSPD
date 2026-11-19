@@ -261,6 +261,7 @@
 - E2.248 (tech-lead): review do K-421.
 - E2.249 (devops-engineer): volta do K-421: postgres fora do compose de produção, receita A sem caminho falso para a VM, ps com -f, espera da coleta em curso.
 - E2.250 (tech-lead): delta do review do K-421.
+- E2.251 (node-backend): T15 com a data do critério em 2026-11-19 (P-110-33), sem marcação nos gráficos.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -333,6 +334,7 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 ORDEM DO DONO (2026-11-18 22:10): O-110-34: paralelismo máximo dentro do teto da máquina (uma suíte completa por vez continua; portões e revisões só leitura em paralelo). → "continue com o maximo de paralelismo"
 ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao backlog anterior à migração para o GitLab (pedidos e cartões que estavam em andamento ou na fila antes do 110), além da fila antiga e do porte das entregas para o front. → "depois retorne ao backlog de antes de migrarmos pro gitlab"
 PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com o marco zero; é métrica nova, sem antes e depois para comparar. → "A métrica nova de tamanho das sprints (T15) foi aprovada com data de critério 17/11, antes do marco zero de 19/11. Ela deve começar a contar a partir do marco zero (19/11, sem marcação extra nos gráficos) ou a partir do dia em que entrar no sistema (com marcação nos gráficos)?"
+DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprints) conta a partir de 19/11, junto com o marco zero, sem marcação extra nos gráficos (recomendação do Jarvis). → "A" · atributos: confere=seguro; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -918,3 +920,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 05:57: E2.249: volta do K-421 sem commit (compose de produção sem postgres no texto; receita A só no Compose local, apontando a seção 7 do runbook da VM; ps com -f e COMPOSE_ENV_FILES; espera da coleta em curso com systemctl is-active); parecer de devops com o head certo; forge-check docs rc 0. fila578: commit; delta do review depois.
 - 2026-11-19 05:58: brief selado docs/briefs/110-ship-to-production-tech-lead-80.md bd34cec5461b2ff673eb55e472f4ea720a50372ccf84cbb166af709190ec5f1a
 - 2026-11-19 05:59: E2.250: delta do review do K-421 aprovado no b599c695 (A1 a A4 resolvidos; a espera pela coleta do BusinessMap basta porque a trava é por fonte). fila579: merge e promoção do back.
+- 2026-11-19 06:13: brief selado docs/briefs/110-ship-to-production-node-backend-58.md 870a560b4b342dcfde01aec0a78fa686dc0d9fa5abc30d94eaaa314d7223846c
