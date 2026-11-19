@@ -301,6 +301,7 @@
 - E2.288 (tech-lead): lista do que falta para Acelerato, operacional e Apontamento ficarem redondos (ordem do dono de 19/11 09:21).
 - E2.289 (react-frontend): volta do Expandir pela P-110-41 (botão do cartão inteiro fica, gráficos grandes abrem recolhidos).
 - E2.290 (software-architect): consulta das colunas do Acelerato (P-110-46), conferência dos campos do BusinessMap (P-110-47) e opções do O22 (P-110-49).
+- E2.291 (node-backend): K-342, os 6 setores fechados no código (P-110-50).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1087,3 +1088,4 @@ DECISÃO DO DONO (2026-11-19 09:39): P-110-50 (Q8 da E2.288, K-342): fechar a li
 - 2026-11-19 09:28: Front no ar: o merge do !21 na homolog do front (e391d646) gerou o pipeline 192162 de push, build e deploy success às 09:27; bundle index-BO_NO3J4.js no ar (antes o de 18/11). Push na homolog voltou a gerar pipeline; disparo pela API é recusado pelas workflow:rules (HTTP 400), então a publicação é a do push da promoção.
 - 2026-11-19 09:40: brief selado docs/briefs/110-ship-to-production-software-architect-23.md b52f5c842a2976a2b59f532d42bae31ca43f44cf1ee246661b013d52dd986436
 - 2026-11-19 09:40: brief selado docs/briefs/110-ship-to-production-software-architect-23.md 7eff28f21dd792af99ead79b3e3530853fe7df8d2d4f44af322f560fa562ce72
+- 2026-11-19 09:41: brief selado docs/briefs/110-ship-to-production-node-backend-67.md 1dd93693fc25ecf0c3132f84c176ab9c25a8517b6af7c15be3f92aadc327ecf6
