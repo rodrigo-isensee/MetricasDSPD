@@ -334,6 +334,7 @@
 - E2.321 (node-backend): Visão geral com dado real (P-110-52).
 - E2.322 (react-frontend): fecho do front das equipes com o tipo do contrato 0.3.0.
 - E2.323 (node-backend): volta da Visão geral real (eslint do pre-push e documentos gerados).
+- E2.324 (ux-designer): termos e percentis autoexplicativos nos gráficos e na aba de explicação (pedido do dono de 19/11 14:16).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1187,3 +1188,6 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 14:09: 098 E1.24 (node-backend): só a equipe 103 divergia (origem PROJETO NOVA ERA com espaço final); tipo e organizações já idênticos; erro fora-do-recorte passa a citar a coluna sem valor; equipes 27, 261, 342 e 343 do recorte sem chamado na consulta ficam; testes 34, 19 e 17, tsc e eslint rc 0. Commit pedido (fila653).
 - 2026-11-19 14:09: E2.321 (node-backend): Visão geral com dado real nas partes reais (Operacional O2, O1, BLOQUEADOS, O10, O12; Tático T2, T4, T9; Sustentação S2, S1, S2_P1; EI_FL1 e EI_SUST); Estratégico, FL2 e FL3 saem em semDadoReal sem número; O1 sem limite vira sem-meta; contrato com campo opcional semDadoReal; pronto do server rc 0, cobertura 100%. Pendências: docs:gerar (snapshots e docs/contratos), metricas.md, versão dos pacotes, front tratar a ausência do Estratégico e o semDadoReal, e o S1 da Visão geral sem o portão de escala_p (regra). Commit pedido (fila654).
 - 2026-11-19 14:11: brief selado docs/briefs/110-ship-to-production-node-backend-77.md 27b2d4fb6a1a2ddfa76bbf4cb745dafdf2ea25130dd45353cb0a388d4e84d7ca
+- 2026-11-19 14:16: 098 rótulos aprovados (review E1.25 com A1 e A2 recomendados; QA E1.26). Risco do review: o ac:ref-sync de hoje gravou a linha da 103 com vigente_de 2026-11-19 e o planejarDominio recusa fechar vigência no mesmo dia (dominio-acelerato.ts:139-141), então o ref-sync com o rótulo corrigido só passa a partir de 20/11; até lá a coleta do Acelerato na homologação segue parando no fora-do-recorte. Pergunta ao dono. Merge pedido (fila656).
+- 2026-11-19 14:16: PEDIDO DO DONO (14:16): estou vendo vários P85, P90 sem explicação nos gráficos do que é, nem na aba de explicação. O sistema tem que ser autoexplicativo. E2.324 ao ux-designer.
+- 2026-11-19 14:16: brief selado docs/briefs/110-ship-to-production-ux-designer-6.md a9be42eb0859698fe3971efc03bd0a88d495bd978b3ddff7a8932a7b9e8e7fcf
