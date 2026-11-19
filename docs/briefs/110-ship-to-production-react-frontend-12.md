@@ -1,7 +1,7 @@
 Agente destino: forge:react-frontend
 Pedido: 110-ship-to-production
 Tipo: codigo
-Branch: docs/110-bl6-docs   Base: develop   Base-sha: d6b64938bd2c9b52e734432ce198a1215f6154f4
+Branch: fix/110-bl5-diag-trava   Base: develop   Base-sha: d6b64938bd2c9b52e734432ce198a1215f6154f4
 Etapa: codigo   Cobre: E2.286
 
 ## Objetivo
@@ -17,7 +17,7 @@ Portar ao front do GitDev a tela do K-215 (lista longa do recorte da sustentaç�
 - docs/pedidos/110-ship-to-production.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
 
 ## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
-- decisões: pedido 110-ship-to-production até 8b8fe39eddb2da1dd2793d40626e9b087255b64a813ff0287fd39b1d3e4ef077 (42 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/110-ship-to-production.md; valem todas, leia-as nas fontes)
+- decisões: pedido 110-ship-to-production até 8b8fe39eddb2da1dd2793d40626e9b087255b64a813ff0287fd39b1d3e4ef077 (44 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/110-ship-to-production.md; valem todas, leia-as nas fontes)
 - ADRs citadas no pedido (valem como as decisões): ADR 0011, ADR 0034, ADR 0023, ADR 0020, ADR 0018, ADR 0003, ADR 0030, ADR 0035, ADR 0033
 - Erro recorrente (30 dias): escopo em 7 · evita: cada item do Entregar cita a etapa `(E<n>)` do pedido; só corta com a marca de corte (R-BRIEF, R-DECISAO)
 - Erro recorrente (30 dias): base em 5 · evita: gere o brief de novo com `--branch`, para o Base-sha real (BRIEF-BASE-ATUAL)

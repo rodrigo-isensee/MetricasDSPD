@@ -1060,3 +1060,8 @@ DECISÃO DO DONO (2026-11-19 09:17): P-110-42: MR sem pipeline criado (desde 08:
 - 2026-11-19 09:10: brief selado docs/briefs/110-ship-to-production-react-frontend-11.md d177151ec04c23b0f52b906d9bd91d36eca5e8141e52dcca7bcd814e6ed5c9b4
 - 2026-11-19 09:14: brief selado docs/briefs/110-ship-to-production-software-architect-22.md b55158b6e11d1ff2f053e84c4322824b49893fbf5b8c4cd683c64f4ded6f1def
 - 2026-11-19 09:17: brief selado docs/briefs/110-ship-to-production-react-frontend-12.md 5c9190b19ba2e1f0857d9eb9bb9cc0270f59ac0a011d70184b7632c3dab42660
+- 2026-11-19 09:17: brief selado docs/briefs/110-ship-to-production-react-frontend-12.md 06408b9b97019a742736d568a5104d5d489582f9c8b0427ce163fd0fe025f9d9
+- 2026-11-19 09:17: brief selado docs/briefs/110-ship-to-production-react-frontend-12.md f4e59dc6a937a288e504b8000719030d60fb85392329d35b45577f881815a071
+- 2026-11-19 09:19: E2.286 (react-frontend): tela do K-215 portada ao front (6 arquivos de web e e2e, conflito em VisaoSustentacao.tsx resolvido com RecorteSustentacao e texto de reserva igual ao atual); testes trazidos sem rodar; depende do contrato com recorte. Versões dos pacotes a coordenar no review: 0.3.0 da correção das equipes, depois o K-215 do back (campo recorte) e o lote 3 do backlog. Commit pedido (fila621).
+- 2026-11-19 09:19: E2.287 (software-architect): volta do lote 1 feita (migração sem número fixo, análise 109 trazida, ADR 0035 proposta adiada pela P-110-38, A4 aplicado). Commit pedido (fila620).
+- 2026-11-19 09:19: fila606: MR !20 do front (lock 0.2.0) mesclado na develop do front (1f95c04, sem pipeline, P-110-42), pronto rc 0 e e2e 96; promoção e publicação em curso.
