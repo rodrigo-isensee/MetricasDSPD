@@ -357,6 +357,7 @@
 - E2.344 (ux-designer): delta da UX dos termos.
 - E2.345 (qa-engineer): QA dos termos autoexplicativos.
 - E2.346 (react-frontend): teste da faixa parcial da Visão geral (A1 do delta do QA).
+- E2.347 (tech-lead): plano da 0.4.0 e da Visão geral no back e no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1262,3 +1263,6 @@ DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização 
 - 2026-11-19 15:44: E2.344 delta da UX dos termos aprovado em 34906eeb (A8 desvio aceito, A10 parcial aceito, A11 recomendado: legenda 'acima do P95' do O3 sem dica). Faltam review E2.343 e QA E2.345.
 - 2026-11-19 15:47: brief selado docs/briefs/110-ship-to-production-react-frontend-24.md 872713969815b2475686527be6a92f9c06e1cc4c50a5d2cb97f95d92d114206b
 - 2026-11-19 15:47: E2.341 delta do QA da Visão geral reprovado só pelo A1: teste da faixa parcial fraco (mutante estado='ok' sobrevive; os alertas da fixture ficam). Código certo; 6 arquivos e mutante (a) ok. E2.346 corrige o teste.
+- 2026-11-19 15:47: brief selado docs/briefs/110-ship-to-production-qa-engineer-58.md bbd2f1e26920a8fa2c3394e09ff00861811799678b41d6e5c0329288f2d1c062
+- 2026-11-19 15:49: E2.343 review dos termos aprovado em 34906eeb (A1 a A4 recomendados; teto H1 excedido, 549 linhas, declarar no PR). Achado do Jarvis: a tela da Visão geral (E2.332, E2.337, E2.339, E2.346) foi feita no web/ do repositório do back; quem publica é o repositório do front (ADR 0034). Precisa ser levada ao front em fix/110-visao-geral-front, com os contratos 0.4.0 publicados (semDadoReal). fila678: worktree.
+- 2026-11-19 15:49: brief selado docs/briefs/110-ship-to-production-tech-lead-105.md c220af4f5723284a2004ca348efe463a4b69e99de1be97df9c6645ca9fd83a10
