@@ -238,6 +238,7 @@
 - E2.225 (qa-engineer): SIS-CONS-06 do e2e do back alinhado ao marco zero da T2.6 (P-110-29), no fim da cadeia do T15.
 - E2.226 (tech-lead): delta do review do K-429.
 - E2.227 (qa-engineer): volta do K-430: test:guardas no pronto do e2e do front.
+- E2.228 (tech-lead): delta do review do K-430 no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -805,3 +806,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 00:28: E2.223: review do K-430 aprovado no 0dbf221e do front (A1 e A2 do K-428 fechados; guarda com 5 testes, 4 de 5 mutantes mortos, o que sobra não muda o resultado; recomendado A1: test:guardas fora do pronto). E2.227 volta curta.
 - 2026-11-19 00:28: E2.226: delta do review do K-429 aprovado no 819c409c (A1 e A2 resolvidos). fila543: merge na fila do back.
 - 2026-11-19 00:29: E2.227: volta do K-430 sem commit (pronto do e2e chama typecheck, guarda e test:guardas); pronto do e2e rc 0 com os 5 testes da guarda. fila544: commit e push; delta do review depois.
+- 2026-11-19 00:29: E2.225: SIS-CONS-06 ajustado ao marco zero sem commit (nenhum aviso de critério nas rotas de 12 meses e de 4 semanas enquanto não houver versão posterior ao marco; checagens de fonte mantidas); tsc rc 0; o caso passou no chromium, rc 0. Atenção: se o dono escolher B para a data do T15 (critério a partir da entrada no sistema), o T15 passa a ter aviso e esse caso precisa aceitar o T15. fila545: commit, push e e2e completo da cadeia.
+- 2026-11-19 00:29: brief selado docs/briefs/110-ship-to-production-tech-lead-75.md b1d38de7b198d386a3f3cfe5525ff0d60e4da8119461e4398d56ac07ddf5c532
