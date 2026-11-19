@@ -25,6 +25,8 @@
     "ac:reprojetar-escala": "tsx src/entradas/reprojetar-escala-ac.ts",
     "ac:criterios": "tsx src/entradas/criterios-ac.ts",
     "vm:preparar": "tsx src/entradas/vm-preparar.ts",
+    "preparar:versao": "tsx src/entradas/preparar-versao.ts",
+    "ref:sync-tudo": "tsx src/entradas/ref-sync-tudo.ts",
     "ref:sync-calendario": "tsx src/entradas/ref-sync-calendario.ts",
     "bm:spike": "tsx src/entradas/spike-businessmap.ts",
     "bm:coleta": "tsx --import ./src/entradas/apm-partida.ts src/entradas/coleta-businessmap.ts",
