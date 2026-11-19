@@ -396,6 +396,7 @@
 - E2.383 (tech-lead): delta do review dos termos depois da redução do pacote.
 - E2.384 (tech-lead): delta do review do resumo.
 - E2.385 (ux-designer): delta da UX do resumo.
+- E2.386 (react-frontend): Expandir, ramo do helpers e Leia junto do T9 recolhido.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1412,3 +1413,5 @@ ORDEM DO DONO (2026-11-19 19:47): Filtro de times (Equipe) do fluxo BusinessMap:
 - 2026-11-19 19:48: E2.385 delta da UX do resumo aprovado em 388ac1b2 (A1 a A9 atendidos; A10 recomendado: 'n=14' solto em SerieMensal.tsx:45). Pergunta ao dono: o que é fluxo ativo no filtro de times (A habilitado no BusinessMap, B com movimento recente).
 - 2026-11-19 19:49: brief selado docs/briefs/110-ship-to-production-qa-engineer-64.md 3d8acaf5caa593a76ef12e5c2988c7e2c39edd0a26c0a479c44bbde8b440c03d
 - 2026-11-19 19:49: E2.384 delta do review do resumo aprovado em 388ac1b2 (A1 e A2 resolvidos; A3 teto 356 no PR; A4 recomendado: prefixo tirado por regex). E2.379 QA do resumo disparado.
+- 2026-11-19 19:54: brief selado docs/briefs/110-ship-to-production-react-frontend-36.md 98a454304ac77e9867ec64a8fda2cfe3b4df620c7537bc57e6879bd116a2d620
+- 2026-11-19 19:54: fila722: Expandir (1c857660) vermelho: 1 ramo em src/test/helpers.tsx e e2e COMP-13 sem os links do Leia junto do T9 (provável: cartão grande recolhido esconde o Leia junto). E2.386 corrige.
