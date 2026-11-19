@@ -298,6 +298,7 @@
 - E2.285 (react-frontend): implementação do E2.284 no front.
 - E2.286 (react-frontend): porte da tela do K-215 ao front do GitDev.
 - E2.287 (software-architect): volta do lote 1 (A1, A2 do review E2.277 e a P-110-38).
+- E2.288 (tech-lead): lista do que falta para Acelerato, operacional e Apontamento ficarem redondos (ordem do dono de 19/11 09:21).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1065,3 +1066,7 @@ DECISÃO DO DONO (2026-11-19 09:17): P-110-42: MR sem pipeline criado (desde 08:
 - 2026-11-19 09:19: E2.286 (react-frontend): tela do K-215 portada ao front (6 arquivos de web e e2e, conflito em VisaoSustentacao.tsx resolvido com RecorteSustentacao e texto de reserva igual ao atual); testes trazidos sem rodar; depende do contrato com recorte. Versões dos pacotes a coordenar no review: 0.3.0 da correção das equipes, depois o K-215 do back (campo recorte) e o lote 3 do backlog. Commit pedido (fila621).
 - 2026-11-19 09:19: E2.287 (software-architect): volta do lote 1 feita (migração sem número fixo, análise 109 trazida, ADR 0035 proposta adiada pela P-110-38, A4 aplicado). Commit pedido (fila620).
 - 2026-11-19 09:19: fila606: MR !20 do front (lock 0.2.0) mesclado na develop do front (1f95c04, sem pipeline, P-110-42), pronto rc 0 e e2e 96; promoção e publicação em curso.
+- 2026-11-19 09:20: ORDEM DO DONO (09:20): as correções são prioridade. fila622: ordem do assistente com front, equipes, A2 do Acelerato, nome no Apontamento e K-215 antes do backlog (lotes 1, 3, 5).
+- 2026-11-19 09:21: ORDEM DO DONO (09:21): deixe tudo redondo das métricas do Acelerato, operacionais e apontamento primeiro. Depois volte para as táticas. E2.288 (tech-lead): levantamento do que falta nas três áreas.
+- 2026-11-19 09:21: brief selado docs/briefs/110-ship-to-production-tech-lead-92.md 8a5401a75d8f4fbabec5c9580bbd6d408c312b46e2d3029850c9316a94b07f25
+- 2026-11-19 09:21: brief selado docs/briefs/110-ship-to-production-tech-lead-92.md 1b15ed0633d4b8426b618c72add30d1e717e0f94d3b8a0dddab46c12cff329b2
