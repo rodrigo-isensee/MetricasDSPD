@@ -197,6 +197,9 @@
 - E2.184 (qa-engineer): QA da F1 no mesmo head.
 - E2.185 (tech-lead): review da F2 depois da volta.
 - E2.186 (qa-engineer): QA da F2 no mesmo head.
+- E2.187 (node-backend): volta da F2: teste do repasse da data aos quatro passos (A1 do QA), uso sem data e erro de spawn com texto fixo (A2 e A1 do review).
+- E2.188 (tech-lead): delta do review da F2 depois da volta.
+- E2.189 (qa-engineer): delta do QA da F2 no mesmo head.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -651,3 +654,11 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:43: brief selado docs/briefs/110-ship-to-production-tech-lead-55.md 01b2f8f1de642f23fc8344d8691af928c37f073087e08ee4ae85d62af07dc85c
 - 2026-11-18 22:43: brief selado docs/briefs/110-ship-to-production-qa-engineer-27.md 8979ec51e467415243e91c10a30c6d71ef09789efe94f08aa904acdf4275abf6
 - 2026-11-18 22:44: E2.181: delta do review dos pacotes aprovado no 717c4e13 (leu 26eb2852..717c4e13, incluindo a volta 1; nenhum export publicado some; A6 recomendado: roteiro do passo 2 confere testing no .tgz). Pacotes aprovados: fila495 commit dos pareceres, pronto, pack com grep de testing, MR e merge na série, sem publicar.
+- 2026-11-18 22:44: E2.184: QA da F1 aprovado no 39755540 (vm-preparar 14 e preparar-versao 5 verdes; mutante da recusa de argumento morre; sem achado). Falta o review da F1.
+- 2026-11-18 22:46: E2.186: QA da F2 reprovado no d3eed95c por A1 bloqueante: falta teste unit do repasse da data aos quatro passos (mutante que não repassa sobrevive; ref-sync-tudo.ts:36). Volta única com o review E2.185 quando ele chegar.
+- 2026-11-18 22:46: E2.183: review da F1 aprovado no 39755540 (59 linhas em src; A2 da F0 resolvido; nenhum chamador passa o 5º argumento; recomendados A1 teste lê a fonte, A2 passo que sai 3 ou 4 vira 1, A3 caminho .ts do passo opcional fora de comandoDoFilho, importa no lote 5). Conflito com o 5b só em migrar.ts: recusa de argumento antes, try/catch da F1 depois. F1 aprovada: fila496 merge depois de F0, F3, F4; 5b traz a develop, resolve e volta aos portões pelo delta.
+- 2026-11-18 22:47: brief selado docs/briefs/110-ship-to-production-node-backend-43.md 145df8c28eded4e73b7021010cabda658595ed19250f147f561c016acfbfc950
+- 2026-11-18 22:48: fila461: K-426 mesclado na develop do front pelo MR !8 (squash), develop do front = cd27660d; pipeline failed sem jobs (P-110-18), pronto do front rc 0. Promoção do front armada. K-426 na develop.
+- 2026-11-18 22:48: E2.185: review da F2 aprovado no d3eed95c (recomendados A1 erro de spawn com pilha do Node, A2 sem teste do uso sem data). Volta única E2.187 com o A1 bloqueante do QA. fila496 armada: F1 depois de F0, F3, F4; 5b traz a develop e resolve o conflito de migrar.ts como o review indicou, sem MR.
+- 2026-11-18 22:48: fila495: pack dos pacotes sem publicar (contratos 30, metricas 251, mock 39 entradas; testing no .tgz de metricas = 0); o merge não foi feito por uma condição que a mensagem não disse; fila497 pergunta qual.
+- 2026-11-18 22:48: Promoção do front develop -> homolog: MR !9 mesclado (e148e992, 2 commits, com o K-426); develop do front mantida em cd27660d. Publicar: pipeline manual do DevOps (aviso ao dono).
