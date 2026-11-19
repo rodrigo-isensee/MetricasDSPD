@@ -285,6 +285,7 @@
 - E2.272 (tech-lead): correções pedidas pelo dono de 12 a 15/11 e se chegaram do GitHub ao GitDev.
 - E2.273 (tech-lead): review da correção urgente do back (equipe pelo nome e setor).
 - E2.274 (qa-engineer): QA da correção urgente do back (equipe pelo nome e setor).
+- E2.275 (node-backend): volta 1 da correção das equipes, pacotes 0.3.0 e changelog (A1 da E2.273).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1014,3 +1015,7 @@ DECISÃO DO DONO (2026-11-19 08:19): P-110-36: nome da pessoa na aba Apontamento
 - 2026-11-19 08:21: brief selado docs/briefs/110-ship-to-production-tech-lead-87.md f877562b721bd083a29533ada077191915957ff32edb5ba9e9a1d876830abdd4
 - 2026-11-19 08:22: brief selado docs/briefs/110-ship-to-production-tech-lead-88.md a1190d3815fa6fb155879c6c58871b4fa716b55a1481e9e55c1cb828d8758af7
 - 2026-11-19 08:22: brief selado docs/briefs/110-ship-to-production-qa-engineer-45.md 94a45d712a23073878df2a33714b5fbd7fb3d0fb368265d26fa0317c2d94f266
+- 2026-11-19 08:28: brief selado docs/briefs/110-ship-to-production-node-backend-64.md c6a8aec2e13aaa1b4037ed0e58ab656bc7c72992d089a9b38284d693e9fb31f4
+- 2026-11-19 08:28: E2.271 (tech-lead): levantamento das correções de 16/11 em diante em docs/engineering/110-correcoes-da-semana.md (24 itens). Não no ar: equipe pelo nome e equipes do setor (só branch), Acelerato com todos os setores e equipes (não começou; lote A2 do 098, coletor.ts:57 só 3 equipes), nome no Apontamento (guarda R7-4 em config.ts:68-70 recusa APONTAMENTO_NOMES=1 com APONTAMENTO_HOSTS; pede revisão das ADRs 0020 e 0018, guarda e segurança). Parcial: .gitignore sem *.pem, *.key, .pgpass, .netrc, .npmrc (106). Risco: front no ar com contratos 0.1.0 strict contra back 0.2.0.
+- 2026-11-19 08:28: E2.273 (tech-lead): review reprovado só pelo A1 (pacotes 0.3.0 e changelog); ordem: back na develop e homolog publica 0.3.0, front fixa 0.3.0, só então produção; lote 3 do backlog passa a 0.4.0. E2.274 (qa-engineer): QA aprovado, mutantes a1, a2, b, c mortos, a3 só morre no pg (teste pg escrito, sem rodar). E2.275 volta disparada.
+- 2026-11-19 08:28: 098 retomado: B1 (feature/098-b1-nomes-times, review e segurança aprovados em 18/11, QA esperava o T8) e A2 (recorte de todos os times) com worktrees pedidas (fila609).
