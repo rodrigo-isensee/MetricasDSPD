@@ -200,6 +200,8 @@
 - E2.187 (node-backend): volta da F2: teste do repasse da data aos quatro passos (A1 do QA), uso sem data e erro de spawn com texto fixo (A2 e A1 do review).
 - E2.188 (tech-lead): delta do review da F2 depois da volta.
 - E2.189 (qa-engineer): delta do QA da F2 no mesmo head.
+- E2.190 (tech-lead): plano de porte do backlog de antes da migração ao GitDev (O-110-35), só leitura: o que já está na develop, o que vai ao repositório do front, deltas entre aprovado e GitDev, conflitos e revalidações.
+- E2.191 (software-architect): K-427, 1º marcador da R7-4 na ADR 0020 diz que a guarda lê APONTAMENTO_HOSTS (A5 da segurança).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -662,3 +664,6 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:48: E2.185: review da F2 aprovado no d3eed95c (recomendados A1 erro de spawn com pilha do Node, A2 sem teste do uso sem data). Volta única E2.187 com o A1 bloqueante do QA. fila496 armada: F1 depois de F0, F3, F4; 5b traz a develop e resolve o conflito de migrar.ts como o review indicou, sem MR.
 - 2026-11-18 22:48: fila495: pack dos pacotes sem publicar (contratos 30, metricas 251, mock 39 entradas; testing no .tgz de metricas = 0); o merge não foi feito por uma condição que a mensagem não disse; fila497 pergunta qual.
 - 2026-11-18 22:48: Promoção do front develop -> homolog: MR !9 mesclado (e148e992, 2 commits, com o K-426); develop do front mantida em cd27660d. Publicar: pipeline manual do DevOps (aviso ao dono).
+- 2026-11-18 22:50: fila497: pacotes sem falha real (o script do assistente leu o grep -c 0 como erro); pareceres commitados 70bb572c, develop trazida ed1b07de; merges agora com trava única: systemd, pacotes, 5a, F0, F3, F4, F1.
+- 2026-11-18 22:50: E2.187: volta da F2 sem commit (principal com costura executar e instalar; teste da data nos quatro passos mata o mutante; uso semanal sem data; erro de spawn com linha fixa); 8 testes, cobertura 100%. fila498: commit, pg e push; deltas E2.188 e E2.189.
+- 2026-11-18 22:55: brief selado docs/briefs/110-ship-to-production-tech-lead-56.md b6766d7048b8977c4d8a84a54bf38302c8a568eaf5856d330fc00ca12bda34bb
