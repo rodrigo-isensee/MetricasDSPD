@@ -455,6 +455,7 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazia porque VISAO_GERAL está fora de METRICAS_ORIGEM_REAL; A ligar agora os resumos que já têm dado real (operacional, tático, sustentação) e mostrar sem dado no resto (recomendado), B deixar para depois → "A" · atributos: confere=rapido; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização só (o próprio fechamento) fica fora do cálculo do tempo até a primeira atualização e é contado numa nota. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 15:56): O22 P3: a carga do passado roda em 1 ou 2 noites logo depois do merge na main, sem a coleta diária nessas janelas. → "A" · atributos: confere=seguro; forge=0.47.9
+DECISÃO DO DONO (2026-11-19 16:08): O22 P4: cards do tipo Bug interno ficam fora da carga do passado do O22. → "A, bug interno nao entra nos indicadores de incidentes do documento que enviei" · atributos: confere=seguro; forge=0.47.9
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
