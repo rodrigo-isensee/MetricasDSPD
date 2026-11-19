@@ -224,6 +224,8 @@
 - E2.211 (tech-lead): review do porte do K-412/K-414/K-415.
 - E2.212 (qa-engineer): QA do porte do K-412/K-414/K-415.
 - E2.213 (ux-designer): revisão de UX da frase da média no cartão do T15.
+- E2.214 (software-architect): decisão técnica da publicação dos pacotes: estável da homolog (ajusta a ADR 0034) ou rc da homolog e estável da main.
+- E2.215 (qa-engineer): K-428, reporter html do Playwright do front sai rc 1 depois de caso verde.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -755,3 +757,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-18 23:53: E2.213: revisão de UX da frase da média no T15 sem achado (média só junto de P50 e P85; abaixo de 20 só a contagem; oQueE do T15 igual ao texto proposto no K-415); o agente não tem shell, o Jarvis conferiu o head 8cde67ab e o forge-check docs não acusa o parecer de UX.
 - 2026-11-18 23:54: E2.211: review do porte do K-412/K-414/K-415 aprovado no 8cde67ab, sem achados (parte portada idêntica ao aprovado; só as 10 linhas novas de A2/A3 diferem; A3 em previsao.tsx:279 só com status ok). Falta o QA E2.212.
 - 2026-11-18 23:55: E2.212: QA do porte do K-412/K-414/K-415 aprovado no 8cde67ab (t15-tamanho-sprints 3, notas 3, catálogo 6 verdes; A1, A2 e A3 do E2.205 fechados; mutante do A3 morre). Aprovado nos três portões. fila527: pareceres; merge logo depois do T15, que espera o dono.
+- 2026-11-19 00:00: brief selado docs/briefs/110-ship-to-production-software-architect-16.md 1929f6014d9bec37e2fd6462f9dec6af810de10596de8391d0039f8716f8d8c9
