@@ -394,6 +394,8 @@
 - E2.381 (react-frontend): termos, pacote inicial acima do orçamento (202 KB de 200).
 - E2.382 (node-backend): K-342, testes pg de setor no lote 2.
 - E2.383 (tech-lead): delta do review dos termos depois da redução do pacote.
+- E2.384 (tech-lead): delta do review do resumo.
+- E2.385 (ux-designer): delta da UX do resumo.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -496,6 +498,7 @@ DECISÃO DO DONO (2026-11-19 18:23): Título do cartão O22 no front: 'Tempo at�
 DECISÃO DO DONO (2026-11-19 18:23): Nos textos da tela, cada prioridade aparece com o nome do processo de incidente (docs/analises/099-proc-sla-incidentes.md:24-28): P1 Crítico, P2 Alto, P3 Médio, P4 Baixo, P5 Planejado / Muito baixo; substitui 'as duas prioridades mais urgentes' (18:18) por 'P1 (Crítico) e P2 (Alto)'. Vale para o resumo em linguagem simples (E2.354) e para as dicas de termos. → "P1,p2,p3 etc tem o nome no documento do processo de incidente." · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 18:42): Q-E8-1: sem-time e nomes antigos de time do Apontamento não vão à memória do fluxo e ficam só no Apontamento, sem aviso na volta ao Operacional. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o dono dispensa a lista de faixas da rede interna e a de proxies, porque o sistema só é visto na rede interna. Como o código exige as duas listas com APONTAMENTO_HOSTS, o Jarvis passa valores fixos que valem para qualquer endereço interno: APONTAMENTO_REDE_INTERNA=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16 (todas as faixas privadas) e APONTAMENTO_PROXIES=10.0.0.0/16 (só para a forma); o perímetro é a própria rede interna. Smokes S-B e S-C e a linha X-Forwarded-For no nginx do front ficam dispensados. → "2- nao precisa o sistema e visto so a rede interna. / 3 tambem nao precisa." · atributos: confere=seguro; forge=0.47.9
+ORDEM DO DONO (2026-11-19 19:47): Filtro de times (Equipe) do fluxo BusinessMap: só os times de workflows ativos. → "uma correcao, nos times so podem aparecer dos fluxos queestao ativos..."
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1403,3 +1406,6 @@ DECISÃO DO DONO (2026-11-19 18:57): Nomes no Apontamento na homologação: o do
 - 2026-11-19 19:40: E2.381: pacote inicial dos termos de 202,19 para 192,16 KB (textos longos em chunk sob demanda por React.lazy, termos-base com a parte curta, imports diretos no lugar do barrel); F8 134,15, F11 132,77 ok; testes de termos e regressão por diretório verdes; tsc, eslint, prettier ok. fila729: commit; depois delta do review (código de produção mudou).
 - 2026-11-19 19:41: E2.382 K-342: causa nos fixtures (quadros fora da lista fechada, descartados por desenho); testes pg passam a usar 27 e 23; 576 testes não-pg e eslint rc 0; pg fica para o lote. fila730: commit e lote 2 de novo (K-342, bl1, vocabulário).
 - 2026-11-19 19:41: brief selado docs/briefs/110-ship-to-production-tech-lead-113.md 02066ec8ce2d02e568582b4bc3fc58695ebcaefa99c6680027aa5cd3fee7b8bf
+- 2026-11-19 19:43: E2.383 delta do review dos termos aprovado em 5a707578 (nenhum texto visível muda; asserções iguais). fila731: pronto, e2e, merge e publicação dos termos.
+- 2026-11-19 19:47: brief selado docs/briefs/110-ship-to-production-tech-lead-114.md 408b3750f40f6867eb675845e2765ba828238565e2a0d8536759dfbfd3191287
+- 2026-11-19 19:47: brief selado docs/briefs/110-ship-to-production-ux-designer-14.md 16c925e37ca087a8ec2c701dd870ce1a7718db1c80263b9a1649c8085fd9dd21
