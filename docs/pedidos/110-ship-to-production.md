@@ -924,3 +924,4 @@ DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprin
 - 2026-11-19 06:13: brief selado docs/briefs/110-ship-to-production-node-backend-58.md 870a560b4b342dcfde01aec0a78fa686dc0d9fa5abc30d94eaaa314d7223846c
 - 2026-11-19 06:15: brief selado docs/briefs/110-ship-to-production-software-architect-18.md 2407d8618885d29b20ad48b7ec4c6dbdec71b12764c3b264737b751391f98e0f
 - 2026-11-19 06:15: fila-gitdev 06:14: K-421 mesclado na develop pelo MR !49 (squash), develop = f83f2af4; pronto rc 0, pg 372 verdes. E2.251: T15 com data 2026-11-19 sem commit, mas a regra do marco (v.data >= marco) faz a versão do dia do marco marcar; E2.252 ao arquiteto para cumprir P-110-33 sem mudar P-110-29.
+- 2026-11-19 06:15: Promoção do back develop -> homolog: MR !50 mesclado (ccea1a00, 2 commits: K-421); develop mantida em f83f2af4.
