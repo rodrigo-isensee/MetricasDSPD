@@ -39,6 +39,8 @@ services:
       PG_MIGRADOR_URL: postgres://dspd_migrador:${DSPD_PWD_MIGRADOR:?defina no .env.homolog}@postgres:5432/metricas
     depends_on:
       postgres: { condition: service_healthy }
+    # A imagem traz HEALTHCHECK de /health/live (porta 3000); a migração não escuta nela.
+    healthcheck: { disable: true }
     restart: "no"
 
   # A api só recebe a credencial dspd_api. Sem PG_WEBHOOK_URL nem segredo: o webhook fica desligado.
@@ -70,6 +72,8 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
     depends_on:
       migrate: { condition: service_completed_successfully }
+    # O worker não escuta a 3000: sem o HEALTHCHECK da imagem (evita falso unhealthy).
+    healthcheck: { disable: true }
     restart: "no"
 
   web:

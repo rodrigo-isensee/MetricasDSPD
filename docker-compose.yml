@@ -35,6 +35,7 @@ services:
       PG_MIGRADOR_URL: postgres://dspd_migrador:${DSPD_PWD_MIGRADOR:-migrador_dev}@postgres:5432/metricas
     depends_on:
       postgres: { condition: service_healthy }
+    healthcheck: { disable: true }
     restart: "no"
 
   # A api só recebe a credencial dspd_api: nunca a do coletor.
@@ -70,6 +71,7 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
     depends_on:
       migrate: { condition: service_completed_successfully }
+    healthcheck: { disable: true }
 
   # Coleta agendada (pedido 061, ADR 0022 item 6 e ADR 0023 §8). Perfil "coleta": não sobe com `up`; o timer do host chama
   # `docker compose run --rm coleta <script> [args]` (deploy/systemd/). Sem porta publicada. É o ÚNICO serviço que recebe a apikey do
@@ -93,6 +95,7 @@ services:
       - ${COLETA_SEGREDOS_DIR:-/etc/metricas-dspd/segredos}:/segredos:ro
     depends_on:
       postgres: { condition: service_healthy }
+    healthcheck: { disable: true }
     restart: "no"
 
   web:

@@ -29,6 +29,8 @@ services:
       DSPD_BACKUP_CONFIRMADO: ${DSPD_BACKUP_CONFIRMADO:-}
     volumes:
       - ${DB_CA_ARQUIVO:?defina DB_CA_ARQUIVO (PEM da CA do banco)}:/segredos-db/ca.pem:ro
+    # A imagem traz HEALTHCHECK de /health/live (porta 3000); a migração não escuta nela.
+    healthcheck: { disable: true }
     restart: "no"
     logging: *log
 
@@ -76,6 +78,8 @@ services:
     volumes:
       - ${COLETA_SEGREDOS_DIR:-/etc/metricas-dspd/segredos}:/segredos:ro
       - ${DB_CA_ARQUIVO:?defina DB_CA_ARQUIVO (PEM da CA do banco)}:/segredos-db/ca.pem:ro
+    # Job que termina e não escuta a 3000: sem o HEALTHCHECK da imagem.
+    healthcheck: { disable: true }
     restart: "no"
     logging: *log
 

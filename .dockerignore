@@ -3,9 +3,9 @@
 **/dist-*
 **/coverage
 .git
-.env
-.env.*
-!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 e2e/test-results
 e2e/playwright-report
 docs/*
@@ -13,3 +13,22 @@ docs/*
 docs/architecture/*
 !docs/architecture/fontes
 .claude
+# Lote 5a (pedido 110): o que o Dockerfile do servidor não copia. web, e2e e tools/{docs-contratos,homolog,spec-check} entram só com o
+# package.json (manifestos do workspace para o --frozen-lockfile); tools/pesquisa fica inteiro (devDependency do server).
+web/*
+!web/package.json
+e2e/*
+!e2e/package.json
+tools/docs-contratos/*
+!tools/docs-contratos/package.json
+tools/homolog/*
+!tools/homolog/package.json
+tools/spec-check/*
+!tools/spec-check/package.json
+packages/*/tests
+.github
+.githooks
+deploy
+scripts
+/*.md
+**/*.log
