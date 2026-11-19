@@ -303,6 +303,18 @@
 - E2.290 (software-architect): consulta das colunas do Acelerato (P-110-46), conferência dos campos do BusinessMap (P-110-47) e opções do O22 (P-110-49).
 - E2.291 (node-backend): K-342, os 6 setores fechados no código (P-110-50).
 - E2.292 (qa-engineer): volta do teste pg da correção das equipes (arranjo contra ck_ref_time_workflow_time).
+- E2.293 (tech-lead): review da P-110-36 implementada.
+- E2.294 (qa-engineer): QA da P-110-36 implementada.
+- E2.295 (tech-lead): review do Expandir no front.
+- E2.296 (qa-engineer): QA do Expandir no front.
+- E2.297 (ux-designer): revisão de interface do Expandir.
+- E2.298 (node-backend): comando ac:apoio-colunas (P-110-46).
+- E2.299 (node-backend): O14 no mapa real (P-110-47).
+- E2.300 (node-backend): O22, carga do passado B7c e cartão B8 (decisão de 16/11 do pedido 105).
+- E2.301 (tech-lead): review do K-342.
+- E2.302 (qa-engineer): QA do K-342.
+- E2.303 (tech-lead): review do K-215 no back.
+- E2.304 (qa-engineer): QA do K-215 no back.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1095,3 +1107,12 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 09:49: E2.289 (react-frontend): botão do cartão inteiro fica com nome Recolher/Expandir cartão; cartões grandes (corpo acima de 1000 px: O2, E2, E3, S1, T7, T9) abrem sempre recolhidos, sem memória do navegador; CA-6 e CA-7 reescritos pela P-110-41; suíte do web 1951 testes rc 0, tsc, eslint e prettier rc 0; o Restaurar não conta os grandes. Commit pedido (fila627).
 - 2026-11-19 09:51: brief selado docs/briefs/110-ship-to-production-qa-engineer-47.md 31cfd1e8f684630842ce4ea9b469fc763c8f3da6692128e11aa7756b0ff925df
 - 2026-11-19 09:53: E2.292 (qa-engineer): arranjo do caso pg corrigido (95205 fora sem time); o filtro situacao time do repositorio.ts:38 fica sem caso porque a restrição do banco o torna redundante. O QA viu complementares.test.ts com 2 falhas (O8 e O17 com marcacoesNoPeriodo vazio) rodando sozinho; o Jarvis rodou o mesmo arquivo em urg-equipe-nome e deu 28 de 28 rc 0 (suspeita: dependência de fuso ou data no ambiente do agente; cartão a abrir). Commit e merge pedidos (fila628). A2 do 098 commitado da131a43; review, QA e segurança disparados (098 E1.20 a E1.22). Nomes no Apontamento commitados eac0eb9e.
+- 2026-11-19 09:54: brief selado docs/briefs/110-ship-to-production-tech-lead-93.md 564cedfa498e607c4379ac2d44bce7cbd578e34e209451ecf9d75e74c69faacd
+- 2026-11-19 09:54: brief selado docs/briefs/110-ship-to-production-qa-engineer-48.md 0403470fe781910fd8327f90698efbb6984181695f69bd4f5a8ce1f00adacd4f
+- 2026-11-19 09:57: brief selado docs/briefs/110-ship-to-production-node-backend-68.md 7e610caab5245ad6fb238c4c783156fd4cb91540b03ac11a5ca531138517c957
+- 2026-11-19 09:57: brief selado docs/briefs/110-ship-to-production-node-backend-69.md 656d1d0fcf20d3b3f7567064bcafbf0877d5da6d8deb3033623c43d92adb6f87
+- 2026-11-19 09:57: brief selado docs/briefs/110-ship-to-production-node-backend-70.md 3a718fd16c29e4508ea00ef60bc45d87e8e6bce214d2d28c1bf3a81db60e9f6c
+- 2026-11-19 09:57: brief selado docs/briefs/110-ship-to-production-tech-lead-94.md fc8263faff6befe076814101783b8b07502b21f7990d355be55be0c09c801650
+- 2026-11-19 09:57: brief selado docs/briefs/110-ship-to-production-qa-engineer-49.md f6460980adb4d5700b5c194af9b9a180873291a38f52fe1eec790edc03c69863
+- 2026-11-19 09:58: brief selado docs/briefs/110-ship-to-production-ux-designer-3.md 83d36d7243564d0c63109cc8bfd6b9f84b4e89d9e6df986e5dac6d795a4b5c73
+- 2026-11-19 09:59: 098 A2 aprovado: review E1.20 (A1 e A2 recomendados; desvio do apoio-l9c aceito), QA E1.21 (565 testes, 4 mutantes mortos), segurança E1.22 sem achados; merge pedido depois das equipes (fila629). Operação depois da publicação: ac:ref-sync, criterios-ac e coleta ac --reconhecer-mudanca; P-098-3 aberta (o painel com os times novos só se publica depois de o dono ver a contagem). Disparados: portões do Expandir (E2.295 a E2.297) e E2.298 (ac:apoio-colunas), E2.299 (O14 real), E2.300 (O22 B7c e B8).
