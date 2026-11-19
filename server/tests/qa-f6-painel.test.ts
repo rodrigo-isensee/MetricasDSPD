@@ -55,7 +55,7 @@ function banco(o: OpcoesReal = {}): Respondedor {
     if (x.includes('vw_transicao_canonica')) return cards.flatMap((k) => [tr(k.card_id, null, '1', '2026-09-01T12:00:00Z'), tr(k.card_id, '1', '2', '2026-09-02T12:00:00Z'), tr(k.card_id, '2', '3', '2026-09-03T12:00:00Z')]);
     if (x.includes('FROM r_dspd_bm.ref_coluna c')) return COLUNAS;
     if (x.includes('FROM r_dspd_bm.ref_coluna')) return VERSOES;
-    if (x.includes('FROM r_dspd_bm.ref_time')) return [{ nome: 'Time A' }];
+    if (x.includes('FROM r_dspd_bm.ref_time')) return [{ nome: 'Time A', rotulo: 'Time A', quadro_id: null }];
     if (x.includes('.ctl_coleta')) return [{ coleta_id: '9', finalizado_em: new Date('2026-10-09T12:00:00Z') }];
     if (x.includes('FROM r_dspd_core.ref_versao_criterio v')) return [];
     if (x.includes('FROM r_dspd_core.ref_versao_criterio')) return [{ versao_id: '1' }];

@@ -261,6 +261,10 @@
                               "nome": {
                                 "type": "string",
                                 "minLength": 1
+                              },
+                              "setorId": {
+                                "type": "string",
+                                "minLength": 1
                               }
                             },
                             "required": [
