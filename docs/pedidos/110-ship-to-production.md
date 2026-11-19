@@ -824,3 +824,4 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 01:13: fila534: K-428 mesclado na develop do front pelo MR !13 (squash), develop do front = f3684046; pronto do front rc 0. fila552: o K-417 abortou pela conferência antiga do script do front (o stat final só tinha o seletor e o parecer); fila556 manda aplicar a conferência nova no front e seguir.
 - 2026-11-19 01:13: Promoção do front develop -> homolog: MR !14 mesclado (912e621e, 2 commits, com o K-428); develop do front mantida em f3684046. K-417 e K-430 na próxima.
 - 2026-11-19 01:25: fila-gitdev 01:25: K-406 (backlog anterior) mesclado na develop pelo MR !32 (squash), develop = 51517b2d; pronto rc 0, pg 363 verdes.
+- 2026-11-19 01:31: fila552: K-417 mesclado na develop do front pelo MR !15 (squash), develop do front = 021a1989; pronto do front rc 0.
