@@ -271,6 +271,7 @@
 - E2.258 (tech-lead): delta do review da versão 0.2.0 e do changelog do T15 (A1 da E2.254).
 - E2.259 (tech-lead): review da ADR 0034 ajustada à P-110-34.
 - E2.260 (react-frontend): porte do T15 e de K-412, K-414 e K-415 ao repositório do front, com os pacotes 0.2.0 (P-110-33, P-110-34).
+- E2.261 (agile-coach): retro parcial da manhã de 19/11.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -967,3 +968,5 @@ DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) d
 - 2026-11-19 07:20: fila591 (assistente): porte do T15 no front commitado e enviado, feature/105-t15-front em 33b3ddb1 (outro repositório), sem MR até a publicação dos pacotes 0.2.0.
 - 2026-11-19 07:20: Promoção do back com o T15 pedida ao assistente (fila592).
 - 2026-11-19 07:20: Promoção do back !54 develop para homolog (merge 256fc777, T15 e pacotes 0.2.0); pipeline 192110 failed como nas promoções anteriores; publicação dos pacotes 0.2.0 e do ambiente segue com o DevOps (pipeline manual).
+- 2026-11-19 07:24: brief selado docs/briefs/110-ship-to-production-agile-coach-3.md 9220d3bcfa1355d327f9749d8e142cfb1b92ee83a963d93a8cf6bc4129f993ae
+- 2026-11-19 07:26: E2.261 (agile-coach): retro parcial da manhã gravada em docs/retros/110-parcial-19-11-manha.md (erros M10 a M15; lead time K-421 22 min, ADR 0034 31 min, T15 63 min); forge-check docs rc 0 com frontmatter.
