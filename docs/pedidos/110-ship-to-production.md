@@ -345,6 +345,8 @@
 - E2.332 (react-frontend): front da Visão geral lê semDadoReal (partes sem dado real com o motivo, em vez de sumir).
 - E2.333 (react-frontend): front das equipes, cobertura de ramos a 100% (pronto caiu em 99,93%).
 - E2.334 (tech-lead): delta do review do front das equipes depois da cobertura.
+- E2.335 (ux-designer): revisão de UX dos termos autoexplicativos.
+- E2.336 (ux-designer): revisão de UX da Visão geral com dado real.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1227,3 +1229,5 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 15:15: E2.333: os 4 ramos estavam em BarraFiltros.tsx (plural do anúncio, agora com teste; dois ?? mortos simplificados). 13 arquivos de filtros, tsc, eslint, prettier rc 0. fila668: commit, push e pronto; delta do review no novo head.
 - 2026-11-19 15:17: brief selado docs/briefs/110-ship-to-production-tech-lead-102.md aa9c904fd67983a3284e312c943a39495b4464feb1afad5f2fd4246a35e88ddd
 - 2026-11-19 15:18: E2.334 delta do review do front das equipes aprovado em d03d20b0 (ramos mortos confirmados; A8 recomendado: o anúncio lista as equipes na ordem das opções). fila670: commit do parecer, merge, promoção e publicação.
+- 2026-11-19 15:26: brief selado docs/briefs/110-ship-to-production-ux-designer-7.md ab03f75326c3d88cd13c12fd5efe53217897b8cba3650b2f3b4ff69491693d49
+- 2026-11-19 15:26: brief selado docs/briefs/110-ship-to-production-ux-designer-8.md e3fbf89ab1179c5172c691c15310d1dcda48c33eb8b920577d3c65145bc2d57e
