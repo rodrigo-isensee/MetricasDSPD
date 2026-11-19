@@ -1,7 +1,7 @@
 Agente destino: forge:ux-designer
 Pedido: 110-ship-to-production
 Tipo: codigo
-Branch: docs/110-bl6-docs   Base: develop   Base-sha: d6b64938bd2c9b52e734432ce198a1215f6154f4
+Branch: fix/110-k342-setores-fechados   Base: develop   Base-sha: d6b64938bd2c9b52e734432ce198a1215f6154f4
 Etapa: codigo   Cobre: E2.324
 
 ## Objetivo
