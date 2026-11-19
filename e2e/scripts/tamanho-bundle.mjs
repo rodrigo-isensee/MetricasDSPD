@@ -6,7 +6,8 @@
 // Classificação (nesta ordem):
 //  1. Inicial: arquivos .js ligados ao index.html (script module + modulepreload) e, transitivamente, as importações
 //     ESTÁTICAS entre eles. Importações dinâmicas (`import("./x.js")`) NÃO são iniciais.
-//  2. Gráficos: chunk que contém código do Recharts/d3 (assinaturas) ou cujo nome tem "chart"/"recharts".
+//  2. Gráficos (F8, ADR 0003: Recharts + components/charts): `graficos-<hash>.js` (Recharts/d3, manualChunks do vite.config.ts) e
+//     `charts-<hash>.js` (código de components/charts), a mesma regra de web/scripts/size.mjs (o do pronto). Teto 135 KB (P-110-32 = B).
 //  3. Mock + biblioteca: nome com "mock", "metrics", "metricas" ou "modelo", ou assinatura do gerador (constantes do PRNG/hash).
 //  4. Demais chunks de rota (nome termina em "Page-<hash>") e compartilhados.
 // Se houver `.vite/manifest.json`, o nome lógico dos chunks vem dele (preferido); senão vale o nome do arquivo.
@@ -24,7 +25,7 @@ const opt = (nome, padrao) => {
 const dist = resolve(opt('--dist', join(aqui, '..', '..', 'web', 'dist')));
 const saidaJson = opt('--json', null);
 
-const LIMITE = { F6: 200, F7: 60, F8: 130, F9: 120 }; // KB gzip (ADR 0003)
+const LIMITE = { F6: 200, F7: 60, F8: 135, F9: 120 }; // KB gzip (ADR 0003)
 
 if (!existsSync(join(dist, 'index.html'))) {
   console.error(`Sem build em ${dist}. Rode "pnpm run build" na raiz antes.`);
@@ -36,7 +37,7 @@ const arquivos = (dir) =>
 const todos = arquivos(dist);
 const js = todos.filter((f) => f.endsWith('.js') || f.endsWith('.mjs'));
 const css = todos.filter((f) => f.endsWith('.css'));
-const gz = (buf) => gzipSync(buf, { level: 9 }).length;
+const gz = (buf) => gzipSync(buf).length; // nível padrão do zlib, o mesmo de web/scripts/size.mjs (o pronto)
 const kb = (n) => Math.round((n / 1024) * 100) / 100;
 
 const conteudo = new Map(js.map((f) => [f, readFileSync(join(dist, f), 'utf8')]));
@@ -56,12 +57,11 @@ while (fila.length) {
 }
 const cssInicial = new Set(refs.filter((r) => r.endsWith('.css')).map((r) => basename(r)));
 
-const reGraficos = /recharts|d3-scale|d3-shape|victory-vendor|CartesianGrid|ResponsiveContainer/;
 const reMock = /1831565813|2166136261|mulberry32/; // assinaturas do PRNG/hash do gerador (não use nomes de função: o app os cita em import dinâmico)
 const classificar = (f) => {
   const nome = basename(f);
   if (inicial.has(f)) return 'inicial';
-  if (/chart|recharts/i.test(nome) || reGraficos.test(conteudo.get(f))) return 'graficos';
+  if (/^(graficos|charts)-/.test(nome)) return 'graficos';
   if (/mock|metrics|metricas|modelo/i.test(nome) || reMock.test(conteudo.get(f))) return 'mock';
   if (/Page-[\w-]+\.m?js$/.test(nome)) return 'rota';
   return 'compartilhado';
@@ -82,7 +82,8 @@ const item = (id, nome, valorKB, limite, bloqueia, extra = '') =>
 item('F6', 'Bundle JS inicial (gzip)', soma('inicial'), LIMITE.F6, true);
 for (const l of linhas.filter((x) => x.classe === 'rota')) item('F7', `Chunk de rota ${basename(l.arquivo)}`, l.gzip, LIMITE.F7, false, 'alerta');
 const graficos = linhas.filter((l) => l.classe === 'graficos');
-item('F8', 'Chunk de gráficos (gzip, soma)', soma('graficos'), LIMITE.F8, true, graficos.length ? '' : 'nenhum chunk de gráficos identificado (esperado só quando os painéis existirem)');
+item('F8', 'Chunk de gráficos (gzip, soma)', soma('graficos'), LIMITE.F8, true, graficos.length ? '' : 'nenhum chunk graficos-* no build: a medida não leu nada');
+if (!graficos.length) itens[itens.length - 1].ok = false;
 item('F9', 'Chunk do mock + biblioteca (gzip, soma)', soma('mock'), LIMITE.F9, false, 'tamanho: alerta');
 // F9 bloqueia se mock/biblioteca estiver no inicial
 const mockNoInicial = linhas.filter((l) => l.classe === 'inicial' && reMock.test(conteudo.get(l.arquivo)));

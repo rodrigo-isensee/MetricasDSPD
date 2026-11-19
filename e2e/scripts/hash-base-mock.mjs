@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Hash da base mock (decisão D3 / ADR 0002, passo 1 e 4): antes e depois da extração para pacotes o hash TEM de ser igual.
-// Uso: node scripts/hash-base-mock.mjs --mock <index.ts> [--salvar <arq.json> | --comparar <arq.json>]
-// O gerador (gerarBaseMock e prng.ts) não vive neste repositório, vem do back-end: `--mock` é obrigatório.
+// Uso: node scripts/hash-base-mock.mjs [--mock <index.(ts|js)>] [--salvar <arq.json> | --comparar <arq.json>]
+// O gerador vem do pacote publicado @metricas-dspd/mock (web/node_modules, dist/index.js e prng.js); sem `--mock`, é ele que vale.
 // Carrega o TypeScript com o Vite de web/ (mesmos aliases do app), sem escrever nada em web/.
 // O hash usa EXATAMENTE a função do teste de determinismo (`hashJson` de prng.ts): FNV-1a de JSON.stringify.
 // Também imprime o hash por domínio (BM e AC), para localizar de onde veio uma divergência.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,12 +15,13 @@ const raiz = resolve(aqui, '..', '..');
 const args = process.argv.slice(2);
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 
-if (!opt('--mock')) {
-  console.error('Informe --mock <index.ts do gerador>: ele não vive neste repositório.');
+const doPacote = join(raiz, 'web', 'node_modules', '@metricas-dspd', 'mock', 'dist', 'index.js');
+if (!opt('--mock') && !existsSync(doPacote)) {
+  console.error('Pacote @metricas-dspd/mock não encontrado em web/node_modules (rode pnpm install) e --mock não informado.');
   process.exit(2);
 }
-const mockIndex = resolve(opt('--mock'));
-const prngPath = join(dirname(mockIndex), 'prng.ts');
+const mockIndex = opt('--mock') ? resolve(opt('--mock')) : realpathSync(doPacote);
+const prngPath = join(dirname(mockIndex), mockIndex.endsWith('.js') ? 'prng.js' : 'prng.ts');
 
 // o Vite vem de web/ (ou da raiz, com hoisting)
 const requireDe = (base) => createRequire(pathToFileURL(join(base, 'package.json')));
