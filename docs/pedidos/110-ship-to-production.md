@@ -186,6 +186,10 @@
 - E2.173 (tech-lead): delta do review do lote 5a (0dfb92cc..90fc539d).
 - E2.174 (security-engineer): delta da segurança do lote 5a no mesmo head.
 - E2.175 (node-backend): volta única do lote 5b: server.md em dia, DIR_MIGRACOES vazio como ausente, tsconfig de build estendendo o do server, *.tgz no .gitignore, testing.ts fora do build da imagem.
+- E2.176 (tech-lead): delta do review da F0 (d2cad49e..8f3b12b0).
+- E2.177 (qa-engineer): delta do QA da F0 no mesmo head.
+- E2.178 (security-engineer): delta da segurança da F0 no mesmo head.
+- E2.179 (devops-engineer): recomendados do lote 5a numa branch nova depois do merge: testes dos pacotes fora do contexto da imagem, comentário do Dockerfile, ecossistema docker no dependabot.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -613,3 +617,10 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 22:30: E2.174: delta da segurança do 5a aprovado no 90fc539d (A1 digest e A2 .env resolvidos); recomendados A3 a regra packages/*/tests não exclui nada (testes estão em packages/*/src/*.test.ts e vitest.config.ts; minha paráfrase no brief da volta errou, vai ao aprendizado), A4 dependabot sem ecossistema docker e comentário do Dockerfile desatualizado. Volta curta do devops depois do delta do review.
 - 2026-11-18 22:30: E2.172: delta do review do systemd aprovado no 748306c8 (A4 resolvido, smoke com A1 e A2; A1 a A3 seguem recomendados). fila486: commit do parecer, MR para a develop e merge na série.
 - 2026-11-18 22:30: E2.173: delta do review do 5a aprovado no 90fc539d (A1 a A4 resolvidos; recomendados A5 comentário LACUNA do Dockerfile, A6 regra de testes dos pacotes não casa). Lote 5a aprovado nos três portões: fila487 commit dos pareceres, MR e merge na série depois do systemd. Os recomendados A3/A4 da segurança e A5/A6 do review vão a uma volta curta do devops numa branch nova depois do merge (E2.176).
+- 2026-11-18 22:31: E2.175: volta do 5b sem commit (server.md com o build compilado, DIR_MIGRACOES vazio como ausente com teste, tsconfig de build estende o do server, *.tgz ignorado, testing.ts fora do build da imagem); testes do migrar 5 verdes, tsc de build rc 0. fila488: commit, build e push; delta do review depois; merge só depois da F1.
+- 2026-11-18 22:31: fila485 item 2: pareceres nas branches (só docs): 5b = 6004a648, F3 = c73afa81, F4 = 478b6eaa. Item 1 (F0) em andamento.
+- 2026-11-18 22:32: 22:32: o assistente religou a fila antiga do GitHub (fila-noite.sh); o push das esperas falhou porque a worktree MetricasDSPD-076 não existe mais. fila489: parar a fila antiga até o fim do 110; levantamento só leitura de quais branches e commits do backlog anterior existem no GitDev, para o plano de porte (O-110-35).
+- 2026-11-18 22:34: fila489: backlog anterior no GitDev: K-406 6b5f5185, K-410 ed0157e9, K-411 402c1636, K-413 07122a10, K-412/414/415 eb3cb753 iguais aos aprovados; T15 no remoto c71aa0db (aprovado era 452ef8b5) e K-416 e951f607 (aprovado 2c769d90): conferir delta; esperas (200f49e8) só local, sem branch no GitDev. Todos os commits aprovados existem localmente. Plano de porte depois do 110 (O-110-35).
+- 2026-11-18 22:34: brief selado docs/briefs/110-ship-to-production-tech-lead-51.md 7305ab1f4eac33c4cb5c925cc050cb11f923bcfa766b7e66c7b36feab33b8703
+- 2026-11-18 22:34: brief selado docs/briefs/110-ship-to-production-qa-engineer-25.md e5421cf13bf39bace79189251127c789bf8f02a16ca74c39bd17233841f56936
+- 2026-11-18 22:34: brief selado docs/briefs/110-ship-to-production-security-engineer-24.md 33434adee2ab7b93de4ccec4dcf6d0e835e0ca3ad62253f18e0356a383e3781a
