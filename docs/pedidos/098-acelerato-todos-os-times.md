@@ -47,6 +47,7 @@
 - E1.32 (tech-lead): review do vocabulário dos times novos.
 - E1.33 (security-engineer): segurança do vocabulário dos times novos.
 - E1.34 (qa-engineer): QA do vocabulário dos times novos.
+- E1.35 (software-architect): A1 documentos: ADR 0031, support-team, linguagem ubíqua e acelerato-listas.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -140,3 +141,5 @@ DECISÃO DO DONO (2026-11-19 17:23): Regra de incidente do Acelerato, do dono (1
 - 2026-11-19 17:21: E1.31 vocabulário parte 2: 22 etapas novas (Q1 trabalho, entrada, fim; Q2 esperas não decididas; Em Analise), totalizadores com fila inicial, finais e não decididas; critério 098:vocabulario-etapas-times-novos (S1, S9, EI_SUST); pronto de metricas 1525 e server 2801 rc 0. Inclusão das variantes HML/Produção e de 4 etapas do §2.2 E1 como 'parecidas' (decisão do autor, a confirmar com o dono). 7 etapas do histórico sem família ficam nulas e contadas (Deploy Homologação, Em Análise Comissão de TI, Em Concepção, Em Execução, Execução Operações TI, Projeto em Planejamento, Sem Gatilho).
 - 2026-11-19 17:24: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-7.md 72e0901f0e34690dc8f807738d03ffa55f66fabd543240a9a4f7dc98ad08c179
 - 2026-11-19 17:24: brief selado docs/briefs/098-acelerato-todos-os-times-security-engineer-4.md a12c12cab15b5bea2946f64c89ffa9f9065e69cb5eaf290d9f81c58fb40a863c
+- 2026-11-19 17:26: E1.33 segurança do vocabulário aprovada em 409cca1b, sem achados (nenhum valor é pessoa, e-mail ou cliente; allow-list igual; sem credencial).
+- 2026-11-19 17:31: brief selado docs/briefs/098-acelerato-todos-os-times-software-architect-7.md 97cd3cd479a13a2bce40dbf33d4a8d976ad254a11b43b7e705a038d19d162c6b
