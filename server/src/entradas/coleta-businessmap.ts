@@ -8,6 +8,7 @@ import { carregarConfigColetaBusinessMap } from '../plataforma/config.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
 import { criarPool } from '../plataforma/db/pool.js';
 import { ErroBusinessMap, criarClienteHttp } from '../plataforma/http.js';
+import { CODIGO, instalarSinais } from '../plataforma/job.js';
 import { opcoesLog } from '../plataforma/log.js';
 
 // Entrada do `pnpm --filter @metricas-dspd/server run bm:coleta carga-inicial|incremental` (F3, K-182): manual, sem registro na
@@ -33,6 +34,8 @@ try {
   const avisar = (msg: string, ctx: { aplicacao: string; erro: string }): void => log.warn(ctx, msg);
   poolColetor = criarPool(cfg.PG_COLETOR_URL, { statementTimeoutMs: 60_000, log: avisar });
   poolRef = criarPool(cfg.PG_REF_URL, { statementTimeoutMs: 60_000, max: 2, log: avisar });
+  // Contrato de job (pedido 110, F3): no SIGTERM só fecha os pools (teto de `instalarSinais`) e sai 143; não drena a outbox (fica para a próxima execução).
+  instalarSinais('coleta-businessmap', async () => { drenar = undefined; await Promise.all([poolColetor?.end(), poolRef?.end()]); });
   const cliente = criarClienteHttp(
     { urlBase: cfg.BUSINESSMAP_URL_BASE, apikey: cfg.BUSINESSMAP_APIKEY, limitePorMinuto: cfg.BUSINESSMAP_LIMITE_POR_MINUTO, timeoutMs: cfg.BUSINESSMAP_TIMEOUT_MS, paginaTamanho: cfg.BUSINESSMAP_PAGINA_TAMANHO },
     { log: (e) => log.debug(e, 'businessmap') },
@@ -63,7 +66,8 @@ try {
   const codigo = e instanceof ErroConfiguracao ? categoriaDoErro(e) : e instanceof ErroColetaBm ? e.codigo : e instanceof ErroBusinessMap ? e.tipo : 'erro-interno';
   // `uso` e `trava` trazem texto fixo nosso; o resto sai só como código
   process.stderr.write(`bm:coleta falhou: ${codigo}${e instanceof ErroColetaBm ? ` (${e.message})` : ''}\n`);
-  process.exitCode = e instanceof ErroColetaBm && e.codigo === 'uso' ? 2 : 1;
+  // trava da fonte ocupada sai 3, como o Acelerato (contrato de job)
+  process.exitCode = e instanceof ErroColetaBm && e.codigo === 'uso' ? CODIGO.USO : e instanceof ErroColetaBm && e.codigo === 'trava' ? CODIGO.PARCIAL : CODIGO.ERRO;
 } finally {
   await drenar?.();
   await Promise.all([poolColetor?.end(), poolRef?.end()]);
