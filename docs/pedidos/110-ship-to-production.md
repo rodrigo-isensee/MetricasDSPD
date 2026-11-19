@@ -358,6 +358,7 @@
 - E2.345 (qa-engineer): QA dos termos autoexplicativos.
 - E2.346 (react-frontend): teste da faixa parcial da Visão geral (A1 do delta do QA).
 - E2.347 (tech-lead): plano da 0.4.0 e da Visão geral no back e no front.
+- E2.348 (react-frontend): teste do uso das dicas de previsão (A1 do QA dos termos).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1268,3 +1269,5 @@ DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização 
 - 2026-11-19 15:49: brief selado docs/briefs/110-ship-to-production-tech-lead-105.md c220af4f5723284a2004ca348efe463a4b69e99de1be97df9c6645ca9fd83a10
 - 2026-11-19 15:50: E2.346: teste da faixa parcial agora mata o mutante (rc 1 com estado ok; 24 testes rc 0; typecheck rc 0). fila679: commit dos pareceres e do teste.
 - 2026-11-19 15:52: fila679: fix/110-visao-geral-real em 7bae7991 (deltas de review, QA e UX e o teste da faixa). Aguarda o plano E2.347 para MR.
+- 2026-11-19 15:55: brief selado docs/briefs/110-ship-to-production-react-frontend-25.md 9c405a96ec55f5dd931cf99582625c88ca040942e132fdaedfc716b6116b1e9f
+- 2026-11-19 15:55: E2.345 QA dos termos reprovado só pelo A1: falta teste do uso das dicas de previsão em T6 e E5 (mutante (a) sobrevive); (b), (c), (d) mortos, 8 arquivos rc 0. E2.348 corrige. Pergunta ao dono: P3 do plano do O22 (carga do passado em 1 ou 2 noites sem a coleta diária).
