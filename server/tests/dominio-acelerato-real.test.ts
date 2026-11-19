@@ -90,6 +90,17 @@ describe('E4.42: o arquivo de domínio traz etapa, prioridade e natureza_prefixo
       { codigo: 'SSSC-R-', rotulo: 'requisicao' }, { codigo: 'SSSC-R ', rotulo: 'requisicao' },
     ]);
   });
+  it('rótulos do recorte iguais ao texto da origem (consulta de 2026-11-19), incluindo o espaço final da equipe 103', () => {
+    expect(dominios.tipo_recorte).toEqual([{ codigo: '23', rotulo: 'DSPD - SSSC' }]);
+    expect(dominios.organizacao_recorte).toEqual([
+      { codigo: '3', rotulo: 'UNIFIQUE - DSPD SUSTENTAÇÃO E PEQUENAS MELHORIAS' }, { codigo: '13', rotulo: 'UNIFIQUE - DSPD - INTERNO' },
+    ]);
+    const equipe = (c: string) => dominios.equipe!.find((i) => i.codigo === c)?.rotulo;
+    expect(equipe('103')).toBe('PROJETO NOVA ERA ');
+    expect(equipe('129')).toBe('PROJETO NOVA ERA - FLUIG');
+    expect(equipe('8')).toBe('UNIFIQUE MÓVEL - BTV');
+    expect(equipe('318')).toBe('GOVERNANÇA DE TI');
+  });
   it('recorte (pedido 098, decisão 6): organizações 3 e 13 (a 8 fica fora) e as 20 equipes do tipo 23, sem REMOVER EQUIPE e 00. Geral (P-110-40)', () => {
     expect(dominios.organizacao_recorte!.map((i) => i.codigo)).toEqual(['3', '13']);
     expect(dominios.tipo_recorte!.map((i) => i.codigo)).toEqual(['23']);
