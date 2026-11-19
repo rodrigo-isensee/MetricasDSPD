@@ -3,12 +3,14 @@ import { z } from 'zod'
 /** Datas AAAA-MM-DD (America/Sao_Paulo). */
 const data = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 const opcao = z.object({ id: z.string().min(1), nome: z.string().min(1) }).strict()
+/** Equipe do fluxo: `setorId` = id da opção de setor a que pertence (opcional: ausente quando o quadro não tem setor no dicionário). */
+const opcaoEquipe = opcao.extend({ setorId: z.string().min(1).optional() }).strict()
 const historico = z.object({ inicio: data, fim: data }).strict()
 
 export const opcoesFiltroFluxoSchema = z
   .object({
     dominio: z.literal('businessmap'),
-    equipes: z.array(opcao),
+    equipes: z.array(opcaoEquipe),
     tipos: z.array(opcao),
     sistemas: z.array(opcao),
     /** L10a do 097 (E7): setores sem sobrenome; opcional para a resposta de servidor anterior seguir válida. */

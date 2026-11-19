@@ -5,7 +5,8 @@ import { isoLocal, slug } from '@metricas-dspd/metricas/core';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { marcaDagua, ultimaColetaOk } from '../operacao/index.js';
-import { lerEquipesAC, lerEquipesBM, lerPrioridadesAC, lerTiposBM, lerTimesAtivos, lerInicioAC, lerInicioBM, lerSistemasBM, lerSetoresBM, lerVersaoCriterioVigente } from './repositorio.js';
+import { lerEquipesAC, lerEquipesBM, lerPrioridadesAC, lerTiposBM, lerTimesOpcoes, lerInicioAC, lerInicioBM, lerSistemasBM, lerSetoresBM, lerVersaoCriterioVigente } from './repositorio.js';
+import type { TimeOpcao } from './repositorio.js';
 import type { OpcoesFiltroDto, ReferenciaDto } from './schemas.js';
 
 /** Data civil de hoje em America/Sao_Paulo (o relógio é sempre parâmetro). */
@@ -20,15 +21,17 @@ export async function opcoesFiltro(db: Consultavel, dominio: Dominio, agora: Dat
   if (dominio === 'businessmap') {
     const inicio = await lerInicioBM(db, S);
     const tiposPresentes = new Set(await lerTiposBM(db, S));
+    const setores = await lerSetoresBM(db, S);
     return {
       dominio,
       // F6 do 052: na base real o filtro de equipe lista os times ativos da tabela de times (só filtro; nada compara times).
-      equipes: (opcoes.times === true ? await lerTimesAtivos(db, S) : await lerEquipesBM(db, S)).map((nome) => ({ id: slug(nome), nome })),
+      // E2.269: o id segue o nome gravado no card (slug); o nome mostrado é o legível; `setorId` (= id da opção de setor) deixa o front filtrar equipes do setor.
+      equipes: opcoes.times === true ? equipesDeTimes(await lerTimesOpcoes(db, S), setores) : (await lerEquipesBM(db, S)).map((nome) => ({ id: slug(nome), nome })),
       // L6 do 097 (E4): só as categorias que têm story na base, na ordem de TIPOS_FILTRO ("Incidente" some: nenhuma story cai nele).
       tipos: TIPOS_FILTRO.filter((t) => t !== 'Incidente' && tiposPresentes.has(t)).map((t) => ({ id: TIPO_ID[t], nome: t })),
       sistemas: (await lerSistemasBM(db, S)).map((s) => ({ id: slug(s.id), nome: s.nome })),
       // L10a do 097 (E7): setores do dicionário versionado (nome sem sobrenome), id = slug do nome; 6 quadros no dicionário, o 35 fora até a P-097-10; a lista só existe após o bm:ref-sync.
-      setores: setoresPorSlug(await lerSetoresBM(db, S)),
+      setores: setoresPorSlug(setores),
       historico: { inicio: inicio ?? fim, fim },
     };
   }
@@ -41,6 +44,18 @@ export async function opcoesFiltro(db: Consultavel, dominio: Dominio, agora: Dat
     prioridades: PRIORIDADES.filter((p) => prioridadesPresentes.has(p)).map((p) => ({ id: p.toLowerCase(), nome: p })),
     historico: { inicio: inicio ?? fim, fim },
   };
+}
+
+/** Equipes do filtro (E2.269): id = slug do nome gravado, nome = rótulo legível, `setorId` = slug do setor do quadro (só com quadro mapeado em `setor_quadro`; sem inferência). */
+export function equipesDeTimes(times: TimeOpcao[], setores: { id: string; nome: string }[]): { id: string; nome: string; setorId?: string }[] {
+  const setorDoQuadro = new Map(setores.map((s) => [s.id, slug(s.nome)]));
+  const porId = new Map<string, { id: string; nome: string; setorId?: string }>();
+  for (const t of times) {
+    const id = slug(t.nome);
+    const setorId = t.quadroId === null ? undefined : setorDoQuadro.get(t.quadroId);
+    if (id !== '' && !porId.has(id)) porId.set(id, { id, nome: t.rotulo, ...(setorId !== undefined && setorId !== '' ? { setorId } : {}) });
+  }
+  return [...porId.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 
 /** Setores em ordem alfabética (CA-40); dois quadros com o mesmo nome viram uma opção só (id = slug do nome). */

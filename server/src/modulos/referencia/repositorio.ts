@@ -21,6 +21,28 @@ export async function lerTimesAtivos(db: Consultavel, S: Esquemas = esquemasDoAm
 }
 
 
+/** Time ativo para o filtro: `nome` é a chave gravada em `dim_card.equipe` (o id do filtro nasce dele); `rotulo` é o que o usuário lê; `quadroId` liga ao setor. */
+export type TimeOpcao = { nome: string; rotulo: string; quadroId: string | null };
+
+/**
+ * Times ativos com rótulo legível e quadro (E2.269). A carga inicial gravou 47 times como "Workflow <id>" (provisório, plano 052 F0);
+ * enquanto a correção de nome não entra em `ref_time`, o rótulo vem do nome do workflow lido do BusinessMap (`ref_workflow.nome`).
+ * O quadro vem de `ref_time_workflow` (vigente, situação time). Sem nome melhor, o rótulo segue o do time. Nenhuma coluna de pessoa.
+ */
+export async function lerTimesOpcoes(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<TimeOpcao[]> {
+  const r = await db.query<{ nome: string; rotulo: string; quadro_id: string | null }>(
+    `SELECT DISTINCT ON (t.nome) t.nome,
+            CASE WHEN t.nome ~ '^Workflow [0-9]+$' THEN COALESCE(NULLIF(btrim(w.nome), ''), t.nome) ELSE t.nome END AS rotulo,
+            tw.quadro_id
+     FROM ${S.bm}.ref_time t
+     LEFT JOIN ${S.bm}.ref_time_workflow tw ON tw.time_id = t.time_id AND tw.vigente_ate IS NULL AND tw.situacao = 'time'
+     LEFT JOIN ${S.bm}.ref_workflow w ON w.quadro_id = tw.quadro_id AND w.workflow_id = tw.workflow_id AND w.vigente_ate IS NULL
+     WHERE t.vigente_ate IS NULL AND t.ativo = true
+     ORDER BY t.nome, tw.workflow_id`);
+  return r.rows.map((x) => ({ nome: x.nome, rotulo: x.rotulo, quadroId: x.quadro_id }));
+}
+
+
 /** Sistemas vigentes do domínio `sistema` da referência do BusinessMap (código -> rótulo). */
 export async function lerSistemasBM(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<OpcaoLinha[]> {
   const r = await db.query<{ codigo: string; rotulo: string }>(
