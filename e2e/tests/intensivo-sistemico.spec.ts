@@ -55,7 +55,7 @@ const codigos = (page: Page): Promise<string[]> =>
 test.describe('SIS-CONS consistência entre painéis, catálogo e exportação', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('SIS-CONS-01 catálogo: cada uma das 66 linhas leva a um cartão existente, com o mesmo código, nome e fonte', async ({ page }) => {
+  test('SIS-CONS-01 catálogo: cada uma das 67 linhas leva a um cartão existente, com o mesmo código, nome e fonte', async ({ page }) => {
     test.setTimeout(400_000);
     await page.goto('/metricas');
     const linhas = page.locator('[data-testid="tabela-catalogo"] tbody tr, table tbody tr');
@@ -67,7 +67,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
         return { codigo: td[0] ?? '', nome: td[1] ?? '', painel: td[2] ?? '', fonte: td[4] ?? '', gran: td[5] ?? '', href: a?.getAttribute('href') ?? '' };
       }),
     );
-    expect(dados).toHaveLength(66);
+    expect(dados).toHaveLength(67);
     const problemas: string[] = [];
     for (const d of dados) {
       await page.goto(d.href);
@@ -213,12 +213,15 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
     expect(problemas).toEqual([]);
   });
 
-  test('SIS-CONS-06 mudança de critério (T2.6): aviso só nos cartões afetados e só com a data da própria fonte', async ({ page }) => {
+  test('SIS-CONS-06 mudança de critério (T2.6): sem aviso antes do marco zero; depois dele, só nos cartões afetados e só com a data da própria fonte', async ({ page }) => {
     test.setTimeout(300_000);
     const FLUXO = new Set(['O7', 'O9', 'O10', 'T1', 'EI-FL1', 'EI-FL2', 'EI-FL3']);
     const SUST = new Set(['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'EI-SUST']);
     const problemas: string[] = [];
-    const comAviso = new Set<string>();
+    // Marco zero (P-110-29 = A): versões de critério anteriores a MARCO_ZERO_CRITERIO (2026-11-19, packages/metricas/src/core/criterios.ts)
+    // não marcam os gráficos; as mudanças de 02/03/2026 e 01/06/2026 são anteriores a ele. Enquanto não houver versão posterior ao marco,
+    // nenhum cartão traz aviso. As checagens de fonte abaixo valem para quando houver aviso (BusinessMap só com critério do BusinessMap,
+    // Acelerato só do Acelerato).
     for (const rota of ['/operacional?cadencia=semanal&periodo=12m', '/tatico?periodo=12m', '/estrategico?periodo=12m', '/operacional?cadencia=sustentacao&sust_periodo=12m', '/espera-invisivel?periodo=12m&sust_periodo=12m']) {
       await page.goto(rota);
       await prontos(page);
@@ -227,7 +230,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
         const avisos = page.getByTestId(`metrica-${c}`).getByTestId('aviso-criterio');
         const n = await avisos.count();
         if (n === 0) continue;
-        comAviso.add(c);
+        problemas.push(`${rota} ${c}: aviso de critério sem versão posterior ao marco zero`);
         const t = (await avisos.allInnerTexts()).join(' ');
         if (c === 'PV1') { if (/02\/03\/2026|01\/06\/2026/.test(t)) problemas.push(`${rota} PV1: pesquisa com critério do BusinessMap ou do Acelerato`); continue; }
         if (!FLUXO.has(c) && !SUST.has(c)) problemas.push(`${rota} ${c}: aviso de critério em métrica não afetada`);
@@ -235,9 +238,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
         if (SUST.has(c) && /02\/03\/2026/.test(t)) problemas.push(`${rota} ${c}: métrica do Acelerato com critério do BusinessMap`);
       }
     }
-    // Em 12 meses toda série afetada atravessa a mudança: a marcação tem de aparecer.
-    for (const c of [...FLUXO, ...SUST]) if (!comAviso.has(c)) problemas.push(`${c}: afetada pela mudança de critério e sem aviso em 12 meses`);
-    // Em 4 semanas nenhuma série nem janela de 12 semanas cruza março ou junho: nenhum aviso.
+    // Em 4 semanas também não há aviso (nenhuma versão posterior ao marco).
     for (const rota of ['/operacional?cadencia=semanal&periodo=4s', '/tatico?periodo=4s', '/operacional?cadencia=sustentacao&sust_periodo=4s']) {
       await page.goto(rota);
       await prontos(page);

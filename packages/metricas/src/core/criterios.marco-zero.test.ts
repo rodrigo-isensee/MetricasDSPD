@@ -3,7 +3,8 @@ import type { VersaoCriterio } from '@metricas-dspd/contratos'
 
 // Módulo real: o setup global troca o marco por "sem marco" só para os testes legados de cálculo.
 const real = await vi.importActual<typeof import('./criterios')>('./criterios')
-const { MARCO_ZERO_CRITERIO, marcacoesNoPeriodo, criteriosDe } = real
+const { MARCO_ZERO_CRITERIO, VERSAO_CRITERIO_T15_TAMANHO_SPRINT, marcacoesNoPeriodo, criteriosDe } =
+  real
 
 const v = (id: string, data: string): VersaoCriterio => ({
   id,
@@ -46,5 +47,19 @@ describe('marco zero da T2.6 (P-110-29 = A)', () => {
     ])
     expect(c.serie.map((m) => m.id)).toEqual(['marco', 'nova'])
     expect(c.janela.map((m) => m.id)).toEqual(['marco', 'nova'])
+  })
+
+  it('a T15 de 19/11 faz parte do marco zero e não marca (P-110-33)', () => {
+    expect(VERSAO_CRITERIO_T15_TAMANHO_SPRINT.data).toBe('2026-11-19')
+    expect(marcacoesNoPeriodo('T15', periodo, [])).toEqual([])
+    expect(marcacoesNoPeriodo('T15', periodo, [VERSAO_CRITERIO_T15_TAMANHO_SPRINT])).toEqual([])
+  })
+
+  it('versão de fixture de 19/11 de outra métrica marca; a de 20/11 também', () => {
+    const ids = marcacoesNoPeriodo('O9', periodo, [
+      v('de-20', '2026-11-20'),
+      v('de-19', '2026-11-19'),
+    ]).map((m) => m.id)
+    expect(ids).toEqual(['de-19', 'de-20'])
   })
 })

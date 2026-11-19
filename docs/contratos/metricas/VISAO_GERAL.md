@@ -158,6 +158,7 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
                     "T12",
                     "T13",
                     "T14",
+                    "T15",
                     "E1",
                     "E2",
                     "E3",
