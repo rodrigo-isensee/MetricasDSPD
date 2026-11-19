@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { MINIMO_AMOSTRA, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
 import { AmostraInsuficiente, SemPrioridade, SeletorLocal, TabelaDados } from '@/components/ui'
+import { LegendaPrevisao } from '@/components/ui/LegendaPrevisao'
 import { useMetrica } from '@/data'
 import {
   fmtData,
@@ -65,14 +66,15 @@ export function CartaoT6({ filtros }: P) {
                 <AmostraInsuficiente n={atual.n} codigo="T6" oQue="A previsão" />
               ) : (
                 <>
+                  <LegendaPrevisao />
                   <TabelaDados
                     codigo="T6-termino"
                     legenda={`Quando terminam N itens de prioridade ${atual.classe} (P50, P85 e P95)`}
                     colunas={[
                       { chave: 'n', titulo: 'Itens a terminar' },
-                      { chave: 'p50', titulo: 'P50', alinhar: 'direita' },
-                      { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
-                      { chave: 'p95', titulo: 'P95', alinhar: 'direita' },
+                      { chave: 'p50', titulo: 'P50', termo: 'prev-p50', alinhar: 'direita' },
+                      { chave: 'p85', titulo: 'P85', termo: 'prev-p85', alinhar: 'direita' },
+                      { chave: 'p95', titulo: 'P95', termo: 'prev-p95', alinhar: 'direita' },
                     ]}
                     linhas={atual.termino.map((t) => {
                       const v = t.previsao.status === 'ok' ? t.previsao.valor : undefined
@@ -86,9 +88,9 @@ export function CartaoT6({ filtros }: P) {
                     legenda={`Quantos itens de prioridade ${atual.classe} cabem em N semanas (P50, P85 e P95)`}
                     colunas={[
                       { chave: 's', titulo: 'Semanas disponíveis' },
-                      { chave: 'p50', titulo: 'P50', alinhar: 'direita' },
-                      { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
-                      { chave: 'p95', titulo: 'P95', alinhar: 'direita' },
+                      { chave: 'p50', titulo: 'P50', termo: 'prev-itens-p50', alinhar: 'direita' },
+                      { chave: 'p85', titulo: 'P85', termo: 'prev-itens-p85', alinhar: 'direita' },
+                      { chave: 'p95', titulo: 'P95', termo: 'prev-itens-p95', alinhar: 'direita' },
                     ]}
                     linhas={atual.itens.map((t) => {
                       const v = t.previsao.status === 'ok' ? t.previsao.valor : undefined
@@ -253,8 +255,8 @@ export function CartaoT15({ filtros }: P) {
               legenda="Duração das sprints em dias úteis no recorte do filtro de time: P50, P85 e média juntos"
               colunas={[
                 { chave: 'n', titulo: 'Sprints', alinhar: 'direita' },
-                { chave: 'p50', titulo: 'P50 (mediana)', alinhar: 'direita' },
-                { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
+                { chave: 'p50', titulo: 'P50 (mediana)', termo: 'p50', alinhar: 'direita' },
+                { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
                 { chave: 'media', titulo: 'Média', alinhar: 'direita' },
               ]}
               linhas={[
@@ -355,6 +357,7 @@ export function CartaoE5({ filtros }: P) {
     >
       {(r) => (
         <div className="flex flex-col gap-3">
+          {algumaOk && <LegendaPrevisao />}
           {!algumaOk && (
             <AmostraInsuficiente
               n={r.vazaoSemanal.n}
@@ -372,9 +375,9 @@ export function CartaoE5({ filtros }: P) {
               { chave: 'p', titulo: 'Projeto' },
               { chave: 'fr', titulo: 'Frentes restantes', alinhar: 'direita' },
               { chave: 'fa', titulo: 'Adicionadas após o início', alinhar: 'direita' },
-              { chave: 'p50', titulo: 'P50', alinhar: 'direita' },
-              { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
-              { chave: 'p95', titulo: 'P95', alinhar: 'direita' },
+              { chave: 'p50', titulo: 'P50', termo: 'prev-p50', alinhar: 'direita' },
+              { chave: 'p85', titulo: 'P85', termo: 'prev-p85', alinhar: 'direita' },
+              { chave: 'p95', titulo: 'P95', termo: 'prev-p95', alinhar: 'direita' },
             ]}
             linhas={r.projetos.map((p) => {
               const v = p.previsao.status === 'ok' ? p.previsao.valor : undefined

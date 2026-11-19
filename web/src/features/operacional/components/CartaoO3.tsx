@@ -8,6 +8,8 @@ import {
   SeletorLocal,
   TabelaDados,
 } from '@/components/ui'
+import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
+import { leituraPercentil } from '@/content/termos-base'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtData, fmtDataCurta, fmtDiasUteis, fmtInteiro, fmtNumero, plural } from '@/lib/formatar'
@@ -30,7 +32,7 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
   const acima = p && c ? c.pontos.filter((x) => x.cicloDiasUteis > p.p95).length : 0
   const leitura =
     c && p
-      ? `${c.tipo}: 85% ficam prontos em até ${fmtDiasUteis(p.p85, 0)}; metade em até ${fmtDiasUteis(p.p50, 0)}. ${fmtInteiro(acima)} ${plural(acima, 'item passou', 'itens passaram')} do P95.`
+      ? `${c.tipo}: 85% ficam prontos em até ${fmtDiasUteis(p.p85, 0)}; metade em até ${fmtDiasUteis(p.p50, 0)}. ${fmtInteiro(acima)} ${plural(acima, 'item passou', 'itens passaram')} do P95 (limite que 95 de cada 100 itens respeitaram).`
       : c
         ? `${c.tipo}: percentis indisponíveis, ${fmtInteiro(c.n)} de 20 itens mínimos.`
         : undefined
@@ -52,9 +54,9 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
             colunas={[
               { chave: 'tipo', titulo: 'Tipo' },
               { chave: 'n', titulo: 'Itens', alinhar: 'direita' },
-              { chave: 'p50', titulo: 'P50 (dias úteis)', alinhar: 'direita' },
-              { chave: 'p85', titulo: 'P85 (dias úteis)', alinhar: 'direita' },
-              { chave: 'p95', titulo: 'P95 (dias úteis)', alinhar: 'direita' },
+              { chave: 'p50', titulo: 'P50 (dias úteis)', termo: 'p50', alinhar: 'direita' },
+              { chave: 'p85', titulo: 'P85 (dias úteis)', termo: 'p85', alinhar: 'direita' },
+              { chave: 'p95', titulo: 'P95 (dias úteis)', termo: 'p95', alinhar: 'direita' },
             ]}
             linhas={d.classes.map((x) => {
               const e = x.estatistica
@@ -105,6 +107,12 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                       }
                       legendaFormas={p ? { triangulo: 'acima do P95' } : {}}
                     />
+                    {p && (
+                      <LegendaPercentis
+                        percentis={['p50', 'p85', 'p95']}
+                        janela={d.janelaPercentis}
+                      />
+                    )}
                   </div>
                   <div className="flex flex-col gap-2 lg:col-span-4">
                     {p ? (
@@ -112,17 +120,20 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                         <NumeroGrande
                           valor={fmtNumero(p.p50, 0)}
                           rotulo="dias úteis · 50% em até"
-                          textoCompleto={`50% em até ${fmtDiasUteis(p.p50, 0)}`}
+                          termo="p50"
+                          textoCompleto={leituraPercentil('p50', fmtDiasUteis(p.p50, 0))}
                         />
                         <NumeroGrande
                           valor={fmtNumero(p.p85, 0)}
                           rotulo="dias úteis · 85% em até"
-                          textoCompleto={`85% em até ${fmtDiasUteis(p.p85, 0)}`}
+                          termo="p85"
+                          textoCompleto={leituraPercentil('p85', fmtDiasUteis(p.p85, 0))}
                         />
                         <NumeroGrande
                           valor={fmtNumero(p.p95, 0)}
                           rotulo="dias úteis · 95% em até"
-                          textoCompleto={`95% em até ${fmtDiasUteis(p.p95, 0)}`}
+                          termo="p95"
+                          textoCompleto={leituraPercentil('p95', fmtDiasUteis(p.p95, 0))}
                         />
                       </>
                     ) : (

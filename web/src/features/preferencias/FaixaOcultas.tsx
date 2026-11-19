@@ -1,6 +1,7 @@
 import { AvisosCriterioOcultas } from './AvisosCriterioOcultas'
-import { Botao, Icone } from '@/components/ui'
-import { usePreferenciasPainel } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
+import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
 /** Faixa sempre visível com N>0: quantas e quais métricas estão ocultas, e como voltar (CA-6). */
 export function FaixaOcultas() {

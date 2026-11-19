@@ -1,5 +1,5 @@
 import { Popover } from 'radix-ui'
-import { useRef, useState, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import { Icone } from './Icone'
 
 /**
@@ -17,6 +17,7 @@ export function Dica({
   children?: ReactNode
 }) {
   const [aberto, setAberto] = useState(false)
+  const idTexto = useId()
   const fechar = useRef<ReturnType<typeof setTimeout> | null>(null)
   // Aberta pelo hover: o clique seguinte (do mesmo mouse) mantém aberta em vez de fechar logo após abrir.
   const porHover = useRef(false)
@@ -42,6 +43,7 @@ export function Dica({
     <Popover.Root open={aberto} onOpenChange={setAberto}>
       <Popover.Trigger
         asChild
+        aria-describedby={aberto ? idTexto : undefined}
         onPointerEnter={abrirPorHover}
         onPointerLeave={fecharPorHover}
         onClick={(e) => {
@@ -70,7 +72,7 @@ export function Dica({
           onPointerLeave={fecharPorHover}
           className="z-50 max-w-xs rounded-md border border-borda-controle bg-superficie px-3 py-2 text-sm text-texto shadow-lg"
         >
-          {texto}
+          <span id={idTexto}>{texto}</span>
           <Popover.Arrow className="fill-superficie" />
         </Popover.Content>
       </Popover.Portal>

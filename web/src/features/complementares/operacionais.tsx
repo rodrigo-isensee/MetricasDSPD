@@ -371,8 +371,8 @@ export function CartaoO21({ filtros }: P) {
                     colunas={[
                       { chave: 'g', titulo: 'Grupo' },
                       { chave: 'n', titulo: 'Entregas', alinhar: 'direita' },
-                      { chave: 'p50', titulo: 'P50', alinhar: 'direita' },
-                      { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
+                      { chave: 'p50', titulo: 'P50', termo: 'p50', alinhar: 'direita' },
+                      { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
                     ]}
                     linhas={[
                       {

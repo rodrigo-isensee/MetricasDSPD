@@ -4,6 +4,7 @@ import {
   Icone,
   SeloCalibracao,
   StatusMeta,
+  TermoDica,
   useEmCalibracao,
   usePreferenciasPainel,
 } from '@/components/ui'
@@ -25,6 +26,13 @@ interface Props {
   visao: Visao
   /** Erro da consulta; no estado `sem-dado-real` traz o motivo da resposta da API. */
   erro?: Error | null | undefined
+}
+
+/** Termo da fonte única (`content/termos.ts`) de cada número com sigla (CA-11). */
+const TERMO_DO_NUMERO: Partial<Record<NumeroModelo['id'], string>> = {
+  p85: 'p85',
+  'acima-p95': 'acima-p95',
+  vazao: 'vazao',
 }
 
 /** Um número-chave do Resumo: valor, unidade, base, meta e situação em texto com ícone, e o link para a visão dona. */
@@ -132,7 +140,10 @@ export function NumeroChave({
       className="flex flex-col gap-1 rounded-md border border-borda bg-superficie-2 p-3"
       data-testid={`numero-${id}`}
     >
-      <dt className="text-sm font-semibold">{modelo?.rotulo ?? rotulo}</dt>
+      <dt className="flex items-center gap-1 text-sm font-semibold">
+        {modelo?.rotulo ?? rotulo}
+        {TERMO_DO_NUMERO[id] && <TermoDica id={TERMO_DO_NUMERO[id]} />}
+      </dt>
       <dd className="m-0 flex flex-col gap-1">
         {corpo}
         {!oculto && (

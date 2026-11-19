@@ -94,9 +94,9 @@ function Bloco({
             colunas={[
               { chave: 'p', titulo: 'Prioridade' },
               { chave: 'alvo', titulo: 'Alvo', alinhar: 'direita' },
-              { chave: 'p50', titulo: 'Mediana', alinhar: 'direita' },
-              { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
-              { chave: 'p95', titulo: 'P95', alinhar: 'direita' },
+              { chave: 'p50', titulo: 'Mediana', termo: 'p50', alinhar: 'direita' },
+              { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
+              { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita' },
               { chave: 'media', titulo: 'Média (referência)', alinhar: 'direita' },
               { chave: 'base', titulo: 'Base', alinhar: 'direita' },
               { chave: 'status', titulo: 'Situação' },

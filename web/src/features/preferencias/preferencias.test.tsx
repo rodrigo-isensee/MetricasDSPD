@@ -542,8 +542,9 @@ describe('outras telas', () => {
 
   it('a Ajuda diz o dia útil do fluxo (8 h) e o da Sustentação (8 h 48 min) (CA-4)', async () => {
     renderizarApp('/ajuda')
-    const texto = await screen.findByText(/No fluxo de projeto o tempo é em dias úteis/)
-    expect(texto).toHaveTextContent('1 dia útil = 8 h')
-    expect(texto).toHaveTextContent('1 dia útil = 8 h 48 min')
+    const dias = (await screen.findByText('Dias úteis', { selector: 'dt' })).parentElement
+    const horas = screen.getByText('Horas úteis', { selector: 'dt' }).parentElement
+    expect(dias).toHaveTextContent('1 dia útil = 8 h')
+    expect(horas).toHaveTextContent('1 dia útil = 8 h 48 min')
   })
 })

@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import type { Dominio } from '@metricas-dspd/contratos'
-import { FaixaCalibracao, ProvedorCalibracao } from '@/components/ui'
+import { FaixaCalibracao, ProvedorCalibracao } from '@/components/ui/Calibracao'
 import { useEstadoColeta, useMetricasEmCalibracao } from '@/data'
 import { dominiosDaRota, NOME_FONTE, ROTA_DADOS, SIGLA_FONTE } from './fontes'
 

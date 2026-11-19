@@ -1,3 +1,4 @@
+import { textoTermo } from '@/content/termos'
 import type { TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Estratégico (spec de UX, seção 4). */
@@ -6,7 +7,7 @@ export const NOTAS_ESTRATEGICO = {
     oQueE: 'Tempo da aprovação na comissão até a entrega.',
     comoSeCalcula:
       'Criação do card do projeto → entrega, em dias úteis, decomposto em antes e depois do início. Projetos de tipos diferentes (Iniciativa, Melhoria) nunca entram no mesmo cálculo: um tipo por vez.',
-    comoLer: 'Mais da metade antes do início aponta para priorização, não para execução.',
+    comoLer: `Mais da metade antes do início aponta para priorização, não para execução. Mediana: ${textoTermo('mediana')} P85: ${textoTermo('p85')}`,
     meta: '−25% da mediana ao ano.',
     cuidados:
       'O tempo do TAP anterior à aprovação está fora do escopo; poucos projetos por ano tornam a amostra pequena (abaixo de 20 não publicamos mediana nem P85).',

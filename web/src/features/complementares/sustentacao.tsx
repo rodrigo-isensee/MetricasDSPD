@@ -195,9 +195,9 @@ export function CartaoS9({ filtros }: P) {
           colunas={[
             { chave: 'm', titulo: 'Motivo' },
             { chave: 'n', titulo: 'Pendências', alinhar: 'direita' },
-            { chave: 'p50', titulo: 'P50', alinhar: 'direita' },
-            { chave: 'p85', titulo: 'P85', alinhar: 'direita' },
-            { chave: 'p95', titulo: 'P95', alinhar: 'direita' },
+            { chave: 'p50', titulo: 'P50', termo: 'p50', alinhar: 'direita' },
+            { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
+            { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita' },
           ]}
           linhas={r.porMotivo.map((m) => {
             const v = m.estatistica.status === 'ok' ? m.estatistica.valor : undefined

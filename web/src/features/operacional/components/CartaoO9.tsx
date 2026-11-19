@@ -92,9 +92,24 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
                     legenda={`Percentis dos três relógios (${c.tipo})`}
                     colunas={[
                       { chave: 'rel', titulo: 'Relógio' },
-                      { chave: 'p50', titulo: 'P50 (dias úteis)', alinhar: 'direita' },
-                      { chave: 'p85', titulo: 'P85 (dias úteis)', alinhar: 'direita' },
-                      { chave: 'p95', titulo: 'P95 (dias úteis)', alinhar: 'direita' },
+                      {
+                        chave: 'p50',
+                        titulo: 'P50 (dias úteis)',
+                        termo: 'p50',
+                        alinhar: 'direita',
+                      },
+                      {
+                        chave: 'p85',
+                        titulo: 'P85 (dias úteis)',
+                        termo: 'p85',
+                        alinhar: 'direita',
+                      },
+                      {
+                        chave: 'p95',
+                        titulo: 'P95 (dias úteis)',
+                        termo: 'p95',
+                        alinhar: 'direita',
+                      },
                     ]}
                     linhas={RELOGIOS.map((x) => ({
                       rel: x.rotulo,

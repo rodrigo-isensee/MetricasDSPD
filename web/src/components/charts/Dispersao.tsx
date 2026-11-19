@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import {
   CartesianGrid,
   ReferenceLine,
@@ -43,7 +44,7 @@ interface Props {
   rotuloY: string
   referencias?: readonly ReferenciaDispersao[]
   /** Legenda das formas, quando usadas ("Acima do P95", "Bloqueado"). */
-  legendaFormas?: Partial<Record<FormaPonto, string>>
+  legendaFormas?: Partial<Record<FormaPonto, ReactNode>>
   descricao: string
   altura?: number
 }

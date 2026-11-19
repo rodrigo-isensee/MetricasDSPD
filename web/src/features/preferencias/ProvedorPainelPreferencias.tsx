@@ -6,7 +6,11 @@ import {
   type PainelComCartoes,
 } from '@metricas-dspd/contratos'
 import { useLocation } from 'react-router'
-import { Botao, ContextoPreferenciasPainel as Ctx, type PreferenciasPainel } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import {
+  ContextoPreferenciasPainel as Ctx,
+  type PreferenciasPainel,
+} from '@/components/ui/PreferenciasPainel'
 import { usePreferencias } from './ProvedorPreferencias'
 
 type Foco = { tipo: 'indice'; i: number } | { tipo: 'id'; id: string }

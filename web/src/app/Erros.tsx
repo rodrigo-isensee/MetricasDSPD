@@ -1,5 +1,5 @@
 import { Link, isRouteErrorResponse, useRouteError } from 'react-router'
-import { ErroPagina } from '@/components/ui'
+import { ErroPagina } from '@/components/ui/ErroPagina'
 
 export function PaginaNaoEncontrada() {
   return (

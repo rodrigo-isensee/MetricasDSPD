@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react'
 import { RegiaoRolavel } from './RegiaoRolavel'
+import { TermoDica } from './TermoDica'
 
 export interface ColunaTabela {
   chave: string
   titulo: string
   alinhar?: 'esquerda' | 'direita'
+  /** Id do termo em `content/termos.ts`: mostra a dica "O que é P85?" ao lado do título (CA-1, CA-9). */
+  termo?: string
 }
 
 export type LinhaTabela = Record<string, ReactNode>
@@ -46,6 +49,11 @@ export function TabelaDados({
                 className={`px-3 py-2 font-semibold ${c.alinhar === 'direita' ? 'text-right' : 'text-left'}${j === 0 ? ' sticky left-0 z-10 bg-superficie-2' : ''}`}
               >
                 {c.titulo}
+                {c.termo && (
+                  <span className="ml-1 inline-block align-middle font-normal">
+                    <TermoDica id={c.termo} />
+                  </span>
+                )}
               </th>
             ))}
           </tr>

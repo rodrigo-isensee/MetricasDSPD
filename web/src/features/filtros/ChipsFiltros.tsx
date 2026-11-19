@@ -1,4 +1,4 @@
-import { Icone } from '@/components/ui'
+import { Icone } from '@/components/ui/Icone'
 import type { ChipFiltro } from './useFiltros'
 
 /** Chips dos filtros ativos (só os fora do padrão). Cada um tem botão de remover acessível. */

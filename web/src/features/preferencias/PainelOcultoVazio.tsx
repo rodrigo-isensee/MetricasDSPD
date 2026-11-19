@@ -1,5 +1,6 @@
-import { Botao, Icone } from '@/components/ui'
-import { usePreferenciasPainel } from '@/components/ui'
+import { Botao } from '@/components/ui/Botao'
+import { Icone } from '@/components/ui/Icone'
+import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
 /** Painel com todas as métricas ocultas (CA-12): a faixa "Pede atenção" e os avisos continuam. */
 export function PainelOcultoVazio() {

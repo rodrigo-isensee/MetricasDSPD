@@ -75,8 +75,8 @@ export function CartaoS4({ filtros }: { filtros: FiltrosSustentacao }) {
                 { chave: 'nivel', titulo: 'Nível' },
                 { chave: 'n', titulo: 'Chamados', alinhar: 'direita' },
                 { chave: 'pct', titulo: `% de ${ativa.prioridade}`, alinhar: 'direita' },
-                { chave: 'p50', titulo: 'Etapa: mediana', alinhar: 'direita' },
-                { chave: 'p85', titulo: 'Etapa: P85', alinhar: 'direita' },
+                { chave: 'p50', titulo: 'Etapa: mediana', termo: 'p50', alinhar: 'direita' },
+                { chave: 'p85', titulo: 'Etapa: P85', termo: 'p85', alinhar: 'direita' },
               ]}
               linhas={ativa.niveis.map((x) => {
                 const t = x.tempoEtapa

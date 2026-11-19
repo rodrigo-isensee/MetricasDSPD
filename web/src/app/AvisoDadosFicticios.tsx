@@ -1,5 +1,5 @@
 import { Popover } from 'radix-ui'
-import { Icone } from '@/components/ui'
+import { Icone } from '@/components/ui/Icone'
 import { useFonte } from '@/data'
 
 /**

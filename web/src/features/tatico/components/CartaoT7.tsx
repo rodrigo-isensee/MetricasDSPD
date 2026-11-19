@@ -1,6 +1,13 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, Dispersao, Histograma } from '@/components/charts'
-import { AmostraInsuficiente, CartaoMetrica, NumeroGrande, TabelaDados } from '@/components/ui'
+import {
+  AmostraInsuficiente,
+  CartaoMetrica,
+  NumeroGrande,
+  TabelaDados,
+  TermoDica,
+} from '@/components/ui'
+import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { useMetrica } from '@/data'
 import { fmtDiasUteis, fmtInteiro } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
@@ -23,7 +30,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
     (i) => i.situacao === 'acima-p95' || i.situacao === 'entre-p85-p95',
   ).length
   const leitura = d
-    ? `${fmtInteiro(d.kpis.projetosComFrentes)} projetos têm frentes em andamento (${fmtInteiro(d.kpis.frentesEmAndamento)} abertas).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} estão acima do P85.` : ''}`
+    ? `${fmtInteiro(d.kpis.projetosComFrentes)} projetos têm frentes em andamento (${fmtInteiro(d.kpis.frentesEmAndamento)} abertas).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} estão acima do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}`
     : undefined
   const nomesProjetos = projetos.map((p) => p.projeto)
   return (
@@ -88,7 +95,18 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
                       ? 'losango'
                       : 'circulo',
               }))}
-              legendaFormas={{ triangulo: 'Acima do P95', losango: 'Entre P85 e P95' }}
+              legendaFormas={{
+                triangulo: (
+                  <>
+                    Acima do P95 <TermoDica id="acima-p95" />
+                  </>
+                ),
+                losango: (
+                  <>
+                    Entre P85 e P95 <TermoDica id="entre-p85-p95" />
+                  </>
+                ),
+              }}
               {...(ref?.status === 'ok'
                 ? {
                     referencias: [
@@ -99,6 +117,9 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
                   }
                 : {})}
             />
+          )}
+          {idades.length > 0 && ref?.status === 'ok' && (
+            <LegendaPercentis percentis={['p50', 'p85', 'p95']} janela={d.janelaPercentis} />
           )}
           <TabelaDados
             legenda="Frentes abertas, da mais antiga para a mais nova"
