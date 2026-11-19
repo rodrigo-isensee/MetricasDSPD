@@ -335,6 +335,9 @@
 - E2.322 (react-frontend): fecho do front das equipes com o tipo do contrato 0.3.0.
 - E2.323 (node-backend): volta da Visão geral real (eslint do pre-push e documentos gerados).
 - E2.324 (ux-designer): termos e percentis autoexplicativos nos gráficos e na aba de explicação (pedido do dono de 19/11 14:16).
+- E2.325 (qa-engineer): QA do front das equipes.
+- E2.326 (tech-lead): delta do review do front das equipes.
+- E2.327 (react-frontend): termos autoexplicativos no front pela E2.324.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1194,3 +1197,7 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 - 2026-11-19 14:17: brief selado docs/briefs/110-ship-to-production-ux-designer-6.md fada341ae9fbd87c8eab44737eaf018cc3278226d7bc525bb57a8d83469747a9
 - 2026-11-19 14:17: brief selado docs/briefs/110-ship-to-production-ux-designer-6.md 7d854e6c4b65ba565bbecc7ab8eeb00d77c898fc17f02cb6c5177554e1d911c6
 - 2026-11-19 14:18: E2.322 (react-frontend): OpcaoEquipe derivado do contrato 0.3.0, cast removido; filtros 192 e suíte do web 1944 rc 0, tsc, eslint e prettier limpos. Commit pedido (fila657); depois QA e delta do review do front. Pergunta ao dono sobre a coleta do Acelerato: esperar 20/11 (A) ou exceção de vigência no mesmo dia (B).
+- 2026-11-19 14:21: brief selado docs/briefs/110-ship-to-production-qa-engineer-55.md a877dfa7370aa8f14fe6e6065204e4007ff9679e7e14e09383bb5bfa481de132
+- 2026-11-19 14:21: brief selado docs/briefs/110-ship-to-production-tech-lead-100.md 3374f63db5e271c93675c4004c559fbe72cfb9412ca8b2131a1e53c86955746d
+- 2026-11-19 14:21: brief selado docs/briefs/110-ship-to-production-react-frontend-17.md 7de564f1abb5dccc3b57c39331470e46e1d258a1b54c8932c11371e0b88b6a57
+- 2026-11-19 14:22: PEDIDO DO DONO (14:23): vi no operacional (o P90), mas peça ao UX para deixar esses caras com as legendas claras e descrito no como ler a métrica. Entra na E2.327 (react-frontend) e na revisão de UX: legendas e o como ler de cada cartão; o P90 do operacional vai ao QA localizar (o sistema só deveria ter P50, P85 e P95).
