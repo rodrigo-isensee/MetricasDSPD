@@ -163,6 +163,7 @@
 - E2.150 (tech-lead): review da F0 do lote 3 (feature/110-l3-f0-job, d2cad49e).
 - E2.151 (qa-engineer): QA da F0 no mesmo head.
 - E2.152 (security-engineer): segurança da F0 no mesmo head (delta de plataforma/apm.ts com descarregarApm).
+- E2.153 (tech-lead): review do ajuste dos timers da VM (fix/110-systemd-143, 4e45d74c).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -232,6 +233,7 @@ ORDEM DO DONO (2026-11-18 17:14): O-110-31: prioridade ao pedido 110 (ship-to-pr
 PERGUNTA AO DONO (2026-11-18 17:23): P-110-32: o pacote de gráficos do front tem 134 KB comprimido, acima do teto de 130 KB da ADR 0003 (estouro antigo, escondido por uma medição estreita). A) reduzir o pacote até caber em 130 KB (tarefa do time, sem mexer no teto); B) subir o teto para 135 KB com registro na ADR 0003 (recomendado: 4 KB é cerca de 3%, impacto de carregamento desprezível na rede interna, e libera o 110 sem retrabalho). → "(pergunta do Jarvis)"
 ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do app, 17:48): terminar o 110; cada leva que entrar na develop é promovida à homolog (publicação continua com o pipeline manual do DevOps); depois do 110, voltar ao backlog de cards; nada na main. P-110-32 (teto dos gráficos) segue pendente e só segura o K-426. → "vou ficar fora por umas horas, faca todas as mudancas necessarias, menos a main. Quando acabar tudo atualize os fontes e volte para o backlog de cards e continue sempre subindo no gitlab na homologacao"
 DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráficos, Recharts + components/charts, gzip) passa de 130 KB para 135 KB, registrado na ADR 0003; o gate do front e o tamanho do pronto passam a medir o F8 como a ADR define (graficos-* + charts-*). → "B" · atributos: confere=barato; forge=0.47.7
+ORDEM DO DONO (2026-11-18 22:10): O-110-34: paralelismo máximo dentro do teto da máquina (uma suíte completa por vez continua; portões e revisões só leitura em paralelo). → "continue com o maximo de paralelismo"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -551,3 +553,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 22:09: brief selado docs/briefs/110-ship-to-production-tech-lead-36.md b4550012023aa922b85a510b54d9a42559267fe9681460451b8529ddf28a0c84
 - 2026-11-18 22:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-21.md 534b1c209cfa2aecf45053ef034ecdc05e26cdcf9efe337e340841ce598fb2e1
 - 2026-11-18 22:09: brief selado docs/briefs/110-ship-to-production-security-engineer-15.md 97738cbd397d87f8a04418c68d47af8a1c03a2c729306c7d157d3816856da2b4
+- 2026-11-18 22:10: 2026-11-18 22:10 pushes: systemd 4e45d74c no remoto; F1 a F4, F7 e 5b com push rc 1 (motivo pedido na fila482). Portões da F0 e do lote 5a em paralelo; E2.153 review do systemd.
+- 2026-11-18 22:10: brief selado docs/briefs/110-ship-to-production-tech-lead-37.md d1c8091c2ad35d533b80b86e974a9d35008225da6619df4a4ed1de6b3837d9d9
