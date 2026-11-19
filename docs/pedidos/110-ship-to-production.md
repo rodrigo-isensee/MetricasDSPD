@@ -364,6 +364,7 @@
 - E2.351 (react-frontend): termos, pronto (Ajuda CA-4) e e2e COMP-13 vermelhos.
 - E2.352 (node-backend): lote 3 sem troca de versão e com a develop, para os portões.
 - E2.353 (react-frontend): termos, semanal.test (O15 e O18) vermelho no pronto.
+- E2.354 (ux-designer): textos dos cartões de resumo em linguagem simples (pedido do dono com print do S1).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -459,6 +460,7 @@ DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazi
 DECISÃO DO DONO (2026-11-19 15:31): O22 P2: card fechado com uma atualização só (o próprio fechamento) fica fora do cálculo do tempo até a primeira atualização e é contado numa nota. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 15:56): O22 P3: a carga do passado roda em 1 ou 2 noites logo depois do merge na main, sem a coleta diária nessas janelas. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 16:08): O22 P4: cards do tipo Bug interno ficam fora da carga do passado do O22. → "A, bug interno nao entra nos indicadores de incidentes do documento que enviei" · atributos: confere=seguro; forge=0.47.9
+ORDEM DO DONO (2026-11-19 16:34): Print do cartão de resumo do S1 ('Prioridades com mediana de restauração acima do alvo', '0 de 3 prioridades avaliadas', 'Em calibração: sem avaliação de meta'). → "esse tipo de frase nao pode ter, precisa ser explicado o que é, nao consigo entender o que isso quer dizer."
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1287,3 +1289,5 @@ DECISÃO DO DONO (2026-11-19 16:08): O22 P4: cards do tipo Bug interno ficam for
 - 2026-11-19 16:30: brief selado docs/briefs/110-ship-to-production-node-backend-80.md f7732b45b2ab231534297084b9f097fc4b2841c90e4a7f0699d1faebcddb9991
 - 2026-11-19 16:31: E2.352 parcial: versão dos pacotes e changelog do lote 3 desfeitos; merge da develop barrado pelo sandbox (.git/worktrees de leitura). fila683: commit de trabalho e merge pelo assistente; testes e pronto voltam ao agente.
 - 2026-11-19 16:33: brief selado docs/briefs/110-ship-to-production-react-frontend-27.md ca94bdb2ce7cf7ff0984077c174ad8a180855543bedb53b4db3ab17fa6332609
+- 2026-11-19 16:34: brief selado docs/briefs/110-ship-to-production-ux-designer-11.md fcc9e261a7adc5b183ea12280426d5c8ba10b6d6c6f9d0df03e33c56e28bc5c1
+- 2026-11-19 16:34: E2.349 O22 parcial: carga e leitura do primeiro toque prontas (pronto de metricas 1525 e server 2783 rc 0, cobertura 100%); filtro do Bug interno em toque-coleta.ts (EXCLUIR_BUG_INTERNO_DA_CARGA, falta ligar pela P4 A); falta ligar o O22 no contrato (METRICAS_ORIGEM_REAL, nota de fora do cálculo, 0.5.0) e o cartão no front; marco zero da versão de critério a decidir pelo tech-lead. Merge da develop pelo assistente (fila684). Lote 3 em 0b68d224 (fila683). E2.354 UX dos cartões de resumo pela ordem do dono.
