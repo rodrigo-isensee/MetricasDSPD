@@ -162,6 +162,7 @@ export function criarCliente(cfg: ConfigDiagnostico, deps: DepsCliente = {}) {
         }
       } catch (e) {
         if (e instanceof ErroDiagnostico) throw e;
+        limite429 = false;
         const nome = (e as { name?: string }).name;
         const codigo = String((e as { cause?: { code?: string } }).cause?.code ?? '');
         const esgotou = nome === 'TimeoutError' || nome === 'AbortError';
@@ -241,7 +242,7 @@ const texto = (v: Escalar): string => (typeof v === 'string' ? v.replace(/[\r\n|
 export function linhas(no: No, nivel = 0): string[] {
   const pad = '  '.repeat(nivel);
   const cab = Object.entries(no.campos).map(([k, v]) => `${k}=${texto(v)}`).join(' · ');
-  const saida = [`${pad}- ${cab || '(sem campos permitidos)'}`];
+  const saida = [`${pad}- ${cab || (nivel === 0 ? '(raiz, sem campos permitidos)' : '(sem campos permitidos)')}`];
   for (const [nome, nos] of Object.entries(no.filhos)) {
     saida.push(`${pad}  - ${nome}:`);
     for (const n of nos) saida.push(...linhas(n, nivel + 2));
