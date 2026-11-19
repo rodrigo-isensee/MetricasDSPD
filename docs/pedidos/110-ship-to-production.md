@@ -215,6 +215,8 @@
 - E2.202 (qa-engineer): K-417, seletor barra-filtros-apontamento em e2e/tests/apontamento-qa.spec.ts no front.
 - E2.203 (tech-lead): passo 1 do porte do T15: delta do head no GitDev contra o aprovado, QA pendente do commit que mexeu em t15.ts, arquivos e migração a renumerar.
 - E2.204 (tech-lead): review do K-417 no front (seletor da barra de filtros do Apontamento).
+- E2.205 (qa-engineer): QA incremental, só leitura, do commit do T15 que mudou texto da interface depois do QA.
+- E2.206 (node-backend): passo 2 do porte do T15 sobre a develop (opção A, com web e e2e), sem a data da versão de critério do T15 (pergunta ao dono), e versão nova dos três pacotes.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -286,6 +288,7 @@ ORDEM DO DONO (2026-11-18 17:50): O-110-33 (recado do dono pelo assistente do ap
 DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráficos, Recharts + components/charts, gzip) passa de 130 KB para 135 KB, registrado na ADR 0003; o gate do front e o tamanho do pronto passam a medir o F8 como a ADR define (graficos-* + charts-*). → "B" · atributos: confere=barato; forge=0.47.7
 ORDEM DO DONO (2026-11-18 22:10): O-110-34: paralelismo máximo dentro do teto da máquina (uma suíte completa por vez continua; portões e revisões só leitura em paralelo). → "continue com o maximo de paralelismo"
 ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao backlog anterior à migração para o GitLab (pedidos e cartões que estavam em andamento ou na fila antes do 110), além da fila antiga e do porte das entregas para o front. → "depois retorne ao backlog de antes de migrarmos pro gitlab"
+PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com o marco zero; é métrica nova, sem antes e depois para comparar. → "A métrica nova de tamanho das sprints (T15) foi aprovada com data de critério 17/11, antes do marco zero de 19/11. Ela deve começar a contar a partir do marco zero (19/11, sem marcação extra nos gráficos) ou a partir do dia em que entrar no sistema (com marcação nos gráficos)?"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -718,3 +721,6 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 23:23: brief selado docs/briefs/110-ship-to-production-tech-lead-66.md 075f0c7b743ae32dccc22454ffd0ce61b3543a4c6ae3fc8fe2c4aaf70fc42382
 - 2026-11-18 23:24: E2.202: K-417 feito sem commit (linha 823 usa barra-filtros-apontamento; caso verde no chromium do sandbox com --reporter=dot rc 0; a barra do Apontamento não é fixa e rola para fora, então o termo mede mas não decide o resultado, que é o comportamento esperado da tela). Achado novo: o reporter html do playwright.config.ts do front sai rc 1 com TypeError codeFrame2 depois de caso verde; vira cartão K-428. fila514: commit e push; review depois. fila513: worktree 105-t15-porte em 60065a29; E2.203 passo 1 do T15 com o tech-lead.
 - 2026-11-18 23:25: brief selado docs/briefs/110-ship-to-production-tech-lead-67.md 2b83a74281fcb8eeefc5a2e0db0ea72061496dacb388aee12561f7cc41791f5b
+- 2026-11-18 23:26: E2.204: review do K-417 aprovado no b4319426 do front (o seletor antigo era da barra global que o Apontamento não monta; o termo fica porque pega a sobreposição se a barra virar fixa; A1 recomendado: seletor ausente deve falhar com o nome em vez do ?? 0). fila515: merge do K-417 no front depois do K-416; promoção do front com K-413, K-416 e K-417.
+- 2026-11-18 23:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-36.md 347e221a2573cff71ddba69abd35fd2c94c7251cf0cf1911829a65d1fbe21ad8
+- 2026-11-18 23:27: E2.203: passo 1 do T15 (tech-lead): delta do GitDev é só o ajuste de contagem do e2e (66 para 67 métricas, 8 cartões no Tático); parecer 105-t15-e2e vale como review, não como CI; o commit que mudou texto da interface depois do QA precisa de QA incremental (E2.205); porte toca contratos, metricas (t8 refatorado, t15 novo, criterios.ts), mock, server, web, e2e e docs; nenhuma migração a renumerar (0042 já está na develop). Pergunta ao dono (T2.6): a versão de critério do T15 tem data 2026-11-17, antes do marco zero 2026-11-19, e assim não aparece marcada nos gráficos.
