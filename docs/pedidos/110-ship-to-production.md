@@ -363,6 +363,7 @@
 - E2.350 (qa-engineer): delta do QA dos termos (testes da previsão e Enter).
 - E2.351 (react-frontend): termos, pronto (Ajuda CA-4) e e2e COMP-13 vermelhos.
 - E2.352 (node-backend): lote 3 sem troca de versão e com a develop, para os portões.
+- E2.353 (react-frontend): termos, semanal.test (O15 e O18) vermelho no pronto.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1284,3 +1285,5 @@ DECISÃO DO DONO (2026-11-19 16:08): O22 P4: cards do tipo Bug interno ficam for
 - 2026-11-19 16:12: fila681: termos em 877bcd1e; pronto do web rc 1 (preferencias.test CA-4: dia útil na Ajuda) e e2e COMP-13 ('Leia junto') rc 1. E2.351 corrige; o delta do QA E2.350 fica para o head da volta.
 - 2026-11-19 16:17: E2.351: CA-4 da Ajuda mudou por intenção da spec (dia útil no glossário de termos.ts); teste preferencias ajustado, 39 rc 0, tsc -b rc 0; COMP-13 não reproduziu (3 de 3). fila682: commit, pronto e e2e. Homologação: o contêiner do back em que o dono entra roda o código-fonte (sem dist); comandos passados com npx tsx depois de conferir o rótulo da 103 no arquivo.
 - 2026-11-19 16:30: brief selado docs/briefs/110-ship-to-production-node-backend-80.md f7732b45b2ab231534297084b9f097fc4b2841c90e4a7f0699d1faebcddb9991
+- 2026-11-19 16:31: E2.352 parcial: versão dos pacotes e changelog do lote 3 desfeitos; merge da develop barrado pelo sandbox (.git/worktrees de leitura). fila683: commit de trabalho e merge pelo assistente; testes e pronto voltam ao agente.
+- 2026-11-19 16:33: brief selado docs/briefs/110-ship-to-production-react-frontend-27.md ca94bdb2ce7cf7ff0984077c174ad8a180855543bedb53b4db3ab17fa6332609
