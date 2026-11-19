@@ -839,3 +839,5 @@ PERGUNTA AO DONO (2026-11-18 23:27): Recomendação do Jarvis: 19/11, junto com 
 - 2026-11-19 01:54: brief selado docs/briefs/110-ship-to-production-node-backend-51.md 5032a491d0d90e29079e392a9e7d2446836a95b259ab5d1cd71554e5252a325c
 - 2026-11-19 01:55: E2.233: o pg ref-sync-tudo da F2 já usa esquema próprio (prefixoDeTeste, migrar com prefixo, filho com o prefixo novo, DROP SCHEMA no fim); não vaza, nada mudou; typecheck rc 0.
 - 2026-11-19 01:55: fila-gitdev 01:55: K-410 (backlog anterior) mesclado na develop pelo MR !33 (squash), develop = 5a503179; pronto rc 0, pg 363 verdes.
+- 2026-11-19 01:55: E2.232: na F1, preparar-versao.pg.test.ts vazava (o filho gravava migrações, referências e versão de critério no esquema da suíte) e passou para esquema próprio; typecheck rc 0. fila561: commit antes do merge da F1 e suíte pg inteira verde.
+- 2026-11-19 02:01: fila547: K-430 mesclado na develop do front pelo MR !16 (squash), develop do front = fa9d1753; pronto do front rc 0 (com a guarda de versão do Playwright). Promoção do front com K-417 e K-430 na sequência.
