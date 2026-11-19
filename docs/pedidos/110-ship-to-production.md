@@ -157,6 +157,7 @@
 - E2.144 (devops-engineer): K-423, parte de docs: 110-crons-coleta.md e a ficha com o contrato de job do lote 3 (códigos de saída 0/1/2/3/4/143, 3 = trava ocupada não é falha, SIGTERM com teto, SuccessExitStatus=143 nos timers da VM, ref-sync-tudo no agendamento semanal, preparar-versao por release, alertas por código de saída no Kubernetes).
 - E2.145 (node-backend): prova descartável do lote 5b: o server compila com tsc para dist (com o coletor dos pacotes e as migrações) e api, coleta e migrar sobem de dist com node direto; relatório com o que quebra e o que o 5b precisa.
 - E2.146 (devops-engineer): K-423, SuccessExitStatus=143 nas units de coleta e referências de deploy/systemd (e, se cabível, 3 como sucesso), com parecer de devops.
+- E2.147 (node-backend): lote 5b, servidor compilado na imagem, seguindo a prova docs/architecture/110-lote5b-prova.md: tsconfig de build do server, migrações compiladas, DIR_MIGRACOES por variável, build dos pacotes com o coletor, scripts de build, .gitignore de dist; sem mexer no Dockerfile (o devops troca o CMD depois).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -526,3 +527,5 @@ DECISÃO DO DONO (2026-11-18 19:38): P-110-32 = B: o teto do F8 (pacote de gráf
 - 2026-11-18 21:09: 2026-11-18 21:09 E2.146: SuccessExitStatus=143 nas 4 units de serviço (decisão técnica do devops: o 3 não vira sucesso porque cobre também a coleta parcial); parecer aprovado; falta provar na VM que docker compose run propaga 143. fila475: commit local.
 - 2026-11-18 21:10: 2026-11-18 21:10 fila475: systemd commitado local 4e45d74c; push quando o GitDev voltar.
 - 2026-11-18 21:11: 2026-11-18 21:11 E2.145: prova do lote 5b na branch descartável: server compila com tsc (162 .js, 1.3 MB), pacotes com o coletor compilam, api sobe de dist com o --import do APM e responde /health/live 200; coleta sai 2 em uso inválido. Quebras e soluções: migrações importam ../src (compiladas à parte com rewrite), DIR_MIGRACOES por env, tsconfig de build sem herdar o base. Não provado: node-pg-migrate rodando os .js e o node_modules de produção. Relatório copiado para docs/architecture/110-lote5b-prova.md.
+- 2026-11-18 21:16: 2026-11-18 21:16 fila476: lote 5a commitado local 0dfb92cc; worktree 110-l5b do lote 5b a partir dele. E2.147: parte de código do 5b.
+- 2026-11-18 21:16: brief selado docs/briefs/110-ship-to-production-node-backend-37.md df3dcdb49b00461fd80959d561d7d6a3c3adbf4e5a7e367832a1942ed69bd09f
