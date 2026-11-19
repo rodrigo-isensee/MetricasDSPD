@@ -407,6 +407,7 @@
 - E2.394 (qa-engineer): delta do QA do Expandir com 5 linhas.
 - E2.395 (node-backend): K-342, ordem esperada no teste pg de setor.
 - E2.396 (node-backend): volta única dos times de fluxos ativos (review A1 a A4).
+- E2.397 (tech-lead): delta do review dos times de fluxos ativos.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1449,3 +1450,7 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 - 2026-11-19 20:24: E2.395: expectativa do teste pg ajustada para ['plataformas','sem-setor'] (o teste ordena os ids); lint rc 0. fila736: commit e lote 2 de novo.
 - 2026-11-19 20:25: brief selado docs/briefs/110-ship-to-production-node-backend-88.md 256c6207f2a99fdb03cd8dca82f498a2dbc4bb6ae593d7e5bb63a06026473d7e
 - 2026-11-19 20:25: E2.390 review dos times ativos reprovado: A1 filtro em lerTimesAtivos mudaria o histórico do O1 (fica só em lerTimesOpcoes); A2 migração 0043 reservada à feature/098-b1-nomes-times (renumerar para 0044); A3 deploy/sql; A4 teste do reduzir. E2.396 volta única.
+- 2026-11-19 20:27: E2.394 delta do QA do Expandir aprovado em 1a731420 (4 arquivos rc 0; mutantes 10 linhas e cartão grande aberto mortos). Expandir liberado (fila737).
+- 2026-11-19 20:33: E2.396 volta dos times ativos: filtro só em lerTimesOpcoes (lerTimesAtivos intacta, histórico do O1 preservado), migração renumerada para 0044 (43 reservada à 098-b1, documentado no teste estático), deploy/sql 0044 gerado e consolidado montado à mão (db:sql não roda no sandbox), teste do reduzir; pronto do server rc 0. fila738: db:sql fora do sandbox, commits; depois delta do review.
+- 2026-11-19 20:35: brief selado docs/briefs/110-ship-to-production-tech-lead-117.md b0226ae46996a248c6bcf05bebfa5af1044a7970ea6b3203041ff27aa4732355
+- 2026-11-19 20:35: fila738: db:sql rodado (consolidado igual ao montado, grants sem mudança); times ativos em cf237117. E2.397 delta do review disparado. Pergunta ao dono: O14 por Origem da demanda (campo 49) em vez de área e sistema.
