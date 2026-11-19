@@ -331,6 +331,7 @@
 - E2.318 (node-backend): volta do nome no Apontamento, ramo sem teste e caso do QA A1.
 - E2.319 (tech-lead): delta do review do K-215 no back.
 - E2.320 (qa-engineer): delta do QA do K-342.
+- E2.321 (node-backend): Visão geral com dado real (P-110-52).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -422,6 +423,7 @@ DECISÃO DO DONO (2026-11-19 09:38): P-110-48 (Q6 da E2.288, O27): recoleta comp
 DECISÃO DO DONO (2026-11-19 09:38): P-110-49 (Q7 da E2.288, O22 primeiro toque): A o arquiteto desenha as opções de fonte (primeiro movimento, comentário, atribuição depois da criação) e o dono escolhe antes do código (recomendado), B sem dado real por ora → "A" · atributos: confere=seguro; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 09:39): P-110-50 (Q8 da E2.288, K-342): fechar a lista dos 6 setores no código (setor novo exige mudança de código; protege a cascata setor para equipe), A sim (recomendado), B manter aberta pelo dicionário → "A" · atributos: confere=seguro; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da homologação; A seguir sem o DevOps com o nome desligado até o teste S-B e S-B2 (recomendado), B ligar o nome sem esse teste, risco apresentado ao dono e aceito por ele: se a VPN ou a borda trocarem o IP de origem, todo usuário da VPN vê nomes e horas; sistema só acessível pela VPN (P-110-43) → "B" · atributos: confere=rapido; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 13:55): P-110-52 (V-1 da E2.310): Visão geral vazia porque VISAO_GERAL está fora de METRICAS_ORIGEM_REAL; A ligar agora os resumos que já têm dado real (operacional, tático, sustentação) e mostrar sem dado no resto (recomendado), B deixar para depois → "A" · atributos: confere=rapido; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1174,3 +1176,4 @@ DECISÃO DO DONO (2026-11-19 09:48): P-110-51: nome da pessoa no Apontamento da 
 - 2026-11-19 13:28: E2.318 (node-backend): ramo inalcançável de mascara em faixas-ip.ts simplificado (mesmo comportamento), caso do QA A1 (lixo à esquerda no X-Forwarded-For oculta o nome); pronto do server rc 0 com cobertura 100%. Commit e rodada pedidos (fila646).
 - 2026-11-19 13:29: E2.319 (tech-lead): delta do K-215 back aprovado em 488e042d; A5 recomendado (ciclo referencia e acelerato pelo CAMPOS_RECORTE; mover a constante para referencia). Merge pedido depois das equipes e dos nomes (fila647).
 - 2026-11-19 13:31: E2.320 (qa-engineer): delta do QA do K-342 aprovado em ff5978a6 (M1c agora morre). Merge pedido depois do K-215 back (fila648).
+- 2026-11-19 13:56: brief selado docs/briefs/110-ship-to-production-node-backend-76.md 34db7321a6f02eb99711b96ceac2e08fed2b02d8f84c747ff1d9ffb37ec03bed
