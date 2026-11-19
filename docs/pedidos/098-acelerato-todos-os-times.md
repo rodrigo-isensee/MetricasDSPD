@@ -31,6 +31,7 @@
 - E1.16 (security-engineer): delta da segurança do B1 no mesmo head.
 - E1.17 (node-backend): resolver o conflito do merge da develop (T8) em server/tests/migracoes.ts, 0042 antes da 0043; o checksums.json o assistente regenera.
 - E1.18 (node-backend): lote A2, recorte do Acelerato com as organizações 3 e 13 (decisão 6), retomado no GitDev em 19/11.
+- E1.19 (node-backend): volta do A2 pela P-110-40, sem REMOVER EQUIPE e 00. Geral no recorte.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -89,3 +90,4 @@ PERGUNTA AO DONO (2026-11-18 03:02): review do plano 098; não trava código, s�
 - 2026-11-18 06:44: deltas do B1 no head 34793256: review aprovado (A5: PR com teto excedido, 171 linhas), segurança aprovada, QA reprovado só pelo A7 (falta a 0042 do T8, esperado). B1 entra na fila logo depois do T8, com a branch atualizada e o QA revalidando o A7 no CI do PR (fila325).
 - 2026-11-18 09:51: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-5.md 9e0fee2f1aa3b5d32c41a1d9ede7df9926e0d40db2ce6ac7fcd9184a8d223fcf
 - 2026-11-19 08:52: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-6.md 77e6e727c7f19e884eb31e3b845ddd143c5e8cba353e74392d3ed74188fdecea
+- 2026-11-19 09:03: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-7.md 51fa4c70f5eb6eb8cadc124224f74eddd8ed1315200a1c36dc579e887b82dca2
