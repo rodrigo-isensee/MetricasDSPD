@@ -291,6 +291,9 @@
 - E2.278 (tech-lead): review do lote 5 do backlog (K-186, K-175, K-176).
 - E2.279 (qa-engineer): QA do lote 5 do backlog.
 - E2.280 (tech-lead): delta do review da correção das equipes (0.3.0 e changelog).
+- E2.281 (node-backend): implementação da P-110-36 pelo desenho E2.276.
+- E2.282 (security-engineer): parecer de segurança do desenho da P-110-36.
+- E2.283 (node-backend): porte do K-215 (lista longa) ao back do GitDev.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -367,6 +370,9 @@ DECISÃO DO DONO (2026-11-19 06:12): P-110-33: a métrica T15 (tamanho das sprin
 DECISÃO DO DONO (2026-11-19 06:20): P-110-34: a versão definitiva (estável) dos pacotes compartilhados continua saindo da publicação de homologação do DevOps; a ADR 0034 é ajustada à prática e o controle de a main do front usar só versão estável fica dispensado (contra a recomendação A do Jarvis). → "B" · atributos: confere=rapido; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 08:04): P-110-35: promover o front develop para homolog agora com o T15 (pacotes 0.2.0 ainda fora do registry); A esperar (recomendado), B promover agora; dono escolheu B → "a parte de front tambem porque o erro nos apontamento continue" · atributos: confere=rapido; forge=0.47.7
 DECISÃO DO DONO (2026-11-19 08:19): P-110-36: nome da pessoa na aba Apontamento em homologação; A ligar já com acesso restrito à rede interna (recomendado), B ligar sem restrição, C manter até o login pelo AD; complemento do dono: login pelo ad nao precisa agora; revê a decisão de 2026-11-01 do pedido 059 (P-1 da segurança) → "A" · atributos: confere=seguro; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 08:56): P-110-37 (E8 do pedido 097, filtro Equipe em todas as telas): P1 Estratégico sem filtro de equipe, exceção declarada na tela; P2 Catálogo, Dados, Preferências, Ajuda e 404 sem o filtro; P3 Apontamento recebe e devolve a equipe; A as três recomendações → "A" · atributos: confere=rapido; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 08:57): P-110-38 (pergunta K-408 do pedido 109, de 2026-11-17 22:34): quando o início ou o fim real de uma Sprint muda depois no BusinessMap, T8 e T15 de períodos passados recalculam (A, como as outras métricas; recomendado) ou ficam congelados (B, tabela de versões da sprint); com A a ADR 0035 fica como proposta guardada e a migração não é escrita → "A" · atributos: confere=barato; forge=0.47.7
+DECISÃO DO DONO (2026-11-19 08:59): P-110-39 (K-309, pergunta do pedido 102): proteção de envio de código adaptada ao GitLab; A o time prepara a versão do pre-push para o GitLab e deixa pronta para o dono aplicar com um comando, main segue bloqueada; B deixar como está → "A" · atributos: confere=seguro; forge=0.47.7
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1033,3 +1039,10 @@ DECISÃO DO DONO (2026-11-19 08:19): P-110-36: nome da pessoa na aba Apontamento
 - 2026-11-19 08:45: brief selado docs/briefs/110-ship-to-production-tech-lead-90.md fdc9defe9d5ac8c17238cbcdbc8791a0eb02687595a0dbd8be1ba5ac85a3bb31
 - 2026-11-19 08:46: brief selado docs/briefs/110-ship-to-production-qa-engineer-46.md 38ad360da298308654359d1f2c960d8499acc21915932ef6e6d81bb5855c748b
 - 2026-11-19 08:46: brief selado docs/briefs/110-ship-to-production-tech-lead-91.md e514f060479ad202ef16361986f6a74634918789c6719450b840aba74851a75f
+- 2026-11-19 08:50: brief selado docs/briefs/110-ship-to-production-node-backend-65.md d61c3523a3053df6a20a8616fd8a994eb16c789b74859e84c06bdad8892d3b7a
+- 2026-11-19 08:52: brief selado docs/briefs/110-ship-to-production-node-backend-66.md d9f18dd40ae7617451366810a03614be366b121679586594841a56695a803ab2
+- 2026-11-19 08:53: brief selado docs/briefs/110-ship-to-production-security-engineer-29.md 1f6715f440c11d2004b145b512a2caaa7854507bd4bb9f373d0d19630a0fa5bd
+- 2026-11-19 08:56: E2.283 (node-backend): K-215 do back portado em k215-back (7 arquivos de server e packages pelo merge-base 55308e884, patch limpo; testes rc 0; pg sem rodar). Muda o contrato (campo opcional recorte em OpcoesFiltroSustentacao): entra na mesma conta de versão dos pacotes que a correção das equipes; docs do K-215 (docs/api, OpenAPI, changelog) a decidir no review. Commit pedido (fila614).
+- 2026-11-19 08:57: E2.278 e E2.279: lote 5 aprovado em review (A1 a A3 recomendados) e QA; commit dos pareceres 5e19eb18; merge pedido (fila613). E2.277: lote 1 reprovado por A1 (migração 0044, a 0043 é do B1 do 098) e A2 (trazer a análise 109 para a branch); volta ao arquiteto depois das urgentes. E2.282 (security-engineer) disparado sobre o desenho da P-110-36.
+- 2026-11-19 08:57: E8 do 097 com a P-110-37: falta a Visão geral com filtro Equipe por fonte (A2 do levantamento de UX, protótipo antes) e a continuidade da equipe no Apontamento (A1); cartão a abrir depois das urgentes.
+- 2026-11-19 08:59: E2.281 (node-backend): P-110-36 implementada em urg-apont-nomes (faixas-ip.ts, guarda R8-1 em config.ts, rede.ts com X-Forwarded-For da direita para a esquerda, rota com Pessoa n fora da rede interna e log sem IP, nginx.conf do back, revisões das ADRs 0020 (rev. 8) e 0018 (rev. 2), ficha docs/devops/110-ficha-apontamento-nomes.md, .env.example só com nomes); 226 testes rc 0, typecheck, lint, format e docs rc 0. Pendentes: segurança (S-3, S-4), DevOps (C-1 a C-3 e smokes S-A, S-B antes de ligar), nginx do front no repositório do front. O agente tentou git stash (barrado pelo hook). Commit pedido (fila615).
