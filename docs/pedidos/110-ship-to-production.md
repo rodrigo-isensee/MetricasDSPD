@@ -211,6 +211,8 @@
 - E2.198 (qa-engineer): QA do porte do K-416 no front.
 - E2.199 (devops-engineer): volta dos recomendados do 5a: troca do digest manual pela revisão semanal, sem Dependabot (GitDev), testing.ts fora do contexto.
 - E2.200 (tech-lead): delta do review dos recomendados do 5a (45aeb414..68de757e).
+- E2.201 (software-architect): decisão técnica do porte do T15: opção A (web e e2e no back até o passo 5 da divisão) ou B (passo 5 antes), ordem e donos.
+- E2.202 (qa-engineer): K-417, seletor barra-filtros-apontamento em e2e/tests/apontamento-qa.spec.ts no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -706,3 +708,6 @@ ORDEM DO DONO (2026-11-18 22:12): O-110-35: terminado o 110, o time volta ao bac
 - 2026-11-18 23:12: brief selado docs/briefs/110-ship-to-production-tech-lead-65.md 89fec722c7ec2752591e6d5ca2ba55904789f11c7e4d501cd6c20841745f31b6
 - 2026-11-18 23:14: brief selado docs/briefs/110-ship-to-production-qa-engineer-34.md 5381a395655125422a704f5446578e98193cac521b1bbd4b60b47ef828ea71c7
 - 2026-11-18 23:14: E2.200: delta do review dos recomendados do 5a aprovado no 68de757e (A1 a A3 resolvidos; .github sem diff contra a base). fila507: front-k413 com typecheck e lint do e2e rc 0; front-k416 com unit indice 4 verdes, typecheck do web rc 0 e CT-65 no tema escuro 4 verdes (logs copiados para a pasta 110-logs-f507 do scratchpad). fila509: merge do K-413 no front e dos recomendados do 5a no back; QA do K-416 fecha com as saídas.
+- 2026-11-18 23:15: E2.198: QA do porte do K-416 no front aprovado no e1e31d0a (unit 4 verdes rerrodado no sandbox; typecheck e CT-65 pelos logs do assistente; A1 recomendado do JSDoc aberto); forge-check docs na worktree rc 0 pelo Jarvis. fila510: merge do K-416 no front depois do K-413 e promoção do front.
+- 2026-11-18 23:16: fila-gitdev 23:16: pacotes mesclados na develop pelo MR !24 (squash), develop = 60065a29; pipeline failed sem jobs (P-110-18), pronto rc 0, pg 362 verdes; nada publicado no registry.
+- 2026-11-18 23:19: brief selado docs/briefs/110-ship-to-production-software-architect-15.md 11d84a2e823260d7ce6265a5668683956149e8b3fe007c47312d0ff5ae2cfa07
