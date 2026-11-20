@@ -25,10 +25,24 @@ const posicaoDoCabecalho = (page: Page) =>
 
 test.describe('MOB-CA-5 viewport baixo 800x500', () => {
   test.use({ viewport: { width: 800, height: 500 } })
-  test('MOB-CA-5: o cabeçalho rola com a página', async ({ page }) => {
+  test('MOB-CA-5: o cabeçalho rola com a página @movel', async ({ page }) => {
     await abrir(page, '/')
     expect(await posicaoDoCabecalho(page)).not.toBe('sticky')
-    await page.mouse.wheel(0, 400)
+    await page.evaluate(() => window.scrollBy(0, 400))
+    // a rolagem é assíncrona: espera o scrollY assentar antes de medir
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            new Promise<number>((resolve) => {
+              const antes = window.scrollY
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve(window.scrollY === antes ? antes : -1)),
+              )
+            }),
+        ),
+      )
+      .toBeGreaterThan(0)
     const topo = await page
       .locator('header')
       .first()
@@ -39,7 +53,7 @@ test.describe('MOB-CA-5 viewport baixo 800x500', () => {
 
 test.describe('MOB-CA-5 viewport alto 800x800', () => {
   test.use({ viewport: { width: 800, height: 800 } })
-  test('MOB-CA-5: o cabeçalho segue fixo no topo', async ({ page }) => {
+  test('MOB-CA-5: o cabeçalho segue fixo no topo @movel', async ({ page }) => {
     await abrir(page, '/')
     expect(await posicaoDoCabecalho(page)).toBe('sticky')
   })
@@ -48,7 +62,7 @@ test.describe('MOB-CA-5 viewport alto 800x800', () => {
 for (const altura of [500, 800]) {
   test.describe(`MOB-CA-26 nota da amostra insuficiente em 1024x${altura}`, () => {
     test.use({ viewport: { width: 1024, height: altura } })
-    test(`MOB-CA-26: nota sob a tabela, lida pelo leitor de tela, sem title e sem violação do axe (${altura})`, async ({
+    test(`MOB-CA-26: nota sob a tabela, lida pelo leitor de tela, sem title e sem violação do axe (${altura}) @movel`, async ({
       page,
     }) => {
       await page.route(/\/api\/apontamento\?/, (route) =>

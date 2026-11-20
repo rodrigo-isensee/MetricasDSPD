@@ -15,8 +15,37 @@
         } catch (e) {}
       })()
     </script>
+    <style>
+      /* F9c (MOB-CA-26): aviso de navegador sem suporte a color-mix(). Vive aqui, fora do Tailwind e do React,
+         para aparecer mesmo quando o CSS do app não funciona. Escondido por padrão; o @supports not o revela. */
+      #aviso-navegador {
+        display: none;
+        margin: 0;
+        padding: 12px 16px;
+        background: #fff4ce;
+        color: #3b2f00;
+        border-bottom: 2px solid #7a5a00;
+        font:
+          16px/1.4 system-ui,
+          sans-serif;
+      }
+      @supports not (color: color-mix(in srgb, red, blue)) {
+        #aviso-navegador {
+          display: block;
+        }
+        /* MOB-CA-26: só o aviso, sem o app sem estilo logo abaixo */
+        #root {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="aviso-navegador" role="alert" data-testid="aviso-navegador">
+      <strong>Este navegador não é compatível com o Métricas DSPD.</strong>
+      O painel não aparece corretamente aqui. No iPhone ou iPad, atualize o sistema para o iOS 16.4
+      ou mais novo. No computador ou Android, atualize o Chrome, o Edge ou o Firefox.
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
