@@ -115,10 +115,10 @@ for (const tela of TELAS) {
     }) => {
       await page.goto('/metricas')
       await expect(
-        page.getByRole('heading', { level: 1, name: 'Catálogo de métricas' }),
+        page.getByRole('heading', { level: 2, name: 'Catálogo de métricas' }),
       ).toBeVisible()
       const contagem = page.getByTestId('contagem-catalogo')
-      const linhasDaTabela = page.getByRole('table').getByRole('row')
+      const linhasDaTabela = page.getByTestId('tabela-catalogo').getByRole('row')
       await expect(contagem).toHaveText(/^\d+ de \d+ linhas$/)
       // total derivado da tabela renderizada (cabeçalho fora), sem número fixo
       const total = (await linhasDaTabela.count()) - 1
@@ -192,16 +192,17 @@ test.describe('complementares: fluxos a 1280 px', () => {
     page,
   }) => {
     await page.goto('/metricas')
-    await expect(page.getByRole('row', { name: /^O17 .*Sustentação.*Acelerato/ })).toContainText(
+    const tabela = page.getByTestId('tabela-catalogo')
+    await expect(tabela.getByRole('row', { name: /^O17 .*Sustentação.*Acelerato/ })).toContainText(
       'Real',
     )
-    await expect(page.getByRole('row', { name: /^O5 / })).toContainText('Real')
-    await expect(page.getByRole('row', { name: /^O3 / })).toContainText('Real')
-    const reais = await page.getByRole('cell', { name: 'Real', exact: true }).count()
-    const semDado = await page.getByRole('cell', { name: 'Sem dado real', exact: true }).count()
+    await expect(tabela.getByRole('row', { name: /^O5 / })).toContainText('Real')
+    await expect(tabela.getByRole('row', { name: /^O3 / })).toContainText('Real')
+    const reais = await tabela.getByRole('cell', { name: 'Real', exact: true }).count()
+    const semDado = await tabela.getByRole('cell', { name: 'Sem dado real', exact: true }).count()
     expect(reais + semDado).toBe(67)
-    await expect(page.getByRole('cell', { name: 'Fictícios', exact: true })).toHaveCount(0)
-    await expect(page.getByRole('cell', { name: 'Da coleta', exact: true })).toHaveCount(0)
+    await expect(tabela.getByRole('cell', { name: 'Fictícios', exact: true })).toHaveCount(0)
+    await expect(tabela.getByRole('cell', { name: 'Da coleta', exact: true })).toHaveCount(0)
   })
 
   test('COMP-06 link direto #s9 abre a seção no cartão', async ({ page }) => {

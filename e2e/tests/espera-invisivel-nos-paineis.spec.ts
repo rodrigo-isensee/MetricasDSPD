@@ -219,12 +219,13 @@ test.describe('Visão geral e catálogo (critérios 7 e 8)', () => {
   }) => {
     await page.goto('/metricas')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    const tabela = page.getByTestId('tabela-catalogo')
     for (const [, , , nivel] of PAINEIS)
       await expect(
-        page.getByRole('row', { name: new RegExp(`Espera invisível · ${nivel}`) }),
+        tabela.getByRole('row', { name: new RegExp(`Espera invisível · ${nivel}`) }),
       ).toHaveCount(1)
     await expect(page.getByRole('option', { name: 'Espera invisível' })).toHaveCount(0)
-    await expect(page.getByRole('row', { name: /Espera invisível/ })).toHaveCount(4)
+    await expect(tabela.getByRole('row', { name: /Espera invisível/ })).toHaveCount(4)
   })
 })
 

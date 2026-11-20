@@ -6,18 +6,11 @@ const VISOES_OPERACIONAL = [
   '/operacional?cadencia=semanal',
   '/operacional?cadencia=sustentacao',
 ]
-const DESTINOS = [
-  'Visão geral',
-  'Operacional',
-  'Tático',
-  'Estratégico',
-  'Catálogo de métricas',
-  'Dados e coletas',
-]
+const DESTINOS = ['Visão geral', 'Operacional', 'Tático', 'Estratégico', 'Dados e coletas']
 
 test.use({ viewport: { width: 1280, height: 800 } })
 
-test('NAV-01/02 entrada em / e 6 destinos na ordem (sem Sustentação: é uma visão do Operacional), aria-current só na rota atual @smoke', async ({
+test('NAV-01/02 entrada em / e 5 destinos na ordem (sem Sustentação: é uma visão do Operacional), aria-current só na rota atual @smoke', async ({
   painel,
   page,
 }) => {

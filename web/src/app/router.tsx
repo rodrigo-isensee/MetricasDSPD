@@ -1,6 +1,7 @@
 import { createBrowserRouter, createMemoryRouter, type RouteObject } from 'react-router'
 import { AppShell } from './AppShell'
 import { RedirecionaEsperaInvisivel } from './RedirecionaEsperaInvisivel'
+import { RedirecionaCatalogo } from './RedirecionaCatalogo'
 import { RedirecionaSustentacao } from './RedirecionaSustentacao'
 import { ErroDeRota, PaginaNaoEncontrada } from './Erros'
 
@@ -38,7 +39,8 @@ export const ROTAS: RouteObject[] = [
           // Antiga página: só redireciona (síncrono, sem chunk de página).
           { path: 'sustentacao', Component: RedirecionaSustentacao },
           { path: 'espera-invisivel', Component: RedirecionaEsperaInvisivel },
-          { path: 'metricas', lazy: lazy(() => import('@/features/catalogo/CatalogoPage')) },
+          // Antigo catálogo: virou seção da Ajuda; o endereço salvo continua abrindo (síncrono, sem chunk).
+          { path: 'metricas', Component: RedirecionaCatalogo },
           { path: 'dados', lazy: lazy(() => import('@/features/dados/DadosPage')) },
           {
             path: 'preferencias',

@@ -30,4 +30,27 @@ describe('Ajuda: termos autoexplicativos', () => {
     renderizarApp('/ajuda#termo-percentil')
     await waitFor(() => expect(document.getElementById('termo-percentil')).toHaveFocus())
   })
+
+  it('o índice "Nesta página" aponta para o catálogo e para as mudanças de critério', async () => {
+    renderizarApp('/ajuda')
+    const indice = await screen.findByRole('navigation', { name: 'Nesta página' })
+    expect(within(indice).getByRole('link', { name: 'Catálogo de métricas' })).toHaveAttribute(
+      'href',
+      '/ajuda#catalogo',
+    )
+    expect(within(indice).getByRole('link', { name: 'Mudanças de critério' })).toHaveAttribute(
+      'href',
+      '/ajuda#criterios',
+    )
+    expect(screen.getByRole('region', { name: 'Catálogo de métricas' })).toBeInTheDocument()
+  })
+
+  it('o rodapé tem um link para o catálogo na Ajuda', async () => {
+    renderizarApp('/ajuda')
+    const rodape = await screen.findByTestId('rodape')
+    expect(within(rodape).getByRole('link', { name: 'Catálogo de métricas' })).toHaveAttribute(
+      'href',
+      '/ajuda#catalogo',
+    )
+  })
 })

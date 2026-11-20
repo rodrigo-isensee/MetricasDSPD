@@ -96,7 +96,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
   }) => {
     test.setTimeout(400_000)
     await page.goto('/metricas')
-    const linhas = page.locator('[data-testid="tabela-catalogo"] tbody tr, table tbody tr')
+    const linhas = page.locator('[data-testid="tabela-catalogo"] tbody tr')
     await expect(linhas.first()).toBeVisible()
     const dados = await linhas.evaluateAll((trs) =>
       trs.map((tr) => {
