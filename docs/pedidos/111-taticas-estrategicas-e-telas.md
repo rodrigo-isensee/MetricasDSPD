@@ -129,3 +129,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:11: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-11.md 01d652a63ffbb08dca8d9b2b8460fd898211dbccd20f59c7e63b60d4589fab6b
 - 2026-11-20 16:12: Dono: "Filtros de sustentacao nao estao carregando". Recibo dado; E4.6 (qa-engineer) reproduz e diagnostica; pergunta ao dono o que aparece no lugar.
 - 2026-11-20 16:12: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-6.md 74bbc8aeacf6ac19e75155ceebde93bf72ffbaa8636b37c79a76cedd9135d031
+- 2026-11-20 16:16: Dono sobre os filtros da Sustentação: "aparecia que nao era possivel carregar o filtro" (mensagem de erro da carga, não caixa vazia): aponta para a resposta da API dos filtros na homologação (back 0.4.0), não só para o front. K-448 publicado na homolog do front (pipeline 192501).
+- 2026-11-20 16:18: E4.4 QA da frase do S12 reprovado pelo mesmo A1 do review (rótulo Sem sistema informado sem teste; mutante sobrevive); frase e trims provados por mutante; 111 e2e verdes, só CA-20 e CT-51 (já corrigidos na branch do CA-20). O A1 já está na E4.5.
