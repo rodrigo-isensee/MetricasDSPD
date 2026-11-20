@@ -413,6 +413,7 @@
 - E2.400 (react-frontend): E8 A1 sem a fonte de métricas na aba Apontamento (regra do 060).
 - E2.401 (react-frontend): Expandir, prettier e COMP-13 com o cartão aberto carregando.
 - E2.402 (react-frontend): O14 no web/ do back lendo porOrigem.
+- E2.403 (tech-lead): delta do review do E8 A1 com a ponte fora da aba.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1476,3 +1477,6 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 21:17: fila722/742: Expandir 863776f4 caiu no prettier de expandir.test.tsx e no e2e COMP-13 (30 s estourados; aguardando-coleta ainda visível depois de expandir). E2.401 corrige.
 - 2026-11-19 21:17: brief selado docs/briefs/110-ship-to-production-react-frontend-41.md f390fb714753b39ef1092853249b89412176269f84be8edc67f32214ade9c563
 - 2026-11-19 21:18: E2.398 O14 por Origem da demanda: porOrigem no contrato (porArea, porSistema e demais saem), DimCard.origem_campo49 novo (origem_demanda do T5 intacto), segmentação origem-demanda, aceite da quebra em aceitas.json para a 0.5.0; pronto de metricas e server rc 0 (com load 48 caíram por tempo antes). Pendente: web/ do back lê porArea (E2.402). Merge da develop barrado pelo sandbox.
+- 2026-11-19 21:19: E2.400 E8: hook de equipes do fluxo movido para app/useEquipesDoFluxo.ts com a ponte app/ApontamentoRota.tsx que passa a lista à aba por prop; a aba não importa a fonte de métricas (sem-fonte-metricas 2 rc 0); continuidade 12, apontamento 62, tsc e eslint rc 0. fila745: commit; delta do review antes do MR.
+- 2026-11-19 21:20: E2.401 Expandir: prettier no expandir.test e COMP-13 com esperarPronto depois de expandir e test.slow (estouro do tempo total sob o Worker do mock); 3 de 3 sozinho; format:check rc 0. fila746: commit, pronto, e2e e publicação.
+- 2026-11-19 21:20: brief selado docs/briefs/110-ship-to-production-tech-lead-118.md c35c4d6552103f5589bf770a9d86adf06f9575486b7cea46213ff3274cd6a64a
