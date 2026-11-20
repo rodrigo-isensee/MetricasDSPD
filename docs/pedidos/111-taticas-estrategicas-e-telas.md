@@ -207,3 +207,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-12.md 4677e4d79c4bd8c7a3624c38c1dca93f3c6a59550cac7b93a9a18011771b5d9e
 - 2026-11-20 17:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-12.md 79e84bd34265683013760e1e516d28e154e9c658f31f09977262bb5559b6cdea
 - 2026-11-20 18:00: fila1038: O14 lista commitada (7cd4a54f). fila1037: E1.15 commitada (e6c1080f), lote L1 a L3 em curso. Review E4.18 e QA E4.19 do O14 disparados em paralelo.
+- 2026-11-20 18:03: fila1031: lote pacotes 0.4.0 + CA-20 verde (pronto rc 0, e2e 98). OK do Jarvis pela fila1039 (reviews E4.14 e E3.4; 81fa3a5d só formatação): MR, merge, promoção e publicação.
