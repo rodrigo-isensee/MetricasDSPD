@@ -83,7 +83,7 @@ export function gravarGerados(io: Io, insumos: Insumos, hoje: string): string[] 
   const gravados: string[] = []
   for (const a of alvosGerados(io, insumos)) {
     const existente = io.ler(a.caminho)
-    const novo = aplicarBloco(existente, a.modelo, a.bloco, hoje)
+    const novo = aplicarBloco(existente, a.modelo, a.bloco, hoje, a.caminho)
     if (novo !== existente) {
       io.escrever(a.caminho, novo)
       gravados.push(a.caminho)

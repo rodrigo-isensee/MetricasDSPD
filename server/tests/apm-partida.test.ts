@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { describe, expect, it } from 'vitest';
+import { ambienteFilhoComTmp } from './ajuda-cli-filho.js';
 
 const execFileP = promisify(execFile);
 const servidor = process.cwd();
@@ -12,7 +13,7 @@ const PARTIDA = './src/entradas/apm-partida.ts';
 async function sonda(env: Record<string, string>): Promise<{ transacao: string | null; pg: boolean }> {
   const { stdout } = await execFileP(process.execPath, ['--import', 'tsx', '--import', PARTIDA, 'tests/apm-sonda.ts'], {
     cwd: servidor,
-    env: { PATH: process.env.PATH ?? '', ...env },
+    env: ambienteFilhoComTmp(env),
     timeout: 60_000,
   });
   return JSON.parse(stdout.trim().split('\n').at(-1) ?? '') as { transacao: string | null; pg: boolean };
