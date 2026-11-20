@@ -65,6 +65,8 @@
 - E4.18 (tech-lead): review do O14 com a lista inteira, e a ordem das versões com a fix/110-o14-mapa-real.
 - E4.19 (qa-engineer): QA do O14 com a lista inteira.
 - E4.20 (node-backend): O14 por Origem da demanda (fix/110-o14-mapa-real) com a develop, versões 0.5.0 e o aceite do contrato.
+- E4.21 (react-frontend): volta dos gráficos, review A5 e UX A7 (o total da frase soma a categoria fixa no fim).
+- E4.22 (react-frontend): O14 no front lê porOrigem (pacotes 0.5.0), depois da E4.20 publicada; leva o A3 do QA dos gráficos.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -210,3 +212,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:00: fila1038: O14 lista commitada (7cd4a54f). fila1037: E1.15 commitada (e6c1080f), lote L1 a L3 em curso. Review E4.18 e QA E4.19 do O14 disparados em paralelo.
 - 2026-11-20 18:03: fila1031: lote pacotes 0.4.0 + CA-20 verde (pronto rc 0, e2e 98). OK do Jarvis pela fila1039 (reviews E4.14 e E3.4; 81fa3a5d só formatação): MR, merge, promoção e publicação.
 - 2026-11-20 18:04: E4.18 review do O14 lista reprovado: A1 todas obrigatório quebra o gate de contrato (docs:check INCOMPATÍVEL); A2 contraria a DECISÃO DO DONO de 2026-11-19 20:45 (pedido 110: O14 pelo campo 49 Origem da demanda, 6 opções, em vez de área e sistema). ERRO-JARVIS: a E4.13 foi aberta sem conferir as decisões do dono do 110 sobre o mesmo contrato. Decisão técnica do tech-lead: a fix/110-o14-mapa-real (aprovada em review e QA) entra primeiro e leva a 0.5.0; a feature/111-o14-lista não entra (E4.13 e E4.19 superadas); no front o O14 passa a ler porOrigem (6 categorias, a G-1 mostra todas). fila1040: merge da develop na o14-real; E4.20 a seguir.
+- 2026-11-20 18:06: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-8.md fc7b89f84bebd599a1f2278e8aee529e761f7d0cac2287219742b148a2a5ce7d
+- 2026-11-20 18:06: E4.16 QA delta dos gráficos: A1 CA-19 resolvido (mutante do limite de 40% derruba 2), E7 e S12 fecham o total, Total só quando soma, O19 com Não classificado por último; 1673 vitest; 18 de 20 e2e a 375 px (2 alvos de toque já conhecidos da develop). Resta só o A3 (O14), que sai desta branch para a E4.22 (O14 por Origem, decisão de 19/11 20:45). E4.19 QA do O14 lista aprovado, mas superado pela E4.18. Volta E4.21 com o A5 do review e o A7 da UX.
+- 2026-11-20 18:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-18.md d9aebbab7cd983a7e2d33eb4d3b8be88ba304f7c15cb8fab4fb32279e4bf369e
