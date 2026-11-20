@@ -606,6 +606,9 @@
 - E2.593 (ux-designer): revisão de UX da F2 do K-074.
 - E2.594 (tech-lead): delta do review do K-443 depois da volta E2.590.
 - E2.595 (react-frontend): volta única da F2, gravar no padrão só o item clicado, texto e anúncio do lembrado.
+- E2.596 (tech-lead): delta do review da F2 depois da volta única.
+- E2.597 (qa-engineer): delta do QA da F2 depois da volta única.
+- E2.598 (ux-designer): delta da revisão de UX da F2 depois da volta única.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1986,3 +1989,7 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:49: E2.594 delta do K-443 aprovado (classificação conferida no front; A11Y-13 mede todo link sem marcador, sem buraco). A6 recomendado: mais 4 links sozinhos sem 44 px (AvisoRegistroIncompleto:82, BlocoSustentacao:57, CartaoT1:135, CartaoT4:125), somados ao K-444. Parecer e MR pela fila906. F2: review E2.591 reprovou com A1 bloqueante (persistir grava o recorte da visita como padrão: promove o que era só da visita e pode apagar oculto anterior; provedores.test.tsx:144 espera o errado), A2 e A3 recomendados; UX E2.593 aprovou com A1 a A4 recomendados (mesmo defeito, texto oculta no seu padrão vira fica assim nas próximas visitas, anúncio do Ocultar, aviso Desfazer com cronômetro). Volta única ao autor depois do QA E2.592.
 - 2026-11-20 08:52: E2.592 QA da F2 aprovado (20/20; casos à mão ok; mutante cai; axe 0); A1 recomendado: U2 ficou fora (F2b, cartão K-445). K-433 verde no pronto e na pg; merge liberado (fila907). K-443 MR !85 aberto, mescla depois do lote. Volta única E2.595 da F2 com o bloqueante do review e os recomendados A2 e A3 do UX e A3 do review; o cronômetro do Desfazer (UX A4) e os Mostrar sem rótulo de visita (review A2) viram o cartão K-446.
 - 2026-11-20 08:52: brief selado docs/briefs/110-ship-to-production-react-frontend-75.md d0099f09ed2d11670981a29b4f5b69455279395bba4836bfe1111b4e6c89fdf2
+- 2026-11-20 08:56: K-443 na develop do back (!85, 37250a464). Quadro: K-435, K-442, K-432, K-088, K-431 e K-443 para Pronto. E2.595 volta da F2 feita em 4485fdf (persistirId só com o id clicado; testes de promoção e perda; textos fica assim nas próximas visitas e oculta só nesta visita; PREF-11 confere o padrão vazio depois do Desfazer; vitest 243, e2e 20). Push pela fila908; deltas E2.596 a E2.598.
+- 2026-11-20 08:56: brief selado docs/briefs/110-ship-to-production-tech-lead-187.md 442c8c5bb06d645c3d128ec73b03d461b4298fb86bead308b54410fdb6b46d64
+- 2026-11-20 08:56: brief selado docs/briefs/110-ship-to-production-qa-engineer-101.md 0a165595e17d13c2af29e6973c29d9ea351765925935c0bdc09f76e0b075d87f
+- 2026-11-20 08:56: brief selado docs/briefs/110-ship-to-production-ux-designer-39.md 9d93d6fa009e89fa5b7c42d1035d767ba2da12d15382aae917ec0bf511f99d55
