@@ -1,7 +1,7 @@
 Agente destino: forge:react-frontend
 Pedido: 110-ship-to-production
 Tipo: codigo
-Branch: fix/110-k342-setores-fechados   Base: develop   Base-sha: a80c3d5a32468980fbdd33c22383425f07a2ed73
+Branch: fix/110-bl5-diag-trava   Base: develop   Base-sha: d6b64938bd2c9b52e734432ce198a1215f6154f4
 Etapa: codigo   Cobre: E2.576
 
 ## Objetivo
