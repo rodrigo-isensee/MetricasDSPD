@@ -37,7 +37,8 @@ const fonteApi = () =>
     tipo: { value: 'api' },
     obter: {
       value: (id: MetricaId, ...resto: unknown[]) => {
-        if (origemDaMetrica(id) === 'sem-dado') {
+        // Visão geral: com os pacotes 0.4.0 tem dado real; o caso sem dado real segue coberto forçando a resposta da API.
+        if (origemDaMetrica(id) === 'sem-dado' || id === 'VISAO_GERAL') {
           const c = corpoSemDadoReal(id)
           return Promise.reject(new SemDadoRealErro(c.metrica, c.motivo))
         }
