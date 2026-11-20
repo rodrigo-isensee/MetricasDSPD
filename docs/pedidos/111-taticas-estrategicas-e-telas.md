@@ -67,6 +67,8 @@
 - E4.20 (node-backend): O14 por Origem da demanda (fix/110-o14-mapa-real) com a develop, versões 0.5.0 e o aceite do contrato.
 - E4.21 (react-frontend): volta dos gráficos, review A5 e UX A7 (o total da frase soma a categoria fixa no fim).
 - E4.22 (react-frontend): O14 no front lê porOrigem (pacotes 0.5.0), depois da E4.20 publicada; leva o A3 do QA dos gráficos.
+- E4.23 (tech-lead): delta do review do O14 por Origem depois do merge da develop.
+- E4.24 (qa-engineer): delta do QA do O14 por Origem depois do merge da develop.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -217,3 +219,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-18.md d9aebbab7cd983a7e2d33eb4d3b8be88ba304f7c15cb8fab4fb32279e4bf369e
 - 2026-11-20 18:18: K-457 não reproduz na develop do back (forge-check docs rc 0 na worktree k457-docs-antigos): fechado sem mudança.
 - 2026-11-20 18:23: E4.20 feita sem commit (o14-real): 11 conflitos resolvidos (porOrigem com semCampo; listas de sem-dado da develop), hashes novos do mock (base 1e620137), pacotes 0.5.0, changelog de mudança que quebra, aceitas.json vazio; contratos 241, metricas 1532, mock 271, server 3057, web/src/data 81; docs:check ok. Hash pelo gerador, commit do merge e push pela fila1043; depois delta de review e QA.
+- 2026-11-20 18:27: fila1043: merge da develop concluído na fix/110-o14-mapa-real (48318273), hashes pelo gerador (base 1e620137, BusinessMap 8e8e31a8). Deltas E4.23 e E4.24. fila1044: worktree te-l4 a partir da te-lotes, para o L4 não esperar o merge do L1 a L3.
+- 2026-11-20 18:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-13.md 9ed14d345eb0c7e6cd2dc2f6026007bba1c9f7f6eed2c20c3f46da97370c0a0a
+- 2026-11-20 18:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-13.md b20f7b4d896ff04cbc24fbd594474f024525c5f56e2f959b814e1b0d6f31cc90
