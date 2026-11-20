@@ -565,6 +565,7 @@
 - E2.552 (qa-engineer): delta do QA da F6a do K-074.
 - E2.553 (ux-designer): delta da UX da F6a do K-074.
 - E2.554 (tech-lead): delta do review do plano do K-146.
+- E2.555 (node-backend): lote 3 com as páginas geradas dos contratos fora de dia (tools/docs-contratos, insumos.test.ts).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1854,3 +1855,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:38: E2.550: segurança aprovou a troca do CA-AP-11 no K-431 (paginasLidas só lê o contador, lista fechada, caso novo sem pedido); lote do back K-432 com K-088 e K-431 liberado, depois o K-433 (fila858).
 - 2026-11-20 03:42: Plano do K-146 na develop do back (!78, abafe767). Passo 1 (server no eslint 10) fica para depois da 0.4.0, para não mexer em lock e lint do back na janela da versão.
 - 2026-11-20 03:46: F6a do K-074 aprovada nos três deltas (E2.551 a E2.553) em 8f429234; entra no front depois da correção do e2e da develop (mesmo spec), fila859. COMP-01 semanal a 1280 px perto do prazo de 30 s (22 s isolado), registrado.
+- 2026-11-20 03:46: brief selado docs/briefs/110-ship-to-production-node-backend-101.md 8a9d4a05996067deada6c895ebfd593f9cb536a17adbbfe720d443e536604bcd
+- 2026-11-20 03:47: E2.555: 38 páginas de docs/contratos/metricas regeradas pelo docs:gerar (efeito da semente do lote 3; insumos.test 9/9, docs:check rc 0); commit, pronto e merge pela fila861. Cartão K-437: data do dia no gerador pode reabrir a divergência.
