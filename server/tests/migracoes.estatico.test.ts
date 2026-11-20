@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { gerarBaseMock } from '@metricas-dspd/mock';
 import { describe, expect, it } from 'vitest';
 import { checksumDe } from '../src/plataforma/db/checksums.js';
@@ -12,7 +12,9 @@ const ddls = nomes.map((n) => ({ n, ...MIGRACOES[n]!.ddl(S_PADRAO) }));
 const todoSql = ddls.flatMap((d) => d.up);
 /** Única migração com INSERT: a carga inicial da tabela de times (plano 052, F0). As demais seguem a regra da ADR 0014. */
 const CARGA_INICIAL = '0019_bm_carga_inicial_times';
-const sqlSemCarga = ddls.filter((d) => d.n !== CARGA_INICIAL).flatMap((d) => d.up);
+/** Segunda e última migração com INSERT: a correção dos nomes dos times (pedido 098, E4); só INSERT e fechamento de vigência. */
+const CORRECAO_NOMES = '0045_bm_nomes_times';
+const sqlSemCarga = ddls.filter((d) => d.n !== CARGA_INICIAL && d.n !== CORRECAO_NOMES).flatMap((d) => d.up);
 
 /** Extrai (tabela, coluna, definição) de cada CREATE TABLE (e ALTER TABLE ... ADD/DROP COLUMN): separa por vírgula de nível 0 e ignora restrições. */
 function todasColunas(sqls: string[]): { tabela: string; coluna: string; def: string }[] {
@@ -54,10 +56,34 @@ describe('migrações e singleTransaction', () => {
   });
 });
 
+/** K-439: migrações sem deploy/sql/<nome>.sql por decisão registrada (nome -> motivo). Vazio: todas têm SQL; a falta da 0045 passou em dois reviews só porque ninguém conferia. */
+const SEM_SQL_DE_IMPLANTACAO: Record<string, string> = {};
+
+describe('SQL de implantação (deploy/sql, gerado por `pnpm run db:sql`)', () => {
+  const sqlDe = (n: string) => new URL(`../../deploy/sql/${n}`, import.meta.url);
+  it('toda migração tem deploy/sql/<mesmo nome>.sql (rode `pnpm run db:sql`)', () => {
+    const faltam = nomes.filter((n) => !(n in SEM_SQL_DE_IMPLANTACAO) && !existsSync(sqlDe(`${n}.sql`)));
+    expect(faltam).toEqual([]);
+  });
+  it('as exceções são só de migrações que existem e têm motivo', () => {
+    for (const [n, motivo] of Object.entries(SEM_SQL_DE_IMPLANTACAO)) {
+      expect(nomes, n).toContain(n);
+      expect(motivo.trim().length, n).toBeGreaterThan(0);
+    }
+  });
+  it('o consolidado.sql registra a última migração (e as demais) em dspd_core.pgmigrations, como o gerador escreve', () => {
+    const consolidado = readFileSync(sqlDe('consolidado.sql'), 'utf8');
+    const ultima = nomes[nomes.length - 1]!;
+    expect(consolidado).toContain(`VALUES ('${ultima}', now())`);
+    const naoRegistradas = nomes.filter((n) => !consolidado.includes(`VALUES ('${n}', now())`));
+    expect(naoRegistradas).toEqual([]);
+  });
+});
+
 describe('migrações (análise estática, sem banco)', () => {
   it('nomes NNNN_descricao, sequenciais, ordenados e iguais aos arquivos do diretório', () => {
     const numeros = nomes.map((n) => Number(n.slice(0, 4)));
-    // 0043 está reservada à feature/098-b1-nomes-times (E2.396, A2): o buraco é permitido só para os números reservados.
+    // 0043 ficou vaga: a feature/098-b1-nomes-times a reservara e a develop ocupou 0044; a dela é a 0045. O buraco é permitido só para os números reservados.
     const reservados = [43];
     const esperados = Array.from({ length: Math.max(...numeros) }, (_, i) => i + 1).filter((x) => !reservados.includes(x));
     expect(numeros).toEqual(esperados);
@@ -85,6 +111,13 @@ describe('migrações (análise estática, sem banco)', () => {
     expect(carga).not.toMatch(/TRUNCATE\s+TABLE|ON\s+CONFLICT|SELECT\s+\*|\w\.\*/i);
     expect([...carga.matchAll(/INSERT\s+INTO\s+(\S+)/g)].map((m) => m[1])).toEqual([
       `${S_PADRAO.core}.ref_versao_criterio`, `${S_PADRAO.bm}.ref_time`, `${S_PADRAO.bm}.ref_time_workflow`]);
+    const correcao = ddls.find((d) => d.n === CORRECAO_NOMES)!.up.join('\n');
+    expect(correcao).not.toMatch(/TRUNCATE\s+TABLE|ON\s+CONFLICT|SELECT\s+\*|\w\.\*|DELETE\s+FROM/i);
+    expect([...correcao.matchAll(/INSERT\s+INTO\s+(\S+)/g)].map((m) => m[1])).toEqual([
+      `${S_PADRAO.core}.ref_versao_criterio`, `${S_PADRAO.bm}.ref_time`, `${S_PADRAO.bm}.ref_time_workflow`]);
+    // o único UPDATE é fechar a vigência vigente
+    expect([...correcao.matchAll(/UPDATE\s+(\S+)\s+SET\s+(\w+)/g)].map((m) => [m[1], m[2]])).toEqual([
+      [`${S_PADRAO.bm}.ref_time`, 'vigente_ate'], [`${S_PADRAO.bm}.ref_time_workflow`, 'vigente_ate']]);
   });
   it('só tabelas stg_ têm colunas de pessoa, e só as permitidas (LGPD, data-model §9): varre TODAS as colunas', () => {
     const fora = colunas.filter((c) => !/\.stg_/.test(c.tabela));

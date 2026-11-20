@@ -42,6 +42,7 @@ import * as m0040 from '../migrations/0040_ac_dim_chamado_escala_p.js';
 import * as m0041 from '../migrations/0041_bm_ref_tipo_card_habilitador.js';
 import * as m0042 from '../migrations/0042_bm_sprint.js';
 import * as m0044 from '../migrations/0044_bm_ref_workflow_habilitado.js';
+import * as m0045 from '../migrations/0045_bm_nomes_times.js';
 import type { Ddl } from '../src/plataforma/db/ddl.js';
 import type { Esquemas } from '../src/plataforma/db/esquemas.js';
 
@@ -69,6 +70,7 @@ export const MIGRACOES: Record<string, Modulo> = {
   '0041_bm_ref_tipo_card_habilitador': m0041,
   '0042_bm_sprint': m0042,
   '0044_bm_ref_workflow_habilitado': m0044,
+  '0045_bm_nomes_times': m0045,
 };
 
 export const arquivosDeMigracao = (): string[] =>
