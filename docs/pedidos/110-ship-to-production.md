@@ -2337,3 +2337,4 @@ DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Obj
 - 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-125.md 139e0eadaccd1e622182ba020c3127a17751e3d127a4e885f7a3771e789ab1d0
 - 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-126.md 27121c8009f9e6ceb72c4a0ea50a64c552693abcd9e4d0331718e38ed1d3903a
 - 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-127.md d92fdd3d130052f40b480703b0465c2940b32ec174049d601e2c68d4d2fd31c9
+- 2026-11-20 12:23: fila934: 0.4.0 mesclada na develop (!90, develop c17bef4b); segue changelog, pacotes, homolog e PR da main. E2.711 QA da F9c aprovado em 438c2c6 (47 verdes, 12 @movel por projeto, mutante do texto morre; celular-webkit pendente de prova). F9c aprovada: pareceres e fila pela fila983 (depois do F9a + F9b).
