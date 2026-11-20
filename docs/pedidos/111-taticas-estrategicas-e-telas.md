@@ -280,3 +280,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:15: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-19.md 0c8c36bbcbabbe70c05f3994acaa12a3b3bef7f4ab5cf68a3ea752ff6d3ee8e0
 - 2026-11-20 19:16: fila1053: rede voltou; carimbo da F5, te-l5 (2efb7c22) e te-lotes (e54fd809) no remoto. Review E2.17 do merge da F5 disparado. E1.20 volta do L4 feita sem commit (t12.test.ts com it.each; os 2 mutantes caem; 25 testes; metricas rc 0): commit pela fila1056.
 - 2026-11-20 19:16: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-17.md c9274e9f983d5c90e074e4ed8b027a96c6e7cab241e683adcc5a3c69b308772c
+- 2026-11-20 19:17: E2.22 delta do review do K-463 aprovado em 594c238 (S1 e faixa resolvidos; A2 parcial, A5 novo, A3 e A4 recomendados viram cartão). Espera o QA E2.23.
