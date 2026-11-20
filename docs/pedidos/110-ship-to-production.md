@@ -592,6 +592,7 @@
 - E2.579 (tech-lead): review da F9a do K-074.
 - E2.580 (qa-engineer): QA da F9a do K-074.
 - E2.581 (ux-designer): revisão de UX da F9a do K-074, com a decisão dos links em linha.
+- E2.582 (react-frontend): volta única da F9a, links REUNIOES com 44 px no toque e spec sem o filtro de display inline.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1944,3 +1945,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-ux-designer-34.md 301c16ccb33b546a59d4c88f325fb39aebe5d64488f4196735dc436a646776a4
 - 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-tech-lead-181.md f915ca61926a8c3af0ff761897e9e0f34de6a69786d1f5463e954cf1b4a31d21
 - 2026-11-20 08:22: K-432 (!83) e K-431 (!84) na develop do back (09e19a5b0). E2.581 UX da F9a reprovou: A1 e A2 bloqueantes (links REUNIOES inline-flex no toque; tirar o filtro display inline do spec), A3 recomendado. Desligamento do WSL pedido pelo dono (compactar disco): sem agentes novos; E2.579 e E2.580 interrompidos, a refazer na volta. Estado em docs/kanban/estado-2026-11-20-desligamento.md.
+- 2026-11-20 08:26: E2.579 review da F9a reprovado (A1 bloqueante, mesmo ponto do UX: os 7 links REUNIOES ficam fora pelo filtro display inline do spec; A2 recomendado vira cartão K-443, isenção de link em frase como LegendaPercentis.tsx:32 com confirmação do UX); E2.580 QA aprovado (8/8, tablet 2/2, axe 0, mutante cai). Dono pediu para não ficar parado: volta única E2.582 disparada; assistente retoma K-433, push da F9a e lote B (fila895).
+- 2026-11-20 08:26: brief selado docs/briefs/110-ship-to-production-react-frontend-73.md af239ccbf30743bd114a389d61988408b079ddbd793133643fdc82b01a69badf
