@@ -548,6 +548,7 @@
 - E2.535 (ux-designer): delta da UX da F1a do K-074.
 - E2.536 (devops-engineer): segunda volta das verificações do K-211 (só o cenário depois de uma coleta na V2; aquecimento deixa o cenário 1 quente).
 - E2.537 (tech-lead): terceiro delta do review das verificações do K-211 (final).
+- E2.538 (react-frontend): F6a do K-074, o catálogo vira seção da Ajuda com o /metricas mantido.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1803,3 +1804,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-40.md b69a27222a871419efc5a14db6a0edb99e07f1fc4e29e7177a802b34211d05ce
 - 2026-11-20 02:47: Verificações do K-211: delta reprovado (A8: a API sobe com aquecer e deixa a tendência no cache com a mesma chave do teste, então o cenário 1 mediria cache quente); decisão técnica: a V2 mede só o cenário depois de uma coleta; volta E2.536. A consulta da V1 (só leitura) segue validada. F7a: review e UX aprovados (recomendados de teste e de texto), QA em curso. F1a: deltas E2.533 a E2.535 em 2ebe86aa.
 - 2026-11-20 02:50: brief selado docs/briefs/110-ship-to-production-tech-lead-165.md 133b9cb37a997965e0f893d5096d91834c005d6f113f7051f03b9cbfc2220706
+- 2026-11-20 02:55: brief selado docs/briefs/110-ship-to-production-react-frontend-64.md 404fe3ff57079b32e82a789839ea0e441439d8a880bab5f2df0e858860be93d6
+- 2026-11-20 02:55: F1a do K-074 aprovada nos três deltas (E2.533 a E2.535) em 2ebe86aa (marcador na largura do cartão na grade, 608 e 1232 px medidos); entra no próximo lote do front (fila842). Verificações do K-211 aprovadas (E2.537), MR pela fila840; comandos da V1 entregues ao dono. F6a disparada (E2.538).
