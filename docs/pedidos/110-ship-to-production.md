@@ -510,6 +510,10 @@
 - E2.497 (tech-lead): delta do review do lote 3 (expectativas dos testes do web/ do back com a semente nova).
 - E2.498 (software-architect): plano do próximo passo da tendência do fluxo no mapa real (K-211).
 - E2.499 (ux-designer): fatias de entrega da revisão de usabilidade e do celular (K-074 e K-075) sobre o front atual.
+- E2.500 (tech-lead): review das fatias do K-074 e K-075 e conferência da barra de filtros sem fixação (048-03 = A) no front.
+- E2.501 (tech-lead): segundo delta do review do K-432.
+- E2.502 (security-engineer): segundo delta da segurança do K-432.
+- E2.503 (qa-engineer): segundo delta do QA do K-432.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1715,3 +1719,9 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 01:55: brief selado docs/briefs/110-ship-to-production-software-architect-29.md 075fb3035643855a97befc617bc4fb2611bfc055c537843d9ac6f2c24ce27f3a
 - 2026-11-20 01:55: brief selado docs/briefs/110-ship-to-production-ux-designer-23.md 9fb27701449bb8179c82d6c97355f6fd8c394172ddf0296f2d732c64d122b887
 - 2026-11-20 01:55: Lote 3: expectativas de 2 testes do web/ do back ajustadas à semente nova (E2.495), commit e pronto pela fila817, delta do review E2.497 a selar com o sha. K-432: QA e review aprovados, segurança reprovou por embrulho de tipo (A3); última volta E2.496 com os seletores C0 a C3 da segurança, o resto vira limite documentado. Planos disparados: E2.498 K-211 tendência do fluxo e E2.499 fatias do K-074 e K-075.
+- 2026-11-20 01:58: E2.499 fatias do K-074 e K-075: 14 fatias do front (F1 a F14) em docs/ux/110-k074-k075-fatias.md, ordem de valor U1/U2 primeiro; obsoletos P1-D, U3(b), P5. D-1 (barra e índice fixos no celular, MOB-CA-6 e 7) decidida pelo time sem perguntar ao dono: opção a, nada fixo no celular, coerente com a decisão do dono 048-03 = A e com as decisões do 010 delegadas ao time (D1 = B); F11 segue sem fixação. Achado: BarraFiltros.tsx:261 ainda com md:sticky e tokens.css somando --h-filtros no front; conferir com o tech-lead se a 048-03 = A está implementada.
+- 2026-11-20 01:59: brief selado docs/briefs/110-ship-to-production-tech-lead-152.md e75e34fcd8d7568950bd5ac5b1d39063b2a3e420881f942eddfb66c5a1fee138
+- 2026-11-20 02:00: brief selado docs/briefs/110-ship-to-production-tech-lead-153.md 50ab0685731a86c0ba98d75f14dc47bb57610665232ac1f3d8b76ec4803b52cf
+- 2026-11-20 02:00: brief selado docs/briefs/110-ship-to-production-security-engineer-39.md 275e42c76909257a1d0bffcd560a3cd987e9188634a9c569631af3e40b177ec8
+- 2026-11-20 02:01: brief selado docs/briefs/110-ship-to-production-qa-engineer-87.md 734035c8ede94d57670c8cb61fe227dce303f99f5066f46f634ddaeeb1fb36ff
+- 2026-11-20 02:01: E2.498 K-211: premissa do brief desatualizada (erro do Jarvis, mesma família da retro): a tendência do fluxo já está no mapa real desde o lote 5 do 077 (PR 279, 10/11). Falta só verificar no ambiente: V1 carga inicial com sucesso em ctl_coleta (consulta do devops, o dono roda) e V2 primeira consulta sem cache contra o Postgres real (limite 300 ms); B1 só se V2 passar de 300 ms. Plano em docs/architecture/110-k211-tendencia-fluxo.md (fila821). Disparados os segundos deltas do K-432 (E2.501 a E2.503), últimos do item.
