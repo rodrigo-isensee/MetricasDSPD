@@ -663,6 +663,9 @@
 - E2.650 (tech-lead): delta do review da F7b depois da volta única.
 - E2.651 (qa-engineer): delta do QA da F7b depois da volta única.
 - E2.652 (ux-designer): delta da revisão de UX da F7b depois da volta única.
+- E2.653 (react-frontend): F8 do K-074, índice Ir para com resumo por seção.
+- E2.654 (react-frontend): F10a do K-074, cabeçalho de uma linha e gaveta no celular.
+- E2.655 (react-frontend): F5 do K-074, sem sugestão por papel e confirmação com desfazer nas ações em massa.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2159,3 +2162,7 @@ DECISÃO DO DONO (2026-11-20 10:24): Q-11 (E8), parte 1: a concentração de con
 - 2026-11-20 10:24: brief selado docs/briefs/110-ship-to-production-tech-lead-201.md 900511cf52a0e4fae1fd0f773b71b61805c9969acde1f0945941763a862a8b52
 - 2026-11-20 10:24: brief selado docs/briefs/110-ship-to-production-qa-engineer-113.md e548e7ab8a93deec50d22233510e70ac40b9d86195b70fa4c15defbc730f865b
 - 2026-11-20 10:24: brief selado docs/briefs/110-ship-to-production-ux-designer-47.md 54cf5bd078593daa46013bad9ed35af70344381007ee01a05e64d64416ef122b
+- 2026-11-20 10:26: 0.4.0 com os testes do web commitados (28c34d6a, fila949c); pronto, pg e fluxo da release em curso. E2.652 UX da F7b aprovada no delta (A4 texto do botão longo; A5 reserva menor que o botão: recomendados, cartão K-450). Worktrees front-f8 e front-f10 empilhadas na F9b (60978d68); E2.653 e E2.654. Q-11 parte 2 (período) perguntada.
+- 2026-11-20 10:26: brief selado docs/briefs/110-ship-to-production-react-frontend-85.md f6211ca2fcd36542eeb2e1040caae83876af482116adc05c6532b10446862306
+- 2026-11-20 10:26: brief selado docs/briefs/110-ship-to-production-react-frontend-86.md 3e034d64a622e88292a17980bf4b35191b370d3fdf1b4f29a72c082a82e02df0
+- 2026-11-20 10:27: brief selado docs/briefs/110-ship-to-production-react-frontend-87.md 0ef0a197260d33507355d2ca312aa42d330c52407c3b2b096b521c8788ef84fd
