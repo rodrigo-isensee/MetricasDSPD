@@ -646,6 +646,9 @@
 - E2.633 (software-architect): consulta só leitura de contagens para as táticas e estratégicas (comando de pod para o dono).
 - E2.634 (tech-lead): review do K-448.
 - E2.635 (qa-engineer): QA do K-448.
+- E2.636 (tech-lead): review do K-440.
+- E2.637 (qa-engineer): QA do K-440.
+- E2.638 (ux-designer): revisão de UX do K-440.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2100,3 +2103,7 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 10:00: 0.4.0 commitada na fix/110-visao-geral-real (9a24c7e3 parecer, 10b33ac3 fragmentos, f09dea4b versão no topo; fila934); pronto e pg em curso. E2.631 K-448 feito em c872736 (setAnuncio vazio no mostrarNoLugar; teste novo; preferencias 63). Push pela fila936; E2.634 e E2.635.
 - 2026-11-20 10:00: brief selado docs/briefs/110-ship-to-production-tech-lead-197.md 64110c3a7bb8f70c5ba11bde44a21d4f32bc55ebd6348d5f13f59193b6e715fc
 - 2026-11-20 10:00: brief selado docs/briefs/110-ship-to-production-qa-engineer-109.md 5ed12622e66bc2f049239ec844624b574ed049ad28ab9e1b65112e306e132d8e
+- 2026-11-20 10:02: E2.630 K-440 feito em f7f6531 (aria-expanded no recolhidos, fonte fora do footer no spec, ChipFonte max-w-full, linha de selos sem esmaecer; vitest ui 148, e2e 51). Push pela fila937; portões E2.636 a E2.638. K-448 no remoto (c872736e). E1.46 QA do K-439 aprovado (26/26; 3 mutantes morrem). PERGUNTA AO DONO Q-1 (diagnóstico dos campos 41, 50 e etiquetas SISTEMA: A pelo time com segurança, recomendado; B o dono roda o curl).
+- 2026-11-20 10:02: brief selado docs/briefs/110-ship-to-production-tech-lead-198.md 884f70844232e79e6838398aef471f339a4f46459994219f49ba3de83648c7f0
+- 2026-11-20 10:02: brief selado docs/briefs/110-ship-to-production-qa-engineer-110.md 62e907e228120cb9e580facf5039235f15d22936d10d17fcba39bf5c5f047c9b
+- 2026-11-20 10:02: brief selado docs/briefs/110-ship-to-production-ux-designer-45.md 3555073e49c85306b8a782a477cd541ce45be6a3baaf45ba9c1ada288f75b96f
