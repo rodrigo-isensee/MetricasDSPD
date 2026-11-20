@@ -17,6 +17,7 @@
 - E2.3 (qa-engineer): QA da K-445 (F2b).
 - E2.4 (ux-designer): revisão de UX da K-445 (F2b).
 - E2.5 (qa-engineer): QA da F8 no head final, retomado (o do 110 caiu com a sessão), e as falhas de e2e contra a develop do front.
+- E2.6 (react-frontend): F5, o e2e F2-A1 de ocultar-lembrado cai na branch da F5 (faixa de ocultas segue depois de Mostrar todas).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -66,3 +67,5 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 13:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-1.md 4f9b220d5dbaaffd4895765e27c3896ebcba23142bd1dc7f3fb158423f329155
 - 2026-11-20 13:23: K-445 no remoto do front (2d890f86). E2.2 review aprovado (A1 a A3 recomendados; pergunta ao dono: o Restaurar padrão volta os marcadores para mostrar?) e E2.4 UX aprovado com A1 a A5 recomendados (A5: cartão oculto sem âncora quebra o link direto). Falta o QA E2.3. O QA da F8 do 110 caiu com a sessão: retomado como E2.5.
 - 2026-11-20 13:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-2.md e81cfb96602e2aacd6618f11679b8a1b658d460eb97fefbda689b226fffb3356
+- 2026-11-20 13:25: E2.3 QA da K-445 reprovado só pelo F2-A1 (ocultar-lembrado-k074-f2.spec.ts:79: depois de Mostrar todas a faixa de ocultas segue com 1), que já cai na F5 sem a K-445; PREF-16 passa e o mutante morre. Decisão técnica do Jarvis: a F5 fica segura na fila até a correção (fila998), E2.6 na branch da F5; o spec entra no e2e dos lotes do front.
+- 2026-11-20 13:25: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-2.md 49835afae57398ca61daa2c8533e0bbb7fecb6ffdd3d77455bbf0f09f8c509d2
