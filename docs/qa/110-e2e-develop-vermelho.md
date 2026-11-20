@@ -1,3 +1,18 @@
+---
+tipo: qa
+contrato: 1
+pedido: 110-e2e-develop-vermelho
+branch: fix/110-e2e-develop-vermelho
+commit: a8bde484c53c1466b74fa80b171f59270acbad4a
+parecer: aprovado
+escopo: completo
+bugs_criticos: 0
+bugs_altos: 0
+bugs_medios: 0
+bugs_baixos: 0
+data: 2026-11-20
+---
+
 # 110 - Cinco testes e2e vermelhos na develop do front (E2.540)
 
 Worktree `front-e2e-develop`, branch `fix/110-e2e-develop-vermelho`, a partir da develop do front (`2390e8a`). Chromium, um servidor por rodada (`E2E_PORTA=4373 E2E_SEM_ALT=1`). Sem commit; código de produção intocado.
