@@ -447,6 +447,11 @@
 - E2.434 (tech-lead): volta única do K-088 (review, segurança e QA).
 - E2.435 (react-frontend): volta do review do K-128 no front (teste do T14 com equipe única e paridade sem lista copiada).
 - E2.436 (tech-lead): delta do review do K-203 e do K-104.
+- E2.437 (tech-lead): segundo delta do review do lote 2 no front (regiões vivas sempre na árvore).
+- E2.438 (tech-lead): delta do review do K-088.
+- E2.439 (security-engineer): delta da segurança do K-088.
+- E2.440 (qa-engineer): delta do QA do K-088.
+- E2.441 (tech-lead): delta do review do K-128 no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1569,3 +1574,9 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 00:21: brief selado docs/briefs/110-ship-to-production-react-frontend-50.md f9f71badfe11d7d281d9b742b6aae64a2044999faa74e1087ea7966255cb87f2
 - 2026-11-20 00:21: brief selado docs/briefs/110-ship-to-production-tech-lead-131.md b69854d9b0320066a47af03c957ac7bbb6fcaba8b65b99f893b8e2e50dc0a657
 - 2026-11-20 00:21: Portões da madrugada: lote 4 do front aprovado no delta (8e065717), entra por último no front; lote 2 do front QA delta ok, review delta reprovado (empty:hidden na região viva do aviso), volta E2.433; K-088 reprovado em review, segurança e QA (createRequire por desestruturação, regex do coletor, .tsx, exceção larga), volta única E2.434; K-128 QA ok, review reprovado (T14 sem teste), volta E2.435; K-203 reprovado (D-6 ainda como pergunta), volta feita, delta E2.436; cartão K-431 (node-backend) aberto na Entrada.
+- 2026-11-20 00:24: brief selado docs/briefs/110-ship-to-production-tech-lead-132.md 37137efa481e965c13f9641299fe9e583719f9338f709c9920a6c722593957c4
+- 2026-11-20 00:27: brief selado docs/briefs/110-ship-to-production-tech-lead-133.md c4a3ac3aa7d7f1eb9a4849cabb9e86720380a391a8c82e190106252855eadac9
+- 2026-11-20 00:27: brief selado docs/briefs/110-ship-to-production-security-engineer-33.md a46d5accfb2feee024246076e8ca382bbb2f7991245baf3da96adf66872a5916
+- 2026-11-20 00:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-73.md dc4bc1d4f61232afee60d315f70845b67096cd1ac2d42724538e8153909db7e1
+- 2026-11-20 00:28: brief selado docs/briefs/110-ship-to-production-tech-lead-134.md 33fbf76879dd7ca5eb54b46031fb268843766a7d1a33241eb34f15422985c33b
+- 2026-11-20 00:29: Lote 2 do front aprovado (review E2.437, QA E2.431, UX E2.414), b99f0546; fila do front: resumo-2, lote 2 e lote 4 (juntos, sem arquivo em comum), promoção única (fila775). K-203 e K-104 aprovados (E2.436), MR em curso (fila773). K-088 volta 52b69a53 com deltas E2.438 a E2.440; K-128 volta 8757a904 com delta E2.441.
