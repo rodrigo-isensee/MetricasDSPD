@@ -13,6 +13,9 @@
 ## Etapas
 - E1.1 (node-backend): lote L3 do plano, parte do back (segmento único), retomada depois da queda da sessão.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
+- E2.2 (tech-lead): review da K-445 (F2b).
+- E2.3 (qa-engineer): QA da K-445 (F2b).
+- E2.4 (ux-designer): revisão de UX da K-445 (F2b).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -55,3 +58,7 @@ DECISÃO DO DONO (2026-11-20 13:07): Q-17b (E8, L11): bugs internos não entram 
 ## Histórico
 - 2026-11-20 13:15: aberto pelo Jarvis como continuação do 110 (PEDIDO-TETO-BRIEF: o esqueleto do brief do 110 passou de 10000 caracteres só com o Fora do escopo). Etapas abertas migradas: L3 (E2.718 do 110) e K-445 (E2.719 do 110), as duas interrompidas pela queda da sessão das 13:08 com trabalho parcial sem commit nas worktrees te-lotes e front-f2b.
 - 2026-11-20 13:14: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-1.md bf1994b000db174ae85330a20d832b54aa41ae6b1bad8246a8f4e7691f483dc6
+- 2026-11-20 13:18: E2.1 K-445 feita (2d890f8, sem push): fieldset Marcadores de métricas ocultas, chave própria no localStorage, valor ausente = mostrar; 4 unitários, 2 de fonte e e2e PREF-16; vitest 95, e2e preferencias 19/19. Push pedido na fila995 (o assistente não responde desde 12:57). Portões E2.2 a E2.4 no head local.
+- 2026-11-20 13:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-1.md 340d2dd972272db8aac071d5c42e75027b8dab227f7bb597ad4c0890d54a8aa0
+- 2026-11-20 13:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-1.md a91d9cc258bcd7b0b3dd7961e9aa9b31efff33006479f778392c27c51cde9945
+- 2026-11-20 13:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-1.md 4f9b220d5dbaaffd4895765e27c3896ebcba23142bd1dc7f3fb158423f329155
