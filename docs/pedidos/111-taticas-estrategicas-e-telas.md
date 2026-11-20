@@ -50,6 +50,9 @@
 - E4.6 (qa-engineer): filtros da Sustentação não carregam (relato do dono), reproduzir e diagnosticar.
 - E4.7 (react-frontend): front sobe contratos, metricas e mock para 0.4.0 (filtros da Sustentação quebrados na homolog).
 - E4.8 (react-frontend): pacotes 0.4.0 instalados pelo assistente; tipos, teste do recorte e verificação.
+- E4.9 (tech-lead): review dos gráficos com muitas categorias.
+- E4.10 (qa-engineer): QA dos gráficos com muitas categorias.
+- E4.11 (ux-designer): revisão de UX dos gráficos com muitas categorias.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -163,3 +166,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:47: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-8.md 64613efa4bf546dc1d6cde39249323f7cacce7daabb70f3bcdb77b1cbc056302
 - 2026-11-20 16:53: E1.11 delta do QA do L3 reprovado só pelo e2e ET-06 (estrategico-011-lote1.spec.ts:75 espera abas no E9); docs:check ok, 432 vitest, link antigo ?e1= sem erro. Volta curta E1.12.
 - 2026-11-20 16:53: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-16.md 159273ec0d2d0ecf85bc24eabd37961c14b08f710642a473f40429bdc6529037
+- 2026-11-20 16:55: E4.5 feita (982c15e, sem push): padrão 10 + Outros no Barras (agruparMaiores), migrados S12, O17, motivos, O19, T5, T7, E7 e AP-PROJETO; review do S12 atendido; 413 vitest. Pendentes declarados: O14 (o back já corta em 10, precisa da lista inteira na API), E2 (eixo trimestre), teste do CartaoMotivos, CA-19 e rolagem do CA-9. Portões E4.9 a E4.11.
+- 2026-11-20 16:55: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-9.md 3b91d7aadcff48204e8a49f65e81ed2ddc92725636d979bf2a88f737534ff1e1
+- 2026-11-20 16:55: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-9.md eeafc81fdfb0c64f13e3a9b759afeb209c1c5322eafbd00d1f95d31807a12fb0
+- 2026-11-20 16:55: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-4.md a4e8ab54363a0e728278a007d4ece8610acd84082d37a24ef67d5b74971b6804
