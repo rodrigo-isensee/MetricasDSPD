@@ -712,6 +712,7 @@
 - E2.699 (ux-designer): delta da revisão de UX da F10a.
 - E2.700 (react-frontend): F10a, Menu abaixo de 1024 px volta a abrir pela esquerda.
 - E2.701 (react-frontend): F9c, @movel de volta aos casos com toque e Firefox no aviso.
+- E2.702 (tech-lead): delta do review da F9c, @movel de volta.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2297,3 +2298,5 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:51: E2.697 delta do review da F10a aprovado em 32917fb (faixas contíguas: Menu abaixo de 1024, Mais de 1024 a 1359, cabeçalho a partir de 1360; foco único). A3 (Menu pela direita) registrado como recomendado pelo review e pelo UX, mas é desvio da especificação: decisão técnica do Jarvis, corrigir antes do merge, volta curta E2.700 sem teste pesado; o QA E2.698 roda no head final depois da 0.4.0. F9c: E2.695 QA aprovado em 978584e (42 de 43, a falha A7 a 1024 passou isolada; mutante do #root morre; celular-webkit sem bibliotecas do sistema) e E2.696 UX aprovado (A5 Firefox); E2.694 review A1 bloqueante: volta curta E2.701.
 - 2026-11-20 11:51: brief selado docs/briefs/110-ship-to-production-react-frontend-101.md 7587dbb6a6e84b291f817e781f008059bfb4606f44fb1552f681ed4960273551
 - 2026-11-20 11:52: brief selado docs/briefs/110-ship-to-production-react-frontend-102.md dc50424d715d0faa73307807b47429c1731ed87b3d120a12745918a05a91d0fd
+- 2026-11-20 11:54: E2.701 feita (222b74d, no remoto pela fila975): @movel de volta na linha 49 (12 casos por projeto), Firefox no aviso. Delta E2.702.
+- 2026-11-20 11:54: brief selado docs/briefs/110-ship-to-production-tech-lead-214.md 4fba46aab0d333479e1339521e35fa647609356f040283813245a8f1ad7c1648
