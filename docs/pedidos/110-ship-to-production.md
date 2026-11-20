@@ -657,6 +657,7 @@
 - E2.644 (tech-lead): review do K-449.
 - E2.645 (qa-engineer): QA do K-449.
 - E2.646 (security-engineer): delta do parecer de segurança sobre a correção do K-449.
+- E2.647 (node-backend): volta do K-449, máscara com prefixo 0 e teste do /32 com IP de máquina.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -771,6 +772,7 @@ DECISÃO DO DONO (2026-11-20 10:05): Q-2 das táticas e estratégicas: recoleta 
 DECISÃO DO DONO (2026-11-20 10:06): Q-3 das táticas e estratégicas: card com várias etiquetas SISTEMA - conta inteiro em cada sistema, com nota de que a soma passa de 100% e o total de cards únicos ao lado (T5, E7, E8, T14) → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:10): Q-4 do T12: nenhum dos 11 motivos de bloqueio vale como faltou informação na entrada; o T12 conta o card que volta do compromisso para qualquer coluna anterior ao compromisso (não só o backlog), até os times terem um motivo próprio → "A, mas volta do compromisso para qualquer coluna antes decompromisso" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:13): Q-5 (E1, E9, EI_FL3): um segmento só com todos os projetos, sem Iniciativa e Melhoria; revisto quando houver 20 projetos concluídos em 12 semanas → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:15): Q-6 (E2): o campo 50 Objetivo Estratégico ganha as opções Manutenção, Obrigação legal e Sem objetivo estratégico além dos objetivos, como pede o briefing; a configuração no BusinessMap é do dono ou de quem administra o quadro → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2135,3 +2137,5 @@ DECISÃO DO DONO (2026-11-20 10:13): Q-5 (E1, E9, EI_FL3): um segmento só com t
 - 2026-11-20 10:12: brief selado docs/briefs/110-ship-to-production-tech-lead-200.md cede2183dda4e0a5c04f37ab04d91597442823d45954613c9316b17220dce3f1
 - 2026-11-20 10:12: brief selado docs/briefs/110-ship-to-production-security-engineer-43.md dd4b298628f95afaa8642df657bb8c5768afafefa19ee223f856875c84d5c387
 - 2026-11-20 10:15: K-449 commitado (a61110e3, fila944a) e aprovado no review E2.644 (A1 comentário de faixas-ip.ts:5; A2 teste do /32 com IP de máquina, recomendados) e no QA E2.645 (236 testes; M1 e M2 caem); segurança E2.646 em curso. K-448 com pareceres (dabe50e3, fila944b). F9b aprovada no review E2.641 (A1 espera do scroll no spec; A2 navegação dupla; A3 F9c sem cartão) e no UX E2.643 (gravado por engano na worktree k443-isencao-link: mover para front-f9b); QA E2.642 em curso. Decisões Q-5 = A anotada; Q-6 perguntada.
+- 2026-11-20 10:15: E2.646 segurança do K-449 aprovada (nome some com hosts e rede indefinida; faixa com bits de host recusada; sem vazamento); A1 recomendado de segurança volta antes do merge (mascara(0)), junto com o A2 do review (teste do /32): E2.647. Q-6 = A anotada; Q-7 perguntada.
+- 2026-11-20 10:15: brief selado docs/briefs/110-ship-to-production-node-backend-110.md 021e653002fb453fe9c8685e940b7db74e95aebaca8d3e9f75e04bc5c8c16b98
