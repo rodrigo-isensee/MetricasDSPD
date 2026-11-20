@@ -184,3 +184,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:20: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-10.md 67619cc73c075641d87e0c3917398c0cf01a407a7373e21a97ef7ebad73545d2
 - 2026-11-20 17:21: fila1030: lote L1 a L3 sobre a develop b040fb7e: pronto caiu no prettier de 2 arquivos; pg 395 de 397 (painel-real-f6.pg (d) e (d0) esperam T7 sem dado real); e2e 34 verdes. Não mesclado. E1.14.
 - 2026-11-20 17:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-5.md df6a184e6de4d6d3be120e97e7efb19a4e37994fe2268e9fa3cbdf925aa0bd44
+- 2026-11-20 17:26: E4.14 review dos pacotes 0.4.0 aprovado em 5d3dbe5 (teste novo cai com o 0.3.0; números novos iguais à semente do mock do back); A1 e A3 recomendados; A2: a Visão geral do front ignora semDadoReal (parte de front da E2.321 nunca portada): cartão K-463. Lote pacotes + CA-20 liberado (fila1033). O14 na API: cartão K-464 (etapa E4.13).
