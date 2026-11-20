@@ -523,6 +523,10 @@
 - E2.510 (qa-engineer): QA da barra de filtros sem fixação no front.
 - E2.511 (ux-designer): revisão de UX da barra de filtros sem fixação no front.
 - E2.512 (software-architect): volta do review do plano do K-211 (medida fria da V2 isolada, reaquecimento e worker sem pré-cálculo).
+- E2.513 (tech-lead): delta do review do plano do K-211.
+- E2.514 (tech-lead): terceiro delta do review do K-432 (final).
+- E2.515 (security-engineer): terceiro delta da segurança do K-432 (final).
+- E2.516 (qa-engineer): terceiro delta do QA do K-432 (final).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1745,3 +1749,8 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:07: brief selado docs/briefs/110-ship-to-production-ux-designer-26.md 39290b3cc7c245aa84fb535026002c50f9a111203aac404c358f8f1965adc969
 - 2026-11-20 02:08: brief selado docs/briefs/110-ship-to-production-software-architect-30.md 68cdebc41a277d81bd7fe2bde78149086b580f71da0e4736545f1d917b265d09
 - 2026-11-20 02:08: E2.507 fatias do K-074 e K-075 aprovadas (1a7dbca3): ordem F0, F1, F7, F9, F8, F10, F2, F5, F3, F4, F12, F13, F14 (F6 livre); F11 encerrada sem cartão (MOB-CA-6 e 7 retirados por D-1 = a); corte em cartões por comportamento no parecer; A6 a A8 recomendados. MR pela fila825. K-211: review reprovou a medida fria da V2 (A1), volta E2.512. Barra sem fixação em 97b64be4 com review, QA e UX (E2.509 a E2.511). K-432 última volta E2.508.
+- 2026-11-20 02:10: brief selado docs/briefs/110-ship-to-production-tech-lead-157.md 09dd873d246af5a6e31e513cfa4e3d796a936de8488afd9e4aa97170ca5c795b
+- 2026-11-20 02:11: brief selado docs/briefs/110-ship-to-production-tech-lead-158.md cff3993039d8118e7d7ef880814540d1fb117d42d0140b743730fff44cf3e47d
+- 2026-11-20 02:11: brief selado docs/briefs/110-ship-to-production-security-engineer-40.md 735d597f1cd7143da546628138a13c9b217c47bd0e5e0f1cf9b2df8eb3cd5fe1
+- 2026-11-20 02:11: brief selado docs/briefs/110-ship-to-production-qa-engineer-89.md a69f0308499155745071c6d70bf3a732c15150c7efeccad61a1fa1be3bdd3643
+- 2026-11-20 02:12: Barra sem fixação: UX aprovada (atalho Filtros no índice recomendado para F8/F11), review reprovado só pelo e2e responsivo.spec.ts sem rolagem (A1), volta única depois do QA E2.510. K-211 volta em 86934d1b, delta E2.513. K-432 última volta em 43aa8b37 (134 casos), deltas finais E2.514 a E2.516 com forma nova indo para os limites.
