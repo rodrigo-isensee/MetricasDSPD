@@ -25,6 +25,7 @@
 - E2.10 (react-frontend): F9c, trazer a develop do front e resolver o conflito.
 - E2.11 (react-frontend): F8, trazer a develop do front (base 20 commits atrás).
 - E2.12 (react-frontend): K-448, trazer a develop do front e resolver o conflito.
+- E2.13 (react-frontend): F10a, trazer a develop e o cabeçalho a 200% em 375 px sem rolagem horizontal.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -106,3 +107,6 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 15:52: Dono (com imagem): "estou com varios casos deste problema" / "onde a visualizacao fica impossivel": S12 Volume por sistema com dezenas de barras e nomes sobrepostos no eixo, e a frase começa com "é o sistema com mais chamados" sem o nome. Recibo dado; E4 aberto; E4.1 (ux-designer) e E4.2 (react-frontend) em paralelo. Assistente: F9c mesclada (!54, develop do front 852d3f0) e publicada na homolog (pipeline 192494); K-448 (0e79cd7e) e CA-20 (5c422504) no remoto; F10a com 8 e2e vermelhos (cabecalho-fonte-200 a 375 px), não mesclada; plano com prettier nos 3 docs. E2.9 K-440 (4d1a50d) e E2.11 F8 (2eda175) com a develop, só o CA-20 e o CT-51 caem, que a correção do CA-20 resolve.
 - 2026-11-20 15:53: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-2.md 6bbf0a501db5ac86ff2da217e5d67dc1fba7759a4bf78501e715544e00a857f0
 - 2026-11-20 15:53: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-2.md c48a168c5baafff3ec3d1b0cbbed467711c9f69d0a7c8ac3e2d92d42e493953a
+- 2026-11-20 15:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-8.md cdd477d767f499f69e875b1787d57e39a89baf7c15268792f7e19f5fd20f9882
+- 2026-11-20 15:57: E4.1 UX: especificação 111-graficos-muitas-categorias.md (19 CA; causa em Barras.tsx: altura fixa 260 e interval 0; 11 gráficos afetados); G-1 (10 maiores + Outros acima de 12) perguntada ao dono; E4.2 frase do S12 disparada (worktree front-graficos, 852d3f09). F8 com pareceres em 30bceded; K-440 (4d1a50d8) e F8 no remoto; ordem CA-20, K-440, F8. cabecalho-fonte-200 já cai na develop do front (4 falhas) e a F10a dá conflito com a develop depois da F9c: E2.13.
+- 2026-11-20 15:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-9.md 0a90b62514af45f17764cc598de93fd50f9bbd590fd83512878dad0a83c4cd52
