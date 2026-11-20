@@ -24,6 +24,8 @@ export interface PreferenciasPainel {
   ocultarCartao: (id: CartaoId) => void
   /** Mostra uma métrica nesta visita, sem anúncio (caixas do popover, "Mostrar O2 nesta visita"). */
   mostrar: (id: CartaoId) => void
+  /** "Mostrar" do marcador: devolve o cartão e leva o foco ao título dele. */
+  mostrarNoLugar: (id: CartaoId) => void
   /** Mostra várias de uma vez ('Mostrar métricas da seção'). */
   mostrarVarios: (ids: readonly CartaoId[]) => void
   alternar: (id: CartaoId, visivel: boolean) => void

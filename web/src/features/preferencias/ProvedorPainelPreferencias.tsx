@@ -13,18 +13,19 @@ import {
 } from '@/components/ui/PreferenciasPainel'
 import { usePreferencias } from './ProvedorPreferencias'
 
-type Foco = { tipo: 'indice'; i: number } | { tipo: 'id'; id: string }
-
-const TITULOS = 'main [data-cartao-titulo]'
+type Foco = { tipo: 'mostrar'; id: string } | { tipo: 'id'; id: string }
 
 function focar(f: Foco) {
-  if (f.tipo === 'id') {
-    document.querySelector<HTMLElement>(`[id="${f.id}"] [data-cartao-titulo]`)?.focus()
-    return
-  }
-  const todos = [...document.querySelectorAll<HTMLElement>(TITULOS)]
-  // Sem título depois do cartão ocultado, o foco vai ao último título que sobrou ou ao h1.
-  const alvo = todos[Math.min(f.i, todos.length - 1)] ?? document.querySelector<HTMLElement>('h1')
+  // Ao ocultar, o foco vai ao "Mostrar" do marcador; ao mostrar, volta ao título do cartão.
+  const seletor = f.tipo === 'mostrar' ? '[data-marcador-mostrar]' : '[data-cartao-titulo]'
+  // Sem o marcador na tela (cartão que não o desenha), o foco vai ao h1 em vez de se perder.
+  // Ocultou o último da seção: os cartões somem e fica "Mostrar métricas da seção"; o foco vai a esse botão.
+  const alvo =
+    document.querySelector<HTMLElement>(`[id="${f.id}"] ${seletor}`) ??
+    (f.tipo === 'mostrar'
+      ? (document.querySelector<HTMLElement>(`[data-secao-cartoes~="${f.id}"]`) ??
+        document.querySelector<HTMLElement>('h1'))
+      : null)
   alvo?.focus()
 }
 
@@ -113,9 +114,7 @@ export function ProvedorPainelPreferencias({
     const ocultar = (id: CartaoId) => {
       const c = cartaoPorId(painel, id)
       if (!c || ocultos.has(id)) return
-      const titulos = [...document.querySelectorAll<HTMLElement>(TITULOS)]
-      const meu = document.querySelector<HTMLElement>(`[id="${id}"] [data-cartao-titulo]`)
-      foco.current = { tipo: 'indice', i: Math.max(0, meu ? titulos.indexOf(meu) : 0) }
+      foco.current = { tipo: 'mostrar', id }
       // O contador é do grupo do cartão: núcleo e complementares nunca se somam.
       // A pesquisa de percepção é um cartão à parte: não entra em nenhum dos dois contadores.
       const doGrupo = c.grupo === 'nucleo' ? nucleo : compl
@@ -125,11 +124,15 @@ export function ProvedorPainelPreferencias({
         c.grupo === 'percepcao'
           ? `${c.codigo} oculta.`
           : `${c.codigo} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
-      setAnuncio(`${resumo} Desfazer`)
+      setAnuncio(`${resumo} Mostrar`)
       setAviso({ id, texto: resumo })
       definir([...ocultos, id])
     }
     const mostrar = (id: CartaoId) => definir(lista.filter((x) => x !== id))
+    const mostrarNoLugar = (id: CartaoId) => {
+      foco.current = { tipo: 'id', id }
+      mostrar(id)
+    }
     return {
       painel,
       cartoes,
@@ -147,6 +150,7 @@ export function ProvedorPainelPreferencias({
       estaOculto: (id) => ocultos.has(id),
       ocultarCartao: ocultar,
       mostrar,
+      mostrarNoLugar,
       mostrarVarios: (ids) => definir(lista.filter((x) => !ids.includes(x))),
       alternar: (id, visivel) => (visivel ? mostrar(id) : definir([...ocultos, id])),
       mostrarTodas: () => definir([]),

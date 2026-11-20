@@ -119,10 +119,10 @@ test.describe('fluxos', () => {
     await page.getByRole('button', { name: 'Ocultar esta métrica O3' }).click()
     await expect(page.getByTestId('metrica-O3')).toHaveCount(0)
     await expect(page.getByTestId('anuncio-preferencias')).toHaveText(
-      'O3 oculta. 11 de 12 métricas visíveis. Desfazer',
+      'O3 oculta. 11 de 12 métricas visíveis. Mostrar',
     )
     await expect(
-      page.getByRole('heading', { level: 3, name: /Os três relógios do pedido/ }),
+      page.getByTestId('marcador-oculta-O3').getByRole('button', { name: /Mostrar O3/ }),
     ).toBeFocused()
     expect(page.url()).not.toContain('ocultar')
     expect(await page.evaluate((c) => localStorage.getItem(c), CHAVE)).toBeNull()

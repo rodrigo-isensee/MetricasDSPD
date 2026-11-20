@@ -260,24 +260,57 @@ describe('painel: botão "Métricas: N de M", ocultar e desfazer', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
-  it('"Ocultar esta métrica" some com o cartão, anuncia, mostra a faixa e leva o foco ao próximo título', async () => {
+  it('"Ocultar esta métrica" troca o cartão por um marcador no lugar, anuncia, mostra a faixa e leva o foco ao "Mostrar"', async () => {
     const u = userEvent.setup()
     renderizarApp('/operacional?cadencia=semanal')
     await screen.findByTestId('metrica-O3')
     await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
     expect(screen.queryByTestId('metrica-O3')).not.toBeInTheDocument()
+    const marcador = screen.getByTestId('marcador-oculta-O3')
+    expect(marcador).toHaveTextContent(/\(O3\) · oculta/)
+    expect(within(marcador).getByRole('button', { name: /Mostrar O3/ })).toHaveFocus()
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'O3 oculta. 11 de 12 métricas visíveis. Desfazer',
+      'O3 oculta. 11 de 12 métricas visíveis. Mostrar',
     )
     expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
     expect(
       screen.getByRole('button', { name: 'Métricas: 11 de 12 (+15 complementares)' }),
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { level: 3, name: /Os três relógios do pedido/ }),
-    ).toHaveFocus()
     // vale só na visita
     expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBeNull()
+  })
+
+  it('o marcador fica na mesma posição do cartão oculto', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/operacional?cadencia=semanal')
+    const cartao = await screen.findByTestId('metrica-O3')
+    const irmao = cartao.nextElementSibling
+    const pai = cartao.parentElement
+    await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
+    const marcador = screen.getByTestId('marcador-oculta-O3')
+    expect(marcador.parentElement).toBe(pai)
+    expect(marcador.nextElementSibling).toBe(irmao)
+  })
+
+  it('"Mostrar" no marcador devolve o cartão e o foco ao título dele', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/operacional?cadencia=semanal')
+    await screen.findByTestId('metrica-O3')
+    await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
+    await u.click(
+      within(screen.getByTestId('marcador-oculta-O3')).getByRole('button', { name: /Mostrar O3/ }),
+    )
+    const cartao = await screen.findByTestId('metrica-O3')
+    expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus()
+    expect(screen.queryByTestId('marcador-oculta-O3')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('faixa-ocultas')).not.toBeInTheDocument()
+  })
+
+  it('perfil guardado já mostra o marcador no lugar do cartão, sem roubar o foco', async () => {
+    guardar({ operacional: ['o2'] })
+    renderizarApp('/operacional?cadencia=diaria')
+    expect(await screen.findByTestId('marcador-oculta-O2')).toBeInTheDocument()
+    expect(document.body).toHaveFocus()
   })
 
   it('"Desfazer" devolve o cartão e o foco ao título restaurado', async () => {
@@ -294,15 +327,40 @@ describe('painel: botão "Métricas: N de M", ocultar e desfazer', () => {
     expect(screen.queryByTestId('faixa-ocultas')).not.toBeInTheDocument()
   })
 
-  it('ocultar um cartão leva o foco ao título seguinte (a seção de espera invisível, no fim da página)', async () => {
+  it('ocultar o último cartão também leva o foco ao "Mostrar" do marcador', async () => {
     const u = userEvent.setup()
     renderizarApp('/operacional?cadencia=semanal')
     await screen.findByTestId('metrica-O18')
     await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O18' }))
     expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Quanto do tempo do solicitante fica fora da nossa gestão?',
+      within(screen.getByTestId('marcador-oculta-O18')).getByRole('button', {
+        name: /Mostrar O18/,
+      }),
+    ).toHaveFocus()
+  })
+
+  it('o marcador herda a classe de posição do cartão (mesmo espaço na grade) e é alvo de link com título', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/operacional?cadencia=semanal')
+    const cartao = await screen.findByTestId('metrica-O3')
+    const colunas = [...cartao.classList].filter((c) => c.startsWith('lg:col-span-'))
+    expect(colunas.length).toBeGreaterThan(0)
+    await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
+    const marcador = screen.getByTestId('marcador-oculta-O3')
+    for (const c of colunas) expect(marcador).toHaveClass(c)
+    expect(marcador).toHaveAttribute('tabindex', '-1')
+    expect(within(marcador).getByRole('heading', { level: 3 })).toHaveTextContent(/\(O3\) · oculta/)
+  })
+
+  it('ocultar o último cartão visível de uma seção leva o foco ao "Mostrar métricas da seção"', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/sustentacao')
+    await screen.findByTestId('metrica-PV1')
+    await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica PV1' }))
+    expect(screen.queryByTestId('metrica-PV1')).not.toBeInTheDocument()
+    expect(
+      within(screen.getByTestId('secao-oculta')).getByRole('button', {
+        name: 'Mostrar métricas da seção',
       }),
     ).toHaveFocus()
   })
