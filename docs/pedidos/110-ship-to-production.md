@@ -540,6 +540,9 @@
 - E2.527 (react-frontend): volta única da F1a (marcador na largura do cartão, foco no último da seção, e2e PREF-11, alvo e anúncio).
 - E2.528 (tech-lead): delta do review das verificações do K-211.
 - E2.529 (react-frontend): F7a do K-074, título e Dados até na mesma linha com uma barra de ações.
+- E2.530 (tech-lead): review da F7a do K-074.
+- E2.531 (qa-engineer): QA da F7a do K-074.
+- E2.532 (ux-designer): revisão de UX da F7a do K-074.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1785,3 +1788,7 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:40: brief selado docs/briefs/110-ship-to-production-react-frontend-62.md 50654d55609d501c15080e2d8d7cfe8469227375fa45f244b5c86a6b3551fffd
 - 2026-11-20 02:41: brief selado docs/briefs/110-ship-to-production-tech-lead-162.md 1719437636c37d91c0bda4b913c26255d400f6e221bb402e46b4998eb01433d0
 - 2026-11-20 02:41: brief selado docs/briefs/110-ship-to-production-react-frontend-63.md f6d40dfd112f687eb0ce13d4902ed22865d9c715416960552ef175b24599c2b2
+- 2026-11-20 02:44: brief selado docs/briefs/110-ship-to-production-tech-lead-163.md d3c7c7c81f2cbaae378f7683a5c4049f2f625b7d2c70e1a5a2ab6b8f8131a5af
+- 2026-11-20 02:44: brief selado docs/briefs/110-ship-to-production-qa-engineer-91.md c2a376a75d1e99338afc645fe8a259e586d8942c24e5822be3f97c592985446b
+- 2026-11-20 02:44: brief selado docs/briefs/110-ship-to-production-ux-designer-28.md 81452f5799318d18e39417f5f87c3dc0e15fab79743739416b6adb30fda11549
+- 2026-11-20 02:45: K-215: o e2e vermelho das 02:42 foi alarme falso do script do assistente (pgrep casava os shells do sandbox; e2e nunca rodou); relançado no head 52939fb5 com pronto e pg já verdes. F1a com a volta única feita (largura na grade, foco no último da seção, PREF-11, alvo e anúncio), commit pela fila838. F7a (título e Dados até na mesma linha) em a9cdacdc com review, QA e UX (E2.530 a E2.532).
