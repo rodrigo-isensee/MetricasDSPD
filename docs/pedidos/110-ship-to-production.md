@@ -482,6 +482,12 @@
 - E2.469 (tech-lead): review do K-177 na tela da T14.
 - E2.470 (qa-engineer): QA do K-177 na tela da T14, com o caso de axe com projeto oculto no e2e.
 - E2.471 (ux-designer): revisão de UX do K-177 na tela da T14.
+- E2.472 (qa-engineer): conflito do resumo em linguagem simples com o e2e reformatado do lote 4 (3 specs).
+- E2.473 (react-frontend): volta do K-177 (textos A1 a A6 da UX e concordância do As outras N).
+- E2.474 (tech-lead): delta do review do K-177.
+- E2.475 (qa-engineer): delta do QA do K-177.
+- E2.476 (ux-designer): delta da UX do K-177.
+- E2.477 (tech-lead): review do K-433.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1651,3 +1657,11 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 01:05: brief selado docs/briefs/110-ship-to-production-ux-designer-20.md fb910aac30fd7c6039f9d5228e7d299606c20bca1ecb8cc5338f99051f119d0e
 - 2026-11-20 01:06: brief selado docs/briefs/110-ship-to-production-qa-engineer-80.md 8b3bfc5bbe5632b495138591bb44f46f866ad8fc763b892455ea46245a47a081
 - 2026-11-20 01:06: Front no ar na homologação às 01:03 (pipeline 192441): lote 2 (acessibilidade dos filtros), K-128 e lote 4; conferência do código no ar pedida (fila798). Resumo-2 em conflito com o lote 4 nos specs e2e (prettier), merge deixado na árvore para um agente (fila799); K-127 segue sozinho. K-177: UX aprovada com A1 a A6 de texto (aviso some com todos ocultos é o certo; CA-52 não existe na ficha); review E2.469 e QA E2.470 em curso. K-434 primeira parte feita (fila800). K-433 com base corrigida (a226ec7e).
+- 2026-11-20 01:08: brief selado docs/briefs/110-ship-to-production-qa-engineer-81.md 21913e64e8374a6304e1db3b2b456e6f8e149ad44d826a89f2cb362d9a2e8fa5
+- 2026-11-20 01:12: brief selado docs/briefs/110-ship-to-production-node-backend-94.md d2fa0961d7f6c1b08e77b2cd76e5a70c05f4979635d3753547ab2212ed1a45b0
+- 2026-11-20 01:12: brief selado docs/briefs/110-ship-to-production-react-frontend-56.md e3547698aab77a1f9c5cda21ae77a1882d96fe04e2f8a6fe45e1eb7427c1f4a0
+- 2026-11-20 01:17: brief selado docs/briefs/110-ship-to-production-tech-lead-144.md 3e90d9d5e3e724691ceeb93cad86c963e925ef15b726695240fe4e129cacab64
+- 2026-11-20 01:17: brief selado docs/briefs/110-ship-to-production-qa-engineer-82.md 3412af0e008a650603bc87f0a687a19440f43fbc8a71be12b0d7c35d3e3c5251
+- 2026-11-20 01:17: brief selado docs/briefs/110-ship-to-production-ux-designer-21.md ec13ef6ee71a3db25699a23666ed66c2f435be8f846e4d8d9049cd195624f5fb
+- 2026-11-20 01:18: brief selado docs/briefs/110-ship-to-production-tech-lead-145.md c82b175a7ce66d7bdc334d7978e186b215e8c473e6feebbe7aea506e647de2f5
+- 2026-11-20 01:18: Lote 3 do back caiu só no prettier de 2 testes (fila802). K-177 volta em f26e4a9c com deltas E2.474 a E2.476; K-433 em ddf90bd3 com review E2.477. Resumo-2: conflitos dos 3 specs resolvidos (E2.472) mas 6 testes e2e vermelhos fora do conflito; comparação com a develop do front pedida (fila805) antes de seguir.
