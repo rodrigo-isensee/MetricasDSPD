@@ -6,16 +6,17 @@ Base: skill `engineering-practices` da fábrica Forge. Este arquivo prevalece so
 Regras marcadas **[lint]** ou **[CI]** são verificadas por máquina; as demais, no code review.
 
 ## 1. Estrutura e fronteiras
+
 Estrutura alvo (D2): monorepo com pnpm workspaces, escopo `@metricas-dspd/*`, pacotes como TS-fonte (sem build próprio), grafo `contratos ← metricas ← mock`. Fonte da verdade: [ADR 0002](../architecture/adr/0002-monorepo-pacotes-compartilhados.md) (seções "Estrutura" e "Fronteiras garantidas por lint"); a tabela abaixo é o resumo para o dia a dia.
 
-| Pacote | Conteúdo | Pode importar |
-|---|---|---|
-| `@metricas-dspd/contratos` (`packages/contratos`) | DTOs, filtros, `MetricaId`, domínios fechados, schemas zod | só `zod` (nada do projeto, sem React/DOM) |
-| `@metricas-dspd/metricas` (`packages/metricas`; exports `.`, `./core`, `./businessmap`, `./acelerato`) | toda a lógica de cálculo (T2.5) | `contratos`. Dentro do pacote: `core` não importa ninguém do pacote; `businessmap` e `acelerato` importam só `core`; a raiz `.` (orquestração) importa os dois domínios |
-| `@metricas-dspd/mock` (`packages/mock`) | gerador determinístico das bases fictícias | `contratos`, `metricas`; `mock/businessmap` e `mock/acelerato` não se importam |
-| `@metricas-dspd/web` (`web/`) | SPA | `contratos`; `metricas` e `mock` **só** em `web/src/data/mock/**` e só por `import()` dinâmico (`import type` permitido) |
-| `@metricas-dspd/server` (`server/`, pedido 002) | API, coletores, migrações, seed | `contratos`, `metricas`; `mock` só no seed e nos testes de paridade |
-| `@metricas-dspd/e2e` (`e2e/`) | Playwright + axe + projeto `perf` | nenhum pacote interno (testa pela UI) |
+| Pacote                                                                                                 | Conteúdo                                                   | Pode importar                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@metricas-dspd/contratos` (`packages/contratos`)                                                      | DTOs, filtros, `MetricaId`, domínios fechados, schemas zod | só `zod` (nada do projeto, sem React/DOM)                                                                                                                               |
+| `@metricas-dspd/metricas` (`packages/metricas`; exports `.`, `./core`, `./businessmap`, `./acelerato`) | toda a lógica de cálculo (T2.5)                            | `contratos`. Dentro do pacote: `core` não importa ninguém do pacote; `businessmap` e `acelerato` importam só `core`; a raiz `.` (orquestração) importa os dois domínios |
+| `@metricas-dspd/mock` (`packages/mock`)                                                                | gerador determinístico das bases fictícias                 | `contratos`, `metricas`; `mock/businessmap` e `mock/acelerato` não se importam                                                                                          |
+| `@metricas-dspd/web` (`web/`)                                                                          | SPA                                                        | `contratos`; `metricas` e `mock` **só** em `web/src/data/mock/**` e só por `import()` dinâmico (`import type` permitido)                                                |
+| `@metricas-dspd/server` (`server/`, pedido 002)                                                        | API, coletores, migrações, seed                            | `contratos`, `metricas`; `mock` só no seed e nos testes de paridade                                                                                                     |
+| `@metricas-dspd/e2e` (`e2e/`)                                                                          | Playwright + axe + projeto `perf`                          | nenhum pacote interno (testa pela UI)                                                                                                                                   |
 
 Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras valem por caminho dentro de `web/src/` (`contracts/`, `lib/metrics/`, `mock/`, `data/`), com as regras de lint do [ADR 0001](../architecture/adr/0001-stack-front-dashboard-mock.md).
 
@@ -29,6 +30,7 @@ Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras
 - Contorno de regra de lint (`eslint-disable`) só com comentário explicando o motivo e aprovação no review; nunca para as regras de fronteira.
 
 ## 2. Código
+
 - TypeScript pelo `tsconfig.base.json` da raiz (ADR 0002): `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`, `isolatedModules`, `erasableSyntaxOnly` (**sem `enum` nem `namespace`**: use objeto `as const` + união). Pacotes compartilhados sem `DOM` no `lib`. Sem `any` (use `unknown` + zod); `@ts-expect-error` só com comentário; `@ts-ignore` proibido.
 - **Tempo e aleatoriedade injetados [lint].** Em `metricas` e `mock` são proibidos `new Date()` sem argumento, `Date.now`, `Math.random` e getters locais de `Date` (`getHours`, `getDay`...). A data de referência ("agora"/`hoje`) entra por parâmetro; aleatoriedade, por gerador com semente. Instantes em epoch ms.
 - **Calendário como parâmetro.** Expediente, feriados e `-03:00` vivem só em `core`; toda função de cálculo de tempo (`horasUteisEntre`, `somarHorasUteis`, `diasUteis`, janela) recebe o `Calendario` explícito, levado no contexto das métricas. `CALENDARIO_PADRAO` é padrão provisório (P2) usado pelo mock; nenhuma métrica o usa implicitamente.
@@ -39,6 +41,7 @@ Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras
 - ESLint 9 + typescript-eslint `strictTypeChecked` + react-hooks + jsx-a11y + Prettier **[CI]**.
 
 ## 3. Regras de produto que viram regra de código
+
 - **Contratos sem campos por pessoa.** Nenhum DTO, schema, filtro, coluna ou dimensão de agrupamento por responsável/pessoa. Nenhuma visão de ranking, meta ou comparação individual ou entre times. Se aparecer em spec ou cartão, parar e sinalizar ao Jarvis.
 - Métricas proibidas (briefing 7.1) não são implementadas nem como "extra".
 - Abaixo de 20 itens a estatística **não é publicada**: o resultado traz estado "insuficiente" e a base amostral (`n`, janela, descrição); a UI mostra `AmostraInsuficiente`, nunca um número.
@@ -48,6 +51,7 @@ Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras
 - Dúvida de regra de negócio não se resolve no código: vira pergunta no documento do pedido e valor provisório marcado como tal.
 
 ## 4. Testes
+
 - **Toda métrica tem teste unitário**, com bordas documentadas no próprio arquivo de teste, no mínimo:
   - `n = 19` (insuficiente) e `n = 20` (publica);
   - janela vazia e borda da janela (dia 84 dentro, 85 fora);
@@ -60,8 +64,10 @@ Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras
 - Testes de tempo (performance) com limite folgado e explícito, valor real impresso; a medição fina é do QA. Limites de CI do [ADR 0003](../architecture/adr/0003-orcamento-de-performance.md): gerador < 1,5 s (C2); métrica < 150 ms inclusive a frio e painel < 900 ms (3× C3/C4).
 - Memoização e otimização não mudam resultado: testes de métrica e hash da base mock continuam iguais; chave de cache inclui todos os filtros normalizados (inclusive período).
 - **Duas suítes por vez (vagas).** `pnpm run pronto`, `pnpm test` e `pnpm run test:e2e` (e `e2e`) passam por `scripts/suite-unica.sh`, que segura uma de duas vagas (trava `flock`) em `/tmp/claude-<uid>/metricas-dspd-suite-<n>.lock`, comuns a todas as worktrees (decisão do dono: a estação comporta duas suítes ao mesmo tempo). `METRICAS_DSPD_SUITE_VAGAS` muda o número de vagas (padrão 2, de 1 a 16; `1` volta a uma por vez). Com as vagas ocupadas, o script avisa no terminal, com cada vaga e quem a segura, e espera a primeira que liberar; não falha. `pnpm run test:pg` tem uma vaga própria e única (`metricas-dspd-pg-1.lock`, `METRICAS_DSPD_SUITE_GRUPO=pg`), separada das duas da suíte, porque o banco de teste é compartilhado (até o K-392 entrar); `METRICAS_DSPD_SUITE_VAGAS` não a afeta. `pnpm run test:e2e` (e `e2e`) também tem vaga própria e única (`metricas-dspd-e2e-1.lock`, `METRICAS_DSPD_SUITE_GRUPO=e2e`), porque o Playwright usa portas fixas (4173, 4174 e 4175 com `strictPort`) e dois e2e juntos testariam o build errado ou falhariam. Com `PG_TESTE_URL` exportada, os testes de banco que rodam dentro do `pronto` ou do `pnpm test` ficam fora da vaga do pg e podem disputar o banco com um `test:pg`; evite exportá-la ao rodar essas suítes. Vaga presa depois de `kill -9` (ou de queda do terminal): o `flock` é solto pelo sistema quando o processo morre, então o arquivo antigo não prende ninguém; se uma vaga continua ocupada, `fuser <vaga>` mostra o pid ainda vivo (filho órfão do comando), que se encerra com `kill` e, só se ignorar, com `kill -9`; apagar o arquivo da vaga não ajuda e não é necessário. Chamada aninhada (o `pronto` chamando outro script travado) roda direto. Para ver quem segura: `cat` na vaga (o script escreve ali o pid, a pasta e o comando) ou `fuser /tmp/claude-<uid>/metricas-dspd-suite-1.lock`. Não é preciso checar com `pgrep`. Rodar o pacote direto (`pnpm --filter ... test`) contorna a fila e não deve ser feito com as vagas cheias. O teste do script é `pnpm run test:trava` (shell, sem banco nem navegador; já roda no `pronto`).
+- **Prova de banco (regra do dono, 2026-11-12 10:09, pedido 101; K-301).** Os testes de banco (`*.pg.test.ts`, `pnpm run test:pg`) provam-se no pipeline do MR, não na estação do agente. Nenhum agente sobe Postgres local nem sai do sandbox para rodar teste de banco por conta própria (nem com `docker run` avulso, nem com outra porta): rodar teste de banco local fora do sandbox só por um comando fixo do projeto que o dono autorize uma vez por regra de permissão no `.claude/settings.json`; enquanto essa regra não existir, nenhum agente contorna o sandbox para banco. Em nenhum caso o teste de banco lê o `.env` ou aponta para a base real (produção ou homologação): só o Postgres descartável do `test:pg` ou a `PG_TESTE_URL` do próprio ambiente de teste. O `pnpm run pronto` não prova banco: sem `PG_TESTE_URL`, os `*.pg.test.ts` ficam pulados (`docs/architecture/server.md`). Brief que toca `*.pg.test.ts` diz isso ao autor; o parecer cita a prova do pipeline, sem refazê-la. O job do pipeline que roda os testes de banco é do DevOps (seção 10); até ele existir, a falta de prova de banco no MR é pendência escrita no parecer, não motivo para rodar banco local.
 
 ## 5. Acessibilidade e performance (front)
+
 - **Todo gráfico tem alternativa em tabela** ("Ver dados em tabela") e resumo em `figcaption`. Gráfico novo entra em `components/charts/` já com a tabela.
 - WCAG 2.2 AA: semântica, foco visível, teclado, contraste nos dois temas; axe sem violações nos E2E.
 - **Orçamento de performance:** [ADR 0003](../architecture/adr/0003-orcamento-de-performance.md) (K-018, D1), que é a fonte da verdade. Os que mais aparecem no review: bundle JS inicial < 200 KB gz (F6); chunk de rota < 60 KB gz (F7, alerta); gráficos < 130 KB gz só nas rotas com gráfico (F8); mock + biblioteca fora do inicial (F9); LCP < 2,0 s desktop (F1); resposta visual ao filtro < 100 ms e painel atualizado < 500 ms (F4, F5); geração + contexto < 500 ms (C1); métrica < 50 ms p95 inclusive a frio (C3); painel < 300 ms (C4); API p95 < 300 ms e consultas MySQL p95 < 500 ms sem full scan nas fatos (A1, M1, M2, no 002).
@@ -69,6 +75,7 @@ Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras
 - Rotas `lazy`; gerador mock e biblioteca em chunk por `import()` dinâmico, pacotes com `"sideEffects": false`; Recharts só no chunk de gráficos.
 
 ## 6. Modelagem PostgreSQL (decidida na [ADR 0014](../architecture/adr/0014-stack-tecnica-do-back-end.md); detalhe em `docs/architecture/data-model.md`)
+
 - PostgreSQL 17, `pg` puro (sem ORM nem query builder), migrações com node-pg-migrate, `snake_case`.
 - Datas em `timestamptz` (UTC); conversão para `America/Sao_Paulo` só na apresentação. JSON em `jsonb`.
 - Schemas nativos separados por origem: `dspd_bm` (BusinessMap), `dspd_ac` (Acelerato), `dspd_core` (referência, critérios, outbox). Nenhuma consulta junta `dspd_bm` com `dspd_ac`.
@@ -82,6 +89,7 @@ Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras
 - Credenciais só em `.env` (nunca versionado); a fonte do Acelerato é somente leitura (Metabase).
 
 ## 7. Definição de pronto (por cartão)
+
 1. `pnpm run check` verde (lint + typecheck + test) e `pnpm run build` verde: até a extração, em `web/`; depois, na raiz (todos os workspaces). Bundle (F6, F8, F9) e testes de tempo (C2, C3, C4) dentro dos limites de CI.
 2. Testes cobrindo o comportamento novo e as bordas da seção 4.
 3. Dentro do orçamento de performance.
@@ -91,9 +99,11 @@ Até a extração (D3, depois do review e do QA da fase A), as mesmas fronteiras
 7. **Documentação técnica atualizada na mesma entrega** (pedido do usuário, 2026-10-10): front e biblioteca (`packages/*`, `web/`) em `docs/tecnica/`; back (`server/`) em `docs/architecture/` (plano, modelo de dados, ADR) e `docs/api/` (contrato); documentação de UX (`docs/ux/`) coerente com a tela entregue. Sem a doc, o cartão não passa do code review. Guia de uso: [`guia-do-desenvolvedor.md`](guia-do-desenvolvedor.md).
 
 ## 8. Code review
+
 Ordem para o 001 (D8): fase A em 4 blocos (cálculo e contratos, com rigor máximo contra o briefing; mock; dados; componentes e acessibilidade) → um review por cartão da fase B → review final da branch.
 
 Checklist:
+
 1. Faz o que o cartão/especificação pede, nem mais nem menos?
 2. Respeita ADRs, fronteiras (seção 1) e regras invioláveis (seção 3)? Algum campo ou visão por pessoa?
 3. Cálculo passa pela `core`? Respeita n < 20, janela, percentis, marcação de critério, separação BM × AC e story/frente/projeto?
@@ -109,8 +119,11 @@ Checklist:
 Parecer: **aprovado** ou **ajustes necessários**, cada item com `arquivo:linha · problema · sugestão · severidade (bloqueia / recomendado)`. Correção de lógica volta ao autor; o tech-lead só faz ajuste trivial de formatação.
 
 - **Regra do usuário (2026-10-11): todo pedido segue o mesmo caminho, sem exceção de método.** (1) **Discovery** antes de executar: o Jarvis aciona `software-architect`, `ux-designer` e `tech-lead` em paralelo: **discovery de UX** (empatia, definição, ideação, protótipo e critérios de aceite), **levantamento de negócio** (regras, regras invioláveis do briefing, decisões a levar ao usuário, impacto nas métricas), **arquitetura** (modelo, contratos, ADR, riscos, plano e cartões) e **documentação** (o que será escrito ou gerado: contratos, diagramas DDD, guias). (2) Só depois da síntese, e das decisões de produto levadas ao usuário, a execução começa. (3) Toda entrega sai com a documentação atualizada e com **testes unitários e E2E e cobertura de 100%** (thresholds do `pnpm run pronto`), revisão de código, QA e revisão de UX. Pedido sem interface pula só a parte de UX do discovery, e o Jarvis registra o motivo; correção trivial sem decisão de design pode dispensar o discovery, mas nunca os testes nem o review.
+
 ## 9. Git, commits e PR
+
 Fluxo completo, gates, tags e rollback: [`fluxo-homologacao.md`](fluxo-homologacao.md). Resumo:
+
 - **Fluxo de branches:** `feature/*` / `fix/*` / `docs/*` / `chore/*` (saem da `develop`) → `develop` (merge request, **squash**, um commit por cartão) → `homolog` (MR, **merge commit**) → `main` (MR de release, **merge commit**). Repositório no GitDev (`origin`); o GitHub está congelado, só leitura (P-110-9), e "PR" neste documento quer dizer merge request (MR) no GitDev. Nada pula degrau; ninguém commita direto em `develop`, `homolog` nem `main`; sem `rebase` nem `--force` nas três. Defeito achado em homolog volta por `fix/` → `develop`. Hotfix sai da `main` com aprovação do usuário e volta a `homolog` e `develop` por PR de merge.
 - **Quem mescla:** o `tech-lead` mescla em `develop` (após review e QA) e em `homolog`; **somente o usuário** mescla na `main`.
 - **Dependências:** não há Dependabot no GitDev nem ferramenta da empresa para vigiar dependências (decisão do dono, 2026-11-18). Atualização de dependência entra como MR comum de `chore/`, um por vez, com a suíte local verde anexada; a revisão semanal (10.1) roda `pnpm audit --prod` e abre cartão para vulnerabilidade alta.
@@ -131,6 +144,7 @@ Fluxo completo, gates, tags e rollback: [`fluxo-homologacao.md`](fluxo-homologac
 - Descrição do PR: objetivo e pedido · o que mudou · decisões e ADRs · como testar · parecer do QA · parecer do code review · riscos e pendências.
 
 ## 10. Pipeline de CI
+
 - **Hoje (pedido 110):** o pipeline é do DevOps da Unifique (`devops/pipelines`, incluído pelo `.gitlab-ci.yml`; mudança é pedido ao DevOps). Ele roda a publicação para homologação e ainda não roda os testes (decisão do dono, 2026-11-18): a suíte local `pnpm run pronto` antes de cada merge, anexada ao MR, é o registro. Os workflows de `.github/` (abaixo) não rodam mais; ficam como a especificação que o pipeline novo deve cobrir, com os mesmos nomes de job, e saem quando ele cobrir.
 - **Alvo, do antigo `ci.yml` (MR, qualquer base):** `rapida` (lint, formato, typecheck), `testes` (cobertura 100%, spec-check, docs:check), `banco` (por filtro em PR para `develop`; sempre em PR para `homolog` e `main`), `openapi`, `imagem`, `build` (tamanho e gate), `e2e`, `perf` (PR para a `main`), `seguranca` (informativo). Os nomes `rapida`, `testes`, `banco`, `build`, `e2e` são os da proteção de branch e não mudam.
 - **Alvo, do antigo `homolog.yml` (push em `homolog`, portão):** suíte completa, E2E, perf/Lighthouse, migração a partir do estado da `main` e smoke da pilha de homologação; documentação pura roda só `docs:check`. Publicava o status `homolog-portao` no commit.
@@ -139,7 +153,9 @@ Fluxo completo, gates, tags e rollback: [`fluxo-homologacao.md`](fluxo-homologac
 - A lógica fica em scripts do repositório (`tools/homolog`, testados com cobertura 100%); o YAML só decide quando chamar.
 
 ### 10.1 Revisão semanal do CI
+
 Dono: `tech-lead`. Toda segunda-feira, ~15 minutos, comparando com a linha de base em `docs/engineering/ci-metricas.md` (acrescente uma coluna/seção datada por semana).
+
 - [ ] Tempo por job (média e p95 dos últimos ~20 pipelines, pela página de pipelines do GitDev ou pela API `/api/v4/projects/:id/pipelines`); algum job cresceu mais de 20% sobre a linha de base? Enquanto os testes não rodam no pipeline, este item e os de cache e minutos ficam suspensos.
 - [ ] Taxa de falha por job; separar falha real de falha de infraestrutura.
 - [ ] Flakes: testes que passaram só no retry do Playwright (`retries: 1`); abrir cartão para cada um.
@@ -148,4 +164,4 @@ Dono: `tech-lead`. Toda segunda-feira, ~15 minutos, comparando com a linha de ba
 - [ ] Custo de minutos: soma de minutos faturáveis da semana e jobs mais caros (e2e, perf, testes).
 - [ ] `pnpm audit --prod` local (e o job `seguranca`, quando voltar ao pipeline); vulnerabilidade alta vira cartão.
 - [ ] Gates intactos: cobertura 100%, lint, typecheck e e2e nunca afrouxados para ganhar tempo; nomes dos jobs obrigatórios da proteção da `main` (rapida, testes, banco, build, e2e) inalterados.
-Resultado da revisão: uma linha no `ci-metricas.md` e, se houver ação, um cartão no `KANBAN.md`.
+      Resultado da revisão: uma linha no `ci-metricas.md` e, se houver ação, um cartão no `KANBAN.md`.
