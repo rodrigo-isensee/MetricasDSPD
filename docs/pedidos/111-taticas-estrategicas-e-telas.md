@@ -47,6 +47,7 @@
 - E2.14 (tech-lead): review do merge da develop e da correção do rodapé na F10a.
 - E2.15 (react-frontend): K-463, a Visão geral do front mostra as partes de semDadoReal com aviso em vez de escondê-las.
 - E2.16 (react-frontend): F5 com a develop do front, resolver os conflitos do merge.
+- E2.17 (tech-lead): review do merge da develop na F5.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -246,3 +247,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:44: E4.25 delta do review dos gráficos aprovado em 7d881b4 (A5 resolvido; A4 recomendado vira cartão). forge-check docs acusa sem frontmatter docs/qa/110-e2e-develop-vermelho.md e docs/qa/111-filtros-sustentacao.md (diagnósticos do QA na worktree front-graficos): acerto do QA antes do commit dos pareceres. Espera o QA E4.26.
 - 2026-11-20 18:45: E4.24 delta do QA do O14 por Origem aprovado em 48318273 (contratos 241, metricas 1532, mock 271, server 3057, web/src/data 81; hash da base conferido). Lote do O14 pela fila1047 (pareceres, pronto, pg, e2e, MR, promoção, publicação e pacotes 0.5.0).
 - 2026-11-20 18:48: E1.16 L4 feita sem commit (te-l4): t12 conta a volta do compromisso para coluna de ordem menor no mesmo quadro, trabalho para backlog não conta, sem área em Área não informada por último, versão criterio-2026-11-20-t12-retorno-antes-do-compromisso; T12 fora do mapa real; metricas 1543 com 100%, server 3024. Commit pela fila1048; review E1.18 e QA E1.19 depois.
+- 2026-11-20 18:48: E2.16 F5 conflitos resolvidos (4 arquivos com git add; provedor igual ao HEAD da F5 sem a duplicata do persistirId; texto do PV1 da develop; spec com o lado F5); preferencias e percepcao 113 verdes; e2e ocultar-lembrado 4 verdes. Parecer da F2 fica com a develop. Commit do merge pela fila1049; review E2.17.
