@@ -676,6 +676,12 @@
 - E2.663 (tech-lead): review da F5 do K-074.
 - E2.664 (qa-engineer): QA da F5 do K-074.
 - E2.665 (ux-designer): revisão de UX da F5 do K-074.
+- E2.666 (tech-lead): review da F8 do K-074.
+- E2.667 (qa-engineer): QA da F8 do K-074.
+- E2.668 (ux-designer): revisão de UX da F8 do K-074.
+- E2.669 (tech-lead): review da F10a do K-074.
+- E2.670 (qa-engineer): QA da F10a do K-074.
+- E2.671 (ux-designer): revisão de UX da F10a, com a decisão do Mais opções.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2194,3 +2200,11 @@ DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostra
 - 2026-11-20 10:42: brief selado docs/briefs/110-ship-to-production-tech-lead-203.md a2f884e044abed173ae74660684c73b93dd2b01515a5b914d4b54332e133b6d8
 - 2026-11-20 10:43: brief selado docs/briefs/110-ship-to-production-qa-engineer-115.md 11e9d52b2b0e27f5adb7ab4f258c2d602e01d222b7c7c369617b2479267a5929
 - 2026-11-20 10:43: brief selado docs/briefs/110-ship-to-production-ux-designer-48.md 31e8fdd7bb34e9d2c4445f4b63bcaed6e80c8777d6b58cc3edebfdc5ec0d1a34
+- 2026-11-20 10:43: brief selado docs/briefs/110-ship-to-production-react-frontend-90.md ff082ef21fd50137deeec863d87603603f758e7e426cef21f21e28803bbda624
+- 2026-11-20 10:44: E2.653 F8 feita em ff0098b (resumo por seção no índice; pares em 2 colunas só a partir de 1280; e2e 6/6; vitest 261). E2.654 F10a feita em b043e3b (cabeçalho de 56 px, gaveta com Fechar e foco no h1; desvio: botão Mais opções entre 1024 e 1359 px, decisão ao UX). Push pela fila959; portões E2.666 a E2.671. F13 relançada com outra branch de carimbo (E2.662).
+- 2026-11-20 10:44: brief selado docs/briefs/110-ship-to-production-tech-lead-204.md 633835792e63ee43a46e17a6cd8f9dd4f135da25d6c9f7831642318ac11a06aa
+- 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-qa-engineer-116.md 8d2a0544f72b0225c89b90143ad69f5da05fe2a5c840f4db5f4448ab6ad81efd
+- 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-ux-designer-49.md a9d55fb95da80cebfc66de1c6019576db72a31689ab91713d0440c9f20eac224
+- 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-tech-lead-205.md 49a7084547ba3c5ee93bdfc4aaa6d46be268389bee53cbe7ce6529b8861f1b28
+- 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-qa-engineer-117.md 31f770034b33648149538e21b32ff5b54bb0db9f4419c8e00574cb7d00aa5bb8
+- 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-ux-designer-50.md a9a95664bfcde6355ce492e1a7da1423bd57ba7f734f54f2cc2bd5a04be67392

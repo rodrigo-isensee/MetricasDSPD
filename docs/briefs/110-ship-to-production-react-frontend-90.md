@@ -1,7 +1,7 @@
 Agente destino: forge:react-frontend
 Pedido: 110-ship-to-production
 Tipo: codigo
-Branch: fix/098-a2-rotulos-origem   Base: develop   Base-sha: 5c3135314bb867afbf72ecf1a99aaab1bb6ed683
+Branch: fix/110-k342-setores-fechados   Base: develop   Base-sha: a80c3d5a32468980fbdd33c22383425f07a2ed73
 Etapa: codigo   Cobre: E2.662
 
 ## Objetivo
