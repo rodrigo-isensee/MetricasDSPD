@@ -22,7 +22,7 @@ Rode de dentro de web/ o typecheck, o eslint e o prettier nos arquivos mudados e
 - docs/pedidos/110-ship-to-production.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
 
 ## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
-- decisões: pedido 110-ship-to-production até 6c43a557d066cae2cbaa50b698548e4c1a3c05ac9d684f3e55e26d964bf7a9be (83 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/110-ship-to-production.md; valem todas, leia-as nas fontes)
+- decisões: pedido 110-ship-to-production até faf763de6d450c3abb05c7e31d11e1ab274108e84ab68daf975965625c60ba06 (83 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/110-ship-to-production.md; valem todas, leia-as nas fontes)
 - ADRs citadas no pedido (valem como as decisões): ADR 0011, ADR 0034, ADR 0023, ADR 0020, ADR 0018, ADR 0003, ADR 0030, ADR 0035, ADR 0025, ADR 0033
 - aplicáveis a E2.681 (copiadas literalmente):
 - DECISÃO DO DONO (2026-11-20 10:15): Q-6 (E2): o campo 50 Objetivo Estratégico ganha as opções Manutenção, Obrigação legal e Sem objetivo estratégico além dos objetivos, como pede o briefing; a configuração no BusinessMap é do dono ou de quem administra o quadro → "A" · atributos: confere=seguro; forge=0.47.10

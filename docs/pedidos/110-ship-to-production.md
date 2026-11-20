@@ -700,6 +700,7 @@
 - E2.687 (qa-engineer): delta do QA da 0.4.0 (fallbacks da Visão geral).
 - E2.688 (tech-lead): review dos commits de versão, changelog e testes da 0.4.0 que o delta anterior não cobriu.
 - E2.689 (react-frontend): F2, teste unitário dos dois ramos do MarcadorOculto que a integração com o K-436 deixou sem cobertura.
+- E2.690 (react-frontend): volta única da F8.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2260,3 +2261,7 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:19: brief selado docs/briefs/110-ship-to-production-react-frontend-97.md 73849c29f1bd03d6ec305e0e2234469cf234bd91a31e5e6ca6f2f593c09677b1
 - 2026-11-20 11:20: brief selado docs/briefs/110-ship-to-production-tech-lead-210.md a5e62ee7f19870ae28b7940c87c6d921fdff7d90ec5aa11d633af9d61ca73737
 - 2026-11-20 11:20: E2.687 delta do QA da 0.4.0 aprovado em 9f85bfa1 (25 vitest da Visão geral, 11 e2e, mutante estado ok morre). Pareceres de review e QA na árvore; commit junto com o da E2.688. fila966: worktree de integração front-int-k436-f2 (500423bb, sem push). O assistente segurou K-440 (sai do K-436) e K-448 (sai da F2), que levariam os dois junto: certo, esperam a E2.689; segue F9a + F9b e F7b, com a 0.4.0 na frente.
+- 2026-11-20 11:27: brief selado docs/briefs/110-ship-to-production-react-frontend-99.md 0879005e4d39a7f22cf2442e8c0d39bcda6575cd638f8449ceabc0ef31675648
+- 2026-11-20 11:27: brief selado docs/briefs/110-ship-to-production-react-frontend-98.md 2bb1033fc24ad913a43424ccc700a25225ddad595c665a126949499bc01a627b
+- 2026-11-20 11:28: E2.688 aprovado em 9f85bfa1 (versão 0.4.0 só na linha version; sete fragmentos; testes caem se regredir); A7 a A9 recomendados viram cartão K-453. 0.4.0 com review e QA aprovados: commit dos pareceres, pronto, pg e fluxo da versão pela fila968. E2.667 QA da F8 aprovado; volta única E2.690 (review A1 e A2 bloqueantes, A3, A4; UX A1 a A5). As voltas E2.681 e E2.682 não tinham começado (briefs ficaram sem selo com etapas novas no pedido): briefs regerados e agentes disparados.
+- 2026-11-20 11:28: brief selado docs/briefs/110-ship-to-production-react-frontend-100.md c9aa5a21a0e0f91fc54af79d86b7a7066870d1a17853241f0155c792d2db2be2
