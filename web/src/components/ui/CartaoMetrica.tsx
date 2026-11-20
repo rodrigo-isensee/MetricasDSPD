@@ -291,7 +291,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
           </div>
         </div>
         {/* Base e selos na linha do título; a altura só é reservada quando há base (não salta ao carregar), sem faixa vazia.
-            Recolhido, ficam a origem e a calibração: o cartão calmo não pode esconder "sem dado real" (M1). */}
+            Recolhido, ficam a fonte (K-436, sempre o primeiro item), a origem e a calibração: o cartão calmo não pode esconder "sem dado real" (M1). */}
         <div
           className={clsx(
             'mt-1 flex flex-wrap items-center gap-2',
@@ -300,6 +300,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
           )}
           data-testid={`selos-${p.codigo}`}
         >
+          <ChipFonte fonte={p.fonte} />
           {!recolhido && p.base && (
             <BadgeBase
               base={p.base}
@@ -454,7 +455,6 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
               {...(p.textoStatus ? { texto: p.textoStatus } : {})}
             />
           )}
-          <ChipFonte fonte={p.fonte} />
           <ChipGranularidade granularidade={p.granularidade} />
           <ChipFiltros aplicados={textoAplicados} naoAfetam={naoAfetam} />
         </footer>

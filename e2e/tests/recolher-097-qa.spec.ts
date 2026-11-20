@@ -37,6 +37,9 @@ test.describe('Operacional semanal', () => {
     await expect(botao).toBeFocused()
     await expect(page.getByTestId('resumo-recolhido-O4')).toBeVisible()
     await expect(page.getByTestId('resumo-recolhido-O4')).toContainText(/Recolhido/)
+    // K-436: recolhido, a fonte segue no cabeçalho (primeiro selo) e o rodapé não existe.
+    await expect(page.getByTestId('selos-O4').getByText('Fonte: BusinessMap')).toBeVisible()
+    await expect(page.getByTestId('metrica-O4').locator('footer')).toHaveCount(0)
     expect(page.url()).toBe(url)
     expect(JSON.parse((await memoria(page)) ?? 'null')).toEqual({
       versao: 1,
@@ -46,6 +49,36 @@ test.describe('Operacional semanal', () => {
     await expect(botao).toHaveAttribute('aria-expanded', 'true')
     await expect(botao).toBeFocused()
     await expect(page.getByTestId('resumo-recolhido-O4')).toHaveCount(0)
+  })
+
+  test('K-436 O2 abre recolhido (cartão grande) e mostra "Fonte: BusinessMap" sem clicar em Expandir', async ({
+    page,
+    painel,
+  }) => {
+    await painel.ir('/operacional?cadencia=diaria')
+    await painel.esperarPronto()
+    await expect(page.getByTestId('recolher-O2')).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByTestId('resumo-recolhido-O2')).toBeVisible()
+    const fonte = page.getByTestId('selos-O2').getByText('Fonte: BusinessMap')
+    await expect(fonte).toBeVisible()
+    await expect(page.getByTestId('metrica-O2')).not.toContainText('Fonte: Acelerato')
+    await expect(page.getByTestId('metrica-O2').locator('footer')).toHaveCount(0)
+    await expect(page.getByTestId('selos-O2').locator(':scope > *').first()).toHaveText(
+      'Fonte: BusinessMap',
+    )
+  })
+
+  test('K-436 S1 abre recolhido (cartão grande) e mostra "Fonte: Acelerato" sem clicar em Expandir', async ({
+    page,
+    painel,
+  }) => {
+    await painel.ir('/operacional?cadencia=sustentacao')
+    await painel.esperarPronto()
+    await expect(page.getByTestId('recolher-S1')).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByTestId('resumo-recolhido-S1')).toBeVisible()
+    await expect(page.getByTestId('selos-S1').getByText('Fonte: Acelerato')).toBeVisible()
+    await expect(page.getByTestId('metrica-S1')).not.toContainText('Fonte: BusinessMap')
+    await expect(page.getByTestId('metrica-S1').locator('footer')).toHaveCount(0)
   })
 
   test('RC-02 a escolha sobrevive ao recarregar; Restaurar expande tudo, apaga a memória e leva o foco a um título', async ({

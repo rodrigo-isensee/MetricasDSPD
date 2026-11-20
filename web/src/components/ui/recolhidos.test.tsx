@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -106,6 +106,36 @@ describe('recolher cartão (097 E5, CA-25 a CA-32)', () => {
     )
     expect(screen.queryByTestId('resumo-recolhido-O3')).toBeNull()
   })
+
+  it('K-436 (CA-18, CA-19): recolhido ou expandido, a fonte está na linha de selos do cabeçalho, uma só vez, e o rodapé não a desenha', async () => {
+    const { container } = render(<Painel />)
+    const u = userEvent.setup()
+    const fonteNoCabecalho = () =>
+      within(screen.getByTestId('selos-O3')).getByText('Fonte: BusinessMap')
+    expect(fonteNoCabecalho()).toBeInTheDocument()
+    expect(screen.getAllByText('Fonte: BusinessMap')).toHaveLength(1)
+    await u.click(screen.getByRole('button', { name: 'Recolher cartão: Tempo de ciclo' }))
+    expect(fonteNoCabecalho()).toBeInTheDocument()
+    expect(screen.getAllByText('Fonte: BusinessMap')).toHaveLength(1)
+    expect(container.querySelector('footer')).toBeNull()
+    // A fonte é o primeiro item da linha de selos.
+    expect(screen.getByTestId('selos-O3').firstElementChild).toHaveTextContent('Fonte: BusinessMap')
+  })
+
+  it.each(['carregando', 'erro', 'vazio', 'sem-dado-real'] as const)(
+    'K-436 (CA-18): o cartão recolhido em %s também mostra a fonte, sem misturar',
+    (estado) => {
+      localStorage.setItem(
+        CHAVE_RECOLHIDOS,
+        JSON.stringify({ versao: 1, paineis: { operacional: ['O3'] } }),
+      )
+      render(<Painel cartoes={[<Cartao key="a" estado={estado} fonte="Acelerato" />]} />)
+      expect(
+        within(screen.getByTestId('selos-O3')).getByText('Fonte: Acelerato'),
+      ).toBeInTheDocument()
+      expect(screen.queryByText('Fonte: BusinessMap')).toBeNull()
+    },
+  )
 
   it('CA-28: o foco fica no mesmo botão ao recolher e ao expandir', async () => {
     render(<Painel />)

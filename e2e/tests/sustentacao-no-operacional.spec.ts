@@ -123,6 +123,13 @@ test.describe('Sustentação no Operacional: menu, seletor e fontes', () => {
       )
       expect(cartoes.length, visao).toBeGreaterThan(2)
       for (const c of cartoes) expect(c.texto, `${visao} ${c.id}`).toContain(esperado(c.id, visao))
+      // K-436: a fonte está na linha de selos do cabeçalho, aberto ou recolhido, e não no rodapé.
+      for (const c of cartoes) {
+        await expect(
+          page.getByTestId(`selos-${c.id}`).getByText(esperado(c.id, visao)),
+          `${visao} ${c.id} fonte no cabeçalho`,
+        ).toBeVisible()
+      }
     }
   })
 

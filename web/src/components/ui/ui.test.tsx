@@ -194,7 +194,11 @@ describe('CartaoMetrica', () => {
       screen.getByText('Filtros aplicados: Equipe Fluig', { selector: 'span' }),
     ).toBeInTheDocument()
     expect(screen.getByText(/Não afetado por: Tipo de demanda/)).toBeInTheDocument()
-    expect(screen.getByText('Fonte: BusinessMap')).toBeInTheDocument()
+    // K-436 (CA-18, CA-19): a fonte fica uma só vez, na linha de selos do cabeçalho, e não no rodapé.
+    expect(screen.getAllByText('Fonte: BusinessMap')).toHaveLength(1)
+    expect(
+      within(screen.getByTestId('selos-O3')).getByText('Fonte: BusinessMap'),
+    ).toBeInTheDocument()
     expect(screen.getByText('Granularidade: demanda')).toBeInTheDocument()
   })
 
