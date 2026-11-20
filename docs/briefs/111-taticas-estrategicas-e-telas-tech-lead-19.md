@@ -3,7 +3,7 @@ Pedido: 111-taticas-estrategicas-e-telas
 Tipo: review
 Branch: feature/ux-sem-sugestao-por-papel   Base: develop   Base-sha: b040fb7ede8ee17b3aae3d9da8b9869613bb2a8d
 Etapa: review   Cobre: E2.17
-Revisar-sha: PREENCHER
+Revisar-sha: b040fb7ede8ee17b3aae3d9da8b9869613bb2a8d
 
 ## Objetivo
 Review do merge da develop na F5.
@@ -29,8 +29,8 @@ Review do merge da develop na F5.
 - bloco `## Achados`: uma linha por achado, `- A<n> (bloqueante|recomendado) <arquivo>:<linha> · <texto>`, texto até 300 caracteres; sem achado, sem o bloco (nada de "nenhum"); não há gravidade "informativo"
 
 ## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
-- E1.1, E1.2, E1.3, E1.4, E1.5, E1.6, E1.7, E1.8, E1.9, E1.10, E1.11, E1.12, E1.13, E1.14, E1.15, E1.16, E1.17, E1.18, E1.19, E2.1, E2.2, E2.3, E2.4, E2.5, E2.6, E2.7, E2.8, E2.9, E2.10, E2.11, E2.12, E2.13, E2.14, E2.15, E2.16, E2.18, E2.19, E2.20, E3.1, E3.2 · outras delegações
-- E3.3, E3.4, E4.1, E4.2, E4.3, E4.4, E4.5, E4.6, E4.7, E4.8, E4.9, E4.10, E4.11, E4.12, E4.13, E4.14, E4.15, E4.16, E4.17, E4.18, E4.19, E4.20, E4.21, E4.22, E4.23, E4.24, E4.25, E4.26 · outras delegações
+- E1.1, E1.2, E1.3, E1.4, E1.5, E1.6, E1.7, E1.8, E1.9, E1.10, E1.11, E1.12, E1.13, E1.14, E1.15, E1.16, E1.17, E1.18, E1.19, E1.20, E2.1, E2.2, E2.3, E2.4, E2.5, E2.6, E2.7, E2.8, E2.9, E2.10, E2.11, E2.12, E2.13, E2.14, E2.15, E2.16, E2.18, E2.19, E2.20, E2.21 · outras delegações
+- E2.22, E2.23, E2.24, E3.1, E3.2, E3.3, E3.4, E4.1, E4.2, E4.3, E4.4, E4.5, E4.6, E4.7, E4.8, E4.9, E4.10, E4.11, E4.12, E4.13, E4.14, E4.15, E4.16, E4.17, E4.18, E4.19, E4.20, E4.21, E4.22, E4.23, E4.24, E4.25, E4.26 · outras delegações
 
 ## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
 - PQ-1 (arquivo): `test -e /home/rodrigoisensee/MetricasDSPD-wt/front-f5/web/src/features/preferencias/ProvedorPainelPreferencias.tsx` · existe

@@ -276,3 +276,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:09: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-16.md 62c0495d7aae91b1ba59dabead1e7b65436f84a73bc4639fb1b463bcc0b18df3
 - 2026-11-20 19:09: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-7.md f20817c2568b8c7f4a41c6ec6111093da9dab27cf587711ee8d4cda6ed6e3fe4
 - 2026-11-20 19:11: E2.24 delta de UX do K-463: A1 resolvido (faixa parcial ou sem-dado-real); S1 claro; A5 (rótulo S1 sem nome) e A6 (S1 fora da lista; motivo técnico escala_p) recomendados, viram cartão.
+- 2026-11-20 19:15: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-19.md 0c8c36bbcbabbe70c05f3994acaa12a3b3bef7f4ab5cf68a3ea752ff6d3ee8e0
+- 2026-11-20 19:16: fila1053: rede voltou; carimbo da F5, te-l5 (2efb7c22) e te-lotes (e54fd809) no remoto. Review E2.17 do merge da F5 disparado. E1.20 volta do L4 feita sem commit (t12.test.ts com it.each; os 2 mutantes caem; 25 testes; metricas rc 0): commit pela fila1056.
