@@ -572,6 +572,7 @@
 - E2.559 (tech-lead): review do K-436 no front.
 - E2.560 (qa-engineer): QA do K-436 no front.
 - E2.561 (ux-designer): revisão de UX do K-436 no front.
+- E2.562 (react-frontend): lint do teste da cobertura do K-177 (taticas.test.tsx:663, sem o ?? desnecessário).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1873,3 +1874,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-tech-lead-174.md c50dfe1fd83a34a202742d1c315b86e5053974fde1ec067e2a8096299d348c77
 - 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-qa-engineer-96.md dd924f4c91b46ae1039a524521a4d7af0f483eca4ba0b9994dddaad3535cd88b
 - 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-ux-designer-33.md 5c6f8c29a8da81c339bc66d78da7a8dc57b10b5c03700aafbc037cc879d0d97d
+- 2026-11-20 07:16: brief selado docs/briefs/110-ship-to-production-react-frontend-69.md 47e7a25e2bca8ee902fc2d36e72dbb616c542273da30962c7cca1c12434596f3
+- 2026-11-20 07:17: Lote A do front caiu num único erro de lint do teste da cobertura do K-177 (taticas.test.tsx:663, fila815; e2e complementares rc 0); E2.562 corrige. K-436 aprovado no review (E2.559, A1 e A2 recomendados), QA E2.560 em curso.
