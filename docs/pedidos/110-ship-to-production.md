@@ -617,6 +617,8 @@
 - E2.604 (tech-lead): review da decisão de UX do K-446.
 - E2.605 (ux-designer): volta do K-446 com os achados do review (CA-7 e recomendados).
 - E2.606 (tech-lead): delta do review do K-446 depois da volta E2.605.
+- E2.607 (ux-designer): segunda volta do K-446, uma frase do CA-7.
+- E2.608 (react-frontend): terceira e última volta da F2, aplicar o K-446 (sem aviso Desfazer), A6 do review e A2 do QA.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2018,3 +2020,6 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:16: Visão geral real com o merge da develop commitado (2fe34bea, fila914); pronto e pg em curso; a troca de versão espera o resultado (não mexer na árvore durante o pronto). E2.605 volta do K-446 feita (CA-7 com o comportamento real ao recarregar; CA-5 com relógio falso; CA-3 com o texto do anúncio; CA-9 por any-pointer: coarse; comentários do Desfazer na lista de remoção). Commits pela fila915. PERGUNTA AO DONO feita (K-446 A2): cartão oculto no padrão, mostrado só nesta visita, ocultado de novo e depois Mostrar no marcador sai também do padrão; recomendação do UX: manter. Não trava: a F2 segue com a recomendação, reversível.
 - 2026-11-20 09:16: brief selado docs/briefs/110-ship-to-production-tech-lead-190.md 8b0f46af11447e98e8a0687c35464b42f651f4e3507fad07fd741b1d26afef41
 - 2026-11-20 09:17: E2.603 QA da F2 aprovado em b3fae28 (20/20; promoção, perda e Desfazer à mão ok; mutante derruba o teste de perda); A2 recomendado: perda e promoção sem e2e versionado. K-446 commitado (0982f99e, fila915); delta E2.606 em curso. Terceira volta da F2 (K-446 aplicado, A6 do review, A2 do QA) depois do E2.606.
+- 2026-11-20 09:19: E2.606 delta do K-446: A2 a A6 resolvidos; A1 sobra numa frase do CA-7 (depois do Mostrar nesta visita não há marcador); Botao confirmado com 44 px só abaixo de 768 px. E2.607 corrige a frase e, em paralelo, E2.608 aplica o K-446 na F2 já com o CA-7 certo no brief (terceira e última volta da F2 pela regra de 3).
+- 2026-11-20 09:19: brief selado docs/briefs/110-ship-to-production-ux-designer-42.md 08069b6c26ab7322f7dbd89eb28d30bbddf40b81a53e2a4195daf15b393ddca6
+- 2026-11-20 09:19: brief selado docs/briefs/110-ship-to-production-react-frontend-77.md dfe1f3e53d1953a48fcbd7deb60de53349935ca9a0fbc4766e1e6d6911d10e30
