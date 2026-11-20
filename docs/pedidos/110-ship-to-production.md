@@ -415,6 +415,7 @@
 - E2.402 (react-frontend): O14 no web/ do back lendo porOrigem.
 - E2.403 (tech-lead): delta do review do E8 A1 com a ponte fora da aba.
 - E2.404 (agile-coach): retrospectiva parcial da tarde e noite de 19/11.
+- E2.405 (react-frontend): E8, cobertura do filtros.ts do Apontamento.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1486,3 +1487,6 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 21:32: brief selado docs/briefs/110-ship-to-production-agile-coach-4.md 2c356c19644827759922695a2c5b990397985c31833a75d2c38058069e9e5594
 - 2026-11-19 21:34: E2.404 retro parcial da tarde gravada (docs/retros/110-parcial-19-11-tarde.md): 4 publicações, 7 aprovados sem publicar; atrasos por carga, cobertura, VPN, sandbox de git, carimbo de brief e tela no repositório errado; 3 ações com dono e prazo.
 - 2026-11-19 21:42: fila743: lote 2 do back na develop (K-342 !65, bl1 !66, vocabulário !67; develop 1b3962fc; pronto 1932, pg 375, e2e 96 verdes); promoção e publicação em andamento.
+- 2026-11-19 22:02: fila748: O14 com commit de trabalho e merge da develop pelo assistente, para o agente ajustar o hash do mock e o coleta/origem.test em seguida.
+- 2026-11-19 22:09: brief selado docs/briefs/110-ship-to-production-react-frontend-42.md 4a58df37b9c5f49d5492eaa59a9ed17557b576bd8fafcc76edb3f29981a70eb3
+- 2026-11-19 22:09: fila719: E8 com a develop do front (7893cfb0): 2011 testes e e2e 30 verdes; caiu só cobertura de filtros.ts. E2.405 cobre. fila732: resumo em conflito com a develop do front depois dos termos (muitos arquivos, a branch era empilhada sobre os termos antigos): tratar depois do E8.
