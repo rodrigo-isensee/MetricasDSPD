@@ -222,7 +222,7 @@ describe('filtro Setor na BarraFiltros (097 L11)', () => {
       ),
     )
     expect(
-      screen.getByRole('button', { name: 'Tentar de novo carregar setores' }),
+      screen.getByRole('button', { name: 'Tentar carregar setores de novo' }),
     ).toBeInTheDocument()
   })
 

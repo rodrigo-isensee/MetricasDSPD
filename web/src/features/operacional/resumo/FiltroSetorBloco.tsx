@@ -65,10 +65,10 @@ export function FiltroSetorBloco({ uso }: { uso: UseFiltros<FiltrosFluxo> }) {
           <Botao
             variante="fantasma"
             onClick={() => definir({ setor: [] })}
-            aria-label="Limpar filtros de Setor do bloco Fluxo"
+            aria-label="Limpar setores selecionados em Fluxo"
             data-testid="limpar-setor-fluxo"
           >
-            Limpar filtros
+            Limpar setores
           </Botao>
         )}
       </div>

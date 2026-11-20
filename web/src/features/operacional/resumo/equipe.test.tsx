@@ -161,14 +161,33 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     await espera('p85')
     expect(screen.queryByTestId('aviso-consolidado-fluxo')).toBeNull()
     const d = await abrir('resumo-fluxo')
+    const regiaoAviso = () => screen.getByTestId('regiao-aviso-consolidado-fluxo')
+    const semOcultar = (el: HTMLElement) => {
+      expect(el).toHaveAttribute('role', 'status')
+      expect(el).toBeVisible()
+      expect(el.className).not.toMatch(/(^|\s|:)(hidden|invisible)(\s|$)/)
+    }
+    // A6: a região viva existe já com 0 e com 1 equipe, vazia e fora de display:none
+    const regiaoInicial = regiaoAviso()
+    expect(regiaoInicial).toBeEmptyDOMElement()
+    semOcultar(regiaoInicial)
     await userEvent.click(within(d).getByRole('checkbox', { name: bm[0]!.nome }))
     expect(screen.queryByTestId('aviso-consolidado-fluxo')).toBeNull()
+    expect(regiaoAviso()).toBe(regiaoInicial)
+    semOcultar(regiaoAviso())
     await userEvent.click(within(d).getByRole('checkbox', { name: bm[1]!.nome }))
     await userEvent.click(within(d).getByRole('button', { name: 'Fechar' }))
     const fluxo = await bloco('resumo-fluxo')
     expect(await within(fluxo).findByTestId('aviso-consolidado-fluxo')).toHaveTextContent(
       'Resultado consolidado de 2 equipes. O sistema não compara equipes.',
     )
+    // A6: o aviso mora numa região viva montada antes dele, para o leitor de tela anunciá-lo
+    // e é o mesmo nó de antes (não foi montada junto com o aviso), visível
+    const regiaoFinal = within(fluxo)
+      .getByTestId('aviso-consolidado-fluxo')
+      .closest('[role="status"]')
+    expect(regiaoFinal).toBe(regiaoInicial)
+    semOcultar(regiaoFinal as HTMLElement)
     // o aviso é só do bloco dela
     const sust = await bloco('resumo-sustentacao')
     expect(within(sust).queryByTestId('aviso-consolidado-sustentacao')).toBeNull()
@@ -212,13 +231,13 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     expect(chip).toHaveTextContent(`Equipe: ${bm[0]!.nome}`)
     // o nome acessível diz o bloco (dois "Limpar filtros" na tela não se confundem)
     const limparFluxo = within(fluxo).getByRole('button', {
-      name: 'Limpar filtros de Equipe do bloco Fluxo',
+      name: 'Limpar equipes selecionadas em Fluxo',
     })
-    expect(limparFluxo).toHaveTextContent('Limpar filtros')
+    expect(limparFluxo).toHaveTextContent('Limpar equipes')
     const sustBloco = await bloco('resumo-sustentacao')
     expect(
       await within(sustBloco).findByRole('button', {
-        name: 'Limpar filtros de Equipe do bloco Sustentação',
+        name: 'Limpar equipes selecionadas em Sustentação',
       }),
     ).toBeInTheDocument()
     await userEvent.click(limparFluxo)
@@ -285,9 +304,10 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     const b = await within(fluxo).findByRole('button', { name: 'Equipe: carregando…' })
     expect(b).toBeDisabled()
     // anunciado por uma só região viva (sem anúncio duplo)
-    const status = within(fluxo)
-      .getByTestId('filtro-bloco-fluxo')
-      .querySelectorAll('[role="status"]')
+    // (a região do aviso consolidado, A6, fica vazia fora de duas ou mais equipes)
+    const status = Array.from(
+      within(fluxo).getByTestId('filtro-bloco-fluxo').querySelectorAll('[role="status"]'),
+    ).filter((r) => r.textContent !== '')
     expect(status).toHaveLength(1)
     expect(status[0]).toContainElement(b)
   })
@@ -301,9 +321,9 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     expect(sust).toHaveTextContent(
       'Ainda não há equipes na base para este período. O filtro aparece quando houver dados.',
     )
-    const status = within(sust)
-      .getByTestId('filtro-bloco-sustentacao')
-      .querySelectorAll('[role="status"]')
+    const status = Array.from(
+      within(sust).getByTestId('filtro-bloco-sustentacao').querySelectorAll('[role="status"]'),
+    ).filter((r) => r.textContent !== '')
     expect(status).toHaveLength(1)
     expect(status[0]).toHaveTextContent('Ainda não há equipes na base')
     // os números do bloco continuam
@@ -326,5 +346,49 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     expect(await espera('p85')).toBeInTheDocument()
     await userEvent.click(within(alerta).getByRole('button', { name: 'Tentar de novo' }))
     expect(await botao('resumo-fluxo', 'Equipe: Todas')).toBeInTheDocument()
+  })
+  describe('região viva estável do filtro Equipe (K-300)', () => {
+    const regiao = (el: HTMLElement) =>
+      el.querySelector<HTMLElement>('[data-testid="regiao-equipe-fluxo"]')
+
+    it('a região existe já no carregando e é o mesmo nó quando a mensagem de vazio chega', async () => {
+      const fonte = new FonteEquipe()
+      fonte.modoOpcoes = 'vazio'
+      renderizarApp('/operacional', fonte)
+      const fluxo = await bloco('resumo-fluxo')
+      const filtro = await within(fluxo).findByTestId('filtro-bloco-fluxo')
+      const antes = regiao(filtro)
+      expect(antes).not.toBeNull()
+      expect(antes).toHaveAttribute('role', 'status')
+      await within(filtro).findByText(/Ainda não há equipes na base/, undefined, {
+        timeout: limiteEspera(15000),
+      })
+      expect(regiao(filtro)).toBe(antes)
+      expect(antes).toHaveTextContent('Ainda não há equipes na base')
+    })
+
+    it('com as opções carregadas a região segue montada, vazia, e o filtro fica fora dela', async () => {
+      renderizarApp('/operacional', new FonteEquipe())
+      const fluxo = await bloco('resumo-fluxo')
+      const b = await botao('resumo-fluxo', 'Equipe: Todas')
+      const filtro = within(fluxo).getByTestId('filtro-bloco-fluxo')
+      const r = regiao(filtro)
+      expect(r).not.toBeNull()
+      expect(r).toBeEmptyDOMElement()
+      expect(r).not.toContainElement(b)
+    })
+
+    it('o erro continua no alert e a região estável não o duplica', async () => {
+      const fonte = new FonteEquipe()
+      fonte.modoOpcoes = 'erro-uma-vez'
+      renderizarApp('/operacional', fonte)
+      const fluxo = await bloco('resumo-fluxo')
+      const filtro = await within(fluxo).findByTestId('filtro-bloco-fluxo')
+      const alerta = await within(filtro).findByRole('alert', undefined, {
+        timeout: limiteEspera(15000),
+      })
+      expect(regiao(filtro)).not.toContainElement(alerta)
+      expect(regiao(filtro)).toBeEmptyDOMElement()
+    })
   })
 })
