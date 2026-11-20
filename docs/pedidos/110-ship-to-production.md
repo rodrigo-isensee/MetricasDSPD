@@ -669,6 +669,13 @@
 - E2.656 (react-frontend): F2, teste da percepção com o texto antigo do anúncio.
 - E2.657 (qa-engineer): F7b, CLS do topo a 375 px contra a base.
 - E2.658 (software-architect): plano das 14 métricas táticas e estratégicas com as decisões do dono (Q-1 a Q-12).
+- E2.659 (react-frontend): F9c do K-074, aviso de navegador sem suporte e projetos móveis por @movel.
+- E2.660 (tech-lead): review do plano das táticas e estratégicas.
+- E2.661 (security-engineer): segurança do plano das táticas e estratégicas (ADR 0020 4i e 4d, comando da Q-1).
+- E2.662 (react-frontend): F13 do K-074, botão Compartilhar no toque.
+- E2.663 (tech-lead): review da F5 do K-074.
+- E2.664 (qa-engineer): QA da F5 do K-074.
+- E2.665 (ux-designer): revisão de UX da F5 do K-074.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2178,3 +2185,12 @@ DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostra
 - 2026-11-20 10:31: brief selado docs/briefs/110-ship-to-production-qa-engineer-114.md 4c5b14e4c83807472bfac3fc040fdd9099b44e12066bc6f96c4d94acfabe865e
 - 2026-11-20 10:33: brief selado docs/briefs/110-ship-to-production-software-architect-33.md d6ddedd0525f360483a440425fdeeeb65ce06ff6f5ac59021f0a24b9ac477e41
 - 2026-11-20 10:35: E2.657 CLS da F7b medido contra a base: 0,0502 a 375 px no head e na base (5 rodadas cada), 0 a 1280; o salto vem de antes da F7b; o 0,165 anterior não se repetiu (carga da máquina, hipótese). F7b aprovada nos três portões; pareceres e fila pela fila955 (depois do lote F9a + F9b). F2 no remoto em dd4ba3f6; lote K-436 + F2 refeito.
+- 2026-11-20 10:41: E2.658 plano das táticas e estratégicas escrito (13 lotes; 7 só de código: T7, E5, E1 com E9, T12, E4, E6, T13; campos do quadro e recoleta depois; 5 perguntas novas Q-13 a Q-17 com recomendação; afrouxa a ADR 0020 4i e 4d, vai à segurança e ao dono). Commit pela fila957; review e segurança a seguir. F9c worktree pronta; E2.659.
+- 2026-11-20 10:41: brief selado docs/briefs/110-ship-to-production-react-frontend-89.md 5d31ad55efcd7211036528343debfa468b988610df15bcf9922acd18bae6121e
+- 2026-11-20 10:41: brief selado docs/briefs/110-ship-to-production-tech-lead-202.md a461e715cec90fd0f98cd2655d96a8e12a11e2428f76ce69da9237f12d125006
+- 2026-11-20 10:42: brief selado docs/briefs/110-ship-to-production-security-engineer-44.md cf62a1a31665070ee8d8c3b2cf4ddd6c76a4c581aa9fe76032b59d9ba1821447
+- 2026-11-20 10:42: Plano das táticas e estratégicas commitado (960cbd8c, fila957); review E2.660 e segurança E2.661 em curso. E2.655 F5 feita em ee4ab85 (sem sugestão por papel; MostrarTodas com confirmação em 3 lugares; Desfazer persistente que some se o recorte mudar; vitest 66, e2e 28 mais PREF-03 corrigido); push pela fila958, portões E2.663 a E2.665. Worktree da F13 pronta (03cae44f); E2.662.
+- 2026-11-20 10:42: brief selado docs/briefs/110-ship-to-production-react-frontend-90.md 982cbe499c9baf86028c735acc35f9a904f0aca4df2751acb1809b9e3fe121e8
+- 2026-11-20 10:42: brief selado docs/briefs/110-ship-to-production-tech-lead-203.md a2f884e044abed173ae74660684c73b93dd2b01515a5b914d4b54332e133b6d8
+- 2026-11-20 10:43: brief selado docs/briefs/110-ship-to-production-qa-engineer-115.md 11e9d52b2b0e27f5adb7ab4f258c2d602e01d222b7c7c369617b2479267a5929
+- 2026-11-20 10:43: brief selado docs/briefs/110-ship-to-production-ux-designer-48.md 31e8fdd7bb34e9d2c4445f4b63bcaed6e80c8777d6b58cc3edebfdc5ec0d1a34
