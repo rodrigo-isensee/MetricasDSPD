@@ -566,6 +566,7 @@
 - E2.553 (ux-designer): delta da UX da F6a do K-074.
 - E2.554 (tech-lead): delta do review do plano do K-146.
 - E2.555 (node-backend): lote 3 com as páginas geradas dos contratos fora de dia (tools/docs-contratos, insumos.test.ts).
+- E2.556 (ux-designer): K-436, decidir se o cartão recolhido mostra a fonte do dado (BusinessMap ou Acelerato) e alinhar o CA-7 do Expandir no back.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1857,3 +1858,4 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:46: F6a do K-074 aprovada nos três deltas (E2.551 a E2.553) em 8f429234; entra no front depois da correção do e2e da develop (mesmo spec), fila859. COMP-01 semanal a 1280 px perto do prazo de 30 s (22 s isolado), registrado.
 - 2026-11-20 03:46: brief selado docs/briefs/110-ship-to-production-node-backend-101.md 8a9d4a05996067deada6c895ebfd593f9cb536a17adbbfe720d443e536604bcd
 - 2026-11-20 03:47: E2.555: 38 páginas de docs/contratos/metricas regeradas pelo docs:gerar (efeito da semente do lote 3; insumos.test 9/9, docs:check rc 0); commit, pronto e merge pela fila861. Cartão K-437: data do dia no gerador pode reabrir a divergência.
+- 2026-11-20 03:51: brief selado docs/briefs/110-ship-to-production-ux-designer-32.md 87a31178b42240b4f60657bfcdc3bef4b011f626143efeaeb00a202e220d3245
