@@ -620,6 +620,9 @@
 - E2.607 (ux-designer): segunda volta do K-446, uma frase do CA-7.
 - E2.608 (react-frontend): terceira e última volta da F2, aplicar o K-446 (sem aviso Desfazer), A6 do review e A2 do QA.
 - E2.609 (node-backend): K-447, testes de processo filho sem /tmp fixo e docs:gerar que resolve conflito só na data.
+- E2.610 (tech-lead): delta do review da F2 depois da terceira volta.
+- E2.611 (qa-engineer): delta do QA da F2 depois da terceira volta.
+- E2.612 (ux-designer): revisão de UX da F2 com o K-446 aplicado.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2026,3 +2029,7 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:19: brief selado docs/briefs/110-ship-to-production-react-frontend-77.md dfe1f3e53d1953a48fcbd7deb60de53349935ca9a0fbc4766e1e6d6911d10e30
 - 2026-11-20 09:20: E2.607 feito: CA-7 com a frase que o review E2.606 ditou (o cartão aparece no lugar, sem marcador, e a nota some). Decisão técnica do Jarvis: sem novo delta, porque o texto é literalmente o do review e o resto já foi aprovado. Commits e MR do K-446 pela fila916.
 - 2026-11-20 09:25: brief selado docs/briefs/110-ship-to-production-node-backend-105.md e54ce3c8645a4dd0a3a35b484f71cbf063c4156699c85112aefe752a326fff79
+- 2026-11-20 09:27: E2.608 feito: F2 em c4dfddd com o K-446 aplicado (sem aviso Desfazer nem timer; marcador como desfazer; anúncio do CA-3; rótulos nesta visita e 44 px no toque; divergeDoPadrao; um teste por CA; 2 e2e de perda e promoção; PREF-11 sem Desfazer); vitest 206, e2e 22. Push pela fila918; portões E2.610 a E2.612. MR !87 do K-446 aberto (docs).
+- 2026-11-20 09:27: brief selado docs/briefs/110-ship-to-production-tech-lead-191.md 320bb3be3efd1baec8bfbedf8c66f10bd064099ec3424e45f32a431bf1f4b64a
+- 2026-11-20 09:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-103.md 87e92b883cf36628403c1f31406bd690994e4adb264bb0c6eafe741ec3bb2e36
+- 2026-11-20 09:27: brief selado docs/briefs/110-ship-to-production-ux-designer-43.md 2bfcc1e63f463efce60fd47c6b77ac83564507e3864dff4d40d1de59403e3984
