@@ -419,6 +419,8 @@
 - E2.406 (react-frontend): resumo refeito sobre a develop, conflito do cherry-pick.
 - E2.407 (react-frontend): resumo refeito, segundo conflito do cherry-pick.
 - E2.408 (node-backend): O14, hash do mock e teste de origem depois do merge da develop.
+- E2.409 (tech-lead): review do O14 pela Origem da demanda.
+- E2.410 (qa-engineer): QA do O14 pela Origem da demanda.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1501,3 +1503,6 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 22:16: E2.405 E8: filtros.ts a 100% com filtros-equipe.test.tsx (4 casos, sem mudar código); 21 arquivos de apontamento (291) e tsc rc 0. fila753: commit, pronto e publicação quando a VPN voltar.
 - 2026-11-19 22:40: brief selado docs/briefs/110-ship-to-production-node-backend-90.md b744198711a0d712050799c70b203f3c14c025780c261f40f092d95430a2cb77
 - 2026-11-19 22:41: fila754: O14 com commit de trabalho e a develop local mesclada (8154def5, push quando a VPN voltar). E2.408 fecha o hash do mock e o teste de origem; a linha de base do gate fica para o QA.
+- 2026-11-19 22:51: E2.408 O14: hash da base mock novo 5780b6fb (e escala 0,2 5466e34f) nos testes de web e mock; origem.test com O14 real (O26 no lugar dos casos sem dado real); pronto de metricas, mock e server e tsc do web rc 0. A linha de base do gate (docs/qa/evidencias) fica para o QA. fila755: commit local; portões amanhã.
+- 2026-11-19 22:55: brief selado docs/briefs/110-ship-to-production-tech-lead-119.md 5c544aa873d192a7ef0db72a8ac66d1ed92c23dd08f1cffa84a94f153c553508
+- 2026-11-19 22:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-67.md 0b544927f9a40c9140497efbdd573cd73459522cf565cb8b37059407a5f866e6
