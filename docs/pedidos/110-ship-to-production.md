@@ -716,6 +716,7 @@
 - E2.703 (react-frontend): F9c, teste do aviso segue o texto com Firefox.
 - E2.704 (tech-lead): delta do review da F5.
 - E2.705 (ux-designer): delta da revisão de UX da F5.
+- E2.706 (tech-lead): delta do review da F9c, asserção do aviso.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2310,3 +2311,5 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:58: fila977: F5 no remoto (4c186871). Deltas de review E2.704 e UX E2.705; o delta do QA espera a 0.4.0 (carga).
 - 2026-11-20 11:58: brief selado docs/briefs/110-ship-to-production-tech-lead-215.md 45b29a653ae1b54fcd1a8a5a512d82925b74720bd7c400f9c41a96bbf72816ab
 - 2026-11-20 11:58: brief selado docs/briefs/110-ship-to-production-ux-designer-57.md d7165e9ea7e7beb64fef6703d50ce3ba28202870e4c30c9b2787197654614a66
+- 2026-11-20 11:59: E2.703 feita (438c2c6, no remoto pela fila979): asserção com o Firefox, sem outra do texto antigo, mob-aviso-navegador 4/4. Delta E2.706.
+- 2026-11-20 11:59: brief selado docs/briefs/110-ship-to-production-tech-lead-216.md 8e91939fcddc52d0d21e52549b5996fc421f2e64507b4fed74334e7c7b9bee33
