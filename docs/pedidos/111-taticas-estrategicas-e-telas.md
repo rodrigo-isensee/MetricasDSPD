@@ -282,3 +282,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:16: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-17.md c9274e9f983d5c90e074e4ed8b027a96c6e7cab241e683adcc5a3c69b308772c
 - 2026-11-20 19:17: E2.22 delta do review do K-463 aprovado em 594c238 (S1 e faixa resolvidos; A2 parcial, A5 novo, A3 e A4 recomendados viram cartão). Espera o QA E2.23.
 - 2026-11-20 19:17: E2.23 delta do QA do K-463 aprovado em 594c238 (23 vitest, 34 e2e, mutante da faixa morto; A2 e A1 recomendados). K-463 aprovado nos três portões: pareceres, lote, MR e homolog pela fila1057.
+- 2026-11-20 19:18: E4.27 parecer de QA dos gráficos aprovado (sem bloqueante; frontmatter em 110-e2e-develop-vermelho e 111-filtros-sustentacao). Gráficos aprovados nos três portões: pareceres, merge da develop, lote, MR e homolog pela fila1058, com prioridade. fila1056: teste do L4 commitado (8120fdbe); QA E1.19 e delta do review a seguir.
