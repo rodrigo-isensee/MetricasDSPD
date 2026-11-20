@@ -297,3 +297,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-13.md b066f6e5144fcd57f535c5e158af9b4baee6876d4748c1e37baab022f4c2a2e2
 - 2026-11-20 19:28: fila1060: worktree te-l6 (feature/111-te-l6, 8120fdbe). E1.23 L6 disparada, em paralelo ao L5.
 - 2026-11-20 19:34: E1.22 L5 feita sem commit (te-l5): E4 deriva Evoluir e Manter das filhas concluídas por fatiaT3De, proporcional (Q-13 C), sem filha concluída em iniciadosSemEntregaConcluida (Q-13b); constante NATUREZA_DA_FATIA_T3; versão de critério; contrato aditivo (campo opcional, n fracionário); E4 entra no mapa real (primeira publicação, Q-9: o review confere); metricas 1550 com 100%, contratos 242, server sem pg verde. Front precisa tratar n fracionário e a contagem à parte (previsao.tsx): etapa do front depois. Commit pela fila1062; review E1.24 e QA E1.25. Worktree te-l7 pedida.
+- 2026-11-20 19:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-21.md 225f0b90649b8804f4ea56e307d378198e65caf2a9f45154c3a1282174cfb464
+- 2026-11-20 19:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-19.md 5f6fc6c1919cf048a971095c36131efae2cc6aea1761999b20b57a745cf05839
+- 2026-11-20 19:37: fila1062: L5 commitado (583c177a). Review E1.24 e QA E1.25 disparados.
