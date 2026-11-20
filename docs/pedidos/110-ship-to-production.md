@@ -1876,3 +1876,4 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-ux-designer-33.md 5c6f8c29a8da81c339bc66d78da7a8dc57b10b5c03700aafbc037cc879d0d97d
 - 2026-11-20 07:16: brief selado docs/briefs/110-ship-to-production-react-frontend-69.md 47e7a25e2bca8ee902fc2d36e72dbb616c542273da30962c7cca1c12434596f3
 - 2026-11-20 07:17: Lote A do front caiu num único erro de lint do teste da cobertura do K-177 (taticas.test.tsx:663, fila815; e2e complementares rc 0); E2.562 corrige. K-436 aprovado no review (E2.559, A1 e A2 recomendados), QA E2.560 em curso.
+- 2026-11-20 07:21: E2.562 feito: K-177 em ad2ccb9 (só taticas.test.tsx:663; eslint e prettier rc 0, vitest 41/41 rodado de web/). Push e lote A refeito pela fila871. Melhoria vista: o vitest do front roda de web/ por causa do alias @, e o PQ de brief tem que usar essa forma.
