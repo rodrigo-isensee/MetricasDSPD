@@ -56,6 +56,7 @@
 - E4.11 (ux-designer): revisão de UX dos gráficos com muitas categorias.
 - E4.12 (react-frontend): volta única dos gráficos (review A1 a A3, CA-19, UX A1, A2 e A6).
 - E4.13 (node-backend): O14, a API devolve a lista inteira para o padrão 10 + Outros (depois da E4.12).
+- E4.14 (tech-lead): review dos pacotes 0.4.0 no front (filtros da Sustentação).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -178,3 +179,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:03: E1.13 QA final dos lotes L1 a L3 aprovado em bd081297 (34 e2e verdes). Lote do back com a te-lotes e worktree do L4 pela fila1030. E4.9 review dos gráficos reprovado: A1 (frase do E7 não fecha com o total por causa das categorias abaixo de 20), A2 (teste do CA-12 não pega soma de percentuais), A3 (rótulo Sem sistema informado ainda sem teste firme; reincidiu); A4 O19 Não classificado: decisão técnica do Jarvis, fica por último e fora de Outros, como antes. Volta única depois do QA E4.10.
 - 2026-11-20 17:18: E4.10 QA dos gráficos reprovado: A1 CA-19 não feito, A3 O14 fora do padrão; 854 vitest e 173 de 177 e2e (4 alvos de toque já na develop); S12 com 40 sistemas conferido em jsdom; mutante da barra Outros derruba 7. Volta única E4.12; O14 em sequência (E4.13, a API devolve a lista inteira), não é corte de escopo.
 - 2026-11-20 17:18: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-17.md 894a10fe61fcd96e5cc21c3566078fd2a844fa73f95fe6ff9f455e490d52b8db
+- 2026-11-20 17:20: E4.8 feita (5d3dbe5): typecheck sem erro com 0.4.0; teste do recorte; 7 testes com expectativas do mock antigo ajustadas; cobertura 2067; e2e 278 de 280 (CA-20 e CT-51, já corrigidos na fix/ca20). Lote pacotes + CA-20 pela fila1031; review E4.14.
+- 2026-11-20 17:20: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-10.md 67619cc73c075641d87e0c3917398c0cf01a407a7373e21a97ef7ebad73545d2
