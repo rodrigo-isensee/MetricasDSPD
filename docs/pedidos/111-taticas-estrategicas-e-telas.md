@@ -16,6 +16,7 @@
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
 - E2.4 (ux-designer): revisão de UX da K-445 (F2b).
+- E2.5 (qa-engineer): QA da F8 no head final, retomado (o do 110 caiu com a sessão), e as falhas de e2e contra a develop do front.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -54,6 +55,7 @@ DECISÃO DO DONO (2026-11-20 12:34): Q-15 (E3, L13): o universo do E3 é todos o
 DECISÃO DO DONO (2026-11-20 12:45): Q-16 (E6, L6): a entrada na coluna Comprometido é o momento do compromisso; a data comprometida é o prazo do card nesse momento; o deslize é conclusão menos esse prazo → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 13:07): Q-17a (E8, L11): subtarefas (eh_subtarefa) não entram na E8; só os cards de granularidade story → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 13:07): Q-17b (E8, L11): bugs internos não entram na E8, como em ehDemanda no resto do painel → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opção B, promover agora para a homolog os lotes aprovados do back e do front; o !55 cresce e o dono valida e sobe para a main depois → "foque tudo na hml / depois subimos para a main" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-20 13:15: aberto pelo Jarvis como continuação do 110 (PEDIDO-TETO-BRIEF: o esqueleto do brief do 110 passou de 10000 caracteres só com o Fora do escopo). Etapas abertas migradas: L3 (E2.718 do 110) e K-445 (E2.719 do 110), as duas interrompidas pela queda da sessão das 13:08 com trabalho parcial sem commit nas worktrees te-lotes e front-f2b.
@@ -62,3 +64,5 @@ DECISÃO DO DONO (2026-11-20 13:07): Q-17b (E8, L11): bugs internos não entram 
 - 2026-11-20 13:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-1.md 340d2dd972272db8aac071d5c42e75027b8dab227f7bb597ad4c0890d54a8aa0
 - 2026-11-20 13:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-1.md a91d9cc258bcd7b0b3dd7961e9aa9b31efff33006479f778392c27c51cde9945
 - 2026-11-20 13:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-1.md 4f9b220d5dbaaffd4895765e27c3896ebcba23142bd1dc7f3fb158423f329155
+- 2026-11-20 13:23: K-445 no remoto do front (2d890f86). E2.2 review aprovado (A1 a A3 recomendados; pergunta ao dono: o Restaurar padrão volta os marcadores para mostrar?) e E2.4 UX aprovado com A1 a A5 recomendados (A5: cartão oculto sem âncora quebra o link direto). Falta o QA E2.3. O QA da F8 do 110 caiu com a sessão: retomado como E2.5.
+- 2026-11-20 13:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-2.md e81cfb96602e2aacd6618f11679b8a1b658d460eb97fefbda689b226fffb3356
