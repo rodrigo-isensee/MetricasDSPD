@@ -344,7 +344,10 @@ export default function VisaoGeralPage() {
             <ul className="grid gap-2 lg:grid-cols-3">
               {REUNIOES.map(([nome, pergunta, para]) => (
                 <li key={nome} className="rounded-md border border-borda bg-superficie p-3 text-sm">
-                  <Link to={para} className="alvo font-semibold text-acento underline">
+                  <Link
+                    to={para}
+                    className="alvo inline-flex items-center font-semibold text-acento underline"
+                  >
                     {nome}
                   </Link>
                   <p className="text-texto-2">{pergunta}</p>
