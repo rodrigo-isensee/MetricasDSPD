@@ -418,6 +418,7 @@
 - E2.405 (react-frontend): E8, cobertura do filtros.ts do Apontamento.
 - E2.406 (react-frontend): resumo refeito sobre a develop, conflito do cherry-pick.
 - E2.407 (react-frontend): resumo refeito, segundo conflito do cherry-pick.
+- E2.408 (node-backend): O14, hash do mock e teste de origem depois do merge da develop.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1496,3 +1497,7 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 22:11: brief selado docs/briefs/110-ship-to-production-react-frontend-43.md a4d3be3d64eb97f5b84e494bb7195c5b3818c47b5302e453774078bf6dac7c8d
 - 2026-11-19 22:12: E2.406: conflito do cherry-pick do resumo resolvido (testes de dica com a estrutura da develop e o nome 'O que é Prazo seguro?'); 10 e 4 testes e tsc rc 0. fila751: continuar o cherry-pick.
 - 2026-11-19 22:13: brief selado docs/briefs/110-ship-to-production-react-frontend-44.md 6a6a1df6db02d21e5bc34faa5c04395059400a27e2ccfd457f46418de75cb088
+- 2026-11-19 22:15: E2.407: segundo conflito do resumo resolvido (nome acessível da dica do P95 sem o sufixo, como o gatilho renderiza); 4 de 4 e tsc rc 0. fila752: continuar o cherry-pick e publicar depois da E8.
+- 2026-11-19 22:16: E2.405 E8: filtros.ts a 100% com filtros-equipe.test.tsx (4 casos, sem mudar código); 21 arquivos de apontamento (291) e tsc rc 0. fila753: commit, pronto e publicação quando a VPN voltar.
+- 2026-11-19 22:40: brief selado docs/briefs/110-ship-to-production-node-backend-90.md b744198711a0d712050799c70b203f3c14c025780c261f40f092d95430a2cb77
+- 2026-11-19 22:41: fila754: O14 com commit de trabalho e a develop local mesclada (8154def5, push quando a VPN voltar). E2.408 fecha o hash do mock e o teste de origem; a linha de base do gate fica para o QA.
