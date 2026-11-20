@@ -75,3 +75,4 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 13:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-2.md e5fe615e16d540b899582a85e656a8794dbf4d750b8416b5bf1eeca8bbc4ab83
 - 2026-11-20 13:31: fila999: F5 no remoto (b78bf32a); F5 trazida à K-445 por merge sem conflito (a997451d). Delta do QA da K-445 E2.8.
 - 2026-11-20 13:31: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-3.md 75a255d1170641e3e92d08d6a0d18fb29ad8a8ef78259480552d5d522bbe0958
+- 2026-11-20 13:35: E2.7 ajuste do F2-A1 aprovado (b78bf32); pareceres da F5 em 5acb83a9; F5 liberada na fila depois do K-448. E2.8 QA da K-445 aprovado em a997451 (23 verdes; bug do F2-A1 fechado). K-445 aprovada: pareceres e fila pela fila1001, depois da F5. Recomendados do review (A1 a A3) e da UX (A1 a A5) no cartão K-458.
