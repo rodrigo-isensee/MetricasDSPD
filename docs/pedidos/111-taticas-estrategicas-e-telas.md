@@ -27,6 +27,7 @@
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
+- E3.4 (tech-lead): review da correção do CA-20 e do CT-51.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -97,3 +98,5 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 14:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-6.md 3d7717531ab5cfe98664a2083f070ecbe0e4ba20f63b7eddc8fae62f1b1d5967
 - 2026-11-20 14:00: F9c e K-448 também em conflito com a develop do front (squash da F9b e da F2); F10a sem conflito segue o lote (fila1007). E2.10 F9c e E2.12 K-448; F5 e K-445 esperam o K-448 entrar.
 - 2026-11-20 14:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-7.md 988d0a2041d73ca4e0ea03049b924ed1dea9cdf6d287b34401d4a372636cf51e
+- 2026-11-20 14:09: E2.10 F9c com a develop (2e20c32, 47 verdes); push e lote pela fila1010. Lote do back B1 + K-447 + K-449 verde (pronto 532/532, pg 397): merge na develop; promoção única depois do K-439 e do plano. E3.3 feita (cbe3191): CA-20 em dois testes e CT-51 com a regra da F9b; 85 verdes no chromium; o projeto celular só existe depois da F9c. Push pela fila1011; review E3.4.
+- 2026-11-20 14:09: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-4.md d93d8ed6fe693df66968ff9acbe0a36455868ce6bd608563fd7e9cb0afe78a9f
