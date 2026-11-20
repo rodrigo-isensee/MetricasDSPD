@@ -33,6 +33,7 @@
 - E1.19 (qa-engineer): QA do L4 (T12, Q-4).
 - E1.20 (node-backend): volta do L4, o teste da menor ordem de compromisso cai sem a regra.
 - E1.21 (tech-lead): delta do review do L4.
+- E1.22 (node-backend): lote L5, E4 com manter e evoluir pelas fatias do T3 (Q-9, Q-13 C, Q-13b).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -287,3 +288,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-20.md f88f5e65714b8bf88128a24e9ac89a7c1998157cad4df41786a5be3509738351
 - 2026-11-20 19:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-18.md ccc311209efed14ba53bf1258832a8f6abdade4554f554d510783061024ed4c4
 - 2026-11-20 19:19: E2.17 review do merge da develop na F5 aprovado (2ed2dda; resolução igual a um dos lados em cada arquivo). OK pela fila1059. Delta do review E1.21 e QA E1.19 do L4 disparados no 8120fdbe.
+- 2026-11-20 19:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-12.md cbe76f54b75c09454bf79816b2c4098144835bbc922c122b512fad2c52ccdae0
+- 2026-11-20 19:22: E1.21 delta do review do L4 aprovado em 8120fdbe (os 2 mutantes caem); A2 recomendado (data da versão de critério). Espera o QA E1.19. E1.22 L5 disparada na te-l5.
