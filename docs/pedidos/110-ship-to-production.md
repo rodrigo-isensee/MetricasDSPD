@@ -687,6 +687,15 @@
 - E2.674 (ux-designer): revisão de UX do aviso de navegador sem suporte (F9c).
 - E2.675 (software-architect): volta única do plano das táticas e estratégicas (review A1 a A5, segurança A1 a A4).
 - E2.676 (react-frontend): 0.4.0, cobrir os 6 ramos sem motivo da VisaoGeralPage do web do back.
+- E2.677 (tech-lead): review da F13 do K-074.
+- E2.678 (qa-engineer): QA da F13 do K-074.
+- E2.679 (ux-designer): revisão de UX da F13 do K-074.
+- E2.680 (react-frontend): 0.4.0, tirar os 4 fallbacks mortos da VisaoGeralPage (exceção ao congelamento do web do back).
+- E2.681 (react-frontend): volta única da F10a.
+- E2.682 (react-frontend): volta única da F9c.
+- E2.683 (tech-lead): delta do review do plano das táticas e estratégicas.
+- E2.684 (react-frontend): volta única da F5.
+- E2.685 (react-frontend): volta única da F13.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -812,6 +821,7 @@ DECISÃO DO DONO (2026-11-20 10:30): Q-11 (E8), parte 2: usa já o responsável 
 DECISÃO DO DONO (2026-11-20 10:31): Q-12 (T13): vínculo predecessor que já existia antes da primeira coleta conta como dependeu (escolha do dono, contra a recomendação B e a D-T13) → "A" · atributos: confere=mede; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostrado só nesta visita, ocultado de novo e depois Mostrar no marcador sai também do padrão (comportamento atual mantido, sem desfazer com estado anterior) → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:50): F10a: entre 1024 e 1359 px, tema, Preferências e Ajuda ficam no botão Mais opções e o cabeçalho segue com uma linha; o texto dos MOB-CA-9 e 10 é ajustado a isso → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a especificação aprovada, não é escolha nova de produto → "Compartilhar da F13 só no toque (pointer coarse), como a MOB-CA-22 especifica; no mouse fica o Copiar link" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2223,3 +2233,16 @@ DECISÃO DO DONO (2026-11-20 10:50): F10a: entre 1024 e 1359 px, tema, Preferên
 - 2026-11-20 10:49: brief selado docs/briefs/110-ship-to-production-software-architect-34.md 35b33fde172c39cdb11a294f2cc117e2abd31a56e60e19d9e7e603d324efeb86
 - 2026-11-20 10:51: 0.4.0 28c34d6a: pg 378/378, web 1939 testes verdes, pronto rc 1 só na cobertura de ramos do web (99,89%; 6 ramos de fallback sem motivo em VisaoGeralPage.tsx 225, 400, 428 e 441); E2.676. Dono decidiu A na F10a (Mais opções entre 1024 e 1359 px; MOB-CA-9 e 10 ajustados). E2.662 F13 feita em ed41646 (Compartilhar com navigator.share, cancelar sem erro, Link copiado por 5 s; vitest 55, e2e 6/6). E2.675 volta do plano disparada.
 - 2026-11-20 10:51: brief selado docs/briefs/110-ship-to-production-react-frontend-91.md 92ccaafce37838c46ce1e0923de4295712dd805294082c8d2fcf586583f16eeb
+- 2026-11-20 10:54: F13 no remoto (ed416463); portões E2.677 a E2.679. Lote K-436 + F2 parou no prettier do percepcao.test.tsx (e2e 103 verdes); formatação e lote pela fila962. E2.669 review da F10a reprovado (A1 bloqueante: lg:max-[1359px] deixa 1359 px sem caminho para tema, Preferências e Ajuda; A2 recomendado foco no h1 por timer). E2.672 review da F9c reprovado (A1 bloqueante: mouse.wheel não roda no WebKit móvel do celular-webkit; A2 e A3 recomendados). E2.675 volta do plano feita (fatiaT3De; L6 só com entrada na coluna; fato_vinculo e GRANTs por nome; agg_t14_outros_publicavel; condições da ADR 0020); commits pela fila963.
+- 2026-11-20 10:54: brief selado docs/briefs/110-ship-to-production-tech-lead-207.md 1312507a0c873f30813dea7e30aecedb17203e53b5f2999aea17003fe4f98351
+- 2026-11-20 10:54: brief selado docs/briefs/110-ship-to-production-qa-engineer-119.md abe5ae931a98e4a3bc2c92a58d13f7f734b63ef79bda474bf59741f0c1819a13
+- 2026-11-20 10:54: brief selado docs/briefs/110-ship-to-production-ux-designer-52.md 3e9947d9cf700653b9a0227dd56a1391ef2daf67f8d5cd00dba58e5af36273c5
+- 2026-11-20 10:54: E2.676 parcial: teste (5) cobre os 2 ramos da linha 441; os outros 4 (225, 400, 428 e 441 no : {}) são inalcançáveis pelo contrato (motivo min(1) em schemas.ts:908-923). Decisão técnica do Jarvis: exceção ao congelamento do web do back só para tirar esses fallbacks mortos, sem mudar comportamento, porque a 0.4.0 exige 100% de ramos; E2.680. E2.673 QA da F9c aprovado (53; mutantes caem; axe 0), mas o review E2.672 pede volta (mouse.wheel no WebKit móvel), junto do A1 do UX E2.674 (texto do aviso para iPhone e iPad).
+- 2026-11-20 10:55: brief selado docs/briefs/110-ship-to-production-react-frontend-92.md 4eb90dc58b298475841e1e829b96f50c98c1bcb969d66997a3a20a03006f5f14
+- 2026-11-20 10:55: E2.670 QA da F10a aprovado (50 verdes; cabeçalho em uma linha de 375 a 1440; gaveta com foco preso; axe 0; mutante cai). Volta única da F10a E2.681 (review A1 bloqueante e A2; UX A1 e A2) e da F9c E2.682 (review A1 bloqueante, A2, A3; UX A1 bloqueante, A2 a A4). Plano commitado (14463f22 pareceres, 58fd5eb7 volta); delta E2.683. Portões da F13 E2.677 a E2.679 e E2.680 (fallbacks da 0.4.0) disparados.
+- 2026-11-20 10:55: brief selado docs/briefs/110-ship-to-production-react-frontend-93.md 3109f4bdac0c2baa6877be808a51558ae18d77ac73a33ba5fda2c8148ce84956
+- 2026-11-20 10:56: brief selado docs/briefs/110-ship-to-production-react-frontend-94.md c3a213269d347e85871152275bcf8b8da2d3c1ec7852209d653c7ddfd1cce50f
+- 2026-11-20 10:57: brief selado docs/briefs/110-ship-to-production-tech-lead-208.md cc3cd16dbad03fa30af4bd6e12d88aff786d7dfc9f85c5e85746c092b91cd63d
+- 2026-11-20 10:59: F13: QA E2.678 aprovado (6/6; mutante da URL sem mock cai) e UX E2.679 aprovado com A1 a A5; review E2.677 reprovado (A1 bloqueante: linha 67 do CabecalhoPainel sem teste, ramos 96,29%; A2 o Compartilhar aparece no desktop). Decisão técnica do Jarvis: o A2 não é dúvida de produto, a especificação MOB-CA-22 já limita ao toque (pointer coarse), igual ao A1 do UX. F5: review E2.663 A1 bloqueante (Desfazer do Restaurar sobrevive a visita e seção) e QA E2.664 A1 bloqueante (PREF-03 flaky). Voltas únicas E2.684 (F5) e E2.685 (F13). Delta do plano E2.683 disparado.
+- 2026-11-20 11:00: brief selado docs/briefs/110-ship-to-production-react-frontend-95.md d051f81119717be70e89f1422af1a542ac33b01d425dac527b2eb726f40a33f2
+- 2026-11-20 11:00: brief selado docs/briefs/110-ship-to-production-react-frontend-96.md 668327eb7d373f6af08d827cd88aa84654fb5624e1ecdef00bc63e2cebf1a26d
