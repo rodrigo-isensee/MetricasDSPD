@@ -438,7 +438,7 @@ describe('ramos de leitura dos cartões', () => {
     expect(el.textContent).not.toMatch(/\d%/)
   })
 
-  it('E7 com mais de 10 sistemas desenha os 10 maiores e resume os demais, a tabela lista todos', async () => {
+  it('E7 com mais de 12 sistemas desenha os 10 maiores e a barra Outros, a tabela lista todos', async () => {
     const fonte = new FonteAjustada({
       E7: (r: ResultadoDe<'E7'>) => {
         const base = r.sistemas[0]!
@@ -451,9 +451,10 @@ describe('ramos de leitura dos cartões', () => {
       },
     })
     const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
-    expect(within(el).getByTestId('e7-demais')).toHaveTextContent(
-      /Demais 4 sistemas: 74 de 500 entregas\./,
+    expect(within(el).getByTestId('barras-frase-outros')).toHaveTextContent(
+      'Os 10 maiores somam 255 de 329 entregas (78%). Outros: 4 sistemas, 74 entregas.',
     )
+    expect(within(el).queryByTestId('e7-demais')).toBeNull()
     const tabela = within(el).getByRole('table', { name: /Entregas e participação por sistema/ })
     expect(within(tabela).getAllByRole('row')).toHaveLength(15)
   })

@@ -319,6 +319,16 @@ describe('ramos dos componentes complementares', () => {
             porSistema: [{ sistema: '  ', n: 65 }],
           },
         ]
+        r.campoDisponivel = true
+        r.reincidencia = [
+          {
+            sistema: '',
+            chamados: 165,
+            informados: 100,
+            reincidentes: 5,
+            proporcao: { status: 'ok', k: 5, n: 100, pct: 5 },
+          },
+        ]
       },
     })
     renderizarCartao(<CartaoS12 filtros={FILTROS_SUSTENTACAO} />, { fonte })
@@ -326,6 +336,11 @@ describe('ramos dos componentes complementares', () => {
     expect(leitura.textContent).toMatch(
       /^O maior grupo de chamados no período não tem sistema informado no dado: 165\./,
     )
+    // O grupo sem nome ganha o rótulo no gráfico (nome do eixo) e na tabela de reincidência, nunca barra ou célula vazia.
+    const el = screen.getByTestId('metrica-S12')
+    expect(within(el).getAllByText('Sem sistema informado').length).toBeGreaterThan(0)
+    const tabela = await within(el).findByRole('table', { name: /Reincidência por sistema/ })
+    expect(within(tabela).getByRole('rowheader', { name: 'Sem sistema informado' })).toBeVisible()
   })
 
   it('S12 sem meses e com exceção de SLA nula: a nota fixa aparece e o texto da reincidência não diz que nada é publicado', async () => {

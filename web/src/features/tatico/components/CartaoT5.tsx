@@ -61,6 +61,10 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                   orientacao="horizontal"
                   modo="percentual"
                   unidade="% da demanda"
+                  agrupar={{
+                    substantivo: aba === 'sistema' ? 'sistemas' : 'áreas',
+                    unidade: 'itens',
+                  }}
                   categorias={publicados.map(({ g, e }) => ({
                     rotulo: g.nome,
                     valores: Object.fromEntries(

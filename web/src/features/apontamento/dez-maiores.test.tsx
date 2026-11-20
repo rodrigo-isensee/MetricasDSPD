@@ -72,67 +72,62 @@ async function renderizar(resposta: RespostaApontamento) {
 
 describe('097 L9: os 10 maiores do AP-PROJETO', () => {
   it('CA-33/CA-34: com 12 projetos lista os 10 de mais horas, a frase, a linha Demais e o botão', async () => {
-    const cartao = await renderizar(com(12))
+    const cartao = await renderizar(com(13))
     expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent(
-      'Mostrando os 10 projetos com mais horas, de 12.',
+      'Mostrando os 10 projetos com mais horas, de 13.',
     )
     expect(within(cartao).getByTestId('projetos-demais')).toHaveTextContent(
-      'Demais 2 projetos: 3 h',
+      'Demais 3 projetos: 6 h',
     )
     const tabela = within(cartao).getByRole('table')
     expect(within(tabela).getAllByRole('row')).toHaveLength(11)
     expect(within(tabela).getByText('Projeto 00')).toBeInTheDocument()
-    expect(within(tabela).queryByText('Projeto 11')).toBeNull()
+    expect(within(tabela).queryByText('Projeto 12')).toBeNull()
     expect(
-      within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' }),
+      within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' }),
     ).not.toHaveAttribute('aria-expanded')
-  })
-
-  it('singular com 11 projetos', async () => {
-    const cartao = await renderizar(com(11))
-    expect(within(cartao).getByTestId('projetos-demais')).toHaveTextContent('Demais 1 projeto: 1 h')
   })
 
   it('CA-35: ver todos abre região com rolagem focável, troca o botão e mantém o foco', async () => {
     const u = userEvent.setup()
-    const cartao = await renderizar(com(12))
-    const botao = within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' })
+    const cartao = await renderizar(com(13))
+    const botao = within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' })
     await u.click(botao)
     const regiao = within(cartao).getByRole('region', { name: 'Todos os projetos, com rolagem' })
     expect(regiao).toHaveAttribute('tabindex', '0')
     expect(regiao.className).toMatch(/max-h-\[360px\]/)
     expect(botao).toHaveTextContent('Ver só os 10 maiores')
     expect(botao).not.toHaveAttribute('aria-expanded')
-    expect(within(cartao).getByRole('status')).toHaveTextContent('Mostrando todos os 12 projetos.')
+    expect(within(cartao).getByRole('status')).toHaveTextContent('Mostrando todos os 13 projetos.')
     expect(botao).toHaveFocus()
     expect(within(cartao).queryByTestId('projetos-demais')).toBeNull()
-    expect(within(cartao).getAllByRole('row')).toHaveLength(13)
+    expect(within(cartao).getAllByRole('row')).toHaveLength(14)
     await u.click(botao)
     expect(within(cartao).getByTestId('projetos-demais')).toBeInTheDocument()
-    expect(botao).toHaveTextContent('Ver todos os 12 projetos')
+    expect(botao).toHaveTextContent('Ver todos os 13 projetos')
     expect(within(cartao).getByRole('status')).toHaveTextContent(
-      'Mostrando os 10 projetos com mais horas, de 12.',
+      'Mostrando os 10 projetos com mais horas, de 13.',
     )
   })
 
   it('CA-38: reabrir o cartão volta a mostrar só os 10 maiores', async () => {
     const u = userEvent.setup()
-    const resposta = com(12)
+    const resposta = com(13)
     const cartao = await renderizar(resposta)
-    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' }))
-    expect(within(cartao).getAllByRole('row')).toHaveLength(13)
+    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' }))
+    expect(within(cartao).getAllByRole('row')).toHaveLength(14)
     cleanup()
     const reaberto = await renderizar(resposta)
     expect(within(reaberto).getAllByRole('row')).toHaveLength(11)
     expect(within(reaberto).getByTestId('projetos-demais')).toBeInTheDocument()
-    expect(within(reaberto).getByRole('button', { name: 'Ver todos os 12 projetos' })).toBeVisible()
+    expect(within(reaberto).getByRole('button', { name: 'Ver todos os 13 projetos' })).toBeVisible()
   })
 
-  it('empate na 10ª vaga: o corte e o Ver todos mantêm a mesma ordem do servidor', async () => {
+  it('empate na 10ª vaga: o corte e o Ver todos mantêm a mesma ordem (valor e depois alfabética pt-BR)', async () => {
     const u = userEvent.setup()
-    const resposta = com(12)
+    const resposta = com(13)
     const ordem = ['zeta', 'Alfa', 'érico']
-    const lista = projetos(12).map((l, i) =>
+    const lista = projetos(13).map((l, i) =>
       i >= 9 && i < 12 ? { ...l, rotulo: ordem[i - 9]!, segundos: 7200 } : l,
     )
     resposta.distribuicao.porProjeto = lista
@@ -143,49 +138,50 @@ describe('097 L9: os 10 maiores do AP-PROJETO', () => {
         .slice(1)
         .map((r) => r.textContent)
     const dez = rotulos()
-    expect(dez[9]).toMatch(/^zeta/)
-    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' }))
+    // Empate na 10ª vaga: pela ordem alfabética pt-BR entra Alfa; érico e zeta ficam em Outros.
+    expect(dez[9]).toMatch(/^Alfa/)
+    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' }))
     expect(rotulos().slice(0, 10)).toEqual(dez)
   })
 
-  it('CA-36: com 10 projetos ou menos não há botão nem linha Demais', async () => {
-    const cartao = await renderizar(com(10))
+  it('CA-36 e G-1: com 12 projetos ou menos não há botão nem linha Demais', async () => {
+    const cartao = await renderizar(com(12))
     expect(within(cartao).queryByTestId('projetos-demais')).toBeNull()
     expect(within(cartao).queryByTestId('projetos-mostrando')).toBeNull()
     expect(within(cartao).queryByRole('button', { name: /Ver todos|Ver só/ })).toBeNull()
-    expect(within(cartao).getAllByRole('row')).toHaveLength(11)
+    expect(within(cartao).getAllByRole('row')).toHaveLength(13)
   })
 
   it('o selo de incompleto vale para projeto fora dos 10 maiores', async () => {
-    const cartao = await renderizar(com(12, ['p11']))
+    const cartao = await renderizar(com(13, ['p12']))
     const selos = within(cartao).getByTestId('selos-projeto-incompleto')
-    expect(selos).toHaveTextContent('Projeto 11')
+    expect(selos).toHaveTextContent('Projeto 12')
   })
 
   it('B-2: a linha Demais leva o selo quando um projeto fora dos 10 está incompleto', async () => {
-    const cartao = await renderizar(com(12, ['p11']))
+    const cartao = await renderizar(com(13, ['p12']))
     expect(
       within(within(cartao).getByTestId('projetos-demais')).getByText('Horas incompletas'),
     ).toBeInTheDocument()
   })
 
   it('B-2: sem incompleto entre os demais, a linha Demais não leva o selo', async () => {
-    const cartao = await renderizar(com(12, ['p0']))
+    const cartao = await renderizar(com(13, ['p0']))
     expect(
       within(within(cartao).getByTestId('projetos-demais')).queryByText('Horas incompletas'),
     ).toBeNull()
     cleanup()
-    const sem = await renderizar(com(12))
+    const sem = await renderizar(com(13))
     expect(
       within(within(sem).getByTestId('projetos-demais')).queryByText('Horas incompletas'),
     ).toBeNull()
   })
 
-  it('B-3: a altura do gráfico tem teto com muitos projetos', async () => {
+  it('B-3: com Ver todos a altura é 32 px por linha mais 56, dentro da região rolável', async () => {
     const u = userEvent.setup()
     const cartao = await renderizar(com(60))
     await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 60 projetos' }))
     const div = cartao.querySelector('figure > div[style]') as HTMLElement
-    expect(div.style.height).toBe('1200px')
+    expect(div.style.height).toBe('1976px') // 60 linhas x 32 + 56, sem teto na região rolável
   })
 })

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { ID_SEM_PROJETO } from '@metricas-dspd/contratos'
-import { Barras } from '@/components/charts'
+import { alturaAutomatica, Barras, maioresEDemais, ordenarPorVolume } from '@/components/charts'
 import { AmostraInsuficiente, Botao, CelulaInsuficiente, TabelaDados } from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
-import { alturaGrafico, dezMaiores, separarSemProjeto } from '../dezMaiores'
+import { separarSemProjeto } from '../dezMaiores'
 import { fmtApontamentos, fmtHoras } from '../formatar'
 import { CARTOES, INCOMPLETO, MAIORES, RESUMO_PROJETO, SUBGRUPO_SEM_COMENTARIO } from '../textos'
 import type { LinhaDistribuicao, RespostaApontamento } from '../types'
@@ -49,9 +49,14 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
     bloco === 'projeto'
       ? separarSemProjeto(recebidas)
       : { projetos: recebidas, semProjeto: undefined }
-  const corte = bloco === 'projeto' ? dezMaiores(projetos) : undefined
-  const cortado = corte !== undefined && corte.demais.quantidade > 0
-  const projetosMostrados = corte && cortado && !verTodos ? corte.visiveis : projetos
+  // Padrão 10 maiores + Outros do componente de barras (111, G-1): até 12 projetos mostra todos; com 13 ou mais,
+  // os 10 maiores e a barra Outros. A mesma ordenação vale para o gráfico, a tabela e a soma dos demais.
+  const corte =
+    bloco === 'projeto' ? maioresEDemais(projetos, (l) => l.segundos, rotuloLinha) : undefined
+  const cortado = corte !== undefined && corte.demais.length > 0
+  const projetosOrdenados =
+    bloco === 'projeto' ? ordenarPorVolume(projetos, (l) => l.segundos, rotuloLinha) : projetos
+  const projetosMostrados = corte && cortado && !verTodos ? corte.visiveis : projetosOrdenados
   // A tabela de dados leva a linha sem projeto por último; o gráfico só tem projetos.
   const linhas = semProjeto ? [...projetosMostrados, semProjeto] : projetosMostrados
   const n = r.distribuicao.base.n
@@ -61,8 +66,7 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
       : [],
   )
   const comSelo = recebidas.filter((l) => incompletos.has(l.id))
-  const demaisIncompleto =
-    corte !== undefined && projetos.slice(corte.visiveis.length).some((l) => incompletos.has(l.id))
+  const demaisIncompleto = corte !== undefined && corte.demais.some((l) => incompletos.has(l.id))
   const grafico = (
     <Barras
       orientacao="horizontal"
@@ -70,12 +74,16 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
       unidade="h"
       formatar={(v) => fmtNumero(v, 1)}
       larguraRotulos={200}
-      altura={alturaGrafico(projetosMostrados.length)}
       semLegenda
-      categorias={projetosMostrados.map((l) => ({
-        rotulo: rotuloLinha(l),
-        valores: { h: l.segundos / 3600 },
-      }))}
+      {...(bloco === 'projeto' && !verTodos
+        ? { agrupar: { substantivo: 'projetos', unidade: 'h' } }
+        : { altura: alturaAutomatica(projetosMostrados.length, Number.POSITIVE_INFINITY) })}
+      categorias={(bloco === 'projeto' && !verTodos ? projetosOrdenados : projetosMostrados).map(
+        (l) => ({
+          rotulo: rotuloLinha(l),
+          valores: { h: l.segundos / 3600 },
+        }),
+      )}
       series={[{ chave: 'h', rotulo: 'Horas apontadas', cor: 1 }]}
     />
   )
@@ -106,7 +114,10 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
       )}
       {cortado && !verTodos && (
         <p className="flex flex-wrap items-center gap-2 text-sm" data-testid="projetos-demais">
-          {MAIORES.demais(corte.demais.quantidade, fmtHoras(corte.demais.segundos))}
+          {MAIORES.demais(
+            corte.demais.length,
+            fmtHoras(corte.demais.reduce((t, l) => t + l.segundos, 0)),
+          )}
           {demaisIncompleto && <SeloHorasIncompletas />}
         </p>
       )}

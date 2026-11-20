@@ -74,7 +74,6 @@ function QualidadeGeral({ r }: { r: RespostaApontamento }) {
         descricao="Apontamentos por problema de qualidade (um apontamento pode ter mais de um)"
         unidade="apontamentos"
         larguraRotulos={190}
-        altura={Math.max(200, categorias.length * 40)}
         semLegenda
         categorias={categorias}
         series={[{ chave: 'n', rotulo: 'Apontamentos', cor: 2 }]}

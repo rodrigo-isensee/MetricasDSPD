@@ -52,6 +52,7 @@ export function CartaoO17({ filtros }: P) {
               unidade="incidentes"
               semLegenda
               larguraRotulos={140}
+              agrupar={{ substantivo: 'causas', unidade: 'incidentes' }}
               categorias={r.porCausa.map((c) => ({ rotulo: c.causa, valores: { n: c.n } }))}
               series={[{ chave: 'n', rotulo: 'Incidentes' }]}
             />
@@ -63,6 +64,7 @@ export function CartaoO17({ filtros }: P) {
             unidade="incidentes"
             semLegenda
             larguraRotulos={140}
+            agrupar={{ substantivo: 'sistemas', unidade: 'incidentes' }}
             categorias={r.porSistema.map((c) => ({ rotulo: c.sistema, valores: { n: c.n } }))}
             series={[{ chave: 'n', rotulo: 'Incidentes' }]}
           />
@@ -354,10 +356,13 @@ const totaisPorSistema = (d: R12): [string, number][] => {
   return [...totais.entries()].sort((a, b) => b[1] - a[1])
 }
 
-/** Exceção de SLA sem dado mostra "sem dado" (padrão do painel), nunca 0%. */
+/** Rótulo do grupo de chamados sem nome de sistema no dado: nenhum chamado muda de sistema, só ganha nome. */
 export const SEM_SISTEMA_S12 = 'Sem sistema informado'
 
-/** Nome vazio no dado nunca abre a frase quebrada: ela diz que o maior grupo é o dos chamados sem sistema. */
+/**
+ * Nome vazio no dado nunca abre a frase quebrada: ela diz que o maior grupo é o dos chamados sem sistema.
+ * Exceção de SLA sem dado mostra "sem dado" (padrão do painel), nunca 0%.
+ */
 export const leituraS12 = (d: R12, [sistema, n]: [string, number]) =>
   `${sistema.trim() ? `${sistema.trim()} é o sistema com mais chamados no período` : 'O maior grupo de chamados no período não tem sistema informado no dado'}: ${fmtInteiro(n)}. Chamados abertos no sistema depois do atendimento: ${d.excecaoSla ? textoTaxa(d.excecaoSla) : 'sem dado (hoje essa marca não vem do Acelerato)'}.`
 
@@ -384,6 +389,7 @@ export function CartaoS12({ filtros }: P) {
             unidade="chamados"
             semLegenda
             larguraRotulos={140}
+            agrupar={{ substantivo: 'sistemas', unidade: 'chamados' }}
             categorias={ordenados.map(([sistema, n]) => ({
               rotulo: sistema || SEM_SISTEMA_S12,
               valores: { n },
@@ -404,7 +410,7 @@ export function CartaoS12({ filtros }: P) {
                   { chave: 'p', titulo: 'Proporção', alinhar: 'direita' },
                 ]}
                 linhas={r.reincidencia.map((x) => ({
-                  s: x.sistema,
+                  s: x.sistema.trim() || SEM_SISTEMA_S12,
                   n: fmtInteiro(x.chamados),
                   i: fmtInteiro(x.informados),
                   r: fmtInteiro(x.reincidentes),

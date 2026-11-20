@@ -1,5 +1,5 @@
 import type { TextoNota } from '@/components/ui'
-import { LIMITE_MAIORES } from './dezMaiores'
+import { LIMITE_MAIORES } from '@/components/charts'
 import { fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
 import type { FaixaDiario, FiltroQualidade, FlagQualidade, NivelMatriz } from './types'
 

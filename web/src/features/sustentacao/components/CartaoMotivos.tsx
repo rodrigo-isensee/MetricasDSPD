@@ -76,7 +76,7 @@ export function CartaoMotivos({
               descricao={`Distribuição dos motivos (${sufixo})`}
               unidade="chamados"
               larguraRotulos={200}
-              altura={240}
+              agrupar={{ substantivo: 'motivos', unidade: 'chamados' }}
               semLegenda
               categorias={motivos.map((m) => ({
                 rotulo: m.motivo === foco ? `${m.motivo} (Foco da meta)` : m.motivo,

@@ -5,6 +5,7 @@ import {
   CartesianGrid,
   Cell,
   ComposedChart,
+  LabelList,
   Line,
   ReferenceArea,
   ReferenceLine,
@@ -17,6 +18,17 @@ import { fmtInteiro } from '@/lib/formatar'
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
 import { PadroesSvg } from './PadroesSvg'
+import {
+  ALTURA_FOLGA,
+  ALTURA_MAXIMA_AGRUPADO,
+  ALTURA_MAXIMA_FECHADO,
+  ALTURA_MINIMA_ROTULO,
+  LIMITE_MAIORES,
+  LIMITE_TODAS,
+  alturaAutomatica,
+  cortarMaiores,
+  ordenarPorVolume,
+} from './agruparMaiores'
 import {
   EIXO,
   PADROES,
@@ -39,6 +51,18 @@ export interface SerieBarra {
 
 export interface CategoriaBarra {
   rotulo: string
+  /**
+   * Volume da categoria (ordenação e soma de "Outros"). Sem ele, vale a soma dos valores. Obrigatório de fato
+   * quando os valores são percentuais (modo `percentual` com taxas): informe a contagem total da categoria.
+   */
+  total?: number
+  /**
+   * Contagem por série, para "Outros" recalcular o percentual sobre a soma das contagens (nunca a média dos
+   * percentuais, CA-12). Só entra quando `valores` guarda percentuais de 0 a 100.
+   */
+  contagens?: Record<string, number>
+  /** Marca a barra "Outros" montada pelo componente: quantas categorias ela reúne. */
+  outros?: number
   /** Mês/semana em andamento: desenhado com padrão listrado e rótulo (D9). */
   emAndamento?: boolean
   valores: Record<string, number | null>
@@ -48,6 +72,20 @@ export interface ReferenciaBarra {
   valor: number
   rotulo: string
   traco?: 'tracejado' | 'pontilhado'
+}
+
+/**
+ * Padrão "10 maiores + Outros" (pedido 111, G-1 e G-3): só para barras horizontais de categoria nominal
+ * (sistema, área, motivo, causa, projeto). Até 12 categorias mostra todas; com 13 ou mais, as 10 maiores e uma
+ * barra final "Outros (N substantivo)" com a soma. A tabela equivalente traz a lista completa.
+ */
+export interface AgruparBarras {
+  /** Plural das categorias na barra e na frase ("sistemas", "áreas", "motivos", "causas", "projetos"). */
+  substantivo: string
+  /** Unidade da frase de leitura; sem ela vale `unidade`. */
+  unidade?: string
+  /** `false` quando a medida por categoria não soma (taxa, mediana): corta nas 10 primeiras, sem Outros (CA-11). */
+  somavel?: boolean
 }
 
 export interface BarrasProps {
@@ -69,7 +107,9 @@ export interface BarrasProps {
   linha?: { chave: string; rotulo: string; unidade?: string; formatar?: (v: number) => string }
   /** Legenda e caption da tabela equivalente. */
   descricao: string
+  /** Sem `altura`, a barra horizontal calcula: linhas x 32 + 56 px, entre 200 e 480 (720 sem agrupar). */
   altura?: number
+  agrupar?: AgruparBarras
   espaco?: number
   larguraRotulos?: number
   /** Esconde a legenda HTML (série única). */
@@ -83,6 +123,104 @@ const traco = (t?: 'tracejado' | 'pontilhado') =>
 /** Rótulo longo do eixo vira reticências; o nome completo fica no tooltip e na tabela. */
 const truncar = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1)}…` : t)
 
+const NO_GRAFICO = {
+  propria: 'Barra própria',
+  outros: 'Dentro de Outros',
+  tabela: 'Só na tabela',
+} as const
+
+interface Plano {
+  /** Todas as categorias, na ordem do gráfico (tabela equivalente). */
+  todas: CategoriaBarra[]
+  visiveis: CategoriaBarra[]
+  demais: CategoriaBarra[]
+  /** Barra final "Outros", quando a medida soma. */
+  outros?: CategoriaBarra
+  /** Categorias sem estatística publicada (menos de 20 itens): só na tabela (CA-13). */
+  semEstatistica: CategoriaBarra[]
+  volumeVisiveis: number
+  volumeOutros: number
+  somavel: boolean
+}
+
+/** Ordena, corta e soma "Outros" (CA-1 a CA-4, CA-11 a CA-13). Até 12 categorias, nada é cortado. */
+function planejar(
+  categorias: readonly CategoriaBarra[],
+  chaves: readonly string[],
+  modo: 'agrupado' | 'empilhado' | 'percentual',
+  agrupar: AgruparBarras,
+): Plano {
+  const volume = (c: CategoriaBarra) =>
+    c.total ?? chaves.reduce((t, k) => t + (c.valores[k] ?? 0), 0)
+  const nome = (c: CategoriaBarra) => c.rotulo
+  const somavel = agrupar.somavel !== false
+  const agrupa = categorias.length > LIMITE_TODAS
+  const publicavel = (c: CategoriaBarra) => !agrupa || chaves.some((k) => c.valores[k] != null)
+  const ordenadas = ordenarPorVolume(categorias.filter(publicavel), volume, nome)
+  const semEstatistica = ordenarPorVolume(
+    categorias.filter((c) => !publicavel(c)),
+    volume,
+    nome,
+  )
+  const { visiveis, demais } = cortarMaiores(ordenadas)
+  const volumeVisiveis = visiveis.reduce((t, c) => t + volume(c), 0)
+  const volumeOutros = demais.reduce((t, c) => t + volume(c), 0)
+  let outros: CategoriaBarra | undefined
+  if (demais.length > 0 && somavel) {
+    const porContagem = modo === 'percentual' && demais.some((c) => c.contagens)
+    outros = {
+      rotulo: `Outros (${fmtInteiro(demais.length)} ${agrupar.substantivo})`,
+      outros: demais.length,
+      total: volumeOutros,
+      valores: Object.fromEntries(
+        chaves.map((k) => {
+          if (porContagem) {
+            const soma = demais.reduce((t, c) => t + (c.contagens?.[k] ?? 0), 0)
+            return [k, volumeOutros > 0 ? (soma / volumeOutros) * 100 : null]
+          }
+          const vs = demais.map((c) => c.valores[k]).filter((v): v is number => v != null)
+          return [k, vs.length > 0 ? vs.reduce((t, v) => t + v, 0) : null]
+        }),
+      ),
+    }
+  }
+  return {
+    todas: [...ordenadas, ...semEstatistica],
+    visiveis,
+    demais,
+    ...(outros ? { outros } : {}),
+    semEstatistica,
+    volumeVisiveis,
+    volumeOutros,
+    somavel,
+  }
+}
+
+interface TickProps {
+  x?: number
+  y?: number
+  payload?: { value: string }
+  maximo: number
+}
+
+/** Rótulo do eixo de categorias: truncado com reticências e com o nome completo em `title` (CA-7). */
+function RotuloEixo({ x = 0, y = 0, payload, maximo }: TickProps) {
+  const completo = payload?.value ?? ''
+  return (
+    <text
+      x={x - 4}
+      y={y}
+      dy={4}
+      textAnchor="end"
+      fill={EIXO.tick.fill}
+      fontSize={EIXO.tick.fontSize}
+    >
+      <title>{completo}</title>
+      {truncar(completo, maximo)}
+    </text>
+  )
+}
+
 /** Colunas ou barras (simples, agrupadas, empilhadas, 100%). Padrão listrado em períodos em andamento. */
 export function Barras({
   categorias,
@@ -95,16 +233,39 @@ export function Barras({
   faixa,
   linha,
   descricao,
-  altura = 260,
+  altura: alturaInformada,
+  agrupar,
   espaco,
   larguraRotulos = 110,
   semLegenda,
   extra,
 }: BarrasProps) {
   const horizontal = orientacao === 'horizontal'
-  const dados = categorias.map((c) => ({
+  const plano =
+    agrupar && horizontal
+      ? planejar(
+          categorias,
+          series.map((s) => s.chave),
+          modo,
+          agrupar,
+        )
+      : undefined
+  const noGrafico: readonly CategoriaBarra[] = plano
+    ? [...plano.visiveis, ...(plano.outros ? [plano.outros] : [])]
+    : categorias
+  const altura =
+    alturaInformada ??
+    (horizontal
+      ? alturaAutomatica(noGrafico.length, plano ? ALTURA_MAXIMA_AGRUPADO : ALTURA_MAXIMA_FECHADO)
+      : 260)
+  // Rótulo do eixo só com espaço: abaixo de 24 px por linha, pula rótulos em vez de sobrepor (CA-6).
+  const porLinha = (altura - ALTURA_FOLGA) / Math.max(1, noGrafico.length)
+  const saltoRotulo =
+    porLinha >= ALTURA_MINIMA_ROTULO ? 0 : Math.ceil(ALTURA_MINIMA_ROTULO / porLinha) - 1
+  const dados = noGrafico.map((c) => ({
     __rotulo: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
     __andamento: c.emAndamento ?? false,
+    __outros: c.outros !== undefined,
     ...c.valores,
   }))
   const uid = uidSvg(useId())
@@ -123,6 +284,8 @@ export function Barras({
   const empilha = modo !== 'agrupado'
   const fmtEixo = (v: number) => (modo === 'percentual' ? `${Math.round(v * 100)}%` : formatar(v))
 
+  const agrupou =
+    plano !== undefined && (plano.demais.length > 0 || plano.semEstatistica.length > 0)
   const colunas = [
     { chave: '__cat', titulo: 'Categoria' },
     ...cfg.map((s) => ({
@@ -139,9 +302,20 @@ export function Barras({
           },
         ]
       : []),
+    ...(agrupou ? [{ chave: '__no', titulo: 'No gráfico' }] : []),
   ]
-  const linhas = categorias.map((c) => ({
+  const naTabela = plano ? plano.todas : categorias
+  const linhasCategorias = naTabela.map((c) => ({
     __cat: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
+    ...(plano && agrupou
+      ? {
+          __no: plano.visiveis.includes(c)
+            ? NO_GRAFICO.propria
+            : plano.demais.includes(c) && plano.somavel
+              ? NO_GRAFICO.outros
+              : NO_GRAFICO.tabela,
+        }
+      : {}),
     ...Object.fromEntries(
       cfg.map((s) => [
         s.chave,
@@ -157,6 +331,23 @@ export function Barras({
         }
       : {}),
   }))
+  // Total da tabela agrupada: a soma das linhas fecha com o total do cartão (CA-8). Percentual não soma.
+  const linhas =
+    agrupou && modo !== 'percentual'
+      ? [
+          ...linhasCategorias,
+          {
+            __cat: 'Total',
+            ...Object.fromEntries(
+              cfg.map((s) => [
+                s.chave,
+                formatar(plano.todas.reduce((t, c) => t + (c.valores[s.chave] ?? 0), 0)),
+              ]),
+            ),
+            __no: '',
+          },
+        ]
+      : linhasCategorias
 
   const legenda: ItemLegenda[] = cfg.map((s) => ({
     rotulo: s.rotulo,
@@ -170,6 +361,41 @@ export function Barras({
   if (categorias.some((c) => c.emAndamento))
     legenda.push({ rotulo: 'Em andamento (fora das estatísticas)', cor: 7, padrao: 'listras' })
 
+  const unidadeFrase = agrupar?.unidade ?? unidade
+  const textoOutros = plano?.outros
+    ? `${plano.outros.rotulo.replace(/^Outros \(/, 'Outros: ').replace(/\)$/, '')}, ${formatar(plano.volumeOutros)} ${unidadeFrase}. A lista está em Ver como tabela.`
+    : undefined
+  const unico = cfg.length === 1 && modo === 'agrupado'
+  const notas = plano && (
+    <>
+      {plano.outros && (
+        <p className="mt-2 text-sm text-texto-2" data-testid="barras-frase-outros">
+          Os {LIMITE_MAIORES} maiores somam {formatar(plano.volumeVisiveis)} de{' '}
+          {formatar(plano.volumeVisiveis + plano.volumeOutros)} {unidadeFrase} (
+          {fmtInteiro(
+            Math.round(
+              (plano.volumeVisiveis / Math.max(1, plano.volumeVisiveis + plano.volumeOutros)) * 100,
+            ),
+          )}
+          %). Outros: {fmtInteiro(plano.demais.length)} {agrupar?.substantivo},{' '}
+          {formatar(plano.volumeOutros)} {unidadeFrase}.
+        </p>
+      )}
+      {plano.demais.length > 0 && !plano.somavel && (
+        <p className="mt-2 text-sm text-texto-2" data-testid="barras-aviso-corte">
+          Mostrando {LIMITE_MAIORES} de {fmtInteiro(plano.demais.length + plano.visiveis.length)}.
+          As demais estão em Ver como tabela.
+        </p>
+      )}
+      {plano.semEstatistica.length > 0 && (
+        <p className="mt-2 text-sm text-texto-2" data-testid="barras-aviso-sem-estatistica">
+          {fmtInteiro(plano.semEstatistica.length)} {agrupar?.substantivo} com menos de 20 itens não
+          publicam estatística: ficam fora do gráfico e de Outros, só em Ver como tabela.
+        </p>
+      )}
+    </>
+  )
+
   return (
     <GraficoBase
       altura={altura}
@@ -177,6 +403,7 @@ export function Barras({
       legenda={
         <>
           {!semLegenda && <Legenda itens={legenda} />}
+          {notas}
           {extra}
         </>
       }
@@ -191,7 +418,12 @@ export function Barras({
           layout={horizontal ? 'vertical' : 'horizontal'}
           {...(modo === 'percentual' ? { stackOffset: 'expand' as const } : {})}
           {...(espaco !== undefined ? { barCategoryGap: espaco } : {})}
-          margin={{ top: 8, right: linha ? 8 : 16, bottom: 4, left: 4 }}
+          margin={{
+            top: 8,
+            right: linha ? 8 : unico && horizontal && plano ? 40 : 16,
+            bottom: 4,
+            left: 4,
+          }}
         >
           <PadroesSvg uid={uid} />
           <CartesianGrid
@@ -217,11 +449,10 @@ export function Barras({
               <YAxis
                 type="category"
                 dataKey="__rotulo"
-                tick={EIXO.tick}
                 stroke={EIXO.stroke}
                 width={larguraRotulos}
-                interval={0}
-                tickFormatter={(v: string) => truncar(v, Math.floor(larguraRotulos / 6.5))}
+                interval={saltoRotulo}
+                tick={<RotuloEixo maximo={Math.floor(larguraRotulos / 6.5)} />}
               />
             </>
           ) : (
@@ -263,6 +494,12 @@ export function Barras({
                 formatar={(v, k) =>
                   k === linha?.chave ? (linha.formatar ?? formatar)(v) : formatar(v)
                 }
+                {...(plano?.outros
+                  ? {
+                      nota: (rotulo: string | number) =>
+                        rotulo === plano.outros?.rotulo ? textoOutros : undefined,
+                    }
+                  : {})}
               />
             }
             cursor={{ fill: 'var(--superficie-2)' }}
@@ -300,17 +537,30 @@ export function Barras({
               strokeWidth={s.padrao === 'contorno' ? 2 : 1}
               isAnimationActive={false}
             >
-              {dados.map((d, i) => (
-                <Cell
-                  key={i}
-                  fill={
-                    d.__andamento
-                      ? preenchimento('listras', s.cor, uid)
-                      : preenchimento(s.padrao, s.cor, uid)
-                  }
-                  stroke={corSerie(s.cor)}
+              {dados.map((d, i) => {
+                // Outros em cor neutra quando há uma série só; empilhado mantém as cores e o texto do rótulo (CA-16).
+                const neutro = d.__outros && unico
+                const cor = neutro ? 7 : s.cor
+                return (
+                  <Cell
+                    key={i}
+                    fill={
+                      d.__andamento
+                        ? preenchimento('listras', cor, uid)
+                        : preenchimento(neutro ? 'liso' : s.padrao, cor, uid)
+                    }
+                    stroke={corSerie(cor)}
+                  />
+                )
+              })}
+              {unico && horizontal && plano && (
+                <LabelList
+                  dataKey={s.chave}
+                  position="right"
+                  formatter={(v: unknown) => (typeof v === 'number' ? formatar(v) : '')}
+                  style={{ fill: 'var(--texto)', fontSize: 12 }}
                 />
-              ))}
+              )}
             </Bar>
           ))}
           {linha && !horizontal && (

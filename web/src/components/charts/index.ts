@@ -1,4 +1,5 @@
 export * from './AreaEmpilhada'
+export * from './agruparMaiores'
 export * from './Barras'
 export * from './Dispersao'
 export * from './GraficoBase'

@@ -11,13 +11,15 @@ interface Props {
   label?: string | number | undefined
   formatar?: ((v: number, chave: string) => string) | undefined
   rotuloX?: ((x: string | number) => string) | undefined
+  /** Frase extra sob os valores (ex.: "Outros: 14 sistemas, 118 chamados. A lista está em Ver como tabela."). */
+  nota?: ((rotulo: string | number) => string | undefined) | undefined
 }
 
 /**
  * Tooltip do tema: repete os valores em texto (WCAG 1.4.13: dispensável, persistente e legível).
  * Sem `role="status"`: o leitor de tela falaria a cada passagem do ponteiro; a tabela equivalente é a alternativa.
  */
-export function TooltipTema({ active, payload, label, formatar, rotuloX }: Props) {
+export function TooltipTema({ active, payload, label, formatar, rotuloX, nota }: Props) {
   if (!active || !payload || payload.length === 0) return null
   return (
     <div className="rounded-md border border-borda-controle bg-superficie px-3 py-2 text-xs text-texto shadow-lg">
@@ -45,6 +47,7 @@ export function TooltipTema({ active, payload, label, formatar, rotuloX }: Props
             )
           })}
       </ul>
+      {label !== undefined && nota?.(label) && <p className="mt-1 text-texto-2">{nota(label)}</p>}
     </div>
   )
 }

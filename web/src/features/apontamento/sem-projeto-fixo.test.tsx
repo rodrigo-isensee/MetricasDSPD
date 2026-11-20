@@ -89,10 +89,10 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
   })
 
   it('decisão a: a linha sem projeto fica depois de Demais e do Ver todos, fora do gráfico', async () => {
-    const cartao = await renderizar(com([semProjeto(50), ...projetos(12)]))
+    const cartao = await renderizar(com([semProjeto(50), ...projetos(13)]))
     const linha = within(cartao).getByTestId('linha-sem-projeto')
     const demais = within(cartao).getByTestId('projetos-demais')
-    const botao = within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' })
+    const botao = within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' })
     expect(demais.compareDocumentPosition(linha) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(botao.compareDocumentPosition(linha) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     // Fora do gráfico: o rótulo só aparece na linha própria e na tabela de dados.
@@ -101,16 +101,16 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
 
   it('decisão a: com Ver todos, a linha sem projeto fica fora da região rolável', async () => {
     const u = userEvent.setup()
-    const cartao = await renderizar(com([semProjeto(50), ...projetos(12)]))
-    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' }))
+    const cartao = await renderizar(com([semProjeto(50), ...projetos(13)]))
+    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' }))
     const regiao = within(cartao).getByTestId('projetos-todos')
     const linha = within(cartao).getByTestId('linha-sem-projeto')
     expect(regiao.contains(linha)).toBe(false)
     expect(regiao.compareDocumentPosition(linha) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('A1 do QA: linha sem projeto incompleta no fim e mais de 10 projetos, o selo de Demais não acende', async () => {
-    const resposta = com([...projetos(12), semProjeto(3)])
+  it('A1 do QA: linha sem projeto incompleta no fim e mais de 12 projetos, o selo de Demais não acende', async () => {
+    const resposta = com([...projetos(13), semProjeto(3)])
     resposta.registroIncompleto = {
       total: 1,
       cards: [
@@ -129,16 +129,16 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
     )
   })
 
-  it('CA-33/CA-34: 12 projetos e a linha sem projeto: os 10 maiores são projetos, N e Demais sem ela', async () => {
-    const cartao = await renderizar(com([semProjeto(50), ...projetos(12)]))
+  it('CA-33/CA-34: 13 projetos e a linha sem projeto: os 10 maiores são projetos, N e Demais sem ela', async () => {
+    const cartao = await renderizar(com([semProjeto(50), ...projetos(13)]))
     expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent(
-      'Mostrando os 10 projetos com mais horas, de 12.',
+      'Mostrando os 10 projetos com mais horas, de 13.',
     )
-    // Demais soma só projetos: Projeto 10 (3 h) e Projeto 11 (2 h); as 50 h sem projeto ficam de fora.
+    // Demais soma só projetos: Projeto 10 (4 h), 11 (3 h) e 12 (2 h); as 50 h sem projeto ficam de fora.
     expect(within(cartao).getByTestId('projetos-demais')).toHaveTextContent(
-      'Demais 2 projetos: 5 h',
+      'Demais 3 projetos: 9 h',
     )
-    expect(within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' })).toBeVisible()
+    expect(within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' })).toBeVisible()
     const linhas = linhasDaTabela(cartao)
     expect(linhas).toHaveLength(11)
     expect(linhas[0]).toMatch(/^Projeto 00/)
@@ -148,14 +148,14 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
 
   it('Ver todos: lista os projetos e a linha sem projeto por último, com N sem ela', async () => {
     const u = userEvent.setup()
-    const cartao = await renderizar(com([semProjeto(50), ...projetos(12)]))
-    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 12 projetos' }))
-    expect(within(cartao).getByRole('status')).toHaveTextContent('Mostrando todos os 12 projetos.')
+    const cartao = await renderizar(com([semProjeto(50), ...projetos(13)]))
+    await u.click(within(cartao).getByRole('button', { name: 'Ver todos os 13 projetos' }))
+    expect(within(cartao).getByRole('status')).toHaveTextContent('Mostrando todos os 13 projetos.')
     expect(within(cartao).queryByTestId('projetos-demais')).toBeNull()
     const linhas = linhasDaTabela(cartao)
-    expect(linhas).toHaveLength(13)
-    expect(linhas[11]).toMatch(/^Projeto 11/)
-    expect(linhas[12]).toMatch(/^Sem iniciativa/)
+    expect(linhas).toHaveLength(14)
+    expect(linhas[12]).toMatch(/^Projeto 12/)
+    expect(linhas[13]).toMatch(/^Sem iniciativa/)
   })
 
   it('10 projetos mais a linha não viram "Ver todos os 11 projetos"', async () => {
@@ -175,9 +175,9 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
     expect(within(cartao).queryByRole('button', { name: /Ver todos|Ver só/ })).toBeNull()
   })
 
-  it('sem a linha sem projeto, nada muda (12 projetos)', async () => {
-    const cartao = await renderizar(com(projetos(12)))
-    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent('de 12.')
+  it('sem a linha sem projeto, nada muda (13 projetos)', async () => {
+    const cartao = await renderizar(com(projetos(13)))
+    expect(within(cartao).getByTestId('projetos-mostrando')).toHaveTextContent('de 13.')
     expect(linhasDaTabela(cartao)).toHaveLength(10)
     expect(linhasDaTabela(cartao).some((l) => l.startsWith('Sem iniciativa'))).toBe(false)
   })

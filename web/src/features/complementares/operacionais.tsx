@@ -165,6 +165,7 @@ export function CartaoO19({ filtros }: P) {
               unidade="dias úteis"
               larguraRotulos={220}
               modo="empilhado"
+              agrupar={{ substantivo: 'motivos' }}
               categorias={motivos.map((m) => {
                 const nc = m.motivo === MOTIVO_NAO_CLASSIFICADO
                 return {
