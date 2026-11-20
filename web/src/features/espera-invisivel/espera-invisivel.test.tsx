@@ -42,13 +42,13 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(within(el).getByTestId('ei-cliente-fl1-incidente')).toBeInTheDocument()
     expect(within(el).getByTestId('ei-time-fl1-incidente')).toBeInTheDocument()
     expect(within(el).getByTestId('ei-indice-fl1-incidente')).toHaveTextContent(
-      'Espera invisível: 22%',
+      'Espera invisível: 19%',
     )
     expect(within(el).queryByText('Acima de 50%')).toBeNull()
     await userEvent.click(within(el).getByRole('tab', { name: /Requisição/ }))
     expect(roteador.state.location.search).toContain('ei_fl1=requisicao')
     expect(within(el).queryByTestId('ei-indice-fl1-incidente')).toBeNull()
-    expect(within(el).getByTestId('ei-indice-fl1-requisicao')).toHaveTextContent('62%')
+    expect(within(el).getByTestId('ei-indice-fl1-requisicao')).toHaveTextContent('59%')
     // selo com ícone + texto acima de 50%
     expect(within(el).getByText('Acima de 50%')).toBeInTheDocument()
     expect(within(el).getByTestId('ei-segmento-fl1-requisicao')).toHaveTextContent(
@@ -63,7 +63,7 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(aba).toHaveTextContent('amostra insuficiente')
     await userEvent.click(aba)
     const ins = within(el).getByTestId('amostra-insuficiente-EI-FL1')
-    expect(ins).toHaveTextContent(/8 de 20 itens mínimos/)
+    expect(ins).toHaveTextContent(/7 de 20 itens mínimos/)
     expect(within(el).queryByTestId('ei-cliente-fl1-divida-tecnica')).toBeNull()
     expect(within(el).queryByTestId('ei-time-fl1-divida-tecnica')).toBeNull()
     expect(within(el).queryByTestId('par-indice')).toBeNull()

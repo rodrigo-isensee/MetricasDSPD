@@ -153,9 +153,9 @@ describe('tela Visão geral', () => {
     const ei = await screen.findByTestId('ei-resumo', undefined, { timeout: limiteEspera(8000) })
     await waitFor(() => expect(within(ei).getByTestId('ei-resumo-fl1')).toBeInTheDocument())
     const fl1 = within(ei).getByTestId('ei-resumo-fl1')
-    // mock: Requisição (54%) tem o maior índice entre os tipos com n >= 20
+    // mock (pacotes 0.4.0): Melhoria (60%) tem o maior índice entre os tipos com n >= 20
     expect(fl1).toHaveTextContent(
-      /Requisição: cliente .* time .* espera invisível 62% \(74 demandas\)/,
+      /Melhoria: cliente .* time .* espera invisível 60% \(405 demandas\)/,
     )
     expect(within(fl1).getByRole('link', { name: 'Ver todos os tipos' })).toHaveAttribute(
       'href',
