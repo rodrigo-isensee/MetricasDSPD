@@ -718,6 +718,7 @@
 - E2.705 (ux-designer): delta da revisão de UX da F5.
 - E2.706 (tech-lead): delta do review da F9c, asserção do aviso.
 - E2.707 (react-frontend): F5, anúncio do Desfazer limpo, sumiço anunciado e seção só limpa se mudar.
+- E2.708 (tech-lead): delta do review da F2, teste do MarcadorOculto.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2320,3 +2321,5 @@ DECISÃO DO DONO (2026-11-20 12:05): Q-13b (E4, L5): projeto sem nenhuma entrega
 - 2026-11-20 12:01: E2.706 review da F9c aprovado em 438c2c6. E2.705 UX da F5 aprovado com A7 (Preferências: o Desfazer some sem anúncio e o anuncioDesfeito nunca é limpo, a região de status reexibe texto falso, WCAG 4.1.3): entra na volta curta da F5 junto com o review E2.704. Fila de QA no head final depois da 0.4.0 (carga): F10a b111521, F9c 438c2c6, F5. Para a retrospectiva e sugestão ao Forge: briefs de review de outro repositório levam carimbo de branch e PQ-1 de push impossíveis (relatado por 8 agentes hoje); forge-check proximo não abre o pedido fora do repositório.
 - 2026-11-20 12:02: E2.704 delta do review da F5 reprovado em 4c18687: A1 a A3 do review, A1 e A2 do QA e A1 a A6 do UX resolvidos; sem snapshot velho por outro caminho; A1 bloqueante novo (anuncioDesfeito nunca limpo, o mesmo A7 do UX) e A2 recomendado (definirSecaoAberta tira o Desfazer sem mudança). Volta curta E2.707. Q-13 reapresentada ao dono no pedido de decisões.
 - 2026-11-20 12:07: brief selado docs/briefs/110-ship-to-production-react-frontend-104.md e9762a6bbf546f34fa146b8c0861adc32b2f4262d06dc39dcb1588762c2e5da7
+- 2026-11-20 12:08: E2.689 feita: MarcadorOculto.test.tsx com 4 testes (ffa235a, no remoto pela fila980); cobertura do web 100% de ramos (6149/6149) com 2 workers; a linha 36 é alcançável (prefs null fora de painel). Lote K-436 + F2 volta à fila depois do F9a + F9b. Delta do review E2.708.
+- 2026-11-20 12:08: brief selado docs/briefs/110-ship-to-production-tech-lead-217.md 0ced183116f0f5feb7a18518512dd07cb6b0e0fbe69bd1e19a3421b856cc6bea
