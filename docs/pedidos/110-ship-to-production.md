@@ -554,6 +554,9 @@
 - E2.541 (tech-lead): review da F6a do K-074.
 - E2.542 (qa-engineer): QA da F6a do K-074.
 - E2.543 (ux-designer): revisão de UX da F6a do K-074.
+- E2.544 (tech-lead): review da correção dos 5 e2e vermelhos da develop do front.
+- E2.545 (tech-lead): plano do K-146 (eslint 10, @eslint/js 10 e TypeScript 6 e 7), só documento.
+- E2.546 (react-frontend): volta única da F6a (espaço entre atributos, índice Nesta página, link no rodapé, nome acessível da seção, specs que contam a página inteira).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1822,3 +1825,8 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:12: brief selado docs/briefs/110-ship-to-production-ux-designer-30.md a0cdcba6c5cd7277336fc7aeec1dc17f6478e182ba4eb9840646ca111eb8432b
 - 2026-11-20 03:13: brief selado docs/briefs/110-ship-to-production-tech-lead-167.md f67165f301d588e4f4bfa401090dffabee980d80e237bd7cc258babbe6b76c8b
 - 2026-11-20 03:17: Lote 3: delta do review aprovado (E2.497) em ae3d4d1c; job.test isolado 27/27 (a falha do pronto foi tempo, flush 2395 ms com carga); merge pela fila849 com o pronto relançado. F6a: UX aprovada com 5 recomendados (A1 descoberta do catálogo sem menu: índice Nesta página e link no rodapé), review reprovado só por espaço entre atributos que reprova o prettier; volta única depois do QA E2.542.
+- 2026-11-20 03:18: E2.540: os 5 e2e vermelhos da develop do front eram testes desatualizados pelo recolhido da P-110-41 (e uma regex de dia útil); corrigidos sem enfraquecer, 60/60 verdes; commit pela fila850. Cartões K-435 (e2e do front fora do pronto e da CI, devops) e K-436 (cartão recolhido sem a fonte, ux).
+- 2026-11-20 03:19: brief selado docs/briefs/110-ship-to-production-tech-lead-168.md 9c13a0a387545b00b6f858f2e3b05b9d597e8ccef106fafa009e0b7dad79cfa9
+- 2026-11-20 03:19: brief selado docs/briefs/110-ship-to-production-tech-lead-169.md 948b2a408dd703d5a4bc888f5a35cbab169b63ff218c03435daf7c36b06adeda
+- 2026-11-20 03:19: brief selado docs/briefs/110-ship-to-production-react-frontend-66.md 52f54bb57330ce9934f72a8919659d6c90b8de9181ffebd03bd49d5d313608b7
+- 2026-11-20 03:20: F6a: QA aprovado (E2.542, SIS-VIS da /ajuda 4/4, mutantes M1 e M2 mortos); volta única E2.546 com o espaço do prettier e os recomendados de UX (índice Nesta página, link no rodapé, nome acessível). E2.544 review do e2e da develop e E2.545 plano do K-146 disparados.
