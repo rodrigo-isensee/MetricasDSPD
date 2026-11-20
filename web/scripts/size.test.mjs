@@ -22,6 +22,19 @@ test('F9 mede o maior caminho (Worker ou fallback), não a soma dos dois', () =>
   assert.equal(r.pior, 85)
 })
 
+test('F9 com o Worker maior que o fallback mede o Worker (build mock real: 75 KB contra 49 KB)', () => {
+  const linhas = [
+    { f: 'nucleoMock.worker-a1.js', tipo: 'mock', gz: 75 },
+    { f: 'mock-b2.js', tipo: 'mock', gz: 30 },
+    { f: 'nucleoMock-c3.js', tipo: 'mock', gz: 19 },
+    { f: 'index-d4.js', tipo: 'inicial', gz: 150 },
+  ]
+  const r = medirF9(linhas)
+  assert.equal(r.worker, 75)
+  assert.equal(r.fallback, 49)
+  assert.equal(r.pior, 75)
+})
+
 test('F9 sem chunk de mock mede zero', () => {
   assert.equal(medirF9([{ f: 'x.js', tipo: 'rota', gz: 5 }]).pior, 0)
 })

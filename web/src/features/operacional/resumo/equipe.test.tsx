@@ -350,6 +350,10 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
   describe('região viva estável do filtro Equipe (K-300)', () => {
     const regiao = (el: HTMLElement) =>
       el.querySelector<HTMLElement>('[data-testid="regiao-equipe-fluxo"]')
+    const semOcultar = (el: HTMLElement | null) => {
+      expect(el).not.toBeNull()
+      expect(el?.className).not.toMatch(/(^|\s|:)(hidden|invisible)(\s|$)/)
+    }
 
     it('a região existe já no carregando e é o mesmo nó quando a mensagem de vazio chega', async () => {
       const fonte = new FonteEquipe()
@@ -360,6 +364,7 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
       const antes = regiao(filtro)
       expect(antes).not.toBeNull()
       expect(antes).toHaveAttribute('role', 'status')
+      semOcultar(antes)
       await within(filtro).findByText(/Ainda não há equipes na base/, undefined, {
         timeout: limiteEspera(15000),
       })
@@ -375,6 +380,7 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
       const r = regiao(filtro)
       expect(r).not.toBeNull()
       expect(r).toBeEmptyDOMElement()
+      semOcultar(r)
       expect(r).not.toContainElement(b)
     })
 
@@ -389,6 +395,7 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
       })
       expect(regiao(filtro)).not.toContainElement(alerta)
       expect(regiao(filtro)).toBeEmptyDOMElement()
+      semOcultar(regiao(filtro))
     })
   })
 })
