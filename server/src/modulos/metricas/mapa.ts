@@ -248,6 +248,6 @@ export function extrasAC(base: BaseAC, linhas: readonly LinhaChamado[]): ExtrasA
   return {
     semAgenteFora: semAgente.size === 0 ? base : { ...base, chamados: base.chamados.filter((c) => !semAgente.has(c.chamado_id)) },
     // Sem nenhum chamado com o campo projetado (base semeada, projeção ainda não rodou): sem extensão, o S8 sai "sem campo", nunca 0%.
-    extensao: linhas.some((l) => l.reincidente_90d != null) ? { causasRaiz: {}, reabertoDe, registroProblema: {}, reincidenteAusente } : undefined,
+    extensao: linhas.some((l) => l.reincidente_90d != null) ? { causasRaiz: {}, reabertoDe, reincidenteAusente } : undefined,
   };
 }

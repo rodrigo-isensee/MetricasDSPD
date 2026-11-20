@@ -29,7 +29,7 @@ describe('extrasAC (D-9 e D-10)', () => {
     const e = extrasAC(b, [linha('1', { com_agente: false, reincidente_90d: 'sim' }), linha('2', { reincidente_90d: 'nao' }), linha('3', { reincidente_90d: 'sem_resposta' }), linha('4', { reincidente_90d: null })]);
     expect(e.semAgenteFora.chamados.map((c) => c.chamado_id)).toEqual(['2', '3', '4']);
     expect(b.chamados).toHaveLength(4);
-    expect(e.extensao).toEqual({ causasRaiz: {}, reabertoDe: { '1': '1' }, registroProblema: {}, reincidenteAusente: { '3': true, '4': true } });
+    expect(e.extensao).toEqual({ causasRaiz: {}, reabertoDe: { '1': '1' }, reincidenteAusente: { '3': true, '4': true } });
   });
 });
 

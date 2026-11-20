@@ -1,6 +1,6 @@
 # Contrato da métrica TENDENCIA_FLUXO
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_FLUXO. Público: time (back-end, front-end, QA). Revisão: 2026-11-17.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_FLUXO. Público: time (back-end, front-end, QA). Revisão: 2026-11-20.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -226,7 +226,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
 
 ```json
 {
-  "base": {"n":1342,"unidade":"itens concluídos","janela":{"inicio":"2026-04-01","fim":"2026-09-30"}},
+  "base": {"n":1182,"unidade":"itens concluídos","janela":{"inicio":"2026-04-01","fim":"2026-09-30"}},
   "criterios": {"serie":[],"janela":[]},
   "meses": [
     {
@@ -236,26 +236,26 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
       "p85PorTipo": [
         {
           "tipo": "Incidente",
-          "n": 67,
+          "n": 60,
           "estatistica": {
             "status": "ok",
-            "n": 67,
-            "valor": {"p50":1.5553527430555556,"p85":2.3191158090277777},
+            "n": 60,
+            "valor": {"p50":1.5409313194444445,"p85":2.3212954930555556},
             "janela": {"inicio":"2026-02-06","fim":"2026-04-30","unidade":"semanas","quantidade":12}
           }
         },
         {
           "tipo": "Requisição",
-          "n": 77,
+          "n": 68,
           "estatistica": {
             "status": "ok",
-            "n": 77,
-            "valor": {"p50":2.556332048611111,"p85":4.033975402777777},
+            "n": 68,
+            "valor": {"p50":2.5918856423611114,"p85":3.8518771128472213},
             "janela": {"inicio":"2026-02-06","fim":"2026-04-30","unidade":"semanas","quantidade":12}
           }
         }
       ],
-      "concluidos": 304
+      "concluidos": 277
     },
     {
       "mes": "2026-05",
@@ -264,26 +264,26 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
       "p85PorTipo": [
         {
           "tipo": "Incidente",
-          "n": 64,
+          "n": 53,
           "estatistica": {
             "status": "ok",
-            "n": 64,
-            "valor": {"p50":1.4565304861111112,"p85":2.220181800347222},
+            "n": 53,
+            "valor": {"p50":1.4602041319444445,"p85":2.260096722222222},
             "janela": {"inicio":"2026-03-09","fim":"2026-05-31","unidade":"semanas","quantidade":12}
           }
         },
         {
           "tipo": "Requisição",
-          "n": 80,
+          "n": 70,
           "estatistica": {
             "status": "ok",
-            "n": 80,
-            "valor": {"p50":2.598423072916667,"p85":3.5557562517361108},
+            "n": 70,
+            "valor": {"p50":2.6035169444444444,"p85":3.592462970486111},
             "janela": {"inicio":"2026-03-09","fim":"2026-05-31","unidade":"semanas","quantidade":12}
           }
         }
       ],
-      "concluidos": 252
+      "concluidos": 202
     }
   ]
 }

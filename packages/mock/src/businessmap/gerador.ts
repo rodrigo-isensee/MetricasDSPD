@@ -39,6 +39,7 @@ import {
   type PapelColuna,
 } from '@metricas-dspd/metricas/businessmap'
 import type { ConfigMock } from '../config'
+import { reduzirEquipePequena } from './equipePequena'
 import {
   bernoulli,
   escolha,
@@ -787,12 +788,14 @@ export function gerarBaseBusinessMap(
         }),
     })
 
+  const reduzida = reduzirEquipePequena(cards, transicoes, bloqueios)
+
   return {
-    cards,
-    transicoes: transicoes.sort(
+    cards: reduzida.cards,
+    transicoes: reduzida.transicoes.sort(
       (a, b) => a.timestamp - b.timestamp || a.card_id.localeCompare(b.card_id),
     ),
-    bloqueios,
+    bloqueios: reduzida.bloqueios,
     colunas,
     fichas,
     config: {

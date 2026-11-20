@@ -1,6 +1,6 @@
 # Contrato da métrica EI_FL1
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL1. Público: time (back-end, front-end, QA). Revisão: 2026-11-16.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL1. Público: time (back-end, front-end, QA). Revisão: 2026-11-20.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -275,7 +275,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
 ```json
 {
   "base": {
-    "n": 602,
+    "n": 565,
     "unidade": "demandas",
     "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
   },
@@ -290,31 +290,31 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
     {
       "chave": "incidente",
       "rotulo": "Incidente",
-      "n": 80,
+      "n": 70,
       "estatistica": {
         "status": "ok",
-        "n": 80,
-        "valor": {"cliente":2.46,"time":1.93,"indicePct":21.71,"acimaDe50":false},
+        "n": 70,
+        "valor": {"cliente":2.29,"time":1.85,"indicePct":19.17,"acimaDe50":false},
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":79,"cliente":2.42,"time":2,"indicePct":17.39},
-        {"mes":"2026-09","n":75,"cliente":2.26,"time":1.86,"indicePct":17.77}
+        {"mes":"2026-08","n":71,"cliente":2.42,"time":1.99,"indicePct":17.68},
+        {"mes":"2026-09","n":68,"cliente":2.23,"time":1.83,"indicePct":17.76}
       ]
     },
     {
       "chave": "requisicao",
       "rotulo": "Requisição",
-      "n": 74,
+      "n": 67,
       "estatistica": {
         "status": "ok",
-        "n": 74,
-        "valor": {"cliente":8.77,"time":3.35,"indicePct":61.76,"acimaDe50":true},
+        "n": 67,
+        "valor": {"cliente":8.32,"time":3.41,"indicePct":58.99,"acimaDe50":true},
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":99,"cliente":7.77,"time":3.29,"indicePct":57.6},
-        {"mes":"2026-09","n":86,"cliente":8.33,"time":3.37,"indicePct":59.57}
+        {"mes":"2026-08","n":85,"cliente":7.76,"time":3.29,"indicePct":57.58},
+        {"mes":"2026-09","n":76,"cliente":8.05,"time":3.37,"indicePct":58.13}
       ]
     }
   ]

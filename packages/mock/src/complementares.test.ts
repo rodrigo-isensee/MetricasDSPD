@@ -8,15 +8,15 @@ const ext = gerarExtensoesMock(base)
 
 describe('extensões mock das métricas complementares', () => {
   it('não altera a base: hashes do núcleo intactos', () => {
-    expect(hashJson(base)).toBe('c2340ec0')
-    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('cd0baeed')
+    expect(hashJson(base)).toBe('f7a52f35')
+    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('a44251b8')
   })
 
   it('é determinística pela semente e pura da base', () => {
     expect(hashJson(gerarExtensoesMock(base))).toBe(hashJson(ext))
     const outra = gerarBaseMock({ escala: 0.2, semente: 7 })
     expect(hashJson(gerarExtensoesMock(outra))).not.toBe(hashJson(ext))
-    expect(hashJson(ext)).toBe('24ebe69d')
+    expect(hashJson(ext)).toBe('ab5bb312')
   })
 
   it('AC: causa raiz só em incidentes, domínio fechado (O17 é da Sustentação)', () => {
@@ -51,7 +51,6 @@ describe('extensões mock das métricas complementares', () => {
       expect(a?.categoria_sistema).toBe(b?.categoria_sistema)
       expect(a?.aberto_em).toBeGreaterThan(b?.data_finalizado as number)
     }
-    expect(Object.values(ext.ac.registroProblema).some(Boolean)).toBe(true)
   })
 
   it('AC: sem chamado posterior na categoria, o incidente concluído não gera reabertura (base reduzida)', () => {

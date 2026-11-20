@@ -93,3 +93,14 @@ Motivo: as duas regravações acima (prioridade nativa do E7.205 e motivos de bl
 | hashAcelerato | 797abc95 | 797abc95 (intacto) |
 
 Motivo: `dim_card` ganha `causa_raiz` na biblioteca e o gerador do BusinessMap preenche o campo nos bugs (Bug interno e Defeito em produção) por uma regra determinística do número do card, sem sortear. Junto da base da develop (prioridade nativa e motivos de bloqueio) dá um hash novo. Escala 0,2 passa a cd0baeed e a base do BusinessMap sem passos do "também" a f83ae813. Cards (5792) e chamados (6062) não mudam; o Acelerato não é tocado. Regravada por `node scripts/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-fase-a.json` (em e2e).
+
+## Regravação de 2026-11-19 (pedido 110, lote 3, K-298 equipe pequena na semente)
+
+| | antes | agora |
+|---|---|---|
+| hashBase | c2340ec0 | f7a52f35 |
+| hashBusinessMap | 7987cda5 | 3cd376da |
+| hashAcelerato | 797abc95 | 797abc95 (intacto) |
+| cards | 5792 | 5029 |
+
+Motivo: `reduzirEquipePequena` deixa Marketing e Vendas com menos de 20 itens na janela de 12 semanas (1ª de cada 3 stories, com subtarefas e bugs filhos); as outras equipes saem como antes e o Acelerato não é tocado. Regravada por `node scripts/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-fase-a.json` (em e2e).
