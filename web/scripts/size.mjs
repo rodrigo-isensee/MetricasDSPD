@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { join } from 'node:path'
+import { medirF9 } from './size-f9.mjs'
 
 const dir = new URL('../dist/assets/', import.meta.url).pathname
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8')
@@ -56,9 +57,10 @@ if (x >= limites.exportar || linhas.some((l) => l.tipo === 'exportar' && iniciai
   console.log('F11 FALHOU: chunk acima do orçamento ou no bundle inicial')
   falhou = true
 }
-const m = soma('mock')
+const f9 = medirF9(linhas)
+const m = f9.pior
 console.log(
-  `F9 mock + biblioteca: ${m.toFixed(2)} KB (< ${limites.mock}; fora do inicial, alerta de tamanho) ${m < limites.mock ? 'ok' : 'alerta'}`,
+  `F9 mock + biblioteca, pior caminho (Worker ${f9.worker.toFixed(2)} KB ou fallback ${f9.fallback.toFixed(2)} KB, nunca os dois): ${m.toFixed(2)} KB (< ${limites.mock}; fora do inicial, alerta de tamanho) ${m < limites.mock ? 'ok' : 'alerta'}`,
 )
 if (linhas.some((l) => l.tipo === 'mock' && iniciais.has(l.f))) {
   console.log('F9 FALHOU: mock no bundle inicial')

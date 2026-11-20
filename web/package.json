@@ -11,6 +11,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "size": "node scripts/size.mjs",
+    "test:size": "node --test scripts/size.test.mjs",
     "sem-mock": "node scripts/sem-mock.mjs",
     "typecheck": "tsc -b",
     "test": "TZ=UTC vitest run",
@@ -18,7 +19,7 @@
     "test:watch": "TZ=UTC vitest",
     "check": "pnpm run typecheck && npm test",
     "cobertura": "TZ=UTC vitest run --coverage",
-    "pronto": "pnpm run typecheck && pnpm run cobertura && pnpm run build && pnpm run sem-mock && pnpm run size"
+    "pronto": "pnpm run typecheck && pnpm run cobertura && pnpm run build && pnpm run sem-mock && pnpm run size && pnpm run test:size"
   },
   "dependencies": {
     "@metricas-dspd/contratos": "0.3.0",
