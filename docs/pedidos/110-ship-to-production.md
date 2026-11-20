@@ -491,6 +491,10 @@
 - E2.478 (node-backend): volta do K-433 (envelope do /loggedTime validado por esquema dentro do get).
 - E2.479 (tech-lead): delta do review do K-433.
 - E2.480 (qa-engineer): QA do K-433.
+- E2.481 (agile-coach): retro parcial da noite de 19 para 20/11 (backlog em paralelo).
+- E2.482 (react-frontend): K-434 no front, segunda parte (teste do F9 com Worker maior que o fallback).
+- E2.483 (tech-lead): K-432, sobras da fronteira do coletor no lint (node:vm, worker_threads com eval, construtor de Function, Reflect.get).
+- E2.484 (ux-designer): letra da CA-52 da ficha da T14 com a ressalva de todos ocultos.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1673,3 +1677,8 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 01:23: brief selado docs/briefs/110-ship-to-production-tech-lead-146.md 9ef4f27a6adc336985f28e32b193e032414a95e7a356ea0ffc264b3eb67cf94c
 - 2026-11-20 01:23: brief selado docs/briefs/110-ship-to-production-qa-engineer-83.md 8f239ab91e9c3730ab8d795bee94b63196e69f6d1ef532b5bc178790bb4943a0
 - 2026-11-20 01:25: K-433 aprovado (review E2.479, QA E2.480) em cb6d0a37; entra na develop depois do K-431, sem promoção (fila808). Sobra: teste do esquema em lerContagemComentario (A4 do review, A1 do QA).
+- 2026-11-20 01:30: brief selado docs/briefs/110-ship-to-production-agile-coach-6.md 54f1965c8fe0a3ad5900edfb5637e3c375a3fe59565c6ea0c258b2443aec1985
+- 2026-11-20 01:32: brief selado docs/briefs/110-ship-to-production-react-frontend-57.md af4e67ff64d56a2927945995933a3e18c495561e43a7aae1acdec440d43aca39
+- 2026-11-20 01:32: brief selado docs/briefs/110-ship-to-production-tech-lead-147.md 51369ca8dfcf4e44f8e4f48c17359a16d525d52374ca7cf49b3e32282a0110a9
+- 2026-11-20 01:32: brief selado docs/briefs/110-ship-to-production-ux-designer-22.md 39c4063d2c470c6065bdaad5503684027aec565434b96ad79fc649bed2635ad1
+- 2026-11-20 01:32: K-127 na develop do front (!34, 2390e8a; pronto e e2e rc 0); K-177 a seguir e promoção com os dois sem esperar o resumo-2 (fila809). Disparados: E2.481 retro parcial da madrugada, E2.482 K-434 segunda parte, E2.483 K-432 lint extra, E2.484 CA-52 da ficha da T14.
