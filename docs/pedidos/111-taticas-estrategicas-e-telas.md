@@ -20,6 +20,9 @@
 - E2.6 (react-frontend): F5, o e2e F2-A1 de ocultar-lembrado cai na branch da F5 (faixa de ocultas segue depois de Mostrar todas).
 - E2.7 (tech-lead): review do ajuste do e2e F2-A1 na F5.
 - E2.8 (qa-engineer): delta do QA da K-445 depois do merge da F5 corrigida.
+- E2.9 (react-frontend): K-440, trazer a develop do front e resolver o conflito.
+- E2.10 (react-frontend): F9c, trazer a develop do front e resolver o conflito.
+- E2.11 (react-frontend): F8, trazer a develop do front (base 20 commits atrás).
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -86,3 +89,7 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 13:40: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-3.md 1eb1e4f3c6b1dbb93811285bf90e4d19cf02bdef259350f49120a45fb4cb624a
 - 2026-11-20 13:45: E3.2 review do teste do K-447 aprovado (e99e41e2; parecer em 002c78de); lote do back segue para develop e homolog (fila1003), K-439 depois (fila1004). fila993: CA-20 cai igual na develop do front (altura 32 contra 43,5, desde o !49 da F9b); K-436 + F2 mesclados (!51 e !52, develop do front b11c587), promoção e publicação em curso. Worktree front-ca20 (fix/ca20-alvo-sem-toque); E3.3.
 - 2026-11-20 13:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-4.md 502116c97859a2ef3d241a81a69cc921d683ae6bdaaad41ab3928e5799fc7b4c
+- 2026-11-20 13:59: K-436 + F2 publicados na homolog do front (pipeline 192489). E2.5 QA da F8 aprovado em 18c39f8: das 13 falhas, 12 também na develop do front (9 em b12-fluxo, LV-10, CT-51, CA-20) e a 13a (CA-4) some com a develop; a F8 precisa trazer a develop. A develop do front tem 12 e2e vermelhos herdados: cartão K-459. Os merges squash quebram as branches empilhadas: K-440 (fila948) e F9c (fila983) dão conflito com a develop. Decisão técnica do Jarvis: cada branch traz a develop por merge e o autor resolve o conflito (E2.9 a E2.11), em paralelo.
+- 2026-11-20 13:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-3.md 7f20784da90c9301da1dbfaa8a35a67e10e73d3fb068d3c2dcb36fb1088dd354
+- 2026-11-20 13:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-4.md cfc1949d67bca76e083c887674feb72266dbe5f4474a0b628ee029e2a6be9e09
+- 2026-11-20 13:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-5.md cea581b3d846509cb8641b3e6150fb6279aa6b511356d83f215ff9a2dd6edc1a
