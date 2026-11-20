@@ -55,6 +55,7 @@
 - E1.40 (node-backend): B1 com a develop nova: conflito em checksums.json e migracoes.ts e a migração dos nomes dos times renumerada para 0045.
 - E1.41 (tech-lead): delta do review do B1 depois da develop nova e da migração 0045.
 - E1.42 (qa-engineer): QA do B1 (o A7 da 0042 do T8 já resolvido pela develop).
+- E1.43 (tech-lead): delta do review do B1 sobre o SQL de implantação da 0045.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -171,3 +172,4 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-20 07:08: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-8.md 72e46fee12a432bbfe98cf302a71385351105f74e47ae7444b84481a6e74eed0
 - 2026-11-20 07:08: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-8.md 7564508ad5a7eb4a3b4217b90ebe9e070139d70ff566949fff634c43ed091f32
 - 2026-11-20 07:12: E1.42 QA do B1 aprovado (ordem 23/23, mutante de cópia como 0043 derruba só o teste de ordem). E1.41 review reprovado só pelo A7: falta o deploy/sql da 0045 (pnpm run db:sql), achado que já existia e passou em dois reviews; geração e commit pela fila868. Pendência: ADR 0035 linha 36 ainda diz que a 0043 é do B1.
+- 2026-11-20 07:14: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-9.md deebdc001c944f16d3b89da76df187f70865e4ea607ad3154c3198264c6af3f2

@@ -569,6 +569,9 @@
 - E2.556 (ux-designer): K-436, decidir se o cartão recolhido mostra a fonte do dado (BusinessMap ou Acelerato) e alinhar o CA-7 do Expandir no back.
 - E2.557 (react-frontend): K-436 no front, a fonte do dado no cabeçalho do cartão, aberto ou recolhido.
 - E2.558 (react-frontend): lote A do front com a cobertura de ramos em 99,98 por cento (achar o ramo descoberto e cobrir).
+- E2.559 (tech-lead): review do K-436 no front.
+- E2.560 (qa-engineer): QA do K-436 no front.
+- E2.561 (ux-designer): revisão de UX do K-436 no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1867,3 +1870,6 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:55: Lote A do front: testes do web 2023/2023, caiu só na cobertura de ramos (99,98%), ramo outras <= 0 do taticas.tsx:541 (A3 do review E2.474, k = n); E2.558 cobre. K-436 no front disparado (E2.557).
 - 2026-11-20 07:02: A máquina reiniciou por volta de 04:08 e voltou às 07:00; filas do assistente e agentes em voo caíram, nada ficou pela metade no GitDev. Assistente relançou as filas às 07:01 na mesma ordem (back: lote 3, K-432/K-088 com K-431, K-433; front: lote A, CA-52, lote B, lote C, F6a). Jarvis relançou o K-436 (E2.557, com as edições parciais na árvore) e o B1 do 098 (E1.40).
 - 2026-11-20 07:12: E2.557 K-436 feito (fonte no cabeçalho do cartão, aberto ou recolhido; 148 unitários, recolher-097-qa 11 e sustentacao 40 verdes); commit pela fila869; entra depois do e2e vermelho e da F6a (mesmo spec). Cartão K-438: SIS-CONS-04 quebrado desde a P-110-41 (lê cartão recolhido), anterior ao K-436.
+- 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-tech-lead-174.md c50dfe1fd83a34a202742d1c315b86e5053974fde1ec067e2a8096299d348c77
+- 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-qa-engineer-96.md dd924f4c91b46ae1039a524521a4d7af0f483eca4ba0b9994dddaad3535cd88b
+- 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-ux-designer-33.md 5c6f8c29a8da81c339bc66d78da7a8dc57b10b5c03700aafbc037cc879d0d97d
