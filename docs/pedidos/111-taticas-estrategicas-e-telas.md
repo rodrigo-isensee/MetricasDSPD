@@ -62,6 +62,8 @@
 - E4.15 (tech-lead): delta do review dos gráficos.
 - E4.16 (qa-engineer): delta do QA dos gráficos.
 - E4.17 (ux-designer): delta da revisão de UX dos gráficos.
+- E4.18 (tech-lead): review do O14 com a lista inteira, e a ordem das versões com a fix/110-o14-mapa-real.
+- E4.19 (qa-engineer): QA do O14 com a lista inteira.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -201,3 +203,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:46: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-7.md 3806b2c5f95011c79d83c268f1b0fc41ed98094a335fc1aa4317636726ee47eb
 - 2026-11-20 17:47: fila1036: worktree back-o14-lista (feature/111-o14-lista, b040fb7e). E4.13 disparada: O14 devolve a lista inteira de forma aditiva no contrato.
 - 2026-11-20 17:47: E1.15 feita sem commit (te-lotes): teste novo visaoGeral.eiSemFonte cobre visaoGeral.ts:336 (metricas 2099/2099, 1534 testes); pg (d) exige corpo diferente do mock só quando o mock tem dado, portão do mapa igual; tsc do server rc 0. Commit e lote pela fila1037.
+- 2026-11-20 17:55: E4.13 feita sem commit (back-o14-lista): porArea.todas e porSistema.todas aditivos, itens e demais iguais; pacotes 0.5.0; contratos 241, metricas 1531, server 3056. A 0.5.0 estava reservada à fix/110-o14-mapa-real (mesmo blocoOrigem): ordem com o tech-lead na E4.18. Commit pela fila1038.
