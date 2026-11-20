@@ -599,6 +599,7 @@
 - E2.586 (tech-lead): delta do review do K-433 sobre a resolução do conflito com a develop.
 - E2.587 (react-frontend): F2 do K-074, o Ocultar fica lembrado no padrão da pessoa.
 - E2.588 (ux-designer): K-443, isenção do alvo de 44 px para link dentro de frase no MOB-CA-1.
+- E2.589 (tech-lead): review do K-443.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1967,3 +1968,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:38: brief selado docs/briefs/110-ship-to-production-react-frontend-74.md bd8353b7e750f22d842b20cd939df8e3cf7c294991197dfd7215937db45cb972
 - 2026-11-20 08:38: brief selado docs/briefs/110-ship-to-production-ux-designer-36.md 796a35576bb0e0826b1842fa85bb2b9bf5451fbc0303e6f39a0a6116d4b7f002
 - 2026-11-20 08:39: Lote B do front confirmado no ar (index-Cmzq7pi6.js; o primeiro relato leu cedo demais). E2.588 K-443 feito: link em frase (dentro de p, li ou dd com texto da mesma frase) isento dos 44 px, com piso de 24 px; link sozinho leva 44 px (Calibracao e SemDadosDaFonte sobem na F9: cartão K-444); LegendaPercentis e LegendaPrevisao não existem no web (premissa errada do brief, vinda do review). forge-check docs rc 0; commit pela fila903; review a seguir. Segundo desligamento do WSL anunciado depois do K-433.
+- 2026-11-20 08:40: brief selado docs/briefs/110-ship-to-production-tech-lead-184.md 2a9d854f848f3e2ab50607a32830428ece15831f47d94379dd63074ef69565c9
