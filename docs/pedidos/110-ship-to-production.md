@@ -725,6 +725,9 @@
 - E2.712 (qa-engineer): delta do QA da F5 no head final.
 - E2.713 (tech-lead): delta do review da F10a, Menu pela esquerda.
 - E2.714 (node-backend): plano T e E, lotes L1 e L2 no mapa real.
+- E2.715 (tech-lead): delta do review da F8.
+- E2.716 (ux-designer): delta da revisão de UX da F8.
+- E2.717 (qa-engineer): delta do QA da F8 e as falhas de e2e contra a base.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -857,6 +860,7 @@ DECISÃO DO DONO (2026-11-20 12:05): Q-13b (E4, L5): projeto sem nenhuma entrega
 DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Objetivo Estratégico vazio vira não informado, fora do denominador e contado à parte, visível no painel; Sem objetivo estratégico é a opção explícita do campo → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 12:31): Q-14b (E2, L10): evolução segue as fatias do T3, como na E4: Evoluir = Produto e Habilitador (sai a regra Melhoria, Iniciativa e Dívida técnica de e2.ts:13) → "B" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 12:34): Q-15 (E3, L13): o universo do E3 é todos os projetos; a métrica mostra a fração com Ganho previsto preenchido (sai o filtro de tipo Iniciativa de e3.ts:14) → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:45): Q-16 (E6, L6): a entrada na coluna Comprometido é o momento do compromisso; a data comprometida é o prazo do card nesse momento; o deslize é conclusão menos esse prazo → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2348,3 +2352,7 @@ DECISÃO DO DONO (2026-11-20 12:34): Q-15 (E3, L13): o universo do E3 é todos o
 - 2026-11-20 12:35: 0.4.0 promovida (!92, homolog 2678b58d) e publicada (pipeline 192482 success; pacotes 0.4.0 no registro; /health/live 200); segue o PR homolog -> main. Lote F9a + F9b mesclado na develop do front (!48 e !49, develop eef21df). E2.712 QA da F5 aprovado em 4d47468 (PREF-03 20/20, U4b e U4c 22/22, sem anúncio velho). Prova da F9c no celular-webkit: 4/4 com CI=1. Rede do gitdev02 caiu às 12:27 e voltou. Lote do back B1 + K-447 + K-449 pela fila987. Decisão técnica do Jarvis: L1 a L7 numa branch só (feature/110-te-lotes), um lote depois do outro, porque todos tocam origem.ts e criterios.ts (corte por arquivo); worktree pela fila988. E2.690 volta da F8 feita (18c39f8), mas 10 de 13 falhas de e2e sem conferência contra a base: diagnóstico antes do push.
 - 2026-11-20 12:40: fila934: PR de release homolog -> main !55 aberto para o dono. fila986: F10a com pareceres no remoto (f0da5dd5). fila988: worktree te-lotes (feature/110-te-lotes, d6c1f11f). E2.714 L1 e L2.
 - 2026-11-20 12:42: brief selado docs/briefs/110-ship-to-production-node-backend-114.md 03c871b3b32d65809505144227ebdf14695bccf77bc0ee706e377a0d733ddf24
+- 2026-11-20 12:47: fila989: F8 no remoto (18c39f85): hook useItensPublicados, índice em lista, "métrica" no resumo; cobertura do web 100% (6128/6128); e2e 138 verdes e 13 falhas, 3 também na base, 10 sem conferência. Deltas E2.715 a E2.717; o QA compara com a develop do front.
+- 2026-11-20 12:47: brief selado docs/briefs/110-ship-to-production-ux-designer-59.md 6140a3512c6c3d5cdacd619d02f6c71b329a26f9dbd38d8703e676a6082e9472
+- 2026-11-20 12:47: brief selado docs/briefs/110-ship-to-production-tech-lead-220.md b73806f35697ba50eaf8f4eebd0399d5e9a5f28f794c94b8713174bc02c68caf
+- 2026-11-20 12:47: brief selado docs/briefs/110-ship-to-production-qa-engineer-128.md d97c993cceeb11f7a123914a105a6144b2adb9a21f14ecd8257616bb49cc9078
