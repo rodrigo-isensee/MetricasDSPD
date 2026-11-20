@@ -682,6 +682,9 @@
 - E2.669 (tech-lead): review da F10a do K-074.
 - E2.670 (qa-engineer): QA da F10a do K-074.
 - E2.671 (ux-designer): revisão de UX da F10a, com a decisão do Mais opções.
+- E2.672 (tech-lead): review da F9c do K-074.
+- E2.673 (qa-engineer): QA da F9c do K-074.
+- E2.674 (ux-designer): revisão de UX do aviso de navegador sem suporte (F9c).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2208,3 +2211,7 @@ DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostra
 - 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-tech-lead-205.md 49a7084547ba3c5ee93bdfc4aaa6d46be268389bee53cbe7ce6529b8861f1b28
 - 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-qa-engineer-117.md 31f770034b33648149538e21b32ff5b54bb0db9f4419c8e00574cb7d00aa5bb8
 - 2026-11-20 10:45: brief selado docs/briefs/110-ship-to-production-ux-designer-50.md a9a95664bfcde6355ce492e1a7da1423bd57ba7f734f54f2cc2bd5a04be67392
+- 2026-11-20 10:46: E2.659 F9c feita em 5478b57 (aviso @supports em web/index.html; projetos celular-chromium e celular-webkit só na CI, com grep @movel; recomendados da F9b; e2e 53 em chromium e celular-chromium). Push pela fila960; portões E2.672 a E2.674. F8 e F10a no remoto (ff0098b3, b043e3be). E2.665 UX da F5 aprovada com A1 a A6 recomendados.
+- 2026-11-20 10:47: brief selado docs/briefs/110-ship-to-production-tech-lead-206.md b78a93420bbcf06b3241b902cef357ccdde4f8865c79afa06d6da45f769ef906
+- 2026-11-20 10:47: brief selado docs/briefs/110-ship-to-production-qa-engineer-118.md acf6a04fb69ba61d3e859cf0e59db4cfbb4e992192ac901cc59b5fd17ac47b8d
+- 2026-11-20 10:47: brief selado docs/briefs/110-ship-to-production-ux-designer-51.md 672f47da9928d45af221645ebe5d80dd36b570e03b21b768c5d6bf342e472834
