@@ -1,6 +1,6 @@
 # Contrato da métrica VISAO_GERAL
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica VISAO_GERAL. Público: time (back-end, front-end, QA). Revisão: 2026-11-17.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica VISAO_GERAL. Público: time (back-end, front-end, QA). Revisão: 2026-11-20.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -320,7 +320,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
     "sustentacao": {"inicio":"2026-04-10","fim":"2026-10-09"}
   },
   "alertas": [
-    {"nivel":"operacional","metrica":"O2","ancora":"o2","codigo":"O2_ACIMA_P95","valor":11,"de":89},
+    {"nivel":"operacional","metrica":"O2","ancora":"o2","codigo":"O2_ACIMA_P95","valor":12,"de":88},
     {
       "nivel": "operacional",
       "metrica": "O1",
@@ -339,9 +339,9 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         {
           "metrica": "O2",
           "codigo": "O2",
-          "valor": 11,
-          "de": 89,
-          "base": {"n":89,"unidade":"itens abertos"},
+          "valor": 12,
+          "de": 88,
+          "base": {"n":88,"unidade":"itens abertos"},
           "status": "fora",
           "amostra": null
         },
@@ -366,16 +366,16 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           "codigo": "T2",
           "valor": 2,
           "de": 3,
-          "base": {"n":591,"unidade":"demandas entregues"},
+          "base": {"n":554,"unidade":"demandas entregues"},
           "status": "fora",
           "amostra": null
         },
         {
           "metrica": "T4",
           "codigo": "T4",
-          "valor": 4,
+          "valor": 3,
           "de": 4,
-          "base": {"n":1160,"unidade":"chegadas e entregas"},
+          "base": {"n":1089,"unidade":"chegadas e entregas"},
           "status": "fora",
           "amostra": null
         }
@@ -393,8 +393,8 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           "rotulo": "Incidente",
           "estatistica": {
             "status": "ok",
-            "n": 80,
-            "valor": {"cliente":2.46,"time":1.93,"indicePct":21.71,"acimaDe50":false},
+            "n": 70,
+            "valor": {"cliente":2.29,"time":1.85,"indicePct":19.17,"acimaDe50":false},
             "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
           }
         },
@@ -403,8 +403,8 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           "rotulo": "Requisição",
           "estatistica": {
             "status": "ok",
-            "n": 74,
-            "valor": {"cliente":8.77,"time":3.35,"indicePct":61.76,"acimaDe50":true},
+            "n": 67,
+            "valor": {"cliente":8.32,"time":3.41,"indicePct":58.99,"acimaDe50":true},
             "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
           }
         }

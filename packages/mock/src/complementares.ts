@@ -66,18 +66,12 @@ function gerarBM(base: BaseMock): ExtensaoBM {
 
 function gerarAC(base: BaseMock): ExtensaoAC {
   const reab = derivar(base.config.semente, 'complementares:reabertura')
-  const prob = derivar(base.config.semente, 'complementares:problema')
   const causas = derivar(base.config.semente, 'complementares:causas')
 
   // Causa raiz (O17): incidentes do Acelerato; no real vem do Metabase.
   const causasRaiz: Record<string, CausaRaiz> = {}
   for (const c of base.ac.chamados) {
     if (c.natureza === 'incidente') causasRaiz[c.chamado_id] = escolhaPonderada(causas, PESO_CAUSA)
-  }
-
-  const registroProblema: Record<string, boolean> = {}
-  for (const c of base.ac.chamados) {
-    if (c.avaliacao_problema !== null) registroProblema[c.chamado_id] = bernoulli(prob, 0.3)
   }
 
   // Reincidente: o chamado seguinte da mesma categoria indica o ticket anterior, sem criar chamado.
@@ -99,7 +93,7 @@ function gerarAC(base: BaseMock): ExtensaoAC {
       if (y) reabertoDe[y.chamado_id] = x.chamado_id
     }
   }
-  return { causasRaiz, reabertoDe, registroProblema }
+  return { causasRaiz, reabertoDe }
 }
 
 export function gerarExtensoesMock(base: BaseMock): ExtensoesMetricas {

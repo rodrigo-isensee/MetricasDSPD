@@ -12,12 +12,9 @@ export interface ExtensaoAC {
   reabertoDe: Record<string, string>
   /** chamado_id (incidente) sem informação do campo `reincidente`: conta na cobertura, nunca como "não". */
   reincidenteAusente?: Record<string, true>
-  /** chamado_id -> a avaliação de Problema resultou em Registro de Problema. */
-  registroProblema: Record<string, boolean>
 }
 
 export const EXTENSAO_AC_VAZIA: ExtensaoAC = {
   causasRaiz: {},
   reabertoDe: {},
-  registroProblema: {},
 }

@@ -18,10 +18,10 @@ const t11 = businessmap.calcularT11(ctx, F, ext)
  */
 describe('B11b: extensão do T11 (entradas sazonais)', () => {
   it('base intacta: hashes do núcleo e do Acelerato iguais aos de antes da extensão', () => {
-    expect(hashJson(base)).toBe('c2340ec0')
+    expect(hashJson(base)).toBe('f7a52f35')
     // regravado no D3 do 099 (unidade dos prazos em config.alvos) e no K-314 (unidade de exibição em config.alvos); ver docs/qa/evidencias/hash-base-fase-a.nota.md
     expect(hashJson(base.ac)).toBe('797abc95')
-    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('cd0baeed')
+    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('a44251b8')
     expect(hashJson(gerarBaseMock({ escala: 0.2 }).ac)).toBe('4a73ffc7')
   })
 
@@ -32,11 +32,11 @@ describe('B11b: extensão do T11 (entradas sazonais)', () => {
     expect(hashJson(gerarExtensaoTambemMock(gerarBaseMock({ escala: 0.2 })))).not.toBe(
       hashJson(ext),
     )
-    expect(hashJson(ext)).toBe('82329bc3')
+    expect(hashJson(ext)).toBe('fac7c94b')
     // a série do T11 (fase 1) segue idêntica depois da fase 2: cada campo novo tem a sua stream
-    expect(hashJson(ext.entradasSazonais)).toBe('3f86ce75')
+    expect(hashJson(ext.entradasSazonais)).toBe('50d87249')
     expect(hashJson(gerarExtensaoTambemMock(gerarBaseMock({ escala: 0.2 })).entradasSazonais)).toBe(
-      'bdb6cd88',
+      '73c1948f',
     )
   })
 

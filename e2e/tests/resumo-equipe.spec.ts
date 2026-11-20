@@ -90,9 +90,8 @@ test.describe('Resumo: filtro Equipe por bloco', () => {
       }
       await caixas.nth(i).uncheck();
     }
-    // Sem equipe pequena na semente o laço não prova nada: o teste fica PULADO e visível no relatório (nunca verde em branco).
-    // Hoje a menor equipe do mock tem 27 itens; o CA-6 é provado no Vitest (equipe.test.tsx). Com uma equipe pequena na semente, vira prova.
-    test.skip(!achouPoucos, 'nenhuma equipe da semente tem menos de 20 itens: CA-6 provado só no Vitest');
+    // A semente tem uma equipe pequena (Marketing e Vendas, K-298): o laço tem de achá-la; sem ela o teste falha (nunca verde em branco).
+    expect(achouPoucos, 'a semente tem de ter uma equipe com menos de 20 itens').toBe(true);
     expect(problemas).toEqual([]);
   });
 

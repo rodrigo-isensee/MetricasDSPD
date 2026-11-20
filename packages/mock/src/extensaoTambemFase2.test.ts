@@ -24,13 +24,13 @@ const cardPorId = new Map(base.bm.cards.map((c) => [c.card_id, c]))
 
 describe('extensão do 011, fase 2: hash por campo e determinismo', () => {
   it('cada campo novo tem hash próprio e estável (uma stream por campo)', () => {
-    expect(hashJson(ext.primeiroToque)).toBe('1a3574f8')
-    expect(hashJson(ext.passagens)).toBe('c661a29f')
-    expect(hashJson(ext.vinculos)).toBe('027c2361')
+    expect(hashJson(ext.primeiroToque)).toBe('3019ddcd')
+    expect(hashJson(ext.passagens)).toBe('91882941')
+    expect(hashJson(ext.vinculos)).toBe('aa034b5c')
     expect(hashJson(ext.datasProjeto)).toBe('c09a7436')
-    expect(hashJson(ext.conhecimentoSistema)).toBe('2356c445')
-    expect(hashJson(ext.equipeResponsavel)).toBe('8eac5ab5')
-    expect(hashJson(ext.outrosPublicavel)).toBe('0e099f62')
+    expect(hashJson(ext.conhecimentoSistema)).toBe('a9771b2a')
+    expect(hashJson(ext.equipeResponsavel)).toBe('4bc47498')
+    expect(hashJson(ext.outrosPublicavel)).toBe('16e78a3a')
     expect(hashJson(ext.configEquipes)).toBe('60361425')
   })
 
@@ -187,6 +187,13 @@ describe('ALVO DO T13: vínculos', () => {
       const a = cardPorId.get(v.card_id)
       const b = cardPorId.get(v.relacionado_id)
       expect(v.outro_quadro, v.card_id).toBe(a?.quadro_id !== b?.quadro_id)
+    }
+  })
+  it('nenhum vínculo aponta para o próprio card, em várias sementes (o sorteio que cai no próprio card é descartado)', () => {
+    for (let semente = 1; semente <= 12; semente++) {
+      const b = gerarBaseMock({ semente, escala: 0.2 })
+      for (const v of gerarExtensaoTambemMock(b).vinculos)
+        expect(v.relacionado_id).not.toBe(v.card_id)
     }
   })
   it('demandas e frentes em blocos separados; ambos publicam o percentual em 12 meses', () => {
