@@ -485,7 +485,9 @@ describe('FiltroMulti: busca digitando (097 L1, CA-10 a CA-16)', () => {
     montar(['a'], onChange)
     await u.click(screen.getByRole('button', { name: 'Equipe: Avaliação' }))
     await u.type(screen.getByLabelText(/^Buscar/), 'beta')
-    expect(screen.getByTestId('x-fora-da-busca')).toHaveTextContent(/1 selecionada fora da busca/)
+    expect(screen.getByTestId('x-fora-da-busca')).toHaveTextContent(
+      /1 selecionada não aparece nesta lista, mas continua aplicada/,
+    )
     await u.click(screen.getByLabelText('Beta'))
     expect(onChange).toHaveBeenLastCalledWith(['a', 'b'], expect.any(Boolean))
   })
@@ -550,7 +552,9 @@ describe('FiltroMulti: busca digitando (097 L1, CA-10 a CA-16)', () => {
       <FiltroMulti id="x" rotulo="Equipe" opcoes={longa} selecionados={[]} onChange={vi.fn()} />,
     )
     await u.click(screen.getByRole('button', { name: 'Equipe: Todas' }))
-    expect(screen.getByText('13 opções')).toBeInTheDocument()
+    // audível: sem aria-hidden (A5)
+    expect(screen.getByText('13 opções')).toBeVisible()
+    expect(screen.getByText('13 opções').closest('[aria-hidden="true"]')).toBeNull()
   })
 
   it('K-278 A4: a frase das marcações fora da busca é anunciada na região viva', async () => {
@@ -559,7 +563,7 @@ describe('FiltroMulti: busca digitando (097 L1, CA-10 a CA-16)', () => {
     await u.click(screen.getByRole('button', { name: 'Equipe: Avaliação' }))
     await u.type(screen.getByLabelText(/^Buscar/), 'beta')
     expect(screen.getByRole('status')).toHaveTextContent(
-      '1 selecionada fora da busca (continua aplicada).',
+      '1 selecionada não aparece nesta lista, mas continua aplicada.',
     )
   })
 
@@ -789,7 +793,7 @@ describe('Tipo, Sistema e Prioridade sem opções (097 K-295, A1 da UX do L6)', 
     renderizarBarra('/operacional', new FonteOpcoes('erro', 1))
     await userEvent.click(await screen.findByTestId('filtro-tipo'))
     await screen.findByText('Não foi possível carregar tipos.')
-    await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo carregar tipos' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Tentar carregar tipos de novo' }))
     expect(await screen.findByTestId('tipo-opcao-melhoria')).toBeInTheDocument()
   })
 
@@ -828,9 +832,11 @@ describe('Tipo, Sistema e Prioridade sem opções (097 K-295, A1 da UX do L6)', 
     const tentar = screen.getByTestId('tipo-tentar')
     tentar.focus()
     await userEvent.keyboard('{Enter}')
-    const tentando = await screen.findByRole('button', { name: 'Tentando de novo carregar tipos' })
+    const tentando = await screen.findByRole('button', { name: 'Tentar carregar tipos de novo' })
     expect(tentando).toBe(tentar)
-    expect(tentando).toHaveTextContent('Tentando de novo...')
+    // dito uma vez só, pela região viva; o botão mantém o nome (A1)
+    expect(await screen.findByTestId('tipo-tentando')).toHaveTextContent('Tentando de novo...')
+    expect(tentando).not.toHaveTextContent('Tentando')
     expect(tentando).toHaveAttribute('aria-disabled', 'true')
     expect(tentando).toHaveFocus()
     // Clique durante a tentativa não dispara outra consulta (aria-disabled não bloqueia o clique).
@@ -842,7 +848,7 @@ describe('Tipo, Sistema e Prioridade sem opções (097 K-295, A1 da UX do L6)', 
       await screen.findByText('Ainda não foi possível carregar tipos. Tente de novo em instantes.'),
     ).toBeInTheDocument()
     const depois = screen.getByTestId('tipo-tentar')
-    expect(depois).toHaveTextContent('Tentar de novo')
+    expect(depois).toHaveTextContent('Tentar carregar tipos de novo')
     expect(depois).not.toHaveAttribute('aria-disabled')
     await waitFor(() => expect(depois).toHaveFocus())
   })
@@ -874,7 +880,7 @@ describe('Tipo, Sistema e Prioridade sem opções (097 K-295, A1 da UX do L6)', 
       </>,
     )
     expect(
-      screen.getByRole('button', { name: 'Tentar de novo carregar tipos' }),
+      screen.getByRole('button', { name: 'Tentar carregar tipos de novo' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument()
   })

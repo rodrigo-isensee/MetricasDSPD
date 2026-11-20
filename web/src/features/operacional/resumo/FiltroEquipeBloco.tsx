@@ -26,7 +26,9 @@ export function FiltroEquipeBloco({
   const chips = uso.chips.filter((c) => c.chave === 'equipe').map((c) => ({ ...c, rotulo: ROTULO }))
   const definir = uso.definir as (p: { equipe: string[] }, o?: { replace?: boolean }) => void
 
-  let controle
+  // Mensagens de carregando e vazio vão para a região viva estável (K-300); o resto fica fora dela.
+  let anuncio = null
+  let controle = null
   if (opcoes.isError)
     controle = (
       <div role="alert" className="flex flex-wrap items-center gap-2 text-sm">
@@ -38,16 +40,14 @@ export function FiltroEquipeBloco({
       </div>
     )
   else if (opcoes.isPending)
-    controle = (
-      <div role="status">
-        <Botao disabled data-testid={`equipe-${bloco}-carregando`}>
-          {ROTULO}: carregando…
-        </Botao>
-      </div>
+    anuncio = (
+      <Botao disabled data-testid={`equipe-${bloco}-carregando`}>
+        {ROTULO}: carregando…
+      </Botao>
     )
   else if (equipes.length === 0)
-    controle = (
-      <div role="status" className="flex flex-wrap items-center gap-2 text-sm">
+    anuncio = (
+      <div className="flex flex-wrap items-center gap-2 text-sm">
         <Botao disabled data-testid={`equipe-${bloco}-vazio`}>
           {ROTULO}: sem opções
         </Botao>
@@ -70,10 +70,10 @@ export function FiltroEquipeBloco({
           <Botao
             variante="fantasma"
             onClick={() => definir({ equipe: [] })}
-            aria-label={`Limpar filtros de ${ROTULO} do bloco ${bloco === 'fluxo' ? 'Fluxo' : 'Sustentação'}`}
+            aria-label={`Limpar equipes selecionadas em ${bloco === 'fluxo' ? 'Fluxo' : 'Sustentação'}`}
             data-testid={`limpar-equipe-${bloco}`}
           >
-            Limpar filtros
+            Limpar equipes
           </Botao>
         )}
       </div>
@@ -81,16 +81,32 @@ export function FiltroEquipeBloco({
 
   return (
     <div className="flex min-h-10 flex-col gap-2" data-testid={`filtro-bloco-${bloco}`}>
+      <div
+        role="status"
+        aria-live="polite"
+        data-testid={`regiao-equipe-${bloco}`}
+        className="empty:sr-only"
+      >
+        {anuncio}
+      </div>
       {controle}
-      {selecionadas.length >= 2 && (
-        <p
-          className="flex items-center gap-2 text-sm text-texto-2"
-          data-testid={`aviso-consolidado-${bloco}`}
-        >
-          <Icone nome="info" className="size-4" />
-          Resultado consolidado de {selecionadas.length} equipes. O sistema não compara equipes.
-        </p>
-      )}
+      {/* Região viva sempre montada e na árvore de acessibilidade (vazia vira sr-only, nunca display:none): o aviso inserido com o foco dentro do popover é lido (A6 da UX). */}
+      <div
+        role="status"
+        aria-live="polite"
+        data-testid={`regiao-aviso-consolidado-${bloco}`}
+        className="empty:sr-only"
+      >
+        {selecionadas.length >= 2 && (
+          <p
+            className="flex items-center gap-2 text-sm text-texto-2"
+            data-testid={`aviso-consolidado-${bloco}`}
+          >
+            <Icone nome="info" className="size-4" />
+            Resultado consolidado de {selecionadas.length} equipes. O sistema não compara equipes.
+          </p>
+        )}
+      </div>
       <ChipsFiltros chips={chips} onRemover={uso.remover} />
     </div>
   )

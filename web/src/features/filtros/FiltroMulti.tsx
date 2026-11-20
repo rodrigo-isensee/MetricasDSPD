@@ -28,7 +28,7 @@ interface Props {
   vazio?: string | undefined
   /** Com ele, a lista sem opções oferece "Tentar de novo" (consulta de opções que falhou). */
   aoTentar?: (() => void) | undefined
-  /** Nova tentativa em andamento: o botão fica (aria-disabled) com "Tentando de novo...". */
+  /** Nova tentativa em andamento: o botão fica (aria-disabled) e a região viva diz "Tentando de novo...". */
   tentando?: boolean | undefined
   /** Nome do que se tenta carregar ("tipos"), para o nome acessível do botão (vários na folha). */
   tentarDe?: string | undefined
@@ -156,7 +156,7 @@ function Lista({
     ? selecionados.filter((s) => !visiveis.some((o) => o.id === s)).length
     : 0
   const sufixo = (genero === 'f' ? 'a' : 'o') + (foraDaBusca === 1 ? '' : 's')
-  const textoFora = `${foraDaBusca} selecionad${sufixo} fora da busca (continua${foraDaBusca === 1 ? '' : 'm'} aplicad${sufixo}).`
+  const textoFora = `${foraDaBusca} selecionad${sufixo} não ${foraDaBusca === 1 ? 'aparece' : 'aparecem'} nesta lista, mas continua${foraDaBusca === 1 ? '' : 'm'} aplicad${sufixo}.`
   const contagem = !termo
     ? ''
     : visiveis.length === 0
@@ -223,10 +223,11 @@ function Lista({
             ref={tentarRef}
             onClick={aoTentar}
             aria-disabled={tentando || undefined}
-            aria-label={`${tentando ? 'Tentando de novo' : 'Tentar de novo'}${tentarDe ? ` carregar ${tentarDe}` : ''}`}
             data-testid={`${id}-tentar`}
           >
-            {tentando ? 'Tentando de novo...' : 'Tentar de novo'}
+            {/* Texto fixo, sem aria-label: o nome acessível é o próprio texto visível (WCAG 2.5.3) e o
+                "Tentando de novo..." é dito uma vez só, pela região viva acima (A1 e A2 da UX). */}
+            {tentarDe ? `Tentar carregar ${tentarDe} de novo` : 'Tentar de novo'}
           </Botao>
         )}
       </fieldset>
@@ -259,9 +260,7 @@ function Lista({
         {anuncio}
       </p>
       {!termo && opcoes.length > 12 && (
-        <p className="mb-1 text-xs text-texto-2" aria-hidden="true">
-          {opcoes.length} opções
-        </p>
+        <p className="mb-1 text-xs text-texto-2">{opcoes.length} opções</p>
       )}
       {foraDaBusca > 0 && (
         <p

@@ -150,13 +150,13 @@ describe('Resumo: filtro Setor no bloco Fluxo (097 L11)', () => {
     expect(within(fluxo).queryByText(/Plataformas.*Marketing|por setor/)).toBeNull()
   })
 
-  it('"Limpar filtros" do Setor volta a "Todos" e tira o parâmetro da URL', async () => {
+  it('"Limpar setores" do Setor volta a "Todos" e tira o parâmetro da URL', async () => {
     const r = renderizarApp('/operacional?setor=plataformas', new FonteSetor())
     const fluxo = await bloco('resumo-fluxo')
     await userEvent.click(
       await within(fluxo).findByRole(
         'button',
-        { name: 'Limpar filtros de Setor do bloco Fluxo' },
+        { name: 'Limpar setores selecionados em Fluxo' },
         { timeout: limiteEspera(8000) },
       ),
     )
