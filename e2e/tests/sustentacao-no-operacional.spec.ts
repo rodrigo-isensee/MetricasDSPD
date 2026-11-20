@@ -129,6 +129,10 @@ test.describe('Sustentação no Operacional: menu, seletor e fontes', () => {
           page.getByTestId(`selos-${c.id}`).getByText(esperado(c.id, visao)),
           `${visao} ${c.id} fonte no cabeçalho`,
         ).toBeVisible()
+        await expect(
+          page.getByTestId(`metrica-${c.id}`).locator('footer').getByText(esperado(c.id, visao)),
+          `${visao} ${c.id} fonte fora do rodapé`,
+        ).toHaveCount(0)
       }
     }
   })

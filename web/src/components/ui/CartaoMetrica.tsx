@@ -291,12 +291,12 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
           </div>
         </div>
         {/* Base e selos na linha do título; a altura só é reservada quando há base (não salta ao carregar), sem faixa vazia.
+            Sem esmaecer ao atualizar: a fonte mantém 4,5:1 (UX A2, K-440).
             Recolhido, ficam a fonte (K-436, sempre o primeiro item), a origem e a calibração: o cartão calmo não pode esconder "sem dado real" (M1). */}
         <div
           className={clsx(
             'mt-1 flex flex-wrap items-center gap-2',
             !recolhido && p.base && 'min-h-6',
-            esmaece,
           )}
           data-testid={`selos-${p.codigo}`}
         >
