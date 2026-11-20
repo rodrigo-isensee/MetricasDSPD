@@ -32,6 +32,8 @@
 - E3.4 (tech-lead): review da correção do CA-20 e do CT-51.
 - E4.1 (ux-designer): padrão para gráfico de barras com muitas categorias (S12 e os demais), com o que a pessoa lê no gráfico e na tabela.
 - E4.2 (react-frontend): S12, a frase de leitura volta a nomear o sistema; inventário dos gráficos de barras com categorias demais para o espaço.
+- E4.3 (tech-lead): review da frase do S12.
+- E4.4 (qa-engineer): QA da frase do S12.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -110,3 +112,6 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 15:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-8.md cdd477d767f499f69e875b1787d57e39a89baf7c15268792f7e19f5fd20f9882
 - 2026-11-20 15:57: E4.1 UX: especificação 111-graficos-muitas-categorias.md (19 CA; causa em Barras.tsx: altura fixa 260 e interval 0; 11 gráficos afetados); G-1 (10 maiores + Outros acima de 12) perguntada ao dono; E4.2 frase do S12 disparada (worktree front-graficos, 852d3f09). F8 com pareceres em 30bceded; K-440 (4d1a50d8) e F8 no remoto; ordem CA-20, K-440, F8. cabecalho-fonte-200 já cai na develop do front (4 falhas) e a F10a dá conflito com a develop depois da F9c: E2.13.
 - 2026-11-20 15:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-9.md 0a90b62514af45f17764cc598de93fd50f9bbd590fd83512878dad0a83c4cd52
+- 2026-11-20 16:03: E4.2 feita (81fa382, sem push): o maior grupo do S12 (165) é de chamados sem sistema (nome vazio no contrato), somado como se fosse um sistema; trim antes da soma, rótulo Sem sistema informado e frase que diz isso; 405 vitest. Contrato aceita sistema vazio: cartão K-460. Portões E4.3 e E4.4.
+- 2026-11-20 16:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-5.md d9844ecfbdb099e370f6fe73f7700b0e9446343fe7f831194026f3f30c34795f
+- 2026-11-20 16:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-5.md 7c07725f77f62e00f81d9314e980108605743c9f7d1005a2c30f6d15a94f7e4f
