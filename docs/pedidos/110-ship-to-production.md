@@ -558,6 +558,12 @@
 - E2.545 (tech-lead): plano do K-146 (eslint 10, @eslint/js 10 e TypeScript 6 e 7), só documento.
 - E2.546 (react-frontend): volta única da F6a (espaço entre atributos, índice Nesta página, link no rodapé, nome acessível da seção, specs que contam a página inteira).
 - E2.547 (tech-lead): review do plano do K-146 (outra instância do tech-lead, não o autor).
+- E2.548 (tech-lead): volta do plano do K-146 (decisão registrada no lugar da pergunta, ordem com o TS 6 sem esperar o jsx-a11y, prova da busca de config).
+- E2.549 (node-backend): K-431 com o teste CA-AP-11 do cliente do worklog (paginasLidas exposto pelo cliente).
+- E2.550 (security-engineer): segurança da troca no teste CA-AP-11 do K-431.
+- E2.551 (tech-lead): delta do review da F6a do K-074.
+- E2.552 (qa-engineer): delta do QA da F6a do K-074.
+- E2.553 (ux-designer): delta da UX da F6a do K-074.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1834,3 +1840,10 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:22: E2.544: correção dos 5 e2e da develop do front aprovada (c8fe2f99; A1 recomendado de concordância na regex); entra no front antes da F6a, que toca o mesmo spec (fila851). CA-7 do Expandir desatualizado no back somado ao cartão K-436.
 - 2026-11-20 03:24: E2.545 plano do K-146: eslint 10 travado na raiz do back e no front pelo eslint-plugin-jsx-a11y 6.10.2 (só até eslint 9); TypeScript 6 só quebra baseUrl em web/tsconfig.app.json; TS 7 travado pelo typescript-eslint (<6.1.0). Decisão técnica do Jarvis (não é de produto, custo ou risco do dono): opção c, sobe só o server para o eslint 10 agora (sem o plugin de acessibilidade), raiz e front esperam o plugin aceitar o eslint 10, sem @eslint/compat; ordem server eslint, TS 6 do back, TS 6 do front. Commit pela fila852.
 - 2026-11-20 03:25: brief selado docs/briefs/110-ship-to-production-tech-lead-170.md 5393d02b137d1ef0fb1e49919049c044e722dd0214c816952144b135f928cf4e
+- 2026-11-20 03:27: Lote A do front (K-177, K-434, barra): pronto caiu só no prettier do spec de axe da T14 (e2e complementares 30 verdes); formatação e novo pronto pela fila853.
+- 2026-11-20 03:29: brief selado docs/briefs/110-ship-to-production-tech-lead-171.md 76a28855b36424f769b4e1c8d87588e6d6c1879c6225b63e420fdd68214492d8
+- 2026-11-20 03:30: brief selado docs/briefs/110-ship-to-production-node-backend-100.md bce4e9ba7c55deb0f2c870c5af9662e48605eebbc0984ed4946a5760177f35a2
+- 2026-11-20 03:31: brief selado docs/briefs/110-ship-to-production-tech-lead-172.md 6127fef0b6f665dae09f8a8f598ee807817c8b80647afdd0b907f739c1a84861
+- 2026-11-20 03:31: brief selado docs/briefs/110-ship-to-production-qa-engineer-95.md 4877dbfc85e3bb7fbfa5be11c56b50f33f0f7a7a6268b4aafb4e842fbbc8a432
+- 2026-11-20 03:31: brief selado docs/briefs/110-ship-to-production-ux-designer-31.md dc0a1c0537eae1f656ca7f91d24fcbb13df80610534298f243f2b9e7c9723012
+- 2026-11-20 03:32: Lote do back K-432 (com K-088) e K-431: pg 377 verde, pronto caiu no teste CA-AP-11 (o cliente do worklog agora expõe paginasLidas, do K-431); correção E2.549 no K-431 (o K-433, que contém o K-431, traz depois). Plano do K-146 reprovado (pergunta já decidida, ordem do TS 6), volta E2.548. F6a volta em 8f429234, deltas E2.551 a E2.553. Lote A do front com o prettier do spec da T14 corrigido (1389c89), pronto relançado.
