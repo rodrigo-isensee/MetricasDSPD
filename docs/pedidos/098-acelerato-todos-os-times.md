@@ -57,6 +57,8 @@
 - E1.42 (qa-engineer): QA do B1 (o A7 da 0042 do T8 já resolvido pela develop).
 - E1.43 (tech-lead): delta do review do B1 sobre o SQL de implantação da 0045.
 - E1.44 (node-backend): K-439, teste estático que exige o SQL de implantação de cada migração.
+- E1.45 (tech-lead): review do K-439.
+- E1.46 (qa-engineer): QA do K-439.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -178,3 +180,6 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-20 07:28: B1 com parecer commitado (a5f8a5ff) e MR !80 aberto para a develop (squash), não mesclado: entra no primeiro lote do back depois do corte da 0.4.0 (fila870). CI do sha sem pipeline (P-110-42).
 - 2026-11-20 09:56: K-439 (melhoria vista da E1.43) começa na branch fix/098-k439-sql-por-migracao, empilhada no B1 aprovado (a5f8a5ff); E1.44.
 - 2026-11-20 09:56: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-20.md edd25faab7091fd6e0296cf748dd945562d86a64581a9d80e8cb4bf2ec0144f5
+- 2026-11-20 09:58: E1.44 K-439 feito: describe SQL de implantação em migracoes.estatico.test.ts (deploy/sql por migração, consolidado com todas, mapa de exceções vazio; 26/26; mutante de renomear 0042 cai). Commit pela fila935; review E1.45 e QA E1.46.
+- 2026-11-20 09:59: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-10.md 7e7a4f2bb7b544365d72412c25e7751af0d88cfff996dbd8b9831d50d60d56e1
+- 2026-11-20 09:59: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-9.md 544356ba6f1345a6f784e27908ff317437a5e3b73538fbbb33e4f0da08a35bcc

@@ -643,6 +643,9 @@
 - E2.630 (react-frontend): K-440, recomendados do K-436.
 - E2.631 (react-frontend): K-448, anúncio do Ocultar repetido pelo leitor de tela.
 - E2.632 (security-engineer): nome de pessoa no Apontamento quando a rede não está definida (rotas.ts:78).
+- E2.633 (software-architect): consulta só leitura de contagens para as táticas e estratégicas (comando de pod para o dono).
+- E2.634 (tech-lead): review do K-448.
+- E2.635 (qa-engineer): QA do K-448.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2092,3 +2095,8 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:56: brief selado docs/briefs/110-ship-to-production-react-frontend-81.md 6fbb06ece6fa123aade11dd8ad5938410843aa02546c2554b8512b9a5de72cf0
 - 2026-11-20 09:57: E2.628 feito: 7 fragmentos de changelog (23 válidos). Commits da 0.4.0 (parecer, fragmentos, versão no topo), pronto, pg, MR, junção do changelog, publicação dos pacotes, promoção e PR de release pela fila934. Achado da E2.628: rotas.ts:78 do Apontamento mostra o nome com rede indefinida (A2 do apontamento-nomes talvez pendente); E2.632 à segurança. F6a no lote do front (!46; pronto rc 0, e2e 70). E2.625 review da F7b aprovado (A1 recomendado: prop fixos sem uso e comentário). E1.44 K-439 disparado.
 - 2026-11-20 09:57: brief selado docs/briefs/110-ship-to-production-security-engineer-42.md 54dff54f4498f992a18c234f134d21f61ac97c4f823dcc1411bc3124bc39f9c5
+- 2026-11-20 09:59: E2.624 diagnóstico das 14 táticas e estratégicas (scratchpad 110-taticas-estrategicas.md): T7 e E5 só código (fora do mapa real apesar do dado; melhoria vista: review de métrica real confere o mapa); E1, E9 e E4 código mais regra do dono; T5, T12, E2 e E7 dependem de campos do quadro; T13, T14, E6, E8 e E3 de coleta nova com segurança; 12 perguntas ao dono (Q-1 a Q-12) e ordem de ataque em 11 passos. Passo 1 (T7, E5, EI_FL2 no mapa real) espera a 0.4.0 entrar, porque mexe no origem.ts; passo 2 (contagens) E2.633. PERGUNTA AO DONO Q-1 feita (diagnóstico dos campos 41, 50 e etiquetas SISTEMA pelo time com parecer de segurança, recomendação A).
+- 2026-11-20 10:00: brief selado docs/briefs/110-ship-to-production-software-architect-32.md 2c809a5b85beb44e53653d01b8e164d1d8b7b74dbebc6db2b065ae3aef0a93c3
+- 2026-11-20 10:00: 0.4.0 commitada na fix/110-visao-geral-real (9a24c7e3 parecer, 10b33ac3 fragmentos, f09dea4b versão no topo; fila934); pronto e pg em curso. E2.631 K-448 feito em c872736 (setAnuncio vazio no mostrarNoLugar; teste novo; preferencias 63). Push pela fila936; E2.634 e E2.635.
+- 2026-11-20 10:00: brief selado docs/briefs/110-ship-to-production-tech-lead-197.md 64110c3a7bb8f70c5ba11bde44a21d4f32bc55ebd6348d5f13f59193b6e715fc
+- 2026-11-20 10:00: brief selado docs/briefs/110-ship-to-production-qa-engineer-109.md 5ed12622e66bc2f049239ec844624b574ed049ad28ab9e1b65112e306e132d8e
