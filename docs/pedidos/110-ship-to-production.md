@@ -434,6 +434,12 @@
 - E2.421 (react-frontend): volta da revisão de UX do lote 2 no front (textos do leitor de tela autoexplicativos, A1 a A6).
 - E2.422 (tech-lead): review do K-128 no front.
 - E2.423 (qa-engineer): QA do K-128 no front.
+- E2.424 (react-frontend): texto do leitor de tela do filtro Setor do Resumo igual ao do Equipe (sem a palavra bloco).
+- E2.425 (tech-lead): delta do review do lote 4 no front (prettier no e2e, lock e README).
+- E2.426 (tech-lead): review do K-088 (fronteira do coletor no lint).
+- E2.427 (security-engineer): segurança do K-088 (fronteira do coletor no lint).
+- E2.428 (qa-engineer): QA do K-088 (fronteira do coletor no lint).
+- E2.429 (tech-lead): review do K-203 e do K-104 (plano 063, ADR 0025 e CAs da R-1).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1538,3 +1544,13 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 00:03: E8 do front mesclado (!28, develop do front 9733445; pronto e e2e rc 0); promoção e publicação em curso. E2.416 K-203 e K-104 feitos sem commit (A1, A2 corrigidos; A3: ADR 0025 segue proposta porque os itens 4 e 11 descrevem controles que o código não tem; K-104 obsoleto, CAs já na especificação). D-6 decidida pelo time (técnica, não afrouxa controle): opção b, cartão ao node-backend para o teto de páginas do worklog e a contagem em ctl_coleta_contagem; o texto da ADR não é afrouxado. E2.421 parou no install (EROFS do store do pnpm no sandbox); fila765 instala pelo assistente e o mesmo brief volta a um agente novo. Briefs novos bloqueados: forge-check 0.47.9 atrás da 0.47.10 (forge atualizar, com o dono).
 - 2026-11-20 00:03: E2.417 K-371: parecer de devops recomenda apagar .githooks/pre-push.local (prettier --check . reprovaria 2408 arquivos; eslint e tsc duplicam o pre-push; bloqueio da main intacto); diff pronto em docs/devops/110-k371-prepush.md; aplicar é do dono (arquivo em vigor). Melhoria ao Forge: o rapido gerado roda prettier --check . na raiz e ignora o format:check do projeto (cartão de contribuição).
 - 2026-11-20 00:04: E2.418 K-088 feito (fronteira de import do coletor fechada no lint: import relativo profundo, seed, migrations, scripts, import calculado, createRequire, eslint-disable em .js; 24 casos de teste, 20 caem na config antiga; eslint do server rc 0). O brief descrevia o item errado (campo de pessoa); o autor seguiu o B-2 da ADR 0020, correto. Commit fila768; portões de review, segurança e QA depois do forge atualizar. Lote 4 do front com a volta em b8a1f635 (lock bate, rc 0); bl7-fichas em f3054fe6 (docs:check rc 0); K-371 em 54ca380a; E2.421 redisparado com node_modules.
+- 2026-11-20 00:05: Lote 6 do backlog na develop do back (!69, develop 6696b337; docs:check e prettier rc 0); K-301, K-137, K-125 e K-331 entregues, vão na próxima promoção do back.
+- 2026-11-20 00:10: brief selado docs/briefs/110-ship-to-production-tech-lead-125.md 2cc7a0df4b28461f881096cf8ebeb709126a201e78769bc74baaccc97bd2fe19
+- 2026-11-20 00:10: brief selado docs/briefs/110-ship-to-production-qa-engineer-70.md 3de9af0098c1c3e0eb4731d6c4a029c34f9845f0fc47215ecf56130bdf7f21bd
+- 2026-11-20 00:10: brief selado docs/briefs/110-ship-to-production-react-frontend-48.md 6f6a4e3db007519c40ba06a59a9b2dfa08b4c830326082fa2df375e05330fa1c
+- 2026-11-20 00:11: brief selado docs/briefs/110-ship-to-production-tech-lead-126.md e6182f8d4497ac15e1a075d10b65cde333c21e3494db571374be241ff2523110
+- 2026-11-20 00:11: brief selado docs/briefs/110-ship-to-production-tech-lead-127.md e8dc8fa9ae795012db8056544f4d97df3e2a1af7652ba24e33856ab4bf1cbf78
+- 2026-11-20 00:11: brief selado docs/briefs/110-ship-to-production-security-engineer-32.md 1225534a8f4dcc28d47dabbe16bd123818c3cd6309fbbf7b6738b106356b31b9
+- 2026-11-20 00:11: brief selado docs/briefs/110-ship-to-production-qa-engineer-71.md 42bca101180110d00a1cb2e0ae340cab87fdbe6f7421e67657f79fed81194cd1
+- 2026-11-20 00:11: brief selado docs/briefs/110-ship-to-production-tech-lead-128.md 922da1776a3542dc0a3dbca4fa7f64c04e826edc0c7b06a84b9e35399602a92e
+- 2026-11-20 00:12: Forge 0.47.10 instalado pelo assistente; a sessão usa o forge-check da 0.47.10 direto até o reload. E8 do front no ar na homologação (pipeline 192439, 00:07). Lote 2 do front com a volta de UX em 4b50b0d3. Disparados: E2.422 e E2.423 (K-128), E2.424 (texto do Setor), E2.425 (delta do lote 4), E2.426 a E2.428 (K-088 review, segurança, QA), E2.429 (K-203 e K-104).
