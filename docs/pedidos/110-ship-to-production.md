@@ -574,6 +574,7 @@
 - E2.561 (ux-designer): revisão de UX do K-436 no front.
 - E2.562 (react-frontend): lint do teste da cobertura do K-177 (taticas.test.tsx:663, sem o ?? desnecessário).
 - E2.563 (tech-lead): K-437, docs:gerar mantém a data de Revisão quando o conteúdo da página não muda.
+- E2.564 (qa-engineer): K-438, SIS-CONS-04 do intensivo-sistemico expande O2, E3 e T9 antes de comparar com a Visão geral.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1882,3 +1883,4 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:19: K-436 aprovado em review (E2.559), QA (E2.560: ui 148/148, specs 11 e 40 verdes, mutante derruba 6, axe 12/12) e UX (E2.561) no head b3761425; recomendados no cartão K-440. Commit dos pareceres pela fila872; merge na fila do front depois do lote C e do F6a.
 - 2026-11-20 07:19: brief selado docs/briefs/110-ship-to-production-tech-lead-175.md 238af3261c45f39f2fbee93f6f0dc479ca2d8d0f20958d38987c4d3318bcb01d
 - 2026-11-20 07:21: E2.563 K-437 fechado como não defeito: o gerador já mantém a data quando o bloco não muda (blocos.ts:46, testes blocos.test.ts:32/35 e gerador.test.ts:60/69, mutante derruba 2; docs:gerar 0 páginas; pacote 102/102). vazio: não verificável (a ref é a base); branch fix/110-k437-data-gerador sem commit, sem PR, fica até a limpeza. Melhoria vista: cartão técnico de achado traz a reprodução antes de virar código.
+- 2026-11-20 07:23: brief selado docs/briefs/110-ship-to-production-qa-engineer-97.md 2ad5f749e19e6a1613b0ad1949bb1583d2a59c78aa0fc3a0450334b5e1be1a5b
