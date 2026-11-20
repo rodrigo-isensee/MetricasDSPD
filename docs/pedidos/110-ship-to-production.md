@@ -596,6 +596,7 @@
 - E2.583 (node-backend): K-433 com a develop nova, resolver os conflitos do merge (http.ts, lotes.ts, 2 testes e o parecer do K-431).
 - E2.584 (tech-lead): delta do review da F9a depois da volta única.
 - E2.585 (ux-designer): delta da revisão de UX da F9a depois da volta única.
+- E2.586 (tech-lead): delta do review do K-433 sobre a resolução do conflito com a develop.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1957,3 +1958,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:29: brief selado docs/briefs/110-ship-to-production-ux-designer-35.md 1e7374f63ea1466e2d7bc014b1a00a567be7357a5e3edf3ca701e92b5d3811aa
 - 2026-11-20 08:31: Lote B do front na develop (20efb8e): resumo-2 !39 (cc8e0f16), F1a !40, F7a !41; pronto rc 0 e e2e complementares 30 verdes (fila889). Seguem promoção e publicação. E2.583 feito: conflitos do K-433 resolvidos mantendo o K-433 (página conta só depois de validada), cobertura 100% (3022); commit e checagens pela fila898, delta do review a seguir. E2.585 UX da F9a aprovado no delta; E2.584 em curso.
 - 2026-11-20 08:32: E2.584 delta do review da F9a aprovado (A1 resolvido; A2 recomendado = cartão K-443: links em frase em LegendaPercentis, Calibracao, LegendaPrevisao e SemDadosDaFonte, nos cartões dos painéis). F9a aprovada nos três portões no head 736f49fb; pareceres e fila do front pela fila899.
+- 2026-11-20 08:32: K-433 merge da develop commitado (6550dd56, diff --check rc 0; fila898); pronto e pg em curso; delta E2.586.
+- 2026-11-20 08:32: brief selado docs/briefs/110-ship-to-production-tech-lead-183.md 19ceb6e90751cd6743278c72461daa093ffb61f177e698b6ff35c8f5f7e54566
