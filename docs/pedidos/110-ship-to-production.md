@@ -611,6 +611,9 @@
 - E2.598 (ux-designer): delta da revisão de UX da F2 depois da volta única.
 - E2.599 (react-frontend): segunda volta da F2, o Desfazer restaura o padrão e a visita de antes do Ocultar.
 - E2.600 (node-backend): Visão geral real com a develop nova, regenerar a página VISAO_GERAL.md em conflito.
+- E2.601 (ux-designer): K-446, decidir o aviso Desfazer com cronômetro e os Mostrar sem rótulo de visita.
+- E2.602 (tech-lead): delta do review da F2 depois da segunda volta.
+- E2.603 (qa-engineer): QA da F2 depois das duas voltas.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1999,3 +2002,7 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:04: Volta do terceiro religamento (09:03; disco não compactado, o WSL pede --allow-unsafe e o assistente não usou). QA E2.597 da F2 interrompido sem parecer final: refeito depois da segunda volta. Filas do front relançadas pelo assistente. Merge da develop na fix/110-visao-geral-real com conflito só em VISAO_GERAL.md (fila910). E2.599 e E2.600 em paralelo; scripts do Jarvis recriados no scratchpad.
 - 2026-11-20 09:04: brief selado docs/briefs/110-ship-to-production-react-frontend-76.md 38812f8c3fcc53023dc589f88451d738b509f82dbba249366b0a18a01066f8ca
 - 2026-11-20 09:04: brief selado docs/briefs/110-ship-to-production-node-backend-104.md 653ab840d7f5fc3eec791c37860773ade739d1301794804544929c709506b414
+- 2026-11-20 09:09: E2.599 feito: F2 em b3fae28 (Aviso guarda salvosAntes e visitaAntes; Desfazer restaura os dois; teste da sequência do A4; tmp-qa-e2597 apagado; vitest 206 e e2e 20). Push pela fila912; E2.602 e E2.603 em paralelo. E2.601 K-446 ao UX (worktree k446-desfazer, fila911).
+- 2026-11-20 09:09: brief selado docs/briefs/110-ship-to-production-tech-lead-188.md 03885b373706bf06cec592883b243c817a7a0d447ace5c5692eeeab295a22e9f
+- 2026-11-20 09:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-102.md d0a7dc1e43eddb9e935dd40d13a08531c446ffb38a626ae29041a6567037b09e
+- 2026-11-20 09:10: brief selado docs/briefs/110-ship-to-production-ux-designer-40.md dc19ad326fdc7fb02510a132fd0495c6384a448e140a8f415207f429a27eb06d
