@@ -2,11 +2,13 @@ import {
   createContext,
   useCallback,
   useContext,
+  useId,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react'
+import { Icone } from './Icone'
 
 export interface FiltroAtivo {
   /** Chave do filtro (equipe, tipo, sistema, periodo, prioridade). */
@@ -118,5 +120,78 @@ export function useContextoPainel(): ContextoPainelValor {
       reportarAtualizando: () => undefined,
       anunciar: () => undefined,
     }
+  )
+}
+
+export interface ItemAviso {
+  id: string
+  /** O que o aviso trata, em poucas palavras ("calibração do BusinessMap"); entra no rótulo do botão. */
+  resumo: string
+  /** O aviso inteiro (faixa de calibração): vai dentro do grupo recolhível. */
+  conteudo: ReactNode
+}
+
+const CLASSE_BOTAO_GRUPO =
+  'alvo inline-flex w-fit items-center gap-1 rounded-md border border-acento bg-acento-fundo px-2 py-1 text-sm font-semibold text-acento'
+
+/**
+ * Avisos de contexto do cabeçalho agrupados em "N avisos sobre estes dados: calibração do BusinessMap e do Acelerato"
+ * (F7b). Só o que `itens` traz entra aqui (a calibração de cada fonte); "Dados fictícios", falha de coleta e
+ * "consolidado de N equipes" são desenhados fora do grupo e nunca recolhem. Com um só aviso a faixa aparece direto,
+ * sem botão (recolher um item custaria um clique sem ganho). Com dois ou mais, recolhido o conteúdo fica no DOM com
+ * `hidden`: sai da árvore de acessibilidade e só aparece depois de abrir (Enter/Espaço no botão). `carregando` reserva a
+ * altura do botão enquanto o estado das fontes não chegou, para o grupo não empurrar o conteúdo ao aparecer (ADR 0003).
+ */
+export function GrupoAvisos({
+  itens,
+  carregando = false,
+}: {
+  itens: readonly ItemAviso[]
+  carregando?: boolean
+}) {
+  const [aberto, setAberto] = useState(false)
+  const idRegiao = useId()
+  const n = itens.length
+  if (n === 0) {
+    return carregando ? (
+      <div
+        aria-hidden="true"
+        className={`${CLASSE_BOTAO_GRUPO} invisible`}
+        data-testid="grupo-avisos-reserva"
+      >
+        <Icone nome="info" className="size-3.5" />
+        <span>Avisos sobre estes dados</span>
+      </div>
+    ) : null
+  }
+  if (itens.length === 1) {
+    return (
+      <div className="flex flex-col gap-2" data-testid="grupo-avisos">
+        {itens.map((i) => (
+          <div key={i.id}>{i.conteudo}</div>
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div className="flex flex-col gap-2" data-testid="grupo-avisos">
+      <button
+        type="button"
+        className={CLASSE_BOTAO_GRUPO}
+        aria-expanded={aberto}
+        aria-controls={idRegiao}
+        onClick={() => setAberto((a) => !a)}
+        data-testid="grupo-avisos-botao"
+      >
+        <Icone nome="info" className="size-3.5" />
+        {`${n} avisos sobre estes dados: ${itens.map((i) => i.resumo).join(' e ')}`}
+        <Icone nome="chevron" className={`size-3.5${aberto ? ' rotate-180' : ''}`} />
+      </button>
+      <div id={idRegiao} hidden={!aberto} className="flex flex-col gap-2">
+        {itens.map((i) => (
+          <div key={i.id}>{i.conteudo}</div>
+        ))}
+      </div>
+    </div>
   )
 }

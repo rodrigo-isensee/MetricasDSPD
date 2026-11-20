@@ -16,7 +16,7 @@ import {
   type ItemAtencao,
 } from '@/components/ui'
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
-import { FaixaCalibracaoFonte } from '@/features/coleta/CalibracaoDasFontes'
+import { AvisosDeContextoFontes } from '@/features/coleta/CalibracaoDasFontes'
 import { FrescorFonte } from '@/features/coleta/FrescorFonte'
 import { BotaoExportar } from '@/features/exportar'
 import {
@@ -250,12 +250,7 @@ export default function VisaoGeralPage() {
         <BotaoExportar base="visao-geral" />
         <BotaoExportar base="personalizada" />
       </div>
-      {pronta && (
-        <>
-          <FaixaCalibracaoFonte dominio="businessmap" />
-          <FaixaCalibracaoFonte dominio="acelerato" />
-        </>
-      )}
+      {pronta && <AvisosDeContextoFontes dominios={['businessmap', 'acelerato']} />}
       {d && (
         <div className="flex flex-wrap items-center gap-2" data-testid="origem-visao-geral">
           <SeloOrigem origem={origemVisaoGeral} />

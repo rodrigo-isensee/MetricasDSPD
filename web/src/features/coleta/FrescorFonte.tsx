@@ -25,7 +25,7 @@ const TEXTO_FALHA_RESERVA =
   'Coleta falhou em 00/00/0000 00:00. Mostrando dados de 00/00/0000 00:00.'
 
 /**
- * Frescor de UMA fonte no cabeçalho do painel: "Atualizado em", selo, "Entenda" e, em falha, o aviso
+ * Frescor de UMA fonte no cabeçalho do painel: "Atualizado em", selo, "Detalhes da coleta" e, em falha, o aviso
  * de que os dados anteriores continuam na tela (CA-01, CA-03, CA-09). Nunca soma as duas fontes.
  */
 export function FrescorFonte({ dominio, comNome = false, reservarFalha = false }: Props) {
@@ -39,7 +39,7 @@ export function FrescorFonte({ dominio, comNome = false, reservarFalha = false }
       aria-busy={q.isPending || undefined}
     >
       {q.isPending && (
-        // Reserva a altura da linha pronta (texto, selo, "Entenda"): a linha invisível quebra como a real (IR-001).
+        // Reserva a altura da linha pronta (texto, selo, "Detalhes da coleta"): a linha invisível quebra como a real (IR-001).
         <div className="relative">
           <p role="status" className="absolute inset-x-0 top-0 text-texto-2">
             {comNome ? `${nome}: ` : ''}Verificando a coleta…
@@ -48,7 +48,7 @@ export function FrescorFonte({ dominio, comNome = false, reservarFalha = false }
             {comNome && <span className="font-semibold">{nome}:</span>}
             <span>Atualizado em 00/00/0000 00:00</span>
             <SeloFrescor selo="atual" />
-            <span className="alvo">Entenda</span>
+            <span className="alvo">Detalhes da coleta (página Dados)</span>
           </p>
         </div>
       )}
@@ -82,9 +82,9 @@ export function FrescorFonte({ dominio, comNome = false, reservarFalha = false }
             <Link
               to={`${ROTA_DADOS}?fonte=${SIGLA_FONTE[dominio]}`}
               className="alvo text-acento underline"
-              aria-label={`Entenda a coleta do ${nome}`}
+              aria-label={`Detalhes da coleta (página Dados): ${nome}`}
             >
-              Entenda
+              Detalhes da coleta (página Dados)
             </Link>
           </p>
           {e.selo === 'falha' && e.ultimaTentativa && (

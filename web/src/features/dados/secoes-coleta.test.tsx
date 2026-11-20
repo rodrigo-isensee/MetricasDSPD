@@ -60,6 +60,7 @@ describe('/dados: Última coleta, Contagens e Janela de calibração (cenário p
 
   it('"Saiba mais" da faixa de calibração leva à janela, com o foco na seção', async () => {
     renderizarApp('/sustentacao')
+    // Com uma só fonte em calibração a faixa aparece direto (F7b), sem grupo para abrir.
     await userEvent.click(
       await screen.findByRole('link', { name: 'Saiba mais sobre o período de ajuste' }),
     )
