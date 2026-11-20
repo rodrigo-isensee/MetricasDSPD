@@ -634,6 +634,7 @@
 - E2.621 (react-frontend): F7b do K-074, avisos de contexto agrupados e Entenda vira Detalhes da coleta.
 - E2.622 (node-backend): Visão geral real, teste de origem do pacote contratos com o VISAO_GERAL.
 - E2.623 (tech-lead): 0.4.0, revisar os ajustes de teste da Visão geral real e preparar a troca de versão.
+- E2.624 (software-architect): diagnóstico das táticas e estratégicas sem dado real (T5, T7, T12, T13, T14 e E1 a E9): o que falta para cada uma e o que é decisão do dono.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2070,3 +2071,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:46: brief selado docs/briefs/110-ship-to-production-node-backend-108.md 3b0c0083bd3aa27daed27be878d7a4d95b962e6e8f4b65e2a9a96b72310f3260
 - 2026-11-20 09:47: E2.622 feito: origem.test.ts com o VISAO_GERAL (única diferença; contratos 241/241, 100%). Commit pela fila930, sem pronto ainda. E2.623 tech-lead revisa os dois ajustes de teste e prepara a troca para 0.4.0 na mesma árvore; depois um pronto e uma pg só.
 - 2026-11-20 09:47: brief selado docs/briefs/110-ship-to-production-tech-lead-194.md 1a06d8e7ad23e8783f9728571be5f6c6afb151f71921899eddad5bb3167387da
+- 2026-11-20 09:52: Dono perguntou pelo backlog antigo das táticas e estratégicas. Hoje (origem.ts na Visão geral real): táticas com dado real T1, T2, T3, T4, T6, T8, T9, T10, T11 e T15; sem dado T5, T7, T12, T13 e T14; estratégicas E1 a E9 todas sem dado (fonte real ainda não definida). E2.624 ao arquiteto: diagnóstico por métrica. E2.621 F7b feita em a1dfea8 (GrupoAvisos; calibração alcançável; fictícios, falha de coleta e consolidado não recolhem; Detalhes da coleta; e2e 6/6); push e portões a seguir.
+- 2026-11-20 09:52: brief selado docs/briefs/110-ship-to-production-software-architect-31.md 8e8d603eff97055b9c8eace672ac2856a69d2e072c2c070c4f43212c4b0d0804
