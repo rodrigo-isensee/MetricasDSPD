@@ -477,6 +477,11 @@
 - E2.464 (qa-engineer): delta do QA do K-431.
 - E2.465 (react-frontend): K-177 na tela da T14 (leitura sem contar ocultos, nota da ordem, linha oculta explicada ao leitor de tela, testes de todos ocultos e axe).
 - E2.466 (software-architect): teto F8 da ADR 0003 (130 KB) contra o size.mjs do front (135 KB).
+- E2.467 (react-frontend): K-434 no front, primeira parte (teste da classe da região do K-300 e comentário do nucleoMock).
+- E2.468 (node-backend): K-433, sobras do K-431 (envelope inválido no get e comentários do http.ts).
+- E2.469 (tech-lead): review do K-177 na tela da T14.
+- E2.470 (qa-engineer): QA do K-177 na tela da T14, com o caso de axe com projeto oculto no e2e.
+- E2.471 (ux-designer): revisão de UX do K-177 na tela da T14.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1640,3 +1645,9 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 00:58: E2.466 teto F8: sem divergência; a develop já tem F8 < 135 KB pela decisão do dono P-110-32 = B (18/11 19:38); a premissa do brief (130 KB) vinha da cópia atrasada da branch do quadro. Linha de leitura descartada (fila793), branch docs/110-adr0003-f8 sem MR.
 - 2026-11-20 00:59: Fichas T11 e T14 na develop do back (!73, 9e311de0; docs:check e prettier rc 0), K-139, K-129 e K-177 M-1 entregues. Front: lote 2 (!30), K-128 (!31) e lote 4 (!32) na develop do front 59ac30a (pronto e e2e rc 0); promoção e publicação em curso.
 - 2026-11-20 01:01: K-431 aprovado nos três deltas (0089d679); A4 e A5 do review (envelope inválido no get e comentário do tetoPaginas) viram cartão depois do merge. Fila do back antes da 0.4.0, sem promoção: lote 3, K-215, K-088 e K-431 (fila794).
+- 2026-11-20 01:04: brief selado docs/briefs/110-ship-to-production-react-frontend-55.md 24e08048360f87c370f45acc7549a91ba5923d716060b15996d9a59124e7563f
+- 2026-11-20 01:04: brief selado docs/briefs/110-ship-to-production-tech-lead-143.md 3e7660672eb38a3cc0a3b050b7df5a1c9da8e8ce42ad0c53a6c74bd84f893c1a
+- 2026-11-20 01:04: brief selado docs/briefs/110-ship-to-production-qa-engineer-78.md a4f4423d4d96fdd599978efbbef6cbeb1c259109df38e4008b5b026a7ed91c5c
+- 2026-11-20 01:05: brief selado docs/briefs/110-ship-to-production-ux-designer-20.md fb910aac30fd7c6039f9d5228e7d299606c20bca1ecb8cc5338f99051f119d0e
+- 2026-11-20 01:06: brief selado docs/briefs/110-ship-to-production-qa-engineer-80.md 8b3bfc5bbe5632b495138591bb44f46f866ad8fc763b892455ea46245a47a081
+- 2026-11-20 01:06: Front no ar na homologação às 01:03 (pipeline 192441): lote 2 (acessibilidade dos filtros), K-128 e lote 4; conferência do código no ar pedida (fila798). Resumo-2 em conflito com o lote 4 nos specs e2e (prettier), merge deixado na árvore para um agente (fila799); K-127 segue sozinho. K-177: UX aprovada com A1 a A6 de texto (aviso some com todos ocultos é o certo; CA-52 não existe na ficha); review E2.469 e QA E2.470 em curso. K-434 primeira parte feita (fila800). K-433 com base corrigida (a226ec7e).
