@@ -719,6 +719,8 @@
 - E2.706 (tech-lead): delta do review da F9c, asserção do aviso.
 - E2.707 (react-frontend): F5, anúncio do Desfazer limpo, sumiço anunciado e seção só limpa se mudar.
 - E2.708 (tech-lead): delta do review da F2, teste do MarcadorOculto.
+- E2.709 (tech-lead): delta do review da F5, anúncio do Desfazer.
+- E2.710 (ux-designer): delta da revisão de UX da F5, anúncio do Desfazer.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2325,3 +2327,6 @@ DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Obj
 - 2026-11-20 12:08: E2.689 feita: MarcadorOculto.test.tsx com 4 testes (ffa235a, no remoto pela fila980); cobertura do web 100% de ramos (6149/6149) com 2 workers; a linha 36 é alcançável (prefs null fora de painel). Lote K-436 + F2 volta à fila depois do F9a + F9b. Delta do review E2.708.
 - 2026-11-20 12:08: brief selado docs/briefs/110-ship-to-production-tech-lead-217.md 0ced183116f0f5feb7a18518512dd07cb6b0e0fbe69bd1e19a3421b856cc6bea
 - 2026-11-20 12:10: E2.708 delta do review da F2 aprovado em ffa235a (4 testes cobrem os dois lados das linhas 6 e 36 sozinhos; A7 recomendado, as unknown as sem comentário em MarcadorOculto.test.tsx:26, vai ao K-445 da F2b). Pareceres da F2 commitados pela fila981 antes do lote.
+- 2026-11-20 12:13: fila981: pareceres da F2 em 2d935822. E2.707 feita (4d47468, no remoto pela fila982): anúncio limpo no Restaurar, sumiço anunciado, definirSecaoAberta só limpa se mudar; vitest de preferencias 75. Deltas E2.709 e E2.710; QA da F5 no head final depois da 0.4.0.
+- 2026-11-20 12:13: brief selado docs/briefs/110-ship-to-production-ux-designer-58.md be6f28574af34086ba242d41363f522291c88c98a59a491bbaa984e2f9f5e80c
+- 2026-11-20 12:13: brief selado docs/briefs/110-ship-to-production-tech-lead-218.md 49373b8a91c2fbaaa3a9da25a9da08bdac33a6d32a213265bf0108aff0067c68
