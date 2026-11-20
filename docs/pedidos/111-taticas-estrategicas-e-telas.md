@@ -290,3 +290,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:19: E2.17 review do merge da develop na F5 aprovado (2ed2dda; resolução igual a um dos lados em cada arquivo). OK pela fila1059. Delta do review E1.21 e QA E1.19 do L4 disparados no 8120fdbe.
 - 2026-11-20 19:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-12.md cbe76f54b75c09454bf79816b2c4098144835bbc922c122b512fad2c52ccdae0
 - 2026-11-20 19:22: E1.21 delta do review do L4 aprovado em 8120fdbe (os 2 mutantes caem); A2 recomendado (data da versão de critério). Espera o QA E1.19. E1.22 L5 disparada na te-l5.
+- 2026-11-20 19:27: E1.19 QA do L4 aprovado em 8120fdbe (metricas 1545, server 3024; mutante menor ou igual morto; fronteiras de mesma ordem e volta dupla sondadas). L4 aprovado: pareceres e lote na cadeia do back depois do L1 a L3 (fila1061).
