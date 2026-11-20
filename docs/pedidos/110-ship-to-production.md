@@ -587,6 +587,7 @@
 - E2.574 (devops-engineer): volta do K-442, comando do resumo ao DevOps no pacote e2e (A6) e aviso antes de qualquer cobrança (A7).
 - E2.575 (tech-lead): delta do review do K-435 depois da volta E2.574.
 - E2.576 (react-frontend): cobertura dos 2 ramos do resumo-2 em modelo.ts:129 e :159 (lote B do front).
+- E2.577 (react-frontend): typecheck do teste novo do resumo-2 (modelo.test.ts:102 e :104, TS18048).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1928,3 +1929,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 07:53: brief selado docs/briefs/110-ship-to-production-react-frontend-70.md cfdea95a1ec5c01758359639cb2a04a5bcc1f8bed10e97411f68b0f22a05614f
 - 2026-11-20 07:55: E2.575 delta final do K-435 aprovado (A6 e A7 resolvidos; o --shard chega ao Playwright pelo pnpm --filter, conferido no código do pnpm 10.34.6). Parecer e merge do MR !81 pela fila886. Texto da seção 6 entregue ao dono para levar ao DevOps da Unifique. K-431 parecer commitado (c69734d2, fila884).
 - 2026-11-20 07:55: E2.576 feito: resumo-2 em 247314d (só modelo.test.ts; ramos de modelo.ts 100%, pasta resumo 116/116). Push e lote B refeito pela fila887.
+- 2026-11-20 08:07: Lote back K-432 (com K-088, 4cc7318f) + K-431 (4d78cedd) verde: pronto rc 0 (branches 100%), pg 377/377 (fila882); merge liberado com o K-431 em c69734d2 (só o parecer) pela fila888, depois o !81 e o K-433. Lote B do front refeito caiu no typecheck do teste novo do E2.576 (modelo.test.ts:102/104, TS18048; e2e 30 verdes); E2.577 corrige. ERRO-JARVIS: o brief do E2.576 não pediu typecheck; daqui em diante, brief de teste do front pede typecheck, eslint e prettier no arquivo. E2.573 conciliação do quadro feita: 110 cartões para Pronto com evidência na Obs.; lista do que falta em 4 grupos (A 16, B 30, C 16, D 53).
+- 2026-11-20 08:08: brief selado docs/briefs/110-ship-to-production-react-frontend-71.md af310e36899d6062bc92f93138b466c1674f1251ac94972dabaf3540b6932c3a
