@@ -35,6 +35,8 @@
 - E1.21 (tech-lead): delta do review do L4.
 - E1.22 (node-backend): lote L5, E4 com manter e evoluir pelas fatias do T3 (Q-9, Q-13 C, Q-13b).
 - E1.23 (node-backend): lote L6, E6 com a data do compromisso pela coluna Comprometido (Q-10 refeita, Q-16).
+- E1.24 (tech-lead): review do L5.
+- E1.25 (qa-engineer): QA do L5.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -294,3 +296,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:27: E1.19 QA do L4 aprovado em 8120fdbe (metricas 1545, server 3024; mutante menor ou igual morto; fronteiras de mesma ordem e volta dupla sondadas). L4 aprovado: pareceres e lote na cadeia do back depois do L1 a L3 (fila1061).
 - 2026-11-20 19:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-13.md b066f6e5144fcd57f535c5e158af9b4baee6876d4748c1e37baab022f4c2a2e2
 - 2026-11-20 19:28: fila1060: worktree te-l6 (feature/111-te-l6, 8120fdbe). E1.23 L6 disparada, em paralelo ao L5.
+- 2026-11-20 19:34: E1.22 L5 feita sem commit (te-l5): E4 deriva Evoluir e Manter das filhas concluídas por fatiaT3De, proporcional (Q-13 C), sem filha concluída em iniciadosSemEntregaConcluida (Q-13b); constante NATUREZA_DA_FATIA_T3; versão de critério; contrato aditivo (campo opcional, n fracionário); E4 entra no mapa real (primeira publicação, Q-9: o review confere); metricas 1550 com 100%, contratos 242, server sem pg verde. Front precisa tratar n fracionário e a contagem à parte (previsao.tsx): etapa do front depois. Commit pela fila1062; review E1.24 e QA E1.25. Worktree te-l7 pedida.
