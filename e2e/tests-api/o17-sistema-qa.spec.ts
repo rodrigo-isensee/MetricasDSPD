@@ -6,7 +6,8 @@ import { expect, rodarAxe, test } from '../fixtures/base'
 // por isso a resposta do O17 é fornecida aqui, com o formato do contrato resultados/O17 (base real: porCausa nulo).
 const ROTA = '/operacional?cadencia=sustentacao'
 const URL_O17 = /\/api\/v1\/metricas\/O17(\?.*)?$/
-const MOTIVO = 'A causa raiz do incidente é registrada em texto livre no Acelerato e por isso não é contada.'
+const MOTIVO =
+  'A causa raiz do incidente é registrada em texto livre no Acelerato e por isso não é contada.'
 const JANELA = { inicio: '2026-04-10', fim: '2026-10-09' }
 const SISTEMAS = [
   { sistema: 'Protheus - Compras', n: 300 },
@@ -41,7 +42,9 @@ function corpo(v: Variante) {
 async function abrirO17(page: Page, tema: 'claro' | 'escuro', v: Variante) {
   await page.emulateMedia({ colorScheme: tema === 'escuro' ? 'dark' : 'light' })
   await page.addInitScript((t) => localStorage.setItem('metricas-dspd:tema', t), tema)
-  await page.route(URL_O17, (route) => route.fulfill({ status: 200, contentType: 'application/json', json: corpo(v) }))
+  await page.route(URL_O17, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', json: corpo(v) }),
+  )
   await page.goto(ROTA)
   await page.getByTestId('mais-metricas').locator('summary').click()
   const cartao = page.getByTestId('metrica-O17')
@@ -51,7 +54,9 @@ async function abrirO17(page: Page, tema: 'claro' | 'escuro', v: Variante) {
 
 for (const tema of ['claro', 'escuro'] as const) {
   test.describe(`O17 por sistema, tema ${tema}`, () => {
-    test(`QA-O17-1 base real: "Sem dado real" só na causa raiz, por sistema publicado, sem Metabase, axe AA (${tema})`, async ({ page }) => {
+    test(`QA-O17-1 base real: "Sem dado real" só na causa raiz, por sistema publicado, sem Metabase, axe AA (${tema})`, async ({
+      page,
+    }) => {
       const cartao = await abrirO17(page, tema, 'base-real')
       await expect(cartao.getByRole('heading', { level: 4, name: 'Por causa raiz' })).toBeVisible()
       await expect(cartao.getByRole('heading', { level: 4, name: 'Por sistema' })).toBeVisible()
@@ -64,11 +69,15 @@ for (const tema of ['claro', 'escuro'] as const) {
       await expect(cartao).not.toContainText('a lista de causas é uma proposta do time')
       const r = await rodarAxe(page, { incluir: '[data-testid="metrica-O17"]' })
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
-      const contraste = [...r.bloqueantes, ...r.informativas].filter((x) => x.id === 'color-contrast')
+      const contraste = [...r.bloqueantes, ...r.informativas].filter(
+        (x) => x.id === 'color-contrast',
+      )
       expect(contraste, JSON.stringify(contraste)).toEqual([])
     })
 
-    test(`QA-O17-2 com causa: subtítulos e frase da lista, sem "Sem dado real", axe AA (${tema})`, async ({ page }) => {
+    test(`QA-O17-2 com causa: subtítulos e frase da lista, sem "Sem dado real", axe AA (${tema})`, async ({
+      page,
+    }) => {
       const cartao = await abrirO17(page, tema, 'com-causa')
       await expect(cartao.getByRole('heading', { level: 4, name: 'Por causa raiz' })).toBeVisible()
       await expect(cartao.getByRole('heading', { level: 4, name: 'Por sistema' })).toBeVisible()
@@ -79,7 +88,9 @@ for (const tema of ['claro', 'escuro'] as const) {
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
     })
 
-    test(`QA-O17-3 base real sem incidentes no período: estado vazio honesto (sem gráfico, sem número inventado) e o axe passa (${tema})`, async ({ page }) => {
+    test(`QA-O17-3 base real sem incidentes no período: estado vazio honesto (sem gráfico, sem número inventado) e o axe passa (${tema})`, async ({
+      page,
+    }) => {
       const cartao = await abrirO17(page, tema, 'base-real-vazia')
       await expect(cartao).toHaveAttribute('data-estado', 'vazio')
       await expect(cartao).toContainText('Nenhum item encontrado')

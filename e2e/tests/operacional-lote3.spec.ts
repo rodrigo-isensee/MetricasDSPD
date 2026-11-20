@@ -33,13 +33,18 @@ async function abrir(page: Page, rota: string, mock?: string, estavel = false) {
   const mais = page.getByTestId('mais-metricas')
   await expect(mais).toBeVisible()
   if (estavel) await esperarAlturaEstavel(page)
-  if (!(await mais.evaluate((e) => (e as HTMLDetailsElement).open))) await mais.locator('summary').click()
+  if (!(await mais.evaluate((e) => (e as HTMLDetailsElement).open)))
+    await mais.locator('summary').click()
   if (estavel) await esperarAlturaEstavel(page)
 }
 
 test.describe('L3-01 presença e acessibilidade', () => {
   for (const largura of [1280, 375]) {
-    test(`L3-01 os 7 cartões e o bloco O23 aparecem e passam no axe AA a ${largura} px`, async ({ page, painel, problemas }) => {
+    test(`L3-01 os 7 cartões e o bloco O23 aparecem e passam no axe AA a ${largura} px`, async ({
+      page,
+      painel,
+      problemas,
+    }) => {
       await page.setViewportSize({ width: largura, height: 812 })
       await abrir(page, ROTA, undefined, true)
       await painel.esperarPronto()
@@ -51,13 +56,20 @@ test.describe('L3-01 presença e acessibilidade', () => {
       }
       const r = await rodarAxe(page)
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        ),
+      ).toBe(true)
       expect(problemas).toEqual([])
     })
   }
 })
 
-test('L3-01b O23 é bloco do O2 na visão diária (não é cartão), com destaque textual e axe AA', async ({ page, painel }) => {
+test('L3-01b O23 é bloco do O2 na visão diária (não é cartão), com destaque textual e axe AA', async ({
+  page,
+  painel,
+}) => {
   await painel.ir('/operacional?cadencia=diaria')
   await painel.esperarPronto()
   const bloco = page.getByTestId('o23-parados')
@@ -69,7 +81,9 @@ test('L3-01b O23 é bloco do O2 na visão diária (não é cartão), com destaqu
   expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
 })
 
-test('L3-02 O22 e O26 não trazem nome de pessoa, ranking nem comparação entre times', async ({ page }) => {
+test('L3-02 O22 e O26 não trazem nome de pessoa, ranking nem comparação entre times', async ({
+  page,
+}) => {
   await abrir(page, ROTA)
   for (const id of ['O22', 'O26'] as const) {
     const c = page.getByTestId(`metrica-${id}`)
@@ -79,11 +93,15 @@ test('L3-02 O22 e O26 não trazem nome de pessoa, ranking nem comparação entre
     expect(t, id).not.toMatch(/ranking|\b(melhor|pior)\b|1º|2º|3º|posição/i)
     expect(t, id).toMatch(id === 'O26' ? /Conta trocas, nunca quem/ : /nunca quem\s+comentou/)
     // nenhuma lista de pessoas: o cartão agrupa por tipo / faixa, nunca por usuário
-    await expect(c.getByRole('columnheader', { name: /pessoa|usuário|responsável|nome|equipe|time/i })).toHaveCount(0)
+    await expect(
+      c.getByRole('columnheader', { name: /pessoa|usuário|responsável|nome|equipe|time/i }),
+    ).toHaveCount(0)
   }
 })
 
-test('L3-03 ?mock=carregando: os 7 cartões ficam no esqueleto, sem número nem dado', async ({ page }) => {
+test('L3-03 ?mock=carregando: os 7 cartões ficam no esqueleto, sem número nem dado', async ({
+  page,
+}) => {
   await page.goto(`${ROTA}&mock=carregando`)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByTestId('aguardando-coleta')).toHaveCount(0)
@@ -95,7 +113,10 @@ test('L3-03 ?mock=carregando: os 7 cartões ficam no esqueleto, sem número nem 
   }
 })
 
-test('L3-04 ?mock=vazio: os 7 cartões mostram o estado vazio, distinto de amostra insuficiente', async ({ page, painel }) => {
+test('L3-04 ?mock=vazio: os 7 cartões mostram o estado vazio, distinto de amostra insuficiente', async ({
+  page,
+  painel,
+}) => {
   await abrir(page, ROTA, 'vazio')
   for (const id of IDS) {
     const c = painel.cartao(id)
@@ -107,7 +128,10 @@ test('L3-04 ?mock=vazio: os 7 cartões mostram o estado vazio, distinto de amost
   expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
 })
 
-test('L3-05 erro isolado por cartão: falha só nos listados e "Tentar de novo" recupera', async ({ page, painel }) => {
+test('L3-05 erro isolado por cartão: falha só nos listados e "Tentar de novo" recupera', async ({
+  page,
+  painel,
+}) => {
   await abrir(page, ROTA, 'erro-uma-vez:o19,o20,o21,o22,o24,o25,o26')
   for (const id of IDS) {
     const c = painel.cartao(id)
@@ -123,7 +147,10 @@ test('L3-05 erro isolado por cartão: falha só nos listados e "Tentar de novo" 
   }
 })
 
-test('L3-06 erro permanente em O21: continua falhando e não derruba os vizinhos', async ({ page, painel }) => {
+test('L3-06 erro permanente em O21: continua falhando e não derruba os vizinhos', async ({
+  page,
+  painel,
+}) => {
   await abrir(page, ROTA, 'erro:o21')
   const o21 = painel.cartao('O21')
   await expect(o21.erro).toBeVisible()
@@ -139,7 +166,9 @@ test('L3-07 O23 no O2: erro do O2 não deixa o bloco órfão', async ({ page }) 
   await expect(page.getByTestId('o23-parados')).toHaveCount(0)
 })
 
-test('L3-08 amostra abaixo de 20 (Dívida técnica, Plataforma 5G): O25 e O21 sem percentual nem percentil; O19, O22 e O24 vazios', async ({ page }) => {
+test('L3-08 amostra abaixo de 20 (Dívida técnica, Plataforma 5G): O25 e O21 sem percentual nem percentil; O19, O22 e O24 vazios', async ({
+  page,
+}) => {
   await abrir(page, '/operacional?cadencia=semanal&tipo=divida-tecnica&equipe=plataforma-5g')
   await expect(page.locator('[data-testid^="metrica-"][aria-busy="true"]')).toHaveCount(0)
   const o25 = page.getByTestId('metrica-O25')

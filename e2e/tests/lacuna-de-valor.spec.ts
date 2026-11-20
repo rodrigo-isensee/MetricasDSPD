@@ -20,7 +20,10 @@ const PROIBIDOS = /\b(m[eé]dia|nota geral|nota [uú]nica|score|NPS|meta|ranking
 const NEGACOES = /nunca em ranking|Sem meta de \S+|^Meta:/gim
 const PESSOA = /(@|e-?mail|usuarioKey|coment[aá]rio)/i
 
-async function abrir(page: Page, painel: { ir: (r: string) => Promise<void>; esperarPronto: () => Promise<void> }) {
+async function abrir(
+  page: Page,
+  painel: { ir: (r: string) => Promise<void>; esperarPronto: () => Promise<void> },
+) {
   await painel.ir('/operacional?cadencia=sustentacao')
   await painel.esperarPronto()
   const cartao = page.getByTestId('metrica-PV1')
@@ -35,7 +38,10 @@ for (const tela of TELAS) {
   test.describe(`lacuna de valor a ${tela.nome} px`, () => {
     test.use({ viewport: { width: tela.width, height: tela.height } })
 
-    test(`LV-01 CT-01 seção é a última do painel, fora de "Mais métricas", com fonte, trimestre e selo fictício`, async ({ page, painel }) => {
+    test(`LV-01 CT-01 seção é a última do painel, fora de "Mais métricas", com fonte, trimestre e selo fictício`, async ({
+      page,
+      painel,
+    }) => {
       const cartao = await abrir(page, painel)
       await expect(cartao.getByText('Pesquisa de percepção (não é Acelerato)')).toBeVisible()
       await expect(cartao.getByTestId('pv1-trimestre')).toHaveText('Pesquisa de 3T/2026')
@@ -48,7 +54,10 @@ for (const tela of TELAS) {
       expect(ultimaSecao).toBe('metrica-PV1')
     })
 
-    test(`LV-02 CT-02/03 participação "k de n" e consolidado com n=24: contagem e percentual, rótulo numérico e tabela equivalente`, async ({ page, painel }) => {
+    test(`LV-02 CT-02/03 participação "k de n" e consolidado com n=24: contagem e percentual, rótulo numérico e tabela equivalente`, async ({
+      page,
+      painel,
+    }) => {
       const cartao = await abrir(page, painel)
       await expect(cartao.getByTestId('pv1-participacao')).toContainText(/\d+ de \d+ convidados/)
       // "Sem meta de participação" é o aviso do cartão; nenhuma meta numérica aparece.
@@ -61,7 +70,10 @@ for (const tela of TELAS) {
       await expect(cartao.getByText(/%/).first()).toBeVisible()
     })
 
-    test(`LV-03 CT-07/10/11 "Por área": alfabética, "Outras áreas" por último, soma das áreas + Outras = 24, sem ranking`, async ({ page, painel }) => {
+    test(`LV-03 CT-07/10/11 "Por área": alfabética, "Outras áreas" por último, soma das áreas + Outras = 24, sem ranking`, async ({
+      page,
+      painel,
+    }) => {
       const cartao = await abrir(page, painel)
       const areas = cartao.getByTestId('por-area').getByRole('heading', { level: 5 })
       await expect(areas.first()).toBeVisible()
@@ -71,33 +83,55 @@ for (const tela of TELAS) {
       expect(nomes.at(-1)).toBe('Outras áreas')
       const demais = nomes.slice(0, -1)
       expect(demais).toEqual([...demais].sort((a, b) => a.localeCompare(b, 'pt-BR')))
-      const ns = (await cartao.getByTestId('por-area').getByTestId('n-grupo').allTextContents()).map((t) => Number(t.replace(/\D/g, '')))
+      const ns = (
+        await cartao.getByTestId('por-area').getByTestId('n-grupo').allTextContents()
+      ).map((t) => Number(t.replace(/\D/g, '')))
       expect(ns.reduce((a, b) => a + b, 0)).toBe(24)
       const outras = ns.at(-1)!
       expect(outras === 0 || outras >= 3).toBe(true)
       expect(ns.every((n) => n >= 3)).toBe(true)
-      expect((await cartao.getByTestId('por-area').innerText()).replace(NEGACOES, '')).not.toMatch(PROIBIDOS)
+      expect((await cartao.getByTestId('por-area').innerText()).replace(NEGACOES, '')).not.toMatch(
+        PROIBIDOS,
+      )
     })
 
-    test(`LV-04 CT-12/16 sem média, nota, meta, ranking nem dado de pessoa ou comentário em todo o cartão`, async ({ page, painel }) => {
+    test(`LV-04 CT-12/16 sem média, nota, meta, ranking nem dado de pessoa ou comentário em todo o cartão`, async ({
+      page,
+      painel,
+    }) => {
       const cartao = await abrir(page, painel)
       // "Sem meta ..." é o aviso explícito do cartão (negação), não uma meta.
-      const texto = (await cartao.innerText()).replace(/Concordo|Discordo/g, '').replace(NEGACOES, '')
+      const texto = (await cartao.innerText())
+        .replace(/Concordo|Discordo/g, '')
+        .replace(NEGACOES, '')
       expect(texto).not.toMatch(PROIBIDOS)
       expect(texto).not.toMatch(PESSOA)
-      await expect(cartao.locator('textarea, input[type="text"], input[type="email"], input[type="file"]')).toHaveCount(0)
+      await expect(
+        cartao.locator('textarea, input[type="text"], input[type="email"], input[type="file"]'),
+      ).toHaveCount(0)
     })
 
-    test(`LV-05 CT-14 tendência até 4 trimestres e marcação de quebra de série com a data do questionário`, async ({ page, painel }) => {
+    test(`LV-05 CT-14 tendência até 4 trimestres e marcação de quebra de série com a data do questionário`, async ({
+      page,
+      painel,
+    }) => {
       const cartao = await abrir(page, painel)
       const tendencia = cartao.getByTestId('tendencia')
       await expect(tendencia).toBeVisible()
       expect(await tendencia.getByTestId('ponto-trimestre').count()).toBeLessThanOrEqual(4)
       await expect(tendencia.getByTestId('quebra-serie')).toContainText(/2026|01\/04|abr/i)
-      await expect(tendencia.getByText(/Base insuficiente/).or(tendencia.getByText(/concorda/i)).first()).toBeVisible()
+      await expect(
+        tendencia
+          .getByText(/Base insuficiente/)
+          .or(tendencia.getByText(/concorda/i))
+          .first(),
+      ).toBeVisible()
     })
 
-    test(`LV-15 L-3/L-4/L-6 tendência diz que mostra só o lado que concorda e as barras usam um só matiz (sem vermelho)`, async ({ page, painel }) => {
+    test(`LV-15 L-3/L-4/L-6 tendência diz que mostra só o lado que concorda e as barras usam um só matiz (sem vermelho)`, async ({
+      page,
+      painel,
+    }) => {
       const cartao = await abrir(page, painel)
       await expect(cartao.getByTestId('tendencia-PV1')).toContainText('Só o lado que concorda')
       await expect(cartao.getByTestId('quebra-serie')).toContainText('01/04/2026')
@@ -107,14 +141,23 @@ for (const tela of TELAS) {
       for (const c of classes) expect(c).not.toMatch(/alerta/)
     })
 
-    test(`LV-06 CT-15 "O que mudou por causa da pesquisa" presente, como texto puro`, async ({ page, painel }) => {
+    test(`LV-06 CT-15 "O que mudou por causa da pesquisa" presente, como texto puro`, async ({
+      page,
+      painel,
+    }) => {
       const cartao = await abrir(page, painel)
       const bloco = cartao.getByTestId('o-que-mudou')
-      await expect(bloco.getByRole('heading', { name: 'O que mudou por causa da pesquisa' })).toBeVisible()
+      await expect(
+        bloco.getByRole('heading', { name: 'O que mudou por causa da pesquisa' }),
+      ).toBeVisible()
       await expect(bloco.locator('script, img, a, iframe')).toHaveCount(0)
     })
 
-    test(`LV-07 CT-22 axe AA com a seção visível e sem rolagem horizontal`, async ({ page, painel, problemas }) => {
+    test(`LV-07 CT-22 axe AA com a seção visível e sem rolagem horizontal`, async ({
+      page,
+      painel,
+      problemas,
+    }) => {
       await abrir(page, painel)
       const r = await rodarAxe(page)
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
@@ -127,21 +170,32 @@ for (const tela of TELAS) {
 test.describe('lacuna de valor: fluxos a 1280 px', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test('LV-08 CT-17 nenhuma requisição de escrita nem controle de upload na Sustentação', async ({ page, painel }) => {
+  test('LV-08 CT-17 nenhuma requisição de escrita nem controle de upload na Sustentação', async ({
+    page,
+    painel,
+  }) => {
     const escritas: string[] = []
     page.on('request', (r) => {
-      if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(r.method())) escritas.push(`${r.method()} ${r.url()}`)
+      if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(r.method()))
+        escritas.push(`${r.method()} ${r.url()}`)
     })
     const cartao = await abrir(page, painel)
-    await expect(page.getByRole('button', { name: /carregar|enviar|upload|importar/i })).toHaveCount(0)
+    await expect(
+      page.getByRole('button', { name: /carregar|enviar|upload|importar/i }),
+    ).toHaveCount(0)
     await expect(cartao.locator('input[type="file"]')).toHaveCount(0)
     expect(escritas).toEqual([])
   })
 
-  test('LV-09 CT-18/20 PV1 fora de "Pede atenção", rodapé de filtros não aplicáveis e mudar equipe não altera a seção', async ({ page, painel }) => {
+  test('LV-09 CT-18/20 PV1 fora de "Pede atenção", rodapé de filtros não aplicáveis e mudar equipe não altera a seção', async ({
+    page,
+    painel,
+  }) => {
     const cartao = await abrir(page, painel)
     await expect(cartao.getByTestId('pv1-nao-se-aplica')).toContainText('não se aplicam')
-    await expect(cartao.getByTestId('pv1-participacao').locator('xpath=following-sibling::*[1]')).toHaveAttribute('data-testid', 'pv1-nao-se-aplica')
+    await expect(
+      cartao.getByTestId('pv1-participacao').locator('xpath=following-sibling::*[1]'),
+    ).toHaveAttribute('data-testid', 'pv1-nao-se-aplica')
     await expect(cartao.getByTestId('pv1-rodape')).toContainText('Sem meta de satisfação')
     const antes = await cartao.innerText()
     const faixa = page.getByTestId('faixa-atencao')
@@ -153,7 +207,10 @@ test.describe('lacuna de valor: fluxos a 1280 px', () => {
     await expect.poll(() => depois.innerText()).toBe(antes)
   })
 
-  test('LV-10 CT-19 "Leia junto" de S1 e S2 leva a PV1; ocultar pv1 nas preferências remove link e seção', async ({ page, painel }) => {
+  test('LV-10 CT-19 "Leia junto" de S1 e S2 leva a PV1; ocultar pv1 nas preferências remove link e seção', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=sustentacao')
     await painel.esperarPronto()
     for (const id of ['s1', 's2']) {
@@ -164,39 +221,63 @@ test.describe('lacuna de valor: fluxos a 1280 px', () => {
     await expect(page.getByTestId('metrica-PV1').getByRole('heading').first()).toBeFocused()
     await page.addInitScript(
       ([chave]) =>
-        localStorage.setItem(chave, JSON.stringify({ versao: 1, paineis: { sustentacao: { ocultar: ['pv1'] } }, atualizadoEm: '2026-10-10T00:00:00.000Z' })),
+        localStorage.setItem(
+          chave,
+          JSON.stringify({
+            versao: 1,
+            paineis: { sustentacao: { ocultar: ['pv1'] } },
+            atualizadoEm: '2026-10-10T00:00:00.000Z',
+          }),
+        ),
       [CHAVE] as const,
     )
     await painel.ir('/operacional?cadencia=sustentacao')
     await painel.esperarPronto()
     await expect(page.getByTestId('metrica-PV1')).toHaveCount(0)
-    await expect(page.getByTestId('leia-junto-s1').getByRole('link', { name: /PV1/ })).toHaveCount(0)
+    await expect(page.getByTestId('leia-junto-s1').getByRole('link', { name: /PV1/ })).toHaveCount(
+      0,
+    )
   })
 
   // Estados forçados pelo parâmetro oculto ?mock= (pesquisa:sem, pesquisa:insuficiente): o mock é em memória, não há rota para interceptar.
-  test('LV-11 CT-21 sem pesquisa: mensagem orientando a carga, sem botão de upload', async ({ page, painel }) => {
+  test('LV-11 CT-21 sem pesquisa: mensagem orientando a carga, sem botão de upload', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=sustentacao', { mock: 'pesquisa:sem' })
     await painel.esperarPronto()
     const cartao = page.getByTestId('metrica-PV1')
     await expect(cartao.getByText(/Nenhuma pesquisa carregada/)).toBeVisible()
     // Os botões que sobram são do cartão ("Como ler", "Ocultar"); nada de carga/envio de arquivo no web.
-    await expect(cartao.getByRole('button', { name: /carregar|enviar|upload|importar|anexar|arquivo/i })).toHaveCount(0)
+    await expect(
+      cartao.getByRole('button', { name: /carregar|enviar|upload|importar|anexar|arquivo/i }),
+    ).toHaveCount(0)
     await expect(cartao.locator('input[type="file"]')).toHaveCount(0)
   })
 
-  test('LV-12 CT-05 base insuficiente: só o total de respostas, sem faixas nem percentual (U2)', async ({ page, painel }) => {
+  test('LV-12 CT-05 base insuficiente: só o total de respostas, sem faixas nem percentual (U2)', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=sustentacao', { mock: 'pesquisa:insuficiente' })
     await painel.esperarPronto()
     const cartao = page.getByTestId('metrica-PV1')
-    await expect(cartao.getByText('Base insuficiente: 4 respostas. Mínimo 5 para publicar.').first()).toBeVisible()
-    const distribuicao = cartao.getByRole('region', { name: /Distribuição das respostas por pergunta/ })
+    await expect(
+      cartao.getByText('Base insuficiente: 4 respostas. Mínimo 5 para publicar.').first(),
+    ).toBeVisible()
+    const distribuicao = cartao.getByRole('region', {
+      name: /Distribuição das respostas por pergunta/,
+    })
     await expect(distribuicao.getByText('Concordo totalmente')).toHaveCount(0)
     await expect(distribuicao.getByText('%')).toHaveCount(0)
     await expect(cartao.getByTestId('legenda-faixas')).toHaveCount(0)
     await expect(cartao.getByTestId('pv1-participacao')).not.toContainText('%')
   })
 
-  test('LV-13 CT-23 teclado: Tab atravessa a seção sem armadilha e a tabela equivalente é alcançável', async ({ page, painel }) => {
+  test('LV-13 CT-23 teclado: Tab atravessa a seção sem armadilha e a tabela equivalente é alcançável', async ({
+    page,
+    painel,
+  }) => {
     const cartao = await abrir(page, painel)
     await cartao.getByRole('heading').first().focus()
     for (let i = 0; i < 40; i++) await page.keyboard.press('Tab')
@@ -205,7 +286,9 @@ test.describe('lacuna de valor: fluxos a 1280 px', () => {
     await expect(cartao.getByRole('table').first()).toBeVisible()
   })
 
-  test('LV-14 CT-26 catálogo lista PV1 com fonte "Pesquisa de percepção" e contador de linhas sem filtro', async ({ page }) => {
+  test('LV-14 CT-26 catálogo lista PV1 com fonte "Pesquisa de percepção" e contador de linhas sem filtro', async ({
+    page,
+  }) => {
     await page.goto('/metricas')
     await expect(page.getByTestId('contagem-catalogo')).toHaveText(/^(\d+) de \1 linhas$/)
     await expect(page.getByRole('row', { name: /^PV1 / })).toContainText('Pesquisa de percepção')
