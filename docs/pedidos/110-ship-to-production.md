@@ -1889,3 +1889,4 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:24: E2.564 K-438 feito em baec2f3 (só intensivo-sistemico.spec.ts; antes 4 falhas O2, E3 e T9 x2, depois 1 passed). Push pela fila875; review E2.565 e QA E2.566 em paralelo.
 - 2026-11-20 07:25: brief selado docs/briefs/110-ship-to-production-tech-lead-176.md 4f987ac55ddb658eadfa4346285b6bdc6c94ee65383e7bfc490fc1a547a23e2b
 - 2026-11-20 07:25: brief selado docs/briefs/110-ship-to-production-qa-engineer-98.md 0e3b727661673c0d3d389ff798b53accf078b6cad92d2ffa9d1b2e46092fd2e4
+- 2026-11-20 07:28: K-211 V1: dono rodou printenv DSPD_MODO_MOCK no pod da api e "nao apareceu nada" (variável ausente ou vazia: base real, não seed mock). Saída da consulta node -e da ctl_coleta pedida de novo. E2.565 review do K-438 aprovado sem achados (baec2f3); QA E2.566 em curso.
