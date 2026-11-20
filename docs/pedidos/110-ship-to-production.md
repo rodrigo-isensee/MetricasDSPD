@@ -623,6 +623,8 @@
 - E2.610 (tech-lead): delta do review da F2 depois da terceira volta.
 - E2.611 (qa-engineer): delta do QA da F2 depois da terceira volta.
 - E2.612 (ux-designer): revisão de UX da F2 com o K-446 aplicado.
+- E2.613 (tech-lead): review do K-447.
+- E2.614 (qa-engineer): QA do K-447.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2033,3 +2035,6 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:27: brief selado docs/briefs/110-ship-to-production-tech-lead-191.md 320bb3be3efd1baec8bfbedf8c66f10bd064099ec3424e45f32a431bf1f4b64a
 - 2026-11-20 09:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-103.md 87e92b883cf36628403c1f31406bd690994e4adb264bb0c6eafe741ec3bb2e36
 - 2026-11-20 09:27: brief selado docs/briefs/110-ship-to-production-ux-designer-43.md 2bfcc1e63f463efce60fd47c6b77ac83564507e3864dff4d40d1de59403e3984
+- 2026-11-20 09:28: F2 no remoto em c4dfddd4 (fila918). E2.612 UX da F2 com o K-446 aprovado (A1 recomendado: anúncio repetido pode não ser lido de novo; cartão K-448). E2.609 K-447 feito (TMPDIR nos filhos, 32 testes verdes no sandbox, cobertura do server 100%; aplicarBloco limpa conflito ficando com o lado HEAD; docs 103/103); ponto de atenção para o review: conflito em texto à mão perde o outro lado sem aviso. Commit pela fila919; E2.613 e E2.614 em paralelo.
+- 2026-11-20 09:28: brief selado docs/briefs/110-ship-to-production-tech-lead-192.md b52401a4c14743bb0998509cf43634bf560013ae457d39a29bcbb6e05329c6da
+- 2026-11-20 09:28: brief selado docs/briefs/110-ship-to-production-qa-engineer-104.md 75231b267670787d3b93d88b441d5ef9cf0cfe5fc0ec077644384c9d69523b02
