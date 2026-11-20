@@ -1909,3 +1909,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 07:44: brief selado docs/briefs/110-ship-to-production-node-backend-102.md c6b290c9c99207d9064f2c270a529b2511ac4f649703e6dcd8f4740b70d76a9d
 - 2026-11-20 07:44: brief selado docs/briefs/110-ship-to-production-devops-engineer-42.md b4477cdf75919ff0ccdbac598f6df3d44fd0ecc67178a435c64b19084e355e8c
 - 2026-11-20 07:47: brief selado docs/briefs/110-ship-to-production-tech-lead-178.md 64586d36ec6f7a669e084c2e9a75aad560f58b2f9fc81e1123f0342fee600587
+- 2026-11-20 07:48: CA-52 da ficha da T14 na develop do back (!82, squash, develop 139d4f251; docs:check e prettier rc 0), depois do K-177 publicado (fila813). Sem promoção. K-442 commitado (29f6b63a, fila881); delta E2.571 em curso; MR !81 segurado.
