@@ -417,6 +417,7 @@
 - E2.404 (agile-coach): retrospectiva parcial da tarde e noite de 19/11.
 - E2.405 (react-frontend): E8, cobertura do filtros.ts do Apontamento.
 - E2.406 (react-frontend): resumo refeito sobre a develop, conflito do cherry-pick.
+- E2.407 (react-frontend): resumo refeito, segundo conflito do cherry-pick.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1493,3 +1494,5 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 22:09: fila719: E8 com a develop do front (7893cfb0): 2011 testes e e2e 30 verdes; caiu só cobertura de filtros.ts. E2.405 cobre. fila732: resumo em conflito com a develop do front depois dos termos (muitos arquivos, a branch era empilhada sobre os termos antigos): tratar depois do E8.
 - 2026-11-19 22:10: fila732: o resumo estava empilhado sobre commits antigos dos termos (a develop recebeu os termos por squash); decisão técnica do Jarvis: branch nova feature/110-resumo-linguagem-simples-2 a partir da develop do front com cherry-pick dos 5 commits do resumo (fila750). VPN fora desde 22:02.
 - 2026-11-19 22:11: brief selado docs/briefs/110-ship-to-production-react-frontend-43.md a4d3be3d64eb97f5b84e494bb7195c5b3818c47b5302e453774078bf6dac7c8d
+- 2026-11-19 22:12: E2.406: conflito do cherry-pick do resumo resolvido (testes de dica com a estrutura da develop e o nome 'O que é Prazo seguro?'); 10 e 4 testes e tsc rc 0. fila751: continuar o cherry-pick.
+- 2026-11-19 22:13: brief selado docs/briefs/110-ship-to-production-react-frontend-44.md 6a6a1df6db02d21e5bc34faa5c04395059400a27e2ccfd457f46418de75cb088
