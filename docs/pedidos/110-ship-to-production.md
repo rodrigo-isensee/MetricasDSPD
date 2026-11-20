@@ -660,6 +660,9 @@
 - E2.647 (node-backend): volta do K-449, máscara com prefixo 0 e teste do /32 com IP de máquina.
 - E2.648 (react-frontend): volta única da F7b, e2e da calibração (QA A1) e recomendados de UX e review.
 - E2.649 (react-frontend): 0.4.0, dois testes do web do back que ainda esperam a Visão geral sem dado real.
+- E2.650 (tech-lead): delta do review da F7b depois da volta única.
+- E2.651 (qa-engineer): delta do QA da F7b depois da volta única.
+- E2.652 (ux-designer): delta da revisão de UX da F7b depois da volta única.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -780,6 +783,7 @@ DECISÃO DO DONO (2026-11-20 10:18): Q-8 (T14): o T14 conta só as stories, com 
 DECISÃO DO DONO (2026-11-20 10:19): Q-9 (E4): manter x evoluir vem das fatias do T3 das entregas filhas de cada projeto (Correção em produção e Saúde técnica = manter; Produto e Habilitador = evoluir), já na primeira publicação, sem passar pela fase só iniciadas x concluídas → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:21): Q-10 (E6): a data comprometida passa a ser a primeira data vista pela coleta no card; os projetos concluídos antes dela ficam sem data (escolha do dono, contra a recomendação B) → "A" · atributos: confere=mede; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:22): Q-10 (E6) refeita: troca a decisão das 10:21; a data do compromisso é a data em que o card do projeto entrou na coluna Comprometido do board do Gerente (transição real, não a primeira data vista pela coleta) → "paraa 10 voce pode considerar a data em que o projeto entrou na coluna comprometido que e a data do compromisso no board do Gerente" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:24): Q-11 (E8), parte 1: a concentração de conhecimento conta o responsável de cada card da menor granularidade (User Story, débito, enabler, item de trabalho e equivalentes), não o do projeto ou da frente; a janela no tempo (foto atual já ou histórico de 12 meses) foi perguntada de novo → "Use o responsavel por cada card da granularidade menor, por exmplo User Story, debito, enabler, item detrabalho etc." · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2151,3 +2155,7 @@ DECISÃO DO DONO (2026-11-20 10:22): Q-10 (E6) refeita: troca a decisão das 10:
 - 2026-11-20 10:21: 0.4.0 f09dea4b: pg 378/378 verde, branches do server 100%; pronto rc 1 só no web do back (origem.test.tsx e gerar.test.ts:118 esperam VISAO_GERAL sem dado real). E2.649 ajusta os testes. K-449 volta commitada (83a2d235 pareceres, 16af8c5a código); delta do tech-lead a seguir. K-440 aprovado nos três portões (QA: 320 px ok, contraste 6,83:1; A1 recomendado: corpo esmaecido com color-contrast sério no axe, fora do diff); pareceres e fila pela fila947. Q-9 = A anotada (não a recomendação C); Q-10 perguntada.
 - 2026-11-20 10:21: brief selado docs/briefs/110-ship-to-production-react-frontend-84.md 4b6b9f49db64fe669f1dd9ddd955816b1be05c4ec3a127bf43c2dc78e20765b0
 - 2026-11-20 10:23: E2.649 feito: origem.test.tsx e gerar.test.ts provam a Visão geral real e o caso sem dado real só sem alvos (28/28; sem código de produção; nenhum defeito). Commit, pronto, pg e o fluxo da release pela fila949; decisão técnica do Jarvis: a troca de versão segue um commit só, sem ser o último (sem rebase nem force). K-440 no remoto com pareceres (6d2611f7); lote próprio depois do K-436 com F2, que já está no pronto. Q-10 refeita pelo dono (data de entrada na coluna Comprometido do board do Gerente); Q-11 perguntada.
+- 2026-11-20 10:24: E2.648 F7b volta feita em 22bd45e (CT-06/07 abre o grupo; botão nomeia o conteúdo e com 1 aviso a faixa direta; Detalhes da coleta (página Dados); sem a prop fixos; reserva de altura; vitest 237, e2e 52). Push pela fila950; deltas E2.650 a E2.652.
+- 2026-11-20 10:24: brief selado docs/briefs/110-ship-to-production-tech-lead-201.md 900511cf52a0e4fae1fd0f773b71b61805c9969acde1f0945941763a862a8b52
+- 2026-11-20 10:24: brief selado docs/briefs/110-ship-to-production-qa-engineer-113.md e548e7ab8a93deec50d22233510e70ac40b9d86195b70fa4c15defbc730f865b
+- 2026-11-20 10:24: brief selado docs/briefs/110-ship-to-production-ux-designer-47.md 54cf5bd078593daa46013bad9ed35af70344381007ee01a05e64d64416ef122b
