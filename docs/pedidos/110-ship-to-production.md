@@ -593,6 +593,9 @@
 - E2.580 (qa-engineer): QA da F9a do K-074.
 - E2.581 (ux-designer): revisão de UX da F9a do K-074, com a decisão dos links em linha.
 - E2.582 (react-frontend): volta única da F9a, links REUNIOES com 44 px no toque e spec sem o filtro de display inline.
+- E2.583 (node-backend): K-433 com a develop nova, resolver os conflitos do merge (http.ts, lotes.ts, 2 testes e o parecer do K-431).
+- E2.584 (tech-lead): delta do review da F9a depois da volta única.
+- E2.585 (ux-designer): delta da revisão de UX da F9a depois da volta única.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1947,3 +1950,8 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:22: K-432 (!83) e K-431 (!84) na develop do back (09e19a5b0). E2.581 UX da F9a reprovou: A1 e A2 bloqueantes (links REUNIOES inline-flex no toque; tirar o filtro display inline do spec), A3 recomendado. Desligamento do WSL pedido pelo dono (compactar disco): sem agentes novos; E2.579 e E2.580 interrompidos, a refazer na volta. Estado em docs/kanban/estado-2026-11-20-desligamento.md.
 - 2026-11-20 08:26: E2.579 review da F9a reprovado (A1 bloqueante, mesmo ponto do UX: os 7 links REUNIOES ficam fora pelo filtro display inline do spec; A2 recomendado vira cartão K-443, isenção de link em frase como LegendaPercentis.tsx:32 com confirmação do UX); E2.580 QA aprovado (8/8, tablet 2/2, axe 0, mutante cai). Dono pediu para não ficar parado: volta única E2.582 disparada; assistente retoma K-433, push da F9a e lote B (fila895).
 - 2026-11-20 08:26: brief selado docs/briefs/110-ship-to-production-react-frontend-73.md af239ccbf30743bd114a389d61988408b079ddbd793133643fdc82b01a69badf
+- 2026-11-20 08:28: F9a no remoto em b0824626 (o rc 128 da fila894 foi recusa SSH do GitDev). K-433 em conflito com a develop 09e19a5b0 (K-431 e K-432 já mesclados): merge sem commit na worktree (fila896), 5 arquivos em conflito; E2.583 resolve.
+- 2026-11-20 08:28: brief selado docs/briefs/110-ship-to-production-node-backend-103.md a4b71b1855e863aacdbe152c2afd9a5b553fe8b90be32f51c71888ec4f7a4eef
+- 2026-11-20 08:29: E2.582 feito: F9a em 736f49f (links REUNIOES inline-flex items-center, spec sem o filtro display inline, comentário da isenção em tokens.css; typecheck, eslint, prettier, vitest 17 e spec 8/8). Push pela fila897; deltas E2.584 e E2.585. E2.583 conflitos do K-433 em curso.
+- 2026-11-20 08:29: brief selado docs/briefs/110-ship-to-production-tech-lead-182.md 27f72a6aa0b8e1ca341bb56c6a2857b8a94d141897335d827b091d53586c7d21
+- 2026-11-20 08:29: brief selado docs/briefs/110-ship-to-production-ux-designer-35.md 1e7374f63ea1466e2d7bc014b1a00a567be7357a5e3edf3ca701e92b5d3811aa
