@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { gerarBaseMock } from '@metricas-dspd/mock';
 import { describe, expect, it } from 'vitest';
 import { checksumDe } from '../src/plataforma/db/checksums.js';
@@ -53,6 +53,30 @@ const COLUNAS_F2 = ['arquivado', 'com_agente', 'reincidente_90d', 'fora_do_recor
 describe('migrações e singleTransaction', () => {
   it('nenhuma migração usa CONCURRENTLY (incompatível com o `up` em transação única)', () => {
     expect(todoSql.filter((q) => /CONCURRENTLY/i.test(q))).toEqual([]);
+  });
+});
+
+/** K-439: migrações sem deploy/sql/<nome>.sql por decisão registrada (nome -> motivo). Vazio: todas têm SQL; a falta da 0045 passou em dois reviews só porque ninguém conferia. */
+const SEM_SQL_DE_IMPLANTACAO: Record<string, string> = {};
+
+describe('SQL de implantação (deploy/sql, gerado por `pnpm run db:sql`)', () => {
+  const sqlDe = (n: string) => new URL(`../../deploy/sql/${n}`, import.meta.url);
+  it('toda migração tem deploy/sql/<mesmo nome>.sql (rode `pnpm run db:sql`)', () => {
+    const faltam = nomes.filter((n) => !(n in SEM_SQL_DE_IMPLANTACAO) && !existsSync(sqlDe(`${n}.sql`)));
+    expect(faltam).toEqual([]);
+  });
+  it('as exceções são só de migrações que existem e têm motivo', () => {
+    for (const [n, motivo] of Object.entries(SEM_SQL_DE_IMPLANTACAO)) {
+      expect(nomes, n).toContain(n);
+      expect(motivo.trim().length, n).toBeGreaterThan(0);
+    }
+  });
+  it('o consolidado.sql registra a última migração (e as demais) em dspd_core.pgmigrations, como o gerador escreve', () => {
+    const consolidado = readFileSync(sqlDe('consolidado.sql'), 'utf8');
+    const ultima = nomes[nomes.length - 1]!;
+    expect(consolidado).toContain(`VALUES ('${ultima}', now())`);
+    const naoRegistradas = nomes.filter((n) => !consolidado.includes(`VALUES ('${n}', now())`));
+    expect(naoRegistradas).toEqual([]);
   });
 });
 
