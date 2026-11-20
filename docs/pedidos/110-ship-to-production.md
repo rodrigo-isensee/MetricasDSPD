@@ -713,6 +713,7 @@
 - E2.700 (react-frontend): F10a, Menu abaixo de 1024 px volta a abrir pela esquerda.
 - E2.701 (react-frontend): F9c, @movel de volta aos casos com toque e Firefox no aviso.
 - E2.702 (tech-lead): delta do review da F9c, @movel de volta.
+- E2.703 (react-frontend): F9c, teste do aviso segue o texto com Firefox.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2300,3 +2301,6 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:52: brief selado docs/briefs/110-ship-to-production-react-frontend-102.md dc50424d715d0faa73307807b47429c1731ed87b3d120a12745918a05a91d0fd
 - 2026-11-20 11:54: E2.701 feita (222b74d, no remoto pela fila975): @movel de volta na linha 49 (12 casos por projeto), Firefox no aviso. Delta E2.702.
 - 2026-11-20 11:54: brief selado docs/briefs/110-ship-to-production-tech-lead-214.md 4fba46aab0d333479e1339521e35fa647609356f040283813245a8f1ad7c1648
+- 2026-11-20 11:57: fila976: F10a no remoto (b1115211); QA E2.698 no head final depois da 0.4.0. E2.702 review da F9c reprovado: A1 da volta anterior resolvido (12 @movel; celular-webkit com CI=1), mas A1 novo bloqueante, mob-aviso-navegador.spec.ts:31 ainda espera Chrome ou o Edge. ERRO-JARVIS: o brief da E2.701 vetou rodar navegador numa volta que trocava texto afirmado em e2e; a volta curta E2.703 roda o spec que afirma o texto.
+- 2026-11-20 11:57: brief selado docs/briefs/110-ship-to-production-react-frontend-103.md 8f75ceb078575ddac1e3bef274d4aea3d5201fd022c96dc73040654e3aefce20
+- 2026-11-20 11:57: E2.684 volta da F5 feita (4c18687, sem push): review A1 a A3, QA A1 e A2 (PREF-03 20/20 com repeat-each 5; U4b e U4c com 60 s), UX A1 a A6 (A2 parcial na página de Preferências: o sumiço por edição de caixa fica só com Salvo neste navegador). Vitest de preferencias 73, e2e 8/8 e 18/18. Cobertura completa do web não fechou por carga (load 36; timeouts em arquivos que a F5 não toca): fica para o pronto do lote. Push pela fila977; E2.703 (F9c) disparada.
