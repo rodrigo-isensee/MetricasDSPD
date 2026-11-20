@@ -421,6 +421,19 @@
 - E2.408 (node-backend): O14, hash do mock e teste de origem depois do merge da develop.
 - E2.409 (tech-lead): review do O14 pela Origem da demanda.
 - E2.410 (qa-engineer): QA do O14 pela Origem da demanda.
+- E2.411 (tech-lead): review do lote 6 do backlog (K-301, K-137, K-125, K-331), só documentos.
+- E2.412 (tech-lead): review do lote 2 do backlog no front (K-300, K-338).
+- E2.413 (qa-engineer): QA do lote 2 do backlog no front (K-300, K-338).
+- E2.414 (ux-designer): revisão de UX do lote 2 do backlog no front (K-300, K-338).
+- E2.415 (tech-lead): review do lote 4 do backlog no front (K-418, K-120, K-233, K-424).
+- E2.416 (software-architect): textos do plano 063 (K-203) e conferência dos CAs da R-1 do 011 (K-104).
+- E2.417 (devops-engineer): pre-push do projeto e o pre-push.local (K-371).
+- E2.418 (tech-lead): lint do coletor resistente a contorno (K-088).
+- E2.419 (react-frontend): COM_TAMBEM do mock do front com T11, T13 e T14 (K-128).
+- E2.420 (qa-engineer): volta do review do lote 4 no front (prettier cobrindo e2e de fato e a variável de reaproveitamento documentada).
+- E2.421 (react-frontend): volta da revisão de UX do lote 2 no front (textos do leitor de tela autoexplicativos, A1 a A6).
+- E2.422 (tech-lead): review do K-128 no front.
+- E2.423 (qa-engineer): QA do K-128 no front.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -527,6 +540,7 @@ ORDEM DO DONO (2026-11-19 19:47): Filtro de times (Equipe) do fluxo BusinessMap:
 DECISÃO DO DONO (2026-11-19 19:55): Expandir/Recolher: a lista ou tabela recolhida mostra 5 linhas (antes 10); os gráficos grandes seguem nascendo recolhidos. → "quero que mostre 5 linhas e nao dez quando recolhido" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de workflows habilitados no BusinessMap (is_enabled); guardar o campo em ref_workflow com vigência e filtrar em lerTimesOpcoes; histórico intacto. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo 49 do BusinessMap 'Origem da demanda' (6 opções), em vez de área e sistema, que não estão preenchidos. → "A" · atributos: confere=seguro; forge=0.47.9
+ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções do dia na fila de publicação. → "toque o resto do bacjklog"
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1508,3 +1522,16 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 22:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-67.md 0b544927f9a40c9140497efbdd573cd73459522cf565cb8b37059407a5f866e6
 - 2026-11-19 22:58: E2.409 review do O14 aprovado em 9b9290b4 (A1 a A5 recomendados: minimo 0 em regras.ts, mutantes na regra dos 20, JSDoc, constante sem uso, cartão vazio abaixo de 20 sem explicação). Falta o QA E2.410.
 - 2026-11-19 22:58: E2.410 QA do O14 aprovado em 9b9290b4 (4 módulos; mutantes a, a', b, c mortos; linha de base do gate regravada para 5780b6fb). O14 aprovado para a 0.5.0 com o O22 (fila756: commits locais, push com a VPN).
+- 2026-11-19 23:51: brief selado docs/briefs/110-ship-to-production-tech-lead-120.md 8736d58648362d60e84a6c4e456d6091157510dec6ee086b3700c24b2a6c0e78
+- 2026-11-19 23:53: brief selado docs/briefs/110-ship-to-production-tech-lead-121.md 5e35c3c414f4181e00b2e7095f62de1666352137035f3f31cba86c619a0388d0
+- 2026-11-19 23:54: brief selado docs/briefs/110-ship-to-production-tech-lead-122.md 73996b18235531c5e26c7598187b195b7c7f2d0b3f6bc85993440e7d3be059ea
+- 2026-11-19 23:54: brief selado docs/briefs/110-ship-to-production-qa-engineer-68.md 20ffd75723a0c90604e37842f73bd974add2fc7dab1169cb40e33f5849e87fc5
+- 2026-11-19 23:55: brief selado docs/briefs/110-ship-to-production-tech-lead-123.md 2cce32d30baaf5eb79ff32d988932cf4814a7020801f942cd9a13846dafbb4ec
+- 2026-11-19 23:57: brief selado docs/briefs/110-ship-to-production-ux-designer-17.md c47b6acce1ba0126f1fa5576a6abf725866b937ed53de9eb9256bea0c701290e
+- 2026-11-19 23:57: brief selado docs/briefs/110-ship-to-production-react-frontend-46.md 8847c1c64b76c05954ea172ca6d06d3d6eb14ff307e7c9ad6da88ca7cbd9e6c9
+- 2026-11-19 23:58: brief selado docs/briefs/110-ship-to-production-software-architect-26.md 26057f6c6073681b0adb0c35dc7fdb734ab4d6bfd23a235db582868f32264dba
+- 2026-11-19 23:58: brief selado docs/briefs/110-ship-to-production-tech-lead-124.md e7d865c90c0d2a713a41c5e57acf7cbf0b1bde853765694db65bbc4c4894abe5
+- 2026-11-19 23:59: brief selado docs/briefs/110-ship-to-production-devops-engineer-36.md 31d6741c5a05369970038d4bae33fff7f450810324f4aed4a9eb02bc098b7fd9
+- 2026-11-20 00:00: brief selado docs/briefs/110-ship-to-production-qa-engineer-69.md 35acd8f2359d02ae9106dbf37dc31328b2659bce68fecc96d1f3e1259a4de596
+- 2026-11-20 00:01: brief selado docs/briefs/110-ship-to-production-react-frontend-47.md e4d5de11b5e6562e4c1dc986ad638e86ae5fdbd022f0a75549643ed1614e8adb
+- 2026-11-20 00:01: E2.411 lote 6 aprovado (sem achados); E2.412 review e E2.413 QA do lote 2 do front aprovados em b3a7a9eb (mutantes M1 a M3 mortos); E2.414 UX aprovada com A1 a A6 de texto, volta E2.421 antes do merge (ordem do dono: autoexplicativo); E2.415 lote 4 reprovado (A1 prettierignore ainda ignora e2e, A2 lock com mermaid-cli), volta E2.420 e lock com o assistente; E2.419 K-128 feito (T11, T13, T14 no COM_TAMBEM), commit fila763; O14 com o lint corrigido em 0f805e90; E2.416 K-203/K-104, E2.417 K-371 (parecer, .githooks é do dono) e E2.418 K-088 em curso.
