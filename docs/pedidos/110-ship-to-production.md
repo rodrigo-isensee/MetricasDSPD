@@ -581,6 +581,7 @@
 - E2.568 (tech-lead): review da proposta do K-435.
 - E2.569 (node-backend): cobertura de ramos do lote K-432 com K-431 (99,95%, 2 ramos de 4872 descobertos): achar e cobrir.
 - E2.570 (devops-engineer): K-442, ajustes A1 a A5 da proposta do K-435 com a opção B decidida pelo dono.
+- E2.571 (tech-lead): delta do review da proposta do K-435 depois do K-442.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1907,3 +1908,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 07:43: K-435: dono escolheu a opção B (decisão anotada abaixo). Lote A do front publicado na homologação (pipeline 192450, homolog 0f071433, bundle index-3GdATsj0.js). Os 2 ramos descobertos do lote back estão em coleta.ts:327 e :373 (paginasLidas ausente, commit 77c60e41 do K-431); E2.569 cobre. MR !81 de docs do K-435 aberto.
 - 2026-11-20 07:44: brief selado docs/briefs/110-ship-to-production-node-backend-102.md c6b290c9c99207d9064f2c270a529b2511ac4f649703e6dcd8f4740b70d76a9d
 - 2026-11-20 07:44: brief selado docs/briefs/110-ship-to-production-devops-engineer-42.md b4477cdf75919ff0ccdbac598f6df3d44fd0ecc67178a435c64b19084e355e8c
+- 2026-11-20 07:47: brief selado docs/briefs/110-ship-to-production-tech-lead-178.md 64586d36ec6f7a669e084c2e9a75aad560f58b2f9fc81e1123f0342fee600587
