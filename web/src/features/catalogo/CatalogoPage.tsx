@@ -7,10 +7,10 @@ import { linhasDoCatalogo } from './linhas'
 const GRUPOS = ['Todos', 'Núcleo', 'Complementar'] as const
 
 /**
- * `/metricas`: o catálogo das métricas do briefing, das complementares e da percepção, com a espera invisível em uma linha por nível, com painel, grupo, fonte, status e link para o painel.
+ * Seção "Catálogo de métricas" da Ajuda (`/ajuda#catalogo`; o antigo `/metricas` redireciona para ela): o catálogo das métricas do briefing, das complementares e da percepção, com a espera invisível em uma linha por nível, com painel, grupo, fonte, status e link para o painel.
  * Dado estático do bundle (sem endpoint, sem dado pessoal). Nenhuma métrica é plotada aqui.
  */
-export default function CatalogoPage() {
+export function SecaoCatalogo() {
   const todas = useMemo(() => linhasDoCatalogo(), [])
   const totalMetricas = new Set(todas.map((l) => l.codigo)).size
   const [grupo, setGrupo] = useState<(typeof GRUPOS)[number]>('Todos')
@@ -20,10 +20,15 @@ export default function CatalogoPage() {
     (l) => (grupo === 'Todos' || l.grupo === grupo) && (painel === 'todos' || l.painel === painel),
   )
   return (
-    <div className="flex flex-col gap-4">
-      <h1 tabIndex={-1} data-foco-rota className="text-2xl font-bold">
+    <section
+      id="catalogo"
+      aria-labelledby="catalogo-titulo"
+      tabIndex={-1}
+      className="flex flex-col gap-4 outline-none"
+    >
+      <h2 id="catalogo-titulo" className="text-lg font-bold">
         Catálogo de métricas
-      </h1>
+      </h2>
       <p className="text-sm text-texto-2">
         Tudo o que existe no DSPD: {fmtInteiro(totalMetricas)} métricas (as do briefing, as
         complementares acrescentadas depois dele e a de percepção, a pesquisa de valor do serviço);
@@ -95,13 +100,14 @@ export default function CatalogoPage() {
           s: l.dados,
           a: (
             <Link to={l.destino} className="alvo inline-flex items-center text-acento underline">
-              Ir ao painel <span className="sr-only">de {l.codigo}</span>
+              Ir ao painel{' '}
+              <span className="sr-only">
+                de {l.nome}, código {l.codigo}
+              </span>
             </Link>
           ),
         }))}
       />
-    </div>
+    </section>
   )
 }
-
-export const handle = { titulo: 'Catálogo de métricas' }

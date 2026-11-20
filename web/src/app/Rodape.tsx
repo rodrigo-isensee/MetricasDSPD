@@ -23,6 +23,9 @@ export function Rodape() {
           <Link to="/ajuda#regras" className="text-acento underline">
             Regras de uso
           </Link>
+          <Link to="/ajuda#catalogo" className="text-acento underline">
+            Catálogo de métricas
+          </Link>
         </p>
       </div>
     </footer>

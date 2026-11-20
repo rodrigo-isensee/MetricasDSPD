@@ -4,10 +4,20 @@ import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { fmtData, textoJanela } from '@/lib/formatar'
 import { Link } from 'react-router'
 import { TERMOS, type Termo } from '@/content/termos'
+import { SecaoCatalogo } from '@/features/catalogo/CatalogoPage'
 
 const GRUPOS: readonly { grupo: Termo['grupo']; titulo: string }[] = [
   { grupo: 'numeros', titulo: 'Como lemos os números' },
   { grupo: 'fluxo', titulo: 'Termos do fluxo' },
+]
+
+const INDICE: readonly { id: string; rotulo: string }[] = [
+  { id: 'regras', rotulo: 'Regras de uso' },
+  { id: 'percentis', rotulo: 'Percentis' },
+  { id: 'resumo', rotulo: 'Resumo do Operacional' },
+  { id: 'glossario', rotulo: 'Glossário' },
+  { id: 'catalogo', rotulo: 'Catálogo de métricas' },
+  { id: 'criterios', rotulo: 'Mudanças de critério' },
 ]
 
 function Ancora({ id, children }: { id: string; children: string }) {
@@ -27,11 +37,23 @@ export default function AjudaPage() {
     <div className="flex max-w-3xl flex-col gap-6">
       <CabecalhoPainel
         titulo="Ajuda"
-        pergunta="Como ler os painéis: regras de uso, leitura dos números e mudanças de critério."
+        pergunta="Como ler os painéis: regras de uso, leitura dos números, catálogo de métricas e mudanças de critério."
         dataCorte={data}
         slug="ajuda"
         copiarLink={false}
       />
+      <nav aria-label="Nesta página">
+        <h2 className="text-lg font-bold">Nesta página</h2>
+        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
+          {INDICE.map((i) => (
+            <li key={i.id}>
+              <Link to={`#${i.id}`} className="alvo inline-flex items-center text-acento underline">
+                {i.rotulo}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <section>
         <h2 className="text-lg font-bold">Como ler os painéis</h2>
         <p>
@@ -104,6 +126,7 @@ export default function AjudaPage() {
           </div>
         ))}
       </section>
+      <SecaoCatalogo />
       <section id="criterios" tabIndex={-1} className="outline-none">
         <h2 className="text-lg font-bold">Mudanças de critério</h2>
         <table className="w-full border-collapse text-sm">

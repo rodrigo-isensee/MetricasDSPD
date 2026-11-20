@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { CHAVE_PREFERENCIAS, origemDaMetrica } from '@metricas-dspd/contratos'
@@ -13,7 +13,28 @@ const sustentacao = LINHAS.filter(
   (x) => x.painel === 'sustentacao' && x.grupo === 'Complementar',
 ).length
 
-describe('Catálogo de métricas (/metricas)', () => {
+describe('Catálogo de métricas (seção da Ajuda; /metricas continua abrindo)', () => {
+  it('/metricas leva à seção do catálogo dentro da Ajuda, por replace, e o foco vai à seção', async () => {
+    const { roteador } = renderizarApp('/metricas?equipe=fluig')
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/ajuda'))
+    expect(roteador.state.location.hash).toBe('#catalogo')
+    expect(roteador.state.historyAction).toBe('REPLACE')
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ajuda')
+    await waitFor(() => expect(document.getElementById('catalogo')).toHaveFocus())
+  })
+
+  it('a Ajuda mostra o catálogo como seção, com a tabela dentro dela', async () => {
+    renderizarApp('/ajuda')
+    const h = await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    const secao = h.closest('section') as HTMLElement
+    expect(secao).toHaveAttribute('id', 'catalogo')
+    expect(within(secao).getByRole('table', { name: /^Catálogo de métricas:/ })).toBeInTheDocument()
+  })
+
   it('lista 67 linhas (45 do briefing + a PV1 + 3 níveis extras de espera invisível; 35 complementares), espera invisível uma por nível', () => {
     const l = linhasDoCatalogo()
     expect(l).toHaveLength(67)
@@ -78,8 +99,8 @@ describe('Catálogo de métricas (/metricas)', () => {
 
   it('o parágrafo de abertura e a legenda falam de dado real, sem dado fictício', async () => {
     const total = new Set(linhasDoCatalogo().map((x) => x.codigo)).size
-    renderizarApp('/metricas')
-    await screen.findByRole('heading', { level: 1, name: 'Catálogo de métricas' })
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
     expect(
       screen.getByText(
         new RegExp(
@@ -101,10 +122,10 @@ describe('Catálogo de métricas (/metricas)', () => {
 
   it('mostra a tabela com status escrito e link que abre o cartão; filtros por painel e grupo', async () => {
     const u = userEvent.setup()
-    renderizarApp('/metricas')
-    await screen.findByRole('heading', { level: 1, name: 'Catálogo de métricas' })
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
     expect(screen.getByTestId('contagem-catalogo')).toHaveTextContent(`${total} de ${total} linhas`)
-    const tabela = screen.getByRole('table')
+    const tabela = screen.getByRole('table', { name: /^Catálogo de métricas:/ })
     const linha = within(tabela).getByRole('row', { name: /O5 Eficiência de fluxo/ })
     expect(linha).toHaveTextContent('Complementar')
     // A coluna Dados diz a situação pelo mapa de origem: O5 é real.
@@ -149,8 +170,8 @@ describe('Catálogo de métricas (/metricas)', () => {
 
   it('o link do catálogo leva ao painel com a seção aberta no cartão', async () => {
     const u = userEvent.setup()
-    renderizarApp('/metricas')
-    await u.click(await screen.findByRole('link', { name: /Ir ao painel de T6/ }))
+    renderizarApp('/ajuda')
+    await u.click(await screen.findByRole('link', { name: /Ir ao painel de .*, código T6/ }))
     expect(await screen.findByTestId('metrica-T6')).toBeInTheDocument()
   })
 

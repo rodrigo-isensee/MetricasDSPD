@@ -37,7 +37,6 @@ test.describe('Sustentação no Operacional: menu, seletor e fontes', () => {
       'Operacional',
       'Tático',
       'Estratégico',
-      'Catálogo de métricas',
       'Dados e coletas',
     ])
     await expect(painel.cabecalho.linkPara('Sustentação')).toHaveCount(0)
@@ -566,7 +565,7 @@ test.describe('Visão Resumo', () => {
     }
     await painel.ir('/metricas')
     const destinos = await page
-      .getByRole('table')
+      .getByTestId('tabela-catalogo')
       .getByRole('link')
       .evaluateAll((els) => els.map((e) => e.getAttribute('href')!))
     for (const h of destinos.filter((h) => h.startsWith('/operacional')))
