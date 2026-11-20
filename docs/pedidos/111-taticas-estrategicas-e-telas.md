@@ -22,6 +22,7 @@
 - E1.8 (node-backend): L3, fotografias de contrato refeitas e documentação da API.
 - E1.9 (react-frontend): L3, telas do lote com segmento único e os textos da UX.
 - E1.10 (tech-lead): delta do review dos lotes L1 a L3 depois da volta.
+- E1.11 (qa-engineer): delta do QA dos lotes L1 a L3 depois da volta.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -157,3 +158,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-15.md 1530ac1b8123ae53850830094addbc75a6dfbfab0a0eaf64f8f5e36c4357ac8a
 - 2026-11-20 16:44: Back promovido (!95, homolog 9e6b5e81: B1 + K-447 + K-449, K-439) e publicado (pipeline 192504, /health/live 200). Volta do L3 feita: E1.8 (fotografias e docs:check rc=0) e E1.9 (telas e notas; 432 vitest); commits 7d7100c4 e 24999aa7 no remoto. Delta E1.10.
 - 2026-11-20 16:44: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-8.md fe805855aec58ef720511cdc96b135344e33991c1bd45a5661982a764c181bbb
+- 2026-11-20 16:47: E1.10 delta do review dos lotes L1 a L3 aprovado em 24999aa7 (A1 a A5 resolvidos; A6, data das versões, ajustar se o merge for noutro dia; A7 e A8 recomendados no K-462). Plano confirmado na develop e na homolog do back. Decisão técnica do Jarvis: os lotes L1 a L3 entram já na develop e na homolog (a feature/110-te-lotes vira lote), e o L4 em diante sai de branch nova a partir da develop. Delta do QA E1.11 antes.
+- 2026-11-20 16:47: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-8.md 64613efa4bf546dc1d6cde39249323f7cacce7daabb70f3bcdb77b1cbc056302
