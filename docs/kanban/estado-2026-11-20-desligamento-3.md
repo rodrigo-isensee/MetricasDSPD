@@ -7,7 +7,7 @@ O QA E2.597 (delta da F2) está rodando e pode cair. Se cair, refazer com docs/b
 
 ## Back (develop 08ec989de)
 - Back completo para a 0.4.0, sem promoção: lote 3, K-215, K-088 com K-432, K-431, K-433, K-435 com K-442 e K-443 (docs).
-- Passo 1 da 0.4.0, plano E2.347: merge da develop na fix/110-visao-geral-real (worktree /home/rodrigoisensee/MetricasDSPD-wt/visao-geral-real, head 1fefee4b). Pedido ao assistente pela fila910, ainda sem resposta.
+- Passo 1 da 0.4.0, plano E2.347: merge da develop na fix/110-visao-geral-real (worktree /home/rodrigoisensee/MetricasDSPD-wt/visao-geral-real, head 1fefee4b) feito sem commit, com MERGE_HEAD e um conflito só: docs/contratos/metricas/VISAO_GERAL.md, página gerada. Na volta: node-backend resolve, de preferência regenerando com docs:gerar, e o assistente commita.
 - Passo 2: o tech-lead faz a troca de versão para 0.4.0 num commit só no topo dessa branch (pacotes contratos, metricas e mock em 0.3.0 hoje; changelog), abre o MR e promove. Depois disso, o PR de release homolog para main, que é do dono.
 - Depois da 0.4.0: B1 (!80), K-146 passo 1, K-439.
 
