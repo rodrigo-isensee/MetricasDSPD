@@ -410,6 +410,7 @@
 - E2.397 (tech-lead): delta do review dos times de fluxos ativos.
 - E2.398 (node-backend): O14 agrupado pela Origem da demanda (campo 49).
 - E2.399 (react-frontend): conflito do Expandir com os termos na develop do front.
+- E2.400 (react-frontend): E8 A1 sem a fonte de métricas na aba Apontamento (regra do 060).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1464,3 +1465,7 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 20:49: fila678: worktree visao-geral-front (fix/110-visao-geral-front, d0a5028, já com os termos). A tela da Visão geral espera os contratos 0.4.0 publicados (semDadoReal) para tipar; o porte começa depois da 0.4.0 (plano E2.347).
 - 2026-11-19 20:50: fila722: Expandir em conflito com a develop do front depois dos termos (TabelaDados.tsx, CartaoT7.tsx). fila741: o assistente deixa o merge com marcadores e um react-frontend resolve; E8 A1 passa na frente.
 - 2026-11-19 20:51: brief selado docs/briefs/110-ship-to-production-react-frontend-38.md 75c59ba226076d5892818bd6842c16da8d89f38fb1d3b7f3bb794339f507a11d
+- 2026-11-19 21:04: E2.399: conflito do Expandir com os termos resolvido (TabelaDados com Expandir e TermoDica por coluna; CartaoT7 com LIMITE_LINHAS e LegendaPercentis direta); tsc, eslint e testes rc 0 (tatico.test caiu 2 vezes por tempo na 1ª rodada, 21/21 isolado). fila742: concluir o merge, pronto, e2e e publicação.
+- 2026-11-19 21:08: fila736: lote 2 do back com pg 375 de 375; pronto caiu só por timeout de 90 s em testes do web/ do back (carga com o front em paralelo). fila743: pronto de novo sem o front rodando junto.
+- 2026-11-19 21:11: brief selado docs/briefs/110-ship-to-production-react-frontend-39.md 69db1fb253b9775cea80f35c6ae12782156b3e2caa5c8d7208f4a17f627a6713
+- 2026-11-19 21:11: fila719: E8 A1 com a develop do front (c2bc3937): e2e 30 rc 0; pronto caiu em sem-fonte-metricas.test (equipesDoFluxo.ts usa a fonte de métricas, regra do 060: regressão real) e em 2 testes por tempo. E2.400 corrige sem burlar a regra.
