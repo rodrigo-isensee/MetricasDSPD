@@ -1,12 +1,23 @@
 import { test, expect } from '../fixtures/base'
+import type { Page } from '@playwright/test'
 
 // QA B3: K-008 (Sustentacao), K-025 (Espera invisivel), K-026 (Visao geral). Ver docs/qa/001-B3.md.
 const SUST = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'EI-SUST']
+
+// P-110-41 / CA-7 (docs/ux/110-expandir-10-linhas.md): cartao grande (S1, O2...) abre sempre recolhido, sem memoria.
+// O corpo e o rodape (selo de fonte) so existem expandidos; o teste expande como a pessoa faz, pelo botao do cartao.
+async function expandir(page: Page, codigo: string) {
+  const botao = page.getByTestId(`recolher-${codigo}`)
+  await expect(botao, `botao Recolher/Expandir de ${codigo}`).toBeVisible()
+  if ((await botao.getAttribute('aria-expanded')) === 'false') await botao.click()
+  await expect(botao).toHaveAttribute('aria-expanded', 'true')
+}
 
 test.describe('K-008 Sustentacao', () => {
   test.beforeEach(async ({ painel, page }) => {
     await painel.ir('/operacional?cadencia=sustentacao')
     await expect(page.locator('[aria-busy="true"]')).toHaveCount(0)
+    await expandir(page, 'S1')
   })
 
   test('SUS-01 recorte, cartoes S1..S7 e EI com selo de fonte e atencao', async ({
@@ -84,7 +95,7 @@ test.describe('K-008 Sustentacao', () => {
 
     await expect(page.getByTestId('metrica-S1')).toContainText(/h úteis/)
     await expect(page.getByTestId('metrica-S1')).toContainText(
-      /P5 · alvo \d+(?:,\d+)? dias? úteis?/,
+      /P5 · alvo \d+(?:,\d+)? (?:dia útil|dias úteis)/,
     )
   })
 
@@ -289,6 +300,7 @@ test.describe('K-026 Visao geral', () => {
     await page.goto('/operacional?cadencia=diaria')
     await expect(page.getByTestId('metrica-O2')).toBeVisible()
     await expect(page.getByTestId('metrica-O2')).not.toHaveAttribute('aria-busy', 'true')
+    await expandir(page, 'O2')
     const painelTxt = await page.getByTestId('metrica-O2').innerText()
     expect(vg.length).toBeGreaterThan(0)
     expect(painelTxt).toContain(vg[0])

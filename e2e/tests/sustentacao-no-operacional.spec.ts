@@ -112,6 +112,10 @@ test.describe('Sustentação no Operacional: menu, seletor e fontes', () => {
         await mais.locator('summary').click()
         await new PainelPage(page).esperarPronto()
       }
+      // P-110-41 / CA-7: cartao grande abre recolhido e o rodape com o selo de fonte so existe expandido; expande todos antes de ler.
+      const recolhidos = page.locator('[data-testid^="recolher-"][aria-expanded="false"]')
+      for (let n = await recolhidos.count(); n > 0; n = await recolhidos.count())
+        await recolhidos.first().click()
       const cartoes = await page.locator('[data-testid^="metrica-"]').evaluateAll((els) =>
         els.map((e) => ({
           id: e.getAttribute('data-testid')!.replace('metrica-', ''),
