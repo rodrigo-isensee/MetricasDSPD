@@ -704,6 +704,9 @@
 - E2.691 (tech-lead): delta do review da F13.
 - E2.692 (qa-engineer): delta do QA da F13.
 - E2.693 (ux-designer): delta da revisão de UX da F13.
+- E2.694 (tech-lead): delta do review da F9c.
+- E2.695 (qa-engineer): delta do QA da F9c.
+- E2.696 (ux-designer): delta da revisão de UX da F9c.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2274,3 +2277,8 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:37: brief selado docs/briefs/110-ship-to-production-qa-engineer-122.md 38284ea4c284cc8fc83bac0dec4f9705e3aeb58a2b840a9d007606ef0c601791
 - 2026-11-20 11:37: brief selado docs/briefs/110-ship-to-production-ux-designer-54.md e7b333e66362212ccbe83926328f62531b477174a4376eb9ecdec214eb5ccee6
 - 2026-11-20 11:41: E2.693 UX da F13 aprovado em e0a5a38 (A1 a A5 resolvidos). E2.682 volta da F9c feita (978584e, sem push): scrollBy no lugar de mouse.wheel, sem @movel nos casos sem toque, ordem do aviso antes do #root, texto do 5.13, #root oculto, MOB-CA-26. Sem prova no celular-webkit (WebKit não instalado): instalação e rodada pela fila970. RESP-01 estoura 30 s com a máquina em carga (1 de 8 com 1 worker), sem relação com a F9c: cartão K-454.
+- 2026-11-20 11:42: fila970: F9c no remoto (978584ed). Deltas E2.694 a E2.696.
+- 2026-11-20 11:42: brief selado docs/briefs/110-ship-to-production-tech-lead-212.md bcc1b2af5b8a706138fafd990976fa4a24759d9167282ae196b421452ddac6ca
+- 2026-11-20 11:42: brief selado docs/briefs/110-ship-to-production-qa-engineer-123.md 673216ccef3caccb4eae254ce21646b33f93e67fc207b40ca20f9159dd924797
+- 2026-11-20 11:42: brief selado docs/briefs/110-ship-to-production-ux-designer-55.md e6f9f49049e6c893391c296fd715f9c0f7821b799914d98d0020d2e593f2b161
+- 2026-11-20 11:43: F13 aprovada em e0a5a38: E2.691 review (A1 e A2 resolvidos; A3 recomendado, role status já com texto pode não ser anunciado), E2.692 QA (8/8 na segunda rodada, mutante pointer coarse morre; A1 recomendado, devolver o foco ao Compartilhar ao Fechar), E2.693 UX. Recomendados no K-455. Pareceres e fila pela fila971 (depois da F7b). WebKit: o Playwright instalou, mas faltam bibliotecas do sistema (sudo); comando passado ao dono.
