@@ -668,6 +668,7 @@
 - E2.655 (react-frontend): F5 do K-074, sem sugestão por papel e confirmação com desfazer nas ações em massa.
 - E2.656 (react-frontend): F2, teste da percepção com o texto antigo do anúncio.
 - E2.657 (qa-engineer): F7b, CLS do topo a 375 px contra a base.
+- E2.658 (software-architect): plano das 14 métricas táticas e estratégicas com as decisões do dono (Q-1 a Q-12).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2175,3 +2176,4 @@ DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostra
 - 2026-11-20 10:28: brief selado docs/briefs/110-ship-to-production-react-frontend-88.md cb59b6d013b240d759f357c4bfccb658d9162d67e3e1d735fcf06583bed4c93c
 - 2026-11-20 10:31: E2.651 QA da F7b aprovado no delta (96 verdes; A1 resolvido) com A2: CLS a 375 px em 0,072 e 0,165 (limite 0,1, ADR 0003) sem saber se vem do commit; antes do merge, E2.657 mede contra a base. E2.656 feito: percepcao.test.tsx com o texto novo (dd4ba3f; 100/100); push e lote K-436 + F2 refeito pela fila953. Q-11 = A e Q-12 = A anotadas; última pergunta (K-446 A2) feita.
 - 2026-11-20 10:31: brief selado docs/briefs/110-ship-to-production-qa-engineer-114.md 4c5b14e4c83807472bfac3fc040fdd9099b44e12066bc6f96c4d94acfabe865e
+- 2026-11-20 10:33: brief selado docs/briefs/110-ship-to-production-software-architect-33.md d6ddedd0525f360483a440425fdeeeb65ce06ff6f5ac59021f0a24b9ac477e41
