@@ -29,6 +29,8 @@
 - E1.15 (node-backend): lotes L1 a L3, cobertura do pacote de métricas e o caso (d) do teste pg.
 - E1.16 (node-backend): lote L4, T12 conta a volta do compromisso para qualquer coluna anterior (Q-4).
 - E1.17 (node-backend): lotes L1 a L3, caso (d) do pg de novo e um ramo do web sem cobertura.
+- E1.18 (tech-lead): review do L4 (T12, Q-4).
+- E1.19 (qa-engineer): QA do L4 (T12, Q-4).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -243,3 +245,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:43: E2.15 K-463 feita (03f0421 no front-k463): a Visão geral mostra cada parte de semDadoReal no lugar, com EstadoSemDadoReal e motivo, sem número; 219 vitest; e2e b3-sust-ei-vg 19 de 20 (SUS-17 recorte da Sustentação, fora do que mudou: assistente confere na develop). A parte S1 do semDadoReal não tem lugar na Visão geral: vai à revisão de UX. Push e carimbo pela fila1046. E2.16 F5 conflitos disparada. Deltas E4.25 e E4.26 dos gráficos disparados (carimbo fix/111-graficos-muitas-categorias no back).
 - 2026-11-20 18:44: E4.25 delta do review dos gráficos aprovado em 7d881b4 (A5 resolvido; A4 recomendado vira cartão). forge-check docs acusa sem frontmatter docs/qa/110-e2e-develop-vermelho.md e docs/qa/111-filtros-sustentacao.md (diagnósticos do QA na worktree front-graficos): acerto do QA antes do commit dos pareceres. Espera o QA E4.26.
 - 2026-11-20 18:45: E4.24 delta do QA do O14 por Origem aprovado em 48318273 (contratos 241, metricas 1532, mock 271, server 3057, web/src/data 81; hash da base conferido). Lote do O14 pela fila1047 (pareceres, pronto, pg, e2e, MR, promoção, publicação e pacotes 0.5.0).
+- 2026-11-20 18:48: E1.16 L4 feita sem commit (te-l4): t12 conta a volta do compromisso para coluna de ordem menor no mesmo quadro, trabalho para backlog não conta, sem área em Área não informada por último, versão criterio-2026-11-20-t12-retorno-antes-do-compromisso; T12 fora do mapa real; metricas 1543 com 100%, server 3024. Commit pela fila1048; review E1.18 e QA E1.19 depois.
