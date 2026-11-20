@@ -20,6 +20,7 @@
 - E2.6 (react-frontend): F5, o e2e F2-A1 de ocultar-lembrado cai na branch da F5 (faixa de ocultas segue depois de Mostrar todas).
 - E2.7 (tech-lead): review do ajuste do e2e F2-A1 na F5.
 - E2.8 (qa-engineer): delta do QA da K-445 depois do merge da F5 corrigida.
+- E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -76,3 +77,6 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 13:31: fila999: F5 no remoto (b78bf32a); F5 trazida à K-445 por merge sem conflito (a997451d). Delta do QA da K-445 E2.8.
 - 2026-11-20 13:31: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-3.md 75a255d1170641e3e92d08d6a0d18fb29ad8a8ef78259480552d5d522bbe0958
 - 2026-11-20 13:35: E2.7 ajuste do F2-A1 aprovado (b78bf32); pareceres da F5 em 5acb83a9; F5 liberada na fila depois do K-448. E2.8 QA da K-445 aprovado em a997451 (23 verdes; bug do F2-A1 fechado). K-445 aprovada: pareceres e fila pela fila1001, depois da F5. Recomendados do review (A1 a A3) e da UX (A1 a A5) no cartão K-458.
+- 2026-11-20 13:37: fila987: lote do back (B1 + K-447 + K-449) com pg 397/397, mas o pronto caiu na cobertura de tools/docs-contratos (ramos 531/532, linhas 99,86%), do K-447; não mesclado. E3.1. fila1001: pareceres da K-445 em 1d08b028.
+- 2026-11-20 13:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-1.md db1e53f87c6a090636d708260215e98e03acabe130a40413ed6084402f59562e
+- 2026-11-20 13:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-1.md 49b0cea1ae5ddf4447afd5d2c2325a2d0a43b79e43a1bec5ba82621582a10932
