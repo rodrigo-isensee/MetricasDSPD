@@ -564,6 +564,7 @@
 - E2.551 (tech-lead): delta do review da F6a do K-074.
 - E2.552 (qa-engineer): delta do QA da F6a do K-074.
 - E2.553 (ux-designer): delta da UX da F6a do K-074.
+- E2.554 (tech-lead): delta do review do plano do K-146.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1847,3 +1848,6 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:31: brief selado docs/briefs/110-ship-to-production-qa-engineer-95.md 4877dbfc85e3bb7fbfa5be11c56b50f33f0f7a7a6268b4aafb4e842fbbc8a432
 - 2026-11-20 03:31: brief selado docs/briefs/110-ship-to-production-ux-designer-31.md dc0a1c0537eae1f656ca7f91d24fcbb13df80610534298f243f2b9e7c9723012
 - 2026-11-20 03:32: Lote do back K-432 (com K-088) e K-431: pg 377 verde, pronto caiu no teste CA-AP-11 (o cliente do worklog agora expõe paginasLidas, do K-431); correção E2.549 no K-431 (o K-433, que contém o K-431, traz depois). Plano do K-146 reprovado (pergunta já decidida, ordem do TS 6), volta E2.548. F6a volta em 8f429234, deltas E2.551 a E2.553. Lote A do front com o prettier do spec da T14 corrigido (1389c89), pronto relançado.
+- 2026-11-20 03:33: brief selado docs/briefs/110-ship-to-production-tech-lead-173.md f585b9fa97912c41a62b2890362b780dca28d97b5a96f5069397cd3b11453ff4
+- 2026-11-20 03:36: brief selado docs/briefs/110-ship-to-production-security-engineer-41.md d412fdf45b0fe73334cc9b9c14cf2c21f61ff9db3bd17ff4c9f245a19331cc06
+- 2026-11-20 03:37: Plano do K-146 aprovado (E2.554, d596766b): ordem server no eslint 10, TS 6 do back, TS 6 do front; raiz e front no eslint 10 esperam o jsx-a11y; TS 7 por último. MR pela fila857. F6a aprovada no review (E2.551) e na UX (E2.553), QA E2.552 em curso. K-431 com o CA-AP-11 em 34166aed; segurança E2.550 em curso; K-433 em 787b5166 com o K-431.
