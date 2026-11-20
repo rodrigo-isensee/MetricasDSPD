@@ -579,6 +579,8 @@
 - E2.566 (qa-engineer): QA do K-438 no front.
 - E2.567 (devops-engineer): K-435, proposta de alvo e2e mínimo do front na CI ou na rodada noturna (só documento).
 - E2.568 (tech-lead): review da proposta do K-435.
+- E2.569 (node-backend): cobertura de ramos do lote K-432 com K-431 (99,95%, 2 ramos de 4872 descobertos): achar e cobrir.
+- E2.570 (devops-engineer): K-442, ajustes A1 a A5 da proposta do K-435 com a opção B decidida pelo dono.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -686,6 +688,7 @@ DECISÃO DO DONO (2026-11-19 19:55): Expandir/Recolher: a lista ou tabela recolh
 DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de workflows habilitados no BusinessMap (is_enabled); guardar o campo em ref_workflow com vigência e filtrar em lerTimesOpcoes; histórico intacto. → "A" · atributos: confere=seguro; forge=0.47.9
 DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo 49 do BusinessMap 'Origem da demanda' (6 opções), em vez de área e sistema, que não estão preenchidos. → "A" · atributos: confere=seguro; forge=0.47.9
 ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções do dia na fila de publicação. → "toque o resto do bacjklog"
+DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium completos do front em rodada noturna da develop; o time aplica o K-442 e o dono leva a proposta ao DevOps da Unifique → "B" · atributos: confere=barato; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -1898,3 +1901,9 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:38: E2.567 K-435: proposta escrita em docs/devops/110-k435-e2e-ci.md (hoje o e2e do front não roda em lugar visível; A @smoke no MR, B chromium noturno em 2 shards, C suíte em todo MR; recomenda B e depois A, sem serviço pago, cota do runner com o DevOps da Unifique). Commit barrado pelo sandbox (índice da worktree só leitura); commit e push pela fila878. ERRO-JARVIS: pedi commit ao agente numa worktree de MetricasDSPD-wt, onde só o assistente commita; daqui em diante, nessas worktrees, brief com Sem commit e commit pelo assistente.
 - 2026-11-20 07:38: brief selado docs/briefs/110-ship-to-production-tech-lead-177.md a2475f702e1ca03de1d767fd117ee6ef1b7951bcb113ed7e0aee1f8bff4b9414
 - 2026-11-20 07:41: Proposta do K-435 commitada (11f0e031, fila878) e aprovada no review E2.568 (citações conferem nos dois repositórios, recomendação sem serviço pago; A1 a A5 recomendados no cartão K-442). Commit do parecer e MR de docs pela fila879. Levar a opção B ao DevOps da Unifique é ação do dono (pergunta feita).
+- 2026-11-20 07:43: Lote do back K-432 (com K-088, 4cc7318f) e K-431 (dadc8354) sobre a develop 6b7debd00: pronto rc 1 só na cobertura de ramos do server (99,95%, 4870/4872); pg rc 0; não mesclado (fila866). E2.569 acha e cobre os 2 ramos.
+- 2026-11-20 07:43: brief selado docs/briefs/110-ship-to-production-node-backend-102.md 1e74fb9d5a780948b751eab34e9075a9165bf6accfd8eefc6ef847fbb75df7b8
+- 2026-11-20 07:43: brief selado docs/briefs/110-ship-to-production-node-backend-102.md f507363cf624f14a957d2d01ec227c01cab1da5fad1799e677a1a5b3d1260eaa
+- 2026-11-20 07:43: K-435: dono escolheu a opção B (decisão anotada abaixo). Lote A do front publicado na homologação (pipeline 192450, homolog 0f071433, bundle index-3GdATsj0.js). Os 2 ramos descobertos do lote back estão em coleta.ts:327 e :373 (paginasLidas ausente, commit 77c60e41 do K-431); E2.569 cobre. MR !81 de docs do K-435 aberto.
+- 2026-11-20 07:44: brief selado docs/briefs/110-ship-to-production-node-backend-102.md c6b290c9c99207d9064f2c270a529b2511ac4f649703e6dcd8f4740b70d76a9d
+- 2026-11-20 07:44: brief selado docs/briefs/110-ship-to-production-devops-engineer-42.md b4477cdf75919ff0ccdbac598f6df3d44fd0ecc67178a435c64b19084e355e8c
