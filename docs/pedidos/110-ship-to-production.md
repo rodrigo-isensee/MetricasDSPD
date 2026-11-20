@@ -573,6 +573,7 @@
 - E2.560 (qa-engineer): QA do K-436 no front.
 - E2.561 (ux-designer): revisão de UX do K-436 no front.
 - E2.562 (react-frontend): lint do teste da cobertura do K-177 (taticas.test.tsx:663, sem o ?? desnecessário).
+- E2.563 (tech-lead): K-437, docs:gerar mantém a data de Revisão quando o conteúdo da página não muda.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1876,6 +1877,7 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:13: brief selado docs/briefs/110-ship-to-production-ux-designer-33.md 5c6f8c29a8da81c339bc66d78da7a8dc57b10b5c03700aafbc037cc879d0d97d
 - 2026-11-20 07:16: brief selado docs/briefs/110-ship-to-production-react-frontend-69.md 47e7a25e2bca8ee902fc2d36e72dbb616c542273da30962c7cca1c12434596f3
 - 2026-11-20 07:17: Lote A do front caiu num único erro de lint do teste da cobertura do K-177 (taticas.test.tsx:663, fila815; e2e complementares rc 0); E2.562 corrige. K-436 aprovado no review (E2.559, A1 e A2 recomendados), QA E2.560 em curso.
-- 2026-11-20 07:21: E2.562 feito: K-177 em ad2ccb9 (só taticas.test.tsx:663; eslint e prettier rc 0, vitest 41/41 rodado de web/). Push e lote A refeito pela fila871. Melhoria vista: o vitest do front roda de web/ por causa do alias @, e o PQ de brief tem que usar essa forma.
+- 2026-11-20 07:17: E2.562 feito: K-177 em ad2ccb9 (só taticas.test.tsx:663; eslint e prettier rc 0, vitest 41/41 rodado de web/). Push e lote A refeito pela fila871. Melhoria vista: o vitest do front roda de web/ por causa do alias @, e o PQ de brief tem que usar essa forma.
 - 2026-11-20 07:18: Lote 3 do back na develop (!79, squash, develop 6b7debd00): docs de contratos regeradas em e36945a2b; pronto rc 0, web 1932/1932, pg 376/376, e2e 96 (fila861). Sem promoção; seguem K-432 com K-431 e o K-433 para a 0.4.0.
-- 2026-11-20 07:24: K-436 aprovado em review (E2.559), QA (E2.560: ui 148/148, specs 11 e 40 verdes, mutante derruba 6, axe 12/12) e UX (E2.561) no head b3761425; recomendados no cartão K-440. Commit dos pareceres pela fila872; merge na fila do front depois do lote C e do F6a.
+- 2026-11-20 07:19: K-436 aprovado em review (E2.559), QA (E2.560: ui 148/148, specs 11 e 40 verdes, mutante derruba 6, axe 12/12) e UX (E2.561) no head b3761425; recomendados no cartão K-440. Commit dos pareceres pela fila872; merge na fila do front depois do lote C e do F6a.
+- 2026-11-20 07:19: brief selado docs/briefs/110-ship-to-production-tech-lead-175.md 238af3261c45f39f2fbee93f6f0dc479ca2d8d0f20958d38987c4d3318bcb01d
