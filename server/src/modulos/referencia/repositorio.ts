@@ -18,10 +18,11 @@ export async function lerEquipesBM(db: Consultavel, S: Esquemas = esquemasDoAmbi
   return r.rows.map((x) => x.equipe);
 }
 
-/** Times ativos da tabela de times (vigência aberta): o filtro de equipe do painel operacional real. Nenhuma agregação por time. */
+/** Times ativos da tabela de times (vigência aberta): alimenta o cálculo (limite do O1). Sem filtro de workflow habilitado, para não mudar o histórico sem marca T2.6 (E2.396, A1); o filtro de habilitado vive só em `lerTimesOpcoes`. Nenhuma agregação por time. */
 export async function lerTimesAtivos(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<string[]> {
   const r = await db.query<{ nome: string }>(
-    `SELECT DISTINCT nome FROM ${S.bm}.ref_time WHERE vigente_ate IS NULL AND ativo = true ORDER BY nome`);
+    `SELECT DISTINCT t.nome FROM ${S.bm}.ref_time t
+     WHERE t.vigente_ate IS NULL AND t.ativo = true ORDER BY t.nome`);
   return r.rows.map((x) => x.nome);
 }
 
@@ -32,7 +33,9 @@ export type TimeOpcao = { nome: string; rotulo: string; quadroId: string | null 
 /**
  * Times ativos com rótulo legível e quadro (E2.269). A carga inicial gravou 47 times como "Workflow <id>" (provisório, plano 052 F0);
  * enquanto a correção de nome não entra em `ref_time`, o rótulo vem do nome do workflow lido do BusinessMap (`ref_workflow.nome`).
- * O quadro vem de `ref_time_workflow` (vigente, situação time). Sem nome melhor, o rótulo segue o do time. Nenhuma coluna de pessoa.
+ * O quadro vem de `ref_time_workflow` (vigente, situação time). Só entra time cujo workflow vigente está habilitado no BusinessMap (E2.389,
+ * `ref_workflow.habilitado`; nulo = ainda não lido, conta como habilitado para não esvaziar o filtro; time sem workflow ligado segue como estava).
+ * Workflow desabilitado só tira a opção do filtro: vigências, cards e métricas do time ficam intactos. Sem nome melhor, o rótulo segue o do time. Nenhuma coluna de pessoa.
  */
 export async function lerTimesOpcoes(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<TimeOpcao[]> {
   const r = await db.query<{ nome: string; rotulo: string; quadro_id: string | null }>(
@@ -42,7 +45,7 @@ export async function lerTimesOpcoes(db: Consultavel, S: Esquemas = esquemasDoAm
      FROM ${S.bm}.ref_time t
      LEFT JOIN ${S.bm}.ref_time_workflow tw ON tw.time_id = t.time_id AND tw.vigente_ate IS NULL AND tw.situacao = 'time'
      LEFT JOIN ${S.bm}.ref_workflow w ON w.quadro_id = tw.quadro_id AND w.workflow_id = tw.workflow_id AND w.vigente_ate IS NULL
-     WHERE t.vigente_ate IS NULL AND t.ativo = true
+     WHERE t.vigente_ate IS NULL AND t.ativo = true AND w.habilitado IS DISTINCT FROM false
      ORDER BY t.nome, tw.workflow_id`);
   return r.rows.map((x) => ({ nome: x.nome, rotulo: x.rotulo, quadroId: x.quadro_id }));
 }

@@ -30,6 +30,8 @@ export type Motivo = 'processo' | 'correcao';
 
 const ehObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const inteiro = (v: unknown): number | undefined => (typeof v === 'number' && Number.isInteger(v) ? v : undefined);
+/** `is_enabled` do workflow (0/1 ou booleano, [INF] do doc 110-times-de-fluxos-ativos): qualquer outra forma vira nulo (não lido), nunca um palpite. */
+const habilitadoDe = (v: unknown): boolean | null => (v === 1 || v === true ? true : v === 0 || v === false ? false : null);
 const idDe = (v: unknown): string | null => (inteiro(v) !== undefined && inteiro(v)! > 0 ? String(v) : null);
 const limpo = (v: unknown, max: number, padrao: string): string => {
   const t = typeof v === 'string' ? v.replace(/[\r\n|`]+/g, ' ').trim().slice(0, max) : '';
@@ -87,7 +89,7 @@ export function linhasWorkflow(quadro: string, corpo: unknown): { linhas: Linha[
       ignorados += 1; // tipo desconhecido não se infere: fica fora e é contado
       continue;
     }
-    linhas.push({ quadro_id: quadro, workflow_id: id, nome: limpo(Object(w).name, 120, `Workflow ${id}`), tipo_api: tipo, nivel: nivelDoWorkflow(quadro, tipo) });
+    linhas.push({ quadro_id: quadro, workflow_id: id, nome: limpo(Object(w).name, 120, `Workflow ${id}`), tipo_api: tipo, nivel: nivelDoWorkflow(quadro, tipo), habilitado: habilitadoDe(Object(w).is_enabled) });
   }
   return { linhas, ignorados };
 }
@@ -160,7 +162,7 @@ interface Esp {
 
 const ESP: readonly Esp[] = [
   { tabela: 'ref_quadro', chave: ['quadro_id'], valores: ['equipe', 'nivel', 'eh_teste'], sem: [], auto: [], soInserir: true },
-  { tabela: 'ref_workflow', chave: ['quadro_id', 'workflow_id'], valores: ['nome', 'tipo_api', 'nivel'], sem: [], auto: ['tipo_api', 'nivel'] },
+  { tabela: 'ref_workflow', chave: ['quadro_id', 'workflow_id'], valores: ['nome', 'tipo_api', 'nivel', 'habilitado'], sem: [], auto: ['tipo_api', 'nivel'] },
   {
     tabela: 'ref_coluna', chave: ['quadro_id', 'coluna_id'], comMotivo: true,
     valores: ['nome', 'tipo_coluna', 'papel', 'ordem', 'limite_wip', 'workflow_id', 'coluna_mae_id', 'section', 'flow_type', 'eh_folha', 'eh_descarte'],
