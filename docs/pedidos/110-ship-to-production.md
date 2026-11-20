@@ -649,6 +649,8 @@
 - E2.636 (tech-lead): review do K-440.
 - E2.637 (qa-engineer): QA do K-440.
 - E2.638 (ux-designer): revisão de UX do K-440.
+- E2.639 (node-backend): K-449, nome no Apontamento some com hosts definidos e rede indefinida; faixa com bits de host recusada.
+- E2.640 (react-frontend): F9b, A11Y-13 do responsivo.spec ajustado ao alvo por toque da F9a.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -757,6 +759,10 @@ DECISÃO DO DONO (2026-11-19 20:08): Filtro de times do fluxo: só times de work
 DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo 49 do BusinessMap 'Origem da demanda' (6 opções), em vez de área e sistema, que não estão preenchidos. → "A" · atributos: confere=seguro; forge=0.47.9
 ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções do dia na fila de publicação. → "toque o resto do bacjklog"
 DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium completos do front em rodada noturna da develop; o time aplica o K-442 e o dono leva a proposta ao DevOps da Unifique → "B" · atributos: confere=barato; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:04): Q-1 das táticas e estratégicas (E2.624): o time amplia o diagnóstico do BusinessMap para listar só as opções dos campos 41 (Gerência) e 50 (Objetivo Estratégico) e o catálogo das etiquetas SISTEMA -, sem conteúdo de card nem dado de pessoa, com parecer do security-engineer antes de rodar → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:04): Q-1 refeita: troca a decisão das 10:04 (A) por B; o próprio dono roda a consulta do roteiro do 099 para listar as opções dos campos 41 e 50 e as etiquetas SISTEMA -; o time não amplia o diagnóstico → "quero refazer eu rodo a consulta" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:05): Q-2 das táticas e estratégicas: recoleta completa fora do horário, primeiro na homologação e depois na produção, para os cards antigos ganharem o valor dos campos 41, 50 e etiquetas SISTEMA - (mesmo caminho da P-110-48) → "2 - A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:06): Q-3 das táticas e estratégicas: card com várias etiquetas SISTEMA - conta inteiro em cada sistema, com nota de que a soma passa de 100% e o total de cards únicos ao lado (T5, E7, E8, T14) → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2108,3 +2114,7 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 10:02: brief selado docs/briefs/110-ship-to-production-qa-engineer-110.md 62e907e228120cb9e580facf5039235f15d22936d10d17fcba39bf5c5f047c9b
 - 2026-11-20 10:02: brief selado docs/briefs/110-ship-to-production-ux-designer-45.md 3555073e49c85306b8a782a477cd541ce45be6a3baaf45ba9c1ada288f75b96f
 - 2026-11-20 10:03: F6a publicada na homologação (pipeline 192465, homolog 673611b9, bundle index-oOShv21t.js). K-439 aprovado no review E1.45 (A1 e A2 recomendados) e no QA E1.46; MR pela fila938, merge depois do B1. K-440 no remoto (f7f6531b); portões E2.636 a E2.638. E2.632 segurança do Apontamento: aprovado com gravidade baixa; rede indefinida só com APONTAMENTO_HOSTS ausente (config.ts:72-84), produção sem nome, homologação com rede definida; A2 do apontamento-nomes segue pendente (rotas.ts:78) e A3 (faixas-ip.ts:16 aceita 10.1.2.3/8); correção K-449 com teste de 3 casos, worktree pela fila939. Melhoria vista: merge da P-110-36 entrou com recomendados de entra nesta volta abertos e sem parecer de segurança da implementação no git.
+- 2026-11-20 10:06: Pedido de decisões do dono em curso (Q-1 = B refeita: o dono roda a consulta; Q-2 = A; Q-3 perguntada). Time segue: K-448 aprovado no review E2.634 (A1 recomendado: mesmo defeito por Mostrar todas e outros caminhos) e no QA E2.635 (63/63, mutante cai, e2e 22); K-440 aprovado no review E2.636 (A1 recomendado: raio do chip) e no UX E2.638; QA E2.637 em curso. E2.633 roteiro de contagens pronto (função q no shell do pod; c41 e c50 dão 0 por construção, só o 49 está ligado; etiquetas SISTEMA não estão na base). K-449 worktree pronta (7cc672f1f); E2.639.
+- 2026-11-20 10:06: brief selado docs/briefs/110-ship-to-production-node-backend-109.md 922eb726550d77104b6e67dc06b8889bc741e3e735808262aa4cfca2d6ea1ed7
+- 2026-11-20 10:06: E2.629 F9b feita em ccff1d9 (variante fixavel: nada sticky com altura < 600; nota da amostra insuficiente sob a tabela com aria-describedby; e2e 4/4; vitest 507). Achado: o A11Y-13 do responsivo.spec cai desde a F9a (sem emular toque); a F9a não pode entrar sozinha, entra junto com a F9b no mesmo lote. E2.640 ajusta o teste na F9b; os portões da F9b vêm depois.
+- 2026-11-20 10:06: brief selado docs/briefs/110-ship-to-production-react-frontend-82.md b6eac4997c073880b88bd0e2bb572a490f88773a050d9411e848a29edeffa9cc
