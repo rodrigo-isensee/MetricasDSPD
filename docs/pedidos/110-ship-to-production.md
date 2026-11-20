@@ -698,6 +698,8 @@
 - E2.685 (react-frontend): volta única da F13.
 - E2.686 (tech-lead): delta do review da 0.4.0 (fallbacks da Visão geral).
 - E2.687 (qa-engineer): delta do QA da 0.4.0 (fallbacks da Visão geral).
+- E2.688 (tech-lead): review dos commits de versão, changelog e testes da 0.4.0 que o delta anterior não cobriu.
+- E2.689 (react-frontend): F2, teste unitário dos dois ramos do MarcadorOculto que a integração com o K-436 deixou sem cobertura.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2254,3 +2256,7 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:15: brief selado docs/briefs/110-ship-to-production-qa-engineer-120.md 3178144526c420e66f6e4def6faf26f2c8055a75fa7ab588bff8598a93122fd7
 - 2026-11-20 11:15: brief selado docs/briefs/110-ship-to-production-qa-engineer-120.md 1351a331233c0ca120d4bfe0c522c16ddbc2e03cf4396825dca4c377c713b6d7
 - 2026-11-20 11:16: brief selado docs/briefs/110-ship-to-production-tech-lead-209.md cb6caa8911c856609733aff10c77b23cde7817d848e05b2d1ec1fd53cc2ac989
+- 2026-11-20 11:19: E2.686 delta do review da 0.4.0 aprovado em 9f85bfa1, sem achado; o parecer registra que 10b33ac3, f09dea4b e 28c34d6a (fragmentos, versão 0.4.0 dos pacotes, testes de origem e exportar) ficaram fora do delta: E2.688. Lote K-436 + F2 (fila942) reprovado: cobertura de ramos 99,96% (web/src/components/ui/MarcadorOculto.tsx linhas 6 e 36, da F2) e 5 e2e por timeout com carga 19 a 24 (103/103 na rodada anterior). Não mesclado; E2.689 cobre os ramos na F2; a 0.4.0 pega o pronto antes; fila966 segue com K-440.
+- 2026-11-20 11:19: brief selado docs/briefs/110-ship-to-production-react-frontend-97.md 73849c29f1bd03d6ec305e0e2234469cf234bd91a31e5e6ca6f2f593c09677b1
+- 2026-11-20 11:20: brief selado docs/briefs/110-ship-to-production-tech-lead-210.md a5e62ee7f19870ae28b7940c87c6d921fdff7d90ec5aa11d633af9d61ca73737
+- 2026-11-20 11:20: E2.687 delta do QA da 0.4.0 aprovado em 9f85bfa1 (25 vitest da Visão geral, 11 e2e, mutante estado ok morre). Pareceres de review e QA na árvore; commit junto com o da E2.688. fila966: worktree de integração front-int-k436-f2 (500423bb, sem push). O assistente segurou K-440 (sai do K-436) e K-448 (sai da F2), que levariam os dois junto: certo, esperam a E2.689; segue F9a + F9b e F7b, com a 0.4.0 na frente.
