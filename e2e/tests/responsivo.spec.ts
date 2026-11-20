@@ -1,4 +1,13 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { test, expect } from '../fixtures/base'
+
+const PACOTE_APONTAMENTO = JSON.parse(
+  readFileSync(
+    fileURLToPath(new URL('../fixtures/apontamento-respostas.json', import.meta.url)),
+    'utf8',
+  ),
+) as { base: unknown }
 
 const ROTAS = [
   '/',
@@ -34,20 +43,19 @@ test('RESP-05 largura máxima de 1440 px centralizada em 1920', async ({ page })
   expect(larg).toBeLessThanOrEqual(1440)
 })
 
-// A7 (UX): cabeçalho não pode quebrar a ponto de a barra sticky ficar coberta, entre 1024 e 1200 px.
+// A7 (UX): cabeçalho não pode quebrar a ponto de cobrir a barra de filtros, que rola com o conteúdo (048-03), entre 1024 e 1200 px.
 for (const w of [1024, 1100, 1180, 1200]) {
-  test(`A7 cabeçalho e barra de filtros sticky sem sobreposição em ${w} px`, async ({
+  test(`A7 cabeçalho e barra de filtros (que rola) sem sobreposição em ${w} px`, async ({
     painel,
     page,
   }) => {
     await page.setViewportSize({ width: w, height: 700 })
     await painel.ir('/operacional?cadencia=semanal')
     await painel.cartao('O4').esperarPronto()
-    await page.mouse.wheel(0, 600)
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
     const g = await page.evaluate(() => {
       const h = document.querySelector('header')!.getBoundingClientRect()
-      const b = document.querySelector('[data-testid="barra-filtros"]')!.getBoundingClientRect()
+      const barra = document.querySelector('[data-testid="barra-filtros"]')!
+      const b = barra.getBoundingClientRect()
       const css = getComputedStyle(document.documentElement)
       return {
         hTop: h.top,
@@ -55,23 +63,86 @@ for (const w of [1024, 1100, 1180, 1200]) {
         bTop: b.top,
         bBottom: b.bottom,
         hVar: css.getPropertyValue('--h-cabecalho'),
-        fVar: css.getPropertyValue('--h-filtros'),
+        posicao: getComputedStyle(barra).position,
       }
     })
     test.info().annotations.push({ type: 'geometria', description: JSON.stringify(g) })
-    expect(g.bTop, 'a barra sticky começa abaixo do fim do cabeçalho').toBeGreaterThanOrEqual(
+    expect(g.posicao, 'a barra de filtros rola com o conteúdo, sem fixação (048-03)').not.toBe(
+      'sticky',
+    )
+    expect(g.bTop, 'a barra começa abaixo do fim do cabeçalho').toBeGreaterThanOrEqual(
       g.hBottom - 1,
     )
-    // com o foco no último botão da barra, ele não pode ficar coberto (2.4.11)
+    // rola a página (a barra sai da tela, pois não é fixa) e volta a ela por foco: o scroll-padding-top tem de
+    // tirar o botão de trás do cabeçalho fixo e do índice (2.4.11)
+    await page.mouse.wheel(0, 600)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
     await painel.filtros.botao('periodo').focus()
-    const coberto = await page.evaluate(() => {
-      const r = document.activeElement!.getBoundingClientRect()
+    const foco = await page.evaluate(() => {
+      const ativo = document.activeElement!
+      const r = ativo.getBoundingClientRect()
       const topo = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
-      return !(topo === document.activeElement || document.activeElement!.contains(topo))
+      const fixos = ['header', 'nav[aria-label="Ir para"]']
+        .map((sel) => document.querySelector(sel))
+        .filter((e): e is Element => !!e && getComputedStyle(e).position === 'sticky')
+        .map((e) => e.getBoundingClientRect().bottom)
+      return {
+        coberto: !(topo === ativo || ativo.contains(topo)),
+        top: r.top,
+        fimDosFixos: Math.max(...fixos, 0),
+      }
     })
-    expect(coberto).toBe(false)
+    expect(foco.coberto, 'o foco não fica sob o cabeçalho nem sob o índice').toBe(false)
+    expect(foco.top).toBeGreaterThanOrEqual(foco.fimDosFixos - 1)
   })
 }
+
+// 048-03: a barra rola com a página e só o cabeçalho (e, no Apontamento, o índice) ficam fixos.
+for (const w of [1280, 375]) {
+  test(`048-03 a barra de filtros rola com a página em ${w} px`, async ({ painel, page }) => {
+    await page.setViewportSize({ width: w, height: 700 })
+    await painel.ir('/operacional?cadencia=semanal')
+    await painel.cartao('O4').esperarPronto()
+    const barra = page.getByTestId('barra-filtros')
+    const antes = (await barra.boundingBox())!
+    await page.mouse.wheel(0, 900)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+    const depois = (await barra.boundingBox())!
+    expect(await barra.evaluate((e) => getComputedStyle(e).position)).not.toBe('sticky')
+    expect(depois.y + depois.height, 'a barra saiu da tela com a rolagem').toBeLessThan(
+      antes.y + antes.height,
+    )
+    expect(depois.y + depois.height).toBeLessThanOrEqual(0)
+  })
+}
+
+test('048-03 no Apontamento a 1280 px o índice fica fixo logo abaixo do cabeçalho', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 700 })
+  await page.route(/\/api\/apontamento\?/, (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify(PACOTE_APONTAMENTO.base),
+    }),
+  )
+  await page.goto('/operacional/apontamento')
+  await expect(page.getByRole('heading', { level: 1, name: 'Apontamento' })).toBeVisible()
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0)
+  await page.mouse.wheel(0, 1500)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  const g = await page.evaluate(() => {
+    const h = document.querySelector('header')!
+    const nav = document.querySelector('nav[aria-label="Ir para"]')!
+    return {
+      posicao: getComputedStyle(nav).position,
+      navTop: nav.getBoundingClientRect().top,
+      hBottom: h.getBoundingClientRect().bottom,
+    }
+  })
+  expect(g.posicao).toBe('sticky')
+  expect(Math.abs(g.navTop - g.hBottom)).toBeLessThanOrEqual(1)
+})
 
 // M6 (UX): rótulos do eixo X do O4 a 320 px não podem colidir.
 test('M6 rótulos do eixo X do O4 a 320 px sem sobreposição e sem rolagem horizontal', async ({

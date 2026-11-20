@@ -18,7 +18,7 @@ export function IndiceDeSecoes({
   fixo = false,
 }: {
   secoes: readonly SecaoDoIndice[]
-  /** Fixo sob cabeçalho e filtros (md+). Só o Apontamento (K-416): nos painéis o índice fixo cobria alvos rolados. */
+  /** Fixo sob o cabeçalho (md+). Só o Apontamento (K-416): nos painéis o índice fixo cobria alvos rolados. */
   fixo?: boolean
 }) {
   const prefs = usePreferenciasPainel()
@@ -31,15 +31,15 @@ export function IndiceDeSecoes({
     return ids.some((c) => !prefs.estaOculto(c))
   })
   return (
-    // K-416 (medido; só com `fixo`, usado no Apontamento; Operacional e Sustentação seguem o fluxo): cabeçalho e barra de filtros são fixos em md+; sem isto o índice rola para baixo deles e os
-    // alvos ficam cobertos (WCAG 2.5.8). Fixa logo abaixo dos dois, pelas variáveis CSS medidas em execução.
+    // K-416 (medido; só com `fixo`, usado no Apontamento; Operacional e Sustentação seguem o fluxo): só o cabeçalho é fixo em md+ (a barra de filtros rola com o conteúdo, 048-03); sem isto o índice rola para baixo dele e os
+    // alvos ficam cobertos (WCAG 2.5.8). Fixa logo abaixo do cabeçalho, pela variável CSS medida em execução.
     // Como o índice também é fixo, publica a própria altura em --h-indice: o scroll-padding-top de md+ a soma, para
     // que o título da seção e o foco por Tab não parem sob ele (WCAG 2.4.11). Abaixo de 768 px não é fixo e o
     // scroll-padding não a usa.
     <nav
       ref={nav}
       aria-label="Ir para"
-      className={`flex flex-wrap items-center gap-2 bg-fundo text-sm ${fixo ? 'z-20 md:sticky md:top-[calc(var(--h-cabecalho)+var(--h-filtros))]' : ''}`}
+      className={`flex flex-wrap items-center gap-2 bg-fundo text-sm ${fixo ? 'z-20 md:sticky md:top-[var(--h-cabecalho)]' : ''}`}
     >
       <span className="text-texto-2">Ir para:</span>
       {visiveis.map(([id, nome]) => (

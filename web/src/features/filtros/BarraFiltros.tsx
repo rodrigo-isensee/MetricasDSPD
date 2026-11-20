@@ -3,7 +3,6 @@ import { useId, useRef, useState } from 'react'
 import { Botao } from '@/components/ui/Botao'
 import { Dica } from '@/components/ui/Dica'
 import { Icone } from '@/components/ui/Icone'
-import { useAlturaCss } from '@/lib/useAlturaCss'
 import type { FiltrosFluxo, FiltrosSustentacao, OpcaoFiltro } from '@metricas-dspd/contratos'
 import { TIPO_ID, TIPO_POR_ID } from '@metricas-dspd/contratos'
 import { AvisoFiltrosInvalidos } from './AvisoFiltrosInvalidos'
@@ -154,8 +153,8 @@ const listaE = (v: readonly string[]): string =>
 
 /**
  * Barra de filtros do painel (spec 2): só os filtros que se aplicam, aplicação imediata, chips dos
- * ativos, "Limpar filtros", anúncio para leitores de tela e folha em telas estreitas. Fixa (sticky)
- * a partir de 768 px, sem cobrir o foco (scroll-padding no CSS).
+ * ativos, "Limpar filtros", anúncio para leitores de tela e folha em telas estreitas. Rola com o
+ * conteúdo em todas as larguras (048-03): ficam fixos só o cabeçalho e o índice.
  */
 export function BarraFiltros({
   uso,
@@ -179,7 +178,6 @@ export function BarraFiltros({
   // A folha mobile inteira conta como UMA mudança de histórico: a primeira empilha, as demais substituem.
   const mudouNaFolha = useRef(false)
   const conteudoFolha = useRef<HTMLDivElement>(null)
-  useAlturaCss(barra, '--h-filtros')
   // "Filtros (n)" conta filtros fora do padrão, não valores (Equipe com 3 valores = 1).
   const n = new Set(uso.chips.map((c) => c.chave)).size
   const f = uso.filtros as FiltrosFluxo & FiltrosSustentacao
@@ -249,7 +247,7 @@ export function BarraFiltros({
   }
 
   return (
-    // `contents`: a barra sticky precisa do contêiner alto do painel, não deste invólucro (bug 003).
+    // `contents`: a barra fica no fluxo do painel, não presa a este invólucro (bug 003).
     <div className="contents">
       <AvisoFiltrosInvalidos
         invalidos={uso.invalidos}
@@ -258,7 +256,7 @@ export function BarraFiltros({
       />
       <div
         ref={barra}
-        className="z-30 border-y border-borda bg-fundo py-2 md:sticky md:top-[var(--h-cabecalho)]"
+        className="z-30 border-y border-borda bg-fundo py-2"
         data-testid="barra-filtros"
       >
         <div
