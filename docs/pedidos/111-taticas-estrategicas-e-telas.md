@@ -18,6 +18,8 @@
 - E1.4 (react-frontend): L3, quatro erros no-unnecessary-condition no e9.test.ts e em estrategicas.tsx.
 - E1.5 (tech-lead): review dos lotes L1 a L3.
 - E1.6 (qa-engineer): QA dos lotes L1 a L3.
+- E1.7 (ux-designer): textos das notas das métricas do lote L3 com segmento único.
+- E1.8 (node-backend): L3, fotografias de contrato refeitas e documentação da API.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -145,3 +147,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:29: L3 no remoto (35defd4c; lint corrigido por cima de a6e31c42). Portões dos lotes L1 a L3: E1.5 e E1.6. Pacotes 0.4.0 do front instalados pelo assistente (18e81715); E4.8 em curso, os lotes do front esperam.
 - 2026-11-20 16:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-7.md 7423c36b8fdb2d5ed624edbb182151b5a05d08cb88284e5961749cdf8d47bd02
 - 2026-11-20 16:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-7.md c2186e154d9799a4309a8e5203904e70b8bb33ceaeccae7a13bd0bbef1f12e73
+- 2026-11-20 16:34: E1.5 review dos lotes L1 a L3 reprovado: cálculo certo; A1 snapshots de contrato sem refazer (docs:check INCOMPATÍVEL), A2 CartaoEI e espera-invisivel ainda com abas por tipo, A3 seletor de tipo no CartaoE1, A4 notas contrárias à Q-5; A5 e A6 recomendados. Volta única depois do QA E1.6; o texto do A4 vem da UX (E1.7).
+- 2026-11-20 16:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-3.md a2c6f5498d4e27cc1274116f7c1a29033022bea13d7ae50769f9151f1d229740
+- 2026-11-20 16:35: E1.6 QA dos lotes L1 a L3 aprovado (contratos 241, metricas 1533, server 231, web 413; mutante do filtro por tipo derruba 2). Volta do review em paralelo: E1.8 (A1 e A5, node-backend) e E1.7 (texto da UX para o A4); o A2 a A4 do web vão ao react-frontend com o texto da UX.
+- 2026-11-20 16:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-4.md 3ccb7ee02aa8ce7dc61f0d5f080c1318742d815e0ce33db720ecfe8ef57bb733
