@@ -529,6 +529,8 @@
 - E2.516 (qa-engineer): terceiro delta do QA do K-432 (final).
 - E2.517 (react-frontend): volta única da barra de filtros sem fixação (e2e com rolagem e foco, teste do scroll-padding).
 - E2.518 (tech-lead): delta do review da barra de filtros sem fixação.
+- E2.519 (react-frontend): F1a do K-074, o cartão oculto vira um marcador no lugar com Mostrar e foco de ida e volta.
+- E2.520 (devops-engineer): consulta da V1 e roteiro da V2 do K-211 para o dono rodar.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1761,3 +1763,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:15: K-432 aprovado nos deltas finais (E2.514 a E2.516) em 43aa8b37 (134 casos, mutantes C4, C5, C7 mortos); sobras só de documentação no cartão K-432. Entra na develop junto ou depois do K-088, sem promoção (fila829).
 - 2026-11-20 02:18: brief selado docs/briefs/110-ship-to-production-tech-lead-159.md 56ee2947b19ce8e08f47eb2ea9958c5eb35153225cc52c41d58f33391705a193
 - 2026-11-20 02:20: Barra de filtros sem fixação (048-03 = A) aprovada em review (E2.518), QA (E2.510) e UX (E2.511) no head 486c4acb; entra no lote do front com K-177 e K-434 (fila831). Plano do K-211 na develop do back (!75, b15d28f0).
+- 2026-11-20 02:26: brief selado docs/briefs/110-ship-to-production-react-frontend-61.md d62e3b3dab03a3784ee933a5eeae23e90edd32cd60806585ca390520063578d5
+- 2026-11-20 02:26: brief selado docs/briefs/110-ship-to-production-devops-engineer-37.md 394cc997ad6f813e1e7ae74b267e215e2a8ea4a65524e7ef2adfac474cb09497
