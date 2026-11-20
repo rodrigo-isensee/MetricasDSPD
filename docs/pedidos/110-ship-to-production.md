@@ -614,6 +614,7 @@
 - E2.601 (ux-designer): K-446, decidir o aviso Desfazer com cronômetro e os Mostrar sem rótulo de visita.
 - E2.602 (tech-lead): delta do review da F2 depois da segunda volta.
 - E2.603 (qa-engineer): QA da F2 depois das duas voltas.
+- E2.604 (tech-lead): review da decisão de UX do K-446.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2007,3 +2008,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:09: brief selado docs/briefs/110-ship-to-production-qa-engineer-102.md d0a7dc1e43eddb9e935dd40d13a08531c446ffb38a626ae29041a6567037b09e
 - 2026-11-20 09:10: brief selado docs/briefs/110-ship-to-production-ux-designer-40.md dc19ad326fdc7fb02510a132fd0495c6384a448e140a8f415207f429a27eb06d
 - 2026-11-20 09:11: F2 no remoto em b3fae282 (fila912). E2.601 K-446 decidido pelo UX: o aviso Desfazer com cronômetro e fixed sai (WCAG 2.2.1), e o marcador no lugar passa a ser o desfazer sem prazo; o Mostrar de AvisosCriterioOcultas.tsx:28 ganha nesta visita; o do NumeroChave já diz nesta visita (só teste de regressão); CA-1 a CA-9. forge-check docs rc 0; commit pela fila913; review a seguir. A implementação vai na branch da F2 depois do merge dela (mesmo arquivo).
+- 2026-11-20 09:12: brief selado docs/briefs/110-ship-to-production-tech-lead-189.md abd0b1608ce9e24235865b4ec8292fd813973c16769e34941ec6720fd1810bab
+- 2026-11-20 09:12: E2.602 delta da F2 reprovado: A4 resolvido e A1 sem reabrir, mas A5 bloqueante novo (o aviso Desfazer fica 10 s aberto e restaura padrão e visita inteiros, apagando o que a pessoa mudou no intervalo); A6 recomendado (haAjuste duplicado). Decisão técnica do Jarvis: a terceira volta da F2 (última pela regra de 3 voltas) aplica a decisão do K-446, que tira o aviso Desfazer e usa o marcador como desfazer, eliminando o caminho do A5, em vez de remendar o aviso; espera o review E2.604 do K-446 e o QA E2.603. K-446 commitado (eb313e09, fila913).
