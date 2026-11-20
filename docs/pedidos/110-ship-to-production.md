@@ -488,6 +488,7 @@
 - E2.475 (qa-engineer): delta do QA do K-177.
 - E2.476 (ux-designer): delta da UX do K-177.
 - E2.477 (tech-lead): review do K-433.
+- E2.478 (node-backend): volta do K-433 (envelope do /loggedTime validado por esquema dentro do get).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1665,3 +1666,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 01:17: brief selado docs/briefs/110-ship-to-production-ux-designer-21.md ec13ef6ee71a3db25699a23666ed66c2f435be8f846e4d8d9049cd195624f5fb
 - 2026-11-20 01:18: brief selado docs/briefs/110-ship-to-production-tech-lead-145.md c82b175a7ce66d7bdc334d7978e186b215e8c473e6feebbe7aea506e647de2f5
 - 2026-11-20 01:18: Lote 3 do back caiu só no prettier de 2 testes (fila802). K-177 volta em f26e4a9c com deltas E2.474 a E2.476; K-433 em ddf90bd3 com review E2.477. Resumo-2: conflitos dos 3 specs resolvidos (E2.472) mas 6 testes e2e vermelhos fora do conflito; comparação com a develop do front pedida (fila805) antes de seguir.
+- 2026-11-20 01:20: brief selado docs/briefs/110-ship-to-production-node-backend-95.md 08e9af23a6aae9546cf6260fc474c26394a8b336f213cf4f7799c728e8f97857
+- 2026-11-20 01:21: K-177 aprovado em review, QA (axe da T14 oculta 4/4) e UX (E2.474 a E2.476) em f26e4a9c; commit dos pareceres e fila do front (fila806). K-433 reprovado no review (o get sem esquema do /loggedTime ainda conta antes de validar), volta E2.478 em curso.
