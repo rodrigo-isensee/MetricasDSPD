@@ -514,6 +514,9 @@
 - E2.501 (tech-lead): segundo delta do review do K-432.
 - E2.502 (security-engineer): segundo delta da segurança do K-432.
 - E2.503 (qa-engineer): segundo delta do QA do K-432.
+- E2.504 (tech-lead): review do plano do K-211 (tendência do fluxo já no mapa real; verificações V1 e V2).
+- E2.505 (ux-designer): volta do review das fatias do K-074 e K-075 (ordem de merge, D-1 decidida, páginas do índice, fatia F0 da barra).
+- E2.506 (react-frontend): barra de filtros sem fixação no front (decisão do dono 048-03 = A, porte de d1df428b e fc1e59ff).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1725,3 +1728,6 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:00: brief selado docs/briefs/110-ship-to-production-security-engineer-39.md 275e42c76909257a1d0bffcd560a3cd987e9188634a9c569631af3e40b177ec8
 - 2026-11-20 02:01: brief selado docs/briefs/110-ship-to-production-qa-engineer-87.md 734035c8ede94d57670c8cb61fe227dce303f99f5066f46f634ddaeeb1fb36ff
 - 2026-11-20 02:01: E2.498 K-211: premissa do brief desatualizada (erro do Jarvis, mesma família da retro): a tendência do fluxo já está no mapa real desde o lote 5 do 077 (PR 279, 10/11). Falta só verificar no ambiente: V1 carga inicial com sucesso em ctl_coleta (consulta do devops, o dono roda) e V2 primeira consulta sem cache contra o Postgres real (limite 300 ms); B1 só se V2 passar de 300 ms. Plano em docs/architecture/110-k211-tendencia-fluxo.md (fila821). Disparados os segundos deltas do K-432 (E2.501 a E2.503), últimos do item.
+- 2026-11-20 02:02: brief selado docs/briefs/110-ship-to-production-tech-lead-154.md ef2cb257cc598ab8d982280ad6f398040b01e9507b2111efb3b5f895f4bcd5c9
+- 2026-11-20 02:03: brief selado docs/briefs/110-ship-to-production-ux-designer-25.md ebcb51cc6cef835caa03e04916ff7bda1bdfd0cf6d6b0389386ae736ea08367a
+- 2026-11-20 02:03: E2.500 fatias do K-074 e K-075 reprovadas (ordem de merge errada; A2: a decisão do dono 048-03 = A, barra de filtros sem fixação, nunca chegou ao front: só existe nos commits d1df428b e fc1e59ff da github/feature/048-usabilidade, nunca mesclada). Volta do plano E2.505; porte da barra ao front E2.506 (worktree pela fila822). K-432: QA do segundo delta aprovado (126/126, C0 e C3 mortos).
