@@ -27,6 +27,7 @@
 - E1.13 (qa-engineer): QA final dos lotes L1 a L3, o ET-06.
 - E1.14 (node-backend): lotes L1 a L3, prettier e o teste pg do painel real.
 - E1.15 (node-backend): lotes L1 a L3, cobertura do pacote de métricas e o caso (d) do teste pg.
+- E1.16 (node-backend): lote L4, T12 conta a volta do compromisso para qualquer coluna anterior (Q-4).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -41,6 +42,7 @@
 - E2.12 (react-frontend): K-448, trazer a develop do front e resolver o conflito.
 - E2.13 (react-frontend): F10a, trazer a develop e o cabeçalho a 200% em 375 px sem rolagem horizontal.
 - E2.14 (tech-lead): review do merge da develop e da correção do rodapé na F10a.
+- E2.15 (react-frontend): K-463, a Visão geral do front mostra as partes de semDadoReal com aviso em vez de escondê-las.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -223,3 +225,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-13.md 9ed14d345eb0c7e6cd2dc2f6026007bba1c9f7f6eed2c20c3f46da97370c0a0a
 - 2026-11-20 18:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-13.md b20f7b4d896ff04cbc24fbd594474f024525c5f56e2f959b814e1b0d6f31cc90
 - 2026-11-20 18:31: E4.23 delta do review do O14 por Origem aprovado em 48318273 (conflitos, hashes, 0.5.0, changelog e aceitas conferidos); A6 e A7 recomendados (comentário da base anterior no nucleoMock.paridade e título do qa-f6-painel) viram cartão; parecer sem commit na worktree o14-real. Espera o QA E4.24.
+- 2026-11-20 18:31: fila1031: pacotes 0.4.0 (!58) e CA-20 (!59) mesclados na develop do front (22963b5); promoção e publicação em curso. fila1044: worktree te-l4 (feature/111-te-l4, e6c1080f). E1.16 L4 disparada.
+- 2026-11-20 18:31: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-9.md 858738e1385eb2c84b8b326a816e5e590831fe9b10175944eafe1e5aacda3d9c
+- 2026-11-20 18:32: fila1034: worktree front-k463 (fix/111-k463-visao-geral-sem-dado, 22963b5f). E2.15 K-463 disparada.
+- 2026-11-20 18:33: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-19.md 5ef1da0e199793c0ccadf3f44be84c07cc8cf399e9d315555085c425b6a7f798
