@@ -476,6 +476,16 @@ describe('cliente HTTP: limitador e páginas', () => {
     expect(c.paginasLidas()).toBe(0);
   });
 
+  it('K-433 (A4 do review): corpo fora do esquema no get não conta em paginasLidas, igual ao envelope inválido no listarPaginas', async () => {
+    const f = await novo((_q, r) => json(r, 200, { nada: true }));
+    const c = criarClienteHttp(cfg(f.url, { tetoPaginas: 5 }), relogio());
+    const esquema = z.object({ a: z.number() });
+    const consulta = { card_ids: '1', fields: CAMPOS_WORKLOG };
+    expect((await falhaDe(c.get('/loggedTime', { consulta, esquema }))).tipo).toBe('formato');
+    expect((await falhaDe(c.listarPaginas('/cards'))).tipo).toBe('formato');
+    expect(c.paginasLidas()).toBe(0);
+  });
+
   it('listarPaginas: envelope ou item fora do formato é erro de formato', async () => {
     const f = await novo((_q, r) => json(r, 200, { nada: true }));
     expect((await falhaDe(criarClienteHttp(cfg(f.url)).listarPaginas('/cards'))).tipo).toBe('formato');

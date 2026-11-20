@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { CAMPOS_WORKLOG, ErroBusinessMap, TETO_WORKLOG, type ClienteHttp } from '../../../plataforma/http.js';
 
 // Pedido 059 (K-193), A2 e A3, e pedido 063 (K-200, ADR 0025 revisada): leitura do `/loggedTime` por lote de cards. A API PAGINA: cada
@@ -55,6 +56,20 @@ export function paginasDoWorklog(corpo: unknown): number | null {
 }
 
 /**
+ * Esquema do envelope do `/loggedTime` (registros e paginação na forma esperada), passado ao `get` do cliente: a página só conta no teto da
+ * execução depois de validada (K-433, A1 e A2 do review). A mensagem do erro vem do `get` (`formato`), sem valor do corpo.
+ */
+export const esquemaEnvelopeWorklog: z.ZodType<unknown> = z.unknown().refine((corpo) => {
+  try {
+    itensDoWorklog(corpo);
+    paginasDoWorklog(corpo);
+    return true;
+  } catch {
+    return false;
+  }
+});
+
+/**
  * Lê um lote de cards, página a página, e entrega cada folha (na ordem dos cards) a `aoLer`. Erro fatal sobe; erro de leitura vira folha
  * incompleta (nunca "completo" por engano).
  */
@@ -72,7 +87,7 @@ export async function lerLote(
     let itens: unknown[];
     let paginas: number | null;
     try {
-      const corpo = await cliente.get('/loggedTime', { consulta: { ...base, page: pagina }, contarPagina: true });
+      const corpo = await cliente.get('/loggedTime', { consulta: { ...base, page: pagina }, esquema: esquemaEnvelopeWorklog, contarPagina: true });
       itens = itensDoWorklog(corpo);
       paginas = paginasDoWorklog(corpo);
     } catch (e) {

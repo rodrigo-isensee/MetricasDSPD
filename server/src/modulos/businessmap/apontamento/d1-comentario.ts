@@ -1,6 +1,6 @@
 import { CAMPOS_WORKLOG, ErroBusinessMap, TETO_WORKLOG, type ClienteHttp } from '../../../plataforma/http.js';
 import { desembrulhar } from '../spike-forma.js';
-import { itensDoWorklog, LOTE_CARDS } from './lotes.js';
+import { esquemaEnvelopeWorklog, itensDoWorklog, LOTE_CARDS } from './lotes.js';
 
 // Pedido 087, K-330 (decisão 4a do dono): antes de ler as horas "não classificadas" do apontamento como retrato, confirmar na fonte se o
 // BusinessMap entrega o comentário dos lançamentos. Só leitura e só contagem: UMA página de `/loggedTime` (pelo mesmo cliente, só GET), de
@@ -42,6 +42,7 @@ export async function lerContagemComentario(cliente: Pick<ClienteHttp, 'get'>): 
   if (ids.length === 0) return contarComentarios([]);
   const corpo = await cliente.get('/loggedTime', {
     consulta: { card_ids: ids.join(','), include_logged_time_for_subtasks: 1, fields: CAMPOS_WORKLOG, per_page: TETO_WORKLOG, page: 1 },
+    esquema: esquemaEnvelopeWorklog,
   });
   return contarComentarios(itensDoWorklog(corpo));
 }
