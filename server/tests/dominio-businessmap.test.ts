@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  ARQUIVO_DOMINIO_BM, fasesDeLinhas, prioridadesDeLinhas, reguaDeLinhas, TIPOS_SELECAO_UNICA, TAMANHO_MAXIMO_ARQUIVO, analisarDominioBm, dominiosDeLinhas, lerDominioBm, listasDoArquivo, sincronizarDominioBm,
+  ARQUIVO_DOMINIO_BM, criarEsquemaDominioBm, fasesDeLinhas, prioridadesDeLinhas, reguaDeLinhas, TIPOS_SELECAO_UNICA, TAMANHO_MAXIMO_ARQUIVO, analisarDominioBm, dominiosDeLinhas, lerDominioBm, listasDoArquivo, sincronizarDominioBm,
 } from '../src/modulos/businessmap/dominio-businessmap.js';
 import { reguaSoDeTimesDaReferencia } from '../src/modulos/businessmap/projetor.js';
 import { TIMES } from '../migrations/0019_bm_carga_inicial_times.js';
@@ -316,12 +316,12 @@ describe('sincronizarDominioBm (dublê de PostgreSQL)', () => {
     });
 
     it('campo mudado com vigência aberta hoje é recusado com a mesma mensagem, sozinho: o outro campo mudado grava', async () => {
-      const lido3 = analisarDominioBm(arquivo([campo({ valores: [{ codigo: 'a1', rotulo: 'Area Um nova' }] })], { setores: [{ codigo: '5', rotulo: 'Novo' }] }), TIPOS_DO_TESTE);
-      const vigentes = [{ ...mapa, vigente_de: '2026-11-01' }, valor('Area Um', HOJE), { campo: 'setor_quadro', codigo: '5', rotulo: 'Antigo', vigente_de: '2026-11-01' }];
+      const lido3 = analisarDominioBm(arquivo([campo({ valores: [{ codigo: 'a1', rotulo: 'Area Um nova' }] })], { setores: [{ codigo: '27', rotulo: 'Plataformas' }] }), TIPOS_DO_TESTE);
+      const vigentes = [{ ...mapa, vigente_de: '2026-11-01' }, valor('Area Um', HOJE), { campo: 'setor_quadro', codigo: '27', rotulo: 'Antigo', vigente_de: '2026-11-01' }];
       const d = criarDublePg((c) => (c.texto.startsWith(SEL) ? vigentes : []));
       const r = await sincronizarDominioBm(d.pool, S, lido3, HOJE, AGORA);
       expect(r.recusados).toEqual([{ campo: 'area_solicitante', mensagem: `ref_dominio area_solicitante: já existe vigência aberta em ${HOJE} para o mesmo código; repita depois dessa data` }]);
-      expect(escritas(d).filter((c) => c.texto.startsWith('UPDATE')).map((c) => c.valores)).toEqual([[HOJE, 'setor_quadro', '5']]);
+      expect(escritas(d).filter((c) => c.texto.startsWith('UPDATE')).map((c) => c.valores)).toEqual([[HOJE, 'setor_quadro', '27']]);
       expect(escritas(d).filter((c) => c.texto.includes('INSERT INTO dspd_bm')).map((c) => c.valores[0])).toEqual(['setor_quadro']);
       expect(r.versaoRegistrada).toBe(true);
     });
@@ -337,7 +337,7 @@ describe('sincronizarDominioBm (dublê de PostgreSQL)', () => {
 // L10a do pedido 097 (E7): dicionário quadro -> setor. Casos de abuso escritos aqui, sem importar a regra do código.
 describe('bm:ref-sync: lista setores (097 L10a)', () => {
   const comSetores = (setores: unknown[]): string => arquivo([], { setores });
-  const bom = [{ codigo: '23', rotulo: 'Plataformas' }, { codigo: '35', rotulo: 'Desenv Sistemas Plataformas Digitais - Gerencial' }];
+  const bom = [{ codigo: '27', rotulo: 'Plataformas' }, { codigo: '31', rotulo: 'Ciência de Dados' }];
 
   it('o arquivo versionado traz os 6 quadros que o dono nomeou (o 35 fica fora até a P-097-10)', () => {
     expect(lerDominioBm().arquivo.setores).toEqual([
@@ -364,9 +364,6 @@ describe('bm:ref-sync: lista setores (097 L10a)', () => {
     ['código não numérico', [{ codigo: 'abc', rotulo: 'Plataformas' }]],
     ['código com sinal', [{ codigo: '-5', rotulo: 'Plataformas' }]],
     ['código vazio', [{ codigo: '', rotulo: 'Plataformas' }]],
-    ['código repetido', [{ codigo: '23', rotulo: 'Plataformas' }, { codigo: '23', rotulo: 'Ciência de Dados' }]],
-    ['código repetido com zeros à esquerda', [{ codigo: '23', rotulo: 'Plataformas' }, { codigo: '023', rotulo: 'Ciência de Dados' }]],
-    ['rótulo repetido', [{ codigo: '23', rotulo: 'Plataformas' }, { codigo: '24', rotulo: 'Plataformas' }]],
     ['campo extra (nome do quadro)', [{ codigo: '23', rotulo: 'Plataformas', nome_quadro: 'Plataformas - SILVA' }]],
   ])('recusa a carga inteira: %s, sem o valor na mensagem', (_n, setores) => {
     const msg = recusa(comSetores(setores));
@@ -375,8 +372,43 @@ describe('bm:ref-sync: lista setores (097 L10a)', () => {
     expect(msg).not.toContain('empresa');
   });
 
+  // Com a lista fechada (P-110-50), a guarda de repetição só é alcançável com pares válidos; cada caso afirma a mensagem da guarda que nomeia.
+  const mensagensDaCarga = (setores: unknown[]): string[] => {
+    const r = criarEsquemaDominioBm(TIPOS_DO_TESTE).safeParse(JSON.parse(comSetores(setores)));
+    return r.success ? [] : r.error.issues.map((i) => i.message);
+  };
+  it('código repetido: a guarda de repetição recusa a carga (mensagem da guarda, com pares da lista)', () => {
+    const par = { codigo: '27', rotulo: 'Plataformas' };
+    expect(mensagensDaCarga([par, par])).toContain('quadro repetido');
+    recusa(comSetores([par, par]));
+  });
+  // Sem par válido a repetição nunca chega à guarda própria: quem recusa é a lista fechada (o rótulo repetido e o código com zeros à esquerda já nascem fora dela).
+  it.each([
+    ['código repetido com zeros à esquerda', [{ codigo: '27', rotulo: 'Plataformas' }, { codigo: '027', rotulo: 'Plataformas' }]],
+    ['rótulo repetido', [{ codigo: '27', rotulo: 'Plataformas' }, { codigo: '31', rotulo: 'Plataformas' }]],
+  ])('recusa a carga: %s (pela lista fechada, que vem antes da guarda de repetição)', (_n, setores) => {
+    expect(mensagensDaCarga(setores)).toContain('setor fora da lista fechada');
+    recusa(comSetores(setores));
+  });
+
   it('mais de 50 setores recusa', () => {
     recusa(comSetores(Array.from({ length: 51 }, (_v, i) => ({ codigo: String(i + 1), rotulo: `Setor ${i + 1}` }))));
+  });
+
+  // P-110-50 (K-342): lista fechada dos 6 pares.
+  it.each([
+    ['23', 'Sistemas Corporativos'], ['24', 'Escritório de Processos e Projetos'], ['25', 'Sistemas de Vendas e Operações'],
+    ['27', 'Plataformas'], ['31', 'Ciência de Dados'], ['79', 'Marketing e Vendas'],
+  ])('aceita o par da lista fechada %s', (codigo, rotulo) => {
+    expect(analisarDominioBm(comSetores([{ codigo, rotulo }])).arquivo.setores).toEqual([{ codigo, rotulo }]);
+  });
+
+  it.each([
+    ['setor novo (quadro 35)', [{ codigo: '35', rotulo: 'Desenv Sistemas Plataformas Digitais - Gerencial' }]],
+    ['rótulo válido em outro quadro (par trocado)', [{ codigo: '23', rotulo: 'Plataformas' }]],
+    ['quadro da lista com rótulo novo', [{ codigo: '27', rotulo: 'Plataformas Digitais' }]],
+  ])('recusa setor fora da lista fechada: %s', (_n, setores) => {
+    expect(recusa(comSetores(setores))).toContain('inválido');
   });
 });
 

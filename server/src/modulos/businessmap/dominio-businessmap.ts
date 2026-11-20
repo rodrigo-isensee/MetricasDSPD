@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { FASES_DETECCAO, METRICA_IDS, MOTIVOS_BLOQUEIO, SEVERIDADES, TAMANHOS_REGUA, type FaseDeteccao, type MotivoBloqueio } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type PoolLike } from '../../plataforma/db/pool.js';
-import { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, ErroDominio, planejarDominio, rotuloDeSetorSeguro, textoSeguro, type LinhaVigente } from '../referencia/index.js';
+import { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, ErroDominio, planejarDominio, ROTULOS_SETOR, setorFechado, textoSeguro, type LinhaVigente } from '../referencia/index.js';
 import { CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, VALOR_DESCONHECIDO } from './allow-list.js';
 import type { ReguaTamanho } from './normalizador.js';
 
@@ -82,10 +82,11 @@ const valorFaseColuna = z.object({ codigo: z.string().regex(ID_CAMPO), rotulo: z
 // Pedido 105 (E7.102): `<time_id>:<size>` -> uma das 6 faixas; nunca texto livre.
 const valorTamanhoRegua = z.object({ codigo: z.string().regex(CODIGO_TAMANHO_REGUA), rotulo: z.enum(TAMANHOS_REGUA) }).strict();
 
-// L10a do 097 (E7): quadro (codigo, só dígitos) -> setor (rotulo, sem sobrenome do responsável). Rótulo com o padrão de sobrenome é recusado.
+// L10a do 097 (E7) e P-110-50 (K-342): quadro (codigo, só dígitos) -> setor (rotulo, um dos 6 da lista fechada, sem sobrenome). Par fora da lista recusa a carga.
 const valorSetor = z
-  .object({ codigo: z.string().regex(CODIGO_QUADRO), rotulo: textoSeguro(80).refine(rotuloDeSetorSeguro, 'rótulo com sobrenome') })
-  .strict();
+  .object({ codigo: z.string().regex(CODIGO_QUADRO), rotulo: z.enum(ROTULOS_SETOR) })
+  .strict()
+  .refine((v) => setorFechado(v.codigo, v.rotulo), 'setor fora da lista fechada');
 
 export const criarEsquemaDominioBm = (tipos: readonly string[] = TIPOS_SELECAO_UNICA) => z
   .object({
