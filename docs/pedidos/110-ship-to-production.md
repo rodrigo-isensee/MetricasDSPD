@@ -501,6 +501,15 @@
 - E2.488 (tech-lead): review do K-432.
 - E2.489 (security-engineer): segurança do K-432.
 - E2.490 (qa-engineer): QA do K-432.
+- E2.491 (node-backend): volta única do K-432 (construtor chamado por qualquer caminho e globalThis com chave calculada).
+- E2.492 (tech-lead): delta do review do K-432.
+- E2.493 (security-engineer): delta da segurança do K-432.
+- E2.494 (qa-engineer): delta do QA do K-432.
+- E2.495 (node-backend): lote 3 do back com o pronto vermelho em testes do web/ do back (espera invisível e visão geral).
+- E2.496 (node-backend): segunda volta do K-432 (embrulho de tipo nas chaves calculadas e no construtor, seletores C0 a C3 da segurança).
+- E2.497 (tech-lead): delta do review do lote 3 (expectativas dos testes do web/ do back com a semente nova).
+- E2.498 (software-architect): plano do próximo passo da tendência do fluxo no mapa real (K-211).
+- E2.499 (ux-designer): fatias de entrega da revisão de usabilidade e do celular (K-074 e K-075) sobre o front atual.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1697,3 +1706,12 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 01:39: brief selado docs/briefs/110-ship-to-production-security-engineer-37.md ab92ec8e7bcc9f93f1a72a325a06bfa66ae5986ccdda7c6e2bcc65ba1334b83b
 - 2026-11-20 01:39: brief selado docs/briefs/110-ship-to-production-qa-engineer-85.md 9f80bb729d526a92523479e8175350499645e3775fbc62d363ce97807c055e27
 - 2026-11-20 01:40: K-434 aprovado no review E2.486 (8ccd9f92), QA E2.487 em curso. K-432 em ed137b1d (vm, worker_threads, construtor de Function, Reflect.get e process[k] calculados; 84 casos, 10 mutantes mortos), portões E2.488 a E2.490 disparados.
+- 2026-11-20 01:44: brief selado docs/briefs/110-ship-to-production-node-backend-96.md 5ee016974bde1c9b2d506678369b877f4b1389a16e8edea6421b01cbaf823290
+- 2026-11-20 01:48: brief selado docs/briefs/110-ship-to-production-tech-lead-151.md ac2e3bf4f13b4b9544b289b4575f6776c525f767dda14a2acea3709cadd7d1f2
+- 2026-11-20 01:48: brief selado docs/briefs/110-ship-to-production-security-engineer-38.md c15aa0d0e90fb708942c861e82af2dd29f7bbeb63e950f4470617e3864a8556e
+- 2026-11-20 01:48: brief selado docs/briefs/110-ship-to-production-qa-engineer-86.md f3982d2c8068686455283a2d95c488c89d957f49d122bac19342736a35ac1221
+- 2026-11-20 01:50: brief selado docs/briefs/110-ship-to-production-node-backend-97.md 562241c3d9e4a813cbb11ab9cac0313333743e8f73afc033acf37e137150d935
+- 2026-11-20 01:54: brief selado docs/briefs/110-ship-to-production-node-backend-98.md fa32267cd635713889d42f072cb41853da6271ec7455ead796098007478ae556
+- 2026-11-20 01:55: brief selado docs/briefs/110-ship-to-production-software-architect-29.md 075fb3035643855a97befc617bc4fb2611bfc055c537843d9ac6f2c24ce27f3a
+- 2026-11-20 01:55: brief selado docs/briefs/110-ship-to-production-ux-designer-23.md 9fb27701449bb8179c82d6c97355f6fd8c394172ddf0296f2d732c64d122b887
+- 2026-11-20 01:55: Lote 3: expectativas de 2 testes do web/ do back ajustadas à semente nova (E2.495), commit e pronto pela fila817, delta do review E2.497 a selar com o sha. K-432: QA e review aprovados, segurança reprovou por embrulho de tipo (A3); última volta E2.496 com os seletores C0 a C3 da segurança, o resto vira limite documentado. Planos disparados: E2.498 K-211 tendência do fluxo e E2.499 fatias do K-074 e K-075.
