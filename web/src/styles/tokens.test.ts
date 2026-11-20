@@ -53,9 +53,10 @@ describe('contraste do texto de atenção (cobertura-S12 e afins)', () => {
   })
 })
 
-/** Declaração `scroll-padding-top` do bloco `html` dentro do @media (min-width: 48rem). */
+/** Declaração `scroll-padding-top` do bloco `html` dentro do @media (min-width: 48rem) and (min-height: 37.5rem). */
 const scrollPaddingDesktop = (): string => {
-  const bloco = /@media \(min-width: 48rem\) \{\s*html \{([^}]*)\}/.exec(css)
+  const bloco =
+    /@media \(min-width: 48rem\) and \(min-height: 37.5rem\) \{\s*html \{([^}]*)\}/.exec(css)
   expect(bloco).not.toBeNull()
   const decl = /scroll-padding-top:\s*([^;]+);/.exec(bloco?.[1] ?? '')
   expect(decl).not.toBeNull()

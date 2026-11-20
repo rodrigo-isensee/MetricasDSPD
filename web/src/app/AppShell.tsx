@@ -99,7 +99,7 @@ export function AppShell() {
       </a>
       <header
         ref={cabecalho}
-        className="z-40 border-b border-borda bg-superficie md:sticky md:top-0"
+        className="z-40 border-b border-borda bg-superficie fixavel:sticky fixavel:top-0"
       >
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
           <div className="flex flex-wrap items-center gap-4">
