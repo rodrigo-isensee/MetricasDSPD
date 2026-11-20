@@ -567,6 +567,8 @@
 - E2.554 (tech-lead): delta do review do plano do K-146.
 - E2.555 (node-backend): lote 3 com as páginas geradas dos contratos fora de dia (tools/docs-contratos, insumos.test.ts).
 - E2.556 (ux-designer): K-436, decidir se o cartão recolhido mostra a fonte do dado (BusinessMap ou Acelerato) e alinhar o CA-7 do Expandir no back.
+- E2.557 (react-frontend): K-436 no front, a fonte do dado no cabeçalho do cartão, aberto ou recolhido.
+- E2.558 (react-frontend): lote A do front com a cobertura de ramos em 99,98 por cento (achar o ramo descoberto e cobrir).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1859,3 +1861,7 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:46: brief selado docs/briefs/110-ship-to-production-node-backend-101.md 8a9d4a05996067deada6c895ebfd593f9cb536a17adbbfe720d443e536604bcd
 - 2026-11-20 03:47: E2.555: 38 páginas de docs/contratos/metricas regeradas pelo docs:gerar (efeito da semente do lote 3; insumos.test 9/9, docs:check rc 0); commit, pronto e merge pela fila861. Cartão K-437: data do dia no gerador pode reabrir a divergência.
 - 2026-11-20 03:51: brief selado docs/briefs/110-ship-to-production-ux-designer-32.md 87a31178b42240b4f60657bfcdc3bef4b011f626143efeaeb00a202e220d3245
+- 2026-11-20 03:53: E2.556 K-436: decisão de UX, a fonte do dado (ChipFonte) sai do rodapé e vai para o cabeçalho do cartão, aberto ou recolhido, nos cinco estados; não altera a P-110-41 do dono (sem pergunta); CA-18 a CA-20 novos. Implementação no front a seguir (fila863). A cópia de docs/ux/110-expandir-10-linhas.md no back está obsoleta, a do front é a vigente.
+- 2026-11-20 03:55: brief selado docs/briefs/110-ship-to-production-react-frontend-67.md 60b681f07f074833db8f31b815d6da72149b8fb67dfa8e41eb35ff0857252bf4
+- 2026-11-20 03:55: brief selado docs/briefs/110-ship-to-production-react-frontend-68.md 0cce7d68ca9919896d2783fe25f64b0f38f864b1cfddf5f44b6575036bd440a4
+- 2026-11-20 03:55: Lote A do front: testes do web 2023/2023, caiu só na cobertura de ramos (99,98%), ramo outras <= 0 do taticas.tsx:541 (A3 do review E2.474, k = n); E2.558 cobre. K-436 no front disparado (E2.557).
