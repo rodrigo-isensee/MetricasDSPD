@@ -584,7 +584,9 @@ test.describe('CT-51 gráficos e tabela alternativa do Resumo', () => {
       await expect(page.getByRole('table')).toHaveCount(0) // tabelas só quando a pessoa pede
       const botao = page.getByTestId('tendencia-fluxo-p85-alternar')
       const caixa = await botao.boundingBox()
-      expect(caixa!.height).toBeGreaterThanOrEqual(largura === 375 ? 43.5 : 23.5)
+      // F9b: 44 px só com toque (any-pointer: coarse); sem toque, 24 px
+      const toque = await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)
+      expect(caixa!.height).toBeGreaterThanOrEqual(toque ? 43.5 : 23.5)
       await botao.click()
       await expect(page.getByTestId('tendencia-fluxo-p85').getByRole('table')).toBeVisible()
       await expect(botao).not.toHaveAttribute('aria-pressed', /.*/) // D-05a: o nome muda, sem aria-pressed
