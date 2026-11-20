@@ -1925,3 +1925,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 07:52: brief selado docs/briefs/110-ship-to-production-tech-lead-180.md d17fbe4e6dd8292b9b4cf9665bf097225f3732eadaaf0d3ba149b8a7df1ce102
 - 2026-11-20 07:53: Ramos do lote B em web/src/features/operacional/resumo/modelo.ts:129 (sem link) e :159 (singular/plural do empate), commit 54d7c05 do resumo-2 (fila844). E2.576 cobre; E2.575 delta do K-435 em curso.
 - 2026-11-20 07:53: brief selado docs/briefs/110-ship-to-production-react-frontend-70.md c2b0d1b3985ac8f035620d0de68efbe28afb6317a2537c76a54e5d6aebcb7a20
+- 2026-11-20 07:53: brief selado docs/briefs/110-ship-to-production-react-frontend-70.md cfdea95a1ec5c01758359639cb2a04a5bcc1f8bed10e97411f68b0f22a05614f
+- 2026-11-20 07:55: E2.575 delta final do K-435 aprovado (A6 e A7 resolvidos; o --shard chega ao Playwright pelo pnpm --filter, conferido no código do pnpm 10.34.6). Parecer e merge do MR !81 pela fila886. Texto da seção 6 entregue ao dono para levar ao DevOps da Unifique. K-431 parecer commitado (c69734d2, fila884).
