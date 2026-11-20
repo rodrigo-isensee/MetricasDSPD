@@ -57,7 +57,7 @@ const COMPLEMENTARES: ReadonlySet<MetricaId> = new Set<MetricaId>([
  * Métricas do pedido 011 que leem a extensão `ctx.tambem` (campos de extração nova, só em mock): E6, E8, O22, O26,
  * T13 e T14 (subconjunto de `COM_EXTENSAO_MOCK`, em `contratos`) mais o T11 (fase 1, que lê `entradasSazonais`
  * da mesma extensão e não é rotulado como fictício). Ao entrar métrica nova que leia `ctx.tambem`, atualize a
- * lista aqui e no teste de paridade.
+ * lista aqui (o teste de paridade não tem lista própria).
  */
 const COM_TAMBEM: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'E6',
