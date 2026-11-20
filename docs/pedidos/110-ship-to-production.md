@@ -604,6 +604,7 @@
 - E2.591 (tech-lead): review da F2 do K-074.
 - E2.592 (qa-engineer): QA da F2 do K-074.
 - E2.593 (ux-designer): revisão de UX da F2 do K-074.
+- E2.594 (tech-lead): delta do review do K-443 depois da volta E2.590.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1980,3 +1981,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:44: brief selado docs/briefs/110-ship-to-production-qa-engineer-100.md e2b5fff4083d57db55d80b73a322ec2b587134c9f0a79092843d873785ea4898
 - 2026-11-20 08:44: brief selado docs/briefs/110-ship-to-production-ux-designer-38.md ab251a2d070df163e106bcd308d79c0e264053cea97f0b8e4d399263e7e7f2cb
 - 2026-11-20 08:44: F2 no remoto em b8acc01a (fila904); portões E2.591 a E2.593 disparados. E2.590 volta do K-443 feita, lida no front: link sozinho (44 px) LegendaPercentis.tsx:32, LegendaPrevisao.tsx:16, Rodape.tsx:20/23, AvisoCriterio.tsx:45, Erros.tsx:10, VisaoGeralPage.tsx:245 e FrescorFonte.tsx:82; em frase isentos BotaoMetricas, DialogoExportar, LinkO15 e Ancora da Ajuda; ponto médio é separador; A11Y-13 confere a estrutura do link marcado. forge-check docs rc 0; commits pela fila905; delta do review a seguir. O K-444 cresce com esses links.
+- 2026-11-20 08:45: brief selado docs/briefs/110-ship-to-production-tech-lead-186.md c407d597babed32cbd96fec2fbc17f48018d7a5ff5dd09884a6b5d2bbc9b2c19
