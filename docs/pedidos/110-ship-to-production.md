@@ -601,6 +601,9 @@
 - E2.588 (ux-designer): K-443, isenção do alvo de 44 px para link dentro de frase no MOB-CA-1.
 - E2.589 (tech-lead): review do K-443.
 - E2.590 (ux-designer): volta do K-443 com os achados A1 a A5 do review.
+- E2.591 (tech-lead): review da F2 do K-074.
+- E2.592 (qa-engineer): QA da F2 do K-074.
+- E2.593 (ux-designer): revisão de UX da F2 do K-074.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1972,3 +1975,8 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:40: brief selado docs/briefs/110-ship-to-production-tech-lead-184.md 2a9d854f848f3e2ab50607a32830428ece15831f47d94379dd63074ef69565c9
 - 2026-11-20 08:42: E2.589 review do K-443 reprovado: A1 a A3 bloqueantes (LegendaPercentis e LegendaPrevisao têm link no front; Rodape, AvisoCriterio e Erros são link sozinho; critério do ponto médio), A4 e A5 recomendados. ERRO-JARVIS: o brief da E2.588 não deu o caminho do front, e o UX procurou no web/src do back; daqui em diante brief de UX que cita componente do front leva a worktree do front. Volta E2.590.
 - 2026-11-20 08:42: brief selado docs/briefs/110-ship-to-production-ux-designer-37.md 28f66db63d7b4063646bc3186d88341a13df1c1ee6ff824d005cf8fc124990ba
+- 2026-11-20 08:44: E2.587 F2 feita em b8acc01 (Ocultar grava no padrão local; Mostrar e Desfazer tiram; marcador diz oculta no seu padrão; testes unitários e e2e F2-U1 em 2 telas; PREF-11 perdeu a asserção de perfil vazio, a conferir). F2b (item nas Preferências) ficou de fora por mudar o contrato de preferências. Push pela fila904; portões E2.591 a E2.593.
+- 2026-11-20 08:44: brief selado docs/briefs/110-ship-to-production-tech-lead-185.md 7948df9bee867d7a838c247fe6824d584f41647a0cad8d6611b4ea3aaebe6191
+- 2026-11-20 08:44: brief selado docs/briefs/110-ship-to-production-qa-engineer-100.md e2b5fff4083d57db55d80b73a322ec2b587134c9f0a79092843d873785ea4898
+- 2026-11-20 08:44: brief selado docs/briefs/110-ship-to-production-ux-designer-38.md ab251a2d070df163e106bcd308d79c0e264053cea97f0b8e4d399263e7e7f2cb
+- 2026-11-20 08:44: F2 no remoto em b8acc01a (fila904); portões E2.591 a E2.593 disparados. E2.590 volta do K-443 feita, lida no front: link sozinho (44 px) LegendaPercentis.tsx:32, LegendaPrevisao.tsx:16, Rodape.tsx:20/23, AvisoCriterio.tsx:45, Erros.tsx:10, VisaoGeralPage.tsx:245 e FrescorFonte.tsx:82; em frase isentos BotaoMetricas, DialogoExportar, LinkO15 e Ancora da Ajuda; ponto médio é separador; A11Y-13 confere a estrutura do link marcado. forge-check docs rc 0; commits pela fila905; delta do review a seguir. O K-444 cresce com esses links.
