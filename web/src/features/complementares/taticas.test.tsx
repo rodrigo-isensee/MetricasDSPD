@@ -559,7 +559,7 @@ describe('T14 Participação do meu time no projeto', () => {
     const fonte = new FonteFixa({ T14: dto(visiveis) })
     const el = await abrir('T14', <CartaoT14 filtros={filtros} />, fonte)
     expect(within(el).getByTestId('leitura-T14')).toHaveTextContent(
-      '61 de 173 demandas com time informado (35%) são do meu time. No PRJ-031, 4 de 34 (12%) são do meu time.',
+      '61 de 173 demandas com time informado (35%) são do meu time. As outras 112 estão em outros times. No PRJ-031, 4 de 34 (12%) são do meu time.',
     )
     expect(within(el).getByTestId('t14-selo')).toHaveTextContent(
       'Só mostra meu time e os outros somados. Não compara times.',
@@ -591,8 +591,16 @@ describe('T14 Participação do meu time no projeto', () => {
     expect(fatia.closest('li')).not.toHaveTextContent(/sem time informado/i)
     expect(fatia.closest('li')).not.toHaveTextContent('%')
     // O total do bloco (só visíveis) aparece, com a nota de que não inclui os ocultos.
+    // K-177 M-2: a frase não afirma o total da equipe; diz que é dos projetos com outros times exibidos.
     expect(within(el).getByTestId('leitura-T14')).toHaveTextContent(
-      '9 de 213 demandas com time informado',
+      'Nos projetos com outros times exibidos, 9 de 213 demandas com time informado (4%) são do meu time. As outras 204 estão em outros times.',
+    )
+    // K-177 B-1: a própria linha oculta explica a omissão, sem motivo nem número.
+    expect(within(el).getByTestId('t14-fatia-aviso-PRJ-077').textContent).toBe(
+      '(restante do projeto não exibido)',
+    )
+    expect(fatia.closest('li')).toHaveTextContent(
+      'Meu time: 5 demandas (restante do projeto não exibido)',
     )
     expect(within(el).getByTestId('base-T14')).toBeInTheDocument()
     expect(within(el).getByTestId('t14-oculto')).toHaveTextContent(
@@ -607,6 +615,55 @@ describe('T14 Participação do meu time no projeto', () => {
     expect(linha.textContent).not.toMatch(/%/)
     // O projeto visível segue com a barra completa.
     expect(el).toHaveTextContent('4 de 34 (11,8%) meu time')
+  })
+
+  it('K-177 B-2: todos os projetos ocultos: sem destaque de total e sem aviso de total inexistente', async () => {
+    const d = dto([ocultoDe('PRJ-005', 3), ocultoDe('PRJ-077', 5)], taxaInsuf(0, 0), 0)
+    const el = await abrir('T14', <CartaoT14 filtros={filtros} />, new FonteFixa({ T14: d }))
+    expect(within(el).getByTestId('leitura-T14')).toHaveTextContent(
+      'Em todos os projetos só a parte do meu time é mostrada; por isso não há total nem percentual.',
+    )
+    expect(within(el).getByTestId('leitura-T14').textContent).not.toMatch(/\d+ de \d+/)
+    expect(within(el).queryByTestId('t14-oculto')).not.toBeInTheDocument()
+    const itens = within(within(el).getByTestId('t14-projetos')).getAllByRole('listitem')
+    expect(itens).toHaveLength(2)
+    for (const li of itens) {
+      expect(li).toHaveTextContent('(restante do projeto não exibido)')
+      expect(li.textContent).not.toMatch(/%| de \d+ meu time/)
+    }
+    const linhas = within(within(el).getByTestId('tabela-T14')).getAllByRole('row')
+    expect(linhas.slice(1).every((l) => /não exibido/.test(l.textContent))).toBe(true)
+    // A6: sem barra, a legenda some e o selo não fala dos outros somados.
+    expect(within(el).queryByRole('list', { name: 'Legenda das barras' })).not.toBeInTheDocument()
+    expect(within(el).getByTestId('t14-selo').textContent).toBe('Não compara times.')
+    // A5: legenda da tabela sem jargão.
+    expect(within(el).getByTestId('tabela-T14')).toHaveTextContent(
+      'em ordem de total de demandas; projetos com restante não exibido ao fim',
+    )
+  })
+
+  it('A1 do review: "as outras" flexiona (uma) e some quando não sobra nenhuma', async () => {
+    const um = await abrir(
+      'T14',
+      <CartaoT14 filtros={filtros} />,
+      new FonteFixa({ T14: dto(visiveis, taxaOk(20, 21), 21) }),
+    )
+    expect(within(um).getByTestId('leitura-T14').textContent).toContain(
+      'Uma outra está em outro time.',
+    )
+    expect(within(um).getByTestId('leitura-T14').textContent).not.toMatch(/As outras|0 estão/)
+  })
+
+  it('A3 do review: com k = n a leitura termina em "do meu time." sem frase das outras', async () => {
+    const el = await abrir(
+      'T14',
+      <CartaoT14 filtros={filtros} />,
+      new FonteFixa({ T14: dto(visiveis, taxaOk(21, 21), 21) }),
+    )
+    const leitura = within(el).getByTestId('leitura-T14').textContent
+    expect(leitura).toContain('21 de 21 demandas com time informado (100%) são do meu time.')
+    expect(leitura).not.toMatch(/outra|outros times\./)
+    expect(leitura).toMatch(/são do meu time\. No PRJ-031/)
   })
 
   it('sem projeto oculto: nenhuma nota de total sem ocultos', async () => {

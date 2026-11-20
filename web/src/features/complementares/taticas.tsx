@@ -524,12 +524,25 @@ export function CartaoT13({ filtros }: P) {
 
 function leituraT14(b: ResultadoT14['porGranularidade'][number], g: Gran): string | undefined {
   // K-130: o total do bloco soma só os projetos visíveis (o oculto nunca entra), então pode ser escrito.
-  if (b.total.n === 0) return undefined
+  // K-177 (M-2 e B-2): a frase diz que o total é só dos projetos com outros times exibidos; com todos ocultos, não há total.
+  if (b.total.n === 0) {
+    return b.projetos.length > 0 && b.projetos.every((p) => p.oculto)
+      ? 'Em todos os projetos só a parte do meu time é mostrada; por isso não há total nem percentual.'
+      : undefined
+  }
   const nome = SUBSTANTIVO_GRAN[g]
-  const parte1 =
-    b.total.status === 'ok'
-      ? `${fmtInteiro(b.total.k)} de ${fmtInteiro(b.total.n)} ${nome} com time informado (${fmtNumero(b.total.pct, 0)}%) são do meu time.`
-      : `${fmtInteiro(b.total.k)} de ${fmtInteiro(b.total.n)} ${nome} com time informado são do meu time.`
+  const temOculto = b.projetos.some((p) => p.oculto)
+  const escopo = temOculto ? 'Nos projetos com outros times exibidos, ' : ''
+  const base = `${fmtInteiro(b.total.k)} de ${fmtInteiro(b.total.n)} ${nome} com time informado`
+  const pct = b.total.status === 'ok' ? ` (${fmtNumero(b.total.pct, 0)}%)` : ''
+  const outras = b.total.n - b.total.k
+  const restante =
+    outras <= 0
+      ? ''
+      : outras === 1
+        ? ' Uma outra está em outro time.'
+        : ` As outras ${fmtInteiro(outras)} estão em outros times.`
+  const parte1 = `${escopo}${base}${pct} são do meu time.${restante}`
   const menor = b.projetos
     .flatMap((p) =>
       !p.oculto && p.meuTime.status === 'ok' ? [{ codigo: p.codigo, t: p.meuTime }] : [],
@@ -547,7 +560,10 @@ export function CartaoT14({ filtros }: P) {
   const [gran, setGran] = useState<Gran>('story')
   const d0 = q0.dados
   // Sem equipe a API devolve base 0 (estado "vazio" do cartão); aqui o corpo diz o que fazer (CA-28).
-  const q = comoOk(q0, d0?.semEquipe === true)
+  const b00 = d0?.porGranularidade.find((x) => x.granularidade === gran)
+  // K-177 B-2: com todos os projetos ocultos a base (só visíveis) é 0 e o cartão viraria "vazio"; o corpo mostra as fatias do meu time.
+  const todosOcultos = !!b00 && b00.projetos.length > 0 && b00.projetos.every((p) => p.oculto)
+  const q = comoOk(q0, d0?.semEquipe === true || todosOcultos)
   const d = q.dados
   const b0 = d?.porGranularidade.find((x) => x.granularidade === gran)
   return (
@@ -557,7 +573,7 @@ export function CartaoT14({ filtros }: P) {
       semTabela
       baseVariante="censo"
       // A base soma só os projetos visíveis (K-130): pode aparecer mesmo com projeto oculto.
-      semBase={d?.semEquipe === true}
+      semBase={d?.semEquipe === true || todosOcultos}
       className="lg:col-span-12"
       leitura={b0 ? leituraT14(b0, gran) : undefined}
     >
@@ -570,6 +586,7 @@ export function CartaoT14({ filtros }: P) {
           )
         const b = r.porGranularidade.find((x) => x.granularidade === gran)
         const grans = r.porGranularidade.map((x) => x.granularidade)
+        const todosOcultosB = !!b && b.projetos.length > 0 && b.projetos.every((p) => p.oculto)
         const corpo = b && (
           <div className="mt-3 flex flex-col gap-3">
             <p
@@ -577,19 +594,23 @@ export function CartaoT14({ filtros }: P) {
               data-testid="t14-selo"
             >
               <Icone nome="info" className="size-4" />
-              Só mostra meu time e os outros somados. Não compara times.
+              {todosOcultosB
+                ? 'Não compara times.'
+                : 'Só mostra meu time e os outros somados. Não compara times.'}
             </p>
-            {b.projetos.some((p) => p.oculto) && (
+            {b.projetos.some((p) => p.oculto) && b.projetos.some((p) => !p.oculto) && (
               <AvisoInfo testid="t14-oculto">
                 O total não inclui projetos com outros times ocultos. Neles só a parte do meu time é
                 mostrada.
               </AvisoInfo>
             )}
-            <ul className="flex flex-wrap gap-3 text-sm" aria-label="Legenda das barras">
-              <li>Meu time: sólido</li>
-              <li>Outros times (somados): hachura</li>
-              <li>Sem time informado: contorno</li>
-            </ul>
+            {!todosOcultosB && (
+              <ul className="flex flex-wrap gap-3 text-sm" aria-label="Legenda das barras">
+                <li>Meu time: sólido</li>
+                <li>Outros times (somados): hachura</li>
+                <li>Sem time informado: contorno</li>
+              </ul>
+            )}
             {b.projetos.length === 0 ? (
               <AvisoInfo testid="t14-sem-projetos">
                 Nenhum projeto em andamento no período para esta equipe.
@@ -602,11 +623,17 @@ export function CartaoT14({ filtros }: P) {
                       {p.codigo} {p.titulo}
                     </span>
                     {p.oculto ? (
-                      <span className="text-sm text-texto-2" data-testid={`t14-fatia-${p.codigo}`}>
-                        Meu time: {fmtInteiro(p.meuTime.k)}{' '}
-                        {gran === 'story'
-                          ? plural(p.meuTime.k, 'demanda', 'demandas')
-                          : plural(p.meuTime.k, 'frente', 'frentes')}
+                      <span className="text-sm text-texto-2">
+                        <span data-testid={`t14-fatia-${p.codigo}`}>
+                          Meu time: {fmtInteiro(p.meuTime.k)}{' '}
+                          {gran === 'story'
+                            ? plural(p.meuTime.k, 'demanda', 'demandas')
+                            : plural(p.meuTime.k, 'frente', 'frentes')}
+                        </span>{' '}
+                        {/* K-177 B-1: explica a omissão na própria linha (leitor de tela, sem motivo nem número). */}
+                        <span data-testid={`t14-fatia-aviso-${p.codigo}`}>
+                          (restante do projeto não exibido)
+                        </span>
                       </span>
                     ) : (
                       <>
@@ -640,7 +667,7 @@ export function CartaoT14({ filtros }: P) {
             )}
             <TabelaDados
               codigo="T14"
-              legenda={`Participação do meu time por projeto (${SUBSTANTIVO_GRAN[gran]}), na ordem da API (projetos com outros times ocultos ao fim)`}
+              legenda={`Participação do meu time por projeto (${SUBSTANTIVO_GRAN[gran]}), em ordem de total de demandas; projetos com restante não exibido ao fim`}
               colunas={[
                 { chave: 'p', titulo: 'Projeto' },
                 { chave: 'm', titulo: 'Meu time', alinhar: 'direita' },

@@ -328,7 +328,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   T14: {
     oQueE: 'Que parte de cada projeto em andamento é do meu time.',
     comoSeCalcula:
-      'Demandas do projeto (frentes, se escolhido) pelo campo "Time responsável" do card: meu time, outros times (somados) e sem time informado. Percentual só com 20 demandas ou mais com time informado. A equipe escolhida no filtro define "meu time". Projetos ordenados pelo total de demandas.',
+      'Demandas do projeto (frentes, se escolhido) pelo campo "Time responsável" do card: meu time, outros times (somados) e sem time informado. Percentual só com 20 demandas ou mais com time informado. A equipe escolhida no filtro define "meu time". Projetos em ordem de total de demandas, do maior para o menor (o total não aparece nos projetos com restante não exibido); esses vão ao fim, por código.',
     comoLer:
       'Mostra a parte do projeto que é do meu time, para entender a cobrança por entregas em que atuo pouco. Quando os outros times somam poucas pessoas, só a fatia do meu time é mostrada, sem o total do projeto.',
     meta: 'Sem meta numérica; não existe participação mínima esperada.',
