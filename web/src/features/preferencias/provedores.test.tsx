@@ -107,6 +107,27 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
+  it('K-448: ocultar, mostrar no lugar e ocultar o mesmo cartão anuncia de novo (a região é limpa entre os dois)', async () => {
+    const u = userEvent.setup()
+    render(
+      <MemoryRouter>
+        <ProvedorPreferencias fonte={fonteLocal()}>
+          <ProvedorPainelPreferencias painel="operacional">
+            <Sonda />
+          </ProvedorPainelPreferencias>
+        </ProvedorPreferencias>
+      </MemoryRouter>,
+    )
+    const regiao = await screen.findByTestId('anuncio-preferencias')
+    await u.click(screen.getByRole('button', { name: 'ocultar-o2' }))
+    const texto = regiao.textContent
+    expect(texto).toContain('oculta.')
+    await u.click(screen.getByRole('button', { name: 'mostrar-no-lugar-o2' }))
+    expect(regiao).toBeEmptyDOMElement()
+    await u.click(screen.getByRole('button', { name: 'ocultar-o2' }))
+    expect(regiao).toHaveTextContent(texto)
+  })
+
   it('K-074 F2 (U1): Ocultar grava no padrão da pessoa; Mostrar do marcador tira do padrão; o ajuste da caixa Métricas segue só na visita', async () => {
     const u = userEvent.setup()
     const salvar = vi.fn(() => Promise.resolve())
