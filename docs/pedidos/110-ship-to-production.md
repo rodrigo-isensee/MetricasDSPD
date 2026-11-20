@@ -609,6 +609,8 @@
 - E2.596 (tech-lead): delta do review da F2 depois da volta única.
 - E2.597 (qa-engineer): delta do QA da F2 depois da volta única.
 - E2.598 (ux-designer): delta da revisão de UX da F2 depois da volta única.
+- E2.599 (react-frontend): segunda volta da F2, o Desfazer restaura o padrão e a visita de antes do Ocultar.
+- E2.600 (node-backend): Visão geral real com a develop nova, regenerar a página VISAO_GERAL.md em conflito.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1994,3 +1996,6 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:56: brief selado docs/briefs/110-ship-to-production-qa-engineer-101.md 0a165595e17d13c2af29e6973c29d9ea351765925935c0bdc09f76e0b075d87f
 - 2026-11-20 08:56: brief selado docs/briefs/110-ship-to-production-ux-designer-39.md 9d93d6fa009e89fa5b7c42d1035d767ba2da12d15382aae917ec0bf511f99d55
 - 2026-11-20 09:00: K-433 na develop do back (!86, 08ec989de), sem promoção: o back da 0.4.0 está completo (lote 3, K-215, K-088 com K-432, K-431, K-433, K-435). Passo 1 da 0.4.0 pelo plano E2.347: merge da develop na fix/110-visao-geral-real (1fefee4b), pedido pela fila910; depois o tech-lead faz a troca de versão num commit só e o MR. E2.596 delta da F2 reprovado com A4 bloqueante novo (Desfazer de um cartão que já estava no padrão apaga o padrão; ProvedorPainelPreferencias.tsx:194); E2.598 UX aprovado; segunda volta depois do QA E2.597.
+- 2026-11-20 09:04: Volta do terceiro religamento (09:03; disco não compactado, o WSL pede --allow-unsafe e o assistente não usou). QA E2.597 da F2 interrompido sem parecer final: refeito depois da segunda volta. Filas do front relançadas pelo assistente. Merge da develop na fix/110-visao-geral-real com conflito só em VISAO_GERAL.md (fila910). E2.599 e E2.600 em paralelo; scripts do Jarvis recriados no scratchpad.
+- 2026-11-20 09:04: brief selado docs/briefs/110-ship-to-production-react-frontend-76.md 38812f8c3fcc53023dc589f88451d738b509f82dbba249366b0a18a01066f8ca
+- 2026-11-20 09:04: brief selado docs/briefs/110-ship-to-production-node-backend-104.md 653ab840d7f5fc3eec791c37860773ade739d1301794804544929c709506b414
