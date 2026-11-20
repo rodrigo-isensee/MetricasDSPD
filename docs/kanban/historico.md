@@ -1026,3 +1026,9 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-20T08:11:12-03:00 | K-256 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7882598940 tokens (1 trechos em lacuna) |
 | 2026-11-20T08:11:49-03:00 | K-236 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7882850919 tokens (1 trechos em lacuna) |
 | 2026-11-20T08:12:44-03:00 | K-243 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 12132686788 tokens |
+| 2026-11-20T08:55:31-03:00 | K-435 | Entrada | Pronto | Na develop do back (!81, 3ae3599e4; proposta e opção B do dono) · custo total: lacuna |
+| 2026-11-20T08:55:32-03:00 | K-442 | Entrada | Pronto | Na develop do back com o K-435 (!81) · custo total: lacuna |
+| 2026-11-20T08:55:32-03:00 | K-432 | Entrada | Pronto | Na develop do back (!83, 09e19a5b0) · custo total: lacuna |
+| 2026-11-20T08:55:33-03:00 | K-088 | Entrada | Pronto | Na develop do back com o K-432 (!83) · custo total: lacuna |
+| 2026-11-20T08:55:33-03:00 | K-431 | Entrada | Pronto | Na develop do back (!84, 09e19a5b0) · custo total: lacuna |
+| 2026-11-20T08:55:33-03:00 | K-443 | Entrada | Pronto | Na develop do back (!85, 37250a464); links sozinhos levados ao K-444 · custo total: lacuna |
