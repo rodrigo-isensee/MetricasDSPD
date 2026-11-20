@@ -120,6 +120,18 @@ describe('CabecalhoPainel', () => {
     expect(screen.getByText('Dados até 09/10/2026 · Fonte: BusinessMap')).toBeInTheDocument()
   })
 
+  it('F7a: título e "Dados até" ficam na mesma linha e as ações numa barra só, sem nada fixo', () => {
+    render(<CabecalhoPainel {...props} dataCorte="2026-10-09" fonte="BusinessMap" />)
+    const titulo = screen.getByRole('heading', { level: 1, name: 'Operacional' })
+    const dados = screen.getByText('Dados até 09/10/2026 · Fonte: BusinessMap')
+    expect(dados.parentElement).toBe(titulo.parentElement)
+    expect(dados.className).not.toMatch(/\bw-full\b/)
+    const barra = screen.getByRole('group', { name: 'Ações do painel' })
+    expect(within(barra).getByTestId('copiar-link')).toBeInTheDocument()
+    expect(barra.parentElement).toBe(titulo.parentElement?.parentElement)
+    expect(barra.closest('[class*="sticky"], [class*="fixed"]')).toBeNull()
+  })
+
   it('sem data nem fonte, a linha de dados fica vazia; páginas de texto não têm "Copiar link"', () => {
     render(
       <CabecalhoPainel {...props} copiarLink={false}>
