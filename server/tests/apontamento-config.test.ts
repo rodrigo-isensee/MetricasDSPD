@@ -180,7 +180,7 @@ describe('P-110-36: APONTAMENTO_REDE_INTERNA e APONTAMENTO_PROXIES (R8-1)', () =
       expect(msg).toMatch(/APONTAMENTO_(REDE_INTERNA|PROXIES)/);
       expect(msg).not.toContain('segredo-110');
     });
-  for (const valor of ['0.0.0.0/0', '8.8.8.0/24', '10.0.0.0/7', '172.16.0.0/11', '172.32.0.0/16', '10.1.2.3', '10.0.0.0/33', '10.0.0.0/08', 'fd00::/8', 'rede.exemplo.com', '10.0.0.0/8,,192.168.0.0/16', '10.0.0.256/16', '192.168.0.0/16 x'])
+  for (const valor of ['0.0.0.0/0', '8.8.8.0/24', '10.0.0.0/7', '172.16.0.0/11', '172.32.0.0/16', '10.1.2.3', '10.1.2.3/8', '172.16.0.1/12', '192.168.0.1/16', '10.0.0.0/33', '10.0.0.0/08', 'fd00::/8', 'rede.exemplo.com', '10.0.0.0/8,,192.168.0.0/16', '10.0.0.256/16', '192.168.0.0/16 x'])
     for (const nome of ['APONTAMENTO_REDE_INTERNA', 'APONTAMENTO_PROXIES'])
       it(`${nome}="${valor}" recusa sem ecoar o valor (mesmo com o nome real desligado)`, () => {
         const msg = recusa({ ...REDE, [nome]: valor });
@@ -190,6 +190,10 @@ describe('P-110-36: APONTAMENTO_REDE_INTERNA e APONTAMENTO_PROXIES (R8-1)', () =
   it('proxies exigem prefixo mínimo /16; a rede interna aceita /8', () => {
     expect(recusa({ ...REDE, APONTAMENTO_PROXIES: '10.0.0.0/8' })).toContain('APONTAMENTO_PROXIES');
     expect(cfg({ ...REDE, APONTAMENTO_REDE_INTERNA: '172.16.0.0/12' }).APONTAMENTO_REDE_INTERNA).toEqual(['172.16.0.0/12']);
+  });
+  it('aceita /32 com IP de máquina (bits de host ligados só contam contra a máscara do próprio prefixo)', () => {
+    expect(cfg({ ...REDE, APONTAMENTO_REDE_INTERNA: '10.1.2.3/32,192.168.1.5/32,172.16.5.9/32' }).APONTAMENTO_REDE_INTERNA).toEqual(['10.1.2.3/32', '192.168.1.5/32', '172.16.5.9/32']);
+    expect(cfg({ ...REDE, APONTAMENTO_PROXIES: '10.244.3.7/32' }).APONTAMENTO_PROXIES).toEqual(['10.244.3.7/32']);
   });
   it('uma lista sem a outra recusa, com o interruptor ligado ou desligado', () => {
     for (const nomes of ['0', '1']) {
