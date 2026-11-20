@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { criarClienteHttp, ErroBusinessMap, lotesDeUserIds, LOTE_USER_IDS, type ConfigHttp, type EventoHttp } from '../src/plataforma/http.js';
+import { CAMPOS_WORKLOG, criarClienteHttp, ErroBusinessMap, lotesDeUserIds, LOTE_USER_IDS, type ConfigHttp, type EventoHttp } from '../src/plataforma/http.js';
 
 // Servidor falso local: nenhuma chamada ao BusinessMap real. Cada servidor guarda o que recebeu.
 const CHAVE = 'chave-secreta-de-teste-0123456789';
@@ -83,9 +83,9 @@ describe('cliente HTTP do BusinessMap: só GET, lista fechada e host fixo', () =
     expect(e.message).not.toContain('board_id');
   });
 
-  it('o cliente expõe só get e listarPaginas (sem método genérico) e todo pedido sai como GET', async () => {
+  it('o cliente expõe só get, listarPaginas e paginasLidas (sem método genérico) e todo pedido sai como GET', async () => {
     const c = criarClienteHttp(cfg(f.url));
-    expect(Object.keys(c).sort()).toEqual(['get', 'listarPaginas']);
+    expect(Object.keys(c).sort()).toEqual(['get', 'listarPaginas', 'paginasLidas']);
     await c.get('/cards/1');
     expect(f.pedidos.map((p) => p.metodo)).toEqual(['GET']);
   });
@@ -444,6 +444,36 @@ describe('cliente HTTP: limitador e páginas', () => {
     expect(f.pedidos).toHaveLength(4);
     expect((await falhaDe(c.listarPaginas('/boards'))).tipo).toBe('limite-paginas');
     expect(f.pedidos).toHaveLength(4);
+  });
+
+  it('K-431: get com contarPagina conta no mesmo teto da execução (e paginasLidas devolve a contagem)', async () => {
+    const f = await novo((_q, r) => json(r, 200, { data: [] }));
+    const c = criarClienteHttp(cfg(f.url, { tetoPaginas: 2 }), relogio());
+    await c.get('/boards', { contarPagina: true });
+    await c.get('/cards/1');
+    await c.get('/boards', { contarPagina: true });
+    expect(c.paginasLidas()).toBe(2);
+    expect((await falhaDe(c.get('/boards', { contarPagina: true }))).tipo).toBe('limite-paginas');
+    expect(f.pedidos).toHaveLength(3);
+  });
+
+  it('K-431 (A1 da segurança): get(/loggedTime) sem contarPagina conta no teto no próprio cliente; outro caminho sem a opção não conta', async () => {
+    const f = await novo((_q, r) => json(r, 200, { data: [] }));
+    const c = criarClienteHttp(cfg(f.url, { tetoPaginas: 2 }), relogio());
+    const consulta = { card_ids: '1', fields: CAMPOS_WORKLOG, page: 1 };
+    await c.get('/cards/1');
+    await c.get('/loggedTime', { consulta });
+    await c.get('/loggedTime', { consulta: { ...consulta, page: 2 } });
+    expect(c.paginasLidas()).toBe(2);
+    expect((await falhaDe(c.get('/loggedTime', { consulta: { ...consulta, page: 3 } }))).tipo).toBe('limite-paginas');
+    expect(f.pedidos).toHaveLength(3);
+  });
+
+  it('K-431 (A3 do review): página que falhou (5xx, rede) não conta em paginasLidas', async () => {
+    const f = await novo((_q, r) => json(r, 500, {}));
+    const c = criarClienteHttp(cfg(f.url, { tetoPaginas: 5 }), relogio());
+    await falhaDe(c.get('/loggedTime', { consulta: { card_ids: '1', fields: CAMPOS_WORKLOG } }));
+    expect(c.paginasLidas()).toBe(0);
   });
 
   it('listarPaginas: envelope ou item fora do formato é erro de formato', async () => {

@@ -72,10 +72,15 @@ export async function lerLote(
     let itens: unknown[];
     let paginas: number | null;
     try {
-      const corpo = await cliente.get('/loggedTime', { consulta: { ...base, page: pagina } });
+      const corpo = await cliente.get('/loggedTime', { consulta: { ...base, page: pagina }, contarPagina: true });
       itens = itensDoWorklog(corpo);
       paginas = paginasDoWorklog(corpo);
     } catch (e) {
+      // K-431 (ADR 0025 item 4): o teto de páginas da execução esgotou neste lote; o card fica INCOMPLETO (`lote_no_teto`) e a execução para
+      if (e instanceof ErroBusinessMap && e.tipo === 'limite-paginas') {
+        await aoLer({ cards, itens: [], completo: false, falha: 'lote_no_teto' });
+        throw e;
+      }
       if (!(e instanceof ErroBusinessMap) || !(NAO_FATAIS.has(e.tipo) || e.tipo === 'limite-bytes')) throw e;
       // resposta grande demais: divide por cards (relê; a staging não duplica); erro de rede ou de forma não divide
       if (e.tipo === 'limite-bytes' && cards.length > 1) return dividir();

@@ -110,7 +110,7 @@ describe('carga inicial: manual, por lote de cards, retomável (CT-80)', () => {
     expect(m.e.marca).toEqual({ coletaId: 77, ate: QUARTA });
     expect(m.e.fechamentos.at(-1)).toMatchObject({ status: 'sucesso', erro: null });
     expect(m.e.abertas[0]!.parametros).toMatchObject({ tipo: 'carga_inicial', inicio_carga: '2025-11-04', lotes_concluidos: 0 });
-    expect(m.e.contagens.map((c) => c.entidade)).toEqual(['apontamento', 'apontamento_exclusao', 'apontamento_reaparecido', 'apontamento_usuario']);
+    expect(m.e.contagens.map((c) => c.entidade)).toEqual(['apontamento', 'apontamento_paginas', 'apontamento_exclusao', 'apontamento_reaparecido', 'apontamento_usuario']);
     expect(m.e.hierarquiaChamadas).toBe(1);
   });
   it('--inicio muda o from_date; 450 cards viram 3 lotes de 200, 200 e 50, com checkpoint a cada lote concluído', async () => {

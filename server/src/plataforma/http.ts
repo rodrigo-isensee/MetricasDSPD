@@ -8,7 +8,7 @@ import { z } from 'zod';
  * Controles: sem redirect (a chave não segue a outro host), erro sem corpo nem `cause`, chave só no cabeçalho `apikey`
  * (nunca em log, erro ou URL), limitador por janela móvel de 60 s e de 1 h (abaixo dos 600/h da conta), 429 respeita
  * `retry_after` até 120 s (acima disso a execução para), 401 e 403 interrompem a execução sem nova tentativa, teto de
- * páginas por execução e teto de 10 MB por resposta. O cliente só expõe `get` e `listarPaginas`.
+ * páginas por execução e teto de 10 MB por resposta. O cliente só expõe `get`, `listarPaginas` e `paginasLidas`.
  */
 
 /** Padrões de caminho aceitos (`\d+` = id numérico). Acrescentar um caminho é decisão revista, não ajuste de passagem. */
@@ -398,12 +398,28 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
     }
   }
 
+  /** Confere o teto da execução antes de pedir a página; no teto, `limite-paginas` (nada é requisitado). */
+  function verificarTeto(caminho: string): void {
+    if (paginasLidas >= teto) throw new ErroBusinessMap('limite-paginas', `GET ${caminho}: teto de ${teto} páginas por execução atingido`);
+  }
+
+  /** Conta uma página lida com sucesso (a que falhou não entra: `paginasLidas` = páginas lidas, ADR 0025 item 11). */
+  function contarPagina(): void {
+    paginasLidas += 1;
+  }
+
   /** GET de um caminho da lista; a resposta passa pelo schema zod do chamador (sem ele, devolve `unknown`). */
   async function get<T = unknown>(
     caminho: string,
-    opcoes: { consulta?: Readonly<Record<string, string | number>>; esquema?: z.ZodType<T> } = {},
+    opcoes: { consulta?: Readonly<Record<string, string | number>>; esquema?: z.ZodType<T>; contarPagina?: boolean } = {},
   ): Promise<T> {
+    // K-431 (D-6 do 063, ADR 0025 item 4; A1 da segurança): TODA chamada a `/loggedTime` conta no teto da execução, no próprio cliente, sem depender de
+    // o chamador passar `contarPagina` (um chamador novo não contorna o teto); `contarPagina: true` vale para outros caminhos paginados por quem chama.
+    const conta = opcoes.contarPagina === true || caminho === '/loggedTime';
+    if (conta) verificarTeto(caminho);
     const corpo = await requisitar(caminho, opcoes.consulta);
+    // só a página lida com sucesso conta (A3 do review): erro de rede, 5xx ou corpo inválido sobem antes daqui
+    if (conta) contarPagina();
     if (!opcoes.esquema) return corpo as T;
     const r = opcoes.esquema.safeParse(corpo);
     if (!r.success) throw new ErroBusinessMap('formato', `GET ${caminho}: resposta fora do formato esperado`);
@@ -418,11 +434,11 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
     const itens: unknown[] = [];
     let todas = 1;
     for (let pagina = 1; pagina <= todas; pagina += 1) {
-      if (paginasLidas >= teto) throw new ErroBusinessMap('limite-paginas', `GET ${caminho}: teto de ${teto} páginas por execução atingido`);
-      paginasLidas += 1;
+      verificarTeto(caminho);
       const consulta = { per_page: cfg.paginaTamanho ?? 100, ...opcoes.consulta, page: pagina };
       const env = envelopePaginado.safeParse(await requisitar(caminho, consulta));
       if (!env.success) throw new ErroBusinessMap('formato', `GET ${caminho}: envelope de página fora do formato esperado`);
+      contarPagina();
       const d = env.data.data;
       if (Array.isArray(d)) {
         itens.push(...d);
@@ -437,7 +453,8 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
     return r.data;
   }
 
-  return { get, listarPaginas };
+  /** Páginas contadas no teto desde a criação do cliente (uma execução): `listarPaginas` e `get` com `contarPagina`. */
+  return { get, listarPaginas, paginasLidas: () => paginasLidas };
 }
 
 export type ClienteHttp = ReturnType<typeof criarClienteHttp>;

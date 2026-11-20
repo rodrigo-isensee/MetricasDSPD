@@ -64,8 +64,22 @@ describe('cliente HTTP: do worklog só `/loggedTime` (CA-AP-11, ADR 0025 item 1)
     await cliente(s).get('/loggedTime', { consulta: { ...consulta, card_ids: Array.from({ length: 200 }, (_, i) => i + 1).join(','), per_page: 1000 } });
     expect(s.pedidos).toHaveLength(1);
   });
-  it('só expõe leitura (get e listarPaginas): nenhum método de escrita', () => {
-    expect(Object.keys(criarClienteHttp({ urlBase: 'http://127.0.0.1:1', apikey: 'x', limitePorMinuto: 1, timeoutMs: 100 })).sort()).toEqual(['get', 'listarPaginas']);
+  it('só expõe leitura (get, listarPaginas e paginasLidas): nenhum método de escrita', () => {
+    const c = criarClienteHttp({ urlBase: 'http://127.0.0.1:1', apikey: 'x', limitePorMinuto: 1, timeoutMs: 100 });
+    expect(Object.keys(c).sort()).toEqual(['get', 'listarPaginas', 'paginasLidas']);
+    for (const m of ['post', 'put', 'patch', 'delete', 'escrever']) expect(m in c, m).toBe(false);
+  });
+  it('paginasLidas só lê o contador: não faz pedido HTTP e começa em 0', async () => {
+    const s = await subir([registroWorklog()]);
+    const c = cliente(s);
+    expect(c.paginasLidas()).toBe(0);
+    expect(c.paginasLidas()).toBe(0);
+    expect(s.pedidos).toHaveLength(0);
+    await c.get('/loggedTime', { consulta });
+    expect(s.pedidos).toHaveLength(1);
+    const lidas = c.paginasLidas();
+    expect(c.paginasLidas()).toBe(lidas);
+    expect(s.pedidos).toHaveLength(1);
   });
   it('caminho com host próprio é recusado e redirecionamento não é seguido', async () => {
     const s = await subir([], { status: { '/loggedTime': 302 } });
