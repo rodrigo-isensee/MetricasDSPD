@@ -14,6 +14,8 @@
 ## Etapas
 - E1.1 (node-backend): lote L3 do plano, parte do back (segmento único), retomada depois da queda da sessão.
 - E1.2 (react-frontend): L3, o web do back acompanha o contrato novo do E1, E9 e EI_FL3.
+- E1.3 (node-backend): L3, lint do server nos testes alterados (pre-push barrou).
+- E1.4 (react-frontend): L3, quatro erros no-unnecessary-condition no e9.test.ts e em estrategicas.tsx.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -39,6 +41,7 @@
 - E4.5 (react-frontend): padrão 10 maiores + Outros num componente só, em todos os gráficos afetados, e a volta da frase do S12.
 - E4.6 (qa-engineer): filtros da Sustentação não carregam (relato do dono), reproduzir e diagnosticar.
 - E4.7 (react-frontend): front sobe contratos, metricas e mock para 0.4.0 (filtros da Sustentação quebrados na homolog).
+- E4.8 (react-frontend): pacotes 0.4.0 instalados pelo assistente; tipos, teste do recorte e verificação.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -134,3 +137,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:18: E4.4 QA da frase do S12 reprovado pelo mesmo A1 do review (rótulo Sem sistema informado sem teste; mutante sobrevive); frase e trims provados por mutante; 111 e2e verdes, só CA-20 e CT-51 (já corrigidos na branch do CA-20). O A1 já está na E4.5.
 - 2026-11-20 16:18: E4.6 diagnóstico: o back 0.4.0 (12da5aa6, K-215) manda recorte nas opções do Acelerato; o front fixa os pacotes em 0.3.0 e o schema .strict recusa a chave (RESPOSTA_INVALIDA), a barra mostra erro; o mock não manda recorte, por isso os testes passavam. Severidade alta. Decisão técnica do Jarvis: o front sobe os três pacotes para 0.4.0 na frente da fila (E4.7, worktree pela fila1020). Lição para a retrospectiva: versão do back na homolog sem o front acompanhar o contrato.
 - 2026-11-20 16:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-12.md 05c910461e5cafe9be3657b5e1c4fd82118d5dfc85213b81560a85d1aa9f5316
+- 2026-11-20 16:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-3.md d4b91e0f264ce587051fa5fd5bab921198fd0259f138dd741fc08fa843d36832
+- 2026-11-20 16:25: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-13.md c8d5397d64b204d79db2275c998fa02ac4f3f98c70ac992d1905a40742e02540
+- 2026-11-20 16:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-14.md b8886d99228f08e4583d84c79b8dc5bd8f9acd016804cbbc62f45e9908679cf6
