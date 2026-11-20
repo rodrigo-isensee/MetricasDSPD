@@ -41,7 +41,7 @@ const DIA_MS = 86_400_000;
 export type ModoApontamento = { tipo: 'carga_inicial'; inicio?: string | undefined } | { tipo: 'incremental' };
 
 export interface DepsApontamento {
-  cliente: Pick<ClienteHttp, 'get'>;
+  cliente: Pick<ClienteHttp, 'get'> & Partial<Pick<ClienteHttp, 'paginasLidas'>>;
   /** Papel `dspd_coletor`. */
   pool: PoolLike;
   S?: Esquemas;
@@ -324,6 +324,7 @@ export async function coletarApontamentos(d: DepsApontamento, modo: ModoApontame
      VALUES ('apontamento', $1, 'em_andamento', $2, $3, $4, $5::jsonb) RETURNING coleta_id`,
     [inicio, marcaDe, modo.tipo === 'incremental' ? SOBREPOSICAO_S : 0, VERSAO_COLETOR_APONTAMENTO, JSON.stringify(parametros)]);
   const coletaId = Number(aberta.rows[0]!.coleta_id);
+  const paginasAntes = d.cliente.paginasLidas?.() ?? 0;
 
   try {
     const escopoCards = await escopoDoWorklog(d.pool, S);
@@ -367,6 +368,9 @@ export async function coletarApontamentos(d: DepsApontamento, modo: ModoApontame
 
     const { r } = x;
     await registrarContagem(d.pool, S, coletaId, 'apontamento', { lidos: r.lidos, inseridos: r.inseridos, jaExistentes: r.jaExistentes, falhas: r.invalidos });
+    // K-431 (D-6 do 063, ADR 0025 item 11): páginas do `/loggedTime` lidas na execução (lidos); falhas = execução parada no teto de páginas. Sem pessoa.
+    await registrarContagem(d.pool, S, coletaId, 'apontamento_paginas', {
+      lidos: (d.cliente.paginasLidas?.() ?? 0) - paginasAntes, inseridos: 0, jaExistentes: 0, falhas: x.falhas.filter((f) => f === 'limite-paginas').length });
     await registrarContagem(d.pool, S, coletaId, 'apontamento_exclusao', { lidos: 0, inseridos: r.excluidos, jaExistentes: 0, falhas: 0 });
     await registrarContagem(d.pool, S, coletaId, 'apontamento_reaparecido', { lidos: 0, inseridos: r.reaparecidos, jaExistentes: 0, falhas: 0 });
     await registrarContagem(d.pool, S, coletaId, 'apontamento_usuario', { lidos: r.usuarios.pedidos, inseridos: r.usuarios.resolvidos, jaExistentes: 0, falhas: r.usuarios.naoResolvidos });

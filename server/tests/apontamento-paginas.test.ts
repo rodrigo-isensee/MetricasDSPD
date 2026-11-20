@@ -153,11 +153,11 @@ describe('cliente: `page` na lista fechada CONSULTA_WORKLOG (ADR 0015)', () => {
 // ---------- coleta ----------
 const cards = (n: number): { card_id: string; type_id: string | null }[] => Array.from({ length: n }, (_, i) => ({ card_id: String(9_100_000_000 + i), type_id: '7' }));
 const classificadorFalso = (e: EntradaClassificacao): SaidaClassificacao => ({ subgrupo: 'reuniao', flags: e.comentario === null ? 1 : 0, qtdPalavras: 2, versaoDicionario: 'dic-1' });
-async function montar(opcoes: OpcoesBancoAp = {}, cenario: Partial<CenarioWorklog> = {}, agora = QUARTA) {
+async function montar(opcoes: OpcoesBancoAp = {}, cenario: Partial<CenarioWorklog> = {}, agora = QUARTA, tetoPaginas?: number) {
   const servidor = await subirServidorWorklog({ ...cenarioWorklogVazio(), ...cenario });
   servidores.push(servidor);
   const banco = bancoApontamento({ escopo: cards(1), ...opcoes });
-  const cliente = criarClienteHttp({ urlBase: servidor.url, apikey: 'chave-do-teste-0123456789', limitePorMinuto: 100_000, timeoutMs: 2000 }, { dormir: () => Promise.resolve() });
+  const cliente = criarClienteHttp({ urlBase: servidor.url, apikey: 'chave-do-teste-0123456789', limitePorMinuto: 100_000, timeoutMs: 2000, ...(tetoPaginas === undefined ? {} : { tetoPaginas }) }, { dormir: () => Promise.resolve() });
   const deps: DepsApontamento = { cliente, pool: banco.pool, S, classificar: classificadorFalso, sal: SAL, hostBase: 'bm.exemplo.test', agora: () => agora };
   return { servidor, deps, e: banco.estado };
 }
@@ -212,6 +212,43 @@ describe('coleta: card acima de 1000 registros lido por todas as paginas (K-200)
     const outra = await montar({ cobertura: [incompleto('9100000000')] }, { registros: regs(1000) });
     await coletarApontamentos(outra.deps, carga);
     expect(outra.e.cobertura).toEqual([incompleto('9100000000')]);
+  });
+});
+
+describe('coleta: paginas do worklog no teto por execucao e em ctl_coleta_contagem (K-431, D-6 do 063)', () => {
+  const contagemDePaginas = (m: Awaited<ReturnType<typeof montar>>) => m.e.contagens.find((c) => c.entidade === 'apontamento_paginas');
+  it('teto atingido so por paginas do worklog: a coleta para com limite-paginas, o card fica incompleto e a contagem bate com as paginas lidas', async () => {
+    const m = await montar({}, { registros: regs(5000), paginar: 1000 }, QUARTA, 2);
+    const r = await coletarApontamentos(m.deps, carga);
+    expect(r).toMatchObject({ estado: 'parcial', lidos: 2000, falhas: { lote_no_teto: 1, 'limite-paginas': 1 } });
+    expect(loggedTime(m.servidor).map((p) => p.consulta.get('page'))).toEqual(['1', '2']);
+    expect(m.e.cobertura.map((c) => [c.card_id, c.estado])).toEqual([['9100000000', 'incompleto']]);
+    expect(m.e.marca).toBeUndefined();
+    expect(contagemDePaginas(m)).toMatchObject({ lidos: 2, inseridos: 0, jaExistentes: 0, falhas: 1 });
+  });
+  it('A2: o lote que esgota o teto tem 3 cards e todos ficam incompletos (lote_no_teto atinge o lote inteiro)', async () => {
+    const m = await montar({ escopo: cards(3) }, { registros: regs(5000), paginar: 1000 }, QUARTA, 2);
+    const r = await coletarApontamentos(m.deps, carga);
+    expect(r).toMatchObject({ estado: 'parcial', falhas: { lote_no_teto: 1, 'limite-paginas': 1 } });
+    expect(m.e.cobertura.map((c) => [c.card_id, c.estado]).sort()).toEqual([['9100000000', 'incompleto'], ['9100000001', 'incompleto'], ['9100000002', 'incompleto']]);
+    expect(contagemDePaginas(m)).toMatchObject({ lidos: 2, falhas: 1 });
+  });
+  it('A3: pagina que falhou nao entra em apontamento_paginas.lidas (so as lidas com sucesso)', async () => {
+    const m = await montar({}, { registros: regs(2500), paginar: 1000, falharNaPagina: 2 }, QUARTA, 5);
+    await coletarApontamentos(m.deps, carga);
+    expect(contagemDePaginas(m)).toMatchObject({ lidos: 1, falhas: 0 });
+  });
+  it('cliente sem paginasLidas (contrato opcional do tipo): a coleta segue e a contagem de paginas grava 0 lidas', async () => {
+    const m = await montar({}, { registros: regs(2), paginar: 1000 });
+    const r = await coletarApontamentos({ ...m.deps, cliente: { get: m.deps.cliente.get } }, carga);
+    expect(r).toMatchObject({ estado: 'sucesso', lidos: 2 });
+    expect(contagemDePaginas(m)).toMatchObject({ lidos: 0, inseridos: 0, jaExistentes: 0, falhas: 0 });
+  });
+  it('abaixo do teto: a contagem grava as paginas lidas e nenhuma falha', async () => {
+    const m = await montar({}, { registros: regs(2500), paginar: 1000 }, QUARTA, 3);
+    const r = await coletarApontamentos(m.deps, carga);
+    expect(r).toMatchObject({ estado: 'sucesso', falhas: {} });
+    expect(contagemDePaginas(m)).toMatchObject({ lidos: 3, falhas: 0 });
   });
 });
 
