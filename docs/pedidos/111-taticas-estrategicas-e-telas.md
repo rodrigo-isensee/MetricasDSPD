@@ -26,6 +26,7 @@
 - E2.11 (react-frontend): F8, trazer a develop do front (base 20 commits atrás).
 - E2.12 (react-frontend): K-448, trazer a develop do front e resolver o conflito.
 - E2.13 (react-frontend): F10a, trazer a develop e o cabeçalho a 200% em 375 px sem rolagem horizontal.
+- E2.14 (tech-lead): review do merge da develop e da correção do rodapé na F10a.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -115,3 +116,6 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 16:03: E4.2 feita (81fa382, sem push): o maior grupo do S12 (165) é de chamados sem sistema (nome vazio no contrato), somado como se fosse um sistema; trim antes da soma, rótulo Sem sistema informado e frase que diz isso; 405 vitest. Contrato aceita sistema vazio: cartão K-460. Portões E4.3 e E4.4.
 - 2026-11-20 16:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-5.md d9844ecfbdb099e370f6fe73f7700b0e9446343fe7f831194026f3f30c34795f
 - 2026-11-20 16:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-5.md 7c07725f77f62e00f81d9314e980108605743c9f7d1005a2c30f6d15a94f7e4f
+- 2026-11-20 16:05: E2.13 feita: merge da develop na F10a (53a868a) e correção 21c6c88: o estouro do SNO-001 era o rodapé (Rodape.tsx, links sem quebra a 200%), não o cabeçalho; flex-wrap; spec sem o Catálogo no menu (F6a). E2e 47 + 14 verdes. Push pela fila1018; review E2.14.
+- 2026-11-20 16:06: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-6.md 58275b80b112c8850c2de215d1a38531f345b03f5fcef86adfdc073be47609b6
+- 2026-11-20 16:06: E4.3 review da frase do S12 reprovado: A1 bloqueante (nenhum teste afirma o rótulo Sem sistema informado, sustentacao.tsx:388), A2 e A3 recomendados (comentário fora do lugar; tabela de reincidência com célula vazia). Volta única ao autor junto com o resultado do QA E4.4.
