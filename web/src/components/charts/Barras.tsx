@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- Cell ainda é a forma suportada de pintar barras individuais (padrão listrado em período em andamento) */
-import { useId, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import {
   Bar,
   CartesianGrid,
@@ -24,11 +24,9 @@ import {
   ALTURA_MAXIMA_FECHADO,
   ALTURA_MINIMA_ROTULO,
   LIMITE_MAIORES,
-  LIMITE_TODAS,
   alturaAutomatica,
-  cortarMaiores,
-  ordenarPorVolume,
 } from './agruparMaiores'
+import { NO_GRAFICO, planejar } from './planejarBarras'
 import {
   EIXO,
   PADROES,
@@ -61,6 +59,8 @@ export interface CategoriaBarra {
    * percentuais, CA-12). Só entra quando `valores` guarda percentuais de 0 a 100.
    */
   contagens?: Record<string, number>
+  /** Fica sempre no fim do gráfico e da tabela, fora do corte e de Outros (ex.: "Não classificado" do O19). */
+  fixaNoFim?: boolean
   /** Marca a barra "Outros" montada pelo componente: quantas categorias ela reúne. */
   outros?: number
   /** Mês/semana em andamento: desenhado com padrão listrado e rótulo (D9). */
@@ -121,80 +121,30 @@ const traco = (t?: 'tracejado' | 'pontilhado') =>
   t === 'pontilhado' ? '2 4' : t === 'tracejado' ? '6 4' : undefined
 
 /** Rótulo longo do eixo vira reticências; o nome completo fica no tooltip e na tabela. */
+/** Largura abaixo da qual o rótulo do eixo cede espaço à barra (CA-19). */
+const LARGURA_COMPACTA = 640
+const BARRA_MINIMA = 120
+const MARGEM_ESQUERDA = 4
+
+/**
+ * Abaixo de 640 px o rótulo ocupa no máximo 40% da largura e a barra fica com pelo menos 120 px (CA-19);
+ * a barra mínima manda quando os dois limites brigam. De 640 px para cima vale a largura informada.
+ */
+export function larguraRotulosEfetiva(
+  informada: number,
+  largura: number | undefined,
+  margemDireita: number,
+): number {
+  if (largura === undefined || largura >= LARGURA_COMPACTA) return informada
+  const comBarra = largura - BARRA_MINIMA - MARGEM_ESQUERDA - margemDireita
+  return Math.max(48, Math.min(informada, Math.floor(largura * 0.4), comBarra))
+}
+
+/** Margem direita do gráfico com o valor no fim da barra: 7 px por caractere do maior texto mais 16, no mínimo 40 (UX A2). */
+export const margemDoValor = (maiorTexto: number): number =>
+  Math.max(40, Math.ceil(maiorTexto * 7) + 16)
+
 const truncar = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1)}…` : t)
-
-const NO_GRAFICO = {
-  propria: 'Barra própria',
-  outros: 'Dentro de Outros',
-  tabela: 'Só na tabela',
-} as const
-
-interface Plano {
-  /** Todas as categorias, na ordem do gráfico (tabela equivalente). */
-  todas: CategoriaBarra[]
-  visiveis: CategoriaBarra[]
-  demais: CategoriaBarra[]
-  /** Barra final "Outros", quando a medida soma. */
-  outros?: CategoriaBarra
-  /** Categorias sem estatística publicada (menos de 20 itens): só na tabela (CA-13). */
-  semEstatistica: CategoriaBarra[]
-  volumeVisiveis: number
-  volumeOutros: number
-  somavel: boolean
-}
-
-/** Ordena, corta e soma "Outros" (CA-1 a CA-4, CA-11 a CA-13). Até 12 categorias, nada é cortado. */
-function planejar(
-  categorias: readonly CategoriaBarra[],
-  chaves: readonly string[],
-  modo: 'agrupado' | 'empilhado' | 'percentual',
-  agrupar: AgruparBarras,
-): Plano {
-  const volume = (c: CategoriaBarra) =>
-    c.total ?? chaves.reduce((t, k) => t + (c.valores[k] ?? 0), 0)
-  const nome = (c: CategoriaBarra) => c.rotulo
-  const somavel = agrupar.somavel !== false
-  const agrupa = categorias.length > LIMITE_TODAS
-  const publicavel = (c: CategoriaBarra) => !agrupa || chaves.some((k) => c.valores[k] != null)
-  const ordenadas = ordenarPorVolume(categorias.filter(publicavel), volume, nome)
-  const semEstatistica = ordenarPorVolume(
-    categorias.filter((c) => !publicavel(c)),
-    volume,
-    nome,
-  )
-  const { visiveis, demais } = cortarMaiores(ordenadas)
-  const volumeVisiveis = visiveis.reduce((t, c) => t + volume(c), 0)
-  const volumeOutros = demais.reduce((t, c) => t + volume(c), 0)
-  let outros: CategoriaBarra | undefined
-  if (demais.length > 0 && somavel) {
-    const porContagem = modo === 'percentual' && demais.some((c) => c.contagens)
-    outros = {
-      rotulo: `Outros (${fmtInteiro(demais.length)} ${agrupar.substantivo})`,
-      outros: demais.length,
-      total: volumeOutros,
-      valores: Object.fromEntries(
-        chaves.map((k) => {
-          if (porContagem) {
-            const soma = demais.reduce((t, c) => t + (c.contagens?.[k] ?? 0), 0)
-            return [k, volumeOutros > 0 ? (soma / volumeOutros) * 100 : null]
-          }
-          const vs = demais.map((c) => c.valores[k]).filter((v): v is number => v != null)
-          return [k, vs.length > 0 ? vs.reduce((t, v) => t + v, 0) : null]
-        }),
-      ),
-    }
-  }
-  return {
-    todas: [...ordenadas, ...semEstatistica],
-    visiveis,
-    demais,
-    ...(outros ? { outros } : {}),
-    semEstatistica,
-    volumeVisiveis,
-    volumeOutros,
-    somavel,
-  }
-}
 
 interface TickProps {
   x?: number
@@ -236,11 +186,12 @@ export function Barras({
   altura: alturaInformada,
   agrupar,
   espaco,
-  larguraRotulos = 110,
+  larguraRotulos: larguraInformada = 110,
   semLegenda,
   extra,
 }: BarrasProps) {
   const horizontal = orientacao === 'horizontal'
+  const [larguraGrafico, setLarguraGrafico] = useState<number>()
   const plano =
     agrupar && horizontal
       ? planejar(
@@ -251,7 +202,7 @@ export function Barras({
         )
       : undefined
   const noGrafico: readonly CategoriaBarra[] = plano
-    ? [...plano.visiveis, ...(plano.outros ? [plano.outros] : [])]
+    ? [...plano.visiveis, ...(plano.outros ? [plano.outros] : []), ...plano.fixas]
     : categorias
   const altura =
     alturaInformada ??
@@ -309,11 +260,12 @@ export function Barras({
     __cat: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
     ...(plano && agrupou
       ? {
-          __no: plano.visiveis.includes(c)
-            ? NO_GRAFICO.propria
-            : plano.demais.includes(c) && plano.somavel
-              ? NO_GRAFICO.outros
-              : NO_GRAFICO.tabela,
+          __no:
+            plano.visiveis.includes(c) || plano.fixas.includes(c)
+              ? NO_GRAFICO.propria
+              : plano.demais.includes(c) && plano.somavel
+                ? NO_GRAFICO.outros
+                : NO_GRAFICO.tabela,
         }
       : {}),
     ...Object.fromEntries(
@@ -331,9 +283,14 @@ export function Barras({
         }
       : {}),
   }))
-  // Total da tabela agrupada: a soma das linhas fecha com o total do cartão (CA-8). Percentual não soma.
+  // Total da tabela agrupada: a soma das linhas fecha com o total do cartão (CA-8). Só quando a medida soma
+  // (UX A1) e, no percentual, só quando os valores são contagens (T5); com percentuais (E7) a soma não fecha (UX A6).
+  const somaNaTabela =
+    plano !== undefined &&
+    plano.somavel &&
+    (modo !== 'percentual' || !categorias.some((c) => c.contagens))
   const linhas =
-    agrupou && modo !== 'percentual'
+    agrupou && somaNaTabela
       ? [
           ...linhasCategorias,
           {
@@ -365,20 +322,31 @@ export function Barras({
   const textoOutros = plano?.outros
     ? `${plano.outros.rotulo.replace(/^Outros \(/, 'Outros: ').replace(/\)$/, '')}, ${formatar(plano.volumeOutros)} ${unidadeFrase}. A lista está em Ver como tabela.`
     : undefined
+  const totalFrase = plano
+    ? plano.volumeVisiveis + plano.volumeOutros + plano.volumeSemEstatistica
+    : 0
   const unico = cfg.length === 1 && modo === 'agrupado'
+  const mostraValor = unico && horizontal && plano !== undefined
+  // Margem do valor no fim da barra: medida pelo maior texto, não fixa (UX A2).
+  const maiorValor = mostraValor
+    ? noGrafico.reduce(
+        (m, c) => Math.max(m, formatar(c.valores[cfg[0]?.chave ?? ''] ?? 0).length),
+        0,
+      )
+    : 0
+  const margemDireita = linha ? 8 : mostraValor ? margemDoValor(maiorValor) : 16
+  const larguraRotulos = larguraRotulosEfetiva(larguraInformada, larguraGrafico, margemDireita)
   const notas = plano && (
     <>
       {plano.outros && (
         <p className="mt-2 text-sm text-texto-2" data-testid="barras-frase-outros">
           Os {LIMITE_MAIORES} maiores somam {formatar(plano.volumeVisiveis)} de{' '}
-          {formatar(plano.volumeVisiveis + plano.volumeOutros)} {unidadeFrase} (
-          {fmtInteiro(
-            Math.round(
-              (plano.volumeVisiveis / Math.max(1, plano.volumeVisiveis + plano.volumeOutros)) * 100,
-            ),
-          )}
+          {formatar(totalFrase)} {unidadeFrase} (
+          {fmtInteiro(Math.round((plano.volumeVisiveis / Math.max(1, totalFrase)) * 100))}
           %). Outros: {fmtInteiro(plano.demais.length)} {agrupar?.substantivo},{' '}
           {formatar(plano.volumeOutros)} {unidadeFrase}.
+          {plano.semEstatistica.length > 0 &&
+            ` Fora do gráfico por ter menos de 20 itens: ${fmtInteiro(plano.semEstatistica.length)} ${agrupar?.substantivo ?? ''}, ${formatar(plano.volumeSemEstatistica)} ${unidadeFrase}.`}
         </p>
       )}
       {plano.demais.length > 0 && !plano.somavel && (
@@ -412,6 +380,7 @@ export function Barras({
         width="100%"
         height="100%"
         initialDimension={{ width: 640, height: altura }}
+        onResize={(largura) => setLarguraGrafico(largura)}
       >
         <ComposedChart
           data={dados}
@@ -420,7 +389,7 @@ export function Barras({
           {...(espaco !== undefined ? { barCategoryGap: espaco } : {})}
           margin={{
             top: 8,
-            right: linha ? 8 : unico && horizontal && plano ? 40 : 16,
+            right: margemDireita,
             bottom: 4,
             left: 4,
           }}

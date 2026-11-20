@@ -336,9 +336,12 @@ describe('ramos dos componentes complementares', () => {
     expect(leitura.textContent).toMatch(
       /^O maior grupo de chamados no período não tem sistema informado no dado: 165\./,
     )
-    // O grupo sem nome ganha o rótulo no gráfico (nome do eixo) e na tabela de reincidência, nunca barra ou célula vazia.
+    // O grupo sem nome ganha o rótulo no gráfico (a categoria que o S12 entrega à barra) e na tabela de reincidência,
+    // nunca barra ou célula vazia. A checagem do gráfico lê as categorias da barra, que a tabela não alcança.
     const el = screen.getByTestId('metrica-S12')
-    expect(within(el).getAllByText('Sem sistema informado').length).toBeGreaterThan(0)
+    const doGrafico = categoriasDaBarras.chamadas.at(-1)!
+    expect(doGrafico).toContain('Sem sistema informado')
+    expect(doGrafico).not.toContain('')
     const tabela = await within(el).findByRole('table', { name: /Reincidência por sistema/ })
     expect(within(tabela).getByRole('rowheader', { name: 'Sem sistema informado' })).toBeVisible()
   })
