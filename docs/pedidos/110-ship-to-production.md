@@ -411,6 +411,7 @@
 - E2.398 (node-backend): O14 agrupado pela Origem da demanda (campo 49).
 - E2.399 (react-frontend): conflito do Expandir com os termos na develop do front.
 - E2.400 (react-frontend): E8 A1 sem a fonte de métricas na aba Apontamento (regra do 060).
+- E2.401 (react-frontend): Expandir, prettier e COMP-13 com o cartão aberto carregando.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1469,3 +1470,6 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 21:08: fila736: lote 2 do back com pg 375 de 375; pronto caiu só por timeout de 90 s em testes do web/ do back (carga com o front em paralelo). fila743: pronto de novo sem o front rodando junto.
 - 2026-11-19 21:11: brief selado docs/briefs/110-ship-to-production-react-frontend-39.md 69db1fb253b9775cea80f35c6ae12782156b3e2caa5c8d7208f4a17f627a6713
 - 2026-11-19 21:11: fila719: E8 A1 com a develop do front (c2bc3937): e2e 30 rc 0; pronto caiu em sem-fonte-metricas.test (equipesDoFluxo.ts usa a fonte de métricas, regra do 060: regressão real) e em 2 testes por tempo. E2.400 corrige sem burlar a regra.
+- 2026-11-19 21:12: fila719 (carga): o assistente agora nunca roda dois pronto juntos. fila744: E8 segurada pela falha real do sem-fonte-metricas; trava para o lote 2 e depois o Expandir.
+- 2026-11-19 21:16: brief selado docs/briefs/110-ship-to-production-react-frontend-40.md d9b4d4257f44d4481595fd8b420d4c23d4fb37b6a2f84450ef2fe45a56a85b12
+- 2026-11-19 21:17: fila722/742: Expandir 863776f4 caiu no prettier de expandir.test.tsx e no e2e COMP-13 (30 s estourados; aguardando-coleta ainda visível depois de expandir). E2.401 corrige.
