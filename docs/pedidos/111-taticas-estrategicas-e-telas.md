@@ -16,6 +16,8 @@
 - E1.2 (react-frontend): L3, o web do back acompanha o contrato novo do E1, E9 e EI_FL3.
 - E1.3 (node-backend): L3, lint do server nos testes alterados (pre-push barrou).
 - E1.4 (react-frontend): L3, quatro erros no-unnecessary-condition no e9.test.ts e em estrategicas.tsx.
+- E1.5 (tech-lead): review dos lotes L1 a L3.
+- E1.6 (qa-engineer): QA dos lotes L1 a L3.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -140,3 +142,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-3.md d4b91e0f264ce587051fa5fd5bab921198fd0259f138dd741fc08fa843d36832
 - 2026-11-20 16:25: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-13.md c8d5397d64b204d79db2275c998fa02ac4f3f98c70ac992d1905a40742e02540
 - 2026-11-20 16:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-14.md b8886d99228f08e4583d84c79b8dc5bd8f9acd016804cbbc62f45e9908679cf6
+- 2026-11-20 16:29: L3 no remoto (35defd4c; lint corrigido por cima de a6e31c42). Portões dos lotes L1 a L3: E1.5 e E1.6. Pacotes 0.4.0 do front instalados pelo assistente (18e81715); E4.8 em curso, os lotes do front esperam.
+- 2026-11-20 16:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-7.md 7423c36b8fdb2d5ed624edbb182151b5a05d08cb88284e5961749cdf8d47bd02
+- 2026-11-20 16:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-7.md c2186e154d9799a4309a8e5203904e70b8bb33ceaeccae7a13bd0bbef1f12e73
