@@ -631,6 +631,7 @@
 - E2.618 (tech-lead): delta do review do K-447 depois da volta única.
 - E2.619 (qa-engineer): delta do QA do K-447 depois da volta única.
 - E2.620 (qa-engineer): K-441 de novo (a E2.616 voltou sem relatório e sem mudança).
+- E2.621 (react-frontend): F7b do K-074, avisos de contexto agrupados e Entenda vira Detalhes da coleta.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2061,3 +2062,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:38: K-447 aprovado nos deltas: review E2.618 (A1 a A4 resolvidos, sondas S1 a S7; o filho não herda variável sensível) e QA E2.619 (35 e 109 testes; mutante do TMPDIR morre 3/3; conflito em texto à mão dá erro caminho:linha sem gravar). Pareceres e MR pela fila927; merge no primeiro lote depois da 0.4.0.
 - 2026-11-20 09:39: Decisão de UX do K-446 na develop do back (!87, 7cc672f1f; só docs). A implementação está na F2 (aprovada, na fila do front); o cartão K-446 fecha quando a F2 entrar na develop do front.
 - 2026-11-20 09:39: Visão geral real com o teste do painel commitado (2c7a6398, fila926); pronto e pg pedidos. K-447 com pareceres commitados (03eb5bf6, fila927c). F6a (3c85acdb sobre d05d018): pronto rc 1 só no prettier de e2e/tests/shell.spec.ts, e2e 70 verdes; formatação e lote refeito pela fila928.
+- 2026-11-20 09:45: Dono informou falha da coleta do BusinessMap hoje às 06:14 (última ok 19/11 06:01) e que está corrigindo no BM; comando só leitura das 3 últimas coletas com erro_resumo enviado ao dono; a V2 do K-211 depende da coleta de amanhã. K-447 MR !88 aberto, espera a 0.4.0. F6a formatada (09c855d4, fila928), lote depois da Visão geral. Worktree da F7b pronta (push rc 128, o assistente repete); E2.621.
+- 2026-11-20 09:45: brief selado docs/briefs/110-ship-to-production-react-frontend-78.md 5cb63d04f2e82f841fa5db28744295a4f928e0530480b8b6a001e60628f565a7
