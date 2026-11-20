@@ -701,6 +701,9 @@
 - E2.688 (tech-lead): review dos commits de versão, changelog e testes da 0.4.0 que o delta anterior não cobriu.
 - E2.689 (react-frontend): F2, teste unitário dos dois ramos do MarcadorOculto que a integração com o K-436 deixou sem cobertura.
 - E2.690 (react-frontend): volta única da F8.
+- E2.691 (tech-lead): delta do review da F13.
+- E2.692 (qa-engineer): delta do QA da F13.
+- E2.693 (ux-designer): delta da revisão de UX da F13.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2266,3 +2269,7 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:28: E2.688 aprovado em 9f85bfa1 (versão 0.4.0 só na linha version; sete fragmentos; testes caem se regredir); A7 a A9 recomendados viram cartão K-453. 0.4.0 com review e QA aprovados: commit dos pareceres, pronto, pg e fluxo da versão pela fila968. E2.667 QA da F8 aprovado; volta única E2.690 (review A1 e A2 bloqueantes, A3, A4; UX A1 a A5). As voltas E2.681 e E2.682 não tinham começado (briefs ficaram sem selo com etapas novas no pedido): briefs regerados e agentes disparados.
 - 2026-11-20 11:28: brief selado docs/briefs/110-ship-to-production-react-frontend-100.md c9aa5a21a0e0f91fc54af79d86b7a7066870d1a17853241f0155c792d2db2be2
 - 2026-11-20 11:29: E2.685 volta da F13 feita (e0a5a38, sem push): teste do erro não Abort (ramos do CabecalhoPainel 30/30), Compartilhar só com pointer coarse, aviso e campo manual com foco e Fechar, e2e 8/8 no chromium. Não cumprido: cobertura do web inteiro (timeouts de outras features com a máquina em carga 18 a 24) e o celular-chromium, que não existe nesta branch (vem da F9c). A cobertura completa fica para o pronto do assistente. Push pela fila969; deltas depois.
+- 2026-11-20 11:36: fila968: pareceres da 0.4.0 em f6467a52; pronto e pg em curso no assistente. fila969: F13 no remoto (e0a5a38e). Deltas E2.691 a E2.693.
+- 2026-11-20 11:36: brief selado docs/briefs/110-ship-to-production-tech-lead-211.md 7cb23f606480958b2c926598dab3157ba3f5915bf0e6ed8f43e43f1807c9b298
+- 2026-11-20 11:37: brief selado docs/briefs/110-ship-to-production-qa-engineer-122.md 38284ea4c284cc8fc83bac0dec4f9705e3aeb58a2b840a9d007606ef0c601791
+- 2026-11-20 11:37: brief selado docs/briefs/110-ship-to-production-ux-designer-54.md e7b333e66362212ccbe83926328f62531b477174a4376eb9ecdec214eb5ccee6
