@@ -724,6 +724,7 @@
 - E2.711 (qa-engineer): delta do QA da F9c no head final.
 - E2.712 (qa-engineer): delta do QA da F5 no head final.
 - E2.713 (tech-lead): delta do review da F10a, Menu pela esquerda.
+- E2.714 (node-backend): plano T e E, lotes L1 e L2 no mapa real.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2345,3 +2346,5 @@ DECISÃO DO DONO (2026-11-20 12:34): Q-15 (E3, L13): o universo do E3 é todos o
 - 2026-11-20 12:24: brief selado docs/briefs/110-ship-to-production-tech-lead-219.md ed988efb1c76ad799a40d6ac82cf87975fd4fdc14551fb4fcb7e63606be68810
 - 2026-11-20 12:27: fila983: pareceres da F9c em a0c496b7. E2.713 review da F10a aprovado em b111521 (classe por variante, teste derruba o head anterior). F10a aprovada: pareceres e fila pela fila984. forge-check docs na raiz falha por 3 arquivos antigos sem frontmatter ou com A1 longo: cartão K-457.
 - 2026-11-20 12:35: 0.4.0 promovida (!92, homolog 2678b58d) e publicada (pipeline 192482 success; pacotes 0.4.0 no registro; /health/live 200); segue o PR homolog -> main. Lote F9a + F9b mesclado na develop do front (!48 e !49, develop eef21df). E2.712 QA da F5 aprovado em 4d47468 (PREF-03 20/20, U4b e U4c 22/22, sem anúncio velho). Prova da F9c no celular-webkit: 4/4 com CI=1. Rede do gitdev02 caiu às 12:27 e voltou. Lote do back B1 + K-447 + K-449 pela fila987. Decisão técnica do Jarvis: L1 a L7 numa branch só (feature/110-te-lotes), um lote depois do outro, porque todos tocam origem.ts e criterios.ts (corte por arquivo); worktree pela fila988. E2.690 volta da F8 feita (18c39f8), mas 10 de 13 falhas de e2e sem conferência contra a base: diagnóstico antes do push.
+- 2026-11-20 12:40: fila934: PR de release homolog -> main !55 aberto para o dono. fila986: F10a com pareceres no remoto (f0da5dd5). fila988: worktree te-lotes (feature/110-te-lotes, d6c1f11f). E2.714 L1 e L2.
+- 2026-11-20 12:42: brief selado docs/briefs/110-ship-to-production-node-backend-114.md 03c871b3b32d65809505144227ebdf14695bccf77bc0ee706e377a0d733ddf24
