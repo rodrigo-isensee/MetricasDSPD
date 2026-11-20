@@ -448,10 +448,7 @@ test.describe('Sustentação no Operacional: acessibilidade, layout e desempenho
       })
     }
 
-    test(`CA-20 sem rolagem horizontal e seletor com alvos de 44 px a 375 (${largura} px)`, async ({
-      page,
-      painel,
-    }) => {
+    test(`CA-20 sem rolagem horizontal (${largura} px)`, async ({ page, painel }) => {
       await page.setViewportSize({ width: largura, height: 900 })
       for (const [visao, url] of VISOES) {
         await painel.ir(url)
@@ -460,13 +457,38 @@ test.describe('Sustentação no Operacional: acessibilidade, layout e desempenho
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         )
         expect(sobra, `${visao} @${largura}`).toBeLessThanOrEqual(0)
-        if (largura === 375) {
+      }
+    })
+  }
+
+  // CA-20: alvos do seletor de visão a 375 px seguem a regra da F9b: 44 px só com toque
+  // (any-pointer: coarse), 24 px sem toque.
+  for (const [rotulo, hasTouch, minimo] of [
+    ['com toque @movel', true, 44],
+    ['sem toque', false, 24],
+  ] as const) {
+    test.describe(`CA-20 alvos do seletor ${rotulo}`, () => {
+      test.use({ hasTouch })
+
+      test(`CA-20 rótulos do seletor com pelo menos ${minimo} px de altura a 375 px (${rotulo})`, async ({
+        page,
+        painel,
+      }) => {
+        await page.setViewportSize({ width: 375, height: 900 })
+        for (const [visao, url] of VISOES) {
+          await painel.ir(url)
+          await new PainelPage(page).esperarPronto()
+          expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(
+            hasTouch,
+          )
           const alturas = await grupoVisao(page)
             .locator('label')
             .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))
-          for (const a of alturas) expect(a, visao).toBeGreaterThanOrEqual(43.5)
+          expect(alturas.length, visao).toBeGreaterThan(0)
+          for (const a of alturas)
+            expect(a, `${visao} ${rotulo}`).toBeGreaterThanOrEqual(minimo - 0.5)
         }
-      }
+      })
     })
   }
 
