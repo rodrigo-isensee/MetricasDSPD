@@ -461,6 +461,14 @@
 - E2.448 (node-backend): K-431, páginas do worklog no teto por execução e em ctl_coleta_contagem (D-6 do 063, opção b).
 - E2.449 (ux-designer): fichas da T11 e da T14 ajustadas ao que a tela mostra (K-139, K-129, M-1 do K-177).
 - E2.450 (react-frontend): K-127, F9 do orçamento de tamanho sem somar os chunks do Worker e do fallback.
+- E2.451 (tech-lead): review do K-127 no front.
+- E2.452 (qa-engineer): QA do K-127 no front.
+- E2.453 (tech-lead): review das fichas da T11 e da T14 (K-139, K-129, K-177).
+- E2.454 (tech-lead): review do K-431 (teto de páginas do worklog).
+- E2.455 (security-engineer): segurança do K-431 (coletor e ctl_coleta_contagem).
+- E2.456 (qa-engineer): QA do K-431.
+- E2.457 (ux-designer): volta do review das fichas da T11 e da T14.
+- E2.458 (react-frontend): volta do review e do QA do K-127 (teste do F9 no pronto).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1602,3 +1610,13 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 00:42: brief selado docs/briefs/110-ship-to-production-ux-designer-18.md fe9566ab0f062c8ae585401fe921a18497d261d59b9f3f3c471f05a452bbb96b
 - 2026-11-20 00:42: brief selado docs/briefs/110-ship-to-production-react-frontend-52.md c228cdc6af8f6082e39efaf5de1d4a4b4017b2f41b4e7b95e4dd9ad649aa1811
 - 2026-11-20 00:43: E2.447 conflito do K-215 back resolvido na árvore (lerTimesAtivos sem filtro, filtro só em lerTimesOpcoes, recorte mantido; testes de referência e tsc rc 0); commit do merge, pg e merge sem promoção pela fila782. Resumo-2 com os testes alinhados em cb3447b8. K-088 segunda volta em 74de4cb2, deltas E2.444 a E2.446. Disparados: E2.448 K-431, E2.449 fichas T11 e T14, E2.450 K-127.
+- 2026-11-20 00:43: Back publicado na homologação (pipeline 192440, deploy 00:42, homolog f6b5ddb2): times de fluxos ativos nos filtros (migração 0044), lote 6 e K-203 (docs). A partir do merge do K-215, nenhuma promoção do back até a 0.4.0.
+- 2026-11-20 00:45: brief selado docs/briefs/110-ship-to-production-tech-lead-137.md 965fa81df37c5c3e3c631654e7d45bf6b2389465f6a266dc78f31d565fb07d97
+- 2026-11-20 00:45: brief selado docs/briefs/110-ship-to-production-qa-engineer-75.md e5733bfaa4c0c7044834381f28748f81b53b0d9e191db360cd34a4cafe1f9c37
+- 2026-11-20 00:46: brief selado docs/briefs/110-ship-to-production-tech-lead-138.md b8c8b7c8124cde39dc5a4ddaa17639f475dc3abd5a2fae0d7ef2720093deeca8
+- 2026-11-20 00:49: brief selado docs/briefs/110-ship-to-production-tech-lead-139.md a6e8a8a0aceda9c7617f95997b21d02498d268929a708ee129c8041c9e40f864
+- 2026-11-20 00:49: brief selado docs/briefs/110-ship-to-production-security-engineer-35.md fc05f88c959c47cf0bd90238922daa567df642158a96ed71d20ef35467c2981b
+- 2026-11-20 00:49: brief selado docs/briefs/110-ship-to-production-qa-engineer-76.md 92a0238721acc639863b129a72d566e20c701b0f7ad00f2a15f460174933f337
+- 2026-11-20 00:50: brief selado docs/briefs/110-ship-to-production-ux-designer-19.md 954efd697bb5a88eaf96b3c28d744a59a1f197ba85c2a457a8c6008672c27f02
+- 2026-11-20 00:50: brief selado docs/briefs/110-ship-to-production-react-frontend-53.md bde39af9c6bacf896f585fe51406ef945805401203cc873484a95fdfb40478e5
+- 2026-11-20 00:50: K-088 aprovado nos três deltas (74de4cb2), pareceres em 83496e74; entra na develop com o K-215, sem promoção. K-431 em 77c60e41 com review, segurança e QA (E2.454 a E2.456). Fichas T11 e T14 reprovadas no review (textos da T14 que a tela não mostra; ano móvel de 12 meses da T11), volta E2.457. K-127 com QA ok e review reprovado (teste fora do pronto), volta E2.458. Cartão a abrir: F8 do size.mjs (135 KB) acima da ADR 0003 (130 KB).
