@@ -710,6 +710,8 @@
 - E2.697 (tech-lead): delta do review da F10a.
 - E2.698 (qa-engineer): delta do QA da F10a.
 - E2.699 (ux-designer): delta da revisão de UX da F10a.
+- E2.700 (react-frontend): F10a, Menu abaixo de 1024 px volta a abrir pela esquerda.
+- E2.701 (react-frontend): F9c, @movel de volta aos casos com toque e Firefox no aviso.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2292,3 +2294,6 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:45: brief selado docs/briefs/110-ship-to-production-ux-designer-56.md 02b766c2c4fe3cfaba46621f4bfaead510b9ba8ca28b50de9da306f3b2ffac18
 - 2026-11-20 11:46: 0.4.0 pronto vermelho em 9f85bfa1 (fila965): ramos do server 100%, pg 378/378, mas 3 unitários do server por timeout de 30 s (apontamento-entradas, apontamento-paginas, fronteira-coletor-eslint), server sem mudança desde o último verde; leitura de carga (18 a 24). Decisão técnica do Jarvis: segurar novos testes pesados (QA E2.698 da F10a espera) até a 0.4.0 passar; rodada isolada e pronto de novo pela fila973. E2.694 delta do review da F9c reprovado: A1 bloqueante novo, a volta tirou o @movel também dos 4 casos com toque (mob-fundamentos-alvo-toque.spec.ts:49), o celular-webkit deixa de conferir o campo de 16 px; devolver a marca. Volta junto com o resultado do QA E2.695. Deltas E2.697 e E2.699 da F10a disparados.
 - 2026-11-20 11:48: 0.4.0: 9 arquivos do server caíram por timeout com carga 22 a 27 (pg 378/378, ramos 100%); o assistente refaz o pronto depois do lote F9a + F9b; nenhum agente pesado novo até lá. E2.699 UX da F10a: A1 e A2 resolvidos para o Mais, mas a gaveta do Menu abaixo de 1024 px passou para a direita, contra compatibilidade-mobile-tablet/02-propostas.md:96 (lado esquerdo): regressão, entra na próxima volta (classe por variante). Volta da F10a espera o review E2.697 e o QA E2.698 (segurado pela carga).
+- 2026-11-20 11:51: E2.697 delta do review da F10a aprovado em 32917fb (faixas contíguas: Menu abaixo de 1024, Mais de 1024 a 1359, cabeçalho a partir de 1360; foco único). A3 (Menu pela direita) registrado como recomendado pelo review e pelo UX, mas é desvio da especificação: decisão técnica do Jarvis, corrigir antes do merge, volta curta E2.700 sem teste pesado; o QA E2.698 roda no head final depois da 0.4.0. F9c: E2.695 QA aprovado em 978584e (42 de 43, a falha A7 a 1024 passou isolada; mutante do #root morre; celular-webkit sem bibliotecas do sistema) e E2.696 UX aprovado (A5 Firefox); E2.694 review A1 bloqueante: volta curta E2.701.
+- 2026-11-20 11:51: brief selado docs/briefs/110-ship-to-production-react-frontend-101.md 7587dbb6a6e84b291f817e781f008059bfb4606f44fb1552f681ed4960273551
+- 2026-11-20 11:52: brief selado docs/briefs/110-ship-to-production-react-frontend-102.md dc50424d715d0faa73307807b47429c1731ed87b3d120a12745918a05a91d0fd
