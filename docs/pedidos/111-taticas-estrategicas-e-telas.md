@@ -204,3 +204,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:47: fila1036: worktree back-o14-lista (feature/111-o14-lista, b040fb7e). E4.13 disparada: O14 devolve a lista inteira de forma aditiva no contrato.
 - 2026-11-20 17:47: E1.15 feita sem commit (te-lotes): teste novo visaoGeral.eiSemFonte cobre visaoGeral.ts:336 (metricas 2099/2099, 1534 testes); pg (d) exige corpo diferente do mock só quando o mock tem dado, portão do mapa igual; tsc do server rc 0. Commit e lote pela fila1037.
 - 2026-11-20 17:55: E4.13 feita sem commit (back-o14-lista): porArea.todas e porSistema.todas aditivos, itens e demais iguais; pacotes 0.5.0; contratos 241, metricas 1531, server 3056. A 0.5.0 estava reservada à fix/110-o14-mapa-real (mesmo blocoOrigem): ordem com o tech-lead na E4.18. Commit pela fila1038.
+- 2026-11-20 17:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-12.md 4677e4d79c4bd8c7a3624c38c1dca93f3c6a59550cac7b93a9a18011771b5d9e
+- 2026-11-20 17:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-12.md 79e84bd34265683013760e1e516d28e154e9c658f31f09977262bb5559b6cdea
+- 2026-11-20 18:00: fila1038: O14 lista commitada (7cd4a54f). fila1037: E1.15 commitada (e6c1080f), lote L1 a L3 em curso. Review E4.18 e QA E4.19 do O14 disparados em paralelo.
