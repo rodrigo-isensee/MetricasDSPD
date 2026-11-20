@@ -96,9 +96,9 @@ export function pausaOSla(etapa: string): boolean {
 
 /**
  * Classe da etapa na espera invisível da Sustentação (pedido 105, E7.243; decisões P-EI-1 B e P-EI-2 A, suposição P-EI-3):
- * `final` (Concluído, Encerramento, Causa Raiz, Revisão; Encerrado e Arquivar, de relógio parado) fica fora das duas visões e é contada;
+ * `final` (Concluído, Encerramento, Causa Raiz, Revisão, Projeto Concluído, Não Aprovado / Cancelado; Encerrado e Arquivar, de relógio parado) fica fora das duas visões e é contada;
  * `espera` são as esperas da D5a (as mesmas que pausam o SLA do S1); `fila-inicial` (Novo, Novo Atendimento, Em triagem, Aguardando
- * Atribuição) conta como espera invisível (P-EI-3); `nao-decidida` (Equipe Interna, Aprovação, Mudança, Data Acordada) segue como tempo do
+ * Atribuição, Nova GMUD, To-Do) conta como espera invisível (P-EI-3); `nao-decidida` (Equipe Interna, Aprovação, Mudança, Data Acordada, Atualização, RDM, Teste, Execução; pedido 098, Q2 = A) segue como tempo do
  * time e é contada, nunca em silêncio; o resto é tempo do time. Comparação sem diferença de caixa e espaços.
  */
 export type ClasseEtapaEI = 'final' | 'espera' | 'fila-inicial' | 'nao-decidida' | 'time'
@@ -110,18 +110,26 @@ const ETAPAS_FINAIS_EI: ReadonlySet<string> = new Set([
   'revisão',
   'encerrado',
   'arquivar',
+  'projeto concluído',
+  'não aprovado / cancelado',
 ])
 const FILA_INICIAL_EI: ReadonlySet<string> = new Set([
   'novo',
   'novo atendimento',
   'em triagem',
   'aguardando atribuição',
+  'nova gmud',
+  'to-do',
 ])
 const NAO_DECIDIDAS_EI: ReadonlySet<string> = new Set([
   'aguardando equipe interna',
   'aguardando aprovação',
   'aguardando mudança',
   'data acordada',
+  'aguardando atualização',
+  'aguardando rdm',
+  'aguardando teste',
+  'aguardando execução',
 ])
 
 export function classeDaEtapaEI(etapa: string): ClasseEtapaEI {

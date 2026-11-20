@@ -81,6 +81,18 @@ export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
     motivo: 'Decisões do dono (pedido 098): P-098-1 (a) todos os times, 6 (organizações 3 e 13; a 8 fica fora) e 11 (a série inteira é recalculada). O recorte passa de 3 para 20 equipes e de 1 para 2 organizações. Afeta todas as métricas da Sustentação que leem dim_chamado.',
     metricas: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'O17', 'EI_SUST', 'TENDENCIA_SUST'],
   },
+  {
+    referencia: '098:vocabulario-times-novos',
+    descricao: 'Vocabulário dos times novos do Acelerato, parte 1: 29 categorias, 3 grafias de status e as prioridades PADRÃO valendo P4; chamados antes fora do domínio ou sem prioridade entram',
+    motivo: 'Vigente desde 2026-11-19. Decisão do dono P-098-V1 = A (prioridades SSSC - PADRAO, PROJETO NOVA ERA - PADRÃO e CONTABILIDADE - PADRÃO valem P4, como NORMAL) e regra de 31/10 das categorias. Afeta S1, S2, S3, S4, S10 e a espera invisível (EI_SUST).',
+    metricas: ['S1', 'S2', 'S3', 'S4', 'S10', 'EI_SUST'],
+  },
+  {
+    referencia: '098:vocabulario-etapas-times-novos',
+    descricao: 'Vocabulário dos times novos do Acelerato, parte 2: etapas de trabalho contam como tempo do time, Nova GMUD e To-Do como fila inicial, Projeto Concluído e Não Aprovado / Cancelado como fim, e Aguardando Atualização, RDM, Teste e Execução como espera não decidida',
+    motivo: 'Vigente desde 2026-11-19. Decisões do dono Q1 = A e Q2 = A (pedido 098): as quatro esperas novas não pausam o prazo e seguem como tempo do time contado à parte, como Aguardando Mudança e Aguardando Aprovação. Afeta S1 (pelo tempo por etapa), S9 e a espera invisível (EI_SUST); o tempo por etapa deixa de perder essas etapas.',
+    metricas: ['S1', 'S9', 'EI_SUST'],
+  },
 ];
 
 /**

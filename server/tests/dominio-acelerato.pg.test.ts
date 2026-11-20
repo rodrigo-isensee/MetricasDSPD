@@ -138,14 +138,14 @@ d('ac:ref-sync contra PostgreSQL (papel dspd_ref, vigência e versão de critér
     });
   });
 
-  it('o arquivo real do repositório entra pelo papel de referência (categoria 135 e descrição do workflow 19)', async () => {
+  it('o arquivo real do repositório entra pelo papel de referência (categoria 169 e descrição do workflow 19)', async () => {
     await comoRef(async (pool, c) => {
       const lido = lerDominio();
       const r = await sincronizarDominio(pool, S, lido, D1, AGORA);
       expect(r.sha256).toBe(lido.sha256);
       const n = async (campo: string): Promise<number> =>
         Number((await c.query(`SELECT count(*) AS n FROM ${S.ac}.ref_dominio WHERE campo = $1 AND vigente_ate IS NULL`, [campo])).rows[0].n);
-      expect(await n('categoria')).toBe(135);
+      expect(await n('categoria')).toBe(169);
       expect(await n('descricao_workflow')).toBe(19);
       expect(await sincronizarDominio(pool, S, lido, D2, AGORA)).toMatchObject({ inseridas: 0, fechadas: 0, versaoRegistrada: false });
     });

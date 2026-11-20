@@ -24,12 +24,12 @@ const arquivo = (dominios: Record<string, { codigo: string; rotulo: string }[]>)
 const vigente = (campo: string, codigo: string, rotulo: string, vigente_de = '2026-10-01'): LinhaVigente => ({ campo, codigo, rotulo, vigente_de });
 
 describe('arquivo versionado do domínio do Acelerato (docs/architecture/fontes)', () => {
-  it('o arquivo real é válido, o hash é o do texto e as listas já decididas estão nele (categoria 135, descrição do workflow 19)', () => {
+  it('o arquivo real é válido, o hash é o do texto e as listas já decididas estão nele (categoria 169, descrição do workflow 19)', () => {
     const lido = lerDominio();
     const bruto = readFileSync(ARQUIVO_DOMINIO, 'utf8');
     expect(lido.sha256).toBe(createHash('sha256').update(bruto, 'utf8').digest('hex'));
     expect(lido.arquivo.versao_criterio.dominio).toBe('acelerato');
-    expect(lido.arquivo.dominios.categoria).toHaveLength(135);
+    expect(lido.arquivo.dominios.categoria).toHaveLength(169);
     expect(lido.arquivo.dominios.descricao_workflow).toHaveLength(19);
     expect(lido.arquivo.dominios.categoria!.some((c) => c.rotulo === 'TESTADEV444')).toBe(false);
     for (const campo of Object.keys(lido.arquivo.dominios)) expect(CAMPOS_DOMINIO).toContain(campo);
