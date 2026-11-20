@@ -1,0 +1,13 @@
+# e2e
+
+Testes de ponta a ponta (Playwright) contra o `vite preview` de `../web`. Configuração em `playwright.config.ts`.
+
+## Variáveis de ambiente
+
+| Variável         | Padrão         | Efeito                                                                                                                                                                                                                                                                                                                                 |
+| ---------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `E2E_PORTA`      | `4173`         | Porta do preview do grupo `@mock`. Defina outra quando outra worktree já ocupa a 4173.                                                                                                                                                                                                                                                 |
+| `E2E_PORTA_ALT`  | `4174`         | Porta do build com outra semente (critério C80).                                                                                                                                                                                                                                                                                       |
+| `E2E_REUTILIZAR` | desligada      | Com `E2E_REUTILIZAR=1` o Playwright reaproveita um servidor que já responda na URL (laço rápido local). Use só com a certeza de que o preview ativo é deste build: o Playwright não sabe de que build o servidor é. Sem a variável, porta ocupada falha alto (`--strictPort`) em vez de servir build alheio. Na CI é sempre desligada. |
+| `E2E_WORKERS`    | `2` fora da CI | Limite de paralelismo local.                                                                                                                                                                                                                                                                                                           |
+| `E2E_API_URL`    | vazia          | API real local: roda só os projetos `*-api`.                                                                                                                                                                                                                                                                                           |

@@ -8,7 +8,12 @@ import { completarReferencia } from '../fixtures/referencia-completa'
 // O stub devolve sem-dado-real para BLOQUEADOS e O19 (fora do mapa real): os corpos abaixo seguem o contrato (formas lidas do núcleo do mock).
 const NC = 'não classificado'
 const JANELA = { inicio: '2026-07-18', fim: '2026-10-09', unidade: 'semanas', quantidade: 12 }
-const duracao = (n: number) => ({ status: 'ok', n, valor: { p50: 1, p85: 2, p95: 4 }, janela: JANELA })
+const duracao = (n: number) => ({
+  status: 'ok',
+  n,
+  valor: { p50: 1, p85: 2, p95: 4 },
+  janela: JANELA,
+})
 const motivo = (nome: string, b: number, d: number) => ({
   motivo: nome,
   bloqueios: b,
@@ -20,21 +25,47 @@ const BLOQUEADOS = {
   base: { n: 2, unidade: 'itens bloqueados', janela: null },
   criterios: { serie: [], janela: [] },
   itens: [
-    { cardId: 'S-1', titulo: 'Item sem motivo', tipo: 'Requisição', etapa: 'Em desenvolvimento', motivo: NC, fornecedor: null, bloqueadoHaDiasUteis: 9 },
-    { cardId: 'S-2', titulo: 'Item com motivo', tipo: 'Melhoria', etapa: 'Em desenvolvimento', motivo: 'Aguardando publicação GMUD', fornecedor: null, bloqueadoHaDiasUteis: 2 },
+    {
+      cardId: 'S-1',
+      titulo: 'Item sem motivo',
+      tipo: 'Requisição',
+      etapa: 'Em desenvolvimento',
+      motivo: NC,
+      fornecedor: null,
+      bloqueadoHaDiasUteis: 9,
+    },
+    {
+      cardId: 'S-2',
+      titulo: 'Item com motivo',
+      tipo: 'Melhoria',
+      etapa: 'Em desenvolvimento',
+      motivo: 'Aguardando publicação GMUD',
+      fornecedor: null,
+      bloqueadoHaDiasUteis: 2,
+    },
   ],
 }
 const O19 = {
-  base: { n: 80, unidade: 'bloqueios encerrados', janela: { inicio: JANELA.inicio, fim: JANELA.fim } },
+  base: {
+    n: 80,
+    unidade: 'bloqueios encerrados',
+    janela: { inicio: JANELA.inicio, fim: JANELA.fim },
+  },
   criterios: { serie: [], janela: [] },
-  motivos: [motivo(NC, 40, 70), motivo('Aguardando publicação GMUD', 25, 20), motivo('Dependência Externa', 30, 10)],
+  motivos: [
+    motivo(NC, 40, 70),
+    motivo('Aguardando publicação GMUD', 25, 20),
+    motivo('Dependência Externa', 30, 10),
+  ],
   abertosForaDaSoma: 0,
   totalDiasUteis: 100,
 }
 
 async function simular(page: import('@playwright/test').Page) {
   await completarReferencia(page)
-  await page.route(/\/api\/v1\/metricas\/BLOQUEADOS(\?.*)?$/, (r) => r.fulfill({ json: BLOQUEADOS }))
+  await page.route(/\/api\/v1\/metricas\/BLOQUEADOS(\?.*)?$/, (r) =>
+    r.fulfill({ json: BLOQUEADOS }),
+  )
   await page.route(/\/api\/v1\/metricas\/O19(\?.*)?$/, (r) => r.fulfill({ json: O19 }))
   await page.route(/\/api\/v1\/metricas\/O2(\?.*)?$/, async (route) => {
     const resposta = await route.fetch()
@@ -46,7 +77,10 @@ async function simular(page: import('@playwright/test').Page) {
 }
 
 for (const tema of ['claro', 'escuro'] as const) {
-  test(`Q75-5A-AXE (${tema}) BLOQUEADOS, O2 e O19 com "${NC}": zero violações do axe, incluída color-contrast`, async ({ painel, page }) => {
+  test(`Q75-5A-AXE (${tema}) BLOQUEADOS, O2 e O19 com "${NC}": zero violações do axe, incluída color-contrast`, async ({
+    painel,
+    page,
+  }) => {
     await page.addInitScript((t) => localStorage.setItem('metricas-dspd:tema', t), tema)
     await simular(page)
     // BLOQUEADOS e O2 ficam na visão diária; o O19, em "Mais métricas" da visão semanal
@@ -57,9 +91,13 @@ for (const tema of ['claro', 'escuro'] as const) {
     for (const [rota, ids] of telas) {
       await painel.ir(rota)
       await painel.esperarPronto()
-      await expect(page.locator('html')).toHaveAttribute('data-theme', tema === 'escuro' ? 'dark' : 'light')
+      await expect(page.locator('html')).toHaveAttribute(
+        'data-theme',
+        tema === 'escuro' ? 'dark' : 'light',
+      )
       const det = page.getByTestId('mais-metricas')
-      if ((await det.count()) > 0 && (await det.getAttribute('open')) === null) await det.locator('summary').click()
+      if ((await det.count()) > 0 && (await det.getAttribute('open')) === null)
+        await det.locator('summary').click()
       await painel.esperarPronto()
       for (const id of ids) {
         const c = page.getByTestId(`metrica-${id}`)
@@ -71,9 +109,15 @@ for (const tema of ['claro', 'escuro'] as const) {
         expect([...r.bloqueantes, ...r.informativas], `${id} (${tema})`).toEqual([])
         // color-contrast roda dentro do axe acima; aqui só ela, no cartão, e exige que tenha sido avaliada
         const { AxeBuilder } = await import('@axe-core/playwright')
-        const contraste = await new AxeBuilder({ page }).include(`[data-testid="metrica-${id}"]`).withRules(['color-contrast']).analyze()
+        const contraste = await new AxeBuilder({ page })
+          .include(`[data-testid="metrica-${id}"]`)
+          .withRules(['color-contrast'])
+          .analyze()
         expect(contraste.violations, `${id} color-contrast (${tema})`).toEqual([])
-        expect(contraste.passes.length + contraste.incomplete.length, `${id} color-contrast avaliada`).toBeGreaterThan(0)
+        expect(
+          contraste.passes.length + contraste.incomplete.length,
+          `${id} color-contrast avaliada`,
+        ).toBeGreaterThan(0)
       }
     }
   })

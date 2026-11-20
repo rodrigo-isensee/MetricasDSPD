@@ -11,8 +11,8 @@
     "build": "pnpm --filter @metricas-dspd/web build",
     "typecheck": "pnpm --filter @metricas-dspd/web run typecheck && pnpm --filter @metricas-dspd/e2e run typecheck",
     "lint": "eslint .",
-    "format": "prettier --write web eslint.config.js tsconfig.base.json package.json",
-    "format:check": "prettier --check web eslint.config.js tsconfig.base.json package.json",
+    "format": "prettier --write web e2e eslint.config.js tsconfig.base.json package.json",
+    "format:check": "prettier --check web e2e eslint.config.js tsconfig.base.json package.json",
     "test": "pnpm --filter @metricas-dspd/web test",
     "e2e": "pnpm --filter @metricas-dspd/e2e test:e2e",
     "pronto": "pnpm run lint && pnpm run format:check && pnpm -r --if-present run pronto"
