@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams, type Location } from 'react-router'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { EsqueletoCartao } from '@/components/ui'
-import { LinhaFiltrosGuardados } from '@/features/filtros'
+import { LinhaFiltrosGuardados, useMemoriaAtual } from '@/features/filtros'
+import { textoBusca } from '@/features/filtros/codec'
 import { SecaoPainel } from '@/features/preferencias'
 import { PainelFluxo, PainelSustentacao } from '@/features/painel/PainelPagina'
 import { CartaoEIFL1 } from '@/features/espera-invisivel/components/CartaoEI'
@@ -127,6 +128,7 @@ export default function OperacionalPage() {
   const [anuncio, setAnuncio] = useState('')
   const { hash } = useLocation()
   const navigate = useNavigate()
+  const memoria = useMemoriaAtual()
   const focoPendenteRef = useRef<OpcaoDoSeletor | null>(null)
   // Última visão escolhida pelo seletor; vale para todas as visões comitadas até ela chegar (setas em sequência).
   const viaSeletorRef = useRef<Visao | null>(null)
@@ -135,7 +137,13 @@ export default function OperacionalPage() {
     // A aba Apontamento tem rota própria: sai do Operacional (a página troca; o shell leva o foco ao título dela).
     if (v === VISAO_APONTAMENTO) {
       focoPendenteRef.current = null
-      void navigate(ROTA_APONTAMENTO)
+      // A equipe do fluxo segue para a aba (CA-110-E8-17); nenhum outro filtro (CA-110-E8-18).
+      const equipe = memoria.equipe
+      void navigate(
+        equipe
+          ? `${ROTA_APONTAMENTO}?${textoBusca(new URLSearchParams({ equipe }))}`
+          : ROTA_APONTAMENTO,
+      )
       return
     }
     escolher(v)

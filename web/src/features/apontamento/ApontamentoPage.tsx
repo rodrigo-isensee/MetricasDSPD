@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useNavigate } from 'react-router'
 import {
   CabecalhoPainel,
@@ -35,6 +35,7 @@ import { CartaoCapacidadeMensal, CartaoCapacidadePessoa } from './components/Car
 import { CartaoQualidadeGeral, CartaoQualidadePessoa } from './components/CartoesQualidade'
 import { ProvedorDadosAba, type DadosAba } from './dados'
 import { fonteHttpApontamento } from './api'
+import { equipesLevaveis } from './equipesDoFluxo'
 import { filtrosAtivos, useFiltrosApontamento } from './filtros'
 import { AVISO_NOME_REAL, CARREGANDO, SECOES, VAZIO } from './textos'
 import type { FonteApontamento } from './types'
@@ -58,19 +59,36 @@ const origemReal = () => ({ ficticio: false, motivo: null })
  */
 export default function ApontamentoPage({
   fonte = fonteHttpApontamento,
+  equipesDoFluxo,
 }: {
   fonte?: FonteApontamento
+  /** Ids de equipe do fluxo, dados por quem monta a aba (ponte fora da pasta); sem a lista, nenhuma equipe é levada (Q-E8-1). */
+  equipesDoFluxo?: readonly string[] | undefined
 }) {
   const navigate = useNavigate()
-  const uso = useFiltrosApontamento()
+  const uso = useFiltrosApontamento(equipesDoFluxo)
   const dados = useApontamento(fonte, uso.consulta)
   const resposta = dados.resposta
+  const equipesDaResposta = resposta?.opcoes.equipes
+  // Opções de equipe da resposta validam a equipe que chegou pela URL (CA-110-E8-19); sem `equipes` (resposta antiga), não valida.
+  const { ignorarEquipesForaDe } = uso
+  // Só na chegada: as opções seguem o período (`noRecorte`), e trocar o período não pode apagar uma equipe que a pessoa escolheu (CA-110-E8-20).
+  const equipeDaChegadaValidada = useRef(false)
+  useEffect(() => {
+    if (!equipesDaResposta || equipeDaChegadaValidada.current) return
+    equipeDaChegadaValidada.current = true
+    ignorarEquipesForaDe(equipesDaResposta.map((e) => e.id))
+  }, [equipesDaResposta, ignorarEquipesForaDe])
   const focoPendenteRef = useRef<OpcaoDoSeletor | null>(null)
   // Sair da aba é trocar de rota: o Operacional abre na visão escolhida e o shell leva o foco ao título dela.
   const irParaVisao = (v: OpcaoDoSeletor) => {
     focoPendenteRef.current = null
     // O rádio já marcado (Apontamento) não dispara `onChange`: toda escolha que chega aqui é uma das quatro visões.
-    void navigate(hrefDaVisao(v as Visao, new URLSearchParams()))
+    // Só a equipe segue, e só para o fluxo e só se o fluxo a conhece (CA-110-E8-21); a Sustentação não leva nada (CA-110-E8-22).
+    const busca = new URLSearchParams()
+    const levar = v === 'sustentacao' ? [] : equipesLevaveis(uso.consulta.equipe, equipesDoFluxo)
+    if (levar.length) busca.set('equipe', levar.join(','))
+    void navigate(hrefDaVisao(v as Visao, busca))
   }
   const ativos = useMemo(
     () => filtrosAtivos(uso.consulta, resposta?.opcoes),
