@@ -696,6 +696,8 @@
 - E2.683 (tech-lead): delta do review do plano das táticas e estratégicas.
 - E2.684 (react-frontend): volta única da F5.
 - E2.685 (react-frontend): volta única da F13.
+- E2.686 (tech-lead): delta do review da 0.4.0 (fallbacks da Visão geral).
+- E2.687 (qa-engineer): delta do QA da 0.4.0 (fallbacks da Visão geral).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2248,3 +2250,7 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:00: brief selado docs/briefs/110-ship-to-production-react-frontend-96.md 668327eb7d373f6af08d827cd88aa84654fb5624e1ecdef00bc63e2cebf1a26d
 - 2026-11-20 11:02: E2.683 delta do plano aprovado no head 58fd5eb7 (A1 a A5 do review e A1 a A4 da segurança resolvidos; A6 recomendado, chave única na alternativa imutável do fato_vinculo, vira cartão). Commit e push do parecer pela fila964. Correção: a anotação das 11:00 saiu rotulada como decisão do dono, mas é decisão técnica do Jarvis (segue a MOB-CA-22). Q-13 perguntada ao dono.
 - 2026-11-20 11:09: fila964: parecer do delta do plano em 9db633f0 (remoto). E2.680 feito: 4 fallbacks fora, typecheck rc=0, cobertura do web 100% de ramos (5929/5929, 1942 testes). Commit e push pela fila965; a 0.4.0 passa na frente da fila de telas no próximo pronto; delta do review antes do MR. Melhoria vista (E2.680): cobertura do web leva 11 min; isolate false pouparia cerca de 65 s, vira cartão. F8 QA E2.667 ainda rodando.
+- 2026-11-20 11:14: fila965: fallbacks da 0.4.0 em 9f85bfa1 (remoto); pronto e pg na fila do assistente depois do lote do front. Deltas E2.686 (review) e E2.687 (QA) no mesmo head.
+- 2026-11-20 11:15: brief selado docs/briefs/110-ship-to-production-qa-engineer-120.md 3178144526c420e66f6e4def6faf26f2c8055a75fa7ab588bff8598a93122fd7
+- 2026-11-20 11:15: brief selado docs/briefs/110-ship-to-production-qa-engineer-120.md 1351a331233c0ca120d4bfe0c522c16ddbc2e03cf4396825dca4c377c713b6d7
+- 2026-11-20 11:16: brief selado docs/briefs/110-ship-to-production-tech-lead-209.md cb6caa8911c856609733aff10c77b23cde7817d848e05b2d1ec1fd53cc2ac989
