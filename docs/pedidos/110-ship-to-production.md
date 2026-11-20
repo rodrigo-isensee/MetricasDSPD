@@ -714,6 +714,8 @@
 - E2.701 (react-frontend): F9c, @movel de volta aos casos com toque e Firefox no aviso.
 - E2.702 (tech-lead): delta do review da F9c, @movel de volta.
 - E2.703 (react-frontend): F9c, teste do aviso segue o texto com Firefox.
+- E2.704 (tech-lead): delta do review da F5.
+- E2.705 (ux-designer): delta da revisão de UX da F5.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2304,3 +2306,7 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:57: fila976: F10a no remoto (b1115211); QA E2.698 no head final depois da 0.4.0. E2.702 review da F9c reprovado: A1 da volta anterior resolvido (12 @movel; celular-webkit com CI=1), mas A1 novo bloqueante, mob-aviso-navegador.spec.ts:31 ainda espera Chrome ou o Edge. ERRO-JARVIS: o brief da E2.701 vetou rodar navegador numa volta que trocava texto afirmado em e2e; a volta curta E2.703 roda o spec que afirma o texto.
 - 2026-11-20 11:57: brief selado docs/briefs/110-ship-to-production-react-frontend-103.md 8f75ceb078575ddac1e3bef274d4aea3d5201fd022c96dc73040654e3aefce20
 - 2026-11-20 11:57: E2.684 volta da F5 feita (4c18687, sem push): review A1 a A3, QA A1 e A2 (PREF-03 20/20 com repeat-each 5; U4b e U4c com 60 s), UX A1 a A6 (A2 parcial na página de Preferências: o sumiço por edição de caixa fica só com Salvo neste navegador). Vitest de preferencias 73, e2e 8/8 e 18/18. Cobertura completa do web não fechou por carga (load 36; timeouts em arquivos que a F5 não toca): fica para o pronto do lote. Push pela fila977; E2.703 (F9c) disparada.
+- 2026-11-20 11:58: fila945 lote F9a + F9b: pronto 1 falha em 2053 (diaria.test.tsx B3, arquivo fora das duas, timeout com carga); e2e 63 verdes; não mesclado. Refaz depois da 0.4.0 (fila978); se repetir com carga baixa, diagnóstico. Causa comum das quedas de hoje: carga 18 a 36 nos 16 núcleos com coberturas e e2e de agentes em paralelo ao pronto; vai para a retrospectiva (paralelismo de testes pesados x pronto).
+- 2026-11-20 11:58: fila977: F5 no remoto (4c186871). Deltas de review E2.704 e UX E2.705; o delta do QA espera a 0.4.0 (carga).
+- 2026-11-20 11:58: brief selado docs/briefs/110-ship-to-production-tech-lead-215.md 45b29a653ae1b54fcd1a8a5a512d82925b74720bd7c400f9c41a96bbf72816ab
+- 2026-11-20 11:58: brief selado docs/briefs/110-ship-to-production-ux-designer-57.md d7165e9ea7e7beb64fef6703d50ce3ba28202870e4c30c9b2787197654614a66
