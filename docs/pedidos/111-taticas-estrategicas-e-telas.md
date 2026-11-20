@@ -20,6 +20,7 @@
 - E1.6 (qa-engineer): QA dos lotes L1 a L3.
 - E1.7 (ux-designer): textos das notas das métricas do lote L3 com segmento único.
 - E1.8 (node-backend): L3, fotografias de contrato refeitas e documentação da API.
+- E1.9 (react-frontend): L3, telas do lote com segmento único e os textos da UX.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -151,3 +152,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-3.md a2c6f5498d4e27cc1274116f7c1a29033022bea13d7ae50769f9151f1d229740
 - 2026-11-20 16:35: E1.6 QA dos lotes L1 a L3 aprovado (contratos 241, metricas 1533, server 231, web 413; mutante do filtro por tipo derruba 2). Volta do review em paralelo: E1.8 (A1 e A5, node-backend) e E1.7 (texto da UX para o A4); o A2 a A4 do web vão ao react-frontend com o texto da UX.
 - 2026-11-20 16:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-4.md 3ccb7ee02aa8ce7dc61f0d5f080c1318742d815e0ce33db720ecfe8ef57bb733
+- 2026-11-20 16:36: Plano em docs mesclado na develop do back (!94, develop 7c3a7a49). E1.7 textos da UX gravados (te-lotes docs/ux/111-te-l3-textos.md): sai o seletor de tipo do CartaoE1 e a aba Tipo do EI no FL3. E1.9.
+- 2026-11-20 16:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-15.md 1530ac1b8123ae53850830094addbc75a6dfbfab0a0eaf64f8f5e36c4357ac8a
