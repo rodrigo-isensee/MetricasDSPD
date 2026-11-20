@@ -639,6 +639,10 @@
 - E2.626 (qa-engineer): QA da F7b do K-074.
 - E2.627 (ux-designer): revisão de UX da F7b do K-074.
 - E2.628 (tech-lead): 0.4.0, fragmentos de changelog que faltam (7 merges).
+- E2.629 (react-frontend): F9b do K-074, nada fixo com altura menor que 600 e nota da amostra insuficiente.
+- E2.630 (react-frontend): K-440, recomendados do K-436.
+- E2.631 (react-frontend): K-448, anúncio do Ocultar repetido pelo leitor de tela.
+- E2.632 (security-engineer): nome de pessoa no Apontamento quando a rede não está definida (rotas.ts:78).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2082,3 +2086,9 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:53: brief selado docs/briefs/110-ship-to-production-ux-designer-44.md 5fb94261ddd64af3ce190f2470ce0ea0c9ce7db449a47d0dc59629a6c402f51f
 - 2026-11-20 09:54: E2.623 feito: review dos testes da Visão geral aprovado (58f05994; A5 recomendado: o d0 não confere o mock sem estado); troca para 0.4.0 em contratos, metricas e mock e fragmento da Visão geral, sem commit (como na 0.3.0, 5dad5103); A6: 7 merges sem fragmento, E2.628 escreve. Dono pediu paralelismo máximo (máquina livre): 4 worktrees empilhadas em branches aprovadas (F9b, K-440, K-448, K-439) pela fila933.
 - 2026-11-20 09:54: brief selado docs/briefs/110-ship-to-production-tech-lead-196.md 656c076f7bcca650c29eb5a14706c1bef310f4bb93aa7943cb5b59bf2bd9089b
+- 2026-11-20 09:56: Dono fixou a meta da sessão: pelo menos 10 horas, paralelismo no máximo e o máximo de entregas. Worktrees empilhadas prontas (fila933): front-f9b (de e99decc6), front-k440 (de 72e93b98), front-k448 (de ff2897e7). E2.629 a E2.631 em paralelo. E2.627 UX da F7b aprovada com A1 a A3 recomendados.
+- 2026-11-20 09:56: brief selado docs/briefs/110-ship-to-production-react-frontend-79.md c2c720d212f5725af68c2b9ef8424eb6b92adbd6ee4801c17dab781a79bde1f3
+- 2026-11-20 09:56: brief selado docs/briefs/110-ship-to-production-react-frontend-80.md 366155080d43bb1b38c4a207a032aee39b26410229633f13a2a3f5817df96053
+- 2026-11-20 09:56: brief selado docs/briefs/110-ship-to-production-react-frontend-81.md 6fbb06ece6fa123aade11dd8ad5938410843aa02546c2554b8512b9a5de72cf0
+- 2026-11-20 09:57: E2.628 feito: 7 fragmentos de changelog (23 válidos). Commits da 0.4.0 (parecer, fragmentos, versão no topo), pronto, pg, MR, junção do changelog, publicação dos pacotes, promoção e PR de release pela fila934. Achado da E2.628: rotas.ts:78 do Apontamento mostra o nome com rede indefinida (A2 do apontamento-nomes talvez pendente); E2.632 à segurança. F6a no lote do front (!46; pronto rc 0, e2e 70). E2.625 review da F7b aprovado (A1 recomendado: prop fixos sem uso e comentário). E1.44 K-439 disparado.
+- 2026-11-20 09:57: brief selado docs/briefs/110-ship-to-production-security-engineer-42.md 54dff54f4498f992a18c234f134d21f61ac97c4f823dcc1411bc3124bc39f9c5
