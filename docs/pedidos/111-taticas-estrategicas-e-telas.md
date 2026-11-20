@@ -23,6 +23,7 @@
 - E1.9 (react-frontend): L3, telas do lote com segmento único e os textos da UX.
 - E1.10 (tech-lead): delta do review dos lotes L1 a L3 depois da volta.
 - E1.11 (qa-engineer): delta do QA dos lotes L1 a L3 depois da volta.
+- E1.12 (react-frontend): L3, o e2e ET-06 segue o segmento único.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -160,3 +161,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:44: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-8.md fe805855aec58ef720511cdc96b135344e33991c1bd45a5661982a764c181bbb
 - 2026-11-20 16:47: E1.10 delta do review dos lotes L1 a L3 aprovado em 24999aa7 (A1 a A5 resolvidos; A6, data das versões, ajustar se o merge for noutro dia; A7 e A8 recomendados no K-462). Plano confirmado na develop e na homolog do back. Decisão técnica do Jarvis: os lotes L1 a L3 entram já na develop e na homolog (a feature/110-te-lotes vira lote), e o L4 em diante sai de branch nova a partir da develop. Delta do QA E1.11 antes.
 - 2026-11-20 16:47: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-8.md 64613efa4bf546dc1d6cde39249323f7cacce7daabb70f3bcdb77b1cbc056302
+- 2026-11-20 16:53: E1.11 delta do QA do L3 reprovado só pelo e2e ET-06 (estrategico-011-lote1.spec.ts:75 espera abas no E9); docs:check ok, 432 vitest, link antigo ?e1= sem erro. Volta curta E1.12.
+- 2026-11-20 16:53: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-16.md 159273ec0d2d0ecf85bc24eabd37961c14b08f710642a473f40429bdc6529037
