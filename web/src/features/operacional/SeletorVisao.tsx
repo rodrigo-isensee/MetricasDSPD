@@ -11,7 +11,7 @@ import {
 /** Pré-carga do chunk da visão Sustentação: o seletor a chama na intenção (ponteiro ou foco), antes do clique. */
 export const carregarSustentacao = () => import('@/features/sustentacao/VisaoSustentacao')
 /** Idem para a aba Apontamento, que tem rota e chunk próprios. */
-export const carregarApontamento = () => import('@/features/apontamento/ApontamentoPage')
+export const carregarApontamento = () => import('@/app/ApontamentoRota')
 
 /**
  * A escolha deve manter o foco no rádio (7.2). Trocar de visão pode trocar o molde da página (Resumo, fluxo e

@@ -18,3 +18,8 @@ export function useFonte(): FonteMetricas {
   if (!f) throw new Error('useFonte fora de <FonteMetricasProvider>')
   return f
 }
+
+/** Como `useFonte`, mas sem erro fora do provedor: `null` quando não há fonte (telas que só consultam por cortesia). */
+export function useFonteOpcional(): FonteMetricas | null {
+  return useContext(FonteContext)
+}

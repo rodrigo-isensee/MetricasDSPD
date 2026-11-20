@@ -1,7 +1,9 @@
 import { useCallback, useMemo } from 'react'
-import { useSearchParams } from 'react-router'
+import { useLocation, useSearchParams } from 'react-router'
 import type { FiltroAtivo } from '@/components/ui'
 import { fmtData } from '@/lib/formatar'
+import { useMemoriaFiltros } from '@/features/filtros/memoria'
+import { equipesLevaveis } from './equipesDoFluxo'
 import {
   ID_SEM_EQUIPE,
   ROTULO_FILTRO_EQUIPE,
@@ -165,6 +167,8 @@ export interface UsoFiltrosApontamento extends FiltrosLidos {
   definirAnomalos: (ocultar: boolean) => void
   remover: (chave: string, valorId?: string) => void
   limpar: () => void
+  /** Tira da URL a equipe que não está entre as opções da aba e avisa (CA-110-E8-19). */
+  ignorarEquipesForaDe: (opcoesEquipe: readonly string[]) => void
 }
 
 const ROTULOS_QUALIDADE: Record<FiltroQualidade, string> = {
@@ -211,10 +215,54 @@ export function filtrosAtivos(
 /** Chaves de filtro (não de visão) na URL; `nivelMatriz` e a janela do mapa são de visão e não contam (a `ordem` sai junto em "Limpar filtros"). */
 const CHAVES_FILTRO = [...CHAVES_LISTA, 'de', 'ate', 'anomalos'] as const
 
-export function useFiltrosApontamento(): UsoFiltrosApontamento {
+/** Estado de navegação que diz que a equipe da URL foi descartada por não existir nas opções (CA-110-E8-19). */
+interface EstadoEquipeIgnorada {
+  equipeIgnorada?: boolean
+}
+const ROTULO_EQUIPE_IGNORADA = ROTULOS.equipe
+
+/**
+ * `equipesDoFluxo`: ids de equipe do BusinessMap, para guardar na memória de sessão só o que o fluxo entende (Q-E8-1).
+ */
+export function useFiltrosApontamento(equipesDoFluxo?: readonly string[]): UsoFiltrosApontamento {
   const [params, setParams] = useSearchParams()
+  const memoria = useMemoriaFiltros()
+  const { state } = useLocation() as { state: EstadoEquipeIgnorada | null }
   const textoParams = params.toString()
-  const lidos = useMemo(() => lerFiltros(new URLSearchParams(textoParams)), [textoParams])
+  const lidos = useMemo(() => {
+    const l = lerFiltros(new URLSearchParams(textoParams))
+    return state?.equipeIgnorada ? { ...l, invalidos: [...l.invalidos, ROTULO_EQUIPE_IGNORADA] } : l
+  }, [textoParams, state])
+  const equipesNaUrl = lidos.consulta.equipe
+
+  // CA-110-E8-19: equipe que não existe nas opções da aba sai da URL (replace) com aviso; a página segue sem erro.
+  const ignorarEquipesForaDe = useCallback(
+    (opcoesEquipe: readonly string[]) => {
+      if (!equipesNaUrl) return
+      const validas = equipesNaUrl.filter((id) => opcoesEquipe.includes(id))
+      if (validas.length === equipesNaUrl.length) return
+      setParams(
+        (atual) => {
+          const p = new URLSearchParams(atual)
+          if (validas.length) p.set('equipe', validas.join(','))
+          else p.delete('equipe')
+          return p
+        },
+        { replace: true, preventScrollReset: true, state: { equipeIgnorada: true } },
+      )
+    },
+    [equipesNaUrl, setParams],
+  )
+
+  // CA-110-E8-20: a escolha da pessoa vai para a memória de sessão do fluxo (só em memória, nunca `localStorage`).
+  const guardarEquipe = useCallback(
+    (ids: readonly string[]) => {
+      // Sem a lista do fluxo (carregando ou com erro) nada é confirmado como do fluxo: grava `null` em vez de deixar a equipe velha (CA-110-E8-20).
+      const levaveis = equipesLevaveis(ids, equipesDoFluxo)
+      memoria.atualizar({ equipe: levaveis.length ? levaveis.join(',') : null })
+    },
+    [memoria, equipesDoFluxo],
+  )
 
   const alterar = useCallback(
     (fn: (p: URLSearchParams) => void, replace = false) =>
@@ -230,9 +278,11 @@ export function useFiltrosApontamento(): UsoFiltrosApontamento {
   )
 
   const definirLista = useCallback(
-    (chave: ChaveLista, ids: string[], replace = false) =>
-      alterar((p) => (ids.length ? p.set(chave, ids.join(',')) : p.delete(chave)), replace),
-    [alterar],
+    (chave: ChaveLista, ids: string[], replace = false) => {
+      if (chave === 'equipe') guardarEquipe(ids)
+      alterar((p) => (ids.length ? p.set(chave, ids.join(',')) : p.delete(chave)), replace)
+    },
+    [alterar, guardarEquipe],
   )
   const definirPeriodo = useCallback(
     (de: string | null, ate: string | null) =>
@@ -275,7 +325,11 @@ export function useFiltrosApontamento(): UsoFiltrosApontamento {
     [alterar],
   )
   const remover = useCallback(
-    (chave: string, valorId?: string) =>
+    (chave: string, valorId?: string) => {
+      if (chave === 'equipe')
+        guardarEquipe(
+          valorId === undefined ? [] : (equipesNaUrl ?? []).filter((v) => v !== valorId),
+        )
       alterar((p) => {
         if (chave === 'periodo') {
           p.delete('de')
@@ -288,17 +342,17 @@ export function useFiltrosApontamento(): UsoFiltrosApontamento {
           if (resto.length) p.set(chave, resto.join(','))
           else p.delete(chave)
         } else p.delete(chave)
-      }),
-    [alterar],
+      })
+    },
+    [alterar, guardarEquipe, equipesNaUrl],
   )
-  const limpar = useCallback(
-    () =>
-      alterar((p) => {
-        for (const c of CHAVES_FILTRO) p.delete(c)
-        p.delete('ordem')
-      }),
-    [alterar],
-  )
+  const limpar = useCallback(() => {
+    guardarEquipe([])
+    alterar((p) => {
+      for (const c of CHAVES_FILTRO) p.delete(c)
+      p.delete('ordem')
+    })
+  }, [alterar, guardarEquipe])
 
   return {
     ...lidos,
@@ -310,5 +364,6 @@ export function useFiltrosApontamento(): UsoFiltrosApontamento {
     definirAnomalos,
     remover,
     limpar,
+    ignorarEquipesForaDe,
   }
 }

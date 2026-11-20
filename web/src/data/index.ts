@@ -1,5 +1,5 @@
 export type { FonteMetricas, OpcoesObter } from './FonteMetricas'
-export { FonteMetricasProvider, useFonte } from './FonteMetricasProvider'
+export { FonteMetricasProvider, useFonte, useFonteOpcional } from './FonteMetricasProvider'
 export {
   useMetrica,
   useOpcoesFiltro,
