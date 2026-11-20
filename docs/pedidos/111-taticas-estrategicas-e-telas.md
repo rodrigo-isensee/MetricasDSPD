@@ -37,6 +37,7 @@
 - E1.23 (node-backend): lote L6, E6 com a data do compromisso pela coluna Comprometido (Q-10 refeita, Q-16).
 - E1.24 (tech-lead): review do L5.
 - E1.25 (qa-engineer): QA do L5.
+- E1.26 (node-backend): lote L7, T13 conta o vínculo predecessor anterior à primeira coleta (Q-12).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -300,3 +301,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-21.md 225f0b90649b8804f4ea56e307d378198e65caf2a9f45154c3a1282174cfb464
 - 2026-11-20 19:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-19.md 5f6fc6c1919cf048a971095c36131efae2cc6aea1761999b20b57a745cf05839
 - 2026-11-20 19:37: fila1062: L5 commitado (583c177a). Review E1.24 e QA E1.25 disparados.
+- 2026-11-20 19:40: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-14.md 9e863469231fe0671f45cdeb21361022f3e2b5c9dc4b7fac038bd0b3244c65dc
+- 2026-11-20 19:40: fila1062: worktree te-l7 (feature/111-te-l7, 92026ee9). E1.26 L7 disparada (migração e GRANT: portão de segurança na revisão).
