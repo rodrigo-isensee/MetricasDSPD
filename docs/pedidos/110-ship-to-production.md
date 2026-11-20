@@ -685,6 +685,8 @@
 - E2.672 (tech-lead): review da F9c do K-074.
 - E2.673 (qa-engineer): QA da F9c do K-074.
 - E2.674 (ux-designer): revisão de UX do aviso de navegador sem suporte (F9c).
+- E2.675 (software-architect): volta única do plano das táticas e estratégicas (review A1 a A5, segurança A1 a A4).
+- E2.676 (react-frontend): 0.4.0, cobrir os 6 ramos sem motivo da VisaoGeralPage do web do back.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -809,6 +811,7 @@ DECISÃO DO DONO (2026-11-20 10:24): Q-11 (E8), parte 1: a concentração de con
 DECISÃO DO DONO (2026-11-20 10:30): Q-11 (E8), parte 2: usa já o responsável atual de cada card da menor granularidade (foto atual da coleta), sem esperar 12 meses do histórico de responsáveis → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:31): Q-12 (T13): vínculo predecessor que já existia antes da primeira coleta conta como dependeu (escolha do dono, contra a recomendação B e a D-T13) → "A" · atributos: confere=mede; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostrado só nesta visita, ocultado de novo e depois Mostrar no marcador sai também do padrão (comportamento atual mantido, sem desfazer com estado anterior) → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:50): F10a: entre 1024 e 1359 px, tema, Preferências e Ajuda ficam no botão Mais opções e o cabeçalho segue com uma linha; o texto dos MOB-CA-9 e 10 é ajustado a isso → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2216,3 +2219,7 @@ DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostra
 - 2026-11-20 10:47: brief selado docs/briefs/110-ship-to-production-qa-engineer-118.md acf6a04fb69ba61d3e859cf0e59db4cfbb4e992192ac901cc59b5fd17ac47b8d
 - 2026-11-20 10:47: brief selado docs/briefs/110-ship-to-production-ux-designer-51.md 672f47da9928d45af221645ebe5d80dd36b570e03b21b768c5d6bf342e472834
 - 2026-11-20 10:48: F9c no remoto (5478b57f); portões E2.672 a E2.674. E2.663 review da F5 reprovado: A1 bloqueante (o Desfazer do Restaurar padrão sobrevive a mudanças na visita e nas seções e restaura estado velho, ProvedorPreferencias.tsx:152), A2 e A3 recomendados; volta única depois do QA E2.664. ACHADO RECORRENTE para a retro: desfazer que restaura snapshot por cima de mudança feita no meio (A5 da F2 e A1 da F5). E2.668 UX da F8 aprovada com A1 a A5 recomendados (texto 1 oculta, separação, carregando, ponto médio, testes). E2.671 UX da F10a: fica o Mais opções entre 1024 e 1359 px, mas muda o texto dos MOB-CA-9 e 10: PERGUNTA AO DONO (A aceitar e atualizar a spec, recomendada; B duas linhas).
+- 2026-11-20 10:49: Plano das táticas e estratégicas: review E2.660 reprovado (A1 fatiaT3De, não naturezaDe; A2 L6 sem o fallback de marcos.ts:52, quem pulou a coluna fica sem data; A3 a A5 recomendados); segurança E2.661 aprovada como desenho (A1 --proto https; A2 tabela do T14; A3 GRANTs por nome; A4 tipo por field_id) com as condições da emenda da ADR 0020. Volta única E2.675. E2.674 UX do aviso da F9c: A1 bloqueante (texto não serve ao iPhone/iPad; o decidido em 5.13 pede iOS 16.4 ou Chrome atualizado), A2 a A4 recomendados; volta depois do review e QA da F9c. PERGUNTA AO DONO feita: Mais opções entre 1024 e 1359 px (A, recomendada) ou duas linhas (B).
+- 2026-11-20 10:49: brief selado docs/briefs/110-ship-to-production-software-architect-34.md 35b33fde172c39cdb11a294f2cc117e2abd31a56e60e19d9e7e603d324efeb86
+- 2026-11-20 10:51: 0.4.0 28c34d6a: pg 378/378, web 1939 testes verdes, pronto rc 1 só na cobertura de ramos do web (99,89%; 6 ramos de fallback sem motivo em VisaoGeralPage.tsx 225, 400, 428 e 441); E2.676. Dono decidiu A na F10a (Mais opções entre 1024 e 1359 px; MOB-CA-9 e 10 ajustados). E2.662 F13 feita em ed41646 (Compartilhar com navigator.share, cancelar sem erro, Link copiado por 5 s; vitest 55, e2e 6/6). E2.675 volta do plano disparada.
+- 2026-11-20 10:51: brief selado docs/briefs/110-ship-to-production-react-frontend-91.md 92ccaafce37838c46ce1e0923de4295712dd805294082c8d2fcf586583f16eeb
