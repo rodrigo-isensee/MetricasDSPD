@@ -58,6 +58,9 @@
 - E4.12 (react-frontend): volta única dos gráficos (review A1 a A3, CA-19, UX A1, A2 e A6).
 - E4.13 (node-backend): O14, a API devolve a lista inteira para o padrão 10 + Outros (depois da E4.12).
 - E4.14 (tech-lead): review dos pacotes 0.4.0 no front (filtros da Sustentação).
+- E4.15 (tech-lead): delta do review dos gráficos.
+- E4.16 (qa-engineer): delta do QA dos gráficos.
+- E4.17 (ux-designer): delta da revisão de UX dos gráficos.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -185,3 +188,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:21: fila1030: lote L1 a L3 sobre a develop b040fb7e: pronto caiu no prettier de 2 arquivos; pg 395 de 397 (painel-real-f6.pg (d) e (d0) esperam T7 sem dado real); e2e 34 verdes. Não mesclado. E1.14.
 - 2026-11-20 17:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-5.md df6a184e6de4d6d3be120e97e7efb19a4e37994fe2268e9fa3cbdf925aa0bd44
 - 2026-11-20 17:26: E4.14 review dos pacotes 0.4.0 aprovado em 5d3dbe5 (teste novo cai com o 0.3.0; números novos iguais à semente do mock do back); A1 e A3 recomendados; A2: a Visão geral do front ignora semDadoReal (parte de front da E2.321 nunca portada): cartão K-463. Lote pacotes + CA-20 liberado (fila1033). O14 na API: cartão K-464 (etapa E4.13).
+- 2026-11-20 17:36: E4.12 volta dos gráficos feita (3490a36): E7 fecha o total, planejarBarras testado, rótulo do S12 firme, CA-19, Total só quando soma, margem do valor medida, O19 com Não classificado por último; 1673 vitest. Deltas E4.15 a E4.17.
+- 2026-11-20 17:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-11.md b0f3f30a2471257abed7f528f30afa6e4dbcd3582a768d1fccaaf2dfbb6d2ecd
+- 2026-11-20 17:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-11.md cebc57120e38633e7242dc124c4c6965e7216e34426271fc585c1d330d13d108
+- 2026-11-20 17:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-5.md 74bcf3b64e87eb9d4cdafa66dffa855cfdb57d8fdf4ec47ea7b4862c33bc22f7
