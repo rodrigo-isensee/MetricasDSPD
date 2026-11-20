@@ -24,6 +24,8 @@ export interface Plano {
   fixas: CategoriaBarra[]
   /** Volume das categorias sem estatística (fora do gráfico), para a frase fechar com o total do cartão. */
   volumeSemEstatistica: number
+  /** Volume das categorias fixas no fim: entra no total da frase. */
+  volumeFixas: number
 }
 
 /** Ordena, corta e soma "Outros" (CA-1 a CA-4, CA-11 a CA-13). Até 12 categorias, nada é cortado. */
@@ -49,6 +51,7 @@ export function planejar(
   )
   const { visiveis, demais } = cortarMaiores(ordenadas)
   const volumeVisiveis = visiveis.reduce((t, c) => t + volume(c), 0)
+  const volumeFixas = fixas.reduce((t, c) => t + volume(c), 0)
   const volumeSemEstatistica = semEstatistica.reduce((t, c) => t + volume(c), 0)
   const volumeOutros = demais.reduce((t, c) => t + volume(c), 0)
   let outros: CategoriaBarra | undefined
@@ -81,5 +84,6 @@ export function planejar(
     somavel,
     fixas,
     volumeSemEstatistica,
+    volumeFixas,
   }
 }

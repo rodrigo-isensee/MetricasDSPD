@@ -109,6 +109,10 @@ describe('categoria fixa no fim (O19, Não classificado)', () => {
     expect(nomes.at(-2)).toBe('Outros (3 sistemas)')
     expect(nomes).toHaveLength(12)
     expect(screen.getByTestId('barras-frase-outros')).toHaveTextContent('Outros: 3 sistemas, 267')
+    // 955 + 267 + 500 (a fixa entra no total, review A5): a frase fecha com a linha Total da tabela.
+    expect(screen.getByTestId('barras-frase-outros')).toHaveTextContent(
+      'Os 10 maiores somam 955 de 1.722 chamados (55%)',
+    )
   })
 })
 

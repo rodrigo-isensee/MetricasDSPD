@@ -323,7 +323,7 @@ export function Barras({
     ? `${plano.outros.rotulo.replace(/^Outros \(/, 'Outros: ').replace(/\)$/, '')}, ${formatar(plano.volumeOutros)} ${unidadeFrase}. A lista está em Ver como tabela.`
     : undefined
   const totalFrase = plano
-    ? plano.volumeVisiveis + plano.volumeOutros + plano.volumeSemEstatistica
+    ? plano.volumeVisiveis + plano.volumeOutros + plano.volumeSemEstatistica + plano.volumeFixas
     : 0
   const unico = cfg.length === 1 && modo === 'agrupado'
   const mostraValor = unico && horizontal && plano !== undefined
