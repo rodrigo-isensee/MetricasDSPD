@@ -452,6 +452,15 @@
 - E2.439 (security-engineer): delta da segurança do K-088.
 - E2.440 (qa-engineer): delta do QA do K-088.
 - E2.441 (tech-lead): delta do review do K-128 no front.
+- E2.442 (tech-lead): segunda volta do K-088 (recomendados da segurança antes do merge, e os do review e do QA).
+- E2.443 (react-frontend): resumo em linguagem simples com a develop do front nova: dois testes do pronto quebrados.
+- E2.444 (tech-lead): delta do review do K-088 na segunda volta.
+- E2.445 (security-engineer): delta da segurança do K-088 na segunda volta.
+- E2.446 (qa-engineer): delta do QA do K-088 na segunda volta.
+- E2.447 (node-backend): conflito do K-215 back com a develop dos times ativos (referencia e docs/api).
+- E2.448 (node-backend): K-431, páginas do worklog no teto por execução e em ctl_coleta_contagem (D-6 do 063, opção b).
+- E2.449 (ux-designer): fichas da T11 e da T14 ajustadas ao que a tela mostra (K-139, K-129, M-1 do K-177).
+- E2.450 (react-frontend): K-127, F9 do orçamento de tamanho sem somar os chunks do Worker e do fallback.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1580,3 +1589,16 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 00:27: brief selado docs/briefs/110-ship-to-production-qa-engineer-73.md dc4bc1d4f61232afee60d315f70845b67096cd1ac2d42724538e8153909db7e1
 - 2026-11-20 00:28: brief selado docs/briefs/110-ship-to-production-tech-lead-134.md 33fbf76879dd7ca5eb54b46031fb268843766a7d1a33241eb34f15422985c33b
 - 2026-11-20 00:29: Lote 2 do front aprovado (review E2.437, QA E2.431, UX E2.414), b99f0546; fila do front: resumo-2, lote 2 e lote 4 (juntos, sem arquivo em comum), promoção única (fila775). K-203 e K-104 aprovados (E2.436), MR em curso (fila773). K-088 volta 52b69a53 com deltas E2.438 a E2.440; K-128 volta 8757a904 com delta E2.441.
+- 2026-11-20 00:30: K-203 e K-104 na develop do back (!70, develop ad0b0786; docs:check e prettier rc 0); vão na próxima promoção do back com o lote 6.
+- 2026-11-20 00:32: brief selado docs/briefs/110-ship-to-production-tech-lead-135.md 8415d2dad82e23ece5b2d8ce78a8b2d3bb2e8fae5232a6b6254ca20cc6a65b07
+- 2026-11-20 00:33: brief selado docs/briefs/110-ship-to-production-react-frontend-51.md 6e6e8745df9975e3a7f832d35b311c2972ce30d8113059d5c98dd015694d26cd
+- 2026-11-20 00:37: Times de fluxos ativos na develop do back (!71, 1276366f; pronto rc 0, pg 376, e2e 96). Promoção e publicação seguem com o lote 6 e o K-203 (só docs); depois K-215 sem promoção e a 0.4.0 (fila758). Resumo-2 do front com 2 testes de texto quebrados após a develop nova (E2.443 em curso); lote do front (lote 2, K-128, lote 4) passa na frente (fila777).
+- 2026-11-20 00:39: K-215 back em conflito com a develop dos times ativos (docs/api/metricas.md, referencia/repositorio.ts, servico.ts); decisão técnica: lote 3 solto antes do K-215 (sem arquivo comum), merge só depois da publicação dos times ativos e nenhuma promoção do back até a 0.4.0; conflito do K-215 vai a um node-backend (E2.447) com o merge deixado na árvore pelo assistente. K-088 segunda volta feita (63 casos, 11 mutantes mortos), deltas E2.444 a E2.446.
+- 2026-11-20 00:40: brief selado docs/briefs/110-ship-to-production-node-backend-91.md 20766d5b70dbb56a398c57caa9b87f90ae3b89658c92c790114fc0d1338d9ac4
+- 2026-11-20 00:41: brief selado docs/briefs/110-ship-to-production-tech-lead-136.md 06d7ef94aa47a6a6a1799408811ad30dc49e4ecc60d72f465621b32c4a134569
+- 2026-11-20 00:42: brief selado docs/briefs/110-ship-to-production-security-engineer-34.md 0a67b6a7fcdd3843d3d27d3dec7717c16e02d70346eb97f650ed808719854e61
+- 2026-11-20 00:42: brief selado docs/briefs/110-ship-to-production-qa-engineer-74.md 7999b40a07a5957e9bfefe0b7a016586549d4c140e6d8eab3b4dab82b7674ff9
+- 2026-11-20 00:42: brief selado docs/briefs/110-ship-to-production-node-backend-92.md b15dfa5a9593cdd7217d245f6e27e161189964fa4db0a8c2b24cdbfbf9d7ae33
+- 2026-11-20 00:42: brief selado docs/briefs/110-ship-to-production-ux-designer-18.md fe9566ab0f062c8ae585401fe921a18497d261d59b9f3f3c471f05a452bbb96b
+- 2026-11-20 00:42: brief selado docs/briefs/110-ship-to-production-react-frontend-52.md c228cdc6af8f6082e39efaf5de1d4a4b4017b2f41b4e7b95e4dd9ad649aa1811
+- 2026-11-20 00:43: E2.447 conflito do K-215 back resolvido na árvore (lerTimesAtivos sem filtro, filtro só em lerTimesOpcoes, recorte mantido; testes de referência e tsc rc 0); commit do merge, pg e merge sem promoção pela fila782. Resumo-2 com os testes alinhados em cb3447b8. K-088 segunda volta em 74de4cb2, deltas E2.444 a E2.446. Disparados: E2.448 K-431, E2.449 fichas T11 e T14, E2.450 K-127.
