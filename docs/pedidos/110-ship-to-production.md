@@ -597,6 +597,8 @@
 - E2.584 (tech-lead): delta do review da F9a depois da volta única.
 - E2.585 (ux-designer): delta da revisão de UX da F9a depois da volta única.
 - E2.586 (tech-lead): delta do review do K-433 sobre a resolução do conflito com a develop.
+- E2.587 (react-frontend): F2 do K-074, o Ocultar fica lembrado no padrão da pessoa.
+- E2.588 (ux-designer): K-443, isenção do alvo de 44 px para link dentro de frase no MOB-CA-1.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1961,3 +1963,6 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:32: K-433 merge da develop commitado (6550dd56, diff --check rc 0; fila898); pronto e pg em curso; delta E2.586.
 - 2026-11-20 08:32: brief selado docs/briefs/110-ship-to-production-tech-lead-183.md 19ceb6e90751cd6743278c72461daa093ffb61f177e698b6ff35c8f5f7e54566
 - 2026-11-20 08:35: E2.586 delta do K-433 aprovado (cada arquivo ficou inteiro de um lado; contrato do teto do K-431 preservado; testes da develop válidos). F9a com pareceres commitados (e99decc6, fila899). Parecer, MR e merge do K-433 pela fila900; depois o pedido da 0.4.0 ao tech-lead.
+- 2026-11-20 08:38: Lote B do front publicado (pipeline 192455, homolog 38f64cea), mas o bundle segue index-3GdATsj0.js e o last-modified 10:42 GMT, iguais ao lote A: conferência pedida (fila902). K-433 parecer commitado (3aa00829, fila900); merge espera o pronto e a pg. Worktrees da F2 (front-f2, 20efb8ef) e do K-443 (k443-isencao-link, 09e19a5b0) prontas (fila901); E2.587 e E2.588 em paralelo.
+- 2026-11-20 08:38: brief selado docs/briefs/110-ship-to-production-react-frontend-74.md bd8353b7e750f22d842b20cd939df8e3cf7c294991197dfd7215937db45cb972
+- 2026-11-20 08:38: brief selado docs/briefs/110-ship-to-production-ux-designer-36.md 796a35576bb0e0826b1842fa85bb2b9bf5451fbc0303e6f39a0a6116d4b7f002
