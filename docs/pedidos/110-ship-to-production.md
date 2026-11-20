@@ -495,6 +495,12 @@
 - E2.482 (react-frontend): K-434 no front, segunda parte (teste do F9 com Worker maior que o fallback).
 - E2.483 (tech-lead): K-432, sobras da fronteira do coletor no lint (node:vm, worker_threads com eval, construtor de Function, Reflect.get).
 - E2.484 (ux-designer): letra da CA-52 da ficha da T14 com a ressalva de todos ocultos.
+- E2.485 (tech-lead): review da CA-52 da ficha da T14.
+- E2.486 (tech-lead): review do K-434 no front (as duas partes).
+- E2.487 (qa-engineer): QA do K-434 no front.
+- E2.488 (tech-lead): review do K-432.
+- E2.489 (security-engineer): segurança do K-432.
+- E2.490 (qa-engineer): QA do K-432.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1683,3 +1689,11 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 01:32: brief selado docs/briefs/110-ship-to-production-ux-designer-22.md 39c4063d2c470c6065bdaad5503684027aec565434b96ad79fc649bed2635ad1
 - 2026-11-20 01:32: K-127 na develop do front (!34, 2390e8a; pronto e e2e rc 0); K-177 a seguir e promoção com os dois sem esperar o resumo-2 (fila809). Disparados: E2.481 retro parcial da madrugada, E2.482 K-434 segunda parte, E2.483 K-432 lint extra, E2.484 CA-52 da ficha da T14.
 - 2026-11-20 01:34: E2.481 retro parcial da madrugada gravada (docs/retros/110-parcial-20-11-madrugada.md): 71 briefs em 1h43, 3 publicações, 12 itens com 16 a 62 min e 12 voltas; erros: premissa errada do brief (3 em 71), worktree sem node_modules, forge-check atrasado, PQ de push em brief sem commit, Revisar-sha do carimbo, falso positivo do hook; ação do Jarvis: citar arquivo e commit lidos na develop para cada premissa antes de selar.
+- 2026-11-20 01:34: brief selado docs/briefs/110-ship-to-production-tech-lead-148.md 334ed9903231eb02b7a0ec605e5d593171d0a6de85963b249c6621a3268cd062
+- 2026-11-20 01:35: brief selado docs/briefs/110-ship-to-production-tech-lead-149.md 5535bcf95711faa262b2eb8acaa15b15d097766c8e8bf48c615e1164e55f0aef
+- 2026-11-20 01:37: E2.485 CA-52 aprovada (f263e6ea; A1 a A3 recomendados no cartão K-434); MR só depois do K-177 publicado (fila813).
+- 2026-11-20 01:38: brief selado docs/briefs/110-ship-to-production-qa-engineer-84.md 8c6fa5980dc5334353ee29cc12170db6286d50e50a30249feb01dc6407600bd7
+- 2026-11-20 01:39: brief selado docs/briefs/110-ship-to-production-tech-lead-150.md 6ad4f8c5ab967162ce7a6db0867d45b7fa7b3fd0f944a73fc638abd02862e7ec
+- 2026-11-20 01:39: brief selado docs/briefs/110-ship-to-production-security-engineer-37.md ab92ec8e7bcc9f93f1a72a325a06bfa66ae5986ccdda7c6e2bcc65ba1334b83b
+- 2026-11-20 01:39: brief selado docs/briefs/110-ship-to-production-qa-engineer-85.md 9f80bb729d526a92523479e8175350499645e3775fbc62d363ce97807c055e27
+- 2026-11-20 01:40: K-434 aprovado no review E2.486 (8ccd9f92), QA E2.487 em curso. K-432 em ed137b1d (vm, worker_threads, construtor de Function, Reflect.get e process[k] calculados; 84 casos, 10 mutantes mortos), portões E2.488 a E2.490 disparados.
