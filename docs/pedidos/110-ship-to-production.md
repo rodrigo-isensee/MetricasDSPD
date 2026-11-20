@@ -627,6 +627,10 @@
 - E2.614 (qa-engineer): QA do K-447.
 - E2.615 (node-backend): volta única do K-447 com os achados do review e do QA.
 - E2.616 (qa-engineer): K-441, mutante próprio do ramo T9 do SIS-CONS-04.
+- E2.617 (node-backend): Visão geral real, teste pg do painel real (caso d) ainda espera sem dado real.
+- E2.618 (tech-lead): delta do review do K-447 depois da volta única.
+- E2.619 (qa-engineer): delta do QA do K-447 depois da volta única.
+- E2.620 (qa-engineer): K-441 de novo (a E2.616 voltou sem relatório e sem mudança).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2046,3 +2050,9 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:32: E2.611 QA da F2 aprovado no delta (22/22; à mão sem aviso aos 12 s, Mostrar no marcador tira do padrão, Mostrar pela nota só na visita; axe 0; mutantes do timer caem no CA-1 e no CA-5). F2 aprovada nos três portões no head c4dfddd4, já com o K-446 implementado. Pareceres e fila do front pela fila920.
 - 2026-11-20 09:34: brief selado docs/briefs/110-ship-to-production-qa-engineer-105.md 7d3a86e8943d43690dbb5dcba14763946123fc34b97cecaf5a97deb31d4d25c5
 - 2026-11-20 09:34: E2.615 volta do K-447 feita: docs:gerar resolve só conflito na data de Revisão ou dentro do bloco, erro caminho:linha no resto (diff3, aninhado, sem fechamento); trio de marcadores em ordem (título sublinhado não é conflito); 7 testes de conflito; ambienteFilhoComTmp com teste que prova o TMPDIR; docs 109/109, cobertura do server 100% (3025). Commits pela fila923; deltas a seguir. Visão geral real: pronto parou no prettier de 2 arquivos de packages/metricas; formatação autorizada (fila922), sem mudar regra.
+- 2026-11-20 09:35: Lote C do front publicado (pipeline 192460, homolog 048abd06; bundle igual porque o lote só mexeu em e2e). Visão geral real 2fe34bea: pronto rc 1 (prettier de 2 arquivos, já autorizado) e pg rc 1 (painel-real-f6.pg.test.ts caso d espera VISAO_GERAL sem dado real na base real). Árvore segurada (fila924); E2.617 ajusta o teste.
+- 2026-11-20 09:35: brief selado docs/briefs/110-ship-to-production-node-backend-107.md 299c6c2a0d2b2aedfe477ab428e43cac4ea2baf6e7b392ecd9fe02fa48166a21
+- 2026-11-20 09:36: Prettier da Visão geral conferido: só quebra de linha, sem mudar argumentos nem o array esperado; commit liberado (fila925). Lote C publicado. K-447 commitado (89af12c6, fila923); deltas E2.618 e E2.619. E2.616 K-441 voltou com relatório vazio e árvore sem mudança: refeito na E2.620.
+- 2026-11-20 09:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-107.md b54394a6a35f0e8cf8120c6027ea040dc52935453efc8c4add37b0f6fb1c7b3c
+- 2026-11-20 09:36: brief selado docs/briefs/110-ship-to-production-tech-lead-193.md 71cc3b9d1cf39b9b44ce072006aca2e3b0b26e6b0c9a8d7bdf924576fae95f91
+- 2026-11-20 09:36: brief selado docs/briefs/110-ship-to-production-qa-engineer-106.md 168376e7b95244a31f69df5fef76eaf0b7e38d62141a11306cd87729e626d84c
