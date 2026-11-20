@@ -74,3 +74,31 @@ describe('tokens.css: scroll-padding-top sem a barra de filtros (048-03)', () =>
     expect(css).not.toContain('--h-filtros')
   })
 })
+
+/** Corpo do `@media (any-pointer: coarse) { ... }` (um nível de chaves aninhadas). */
+const blocoToque = (): string => {
+  const m = /@media \(any-pointer: coarse\) \{((?:[^{}]|\{[^{}]*\})*)\}/.exec(css)
+  expect(m).not.toBeNull()
+  return m?.[1] ?? ''
+}
+
+describe('tokens.css: alvo de 44 px por ponteiro de toque, não por largura (F9a, K-074)', () => {
+  it('MOB-CA-1: o 44 px (2.75rem) de .alvo vale em (any-pointer: coarse), sem condição de largura', () => {
+    const toque = blocoToque()
+    expect(/\.alvo \{[^}]*min-height:\s*2\.75rem/.test(toque)).toBe(true)
+    expect(/\.alvo \{[^}]*min-width:\s*2\.75rem/.test(toque)).toBe(true)
+    expect(css).not.toMatch(/max-width:\s*47\.99rem/)
+  })
+
+  it('MOB-CA-2: fora do toque .alvo fica em 24 px (1.5rem), como no desktop de hoje', () => {
+    const base = /\n\.alvo \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(base).toMatch(/min-height:\s*1\.5rem/)
+    expect(base).toMatch(/min-width:\s*1\.5rem/)
+  })
+
+  it('MOB-CA-3: input, select e textarea ganham 16 px (1rem) só no toque', () => {
+    const toque = blocoToque()
+    expect(/input,\s*select,\s*textarea \{[^}]*font-size:\s*1rem/.test(toque)).toBe(true)
+    expect(css.replace(blocoToque(), '')).not.toMatch(/\n(input|select|textarea)\b[^{]*\{/)
+  })
+})

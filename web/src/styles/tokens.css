@@ -130,15 +130,22 @@ body {
   outline-offset: 2px;
 }
 
-/* Alvos de toque (WCAG 2.5.8): 24 px em todas as larguras, 44 px abaixo de 768 px. */
+/* Alvos de toque (WCAG 2.5.8): 24 px sem toque; 44 px quando algum ponteiro é de toque (any-pointer: coarse), em qualquer largura (MOB-CA-1 e 2).
+   Campos de formulário com 16 px no toque: abaixo disso o Safari do iPhone dá zoom ao focar (MOB-CA-3).
+   A isenção da WCAG 2.5.8 vale só para link dentro de frase (display inline em parágrafo); link isolado, como título de cartão, é inline-flex ou block e chega a 44 px. */
 .alvo {
   min-height: 1.5rem;
   min-width: 1.5rem;
 }
-@media (max-width: 47.99rem) {
+@media (any-pointer: coarse) {
   .alvo {
     min-height: 2.75rem;
     min-width: 2.75rem;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
   }
 }
 
