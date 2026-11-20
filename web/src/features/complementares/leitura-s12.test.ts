@@ -22,4 +22,21 @@ describe('leituraS12', () => {
     const t = leituraS12(base({ status: 'insuficiente', k: 1, n: 4 }), ['Sistema A', 12])
     expect(t).toContain('atendimento: 1 de 4.')
   })
+
+  it('nome longo aparece inteiro no começo da frase', () => {
+    const nome = 'Sistema Integrado de Gestão de Relacionamento com o Cliente e Atendimento Digital'
+    expect(leituraS12(base(null), [nome, 165])).toMatch(
+      new RegExp(`^${nome} é o sistema com mais chamados no período: 165\\.`),
+    )
+  })
+
+  it('nome vazio ou só espaços: a frase diz que falta o sistema, sem começar quebrada', () => {
+    for (const nome of ['', '   ']) {
+      const t = leituraS12(base(null), [nome, 165])
+      expect(t).toMatch(
+        /^O maior grupo de chamados no período não tem sistema informado no dado: 165\./,
+      )
+      expect(t).not.toMatch(/^\s*é o sistema/)
+    }
+  })
 })

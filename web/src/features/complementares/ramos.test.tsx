@@ -298,6 +298,36 @@ describe('ramos dos componentes complementares', () => {
     expect(el).toHaveTextContent('Chamados abertos no sistema depois do atendimento')
   })
 
+  it('S12 com o maior grupo sem nome no dado: o cartão diz que falta o sistema, não começa em "é o sistema"', async () => {
+    const fonte = new FonteAjustada({
+      S12: (r: Qualquer) => {
+        r.meses = [
+          {
+            mes: '2026-10',
+            emAndamento: false,
+            total: 215,
+            porSistema: [
+              { sistema: '', n: 100 },
+              { sistema: 'Sistema de Gestão Integrada de Atendimento ao Cliente Final', n: 40 },
+              { sistema: 'ERP', n: 10 },
+            ],
+          },
+          {
+            mes: '2026-11',
+            emAndamento: true,
+            total: 65,
+            porSistema: [{ sistema: '  ', n: 65 }],
+          },
+        ]
+      },
+    })
+    renderizarCartao(<CartaoS12 filtros={FILTROS_SUSTENTACAO} />, { fonte })
+    const leitura = await screen.findByTestId('leitura-S12')
+    expect(leitura.textContent).toMatch(
+      /^O maior grupo de chamados no período não tem sistema informado no dado: 165\./,
+    )
+  })
+
   it('S12 sem meses e com exceção de SLA nula: a nota fixa aparece e o texto da reincidência não diz que nada é publicado', async () => {
     const fonte = new FonteAjustada({
       S12: (r: Qualquer) => {
