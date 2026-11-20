@@ -1,8 +1,9 @@
 import clsx from 'clsx'
 import { usePreferenciasPainel } from './PreferenciasPainel'
 
-/** Texto depois do nome. Vive aqui, num lugar só: a F2 (ocultar lembrado) troca por "no seu padrão". */
-const COMPLEMENTO_OCULTA = 'nesta visita'
+/** Texto depois do nome: o efeito, não o mecanismo. Gravado no padrão da pessoa, ou só o ajuste desta visita. */
+const complementoOculta = (noPadrao: boolean) =>
+  noPadrao ? '· fica assim nas próximas visitas' : 'só nesta visita'
 
 /**
  * Marcador no lugar do cartão que a pessoa ocultou: mesma posição, uma linha de 40 px (44 px no toque), com o
@@ -31,7 +32,8 @@ export function MarcadorOculto({
       )}
     >
       <h3 className="min-w-0 text-sm font-normal [overflow-wrap:anywhere]">
-        {titulo} ({codigo}) · oculta {COMPLEMENTO_OCULTA}
+        {titulo} ({codigo}) · oculta{' '}
+        {complementoOculta(prefs?.ocultoNoPadrao(codigo.toLowerCase()) ?? false)}
       </h3>
       <button
         type="button"

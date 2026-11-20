@@ -204,7 +204,7 @@ describe('perfil /preferencias', () => {
   })
 })
 
-describe('painel: botão "Métricas: N de M", ocultar e desfazer', () => {
+describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
   it('o botão mostra N de M e abre o popover com as caixas do painel; Esc fecha e devolve o foco', async () => {
     const u = userEvent.setup()
     renderizarApp('/operacional?cadencia=diaria')
@@ -270,14 +270,18 @@ describe('painel: botão "Métricas: N de M", ocultar e desfazer', () => {
     expect(marcador).toHaveTextContent(/\(O3\) · oculta/)
     expect(within(marcador).getByRole('button', { name: /Mostrar O3/ })).toHaveFocus()
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'O3 oculta. 11 de 12 métricas visíveis. Mostrar',
+      'O3 oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
     )
     expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
     expect(
       screen.getByRole('button', { name: 'Métricas: 11 de 12 (+15 complementares)' }),
     ).toBeInTheDocument()
-    // vale só na visita
-    expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBeNull()
+    // F2 (U1): o Ocultar fica gravado no padrão da pessoa, e o marcador não diz mais "nesta visita"
+    expect(marcador).toHaveTextContent('oculta · fica assim nas próximas visitas')
+    expect(marcador).not.toHaveTextContent('nesta visita')
+    expect(JSON.parse(window.localStorage.getItem(CHAVE_PREFERENCIAS) ?? '{}')).toMatchObject({
+      paineis: { operacional: { ocultar: ['o3'] } },
+    })
   })
 
   it('o marcador fica na mesma posição do cartão oculto', async () => {
@@ -313,18 +317,30 @@ describe('painel: botão "Métricas: N de M", ocultar e desfazer', () => {
     expect(document.body).toHaveFocus()
   })
 
-  it('"Desfazer" devolve o cartão e o foco ao título restaurado', async () => {
+  it('K-446 CA-1, CA-2, CA-3 e CA-4: ocultar não abre aviso Desfazer, anuncia o texto exato, foca o Mostrar do marcador, e o Mostrar devolve o cartão e o foco ao título', async () => {
     const u = userEvent.setup()
     renderizarApp('/operacional?cadencia=semanal')
     await screen.findByTestId('metrica-O3')
     await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
-    const aviso = screen.getByTestId('aviso-desfazer')
-    expect(aviso).toHaveTextContent('O3 oculta. 11 de 12 métricas visíveis.')
-    await u.click(within(aviso).getByRole('button', { name: 'Desfazer' }))
+    expect(screen.queryByTestId('aviso-desfazer')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).not.toBeInTheDocument()
+    expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
+      'O3 oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
+    )
+    const marcador = screen.getByTestId('marcador-oculta-O3')
+    const mostrar = within(marcador).getByRole('button', { name: /Mostrar O3/ })
+    expect(mostrar).toHaveFocus()
+    // CA-9: o Mostrar do marcador também leva 44 px com ponteiro grosseiro.
+    expect(mostrar).toHaveClass(
+      '[@media(any-pointer:coarse)]:min-h-11',
+      '[@media(any-pointer:coarse)]:min-w-11',
+    )
+    await u.click(mostrar)
     const cartao = await screen.findByTestId('metrica-O3')
     expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus()
-    expect(screen.queryByTestId('aviso-desfazer')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('marcador-oculta-O3')).not.toBeInTheDocument()
     expect(screen.queryByTestId('faixa-ocultas')).not.toBeInTheDocument()
+    expect(guardado().paineis.operacional?.ocultar ?? []).toEqual([])
   })
 
   it('ocultar o último cartão também leva o foco ao "Mostrar" do marcador', async () => {
@@ -365,13 +381,15 @@ describe('painel: botão "Métricas: N de M", ocultar e desfazer', () => {
     ).toHaveFocus()
   })
 
-  it('o aviso de desfazer some sozinho depois de alguns segundos', async () => {
+  it('K-446 CA-5: 60 s depois de ocultar, o marcador e o Mostrar seguem na tela, sem Desfazer', async () => {
     renderizarApp('/operacional?cadencia=semanal')
     await screen.findByTestId('metrica-O3')
     vi.useFakeTimers()
     fireEvent.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
-    expect(screen.getByTestId('aviso-desfazer')).toBeInTheDocument()
-    act(() => void vi.advanceTimersByTime(10_000))
+    act(() => void vi.advanceTimersByTime(60_000))
+    const marcador = screen.getByTestId('marcador-oculta-O3')
+    expect(within(marcador).getByRole('button', { name: /Mostrar O3/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Desfazer' })).not.toBeInTheDocument()
     expect(screen.queryByTestId('aviso-desfazer')).not.toBeInTheDocument()
   })
 
@@ -434,22 +452,39 @@ describe('painel: o que nunca é recortado', () => {
     expect(within(faixa).queryByText('métrica oculta')).not.toBeInTheDocument()
   })
 
-  it('mudança de critério em métrica oculta gera aviso com "Mostrar X"', async () => {
+  it('K-446 CA-6, CA-7 e CA-9: a nota oferece "Mostrar {codigo} nesta visita" (alvo de toque de 44 px), vale só na visita e a recarga volta ao padrão', async () => {
     const u = userEvent.setup()
     const versoes = await fonteDeTeste.criterios()
     const alvo = CATALOGO_CARTOES.find((c) =>
       versoes.some((v) => v.afeta.some((m) => c.metricas.includes(m))),
     )
     expect(alvo).toBeDefined()
-    guardar({ [alvo?.painel as PainelComCartoes]: [alvo?.id as string] })
-    renderizarApp(destinoDoCartao(alvo as CartaoCatalogo).split('#')[0] as string)
+    const painel = alvo?.painel as PainelComCartoes
+    guardar({ [painel]: [alvo?.id as string] })
+    const url = destinoDoCartao(alvo as CartaoCatalogo).split('#')[0] as string
+    const primeira = renderizarApp(url)
     const avisos = await screen.findByTestId('avisos-criterio-ocultas')
     expect(avisos).toHaveTextContent(`Critério alterado em ${alvo?.codigo} (oculta) em`)
-    await u.click(
-      within(avisos).getAllByRole('button', { name: `Mostrar ${alvo?.codigo}` })[0] as HTMLElement,
+    const botao = within(avisos).getAllByRole('button', {
+      name: `Mostrar ${alvo?.codigo} nesta visita`,
+    })[0] as HTMLElement
+    expect(botao).toHaveClass(
+      '[@media(any-pointer:coarse)]:min-h-11',
+      '[@media(any-pointer:coarse)]:min-w-11',
     )
+    const antes = window.localStorage.getItem(CHAVE_PREFERENCIAS)
+    await u.click(botao)
     await waitFor(() =>
       expect(screen.queryByTestId('avisos-criterio-ocultas')).not.toBeInTheDocument(),
+    )
+    expect(screen.queryByTestId(`marcador-oculta-${alvo?.codigo}`)).not.toBeInTheDocument()
+    expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBe(antes)
+    // Recarregar: o ajuste da visita vive na memória da página e some; vale o padrão da pessoa.
+    primeira.unmount()
+    renderizarApp(url)
+    expect(await screen.findByTestId('avisos-criterio-ocultas')).toBeInTheDocument()
+    expect(await screen.findByTestId(`marcador-oculta-${alvo?.codigo}`)).toHaveTextContent(
+      'oculta · fica assim nas próximas visitas',
     )
   })
 

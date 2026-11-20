@@ -20,7 +20,9 @@ export interface PreferenciasPainel {
   /** O painel inteiro está oculto (CA-12). */
   tudoOculto: boolean
   estaOculto: (id: CartaoId) => boolean
-  /** "Ocultar esta métrica": anuncia, oferece Desfazer e leva o foco ao próximo título. */
+  /** A métrica está oculta no padrão da pessoa (gravado neste navegador), não só nesta visita. */
+  ocultoNoPadrao: (id: CartaoId) => boolean
+  /** "Ocultar esta métrica": anuncia e leva o foco ao próximo título. */
   ocultarCartao: (id: CartaoId) => void
   /** Mostra uma métrica nesta visita, sem anúncio (caixas do popover, "Mostrar O2 nesta visita"). */
   mostrar: (id: CartaoId) => void

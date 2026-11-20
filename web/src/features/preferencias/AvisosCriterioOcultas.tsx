@@ -25,7 +25,12 @@ export function AvisosCriterioOcultas({ p }: { p: PreferenciasPainel }) {
             <span>
               Critério alterado em {c.codigo} (oculta) em {fmtData(v.data)}.
             </span>
-            <Botao onClick={() => p.mostrar(c.id)}>Mostrar {c.codigo}</Botao>
+            <Botao
+              className="[@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+              onClick={() => p.mostrar(c.id)}
+            >
+              Mostrar {c.codigo} nesta visita
+            </Botao>
           </div>
         </li>
       ))}

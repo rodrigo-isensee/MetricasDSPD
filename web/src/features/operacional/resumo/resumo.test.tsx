@@ -469,7 +469,7 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
     )
   })
 
-  it('cartão oculto vira marcador, a série some, "Mostrar" volta, e nenhuma chave nova é gravada', async () => {
+  it('K-446 CA-8 e CA-9: cartão oculto vira marcador, a série some, "Mostrar" volta, e nenhuma chave nova é gravada', async () => {
     guardarPrefs({ operacional: ['o3'], sustentacao: ['s2'] })
     const antes = window.localStorage.getItem(CHAVE_PREFERENCIAS)
     renderizarApp('/operacional')
@@ -486,9 +486,13 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
     expect(screen.queryByTestId('tendencia-fluxo-p85')).toBeNull()
     expect(screen.queryByTestId('tendencia-sustentacao-sla')).toBeNull()
     expect(screen.getByTestId('tendencia-sustentacao-volume')).toBeInTheDocument()
-    await userEvent.click(
-      within(p85).getByRole('button', { name: 'Mostrar este número nesta visita' }),
+    const mostrar = within(p85).getByRole('button', { name: 'Mostrar este número nesta visita' })
+    // K-446 CA-8 (rótulo) e CA-9 (alvo de toque de 44 px com ponteiro grosseiro).
+    expect(mostrar).toHaveClass(
+      '[@media(any-pointer:coarse)]:min-h-11',
+      '[@media(any-pointer:coarse)]:min-w-11',
     )
+    await userEvent.click(mostrar)
     expect(await screen.findByTestId('numero-p85-valor')).toBeInTheDocument()
     expect(await screen.findByTestId('tendencia-fluxo-p85')).toBeInTheDocument()
     expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBe(antes)

@@ -545,7 +545,11 @@ describe('painel Sustentação com a PV1', () => {
     )
     const leia = await screen.findByTestId('leia-junto-s2')
     expect(within(leia).queryByRole('link', { name: /PV1/ })).toBeNull()
-    expect(screen.getByText('PV1 oculta.')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'PV1 oculta. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
+      ),
+    ).toBeInTheDocument()
     await u.click(screen.getByRole('button', { name: 'Mostrar métricas da seção' }))
     expect(await screen.findByTestId('metrica-PV1')).toBeInTheDocument()
     expect(
