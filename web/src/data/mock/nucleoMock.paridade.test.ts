@@ -69,7 +69,8 @@ const COM_EXT = new Set<MetricaId>([
   'S11',
   'S12',
 ])
-const COM_TAMBEM = new Set<MetricaId>(['E6', 'E8', 'O22', 'O26'])
+/** A referência passa a extensão a toda métrica do BusinessMap (a biblioteca ignora onde não lê): id faltando na produção quebra a paridade. */
+const COM_TAMBEM = (id: MetricaId) => fonteDaMetrica(id) === 'businessmap'
 
 const SEM_FILTRO = (id: MetricaId) => id === 'VISAO_GERAL' || id === 'PV1'
 
@@ -81,7 +82,17 @@ function filtrosDe(id: MetricaId, r: ReturnType<typeof referencia>): object[] {
     return [padrao, { ...padrao, periodo: { tipo: 'custom', de: r.inicioAc, ate: r.hoje } }]
   }
   const padrao: FiltrosFluxo = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' } }
-  return [padrao, { ...padrao, periodo: { tipo: 'custom', de: r.inicioBm, ate: r.hoje } }]
+  const filtros: FiltrosFluxo[] = [
+    padrao,
+    { ...padrao, periodo: { tipo: 'custom', de: r.inicioBm, ate: r.hoje } },
+  ]
+  // T14 só lê a extensão com exatamente uma equipe ("Todas" devolve semEquipe sem calcular).
+  if (id === 'T14') {
+    const equipe = r.base.bm.config.equipes[0]
+    if (equipe === undefined) throw new Error('base do mock sem equipe para o T14')
+    filtros.push({ ...padrao, equipe: [lib.slug(equipe.nome)] })
+  }
+  return filtros
 }
 
 /** Item 2: só objeto simples, array, string, número finito, booleano ou null. */
@@ -111,7 +122,7 @@ describe.each(SEMENTES)('paridade do núcleo, semente %s', (semente) => {
     const nucleo = new NucleoMock(semente === undefined ? {} : { semente })
     for (const id of METRICA_IDS) {
       for (const f of filtrosDe(id, r)) {
-        const ctx = COM_TAMBEM.has(id)
+        const ctx = COM_TAMBEM(id)
           ? { ...r.ctx, ext: r.ext, tambem: r.tambem }
           : COM_EXT.has(id)
             ? { ...r.ctx, ext: r.ext }
