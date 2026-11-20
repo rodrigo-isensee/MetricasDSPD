@@ -469,6 +469,14 @@
 - E2.456 (qa-engineer): QA do K-431.
 - E2.457 (ux-designer): volta do review das fichas da T11 e da T14.
 - E2.458 (react-frontend): volta do review e do QA do K-127 (teste do F9 no pronto).
+- E2.459 (tech-lead): delta do review das fichas da T11 e da T14.
+- E2.460 (tech-lead): delta do review do K-127 no front.
+- E2.461 (node-backend): volta do K-431 (contagem de /loggedTime no próprio cliente e recomendados do review).
+- E2.462 (tech-lead): delta do review do K-431.
+- E2.463 (security-engineer): delta da segurança do K-431.
+- E2.464 (qa-engineer): delta do QA do K-431.
+- E2.465 (react-frontend): K-177 na tela da T14 (leitura sem contar ocultos, nota da ordem, linha oculta explicada ao leitor de tela, testes de todos ocultos e axe).
+- E2.466 (software-architect): teto F8 da ADR 0003 (130 KB) contra o size.mjs do front (135 KB).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1620,3 +1628,12 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 00:50: brief selado docs/briefs/110-ship-to-production-ux-designer-19.md 954efd697bb5a88eaf96b3c28d744a59a1f197ba85c2a457a8c6008672c27f02
 - 2026-11-20 00:50: brief selado docs/briefs/110-ship-to-production-react-frontend-53.md bde39af9c6bacf896f585fe51406ef945805401203cc873484a95fdfb40478e5
 - 2026-11-20 00:50: K-088 aprovado nos três deltas (74de4cb2), pareceres em 83496e74; entra na develop com o K-215, sem promoção. K-431 em 77c60e41 com review, segurança e QA (E2.454 a E2.456). Fichas T11 e T14 reprovadas no review (textos da T14 que a tela não mostra; ano móvel de 12 meses da T11), volta E2.457. K-127 com QA ok e review reprovado (teste fora do pronto), volta E2.458. Cartão a abrir: F8 do size.mjs (135 KB) acima da ADR 0003 (130 KB).
+- 2026-11-20 00:51: brief selado docs/briefs/110-ship-to-production-tech-lead-140.md 04bd2550c1a89f8471333f8c8bccbb40b00dd3912d3efe830c5128b0874cf4ee
+- 2026-11-20 00:52: brief selado docs/briefs/110-ship-to-production-tech-lead-141.md f1dfddf6e10adc8eaabcbbb3a124d4500c9ef944ed09186d07088626b0bb012c
+- 2026-11-20 00:53: brief selado docs/briefs/110-ship-to-production-node-backend-93.md 1a697d5060fc455d2419a6b70568a206d4e78d0fc6f328957e577a6be1b45f7f
+- 2026-11-20 00:57: brief selado docs/briefs/110-ship-to-production-tech-lead-142.md 737ac15fee878275f83c42d8e3dd96ed30479797096c3416f64b83da60d6fe16
+- 2026-11-20 00:57: brief selado docs/briefs/110-ship-to-production-security-engineer-36.md 52893f5f926717a27e70f19f0bbbac8b145a1987a9fc3d61f64fa5bf65ce8fcc
+- 2026-11-20 00:57: brief selado docs/briefs/110-ship-to-production-qa-engineer-77.md ec533e2c724b4881413a1214e320936bb213221f12b520961cbac5573d9ecc90
+- 2026-11-20 00:57: brief selado docs/briefs/110-ship-to-production-react-frontend-54.md 116dd91f127f5c67ccd08bb1da17cd1f48fd8dcce00014064c03f44013515941
+- 2026-11-20 00:57: brief selado docs/briefs/110-ship-to-production-software-architect-28.md 6d3386d3058cd8fe19bbaa8e4502f790b18a1c64363ec2e9cf3319f321588b5f
+- 2026-11-20 00:57: K-431 volta em 0089d679 (/loggedTime contado no cliente, só páginas lidas com sucesso), deltas E2.462 a E2.464. K-127 aprovado (75bb6d89), entra no front com o resumo-2. Fichas T11 e T14 aprovadas, MR pela fila789. Disparados: E2.465 K-177 na tela da T14 e E2.466 teto F8 da ADR 0003.
