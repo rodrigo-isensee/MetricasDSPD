@@ -616,6 +616,7 @@
 - E2.603 (qa-engineer): QA da F2 depois das duas voltas.
 - E2.604 (tech-lead): review da decisão de UX do K-446.
 - E2.605 (ux-designer): volta do K-446 com os achados do review (CA-7 e recomendados).
+- E2.606 (tech-lead): delta do review do K-446 depois da volta E2.605.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2015,3 +2016,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:14: E2.604 review do K-446: mérito aprovado e confirma que tirar o aviso elimina o A5 da F2; reprovado só pelo CA-7 (marcador não volta a só nesta visita ao recarregar), A2 a A6 recomendados. Volta E2.605 com tudo. Melhoria vista recorrente: meus briefs de review saem com Revisar-sha igual ao Base-sha; daqui em diante passo o head no campo revisar.
 - 2026-11-20 09:14: brief selado docs/briefs/110-ship-to-production-ux-designer-41.md 6c7b217053f913160adbf7b552f2eb284f01e2d7110f13b4e6169fc48caf24e7
 - 2026-11-20 09:16: Visão geral real com o merge da develop commitado (2fe34bea, fila914); pronto e pg em curso; a troca de versão espera o resultado (não mexer na árvore durante o pronto). E2.605 volta do K-446 feita (CA-7 com o comportamento real ao recarregar; CA-5 com relógio falso; CA-3 com o texto do anúncio; CA-9 por any-pointer: coarse; comentários do Desfazer na lista de remoção). Commits pela fila915. PERGUNTA AO DONO feita (K-446 A2): cartão oculto no padrão, mostrado só nesta visita, ocultado de novo e depois Mostrar no marcador sai também do padrão; recomendação do UX: manter. Não trava: a F2 segue com a recomendação, reversível.
+- 2026-11-20 09:16: brief selado docs/briefs/110-ship-to-production-tech-lead-190.md 8b0f46af11447e98e8a0687c35464b42f651f4e3507fad07fd741b1d26afef41
+- 2026-11-20 09:17: E2.603 QA da F2 aprovado em b3fae28 (20/20; promoção, perda e Desfazer à mão ok; mutante derruba o teste de perda); A2 recomendado: perda e promoção sem e2e versionado. K-446 commitado (0982f99e, fila915); delta E2.606 em curso. Terceira volta da F2 (K-446 aplicado, A6 do review, A2 do QA) depois do E2.606.
