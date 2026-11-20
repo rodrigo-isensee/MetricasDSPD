@@ -200,3 +200,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:42: fila1035: prettier do teste e2e do CA-20 commitado (81fa3a5d, só formatação conferida); lote pacotes 0.4.0 + CA-20 relançado.
 - 2026-11-20 17:46: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-7.md 3806b2c5f95011c79d83c268f1b0fc41ed98094a335fc1aa4317636726ee47eb
 - 2026-11-20 17:47: fila1036: worktree back-o14-lista (feature/111-o14-lista, b040fb7e). E4.13 disparada: O14 devolve a lista inteira de forma aditiva no contrato.
+- 2026-11-20 17:47: E1.15 feita sem commit (te-lotes): teste novo visaoGeral.eiSemFonte cobre visaoGeral.ts:336 (metricas 2099/2099, 1534 testes); pg (d) exige corpo diferente do mock só quando o mock tem dado, portão do mapa igual; tsc do server rc 0. Commit e lote pela fila1037.
