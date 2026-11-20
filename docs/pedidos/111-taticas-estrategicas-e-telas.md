@@ -48,6 +48,9 @@
 - E2.15 (react-frontend): K-463, a Visão geral do front mostra as partes de semDadoReal com aviso em vez de escondê-las.
 - E2.16 (react-frontend): F5 com a develop do front, resolver os conflitos do merge.
 - E2.17 (tech-lead): review do merge da develop na F5.
+- E2.18 (tech-lead): review do K-463.
+- E2.19 (qa-engineer): QA do K-463.
+- E2.20 (ux-designer): revisão de UX do K-463.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -248,3 +251,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:45: E4.24 delta do QA do O14 por Origem aprovado em 48318273 (contratos 241, metricas 1532, mock 271, server 3057, web/src/data 81; hash da base conferido). Lote do O14 pela fila1047 (pareceres, pronto, pg, e2e, MR, promoção, publicação e pacotes 0.5.0).
 - 2026-11-20 18:48: E1.16 L4 feita sem commit (te-l4): t12 conta a volta do compromisso para coluna de ordem menor no mesmo quadro, trabalho para backlog não conta, sem área em Área não informada por último, versão criterio-2026-11-20-t12-retorno-antes-do-compromisso; T12 fora do mapa real; metricas 1543 com 100%, server 3024. Commit pela fila1048; review E1.18 e QA E1.19 depois.
 - 2026-11-20 18:48: E2.16 F5 conflitos resolvidos (4 arquivos com git add; provedor igual ao HEAD da F5 sem a duplicata do persistirId; texto do PV1 da develop; spec com o lado F5); preferencias e percepcao 113 verdes; e2e ocultar-lembrado 4 verdes. Parecer da F2 fica com a develop. Commit do merge pela fila1049; review E2.17.
+- 2026-11-20 18:56: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-15.md 2e4ae617d32e5a7da48fb2e3e27cfc380deb07a126a8df7b0cb15e753540ee5b
+- 2026-11-20 18:56: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-15.md e17e9a6b13acc240b90c91e71d0606e5e0c91554c4e1f291e4740cc1584fcc56
+- 2026-11-20 18:56: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-6.md 7d3b3f97e2767b16044e6d2090eb12e7e77a79218a1b67395ee4ba6d69e62dd2
+- 2026-11-20 18:57: fila1046: K-463 no remoto do front (03f04213); carimbo no back. Review E2.18, QA E2.19 e UX E2.20 disparados em paralelo. fila1050: worktree te-l5 depois do commit do L4.
