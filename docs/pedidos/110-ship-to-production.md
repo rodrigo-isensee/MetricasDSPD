@@ -588,6 +588,7 @@
 - E2.575 (tech-lead): delta do review do K-435 depois da volta E2.574.
 - E2.576 (react-frontend): cobertura dos 2 ramos do resumo-2 em modelo.ts:129 e :159 (lote B do front).
 - E2.577 (react-frontend): typecheck do teste novo do resumo-2 (modelo.test.ts:102 e :104, TS18048).
+- E2.578 (react-frontend): F9a do K-074, alvos de 44 px e campos de 16 px por ponteiro de toque (any-pointer: coarse).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1934,3 +1935,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:11: K-435 e K-442 na develop do back (!81, squash, develop 3ae3599e4; docs:check e prettier rc 0; fila886). Sem promoção. E2.577 feito: resumo-2 em cc8e0f1 (typecheck, eslint, prettier, vitest 116/116); lote B refeito pela fila889.
 - 2026-11-20 08:15: Dono: "pare o trabalho e salve o status". Pausa: nenhum agente rodando; assistente avisado (fila890) para terminar só o passo em curso. Estado salvo em docs/kanban/estado-2026-11-20-pausa.md.
 - 2026-11-20 08:16: Dono: "contniue". Pausa encerrada: fila retomada pelo assistente (fila891: fila888 e K-433 no back; fila889, lote C, F6a e K-436 no front). Próxima fatia do K-074 em paralelo: F9a mob-fundamentos (cadeia F0, F9, F8, F10; F0 já na develop do front), worktree pedida (fila892).
+- 2026-11-20 08:17: brief selado docs/briefs/110-ship-to-production-react-frontend-72.md ade61e450eab5227cd72ae8dbad06e2a601fc85318ef1643b903f11947798eb9
