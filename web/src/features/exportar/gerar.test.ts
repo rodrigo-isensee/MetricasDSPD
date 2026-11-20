@@ -67,7 +67,8 @@ describe('gerarArquivo: contexto da fonte por cartão (P-4)', () => {
       // Como a API (pedido 060, P3): métrica fora do mapa real responde "sem dado real", sem resultado.
       obter: {
         value: (id: MetricaId, ...resto: unknown[]) => {
-          if (origemDaMetrica(id) === 'sem-dado') {
+          // Visão geral: com os pacotes 0.4.0 tem dado real; o caso sem dado real segue coberto forçando a resposta da API.
+          if (origemDaMetrica(id) === 'sem-dado' || id === 'VISAO_GERAL') {
             const c = corpoSemDadoReal(id)
             return Promise.reject(new SemDadoRealErro(c.metrica, c.motivo))
           }
