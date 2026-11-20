@@ -589,6 +589,9 @@
 - E2.576 (react-frontend): cobertura dos 2 ramos do resumo-2 em modelo.ts:129 e :159 (lote B do front).
 - E2.577 (react-frontend): typecheck do teste novo do resumo-2 (modelo.test.ts:102 e :104, TS18048).
 - E2.578 (react-frontend): F9a do K-074, alvos de 44 px e campos de 16 px por ponteiro de toque (any-pointer: coarse).
+- E2.579 (tech-lead): review da F9a do K-074.
+- E2.580 (qa-engineer): QA da F9a do K-074.
+- E2.581 (ux-designer): revisão de UX da F9a do K-074, com a decisão dos links em linha.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1936,3 +1939,7 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:15: Dono: "pare o trabalho e salve o status". Pausa: nenhum agente rodando; assistente avisado (fila890) para terminar só o passo em curso. Estado salvo em docs/kanban/estado-2026-11-20-pausa.md.
 - 2026-11-20 08:16: Dono: "contniue". Pausa encerrada: fila retomada pelo assistente (fila891: fila888 e K-433 no back; fila889, lote C, F6a e K-436 no front). Próxima fatia do K-074 em paralelo: F9a mob-fundamentos (cadeia F0, F9, F8, F10; F0 já na develop do front), worktree pedida (fila892).
 - 2026-11-20 08:17: brief selado docs/briefs/110-ship-to-production-react-frontend-72.md ade61e450eab5227cd72ae8dbad06e2a601fc85318ef1643b903f11947798eb9
+- 2026-11-20 08:20: E2.578 F9a feita em b082462 (tokens.css .alvo por any-pointer: coarse, campos 16 px no toque; 3 testes em tokens.test.ts com MOB-CA-1 a 3; spec mob-fundamentos-alvo-toque com 8 testes). Achado do autor: 7 links em linha da home ficam com 16 px no toque (WCAG 2.5.8 isenta; MOB-CA-1 diz todo link), decisão ao UX na E2.581. Push pela fila893; portões E2.579 a E2.581 em paralelo.
+- 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-qa-engineer-99.md b1899b5c76532643886243184e09f53de01f0eb07e4be78dd3e0f9a3270986c2
+- 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-ux-designer-34.md 301c16ccb33b546a59d4c88f325fb39aebe5d64488f4196735dc436a646776a4
+- 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-tech-lead-181.md f915ca61926a8c3af0ff761897e9e0f34de6a69786d1f5463e954cf1b4a31d21
