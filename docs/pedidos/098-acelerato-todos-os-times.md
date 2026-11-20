@@ -170,3 +170,4 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-20 07:04: E1.40: conflitos do B1 resolvidos e migração renumerada para 0045_bm_nomes_times (0043 reservada e vaga, 0044 da develop mantida); ordem e checksum 23/23, nomes-times e cli 25 rc 0; commit do merge e pg pela fila867.
 - 2026-11-20 07:08: brief selado docs/briefs/098-acelerato-todos-os-times-tech-lead-8.md 72e46fee12a432bbfe98cf302a71385351105f74e47ae7444b84481a6e74eed0
 - 2026-11-20 07:08: brief selado docs/briefs/098-acelerato-todos-os-times-qa-engineer-8.md 7564508ad5a7eb4a3b4217b90ebe9e070139d70ff566949fff634c43ed091f32
+- 2026-11-20 07:12: E1.42 QA do B1 aprovado (ordem 23/23, mutante de cópia como 0043 derruba só o teste de ordem). E1.41 review reprovado só pelo A7: falta o deploy/sql da 0045 (pnpm run db:sql), achado que já existia e passou em dois reviews; geração e commit pela fila868. Pendência: ADR 0035 linha 36 ainda diz que a 0043 é do B1.
