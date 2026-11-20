@@ -651,6 +651,12 @@
 - E2.638 (ux-designer): revisão de UX do K-440.
 - E2.639 (node-backend): K-449, nome no Apontamento some com hosts definidos e rede indefinida; faixa com bits de host recusada.
 - E2.640 (react-frontend): F9b, A11Y-13 do responsivo.spec ajustado ao alvo por toque da F9a.
+- E2.641 (tech-lead): review da F9b do K-074.
+- E2.642 (qa-engineer): QA da F9b do K-074.
+- E2.643 (ux-designer): revisão de UX da F9b do K-074.
+- E2.644 (tech-lead): review do K-449.
+- E2.645 (qa-engineer): QA do K-449.
+- E2.646 (security-engineer): delta do parecer de segurança sobre a correção do K-449.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -763,6 +769,7 @@ DECISÃO DO DONO (2026-11-20 10:04): Q-1 das táticas e estratégicas (E2.624): 
 DECISÃO DO DONO (2026-11-20 10:04): Q-1 refeita: troca a decisão das 10:04 (A) por B; o próprio dono roda a consulta do roteiro do 099 para listar as opções dos campos 41 e 50 e as etiquetas SISTEMA -; o time não amplia o diagnóstico → "quero refazer eu rodo a consulta" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:05): Q-2 das táticas e estratégicas: recoleta completa fora do horário, primeiro na homologação e depois na produção, para os cards antigos ganharem o valor dos campos 41, 50 e etiquetas SISTEMA - (mesmo caminho da P-110-48) → "2 - A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:06): Q-3 das táticas e estratégicas: card com várias etiquetas SISTEMA - conta inteiro em cada sistema, com nota de que a soma passa de 100% e o total de cards únicos ao lado (T5, E7, E8, T14) → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:10): Q-4 do T12: nenhum dos 11 motivos de bloqueio vale como faltou informação na entrada; o T12 conta o card que volta do compromisso para qualquer coluna anterior ao compromisso (não só o backlog), até os times terem um motivo próprio → "A, mas volta do compromisso para qualquer coluna antes decompromisso" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2118,3 +2125,11 @@ DECISÃO DO DONO (2026-11-20 10:06): Q-3 das táticas e estratégicas: card com 
 - 2026-11-20 10:06: brief selado docs/briefs/110-ship-to-production-node-backend-109.md 922eb726550d77104b6e67dc06b8889bc741e3e735808262aa4cfca2d6ea1ed7
 - 2026-11-20 10:06: E2.629 F9b feita em ccff1d9 (variante fixavel: nada sticky com altura < 600; nota da amostra insuficiente sob a tabela com aria-describedby; e2e 4/4; vitest 507). Achado: o A11Y-13 do responsivo.spec cai desde a F9a (sem emular toque); a F9a não pode entrar sozinha, entra junto com a F9b no mesmo lote. E2.640 ajusta o teste na F9b; os portões da F9b vêm depois.
 - 2026-11-20 10:06: brief selado docs/briefs/110-ship-to-production-react-frontend-82.md b6eac4997c073880b88bd0e2bb572a490f88773a050d9411e848a29edeffa9cc
+- 2026-11-20 10:10: E2.640 feito: A11Y-13 do responsivo.spec por toque (bed3930; 21 verdes). Push pela fila943; portões E2.641 a E2.643. Fila do front: K-436 e F2 num lote (fila942); F9a com F9b depois da aprovação da F9b.
+- 2026-11-20 10:10: brief selado docs/briefs/110-ship-to-production-tech-lead-199.md a3fcbf29049d307c6c891a3276527b1bf30c09424e9c9b17acf5486e50239cc6
+- 2026-11-20 10:10: brief selado docs/briefs/110-ship-to-production-qa-engineer-111.md 333f42cdc22bb525f0c54e222980bc206c27f0bf431f09d0cc36f9f09f4e77ff
+- 2026-11-20 10:10: brief selado docs/briefs/110-ship-to-production-ux-designer-46.md 7d38aca983e08310d9fb08a2099e4ec6b971c7a1817aef94e5d8611bc4a44872
+- 2026-11-20 10:11: E2.639 K-449 feito (rotas.ts: nome oculto com hosts e rede indefinida, log sem IP; faixaPrivada recusa bits de host; 3 casos e faixas recusadas nos testes; mutante cai; cobertura do server 100%, 3031). Commit pela fila944, com os pareceres do K-448. Portões E2.644 a E2.646. Decisão Q-4 anotada; Q-5 perguntada.
+- 2026-11-20 10:11: brief selado docs/briefs/110-ship-to-production-qa-engineer-112.md a89d16a1c50d90b5d1a415b6b5efe01a6303fe189330ca6bec21226c9f59fc6d
+- 2026-11-20 10:12: brief selado docs/briefs/110-ship-to-production-tech-lead-200.md cede2183dda4e0a5c04f37ab04d91597442823d45954613c9316b17220dce3f1
+- 2026-11-20 10:12: brief selado docs/briefs/110-ship-to-production-security-engineer-43.md dd4b298628f95afaa8642df657bb8c5768afafefa19ee223f856875c84d5c387
