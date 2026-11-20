@@ -31,6 +31,7 @@
 - E1.17 (node-backend): lotes L1 a L3, caso (d) do pg de novo e um ramo do web sem cobertura.
 - E1.18 (tech-lead): review do L4 (T12, Q-4).
 - E1.19 (qa-engineer): QA do L4 (T12, Q-4).
+- E1.20 (node-backend): volta do L4, o teste da menor ordem de compromisso cai sem a regra.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -264,3 +265,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-21.md 2d842f284f6195534a435d45282c7b382ab6527fc7fdb500abf0504015c4799e
 - 2026-11-20 19:05: E2.19 QA do K-463 aprovado (19 vitest; e2e b3-sust-ei-vg e a11y 34 de 34, o SUS-17 passou; mutante morto); A1 recomendado (falta e2e com semDadoReal na Visão geral). Parecer gravado no repositório do Jarvis por engano: fila1054 move. Volta E2.21 disparada (review A1 S1 + UX A1 faixa de atenção). fila1051: E1.17 commitada (e54fd809), push falhou (rede do GitDev sem rota).
 - 2026-11-20 19:06: fila1052/1054: revisão de UX e parecer de QA do K-463 movidos para a front-k463. fila1019: lote da F10a com pronto rc 0 e e2e 79 de 81 (COMP-01 estourou 30 s nos dois tamanhos, carga alta): refaz só o spec com a máquina livre (fila1055).
+- 2026-11-20 19:07: E1.18 review do L4 reprovado em 2efb7c22: regra conforme à Q-4; A1 bloqueante, o teste da menor ordem de compromisso sobrevive a 2 mutantes; A2 recomendado (data da versão de critério muda se o merge for outro dia). Volta E1.20; QA E1.19 no head da volta.
+- 2026-11-20 19:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-11.md 260e1800fad317e0479014100f2222f81a1177d2de8b86b5db22823783956bcb
+- 2026-11-20 19:07: E1.20 volta do L4 disparada. E4.26 QA delta dos gráficos: delta escrito (features 1.601 verdes, charts 72, mutante do volumeFixas morto, A3 do O14 fora desta branch), sem bloqueante aberto; o campo parecer do topo ainda diz reprovado, à espera do fim do agente.
