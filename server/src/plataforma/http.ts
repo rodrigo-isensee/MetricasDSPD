@@ -159,7 +159,7 @@ export interface ConfigHttp {
   tetoBytes?: number;
   timeoutMs: number;
   paginaTamanho?: number;
-  /** Páginas lidas por `listarPaginas` em toda a vida deste cliente (uma execução). */
+  /** Teto de páginas lidas e validadas (`listarPaginas`, `get` com `contarPagina` e `get` de `/loggedTime`, esta só quando o chamador passa o esquema do envelope) em toda a vida deste cliente (uma execução). */
   tetoPaginas?: number;
 }
 
@@ -418,11 +418,15 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
     const conta = opcoes.contarPagina === true || caminho === '/loggedTime';
     if (conta) verificarTeto(caminho);
     const corpo = await requisitar(caminho, opcoes.consulta);
-    // só a página lida com sucesso conta (A3 do review): erro de rede, 5xx ou corpo inválido sobem antes daqui
-    if (conta) contarPagina();
-    if (!opcoes.esquema) return corpo as T;
+    // a página conta só depois de lida e validada (A3 e A4 do review), como no `listarPaginas`: erro de rede, 5xx, corpo que não é JSON
+    // (sobem em `requisitar`) e corpo fora do esquema (sobe abaixo) não contam
+    if (!opcoes.esquema) {
+      if (conta) contarPagina();
+      return corpo as T;
+    }
     const r = opcoes.esquema.safeParse(corpo);
     if (!r.success) throw new ErroBusinessMap('formato', `GET ${caminho}: resposta fora do formato esperado`);
+    if (conta) contarPagina();
     return r.data;
   }
 
@@ -453,7 +457,7 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
     return r.data;
   }
 
-  /** Páginas contadas no teto desde a criação do cliente (uma execução): `listarPaginas` e `get` com `contarPagina`. */
+  /** Páginas contadas no teto desde a criação do cliente (uma execução): `listarPaginas` e `get` com `contarPagina` ou de `/loggedTime` (contado sempre; validado só com esquema). */
   return { get, listarPaginas, paginasLidas: () => paginasLidas };
 }
 

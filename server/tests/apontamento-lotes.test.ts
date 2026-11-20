@@ -1,3 +1,5 @@
+import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { calcularRaizes, PROFUNDIDADE_MAXIMA, type NoCard } from '../src/modulos/businessmap/apontamento/hierarquia.js';
 import { itensDoWorklog, lerLote, LOTE_CARDS, type Folha } from '../src/modulos/businessmap/apontamento/lotes.js';
@@ -159,5 +161,30 @@ describe('calcularRaizes: hierarquia até a iniciativa (CT-35)', () => {
     expect(de(cadeia(10), '1')).toMatchObject({ raiz_card_id: '11', profundidade: 10 });
     expect(de(cadeia(11), '1')).toMatchObject({ raiz_card_id: '11', profundidade: 10 });
     expect(de(cadeia(11), '12')).toMatchObject({ raiz_card_id: '12', profundidade: 0 });
+  });
+});
+
+describe('lerLote: envelope inválido não gasta página do teto (K-433, A1 e A2)', () => {
+  it('corpo fora do envelope do /loggedTime vira folha incompleta "formato" e paginasLidas segue 0; corpo válido conta 1', async () => {
+    let corpo: unknown = { nada: true };
+    const srv: Server = createServer((_q, r) => { r.writeHead(200, { 'content-type': 'application/json' }); r.end(JSON.stringify(corpo)); });
+    await new Promise<void>((ok) => srv.listen(0, '127.0.0.1', ok));
+    try {
+      const c = criarClienteHttp(
+        { urlBase: `http://127.0.0.1:${(srv.address() as AddressInfo).port}`, apikey: 'chave-do-teste-0123456789', limitePorMinuto: 10_000, timeoutMs: 2000, tetoPaginas: 5 },
+        { dormir: () => Promise.resolve() },
+      );
+      const folhas: Folha[] = [];
+      const aoLer = (f: Folha): Promise<void> => { folhas.push(f); return Promise.resolve(); };
+      await lerLote(c, ['9100000000'], { from_date: '2026-10-01' }, aoLer);
+      expect(folhas).toHaveLength(1);
+      expect(folhas[0]).toMatchObject({ completo: false, falha: 'formato' });
+      expect(c.paginasLidas()).toBe(0);
+      corpo = { data: [] };
+      await lerLote(c, ['9100000000'], { from_date: '2026-10-01' }, aoLer);
+      expect(c.paginasLidas()).toBe(1);
+    } finally {
+      await new Promise<void>((ok) => srv.close(() => ok()));
+    }
   });
 });
