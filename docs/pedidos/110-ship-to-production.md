@@ -707,6 +707,9 @@
 - E2.694 (tech-lead): delta do review da F9c.
 - E2.695 (qa-engineer): delta do QA da F9c.
 - E2.696 (ux-designer): delta da revisão de UX da F9c.
+- E2.697 (tech-lead): delta do review da F10a.
+- E2.698 (qa-engineer): delta do QA da F10a.
+- E2.699 (ux-designer): delta da revisão de UX da F10a.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2283,3 +2286,8 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:42: brief selado docs/briefs/110-ship-to-production-ux-designer-55.md e6f9f49049e6c893391c296fd715f9c0f7821b799914d98d0020d2e593f2b161
 - 2026-11-20 11:43: F13 aprovada em e0a5a38: E2.691 review (A1 e A2 resolvidos; A3 recomendado, role status já com texto pode não ser anunciado), E2.692 QA (8/8 na segunda rodada, mutante pointer coarse morre; A1 recomendado, devolver o foco ao Compartilhar ao Fechar), E2.693 UX. Recomendados no K-455. Pareceres e fila pela fila971 (depois da F7b). WebKit: o Playwright instalou, mas faltam bibliotecas do sistema (sudo); comando passado ao dono.
 - 2026-11-20 11:44: fila971: pareceres da F13 em c0be9007; F13 na fila de telas depois da F7b. E2.696 UX da F9c aprovado (A5 recomendado: citar Firefox no aviso). E2.681 volta da F10a feita (32917fb, sem push): max-[1360px] com 1359 no e2e, focarTituloDaRota comum com cancelamento, Mais sem hambúrguer, gaveta pela direita (vale também para o Menu abaixo de 1024 px, conteúdo compartilhado; o UX confere no delta). Push pela fila972.
+- 2026-11-20 11:45: fila972: F10a no remoto (32917fb1). Deltas E2.697 a E2.699.
+- 2026-11-20 11:45: brief selado docs/briefs/110-ship-to-production-tech-lead-213.md af02aecd64f25f9f91487bfc806920bbd6658bd46e007500c6b4fc6ddce2a33e
+- 2026-11-20 11:45: brief selado docs/briefs/110-ship-to-production-qa-engineer-124.md 68c3da5e6fb50abd63831d036af5e6d9206e6585625fb2127049a1d2fc4481f4
+- 2026-11-20 11:45: brief selado docs/briefs/110-ship-to-production-ux-designer-56.md 02b766c2c4fe3cfaba46621f4bfaead510b9ba8ca28b50de9da306f3b2ffac18
+- 2026-11-20 11:46: 0.4.0 pronto vermelho em 9f85bfa1 (fila965): ramos do server 100%, pg 378/378, mas 3 unitários do server por timeout de 30 s (apontamento-entradas, apontamento-paginas, fronteira-coletor-eslint), server sem mudança desde o último verde; leitura de carga (18 a 24). Decisão técnica do Jarvis: segurar novos testes pesados (QA E2.698 da F10a espera) até a 0.4.0 passar; rodada isolada e pronto de novo pela fila973. E2.694 delta do review da F9c reprovado: A1 bloqueante novo, a volta tirou o @movel também dos 4 casos com toque (mob-fundamentos-alvo-toque.spec.ts:49), o celular-webkit deixa de conferir o campo de 16 px; devolver a marca. Volta junto com o resultado do QA E2.695. Deltas E2.697 e E2.699 da F10a disparados.
