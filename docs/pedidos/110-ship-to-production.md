@@ -638,6 +638,7 @@
 - E2.625 (tech-lead): review da F7b do K-074.
 - E2.626 (qa-engineer): QA da F7b do K-074.
 - E2.627 (ux-designer): revisão de UX da F7b do K-074.
+- E2.628 (tech-lead): 0.4.0, fragmentos de changelog que faltam (7 merges).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2079,3 +2080,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:53: brief selado docs/briefs/110-ship-to-production-tech-lead-195.md 549ab95911bf4640e8cdc45c18e86504501573039cdaf997b448f000fe04a6b4
 - 2026-11-20 09:53: brief selado docs/briefs/110-ship-to-production-qa-engineer-108.md 9be4336be67cd16f881ee0777b24ecbc88c621b6dea323bd8433118bcea9e8b9
 - 2026-11-20 09:53: brief selado docs/briefs/110-ship-to-production-ux-designer-44.md 5fb94261ddd64af3ce190f2470ce0ea0c9ce7db449a47d0dc59629a6c402f51f
+- 2026-11-20 09:54: E2.623 feito: review dos testes da Visão geral aprovado (58f05994; A5 recomendado: o d0 não confere o mock sem estado); troca para 0.4.0 em contratos, metricas e mock e fragmento da Visão geral, sem commit (como na 0.3.0, 5dad5103); A6: 7 merges sem fragmento, E2.628 escreve. Dono pediu paralelismo máximo (máquina livre): 4 worktrees empilhadas em branches aprovadas (F9b, K-440, K-448, K-439) pela fila933.
+- 2026-11-20 09:54: brief selado docs/briefs/110-ship-to-production-tech-lead-196.md 656c076f7bcca650c29eb5a14706c1bef310f4bb93aa7943cb5b59bf2bd9089b
