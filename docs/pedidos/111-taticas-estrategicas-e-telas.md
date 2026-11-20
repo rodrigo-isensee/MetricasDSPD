@@ -13,6 +13,7 @@
 
 ## Etapas
 - E1.1 (node-backend): lote L3 do plano, parte do back (segmento único), retomada depois da queda da sessão.
+- E1.2 (react-frontend): L3, o web do back acompanha o contrato novo do E1, E9 e EI_FL3.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -119,3 +120,5 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 16:05: E2.13 feita: merge da develop na F10a (53a868a) e correção 21c6c88: o estouro do SNO-001 era o rodapé (Rodape.tsx, links sem quebra a 200%), não o cabeçalho; flex-wrap; spec sem o Catálogo no menu (F6a). E2e 47 + 14 verdes. Push pela fila1018; review E2.14.
 - 2026-11-20 16:06: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-6.md 58275b80b112c8850c2de215d1a38531f345b03f5fcef86adfdc073be47609b6
 - 2026-11-20 16:06: E4.3 review da frase do S12 reprovado: A1 bloqueante (nenhum teste afirma o rótulo Sem sistema informado, sustentacao.tsx:388), A2 e A3 recomendados (comentário fora do lugar; tabela de reincidência com célula vazia). Volta única ao autor junto com o resultado do QA E4.4.
+- 2026-11-20 16:10: E1.1 L3 feito sem commit (te-lotes): E1, E9 e EI_FL3 em segmento único, contrato com segmentoPor todos e referenciaP85 única, regras, testes do server defasados desde o L1/L2 corrigidos, openapi regenerado; contratos 241 e metricas 1533. O web do back quebra no typecheck (estrategicas.tsx): E1.2. K-448 mesclado na develop do front (!56, aed2e8b). F10a aprovada no head 21c6c88 (E2.14; parecer em c3aa6035), na fila. Mapa real repetido à mão em testes do server: cartão K-461.
+- 2026-11-20 16:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-10.md b2fc2b4bdefa623dc46dacaf44749a315d6cbd2c8dfc58e045d7b6ee56710a23
