@@ -7,11 +7,13 @@ ux: docs/ux/metricas-tambem-disponiveis/02-especificacao.md
 adrs: [0003, 0007, 0011, 0016, 0020]
 agentes: [node-backend, react-frontend, qa-engineer, tech-lead]
 ---
+
 # Plano técnico: métricas "Também disponíveis" (pedido 011), viabilidade e desenho
 
 Estado: **vigente** desde 2026-10-14. O protótipo foi validado pelo usuário (ponto de compromisso), e a revisão de desenho do tech-lead (`docs/alinhamentos/2026-10-14-revisao-desenho-011.md`, K-078, "aprovado com ajustes") foi incorporada: ajustes A1 a A13 e decisões P-T3 a P-T6. Os cartões do back da fase 1 (B1 a B12) são os da ata, §3, sem mudança; este plano os resume em §5.
 
 **Decisões do usuário incorporadas** (2026-10-14, `docs/pedidos/011-metricas-tambem-disponiveis.md`; onde entraram: §8 d):
+
 - **D-8 = A** (T12), **D-5' = B** (O26), **D-6' = A** e **R-1 = A** (O24);
 - **D-1' = A** (E7, custo total do DSPD rateado; **revista pela D2 = A, 2026-10-17**: o E7 mostra a participação percentual pelas entregas, sem R$), **D-10 = A** (T10 sem prazo contratado, R-7 = P85 para quando houver contratos);
 - **R-2' = A** e **motivos de descarte = A** (O25);
@@ -20,12 +22,14 @@ Estado: **vigente** desde 2026-10-14. O protótipo foi validado pelo usuário (p
 - **T14 nova = A**, **Q-T14-1 = B**, **Q-T14-5 = D** e **Q-T14-6 = A** (T14).
 
 **Decisões do usuário de 2026-10-14 (21:15) e 2026-10-16** (pedido 011, "Decisões do usuário"; registradas no plano em 2026-10-16, K-104):
+
 - **P-1 = A** (2026-10-14 21:15): a R-2' vale em todas as métricas, como mudança de critério com data (T2.6) (O25, §2);
 - **O19-pct = B** (O19), **O20-destaque = A** (O20), **O25(b) = B** (O25), **T10-janela = A** (T10, já implementado);
 - **Q-a = 1 passagem**, **Q-b = conta (1 passagem)** (O26, §8 a) e **Q-E7-1 = pró-rata por dias corridos** (E7; **revista pela D2 = A, 2026-10-17**: sem custo, a conversão deixou de valer);
 - **R-1 = B** (E8 e T14; revê a D-4 = B e, com menos de 2 pessoas, a Q-T14-6 = A) e **R-2 = B** (`fato_transicao.usuario` removida, #88), as duas na ADR 0020 (item 9 e "Decisões do usuário").
 
 **Pendências que este plano não fecha:**
+
 - ~~**Q-T14-10**~~ **Decidida: B** (cadastro de membros por time; confirmada em 2026-10-17). Desenho em mock: ADR 0020, revisão 2, e `048-t14-mock.md` (pedido 048, 2026-10-28), que também abre a Q-T14-11 e a Q-T14-12.
 - **Emenda de C4 na ADR 0003 (A11):** dizer se C4 vale com a seção "Mais métricas" fechada, aberta ou nas duas, e com que limite. Depende do merge do PR #74 (orçamento móvel), que altera a mesma ADR; feita pelo architect logo depois. **Precisa estar escrita antes do B12**, que mede C4 nessas condições.
 - **ADR 0020** (proteção de pessoa no coletor, A10): `vigente` para a fase 2 desde 2026-10-14; a fase 3 depende da nova leitura do `security-engineer`.
@@ -33,6 +37,7 @@ Estado: **vigente** desde 2026-10-14. O protótipo foi validado pelo usuário (p
 Insumos: `01-cobertura.md`, `02-especificacao.md`, `04-decisoes.md` (UX); `data-model.md` §3, §7, §8 e §9; `features/metricas-complementares.md` (precedente das extensões de mock); ADR 0003 (orçamento); `packages/metricas/src` (módulos `core/` e `businessmap/`).
 
 **Conferência com a constituição:** o projeto não tem `docs/constituicao.md`. Conferido contra as regras invioláveis do `CLAUDE.md`: **conforme**. Detalhe:
+
 - **Pessoa:** nenhuma das 17 publica, filtra, ordena ou segmenta por pessoa. O26 e E8 recebem só inteiros calculados no coletor (§3, ADR 0020).
 - **Comparação entre times:** nenhuma lista nem ordena times. No T14, os outros times são um inteiro só, sem nome (Q-T14-6 = A, §9), oculto quando somar menos de 2 pessoas (R-1 = B).
 - **BM × AC:** as 17 são só BusinessMap. Nenhuma lê `BaseAC`. O gêmeo de sazonalidade na Sustentação (D-11) fica fora.
@@ -47,27 +52,28 @@ Insumos: `01-cobertura.md`, `02-especificacao.md`, `04-decisoes.md` (UX); `data-
 
 Os códigos provisórios do UX ficam **confirmados**, sem colisão: hoje o fluxo vai até O18, T9 e E5.
 
-| Código | Nome | Entra em `METRICA_IDS`? |
-|---|---|---|
-| O19 | Bloqueios por causa | sim |
-| O20 | Fluxo cumulativo | sim |
-| O21 | Fluxo reverso | sim |
-| O22 | Primeiro toque | sim |
-| O23 | Estoque parado dentro do WIP | **não**: é um bloco do O2 (U-2). O código existe só no catálogo web (`catalogo-metricas.ts`), apontando para `o2`, e o dado vem como campo novo de `ResultadoO2`. |
-| O24 | Ordem de chegada | sim |
-| O25 | Descarte | sim |
-| O26 | Passagens de mão | sim |
-| T10 | Tempo de terceiros | sim |
-| T11 | Sazonalidade da chegada | sim |
-| T12 | Qualidade da entrada por área | sim |
-| T13 | Dependências entre quadros | sim |
-| E6 | Datas do portfólio | sim |
-| E7 | Entregas por sistema | sim |
-| E8 | Concentração de conhecimento | sim |
-| E9 | Projetos aguardando início | sim |
-| T14 | Participação do meu time no projeto | sim (acrescentada em 2026-10-14, decisão "T14 nova = A"; desenho em §9) |
+| Código | Nome                                | Entra em `METRICA_IDS`?                                                                                                                                           |
+| ------ | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| O19    | Bloqueios por causa                 | sim                                                                                                                                                               |
+| O20    | Fluxo cumulativo                    | sim                                                                                                                                                               |
+| O21    | Fluxo reverso                       | sim                                                                                                                                                               |
+| O22    | Primeiro toque                      | sim                                                                                                                                                               |
+| O23    | Estoque parado dentro do WIP        | **não**: é um bloco do O2 (U-2). O código existe só no catálogo web (`catalogo-metricas.ts`), apontando para `o2`, e o dado vem como campo novo de `ResultadoO2`. |
+| O24    | Ordem de chegada                    | sim                                                                                                                                                               |
+| O25    | Descarte                            | sim                                                                                                                                                               |
+| O26    | Passagens de mão                    | sim                                                                                                                                                               |
+| T10    | Tempo de terceiros                  | sim                                                                                                                                                               |
+| T11    | Sazonalidade da chegada             | sim                                                                                                                                                               |
+| T12    | Qualidade da entrada por área       | sim                                                                                                                                                               |
+| T13    | Dependências entre quadros          | sim                                                                                                                                                               |
+| E6     | Datas do portfólio                  | sim                                                                                                                                                               |
+| E7     | Entregas por sistema                | sim                                                                                                                                                               |
+| E8     | Concentração de conhecimento        | sim                                                                                                                                                               |
+| E9     | Projetos aguardando início          | sim                                                                                                                                                               |
+| T14    | Participação do meu time no projeto | sim (acrescentada em 2026-10-14, decisão "T14 nova = A"; desenho em §9)                                                                                           |
 
 São **17 métricas e 16 ids novos** em `METRICA_IDS` (o O23 é bloco do O2 e não tem id): O19 a O26 sem o O23 (7), T10 a T14 (5) e E6 a E9 (4), inseridos na ordem do painel depois dos complementares de cada nível. Cada id entra no cartão do seu cálculo, nunca antes (B1 cria só os contratos), para não existir rota que devolva dado inventado. Isso gera o efeito em cascata já conhecido:
+
 - `SCHEMAS_RESULTADO`;
 - `ContratoMetricas`;
 - `APLICABILIDADE_FLUXO`;
@@ -84,6 +90,7 @@ Novas chaves em `ChaveSegmentacao`: `'motivo-bloqueio'`, `'fornecedor'` e `'mes-
 ## 2. As 17 métricas
 
 Legenda da coluna "Dado":
+
 - **existe**: está em `BaseBM` e em `dim_card`, `fato_transicao` ou `fato_bloqueio`.
 - **extensão**: dado novo que no mock fica fora de `BaseBM`, num mapa por id, seguindo o precedente das complementares (§4).
 - **real**: o que a coleta real precisa ter.
@@ -93,6 +100,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 **Forma da taxa (alinhada ao contrato implementado, B1).** Onde este plano escreve `taxa`, `{ k, n, taxa }` ou `pct`, a forma real é o `taxaSchema` de `contratos/comum`: uma união discriminada por `status`, `{ status: 'ok', k, n, pct }` (só com n ≥ 20) ou `{ status: 'insuficiente', k, n, minimo: 20 }` (n ≤ 19, sem `pct`). Assim o mínimo de 20 é garantido pelo tipo, e "k de n" permanece nos dois casos. Nos contratos abaixo, `taxa` significa esse schema inteiro, nunca um número solto.
 
 ### O19 Bloqueios por causa
+
 - **Fonte:** BM.
 - **Dado:** existe. `fato_bloqueio` (motivo, início, fim, `duracao_horas_uteis`) junto com o card, que dá os filtros.
 - **Cálculo:** módulo novo `businessmap/o19.ts`.
@@ -108,6 +116,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** soma e contagem são censo e saem sempre. P50/P85 e o percentual (sobre dias úteis bloqueados) só saem com 20 ou mais bloqueios no motivo.
 
 ### O20 Fluxo cumulativo
+
 - **Fonte:** BM.
 - **Dado:** existe. `fato_transicao` (canônica, `vw_transicao_canonica`) e `dim_coluna` (papel, ordem). O fim de vida do card é dado por `fimDeVidaAberta`.
 - **Cálculo:** módulo novo `businessmap/o20.ts`. É uma varredura única de eventos +1/−1 por (dia, faixa), a mesma técnica do remédio de C3 do O1 (ADR 0003). O ideal é **generalizar a varredura do O1** para "por coluna", memoizada por quadro no contexto, em vez de escrever outra.
@@ -121,6 +130,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** contagem diária (censo), sem estatística. Sem transição no período, o estado é vazio.
 
 ### O21 Fluxo reverso
+
 - **Fonte:** BM.
 - **Dado:** existe. `fato_transicao.direcao = 'retorno'`, origem e destino. O mock já gera retornos (`gerador.ts:423`).
 - **Cálculo:** módulo novo `businessmap/o21.ts`.
@@ -135,6 +145,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
   - par com × sem só quando **cada** grupo tem ≥ 20 no tipo; abaixo disso, o contrato indica qual grupo faltou (CA-6).
 
 ### O22 Primeiro toque
+
 - **Fonte:** BM.
 - **Dado:** **extração nova**: `dim_card.primeiro_toque_em timestamptz NULL`.
   - Definição **decidida (D-9', 2026-10-14; CA-43):** o primeiro **comentário humano** posterior a `criado_em`. Mudança de coluna e atribuição de responsável **não** contam. Comentário de conta de automação fica fora.
@@ -153,6 +164,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** percentis com ≥ 20 pedidos tocados no tipo, na janela.
 
 ### O23 Estoque parado dentro do WIP (bloco do O2)
+
 - **Fonte:** BM.
 - **Dado:** existe. `semMoverHaDiasUteis` já é calculado por item em `o2.ts`.
 - **Cálculo:** dentro de `o2.ts`, sem módulo novo.
@@ -164,6 +176,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** censo do WIP. A taxa só sai com n ≥ 20; abaixo, "k de n".
 
 ### O24 Ordem de chegada
+
 - **Fonte:** BM.
 - **Dado:** existe. `criado_em`, `iniciado_em`, `equipe`, `tipo` e `classe_servico`.
 - **Cálculo:** módulo novo `businessmap/o24.ts`.
@@ -177,6 +190,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** a taxa com ≥ 20 inícios; P50/P85 do custo com ≥ 20 ultrapassados no tipo.
 
 ### O25 Descarte
+
 - **Fonte:** BM.
 - **Regra decidida (R-2' = A, 2026-10-14; CA-26):** descartado é o card com estado nativo `discarded` do BusinessMap **e** o card excluído. O instante é o `discarded_at`; no excluído, o instante da exclusão ou, sem ele, a última revisão, **marcada como aproximada**. Motivo preenchido sem descarte nem exclusão vira **aviso de preenchimento**, listado à parte e **fora da taxa**.
 - **Motivos decididos (motivos de descarte = A; CA-44):** o domínio é o catálogo nativo `/discardReasons` (`reason_id`), com mudanças versionadas (T2.6). O `discard_comment` **nunca** entra (nem na allow-list do coletor). Até a integração ler o catálogo, `porMotivo = null`. Não se usa `ref_dominio` para motivo de descarte.
@@ -203,6 +217,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
   - fora isso, soma e contagem.
 
 ### O26 Passagens de mão
+
 - **Fonte:** BM.
 - **Dado:** **extração nova**: `dim_card.passagens smallint NULL`. É um inteiro, não é coluna de pessoa, e a API pode ler. Cálculo e proteção em §3 e na ADR 0020. Mock na fase 2, real na fase 3; as bordas Q-a e Q-b (§8 a) estão **decididas** (usuário, 2026-10-16): Q-a = 1 passagem por revisão em que o conjunto é substituído; Q-b = conta 1, comparando com o último conjunto não vazio.
 - **Cálculo:**
@@ -215,6 +230,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** histograma (contagem) sempre. Percentual e P85 por faixa com ≥ 20.
 
 ### T10 Tempo de terceiros
+
 - **Fonte:** BM.
 - **Dado:** existe. `fato_bloqueio` com `fornecedor` informado, **qualquer** motivo do domínio fechado (B:136). O critério é o campo, não o motivo (§8 c).
   - **Sem prazo contratado (D-10 = A, 2026-10-14; CA-36):** o T10 mostra só o praticado (P50/P85) por fornecedor, com a linha fixa "Prazo contratado não informado" na interface. Não há coluna de prazo nem status "dentro/acima".
@@ -229,6 +245,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** P50/P85 por fornecedor com ≥ 20 encerrados; abaixo, "— amostra insuficiente" e só contagem e soma.
 
 ### T11 Sazonalidade da chegada
+
 - **Fonte:** BM.
 - **Dado:** existe. `criado_em` (marco de entrada, T1.5), com `tipo`, `equipe`, `sistema` e `granularidade` para os filtros. Exige **24 meses** de histórico na base real: a carga histórica inicial do coletor precisa alcançar 24 meses mais o mês corrente.
 - **Cálculo:** módulo novo `businessmap/t11.ts`.
@@ -242,6 +259,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** contagem (censo), sem percentil. Com menos de 24 meses, `historicoCurto = true` e a nota da spec.
 
 ### T12 Qualidade da entrada por área
+
 - **Fonte:** BM.
 - **Dado:** existe. `area_solicitante`, `fato_bloqueio` ("Falta de informação no chamado") e `fato_transicao` (retorno do papel `compromisso` para `backlog`).
 - **Cálculo:** módulo novo `businessmap/t12.ts`.
@@ -253,6 +271,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** taxa por área com ≥ 20; abaixo, "k de n".
 
 ### T13 Dependências entre quadros
+
 - **Fonte:** BM.
 - **Dado:** **extração nova**.
   - Projeção `fato_vinculo (card_id, card_relacionado_id, tipo_vinculo, quadro_relacionado_id, outro_quadro boolean, criado_em, removido_em NULL)`, a partir de uma staging nova `stg_vinculo_relacao`.
@@ -273,6 +292,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
   - par só quando cada grupo tem ≥ 20 no tipo **e** na granularidade (CA-6).
 
 ### E6 Datas do portfólio
+
 - **Fonte:** BM.
 - **Dado:**
   - `data_acordada` existe em `dim_card`. No mock, porém, **só as stories** a recebem (`acordar()` é chamada em `finalizarStory`); os projetos não têm.
@@ -289,6 +309,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** taxa e P50/P85 com ≥ 20 projetos; abaixo, AmostraInsuficiente `lenta` com os pontos e "k de n".
 
 ### E7 Entregas por sistema
+
 - **Fonte:** BM.
 - **Dado:** existe. `sistema`, `tipo`, `concluido_em`, demanda sem subtarefa. Nada de horas apontadas.
 - **Sem R$ (D2 = A, usuário, 2026-10-17; CA-35, CA-13):** o E7 mostra a **participação percentual de cada sistema pelas entregas do período** (ex.: "Fluig: 23% das entregas"), sem valor em dinheiro. Nunca por área, equipe ou pessoa; horas apontadas não entram (briefing 7.1). Mudança de critério registrada com data (T2.6).
@@ -303,6 +324,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** participação com ≥ 20 entregas no total; por sistema, abaixo de 20 só "k de n".
 
 ### E8 Concentração de conhecimento
+
 - **Fonte:** BM.
 - **Dado:** **agregado novo**, calculado no coletor: `agg_conhecimento_sistema` (§3). A API não toca em pessoa.
 - **Cálculo:**
@@ -315,6 +337,7 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** censo de sistemas, sem percentil. O recorte precisa ter 5 ou mais sistemas.
 
 ### E9 Projetos aguardando início
+
 - **Fonte:** BM.
 - **Dado:** existe. Cards `granularidade = 'projeto'` com `iniciado_em = null`, não descartados e não arquivados (`descartado`, `arquivadoSemDesfecho`).
 - **Cálculo:** módulo novo `businessmap/e9.ts`.
@@ -326,7 +349,9 @@ Os contratos estão em alto nível; o detalhe zod é do `node-backend`. Todo res
 - **Mínimo:** censo dos abertos; a referência de percentil só com ≥ 20 concluídos.
 
 ### Aceites de contrato (política de mudança §5, ratificação do architect, 2026-10-15)
+
 Ratifico, junto com o tech-lead, os aceites de mudança incompatível do lote B2 a B10:
+
 - enum `indicadores[].metrica` do `VISAO_GERAL`: O19, T10, T12, E7, E9, O25, O21, O20, O24;
 - E7, `participacao` anulável;
 - contratos de E9 (`e9085e7`), O25, O21 e O24 (por tipo, regra 7), e O20 (`emProgresso` obrigatório).
@@ -387,6 +412,7 @@ flowchart LR
 ## 4. Mock: estrutura
 
 Segue o precedente das complementares sem mexer em `BaseBM`/`gerarBaseMock`. O hash `924448d4` (escala 0,2: `b2bfd4c0`) continua intacto.
+
 - Interface nova `ExtensaoTambemBM` em `businessmap/extensao.ts`. Os campos entram com as métricas que os usam:
   - fase 1 (B11): `entradasSazonais` (T11);
   - fase 2: `primeiroToque` (O22), `passagens` (O26), `vinculos` (T13), `datasProjeto` (E6), `conhecimentoSistema` (E8) e `equipeResponsavel` (T14).
@@ -402,29 +428,32 @@ Segue o precedente das complementares sem mexer em `BaseBM`/`gerarBaseMock`. O h
 Segue a divisão da ata de revisão (`docs/alinhamentos/2026-10-14-revisao-desenho-011.md`, §3 e §4). Os cartões B1 a B12, com os critérios de pronto comuns e os próprios, são **os da ata, sem mudança**; aqui fica o resumo e o que cada fase exige antes de começar.
 
 ### Fase 1: dado que já está em `BaseBM` e no mock (cartões B1 a B12)
+
 Sem coleta nova, sem migração e sem tocar em `gerarBaseMock`. Métricas: **O19, O20, O21, O23, O24, O25, T10 (sem prazo), T11, T12, E7 (sem R$) e E9**, ou seja, 11 métricas e 10 ids (o O23 é bloco do O2).
 
-| Cartão | Conteúdo (resumo; o critério de pronto é o da ata) |
-|---|---|
-| B1 | Contratos zod `strict` dos 10 resultados e de `ResultadoO2.parados`, com os ajustes de A2, A3, A1 e A9 (T10 sem prazo, O25 com aviso e `porMotivo` anulável, E7 com `custoPorDemanda` anulável (campo retirado pela D2 = A, 2026-10-17), `marcacoes` em toda série); chaves `'motivo-bloqueio'`, `'fornecedor'`, `'mes-do-ano'`; regra de lint de `responsaveis`/`usuario` (P-T6). Nenhum id em `METRICA_IDS`. |
-| B2 | O23 no O2, constante única mais `VersaoCriterio` v1 (A8). |
-| B3 | O19 e T10. |
-| B4 | T12. |
-| B5 | E7 sem R$ e E9. |
-| B6 | O25, com `descartado()` mantido na Q6 enquanto a P-1 estiver aberta. |
-| B7 | O21. |
-| B8 | Varredura por coluna (refatoração do O1). |
-| B9 | O20 sobre o B8. |
-| B10 | O24. |
-| B11 | `ExtensaoTambemBM` (só `entradasSazonais`), gerador lazy com hash próprio, e T11. |
-| B12 | Fechamento: C4 nas condições da emenda A11, rotas das 10 ids, `docs:check`, `openapi:verificar`, property test de pessoa nas 10 ids. |
+| Cartão | Conteúdo (resumo; o critério de pronto é o da ata)                                                                                                                                                                                                                                                                                                                                                             |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B1     | Contratos zod `strict` dos 10 resultados e de `ResultadoO2.parados`, com os ajustes de A2, A3, A1 e A9 (T10 sem prazo, O25 com aviso e `porMotivo` anulável, E7 com `custoPorDemanda` anulável (campo retirado pela D2 = A, 2026-10-17), `marcacoes` em toda série); chaves `'motivo-bloqueio'`, `'fornecedor'`, `'mes-do-ano'`; regra de lint de `responsaveis`/`usuario` (P-T6). Nenhum id em `METRICA_IDS`. |
+| B2     | O23 no O2, constante única mais `VersaoCriterio` v1 (A8).                                                                                                                                                                                                                                                                                                                                                      |
+| B3     | O19 e T10.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| B4     | T12.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| B5     | E7 sem R$ e E9.                                                                                                                                                                                                                                                                                                                                                                                                |
+| B6     | O25, com `descartado()` mantido na Q6 enquanto a P-1 estiver aberta.                                                                                                                                                                                                                                                                                                                                           |
+| B7     | O21.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| B8     | Varredura por coluna (refatoração do O1).                                                                                                                                                                                                                                                                                                                                                                      |
+| B9     | O20 sobre o B8.                                                                                                                                                                                                                                                                                                                                                                                                |
+| B10    | O24.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| B11    | `ExtensaoTambemBM` (só `entradasSazonais`), gerador lazy com hash próprio, e T11.                                                                                                                                                                                                                                                                                                                              |
+| B12    | Fechamento: C4 nas condições da emenda A11, rotas das 10 ids, `docs:check`, `openapi:verificar`, property test de pessoa nas 10 ids.                                                                                                                                                                                                                                                                           |
 
 Ordem: B1 primeiro (desbloqueia o front); depois B2 a B7, B10 e B11, em qualquer ordem; B8 antes de B9; B12 por último. Com um `node-backend` e um cartão por agente: B1 a B12 em sequência.
 
 **Pré-condição do B12:** a emenda de C4 na ADR 0003 (A11), feita pelo architect depois do merge do PR #74. Pendência registrada no topo deste plano.
 
 ### Fase 2: métricas de extração nova, primeiro em mock
+
 Começa depois do B12 e com a **ADR 0020 `vigente`**. Cada uma com o seu campo em `ExtensaoTambemBM` (§4):
+
 - **E6:** `datasProjeto` (D-7, CA-20), com a variante `lenta` abaixo de 20.
 - **T13:** `vinculos`, só `predecessor` com outro quadro e vigente em algum momento antes da entrega (D-14' = A, R-4 = sim; CA-40, CA-21), seletor story/frente (CA-8) e CA-6.
 - **O22:** `primeiroToque`, só o primeiro comentário humano (D-9', CA-43).
@@ -434,7 +463,9 @@ Começa depois do B12 e com a **ADR 0020 `vigente`**. Cada uma com o seu campo e
 - **E7 sem R$ (D2 = A, 2026-10-17):** participação percentual por entregas, sem custo. A versão anterior (custo total do DSPD como configuração versionada, rateio e custo por demanda, D-1' = A) foi revista e não será feita.
 
 ### Fase 3: coleta real e integração
+
 Depende do coletor real do BusinessMap (WS2) e da configuração da WS1.
+
 - Spike P-T1 no card real (§8 a e b): troca de responsável e vínculo geram revisão? Qual o instante? Como fica o card relacionado em quadro sem permissão? O campo "Time responsável" (nome, cardinalidade)? Com resultado negativo, O26, T13 ou T14 voltam ao usuário.
 - **Revisão de modelagem (architect + tech-lead) antes de qualquer migração:**
   - `dim_card`: `primeiro_toque_em`, `passagens`, `data_acordada_original`, `replanejamentos`, `equipe_responsavel` (também em `dim_card_versao`), e o instante e o motivo nativos de descarte (`discarded_at`, `reason_id`);
@@ -450,6 +481,7 @@ Depende do coletor real do BusinessMap (WS2) e da configuração da WS1.
 - **Fora da fila:** o prazo contratado do T10 (`ref_prazo_fornecedor`, R-7 = P85), só quando o usuário informar os contratos (D-10 = A).
 
 ### Divisão
+
 - `node-backend`: cartões B1 a B12, depois a fase 2; contratos primeiro, para desbloquear o front.
 - `react-frontend`: cartões, seção "Mais métricas" e bloco do O2, depois de K-074 e K-075 (prioridade = A), a partir dos tipos do B1.
 - `qa-engineer`: em paralelo, plano com borda 19/20 por métrica, CA-6 (cada grupo), CA-7 (BM × AC), CA-9/CA-10 (pessoa), CA-12 (T11 fora do período), CA-14 (nenhum novo em "Pede atenção"), lazy da seção e orçamento (C3 por id, C4 nas condições da emenda A11).
@@ -458,58 +490,59 @@ Depende do coletor real do BusinessMap (WS2) e da configuração da WS1.
 
 ## 6. Riscos de desempenho (ADR 0003)
 
-| Item | Risco | Métrica | Mitigação | Verificação |
-|---|---|---|---|---|
-| C3 (< 50 ms, inclusive a frio) | alto | O20 | Varredura +1/−1 por coluna, memoizada por quadro no contexto. O O20 é o O1 multiplicado pelas colunas; foi o O1 a frio (554 ms) que estourou na fase A. | `desempenho.test.ts` cobre os 16 ids novos (cada um no seu cartão), a frio e 20×, filtro padrão e período máximo; limite de CI de 150 ms |
-| C3 | médio | O24 | Conjunto ordenado por grupo, O(n log n). Proibido o O(n²) ingênuo sobre a base inteira. | idem |
-| C3 | médio | O21, O26, T13 | Reaproveitar ciclo e lead time memoizados do O3 e do T1 em vez de recalcular por card. | idem |
-| C1 (< 500 ms; medido entre 309 e 422) | médio | todas | `gerarExtensaoTambemMock` é lazy, fora de C1. Rebaseline da base para 24 meses (opção b do T11) quebraria C1. | `mock` C2 inalterado; teste de tempo próprio do novo gerador |
-| C4 (< 300 ms por painel; CI 900 ms) | médio | Operacional ganha 7 ids e o bloco do O23; Tático 5; Estratégico 4 | As novas só calculam com a seção "Mais métricas" aberta (lazy). A ADR 0003 define C4 como "todas as métricas do painel" e não diz o que vale com a seção fechada ou aberta: **emenda A11 pendente**, depois do merge do PR #74. | B12 mede C4 por painel nas duas condições da emenda, com o valor registrado; QA confere |
-| A3 (payload < 50 KB gzip) | baixo | O20 | 12 meses × até 9 faixas = cerca de 3,3 mil inteiros, bem abaixo do limite. E6 e E9 têm listas de dezenas. | medir no teste de rota |
-| M1/M2 (< 500 ms, sem full scan) | médio | O19, T10, T13, E9 | Índices novos: `fato_bloqueio (motivo, fim) WHERE fim IS NOT NULL`; `fato_vinculo (card_id)` e `(card_relacionado_id)`; `dim_card (granularidade, criado_em) WHERE iniciado_em IS NULL` para o E9. `EXPLAIN` registrado. | job `db` do CI |
-| S1 (partida a frio < 1,5 s) | baixo | todas | O contexto carrega 4 colunas a mais em `dim_card` e 2 tabelas pequenas (`fato_vinculo`, `agg_`). | medição do S1 no QA |
-| K1 (coleta BM < 15 min, limite de taxa) | **alto** | O22, T13 | Comentários e vínculos podem custar uma chamada por card (N+1). Buscar só nos cards alterados desde a marca d'água; parar os comentários depois de `primeiro_toque_em` preenchido; usar `expand`/inclusão no payload de cards, se a OpenAPI permitir (P-T1). Carga histórica de 24 meses (T11, E6) numa execução separada, fora da janela diária. | log K3 por entidade |
+| Item                                    | Risco    | Métrica                                                           | Mitigação                                                                                                                                                                                                                                                                                                                                         | Verificação                                                                                                                              |
+| --------------------------------------- | -------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| C3 (< 50 ms, inclusive a frio)          | alto     | O20                                                               | Varredura +1/−1 por coluna, memoizada por quadro no contexto. O O20 é o O1 multiplicado pelas colunas; foi o O1 a frio (554 ms) que estourou na fase A.                                                                                                                                                                                           | `desempenho.test.ts` cobre os 16 ids novos (cada um no seu cartão), a frio e 20×, filtro padrão e período máximo; limite de CI de 150 ms |
+| C3                                      | médio    | O24                                                               | Conjunto ordenado por grupo, O(n log n). Proibido o O(n²) ingênuo sobre a base inteira.                                                                                                                                                                                                                                                           | idem                                                                                                                                     |
+| C3                                      | médio    | O21, O26, T13                                                     | Reaproveitar ciclo e lead time memoizados do O3 e do T1 em vez de recalcular por card.                                                                                                                                                                                                                                                            | idem                                                                                                                                     |
+| C1 (< 500 ms; medido entre 309 e 422)   | médio    | todas                                                             | `gerarExtensaoTambemMock` é lazy, fora de C1. Rebaseline da base para 24 meses (opção b do T11) quebraria C1.                                                                                                                                                                                                                                     | `mock` C2 inalterado; teste de tempo próprio do novo gerador                                                                             |
+| C4 (< 300 ms por painel; CI 900 ms)     | médio    | Operacional ganha 7 ids e o bloco do O23; Tático 5; Estratégico 4 | As novas só calculam com a seção "Mais métricas" aberta (lazy). A ADR 0003 define C4 como "todas as métricas do painel" e não diz o que vale com a seção fechada ou aberta: **emenda A11 pendente**, depois do merge do PR #74.                                                                                                                   | B12 mede C4 por painel nas duas condições da emenda, com o valor registrado; QA confere                                                  |
+| A3 (payload < 50 KB gzip)               | baixo    | O20                                                               | 12 meses × até 9 faixas = cerca de 3,3 mil inteiros, bem abaixo do limite. E6 e E9 têm listas de dezenas.                                                                                                                                                                                                                                         | medir no teste de rota                                                                                                                   |
+| M1/M2 (< 500 ms, sem full scan)         | médio    | O19, T10, T13, E9                                                 | Índices novos: `fato_bloqueio (motivo, fim) WHERE fim IS NOT NULL`; `fato_vinculo (card_id)` e `(card_relacionado_id)`; `dim_card (granularidade, criado_em) WHERE iniciado_em IS NULL` para o E9. `EXPLAIN` registrado.                                                                                                                          | job `db` do CI                                                                                                                           |
+| S1 (partida a frio < 1,5 s)             | baixo    | todas                                                             | O contexto carrega 4 colunas a mais em `dim_card` e 2 tabelas pequenas (`fato_vinculo`, `agg_`).                                                                                                                                                                                                                                                  | medição do S1 no QA                                                                                                                      |
+| K1 (coleta BM < 15 min, limite de taxa) | **alto** | O22, T13                                                          | Comentários e vínculos podem custar uma chamada por card (N+1). Buscar só nos cards alterados desde a marca d'água; parar os comentários depois de `primeiro_toque_em` preenchido; usar `expand`/inclusão no payload de cards, se a OpenAPI permitir (P-T1). Carga histórica de 24 meses (T11, E6) numa execução separada, fora da janela diária. | log K3 por entidade                                                                                                                      |
 
 ## 7. Perguntas técnicas novas (não duplicam as D-n do 04)
 
-| # | Pergunta | Para | Recomendação |
-|---|---|---|---|
+| #    | Pergunta                                                                                                                                                                                                                                                                                                                                   | Para                                                              | Recomendação                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | P-T1 | A OpenAPI do BusinessMap expõe, no histórico do card (revisions ou equivalente), (a) a troca de responsável, (b) a mudança do campo de data acordada, (c) o instante de criação de comentário, (d) os vínculos predecessor/relacionado com o quadro do outro card e (e) a marca de evento automático? O briefing 3.1 proíbe assumir nomes. | spike do `node-backend` na OpenAPI do subdomínio, antes da fase 3 | **Respondida em parte pela OpenAPI pública (K-079, §8):** (a) sim, `CardRevision` traz `owner_user_id` e `co_owner_ids`; (b) `CardRevision` traz `custom_fields` (a confirmar no card real); (d) sim para o tipo (`predecessor`, `successor`, `relative`, `parent`, `child`), não para datas do vínculo e não para o quadro do outro card. (c) e (e) não verificados nesta rodada. O que resta é o spike no card real (§8 a e b). |
-| P-T2 | O SCD2 diário perde trocas de responsável no mesmo dia (A→B→A). Isso basta para o O26? | arquiteto + tech-lead (se mudar a leitura, vai ao usuário) | **Resolvida pelo §8 a:** a contagem usa as revisões, não o SCD2. Só volta se o spike mostrar que a troca de responsável não gera revisão. |
-| P-T3 | Mock do T11: série própria no ext (a) ou rebaseline da base para 24 meses (b)? E o mesmo para a distribuição de motivos do O19, se faltar amostra. | tech-lead | **Decidida (ata K-078): (a).** A base não muda; a divergência T11 × O7 no mock fica no teste e na nota de QA. No O19, se faltar amostra, o cartão mostra o que existe. |
-| P-T4 | Gerador separado (`gerarExtensaoTambemMock`) para manter o hash `fbddcf28`, ou incorporar ao gerador atual e atualizar o hash conscientemente? | tech-lead | **Decidida: separado**, com teste de hash próprio e de determinismo. |
-| P-T5 | No E8, guardar a faixa (1, 2, 3+) em vez do número exato de pessoas. | arquiteto + tech-lead | **Decidida: faixa**, para a fase 2 (ADR 0020). |
-| P-T6 | Divergência entre `data-model.md` §9.6 e `modelo.ts` (`responsaveis`/`usuario` nos tipos da biblioteca). | tech-lead | **Decidida: alinhar o documento ao código** (§3); regra de lint no B1; `data-model.md` §9, garantia 6, atualizado. |
+| P-T2 | O SCD2 diário perde trocas de responsável no mesmo dia (A→B→A). Isso basta para o O26?                                                                                                                                                                                                                                                     | arquiteto + tech-lead (se mudar a leitura, vai ao usuário)        | **Resolvida pelo §8 a:** a contagem usa as revisões, não o SCD2. Só volta se o spike mostrar que a troca de responsável não gera revisão.                                                                                                                                                                                                                                                                                         |
+| P-T3 | Mock do T11: série própria no ext (a) ou rebaseline da base para 24 meses (b)? E o mesmo para a distribuição de motivos do O19, se faltar amostra.                                                                                                                                                                                         | tech-lead                                                         | **Decidida (ata K-078): (a).** A base não muda; a divergência T11 × O7 no mock fica no teste e na nota de QA. No O19, se faltar amostra, o cartão mostra o que existe.                                                                                                                                                                                                                                                            |
+| P-T4 | Gerador separado (`gerarExtensaoTambemMock`) para manter o hash `fbddcf28`, ou incorporar ao gerador atual e atualizar o hash conscientemente?                                                                                                                                                                                             | tech-lead                                                         | **Decidida: separado**, com teste de hash próprio e de determinismo.                                                                                                                                                                                                                                                                                                                                                              |
+| P-T5 | No E8, guardar a faixa (1, 2, 3+) em vez do número exato de pessoas.                                                                                                                                                                                                                                                                       | arquiteto + tech-lead                                             | **Decidida: faixa**, para a fase 2 (ADR 0020).                                                                                                                                                                                                                                                                                                                                                                                    |
+| P-T6 | Divergência entre `data-model.md` §9.6 e `modelo.ts` (`responsaveis`/`usuario` nos tipos da biblioteca).                                                                                                                                                                                                                                   | tech-lead                                                         | **Decidida: alinhar o documento ao código** (§3); regra de lint no B1; `data-model.md` §9, garantia 6, atualizado.                                                                                                                                                                                                                                                                                                                |
 
 **Regras de negócio: situação em 2026-10-16.**
 
-| # | Métrica | Situação | Onde |
-|---|---|---|---|
-| **P-1** | O25 e as que usam `descartado` | **Decidida pelo usuário, A (2026-10-14 21:15):** a R-2' substitui a Q6 em todas as métricas, como mudança de critério com data (T2.6); só afeta `descartado.ts` na coleta real. | O25 (§2), saída (ii) |
-| O19-pct | O19 | Decidida, B (2026-10-16): percentual sobre dias úteis bloqueados; mínimo de 20 sobre o número de bloqueios da causa | O19 |
-| O20-destaque | O20 | Decidida, A (2026-10-16): destaque só nas faixas a partir do compromisso; o Backlog nunca é destaque | O20 |
-| O25(b) | O25 | Decidida, B (2026-10-16): entregue e depois excluído não é descarte | O25 |
-| T10-janela | T10 | Decidida, A (2026-10-16): percentis na janela móvel de 12 semanas; contagem no período (já implementado) | T10 |
-| R-1 (pessoa) | E8, T14 | Decidida, B (2026-10-16): E8 só contagem, sem nomes de sistema; T14 "outros times" oculto com menos de 2 pessoas | E8, §9, ADR 0020 item 9 |
-| R-2 (pessoa) | `fato_transicao` | Decidida, B (2026-10-16): `usuario` removida (#88) | ADR 0020 |
-| R-1 | O24 | Decidida, A | O24 |
-| R-2 → R-2' | O25 | Decidida, A (estado nativo e excluído; motivo sem descarte vira aviso) | O25 |
-| Motivos de descarte | O25 | Decidida, A (catálogo `/discardReasons`, `reason_id`; `discard_comment` nunca) | O25 |
-| R-3 | E7 | Resolvida pelos documentos: 4 naturezas do T3 (CA-23) | E7 |
-| R-4 | T13 | Decidida: sim (vigente em algum momento antes da entrega) | T13 |
-| R-5 | T10 | Resolvida pelos documentos: todo bloqueio com fornecedor informado | T10, §8 c |
-| R-6 | E9 | Resolvida pelos documentos: o card de projeto nasce com a aprovação (nota do marco no cartão) | E9 |
-| R-7 | T10 | Decidida com a D-10: P85 contra o prazo, só quando houver contratos | T10 |
-| Q-a, Q-b | O26 | Decididas (2026-10-16): Q-a = 1 passagem; Q-b = conta 1 | §8 a |
-| Q-E7-1 | E7 | Decidida (2026-10-16): pró-rata por dias corridos de cada vigência dentro do período. **Revista pela D2 = A (2026-10-17):** sem custo, não se aplica | E7 |
-| Cardinalidade de "Time responsável" | T14 | Aberta, a confirmar na integração (Q-T14-1 = B); vale a Q-T14-9 = A | §9 |
-| Q-T14-10 | T14 | **Nova, com o usuário:** quem conta nas "2 pessoas" da R-1 = B. Leitura adotada até a resposta: responsáveis distintos dos cards de "outros times". `pendente-usuario` | §9.5 |
+| #                                   | Métrica                        | Situação                                                                                                                                                                        | Onde                    |
+| ----------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| **P-1**                             | O25 e as que usam `descartado` | **Decidida pelo usuário, A (2026-10-14 21:15):** a R-2' substitui a Q6 em todas as métricas, como mudança de critério com data (T2.6); só afeta `descartado.ts` na coleta real. | O25 (§2), saída (ii)    |
+| O19-pct                             | O19                            | Decidida, B (2026-10-16): percentual sobre dias úteis bloqueados; mínimo de 20 sobre o número de bloqueios da causa                                                             | O19                     |
+| O20-destaque                        | O20                            | Decidida, A (2026-10-16): destaque só nas faixas a partir do compromisso; o Backlog nunca é destaque                                                                            | O20                     |
+| O25(b)                              | O25                            | Decidida, B (2026-10-16): entregue e depois excluído não é descarte                                                                                                             | O25                     |
+| T10-janela                          | T10                            | Decidida, A (2026-10-16): percentis na janela móvel de 12 semanas; contagem no período (já implementado)                                                                        | T10                     |
+| R-1 (pessoa)                        | E8, T14                        | Decidida, B (2026-10-16): E8 só contagem, sem nomes de sistema; T14 "outros times" oculto com menos de 2 pessoas                                                                | E8, §9, ADR 0020 item 9 |
+| R-2 (pessoa)                        | `fato_transicao`               | Decidida, B (2026-10-16): `usuario` removida (#88)                                                                                                                              | ADR 0020                |
+| R-1                                 | O24                            | Decidida, A                                                                                                                                                                     | O24                     |
+| R-2 → R-2'                          | O25                            | Decidida, A (estado nativo e excluído; motivo sem descarte vira aviso)                                                                                                          | O25                     |
+| Motivos de descarte                 | O25                            | Decidida, A (catálogo `/discardReasons`, `reason_id`; `discard_comment` nunca)                                                                                                  | O25                     |
+| R-3                                 | E7                             | Resolvida pelos documentos: 4 naturezas do T3 (CA-23)                                                                                                                           | E7                      |
+| R-4                                 | T13                            | Decidida: sim (vigente em algum momento antes da entrega)                                                                                                                       | T13                     |
+| R-5                                 | T10                            | Resolvida pelos documentos: todo bloqueio com fornecedor informado                                                                                                              | T10, §8 c               |
+| R-6                                 | E9                             | Resolvida pelos documentos: o card de projeto nasce com a aprovação (nota do marco no cartão)                                                                                   | E9                      |
+| R-7                                 | T10                            | Decidida com a D-10: P85 contra o prazo, só quando houver contratos                                                                                                             | T10                     |
+| Q-a, Q-b                            | O26                            | Decididas (2026-10-16): Q-a = 1 passagem; Q-b = conta 1                                                                                                                         | §8 a                    |
+| Q-E7-1                              | E7                             | Decidida (2026-10-16): pró-rata por dias corridos de cada vigência dentro do período. **Revista pela D2 = A (2026-10-17):** sem custo, não se aplica                            | E7                      |
+| Cardinalidade de "Time responsável" | T14                            | Aberta, a confirmar na integração (Q-T14-1 = B); vale a Q-T14-9 = A                                                                                                             | §9                      |
+| Q-T14-10                            | T14                            | **Nova, com o usuário:** quem conta nas "2 pessoas" da R-1 = B. Leitura adotada até a resposta: responsáveis distintos dos cards de "outros times". `pendente-usuario`          | §9.5                    |
 
 ## 8. Confirmações técnicas (cartão K-079, 2026-10-14)
 
 **Fonte:** a especificação OpenAPI pública da API v2 do BusinessMap, `https://demo.kanbanize.com/openapi/json` (2,2 MB), lida inteira em blocos de 100 mil caracteres por um resumidor automático, em 2026-10-14. É a mesma fonte e o mesmo limite de `docs/integracao/businessmap-api-configuracao.md` §0: o resumidor parafraseia; nomes de campo e enums são confiáveis, descrições longas não. Legenda igual à daquele documento: **[DOC]** consta na especificação; **[INF]** inferência, a confirmar; **não confirmado** quando a especificação não responde. A base de conhecimento (`knowledgebase.businessmap.io`) devolve 403 e não foi lida.
 
 ### a) Responsáveis nas revisões do card (O26, D-5' = B)
+
 - **Confirmado [DOC]:** o schema `CardRevision` (base de `CardRevisionCard` e `CardRevisionInitiative`, devolvidos por `GET /cards/{card_id}/revisions/{revision}`) traz `owner_user_id` ("The ID of the user assigned as the owner of the card") e `co_owner_ids` ("A list of user IDs assigned as co-owners of the card"), além de `column_id`, `custom_fields`, `linked_cards`, `revision`, `user_id` e `replaced_at`.
 - **Confirmado [DOC]:** `GET /cards/{card_id}/revisions` lista só `revision`, `user_id` (quem fez a alteração) e `replaced_at`. O conjunto de responsáveis exige o detalhe de cada revisão.
 - **Confirmado [DOC]:** não existe na OpenAPI um endpoint de histórico de eventos do card (procurado em todos os blocos; há histórico de quadro, tipo de card, campo customizado, usuário e outros, nenhum de card).
@@ -527,6 +560,7 @@ Depende do coletor real do BusinessMap (WS2) e da configuração da WS1.
   - **Q-b = conta 1:** saída e entrada em revisões diferentes, com o card sem responsável no meio (`{A} → {} → {B}`), é uma passagem. Ajuste no passo 2: `houveTroca` compara o conjunto atual com o **último conjunto não vazio** (a revisão com conjunto vazio não conta, e o estado de partida do passo 5 também é o último não vazio). O property test ganha o caso `{A} → {} → {B}` = 1 e `{A} → {} → {A}` = 0.
 
 ### b) Vínculos entre cards (spike P-T1 d, D-14' e R-4)
+
 - **Tipos expostos [DOC]:** `LinkedCardWithType.link_type` tem o enum `child`, `parent`, `relative`, `predecessor`, `successor`. As rotas são `GET /cards/{card_id}/linkedCards` (todos, com tipo), `/predecessors`, `/successors`, `/relatives`, `/parents` e `/children`. Na listagem, `expand=linked_cards` ("A list of cards linked to the card, along with their relationship type").
 - **Há vínculo de dependência:** `predecessor`/`successor`. **O T13 tem fonte.**
 - **Datas do vínculo [DOC, por ausência]:** `LinkedCard` só tem `position`; `LinkedCardWithType` tem `card_id`, `link_type` e `position`. **Não há data de criação nem de remoção do vínculo**, e não há histórico de eventos do card (item a).
@@ -538,33 +572,36 @@ Depende do coletor real do BusinessMap (WS2) e da configuração da WS1.
 - **Custo (K1):** com `expand=linked_cards` na listagem, o estado atual não custa chamada a mais; as datas vêm do mesmo detalhe de revisão do item a.
 
 ### c) T10 e O25 alinhados aos documentos
+
 - **T10, motivo:** o filtro "só Aguardando fornecedor" não tem base. O domínio fechado de motivos (B:136) tem sete valores, entre eles "Aguardando fornecedor" e "Aguardando licença ou contrato", e nenhum documento amarra a métrica a um motivo. A métrica depende do campo `fornecedor` (B:126; P:344). Vale a R-5 como resolvida em `04-decisoes.md`, seção D: entra todo bloqueio encerrado com fornecedor informado, de qualquer motivo do domínio. Corrigido no T10 (§2). Ressalva da própria R-5: a leitura do campo como critério pode ser contestada pelo usuário na validação.
 - **O25, "Criado por engano":** não existe em nenhum documento (04-decisoes, R-2). Os domínios fechados do briefing (B:135-139) são motivo de bloqueio, fase de detecção, causa raiz e origem da demanda; **não há domínio de motivo de descarte**. O valor sai do O25 (§2), e o card excluído entra no descarte com motivo `null` (P:564).
 - **O25, motivo e instante (respondidas pelo usuário em 2026-10-14):** o domínio é o catálogo nativo `GET /discardReasons` (`reason_id`), versionado (motivos = A), e o instante é o `discarded_at` do estado nativo `discarded` (R-2' = A), distinto de `archived_at`. `discard_comment` é texto livre e nunca entra na allow-list. Até a integração ler o catálogo, o O25 publica taxa e tempo consumido, e `porMotivo = null` (CA-44). Ficou a P-1 (alcance da R-2' sobre a Q6, §7).
 
 ### d) Decisões do usuário incorporadas
-| Decisão | Onde entrou |
-|---|---|
-| D-8 = A | T12 (§2), B4 |
-| D-5' = B | O26 (§2), §3 e item a acima, com as bordas Q-a e Q-b |
-| D-6' = A (por equipe, classe Padrão, mesmo tipo) | O24 (§2): grupo `equipe-tipo-padrao`, B10 |
-| R-1 = A | O24 (§2): custo da ultrapassagem e texto do cartão |
-| D-1' = A (revista pela D2 = A, 2026-10-17) | E7 (§2): era custo total do DSPD rateado; hoje só participação percentual por entregas, sem R$ (CA-35) |
-| D-4 = B | E8 (§2): revista pela R-1 = B (2026-10-16); o E8 não nomeia sistemas |
-| R-1 = B, R-2 = B (2026-10-16) | E8 (§2), §3, §9.3 e ADR 0020 (item 9 e "Decisões do usuário") |
-| P-1 = A, O19-pct = B, O20-destaque = A, O25(b) = B, T10-janela = A, Q-a, Q-b, Q-E7-1 | §2 de cada métrica e §7 |
-| D-9' (só comentário humano) | O22 (§2) e §3 (CA-43); sem `stg_revision` |
-| D-10 = A (e R-7 = P85 para depois) | T10 (§2): sem prazo nem status (CA-36), B3 |
-| R-2' = A | O25 (§2), CA-26, B6; P-1 aberta |
-| Motivos de descarte = A | O25 (§2) e item c, CA-44 |
-| D-14' = A e R-4 = sim | T13 (§2) e item b, CA-40, CA-21 |
-| T14 nova = A, Q-T14-1 = B, Q-T14-5 = D, Q-T14-6 = A | §9 |
+
+| Decisão                                                                              | Onde entrou                                                                                            |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| D-8 = A                                                                              | T12 (§2), B4                                                                                           |
+| D-5' = B                                                                             | O26 (§2), §3 e item a acima, com as bordas Q-a e Q-b                                                   |
+| D-6' = A (por equipe, classe Padrão, mesmo tipo)                                     | O24 (§2): grupo `equipe-tipo-padrao`, B10                                                              |
+| R-1 = A                                                                              | O24 (§2): custo da ultrapassagem e texto do cartão                                                     |
+| D-1' = A (revista pela D2 = A, 2026-10-17)                                           | E7 (§2): era custo total do DSPD rateado; hoje só participação percentual por entregas, sem R$ (CA-35) |
+| D-4 = B                                                                              | E8 (§2): revista pela R-1 = B (2026-10-16); o E8 não nomeia sistemas                                   |
+| R-1 = B, R-2 = B (2026-10-16)                                                        | E8 (§2), §3, §9.3 e ADR 0020 (item 9 e "Decisões do usuário")                                          |
+| P-1 = A, O19-pct = B, O20-destaque = A, O25(b) = B, T10-janela = A, Q-a, Q-b, Q-E7-1 | §2 de cada métrica e §7                                                                                |
+| D-9' (só comentário humano)                                                          | O22 (§2) e §3 (CA-43); sem `stg_revision`                                                              |
+| D-10 = A (e R-7 = P85 para depois)                                                   | T10 (§2): sem prazo nem status (CA-36), B3                                                             |
+| R-2' = A                                                                             | O25 (§2), CA-26, B6; P-1 aberta                                                                        |
+| Motivos de descarte = A                                                              | O25 (§2) e item c, CA-44                                                                               |
+| D-14' = A e R-4 = sim                                                                | T13 (§2) e item b, CA-40, CA-21                                                                        |
+| T14 nova = A, Q-T14-1 = B, Q-T14-5 = D, Q-T14-6 = A                                  | §9                                                                                                     |
 
 ## 9. T14 Participação do meu time no projeto (cartão K-078, 2026-10-14)
 
 Decisão do usuário ("T14 nova = A", pedido 011): métrica nova do Tático, separada do T13. Mede, de um projeto, a fração dos cards com o meu time no campo de time responsável. Os outros times são sempre somados em "outros times", sem lista e sem ordem. Motivo: o time é cobrado por entregas de projetos em que atua pouco. A especificação de tela é do `ux-designer`, em paralelo; aqui ficam só a fonte, o cálculo, o contrato em alto nível e as perguntas.
 
 **Conferência com as regras invioláveis:**
+
 - **Comparação entre times:** a resposta tem só "meu time", "outros times" (um número) e "sem time informado". Não traz o nome, a quantidade nem a ordem dos outros times. O zod é `strict`, e um teste falha se aparecer qualquer equipe além da filtrada. Com um único outro time, "outros times" é publicado mesmo assim (Q-T14-6 = A): o usuário registrou que participação de cards no projeto não é comparação de desempenho entre times (7.1). **Exceção de pessoa (R-1 = B, 2026-10-16):** quando "outros times" somar menos de 2 pessoas, o número fica oculto e o projeto mostra só "meu time: k de n" (§9.3, item 6). Por isso o T14 nunca traz tempo, vazão nem ranking de times, e a frase "nenhum time é identificado" não é usada.
 - **Pessoa:** não lê `responsaveis` nem `usuario`. "Time" é unidade organizacional (valor do campo "Time responsável"), não pessoa.
 - **BM × AC:** só BusinessMap. A `equipe` do Acelerato (`dim_chamado.equipe`, SSSC) é outro domínio e não entra.
@@ -572,31 +609,35 @@ Decisão do usuário ("T14 nova = A", pedido 011): métrica nova do Tático, sep
 - **Biblioteca:** `taxa`, `publicavel` e `MINIMO_AMOSTRA` de `core/estatistica`, e `projetoId` de `businessmap/indice.ts`.
 
 ### 9.1 De onde vem o "time responsável": **decidido, campo customizado (Q-T14-1 = B)**
+
 **Decisão do usuário (2026-10-14):** a fonte é o campo customizado do card, nome provisório "Time responsável". O nome exato e a cardinalidade (escolha única ou múltipla) se confirmam na integração com o BusinessMap (spike da fase 3, itens 1 a 3 abaixo). Até lá vale a Q-T14-9 = A, que funciona nos dois casos. Consequência: o T14 sai da fase 1; entra na **fase 2** em mock (extensão `equipeResponsavel`) e na **fase 3** na coleta real. A recomendação técnica anterior, (a), não foi adotada; a tabela abaixo fica como registro da análise.
 
 Contexto da análise (antes da decisão). Nenhum documento define um campo "time responsável":
+
 - O briefing não o lista entre os campos customizados exigidos (B:121-134) nem no modelo analítico (B:142).
 - A API do BusinessMap não tem campo nativo de equipe no card. Os campos de card em `businessmap-api-configuracao.md` §4.2 são `board_id`, `workflow_id`, `lane_id`, `column_id`, `owner_user_id` e `co_owner_ids`, mais os customizados (§4.6).
 
 Candidatos, do que já existe ao que falta:
 
-| Fonte | Já existe? | Situação |
-|---|---|---|
+| Fonte                                                                                                             | Já existe?                                                                                                                           | Situação                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **(a) `dim_card.equipe`, vinda do quadro do card** pela configuração `ref_quadro.equipe` (data-model §3.3 e §3.4) | **Sim**, no modelo, no mock (`DimCard.equipe`, `modelo.ts:38`) e no filtro de equipe de todas as métricas do fluxo (`FILTROS_FLUXO`) | A hierarquia do briefing põe a story no quadro do time e a frente no quadro do coordenador (B:41). Por isso o quadro identifica o time. A equipe **não vem da API**: é configuração humana da WS1 (`businessmap-api-configuracao.md` §5, linha `ref_quadro`). Sem coleta nova. |
-| (b) Campo customizado de equipe ou time responsável no card | Não está no catálogo 4.4 nem em `ref_dominio` | Se existir nos quadros reais, o valor já chega em `stg_card.payload` pelo `expand=custom_fields` (§4.6). Falta mapear o `field_id`, criar o domínio `equipe_responsavel` em `ref_dominio` e criar a coluna `dim_card.equipe_responsavel`. É extração nova. |
-| (c) Raia (`lane_id`) | No payload, mas não é projetada | Só valeria se os quadros de coordenação separassem os times por raia. Não há indício disso nos documentos. |
-| (d) Responsáveis do card | Existe (`responsaveis`) | **Recusada:** derivaria o time de pessoa, contra a regra de pessoa (§3). |
+| (b) Campo customizado de equipe ou time responsável no card                                                       | Não está no catálogo 4.4 nem em `ref_dominio`                                                                                        | Se existir nos quadros reais, o valor já chega em `stg_card.payload` pelo `expand=custom_fields` (§4.6). Falta mapear o `field_id`, criar o domínio `equipe_responsavel` em `ref_dominio` e criar a coluna `dim_card.equipe_responsavel`. É extração nova.                     |
+| (c) Raia (`lane_id`)                                                                                              | No payload, mas não é projetada                                                                                                      | Só valeria se os quadros de coordenação separassem os times por raia. Não há indício disso nos documentos.                                                                                                                                                                     |
+| (d) Responsáveis do card                                                                                          | Existe (`responsaveis`)                                                                                                              | **Recusada:** derivaria o time de pessoa, contra a regra de pessoa (§3).                                                                                                                                                                                                       |
 
 **Situação da coleta:** o coletor real do BusinessMap ainda não existe. Há gravação de staging em `server/src/modulos/businessmap/staging.ts`, mas não há cliente nem projetor real. Nada está "na staging" com dado real. No mock, (a) já existe: projeto em `Portfólio`, frente com a equipe do sistema em 90% dos casos (`gerador.ts:602`) e story com a equipe da frente (`gerador.ts:657`).
 
 A recomendação técnica era (a). O usuário escolheu (b) (Q-T14-1 = B), e é o que vale. O campo "Time responsável" passa a ser campo que a métrica exige, com o T14 como métrica que depende dele (B:140).
 
 **O que o spike no card real precisa ver** (`node-backend`, fase 3, com o swagger da conta, mesmo roteiro do §8):
+
 1. `GET /customFields`: o `field_id` e o nome exato do campo "Time responsável", o tipo (lista única ou múltipla), os `allowedValues` e em quais quadros é usado.
 2. Os valores do campo batem com as equipes de `ConfigBM.equipes` (e `ref_quadro.equipe`)? Se não baterem, o mapeamento valor → equipe vira configuração (`ref_dominio` `equipe_responsavel`), sem inferência.
 3. Uma story cujo valor do campo mudou: a revisão registra o valor anterior (`CardRevision.custom_fields`, [DOC])? Necessário para a Q-T14-8 (time na entrega).
 
 ### 9.2 Como associar card e projeto
+
 - Pela hierarquia pai e filho: projeto → frente → story (B:41; `stg_vinculo` → `dim_card.card_pai`). O índice já resolve isso: `MarcosCard.projetoId = raiz(card, 'projeto')` (`indice.ts:174`), subindo até 4 níveis. O T14 reaproveita esse campo e não refaz a subida.
 - O próprio card de projeto (quadro da gerência, equipe `Portfólio`) **não** é contado.
 - Ficam fora:
@@ -607,7 +648,9 @@ A recomendação técnica era (a). O usuário escolheu (b) (Q-T14-1 = B), e é o
 - **População e janela** (suposições Q-T14-3 e Q-T14-4): entram os cards não descartados (abertos e entregues), do projeto inteiro; o período escolhe quais projetos aparecem. "Descartado" aqui usa `descartado()`, e por isso segue a resposta à **P-1** (§7) sem mudança neste módulo.
 
 ### 9.3 Cálculo pela biblioteca compartilhada
+
 Módulo novo `businessmap/t14.ts`, só função pura sobre `ContextoBM`:
+
 1. "Meu time" = o valor do filtro `equipe`, quando **exatamente uma** equipe está selecionada. Com "Todas" **ou com mais de uma equipe** no filtro, o resultado é o estado `semEquipe` e nenhum valor é calculado (CA-28), nunca uma tabela de equipes.
 2. **O filtro `equipe` não recorta a população**, ao contrário das outras métricas: recortar apagaria os "outros times". Para o T14, o filtro só diz qual equipe é "meu time". Os filtros `sistema` e `periodo` continuam valendo; `tipo` não se aplica (o recorte vem do projeto). Em `FILTROS_FLUXO`: `T14: ['equipe', 'sistema', 'periodo']`, e o comportamento diferente da equipe vai documentado em `REGRAS_METRICA`.
 3. **Projetos listados (Q-T14-5 = D, decidida):** a união de (i) os projetos ligados a um sistema do meu time (`ConfigBM.equipes[].sistemas`), **inclusive com 0% de atuação**, e (ii) qualquer projeto com pelo menos 1 card do meu time.
@@ -633,6 +676,7 @@ Não há campo com nome de outra equipe nem número de pessoas. O schema é `str
 **Mock (fase 2):** extensão `equipeResponsavel: Record<card_id, string | null>` em `ExtensaoTambemBM` (§4), partindo da equipe da frente ou da story na base, com cerca de 15% dos cards de outro time e 5% sem valor, e ao menos um projeto ligado a um sistema do meu time com 0 cards dele (Q-T14-5 = D). Para a R-1 = B, a extensão gera também, **sem pessoas**, o booleano `outrosPublicavel` por `(projetoId, equipe, granularidade)`, com ao menos um projeto em que ele é falso e o projeto tem cards de outro time. Ressalva para o QA: no mock, "story" e "frente" diferem pouco; medir quantos projetos passam de 20 cards com time informado na granularidade frente.
 
 **Testes obrigatórios:**
+
 - Borda 19/20 do `n` (com time informado), inclusive um projeto com `total ≥ 20` e `n < 20`.
 - Filtro "Todas" e filtro com duas equipes levam a `semEquipe` (CA-28).
 - O property test garante que nenhuma string de equipe diferente da filtrada aparece na saída.
@@ -645,6 +689,7 @@ Não há campo com nome de outra equipe nem número de pessoas. O schema é `str
 **Desempenho (ADR 0003, C3):** uma passada linear sobre `marcos`, agrupando por `projetoId`. Custo O(n), sem risco.
 
 ### 9.4 Ordem no plano de implementação
+
 - **Fonte decidida, campo customizado (Q-T14-1 = B):** o T14 **não** está na fase 1. Entra na **fase 2** em mock (extensão `equipeResponsavel`, §5) e na **fase 3** na coleta real, que precisa de:
   - a migração de `dim_card.equipe_responsavel`, também em `dim_card_versao` para a Q-T14-8 (com campo múltiplo, o tipo da coluna é decidido na revisão de modelagem, depois do spike);
   - o domínio `equipe_responsavel` em `ref_dominio`;
@@ -653,24 +698,26 @@ Não há campo com nome de outra equipe nem número de pessoas. O schema é `str
 - O T14 entra em `METRICA_IDS` depois do T13. As suposições Q-T14-2, 3, 4, 7, 8, 9 e 10 e a cardinalidade do campo ficam como `pendencias` com `status: 'pendente-usuario'` em `REGRAS_METRICA`; as decididas (Q-T14-1, 5 e 6) não entram.
 
 ### 9.5 Perguntas de regra do T14: situação
+
 A coluna "Recomendação" é a da análise original; a coluna "Situação" é a que vale.
 
-| # | Pergunta | Opções | Recomendação | Situação |
-|---|---|---|---|---|
-| Q-T14-1 | O que é o "time responsável" de um card? | A: a equipe dona do quadro em que o card está (já existe, é o filtro "equipe" dos painéis); B: um campo customizado do card (diga o nome; não está no briefing); C: outro (raia ou quadro compartilhado) | A | **Decidida: B** (campo "Time responsável", nome e cardinalidade a confirmar na integração) |
-| Q-T14-2 | Que nível de card é contado? | A: story; B: frente; C: as duas, com seletor, uma de cada vez | C, com story como padrão | Suposição registrada no pedido (story padrão, seletor para frente); `pendente-usuario` |
-| Q-T14-3 | Que cards do projeto entram? | A: todos os não descartados (abertos e entregues); B: só os entregues; C: todos, inclusive os descartados | A | Suposição registrada (não descartados); `pendente-usuario`. "Descartado" segue a P-1 |
-| Q-T14-4 | A métrica olha o projeto inteiro ou só a janela do período? | A: o projeto inteiro (censo desde a criação), com o período escolhendo quais projetos aparecem; B: só os cards criados ou entregues dentro do período | A | Suposição registrada (projeto inteiro); `pendente-usuario` |
-| Q-T14-5 | Que projetos aparecem para "meu time"? | A: os que têm ao menos 1 card do meu time; B: os ligados a um sistema do meu time (`ConfigBM.equipes[].sistemas`); C: todos os projetos ativos ou concluídos no período | B ∪ A | **Decidida: D** (B ∪ A: ligados a sistema do meu time, inclusive com 0%, mais os com ≥ 1 card do meu time) |
-| Q-T14-6 | Quando o projeto tem só um outro time, "outros times" o identifica. Publicar mesmo assim? | A: publicar; a regra proíbe comparar, e aqui não se compara desempenho, só a fatia de cards; B: juntar "outros" e "sem time" nesse caso; C: não publicar "outros", só "meu time: k de n" | A | **Decidida: A**, sem a frase "nenhum time é identificado" (seria falsa com um único outro time). Sem nome, tempo, vazão nem ranking. **Revista em parte pela R-1 = B (2026-10-16):** com menos de 2 pessoas, "outros times" fica oculto e sai só "meu time: k de n" (a opção C, só nesse caso) |
-| Q-T14-10 | Na R-1 = B, quem conta nas "2 pessoas" de "outros times"? (Não há cadastro de membros de time no sistema.) | A: os responsáveis distintos dos cards contados em "outros times" no projeto e na granularidade; B: os membros dos outros times, por cadastro novo; C: outro | A | **Decidida: B, confirmada em 2026-10-17** (cadastro de membros por time, na configuração, fora do `dspd_api`; gatilho de segurança). No mock (pedido 048, K-112): cadastro simulado (`sim-NNN`, sem nome nem e-mail) calcula o booleano `outrosPublicavel`; desenho na ADR 0020, revisão 2, e em `048-t14-mock.md`. Subpergunta aberta, **Q-T14-11** (quais membros contam: os das equipes com card no projeto, suposição atual, ou os de todos os outros times), `pendente-usuario` |
-| Q-T14-12 | (T14-ordem, parecer 011 A1) Em que ordem ficam os projetos com "outros times" oculto, já que o `total` deles deixa de sair (K-130)? | A: pelo `total`, como os demais; B: depois dos visíveis, por código; C: misturados, por código | B | Suposição B até a resposta; `pendente-usuario` |
-| Q-T14-7 | E o card sem time responsável? (Com a fonte A, só acontece com quadro sem equipe em `ref_quadro`. Com a fonte B, quando o campo está vazio.) | A: conta no `n` como "sem time informado", à parte; B: fica fora do `n`; C: conta em "outros times" | A | Suposição A, na forma da spec (CA-33): conta no total e em "Sem time informado", **fora do denominador** do percentual; `pendente-usuario` |
-| Q-T14-8 | E o card que mudou de time (de quadro ou de valor do campo)? | A: vale o time atual; B: vale o time na entrega (para o aberto, o atual); C: conta para todos os times por que passou | B | Suposição registrada (time na entrega); `pendente-usuario`. Exige o histórico do campo (spike §9.1, item 3) |
-| Q-T14-9 | E o card com mais de um time? (Só existe com a fonte B e campo de múltipla escolha.) | A: conta como do meu time se eu estiver entre eles; B: divide igualmente entre os times; C: fica em "sem time" | A | Vale A até confirmar a cardinalidade (pedido, Q-T14-1 = B); `outrosTimes` conta o card só se o meu time não estiver entre os marcados |
+| #        | Pergunta                                                                                                                                     | Opções                                                                                                                                                                                                   | Recomendação             | Situação                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Q-T14-1  | O que é o "time responsável" de um card?                                                                                                     | A: a equipe dona do quadro em que o card está (já existe, é o filtro "equipe" dos painéis); B: um campo customizado do card (diga o nome; não está no briefing); C: outro (raia ou quadro compartilhado) | A                        | **Decidida: B** (campo "Time responsável", nome e cardinalidade a confirmar na integração)                                                                                                                                                                                                                                                                                                                                                                                           |
+| Q-T14-2  | Que nível de card é contado?                                                                                                                 | A: story; B: frente; C: as duas, com seletor, uma de cada vez                                                                                                                                            | C, com story como padrão | Suposição registrada no pedido (story padrão, seletor para frente); `pendente-usuario`                                                                                                                                                                                                                                                                                                                                                                                               |
+| Q-T14-3  | Que cards do projeto entram?                                                                                                                 | A: todos os não descartados (abertos e entregues); B: só os entregues; C: todos, inclusive os descartados                                                                                                | A                        | Suposição registrada (não descartados); `pendente-usuario`. "Descartado" segue a P-1                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Q-T14-4  | A métrica olha o projeto inteiro ou só a janela do período?                                                                                  | A: o projeto inteiro (censo desde a criação), com o período escolhendo quais projetos aparecem; B: só os cards criados ou entregues dentro do período                                                    | A                        | Suposição registrada (projeto inteiro); `pendente-usuario`                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Q-T14-5  | Que projetos aparecem para "meu time"?                                                                                                       | A: os que têm ao menos 1 card do meu time; B: os ligados a um sistema do meu time (`ConfigBM.equipes[].sistemas`); C: todos os projetos ativos ou concluídos no período                                  | B ∪ A                    | **Decidida: D** (B ∪ A: ligados a sistema do meu time, inclusive com 0%, mais os com ≥ 1 card do meu time)                                                                                                                                                                                                                                                                                                                                                                           |
+| Q-T14-6  | Quando o projeto tem só um outro time, "outros times" o identifica. Publicar mesmo assim?                                                    | A: publicar; a regra proíbe comparar, e aqui não se compara desempenho, só a fatia de cards; B: juntar "outros" e "sem time" nesse caso; C: não publicar "outros", só "meu time: k de n"                 | A                        | **Decidida: A**, sem a frase "nenhum time é identificado" (seria falsa com um único outro time). Sem nome, tempo, vazão nem ranking. **Revista em parte pela R-1 = B (2026-10-16):** com menos de 2 pessoas, "outros times" fica oculto e sai só "meu time: k de n" (a opção C, só nesse caso)                                                                                                                                                                                       |
+| Q-T14-10 | Na R-1 = B, quem conta nas "2 pessoas" de "outros times"? (Não há cadastro de membros de time no sistema.)                                   | A: os responsáveis distintos dos cards contados em "outros times" no projeto e na granularidade; B: os membros dos outros times, por cadastro novo; C: outro                                             | A                        | **Decidida: B, confirmada em 2026-10-17** (cadastro de membros por time, na configuração, fora do `dspd_api`; gatilho de segurança). No mock (pedido 048, K-112): cadastro simulado (`sim-NNN`, sem nome nem e-mail) calcula o booleano `outrosPublicavel`; desenho na ADR 0020, revisão 2, e em `048-t14-mock.md`. Subpergunta aberta, **Q-T14-11** (quais membros contam: os das equipes com card no projeto, suposição atual, ou os de todos os outros times), `pendente-usuario` |
+| Q-T14-12 | (T14-ordem, parecer 011 A1) Em que ordem ficam os projetos com "outros times" oculto, já que o `total` deles deixa de sair (K-130)?          | A: pelo `total`, como os demais; B: depois dos visíveis, por código; C: misturados, por código                                                                                                           | B                        | Suposição B até a resposta; `pendente-usuario`                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Q-T14-7  | E o card sem time responsável? (Com a fonte A, só acontece com quadro sem equipe em `ref_quadro`. Com a fonte B, quando o campo está vazio.) | A: conta no `n` como "sem time informado", à parte; B: fica fora do `n`; C: conta em "outros times"                                                                                                      | A                        | Suposição A, na forma da spec (CA-33): conta no total e em "Sem time informado", **fora do denominador** do percentual; `pendente-usuario`                                                                                                                                                                                                                                                                                                                                           |
+| Q-T14-8  | E o card que mudou de time (de quadro ou de valor do campo)?                                                                                 | A: vale o time atual; B: vale o time na entrega (para o aberto, o atual); C: conta para todos os times por que passou                                                                                    | B                        | Suposição registrada (time na entrega); `pendente-usuario`. Exige o histórico do campo (spike §9.1, item 3)                                                                                                                                                                                                                                                                                                                                                                          |
+| Q-T14-9  | E o card com mais de um time? (Só existe com a fonte B e campo de múltipla escolha.)                                                         | A: conta como do meu time se eu estiver entre eles; B: divide igualmente entre os times; C: fica em "sem time"                                                                                           | A                        | Vale A até confirmar a cardinalidade (pedido, Q-T14-1 = B); `outrosTimes` conta o card só se o meu time não estiver entre os marcados                                                                                                                                                                                                                                                                                                                                                |
 
 ## Histórico do plano
 
+- 2026-11-20 (K-104, conferência E2.416): a pendência "CAs da especificação da R-1 = B" está obsoleta, porque já estão em `docs/ux/metricas-tambem-disponiveis/02-especificacao.md` (CA-46 do E8 sem nomear sistema, CA-18 e CA-25 revogados, CA-42 e CA-45 da T14 com "outros times" oculto) e a ADR 0020 tem o item 9; nenhum CA novo.
 - 2026-10-16 (K-104): decisões do usuário de 2026-10-16 (R-1 = B, R-2 = B, O19-pct = B, O20-destaque = A, O25(b) = B, T10-janela = A, Q-a, Q-b, Q-E7-1) e a P-1 = A (2026-10-14) registradas em O19, O20, O25, O26, E7, E8, §3, §4, §5, §7, §8 e §9; contrato do E8 sem `sistemasUmaPessoa`; `outrosTimes` do T14 anulável; Q-T14-10 nova.
 - 2026-10-17 (pedido 024, K-114): decisão do usuário D2 = A: E7 sem R$, com a participação percentual por entregas. D-1' e Q-E7-1 revistas (histórico mantido); `ref_custo_dspd`, `custoRateado`, `custoPorDemanda` e `custoConfigurado` saem do plano.
 - 2026-10-14: forma dos percentuais alinhada ao `taxaSchema` implementado no B1 (`tambem.ts`), sem mudar decisão nem cartão: O19, O21, O23 (`parados`), O24, O25, T12 e E7 passam a descrever `taxa: taxaSchema` (`{ status, k, n, pct }` ou `{ status, k, n, minimo }`), e o `{ itens, pct }` do E7 vira `taxa: taxaSchema` (review B1, item 5).
