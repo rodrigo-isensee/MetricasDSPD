@@ -625,6 +625,7 @@
 - E2.612 (ux-designer): revisão de UX da F2 com o K-446 aplicado.
 - E2.613 (tech-lead): review do K-447.
 - E2.614 (qa-engineer): QA do K-447.
+- E2.615 (node-backend): volta única do K-447 com os achados do review e do QA.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2039,3 +2040,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:28: brief selado docs/briefs/110-ship-to-production-tech-lead-192.md b52401a4c14743bb0998509cf43634bf560013ae457d39a29bcbb6e05329c6da
 - 2026-11-20 09:28: brief selado docs/briefs/110-ship-to-production-qa-engineer-104.md 75231b267670787d3b93d88b441d5ef9cf0cfe5fc0ec077644384c9d69523b02
 - 2026-11-20 09:29: Lote C do front na develop (d05d018): e2e vermelho !43 e K-438 !44; pronto rc 0 e 156 e2e verdes (complementares, b3-sust-ei-vg, sustentacao-no-operacional, intensivo-sistemico; fila851). Seguem promoção e publicação; depois F6a e K-436 com F9a.
+- 2026-11-20 09:31: K-447 commitado (22f121da, fila919). E2.613 review reprovado: A1 e A2 bloqueantes (conflito em texto à mão descartado em silêncio; diff3 com base corrompe a página), A3 e A4 recomendados; proposta: resolver só conflito na data ou dentro do bloco, erro no resto. E2.614 QA reprovado: A1 (mutante sem TMPDIR sobrevive) e A2 (perda silenciosa) bloqueantes. Volta única E2.615. E2.610 review da F2 aprovado sem achados no head c4dfddd4; falta o QA E2.611.
+- 2026-11-20 09:31: brief selado docs/briefs/110-ship-to-production-node-backend-106.md 791934a81a57e6a96839efce741165658d0df4fb9f640b1d424eeabc92ee59f9
