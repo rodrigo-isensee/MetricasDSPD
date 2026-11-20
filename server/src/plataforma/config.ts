@@ -39,7 +39,7 @@ const listaDeNomes = z.preprocess(
 // P-110-36 (R8-1): faixas CIDR IPv4 privadas; as dos proxies com prefixo mínimo /16 (a confirmar com a rede de pods real, ponto S-3). Mensagem fixa, sem valor.
 const listaDeFaixas = (prefixoMin: number) => z.preprocess(
   (v) => (typeof v === 'string' ? (v.trim() === '' ? undefined : v.split(',').map((n) => n.trim())) : v),
-  z.array(z.string().refine((f) => faixaPrivada(f, prefixoMin) !== null, 'lista de faixas CIDR IPv4 privadas separadas por vírgula')).optional(),
+  z.array(z.string().refine((f) => faixaPrivada(f, prefixoMin) !== null, 'lista de faixas CIDR IPv4 privadas separadas por vírgula, cada uma com o endereço de rede (sem bits de host ligados)')).optional(),
 );
 const IPV4_PRIVADO = new RegExp(`^(?:10\\.${octeto}\\.${octeto}\\.${octeto}|172\\.(?:1[6-9]|2\\d|3[01])\\.${octeto}\\.${octeto}|192\\.168\\.${octeto}\\.${octeto})$`);
 /** Endereços em que o servidor pode escutar com o nome real ligado (R4-5): só a própria máquina. */

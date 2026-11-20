@@ -832,6 +832,27 @@ describe('P-110-36: o nome real só para a rede interna (R8-2)', () => {
     expect(interno.headers['cache-control']).toBe('no-store');
     await app.close();
   });
+  it('K-449: com hosts e sem rede o nome some (200, "Pessoa n", nomesReais false, log sem IP)', async () => {
+    const { app, logs } = await montar({ nomesReais: true, nomes, hosts, rede: undefined });
+    const r = await pedir(app, '10.244.1.7', '10.20.1.5');
+    expect(r.statusCode).toBe(200);
+    expect(r.body).not.toContain(MARCADOR_NOME);
+    const corpo = respostaApontamentoSchema.parse(r.json());
+    expect(corpo.nomesReais).toBe(false);
+    for (const rotulo of rotulos(corpo)) expect(rotulo).toMatch(/^Pessoa \d+$/);
+    const log = logs.join('');
+    expect(log).toContain('nome-oculto-fora-da-rede');
+    for (const ip of ['10.244.1.7', '10.20.1.5']) expect(log, ip).not.toContain(ip);
+    await app.close();
+  });
+  for (const semHosts of [undefined, [] as string[]])
+    it(`K-449: sem rede e com hosts ${semHosts === undefined ? 'ausente' : 'vazia'} o nome aparece (máquina do dono)`, async () => {
+      const { app } = await montar({ nomesReais: true, nomes, hosts: semHosts, rede: undefined });
+      const r = await get(app, '/api/apontamento');
+      expect(r.statusCode).toBe(200);
+      expect(r.body).toContain(MARCADOR_NOME);
+      await app.close();
+    });
   it('interruptor desligado com cliente interno: sem nome', async () => {
     const { app } = await montar({ nomesReais: false, nomes, rede, hosts });
     expect((await pedir(app, '10.244.1.7', '10.20.1.5')).body).not.toContain(MARCADOR_NOME);

@@ -75,7 +75,9 @@ export async function rotasApontamento(app: FastifyInstance, deps: DepsApontamen
     }, async (req) => {
       try {
         // P-110-36: lê o socket cru (independente de `trustProxy`); qualquer dúvida oculta o nome. Nenhum endereço vai ao log.
-        const nomesReais = deps.nomesReais && (deps.rede === undefined || clienteNaRedeInterna(req.raw.socket.remoteAddress, req.headers['x-forwarded-for'], deps.rede));
+        // K-449 (A2): rede indefinida só libera o nome sem `hosts` (máquina do dono, loopback/LAN); com hosts e sem rede, o nome some (falha fechada).
+        const semHosts = deps.hosts === undefined || deps.hosts.length === 0;
+        const nomesReais = deps.nomesReais && (deps.rede === undefined ? semHosts : clienteNaRedeInterna(req.raw.socket.remoteAddress, req.headers['x-forwarded-for'], deps.rede));
         if (deps.nomesReais && !nomesReais) req.log.info({ codigo: 'nome-oculto-fora-da-rede' }, 'nome da pessoa ocultado: cliente fora da rede interna');
         return await montarApontamento({ db: deps.db, S: deps.S ?? esquemasDoAmbiente(), agora: deps.agora, nomesReais }, req.query);
       } catch (e) {
