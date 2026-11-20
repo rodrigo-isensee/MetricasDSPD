@@ -667,6 +667,7 @@
 - E2.654 (react-frontend): F10a do K-074, cabeçalho de uma linha e gaveta no celular.
 - E2.655 (react-frontend): F5 do K-074, sem sugestão por papel e confirmação com desfazer nas ações em massa.
 - E2.656 (react-frontend): F2, teste da percepção com o texto antigo do anúncio.
+- E2.657 (qa-engineer): F7b, CLS do topo a 375 px contra a base.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -788,6 +789,9 @@ DECISÃO DO DONO (2026-11-20 10:19): Q-9 (E4): manter x evoluir vem das fatias d
 DECISÃO DO DONO (2026-11-20 10:21): Q-10 (E6): a data comprometida passa a ser a primeira data vista pela coleta no card; os projetos concluídos antes dela ficam sem data (escolha do dono, contra a recomendação B) → "A" · atributos: confere=mede; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:22): Q-10 (E6) refeita: troca a decisão das 10:21; a data do compromisso é a data em que o card do projeto entrou na coluna Comprometido do board do Gerente (transição real, não a primeira data vista pela coleta) → "paraa 10 voce pode considerar a data em que o projeto entrou na coluna comprometido que e a data do compromisso no board do Gerente" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:24): Q-11 (E8), parte 1: a concentração de conhecimento conta o responsável de cada card da menor granularidade (User Story, débito, enabler, item de trabalho e equivalentes), não o do projeto ou da frente; a janela no tempo (foto atual já ou histórico de 12 meses) foi perguntada de novo → "Use o responsavel por cada card da granularidade menor, por exmplo User Story, debito, enabler, item detrabalho etc." · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:30): Q-11 (E8), parte 2: usa já o responsável atual de cada card da menor granularidade (foto atual da coleta), sem esperar 12 meses do histórico de responsáveis → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:31): Q-12 (T13): vínculo predecessor que já existia antes da primeira coleta conta como dependeu (escolha do dono, contra a recomendação B e a D-T13) → "A" · atributos: confere=mede; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostrado só nesta visita, ocultado de novo e depois Mostrar no marcador sai também do padrão (comportamento atual mantido, sem desfazer com estado anterior) → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2169,3 +2173,5 @@ DECISÃO DO DONO (2026-11-20 10:24): Q-11 (E8), parte 1: a concentração de con
 - 2026-11-20 10:27: brief selado docs/briefs/110-ship-to-production-react-frontend-87.md 0ef0a197260d33507355d2ca312aa42d330c52407c3b2b096b521c8788ef84fd
 - 2026-11-20 10:28: E2.650 delta do review da F7b aprovado (A2 reserva com 1 aviso; A3 if de contagem no e2e e caso de 2 avisos sem mock: recomendados, no K-450); falta o QA E2.651. Lote K-436 com F2 (803da17): e2e 103 verdes, pronto rc 1 só em percepcao.test.tsx (texto antigo do anúncio da F2); E2.656 ajusta na branch da F2.
 - 2026-11-20 10:28: brief selado docs/briefs/110-ship-to-production-react-frontend-88.md cb59b6d013b240d759f357c4bfccb658d9162d67e3e1d735fcf06583bed4c93c
+- 2026-11-20 10:31: E2.651 QA da F7b aprovado no delta (96 verdes; A1 resolvido) com A2: CLS a 375 px em 0,072 e 0,165 (limite 0,1, ADR 0003) sem saber se vem do commit; antes do merge, E2.657 mede contra a base. E2.656 feito: percepcao.test.tsx com o texto novo (dd4ba3f; 100/100); push e lote K-436 + F2 refeito pela fila953. Q-11 = A e Q-12 = A anotadas; última pergunta (K-446 A2) feita.
+- 2026-11-20 10:31: brief selado docs/briefs/110-ship-to-production-qa-engineer-114.md 4c5b14e4c83807472bfac3fc040fdd9099b44e12066bc6f96c4d94acfabe865e
