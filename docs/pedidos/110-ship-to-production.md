@@ -557,6 +557,7 @@
 - E2.544 (tech-lead): review da correção dos 5 e2e vermelhos da develop do front.
 - E2.545 (tech-lead): plano do K-146 (eslint 10, @eslint/js 10 e TypeScript 6 e 7), só documento.
 - E2.546 (react-frontend): volta única da F6a (espaço entre atributos, índice Nesta página, link no rodapé, nome acessível da seção, specs que contam a página inteira).
+- E2.547 (tech-lead): review do plano do K-146 (outra instância do tech-lead, não o autor).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1831,3 +1832,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:19: brief selado docs/briefs/110-ship-to-production-react-frontend-66.md 52f54bb57330ce9934f72a8919659d6c90b8de9181ffebd03bd49d5d313608b7
 - 2026-11-20 03:20: F6a: QA aprovado (E2.542, SIS-VIS da /ajuda 4/4, mutantes M1 e M2 mortos); volta única E2.546 com o espaço do prettier e os recomendados de UX (índice Nesta página, link no rodapé, nome acessível). E2.544 review do e2e da develop e E2.545 plano do K-146 disparados.
 - 2026-11-20 03:22: E2.544: correção dos 5 e2e da develop do front aprovada (c8fe2f99; A1 recomendado de concordância na regex); entra no front antes da F6a, que toca o mesmo spec (fila851). CA-7 do Expandir desatualizado no back somado ao cartão K-436.
+- 2026-11-20 03:24: E2.545 plano do K-146: eslint 10 travado na raiz do back e no front pelo eslint-plugin-jsx-a11y 6.10.2 (só até eslint 9); TypeScript 6 só quebra baseUrl em web/tsconfig.app.json; TS 7 travado pelo typescript-eslint (<6.1.0). Decisão técnica do Jarvis (não é de produto, custo ou risco do dono): opção c, sobe só o server para o eslint 10 agora (sem o plugin de acessibilidade), raiz e front esperam o plugin aceitar o eslint 10, sem @eslint/compat; ordem server eslint, TS 6 do back, TS 6 do front. Commit pela fila852.
+- 2026-11-20 03:25: brief selado docs/briefs/110-ship-to-production-tech-lead-170.md 5393d02b137d1ef0fb1e49919049c044e722dd0214c816952144b135f928cf4e
