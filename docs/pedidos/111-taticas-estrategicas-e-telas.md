@@ -44,6 +44,7 @@
 - E2.13 (react-frontend): F10a, trazer a develop e o cabeçalho a 200% em 375 px sem rolagem horizontal.
 - E2.14 (tech-lead): review do merge da develop e da correção do rodapé na F10a.
 - E2.15 (react-frontend): K-463, a Visão geral do front mostra as partes de semDadoReal com aviso em vez de escondê-las.
+- E2.16 (react-frontend): F5 com a develop do front, resolver os conflitos do merge.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -236,3 +237,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-10.md afbe28291461734b1f4508168a06a3b80a94ea7500068ac25f13bf8d95e7fc1f
 - 2026-11-20 18:35: E4.21 feita (7d881b4 no front-graficos): volumeFixas no planejarBarras, a frase do O19 fecha com 1.722; teste cai sem a correção; charts 72 verdes; a suíte de features não terminou no tempo do agente. Deltas E4.25 e E4.26. E1.17 disparada.
 - 2026-11-20 18:39: fila1031: FILTROS DA SUSTENTAÇÃO NO AR na homolog (pacotes 0.4.0 !58 e CA-20 !59 na develop do front 22963b5; promoção !60, homolog 71c20d3b, pipeline 192513, deploy 9419 18:36; bundle conhece a chave recorte; /api/v1/filtros/acelerato 200). fila992: F5 em conflito com a develop do front (5 arquivos); merge em andamento pela fila1045, react-frontend resolve. Briefs E4.25 e E4.26 sem selo (Revisar-sha da branch do front): carimbo pela fila1045.
+- 2026-11-20 18:40: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-20.md 24868f9ea89e7f3a3446b0a7c93f4a565c41f92e050c80bb4480a9c9734bcb01
+- 2026-11-20 18:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-14.md 514ce1f25fad3a817f9764088ce3ddce6a173d345f51d8aa57512701e4043aee
+- 2026-11-20 18:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-14.md 063dfc782f75cacc1aeef6944845540b3c4083f30af0eac9a90c03cb88873006
+- 2026-11-20 18:43: E2.15 K-463 feita (03f0421 no front-k463): a Visão geral mostra cada parte de semDadoReal no lugar, com EstadoSemDadoReal e motivo, sem número; 219 vitest; e2e b3-sust-ei-vg 19 de 20 (SUS-17 recorte da Sustentação, fora do que mudou: assistente confere na develop). A parte S1 do semDadoReal não tem lugar na Visão geral: vai à revisão de UX. Push e carimbo pela fila1046. E2.16 F5 conflitos disparada. Deltas E4.25 e E4.26 dos gráficos disparados (carimbo fix/111-graficos-muitas-categorias no back).
