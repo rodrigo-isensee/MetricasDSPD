@@ -1943,3 +1943,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-qa-engineer-99.md b1899b5c76532643886243184e09f53de01f0eb07e4be78dd3e0f9a3270986c2
 - 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-ux-designer-34.md 301c16ccb33b546a59d4c88f325fb39aebe5d64488f4196735dc436a646776a4
 - 2026-11-20 08:20: brief selado docs/briefs/110-ship-to-production-tech-lead-181.md f915ca61926a8c3af0ff761897e9e0f34de6a69786d1f5463e954cf1b4a31d21
+- 2026-11-20 08:22: K-432 (!83) e K-431 (!84) na develop do back (09e19a5b0). E2.581 UX da F9a reprovou: A1 e A2 bloqueantes (links REUNIOES inline-flex no toque; tirar o filtro display inline do spec), A3 recomendado. Desligamento do WSL pedido pelo dono (compactar disco): sem agentes novos; E2.579 e E2.580 interrompidos, a refazer na volta. Estado em docs/kanban/estado-2026-11-20-desligamento.md.
