@@ -577,6 +577,7 @@
 - E2.564 (qa-engineer): K-438, SIS-CONS-04 do intensivo-sistemico expande O2, E3 e T9 antes de comparar com a Visão geral.
 - E2.565 (tech-lead): review do K-438 no front.
 - E2.566 (qa-engineer): QA do K-438 no front.
+- E2.567 (devops-engineer): K-435, proposta de alvo e2e mínimo do front na CI ou na rodada noturna (só documento).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1891,3 +1892,4 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:25: brief selado docs/briefs/110-ship-to-production-qa-engineer-98.md 0e3b727661673c0d3d389ff798b53accf078b6cad92d2ffa9d1b2e46092fd2e4
 - 2026-11-20 07:28: K-211 V1: dono rodou printenv DSPD_MODO_MOCK no pod da api e "nao apareceu nada" (variável ausente ou vazia: base real, não seed mock). Saída da consulta node -e da ctl_coleta pedida de novo. E2.565 review do K-438 aprovado sem achados (baec2f3); QA E2.566 em curso.
 - 2026-11-20 07:31: K-211 V1 cumprida pelo dono no shell do pod (comando longo cortado na colagem; versão curta, mesma consulta só leitura): [{"status":"sucesso","inicio":"2025-11-18","n":1}], base real (DSPD_MODO_MOCK vazia), require("pg") ok. V2 (fria da TENDENCIA_FLUXO contra 300 ms) só depois de uma coleta nova sem deploy nem chamada no meio: próxima janela é a coleta diária das 06:00 de 2026-11-21; o dono confirma o fim da coleta pelo pod e o assistente roda o perf-api A1 isolada logo em seguida. K-438 aprovado no QA (E2.566; A1 recomendado no cartão K-441); pareceres e lote C pela fila876.
+- 2026-11-20 07:36: brief selado docs/briefs/110-ship-to-production-devops-engineer-41.md 64fbe31254cd340ae7f4d6b03340cba493845db63d6c6986b790d82ca19c0f7f
