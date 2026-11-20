@@ -26,6 +26,7 @@
 - E1.12 (react-frontend): L3, o e2e ET-06 segue o segmento único.
 - E1.13 (qa-engineer): QA final dos lotes L1 a L3, o ET-06.
 - E1.14 (node-backend): lotes L1 a L3, prettier e o teste pg do painel real.
+- E1.15 (node-backend): lotes L1 a L3, cobertura do pacote de métricas e o caso (d) do teste pg.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -192,3 +193,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-11.md b0f3f30a2471257abed7f528f30afa6e4dbcd3582a768d1fccaaf2dfbb6d2ecd
 - 2026-11-20 17:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-11.md cebc57120e38633e7242dc124c4c6965e7216e34426271fc585c1d330d13d108
 - 2026-11-20 17:36: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-5.md 74bcf3b64e87eb9d4cdafa66dffa855cfdb57d8fdf4ec47ea7b4862c33bc22f7
+- 2026-11-20 17:41: fila1032: lote L1 a L3 (943a7dac) caiu na cobertura do packages/metricas (1 ramo de 2099) e no pg (d) T7 com corpo igual ao do mock; e2e não rodou (porta 4173 ocupada pelo outro lote, ambiente). Não mesclado. E1.15.
+- 2026-11-20 17:41: fila1031: lote pacotes 0.4.0 + CA-20 com e2e verde (98) e pronto caído só no prettier de um teste e2e do CA-20; fila1035 manda formatar, commitar e refazer.
+- 2026-11-20 17:41: E4.15 review delta dos gráficos reprovado: A5 bloqueante, o total da frase não soma a categoria fixa no fim (O19), igual ao A7 da UX. Volta única espera o QA E4.16.
+- 2026-11-20 17:41: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-6.md e0e0a5cdbc6e97ab1711d574fae4b92b03bd33a3980fde59de9f18dddb9e2d60
