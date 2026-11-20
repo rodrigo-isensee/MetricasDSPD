@@ -198,3 +198,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:41: E4.15 review delta dos gráficos reprovado: A5 bloqueante, o total da frase não soma a categoria fixa no fim (O19), igual ao A7 da UX. Volta única espera o QA E4.16.
 - 2026-11-20 17:41: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-6.md e0e0a5cdbc6e97ab1711d574fae4b92b03bd33a3980fde59de9f18dddb9e2d60
 - 2026-11-20 17:42: fila1035: prettier do teste e2e do CA-20 commitado (81fa3a5d, só formatação conferida); lote pacotes 0.4.0 + CA-20 relançado.
+- 2026-11-20 17:46: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-7.md 3806b2c5f95011c79d83c268f1b0fc41ed98094a335fc1aa4317636726ee47eb
+- 2026-11-20 17:47: fila1036: worktree back-o14-lista (feature/111-o14-lista, b040fb7e). E4.13 disparada: O14 devolve a lista inteira de forma aditiva no contrato.
