@@ -863,6 +863,8 @@ DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Obj
 DECISÃO DO DONO (2026-11-20 12:31): Q-14b (E2, L10): evolução segue as fatias do T3, como na E4: Evoluir = Produto e Habilitador (sai a regra Melhoria, Iniciativa e Dívida técnica de e2.ts:13) → "B" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 12:34): Q-15 (E3, L13): o universo do E3 é todos os projetos; a métrica mostra a fração com Ganho previsto preenchido (sai o filtro de tipo Iniciativa de e3.ts:14) → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 12:45): Q-16 (E6, L6): a entrada na coluna Comprometido é o momento do compromisso; a data comprometida é o prazo do card nesse momento; o deslize é conclusão menos esse prazo → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 13:07): Q-17a (E8, L11): subtarefas (eh_subtarefa) não entram na E8; só os cards de granularidade story → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 13:07): Q-17b (E8, L11): bugs internos não entram na E8, como em ehDemanda no resto do painel → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc

@@ -1,0 +1,57 @@
+# Pedido 111: continuação do 110 (táticas e estratégicas, telas do K-074 e lotes abertos)
+
+- **Modo:** implementar
+- **Objetivo:** continuar, com as etapas abertas, o que o pedido 110 deixou em andamento: o plano das métricas táticas e estratégicas (lotes L1 a L13), as telas do K-074 ainda fora da develop do front e os lotes do back aprovados depois da 0.4.0.
+- **Clareza:** 2 confirmado; 1 técnico; 0 suposição; 0 perguntas
+- **Depende de:** pedido 110 (decisões do dono Q-1 a Q-17, D-T7 e as do K-074; plano docs/architecture/110-plano-taticas-estrategicas.md aprovado em 9db633f0).
+
+## Escopo
+- E1. Plano das táticas e estratégicas, lotes L1 a L13, na ordem e com as decisões do pedido 110 · `confirmado`
+- E2. Telas do K-074 e K-075 que faltam integrar no front (F2b/K-445, F8 e a fila F9c, F10a, F7b, F13, K-440, K-448, F5) e os cartões recomendados que elas abriram · `confirmado`
+- E3. Lotes do back aprovados (B1, K-447, K-449, K-439, o plano em docs) e correções de teste herdadas (CA-20 do sustentacao-no-operacional) · `técnico`
+
+## Etapas
+- E1.1 (node-backend): lote L3 do plano, parte do back (segmento único), retomada depois da queda da sessão.
+- E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
+
+## Fora do escopo
+- O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
+
+## Suposições
+
+## Perguntas na fila
+
+## Decisões do usuário (registro literal)
+- As do pedido 110 valem por referência (Depende de).
+- Copiadas literalmente do pedido 110 (as que valem para o escopo):
+DECISÃO DO DONO (2026-11-20 10:04): Q-1 das táticas e estratégicas (E2.624): o time amplia o diagnóstico do BusinessMap para listar só as opções dos campos 41 (Gerência) e 50 (Objetivo Estratégico) e o catálogo das etiquetas SISTEMA -, sem conteúdo de card nem dado de pessoa, com parecer do security-engineer antes de rodar → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:04): Q-1 refeita: troca a decisão das 10:04 (A) por B; o próprio dono roda a consulta do roteiro do 099 para listar as opções dos campos 41 e 50 e as etiquetas SISTEMA -; o time não amplia o diagnóstico → "quero refazer eu rodo a consulta" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:05): Q-2 das táticas e estratégicas: recoleta completa fora do horário, primeiro na homologação e depois na produção, para os cards antigos ganharem o valor dos campos 41, 50 e etiquetas SISTEMA - (mesmo caminho da P-110-48) → "2 - A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:06): Q-3 das táticas e estratégicas: card com várias etiquetas SISTEMA - conta inteiro em cada sistema, com nota de que a soma passa de 100% e o total de cards únicos ao lado (T5, E7, E8, T14) → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:10): Q-4 do T12: nenhum dos 11 motivos de bloqueio vale como faltou informação na entrada; o T12 conta o card que volta do compromisso para qualquer coluna anterior ao compromisso (não só o backlog), até os times terem um motivo próprio → "A, mas volta do compromisso para qualquer coluna antes decompromisso" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:13): Q-5 (E1, E9, EI_FL3): um segmento só com todos os projetos, sem Iniciativa e Melhoria; revisto quando houver 20 projetos concluídos em 12 semanas → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:15): Q-6 (E2): o campo 50 Objetivo Estratégico ganha as opções Manutenção, Obrigação legal e Sem objetivo estratégico além dos objetivos, como pede o briefing; a configuração no BusinessMap é do dono ou de quem administra o quadro → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:17): Q-7 (E3): a ficha de resultado de cada iniciativa fica em campos novos no card de projeto do BusinessMap (não em arquivo no repositório nem em tela própria); criar os campos no quadro é do dono ou de quem administra o BusinessMap, e a coleta passa a lê-los depois → "B" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:18): Q-8 (T14): o T14 conta só as stories, com o time vindo do board (quadro) de cada time; as frentes, que moram no quadro do coordenador, ficam fora → "A, vem dos boards dos times." · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:19): Q-9 (E4): manter x evoluir vem das fatias do T3 das entregas filhas de cada projeto (Correção em produção e Saúde técnica = manter; Produto e Habilitador = evoluir), já na primeira publicação, sem passar pela fase só iniciadas x concluídas → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:21): Q-10 (E6): a data comprometida passa a ser a primeira data vista pela coleta no card; os projetos concluídos antes dela ficam sem data (escolha do dono, contra a recomendação B) → "A" · atributos: confere=mede; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:22): Q-10 (E6) refeita: troca a decisão das 10:21; a data do compromisso é a data em que o card do projeto entrou na coluna Comprometido do board do Gerente (transição real, não a primeira data vista pela coleta) → "paraa 10 voce pode considerar a data em que o projeto entrou na coluna comprometido que e a data do compromisso no board do Gerente" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:24): Q-11 (E8), parte 1: a concentração de conhecimento conta o responsável de cada card da menor granularidade (User Story, débito, enabler, item de trabalho e equivalentes), não o do projeto ou da frente; a janela no tempo (foto atual já ou histórico de 12 meses) foi perguntada de novo → "Use o responsavel por cada card da granularidade menor, por exmplo User Story, debito, enabler, item detrabalho etc." · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:30): Q-11 (E8), parte 2: usa já o responsável atual de cada card da menor granularidade (foto atual da coleta), sem esperar 12 meses do histórico de responsáveis → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:31): Q-12 (T13): vínculo predecessor que já existia antes da primeira coleta conta como dependeu (escolha do dono, contra a recomendação B e a D-T13) → "A" · atributos: confere=mede; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostrado só nesta visita, ocultado de novo e depois Mostrar no marcador sai também do padrão (comportamento atual mantido, sem desfazer com estado anterior) → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:50): F10a: entre 1024 e 1359 px, tema, Preferências e Ajuda ficam no botão Mais opções e o cabeçalho segue com uma linha; o texto dos MOB-CA-9 e 10 é ajustado a isso → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a especificação aprovada, não é escolha nova de produto → "Compartilhar da F13 só no toque (pointer coarse), como a MOB-CA-22 especifica; no mouse fica o Copiar link" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:02): Q-13 (E4, L5): projeto com entregas filhas das duas naturezas fica com a natureza da maioria das filhas entregues; empate = misto, contado à parte; sem filha = sem natureza, contado à parte; natureza de hoje, não a da data de início → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:03): Q-13 (E4, L5), substitui a resposta A das 12:02: o projeto aparece nas duas naturezas, proporcional às entregas filhas (Evoluir = Produto e Habilitador); natureza de hoje, não a da data de início → "Q-13 quero mudar para C a decisao" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:05): Q-13b (E4, L5): projeto sem nenhuma entrega concluída fica fora da conta de Evoluir e Manter, numa contagem à parte (sem entrega concluída), visível no painel → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Objetivo Estratégico vazio vira não informado, fora do denominador e contado à parte, visível no painel; Sem objetivo estratégico é a opção explícita do campo → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:31): Q-14b (E2, L10): evolução segue as fatias do T3, como na E4: Evoluir = Produto e Habilitador (sai a regra Melhoria, Iniciativa e Dívida técnica de e2.ts:13) → "B" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:34): Q-15 (E3, L13): o universo do E3 é todos os projetos; a métrica mostra a fração com Ganho previsto preenchido (sai o filtro de tipo Iniciativa de e3.ts:14) → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:45): Q-16 (E6, L6): a entrada na coluna Comprometido é o momento do compromisso; a data comprometida é o prazo do card nesse momento; o deslize é conclusão menos esse prazo → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 13:07): Q-17a (E8, L11): subtarefas (eh_subtarefa) não entram na E8; só os cards de granularidade story → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 13:07): Q-17b (E8, L11): bugs internos não entram na E8, como em ehDemanda no resto do painel → "A" · atributos: confere=seguro; forge=0.47.10
+
+## Histórico
+- 2026-11-20 13:15: aberto pelo Jarvis como continuação do 110 (PEDIDO-TETO-BRIEF: o esqueleto do brief do 110 passou de 10000 caracteres só com o Fora do escopo). Etapas abertas migradas: L3 (E2.718 do 110) e K-445 (E2.719 do 110), as duas interrompidas pela queda da sessão das 13:08 com trabalho parcial sem commit nas worktrees te-lotes e front-f2b.
+- 2026-11-20 13:14: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-1.md bf1994b000db174ae85330a20d832b54aa41ae6b1bad8246a8f4e7691f483dc6
