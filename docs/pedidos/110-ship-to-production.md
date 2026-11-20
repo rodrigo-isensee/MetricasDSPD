@@ -615,6 +615,7 @@
 - E2.602 (tech-lead): delta do review da F2 depois da segunda volta.
 - E2.603 (qa-engineer): QA da F2 depois das duas voltas.
 - E2.604 (tech-lead): review da decisão de UX do K-446.
+- E2.605 (ux-designer): volta do K-446 com os achados do review (CA-7 e recomendados).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2011,3 +2012,5 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:12: brief selado docs/briefs/110-ship-to-production-tech-lead-189.md abd0b1608ce9e24235865b4ec8292fd813973c16769e34941ec6720fd1810bab
 - 2026-11-20 09:12: E2.602 delta da F2 reprovado: A4 resolvido e A1 sem reabrir, mas A5 bloqueante novo (o aviso Desfazer fica 10 s aberto e restaura padrão e visita inteiros, apagando o que a pessoa mudou no intervalo); A6 recomendado (haAjuste duplicado). Decisão técnica do Jarvis: a terceira volta da F2 (última pela regra de 3 voltas) aplica a decisão do K-446, que tira o aviso Desfazer e usa o marcador como desfazer, eliminando o caminho do A5, em vez de remendar o aviso; espera o review E2.604 do K-446 e o QA E2.603. K-446 commitado (eb313e09, fila913).
 - 2026-11-20 09:13: E2.600 feito: conflito da VISAO_GERAL.md era só na linha Revisão (fora do bloco gerado; docs:gerar grava 0 páginas quando o bloco não muda), resolvido à mão com a data da develop (decisão técnica do Jarvis: aceito); snapshot VISAO_GERAL.json regravado (semDadoReal opcional, compatível); docs-contratos 102/102. Cobertura do server no sandbox com 6 falhas só por /tmp/tsx-1000 (job.test.ts, apm-partida.test.ts). Commit do merge, pronto e pg pela fila914. Melhorias vistas: aplicarBloco não resolve conflito só na data; testes que dependem de /tmp no sandbox (cartão K-447).
+- 2026-11-20 09:14: E2.604 review do K-446: mérito aprovado e confirma que tirar o aviso elimina o A5 da F2; reprovado só pelo CA-7 (marcador não volta a só nesta visita ao recarregar), A2 a A6 recomendados. Volta E2.605 com tudo. Melhoria vista recorrente: meus briefs de review saem com Revisar-sha igual ao Base-sha; daqui em diante passo o head no campo revisar.
+- 2026-11-20 09:14: brief selado docs/briefs/110-ship-to-production-ux-designer-41.md 6c7b217053f913160adbf7b552f2eb284f01e2d7110f13b4e6169fc48caf24e7
