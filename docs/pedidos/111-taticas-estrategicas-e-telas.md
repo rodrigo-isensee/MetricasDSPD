@@ -25,6 +25,7 @@
 - E1.11 (qa-engineer): delta do QA dos lotes L1 a L3 depois da volta.
 - E1.12 (react-frontend): L3, o e2e ET-06 segue o segmento único.
 - E1.13 (qa-engineer): QA final dos lotes L1 a L3, o ET-06.
+- E1.14 (node-backend): lotes L1 a L3, prettier e o teste pg do painel real.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -181,3 +182,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:18: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-17.md 894a10fe61fcd96e5cc21c3566078fd2a844fa73f95fe6ff9f455e490d52b8db
 - 2026-11-20 17:20: E4.8 feita (5d3dbe5): typecheck sem erro com 0.4.0; teste do recorte; 7 testes com expectativas do mock antigo ajustadas; cobertura 2067; e2e 278 de 280 (CA-20 e CT-51, já corrigidos na fix/ca20). Lote pacotes + CA-20 pela fila1031; review E4.14.
 - 2026-11-20 17:20: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-10.md 67619cc73c075641d87e0c3917398c0cf01a407a7373e21a97ef7ebad73545d2
+- 2026-11-20 17:21: fila1030: lote L1 a L3 sobre a develop b040fb7e: pronto caiu no prettier de 2 arquivos; pg 395 de 397 (painel-real-f6.pg (d) e (d0) esperam T7 sem dado real); e2e 34 verdes. Não mesclado. E1.14.
+- 2026-11-20 17:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-5.md df6a184e6de4d6d3be120e97e7efb19a4e37994fe2268e9fa3cbdf925aa0bd44
