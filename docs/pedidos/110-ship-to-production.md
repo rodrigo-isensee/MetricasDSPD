@@ -1830,3 +1830,4 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:19: brief selado docs/briefs/110-ship-to-production-tech-lead-169.md 948b2a408dd703d5a4bc888f5a35cbab169b63ff218c03435daf7c36b06adeda
 - 2026-11-20 03:19: brief selado docs/briefs/110-ship-to-production-react-frontend-66.md 52f54bb57330ce9934f72a8919659d6c90b8de9181ffebd03bd49d5d313608b7
 - 2026-11-20 03:20: F6a: QA aprovado (E2.542, SIS-VIS da /ajuda 4/4, mutantes M1 e M2 mortos); volta única E2.546 com o espaço do prettier e os recomendados de UX (índice Nesta página, link no rodapé, nome acessível). E2.544 review do e2e da develop e E2.545 plano do K-146 disparados.
+- 2026-11-20 03:22: E2.544: correção dos 5 e2e da develop do front aprovada (c8fe2f99; A1 recomendado de concordância na regex); entra no front antes da F6a, que toca o mesmo spec (fila851). CA-7 do Expandir desatualizado no back somado ao cartão K-436.
