@@ -26,7 +26,7 @@ O dono vai desligar o WSL para compactar o disco virtual. Nenhum agente novo ser
   - UX E2.581 reprovou com A1 e A2 bloqueantes: os 7 links REUNIOES da VisaoGeralPage.tsx:345-351 têm de virar inline-flex no toque, e o filtro display !== inline tem de sair do spec mob-fundamentos-alvo-toque.spec.ts:11. A3 é recomendado: comentário da isenção em tokens.css:133.
   - A revisão está na worktree, ainda sem commit: docs/ux/110-f9a-mob-fundamentos-revisao.md.
   - Próximo passo: refazer a E2.579. Depois, uma volta única ao react-frontend com os bloqueantes do UX e do review.
-  - O push do b082462 estava saindo (fila893/894).
+  - O push do b082462 falhou com rc 128 (fila894); o remoto segue em 96fcdbf4. Refazer o push na volta.
 
 ## Esperando o dono
 - K-211 V2: medida fria da TENDENCIA_FLUXO logo depois da coleta de 2026-11-21 às 06:00. A V1 já foi cumprida.
