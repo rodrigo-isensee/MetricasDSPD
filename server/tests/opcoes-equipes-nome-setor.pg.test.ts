@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { lerTimesOpcoes } from '../src/modulos/referencia/repositorio.js';
+import { lerTimesAtivos, lerTimesOpcoes } from '../src/modulos/referencia/repositorio.js';
 import { opcoesFiltro } from '../src/modulos/referencia/servico.js';
 import { montarEsquemas, prefixoDeTeste } from '../src/plataforma/db/esquemas.js';
 import { migrar } from '../src/plataforma/db/migrar.js';
@@ -24,8 +24,8 @@ d('opcoes.equipes do fluxo contra PostgreSQL (E2.274)', () => {
     dono.query(
       `INSERT INTO ${E.bm}.ref_time_workflow (workflow_id, vigente_de, vigente_ate, quadro_id, time_id, situacao, motivo_fora, motivo, versao_id, registrado_por)
        VALUES ($1, '2020-01-01', $2, $3, $4, $5, ${situacao === 'fora' ? `'fora_de_todo_calculo'` : 'NULL'}, ${rastro})`, [wf, ate, quadro, timeId, situacao]);
-  const workflow = (quadro: string, wf: string, nome: string, ate: string | null = null): Promise<unknown> =>
-    dono.query(`INSERT INTO ${E.bm}.ref_workflow (quadro_id, workflow_id, vigente_de, vigente_ate, nome, tipo_api, nivel) VALUES ($1, $2, '2020-01-01', $3, $4, 0, 'story')`, [quadro, wf, ate, nome]);
+  const workflow = (quadro: string, wf: string, nome: string, ate: string | null = null, habilitado: boolean | null = null, de = '2020-01-01'): Promise<unknown> =>
+    dono.query(`INSERT INTO ${E.bm}.ref_workflow (quadro_id, workflow_id, vigente_de, vigente_ate, nome, tipo_api, nivel, habilitado) VALUES ($1, $2, $6, $3, $4, 0, 'story', $5)`, [quadro, wf, ate, nome, habilitado, de]);
 
   beforeAll(async () => {
     await migrar(url!, { prefixo: P });
@@ -49,6 +49,15 @@ d('opcoes.equipes do fluxo contra PostgreSQL (E2.274)', () => {
     await time(95108, 'Workflow 95108'); await liga('95208', 95108, Q_SEM_SETOR); await workflow(Q_SEM_SETOR, '95208', 'Time Gama');
     await time(95109, 'Workflow 95109'); await liga('95209', 95109, Q_PLAT); await liga('95210', 95109, Q_PLAT);
     await workflow(Q_PLAT, '95209', 'Time Delta'); await workflow(Q_PLAT, '95210', 'Time Zeta');
+    // E2.389: 10 (workflow habilitado, fica), 11 (desabilitado, fora), 12 (habilitado = nulo, ainda não lido: fica), 13 (desabilitado hoje, mas a vigência
+    // anterior habilitada continua na base: histórico intacto), 14 (dois workflows, um desabilitado e outro habilitado: fica com o habilitado).
+    await time(95110, 'Time Habilitado'); await liga('95220', 95110, Q_SIST); await workflow(Q_SIST, '95220', 'Wf Habilitado', null, true);
+    await time(95111, 'Time Desabilitado'); await liga('95221', 95111, Q_SIST); await workflow(Q_SIST, '95221', 'Wf Desabilitado', null, false);
+    await time(95112, 'Time Nao Lido'); await liga('95222', 95112, Q_SIST); await workflow(Q_SIST, '95222', 'Wf Nao Lido', null, null);
+    await time(95113, 'Time Reabilitado Historico'); await liga('95223', 95113, Q_SIST);
+    await workflow(Q_SIST, '95223', 'Wf Historico', '2026-06-01', true); await workflow(Q_SIST, '95223', 'Wf Historico', null, false, '2026-06-01');
+    await time(95114, 'Time Dois Workflows'); await liga('95224', 95114, Q_SIST); await liga('95225', 95114, Q_SIST);
+    await workflow(Q_SIST, '95224', 'Wf Dois A', null, false); await workflow(Q_SIST, '95225', 'Wf Dois B', null, true);
     for (const [codigo, rotulo, ordem] of [[Q_SIST, 'Sistemas Corporativos', 0], [Q_PLAT, 'Plataformas', 1]] as const)
       await dono.query(`INSERT INTO ${E.bm}.ref_dominio (campo, codigo, vigente_de, rotulo, ordem) VALUES ('setor_quadro', $1, '2020-01-01', $2, $3)`, [codigo, rotulo, ordem]);
   }, 120_000);
@@ -89,5 +98,25 @@ d('opcoes.equipes do fluxo contra PostgreSQL (E2.274)', () => {
     const doArranjo = o.equipes.filter((e) => /^workflow-9510[1-9]$/.test(e.id) || e.nome === 'Arquitetura Teste');
     expect(doArranjo.length).toBeGreaterThanOrEqual(5);
     expect(doArranjo.some((e) => e.nome.startsWith('Workflow') && !['workflow-95103', 'workflow-95104', 'workflow-95105'].includes(e.id))).toBe(false);
+  });
+
+  it('E2.389: só times de workflow habilitado (nulo conta como habilitado); desabilitado sai do filtro e o histórico da referência fica intacto', async () => {
+    const nomes = (await lerTimesOpcoes(api, E)).map((x) => x.nome);
+    expect(nomes).toContain('Time Habilitado');
+    expect(nomes).toContain('Time Nao Lido');
+    expect(nomes).toContain('Time Dois Workflows');
+    expect(nomes).not.toContain('Time Desabilitado');
+    expect(nomes).not.toContain('Time Reabilitado Historico');
+    const ativos = await lerTimesAtivos(api, E);
+    expect(ativos).toContain('Time Habilitado');
+    expect(ativos).toContain('Time Nao Lido');
+    // E2.396 (A1): lerTimesAtivos alimenta o cálculo e não filtra por habilitado; o time desabilitado segue nela (histórico intacto).
+    expect(ativos).toContain('Time Desabilitado');
+    expect(ativos).toContain('Time Reabilitado Historico');
+    // histórico: a vigência anterior (habilitada) e a atual (desabilitada) seguem gravadas; o time continua em ref_time
+    const h = await dono.query<{ habilitado: boolean | null; vigente_ate: string | null }>(
+      `SELECT habilitado, vigente_ate FROM ${E.bm}.ref_workflow WHERE quadro_id = $1 AND workflow_id = '95223' ORDER BY vigente_de`, [Q_SIST]);
+    expect(h.rows.map((x) => x.habilitado)).toEqual([true, false]);
+    expect((await dono.query(`SELECT 1 FROM ${E.bm}.ref_time WHERE nome = 'Time Desabilitado' AND vigente_ate IS NULL`)).rowCount).toBe(1);
   });
 });

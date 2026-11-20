@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  CAMINHOS_PERMITIDOS, criarCliente, diagnosticar, ErroDiagnostico, lerConfig, linhas, listar, reduzir,
+  CAMINHOS_PERMITIDOS, CAMPOS_PERMITIDOS, criarCliente, diagnosticar, ErroDiagnostico, lerConfig, linhas, listar, reduzir,
 } from '../src/modulos/businessmap/diagnostico.js';
 
 const KEY = 'chave-super-secreta-ABC123xyz';
@@ -119,6 +119,29 @@ const semChaveNemPessoa = (texto: string) => {
   for (const p of PESSOA) expect(texto).not.toContain(p);
   expect(texto).not.toContain('allowedValues');
 };
+
+// E2.389: o estado de habilitação do workflow passa pela allow-list (campo sem dado de pessoa); nome e e-mail continuam fora.
+describe('E2.389: is_enabled na allow-list', () => {
+  it('aceita is_enabled e nada de pessoa', () => {
+    expect(CAMPOS_PERMITIDOS).toContain('is_enabled');
+    expect(CAMPOS_PERMITIDOS).not.toContain('email');
+    expect(CAMPOS_PERMITIDOS).not.toContain('username');
+  });
+
+  it('reduzir mantém is_enabled (0 e 1) de um workflow e descarta o campo de pessoa ao lado (E2.396, A4)', () => {
+    const resposta = {
+      workflow_id: 7, name: 'Fluxo', is_enabled: 0, email: 'pessoa@exemplo.com', username: 'usuario.login',
+    };
+    const no = reduzir(resposta, CAMPOS_PERMITIDOS);
+    expect(no?.campos.is_enabled).toBe(0);
+    expect(no?.campos).not.toHaveProperty('email');
+    expect(no?.campos).not.toHaveProperty('username');
+    const texto = JSON.stringify(no);
+    expect(texto).not.toContain('pessoa@exemplo.com');
+    expect(texto).not.toContain('usuario.login');
+    expect(reduzir({ ...resposta, is_enabled: 1 }, CAMPOS_PERMITIDOS)?.campos.is_enabled).toBe(1);
+  });
+});
 
 describe('CAMINHOS_PERMITIDOS e o cliente só GET', () => {
   it('é a lista fechada de estrutura', () => {

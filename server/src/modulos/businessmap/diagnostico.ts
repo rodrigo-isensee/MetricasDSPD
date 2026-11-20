@@ -17,7 +17,7 @@ const PADRAO_CAMINHO = /^\/(workspaces|boards|cardTypes|customFields)$|^\/boards
 
 export const CAMPOS_PERMITIDOS = [
   'workspace_id', 'board_id', 'workflow_id', 'column_id', 'lane_id', 'type_id', 'parent_column_id',
-  'name', 'position', 'flow_type', 'section', 'limit', 'type', 'is_archived',
+  'name', 'position', 'flow_type', 'section', 'limit', 'type', 'is_archived', 'is_enabled',
 ] as const;
 export const CAMPOS_CAMPO_CUSTOMIZADO = ['field_id', 'name', 'type'] as const;
 const CHAVES_FILHAS = ['workflows', 'columns', 'lanes'] as const;

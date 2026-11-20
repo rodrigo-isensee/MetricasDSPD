@@ -1606,6 +1606,10 @@ CREATE TRIGGER tg_fato_sprint_filho_sem_truncate BEFORE TRUNCATE ON dspd_bm.fato
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0042_bm_sprint', now());
 
+ALTER TABLE dspd_bm.ref_workflow ADD COLUMN IF NOT EXISTS habilitado boolean NULL;
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0044_bm_ref_workflow_habilitado', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;

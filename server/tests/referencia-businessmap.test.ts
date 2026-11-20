@@ -290,6 +290,23 @@ describe('F2: carga com vigência (U-1) e folha sem conferência', () => {
     expect(p.operacoes.some((o) => o.esp.tabela === 'ref_quadro')).toBe(false);
   });
 
+  it('E2.389: is_enabled do workflow vira habilitado (0/1/booleano; ausente ou estranho = nulo); mudança abre vigência nova sem marca de cálculo', async () => {
+    const { lida } = await ler((c) => {
+      c['/boards/25/workflows'] = { data: [{ workflow_id: 191, name: 'Iniciativas', type: 1, is_enabled: 1 }, { workflow_id: 192, name: 'Time A', type: 0, is_enabled: 0 }, { workflow_id: 193, name: 'Linha', type: 2, is_enabled: true }, { workflow_id: 195, name: 'Sem campo', type: 0 }, { workflow_id: 196, name: 'Estranho', type: 0, is_enabled: 'sim' }] };
+    });
+    expect(linhasWorkflow('25', lida.workflows.get(25)).linhas.map((l) => [l.workflow_id, l.habilitado])).toEqual([['191', true], ['192', false], ['193', true], ['195', null], ['196', null]]);
+    const vig = comoVigentes(planejar(lida, vazio, conf, { hoje: HOJE, inicioCarga: HOJE }));
+    const { lida: depois } = await ler((c) => {
+      c['/boards/25/workflows'] = { data: [{ workflow_id: 191, name: 'Iniciativas', type: 1, is_enabled: 0 }, { workflow_id: 192, name: 'Time A', type: 0, is_enabled: 0 }, { workflow_id: 193, name: 'Linha', type: 2, is_enabled: true }, { workflow_id: 195, name: 'Sem campo', type: 0 }, { workflow_id: 196, name: 'Estranho', type: 0, is_enabled: 'sim' }] };
+    });
+    const p = planejar(depois, vig, conf, { hoje: '2026-11-20', inicioCarga: HOJE });
+    expect(p.mudancas).toEqual([{ tabela: 'ref_workflow', chave: '25|191', classe: 'rotulo' }]);
+    expect(p.metricasMarcadas).toEqual([]);
+    const op = p.operacoes.find((o) => o.esp.tabela === 'ref_workflow')!;
+    expect(op.linha.habilitado).toBe(false);
+    expect(op.fechar?.habilitado).toBe(true); // a vigência anterior fecha; nada é sobrescrito
+  });
+
   it('segunda mudança no mesmo dia da vigência aberta é recusada (a chave de vigência não repete a data)', async () => {
     const { lida } = await ler();
     const vig = comoVigentes(planejar(lida, vazio, conf, { hoje: HOJE, inicioCarga: HOJE }));
@@ -327,7 +344,7 @@ describe('F2: forma inesperada da resposta e lista da F1 com a exceção de trab
   it('workflows, tipos e colunas fora do formato: o que não tem id ou tipo conhecido sai e é contado; nada é inferido', () => {
     const w = linhasWorkflow('25', { data: ['x', { workflow_id: 0, type: 0 }, { workflow_id: 5, type: '0' }, { workflow_id: 6, type: -1 }, { workflow_id: 8, type: 0 }] });
     expect(w.ignorados).toBe(4);
-    expect(w.linhas).toEqual([{ quadro_id: '25', workflow_id: '8', nome: 'Workflow 8', tipo_api: 0, nivel: 'story' }]);
+    expect(w.linhas).toEqual([{ quadro_id: '25', workflow_id: '8', nome: 'Workflow 8', tipo_api: 0, nivel: 'story', habilitado: null }]);
     expect(linhasTipoCard({ data: ['x', { type_id: 9 }, { name: 'Sem id' }] }, conf)).toEqual([{ tipo_id: '9', nome: 'Tipo 9', eh_item: true, categoria: 'produto' }]);
     expect(linhasColuna('1', { data: {} }, conf)).toEqual([]);
     expect(linhasColuna('1', null, conf)).toEqual([]);
