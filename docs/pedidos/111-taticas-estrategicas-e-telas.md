@@ -51,6 +51,7 @@
 - E2.18 (tech-lead): review do K-463.
 - E2.19 (qa-engineer): QA do K-463.
 - E2.20 (ux-designer): revisão de UX do K-463.
+- E2.21 (react-frontend): volta do K-463, S1 sem dado real no cartão Sustentação e a faixa de atenção.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -260,3 +261,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:58: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-16.md 0ae427139a3d657cafee73fcd7ab6780cb035982f53ae28f59ab66898235c4fc
 - 2026-11-20 19:00: fila1048: L4 commitado (2efb7c22); review E1.18 disparado (QA E1.19 espera a máquina aliviar). fila1049: merge da develop na F5 concluído (2ed2dda); review E2.17 espera o carimbo (fila1053). fila1050: worktree te-l5 (push a repetir).
 - 2026-11-20 19:04: E2.18 review do K-463 reprovado em 03f0421: A1 bloqueante, o back tira o S1 do cartão Sustentação sem escala_p (visaoGeral.ts:61) e manda só a parte S1, que o front não lê (o S1 some sem aviso); correção: EstadoSemDadoReal no cartão Sustentação com teste. A2 a A4 recomendados (A4: exportação ignora semDadoReal, cartão). Teste cai sem a correção (mutante HEAD~1). Volta única com a UX A1 (FaixaAtencao) espera o QA E2.19.
+- 2026-11-20 19:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-21.md 2d842f284f6195534a435d45282c7b382ab6527fc7fdb500abf0504015c4799e
+- 2026-11-20 19:05: E2.19 QA do K-463 aprovado (19 vitest; e2e b3-sust-ei-vg e a11y 34 de 34, o SUS-17 passou; mutante morto); A1 recomendado (falta e2e com semDadoReal na Visão geral). Parecer gravado no repositório do Jarvis por engano: fila1054 move. Volta E2.21 disparada (review A1 S1 + UX A1 faixa de atenção). fila1051: E1.17 commitada (e54fd809), push falhou (rede do GitDev sem rota).
