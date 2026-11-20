@@ -28,6 +28,7 @@
 - E1.14 (node-backend): lotes L1 a L3, prettier e o teste pg do painel real.
 - E1.15 (node-backend): lotes L1 a L3, cobertura do pacote de métricas e o caso (d) do teste pg.
 - E1.16 (node-backend): lote L4, T12 conta a volta do compromisso para qualquer coluna anterior (Q-4).
+- E1.17 (node-backend): lotes L1 a L3, caso (d) do pg de novo e um ramo do web sem cobertura.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -71,6 +72,8 @@
 - E4.22 (react-frontend): O14 no front lê porOrigem (pacotes 0.5.0), depois da E4.20 publicada; leva o A3 do QA dos gráficos.
 - E4.23 (tech-lead): delta do review do O14 por Origem depois do merge da develop.
 - E4.24 (qa-engineer): delta do QA do O14 por Origem depois do merge da develop.
+- E4.25 (tech-lead): delta do review dos gráficos, o total com a categoria fixa.
+- E4.26 (qa-engineer): delta do QA dos gráficos, o total com a categoria fixa e a suíte de features.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -229,3 +232,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 18:31: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-9.md 858738e1385eb2c84b8b326a816e5e590831fe9b10175944eafe1e5aacda3d9c
 - 2026-11-20 18:32: fila1034: worktree front-k463 (fix/111-k463-visao-geral-sem-dado, 22963b5f). E2.15 K-463 disparada.
 - 2026-11-20 18:33: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-19.md 5ef1da0e199793c0ccadf3f44be84c07cc8cf399e9d315555085c425b6a7f798
+- 2026-11-20 18:34: fila1037: lote L1 a L3 (e6c1080f) caiu de novo: pg (d) T7 com corpo igual ao do mock (a correção da E1.15 não resolveu), cobertura de ramos do web 5921/5922, e2e 33 de 34 (espera-invisivel Operacional a 1280 px estourou 30 s, provável carga). Não mesclado. E1.17.
+- 2026-11-20 18:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-10.md afbe28291461734b1f4508168a06a3b80a94ea7500068ac25f13bf8d95e7fc1f
+- 2026-11-20 18:35: E4.21 feita (7d881b4 no front-graficos): volumeFixas no planejarBarras, a frase do O19 fecha com 1.722; teste cai sem a correção; charts 72 verdes; a suíte de features não terminou no tempo do agente. Deltas E4.25 e E4.26. E1.17 disparada.
+- 2026-11-20 18:39: fila1031: FILTROS DA SUSTENTAÇÃO NO AR na homolog (pacotes 0.4.0 !58 e CA-20 !59 na develop do front 22963b5; promoção !60, homolog 71c20d3b, pipeline 192513, deploy 9419 18:36; bundle conhece a chave recorte; /api/v1/filtros/acelerato 200). fila992: F5 em conflito com a develop do front (5 arquivos); merge em andamento pela fila1045, react-frontend resolve. Briefs E4.25 e E4.26 sem selo (Revisar-sha da branch do front): carimbo pela fila1045.
