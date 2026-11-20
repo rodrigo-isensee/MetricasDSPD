@@ -916,3 +916,113 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-18T02:27:54-03:00 | K-318 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: 5052063118 tokens · atributos: pedido=109-pendencias-de-dado |
 | 2026-11-18T02:28:18-03:00 | K-275 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
 | 2026-11-18T02:28:18-03:00 | K-276 | Pronto para fazer | Pronto | conciliação 109 E6: já na develop · custo total: lacuna · atributos: pedido=109-pendencias-de-dado |
+| 2026-11-20T07:57:11-03:00 | K-203 | Entrada | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:11-03:00 | K-104 | Em andamento | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:11-03:00 | K-351 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:12-03:00 | K-407 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:12-03:00 | K-419 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:12-03:00 | K-409 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:13-03:00 | K-327 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:13-03:00 | K-340 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:13-03:00 | K-248 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:14-03:00 | K-247 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T07:57:14-03:00 | K-160 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18088174127 tokens |
+| 2026-11-20T07:58:27-03:00 | K-161 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18088174127 tokens |
+| 2026-11-20T07:59:17-03:00 | K-145 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18088174127 tokens |
+| 2026-11-20T08:00:06-03:00 | K-420 | Entrada | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:06-03:00 | K-424 | Entrada | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:07-03:00 | K-346 | Entrada | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:07-03:00 | K-330 | Entrada | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:08-03:00 | K-342 | Entrada | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:08-03:00 | K-214 | Entrada | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:08-03:00 | K-348 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:08-03:00 | K-349 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:09-03:00 | K-350 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:09-03:00 | K-352 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:09-03:00 | K-353 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:10-03:00 | K-354 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:10-03:00 | K-355 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:10-03:00 | K-356 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:11-03:00 | K-357 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:11-03:00 | K-359 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:11-03:00 | K-361 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:12-03:00 | K-365 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:12-03:00 | K-366 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:12-03:00 | K-369 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:13-03:00 | K-376 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:13-03:00 | K-397 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:13-03:00 | K-398 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:13-03:00 | K-399 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:14-03:00 | K-400 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:14-03:00 | K-401 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:14-03:00 | K-402 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:15-03:00 | K-404 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:15-03:00 | K-406 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:15-03:00 | K-410 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:16-03:00 | K-411 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:16-03:00 | K-413 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:16-03:00 | K-416 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:17-03:00 | K-417 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:17-03:00 | K-421 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:17-03:00 | K-422 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:18-03:00 | K-423 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:18-03:00 | K-426 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:18-03:00 | K-425 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:19-03:00 | K-428 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:19-03:00 | K-429 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:19-03:00 | K-430 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:20-03:00 | K-396 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:20-03:00 | K-394 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:20-03:00 | K-393 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:21-03:00 | K-392 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:21-03:00 | K-391 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:21-03:00 | K-389 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:21-03:00 | K-388 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:22-03:00 | K-387 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:22-03:00 | K-386 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:22-03:00 | K-385 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:23-03:00 | K-383 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:23-03:00 | K-382 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:23-03:00 | K-381 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:24-03:00 | K-380 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:24-03:00 | K-378 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:24-03:00 | K-377 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:25-03:00 | K-375 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:25-03:00 | K-373 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:25-03:00 | K-372 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:26-03:00 | K-364 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:26-03:00 | K-363 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:26-03:00 | K-362 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:27-03:00 | K-344 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:27-03:00 | K-343 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:27-03:00 | K-323 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:28-03:00 | K-324 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:28-03:00 | K-325 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:28-03:00 | K-329 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:29-03:00 | K-332 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:29-03:00 | K-333 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:29-03:00 | K-334 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:30-03:00 | K-341 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:00:30-03:00 | K-143 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18088174127 tokens |
+| 2026-11-20T08:01:22-03:00 | K-086 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:01:22-03:00 | K-089 | Pronto para fazer | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:01:23-03:00 | K-129 | Em andamento | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18088174127 tokens |
+| 2026-11-20T08:02:05-03:00 | K-139 | Code review | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18111922818 tokens |
+| 2026-11-20T08:02:47-03:00 | K-128 | QA | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18088174127 tokens |
+| 2026-11-20T08:03:34-03:00 | K-224 | QA | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:03:34-03:00 | K-227 | QA | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: lacuna |
+| 2026-11-20T08:03:35-03:00 | K-336 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 6668809949 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:04:21-03:00 | K-337 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 6668809949 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:05:10-03:00 | K-126 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 18314055018 tokens |
+| 2026-11-20T08:05:50-03:00 | K-314 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 6668809949 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:06:26-03:00 | K-283 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7878539186 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:06:57-03:00 | K-285 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7878539186 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:07:28-03:00 | K-293 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7879023397 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:08:02-03:00 | K-295 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7880003155 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:08:43-03:00 | K-287 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7880801552 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:09:30-03:00 | K-321 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7880824972 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:10:03-03:00 | K-320 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7881346887 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:10:36-03:00 | K-322 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7881346887 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:11:12-03:00 | K-256 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7882598940 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:11:49-03:00 | K-236 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 7882850919 tokens (1 trechos em lacuna) |
+| 2026-11-20T08:12:44-03:00 | K-243 | Aguardando sua validação | Pronto | conciliação E2.573: entregue, evidência na Obs. · custo total: 12132686788 tokens |
