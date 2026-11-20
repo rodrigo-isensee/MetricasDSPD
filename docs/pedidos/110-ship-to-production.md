@@ -626,6 +626,7 @@
 - E2.613 (tech-lead): review do K-447.
 - E2.614 (qa-engineer): QA do K-447.
 - E2.615 (node-backend): volta única do K-447 com os achados do review e do QA.
+- E2.616 (qa-engineer): K-441, mutante próprio do ramo T9 do SIS-CONS-04.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2043,3 +2044,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:31: K-447 commitado (22f121da, fila919). E2.613 review reprovado: A1 e A2 bloqueantes (conflito em texto à mão descartado em silêncio; diff3 com base corrompe a página), A3 e A4 recomendados; proposta: resolver só conflito na data ou dentro do bloco, erro no resto. E2.614 QA reprovado: A1 (mutante sem TMPDIR sobrevive) e A2 (perda silenciosa) bloqueantes. Volta única E2.615. E2.610 review da F2 aprovado sem achados no head c4dfddd4; falta o QA E2.611.
 - 2026-11-20 09:31: brief selado docs/briefs/110-ship-to-production-node-backend-106.md 791934a81a57e6a96839efce741165658d0df4fb9f640b1d424eeabc92ee59f9
 - 2026-11-20 09:32: E2.611 QA da F2 aprovado no delta (22/22; à mão sem aviso aos 12 s, Mostrar no marcador tira do padrão, Mostrar pela nota só na visita; axe 0; mutantes do timer caem no CA-1 e no CA-5). F2 aprovada nos três portões no head c4dfddd4, já com o K-446 implementado. Pareceres e fila do front pela fila920.
+- 2026-11-20 09:34: brief selado docs/briefs/110-ship-to-production-qa-engineer-105.md 7d3a86e8943d43690dbb5dcba14763946123fc34b97cecaf5a97deb31d4d25c5
