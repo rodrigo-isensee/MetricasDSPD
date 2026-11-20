@@ -9,6 +9,7 @@
 - E1. Plano das táticas e estratégicas, lotes L1 a L13, na ordem e com as decisões do pedido 110 · `confirmado`
 - E2. Telas do K-074 e K-075 que faltam integrar no front (F2b/K-445, F8 e a fila F9c, F10a, F7b, F13, K-440, K-448, F5) e os cartões recomendados que elas abriram · `confirmado`
 - E3. Lotes do back aprovados (B1, K-447, K-449, K-439, o plano em docs) e correções de teste herdadas (CA-20 do sustentacao-no-operacional) · `técnico`
+- E4. Gráficos de barras com muitas categorias ilegíveis (S12 Volume por sistema e outros casos que o dono viu: nomes do eixo sobrepostos) e a frase de leitura do S12 sem o nome do sistema ("é o sistema com mais chamados no período: 165") · `confirmado`
 
 ## Etapas
 - E1.1 (node-backend): lote L3 do plano, parte do back (segmento único), retomada depois da queda da sessão.
@@ -28,6 +29,8 @@
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
 - E3.4 (tech-lead): review da correção do CA-20 e do CT-51.
+- E4.1 (ux-designer): padrão para gráfico de barras com muitas categorias (S12 e os demais), com o que a pessoa lê no gráfico e na tabela.
+- E4.2 (react-frontend): S12, a frase de leitura volta a nomear o sistema; inventário dos gráficos de barras com categorias demais para o espaço.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -100,3 +103,5 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 14:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-7.md 988d0a2041d73ca4e0ea03049b924ed1dea9cdf6d287b34401d4a372636cf51e
 - 2026-11-20 14:09: E2.10 F9c com a develop (2e20c32, 47 verdes); push e lote pela fila1010. Lote do back B1 + K-447 + K-449 verde (pronto 532/532, pg 397): merge na develop; promoção única depois do K-439 e do plano. E3.3 feita (cbe3191): CA-20 em dois testes e CT-51 com a regra da F9b; 85 verdes no chromium; o projeto celular só existe depois da F9c. Push pela fila1011; review E3.4.
 - 2026-11-20 14:09: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-4.md d93d8ed6fe693df66968ff9acbe0a36455868ce6bd608563fd7e9cb0afe78a9f
+- 2026-11-20 15:52: Dono (com imagem): "estou com varios casos deste problema" / "onde a visualizacao fica impossivel": S12 Volume por sistema com dezenas de barras e nomes sobrepostos no eixo, e a frase começa com "é o sistema com mais chamados" sem o nome. Recibo dado; E4 aberto; E4.1 (ux-designer) e E4.2 (react-frontend) em paralelo. Assistente: F9c mesclada (!54, develop do front 852d3f0) e publicada na homolog (pipeline 192494); K-448 (0e79cd7e) e CA-20 (5c422504) no remoto; F10a com 8 e2e vermelhos (cabecalho-fonte-200 a 375 px), não mesclada; plano com prettier nos 3 docs. E2.9 K-440 (4d1a50d) e E2.11 F8 (2eda175) com a develop, só o CA-20 e o CT-51 caem, que a correção do CA-20 resolve.
+- 2026-11-20 15:53: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-2.md 6bbf0a501db5ac86ff2da217e5d67dc1fba7759a4bf78501e715544e00a857f0
