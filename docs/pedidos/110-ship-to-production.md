@@ -440,6 +440,13 @@
 - E2.427 (security-engineer): segurança do K-088 (fronteira do coletor no lint).
 - E2.428 (qa-engineer): QA do K-088 (fronteira do coletor no lint).
 - E2.429 (tech-lead): review do K-203 e do K-104 (plano 063, ADR 0025 e CAs da R-1).
+- E2.430 (tech-lead): delta do review do lote 2 no front (textos do leitor de tela).
+- E2.431 (qa-engineer): delta do QA do lote 2 no front (textos do leitor de tela).
+- E2.432 (software-architect): volta do review do K-203 (registrar a D-6 decidida pelo time, opção b, com o cartão K-431).
+- E2.433 (react-frontend): volta do delta do review do lote 2 no front (regiões vivas sem empty:hidden).
+- E2.434 (tech-lead): volta única do K-088 (review, segurança e QA).
+- E2.435 (react-frontend): volta do review do K-128 no front (teste do T14 com equipe única e paridade sem lista copiada).
+- E2.436 (tech-lead): delta do review do K-203 e do K-104.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1554,3 +1561,11 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 00:11: brief selado docs/briefs/110-ship-to-production-qa-engineer-71.md 42bca101180110d00a1cb2e0ae340cab87fdbe6f7421e67657f79fed81194cd1
 - 2026-11-20 00:11: brief selado docs/briefs/110-ship-to-production-tech-lead-128.md 922da1776a3542dc0a3dbca4fa7f64c04e826edc0c7b06a84b9e35399602a92e
 - 2026-11-20 00:12: Forge 0.47.10 instalado pelo assistente; a sessão usa o forge-check da 0.47.10 direto até o reload. E8 do front no ar na homologação (pipeline 192439, 00:07). Lote 2 do front com a volta de UX em 4b50b0d3. Disparados: E2.422 e E2.423 (K-128), E2.424 (texto do Setor), E2.425 (delta do lote 4), E2.426 a E2.428 (K-088 review, segurança, QA), E2.429 (K-203 e K-104).
+- 2026-11-20 00:14: brief selado docs/briefs/110-ship-to-production-tech-lead-129.md 3377dfca4e71aac54442fbd5fabd7db9f856ff09cac14b4488fa037fa859fd4c
+- 2026-11-20 00:15: brief selado docs/briefs/110-ship-to-production-qa-engineer-72.md 8ceb77dc16903b727e469b406ca1969eba2273b5c1d01d9070b420e5d76507f4
+- 2026-11-20 00:18: brief selado docs/briefs/110-ship-to-production-software-architect-27.md b0dd3c946cf413eed38e24dc94ce959f9c91641f60ce8c409211a936a45417c5
+- 2026-11-20 00:19: brief selado docs/briefs/110-ship-to-production-react-frontend-49.md 23a790a7d77cd31737b0972c38855f2ea0352113f0a8af8cfc4207579ee81867
+- 2026-11-20 00:20: brief selado docs/briefs/110-ship-to-production-tech-lead-130.md 6b461aa2f4dced0a191b60a4a35809679d28e63e9a28396d0f284f46833b22a1
+- 2026-11-20 00:21: brief selado docs/briefs/110-ship-to-production-react-frontend-50.md f9f71badfe11d7d281d9b742b6aae64a2044999faa74e1087ea7966255cb87f2
+- 2026-11-20 00:21: brief selado docs/briefs/110-ship-to-production-tech-lead-131.md b69854d9b0320066a47af03c957ac7bbb6fcaba8b65b99f893b8e2e50dc0a657
+- 2026-11-20 00:21: Portões da madrugada: lote 4 do front aprovado no delta (8e065717), entra por último no front; lote 2 do front QA delta ok, review delta reprovado (empty:hidden na região viva do aviso), volta E2.433; K-088 reprovado em review, segurança e QA (createRequire por desestruturação, regex do coletor, .tsx, exceção larga), volta única E2.434; K-128 QA ok, review reprovado (T14 sem teste), volta E2.435; K-203 reprovado (D-6 ainda como pergunta), volta feita, delta E2.436; cartão K-431 (node-backend) aberto na Entrada.
