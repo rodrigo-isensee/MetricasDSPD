@@ -38,6 +38,7 @@
 - E4.4 (qa-engineer): QA da frase do S12.
 - E4.5 (react-frontend): padrão 10 maiores + Outros num componente só, em todos os gráficos afetados, e a volta da frase do S12.
 - E4.6 (qa-engineer): filtros da Sustentação não carregam (relato do dono), reproduzir e diagnosticar.
+- E4.7 (react-frontend): front sobe contratos, metricas e mock para 0.4.0 (filtros da Sustentação quebrados na homolog).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -131,3 +132,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:12: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-6.md 74bbc8aeacf6ac19e75155ceebde93bf72ffbaa8636b37c79a76cedd9135d031
 - 2026-11-20 16:16: Dono sobre os filtros da Sustentação: "aparecia que nao era possivel carregar o filtro" (mensagem de erro da carga, não caixa vazia): aponta para a resposta da API dos filtros na homologação (back 0.4.0), não só para o front. K-448 publicado na homolog do front (pipeline 192501).
 - 2026-11-20 16:18: E4.4 QA da frase do S12 reprovado pelo mesmo A1 do review (rótulo Sem sistema informado sem teste; mutante sobrevive); frase e trims provados por mutante; 111 e2e verdes, só CA-20 e CT-51 (já corrigidos na branch do CA-20). O A1 já está na E4.5.
+- 2026-11-20 16:18: E4.6 diagnóstico: o back 0.4.0 (12da5aa6, K-215) manda recorte nas opções do Acelerato; o front fixa os pacotes em 0.3.0 e o schema .strict recusa a chave (RESPOSTA_INVALIDA), a barra mostra erro; o mock não manda recorte, por isso os testes passavam. Severidade alta. Decisão técnica do Jarvis: o front sobe os três pacotes para 0.4.0 na frente da fila (E4.7, worktree pela fila1020). Lição para a retrospectiva: versão do back na homolog sem o front acompanhar o contrato.
