@@ -86,6 +86,7 @@
 - E4.24 (qa-engineer): delta do QA do O14 por Origem depois do merge da develop.
 - E4.25 (tech-lead): delta do review dos gráficos, o total com a categoria fixa.
 - E4.26 (qa-engineer): delta do QA dos gráficos, o total com a categoria fixa e a suíte de features.
+- E4.27 (qa-engineer): fechar o parecer de QA dos gráficos e o frontmatter de dois pareceres.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -278,3 +279,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:11: E2.24 delta de UX do K-463: A1 resolvido (faixa parcial ou sem-dado-real); S1 claro; A5 (rótulo S1 sem nome) e A6 (S1 fora da lista; motivo técnico escala_p) recomendados, viram cartão.
 - 2026-11-20 19:15: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-19.md 0c8c36bbcbabbe70c05f3994acaa12a3b3bef7f4ab5cf68a3ea752ff6d3ee8e0
 - 2026-11-20 19:16: fila1053: rede voltou; carimbo da F5, te-l5 (2efb7c22) e te-lotes (e54fd809) no remoto. Review E2.17 do merge da F5 disparado. E1.20 volta do L4 feita sem commit (t12.test.ts com it.each; os 2 mutantes caem; 25 testes; metricas rc 0): commit pela fila1056.
+- 2026-11-20 19:16: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-17.md c9274e9f983d5c90e074e4ed8b027a96c6e7cab241e683adcc5a3c69b308772c
