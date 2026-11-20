@@ -770,6 +770,7 @@ DECISÃO DO DONO (2026-11-20 10:04): Q-1 refeita: troca a decisão das 10:04 (A)
 DECISÃO DO DONO (2026-11-20 10:05): Q-2 das táticas e estratégicas: recoleta completa fora do horário, primeiro na homologação e depois na produção, para os cards antigos ganharem o valor dos campos 41, 50 e etiquetas SISTEMA - (mesmo caminho da P-110-48) → "2 - A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:06): Q-3 das táticas e estratégicas: card com várias etiquetas SISTEMA - conta inteiro em cada sistema, com nota de que a soma passa de 100% e o total de cards únicos ao lado (T5, E7, E8, T14) → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:10): Q-4 do T12: nenhum dos 11 motivos de bloqueio vale como faltou informação na entrada; o T12 conta o card que volta do compromisso para qualquer coluna anterior ao compromisso (não só o backlog), até os times terem um motivo próprio → "A, mas volta do compromisso para qualquer coluna antes decompromisso" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 10:13): Q-5 (E1, E9, EI_FL3): um segmento só com todos os projetos, sem Iniciativa e Melhoria; revisto quando houver 20 projetos concluídos em 12 semanas → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2133,3 +2134,4 @@ DECISÃO DO DONO (2026-11-20 10:10): Q-4 do T12: nenhum dos 11 motivos de bloque
 - 2026-11-20 10:11: brief selado docs/briefs/110-ship-to-production-qa-engineer-112.md a89d16a1c50d90b5d1a415b6b5efe01a6303fe189330ca6bec21226c9f59fc6d
 - 2026-11-20 10:12: brief selado docs/briefs/110-ship-to-production-tech-lead-200.md cede2183dda4e0a5c04f37ab04d91597442823d45954613c9316b17220dce3f1
 - 2026-11-20 10:12: brief selado docs/briefs/110-ship-to-production-security-engineer-43.md dd4b298628f95afaa8642df657bb8c5768afafefa19ee223f856875c84d5c387
+- 2026-11-20 10:15: K-449 commitado (a61110e3, fila944a) e aprovado no review E2.644 (A1 comentário de faixas-ip.ts:5; A2 teste do /32 com IP de máquina, recomendados) e no QA E2.645 (236 testes; M1 e M2 caem); segurança E2.646 em curso. K-448 com pareceres (dabe50e3, fila944b). F9b aprovada no review E2.641 (A1 espera do scroll no spec; A2 navegação dupla; A3 F9c sem cartão) e no UX E2.643 (gravado por engano na worktree k443-isencao-link: mover para front-f9b); QA E2.642 em curso. Decisões Q-5 = A anotada; Q-6 perguntada.
