@@ -1,5 +1,5 @@
 import type { EstadoColeta } from '@metricas-dspd/contratos'
-import { Icone, TabelaDados } from '@/components/ui'
+import { Icone, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
 import { fmtDataHora } from '@/lib/formatar'
 import { ROTULO_EFEITO, ROTULO_TIPO_ERRO } from './rotulos'
 import { SecaoDados } from './SecaoDados'
@@ -9,6 +9,8 @@ export function FalhasRecentes({ estado }: { estado: EstadoColeta }) {
   return (
     <SecaoDados id="falhas" titulo="Falhas recentes (14 dias)">
       <TabelaDados
+        limite={LIMITE_LINHAS}
+        unidade="falhas"
         codigo={`FALHAS-${estado.dominio}`}
         legenda="Falhas recentes (14 dias): data, tipo de erro e o que acontece com os dados"
         vazio="Nenhuma falha nos últimos 14 dias."

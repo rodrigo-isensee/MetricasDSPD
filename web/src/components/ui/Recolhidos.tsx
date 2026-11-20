@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { z } from 'zod'
 import { Botao } from './Botao'
+import { cartaoGrande } from './alturasEsqueleto'
 
 /** Chave da memória de "Recolher cartão" no navegador (pedido 097, E5). Só códigos de cartão; nada vai à URL nem ao servidor. */
 export const CHAVE_RECOLHIDOS = 'metricas-dspd:recolhidos:v1'
@@ -66,6 +67,9 @@ function gravarPainel(painel: string, codigos: readonly string[]): void {
 interface ValorRecolhidos {
   recolhidos: ReadonlySet<string>
   alternar: (codigo: string) => void
+  /** Cartões grandes abertos nesta visita: eles abrem sempre recolhidos e não usam a memória (P-110-41). */
+  abertosGrandes: ReadonlySet<string>
+  alternarGrande: (codigo: string) => void
   restaurar: () => void
   /** Códigos dos cartões hoje montados na tela (os ocultados por "Ocultar" não contam). */
   montados: ReadonlyMap<string, number>
@@ -88,6 +92,14 @@ export function ProvedorRecolhidos({ painel, children }: { painel: string; child
     },
     [recolhidos, painel],
   )
+  const [abertosGrandes, setAbertosGrandes] = useState<ReadonlySet<string>>(new Set())
+  const alternarGrande = useCallback((codigo: string) => {
+    setAbertosGrandes((atual) => {
+      const proximo = new Set(atual)
+      if (!proximo.delete(codigo)) proximo.add(codigo)
+      return proximo
+    })
+  }, [])
   const restaurar = useCallback(() => {
     setRecolhidos(new Set())
     gravarPainel(painel, [])
@@ -106,8 +118,16 @@ export function ProvedorRecolhidos({ painel, children }: { painel: string; child
     return () => soma(-1)
   }, [])
   const valor = useMemo(
-    () => ({ recolhidos, alternar, restaurar, montados, registrar }),
-    [recolhidos, alternar, restaurar, montados, registrar],
+    () => ({
+      recolhidos,
+      alternar,
+      abertosGrandes,
+      alternarGrande,
+      restaurar,
+      montados,
+      registrar,
+    }),
+    [recolhidos, alternar, abertosGrandes, alternarGrande, restaurar, montados, registrar],
   )
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
 }
@@ -123,7 +143,15 @@ export function useRecolhido(codigo: string, ativo = true): EstadoRecolhido | nu
   const registrar = v?.registrar
   // Cartão que não recolhe não entra em `montados`: a memória dele não faz o "Restaurar" aparecer.
   useEffect(() => (ativo ? registrar?.(codigo) : undefined), [registrar, codigo, ativo])
-  return v ? { recolhido: v.recolhidos.has(codigo), alternar: () => v.alternar(codigo) } : null
+  if (!v) return null
+  // Cartão grande: abre recolhido a cada carga da página, ignorando a memória do navegador (P-110-41).
+  if (cartaoGrande(codigo)) {
+    return {
+      recolhido: !v.abertosGrandes.has(codigo),
+      alternar: () => v.alternarGrande(codigo),
+    }
+  }
+  return { recolhido: v.recolhidos.has(codigo), alternar: () => v.alternar(codigo) }
 }
 
 /** "Restaurar cartões recolhidos": só com ao menos um recolhido; expande todos, apaga a memória e leva o foco ao primeiro título (CA-30). */

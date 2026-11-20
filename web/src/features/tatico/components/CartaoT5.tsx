@@ -1,6 +1,6 @@
 import { ORIGENS_DEMANDA, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, SeletorLocal, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, SeletorLocal, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
@@ -72,6 +72,8 @@ export function CartaoT5({ filtros }: { filtros: FiltrosFluxo }) {
                 />
               )}
               <TabelaDados
+                limite={LIMITE_LINHAS}
+                unidade="itens"
                 legenda={`Volume e parcela de falha por ${aba === 'sistema' ? 'sistema' : 'área'}`}
                 colunas={[
                   { chave: 'nome', titulo: aba === 'sistema' ? 'Sistema' : 'Área' },

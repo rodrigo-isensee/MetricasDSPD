@@ -3,6 +3,7 @@ import {
   ApoioMotivoNaoClassificado,
   CartaoMetrica,
   Icone,
+  LIMITE_LINHAS,
   MotivoBloqueio,
   TabelaDados,
   textoMotivo,
@@ -43,6 +44,8 @@ export function CartaoBloqueados({ filtros }: { filtros: FiltrosFluxo }) {
         </p>
       ) : (
         <TabelaDados
+          limite={LIMITE_LINHAS}
+          unidade="itens"
           codigo="BLOQUEADOS"
           descritoPor="bloqueados-apoio"
           legenda="Itens bloqueados agora, do mais antigo ao mais novo"

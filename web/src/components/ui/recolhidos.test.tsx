@@ -458,3 +458,53 @@ describe('memória corrompida ou fora do formato', () => {
     expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
   })
 })
+
+describe('P-110-41: cartão grande abre sempre recolhido (E2.289)', () => {
+  const Grande = () => <Cartao codigo="T7" titulo="Itens maiores" />
+
+  it('CA-6: cartão grande abre recolhido, mesmo sem memória, e o botão diz Expandir', () => {
+    render(<Painel cartoes={[<Grande key="t7" />]} />)
+    const b = screen.getByRole('button', { name: 'Expandir cartão: Itens maiores' })
+    expect(b).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('corpo do gráfico')).toBeNull()
+  })
+
+  it('CA-7: memória do navegador com o cartão grande "aberto" (ausente) ou outro estado é ignorada ao carregar', () => {
+    guardar({ versao: 1, paineis: { operacional: ['O3'] } })
+    render(<Painel cartoes={[<Grande key="t7" />]} />)
+    expect(screen.getByRole('button', { name: 'Expandir cartão: Itens maiores' })).toBeVisible()
+    expect(screen.queryByText('corpo do gráfico')).toBeNull()
+  })
+
+  it('o cartão grande expande e recolhe de novo nesta visita, sem gravar na memória', async () => {
+    render(<Painel cartoes={[<Grande key="t7" />]} />)
+    const u = userEvent.setup()
+    await u.click(screen.getByRole('button', { name: 'Expandir cartão: Itens maiores' }))
+    expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Recolher cartão: Itens maiores' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+    expect(memoria()).toBeNull()
+    await u.click(screen.getByRole('button', { name: 'Recolher cartão: Itens maiores' }))
+    expect(screen.queryByText('corpo do gráfico')).toBeNull()
+  })
+
+  it('cartão pequeno continua aberto ao carregar', () => {
+    render(<Painel />)
+    expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
+  })
+
+  it('o botão do cartão inteiro e o das linhas têm nomes distintos', () => {
+    render(
+      <Painel
+        cartoes={[
+          <Cartao key="o3" codigo="O3" titulo="Tempo de ciclo" />,
+          <Cartao key="t7" codigo="T7" titulo="Itens maiores" />,
+        ]}
+      />,
+    )
+    expect(screen.queryAllByRole('button', { name: /mais \d+ iten/ })).toHaveLength(0)
+    expect(screen.getAllByRole('button', { name: /^(Expandir|Recolher) cartão: / })).toHaveLength(2)
+  })
+})

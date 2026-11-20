@@ -232,6 +232,8 @@ test.describe('complementares: fluxos a 1280 px', () => {
   })
 
   test('COMP-13 "Leia junto" em todos os cartões do núcleo que têm complementares', async ({ page, painel }) => {
+    // Cinco rotas, cada uma com o mock calculando no Worker (ADR 0021) e dezenas de cartões abertos: passa de 30 s sem estar travado.
+    test.slow()
     const esperado: Record<string, Record<string, string[]>> = {
       '/operacional?cadencia=semanal': { o3: ['O5', 'O6', 'O8', 'O26'], o4: ['O8', 'O25'], o9: ['O22'], o7: ['O20', 'O25'], o10: ['O11', 'O22', 'O24'], o15: ['O13', 'O16', 'O27'] },
       '/tatico': { t1: ['T6', 'T13'], t4: ['T8', 'T11'], t5: ['O14'], t9: ['T6', 'E5', 'E6', 'T14'] },
@@ -243,6 +245,13 @@ test.describe('complementares: fluxos a 1280 px', () => {
       await painel.ir(rota)
       await painel.esperarPronto()
       for (const [id, codigos] of Object.entries(cartoes)) {
+        // Cartão grande nasce recolhido (E2.289) e o "Leia junto" fica no corpo: expande antes de contar.
+        const botao = page.getByTestId(`recolher-${id.toUpperCase()}`)
+        if ((await botao.count()) > 0 && (await botao.getAttribute('aria-expanded')) === 'false') {
+          await botao.click()
+          // O cartão aberto volta a carregar: espera terminar antes de contar os links.
+          await painel.esperarPronto()
+        }
         const links = page.getByTestId(`leia-junto-${id}`).getByRole('link')
         await expect(links).toHaveCount(codigos.length)
         for (const [i, c] of codigos.entries()) await expect(links.nth(i)).toContainText(new RegExp(`^${c} `))

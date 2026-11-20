@@ -5,7 +5,7 @@ import {
   type MetricaId,
   type VersaoCriterio,
 } from '@metricas-dspd/contratos'
-import { Icone, TabelaDados } from '@/components/ui'
+import { Icone, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
 import { useCriterios } from '@/data'
 import { fmtData } from '@/lib/formatar'
 import { SecaoDados } from './SecaoDados'
@@ -37,6 +37,8 @@ export function MudancasCriterio({ dominio }: { dominio: FonteDaAba }) {
       )}
       {q.data && (
         <TabelaDados
+          limite={LIMITE_LINHAS}
+          unidade="mudanças"
           codigo={`CRITERIOS-${dominio}`}
           legenda="Mudanças de critério: data, descrição e métricas afetadas"
           vazio="Nenhuma mudança de critério registrada para esta fonte."

@@ -27,6 +27,8 @@ export interface ContextoPainelValor {
   reivindicarAlerta: (id: string) => boolean
   /** O cartão informa que está atualizando (conteúdo anterior esmaecido); o painel anuncia uma vez. */
   reportarAtualizando: (id: string, atualizando: boolean) => void
+  /** Escreve na região viva do painel (ex.: Expandir/Recolher de uma lista); no-op fora de painel. */
+  anunciar: (texto: string) => void
 }
 
 const Ctx = createContext<ContextoPainelValor | null>(null)
@@ -51,6 +53,8 @@ export function ProvedorContextoPainel({
   const primeiro = useRef<string | null>(null)
   const [ocupados, setOcupados] = useState<ReadonlySet<string>>(new Set())
   const [houve, setHouve] = useState(false)
+  const [aviso, setAviso] = useState('')
+  const anunciar = useCallback((texto: string) => setAviso(texto), [])
   const reportarAtualizando = useCallback((id: string, atualizando: boolean) => {
     setOcupados((atual) => {
       if (atual.has(id) === atualizando) return atual
@@ -59,7 +63,10 @@ export function ProvedorContextoPainel({
       else prox.delete(id)
       return prox
     })
-    if (atualizando) setHouve(true)
+    if (atualizando) {
+      setHouve(true)
+      setAviso('')
+    }
   }, [])
   const valor = useMemo<ContextoPainelValor>(
     () => ({
@@ -71,10 +78,12 @@ export function ProvedorContextoPainel({
         return primeiro.current === id
       },
       reportarAtualizando,
+      anunciar,
     }),
-    [filtrosAtivos, removerFiltro, limparFiltros, reportarAtualizando],
+    [filtrosAtivos, removerFiltro, limparFiltros, reportarAtualizando, anunciar],
   )
-  const anuncio = ocupados.size > 0 ? 'Atualizando painel' : houve ? 'Painel atualizado' : ''
+  const anuncio =
+    ocupados.size > 0 ? 'Atualizando painel' : aviso || (houve ? 'Painel atualizado' : '')
   return (
     <Ctx.Provider value={valor}>
       {children}
@@ -107,6 +116,7 @@ export function useContextoPainel(): ContextoPainelValor {
       limparFiltros: () => undefined,
       reivindicarAlerta: () => true,
       reportarAtualizando: () => undefined,
+      anunciar: () => undefined,
     }
   )
 }
