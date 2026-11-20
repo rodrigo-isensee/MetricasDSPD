@@ -36,6 +36,7 @@
 - E4.2 (react-frontend): S12, a frase de leitura volta a nomear o sistema; inventário dos gráficos de barras com categorias demais para o espaço.
 - E4.3 (tech-lead): review da frase do S12.
 - E4.4 (qa-engineer): QA da frase do S12.
+- E4.5 (react-frontend): padrão 10 maiores + Outros num componente só, em todos os gráficos afetados, e a volta da frase do S12.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -75,6 +76,8 @@ DECISÃO DO DONO (2026-11-20 12:45): Q-16 (E6, L6): a entrada na coluna Comprome
 DECISÃO DO DONO (2026-11-20 13:07): Q-17a (E8, L11): subtarefas (eh_subtarefa) não entram na E8; só os cards de granularidade story → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 13:07): Q-17b (E8, L11): bugs internos não entram na E8, como em ehDemanda no resto do painel → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opção B, promover agora para a homolog os lotes aprovados do back e do front; o !55 cresce e o dono valida e sobe para a main depois → "foque tudo na hml / depois subimos para a main" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 16:11): G-1 (E4, gráficos de barras com muitas categorias): até 12 categorias mostra todas; com 13 ou mais, as 10 maiores e uma barra Outros (N) com a soma, sempre por último; total preservado; lista completa em Ver como tabela → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros vale para todos os gráficos de barras afetados, inclusive apontamento e E7, num componente só; G-2 (teto de altura) fica na recomendação da UX (480 px), ajustável → "mas sao varios graficos com o mesmo problema" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-20 13:15: aberto pelo Jarvis como continuação do 110 (PEDIDO-TETO-BRIEF: o esqueleto do brief do 110 passou de 10000 caracteres só com o Fora do escopo). Etapas abertas migradas: L3 (E2.718 do 110) e K-445 (E2.719 do 110), as duas interrompidas pela queda da sessão das 13:08 com trabalho parcial sem commit nas worktrees te-lotes e front-f2b.
@@ -122,3 +125,4 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 16:06: E4.3 review da frase do S12 reprovado: A1 bloqueante (nenhum teste afirma o rótulo Sem sistema informado, sustentacao.tsx:388), A2 e A3 recomendados (comentário fora do lugar; tabela de reincidência com célula vazia). Volta única ao autor junto com o resultado do QA E4.4.
 - 2026-11-20 16:10: E1.1 L3 feito sem commit (te-lotes): E1, E9 e EI_FL3 em segmento único, contrato com segmentoPor todos e referenciaP85 única, regras, testes do server defasados desde o L1/L2 corrigidos, openapi regenerado; contratos 241 e metricas 1533. O web do back quebra no typecheck (estrategicas.tsx): E1.2. K-448 mesclado na develop do front (!56, aed2e8b). F10a aprovada no head 21c6c88 (E2.14; parecer em c3aa6035), na fila. Mapa real repetido à mão em testes do server: cartão K-461.
 - 2026-11-20 16:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-10.md b2fc2b4bdefa623dc46dacaf44749a315d6cbd2c8dfc58e045d7b6ee56710a23
+- 2026-11-20 16:11: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-11.md 01d652a63ffbb08dca8d9b2b8460fd898211dbccd20f59c7e63b60d4589fab6b
