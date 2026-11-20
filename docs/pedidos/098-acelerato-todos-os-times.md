@@ -52,6 +52,7 @@
 - E1.37 (node-backend): volta do QA do vocabulário (contagem de 169 categorias).
 - E1.38 (qa-engineer): delta do QA do vocabulário.
 - E1.39 (node-backend): vocabulário, prettier e contagem do teste pg no lote 2.
+- E1.40 (node-backend): B1 com a develop nova: conflito em checksums.json e migracoes.ts e a migração dos nomes dos times renumerada para 0045.
 
 ## Fora do escopo
 - Misturar Acelerato e BusinessMap em qualquer cálculo · `confirmado`
@@ -162,3 +163,5 @@ DECISÃO DO DONO (2026-11-19 17:46): Esclarece a P-098-V1 (A1 do review E1.32): 
 - 2026-11-19 19:35: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-14.md d54a5ff781a5ce0206901001e3ca23e7eae0c7c8c847b5174690ee7560905386
 - 2026-11-19 19:38: E1.39: prettier do ei-sust.test e contagem 169 no dominio-acelerato.pg.test; format:check e lint rc 0. fila727: commit e próximo lote.
 - 2026-11-19 21:49: Vocabulário dos times novos publicado na homologação (back, pipeline 192434, deploy 21:48, homolog 274a5777), com o K-342 e o bl1. Comandos ao dono para o DevOps: npx tsx src/entradas/ref-sync-ac.ts 2026-11-20; npx tsx src/entradas/criterios-ac.ts 2026-11-20; npx tsx src/entradas/coleta.ts ac --releitura --reconhecer-mudanca.
+- 2026-11-20 04:05: 2026-11-20: B1 retomado (nomes reais dos times, parado desde 18/11 com review e segurança aprovados e QA esperando a 0042 do T8, que já está na develop); merge da develop pela fila865 e renumeração da migração para 0045 (0043 e 0044 ocupadas).
+- 2026-11-20 04:09: brief selado docs/briefs/098-acelerato-todos-os-times-node-backend-19.md 43630cba0a532b8ef5ac73d348ba82e014737fe9fe0991ddcded5a085caf90f4
