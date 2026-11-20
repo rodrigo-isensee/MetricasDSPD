@@ -585,6 +585,8 @@
 - E2.572 (tech-lead): delta do review do K-431 sobre o teste de cobertura (apontamento-paginas.test.ts).
 - E2.573 (agile-coach): conciliação do KANBAN.md (cartões já resolvidos fora de Pronto) e lista real do que falta no pedido 110.
 - E2.574 (devops-engineer): volta do K-442, comando do resumo ao DevOps no pacote e2e (A6) e aviso antes de qualquer cobrança (A7).
+- E2.575 (tech-lead): delta do review do K-435 depois da volta E2.574.
+- E2.576 (react-frontend): cobertura dos 2 ramos do resumo-2 em modelo.ts:129 e :159 (lote B do front).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1919,3 +1921,7 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 07:50: brief selado docs/briefs/110-ship-to-production-devops-engineer-43.md 6a8155fc1ba1fcadf70b7a37ef8683b2814567d7bdfa0f84c834852c4bdcfa44
 - 2026-11-20 07:50: brief selado docs/briefs/110-ship-to-production-tech-lead-179.md 75c64b4c393a1171cfc5fd3997122908a50f99ac0895f9fe218d43651f89d2b4
 - 2026-11-20 07:52: K-431 commit do teste 4d78cedd (fila882); delta E2.572 aprovado (só testes no domínio 0089d679..4d78cedd, sem código de produção); parecer, lote e MRs pela fila884. E2.574 volta do K-442 feita (comando pelo pacote @metricas-dspd/e2e, aviso antes de qualquer cobrança); commits pela fila883, novo delta a seguir. Melhoria vista recorrente (E2.559, E2.565, E2.572): brief de parecer Sem commit leva PQ-1 de push que não tem como ser cumprido; para a retro e sugestão ao Forge.
+- 2026-11-20 07:52: K-442 volta commitada (0b953a64 parecer, f9170193 proposta; fila883); delta E2.575. Lote B do front (resumo-2, F1a, F7a sobre 96fcdbf): pronto rc 1 só na cobertura de ramos do web (99,96%, 6139/6141), e2e complementares 30 verdes; não mesclado; localização dos ramos pedida (fila885).
+- 2026-11-20 07:52: brief selado docs/briefs/110-ship-to-production-tech-lead-180.md d17fbe4e6dd8292b9b4cf9665bf097225f3732eadaaf0d3ba149b8a7df1ce102
+- 2026-11-20 07:53: Ramos do lote B em web/src/features/operacional/resumo/modelo.ts:129 (sem link) e :159 (singular/plural do empate), commit 54d7c05 do resumo-2 (fila844). E2.576 cobre; E2.575 delta do K-435 em curso.
+- 2026-11-20 07:53: brief selado docs/briefs/110-ship-to-production-react-frontend-70.md c2b0d1b3985ac8f035620d0de68efbe28afb6317a2537c76a54e5d6aebcb7a20
