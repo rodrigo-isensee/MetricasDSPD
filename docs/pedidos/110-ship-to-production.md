@@ -578,6 +578,7 @@
 - E2.565 (tech-lead): review do K-438 no front.
 - E2.566 (qa-engineer): QA do K-438 no front.
 - E2.567 (devops-engineer): K-435, proposta de alvo e2e mínimo do front na CI ou na rodada noturna (só documento).
+- E2.568 (tech-lead): review da proposta do K-435.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1895,3 +1896,4 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 07:36: brief selado docs/briefs/110-ship-to-production-devops-engineer-41.md 64fbe31254cd340ae7f4d6b03340cba493845db63d6c6986b790d82ca19c0f7f
 - 2026-11-20 07:37: Lote A do front na develop (96fcdbf): K-177 !35 (ad2ccb93), K-434 !36, barra sem fixação 048-03 !37; pronto rc 0 e e2e complementares rc 0 (fila871). Seguem promoção e publicação; depois CA-52, lote B, lote C com K-438, F6a e K-436.
 - 2026-11-20 07:38: E2.567 K-435: proposta escrita em docs/devops/110-k435-e2e-ci.md (hoje o e2e do front não roda em lugar visível; A @smoke no MR, B chromium noturno em 2 shards, C suíte em todo MR; recomenda B e depois A, sem serviço pago, cota do runner com o DevOps da Unifique). Commit barrado pelo sandbox (índice da worktree só leitura); commit e push pela fila878. ERRO-JARVIS: pedi commit ao agente numa worktree de MetricasDSPD-wt, onde só o assistente commita; daqui em diante, nessas worktrees, brief com Sem commit e commit pelo assistente.
+- 2026-11-20 07:38: brief selado docs/briefs/110-ship-to-production-tech-lead-177.md a2475f702e1ca03de1d767fd117ee6ef1b7951bcb113ed7e0aee1f8bff4b9414
