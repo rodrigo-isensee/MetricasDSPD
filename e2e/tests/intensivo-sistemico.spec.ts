@@ -273,6 +273,14 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
     expect(problemas).toEqual([])
   })
 
+  // Cartões grandes abrem recolhidos (P-110-41): expande antes de ler o corpo, como o usuário faria.
+  const expandir = async (page: Page, c: string) => {
+    const botao = page.getByTestId(`recolher-${c}`)
+    await expect(botao).toBeVisible()
+    if ((await botao.getAttribute('aria-expanded')) === 'false') await botao.click()
+    await expect(botao).toHaveAttribute('aria-expanded', 'true')
+  }
+
   test('SIS-CONS-04 Visão geral x origem: indicadores de contagem (BLOQUEADOS, O2, T9, E3) batem com o cartão do painel', async ({
     page,
   }) => {
@@ -298,6 +306,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
       expect(n, vg[c]).not.toBeNull()
       await page.goto(rota)
       await prontos(page)
+      await expandir(page, c)
       const cartao = (await page.getByTestId(`metrica-${c}`).innerText()).replace(/\s+/g, ' ')
       for (const x of [n![1], n![2]].filter(Boolean))
         if (!new RegExp(`(^|[^\\d.,])${x!.replace('.', '\\.')}([^\\d,]|$)`).test(cartao))
@@ -308,6 +317,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
     if (t9) {
       await page.goto('/tatico')
       await prontos(page)
+      await expandir(page, 'T9')
       const txt = (await page.getByTestId('metrica-T9').innerText()).replace(/\s+/g, ' ')
       const linhas = [...txt.matchAll(/Escopo cresceu (\d+)%/g)].map((m) => Number(m[1]))
       if (String(linhas.length) !== t9[2])
