@@ -40,6 +40,10 @@ test.describe('Selo de frescor e calibração nos painéis', () => {
   test('CT-06/07 calibração: painel visível, faixa status e selo no cartão', async ({ page }) => {
     await page.goto('/operacional?cadencia=sustentacao')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    // Com 2 ou mais avisos a faixa mora no grupo "N avisos sobre estes dados": abre antes de afirmar.
+    // Com um só (Sustentação) ela já aparece direto e não há botão.
+    const grupo = page.getByTestId('grupo-avisos-botao')
+    if ((await grupo.count()) > 0) await grupo.first().click()
     await expect(
       page
         .getByRole('status')
@@ -105,7 +109,7 @@ test.describe('Selo de frescor e calibração nos painéis', () => {
 })
 
 test.describe('Tela /dados', () => {
-  test('CT-16 acesso pela navegação e pelo link Entenda', async ({ page }) => {
+  test('CT-16 acesso pela navegação e pelo link Detalhes da coleta', async ({ page }) => {
     await page.goto('/operacional?cadencia=diaria')
     await page
       .getByRole('link', { name: /Dados e coletas/ })
@@ -115,7 +119,7 @@ test.describe('Tela /dados', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Dados e coletas' })).toBeVisible()
     await page.goto('/operacional?cadencia=diaria')
     await page
-      .getByRole('link', { name: /Entenda/ })
+      .getByRole('link', { name: /Detalhes da coleta/ })
       .first()
       .click()
     await expect(page).toHaveURL(/\/dados/)

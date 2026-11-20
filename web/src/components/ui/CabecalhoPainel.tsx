@@ -16,7 +16,7 @@ interface Props {
   slug: string
   /** "Copiar link desta visão" (padrão: sim; páginas de texto não têm visão para copiar). */
   copiarLink?: boolean
-  /** Frescor da fonte (selo, "Atualizado em", "Entenda"), abaixo da pergunta central. */
+  /** Frescor da fonte (selo, "Atualizado em", "Detalhes da coleta"), abaixo da pergunta central. */
   frescor?: React.ReactNode
   /** Conteúdo extra no cabeçalho (seletor de cadência, recorte). */
   children?: React.ReactNode
