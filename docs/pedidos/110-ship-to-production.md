@@ -518,6 +518,11 @@
 - E2.505 (ux-designer): volta do review das fatias do K-074 e K-075 (ordem de merge, D-1 decidida, páginas do índice, fatia F0 da barra).
 - E2.506 (react-frontend): barra de filtros sem fixação no front (decisão do dono 048-03 = A, porte da correção escrita na branch github/feature/048-usabilidade).
 - E2.507 (tech-lead): delta do review das fatias do K-074 e K-075.
+- E2.508 (node-backend): terceira volta do K-432 (seletores C4, C5 e C7 da segurança e texto do falso positivo), a última.
+- E2.509 (tech-lead): review da barra de filtros sem fixação no front.
+- E2.510 (qa-engineer): QA da barra de filtros sem fixação no front.
+- E2.511 (ux-designer): revisão de UX da barra de filtros sem fixação no front.
+- E2.512 (software-architect): volta do review do plano do K-211 (medida fria da V2 isolada, reaquecimento e worker sem pré-cálculo).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1734,3 +1739,9 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:03: E2.500 fatias do K-074 e K-075 reprovadas (ordem de merge errada; A2: a decisão do dono 048-03 = A, barra de filtros sem fixação, nunca chegou ao front: só existe nos commits d1df428b e fc1e59ff da github/feature/048-usabilidade, nunca mesclada). Volta do plano E2.505; porte da barra ao front E2.506 (worktree pela fila822). K-432: QA do segundo delta aprovado (126/126, C0 e C3 mortos).
 - 2026-11-20 02:04: brief selado docs/briefs/110-ship-to-production-react-frontend-59.md be389c5147493e4274893e82fe27de3c10edf1177a21909209ab7a3d5dfe2761
 - 2026-11-20 02:05: brief selado docs/briefs/110-ship-to-production-tech-lead-155.md 1ceff4cfb3ab8b4c416862b49cc2bfd09a2bc0f33dedc89517a352d1e35794bd
+- 2026-11-20 02:06: brief selado docs/briefs/110-ship-to-production-node-backend-99.md 9a57535bb68a6d1533f45aa7a95465938df9e35178860a17a13c5c7d4fd2ba8b
+- 2026-11-20 02:07: brief selado docs/briefs/110-ship-to-production-tech-lead-156.md 99e2e409101b8c032c1d2ca15d941a8f871df7dce4f4a7860af3d1abc6a997b5
+- 2026-11-20 02:07: brief selado docs/briefs/110-ship-to-production-qa-engineer-88.md e2a1bb1deb00f29fd07daf8e5c48cca83a095c882f620e479e2599697f92e32b
+- 2026-11-20 02:07: brief selado docs/briefs/110-ship-to-production-ux-designer-26.md 39290b3cc7c245aa84fb535026002c50f9a111203aac404c358f8f1965adc969
+- 2026-11-20 02:08: brief selado docs/briefs/110-ship-to-production-software-architect-30.md 68cdebc41a277d81bd7fe2bde78149086b580f71da0e4736545f1d917b265d09
+- 2026-11-20 02:08: E2.507 fatias do K-074 e K-075 aprovadas (1a7dbca3): ordem F0, F1, F7, F9, F8, F10, F2, F5, F3, F4, F12, F13, F14 (F6 livre); F11 encerrada sem cartão (MOB-CA-6 e 7 retirados por D-1 = a); corte em cartões por comportamento no parecer; A6 a A8 recomendados. MR pela fila825. K-211: review reprovou a medida fria da V2 (A1), volta E2.512. Barra sem fixação em 97b64be4 com review, QA e UX (E2.509 a E2.511). K-432 última volta E2.508.
