@@ -619,6 +619,7 @@
 - E2.606 (tech-lead): delta do review do K-446 depois da volta E2.605.
 - E2.607 (ux-designer): segunda volta do K-446, uma frase do CA-7.
 - E2.608 (react-frontend): terceira e última volta da F2, aplicar o K-446 (sem aviso Desfazer), A6 do review e A2 do QA.
+- E2.609 (node-backend): K-447, testes de processo filho sem /tmp fixo e docs:gerar que resolve conflito só na data.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2024,3 +2025,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 09:19: brief selado docs/briefs/110-ship-to-production-ux-designer-42.md 08069b6c26ab7322f7dbd89eb28d30bbddf40b81a53e2a4195daf15b393ddca6
 - 2026-11-20 09:19: brief selado docs/briefs/110-ship-to-production-react-frontend-77.md dfe1f3e53d1953a48fcbd7deb60de53349935ca9a0fbc4766e1e6d6911d10e30
 - 2026-11-20 09:20: E2.607 feito: CA-7 com a frase que o review E2.606 ditou (o cartão aparece no lugar, sem marcador, e a nota some). Decisão técnica do Jarvis: sem novo delta, porque o texto é literalmente o do review e o resto já foi aprovado. Commits e MR do K-446 pela fila916.
+- 2026-11-20 09:25: brief selado docs/briefs/110-ship-to-production-node-backend-105.md e54ce3c8645a4dd0a3a35b484f71cbf063c4156699c85112aefe752a326fff79
