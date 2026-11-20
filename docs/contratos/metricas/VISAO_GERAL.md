@@ -220,6 +220,21 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
         "additionalProperties": false
       }
     },
+    "semDadoReal": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parte": {
+            "type": "string",
+            "enum": ["operacional","tatico","estrategico","sustentacao","S1","FL1","FL2","FL3","SUST"]
+          },
+          "motivo": {"type":"string","minLength":1}
+        },
+        "required": ["parte","motivo"],
+        "additionalProperties": false
+      }
+    },
     "esperaInvisivel": {
       "type": "array",
       "items": {

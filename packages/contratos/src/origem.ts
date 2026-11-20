@@ -96,6 +96,8 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'TENDENCIA_FLUXO',
   // Pedido 077 (L7, K-211): a tendência da sustentação lê só o Acelerato real.
   'TENDENCIA_SUST',
+  // Pedido 110 (E2.321, P-110-52): a Visão geral usa o dado real; só compõe as partes de métricas reais (O/T/S e as esperas FL1 e SUST), e o Estratégico, FL2 e FL3 saem sem dado com o motivo.
+  'VISAO_GERAL',
 ])
 
 export const MOTIVO_AGUARDANDO_CAMPO = 'aguardando campo no quadro'

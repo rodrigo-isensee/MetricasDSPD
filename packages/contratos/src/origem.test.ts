@@ -44,7 +44,7 @@ import {
 } from './schemas'
 
 describe('origemDaMetrica (H-13)', () => {
-  it('é real exatamente para as 11 do FL1 com dado no quadro, a Espera invisível do FL1, BLOQUEADOS, O5 e O19 (pedido 075, 6b), a PV1 (pedido 060) e as 5 da sustentação carregadas', () => {
+  it('é real exatamente para as 11 do FL1 com dado no quadro, a Espera invisível do FL1, BLOQUEADOS, O5 e O19 (pedido 075, 6b), a PV1 (pedido 060), a VISAO_GERAL (pedido 110, E2.321) e as 5 da sustentação carregadas', () => {
     const reais = METRICA_IDS.filter((id) => origemDaMetrica(id) === 'real')
     expect([...reais].sort()).toEqual(
       [
@@ -56,6 +56,7 @@ describe('origemDaMetrica (H-13)', () => {
         ...['T1', 'T2', 'T3', 'T4', 'T6'], // T3: pedido 105 (E7.496); T1, T2, T4 e T6: pedido 105 (E7.100, P-7): separação pela prioridade nativa do BusinessMap
         ...['O21'], // pedido 099 (lote A1)
         ...['PV1'],
+        ...['VISAO_GERAL'], // pedido 110 (E2.321, P-110-52)
         ...['S2', 'S3', 'S4', 'S8', 'S10', 'S12'], // S12 só com o volume (pedido 099, D9)
         ...['S9'], // pedido 099 (D5a)
         ...['TENDENCIA_FLUXO', 'TENDENCIA_SUST'], // pedido 077 (L5, L7)
@@ -153,8 +154,9 @@ describe('origemDaMetrica (H-13)', () => {
     expect(corpoSemDadoReal('O26').motivo).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
   })
 
-  it('FL2, FL3 e a Visão geral seguem mock, sem motivo próprio', () => {
-    for (const id of ['E1', 'VISAO_GERAL'] as const) {
+  it('FL2 e FL3 seguem mock, sem motivo próprio; a Visão geral é real (110 E2.321)', () => {
+    expect(origemDaMetrica('VISAO_GERAL')).toBe('real')
+    for (const id of ['E1'] as const) {
       expect(origemDaMetrica(id)).toBe('sem-dado')
       expect(motivoDaOrigemSemDado(id)).toBeNull()
     }
@@ -193,7 +195,6 @@ describe('estado sem dado real (pedido 060, P3)', () => {
       expect(semDadoRealSchema.safeParse(corpoSemDadoReal(id)).success, id).toBe(true)
     }
     expect(motivoSemDadoReal('O14')).toBe('aguardando campo no quadro')
-    expect(motivoSemDadoReal('VISAO_GERAL')).toBe(MOTIVO_FONTE_REAL_NAO_DEFINIDA)
     expect(motivoSemDadoReal('E1')).toBe(MOTIVO_FONTE_REAL_NAO_DEFINIDA)
   })
 

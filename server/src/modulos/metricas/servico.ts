@@ -337,6 +337,9 @@ export class ServicoMetricas {
     };
     const ctx: ContextosMetricas = {
       bm: ctxBM,
+      ...(id === 'VISAO_GERAL' && this.deps.modoMock !== true ? { soDadoReal: true } : {}),
+      // 110 E2.330 (A1, S1 B do dono): a Visão geral real também não presume a escala; sem `escala_p` o S1 sai da Visão geral com o motivo.
+      ...(id === 'VISAO_GERAL' && this.deps.modoMock !== true && ac !== null && ac.base.chamados.some((c) => c.prioridade !== undefined && c.escala_p === undefined) ? { s1SemEscala: MOTIVO_ESCALA_NAO_PROJETADA } : {}),
       ac: acelerato.criarContextoAC(baseAC, corte, ac?.cal ?? CALENDARIO_PADRAO),
       ...(extReal !== undefined ? { ext: { bm: EXTENSAO_BM_VAZIA, ac: extReal } } : {}),
       ...(COMPLEMENTARES.has(id) && this.deps.extensoes && !real ? { ext: this.deps.extensoes() } : {}),

@@ -904,6 +904,25 @@ export const resultadoVisaoGeral = z.object({
     }),
   ),
   niveis: z.array(nivelVG),
+  /** 110 E2.321 (P-110-52): partes sem dado real na API real (nível ou espera invisível), com o motivo; ausente no mock. Nunca traz número. */
+  semDadoReal: z
+    .array(
+      z.object({
+        parte: z.enum([
+          'operacional',
+          'tatico',
+          'estrategico',
+          'sustentacao',
+          'S1',
+          'FL1',
+          'FL2',
+          'FL3',
+          'SUST',
+        ]),
+        motivo: z.string().min(1),
+      }),
+    )
+    .optional(),
   esperaInvisivel: z.array(
     z.object({
       nivel: z.enum(['FL1', 'FL2', 'FL3', 'SUST']),

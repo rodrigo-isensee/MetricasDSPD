@@ -1,5 +1,5 @@
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
-import type { Intervalo, ResultadoVisaoGeral } from '@metricas-dspd/contratos'
+import { MINIMO_AMOSTRA, motivoSemDadoReal, origemDaMetrica } from '@metricas-dspd/contratos'
+import type { Intervalo, MetricaId, ResultadoVisaoGeral } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo, FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { calcularEIAcelerato, calcularS1, calcularS2, type ContextoAC } from './acelerato'
 import {
@@ -16,6 +16,7 @@ import {
   calcularT9,
   type ContextoBM,
 } from './businessmap'
+import { periodoDe } from './businessmap/comum'
 
 type Alerta = ResultadoVisaoGeral['alertas'][number]
 type Indicador = ResultadoVisaoGeral['niveis'][number]['indicadores'][number]
@@ -40,7 +41,25 @@ function statusNivel(ind: readonly Indicador[]): NivelVG['status'] {
  * Visão geral: junta resultados dos dois domínios em BLOCOS SEPARADOS, com os padrões de cada
  * painel. Não faz nenhum cálculo que misture BusinessMap com Acelerato.
  */
-export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVisaoGeral {
+export function calcularVisaoGeral(
+  bm: ContextoBM,
+  ac: ContextoAC,
+  soDadoReal = false,
+  s1SemEscala?: string,
+): ResultadoVisaoGeral {
+  // 110 E2.321 (P-110-52): na API real, a parte cujas métricas ainda são mock não é calculada; sai em `semDadoReal` com o motivo, sem número.
+  const real = (...ids: MetricaId[]) =>
+    !soDadoReal || ids.every((i) => origemDaMetrica(i) === 'real')
+  const semDadoReal: NonNullable<ResultadoVisaoGeral['semDadoReal']> = []
+  const faltaDado = (
+    parte: NonNullable<ResultadoVisaoGeral['semDadoReal']>[number]['parte'],
+    id: MetricaId,
+  ) => semDadoReal.push({ parte, motivo: motivoSemDadoReal(id) })
+
+  // 110 E2.330 (A1, S1 B do dono): escala_p não projetada = o S1 não sai (nem indicador nem alerta); a parte S1 leva o motivo que o servidor informou.
+  const s1Omitido = s1SemEscala !== undefined
+  if (s1SemEscala !== undefined) semDadoReal.push({ parte: 'S1', motivo: s1SemEscala })
+
   const f12s = fluxo({ tipo: '12s' })
   const f12m = fluxo({ tipo: '12m' })
   const alertas: Alerta[] = []
@@ -88,11 +107,8 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
       valor: o12.vencidosCausaInterna,
       de: null,
     })
-  // Doze semanas sempre têm mais de 20 dias úteis: a taxa do O1 nunca é "insuficiente" aqui.
-  const diasNoLimite = o1.diasDentroDoLimite as Extract<
-    typeof o1.diasDentroDoLimite,
-    { status: 'ok' }
-  >
+  // Sem limite de WIP no recorte (H-12) a taxa não é publicada (n = 0): valor nulo e sem meta.
+  const diasNoLimite = o1.diasDentroDoLimite
   const operacional: Indicador[] = [
     {
       metrica: 'O2',
@@ -106,10 +122,11 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
     {
       metrica: 'O1',
       codigo: 'O1',
-      valor: diasNoLimite.pct,
+      valor: diasNoLimite.status === 'ok' ? diasNoLimite.pct : null,
       de: diasNoLimite.n,
       base: { n: diasNoLimite.n, unidade: 'dias úteis' },
-      status: o1.statusMeta as 'dentro' | 'fora',
+      // O1 sem limite de WIP no recorte ('sem-referencia') sai sem meta, nunca vaza para o enum.
+      status: o1.statusMeta === 'sem-referencia' ? 'sem-meta' : o1.statusMeta,
       amostra: null,
     },
     {
@@ -191,9 +208,11 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
   ]
 
   /* Estratégico */
-  const e2 = calcularE2(bm, f12m)
-  const e3 = calcularE3(bm, f12m)
-  if (e3.semFicha > 0)
+  const estrategicoReal = real('E2', 'E3')
+  const e2 = estrategicoReal ? calcularE2(bm, f12m) : null
+  const e3 = estrategicoReal ? calcularE3(bm, f12m) : null
+  if (e2 === null || e3 === null) faltaDado('estrategico', 'E2')
+  if (e3 !== null && e3.semFicha > 0)
     add({
       nivel: 'estrategico',
       metrica: 'E3',
@@ -202,7 +221,7 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
       valor: e3.semFicha,
       de: e3.comFicha.n,
     })
-  if (e2.statusMeta === 'fora' && e2.evolucaoVinculada.status === 'ok')
+  if (e2 !== null && e2.statusMeta === 'fora' && e2.evolucaoVinculada.status === 'ok')
     add({
       nivel: 'estrategico',
       metrica: 'E2',
@@ -211,29 +230,32 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
       valor: e2.evolucaoVinculada.pct,
       de: null,
     })
-  const estrategico: Indicador[] = [
-    {
-      metrica: 'E3',
-      codigo: 'E3',
-      valor: e3.semFicha,
-      de: e3.comFicha.n,
-      base: { n: e3.comFicha.n, unidade: 'iniciativas' },
-      status: e3.statusMeta === 'sem-referencia' ? 'insuficiente' : e3.statusMeta,
-      amostra: null,
-    },
-    {
-      metrica: 'E2',
-      codigo: 'E2',
-      valor: e2.evolucaoVinculada.status === 'ok' ? e2.evolucaoVinculada.pct : null,
-      de: e2.evolucaoVinculada.n,
-      base: { n: e2.evolucaoVinculada.n, unidade: 'itens de evolução' },
-      status: e2.statusMeta === 'sem-referencia' ? 'insuficiente' : e2.statusMeta,
-      amostra:
-        e2.evolucaoVinculada.status === 'insuficiente'
-          ? { n: e2.evolucaoVinculada.n, minimo: MINIMO_AMOSTRA }
-          : null,
-    },
-  ]
+  const estrategico: Indicador[] =
+    e2 === null || e3 === null
+      ? []
+      : [
+          {
+            metrica: 'E3',
+            codigo: 'E3',
+            valor: e3.semFicha,
+            de: e3.comFicha.n,
+            base: { n: e3.comFicha.n, unidade: 'iniciativas' },
+            status: e3.statusMeta === 'sem-referencia' ? 'insuficiente' : e3.statusMeta,
+            amostra: null,
+          },
+          {
+            metrica: 'E2',
+            codigo: 'E2',
+            valor: e2.evolucaoVinculada.status === 'ok' ? e2.evolucaoVinculada.pct : null,
+            de: e2.evolucaoVinculada.n,
+            base: { n: e2.evolucaoVinculada.n, unidade: 'itens de evolução' },
+            status: e2.statusMeta === 'sem-referencia' ? 'insuficiente' : e2.statusMeta,
+            amostra:
+              e2.evolucaoVinculada.status === 'insuficiente'
+                ? { n: e2.evolucaoVinculada.n, minimo: MINIMO_AMOSTRA }
+                : null,
+          },
+        ]
 
   /* Sustentação */
   const s2 = calcularS2(ac, sust)
@@ -257,7 +279,7 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
       valor: s2Fora,
       de: s2Pub.length,
     })
-  if (s1Fora > 0)
+  if (!s1Omitido && s1Fora > 0)
     add({
       nivel: 'sustentacao',
       metrica: 'S1',
@@ -279,15 +301,19 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
       status: grupoStatus(s2Pub.length, s2Fora),
       amostra: null,
     },
-    {
-      metrica: 'S1',
-      codigo: 'S1',
-      valor: s1Fora,
-      de: s1Pub.length,
-      base: { n: s1.base.n, unidade: 'chamados fechados' },
-      status: grupoStatus(s1Pub.length, s1Fora),
-      amostra: null,
-    },
+    ...(s1Omitido
+      ? []
+      : [
+          {
+            metrica: 'S1' as const,
+            codigo: 'S1' as const,
+            valor: s1Fora,
+            de: s1Pub.length,
+            base: { n: s1.base.n, unidade: 'chamados fechados' },
+            status: grupoStatus(s1Pub.length, s1Fora),
+            amostra: null,
+          },
+        ]),
     {
       metrica: 'S2',
       codigo: 'S2_P1',
@@ -300,18 +326,23 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
     },
   ]
 
-  const ei = [
-    { nivel: 'FL1' as const, r: calcularEIBM(bm, f12s, 'FL1') },
-    { nivel: 'FL2' as const, r: calcularEIBM(bm, f12s, 'FL2') },
-    { nivel: 'FL3' as const, r: calcularEIBM(bm, f12m, 'FL3') },
-    { nivel: 'SUST' as const, r: calcularEIAcelerato(ac, sust) },
+  const eiTodas = [
+    { nivel: 'FL1' as const, id: 'EI_FL1' as const, calc: () => calcularEIBM(bm, f12s, 'FL1') },
+    { nivel: 'FL2' as const, id: 'EI_FL2' as const, calc: () => calcularEIBM(bm, f12s, 'FL2') },
+    { nivel: 'FL3' as const, id: 'EI_FL3' as const, calc: () => calcularEIBM(bm, f12m, 'FL3') },
+    { nivel: 'SUST' as const, id: 'EI_SUST' as const, calc: () => calcularEIAcelerato(ac, sust) },
   ]
+  const ei = eiTodas.flatMap((x) => {
+    if (real(x.id)) return [{ nivel: x.nivel, r: x.calc() }]
+    faltaDado(x.nivel, x.id)
+    return []
+  })
   const hoje = bm.hojeIso
   return {
     dataCorte: hoje,
     recortes: {
       fluxo: o1.base.janela as Intervalo,
-      estrategico: e2.base.janela as Intervalo,
+      estrategico: e2?.base.janela ?? periodoDe(bm, f12m),
       sustentacao: s2.base.janela as Intervalo,
     },
     alertas,
@@ -323,12 +354,16 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
         indicadores: operacional,
       },
       { nivel: 'tatico', fonte: 'BusinessMap', status: statusNivel(tatico), indicadores: tatico },
-      {
-        nivel: 'estrategico',
-        fonte: 'BusinessMap',
-        status: statusNivel(estrategico),
-        indicadores: estrategico,
-      },
+      ...(e2 === null
+        ? []
+        : [
+            {
+              nivel: 'estrategico' as const,
+              fonte: 'BusinessMap' as const,
+              status: statusNivel(estrategico),
+              indicadores: estrategico,
+            },
+          ]),
       {
         nivel: 'sustentacao',
         fonte: 'Acelerato',
@@ -336,6 +371,7 @@ export function calcularVisaoGeral(bm: ContextoBM, ac: ContextoAC): ResultadoVis
         indicadores: sustentacao,
       },
     ],
+    ...(semDadoReal.length > 0 ? { semDadoReal } : {}),
     esperaInvisivel: ei.map(({ nivel, r }) => ({
       nivel,
       fonte: r.fonte,
