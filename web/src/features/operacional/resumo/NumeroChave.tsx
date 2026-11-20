@@ -50,7 +50,10 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
     corpo = (
       <div className="flex flex-col items-start gap-1 text-sm" data-testid={`numero-${id}-oculto`}>
         <span>{TEXTO_RESUMO.oculto}</span>
-        <Botao className="text-xs" onClick={() => prefs?.mostrar(cartao)}>
+        <Botao
+          className="text-xs [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+          onClick={() => prefs?.mostrar(cartao)}
+        >
           {TEXTO_RESUMO.mostrarOculto}
         </Botao>
       </div>
@@ -78,7 +81,10 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
         <span className="flex items-center gap-1">
           <Icone nome="alerta" /> Não foi possível carregar este número.
         </span>
-        <Botao className="text-xs" onClick={onTentarDeNovo}>
+        <Botao
+          className="text-xs [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+          onClick={onTentarDeNovo}
+        >
           Tentar de novo
         </Botao>
       </div>
