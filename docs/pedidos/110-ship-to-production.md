@@ -1851,3 +1851,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:33: brief selado docs/briefs/110-ship-to-production-tech-lead-173.md f585b9fa97912c41a62b2890362b780dca28d97b5a96f5069397cd3b11453ff4
 - 2026-11-20 03:36: brief selado docs/briefs/110-ship-to-production-security-engineer-41.md d412fdf45b0fe73334cc9b9c14cf2c21f61ff9db3bd17ff4c9f245a19331cc06
 - 2026-11-20 03:37: Plano do K-146 aprovado (E2.554, d596766b): ordem server no eslint 10, TS 6 do back, TS 6 do front; raiz e front no eslint 10 esperam o jsx-a11y; TS 7 por último. MR pela fila857. F6a aprovada no review (E2.551) e na UX (E2.553), QA E2.552 em curso. K-431 com o CA-AP-11 em 34166aed; segurança E2.550 em curso; K-433 em 787b5166 com o K-431.
+- 2026-11-20 03:38: E2.550: segurança aprovou a troca do CA-AP-11 no K-431 (paginasLidas só lê o contador, lista fechada, caso novo sem pedido); lote do back K-432 com K-088 e K-431 liberado, depois o K-433 (fila858).
+- 2026-11-20 03:42: Plano do K-146 na develop do back (!78, abafe767). Passo 1 (server no eslint 10) fica para depois da 0.4.0, para não mexer em lock e lint do back na janela da versão.
