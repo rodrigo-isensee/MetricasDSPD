@@ -72,8 +72,15 @@ describe('CT-45 e CT-46: natureza pelo prefixo e prioridade só da escala P', ()
     }
   });
   it.each([
-    ['SSSC - REQUISICAO - NORMAL'], ['SSSC - INCIDENTE - MEDIA'], ['SSSC - INCIDENTE - alta'], ['SSSC - PADRAO'], ['DHO - ALTA'], ['CONTABILIDADE - PADRAO'], [''],
+    ['SSSC - REQUISICAO - NORMAL'], ['SSSC - INCIDENTE - MEDIA'], ['SSSC - INCIDENTE - alta'], ['DHO - ALTA'], ['SSSC - PADRÃO'], ['sssc - padrao'], ['SSSC - PADRAO '], ['PROJETO NOVA ERA - PADRAO'], ['CONTABILIDADE - PADRAO'], ['CONTABILIDADE - PADRÃO '], [''],
   ])('%s: grafia sem acento, caixa diferente, outra área ou vazio ficam sem prioridade', (valor) => { expect(prioridadeDaEscala(valor)).toBeNull(); });
+});
+
+describe('098 E1.30: prioridades PADRÃO dos times novos valem P4 (P-098-V1 = A)', () => {
+  it.each([['SSSC - PADRAO'], ['PROJETO NOVA ERA - PADRÃO'], ['CONTABILIDADE - PADRÃO']])('%s -> P4, escala não P', (valor) => {
+    expect(prioridadeDaEscala(valor)).toBe('P4');
+    expect(escalaPDaPrioridade(valor)).toBe(false);
+  });
 });
 
 describe('etapas: nome da biblioteca e nível de resolução', () => {

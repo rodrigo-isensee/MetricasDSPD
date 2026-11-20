@@ -47,6 +47,9 @@ const FAMILIAS_D12 = ['SSSC - INCIDENTE', 'SSSC - REQUISI\u00c7\u00c3O', 'DSPD -
 const PRIORIDADE_D12 = new Map<string, PrioridadeEscala>(
   FAMILIAS_D12.flatMap((f) => Object.entries(NIVEL_PARA_P).map(([nivel, p]) => [`${f} - ${nivel}`, p] as const)),
 );
+/** Decisão do dono (P-098-V1 = A, 2026-11-19, 17:46): as três prioridades PADRÃO dos times novos ficam exatamente como NORMAL (P4 e fora do S1). Nomes exatos, sem normalizar caixa nem acento. */
+const PADRAO_PARA_P4 = ['SSSC - PADRAO', 'PROJETO NOVA ERA - PADR\u00c3O', 'CONTABILIDADE - PADR\u00c3O'] as const;
+for (const nome of PADRAO_PARA_P4) PRIORIDADE_D12.set(nome, 'P4');
 /**
  * Prioridade P1 a P5: a escala P como está (`P<n> - ...`) e as quatro famílias da D-12 (SSSC - INCIDENTE, SSSC - REQUISIÇÃO,
  * DSPD - INCIDENTE e DSPD - REQUISIÇÃO) pelo mapa URGENTE = P1, ALTA = P2, o nível do meio = P3, NORMAL = P4, BAIXA = P5, por nome exato

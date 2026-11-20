@@ -8,7 +8,7 @@ import {
   type Chamado,
   type EtapaChamado,
 } from './index'
-import { classeDaEtapaEI } from './totalizadores'
+import { classeDaEtapaEI, motivoDaPendencia, pausaOSla } from './totalizadores'
 
 // Pedido 105, E7.243: EI_SUST pelo tempo por etapa (P-EI-1 B, P-EI-2 A, P-EI-3). Dados fictícios, nomes de etapa do domínio real.
 const HOJE = '2026-10-09T18:00:00-03:00'
@@ -156,5 +156,44 @@ describe('EI_SUST pelo tempo por etapa (pedido 105, E7.243)', () => {
     expect(classeDaEtapaEI('Causa Raiz')).toBe('final')
     expect(classeDaEtapaEI('Revisão')).toBe('final')
     expect(classeDaEtapaEI('Em Andamento')).toBe('time')
+  })
+
+  it('pedido 098, Q1 e Q2: etapas de trabalho são do time; Nova GMUD e To-Do, fila inicial; fim para o relógio; as quatro esperas novas, não decididas', () => {
+    for (const n of [
+      'Em Desenvolvimento',
+      'Em Preparação',
+      'Code Review',
+      'Em Testes',
+      'Projeto em Execução',
+      'Validação DSPD SSVO',
+      'Em Analise',
+    ])
+      expect(classeDaEtapaEI(n), n).toBe('time')
+    for (const n of ['Nova GMUD', 'To-Do']) expect(classeDaEtapaEI(n), n).toBe('fila-inicial')
+    for (const n of ['Projeto Concluído', 'Não Aprovado / Cancelado'])
+      expect(classeDaEtapaEI(n), n).toBe('final')
+    for (const n of [
+      'Aguardando Atualização',
+      'Aguardando RDM',
+      'Aguardando Teste',
+      'Aguardando Execução',
+    ]) {
+      expect(classeDaEtapaEI(n), n).toBe('nao-decidida')
+      expect(pausaOSla(n), n).toBe(false)
+      expect(motivoDaPendencia(n, null), n).toBeNull()
+    }
+  })
+
+  it('pedido 098, decisão do dono de 2026-11-19 17:22: as 7 etapas parecidas contam como tempo do time', () => {
+    const sete = [
+      'Em Preparação HML',
+      'Em Preparação Produção',
+      'Em Testes HML',
+      'Enviar Comunicação',
+      'Anexar Evidências de Testes',
+      'Preparar RDM',
+      'Em Elaboração',
+    ]
+    for (const n of sete) expect(classeDaEtapaEI(n), n).toBe('time')
   })
 })

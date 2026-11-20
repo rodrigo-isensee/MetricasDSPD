@@ -54,29 +54,51 @@ Grafia dos nomes: como no plano §2.1 e na resp. 2 e 3. A resp. 3 também cita "
 
 | Código (`tipo_ticket_key`) | Rótulo (`tipo_ticket`) | Origem |
 |---|---|---|
-| 23 | DSPD - SSSC | D-8 (plano §0); dash §1 (população base); consulta só leitura de 2026-11-01 (E4.32), 6907 chamados |
+| 23 | DSPD - SSSC | D-8 (plano §0); dash §1 (população base); consulta só leitura de 2026-11-01 (E4.32), 6907 chamados; mantido no recorte de todos os times (P-098-1 = (a), ADR 0031) |
 
 ## 5. Organizações (`ref_dominio` campo `organizacao_recorte`)
 
-D-8: "as duas organizações do DSPD (nova e antiga)". Só as do próprio DSPD aparecem aqui; nenhuma organização cliente.
+Recorte de todos os times (ADR 0031, que revê a D-8): organizações 3 e 13 (decisão 6 do dono, 2026-11-12). Só as do próprio DSPD aparecem aqui; nenhuma organização cliente. O rótulo é o texto exato da origem.
 
 | Código (`organizacao_key`) | Rótulo (`organizacao`) | Origem |
 |---|---|---|
-| 3 | UNIFIQUE - DSPD SUSTENTAÇÃO E PEQUENAS MELHORIAS (fila nova) | dash §1; resp. 9; consulta só leitura de 2026-11-01 (E4.32), 5278 chamados no tipo 23 |
+| 3 | UNIFIQUE - DSPD SUSTENTAÇÃO E PEQUENAS MELHORIAS | dash §1; resp. 9; consulta só leitura de 2026-11-01 (E4.32), 5278 chamados no tipo 23 |
+| 13 | UNIFIQUE - DSPD - INTERNO | decisão 6 (6a) do dono, 2026-11-12 15:32; pedido 098, A2 |
 
-Fila antiga: a consulta de 2026-11-01 (E4.32) procurou, em qualquer tipo, nomes com "SUSTENTACAO", "SUSTENTAÇÃO" e "DPTO SISTEMA" e não achou "UNIFIQUE - DSPD SUSTENTACAO (DPTO SISTEMA PD)"; a única organização que apareceu é a fila nova (chave 3). Decisão do dono (E4.32): entra só a fila nova. A fila nova tem ainda 7 chamados em outros tipos (chaves 26, 36 e 40), que ficam fora porque só o tipo 23 entra. ESCRITORIO DE PROJETO (chave 8, 63 chamados) e INTERNO (chave 13, 1004 chamados) ficam fora por decisão do dono.
+Histórico: a D-8 falava em "as duas organizações do DSPD (nova e antiga)". A consulta de 2026-11-01 (E4.32) não achou a fila antiga ("UNIFIQUE - DSPD SUSTENTACAO (DPTO SISTEMA PD)") e o dono decidiu, na E4.32, só a organização 3. A organização 3 tem ainda chamados em outros tipos (chaves 26, 36 e 40), que ficam fora porque só o tipo 23 entra. ESCRITÓRIO DE PROJETO (chave 8) continua fora (decisão 6).
 
-A contagem `fora_organizacoes_recorte` da primeira carga (ADR 0023 item 5) mostra, sem nome, quantos chamados SSSC das 3 equipes ficam fora da lista; maior que zero vira pergunta ao dono antes de publicar o painel.
+A organização 3 é também a dos incidentes: pela regra do dono de 2026-11-19 17:23, incidente é só o chamado da organização 3 com a categoria do time e a subcategoria INCIDENTE (§10).
+
+A contagem `fora_organizacoes_recorte` (ADR 0023 item 5) mostra, sem nome, quantos chamados do tipo 23 e das equipes do §6 ficam fora das organizações 3 e 13. Na coleta 10 da homologação (2026-11-19) foram 628; pela decisão P-098-3 = A (2026-11-19 16:22), eles seguem fora e o painel é publicado. Um número diferente numa coleta futura volta ao dono antes de publicar.
 
 ## 6. Equipes (`ref_dominio` campo `equipe`)
 
-Nunca para comparação entre times (briefing 7.1).
+Nunca para comparação entre times (briefing 7.1); equipe é só filtro. Recorte de todos os times (ADR 0031): as 20 equipes do tipo 23, sem REMOVER EQUIPE e 00. Geral (decisões P-098-1 = (a) e P-110-40). Rótulo = texto exato da origem, com o espaço do fim quando existe (equipe 103; E1.24 e decisão do dono de 2026-11-19 14:52). Nomes de empresa ou marca no rótulo (PAYTRACK, GUPY) são nome de time ou de sistema, não de cliente (decisão do dono de 2026-11-12 15:27). Ordem: a do arquivo.
 
 | Código (`equipe_key`) | Rótulo (`equipe`) | Origem |
 |---|---|---|
 | 7 | SSSC TOTVS | dash §1; D-8; consulta de 2026-11-01 (E4.32), 4114 chamados |
+| 202 | SSSC INTERNO | pedido 098, A2 |
 | 9 | SSSC SENIOR | dash §1; D-8; consulta de 2026-11-01 (E4.32), 1052 chamados |
+| 8 | UNIFIQUE MÓVEL - BTV | pedido 098, A2 |
 | 332 | SSSC FLUIG | dash §1; D-8; consulta de 2026-11-01 (E4.32), 94 chamados |
+| 145 | SEPR - PROJETOS | pedido 098, A2 |
+| 259 | SEPR - SSSC | pedido 098, A2 |
+| 165 | SSVO - MELHORIAS - INTEGRADOR PROTHEUS | pedido 098, A2 |
+| 194 | SSSC PROJETOS | pedido 098, A2 |
+| 103 | `PROJETO NOVA ERA ` (com espaço no fim) | pedido 098, A2; rótulo corrigido na E1.24 |
+| 6 | TI INFRAESTRUTURA | pedido 098, A2 |
+| 318 | GOVERNANÇA DE TI | pedido 098, A2 |
+| 27 | SEGURANÇA DA INFORMAÇÃO - GOVERNANÇA DE SI E PRIVACIDADE | pedido 098, A2 |
+| 129 | PROJETO NOVA ERA - FLUIG | pedido 098, A2 |
+| 196 | SSSC INFRA | pedido 098, A2 |
+| 205 | SSVO - UPDATES | pedido 098, A2 |
+| 229 | SSVO - SERVICEDESK - MINHA UNIFIQUE | pedido 098, A2 |
+| 261 | SEPR - SI | pedido 098, A2 |
+| 342 | SSSC PAYTRACK | pedido 098, A2 |
+| 343 | SSSC GUPY | pedido 098, A2 |
+
+"Pedido 098, A2" = a lista do recorte de todos os times (`docs/analises/098-recorte-e-dicionario.md` §1.2, saída das consultas rodadas pelo dono em 2026-11-12), conferida pela coleta 10 da homologação (0 chamado fora do recorte).
 
 ## 7. Etapas (`ref_dominio` campo `etapa`; vale para `status` e para `estatisticas.workflow.etapas[].descricao`)
 
@@ -90,6 +112,18 @@ Status = etapa atual (plano §1.1, P-DS-6). Nomes observados na doc do dash, flu
 "Em Atendimento N1/N2/N3" aparece abreviado no dash; a grafia separada acima é a leitura da abreviação e é conferida na carga inicial. A classificação de cada etapa (nível N1 a N3 e fornecedor da S4, Pendente da S9, Aguardando atribuição da S10, totalizadores) não é desta lista: segue o briefing §3.4 e a T5.3, e o que o dash classifica de forma diferente não é unificado sem o dono (dash §6, plano §3.3).
 
 **Preenchido na E4.42 (K-190, 2026-11-01), com os nomes exatos da consulta só leitura E4.40:** 44 nomes distintos de etapa (79 pares de chave e nome; o nome se repete por workflow), com `codigo` e `rotulo` iguais ao nome, na ordem da frequência. Os nomes de `status` da carga (38 chaves) são todos nomes dessa lista, e o mesmo vocabulário vale para `status` e para a etapa. Nenhuma normalização de acento ou caixa: a comparação é por igualdade exata (a causa da carga de 2026-11-01 não era grafia, e sim a lista vazia). A lista está em `docs/architecture/fontes/acelerato-dominio.json`, campo `etapa`.
+
+**Times novos (pedido 098, E1.30 e E1.31, 2026-11-19; ADR 0031 §2):** a lista passa a **69 nomes**: os 44 acima, 4 grafias de nomes já aceitos e 21 nomes novos dos times de desenvolvimento e mudança. A classe de cada nome é da biblioteca (`packages/metricas/src/acelerato/totalizadores.ts`), não desta lista; nome que entra aqui sem classe vira tempo do time. As classes abaixo são decisões do dono:
+
+| Classe | Nomes | Decisão | Marca (T2.6) |
+|---|---|---|---|
+| tempo do time (trabalho) | Em Desenvolvimento, Em Preparação, Code Review, Em Testes, Projeto em Execução, Validação DSPD SSVO, Enviar Comunicação, Anexar Evidências de Testes, Preparar RDM, Em Elaboração, Em Preparação HML, Em Preparação Produção, Em Testes HML | Q1 (P-098-V3a) = A, 2026-11-19 17:02; etapas parecidas = A, 17:22 | `098:vocabulario-etapas-times-novos` |
+| fila inicial (como Novo) | Nova GMUD, To-Do | Q1 = A | idem |
+| final (para o relógio, como Concluído) | Projeto Concluído, Não Aprovado / Cancelado | Q1 = A | idem |
+| espera não decidida (não pausa o prazo; separada na espera invisível, como Aguardando Mudança e Aguardando Aprovação) | Aguardando Atualização, Aguardando RDM, Aguardando Teste, Aguardando Execução | Q2 (P-098-V3b) = A, 17:04 | idem |
+| grafia de nome já aceito (mesma classe do nome, a biblioteca compara sem caixa) | BackLog (Backlog), Aguardando aprovação (Aguardando Aprovação), Em validação (Em Validação), Em Analise (Em Análise) | regra já decidida (`098-d3-vocabulario.md` §3.2) | `098:vocabulario-times-novos` |
+
+Nomes de etapa que aparecem só no histórico (`estatisticas.workflow.etapas[]`) e ainda não estão aqui ficam nulos e contados (`fora_dominio_etapa`); se caírem numa das famílias acima, entram pela mesma decisão, sem pergunta nova (`098-de-para-categorias-etapas.md` §2.2).
 
 ## 8. Prioridades (`ref_dominio` campo `prioridade`)
 
@@ -105,6 +139,8 @@ Valor bruto em domínio fechado, os três vocabulários juntos (plano §2 linha 
 A resp. 4 escreve as duas primeiras linhas de forma abreviada (`SSSC - REQUISICAO|INCIDENTE - NORMAL/BAIXA/MEDIA/ALTA/URGENTE`); a forma expandida acima é a leitura dessa notação e é conferida na carga inicial com o dono (contagem de fora do domínio, sem o valor).
 
 **Preenchido na E4.42 (K-190, 2026-11-01), com os nomes exatos da consulta só leitura E4.40 e a D-12 do dono:** 23 nomes (a escala P com 5 e as quatro famílias com os níveis que existem na carga; 29 chamados sem prioridade ficam nulos). A grafia real tem acento (`REQUISIÇÃO`, `MÉDIA`); as formas sem acento das linhas acima não ocorrem na carga e não entram. `codigo` e `rotulo` iguais ao nome. O mapa para a escala P é do normalizador (`prioridadeDaEscala`), por nome exato e sem normalizar: URGENTE = P1, ALTA = P2, MÉDIA = P3, NORMAL = P4, BAIXA = P5, para SSSC - INCIDENTE, SSSC - REQUISIÇÃO, DSPD - INCIDENTE e DSPD - REQUISIÇÃO (**decisão D-12 do dono, 2026-11-01**); a escala `P<n> - ...` vale como está; vazio e outras áreas (DHO, CONTABILIDADE, PROJETO NOVA ERA) ficam sem prioridade (contagem `prioridade_fora_da_escala_p`). Mudar o mapa é mudança de critério (T2.6).
+
+**Times novos (pedido 098, E1.30, 2026-11-19; ADR 0031 §2):** a lista passa a **26 nomes** (`acelerato-dominio.json`, campo `prioridade`). Decisão do dono P-098-V1 = A (2026-11-19 17:00): **SSSC - PADRAO, PROJETO NOVA ERA - PADRÃO e CONTABILIDADE - PADRÃO valem P4**, como NORMAL, com o prazo da matriz do DSPD (`ref_alvo_prioridade`). O mapa é do normalizador, por nome exato (`PADRAO_PARA_P4`, `normalizador.ts:51`); marca `098:vocabulario-times-novos` (S1, S2, S3, S4, S10 e espera invisível). Isso substitui, para CONTABILIDADE e PROJETO NOVA ERA, o "sem prioridade" do parágrafo acima. Continuam sem prioridade, nulos e contados: vazio, DHO e qualquer valor fora da lista.
 
 ## 9. Status de SLA (`CHECK` de `status_sla_pa` e `status_sla_r` no staging; plano §5.2)
 
@@ -123,6 +159,11 @@ O veredito normalizado (plano §3.1) é função pura no normalizador; nulo fica
 | prefixos da fila antiga | a preencher na carga inicial com o dono | o dash classifica o resto como "outro" (dash §5.1); a natureza da fila antiga não está nos documentos |
 
 **Preenchido na E4.42 (K-190, 2026-11-01), pela decisão (c) do dono:** quatro prefixos, como vieram da consulta E4.40 (a categoria usa hífen ou espaço depois da letra): `SSSC-I-` e `SSSC-I ` = incidente; `SSSC-R-` e `SSSC-R ` = requisição. `codigo` = o prefixo, `rotulo` = `incidente` ou `requisicao`. Ficam sem natureza (fora das duas): SSSC-P, PEQUENA, TESTADE e Outros. A linha "prefixos da fila antiga" acima fica sem valor: a fila antiga não existe no tipo 23 e as organizações fora da 3 não entram (decisão b). Sem nenhum prefixo no `ref_dominio`, a projeção não começa (`listas-vazias`).
+
+**Regra de incidente do dono (2026-11-19 17:23; ADR 0031 §3):** incidente é só o chamado da organização DSPD Sustentação (organização 3, §5) com a categoria do time e a subcategoria INCIDENTE; fora isso não é incidente. Hoje são as categorias `SSSC-I-` e `SSSC-I `, as únicas lidas pelos painéis de incidente (S8 e O17).
+- **Sem natureza (nem incidente, nem requisição):** SSSC-P, PEQUENAS MELHORIAS, Outros e as famílias de desenvolvimento (`SSSC-DEV-`, inclusive SSSC-DEV-INCIDENTE-PROTHEUS, Q3 = A de 2026-11-19 17:22, e SSSC-DEV-BUG-*), configuração (`SSSC-CFG-`), mudança (`SSSC-GMUD-`, RDM), atualização (`SSSC-ATU-`), administração (`SSSC-ADM-`) e `SSSC-M-`; e os prefixos R de outras áreas (`SEPR-R `, `SSVO-R-`, `SSVO-R `), que ficam sem natureza porque "requisição" não muda painel nenhum hoje (`098-de-para-categorias-etapas.md` §2.1). Ficam nulas e contadas em `natureza_sem_prefixo`. TESTADEV444 nem entra na lista `categoria` (§12).
+- **Times novos:** os incidentes dos demais times virão na organização 3, com a categoria do time e a subcategoria INCIDENTE. O prefixo de incidente desse time entra nesta lista, pela grafia exata da origem, quando aparecer, pela mesma regra e sem pergunta nova; entra pelo `ac:ref-sync` como versão de critério (decisão P-E3-1).
+- **Lacuna conhecida:** a natureza é calculada só pelo prefixo (`naturezaDaCategoria`, `normalizador.ts:36`), sem a organização. Um chamado da organização 13 com categoria `SSSC-I-` contaria como incidente, contra a regra do dono. A correção é código (fora desta lista), depois de uma consulta só de leitura mostrar se o caso existe.
 
 ## 11. Como o dono preenche as chaves (consulta só de domínio)
 
@@ -144,6 +185,8 @@ A saída (chaves, nomes do DSPD e contagens) preenche os §4 a §6 por um commit
 ## 12. Categoria e descrição do workflow (`ref_dominio` campos `categoria` e `descricao_workflow`; Segurança A5)
 
 Origem: A5 do parecer `docs/security/056-coletor-f1-f2.md` (texto livre só entra por domínio fechado), feito na volta 1 da F2 (E4.12, 3b2f98f). Valores: consulta de valores distintos abaixo, rodada só leitura na máquina do dono em 2026-10-31 (pedido 056, E4.22; saída fora do repositório, sem linha de chamado), e **decisão do dono de 2026-10-31 19:01**: entram todas as 136 categorias devolvidas, inclusive inativas e variantes de grafia, **menos TESTADEV444**, e todas as 19 descrições do workflow. Totais: **135 categorias** e **19 descrições do workflow**, no arquivo versionado `docs/architecture/fontes/acelerato-dominio.json` (campos `categoria` e `descricao_workflow`, na ordem da saída da consulta; a lista não é copiada aqui). Variantes de grafia (por exemplo, hífen e travessão, com e sem acento) e nomes iguais com chaves diferentes ficam como linhas distintas, porque a conferência é por igualdade exata.
+
+**Times novos (pedido 098, E1.30, 2026-11-19; ADR 0031 §2):** pela mesma regra de 2026-10-31, entram 29 categorias novas do recorte de todos os times (`098-de-para-categorias-etapas.md` §1.1); TESTADEV444 continua fora. Totais: **169 categorias** e **19 descrições do workflow** (sem mudança). As 5 chaves novas de nomes que já estão na lista (de-para §1.2) entraram na volta E1.36 (135 + 29 + 5 = 169). Os nomes de workflow dos times novos ficam fora até a P-098-V4 (o `fluxo` nulo tira o chamado do S11, com contagem). Natureza das categorias novas: §10.
 
 | Campo no `ref_dominio` | Valor conferido (origem) | Contagem fora do domínio (`ctl_coleta_contagem`) | Lista vazia ou valor fora dela | Uso |
 |---|---|---|---|---|
@@ -174,6 +217,8 @@ SELECT 'descricao_workflow' AS lista, NULL AS chave, e.descricao_workflow AS nom
 ```
 
 O caminho `json` é o mesmo da Q2 (`sql.ts`). Na 12b, `n` conta etapas do workflow (uma linha por etapa do `JSON_TABLE`), não chamados. O dono confere a saída antes do commit: valor que traga nome de pessoa ou de organização cliente fica fora da lista (vira nulo com contagem), não entra no `ref_dominio`. A saída de 2026-10-31 preencheu o arquivo versionado acima (E4.25), que entra por um commit revisado; mudar a lista depois é mudança de critério (T2.6), como as demais. Alternativa equivalente a duas consultas: manter o `UNION ALL` com `COLLATE` explícito na coluna de texto das duas metades; não foi rodada, por isso não é o texto vigente.
+
+**Limites das consultas 12a e 12b no recorte de todos os times (ADR 0031):** (1) o filtro é o do recorte antigo (nomes das 3 equipes SSSC e `LIKE` de organização); no recorte novo, o filtro é por chave, com as listas do arquivo: `c.tipo_ticket_key IN (<tipo_recorte>) AND c.organizacao_key IN (<organizacao_recorte>) AND c.equipe_key IN (<equipe>)`, como a Q1 (`sql.ts`); (2) o `GROUP BY` sobre a intercalação do servidor junta grafias que a coleta trata como valores diferentes (caixa, acento, espaço no fim; `098-d3-vocabulario.md` §2.2, item 1). Para conferir a grafia exata, o nome é agrupado por byte: `CAST(CONVERT(categoria USING utf8mb4) AS BINARY)` no lugar de `categoria` (e o mesmo para `e.descricao_workflow`). Essa forma não foi rodada; por isso a 12a e a 12b continuam como o texto vigente do recorte antigo, e o que entra no arquivo a partir do 098 vem das saídas só de domínio conferidas no `098-de-para-categorias-etapas.md`.
 
 ## 13. Ordem das etapas no desenho do fluxo (`ref_dominio` campo `etapa_fluxo`; L9-c do pedido 069)
 

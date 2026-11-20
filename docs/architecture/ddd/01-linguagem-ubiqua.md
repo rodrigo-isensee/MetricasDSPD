@@ -39,7 +39,7 @@ Regra: o termo canônico é o da primeira coluna (confirmação do idioma penden
 | Chamado | [`ticket`](../../especificacao/domain/support/ticket.md) | `dspd_ac.dim_chamado`; `Chamado` | Chamado de sustentação, com resultado de SLA e prioridade | briefing 3.2 |
 | Etapa do chamado | [`ticket-stage-interval`](../../especificacao/domain/support/ticket-stage-interval.md) | `dspd_ac.fato_etapa_chamado`; `EtapaChamado` | Intervalo do chamado numa etapa, mapeado a um dos cinco totalizadores | briefing 3.2, 3.4 |
 | Natureza do chamado | [`ticket-nature`](../../especificacao/domain/support/ticket-nature.md) | `dim_chamado.natureza` | Requisição ou incidente | briefing 3.2 |
-| Equipe de sustentação | [`support-team`](../../especificacao/domain/support/support-team.md) | `dim_chamado.equipe` | SSSC TOTVS, SENIOR ou FLUIG; é filtro, nunca comparação | briefing 3.2, CLAUDE.md |
+| Equipe de sustentação | [`support-team`](../../especificacao/domain/support/support-team.md) | `dim_chamado.equipe` | Um dos times do recorte do Acelerato: todos os do tipo DSPD - SSSC nas organizações 3 e 13 (20 equipes, lista `equipe` de `acelerato-dominio.json`); é filtro, nunca comparação | briefing 3.2, ADR 0031, CLAUDE.md |
 | Prioridade (P1 a P5) | [`priority`](../../especificacao/domain/support/priority.md) | `dim_chamado.prioridade` | Resultado da matriz impacto × urgência | briefing 3.4 |
 | Impacto | [`impact-level`](../../especificacao/domain/support/impact-level.md) | `dim_chamado.impacto` | Alto, Médio, Baixo | briefing 3.4 |
 | Urgência | [`urgency-level`](../../especificacao/domain/support/urgency-level.md) | `dim_chamado.urgencia` | Alta, Média, Baixa | briefing 3.4 |

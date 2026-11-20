@@ -47,6 +47,30 @@ const ETAPAS_REAIS = [
   'Em Avaliação de Escalação', 'Nova Demanda', 'Em Aprovação',
   'Aguardando Janela de Mudança (Deploy Produção)', 'Solicitar RDM', 'Testes Integrados (Usuários)',
   'Pronto para Desenvolver', 'Planejamento',
+  'Aguardando aprovação', 'Em validação', 'BackLog',
+  // E1.31 (pedido 098, Q1 e Q2 do dono), grafia por byte da fila692
+  'Em Desenvolvimento',
+  'Em Preparação',
+  'Code Review',
+  'Em Testes',
+  'Projeto em Execução',
+  'Validação DSPD SSVO',
+  'Enviar Comunicação',
+  'Anexar Evidências de Testes',
+  'Preparar RDM',
+  'Em Elaboração',
+  'Em Preparação HML',
+  'Em Preparação Produção',
+  'Em Testes HML',
+  'Nova GMUD',
+  'To-Do',
+  'Projeto Concluído',
+  'Não Aprovado / Cancelado',
+  'Aguardando Atualização',
+  'Aguardando RDM',
+  'Aguardando Teste',
+  'Aguardando Execução',
+  'Em Analise',
 ];
 /** Prioridades da E4.40, sem as 29 nulas. */
 const PRIORIDADES_REAIS = [
@@ -58,6 +82,7 @@ const PRIORIDADES_REAIS = [
   'SSSC - REQUISIÇÃO - ALTA', 'P1 - CRÍTICO', 'P5 - PLANEJADO/MUITO BAIXO',
   'DSPD - INCIDENTE - ALTA', 'DSPD - REQUISIÇÃO - ALTA', 'DSPD - INCIDENTE - MÉDIA',
   'SSSC - REQUISIÇÃO - URGENTE', 'DSPD - REQUISIÇÃO - MÉDIA',
+  'SSSC - PADRAO', 'PROJETO NOVA ERA - PADR\u00c3O', 'CONTABILIDADE - PADR\u00c3O',
 ];
 
 async function listasDoArquivo() {
@@ -73,14 +98,14 @@ describe('E4.42: o arquivo de domínio traz etapa, prioridade e natureza_prefixo
   it('os três campos existem e não estão vazios (a ausência deles foi a causa da E4.39)', () => {
     for (const campo of ['etapa', 'prioridade', 'natureza_prefixo'] as const) expect(dominios[campo]?.length ?? 0, campo).toBeGreaterThan(0);
   });
-  it('etapa: os 44 nomes distintos reais, nome exato em código e rótulo (status e etapa partilham o vocabulário)', () => {
+  it('etapa: os 69 nomes distintos (44 da E4.40, 3 grafias dos times novos, E1.30, e 22 das famílias Q1 e Q2, E1.31), nome exato em código e rótulo (status e etapa partilham o vocabulário)', () => {
     expect(STATUS_REAIS.every((s) => ETAPAS_REAIS.includes(s))).toBe(true);
-    expect(ETAPAS_REAIS).toHaveLength(44);
+    expect(ETAPAS_REAIS).toHaveLength(69);
     expect(dominios.etapa!.map((i) => i.codigo)).toEqual(ETAPAS_REAIS);
     expect(dominios.etapa!.every((i) => i.codigo === i.rotulo)).toBe(true);
   });
-  it('prioridade: os 23 nomes reais, nome exato em código e rótulo', () => {
-    expect(PRIORIDADES_REAIS).toHaveLength(23);
+  it('prioridade: os 26 nomes (23 da E4.40 e as 3 PADRÃO, E1.30), nome exato em código e rótulo', () => {
+    expect(PRIORIDADES_REAIS).toHaveLength(26);
     expect([...dominios.prioridade!.map((i) => i.codigo)].sort()).toEqual([...PRIORIDADES_REAIS].sort());
     expect(dominios.prioridade!.every((i) => i.codigo === i.rotulo)).toBe(true);
   });
@@ -190,6 +215,69 @@ describe('E4.42: natureza pelo prefixo da categoria real e prioridade pela escal
     expect(prioridadeDaEscala('DSPD - REQUISIÇÃO - MÉDIA')).toBe('P3');
     expect(prioridadeDaEscala(null)).toBeNull();
     expect(prioridadeDaEscala('DHO - ALTA')).toBeNull();
+  });
+});
+
+/** E1.30 (pedido 098): as 29 categorias novas da fila689 (regra do dono de 31/10), chave e nome exato; TESTADEV444 (1664) fica fora por ser de teste. */
+const CATEGORIAS_NOVAS: readonly [string, string][] = [
+  ['2118', "SSSC-GMUD-RDM - REQUISIÇÃO DE MUDANÇA-PROTHEUS"],
+  ['2108', "SSSC-GMUD-PADRAO-PROTHEUS"],
+  ['3394', "SSSC-DEV-INCIDENTE-PROTHEUS"],
+  ['2119', "SSSC-GMUD-RDM - REQUISIÇÃO DE MUDANÇA-SENIOR"],
+  ['2109', "SSSC-GMUD-PADRAO-SENIOR"],
+  ['2217', "SSSC-ATU-ACUMULADOS-PROTHEUS"],
+  ['3396', "SSSC-DEV-MELHORIA-SENIOR"],
+  ['1161', "SSSC-R - Carga de Dados"],
+  ['2231', "SSSC-ADM-TERCEIROS-PROTHEUS"],
+  ['2120', "SSSC-GMUD-RDM - REQUISIÇÃO DE MUDANÇA-FLUIG"],
+  ['343', "SSSC-R - Análise de Processos"],
+  ['1584', "SEPR-R P 3) Projeto médio (até 300h)"],
+  ['2221', "SSSC-ATU-RELEASE-PROTHEUS"],
+  ['2122', "SSSC-GMUD-RDM - REQUISIÇÃO DE MUDANÇA-OUTROS"],
+  ['2219', "SSSC-ATU-ACUMULADOS-FLUIG"],
+  ['2218', "SSSC-ATU-ACUMULADOS-SENIOR"],
+  ['2227', "SSSC-ADM-EQUIPE INTERNA-PROTHEUS"],
+  ['3365', "SSSC-M-PROTHEUS - AGENDAMENTOS E INTEGRACOES"],
+  ['2112', "SSSC-GMUD-PADRAO-OUTROS"],
+  ['2373', "SSVO-R-APLICATIVO MINHA UNIFIQUE-Análise de Impacto"],
+  ['1583', "SEPR-R P 2) Projeto pequeno (até 80h)"],
+  ['1582', "SEPR-R P 1) Melhoria (16h)"],
+  ['1687', "SSVO-R - Integrações - Outros"],
+  ['2121', "SSSC-GMUD-RDM - REQUISIÇÃO DE MUDANÇA-BI"],
+  ['2222', "SSSC-ATU-RELEASE-SENIOR"],
+  ['2209', "SSSC-DEV-FEATURE-SENIOR"],
+  ['2234', "SSSC-ADM-TERCEIROS-OUTROS"],
+  ['3367', "SSSC-M-FLUIG - SERVICOS"],
+  ['2114', "SSSC-GMUD-EMERGENCIAL-SENIOR"],
+];
+describe('E1.30: vocabulário dos times novos, parte 1', () => {
+  it('categoria: as 29 novas estão no arquivo, com chave e nome exatos, e TESTADEV444 fica fora', () => {
+    expect(CATEGORIAS_NOVAS).toHaveLength(29);
+    for (const [codigo, rotulo] of CATEGORIAS_NOVAS) expect(dominios.categoria, rotulo).toContainEqual({ codigo, rotulo });
+    expect(dominios.categoria!.map((i) => i.rotulo)).not.toContain('TESTADEV444');
+    expect(dominios.categoria!.map((i) => i.codigo)).not.toContain('1664');
+  });
+  it('categoria nova é reconhecida pela allow-list; TESTADEV444 cai fora do domínio e é contada', async () => {
+    const listas = await listasDoArquivo();
+    for (const [, categoria] of CATEGORIAS_NOVAS) {
+      const c = new Contadores();
+      expect(registroChamado(projetada({ categoria }), listas, c).payload.categoria, categoria).toBe(categoria);
+      expect(c.entradas()).toEqual([]);
+    }
+    const c = new Contadores();
+    expect(registroChamado(projetada({ categoria: 'TESTADEV444' }), listas, c).payload.categoria).toBeNull();
+    expect(c.obter('fora_dominio_categoria')).toBe(1);
+  });
+  it('as três PADRÃO passam pela allow-list e viram P4; texto parecido segue fora do domínio', async () => {
+    const listas = await listasDoArquivo();
+    for (const prioridade of ['SSSC - PADRAO', 'PROJETO NOVA ERA - PADR\u00c3O', 'CONTABILIDADE - PADR\u00c3O']) {
+      const c = new Contadores();
+      expect(registroChamado(projetada({ prioridade }), listas, c).payload.prioridade, prioridade).toBe(prioridade);
+      expect(prioridadeDaEscala(prioridade)).toBe('P4');
+    }
+    const c = new Contadores();
+    expect(registroChamado(projetada({ prioridade: 'SSSC - PADR\u00c3O' }), listas, c).payload.prioridade).toBeNull();
+    expect(c.obter('fora_dominio_prioridade')).toBe(1);
   });
 });
 
