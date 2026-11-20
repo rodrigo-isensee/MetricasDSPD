@@ -723,6 +723,7 @@
 - E2.710 (ux-designer): delta da revisão de UX da F5, anúncio do Desfazer.
 - E2.711 (qa-engineer): delta do QA da F9c no head final.
 - E2.712 (qa-engineer): delta do QA da F5 no head final.
+- E2.713 (tech-lead): delta do review da F10a, Menu pela esquerda.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2338,3 +2339,5 @@ DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Obj
 - 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-126.md 27121c8009f9e6ceb72c4a0ea50a64c552693abcd9e4d0331718e38ed1d3903a
 - 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-127.md d92fdd3d130052f40b480703b0465c2940b32ec174049d601e2c68d4d2fd31c9
 - 2026-11-20 12:23: fila934: 0.4.0 mesclada na develop (!90, develop c17bef4b); segue changelog, pacotes, homolog e PR da main. E2.711 QA da F9c aprovado em 438c2c6 (47 verdes, 12 @movel por projeto, mutante do texto morre; celular-webkit pendente de prova). F9c aprovada: pareceres e fila pela fila983 (depois do F9a + F9b).
+- 2026-11-20 12:24: E2.698 QA da F10a aprovado em b111521 (30 verdes; fronteira 1359/1360 medida; Menu em x=0, Mais pela direita; foco preso e Esc; mutante max-[1359px] morre). Review do último commit E2.713 antes dos pareceres.
+- 2026-11-20 12:24: brief selado docs/briefs/110-ship-to-production-tech-lead-219.md ed988efb1c76ad799a40d6ac82cf87975fd4fdc14551fb4fcb7e63606be68810
