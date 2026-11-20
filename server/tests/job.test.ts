@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ambienteFilhoComTmp } from './ajuda-cli-filho.js';
 import { descarregarApm, type AgenteFlush } from '../src/plataforma/apm.js';
 import { CODIGO, arquivoDaEntrada, comandoDoFilho, entradaExiste, esperarFilho, executarEntrada, instalarSinais, passosPresentes } from '../src/plataforma/job.js';
 
@@ -207,7 +208,7 @@ describe('executarEntrada e SIGTERM (processo real)', () => {
   async function sinalizar(modo: string, extra: Record<string, string>) {
     const pronto = join(dir, `s-${modo}`);
     const filho = spawn(process.execPath, ['--import', 'tsx', 'tests/fixtures/job-sinal.ts', modo], {
-      cwd: process.cwd(), env: { PATH: process.env.PATH ?? '', JOB_PRONTO: pronto, ...extra }, stdio: ['ignore', 'pipe', 'inherit'],
+      cwd: process.cwd(), env: ambienteFilhoComTmp({ JOB_PRONTO: pronto, ...extra }), stdio: ['ignore', 'pipe', 'inherit'],
     });
     let saida = '';
     filho.stdout.on('data', (b: Buffer) => { saida += b.toString(); });
