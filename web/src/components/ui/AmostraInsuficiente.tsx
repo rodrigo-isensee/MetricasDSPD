@@ -5,6 +5,7 @@ import { fmtInteiro, textoJanela } from '@/lib/formatar'
 import { Botao } from './Botao'
 import { filtrosUnicos, useContextoPainel } from './ContextoPainel'
 import { Icone } from './Icone'
+import { usePedirNota } from './NotaAmostraTabela'
 
 interface Props {
   n: number
@@ -128,14 +129,15 @@ export function AmostraInsuficiente({
   )
 }
 
-/** Célula de tabela para estatística não publicada: nunca em branco (6.3). */
+/**
+ * Célula de tabela para estatística não publicada: nunca em branco (6.3). A explicação não fica em
+ * `title` (sem equivalente no toque): a `TabelaDados` escreve a nota sob a tabela (MOB-CA-26).
+ */
 export function CelulaInsuficiente() {
+  usePedirNota()
   return (
     <span>
-      <span aria-hidden="true">—</span>{' '}
-      <abbr title="Menos de 20 itens: a estatística não é publicada" className="no-underline">
-        amostra insuficiente
-      </abbr>
+      <span aria-hidden="true">—</span> amostra insuficiente
     </span>
   )
 }

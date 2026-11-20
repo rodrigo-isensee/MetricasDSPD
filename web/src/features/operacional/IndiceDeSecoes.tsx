@@ -39,7 +39,7 @@ export function IndiceDeSecoes({
     <nav
       ref={nav}
       aria-label="Ir para"
-      className={`flex flex-wrap items-center gap-2 bg-fundo text-sm ${fixo ? 'z-20 md:sticky md:top-[var(--h-cabecalho)]' : ''}`}
+      className={`flex flex-wrap items-center gap-2 bg-fundo text-sm ${fixo ? 'z-20 fixavel:sticky fixavel:top-[var(--h-cabecalho)]' : ''}`}
     >
       <span className="text-texto-2">Ir para:</span>
       {visiveis.map(([id, nome]) => (

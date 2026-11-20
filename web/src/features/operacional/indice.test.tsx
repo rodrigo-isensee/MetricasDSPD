@@ -25,15 +25,15 @@ describe('IndiceDeSecoes fora de um painel com preferências', () => {
   it('por padrão segue o fluxo da página: não é fixo nem publica --h-indice', () => {
     render(<IndiceDeSecoes secoes={[['prazos', 'Prazos', []]]} />)
     const nav = screen.getByRole('navigation', { name: 'Ir para' })
-    expect(nav).not.toHaveClass('md:sticky')
+    expect(nav).not.toHaveClass('fixavel:sticky')
     expect(document.documentElement.style.getPropertyValue('--h-indice')).toBe('')
   })
 
   it('com fixo, fica logo abaixo do cabeçalho, pela variável CSS, sem --h-filtros (K-416, 048-03)', () => {
     render(<IndiceDeSecoes fixo secoes={[['prazos', 'Prazos', []], SECAO_MAIS_METRICAS]} />)
     const nav = screen.getByRole('navigation', { name: 'Ir para' })
-    expect(nav).toHaveClass('md:sticky', 'z-20', 'bg-fundo')
-    expect(nav.className).toContain('md:top-[var(--h-cabecalho)]')
+    expect(nav).toHaveClass('fixavel:sticky', 'z-20', 'bg-fundo')
+    expect(nav.className).toContain('fixavel:top-[var(--h-cabecalho)]')
     expect(nav.className).not.toContain('--h-filtros')
     for (const link of screen.getAllByRole('link')) expect(link).toHaveClass('alvo')
   })

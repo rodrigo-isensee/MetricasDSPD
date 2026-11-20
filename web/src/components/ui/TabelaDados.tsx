@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import { ContextoNota, NotaAmostraTabela, useNotaDaTabela } from './NotaAmostraTabela'
 import { RodapeExpandir, useCorteDeLinhas } from './ExpandirLinhas'
 import { RegiaoRolavel } from './RegiaoRolavel'
 import { TermoDica } from './TermoDica'
@@ -48,12 +49,16 @@ export function TabelaDados({
 }: TabelaDadosProps) {
   const idTabela = useId()
   const idTexto = useId()
+  const idNota = useId()
+  const { registro, temNota } = useNotaDaTabela()
   const corte = useCorteDeLinhas(linhas.length, limite)
   const visiveis = limite === undefined ? linhas : linhas.slice(0, corte.quantas)
   const cortada = limite !== undefined && corte.cortavel
-  const descrito = [descritoPor, cortada ? idTexto : undefined].filter(Boolean).join(' ')
+  const descrito = [descritoPor, cortada ? idTexto : undefined, temNota ? idNota : undefined]
+    .filter(Boolean)
+    .join(' ')
   return (
-    <>
+    <ContextoNota.Provider value={registro}>
       <RegiaoRolavel
         rotulo={`Tabela de ${legenda}`}
         testid={codigo ? `tabela-${codigo}` : undefined}
@@ -115,6 +120,7 @@ export function TabelaDados({
           </tbody>
         </table>
       </RegiaoRolavel>
+      {temNota && <NotaAmostraTabela id={idNota} />}
       {cortada && (
         <RodapeExpandir
           total={linhas.length}
@@ -129,6 +135,6 @@ export function TabelaDados({
           {...(regiao ? { regiao } : {})}
         />
       )}
-    </>
+    </ContextoNota.Provider>
   )
 }

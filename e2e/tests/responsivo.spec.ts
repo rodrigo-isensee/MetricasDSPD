@@ -172,31 +172,58 @@ test('M6 rótulos do eixo X do O4 a 320 px sem sobreposição e sem rolagem hori
   expect(sobra).toBeLessThanOrEqual(0)
 })
 
-test('A11Y-13 alvos >= 24 px (e >= 44 px abaixo de 768) nos controles do shell e filtros', async ({
-  painel,
-  page,
-}) => {
-  for (const [w, min] of [
-    [1280, 24],
-    [375, 44],
-  ] as const) {
-    await page.setViewportSize({ width: w, height: 800 })
-    await painel.ir('/operacional?cadencia=diaria')
-    const pequenos = await page
-      .locator('header button, header a, header select, [data-testid="barra-filtros"] button')
-      .evaluateAll(
-        (els, m) =>
-          els
-            .filter((e) => {
-              const r = e.getBoundingClientRect()
-              return r.width > 0 && (r.width < m || r.height < m)
-            })
-            .map(
-              (e) =>
-                `${e.textContent?.trim().slice(0, 20)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`,
-            ),
-        min,
-      )
-    expect(pequenos, `@${w}`).toEqual([])
-  }
+/** Alvos do shell e dos filtros menores que `min` px na largura `w` (WCAG 2.5.8). */
+async function alvosPequenos(
+  painel: { ir: (rota: string) => Promise<unknown> },
+  page: import('@playwright/test').Page,
+  w: number,
+  min: number,
+): Promise<string[]> {
+  await page.setViewportSize({ width: w, height: 800 })
+  await painel.ir('/operacional?cadencia=diaria')
+  return page
+    .locator('header button, header a, header select, [data-testid="barra-filtros"] button')
+    .evaluateAll(
+      (els, m) =>
+        els
+          .filter((e) => {
+            const r = e.getBoundingClientRect()
+            return r.width > 0 && (r.width < m || r.height < m)
+          })
+          .map(
+            (e) =>
+              `${e.textContent?.trim().slice(0, 20)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`,
+          ),
+      min,
+    )
+}
+
+// O alvo de 44 px vale com ponteiro de toque (any-pointer: coarse), em qualquer largura; sem toque, vale 24 px (MOB-CA-1 e 2).
+test.describe('A11Y-13 alvos de toque', () => {
+  test.describe('com toque', () => {
+    test.use({ hasTouch: true })
+
+    for (const w of [375, 1280]) {
+      test(`A11Y-13 alvos >= 44 px com toque a ${w} px`, async ({ painel, page }) => {
+        await page.setViewportSize({ width: w, height: 800 })
+        await painel.ir('/operacional?cadencia=diaria')
+        // garante que o critério medido é o de toque, não o de largura
+        expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(true)
+        expect(await alvosPequenos(painel, page, w, 44), `@${w} toque`).toEqual([])
+      })
+    }
+  })
+
+  test.describe('sem toque', () => {
+    test.use({ hasTouch: false })
+
+    for (const w of [375, 1280]) {
+      test(`A11Y-13 alvos >= 24 px sem toque a ${w} px`, async ({ painel, page }) => {
+        await page.setViewportSize({ width: w, height: 800 })
+        await painel.ir('/operacional?cadencia=diaria')
+        expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(false)
+        expect(await alvosPequenos(painel, page, w, 24), `@${w} sem toque`).toEqual([])
+      })
+    }
+  })
 })
