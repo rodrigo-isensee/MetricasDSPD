@@ -1960,3 +1960,4 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 08:32: E2.584 delta do review da F9a aprovado (A1 resolvido; A2 recomendado = cartão K-443: links em frase em LegendaPercentis, Calibracao, LegendaPrevisao e SemDadosDaFonte, nos cartões dos painéis). F9a aprovada nos três portões no head 736f49fb; pareceres e fila do front pela fila899.
 - 2026-11-20 08:32: K-433 merge da develop commitado (6550dd56, diff --check rc 0; fila898); pronto e pg em curso; delta E2.586.
 - 2026-11-20 08:32: brief selado docs/briefs/110-ship-to-production-tech-lead-183.md 19ceb6e90751cd6743278c72461daa093ffb61f177e698b6ff35c8f5f7e54566
+- 2026-11-20 08:35: E2.586 delta do K-433 aprovado (cada arquivo ficou inteiro de um lado; contrato do teto do K-431 preservado; testes da develop válidos). F9a com pareceres commitados (e99decc6, fila899). Parecer, MR e merge do K-433 pela fila900; depois o pedido da 0.4.0 ao tech-lead.
