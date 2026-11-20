@@ -717,6 +717,7 @@
 - E2.704 (tech-lead): delta do review da F5.
 - E2.705 (ux-designer): delta da revisão de UX da F5.
 - E2.706 (tech-lead): delta do review da F9c, asserção do aviso.
+- E2.707 (react-frontend): F5, anúncio do Desfazer limpo, sumiço anunciado e seção só limpa se mudar.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -843,6 +844,9 @@ DECISÃO DO DONO (2026-11-20 10:31): Q-12 (T13): vínculo predecessor que já ex
 DECISÃO DO DONO (2026-11-20 10:31): K-446 A2: cartão oculto no padrão, mostrado só nesta visita, ocultado de novo e depois Mostrar no marcador sai também do padrão (comportamento atual mantido, sem desfazer com estado anterior) → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 10:50): F10a: entre 1024 e 1359 px, tema, Preferências e Ajuda ficam no botão Mais opções e o cabeçalho segue com uma linha; o texto dos MOB-CA-9 e 10 é ajustado a isso → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a especificação aprovada, não é escolha nova de produto → "Compartilhar da F13 só no toque (pointer coarse), como a MOB-CA-22 especifica; no mouse fica o Copiar link" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:02): Q-13 (E4, L5): projeto com entregas filhas das duas naturezas fica com a natureza da maioria das filhas entregues; empate = misto, contado à parte; sem filha = sem natureza, contado à parte; natureza de hoje, não a da data de início → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:03): Q-13 (E4, L5), substitui a resposta A das 12:02: o projeto aparece nas duas naturezas, proporcional às entregas filhas (Evoluir = Produto e Habilitador); natureza de hoje, não a da data de início → "Q-13 quero mudar para C a decisao" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:05): Q-13b (E4, L5): projeto sem nenhuma entrega concluída fica fora da conta de Evoluir e Manter, numa contagem à parte (sem entrega concluída), visível no painel → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2314,3 +2318,5 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 - 2026-11-20 11:59: E2.703 feita (438c2c6, no remoto pela fila979): asserção com o Firefox, sem outra do texto antigo, mob-aviso-navegador 4/4. Delta E2.706.
 - 2026-11-20 11:59: brief selado docs/briefs/110-ship-to-production-tech-lead-216.md 8e91939fcddc52d0d21e52549b5996fc421f2e64507b4fed74334e7c7b9bee33
 - 2026-11-20 12:01: E2.706 review da F9c aprovado em 438c2c6. E2.705 UX da F5 aprovado com A7 (Preferências: o Desfazer some sem anúncio e o anuncioDesfeito nunca é limpo, a região de status reexibe texto falso, WCAG 4.1.3): entra na volta curta da F5 junto com o review E2.704. Fila de QA no head final depois da 0.4.0 (carga): F10a b111521, F9c 438c2c6, F5. Para a retrospectiva e sugestão ao Forge: briefs de review de outro repositório levam carimbo de branch e PQ-1 de push impossíveis (relatado por 8 agentes hoje); forge-check proximo não abre o pedido fora do repositório.
+- 2026-11-20 12:02: E2.704 delta do review da F5 reprovado em 4c18687: A1 a A3 do review, A1 e A2 do QA e A1 a A6 do UX resolvidos; sem snapshot velho por outro caminho; A1 bloqueante novo (anuncioDesfeito nunca limpo, o mesmo A7 do UX) e A2 recomendado (definirSecaoAberta tira o Desfazer sem mudança). Volta curta E2.707. Q-13 reapresentada ao dono no pedido de decisões.
+- 2026-11-20 12:07: brief selado docs/briefs/110-ship-to-production-react-frontend-104.md e9762a6bbf546f34fa146b8c0861adc32b2f4262d06dc39dcb1588762c2e5da7
