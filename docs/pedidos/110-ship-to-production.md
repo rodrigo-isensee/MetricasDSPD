@@ -729,6 +729,7 @@
 - E2.716 (ux-designer): delta da revisão de UX da F8.
 - E2.717 (qa-engineer): delta do QA da F8 e as falhas de e2e contra a base.
 - E2.718 (node-backend): plano T e E, lote L3, parte do back (segmento único).
+- E2.719 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2359,3 +2360,5 @@ DECISÃO DO DONO (2026-11-20 12:45): Q-16 (E6, L6): a entrada na coluna Comprome
 - 2026-11-20 12:47: brief selado docs/briefs/110-ship-to-production-qa-engineer-128.md d97c993cceeb11f7a123914a105a6144b2adb9a21f14ecd8257616bb49cc9078
 - 2026-11-20 12:50: E2.714 L1 e L2 feitos (a915d695 no remoto pela fila990): T7, EI_FL2 e a previsão de término no mapa real, versões t7-dado-real e e5-dado-real; a Visão geral passa a mostrar o FL2 real (efeito esperado, a UX confere no lote). E2.715 review da F8 aprovado em 18c39f8; E2.716 UX da F8 aprovado (A6 recomendado em indice.test.tsx:129). Lote do back caiu só no prettier do K-447 (pg 397): fila991. E2.718 L3.
 - 2026-11-20 12:50: brief selado docs/briefs/110-ship-to-production-node-backend-115.md 1067fd13e131fd26a73071a6cc246db7e1d7a054208c32b826e7e473ac040f53
+- 2026-11-20 12:56: fila991: K-447 formatado (6e6c4dd7); lote do back refaz. fila992: pareceres da F5 em 2d5ad93d; worktree front-f2b (feature/ux-marcadores-ocultas a partir da F5, corte por arquivo). E2.719 K-445.
+- 2026-11-20 12:56: brief selado docs/briefs/110-ship-to-production-react-frontend-105.md 1301d607e791507804820fe0e3541f4ca7830203f0f3febc75dac2a665a70a09
