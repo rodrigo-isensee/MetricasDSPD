@@ -721,6 +721,8 @@
 - E2.708 (tech-lead): delta do review da F2, teste do MarcadorOculto.
 - E2.709 (tech-lead): delta do review da F5, anúncio do Desfazer.
 - E2.710 (ux-designer): delta da revisão de UX da F5, anúncio do Desfazer.
+- E2.711 (qa-engineer): delta do QA da F9c no head final.
+- E2.712 (qa-engineer): delta do QA da F5 no head final.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2331,3 +2333,7 @@ DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Obj
 - 2026-11-20 12:13: brief selado docs/briefs/110-ship-to-production-ux-designer-58.md be6f28574af34086ba242d41363f522291c88c98a59a491bbaa984e2f9f5e80c
 - 2026-11-20 12:13: brief selado docs/briefs/110-ship-to-production-tech-lead-218.md 49373b8a91c2fbaaa3a9da25a9da08bdac33a6d32a213265bf0108aff0067c68
 - 2026-11-20 12:15: F5 em 4d47468: E2.709 review aprovado (A1 e A2 resolvidos; A1 recomendado novo, dois mutantes sobrevivem, vira K-456) e E2.710 UX aprovado (A7 resolvido). Falta o QA no head final depois da 0.4.0. fila970w: celular-webkit só existe com CI=1 e faltam bibliotecas do sistema; prova fica com o dono ou o CI.
+- 2026-11-20 12:17: 0.4.0 verde (fila965b): pronto rc 0 em f6467a52 (ramos 100%, web 1942), pg 378/378; o assistente segue o fluxo da versão. Carga caiu para 10: QA no head final da F10a (E2.698, brief regerado para b111521), da F9c (E2.711, 438c2c6) e da F5 (E2.712, 4d47468), cada um com 1 worker.
+- 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-125.md 139e0eadaccd1e622182ba020c3127a17751e3d127a4e885f7a3771e789ab1d0
+- 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-126.md 27121c8009f9e6ceb72c4a0ea50a64c552693abcd9e4d0331718e38ed1d3903a
+- 2026-11-20 12:18: brief selado docs/briefs/110-ship-to-production-qa-engineer-127.md d92fdd3d130052f40b480703b0465c2940b32ec174049d601e2c68d4d2fd31c9
