@@ -582,6 +582,9 @@
 - E2.569 (node-backend): cobertura de ramos do lote K-432 com K-431 (99,95%, 2 ramos de 4872 descobertos): achar e cobrir.
 - E2.570 (devops-engineer): K-442, ajustes A1 a A5 da proposta do K-435 com a opção B decidida pelo dono.
 - E2.571 (tech-lead): delta do review da proposta do K-435 depois do K-442.
+- E2.572 (tech-lead): delta do review do K-431 sobre o teste de cobertura (apontamento-paginas.test.ts).
+- E2.573 (agile-coach): conciliação do KANBAN.md (cartões já resolvidos fora de Pronto) e lista real do que falta no pedido 110.
+- E2.574 (devops-engineer): volta do K-442, comando do resumo ao DevOps no pacote e2e (A6) e aviso antes de qualquer cobrança (A7).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1910,3 +1913,8 @@ DECISÃO DO DONO (2026-11-20 07:44): K-435: opção B, testes e2e chromium compl
 - 2026-11-20 07:44: brief selado docs/briefs/110-ship-to-production-devops-engineer-42.md b4477cdf75919ff0ccdbac598f6df3d44fd0ecc67178a435c64b19084e355e8c
 - 2026-11-20 07:47: brief selado docs/briefs/110-ship-to-production-tech-lead-178.md 64586d36ec6f7a669e084c2e9a75aad560f58b2f9fc81e1123f0342fee600587
 - 2026-11-20 07:48: CA-52 da ficha da T14 na develop do back (!82, squash, develop 139d4f251; docs:check e prettier rc 0), depois do K-177 publicado (fila813). Sem promoção. K-442 commitado (29f6b63a, fila881); delta E2.571 em curso; MR !81 segurado.
+- 2026-11-20 07:49: E2.569 feito: teste novo server/tests/apontamento-paginas.test.ts (cliente sem paginasLidas; paginasLidas segue opcional, contrato do K-431), cobertura do server 100% (branches 4862/4862), sem código de produção. Commit e lote refeito pela fila882; delta E2.572. Dono perguntou o que falta: conciliação do quadro E2.573.
+- 2026-11-20 07:49: brief selado docs/briefs/110-ship-to-production-agile-coach-7.md e6289d069a6704a7bf17fbcbf18029b693735d30b0e50958a79b8cbffe7d045d
+- 2026-11-20 07:49: E2.571 delta do K-435 reprovado só por A6 (bloqueante: pnpm run test:chromium não existe na raiz do front, é do pacote e2e; linha 76) e A7 recomendado (aviso antes de qualquer cobrança); A1 a A5 resolvidos. Volta única E2.574 ao devops-engineer. E2.573 conciliação do quadro em curso.
+- 2026-11-20 07:50: brief selado docs/briefs/110-ship-to-production-devops-engineer-43.md 6a8155fc1ba1fcadf70b7a37ef8683b2814567d7bdfa0f84c834852c4bdcfa44
+- 2026-11-20 07:50: brief selado docs/briefs/110-ship-to-production-tech-lead-179.md 75c64b4c393a1171cfc5fd3997122908a50f99ac0895f9fe218d43651f89d2b4
