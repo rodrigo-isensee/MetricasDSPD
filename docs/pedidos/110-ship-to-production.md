@@ -531,6 +531,10 @@
 - E2.518 (tech-lead): delta do review da barra de filtros sem fixação.
 - E2.519 (react-frontend): F1a do K-074, o cartão oculto vira um marcador no lugar com Mostrar e foco de ida e volta.
 - E2.520 (devops-engineer): consulta da V1 e roteiro da V2 do K-211 para o dono rodar.
+- E2.521 (devops-engineer): volta das verificações do K-211 para a homologação real (Kubernetes pelo Rancher, sem psql no container do back).
+- E2.522 (tech-lead): review da F1a do K-074.
+- E2.523 (qa-engineer): QA da F1a do K-074.
+- E2.524 (ux-designer): revisão de UX da F1a do K-074.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1765,3 +1769,8 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:20: Barra de filtros sem fixação (048-03 = A) aprovada em review (E2.518), QA (E2.510) e UX (E2.511) no head 486c4acb; entra no lote do front com K-177 e K-434 (fila831). Plano do K-211 na develop do back (!75, b15d28f0).
 - 2026-11-20 02:26: brief selado docs/briefs/110-ship-to-production-react-frontend-61.md d62e3b3dab03a3784ee933a5eeae23e90edd32cd60806585ca390520063578d5
 - 2026-11-20 02:26: brief selado docs/briefs/110-ship-to-production-devops-engineer-37.md 394cc997ad6f813e1e7ae74b267e215e2a8ea4a65524e7ef2adfac474cb09497
+- 2026-11-20 02:28: brief selado docs/briefs/110-ship-to-production-devops-engineer-38.md e87da67ad64cf6fb75c342cb0914a60de194a15b277ded579a279b1852e21323
+- 2026-11-20 02:31: brief selado docs/briefs/110-ship-to-production-tech-lead-160.md 2987e3b5da988c9f056fa68289badb9eeef8c1f180680559249035347a80c893
+- 2026-11-20 02:31: brief selado docs/briefs/110-ship-to-production-qa-engineer-90.md 32c20d5339e5c25cb6a976792f07de4c6ebe8a5e02c74f0ea1bb6a6b182fa126
+- 2026-11-20 02:31: brief selado docs/briefs/110-ship-to-production-ux-designer-27.md c95c85575b70332d3073c9048e187ea218829ff7fd60aaca58e960c58a633609
+- 2026-11-20 02:31: F1a do K-074 (cartão oculto vira marcador no lugar, Mostrar com foco de ida e volta) em 6893892c; review, QA e UX disparados (E2.522 a E2.524). Verificações do K-211: primeira versão partiu do docker-compose de homologação local; volta E2.521 para o Kubernetes pelo Rancher, comando só de leitura no shell do pod.
