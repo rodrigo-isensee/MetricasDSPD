@@ -551,6 +551,9 @@
 - E2.538 (react-frontend): F6a do K-074, o catálogo vira seção da Ajuda com o /metricas mantido.
 - E2.539 (react-frontend): resumo em linguagem simples, e2e resumo-equipe CA-4 e CA-5 vermelho só no merge com a develop nova.
 - E2.540 (qa-engineer): 5 testes e2e vermelhos na develop do front (b3-sust-ei-vg e sustentacao-no-operacional CA-4).
+- E2.541 (tech-lead): review da F6a do K-074.
+- E2.542 (qa-engineer): QA da F6a do K-074.
+- E2.543 (ux-designer): revisão de UX da F6a do K-074.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1813,3 +1816,9 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 03:03: Comparação do resumo-2 (fila805): na develop do front 59ac30a já falham 5 e2e (b3-sust-ei-vg SUS-01, SUS-04, SUS-05/14, VG-10; sustentacao-no-operacional CA-4); só resumo-equipe CA-4/CA-5 falha apenas no merge do resumo-2 (a2a17ff). Volta do resumo-2 E2.539; investigação dos 5 da develop E2.540 (worktree pela fila843).
 - 2026-11-20 03:08: brief selado docs/briefs/110-ship-to-production-qa-engineer-93.md 16bc508923f6c97caf2bb06af61dc21394f225613f39fcaf3ade2e4c16c78792
 - 2026-11-20 03:08: Resumo-2: e2e corrigido (regex aceita o prazo combinado do S1), feature/110-resumo-linguagem-simples-2 = 2754237f, entra no próximo lote do front. E2.540 disparada: 5 e2e vermelhos na develop do front.
+- 2026-11-20 03:11: F7a do K-074 aprovada (review E2.530, QA E2.531 com intensivo-filtros 139 verdes e mutante do w-full morto, UX E2.532); lote B do front: F1a, F7a e resumo-2 (fila846). F6a feita (catálogo na Ajuda, /metricas redireciona), commit pela fila845.
+- 2026-11-20 03:12: brief selado docs/briefs/110-ship-to-production-tech-lead-166.md 4c026131cadd5ea1464073d30e41a15003c46326926dff7107f79f0049178483
+- 2026-11-20 03:12: brief selado docs/briefs/110-ship-to-production-qa-engineer-94.md b9376bb8b4ec2082a83c6d2234f4c49ea4d43ae4b41f1ee591d2ff8544ba8de0
+- 2026-11-20 03:12: brief selado docs/briefs/110-ship-to-production-ux-designer-30.md a0cdcba6c5cd7277336fc7aeec1dc17f6478e182ba4eb9840646ca111eb8432b
+- 2026-11-20 03:13: brief selado docs/briefs/110-ship-to-production-tech-lead-167.md f67165f301d588e4f4bfa401090dffabee980d80e237bd7cc258babbe6b76c8b
+- 2026-11-20 03:17: Lote 3: delta do review aprovado (E2.497) em ae3d4d1c; job.test isolado 27/27 (a falha do pronto foi tempo, flush 2395 ms com carga); merge pela fila849 com o pronto relançado. F6a: UX aprovada com 5 recomendados (A1 descoberta do catálogo sem menu: índice Nesta página e link no rodapé), review reprovado só por espaço entre atributos que reprova o prettier; volta única depois do QA E2.542.
