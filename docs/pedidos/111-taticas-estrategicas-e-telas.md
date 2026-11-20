@@ -32,6 +32,7 @@
 - E1.18 (tech-lead): review do L4 (T12, Q-4).
 - E1.19 (qa-engineer): QA do L4 (T12, Q-4).
 - E1.20 (node-backend): volta do L4, o teste da menor ordem de compromisso cai sem a regra.
+- E1.21 (tech-lead): delta do review do L4.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -283,3 +284,6 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:17: E2.22 delta do review do K-463 aprovado em 594c238 (S1 e faixa resolvidos; A2 parcial, A5 novo, A3 e A4 recomendados viram cartão). Espera o QA E2.23.
 - 2026-11-20 19:17: E2.23 delta do QA do K-463 aprovado em 594c238 (23 vitest, 34 e2e, mutante da faixa morto; A2 e A1 recomendados). K-463 aprovado nos três portões: pareceres, lote, MR e homolog pela fila1057.
 - 2026-11-20 19:18: E4.27 parecer de QA dos gráficos aprovado (sem bloqueante; frontmatter em 110-e2e-develop-vermelho e 111-filtros-sustentacao). Gráficos aprovados nos três portões: pareceres, merge da develop, lote, MR e homolog pela fila1058, com prioridade. fila1056: teste do L4 commitado (8120fdbe); QA E1.19 e delta do review a seguir.
+- 2026-11-20 19:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-20.md f88f5e65714b8bf88128a24e9ac89a7c1998157cad4df41786a5be3509738351
+- 2026-11-20 19:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-18.md ccc311209efed14ba53bf1258832a8f6abdade4554f554d510783061024ed4c4
+- 2026-11-20 19:19: E2.17 review do merge da develop na F5 aprovado (2ed2dda; resolução igual a um dos lados em cada arquivo). OK pela fila1059. Delta do review E1.21 e QA E1.19 do L4 disparados no 8120fdbe.
