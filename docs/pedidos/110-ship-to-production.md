@@ -848,6 +848,7 @@ DECISÃO DO DONO (2026-11-20 11:00): review E2.677 A2 e UX E2.679 A1; segue a es
 DECISÃO DO DONO (2026-11-20 12:02): Q-13 (E4, L5): projeto com entregas filhas das duas naturezas fica com a natureza da maioria das filhas entregues; empate = misto, contado à parte; sem filha = sem natureza, contado à parte; natureza de hoje, não a da data de início → "A" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 12:03): Q-13 (E4, L5), substitui a resposta A das 12:02: o projeto aparece nas duas naturezas, proporcional às entregas filhas (Evoluir = Produto e Habilitador); natureza de hoje, não a da data de início → "Q-13 quero mudar para C a decisao" · atributos: confere=seguro; forge=0.47.10
 DECISÃO DO DONO (2026-11-20 12:05): Q-13b (E4, L5): projeto sem nenhuma entrega concluída fica fora da conta de Evoluir e Manter, numa contagem à parte (sem entrega concluída), visível no painel → "A" · atributos: confere=seguro; forge=0.47.10
+DECISÃO DO DONO (2026-11-20 12:09): Q-14a (E2, L10): projeto com o campo 50 Objetivo Estratégico vazio vira não informado, fora do denominador e contado à parte, visível no painel; Sem objetivo estratégico é a opção explícita do campo → "A" · atributos: confere=seguro; forge=0.47.10
 
 ## Histórico
 - 2026-11-18 09:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-1.md a33b625d3635cdc1699b4d806d6fffa44ccc8a31ffca558f36a1b856049572dc
@@ -2323,3 +2324,4 @@ DECISÃO DO DONO (2026-11-20 12:05): Q-13b (E4, L5): projeto sem nenhuma entrega
 - 2026-11-20 12:07: brief selado docs/briefs/110-ship-to-production-react-frontend-104.md e9762a6bbf546f34fa146b8c0861adc32b2f4262d06dc39dcb1588762c2e5da7
 - 2026-11-20 12:08: E2.689 feita: MarcadorOculto.test.tsx com 4 testes (ffa235a, no remoto pela fila980); cobertura do web 100% de ramos (6149/6149) com 2 workers; a linha 36 é alcançável (prefs null fora de painel). Lote K-436 + F2 volta à fila depois do F9a + F9b. Delta do review E2.708.
 - 2026-11-20 12:08: brief selado docs/briefs/110-ship-to-production-tech-lead-217.md 0ced183116f0f5feb7a18518512dd07cb6b0e0fbe69bd1e19a3421b856cc6bea
+- 2026-11-20 12:10: E2.708 delta do review da F2 aprovado em ffa235a (4 testes cobrem os dois lados das linhas 6 e 36 sozinhos; A7 recomendado, as unknown as sem comentário em MarcadorOculto.test.tsx:26, vai ao K-445 da F2b). Pareceres da F2 commitados pela fila981 antes do lote.
