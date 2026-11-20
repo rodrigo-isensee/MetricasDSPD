@@ -38,6 +38,7 @@
 - E1.24 (tech-lead): review do L5.
 - E1.25 (qa-engineer): QA do L5.
 - E1.26 (node-backend): lote L7, T13 conta o vínculo predecessor anterior à primeira coleta (Q-12).
+- E1.27 (node-backend): volta do L5, o E4 sai do mapa real até a tela estar pronta.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -304,3 +305,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:40: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-14.md 9e863469231fe0671f45cdeb21361022f3e2b5c9dc4b7fac038bd0b3244c65dc
 - 2026-11-20 19:40: fila1062: worktree te-l7 (feature/111-te-l7, 92026ee9). E1.26 L7 disparada (migração e GRANT: portão de segurança na revisão).
 - 2026-11-20 19:42: E1.24 review do L5 reprovado em 583c177a: regra conforme Q-9, Q-13 C e Q-13b; A1 bloqueante, o E4 entra no mapa real mas o front publicado mostra n fracionário arredondado e não mostra a contagem à parte. Decisão técnica do Jarvis com o tech-lead (opção a do review): o E4 fica fora do mapa real neste lote; entra numa etapa própria depois que os pacotes com iniciadosSemEntregaConcluida forem publicados e o front mostrar o n com casas decimais e a contagem à parte (o front não lê o campo novo sem o pacote novo, então a opção b não fecha). A2 e A3 recomendados viram cartão. Volta única com o QA E1.25.
+- 2026-11-20 19:44: E1.25 QA do L5 aprovado em 583c177a (metricas 1550, contratos 242, server 3057; 5 de 5 mutantes mortos); A1 recomendado (soma com frações de 1/3) vira cartão. Volta E1.27 com o A1 do review (opção a).
+- 2026-11-20 19:44: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-15.md 2cf7b33e9e8a8f1cf2e0303772f9f4c67100f5f5ffc229bf3e99fd5c7b65afb1
