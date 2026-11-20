@@ -1,0 +1,69 @@
+# K-088: lint do coletor resistente a contorno
+
+Pedido 110-ship-to-production, etapas E2.418, E2.434 (volta única dos pareceres de review, segurança e QA) e E2.442 (recomendados dos três pareceres, antes do merge). Origem: achado B-2 do parecer de segurança da ADR 0020 (`docs/security/adr-0020-protecao-de-pessoa.md`) e item 3 da ADR (`docs/architecture/adr/0020-protecao-de-pessoa-no-coletor.md`).
+
+## O que a regra protege
+A regra de lint do item 3 da ADR 0020 não confere campo gravado. Ela restringe **quem importa** a biblioteca do coletor (`@metricas-dspd/metricas/coletor`: `houveTroca`, `contaComoToque` e afins, que recebem identidade de pessoa em memória). Só `server/src/modulos/businessmap/` pode importá-la.
+
+O que impede nome, e-mail, `usuarioKey`, descrição e título de chegar ao staging não é lint. Essa proteção vem da allow-list na fronteira do coletor, testada com a lista de proibidos escrita no próprio teste (`tests/allow-list*.test.ts`, `tests/acelerato-allow-list.test.ts`, `tests/allow-list-proibidos.test.ts`), e do GRANT por coluna. Uma regra de lint sobre acesso a campo (colchete com variável, desestruturação, spread) seria mecanismo novo, fora do B-2, e não foi criada.
+
+## Estado antes (base 1b3962fc7), sondado com `ESLint.lintText`
+| Forma | Arquivo | Antes |
+|---|---|---|
+| import do pacote | `src/plataforma/*` | recusado |
+| import relativo profundo (`../../../packages/metricas/src/coletor/...`) | `src/plataforma/*`, `src/app.ts` | **passava** |
+| import do pacote | `src/plataforma/db/seed.ts` e demais arquivos do seed | **passava** |
+| import do pacote | `migrations/**`, `scripts/**` | **passava** |
+| `import('...coletor')` literal ou template | qualquer módulo | **passava** |
+| `createRequire(...)('...coletor')` | qualquer módulo | **passava** |
+| `export *`, export com alias, `/coletor/index.js` | módulos | recusado |
+| `eslint-disable` na linha ou no arquivo (`.ts`) | todos | recusado (`noInlineConfig`) |
+| `eslint-disable` em `.js`/`.mjs` | todos | sem `noInlineConfig` |
+
+## O que mudou (`server/eslint.config.js`)
+- A regra `fronteira/coletor` (o `no-restricted-syntax` do núcleo com outro nome, para não sobrescrever as listas de SQL e de import dos outros blocos) vale em todo arquivo de código do server menos `src/modulos/businessmap/**` e `tests/**`. Ela cobre import, `export *`, export nomeado, `import()`, template, `require`, `typeof import()` e `import x = require()` cujo alvo tem `metricas`, depois um separador e `coletor` (`RE_COLETOR`): pega o pacote, `src/coletor`, `src//coletor`, `./src/coletor`, `src/../src/coletor` e o `dist/coletor` compilado, e deixa livre o `./coletor.js` do acelerato.
+- A regra `fronteira/import-calculado` recusa `import()` com caminho calculado, `require` e o acesso a `createRequire` e `getBuiltinModule` pelas formas escritas: import nomeado, membro com ponto ou colchete (literal ou template), chave de objeto ou de desestruturação (nome, literal ou template, com ou sem import de `node:module`, inclusive em parâmetro) e todo import de `node:module` (declaração, export, `import()` literal ou template), salvo o `import { register }` de `src/entradas/apm-partida.ts`. O template é lido já decodificado (`value.cooked`), então escape `\u` não esconde o alvo.
+- Percent-encoding no especificador (`src/%63oletor`) é recusado em import, export, `import()`, template, `typeof import()` e `import = require()` (regra `fronteira/coletor`, fora de businessmap).
+- `no-eval` (direto e indireto) e `no-new-func` (com e sem `new`) valem em todo código do server fora de `tests/**`: código em string faria `import()` fora da vista do lint. O `setTimeout` com texto o Node recusa sozinho (`ERR_INVALID_ARG_TYPE`), sem regra.
+- Exceção nominal: `src/plataforma/db/checksums-cli.ts`, que importa cada migração pelo nome lido do disco, fica livre só do `import()` calculado; `require`, `createRequire` e `node:module` seguem recusados nele, e qualquer outro arquivo da pasta recusa o `import()` calculado.
+- `noInlineConfig` e as duas regras valem em `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs` e `.cjs`.
+
+## Prova
+- `server/tests/fronteira-coletor-eslint.test.ts`: 44 casos. São 22 formas recusadas por `fronteira/coletor`, 15 por `fronteira/import-calculado` e 7 aceites: businessmap, o `./coletor.js` do acelerato, a biblioteca `businessmap` do pacote, `import()` literal e template sem expressão de outro alvo, o `import { register }` de `node:module` e a exceção do checksum.
+- Rodado sozinho com a config nova: 44 de 44. Com a config do primeiro commit (3f5f9708): 16 falhas: os contornos S1 a S4 do review e S1 a S7 da segurança, o `.tsx` com `import()` calculado e `createRequire`/`require` no checksum (A5 da segurança); o caso do QA (`src/plataforma/db/zz.ts`) já passava no head e mata o mutante M2. Mutante M2 do QA (exceção alargada para `src/plataforma/db/**`): morto pelo caso `src/plataforma/db/zz.ts`. Mutante do A3 do review (retirar o segundo `:not` do `import()`): morto pelo aceite do template sem expressão.
+- `eslint .` em `server/`: rc=0, sem violação no código existente. `tests/fronteira-eslint.test.ts`: 12 de 12.
+
+## Segunda volta (E2.442)
+- `server/tests/fronteira-coletor-eslint.test.ts`: 63 casos. Entram 5 de percent-encoding e escape no template (`fronteira/coletor`), 8 de template, chave literal e desestruturação sem `node:module` (`fronteira/import-calculado`), 5 de `eval` e `Function` (com o alvo partido em duas strings, para que só a regra do eval o pegue) e o teste de que o `index.ts` do businessmap não publica nome nem valor (função ou objeto) da biblioteca do coletor.
+- Mutantes, um por seletor ou regra nova, cada um rodado com o arquivo de teste sozinho: sem a lista de percent-encoding, sem o seu template, `cooked` trocado por `raw` nos dois templates, sem membro por template, sem membro por literal, sem chave por nome (o caso do A6 do review e do A2 do QA), sem chave literal, sem chave template, sem `no-eval`, sem `no-new-func`: 11 de 11 mortos.
+- `eslint .` em `server/`: rc=0. `tests/fronteira-eslint.test.ts`: 12 de 12. `tsc --noEmit` em `server/`: rc=0.
+
+## Terceira volta (K-432, E2.483): sobras dos pareceres de segurança
+- Regra nova `fronteira/codigo-em-string` (o `no-restricted-syntax` com outro nome), em todo código do server fora de `tests/**`, inclusive no `checksums-cli.ts`. Ela recusa import, `export`, `import()` (literal ou template decodificado) e `import = require()` de `vm`, `node:vm`, `worker_threads` e `node:worker_threads` (o `Worker` com `eval: true` executa texto). Recusa também o membro `Function` por ponto, colchete ou template (`new globalThis.Function`, `globalThis['Function']`) e `constructor` sobre arrow, function ou outro `constructor` (`(() => 0).constructor`, `x.constructor.constructor`). O server não usa `vm` nem `worker_threads`: o grep em `src/`, `migrations/`, `scripts/` e `tests/` não acha nada. O `(e as Error).constructor.name` existente segue livre.
+- `fronteira/import-calculado` ganha três formas, também no `checksums-cli.ts`: `Reflect.get` (por ponto ou `Reflect['get']`) com chave que não é literal, `Reflect.get` com chave literal `createRequire` ou `getBuiltinModule`, e `process[k]` com chave calculada. `Reflect.get` com chave literal comum e `process.env[k]` seguem livres.
+- `server/tests/fronteira-coletor-eslint.test.ts`: 84 casos (21 novos: 13 de código em string, 5 de chave calculada e 3 aceites).
+- Mutantes, um por seletor novo, cada um rodado com o arquivo de teste sozinho: sem `Reflect.get` calculado, sem `Reflect.get` com chave literal de require, sem `process[k]`, sem import de `vm`/`worker_threads`, sem o template do `import()`, sem o `import = require()`, sem o membro `Function`, sem o construtor de função, sem a chave calculada no `checksums-cli.ts` e com a regra nova desligada: 10 de 10 mortos.
+- `eslint .` em `server/`: rc=0. `tests/fronteira-eslint.test.ts`: 12 de 12.
+
+## Quarta volta (K-432, E2.496): chave calculada e construtor embrulhados em tipo, última volta do item
+- `fronteira/import-calculado`: o seletor C0 troca os dois de `process[k]` e `globalThis[k]`. Lê o nome `process`, `globalThis` ou `global` no objeto, em até dois níveis de `.expression` (o embrulho `as`, `!`, `satisfies`, `<T>`) e em `.property` por ponto ou colchete literal. Fecha `(process as any)[k]`, `process![k]`, `(globalThis.process as any)[k]`, `globalThis['process'][k]`, `globalThis.globalThis.process[k]` e a vírgula antes do global. C1 recusa `Reflect[k]` (também embrulhado ou por `globalThis['Reflect']`) e C2 recusa `Reflect.get` por `globalThis['Reflect']` ou com o `Reflect` embrulhado. Valem também no `checksums-cli.ts`.
+- `fronteira/codigo-em-string`: o seletor C3 recusa todo `.constructor` (ponto, colchete literal ou template) que não seja seguido de `.name`. Substitui os dois seletores do construtor chamado e do construtor sobre arrow ou function, que ficaram redundantes. Fecha o callee embrulhado, `new (g.constructor as any)(s)`, a vírgula, o construtor guardado em variável, o template no lugar do ponto, `f.constructor!(s)`, `.call`, `.bind` e `Reflect.apply(f.constructor, ...)`. `(e as Error).constructor.name` e `['constructor'].name` seguem livres.
+- `server/tests/fronteira-coletor-eslint.test.ts`: 126 casos (27 formas novas de chave e construtor, cada uma conferida com `tsc --strict`, 4 aceites e 1 do `checksums-cli.ts`). Formas que não compilam com strict ganharam variante que compila: `process![k]` e `globalThis['process'][k]` com `k: keyof NodeJS.Process`, e a vírgula com `Math.random()` no lugar do `0` (TS2695).
+- Mutantes, um por seletor ou alternativa nova (C0 inteiro, cada uma das 8 alternativas e a exclusão da chave literal; C1 inteiro e duas alternativas; C2 inteiro e uma alternativa; C3 inteiro, sem template, sem `value`, sem a exceção do `.name` e com a exceção aceitando `name` calculado): 19 de 19 mortos. Três sobreviveram na primeira passada e ganharam caso (`(globalThis['process'] as any)[k]`, `globalThis['Reflect'][k]` e `f.constructor[name]`).
+- `eslint .` em `server/`: rc=0. `tests/fronteira-eslint.test.ts`: 12 de 12. `tsc --noEmit` em `server/`: rc=0.
+
+## Limites que ainda passam (última volta do item; defesa em profundidade, a fronteira forte é o dado e o GRANT)
+- Alias e desestruturação: `const p = process; p[k]`, `const { get } = Reflect`, `const { constructor: c } = f; c(s)`, `const { [k]: g } = process`.
+- Chave calculada sobre o próprio objeto, sem escrever `.constructor` literal: `(f as any)[k](s)` com `k` montado em tempo de execução.
+- Falso positivo aceito do C0: `o.process[k]` num objeto de domínio com campo `process` (sem ocorrência no server; renomeie o campo).
+- Terceira volta (E2.508, a última; C4, C5 e C7 fecham S5 a S10 da segurança): `(globalThis as unknown as object as Record<string, unknown>)[k]` (G3, três embrulhos sobre `globalThis`; o C4 deixa `globalThis` de fora para `(globalThis as any)['fetch']` seguir livre) passa.
+- Sobras dos reviews (S17 a S21, volta 2): S17, S20 e S21 passam a ser recusados pelo C5, C4 e C7. Seguem como limite S18 (`(Reflect.get(f, 'constructor') as (s: string) => unknown)(s)`) e S19 (`Object.getOwnPropertyDescriptor(Object.getPrototypeOf(f), 'constructor')!.value(s)`): o nome `constructor` chega como literal de argumento, fora do alcance de seletor estável.
+- Falsos positivos aceitos da terceira volta e do C3: `(a, b).m()` e `(a, b)[k]` com vírgula antes de membro chamado ou de chave calculada (C5), `x.constructor === Y` (S23), `Reflect.get` sobre qualquer objeto com campo `Reflect` (C7); sem ocorrência no server (`eslint .` rc=0).
+
+## O que fica aberto (defesa em profundidade; a fronteira forte é o dado e o GRANT, ADR 0020 item 3 e I-2)
+- **Chave calculada por variável genérica.** Desde o K-432 o lint recusa `process[k]` e `Reflect.get(x, k)` com chave calculada. Segue fora o que pede informação de fluxo ou de tipo: alias (`const p = process; p[k]`, `const { get } = Reflect`), `const { [k]: g } = process`, `Object.getOwnPropertyDescriptor(process, k)`, `Object.values(process)` e `for...in` sobre `process` (nem têm chave), e a chave calculada sobre um módulo importado (`m[k]`). Para esses não há regra estável, porque o nome do módulo é livre. Por isso a regra cobre as formas escritas, não toda forma.
+- **Construtor de função por caminho sem nome.** O K-432 recusa `globalThis.Function`, `(() => 0).constructor` e `x.constructor.constructor`, e a volta recusa `.constructor` chamado ou usado com `new` por qualquer caminho (`[].map.constructor(s)`, `f.constructor(s)`, `Function.prototype.constructor(s)`); a chave calculada por `globalThis[k]`, `globalThis.process[k]` e `globalThis.Reflect.get(process, k)` também cai. Desde a quarta volta (C3) o `.constructor` sem `.name` é recusado por qualquer caminho, inclusive `Object.getPrototypeOf(f).constructor` e o construtor guardado em variável; ficam os limites da seção acima.
+- **Reexportação por ligação local dentro de businessmap.** `import { houveTroca } ...; export { houveTroca }` num arquivo do módulo, publicado pelo `index.ts`, não é visível ao lint sem informação de tipo. O lint segue sem ver; o teste do index do businessmap (A7 da segurança) quebra se o `index.ts` publicar nome ou valor da biblioteca.
+- **Teste de bundle de `web/` (`houveTroca` fora do bundle; A4 do review).** Pertence ao B-2, mas está fora dos arquivos deste item (`server/`, `docs/engineering/`) e vai em cartão próprio. `houveTroca` não aparece em `web/` hoje (grep).
+- **Alvo da ADR.** A ADR fala em `server/src/modulos/coleta*`, mas o código usa `src/modulos/businessmap`. A config segue o código, e o texto da ADR fica para o arquiteto alinhar.
+- Os recomendados A4, A6 e A7 da segurança, A5 e A6 do review e A2 do QA foram fechados na E2.442; o que sobrou deles é a chave calculada por variável (primeiro item).
