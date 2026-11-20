@@ -37,6 +37,7 @@
 - E4.3 (tech-lead): review da frase do S12.
 - E4.4 (qa-engineer): QA da frase do S12.
 - E4.5 (react-frontend): padrão 10 maiores + Outros num componente só, em todos os gráficos afetados, e a volta da frase do S12.
+- E4.6 (qa-engineer): filtros da Sustentação não carregam (relato do dono), reproduzir e diagnosticar.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -126,3 +127,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:10: E1.1 L3 feito sem commit (te-lotes): E1, E9 e EI_FL3 em segmento único, contrato com segmentoPor todos e referenciaP85 única, regras, testes do server defasados desde o L1/L2 corrigidos, openapi regenerado; contratos 241 e metricas 1533. O web do back quebra no typecheck (estrategicas.tsx): E1.2. K-448 mesclado na develop do front (!56, aed2e8b). F10a aprovada no head 21c6c88 (E2.14; parecer em c3aa6035), na fila. Mapa real repetido à mão em testes do server: cartão K-461.
 - 2026-11-20 16:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-10.md b2fc2b4bdefa623dc46dacaf44749a315d6cbd2c8dfc58e045d7b6ee56710a23
 - 2026-11-20 16:11: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-11.md 01d652a63ffbb08dca8d9b2b8460fd898211dbccd20f59c7e63b60d4589fab6b
+- 2026-11-20 16:12: Dono: "Filtros de sustentacao nao estao carregando". Recibo dado; E4.6 (qa-engineer) reproduz e diagnostica; pergunta ao dono o que aparece no lugar.
+- 2026-11-20 16:12: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-6.md 74bbc8aeacf6ac19e75155ceebde93bf72ffbaa8636b37c79a76cedd9135d031
