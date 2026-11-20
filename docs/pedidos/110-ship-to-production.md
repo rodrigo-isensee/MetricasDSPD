@@ -666,6 +666,7 @@
 - E2.653 (react-frontend): F8 do K-074, índice Ir para com resumo por seção.
 - E2.654 (react-frontend): F10a do K-074, cabeçalho de uma linha e gaveta no celular.
 - E2.655 (react-frontend): F5 do K-074, sem sugestão por papel e confirmação com desfazer nas ações em massa.
+- E2.656 (react-frontend): F2, teste da percepção com o texto antigo do anúncio.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -2166,3 +2167,5 @@ DECISÃO DO DONO (2026-11-20 10:24): Q-11 (E8), parte 1: a concentração de con
 - 2026-11-20 10:26: brief selado docs/briefs/110-ship-to-production-react-frontend-85.md f6211ca2fcd36542eeb2e1040caae83876af482116adc05c6532b10446862306
 - 2026-11-20 10:26: brief selado docs/briefs/110-ship-to-production-react-frontend-86.md 3e034d64a622e88292a17980bf4b35191b370d3fdf1b4f29a72c082a82e02df0
 - 2026-11-20 10:27: brief selado docs/briefs/110-ship-to-production-react-frontend-87.md 0ef0a197260d33507355d2ca312aa42d330c52407c3b2b096b521c8788ef84fd
+- 2026-11-20 10:28: E2.650 delta do review da F7b aprovado (A2 reserva com 1 aviso; A3 if de contagem no e2e e caso de 2 avisos sem mock: recomendados, no K-450); falta o QA E2.651. Lote K-436 com F2 (803da17): e2e 103 verdes, pronto rc 1 só em percepcao.test.tsx (texto antigo do anúncio da F2); E2.656 ajusta na branch da F2.
+- 2026-11-20 10:28: brief selado docs/briefs/110-ship-to-production-react-frontend-88.md cb59b6d013b240d759f357c4bfccb658d9162d67e3e1d735fcf06583bed4c93c
