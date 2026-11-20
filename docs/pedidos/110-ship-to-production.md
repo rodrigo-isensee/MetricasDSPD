@@ -414,6 +414,7 @@
 - E2.401 (react-frontend): Expandir, prettier e COMP-13 com o cartão aberto carregando.
 - E2.402 (react-frontend): O14 no web/ do back lendo porOrigem.
 - E2.403 (tech-lead): delta do review do E8 A1 com a ponte fora da aba.
+- E2.404 (agile-coach): retrospectiva parcial da tarde e noite de 19/11.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1482,3 +1483,4 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 21:20: brief selado docs/briefs/110-ship-to-production-tech-lead-118.md c35c4d6552103f5589bf770a9d86adf06f9575486b7cea46213ff3274cd6a64a
 - 2026-11-19 21:22: E2.403 delta do review do E8 aprovado em 4ce4a450 (aba isolada de verdade; teste sem-fonte-metricas intacto). fila747: E8 na trava do front depois do Expandir.
 - 2026-11-19 21:24: E2.402 O14 no web/ do back: cartão lê porOrigem (nota de sem origem informada); tsc e eslint rc 0; pendentes: hash do mock no paridade (mudou com origem_campo49; e a branch ainda está na develop antiga, o lote 3 também muda o hash) e coleta/origem.test ainda trata O14 como mock. O14 vai na 0.5.0: fica para amanhã, depois de trazer a develop (sem commit hoje). E8 em 66f4be2a, na trava do front.
+- 2026-11-19 21:32: brief selado docs/briefs/110-ship-to-production-agile-coach-4.md 2c356c19644827759922695a2c5b990397985c31833a75d2c38058069e9e5594
