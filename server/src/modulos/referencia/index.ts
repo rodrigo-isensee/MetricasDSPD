@@ -2,7 +2,7 @@ export { rotasReferencia, type DepsReferencia } from './rotas.js';
 export { lerEquipesBM, lerTimesAtivos, lerSistemasBM, lerSetoresBM, lerInicioAC, lerInicioBM, lerVersaoCriterioVigente, lerCalendarioVigente, lerTurnosVigentes, type CalendarioDaReferencia, type TurnoDaReferencia } from './repositorio.js';
 export { dataCivil } from './servico.js';
 export { CRITERIOS_ACELERATO, CRITERIO_D7_528, REFERENCIA_D7_528, registrarCriterioD7528, registrarCriteriosAcelerato } from './criterios-acelerato.js';
-export { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, rotuloDeSetorSeguro } from './setor.js';
+export { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, ROTULOS_SETOR, SETORES_FECHADOS, rotuloDeSetorSeguro, setorFechado } from './setor.js';
 export { CRITERIOS_APONTAMENTO, METRICA_ACHADOS_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, registrarCriteriosApontamento } from './criterios-apontamento.js';
 export { CRITERIO_CLASSE_SERVICO, METRICAS_COM_CLASSE_SERVICO, REFERENCIA_CLASSE_SERVICO, registrarCriterioClasseServico } from './criterios-classe-servico.js';
 export {

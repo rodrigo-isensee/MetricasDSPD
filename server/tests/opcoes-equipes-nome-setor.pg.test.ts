@@ -11,7 +11,7 @@ const d = describe.skipIf(!url);
 
 // E2.269/E2.274: a consulta real de `lerTimesOpcoes` (ref_time + ref_time_workflow + ref_workflow) e o setor pelo ref_dominio, lidos pelo papel `dspd_api`.
 // Nomes inventados. Cada tabela recebe só linhas deste teste, no schema de prefixo próprio.
-const Q_SIST = '95001', Q_PLAT = '95002', Q_SEM_SETOR = '95003';
+const Q_SIST = '23', Q_PLAT = '27', Q_SEM_SETOR = '95003';
 const AGORA = new Date('2026-11-19T12:00:00-03:00');
 
 d('opcoes.equipes do fluxo contra PostgreSQL (E2.274)', () => {

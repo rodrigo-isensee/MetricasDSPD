@@ -719,10 +719,10 @@ describe('equipe no apontamento: filtro por time do card, so recorte (097 L2)', 
 
 describe('setor no apontamento: filtro pelo quadro do card, so recorte (097 K-337)', () => {
   const card = (id: string) => ({ card_id: id, titulo: `Card ${id} titulo`, projeto_id: '900', projeto_titulo: 'Projeto Alfa', fora: false });
-  const dicionario = [{ codigo: '23', rotulo: 'Plataformas Digitais' }, { codigo: '24', rotulo: 'Sistemas Internos' }, { codigo: '25', rotulo: 'Plataformas Digitais' }];
+  const dicionario = [{ codigo: '27', rotulo: 'Plataformas' }, { codigo: '31', rotulo: 'Ciência de Dados' }];
   const cenario = () => [
-    linha({ quadro_id: '23', segundos: 3600 }), linha({ quadro_id: '25', segundos: 1800, data: '2026-10-21' }),
-    linha({ quadro_id: '24', segundos: 7200, data: '2026-10-22' }), linha({ quadro_id: '999', segundos: 900, data: '2026-10-23' }), linha({ quadro_id: null, segundos: 600, data: '2026-10-24' }),
+    linha({ quadro_id: '27', segundos: 3600 }), linha({ quadro_id: '27', segundos: 1800, data: '2026-10-21' }),
+    linha({ quadro_id: '31', segundos: 7200, data: '2026-10-22' }), linha({ quadro_id: '999', segundos: 900, data: '2026-10-23' }), linha({ quadro_id: null, segundos: 600, data: '2026-10-24' }),
   ];
   const ler = async (consulta = '', op: Opcoes = {}) => {
     const { app, db } = await montar({ linhas: cenario(), setoresDoDicionario: dicionario, ...op });
@@ -733,9 +733,9 @@ describe('setor no apontamento: filtro pelo quadro do card, so recorte (097 K-33
     return { corpo, db, bruto: r.body };
   };
   const soma = (c: Awaited<ReturnType<typeof ler>>['corpo']) => c.diario.linhas.reduce((t, l) => t + l.segundos, 0);
-  it('opcoes.setores: id = slug do nome sem sobrenome, quadros com o mesmo nome viram uma opcao, "Sem setor" para quadro fora do dicionario ou sem quadro', async () => {
+  it('opcoes.setores: id = slug do nome sem sobrenome, dois apontamentos do mesmo quadro viram uma opcao, "Sem setor" para quadro fora do dicionario ou sem quadro', async () => {
     const { corpo } = await ler();
-    expect(corpo.opcoes.setores).toEqual([{ id: 'plataformas-digitais', rotulo: 'Plataformas Digitais' }, { id: 'sem-setor', rotulo: 'Sem setor' }, { id: 'sistemas-internos', rotulo: 'Sistemas Internos' }]);
+    expect(corpo.opcoes.setores).toEqual([{ id: 'ciencia-de-dados', rotulo: 'Ciência de Dados' }, { id: 'plataformas', rotulo: 'Plataformas' }, { id: 'sem-setor', rotulo: 'Sem setor' }]);
     expect(corpo.kpis.segundos).toBe(3600 + 1800 + 7200 + 900 + 600);
   });
   it('sem dicionario carregado: so a opcao "Sem setor" e nada some das somas', async () => {
@@ -744,43 +744,43 @@ describe('setor no apontamento: filtro pelo quadro do card, so recorte (097 K-33
     expect(corpo.kpis.segundos).toBe(14_100);
   });
   it('o filtro setor restringe o calculo; varios setores = um conjunto; sem-setor e um recorte valido; setor desconhecido zera', async () => {
-    expect((await ler('&setor=plataformas-digitais')).corpo.kpis).toMatchObject({ segundos: 5400, apontamentos: 2 });
-    expect((await ler('&setor=sistemas-internos')).corpo.kpis.segundos).toBe(7200);
+    expect((await ler('&setor=plataformas')).corpo.kpis).toMatchObject({ segundos: 5400, apontamentos: 2 });
+    expect((await ler('&setor=ciencia-de-dados')).corpo.kpis.segundos).toBe(7200);
     expect((await ler('&setor=sem-setor')).corpo.kpis.segundos).toBe(1500);
-    expect((await ler('&setor=sistemas-internos,sem-setor')).corpo.kpis.segundos).toBe(8700);
+    expect((await ler('&setor=ciencia-de-dados,sem-setor')).corpo.kpis.segundos).toBe(8700);
     expect((await ler('&setor=nao-existe')).corpo.kpis.segundos).toBe(0);
   });
   it('o mapa diario tambem e recortado pelo setor, sem olhar tipo nem projeto', async () => {
     expect(soma((await ler()).corpo)).toBe(14_100);
-    expect(soma((await ler('&setor=plataformas-digitais')).corpo)).toBe(5400);
-    expect(soma((await ler('&setor=sistemas-internos&tipo=999&projeto=999')).corpo)).toBe(7200);
+    expect(soma((await ler('&setor=plataformas')).corpo)).toBe(5400);
+    expect(soma((await ler('&setor=ciencia-de-dados&tipo=999&projeto=999')).corpo)).toBe(7200);
     expect(soma((await ler('&setor=nao-existe')).corpo)).toBe(0);
   });
   it('rotulo de setor com sobrenome ou e-mail no dicionario nunca chega a resposta (cai em "Sem setor")', async () => {
-    const { corpo, bruto } = await ler('', { setoresDoDicionario: [{ codigo: '23', rotulo: 'Plataformas - FULANO' }, { codigo: '24', rotulo: 'x@y.com' }] });
+    const { corpo, bruto } = await ler('', { setoresDoDicionario: [{ codigo: '27', rotulo: 'Plataformas - FULANO' }, { codigo: '31', rotulo: 'x@y.com' }] });
     expect(bruto).not.toMatch(/FULANO|x@y\.com/);
     expect(corpo.opcoes.setores).toEqual([{ id: 'sem-setor', rotulo: 'Sem setor' }]);
   });
   it('rotulo de setor cujo slug e vazio nao vira setor: o card cai em "Sem setor" e o recorte "sem-setor" o inclui', async () => {
-    const { corpo } = await ler('&setor=sem-setor', { setoresDoDicionario: [{ codigo: '23', rotulo: '---' }, { codigo: '24', rotulo: 'Sistemas Internos' }] });
-    expect(corpo.opcoes.setores).toEqual([{ id: 'sem-setor', rotulo: 'Sem setor' }, { id: 'sistemas-internos', rotulo: 'Sistemas Internos' }]);
+    const { corpo } = await ler('&setor=sem-setor', { setoresDoDicionario: [{ codigo: '27', rotulo: '---' }, { codigo: '31', rotulo: 'Ciência de Dados' }] });
+    expect(corpo.opcoes.setores).toEqual([{ id: 'ciencia-de-dados', rotulo: 'Ciência de Dados' }, { id: 'sem-setor', rotulo: 'Sem setor' }]);
     expect(corpo.kpis.segundos).toBe(3600 + 1800 + 900 + 600);
   });
   it('o filtro setor chega aos incompletos por parametro (quadros do dicionario, marca sem-setor e todos os mapeados) e nunca vira SQL', async () => {
-    const { db } = await ler('&setor=plataformas-digitais,sem-setor,inexistente', { incompletos: [card('9100000001')] });
+    const { db } = await ler('&setor=plataformas,sem-setor,inexistente', { incompletos: [card('9100000001')] });
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, null, false, ['23', '25'], true, ['23', '24', '25']]);
+    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, null, false, ['27'], true, ['27', '31']]);
     expect(c.texto).not.toMatch(/plataformas|inexistente/);
     expect(c.texto).toMatch(/COALESCE\(ec\.quadro_id, ep\.quadro_id\)/);
   });
   it('filtro setor ativo e nenhum quadro resolvido vai ao banco como lista vazia, nunca como sem filtro', async () => {
     const { db } = await ler('&setor=nao-existe', { incompletos: [card('9100000001')] });
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores.slice(6)).toEqual([[], false, ['23', '24', '25']]);
+    expect(c.valores.slice(6)).toEqual([[], false, ['27', '31']]);
   });
   it('entrada invalida ou repetida: 400 so com caminho e codigo, sem eco do valor', async () => {
     const { app } = await montar({ linhas: cenario() });
-    for (const q of ['setor=Plataformas%20Digitais', 'setor=a%27%3B--', 'setor=sem-setor,sem-setor', `setor=${'a'.repeat(61)}`]) {
+    for (const q of ['setor=Plataformas%20X', 'setor=a%27%3B--', 'setor=sem-setor,sem-setor', `setor=${'a'.repeat(61)}`]) {
       const r = await get(app, `/api/apontamento?${q}`);
       expect(r.statusCode, q).toBe(400);
       expect(r.body).not.toMatch(/Plataformas|--|aaaa/);
@@ -788,10 +788,10 @@ describe('setor no apontamento: filtro pelo quadro do card, so recorte (097 K-33
     await app.close();
   });
   it('a resposta nao ganha bloco por setor: so opcoes.setores e o recorte; nenhuma contagem, soma ou serie por setor', async () => {
-    const { corpo, bruto } = await ler('&setor=sistemas-internos');
+    const { corpo, bruto } = await ler('&setor=ciencia-de-dados');
     expect(Object.keys(corpo).sort()).toEqual(Object.keys((await ler()).corpo).sort());
     expect(bruto).not.toMatch(/porSetor/);
-    expect(JSON.stringify(corpo.distribuicao)).not.toMatch(/sistemas-internos|Sistemas Internos/);
+    expect(JSON.stringify(corpo.distribuicao)).not.toMatch(/ciencia-de-dados|Ciência de Dados/);
   });
   it('a consulta de linhas usa o quadro do card (ou do pai), a de setores le so o dicionario, e nenhuma coluna de pessoa a mais', async () => {
     const { db } = await ler();

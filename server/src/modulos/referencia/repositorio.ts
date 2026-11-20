@@ -1,7 +1,12 @@
+import { pino } from 'pino';
+import { opcoesLog } from '../../plataforma/log.js';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
-import { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, rotuloDeSetorSeguro } from './setor.js';
+import { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, rotuloDeSetorSeguro, setorFechado } from './setor.js';
 import { CORTE_CARDS, CORTE_CHAMADOS } from './cortes.js';
+
+/** Logger estruturado do módulo (mesmas opções e redação do server); só avisos. */
+const logReferencia = pino(opcoesLog('warn'));
 
 export type OpcaoLinha = { id: string; nome: string };
 
@@ -55,11 +60,15 @@ export async function lerSistemasBM(db: Consultavel, S: Esquemas = esquemasDoAmb
  * Setores vigentes (L10a do 097, E7): `ref_dominio` campo `setor_quadro` (codigo = id do quadro, rotulo = nome sem sobrenome). Lê o banco com a mesma
  * desconfiança do arquivo: ignora código não numérico e rótulo com sobrenome ou arroba. Nunca lê o nome do quadro.
  */
-export async function lerSetoresBM(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<OpcaoLinha[]> {
+export async function lerSetoresBM(db: Consultavel, S: Esquemas = esquemasDoAmbiente(), registrar: (mensagem: string) => void = (m) => { logReferencia.warn(m); }): Promise<OpcaoLinha[]> {
   const r = await db.query<{ codigo: string; rotulo: string }>(
     `SELECT codigo, rotulo FROM ${S.bm}.ref_dominio
      WHERE campo = $1 AND vigente_ate IS NULL ORDER BY ordem, codigo`, [CAMPO_SETOR_QUADRO]);
-  return r.rows.filter((x) => CODIGO_QUADRO.test(x.codigo) && x.rotulo.trim().length > 0 && rotuloDeSetorSeguro(x.rotulo)).map((x) => ({ id: x.codigo, nome: x.rotulo }));
+  const dentro = r.rows.filter((x) => CODIGO_QUADRO.test(x.codigo) && x.rotulo.trim().length > 0 && rotuloDeSetorSeguro(x.rotulo));
+  // P-110-50 (K-342): lista fechada. O que está fora é descartado e registrado (só o código do quadro, nunca o rótulo), sem quebrar a leitura.
+  const fora = dentro.filter((x) => !setorFechado(x.codigo, x.rotulo));
+  if (fora.length > 0) registrar(`setor_quadro fora da lista fechada descartado: quadros ${fora.map((x) => x.codigo).join(', ')}`);
+  return dentro.filter((x) => setorFechado(x.codigo, x.rotulo)).map((x) => ({ id: x.codigo, nome: x.rotulo }));
 }
 
 /** Categorias de tipo presentes nas stories (L6 do 097, E4): o filtro de tipo só vale para story. Mesmo corte de `lerCards`. Nenhuma pessoa, nenhuma contagem. */
