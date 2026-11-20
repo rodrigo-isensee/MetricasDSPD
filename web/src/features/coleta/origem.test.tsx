@@ -10,6 +10,7 @@ import {
   type EstadoColeta,
   type PreferenciasMetricas,
   MOTIVO_O26_HISTORICO_RESPONSAVEIS,
+  MOTIVO_ALVOS_NAO_CARREGADOS,
 } from '@metricas-dspd/contratos'
 import { CartaoMetrica } from '@/components/ui'
 import { SemDadoRealErro } from '@/data'
@@ -240,12 +241,32 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
   })
 })
 
-describe('Visão geral sem dado real', () => {
-  it('com a API real mostra o estado com o motivo, sem número nem selo fictício', async () => {
+/** A Visão geral é real (VISAO_GERAL está no mapa de origem real); só cai em sem dado real sem os alvos de prazo carregados. */
+const fonteSemAlvos = () =>
+  Object.create(fonteApi(), {
+    obter: {
+      value: (id: MetricaId, ...resto: unknown[]) => {
+        if (id === 'VISAO_GERAL')
+          return Promise.reject(new SemDadoRealErro(id, MOTIVO_ALVOS_NAO_CARREGADOS))
+        return (fonteApi().obter as (...a: unknown[]) => Promise<unknown>)(id, ...resto)
+      },
+    },
+  }) as typeof fonteDeTeste
+
+describe('Visão geral com a API real', () => {
+  it('a Visão geral está no mapa de origem real e, com resultado, mostra o recorte e não o estado sem dado real', async () => {
+    expect(origemDaMetrica('VISAO_GERAL')).not.toBe('sem-dado')
     renderizarApp('/', fonteApi())
+    expect(await screen.findByTestId('recorte-visao-geral')).toBeInTheDocument()
+    expect(screen.queryByTestId('estado-sem-dado-real-VISAO_GERAL')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('selo-ficticio')).not.toBeInTheDocument()
+  })
+
+  it('sem os alvos de prazo carregados mostra o estado sem dado real com o motivo, sem número nem selo fictício', async () => {
+    renderizarApp('/', fonteSemAlvos())
     const estado = await screen.findByTestId('estado-sem-dado-real-VISAO_GERAL')
     expect(estado).toHaveTextContent('Sem dado real')
-    expect(estado).toHaveTextContent(corpoSemDadoReal('VISAO_GERAL').motivo)
+    expect(screen.getByTestId('motivo-sem-dado-real-VISAO_GERAL')).toBeInTheDocument()
     expect(screen.queryByTestId('selo-ficticio')).not.toBeInTheDocument()
     expect(screen.queryByTestId('recorte-visao-geral')).not.toBeInTheDocument()
   })

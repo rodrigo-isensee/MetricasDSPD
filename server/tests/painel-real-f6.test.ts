@@ -302,7 +302,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     }
     expect(leituras(d.chamadas, NO_SEED)).toBe(0);
     const antes = d.chamadas.length;
-    for (const id of ['T12', 'O14', 'O26', 'E1', 'VISAO_GERAL'] as MetricaId[]) {
+    for (const id of ['T12', 'O14', 'O26', 'E1'] as MetricaId[]) {
       expect(origemDaMetrica(id), id).toBe('sem-dado');
       const r = await app.inject(`/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
@@ -312,12 +312,44 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     expect(leituras(d.chamadas, NO_SEED)).toBe(0);
   }, 60_000);
 
-  it('a VISAO_GERAL responde "sem dado real" com o motivo, nunca o 503 de referência ausente, mesmo sem alvos de prioridade', async () => {
-    const { app } = await montar({ chamados: [] });
+  it('a VISAO_GERAL sem alvos de prioridade responde "sem dado real" com o motivo dos alvos, nunca o 503 de referência ausente', async () => {
+    const { app } = await montar({ chamados: [chamado('1')], semAlvos: true });
     const r = await app.inject('/api/v1/metricas/VISAO_GERAL');
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toEqual({ estado: 'sem-dado-real', metrica: 'VISAO_GERAL', motivo: 'fonte real ainda não definida' });
+    expect(r.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'VISAO_GERAL', motivo: MOTIVO_ALVOS_NAO_CARREGADOS });
   });
+
+  it('110 E2.321: a VISAO_GERAL real compõe só as partes de métricas reais; Estratégico, FL2 e FL3 saem sem dado com o motivo, sem número', async () => {
+    expect(origemDaMetrica('VISAO_GERAL')).toBe('real');
+    const { app } = await montar({ sle: true });
+    const r = await app.inject('/api/v1/metricas/VISAO_GERAL');
+    expect(r.statusCode).toBe(200);
+    const b = r.json();
+    expect(b.estado).toBeUndefined();
+    expect(SCHEMAS_RESULTADO.VISAO_GERAL.safeParse(b).success).toBe(true);
+    expect(b.niveis.map((n: { nivel: string }) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao']);
+    expect(b.esperaInvisivel.map((e: { nivel: string }) => e.nivel)).toEqual(['FL1', 'SUST']);
+    expect(b.alertas.some((a: { metrica: string }) => a.metrica === 'E2' || a.metrica === 'E3')).toBe(false);
+    expect(b.semDadoReal).toEqual([
+      { parte: 'estrategico', motivo: 'fonte real ainda não definida' },
+      { parte: 'FL2', motivo: 'fonte real ainda não definida' },
+      { parte: 'FL3', motivo: 'fonte real ainda não definida' },
+    ]);
+  });
+
+  it('110 E2.330 (A1, S1 B): a VISAO_GERAL real sem escala_p não traz o indicador nem o alerta S1 e registra a parte S1 com o motivo; com escala segue igual', async () => {
+    const fechado = (id: string, extra: Partial<LinhaChamado> = {}) => chamado(id, { status: 'Concluído', data_finalizado: new Date('2026-09-25T12:00:00Z'), primeiro_atendimento_em: new Date('2026-09-20T13:00:00Z'), restaurado_em: new Date('2026-09-25T12:00:00Z'), ...extra });
+    type VG = { niveis: { nivel: string; indicadores: { codigo: string }[] }[]; alertas: { codigo: string }[]; semDadoReal?: { parte: string; motivo: string }[] };
+    const sem = (await (await montar({ chamados: [fechado('1', { escala_p: null }), fechado('2')], sle: true })).app.inject('/api/v1/metricas/VISAO_GERAL')).json() as VG;
+    expect(SCHEMAS_RESULTADO.VISAO_GERAL.safeParse(sem).success).toBe(true);
+    const sust = sem.niveis.find((n) => n.nivel === 'sustentacao') as VG['niveis'][number];
+    expect(sust.indicadores.map((i) => i.codigo)).toEqual(['S2', 'S2_P1']);
+    expect(sem.alertas.some((a) => a.codigo === 'S1_MEDIANA_ACIMA_ALVO')).toBe(false);
+    expect(sem.semDadoReal).toContainEqual({ parte: 'S1', motivo: MOTIVO_ESCALA_NAO_PROJETADA });
+    const com = (await (await montar({ chamados: [fechado('1'), fechado('2')], sle: true })).app.inject('/api/v1/metricas/VISAO_GERAL')).json() as VG;
+    expect((com.niveis.find((n) => n.nivel === 'sustentacao') as VG['niveis'][number]).indicadores.map((i) => i.codigo)).toEqual(['S2', 'S1', 'S2_P1']);
+    expect(com.semDadoReal?.some((x) => x.parte === 'S1')).toBe(false);
+  }, 60_000);
 
   it('T-S1: toda métrica fora do mapa real responde 200 sem número e sem simulavel; a real não tem estado nem simulavel', async () => {
     const { app } = await montar({ sle: true });

@@ -19,6 +19,10 @@ export interface ContextosMetricas {
   tambem?: BM.ExtensaoTambemBM
   /** Contexto da pesquisa de percepção (terceira fonte, separada). Sem ele, a PV1 devolve `sem-pesquisa`. */
   pesq?: PESQ.ContextoPesquisa
+  /** 110 E2.321: a Visão geral da API real só compõe as partes de métricas com origem real. Ausente = tudo (mock). */
+  soDadoReal?: boolean
+  /** 110 E2.330 (A1): motivo do S1 sem dado real na Visão geral (escala_p não projetada); só o servidor sabe a condição da base. */
+  s1SemEscala?: string
 }
 
 /**
@@ -98,7 +102,8 @@ const CALCULOS: {
   PV1: (_f, c) => PESQ.calcularPV1(c.pesq),
   TENDENCIA_FLUXO: (f, c) => BM.calcularTendenciaFluxo(c.bm, f.equipe ?? [], f.setor ?? []),
   TENDENCIA_SUST: (f, c) => AC.calcularTendenciaSust(c.ac, f.equipe ?? []),
-  VISAO_GERAL: (_f, ctx) => calcularVisaoGeral(ctx.bm, ctx.ac),
+  VISAO_GERAL: (_f, ctx) =>
+    calcularVisaoGeral(ctx.bm, ctx.ac, ctx.soDadoReal === true, ctx.s1SemEscala),
 }
 
 /** Despacha uma métrica pelo id. Único ponto de entrada da biblioteca para a fonte mock. */

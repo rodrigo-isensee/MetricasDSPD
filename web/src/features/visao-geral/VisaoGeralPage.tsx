@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Link } from 'react-router'
 import {
   Botao,
@@ -7,6 +8,7 @@ import {
   FaixaAtencao,
   SeloCalibracao,
   EstadoSemDadoReal,
+  Icone,
   SeloOrigem,
   StatusMeta,
   useCalibracaoPronta,
@@ -29,7 +31,11 @@ import { fmtData, fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
 import {
   NOME_DO_NIVEL,
   ROTA_DO_NIVEL,
+  TITULO_DA_PARTE,
+  ROTULO_CURTO_DA_ESPERA,
+  fraseDoMotivo,
   resumirEspera,
+  type ParteSemDado,
   textoAlerta,
   textoIndicador,
   type Indicador,
@@ -117,6 +123,40 @@ function CartaoNivel({ n }: { n: Nivel }) {
   )
 }
 
+type Espera = ResultadoVisaoGeral['esperaInvisivel'][number]
+type SemDado = NonNullable<ResultadoVisaoGeral['semDadoReal']>
+
+/** Texto único de "sem dado real" de uma parte: o título vem de quem chama, o motivo do mapa de textos. */
+function TextoSemDado({ motivo }: { motivo: string }) {
+  return (
+    <>
+      <span className="flex items-center gap-2 font-semibold">
+        <Icone nome="info" /> Sem dado real ainda.
+      </span>
+      <span className="text-texto-2">
+        <span className="font-semibold">Motivo:</span> {fraseDoMotivo(motivo)}
+      </span>
+    </>
+  )
+}
+
+function CartaoSemDado({ parte, motivo }: { parte: ParteSemDado; motivo: string }) {
+  return (
+    <section
+      aria-labelledby={`sem-dado-${parte}-titulo`}
+      data-testid={`sem-dado-${parte}`}
+      className="flex flex-col gap-2 rounded-lg border border-dashed border-borda-controle bg-superficie p-4 text-sm lg:col-span-3"
+    >
+      <h3 id={`sem-dado-${parte}-titulo`} className="text-base font-semibold">
+        {TITULO_DA_PARTE[parte]}
+      </h3>
+      <TextoSemDado motivo={motivo} />
+    </section>
+  )
+}
+
+const ORDEM_NIVEIS = ['operacional', 'tatico', 'estrategico', 'sustentacao'] as const
+
 const EI_NIVEIS = {
   FL1: {
     rotulo: 'Operacional',
@@ -178,6 +218,15 @@ function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] 
   )
 }
 
+function LinhaEsperaSemDado({ parte, motivo }: { parte: ParteSemDado; motivo: string }) {
+  return (
+    <li className="flex flex-wrap items-baseline gap-x-3 gap-y-1" data-testid={`sem-dado-${parte}`}>
+      <span className="font-semibold">{ROTULO_CURTO_DA_ESPERA[parte]}:</span>
+      <TextoSemDado motivo={motivo} />
+    </li>
+  )
+}
+
 const REUNIOES = [
   ['Daily de fluxo', 'Qual item mais velho não andou desde ontem?', '/operacional?cadencia=diaria'],
   [
@@ -217,6 +266,20 @@ export default function VisaoGeralPage() {
     })) ?? []
   const fluxo = d?.esperaInvisivel.filter((e) => e.fonte === 'BusinessMap') ?? []
   const sust = d?.esperaInvisivel.filter((e) => e.fonte === 'Acelerato') ?? []
+  // Sem `semDadoReal` (mock) a tela é a de sempre; com ele, cada parte ausente aparece no seu lugar com o motivo.
+  const semDado: SemDado | undefined = d?.semDadoReal
+  const motivoDe = (parte: ParteSemDado) => semDado?.find((p) => p.parte === parte)?.motivo
+  const tudoVazio = !!d && d.niveis.length === 0 && d.esperaInvisivel.length === 0
+  type ItemEspera =
+    { e: Espera; p: ParteSemDado; m?: undefined } | { e?: undefined; p: ParteSemDado; m: string }
+  const esperaOuMotivo = (lista: Espera[], ordem: readonly ParteSemDado[]): ItemEspera[] =>
+    semDado
+      ? ordem.flatMap<ItemEspera>((p) => {
+          const e = lista.find((x) => x.nivel === p)
+          const m = motivoDe(p)
+          return e ? [{ e, p }] : m ? [{ p, m }] : []
+        })
+      : lista.map((e) => ({ e, p: e.nivel }))
   return (
     <div className="flex flex-col gap-4">
       <CabecalhoPainel
@@ -292,15 +355,58 @@ export default function VisaoGeralPage() {
       )}
       {d && (
         <>
-          <FaixaAtencao momento="hoje" titulo="O que pede atenção agora" itens={itens} maximo={6} />
+          <FaixaAtencao
+            momento="hoje"
+            titulo="O que pede atenção agora"
+            itens={itens}
+            maximo={6}
+            estado={(semDado && semDado.length > 0) || tudoVazio ? 'parcial' : 'ok'}
+          />
           <section aria-labelledby="vg-niveis" className="flex flex-col gap-2">
             <h2 id="vg-niveis" className="text-lg font-bold">
               Por nível
             </h2>
+            {tudoVazio && (
+              <p
+                role="status"
+                className="rounded-md border border-dashed border-borda-controle p-3 text-sm"
+                data-testid="visao-geral-vazia"
+              >
+                Nenhuma parte da Visão geral tem dado real ainda.{' '}
+                {semDado && semDado.length > 0
+                  ? 'Cada parte nesta tela diz o que falta.'
+                  : 'A base ainda não trouxe nenhum nível nem espera invisível para o recorte.'}
+              </p>
+            )}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              {d.niveis.map((n) => (
-                <CartaoNivel key={n.nivel} n={n} />
-              ))}
+              {semDado
+                ? ORDEM_NIVEIS.map((id) => {
+                    const n = d.niveis.find((x) => x.nivel === id)
+                    const m = motivoDe(id)
+                    const motivoS1 = motivoDe('S1')
+                    const cartao = n ? (
+                      <CartaoNivel key={id} n={n} />
+                    ) : m ? (
+                      <CartaoSemDado key={id} parte={id} motivo={m} />
+                    ) : null
+                    return id === 'sustentacao' ? (
+                      <Fragment key={id}>
+                        {cartao}
+                        {motivoS1 && (
+                          <div
+                            className="flex flex-col gap-1 rounded-lg border border-dashed border-borda-controle p-3 text-sm lg:col-span-12"
+                            data-testid="sem-dado-S1"
+                          >
+                            <h3 className="font-semibold">{TITULO_DA_PARTE.S1}</h3>
+                            <TextoSemDado motivo={motivoS1} />
+                          </div>
+                        )}
+                      </Fragment>
+                    ) : (
+                      cartao
+                    )
+                  })
+                : d.niveis.map((n) => <CartaoNivel key={n.nivel} n={n} />)}
             </div>
           </section>
           <section
@@ -316,18 +422,26 @@ export default function VisaoGeralPage() {
               com 20 itens ou mais.
             </p>
             <ul className="flex flex-col gap-2 text-sm">
-              {fluxo.map((e) => (
-                <LinhaEspera key={e.nivel} e={e} />
-              ))}
+              {esperaOuMotivo(fluxo, ['FL1', 'FL2', 'FL3']).map(({ e, p, m }) =>
+                e ? (
+                  <LinhaEspera key={p} e={e} />
+                ) : (
+                  <LinhaEsperaSemDado key={p} parte={p} motivo={m} />
+                ),
+              )}
             </ul>
             <hr className="border-borda" />
             <p className="text-xs text-texto-2" data-testid="ei-fonte-sust">
               Fonte diferente (Acelerato). Não comparável com os níveis acima.
             </p>
             <ul className="flex flex-col gap-2 text-sm">
-              {sust.map((e) => (
-                <LinhaEspera key={e.nivel} e={e} />
-              ))}
+              {esperaOuMotivo(sust, ['SUST']).map(({ e, p, m }) =>
+                e ? (
+                  <LinhaEspera key={p} e={e} />
+                ) : (
+                  <LinhaEsperaSemDado key={p} parte={p} motivo={m} />
+                ),
+              )}
             </ul>
           </section>
           <section aria-labelledby="vg-reuniao" className="flex flex-col gap-2">

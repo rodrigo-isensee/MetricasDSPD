@@ -107,10 +107,10 @@ d('F6 do plano 052 e pedido 060: base real, portão do mapa e tipo da coluna na 
     expect(depois.every((t) => t.tipo_coluna === 'fila')).toBe(true);
   }, 60_000);
 
-  it('(d) FL2, FL3 e Visão geral respondem "sem dado real" na base real, nunca o número do seed (que só o modo mock explícito lê)', async () => {
+  it('(d) FL2, FL3 (T7, E1, E2, O26) respondem "sem dado real" na base real, nunca o número do seed (que só o modo mock explícito lê)', async () => {
     const mock = await buildApp({ modoMock: true, db: api, S, agora: () => AGORA, nivelLog: 'silent' });
     const real = await app();
-    for (const id of ['T7', 'E1', 'E2', 'VISAO_GERAL', 'O26']) {
+    for (const id of ['T7', 'E1', 'E2', 'O26']) {
       const a = await mock.inject(`/api/v1/metricas/${id}`);
       const b = await real.inject(`/api/v1/metricas/${id}`);
       expect(a.statusCode, id).toBe(200);
@@ -119,6 +119,20 @@ d('F6 do plano 052 e pedido 060: base real, portão do mapa e tipo da coluna na 
       expect(b.json(), id).toMatchObject({ estado: 'sem-dado-real', metrica: id });
       expect(b.body, id).not.toBe(a.body);
     }
+  }, 60_000);
+
+  it('(d0) 110 E2.321: a Visão geral responde dado real na base real (alvos e escala_p presentes), com as partes sem fonte real em semDadoReal, e não é o número do seed', async () => {
+    const mock = await buildApp({ modoMock: true, db: api, S, agora: () => AGORA, nivelLog: 'silent' });
+    const a = await mock.inject('/api/v1/metricas/VISAO_GERAL');
+    const b = await (await app()).inject('/api/v1/metricas/VISAO_GERAL');
+    expect(a.statusCode).toBe(200);
+    expect(b.statusCode).toBe(200);
+    const j = b.json() as { estado?: string; niveis: { nivel: string }[]; semDadoReal?: { parte: string; motivo: string }[] };
+    expect(j.estado).toBeUndefined();
+    expect(SCHEMAS_RESULTADO.VISAO_GERAL.safeParse(j).success).toBe(true);
+    expect(j.niveis.map((n) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao']);
+    expect(j.semDadoReal?.map((x) => x.parte)).toEqual(['estrategico', 'FL2', 'FL3']);
+    expect(b.body).not.toBe(a.body);
   }, 60_000);
 
   it('(d1) T1 entrou no mapa real (origem.ts): responde dado real, com a faixa semPrioridade do mesmo universo (E7.100)', async () => {

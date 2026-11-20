@@ -114,3 +114,61 @@ describe('visão geral: alertas dos dois domínios, em blocos separados', () => 
     expect(r.recortes.estrategico.fim).toBe('2026-10-09')
   })
 })
+
+describe('visão geral só com dado real (110 E2.321)', () => {
+  const baseAC: BaseAC = {
+    chamados: [],
+    etapas: [],
+    config: { alvos: ALVOS_PADRAO, criterios: [] },
+  }
+  const bm = criarContextoBM(umaBase([]), HOJE_TESTE, CALENDARIO_PADRAO)
+  const ac = criarContextoAC(baseAC, HOJE_TESTE, CALENDARIO_PADRAO)
+
+  it('omite o Estratégico, FL2 e FL3 e os lista com o motivo', () => {
+    const r = calcularVisaoGeral(bm, ac, true)
+    expect(r.niveis.map((n) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao'])
+    expect(r.esperaInvisivel.map((e) => e.nivel)).toEqual(['FL1', 'SUST'])
+    expect(r.semDadoReal?.map((x) => x.parte)).toEqual(['estrategico', 'FL2', 'FL3'])
+    expect(r.recortes.estrategico.fim).toBe('2026-10-09')
+  })
+
+  it('110 E2.330: com s1SemEscala o S1 sai da Sustentação e dos alertas e a parte S1 leva o motivo; sem ele o S1 segue', () => {
+    const r = calcularVisaoGeral(bm, ac, true, 'sem escala')
+    const sust = r.niveis.find((n) => n.nivel === 'sustentacao')
+    expect(sust?.indicadores.map((i) => i.codigo)).toEqual(['S2', 'S2_P1'])
+    expect(r.alertas.some((a) => a.codigo === 'S1_MEDIANA_ACIMA_ALVO')).toBe(false)
+    expect(r.semDadoReal).toContainEqual({ parte: 'S1', motivo: 'sem escala' })
+    const ok = calcularVisaoGeral(bm, ac, true)
+    expect(
+      ok.niveis.find((n) => n.nivel === 'sustentacao')?.indicadores.map((i) => i.codigo),
+    ).toEqual(['S2', 'S1', 'S2_P1'])
+    expect(ok.semDadoReal?.some((x) => x.parte === 'S1')).toBe(false)
+  })
+
+  it('sem a opção (mock) mantém os quatro níveis e as quatro esperas', () => {
+    const r = calcularVisaoGeral(bm, ac)
+    expect(r.niveis).toHaveLength(4)
+    expect(r.esperaInvisivel).toHaveLength(4)
+    expect(r.semDadoReal).toBeUndefined()
+  })
+
+  it('O1 sem limite de WIP no recorte sai sem-meta, sem vazar sem-referencia, e não gera alerta', () => {
+    const b = umaBase(
+      [0, 1].map((i) => ({
+        id: `W${i}`,
+        criado: '2026-07-20T08:00-03:00',
+        trilha: [
+          ['Aguardando priorização', '2026-07-20T08:00-03:00'],
+          ['Em desenvolvimento', '2026-07-20T09:00-03:00'],
+        ] as [string, string][],
+      })),
+    )
+    b.config.limite_wip_fluxo = {}
+    b.config.limite_wip_por_coluna = true
+    const r = calcularVisaoGeral(criarContextoBM(b, HOJE_TESTE, CALENDARIO_PADRAO), ac)
+    const o1 = r.niveis[0]?.indicadores.find((i) => i.codigo === 'O1')
+    expect(o1?.status).toBe('sem-meta')
+    expect(o1?.valor).toBeNull()
+    expect(r.alertas.some((a) => a.codigo === 'O1_WIP_ACIMA_LIMITE')).toBe(false)
+  })
+})
