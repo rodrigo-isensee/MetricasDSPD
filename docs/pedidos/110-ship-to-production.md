@@ -536,6 +536,10 @@
 - E2.523 (qa-engineer): QA da F1a do K-074.
 - E2.524 (ux-designer): revisão de UX da F1a do K-074.
 - E2.525 (tech-lead): review das verificações V1 e V2 do K-211 (comando só de leitura para o dono).
+- E2.526 (devops-engineer): volta do review das verificações do K-211 (carga inicial e fim da coleta no Kubernetes, URL da homologação).
+- E2.527 (react-frontend): volta única da F1a (marcador na largura do cartão, foco no último da seção, e2e PREF-11, alvo e anúncio).
+- E2.528 (tech-lead): delta do review das verificações do K-211.
+- E2.529 (react-frontend): F7a do K-074, título e Dados até na mesma linha com uma barra de ações.
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1777,3 +1781,7 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:31: F1a do K-074 (cartão oculto vira marcador no lugar, Mostrar com foco de ida e volta) em 6893892c; review, QA e UX disparados (E2.522 a E2.524). Verificações do K-211: primeira versão partiu do docker-compose de homologação local; volta E2.521 para o Kubernetes pelo Rancher, comando só de leitura no shell do pod.
 - 2026-11-20 02:32: brief selado docs/briefs/110-ship-to-production-tech-lead-161.md 0076c7fecb9847b74ae4f96b8e201f3324cb032ef575057a36c695397dd4c200
 - 2026-11-20 02:33: V2 do K-211: a API da homologação sai no mesmo host do front, https://metricas-dspd.homol.redeunifique.com.br com base /api/v1, sem login na borda (curl anônimo do assistente: /health/live 200, 404 JSON em caminho inexistente). Entra no roteiro na volta do review E2.525.
+- 2026-11-20 02:37: brief selado docs/briefs/110-ship-to-production-devops-engineer-39.md 2e88470c2bdce7fba5e3a61ffdd82adddec9b9207684a6fd528c6b48419196d3
+- 2026-11-20 02:40: brief selado docs/briefs/110-ship-to-production-react-frontend-62.md 50654d55609d501c15080e2d8d7cfe8469227375fa45f244b5c86a6b3551fffd
+- 2026-11-20 02:41: brief selado docs/briefs/110-ship-to-production-tech-lead-162.md 1719437636c37d91c0bda4b913c26255d400f6e221bb402e46b4998eb01433d0
+- 2026-11-20 02:41: brief selado docs/briefs/110-ship-to-production-react-frontend-63.md f6d40dfd112f687eb0ce13d4902ed22865d9c715416960552ef175b24599c2b2
