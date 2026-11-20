@@ -204,12 +204,12 @@ test.describe('A11Y-13 alvos de toque', () => {
     test.use({ hasTouch: true })
 
     for (const w of [375, 1280]) {
-      test(`A11Y-13 alvos >= 44 px com toque a ${w} px`, async ({ painel, page }) => {
-        await page.setViewportSize({ width: w, height: 800 })
-        await painel.ir('/operacional?cadencia=diaria')
+      test(`A11Y-13 alvos >= 44 px com toque a ${w} px @movel`, async ({ painel, page }) => {
+        // alvosPequenos já ajusta a janela e navega (uma vez só por caso)
+        const pequenos = await alvosPequenos(painel, page, w, 44)
         // garante que o critério medido é o de toque, não o de largura
         expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(true)
-        expect(await alvosPequenos(painel, page, w, 44), `@${w} toque`).toEqual([])
+        expect(pequenos, `@${w} toque`).toEqual([])
       })
     }
   })
@@ -219,10 +219,9 @@ test.describe('A11Y-13 alvos de toque', () => {
 
     for (const w of [375, 1280]) {
       test(`A11Y-13 alvos >= 24 px sem toque a ${w} px`, async ({ painel, page }) => {
-        await page.setViewportSize({ width: w, height: 800 })
-        await painel.ir('/operacional?cadencia=diaria')
+        const pequenos = await alvosPequenos(painel, page, w, 24)
         expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(false)
-        expect(await alvosPequenos(painel, page, w, 24), `@${w} sem toque`).toEqual([])
+        expect(pequenos, `@${w} sem toque`).toEqual([])
       })
     }
   })

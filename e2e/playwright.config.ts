@@ -124,6 +124,13 @@ export default defineConfig({
           use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${PORTA_ALT}` },
           testMatch: /semente-alt\.spec\.ts/,
         },
+        // Projetos móveis (F9c do K-074): rodam só os specs marcados com @movel. Toque, viewport e user agent vêm do dispositivo.
+        {
+          name: 'celular-chromium',
+          use: { ...devices['Pixel 7'] },
+          grep: /@movel/,
+          testIgnore: /semente-alt\.spec\.ts/,
+        },
         // Firefox e WebKit só no CI e só para os casos @smoke (XBR-01)
         ...(CI
           ? [
@@ -131,6 +138,12 @@ export default defineConfig({
                 name: 'firefox',
                 use: { ...devices['Desktop Firefox'] },
                 grep: /@smoke/,
+                testIgnore: /semente-alt\.spec\.ts/,
+              },
+              {
+                name: 'celular-webkit',
+                use: { ...devices['iPhone 14'] },
+                grep: /@movel/,
                 testIgnore: /semente-alt\.spec\.ts/,
               },
               {

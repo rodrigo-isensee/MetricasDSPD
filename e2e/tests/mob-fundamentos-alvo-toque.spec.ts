@@ -46,7 +46,7 @@ for (const t of TAMANHOS) {
     test.use({ viewport: { width: t.width, height: t.height }, hasTouch: true })
 
     for (const rota of ROTAS) {
-      test(`MOB-CA-1, MOB-CA-3 e MOB-CA-24: alvos de 44 px, campos de 16 px, sem rolagem horizontal em ${rota}`, async ({
+      test(`MOB-CA-1, MOB-CA-3 e MOB-CA-24: alvos de 44 px, campos de 16 px, sem rolagem horizontal em ${rota} @movel`, async ({
         page,
         painel,
       }) => {
