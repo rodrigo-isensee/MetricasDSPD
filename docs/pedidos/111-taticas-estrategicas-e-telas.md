@@ -53,6 +53,9 @@
 - E2.19 (qa-engineer): QA do K-463.
 - E2.20 (ux-designer): revisão de UX do K-463.
 - E2.21 (react-frontend): volta do K-463, S1 sem dado real no cartão Sustentação e a faixa de atenção.
+- E2.22 (tech-lead): delta do review do K-463.
+- E2.23 (qa-engineer): delta do QA do K-463.
+- E2.24 (ux-designer): delta da revisão de UX do K-463.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -268,3 +271,7 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:07: E1.18 review do L4 reprovado em 2efb7c22: regra conforme à Q-4; A1 bloqueante, o teste da menor ordem de compromisso sobrevive a 2 mutantes; A2 recomendado (data da versão de critério muda se o merge for outro dia). Volta E1.20; QA E1.19 no head da volta.
 - 2026-11-20 19:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-11.md 260e1800fad317e0479014100f2222f81a1177d2de8b86b5db22823783956bcb
 - 2026-11-20 19:07: E1.20 volta do L4 disparada. E4.26 QA delta dos gráficos: delta escrito (features 1.601 verdes, charts 72, mutante do volumeFixas morto, A3 do O14 fora desta branch), sem bloqueante aberto; o campo parecer do topo ainda diz reprovado, à espera do fim do agente.
+- 2026-11-20 19:09: E2.21 volta do K-463 feita (594c238): S1 com EstadoSemDadoReal VG-S1 no cartão Sustentação; FaixaAtencao parcial ou sem-dado-real; 4 testes no formato real da API; mutante derruba 3; 223 vitest. Deltas E2.22 a E2.24.
+- 2026-11-20 19:09: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-18.md 3d5ec201b001a03c74038efd68e10136a7fe44d981d9941b0d4aa19d925403f9
+- 2026-11-20 19:09: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-16.md 62c0495d7aae91b1ba59dabead1e7b65436f84a73bc4639fb1b463bcc0b18df3
+- 2026-11-20 19:09: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-7.md f20817c2568b8c7f4a41c6ec6111093da9dab27cf587711ee8d4cda6ed6e3fe4
