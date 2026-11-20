@@ -527,6 +527,7 @@
 - E2.514 (tech-lead): terceiro delta do review do K-432 (final).
 - E2.515 (security-engineer): terceiro delta da segurança do K-432 (final).
 - E2.516 (qa-engineer): terceiro delta do QA do K-432 (final).
+- E2.517 (react-frontend): volta única da barra de filtros sem fixação (e2e com rolagem e foco, teste do scroll-padding).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1754,3 +1755,5 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:11: brief selado docs/briefs/110-ship-to-production-security-engineer-40.md 735d597f1cd7143da546628138a13c9b217c47bd0e5e0f1cf9b2df8eb3cd5fe1
 - 2026-11-20 02:11: brief selado docs/briefs/110-ship-to-production-qa-engineer-89.md a69f0308499155745071c6d70bf3a732c15150c7efeccad61a1fa1be3bdd3643
 - 2026-11-20 02:12: Barra sem fixação: UX aprovada (atalho Filtros no índice recomendado para F8/F11), review reprovado só pelo e2e responsivo.spec.ts sem rolagem (A1), volta única depois do QA E2.510. K-211 volta em 86934d1b, delta E2.513. K-432 última volta em 43aa8b37 (134 casos), deltas finais E2.514 a E2.516 com forma nova indo para os limites.
+- 2026-11-20 02:13: brief selado docs/briefs/110-ship-to-production-react-frontend-60.md 524b6d0401ad3883fa1d238b2d12b4d9a597d121fa83ab18cd326e162e897842
+- 2026-11-20 02:14: Fatias do K-074 e K-075 na develop do back (!74, eab3cd17). Plano do K-211 aprovado (E2.513; A5 recomendado de texto), MR pela fila828; cartão K-211 fica com V1 e V2 do ambiente. Barra sem fixação: QA aprovou, volta única E2.517 em curso.
