@@ -1,4 +1,5 @@
 import { FaixaAtencao, estadoFaixa } from '@/components/ui'
+import { TEXTO_RESUMO } from '@/content/termos'
 import { SecaoPainel } from '@/features/preferencias'
 import { useMetrica } from '@/data'
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
@@ -61,10 +62,19 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
         className="rounded-md border border-borda bg-superficie p-3 text-sm"
         data-testid="recorte-sustentacao"
       >
-        Chamados da organização DSPD Sustentação, tipo DSPD - SSSC, equipes SSSC TOTVS, SENIOR e
-        FLUIG, excluídos os removidos. Tempos e aderência usam somente chamados fechados. Chamados
-        abertos no sistema depois do atendimento ficam de fora do cálculo. Hoje essa marca não vem
-        do Acelerato, então nenhum chamado sai do cálculo por esse motivo.
+        Chamados de todos os times de sustentação do DSPD no Acelerato, excluídos os removidos.
+        Tempos e cumprimento do prazo usam somente chamados fechados. Chamados abertos no sistema
+        depois do atendimento ficam de fora do cálculo. Hoje essa marca não vem do Acelerato, então
+        nenhum chamado sai do cálculo por esse motivo.
+      </p>
+      <p
+        className="rounded-md border border-borda bg-superficie p-3 text-sm"
+        data-testid="recorte-sustentacao-nao-cadastrados"
+      >
+        Quando um chamado traz uma prioridade, categoria ou etapa que ainda não foi cadastrada aqui,
+        esse chamado não some da lista: aparece sem prazo (prioridade) ou sem tipo (categoria). Esse
+        chamado só fica de fora do cálculo que depende dessa informação. Os chamados sem prazo são
+        contados no cartão de prazos. Quando o cadastro é completado, os números são atualizados.
       </p>
       <Atencao filtros={filtros} />
       <IndiceDeSecoes secoes={SECOES} />
@@ -107,7 +117,7 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
         cartoes={['pv1']}
         id="percepcao"
         titulo="Percepção de valor · pesquisa trimestral"
-        pergunta="O serviço entrega valor para as áreas atendidas? Leia ao lado de S1 e S2, sem cálculo cruzado."
+        pergunta={`O serviço entrega valor para as áreas atendidas? ${TEXTO_RESUMO.leiaAoLado}`}
       >
         <CartaoPV1 />
       </SecaoPainel>

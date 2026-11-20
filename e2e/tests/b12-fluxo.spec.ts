@@ -42,7 +42,7 @@ test.describe('K-006 Operacional diário', () => {
   }) => {
     await painel.ir('/operacional?cadencia=diaria')
     await painel.esperarPronto()
-    await expect(painel.faixaAtencao).toContainText(/acima do P95/)
+    await expect(painel.faixaAtencao).toContainText(/mais tempo que 95 de cada 100 itens/)
     for (const [nome, id] of [
       [/Ver O2/, 'o2'],
       [/Ver BLOQUEADOS/, 'bloqueados'],

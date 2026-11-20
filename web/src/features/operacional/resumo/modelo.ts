@@ -1,10 +1,20 @@
 import type { MarcacaoCriterio, ResultadoDe, Taxa } from '@metricas-dspd/contratos'
-import { META_RAZAO_MIN, MINIMO_AMOSTRA, TIPOS_CARD } from '@metricas-dspd/contratos'
-import { fmtData, fmtInteiro, fmtNumero, fmtPct, plural } from '@/lib/formatar'
+import {
+  JANELA_PERCENTIS_PADRAO,
+  META_RAZAO_MIN,
+  MINIMO_AMOSTRA,
+  TIPOS_CARD,
+} from '@metricas-dspd/contratos'
+import { TEXTO_RESUMO } from '@/content/termos'
+import { ROTULO_VISAO } from '@/features/navegacao/visao'
+import { fmtData, fmtInteiro, fmtNumero, fmtPct, plural, textoJanela } from '@/lib/formatar'
 import { contarAvaliadasS1, contarAvaliadasS2, contarForaS1, contarForaS2 } from '../atencao'
 
 /** Meta de aderência em texto ("90%"), derivada de `META_RAZAO_MIN` para o literal não divergir do contrato. */
 const META_SLA_TEXTO = `${Math.round(META_RAZAO_MIN * 100)}%`
+
+/** Janela móvel padrão por extenso ("12 semanas"), do parâmetro único (CA-4): nunca digitada. */
+const J = textoJanela(JANELA_PERCENTIS_PADRAO)
 
 /**
  * Modelo de apresentação do Resumo: só reorganiza o que os DTOs já trazem (nenhum cálculo de métrica, nenhuma conta
@@ -13,7 +23,7 @@ const META_SLA_TEXTO = `${Math.round(META_RAZAO_MIN * 100)}%`
 export interface NumeroModelo {
   /** Estável: serve de `data-testid` e de chave. */
   id: 'p85' | 'vazao' | 'acima-p95' | 'vencidos-internos' | 's2' | 's1' | 'volume'
-  /** Código do cartão de origem para o rótulo do link ("Ver O3 na Semanal"). */
+  /** Código do cartão de origem: só `data-testid`, preferências e âncora; nunca aparece na tela (CA-1). */
   codigo: string
   /** Id do cartão de origem (minúsculas): preferências e âncora. */
   cartao: string
@@ -21,20 +31,32 @@ export interface NumeroModelo {
   /** `null`: não publicado (menos de 20 itens). */
   valor: string | null
   unidade: string
-  /** Segunda leitura, em segundo plano (P50, faixa, proporção de P1+P2). */
+  /** Segunda leitura, em segundo plano (tempo típico, faixa, proporção de urgentes). */
   secundario?: string
+  /** Termo (`termos.ts`) da dica ao lado do título. */
+  termoTitulo?: string
+  /** Termo (`termos.ts`) da dica ao lado da unidade do número. */
+  termoUnidade?: string
+  /** Termo (`termos.ts`) da dica ao lado da segunda linha. */
+  termoSecundario?: string
+  /** O que o número quer dizer e se é bom ou ruim, em texto (CA-2). */
+  leitura?: string
+  /** Frase completa da base ("Calculado com 151 chamados já resolvidos nas últimas 12 semanas"). */
   base: string
+  /** Texto do link: verbo + destino + motivo (CA-8). */
+  link: string
   /** Alvo, em texto (nunca só cor). */
   meta?: string
   status?: 'dentro' | 'fora'
-  /** "Poucos itens (n=14). Estatística não publicada." */
+  /** "Poucos itens entregues (14) para uma conta confiável: o mínimo é 20." */
   insuficiente?: string
   /** Parte sem dado real (099, O12): "Sem dado real" e o motivo no lugar do número, nunca 0. */
   semDadoReal?: string
   visao: 'diaria' | 'semanal' | 'sustentacao'
 }
 
-const poucos = (n: number) => `Poucos itens (n=${fmtInteiro(n)}). Estatística não publicada.`
+const poucos = (n: number) =>
+  `Poucos itens (${fmtInteiro(n)}) para uma conta confiável; o mínimo é ${MINIMO_AMOSTRA}.`
 
 type ClasseO3 = ResultadoDe<'O3'>['classes'][number]
 
@@ -62,29 +84,95 @@ export function tiposEmpatados(o3: ResultadoDe<'O3'>): string[] {
   return primeiro ? resto.filter((c) => c.n === primeiro.n).map((c) => c.tipo) : []
 }
 
+/** Título de cada número enquanto não há modelo (carregando e erro) e no modelo pronto: a mesma fonte. */
+export const ROTULO_NUMERO: Record<NumeroModelo['id'], string> = {
+  p85: 'Prazo seguro de entrega',
+  vazao: 'Entregas da última semana completa',
+  'acima-p95': 'Itens em andamento há mais tempo que o normal',
+  'vencidos-internos': 'Itens atrasados por causa interna',
+  s2: `Prioridades em que menos de ${META_SLA_TEXTO} dos chamados cumprem o prazo`,
+  s1: 'Prioridades em que os chamados demoram mais que o prazo combinado',
+  volume: `Chamados abertos nas últimas ${J}`,
+}
+
+const aba = (v: 'diaria' | 'semanal' | 'sustentacao') => `na aba ${ROTULO_VISAO[v]}`
+
+/** Texto de cada link do Resumo: verbo + destino + motivo, sem o código do cartão (CA-8). */
+export const LINK_NUMERO: Record<NumeroModelo['id'], string> = {
+  p85: `Ver o tempo de entrega por tipo, ${aba('semanal')}`,
+  vazao: `Ver as entregas semana a semana, ${aba('semanal')}`,
+  'acima-p95': `Ver quais itens estão parados há mais tempo, ${aba('diaria')}`,
+  'vencidos-internos': `Ver os itens atrasados, ${aba('semanal')}`,
+  s2: `Ver o cumprimento do prazo por prioridade, ${aba('sustentacao')}`,
+  s1: `Ver o prazo de resolução por prioridade, ${aba('sustentacao')}`,
+  volume: `Ver os chamados abertos por mês, ${aba('sustentacao')}`,
+}
+
+/** Texto do link de cada alerta de "Pede atenção" no Resumo: sem o código do cartão (CA-1, CA-8) e distinto do link do número. */
+const LINK_ALERTA: Record<string, string> = {
+  o2: `Ver os itens mais antigos, ${aba('diaria')}`,
+  bloqueados: `Ver os itens bloqueados, ${aba('diaria')}`,
+  o1: `Ver os itens em andamento, ${aba('diaria')}`,
+  o3: `Ver os prazos por tipo, ${aba('semanal')}`,
+  o10: `Ver os itens do backlog, ${aba('semanal')}`,
+  o12: `Ver quais itens atrasaram, ${aba('semanal')}`,
+  s2: `Ver quais prioridades estão abaixo, ${aba('sustentacao')}`,
+  s1: `Ver quais prioridades estão fora do prazo, ${aba('sustentacao')}`,
+}
+
+/** Põe nos alertas do Resumo os textos de link e de "mostrar" em linguagem simples. */
+export const alertasDoResumo = <T extends { id: string }>(
+  itens: readonly T[],
+): (T & { rotuloLink?: string; rotuloMostrar: string })[] =>
+  itens.map((i) => ({
+    ...i,
+    ...(LINK_ALERTA[i.id] ? { rotuloLink: LINK_ALERTA[i.id] } : {}),
+    rotuloMostrar: TEXTO_RESUMO.mostrarOculto,
+  }))
+
+const calculado = (qtd: string) => `${TEXTO_RESUMO.rotuloBase} ${qtd}`
+
 export function numeroP85(o3: ResultadoDe<'O3'>): NumeroModelo {
   const c = tipoPredominante(o3)
   const base: Omit<NumeroModelo, 'valor' | 'base'> = {
     id: 'p85',
     codigo: 'O3',
     cartao: 'o3',
-    rotulo: c ? `P85 do tempo de ciclo · ${c.tipo}` : 'P85 do tempo de ciclo',
+    rotulo: c ? `${ROTULO_NUMERO.p85} · ${c.tipo}` : ROTULO_NUMERO.p85,
+    termoTitulo: 'p85',
     unidade: 'dias úteis',
-    meta: 'Meta: reduzir o P85 em 20% no semestre',
+    meta: 'Objetivo do semestre: reduzir este prazo em 20%.',
+    link: LINK_NUMERO.p85,
     visao: 'semanal',
   }
-  if (!c) return { ...base, valor: null, base: '0 itens concluídos', insuficiente: poucos(0) }
+  if (!c)
+    return {
+      ...base,
+      valor: null,
+      base: `${calculado('0 itens entregues')} nas últimas ${J}.`,
+      insuficiente: `Poucos itens entregues (0) para uma conta confiável: o mínimo é ${MINIMO_AMOSTRA}. Por isso não mostramos o prazo.`,
+    }
   const e = c.estatistica
   const empate = tiposEmpatados(o3)
-  const itens = `${fmtInteiro(c.n)} ${plural(c.n, 'item concluído', 'itens concluídos')}${empate.length ? `; empate com ${empate.join(', ')}` : ''}`
+  const frase = `${calculado(`${fmtInteiro(c.n)} ${plural(c.n, 'item entregue', 'itens entregues')}`)} nas últimas ${J}, só do tipo mais frequente (${c.tipo}).${
+    empate.length
+      ? ` ${empate.join(' e ')} ${empate.length === 1 ? 'tem' : 'têm'} a mesma quantidade.`
+      : ''
+  }`
   if (e.status === 'ok')
     return {
       ...base,
       valor: fmtNumero(e.valor.p85, 0),
-      secundario: `P50: ${fmtNumero(e.valor.p50, 0)} dias úteis`,
-      base: itens,
+      leitura: `85 de cada 100 itens do tipo ${c.tipo} foram entregues em até ${fmtNumero(e.valor.p85, 0)} dias úteis, contando do início do trabalho à entrega. Quanto menor, melhor.`,
+      secundario: `Tempo típico: metade dos itens saiu em até ${fmtNumero(e.valor.p50, 0)} dias úteis`,
+      base: frase,
     }
-  return { ...base, valor: null, base: itens, insuficiente: poucos(e.n) }
+  return {
+    ...base,
+    valor: null,
+    base: frase,
+    insuficiente: `Poucos itens entregues (${fmtInteiro(e.n)}) para uma conta confiável: o mínimo é ${MINIMO_AMOSTRA}. Por isso não mostramos o prazo.`,
+  }
 }
 
 export function numeroVazao(o4: ResultadoDe<'O4'>): NumeroModelo {
@@ -94,31 +182,39 @@ export function numeroVazao(o4: ResultadoDe<'O4'>): NumeroModelo {
     id: 'vazao',
     codigo: 'O4',
     cartao: 'o4',
-    rotulo: 'Vazão da última semana fechada',
+    rotulo: ROTULO_NUMERO.vazao,
     valor: ultima ? fmtInteiro(ultima.itens) : null,
-    unidade: ultima
-      ? plural(ultima.itens, 'item concluído', 'itens concluídos')
-      : 'itens concluídos',
+    unidade: plural(ultima?.itens ?? 0, 'item entregue', 'itens entregues'),
+    leitura: 'Mostra o ritmo de entrega. Não é meta: serve para ver se o ritmo está estável.',
+    ...(ultima ? {} : { insuficiente: TEXTO_RESUMO.semSemanaCompleta }),
     secundario:
       f.status === 'ok'
-        ? `Faixa das semanas da janela: ${fmtInteiro(f.valor.min)} a ${fmtInteiro(f.valor.max)} por semana`
-        : `Faixa não publicada (n=${fmtInteiro(f.n)}).`,
-    base: `${fmtInteiro(o4.base.n)} ${o4.base.unidade}`,
+        ? `Nas últimas ${J}, o ritmo variou de ${fmtInteiro(f.valor.min)} a ${fmtInteiro(f.valor.max)} itens por semana.`
+        : `Só ${fmtInteiro(f.n)} ${plural(f.n, 'semana com dados', 'semanas com dados')}: ainda não mostramos a variação.`,
+    base: `${calculado(`${fmtInteiro(o4.base.n)} ${plural(o4.base.n, 'item entregue', 'itens entregues')}`)} nas últimas ${J}.`,
+    link: LINK_NUMERO.vazao,
     visao: 'semanal',
   }
 }
 
 export function numeroAcimaP95(o2: ResultadoDe<'O2'>): NumeroModelo {
+  const q = o2.acimaP95
   return {
     id: 'acima-p95',
     codigo: 'O2',
     cartao: 'o2',
-    rotulo: 'Itens abertos acima do P95',
-    valor: fmtInteiro(o2.acimaP95),
-    unidade: plural(o2.acimaP95, 'item', 'itens'),
-    base: `${fmtInteiro(o2.base.n)} ${o2.base.unidade}`,
-    meta: 'Meta: nenhum sem plano',
+    rotulo: ROTULO_NUMERO['acima-p95'],
+    termoTitulo: 'acima-p95',
+    valor: fmtInteiro(q),
+    unidade: plural(q, 'item', 'itens'),
+    leitura:
+      q === 0
+        ? 'Bom: nenhum item em andamento está mais velho que 95 de cada 100 itens parecidos já entregues.'
+        : `Atenção: ${fmtInteiro(q)} ${plural(q, 'item em andamento está mais velho', 'itens em andamento estão mais velhos')} que 95 de cada 100 itens parecidos já entregues.`,
+    base: `${calculado(`${fmtInteiro(o2.base.n)} ${plural(o2.base.n, 'item em andamento', 'itens em andamento')} hoje`)}.`,
+    meta: 'Esperado: nenhum item assim sem um plano de ação.',
     ...(o2.statusMeta === 'sem-referencia' ? {} : { status: o2.statusMeta }),
+    link: LINK_NUMERO['acima-p95'],
     visao: 'diaria',
   }
 }
@@ -128,29 +224,36 @@ export function numeroVencidosInternos(o12: ResultadoDe<'O12'>): NumeroModelo {
     id: 'vencidos-internos',
     codigo: 'O12',
     cartao: 'o12',
-    rotulo: 'Vencidos por causa interna',
+    rotulo: ROTULO_NUMERO['vencidos-internos'],
     valor: null,
     unidade: '',
-    base: `${fmtInteiro(o12.base.n)} ${o12.base.unidade}`,
+    base: `${calculado(`${fmtInteiro(o12.base.n)} ${plural(o12.base.n, 'item', 'itens')} com data prometida`)}.`,
+    link: LINK_NUMERO['vencidos-internos'],
     visao: 'semanal',
   }
   // Sem o campo de responsabilidade no quadro (099, CA-O12-3): sem número, sem selo de meta.
   if (o12.vencidosCausaInterna === null)
     return {
       ...base,
-      meta: 'Meta: zero. Não avaliada sem dado real.',
-      semDadoReal: 'Aguardando o campo de responsabilidade do atraso no quadro.',
+      meta: 'Esperado: zero.',
+      semDadoReal:
+        'O quadro não registra o motivo do atraso, então não conseguimos contar. Quando esse campo for preenchido, o número aparece aqui.',
     }
   return {
     ...base,
     valor: fmtInteiro(o12.vencidosCausaInterna),
     unidade: plural(o12.vencidosCausaInterna, 'item', 'itens'),
-    meta: 'Meta: zero',
+    leitura:
+      'O esperado é zero: são itens que passaram da data prometida por motivo que está ao alcance do processo.',
+    meta: 'Esperado: zero.',
     ...(o12.statusMeta === 'sem-referencia' ? {} : { status: o12.statusMeta }),
   }
 }
 
-const NENHUMA = 'Nenhuma prioridade com 20 chamados ou mais na janela. Estatística não publicada.'
+const NENHUMA = `Nenhuma prioridade tem chamados suficientes (mínimo de ${MINIMO_AMOSTRA} nas últimas ${J}) para uma conta confiável. Por isso não mostramos este número.`
+
+const baseChamados = (n: number) =>
+  `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Só entram prioridades com ${MINIMO_AMOSTRA} chamados ou mais.`
 
 export function numeroS2(s2: ResultadoDe<'S2'>): NumeroModelo {
   const k = contarForaS2(s2.prioridades)
@@ -159,13 +262,23 @@ export function numeroS2(s2: ResultadoDe<'S2'>): NumeroModelo {
     id: 's2',
     codigo: 'S2',
     cartao: 's2',
-    rotulo: `Prioridades com aderência ao SLA abaixo de ${META_SLA_TEXTO}`,
+    rotulo: ROTULO_NUMERO.s2,
     valor: m > 0 ? `${fmtInteiro(k)} de ${fmtInteiro(m)}` : null,
-    unidade: plural(m, 'prioridade avaliada', 'prioridades avaliadas'),
-    base: `${fmtInteiro(s2.base.n)} ${s2.base.unidade}`,
-    meta: `Meta: aderência de ${META_SLA_TEXTO} ou mais em cada prioridade`,
+    unidade: `${plural(m, 'prioridade', 'prioridades')} abaixo de ${META_SLA_TEXTO}`,
+    termoUnidade: 'sla',
+    ...(m > 0
+      ? {
+          leitura:
+            k === 0
+              ? `Bom: ${m === 1 ? 'na única prioridade avaliada' : `em todas as ${fmtInteiro(m)} prioridades`}, ${META_SLA_TEXTO} ou mais dos chamados foram atendidos e resolvidos no prazo.`
+              : `Atenção: ${m === 1 ? 'na única prioridade avaliada' : `em ${fmtInteiro(k)} de ${fmtInteiro(m)} prioridades`}, menos de ${META_SLA_TEXTO} dos chamados foram atendidos ou resolvidos no prazo.`,
+        }
+      : {}),
+    base: baseChamados(s2.base.n),
+    meta: `Esperado: em cada prioridade, pelo menos ${Math.round(META_RAZAO_MIN * 100)} de cada 100 chamados dentro do prazo.`,
     ...(m > 0 ? { status: k > 0 ? ('fora' as const) : ('dentro' as const) } : {}),
     ...(m > 0 ? {} : { insuficiente: NENHUMA }),
+    link: LINK_NUMERO.s2,
     visao: 'sustentacao',
   }
 }
@@ -177,33 +290,47 @@ export function numeroS1(s1: ResultadoDe<'S1'>): NumeroModelo {
     id: 's1',
     codigo: 'S1',
     cartao: 's1',
-    rotulo: 'Prioridades com mediana de restauração acima do alvo',
+    rotulo: ROTULO_NUMERO.s1,
     valor: m > 0 ? `${fmtInteiro(k)} de ${fmtInteiro(m)}` : null,
-    unidade: plural(m, 'prioridade avaliada', 'prioridades avaliadas'),
-    base: `${fmtInteiro(s1.base.n)} ${s1.base.unidade}`,
-    meta: 'Meta: mediana dentro do alvo de cada prioridade',
+    unidade: `${plural(m, 'prioridade', 'prioridades')} fora do prazo`,
+    termoUnidade: 'prazo-combinado',
+    ...(m > 0
+      ? {
+          leitura:
+            k === 0
+              ? m === 1
+                ? 'Bom: na única prioridade avaliada, a metade dos chamados não passou do prazo.'
+                : `Bom: em nenhuma das ${fmtInteiro(m)} prioridades a metade dos chamados passou do prazo.`
+              : `Atenção: ${m === 1 ? 'na única prioridade avaliada' : `em ${fmtInteiro(k)} de ${fmtInteiro(m)} prioridades`}, a metade dos chamados demorou mais que o prazo combinado.`,
+        }
+      : {}),
+    base: baseChamados(s1.base.n),
+    meta: 'Esperado: em cada prioridade, metade dos chamados é resolvida dentro do prazo combinado. Quanto menos prioridades fora do prazo, melhor.',
     ...(m > 0 ? { status: k > 0 ? ('fora' as const) : ('dentro' as const) } : {}),
     ...(m > 0 ? {} : { insuficiente: NENHUMA }),
+    link: LINK_NUMERO.s1,
     visao: 'sustentacao',
   }
 }
 
-const textoP1P2 = (t: Taxa): string =>
+const textoUrgentes = (t: Taxa): string =>
   t.status === 'ok'
-    ? `P1+P2: ${fmtPct(t.pct, 0)} (${fmtInteiro(t.k)} de ${fmtInteiro(t.n)})`
-    : `P1+P2: ${fmtInteiro(t.k)} de ${fmtInteiro(t.n)} (percentual só com ${MINIMO_AMOSTRA} chamados ou mais)`
+    ? `${TEXTO_RESUMO.urgentes}: ${fmtPct(t.pct, 0)} (${fmtInteiro(t.k)} de ${fmtInteiro(t.n)})`
+    : `${TEXTO_RESUMO.urgentes}: ${fmtInteiro(t.k)} de ${fmtInteiro(t.n)} (o percentual só aparece com ${MINIMO_AMOSTRA} chamados ou mais)`
 
 export function numeroS3(s3: ResultadoDe<'S3'>): NumeroModelo {
   return {
     id: 'volume',
     codigo: 'S3',
     cartao: 's3',
-    rotulo: 'Volume de chamados na janela',
+    rotulo: ROTULO_NUMERO.volume,
     valor: fmtInteiro(s3.janela.total),
     unidade: plural(s3.janela.total, 'chamado aberto', 'chamados abertos'),
-    secundario: textoP1P2(s3.janela.p1p2),
-    base: `${fmtInteiro(s3.janela.total)} ${s3.base.unidade}`,
-    meta: 'Meta: proporção de P1+P2 estável',
+    secundario: textoUrgentes(s3.janela.p1p2),
+    termoSecundario: 'prioridades-urgentes',
+    base: `${calculado(`${fmtInteiro(s3.janela.total)} ${plural(s3.janela.total, 'chamado aberto', 'chamados abertos')} nas últimas ${J}`)}, de qualquer prioridade.`,
+    meta: 'Só acompanhar, sem meta de quantidade: o que importa é a parcela de urgentes não crescer. Mais chamados não é bom nem ruim por si só.',
+    link: LINK_NUMERO.volume,
     visao: 'sustentacao',
   }
 }
@@ -248,7 +375,7 @@ const semValor = (mes: string, n: number): PontoMensal => ({
   mes,
   valor: null,
   n,
-  texto: `Poucos itens (n=${fmtInteiro(n)}). Estatística não publicada.`,
+  texto: poucos(n),
 })
 
 /** Mês de janela incompleta: o contrato traz só a data; a tela não publica estatística nem conta nada (T2.5). */
@@ -256,7 +383,7 @@ const janelaIncompleta = (mes: string, historicoDesde: string): PontoMensal => (
   mes,
   valor: null,
   n: null,
-  texto: `Janela incompleta: o histórico carregado começa em ${fmtData(historicoDesde)}, depois do início da janela de 12 semanas. Estatística não publicada.`,
+  texto: `Ainda não temos as ${J} completas deste mês: o histórico começa em ${fmtData(historicoDesde)}. Por isso não mostramos este número.`,
   janelaIncompleta: historicoDesde,
 })
 
@@ -265,7 +392,7 @@ const contagemIncompleta = (mes: string, historicoDesde: string): PontoMensal =>
   mes,
   valor: null,
   n: null,
-  texto: `Histórico incompleto: o histórico carregado começa em ${fmtData(historicoDesde)}, depois do início do mês. Contagem não publicada.`,
+  texto: `Ainda não temos o mês inteiro: o histórico começa em ${fmtData(historicoDesde)}. Por isso não mostramos a contagem.`,
   contagemParcial: historicoDesde,
   motivo: 'histórico incompleto',
 })
@@ -303,7 +430,7 @@ export const serieConcluidos = (t: ResultadoDe<'TENDENCIA_FLUXO'>): PontoMensal[
         },
   )
 
-/** "k de m avaliadas": quantas das prioridades com aderência publicada estão fora do alvo (P2). m = 0: não publicado. */
+/** "k de m prioridades": quantas das prioridades com aderência publicada estão fora do alvo (P2). m = 0: não publicado. */
 export function serieSla(t: ResultadoDe<'TENDENCIA_SUST'>): PontoMensal[] {
   return t.meses.map((m) => {
     if (m.janelaIncompleta) return janelaIncompleta(m.mes, m.janelaIncompleta.historicoDesde)
@@ -315,13 +442,13 @@ export function serieSla(t: ResultadoDe<'TENDENCIA_SUST'>): PontoMensal[] {
         valor: null,
         n: 0,
         motivo: 'sem prioridade avaliada',
-        texto: 'Nenhuma prioridade com 20 chamados ou mais. Estatística não publicada.',
+        texto: `Nenhuma prioridade com ${MINIMO_AMOSTRA} chamados ou mais neste mês. Por isso não mostramos este número.`,
       }
     return {
       mes: m.mes,
       valor: k,
       n: av,
-      texto: `${fmtInteiro(k)} de ${fmtInteiro(av)} avaliadas`,
+      texto: `${fmtInteiro(k)} de ${fmtInteiro(av)} prioridades`,
     }
   })
 }
@@ -347,7 +474,7 @@ export function fraseDaSerieSla(pontos: readonly PontoMensal[]): string {
     return `Em ${mes}, ${ultimo.texto.charAt(0).toLowerCase()}${ultimo.texto.slice(1)}`
   if (ultimo.valor === null) return `Em ${mes}: ${ultimo.texto}`
   if (!ultimo.n) return `Em ${mes}: nenhuma prioridade avaliada.`
-  return `Em ${mes}: ${fmtInteiro(ultimo.valor)} de ${fmtInteiro(ultimo.n)} prioridades avaliadas ${ultimo.valor === 1 ? 'está' : 'estão'} abaixo de ${META_SLA_TEXTO}.`
+  return `Em ${mes}: ${fmtInteiro(ultimo.valor)} de ${fmtInteiro(ultimo.n)} prioridades ${ultimo.valor === 1 ? 'ficou' : 'ficaram'} com menos de ${META_SLA_TEXTO} dos chamados no prazo.`
 }
 
 /** Frase de leitura, sem adjetivos: "Em setembro: 14 dias úteis, 2 a menos que em agosto." */

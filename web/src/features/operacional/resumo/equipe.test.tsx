@@ -201,12 +201,14 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     expect(within(fluxo).getAllByTestId('numeros-fluxo')).toHaveLength(1)
     expect(within(sust).getByTestId('numeros-sustentacao').children).toHaveLength(3)
     // nada de ordenar nem somar as fontes
-    expect(screen.queryByText(/ranking|total geral|combinado|somado/i)).toBeNull()
+    expect(
+      screen.queryByText(/ranking|total geral|total combinado|fontes combinadas|somado/i),
+    ).toBeNull()
     // os chips seguem a ordem em que a pessoa marcou, uma linha só de chips
     expect(within(fluxo).getAllByTestId('chip-filtro-equipe')).toHaveLength(2)
   })
 
-  it('CA-6: equipe marcada com menos de 20 itens mantém "Estatística não publicada"', async () => {
+  it('CA-6: equipe marcada com menos de 20 itens mantém o aviso de poucos itens', async () => {
     const r = renderizarApp('/operacional', new FonteEquipe())
     await espera('p85')
     await marcar('resumo-fluxo', bm[0]!.nome)
@@ -214,7 +216,7 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     const p85 = await espera('p85')
     await waitFor(() =>
       expect(within(p85).getByTestId('numero-p85-insuficiente')).toHaveTextContent(
-        'Poucos itens (n=14). Estatística não publicada.',
+        'Poucos itens entregues (14) para uma conta confiável: o mínimo é 20. Por isso não mostramos o prazo.',
       ),
     )
     expect(within(p85).queryByTestId('numero-p85-valor')).toBeNull()
@@ -251,7 +253,9 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     const r = renderizarApp(`/operacional?equipe=${bm[0]!.id},${bm[1]!.id}`, new FonteEquipe())
     const fluxo = await bloco('resumo-fluxo')
     await within(fluxo).findAllByTestId('chip-filtro-equipe')
-    const semanal = within(fluxo).getByRole('link', { name: 'Ver na Semanal' })
+    const semanal = within(fluxo).getByRole('link', {
+      name: 'Abrir a aba Semanal: prazos e entregas em detalhe',
+    })
     expect(new URLSearchParams(semanal.getAttribute('href')?.split('?')[1]).get('equipe')).toBe(
       `${bm[0]!.id},${bm[1]!.id}`,
     )

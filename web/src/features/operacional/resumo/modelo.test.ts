@@ -4,6 +4,7 @@ import {
   fraseDaSerieSla,
   marcacoesUnicas,
   mesPorExtenso,
+  alertasDoResumo,
   numeroAcimaP95,
   numeroP85,
   numeroS1,
@@ -38,13 +39,15 @@ describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
     const n = numeroP85(o)
     expect(n).toMatchObject({
       id: 'p85',
-      rotulo: 'P85 do tempo de ciclo · Melhoria',
+      rotulo: 'Prazo seguro de entrega · Melhoria',
       valor: '9',
-      secundario: 'P50: 4 dias úteis',
-      base: '90 itens concluídos',
+      secundario: 'Tempo típico: metade dos itens saiu em até 4 dias úteis',
+      leitura:
+        '85 de cada 100 itens do tipo Melhoria foram entregues em até 9 dias úteis, contando do início do trabalho à entrega. Quanto menor, melhor.',
+      base: 'Calculado com 90 itens entregues nas últimas 12 semanas, só do tipo mais frequente (Melhoria).',
       visao: 'semanal',
     })
-    expect(numeroP85(o3(classe('Bug', 1))).base).toBe('1 item concluído')
+    expect(numeroP85(o3(classe('Bug', 1))).base).toMatch(/^Calculado com 1 item entregue nas/)
   })
   it('empate no tipo predominante: ordem fixa do cartão O3, não a de chegada, e o rótulo diz "empate com"', () => {
     const a = o3(classe('Melhoria', 40), classe('Incidente', 40), classe('Bug interno', 40))
@@ -53,8 +56,8 @@ describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
       expect(tipoPredominante(o)?.tipo).toBe('Incidente')
       expect(tiposEmpatados(o)).toEqual(['Melhoria', 'Bug interno'])
       expect(numeroP85(o)).toMatchObject({
-        rotulo: 'P85 do tempo de ciclo · Incidente',
-        base: '40 itens concluídos; empate com Melhoria, Bug interno',
+        rotulo: 'Prazo seguro de entrega · Incidente',
+        base: 'Calculado com 40 itens entregues nas últimas 12 semanas, só do tipo mais frequente (Incidente). Melhoria e Bug interno têm a mesma quantidade.',
       })
     }
     // tipo fora do catálogo desempata por último, e por nome
@@ -67,17 +70,39 @@ describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
   it('abaixo de 20 itens não publica', () => {
     const n = numeroP85(o3(classe('Dívida técnica', 14, 'insuficiente')))
     expect(n.valor).toBeNull()
-    expect(n.insuficiente).toBe('Poucos itens (n=14). Estatística não publicada.')
+    expect(n.insuficiente).toBe(
+      'Poucos itens entregues (14) para uma conta confiável: o mínimo é 20. Por isso não mostramos o prazo.',
+    )
     expect(n.secundario).toBeUndefined()
   })
   it('sem nenhuma classe', () => {
     const n = numeroP85(o3())
     expect(n).toMatchObject({
       valor: null,
-      rotulo: 'P85 do tempo de ciclo',
-      base: '0 itens concluídos',
+      rotulo: 'Prazo seguro de entrega',
+      base: 'Calculado com 0 itens entregues nas últimas 12 semanas.',
     })
-    expect(n.insuficiente).toContain('n=0')
+    expect(n.insuficiente).toContain('(0)')
+  })
+})
+
+describe('número P85: empate com um só outro tipo', () => {
+  it('usa o singular "tem" quando só um tipo empata com o predominante', () => {
+    const o = o3(classe('Melhoria', 40), classe('Incidente', 40), classe('Bug', 10))
+    expect(tiposEmpatados(o)).toEqual(['Melhoria'])
+    expect(numeroP85(o).base).toBe(
+      'Calculado com 40 itens entregues nas últimas 12 semanas, só do tipo mais frequente (Incidente). Melhoria tem a mesma quantidade.',
+    )
+  })
+})
+
+describe('alertas do Resumo', () => {
+  it('alerta de código conhecido ganha o link; o de código sem link fica sem a chave rotuloLink', () => {
+    const [com, sem] = alertasDoResumo([{ id: 'o2' }, { id: 'codigo-sem-link' }])
+    if (!com || !sem) throw new Error('esperava dois alertas')
+    expect(com.rotuloLink).toMatch(/^Ver os itens mais antigos/)
+    expect(sem).not.toHaveProperty('rotuloLink')
+    expect(sem).toEqual({ id: 'codigo-sem-link', rotuloMostrar: com.rotuloMostrar })
   })
 })
 
@@ -102,10 +127,10 @@ describe('demais números', () => {
     )
     expect(a).toMatchObject({
       valor: '11',
-      unidade: 'itens concluídos',
-      base: '120 itens concluídos',
+      unidade: 'itens entregues',
+      base: 'Calculado com 120 itens entregues nas últimas 12 semanas.',
     })
-    expect(a.secundario).toBe('Faixa das semanas da janela: 8 a 15 por semana')
+    expect(a.secundario).toBe('Nas últimas 12 semanas, o ritmo variou de 8 a 15 itens por semana.')
     const b = numeroVazao(
       o4([{ itens: 1, emAndamento: false }], {
         status: 'insuficiente',
@@ -114,8 +139,8 @@ describe('demais números', () => {
         janela: J,
       }),
     )
-    expect(b).toMatchObject({ valor: '1', unidade: 'item concluído' })
-    expect(b.secundario).toBe('Faixa não publicada (n=3).')
+    expect(b).toMatchObject({ valor: '1', unidade: 'item entregue' })
+    expect(b.secundario).toBe('Só 3 semanas com dados: ainda não mostramos a variação.')
     const c = numeroVazao(
       o4([{ itens: 2, emAndamento: true }], {
         status: 'insuficiente',
@@ -124,7 +149,7 @@ describe('demais números', () => {
         janela: J,
       }),
     )
-    expect(c).toMatchObject({ valor: null, unidade: 'itens concluídos' })
+    expect(c).toMatchObject({ valor: null, unidade: 'itens entregues' })
   })
   it('acima do P95 e vencidos internos: status só quando há meta avaliada', () => {
     const base = { base: { n: 64, unidade: 'itens' } }
@@ -132,7 +157,7 @@ describe('demais números', () => {
       valor: '3',
       unidade: 'itens',
       status: 'fora',
-      meta: 'Meta: nenhum sem plano',
+      meta: 'Esperado: nenhum item assim sem um plano de ação.',
       visao: 'diaria',
     })
     expect(
@@ -146,7 +171,7 @@ describe('demais números', () => {
     ).toMatchObject({
       valor: '0',
       status: 'dentro',
-      meta: 'Meta: zero',
+      meta: 'Esperado: zero.',
     })
     // 099: parte sem dado real (nulo): sem número, sem selo de meta, motivo em texto; nunca "0".
     const semDado = numeroVencidosInternos({
@@ -156,8 +181,9 @@ describe('demais números', () => {
     } as never)
     expect(semDado).toMatchObject({
       valor: null,
-      meta: 'Meta: zero. Não avaliada sem dado real.',
-      semDadoReal: 'Aguardando o campo de responsabilidade do atraso no quadro.',
+      meta: 'Esperado: zero.',
+      semDadoReal:
+        'O quadro não registra o motivo do atraso, então não conseguimos contar. Quando esse campo for preenchido, o número aparece aqui.',
     })
     expect(semDado.status).toBeUndefined()
     expect(
@@ -195,18 +221,18 @@ describe('demais números', () => {
       ),
     ).toMatchObject({
       valor: '1 de 2',
-      unidade: 'prioridades avaliadas',
+      unidade: 'prioridades abaixo de 90%',
       status: 'fora',
     })
     expect(numeroS2(s2([[true, 'dentro']]))).toMatchObject({
       valor: '0 de 1',
-      unidade: 'prioridade avaliada',
+      unidade: 'prioridade abaixo de 90%',
       status: 'dentro',
     })
     const vazio = numeroS2(s2([[false, 'sem-referencia']]))
     expect(vazio.valor).toBeNull()
     expect(vazio.status).toBeUndefined()
-    expect(vazio.insuficiente).toContain('Nenhuma prioridade com 20 chamados')
+    expect(vazio.insuficiente).toContain('Nenhuma prioridade tem chamados suficientes')
     const s1 = (ps: [string, boolean][]) =>
       ({
         ...base,
@@ -226,7 +252,7 @@ describe('demais números', () => {
     expect(numeroS1(s1([['sem-referencia', false]])).valor).toBeNull()
     // D-06: o S1 escreve o alvo, como S2, O3, O2 e O12
     expect(numeroS1(s1([['dentro', true]])).meta).toBe(
-      'Meta: mediana dentro do alvo de cada prioridade',
+      'Esperado: em cada prioridade, metade dos chamados é resolvida dentro do prazo combinado. Quanto menos prioridades fora do prazo, melhor.',
     )
   })
   it('S3: volume sempre publicado e P1+P2 em k de n quando há menos de 20', () => {
@@ -236,13 +262,15 @@ describe('demais números', () => {
       janela: { total: 951, p1p2: { status: 'ok', k: 65, n: 951, pct: 6.83 } },
     } as never)
     expect(ok).toMatchObject({ valor: '951', unidade: 'chamados abertos' })
-    expect(ok.secundario).toBe('P1+P2: 7% (65 de 951)')
+    expect(ok.secundario).toBe('Urgentes, P1 (Crítico) e P2 (Alto): 7% (65 de 951)')
     const poucos = numeroS3({
       ...base,
       janela: { total: 1, p1p2: { status: 'insuficiente', k: 1, n: 1, minimo: 20 } },
     } as never)
     expect(poucos).toMatchObject({ valor: '1', unidade: 'chamado aberto' })
-    expect(poucos.secundario).toBe('P1+P2: 1 de 1 (percentual só com 20 chamados ou mais)')
+    expect(poucos.secundario).toBe(
+      'Urgentes, P1 (Crítico) e P2 (Alto): 1 de 1 (o percentual só aparece com 20 chamados ou mais)',
+    )
   })
 })
 
@@ -253,7 +281,7 @@ describe('séries mensais', () => {
     janelaPercentis: J,
     ...extra,
   })
-  const poucos = (n: number) => `Poucos itens (n=${n}). Estatística não publicada.`
+  const poucos = (n: number) => `Poucos itens (${n}) para uma conta confiável; o mínimo é 20.`
   it('P85 do tipo escolhido; mês sem o tipo ou insuficiente fica sem valor', () => {
     const t = {
       meses: [
@@ -289,7 +317,7 @@ describe('séries mensais', () => {
       valor: null,
       n: null,
       texto:
-        'Janela incompleta: o histórico carregado começa em 14/08/2026, depois do início da janela de 12 semanas. Estatística não publicada.',
+        'Ainda não temos as 12 semanas completas deste mês: o histórico começa em 14/08/2026. Por isso não mostramos este número.',
       janelaIncompleta: '2026-08-14',
     })
     expect(b?.valor).toBeNull()
@@ -331,11 +359,11 @@ describe('séries mensais', () => {
       ],
     } as never
     // D-08: a frase diz o que foi contado (abaixo de 90%)
-    expect(fraseDaSerieSla([{ mes: '2026-09', valor: 2, n: 5, texto: '2 de 5 avaliadas' }])).toBe(
-      'Em setembro: 2 de 5 prioridades avaliadas estão abaixo de 90%.',
+    expect(fraseDaSerieSla([{ mes: '2026-09', valor: 2, n: 5, texto: '2 de 5 prioridades' }])).toBe(
+      'Em setembro: 2 de 5 prioridades ficaram com menos de 90% dos chamados no prazo.',
     )
-    expect(fraseDaSerieSla([{ mes: '2026-09', valor: 1, n: 5, texto: '1 de 5 avaliadas' }])).toBe(
-      'Em setembro: 1 de 5 prioridades avaliadas está abaixo de 90%.',
+    expect(fraseDaSerieSla([{ mes: '2026-09', valor: 1, n: 5, texto: '1 de 5 prioridades' }])).toBe(
+      'Em setembro: 1 de 5 prioridades ficou com menos de 90% dos chamados no prazo.',
     )
     expect(fraseDaSerieSla([])).toBe('')
     expect(fraseDaSerieSla([{ mes: '2026-07', valor: null, n: 0, texto: 'não publicado' }])).toBe(
@@ -348,24 +376,25 @@ describe('séries mensais', () => {
           valor: null,
           n: null,
           texto:
-            'Janela incompleta: o histórico carregado começa em 14/08/2026. Estatística não publicada.',
+            'Ainda não temos as 12 semanas completas deste mês: o histórico começa em 14/08/2026. Por isso não mostramos este número.',
           janelaIncompleta: '2026-08-14',
         },
       ]),
     ).toBe(
-      'Em julho, janela incompleta: o histórico carregado começa em 14/08/2026. Estatística não publicada.',
+      'Em julho, ainda não temos as 12 semanas completas deste mês: o histórico começa em 14/08/2026. Por isso não mostramos este número.',
     )
     expect(fraseDaSerieSla([{ mes: '2026-07', valor: 0, n: null, texto: '0' }])).toBe(
       'Em julho: nenhuma prioridade avaliada.',
     )
     expect(serieSla(t)).toEqual([
-      { mes: '2026-08', valor: 1, n: 2, texto: '1 de 2 avaliadas' },
+      { mes: '2026-08', valor: 1, n: 2, texto: '1 de 2 prioridades' },
       {
         mes: '2026-09',
         valor: null,
         n: 0,
         motivo: 'sem prioridade avaliada',
-        texto: 'Nenhuma prioridade com 20 chamados ou mais. Estatística não publicada.',
+        texto:
+          'Nenhuma prioridade com 20 chamados ou mais neste mês. Por isso não mostramos este número.',
       },
     ])
     expect(serieVolume(t).map((p) => p.texto)).toEqual(['300 chamados', '1 chamado'])
@@ -388,7 +417,7 @@ describe('séries mensais', () => {
         valor: null,
         n: null,
         texto:
-          'Janela incompleta: o histórico carregado começa em 14/08/2026, depois do início da janela de 12 semanas. Estatística não publicada.',
+          'Ainda não temos as 12 semanas completas deste mês: o histórico começa em 14/08/2026. Por isso não mostramos este número.',
         janelaIncompleta: '2026-08-14',
       },
     ])

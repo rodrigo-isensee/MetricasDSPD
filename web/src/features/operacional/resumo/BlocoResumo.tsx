@@ -5,6 +5,7 @@ import {
   type Dominio,
   type PainelComCartoes,
 } from '@metricas-dspd/contratos'
+import { TermoDica } from '@/components/ui'
 import { useEstadoColeta, useModoMock } from '@/data'
 import { FaixaCalibracaoFonte } from '@/features/coleta/CalibracaoDasFontes'
 import { NOME_FONTE } from '@/features/coleta/fontes'
@@ -53,7 +54,8 @@ export function BlocoResumo({
         </h2>
         <p className="text-sm text-texto-2" data-testid={`${id}-fonte`}>
           Fonte: {NOME_FONTE[dominio]}
-          {ate ? ` · Dados até ${ate}` : ''} · {textoJanela(JANELA_PERCENTIS_PADRAO)}
+          {ate ? ` · atualizado até ${ate}` : ''} · os números usam as últimas{' '}
+          {textoJanela(JANELA_PERCENTIS_PADRAO)} <TermoDica id="janela" />
         </p>
       </header>
       {aguardando ? (

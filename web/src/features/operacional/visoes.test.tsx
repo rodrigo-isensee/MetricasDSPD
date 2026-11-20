@@ -33,9 +33,26 @@ describe('seletor Visão (CA-2, CA-19)', () => {
     await waitFor(() => expect(busca(r).get('cadencia')).toBe('sustentacao'))
     expect(busca(r).get('equipe')).toBe('fluig')
     expect(r.roteador.state.historyAction).toBe('PUSH')
-    expect(
-      await screen.findByTestId('recorte-sustentacao', undefined, { timeout: limiteEspera(8000) }),
-    ).toBeInTheDocument()
+    const recorte = await screen.findByTestId('recorte-sustentacao', undefined, {
+      timeout: limiteEspera(8000),
+    })
+    expect(recorte).toBeInTheDocument()
+    // 098 A3, CA-1, CA-2, CA-3, CA-5, CA-6: todos os times, sem jargão do cadastro, com a nota dos não cadastrados;
+    // o filtro de equipe (fluig, acima) não muda o texto.
+    expect(recorte).toHaveTextContent(
+      'Chamados de todos os times de sustentação do DSPD no Acelerato, excluídos os removidos.',
+    )
+    const nota = screen.getByTestId('recorte-sustentacao-nao-cadastrados')
+    expect(nota.textContent).toMatch(
+      /^Quando um chamado traz uma prioridade, categoria ou etapa que ainda não foi cadastrada/,
+    )
+    expect(nota).toHaveTextContent('sem prazo')
+    expect(nota).toHaveTextContent('sem tipo')
+    for (const el of [recorte, nota]) {
+      expect(el.textContent).not.toMatch(
+        /SSSC|TOTVS|SENIOR|FLUIG|tipo DSPD|organização \d|allow-list/,
+      )
+    }
     for (const s of ['prazos', 'volume', 'causas', 'espera', 'percepcao'])
       expect(document.getElementById(s), s).not.toBeNull()
     expect(screen.getByTestId('anuncio-visao')).toHaveTextContent(
@@ -72,12 +89,12 @@ describe('seletor Visão (CA-2, CA-19)', () => {
     )
   })
 
-  it('"Ver na Sustentação" do Resumo anuncia a visão e leva o foco ao título, não ao body (D-02, D-03)', async () => {
+  it('"Abrir a aba Sustentação" do Resumo anuncia a visão e leva o foco ao título, não ao body (D-02, D-03)', async () => {
     renderizarApp('/operacional')
     const nota = await screen.findByTestId('nota-janelas-alerta', undefined, {
       timeout: limiteEspera(15000),
     })
-    await userEvent.click(within(nota).getByRole('link', { name: 'Ver na Sustentação' }))
+    await userEvent.click(within(nota).getByRole('link', { name: 'Abrir a aba Sustentação' }))
     await waitFor(() => expect(visaoMarcada()).toBe('Sustentação'), {
       timeout: limiteEspera(15000),
     })
@@ -96,7 +113,7 @@ describe('seletor Visão (CA-2, CA-19)', () => {
     })
     const espia = vi.spyOn(Document.prototype, 'querySelector').mockReturnValue(null)
     try {
-      await userEvent.click(within(nota).getByRole('link', { name: 'Ver na Sustentação' }))
+      await userEvent.click(within(nota).getByRole('link', { name: 'Abrir a aba Sustentação' }))
       await waitFor(() => expect(visaoMarcada()).toBe('Sustentação'), {
         timeout: limiteEspera(15000),
       })

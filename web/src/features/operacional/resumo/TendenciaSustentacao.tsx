@@ -1,5 +1,7 @@
 import {
   JANELA_PERCENTIS_PADRAO,
+  META_RAZAO_MIN,
+  MINIMO_AMOSTRA,
   TEXTO_NOTA_QUALQUER,
   type ResultadoDe,
 } from '@metricas-dspd/contratos'
@@ -11,9 +13,10 @@ import { SerieMensal } from './SerieMensal'
 import { EsqueletoTendencia, ErroTendencia } from './TendenciaFluxo'
 
 const JANELA = textoJanela(JANELA_PERCENTIS_PADRAO)
+const META_PCT = `${Math.round(META_RAZAO_MIN * 100)}%`
 
 /**
- * Tendência dos 6 últimos meses fechados da Sustentação: prioridades fora do alvo ("k de m avaliadas", por
+ * Tendência dos 6 últimos meses fechados da Sustentação: prioridades fora do prazo ("k de m prioridades", por
  * prioridade, nunca agregadas) e chamados abertos no mês (a base do S3). A série de uma métrica oculta some.
  */
 export function TendenciaSustentacao({ q }: { q: MetricaQuery<ResultadoDe<'TENDENCIA_SUST'>> }) {
@@ -46,26 +49,26 @@ export function TendenciaSustentacao({ q }: { q: MetricaQuery<ResultadoDe<'TENDE
       {verSla && (
         <SerieMensal
           id="tendencia-sustentacao-sla"
-          titulo="Prioridades com aderência ao SLA abaixo de 90%, últimos 6 meses"
-          subtitulo={`Cada ponto: janela de ${JANELA} até o fim do mês; k de m prioridades avaliadas (20 chamados ou mais)`}
+          titulo={`Prioridades em que menos de ${META_PCT} dos chamados cumprem o prazo, mês a mês (últimos 6 meses)`}
+          subtitulo={`Cada ponto usa as ${JANELA} até o fim do mês e conta só prioridades com ${MINIMO_AMOSTRA} chamados ou mais. Quanto menor, melhor.`}
           unidade="prioridades"
           forma="linha"
-          vazio="Ainda não há histórico suficiente: nenhuma prioridade teve 20 chamados ou mais em nenhum dos últimos 6 meses."
-          vazioJanela="Ainda não há histórico suficiente: nenhuma prioridade teve 20 chamados ou mais, com a janela de 12 semanas completa, em nenhum dos últimos 6 meses."
+          vazio={`Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve ${MINIMO_AMOSTRA} chamados ou mais.`}
+          vazioJanela={`Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve ${MINIMO_AMOSTRA} chamados ou mais com as ${JANELA} completas.`}
           pontos={sla}
           notas={comNota ? [TEXTO_NOTA_QUALQUER['excecao-sla-sem-fonte']] : []}
           notasTestid="notas-tendencia-sla"
           marcacoes={marcacoesUnicas(t.criterios)}
           frase={fraseDaSerieSla(sla)}
-          colunaValor="Fora do alvo (k de m avaliadas)"
+          colunaValor="Prioridades fora do prazo (de quantas avaliadas)"
           eixoMax={5}
         />
       )}
       {verVolume && (
         <SerieMensal
           id="tendencia-sustentacao-volume"
-          titulo="Chamados abertos por mês, últimos 6 meses"
-          subtitulo="Contagem do mês-calendário, pela data de abertura (a base do S3)"
+          titulo="Chamados abertos por mês (últimos 6 meses)"
+          subtitulo="Conta os chamados abertos em cada mês, do dia 1 ao último dia."
           unidade="chamados"
           forma="barras"
           pontos={volume}

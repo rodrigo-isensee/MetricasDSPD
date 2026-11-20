@@ -211,8 +211,14 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
       }),
     )
     await screen.findByTestId('faixa-atencao')
-    expect(await screen.findByText(/abaixo de 90% em \d+ prioridades/)).toBeInTheDocument()
-    expect(await screen.findByText('Mediana acima do alvo em 1 prioridade')).toBeInTheDocument()
+    expect(
+      await screen.findByText(/Em \d+ prioridades, menos de 90% dos chamados cumprem o prazo/),
+    ).toBeInTheDocument()
+    expect(
+      await screen.findByText(
+        'Em 1 prioridade, a metade dos chamados demora mais que o prazo combinado',
+      ),
+    ).toBeInTheDocument()
   })
 
   it('uma só prioridade com SLA fora da meta (singular) e mediana acima do alvo em várias (plural)', async () => {
@@ -234,8 +240,12 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
       }),
     )
     expect(
-      await screen.findByText('Aderência ao SLA abaixo de 90% em 1 prioridade'),
+      await screen.findByText('Em 1 prioridade, menos de 90% dos chamados cumprem o prazo'),
     ).toBeInTheDocument()
-    expect(await screen.findByText(/Mediana acima do alvo em \d+ prioridades/)).toBeInTheDocument()
+    expect(
+      await screen.findByText(
+        /Em \d+ prioridades, a metade dos chamados demora mais que o prazo combinado/,
+      ),
+    ).toBeInTheDocument()
   })
 })

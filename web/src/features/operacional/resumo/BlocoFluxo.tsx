@@ -10,6 +10,8 @@ import { BlocoResumo } from './BlocoResumo'
 import { FILTROS_FLUXO_RESUMO, filtrosTendencia, useReferenciaDasTendencias } from './consultas'
 import { useDestinoDaVisao, useDestinoNaVisao } from './destinos'
 import {
+  ROTULO_NUMERO,
+  alertasDoResumo,
   numeroAcimaP95,
   numeroP85,
   numeroVazao,
@@ -54,10 +56,12 @@ function ConteudoFluxo() {
       habilitada: referencia.pronta && todas.every((q) => q.estado !== 'carregando'),
     },
   )
-  const itens = [
-    ...itensDiaria(qO2.dados, qBL.dados, qO1.dados),
-    ...itensSemanal(qO3.dados, qO10.dados, qO12.dados),
-  ].map((i) => ({ ...i, para: destinoDe(i.para) }))
+  const itens = alertasDoResumo(
+    [
+      ...itensDiaria(qO2.dados, qBL.dados, qO1.dados),
+      ...itensSemanal(qO3.dados, qO10.dados, qO12.dados),
+    ].map((i) => ({ ...i, para: destinoDe(i.para) })),
+  )
   const { estado, recarregar } = estadoFaixa([qO2, qBL, qO1, qO3, qO10, qO12])
   const numeros: {
     q: {
@@ -69,39 +73,34 @@ function ConteudoFluxo() {
     id: NumeroModelo['id']
     codigo: string
     rotulo: string
-    visao: 'diaria' | 'semanal'
   }[] = [
     {
       q: qO3,
       modelo: qO3.dados ? numeroP85(qO3.dados) : null,
       id: 'p85',
       codigo: 'O3',
-      rotulo: 'P85 do tempo de ciclo',
-      visao: 'semanal',
+      rotulo: ROTULO_NUMERO.p85,
     },
     {
       q: qO4,
       modelo: qO4.dados ? numeroVazao(qO4.dados) : null,
       id: 'vazao',
       codigo: 'O4',
-      rotulo: 'Vazão da última semana fechada',
-      visao: 'semanal',
+      rotulo: ROTULO_NUMERO.vazao,
     },
     {
       q: qO2,
       modelo: qO2.dados ? numeroAcimaP95(qO2.dados) : null,
       id: 'acima-p95',
       codigo: 'O2',
-      rotulo: 'Itens abertos acima do P95',
-      visao: 'diaria',
+      rotulo: ROTULO_NUMERO['acima-p95'],
     },
     {
       q: qO12,
       modelo: qO12.dados ? numeroVencidosInternos(qO12.dados) : null,
       id: 'vencidos-internos',
       codigo: 'O12',
-      rotulo: 'Vencidos por causa interna',
-      visao: 'semanal',
+      rotulo: ROTULO_NUMERO['vencidos-internos'],
     },
   ]
   return (
@@ -112,9 +111,9 @@ function ConteudoFluxo() {
       </div>
       <FaixaAtencao
         nivel="h3"
-        titulo="Pede atenção · Fluxo de projeto (BusinessMap)"
-        vazio="Nada pede atenção no fluxo de projeto agora."
-        janela={`Janela: últimas ${textoPeriodoCurto(f.periodo)}`}
+        titulo="Pede atenção · Projetos (BusinessMap)"
+        vazio="Nada pede atenção nos projetos agora."
+        janela={`Olhando as últimas ${textoPeriodoCurto(f.periodo)}`}
         itens={itens}
         estado={estado}
         onTentarDeNovo={recarregar}
@@ -127,7 +126,6 @@ function ConteudoFluxo() {
             id={n.id}
             codigo={n.codigo}
             rotulo={n.rotulo}
-            visao={n.visao}
             estado={n.q.estado}
             erro={n.q.erro}
             modelo={n.modelo}
@@ -141,25 +139,25 @@ function ConteudoFluxo() {
           to={destinoVisao('semanal')}
           className="alvo inline-flex items-center rounded-md bg-acento px-3 py-1.5 font-semibold text-acento-texto"
         >
-          Ver na {ROTULO_VISAO.semanal}
+          Abrir a aba {ROTULO_VISAO.semanal}: prazos e entregas em detalhe
         </Link>
         <Link
           to={destinoVisao('diaria')}
           className="alvo inline-flex items-center text-acento underline"
         >
-          Ver na {ROTULO_VISAO.diaria}
+          Abrir a aba {ROTULO_VISAO.diaria}: o que pede atenção hoje
         </Link>
       </p>
     </>
   )
 }
 
-/** Bloco "Fluxo de projeto · BusinessMap" do Resumo: alertas, números-chave, tendência e links. Só o BusinessMap. */
+/** Bloco "Projetos em andamento · BusinessMap" do Resumo: alertas, números-chave, tendência e links. Só o BusinessMap. */
 export function BlocoFluxo() {
   return (
     <BlocoResumo
       id="resumo-fluxo"
-      titulo="Fluxo de projeto · BusinessMap"
+      titulo="Projetos em andamento · BusinessMap"
       dominio="businessmap"
       painel="operacional"
       reserva={{ mobile: 1890, desktop: 950 }}

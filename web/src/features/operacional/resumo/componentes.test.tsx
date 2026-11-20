@@ -18,7 +18,8 @@ const modelo = (extra: Partial<NumeroModelo> = {}): NumeroModelo => ({
   rotulo: 'Itens abertos acima do P95',
   valor: '3',
   unidade: 'itens',
-  base: '64 itens',
+  base: 'Calculado com 64 itens em andamento hoje.',
+  link: 'Ver quais itens estão parados há mais tempo, na aba Diária',
   visao: 'diaria',
   ...extra,
 })
@@ -29,7 +30,6 @@ describe('NumeroChave', () => {
     id: 'acima-p95' as const,
     codigo: 'O2',
     rotulo: 'Itens abertos acima do P95',
-    visao: 'diaria' as const,
     onTentarDeNovo: vi.fn(),
   }
   it('mostra valor, unidade, base, meta, status em texto e o link da visão dona (sem provedor de preferências)', () => {
@@ -38,19 +38,29 @@ describe('NumeroChave', () => {
         <NumeroChave
           {...props}
           estado="ok"
-          modelo={modelo({ meta: 'Meta: nenhum sem plano', status: 'fora', secundario: 'x' })}
+          modelo={modelo({
+            meta: 'Esperado: nenhum item assim sem um plano de ação.',
+            status: 'fora',
+            secundario: 'x',
+            leitura:
+              'Atenção: 3 itens em andamento estão mais velhos que 95 de cada 100 itens parecidos já entregues.',
+          })}
         />
       </dl>,
     )
     const n = screen.getByTestId('numero-acima-p95')
     expect(within(n).getByTestId('numero-acima-p95-valor')).toHaveTextContent('3 itens')
-    expect(n).toHaveTextContent('Base: 64 itens')
-    expect(n).toHaveTextContent('Meta: nenhum sem plano')
-    expect(n.querySelector('[data-status="fora"]')).toHaveTextContent('Fora da meta')
-    expect(within(n).getByRole('link', { name: 'Ver O2 na Diária' })).toHaveAttribute(
-      'href',
-      '/operacional?cadencia=diaria#o2',
-    )
+    expect(n).toHaveTextContent('Calculado com 64 itens em andamento hoje.')
+    expect(n).toHaveTextContent('Esperado: nenhum item assim sem um plano de ação.')
+    // CA-2: a leitura em texto; CA-6: selo com ícone e texto, sem depender de cor.
+    expect(within(n).getByTestId('numero-acima-p95-leitura')).toHaveTextContent(/^Atenção: 3 itens/)
+    expect(n.querySelector('[data-status="fora"]')).toHaveTextContent('Fora da meta: pede atenção')
+    // CA-8 e CA-13: o nome do link é o texto novo, sem o código do cartão.
+    expect(
+      within(n).getByRole('link', {
+        name: 'Ver quais itens estão parados há mais tempo, na aba Diária',
+      }),
+    ).toHaveAttribute('href', '/operacional?cadencia=diaria#o2')
   })
   it('sem dado real: texto e motivo da API, sem número nem "Tentar de novo"', () => {
     noRouter(
@@ -64,7 +74,7 @@ describe('NumeroChave', () => {
       </dl>,
     )
     const c = screen.getByTestId('numero-acima-p95-sem-dado-real')
-    expect(c).toHaveTextContent('Sem dado real')
+    expect(c).toHaveTextContent('Ainda sem dados reais')
     expect(c).toHaveTextContent('Motivo: aguardando campo no quadro')
     expect(screen.queryByTestId('numero-acima-p95-valor')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
@@ -94,7 +104,7 @@ describe('NumeroChave', () => {
       'fonte real ainda não definida',
     )
   })
-  it('em calibração a meta não é avaliada: o selo toma o lugar do status', () => {
+  it('em calibração a meta não é avaliada: o selo toma o lugar do status', async () => {
     render(
       <MemoryRouter>
         <ProvedorCalibracao metricas={new Set(['O2'])} pronta>
@@ -104,8 +114,16 @@ describe('NumeroChave', () => {
         </ProvedorCalibracao>
       </MemoryRouter>,
     )
-    expect(screen.getByText('Em calibração: sem avaliação de meta')).toBeInTheDocument()
-    expect(screen.queryByText('Fora da meta')).toBeNull()
+    // CA-5: o selo novo, com a dica `calibracao`, e nunca "Em calibração" nem Dentro/Fora da meta.
+    expect(
+      screen.getByText('Período de ajuste: ainda não dizemos se está bom ou ruim'),
+    ).toBeInTheDocument()
+    // A dica do termo carrega sob demanda (E2.381): o botão aparece depois do selo.
+    expect(
+      await screen.findByRole('button', { name: 'O que é Período de ajuste?' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/Em calibração/)).toBeNull()
+    expect(screen.queryByText(/Fora da meta/)).toBeNull()
   })
   it('sem valor publicado mostra o texto de poucos itens; sem status, nada de status', () => {
     noRouter(
@@ -256,7 +274,7 @@ describe('SerieMensal', () => {
     it('lista o motivo em texto, a frase no subtítulo e o resumo do gráfico', () => {
       render(serie({ pontos: mista, subtitulo: 'Cada ponto: janela' }))
       expect(screen.getByTestId('t-sem-valor')).toHaveTextContent(
-        'abr/2026 · Janela incompleta: o histórico começa em 14/08/2026. Estatística não publicada.',
+        'abr/2026 · janela incompleta (histórico começa em 14/08/2026)',
       )
       expect(screen.getByTestId('t-sem-valor')).toHaveTextContent('mai/2026 · poucos itens (n=14)')
       expect(
@@ -345,7 +363,7 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
     } as never
     noRouter(<TendenciaFluxo q={q('ok', t)} qO3={q('ok')} />)
     expect(screen.getByTestId('tendencia-fluxo-p85')).toHaveTextContent(
-      'P85 do tempo de ciclo, em dias úteis, últimos 6 meses',
+      'Prazo seguro de entrega, mês a mês, em dias úteis (últimos 6 meses)',
     )
     expect(screen.getByTestId('tendencia-fluxo-p85-vazio')).toBeInTheDocument()
     expect(screen.getByTestId('tendencia-fluxo-concluidos')).toBeInTheDocument()
@@ -366,7 +384,7 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
     const o3 = q('erro')
     noRouter(<TendenciaFluxo q={q('ok', t)} qO3={o3} />)
     const erro = screen.getByTestId('tendencia-fluxo-p85-erro')
-    expect(erro).toHaveTextContent('P85 indisponível')
+    expect(erro).toHaveTextContent('Prazo seguro indisponível')
     expect(screen.queryByText(/Ainda não há histórico suficiente/)).toBeNull()
     expect(screen.queryByTestId('tendencia-fluxo-p85')).toBeNull()
     expect(screen.getByTestId('tendencia-fluxo-concluidos')).toBeInTheDocument()
@@ -409,7 +427,7 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
       expect(notas).toHaveTextContent(TEXTO)
       const sla = screen.getByTestId('tendencia-sustentacao-sla')
       const ordem = [
-        within(sla).getByText(/Cada ponto: janela/),
+        within(sla).getByText(/Cada ponto usa as 12 semanas/),
         notas,
         within(sla).getByTestId('tendencia-sustentacao-sla-grafico'),
       ]
@@ -464,14 +482,14 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
       noRouter(<TendenciaSustentacao q={q('ok', comPublicado)} />)
       const sla = screen.getByTestId('tendencia-sustentacao-sla')
       expect(within(sla).getByTestId('tendencia-sustentacao-sla-sem-valor')).toHaveTextContent(
-        'jul/2026 · Janela incompleta: o histórico começa em 14/08/2026. Estatística não publicada.',
+        'jul/2026 · Ainda não temos as 12 semanas completas deste mês: o histórico começa em 14/08/2026. Por isso não mostramos este número.',
       )
       expect(sla).toHaveTextContent(
         /Meses cuja janela de 12 semanas começa antes da primeira carga/,
       )
-      expect(sla).toHaveTextContent('julho: Janela incompleta')
+      expect(sla).toHaveTextContent('julho: Ainda não temos as 12 semanas completas')
       const volume = screen.getByTestId('tendencia-sustentacao-volume')
-      expect(volume).not.toHaveTextContent(/Janela incompleta|primeira carga/)
+      expect(volume).not.toHaveTextContent(/12 semanas completas|primeira carga/)
       expect(within(volume).queryByTestId('tendencia-sustentacao-volume-sem-valor')).toBeNull()
       await userEvent.click(within(sla).getByRole('button', { name: 'Ver como tabela' }))
       const linha = within(sla).getByRole('row', { name: /jul\/2026/ })
@@ -482,7 +500,7 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
       noRouter(<TendenciaSustentacao q={q('ok', t([incompleto('2026-07')]))} />)
       const vazio = screen.getByTestId('tendencia-sustentacao-sla-vazio')
       expect(vazio).toHaveTextContent(
-        'Ainda não há histórico suficiente: nenhuma prioridade teve 20 chamados ou mais, com a janela de 12 semanas completa, em nenhum dos últimos 6 meses.',
+        'Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve 20 chamados ou mais com as 12 semanas completas.',
       )
       expect(screen.queryByTestId('tendencia-sustentacao-sla-alternar')).toBeNull()
       expect(screen.getByTestId('tendencia-sustentacao-volume-frase')).toHaveTextContent(
@@ -520,11 +538,11 @@ describe('contagem parcial (077, Lote 8b, P-077-5 = A)', () => {
     const s = screen.getByTestId('tendencia-fluxo-concluidos')
     expect(s).not.toHaveTextContent('777')
     expect(within(s).getByTestId('tendencia-fluxo-concluidos-sem-valor')).toHaveTextContent(
-      'jul/2026 · Histórico incompleto: o histórico carregado começa em 14/08/2026',
+      'jul/2026 · Ainda não temos o mês inteiro: o histórico começa em 14/08/2026. Por isso não mostramos a contagem.',
     )
     expect(
       within(s).getByTestId('tendencia-fluxo-concluidos-grafico').closest('figure'),
-    ).toHaveTextContent('julho: Histórico incompleto')
+    ).toHaveTextContent('julho: Ainda não temos o mês inteiro')
     expect(s).toHaveTextContent('agosto: 31 itens')
     await userEvent.click(within(s).getByRole('button', { name: 'Ver como tabela' }))
     const linha = within(s).getByRole('row', { name: /jul\/2026/ })
@@ -537,21 +555,21 @@ describe('contagem parcial (077, Lote 8b, P-077-5 = A)', () => {
     noRouter(<TendenciaSustentacao q={q('ok', t)} />)
     const s = screen.getByTestId('tendencia-sustentacao-volume')
     expect(s).not.toHaveTextContent('888')
-    expect(s).toHaveTextContent('jul/2026 · Histórico incompleto')
+    expect(s).toHaveTextContent('jul/2026 · Ainda não temos o mês inteiro')
     await userEvent.click(within(s).getByRole('button', { name: 'Ver como tabela' }))
     expect(within(s).getByRole('row', { name: /jul\/2026/ })).toHaveTextContent(
       'não publicado · histórico incompleto',
     )
     expect(within(s).getByRole('row', { name: /ago\/2026/ })).toHaveTextContent('12')
     expect(screen.getByTestId('tendencia-sustentacao-sla')).not.toHaveTextContent(
-      'Histórico incompleto',
+      'Ainda não temos o mês inteiro',
     )
   })
   it('sem nenhum mês marcado a série não muda', () => {
     noRouter(<TendenciaFluxo q={q('ok', fluxo([mesFluxo('2026-08', 31)]))} qO3={q('ok')} />)
     const s = screen.getByTestId('tendencia-fluxo-concluidos')
     expect(s).toHaveTextContent('Em agosto: 31 itens.')
-    expect(s).not.toHaveTextContent('Histórico incompleto')
+    expect(s).not.toHaveTextContent('Ainda não temos o mês inteiro')
     expect(within(s).queryByTestId('tendencia-fluxo-concluidos-sem-valor')).toBeNull()
   })
 })

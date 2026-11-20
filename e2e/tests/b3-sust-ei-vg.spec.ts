@@ -13,7 +13,11 @@ test.describe('K-008 Sustentacao', () => {
     page,
     painel,
   }) => {
-    await expect(page.getByTestId('recorte-sustentacao')).toContainText('SSSC')
+    await expect(page.getByTestId('recorte-sustentacao')).toContainText(
+      'todos os times de sustentação do DSPD',
+    )
+    await expect(page.getByTestId('recorte-sustentacao')).not.toContainText(/SSSC/)
+    await expect(page.getByTestId('recorte-sustentacao-nao-cadastrados')).toBeVisible()
     for (const c of SUST) {
       const cartao = painel.cartao(c)
       await expect(cartao.raiz, c).toBeVisible()

@@ -53,7 +53,7 @@ export function ErroTendencia({ id, onTentarDeNovo }: { id: string; onTentarDeNo
 }
 
 /**
- * Tendência dos 6 últimos meses fechados do fluxo: P85 do tipo predominante (o mesmo dos números) e itens concluídos
+ * Tendência dos 6 últimos meses fechados do fluxo: prazo seguro (P85) do tipo predominante (o mesmo dos números) e itens entregues
  * no mês. Cada ponto de P85 é a janela móvel de 12 semanas até o fim do mês (calculada pela biblioteca, ADR 0019).
  * A série de uma métrica oculta pela pessoa some junto com o número.
  */
@@ -97,8 +97,8 @@ export function TendenciaFluxo({
         <div data-testid="tendencia-fluxo-p85-erro">
           <EstadoErro
             codigo="O3"
-            titulo="P85 indisponível"
-            texto="Não foi possível carregar o tempo de ciclo, que define o tipo da série."
+            titulo="Prazo seguro indisponível"
+            texto="Não foi possível carregar o tempo de entrega, que define o tipo da série."
             onTentarDeNovo={qO3.recarregar}
           />
         </div>
@@ -106,27 +106,27 @@ export function TendenciaFluxo({
       {verP85 && !p85Indisponivel && (
         <SerieMensal
           id="tendencia-fluxo-p85"
-          titulo={`P85 do tempo de ciclo${tipo ? ` · ${tipo}` : ''}, em dias úteis, últimos 6 meses`}
-          subtitulo={`Cada ponto: janela de ${JANELA} até o fim do mês`}
+          titulo={`Prazo seguro de entrega${tipo ? ` · ${tipo}` : ''}, mês a mês, em dias úteis (últimos 6 meses)`}
+          subtitulo={`Cada ponto usa as ${JANELA} até o fim do mês. Quanto menor, melhor.`}
           unidade="dias úteis"
           forma="linha"
           pontos={p85}
           marcacoes={marcacoesUnicas(t.criterios)}
           frase={fraseDaSerie(p85, true)}
-          colunaValor="P85 (dias úteis)"
+          colunaValor="Prazo seguro (dias úteis)"
         />
       )}
       {verConcluidos && (
         <SerieMensal
           id="tendencia-fluxo-concluidos"
-          titulo="Itens concluídos por mês, últimos 6 meses"
-          subtitulo="Contagem do mês-calendário, pela data de conclusão"
+          titulo="Itens entregues por mês (últimos 6 meses)"
+          subtitulo="Conta os itens entregues em cada mês, do dia 1 ao último dia."
           unidade="itens"
           forma="barras"
           pontos={concl}
           marcacoes={t.criterios.serie}
           frase={fraseDaSerie(concl, true)}
-          colunaValor="Itens concluídos"
+          colunaValor="Itens entregues"
         />
       )}
     </div>

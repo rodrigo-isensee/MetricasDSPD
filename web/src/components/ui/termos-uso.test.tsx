@@ -9,7 +9,7 @@ import { NumeroGrande } from './NumeroGrande'
 import { TabelaDados } from './TabelaDados'
 
 describe('termos nos componentes (E2.324)', () => {
-  it('CA-9, CA-1: coluna de tabela com termo mostra a dica "O que é P85?" com o texto padrão', async () => {
+  it('CA-9, CA-1: coluna de tabela com termo mostra a dica "O que é Prazo seguro?" com o texto padrão', async () => {
     render(
       <TabelaDados
         legenda="Tempo"
@@ -21,7 +21,7 @@ describe('termos nos componentes (E2.324)', () => {
       />,
     )
     expect(await screen.findAllByRole('button', { name: /O que é/ })).toHaveLength(1)
-    await userEvent.click(await screen.findByRole('button', { name: 'O que é P85?' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'O que é Prazo seguro?' }))
     expect(await screen.findByRole('note')).toHaveTextContent(termo('p85').curto)
   })
 
@@ -37,7 +37,7 @@ describe('termos nos componentes (E2.324)', () => {
     expect(
       screen.getByText('P85, 85 de cada 100 itens terminaram em até 9 dias úteis'),
     ).toBeInTheDocument()
-    expect(await screen.findByRole('button', { name: 'O que é P85?' })).toBeVisible()
+    expect(await screen.findByRole('button', { name: 'O que é Prazo seguro?' })).toBeVisible()
   })
 
   it('CA-11: item de Pede atenção com termo ganha a dica ao lado do link, fora dele', async () => {
@@ -56,7 +56,9 @@ describe('termos nos componentes (E2.324)', () => {
         />
       </MemoryRouter>,
     )
-    const gatilho = await screen.findByRole('button', { name: 'O que é Acima do P95?' })
+    const gatilho = await screen.findByRole('button', {
+      name: 'O que é Itens em andamento há mais tempo que o normal?',
+    })
     expect(gatilho.closest('a')).toBeNull()
     await userEvent.click(gatilho)
     expect(await screen.findByRole('note')).toHaveTextContent(termo('acima-p95').curto)

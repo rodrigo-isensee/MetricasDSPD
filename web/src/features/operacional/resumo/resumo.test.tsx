@@ -47,10 +47,10 @@ describe('Resumo: padrão e estrutura (CA-23, CA-25)', () => {
     expect(r.roteador.state.location.search).not.toContain('cadencia')
     expect(screen.getByRole('heading', { level: 1, name: 'Operacional' })).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Fluxo de projeto · BusinessMap' }),
+      screen.getByRole('heading', { level: 2, name: 'Projetos em andamento · BusinessMap' }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Sustentação · Acelerato' }),
+      screen.getByRole('heading', { level: 2, name: 'Chamados de suporte · Acelerato' }),
     ).toBeInTheDocument()
     await waitFor(() => expect(document.title).toContain('Operacional · Resumo · Métricas DSPD'))
   })
@@ -80,11 +80,11 @@ describe('Resumo: padrão e estrutura (CA-23, CA-25)', () => {
     const sust = await bloco('resumo-sustentacao')
     await waitFor(() =>
       expect(within(fluxo).getByTestId('resumo-fluxo-fonte')).toHaveTextContent(
-        /Fonte: BusinessMap · Dados até \d{2}\/\d{2}\/\d{4} · 12 semanas/,
+        /Fonte: BusinessMap · atualizado até \d{2}\/\d{2}\/\d{4} · os números usam as últimas 12 semanas/,
       ),
     )
     expect(within(sust).getByTestId('resumo-sustentacao-fonte')).toHaveTextContent(
-      /Fonte: Acelerato · Dados até \d{2}\/\d{2}\/\d{4} · 12 semanas/,
+      /Fonte: Acelerato · atualizado até \d{2}\/\d{2}\/\d{4} · os números usam as últimas 12 semanas/,
     )
     await numero('p85')
     await numero('s2')
@@ -92,7 +92,7 @@ describe('Resumo: padrão e estrutura (CA-23, CA-25)', () => {
     await screen.findByTestId('tendencia-fluxo', undefined, { timeout: limiteEspera(8000) })
     expect(fluxo.textContent).not.toMatch(/\bS(?:\d{1,2})\b|EI-SUST|PV1|Acelerato/)
     expect(sust.textContent).not.toMatch(/\bO(?:\d{1,2})\b|BusinessMap|BLOQUEADOS/)
-    expect(screen.queryByText(/total geral|combinado/i)).toBeNull()
+    expect(screen.queryByText(/total geral|total combinado|fontes combinadas/i)).toBeNull()
     expect(screen.queryByText('Também nesta aba', { exact: false })).toBeNull()
   })
 })
@@ -101,11 +101,15 @@ describe('Resumo: números-chave (CA-26)', () => {
   it('o fluxo tem O3, O4, O2 e O12; a Sustentação, S2, S1 e S3, cada um com base, unidade e link para a visão dona', async () => {
     renderizarApp('/operacional?equipe=fluig&sust_prioridade=p1&mock=sem-calibracao')
     const p85 = await numero('p85')
-    expect(p85).toHaveTextContent(/P85 do tempo de ciclo · Melhoria/)
+    expect(p85).toHaveTextContent(/Prazo seguro de entrega · Melhoria/)
     expect(within(p85).getByTestId('numero-p85-valor')).toHaveTextContent(/\d+ dias úteis/)
-    expect(p85).toHaveTextContent(/P50: \d+ dias úteis/)
-    expect(p85).toHaveTextContent(/Base: \d+ itens concluídos/)
-    const link = within(p85).getByRole('link', { name: 'Ver O3 na Semanal' })
+    expect(p85).toHaveTextContent(/Tempo típico: metade dos itens saiu em até \d+ dias úteis/)
+    expect(p85).toHaveTextContent(
+      /Calculado com \d+ itens entregues nas últimas 12 semanas, só do tipo mais frequente \(Melhoria\)/,
+    )
+    const link = within(p85).getByRole('link', {
+      name: 'Ver o tempo de entrega por tipo, na aba Semanal',
+    })
     const href = link.getAttribute('href') as string
     expect(href.startsWith('/operacional?')).toBe(true)
     expect(href.endsWith('#o3')).toBe(true)
@@ -117,38 +121,54 @@ describe('Resumo: números-chave (CA-26)', () => {
     expect(q.has('mock')).toBe(false)
 
     const vazao = await numero('vazao')
-    expect(within(vazao).getByTestId('numero-vazao-valor')).toHaveTextContent(/itens? concluídos?/)
-    expect(vazao).toHaveTextContent(/Faixa das semanas da janela: \d+ a \d+ por semana/)
-    expect(within(vazao).getByRole('link', { name: 'Ver O4 na Semanal' })).toBeInTheDocument()
-    const acima = await numero('acima-p95')
-    expect(acima).toHaveTextContent('Meta: nenhum sem plano')
+    expect(within(vazao).getByTestId('numero-vazao-valor')).toHaveTextContent(/itens? entregues?/)
+    expect(vazao).toHaveTextContent(
+      /Nas últimas 12 semanas, o ritmo variou de \d+ a \d+ itens por semana\./,
+    )
     expect(
-      within(acima).getByRole('link', { name: 'Ver O2 na Diária' }).getAttribute('href'),
+      within(vazao).getByRole('link', { name: 'Ver as entregas semana a semana, na aba Semanal' }),
+    ).toBeInTheDocument()
+    const acima = await numero('acima-p95')
+    expect(acima).toHaveTextContent('Esperado: nenhum item assim sem um plano de ação.')
+    expect(
+      within(acima)
+        .getByRole('link', { name: 'Ver quais itens estão parados há mais tempo, na aba Diária' })
+        .getAttribute('href'),
     ).toContain('cadencia=diaria')
     const venc = await numero('vencidos-internos')
     // 105 (E7.214): com o campo 51 da responsabilidade do atraso ligado e vencidos classificados (o mock os classifica), o cartão traz o número e a meta é avaliada.
-    expect(venc).toHaveTextContent('Meta: zero')
-    expect(venc).not.toHaveTextContent('Sem dado real')
+    expect(venc).toHaveTextContent('Esperado: zero.')
+    expect(venc).not.toHaveTextContent('Ainda sem dados reais')
     expect(venc.querySelector('[data-status]')).not.toBeNull()
     expect(within(venc).getByTestId('numero-vencidos-internos-valor')).toHaveTextContent(/^\d+/)
-    expect(within(venc).getByRole('link', { name: 'Ver O12 na Semanal' })).toBeInTheDocument()
+    expect(
+      within(venc).getByRole('link', { name: 'Ver os itens atrasados, na aba Semanal' }),
+    ).toBeInTheDocument()
 
     const s2 = await numero('s2')
     expect(within(s2).getByTestId('numero-s2-valor')).toHaveTextContent(
-      /\d+ de \d+ prioridades avaliadas/,
+      /\d+ de \d+ prioridades abaixo de 90%/,
     )
     expect(
-      within(s2).getByRole('link', { name: 'Ver S2 na Sustentação' }).getAttribute('href'),
+      within(s2)
+        .getByRole('link', {
+          name: 'Ver o cumprimento do prazo por prioridade, na aba Sustentação',
+        })
+        .getAttribute('href'),
     ).toContain('cadencia=sustentacao')
     const s1 = await numero('s1')
     expect(within(s1).getByTestId('numero-s1-valor')).toHaveTextContent(/\d+ de \d+/)
     const vol = await numero('volume')
     expect(vol).toHaveTextContent(/chamados abertos/)
-    expect(vol).toHaveTextContent(/P1\+P2: [\d,]+% \(\d+ de \d+\)/)
-    expect(within(vol).getByRole('link', { name: 'Ver S3 na Sustentação' })).toBeInTheDocument()
+    expect(vol).toHaveTextContent(/Urgentes, P1 \(Crítico\) e P2 \(Alto\): [\d,]+% \(\d+ de \d+\)/)
+    expect(
+      within(vol).getByRole('link', {
+        name: 'Ver os chamados abertos por mês, na aba Sustentação',
+      }),
+    ).toBeInTheDocument()
   })
 
-  it('com menos de 20 itens o número não é publicado (Poucos itens, n=14), e a faixa e a vazão seguem', async () => {
+  it('com menos de 20 itens o número não é publicado (poucos itens entregues, 14), e a faixa e a vazão seguem', async () => {
     const fonte = new FonteAjustada({
       O3: (r: ResultadoDe<'O3'>) => {
         for (const c of r.classes)
@@ -177,17 +197,21 @@ describe('Resumo: números-chave (CA-26)', () => {
     renderizarApp('/operacional', fonte)
     const p85 = await numero('p85')
     expect(within(p85).getByTestId('numero-p85-insuficiente')).toHaveTextContent(
-      'Poucos itens (n=14). Estatística não publicada.',
+      'Poucos itens entregues (14) para uma conta confiável: o mínimo é 20. Por isso não mostramos o prazo.',
     )
     expect(within(p85).queryByTestId('numero-p85-valor')).toBeNull()
-    expect(await numero('vazao')).toHaveTextContent('Faixa não publicada (n=5).')
+    expect(await numero('vazao')).toHaveTextContent(
+      'Só 5 semanas com dados: ainda não mostramos a variação.',
+    )
     const s2 = await numero('s2')
     expect(within(s2).getByTestId('numero-s2-insuficiente')).toHaveTextContent(
-      'Nenhuma prioridade com 20 chamados ou mais na janela. Estatística não publicada.',
+      'Nenhuma prioridade tem chamados suficientes (mínimo de 20 nas últimas 12 semanas) para uma conta confiável. Por isso não mostramos este número.',
     )
     const vol = await numero('volume')
     expect(vol).toHaveTextContent('9 chamados abertos')
-    expect(vol).toHaveTextContent('P1+P2: 2 de 9 (percentual só com 20 chamados ou mais)')
+    expect(vol).toHaveTextContent(
+      'Urgentes, P1 (Crítico) e P2 (Alto): 2 de 9 (o percentual só aparece com 20 chamados ou mais)',
+    )
   })
 })
 
@@ -198,11 +222,11 @@ describe('Resumo: tendência (CA-27)', () => {
       timeout: limiteEspera(15000),
     })
     expect(within(p85).getByRole('heading', { level: 3 })).toHaveTextContent(
-      /P85 do tempo de ciclo · Melhoria, em dias úteis, últimos 6 meses/,
+      /Prazo seguro de entrega · Melhoria, mês a mês, em dias úteis \(últimos 6 meses\)/,
     )
-    expect(p85).toHaveTextContent('Cada ponto: janela de 12 semanas até o fim do mês')
+    expect(p85).toHaveTextContent('Cada ponto usa as 12 semanas até o fim do mês')
     expect(within(p85).getByRole('img')).toHaveAccessibleName(
-      'P85 do tempo de ciclo · Melhoria, em dias úteis, últimos 6 meses',
+      'Prazo seguro de entrega · Melhoria, mês a mês, em dias úteis (últimos 6 meses)',
     )
     expect(within(p85).getByRole('img').closest('figure')).toHaveTextContent(/abril: .*setembro: /)
     expect(within(p85).getByTestId('tendencia-fluxo-p85-frase')).toHaveTextContent(
@@ -211,18 +235,20 @@ describe('Resumo: tendência (CA-27)', () => {
     await userEvent.click(within(p85).getByRole('button', { name: 'Ver como tabela' }))
     const t = within(p85).getByRole('table')
     expect(within(t).getAllByRole('row')).toHaveLength(7)
-    expect(within(t).getByRole('columnheader', { name: 'P85 (dias úteis)' })).toBeInTheDocument()
+    expect(
+      within(t).getByRole('columnheader', { name: 'Prazo seguro (dias úteis)' }),
+    ).toBeInTheDocument()
     await userEvent.click(within(p85).getByRole('button', { name: 'Ver como gráfico' }))
     expect(within(p85).queryByRole('table')).toBeNull()
     const concl = screen.getByTestId('tendencia-fluxo-concluidos')
-    expect(concl).toHaveTextContent('Itens concluídos por mês, últimos 6 meses')
+    expect(concl).toHaveTextContent('Itens entregues por mês (últimos 6 meses)')
     expect(screen.getByTestId('tendencia-sustentacao-volume')).toHaveTextContent(
-      'pela data de abertura',
+      'Conta os chamados abertos em cada mês',
     )
     const sla = screen.getByTestId('tendencia-sustentacao-sla')
-    expect(sla).toHaveTextContent('Cada ponto: janela de 12 semanas até o fim do mês')
+    expect(sla).toHaveTextContent('Cada ponto usa as 12 semanas até o fim do mês')
     expect(within(sla).getByTestId('tendencia-sustentacao-sla-frase')).toHaveTextContent(
-      /^Em setembro: \d+ de \d+ prioridades avaliadas (está|estão) abaixo de 90%\.$/,
+      /^Em setembro: \d+ de \d+ prioridades (ficou|ficaram) com menos de 90% dos chamados no prazo\.$/,
     )
   })
 
@@ -232,7 +258,7 @@ describe('Resumo: tendência (CA-27)', () => {
       timeout: limiteEspera(15000),
     })
     expect(within(p85).getByTestId('tendencia-fluxo-p85-sem-valor')).toHaveTextContent(
-      'jun/2026 · Poucos itens (n=14). Estatística não publicada.',
+      'jun/2026 · Poucos itens (14) para uma conta confiável; o mínimo é 20.',
     )
     expect(within(p85).getByTestId('marcador-vazado')).toBeInTheDocument()
     await userEvent.click(within(p85).getByRole('button', { name: 'Ver como tabela' }))
@@ -242,12 +268,14 @@ describe('Resumo: tendência (CA-27)', () => {
     const sla = await screen.findByTestId('tendencia-sustentacao-sla')
     await userEvent.click(within(sla).getByRole('button', { name: 'Ver como tabela' }))
     const t = within(sla).getByRole('table')
-    expect(within(t).getByRole('row', { name: /jun\/2026/ })).toHaveTextContent(/\d de 3 avaliadas/)
+    expect(within(t).getByRole('row', { name: /jun\/2026/ })).toHaveTextContent(
+      /\d de 3 prioridades/,
+    )
     expect(within(t).getByRole('row', { name: /jul\/2026/ })).toHaveTextContent(
       'n=0 · não publicado',
     )
     expect(within(sla).getByTestId('tendencia-sustentacao-sla-sem-valor')).toHaveTextContent(
-      'jul/2026 · Nenhuma prioridade com 20 chamados ou mais. Estatística não publicada.',
+      'jul/2026 · Nenhuma prioridade com 20 chamados ou mais neste mês. Por isso não mostramos este número.',
     )
   })
 
@@ -344,10 +372,10 @@ describe('Resumo: alertas por fonte (CA-28)', () => {
     const fluxo = await bloco('resumo-fluxo')
     const sust = await bloco('resumo-sustentacao')
     const faixaF = await within(fluxo).findByRole('region', {
-      name: 'Pede atenção · Fluxo de projeto (BusinessMap)',
+      name: 'Pede atenção · Projetos (BusinessMap)',
     })
     const faixaS = await within(sust).findByRole('region', {
-      name: 'Pede atenção · Sustentação (Acelerato)',
+      name: 'Pede atenção · Chamados de suporte (Acelerato)',
     })
     await waitFor(() => expect(within(faixaF).queryAllByRole('link').length).toBeGreaterThan(0), {
       timeout: limiteEspera(8000),
@@ -402,27 +430,27 @@ describe('Resumo: alertas por fonte (CA-28)', () => {
     })
     renderizarApp('/operacional?mock=sem-calibracao', fonte)
     expect(
-      await screen.findByText('Nada pede atenção no fluxo de projeto agora.', undefined, {
+      await screen.findByText('Nada pede atenção nos projetos agora.', undefined, {
         timeout: limiteEspera(8000),
       }),
     ).toBeInTheDocument()
     expect(
       await screen.findByText(
-        'Nada pede atenção na Sustentação nas últimas 12 semanas.',
+        'Nada pede atenção nos chamados de suporte nas últimas 12 semanas.',
         undefined,
         { timeout: limiteEspera(8000) },
       ),
     ).toBeInTheDocument()
     for (const id of ['resumo-fluxo', 'resumo-sustentacao'] as const)
       expect(within(await bloco(id)).getByTestId('faixa-atencao-janela')).toHaveTextContent(
-        'Janela: últimas 12 semanas',
+        'Olhando as últimas 12 semanas',
       )
     expect(screen.getByTestId('nota-janelas-alerta')).toHaveTextContent(
-      'Mesmo alerta, janelas diferentes: aqui as últimas 12 semanas; na visão Sustentação, o período do filtro (padrão 6 meses). Por isso o resultado pode diferir.',
+      'Esta faixa olha as últimas 12 semanas; a aba Sustentação olha o período escolhido no filtro (padrão: 6 meses). Por isso os resultados podem ser diferentes.',
     )
     expect(
       within(screen.getByTestId('nota-janelas-alerta')).getByRole('link', {
-        name: 'Ver na Sustentação',
+        name: 'Abrir a aba Sustentação',
       }),
     ).toHaveAttribute('href', expect.stringContaining('cadencia=sustentacao'))
     expect((await numero('s2')).querySelector('[data-status="dentro"]')).not.toBeNull()
@@ -447,7 +475,7 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
     renderizarApp('/operacional')
     const p85 = await numero('p85')
     expect(within(p85).getByTestId('numero-p85-oculto')).toHaveTextContent(
-      'O3 oculta nas suas preferências.',
+      'Este número está oculto nas suas preferências.',
     )
     expect(within(p85).queryByRole('link')).toBeNull()
     const s2 = await numero('s2')
@@ -458,7 +486,9 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
     expect(screen.queryByTestId('tendencia-fluxo-p85')).toBeNull()
     expect(screen.queryByTestId('tendencia-sustentacao-sla')).toBeNull()
     expect(screen.getByTestId('tendencia-sustentacao-volume')).toBeInTheDocument()
-    await userEvent.click(within(p85).getByRole('button', { name: 'Mostrar O3 nesta visita' }))
+    await userEvent.click(
+      within(p85).getByRole('button', { name: 'Mostrar este número nesta visita' }),
+    )
     expect(await screen.findByTestId('numero-p85-valor')).toBeInTheDocument()
     expect(await screen.findByTestId('tendencia-fluxo-p85')).toBeInTheDocument()
     expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBe(antes)
@@ -509,7 +539,7 @@ describe('Resumo: estados e anúncio (CA-31)', () => {
     const erro = await screen.findByTestId('tendencia-fluxo-p85-erro', undefined, {
       timeout: limiteEspera(15000),
     })
-    expect(erro).toHaveTextContent('P85 indisponível')
+    expect(erro).toHaveTextContent('Prazo seguro indisponível')
     expect(screen.queryByText(/Ainda não há histórico suficiente/)).toBeNull()
     expect(screen.getByTestId('tendencia-fluxo-concluidos')).toBeInTheDocument()
   })

@@ -7,9 +7,9 @@ import { LegendaPercentis } from './LegendaPercentis'
 import { TermoDica } from './TermoDica'
 
 describe('TermoDica', () => {
-  it('CA-1/CA-8: gatilho "O que é P85?" abre o texto padrão e Esc fecha mantendo o foco', async () => {
+  it('CA-1/CA-8: gatilho "O que é Prazo seguro?" abre o texto padrão e Esc fecha mantendo o foco', async () => {
     render(<TermoDica id="p85" />)
-    const gatilho = await screen.findByRole('button', { name: 'O que é P85?' })
+    const gatilho = await screen.findByRole('button', { name: 'O que é Prazo seguro?' })
     await userEvent.click(gatilho)
     expect(await screen.findByRole('note')).toHaveTextContent(termo('p85').curto)
     await userEvent.keyboard('{Escape}')
@@ -36,7 +36,7 @@ describe('TermoDica', () => {
 
   it('A2/CA-8: só com teclado, Enter no gatilho abre a dica', async () => {
     render(<TermoDica id="p85" />)
-    const gatilho = await screen.findByRole('button', { name: 'O que é P85?' })
+    const gatilho = await screen.findByRole('button', { name: 'O que é Prazo seguro?' })
     gatilho.focus()
     await userEvent.keyboard('{Enter}')
     expect(await screen.findByRole('note')).toHaveTextContent(termo('p85').curto)
@@ -44,7 +44,7 @@ describe('TermoDica', () => {
 
   it('A6: com a dica aberta, o gatilho é descrito pelo texto', async () => {
     render(<TermoDica id="p85" />)
-    const gatilho = await screen.findByRole('button', { name: 'O que é P85?' })
+    const gatilho = await screen.findByRole('button', { name: 'O que é Prazo seguro?' })
     await userEvent.click(gatilho)
     await screen.findByRole('note')
     expect(gatilho).toHaveAccessibleDescription(termo('p85').curto)

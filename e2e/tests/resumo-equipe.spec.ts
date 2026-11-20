@@ -78,7 +78,8 @@ test.describe('Resumo: filtro Equipe por bloco', () => {
     await expect(fluxo(page).getByTestId('numeros-fluxo')).toHaveCount(1)
     await expect(fluxo(page).getByTestId('numeros-fluxo').locator('> *')).toHaveCount(4)
     await expect(sust(page).getByTestId('numeros-sustentacao').locator('> *')).toHaveCount(3)
-    await expect(page.getByText(/ranking|total geral|combinado|somado/i)).toHaveCount(0)
+    // "prazo combinado" é o nome em linguagem simples do prazo de atendimento (S1); só ele fica de fora, o resto da lista segue proibido.
+    await expect(page.getByText(/ranking|total geral|(?<!prazo )combinado|somado/i)).toHaveCount(0)
   })
 
   test('CA-6 equipe com poucos itens: o bloco não publica percentil e diz o motivo (sem erro de console)', async ({
@@ -109,7 +110,7 @@ test.describe('Resumo: filtro Equipe por bloco', () => {
       const poucos = await fluxo(page).getByTestId('numero-p85-insuficiente').count()
       if (poucos > 0) {
         await expect(fluxo(page).getByTestId('numero-p85-insuficiente')).toContainText(
-          'Estatística não publicada',
+          'Por isso não mostramos o prazo',
         )
         await expect(fluxo(page).getByTestId('numero-p85-valor')).toHaveCount(0)
         achouPoucos = true

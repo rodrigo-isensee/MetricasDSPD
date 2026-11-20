@@ -578,10 +578,10 @@ test.describe('Visão Resumo', () => {
     const fluxo = page.getByTestId('resumo-fluxo')
     const sust = page.getByTestId('resumo-sustentacao')
     await expect(fluxo.getByTestId('resumo-fluxo-fonte')).toContainText(
-      'Fonte: BusinessMap · Dados até',
+      'Fonte: BusinessMap · atualizado até',
     )
     await expect(sust.getByTestId('resumo-sustentacao-fonte')).toContainText(
-      'Fonte: Acelerato · Dados até',
+      'Fonte: Acelerato · atualizado até',
     )
     expect(await fluxo.innerText()).not.toMatch(/\bS\d{1,2}\b|EI-SUST|PV1|Acelerato/)
     expect(await sust.innerText()).not.toMatch(/\bO\d{1,2}\b|BusinessMap|BLOQUEADOS/)
@@ -601,21 +601,29 @@ test.describe('Visão Resumo', () => {
     await painel.ir('/operacional')
     await new PainelPage(page).esperarPronto({ resumo: true })
     const esperados: [string, string, string][] = [
-      ['p85', 'Ver O3 na Semanal', 'dias úteis'],
-      ['vazao', 'Ver O4 na Semanal', 'itens'],
-      ['acima-p95', 'Ver O2 na Diária', 'itens'],
-      ['vencidos-internos', 'Ver O12 na Semanal', 'acordos'],
-      ['s2', 'Ver S2 na Sustentação', 'prioridades avaliadas'],
-      ['s1', 'Ver S1 na Sustentação', 'prioridades avaliadas'],
-      ['volume', 'Ver S3 na Sustentação', 'chamados abertos'],
+      ['p85', 'Ver o tempo de entrega por tipo, na aba Semanal', 'dias úteis'],
+      ['vazao', 'Ver as entregas semana a semana, na aba Semanal', 'itens'],
+      ['acima-p95', 'Ver quais itens estão parados há mais tempo, na aba Diária', 'itens'],
+      ['vencidos-internos', 'Ver os itens atrasados, na aba Semanal', 'itens'],
+      [
+        's2',
+        'Ver o cumprimento do prazo por prioridade, na aba Sustentação',
+        'prioridades abaixo de 90%',
+      ],
+      [
+        's1',
+        'Ver o prazo de resolução por prioridade, na aba Sustentação',
+        'prioridades fora do prazo',
+      ],
+      ['volume', 'Ver os chamados abertos por mês, na aba Sustentação', 'chamados abertos'],
     ]
     for (const [id, link, unidade] of esperados) {
       const n = page.getByTestId(`numero-${id}`)
-      await expect(n, id).toContainText('Base:')
+      await expect(n, id).toContainText('Calculado com')
       await expect(n, id).toContainText(unidade)
       await expect(n.getByRole('link', { name: link })).toBeVisible()
     }
-    await expect(page.getByTestId('numero-p85')).toContainText('P85 do tempo de ciclo · Melhoria')
+    await expect(page.getByTestId('numero-p85')).toContainText('Prazo seguro de entrega · Melhoria')
     await page.getByTestId('numero-p85').getByRole('link').click()
     await expect(page).toHaveURL(/cadencia=semanal.*#o3$/)
     await expect(page.getByTestId('metrica-O3')).toBeVisible()
@@ -628,13 +636,13 @@ test.describe('Visão Resumo', () => {
     await painel.ir('/operacional', { mock: 'tendencia-poucos' })
     await new PainelPage(page).esperarPronto({ resumo: true })
     const p85 = page.getByTestId('tendencia-fluxo-p85')
-    await expect(p85).toContainText('janela de 12 semanas até o fim do mês')
+    await expect(p85).toContainText('as 12 semanas até o fim do mês')
     await expect(page.getByTestId('tendencia-sustentacao-sla')).toContainText(
-      'janela de 12 semanas até o fim do mês',
+      'as 12 semanas até o fim do mês',
     )
     await expect(p85.getByTestId('marcador-vazado')).toHaveCount(1)
     await expect(p85.getByTestId('tendencia-fluxo-p85-sem-valor')).toContainText(
-      'jun/2026 · Poucos itens (n=14). Estatística não publicada.',
+      'jun/2026 · Poucos itens (14) para uma conta confiável; o mínimo é 20.',
     )
     await p85.getByRole('button', { name: 'Ver como tabela' }).click()
     const linhas = p85.getByRole('table').getByRole('row')
@@ -644,7 +652,7 @@ test.describe('Visão Resumo', () => {
     expect(meses).toEqual(['abr/2026', 'mai/2026', 'jun/2026', 'jul/2026', 'ago/2026', 'set/2026'])
     const sla = page.getByTestId('tendencia-sustentacao-sla')
     await expect(sla.getByTestId('tendencia-sustentacao-sla-sem-valor')).toContainText(
-      'jul/2026 · Nenhuma prioridade com 20 chamados ou mais. Estatística não publicada.',
+      'jul/2026 · Nenhuma prioridade com 20 chamados ou mais neste mês. Por isso não mostramos este número.',
     )
   })
 
@@ -655,15 +663,17 @@ test.describe('Visão Resumo', () => {
     await painel.ir('/operacional', { mock: 'sem-calibracao' })
     await new PainelPage(page).esperarPronto({ resumo: true })
     await expect(
-      page.getByRole('region', { name: 'Pede atenção · Fluxo de projeto (BusinessMap)' }),
+      page.getByRole('region', { name: 'Pede atenção · Projetos (BusinessMap)' }),
     ).toBeVisible()
-    const faixaS = page.getByRole('region', { name: 'Pede atenção · Sustentação (Acelerato)' })
+    const faixaS = page.getByRole('region', {
+      name: 'Pede atenção · Chamados de suporte (Acelerato)',
+    })
     await expect(faixaS).toBeVisible()
     await expect(faixaS.getByTestId('faixa-atencao-janela')).toHaveText(
-      'Janela: últimas 12 semanas',
+      'Olhando as últimas 12 semanas',
     )
     await expect(page.getByTestId('nota-janelas-alerta')).toContainText(
-      'Mesmo alerta, janelas diferentes',
+      'Esta faixa olha as últimas 12 semanas',
     )
     await expect(faixaS.getByRole('link').first()).toHaveAttribute(
       'href',
@@ -686,7 +696,7 @@ test.describe('Visão Resumo', () => {
     await expect(page.getByTestId('barra-filtros')).toHaveCount(0)
     await expect(page.getByTestId('filtros-guardados')).toContainText('não se aplicam ao Resumo')
     await expect(page.getByTestId('numero-p85-oculto')).toContainText(
-      'O3 oculta nas suas preferências',
+      'Este número está oculto nas suas preferências',
     )
     await expect(page.getByTestId('tendencia-fluxo-p85')).toHaveCount(0)
     await expect(page.getByTestId('tendencia-fluxo-concluidos')).toBeVisible()
