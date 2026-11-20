@@ -148,6 +148,23 @@ describe('O2 idade (B1 a B3)', () => {
       '1 item está acima do P95 do seu tipo (limite que 95 de cada 100 itens já entregues respeitaram). O mais velho entre eles tem 21 dias úteis e está em "Fila"',
     )
   })
+  it('CA-15 (pedido 110): com mais de 5 itens mostra 5 com "Mostrando 5 de N cards" e o Expandir mostra todos', async () => {
+    const muitos = Array.from({ length: 14 }, (_, i) =>
+      item(`M${i + 1}`, { idadeDiasUteis: 40 - i }),
+    )
+    renderizarApp(
+      '/operacional?cadencia=diaria',
+      new FonteFixa({ O2: o2(muitos, ok(87, { p50: 4, p85: 9, p95: 15 })) }),
+    )
+    const lista = await screen.findByTestId('o2-lista')
+    expect(within(lista).getAllByRole('row')).toHaveLength(6)
+    expect(within(lista).getByText('Mostrando 5 de 14 cards')).toBeVisible()
+    expect(within(lista).queryByText(/Titulo M6/)).not.toBeInTheDocument()
+    await userEvent.click(within(lista).getByTestId('expandir-O2'))
+    expect(within(lista).getAllByRole('row')).toHaveLength(15)
+    expect(within(lista).getByText('Mostrando todos os 14 cards')).toBeVisible()
+    expect(within(lista).getByText(/Titulo M14/)).toBeInTheDocument()
+  })
   it('B2: com menos de 20 concluídos no tipo, mostra "Amostra insuficiente", sem linhas de percentil, e a lista fica', async () => {
     renderizarApp('/operacional?cadencia=diaria', new FonteFixa({ O2: o2(itens, insuf(12)) }))
     const el = await cartao('O2')

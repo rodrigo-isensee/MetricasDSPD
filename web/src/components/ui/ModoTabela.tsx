@@ -8,6 +8,8 @@ export interface ModoTabelaValor {
   idLeitura?: string
   /** Título e pergunta do cartão, para o figcaption. */
   legenda?: string
+  /** Título do cartão (nome acessível e anúncio do Expandir). */
+  titulo?: string
   /** Código do cartão, para o `data-testid` da tabela (`tabela-O4`). */
   codigo?: string
 }

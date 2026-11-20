@@ -13,6 +13,7 @@ import {
   CartaoMetrica,
   ApoioMotivoNaoClassificado,
   Icone,
+  LIMITE_LINHAS,
   MotivoBloqueio,
   SeletorLocal,
   TabelaDados,
@@ -68,13 +69,11 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
   const maisAcima = [...itens]
     .filter((i) => i.situacao === 'acima-p95')
     .sort((a, b) => b.idadeDiasUteis - a.idadeDiasUteis)[0]
-  const lista = [...itens]
-    .sort((a, b) =>
-      ordem === 'idade'
-        ? b.idadeDiasUteis - a.idadeDiasUteis
-        : b.semMoverHaDiasUteis - a.semMoverHaDiasUteis,
-    )
-    .slice(0, 10)
+  const lista = [...itens].sort((a, b) =>
+    ordem === 'idade'
+      ? b.idadeDiasUteis - a.idadeDiasUteis
+      : b.semMoverHaDiasUteis - a.semMoverHaDiasUteis,
+  )
   const janela = d?.janelaPercentis
   const naoClass = lista.some((i) => i.bloqueioMotivo === MOTIVO_NAO_CLASSIFICADO)
   const leitura = d
@@ -208,7 +207,9 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
               </div>
             </div>
             <TabelaDados
-              legenda="Os 10 itens em andamento mais velhos"
+              legenda={`Itens em andamento, ${ordem === 'idade' ? 'do mais velho ao mais novo' : 'dos parados há mais tempo'}`}
+              limite={LIMITE_LINHAS}
+              unidade="cards"
               vazio="Nenhum item em andamento."
               colunas={[
                 { chave: 'card', titulo: 'Card' },

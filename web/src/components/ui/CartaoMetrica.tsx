@@ -403,6 +403,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
                   idLeitura,
                   legenda: `${p.codigo} ${p.titulo}. ${p.pergunta}`,
                   codigo: p.codigo,
+                  titulo: p.titulo,
                 }}
               >
                 <ProvedorCartaoCalibracao ativo={calibrando}>

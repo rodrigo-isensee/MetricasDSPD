@@ -65,7 +65,9 @@ describe('motivo "não classificado" (pedido 075, lote 5a)', () => {
     const lista = within(el).getByTestId('o2-lista')
     expect(within(lista).getAllByText(NC)[0]).toHaveClass('italic')
     expect(within(lista).getByTestId('apoio-nao-classificado')).toBeInTheDocument()
-    expect(lista.querySelector('table')).toHaveAttribute('aria-describedby', 'o2-apoio-motivo')
+    expect(lista.querySelector('table')?.getAttribute('aria-describedby')).toContain(
+      'o2-apoio-motivo',
+    )
     expect(
       within(lista)
         .getAllByRole('columnheader')

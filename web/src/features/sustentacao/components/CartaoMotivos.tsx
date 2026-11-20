@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
 import type { BaseAmostral } from '@metricas-dspd/contratos'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtInteiro, fmtMes, fmtPct } from '@/lib/formatar'
@@ -85,6 +85,8 @@ export function CartaoMotivos({
               series={[{ chave: 'n', rotulo: 'Chamados', cor: 1 }]}
             />
             <TabelaDados
+              limite={LIMITE_LINHAS}
+              unidade="motivos"
               codigo={`${sufixo}-detalhe`}
               legenda={`Motivos (${sufixo}): contagem e percentual; o percentual some com menos de 20 chamados e nunca é publicado para "Não informado"`}
               colunas={[

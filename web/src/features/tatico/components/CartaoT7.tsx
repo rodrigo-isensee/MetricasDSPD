@@ -4,6 +4,7 @@ import {
   AmostraInsuficiente,
   CartaoMetrica,
   NumeroGrande,
+  LIMITE_LINHAS,
   TabelaDados,
   TermoDica,
 } from '@/components/ui'
@@ -122,6 +123,8 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             <LegendaPercentis percentis={['p50', 'p85', 'p95']} janela={d.janelaPercentis} />
           )}
           <TabelaDados
+            limite={LIMITE_LINHAS}
+            unidade="frentes"
             legenda="Frentes abertas, da mais antiga para a mais nova"
             colunas={[
               { chave: 'frente', titulo: 'Frente' },

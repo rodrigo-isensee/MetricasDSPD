@@ -60,3 +60,13 @@ export const ALTURAS_ESQUELETO_MOBILE: Readonly<Record<string, number>> = {
   S6: 1102,
   S7: 1788,
 }
+
+/**
+ * Cartão grande = corpo de pelo menos esta altura (px, desktop) na lista acima. Esses cartões abrem sempre
+ * recolhidos ao carregar a página (P-110-41, E2.289); o critério é a altura medida, não o tipo do gráfico.
+ */
+export const ALTURA_CARTAO_GRANDE = 1000
+
+export function cartaoGrande(codigo: string): boolean {
+  return (ALTURAS_ESQUELETO[codigo] ?? 0) >= ALTURA_CARTAO_GRANDE
+}

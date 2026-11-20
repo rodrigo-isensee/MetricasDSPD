@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { TEXTO_NOTA_S1 } from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { LIMITE_LINHAS } from '@/components/ui'
 import { fmtPrazo, fmtHU } from './formatar'
 import { NotaForaDoFluxo } from './components/comuns'
 import { limiteEspera } from '@/test/espera'
@@ -299,6 +300,8 @@ describe('painel Sustentação', () => {
   it('S5: cinco motivos do domínio fechado, a faixa Outro e alternador de evolução', async () => {
     const { el, roteador } = await cartao('S5')
     const t = within(el).getByTestId('tabela-S5-detalhe')
+    expect(within(t).getAllByRole('row')).toHaveLength(LIMITE_LINHAS + 1) // recolhido: cabeçalho + 5 linhas
+    await userEvent.click(within(el).getByTestId('expandir-S5-detalhe'))
     expect(within(t).getAllByRole('row')).toHaveLength(8) // cabeçalho + 5 motivos + "Outro" + "Não informado"
     expect(
       within(t).getByText(/Sem conhecimento técnico no N1 \(Foco da meta\)/),
@@ -310,6 +313,7 @@ describe('painel Sustentação', () => {
   it('S6: cinco motivos (a vírgula faz parte do rótulo), "Outro" e "Não informado" à parte e taxa de contorno', async () => {
     const { el } = await cartao('S6')
     const t = within(el).getByTestId('tabela-S6-detalhe')
+    await userEvent.click(within(el).getByTestId('expandir-S6-detalhe'))
     const linhas = within(t).getAllByRole('row').slice(1)
     expect(linhas).toHaveLength(7) // 5 motivos + "Outro" + "Não informado"
     expect(
