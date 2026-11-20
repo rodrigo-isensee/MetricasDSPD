@@ -549,6 +549,8 @@
 - E2.536 (devops-engineer): segunda volta das verificações do K-211 (só o cenário depois de uma coleta na V2; aquecimento deixa o cenário 1 quente).
 - E2.537 (tech-lead): terceiro delta do review das verificações do K-211 (final).
 - E2.538 (react-frontend): F6a do K-074, o catálogo vira seção da Ajuda com o /metricas mantido.
+- E2.539 (react-frontend): resumo em linguagem simples, e2e resumo-equipe CA-4 e CA-5 vermelho só no merge com a develop nova.
+- E2.540 (qa-engineer): 5 testes e2e vermelhos na develop do front (b3-sust-ei-vg e sustentacao-no-operacional CA-4).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1806,3 +1808,6 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:50: brief selado docs/briefs/110-ship-to-production-tech-lead-165.md 133b9cb37a997965e0f893d5096d91834c005d6f113f7051f03b9cbfc2220706
 - 2026-11-20 02:55: brief selado docs/briefs/110-ship-to-production-react-frontend-64.md 404fe3ff57079b32e82a789839ea0e441439d8a880bab5f2df0e858860be93d6
 - 2026-11-20 02:55: F1a do K-074 aprovada nos três deltas (E2.533 a E2.535) em 2ebe86aa (marcador na largura do cartão na grade, 608 e 1232 px medidos); entra no próximo lote do front (fila842). Verificações do K-211 aprovadas (E2.537), MR pela fila840; comandos da V1 entregues ao dono. F6a disparada (E2.538).
+- 2026-11-20 02:59: K-215 back na develop (!77, ae1eed32; pronto, pg 377 e e2e 96 rc 0), sem promoção. Fila antes da 0.4.0: lote 3 (com as expectativas novas, fila817), K-432 com K-088, K-431 e K-433. Verificações do K-211 na develop (!76).
+- 2026-11-20 03:03: brief selado docs/briefs/110-ship-to-production-react-frontend-65.md 3d36a0c1c13b69cbdf07671614862bccac245d3e977ada5f0c5363e87b1e2add
+- 2026-11-20 03:03: Comparação do resumo-2 (fila805): na develop do front 59ac30a já falham 5 e2e (b3-sust-ei-vg SUS-01, SUS-04, SUS-05/14, VG-10; sustentacao-no-operacional CA-4); só resumo-equipe CA-4/CA-5 falha apenas no merge do resumo-2 (a2a17ff). Volta do resumo-2 E2.539; investigação dos 5 da develop E2.540 (worktree pela fila843).
