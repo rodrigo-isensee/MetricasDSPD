@@ -22,6 +22,7 @@
 - E2.8 (qa-engineer): delta do QA da K-445 depois do merge da F5 corrigida.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
+- E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -83,3 +84,5 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 13:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-1.md 49b0cea1ae5ddf4447afd5d2c2325a2d0a43b79e43a1bec5ba82621582a10932
 - 2026-11-20 13:40: E3.1 feita: teste do throw de conflito aninhado em blocos.test.ts, cobertura do pacote 532/532; commit e99e41e2 pela fila1002; lote do back refaz e espera o OK do review E3.2.
 - 2026-11-20 13:40: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-3.md 1eb1e4f3c6b1dbb93811285bf90e4d19cf02bdef259350f49120a45fb4cb624a
+- 2026-11-20 13:45: E3.2 review do teste do K-447 aprovado (e99e41e2; parecer em 002c78de); lote do back segue para develop e homolog (fila1003), K-439 depois (fila1004). fila993: CA-20 cai igual na develop do front (altura 32 contra 43,5, desde o !49 da F9b); K-436 + F2 mesclados (!51 e !52, develop do front b11c587), promoção e publicação em curso. Worktree front-ca20 (fix/ca20-alvo-sem-toque); E3.3.
+- 2026-11-20 13:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-4.md 502116c97859a2ef3d241a81a69cc921d683ae6bdaaad41ab3928e5799fc7b4c
