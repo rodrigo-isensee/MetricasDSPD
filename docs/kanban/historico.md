@@ -1032,3 +1032,4 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-20T08:55:33-03:00 | K-088 | Entrada | Pronto | Na develop do back com o K-432 (!83) · custo total: lacuna |
 | 2026-11-20T08:55:33-03:00 | K-431 | Entrada | Pronto | Na develop do back (!84, 09e19a5b0) · custo total: lacuna |
 | 2026-11-20T08:55:33-03:00 | K-443 | Entrada | Pronto | Na develop do back (!85, 37250a464); links sozinhos levados ao K-444 · custo total: lacuna |
+| 2026-11-20T09:29:14-03:00 | K-438 | Entrada | Pronto | Na develop do front (!44, d05d018), com o e2e vermelho (!43); pronto e 156 e2e verdes · custo total: lacuna |
