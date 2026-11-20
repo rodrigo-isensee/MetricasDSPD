@@ -135,6 +135,9 @@ export function ProvedorPainelPreferencias({
     const mostrar = (id: CartaoId) => definir(lista.filter((x) => x !== id))
     const mostrarNoLugar = (id: CartaoId) => {
       foco.current = { tipo: 'id', id }
+      // Limpa o anúncio: ocultar de novo o mesmo cartão repete o texto, e o leitor de tela só
+      // relê a região role=status quando o conteúdo muda.
+      setAnuncio('')
       persistirId(id, false)
     }
     return {
