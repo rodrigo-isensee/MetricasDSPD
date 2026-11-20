@@ -1506,3 +1506,5 @@ DECISÃO DO DONO (2026-11-19 20:45): O14 (origem da demanda): agrupar pelo campo
 - 2026-11-19 22:51: E2.408 O14: hash da base mock novo 5780b6fb (e escala 0,2 5466e34f) nos testes de web e mock; origem.test com O14 real (O26 no lugar dos casos sem dado real); pronto de metricas, mock e server e tsc do web rc 0. A linha de base do gate (docs/qa/evidencias) fica para o QA. fila755: commit local; portões amanhã.
 - 2026-11-19 22:55: brief selado docs/briefs/110-ship-to-production-tech-lead-119.md 5c544aa873d192a7ef0db72a8ac66d1ed92c23dd08f1cffa84a94f153c553508
 - 2026-11-19 22:55: brief selado docs/briefs/110-ship-to-production-qa-engineer-67.md 0b544927f9a40c9140497efbdd573cd73459522cf565cb8b37059407a5f866e6
+- 2026-11-19 22:58: E2.409 review do O14 aprovado em 9b9290b4 (A1 a A5 recomendados: minimo 0 em regras.ts, mutantes na regra dos 20, JSDoc, constante sem uso, cartão vazio abaixo de 20 sem explicação). Falta o QA E2.410.
+- 2026-11-19 22:58: E2.410 QA do O14 aprovado em 9b9290b4 (4 módulos; mutantes a, a', b, c mortos; linha de base do gate regravada para 5780b6fb). O14 aprovado para a 0.5.0 com o O22 (fila756: commits locais, push com a VPN).
