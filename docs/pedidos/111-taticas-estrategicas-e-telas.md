@@ -64,6 +64,7 @@
 - E4.17 (ux-designer): delta da revisão de UX dos gráficos.
 - E4.18 (tech-lead): review do O14 com a lista inteira, e a ordem das versões com a fix/110-o14-mapa-real.
 - E4.19 (qa-engineer): QA do O14 com a lista inteira.
+- E4.20 (node-backend): O14 por Origem da demanda (fix/110-o14-mapa-real) com a develop, versões 0.5.0 e o aceite do contrato.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -208,3 +209,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 17:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-12.md 79e84bd34265683013760e1e516d28e154e9c658f31f09977262bb5559b6cdea
 - 2026-11-20 18:00: fila1038: O14 lista commitada (7cd4a54f). fila1037: E1.15 commitada (e6c1080f), lote L1 a L3 em curso. Review E4.18 e QA E4.19 do O14 disparados em paralelo.
 - 2026-11-20 18:03: fila1031: lote pacotes 0.4.0 + CA-20 verde (pronto rc 0, e2e 98). OK do Jarvis pela fila1039 (reviews E4.14 e E3.4; 81fa3a5d só formatação): MR, merge, promoção e publicação.
+- 2026-11-20 18:04: E4.18 review do O14 lista reprovado: A1 todas obrigatório quebra o gate de contrato (docs:check INCOMPATÍVEL); A2 contraria a DECISÃO DO DONO de 2026-11-19 20:45 (pedido 110: O14 pelo campo 49 Origem da demanda, 6 opções, em vez de área e sistema). ERRO-JARVIS: a E4.13 foi aberta sem conferir as decisões do dono do 110 sobre o mesmo contrato. Decisão técnica do tech-lead: a fix/110-o14-mapa-real (aprovada em review e QA) entra primeiro e leva a 0.5.0; a feature/111-o14-lista não entra (E4.13 e E4.19 superadas); no front o O14 passa a ler porOrigem (6 categorias, a G-1 mostra todas). fila1040: merge da develop na o14-real; E4.20 a seguir.
