@@ -543,6 +543,10 @@
 - E2.530 (tech-lead): review da F7a do K-074.
 - E2.531 (qa-engineer): QA da F7a do K-074.
 - E2.532 (ux-designer): revisão de UX da F7a do K-074.
+- E2.533 (tech-lead): delta do review da F1a do K-074.
+- E2.534 (qa-engineer): delta do QA da F1a do K-074.
+- E2.535 (ux-designer): delta da UX da F1a do K-074.
+- E2.536 (devops-engineer): segunda volta das verificações do K-211 (só o cenário depois de uma coleta na V2; aquecimento deixa o cenário 1 quente).
 - E2.75 (devops-engineer): docs de implantação em dia: ficha (hostname real de homologação, APONTAMENTO_HOSTS, API_UPSTREAM e porta 8080 do front), K-421 (roteiros do dono sem o worker em produção) e a parte de docs do K-423 (linha do APM por --import, ref-sync-sle por release).
 
 ## Fora do escopo
@@ -1792,3 +1796,8 @@ ORDEM DO DONO (2026-11-19 23:48): Às 23:47, com a VPN de volta e as correções
 - 2026-11-20 02:44: brief selado docs/briefs/110-ship-to-production-qa-engineer-91.md c2a376a75d1e99338afc645fe8a259e586d8942c24e5822be3f97c592985446b
 - 2026-11-20 02:44: brief selado docs/briefs/110-ship-to-production-ux-designer-28.md 81452f5799318d18e39417f5f87c3dc0e15fab79743739416b6adb30fda11549
 - 2026-11-20 02:45: K-215: o e2e vermelho das 02:42 foi alarme falso do script do assistente (pgrep casava os shells do sandbox; e2e nunca rodou); relançado no head 52939fb5 com pronto e pg já verdes. F1a com a volta única feita (largura na grade, foco no último da seção, PREF-11, alvo e anúncio), commit pela fila838. F7a (título e Dados até na mesma linha) em a9cdacdc com review, QA e UX (E2.530 a E2.532).
+- 2026-11-20 02:46: brief selado docs/briefs/110-ship-to-production-tech-lead-164.md a094d53223267181ceb6a6afeb56c221df531c91bde47d2ff733b8bc11abcfc5
+- 2026-11-20 02:46: brief selado docs/briefs/110-ship-to-production-qa-engineer-92.md f9bd1cf7721a593d1547da3df72c2103f40e128d4b617d964d7f71b90d718ff7
+- 2026-11-20 02:46: brief selado docs/briefs/110-ship-to-production-ux-designer-29.md d16344b7731b2c6adf723b0bb1262daf1db0696055c97b18b5eb4ce5082ee597
+- 2026-11-20 02:47: brief selado docs/briefs/110-ship-to-production-devops-engineer-40.md b69a27222a871419efc5a14db6a0edb99e07f1fc4e29e7177a802b34211d05ce
+- 2026-11-20 02:47: Verificações do K-211: delta reprovado (A8: a API sobe com aquecer e deixa a tendência no cache com a mesma chave do teste, então o cenário 1 mediria cache quente); decisão técnica: a V2 mede só o cenário depois de uma coleta; volta E2.536. A consulta da V1 (só leitura) segue validada. F7a: review e UX aprovados (recomendados de teste e de texto), QA em curso. F1a: deltas E2.533 a E2.535 em 2ebe86aa.
