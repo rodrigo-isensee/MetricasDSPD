@@ -24,6 +24,31 @@ export {
   type PercentilPublicado,
 } from './termos-base'
 
+/** Nome de cada prioridade da Sustentação, como no processo de incidente (docs/analises/099-proc-sla-incidentes.md). */
+export const NOMES_PRIORIDADE = {
+  P1: 'P1 (Crítico)',
+  P2: 'P2 (Alto)',
+  P3: 'P3 (Médio)',
+  P4: 'P4 (Baixo)',
+  P5: 'P5 (Planejado / Muito baixo)',
+} as const
+
+/** Frase das cinco prioridades, para a dica do SLA e a Ajuda. */
+export const LISTA_PRIORIDADES = Object.values(NOMES_PRIORIDADE).join(', ')
+
+/** Textos fixos do Resumo em linguagem simples (E2.373): escritos aqui uma vez, lidos pelos componentes (CA-12). */
+export const TEXTO_RESUMO = {
+  selosCalibracao: 'Período de ajuste: ainda não dizemos se está bom ou ruim',
+  foraDaMeta: 'Fora da meta: pede atenção',
+  rotuloBase: 'Calculado com',
+  oculto: 'Este número está oculto nas suas preferências.',
+  mostrarOculto: 'Mostrar este número nesta visita',
+  semDadoReal: 'Ainda sem dados reais',
+  semSemanaCompleta: 'Ainda não há semana completa para mostrar.',
+  leiaAoLado: 'Leia ao lado dos prazos por prioridade, sem cálculo cruzado.',
+  urgentes: `Urgentes, ${NOMES_PRIORIDADE.P1} e ${NOMES_PRIORIDADE.P2}`,
+} as const
+
 const n = (id: string, rotulo: string, curto: string): Termo => ({
   id,
   rotulo,
@@ -46,7 +71,7 @@ export const TERMOS: readonly Termo[] = [
   n('p50', 'P50 (mediana)', 'Metade dos itens terminou em até este tempo. É o tempo típico.'),
   n(
     'p85',
-    'P85',
+    'Prazo seguro (P85)',
     '85 de cada 100 itens terminaram em até este tempo. É o prazo seguro para combinar com o cliente.',
   ),
   n(
@@ -66,7 +91,7 @@ export const TERMOS: readonly Termo[] = [
   ),
   n(
     'acima-p95',
-    'Acima do P95 (itens abertos)',
+    'Itens em andamento há mais tempo que o normal (P95)',
     `Item em andamento que já está mais velho do que 95 de cada 100 itens do mesmo tipo entregues na janela de ${J}.`,
   ),
   n(
@@ -76,7 +101,7 @@ export const TERMOS: readonly Termo[] = [
   ),
   n(
     'variacao-p85',
-    'Variação do P85',
+    'Variação do prazo seguro (P85)',
     'Quanto o P85 de hoje mudou em relação ao P85 da janela anterior. Subiu = os prazos estão ficando mais longos.',
   ),
   n(
@@ -164,10 +189,10 @@ export const TERMOS: readonly Termo[] = [
   f(
     'sla',
     'SLA',
-    'Prazo de atendimento e de restauração dos chamados da Sustentação, definido pela matriz Impacto × Urgência.',
+    `Prazo para atender e para resolver os chamados da Sustentação, definido pela prioridade de cada chamado: ${LISTA_PRIORIDADES}.`,
   ),
   f('mtta', 'MTTA', 'Tempo até o primeiro atendimento do chamado.'),
-  f('mttr', 'MTTR', 'Tempo até a restauração validada do chamado.'),
+  f('mttr', 'MTTR', 'Tempo até o chamado ser resolvido e a solução confirmada.'),
   f(
     'aging',
     'Aging',
@@ -197,6 +222,31 @@ export const TERMOS: readonly Termo[] = [
     'Feature ou pacote de entrega que reúne stories; entre a story e o projeto.',
   ),
   f('projeto', 'Projeto', 'Iniciativa que reúne frentes; o nível estratégico.'),
+  f(
+    'prazo-combinado',
+    'Prazo combinado',
+    'O tempo máximo esperado para resolver um chamado de cada prioridade. Cada prioridade tem o seu.',
+  ),
+  f(
+    'calibracao',
+    'Período de ajuste',
+    'Nas primeiras semanas de uma fonte nova, os números servem para acertar o processo. Ainda não dizem se está bom ou ruim e não servem para cobrar pessoas ou times.',
+  ),
+  f(
+    'prioridades-urgentes',
+    'Chamados urgentes',
+    `Os chamados das duas prioridades mais urgentes: ${NOMES_PRIORIDADE.P1} e ${NOMES_PRIORIDADE.P2}.`,
+  ),
+  f(
+    'resolver-chamado',
+    'Resolver um chamado',
+    'O chamado foi resolvido e a solução confirmada. É o que o sistema chama de restauração validada.',
+  ),
+  f(
+    'meta-resumo',
+    'Meta',
+    'O resultado que o processo busca. Dentro da meta é bom; fora da meta pede atenção.',
+  ),
 ]
 
 /** Termo pelo id; id desconhecido falha alto (um termo novo entra aqui antes de aparecer na tela). */

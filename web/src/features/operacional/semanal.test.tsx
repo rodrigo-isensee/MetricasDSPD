@@ -504,8 +504,10 @@ describe('Faixa "Pede atenção na semana": P85 subiu', () => {
     }
     renderizarApp(URL, new FonteFixa({ O3: dto }))
     const faixa = await screen.findByTestId('faixa-atencao')
-    const link = await within(faixa).findByRole('link', { name: /P85 do tempo de ciclo subiu/ })
-    expect(link).toHaveTextContent('Melhoria (+8%)')
+    const link = await within(faixa).findByRole('link', {
+      name: /O prazo seguro de entrega aumentou/,
+    })
+    expect(link).toHaveTextContent('Melhoria (+8% em relação às 12 semanas anteriores)')
     expect(link).not.toHaveTextContent('Incidente')
     expect(link).not.toHaveTextContent('Requisição')
     expect(link.getAttribute('href')).toBe('#o3')

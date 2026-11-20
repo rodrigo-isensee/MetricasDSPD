@@ -61,7 +61,7 @@ describe('/dados: Última coleta, Contagens e Janela de calibração (cenário p
   it('"Saiba mais" da faixa de calibração leva à janela, com o foco na seção', async () => {
     renderizarApp('/sustentacao')
     await userEvent.click(
-      await screen.findByRole('link', { name: 'Saiba mais sobre a calibração' }),
+      await screen.findByRole('link', { name: 'Saiba mais sobre o período de ajuste' }),
     )
     const titulo = await screen.findByRole('heading', { level: 2, name: 'Janela de calibração' })
     await waitFor(() => expect(titulo).toHaveFocus())

@@ -44,12 +44,16 @@ describe('atencao.ts: Diária', () => {
       { hoje: { acimaDoLimite: 3 } } as never,
     )
     expect(itens.map((i) => [i.id, i.para, i.texto])).toEqual([
-      ['o2', '#o2', '1 item acima do P95'],
-      ['bloqueados', '#bloqueados', '2 bloqueados'],
-      ['o1', '#o1', 'WIP 3 acima do limite'],
+      [
+        'o2',
+        '#o2',
+        '1 item em andamento há mais tempo que 95 de cada 100 itens parecidos já entregues',
+      ],
+      ['bloqueados', '#bloqueados', '2 itens bloqueados (parados por um impedimento)'],
+      ['o1', '#o1', '3 itens em andamento além do limite combinado'],
     ])
     expect(itensDiaria({ acimaP95: 4 } as never, undefined, undefined)[0]?.texto).toBe(
-      '4 itens acima do P95',
+      '4 itens em andamento há mais tempo que 95 de cada 100 itens parecidos já entregues',
     )
     expect(
       itensDiaria(
@@ -78,9 +82,9 @@ describe('atencao.ts: Semanal', () => {
       { vencidosCausaInterna: 2 } as never,
     )
     expect(itens.map((i) => i.texto)).toEqual([
-      'P85 do tempo de ciclo subiu: Melhoria (+12%)',
-      '1 item do backlog com mais de 180 dias',
-      '2 vencidos por causa interna',
+      'O prazo seguro de entrega aumentou: Melhoria (+12% em relação às 12 semanas anteriores)',
+      '1 item esperando no backlog há mais de 180 dias',
+      '2 itens atrasados por causa interna',
     ])
     expect(
       itensSemanal(
@@ -88,7 +92,10 @@ describe('atencao.ts: Semanal', () => {
         { acimaDe180: { time: 5 } } as never,
         { vencidosCausaInterna: 1 } as never,
       ).map((i) => i.texto),
-    ).toEqual(['5 itens do backlog com mais de 180 dias', '1 vencido por causa interna'])
+    ).toEqual([
+      '5 itens esperando no backlog há mais de 180 dias',
+      '1 item atrasado por causa interna',
+    ])
   })
 
   it('o item dos vencidos por causa interna é do O12 e leva a #o12', () => {
@@ -131,8 +138,8 @@ describe('atencao.ts: Sustentação e contagens', () => {
   it('itens "Pede atenção" da Sustentação, com o singular e o plural', () => {
     const a = itensSustentacao(s2([true, 'fora']), s1(['fora', true], ['fora', true]))
     expect(a.map((i) => [i.id, i.para, i.texto])).toEqual([
-      ['s2', '#s2', 'Aderência ao SLA abaixo de 90% em 1 prioridade'],
-      ['s1', '#s1', 'Mediana acima do alvo em 2 prioridades'],
+      ['s2', '#s2', 'Em 1 prioridade, menos de 90% dos chamados cumprem o prazo'],
+      ['s1', '#s1', 'Em 2 prioridades, a metade dos chamados demora mais que o prazo combinado'],
     ])
     expect(itensSustentacao(s2([true, 'dentro']), s1(['dentro', true]))).toEqual([])
   })

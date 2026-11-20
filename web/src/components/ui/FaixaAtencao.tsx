@@ -13,6 +13,8 @@ export interface ItemAtencao {
   /** Código do cartão para o rótulo do link ("Ver O2"); padrão: o `id` em maiúsculas. */
   codigo?: string
   rotuloLink?: string
+  /** Texto do botão "mostrar nesta visita" da métrica oculta; padrão: "Mostrar {código} nesta visita". */
+  rotuloMostrar?: string
   /** Id do termo em `content/termos.ts` citado na frase: dica ao lado, fora do link (CA-11). */
   termo?: string
 }
@@ -183,7 +185,7 @@ export function FaixaAtencao({
                       onClick={() => prefs.mostrar(i.id)}
                       className="alvo rounded text-acento underline"
                     >
-                      Mostrar {cod} nesta visita
+                      {i.rotuloMostrar ?? `Mostrar ${cod} nesta visita`}
                     </button>
                   </span>
                 </li>

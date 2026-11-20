@@ -54,13 +54,12 @@ describe('calibração: componentes', () => {
     )
     const faixa = screen.getByRole('status')
     expect(faixa).toHaveTextContent(
-      'Dados de calibração (Acelerato, 15/09 a 13/11/2026; 01/10 a 29/11/2026',
+      'Período de ajuste (Acelerato, 15/09 a 13/11/2026; 01/10 a 29/11/2026',
     )
     expect(faixa).toHaveTextContent('não para cobrar pessoas ou times')
-    expect(screen.getByRole('link', { name: 'Saiba mais sobre a calibração' })).toHaveAttribute(
-      'href',
-      '/dados?fonte=ac#calibracao',
-    )
+    expect(
+      screen.getByRole('link', { name: 'Saiba mais sobre o período de ajuste' }),
+    ).toHaveAttribute('href', '/dados?fonte=ac#calibracao')
   })
 
   it('"Pede atenção" omite métricas em calibração e avisa; o id do item vale quando não há código', () => {
@@ -151,9 +150,7 @@ describe('calibração na Sustentação (sistêmico: coletas mock -> hooks -> p�
     const s2 = await cartao('S2', SUST)
     const faixa = await screen.findByTestId('faixa-calibracao-acelerato')
     expect(faixa).toHaveAttribute('role', 'status')
-    expect(faixa).toHaveTextContent(
-      /Acelerato, 15\/09 a 13\/11\/2026, janela definida automaticamente/,
-    )
+    expect(faixa).toHaveTextContent(/Período de ajuste \(Acelerato, 15\/09 a 13\/11\/2026\)/)
     expect(within(s2).getAllByTestId('selo-calibracao').length).toBe(1)
     expect(within(s2).getByTestId('calibracao-meta')).toHaveTextContent(
       'Em calibração: sem avaliação de meta',

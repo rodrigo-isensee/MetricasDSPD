@@ -96,11 +96,11 @@ export function FaixaCalibracao({ fonte, janelas, saibaMais, testid }: FaixaProp
     >
       <Icone nome="info" className="mt-0.5 size-4 shrink-0 text-acento" />
       <p className="min-w-0 flex-1">
-        Dados de calibração ({fonte}, {periodo}, janela definida automaticamente). Servem para
-        ajustar o processo, não para cobrar pessoas ou times. Metas não são avaliadas neste período.
+        Período de ajuste ({fonte}, {periodo}). Os dados servem para ajustar o processo, não para
+        cobrar pessoas ou times. Metas não são avaliadas neste período.
       </p>
       <Link to={saibaMais} className="alvo text-acento underline">
-        Saiba mais sobre a calibração
+        Saiba mais sobre o período de ajuste
       </Link>
     </div>
   )

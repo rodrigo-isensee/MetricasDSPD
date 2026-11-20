@@ -165,10 +165,7 @@ export function SerieMensal({
             .map((p) => (
               <li key={p.mes}>
                 <span aria-hidden="true">○ </span>
-                {fmtMes(p.mes)} ·{' '}
-                {p.janelaIncompleta
-                  ? `Janela incompleta: o histórico começa em ${fmtData(p.janelaIncompleta)}. Estatística não publicada.`
-                  : p.texto}
+                {fmtMes(p.mes)} · {p.texto}
               </li>
             ))}
         </ul>

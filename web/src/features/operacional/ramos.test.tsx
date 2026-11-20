@@ -283,6 +283,6 @@ describe('Painel Operacional: faixa semanal', () => {
     await screen.findByTestId('metrica-O3')
     await screen.findByTestId('faixa-atencao')
     await waitFor(() => expect(screen.queryByTestId('faixa-atencao-carregando')).toBeNull())
-    expect(screen.queryByText(/P85 do tempo de ciclo subiu/)).toBeNull()
+    expect(screen.queryByText(/O prazo seguro de entrega aumentou/)).toBeNull()
   })
 })

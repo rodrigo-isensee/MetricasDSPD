@@ -259,7 +259,7 @@ describe('Visão geral sem dado real', () => {
 })
 
 describe('painel com todas as métricas ocultas (P-5 = B)', () => {
-  it('a faixa "Dados de calibração", o selo de frescor e a nota de sem dado real continuam visíveis', async () => {
+  it('a faixa "Período de ajuste", o selo de frescor e a nota de sem dado real continuam visíveis', async () => {
     ocultarTudo('operacional')
     renderizarApp('/operacional?cadencia=semanal', fonteApi())
     expect(await screen.findByTestId('painel-oculto-vazio')).toBeInTheDocument()
@@ -267,7 +267,7 @@ describe('painel com todas as métricas ocultas (P-5 = B)', () => {
       expect(screen.getByTestId('faixa-calibracao-businessmap')).toBeInTheDocument(),
     )
     expect(screen.getByTestId('faixa-calibracao-businessmap')).toHaveTextContent(
-      'Dados de calibração',
+      'Período de ajuste',
     )
     expect(screen.getByTestId('selo-frescor-businessmap')).toHaveTextContent('Atual')
     expect(screen.getByTestId('nota-sem-dado-real-operacional')).toBeInTheDocument()
