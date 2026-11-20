@@ -23,6 +23,7 @@
 - E2.9 (react-frontend): K-440, trazer a develop do front e resolver o conflito.
 - E2.10 (react-frontend): F9c, trazer a develop do front e resolver o conflito.
 - E2.11 (react-frontend): F8, trazer a develop do front (base 20 commits atrás).
+- E2.12 (react-frontend): K-448, trazer a develop do front e resolver o conflito.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -93,3 +94,6 @@ DECISÃO DO DONO (2026-11-20 13:23): !55 (release 0.4.0 homolog -> main): opçã
 - 2026-11-20 13:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-3.md 7f20784da90c9301da1dbfaa8a35a67e10e73d3fb068d3c2dcb36fb1088dd354
 - 2026-11-20 13:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-4.md cfc1949d67bca76e083c887674feb72266dbe5f4474a0b628ee029e2a6be9e09
 - 2026-11-20 13:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-5.md cea581b3d846509cb8641b3e6150fb6279aa6b511356d83f215ff9a2dd6edc1a
+- 2026-11-20 14:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-6.md 3d7717531ab5cfe98664a2083f070ecbe0e4ba20f63b7eddc8fae62f1b1d5967
+- 2026-11-20 14:00: F9c e K-448 também em conflito com a develop do front (squash da F9b e da F2); F10a sem conflito segue o lote (fila1007). E2.10 F9c e E2.12 K-448; F5 e K-445 esperam o K-448 entrar.
+- 2026-11-20 14:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-7.md 988d0a2041d73ca4e0ea03049b924ed1dea9cdf6d287b34401d4a372636cf51e
