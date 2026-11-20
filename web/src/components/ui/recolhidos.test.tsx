@@ -130,6 +130,7 @@ describe('recolher cartão (097 E5, CA-25 a CA-32)', () => {
         JSON.stringify({ versao: 1, paineis: { operacional: ['O3'] } }),
       )
       render(<Painel cartoes={[<Cartao key="a" estado={estado} fonte="Acelerato" />]} />)
+      expect(screen.getByTestId('recolher-O3')).toHaveAttribute('aria-expanded', 'false')
       expect(
         within(screen.getByTestId('selos-O3')).getByText('Fonte: Acelerato'),
       ).toBeInTheDocument()
