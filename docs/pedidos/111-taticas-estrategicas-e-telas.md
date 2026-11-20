@@ -24,6 +24,7 @@
 - E1.10 (tech-lead): delta do review dos lotes L1 a L3 depois da volta.
 - E1.11 (qa-engineer): delta do QA dos lotes L1 a L3 depois da volta.
 - E1.12 (react-frontend): L3, o e2e ET-06 segue o segmento único.
+- E1.13 (qa-engineer): QA final dos lotes L1 a L3, o ET-06.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -170,3 +171,5 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 16:55: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-9.md 3b91d7aadcff48204e8a49f65e81ed2ddc92725636d979bf2a88f737534ff1e1
 - 2026-11-20 16:55: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-9.md eeafc81fdfb0c64f13e3a9b759afeb209c1c5322eafbd00d1f95d31807a12fb0
 - 2026-11-20 16:55: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-4.md a4e8ab54363a0e728278a007d4ece8610acd84082d37a24ef67d5b74971b6804
+- 2026-11-20 16:59: E1.12 ET-06 reescrito (0582d9a4) e pareceres em bd081297 no remoto. E4.11 UX dos gráficos aprovada sem bloqueante (A1, A2, A3 = CA-19, A4, A5 = O14 na API, A6). QA final E1.13.
+- 2026-11-20 16:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-10.md e0f76f548da7ac13b5f1d05fd15c62015d467368b42c2c8706704fc40aed26aa
