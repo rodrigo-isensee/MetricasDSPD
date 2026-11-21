@@ -604,3 +604,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 09:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-36.md 90981433f9fd8289ac17b2ea9abb133c6ffb300f053c751590e832d1542920f2
 - 2026-11-21 09:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-devops-engineer-1.md 18f6ef074aeada0a6dc06df52137e9045f7eaa87e8e44251e7a455c7ffb1d0d5
 - 2026-11-21 09:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-security-engineer-4.md 6b4e969cf8f8c4cb4668e117ba89c19a585026b7630371db15576d431bf81c6d
+- 2026-11-21 09:05: E1.66 QA do K-473 aprovado em 8191f6e5 (71 testes; 2 mutantes no COALESCE mortos; o teste pg da 0047 fica para o CI por não haver banco na sandbox). Aguarda review, devops e segurança.
