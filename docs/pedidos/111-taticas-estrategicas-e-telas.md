@@ -678,3 +678,4 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 19:59: E4.88 frontmatter da emenda posto (contrato 0, estado aceita); o corpo ainda diz proposta e decisão pendente: E4.90 ao arquiteto antes do UX.
 - 2026-11-21 19:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-software-architect-3.md 5136f18e13d8caf89f4d461b7a81f85dcdf7f6895daa2a9cc7ba296c0c2894ad
 - 2026-11-21 19:59: E4.90 corpo da emenda do ADR 0003 atualizado (Estado: aceita; DECISÃO DO DONO Q-19 = A; medidas F8a 127,33 KB e F8b 8,44 KB); a linha 17 e a tabela de Leituras de 20/11 ficam como registro histórico. E4.89 lançada ao UX.
+- 2026-11-21 20:00: E4.89 frontmatter posto nas duas especificações de UX dos gráficos. Commit, forge-check docs, push e carimbo pedidos (fila1343); depois delta do review e do QA dos gráficos.
