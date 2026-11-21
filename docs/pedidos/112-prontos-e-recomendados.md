@@ -120,6 +120,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.57 (tech-lead): review do K-486.
 - E1.58 (node-backend): K-449, apontamento sem nome de pessoa na rede indefinida e faixa de IP estrita.
 - E1.59 (qa-engineer): K-454, RESP-01 com um teste por rota.
+- E1.60 (tech-lead): review do K-454 com prova de execução.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -372,3 +373,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 07:36: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-25.md 21ad93e92616005476f3af53d8ae6e11072e9d0e604915a8756e395651382e31
 - 2026-11-21 07:38: E1.58 (K-449): já estava feito na develop 63304172 (A2 e A3 com testes; 229 verdes); fechado sem mudança (forge-check vazio: não verificável, a ref é a base; a branch fica sem commit até a limpeza).
 - 2026-11-21 07:39: E1.59 (K-454): o qa-engineer deixou a mudança (responsivo.spec.ts +5 -5, um teste por rota, mesmas verificações), mas o relatório voltou vazio, sem provas; o Jarvis conferiu o diff. Commit pedido (fila1228); a prova de execução fica com o QA da entrega. E4.63 (K-490 no front) com o react-frontend.
+- 2026-11-21 07:45: entrega conferida 4fb0c33517e12cc34d97c20ddd2c8267c1357955
+- 2026-11-21 07:46: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-32.md 47b63a1ff29f2ec48b7f7ab1d62670bf3367322aad460a09de3123a9db4092d9
