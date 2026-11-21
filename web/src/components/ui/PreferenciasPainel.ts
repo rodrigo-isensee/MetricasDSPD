@@ -22,6 +22,8 @@ export interface PreferenciasPainel {
   estaOculto: (id: CartaoId) => boolean
   /** A métrica está oculta no padrão da pessoa (gravado neste navegador), não só nesta visita. */
   ocultoNoPadrao: (id: CartaoId) => boolean
+  /** Desenha o marcador no lugar da métrica oculta (padrão); `false` = a pessoa escondeu os marcadores (K-445). */
+  marcadoresVisiveis?: boolean
   /** "Ocultar esta métrica": anuncia e leva o foco ao próximo título. */
   ocultarCartao: (id: CartaoId) => void
   /** Mostra uma métrica nesta visita, sem anúncio (caixas do popover, "Mostrar O2 nesta visita"). */

@@ -41,6 +41,35 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     console.error = erro
   })
 
+  it('leitura dos marcadores que falha vira mostrar e a fonte sem gravação de marcadores segue', async () => {
+    const u = userEvent.setup()
+    function Marcadores() {
+      const p = usePreferencias()
+      return (
+        <div>
+          <output data-testid="pronto">{String(p.pronto)}</output>
+          <output data-testid="marcadores">{p.marcadoresOcultas}</output>
+          <output data-testid="estado">{p.estadoSalvar}</output>
+          <button onClick={() => p.definirMarcadoresOcultas('esconder')}>esconder</button>
+        </div>
+      )
+    }
+    const f: FontePreferencias = {
+      ...fonteLocal(),
+      obterMarcadores: () => Promise.reject(new Error('ilegível')),
+    }
+    render(
+      <ProvedorPreferencias fonte={f}>
+        <Marcadores />
+      </ProvedorPreferencias>,
+    )
+    expect(await screen.findByText('true')).toBeInTheDocument()
+    expect(screen.getByTestId('marcadores')).toHaveTextContent('mostrar')
+    await u.click(screen.getByRole('button', { name: 'esconder' }))
+    expect(screen.getByTestId('marcadores')).toHaveTextContent('esconder')
+    expect(await screen.findByText('salvo')).toBeInTheDocument()
+  })
+
   it('desmontar antes da leitura terminar não atualiza estado', async () => {
     let resolver: (p: typeof PREFERENCIAS_PADRAO) => void = () => undefined
     const f: FontePreferencias = {

@@ -9,6 +9,12 @@ import {
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
 
+/** Marcadores das métricas ocultas nos painéis: a pessoa os mostra (padrão) ou os esconde (K-445, U2). */
+export type MarcadoresOcultas = 'mostrar' | 'esconder'
+
+/** Chave própria: o perfil versionado do contrato (`CHAVE_PREFERENCIAS`) descarta campo que não conhece. */
+export const CHAVE_MARCADORES = 'metricas-dspd:marcadores-ocultas:v1'
+
 /**
  * Porta das preferências de métricas. Hoje: `LocalStoragePreferencias` (sem login). Com o SSO entra
  * uma implementação HTTP (`GET`/`PUT /me/preferencias-metricas`, sem parâmetro de usuário) e a tela
@@ -20,6 +26,9 @@ export interface FontePreferencias {
   /** Ausente ou inválido vira o padrão (tudo visível): preferência corrompida nunca quebra o painel. */
   obter(): Promise<PreferenciasMetricas>
   salvar(p: PreferenciasMetricas): Promise<void>
+  /** Valor ausente, ilegível ou desconhecido vira `mostrar`: quem já tem preferência salva não muda. */
+  obterMarcadores?(): Promise<MarcadoresOcultas>
+  salvarMarcadores?(m: MarcadoresOcultas): Promise<void>
 }
 
 /** Rejeição de `salvar` quando o perfil guardado vem de versão mais nova (A6): a tela mostra aviso próprio. */
@@ -58,6 +67,25 @@ export class LocalStoragePreferencias implements FontePreferencias {
       } catch {
         resolver(PREFERENCIAS_PADRAO)
       }
+    })
+  }
+
+  obterMarcadores(): Promise<MarcadoresOcultas> {
+    return new Promise((resolver) => {
+      try {
+        resolver(
+          this.armazenamento.getItem(CHAVE_MARCADORES) === 'esconder' ? 'esconder' : 'mostrar',
+        )
+      } catch {
+        resolver('mostrar')
+      }
+    })
+  }
+
+  salvarMarcadores(m: MarcadoresOcultas): Promise<void> {
+    return new Promise((resolver) => {
+      this.armazenamento.setItem(CHAVE_MARCADORES, m)
+      resolver()
     })
   }
 

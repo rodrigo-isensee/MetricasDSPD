@@ -16,7 +16,12 @@ import {
   type PainelComCartoes,
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
-import { ErroVersaoMaisNova, ocultosValidos, type FontePreferencias } from './fonte'
+import {
+  ErroVersaoMaisNova,
+  ocultosValidos,
+  type FontePreferencias,
+  type MarcadoresOcultas,
+} from './fonte'
 
 export type EstadoSalvar = 'ocioso' | 'salvo' | 'erro' | 'versao-nova'
 
@@ -29,6 +34,9 @@ export interface PreferenciasValor {
   ocultosSalvos: (painel: PainelComCartoes) => readonly CartaoId[]
   /** Ocultos na visita atual: o ajuste feito no painel, ou o perfil se não houve ajuste. */
   ocultosNaVisita: (painel: PainelComCartoes) => readonly CartaoId[]
+  /** Marcadores das métricas ocultas nos painéis (K-445): `mostrar` por padrão. */
+  marcadoresOcultas: MarcadoresOcultas
+  definirMarcadoresOcultas: (m: MarcadoresOcultas) => void
   definirSalvos: (painel: PainelComCartoes, ocultos: readonly CartaoId[]) => void
   restaurarPadrao: () => void
   /** Há um "Restaurar padrão" para desfazer (sem prazo; sai quando a pessoa muda o perfil, a visita ou a seção aberta). */
@@ -63,6 +71,7 @@ export function ProvedorPreferencias({
   children: ReactNode
 }) {
   const [prefs, setPrefs] = useState<PreferenciasMetricas>(PREFERENCIAS_PADRAO)
+  const [marcadores, setMarcadores] = useState<MarcadoresOcultas>('mostrar')
   const [pronto, setPronto] = useState(false)
   const [estadoSalvar, setEstadoSalvar] = useState<EstadoSalvar>('ocioso')
   const [visita, setVisita] = useState<Partial<Record<PainelComCartoes, readonly CartaoId[]>>>({})
@@ -77,15 +86,19 @@ export function ProvedorPreferencias({
 
   useEffect(() => {
     let vivo = true
-    void fonte
-      .obter()
-      .catch(() => PREFERENCIAS_PADRAO)
-      .then((p) => {
+    const lerMarcadores = (): Promise<MarcadoresOcultas> =>
+      (fonte.obterMarcadores?.() ?? Promise.resolve<MarcadoresOcultas>('mostrar')).catch(
+        () => 'mostrar',
+      )
+    void Promise.all([fonte.obter().catch(() => PREFERENCIAS_PADRAO), lerMarcadores()]).then(
+      ([p, m]) => {
         if (!vivo) return
         atual.current = p
         setPrefs(p)
+        setMarcadores(m)
         setPronto(true)
-      })
+      },
+    )
     return () => {
       vivo = false
     }
@@ -115,6 +128,15 @@ export function ProvedorPreferencias({
       pronto,
       origem: fonte.origem,
       estadoSalvar,
+      marcadoresOcultas: marcadores,
+      definirMarcadoresOcultas: (m) => {
+        // A escolha fica na tela mesmo se salvar falhar, como as demais.
+        setMarcadores(m)
+        void (fonte.salvarMarcadores?.(m) ?? Promise.resolve()).then(
+          () => setEstadoSalvar('salvo'),
+          () => setEstadoSalvar('erro'),
+        )
+      },
       ocultosSalvos: salvos,
       ocultosNaVisita: (p) => visita[p] ?? salvos(p),
       definirSalvos: (p, ocultos) => {
@@ -166,7 +188,7 @@ export function ProvedorPreferencias({
         })
       },
     }
-  }, [prefs, pronto, estadoSalvar, visita, abertas, restauracao, fonte.origem, gravar])
+  }, [prefs, marcadores, pronto, estadoSalvar, visita, abertas, restauracao, fonte, gravar])
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
 }
