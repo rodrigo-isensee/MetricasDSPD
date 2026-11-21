@@ -53,6 +53,14 @@ export const TABELAS_FORA_DA_API: readonly string[] = [
   'dspd_bm.ctl_toque_leitura',
 ];
 
+/**
+ * Pedido 112 (K-471): a API lê de `dim_card_versao` SÓ estas colunas (o prazo do projeto, E6): GRANT por coluna, por nome. Nunca `responsaveis` nem outra coluna
+ * de pessoa; o resto de `*_versao` continua fora da API. Tabela ou coluna ausente do catálogo é pulada (reaplicável em catálogo antigo).
+ */
+export const COLUNAS_API_VERSAO: Readonly<Record<string, readonly string[]>> = {
+  dim_card_versao: ['card_id', 'vigente_de', 'data_acordada'],
+};
+
 const COM = (nomes: string[], ...prefixos: string[]): string[] => nomes.filter((n) => prefixos.some((p) => n.startsWith(p)));
 const PROJECAO = /^(dim_card|dim_chamado|dim_sprint|fato_bloqueio|fato_etapa_chamado)$/;
 const IMUTAVEL = /^(stg_|evt_|rec_|fato_transicao$|fato_sprint_filho$)|_versao$/;
@@ -109,12 +117,18 @@ export function gerarGrants(S: Esquemas, cat: Catalogo): string[] {
     g('SELECT, INSERT, UPDATE', schema, tabs.filter((n) => n === 'fato_apontamento' || n === 'dim_card_raiz'), 'dspd_coletor');
     g('SELECT', schema, tabs.filter((n) => n === 'cfg_pessoa_eliminada'), 'dspd_coletor');
     g('SELECT', schema, COM(tabs, 'ref_'), 'dspd_coletor');
-    // API: projeções, views, ref_ e ctl_; nunca stg_, evt_, *_versao. Tabela com coluna de pessoa: só as demais colunas.
+    // API: projeções, views, ref_ e ctl_; nunca stg_, evt_, *_versao (exceto as colunas de COLUNAS_API_VERSAO). Tabela com coluna de pessoa: só as demais colunas.
     const paraApi = [...tabs.filter((n) => PROJECAO.test(n) || n === 'fato_transicao' || n === 'fato_sprint_filho' || n === 'rec_transicao_par' || n === 'agg_conhecimento_sistema'),
       ...COM(tabs, 'vw_', 'ref_', 'ctl_')].filter((n) => !TABELAS_FORA_DA_API.includes(`${nomeLogico(chave)}.${n}`));
     for (const t of paraApi) {
       const cols = colunasApi(chave, t);
       out.push(cols ? `GRANT SELECT (${cols.join(', ')}) ON ${schema}.${t} TO dspd_api` : `GRANT SELECT ON ${schema}.${t} TO dspd_api`);
+    }
+    if (chave === 'bm') {
+      for (const [t, colunas] of Object.entries(COLUNAS_API_VERSAO)) {
+        const presentes = colunas.filter((c) => cat.bm[t]?.includes(c));
+        if (presentes.length > 0) out.push(`GRANT SELECT (${presentes.join(', ')}) ON ${schema}.${t} TO dspd_api`);
+      }
     }
     g('SELECT, INSERT', schema, COM(tabs, 'ref_'), 'dspd_ref');
     for (const n of COM(tabs, 'ref_').filter((x) => cat[chave][x]!.includes('vigente_ate')))

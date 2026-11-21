@@ -176,6 +176,8 @@ GRANT SELECT ON dspd_bm.vw_marca_dagua TO dspd_api;
 
 GRANT SELECT ON dspd_bm.vw_transicao_canonica TO dspd_api;
 
+GRANT SELECT (card_id, vigente_de, data_acordada) ON dspd_bm.dim_card_versao TO dspd_api;
+
 GRANT SELECT, INSERT ON dspd_bm.ref_alocacao_acordada TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_apontamento_regra_tipo TO dspd_ref;

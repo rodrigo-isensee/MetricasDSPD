@@ -110,13 +110,28 @@ describe('limparTestes', () => {
   });
 });
 
+describe('gerarGrants, K-471 (dim_card_versao)', () => {
+  const S = montarEsquemas('t_');
+  const base = ['card_versao_sk', 'card_id', 'vigente_de', 'responsaveis', 'area_solicitante', 'data_acordada'];
+  const apiVersao = (cols: string[]): string[] => gerarGrants(S, { bm: { dim_card_versao: cols }, ac: {}, core: {} }).filter((x) => /dim_card_versao/.test(x) && x.endsWith('TO dspd_api'));
+  it('a API lê só card_id, vigente_de e data_acordada, por nome; responsaveis e as demais ficam fora', () => {
+    const api = apiVersao(base);
+    expect(api).toEqual(['GRANT SELECT (card_id, vigente_de, data_acordada) ON t_dspd_bm.dim_card_versao TO dspd_api']);
+    expect(api.join('\n')).not.toMatch(/responsaveis|area_solicitante|card_versao_sk/);
+  });
+  it('cai sem o GRANT: catálogo sem as colunas não gera nada, e o coletor segue lendo tudo', () => {
+    expect(apiVersao(['card_versao_sk', 'responsaveis'])).toEqual([]);
+    expect(gerarGrants(S, { bm: { dim_card_versao: base }, ac: {}, core: {} })).toContain('GRANT SELECT, INSERT ON t_dspd_bm.dim_card_versao TO dspd_coletor');
+  });
+});
+
 describe('gerarGrants', () => {
   const S = montarEsquemas('t_');
   const cat: Catalogo = {
     bm: {
       stg_card: ['stg_sk'], stg_webhook_evento: ['webhook_sk', 'payload_sha256'], dim_card: ['card_id', 'responsaveis', 'titulo'],
       fato_transicao: ['transicao_sk', 'card_id'], rec_transicao_par: ['par_sk'], evt_card: ['evt_sk'],
-      dim_card_versao: ['responsaveis'], ref_quadro: ['quadro_id', 'vigente_ate'], ref_x: ['a'], ctl_coleta: ['coleta_id'],
+      dim_card_versao: ['card_versao_sk', 'card_id', 'vigente_de', 'responsaveis', 'data_acordada'], ref_quadro: ['quadro_id', 'vigente_ate'], ref_x: ['a'], ctl_coleta: ['coleta_id'],
       ctl_coleta_contagem: ['coleta_id'], vw_transicao_canonica: ['card_id'],
     },
     ac: { stg_chamado: ['stg_sk'], dim_chamado: ['chamado_id'], ctl_automacao: ['automacao_sk'], ctl_coleta: ['coleta_id'] },
@@ -132,8 +147,9 @@ describe('gerarGrants', () => {
   });
   it('dspd_api: nunca stg_/evt_/versão, coluna de pessoa fora do GRANT, views e ref_ inteiros', () => {
     const api = g.filter((x) => x.endsWith('TO dspd_api'));
-    expect(api.filter((x) => /stg_|evt_|_versao( |$)/.test(x))).toEqual([]);
+    expect(api.filter((x) => /stg_|evt_|_versao( |$)/.test(x) && !/dim_card_versao TO/.test(x))).toEqual([]);
     expect(api.join('\n')).not.toMatch(/responsaveis|usuario/);
+    expect(api.filter((x) => /dim_card_versao/.test(x))).toEqual(['GRANT SELECT (card_id, vigente_de, data_acordada) ON t_dspd_bm.dim_card_versao TO dspd_api']); // K-471
     expect(api).toContain('GRANT SELECT (card_id, titulo) ON t_dspd_bm.dim_card TO dspd_api');
     expect(api).toContain('GRANT SELECT ON t_dspd_bm.fato_transicao TO dspd_api'); // K-096: sem coluna de pessoa, o GRANT volta a ser da tabela
     expect(api).toContain('GRANT SELECT ON t_dspd_bm.vw_transicao_canonica TO dspd_api');

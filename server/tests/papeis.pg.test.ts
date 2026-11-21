@@ -37,7 +37,10 @@ d('papéis e privilégios (conectando como cada papel)', () => {
     expect(Object.keys(r.rows[0] as object)).not.toContain('usuario');
   });
   it('api não lê staging, eventos nem versões, nem a outbox; não escreve em nada', async () => {
-    for (const t of ['stg_card', 'evt_card', 'dim_card_versao']) await expect(api.query(`SELECT 1 FROM ${S.bm}.${t}`), t).rejects.toMatchObject({ code: '42501' });
+    for (const t of ['stg_card', 'evt_card']) await expect(api.query(`SELECT 1 FROM ${S.bm}.${t}`), t).rejects.toMatchObject({ code: '42501' });
+    // K-471: de dim_card_versao a API lê só o prazo (card_id, vigente_de, data_acordada); responsaveis e `*` seguem negados.
+    expect((await api.query(`SELECT card_id, vigente_de, data_acordada FROM ${S.bm}.dim_card_versao`)).rows).toBeDefined();
+    for (const q of ['SELECT responsaveis FROM', 'SELECT * FROM', 'SELECT area_solicitante FROM']) await expect(api.query(`${q} ${S.bm}.dim_card_versao`), q).rejects.toMatchObject({ code: '42501' });
     await expect(api.query(`SELECT 1 FROM ${S.core}.outbox`)).rejects.toMatchObject({ code: '42501' });
     await expect(api.query(`DELETE FROM ${S.bm}.dim_card`)).rejects.toMatchObject({ code: '42501' });
     expect((await api.query(`SELECT 1 FROM ${S.core}.ref_calendario`)).rows).toBeDefined();
