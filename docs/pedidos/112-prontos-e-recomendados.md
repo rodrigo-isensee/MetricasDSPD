@@ -60,6 +60,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.39 (agile-coach): retrospectiva parcial da manhã de 21/11 (pedidos 111 e 112).
 - E2.40 (react-frontend): K-480 no front, recomendados A1 a A3 da UX do K-466 (exportação do S1, frase do motivo, selo da Sustentação).
 - E2.41 (react-frontend): K-480 no web do back, Visão geral com segmento único e o ramo do FL3 no SIS-CONS-03.
+- E2.42 (tech-lead): review do K-480 no web do back.
+- E2.43 (qa-engineer): QA do K-480 no web do back.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -301,3 +303,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 06:43: E1.42 (K-491) feita sem commit: packages/mock/src/hashesFixados.test.ts (tabela explícita objeto para arquivo:linha; cai com o hash velho em cópia; 275 testes do mock) e o comentário do e2e tático (P-0038, P-0012 e P-0004 seguem os mesmos). Commit pedido (fila1209); depende das linhas do teste de paridade, que o K-468 muda: merge da develop depois do K-468, antes dos portões.
 - 2026-11-21 06:47: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-9.md 26b0e6845a740a4defbcb80496f36a04bda5df01aafd59c555d6f38832417d52
 - 2026-11-21 06:49: E2.41 (K-480 no web do back) feita sem commit: resumirEspera sem prefixo com segmento único (3 testes; 28 verdes); SIS-CONS-03 com o ramo do FL3 sempre, mais estrito. Specs e2e fora do prettier já no HEAD (intensivo-sistemico e tatico-011-lote2): vai ao K-492. Commit pedido (fila1212).
+- 2026-11-21 06:50: entrega conferida 5735ebd8273419e774063bc198ba916681712831
+- 2026-11-21 06:51: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-26.md f9d2f124714dd43cd2fb972202fe7a93b3e35eac706bdc9c2422efb69fe657d4
+- 2026-11-21 06:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-20.md e828b8f71794e16879119a1cd8f4c56bbfbb24e58b5fc10539729b239e08207e
