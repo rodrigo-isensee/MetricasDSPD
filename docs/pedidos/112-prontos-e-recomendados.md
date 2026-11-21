@@ -36,3 +36,4 @@ DECISÃO DO DONO (2026-11-20 21:32): escopo da ausência de um dia: fazer o grup
 - 2026-11-20 21:47: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-1.md 1d406ba1858280bc00eb42a97317364d511c1871b284a8be6e49394dba4604fa
 - 2026-11-20 21:47: fila1074: E1.3 commitada (660647bd). Review E1.5 e QA E1.6 disparados.
 - 2026-11-20 21:50: E1.5 review do K-120 aprovado em 660647bd, sem achado (5 mutantes da guarda caem; CI segue com REUSAR falso; lotes do assistente não quebram). Melhoria vista: test:trava fora da CI, cartão K-472. Espera o QA E1.6.
+- 2026-11-20 21:51: E1.6 QA do K-120 aprovado em 660647bd (5 casos; 3 mutantes caem; prova em navegador na porta 4391: para sem E2E_REUSAR, reaproveita com ele). K-120 aprovado: pareceres e lote pela fila1075.
