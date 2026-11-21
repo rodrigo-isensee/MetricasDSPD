@@ -420,3 +420,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 02:48: fila1134: lote da K-445 com e2e 31 verdes e cobertura do web abaixo de 100% (linhas 99,98%). Não mesclado. E2.29.
 - 2026-11-21 02:49: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-28.md a0510b9bd2a30bcf69757169a894ddb1a8cfea0709a117f9cb05581f00fb4d76
 - 2026-11-21 03:10: E2.29 K-445 com o trecho descoberto coberto (732ee8a, .catch da leitura dos marcadores e fonte sem salvarMarcadores). Push e lote pela fila1144. fila1127: L3 e2e MESCLADO na develop do back (!107). fila1139: K-478 pg 398/398. Cartão K-481 (reporter de cobertura).
+- 2026-11-21 03:24: fila1142: L5 MESCLADO na develop do back (!108, 0278ca86; pronto 100%, pg 398, e2e 10); promoção e publicação em curso. Próximo: merge da develop na te-l6. K-470 aberto (fila1146).
