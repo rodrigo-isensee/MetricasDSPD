@@ -114,3 +114,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:54: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-6.md 77234fd4eb4f622637eb23c51b41d6cabb4694403b9d4962bd4a9c2af131f961
 - 2026-11-20 22:54: E2.8 K-476 feito (055062c no front-k476): sai o min-h-11 sem efeito; teste afirma a classe alvo; 291 vitest. Outro caso a avaliar: MarcadorOculto.tsx:43. Push pela fila1099; review E2.11 e QA E2.12 disparados.
 - 2026-11-20 22:55: E2.10 QA do K-475 aprovado (110 testes; check-ignore confere; nada versionado com .vitest). Pareceres e lote pela fila1100. fila1080: plano do K-174 e discovery do K-274 mesclados na develop do back (!96, 04145ba9). fila1099: K-476 no remoto do front (055062c).
+- 2026-11-20 22:56: E2.11 review do K-476 aprovado em 055062c (nada muda na tela: o .alvo sem camada já vencia o min-h-11); A1 e A2 recomendados, cartão K-477. Espera o QA E2.12. fila1101: prettier dos pareceres do K-475.
