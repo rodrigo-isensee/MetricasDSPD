@@ -116,12 +116,15 @@ describe('gerarArquivo: contexto da fonte por cartão (P-4)', () => {
     expect(origemDaMetrica('VISAO_GERAL')).not.toBe('sem-dado')
     const r = await gerarArquivo({ ...base(), fonte: fonteApi(), base: 'visao-geral', itens: [] })
     const t = await r.blob.text()
+    expect(t).toContain('(Fonte: BusinessMap)')
+    expect(t).toContain('(Fonte: Acelerato)')
+    expect(t).toMatch(/\d+ blocos em 2 se/)
     expect(t).not.toMatch(/Sem dado real/)
     expect(t).not.toMatch(/Dados fict\S+cios: sim/)
     expect(r.nome).not.toContain('_ficticio')
   })
 
-  it('Visão geral sem os alvos carregados: duas partes, BusinessMap e Acelerato, cada uma com o motivo, sem total geral', async () => {
+  it('Visão geral sem a fonte real definida: duas partes, BusinessMap e Acelerato, cada uma com o motivo, sem total geral', async () => {
     const semAlvos = Object.create(fonteApi(), {
       obter: {
         value: (id: MetricaId) =>

@@ -268,7 +268,9 @@ describe('Visão geral com a API real', () => {
     renderizarApp('/', fonteSemAlvos())
     const estado = await screen.findByTestId('estado-sem-dado-real-VISAO_GERAL')
     expect(estado).toHaveTextContent('Sem dado real')
-    expect(screen.getByTestId('motivo-sem-dado-real-VISAO_GERAL')).toBeInTheDocument()
+    expect(screen.getByTestId('motivo-sem-dado-real-VISAO_GERAL')).toHaveTextContent(
+      MOTIVO_ALVOS_NAO_CARREGADOS,
+    )
     expect(screen.queryByTestId('selo-ficticio')).not.toBeInTheDocument()
     expect(screen.queryByTestId('recorte-visao-geral')).not.toBeInTheDocument()
   })
