@@ -353,3 +353,5 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:17: E4.30 conflitos do O14 resolvidos sem git add (o sandbox barra o índice): qa-f6-painel com a lista da branch mais T7, EI_FL2, E5, E1, E9 e EI_FL3; painel-real-f6 com sem dado real T12, O26 e E2; server 3057. Commit do merge e lote pela fila1107; delta do review E4.31.
 - 2026-11-20 23:19: publicar-back: L1 a L3 NO AR na homolog (pipeline 192525, deploy 9424, homolog 6227eb00; /health/live 200). fila1044: merge da develop na te-l4 com 3 conflitos (squash do L1 a L3); E1.35.
 - 2026-11-20 23:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-17.md 5abd42ffd21bb0600c01fe196aed7004dd6f63e39fef0604139466a153ecd540
+- 2026-11-20 23:20: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-26.md 4875a0ca2ef1f5bf23f2eb2c589f03d51ecec645e2c184c163361782d881efef
+- 2026-11-20 23:20: fila1107: merge da develop concluído no O14 (df4f8231); lote quando a máquina estiver livre; delta do review E4.31 disparado. fila1061 e fila1065: L4, L5 e L6 esperam a E1.35 (conflitos do L4 com a develop).
