@@ -23,6 +23,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.2 (security-engineer): parecer de segurança do K-471.
 - E2.3 (node-backend): K-467, motivo do S1 sem dado real em linguagem do usuário.
 - E2.4 (react-frontend): K-459, e2e vermelhos herdados na develop do front (b12-fluxo, LV-10, CT-51 e alvos de toque de 44 px no apontamento a 375 px).
+- E2.5 (tech-lead): review do K-459.
+- E2.6 (qa-engineer): QA do K-459.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -81,3 +83,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:21: E1.15 QA do lote 1 do K-174 aprovado em 30742d71: caso de 559,8 ms para 22,05 ms (mediana de 10, 3,9% da base; critério abaixo de 10%); mutante morto; 111 testes. M0d (estouros sob carga) não rodada: fila ocupada por um pronto do assistente; refazer com a fila livre. Pareceres e lote pela fila1086.
 - 2026-11-20 22:22: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-5.md 5ff4b5907b8374a4bd5a308ec692a5a7bd33da0f93f658011cfbde9b100f6685
 - 2026-11-20 22:23: fila1086: pareceres do lote 1 commitados (f4edd5b8), lote na cadeia. fila1087: worktree k174-lote2. E1.16 lote 2 disparado.
+- 2026-11-20 22:27: E2.4 K-459 feito (6e792e1 no front-k459, só testes): b12-fluxo (9) e LV-10 ficaram atrás da P-110-41 (cartão grande abre recolhido): o teste expande antes de afirmar; CT-51 já passa; alvos de toque do apontamento: a regra F9a (MOB-CA-1 e 2) dá 44 px com ponteiro de toque e 24 px sem, a tela cumpre; os testes de 375 px passam a simular toque. ERRO-JARVIS: o brief mandou corrigir a tela sem conferir a regra decidida. 128 e2e verdes. Melhoria vista: min-h-11 inútil no AvisoRegistroIncompleto (cartão). Push e carimbo pela fila1089; review E2.5 e QA E2.6.
