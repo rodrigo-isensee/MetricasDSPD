@@ -192,6 +192,7 @@
 - E4.87 (react-frontend): o mesmo limite dividido no gate de tamanho do e2e (e2e/scripts/tamanho-bundle.mjs).
 - E4.88 (software-architect): frontmatter na emenda do ADR 0003.
 - E4.89 (ux-designer): frontmatter nas duas especificações de UX dos gráficos com muitas categorias.
+- E4.90 (software-architect): corpo da emenda do ADR 0003 com o estado aceita e a decisão do dono Q-19 = A.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -674,3 +675,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 19:57: branch dos gráficos: A3 do QA commitado (db361539 (outro repositório)); o forge-check docs acusa três documentos sem frontmatter (a emenda do ADR 0003 e as duas especificações de UX dos gráficos); E4.88 ao arquiteto e E4.89 ao UX, um depois do outro (mesma branch); depois push e deltas.
 - 2026-11-21 19:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-software-architect-2.md c941aa89022badc43ea3e123346628ca182b2209942359408d24cc4b6a98a051
 - 2026-11-21 19:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-13.md 949516716250a241005e21f0a82e9976b7549138e1f3977d5c403bdd0daa0ec9
+- 2026-11-21 19:59: E4.88 frontmatter da emenda posto (contrato 0, estado aceita); o corpo ainda diz proposta e decisão pendente: E4.90 ao arquiteto antes do UX.
+- 2026-11-21 19:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-software-architect-3.md 5136f18e13d8caf89f4d461b7a81f85dcdf7f6895daa2a9cc7ba296c0c2894ad
