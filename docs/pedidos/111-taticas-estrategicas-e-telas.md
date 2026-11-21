@@ -143,6 +143,7 @@
 - E4.50 (tech-lead): review do K-488 no web do back.
 - E4.51 (qa-engineer): QA do K-488 no web do back.
 - E4.52 (ux-designer): revisão de UX do K-488 no web do back.
+- E4.53 (react-frontend): volta única de texto do K-488 no web do back.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -494,3 +495,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-35.md 3a0b19aeab90eb2ef173babf0f2fca3f1ad05fb8a7bbd28be6f8abffac6466d5
 - 2026-11-21 05:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-27.md 014599771661dce2136a3dd5a85c637f8b2406c9e36945ff10489bce7a786b67
 - 2026-11-21 05:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-9.md 5e849e3f03a7a9c8cc516f50e4ca73b28f00de816ae0e013e0ad2e0b20e61c9b
+- 2026-11-21 05:46: E4.52 UX do K-488 aprovada em f5de3a16 com A1 a A3 recomendados (plural com 1; comoSeCalcula diz entregues e criados mas o gráfico mostra entregues; aviso em entregas). O A3 só entra se o código do server mostrar que semCampo conta entregas (sem inferência); vai na volta junto com os achados de review e QA.
+- 2026-11-21 05:47: E4.50 review do K-488 aprovado em f5de3a16 com A1 a A3 recomendados (entregues e criados; priorização com as áreas; 6 categorias fixo). A worktree tinha fluxo.tsx modificado sem commit durante o review (provável mutante do QA): conferir no retorno do QA.
+- 2026-11-21 05:48: E4.51 QA do K-488 aprovado em f5de3a16 (396 testes; mutante do aviso morre; arquivo restaurado, worktree limpa). Os três portões aprovaram com recomendados de texto visíveis ao usuário; volta única E4.53 com eles antes do lote, para os dois webs saírem com o mesmo texto.
+- 2026-11-21 05:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-33.md c669f66b086ff5ff5d1257b48574cf56596347854a5d8c4f6fb8b8f3b5818752
