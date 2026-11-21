@@ -39,6 +39,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.18 (node-backend): volta do K-471, a guarda K-236 conhece dim_card_versao como leitura parcial.
 - E2.19 (tech-lead): review do K-471.
 - E2.20 (qa-engineer): delta do QA do K-476 depois do K-459.
+- E2.21 (node-backend): K-478, filtro de colunas de pessoa no mapa novo e lista fixa no teste K-236.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -149,3 +150,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 00:47: E2.20 delta do QA do K-476 aprovado em 4f2c1c77 (063 com toque mede 44 px; 15 verdes). K-476 aprovado: pareceres e lote pela fila1122.
 - 2026-11-21 01:48: fila1086: K-174 lote 1 MESCLADO na develop do back (!102, 8e93e1d8). fila1001: K-445 em conflito com a develop do front (F5 squash): 10 arquivos; fila1131 prepara o merge; react-frontend resolve.
 - 2026-11-21 02:24: fila1115: K-471 MESCLADO na develop do back (!103, 39ac8ed7; pg 398). K-478 aberto (worktree pela fila1138).
+- 2026-11-21 02:25: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-8.md ce188cda5b4196ae032281fc226346c39af348d339a3ee5e5ece173aad2c8243
