@@ -3,7 +3,7 @@ tipo: review
 contrato: 1
 pedido: 111-taticas-estrategicas-e-telas
 branch: fix/111-graficos-muitas-categorias
-commit: 7d881b4fe44e759d2bd3ac9e318c534f4331c4e7
+commit: 36528a87f424c140e330f7606df8c6ae0ad54078
 parecer: aprovado
 revisor: tech-lead
 data: 2026-11-20
@@ -45,6 +45,18 @@ Lido só `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.
 - **Teste cai sem a correção.** barras-ajustes.test.tsx:113 afirma "Os 10 maiores somam 955 de 1.722 chamados (55%)"; sem `volumeFixas` a frase diria "955 de 1.222" (78%) e o teste cai (mutante lido, não executado).
 - O O14 saiu desta branch (E4.22); nada dele no intervalo.
 
+## Delta da volta (E4.29)
+
+Lido `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.md`: intervalo `7d881b4..36528a8`. O merge `d99bf0f` traz `22963b5`, que está em `gitlab-front/develop` (o aviso da ferramenta vem de ela olhar `origin`), sem resolução de conflito (`git show --cc` vazio) e sem tocar `charts/` nem `apontamento/textos.ts`; os outros arquivos do domínio vêm da `develop`. Revisado só `36528a8` (`test(web): fecha a cobertura de 100% dos gráficos de barras`). Nada rodado (sem `pnpm`, por ordem do brief); sem MR, sem CI do head para citar: a suíte completa, e2e incluso, fica para o CI do MR.
+
+Nenhuma remoção muda o que a tela mostra:
+- **Rótulo do eixo (Barras.tsx:157).** `payload?.value ?? ''` virou padrão `payload = { value: '' }`: igual sem payload; com payload, o recharts sempre passa o `value` da categoria (string).
+- **Margem do valor (Barras.tsx:335).** Passou de `cfg[0]` para o maior entre todas as séries; só vale com `mostraValor`, que exige `unico` (`cfg.length === 1`): mesma conta.
+- **`formatter` do `LabelList` (Barras.tsx:531).** Sai o `typeof v === 'number'`. Valor nulo não chega ao formatter: o `Label` do recharts 3.11 devolve `null` para valor `isNullish` antes de formatar (`Label.js:327`); valor número passa igual. Sem rede própria: A6.
+- **`substantivo` (Barras.tsx:323).** `agrupar?.substantivo ?? ''` uma vez; a frase só existe com `plano`, que só existe com `agrupar`. Mesmo texto.
+- **Singular de Demais (textos.ts:357).** `corte.demais` só não é vazio com 13 ou mais projetos (`agruparMaiores.ts:48`), logo `n >= 3`: o singular nunca aparecia (G-1).
+- **Testes novos.** Tooltip de Outros com a nota e barra comum sem nota, formato da série em linha e o fallback, `TooltipTema` com e sem nota, ordem com categoria sem valor até 12, e as bordas de `planejar` no percentual (contagem ausente conta zero, volume zero dá nulo e não 0/0, série não medida fica nula). O caso do E7 com `porNatureza = []` mantém o sistema na tabela. Afirmam valores, não só passam pelas linhas.
+
 ## Achados
 
 - A1 (bloqueante) web/src/components/charts/Barras.tsx:374 · O total da frase só soma categorias com estatística: no E7 com 13+ sistemas, os de menos de 20 saem e "de T entregas" fica abaixo de `r.total`; o teste (estrategicas.test.tsx:455) grava "255 de 329" com total 500. G-1 pede total preservado: usar o total do cartão ou dizer o volume de fora.
@@ -52,3 +64,4 @@ Lido só `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.
 - A3 (bloqueante) web/src/features/complementares/ramos.test.tsx:341 · Reincide o A1 do review anterior (111-s12-frase-sistema). `getAllByText(...).length > 0` também acha a linha da tabela de reincidência (sustentacao.tsx:413), então trocar `sistema || SEM_SISTEMA_S12` (sustentacao.tsx:394) por `sistema` não derruba o teste. Afirmar o rótulo dentro da `figure`.
 - A4 (recomendado) web/src/features/complementares/operacionais.tsx:168 · No O19, `ordenarMotivos` põe "Não classificado" por último (MotivoBloqueio.tsx:25). O `Barras` reordena por volume, então o gráfico e a tabela do cartão ficam em ordens diferentes e, com 13+, o motivo pode entrar em Outros. A spec não trata esse caso: vira pergunta à UX ou ao dono, sem inferir.
 - A5 (bloqueante) web/src/components/charts/Barras.tsx:325 · O total da frase ignora `plano.fixas`: no O19 com 13+ motivos e Não classificado, a frase diz "955 de 1.222" e 78% (caso de barras-ajustes.test.tsx:99, NC = 500), e a linha Total da tabela soma 1.722. G-1 pede total preservado: somar as fixas e afirmar o total nesse teste.
+- A6 (recomendado) web/src/components/charts/barras-cobertura.test.tsx:135 · Sem o `typeof` no formatter (Barras.tsx:531), o nulo só não vira "0" porque o recharts pula valor nulo antes de formatar. O teste da categoria sem valor não afirma a ausência do rótulo "0" nem lê a tabela que o nome promete; afirmar os dois.
