@@ -203,6 +203,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.134 (tech-lead): delta do review do K-497.
 - E1.135 (qa-engineer): delta do QA do K-497.
 - E1.136 (ux-designer): delta da UX do K-497.
+- E1.137 (node-backend): K-461, uma lista só das métricas com origem real nos testes do F6.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -687,3 +688,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 17:52: K-514: pareceres de review e QA commitados (ff351087 (outro repositório)) e no lote do front depois do K-495; o parecer de UX do K-514 está sem frontmatter e ficou fora do commit (vai ao K-516). E1.134 delta do review do K-497 aprovado em 96867ae (outro repositório) (A1 resolvido; mutante do trilho morto em cópia); A2 (selo pode quebrar linha em cartão estreito) e A3 (addInitScript repetido no e2e) vão ao K-516. Aguarda o QA E1.135.
 - 2026-11-21 17:53: E1.135 delta do QA do K-497 aprovado em 96867ae (outro repositório) (bug K497-1 fechado; e2e de altura com movimento reduzido derruba o mutante de devolver o bloco ao fluxo; frontmatter posto no bug). Três portões verdes; commit e lote do front pedidos (fila1316).
 - 2026-11-21 17:54: K-494 na develop libera o K-461 (testes que repetem a lista do mapa real): worktree pedida (fila1317). K-485 espera o K-460 entrar para sair uma versão só.
+- 2026-11-21 17:55: E1.137 (K-461) lançada na worktree k461-lista-real (base dbee4e23, com o K-494). Cuidado do brief: derivar a lista esperada do próprio METRICAS_ORIGEM_REAL tiraria a guarda (o teste passaria a comparar o código com ele mesmo); o pedido é ter a lista esperada num lugar só.
+- 2026-11-21 17:55: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-21.md 28986f75c972fc9a9309987710cae7b09c44ef76aee472370347e3bafbb5f03a
