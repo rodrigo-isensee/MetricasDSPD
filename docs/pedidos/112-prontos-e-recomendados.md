@@ -511,3 +511,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:49: E1.88 (K-505, plano) lançada na branch do K-474 (k474-docs-medida), mesmo arquivo; a parte do parecer de QA do lote 2 fica com o qa-engineer quando o K-502 passar pelo QA.
 - 2026-11-21 10:49: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-12.md c36021377fe1fd1f69856d6591e0f7d0d7173f389247ad9ac2f6857309103667
 - 2026-11-21 10:49: entrega conferida c87f383b04abaee1cd4ad1ba4ff02945e4d1e6b0
+- 2026-11-21 10:50: E1.88 (K-505) feita sem commit: a linha da condição 2 na tabela de mutantes do plano 112-k174 diz que ela é necessária e cita o caso K-502; tirada a afirmação de que S1 e S2 matavam o mutante. O redundante só estava no A1 do parecer de QA do lote 2, que fica para o QA do K-502. Commit local e docs:check pedidos (fila1282).
