@@ -4,7 +4,7 @@
  * `DimCard`/`BaseBM` (mapas por id), para que as 33 métricas do núcleo e o hash da base mock não
  * mudem. Fonte real futura: tabelas próprias (T1.3, T1.4, T4.2). Nenhum campo identifica pessoa.
  */
-import type { NaturezaProjeto, TipoCard } from '@metricas-dspd/contratos'
+import type { TipoCard } from '@metricas-dspd/contratos'
 import { ehDemanda } from './comum'
 import type { ContextoBM } from './indice'
 
@@ -41,14 +41,11 @@ export interface ExtensaoBM {
    * no recorte para publicar e o resultado traz as sprints fora da conta. Ausente = mock (as sprints do mock têm sempre as duas datas).
    */
   sprintsDadoReal?: boolean
-  /** card_id (projeto) -> natureza. */
-  naturezaProjeto: Record<string, NaturezaProjeto>
 }
 
 export const EXTENSAO_BM_VAZIA: ExtensaoBM = {
   sprints: [],
   sprintCards: [],
-  naturezaProjeto: {},
 }
 
 /** Uma demanda que entrou: só o necessário para contar por mês e filtrar (T11). Nenhum campo de pessoa. */

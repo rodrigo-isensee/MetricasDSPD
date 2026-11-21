@@ -16,7 +16,7 @@ describe('extensões mock das métricas complementares', () => {
     expect(hashJson(gerarExtensoesMock(base))).toBe(hashJson(ext))
     const outra = gerarBaseMock({ escala: 0.2, semente: 7 })
     expect(hashJson(gerarExtensoesMock(outra))).not.toBe(hashJson(ext))
-    expect(hashJson(ext)).toBe('ab5bb312')
+    expect(hashJson(ext)).toBe('ccdec7cb')
   })
 
   it('AC: causa raiz só em incidentes, domínio fechado (O17 é da Sustentação)', () => {
@@ -26,11 +26,9 @@ describe('extensões mock das métricas complementares', () => {
     expect('causasRaiz' in ext.bm).toBe(false)
   })
 
-  it('BM: sprints quinzenais; natureza fechada', () => {
+  it('BM: sprints quinzenais', () => {
     expect(ext.bm.sprints.length).toBeGreaterThan(20)
     expect(ext.bm.sprints[0]?.sprint_id).toBe('SPR-01')
-    const projetos = base.bm.cards.filter((c) => c.granularidade === 'projeto')
-    expect(Object.keys(ext.bm.naturezaProjeto)).toHaveLength(projetos.length)
     const ids = new Set(ext.bm.sprints.map((s) => s.sprint_id))
     for (const sc of ext.bm.sprintCards) expect(ids.has(sc.sprint_id)).toBe(true)
     const inicio = new Map(ext.bm.sprints.map((x) => [x.sprint_id, x.inicio]))

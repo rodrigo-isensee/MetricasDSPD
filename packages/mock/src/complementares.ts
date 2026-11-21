@@ -1,4 +1,4 @@
-import { CAUSAS_RAIZ, type CausaRaiz, type NaturezaProjeto } from '@metricas-dspd/contratos'
+import { CAUSAS_RAIZ, type CausaRaiz } from '@metricas-dspd/contratos'
 import type { ExtensaoAC } from '@metricas-dspd/metricas/acelerato'
 import type { ExtensaoBM, Sprint, SprintCard } from '@metricas-dspd/metricas/businessmap'
 import type { ExtensoesMetricas } from '@metricas-dspd/metricas'
@@ -24,12 +24,6 @@ const DIAS_SPRINT = 14
 
 function gerarBM(base: BaseMock): ExtensaoBM {
   const spr = derivar(base.config.semente, 'complementares:sprints')
-  const nat = derivar(base.config.semente, 'complementares:natureza')
-  const naturezaProjeto: Record<string, NaturezaProjeto> = {}
-  for (const c of base.bm.cards) {
-    if (c.granularidade === 'projeto')
-      naturezaProjeto[c.card_id] = bernoulli(nat, 0.6) ? 'Evoluir' : 'Manter'
-  }
 
   const hoje = diaLocal(Date.parse(base.config.hoje), CALENDARIO_PADRAO)
   // o mock sempre tem as duas datas (a sprint real pode não ter, E7.499)
@@ -61,7 +55,7 @@ function gerarBM(base: BaseMock): ExtensaoBM {
       ligado_em: isoDeDia(diaDeIso(s.inicio) + (planejado ? 0 : depois)),
     })
   }
-  return { sprints, sprintCards, naturezaProjeto }
+  return { sprints, sprintCards }
 }
 
 function gerarAC(base: BaseMock): ExtensaoAC {
