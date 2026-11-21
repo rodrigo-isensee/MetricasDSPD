@@ -168,6 +168,13 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.99 (tech-lead): review do K-452.
 - E1.100 (tech-lead): review do K-476.
 - E1.101 (tech-lead): review do K-474.
+- E1.102 (tech-lead): review do K-446 e K-504.
+- E1.103 (qa-engineer): QA do K-446 e K-504.
+- E1.104 (ux-designer): revisão de UX do K-446 e K-504.
+- E1.105 (tech-lead): review do K-502.
+- E1.106 (qa-engineer): QA do K-502.
+- E1.107 (react-frontend): volta do K-452, trocar a linha de configuração comentada por texto.
+- E1.108 (ux-designer): volta do K-501, CA-8 por lugar com o texto exato, leitura no caso sem sistema líder, regra única da soma maior que 0 e texto de vazio.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -550,3 +557,16 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-46.md d916e068a171ba7f2fc3121e59098f6af3e86596b3e6e25be16613881635a6c7
 - 2026-11-21 16:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-47.md e5e467f53c97d215a106d156c4854b032c4f19c79dc2d166be25fab0969f14b9
 - 2026-11-21 16:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-48.md dac3081d4915e8073c3158aae0d13d9dbea72d4241e5e9d11ee756c038686a25
+- 2026-11-21 16:25: E1.95 review do K-451 aprovado em 0f47fddf (citações conferidas; nenhuma decisão muda); A1 recomendado (linha 232 do plano com números velhos de grants.ts) vira o K-507. Commit do parecer, push e lote pedidos (fila1290).
+- 2026-11-21 16:26: E1.98 QA do K-501 aprovado em f4045743 (CA-1 a CA-9 testáveis; plano com 22 cenários). Recomendados A1 (mock do e2e precisa de variante com semSistema), A2 (fixar o texto exato de cada superfície no CA-8) e A3 (texto de vazio das barras do S12 no CA-9) ficam no cartão K-501, para o UX ajustar antes da implementação no front. Aguarda o review E1.97.
+- 2026-11-21 16:26: portões lançados: E1.102 K-446 e K-504; E1.103 K-446 e K-504; E1.104 K-446 e K-504; E1.105 K-502; E1.106 K-502.
+- 2026-11-21 16:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-34.md ba0027d81c3f8973007b1e2642a1fe883e7233f98b17ace1c27f1727ca8ef094
+- 2026-11-21 16:27: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-7.md 4e5f4a0e4b8eb6b9ca64f91dbbca8141f5d708ef3e9df91ca982f4d12cbe26a5
+- 2026-11-21 16:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-50.md 63e65b0087eb6e4430871f35dd9715a0274bcf9072754d3f6c3e0a90992dd13b
+- 2026-11-21 16:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-35.md 54e6659f94bb927941cd338af9151fb29e63eb715c71c3ffa4d78cff3cff9912
+- 2026-11-21 16:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-49.md 72be755569b708fd0416bd01b57595539a32eb97c344482deab98ad3fb9c5110
+- 2026-11-21 16:28: E1.92 review do K-453 aprovado em 340a0758 (dois mutantes refeitos e mortos); A1 recomendado (VisaoGeralPage.tsx:341 mostra o motivo técnico cru quando a página inteira fica sem dado real, enquanto o TextoSemDado passa por fraseDoMotivo) vira o K-508. Lote pedido (fila1291).
+- 2026-11-21 16:28: E1.100 review do K-476 aprovado em 9cfa5e13 sem achados (.alvo fora de @layer vence a utility; teste falha sem a classe). Lote pedido (fila1291).
+- 2026-11-21 16:28: E1.96 review do K-500 aprovado em 0489c1d3 (não afrouxa o gate; A1 a A4 verificáveis; O1 do 065 e S3 do 069 iriam ao /api/v2 ou ao molde aditivo). Recomendados A1 (.strict() recusa chave nova, o parêntese do consumidor antigo está errado), A2 (descrição do O1), A3 (o que vale para a A4 enquanto a ADR 0034 é proposta) e A4 (link para o aceite do arquiteto, que só está na branch do Jarvis) viram o K-509. Lote pedido (fila1291).
+- 2026-11-21 16:28: E1.99 review do K-452 reprovado em e4742e3b: A1 bloqueante, a linha // isolate: true, é configuração comentada; trocar por texto. Volta E1.107 ao react-frontend (instância nova; a do autor não está disponível).
+- 2026-11-21 16:28: E1.97 review do K-501 reprovado em f4045743: A1 bloqueante, o CA-8 pede na leitura a frase do gráfico e a microcopy dá outra; A2 e A3 recomendados (leitura sem sistema líder; regra única da soma maior que 0). Volta única E1.108 ao ux-designer com o A1, o A2 e o A3 do review e o A2 e o A3 do QA E1.98.
