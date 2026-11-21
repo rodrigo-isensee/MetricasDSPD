@@ -169,3 +169,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 03:32: fila1147: K-470 commitado (7b35d632); review E2.25 e QA E2.26 disparados.
 - 2026-11-21 03:33: E2.26 QA do K-470 aprovado em 7b35d632 (2 mutantes mortos). A1 recomendado: rodando só a pasta businessmap, 15 testes de marcação de critério datado (mudancasCriterio vazio) caíram fora do diff; o pronto do L5 na develop passou com 100%, então o lote do K-470 confirma (se caírem lá, cartão).
 - 2026-11-21 03:35: E2.25 review do K-470 aprovado em 7b35d632, sem achado; liberou o K-482 com 4 condições. K-470 aprovado: pareceres e lote pela fila1148.
+- 2026-11-21 03:45: publicar-front: K-463 e K-476 NO AR na homolog (pipeline 192531, deploy 9428). K-466 aberto (fila1152).
