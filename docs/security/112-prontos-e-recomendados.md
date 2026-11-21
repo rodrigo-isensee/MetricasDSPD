@@ -2,8 +2,8 @@
 tipo: revisao-seguranca
 contrato: 1
 pedido: 112-prontos-e-recomendados
-branch: fix/112-k479-pronto-versao-pacotes-front
-commit: 0324b45a894edece97fa0af8bcbc6fd6c6e473c7
+branch: fix/112-k484-checar-pacotes-faixas
+commit: 410b59a921d6c1c5e92402eef0cc360d99cd476e
 parecer: aprovado
 revisor: forge:security-engineer
 data: 2026-11-21
@@ -55,3 +55,17 @@ Conferido sem achado no delta:
 - `node --test scripts/checar-pacotes.test.mjs` em 0324b45a: 20 pass, 0 fail. Suíte inteira e e2e não rodados (o brief dispensa; o front não tem CI); este parecer não afirma CI verde.
 
 Parecer mantido: aprovado, sem achado aberto.
+
+## Revisão K-484 em 410b59a9 (pedido 112, E1.37)
+
+Delta lido: `git diff 941afa6..410b59a9` no repositório do front (`eslint.config.js`, `scripts/checar-pacotes.mjs`, `scripts/checar-pacotes.test.mjs`); nada mais mudou no meu domínio. O `commit:` do frontmatter passou de `0324b45a` a `410b59a9` e o `branch:` à do K-484 (o `Revisar-sha:` do brief, `d4339d38`, é do repositório principal). Já lido e não relido: o resto do script, conferido nas rodadas acima. Gatilhos: script da catraca do pronto (classe C), configuração do lint.
+
+Conferido sem achado:
+
+- Validação do nome (A1 do K-479, resolvido): `scripts/checar-pacotes.mjs:115-118` continua testando `NOME_VALIDO` (`:10`) antes do único `join` com o nome (`:119`); o diff não toca `conferir`. O teste da sonda S1 segue na suíte do script.
+- Regex e custo: a regex de `partes` (`:14`) não mudou (ancorada, sem quantificador aninhado). As novas são `/^\d+$/` em `compararPre` (`:40-41`), lineares; o laço de `:36` é limitado pelo número de identificadores da própria string. Medido: versão e faixa com pré-release de 1 milhão de caracteres, mais faixa parcial com 1 milhão de dígitos, em 56 ms no total (100 mil: 9 ms). Sem ReDoS nem custo quadrático.
+- Semântica contra referência: diferencial contra `semver@7.8.6` (já no `node_modules` do front, `satisfies` sem `includePrerelease`) em 1.029.888 pares (versões M.m.p em {0,1,2,10} com 9 pré-releases; faixas exatas, parciais, `^` e `~`): 0 divergências. Faixa parcial com pré-release (`:61`) devolve `null` (não julga, não bloqueia), como as demais formas fora do escopo.
+- `eslint.config.js:135-136,143-147,151,154`: antes, `**/scripts` ignorava `scripts/`, `web/scripts/` e `e2e/scripts/` (as três únicas pastas `scripts` fora de `node_modules`); agora só `web/scripts` e `e2e/scripts` seguem ignoradas e `scripts/**/*.mjs` passa a ter as regras recomendadas do ESLint com globais de Node. O `scripts/**` acrescentado às exclusões dos blocos estritos (`:151`, `:154`) é relativo à raiz e só cobre a pasta que antes já estava fora do lint. Nenhuma regra que valia foi desligada; `eslint --print-config scripts/checar-pacotes.mjs` = 61 regras, nenhuma `off`; `eslint scripts/` sem erro.
+- `node --test scripts/checar-pacotes.test.mjs` em 410b59a9: 46 pass, 0 fail. Suíte inteira e e2e não rodados (o brief dispensa; sem PR para a branch, a suíte fica para o CI do PR); este parecer não afirma CI verde.
+
+Parecer: aprovado, sem achado aberto.

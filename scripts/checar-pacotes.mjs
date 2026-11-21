@@ -26,6 +26,30 @@ function comparar(a, b) {
   return 0
 }
 
+// Ordem de pré-release do semver: sem pré-release vence com pré-release; numérico < alfanumérico.
+function compararPre(a, b) {
+  if (a === b) return 0
+  if (a === '') return 1
+  if (b === '') return -1
+  const x = a.slice(1).split('.')
+  const y = b.slice(1).split('.')
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    if (x[i] === undefined) return -1
+    if (y[i] === undefined) return 1
+    if (x[i] === y[i]) continue
+    const nx = /^\d+$/.test(x[i])
+    const ny = /^\d+$/.test(y[i])
+    if (nx && ny) return Number(x[i]) < Number(y[i]) ? -1 : 1
+    if (nx !== ny) return nx ? -1 : 1
+    return x[i] < y[i] ? -1 : 1
+  }
+  return 0
+}
+
+function compararCompleto(a, b) {
+  return comparar(a.v, b.v) || compararPre(a.pre, b.pre)
+}
+
 // true: atende; false: não atende; null: forma que este script não julga.
 export function atende(instalada, faixa) {
   const inst = partes(String(instalada).trim())
@@ -34,17 +58,23 @@ export function atende(instalada, faixa) {
   const operador = f[0] === '^' || f[0] === '~' ? f[0] : ''
   const alvo = partes(f.slice(operador.length))
   if (!alvo) return null
-  if (operador === '') {
-    return alvo.n === 3 && comparar(inst.v, alvo.v) === 0 && inst.pre === alvo.pre
-  }
-  if (inst.pre !== '' && inst.pre !== alvo.pre) return false
+  if (alvo.n < 3 && alvo.pre !== '') return null
   const [M, m, p] = alvo.v
+  if (operador === '') {
+    if (alvo.n === 3) return compararCompleto(inst, alvo) === 0
+    // Faixa parcial sem operador: 0.4 = 0.4.x e 1 = 1.x.x.
+    if (inst.pre !== '') return false
+    const tetoParcial = alvo.n === 1 ? [M + 1, 0, 0] : [M, m + 1, 0]
+    return comparar(inst.v, [M, m, p]) >= 0 && comparar(inst.v, tetoParcial) < 0
+  }
+  // Pré-release instalado só atende quando a faixa tem pré-release na mesma tupla M.m.p.
+  if (inst.pre !== '' && (alvo.pre === '' || comparar(inst.v, alvo.v) !== 0)) return false
   let teto
   if (operador === '~') teto = alvo.n === 1 ? [M + 1, 0, 0] : [M, m + 1, 0]
-  else if (M > 0) teto = [M + 1, 0, 0]
-  else if (m > 0 || alvo.n <= 2) teto = [0, m + 1, 0]
+  else if (M > 0 || alvo.n === 1) teto = [M + 1, 0, 0]
+  else if (m > 0 || alvo.n === 2) teto = [0, m + 1, 0]
   else teto = [0, 0, p + 1]
-  return comparar(inst.v, [M, m, p]) >= 0 && comparar(inst.v, teto) < 0
+  return compararCompleto(inst, alvo) >= 0 && comparar(inst.v, teto) < 0
 }
 
 function lerJson(caminho) {
