@@ -157,3 +157,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 02:31: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-13.md ac3bd094df1ec4972b14b0f0ef0ef203d5e665f2d0cb793460c0f526371c8a66
 - 2026-11-21 02:31: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-2.md 06f2e1a911231466e2f19dd15ff4c2ba86dbc91fbe1d3a920d164c0bd1c9d614
 - 2026-11-21 02:31: fila1139: K-478 commitado (fb96be1e); review E2.22 e segurança E2.23 disparados; pg na fila.
+- 2026-11-21 02:33: E2.22 review do K-478 aprovado em fb96be1e; A1 (mutante de gerarGrants lendo o mapa direto sobrevive) e A2 (filtro não confere COLUNAS_FORA_DA_API) recomendados, vão ao K-478 seguinte (cartão). Espera a segurança E2.23 e o pg.
