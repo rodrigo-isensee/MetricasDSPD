@@ -60,6 +60,8 @@ test.describe('K-006 Operacional diário', () => {
     await painel.ir('/operacional?cadencia=diaria')
     const o2 = painel.cartao('O2')
     await o2.esperarPronto()
+    await o2.expandir()
+    await o2.esperarPronto()
     const linhas = o2.raiz.locator('tbody tr')
     expect(await linhas.count()).toBeLessThanOrEqual(10)
     await expect(o2.raiz.getByRole('columnheader', { name: /Card/ })).toBeVisible()
@@ -75,6 +77,8 @@ test.describe('K-006 Operacional diário', () => {
   }) => {
     await painel.ir('/operacional?cadencia=diaria')
     const o2 = painel.cartao('O2')
+    await o2.esperarPronto()
+    await o2.expandir()
     await o2.esperarPronto()
     await o2.raiz.getByRole('button', { name: 'Sem mover há', exact: true }).click()
     await expect(
@@ -143,6 +147,7 @@ test.describe('K-006 Operacional diário', () => {
 
   test('ST-03 erro:o2 isola o erro no cartão e os demais seguem', async ({ painel }) => {
     await painel.ir('/operacional?cadencia=diaria', { mock: 'erro:o2' })
+    await painel.cartao('O2').expandir()
     await expect(painel.cartao('O2').erro).toBeVisible()
     await painel.cartao('O1').esperarEstado('ok')
     await painel.cartao('BLOQUEADOS').esperarPronto()
@@ -160,8 +165,11 @@ test.describe('K-006 Operacional diário', () => {
   }) => {
     await painel.ir('/operacional?cadencia=diaria&equipe=erp-protheus')
     await painel.esperarPronto()
-    for (const c of ['O2', 'O1'])
+    for (const c of ['O2', 'O1']) {
+      await painel.cartao(c).expandir()
+      await painel.esperarPronto()
       await expect(painel.cartao(c).raiz).toContainText(/Filtros|Equipe/)
+    }
   })
 })
 
@@ -385,6 +393,8 @@ test.describe('K-007 Tático', () => {
     await painel.ir('/tatico')
     const t7 = painel.cartao('T7')
     await t7.esperarPronto()
+    await t7.expandir()
+    await t7.esperarPronto()
     await expect(t7.raiz).toContainText(/frente/i)
     await expect(t7.raiz).toContainText('Granularidade: frente')
     await expect(t7.raiz).not.toContainText(/Granularidade: (story|projeto|demanda)/i)
@@ -395,6 +405,8 @@ test.describe('K-007 Tático', () => {
   }) => {
     await painel.ir('/tatico')
     const t9 = painel.cartao('T9')
+    await t9.esperarPronto()
+    await t9.expandir()
     await t9.esperarPronto()
     const txt = await t9.raiz.innerText()
     const cresc = [...txt.matchAll(/Escopo cresceu (\d+)%/g)].map((m) => Number(m[1]))
@@ -448,6 +460,8 @@ test.describe('K-024 Estratégico', () => {
     await painel.ir('/estrategico')
     const e2 = painel.cartao('E2')
     await e2.esperarPronto()
+    await e2.expandir()
+    await e2.esperarPronto()
     await expect(e2.raiz).toContainText(/Fora de objetivo/)
     await expect(e2.raiz).toContainText('Meta: ≥ 60% da evolução vinculada a objetivos declarados')
   })
@@ -455,6 +469,8 @@ test.describe('K-024 Estratégico', () => {
   test('EST-04 E3: "Sem resultado declarado" primeiro e contador k de n', async ({ painel }) => {
     await painel.ir('/estrategico')
     const e3 = painel.cartao('E3')
+    await e3.esperarPronto()
+    await e3.expandir()
     await e3.esperarPronto()
     const linhas = await e3.raiz.locator('tbody tr').allInnerTexts()
     const idxUlt = linhas.map((l) => l.includes('Sem resultado declarado')).lastIndexOf(true)
@@ -467,7 +483,11 @@ test.describe('K-024 Estratégico', () => {
   test('EST-05 filtro Sistema atua em E1 a E3; período padrão 12m', async ({ painel }) => {
     await painel.ir('/estrategico?sistema=fluig')
     await painel.esperarPronto()
-    for (const c of ['E1', 'E2', 'E3']) await expect(painel.cartao(c).raiz).toContainText(/Sistema/)
+    for (const c of ['E1', 'E2', 'E3']) {
+      await painel.cartao(c).expandir()
+      await painel.esperarPronto()
+      await expect(painel.cartao(c).raiz).toContainText(/Sistema/)
+    }
     await expect(page_periodo(painel)).toContainText(/12 meses/)
   })
 

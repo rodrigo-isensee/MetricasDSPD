@@ -55,7 +55,9 @@ async function abrir(page: Page, incompleto = true) {
 }
 
 test.describe('063: aviso de registro incompleto, 375 px (CA-9)', () => {
-  test.use({ viewport: { width: 375, height: 812 } })
+  // 44 px vale com ponteiro de toque (any-pointer: coarse), em qualquer largura; sem toque o alvo é de 24 px (K-074 F9a, MOB-CA-1 e 2).
+  // O celular tem toque, então o 375 px roda com toque, como mob-fundamentos-alvo-toque.spec.ts.
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true })
 
   test('faixa e lista abertas com título longo: sem rolagem horizontal e botão com 44 px', async ({
     page,

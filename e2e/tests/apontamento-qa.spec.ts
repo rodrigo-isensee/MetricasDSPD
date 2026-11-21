@@ -620,7 +620,9 @@ test.describe('o1: ordem neutra', () => {
 })
 
 test.describe('375 px (CA-8) e rolagem das tabelas por pessoa (R2-2: A-1 e A-2)', () => {
-  test.use({ viewport: { width: 375, height: 812 } })
+  // 44 px vale com ponteiro de toque (any-pointer: coarse), em qualquer largura; sem toque o alvo é de 24 px (K-074 F9a, MOB-CA-1 e 2).
+  // O celular tem toque, então o 375 px roda com toque, como mob-fundamentos-alvo-toque.spec.ts.
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true })
 
   test('CT-16: a página não rola na horizontal; só o mapa rola, com coluna Pessoa fixa', async ({
     page,
