@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
+import { MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
 import type {
   EstadoColeta,
   FiltrosFluxo,
@@ -313,6 +314,78 @@ describe('Visão geral, seções por fonte e conteúdo', () => {
     const comCriterio = blocosVisaoGeral(vg, [versao], () => CONTEXTO)
     expect(comCriterio.find((b) => b.id === 'VISAO_GERAL_sustentacao')!.criterios).toHaveLength(1)
     expect(comCriterio.find((b) => b.id === 'VISAO_GERAL_operacional')!.criterios).toEqual([])
+  })
+  it('parte sem dado real sai com o aviso e o motivo, nunca com número (nível, S1 e espera)', async () => {
+    const base: ResultadoVisaoGeral = await fonte.obter('VISAO_GERAL', {})
+    const vg: ResultadoVisaoGeral = {
+      ...base,
+      // O nível ausente em `niveis` (formato real) e o presente em `niveis` saem do mesmo jeito.
+      niveis: base.niveis.filter((n) => n.nivel !== 'estrategico'),
+      semDadoReal: [
+        { parte: 'estrategico', motivo: 'Sem fonte do Estratégico' },
+        { parte: 'tatico', motivo: 'Sem fonte do Tático' },
+        { parte: 'S1', motivo: MOTIVO_ESCALA_NAO_PROJETADA },
+        { parte: 'FL2', motivo: 'Espera sem fonte' },
+        { parte: 'SUST', motivo: 'Espera da Sustentação sem fonte' },
+      ],
+    }
+    const blocos = blocosVisaoGeral(vg, [], () => CONTEXTO)
+    const porId = (id: string) => blocos.find((b) => b.id === id)!
+    for (const id of [
+      'VISAO_GERAL_estrategico',
+      'VISAO_GERAL_tatico',
+      'VISAO_GERAL_S1',
+      'VISAO_GERAL_EI_FL2',
+      'VISAO_GERAL_EI_SUST',
+    ]) {
+      const b = porId(id)
+      expect(b.semDadoReal).toBeTruthy()
+      expect(b.tabela).toBeNull()
+      expect(b.base).toBe('')
+      expect(b.amostraInsuficiente).toEqual([])
+    }
+    expect(porId('VISAO_GERAL_estrategico').fonte).toBe('BusinessMap')
+    expect(porId('VISAO_GERAL_S1').fonte).toBe('Acelerato')
+    expect(porId('VISAO_GERAL_S1').titulo).toBe(
+      'Visão geral · Primeiro atendimento e restauração (S1)',
+    )
+    expect(porId('VISAO_GERAL_EI_SUST').fonte).toBe('Acelerato')
+    expect(porId('VISAO_GERAL_S1').semDadoReal).toBe(
+      'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.',
+    )
+    expect(porId('VISAO_GERAL_tatico').semDadoReal).toBe('Sem fonte do Tático')
+    // As partes com dado seguem como antes.
+    expect(porId('VISAO_GERAL_operacional').semDadoReal).toBeUndefined()
+    expect(porId('VISAO_GERAL_operacional').tabela).not.toBeNull()
+    expect(porId('VISAO_GERAL_sustentacao').semDadoReal).toBeUndefined()
+    expect(porId('VISAO_GERAL_EI_FL1').semDadoReal).toBeUndefined()
+  })
+  it('nível Sustentação sem dado real sai com aviso, sem número e com a fonte Acelerato', async () => {
+    const base: ResultadoVisaoGeral = await fonte.obter('VISAO_GERAL', {})
+    const vg: ResultadoVisaoGeral = {
+      ...base,
+      semDadoReal: [{ parte: 'sustentacao', motivo: 'Sem fonte da Sustentação' }],
+    }
+    const b = blocosVisaoGeral(vg, [], () => CONTEXTO).find(
+      (x) => x.id === 'VISAO_GERAL_sustentacao',
+    )!
+    expect(b.fonte).toBe('Acelerato')
+    expect(b.semDadoReal).toBe('Sem fonte da Sustentação')
+    expect(b.tabela).toBeNull()
+    expect(b.base).toBe('')
+    expect(b.amostraInsuficiente).toEqual([])
+  })
+  it('nível ou espera ausente do DTO e sem aviso não gera bloco', async () => {
+    const base: ResultadoVisaoGeral = await fonte.obter('VISAO_GERAL', {})
+    const vg: ResultadoVisaoGeral = {
+      ...base,
+      niveis: base.niveis.filter((n) => n.nivel !== 'tatico'),
+      esperaInvisivel: base.esperaInvisivel.filter((e) => e.nivel !== 'FL2'),
+    }
+    const ids = blocosVisaoGeral(vg, [], () => CONTEXTO).map((b) => b.id)
+    expect(ids).not.toContain('VISAO_GERAL_tatico')
+    expect(ids).not.toContain('VISAO_GERAL_EI_FL2')
+    expect(ids).toContain('VISAO_GERAL_operacional')
   })
   it('BusinessMap vem antes do Acelerato, em seções separadas; seção vazia não existe', () => {
     const b = (fonteB: 'BusinessMap' | 'Acelerato', id: string) =>

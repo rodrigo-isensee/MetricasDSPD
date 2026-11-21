@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { PREFERENCIAS_PADRAO } from '@metricas-dspd/contratos'
 import { usePreferenciasPainel } from '@/components/ui'
 import { BotaoMetricas } from './BotaoMetricas'
+import { DesfazerMostrarTodas, MostrarTodas } from './MostrarTodas'
 import type { FontePreferencias } from './fonte'
 import { ProvedorPainelPreferencias } from './ProvedorPainelPreferencias'
 import { ProvedorPreferencias, usePreferencias } from './ProvedorPreferencias'
@@ -38,6 +39,35 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     console.error = () => undefined
     expect(() => render(<Sem />)).toThrow('fora do ProvedorPreferencias')
     console.error = erro
+  })
+
+  it('leitura dos marcadores que falha vira mostrar e a fonte sem gravação de marcadores segue', async () => {
+    const u = userEvent.setup()
+    function Marcadores() {
+      const p = usePreferencias()
+      return (
+        <div>
+          <output data-testid="pronto">{String(p.pronto)}</output>
+          <output data-testid="marcadores">{p.marcadoresOcultas}</output>
+          <output data-testid="estado">{p.estadoSalvar}</output>
+          <button onClick={() => p.definirMarcadoresOcultas('esconder')}>esconder</button>
+        </div>
+      )
+    }
+    const f: FontePreferencias = {
+      ...fonteLocal(),
+      obterMarcadores: () => Promise.reject(new Error('ilegível')),
+    }
+    render(
+      <ProvedorPreferencias fonte={f}>
+        <Marcadores />
+      </ProvedorPreferencias>,
+    )
+    expect(await screen.findByText('true')).toBeInTheDocument()
+    expect(screen.getByTestId('marcadores')).toHaveTextContent('mostrar')
+    await u.click(screen.getByRole('button', { name: 'esconder' }))
+    expect(screen.getByTestId('marcadores')).toHaveTextContent('esconder')
+    expect(await screen.findByText('salvo')).toBeInTheDocument()
   })
 
   it('desmontar antes da leitura terminar não atualiza estado', async () => {
@@ -104,6 +134,16 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
 
   it('BotaoMetricas fora de um painel com preferências não desenha nada', () => {
     const { container } = render(<BotaoMetricas />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('Mostrar todas e o Desfazer fora de um painel com preferências não desenham nada', () => {
+    const { container } = render(
+      <>
+        <MostrarTodas />
+        <DesfazerMostrarTodas />
+      </>,
+    )
     expect(container).toBeEmptyDOMElement()
   })
 
@@ -247,5 +287,110 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     expect(ultimo).toEqual({ operacional: { ocultar: [] } })
     expect(screen.getByTestId('padrao-o5')).toHaveTextContent('false')
     expect(screen.getByTestId('oculto-o5')).toHaveTextContent('false')
+  })
+
+  it('K-074 F5 / review A1: depois do Restaurar padrão, mudar a visita ou a seção solta o Desfazer e o nomeia com os códigos da visita', async () => {
+    const u = userEvent.setup()
+    function Restaurar() {
+      const p = usePreferencias()
+      return (
+        <div>
+          <button onClick={() => p.definirNaVisita('operacional', ['o3'])}>ajustar-visita</button>
+          <button onClick={() => p.definirSecaoAberta('operacional', false)}>fechar-secao</button>
+          <button onClick={p.restaurarPadrao}>restaurar</button>
+          <output data-testid="desfazer">{String(p.podeDesfazerRestaurar)}</output>
+          <output data-testid="codigos">{p.codigosRestaurados.join(',')}</output>
+        </div>
+      )
+    }
+    render(
+      <MemoryRouter>
+        <ProvedorPreferencias fonte={fonteLocal()}>
+          <Restaurar />
+        </ProvedorPreferencias>
+      </MemoryRouter>,
+    )
+    await u.click(await screen.findByRole('button', { name: 'ajustar-visita' }))
+    await u.click(screen.getByRole('button', { name: 'restaurar' }))
+    expect(screen.getByTestId('desfazer')).toHaveTextContent('true')
+    expect(screen.getByTestId('codigos')).toHaveTextContent('O3')
+    await u.click(screen.getByRole('button', { name: 'ajustar-visita' }))
+    expect(screen.getByTestId('desfazer')).toHaveTextContent('false')
+    await u.click(screen.getByRole('button', { name: 'restaurar' }))
+    expect(screen.getByTestId('desfazer')).toHaveTextContent('true')
+    await u.click(screen.getByRole('button', { name: 'fechar-secao' }))
+    expect(screen.getByTestId('desfazer')).toHaveTextContent('false')
+  })
+
+  it('K-074 F5 / review A2: reafirmar o valor da seção não solta o Desfazer; mudar o valor solta', async () => {
+    const u = userEvent.setup()
+    function Secao() {
+      const p = usePreferencias()
+      return (
+        <div>
+          <button onClick={() => p.definirSecaoAberta('operacional', true)}>abrir-secao</button>
+          <button onClick={() => p.definirSecaoAberta('operacional', false)}>fechar-secao</button>
+          <button onClick={p.restaurarPadrao}>restaurar</button>
+          <output data-testid="desfazer">{String(p.podeDesfazerRestaurar)}</output>
+        </div>
+      )
+    }
+    render(
+      <MemoryRouter>
+        <ProvedorPreferencias fonte={fonteLocal()}>
+          <Secao />
+        </ProvedorPreferencias>
+      </MemoryRouter>,
+    )
+    await u.click(await screen.findByRole('button', { name: 'restaurar' }))
+    expect(screen.getByTestId('desfazer')).toHaveTextContent('true')
+    await u.click(screen.getByRole('button', { name: 'abrir-secao' }))
+    expect(screen.getByTestId('desfazer')).toHaveTextContent('true')
+    await u.click(screen.getByRole('button', { name: 'fechar-secao' }))
+    expect(screen.getByTestId('desfazer')).toHaveTextContent('false')
+  })
+
+  it('F5: Mostrar todas sem nada oculto e os Desfazer sem ação anterior não mudam nada; Mostrar todas depois de um ajuste só da visita o devolve no Desfazer', async () => {
+    const u = userEvent.setup()
+    function Guardas() {
+      const geral = usePreferencias()
+      const p = usePreferenciasPainel()
+      return (
+        <div>
+          <button onClick={() => p?.mostrarTodas()}>mostrar-todas</button>
+          <button onClick={() => p?.desfazerMostrarTodas()}>desfazer-mostrar-todas</button>
+          <button onClick={geral.desfazerRestaurarPadrao}>desfazer-restaurar</button>
+          <button onClick={() => p?.alternar('o3', false)}>caixa-o3</button>
+          <output data-testid="n">{p?.visiveis}</output>
+          <output data-testid="pode">{String(p?.podeDesfazerMostrarTodas)}</output>
+          <output data-testid="oculto-o3">{String(p?.estaOculto('o3'))}</output>
+        </div>
+      )
+    }
+    render(
+      <MemoryRouter>
+        <ProvedorPreferencias fonte={fonteLocal()}>
+          <ProvedorPainelPreferencias painel="operacional">
+            <Guardas />
+          </ProvedorPainelPreferencias>
+        </ProvedorPreferencias>
+      </MemoryRouter>,
+    )
+    await u.click(await screen.findByRole('button', { name: 'mostrar-todas' }))
+    expect(screen.getByTestId('pode')).toHaveTextContent('false')
+    await u.click(screen.getByRole('button', { name: 'desfazer-mostrar-todas' }))
+    await u.click(screen.getByRole('button', { name: 'desfazer-restaurar' }))
+    expect(screen.getByTestId('n')).toHaveTextContent('12')
+    expect(screen.getByTestId('anuncio-preferencias')).toBeEmptyDOMElement()
+    await u.click(screen.getByRole('button', { name: 'caixa-o3' }))
+    expect(screen.getByTestId('oculto-o3')).toHaveTextContent('true')
+    await u.click(screen.getByRole('button', { name: 'mostrar-todas' }))
+    expect(screen.getByTestId('oculto-o3')).toHaveTextContent('false')
+    expect(screen.getByTestId('pode')).toHaveTextContent('true')
+    await u.click(screen.getByRole('button', { name: 'desfazer-mostrar-todas' }))
+    expect(screen.getByTestId('oculto-o3')).toHaveTextContent('true')
+    expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
+      'Voltaram a ficar ocultas: O3.',
+    )
   })
 })

@@ -65,6 +65,17 @@ export class CartaoMetrica {
     await expect(this.carregando).toHaveCount(0)
   }
 
+  /**
+   * Cartão grande (O2, T7, T9, E2, E3, S1...) abre sempre recolhido, sem memória (P-110-41, ADR/UX 110-expandir):
+   * o corpo só existe expandido. Abre como a pessoa faz, pelo botão do cartão; cartão pequeno não precisa.
+   */
+  async expandir(): Promise<void> {
+    const botao = this.page.getByTestId(`recolher-${this.codigo}`)
+    await expect(botao, `botão Recolher/Expandir de ${this.codigo}`).toBeVisible()
+    if ((await botao.getAttribute('aria-expanded')) === 'false') await botao.click()
+    await expect(botao).toHaveAttribute('aria-expanded', 'true')
+  }
+
   /** "n de 20 itens mínimos" do estado de amostra insuficiente; `null` se o estado não aparece. */
   async amostraInsuficiente(): Promise<{ n: number; minimo: number } | null> {
     if (!(await this.insuficiente.isVisible())) return null

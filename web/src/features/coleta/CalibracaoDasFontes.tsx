@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import type { Dominio } from '@metricas-dspd/contratos'
 import { FaixaCalibracao, ProvedorCalibracao } from '@/components/ui/Calibracao'
+import { GrupoAvisos, type ItemAviso } from '@/components/ui/ContextoPainel'
 import { useEstadoColeta, useMetricasEmCalibracao } from '@/data'
 import { dominiosDaRota, NOME_FONTE, ROTA_DADOS, SIGLA_FONTE } from './fontes'
 
@@ -30,16 +31,40 @@ export function CalibracaoDasFontes({ children }: { children: ReactNode }) {
   )
 }
 
-/** Faixa de calibração de UMA fonte; some quando não há janela vigente. */
-export function FaixaCalibracaoFonte({ dominio }: { dominio: Dominio }) {
-  const { data } = useEstadoColeta(dominio)
-  if (!data || data.calibracao.length === 0) return null
+const resumoCalibracao = (dominio: Dominio) => `calibração do ${NOME_FONTE[dominio]}`
+
+/** O aviso de calibração de UMA fonte como item do grupo; `null` quando não há janela vigente. */
+function useAvisoCalibracao(dominio: Dominio): { item: ItemAviso | null; pendente: boolean } {
+  const { data, isPending } = useEstadoColeta(dominio)
+  if (!data || data.calibracao.length === 0) return { item: null, pendente: isPending }
+  const item: ItemAviso = {
+    id: `calibracao-${dominio}`,
+    resumo: resumoCalibracao(dominio),
+    conteudo: (
+      <FaixaCalibracao
+        fonte={NOME_FONTE[dominio]}
+        janelas={data.calibracao}
+        saibaMais={`${ROTA_DADOS}?fonte=${SIGLA_FONTE[dominio]}#calibracao`}
+        testid={`faixa-calibracao-${dominio}`}
+      />
+    ),
+  }
+  return { item, pendente: false }
+}
+
+/**
+ * Avisos de contexto das fontes do painel, agrupados em "N avisos sobre estes dados" (F7b). Cada fonte em
+ * calibração soma um aviso; as fontes nunca se misturam (um aviso por fonte, com o nome dela). Com uma só fonte em calibração a faixa aparece direto.
+ */
+export function AvisosDeContextoFontes({ dominios }: { dominios: readonly Dominio[] }) {
+  const bm = useAvisoCalibracao('businessmap')
+  const ac = useAvisoCalibracao('acelerato')
+  const usa = (d: Dominio) => dominios.includes(d)
+  const itens = [usa('businessmap') ? bm.item : null, usa('acelerato') ? ac.item : null].filter(
+    (i): i is ItemAviso => i !== null,
+  )
+  const carregando = (usa('businessmap') && bm.pendente) || (usa('acelerato') && ac.pendente)
   return (
-    <FaixaCalibracao
-      fonte={NOME_FONTE[dominio]}
-      janelas={data.calibracao}
-      saibaMais={`${ROTA_DADOS}?fonte=${SIGLA_FONTE[dominio]}#calibracao`}
-      testid={`faixa-calibracao-${dominio}`}
-    />
+    <GrupoAvisos itens={itens} carregando={carregando} reserva={dominios.map(resumoCalibracao)} />
   )
 }

@@ -12,7 +12,7 @@ import { ErroApi } from '../../data/http/ErroApi'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   AlternarTabela,
   AmostraInsuficiente,
@@ -165,6 +165,109 @@ describe('CabecalhoPainel', () => {
     }
   })
 
+  describe('MOB-CA-22 Compartilhar com navigator.share', () => {
+    const escrever = vi.fn().mockResolvedValue(undefined)
+    beforeEach(() => {
+      escrever.mockClear()
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: escrever },
+      })
+      window.history.pushState({}, '', '/operacional?equipe=fluig&mock=vazio')
+    })
+    afterEach(() => {
+      Reflect.deleteProperty(navigator, 'share')
+    })
+    const definirShare = (fn: unknown) =>
+      Object.defineProperty(navigator, 'share', { configurable: true, value: fn })
+    const mq = window.matchMedia
+    const definirToque = (toque: boolean) => {
+      window.matchMedia = ((q: string) => ({ matches: toque, media: q })) as typeof mq
+    }
+    beforeEach(() => definirToque(true))
+    afterEach(() => {
+      window.matchMedia = mq
+    })
+
+    it('abre a folha nativa com a URL sem mock, sem copiar nem avisar', async () => {
+      const share = vi.fn().mockResolvedValue(undefined)
+      definirShare(share)
+      render(<CabecalhoPainel {...props} />)
+      const botao = screen.getByRole('button', { name: 'Compartilhar' })
+      await userEvent.click(botao)
+      expect(share).toHaveBeenCalledWith(
+        expect.objectContaining({ url: 'http://localhost:3000/operacional?equipe=fluig' }),
+      )
+      expect(escrever).not.toHaveBeenCalled()
+      expect(screen.getByRole('status')).toHaveTextContent('')
+    })
+
+    it('cancelar a folha não mostra erro, aviso nem campo', async () => {
+      definirShare(vi.fn().mockRejectedValue(new DOMException('cancelado', 'AbortError')))
+      render(<CabecalhoPainel {...props} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Compartilhar' }))
+      expect(escrever).not.toHaveBeenCalled()
+      expect(screen.getByRole('status')).toHaveTextContent('')
+      expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull()
+      expect(screen.queryByRole('alert')).toBeNull()
+    })
+
+    it('com navigator.share mas sem toque (mouse), fica "Copiar link"', () => {
+      definirShare(vi.fn())
+      definirToque(false)
+      render(<CabecalhoPainel {...props} />)
+      expect(screen.queryByRole('button', { name: 'Compartilhar' })).toBeNull()
+      expect(screen.getByRole('button', { name: /Copiar link/ })).toBeInTheDocument()
+    })
+
+    it('folha rejeitada por erro que não é AbortError cai no Copiar link e mostra "Link copiado"', async () => {
+      const share = vi.fn().mockRejectedValue(new Error('falhou'))
+      definirShare(share)
+      render(<CabecalhoPainel {...props} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Compartilhar' }))
+      expect(share).toHaveBeenCalledTimes(1)
+      expect(escrever).toHaveBeenCalledWith('http://localhost:3000/operacional?equipe=fluig')
+      await waitFor(() =>
+        expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado'),
+      )
+      // O texto chega depois da região (K-455): o anúncio vem logo após o aviso do botão.
+      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link copiado.'))
+      expect(screen.getByRole('status')).toHaveClass('sr-only')
+    })
+
+    it('folha e clipboard falham: avisa, foca o campo selecionado e o Fechar o dispensa', async () => {
+      definirShare(vi.fn().mockRejectedValue(new Error('falhou')))
+      escrever.mockRejectedValueOnce(new Error('negado'))
+      render(<CabecalhoPainel {...props} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Compartilhar' }))
+      const campo = await screen.findByLabelText<HTMLInputElement>('Copie o endereço desta visão:')
+      expect(screen.getByText('Não foi possível copiar. Copie o endereço abaixo.')).toBeVisible()
+      await waitFor(() => expect(campo).toHaveFocus())
+      expect(campo.selectionStart).toBe(0)
+      expect(campo.selectionEnd).toBe(campo.value.length)
+      await userEvent.click(screen.getByRole('button', { name: 'Fechar' }))
+      expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull()
+    })
+
+    it('sem navigator.share, fica "Copiar link" e o botão mostra "Link copiado" por 5 s', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        render(<CabecalhoPainel {...props} />)
+        expect(screen.queryByRole('button', { name: 'Compartilhar' })).toBeNull()
+        await userEvent.click(screen.getByRole('button', { name: /Copiar link/ }))
+        await waitFor(() =>
+          expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado'),
+        )
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(5100)
+        })
+        expect(screen.getByTestId('copiar-link')).toHaveTextContent('Copiar link')
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+  })
+
   it('se a Clipboard API falhar, mostra o endereço selecionado num campo; copiar de novo limpa o campo', async () => {
     const escrever = vi.fn().mockRejectedValueOnce(new Error('negado')).mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', {
@@ -176,8 +279,88 @@ describe('CabecalhoPainel', () => {
     const campo = await screen.findByLabelText<HTMLInputElement>('Copie o endereço desta visão:')
     expect(campo).toHaveAttribute('readonly')
     await waitFor(() => expect(campo.selectionEnd).toBeGreaterThan(0))
+    expect(campo).toHaveFocus()
     await userEvent.click(screen.getByTestId('copiar-link'))
     await waitFor(() => expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull())
+  })
+
+  it('K-455: a região de status já existe vazia e recebe o texto da falha depois (anunciado)', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('negado')) },
+    })
+    render(<CabecalhoPainel {...props} />)
+    const regiao = screen.getByRole('status')
+    expect(regiao).toBeEmptyDOMElement()
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    await screen.findByLabelText('Copie o endereço desta visão:')
+    expect(screen.getByRole('status')).toBe(regiao)
+    expect(regiao).toHaveTextContent('Não foi possível copiar. Copie o endereço abaixo.')
+  })
+
+  it('K-455: ao Fechar o campo manual o foco volta ao botão de copiar (WCAG 2.4.3)', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('negado')) },
+    })
+    render(<CabecalhoPainel {...props} />)
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    const campo = await screen.findByLabelText('Copie o endereço desta visão:')
+    await waitFor(() => expect(campo).toHaveFocus())
+    await userEvent.click(screen.getByRole('button', { name: 'Fechar' }))
+    expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull()
+    expect(screen.getByTestId('copiar-link')).toHaveFocus()
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  it('K-455: se a cópia falha dentro dos 5 s de uma anterior, o "Link copiado" some', async () => {
+    const escrever = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValue(new Error('negado'))
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: escrever },
+    })
+    render(<CabecalhoPainel {...props} />)
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    await waitFor(() => expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado'))
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    await screen.findByLabelText('Copie o endereço desta visão:')
+    expect(screen.getByTestId('copiar-link')).not.toHaveTextContent('Link copiado')
+    expect(screen.getByRole('status')).toHaveTextContent('Não foi possível copiar.')
+  })
+
+  it('K-455: um segundo toque dentro dos 5 s reanuncia e reinicia o prazo', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+    })
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      render(<CabecalhoPainel {...props} />)
+      const regiao = screen.getByRole('status')
+      expect(regiao).toBeEmptyDOMElement()
+      await userEvent.click(screen.getByTestId('copiar-link'))
+      await waitFor(() => expect(regiao).toHaveTextContent('Link copiado.'))
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000)
+      })
+      expect(regiao).toHaveTextContent('Link copiado.')
+      await userEvent.click(screen.getByTestId('copiar-link'))
+      // O texto sai e volta: é isso que a leitura de tela anuncia de novo.
+      await waitFor(() => expect(regiao).toBeEmptyDOMElement())
+      await waitFor(() => expect(regiao).toHaveTextContent('Link copiado.'))
+      // 4 s depois do segundo toque (8 s do primeiro) o aviso segue: o prazo recomeçou.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000)
+      })
+      expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado')
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1200)
+      })
+      expect(screen.getByTestId('copiar-link')).toHaveTextContent('Copiar link')
+      expect(regiao).toBeEmptyDOMElement()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 
@@ -667,13 +850,15 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
     expect(estado).toHaveAttribute('role', 'status')
   })
 
-  it('atualizando: o painel anuncia e o cartão só esmaece se passar de 150 ms', async () => {
+  it('atualizando: o painel anuncia e a barra de atualização só aparece se passar de 150 ms, sem esmaecer o texto (K-450)', async () => {
     const { rerender } = montar({ atualizando: true })
     const cartao = screen.getByTestId('metrica-O3')
     expect(cartao).toHaveAttribute('data-estado', 'atualizando')
     expect(cartao).toHaveAttribute('aria-busy', 'true')
     expect(screen.getByTestId('anuncio-painel')).toHaveTextContent('Atualizando painel')
-    await waitFor(() => expect(cartao.querySelector('.opacity-80')).not.toBeNull())
+    await waitFor(() => expect(screen.getByTestId('atualizando-barra-O3')).toBeInTheDocument())
+    // O texto mantém a cor cheia: nada no cartão baixa a opacidade (contraste 4,5:1 enquanto atualiza).
+    expect(cartao.querySelector('.opacity-80')).toBeNull()
     rerender(
       <MemoryRouter>
         <ProvedorContextoPainel
@@ -696,7 +881,7 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
       </MemoryRouter>,
     )
     expect(screen.getByTestId('anuncio-painel')).toHaveTextContent('Painel atualizado')
-    expect(cartao.querySelector('.opacity-80')).toBeNull()
+    expect(screen.queryByTestId('atualizando-barra-O3')).toBeNull()
   })
 
   it('selo "Janela fixa" só quando o período difere da janela de percentis', () => {

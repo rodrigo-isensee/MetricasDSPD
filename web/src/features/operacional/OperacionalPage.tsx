@@ -9,7 +9,7 @@ import { PainelFluxo, PainelSustentacao } from '@/features/painel/PainelPagina'
 import { CartaoEIFL1 } from '@/features/espera-invisivel/components/CartaoEI'
 import { MaisMetricas } from '@/features/complementares/MaisMetricas'
 import { cartaoDeFluxo } from '@/features/complementares/registro'
-import { AtencaoDiaria, AtencaoSemanal } from './AtencaoFluxo'
+import { AtencaoDiaria, AtencaoSemanal, IndiceSemanal } from './AtencaoFluxo'
 import { CartaoBloqueados } from './components/CartaoBloqueados'
 import { CartaoO1 } from './components/CartaoO1'
 import { CartaoO2 } from './components/CartaoO2'
@@ -21,7 +21,7 @@ import { CartaoO10 } from './components/CartaoO10'
 import { CartaoO12 } from './components/CartaoO12'
 import { CartaoO15 } from './components/CartaoO15'
 import { CartaoO18 } from './components/CartaoO18'
-import { IndiceDeSecoes, SECAO_MAIS_METRICAS, type SecaoDoIndice } from './IndiceDeSecoes'
+import { SECAO_MAIS_METRICAS, type SecaoDoIndice } from './IndiceDeSecoes'
 import { VisaoResumo } from './resumo/VisaoResumo'
 import { ANUNCIO_DA_VISAO, carregarSustentacao, SeletorVisao } from './SeletorVisao'
 import { useVisaoOperacional } from './useVisaoOperacional'
@@ -78,7 +78,7 @@ function ConteudoFluxo({ filtros, visao }: { filtros: FiltrosFluxo; visao: 'diar
   return (
     <>
       <AtencaoSemanal filtros={filtros} />
-      <IndiceDeSecoes secoes={SECOES} />
+      <IndiceSemanal filtros={filtros} secoes={SECOES} />
       <SecaoPainel cartoes={['o3', 'o9']} id="tempo" titulo="Tempo">
         <CartaoO3 filtros={filtros} />
         <CartaoO9 filtros={filtros} />

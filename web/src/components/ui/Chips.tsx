@@ -11,7 +11,8 @@ export type GranularidadeDoCartao =
 
 export function ChipFonte({ fonte }: { fonte: FonteDoCartao }) {
   return (
-    <span className={base}>
+    // max-w-full + rounded-lg: a 320 px o texto longo quebra dentro do chip sem deformar o pill (UX A1, K-440).
+    <span className={clsx(base, 'max-w-full rounded-lg')}>
       Fonte: {fonte}
       {fonte === 'Pesquisa de percepção' && ' (não é Acelerato)'}
     </span>

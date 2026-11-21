@@ -1,7 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { CATALOGO_CARTOES } from '@metricas-dspd/contratos'
+import { CATALOGO_CARTOES, ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
 import {
   FILTROS_FLUXO,
   FILTROS_SUSTENTACAO,
@@ -85,16 +84,30 @@ describe('ramos dos componentes complementares', () => {
     }
   })
 
-  it('O14 mostra a linha "demais" quando existe', async () => {
+  it('O14 mostra as origens e o aviso de sem origem informada', async () => {
+    const nomes: string[] = []
     const fonte = new FonteAjustada({
       O14: (r: Qualquer) => {
-        r.porArea.demais = structuredClone(r.porArea.itens[0])
-        r.porArea.demais.nome = 'Demais'
+        r.porOrigem.semCampo = 3
+        for (const i of r.porOrigem.itens) nomes.push(i.nome)
       },
     })
     renderizarCartao(<CartaoO14 filtros={FILTROS_FLUXO} />, { fonte })
     const el = await screen.findByTestId('metrica-O14')
     await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
+    expect(
+      within(el).getByText(/3 demandas do período sem origem informada, fora do gráfico/),
+    ).toBeInTheDocument()
+    // O contrato garante só `itens`, sem agrupamento "demais", e nomes entre as 6 opções do campo
+    // (o mock traz 5 e o contrato prevê 6: o teste não fixa o número). O gráfico não desenha os
+    // rótulos no jsdom; a origem líder aparece na frase de leitura.
+    const rotulos: string[] = ORIGENS_DEMANDA_CAMPO49.map((o) => o.rotulo)
+    expect(nomes.length).toBeGreaterThan(0)
+    for (const nome of nomes) expect(rotulos).toContain(nome)
+    expect(within(el).getByTestId('leitura-O14')).toHaveTextContent(
+      `${nomes[0]} é a origem com mais entregas`,
+    )
+    expect(within(el).queryByText(/^Demais$/)).not.toBeInTheDocument()
   })
 
   it('Leia junto com id fora do catálogo do painel não desenha nada', async () => {
@@ -121,18 +134,6 @@ describe('ramos dos componentes complementares', () => {
     expect(a.container).toBeEmptyDOMElement()
   })
 
-  it('O14 troca de área para sistema', async () => {
-    const u = userEvent.setup()
-    renderizarCartao(<CartaoO14 filtros={FILTROS_FLUXO} />)
-    const el = await screen.findByTestId('metrica-O14')
-    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
-    await u.click(within(el).getByRole('tab', { name: 'Sistema' }))
-    expect(within(el).getByRole('tab', { name: 'Sistema' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
-  })
-
   it('T6 e E5 em granularidade diária escrevem dias', async () => {
     const aDia = (v: Qualquer) => {
       for (const c of v.classes ?? []) {
@@ -153,12 +154,57 @@ describe('ramos dos componentes complementares', () => {
   it('E4 sem registro de natureza conta zero', async () => {
     const fonte = new FonteAjustada({
       E4: (r: Qualquer) => {
-        for (const t of r.trimestres) t.iniciadosPorNatureza = []
+        for (const t of r.trimestres) {
+          t.iniciadosPorNatureza = []
+          t.iniciadosSemEntregaConcluida = 0
+        }
       },
     })
     renderizarCartao(<CartaoE4 filtros={FILTROS_FLUXO} />, { fonte })
     expect(await screen.findByTestId('natureza-E4')).toHaveTextContent(
-      '0 para manter e 0 para evoluir',
+      '0,0 projetos para manter e 0,0 para evoluir',
+    )
+    const sem = screen.getByTestId('sem-entrega-E4')
+    expect(sem).toHaveTextContent('Nenhum projeto iniciado está sem entrega concluída.')
+    expect(sem).not.toHaveTextContent('ficam fora')
+  })
+
+  it('E4 mostra o n fracionário com uma casa e a contagem sem entrega concluída à parte', async () => {
+    const fonte = new FonteAjustada({
+      E4: (r: Qualquer) => {
+        const [a, b] = r.trimestres
+        a.iniciadosPorNatureza = [
+          { natureza: 'Manter', n: 1.5 },
+          { natureza: 'Evoluir', n: 2.25 },
+        ]
+        a.iniciadosSemEntregaConcluida = 1
+        b.iniciadosPorNatureza = [
+          { natureza: 'Manter', n: 1 },
+          { natureza: 'Evoluir', n: 0.5 },
+        ]
+        b.iniciadosSemEntregaConcluida = 2
+      },
+    })
+    renderizarCartao(<CartaoE4 filtros={FILTROS_FLUXO} />, { fonte })
+    const natureza = await screen.findByTestId('natureza-E4')
+    expect(natureza).toHaveTextContent('2,5 projetos para manter e 2,8 para evoluir')
+    expect(natureza).toHaveTextContent('soma dos trimestres do gráfico')
+    expect(natureza).toHaveTextContent('por isso o número pode ter casa decimal')
+    expect(screen.getByTestId('sem-entrega-E4')).toHaveTextContent(
+      '3 projetos iniciados sem nenhuma entrega concluída: ficam fora da conta de manter e evoluir',
+    )
+  })
+
+  it('E4 com um projeto sem entrega concluída usa o singular', async () => {
+    const fonte = new FonteAjustada({
+      E4: (r: Qualquer) => {
+        for (const t of r.trimestres) delete t.iniciadosSemEntregaConcluida
+        r.trimestres[0].iniciadosSemEntregaConcluida = 1
+      },
+    })
+    renderizarCartao(<CartaoE4 filtros={FILTROS_FLUXO} />, { fonte })
+    expect(await screen.findByTestId('sem-entrega-E4')).toHaveTextContent(
+      '1 projeto iniciado sem nenhuma entrega concluída: fica fora da conta de manter e evoluir',
     )
   })
 

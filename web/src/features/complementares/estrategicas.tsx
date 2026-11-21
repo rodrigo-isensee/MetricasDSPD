@@ -1,7 +1,6 @@
-import { useState } from 'react'
 import type { FiltrosFluxo, ResultadoE6, ResultadoE7, ResultadoE8 } from '@metricas-dspd/contratos'
 import { Barras, Dispersao, type FormaPonto } from '@/components/charts'
-import { AmostraInsuficiente, Icone, SeletorLocal, TabelaDados } from '@/components/ui'
+import { AmostraInsuficiente, Icone, TabelaDados } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtData, fmtInteiro, fmtNumero, plural, semanasDoIntervalo } from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
@@ -21,10 +20,9 @@ const colunaE9 = (idade: number): number => (idade > 180 ? 3 : idade > 90 ? 2 : 
 const formaE9 = (idade: number): FormaPonto =>
   idade > 180 ? 'triangulo' : idade > 90 ? 'losango' : 'circulo'
 
-/** E9: projetos aprovados e ainda não iniciados. Retrato do dia; P85 de referência por tipo, um tipo por vez. */
+/** E9: projetos aprovados e ainda não iniciados. Retrato do dia; P85 de referência de um segmento só, com todos os projetos. */
 export function CartaoE9({ filtros }: P) {
   const q = useMetrica('E9', filtros)
-  const [tipo, setTipo] = useState<string | null>(null)
   const d = q.dados
   const projetos = d?.projetos ?? []
   const mais = projetos.reduce((m, p) => Math.max(m, p.idadeDiasUteis), 0)
@@ -45,40 +43,28 @@ export function CartaoE9({ filtros }: P) {
       }
     >
       {(r) => {
-        const tipos = [
-          ...new Set([...r.projetos.map((p) => p.tipo), ...r.referenciasP85.map((x) => x.tipo)]),
-        ].sort()
-        const atual =
-          tipos.find((t) => t === tipo) ??
-          tipos.find((t) => r.projetos.some((p) => p.tipo === t)) ??
-          tipos[0]
         const maisAntigosPrimeiro = [...r.projetos].sort(
           (a, b) => b.idadeDiasUteis - a.idadeDiasUteis,
         )
-        const doTipo = r.projetos.filter((p) => p.tipo === atual)
-        const ref = r.referenciasP85.find((x) => x.tipo === atual)?.referenciaP85
+        const ref = r.referenciaP85
         const referencias =
-          ref?.status === 'ok'
+          ref.status === 'ok'
             ? [
                 {
                   valor: ref.valor.p85,
-                  rotulo: `P85 do tempo antes do início dos projetos concluídos do tipo (E1): ${fmtNumero(ref.valor.p85, 0)} dias úteis`,
+                  rotulo: `P85 do tempo antes do início dos projetos concluídos (E1): ${fmtNumero(ref.valor.p85, 0)} dias úteis`,
                   traco: 'tracejado' as const,
                 },
               ]
             : []
         const grafico = (
           <div className="mt-3 flex flex-col gap-3">
-            <p className="text-sm text-texto-2" data-testid="e9-mostrando">
-              Mostrando {fmtInteiro(doTipo.length)} de {fmtInteiro(r.projetos.length)} projetos
-              (tipo {atual}). A tabela abaixo lista todos.
-            </p>
-            {doTipo.length > 0 && (
+            {r.projetos.length > 0 && (
               <Dispersao
-                descricao={`Idade em dias úteis dos ${fmtInteiro(doTipo.length)} projetos do tipo ${atual} (de ${fmtInteiro(r.projetos.length)} no total) aguardando início, por faixa de espera`}
+                descricao={`Idade em dias úteis dos ${fmtInteiro(r.projetos.length)} projetos aguardando início, por faixa de espera`}
                 eixoX={{ tipo: 'categorias', categorias: FAIXAS_E9 }}
                 rotuloY="Espera (dias úteis)"
-                pontos={doTipo.map((p) => ({
+                pontos={r.projetos.map((p) => ({
                   id: p.cardId,
                   x: colunaE9(p.idadeDiasUteis),
                   y: p.idadeDiasUteis,
@@ -94,38 +80,21 @@ export function CartaoE9({ filtros }: P) {
                 altura={260}
               />
             )}
-            {ref?.status === 'insuficiente' && (
+            {ref.status === 'insuficiente' && (
               <p
                 className="inline-flex items-center gap-1 rounded-md border border-borda bg-superficie-2 p-2 text-sm text-texto-2"
                 data-testid="e9-sem-referencia"
               >
                 <Icone nome="info" className="size-4" />
-                Sem referência: menos de 20 projetos concluídos ({atual}, {fmtInteiro(ref.n)} de
-                20). É esperado concluir poucos projetos.
+                Sem referência: menos de 20 projetos concluídos ({fmtInteiro(ref.n)} de 20). É
+                esperado concluir poucos projetos.
               </p>
             )}
           </div>
         )
         return (
           <div className="flex flex-col gap-3">
-            {atual && tipos.length > 1 ? (
-              <SeletorLocal
-                codigo="E9"
-                rotulo="Tipo de projeto"
-                valor={atual}
-                onChange={setTipo}
-                anuncio={`Tipo ${atual}: ${fmtInteiro(doTipo.length)} de ${fmtInteiro(r.projetos.length)} projetos.`}
-                itens={tipos.map((t) => ({
-                  valor: t,
-                  rotulo: t,
-                  contagem: r.projetos.filter((p) => p.tipo === t).length,
-                }))}
-              >
-                {grafico}
-              </SeletorLocal>
-            ) : (
-              grafico
-            )}
+            {grafico}
             <TabelaDados
               codigo="E9"
               legenda="Projetos aprovados e ainda não iniciados, do mais antigo para o mais novo"

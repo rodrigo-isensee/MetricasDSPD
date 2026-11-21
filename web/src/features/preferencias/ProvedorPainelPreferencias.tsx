@@ -50,6 +50,11 @@ export function ProvedorPainelPreferencias({
   const ocultos = useMemo(() => new Set(lista), [lista])
   const [anuncio, setAnuncio] = useState('')
   const [alvo, setAlvo] = useState<string | null>(null)
+  const [mostrouTodas, setMostrouTodas] = useState<{
+    visitaAntes: readonly CartaoId[] | null
+    codigos: readonly string[]
+    padrao: string
+  } | null>(null)
   const { hash } = useLocation()
   const foco = useRef<Foco | null>(null)
   const { definirNaVisita, definirSecaoAberta, definirSalvos } = prefs
@@ -62,9 +67,19 @@ export function ProvedorPainelPreferencias({
     focar(f)
   }, [ocultos])
 
+  // O Desfazer do "Mostrar todas" vale enquanto nada mais mudou: tudo visível e o mesmo padrão da pessoa.
+  const podeDesfazer =
+    mostrouTodas !== null && lista.length === 0 && mostrouTodas.padrao === salvos.join()
+
+  // Qualquer mudança de recorte por outro caminho solta o Desfazer (ele não volta se a pessoa
+  // retornar a "tudo visível") e, se ele estava na tela, o sumiço é anunciado.
   const definir = useCallback(
-    (prox: readonly CartaoId[]) => definirNaVisita(painel, prox),
-    [definirNaVisita, painel],
+    (prox: readonly CartaoId[]) => {
+      setMostrouTodas(null)
+      if (podeDesfazer) setAnuncio('O botão Desfazer saiu porque o recorte mudou.')
+      definirNaVisita(painel, prox)
+    },
+    [definirNaVisita, painel, podeDesfazer],
   )
 
   // "Ocultar" e "Mostrar" do marcador mudam só o id clicado: no padrão da pessoa (a partir de `salvos`)
@@ -74,6 +89,7 @@ export function ProvedorPainelPreferencias({
     (id: CartaoId, oculto: boolean) => {
       const com = (base: readonly CartaoId[]) =>
         oculto ? (base.includes(id) ? [...base] : [...base, id]) : base.filter((x) => x !== id)
+      setMostrouTodas(null)
       definirSalvos(painel, com(salvos))
       definirNaVisita(painel, divergeDoPadrao(lista, salvos) ? com(lista) : null)
     },
@@ -128,7 +144,9 @@ export function ProvedorPainelPreferencias({
           ? `${c.codigo} oculta.`
           : `${c.codigo} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
       setAnuncio(
-        `${resumo} Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.`,
+        prefs.marcadoresOcultas === 'esconder'
+          ? `${resumo} Fica assim nas próximas visitas. Use a faixa de métricas ocultas no topo do painel para voltar.`
+          : `${resumo} Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.`,
       )
       persistirId(id, true)
     }
@@ -144,6 +162,7 @@ export function ProvedorPainelPreferencias({
       painel,
       cartoes,
       ocultos,
+      marcadoresVisiveis: prefs.marcadoresOcultas !== 'esconder',
       visiveis: nucleo.filter((c) => !ocultos.has(c.id)).length,
       total,
       complementaresVisiveis: compl.filter((c) => !ocultos.has(c.id)).length,
@@ -161,8 +180,28 @@ export function ProvedorPainelPreferencias({
       mostrarNoLugar,
       mostrarVarios: (ids) => definir(lista.filter((x) => !ids.includes(x))),
       alternar: (id, visivel) => (visivel ? mostrar(id) : definir([...ocultos, id])),
-      mostrarTodas: () => definir([]),
-      usarMinhas: () => definirNaVisita(painel, null),
+      mostrarTodas: () => {
+        if (ocultos.size === 0) return
+        definir([])
+        // Depois do `definir`, que solta o snapshot anterior: este é o novo.
+        setMostrouTodas({
+          visitaAntes: divergeDoPadrao(lista, salvos) ? [...lista] : null,
+          codigos: cartoes.filter((c) => ocultos.has(c.id)).map((c) => c.codigo),
+          padrao: salvos.join(),
+        })
+      },
+      podeDesfazerMostrarTodas: podeDesfazer,
+      codigosDoMostrarTodas: mostrouTodas?.codigos ?? [],
+      desfazerMostrarTodas: () => {
+        if (!mostrouTodas) return
+        definirNaVisita(painel, mostrouTodas.visitaAntes)
+        setMostrouTodas(null)
+        setAnuncio(`Voltaram a ficar ocultas: ${mostrouTodas.codigos.join(', ')}.`)
+      },
+      usarMinhas: () => {
+        setMostrouTodas(null)
+        definirNaVisita(painel, null)
+      },
     }
   }, [
     painel,
@@ -177,6 +216,8 @@ export function ProvedorPainelPreferencias({
     prefs,
     alvo,
     irParaComplementar,
+    mostrouTodas,
+    podeDesfazer,
   ])
 
   return (

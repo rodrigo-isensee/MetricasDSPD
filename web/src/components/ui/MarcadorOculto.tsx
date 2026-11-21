@@ -40,7 +40,7 @@ export function MarcadorOculto({
         data-marcador-mostrar
         onClick={() => prefs?.mostrarNoLugar(id)}
         aria-label={`Mostrar ${codigo}: ${titulo}`}
-        className="alvo inline-flex items-center rounded text-acento underline [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+        className="alvo inline-flex items-center rounded text-acento underline"
       >
         Mostrar
       </button>

@@ -1,5 +1,5 @@
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
+import { MINIMO_AMOSTRA, MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 
 export type Alerta = ResultadoVisaoGeral['alertas'][number]
@@ -21,6 +21,24 @@ export const NOME_DO_NIVEL: Record<NivelId, string> = {
   estrategico: 'Estratégico',
   sustentacao: 'Sustentação',
 }
+
+/** Texto do link de cada cartão de nível (um só lugar: o cartão com dado e o sem dado real usam o mesmo). */
+export const ROTULO_LINK_NIVEL: Record<NivelId, string> = {
+  operacional: `Abrir ${NOME_DO_NIVEL.operacional}`,
+  tatico: `Abrir ${NOME_DO_NIVEL.tatico}`,
+  estrategico: `Abrir ${NOME_DO_NIVEL.estrategico}`,
+  sustentacao: 'Abrir Operacional · Sustentação',
+}
+
+/** Motivo técnico do servidor para a frase de quem usa o painel; fora do mapa, o texto do servidor segue como veio. */
+const FRASE_DO_MOTIVO: ReadonlyMap<string, string> = new Map([
+  [
+    MOTIVO_ESCALA_NAO_PROJETADA,
+    'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.',
+  ],
+])
+
+export const fraseDoMotivo = (motivo: string): string => FRASE_DO_MOTIVO.get(motivo) ?? motivo
 
 const kde = (v: number, d: number | null) =>
   d === null ? fmtInteiro(v) : `${fmtInteiro(v)} de ${fmtInteiro(d)}`

@@ -91,38 +91,24 @@ test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
       await expect(page.getByTestId(`metrica-${id}`).getByRole('table')).toBeVisible()
   })
 
-  test('ET-06 E9: seletor de tipo só por teclado (setas), com foco visível e conteúdo que acompanha a aba', async ({
+  test('ET-06 E9: uma referência P85 única, sem seletor de tipo e com todos os projetos na tabela', async ({
     page,
     painel,
   }) => {
     await abrir(page, painel)
     const e9 = page.getByTestId('metrica-E9')
-    const abas = e9.getByRole('tab')
-    expect(await abas.count(), 'o mock tem mais de um tipo de projeto').toBeGreaterThanOrEqual(2)
-    await e9.getByRole('tab', { selected: true }).focus()
-    const antes = await e9.getByTestId('e9-mostrando').innerText()
-    const regiao = e9.getByRole('status')
-    await expect(regiao).toHaveAttribute('aria-live', 'polite')
-    const anuncioAntes = await regiao.innerText()
-    expect(anuncioAntes, '011F-001: a região anuncia o tipo atual').toMatch(
-      /^Tipo .+: \d+ de \d+ projetos\.$/,
+    await expect(e9.getByRole('tablist')).toHaveCount(0)
+    await expect(e9.getByTestId('e9-mostrando')).toHaveCount(0)
+    const tabela = e9.getByRole('table')
+    await expect(tabela).toBeVisible()
+    // Todos os projetos na tabela: as linhas de dados (sem o cabeçalho) batem com o total da leitura.
+    const leitura = (await e9.getByTestId('leitura-E9').innerText()).match(
+      /^([\d.]+) projetos? aprovados? ainda não/,
     )
-    await page.keyboard.press('Home')
-    await expect(abas.first()).toBeFocused()
-    const contorno = await abas.first().evaluate((el) => {
-      const s = getComputedStyle(el)
-      return { estilo: s.outlineStyle, largura: parseFloat(s.outlineWidth), sombra: s.boxShadow }
-    })
-    expect(
-      (contorno.estilo !== 'none' && contorno.largura > 0) || contorno.sombra !== 'none',
-      JSON.stringify(contorno),
-    ).toBe(true)
-    await expect(abas.first()).toHaveAttribute('aria-selected', 'true')
-    await expect(e9.getByTestId('e9-mostrando')).not.toHaveText(antes)
-    await expect(
-      regiao,
-      '011F-001: a troca de tipo muda o texto da região aria-live',
-    ).not.toHaveText(anuncioAntes)
+    expect(leitura, 'a leitura do E9 traz o total de projetos').not.toBeNull()
+    const total = Number((leitura as RegExpMatchArray)[1]!.replace(/\./g, ''))
+    expect(total).toBeGreaterThan(0)
+    await expect(tabela.locator('tbody').getByRole('row')).toHaveCount(total)
   })
 
   test('ET-07 axe AA com a seção aberta e sem erros de console', async ({

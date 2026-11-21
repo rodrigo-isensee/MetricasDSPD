@@ -123,6 +123,8 @@ test('AVI-01/02/03 aviso de dados fictícios e rodapé em todas as rotas e estad
 })
 
 test('A11Y-14 tema: escolha persiste, aplica data-theme e não pisca', async ({ painel, page }) => {
+  // O seletor fica no cabeçalho a partir de 1360 px; abaixo disso mora na gaveta (MOB-CA-9, F10a).
+  await page.setViewportSize({ width: 1440, height: 800 })
   await painel.ir('/operacional?cadencia=diaria')
   await page.getByTestId('seletor-tema').selectOption('escuro')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')

@@ -69,32 +69,55 @@ describe('perfil /preferencias', () => {
     expect(guardado().paineis.operacional?.ocultar).toEqual([])
   })
 
-  it('"Aplicar sugestão do meu papel" só marca caixas e não grava o papel', async () => {
-    const u = userEvent.setup()
+  it('K-074 F5 / U4: não há "Aplicar sugestão do meu papel"; todos veem tudo e o padrão é tudo visível', async () => {
     renderizarApp('/preferencias')
     await screen.findByTestId('grupo-operacional')
-    await u.click(screen.getByRole('button', { name: 'Aplicar sugestão do papel Gerente' }))
+    expect(screen.queryByRole('button', { name: /sugestão|papel/i })).not.toBeInTheDocument()
+    expect(screen.queryByText(/sugestão do meu papel/i)).not.toBeInTheDocument()
+    for (const c of screen.getAllByRole('checkbox')) expect(c).toBeChecked()
+    expect(guardado()).toBeNull()
+  })
+
+  it('K-074 F5 / U4: "Restaurar padrão" tem Desfazer persistente, sem prazo, que nomeia o que volta a ficar oculto', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    guardar({ operacional: ['o9'], tatico: ['t5'] })
+    renderizarApp('/preferencias')
+    await screen.findByTestId('grupo-operacional')
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
+    expect(await screen.findByRole('dialog', { name: 'Restaurar o padrão?' })).toHaveTextContent(
+      'Você pode desfazer logo depois, sem prazo',
+    )
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    expect(guardado().paineis).toEqual({})
+    const desfazer = await screen.findByRole('button', {
+      name: 'Desfazer: voltar a ocultar O9, T5',
+    })
+    await waitFor(() => expect(desfazer).toHaveFocus())
+    await act(() => vi.advanceTimersByTimeAsync(60_000))
+    expect(desfazer).toBeInTheDocument()
+    await u.click(desfazer)
+    expect(guardado().paineis).toEqual({
+      operacional: { ocultar: ['o9'] },
+      tatico: { ocultar: ['t5'] },
+    })
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-      '0 de 12 do núcleo e 0 de 15 complementares visíveis',
+      '11 de 12 do núcleo e 15 de 15 complementares visíveis',
     )
-    expect(screen.getByTestId('contador-tatico')).toHaveTextContent(
-      '8 de 8 do núcleo e 8 de 8 complementares visíveis',
-    )
-    expect(screen.getByTestId('contador-estrategico')).toHaveTextContent(
-      '4 de 4 do núcleo e 6 de 6 complementares visíveis',
-    )
-    expect(screen.getByTestId('contador-sustentacao')).toHaveTextContent(
-      '0 de 8 do núcleo e 0 de 6 complementares visíveis',
-    )
-    expect(JSON.stringify(guardado())).not.toMatch(/gerente|papel/i)
-    await u.click(screen.getByRole('button', { name: 'Aplicar sugestão do papel Time' }))
-    expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
-      '12 de 12 do núcleo e 15 de 15 complementares visíveis',
-    )
-    await u.click(screen.getByRole('button', { name: 'Aplicar sugestão do papel Coordenador' }))
-    expect(screen.getByTestId('contador-tatico')).toHaveTextContent(
-      '8 de 8 do núcleo e 8 de 8 complementares visíveis',
-    )
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
+  })
+
+  it('K-074 F5 / U4: mudar uma caixa depois do "Restaurar padrão" tira o Desfazer (ele apagaria a mudança)', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/preferencias')
+    await screen.findByTestId('grupo-operacional')
+    await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    await screen.findByRole('button', { name: /Desfazer/ })
+    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
   })
 
   it('"Restaurar padrão" pede confirmação nomeando as métricas; cancelar não muda nada', async () => {
@@ -249,9 +272,20 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     )
     const dlg = await screen.findByRole('dialog')
     await u.click(within(dlg).getByRole('button', { name: 'Mostrar todas' }))
+    const conf = await screen.findByRole('dialog', { name: 'Mostrar todas as métricas?' })
+    expect(conf).toHaveTextContent('A métrica oculta (O9) passa a aparecer nesta visita.')
+    await u.click(within(conf).getByRole('button', { name: 'Mostrar' }))
     expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
       'Métricas: 12 de 12 (+15 complementares)',
     )
+    const desfazer = within(dlg).getByRole('button', { name: 'Desfazer: voltar a ocultar O9' })
+    await waitFor(() => expect(desfazer).toHaveFocus())
+    await u.click(desfazer)
+    expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
+      'Métricas: 11 de 12 (+15 complementares)',
+    )
+    await u.click(within(dlg).getByRole('button', { name: 'Mostrar todas' }))
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
     await u.click(within(dlg).getByRole('button', { name: 'Usar minhas preferências' }))
     expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
       'Métricas: 11 de 12 (+15 complementares)',
@@ -330,11 +364,9 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     const marcador = screen.getByTestId('marcador-oculta-O3')
     const mostrar = within(marcador).getByRole('button', { name: /Mostrar O3/ })
     expect(mostrar).toHaveFocus()
-    // CA-9: o Mostrar do marcador também leva 44 px com ponteiro grosseiro.
-    expect(mostrar).toHaveClass(
-      '[@media(any-pointer:coarse)]:min-h-11',
-      '[@media(any-pointer:coarse)]:min-w-11',
-    )
+    // CA-9: o Mostrar do marcador também leva 44 px com ponteiro grosseiro, pela classe `alvo` (K-477: as classes
+    // soltas de min-h-11 e min-w-11 não tinham efeito, o `.alvo` sem camada já vencia).
+    expect(mostrar).toHaveClass('alvo')
     await u.click(mostrar)
     const cartao = await screen.findByTestId('metrica-O3')
     expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus()
@@ -400,6 +432,14 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     const faixa = await screen.findByTestId('faixa-ocultas')
     expect(faixa).toHaveTextContent('2 métricas ocultas: O3, O9')
     await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
+    const conf = await screen.findByRole('dialog', { name: 'Mostrar todas as métricas?' })
+    expect(conf).toHaveTextContent('As 2 métricas ocultas (O3, O9) passam a aparecer nesta visita.')
+    expect(conf).toHaveTextContent('Seu padrão salvo não muda')
+    // Cancelar não muda nada.
+    await u.click(within(conf).getByRole('button', { name: 'Cancelar' }))
+    expect(screen.getByTestId('faixa-ocultas')).toBeInTheDocument()
+    await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
     expect(screen.queryByTestId('faixa-ocultas')).not.toBeInTheDocument()
     expect(await screen.findByTestId('metrica-O9')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Métricas: 12 de 12 (+15 complementares)' }))
@@ -506,7 +546,7 @@ describe('painel: o que nunca é recortado', () => {
     ).toBeInTheDocument()
     const ir = screen.getByRole('navigation', { name: 'Ir para' })
     expect(within(ir).queryByRole('link', { name: 'Backlog' })).not.toBeInTheDocument()
-    expect(within(ir).getByRole('link', { name: 'Tempo' })).toBeInTheDocument()
+    expect(within(ir).getByRole('link', { name: /^Tempo/ })).toBeInTheDocument()
     await u.click(within(secao).getByRole('button', { name: 'Mostrar métricas da seção' }))
     expect(await screen.findByTestId('metrica-O10')).toBeInTheDocument()
     expect(await screen.findByTestId('metrica-O7')).toBeInTheDocument()
@@ -534,6 +574,7 @@ describe('painel: o que nunca é recortado', () => {
     ).toBeInTheDocument()
     expect(screen.queryByTestId('secao-oculta')).not.toBeInTheDocument()
     await u.click(within(vazio).getByRole('button', { name: 'Mostrar todas' }))
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
     expect(await screen.findByTestId('metrica-O3')).toBeInTheDocument()
   })
 
@@ -639,5 +680,209 @@ describe('outras telas', () => {
     const horas = screen.getByText('Horas úteis', { selector: 'dt' }).parentElement
     expect(dias).toHaveTextContent('1 dia útil = 8 h')
     expect(horas).toHaveTextContent('1 dia útil = 8 h 48 min')
+  })
+})
+
+describe('K-074 F5 / U4: "Mostrar todas" com Desfazer sem prazo', () => {
+  it('na faixa: confirma, o foco vai ao Desfazer persistente (60 s depois segue lá) e ele devolve o recorte de antes', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const u = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    guardar({ operacional: ['o9', 'o3'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
+    const desfazer = await screen.findByRole('button', {
+      name: 'Desfazer: voltar a ocultar O3, O9',
+    })
+    await waitFor(() => expect(desfazer).toHaveFocus())
+    await act(() => vi.advanceTimersByTimeAsync(60_000))
+    expect(desfazer).toBeInTheDocument()
+    expect(guardado().paineis.operacional?.ocultar).toEqual(['o9', 'o3'])
+    await u.click(desfazer)
+    expect(await screen.findByTestId('faixa-ocultas')).toHaveTextContent('2 métricas ocultas')
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
+  })
+
+  it('o Desfazer some quando outro caminho muda o recorte', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
+    await screen.findByRole('button', { name: /Desfazer/ })
+    await u.click(await screen.findByRole('button', { name: 'Ocultar esta métrica O3' }))
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
+  })
+})
+
+describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
+  it('o texto do Desfazer nomeia até 3 códigos e resume o resto', async () => {
+    const { rotuloDesfazer } = await import('./rotuloDesfazer')
+    expect(rotuloDesfazer(['O1', 'O2', 'O3'])).toBe('Desfazer: voltar a ocultar O1, O2, O3')
+    expect(rotuloDesfazer(['O1', 'O2', 'O3', 'O4', 'O5'])).toBe(
+      'Desfazer: voltar a ocultar O1, O2, O3 e mais 2',
+    )
+  })
+
+  it('"Restaurar padrão": desfazer devolve o foco ao gatilho e anuncia o que voltou a ficar oculto', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'], tatico: ['t5'] })
+    renderizarApp('/preferencias')
+    await screen.findByTestId('grupo-operacional')
+    await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    await u.click(await screen.findByRole('button', { name: /Desfazer/ }))
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Restaurar padrão' })).toHaveFocus(),
+    )
+    expect(screen.getByText('Voltaram a ficar ocultas: O9, T5.')).toBeInTheDocument()
+  })
+
+  it('"Restaurar padrão": o novo Restaurar anuncia que o Desfazer segue na tela e o sumiço por edição é anunciado', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/preferencias')
+    await screen.findByTestId('grupo-operacional')
+    await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    await u.click(await screen.findByRole('button', { name: /Desfazer/ }))
+    expect(screen.getByText('Voltaram a ficar ocultas: O9.')).toBeInTheDocument()
+    // O Desfazer voltou o O9 a oculto; restaurar de novo troca o anúncio velho pelo do novo Restaurar.
+    await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    await screen.findByRole('button', { name: /Desfazer/ })
+    expect(
+      screen.getByText('Padrão restaurado. O botão Desfazer segue nesta tela.'),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Voltaram a ficar ocultas: O9.')).not.toBeInTheDocument()
+    // Edição solta o Desfazer: o sumiço é anunciado.
+    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
+    expect(
+      screen.getByText('O botão Desfazer saiu porque você mudou suas preferências.'),
+    ).toBeInTheDocument()
+  })
+
+  it('entrar em /preferencias, ou editar sem Desfazer na tela, não anuncia o sumiço do Desfazer', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/preferencias')
+    await screen.findByTestId('grupo-operacional')
+    expect(screen.queryByText(/O botão Desfazer saiu/)).not.toBeInTheDocument()
+    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    expect(screen.queryByText(/O botão Desfazer saiu/)).not.toBeInTheDocument()
+  })
+
+  it('"Restaurar padrão" desabilitado explica por quê', async () => {
+    renderizarApp('/preferencias')
+    await screen.findByTestId('grupo-operacional')
+    expect(screen.getByRole('button', { name: 'Restaurar padrão' })).toHaveAccessibleDescription(
+      'Nada oculto no seu padrão.',
+    )
+  })
+
+  it('"Mostrar todas": desfazer devolve o foco ao "Mostrar todas" e anuncia; sair por outro caminho anuncia o sumiço e não volta', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
+    await u.click(await screen.findByRole('button', { name: /Desfazer/ }))
+    const anuncio = screen.getByTestId('anuncio-preferencias')
+    expect(anuncio).toHaveTextContent('Voltaram a ficar ocultas: O9.')
+    await waitFor(() =>
+      expect(
+        within(screen.getByTestId('faixa-ocultas')).getByRole('button', { name: 'Mostrar todas' }),
+      ).toHaveFocus(),
+    )
+    // Outro caminho (Mostrar no lugar do marcador não cabe aqui: usa a folha) solta o Desfazer.
+    await u.click(
+      within(screen.getByTestId('faixa-ocultas')).getByRole('button', { name: 'Mostrar todas' }),
+    )
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
+    await screen.findByRole('button', { name: /Desfazer/ })
+    await u.click(await screen.findByRole('button', { name: 'Ocultar esta métrica O3' }))
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
+  })
+
+  it('o Desfazer do "Mostrar todas" sai com anúncio quando o recorte muda pela folha', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
+    await screen.findByRole('button', { name: /Desfazer/ })
+    await u.click(screen.getByRole('button', { name: /^Métricas: 12 de 12/ }))
+    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
+      'O botão Desfazer saiu porque o recorte mudou.',
+    )
+    expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
+  })
+})
+
+describe('K-445 marcadores de métricas ocultas (U2)', () => {
+  it('padrão mostrar: sem nada salvo, a opção vem em Mostrar e o painel desenha o marcador', async () => {
+    guardar({ operacional: ['o3'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    expect(await screen.findByTestId('marcador-oculta-O3')).toBeInTheDocument()
+    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
+  })
+
+  it('esconder: a pessoa escolhe em Preferências, grava e os marcadores somem; a faixa segue contando', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o3'] })
+    const { unmount } = renderizarApp('/preferencias')
+    const mostrar = await screen.findByRole('radio', { name: 'Mostrar' })
+    expect(mostrar).toBeChecked()
+    await u.click(screen.getByRole('radio', { name: 'Esconder' }))
+    expect(screen.getByRole('radio', { name: 'Esconder' })).toBeChecked()
+    expect(window.localStorage.getItem('metricas-dspd:marcadores-ocultas:v1')).toBe('esconder')
+    // A escolha não mexe nas métricas ocultas do perfil.
+    expect(guardado().paineis.operacional?.ocultar).toEqual(['o3'])
+    unmount()
+
+    renderizarApp('/operacional?cadencia=semanal')
+    expect(await screen.findByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
+    expect(screen.queryByTestId('marcador-oculta-O3')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('metrica-O3')).not.toBeInTheDocument()
+    // A faixa continua sendo o caminho de volta.
+    await u.click(
+      within(screen.getByTestId('faixa-ocultas')).getByRole('button', { name: 'Mostrar todas' }),
+    )
+    await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
+    expect(await screen.findByTestId('metrica-O3')).toBeInTheDocument()
+  })
+
+  it('esconder: ocultar no cartão não deixa marcador e o anúncio aponta a faixa', async () => {
+    const u = userEvent.setup()
+    window.localStorage.setItem('metricas-dspd:marcadores-ocultas:v1', 'esconder')
+    renderizarApp('/operacional?cadencia=semanal')
+    await u.click(await screen.findByRole('button', { name: 'Ocultar esta métrica O3' }))
+    expect(screen.queryByTestId('marcador-oculta-O3')).not.toBeInTheDocument()
+    expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
+      'Use a faixa de métricas ocultas no topo do painel para voltar.',
+    )
+    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
+  })
+
+  it('valor guardado desconhecido ou falha de gravação: mostra e avisa', async () => {
+    const u = userEvent.setup()
+    window.localStorage.setItem('metricas-dspd:marcadores-ocultas:v1', 'lixo')
+    guardar({ operacional: ['o3'] })
+    const f: FontePreferencias = {
+      origem: 'navegador',
+      obter: () => Promise.resolve(PREFERENCIAS_PADRAO),
+      salvar: () => Promise.resolve(),
+      obterMarcadores: () => Promise.resolve('mostrar'),
+      salvarMarcadores: () => Promise.reject(new Error('cota')),
+    }
+    renderizarApp('/preferencias', fonteDeTeste, f)
+    await u.click(await screen.findByRole('radio', { name: 'Esconder' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível salvar')
+    expect(screen.getByRole('radio', { name: 'Esconder' })).toBeChecked()
   })
 })

@@ -78,7 +78,15 @@ for (const tela of TELAS) {
       }) => {
         await preparar(page, tema)
         await page.goto('/preferencias')
-        await page.getByRole('button', { name: 'Aplicar sugestão do papel Gerente' }).click()
+        // Sem sugestão por papel (K-074 F5): o painel todo oculto vem de desmarcar as caixas do Operacional.
+        const grupo = page.getByTestId('grupo-operacional')
+        // A página mostra o esqueleto até carregar: sem esperar o grupo, `count()` volta 0 e nada é desmarcado.
+        await expect(grupo).toBeVisible()
+        const caixas = grupo.getByRole('checkbox')
+        for (let i = (await caixas.count()) - 1; i >= 0; i--) await caixas.nth(i).uncheck()
+        await expect(
+          page.getByRole('status').filter({ hasText: 'Salvo neste navegador' }),
+        ).toBeVisible()
         await page.goto('/operacional?cadencia=diaria')
         await expect(page.getByTestId('painel-oculto-vazio')).toBeVisible()
         await expect(page.getByTestId('faixa-atencao')).toBeVisible()
@@ -216,5 +224,33 @@ test.describe('fluxos', () => {
     await expect(page.getByTestId('botao-metricas')).toHaveText(/Métricas: 11 de 12/)
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('botao-metricas')).toBeFocused()
+  })
+
+  test('PREF-16 (K-445 U2) Esconder marcadores nas Preferências: o marcador some do painel e a faixa do topo segue contando', async ({
+    page,
+  }) => {
+    await page.goto('/operacional?cadencia=semanal')
+    await page.getByRole('button', { name: 'Ocultar esta métrica O3' }).click()
+    await expect(page.getByTestId('marcador-oculta-O3')).toBeVisible()
+
+    await page.goto('/preferencias')
+    await expect(page.getByRole('radio', { name: 'Mostrar' })).toBeChecked()
+    await page.getByRole('radio', { name: 'Esconder' }).click()
+    await expect(page.getByText('Salvo neste navegador')).toBeVisible()
+
+    await page.goto('/operacional?cadencia=semanal')
+    await expect(page.getByTestId('faixa-ocultas')).toContainText('1 métrica oculta: O3')
+    await expect(page.getByTestId('marcador-oculta-O3')).toHaveCount(0)
+    await expect(page.getByTestId('metrica-O3')).toHaveCount(0)
+
+    // Persistência: depois de recarregar, a escolha e a contagem continuam.
+    await page.reload()
+    await expect(page.getByTestId('faixa-ocultas')).toContainText('1 métrica oculta: O3')
+    await expect(page.getByTestId('marcador-oculta-O3')).toHaveCount(0)
+
+    await page.goto('/preferencias')
+    await page.getByRole('radio', { name: 'Mostrar' }).click()
+    await page.goto('/operacional?cadencia=semanal')
+    await expect(page.getByTestId('marcador-oculta-O3')).toBeVisible()
   })
 })

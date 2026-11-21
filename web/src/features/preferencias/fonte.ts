@@ -1,28 +1,34 @@
 import {
   CARTOES_RETIRADOS,
   CHAVE_PREFERENCIAS,
-  PAINEIS_COM_CARTOES,
-  PAINEIS_DO_PAPEL,
   PREFERENCIAS_PADRAO,
   cartoesDoPainel,
   preferenciasMetricasSchema,
   type CartaoId,
-  type Papel,
   type PainelComCartoes,
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
 
+/** Marcadores das métricas ocultas nos painéis: a pessoa os mostra (padrão) ou os esconde (K-445, U2). */
+export type MarcadoresOcultas = 'mostrar' | 'esconder'
+
+/** Chave própria: o perfil versionado do contrato (`CHAVE_PREFERENCIAS`) descarta campo que não conhece. */
+export const CHAVE_MARCADORES = 'metricas-dspd:marcadores-ocultas:v1'
+
 /**
  * Porta das preferências de métricas. Hoje: `LocalStoragePreferencias` (sem login). Com o SSO entra
  * uma implementação HTTP (`GET`/`PUT /me/preferencias-metricas`, sem parâmetro de usuário) e a tela
- * não muda; o diálogo de primeiro login ("Usar estas preferências" / "Começar do padrão do meu papel",
- * CA-14) usa `origem` e fica para essa entrega.
+ * não muda; o diálogo de primeiro login ("Usar estas preferências", CA-14) usa `origem` e fica para
+ * essa entrega. Não há padrão por papel: todos veem tudo.
  */
 export interface FontePreferencias {
   readonly origem: 'navegador' | 'conta'
   /** Ausente ou inválido vira o padrão (tudo visível): preferência corrompida nunca quebra o painel. */
   obter(): Promise<PreferenciasMetricas>
   salvar(p: PreferenciasMetricas): Promise<void>
+  /** Valor ausente, ilegível ou desconhecido vira `mostrar`: quem já tem preferência salva não muda. */
+  obterMarcadores?(): Promise<MarcadoresOcultas>
+  salvarMarcadores?(m: MarcadoresOcultas): Promise<void>
 }
 
 /** Rejeição de `salvar` quando o perfil guardado vem de versão mais nova (A6): a tela mostra aviso próprio. */
@@ -64,6 +70,25 @@ export class LocalStoragePreferencias implements FontePreferencias {
     })
   }
 
+  obterMarcadores(): Promise<MarcadoresOcultas> {
+    return new Promise((resolver) => {
+      try {
+        resolver(
+          this.armazenamento.getItem(CHAVE_MARCADORES) === 'esconder' ? 'esconder' : 'mostrar',
+        )
+      } catch {
+        resolver('mostrar')
+      }
+    })
+  }
+
+  salvarMarcadores(m: MarcadoresOcultas): Promise<void> {
+    return new Promise((resolver) => {
+      this.armazenamento.setItem(CHAVE_MARCADORES, m)
+      resolver()
+    })
+  }
+
   /**
    * Falha de gravação (cota cheia, armazenamento bloqueado) rejeita: a tela mantém a escolha e avisa. Perfil guardado
    * com `versao` maior que 1 (de uma versão futura do sistema) nunca é sobrescrito: rejeita sem gravar (A6).
@@ -89,14 +114,4 @@ export function ocultosValidos(
   const validos = new Set(cartoesDoPainel(painel).map((c) => c.id))
   const mapeados = (ids ?? []).map((id) => (id in retirados ? retirados[id] : id))
   return [...new Set(mapeados)].filter((id): id is CartaoId => !!id && validos.has(id))
-}
-
-/** Sugestão do papel: só marca caixas (esconde os painéis fora do conjunto); o papel não é gravado (CA-3). */
-export function ocultosDaSugestao(papel: Papel): Record<PainelComCartoes, CartaoId[]> {
-  return Object.fromEntries(
-    PAINEIS_COM_CARTOES.map((p) => [
-      p,
-      PAINEIS_DO_PAPEL[papel].includes(p) ? [] : cartoesDoPainel(p).map((c) => c.id),
-    ]),
-  ) as Record<PainelComCartoes, CartaoId[]>
 }

@@ -5,6 +5,9 @@ const nf = (casas: number) =>
 
 export const fmtNumero = (n: number, casas = 1): string => nf(casas).format(n)
 export const fmtInteiro = (n: number): string => nf(0).format(n)
+/** Sempre uma casa decimal (2,0; 2,5), para quantidades fracionárias como o n do E4. */
+export const fmtUmaCasa = (n: number): string =>
+  new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n)
 export const fmtPct = (n: number, casas = 0): string => `${nf(casas).format(n)}%`
 
 export function plural(n: number, singular: string, pluralTxt: string): string {

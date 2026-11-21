@@ -14,6 +14,7 @@ import {
 import { textoSeloFrescor, type FonteDoCartao, type TextoNota } from '@/components/ui'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { ROTULO_FILTRO, ROTULO_PERIODO } from '@/features/filtros/paineis'
+import { fraseDoMotivo } from '@/features/visao-geral/textos'
 import { aplicaveisDe } from '@/features/painel/propsCartao'
 import { fmtData, fmtDataHora, fmtInteiro, fmtNumero, textoJanela } from '@/lib/formatar'
 
@@ -460,6 +461,15 @@ const NOME_NIVEL: Record<'operacional' | 'tatico' | 'estrategico' | 'sustentacao
   sustentacao: 'Sustentação',
 }
 
+const ORDEM_NIVEL = ['operacional', 'tatico', 'estrategico', 'sustentacao'] as const
+const ORDEM_ESPERA = ['FL1', 'FL2', 'FL3', 'SUST'] as const
+const FONTE_DO_NIVEL: Record<(typeof ORDEM_NIVEL)[number], FonteExportacao> = {
+  operacional: 'BusinessMap',
+  tatico: 'BusinessMap',
+  estrategico: 'BusinessMap',
+  sustentacao: 'Acelerato',
+}
+
 export const NOTA_VISAO_GERAL =
   'Resumo dos painéis com os indicadores principais de cada nível. Cada indicador segue a regra da sua métrica; abaixo de 20 itens a estatística não é publicada.'
 
@@ -474,14 +484,50 @@ export function blocosVisaoGeral(
 ): BlocoExportacao[] {
   const criteriosDe = (ids: readonly string[]) =>
     textoCriterios(criterios.filter((c) => c.afeta.some((a) => ids.includes(a))))
-  const niveis = dto.niveis.map((n): BlocoExportacao => {
+  const motivoDe = (parte: string) => {
+    const m = dto.semDadoReal?.find((x) => x.parte === parte)?.motivo
+    return m === undefined ? undefined : fraseDoMotivo(m)
+  }
+  // Parte sem dado real sai com o aviso e o motivo, nunca com número (K-463): o bloco não traz base, tabela nem critérios.
+  const semDado = (
+    id: string,
+    codigo: string,
+    titulo: string,
+    fonte: FonteExportacao,
+    metricas: readonly MetricaId[],
+    motivo: string,
+  ): BlocoExportacao =>
+    construirBlocoSemDadoReal({
+      id,
+      codigo,
+      titulo,
+      fonte,
+      contexto: contextoDe(fonte, metricas),
+      motivo,
+      nota: NOTA_VISAO_GERAL,
+    })
+  const niveis = ORDEM_NIVEL.flatMap((id): BlocoExportacao[] => {
+    const motivo = motivoDe(id)
+    if (motivo !== undefined)
+      return [
+        semDado(
+          `VISAO_GERAL_${id}`,
+          NOME_NIVEL[id],
+          `Visão geral · ${NOME_NIVEL[id]}`,
+          FONTE_DO_NIVEL[id],
+          [],
+          motivo,
+        ),
+      ]
+    const n = dto.niveis.find((x) => x.nivel === id)
+    if (!n) return []
     const recorte =
       n.nivel === 'estrategico'
         ? dto.recortes.estrategico
         : n.nivel === 'sustentacao'
           ? dto.recortes.sustentacao
           : dto.recortes.fluxo
-    return {
+    const bloco: BlocoExportacao = {
       id: `VISAO_GERAL_${n.nivel}`,
       codigo: NOME_NIVEL[n.nivel],
       titulo: `Visão geral · ${NOME_NIVEL[n.nivel]}`,
@@ -500,21 +546,54 @@ export function blocosVisaoGeral(
         indicadores: n.indicadores,
       }),
     }
+    const motivoS1 = n.nivel === 'sustentacao' ? motivoDe('S1') : undefined
+    return motivoS1 === undefined
+      ? [bloco]
+      : [
+          bloco,
+          semDado(
+            'VISAO_GERAL_S1',
+            'S1',
+            `Visão geral · ${entradaDoCatalogo('S1').nome} (S1)`,
+            'Acelerato',
+            ['S1'],
+            motivoS1,
+          ),
+        ]
   })
-  const espera = dto.esperaInvisivel.map((e): BlocoExportacao => ({
-    id: `VISAO_GERAL_EI_${e.nivel}`,
-    codigo: `EI-${e.nivel}`,
-    titulo: `Visão geral · Espera invisível (${e.nivel})`,
-    fonte: e.fonte,
-    contexto: contextoDe(e.fonte, [`EI_${e.nivel}` as MetricaId]),
-    filtros: 'Padrões do painel de origem',
-    janela: `Janela dos dados: ${intervalo(dto.recortes[e.fonte === 'Acelerato' ? 'sustentacao' : 'fluxo'])}`,
-    base: 'Base: informada em cada segmento',
-    amostraInsuficiente: textoInsuficiente(e),
-    nota: NOTA_VISAO_GERAL,
-    criterios: criteriosDe([`EI_${e.nivel}`]),
-    tabela: tabelaDoDto({ segmentos: e.segmentos }),
-  }))
+  const espera = ORDEM_ESPERA.flatMap((nivel): BlocoExportacao[] => {
+    const fonte = nivel === 'SUST' ? 'Acelerato' : 'BusinessMap'
+    const motivo = motivoDe(nivel)
+    if (motivo !== undefined)
+      return [
+        semDado(
+          `VISAO_GERAL_EI_${nivel}`,
+          `EI-${nivel}`,
+          `Visão geral · Espera invisível (${nivel})`,
+          fonte,
+          [`EI_${nivel}` as MetricaId],
+          motivo,
+        ),
+      ]
+    const e = dto.esperaInvisivel.find((x) => x.nivel === nivel)
+    if (!e) return []
+    return [
+      {
+        id: `VISAO_GERAL_EI_${e.nivel}`,
+        codigo: `EI-${e.nivel}`,
+        titulo: `Visão geral · Espera invisível (${e.nivel})`,
+        fonte: e.fonte,
+        contexto: contextoDe(e.fonte, [`EI_${e.nivel}` as MetricaId]),
+        filtros: 'Padrões do painel de origem',
+        janela: `Janela dos dados: ${intervalo(dto.recortes[e.fonte === 'Acelerato' ? 'sustentacao' : 'fluxo'])}`,
+        base: 'Base: informada em cada segmento',
+        amostraInsuficiente: textoInsuficiente(e),
+        nota: NOTA_VISAO_GERAL,
+        criterios: criteriosDe([`EI_${e.nivel}`]),
+        tabela: tabelaDoDto({ segmentos: e.segmentos }),
+      },
+    ]
+  })
   return [...niveis, ...espera]
 }
 

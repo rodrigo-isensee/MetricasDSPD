@@ -69,6 +69,36 @@ interface Props {
   nivel?: 'h2' | 'h3'
 }
 
+/**
+ * O que a faixa publica de verdade, num lugar só (usado também pelo resumo do índice "Ir para"): antes de saber o que
+ * está em calibração nada é afirmado (`estado` vira `carregando`); métrica em calibração não pede atenção (CA-05).
+ * `publicados` é a lista só quando o estado é `ok` ou `parcial`; com carga, erro ou sem dado real vale `null`
+ * ("ainda não sei", nunca "nada pede atenção").
+ */
+export function useItensPublicados(
+  itensBrutos: readonly ItemAtencao[],
+  estadoDaConsulta: EstadoFaixa = 'ok',
+): {
+  estado: EstadoFaixa
+  itens: readonly ItemAtencao[]
+  omitidos: number
+  publicados: readonly ItemAtencao[] | null
+} {
+  const emCalibracao = useEmCalibracao()
+  const calibracaoPronta = useCalibracaoPronta()
+  const estado: EstadoFaixa =
+    (estadoDaConsulta === 'ok' || estadoDaConsulta === 'parcial') && !calibracaoPronta
+      ? 'carregando'
+      : estadoDaConsulta
+  const itens = itensBrutos.filter((i) => !emCalibracao(i.codigo ?? i.id))
+  return {
+    estado,
+    itens,
+    omitidos: itensBrutos.length - itens.length,
+    publicados: estado === 'ok' || estado === 'parcial' ? itens : null,
+  }
+}
+
 /** "Pede atenção": primeiro o que pede ação. Cada item leva ao cartão; ícone + texto, nunca só cor. */
 export function FaixaAtencao({
   momento = 'agora',
@@ -86,17 +116,8 @@ export function FaixaAtencao({
 }: Props) {
   const Titulo = nivel
   const idTitulo = useId()
-  const emCalibracao = useEmCalibracao()
   const prefs = usePreferenciasPainel()
-  // Antes de saber o que está em calibração nada é afirmado: nem alerta, nem "Nada pede atenção".
-  const calibracaoPronta = useCalibracaoPronta()
-  const estado: EstadoFaixa =
-    (estadoDaConsulta === 'ok' || estadoDaConsulta === 'parcial') && !calibracaoPronta
-      ? 'carregando'
-      : estadoDaConsulta
-  // Métrica em calibração não pede atenção: dados de calibração não são para cobrar (CA-05).
-  const itens = itensBrutos.filter((i) => !emCalibracao(i.codigo ?? i.id))
-  const omitidos = itensBrutos.length - itens.length
+  const { estado, itens, omitidos } = useItensPublicados(itensBrutos, estadoDaConsulta)
   const [todos, setTodos] = useState(false)
   const idLista = useId()
   const reservando = estado === 'carregando' && reserva !== undefined

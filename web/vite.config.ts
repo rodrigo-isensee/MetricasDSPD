@@ -79,7 +79,7 @@ export default defineConfig(({ command }) => ({
     maxWorkers: 4,
     coverage: {
       provider: 'v8',
-      reporter: ['text-summary', 'json-summary', 'html'],
+      reporter: [['text', { skipFull: true }], 'text-summary', 'json-summary', 'html'],
       reportsDirectory: './coverage',
       thresholds: { lines: 100, functions: 100, branches: 100, statements: 100 },
       include: ['src/**/*.{ts,tsx}'],

@@ -66,7 +66,7 @@ export interface CartaoMetricaProps {
   /** A pergunta que o gráfico responde, em linguagem do dia a dia. */
   pergunta: string
   estado: EstadoCartao
-  /** Esmaece o conteúdo anterior enquanto busca novos dados (6.1). */
+  /** Mantém o conteúdo anterior enquanto busca novos dados; a demora (mais de 150 ms) aparece numa barra fina (6.1). */
   atualizando?: boolean
   base?: BaseAmostral
   /** `insuficiente`: a estatística principal não é publicada; `censo`: "k de n". */
@@ -209,7 +209,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
     filtros: textoAplicados.length ? textoAplicados.join(' · ') : null,
     base: p.base ? `${p.base.n} ${p.base.unidade}` : null,
   }
-  // Esmaece só se a atualização passar de 150 ms (6.1): resposta rápida não faz o cartão piscar.
+  // A barra de atualização só aparece se a demora passar de 150 ms (6.1): resposta rápida não faz o cartão piscar.
   const [demora, setDemora] = useState(false)
   useEffect(() => {
     if (!atualizando) return
@@ -219,7 +219,8 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
       setDemora(false)
     }
   }, [atualizando])
-  const esmaece = clsx('transition-opacity motion-reduce:transition-none', demora && 'opacity-80')
+  // Sem baixar a opacidade do corpo: texto esmaecido perde o contraste 4,5:1 (axe color-contrast, K-450). A
+  // atualização lenta aparece numa barra fina no topo do corpo, que não troca a cor de nenhum texto.
 
   return (
     <div
@@ -291,12 +292,12 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
           </div>
         </div>
         {/* Base e selos na linha do título; a altura só é reservada quando há base (não salta ao carregar), sem faixa vazia.
+            Sem esmaecer ao atualizar: a fonte mantém 4,5:1 (UX A2, K-440).
             Recolhido, ficam a fonte (K-436, sempre o primeiro item), a origem e a calibração: o cartão calmo não pode esconder "sem dado real" (M1). */}
         <div
           className={clsx(
             'mt-1 flex flex-wrap items-center gap-2',
             !recolhido && p.base && 'min-h-6',
-            esmaece,
           )}
           data-testid={`selos-${p.codigo}`}
         >
@@ -409,14 +410,18 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
                 }}
               >
                 <ProvedorCartaoCalibracao ativo={calibrando}>
-                  <div className="mt-1">
+                  <div className="relative mt-1">
+                    {demora && (
+                      <div
+                        aria-hidden="true"
+                        data-testid={`atualizando-barra-${p.codigo}`}
+                        className="absolute inset-x-0 top-0 h-0.5 animate-pulse rounded-full bg-acento motion-reduce:animate-none"
+                      />
+                    )}
                     {p.leitura && (
                       <p
                         id={idLeitura}
-                        className={clsx(
-                          'mt-2 text-sm font-medium [overflow-wrap:anywhere]',
-                          esmaece,
-                        )}
+                        className="mt-2 text-sm font-medium [overflow-wrap:anywhere]"
                         data-testid={`leitura-${p.codigo}`}
                       >
                         {p.leitura}
@@ -434,7 +439,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
                         />
                       </div>
                     )}
-                    <div className={clsx('relative mt-3', esmaece)}>{p.children}</div>
+                    <div className="relative mt-3">{p.children}</div>
                   </div>
                 </ProvedorCartaoCalibracao>
               </ModoTabelaContext.Provider>
@@ -466,6 +471,9 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
 /** Métrica oculta pela pessoa vira um marcador no lugar (a consulta e os alertas seguem); fora de painel com preferências, sempre cartão. */
 export function CartaoMetrica(p: CartaoMetricaProps) {
   const oculto = !useCartaoVisivel(p.codigo.toLowerCase())
+  const marcadoresVisiveis = usePreferenciasPainel()?.marcadoresVisiveis !== false
+  // Marcadores escondidos nas Preferências: a métrica oculta some; a faixa do topo segue contando (K-445).
+  if (oculto && !marcadoresVisiveis) return null
   return oculto ? (
     <MarcadorOculto codigo={p.codigo} titulo={p.titulo} className={p.className} />
   ) : (

@@ -132,19 +132,26 @@ export default tseslint.config(
       '**/coverage',
       '**/node_modules',
       '**/*.config.js',
-      '**/scripts',
+      'web/scripts',
+      'e2e/scripts',
       'e2e/playwright-report',
       'e2e/test-results',
       'e2e/perf-results',
     ],
   },
+  // Scripts da raiz (.mjs, Node puro): só as regras recomendadas, sem tipagem.
+  {
+    files: ['scripts/**/*.mjs'],
+    ...js.configs.recommended,
+    languageOptions: { globals: globals.node, ecmaVersion: 'latest', sourceType: 'module' },
+  },
   // O e2e entra no lint só com a regra de fronteira (bloco próprio abaixo): sem as regras estritas do app.
   ...[js.configs.recommended, ...tseslint.configs.strictTypeChecked].map((c) => ({
     ...c,
-    ignores: [...(c.ignores ?? []), 'e2e/**'],
+    ignores: [...(c.ignores ?? []), 'e2e/**', 'scripts/**'],
   })),
   {
-    ignores: ['e2e/**'],
+    ignores: ['e2e/**', 'scripts/**'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },

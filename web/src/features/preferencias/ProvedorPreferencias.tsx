@@ -11,16 +11,16 @@ import {
 import {
   PAINEIS_COM_CARTOES,
   PREFERENCIAS_PADRAO,
+  cartoesDoPainel,
   type CartaoId,
-  type Papel,
   type PainelComCartoes,
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
 import {
   ErroVersaoMaisNova,
-  ocultosDaSugestao,
   ocultosValidos,
   type FontePreferencias,
+  type MarcadoresOcultas,
 } from './fonte'
 
 export type EstadoSalvar = 'ocioso' | 'salvo' | 'erro' | 'versao-nova'
@@ -34,9 +34,16 @@ export interface PreferenciasValor {
   ocultosSalvos: (painel: PainelComCartoes) => readonly CartaoId[]
   /** Ocultos na visita atual: o ajuste feito no painel, ou o perfil se não houve ajuste. */
   ocultosNaVisita: (painel: PainelComCartoes) => readonly CartaoId[]
+  /** Marcadores das métricas ocultas nos painéis (K-445): `mostrar` por padrão. */
+  marcadoresOcultas: MarcadoresOcultas
+  definirMarcadoresOcultas: (m: MarcadoresOcultas) => void
   definirSalvos: (painel: PainelComCartoes, ocultos: readonly CartaoId[]) => void
-  aplicarSugestao: (papel: Papel) => void
   restaurarPadrao: () => void
+  /** Há um "Restaurar padrão" para desfazer (sem prazo; sai quando a pessoa muda o perfil, a visita ou a seção aberta). */
+  podeDesfazerRestaurar: boolean
+  /** Códigos das métricas que o "Restaurar padrão" devolveu, para o botão Desfazer nomear o que volta a ficar oculto. */
+  codigosRestaurados: readonly string[]
+  desfazerRestaurarPadrao: () => void
   /** `null` volta ao perfil ("Usar minhas preferências"); lista vazia = "Mostrar todas". */
   definirNaVisita: (painel: PainelComCartoes, ocultos: readonly CartaoId[] | null) => void
   /** Seção "Mais métricas deste painel" aberta na visita (fechada por padrão; vale na sessão, não no perfil). */
@@ -64,23 +71,34 @@ export function ProvedorPreferencias({
   children: ReactNode
 }) {
   const [prefs, setPrefs] = useState<PreferenciasMetricas>(PREFERENCIAS_PADRAO)
+  const [marcadores, setMarcadores] = useState<MarcadoresOcultas>('mostrar')
   const [pronto, setPronto] = useState(false)
   const [estadoSalvar, setEstadoSalvar] = useState<EstadoSalvar>('ocioso')
   const [visita, setVisita] = useState<Partial<Record<PainelComCartoes, readonly CartaoId[]>>>({})
   const [abertas, setAbertas] = useState<Partial<Record<PainelComCartoes, boolean>>>({})
+  const [restauracao, setRestauracao] = useState<{
+    paineis: PreferenciasMetricas['paineis']
+    visita: Partial<Record<PainelComCartoes, readonly CartaoId[]>>
+    abertas: Partial<Record<PainelComCartoes, boolean>>
+    codigos: readonly string[]
+  } | null>(null)
   const atual = useRef(prefs)
 
   useEffect(() => {
     let vivo = true
-    void fonte
-      .obter()
-      .catch(() => PREFERENCIAS_PADRAO)
-      .then((p) => {
+    const lerMarcadores = (): Promise<MarcadoresOcultas> =>
+      (fonte.obterMarcadores?.() ?? Promise.resolve<MarcadoresOcultas>('mostrar')).catch(
+        () => 'mostrar',
+      )
+    void Promise.all([fonte.obter().catch(() => PREFERENCIAS_PADRAO), lerMarcadores()]).then(
+      ([p, m]) => {
         if (!vivo) return
         atual.current = p
         setPrefs(p)
+        setMarcadores(m)
         setPronto(true)
-      })
+      },
+    )
     return () => {
       vivo = false
     }
@@ -110,31 +128,67 @@ export function ProvedorPreferencias({
       pronto,
       origem: fonte.origem,
       estadoSalvar,
+      marcadoresOcultas: marcadores,
+      definirMarcadoresOcultas: (m) => {
+        // A escolha fica na tela mesmo se salvar falhar, como as demais.
+        setMarcadores(m)
+        void (fonte.salvarMarcadores?.(m) ?? Promise.resolve()).then(
+          () => setEstadoSalvar('salvo'),
+          () => setEstadoSalvar('erro'),
+        )
+      },
       ocultosSalvos: salvos,
       ocultosNaVisita: (p) => visita[p] ?? salvos(p),
-      definirSalvos: (p, ocultos) =>
-        gravar({ ...atual.current.paineis, [p]: { ocultar: ocultosValidos(p, ocultos) } }),
-      aplicarSugestao: (papel) => {
-        const o = ocultosDaSugestao(papel)
-        gravar(Object.fromEntries(Object.entries(o).map(([p, ocultar]) => [p, { ocultar }])))
-        setVisita({})
+      definirSalvos: (p, ocultos) => {
+        // Uma edição nova do perfil torna o desfazer antigo obsoleto: ele apagaria a edição.
+        setRestauracao(null)
+        gravar({ ...atual.current.paineis, [p]: { ocultar: ocultosValidos(p, ocultos) } })
       },
       // "Mostrar tudo" inclui os complementares: a seção abre na visita (D-4), sem entrar no perfil.
       restaurarPadrao: () => {
+        setRestauracao({
+          paineis: atual.current.paineis,
+          visita,
+          abertas,
+          // Nomeia o que o Desfazer devolve: o padrão salvo e o ajuste da visita (ambos voltam).
+          codigos: PAINEIS_COM_CARTOES.flatMap((p) => {
+            const voltam = [...salvos(p), ...(visita[p] ?? [])]
+            return cartoesDoPainel(p)
+              .filter((c) => voltam.includes(c.id))
+              .map((c) => c.codigo)
+          }),
+        })
         gravar({})
         setVisita({})
         setAbertas(Object.fromEntries(PAINEIS_COM_CARTOES.map((p) => [p, true])))
       },
+      podeDesfazerRestaurar: restauracao !== null,
+      codigosRestaurados: restauracao?.codigos ?? [],
+      desfazerRestaurarPadrao: () => {
+        if (!restauracao) return
+        gravar(restauracao.paineis)
+        setVisita(restauracao.visita)
+        setAbertas(restauracao.abertas)
+        setRestauracao(null)
+      },
       secaoAberta: (p) => abertas[p] ?? false,
-      definirSecaoAberta: (p, aberta) => setAbertas((a) => ({ ...a, [p]: aberta })),
-      definirNaVisita: (p, ocultos) =>
+      definirSecaoAberta: (p, aberta) => {
+        // Só uma mudança real invalida o Desfazer: reafirmar o valor atual não apaga nada.
+        if ((abertas[p] ?? false) === aberta) return
+        // Mudança feita depois do Restaurar: o Desfazer devolveria o estado velho por cima dela.
+        setRestauracao(null)
+        setAbertas((a) => ({ ...a, [p]: aberta }))
+      },
+      definirNaVisita: (p, ocultos) => {
+        setRestauracao(null)
         setVisita((v) => {
           const prox = Object.fromEntries(Object.entries(v).filter(([k]) => k !== p))
           if (ocultos !== null) prox[p] = ocultosValidos(p, ocultos)
           return prox
-        }),
+        })
+      },
     }
-  }, [prefs, pronto, estadoSalvar, visita, abertas, fonte.origem, gravar])
+  }, [prefs, marcadores, pronto, estadoSalvar, visita, abertas, restauracao, fonte, gravar])
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
 }

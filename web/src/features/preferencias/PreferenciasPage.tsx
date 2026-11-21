@@ -1,16 +1,15 @@
 import { Dialog } from 'radix-ui'
-import { useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import {
   PAINEIS_COM_CARTOES,
-  PAPEIS,
   ROTULO_PAINEL,
-  ROTULO_PAPEL,
   cartoesDoPainel,
   type PainelComCartoes,
 } from '@metricas-dspd/contratos'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
 import { usePreferencias } from './ProvedorPreferencias'
+import { rotuloDesfazer } from './rotuloDesfazer'
 
 function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
   const prefs = usePreferencias()
@@ -80,22 +79,82 @@ function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
   )
 }
 
-function RestaurarPadrao({ ocultos }: { ocultos: readonly string[] }) {
+/** Marcadores das métricas ocultas: mostrar (padrão) ou esconder; a faixa do topo do painel continua contando. */
+function MarcadoresOcultas() {
+  const { marcadoresOcultas, definirMarcadoresOcultas } = usePreferencias()
+  const opcoes = [
+    { valor: 'mostrar', rotulo: 'Mostrar' },
+    { valor: 'esconder', rotulo: 'Esconder' },
+  ] as const
+  return (
+    <fieldset
+      className="m-0 min-w-0 rounded-lg border border-borda bg-superficie p-4"
+      data-testid="opcao-marcadores-ocultas"
+    >
+      <legend className="px-1 text-lg font-bold">Marcadores de métricas ocultas</legend>
+      <p id="marcadores-ocultas-ajuda" className="text-sm text-texto-2">
+        Com "Esconder", o lugar de uma métrica oculta fica vazio nos painéis. A linha no topo do
+        painel continua dizendo quantas estão ocultas e deixa mostrá-las de novo.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-4">
+        {opcoes.map((o) => (
+          <label key={o.valor} className="alvo flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="marcadores-ocultas"
+              value={o.valor}
+              className="size-4 accent-[var(--acento)]"
+              aria-describedby="marcadores-ocultas-ajuda"
+              checked={marcadoresOcultas === o.valor}
+              onChange={() => definirMarcadoresOcultas(o.valor)}
+            />
+            {o.rotulo}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+function RestaurarPadrao({
+  ocultos,
+  gatilho,
+}: {
+  ocultos: readonly string[]
+  gatilho: RefObject<HTMLButtonElement | null>
+}) {
   const { restaurarPadrao } = usePreferencias()
   const [aberto, setAberto] = useState(false)
   return (
     <Dialog.Root open={aberto} onOpenChange={setAberto}>
       <Dialog.Trigger asChild>
-        <Botao disabled={ocultos.length === 0}>Restaurar padrão</Botao>
+        <Botao
+          ref={gatilho}
+          disabled={ocultos.length === 0}
+          aria-describedby={ocultos.length === 0 ? 'restaurar-nada-oculto' : undefined}
+        >
+          Restaurar padrão
+        </Botao>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[min(28rem,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-borda-controle bg-superficie p-4 shadow-xl">
+        <Dialog.Content
+          className="fixed left-1/2 top-1/2 z-50 w-[min(28rem,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-borda-controle bg-superficie p-4 shadow-xl"
+          onCloseAutoFocus={(e) => {
+            // O gatilho fica desabilitado (nada mais oculto): o foco vai ao Desfazer, não se perde.
+            const desfazer = document.querySelector<HTMLElement>('[data-desfazer-restaurar]')
+            if (desfazer) {
+              e.preventDefault()
+              desfazer.focus()
+            }
+          }}
+        >
           <Dialog.Title className="text-lg font-bold">Restaurar o padrão?</Dialog.Title>
           <Dialog.Description className="mt-2 text-sm">
             {ocultos.length === 1 ? 'A métrica oculta' : `As ${ocultos.length} métricas ocultas`} (
             {ocultos.join(', ')}) {ocultos.length === 1 ? 'volta' : 'voltam'} a aparecer em todos os
-            painéis e a seção "Mais métricas deste painel" volta a abrir.
+            painéis e a seção "Mais métricas deste painel" volta a abrir. Você pode desfazer logo
+            depois, sem prazo, pelo botão que aparece nesta tela.
           </Dialog.Description>
           <div className="mt-4 flex justify-end gap-2">
             <Dialog.Close asChild>
@@ -132,6 +191,25 @@ export default function PreferenciasPage() {
       .filter((c) => prefs.ocultosSalvos(p).includes(c.id))
       .map((c) => c.codigo),
   )
+  const gatilho = useRef<HTMLButtonElement>(null)
+  const focarGatilho = useRef(false)
+  const [anuncioDesfeito, setAnuncioDesfeito] = useState('')
+  const desfazerClicado = useRef(false)
+  const podiaDesfazer = useRef(false)
+  // O Desfazer some por edição (não pelo clique): o leitor de tela é avisado do sumiço.
+  useEffect(() => {
+    if (podiaDesfazer.current && !prefs.podeDesfazerRestaurar && !desfazerClicado.current) {
+      setAnuncioDesfeito('O botão Desfazer saiu porque você mudou suas preferências.')
+    }
+    if (!prefs.podeDesfazerRestaurar) desfazerClicado.current = false
+    podiaDesfazer.current = prefs.podeDesfazerRestaurar
+  }, [prefs.podeDesfazerRestaurar])
+  // Depois do Desfazer o botão some: o foco vai ao "Restaurar padrão", já habilitado (WCAG 2.4.3).
+  useEffect(() => {
+    if (!focarGatilho.current || prefs.podeDesfazerRestaurar) return
+    focarGatilho.current = false
+    gatilho.current?.focus()
+  })
   return (
     <div className="flex flex-col gap-4">
       <h1 tabIndex={-1} data-foco-rota className="text-2xl font-bold">
@@ -148,40 +226,43 @@ export default function PreferenciasPage() {
         </div>
       ) : (
         <>
-          <section
-            aria-labelledby="sugestao-titulo"
-            className="flex flex-col gap-2 rounded-lg border border-borda bg-superficie p-4"
-          >
-            <h2 id="sugestao-titulo" className="text-base font-bold">
-              Aplicar sugestão do meu papel
-            </h2>
-            <p className="text-sm text-texto-2">
-              Atalho opcional: marca as caixas dos painéis do papel e você ajusta depois. O papel
-              não é gravado. Por padrão, todas as métricas aparecem.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {PAPEIS.map((p) => (
-                <Botao
-                  key={p}
-                  aria-label={`Aplicar sugestão do papel ${ROTULO_PAPEL[p]}`}
-                  onClick={() => prefs.aplicarSugestao(p)}
-                >
-                  {ROTULO_PAPEL[p]}
-                </Botao>
-              ))}
-            </div>
-          </section>
           {ORDEM_NA_TELA.map((p) => (
             <GrupoPainel key={p} painel={p} />
           ))}
+          <MarcadoresOcultas />
           <div className="flex flex-wrap items-center gap-3">
-            <RestaurarPadrao ocultos={codigosOcultos} />
+            <RestaurarPadrao ocultos={codigosOcultos} gatilho={gatilho} />
+            {codigosOcultos.length === 0 && (
+              <span id="restaurar-nada-oculto" className="text-sm text-texto-2">
+                Nada oculto no seu padrão.
+              </span>
+            )}
+            {prefs.podeDesfazerRestaurar && (
+              <Botao
+                data-desfazer-restaurar
+                onClick={() => {
+                  desfazerClicado.current = true
+                  setAnuncioDesfeito(
+                    `Voltaram a ficar ocultas: ${prefs.codigosRestaurados.join(', ')}.`,
+                  )
+                  focarGatilho.current = true
+                  prefs.desfazerRestaurarPadrao()
+                }}
+              >
+                {rotuloDesfazer(prefs.codigosRestaurados)}
+              </Botao>
+            )}
             {/* Região permanente: o texto entra e o leitor de tela anuncia (CA-2). */}
             <div role="status">
               {prefs.estadoSalvar === 'salvo' && (
                 <p className="flex items-center gap-2 text-sm text-ok">
                   <Icone nome="check" /> Salvo neste navegador
                 </p>
+              )}
+              {prefs.podeDesfazerRestaurar ? (
+                <p className="sr-only">Padrão restaurado. O botão Desfazer segue nesta tela.</p>
+              ) : (
+                <p className="sr-only">{anuncioDesfeito}</p>
               )}
             </div>
             {prefs.estadoSalvar === 'versao-nova' && (

@@ -1,4 +1,7 @@
+import { ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
 import type { TextoNota } from '@/components/ui'
+
+const N_ORIGENS = ORIGENS_DEMANDA_CAMPO49.length
 
 type Id =
   | 'O5'
@@ -89,12 +92,12 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     cuidados: 'Nunca vale como meta de volume, nem por equipe nem por pessoa.',
   },
   O14: {
-    oQueE: 'De onde vem a demanda: volume por área solicitante ou por sistema.',
-    comoSeCalcula:
-      'Itens entregues e criados na janela, por área ou sistema, abertos por tipo. As dez maiores origens aparecem e as demais ficam agrupadas.',
-    comoLer: 'Serve para conversar sobre priorização com as áreas, não para cobrar quem pede.',
+    oQueE: `De onde vem a demanda: volume por Origem da demanda, o campo do card com ${N_ORIGENS} categorias.`,
+    comoSeCalcula: `Itens entregues no período, por Origem da demanda (${N_ORIGENS} categorias), abertos por tipo.`,
+    comoLer: 'Serve para conversar com quem origina a demanda, não para cobrar quem pede.',
     meta: 'Sem meta numérica.',
-    cuidados: 'Nunca por pessoa. Um cartão sem área informada entra em "Sem área".',
+    cuidados:
+      'Nunca por pessoa. Demanda entregue ou criada no período sem origem informada fica fora do gráfico e é contada ao lado.',
   },
   O16: {
     oQueE:
@@ -147,10 +150,11 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   E4: {
     oQueE: 'Quantos projetos começaram e quantos terminaram por trimestre.',
     comoSeCalcula:
-      'Projetos com início e conclusão no trimestre, acumulado em aberto e a proporção entre manter e evoluir (natureza do projeto).',
+      'Projetos com início e conclusão no trimestre, acumulado em aberto e a proporção entre manter e evoluir. A natureza vem das entregas concluídas de cada projeto, hoje, e não da data de início: cada projeto conta nas duas naturezas, na proporção dessas entregas (Manter = Correção em produção e Saúde técnica; Evoluir = Produto e Habilitador). Por isso o número por natureza é fracionário e aparece com uma casa decimal. Projeto iniciado sem nenhuma entrega concluída não entra na conta de manter e evoluir: é contado à parte, em linha própria.',
     comoLer: 'Muito começar e pouco terminar enche o fluxo de projetos abertos.',
     meta: SEM_ALVO,
-    cuidados: 'Poucos projetos por trimestre: a leitura é de tendência, não de precisão.',
+    cuidados:
+      'Poucos projetos por trimestre: a leitura é de tendência, não de precisão. Um n como 2,5 não é erro: é a divisão de um projeto entre as duas naturezas.',
   },
   E5: {
     oQueE: 'Uma previsão de término de cada projeto, pela vazão das frentes concluídas.',
@@ -370,11 +374,11 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   E9: {
     oQueE: 'Quanto tempo um projeto aprovado espera para começar.',
     comoSeCalcula:
-      'Retrato do dia dos projetos aprovados e ainda não iniciados, com a espera em dias úteis desde a criação do card de projeto (que nasce com a aprovação na comissão), em faixas de 0–30, 31–90, 91–180 e mais de 180. A linha de referência é o P85 do tempo antes do início dos projetos concluídos do mesmo tipo (E1), só com 20 projetos concluídos no tipo.',
+      'Retrato do dia dos projetos aprovados e ainda não iniciados, com a espera em dias úteis desde a criação do card do projeto (que nasce com a aprovação na comissão), em faixas de 0–30, 31–90, 91–180 e mais de 180. A linha de referência é o P85 do tempo antes do início dos projetos concluídos (E1), todos os tipos juntos. Ela só aparece com 20 projetos concluídos nas últimas 12 semanas; antes disso, o retrato aparece sem a linha.',
     comoLer:
-      'Cada ponto é um projeto; a forma indica a faixa. Um tipo de projeto por vez. Leia junto com o lead time de projetos (E1) e as iniciadas × concluídas (E4).',
+      'Cada ponto é um projeto; a forma indica a faixa. Projeto acima da linha de referência já espera mais do que 85% dos projetos concluídos esperaram. Leia junto com o lead time de projetos (E1) e as iniciadas × concluídas (E4).',
     meta: 'Sem meta numérica.',
     cuidados:
-      'O filtro de período não se aplica: é o retrato de hoje. Iniciativa e Melhoria nunca entram no mesmo P85.',
+      'O filtro de período não se aplica: é o retrato de hoje. A referência reúne Iniciativa e Melhoria. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
   },
 }

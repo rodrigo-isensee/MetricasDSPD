@@ -7,7 +7,7 @@ import {
 } from '@metricas-dspd/contratos'
 import { TermoDica } from '@/components/ui'
 import { useEstadoColeta, useModoMock } from '@/data'
-import { FaixaCalibracaoFonte } from '@/features/coleta/CalibracaoDasFontes'
+import { AvisosDeContextoFontes } from '@/features/coleta/CalibracaoDasFontes'
 import { NOME_FONTE } from '@/features/coleta/fontes'
 import { CorpoDaFonte } from '@/features/painel/PainelPagina'
 import { ProvedorPainelPreferencias, usePreferencias } from '@/features/preferencias'
@@ -76,7 +76,7 @@ export function BlocoResumo({
         />
       ) : (
         <ProvedorPainelPreferencias painel={painel}>
-          <FaixaCalibracaoFonte dominio={dominio} />
+          <AvisosDeContextoFontes dominios={[dominio]} />
           <CorpoDaFonte dominio={dominio}>{children}</CorpoDaFonte>
         </ProvedorPainelPreferencias>
       )}

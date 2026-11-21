@@ -22,6 +22,8 @@ export interface PreferenciasPainel {
   estaOculto: (id: CartaoId) => boolean
   /** A métrica está oculta no padrão da pessoa (gravado neste navegador), não só nesta visita. */
   ocultoNoPadrao: (id: CartaoId) => boolean
+  /** Desenha o marcador no lugar da métrica oculta (padrão); `false` = a pessoa escondeu os marcadores (K-445). */
+  marcadoresVisiveis?: boolean
   /** "Ocultar esta métrica": anuncia e leva o foco ao próximo título. */
   ocultarCartao: (id: CartaoId) => void
   /** Mostra uma métrica nesta visita, sem anúncio (caixas do popover, "Mostrar O2 nesta visita"). */
@@ -31,7 +33,13 @@ export interface PreferenciasPainel {
   /** Mostra várias de uma vez ('Mostrar métricas da seção'). */
   mostrarVarios: (ids: readonly CartaoId[]) => void
   alternar: (id: CartaoId, visivel: boolean) => void
+  /** "Mostrar todas" (nesta visita): a confirmação nomeia o que muda; `desfazerMostrarTodas` volta ao recorte de antes, sem prazo. */
   mostrarTodas: () => void
+  /** Há um "Mostrar todas" para desfazer (some quando o recorte muda por outro caminho). */
+  podeDesfazerMostrarTodas: boolean
+  /** Códigos que o "Mostrar todas" revelou e o Desfazer volta a ocultar. */
+  codigosDoMostrarTodas: readonly string[]
+  desfazerMostrarTodas: () => void
   usarMinhas: () => void
 }
 

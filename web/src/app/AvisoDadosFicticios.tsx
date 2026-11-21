@@ -4,7 +4,7 @@ import { useFonte } from '@/data'
 
 /**
  * Selo permanente "Dados fictícios" (D12): sempre no cabeçalho, com texto + ícone, contraste >= 4,5:1,
- * e sem nenhum botão que o remova. O popover só explica. Só aparece com a fonte mock: contra a
+ * e sem nenhum botão que o remova. Abaixo de 1536 px o texto vira "Fictícios" (MOB-CA-9, cabeçalho de uma linha); o nome acessível continua "Dados fictícios". O popover só explica. Só aparece com a fonte mock: contra a
  * API real os dados não são fictícios (plano integracao-real D5).
  */
 export function AvisoDadosFicticios() {
@@ -16,10 +16,12 @@ export function AvisoDadosFicticios() {
         <button
           type="button"
           className="alvo inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-atencao bg-atencao-fundo px-2 py-1 text-xs font-semibold text-atencao sm:text-sm"
+          aria-label="Dados fictícios"
           data-testid="aviso-dados-ficticios"
         >
           <Icone nome="info" />
-          Dados fictícios
+          <span className="2xl:hidden">Fictícios</span>
+          <span className="hidden 2xl:inline">Dados fictícios</span>
         </button>
       </Popover.Trigger>
       <Popover.Portal>

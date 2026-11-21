@@ -8,7 +8,7 @@ import {
 } from '@/components/ui'
 import type { Dominio, FiltrosFluxo, FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { useDataReferencia, useErroDePainelSimulado, useEstadoColeta, useModoMock } from '@/data'
-import { FaixaCalibracaoFonte } from '@/features/coleta/CalibracaoDasFontes'
+import { AvisosDeContextoFontes } from '@/features/coleta/CalibracaoDasFontes'
 import { FrescorFonte } from '@/features/coleta/FrescorFonte'
 import { NotaSemDadoRealPainel } from '@/features/coleta/OrigemDosCartoes'
 import { SemDadosDaFonte } from '@/features/coleta/SemDadosDaFonte'
@@ -17,6 +17,7 @@ import type { NivelExportacao } from '@/features/exportar/selecao'
 import { BarraFiltros, useFiltros, type PainelId, type UseFiltros } from '@/features/filtros'
 import {
   BotaoMetricas,
+  DesfazerMostrarTodas,
   FaixaOcultas,
   PainelOcultoVazio,
   ProvedorPainelPreferencias,
@@ -107,7 +108,7 @@ function Casca({
               <div className="min-h-screen" aria-hidden="true" data-testid="aguardando-coleta" />
             ) : (
               <>
-                <FaixaCalibracaoFonte dominio={dominio} />
+                <AvisosDeContextoFontes dominios={[dominio]} />
                 {base.extra}
                 <div className="flex flex-wrap items-center gap-2" data-testid="barra-metricas">
                   <BotaoMetricas />
@@ -123,6 +124,7 @@ function Casca({
                 {base.depoisDosFiltros}
                 <FaixaOcultas />
                 <PainelOcultoVazio />
+                <DesfazerMostrarTodas />
                 <RestaurarRecolhidos />
                 <CorpoDaFonte dominio={dominio}>{children}</CorpoDaFonte>
               </>
