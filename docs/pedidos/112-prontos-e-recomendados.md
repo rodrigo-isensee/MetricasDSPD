@@ -159,6 +159,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.90 (tech-lead): review do K-493.
 - E1.91 (qa-engineer): QA do K-493.
 - E1.92 (tech-lead): review do K-453.
+- E1.93 (tech-lead): review do K-460.
+- E1.94 (qa-engineer): QA do K-460.
+- E1.95 (tech-lead): review do K-451.
+- E1.96 (tech-lead): review do K-500.
+- E1.97 (tech-lead): review do K-501.
+- E1.98 (qa-engineer): QA do K-501.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -530,3 +536,10 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:16: K-486 mesclado na develop do back (MR !123, develop 02f2c258); cartão em Pronto.
 - 2026-11-21 16:19: portões lançados: E1.92 K-453.
 - 2026-11-21 16:20: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-41.md d64653f883584e8436f0a2c6ff110090be6bdab281dca619e9d26cb3a9e6d90d
+- 2026-11-21 16:21: portões lançados: E1.93 K-460; E1.94 K-460; E1.95 K-451; E1.96 K-500; E1.97 K-501; E1.98 K-501.
+- 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-42.md 5fbfd394f49ccf38ac3bd14047cfed22a1dfeccd1dd91bec24c018876ee397c9
+- 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-32.md 08f8a653e265b516c809b5692270535e88193e61a95ce57885f4b899c97b1eac
+- 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-43.md 331036935e7745d2a421858acafad4756e7949dcf65b2d2b6b4b5aa41341eea3
+- 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-44.md 372b0f4b80e83891a4a5dbef069da2f0422012578a867e35a260552f095a54ab
+- 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-45.md 3570ae30ca4931e6412906ac3c505083ae569b738a522806f6540c1f2c2fa644
+- 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-33.md c96a010539616b5ec512bd4332245aa1727ddfda17485f1dc60e56b4804d62ca
