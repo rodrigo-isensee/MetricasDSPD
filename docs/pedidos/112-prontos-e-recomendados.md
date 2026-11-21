@@ -63,6 +63,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.42 (tech-lead): review do K-480 no web do back.
 - E2.43 (qa-engineer): QA do K-480 no web do back.
 - E2.44 (react-frontend): volta do K-480 no back, diff mínimo no spec do SIS-CONS-03.
+- E2.45 (tech-lead): delta do review do K-480 no back.
+- E2.46 (qa-engineer): delta do QA do K-480 no back.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -312,3 +314,5 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 06:54: E2.43 QA do K-480 no back aprovado em 5735ebd8 (28 testes, mutante morre, SIS-CONS-03 verde), com o mesmo A1 do review. Volta única E2.44 com o diff mínimo no spec.
 - 2026-11-21 06:55: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-10.md 043e89858d02945d9936e955f91b7611b2c353ab425672bc4fa0cf8ba4939f70
 - 2026-11-21 06:56: E2.44 volta do K-480 no back feita sem commit: spec com +3 -3 contra a base (antes +651 -356); 28 testes. Commit pedido (fila1213); depois deltas de review e QA.
+- 2026-11-21 06:58: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-27.md 94f5278197acb8819cc8ade700fdbe86b662dde62190bc17316861b620e1cb0d
+- 2026-11-21 06:58: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-21.md 1a739fcf200dc61176377041faca23a54795dae99cf08d7162a04c296f0432e2
