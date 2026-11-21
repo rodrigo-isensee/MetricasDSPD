@@ -361,3 +361,5 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-23.md 87236865d589a9d4e6fdca9c937bdf88a4be457a788f0c71032810d2f1f9269b
 - 2026-11-20 23:22: E4.31 delta do review do merge do O14 aprovado em df4f8231 (58 ids iguais a METRICAS_ORIGEM_REAL; sem achado novo). OK pela fila1108: lote, merge, promoção, publicação e pacotes 0.5.0. E2.25 F5 cobertura disparada.
 - 2026-11-20 23:25: E1.35 conflitos do L4 resolvidos sem git add (criterios.ts e o teste com a versão do T12 do L4 sobre a develop; o pg do painel real com o lado da develop); metricas 1545 com 100%, server 3056. Commit do merge pela fila1109; delta E1.36 depois do sha.
+- 2026-11-20 23:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-27.md 9c1c3a282fb4289a814a73964fd2b5b5cfcc1f0a9be4233d4498b75f6f85ba76
+- 2026-11-20 23:28: fila1061: merge da develop concluído no L4 (9631b8c9); delta do review E1.36 disparado.
