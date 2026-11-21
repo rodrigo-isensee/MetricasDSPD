@@ -141,3 +141,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:45: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-12.md e301eea807e9cc160990bdabb8c632776c6a5afd9c7db1e78115dc013a8f987b
 - 2026-11-20 23:45: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-1.md dc3c90937c17d13bd0b33963c1642a41e793de864445bf409c9fcbbd5df6954e
 - 2026-11-20 23:45: fila1113: volta do K-471 commitada (143ff051); pg de novo na fila. Review E2.19 e segurança E2.2 disparados.
+- 2026-11-20 23:47: E2.2 segurança do K-471 aprovada em 143ff051, sem achado (nenhuma das 3 colunas é de pessoa; GRANT por nome; REVOKE ALL antes; guarda K-236 exige exatamente as colunas). Risco residual registrado: a API vê o instante das versões em que só os responsáveis mudaram, sem ver quem; a rota do E6 deve agregar só quando muda data_acordada (vai ao K-471 do E6 no mapa). Espera o review E2.19 e o pg.
