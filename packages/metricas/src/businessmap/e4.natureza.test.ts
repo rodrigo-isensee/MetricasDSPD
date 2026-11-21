@@ -113,4 +113,41 @@ describe('E4: Evoluir e Manter pelas fatias do T3 das entregas filhas (Q-9, Q-13
     )
     expect(nat(r).evoluir).toBe(1)
   })
+
+  it('filha que não é demanda (frente concluída) não pesa na fração: a guarda a exclui', () => {
+    // Sem a guarda `ehDemanda`, a frente de Correção entraria e daria 0,5 e 0,5.
+    const r = calcularE4(
+      ctxDe([
+        projeto('p'),
+        filha('f1', 'p', 'Trabalho de produto'),
+        filha('fr', 'p', 'Defeito em produção', { gran: 'frente' }),
+      ]),
+      F,
+    )
+    expect(nat(r)).toEqual({ evoluir: 1, manter: 0, semEntrega: 0, iniciados: 1 })
+  })
+
+  it('Evoluir mais Manter é igual aos iniciados com entrega, com vários projetos e frações de 1/3 (tolerância do r2)', () => {
+    // 3 projetos com 3 filhas cada (2 Produto e 1 Correção: 2/3 e 1/3) e 1 sem filha concluída.
+    const cards: EspecCard[] = []
+    for (const p of ['a', 'b', 'c']) {
+      cards.push(
+        projeto(p),
+        filha(`${p}1`, p, 'Trabalho de produto'),
+        filha(`${p}2`, p, 'Habilitador'),
+        filha(`${p}3`, p, 'Defeito em produção'),
+      )
+    }
+    cards.push(projeto('d'))
+    const n = nat(calcularE4(ctxDe(cards), F))
+    expect(n.iniciados).toBe(4)
+    expect(n.semEntrega).toBe(1)
+    // Cada trimestre arredonda por r2 (meio centésimo de erro por natureza): a soma tolera 0,01 por trimestre e por natureza.
+    const tolerancia = 0.01 * 2
+    expect(Math.abs(n.evoluir + n.manter - (n.iniciados - n.semEntrega))).toBeLessThanOrEqual(
+      tolerancia,
+    )
+    expect(n.evoluir).toBeCloseTo(2, 1)
+    expect(n.manter).toBeCloseTo(1, 1)
+  })
 })
