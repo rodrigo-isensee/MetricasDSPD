@@ -462,3 +462,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 04:30: E4.43 delta do QA do K-468 aprovado em 5d4c1a91. Review e QA no mesmo head; lote da develop pedido (fila1169), depois do K-482. A3 do review (fragmento em Alterado) vira o cartão K-485.
 - 2026-11-21 04:38: K-445 (F2b, preferências) integrado na develop do front (MR !76, cc3f4098; pronto e e2e verdes). Segue a promoção e a publicação do front.
 - 2026-11-21 04:44: K-445 no ar na homolog do front (pipeline 192533, homolog e3520ceb).
+- 2026-11-21 05:13: lote do L6: pg e e2e verdes; pronto do server com 3 falhas de tempo sob carga (load 15 a 29, agentes com cobertura); repetir com a máquina livre (fila1181); não mesclado.
