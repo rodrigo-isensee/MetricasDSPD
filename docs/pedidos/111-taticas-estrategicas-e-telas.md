@@ -64,6 +64,7 @@
 - E1.50 (tech-lead): delta do review dos testes de cobertura do L7.
 - E1.51 (qa-engineer): delta do QA dos testes de cobertura do L7.
 - E1.62 (node-backend): K-473, recomendados do L7 que sobraram.
+- E1.64 (node-backend): K-473, conferência do commit com o escopo completo (deploy/sql).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -590,3 +591,6 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 08:58: E1.62 (K-473) feita sem commit: teste do COALESCE de removido_em, migração 0047 tirando o índice redundante, nota do T13 sobre a Q-12, GRANT do coletor sem DELETE em fato_vinculo, teste do T13 com um vínculo de verdade; server 3081 (2 falhas esperadas até o db:sql) e metricas 1671. db:sql, commit e push pedidos (fila1246); depois review, segurança (GRANT e migração) e QA.
 - 2026-11-21 08:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-43.md 821ae649dbe05d4fa01299522f6decdf6e15c1e43439ae8c1c3755ba7e0e6207
 - 2026-11-21 08:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-35.md e641d9a4dae6a4428acbc6a0b8ba7c04cb728edaa5bf85b155817bf8d21b7f86
+- 2026-11-21 08:59: K-473 commitado (8191f6e5) com o SQL de implantação (db:sql rc 0; migracoes.estatico 26 verdes; 9000_grants: coletor sem DELETE em fato_vinculo). ERRO-JARVIS (repetido): o brief E1.62 não declarou deploy/sql, que o assistente gera; a conferência recusou. Conserto: E1.64 com o escopo completo. Classe com quatro portões: review, QA, devops e segurança.
+- 2026-11-21 09:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-32.md 402dcb20e402a4649c40bd4415cf66c4958032189bc7f07d4c0b74062cbd68ad
+- 2026-11-21 09:00: K-488 (textos do O14 no web do back) integrado na develop (MR !121, develop da6fc4b1). Parte do back do K-490 liberada. E4.72 delta do review do K-494 aprovado em 97d7554a.
