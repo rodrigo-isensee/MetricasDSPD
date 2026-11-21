@@ -424,3 +424,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:13: K-489 integrado na develop do front (MR !85). Em Pronto.
 - 2026-11-21 09:14: E2.66 (K-495) commitada (2c02490 (outro repositório)): ir() espera h1 e o fim do aguardando-coleta com o teto nomeado TETO_PAINEL_PRONTO_MS (30 s) e mensagem de falha; esperarPronto usa a mesma constante; b3-sust-ei-vg 20 e complementares 32 verdes. Push pedido (fila1255).
 - 2026-11-21 09:15: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-37.md 601041f08b0be9264f08a903d48ef67b8647b671459ac12829dfccc562763373
+- 2026-11-21 09:16: E2.67 review do K-495 aprovado em 2c024903 (outro repositório) (nada mais frouxo; não chamar o esperarPronto inteiro está certo por causa do estados.spec); A1 recomendado (quatro literais 30_000 no esperarPronto) vai ao K-499. Lote do front pedido (fila1257).
