@@ -38,6 +38,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.17 (qa-engineer): delta do QA do K-462.
 - E2.18 (node-backend): volta do K-471, a guarda K-236 conhece dim_card_versao como leitura parcial.
 - E2.19 (tech-lead): review do K-471.
+- E2.20 (qa-engineer): delta do QA do K-476 depois do K-459.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -143,3 +144,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:45: fila1113: volta do K-471 commitada (143ff051); pg de novo na fila. Review E2.19 e segurança E2.2 disparados.
 - 2026-11-20 23:47: E2.2 segurança do K-471 aprovada em 143ff051, sem achado (nenhuma das 3 colunas é de pessoa; GRANT por nome; REVOKE ALL antes; guarda K-236 exige exatamente as colunas). Risco residual registrado: a API vê o instante das versões em que só os responsáveis mudaram, sem ver quem; a rota do E6 deve agregar só quando muda data_acordada (vai ao K-471 do E6 no mapa). Espera o review E2.19 e o pg.
 - 2026-11-20 23:48: E2.19 review do K-471 aprovado em 143ff051; A1 e A2 recomendados, cartão K-478. K-471 aprovado: pareceres e lote pela fila1115, depois do pg verde. E4.33 orçamento F8 com o arquiteto.
+- 2026-11-21 00:46: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-9.md f5845a5e6535c06251fb938538cd674cc678a92b8b2ab60f88b459ff66dc5548
+- 2026-11-21 00:46: fila1103: K-476 com a develop do front que tem o K-459 (4f2c1c77); delta do QA E2.20 disparado.
