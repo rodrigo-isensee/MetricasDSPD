@@ -63,6 +63,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.18 (qa-engineer): QA do lote 2 do K-174, com a medida M0c das métricas de idade.
 - E1.19 (node-backend): K-482, tirar naturezaProjeto da ExtensaoBM, do mock e do mapa do server (hash das extensões com as 4 condições do review E2.25).
 - E1.20 (devops-engineer): K-479, o pronto avisa quando o node_modules está defasado do package.json.
+- E1.21 (tech-lead): review do K-479.
+- E1.22 (security-engineer): revisão de segurança do K-479 (package.json).
+- E1.23 (qa-engineer): QA do K-479.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -178,3 +181,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 03:48: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-6.md 77ccb029bb2e70100fbc3e17ce06a82ecb42d1a43bd45bbf9c178d1b28425f9b
 - 2026-11-21 03:50: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-10.md 364ea1d3465082c98a6b05e78da68bc21c7df03bd41fe2d353905a687531d2ea
 - 2026-11-21 03:50: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-2.md 184ebc6f5f1e062c4dc09351acb93871bc247c30f9e4680913d897c84cfee0ce
+- 2026-11-21 03:51: E1.20 (K-479) feito pelo devops-engineer sem commit (sandbox não grava o índice da worktree); commit pedido ao assistente (fila1154). Melhoria vista: liberar escrita em .git/worktrees da worktree designada (vai ao Forge como sugestão).
+- 2026-11-21 03:53: entrega conferida 83f67e28969fa4901a52b7c50816e339f4b392ec
+- 2026-11-21 03:56: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-15.md a19b31370cf59dcc3b9e593d0b27755c937657a15b37d850c2c0a712d8f6b5d2
+- 2026-11-21 03:56: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-3.md b0872a4ba4e4f2937c3367f941b28000ddb0de6148b61f67f661563c98f43280
+- 2026-11-21 03:56: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-11.md e4ac2eb3e56f3f928b74015b724cf95c1f5772c0cc97d679b1c77b0fd12eb78a
