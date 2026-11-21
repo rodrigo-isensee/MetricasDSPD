@@ -645,7 +645,23 @@ test.describe('375 px (CA-8) e rolagem das tabelas por pessoa (R2-2: A-1 e A-2)'
   test('CT-17: a barra recolhe em "Filtros (n)" e os alvos de toque têm 44 px ou mais', async ({
     page,
   }) => {
-    await semear(page)
+    // K-477: o aviso de registro incompleto entra na resposta, para medir o botão dele também com toque
+    await semear(page, (url) => {
+      const r = ficticia(url)
+      const projeto = r.distribuicao.porProjeto[0] as { id: string; rotulo: string }
+      r['registroIncompleto'] = {
+        total: 1,
+        cards: [
+          {
+            cardId: '9100000001',
+            titulo: 'Card com registro incompleto',
+            projeto: { id: projeto.id, rotulo: projeto.rotulo, foraDoEscopo: false },
+          },
+        ],
+        projetoIds: [projeto.id],
+      }
+      return r
+    })
     await abrir(page, `${ABA}?tipo=5`)
     const abrirBarra = page.getByRole('button', { name: /^Filtros \(\d+\)/ })
     await expect(abrirBarra).toBeVisible()
@@ -658,6 +674,9 @@ test.describe('375 px (CA-8) e rolagem das tabelas por pessoa (R2-2: A-1 e A-2)'
       page.getByRole('button', { name: /^Tipo/ }),
       page.getByRole('button', { name: /^Equipe/ }),
       page.locator('label', { hasText: 'Ocultar possíveis erros' }),
+      page
+        .getByTestId('aviso-registro-incompleto')
+        .getByRole('button', { name: 'Ver quais cards' }),
     ]
     for (const a of alvos) {
       const c = await a.boundingBox()

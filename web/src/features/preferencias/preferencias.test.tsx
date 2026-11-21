@@ -364,11 +364,9 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     const marcador = screen.getByTestId('marcador-oculta-O3')
     const mostrar = within(marcador).getByRole('button', { name: /Mostrar O3/ })
     expect(mostrar).toHaveFocus()
-    // CA-9: o Mostrar do marcador também leva 44 px com ponteiro grosseiro.
-    expect(mostrar).toHaveClass(
-      '[@media(any-pointer:coarse)]:min-h-11',
-      '[@media(any-pointer:coarse)]:min-w-11',
-    )
+    // CA-9: o Mostrar do marcador também leva 44 px com ponteiro grosseiro, pela classe `alvo` (K-477: as classes
+    // soltas de min-h-11 e min-w-11 não tinham efeito, o `.alvo` sem camada já vencia).
+    expect(mostrar).toHaveClass('alvo')
     await u.click(mostrar)
     const cartao = await screen.findByTestId('metrica-O3')
     expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus()
