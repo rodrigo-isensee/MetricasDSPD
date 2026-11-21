@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   MINIMO_AMOSTRA,
   TAMANHOS_REGUA,
@@ -11,11 +10,18 @@ import {
   EstadoSemDadoReal,
   maioriaSemPrioridade,
   SemPrioridade,
-  SeletorLocal,
   TabelaDados,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
-import { fmtDiasUteis, fmtInteiro, fmtMes, fmtNumero, fmtPct, textoJanela } from '@/lib/formatar'
+import {
+  fmtDiasUteis,
+  fmtInteiro,
+  fmtMes,
+  fmtNumero,
+  fmtPct,
+  plural,
+  textoJanela,
+} from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
 import { CartaoComplementar } from './CartaoComplementar'
 import { Leia, LinkO15, ListaInsuficientes } from './comuns'
@@ -375,14 +381,14 @@ export function CartaoO13({ filtros }: P) {
   )
 }
 
-/** O14: origem da demanda por área solicitante ou por sistema (nunca por pessoa). */
+/** O14: demandas entregues por origem da demanda (nunca por pessoa). */
 export function CartaoO14({ filtros }: P) {
   const q = useMetrica('O14', filtros)
-  const [dim, setDim] = useState<'area' | 'sistema'>('area')
   const d = q.dados
-  const bloco = d ? (dim === 'area' ? d.porArea : d.porSistema) : undefined
-  const linhas = bloco ? [...bloco.itens, ...(bloco.demais ? [bloco.demais] : [])] : []
+  const bloco = d?.porOrigem
+  const linhas = bloco ? bloco.itens : []
   const tipos = TIPOS_CARD.filter((t) => linhas.some((l) => l.porTipo.some((p) => p.tipo === t)))
+  const semOrigem = bloco && bloco.semCampo > 0 ? bloco.semCampo : 0
   return (
     <CartaoComplementar
       id="O14"
@@ -394,34 +400,26 @@ export function CartaoO14({ filtros }: P) {
       }
     >
       {() => (
-        <SeletorLocal
-          codigo="O14"
-          rotulo="Agrupar por"
-          valor={dim}
-          onChange={(v) => setDim(v as 'area' | 'sistema')}
-          itens={[
-            { valor: 'area', rotulo: 'Área solicitante' },
-            { valor: 'sistema', rotulo: 'Sistema' },
-          ]}
-        >
-          <div className="mt-3 flex flex-col gap-3">
-            <Barras
-              descricao={`Itens entregues por ${dim === 'area' ? 'área solicitante' : 'sistema'}, por tipo`}
-              orientacao="horizontal"
-              modo="empilhado"
-              unidade="itens entregues"
-              larguraRotulos={140}
-              categorias={linhas.map((l) => ({
-                rotulo: l.nome,
-                valores: Object.fromEntries(l.porTipo.map((p) => [p.tipo, p.entregues])),
-              }))}
-              series={tipos.map((t) => ({ chave: t, rotulo: t, ...marcaDoTipo(t) }))}
-            />
-            <Leia>
-              Por área ou sistema, nunca por pessoa. As dez maiores origens; o resto em "Demais".
-            </Leia>
-          </div>
-        </SeletorLocal>
+        <div className="mt-3 flex flex-col gap-3">
+          <Barras
+            descricao="Itens entregues por origem da demanda, por tipo"
+            orientacao="horizontal"
+            modo="empilhado"
+            unidade="itens entregues"
+            larguraRotulos={220}
+            categorias={linhas.map((l) => ({
+              rotulo: l.nome,
+              valores: Object.fromEntries(l.porTipo.map((p) => [p.tipo, p.entregues])),
+            }))}
+            series={tipos.map((t) => ({ chave: t, rotulo: t, ...marcaDoTipo(t) }))}
+          />
+          <Leia>
+            Por origem da demanda, nunca por pessoa.
+            {semOrigem > 0
+              ? ` ${fmtInteiro(semOrigem)} ${plural(semOrigem, 'demanda sem origem informada fica', 'demandas sem origem informada ficam')} fora do gráfico.`
+              : ''}
+          </Leia>
+        </div>
       )}
     </CartaoComplementar>
   )

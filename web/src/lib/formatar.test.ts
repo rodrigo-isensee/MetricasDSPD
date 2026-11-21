@@ -10,6 +10,7 @@ import {
   fmtIntervalo,
   fmtMes,
   fmtPct,
+  fmtUmaCasa,
   fmtTrimestre,
   plural,
   semanasDoIntervalo,
@@ -30,6 +31,8 @@ describe('formatação pt-BR', () => {
     expect(fmtMes('2026-13')).toBe('13/2026')
     expect(fmtTrimestre('2026-T3')).toBe('3º tri/2026')
     expect(fmtPct(12.5, 1)).toBe('12,5%')
+    expect(fmtUmaCasa(2)).toBe('2,0')
+    expect(fmtUmaCasa(2.54)).toBe('2,5')
     expect(plural(1, 'item', 'itens')).toBe('item')
     expect(plural(2, 'item', 'itens')).toBe('itens')
   })

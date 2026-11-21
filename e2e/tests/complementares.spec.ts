@@ -110,6 +110,22 @@ for (const tela of TELAS) {
       await expect(page.getByTestId('metrica-E4')).toHaveCount(0)
     })
 
+    test('COMP-E4-N E4: n por natureza com uma casa decimal e a contagem sem entrega concluída à parte (K-469)', async ({
+      page,
+      painel,
+    }) => {
+      await painel.ir('/estrategico')
+      await page.getByTestId('mais-metricas').locator('summary').click()
+      const e4 = page.getByTestId('metrica-E4')
+      await expect(e4).toHaveAttribute('data-estado', 'ok')
+      await expect(e4.getByTestId('natureza-E4')).toHaveText(
+        /Iniciados no período \(soma (do trimestre|dos trimestres) do gráfico, \d+\): \d+(\.\d{3})*,\d projetos para manter e \d+(\.\d{3})*,\d para evoluir/,
+      )
+      await expect(e4.getByTestId('sem-entrega-E4')).toHaveText(
+        /^(Nenhum projeto iniciado está sem entrega concluída\.|1 projeto iniciado sem nenhuma entrega concluída: fica fora da conta de manter e evoluir|([2-9]|[1-9]\d+) projetos iniciados sem nenhuma entrega concluída: ficam fora da conta de manter e evoluir)/,
+      )
+    })
+
     test('COMP-03 catálogo: contador em linhas bate com a tabela, grupos Complementar e Núcleo somam o total, axe AA', async ({
       page,
     }) => {

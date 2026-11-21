@@ -15,7 +15,13 @@ const BASE: TextoNota = {
 export const NOTAS_EI: Record<'FL1' | 'FL2' | 'FL3' | 'SUST', TextoNota> = {
   FL1: BASE,
   FL2: BASE,
-  FL3: BASE,
+  FL3: {
+    ...BASE,
+    comoSeCalcula:
+      '(visão do cliente − visão do time) ÷ visão do cliente, sobre as medianas da mesma janela e dos mesmos projetos. Hoje todos os projetos entram juntos, sem separar Iniciativa e Melhoria. Com menos de 20 projetos concluídos nas últimas 12 semanas, nenhuma das duas visões é publicada. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
+    cuidados:
+      'Só é comparável se os marcos estiverem registrados com disciplina: se o card nascer só quando o trabalho começa, a visão do cliente não existe e o índice dá zero quando deveria ser o mais alto. O número reúne todos os tipos de projeto; não use para comparar Iniciativa com Melhoria.',
+  },
   SUST: {
     ...BASE,
     oQueE:
