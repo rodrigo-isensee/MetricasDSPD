@@ -417,11 +417,11 @@ const COMPLEMENTARES: readonly Compl[] = [
   [
     'O14',
     'Origem da demanda',
-    'De onde vem a demanda: que áreas e sistemas?',
+    'De onde vem a demanda: de que origens?',
     'operacional',
     'BusinessMap',
     'demanda',
-    'Sem meta; por área ou sistema, nunca por pessoa',
+    'Sem meta; por Origem da demanda, nunca por pessoa',
   ],
   [
     'O16',

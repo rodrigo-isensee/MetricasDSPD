@@ -25,6 +25,7 @@ import {
 import { textoTaxa } from '@/features/painel/propsCartao'
 import { CartaoComplementar } from './CartaoComplementar'
 import { Leia, LinkO15, ListaInsuficientes } from './comuns'
+import { useLarguraRotuloO14 } from './rotulos-o14'
 
 interface P {
   filtros: FiltrosFluxo
@@ -389,6 +390,7 @@ export function CartaoO14({ filtros }: P) {
   const linhas = bloco ? bloco.itens : []
   const tipos = TIPOS_CARD.filter((t) => linhas.some((l) => l.porTipo.some((p) => p.tipo === t)))
   const semOrigem = bloco && bloco.semCampo > 0 ? bloco.semCampo : 0
+  const larguraRotulos = useLarguraRotuloO14()
   return (
     <CartaoComplementar
       id="O14"
@@ -406,7 +408,7 @@ export function CartaoO14({ filtros }: P) {
             orientacao="horizontal"
             modo="empilhado"
             unidade="itens entregues"
-            larguraRotulos={220}
+            larguraRotulos={larguraRotulos}
             categorias={linhas.map((l) => ({
               rotulo: l.nome,
               valores: Object.fromEntries(l.porTipo.map((p) => [p.tipo, p.entregues])),
@@ -416,7 +418,7 @@ export function CartaoO14({ filtros }: P) {
           <Leia>
             Por origem da demanda, nunca por pessoa.
             {semOrigem > 0
-              ? ` ${fmtInteiro(semOrigem)} ${plural(semOrigem, 'demanda sem origem informada fica', 'demandas sem origem informada ficam')} fora do gráfico.`
+              ? ` ${fmtInteiro(semOrigem)} ${plural(semOrigem, 'demanda', 'demandas')} do período sem origem informada, fora do gráfico.`
               : ''}
           </Leia>
         </div>

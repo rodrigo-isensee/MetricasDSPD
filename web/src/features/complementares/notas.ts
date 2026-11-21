@@ -1,4 +1,7 @@
+import { ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
 import type { TextoNota } from '@/components/ui'
+
+const N_ORIGENS = ORIGENS_DEMANDA_CAMPO49.length
 
 type Id =
   | 'O5'
@@ -89,13 +92,12 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     cuidados: 'Nunca vale como meta de volume, nem por equipe nem por pessoa.',
   },
   O14: {
-    oQueE: 'De onde vem a demanda: volume por origem da demanda (campo do card).',
-    comoSeCalcula:
-      'Itens entregues e criados na janela, agrupados pela origem da demanda registrada no card e abertos por tipo. Todas as origens aparecem. Demanda sem origem informada fica fora do gráfico e é contada ao lado; a origem nunca é inferida.',
-    comoLer: 'Serve para conversar sobre priorização com as áreas, não para cobrar quem pede.',
+    oQueE: `De onde vem a demanda: volume por Origem da demanda, o campo do card com ${N_ORIGENS} categorias.`,
+    comoSeCalcula: `Itens entregues no período, por Origem da demanda (${N_ORIGENS} categorias), abertos por tipo.`,
+    comoLer: 'Serve para conversar com quem origina a demanda, não para cobrar quem pede.',
     meta: 'Sem meta numérica.',
     cuidados:
-      'Nunca por pessoa. Se muitos cartões estão sem origem informada, a leitura do gráfico cobre só parte da demanda.',
+      'Nunca por pessoa. Demanda entregue ou criada no período sem origem informada fica fora do gráfico e é contada ao lado.',
   },
   O16: {
     oQueE:

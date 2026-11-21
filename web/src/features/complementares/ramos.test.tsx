@@ -96,7 +96,7 @@ describe('ramos dos componentes complementares', () => {
     const el = await screen.findByTestId('metrica-O14')
     await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
     expect(
-      within(el).getByText(/3 demandas sem origem informada ficam fora do gráfico/),
+      within(el).getByText(/3 demandas do período sem origem informada, fora do gráfico/),
     ).toBeInTheDocument()
     // O contrato garante só `itens`, sem agrupamento "demais", e nomes entre as 6 opções do campo
     // (o mock traz 5 e o contrato prevê 6: o teste não fixa o número). O gráfico não desenha os
