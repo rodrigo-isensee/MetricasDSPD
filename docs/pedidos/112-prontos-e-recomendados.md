@@ -639,3 +639,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:54: portões lançados: E1.123 K-508 e K-510; E1.124 K-508 e K-510.
 - 2026-11-21 16:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-56.md 194b1379135be1348a33df798f37a99959b5685c8f192269835e20027c1ae711
 - 2026-11-21 16:54: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-39.md 47f5f23956d589ac68480641774c0a617533f5de269824357d4a5d46034431e3
+- 2026-11-21 16:56: E1.124 QA do K-508 e K-510 aprovado em 685c892b (CA-1 a CA-16 testáveis; plano com unidade e e2e); A1 (CA-5 precisa de teste de comportamento) e A2 (CA-15 em e2e ou declarado só classe) recomendados, ficam para a implementação. Aguarda o review E1.123.
