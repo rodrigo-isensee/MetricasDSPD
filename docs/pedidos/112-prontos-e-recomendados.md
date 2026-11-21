@@ -137,6 +137,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.63 (tech-lead): review do K-491.
 - E1.69 (software-architect): desenho do K-493 e do K-460 (contratos da próxima versão).
 - E1.70 (tech-lead): review e validação técnica do desenho do K-493 e do K-460.
+- E1.71 (node-backend): K-493, JSDoc e teste do status do nível só sobre indicadores.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -431,3 +432,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:26: E1.69 desenho do K-493 e do K-460 feito (docs/architecture/112-k493-k460-contratos.md na worktree): K-493 opção C (contrato sem mudança de formato: o S1 já sai em semDadoReal; JSDoc e teste da regra do status só sobre indicadores); K-460 opção B (min(1) nos arrays por sistema do S12 e do O17, chamado sem sistema contado à parte em campos opcionais, nenhum número muda); as duas escolhas são técnicas, sem pergunta ao dono; cabem na 0.6.0. Commit pedido (fila1259); o tech-lead valida o desenho antes de virar código.
 - 2026-11-21 09:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-38.md 9376129333a127adbc48d2e5b9cdce76ae66755c965b7676cd8b01c3fb553334
 - 2026-11-21 09:30: E1.70 o tech-lead aprovou o desenho do K-493 e do K-460: K-493 opção C; K-460 opção B no S12 (O17 só com o min(1) e teste, A1); categoria só com espaços também é sem sistema (A2); K-493 antes do K-460, em série, branches separadas (A3); teste do cálculo prova que as somas fecham e mata o mutante de não filtrar vazio (A4); não é mudança de critério; sem pergunta ao dono. Lote do desenho e worktree do K-493 pedidos (fila1260).
+- 2026-11-21 09:31: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-15.md 01a882034472722b64307e3eb430582f66050df4fa45adf00bb6ad2326d79b90
