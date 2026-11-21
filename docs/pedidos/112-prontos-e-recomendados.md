@@ -45,6 +45,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.24 (node-backend): K-470, recomendados do L5.
 - E2.25 (tech-lead): review do K-470.
 - E2.26 (qa-engineer): QA do K-470.
+- E2.27 (react-frontend): K-466, recomendados do K-463 e o motivo do S1 em linguagem do usuário.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -170,3 +171,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 03:33: E2.26 QA do K-470 aprovado em 7b35d632 (2 mutantes mortos). A1 recomendado: rodando só a pasta businessmap, 15 testes de marcação de critério datado (mudancasCriterio vazio) caíram fora do diff; o pronto do L5 na develop passou com 100%, então o lote do K-470 confirma (se caírem lá, cartão).
 - 2026-11-21 03:35: E2.25 review do K-470 aprovado em 7b35d632, sem achado; liberou o K-482 com 4 condições. K-470 aprovado: pareceres e lote pela fila1148.
 - 2026-11-21 03:45: publicar-front: K-463 e K-476 NO AR na homolog (pipeline 192531, deploy 9428). K-466 aberto (fila1152).
+- 2026-11-21 03:47: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-5.md bdb732f4d3f29403f67f7eaa33c9d5d89beecbf102a9a2d80c3bd405ea435316
