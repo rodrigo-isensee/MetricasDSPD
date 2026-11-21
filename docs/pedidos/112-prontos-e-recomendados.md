@@ -224,3 +224,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:23: E2.28 (K-477 e K-481) commitada pelo react-frontend (e093676 (outro repositório), sem push); cobertura 100%, 2123 testes. ERRO-JARVIS: o brief apontou web/src/components/MarcadorOculto.tsx (é components/ui/) e não citou o teste do K-446 que afirmava as classes; o agente ajustou preferencias.test.tsx. Push pedido (fila1168).
 - 2026-11-21 04:25: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-19.md f915e8c1baef368f42db379569d8299aa3f2dcbbea9bf8f4057bfb7a219fe898
 - 2026-11-21 04:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-14.md 92493c2f0dd4aaa54a3b2386eac9c890b6ba7132402f9d0e2cb77a487335a0dd
+- 2026-11-21 04:28: E2.29 review do K-477 e K-481 aprovado sem achados (docs/reviews/k477-k481-toque-cobertura.md na worktree do front, head e0936768 (outro repositório)). Aguarda o QA.
