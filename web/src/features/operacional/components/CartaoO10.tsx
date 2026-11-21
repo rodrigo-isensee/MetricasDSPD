@@ -40,7 +40,7 @@ export function CartaoO10({ filtros }: { filtros: FiltrosFluxo }) {
             ),
           }
         : {})}
-      className="lg:col-span-12"
+      className="lg:col-span-12 xl:col-span-6"
     >
       {d && (
         <div className="flex flex-col gap-4">

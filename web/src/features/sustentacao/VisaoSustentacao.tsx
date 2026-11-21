@@ -1,4 +1,4 @@
-import { FaixaAtencao, estadoFaixa } from '@/components/ui'
+import { FaixaAtencao, estadoFaixa, useItensPublicados } from '@/components/ui'
 import { TEXTO_RESUMO } from '@/content/termos'
 import { SecaoPainel } from '@/features/preferencias'
 import { useMetrica } from '@/data'
@@ -56,6 +56,11 @@ const SECOES: readonly SecaoDoIndice[] = [
  * prefixo `sust_`) é montado pela página.
  */
 export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustentacao }) {
+  // Mesmas consultas e mesma regra de publicação da faixa "Pede atenção" (cache compartilhado): só alimentam o resumo do índice.
+  const qS2 = useMetrica('S2', filtros)
+  const qS1 = useMetrica('S1', filtros)
+  const { estado } = estadoFaixa([qS2, qS1])
+  const { publicados } = useItensPublicados(itensSustentacao(qS2.dados, qS1.dados), estado)
   return (
     <>
       <p
@@ -77,7 +82,7 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
         contados no cartão de prazos. Quando o cadastro é completado, os números são atualizados.
       </p>
       <Atencao filtros={filtros} />
-      <IndiceDeSecoes secoes={SECOES} />
+      <IndiceDeSecoes secoes={SECOES} atencao={publicados} />
       <SecaoPainel
         cartoes={['s2', 's1']}
         id="prazos"

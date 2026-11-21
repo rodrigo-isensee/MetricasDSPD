@@ -45,19 +45,22 @@ describe('Operacional semanal: estrutura', () => {
       within(document.getElementById('fluxo') as HTMLElement).queryByTestId('metrica-O12'),
     ).toBeNull()
     const nav = screen.getByRole('navigation', { name: 'Ir para' })
-    expect(
-      within(nav)
-        .getAllByRole('link')
-        .map((l) => l.textContent),
-    ).toEqual([
-      'Tempo',
-      'Fluxo',
-      'Compromissos',
-      'Backlog',
-      'Qualidade',
-      'Espera invisível',
-      'Mais métricas',
-    ])
+    // F8: o resumo vem dos itens que o "Pede atenção na semana" já publica (O3, O12 e O10 neste cenário).
+    await waitFor(() =>
+      expect(
+        within(nav)
+          .getAllByRole('link')
+          .map((l) => l.textContent),
+      ).toEqual([
+        'Tempo (1 métrica pede atenção)',
+        'Fluxo',
+        'Compromissos (1 métrica pede atenção)',
+        'Backlog (1 métrica pede atenção)',
+        'Qualidade',
+        'Espera invisível',
+        'Mais métricas',
+      ]),
+    )
   })
 })
 

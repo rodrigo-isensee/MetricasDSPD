@@ -29,7 +29,7 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
     <CartaoMetrica
       {...propsCartao('O18', q, NOTAS_OPERACIONAL.O18)}
       {...(leitura ? { leitura } : {})}
-      className="lg:col-span-6"
+      className="lg:col-span-12 xl:col-span-6"
     >
       {d && t && (
         <div className="flex flex-col gap-4">

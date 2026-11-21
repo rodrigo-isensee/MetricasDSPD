@@ -343,17 +343,19 @@ describe('índice da visão (CA-10)', () => {
         { name: 'Ir para' },
         { timeout: limiteEspera(8000) },
       )
-      expect(
-        within(nav)
-          .getAllByRole('link')
-          .map((l) => l.textContent),
-      ).toEqual([
-        'Prazos',
-        'Escalação, encerramento e reclassificação',
-        'Espera invisível',
-        'Mais métricas',
-        'Percepção de valor',
-      ])
+      await waitFor(() =>
+        expect(
+          within(nav)
+            .getAllByRole('link')
+            .map((l) => l.textContent),
+        ).toEqual([
+          'Prazos',
+          'Escalação, encerramento e reclassificação',
+          'Espera invisível',
+          'Mais métricas',
+          'Percepção de valor',
+        ]),
+      )
     } finally {
       window.localStorage.clear()
     }

@@ -506,7 +506,7 @@ describe('painel: o que nunca é recortado', () => {
     ).toBeInTheDocument()
     const ir = screen.getByRole('navigation', { name: 'Ir para' })
     expect(within(ir).queryByRole('link', { name: 'Backlog' })).not.toBeInTheDocument()
-    expect(within(ir).getByRole('link', { name: 'Tempo' })).toBeInTheDocument()
+    expect(within(ir).getByRole('link', { name: /^Tempo/ })).toBeInTheDocument()
     await u.click(within(secao).getByRole('button', { name: 'Mostrar métricas da seção' }))
     expect(await screen.findByTestId('metrica-O10')).toBeInTheDocument()
     expect(await screen.findByTestId('metrica-O7')).toBeInTheDocument()
