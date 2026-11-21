@@ -609,3 +609,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 09:05: E1.67 devops e E1.68 segurança do K-473 aprovados em 8191f6e5 (0047 na ordem certa, sem trava relevante; coletor sem DELETE, REVOKE geral cobre bancos já implantados). Aguarda o review.
 - 2026-11-21 09:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-35.md 328cfdd36a1f18f194aef965971f63cfdc601f3f21db40ca0420d20413b9b33f
 - 2026-11-21 09:06: E1.65 review do K-473 aprovado em 8191f6e5. Quatro portões verdes; lote do back pedido (fila1252), com conferência de árvore limpa antes. E4.74 (K-490 no back) com o react-frontend.
+- 2026-11-21 09:09: E4.74 (K-490 no back) feita sem commit: cuidado do O14 igual ao front, rotulos-o14.ts e o teste copiados do front, fluxo.tsx usa o hook; 405 testes. Commit pedido (fila1253); depois review e QA (UX já aprovou os mesmos textos e a mesma largura no front).
