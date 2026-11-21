@@ -161,3 +161,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 02:33: E2.22 review do K-478 aprovado em fb96be1e; A1 (mutante de gerarGrants lendo o mapa direto sobrevive) e A2 (filtro não confere COLUNAS_FORA_DA_API) recomendados, vão ao K-478 seguinte (cartão). Espera a segurança E2.23 e o pg.
 - 2026-11-21 02:33: E2.23 segurança do K-478 aprovada em fb96be1e, sem achado (o erro sai antes do BEGIN dos grants; a guarda pg pega qualquer coluna a mais). K-478 aprovado: pareceres e lote pela fila1140.
 - 2026-11-21 03:25: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-9.md feea7d3fad7381936e9d5c9d9fd96140024f4c02f4c617ecc9795640c426659c
+- 2026-11-21 03:30: E2.24 K-470: A2 e A1 feitos (testes novos no E4; metricas 1654 com 100%); A3 desfeito porque muda o hash das extensões do mock (cartão K-482 para o tech-lead decidir). Commit pela fila1147; review e QA depois.
