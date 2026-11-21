@@ -164,6 +164,7 @@
 - E4.65 (tech-lead): review do K-490 no front.
 - E4.66 (qa-engineer): QA do K-490 no front.
 - E4.67 (ux-designer): revisão de UX do K-490 no front.
+- E4.68 (node-backend): K-494, conferência do commit com o escopo completo.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -569,3 +570,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 08:43: K-468 integrado na develop (MR !120, develop a1980919). K-491 e K-485 liberados. Portões lançados: review e UX do K-450 e K-455, review e QA do K-456, review e UX do K-490 no front; os QA com e2e do K-450 e do K-490 esperam os lotes saírem da máquina.
 - 2026-11-21 08:43: E4.67 UX do K-490 no front aprovada; A1 recomendado (aviso e cuidado falam de entregue ou criada e o gráfico só de entregues) não se aplica: o código conta em semCampo os itens entregues ou criados no período (o14.ts:22, conferido no K-488), e só o comoSeCalcula fala do gráfico; registrado sem mudança. Parecer gravado em docs/ux/111-taticas-estrategicas-e-telas/revisao-k490-o14-front.md (subpasta; o assistente confere no forge-check docs ao commitar).
 - 2026-11-21 08:44: E4.65 review do K-490 no front aprovado em f6135dc7 (outro repositório); A1 (o cuidado do back sem entregue ou criada) é a parte do back do K-490, que segue aberta; A2 (rotulos-o14.ts copia a conta de corte do Barras.tsx) vira o K-496. Aguarda o QA (com e2e, quando a máquina deixar).
+- 2026-11-21 08:46: K-494 enviado (b905ff64). ERRO-JARVIS: o brief E4.64 não declarou packages/metricas/src/core/criterios.te-lotes.test.ts, que o agente precisou corrigir; a conferência recusou. Conserto: E4.68, conferência pelo mesmo papel com o escopo completo, sem mudar código.
+- 2026-11-21 08:47: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-29.md f80e2dc25d95e6bf4660624e0a9b250d68f99fe72935722a603c2d2da297fc68
