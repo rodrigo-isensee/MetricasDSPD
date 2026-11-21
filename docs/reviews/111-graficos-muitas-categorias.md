@@ -3,7 +3,7 @@ tipo: review
 contrato: 1
 pedido: 111-taticas-estrategicas-e-telas
 branch: fix/111-graficos-muitas-categorias
-commit: c5f5e3cb5c5ab40d80dd8dc5e661a9b15f50dd7f
+commit: 8745a9848150470af0285a78ba159c98bebfc519
 parecer: aprovado
 revisor: tech-lead
 data: 2026-11-21
@@ -67,6 +67,15 @@ Lido `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.md`:
 - **Falha quando uma parte passa.** `size.test.mjs` cobre F8a acima com F8b folgado, F8b acima com F8a folgado e cada parte sem chunk; tirar qualquer termo das duas guardas (`!temX ||` ou `gX >= limite`) derruba um desses testes (lido). O gate não tem teste: sondas em `dist` falso, abaixo.
 - **Emenda coerente com Q-19 = A.** Estado aceita, DECISÃO DO DONO de 2026-11-21 19:45 citada com a pergunta, os tetos 130 e 10 e a soma até 140 iguais à pergunta e ao pedido (linha 242); critério de reversão e "Por que o existente não basta" presentes. A linha 17 e a leitura de 20/11 ficam como registro (histórico E4.90). Falta a leitura nova na tabela: A8.
 - **Rodado.** `vitest run src/components/charts --maxWorkers=2`: 7 arquivos, 81 testes, verde. `pnpm run build` rc 0; `node scripts/size.mjs` rc 0 com F8a 127.33 KB ok, F8b 8.44 KB ok, total 135.77 KB, F6 192.94 KB ok; `node --test scripts/size.test.mjs` 8 de 8; `node e2e/scripts/tamanho-bundle.mjs` com os mesmos F8a e F8b, ok. `forge-check docs` rc 0 na worktree. A branch está no remoto com o head `c5f5e3c` (ref local `gitlab-front/`); sem MR lido, sem CI do head para citar: a suíte completa, e2e incluso, fica para o CI do MR.
+
+## Revalidação (E4.94): junção com o K-496
+
+Lido `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.md`: intervalo `c5f5e3c..8745a98`. Na branch, só `affac9f` (documentos) e o merge `8745a98` de `gitlab-front/develop` (`b37587f`, com o K-496 `31045ea` e o K-497). O aviso da ferramenta sobre `b37587f` vem de ela olhar `origin`: o commit está em `gitlab-front/develop`. Os demais arquivos do domínio no intervalo (CartaoMetrica, preferências, NumeroChave, e2e do K-450) vêm da develop, com review próprio.
+
+- **Merge não perdeu nada.** Base do merge `3c98118`. Dos 24 arquivos que a develop mudou e dos 38 da branch, só `Barras.tsx` mudou nos dois lados; todos os outros ficaram iguais ao lado que os mudou, e o diff base..head tem 61 arquivos (a união). Os do K-496 (`rotulos-o14.ts` sem o `corteDoRotulo`, `o14-textos-largura.test.tsx` importando de `Barras`) estão iguais à develop.
+- **Resolução do conflito.** `git show --cc 8745a98` só tem o eixo de categorias. Do K-496 ficou o `corteDoRotulo` exportado (Barras.tsx:150) e passou a ser o máximo do `RotuloEixo` (Barras.tsx:429); o `tickFormatter` virou `tick` com o `RotuloEixo`, que trunca com a mesma conta e soma o `title` com o nome completo (CA-7). Da branch ficou o `interval={saltoRotulo}` (Barras.tsx:428) no lugar do `interval={0}` do K-496, como aprovado antes. Nenhum comportamento dos dois lados sumiu.
+- **Mutante (cópia por `git archive` do head, `vitest --cache=false`, 2 workers).** Canário: cópia sem mudança, `src/components/charts` e o teste do O14, 8 arquivos, 90 testes, verde. Mutante `maximo={larguraRotulos}` (RotuloEixo sem o `corteDoRotulo`): 3 falhas em 503, dos dois lados: graficos-composicao.test.tsx:194 (rótulos longos truncados), barras-agrupadas.test.tsx:166 (CA-7) e barras-ajustes.test.tsx:204 (CA-19). Morto. Cópia apagada.
+- **Rodado na worktree.** `vitest run src/components/charts src/features/complementares --maxWorkers=2`: 25 arquivos, 503 testes, verde. `pnpm run build` rc 0; `node scripts/size.mjs` rc 0 com F8a 127,33 KB ok, F8b 8,45 KB ok, total 135,78 KB, F6 193,17 KB ok; `node e2e/scripts/tamanho-bundle.mjs` rc 0 com os mesmos F8a e F8b. A ref local `gitlab-front/fix/111-graficos-muitas-categorias` aponta para `8745a98`; sem MR lido, sem CI do head para citar: a suíte completa, e2e incluso, fica para o CI do MR.
 
 ## Sondas
 
