@@ -393,3 +393,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-4.md 6e69543fa82234d98e2552cd625ed7fc1f0481ff1285567411d3f9092a48df41
 - 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-34.md 2edf91d40ecaf73ccc4e9fe317fe9bd57ff5637828427b8e02ffd7c9d6e01caf
 - 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-28.md 63f45fbc79b2e216fa1c1332ae0645fb0cc9c6ece9ab4f812b0cd71f088da229
+- 2026-11-21 08:44: E2.59 UX do K-450 e K-455 aprovada; A1 a A4 recomendados (barra de 2 px como único sinal; aviso de cópia não limpo quando a cópia falha em seguida; comentários ainda falam em esmaecer; rótulo com 3 fontes sem vírgula). Os baratos (A2, A3) entram na volta se review ou QA pedirem volta; senão viram cartão. Aguarda review e QA.
+- 2026-11-21 08:44: E2.60 review do K-456 aprovado sem achados em eeeabd10 (outro repositório). Aguarda o QA.
