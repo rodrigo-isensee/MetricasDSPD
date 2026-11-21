@@ -52,6 +52,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.31 (tech-lead): review do K-466.
 - E2.32 (qa-engineer): QA do K-466.
 - E2.33 (ux-designer): revisão de UX do K-466.
+- E2.34 (react-frontend): volta única do K-466 (QA A1 e A2, review A1).
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -242,3 +243,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:40: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-1.md 2f6762a5117e20c95eca3f1a4139da33e5d513fa558df10090918e90a448efa8
 - 2026-11-21 04:41: E2.33 revisão de UX do K-466 aprovada em f89e037b (docs/ux/112-k466-visao-geral-recomendados-revisao.md na worktree do front); A1 a A3 recomendados (S1 com código nu na exportação, frase com jargão, selo do cartão com S1 sem avaliação) entram no K-480, mesmo arquivo e mesmo agente, depois do merge do K-466; a redação do A2 é decisão de UX, não do dono.
 - 2026-11-21 04:44: E2.31 review do K-466 aprovado em f89e037b (outro repositório) (docs/reviews/112-k466-visao-geral-recomendados.md na worktree do front); A1 recomendado (testes de FL2 e SUST no formato real, parte ausente de esperaInvisivel) entra no K-480. Aguarda o QA.
+- 2026-11-21 04:47: E2.32 QA do K-466 reprovado em f89e037b (outro repositório): A1 bloqueante (nenhum teste afirma a fonte Acelerato do nível Sustentação sem dado real na exportação; mutante M8 vivo); A2 recomendado (fraseDoMotivo com chave de protótipo). Volta única E2.34 ao react-frontend com QA A1 e A2 e review A1.
+- 2026-11-21 04:48: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-7.md bb5169ad1797bc6a1a484203f671b7f3918b3e659c993d2a46f923dbee7efd85
