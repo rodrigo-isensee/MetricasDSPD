@@ -77,6 +77,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.30 (devops-engineer): volta única do K-479 no front (segurança A1, review A3 e A5).
 - E1.31 (security-engineer): revalidação da segurança do K-479 no front (delta da E1.30).
 - E1.32 (tech-lead): delta do review do K-479 no front.
+- E1.33 (software-architect): K-483, o plano de métricas complementares sem naturezaProjeto.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -226,3 +227,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-14.md 92493c2f0dd4aaa54a3b2386eac9c890b6ba7132402f9d0e2cb77a487335a0dd
 - 2026-11-21 04:28: E2.29 review do K-477 e K-481 aprovado sem achados (docs/reviews/k477-k481-toque-cobertura.md na worktree do front, head e0936768 (outro repositório)). Aguarda o QA.
 - 2026-11-21 04:32: E2.30 QA do K-477 e K-481 aprovado (docs/qa/112-k477-k481.md na worktree do front; apontamento-qa.spec 55 verdes com toque; reporter text lista o arquivo descoberto na primeira rodada). Lote do front pedido (fila1170).
+- 2026-11-21 04:33: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-5.md b5407b6eef6aa12443e536a652464941df2e349c4f3f22b26588a962119df93c
