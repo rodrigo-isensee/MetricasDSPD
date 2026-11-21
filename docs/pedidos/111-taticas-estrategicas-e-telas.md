@@ -181,6 +181,8 @@
 - E4.76 (qa-engineer): QA do K-490 no back.
 - E4.77 (react-frontend): K-465 no front, gráficos com muitas categorias: rolagem interna acima de 720 px, e2e do S12 com muitos sistemas e teste da categoria sem valor.
 - E4.78 (react-frontend): K-496 no front, a conta de corte do rótulo do O14 vem do Barras e o CartaoO14 passa a largura do hook ao gráfico, com teste.
+- E4.79 (tech-lead): review do K-496.
+- E4.80 (qa-engineer): QA do K-496.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -629,3 +631,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 17:54: K-494 mesclado na develop do back (MR !125, develop dbee4e23; pronto completo, pg 403 e e2e complementares 30 verdes); cartão em Pronto. O front só mostra o E4 como real depois do pacote novo (K-485), que espera também o K-460 entrar.
 - 2026-11-21 18:20: E4.78 (K-496, parte do front) lançada na worktree front-k496 (base dfcc8cd6 (outro repositório), com o K-490). A parte do web do back espera o K-490 back entrar. O Barras.tsx também muda na branch dos gráficos com muitas categorias, parada pela Q-19: o conflito, se houver, fica para o merge dela.
 - 2026-11-21 18:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-37.md a1be468cc3605eec5225fd6f752644c6c4eb1f4f65f74d451c6f15d7f24d74c2
+- 2026-11-21 18:24: portões lançados: E4.79 K-496; E4.80 K-496.
+- 2026-11-21 18:24: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-46.md 7a46b1fb60b1c9f35ba352b2c1db0d2b9f267c5129ce00805c2b58793cfc5f88
+- 2026-11-21 18:24: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-38.md 105554a00edd8eb250f9ab3335b1c5ee8ab5af914a95cf8a22c0fb808a01c5f4
+- 2026-11-21 18:25: E4.78 (K-496 no front) commitada em baf480e (outro repositório): corteDoRotulo exportada do Barras e usada no YAxis e no teste de medida (cópia removida); teste de render prova a largura 220 e 140 passada pelo CartaoO14; dois mutantes mortos em cópia com canário; 456 vitest. Push pedido (fila1328); review E4.79 ∥ QA E4.80 lançados.
