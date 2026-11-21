@@ -65,6 +65,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.44 (react-frontend): volta do K-480 no back, diff mínimo no spec do SIS-CONS-03.
 - E2.45 (tech-lead): delta do review do K-480 no back.
 - E2.46 (qa-engineer): delta do QA do K-480 no back.
+- E2.47 (tech-lead): review do K-480 no front.
+- E2.48 (qa-engineer): QA do K-480 no front.
+- E2.49 (ux-designer): revisão de UX do K-480 no front.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -320,3 +323,6 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:00: E2.46 delta do QA do K-480 no back aprovado em cfff8f32 (SIS-CONS-03 verde; o frontmatter do parecer ficou em 5735ebd8, com a seção de revalidação no head novo). Lote pedido (fila1214).
 - 2026-11-21 07:11: o dono mandou nesta sessão a triagem dos cartões do Forge (reproduzir na 0.47.13, fechar K-259, K-245, K-164, K-250, K-238, K-153 e partes do K-240 e K-345; cartão de conferência por branch; cartão de modelo de pedido e brief; K-339 com segurança; juntar ao BP8 e ao FC-DOCS-CAMINHO; cartões do K-152, K-170, K-165, K-167; K-240 com segurança; cartão das cópias de trabalho numa pasta própria; sem liberar .git/worktrees). Pela R-CONTRIB (diretriz 36) quem implementa e tria é a sessão do Forge; esta sessão de projeto não mexe no quadro nem no repositório do Forge e roda a 0.47.12. Devolvido ao dono para levar à sessão do Forge; o quadro deste projeto não muda.
 - 2026-11-21 07:17: E2.40 (K-480 no front) commitada (646ddcc (outro repositório)): S1 com nome na exportação, frase do motivo da UX, selo Dentro da meta, sem o S1 quando o S1 não tem dado real (o status vem da API e não muda); 2140 testes com cobertura sem erro de limiar. Pergunta ao back (não bloqueia): status próprio do nível Sustentação sem o S1 vai ao cartão K-493. Push pedido (fila1215); depois review, QA e UX.
+- 2026-11-21 07:18: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-28.md 88c84fc70a537ca2407144723190a990895db622b6f3cfbb7f347b5fd3043e00
+- 2026-11-21 07:18: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-22.md e31fdb5d60ea8df3bb085c900b66c977d8b217ac845c00c1dc4d7c3b8fb69a7e
+- 2026-11-21 07:18: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-2.md 14781b83cb2c18c1d8b1bc0c9e61d7886cf835b9d5f583a5b36d7046b9826e76
