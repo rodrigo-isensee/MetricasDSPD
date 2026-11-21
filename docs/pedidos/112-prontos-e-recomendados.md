@@ -115,6 +115,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.54 (security-engineer): segurança do K-489.
 - E1.55 (qa-engineer): QA do K-489.
 - E1.56 (software-architect): K-486, a natureza do projeto no plano de métricas complementares como o E4 faz desde o L5.
+- E1.57 (tech-lead): review do K-486.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -357,3 +358,5 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:27: E1.56 (K-486) feita pelo software-architect sem commit (linhas 26, 48 com nota e 128 do plano de métricas complementares). Prettier, docs:check e commit pedidos (fila1223).
 - 2026-11-21 07:28: E2.52 delta do QA do K-480 no front aprovado em fc69c442 (outro repositório) (32 testes; mutante do caso atenção morre). Aguarda o delta do review.
 - 2026-11-21 07:28: E2.51 delta do review do K-480 no front aprovado em fc69c442 (outro repositório). Três portões verdes; lote do front pedido (fila1224), depois do K-489.
+- 2026-11-21 07:28: entrega conferida f680386ecf39a5c86af74aee541e2743d2c905fa
+- 2026-11-21 07:28: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-31.md fc947e66df551f701859f699fb62dd0549c1fefd3c2c79b869e6b004e9651fcc
