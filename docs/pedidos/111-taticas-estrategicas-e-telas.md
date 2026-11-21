@@ -77,6 +77,7 @@
 - E2.23 (qa-engineer): delta do QA do K-463.
 - E2.24 (ux-designer): delta da revisão de UX do K-463.
 - E2.25 (react-frontend): F5, fechar a cobertura de 100% do web que o lote acusou.
+- E2.26 (react-frontend): K-445 com a develop do front que já tem a F5, conflitos do merge.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -395,3 +396,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 01:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-agile-coach-1.md 5cf9312fa1821f2303d6794d82238c84907587e8c0dccf7a4de5bdc12790d45e
 - 2026-11-21 01:22: E3.5 retrospectiva parcial da noite disparada (agile-coach, só documento, sem testes).
 - 2026-11-21 01:24: E3.5 retrospectiva parcial escrita (docs/retros/111-parcial-21-11-madrugada.md): 6 publicações na homolog com 10 itens; 8 lições (4 ERRO-JARVIS de premissa; pareceres no repositório errado; índice da worktree no sandbox; squash e branches empilhadas; e2e de agente parando a fila; orçamento F8; data da versão à meia-noite; e2e herdados por 11 h); 3 ações e 6 sugestões ao Forge.
+- 2026-11-21 01:49: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-26.md 633f041d3e06eaccefae1250b4d29764c61623d714ac9d3b782ee8df7417a892
+- 2026-11-21 01:49: fila1131: merge da develop do front na K-445 em andamento (pareceres com a versão da develop); E2.26 disparada para os 8 conflitos de código.
