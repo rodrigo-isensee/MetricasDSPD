@@ -258,3 +258,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:05: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-17.md 6b7b6b3585a4d0e4a0575e3b5b4829fc9c888263ad02e97ad901b5caf4427028
 - 2026-11-21 05:07: E2.37 (K-487 no front) commitada pelo qa-engineer (afea06d (outro repositório), +15 linhas, só frontmatter); forge-check docs da worktree sem erro. Push pedido (fila1178); review E2.38.
 - 2026-11-21 05:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-23.md 1d9e0d395893744a2a28faebf065c3ee55c1b8f5099cd135b88b1beca26e3b20
+- 2026-11-21 05:09: E2.38 review do K-487 no front aprovado em afea06dd (outro repositório); A1 recomendado (o commit do frontmatter é a cópia que entrou na develop, não o da branch declarada) aceito como está: aponta o mesmo patch e não muda o veredito. Lote pedido (fila1179).
