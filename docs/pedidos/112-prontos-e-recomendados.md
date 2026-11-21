@@ -29,6 +29,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.8 (react-frontend): K-476, o min-h-11 sem efeito no AvisoRegistroIncompleto.
 - E2.9 (tech-lead): review do K-475.
 - E2.10 (qa-engineer): QA do K-475.
+- E2.11 (tech-lead): review do K-476.
+- E2.12 (qa-engineer): QA do K-476.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -108,3 +110,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:52: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-9.md 37c0949d63e90c1aa6dfd88c506b51ef38e315500e41a5b8dc0d05df232fd9b2
 - 2026-11-20 22:53: E2.9 review do K-475 aprovado em 63a9b98b (check-ignore em todos os pacotes; nada versionado escondido); A1 recomendado (o comentário diz cache, mas é também a saída json). QA curto E2.10 porque o CLAUDE.md exige QA em toda entrega.
 - 2026-11-20 22:53: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-5.md 462a0ab28f7b6b32c495e6829c50bea919f9678557f5d46c99650eed5be815ba
+- 2026-11-20 22:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-10.md adc5d79ec80cf1bacd3d6ec72c3ea9d9be6e9d1e7ae10ce1aa6e1c17d1bf6a6e
+- 2026-11-20 22:54: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-6.md 77234fd4eb4f622637eb23c51b41d6cabb4694403b9d4962bd4a9c2af131f961
+- 2026-11-20 22:54: E2.8 K-476 feito (055062c no front-k476): sai o min-h-11 sem efeito; teste afirma a classe alvo; 291 vitest. Outro caso a avaliar: MarcadorOculto.tsx:43. Push pela fila1099; review E2.11 e QA E2.12 disparados.
