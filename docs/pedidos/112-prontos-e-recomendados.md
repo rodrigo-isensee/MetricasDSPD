@@ -326,3 +326,4 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:18: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-28.md 88c84fc70a537ca2407144723190a990895db622b6f3cfbb7f347b5fd3043e00
 - 2026-11-21 07:18: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-22.md e31fdb5d60ea8df3bb085c900b66c977d8b217ac845c00c1dc4d7c3b8fb69a7e
 - 2026-11-21 07:18: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-2.md 14781b83cb2c18c1d8b1bc0c9e61d7886cf835b9d5f583a5b36d7046b9826e76
+- 2026-11-21 07:19: E2.49 UX do K-480 no front: A1 a A3 do K-466 confirmados; A1 bloqueante novo (o e2e de tests-api do K-466 guarda a frase antiga do motivo e vai falhar quando rodar com a API); A2 recomendado (selo com o código S1 nu). Volta única depois de review e QA.

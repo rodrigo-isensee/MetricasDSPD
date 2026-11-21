@@ -61,6 +61,8 @@
 - E1.47 (qa-engineer): delta do QA do merge da develop no L7.
 - E1.48 (security-engineer): segurança dos GRANTs do L7 (fato_vinculo).
 - E1.49 (node-backend): L7 com a develop, cobertura do server de volta a 100%.
+- E1.50 (tech-lead): delta do review dos testes de cobertura do L7.
+- E1.51 (qa-engineer): delta do QA dos testes de cobertura do L7.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -544,3 +546,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 07:08: lote do L7 não mesclado: pg 403 e e2e 531 verdes; pronto do server caiu só na cobertura (99,93% de ramos e funções, 3 ramos de 4950). E1.49 ao node-backend para cobrir.
 - 2026-11-21 07:08: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-27.md b25320490399b45fba0de1c14af6d2694d8d13329e736ca040656f32a3536f13
 - 2026-11-21 07:17: E1.49 feita sem commit: cobertura do server em 100% (3 lacunas: lerVinculos sem chamada, ramo T13 real, card sem quadro no projetor), só testes; 3082 testes. Commit pedido (fila1216).
+- 2026-11-21 07:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-40.md 1fc1aa6caa31f74ef5ae67c9eeafce8697dfd5436d563b82516cedc6ca73048f
+- 2026-11-21 07:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-32.md 167784fe947659b3440fb4401217b49f7e9bca91e1660f28c033c852508edb50
