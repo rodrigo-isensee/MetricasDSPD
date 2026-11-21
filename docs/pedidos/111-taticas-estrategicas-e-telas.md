@@ -538,3 +538,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 06:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-39.md b014245bdffb37b7b4ee9bfacb86494ce5c8c10f8ec7036dc78a38479eaf268d
 - 2026-11-21 06:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-31.md 7473759827875759391287a1e7410cd287d739496d46a44f40c539ed5105bf91
 - 2026-11-21 06:43: merge da develop no K-468 em 1b05ef3b (mensagem padrão do git; a certa vai no MR). Deltas E4.61 e E4.62 lançados.
+- 2026-11-21 06:44: E4.62 delta do QA do merge no K-468 aprovado em 1b05ef3b (81 e 242 testes; hashes iguais aos da develop). Aguarda o delta do review.
+- 2026-11-21 06:45: E4.61 delta do review do merge no K-468 aprovado em 1b05ef3b. Lote pedido (fila1210).
