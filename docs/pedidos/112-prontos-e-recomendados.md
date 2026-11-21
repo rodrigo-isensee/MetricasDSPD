@@ -147,6 +147,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.78 (software-architect): K-451 e K-291, correções de texto no plano 110 (fato_vinculo) e na ADR 0030 (condição de merge do L2d e tabela de Leituras).
 - E1.79 (agile-coach): auditoria da coluna Entrada do KANBAN contra as develop do back e do front (cartões já entregues que ficaram abertos).
 - E1.80 (react-frontend): K-453, testes da 0.4.0 mais firmes no web (origem.test.tsx e gerar.test.ts).
+- E1.81 (react-frontend): K-452, medir isolate false no vitest do web e adotar só se não perder isolamento entre testes.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -475,3 +476,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:18: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-15.md 054d462013d8057e067b2d34cb927e9a335fa85c7745cebf52581c4ca2503121
 - 2026-11-21 10:20: E1.80 (K-453) feita sem commit, só testes: origem.test.tsx confere o texto de MOTIVO_ALVOS_NAO_CARREGADOS (mutante do motivo morre); gerar.test.ts com três asserções de presença na Visão geral real (mutante de exportação sem blocos morre) e o nome do caso corrigido para sem a fonte real definida; 28 verdes, tsc e eslint limpos. Commit local pedido (fila1272).
 - 2026-11-21 10:21: entrega conferida 340a07587f7f7a1e8583f71a94bd4a6cbbd46536
+- 2026-11-21 10:23: E1.81 (K-452) lançada na worktree k452-vitest-isolate (local, sem push); a máquina está sem lote rodando (filas pausadas pelo GitDev), então a medida completa do web cabe agora, uma rodada por configuração.
+- 2026-11-21 10:24: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-16.md cf2f34a1419ee8a00f5953fdbc7393f2021f66ac71e3f3a1f2e5ffc3ca742c4c

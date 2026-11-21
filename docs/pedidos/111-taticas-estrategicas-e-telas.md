@@ -179,6 +179,7 @@
 - E4.74 (react-frontend): K-490 no web do back, cuidado do O14 e largura dos rótulos iguais ao front.
 - E4.75 (tech-lead): review do K-490 no back.
 - E4.76 (qa-engineer): QA do K-490 no back.
+- E4.77 (react-frontend): K-465 no front, gráficos com muitas categorias: rolagem interna acima de 720 px, e2e do S12 com muitos sistemas e teste da categoria sem valor.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -617,3 +618,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 09:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-37.md b45e3035450ec45d52923d89d8accb661d0a4918a0be287a11abd6c1a31bfc11
 - 2026-11-21 09:12: E4.75 review do K-490 no back aprovado em 17436487 sem achados (igual ao front). Aguarda o QA.
 - 2026-11-21 09:15: E4.76 QA do K-490 no back aprovado em 17436487 (405 testes; e2e complementares 30; 2 de 3 mutantes mortos); A1 recomendado (nenhum teste prova que o CartaoO14 passa a largura do hook ao gráfico, nos dois webs) vai ao K-496. Lote do back pedido (fila1256).
+- 2026-11-21 10:23: E4.77 (K-465) lançada na worktree front-k465 (base 7cbff856, sem o K-489, que só está no servidor; local, sem push). O encurtamento do A3 do parecer de QA dos gráficos fica fora (é do qa-engineer) e entra no QA deste item.
+- 2026-11-21 10:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-36.md ab30aeed79634410215e4bdb278a5c1e6e606aa521744046e87e6c20587102e6
