@@ -140,7 +140,12 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
       const cartao = page.getByTestId(`metrica-EI-${nivel.toUpperCase()}`);
       await expect(cartao).toBeVisible();
       const segmento = ok ? ok[1] : ins![2];
-      if (segmento) {
+      if (segmento && nivel === 'fl3') {
+        // Q-5: o EI-FL3 tem segmento único, sem abas; a Visão geral só pode citar o rótulo do segmento único, nunca uma aba
+        if ((await cartao.getByRole('tab').count()) !== 0) { problemas.push('EI-FL3: o cartão de destino voltou a ter abas, mas o segmento é único (Q-5)'); continue; }
+        if (segmento.trim() !== 'Todos os projetos') { problemas.push(`EI-FL3: a Visão geral cita o segmento "${segmento}" e o EI-FL3 só tem "Todos os projetos"`); continue; }
+        if (ok) await expect(cartao.getByTestId('leitura-EI-FL3')).toContainText('Todos os tipos de projeto estão juntos');
+      } else if (segmento) {
         const aba = cartao.getByRole('tab', { name: new RegExp(`^${segmento.trim()}`) });
         if ((await aba.count()) === 0) { problemas.push(`EI-${nivel.toUpperCase()}: o cartão de destino não tem a aba "${segmento}" citada na Visão geral`); continue; }
         await aba.click();
