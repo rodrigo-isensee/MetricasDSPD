@@ -260,3 +260,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-23.md 1d9e0d395893744a2a28faebf065c3ee55c1b8f5099cd135b88b1beca26e3b20
 - 2026-11-21 05:09: E2.38 review do K-487 no front aprovado em afea06dd (outro repositório); A1 recomendado (o commit do frontmatter é a cópia que entrou na develop, não o da branch declarada) aceito como está: aponta o mesmo patch e não muda o veredito. Lote pedido (fila1179).
 - 2026-11-21 05:23: E2.35 delta do QA do K-466 aprovado em f35dd02c (outro repositório): M8 cai, bug k466-1 resolvido, cobertura 100% (2132 testes). Review, QA e UX verdes; lote do front pedido (fila1183), depois do K-487.
+- 2026-11-21 05:24: K-466 pareceres em 2f30104b; lote do front depois do K-487. O e2e novo de tests-api fica NÃO rodado (o lote não sobe a API do back); a regra é coberta pelos testes de unidade e pelo mutante M8.
