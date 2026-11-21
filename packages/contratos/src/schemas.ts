@@ -1109,12 +1109,19 @@ const linhaOrigem = z.object({
   criados: z.number(),
   porTipo: z.array(z.object({ tipo, entregues: z.number() })),
 })
-const blocoOrigem = z.object({ itens: z.array(linhaOrigem), demais: linhaOrigem.nullable() })
-/** O14: origem da demanda por área solicitante e por sistema (nunca por pessoa). */
+const blocoOrigem = z.object({
+  /** Vazio com menos de 20 demandas entregues com o campo preenchido (não publica o ranking). */
+  itens: z.array(linhaOrigem),
+  /** Demandas do período com o campo vazio: fora do ranking, contadas para o aviso de dado faltando. */
+  semCampo: z.number().int().min(0),
+})
+/**
+ * O14: demandas agrupadas pela Origem da demanda (campo 49 do BusinessMap, as 6 opções com o rótulo do domínio; nunca por pessoa).
+ * Pedido 110 (E2.398, decisão do dono): substitui `porArea` e `porSistema`. `semCampo` = demandas "sem origem informada" (nunca inferidas).
+ */
 export const resultadoO14 = z.object({
   ...comum,
-  porArea: blocoOrigem,
-  porSistema: blocoOrigem,
+  porOrigem: blocoOrigem,
 })
 
 /** O16: estoque e idade de bugs. */

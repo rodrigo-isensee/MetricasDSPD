@@ -257,6 +257,7 @@ describe('T11 com dado real (pedido 105, E7.64)', () => {
         data_acordada: null,
         responsabilidade_atraso: null,
         origem_demanda: null,
+        origem_campo49: null,
         fase_deteccao: null,
         severidade: null,
         origem_bug: null,

@@ -80,11 +80,13 @@ function ocultarTudo(painel: 'operacional') {
 
 describe('origem do cartão (pedido 060)', () => {
   it('com a API real, cartão cuja métrica é mock no contrato está sem dado real, com o motivo, e nunca é fictício', () => {
+    // Pedido 110 (E2.299): o O14 é real pelo campo 49 do quadro (origem da demanda); já não está sem dado real.
     expect(origemDoCartao('O14', 'api')).toEqual({
       ficticio: false,
-      semDadoReal: true,
-      motivo: 'aguardando campo no quadro',
+      semDadoReal: false,
+      motivo: null,
     })
+    expect(origemDaMetrica('O14')).toBe('real')
     // Pedido 105 (E7.5): o O15 é real pela fase de detecção.
     expect(origemDoCartao('O15', 'api')).toEqual({
       ficticio: false,
@@ -181,21 +183,21 @@ describe('origem do cartão (pedido 060)', () => {
 })
 
 describe('painel com API real: estado "Sem dado real" por cartão e nota do cabeçalho', () => {
-  it('O14 mostra Sem dado real e o motivo, sem número nem selo fictício; O2 segue com dado; o cabeçalho conta', async () => {
-    renderizarApp('/operacional?cadencia=semanal#o14', fonteApi())
+  it('O26 mostra Sem dado real e o motivo, sem número nem selo fictício; O2 segue com dado; o cabeçalho conta', async () => {
+    renderizarApp('/operacional?cadencia=semanal#o26', fonteApi())
     const nota = await screen.findByTestId('nota-sem-dado-real-operacional')
     const n = contarSemDadoReal('operacional', 'api')
     expect(nota).toHaveTextContent(`${n} cartões sem dado real`)
-    const o12 = await screen.findByTestId('metrica-O14')
-    const estado = await within(o12).findByTestId('estado-sem-dado-real-O14')
+    const o12 = await screen.findByTestId('metrica-O26')
+    const estado = await within(o12).findByTestId('estado-sem-dado-real-O26')
     expect(estado).toHaveTextContent('Sem dado real')
-    expect(within(o12).getByTestId('motivo-sem-dado-real-O14')).toHaveTextContent(
-      'Motivo: aguardando campo no quadro',
+    expect(within(o12).getByTestId('motivo-sem-dado-real-O26')).toHaveTextContent(
+      `Motivo: ${MOTIVO_O26_HISTORICO_RESPONSAVEIS}`,
     )
     expect(o12).toHaveAttribute('data-estado', 'sem-dado-real')
     expect(within(o12).queryByTestId('selo-ficticio')).not.toBeInTheDocument()
-    expect(within(o12).queryByTestId('leitura-O14')).not.toBeInTheDocument()
-    expect(within(o12).queryByTestId('base-O14')).not.toBeInTheDocument()
+    expect(within(o12).queryByTestId('leitura-O26')).not.toBeInTheDocument()
+    expect(within(o12).queryByTestId('base-O26')).not.toBeInTheDocument()
     const o3 = await screen.findByTestId('metrica-O3')
     expect(within(o3).queryByTestId('estado-sem-dado-real-O3')).not.toBeInTheDocument()
   })
@@ -223,15 +225,15 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
   })
 
   it('acessibilidade: o estado e a nota dizem em texto, com ícone decorativo (nunca só cor)', async () => {
-    renderizarApp('/operacional?cadencia=semanal#o14', fonteApi())
+    renderizarApp('/operacional?cadencia=semanal#o26', fonteApi())
     const nota = await screen.findByTestId('nota-sem-dado-real-operacional')
     expect(nota.textContent.trim()).toMatch(/cartões sem dado real$/)
     expect(nota.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
-    const o15 = await screen.findByTestId('metrica-O14')
-    const estado = await within(o15).findByTestId('estado-sem-dado-real-O14')
+    const o15 = await screen.findByTestId('metrica-O26')
+    const estado = await within(o15).findByTestId('estado-sem-dado-real-O26')
     expect(estado.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     expect(estado).toHaveTextContent('Sem dado real')
-    expect(estado).toHaveTextContent('aguardando campo no quadro')
+    expect(estado).toHaveTextContent(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
   })
 
   it('o parâmetro ?mock= é ignorado contra a API: não simula erro de painel', async () => {

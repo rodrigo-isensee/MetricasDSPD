@@ -11,6 +11,7 @@ import type {
   NivelPrioridadeBM,
   MotivoBloqueioPublicado,
   OrigemDemanda,
+  OrigemDemandaCampo49,
   ResponsabilidadeAtraso,
   TamanhoRegua,
   TipoCard,
@@ -46,6 +47,8 @@ export interface DimCard {
   data_acordada: number | null
   responsabilidade_atraso: ResponsabilidadeAtraso | null
   origem_demanda: OrigemDemanda | null
+  /** Pedido 110 (E2.398): a opção do campo 49 inteira (as 6, "Demanda nova" inclusive) que o O14 agrupa; nula = sem origem informada ou valor fora do domínio, nunca inferida. */
+  origem_campo49: OrigemDemandaCampo49 | null
   fase_deteccao: FaseDeteccao | null
   severidade: NivelPrioridadeBM | null
   /**

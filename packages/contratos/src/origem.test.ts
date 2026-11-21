@@ -48,7 +48,7 @@ describe('origemDaMetrica (H-13)', () => {
     const reais = METRICA_IDS.filter((id) => origemDaMetrica(id) === 'real')
     expect([...reais].sort()).toEqual(
       [
-        ...['O1', 'O2', 'O3', 'O4', 'O6', 'O7', 'O9', 'O10', 'O11', 'O13', 'EI_FL1'],
+        ...['O1', 'O2', 'O3', 'O4', 'O6', 'O7', 'O9', 'O10', 'O11', 'O13', 'O14', 'EI_FL1'],
         ...['BLOQUEADOS', 'O5', 'O19'], // pedido 075 (lote 6b)
         ...['O20'], // pedido 099 (lote A2)
         ...['O25'], // pedido 099 (lote A3)
@@ -119,11 +119,9 @@ describe('origemDaMetrica (H-13)', () => {
     expect(motivoDaOrigemSemDado('O15')).toBeNull()
   })
 
-  it('é sem dado, com o motivo, para O14', () => {
-    for (const id of ['O14'] as const) {
-      expect(origemDaMetrica(id)).toBe('sem-dado')
-      expect(motivoDaOrigemSemDado(id)).toBe('aguardando campo no quadro')
-    }
+  it('O14 é real pelo campo ligado (pedido 110, P-110-47), sem motivo de dado fictício', () => {
+    expect(origemDaMetrica('O14')).toBe('real')
+    expect(motivoDaOrigemSemDado('O14')).toBeNull()
   })
 
   it('O18 é real pelos vínculos do BusinessMap (pedido 105, E7.4), sem motivo de dado fictício', () => {
@@ -197,7 +195,8 @@ describe('estado sem dado real (pedido 060, P3)', () => {
       expect(motivoSemDadoReal(id).length, id).toBeGreaterThan(0)
       expect(semDadoRealSchema.safeParse(corpoSemDadoReal(id)).success, id).toBe(true)
     }
-    expect(motivoSemDadoReal('O14')).toBe('aguardando campo no quadro')
+    expect(motivoSemDadoReal('O26')).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
+    expect(motivoSemDadoReal('VISAO_GERAL')).toBe(MOTIVO_FONTE_REAL_NAO_DEFINIDA)
     expect(motivoSemDadoReal('E1')).toBe(MOTIVO_FONTE_REAL_NAO_DEFINIDA)
   })
 

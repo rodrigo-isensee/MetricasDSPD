@@ -44,6 +44,7 @@ export interface EspecCard {
   origemBug?: string
   /** Código da causa raiz do bug (O27); ausente = não informada. */
   causaRaiz?: string | null
+  origemCampo49?: DimCard['origem_campo49']
   fase?: DimCard['fase_deteccao']
   subtarefa?: boolean
   dataAcordada?: string
@@ -103,6 +104,7 @@ export function umCard(e: EspecCard): { card: DimCard; trs: FatoTransicao[] } {
     data_acordada: e.dataAcordada ? t(e.dataAcordada) : null,
     responsabilidade_atraso: null,
     origem_demanda: null,
+    origem_campo49: e.origemCampo49 ?? null,
     fase_deteccao: e.fase ?? null,
     severidade: null,
     prioridade: e.prioridade === undefined ? 'Média' : e.prioridade,
