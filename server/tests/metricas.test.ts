@@ -229,14 +229,16 @@ describe('GET /api/v1/metricas/:id', () => {
     expect((r2.resultado as { sprints: unknown[] }).sprints.length).toBeGreaterThan(0);
   });
 
-  it('fonte real: sem extensões mockadas, S8, S12, O17 e E4 saem sem campo e a conversão do S11 sai nula com o motivo, nunca 0% nem dentro da meta', async () => {
+  it('fonte real: sem extensões mockadas, S8, S12 e O17 saem sem campo e a conversão do S11 sai nula com o motivo, nunca 0% nem dentro da meta', async () => {
     const d = criarDublePg(bancoDoMock(base));
     const app = await buildApp({ modoMock: true, db: d.pool, agora: () => AGORA, nivelLog: 'silent', extensoes: null, extensaoTambem: null });
-    for (const id of ['S8', 'S12', 'O17', 'E4']) {
+    for (const id of ['S8', 'S12', 'O17']) {
       const r = await get(app, `/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
       expect(r.json().campoDisponivel, id).toBe(false);
     }
+    // Pedido 110 (L5): o cálculo do E4 deriva a natureza das fatias do T3 das filhas, sem extensão; o campo está disponível, mas a origem segue sem dado real até a tela.
+    expect((await get(app, '/api/v1/metricas/E4')).json().campoDisponivel).toBe(true);
     const s8 = (await get(app, '/api/v1/metricas/S8')).json();
     expect(s8.total.status).toBe('insuficiente');
     expect(s8.statusMeta).toBe('sem-referencia');

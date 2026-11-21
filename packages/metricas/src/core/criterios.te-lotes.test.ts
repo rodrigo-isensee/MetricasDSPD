@@ -2,6 +2,7 @@ import { origemDaMetrica } from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
 import {
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
+  VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_T7_DADO_REAL,
@@ -42,6 +43,15 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
     expect(origemDaMetrica('T12')).not.toBe('real')
+  })
+
+  it('L5: E4 registra a natureza pelas fatias do T3 (2026-11-21), afetando só ela, e segue fora do mapa real até a tela mostrar o n fracionário', () => {
+    const v = VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3
+    expect([...v.afeta]).toEqual(['E4'])
+    expect(v.id).toBe('criterio-2026-11-21-e4-natureza-pelas-fatias-t3')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+    expect(origemDaMetrica('E4')).toBe('sem-dado')
   })
 
   it('ids de versão são únicos na biblioteca', () => {

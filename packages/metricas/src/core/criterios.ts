@@ -470,6 +470,18 @@ export const VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO: VersaoCriterio = 
   afeta: ['T12'],
 }
 
+/**
+ * Pedido 110 (plano 110-plano-taticas-estrategicas, L5, decisões do dono Q-9, Q-13 C e Q-13b, 2026-11-20): o E4 deriva Evoluir e Manter das fatias do T3 das entregas
+ * filhas concluídas (a natureza de hoje); o projeto aparece nas duas, proporcional às filhas; projeto sem filha concluída fica numa contagem à parte.
+ */
+export const VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3: VersaoCriterio = {
+  id: 'criterio-2026-11-21-e4-natureza-pelas-fatias-t3',
+  data: '2026-11-21',
+  descricao:
+    'E4 passou a derivar Evoluir e Manter das fatias do T3 das entregas filhas concluídas do projeto (Produto e Habilitador = Evoluir; Correção em produção e Saúde técnica e de processo = Manter), pela natureza de hoje; o projeto conta nas duas naturezas, proporcional às filhas concluídas; projeto sem entrega concluída fica fora da conta e é contado à parte',
+  afeta: ['E4'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -507,6 +519,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
+  VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
 ]
 
 /**
