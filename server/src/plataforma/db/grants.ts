@@ -61,6 +61,16 @@ export const COLUNAS_API_VERSAO: Readonly<Record<string, readonly string[]>> = {
   dim_card_versao: ['card_id', 'vigente_de', 'data_acordada'],
 };
 
+/**
+ * K-478: as colunas do mapa passam pelo filtro de `COLUNAS_PESSOA` antes de virar GRANT. Coluna de pessoa posta por engano no mapa faz a geração falhar
+ * (nunca é descartada em silêncio): o erro nomeia a coluna.
+ */
+export function colunasApiVersaoSemPessoa(mapa: Readonly<Record<string, readonly string[]>> = COLUNAS_API_VERSAO): Readonly<Record<string, readonly string[]>> {
+  const pessoa = Object.entries(mapa).flatMap(([t, cs]) => cs.map((c) => `dspd_bm.${t}.${c}`)).filter((id) => COLUNAS_PESSOA.includes(id));
+  if (pessoa.length > 0) throw new Error(`COLUNAS_API_VERSAO tem coluna de pessoa, que a API nunca lê: ${pessoa.join(', ')}`);
+  return mapa;
+}
+
 const COM = (nomes: string[], ...prefixos: string[]): string[] => nomes.filter((n) => prefixos.some((p) => n.startsWith(p)));
 const PROJECAO = /^(dim_card|dim_chamado|dim_sprint|fato_bloqueio|fato_etapa_chamado)$/;
 const IMUTAVEL = /^(stg_|evt_|rec_|fato_transicao$|fato_sprint_filho$)|_versao$/;
@@ -125,7 +135,7 @@ export function gerarGrants(S: Esquemas, cat: Catalogo): string[] {
       out.push(cols ? `GRANT SELECT (${cols.join(', ')}) ON ${schema}.${t} TO dspd_api` : `GRANT SELECT ON ${schema}.${t} TO dspd_api`);
     }
     if (chave === 'bm') {
-      for (const [t, colunas] of Object.entries(COLUNAS_API_VERSAO)) {
+      for (const [t, colunas] of Object.entries(colunasApiVersaoSemPessoa())) {
         const presentes = colunas.filter((c) => cat.bm[t]?.includes(c));
         if (presentes.length > 0) out.push(`GRANT SELECT (${presentes.join(', ')}) ON ${schema}.${t} TO dspd_api`);
       }

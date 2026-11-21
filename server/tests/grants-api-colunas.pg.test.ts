@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { COLUNAS_API_VERSAO, COLUNAS_FORA_DA_API, TABELAS_FORA_DA_API } from '../src/plataforma/db/grants.js';
+import { COLUNAS_FORA_DA_API, TABELAS_FORA_DA_API } from '../src/plataforma/db/grants.js';
 import { COLUNAS_PESSOA, EXCECOES_PESSOA, colunaDePessoa } from '../src/plataforma/db/lgpd.js';
 import { poolDe, prefixo, url } from './pg/ctx.js';
 
@@ -14,8 +14,8 @@ const AINDA_SEM_TABELA = new Set(['dspd_bm.agg_conhecimento_sistema.entregas']);
 /** Únicas tabelas com coluna de pessoa em que a API lê as demais colunas (GRANT por coluna). Qualquer outra tabela com coluna de pessoa fica inteira fora da API. */
 const LEITURA_PARCIAL_PERMITIDA = new Set(['dspd_bm.dim_card', 'dspd_bm.dim_card_versao']);
 
-/** Leitura parcial com colunas explícitas (K-471): a API lê dessas tabelas SÓ estas colunas; qualquer outra legível reprova. `dim_card` é coberta pelas demais guardas. */
-const COLUNAS_LIBERADAS_PARCIAL: Readonly<Record<string, readonly string[]>> = { 'dspd_bm.dim_card_versao': COLUNAS_API_VERSAO['dim_card_versao'] ?? [] };
+/** Leitura parcial com colunas explícitas (K-471), lista FIXA aqui e não tirada do mapa (K-478: alargar o mapa reprova): a API lê dessas tabelas SÓ estas colunas; qualquer outra legível reprova. `dim_card` é coberta pelas demais guardas. */
+const COLUNAS_LIBERADAS_PARCIAL: Readonly<Record<string, readonly string[]>> = { 'dspd_bm.dim_card_versao': ['card_id', 'data_acordada', 'vigente_de'] };
 
 type Coluna = { schema: string; tabela: string; coluna: string; legivel: boolean };
 
