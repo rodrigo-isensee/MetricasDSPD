@@ -857,6 +857,18 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
     expect(cartao).toHaveAttribute('aria-busy', 'true')
     expect(screen.getByTestId('anuncio-painel')).toHaveTextContent('Atualizando painel')
     await waitFor(() => expect(screen.getByTestId('atualizando-barra-O3')).toBeInTheDocument())
+    // K-497: a barra diz "Atualizando..." em texto (o mesmo do cartão recolhido), e sem animação com movimento reduzido.
+    expect(screen.getByTestId('atualizando-barra-O3')).toHaveTextContent('Atualizando...')
+    expect(screen.getByTestId('atualizando-trilho-O3').className).toMatch(
+      /motion-reduce:animate-none/,
+    )
+    // K-497 (K497-1): o texto é um selo na linha dos selos e o trilho fica fora do fluxo; nada empurra o conteúdo.
+    expect(screen.getByTestId('selos-O3')).toContainElement(
+      screen.getByTestId('atualizando-barra-O3'),
+    )
+    expect(screen.getByTestId('atualizando-barra-O3')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByTestId('atualizando-trilho-O3')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByTestId('atualizando-trilho-O3').className).toMatch(/\babsolute\b/)
     // O texto mantém a cor cheia: nada no cartão baixa a opacidade (contraste 4,5:1 enquanto atualiza).
     expect(cartao.querySelector('.opacity-80')).toBeNull()
     rerender(
