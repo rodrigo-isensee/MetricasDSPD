@@ -458,6 +458,18 @@ export const VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO: VersaoCriterio = {
   afeta: ['E1', 'E9', 'EI_FL3'],
 }
 
+/**
+ * Pedido 110 (plano 110-plano-taticas-estrategicas, L4, decisão do dono Q-4, 2026-11-20): o T12 conta a volta do compromisso para qualquer coluna anterior ao compromisso
+ * do quadro (não só o backlog); a volta de coluna de trabalho para o backlog não conta; card sem área solicitante vai para "Área não informada", contado à parte.
+ */
+export const VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO: VersaoCriterio = {
+  id: 'criterio-2026-11-21-t12-retorno-antes-do-compromisso',
+  data: '2026-11-21',
+  descricao:
+    'T12 passou a contar o card que volta da coluna de compromisso para qualquer coluna anterior ao compromisso do quadro (antes, só o backlog); a volta de coluna de trabalho para o backlog não conta; card sem área solicitante aparece em "Área não informada", contado à parte; sem publicar com menos de 20 itens',
+  afeta: ['T12'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -494,6 +506,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_T7_DADO_REAL,
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
+  VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
 ]
 
 /**
