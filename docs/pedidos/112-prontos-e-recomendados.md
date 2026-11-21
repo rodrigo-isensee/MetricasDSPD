@@ -761,3 +761,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 20:55: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-65.md 04120dcc707b62be1b3cef80091fff5bd972d29c21d7dbec6c03939b6e4933d1
 - 2026-11-21 20:55: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-45.md 6436488039939bd1d628d4a91d7065cfa04fb21d7ac82a51771d7d93e260674e
 - 2026-11-21 20:55: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-14.md 69d4d57374ffc93382b066f44e172ea72876f323daa231f0f192ca07ac8cae4b
+- 2026-11-21 20:56: E1.146 review do K-507 e K-509 aprovado em fcbb4bc4 sem achados (números de grants.ts conferidos; A1 a A4 do review do K-500 atendidos; nenhuma decisão mudou). Lote pedido (fila1355). O aviso do forge-check sobre a branch forge/upgrade-0.47.12 segue: o envio dela é do dono.
