@@ -141,6 +141,11 @@ describe('atende', () => {
     ['1.0.0-rc.2', '~1.0.0-rc.1', true],
     ['1.0.0-rc.2', '1.0.0-rc.2', true],
     ['1.0.0-rc.2', '1.0.0-rc.1', false],
+    // K-489: ordem de pré-release (numérico < alfanumérico; mais campos vence); esperado conferido no semver.
+    ['1.0.0-alpha', '^1.0.0-1', true],
+    ['1.0.0-1', '^1.0.0-alpha', false],
+    ['1.0.0-rc', '^1.0.0-rc.1', false],
+    ['1.0.0-rc.1', '^1.0.0-rc', true],
   ]
   for (const [instalada, faixa, esperado] of casos) {
     it(`${instalada} contra ${faixa} = ${esperado}`, () => {
