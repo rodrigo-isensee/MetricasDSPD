@@ -290,3 +290,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 06:19: E2.39 retrospectiva parcial da manhã gravada pelo agile-coach (docs/retros/112-parcial-21-11-manha.md): 8 lições, ERRO-JARVIS subiu para 10,6 por 100 briefs; quadro atualizado (K-445, K-470, K-478, K-479, K-477 e K-481 em Pronto).
 - 2026-11-21 06:21: K-482 integrado na develop (MR !116, develop 33037c51; pronto completo com o web e pg verdes): a develop do web voltou ao verde. K-491 espera o K-468 (mesmo arquivo de teste).
 - 2026-11-21 06:21: K-482 em Pronto no quadro (develop 33037c51).
+- 2026-11-21 06:25: K-487 no front integrado na develop do front (MR !80). Em Pronto no quadro.
