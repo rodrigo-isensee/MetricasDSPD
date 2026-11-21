@@ -93,7 +93,19 @@ describe('ramos dos componentes complementares', () => {
     renderizarCartao(<CartaoO14 filtros={FILTROS_FLUXO} />, { fonte })
     const el = await screen.findByTestId('metrica-O14')
     await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
-    expect(within(el).getByText(/3 sem origem informada/)).toBeInTheDocument()
+    expect(within(el).getByText(/3 demandas do período sem origem informada/)).toBeInTheDocument()
+  })
+
+  it('O14 usa o singular no aviso com uma demanda sem origem', async () => {
+    const fonte = new FonteAjustada({
+      O14: (r: Qualquer) => {
+        r.porOrigem.semCampo = 1
+      },
+    })
+    renderizarCartao(<CartaoO14 filtros={FILTROS_FLUXO} />, { fonte })
+    const el = await screen.findByTestId('metrica-O14')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
+    expect(within(el).getByText(/ 1 demanda do período sem origem informada/)).toBeInTheDocument()
   })
 
   it('Leia junto com id fora do catálogo do painel não desenha nada', async () => {

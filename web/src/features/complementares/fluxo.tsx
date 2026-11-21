@@ -398,7 +398,7 @@ export function CartaoO14({ filtros }: P) {
             orientacao="horizontal"
             modo="empilhado"
             unidade="itens entregues"
-            larguraRotulos={140}
+            larguraRotulos={220}
             categorias={linhas.map((l) => ({
               rotulo: l.nome,
               valores: Object.fromEntries(l.porTipo.map((p) => [p.tipo, p.entregues])),
@@ -408,7 +408,7 @@ export function CartaoO14({ filtros }: P) {
           <Leia>
             Por origem da demanda, nunca por pessoa.
             {semOrigem > 0
-              ? ` ${fmtInteiro(semOrigem)} sem origem informada, fora do gráfico.`
+              ? ` ${fmtInteiro(semOrigem)} ${semOrigem === 1 ? 'demanda' : 'demandas'} do período sem origem informada, fora do gráfico.`
               : ''}
           </Leia>
         </div>
