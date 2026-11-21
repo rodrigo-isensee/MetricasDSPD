@@ -267,7 +267,7 @@ export const APLICABILIDADE_FLUXO: Partial<Record<MetricaId, readonly FiltroFlux
   E8: [],
   // E9 é retrato do dia: só o sistema atua; o período é aceito e ignorado ("Não afetado por: Período").
   E9: ['sistema'],
-  // EI-FL1 e EI-FL3: o tipo é a dimensão (abas, um por vez), não filtro. EI-FL2 não usa tipo (tipos são de story); EI-FL3 tem o tipo de projeto como dimensão (abas).
+  // EI-FL1: o tipo é a dimensão (abas, um por vez), não filtro. EI-FL2 não usa tipo (tipos são de story). EI-FL3 é de segmento único (todos os projetos juntos, decisão do dono Q-5), sem abas por tipo.
   EI_FL1: ['equipe', 'sistema', 'periodo'],
   EI_FL2: ['equipe', 'sistema', 'periodo'],
   EI_FL3: ['sistema', 'periodo'],

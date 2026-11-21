@@ -45,6 +45,9 @@ describe('Espera invisível por nível, segmentada', () => {
       'Espera invisível: 19%',
     )
     expect(within(el).queryByText('Acima de 50%')).toBeNull()
+    expect(within(el).getByTestId('leitura-EI-FL1')).toHaveTextContent(
+      /^Incidente: o cliente espera /,
+    )
     await userEvent.click(within(el).getByRole('tab', { name: /Requisição/ }))
     expect(roteador.state.location.search).toContain('ei_fl1=requisicao')
     expect(within(el).queryByTestId('ei-indice-fl1-incidente')).toBeNull()
@@ -73,6 +76,7 @@ describe('Espera invisível por nível, segmentada', () => {
     const { el: fl2, unmount } = await pronto('EI-FL2')
     expect(within(fl2).queryByRole('tablist')).toBeNull()
     expect(within(fl2).getByTestId('ei-indice-fl2')).toHaveTextContent('64%')
+    expect(within(fl2).getByTestId('leitura-EI-FL2')).toHaveTextContent(/^O cliente espera /)
     unmount()
     const { el: fl3 } = await pronto('EI-FL3')
     expect(within(fl3).queryByRole('tablist')).toBeNull()
@@ -94,6 +98,7 @@ describe('Espera invisível por nível, segmentada', () => {
     await userEvent.click(within(el).getByRole('tab', { name: /^P3/ }))
     expect(within(el).getByTestId('ei-cliente-sust-p3')).toHaveTextContent(/h úteis/)
     expect(within(el).getByTestId('ei-time-sust-p3')).toBeInTheDocument()
+    expect(within(el).getByTestId('leitura-EI-SUST')).toHaveTextContent(/^P3: o cliente espera /)
     expect(within(el).getByText('Fonte: Acelerato')).toBeInTheDocument()
     expect(within(el).queryByText('Fonte: BusinessMap')).toBeNull()
   })
@@ -226,6 +231,7 @@ describe('Espera invisível por nível, segmentada', () => {
       />,
     )
     const leitura = await screen.findByTestId('leitura-EI-FL3')
+    expect(leitura).toHaveTextContent(/^O cliente espera /)
     expect(leitura).toHaveTextContent('Todos os tipos de projeto estão juntos.')
     expect(leitura).not.toHaveTextContent(/Todos os projetos:/)
     expect(screen.queryByRole('tablist')).toBeNull()
