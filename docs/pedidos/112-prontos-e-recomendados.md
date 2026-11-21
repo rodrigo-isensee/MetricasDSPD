@@ -47,6 +47,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.26 (qa-engineer): QA do K-470.
 - E2.27 (react-frontend): K-466, recomendados do K-463 e o motivo do S1 em linguagem do usuário.
 - E2.28 (react-frontend): K-477 e K-481, altura do botão com toque no e2e e a cobertura do web listando o arquivo descoberto.
+- E2.29 (tech-lead): review do K-477 e K-481.
+- E2.30 (qa-engineer): QA do K-477 e K-481.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -220,3 +222,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:15: E1.31 segurança do K-479 no front revalidada em 0324b45a (outro repositório): A1 resolvido. Os três portões verdes; lote da develop do front pedido (fila1165). Os A1, A2 e A4 do review viram o cartão K-484.
 - 2026-11-21 04:23: K-478 (GRANTs) integrado na develop (MR !112, develop adbd3fd2; pronto e pg verdes). Entra na próxima promoção do back.
 - 2026-11-21 04:23: E2.28 (K-477 e K-481) commitada pelo react-frontend (e093676 (outro repositório), sem push); cobertura 100%, 2123 testes. ERRO-JARVIS: o brief apontou web/src/components/MarcadorOculto.tsx (é components/ui/) e não citou o teste do K-446 que afirmava as classes; o agente ajustou preferencias.test.tsx. Push pedido (fila1168).
+- 2026-11-21 04:25: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-19.md f915e8c1baef368f42db379569d8299aa3f2dcbbea9bf8f4057bfb7a219fe898
+- 2026-11-21 04:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-14.md 92493c2f0dd4aaa54a3b2386eac9c890b6ba7132402f9d0e2cb77a487335a0dd
