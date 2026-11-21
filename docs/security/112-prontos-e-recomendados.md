@@ -2,8 +2,8 @@
 tipo: revisao-seguranca
 contrato: 1
 pedido: 112-prontos-e-recomendados
-branch: fix/112-k484-checar-pacotes-faixas
-commit: 410b59a921d6c1c5e92402eef0cc360d99cd476e
+branch: fix/112-k489-prerelease-testes
+commit: 3124dba8a6696173c76570e5b5fa20d084279c82
 parecer: aprovado
 revisor: forge:security-engineer
 data: 2026-11-21
@@ -67,5 +67,17 @@ Conferido sem achado:
 - Semântica contra referência: diferencial contra `semver@7.8.6` (já no `node_modules` do front, `satisfies` sem `includePrerelease`) em 1.029.888 pares (versões M.m.p em {0,1,2,10} com 9 pré-releases; faixas exatas, parciais, `^` e `~`): 0 divergências. Faixa parcial com pré-release (`:61`) devolve `null` (não julga, não bloqueia), como as demais formas fora do escopo.
 - `eslint.config.js:135-136,143-147,151,154`: antes, `**/scripts` ignorava `scripts/`, `web/scripts/` e `e2e/scripts/` (as três únicas pastas `scripts` fora de `node_modules`); agora só `web/scripts` e `e2e/scripts` seguem ignoradas e `scripts/**/*.mjs` passa a ter as regras recomendadas do ESLint com globais de Node. O `scripts/**` acrescentado às exclusões dos blocos estritos (`:151`, `:154`) é relativo à raiz e só cobre a pasta que antes já estava fora do lint. Nenhuma regra que valia foi desligada; `eslint --print-config scripts/checar-pacotes.mjs` = 61 regras, nenhuma `off`; `eslint scripts/` sem erro.
 - `node --test scripts/checar-pacotes.test.mjs` em 410b59a9: 46 pass, 0 fail. Suíte inteira e e2e não rodados (o brief dispensa; sem PR para a branch, a suíte fica para o CI do PR); este parecer não afirma CI verde.
+
+Parecer: aprovado, sem achado aberto.
+
+## Revisão K-489 em 3124dba8 (pedido 112, E1.54)
+
+Delta lido: `git diff 17b3aa28..3124dba8` no repositório do front: só `scripts/checar-pacotes.test.mjs` (+5 linhas, `:144-148`); nada mais mudou no meu domínio. O `commit:` do frontmatter passou de `410b59a9` a `3124dba8` e o `branch:` à do K-489 (o `Revisar-sha:` do brief, `33037c51`, é do repositório principal). Já lido e não relido: o script, conferido nas rodadas acima. Gatilhos: teste da catraca do pronto (classe C).
+
+Conferido sem achado:
+
+- Comparador e validação do nome intactos: `git diff --quiet 17b3aa28 3124dba8 -- scripts/checar-pacotes.mjs package.json` = rc 0; `NOME_VALIDO` segue em `scripts/checar-pacotes.mjs:10`, testado antes do `join` em `:116`.
+- Os 4 casos novos (`scripts/checar-pacotes.test.mjs:145-148`) só acrescentam linhas à tabela de `atende`; nenhum caso existente removido ou trocado, sem `skip` nem import novo. Esperados conferidos contra `semver@7.8.6` e `semver@6.3.2` do `node_modules` do front (`satisfies`): `1.0.0-alpha`/`^1.0.0-1` true, `1.0.0-1`/`^1.0.0-alpha` false, `1.0.0-rc`/`^1.0.0-rc.1` false, `1.0.0-rc.1`/`^1.0.0-rc` true; iguais aos da tabela.
+- `node --test scripts/checar-pacotes.test.mjs` em 3124dba8: 50 pass, 0 fail. Suíte inteira e e2e não rodados (o brief dispensa; sem PR para a branch, a suíte fica para o CI do PR); este parecer não afirma CI verde.
 
 Parecer: aprovado, sem achado aberto.
