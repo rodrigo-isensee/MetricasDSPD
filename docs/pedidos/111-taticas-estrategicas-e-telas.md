@@ -553,3 +553,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 07:23: E1.51 delta do QA dos testes do L7 aprovado em 237be385 (cobertura do server 100%; mutante em lerVinculos morre). Lote do L7 de novo (fila1218).
 - 2026-11-21 07:37: front no contrato 0.5.0 com o K-469 integrado na develop do front (MR !83; pronto e e2e complementares e estrategico-011-lote1 verdes). Segue a promoção e publicação do front. Depois de publicado, K-494 (E4 no mapa real do back) fica liberado. K-490 parte do front liberada.
 - 2026-11-21 07:39: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-34.md 306f0b2b8077353f875b02aa6b384b1885e4de08b5bfeb19a7ad40dba0ebc393
+- 2026-11-21 07:47: front no ar na homolog (pipeline 192535, homolog cb1f6b30): 0.5.0 com L3, O14 e K-469, mais K-479, K-477, K-481, K-487, K-466 e K-484. K-494 liberado (worktree pedida, fila1229).
