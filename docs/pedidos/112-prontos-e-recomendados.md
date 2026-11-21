@@ -84,6 +84,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.63 (tech-lead): delta do review do K-450.
 - E2.64 (qa-engineer): delta do QA do K-450.
 - E2.65 (ux-designer): delta da UX do K-450.
+- E2.66 (qa-engineer): K-495, PainelPage.ir espera por estado.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -418,3 +419,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:03: E2.65 delta da UX do K-450 aprovado em 35dd96b5 (outro repositório) (efeito da reserva com n=1 aceito). Portões do K-473 lançados (E1.65 a E1.68).
 - 2026-11-21 09:05: E2.63 delta do review do K-450 aprovado em 35dd96b5 (outro repositório) (3 mutantes mortos; truque do e2e aceito); A2 recomendado (afirmar que a resposta foi segurada, para falhar claro se o mock mudar) vai ao K-497. Aguarda o delta do QA.
 - 2026-11-21 09:05: E2.64 delta do QA do K-450 aprovado em 35dd96b5 (3 mutantes mortos; spec de contraste 3 de 3). Três portões verdes; lote do front pedido (fila1251).
+- 2026-11-21 09:11: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-30.md 82b66af48a74b967838699cdb302bdb34e3cc9f9010054bd868be2572fa91e19
