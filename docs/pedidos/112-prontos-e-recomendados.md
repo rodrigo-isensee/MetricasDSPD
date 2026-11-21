@@ -370,3 +370,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 07:36: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-13.md 5bda41bb4298132e9ba56a6b116a5484671daf3647565fcbca18ad64e4b3780c
 - 2026-11-21 07:36: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-13.md 91d95a9ef35bcec219650e8cc370ff85f1ec0494b39abda16a2875d1ca226323
 - 2026-11-21 07:36: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-25.md 21ad93e92616005476f3af53d8ae6e11072e9d0e604915a8756e395651382e31
+- 2026-11-21 07:38: E1.58 (K-449): já estava feito na develop 63304172 (A2 e A3 com testes; 229 verdes); fechado sem mudança (forge-check vazio: não verificável, a ref é a base; a branch fica sem commit até a limpeza).
