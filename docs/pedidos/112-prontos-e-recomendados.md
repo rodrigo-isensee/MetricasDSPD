@@ -57,6 +57,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.36 (tech-lead): delta do review do K-466.
 - E2.37 (qa-engineer): K-487 no front, frontmatter do parecer 110-e2e-develop-vermelho.
 - E2.38 (tech-lead): review do K-487 no front.
+- E2.39 (agile-coach): retrospectiva parcial da manhã de 21/11 (pedidos 111 e 112).
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -285,3 +286,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:59: E1.40 delta do review do K-482 aprovado em a2cefba3. Achado: quem mudou o hash das extensões do web foi o L6 (48e05968), não o K-482; a develop 8de0e42b está com o teste de paridade do web vermelho desde o L6. ERRO-JARVIS: na fila1181 pedi para repetir só o pronto do server do L6, e o do web não foi conferido de novo. O K-482 conserta a develop: lote prioritário. A1 (comentário e mensagem atribuem a troca ao K-482): a mensagem do squash diz a origem certa; o comentário vai ao cartão K-491 com o A2 (hash velho em e2e/tests-api/tatico-011-lote2.spec.ts:11). Aguarda o delta do QA.
 - 2026-11-21 06:00: E1.41 delta do QA do K-482 aprovado em a2cefba3 (81 e 271 testes; base, Acelerato e escala iguais). Lote do K-482 pedido à frente (fila1198), com pronto completo.
 - 2026-11-21 06:04: K-477 e K-481 integrados na develop do front (MR !79, 8137bd4e; pronto e apontamento-qa verdes). Entram na próxima promoção do front.
+- 2026-11-21 06:16: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-1.md 76e8b3898ddf7e7b454bb8241cadd2aec052adb5ca68c1ee1845ff34c68d0703
