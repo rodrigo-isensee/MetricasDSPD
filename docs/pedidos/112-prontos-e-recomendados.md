@@ -487,3 +487,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:37: E1.81 (K-452) feita sem commit: isolate false NÃO adotado. Hoje a cobertura do web leva 3m57s (121 arquivos, 1943 testes, 100%); com isolate false, 8m00s, 11 testes vermelhos em 8 arquivos, erro de pool e worker morto (vazamento de estado e memória). Só o comentário com a medida entra no web/vite.config.ts, para ninguém tentar de novo. Commit local pedido (fila1275).
 - 2026-11-21 10:37: E1.82 (K-476) feita sem commit: min-h-11 fora do AvisoRegistroIncompleto (a classe alvo garante o toque); a asserção do teste confere alvo; 8 verdes, tsc e eslint limpos. Commit local pedido (fila1276).
 - 2026-11-21 10:37: entrega conferida e4742e3beca4a51309eb0ec01a9b5e4e1dc0d4a3
+- 2026-11-21 10:37: entrega conferida 9cfa5e134f31a54d181e0ac1b5a0267cb105e72e
