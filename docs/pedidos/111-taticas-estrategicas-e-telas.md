@@ -411,3 +411,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 02:29: fila1061: L4 MESCLADO na develop do back (!104, e625462a); promoção e publicação levam também K-120, K-475, K-462, K-174 l1 e K-471. fila1139: merge da develop na te-l5 (data do L5 vira 2026-11-21 na resolução).
 - 2026-11-21 02:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-19.md 537926af39e9aac126e65b554a80512dca67cea825ef698e2e7b6864be48adb7
 - 2026-11-21 02:30: fila1139: merge da develop e625462a na te-l5 com 5 conflitos; E1.41 resolve e troca a data da versão do E4 para 2026-11-21.
+- 2026-11-21 02:36: E1.41 conflitos do L5 resolvidos (lado da develop no L1 a L3, L4 e K-462; L5 por cima) e versão do E4 para criterio-2026-11-21-e4-natureza-pelas-fatias-t3; metricas 1552 com 100%, server 3058. O autor editou também o parecer do review (não é dele): o assistente desfaz essa edição (fila1141) e conclui o merge; delta do review depois.
