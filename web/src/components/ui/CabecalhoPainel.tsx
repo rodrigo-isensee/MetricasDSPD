@@ -38,14 +38,25 @@ export function CabecalhoPainel({
   children,
 }: Props) {
   const [aviso, setAviso] = useState('')
+  // Cada cópia bem-sucedida soma 1: um segundo toque dentro dos 5 s reinicia o prazo e reanuncia (K-455).
+  const [copias, setCopias] = useState(0)
+  const [anuncio, setAnuncio] = useState('')
   const [manual, setManual] = useState<string | null>(null)
   const campo = useRef<HTMLInputElement>(null)
+  const botaoCopiar = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!aviso) return undefined
     const t = setTimeout(() => setAviso(''), 5000)
     return () => clearTimeout(t)
-  }, [aviso])
+  }, [aviso, copias])
+  useEffect(() => {
+    // A região de status já está montada e vazia; o texto chega depois (um texto que nasce junto com a região
+    // pode não ser lido). Limpar o texto a cada cópia e pô-lo 100 ms depois faz o segundo toque ser anunciado de novo.
+    if (copias === 0) return undefined
+    const t = setTimeout(() => setAnuncio('Link copiado.'), 100)
+    return () => clearTimeout(t)
+  }, [copias])
   useEffect(() => {
     // iOS: select() não funciona em campo readOnly; foco + setSelectionRange seleciona o endereço.
     if (manual && campo.current) {
@@ -80,8 +91,13 @@ export function CabecalhoPainel({
       await navigator.clipboard.writeText(url)
       setManual(null)
       setAviso('Link copiado.')
+      setAnuncio('')
+      setCopias((c) => c + 1)
     } catch {
       setManual(url)
+      // Copiou há menos de 5 s e agora falhou: o "Link copiado" anterior não vale mais.
+      setAviso('')
+      setAnuncio('')
     }
   }
 
@@ -107,7 +123,12 @@ export function CabecalhoPainel({
             aria-label="Ações do painel"
             className="flex flex-wrap items-center gap-2"
           >
-            <Botao onClick={() => void copiar()} data-testid="copiar-link" className="text-xs">
+            <Botao
+              ref={botaoCopiar}
+              onClick={() => void copiar()}
+              data-testid="copiar-link"
+              className="text-xs"
+            >
               <Icone nome="link" />
               {aviso ? (
                 'Link copiado'
@@ -128,12 +149,11 @@ export function CabecalhoPainel({
         {publico ? ` ${publico}` : ''}
       </p>
       {frescor}
-      <div role="status" className="sr-only">
-        {aviso}
-      </div>
+      <p role="status" className={manual ? 'text-sm' : 'sr-only'}>
+        {manual ? 'Não foi possível copiar. Copie o endereço abaixo.' : aviso ? anuncio : ''}
+      </p>
       {manual && (
         <div className="flex flex-col gap-2 text-sm">
-          <p role="status">Não foi possível copiar. Copie o endereço abaixo.</p>
           <label className="flex flex-col gap-1">
             Copie o endereço desta visão:
             <input
@@ -143,7 +163,14 @@ export function CabecalhoPainel({
               className="w-full rounded-md border border-borda-controle bg-superficie px-2 py-1"
             />
           </label>
-          <Botao onClick={() => setManual(null)} className="self-start text-xs">
+          <Botao
+            onClick={() => {
+              setManual(null)
+              // O campo some com o foco dentro dele: devolve o foco ao botão que o abriu (WCAG 2.4.3).
+              botaoCopiar.current?.focus()
+            }}
+            className="self-start text-xs"
+          >
             Fechar
           </Botao>
         </div>

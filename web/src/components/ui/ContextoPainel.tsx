@@ -131,6 +131,17 @@ export interface ItemAviso {
   conteudo: ReactNode
 }
 
+/**
+ * Texto do botão do grupo: "N avisos sobre estes dados: calibração do BusinessMap e do Acelerato". Quando todos os
+ * resumos começam pela mesma palavra, ela aparece uma só vez (sem "calibração ... e calibração ...").
+ */
+export function rotuloGrupoAvisos(resumos: readonly string[]): string {
+  const primeiras = resumos.map((r) => r.split(' ')[0])
+  const comum = primeiras.every((w) => w === primeiras[0]) ? primeiras[0] : undefined
+  const itens = comum ? resumos.map((r) => r.slice(comum.length).trim()) : [...resumos]
+  return `${resumos.length} avisos sobre estes dados: ${comum ? `${comum} ` : ''}${itens.join(' e ')}`
+}
+
 const CLASSE_BOTAO_GRUPO =
   'alvo inline-flex w-fit items-center gap-1 rounded-md border border-acento bg-acento-fundo px-2 py-1 text-sm font-semibold text-acento'
 
@@ -145,14 +156,19 @@ const CLASSE_BOTAO_GRUPO =
 export function GrupoAvisos({
   itens,
   carregando = false,
+  reserva,
 }: {
   itens: readonly ItemAviso[]
   carregando?: boolean
+  /** Os resumos esperados quando o estado chegar: a reserva usa o texto do botão real (mesma quebra de linha, mesma altura). */
+  reserva?: readonly string[]
 }) {
   const [aberto, setAberto] = useState(false)
   const idRegiao = useId()
   const n = itens.length
-  if (n === 0) {
+  // Com n=1 e a outra fonte ainda carregando, o grupo final pode virar botão: reserva a altura dele também (K-450).
+  const reservaDoBotao = reserva && reserva.length >= 2
+  if (n === 0 || (n === 1 && carregando && reservaDoBotao)) {
     return carregando ? (
       <div
         aria-hidden="true"
@@ -160,7 +176,8 @@ export function GrupoAvisos({
         data-testid="grupo-avisos-reserva"
       >
         <Icone nome="info" className="size-3.5" />
-        <span>Avisos sobre estes dados</span>
+        <span>{reservaDoBotao ? rotuloGrupoAvisos(reserva) : 'Avisos sobre estes dados'}</span>
+        <Icone nome="chevron" className="size-3.5" />
       </div>
     ) : null
   }
@@ -184,7 +201,7 @@ export function GrupoAvisos({
         data-testid="grupo-avisos-botao"
       >
         <Icone nome="info" className="size-3.5" />
-        {`${n} avisos sobre estes dados: ${itens.map((i) => i.resumo).join(' e ')}`}
+        {rotuloGrupoAvisos(itens.map((i) => i.resumo))}
         <Icone nome="chevron" className={`size-3.5${aberto ? ' rotate-180' : ''}`} />
       </button>
       <div id={idRegiao} hidden={!aberto} className="flex flex-col gap-2">
