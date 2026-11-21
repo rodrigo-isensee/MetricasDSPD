@@ -213,6 +213,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.138 (tech-lead): review do K-461.
 - E1.139 (qa-engineer): QA do K-461.
 
+## Decisões do usuário (registro literal)
+DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
+
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
 - 2026-11-20 21:36: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-1.md bf99026dc8f46b2845c9cf013918791e91e60dc42e2e83b3757daa674e70ea25

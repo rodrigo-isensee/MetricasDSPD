@@ -186,6 +186,7 @@
 - E4.81 (react-frontend): K-496 no web do back, igual ao front, mais o teste do tick do Barras.
 - E4.82 (tech-lead): review do K-496 no web.
 - E4.83 (qa-engineer): QA do K-496 no web.
+- E4.84 (qa-engineer): conflito do seu parecer 110-e2e-develop-vermelho.md no merge da develop do front na branch dos gráficos.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -653,3 +654,5 @@ DECISÃO DO DONO (2026-11-21 19:45): Q-19: limite do pacote do front dividido em
 - 2026-11-21 19:12: E4.82 review do K-496 no web aprovado em 40d9294b sem achados (igual ao front; dois mutantes mortos em cópia com canário; 451 verdes). Aguarda o QA E4.83.
 - 2026-11-21 19:16: E4.83 QA do K-496 no web aprovado em 40d9294b (451 vitest; e2e complementares 30; seis de sete mutantes mortos, inclusive o corteDoRotulo(110)); A1 recomendado: width do YAxis fixo em 110 sobrevive porque o jsdom não mede o eixo; fica registrado sem cartão (só pegável em e2e com medida). Dois portões verdes; commit e lote pedidos (fila1332).
 - 2026-11-21 19:45: Q-19 = A gravada. Próximos passos na branch dos gráficos com muitas categorias (front-graficos): commit da emenda do ADR 0003 e merge da develop do front pedidos (fila1339); depois o react-frontend aplica o limite dividido na medição de tamanho, delta dos portões e lote; o K-465 entra por cima. Fila do back em lotes de até 3 (fila1336). Quatro worktrees empilhadas criadas antes do cancelamento (k507-plano, k509-politica, k511-citacoes, k513-sem-sistema) ficam paradas, sem agente, até a fila liberar vaga no teto.
+- 2026-11-21 19:46: branch dos gráficos: emenda do ADR 0003 commitada (fc6b5a61 (outro repositório)); merge da develop do front com conflito só em docs/qa/110-e2e-develop-vermelho.md, parecer do QA: E4.84 ao qa-engineer para resolver (o assistente fecha o merge).
+- 2026-11-21 19:46: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-40.md 7356b1334dbe04d42440399ff61a6d1c8d346e464f0919dffdc53a15e22a21b1
