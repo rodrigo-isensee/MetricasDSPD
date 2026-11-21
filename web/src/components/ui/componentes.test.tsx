@@ -230,7 +230,8 @@ describe('CabecalhoPainel', () => {
       await waitFor(() =>
         expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado'),
       )
-      expect(screen.getByRole('status')).toHaveTextContent('Link copiado.')
+      // O texto chega depois da região (K-455): o anúncio vem logo após o aviso do botão.
+      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link copiado.'))
       expect(screen.getByRole('status')).toHaveClass('sr-only')
     })
 
@@ -281,6 +282,85 @@ describe('CabecalhoPainel', () => {
     expect(campo).toHaveFocus()
     await userEvent.click(screen.getByTestId('copiar-link'))
     await waitFor(() => expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull())
+  })
+
+  it('K-455: a região de status já existe vazia e recebe o texto da falha depois (anunciado)', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('negado')) },
+    })
+    render(<CabecalhoPainel {...props} />)
+    const regiao = screen.getByRole('status')
+    expect(regiao).toBeEmptyDOMElement()
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    await screen.findByLabelText('Copie o endereço desta visão:')
+    expect(screen.getByRole('status')).toBe(regiao)
+    expect(regiao).toHaveTextContent('Não foi possível copiar. Copie o endereço abaixo.')
+  })
+
+  it('K-455: ao Fechar o campo manual o foco volta ao botão de copiar (WCAG 2.4.3)', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('negado')) },
+    })
+    render(<CabecalhoPainel {...props} />)
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    const campo = await screen.findByLabelText('Copie o endereço desta visão:')
+    await waitFor(() => expect(campo).toHaveFocus())
+    await userEvent.click(screen.getByRole('button', { name: 'Fechar' }))
+    expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull()
+    expect(screen.getByTestId('copiar-link')).toHaveFocus()
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  it('K-455: se a cópia falha dentro dos 5 s de uma anterior, o "Link copiado" some', async () => {
+    const escrever = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValue(new Error('negado'))
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: escrever },
+    })
+    render(<CabecalhoPainel {...props} />)
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    await waitFor(() => expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado'))
+    await userEvent.click(screen.getByTestId('copiar-link'))
+    await screen.findByLabelText('Copie o endereço desta visão:')
+    expect(screen.getByTestId('copiar-link')).not.toHaveTextContent('Link copiado')
+    expect(screen.getByRole('status')).toHaveTextContent('Não foi possível copiar.')
+  })
+
+  it('K-455: um segundo toque dentro dos 5 s reanuncia e reinicia o prazo', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+    })
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      render(<CabecalhoPainel {...props} />)
+      const regiao = screen.getByRole('status')
+      expect(regiao).toBeEmptyDOMElement()
+      await userEvent.click(screen.getByTestId('copiar-link'))
+      await waitFor(() => expect(regiao).toHaveTextContent('Link copiado.'))
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000)
+      })
+      expect(regiao).toHaveTextContent('Link copiado.')
+      await userEvent.click(screen.getByTestId('copiar-link'))
+      // O texto sai e volta: é isso que a leitura de tela anuncia de novo.
+      await waitFor(() => expect(regiao).toBeEmptyDOMElement())
+      await waitFor(() => expect(regiao).toHaveTextContent('Link copiado.'))
+      // 4 s depois do segundo toque (8 s do primeiro) o aviso segue: o prazo recomeçou.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000)
+      })
+      expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado')
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1200)
+      })
+      expect(screen.getByTestId('copiar-link')).toHaveTextContent('Copiar link')
+      expect(regiao).toBeEmptyDOMElement()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 
@@ -770,13 +850,15 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
     expect(estado).toHaveAttribute('role', 'status')
   })
 
-  it('atualizando: o painel anuncia e o cartão só esmaece se passar de 150 ms', async () => {
+  it('atualizando: o painel anuncia e a barra de atualização só aparece se passar de 150 ms, sem esmaecer o texto (K-450)', async () => {
     const { rerender } = montar({ atualizando: true })
     const cartao = screen.getByTestId('metrica-O3')
     expect(cartao).toHaveAttribute('data-estado', 'atualizando')
     expect(cartao).toHaveAttribute('aria-busy', 'true')
     expect(screen.getByTestId('anuncio-painel')).toHaveTextContent('Atualizando painel')
-    await waitFor(() => expect(cartao.querySelector('.opacity-80')).not.toBeNull())
+    await waitFor(() => expect(screen.getByTestId('atualizando-barra-O3')).toBeInTheDocument())
+    // O texto mantém a cor cheia: nada no cartão baixa a opacidade (contraste 4,5:1 enquanto atualiza).
+    expect(cartao.querySelector('.opacity-80')).toBeNull()
     rerender(
       <MemoryRouter>
         <ProvedorContextoPainel
@@ -799,7 +881,7 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
       </MemoryRouter>,
     )
     expect(screen.getByTestId('anuncio-painel')).toHaveTextContent('Painel atualizado')
-    expect(cartao.querySelector('.opacity-80')).toBeNull()
+    expect(screen.queryByTestId('atualizando-barra-O3')).toBeNull()
   })
 
   it('selo "Janela fixa" só quando o período difere da janela de percentis', () => {
