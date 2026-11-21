@@ -189,6 +189,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.120 (qa-engineer): delta do QA do K-460.
 - E1.121 (ux-designer): K-508 e K-510, especificação do motivo sem dado real da Visão geral inteira e dos ajustes de acessibilidade do marcador.
 - E1.122 (node-backend): K-512, investigar e corrigir os testes de packages/metricas que ficam vermelhos conforme o ambiente.
+- E1.123 (tech-lead): review do K-508 e K-510.
+- E1.124 (qa-engineer): QA do K-508 e K-510.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -633,3 +635,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:51: E1.121 (K-508 e K-510) com o ux-designer. E1.122 (K-512) lançada na worktree k512-metricas-data (base 02f2c258, install feito), com o node-backend como autor e o tech-lead no review.
 - 2026-11-21 16:51: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-20.md 59aa546a616e7953430084111b7c2013926c1e4661f2dd94ae48b60ac8234bc2
 - 2026-11-21 16:53: E1.121 (K-508 e K-510) especificação feita sem commit (docs/ux/112-k508-k510.md): K-508 passa o motivo por fraseDoMotivo e o teste do K-453 afirma a frase e a ausência do texto técnico (CA-1 a CA-5); K-510 anúncio nomeia o botão da tela (CA-6 a CA-9), destino do foco depois de Mostrar nesta visita (CA-10 a CA-13), alvo de 44 px no Mostrar métricas da seção (CA-14, CA-15) e teste do Mostrar do NumeroChave (CA-16); o K-510 implementa depois do K-446/K-504 na develop. O mesmo no front vira o K-514; o motivo cru no NumeroChave.tsx:69 vira o K-515. Commit e push pedidos (fila1304); depois review e QA da especificação.
+- 2026-11-21 16:54: entrega conferida 685c892b702958d9742c214d40a07dde92a7752c
+- 2026-11-21 16:54: portões lançados: E1.123 K-508 e K-510; E1.124 K-508 e K-510.
+- 2026-11-21 16:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-56.md 194b1379135be1348a33df798f37a99959b5685c8f192269835e20027c1ae711
+- 2026-11-21 16:54: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-39.md 47f5f23956d589ac68480641774c0a617533f5de269824357d4a5d46034431e3
