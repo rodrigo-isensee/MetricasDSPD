@@ -415,3 +415,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-36.md d9f87a3e75e0b3a79e27fae55c2236664ab5d639269ca0602344b79b75f9f290
 - 2026-11-21 09:01: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-29.md cf987ebd5523249a59099a07079841a253c86aebb149ca5ab949299082c2970c
 - 2026-11-21 09:01: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-5.md c231212e8f3ddb0bddb30593cd48d27025b114002f01158d76cd43ef6d87c47e
+- 2026-11-21 09:03: E2.65 delta da UX do K-450 aprovado em 35dd96b5 (outro repositório) (efeito da reserva com n=1 aceito). Portões do K-473 lançados (E1.65 a E1.68).

@@ -65,6 +65,10 @@
 - E1.51 (qa-engineer): delta do QA dos testes de cobertura do L7.
 - E1.62 (node-backend): K-473, recomendados do L7 que sobraram.
 - E1.64 (node-backend): K-473, conferência do commit com o escopo completo (deploy/sql).
+- E1.65 (tech-lead): review do K-473.
+- E1.66 (qa-engineer): QA do K-473.
+- E1.67 (devops-engineer): revisão de devops do K-473 (deploy/sql).
+- E1.68 (security-engineer): segurança do K-473 (GRANT).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -596,3 +600,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 09:00: K-488 (textos do O14 no web do back) integrado na develop (MR !121, develop da6fc4b1). Parte do back do K-490 liberada. E4.72 delta do review do K-494 aprovado em 97d7554a.
 - 2026-11-21 09:01: entrega conferida 8191f6e5e13e2cfcc60197dc22a8353cf5733705
 - 2026-11-21 09:01: E4.73 delta do QA do K-494 aprovado em 97d7554a (complementares 30 verdes). Lote pedido (fila1250). E1.64 (K-473) conferida: entrega conferida 8191f6e5; quatro portões a seguir.
+- 2026-11-21 09:02: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-44.md 733090a9e4591c84a4af0ac407a76c131d5e3ffc62e693372fd2d5e8306d9346
+- 2026-11-21 09:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-36.md 90981433f9fd8289ac17b2ea9abb133c6ffb300f053c751590e832d1542920f2
+- 2026-11-21 09:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-devops-engineer-1.md 18f6ef074aeada0a6dc06df52137e9045f7eaa87e8e44251e7a455c7ffb1d0d5
+- 2026-11-21 09:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-security-engineer-4.md 6b4e969cf8f8c4cb4668e117ba89c19a585026b7630371db15576d431bf81c6d
