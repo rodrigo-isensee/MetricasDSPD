@@ -127,6 +127,8 @@
 - E4.35 (node-backend): K-468, conferência do commit com o escopo de arquivos certo.
 - E4.36 (node-backend): K-468, diff mínimo no qa-f6-painel.test.ts (só o título).
 - E4.37 (react-frontend): K-469, E4 com n fracionário e a contagem à parte (Q-13b), pacotes 0.5.0.
+- E4.38 (tech-lead): review do K-468.
+- E4.39 (qa-engineer): QA do K-468.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -440,3 +442,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 04:13: E4.35 parou: qa-f6-painel.test.ts reformatado inteiro no commit f28495f0 (+316 -120). ERRO-JARVIS: a liberação de prettier na fila1161 valia para teste dentro do format:check; o server não entra nele. Decisão do Jarvis (técnica, diff mínimo): opção b, E4.36 restaura o arquivo e reaplica só o título.
 - 2026-11-21 04:13: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-23.md 08b51357d465416c73a226b33fb260e7710f029ae4b25a983ac35c26d0456096
 - 2026-11-21 04:14: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-29.md 94108e86f25b349ec3ea5bb5d56b835c87a809acfee5f30822f22eadc2534c6f
+- 2026-11-21 04:15: E4.36 (K-468) feita sem commit: qa-f6-painel.test.ts +1 -1 contra a base, testes verdes; commit pedido ao assistente (fila1166), sem prettier no server.
+- 2026-11-21 04:17: entrega conferida cd21511decae1f8d395228493aceb4818333218e
+- 2026-11-21 04:17: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-32.md b07cb40306f9b8c1b2a7ac1718acca1a837a0b780537d01af87c54fd6048a628
+- 2026-11-21 04:17: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-24.md 311614cac07c4ea23fba9ab3cc8611efcaec4cd4e650322263ee6864aad90aaf
