@@ -74,6 +74,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.53 (ux-designer): delta da UX do K-480 no front.
 - E2.54 (react-frontend): K-456 e K-448, testes das Preferências e anúncio do Ocultar.
 - E2.55 (react-frontend): K-450 e K-455, recomendados da F7b e da F13 no painel.
+- E2.56 (qa-engineer): EI-01 e EI-09 do b3-sust-ei-vg na develop do front depois da 0.5.0: diagnóstico.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -377,3 +378,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 07:46: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-32.md 47b63a1ff29f2ec48b7f7ab1d62670bf3367322aad460a09de3123a9db4092d9
 - 2026-11-21 07:51: E1.60 review do K-454 aprovado em 4fb0c335 com prova: tsc rc 0 e o spec rodado (55 verdes, 48 do RESP-01; mais lento 6,6 s). Lote pedido (fila1230).
 - 2026-11-21 08:16: lote do K-489 não mesclado: o pronto morreu com rc 137 (SIGKILL, memória baixa), não por teste; repetir com memória livre (fila1233).
+- 2026-11-21 08:19: back no ar na homolog (pipeline 192536, homolog b0123609): L7, K-482 e K-483 (e o que veio junto). Lote do K-480 no front não mesclado: pronto 137 (memória) e e2e b3-sust-ei-vg com EI-01 e EI-09 vermelhos (aguardando-coleta presente). Suspeita: a develop do front já está assim desde a 0.5.0 (o lote do K-469 não rodou esse spec). QA investiga (E2.56).
+- 2026-11-21 08:20: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-26.md 5ba6f806b21e683c08f3f9a912f135923525c0d020d0c42d33ae7bb97f006ecc
