@@ -52,6 +52,7 @@
 - E1.38 (react-frontend): os 2 e2e que ficaram atrás do L1 a L3 (EST-02 e SIS-CONS-03).
 - E1.39 (tech-lead): review dos 2 e2e ajustados ao segmento único do L3.
 - E1.40 (qa-engineer): QA dos 2 e2e ajustados ao segmento único do L3.
+- E1.41 (node-backend): L5 com a develop, conflitos e a data da versão do E4 para 21/11.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -408,3 +409,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 01:56: E2.27 delta do review do merge da K-445 aprovado em 50d31260 (união exata dos testes; nada da F5 perdido). OK pela fila1134. Melhoria vista: o brief de delta de merge deve usar git show --remerge-diff, não --cc (vai à retro).
 - 2026-11-21 02:15: E2.28 K-463 com cobertura de ramos 100% (50ce401, teste dos ramos sem nível e sem espera no DTO). Push e lote pela fila1137. fila1122: K-476 MESCLADO na develop do front (!73). fila1136: o L4 espera a vez na trava (soltou entre o teste e o MR); entra depois do K-174 l2.
 - 2026-11-21 02:29: fila1061: L4 MESCLADO na develop do back (!104, e625462a); promoção e publicação levam também K-120, K-475, K-462, K-174 l1 e K-471. fila1139: merge da develop na te-l5 (data do L5 vira 2026-11-21 na resolução).
+- 2026-11-21 02:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-19.md 537926af39e9aac126e65b554a80512dca67cea825ef698e2e7b6864be48adb7
+- 2026-11-21 02:30: fila1139: merge da develop e625462a na te-l5 com 5 conflitos; E1.41 resolve e troca a data da versão do E4 para 2026-11-21.
