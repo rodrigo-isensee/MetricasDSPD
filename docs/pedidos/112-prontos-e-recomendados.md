@@ -165,6 +165,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.96 (tech-lead): review do K-500.
 - E1.97 (tech-lead): review do K-501.
 - E1.98 (qa-engineer): QA do K-501.
+- E1.99 (tech-lead): review do K-452.
+- E1.100 (tech-lead): review do K-476.
+- E1.101 (tech-lead): review do K-474.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -543,3 +546,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-44.md 372b0f4b80e83891a4a5dbef069da2f0422012578a867e35a260552f095a54ab
 - 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-45.md 3570ae30ca4931e6412906ac3c505083ae569b738a522806f6540c1f2c2fa644
 - 2026-11-21 16:22: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-33.md c96a010539616b5ec512bd4332245aa1727ddfda17485f1dc60e56b4804d62ca
+- 2026-11-21 16:23: portões lançados: E1.99 K-452; E1.100 K-476; E1.101 K-474.
+- 2026-11-21 16:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-46.md d916e068a171ba7f2fc3121e59098f6af3e86596b3e6e25be16613881635a6c7
+- 2026-11-21 16:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-47.md e5e467f53c97d215a106d156c4854b032c4f19c79dc2d166be25fab0969f14b9
+- 2026-11-21 16:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-48.md dac3081d4915e8073c3158aae0d13d9dbea72d4241e5e9d11ee756c038686a25
