@@ -82,6 +82,7 @@
 - E2.26 (react-frontend): K-445 com a develop do front que já tem a F5, conflitos do merge.
 - E2.27 (tech-lead): delta do review do merge da develop na K-445.
 - E2.28 (react-frontend): K-463, fechar a cobertura de ramos do web.
+- E2.29 (react-frontend): K-445, fechar a cobertura de 100% do web.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -416,3 +417,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 02:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-30.md d34c6e3a64c5687f5fa0d87658162d8f8daeabc3fd182f2fa19d904977808968
 - 2026-11-21 02:37: fila1141: merge da develop na te-l5 concluído (bf2b0288; edição indevida no parecer desfeita). Delta do review E1.42 disparado. publicar-back: L4, K-471, K-462, K-174 l1, K-120 e K-475 NO AR na homolog (pipeline 192529, deploy 9426).
 - 2026-11-21 02:39: E1.42 delta do review do merge do L5 aprovado em bf2b0288 (diff contra a develop é só o L5; E4 fora do mapa; versão de 21/11). OK pela fila1142; depois o merge na te-l6.
+- 2026-11-21 02:48: fila1134: lote da K-445 com e2e 31 verdes e cobertura do web abaixo de 100% (linhas 99,98%). Não mesclado. E2.29.
+- 2026-11-21 02:49: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-28.md a0510b9bd2a30bcf69757169a894ddb1a8cfea0709a117f9cb05581f00fb4d76
