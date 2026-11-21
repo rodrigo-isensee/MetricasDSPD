@@ -201,6 +201,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.143 (tech-lead): delta do review do K-514.
 - E1.144 (react-frontend): K-508 no web, motivo da Visão geral inteira em linguagem do usuário (CA-1 a CA-5).
 - E1.145 (software-architect): K-507 e K-509, textos do plano 110 e da política de mudança de contrato.
+- E1.146 (tech-lead): review do K-507 e K-509.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -750,3 +751,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 20:50: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-13.md dbf837cf1fd9100522decb9d2caba52978a19815a7d7cb7c92a09d87607330b2
 - 2026-11-21 20:52: E1.145 (K-507 e K-509) feita sem commit: plano 110 com grants.ts:133, :126 e :75-76 (números da develop atual, não os do review); política com o .strict() que barra o aceite de campo obrigatório novo, o O1 do 065 como troca de tipo, a A4 enquanto a ADR 0034 é proposta (lado seguro, /api/v2) e o precedente do K-460 sem link quebrado. Fora do escopo, a linha 157 do plano 110 diz que o fato_vinculo recebe DELETE, e desde o K-473 não recebe: vira o K-519. Commit, prettier e docs:check pedidos (fila1353); depois review (classe T).
 - 2026-11-21 20:52: E1.144 (K-508 no web) feita sem commit: o motivo da Visão geral inteira passa por fraseDoMotivo; o teste do K-453 afirma a frase e a ausência do texto técnico; CA-5 (mesma frase na página e na parte) e CA-3 (motivo fora do mapa dá a frase genérica) com teste; mutante do motivo cru derruba os três; 88 verdes. Commit e push pedidos (fila1354); depois review ∥ QA (classe a confirmar).
+- 2026-11-21 20:54: portões lançados: E1.146 K-507 e K-509.
+- 2026-11-21 20:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-64.md b5bcc22581e0b9934a4002fcc726445bcc622e45bce87561a3c8b966b58aaf98
