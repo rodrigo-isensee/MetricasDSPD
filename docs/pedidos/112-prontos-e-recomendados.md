@@ -144,6 +144,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.75 (node-backend): K-460, aceite de uso único do S12 e do O17, fotografias e páginas do contrato regeneradas, docs:check verde.
 - E1.76 (software-architect): K-500, política de mudança de contrato com a coluna de aceite na v1 no §2 e a linha correspondente no §5.
 - E1.77 (ux-designer): K-501, como a tela Chamados por sistema mostra os chamados sem sistema do S12.
+- E1.78 (software-architect): K-451 e K-291, correções de texto no plano 110 (fato_vinculo) e na ADR 0030 (condição de merge do L2d e tabela de Leituras).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -460,3 +461,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:01: E1.76 (K-500) feita sem commit: §2 com a coluna Aceite na v1 permitido quando e as condições A1 a A4 (só restringe a saída; consumidores só web e front com o pacote; ninguém depende do valor recusado; ordem da ADR 0034 e minor), forma da decisão, molde aditivo e precedentes; §5 com a linha Incompatível com aceite na v1; classificador e aceitas.json intocados. Ponto para o review: O1 do 065 e S3 do 069 iriam hoje ao /api/v2 ou ao molde aditivo; A4 depende da ADR 0034, ainda proposta. docs:check não rodado (sem node_modules e o arquiteto não tem shell); commit local e docs:check pedidos ao assistente (fila1267); review do tech-lead depois do push. Lição do Jarvis: brief do arquiteto não pede comando (ele não tem shell).
 - 2026-11-21 10:01: entrega conferida f4045743f77b52755fae84ad0a93d4a132e6b444
 - 2026-11-21 10:02: entrega conferida 0489c1d3de641570ebde0d9b510db5553cf0073f
+- 2026-11-21 10:06: E1.78 (K-451 e K-291) lançada na worktree k451-k291-docs (local, sem push).
+- 2026-11-21 10:07: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-10.md 2f7900967fca63c6f3aa14ef23a26e4152bbf69cc41dc8e922fbd73005a39a52
+- 2026-11-21 10:07: K-475 já estava na develop (cache .vitest ignorado desde o E2.7, 43a5c008); a linha ficou na Entrada por erro do quadro e foi para Pronto; a worktree nova pedida (fila1268) não foi criada.
