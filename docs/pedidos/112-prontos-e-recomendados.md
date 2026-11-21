@@ -156,6 +156,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.87 (react-frontend): K-504, portar ao web do back o marcador do cartão oculto do K-074 F2 e tirar o aviso Desfazer com cronômetro (decisão 1 do K-446).
 - E1.88 (software-architect): K-505, tabela de mutantes do plano 112-k174 com a condição 2 morta pelo teste do K-502.
 - E1.89 (agile-coach): retrospectiva parcial do bloco sem GitDev (21/11 09:28 em diante).
+- E1.90 (tech-lead): review do K-493.
+- E1.91 (qa-engineer): QA do K-493.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -519,3 +521,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 11:02: E1.89 retrospectiva parcial do bloco sem GitDev lançada com o agile-coach (o trabalho local acabou; 15 itens esperam envio).
 - 2026-11-21 11:02: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-3.md 3efadfe9ac481733250a89df89f7579bbe1cc740a3627537d1e4324a3321e051
 - 2026-11-21 11:04: E1.89 retrospectiva parcial gravada (docs/retros/112-parcial-21-11-sem-gitdev.md): 1 h 34 min sem GitDev, 20 briefs, 15 itens prontos sem envio; ERRO-JARVIS 5 em 20 (25 por 100, subiu de 10,6). Lições: conferir o K-id na develop antes de abrir cartão antigo; conferir que arquivo, símbolo e dependência existem na base; brief ao arquiteto sem comando; descarga dos 15 itens em ordem quando o GitDev voltar. Sugestão à fábrica no cartão K-506 (o projeto só sugere). O quadro já estava com os 16 cartões entregues em Pronto.
+- 2026-11-21 16:13: K-493 no origin (5a294262); classe N: review E1.90 ∥ QA E1.91 no mesmo head.
+- 2026-11-21 16:13: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-40.md 983f5edce469ed3752e8a121257b7479f1b4d9637f881b5c1d10fc2bbb8de8b2
+- 2026-11-21 16:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-31.md 7b7af7de0fe647e96d7284395a21c611852d81853f23ee59105eb6d255f1f777
