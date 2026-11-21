@@ -189,6 +189,7 @@
 - E4.84 (qa-engineer): conflito do seu parecer 110-e2e-develop-vermelho.md no merge da develop do front na branch dos gráficos.
 - E4.85 (qa-engineer): encurtar o A3 do parecer de QA dos gráficos com muitas categorias.
 - E4.86 (react-frontend): limite dividido do pacote de gráficos (Q-19 = A) na medição de tamanho do front.
+- E4.87 (react-frontend): o mesmo limite dividido no gate de tamanho do e2e (e2e/scripts/tamanho-bundle.mjs).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -665,3 +666,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 19:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-41.md ec2ed35e7a5c7f793680bb0e6e591930c9e038d2ae30e91fd76fe82ca610fb7e
 - 2026-11-21 19:49: E4.85 A3 do parecer de QA dos gráficos encurtado (forge-check docs ok na branch). E4.86 lançada ao react-frontend.
 - 2026-11-21 19:49: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-39.md fbb6aba105af354bbef9808299c79fc3f6a3049bd5d46dcc20a7ac221c2f387f
+- 2026-11-21 19:54: E4.86 commitada em 5bbc1a1 (outro repositório): web/scripts/size.mjs mede F8a (graficos, 127,33 KB < 130) e F8b (charts, 8,44 KB < 10) à parte, com 4 testes e medida forçada falhando nas duas partes. ERRO-JARVIS: o brief deixou de fora o gate e2e/scripts/tamanho-bundle.mjs que a emenda também manda dividir (sem ele o gate falha com 135,77 KB no teto único de 135); E4.87 ao mesmo autor.
+- 2026-11-21 19:54: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-40.md 5cd2683ab95d603b8eb5f6ad17962f1d0d0c5a27b8390d9c9b366be3d2b2fc20
