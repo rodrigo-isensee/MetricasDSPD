@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { COLUNAS_FORA_DA_API, TABELAS_FORA_DA_API } from '../src/plataforma/db/grants.js';
+import { COLUNAS_API_VERSAO, COLUNAS_FORA_DA_API, TABELAS_FORA_DA_API } from '../src/plataforma/db/grants.js';
 import { COLUNAS_PESSOA, EXCECOES_PESSOA, colunaDePessoa } from '../src/plataforma/db/lgpd.js';
 import { poolDe, prefixo, url } from './pg/ctx.js';
 
@@ -12,7 +12,10 @@ const d = describe.skipIf(!url);
 const AINDA_SEM_TABELA = new Set(['dspd_bm.agg_conhecimento_sistema.entregas']);
 
 /** Únicas tabelas com coluna de pessoa em que a API lê as demais colunas (GRANT por coluna). Qualquer outra tabela com coluna de pessoa fica inteira fora da API. */
-const LEITURA_PARCIAL_PERMITIDA = new Set(['dspd_bm.dim_card']);
+const LEITURA_PARCIAL_PERMITIDA = new Set(['dspd_bm.dim_card', 'dspd_bm.dim_card_versao']);
+
+/** Leitura parcial com colunas explícitas (K-471): a API lê dessas tabelas SÓ estas colunas; qualquer outra legível reprova. `dim_card` é coberta pelas demais guardas. */
+const COLUNAS_LIBERADAS_PARCIAL: Readonly<Record<string, readonly string[]>> = { 'dspd_bm.dim_card_versao': COLUNAS_API_VERSAO['dim_card_versao'] ?? [] };
 
 type Coluna = { schema: string; tabela: string; coluna: string; legivel: boolean };
 
@@ -57,6 +60,13 @@ d('K-236: nenhuma tabela com GRANT ao dspd_api deixa coluna de pessoa ou não li
   it('tabela com coluna de pessoa só é legível pela API nas tabelas de leitura parcial permitidas; as demais ficam inteiras fora', () => {
     const comPessoa = new Set(COLUNAS_PESSOA.map((x) => x.split('.').slice(0, 2).join('.')));
     expect([...new Set(colunas.filter((c) => c.legivel && comPessoa.has(id({ schema: c.schema, tabela: c.tabela })) && !LEITURA_PARCIAL_PERMITIDA.has(id({ schema: c.schema, tabela: c.tabela }))).map((c) => id({ schema: c.schema, tabela: c.tabela })))]).toEqual([]);
+  });
+
+  it('nas tabelas de leitura parcial com colunas explícitas, a API lê exatamente as colunas liberadas, nem mais nem menos', () => {
+    for (const [tabela, liberadas] of Object.entries(COLUNAS_LIBERADAS_PARCIAL)) {
+      const legiveis = colunas.filter((c) => c.legivel && id({ schema: c.schema, tabela: c.tabela }) === tabela).map((c) => c.coluna).sort();
+      expect(legiveis, tabela).toEqual([...liberadas].sort());
+    }
   });
 
   it('nenhuma coluna com nome de pessoa é legível pela API, salvo exceção justificada (EXCECOES_PESSOA)', () => {
