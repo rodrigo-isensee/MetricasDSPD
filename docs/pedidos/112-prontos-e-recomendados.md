@@ -139,6 +139,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.70 (tech-lead): review e validação técnica do desenho do K-493 e do K-460.
 - E1.71 (node-backend): K-493, JSDoc e teste do status do nível só sobre indicadores.
 - E1.72 (node-backend): K-460, S12 e O17 recusam sistema vazio e o S12 conta à parte os chamados sem sistema.
+- E1.73 (software-architect): K-460, aceite ou /api/v2 da mudança incompatível de pattern no S12 e no O17 (política de mudança §2 e §5).
+- E1.74 (tech-lead): K-460, aceite ou /api/v2 da mudança incompatível de pattern no S12 e no O17 (política de mudança §2 e §5).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -438,3 +440,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:34: E1.71 (K-493) feita sem commit: JSDoc no status do nível e em semDadoReal (schemas.ts) e teste em visaoGeral.test.ts (com o S1 sem escala, o S1 não muda o status; mutante morre); contratos 242 e metricas 1672. Commit local e docs:check pedidos (fila1262); push e portões quando o GitDev voltar.
 - 2026-11-21 09:35: entrega conferida 5a29426239ea2a40c4e696925eca5e1f4eb2631f
 - 2026-11-21 09:40: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-16.md aa661012c376ac488b7c75413289b71aa20fda302a454e21ba5ac59f4be48068
+- 2026-11-21 09:45: E1.72 (K-460) feita sem commit: regex /\S/ no sistema do S12 e do O17; semSistema e semSistemaJanela opcionais só com contagem; teste novo s12-sem-sistema (7) e de rota; mutantes de filtro e de trim mortos; contratos 242, metricas 1678, server 3083 com o openapi.json regenerado (fora da lista do brief). docs:check falha: a ferramenta lê o pattern novo de S12 e O17 como mudança INCOMPATÍVEL (política §2 linha do pattern) e as páginas S12.md e O17.md estão desatualizadas. Pela §5, aceite ou /api/v2 é do arquiteto com o tech-lead, sem o dono: E1.73 e E1.74 lançadas em paralelo.
+- 2026-11-21 09:47: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-8.md 3e882d6f8dfbe2c03f9a57d075149066a98665c6a2dd15843cad41dca3ef9aae
+- 2026-11-21 09:47: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-39.md e344761b8a9d040a872b387ad0c37c0a665105e5c189170387deba0e81aec870
