@@ -25,6 +25,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.4 (react-frontend): K-459, e2e vermelhos herdados na develop do front (b12-fluxo, LV-10, CT-51 e alvos de toque de 44 px no apontamento a 375 px).
 - E2.5 (tech-lead): review do K-459.
 - E2.6 (qa-engineer): QA do K-459.
+- E2.7 (node-backend): K-475, o cache .vitest fora do controle de versão.
+- E2.8 (react-frontend): K-476, o min-h-11 sem efeito no AvisoRegistroIncompleto.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -97,3 +99,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:36: E1.17 review do lote 2 do K-174: código aprovado em 436c4313; entra só se o QA medir pelo menos 30% de queda na M0c ou 20% no gerarBaseMock (critério ganho-lote-2 do plano); se não, a branch é descartada e o K-174 fecha pelo lote 1. A1 e A2 recomendados (vão ao K-474).
 - 2026-11-20 22:42: E1.18 QA do lote 2 do K-174 aprovado em 436c4313: M0c de 73,2 para 13,75 ms a frio (-81%) e de 67,0 para 7,1 ms a quente (-89%), faixas sem sobreposição, soma das horas idêntica; gerarBaseMock sem ganho (dentro do ruído); hashes do mock iguais; 8 de 9 mutantes mortos (o da condição 2 sobrevive: A1 recomendado). Critério ganho-lote-2 atendido: lote 2 entra (fila1094).
 - 2026-11-20 22:44: fila1094: push do lote 2 do K-174 recusado: o remoto da branch está em 269ac1ba, não em 436c4313; sem force; o assistente investiga (fila1095).
+- 2026-11-20 22:49: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-6.md 2d4638ea340af5ed587111f9a4cb327dc4d11f74e52e9da0a5feacbce85c1dd5
