@@ -119,11 +119,9 @@ function MarcadoresOcultas() {
 function RestaurarPadrao({
   ocultos,
   gatilho,
-  aoRestaurar,
 }: {
   ocultos: readonly string[]
   gatilho: RefObject<HTMLButtonElement | null>
-  aoRestaurar: () => void
 }) {
   const { restaurarPadrao } = usePreferencias()
   const [aberto, setAberto] = useState(false)
@@ -165,7 +163,6 @@ function RestaurarPadrao({
             <Botao
               variante="primario"
               onClick={() => {
-                aoRestaurar()
                 restaurarPadrao()
                 setAberto(false)
               }}
@@ -234,11 +231,7 @@ export default function PreferenciasPage() {
           ))}
           <MarcadoresOcultas />
           <div className="flex flex-wrap items-center gap-3">
-            <RestaurarPadrao
-              ocultos={codigosOcultos}
-              gatilho={gatilho}
-              aoRestaurar={() => setAnuncioDesfeito('')}
-            />
+            <RestaurarPadrao ocultos={codigosOcultos} gatilho={gatilho} />
             {codigosOcultos.length === 0 && (
               <span id="restaurar-nada-oculto" className="text-sm text-texto-2">
                 Nada oculto no seu padrão.
