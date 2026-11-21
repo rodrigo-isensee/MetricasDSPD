@@ -15,7 +15,7 @@ pnpm run dev                            # SPA pela API local (VITE_FONTE=api, pa
 Chromium do Playwright (E2E, perf, Lighthouse):
 
 ```bash
-cd e2e && npx playwright install chromium
+cd e2e && pnpm exec playwright install chromium   # ou, da raiz: pnpm --filter ./e2e exec playwright install chromium
 # WSL/Linux sem libs do sistema e sem sudo:
 eval "$(bash scripts/setup-chromium-local.sh)"   # ou: pnpm run chromium:local (imprime o export)
 ```
@@ -166,7 +166,7 @@ Proteção (alvo): `develop`, `homolog` e `main` protegidas no GitDev (sem push 
 
 | Sintoma | Causa provável | Solução |
 |---|---|---|
-| E2E ou perf testam código antigo | `vite preview` velho na porta 4173 é reaproveitado (`reuseExistingServer` fora do CI) | `fuser -k 4173/tcp` (ou `lsof -ti:4173 \| xargs kill`), `pnpm run build` e rode de novo |
+| E2E ou perf param no início com "http://localhost:4173 is already used" | um `vite preview` (órfão ou de outra worktree) ocupa a porta; o Playwright só o reaproveita com `E2E_REUSAR=1` (K-120) | `fuser -k 4173/tcp` (ou `lsof -ti:4173 \| xargs kill`) e rode de novo, ou use portas próprias (`E2E_PORTA=4273 E2E_PORTA_ALT=4274`); `E2E_REUSAR=1` só quando o preview de pé é o build desta worktree |
 | `error while loading shared libraries: libnss3.so` (WSL) | Chromium sem libs do sistema | `cd e2e && eval "$(bash scripts/setup-chromium-local.sh)"` no mesmo shell |
 | Falha intermitente de C6 (tarefa longa), O1 a frio ou F5 | testes de tempo sob carga (suíte inteira em paralelo, máquina ocupada) | rode isolado: `pnpm run test:perf` sem outra suíte; reporte se persistir, **nunca** pule o teste |
 | C5 (heap) retorna NaN | `JSHeapUsedSize` não vem do headless-shell | conhecido; tratado como alerta no relatório do QA |

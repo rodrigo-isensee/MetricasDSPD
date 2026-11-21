@@ -5,6 +5,9 @@ import { defineConfig, devices } from '@playwright/test';
 const PORTA = Number(process.env.E2E_PORTA ?? 4173);
 const PORTA_ALT = Number(process.env.E2E_PORTA_ALT ?? 4174); // build com outra semente (critério C80)
 const CI = !!process.env.CI;
+// K-120: reaproveitar um preview já de pé só com E2E_REUSAR=1 (rodadas repetidas com o build conferido). Sem ela, porta ocupada
+// falha no início ("is already used") em vez de testar em silêncio o build de outra worktree (o falso D1 do pedido 037).
+const REUSAR = !CI && process.env.E2E_REUSAR === '1';
 // FA-5: com E2E_API_URL (API real local, `scripts/com-api-mock.sh`) a suíte roda só os projetos `*-api`, contra a SPA
 // buildada com VITE_FONTE=api, servida pelo `vite preview` com /api encaminhado à API (mesma origem, sem CORS).
 // Sem essa variável nada muda: os demais projetos são o grupo @mock (SPA com o mock embutido).
@@ -43,7 +46,7 @@ export default defineConfig({
     {
       command: `cd ../web && VITE_FONTE=mock pnpm exec vite build && VITE_FONTE=mock pnpm exec vite preview --port ${PORTA} --strictPort`,
       url: `http://localhost:${PORTA}`,
-      reuseExistingServer: !CI,
+      reuseExistingServer: REUSAR,
       timeout: 180_000,
     },
     ...(process.env.E2E_SEM_ALT
@@ -54,7 +57,7 @@ export default defineConfig({
         `cd ../web && VITE_FONTE=mock VITE_MOCK_SEMENTE=7 pnpm exec vite build --outDir dist-alt --emptyOutDir && ` +
         `pnpm exec vite preview --outDir dist-alt --port ${PORTA_ALT} --strictPort`,
       url: `http://localhost:${PORTA_ALT}`,
-      reuseExistingServer: !CI,
+      reuseExistingServer: REUSAR,
       timeout: 180_000,
     }]),
   ],

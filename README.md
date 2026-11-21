@@ -41,7 +41,7 @@ A coleta agendada (BusinessMap 06:00, Acelerato 06:30, releitura de domingo) rod
 ## Verificar
 
 - `pnpm run pronto` (raiz): lint, formatação, tipos (inclusive do `e2e`), testes, build e tamanho do bundle. `pnpm test` roda só os testes unitários e de propriedade; a E2E não entra.
-- E2E: `cd e2e && pnpm run chromium:local` (uma vez, baixa o Chromium local) e depois `pnpm run test:e2e` (ou `pnpm run test:e2e` na raiz); `pnpm run gate` para o gate completo. As evidências dos specs `*-evidencias` e do `a11y` vão para `e2e/evidencias-local/` (ignorada pelo git); só `pnpm run test:evidencias-qa` (QA, explícito) grava na pasta versionada de evidências do QA.
+- E2E: `cd e2e && pnpm run chromium:local` (uma vez, baixa o Chromium local) e depois `pnpm run test:e2e` (ou `pnpm run test:e2e` na raiz); `pnpm run gate` para o gate completo. Porta 4173 ou 4174 ocupada faz a E2E parar no início; um preview já de pé só é reaproveitado com `E2E_REUSAR=1` (K-120). As evidências dos specs `*-evidencias` e do `a11y` vão para `e2e/evidencias-local/` (ignorada pelo git); só `pnpm run test:evidencias-qa` (QA, explícito) grava na pasta versionada de evidências do QA.
 
 ## CI
 
