@@ -61,6 +61,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.16 (node-backend): K-174, lote 2 do plano (horasUteisEntre sem percorrer os dias do meio).
 - E1.17 (tech-lead): review do lote 2 do K-174 e decisão se ele entra.
 - E1.18 (qa-engineer): QA do lote 2 do K-174, com a medida M0c das métricas de idade.
+- E1.19 (node-backend): K-482, tirar naturezaProjeto da ExtensaoBM, do mock e do mapa do server (hash das extensões com as 4 condições do review E2.25).
+- E1.20 (devops-engineer): K-479, o pronto avisa quando o node_modules está defasado do package.json.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -174,3 +176,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 03:45: publicar-front: K-463 e K-476 NO AR na homolog (pipeline 192531, deploy 9428). K-466 aberto (fila1152).
 - 2026-11-21 03:47: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-5.md bdb732f4d3f29403f67f7eaa33c9d5d89beecbf102a9a2d80c3bd405ea435316
 - 2026-11-21 03:48: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-6.md 77ccb029bb2e70100fbc3e17ce06a82ecb42d1a43bd45bbf9c178d1b28425f9b
+- 2026-11-21 03:50: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-10.md 364ea1d3465082c98a6b05e78da68bc21c7df03bd41fe2d353905a687531d2ea
+- 2026-11-21 03:50: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-2.md 184ebc6f5f1e062c4dc09351acb93871bc247c30f9e4680913d897c84cfee0ce
