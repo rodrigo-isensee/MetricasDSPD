@@ -95,6 +95,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.39 (node-backend): K-482 com a develop, hash das extensões no teste de paridade do web.
 - E1.40 (tech-lead): delta do review do K-482.
 - E1.41 (qa-engineer): delta do QA do K-482.
+- E1.42 (node-backend): K-491, teste que pega hash do mock velho em web e e2e, e o comentário do e2e tático.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -291,3 +292,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 06:21: K-482 integrado na develop (MR !116, develop 33037c51; pronto completo com o web e pg verdes): a develop do web voltou ao verde. K-491 espera o K-468 (mesmo arquivo de teste).
 - 2026-11-21 06:21: K-482 em Pronto no quadro (develop 33037c51).
 - 2026-11-21 06:25: K-487 no front integrado na develop do front (MR !80). Em Pronto no quadro.
+- 2026-11-21 06:36: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-12.md 7f38de852ab1d4c4bfacbcc584103b64253e1e16beedcde875463e5eecdf411f
+- 2026-11-21 06:36: K-466 integrado na develop do front (MR !81; pronto e b3-sust-ei-vg verdes; e2e de tests-api NÃO rodado, sem API). K-480 liberado (worktree pedida, fila1207). K-468 com conflito no teste de paridade do web ao juntar com a develop (K-482): merge pedido em andamento (fila1207). E1.42 (K-491, portão) com o node-backend.
