@@ -35,6 +35,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.14 (tech-lead): review do K-462.
 - E2.15 (qa-engineer): QA do K-462.
 - E2.16 (react-frontend): volta do K-462, testes da frase nos painéis com prefixo e no FL2.
+- E2.17 (qa-engineer): delta do QA do K-462.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -128,3 +129,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:20: E2.14 review do K-462 aprovado em 4395365c; A1 recomendado (o ramo com prefixo não tem teste), vai ao K-473. Espera o QA E2.15.
 - 2026-11-20 23:23: E2.15 QA do K-462 reprovado: A1 bloqueante, só o FL3 tem teste da frase; o mutante de maiúscula sempre sobrevive (FL1, FL2 e Sustentação sem asserção). Volta E2.16.
 - 2026-11-20 23:23: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-4.md 004a62c7ab08f8ed23fea45a0197dfdc54b585499122d4fd811041de847833d6
+- 2026-11-20 23:26: E2.16 volta do K-462 feita sem commit: asserções no FL1 (Incidente: o cliente espera), FL2 (O cliente espera) e Sustentação (P3: o cliente espera); o mutante de maiúscula sempre derruba 2. Commit pela fila1110; delta do QA E2.17.
