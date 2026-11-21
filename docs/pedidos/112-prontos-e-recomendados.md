@@ -316,3 +316,5 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 06:56: E2.44 volta do K-480 no back feita sem commit: spec com +3 -3 contra a base (antes +651 -356); 28 testes. Commit pedido (fila1213); depois deltas de review e QA.
 - 2026-11-21 06:58: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-27.md 94f5278197acb8819cc8ade700fdbe86b662dde62190bc17316861b620e1cb0d
 - 2026-11-21 06:58: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-21.md 1a739fcf200dc61176377041faca23a54795dae99cf08d7162a04c296f0432e2
+- 2026-11-21 06:59: E2.45 delta do review do K-480 no back aprovado em cfff8f32 (spec +3 -3 contra a base; A1 resolvido). Aguarda o delta do QA.
+- 2026-11-21 07:00: E2.46 delta do QA do K-480 no back aprovado em cfff8f32 (SIS-CONS-03 verde; o frontmatter do parecer ficou em 5735ebd8, com a seção de revalidação no head novo). Lote pedido (fila1214).
