@@ -148,6 +148,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.79 (agile-coach): auditoria da coluna Entrada do KANBAN contra as develop do back e do front (cartões já entregues que ficaram abertos).
 - E1.80 (react-frontend): K-453, testes da 0.4.0 mais firmes no web (origem.test.tsx e gerar.test.ts).
 - E1.81 (react-frontend): K-452, medir isolate false no vitest do web e adotar só se não perder isolamento entre testes.
+- E1.82 (react-frontend): K-476 no web do back, tirar o min-h-11 sem efeito do AvisoRegistroIncompleto como o front já fez.
+- E1.83 (software-architect): K-474, recomendados de texto do plano do K-174 e do discovery do K-274.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -478,3 +480,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:21: entrega conferida 340a07587f7f7a1e8583f71a94bd4a6cbbd46536
 - 2026-11-21 10:23: E1.81 (K-452) lançada na worktree k452-vitest-isolate (local, sem push); a máquina está sem lote rodando (filas pausadas pelo GitDev), então a medida completa do web cabe agora, uma rodada por configuração.
 - 2026-11-21 10:24: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-16.md cf2f34a1419ee8a00f5953fdbc7393f2021f66ac71e3f3a1f2e5ffc3ca742c4c
+- 2026-11-21 10:29: E1.82 (K-476) lançada na worktree k476-web-min-h (local, sem push).
+- 2026-11-21 10:29: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-17.md faf39d210fa6de5fa1f748a7bfcc845737a4bb0717b8214e1bf4f7d794a3ab81
+- 2026-11-21 10:30: E1.83 (K-474, só a parte de texto) preparada na worktree k474-docs-medida; a parte de código do cartão (mutante da condição 2 que sobrevive às sondas fracionárias, QA E1.18 A1, e o docblock duplicado em calendario.ts:244) vira o K-502 do node-backend. Agentes novos seguram até a memória voltar ao piso (o K-452 roda a cobertura do web).
+- 2026-11-21 10:30: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-11.md 971be48b3f7563d4b76a755a00c6c10ddee7425120cf82ecb37cb22068d653c5
