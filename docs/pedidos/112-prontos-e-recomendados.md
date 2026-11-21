@@ -62,6 +62,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.41 (react-frontend): K-480 no web do back, Visão geral com segmento único e o ramo do FL3 no SIS-CONS-03.
 - E2.42 (tech-lead): review do K-480 no web do back.
 - E2.43 (qa-engineer): QA do K-480 no web do back.
+- E2.44 (react-frontend): volta do K-480 no back, diff mínimo no spec do SIS-CONS-03.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -306,4 +307,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 06:50: entrega conferida 5735ebd8273419e774063bc198ba916681712831
 - 2026-11-21 06:51: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-26.md f9d2f124714dd43cd2fb972202fe7a93b3e35eac706bdc9c2422efb69fe657d4
 - 2026-11-21 06:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-20.md e828b8f71794e16879119a1cd8f4c56bbfbb24e58b5fc10539729b239e08207e
-DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões que são para o forge em um texto e mande aqui. Aí depois dê como feito" → os 24 cartões [Forge] fora de Pronto (K-345, K-339, K-187, K-259, K-252, K-253, K-250, K-246, K-245, K-238, K-240, K-165, K-166, K-167, K-168, K-170, K-156, K-157, K-158, K-159, K-147, K-164, K-152, K-153) foram entregues ao dono em texto e movidos para Pronto.
+DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões que são para o forge em um texto e mande aqui. Aí depois dê como feito" → os 24 cartões [Forge] fora de Pronto (K-345, K-339, K-187, K-259, K-252, K-253, K-250, K-246, K-245, K-238, K-240, K-165, K-166, K-167, K-168, K-170, K-156, K-157, K-158, K-159, K-147, K-164, K-152, K-153) foram entregues ao dono em texto e movidos para Pronto. · atributos: confere=seguro; forge=0.47.12
+- 2026-11-21 06:54: E2.42 review do K-480 no back aprovado em 5735ebd8, A1 recomendado: o spec e2e/tests/intensivo-sistemico.spec.ts foi reformatado inteiro no commit (+651 -356 para 4 linhas; a mudança real é nas linhas 239 a 249). Decisão do Jarvis (técnica, como no K-468): diff mínimo antes do lote, na volta junto com o que o QA pedir.
+- 2026-11-21 06:54: E2.43 QA do K-480 no back aprovado em 5735ebd8 (28 testes, mutante morre, SIS-CONS-03 verde), com o mesmo A1 do review. Volta única E2.44 com o diff mínimo no spec.
+- 2026-11-21 06:55: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-10.md 043e89858d02945d9936e955f91b7611b2c353ab425672bc4fa0cf8ba4939f70
