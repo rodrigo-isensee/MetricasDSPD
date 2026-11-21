@@ -37,6 +37,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.14 (tech-lead): review do lote 1 do K-174.
 - E1.15 (qa-engineer): QA do lote 1 do K-174, com a medida do caso.
 - E1.16 (node-backend): K-174, lote 2 do plano (horasUteisEntre sem percorrer os dias do meio).
+- E1.17 (tech-lead): review do lote 2 do K-174 e decisão se ele entra.
+- E1.18 (qa-engineer): QA do lote 2 do K-174, com a medida M0c das métricas de idade.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -86,3 +88,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:27: E2.4 K-459 feito (6e792e1 no front-k459, só testes): b12-fluxo (9) e LV-10 ficaram atrás da P-110-41 (cartão grande abre recolhido): o teste expande antes de afirmar; CT-51 já passa; alvos de toque do apontamento: a regra F9a (MOB-CA-1 e 2) dá 44 px com ponteiro de toque e 24 px sem, a tela cumpre; os testes de 375 px passam a simular toque. ERRO-JARVIS: o brief mandou corrigir a tela sem conferir a regra decidida. 128 e2e verdes. Melhoria vista: min-h-11 inútil no AvisoRegistroIncompleto (cartão). Push e carimbo pela fila1089; review E2.5 e QA E2.6.
 - 2026-11-20 22:30: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-7.md 6eeca47ec2b2f6f32a115a29a7c503b45776bd4a8cf0c679a14b931ceeb69bc3
 - 2026-11-20 22:30: fila1089: K-459 no remoto do front (6e792e17) e carimbo no back. Review E2.5 disparado; QA E2.6 (e2e) depois, com a máquina mais leve. fila1051: L1 a L3 com merge da develop (3c20de2f), lote em curso.
+- 2026-11-20 22:32: E1.16 lote 2 do K-174 feito sem commit: caminho rápido com as condições, limites e guarda do plano, igual bit a bit nos sorteios e nos casos S1 a S5; metricas 1630 com 100%; 9 de 9 mutantes caem, inclusive o M1 que o plano dava como equivalente (corrigir a nota); sem ganho mensurável no gerarBaseMock (mediana 311 a 325 contra 334 a 339 ms, ruído maior); ganho esperado nas métricas de idade (M0c) não medido. Commit pela fila1091; review E1.17 decide se entra; QA E1.18 mede o M0c.
