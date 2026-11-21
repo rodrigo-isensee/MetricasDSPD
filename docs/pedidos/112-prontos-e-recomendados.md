@@ -207,6 +207,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.136 (ux-designer): delta da UX do K-497.
 - E1.137 (node-backend): K-461, uma lista só das métricas com origem real nos testes do F6.
 - E1.140 (node-backend): K-498, a tabela de hashes fixados do mock acusa fixação nova fora dela.
+- E1.141 (tech-lead): review do K-498.
 - E1.138 (tech-lead): review do K-461.
 - E1.139 (qa-engineer): QA do K-461.
 
@@ -710,3 +711,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 18:14: E1.140 (K-498) feita sem commit: o teste varre web/ e e2e/ e exige entrada na tabela para cada fixação de hash do mock, com arquivo e linha na mensagem; as 5 fixações de hoje cobertas; mutante de fixação nova morto em cópia sem cache e com canário; 6 verdes, typecheck e eslint ok. Commit pedido (fila1322); depois review e QA.
 - 2026-11-21 18:14: E2.68 (volta do K-495 com o K-499) commitada em a935d4f (outro repositório): prettier só no PainelPage.ts; os quatro 30_000 viraram TETO_PAINEL_PRONTO_MS; tsc do e2e ok; b3-sust-ei-vg e estados 30 verdes. Push pedido (fila1323); delta do review E2.69.
 - 2026-11-21 18:14: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-61.md 7f7865dc2fd153f42a83f19acf65a6a30fd4deccf53e4bf99b425313c5855200
+- 2026-11-21 18:15: entrega conferida 8b161e3c4b15a16ab67eb8e96fa8edb968bc40db
+- 2026-11-21 18:15: E2.69 delta do review do K-495 com o K-499 aprovado em a935d4f (outro repositório) (só formatação e a constante; nenhuma espera mais frouxa); A2 recomendado (comentário da constante desatualizado) fica sem cartão. Lote do front de novo pedido (fila1324). K-498 no origin (8b161e3c), classe T: review E1.141.
+- 2026-11-21 18:15: portões lançados: E1.141 K-498.
+- 2026-11-21 18:16: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-62.md 79dc034239708fa4e0d2e2677bcec21d50a01c9f362c1208a877f4e451745c1d
