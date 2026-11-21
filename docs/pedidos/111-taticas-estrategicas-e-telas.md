@@ -138,6 +138,7 @@
 - E4.46 (security-engineer): revisão de segurança do lock (0.5.0).
 - E4.47 (ux-designer): revisão de UX do front no contrato 0.5.0 com o K-469.
 - E4.48 (react-frontend): volta única do front no contrato 0.5.0 (E1 no L3, notas, textos e testes).
+- E4.49 (react-frontend): K-488 no web do back, textos do O14 por Origem da demanda.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -479,3 +480,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:27: E4.45 QA aprovado em a00979a4 (outro repositório), 578 testes; A1 e A2 recomendados (origens do O14 sem teste; e2e frouxos). Volta única E4.48 ao react-frontend com os bloqueantes A1 a A3 da UX, os recomendados de UX do front, o A1 do review e os A1 e A2 do QA.
 - 2026-11-21 05:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-31.md 6a38746170147e2826fce607f804e3ea10dca3eed392110df40dfcd58150ef1d
 - 2026-11-21 05:33: L6 integrado na develop (MR !114, develop 8de0e42b; pronto do server 3066 verdes na segunda rodada com a máquina livre, pg e e2e verdes). Segue a promoção do back com K-478 e K-470; o assistente junta a develop na te-l7 (L7).
+- 2026-11-21 05:39: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-32.md 9773867299f37b8de3bfdb85e1889bdc699721f1275ad216c04539e61c390a07
+- 2026-11-21 05:39: L6, K-478 e K-470 no ar na homolog (pipeline 192534, homolog ae82970e). Risco: os pacotes mudaram desde a 0.5.0 publicada (16 arquivos em packages/, inclusive contratos) e a versão segue 0.5.0; perguntado ao assistente se a publicação sobrescreveu ou pulou (fila1188); a decisão de versão é do tech-lead.
