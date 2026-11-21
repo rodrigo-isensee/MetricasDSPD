@@ -367,3 +367,4 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:29: E1.36 delta do review do merge do L4 aprovado em 9631b8c9 (cada arquivo igual a um dos lados; diff contra a develop é só o L4). OK pela fila1111, com a guarda da data da versão de critério (não mesclar depois da meia-noite sem ajustar).
 - 2026-11-20 23:37: fila1058: lote dos gráficos (9b16779a, sozinho): e2e 177 de 179 (os 2 de alvo de toque já corrigidos no K-459); pronto caiu só no orçamento de tamanho F8 gráficos 135,77 KB contra 135 KB (ADR 0003). Não mesclado. E4.32.
 - 2026-11-20 23:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-24.md a6eedc93fd178b361e7404229f3b9883561892184bcb92bc77b483c30b84670f
+- 2026-11-20 23:45: fila1071: pg do L7 em c4d5fe7c com 382 de 383; a falha é o caso (d) antigo do L1 a L3, já corrigido na develop; some no merge da develop na te-l7 (fila1114).
