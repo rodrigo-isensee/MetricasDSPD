@@ -2,37 +2,56 @@
 
 - **Propósito:** definir o que é mudança compatível ou incompatível, como versionar, e quem aprova.
 - **Público:** quem altera `packages/contratos`, rotas, eventos, chaves de armazenamento ou colunas expostas.
-- **Revisão:** 2026-10-11. Base: ADR 0007 (versionamento e formato), ADR 0014 (stack).
+- **Revisão:** 2026-11-21 (K-500: aceite na v1 no §2 e no §5). Base: ADR 0007 (versionamento e formato), ADR 0014 (stack), ADR 0034 (ordem back antes do front).
 
 ## 1. Versionamento da API HTTP
+
 - Prefixo `/api/v1` (`server/src/app.ts:61`). Saúde (`/health*`) e o webhook (`/webhooks/businessmap`) ficam fora do prefixo (`app.ts:55`, `:62`).
 - Mudança **compatível** não muda a versão: campo novo **opcional** na resposta, rota nova, valor novo aceito na entrada.
-- Mudança **incompatível** exige `/api/v2` em paralelo, com prazo de convivência combinado com o usuário: remover ou renomear campo, trocar tipo, tornar obrigatório um campo novo, remover valor de enum, endurecer a entrada.
+- Mudança **incompatível** exige `/api/v2` em paralelo, com prazo de convivência combinado com o usuário: remover ou renomear campo, trocar tipo, tornar obrigatório um campo novo, remover valor de enum, endurecer a entrada. A exceção é o aceite na v1, só nos casos e nas condições do §2.
 - A saída é validada pelo schema Zod antes de serializar (fora do schema = 500, `server/src/plataforma/erros.ts:40`); por isso o schema é o contrato e o `openapi.json` é gerado dele.
 - O OpenAPI gerado e o versionado precisam ser iguais: `pnpm --filter @metricas-dspd/server run openapi:verificar` (script `openapi:verificar` em `server/package.json`).
 
 ## 2. Compatibilidade: tabela de decisão
 
-| Mudança | Classe | Ação |
-|---|---|---|
-| Campo opcional novo na resposta | compatível | PR normal; atualizar `openapi.json` |
-| Rota nova | compatível | PR normal |
-| Remover ou renomear campo | incompatível | `/api/v2` |
-| Trocar tipo ou formato (ex.: data) | incompatível | `/api/v2` |
-| Campo obrigatório novo na resposta | incompatível | `/api/v2` |
-| Valor de enum removido | incompatível | `/api/v2` |
-| Parâmetro de entrada novo opcional | compatível | PR normal (entrada é `.strict()`: o antigo continua válido) |
-| Valor novo de enum **na resposta** | incompatível | `/api/v2`: um consumidor exaustivo (por exemplo, um `switch` no `web`) quebra |
-| Valor novo de enum **na entrada** | compatível | PR normal |
-| Campo opcional que passa a obrigatório **na resposta** | incompatível **para o gate** | semanticamente compatível (o servidor sempre o envia), mas o classificador não distingue; passa com aceite da mudança (ver abaixo) |
-| Campo opcional que passa a obrigatório **na entrada** | incompatível | `/api/v2` |
-| Limite mais frouxo ou mais rígido (`minimum`, `maximum`, `pattern`, `format`, tamanho, `strict` para `passthrough`) | incompatível | `/api/v2`; afrouxar o mínimo de 20 itens também fere a regra de publicação |
-| Campo de pessoa em qualquer lugar | recusado | não é versão: é violação de regra inviolável |
+| Mudança                                                                                                   | Classe                       | Ação                                                                                     | Aceite na v1 permitido quando                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Campo opcional novo na resposta                                                                           | compatível                   | PR normal; atualizar `openapi.json`                                                      | não se aplica (sem aceite)                                                                                                                                                                          |
+| Rota nova                                                                                                 | compatível                   | PR normal                                                                                | não se aplica                                                                                                                                                                                       |
+| Remover campo **opcional** da resposta                                                                    | incompatível                 | `/api/v2`                                                                                | A1 a A4 (o schema antigo aceita a ausência; A3: nenhum consumidor lê o campo)                                                                                                                       |
+| Remover campo obrigatório ou renomear campo                                                               | incompatível                 | `/api/v2`                                                                                | nunca (o consumidor publicado exige o nome antigo)                                                                                                                                                  |
+| Trocar tipo ou formato (ex.: data)                                                                        | incompatível                 | `/api/v2`                                                                                | só quando o tipo novo é subconjunto do antigo (ex.: `T \| null` para `T`) e A1 a A4 valem. Alargar (`T` para `T \| null`, como no 069) nunca: o front fixado na versão anterior recusa o valor novo |
+| Campo obrigatório novo na resposta                                                                        | incompatível                 | `/api/v2`                                                                                | A1 a A4 (o consumidor antigo descarta a chave desconhecida, ADR 0007)                                                                                                                               |
+| Valor de enum removido **na resposta**                                                                    | incompatível                 | `/api/v2`                                                                                | A1 a A4 (precedente 075: nenhum consumidor lê o valor e a API já não o emitia)                                                                                                                      |
+| Parâmetro de entrada novo opcional                                                                        | compatível                   | PR normal (entrada é `.strict()`: o antigo continua válido)                              | não se aplica                                                                                                                                                                                       |
+| Valor novo de enum **na resposta**                                                                        | incompatível                 | `/api/v2`: um consumidor exaustivo (por exemplo, um `switch` no `web`) quebra            | só se o servidor **nunca** envia o valor novo naquele contrato (precedente 065, O3) e A2 a A4 valem. Se o servidor o envia, nunca (o O1 do 065 é anterior à ADR 0034 e hoje não passaria)           |
+| Valor novo de enum **na entrada**                                                                         | compatível                   | PR normal                                                                                | não se aplica                                                                                                                                                                                       |
+| Campo opcional que passa a obrigatório **na resposta**                                                    | incompatível **para o gate** | semanticamente compatível (o servidor sempre o envia), mas o classificador não distingue | A1 a A4                                                                                                                                                                                             |
+| Campo opcional que passa a obrigatório **na entrada**                                                     | incompatível                 | `/api/v2`                                                                                | nunca                                                                                                                                                                                               |
+| Limite mais rígido **na resposta** (`minimum`, `maximum`, `pattern`, `format`, tamanho)                   | incompatível                 | `/api/v2`                                                                                | A1 a A4 (precedente 112, K-460: `pattern` no S12 e no O17)                                                                                                                                          |
+| Limite mais frouxo na resposta, `strict` para `passthrough`, ou qualquer mudança de limite **na entrada** | incompatível                 | `/api/v2`; afrouxar o mínimo de 20 itens também fere a regra de publicação               | nunca                                                                                                                                                                                               |
+| Payload de evento da outbox                                                                               | incompatível                 | tipo novo (§3)                                                                           | nunca (a outbox pode guardar payload antigo)                                                                                                                                                        |
+| Campo de pessoa em qualquer lugar                                                                         | recusado                     | não é versão: é violação de regra inviolável                                             | nunca                                                                                                                                                                                               |
+
+**Aceite na v1: condições (revisão 2026-11-21, K-500).** "Aceite na v1" é a saída 2 do gate ("Como o gate funciona") usada no lugar do `/api/v2`. Só vale quando a linha da tabela o permite **e** as quatro condições abaixo valem ao mesmo tempo. Falta uma, ou há dúvida sobre uma delas: `/api/v2`.
+
+- **A1. Só restringe a saída.** Toda resposta que o servidor novo produz é válida pelo schema publicado da versão anterior. Exemplos: estreitar um `pattern`, remover um valor de enum que ninguém recebe, passar um opcional que sempre vai na resposta a obrigatório. Alargar a saída (tipo, enum emitido, limite mais frouxo) nunca passa, porque o front fixado na versão anterior recusa a resposta (`RESPOSTA_INVALIDA`).
+- **A2. Os consumidores são conhecidos.** Só consomem a rota o `web` do monorepo e o front separado (ADR 0034), e os dois validam com `@metricas-dspd/contratos`. A decisão registra a busca por consumidor externo em `docs/api/`, e ela volta vazia.
+- **A3. Nenhum consumidor depende do valor recusado ou removido.** A decisão cita, com `arquivo:linha`, onde o `web` e o front usam o campo, e mostra que nenhum trata o valor recusado como caso próprio.
+- **A4. A ordem da ADR 0034 está garantida.** O back sobe antes do front, e o front só fixa a versão nova depois que a API dela está no ambiente. Os pacotes sobem o _minor_, nunca o _patch_.
+
+**Forma da decisão.** O arquiteto escreve um documento em `docs/analises/` ou `docs/architecture/` com a linha da tabela, a prova de A1 a A4, o critério de reversão (o fato que transforma o aceite em `/api/v2`) e o texto do `motivo`. O tech-lead aprova no mesmo documento ou no review (§5). A descrição do PR leva `contrato: incompatível para o gate (aceite na v1, <documento>)`, porque a entrada sai de `aceitas.json` no mesmo PR (uso único).
+
+**Prefira o molde aditivo.** Quando a mesma necessidade cabe num campo opcional novo, ele vence o aceite e o `/api/v2`: é compatível e não precisa de aceite. Foi o caminho do 077 (`janelaIncompleta`, `contagemParcial`, `notas` da tendência).
+
+**Precedentes.** 065 (O1 e O3, 2026-11-04, `docs/analises/065-decisao-contrato.md`), 069 (S3, `docs/analises/069-l9a-contrato.md`), 075 (enum removido em O1, O2 e O3, `docs/reviews/075-l9b-contrato.md`), 077 (molde aditivo, sem aceite) e 112/K-460 (S12 e O17, `docs/architecture/112-k460-aceite-arquiteto.md`). O 065 e o 069 se apoiavam em "o único consumidor sai no mesmo commit". Isso deixou de valer com o front separado da ADR 0034. Pelas condições acima, o O1 do 065 (valor novo de enum emitido) e o S3 do 069 (tipo alargado para `null`) iriam hoje para o `/api/v2` ou para o molde aditivo. O O3 do 065, o 075 e o K-460 continuam válidos como estão.
 
 **Ratificação do `tech-lead` (2026-10-11): o classificador é conservador de propósito.** Só são compatíveis o **campo novo opcional** e as **anotações** (`description`, `title`, `examples`, `$comment`) (`tools/docs-contratos/src/fotografias.ts:36-49`, `:170-174`). Todo o resto é incompatível: `record` (tipo do valor), tupla (`prefixItems`), `pattern`, `format`, `minimum`/`maximum`, `maxItems`, `minLength`, `strict`/`passthrough`, valor novo de enum na saída e opcional que vira obrigatório (`:70-77`, `:100-107`, `:113-114`, `:138-148`, `:165-168`). Justificativa: o gate lê só o JSON Schema e não conhece o consumidor; falso alarme custa uma linha de aceite, falso negativo quebra o painel em produção. Não relaxamos nada agora; relaxar um caso (por exemplo, opcional que vira obrigatório na resposta) exige mudar o código e esta tabela no mesmo PR, com a decisão registrada aqui.
 
 ### Como o gate funciona
+
 `pnpm run docs:check` (no `pronto` e no CI) compara o schema atual de cada contrato com a **fotografia** versionada em `docs/contratos/snapshots/resultados/<métrica>.json` (resultado de cada métrica) e `docs/contratos/snapshots/eventos/<tipo>.json` (payload de cada evento), geradas por `tools/docs-contratos` (`gerador.ts:116`, `:151`).
+
 - **Sem diferença:** passa.
 - **Diferença compatível** (campo novo opcional, anotação): falha com "fotografia desatualizada"; rode `pnpm run docs:fotografar` e inclua as fotografias novas no PR (`fotografias.ts:235-239`).
 - **Diferença incompatível:** falha com "mudança INCOMPATÍVEL", lista cada diferença e traz o hash da mudança na mensagem (`fotografias.ts:225-230`). `docs:fotografar` também recusa gravar (`gerador.ts:160-168`). Saídas:
@@ -42,29 +61,35 @@
 - **Remover contrato** (métrica ou evento) é incompatível: a fotografia sem contrato atual é lida como "contrato removido" (`gerador.ts:136-147`, `fotografias.ts:220-223`) e exige aceite do par (hash com `novo = null`). Ao fotografar, a fotografia do contrato removido é apagada (`gerador.ts:171`).
 - **Apagar uma fotografia** e rodar `docs:fotografar` recria sem comparar; contrato sem fotografia falha no `docs:check` (`fotografias.ts:216-219`). Só o diff do PR denuncia apagamento manual; o revisor confere.
 
-**Fluxo para uma mudança incompatível aceita:** (1) alterar o schema; (2) `pnpm run docs:check` falha e imprime o hash; (3) registrar a entrada em `aceitas.json` com motivo e data, após aprovação do arquiteto e do tech lead (§5); (4) `pnpm run docs:fotografar` (grava a fotografia nova); (5) remover a entrada de `aceitas.json`; (6) `pnpm run docs:check` verde; commit de schema, fotografia e remoção do aceite no mesmo PR.
+**Fluxo para uma mudança incompatível aceita:** (1) alterar o schema; (2) `pnpm run docs:check` falha e imprime o hash; (3) registrar a entrada em `aceitas.json` com motivo e data, após aprovação do arquiteto e do tech lead, só nos casos em que o §2 permite o aceite na v1 (§5); (4) `pnpm run docs:fotografar` (grava a fotografia nova); (5) remover a entrada de `aceitas.json`; (6) `pnpm run docs:check` verde; commit de schema, fotografia e remoção do aceite no mesmo PR.
 
 **Lacuna conhecida:** uma rota `/api/v2/metricas/X` ainda sem fotografia própria não é detectada como contrato novo: as fotografias de resultado são por `MetricaId` (`resultados/<id>`), sem noção de versão. Enquanto não houver v2 de métrica, é aceitável; ao criar o primeiro, o PR precisa estender o gerador para fotografar `resultados/<id>.v2` e a regra do v1 congelado continua valendo. Registrar como cartão quando o primeiro v2 for planejado.
 
 ## 3. Preferências, cartões e eventos
+
 - **Preferências:** formato incompatível troca a chave (`metricas-dspd:preferencias:v1` -> `:v2`), com leitura migrada da `:v1` (`packages/contratos/src/cartoes.ts:150`). Preferência ausente ou inválida vira o padrão (`web/src/features/preferencias/fonte.ts:42`).
 - **Cartão retirado ou renomeado:** entra em `CARTOES_RETIRADOS` (`cartoes.ts:127`), aplicado na leitura, sem aviso ao usuário.
 - **Eventos da outbox:** mudança incompatível de payload = **tipo novo** (ex.: `coleta.concluida.v2`, entrada nova em `catalogo.ts`, com fotografia própria); o tipo antigo e o consumidor antigo continuam até a outbox esvaziar. Remover um tipo do catálogo é mudança incompatível (ver "Como o gate funciona"). Ver [eventos.md](eventos.md).
 - **Colunas e tabelas:** migração versionada, uma mudança por migração, com caminho de volta; nunca editar migração aplicada (`docs/engineering/praticas.md`).
 
 ## 4. Mudança de critério de cálculo NÃO é mudança de contrato
+
 Alterar regra de cálculo (feriado, turno, mapeamento de etapa, classificação de coluna, regra de métrica) segue a **T2.6**: registra-se uma `ref_versao_criterio` com data (`data-model.md` §5 e §7), o cabeçalho `X-Versao-Criterio` informa a versão vigente e o gráfico marca a mudança (`criterios` no corpo). O formato do DTO não muda; portanto não há `/api/v2`. O PR que muda cálculo cita a versão de critério criada. Se a mudança alterar também a forma do DTO, vale a tabela do §2 além da T2.6.
 
 ## 5. Quem aprova
-| Mudança | Aprova |
-|---|---|
-| Compatível, sem impacto estrutural | `tech-lead` no code review |
-| Incompatível, `/api/v2`, nova chave de armazenamento, tipo novo de evento | `software-architect` + `tech-lead` (ADR se alterar decisão existente); prazo de convivência: usuário |
-| Regra de negócio ou critério de cálculo | usuário (dúvida de regra nunca se resolve por inferência) |
-| Coluna de pessoa nova (`COLUNAS_PESSOA`) | usuário, com revisão de modelagem (`data-model.md` §9) |
+
+| Mudança                                                                   | Aprova                                                                                                                                                                                        |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compatível, sem impacto estrutural                                        | `tech-lead` no code review                                                                                                                                                                    |
+| Incompatível, `/api/v2`, nova chave de armazenamento, tipo novo de evento | `software-architect` + `tech-lead` (ADR se alterar decisão existente); prazo de convivência: usuário                                                                                          |
+| Incompatível com aceite na v1 (§2: linha que permite e condições A1 a A4) | `software-architect` + `tech-lead`, com a decisão escrita (§2, "Forma da decisão"); sem prazo de convivência, porque não há v2. Falta uma condição ou há divergência entre os dois: `/api/v2` |
+| Regra de negócio ou critério de cálculo                                   | usuário (dúvida de regra nunca se resolve por inferência)                                                                                                                                     |
+| Coluna de pessoa nova (`COLUNAS_PESSOA`)                                  | usuário, com revisão de modelagem (`data-model.md` §9)                                                                                                                                        |
 
 ## 6. Checklist de PR
+
 Todo PR que toca `packages/contratos`, rotas, eventos, chaves de preferência ou migrações marca: **contrato: compatível / incompatível (justificativa)**. Esse item no template de PR e em `docs/engineering/praticas.md` é [planejado].
 
 ## Registro de incompatibilidades aceitas
+
 O registro é um só: `docs/contratos/snapshots/aceitas.json`, lido pela ferramenta. Esta página não mantém lista própria. Nenhuma entrada até 2026-10-11.
