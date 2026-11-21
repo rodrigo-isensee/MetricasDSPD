@@ -159,6 +159,7 @@
 - E4.60 (node-backend): K-468 com a develop, conflito no teste de paridade do web e o comentário dos hashes com a origem certa.
 - E4.61 (tech-lead): delta do review do merge da develop no K-468.
 - E4.62 (qa-engineer): delta do QA do merge da develop no K-468.
+- E4.63 (react-frontend): K-490 no front, textos do O14 iguais aos do back e largura dos rótulos medida.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -551,3 +552,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 07:21: E1.50 delta do review dos testes do L7 aprovado em 237be385 (A1 e A4 fechados; A8 recomendado novo vai ao K-473). Aguarda o QA.
 - 2026-11-21 07:23: E1.51 delta do QA dos testes do L7 aprovado em 237be385 (cobertura do server 100%; mutante em lerVinculos morre). Lote do L7 de novo (fila1218).
 - 2026-11-21 07:37: front no contrato 0.5.0 com o K-469 integrado na develop do front (MR !83; pronto e e2e complementares e estrategico-011-lote1 verdes). Segue a promoção e publicação do front. Depois de publicado, K-494 (E4 no mapa real do back) fica liberado. K-490 parte do front liberada.
+- 2026-11-21 07:39: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-34.md 306f0b2b8077353f875b02aa6b384b1885e4de08b5bfeb19a7ad40dba0ebc393
