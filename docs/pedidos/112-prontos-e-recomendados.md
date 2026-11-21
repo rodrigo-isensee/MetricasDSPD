@@ -341,3 +341,4 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-29.md 6c9d42c274222d14c20988073168445ce538b5b2330a998640191e0483b33100
 - 2026-11-21 07:24: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-7.md f8197c825dbc652790ff096c68e9734dc17184e9781a1531a4fc50412f7bf862
 - 2026-11-21 07:24: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-23.md d9cb4bc23ba6cd11dbbd68feb53b6609ddcf33d47985d08ac75a9d688f761dd6
+- 2026-11-21 07:24: E2.50 volta do K-480 no front feita (fc69c44 (outro repositório)): frase do e2e do K-466 atualizada (o e2e não importa do web; comentário com a origem); selo Dentro da meta, sem Primeiro atendimento e restauração; teste do caso atenção; 324 testes. Push pedido (fila1220); depois deltas de review, QA e UX.
