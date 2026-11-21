@@ -199,6 +199,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.128 (ux-designer): revisão de UX do K-514.
 - E1.142 (react-frontend): volta do K-514, cobertura de ramos de volta a 100% no front.
 - E1.143 (tech-lead): delta do review do K-514.
+- E1.144 (react-frontend): K-508 no web, motivo da Visão geral inteira em linguagem do usuário (CA-1 a CA-5).
+- E1.145 (software-architect): K-507 e K-509, textos do plano 110 e da política de mudança de contrato.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -742,3 +744,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 20:07: K-451 mesclado na develop do back (MR !131, develop 8819c267); cartão em Pronto. Libera o K-507 (mesmo plano 110).
 - 2026-11-21 20:25: K-500 (MR !132) e a especificação do K-501 (MR !133) mesclados na develop do back (acda1fb7). K-500 em Pronto; o K-501 segue aberto para a tela no front, depois do pacote do K-485. Frentes abertas: 13 (11 no back, 2 no front); a próxima merge libera vaga para o K-509 e o K-507.
 - 2026-11-21 20:48: Lote [especificação do K-508/K-510, K-453] mesclado na develop do back (MR !134 e !135, develop 12cd9f3e; pronto completo verde). K-453 em Pronto; K-508 e K-510 seguem abertos para a implementação. Frentes abertas: 10; duas vagas: K-508 no web e o lote de documentação K-507 + K-509 (worktrees pedidas, fila1351).
+- 2026-11-21 20:49: E1.144 (K-508) lançada na worktree k508-impl (base 12cd9f3e).
+- 2026-11-21 20:49: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-26.md d488d8339c1873a2ebe4e1a53ee2be86bce4a0209faed64ef5d2adedb25ca930
+- 2026-11-21 20:49: E1.145 (K-507 e K-509) lançada na worktree k507-k509-docs (base 12cd9f3e).
+- 2026-11-21 20:50: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-13.md dbf837cf1fd9100522decb9d2caba52978a19815a7d7cb7c92a09d87607330b2
