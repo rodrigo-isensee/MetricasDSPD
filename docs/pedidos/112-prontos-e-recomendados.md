@@ -72,6 +72,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.27 (tech-lead): review do K-479 no front.
 - E1.28 (security-engineer): revisão de segurança do K-479 no front.
 - E1.29 (qa-engineer): QA do K-479 no front.
+- E1.30 (devops-engineer): volta única do K-479 no front (segurança A1, review A3 e A5).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -207,3 +208,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:06: E1.25 review do K-482 aprovado sem achados (docs/reviews/112-k482.md na worktree, head 2cd0229b; as 4 condições cumpridas; sem conflito com o O14). Aguarda o QA.
 - 2026-11-21 04:08: E1.26 QA do K-482 aprovado (docs/qa/112-k482.md na worktree, head 2cd0229b); A1 recomendado (docs/architecture/features/metricas-complementares.md:59 ainda cita o campo) vira cartão. K-482 vai ao lote da develop (fila1161).
 - 2026-11-21 04:08: E1.29 QA do K-479 no front aprovado sem achados (docs/qa/112-k479-front.md na worktree do front, head 199cb587 (outro repositório)); aguarda review e segurança.
+- 2026-11-21 04:09: E1.27 review do K-479 no front aprovado (docs/reviews/k479-pronto-pacotes.md na worktree do front, head 199cb587 (outro repositório)); A1 a A5 recomendados viram cartão depois do merge (A3: test:pacotes no pronto). Aguarda a segurança.
+- 2026-11-21 04:09: E1.28 segurança do K-479 no front aprovada com A1 recomendado (nome do pacote sem validação lê fora da raiz); recomendado de segurança volta ao autor: volta única E1.30 com o A1 da segurança e os A3 e A5 do review; A1, A2 e A4 do review viram cartão.
+- 2026-11-21 04:09: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-4.md c11bb5c780ce030b6f5d59d2b594f68c45769277e7954f01812eb51ae8888934
