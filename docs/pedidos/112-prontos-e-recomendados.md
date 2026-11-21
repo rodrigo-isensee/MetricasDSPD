@@ -311,3 +311,4 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 06:54: E2.42 review do K-480 no back aprovado em 5735ebd8, A1 recomendado: o spec e2e/tests/intensivo-sistemico.spec.ts foi reformatado inteiro no commit (+651 -356 para 4 linhas; a mudança real é nas linhas 239 a 249). Decisão do Jarvis (técnica, como no K-468): diff mínimo antes do lote, na volta junto com o que o QA pedir.
 - 2026-11-21 06:54: E2.43 QA do K-480 no back aprovado em 5735ebd8 (28 testes, mutante morre, SIS-CONS-03 verde), com o mesmo A1 do review. Volta única E2.44 com o diff mínimo no spec.
 - 2026-11-21 06:55: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-10.md 043e89858d02945d9936e955f91b7611b2c353ab425672bc4fa0cf8ba4939f70
+- 2026-11-21 06:56: E2.44 volta do K-480 no back feita sem commit: spec com +3 -3 contra a base (antes +651 -356); 28 testes. Commit pedido (fila1213); depois deltas de review e QA.
