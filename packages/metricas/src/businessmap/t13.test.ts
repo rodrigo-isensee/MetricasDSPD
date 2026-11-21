@@ -42,6 +42,7 @@ const vinculo = (card_id: string, extra: Partial<VinculoPredecessor> = {}): Vinc
   tipo: 'predecessor',
   outro_quadro: true,
   criado_em: t('2026-09-10T09:00:00-03:00'),
+  anterior_a_coleta: false,
   removido_em: null,
   ...extra,
 })
@@ -84,6 +85,45 @@ describe("T13: dependências entre quadros (D-14' = A, R-4 = sim)", () => {
       ]),
     )
     expect(story(r)?.entregas).toMatchObject({ k: 1, n: 3 })
+  })
+
+  it('Q-12: vínculo que já existia na primeira coleta conta para entrega anterior a ela; o visto depois só conta dali em diante', () => {
+    const cards = ['anterior', 'visto-depois', 'sem-vinculo'].map((id) => entregue(id))
+    // primeira coleta em 05/10, depois da entrega (30/09)
+    const r = calcularT13(
+      ctxDe(cards),
+      F,
+      extDe([
+        vinculo('anterior', { criado_em: t('2026-10-05T09:00:00-03:00'), anterior_a_coleta: true }),
+        vinculo('visto-depois', { criado_em: t('2026-10-05T09:00:00-03:00') }),
+      ]),
+    )
+    expect(story(r)?.entregas).toMatchObject({ k: 1, n: 3 })
+    // o visto depois conta para a entrega que veio depois do dia em que foi visto
+    const tarde = calcularT13(
+      ctxDe(cards),
+      F,
+      extDe([vinculo('visto-depois', { criado_em: t('2026-09-30T09:00:00-03:00') })]),
+    )
+    expect(story(tarde)?.entregas).toMatchObject({ k: 1, n: 3 })
+  })
+
+  it('Q-12: a regra vale também para frente, e o anterior à coleta de quadro desconhecido segue em semDado', () => {
+    const frentes = ['f1', 'f2'].map((id) => entregue(id, 'Melhoria', { gran: 'frente' }))
+    const r = calcularT13(
+      ctxDe(frentes),
+      F,
+      extDe([
+        vinculo('f1', { criado_em: t('2026-10-05T09:00:00-03:00'), anterior_a_coleta: true }),
+        vinculo('f2', {
+          criado_em: t('2026-10-05T09:00:00-03:00'),
+          anterior_a_coleta: true,
+          outro_quadro: null,
+        }),
+      ]),
+    )
+    expect(frente(r)?.entregas).toMatchObject({ k: 1, n: 1 })
+    expect(frente(r)?.semDado).toBe(1)
   })
 
   it('quadro desconhecido vai para semDado; se outro vínculo do mesmo card é de outro quadro, ele depende', () => {

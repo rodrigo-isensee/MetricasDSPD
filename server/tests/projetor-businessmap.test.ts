@@ -46,6 +46,9 @@ interface Cenario {
   fatos?: Record<string, unknown>[];
   calendario?: boolean;
   trava?: boolean;
+  /** 110 (L7): versões do `stg_card` com a lista de vínculos e o quadro mais recente de cada card. */
+  versoesVinculo?: { id_origem: string; coletado_em: Date; linked_cards: unknown }[];
+  quadros?: { id_origem: string; quadro_id: string | null }[];
 }
 function montar(c: Cenario) {
   const ids = c.ids ?? (c.stg ?? []).map((x) => x.id_origem);
@@ -60,6 +63,8 @@ function montar(c: Cenario) {
     if (t.includes("payload -> 'is_blocked'")) return c.bloqueios ?? [];
     if (t.includes('AS ini')) return c.fatos ?? [];
     if (t.includes('ref_calendario_aplicacao')) return c.calendario === true ? [{ calendario_id: '1', offset_minutos: 0 }] : [];
+    if (t.includes("payload -> 'linked_cards' AS linked_cards")) return c.versoesVinculo ?? [];
+    if (t.startsWith('SELECT DISTINCT ON (id_origem) id_origem, quadro_id')) return c.quadros ?? [];
     if (t.includes('FROM dspd_bm.stg_revision')) return c.revisoes ?? [];
     if (t.includes("payload ->> 'type_id' AS tipo")) return c.pais ?? [];
     if (t.includes('SELECT DISTINCT ON (card_id) card_id, vigente_de')) return c.versoes ?? [];
@@ -207,6 +212,45 @@ describe('projetarBusinessMap (F4)', () => {
     const norm = readFileSync(new URL('../src/modulos/businessmap/normalizador.ts', import.meta.url), 'utf8');
     expect(importa(norm)).not.toMatch(/http|usuarios|plataforma/);
     expect(norm).not.toMatch(/realname|fetch\(/);
+  });
+
+  it('110 (L7, Q-12): fato_vinculo sem DELETE, UPDATE só do que mudou e INSERT idempotente; outro_quadro só com os dois quadros conhecidos; só ids e instantes', async () => {
+    const P = (id: number) => ({ card_id: id, link_type: 'predecessor' });
+    const d = montar({
+      stg: [stg('1'), stg('2')],
+      versoesVinculo: [
+        { id_origem: '1', coletado_em: new Date('2026-10-05T12:00:00Z'), linked_cards: [P(7), P(8), P(9)] },
+        { id_origem: '1', coletado_em: new Date('2026-10-08T12:00:00Z'), linked_cards: [P(7), P(8)] },
+        { id_origem: '2', coletado_em: new Date('2026-10-05T12:00:00Z'), linked_cards: [{ card_id: 1, link_type: 'parent' }] },
+      ],
+      quadros: [{ id_origem: '1', quadro_id: 'Q' }, { id_origem: '7', quadro_id: 'OUTRO' }, { id_origem: '8', quadro_id: 'Q' }],
+    });
+    const r = await proj(d);
+    expect(r.vinculos).toEqual({ lidos: 3, inseridos: 0 });
+    expect(d.chamadas.filter((x) => /^DELETE/.test(x.texto) && x.texto.includes('fato_vinculo'))).toEqual([]);
+    const ins = com(d, 'INSERT INTO dspd_bm.fato_vinculo')[0]!;
+    expect(ins.texto).toContain('ON CONFLICT ON CONSTRAINT uq_fato_vinculo DO NOTHING');
+    // 7: outro quadro; 8: mesmo quadro; 9: relacionado fora da base (desconhecido, nulo)
+    expect(ins.valores.slice(0, 8)).toEqual(['1', '7', 'predecessor', 'OUTRO', true, new Date('2026-10-05T12:00:00Z'), null, true]);
+    expect(ins.valores.slice(10, 18)).toEqual(['1', '8', 'predecessor', 'Q', false, new Date('2026-10-05T12:00:00Z'), null, true]);
+    expect(ins.valores.slice(20, 28)).toEqual(['1', '9', 'predecessor', null, null, new Date('2026-10-05T12:00:00Z'), new Date('2026-10-08T12:00:00Z'), true]);
+    const up = com(d, 'UPDATE dspd_bm.fato_vinculo')[0]!;
+    expect(up.texto).toContain('IS DISTINCT FROM');
+    // o UPDATE nunca reescreve a história da linha: só `removido_em`, o quadro do relacionado e a marca da coleta
+    const set = up.texto.slice(up.texto.indexOf(' SET ') + 5, up.texto.indexOf(' FROM '));
+    expect(set).not.toMatch(/criado_em|anterior_a_coleta|tipo_vinculo|card_id|card_relacionado_id/);
+    expect((await proj(montar({ stg: [stg('1')] }))).vinculos).toEqual({ lidos: 0, inseridos: 0 });
+  });
+
+  it('110 (L7, Q-12): card sem quadro conhecido na base deixa o outro_quadro desconhecido (nulo), mesmo com o quadro do relacionado conhecido', async () => {
+    const d = montar({
+      stg: [stg('1')],
+      versoesVinculo: [{ id_origem: '1', coletado_em: new Date('2026-10-05T12:00:00Z'), linked_cards: [{ card_id: 7, link_type: 'predecessor' }] }],
+      quadros: [{ id_origem: '7', quadro_id: 'OUTRO' }],
+    });
+    await proj(d);
+    const ins = com(d, 'INSERT INTO dspd_bm.fato_vinculo')[0]!;
+    expect(ins.valores.slice(0, 8)).toEqual(['1', '7', 'predecessor', 'OUTRO', null, new Date('2026-10-05T12:00:00Z'), null, true]);
   });
 
   it('sem reconstruir nada é apagado além da projeção do lote', async () => {

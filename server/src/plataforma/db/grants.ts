@@ -72,7 +72,7 @@ export function colunasApiVersaoSemPessoa(mapa: Readonly<Record<string, readonly
 }
 
 const COM = (nomes: string[], ...prefixos: string[]): string[] => nomes.filter((n) => prefixos.some((p) => n.startsWith(p)));
-const PROJECAO = /^(dim_card|dim_chamado|dim_sprint|fato_bloqueio|fato_etapa_chamado)$/;
+const PROJECAO = /^(dim_card|dim_chamado|dim_sprint|fato_bloqueio|fato_etapa_chamado|fato_vinculo)$/;
 const IMUTAVEL = /^(stg_|evt_|rec_|fato_transicao$|fato_sprint_filho$)|_versao$/;
 const OUTBOX_COLUNAS_COLETOR = 'status, tentativas, disponivel_em, reservado_ate, processado_em, ultimo_erro';
 

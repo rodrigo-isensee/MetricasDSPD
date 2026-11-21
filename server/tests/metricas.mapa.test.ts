@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  bloqueioDe, cardDe, chamadoDe, colunasDe, configBM, etapaDe, fichaDe, montarBaseAC, montarBaseBM, nomesDeColuna, transicaoDe,
+  bloqueioDe, cardDe, chamadoDe, colunasDe, configBM, etapaDe, extensaoVinculos, fichaDe, montarBaseAC, montarBaseBM, nomesDeColuna, transicaoDe,
 } from '../src/modulos/metricas/mapa.js';
 import type { LinhaCard, LinhaChamado, LinhaColuna } from '../src/modulos/metricas/repositorio.js';
 
@@ -131,5 +131,20 @@ describe('mapa: linhas do banco -> base da biblioteca', () => {
     expect(lido.map((a) => [a.exibir_primeiro_atendimento, a.exibir_restauracao])).toEqual([['h', 'dia'], ['min', null]]);
     expect(() => montarBaseAC({ ...base, alvos: [alvo('semana', 'dia')] })).toThrow('unidade de exibição desconhecida');
     expect(() => montarBaseAC({ ...base, alvos: [alvo('h', 'Dia')] })).toThrow('unidade de exibição desconhecida');
+  });
+});
+
+describe('mapa: fato_vinculo -> extensão do T13 (110, L7, Q-12)', () => {
+  it('instantes em milissegundos, anterior_a_coleta e quadro desconhecido (nulo) como vieram; só o booleano do outro quadro', () => {
+    const ext = extensaoVinculos([
+      { card_id: 'a', card_relacionado_id: 'b', outro_quadro: true, criado_em: T, removido_em: null, anterior_a_coleta: true },
+      { card_id: 'a', card_relacionado_id: 'c', outro_quadro: null, criado_em: T, removido_em: new Date('2026-10-02T12:00:00Z'), anterior_a_coleta: false },
+    ]);
+    expect(ext.vinculos).toEqual([
+      { card_id: 'a', relacionado_id: 'b', tipo: 'predecessor', outro_quadro: true, criado_em: T.getTime(), anterior_a_coleta: true, removido_em: null },
+      { card_id: 'a', relacionado_id: 'c', tipo: 'predecessor', outro_quadro: null, criado_em: T.getTime(), anterior_a_coleta: false, removido_em: new Date('2026-10-02T12:00:00Z').getTime() },
+    ]);
+    expect(ext.primeiroToque).toEqual({});
+    expect(extensaoVinculos([]).vinculos).toEqual([]);
   });
 });

@@ -91,6 +91,18 @@ export const lerPrazosDosProjetos = async (db: Consultavel, S: Esquemas = esquem
       WHERE c.granularidade = 'projeto'`)).rows;
 
 /**
+ * Pedido 110 (L7, Q-12): os vínculos `predecessor` de `fato_vinculo` para o T13. Só ids, o booleano `outro_quadro` (nulo = quadro do relacionado desconhecido) e instantes: nenhum
+ * quadro nem equipe do outro lado, nenhuma coluna de pessoa nem título. A regra de contar o vínculo (anterior à coleta, visto depois, removido) é da biblioteca.
+ */
+export type LinhaVinculo = {
+  card_id: string; card_relacionado_id: string; outro_quadro: boolean | null; criado_em: Date; removido_em: Date | null; anterior_a_coleta: boolean;
+};
+export const lerVinculos = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaVinculo[]> =>
+  (await db.query<LinhaVinculo>(
+    `SELECT card_id, card_relacionado_id, outro_quadro, criado_em, removido_em, anterior_a_coleta FROM ${S.bm}.fato_vinculo
+      WHERE tipo_vinculo = 'predecessor' ORDER BY card_id, card_relacionado_id, criado_em`)).rows;
+
+/**
  * Lê a view canônica (`vw_transicao_canonica`: todas as revision + webhooks sem par em `rec_transicao_par`), nunca `fato_transicao`
  * direto: a mesma transição gravada pela coleta e pelo webhook contaria em dobro (auditoria R1/C1).
  * Sem ORDER BY: a biblioteca ordena as transições de cada card (timestamp, destino, origem); ordenar no banco custaria um sort em disco.

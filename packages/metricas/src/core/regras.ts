@@ -700,7 +700,7 @@ export const REGRAS_METRICA = {
     minimoSobre: ['taxa', 'percentis'],
     granularidade: 'story',
     refBriefing:
-      "pedido 011 T13; D-14' = A (só vínculo predecessor com card de outro quadro, CA-40; pai/filho fora, CA-21) e R-4 = sim (vigente em algum momento antes da entrega); granularidade story ou frente, um bloco cada (CA-8); quadro desconhecido vai para semDado; par com x sem do lead time do T1, por tipo e com 20 em cada grupo (CA-6); só o booleano, nunca o quadro nem a equipe do outro lado",
+      "pedido 011 T13; D-14' = A (só vínculo predecessor com card de outro quadro, CA-40; pai/filho fora, CA-21) e R-4 = sim (vigente em algum momento antes da entrega) e Q-12 de 2026-11-20 (o vínculo que já existia na primeira coleta conta mesmo para entrega anterior; o visto depois conta do dia em que foi visto; o removido antes da primeira coleta é invisível); granularidade story ou frente, um bloco cada (CA-8); quadro desconhecido vai para semDado; par com x sem do lead time do T1, por tipo e com 20 em cada grupo (CA-6); só o booleano, nunca o quadro nem a equipe do outro lado",
     status: 'ok',
   },
   T14: {

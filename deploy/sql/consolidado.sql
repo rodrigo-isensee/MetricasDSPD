@@ -1696,6 +1696,25 @@ VALUES ('127', current_date, '24', 20, 'time', NULL, 'correcao', (SELECT max(ver
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0045_bm_nomes_times', now());
 
+CREATE TABLE dspd_bm.fato_vinculo (
+  vinculo_sk bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  card_id varchar(32) NOT NULL CHECK (card_id ~ '^[\x21-\x7E]+$'), card_relacionado_id varchar(32) NOT NULL CHECK (card_relacionado_id ~ '^[\x21-\x7E]+$'),
+  tipo_vinculo text NOT NULL CHECK (tipo_vinculo = 'predecessor'),
+  quadro_relacionado_id varchar(32) NULL CHECK (quadro_relacionado_id ~ '^[\x21-\x7E]+$'),
+  outro_quadro boolean NULL,
+  criado_em timestamptz(3) NOT NULL, removido_em timestamptz(3) NULL,
+  anterior_a_coleta boolean NOT NULL,
+  coletado_em timestamptz(3) NOT NULL, atualizado_por_coleta_id bigint NOT NULL,
+  CONSTRAINT uq_fato_vinculo UNIQUE (card_id, card_relacionado_id, tipo_vinculo, criado_em),
+  CONSTRAINT ck_fato_vinculo_remocao CHECK (removido_em IS NULL OR removido_em >= criado_em),
+  sistema_origem text NOT NULL DEFAULT 'businessmap',
+  CONSTRAINT ck_fato_vinculo_sis CHECK (sistema_origem = 'businessmap')
+);
+
+CREATE INDEX ix_fato_vinculo_card ON dspd_bm.fato_vinculo (card_id);
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0046_bm_fato_vinculo', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -1764,6 +1783,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.dim_sprint TO dspd_coletor;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_bloqueio TO dspd_coletor;
 
+GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_vinculo TO dspd_coletor;
+
 GRANT SELECT, INSERT ON dspd_bm.ctl_apontamento_cobertura TO dspd_coletor;
 
 GRANT SELECT, INSERT ON dspd_bm.ctl_coleta TO dspd_coletor;
@@ -1829,6 +1850,8 @@ GRANT SELECT ON dspd_bm.fato_bloqueio TO dspd_api;
 GRANT SELECT ON dspd_bm.fato_sprint_filho TO dspd_api;
 
 GRANT SELECT ON dspd_bm.fato_transicao TO dspd_api;
+
+GRANT SELECT ON dspd_bm.fato_vinculo TO dspd_api;
 
 GRANT SELECT ON dspd_bm.rec_transicao_par TO dspd_api;
 

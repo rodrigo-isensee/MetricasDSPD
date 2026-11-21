@@ -84,8 +84,16 @@ export interface VinculoPredecessor {
   relacionado_id: string
   tipo: 'predecessor'
   outro_quadro: boolean | null
-  /** Instante em que o vínculo passou a existir (derivado das revisões; `fato_vinculo.criado_em`). */
+  /**
+   * Instante em que o vínculo foi visto pela primeira vez (`fato_vinculo.criado_em`). Se `anterior_a_coleta`, é o instante
+   * da primeira coleta do card, nunca a criação real do vínculo, que a API não informa.
+   */
   criado_em: number
+  /**
+   * Q-12 (2026-11-20): o vínculo já estava na primeira versão do card. Conta como "dependeu" para qualquer entrega, mesmo anterior.
+   * Ausente = falso (o mock não tem coleta: todo vínculo dele nasce com o card e a sua data já é a de criação).
+   */
+  anterior_a_coleta?: boolean
   /** Instante da remoção, ou `null` se segue vigente. Remover nunca apaga o evento (R-4). */
   removido_em: number | null
 }

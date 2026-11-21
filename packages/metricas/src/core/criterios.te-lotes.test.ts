@@ -6,6 +6,7 @@ import {
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
+  VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_T7_DADO_REAL,
   VERSOES_DA_BIBLIOTECA,
 } from './criterios'
@@ -62,6 +63,14 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
     expect(origemDaMetrica('E6')).not.toBe('real')
+  })
+
+  it('L7: T13 registra a mudança de critério de 2026-11-21 (Q-12), afetando só ela', () => {
+    const v = VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA
+    expect([...v.afeta]).toEqual(['T13'])
+    expect(v.id).toBe('criterio-2026-11-21-t13-vinculo-anterior-conta')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
 
   it('ids de versão são únicos na biblioteca', () => {

@@ -328,7 +328,8 @@ export const resultadoO26 = fechado({
  * T13 Dependências entre quadros (D-14' = A, R-4 = sim). Só o booleano "dependeu de outro quadro": a resposta não traz
  * o quadro nem a equipe do outro lado. Uma granularidade por bloco (story e frente nunca no mesmo cálculo; a interface
  * troca entre os blocos, CA-8). `semDado` = entregas cujo vínculo tem quadro desconhecido (nunca "não dependeu").
- * O par com × sem é por tipo e exige 20 em cada grupo (CA-6).
+ * O par com × sem é por tipo e exige 20 em cada grupo (CA-6). Q-12 (2026-11-20): o vínculo que já existia na primeira coleta conta
+ * para qualquer entrega; o visto depois conta do dia em que foi visto; o removido antes da primeira coleta é invisível.
  */
 export const resultadoT13 = fechado({
   ...comum,

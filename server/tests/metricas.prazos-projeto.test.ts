@@ -3,7 +3,7 @@ import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { datasProjetoDeVersoes } from '../src/modulos/metricas/mapa.js';
-import { lerPrazosDosProjetos, type LinhaCard, type LinhaColunaReal, type LinhaTransicao, type LinhaVersaoPrazo } from '../src/modulos/metricas/repositorio.js';
+import { lerPrazosDosProjetos, lerVinculos, type LinhaCard, type LinhaColunaReal, type LinhaTransicao, type LinhaVersaoPrazo } from '../src/modulos/metricas/repositorio.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { criarDublePg, type Chamada, type Respondedor } from './duble-pg.js';
 
@@ -132,5 +132,37 @@ describe('E6 na base real: o server entrega o histórico do prazo e a biblioteca
     const app = await buildApp({ db: dub.pool, S: REAL, agora: () => AGORA, nivelLog: 'silent' });
     for (const id of ['O1', 'T11', 'E1']) expect((await app.inject(`/api/v1/metricas/${id}`)).statusCode).toBe(200);
     expect(dub.chamadas.filter((c) => /dim_card_versao/.test(c.texto))).toHaveLength(0);
+  });
+});
+
+describe('lerVinculos e T13 na base real (pedido 110, L7, Q-12)', () => {
+  it('lê só ids, o booleano do outro quadro e instantes de fato_vinculo, só predecessor, sem coluna de pessoa e sem escrever', async () => {
+    const criado = new Date('2026-10-01T12:00:00Z');
+    const linha = { card_id: 'a', card_relacionado_id: 'b', outro_quadro: null, criado_em: criado, removido_em: null, anterior_a_coleta: true };
+    const d = criarDublePg(() => [linha]);
+    expect(await lerVinculos(d.pool, REAL)).toEqual([linha]);
+    expect(d.chamadas).toHaveLength(1);
+    const sql = d.chamadas[0]!.texto;
+    expect(sql).toContain('FROM r_dspd_bm.fato_vinculo');
+    expect(sql).toContain("tipo_vinculo = 'predecessor'");
+    expect(sql).not.toMatch(/responsaveis|titulo|quadro_relacionado_id|SELECT \*|INSERT|UPDATE|DELETE|dspd_ac/);
+    expect(d.chamadas[0]!.valores).toEqual([]);
+  });
+
+  describe('com T13 no mapa real', () => {
+    const mapaReal = METRICAS_ORIGEM_REAL as Set<MetricaId>;
+    beforeAll(() => { mapaReal.add('T13'); });
+    afterAll(() => { mapaReal.delete('T13'); });
+
+    it('o serviço lê fato_vinculo uma vez e entrega os vínculos ao T13; as outras métricas do fluxo nunca o leem', async () => {
+      const base = banco({ cards: [projeto('OK')], transicoes: transicoes(['OK'], []), versoes: [] });
+      const dub = criarDublePg((c) => (c.texto.includes('FROM r_dspd_bm.fato_vinculo') ? [] : base(c)));
+      const app = await buildApp({ db: dub.pool, S: REAL, agora: () => AGORA, nivelLog: 'silent' });
+      const r = await app.inject('/api/v1/metricas/T13?periodo=12m');
+      expect(r.statusCode).toBe(200);
+      expect(dub.chamadas.filter((c) => /fato_vinculo/.test(c.texto))).toHaveLength(1);
+      expect((await app.inject('/api/v1/metricas/O1')).statusCode).toBe(200);
+      expect(dub.chamadas.filter((c) => /fato_vinculo/.test(c.texto))).toHaveLength(1);
+    });
   });
 });

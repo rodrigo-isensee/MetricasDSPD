@@ -70,6 +70,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.dim_sprint TO dspd_coletor;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_bloqueio TO dspd_coletor;
 
+GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_vinculo TO dspd_coletor;
+
 GRANT SELECT, INSERT ON dspd_bm.ctl_apontamento_cobertura TO dspd_coletor;
 
 GRANT SELECT, INSERT ON dspd_bm.ctl_coleta TO dspd_coletor;
@@ -135,6 +137,8 @@ GRANT SELECT ON dspd_bm.fato_bloqueio TO dspd_api;
 GRANT SELECT ON dspd_bm.fato_sprint_filho TO dspd_api;
 
 GRANT SELECT ON dspd_bm.fato_transicao TO dspd_api;
+
+GRANT SELECT ON dspd_bm.fato_vinculo TO dspd_api;
 
 GRANT SELECT ON dspd_bm.rec_transicao_par TO dspd_api;
 
