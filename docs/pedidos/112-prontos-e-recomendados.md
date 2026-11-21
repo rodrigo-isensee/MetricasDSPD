@@ -197,6 +197,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.126 (tech-lead): review do K-514.
 - E1.127 (qa-engineer): QA do K-514.
 - E1.128 (ux-designer): revisão de UX do K-514.
+- E1.142 (react-frontend): volta do K-514, cobertura de ramos de volta a 100% no front.
+- E1.143 (tech-lead): delta do review do K-514.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -718,3 +720,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 18:19: E1.141 review do K-498 aprovado em 8b161e3c (cinco mutantes em cópia com canário: três vermelhos esperados e dois verdes esperados); A1 recomendado: fixação quebrada pelo prettier em duas linhas ou feita por constante passa verde (nenhuma das cinco de hoje é assim) vira o K-517. Lote pedido (fila1326). K-496 parte do front: worktree pedida (fila1325).
 - 2026-11-21 18:34: K-467 conferido na develop antes de abrir: o motivo do S1 sem escala já sai em linguagem do usuário na Visão geral pela fraseDoMotivo (web/src/features/visao-geral/textos.ts:137); os lugares com motivo cru (página inteira sem dado real e Resumo do Operacional) já estão no K-508 e no K-515. Cartão em Pronto como absorvido.
 - 2026-11-21 18:42: K-495 e K-499 mesclados na develop do front (MR !90; pronto e e2e b3-sust-ei-vg e estados 30 verdes); cartões em Pronto. Fila do front segue: K-514, K-497, K-496.
+- 2026-11-21 19:04: lote do K-514 no front reprovado (fila1315): pronto rc 1 só pela cobertura de ramos 99,98% (exige 100%); e2e preferencias 19 verdes. Volta E1.142 ao react-frontend para cobrir o ramo com teste (sem afrouxar o limite nem ignorar linha) e delta do review E1.143.
+- 2026-11-21 19:04: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-25.md ee8baf5995544af0457b3dd584d33f64cf0cd98efb4580b4c8cc10323d4898c0
