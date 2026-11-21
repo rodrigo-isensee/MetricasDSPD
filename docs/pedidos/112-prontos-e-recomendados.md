@@ -88,6 +88,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.33 (software-architect): K-483, o plano de métricas complementares sem naturezaProjeto.
 - E1.34 (tech-lead): review do K-483.
 - E1.35 (devops-engineer): K-484, faixas do checar-pacotes e eslint nos scripts do front.
+- E1.36 (tech-lead): review do K-484.
+- E1.37 (security-engineer): revisão de segurança do K-484.
+- E1.38 (qa-engineer): QA do K-484.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -264,3 +267,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:24: K-466 pareceres em 2f30104b; lote do front depois do K-487. O e2e novo de tests-api fica NÃO rodado (o lote não sobe a API do back); a regra é coberta pelos testes de unidade e pelo mutante M8.
 - 2026-11-21 05:27: K-479 integrado na develop do front (MR !78, 9adcc10a; pronto verde com test:pacotes e checar-pacotes). Entra na próxima promoção do front. K-484 liberado.
 - 2026-11-21 05:28: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-5.md 28931680a6fa6cfa8a751957b257c5daedb3b5451cba066c3d56e5fb6d55cad3
+- 2026-11-21 05:31: E1.35 (K-484) commitada pelo devops-engineer (410b59a (outro repositório)): faixa parcial, ^0 e pré-release corrigidos (46 testes), eslint olha scripts/*.mjs sem apontamento. Push pedido (fila1185); depois review, segurança e QA.
+- 2026-11-21 05:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-24.md df697649e57dd5ed6f940147a6145d9a466f8d5b2c67a9a3976894366e4dcb62
+- 2026-11-21 05:32: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-6.md a5161c67edfda48390232768f50ec58ccaca520d63a39c70d990018a36e2ccee
+- 2026-11-21 05:32: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-18.md 9b3eb7e4db92be085d2ba2aa2d97a5713e49033bd1e19102bee7a3600242ab25
