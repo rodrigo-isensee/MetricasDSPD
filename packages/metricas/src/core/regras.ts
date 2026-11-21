@@ -282,13 +282,13 @@ export const REGRAS_METRICA = {
   },
   E1: {
     dominio: 'businessmap',
-    segmentacao: ['tipo-projeto'],
+    segmentacao: [],
     ordem: 'temporal',
     incluiArquivados: true,
     minimo: 20,
     minimoSobre: ['percentis', 'mediana'],
     granularidade: 'projeto',
-    refBriefing: '06 E1; Q4',
+    refBriefing: '06 E1; Q-5 (pedido 110, L3): segmento único, todos os projetos',
     status: 'ok',
   },
   E2: {
@@ -414,13 +414,13 @@ export const REGRAS_METRICA = {
   },
   EI_FL3: {
     dominio: 'businessmap',
-    segmentacao: ['tipo-projeto'],
+    segmentacao: [],
     ordem: 'temporal',
     incluiArquivados: true,
     minimo: 20,
     minimoSobre: ['mediana'],
     granularidade: 'projeto',
-    refBriefing: 'T3.4; Q4',
+    refBriefing: 'T3.4; Q-5 (pedido 110, L3): segmento único',
     status: 'ok',
   },
   EI_SUST: {
@@ -784,14 +784,14 @@ export const REGRAS_METRICA = {
   },
   E9: {
     dominio: 'businessmap',
-    segmentacao: ['tipo-projeto'],
+    segmentacao: [],
     ordem: 'temporal',
     incluiArquivados: true,
     minimo: 20,
     minimoSobre: ['referencia-percentil'],
     granularidade: 'projeto',
     refBriefing:
-      'pedido 011 E9; R-6 (criado_em = aprovação); referência P85 por tipo de projeto (regra 7, Q4) importada do E1',
+      'pedido 011 E9; R-6 (criado_em = aprovação); referência P85 única, todos os projetos (Q-5, pedido 110, L3), importada do E1',
     status: 'ok',
   },
   S8: {

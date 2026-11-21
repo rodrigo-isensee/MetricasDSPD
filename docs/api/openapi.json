@@ -29836,7 +29836,7 @@
                         "segmentoPor": {
                           "type": "string",
                           "enum": [
-                            "tipo"
+                            "todos"
                           ]
                         },
                         "segmentos": {
@@ -34406,148 +34406,128 @@
                         "segmentoPor": {
                           "type": "string",
                           "enum": [
-                            "tipo"
+                            "todos"
                           ]
                         },
-                        "referenciasP85": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "tipo": {
-                                "type": "string",
-                                "enum": [
-                                  "Iniciativa",
-                                  "Melhoria"
-                                ]
-                              },
-                              "referenciaP85": {
-                                "oneOf": [
-                                  {
-                                    "type": "object",
-                                    "properties": {
-                                      "status": {
-                                        "type": "string",
-                                        "enum": [
-                                          "ok"
-                                        ]
-                                      },
-                                      "n": {
-                                        "type": "integer",
-                                        "minimum": 20,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "valor": {
-                                        "type": "object",
-                                        "properties": {
-                                          "p85": {
-                                            "type": "number"
-                                          }
-                                        },
-                                        "required": [
-                                          "p85"
-                                        ],
-                                        "additionalProperties": false
-                                      },
-                                      "janela": {
-                                        "type": "object",
-                                        "properties": {
-                                          "inicio": {
-                                            "type": "string"
-                                          },
-                                          "fim": {
-                                            "type": "string"
-                                          },
-                                          "unidade": {
-                                            "type": "string",
-                                            "enum": [
-                                              "semanas",
-                                              "meses"
-                                            ]
-                                          },
-                                          "quantidade": {
-                                            "type": "number"
-                                          }
-                                        },
-                                        "required": [
-                                          "inicio",
-                                          "fim"
-                                        ],
-                                        "additionalProperties": false
-                                      }
-                                    },
-                                    "required": [
-                                      "status",
-                                      "n",
-                                      "valor",
-                                      "janela"
-                                    ],
-                                    "additionalProperties": false
+                        "referenciaP85": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ok"
+                                  ]
+                                },
+                                "n": {
+                                  "type": "integer",
+                                  "minimum": 20,
+                                  "maximum": 9007199254740991
+                                },
+                                "valor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "p85": {
+                                      "type": "number"
+                                    }
                                   },
-                                  {
-                                    "type": "object",
-                                    "properties": {
-                                      "status": {
-                                        "type": "string",
-                                        "enum": [
-                                          "insuficiente"
-                                        ]
-                                      },
-                                      "n": {
-                                        "type": "integer",
-                                        "minimum": -9007199254740991,
-                                        "maximum": 19
-                                      },
-                                      "minimo": {
-                                        "type": "number",
-                                        "enum": [
-                                          20
-                                        ]
-                                      },
-                                      "janela": {
-                                        "type": "object",
-                                        "properties": {
-                                          "inicio": {
-                                            "type": "string"
-                                          },
-                                          "fim": {
-                                            "type": "string"
-                                          },
-                                          "unidade": {
-                                            "type": "string",
-                                            "enum": [
-                                              "semanas",
-                                              "meses"
-                                            ]
-                                          },
-                                          "quantidade": {
-                                            "type": "number"
-                                          }
-                                        },
-                                        "required": [
-                                          "inicio",
-                                          "fim"
-                                        ],
-                                        "additionalProperties": false
-                                      }
+                                  "required": [
+                                    "p85"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "janela": {
+                                  "type": "object",
+                                  "properties": {
+                                    "inicio": {
+                                      "type": "string"
                                     },
-                                    "required": [
-                                      "status",
-                                      "n",
-                                      "minimo",
-                                      "janela"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                ]
-                              }
+                                    "fim": {
+                                      "type": "string"
+                                    },
+                                    "unidade": {
+                                      "type": "string",
+                                      "enum": [
+                                        "semanas",
+                                        "meses"
+                                      ]
+                                    },
+                                    "quantidade": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "inicio",
+                                    "fim"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "n",
+                                "valor",
+                                "janela"
+                              ],
+                              "additionalProperties": false
                             },
-                            "required": [
-                              "tipo",
-                              "referenciaP85"
-                            ],
-                            "additionalProperties": false
-                          }
+                            {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "insuficiente"
+                                  ]
+                                },
+                                "n": {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 19
+                                },
+                                "minimo": {
+                                  "type": "number",
+                                  "enum": [
+                                    20
+                                  ]
+                                },
+                                "janela": {
+                                  "type": "object",
+                                  "properties": {
+                                    "inicio": {
+                                      "type": "string"
+                                    },
+                                    "fim": {
+                                      "type": "string"
+                                    },
+                                    "unidade": {
+                                      "type": "string",
+                                      "enum": [
+                                        "semanas",
+                                        "meses"
+                                      ]
+                                    },
+                                    "quantidade": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "inicio",
+                                    "fim"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "status",
+                                "n",
+                                "minimo",
+                                "janela"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -34555,7 +34535,7 @@
                         "criterios",
                         "projetos",
                         "segmentoPor",
-                        "referenciasP85"
+                        "referenciaP85"
                       ],
                       "additionalProperties": false
                     },
@@ -43315,7 +43295,8 @@
                               "type": "string",
                               "enum": [
                                 "tipo",
-                                "prioridade"
+                                "prioridade",
+                                "todos"
                               ]
                             },
                             {
@@ -44090,7 +44071,8 @@
                               "type": "string",
                               "enum": [
                                 "tipo",
-                                "prioridade"
+                                "prioridade",
+                                "todos"
                               ]
                             },
                             {
@@ -44865,7 +44847,8 @@
                               "type": "string",
                               "enum": [
                                 "tipo",
-                                "prioridade"
+                                "prioridade",
+                                "todos"
                               ]
                             },
                             {
@@ -45604,7 +45587,8 @@
                               "type": "string",
                               "enum": [
                                 "tipo",
-                                "prioridade"
+                                "prioridade",
+                                "todos"
                               ]
                             },
                             {

@@ -302,7 +302,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     }
     expect(leituras(d.chamadas, NO_SEED)).toBe(0);
     const antes = d.chamadas.length;
-    for (const id of ['T12', 'O14', 'O26', 'E1'] as MetricaId[]) {
+    for (const id of ['T12', 'O14', 'O26', 'E2'] as MetricaId[]) {
       expect(origemDaMetrica(id), id).toBe('sem-dado');
       const r = await app.inject(`/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
@@ -319,7 +319,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     expect(r.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'VISAO_GERAL', motivo: MOTIVO_ALVOS_NAO_CARREGADOS });
   });
 
-  it('110 E2.321: a VISAO_GERAL real compõe só as partes de métricas reais; Estratégico, FL2 e FL3 saem sem dado com o motivo, sem número', async () => {
+  it('110 E2.321: a VISAO_GERAL real compõe só as partes de métricas reais; Estratégico sai (o FL2 entrou com o L1 e o FL3 com o L3) sem dado com o motivo, sem número', async () => {
     expect(origemDaMetrica('VISAO_GERAL')).toBe('real');
     const { app } = await montar({ sle: true });
     const r = await app.inject('/api/v1/metricas/VISAO_GERAL');
@@ -328,12 +328,10 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     expect(b.estado).toBeUndefined();
     expect(SCHEMAS_RESULTADO.VISAO_GERAL.safeParse(b).success).toBe(true);
     expect(b.niveis.map((n: { nivel: string }) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao']);
-    expect(b.esperaInvisivel.map((e: { nivel: string }) => e.nivel)).toEqual(['FL1', 'SUST']);
+    expect(b.esperaInvisivel.map((e: { nivel: string }) => e.nivel)).toEqual(['FL1', 'FL2', 'FL3', 'SUST']);
     expect(b.alertas.some((a: { metrica: string }) => a.metrica === 'E2' || a.metrica === 'E3')).toBe(false);
     expect(b.semDadoReal).toEqual([
       { parte: 'estrategico', motivo: 'fonte real ainda não definida' },
-      { parte: 'FL2', motivo: 'fonte real ainda não definida' },
-      { parte: 'FL3', motivo: 'fonte real ainda não definida' },
     ]);
   });
 
@@ -368,14 +366,14 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
 
   it('o estado "sem dado real" leva cache e ETag como as demais, a data pedida vale e data futura segue 400 (nada é lido)', async () => {
     const { app, d } = await montar();
-    const r = await app.inject('/api/v1/metricas/E1?dataReferencia=2026-10-01');
+    const r = await app.inject('/api/v1/metricas/E2?dataReferencia=2026-10-01');
     expect(r.statusCode).toBe(200);
     expect(r.headers['cache-control']).toBe('private, max-age=60');
     expect(r.headers['x-data-referencia']).toBe('2026-10-01');
     expect(r.headers['x-versao-criterio']).toBe('0');
     const etag = String(r.headers.etag);
-    expect((await app.inject({ url: '/api/v1/metricas/E1?dataReferencia=2026-10-01', headers: { 'if-none-match': etag } })).statusCode).toBe(304);
-    expect((await app.inject('/api/v1/metricas/E1?dataReferencia=2026-10-11')).statusCode).toBe(400);
+    expect((await app.inject({ url: '/api/v1/metricas/E2?dataReferencia=2026-10-01', headers: { 'if-none-match': etag } })).statusCode).toBe(304);
+    expect((await app.inject('/api/v1/metricas/E2?dataReferencia=2026-10-11')).statusCode).toBe(400);
     expect(d.chamadas).toHaveLength(0);
   });
 

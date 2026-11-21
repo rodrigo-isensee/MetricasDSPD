@@ -153,7 +153,7 @@
     },
     "segmentoPor": {
       "type": "string",
-      "const": "tipo"
+      "const": "todos"
     },
     "segmentos": {
       "type": "array",

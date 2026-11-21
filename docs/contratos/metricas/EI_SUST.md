@@ -1,6 +1,6 @@
 # Contrato da métrica EI_SUST
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-16.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-20.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -120,7 +120,7 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.EI_SUST`); a fotografia versionada
       "required": ["inicio","fim","unidade","quantidade"],
       "additionalProperties": false
     },
-    "segmentoPor": {"anyOf":[{"type":"string","enum":["tipo","prioridade"]},{"type":"null"}]},
+    "segmentoPor": {"anyOf":[{"type":"string","enum":["tipo","prioridade","todos"]},{"type":"null"}]},
     "segmentos": {
       "type": "array",
       "items": {

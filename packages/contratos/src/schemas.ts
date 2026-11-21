@@ -598,8 +598,8 @@ const segmentoE1 = z.object({
 export const resultadoE1 = z.object({
   ...comum,
   janelaPercentis: janelaSchema,
-  segmentoPor: z.literal('tipo'),
-  /** Uma estatística por tipo de projeto, nunca agregada. A UI mostra um por vez. */
+  segmentoPor: z.literal('todos'),
+  /** Q-5: um segmento só ('todos', "Todos os projetos"), sem separar Iniciativa e Melhoria. */
   segmentos: z.array(segmentoE1),
 })
 
@@ -845,8 +845,8 @@ export const resultadoEI = z.object({
   granularidade: z.enum(['demanda', 'frente', 'projeto', 'chamado']),
   unidade: z.enum(['dias-uteis', 'horas-uteis']),
   janelaPercentis: janelaSchema,
-  /** Eixo da segmentação: FL1 e FL3 por tipo, SUST por prioridade, FL2 sem segmentação (a frente não tem tipo). */
-  segmentoPor: z.enum(['tipo', 'prioridade']).nullable(),
+  /** Eixo da segmentação: FL1 por tipo, FL3 'todos' (segmento único, Q-5), SUST por prioridade, FL2 sem segmentação (a frente não tem tipo). */
+  segmentoPor: z.enum(['tipo', 'prioridade', 'todos']).nullable(),
   /** Nunca agregados: uma estatística e uma série por segmento (briefing 4.2). A UI mostra um por vez. */
   segmentos: z.array(segmentoEI),
   /** Só na SUST (Acelerato); ausente nos níveis do BusinessMap. */

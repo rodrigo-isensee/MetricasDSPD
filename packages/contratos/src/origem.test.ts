@@ -75,6 +75,9 @@ describe('origemDaMetrica (H-13)', () => {
         ...['T8'], // pedido 105 (E7.499, D-T8 "A")
         ...['T15'], // pedido 105 (E7.504)
         ...['EI_SUST'], // pedido 105 (E7.243, P-EI-1 B, P-EI-2 A, P-EI-3)
+        ...['T7', 'EI_FL2'], // pedido 110 (L1, D-T7)
+        ...['E5'], // pedido 110 (L2)
+        ...['E1', 'E9', 'EI_FL3'], // pedido 110 (L3, Q-5)
       ].sort(),
     )
   })
@@ -154,10 +157,10 @@ describe('origemDaMetrica (H-13)', () => {
     expect(corpoSemDadoReal('O26').motivo).toBe(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
   })
 
-  it('FL2 e FL3 seguem mock, sem motivo próprio; a Visão geral é real (110 E2.321)', () => {
+  it('E1, E9 e EI_FL3 são reais, sem motivo de mock (110, L3); a Visão geral é real (110 E2.321)', () => {
     expect(origemDaMetrica('VISAO_GERAL')).toBe('real')
-    for (const id of ['E1'] as const) {
-      expect(origemDaMetrica(id)).toBe('sem-dado')
+    for (const id of ['E1', 'E9', 'EI_FL3'] as const) {
+      expect(origemDaMetrica(id)).toBe('real')
       expect(motivoDaOrigemSemDado(id)).toBeNull()
     }
   })

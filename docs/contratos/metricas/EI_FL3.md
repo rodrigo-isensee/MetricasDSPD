@@ -1,6 +1,6 @@
 # Contrato da métrica EI_FL3
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL3. Público: time (back-end, front-end, QA). Revisão: 2026-11-16.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL3. Público: time (back-end, front-end, QA). Revisão: 2026-11-20.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -33,12 +33,12 @@ Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite en
 |---|---|
 | Domínio | businessmap |
 | Granularidade | projeto |
-| Segmentação permitida | tipo-projeto |
+| Segmentação permitida | nenhuma |
 | Ordem | temporal |
 | Inclui arquivados | true |
 | Mínimo de amostra | 20 itens por classe |
 | Partes sob mínimo | mediana |
-| Referência no briefing | T3.4; Q4 |
+| Referência no briefing | T3.4; Q-5 (pedido 110, L3): segmento único |
 | Status | ok |
 
 ## Cartões que usam a métrica
@@ -124,7 +124,7 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.EI_FL3`); a fotografia versionada 
       "required": ["inicio","fim","unidade","quantidade"],
       "additionalProperties": false
     },
-    "segmentoPor": {"anyOf":[{"type":"string","enum":["tipo","prioridade"]},{"type":"null"}]},
+    "segmentoPor": {"anyOf":[{"type":"string","enum":["tipo","prioridade","todos"]},{"type":"null"}]},
     "segmentos": {
       "type": "array",
       "items": {
@@ -285,11 +285,11 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
   "granularidade": "projeto",
   "unidade": "dias-uteis",
   "janelaPercentis": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12},
-  "segmentoPor": "tipo",
+  "segmentoPor": "todos",
   "segmentos": [
     {
-      "chave": "melhoria",
-      "rotulo": "Melhoria",
+      "chave": "todos",
+      "rotulo": "Todos os projetos",
       "n": 3,
       "estatistica": {
         "status": "insuficiente",
@@ -298,23 +298,8 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":5,"cliente":null,"time":null,"indicePct":null},
+        {"mes":"2026-08","n":7,"cliente":null,"time":null,"indicePct":null},
         {"mes":"2026-09","n":5,"cliente":null,"time":null,"indicePct":null}
-      ]
-    },
-    {
-      "chave": "iniciativa",
-      "rotulo": "Iniciativa",
-      "n": 0,
-      "estatistica": {
-        "status": "insuficiente",
-        "n": 0,
-        "minimo": 20,
-        "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
-      },
-      "serie": [
-        {"mes":"2026-08","n":2,"cliente":null,"time":null,"indicePct":null},
-        {"mes":"2026-09","n":0,"cliente":null,"time":null,"indicePct":null}
       ]
     }
   ]

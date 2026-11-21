@@ -1,5 +1,4 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { COMUM, FonteFixa, J, JANELA } from '@/features/painel/testes/fonteFixa'
 import { renderizarApp } from '@/test/helpers'
@@ -20,7 +19,7 @@ const insuf = (n: number) => ({
 })
 const segmento = (chave: string, n: number, ok: boolean) => ({
   chave,
-  rotulo: chave,
+  rotulo: 'Todos os projetos',
   n,
   pontos: Array.from({ length: n }, (_, i) => ponto(i)),
   estatistica: ok
@@ -44,12 +43,12 @@ const e1 = (ok: boolean) => ({
   ...COMUM,
   base: { n: 23, unidade: 'projetos concluídos', janela: J },
   janelaPercentis: JANELA,
-  segmentoPor: 'tipo' as const,
-  segmentos: [segmento('Iniciativa', ok ? 22 : 7, ok), segmento('Melhoria', 3, false)],
+  segmentoPor: 'todos' as const,
+  segmentos: [segmento('todos', ok ? 22 : 7, ok)],
 })
 
 describe('E1 lead time de projetos', () => {
-  it('A1/A2/A3: n<20 mantém pontos e some estatística (variante lenta, sem alerta); um tipo por vez', async () => {
+  it('A1/A2/A3: n<20 mantém pontos e some estatística (variante lenta, sem alerta); segmento único, sem seletor de tipo', async () => {
     renderizarApp('/estrategico', new FonteFixa({ E1: e1(false) }))
     const el = await cartao('E1')
     const am = await within(el).findByTestId('amostra-insuficiente-E1')
@@ -61,10 +60,11 @@ describe('E1 lead time de projetos', () => {
       'Comparação indisponível: amostra insuficiente',
     )
     expect(within(el).queryByText(/Fração antes do início/)).not.toBeInTheDocument()
-    expect(within(el).getAllByRole('tab')).toHaveLength(2)
-    await userEvent.click(within(el).getByRole('tab', { name: /Melhoria/ }))
-    expect(within(el).getByTestId('e1-bases')).toHaveTextContent('Pontos: 3 projetos')
-    expect(within(el).getByTestId('leitura-E1')).toHaveTextContent('projetos de Melhoria')
+    expect(within(el).queryAllByRole('tab')).toHaveLength(0)
+    expect(within(el).queryByText(/Tipo de projeto/)).not.toBeInTheDocument()
+    const leitura = within(el).getByTestId('leitura-E1')
+    expect(leitura).toHaveTextContent('Todos os tipos de projeto estão juntos')
+    expect(leitura).not.toHaveTextContent('projetos de Todos os projetos')
   })
   it('com n>=20 publica mediana, P85, fração antes do início e variação -25%', async () => {
     renderizarApp('/estrategico', new FonteFixa({ E1: e1(true) }))

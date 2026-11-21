@@ -1,0 +1,41 @@
+import { origemDaMetrica } from '@metricas-dspd/contratos'
+import { describe, expect, it } from 'vitest'
+import {
+  VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
+  VERSAO_CRITERIO_E5_DADO_REAL,
+  VERSAO_CRITERIO_T7_DADO_REAL,
+  VERSOES_DA_BIBLIOTECA,
+} from './criterios'
+
+const MARCO_ZERO = '2026-11-19'
+
+describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
+  it('L1: T7 e EI_FL2 entram no mapa real e na biblioteca, depois do marco zero', () => {
+    expect([...VERSAO_CRITERIO_T7_DADO_REAL.afeta]).toEqual(['T7', 'EI_FL2'])
+    expect(VERSAO_CRITERIO_T7_DADO_REAL.id).toBe('criterio-2026-11-20-t7-dado-real')
+    expect(VERSAO_CRITERIO_T7_DADO_REAL.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(VERSAO_CRITERIO_T7_DADO_REAL)
+    for (const id of ['T7', 'EI_FL2'] as const) expect(origemDaMetrica(id)).toBe('real')
+  })
+
+  it('L2: E5 entra no mapa real e na biblioteca, afetando só ela', () => {
+    expect([...VERSAO_CRITERIO_E5_DADO_REAL.afeta]).toEqual(['E5'])
+    expect(VERSAO_CRITERIO_E5_DADO_REAL.id).toBe('criterio-2026-11-20-e5-dado-real')
+    expect(VERSAO_CRITERIO_E5_DADO_REAL.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(VERSAO_CRITERIO_E5_DADO_REAL)
+    expect(origemDaMetrica('E5')).toBe('real')
+  })
+
+  it('L3: E1, E9 e EI_FL3 entram no mapa real e na biblioteca, com segmento único', () => {
+    expect([...VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO.afeta]).toEqual(['E1', 'E9', 'EI_FL3'])
+    expect(VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO.id).toBe('criterio-2026-11-20-e1-e9-segmento-unico')
+    expect(VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO)
+    for (const id of ['E1', 'E9', 'EI_FL3'] as const) expect(origemDaMetrica(id)).toBe('real')
+  })
+
+  it('ids de versão são únicos na biblioteca', () => {
+    const ids = VERSOES_DA_BIBLIOTECA.map((v) => v.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+})

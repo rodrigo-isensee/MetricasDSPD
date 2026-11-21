@@ -191,8 +191,10 @@ describe('GET /api/v1/metricas/:id', () => {
     expect(SCHEMAS_RESULTADO.E9.safeParse(e9.json()).success).toBe(true);
     const faixas = new Set(['0–30', '31–90', '91–180', 'mais de 180']);
     for (const p of e9.json().projetos as { faixa: string }[]) expect(faixas.has(p.faixa)).toBe(true);
-    // regra 7: uma referência P85 por tipo de projeto, nunca um P85 dos dois juntos
-    expect((e9.json().referenciasP85 as { tipo: string }[]).map((x) => x.tipo)).toEqual(['Iniciativa', 'Melhoria']);
+    // Q-5: uma referência P85 só, com todos os projetos (sem separar Iniciativa e Melhoria)
+    expect(e9.json().segmentoPor).toBe('todos');
+    expect(e9.json().referenciaP85.status).toMatch(/^(ok|insuficiente)$/);
+    expect(e9.json()).not.toHaveProperty('referenciasP85');
   });
 
   it('O19 e T10 (pedido 011): 200 no schema, filtros do fluxo, motivos na ordem do domínio, T10 com o total de fornecedores (lista vazia) e sem prazo', async () => {

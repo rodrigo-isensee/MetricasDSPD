@@ -1,4 +1,4 @@
-import { MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL } from '@metricas-dspd/contratos';
+import { METRICAS_ORIGEM_REAL, MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL, type MetricaId } from '@metricas-dspd/contratos';
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao';
 import { gerarBaseMock } from '@metricas-dspd/mock';
 import type pg from 'pg';
@@ -107,17 +107,25 @@ d('F6 do plano 052 e pedido 060: base real, portão do mapa e tipo da coluna na 
     expect(depois.every((t) => t.tipo_coluna === 'fila')).toBe(true);
   }, 60_000);
 
-  it('(d) FL2, FL3 (T7, E1, E2, O26) respondem "sem dado real" na base real, nunca o número do seed (que só o modo mock explícito lê)', async () => {
+  it('(d) FL2, FL3 (T7, E1, E2, O26): na base real, a que está no mapa (L1 a L3) responde dado real e a que não está responde "sem dado real", nunca o número do seed (que só o modo mock explícito lê)', async () => {
     const mock = await buildApp({ modoMock: true, db: api, S, agora: () => AGORA, nivelLog: 'silent' });
+    const semExt = await buildApp({ modoMock: true, extensoes: null, extensaoTambem: null, db: api, S, agora: () => AGORA, nivelLog: 'silent' });
     const real = await app();
-    for (const id of ['T7', 'E1', 'E2', 'O26']) {
+    for (const id of ['T7', 'E1', 'E2', 'O26'] as MetricaId[]) {
       const a = await mock.inject(`/api/v1/metricas/${id}`);
       const b = await real.inject(`/api/v1/metricas/${id}`);
       expect(a.statusCode, id).toBe(200);
       expect(a.json(), id).not.toHaveProperty('estado');
       expect(b.statusCode, id).toBe(200);
-      expect(b.json(), id).toMatchObject({ estado: 'sem-dado-real', metrica: id });
-      expect(b.body, id).not.toBe(a.body);
+      if (METRICAS_ORIGEM_REAL.has(id)) expect(b.json(), id).not.toHaveProperty('estado');
+      else expect(b.json(), id).toMatchObject({ estado: 'sem-dado-real', metrica: id });
+      // A real nunca devolve o número do seed. O seed só contribui com as extensões fictícias; a prova vale quando elas mudam a resposta
+      // desta métrica (o mock difere do mock sem extensões). Quando não mudam (T7 no seed de teste, n 0 nos dois), os corpos coincidem
+      // por construção e não há número do seed a comparar.
+      if (METRICAS_ORIGEM_REAL.has(id)) {
+        const semExtensoes = await semExt.inject(`/api/v1/metricas/${id}`);
+        if (semExtensoes.body !== a.body) expect(b.body, id).not.toBe(a.body);
+      } else expect(b.body, id).not.toBe(a.body);
     }
   }, 60_000);
 
@@ -131,7 +139,14 @@ d('F6 do plano 052 e pedido 060: base real, portão do mapa e tipo da coluna na 
     expect(j.estado).toBeUndefined();
     expect(SCHEMAS_RESULTADO.VISAO_GERAL.safeParse(j).success).toBe(true);
     expect(j.niveis.map((n) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao']);
-    expect(j.semDadoReal?.map((x) => x.parte)).toEqual(['estrategico', 'FL2', 'FL3']);
+    // As partes sem fonte real saem do mapa: o Estratégico depende de E2 e E3; cada EI de nível, do seu id.
+    const esperadas = [
+      ...(METRICAS_ORIGEM_REAL.has('E2') && METRICAS_ORIGEM_REAL.has('E3') ? [] : ['estrategico']),
+      ...(METRICAS_ORIGEM_REAL.has('EI_FL2') ? [] : ['FL2']),
+      ...(METRICAS_ORIGEM_REAL.has('EI_FL3') ? [] : ['FL3']),
+    ];
+    expect(j.semDadoReal?.map((x) => x.parte)).toEqual(esperadas);
+    expect(esperadas).toContain('estrategico');
     expect(b.body).not.toBe(a.body);
   }, 60_000);
 

@@ -128,10 +128,10 @@ const P: Record<'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6' | 'p7', Propriedade> = {
     aplica: (_id, r) => r.minimo === 20 && r.dominio !== 'pesquisa',
     excecoes: {
       T10: 'percentis na janela de 12 semanas (B3-1): com a base de escala 0,5 nenhum fornecedor chega a 20 bloqueios na janela, então não há nó ok para varrer; a fronteira 19/20 e o corte do dia 84/85 são provados em bloqueios.test.ts',
-      E1: 'nível de projeto: o mock não publica n >= 20 por tipo de projeto (decisão Q4), então não há nó ok para varrer; coberto em businessmap.test.ts',
+      E1: 'nível de projeto: o mock não publica n >= 20 projetos concluídos na janela (segmento único, Q-5), então não há nó ok para varrer; a fronteira 19/20 é provada em fixtures.cobertura.test.ts',
       E9: 'nível de projeto: o mock não publica 20 projetos concluídos na janela de 12 semanas, então não há nó ok para varrer; a fronteira 19/20 da referência P85 é provada em e9.test.ts',
       EI_FL3:
-        'nível de projeto: o mock não publica n >= 20 por tipo de projeto (decisão Q4), então não há nó ok para varrer',
+        'nível de projeto: o mock não publica n >= 20 projetos concluídos na janela (segmento único, Q-5), então não há nó ok para varrer',
       E6: 'nível de projeto: o mock tem de 11 a 14 projetos concluídos com data comprometida (variante lenta, de propósito), então não há nó ok para varrer; a fronteira 19/20 do percentual e do P50/P85 do deslize é provada em e6.test.ts',
       O27: 'o mínimo vale por tipo sobre os bugs com causa e é publicado como causas nulo (sem nó com status e n para varrer); a fronteira 19/20 por tipo, com causa não informada fora do denominador, é provada em o27.test.ts',
       T14: 'exige exatamente uma equipe no filtro ("meu time"); com os filtros padrão desta propriedade o resultado é semEquipe e não há nó para varrer; a fronteira 19/20 do n com time informado, inclusive total >= 20 com n < 20, é provada em t14.test.ts (CA-31)',

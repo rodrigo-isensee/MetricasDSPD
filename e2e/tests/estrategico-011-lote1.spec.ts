@@ -68,27 +68,19 @@ test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
     for (const id of ['E6', 'E7', 'E9']) await expect(page.getByTestId(`metrica-${id}`).getByRole('table')).toBeVisible()
   })
 
-  test('ET-06 E9: seletor de tipo só por teclado (setas), com foco visível e conteúdo que acompanha a aba', async ({ page, painel }) => {
+  test('ET-06 E9 (Q-5): segmento único, sem abas nem seletor de tipo, e uma só referência P85 com todos os projetos', async ({ page, painel }) => {
     await abrir(page, painel)
     const e9 = page.getByTestId('metrica-E9')
-    const abas = e9.getByRole('tab')
-    expect(await abas.count(), 'o mock tem mais de um tipo de projeto').toBeGreaterThanOrEqual(2)
-    await e9.getByRole('tab', { selected: true }).focus()
-    const antes = await e9.getByTestId('e9-mostrando').innerText()
-    const regiao = e9.getByRole('status')
-    await expect(regiao).toHaveAttribute('aria-live', 'polite')
-    const anuncioAntes = await regiao.innerText()
-    expect(anuncioAntes, '011F-001: a região anuncia o tipo atual').toMatch(/^Tipo .+: \d+ de \d+ projetos\.$/)
-    await page.keyboard.press('Home')
-    await expect(abas.first()).toBeFocused()
-    const contorno = await abas.first().evaluate((el) => {
-      const s = getComputedStyle(el)
-      return { estilo: s.outlineStyle, largura: parseFloat(s.outlineWidth), sombra: s.boxShadow }
-    })
-    expect(contorno.estilo !== 'none' && contorno.largura > 0 || contorno.sombra !== 'none', JSON.stringify(contorno)).toBe(true)
-    await expect(abas.first()).toHaveAttribute('aria-selected', 'true')
-    await expect(e9.getByTestId('e9-mostrando')).not.toHaveText(antes)
-    await expect(regiao, '011F-001: a troca de tipo muda o texto da região aria-live').not.toHaveText(anuncioAntes)
+    await expect(e9).toBeVisible()
+    await expect(e9.getByRole('tab'), 'Q-5: sem abas por tipo no E9').toHaveCount(0)
+    await expect(e9.getByRole('tablist')).toHaveCount(0)
+    await expect(e9.getByTestId('e9-mostrando')).toHaveCount(0)
+    // Uma referência só: o P85 de todos os projetos concluídos, ou a mensagem de amostra insuficiente (nunca as duas, nunca mais de uma).
+    const referencia = e9.getByText(/P85 do tempo antes do início dos projetos concluídos \(E1\): \d+ dias úteis/)
+    const sem = e9.getByTestId('e9-sem-referencia')
+    const [nRef, nSem] = [await referencia.count(), await sem.count()]
+    expect(nRef + nSem, 'exatamente uma referência P85 ou a mensagem de amostra insuficiente').toBe(1)
+    if (nSem) await expect(sem).toContainText('menos de 20 projetos concluídos')
   })
 
   test('ET-07 axe AA com a seção aberta e sem erros de console', async ({ page, painel, problemas }) => {

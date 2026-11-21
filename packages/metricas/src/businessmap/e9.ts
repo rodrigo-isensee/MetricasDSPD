@@ -5,7 +5,7 @@ import { JANELA_POR_GRANULARIDADE, janelaMovel } from '../core/janela'
 import { ordenarNeutro } from '../core/ordenar'
 import { amostraBM } from './amostra'
 import { baseAmostral, criterios, du, r2, selecionar } from './comum'
-import { concluidosDeProjeto, TIPOS_PROJETO } from './e1'
+import { concluidosDeProjeto } from './e1'
 import type { ContextoBM } from './indice'
 
 /** Faixas fixas da especificação (dias úteis desde a criação do card): limite superior inclusivo de cada uma. */
@@ -22,9 +22,8 @@ export const faixaE9 = (idadeDiasUteis: number): string =>
 /**
  * E9: projetos aprovados e ainda não iniciados. Retrato de hoje (o período não atua): card de projeto sem início
  * e sem entrega, fora de descartados e de arquivados sem desfecho. A idade é em dias úteis desde `criado_em`, que
- * nasce logo após a aprovação (R-6). A referência é o P85 do "antes do início" dos projetos concluídos, por tipo (Iniciativa e
- * Melhoria nunca no mesmo P85, como no E1), importado do E1 (`concluidosDeProjeto`), na janela de 12 semanas que
- * termina hoje; cada tipo só com 20 ou mais.
+ * nasce logo após a aprovação (R-6). A referência é o P85 do "antes do início" de todos os projetos concluídos (segmento único, Q-5),
+ * importado do E1 (`concluidosDeProjeto`), na janela de 12 semanas que termina hoje; só com 20 ou mais.
  */
 export function calcularE9(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE9 {
   const janela = janelaMovel(ctx.hojeIso, JANELA_POR_GRANULARIDADE.projeto)
@@ -53,24 +52,18 @@ export function calcularE9(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE9 {
     }),
     criterios: criterios('E9', janela, janela, ctx),
     projetos: ordenarNeutro(projetos, (p) => [-p.idadeDiasUteis, p.cardId]),
-    segmentoPor: 'tipo',
-    // Regra 7: percentil só dentro da classe. Uma referência por tipo de projeto (Q4), com o mínimo de 20 em cada.
-    referenciasP85: TIPOS_PROJETO.map((tipo) => {
-      const doTipo = concluidos.filter((i) => i.m.card.tipo === tipo)
-      return {
-        tipo,
-        referenciaP85: estatistica(doTipo.length, janela, () => ({
-          p85: r2(
-            percentisDe(
-              amostraBM(
-                'projeto',
-                doTipo.map((i) => i.antes),
-                janela,
-              ),
-            ).p85,
+    segmentoPor: 'todos',
+    // Q-5: uma referência só, com todos os projetos concluídos; abaixo de 20 sai insuficiente (regra dos 20 na biblioteca).
+    referenciaP85: estatistica(concluidos.length, janela, () => ({
+      p85: r2(
+        percentisDe(
+          amostraBM(
+            'projeto',
+            concluidos.map((i) => i.antes),
+            janela,
           ),
-        })),
-      }
-    }),
+        ).p85,
+      ),
+    })),
   }
 }

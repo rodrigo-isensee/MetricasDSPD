@@ -5,11 +5,12 @@ export const NOTAS_ESTRATEGICO = {
   E1: {
     oQueE: 'Tempo da aprovação na comissão até a entrega.',
     comoSeCalcula:
-      'Criação do card do projeto → entrega, em dias úteis, decomposto em antes e depois do início. Projetos de tipos diferentes (Iniciativa, Melhoria) nunca entram no mesmo cálculo: um tipo por vez.',
-    comoLer: 'Mais da metade antes do início aponta para priorização, não para execução.',
+      'Do dia em que o card do projeto é criado até a entrega, em dias úteis, dividido em tempo antes do início e tempo de execução. Hoje todos os projetos entram juntos, sem separar Iniciativa e Melhoria, porque ainda não há projetos concluídos suficientes para separar. Com menos de 20 projetos concluídos nas últimas 12 semanas, não publicamos mediana nem P85. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
+    comoLer:
+      'Se mais da metade do tempo passa antes do início, o gargalo está na priorização, não na execução. O número reúne todos os tipos de projeto, então não diz nada sobre Iniciativa ou Melhoria em separado.',
     meta: '−25% da mediana ao ano.',
     cuidados:
-      'O tempo do TAP anterior à aprovação está fora do escopo; poucos projetos por ano tornam a amostra pequena (abaixo de 20 não publicamos mediana nem P85).',
+      'Poucos projetos por ano tornam a amostra pequena: abaixo de 20 não publicamos mediana nem P85. O tempo do TAP anterior à aprovação está fora do escopo.',
   },
   E2: {
     oQueE: 'Percentual da capacidade entregue por objetivo estratégico.',
