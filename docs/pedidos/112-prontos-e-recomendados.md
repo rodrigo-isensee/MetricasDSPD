@@ -136,3 +136,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:31: E2.17 delta do QA do K-462 aprovado em 915f8393 (os dois mutantes caem). K-462 aprovado: pareceres e lote pela fila1112.
 - 2026-11-20 23:41: fila1073: K-471 commitado (bd7ac5f0), pg 396 de 397: a guarda K-236 (grants-api-colunas) barra dim_card_versao por ter coluna de pessoa; volta E2.18 para registrar a leitura parcial com as colunas explícitas. A segurança E2.2 vem depois, sobre o código final.
 - 2026-11-20 23:41: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-7.md ba9e157828998146e0f333081c2d50917c55e2bc54ff3fa1bef6eff695f815c8
+- 2026-11-20 23:44: E2.18 volta do K-471 feita sem commit: dim_card_versao em LEITURA_PARCIAL_PERMITIDA do teste K-236 com COLUNAS_LIBERADAS_PARCIAL tiradas do grants.ts; caso novo exige exatamente as colunas liberadas; server 3058. Commit e pg pela fila1113; depois review e segurança E2.2.
