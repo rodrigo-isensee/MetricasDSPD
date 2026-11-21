@@ -1,6 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
+import {
+  MOTIVO_ESCALA_NAO_PROJETADA,
+  type Dominio,
+  type EstadoColeta,
+} from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { renderizarApp } from '@/test/helpers'
@@ -232,9 +236,63 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     )
     const motivo = await screen.findByTestId('motivo-sem-dado-real-VG-S1')
     expect(motivo).toHaveTextContent(
-      'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
+      'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.',
     )
-    expect(motivo).not.toHaveTextContent(/escala_p|ac:reprojetar/)
+    expect(motivo).not.toHaveTextContent(/escala_p|ac:reprojetar|na base/)
+  })
+
+  class SemCalibracao extends FonteAjustada {
+    override async estadoColeta(dominio: Dominio): Promise<EstadoColeta> {
+      return { ...(await super.estadoColeta(dominio)), calibracao: [], metricasEmCalibracao: [] }
+    }
+  }
+
+  it('selo da Sustentação: com o S1 sem dado real e status dentro, não declara meta cumprida; com o S1 avaliado, mantém o selo', async () => {
+    const dentro = (r: { niveis: { nivel: string; status: string }[] }) => {
+      r.niveis.find((n) => n.nivel === 'sustentacao')!.status = 'dentro'
+    }
+    const { unmount } = renderizarApp(
+      '/',
+      new SemCalibracao({
+        VISAO_GERAL: (r: {
+          niveis: { nivel: string; status: string }[]
+          semDadoReal?: { parte: string; motivo: string }[]
+        }) => {
+          dentro(r)
+          r.semDadoReal = [{ parte: 'S1', motivo: MOTIVO_ESCALA_NAO_PROJETADA }]
+        },
+      }),
+    )
+    const sem = await screen.findByTestId('nivel-sustentacao')
+    expect(
+      within(sem).getByText('Dentro da meta, sem Primeiro atendimento e restauração'),
+    ).toBeInTheDocument()
+    expect(within(sem).queryByText(/sem o S1/)).toBeNull()
+    unmount()
+    renderizarApp('/', new SemCalibracao({ VISAO_GERAL: dentro }))
+    const com = await screen.findByTestId('nivel-sustentacao')
+    expect(within(com).getAllByText('Dentro da meta').length).toBeGreaterThan(0)
+    expect(within(com).queryByText(/sem o S1/)).toBeNull()
+  })
+
+  it('selo da Sustentação: com a API mandando atenção e o S1 sem dado real, o selo segue Atenção, sem a qualificação', async () => {
+    renderizarApp(
+      '/',
+      new SemCalibracao({
+        VISAO_GERAL: (r: {
+          niveis: { nivel: string; status: string }[]
+          semDadoReal?: { parte: string; motivo: string }[]
+        }) => {
+          r.niveis.find((n) => n.nivel === 'sustentacao')!.status = 'atencao'
+          r.semDadoReal = [{ parte: 'S1', motivo: MOTIVO_ESCALA_NAO_PROJETADA }]
+        },
+      }),
+    )
+    const nivel = await screen.findByTestId('nivel-sustentacao')
+    expect(within(nivel).getByText('Atenção')).toBeInTheDocument()
+    expect(within(nivel).queryByText(/^Dentro da meta, sem/)).toBeNull()
+    expect(within(nivel).queryByText(/sem Primeiro atendimento/)).toBeNull()
+    expect(within(nivel).getByTestId('s1-sem-dado')).toBeInTheDocument()
   })
 
   it('FL2 isolado em semDadoReal: só a espera do Tático sai com o aviso; as demais seguem com dado', async () => {
