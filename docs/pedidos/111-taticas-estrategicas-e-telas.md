@@ -193,6 +193,8 @@
 - E4.88 (software-architect): frontmatter na emenda do ADR 0003.
 - E4.89 (ux-designer): frontmatter nas duas especificações de UX dos gráficos com muitas categorias.
 - E4.90 (software-architect): corpo da emenda do ADR 0003 com o estado aceita e a decisão do dono Q-19 = A.
+- E4.91 (tech-lead): delta do review dos gráficos com muitas categorias (merge da develop, limite dividido e emenda do ADR 0003).
+- E4.92 (qa-engineer): delta do QA dos gráficos com muitas categorias.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -680,3 +682,6 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 19:59: E4.90 corpo da emenda do ADR 0003 atualizado (Estado: aceita; DECISÃO DO DONO Q-19 = A; medidas F8a 127,33 KB e F8b 8,44 KB); a linha 17 e a tabela de Leituras de 20/11 ficam como registro histórico. E4.89 lançada ao UX.
 - 2026-11-21 20:00: E4.89 frontmatter posto nas duas especificações de UX dos gráficos. Commit, forge-check docs, push e carimbo pedidos (fila1343); depois delta do review e do QA dos gráficos.
 - 2026-11-21 20:01: Branch dos gráficos: frontmatter commitado (434eb89d (outro repositório)); o forge-check docs pede contrato 0 nas duas especificações de UX (o UX deixou isso autorizado no relatório); o assistente acrescenta só essa linha, commita e envia (fila1344).
+- 2026-11-21 20:02: branch dos gráficos no origin (c5f5e3cb (outro repositório)); deltas E4.91 e E4.92 lançados.
+- 2026-11-21 20:02: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-48.md 766b691f55536bc004059418f86073f4dae62439d2490f268fe96bed9b34c236
+- 2026-11-21 20:02: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-42.md 028782d4dd1548c4e1f15a91f51891bcf54cf217506853f62eff4d22dfbc8cb3
