@@ -361,3 +361,4 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:28: entrega conferida f680386ecf39a5c86af74aee541e2743d2c905fa
 - 2026-11-21 07:28: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-31.md fc947e66df551f701859f699fb62dd0549c1fefd3c2c79b869e6b004e9651fcc
 - 2026-11-21 07:31: E1.57 review do K-486 aprovado em f680386e; A1 recomendado (o plano diz que o E4 já é dado real, mas ele fica fora de METRICAS_ORIGEM_REAL até a parte do back do K-469) vai ao cartão K-494, que é o passo do back do K-469 (pôr o E4 no mapa real depois do front publicado). Lote pedido (fila1225).
+DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → os 24 cartões [Forge] já estavam em Pronto desde 06:55; também foram para Pronto os 2 cartões [fábrica] (K-395 e K-390), que são sugestões ao Forge · atributos: confere=seguro; forge=0.47.12
