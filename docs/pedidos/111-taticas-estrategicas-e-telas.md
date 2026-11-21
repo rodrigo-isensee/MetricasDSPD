@@ -55,6 +55,7 @@
 - E1.41 (node-backend): L5 com a develop, conflitos e a data da versão do E4 para 21/11.
 - E1.42 (tech-lead): delta do review do merge da develop no L5 e da data da versão do E4.
 - E1.43 (node-backend): L6 com a develop, conflitos e a data da versão do E6 para 21/11.
+- E1.44 (tech-lead): delta do review do merge da develop no L6 e da data da versão do E6.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -425,3 +426,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 03:31: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-20.md 089eff35be5a5b5e7cc556fb3b118b3694315768de0d70c8a19e924a3ed10b12
 - 2026-11-21 03:31: publicar-back: L5, K-174 l2 e L3 e2e NO AR na homolog (pipeline 192530, deploy 9427). fila1142: merge da develop 0278ca86 na te-l6 com 4 conflitos; E1.43 resolve e troca a data do E6 para 2026-11-21.
 - 2026-11-21 03:36: E1.43 conflitos do L6 resolvidos (develop em tudo do L1 a L5 e K-462; L6 por cima) e versão do E6 para criterio-2026-11-21-e6-compromisso-coluna-comprometido; metricas 1664 com 100%, contratos 242, mock 271, server 3063. Merge pela fila1149; delta do review depois. fila1143: K-463 MESCLADO na develop do front (!74), publicação com o K-476.
+- 2026-11-21 03:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-31.md bfd5c701ec8e905005aae823c8884219df36d6b47cacfd577444036f25a51c4b
+- 2026-11-21 03:38: fila1149: merge da develop na te-l6 concluído (39f22607); delta do review E1.44 disparado. fila1148: pareceres do K-470 commitados (e75309e6).
