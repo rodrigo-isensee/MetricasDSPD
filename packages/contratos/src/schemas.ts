@@ -883,6 +883,10 @@ const indicadorVG = z.object({
 const nivelVG = z.object({
   nivel: z.enum(['operacional', 'tatico', 'estrategico', 'sustentacao']),
   fonte: z.enum(['BusinessMap', 'Acelerato']),
+  /**
+   * K-493: o status do nível é calculado só sobre `indicadores` deste nível. O que ficou fora por falta de dado real
+   * (`semDadoReal`, como o S1 sem escala projetada) não entra no cálculo: o nível pode sair `dentro` sem esse indicador.
+   */
   status: z.enum(['atencao', 'dentro', 'insuficiente', 'sem-meta']),
   indicadores: z.array(indicadorVG),
 })
@@ -904,7 +908,8 @@ export const resultadoVisaoGeral = z.object({
     }),
   ),
   niveis: z.array(nivelVG),
-  /** 110 E2.321 (P-110-52): partes sem dado real na API real (nível ou espera invisível), com o motivo; ausente no mock. Nunca traz número. */
+  /** 110 E2.321 (P-110-52): partes sem dado real na API real (nível ou espera invisível), com o motivo; ausente no mock. Nunca traz número.
+   * K-493: o que está aqui não entra no `status` do nível (calculado só sobre `indicadores`); o S1 sem escala aparece com `parte: 'S1'`. */
   semDadoReal: z
     .array(
       z.object({
