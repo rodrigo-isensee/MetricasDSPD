@@ -34,6 +34,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.13 (react-frontend): K-462, recomendados do L3 (frase do EI e comentário).
 - E2.14 (tech-lead): review do K-462.
 - E2.15 (qa-engineer): QA do K-462.
+- E2.16 (react-frontend): volta do K-462, testes da frase nos painéis com prefixo e no FL2.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -125,3 +126,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:18: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-11.md be8bc3bd3ecb9096ef929b39abea6d319e7064a87b9d893e3d5b12a120762bd8
 - 2026-11-20 23:18: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-7.md b6f1e09fb994c75a323ee28906ee870d5840dd1c169407114128f03371a2b0ed
 - 2026-11-20 23:20: E2.14 review do K-462 aprovado em 4395365c; A1 recomendado (o ramo com prefixo não tem teste), vai ao K-473. Espera o QA E2.15.
+- 2026-11-20 23:23: E2.15 QA do K-462 reprovado: A1 bloqueante, só o FL3 tem teste da frase; o mutante de maiúscula sempre sobrevive (FL1, FL2 e Sustentação sem asserção). Volta E2.16.
+- 2026-11-20 23:23: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-4.md 004a62c7ab08f8ed23fea45a0197dfdc54b585499122d4fd811041de847833d6
