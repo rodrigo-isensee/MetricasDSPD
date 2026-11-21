@@ -187,6 +187,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.118 (ux-designer): delta da revisão de UX do K-446 e K-504.
 - E1.119 (tech-lead): delta do review do K-460.
 - E1.120 (qa-engineer): delta do QA do K-460.
+- E1.121 (ux-designer): K-508 e K-510, especificação do motivo sem dado real da Visão geral inteira e dos ajustes de acessibilidade do marcador.
+- E1.122 (node-backend): K-512, investigar e corrigir os testes de packages/metricas que ficam vermelhos conforme o ambiente.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -626,3 +628,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:47: E1.117 delta do QA do K-446 e K-504 aprovado em 2f4b52d6 (mutantes das classes nos três Mostrar e do foco da seção mortos; 270 vitest); A1 recomendado: o Mostrar do NumeroChave sem teste das classes (mutante sobrevive) vai ao K-510. Três portões verdes; commit, conferência de código limpo e lote pedidos (fila1301).
 - 2026-11-21 16:49: E1.119 delta do review do K-460 aprovado em 9158b3d6 (K460-001 corrigido em 5 linhas; só some a linha de sistema vazio; contrato igual; mutante morto); uma falha isolada não repetida no server/tests/metricas.test.ts em 1 de 6 rodadas fica para o CI do PR; A1 recomendado (mover semSistemaAC para acelerato/comum.ts) vira o K-513. Dois portões verdes; conferência de código limpo, commit e lote pedidos (fila1302).
 - 2026-11-21 16:50: K-446 e K-504: código igual ao head conferido; revalidação c6f713ed no lote. Os 15 itens feitos sem o GitDev passaram nos portões e estão na fila de integração. Próximos: K-508 e K-510 (UX) e K-512 (tech-lead), worktrees pedidas (fila1303).
+- 2026-11-21 16:51: E1.121 (K-508 e K-510) lançada na worktree k508-k510-ux (base 02f2c258).
+- 2026-11-21 16:51: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-10.md c3fd4919bf7eb3243b6402f1ef563eb08f9c12200a113dd278933a28e794da12
+- 2026-11-21 16:51: E1.121 (K-508 e K-510) com o ux-designer. E1.122 (K-512) lançada na worktree k512-metricas-data (base 02f2c258, install feito), com o node-backend como autor e o tech-lead no review.
+- 2026-11-21 16:51: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-20.md 59aa546a616e7953430084111b7c2013926c1e4661f2dd94ae48b60ac8234bc2
