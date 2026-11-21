@@ -549,7 +549,17 @@ export function blocosVisaoGeral(
     const motivoS1 = n.nivel === 'sustentacao' ? motivoDe('S1') : undefined
     return motivoS1 === undefined
       ? [bloco]
-      : [bloco, semDado('VISAO_GERAL_S1', 'S1', 'Visão geral · S1', 'Acelerato', ['S1'], motivoS1)]
+      : [
+          bloco,
+          semDado(
+            'VISAO_GERAL_S1',
+            'S1',
+            `Visão geral · ${entradaDoCatalogo('S1').nome} (S1)`,
+            'Acelerato',
+            ['S1'],
+            motivoS1,
+          ),
+        ]
   })
   const espera = ORDEM_ESPERA.flatMap((nivel): BlocoExportacao[] => {
     const fonte = nivel === 'SUST' ? 'Acelerato' : 'BusinessMap'

@@ -116,7 +116,10 @@ function CartaoNivelSemDado({ nivel, motivo }: { nivel: NivelId; motivo: string 
 
 function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined }) {
   const nome = NOME_DO_NIVEL[n.nivel]
-  const st = ROTULO_STATUS[n.status]
+  const st =
+    n.status === 'dentro' && motivoS1 !== undefined
+      ? { ...ROTULO_STATUS.dentro, texto: `Dentro da meta, sem ${NOME_S1}` }
+      : ROTULO_STATUS[n.status]
   const emCalibracao = useEmCalibracao()
   const calibrando = n.indicadores.some((i) => emCalibracao(i.codigo))
   return (

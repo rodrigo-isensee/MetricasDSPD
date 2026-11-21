@@ -346,9 +346,12 @@ describe('Visão geral, seções por fonte e conteúdo', () => {
     }
     expect(porId('VISAO_GERAL_estrategico').fonte).toBe('BusinessMap')
     expect(porId('VISAO_GERAL_S1').fonte).toBe('Acelerato')
+    expect(porId('VISAO_GERAL_S1').titulo).toBe(
+      'Visão geral · Primeiro atendimento e restauração (S1)',
+    )
     expect(porId('VISAO_GERAL_EI_SUST').fonte).toBe('Acelerato')
     expect(porId('VISAO_GERAL_S1').semDadoReal).toBe(
-      'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
+      'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.',
     )
     expect(porId('VISAO_GERAL_tatico').semDadoReal).toBe('Sem fonte do Tático')
     // As partes com dado seguem como antes.

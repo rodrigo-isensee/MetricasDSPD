@@ -34,7 +34,7 @@ export const ROTULO_LINK_NIVEL: Record<NivelId, string> = {
 const FRASE_DO_MOTIVO: ReadonlyMap<string, string> = new Map([
   [
     MOTIVO_ESCALA_NAO_PROJETADA,
-    'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
+    'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.',
   ],
 ])
 
