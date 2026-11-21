@@ -601,3 +601,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-19.md 046398019c3a1bf64f61da23c47724b52edce919aeb032ec0ad61f15429f1fbc
 - 2026-11-21 16:35: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-53.md 58cc4e152c2cef0cedcc0d3c24ce3e80a554df3296675ecb5e0112cdaba36e1a
 - 2026-11-21 16:35: E1.113 (volta do K-460) e E1.114 (delta do K-474) lançadas. E1.112 delta do QA do K-501 aprovado em 1c73fde3 (A1 a A3 atendidos; plano com CT-23 a CT-32); aguarda o delta do review E1.111.
+- 2026-11-21 16:35: E1.111 delta do review do K-501 aprovado em 1c73fde3 (A1 a A3 resolvidos; texto bate com a microcopy por lugar). Dois portões verdes; commit e lote pedidos (fila1297). A implementação no front segue no K-501 depois do pacote de contratos com semSistema (K-485).
