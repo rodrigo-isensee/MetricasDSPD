@@ -13,6 +13,7 @@ import {
   useCalibracaoPronta,
   useEmCalibracao,
   useOrigemCartao,
+  type EstadoFaixa,
   type ItemAtencao,
 } from '@/components/ui'
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
@@ -40,6 +41,16 @@ import {
 
 type Nivel = ResultadoVisaoGeral['niveis'][number]
 type StatusNivel = Nivel['status']
+type NivelId = Nivel['nivel']
+type NivelEI = ResultadoVisaoGeral['esperaInvisivel'][number]['nivel']
+type SemDado = NonNullable<ResultadoVisaoGeral['semDadoReal']>
+
+const ORDEM_NIVEIS: NivelId[] = ['operacional', 'tatico', 'estrategico', 'sustentacao']
+const ORDEM_EI_FLUXO: NivelEI[] = ['FL1', 'FL2', 'FL3']
+
+/** Motivo por parte sem dado real (110 E2.321): a parte aparece com o aviso, nunca some nem traz número. */
+const motivoDaParte = (lista: SemDado | undefined, parte: string): string | undefined =>
+  lista?.find((x) => x.parte === parte)?.motivo
 
 const intervalo = (j: { inicio: string; fim: string }) => `${fmtData(j.inicio)} a ${fmtData(j.fim)}`
 
@@ -72,7 +83,30 @@ const ROTULO_STATUS: Record<
   'sem-meta': { status: 'sem-meta', texto: 'Sem meta numérica' },
 }
 
-function CartaoNivel({ n }: { n: Nivel }) {
+function CartaoNivelSemDado({ nivel, motivo }: { nivel: NivelId; motivo: string }) {
+  const nome = NOME_DO_NIVEL[nivel]
+  return (
+    <section
+      aria-labelledby={`nivel-${nivel}-titulo`}
+      data-testid={`nivel-${nivel}`}
+      id={`nivel-${nivel}`}
+      className="flex flex-col gap-2 rounded-lg border border-borda bg-superficie p-4 lg:col-span-3"
+    >
+      <h3 id={`nivel-${nivel}-titulo`} className="text-base font-semibold">
+        {nome}
+      </h3>
+      <EstadoSemDadoReal codigo={`VG-${nivel}`} motivo={motivo} />
+      <Link
+        to={ROTA_DO_NIVEL[nivel]}
+        className="alvo w-fit rounded text-sm font-medium text-acento underline"
+      >
+        {nivel === 'sustentacao' ? 'Abrir Operacional · Sustentação' : `Abrir ${nome}`}
+      </Link>
+    </section>
+  )
+}
+
+function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined }) {
   const nome = NOME_DO_NIVEL[n.nivel]
   const st = ROTULO_STATUS[n.status]
   const emCalibracao = useEmCalibracao()
@@ -112,6 +146,12 @@ function CartaoNivel({ n }: { n: Nivel }) {
           </li>
         ))}
       </ul>
+      {motivoS1 !== undefined && (
+        <div data-testid="s1-sem-dado" className="flex flex-col gap-1 text-sm">
+          <span>S1</span>
+          <EstadoSemDadoReal codigo="VG-S1" motivo={motivoS1} />
+        </div>
+      )}
       <p className="text-xs text-texto-2">Fonte: {n.fonte}</p>
       <Link
         to={ROTA_DO_NIVEL[n.nivel]}
@@ -149,6 +189,15 @@ const EI_NIVEIS = {
     entidade: 'chamados',
   },
 } as const
+
+function LinhaEsperaSemDado({ nivel, motivo }: { nivel: NivelEI; motivo: string }) {
+  return (
+    <li className="flex flex-col gap-1" data-testid={`ei-resumo-${nivel.toLowerCase()}`}>
+      <span className="font-semibold">{EI_NIVEIS[nivel].rotulo}:</span>
+      <EstadoSemDadoReal codigo={`VG-EI-${nivel}`} motivo={motivo} />
+    </li>
+  )
+}
 
 function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] }) {
   const cfg = EI_NIVEIS[e.nivel]
@@ -222,8 +271,20 @@ export default function VisaoGeralPage() {
       codigo: a.metrica,
       ...(termoAlerta(a) ? { termo: termoAlerta(a) as string } : {}),
     })) ?? []
-  const fluxo = d?.esperaInvisivel.filter((e) => e.fonte === 'BusinessMap') ?? []
-  const sust = d?.esperaInvisivel.filter((e) => e.fonte === 'Acelerato') ?? []
+  const semDado = d?.semDadoReal
+  // Parte sem dado real: a faixa nunca afirma "Nada pede atenção"; com todos os níveis sem dado, vira sem-dado-real.
+  const estadoDaFaixa: EstadoFaixa = !semDado?.length
+    ? 'ok'
+    : ORDEM_NIVEIS.every((id) => motivoDaParte(semDado, id) !== undefined)
+      ? 'sem-dado-real'
+      : 'parcial'
+  const eiDe = (n: NivelEI) => d?.esperaInvisivel.find((e) => e.nivel === n)
+  const linhaEI = (n: NivelEI) => {
+    const motivo = motivoDaParte(semDado, n)
+    if (motivo !== undefined) return <LinhaEsperaSemDado key={n} nivel={n} motivo={motivo} />
+    const e = eiDe(n)
+    return e ? <LinhaEspera key={n} e={e} /> : null
+  }
   return (
     <div className="flex flex-col gap-4">
       <CabecalhoPainel
@@ -294,15 +355,31 @@ export default function VisaoGeralPage() {
       )}
       {d && (
         <>
-          <FaixaAtencao momento="hoje" titulo="O que pede atenção agora" itens={itens} maximo={6} />
+          <FaixaAtencao
+            momento="hoje"
+            titulo="O que pede atenção agora"
+            itens={itens}
+            maximo={6}
+            estado={estadoDaFaixa}
+          />
           <section aria-labelledby="vg-niveis" className="flex flex-col gap-2">
             <h2 id="vg-niveis" className="text-lg font-bold">
               Por nível
             </h2>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              {d.niveis.map((n) => (
-                <CartaoNivel key={n.nivel} n={n} />
-              ))}
+              {ORDEM_NIVEIS.map((id) => {
+                const motivo = motivoDaParte(semDado, id)
+                if (motivo !== undefined)
+                  return <CartaoNivelSemDado key={id} nivel={id} motivo={motivo} />
+                const n = d.niveis.find((x) => x.nivel === id)
+                return n ? (
+                  <CartaoNivel
+                    key={id}
+                    n={n}
+                    motivoS1={id === 'sustentacao' ? motivoDaParte(semDado, 'S1') : undefined}
+                  />
+                ) : null
+              })}
             </div>
           </section>
           <section
@@ -317,20 +394,12 @@ export default function VisaoGeralPage() {
               Sempre as duas visões, de um segmento nomeado por nível: o de maior índice entre os
               com 20 itens ou mais.
             </p>
-            <ul className="flex flex-col gap-2 text-sm">
-              {fluxo.map((e) => (
-                <LinhaEspera key={e.nivel} e={e} />
-              ))}
-            </ul>
+            <ul className="flex flex-col gap-2 text-sm">{ORDEM_EI_FLUXO.map(linhaEI)}</ul>
             <hr className="border-borda" />
             <p className="text-xs text-texto-2" data-testid="ei-fonte-sust">
               Fonte diferente (Acelerato). Não comparável com os níveis acima.
             </p>
-            <ul className="flex flex-col gap-2 text-sm">
-              {sust.map((e) => (
-                <LinhaEspera key={e.nivel} e={e} />
-              ))}
-            </ul>
+            <ul className="flex flex-col gap-2 text-sm">{linhaEI('SUST')}</ul>
           </section>
           <section aria-labelledby="vg-reuniao" className="flex flex-col gap-2">
             <h2 id="vg-reuniao" className="text-lg font-bold">
