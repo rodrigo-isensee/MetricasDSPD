@@ -53,10 +53,9 @@ type Def = readonly [
  * Complementares que ainda dependem de campo sem fonte real (extensão): só estas são rotuladas "Dados
  * fictícios". O17 saiu da lista no pedido 099 (por sistema é dado real; a causa raiz vai nula com motivo). As demais derivam
  * só de `BaseBM`/`BaseAC` e são 'disponivel'. Fase 2 do pedido 011 (extração nova, só em mock até a fase 3):
- * O22, O26, T13, T14, E6 e E8. T11 (fase 1) e E7 (sem custo no mock, CA-13) não entram, como manda o plano §4.
+ * O22, O26, T13, T14, E6 e E8 (o E4 saiu no pedido 111, K-494: natureza pelas fatias do T3, dado real). T11 (fase 1) e E7 (sem custo no mock, CA-13) não entram, como manda o plano §4.
  */
 export const COM_EXTENSAO_MOCK: ReadonlySet<string> = new Set([
-  'E4',
   'S8',
   'O22',
   'O26',

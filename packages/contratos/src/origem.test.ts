@@ -78,6 +78,7 @@ describe('origemDaMetrica (H-13)', () => {
         ...['T7', 'EI_FL2'], // pedido 110 (L1, D-T7)
         ...['E5'], // pedido 110 (L2)
         ...['E1', 'E9', 'EI_FL3'], // pedido 110 (L3, Q-5)
+        ...['E4'], // pedido 111 (K-494, E4.64)
       ].sort(),
     )
   })
@@ -161,6 +162,11 @@ describe('origemDaMetrica (H-13)', () => {
       expect(origemDaMetrica(id)).toBe('real')
       expect(motivoDaOrigemSemDado(id)).toBeNull()
     }
+  })
+
+  it('E4 é real pelas fatias do T3 das filhas (111, K-494, E4.64), sem motivo de dado fictício', () => {
+    expect(origemDaMetrica('E4')).toBe('real')
+    expect(motivoDaOrigemSemDado('E4')).toBeNull()
   })
 
   it('métrica real não tem motivo de dado fictício', () => {

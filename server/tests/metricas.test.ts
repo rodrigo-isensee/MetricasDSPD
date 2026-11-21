@@ -237,7 +237,7 @@ describe('GET /api/v1/metricas/:id', () => {
       expect(r.statusCode, id).toBe(200);
       expect(r.json().campoDisponivel, id).toBe(false);
     }
-    // Pedido 110 (L5): o cálculo do E4 deriva a natureza das fatias do T3 das filhas, sem extensão; o campo está disponível, mas a origem segue sem dado real até a tela.
+    // Pedido 110 (L5): o cálculo do E4 deriva a natureza das fatias do T3 das filhas, sem extensão; o campo está disponível e a origem é real desde o K-494 (E4.64).
     expect((await get(app, '/api/v1/metricas/E4')).json().campoDisponivel).toBe(true);
     const s8 = (await get(app, '/api/v1/metricas/S8')).json();
     expect(s8.total.status).toBe('insuficiente');
