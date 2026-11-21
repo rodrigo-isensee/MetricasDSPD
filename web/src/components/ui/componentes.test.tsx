@@ -12,7 +12,7 @@ import { ErroApi } from '../../data/http/ErroApi'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   AlternarTabela,
   AmostraInsuficiente,
@@ -165,6 +165,108 @@ describe('CabecalhoPainel', () => {
     }
   })
 
+  describe('MOB-CA-22 Compartilhar com navigator.share', () => {
+    const escrever = vi.fn().mockResolvedValue(undefined)
+    beforeEach(() => {
+      escrever.mockClear()
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: escrever },
+      })
+      window.history.pushState({}, '', '/operacional?equipe=fluig&mock=vazio')
+    })
+    afterEach(() => {
+      Reflect.deleteProperty(navigator, 'share')
+    })
+    const definirShare = (fn: unknown) =>
+      Object.defineProperty(navigator, 'share', { configurable: true, value: fn })
+    const mq = window.matchMedia
+    const definirToque = (toque: boolean) => {
+      window.matchMedia = ((q: string) => ({ matches: toque, media: q })) as typeof mq
+    }
+    beforeEach(() => definirToque(true))
+    afterEach(() => {
+      window.matchMedia = mq
+    })
+
+    it('abre a folha nativa com a URL sem mock, sem copiar nem avisar', async () => {
+      const share = vi.fn().mockResolvedValue(undefined)
+      definirShare(share)
+      render(<CabecalhoPainel {...props} />)
+      const botao = screen.getByRole('button', { name: 'Compartilhar' })
+      await userEvent.click(botao)
+      expect(share).toHaveBeenCalledWith(
+        expect.objectContaining({ url: 'http://localhost:3000/operacional?equipe=fluig' }),
+      )
+      expect(escrever).not.toHaveBeenCalled()
+      expect(screen.getByRole('status')).toHaveTextContent('')
+    })
+
+    it('cancelar a folha não mostra erro, aviso nem campo', async () => {
+      definirShare(vi.fn().mockRejectedValue(new DOMException('cancelado', 'AbortError')))
+      render(<CabecalhoPainel {...props} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Compartilhar' }))
+      expect(escrever).not.toHaveBeenCalled()
+      expect(screen.getByRole('status')).toHaveTextContent('')
+      expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull()
+      expect(screen.queryByRole('alert')).toBeNull()
+    })
+
+    it('com navigator.share mas sem toque (mouse), fica "Copiar link"', () => {
+      definirShare(vi.fn())
+      definirToque(false)
+      render(<CabecalhoPainel {...props} />)
+      expect(screen.queryByRole('button', { name: 'Compartilhar' })).toBeNull()
+      expect(screen.getByRole('button', { name: /Copiar link/ })).toBeInTheDocument()
+    })
+
+    it('folha rejeitada por erro que não é AbortError cai no Copiar link e mostra "Link copiado"', async () => {
+      const share = vi.fn().mockRejectedValue(new Error('falhou'))
+      definirShare(share)
+      render(<CabecalhoPainel {...props} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Compartilhar' }))
+      expect(share).toHaveBeenCalledTimes(1)
+      expect(escrever).toHaveBeenCalledWith('http://localhost:3000/operacional?equipe=fluig')
+      await waitFor(() =>
+        expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado'),
+      )
+      expect(screen.getByRole('status')).toHaveTextContent('Link copiado.')
+      expect(screen.getByRole('status')).toHaveClass('sr-only')
+    })
+
+    it('folha e clipboard falham: avisa, foca o campo selecionado e o Fechar o dispensa', async () => {
+      definirShare(vi.fn().mockRejectedValue(new Error('falhou')))
+      escrever.mockRejectedValueOnce(new Error('negado'))
+      render(<CabecalhoPainel {...props} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Compartilhar' }))
+      const campo = await screen.findByLabelText<HTMLInputElement>('Copie o endereço desta visão:')
+      expect(screen.getByText('Não foi possível copiar. Copie o endereço abaixo.')).toBeVisible()
+      await waitFor(() => expect(campo).toHaveFocus())
+      expect(campo.selectionStart).toBe(0)
+      expect(campo.selectionEnd).toBe(campo.value.length)
+      await userEvent.click(screen.getByRole('button', { name: 'Fechar' }))
+      expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull()
+    })
+
+    it('sem navigator.share, fica "Copiar link" e o botão mostra "Link copiado" por 5 s', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true })
+      try {
+        render(<CabecalhoPainel {...props} />)
+        expect(screen.queryByRole('button', { name: 'Compartilhar' })).toBeNull()
+        await userEvent.click(screen.getByRole('button', { name: /Copiar link/ }))
+        await waitFor(() =>
+          expect(screen.getByTestId('copiar-link')).toHaveTextContent('Link copiado'),
+        )
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(5100)
+        })
+        expect(screen.getByTestId('copiar-link')).toHaveTextContent('Copiar link')
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+  })
+
   it('se a Clipboard API falhar, mostra o endereço selecionado num campo; copiar de novo limpa o campo', async () => {
     const escrever = vi.fn().mockRejectedValueOnce(new Error('negado')).mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', {
@@ -176,6 +278,7 @@ describe('CabecalhoPainel', () => {
     const campo = await screen.findByLabelText<HTMLInputElement>('Copie o endereço desta visão:')
     expect(campo).toHaveAttribute('readonly')
     await waitFor(() => expect(campo.selectionEnd).toBeGreaterThan(0))
+    expect(campo).toHaveFocus()
     await userEvent.click(screen.getByTestId('copiar-link'))
     await waitFor(() => expect(screen.queryByLabelText('Copie o endereço desta visão:')).toBeNull())
   })
