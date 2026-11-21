@@ -42,6 +42,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.21 (node-backend): K-478, filtro de colunas de pessoa no mapa novo e lista fixa no teste K-236.
 - E2.22 (tech-lead): review do K-478.
 - E2.23 (security-engineer): parecer de segurança do K-478.
+- E2.24 (node-backend): K-470, recomendados do L5.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -159,3 +160,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 02:31: fila1139: K-478 commitado (fb96be1e); review E2.22 e segurança E2.23 disparados; pg na fila.
 - 2026-11-21 02:33: E2.22 review do K-478 aprovado em fb96be1e; A1 (mutante de gerarGrants lendo o mapa direto sobrevive) e A2 (filtro não confere COLUNAS_FORA_DA_API) recomendados, vão ao K-478 seguinte (cartão). Espera a segurança E2.23 e o pg.
 - 2026-11-21 02:33: E2.23 segurança do K-478 aprovada em fb96be1e, sem achado (o erro sai antes do BEGIN dos grants; a guarda pg pega qualquer coluna a mais). K-478 aprovado: pareceres e lote pela fila1140.
+- 2026-11-21 03:25: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-9.md feea7d3fad7381936e9d5c9d9fd96140024f4c02f4c617ecc9795640c426659c
