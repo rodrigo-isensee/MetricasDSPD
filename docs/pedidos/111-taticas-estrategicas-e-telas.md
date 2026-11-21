@@ -46,6 +46,7 @@
 - E1.32 (tech-lead): review do L7.
 - E1.33 (qa-engineer): QA do L7.
 - E1.34 (security-engineer): parecer de segurança do L7 (fato_vinculo, GRANT por nome, projetor).
+- E1.35 (node-backend): L4 com a develop que já tem o L1 a L3, conflitos.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -350,3 +351,5 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:13: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-16.md 76f553a91c275956b5fc3fc2a706a729236db19585f583613f1ef904d5f0105b
 - 2026-11-20 23:13: fila1104: merge da develop 3f1b3afd na o14-real em andamento com 2 conflitos de teste; E4.30 disparada.
 - 2026-11-20 23:17: E4.30 conflitos do O14 resolvidos sem git add (o sandbox barra o índice): qa-f6-painel com a lista da branch mais T7, EI_FL2, E5, E1, E9 e EI_FL3; painel-real-f6 com sem dado real T12, O26 e E2; server 3057. Commit do merge e lote pela fila1107; delta do review E4.31.
+- 2026-11-20 23:19: publicar-back: L1 a L3 NO AR na homolog (pipeline 192525, deploy 9424, homolog 6227eb00; /health/live 200). fila1044: merge da develop na te-l4 com 3 conflitos (squash do L1 a L3); E1.35.
+- 2026-11-20 23:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-17.md 5abd42ffd21bb0600c01fe196aed7004dd6f63e39fef0604139466a153ecd540
