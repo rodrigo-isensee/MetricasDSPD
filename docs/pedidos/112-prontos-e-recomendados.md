@@ -175,6 +175,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.106 (qa-engineer): QA do K-502.
 - E1.107 (react-frontend): volta do K-452, trocar a linha de configuração comentada por texto.
 - E1.108 (ux-designer): volta do K-501, CA-8 por lugar com o texto exato, leitura no caso sem sistema líder, regra única da soma maior que 0 e texto de vazio.
+- E1.109 (devops-engineer): volta do K-503, o campo pedido do parecer do papel da T0.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -575,3 +576,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:29: E1.107 (volta do K-452) e E1.108 (volta do K-501) lançadas.
 - 2026-11-21 16:29: E1.93 review do K-460 aprovado em cc969ec5 sem achados (somas fecham; O17 só a regex; só o pattern aceito; aceitas.json vazio). Condições do PR: linha de contrato incompatível para o gate com aceite na v1; os pacotes sobem o minor (0.6.0) antes da publicação, no K-485. Aguarda o QA E1.94.
 - 2026-11-21 16:29: E1.104 revisão de UX do K-446 e K-504 sem bloqueante (CA-1 a CA-8 conforme; marcador igual ao front). Recomendados: A1 o anúncio diz Use Mostrar no lugar do cartão quando a seção inteira some e não há marcador (texto da variante é decisão do dono, pergunta P-112-K504); A2 teste de foco no Mostrar métricas da seção; A3 e A4 alvo de 44 px com ponteiro grosseiro no Mostrar do marcador e no terceiro Mostrar de visita (o front tem a mesma falha); A5 foco perdido depois de Mostrar nesta visita (lacuna da especificação): viram o K-510. Aguarda review E1.102 e QA E1.103.
+- 2026-11-21 16:30: E1.105 review do K-502 aprovado em c87f383b sem achados (só saiu o docblock; caso K-502 determinístico mata o mutante da condição 2). Aguarda o QA E1.106.
+- 2026-11-21 16:30: E1.107 (volta do K-452) feita sem commit: a linha comentada virou texto; tsc ok; commit, push e delta do review pedidos (fila1292).
+- 2026-11-21 16:30: Correção: o texto do anúncio do A1 da UX do K-446 é microcopy, decisão do ux-designer no K-510, não pergunta ao dono.
+- 2026-11-21 16:30: E1.101 review do K-474 (com K-503 e K-505) reprovado em df64fb6c: A1 bloqueante, o parecer do devops 112-k503-papel-t0.md tem pedido 112-k503-papel-t0 e o forge-check docs falha; volta E1.109 ao devops. A2 recomendado: o K-474 entra na develop depois do K-502 (cita o caso K-502). A3 recomendado: depois do K-502 as citações calendario.ts:297-321 e :311-314 ficam 4 linhas acima; citar msUteisRapido pelo nome; vira o K-511. H-2 coerente (47 linhas da 0045 e 48 ativos).
+- 2026-11-21 16:30: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-8.md 4c5162e241e94be6c2e68b304f1828fda2c0af02a1118faf564a760d16d5ff61
+- 2026-11-21 16:31: Pareceres commitados e lotes pedidos: K-453 (559448dc), K-476 (b73ae3ad) e K-500 (17cd211c). E1.108 (volta do K-501) feita sem commit: CA-8 em três (texto exato na descrição do gráfico e na leitura; N igual a 0 não muda nada); leitura sem sistema líder com texto próprio; regra única soma maior que 0 (CA-0); vazio das barras com texto e data-testid próprios; mock do e2e com variantes. Commits pedidos (fila1293); depois delta do review e do QA. E1.109 (volta do K-503) lançada.
