@@ -41,6 +41,8 @@
 - E1.27 (node-backend): volta do L5, o E4 sai do mapa real até a tela estar pronta.
 - E1.28 (tech-lead): review do L6.
 - E1.29 (qa-engineer): QA do L6.
+- E1.30 (tech-lead): delta do review do L5, o E4 fora do mapa real.
+- E1.31 (qa-engineer): regravar o parecer de QA do L6 na worktree.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -319,3 +321,7 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 21:32: E1.29 QA do L6 aprovado em 7fc4729b (metricas 1557, contratos 242, mock 271, server 3029; 4 mutantes mortos). Espera o review E1.28.
 - 2026-11-20 21:32: E1.28 review do L6 aprovado em 7fc4729b (Q-10 refeita e Q-16 cumpridas; leitura nova não roda na base real enquanto o E6 está fora do mapa); A1 a A5 recomendados: A1 vira pergunta ao dono antes do K-471 (prazo que some conta como replanejamento?), A2 o front precisa mostrar semEntradaNoCompromisso antes do mapa real (entra no K-471), A3 a A5 cartão. L6 aprovado: pareceres e lote na cadeia do back (fila1065).
 - 2026-11-20 21:32: Dono: "faca o 1 e 3, sem parar, vou ficar fora por um dia". Recibo dado; decisão gravada; Q-18 pendente, sem travar.
+- 2026-11-20 21:34: fila1064: L5 com a volta (5740c451) e os pareceres (d15b706a) no remoto. Delta do review E1.30.
+- 2026-11-20 21:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-23.md ba2afca9e8716ff2015cdd41853a95e9a23637ac457733012a98ed4ce5b7317f
+- 2026-11-20 21:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-21.md 84d91e317929f9bab1832ff437802aeedd4ad48a6617bb727aa7fb9e79a8b294
+- 2026-11-20 21:36: fila1065: o parecer de QA do L6 não está na worktree te-l6 (a instância relatou, o arquivo não ficou): E1.31 regrava. fila1066: o push do L5 travou com a máquina suspensa (cerca de 20:00 a 21:25), sem erro de hook; refeito. Delta do review E1.30 do L5 disparado.
