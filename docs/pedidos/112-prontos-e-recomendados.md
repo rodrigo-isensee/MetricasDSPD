@@ -86,6 +86,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.65 (ux-designer): delta da UX do K-450.
 - E2.66 (qa-engineer): K-495, PainelPage.ir espera por estado.
 - E2.67 (tech-lead): review do K-495.
+- E2.68 (qa-engineer): volta do K-495 com o K-499, formatação do PainelPage.ts e a constante no lugar dos literais 30_000.
+- E2.69 (tech-lead): delta do review do K-495 com o K-499.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -703,3 +705,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 18:11: E1.139 QA do K-461 aprovado em d46f5b26 (74 verdes; mutantes de tirar O25 e pôr T12 mortos em cópia). Dois portões verdes; commit e lote pedidos (fila1321). Lição do QA para os próximos briefs de mutante: o cache do vitest não relê uma dependência mudada numa cópia; forçar a releitura (mudar o arquivo de teste ou limpar o cache) e provar com um canário antes de contar sobrevivente; vai à sugestão do K-506.
 - 2026-11-21 18:11: E1.140 (K-498) lançada na worktree k498-hashes (base 3fee6b94, com o K-491).
 - 2026-11-21 18:11: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-22.md c04d0c5abe1d2299300b70b96afa6753f4423718693474aae4f491ed97310a21
+- 2026-11-21 18:12: lote do K-495 no front reprovado (fila1257): pronto rc 1 só pelo prettier em e2e/pages/PainelPage.ts (e2e 30 verdes). O K-499 (quatro literais 30_000 no esperarPronto) mexe no mesmo arquivo: volta única E2.68 ao autor do K-495 (qa-engineer) com a formatação e o K-499, e delta do review E2.69.
+- 2026-11-21 18:12: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-44.md cc00ad9e18c1c45bfe4fae8db8db6d3fe5eb8b91e96677228dd29d68dfd56a50
