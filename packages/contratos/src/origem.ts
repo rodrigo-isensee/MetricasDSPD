@@ -107,6 +107,8 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'E1',
   'E9',
   'EI_FL3',
+  // Pedido 111 (K-494, E4.64; plano T e E, L5): o E4 lê só a base real; manter e evoluir vêm das fatias do T3 das entregas filhas (Evoluir = Produto e Habilitador; Q-13, Q-13b), o projeto aparece nas duas naturezas na proporção das filhas entregues e o sem entrega concluída sai numa contagem à parte. Estava fora do mapa desde a L5 até o front mostrar o n fracionário e a contagem à parte. Nenhum cálculo muda.
+  'E4',
   // Pedido 110 (E2.321, P-110-52): a Visão geral usa o dado real; só compõe as partes de métricas reais (O/T/S e as esperas FL1 e SUST), e o Estratégico, FL2 e FL3 saem sem dado com o motivo.
   'VISAO_GERAL',
 ])

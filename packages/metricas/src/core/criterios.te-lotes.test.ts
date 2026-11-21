@@ -47,13 +47,13 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(origemDaMetrica('T12')).not.toBe('real')
   })
 
-  it('L5: E4 registra a natureza pelas fatias do T3 (2026-11-21), afetando só ela, e segue fora do mapa real até a tela mostrar o n fracionário', () => {
+  it('L5: E4 registra a natureza pelas fatias do T3 (2026-11-21), afetando só ela, e entra no mapa real (K-494, E4.64)', () => {
     const v = VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3
     expect([...v.afeta]).toEqual(['E4'])
     expect(v.id).toBe('criterio-2026-11-21-e4-natureza-pelas-fatias-t3')
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
-    expect(origemDaMetrica('E4')).toBe('sem-dado')
+    expect(origemDaMetrica('E4')).toBe('real') // K-494 (E4.64): no mapa real
   })
 
   it('L6: E6 registra a mudança de critério de 2026-11-21, afetando só ela, sem entrar no mapa real', () => {
