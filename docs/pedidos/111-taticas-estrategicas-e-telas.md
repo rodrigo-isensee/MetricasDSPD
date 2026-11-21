@@ -98,6 +98,7 @@
 - E4.25 (tech-lead): delta do review dos gráficos, o total com a categoria fixa.
 - E4.26 (qa-engineer): delta do QA dos gráficos, o total com a categoria fixa e a suíte de features.
 - E4.27 (qa-engineer): fechar o parecer de QA dos gráficos e o frontmatter de dois pareceres.
+- E4.28 (react-frontend): gráficos, fechar a cobertura de 100% do web que o lote acusou.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -325,3 +326,6 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 21:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-23.md ba2afca9e8716ff2015cdd41853a95e9a23637ac457733012a98ed4ce5b7317f
 - 2026-11-20 21:35: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-21.md 84d91e317929f9bab1832ff437802aeedd4ad48a6617bb727aa7fb9e79a8b294
 - 2026-11-20 21:36: fila1065: o parecer de QA do L6 não está na worktree te-l6 (a instância relatou, o arquivo não ficou): E1.31 regrava. fila1066: o push do L5 travou com a máquina suspensa (cerca de 20:00 a 21:25), sem erro de hook; refeito. Delta do review E1.30 do L5 disparado.
+- 2026-11-20 21:38: fila1058: lote dos gráficos (d99bf0fb, com pareceres e merge da develop 8fa51d08) caiu na cobertura do web (ramos 99,79%) e em 2 e2e de alvo de toque do apontamento a 375 px (24 e 34 px contra 44), já vermelhos na develop (QA E4.10). Não mesclado. Volta E4.28 para a cobertura; os 2 e2e o assistente confere na develop.
+- 2026-11-20 21:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-22.md b42b4c7f674b4731442a7ef8ef64abee063f35de75609c3ef6a585da86cb7480
+- 2026-11-20 21:39: E4.28 disparada (cobertura do web nos gráficos); fila1070: os 2 e2e de alvo de toque do apontamento conferidos na develop. fila1068: pareceres do L6 commitados (ed9d4e3a). E1.30 delta do review do L5 aprovado (fila1069).

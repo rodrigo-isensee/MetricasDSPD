@@ -23,3 +23,7 @@ DECISÃO DO DONO (2026-11-20 21:32): escopo da ausência de um dia: fazer o grup
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
+- 2026-11-20 21:36: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-1.md bf99026dc8f46b2845c9cf013918791e91e60dc42e2e83b3757daa674e70ea25
+- 2026-11-20 21:37: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-2.md 47e6c2f8516ca4fa364f7f357945d0bd54f5ed6af1ca89a6b6e8f102ad06ee5d
+- 2026-11-20 21:37: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-3.md c899f2af692c8a77adc81ead3268fb700bcd2e3ee48def48849993c3a7d59f5f
+- 2026-11-20 21:39: E2.3 K-467 não implementado: o texto técnico é a constante MOTIVO_ESCALA_NAO_PROJETADA em packages/contratos/src/origem.ts:152, usada também pelo S1 isolado, e o web do back já traduz o motivo por mapa. ERRO-JARVIS: o brief apontou visaoGeral.ts:61 sem conferir onde o texto nasce. Decisão técnica: o front separado mostra o motivo cru no K-463; a tradução vai para o front, no K-466 (mapa motivo para frase, como o web do back faz), e o K-467 fecha sem código no back.
