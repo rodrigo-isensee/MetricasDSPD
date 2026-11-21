@@ -179,11 +179,12 @@ describe('determinismo da base', () => {
   // Regravada de novo (pedido 105, E7.100): a prioridade nativa separa T1, T2, T4, T6, O6 e O24 (base para ef67b23e).
   // Regravada no merge da develop nos motivos (pedido 105, E7.253): E7.184 junto do E7.100 (base de ef67b23e e 88a5c095 para c2340ec0).
   // Regravada no merge da develop com o O14 real (pedido 110, E2.299): origem_campo49 no mock (base de c2340ec0 para 1e620137; Acelerato e extensões iguais).
+  // K-482 (retirada de naturezaProjeto): hash das extensões de fac7c94b para e9df234a; base e Acelerato iguais.
   it('os hashes da base, do Acelerato e das extensões seguem os de antes', () => {
     const base = mock.gerarBaseMock()
     expect(mock.hashJson(base)).toBe('1e620137')
     expect(mock.hashJson(base.ac)).toBe('797abc95')
-    expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('fac7c94b')
+    expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('e9df234a')
   })
 
   it('a duração do boot é informada e a base do núcleo não altera a gerada (hash estável)', async () => {

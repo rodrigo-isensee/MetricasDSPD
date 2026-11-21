@@ -132,7 +132,6 @@ export function extensaoSprints(sprints: readonly LinhaSprint[], filhos: readonl
       inicio: s.inicio_em === null ? null : dataIso(s.inicio_em.getTime(), cal), fim: s.fim_em === null ? null : dataIso(s.fim_em.getTime(), cal),
     })),
     sprintCards: filhos.map((f) => ({ card_id: f.filho_id, sprint_id: f.sprint_id, ligado_em: null })),
-    naturezaProjeto: {},
     sprintsDadoReal: true,
   };
 }
