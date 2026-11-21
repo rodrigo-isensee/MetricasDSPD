@@ -517,3 +517,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 06:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-37.md 0d2a239d95cbec5cba95eaa6089f4a9606986f7c47bf5cbb85fc5c5425f93fe0
 - 2026-11-21 06:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-29.md 549bce690e3e5ac8d4a4f722fa41e94dc702267e09eb29c4ff00b98401eb5ecb
 - 2026-11-21 06:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-11.md b619865266106099d0abbacb6744f23757ecfcda03b88cf087e62855dde8a4f9
+- 2026-11-21 06:04: L7 com a develop commitado pelo assistente (merge ccccc991, sem push): 12 arquivos resolvidos e deploy/sql gerado (0045, 0046, consolidado e 9000_grants: fato_vinculo para coletor e SELECT para a API; SELECT por coluna em dim_card_versao para a API). Push pedido (fila1200); depois delta de review, QA e segurança (GRANT).
+- 2026-11-21 06:04: E4.59 delta da UX do front no contrato 0.5.0 aprovado em 1c862a85 (outro repositório): A1 a A3 fechados, A9 e A11 aceitos; A12 recomendado (220 px a 375 px aperta as barras do O14) vai ao K-490, que já mede a 375 px. Aguarda deltas de review e QA.
