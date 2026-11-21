@@ -45,3 +45,5 @@ DECISÃO DO DONO (2026-11-20 21:32): escopo da ausência de um dia: fazer o grup
 - 2026-11-20 21:55: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-2.md a8fbeec4de83f9696d7ff0f7cfb48033130f3560f87a7b8e9504ee7d7cf67f8f
 - 2026-11-20 21:59: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-3.md fca118fd4dd6038517de2fa1ba53dd7d00b5405cef3da2c1354b87142ea3b06a
 - 2026-11-20 21:59: review E1.7 do plano do K-174 disparado; fila1078 worktree do K-472 (E1.8). fila1014: F8 mesclada na develop do front (!64, bdec22a).
+- 2026-11-20 22:00: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-1.md 873666f1748bce882757e1d847871e682a250a18c39ebbe07aa4d4e14af6fb83
+- 2026-11-20 22:00: fila1078: worktree k472-ci-trava. E1.8 K-472 disparada (só a CI do GitLab interno; nada que gaste dinheiro).
