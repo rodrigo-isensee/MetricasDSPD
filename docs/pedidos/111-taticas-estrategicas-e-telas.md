@@ -131,6 +131,8 @@
 - E4.39 (qa-engineer): QA do K-468.
 - E4.40 (node-backend): volta do K-468 (A1 comentário da paridade; A2 constante restaurada como deprecated).
 - E4.41 (tech-lead): delta do review do K-468.
+- E4.42 (react-frontend): front no contrato 0.5.0, L3 e O14 por Origem (E4.22), na branch do K-469.
+- E4.43 (qa-engineer): delta do QA do K-468 no head da volta.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -453,3 +455,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 04:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-24.md 2199b869f1ffcecf3a90c7b852937ec8a5e4bf61447d42a664c49a5d16436679
 - 2026-11-21 04:22: E4.40 volta do K-468 feita sem commit (A1 com os dois passos; A2 constante restaurada como deprecated; testes verdes); commit pedido (fila1167); depois, delta do review.
 - 2026-11-21 04:24: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-33.md 8452770847d193f644e981f6789c8f6bf985f8aaa61cb89f9e965cd92f4d99f6
+- 2026-11-21 04:27: E4.37 (K-469) commitada pelo react-frontend (d038f15 (outro repositório)): E4 com uma casa decimal e a contagem à parte; tsc e cobertura vermelhos porque a 0.5.0 também traz o L3 (referenciaP85, segmentoPor) e o O14 (porOrigem), que o front ainda não lê. ERRO-JARVIS: o brief não avisou que a 0.5.0 carrega o L3 e o O14. Decisão do Jarvis (corte por arquivo, um bump só): E4.42 na mesma branch, com a adaptação do L3 e a E4.22 (O14 por Origem no front).
+- 2026-11-21 04:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-30.md 1bc80aaa63ff7e98f0c654f616d953ec428c6d57b9fbee7778eefb97a0c0abf9
+- 2026-11-21 04:28: E4.41 delta do review do K-468 aprovado em 5d4c1a91 (A1 e A2 resolvidos sem versão nova; A3 recomendado: fragmento em Alterado, vira cartão). QA revalida no head novo (E4.43).
+- 2026-11-21 04:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-25.md cd2e21b0380199f77a163cf7b3495e362d25c1a70fbb1aac0831bf623c1c8ba3
