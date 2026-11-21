@@ -187,6 +187,8 @@
 - E4.82 (tech-lead): review do K-496 no web.
 - E4.83 (qa-engineer): QA do K-496 no web.
 - E4.84 (qa-engineer): conflito do seu parecer 110-e2e-develop-vermelho.md no merge da develop do front na branch dos gráficos.
+- E4.85 (qa-engineer): encurtar o A3 do parecer de QA dos gráficos com muitas categorias.
+- E4.86 (react-frontend): limite dividido do pacote de gráficos (Q-19 = A) na medição de tamanho do front.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -658,3 +660,5 @@ DECISÃO DO DONO (2026-11-21 19:47): Q-18 (E6): prazo que some e volta não cont
 - 2026-11-21 19:46: branch dos gráficos: emenda do ADR 0003 commitada (fc6b5a61 (outro repositório)); merge da develop do front com conflito só em docs/qa/110-e2e-develop-vermelho.md, parecer do QA: E4.84 ao qa-engineer para resolver (o assistente fecha o merge).
 - 2026-11-21 19:46: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-40.md 7356b1334dbe04d42440399ff61a6d1c8d346e464f0919dffdc53a15e22a21b1
 - 2026-11-21 19:47: E4.84 conflito resolvido (linha pedido do parecer 110-e2e-develop-vermelho, versão da develop); fechamento do merge pedido (fila1340). O forge-check docs da branch acusa o A3 do parecer de QA dos gráficos com mais de 300 caracteres (já era parte do K-465): o QA encurta a seguir, antes do react-frontend aplicar o limite dividido.
+- 2026-11-21 19:48: merge da develop do front fechado na branch dos gráficos (acd07707 (outro repositório)). E4.85 ao QA (A3 do parecer com mais de 300 caracteres); E4.86 ao react-frontend logo depois.
+- 2026-11-21 19:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-41.md ec2ed35e7a5c7f793680bb0e6e591930c9e038d2ae30e91fd76fe82ca610fb7e
