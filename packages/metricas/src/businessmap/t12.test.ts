@@ -6,6 +6,7 @@ import { CALENDARIO_PADRAO, instanteDeIso } from '../core/calendario'
 import { calcularT12 as calcularT12Base, type FatoBloqueio } from './index'
 import { dentro, ehDemanda, periodoDe, selecionar } from './comum'
 import { criarContextoBM, type MarcosCard } from './indice'
+import type { DimColuna } from './modelo'
 import { teveIdaEVolta as teveIdaEVoltaBase } from './t12'
 import { HOJE_TESTE, trilhaSimples, umaBase, type EspecCard } from './testing'
 
@@ -234,6 +235,147 @@ describe('T12: qualidade da entrada por área (D-8 = A)', () => {
     expect(r.areas).toEqual([])
     expect(r.total).toMatchObject({ status: 'insuficiente', k: 0, n: 0 })
     expect(SCHEMAS_RESULTADO.T12.safeParse(r).success).toBe(true)
+  })
+})
+
+describe('T12 L4 (Q-4, 2026-11-20): volta do compromisso para qualquer coluna anterior', () => {
+  const emBase = (cards: EspecCard[], ajusta: (c: DimColuna[]) => DimColuna[]) => {
+    const base = umaBase(cards)
+    base.colunas = ajusta(base.colunas.map((c) => ({ ...c })))
+    return criarContextoBM(base, HOJE_TESTE, CALENDARIO_PADRAO)
+  }
+  const voltaDoCompromisso = (id: string, destino: string, extra: Partial<EspecCard> = {}) =>
+    naoIniciado(id, { retornoEm: [[destino, '2026-08-06T08:00:00-03:00']], ...extra })
+  // a coluna "Aguardando priorização" deixa de ser backlog: é uma coluna anterior ao compromisso que não é o backlog
+  const semBacklog = (cols: DimColuna[]) =>
+    cols.map((c) =>
+      c.coluna === 'Aguardando priorização' ? { ...c, papel: 'trabalho' as const } : c,
+    )
+
+  it('volta para coluna anterior ao compromisso que não é o backlog conta', () => {
+    const r = calcularT12(
+      emBase([voltaDoCompromisso('A', 'Aguardando priorização')], semBacklog),
+      F,
+    )
+    expect(r.total).toMatchObject({ k: 1, n: 1 })
+  })
+
+  it('volta de coluna de trabalho para o backlog não conta', () => {
+    const r = calcularT12(
+      ctxDe([
+        {
+          id: 'A',
+          criado: '2026-08-03T08:00:00-03:00',
+          trilha: [
+            ['Aguardando priorização', '2026-08-03T08:00:00-03:00'],
+            ['Pronto para desenvolver', '2026-08-04T08:00:00-03:00'],
+            ['Em desenvolvimento', '2026-08-05T08:00:00-03:00'],
+          ],
+          retornoEm: [['Aguardando priorização', '2026-08-06T08:00:00-03:00']],
+        },
+      ]),
+      F,
+    )
+    expect(r.total).toMatchObject({ k: 0, n: 1 })
+  })
+
+  it('card descartado não conta, nem no k nem no n, mesmo com a volta', () => {
+    const r = calcularT12(
+      ctxDe([
+        voltaDoCompromisso('A', 'Aguardando priorização', {
+          descarte: '2026-08-20T08:00:00-03:00',
+        }),
+        naoIniciado('B'),
+      ]),
+      F,
+    )
+    expect(r.total).toMatchObject({ k: 0, n: 1 })
+  })
+
+  it('o destino precisa ser anterior ao compromisso: volta para outra coluna do compromisso ou para fora do quadro não conta', () => {
+    const r = calcularT12(
+      emBase(
+        [voltaDoCompromisso('A', 'Pronto para desenvolver'), voltaDoCompromisso('B', 'Entregue')],
+        (cols) => cols.filter((c) => c.coluna !== 'Entregue'),
+      ),
+      F,
+    )
+    expect(r.total).toMatchObject({ k: 0, n: 2 })
+  })
+
+  it('quadro sem coluna de compromisso não tem retorno a contar', () => {
+    const r = calcularT12(
+      emBase([voltaDoCompromisso('A', 'Aguardando priorização')], (cols) =>
+        cols.map((c) => (c.papel === 'compromisso' ? { ...c, papel: 'trabalho' as const } : c)),
+      ),
+      F,
+    )
+    expect(r.total).toMatchObject({ k: 0, n: 1 })
+  })
+
+  // O card sai da coluna de compromisso de maior ordem ("Em teste") e volta para "Em desenvolvimento", que fica ENTRE as duas colunas de compromisso:
+  // não é anterior à menor ordem, então não conta. Com a menor ordem trocada pela última ou pela primeira do array, a volta passaria a contar.
+  const idaAoTesteEVolta = (id: string) =>
+    naoIniciado(id, {
+      trilha: [
+        ['Aguardando priorização', '2026-08-03T08:00:00-03:00'],
+        ['Pronto para desenvolver', '2026-08-04T08:00:00-03:00'],
+        ['Em desenvolvimento', '2026-08-05T08:00:00-03:00'],
+        ['Em teste', '2026-08-06T08:00:00-03:00'],
+      ],
+      retornoEm: [['Em desenvolvimento', '2026-08-07T08:00:00-03:00']],
+    })
+  const doisCompromissos = (cols: DimColuna[]) =>
+    cols.map((c) => (c.coluna === 'Em teste' ? { ...c, papel: 'compromisso' as const } : c))
+
+  it.each([
+    ['maior ordem depois no array', (cols: DimColuna[]) => doisCompromissos(cols)],
+    [
+      'maior ordem antes no array',
+      (cols: DimColuna[]) =>
+        [...doisCompromissos(cols)].sort(
+          (a, b) => Number(b.coluna === 'Em teste') - Number(a.coluna === 'Em teste'),
+        ),
+    ],
+  ])(
+    'várias colunas de compromisso: vale a menor ordem do quadro (%s); voltar para uma coluna entre elas não conta',
+    (_nome, ajusta) => {
+      const r = calcularT12(emBase([idaAoTesteEVolta('A')], ajusta), F)
+      expect(r.total).toMatchObject({ k: 0, n: 1 })
+    },
+  )
+
+  it('várias colunas de compromisso: voltar para antes da menor ordem conta', () => {
+    const r = calcularT12(
+      emBase([voltaDoCompromisso('A', 'Aguardando priorização')], (cols) => doisCompromissos(cols)),
+      F,
+    )
+    expect(r.total).toMatchObject({ k: 1, n: 1 })
+  })
+
+  it('card sem área cai em "Área não informada", contada à parte, sempre por último e nunca inferida', () => {
+    const r = calcularT12(
+      ctxDe([
+        card('A', { area: '' }),
+        card('B', { area: '  ' }),
+        card('C', { area: 'Financeiro' }),
+      ]),
+      F,
+    )
+    expect(r.areas.map((x) => [x.area, x.taxa.n])).toEqual([
+      ['Financeiro', 1],
+      ['Área não informada', 2],
+    ])
+    expect(r.total).toMatchObject({ n: 3 })
+    expect(SCHEMAS_RESULTADO.T12.safeParse(r).success).toBe(true)
+  })
+
+  it('abaixo de 20 itens não publica o percentual, com a volta nova', () => {
+    const r = calcularT12(
+      emBase([voltaDoCompromisso('A', 'Aguardando priorização')], semBacklog),
+      F,
+    )
+    expect(r.total).toMatchObject({ status: 'insuficiente', k: 1, n: 1, minimo: 20 })
   })
 })
 

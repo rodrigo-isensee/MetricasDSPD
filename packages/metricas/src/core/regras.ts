@@ -687,7 +687,7 @@ export const REGRAS_METRICA = {
     minimoSobre: ['taxa'],
     granularidade: 'story',
     refBriefing:
-      'pedido 011 T12; D-8 = A (ida e volta = bloqueio por falta de informação antes do início, ou retorno compromisso -> backlog); área solicitante, nunca equipe',
+      'pedido 011 T12; D-8 = A (ida e volta = bloqueio por falta de informação antes do início, ou retorno do compromisso para qualquer coluna anterior a ele, Q-4 de 2026-11-20); área solicitante, nunca equipe; sem área em "Área não informada"',
     status: 'ok',
   },
   T13: {

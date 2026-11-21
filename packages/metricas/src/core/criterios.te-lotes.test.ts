@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
   VERSAO_CRITERIO_E5_DADO_REAL,
+  VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_T7_DADO_REAL,
   VERSOES_DA_BIBLIOTECA,
 } from './criterios'
@@ -32,6 +33,15 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO)
     for (const id of ['E1', 'E9', 'EI_FL3'] as const) expect(origemDaMetrica(id)).toBe('real')
+  })
+
+  it('L4: T12 registra a mudança de critério de 2026-11-21, afetando só ela, sem entrar no mapa real', () => {
+    const v = VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO
+    expect([...v.afeta]).toEqual(['T12'])
+    expect(v.id).toBe('criterio-2026-11-21-t12-retorno-antes-do-compromisso')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+    expect(origemDaMetrica('T12')).not.toBe('real')
   })
 
   it('ids de versão são únicos na biblioteca', () => {
