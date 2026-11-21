@@ -221,6 +221,100 @@ describe('NavegacaoGlobal: menu em tela estreita', () => {
   })
 })
 
+describe('MenuGaveta: gaveta do celular (F10a)', () => {
+  const rotas = (): RouteObject[] => [
+    { path: 'operacional', ...pagina('Operacional') },
+    { path: 'tatico', ...pagina('Tático') },
+    { path: 'ajuda', ...pagina('Ajuda') },
+    { path: 'preferencias', ...pagina('Preferências') },
+  ]
+
+  it('MOB-CA-11: "Fechar" é o primeiro controle da gaveta e tem 44 px mínimos', async () => {
+    montar('/operacional', rotas())
+    await screen.findByRole('heading', { name: 'Operacional' })
+    await userEvent.click(screen.getByTestId('abrir-menu'))
+    const menu = await screen.findByRole('dialog', { name: 'Menu' })
+    const fechar = within(menu).getByRole('button', { name: 'Fechar' })
+    expect(fechar).toHaveClass('min-h-11!', 'min-w-11!')
+    expect(within(menu).getAllByRole('button')[0]).toBe(fechar)
+    expect(fechar.compareDocumentPosition(within(menu).getByRole('navigation'))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    )
+  })
+
+  it('o Menu abre pela esquerda e o Mais opções pela direita', async () => {
+    montar('/operacional', rotas())
+    await screen.findByRole('heading', { name: 'Operacional' })
+    await userEvent.click(screen.getByTestId('abrir-menu'))
+    const menu = await screen.findByRole('dialog', { name: 'Menu' })
+    expect(menu).toHaveClass('left-0', 'border-r')
+    expect(menu).not.toHaveClass('right-0')
+    expect(menu).not.toHaveClass('border-l')
+    await userEvent.click(within(menu).getByRole('button', { name: 'Fechar' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await userEvent.click(screen.getByTestId('abrir-mais'))
+    const mais = await screen.findByRole('dialog', { name: 'Mais opções' })
+    expect(mais).toHaveClass('right-0', 'border-l')
+    expect(mais).not.toHaveClass('left-0')
+    expect(mais).not.toHaveClass('border-r')
+  })
+
+  it('MOB-CA-11: ao tocar num destino a gaveta fecha e o foco vai ao h1 da nova página', async () => {
+    const r = montar('/operacional', rotas())
+    await screen.findByRole('heading', { name: 'Operacional' })
+    await userEvent.click(screen.getByTestId('abrir-menu'))
+    const menu = await screen.findByRole('dialog', { name: 'Menu' })
+    await userEvent.click(within(menu).getByRole('link', { name: 'Tático' }))
+    await waitFor(() => expect(r.roteador.state.location.pathname).toBe('/tatico'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Tático' })).toHaveFocus())
+    // Nunca de volta ao botão Menu.
+    await new Promise((resolve) => setTimeout(resolve, 150))
+    expect(screen.getByRole('heading', { name: 'Tático' })).toHaveFocus()
+  })
+
+  it('MOB-CA-11: tocar no destino que já é a página atual também leva o foco ao h1', async () => {
+    montar('/operacional', rotas())
+    await screen.findByRole('heading', { name: 'Operacional' })
+    await userEvent.click(screen.getByTestId('abrir-menu'))
+    const menu = await screen.findByRole('dialog', { name: 'Menu' })
+    await userEvent.click(within(menu).getByRole('link', { name: 'Operacional' }))
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Operacional' })).toHaveFocus())
+  })
+
+  it('Esc e "Fechar" devolvem o foco ao botão Menu', async () => {
+    montar('/operacional', rotas())
+    await screen.findByRole('heading', { name: 'Operacional' })
+    await userEvent.click(screen.getByTestId('abrir-menu'))
+    await screen.findByRole('dialog', { name: 'Menu' })
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(screen.getByTestId('abrir-menu')).toHaveFocus()
+    await userEvent.click(screen.getByTestId('abrir-menu'))
+    await userEvent.click(await screen.findByRole('button', { name: 'Fechar' }))
+    await waitFor(() => expect(screen.getByTestId('abrir-menu')).toHaveFocus())
+  })
+
+  it('MOB-CA-9: tema, Preferências e Ajuda estão dentro da gaveta', async () => {
+    const r = montar('/operacional', rotas())
+    await screen.findByRole('heading', { name: 'Operacional' })
+    await userEvent.click(screen.getByTestId('abrir-menu'))
+    const menu = await screen.findByRole('dialog', { name: 'Menu' })
+    expect(within(menu).getByRole('link', { name: 'Ajuda' })).toHaveAttribute('href', '/ajuda')
+    await userEvent.selectOptions(within(menu).getByLabelText('Tema:'), 'escuro')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
+    await userEvent.click(within(menu).getByRole('link', { name: 'Preferências' }))
+    await waitFor(() => expect(r.roteador.state.location.pathname).toBe('/preferencias'))
+  })
+
+  it('MOB-CA-9: o selo curto "Fictícios" mantém o nome acessível "Dados fictícios"', async () => {
+    montar('/operacional', rotas())
+    const selo = await screen.findByTestId('aviso-dados-ficticios')
+    expect(selo).toHaveAccessibleName('Dados fictícios')
+    expect(selo).toHaveTextContent('Fictícios')
+  })
+})
+
 describe('tema', () => {
   function Sonda() {
     const t = useTema()

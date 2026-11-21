@@ -7,7 +7,8 @@ import { CalibracaoDasFontes } from '@/features/coleta/CalibracaoDasFontes'
 import { OrigemDosCartoes } from '@/features/coleta/OrigemDosCartoes'
 import { useAlturaCss } from '@/lib/useAlturaCss'
 import { AvisoDadosFicticios } from './AvisoDadosFicticios'
-import { NavegacaoGlobal } from './NavegacaoGlobal'
+import { focarTituloDaRota } from './focoDeRota'
+import { MenuGaveta, NavegacaoGlobal } from './NavegacaoGlobal'
 import { Rodape } from './Rodape'
 import { SeletorTema } from './SeletorTema'
 
@@ -28,14 +29,7 @@ function useFocoDeRota() {
       return undefined
     }
     if (hash) return undefined
-    const t = setTimeout(
-      () =>
-        document
-          .querySelector<HTMLElement>('main h1[data-foco-rota], main h1')
-          ?.focus({ preventScroll: false }),
-      50,
-    )
-    return () => clearTimeout(t)
+    return focarTituloDaRota()
   }, [pathname, hash])
 
   useEffect(() => {
@@ -101,28 +95,32 @@ export function AppShell() {
         ref={cabecalho}
         className="z-40 border-b border-borda bg-superficie fixavel:sticky fixavel:top-0"
       >
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="mx-auto flex min-h-[3.4375rem] max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-1 lg:min-h-[3.9375rem] lg:gap-x-4">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-2 lg:gap-x-4">
+            <MenuGaveta />
             <Link
               to="/"
-              className="alvo inline-flex items-center whitespace-nowrap text-lg font-bold text-texto"
+              className="alvo inline-flex items-center whitespace-nowrap text-base font-bold text-texto"
             >
               Métricas DSPD
             </Link>
             <NavegacaoGlobal />
           </div>
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 lg:gap-3">
             <AvisoDadosFicticios />
-            <SeletorTema />
+            <MenuGaveta variante="mais" />
+            <div className="hidden min-[1360px]:block">
+              <SeletorTema />
+            </div>
             <Link
               to="/preferencias"
-              className="alvo hidden items-center rounded-md px-2 py-1 text-sm font-medium text-acento underline md:inline-flex"
+              className="alvo hidden items-center rounded-md px-2 py-1 text-sm font-medium text-acento underline min-[1360px]:inline-flex"
             >
               Preferências
             </Link>
             <Link
               to="/ajuda"
-              className="alvo hidden items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-acento underline md:inline-flex"
+              className="alvo hidden items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-acento underline min-[1360px]:inline-flex"
             >
               <Icone nome="livro" /> Ajuda
             </Link>
