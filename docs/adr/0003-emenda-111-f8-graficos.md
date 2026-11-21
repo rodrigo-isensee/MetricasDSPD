@@ -1,6 +1,15 @@
+---
+contrato: 0
+tipo: adr
+pedido: 111-taticas-estrategicas-e-telas
+etapa: E4.33
+agente: software-architect
+estado: aceita
+---
+
 # 0003 (emenda F8, pedido 111) - Orçamento do pacote de gráficos medido em duas partes
 
-Estado: proposta. Data: 2026-11-20.
+Estado: aceita (decisão do dono Q-19 = A, 2026-11-21 19:45, pedido 111). Data: 2026-11-20. Medição já aplicada em `web/scripts/size.mjs` (pronto) e no gate `e2e/scripts/tamanho-bundle.mjs`: F8a 127,33 KB e F8b 8,44 KB.
 Propósito: decidir a saída técnica para o F8 (pacote de gráficos) de 135,77 KB contra o teto de 135 KB. Público: dono, tech-lead, react-frontend, qa-engineer. Revisão: na próxima leitura em que uma das duas partes passar de 90% do seu teto, ou em 2027-05-20, o que vier primeiro.
 
 - Emenda do ADR 0003 (`protheus/metricas-dspd`, `docs/architecture/adr/0003-orcamento-de-performance.md`, linha F8). Escrita aqui, no repositório do front, porque o front não tem cópia do ADR 0003; aceita pelo dono, o texto da seção "Decisão" entra no ADR 0003 do back-end como alteração datada, e a linha 5 do ADR 0012 (orçamento do chunk de gráficos) passa a apontar para ela.
@@ -93,4 +102,4 @@ Se, nas próximas 3 leituras do F8 em lotes que não mexem em gráfico nem atual
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | 2026-11-20 | fila1058, head 9b16779a: F8 (soma) 135,77 KB; graficos-* cerca de 127 KB e charts-* cerca de 8,4 KB (relato do react-frontend, E4.32; sem as duas partes com duas casas) | pendente: dono decide; react-frontend imprime F8a e F8b na primeira execução com o script novo |
 
-DECISÃO DO DONO: pendente. Pergunta proposta: "F8 (gráficos) mede 135,77 KB contra 135 KB por causa dos gráficos com muitas categorias que você pediu. A) medir a biblioteca (< 130 KB) e o código do time (< 10 KB) em separado (recomendado); B) teto único de 140 KB; C) exceção até 2026-11-27 e decidir depois." reabre se: (para A ou B recusadas) uma versão do recharts que baixe o F8a em 1 KB ou mais.
+DECISÃO DO DONO (2026-11-21 19:45): Q-19 = A: limite dividido, biblioteca de gráficos até 130 KB e código próprio até 10 KB, medidos à parte; registrada no pedido 111 (`docs/pedidos/111-taticas-estrategicas-e-telas.md`). Medição aplicada em `web/scripts/size.mjs` e no gate `e2e/scripts/tamanho-bundle.mjs`, com F8a 127,33 KB e F8b 8,44 KB. Pergunta feita: "F8 (gráficos) mede 135,77 KB contra 135 KB por causa dos gráficos com muitas categorias que você pediu. A) medir a biblioteca (< 130 KB) e o código do time (< 10 KB) em separado (recomendado); B) teto único de 140 KB; C) exceção até 2026-11-27 e decidir depois." reabre se: (para A ou B recusadas) uma versão do recharts que baixe o F8a em 1 KB ou mais.
