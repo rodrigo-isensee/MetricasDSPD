@@ -56,6 +56,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.35 (qa-engineer): delta do QA do K-466.
 - E2.36 (tech-lead): delta do review do K-466.
 - E2.37 (qa-engineer): K-487 no front, frontmatter do parecer 110-e2e-develop-vermelho.
+- E2.38 (tech-lead): review do K-487 no front.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -255,3 +256,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:53: K-470 (recomendados do L5) integrado na develop (MR !113, develop d4339d38; pronto verde). Entra na próxima promoção do back.
 - 2026-11-21 04:58: K-487: na develop do back (d4339d38) o forge-check docs dá rc 0; os erros que os agentes viam vinham do checkout do Jarvis (branch docs/jarvis atrás da develop), não da develop. Lição: o PQ de docs roda na worktree do item. No back não há o que corrigir (forge-check vazio: não verificável, a ref é a base; a branch fica sem commit até a limpeza). Sobra no front: o parecer 110-e2e-develop-vermelho sem frontmatter (do papel qa) e o parecer do front que cita pedido que só existe no back (melhoria ao Forge).
 - 2026-11-21 05:05: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-17.md 6b7b6b3585a4d0e4a0575e3b5b4829fc9c888263ad02e97ad901b5caf4427028
+- 2026-11-21 05:07: E2.37 (K-487 no front) commitada pelo qa-engineer (afea06d (outro repositório), +15 linhas, só frontmatter); forge-check docs da worktree sem erro. Push pedido (fila1178); review E2.38.
+- 2026-11-21 05:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-23.md 1d9e0d395893744a2a28faebf065c3ee55c1b8f5099cd135b88b1beca26e3b20
