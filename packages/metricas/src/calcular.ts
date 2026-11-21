@@ -76,7 +76,7 @@ const CALCULOS: {
   E1: (f, c) => BM.calcularE1(c.bm, f),
   E2: (f, c) => BM.calcularE2(c.bm, f),
   E3: (f, c) => BM.calcularE3(c.bm, f),
-  E4: (f, c) => BM.calcularE4(c.bm, f, c.ext?.bm),
+  E4: (f, c) => BM.calcularE4(c.bm, f),
   E5: (f, c) => BM.calcularE5(c.bm, f),
   E6: (f, c) => BM.calcularE6(c.bm, f, c.tambem),
   E7: (f, c) => BM.calcularE7(c.bm, f),

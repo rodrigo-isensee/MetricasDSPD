@@ -168,6 +168,9 @@
               ],
               "additionalProperties": false
             }
+          },
+          "iniciadosSemEntregaConcluida": {
+            "type": "number"
           }
         },
         "required": [

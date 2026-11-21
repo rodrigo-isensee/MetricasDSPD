@@ -1255,7 +1255,7 @@ export const resultadoT15 = z.object({
 /** E4: projetos iniciados × concluídos por trimestre. */
 export const resultadoE4 = z.object({
   ...comum,
-  /** false = o campo de origem ainda não vem de fonte (sem extensão): nada é publicado, nunca 0%. */
+  /** false = o campo de origem ainda não vem de fonte: nada é publicado, nunca 0%. Verdadeiro na base real (a natureza sai das fatias do T3 das filhas). */
   campoDisponivel: z.boolean(),
   trimestres: z.array(
     z.object({
@@ -1264,9 +1264,12 @@ export const resultadoE4 = z.object({
       iniciados: z.number(),
       concluidos: z.number(),
       emAbertoAcumulado: z.number(),
+      /** Fração proporcional às entregas filhas concluídas (Q-13 C): um projeto pode contar 0,75 Evoluir e 0,25 Manter. */
       iniciadosPorNatureza: z.array(
         z.object({ natureza: z.enum(NATUREZAS_PROJETO), n: z.number() }),
       ),
+      /** Projetos iniciados sem nenhuma entrega filha concluída (Q-13b): ficam fora de Evoluir e Manter e são contados à parte. Opcional (acréscimo compatível, FA-004); a biblioteca sempre o emite. */
+      iniciadosSemEntregaConcluida: z.number().optional(),
     }),
   ),
 })

@@ -88,9 +88,10 @@ describe('métricas complementares: contratos e regras comuns', () => {
     // Pedido 099 (E3.20, B' da Q-099-7): a parte por sistema é dado real mesmo sem a extensão.
     expect(o17.base.n).toBeGreaterThan(0)
     expect(o17.porSistema.reduce((t, x) => t + x.n, 0)).toBe(o17.base.n)
+    // Pedido 110 (L5): o E4 deriva a natureza das fatias do T3 das filhas; não depende da extensão e é dado real.
     const e4 = calcularMetrica('E4', F, ctxSemExt)
-    expect(e4.campoDisponivel).toBe(false)
-    expect(e4.trimestres.every((t) => t.iniciadosPorNatureza.length === 0)).toBe(true)
+    expect(e4.campoDisponivel).toBe(true)
+    expect(e4.trimestres.every((t) => t.iniciadosPorNatureza.length === 2)).toBe(true)
     const s8 = calcularMetrica('S8', FS, ctxSemExt)
     expect(s8.campoDisponivel).toBe(false)
     expect(s8.total.status).toBe('insuficiente')
