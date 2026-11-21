@@ -10,6 +10,7 @@ import {
   fmtInteiro,
   fmtPct,
   fmtTrimestre,
+  fmtUmaCasa,
   plural,
   textoJanela,
 } from '@/lib/formatar'
@@ -326,8 +327,21 @@ export function CartaoE4({ filtros }: P) {
             }}
           />
           <p className="text-sm" data-testid="natureza-E4">
-            Iniciados no período: {fmtInteiro(porNatureza(r.trimestres, 'Manter'))} para manter e{' '}
-            {fmtInteiro(porNatureza(r.trimestres, 'Evoluir'))} para evoluir.
+            Iniciados no período (soma{' '}
+            {plural(r.trimestres.length, 'do trimestre', 'dos trimestres')} do gráfico,{' '}
+            {fmtInteiro(r.trimestres.length)}): {fmtUmaCasa(porNatureza(r.trimestres, 'Manter'))}{' '}
+            projetos para manter e {fmtUmaCasa(porNatureza(r.trimestres, 'Evoluir'))} para evoluir.
+            Cada projeto conta nas duas naturezas, na proporção das entregas concluídas de cada uma;
+            por isso o número pode ter casa decimal.
+          </p>
+          <p className="text-sm" data-testid="sem-entrega-E4">
+            {semEntrega(r.trimestres) === 0
+              ? 'Nenhum projeto iniciado está sem entrega concluída.'
+              : `${fmtInteiro(semEntrega(r.trimestres))} ${plural(
+                  semEntrega(r.trimestres),
+                  'projeto iniciado sem nenhuma entrega concluída: fica',
+                  'projetos iniciados sem nenhuma entrega concluída: ficam',
+                )} fora da conta de manter e evoluir, porque ainda não há entrega para classificar.`}
           </p>
         </div>
       )}
@@ -408,5 +422,11 @@ type Trimestres = { iniciadosPorNatureza: { natureza: string; n: number }[] }[]
 function porNatureza(trimestres: Trimestres, n: 'Manter' | 'Evoluir'): number {
   let soma = 0
   for (const t of trimestres) soma += t.iniciadosPorNatureza.find((x) => x.natureza === n)?.n ?? 0
+  return soma
+}
+
+function semEntrega(trimestres: { iniciadosSemEntregaConcluida?: number | undefined }[]): number {
+  let soma = 0
+  for (const t of trimestres) soma += t.iniciadosSemEntregaConcluida ?? 0
   return soma
 }

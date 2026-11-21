@@ -1,5 +1,4 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { FiltrosDe, MetricaId, ResultadoDe } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
@@ -45,32 +44,24 @@ describe('E9 Projetos aguardando início', () => {
     expect(el).toHaveTextContent('Granularidade: projeto')
   })
 
-  it('uma referência por tipo, um tipo por vez; abaixo de 20 concluídos diz "Sem referência"', async () => {
+  it('uma referência para todos os projetos, sem seletor de tipo; abaixo de 20 concluídos diz "Sem referência"', async () => {
     const el = await abrir('E9', <CartaoE9 filtros={FILTROS_FLUXO} />)
-    const abas = within(el).getAllByRole('tab')
-    expect(abas.length).toBeGreaterThanOrEqual(2)
+    expect(within(el).queryByRole('tablist')).not.toBeInTheDocument()
+    expect(within(el).queryByTestId('e9-mostrando')).not.toBeInTheDocument()
     expect(within(el).getByTestId('e9-sem-referencia')).toHaveTextContent(
       /Sem referência: menos de 20 projetos concluídos.*É esperado concluir poucos projetos\./,
     )
-    expect(within(el).getByTestId('e9-mostrando')).toHaveTextContent(
-      /Mostrando \d+ de 7 projetos \(tipo \w+\)\. A tabela abaixo lista todos\./,
-    )
-    await userEvent.setup().click(abas[1]!)
-    expect(abas[1]).toHaveAttribute('aria-selected', 'true')
   })
 
   it('com referência de 20 ou mais concluídos, não mostra o aviso de falta de referência', async () => {
     const fonte = new FonteAjustada({
       E9: (r: ResultadoDe<'E9'>) => {
-        r.referenciasP85 = r.referenciasP85.map((x) => ({
-          tipo: x.tipo,
-          referenciaP85: {
-            status: 'ok',
-            n: 24,
-            valor: { p85: 60 },
-            janela: { inicio: '2026-07-18', fim: '2026-10-09', unidade: 'semanas', quantidade: 12 },
-          },
-        })) as never
+        r.referenciaP85 = {
+          status: 'ok',
+          n: 24,
+          valor: { p85: 60 },
+          janela: { inicio: '2026-07-18', fim: '2026-10-09', unidade: 'semanas', quantidade: 12 },
+        } as never
       },
     })
     const el = await abrir('E9', <CartaoE9 filtros={FILTROS_FLUXO} />, fonte)
@@ -220,19 +211,12 @@ describe('E8 Concentração de conhecimento (só contagens, sem nomear sistemas)
 })
 
 describe('ramos de leitura dos cartões', () => {
-  it('E9 com um só tipo não mostra seletor; sem projetos, só a tabela vazia', async () => {
-    const fonte = new FonteAjustada({
-      E9: (r: ResultadoDe<'E9'>) => {
-        r.referenciasP85 = r.referenciasP85.filter((x) => x.tipo === 'Melhoria')
-        r.projetos = r.projetos.map((p) => ({ ...p, tipo: 'Melhoria' }))
-      },
-    })
-    const el = await abrir('E9', <CartaoE9 filtros={FILTROS_FLUXO} />, fonte)
+  it('E9 não mostra seletor de tipo; sem projetos, só a tabela vazia', async () => {
+    const el = await abrir('E9', <CartaoE9 filtros={FILTROS_FLUXO} />)
     expect(within(el).queryByRole('tablist')).not.toBeInTheDocument()
     const vazio = new FonteAjustada({
       E9: (r: ResultadoDe<'E9'>) => {
         r.projetos = []
-        r.referenciasP85 = []
         r.base.n = 1
       },
     })
@@ -330,23 +314,20 @@ describe('ramos de leitura dos cartões', () => {
     expect(esperas).toEqual([...esperas].sort((a, b) => b - a))
   })
 
-  it('E9 com P85 publicado diz a unidade e o tipo na linha de referência', async () => {
+  it('E9 com P85 publicado diz a unidade na linha de referência', async () => {
     const fonte = new FonteAjustada({
       E9: (r: ResultadoDe<'E9'>) => {
-        r.referenciasP85 = r.referenciasP85.map((x) => ({
-          tipo: x.tipo,
-          referenciaP85: {
-            status: 'ok',
-            n: 24,
-            valor: { p85: 60 },
-            janela: { inicio: '2026-07-18', fim: '2026-10-09', unidade: 'semanas', quantidade: 12 },
-          },
-        })) as never
+        r.referenciaP85 = {
+          status: 'ok',
+          n: 24,
+          valor: { p85: 60 },
+          janela: { inicio: '2026-07-18', fim: '2026-10-09', unidade: 'semanas', quantidade: 12 },
+        } as never
       },
     })
     const el = await abrir('E9', <CartaoE9 filtros={FILTROS_FLUXO} />, fonte)
     expect(el).toHaveTextContent(
-      /P85 do tempo antes do início dos projetos concluídos do tipo \(E1\): 60 dias úteis/,
+      /P85 do tempo antes do início dos projetos concluídos \(E1\): 60 dias úteis/,
     )
   })
 

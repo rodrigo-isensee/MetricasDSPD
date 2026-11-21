@@ -148,7 +148,7 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
 
 const maiusculo = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-/** Cartão de Espera invisível de UM nível: abas por segmento (uma classe por vez), sempre as duas visões juntas. */
+/** Cartão de Espera invisível de UM nível: abas por segmento nos níveis que separam por classe (FL1, FL2, SUST); o FL3 tem segmento único, sem aba. Sempre as duas visões juntas. */
 export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   const cfg = CFG[nivel]
   const sufixo = nivel.toLowerCase()
@@ -157,8 +157,9 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   const chaves = (d?.segmentos ?? []).map((s) => s.chave ?? '')
   const [aba, setAba] = useParametroLocal(`ei_${sufixo}`, chaves, chaves[0] ?? '')
   const seg = d && (d.segmentos.find((s) => (s.chave ?? '') === aba) ?? d.segmentos[0])
-  const segmentado = !!d?.segmentoPor
-  const rotuloSeg = seg?.rotulo ? maiusculo(seg.rotulo) : null
+  const unico = d?.segmentoPor === 'todos'
+  const segmentado = !!d?.segmentoPor && !unico
+  const rotuloSeg = seg?.rotulo && !unico ? maiusculo(seg.rotulo) : null
   const idSeg = seg?.chave ? `${sufixo}-${seg.chave}` : sufixo
   const est = seg?.estatistica
   const fmt = (v: number) =>
@@ -168,8 +169,8 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   if (d && seg && est) {
     leitura =
       est.status === 'ok'
-        ? `${nome}o cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`
-        : `${nome}${fmtInteiro(est.n)} de 20 itens mínimos: nenhuma das duas visões é publicada.`
+        ? `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+        : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
   }
   const temSerie =
     !!seg && seg.estatistica.status === 'ok' && seg.serie.some((p) => p.cliente !== null)
