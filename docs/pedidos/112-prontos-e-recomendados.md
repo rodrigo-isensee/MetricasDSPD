@@ -502,3 +502,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:42: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-7.md db6eeeeac2eee68c20c22a0919dac1b0f35c027a7452f224471f342879f3a051
 - 2026-11-21 10:42: entrega conferida dc0ccf15afbedfde1f7f4e0f3c031bb9c46dff67
 - 2026-11-21 10:44: E1.86 (K-503) feita sem commit: a T0 segue com o dspd_coletor, sem papel nem GRANT novo; a H-1 deixa de ler pgmigrations e lê o rastro das migrações (0044: coluna ref_workflow.habilitado; 0045: 47 linhas de ref_time com registrado_por correcao-098-E4); parecer 112-k503-papel-t0.md do devops com A1 recomendado (o run_on exato só o dspd_migrador lê). docs:check ok. Para o review conferir: 47 linhas da 0045 contra os 48 times ativos da H-2. Commit local pedido (fila1280).
+- 2026-11-21 10:44: entrega conferida b1ef6c393234a7b69af87d0ae5a7bc01d11b6877
