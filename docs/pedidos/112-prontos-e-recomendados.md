@@ -155,6 +155,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.86 (devops-engineer): K-503, papel que roda a consulta T0 da H-1 do discovery do K-274.
 - E1.87 (react-frontend): K-504, portar ao web do back o marcador do cartão oculto do K-074 F2 e tirar o aviso Desfazer com cronômetro (decisão 1 do K-446).
 - E1.88 (software-architect): K-505, tabela de mutantes do plano 112-k174 com a condição 2 morta pelo teste do K-502.
+- E1.89 (agile-coach): retrospectiva parcial do bloco sem GitDev (21/11 09:28 em diante).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -515,3 +516,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:51: entrega conferida df64fb6c115b2605d2afc661d8703dcf85822cec
 - 2026-11-21 10:57: E1.87 (K-504) feita sem commit: portados do front o MarcadorOculto (F1a 3ef89a8 e F2 c580e9e, outro repositório) e o ocultar gravando no padrão; saiu o aviso Desfazer com 10 s e o fixed bottom-4; anúncio novo; SecaoPainel com data-secao-cartoes para o foco quando a seção inteira some. 460 vitest, tsc e eslint limpos; e2e preferencias.spec 18 verdes (PREF-11 reescrito). Mutantes de ocultar sem gravar, mostrar sem tirar do padrão e promover a visita ao padrão mortos; um equivalente. Para a validação do dono (já na especificação, exceção do A2): Mostrar de um cartão oculto no padrão também o tira do padrão. Muda interface: portões review, QA e UX depois do push. Commit local pedido (fila1283), com conferência de que o prettier não reformatou o e2e além do que mudou.
 - 2026-11-21 10:59: entrega conferida 853002648a0706920ba3cc85914cc2b4583b99b1
+- 2026-11-21 11:02: E1.89 retrospectiva parcial do bloco sem GitDev lançada com o agile-coach (o trabalho local acabou; 15 itens esperam envio).
+- 2026-11-21 11:02: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-3.md 3efadfe9ac481733250a89df89f7579bbe1cc740a3627537d1e4324a3321e051
