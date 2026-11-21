@@ -168,6 +168,7 @@
 - E4.68 (node-backend): K-494, conferência do commit com o escopo completo.
 - E4.69 (tech-lead): review do K-494.
 - E4.70 (qa-engineer): QA do K-494.
+- E4.71 (node-backend): volta do K-494, listas à mão do e2e sem o E4.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -579,3 +580,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 08:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-42.md bbea91bab60fe999b0f86507c6ccc2b13b629aa550e8a904b8a77c5a100a3338
 - 2026-11-21 08:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-34.md 4d1f160f05c3c45a81dbeaa83cb0fcc4004d152bbcdc81cb0d205a60d049ee04
 - 2026-11-21 08:50: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-30.md b46b27d1857e0bfc8df39095a97f387da7004ab32db45a9f045a41e535c1e470
+- 2026-11-21 08:51: E4.70 QA do K-494 aprovado em b905ff64 (243 e 74 testes; mutante do E4 fora do mapa morre). Aguarda o review.
+- 2026-11-21 08:53: E4.69 review do K-494 reprovado: A1 bloqueante (e2e/tests/complementares.spec.ts:8 com a lista à mão MOCK ainda com o E4; o COMP-01 cairia). ERRO-JARVIS: o brief E4.64 não mandou olhar e2e/. A2 recomendado: o front publicado decide sem dado real pelo mapa do pacote 0.5.0 (OrigemDosCartoes.tsx, linhas.ts, CartaoMetrica.tsx), então mostra o E4 como Sem dado real até a versão nova; vai ao K-485. Volta E4.71 ao node-backend.
+- 2026-11-21 08:53: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-31.md 591ca26be8224e400d26c0d9c79b252a4d679780f1234e99af21cfe5141878a2
+- 2026-11-21 08:53: E4.66 QA do K-490 no front aprovado em f6135dc7 (419 testes; 2 mutantes mortos; barras legíveis a 375 e 1280 px em navegador); A1 recomendado (COMP-01 semanal a 375 px estourou 30 s uma vez, provável carga) fica para o lote. Lote do front pedido (fila1243). Voltas lançadas: E2.62 (K-450) e E4.71 (K-494).

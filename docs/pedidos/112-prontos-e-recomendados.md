@@ -80,6 +80,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.59 (ux-designer): revisão de UX do K-450 e K-455.
 - E2.60 (tech-lead): review do K-456.
 - E2.61 (qa-engineer): QA do K-456.
+- E2.62 (react-frontend): volta única do K-450 e K-455 (teste da reserva no componente real, e2e de contraste determinístico, ajustes de review e UX).
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -400,3 +401,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 08:47: E2.61 QA do K-456 aprovado em eeeabd1 (outro repositório) (84 testes; 2 mutantes mortos). Lote do front pedido (fila1242). K-450 enviado (9d85b427).
 - 2026-11-21 08:50: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-14.md f3be3973534673835dc592e7a6c3f7595bdf573a92da961fe012e7027d02a350
 - 2026-11-21 08:50: K-491: o teste novo caiu com a develop (o K-468 deslocou as linhas que a tabela apontava); E1.61 troca número de linha por âncora. K-456 no lote do front.
+- 2026-11-21 08:52: E2.58 QA do K-450 e K-455 reprovado em 9d85b427 (outro repositório): A1 bloqueante (mutante sem a reserva em CalibracaoDasFontes.tsx sobrevive; nenhum teste monta o componente real); A2 recomendado (e2e de contraste pode passar sem medir durante a barra). 9 de 10 mutantes mortos; specs de contraste e do cabeçalho verdes. Volta única E2.62 com QA A1 e A2, review A1 e UX A2 e A3; UX A1 e A4 vão ao K-497.
+- 2026-11-21 08:53: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-14.md 76349d17fe4bac47ad852204e87f304f80542e14639e68335feff6a4feddf9aa
