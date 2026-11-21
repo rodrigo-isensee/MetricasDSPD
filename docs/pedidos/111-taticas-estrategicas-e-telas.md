@@ -161,6 +161,9 @@
 - E4.62 (qa-engineer): delta do QA do merge da develop no K-468.
 - E4.63 (react-frontend): K-490 no front, textos do O14 iguais aos do back e largura dos rótulos medida.
 - E4.64 (node-backend): K-494, o E4 no mapa de origem real do back.
+- E4.65 (tech-lead): review do K-490 no front.
+- E4.66 (qa-engineer): QA do K-490 no front.
+- E4.67 (ux-designer): revisão de UX do K-490 no front.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -560,3 +563,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 08:14: L7 (T13 com Q-12) integrado na develop (MR !118, develop 4d952319; pronto com server 3082 e cobertura 100%; pg 403 e e2e 531). Segue a promoção do back (L7, K-482, K-483). K-473 liberado.
 - 2026-11-21 08:17: K-494 commitado (b905ff64; docs:check rc 0), mas o push caiu no pre-push com 137 (tsc do web morto por falta de memória). Decisão do Jarvis: segurar agentes novos até a memória livre passar de 3 GB; push e K-473 depois (fila1234).
 - 2026-11-21 08:33: E4.63 (K-490 no front) commitada (a5972d6 e f6135dc (outro repositório)): textos do O14 iguais aos do back, cuidado com entregue ou criada, rótulo 140 px abaixo de 640 px (a 220 px a origem 5 corta e as barras ficam com cerca de 80 px a 375 px); 45 testes; cobertura do web inteiro não fechou por carga. Push pedido (fila1239). Lição: três agentes rodando a cobertura completa do web ao mesmo tempo levaram a carga a 25 a 55 e derrubaram lotes e pushes; daqui em diante a cobertura completa fica só no lote do assistente, os agentes rodam a das pastas tocadas.
+- 2026-11-21 08:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-41.md 06e8ee31f03abe711cea374f3536ae43f8cd20e34c9c220a4f5061db2e9a8595
+- 2026-11-21 08:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-33.md fc6261834ba013477b78991f39336ea81c2fd0370dd773263c2216819bc498b4
+- 2026-11-21 08:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-12.md b0617c98d348761536a3c83dd2433aaa50c4e7c0f5e456f34670a7f0c79628f0
+- 2026-11-21 08:43: K-468 integrado na develop (MR !120, develop a1980919). K-491 e K-485 liberados. Portões lançados: review e UX do K-450 e K-455, review e QA do K-456, review e UX do K-490 no front; os QA com e2e do K-450 e do K-490 esperam os lotes saírem da máquina.

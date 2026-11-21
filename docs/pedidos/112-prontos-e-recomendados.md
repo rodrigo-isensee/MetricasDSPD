@@ -75,6 +75,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.54 (react-frontend): K-456 e K-448, testes das Preferências e anúncio do Ocultar.
 - E2.55 (react-frontend): K-450 e K-455, recomendados da F7b e da F13 no painel.
 - E2.56 (qa-engineer): EI-01 e EI-09 do b3-sust-ei-vg na develop do front depois da 0.5.0: diagnóstico.
+- E2.57 (tech-lead): review do K-450 e K-455.
+- E2.58 (qa-engineer): QA do K-450 e K-455.
+- E2.59 (ux-designer): revisão de UX do K-450 e K-455.
+- E2.60 (tech-lead): review do K-456.
+- E2.61 (qa-engineer): QA do K-456.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -383,3 +388,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 08:26: E2.56 diagnóstico: EI-01 e EI-09 não reproduzem (20 de 20 com workers=1); causa provável é carga (load 21 a 35) com o timeout de 5 s do PainelPage.ir (aguardando-coleta chega depois do h1 por causa do mock em Worker); não é defeito do K-480 nem da 0.5.0. Lote do K-480 front de novo com a máquina livre (fila1236). Fragilidade do helper vira o K-495.
 - 2026-11-21 08:27: E2.55 (K-450 e K-455) commitada (9d85b42 (outro repositório)): rótulo dos avisos sem repetir calibração, reserva de altura igual ao botão, barra de atualização no lugar do esmaecer (contraste do texto mantido), região de status única e vazia no cabeçalho, foco volta ao copiar, segundo toque reanuncia; 280 testes; cobertura do web inteiro não concluiu por carga (fica para o lote); e2e de contraste escrito, sem rodar. Push pedido com memória livre (fila1237); depois review, QA e UX.
 - 2026-11-21 08:32: E2.54: K-448 já estava na develop do front (5b1b04f, com teste); K-456 commitado (eeeabd1 (outro repositório)): aoRestaurar redundante retirado, teste do podiaDesfazer, asserção do meio que prova; 2 mutantes mortos; 84 testes. Cobertura do web sem veredito (8 timeouts de outras pastas com load 24 a 27); fica para o lote. Push pedido com memória livre (fila1238). K-448 vai para Pronto como já feito.
+- 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-33.md 77b7ac842952b6c2428e8ef39da38bb921ed4132f91c4d88ca4d4be44f2f503b
+- 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-27.md be1469d90db96aadcbf5df14d602f847f2c23e11b7f3b7f132729c0f854229ec
+- 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-4.md 6e69543fa82234d98e2552cd625ed7fc1f0481ff1285567411d3f9092a48df41
+- 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-34.md 2edf91d40ecaf73ccc4e9fe317fe9bd57ff5637828427b8e02ffd7c9d6e01caf
+- 2026-11-21 08:42: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-28.md 63f45fbc79b2e216fa1c1332ae0645fb0cc9c6ece9ab4f812b0cd71f088da229
