@@ -32,6 +32,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.11 (tech-lead): review do K-476.
 - E2.12 (qa-engineer): QA do K-476.
 - E2.13 (react-frontend): K-462, recomendados do L3 (frase do EI e comentário).
+- E2.14 (tech-lead): review do K-462.
+- E2.15 (qa-engineer): QA do K-462.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -119,3 +121,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:57: E2.12 QA do K-476 reprovado só pelo A1: o spec 063 sem hasTouch exige 44 px (falha herdada da develop do front, a mesma que o K-459 corrige com hasTouch). Decisão técnica: o A1 já está resolvido no K-459 (aprovado, na fila do front); o K-476 espera o K-459 entrar na develop, faz merge da develop e o QA só refaz o 063. Sem volta ao autor.
 - 2026-11-20 23:14: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-3.md 28c92db58b45a6693346d84e4ed6a238f7370fe10996e96e10343413a31eeecc
 - 2026-11-20 23:14: fila1105: worktree k462-l3-textos (3f1b3afd). E2.13 K-462 disparado.
+- 2026-11-20 23:16: E2.13 K-462 feito sem commit: frase do EI de segmento único começa com O cliente espera; com prefixo de segmento segue Tipo: o cliente espera; comentário do EI-FL3 segue a Q-5; 20 vitest. Commit pela fila1106; review E2.14 e QA E2.15.
