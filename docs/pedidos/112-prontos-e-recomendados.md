@@ -124,3 +124,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:16: E2.13 K-462 feito sem commit: frase do EI de segmento único começa com O cliente espera; com prefixo de segmento segue Tipo: o cliente espera; comentário do EI-FL3 segue a Q-5; 20 vitest. Commit pela fila1106; review E2.14 e QA E2.15.
 - 2026-11-20 23:18: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-11.md be8bc3bd3ecb9096ef929b39abea6d319e7064a87b9d893e3d5b12a120762bd8
 - 2026-11-20 23:18: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-7.md b6f1e09fb994c75a323ee28906ee870d5840dd1c169407114128f03371a2b0ed
+- 2026-11-20 23:20: E2.14 review do K-462 aprovado em 4395365c; A1 recomendado (o ramo com prefixo não tem teste), vai ao K-473. Espera o QA E2.15.
