@@ -129,6 +129,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.59 (qa-engineer): K-454, RESP-01 com um teste por rota.
 - E1.60 (tech-lead): review do K-454 com prova de execução.
 - E1.61 (node-backend): K-491 com a develop, hashes achados por âncora em vez de número de linha.
+- E1.63 (tech-lead): review do K-491.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -404,3 +405,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 08:52: E2.58 QA do K-450 e K-455 reprovado em 9d85b427 (outro repositório): A1 bloqueante (mutante sem a reserva em CalibracaoDasFontes.tsx sobrevive; nenhum teste monta o componente real); A2 recomendado (e2e de contraste pode passar sem medir durante a barra). 9 de 10 mutantes mortos; specs de contraste e do cabeçalho verdes. Volta única E2.62 com QA A1 e A2, review A1 e UX A2 e A3; UX A1 e A4 vão ao K-497.
 - 2026-11-21 08:53: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-14.md 76349d17fe4bac47ad852204e87f304f80542e14639e68335feff6a4feddf9aa
 - 2026-11-21 08:55: E1.61 (K-491) feita sem commit: o teste acha cada hash por âncora explícita (âncora ausente ou duplicada falha; valor velho falha), só hashesFixados.test.ts mudou; mock 275 e web/src/data 81 testes. Commit e push pedidos (fila1244); depois review, segurança (arquivo sensível?) e QA conforme a classe.
+- 2026-11-21 08:57: entrega conferida 49e95f4a9d9948be22bb7fd4e2ff3b8ee251361c
+- 2026-11-21 08:57: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-35.md b97e8215bb6a26e02a0eda48268a3e48026efc434f7bec94bf59b4d5e1d6521c
