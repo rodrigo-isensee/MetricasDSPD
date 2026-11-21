@@ -194,6 +194,8 @@ interface FeriadosEmDia {
   dias: ReadonlySet<number>
   /** Textos que não fazem a ida e volta mas ainda poderiam ser o `isoDeDia` de algum dia (anos fora de 0..9999). */
   extras: ReadonlySet<string>
+  /** Feriados canônicos que caem em dia de semana (seg-sex), em ordem crescente: base da contagem em forma fechada. */
+  emDiaDeSemana: readonly number[]
 }
 
 const CANONICA = /^\d{4}-\d{2}-\d{2}$/
@@ -211,7 +213,8 @@ function feriadosEmDia(feriados: ReadonlySet<string>): FeriadosEmDia {
       if (isoDeDia(d) === f) dias.add(d)
     } else if (PODE_SER_ISO_DE_DIA.test(f)) extras.add(f)
   }
-  r = { dias, extras }
+  const emDiaDeSemana = [...dias].filter((d) => diaDaSemana(d) < 5).sort((a, b) => a - b)
+  r = { dias, extras, emDiaDeSemana }
   FERIADOS_EM_DIA.set(feriados, r)
   return r
 }
@@ -242,12 +245,93 @@ export function diasUteisNoIntervalo(inicioDia: number, fimDia: number, cal: Cal
  * Horas úteis entre dois instantes (aditiva em intervalos contíguos).
  * Lança erro se `fim < inicio`. Intervalo nulo devolve 0.
  */
+const LIMITE_DATE_MS = 8.64e15
+const MIN_POR_DIA = 1440
+
+const minutoDoDia = (m: number) => Number.isInteger(m) && m >= 0 && m <= MIN_POR_DIA
+
+/** Quantos elementos de `ordenado` (crescente) são menores ou iguais a `x`. */
+function contarAte(ordenado: readonly number[], x: number): number {
+  let lo = 0
+  let hi = ordenado.length
+  while (lo < hi) {
+    const meio = (lo + hi) >>> 1
+    if ((ordenado[meio] as number) <= x) lo = meio + 1
+    else hi = meio
+  }
+  return lo
+}
+
+/** Quantos t em [0, m) têm `t mod 7 < 5` (m inteiro, pode ser negativo: diferença de dois valores dá a contagem). */
+function diasDeSemanaAte(m: number): number {
+  const q = Math.floor(m / 7)
+  return q * 5 + Math.min(m - q * 7, 5)
+}
+
+/** Soma `p0 + dias * msDoDia + p1` e devolve `undefined` se o total exato passa de `Number.MAX_SAFE_INTEGER`. Exportada só para teste. */
+export function combinarParcelas(
+  p0: number,
+  dias: number,
+  msDoDia: number,
+  p1: number,
+): number | undefined {
+  const total = p0 + dias * msDoDia + p1
+  return Number.isSafeInteger(total) ? total : undefined
+}
+
+function msNoDia(d: number, inicio: number, fim: number, cal: Calendario): number {
+  if (!ehDiaUtil(d, cal)) return 0
+  let ms = 0
+  for (const t of cal.turnos) {
+    const a = Math.max(inicio, instanteDe(d, t.inicioMin, cal))
+    const b = Math.min(fim, instanteDe(d, t.fimMin, cal))
+    if (b > a) ms += b - a
+  }
+  return ms
+}
+
+/**
+ * Caminho rápido (K-174, lote 2): d0 e d1 pelo laço, os dias do meio como dias úteis (forma fechada) vezes o
+ * dia cheio. Só vale quando todo valor é inteiro exato; fora disso devolve `undefined` e o laço decide.
+ */
+function msUteisRapido(inicio: number, fim: number, d0: number, d1: number, cal: Calendario) {
+  if (d1 - d0 < 2) return undefined
+  if (!Number.isSafeInteger(inicio) || !Number.isSafeInteger(fim)) return undefined
+  if (Math.abs(inicio) > LIMITE_DATE_MS || Math.abs(fim) > LIMITE_DATE_MS) return undefined
+  if (!Number.isSafeInteger(cal.offsetMinutos) || Math.abs(cal.offsetMinutos) > MIN_POR_DIA) {
+    return undefined
+  }
+  let msDoDiaCheio = 0
+  for (const t of cal.turnos) {
+    if (!minutoDoDia(t.inicioMin) || !minutoDoDia(t.fimMin)) return undefined
+    msDoDiaCheio += Math.max(0, t.fimMin - t.inicioMin) * MS_MINUTO
+  }
+  const f = feriadosEmDia(cal.feriados)
+  if (f.extras.size > 0) return undefined
+  const de = d0 + 1
+  const ate = d1 - 1
+  const semana = diasDeSemanaAte(ate + 4) - diasDeSemanaAte(de + 3)
+  const feriados = contarAte(f.emDiaDeSemana, ate) - contarAte(f.emDiaDeSemana, de - 1)
+  return combinarParcelas(
+    msNoDia(d0, inicio, fim, cal),
+    semana - feriados,
+    msDoDiaCheio,
+    msNoDia(d1, inicio, fim, cal),
+  )
+}
+
+/**
+ * Horas úteis entre dois instantes (aditiva em intervalos contíguos).
+ * Lança erro se `fim < inicio`. Intervalo nulo devolve 0.
+ */
 export function horasUteisEntre(inicio: number, fim: number, cal: Calendario): number {
   if (fim < inicio) throw new RangeError('horasUteisEntre: fim anterior ao início')
   if (fim === inicio) return 0
   if (cal.modo === 'corrido') return (fim - inicio) / MS_HORA
   const d0 = diaLocal(inicio, cal)
   const d1 = diaLocal(fim, cal)
+  const rapido = msUteisRapido(inicio, fim, d0, d1, cal)
+  if (rapido !== undefined) return rapido / MS_HORA
   const turnos = cal.turnos
   let ms = 0
   for (let d = d0; d <= d1; d++) {

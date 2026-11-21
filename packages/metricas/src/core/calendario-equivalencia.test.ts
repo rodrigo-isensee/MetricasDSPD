@@ -6,6 +6,7 @@ import {
   MS_HORA,
   MS_MINUTO,
   calendarioCorrido,
+  combinarParcelas,
   criarCalendario,
   diaDaSemana,
   diaLocal,
@@ -109,6 +110,27 @@ const calendarios: Record<string, Calendario> = {
     ],
   }),
   fusoMais: criarCalendario({ offsetMinutos: 330 }),
+  fusoFracionario: criarCalendario({ offsetMinutos: -180.5 }),
+  // fração de minuto que não dá milissegundo inteiro: instantes e parcelas deixam de ser inteiros
+  fusoFracionarioFino: criarCalendario({ offsetMinutos: -180.0000001 }),
+  fusoFracionarioTerco: criarCalendario({ offsetMinutos: 1 / 3 }),
+  // textos que não são canônicos mas casam com `isoDeDia` de dias do ano 10000
+  extrasNoAno10000: criarCalendario({
+    feriados: new Set(['10000-01-03', '10000-01-06', '10000-01-10', '10000-01-14', '9999-12-31']),
+  }),
+  turnoFracionario: criarCalendario({ turnos: [{ inicioMin: 480.5, fimMin: 1020 }] }),
+  turnoDiaInteiro: criarCalendario({ turnos: [{ inicioMin: 0, fimMin: 1440 }] }),
+  turnoAlemDoDia: criarCalendario({ turnos: [{ inicioMin: 0, fimMin: 1441 }] }),
+  turnoNegativoNoFim: criarCalendario({ turnos: [{ inicioMin: 0, fimMin: -1 }] }),
+  semTurnos: criarCalendario({ turnos: [] }),
+  fusoLimite: criarCalendario({ offsetMinutos: 1440 }),
+  fusoAlemDoLimite: criarCalendario({ offsetMinutos: 1441 }),
+  fusoEnorme: criarCalendario({ offsetMinutos: 1e15 }),
+  feriadosDensos: criarCalendario({
+    feriados: new Set(
+      Array.from({ length: 400 }, (_, i) => isoDeDia(diasDesdeCivil(2025, 1, 1) + i * 2)),
+    ),
+  }),
 }
 
 describe('K-174: ehDiaUtil com feriados em número de dia dá o mesmo resultado do código anterior', () => {
@@ -148,6 +170,204 @@ describe('K-174: ehDiaUtil com feriados em número de dia dá o mesmo resultado 
   })
 })
 
+const igual = (a: number, b: number) => Object.is(a, b)
+
+describe('K-174 lote 2: horasUteisEntre sem percorrer os dias do meio (Object.is contra o laço antigo)', () => {
+  const sorteio = mulberry32(174002)
+  const base = diasDesdeCivil(2020, 1, 1) * MS_DIA
+
+  for (const [nome, cal] of Object.entries(calendarios)) {
+    it(`calendário ${nome}: meses e anos, d1-d0 em 0, 1 e 2, instantes inteiros e fracionários`, () => {
+      for (let i = 0; i < 400; i++) {
+        const raw = base + sorteio() * 2500 * MS_DIA
+        const fracionario = sorteio() < 0.3
+        const inicio = fracionario ? raw : Math.floor(raw)
+        const grande = sorteio() < 0.5
+        const dur = grande ? sorteio() * 900 * MS_DIA : Math.floor(sorteio() * 4 * MS_DIA)
+        const fim = fracionario ? inicio + dur : Math.floor(inicio + dur)
+        expect(
+          igual(horasUteisEntre(inicio, fim, cal), horasUteisEntreAntigo(inicio, fim, cal)),
+        ).toBe(true)
+      }
+    })
+  }
+
+  it('calendário com extras que casam com dias dentro do intervalo (ano 10000)', () => {
+    const cal = calendarios.extrasNoAno10000 as Calendario
+    const ini0 = diasDesdeCivil(9999, 12, 20)
+    for (let a = 0; a < 15; a++) {
+      for (let b = a; b < a + 25; b++) {
+        const inicio = (ini0 + a) * MS_DIA + 5 * MS_HORA
+        const fim = (ini0 + b) * MS_DIA + 14 * MS_HORA
+        expect(
+          igual(horasUteisEntre(inicio, fim, cal), horasUteisEntreAntigo(inicio, fim, cal)),
+        ).toBe(true)
+      }
+    }
+  })
+
+  it('offset fracionário com intervalo que cruza uma mudança de espaçamento dos doubles (2^41, 2^45, 2^52)', () => {
+    const r = mulberry32(41)
+    const offsets = [-180.0000001, 180.000005, 0.3 / 60000, 0.5 / 60000 + 120, -1439.9999999]
+    for (const fronteira of [2 ** 41, 2 ** 45, 2 ** 52]) {
+      for (const off of offsets) {
+        const cal = criarCalendario({
+          offsetMinutos: off,
+          turnos: [{ inicioMin: 0, fimMin: 1440 }],
+          feriados: new Set(),
+        })
+        for (let i = 0; i < 40; i++) {
+          const inicio = Math.floor(fronteira - r() * 20 * MS_DIA)
+          const fim = Math.floor(fronteira + r() * 20 * MS_DIA)
+          expect(
+            igual(horasUteisEntre(inicio, fim, cal), horasUteisEntreAntigo(inicio, fim, cal)),
+          ).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('cruza feriado, fim de semana e virada de ano, por dias de início e fim', () => {
+    const cal = CALENDARIO_PADRAO
+    const ini0 = diasDesdeCivil(2025, 12, 15)
+    for (let a = 0; a < 40; a++) {
+      for (let b = a; b < a + 40; b++) {
+        for (const [ha, hb] of [
+          [0, 0],
+          [9.5, 16.25],
+          [23, 1],
+          [8, 17],
+        ] as const) {
+          const inicio = (ini0 + a) * MS_DIA + ha * MS_HORA + 3 * MS_HORA
+          const fim = (ini0 + b) * MS_DIA + hb * MS_HORA + 3 * MS_HORA
+          if (fim < inicio) continue
+          expect(
+            igual(horasUteisEntre(inicio, fim, cal), horasUteisEntreAntigo(inicio, fim, cal)),
+          ).toBe(true)
+        }
+      }
+    }
+  })
+
+  const turnoCheio = criarCalendario({ turnos: [{ inicioMin: 0, fimMin: 1440 }] })
+  const dezDias = 10 * MS_DIA
+  const extremos: [string, number, Calendario][] = [
+    ['8,64e15', 8.64e15, turnoCheio],
+    ['-8,64e15', -8.64e15, turnoCheio],
+    ['2^53-1', 2 ** 53 - 1, turnoCheio],
+    ['-(2^53-1)', -(2 ** 53 - 1), turnoCheio],
+    ['S1 2^60', 2 ** 60, turnoCheio],
+    ['S2 1e20', 1e20, turnoCheio],
+    ['-1e20', -1e20, turnoCheio],
+    ['entre 8,64e15 e 2^53-1', 8.9e15, turnoCheio],
+    ['logo acima de 8,64e15', 8.64e15 + 1, turnoCheio],
+    [
+      'offset 1440',
+      8.64e15 - 5 * MS_DIA,
+      criarCalendario({ offsetMinutos: 1440, turnos: turnoCheio.turnos }),
+    ],
+    [
+      'offset -1440',
+      -8.64e15,
+      criarCalendario({ offsetMinutos: -1440, turnos: turnoCheio.turnos }),
+    ],
+    ['offset 1441', 1e12, criarCalendario({ offsetMinutos: 1441, turnos: turnoCheio.turnos })],
+    ['offset -1441', 1e12, criarCalendario({ offsetMinutos: -1441, turnos: turnoCheio.turnos })],
+    ['S3 offset 1e15', 1.7e12, criarCalendario({ offsetMinutos: 1e15 })],
+    ['offset -1e15', 1.7e12, criarCalendario({ offsetMinutos: -1e15, turnos: turnoCheio.turnos })],
+  ]
+  for (const [nome, inicio, cal] of extremos) {
+    for (const dur of [dezDias, 400 * MS_DIA, 3 * MS_DIA + 1234]) {
+      it(`extremo ${nome}, duração ${dur}`, () => {
+        for (const ini of [inicio, inicio - dur, inicio - dur / 2]) {
+          const fim = ini + dur
+          if (fim < ini) continue
+          expect(igual(horasUteisEntre(ini, fim, cal), horasUteisEntreAntigo(ini, fim, cal))).toBe(
+            true,
+          )
+        }
+      })
+    }
+  }
+
+  it('S5: fim 9007199222399999 (acima de 8,64e15), offset 1440, turno 0..1440 dá o valor do laço antigo', () => {
+    const fim = 9007199222399999
+    const inicio = fim - 10 * MS_DIA
+    const cal = criarCalendario({
+      offsetMinutos: 1440,
+      turnos: [{ inicioMin: 0, fimMin: 1440 }],
+      feriados: new Set(),
+    })
+    const esperado = horasUteisEntreAntigo(inicio, fim, cal)
+    expect(esperado).toBeLessThan(192)
+    expect(igual(horasUteisEntre(inicio, fim, cal), esperado)).toBe(true)
+  })
+
+  it('valores extremos sorteados, com intervalo curto', () => {
+    const alvos = [8.64e15, -8.64e15, 2 ** 53 - 1, -(2 ** 53 - 1), 2 ** 60, 1e20, -1e20, 8.8e15]
+    const offsets = [0, -180, 1440, -1440, 1441, -1441, 1e15, 330]
+    const turnos = [
+      criarCalendario().turnos,
+      [{ inicioMin: 0, fimMin: 1440 }],
+      [
+        { inicioMin: 0, fimMin: 1440 },
+        { inicioMin: 0, fimMin: 1440 },
+      ],
+    ]
+    for (let i = 0; i < 300; i++) {
+      const alvo = alvos[Math.floor(sorteio() * alvos.length)] as number
+      const cal = criarCalendario({
+        offsetMinutos: offsets[Math.floor(sorteio() * offsets.length)] as number,
+        turnos: turnos[Math.floor(sorteio() * turnos.length)] as Calendario['turnos'],
+        feriados: new Set(),
+      })
+      const ini = Math.floor(alvo - sorteio() * 600 * MS_DIA)
+      const fim = Math.floor(ini + sorteio() * 600 * MS_DIA)
+      if (fim < ini) continue
+      expect(igual(horasUteisEntre(ini, fim, cal), horasUteisEntreAntigo(ini, fim, cal))).toBe(true)
+    }
+  })
+
+  it('NaN e infinito seguem o laço', () => {
+    expect(Number.isNaN(horasUteisEntre(Number.NaN, 5, CALENDARIO_PADRAO))).toBe(
+      Number.isNaN(horasUteisEntreAntigo(Number.NaN, 5, CALENDARIO_PADRAO)),
+    )
+  })
+})
+
+describe('K-174 lote 2: combinarParcelas contra BigInt', () => {
+  const MAX = BigInt(Number.MAX_SAFE_INTEGER)
+  const confere = (p0: number, dias: number, ms: number, p1: number) => {
+    const exato = BigInt(p0) + BigInt(dias) * BigInt(ms) + BigInt(p1)
+    const r = combinarParcelas(p0, dias, ms, p1)
+    if (exato > MAX) expect(r).toBeUndefined()
+    else expect(Object.is(r, Number(exato))).toBe(true)
+  }
+
+  it('exato no limite, e undefined acima dele', () => {
+    confere(0, 1, 2 ** 53 - 1, 0)
+    confere(0, 1, 2 ** 53 - 2, 1)
+    confere(1, 1, 2 ** 53 - 2, 0)
+    confere(1, 1, 2 ** 53 - 2, 1)
+    confere(0, 2, 2 ** 52, 0)
+    confere(86_400_000, 104_249_991, 86_400_000, 86_400_000)
+    confere(0, 0, 86_400_000, 0)
+  })
+
+  it('sorteios em torno de 2^53', () => {
+    const r = mulberry32(2053)
+    for (let i = 0; i < 3000; i++) {
+      const ms = 1 + Math.floor(r() * 8.64e7 * 3)
+      const alvo = 2 ** 53 + (r() - 0.5) * 4 * 8.64e7
+      const dias = Math.max(0, Math.floor(alvo / ms) + Math.floor((r() - 0.5) * 4))
+      confere(Math.floor(r() * 8.64e7), dias, ms, Math.floor(r() * 8.64e7))
+    }
+  })
+})
+
+// turnos que nunca completam horas: a soma estoura o horizonte nos dois códigos
+const SEM_SOMA = new Set(['foraDeDia', 'invertido', 'turnoNegativoNoFim', 'semTurnos'])
+
 describe('K-174: horas úteis e soma de horas iguais ao código anterior (Object.is, semente fixa)', () => {
   const sorteio = mulberry32(20261111)
   const base = diasDesdeCivil(2025, 1, 1) * MS_DIA
@@ -169,7 +389,7 @@ describe('K-174: horas úteis e soma de horas iguais ao código anterior (Object
           ),
         ).toBe(true)
         expect(Object.is(horasUteisEntre(c.inicio, c.inicio, cal), 0)).toBe(true)
-        if (nome !== 'foraDeDia' && nome !== 'invertido') {
+        if (!SEM_SOMA.has(nome)) {
           expect(
             Object.is(
               somarHorasUteis(c.inicio, c.horas, cal),
