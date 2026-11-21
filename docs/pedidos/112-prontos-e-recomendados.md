@@ -127,6 +127,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.58 (node-backend): K-449, apontamento sem nome de pessoa na rede indefinida e faixa de IP estrita.
 - E1.59 (qa-engineer): K-454, RESP-01 com um teste por rota.
 - E1.60 (tech-lead): review do K-454 com prova de execução.
+- E1.61 (node-backend): K-491 com a develop, hashes achados por âncora em vez de número de linha.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -397,3 +398,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 08:44: E2.60 review do K-456 aprovado sem achados em eeeabd10 (outro repositório). Aguarda o QA.
 - 2026-11-21 08:45: E2.57 review do K-450 e K-455 aprovado em 9d85b427 (outro repositório); barra no lugar do esmaecido aceita; A1 recomendado (reserva com n=1 e carregando ainda aparece direto) vai a cartão junto dos A1 a A4 da UX, se não houver volta. Aguarda o QA (com e2e, quando a máquina deixar).
 - 2026-11-21 08:47: E2.61 QA do K-456 aprovado em eeeabd1 (outro repositório) (84 testes; 2 mutantes mortos). Lote do front pedido (fila1242). K-450 enviado (9d85b427).
+- 2026-11-21 08:50: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-14.md f3be3973534673835dc592e7a6c3f7595bdf573a92da961fe012e7027d02a350
+- 2026-11-21 08:50: K-491: o teste novo caiu com a develop (o K-468 deslocou as linhas que a tabela apontava); E1.61 troca número de linha por âncora. K-456 no lote do front.

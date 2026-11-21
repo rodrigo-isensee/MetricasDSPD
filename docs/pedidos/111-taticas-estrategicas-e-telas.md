@@ -63,6 +63,7 @@
 - E1.49 (node-backend): L7 com a develop, cobertura do server de volta a 100%.
 - E1.50 (tech-lead): delta do review dos testes de cobertura do L7.
 - E1.51 (qa-engineer): delta do QA dos testes de cobertura do L7.
+- E1.62 (node-backend): K-473, recomendados do L7 que sobraram.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -165,6 +166,8 @@
 - E4.66 (qa-engineer): QA do K-490 no front.
 - E4.67 (ux-designer): revisão de UX do K-490 no front.
 - E4.68 (node-backend): K-494, conferência do commit com o escopo completo.
+- E4.69 (tech-lead): review do K-494.
+- E4.70 (qa-engineer): QA do K-494.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -572,3 +575,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 08:44: E4.65 review do K-490 no front aprovado em f6135dc7 (outro repositório); A1 (o cuidado do back sem entregue ou criada) é a parte do back do K-490, que segue aberta; A2 (rotulos-o14.ts copia a conta de corte do Barras.tsx) vira o K-496. Aguarda o QA (com e2e, quando a máquina deixar).
 - 2026-11-21 08:46: K-494 enviado (b905ff64). ERRO-JARVIS: o brief E4.64 não declarou packages/metricas/src/core/criterios.te-lotes.test.ts, que o agente precisou corrigir; a conferência recusou. Conserto: E4.68, conferência pelo mesmo papel com o escopo completo, sem mudar código.
 - 2026-11-21 08:47: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-29.md f80e2dc25d95e6bf4660624e0a9b250d68f99fe72935722a603c2d2da297fc68
+- 2026-11-21 08:47: entrega conferida b905ff6448554f46e8c7e3f43e058f28422b7b5b
+- 2026-11-21 08:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-42.md bbea91bab60fe999b0f86507c6ccc2b13b629aa550e8a904b8a77c5a100a3338
+- 2026-11-21 08:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-34.md 4d1f160f05c3c45a81dbeaa83cb0fcc4004d152bbcdc81cb0d205a60d049ee04
+- 2026-11-21 08:50: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-30.md b46b27d1857e0bfc8df39095a97f387da7004ab32db45a9f045a41e535c1e470
