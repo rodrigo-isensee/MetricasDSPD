@@ -460,3 +460,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 04:28: E4.41 delta do review do K-468 aprovado em 5d4c1a91 (A1 e A2 resolvidos sem versão nova; A3 recomendado: fragmento em Alterado, vira cartão). QA revalida no head novo (E4.43).
 - 2026-11-21 04:28: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-25.md cd2e21b0380199f77a163cf7b3495e362d25c1a70fbb1aac0831bf623c1c8ba3
 - 2026-11-21 04:30: E4.43 delta do QA do K-468 aprovado em 5d4c1a91. Review e QA no mesmo head; lote da develop pedido (fila1169), depois do K-482. A3 do review (fragmento em Alterado) vira o cartão K-485.
+- 2026-11-21 04:38: K-445 (F2b, preferências) integrado na develop do front (MR !76, cc3f4098; pronto e e2e verdes). Segue a promoção e a publicação do front.
