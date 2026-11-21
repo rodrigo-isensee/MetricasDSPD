@@ -1,4 +1,5 @@
 import { AvisosCriterioOcultas } from './AvisosCriterioOcultas'
+import { MostrarTodas } from './MostrarTodas'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
 import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
@@ -19,7 +20,7 @@ export function FaixaOcultas() {
           {p.ocultos.size} {p.ocultos.size === 1 ? 'métrica oculta' : 'métricas ocultas'}:{' '}
           {ids.join(', ')}
         </span>
-        <Botao onClick={p.mostrarTodas}>Mostrar todas</Botao>
+        <MostrarTodas />
         <Botao onClick={p.usarMinhas}>Usar minhas preferências</Botao>
       </div>
       <AvisosCriterioOcultas p={p} />

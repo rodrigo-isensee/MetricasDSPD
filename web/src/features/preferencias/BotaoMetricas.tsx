@@ -1,5 +1,6 @@
 import { Dialog } from 'radix-ui'
 import { Link } from 'react-router'
+import { DesfazerMostrarTodas, MostrarTodas } from './MostrarTodas'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
 import { usePreferenciasPainel, type PreferenciasPainel } from '@/components/ui/PreferenciasPainel'
@@ -109,7 +110,8 @@ export function BotaoMetricas() {
             )}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Botao onClick={p.mostrarTodas}>Mostrar todas</Botao>
+            <MostrarTodas />
+            <DesfazerMostrarTodas />
             <Botao onClick={p.usarMinhas}>Usar minhas preferências</Botao>
             <Dialog.Close asChild>
               <Botao variante="primario">Fechar</Botao>

@@ -1,4 +1,4 @@
-import { Botao } from '@/components/ui/Botao'
+import { MostrarTodas } from './MostrarTodas'
 import { Icone } from '@/components/ui/Icone'
 import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
@@ -15,7 +15,7 @@ export function PainelOcultoVazio() {
         <Icone nome="info" /> Você ocultou todas as métricas deste painel.
       </p>
       <p className="text-texto-2">A faixa Pede atenção e os avisos continuam.</p>
-      <Botao onClick={p.mostrarTodas}>Mostrar todas</Botao>
+      <MostrarTodas />
     </div>
   )
 }
