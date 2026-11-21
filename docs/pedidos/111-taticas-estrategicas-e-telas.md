@@ -57,6 +57,9 @@
 - E1.43 (node-backend): L6 com a develop, conflitos e a data da versão do E6 para 21/11.
 - E1.44 (tech-lead): delta do review do merge da develop no L6 e da data da versão do E6.
 - E1.45 (node-backend): L7 com a develop, conflitos e a data da versão do T13 para 21/11.
+- E1.46 (tech-lead): delta do review do merge da develop no L7.
+- E1.47 (qa-engineer): delta do QA do merge da develop no L7.
+- E1.48 (security-engineer): segurança dos GRANTs do L7 (fato_vinculo).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -519,3 +522,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 06:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-11.md b619865266106099d0abbacb6744f23757ecfcda03b88cf087e62855dde8a4f9
 - 2026-11-21 06:04: L7 com a develop commitado pelo assistente (merge ccccc991, sem push): 12 arquivos resolvidos e deploy/sql gerado (0045, 0046, consolidado e 9000_grants: fato_vinculo para coletor e SELECT para a API; SELECT por coluna em dim_card_versao para a API). Push pedido (fila1200); depois delta de review, QA e segurança (GRANT).
 - 2026-11-21 06:04: E4.59 delta da UX do front no contrato 0.5.0 aprovado em 1c862a85 (outro repositório): A1 a A3 fechados, A9 e A11 aceitos; A12 recomendado (220 px a 375 px aperta as barras do O14) vai ao K-490, que já mede a 375 px. Aguarda deltas de review e QA.
+- 2026-11-21 06:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-38.md c62930b91fb433a7be3bc8d3c9b409a21fa142f4eabcc3cb13e2dc2a02ecbdf8
+- 2026-11-21 06:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-30.md 8a16b25565b060bc19c1e112f708892fbb40bd575582aa69ec619acac2ff3217
+- 2026-11-21 06:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-security-engineer-3.md 2b87587b295a176aade903a5e2194d4d60e3c51386b07b8434633f72a0ba0350
+- 2026-11-21 06:07: E4.58 delta do QA do front no contrato 0.5.0 aprovado em 1c862a85 (outro repositório) (439 testes, mutante do zero morre). Pareceres de QA, segurança e UX ao commit (fila1202); falta o delta do review. L7: deltas de review, QA e segurança dos GRANTs lançados (E1.46 a E1.48).
