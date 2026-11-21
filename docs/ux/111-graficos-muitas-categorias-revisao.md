@@ -1,4 +1,5 @@
 ---
+contrato: 0
 pedido: 111-taticas-estrategicas-e-telas
 etapa: E4.11
 agente: ux-designer
