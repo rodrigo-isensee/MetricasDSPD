@@ -176,6 +176,7 @@
 - E4.71 (node-backend): volta do K-494, listas à mão do e2e sem o E4.
 - E4.72 (tech-lead): delta do review do K-494.
 - E4.73 (qa-engineer): delta do QA do K-494.
+- E4.74 (react-frontend): K-490 no web do back, cuidado do O14 e largura dos rótulos iguais ao front.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -606,3 +607,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 09:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-security-engineer-4.md 6b4e969cf8f8c4cb4668e117ba89c19a585026b7630371db15576d431bf81c6d
 - 2026-11-21 09:05: E1.66 QA do K-473 aprovado em 8191f6e5 (71 testes; 2 mutantes no COALESCE mortos; o teste pg da 0047 fica para o CI por não haver banco na sandbox). Aguarda review, devops e segurança.
 - 2026-11-21 09:05: E1.67 devops e E1.68 segurança do K-473 aprovados em 8191f6e5 (0047 na ordem certa, sem trava relevante; coletor sem DELETE, REVOKE geral cobre bancos já implantados). Aguarda o review.
+- 2026-11-21 09:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-35.md 328cfdd36a1f18f194aef965971f63cfdc601f3f21db40ca0420d20413b9b33f
+- 2026-11-21 09:06: E1.65 review do K-473 aprovado em 8191f6e5. Quatro portões verdes; lote do back pedido (fila1252), com conferência de árvore limpa antes. E4.74 (K-490 no back) com o react-frontend.
