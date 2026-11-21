@@ -23,10 +23,11 @@ test.describe('SNO-001 cabeçalho com fonte a 200% em 375 px', () => {
       })
       expect(medidas.cabecalho, 'largura do cabeçalho').toBeLessThanOrEqual(medidas.cw)
       expect(medidas.sw, 'largura da página').toBeLessThanOrEqual(medidas.cw)
-      // nada é escondido: Menu, tema e o selo continuam visíveis
+      // nada é escondido: Menu e o selo continuam visíveis; o tema mora na gaveta (MOB-CA-9)
       await expect(page.getByTestId('abrir-menu')).toBeVisible()
-      await expect(page.getByTestId('seletor-tema')).toBeVisible()
       await expect(page.getByTestId('aviso-dados-ficticios')).toBeVisible()
+      await page.getByTestId('abrir-menu').click()
+      await expect(page.getByTestId('seletor-tema-gaveta')).toBeVisible()
     })
   }
 })

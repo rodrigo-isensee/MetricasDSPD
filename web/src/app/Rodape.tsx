@@ -16,7 +16,7 @@ export function Rodape() {
             'Dados fictícios gerados para validar a experiência. Nenhum número representa a operação real. '}
           {data ? `Dados até ${fmtData(data)}.` : ''}
         </p>
-        <p className="flex gap-4">
+        <p className="flex flex-wrap gap-x-4 gap-y-1">
           <Link to="/ajuda" className="text-acento underline">
             Ajuda
           </Link>
