@@ -180,6 +180,7 @@
 - E4.75 (tech-lead): review do K-490 no back.
 - E4.76 (qa-engineer): QA do K-490 no back.
 - E4.77 (react-frontend): K-465 no front, gráficos com muitas categorias: rolagem interna acima de 720 px, e2e do S12 com muitos sistemas e teste da categoria sem valor.
+- E4.78 (react-frontend): K-496 no front, a conta de corte do rótulo do O14 vem do Barras e o CartaoO14 passa a largura do hook ao gráfico, com teste.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -626,3 +627,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 16:43: K-480 front mesclado na develop do front (MR !87; pronto e e2e b3-sust-ei-vg 20 verdes); com o back (!122), o K-480 está inteiro nas develop; cartão em Pronto.
 - 2026-11-21 17:13: K-490 front mesclado na develop do front (MR !88; pronto e e2e complementares 32 verdes).
 - 2026-11-21 17:54: K-494 mesclado na develop do back (MR !125, develop dbee4e23; pronto completo, pg 403 e e2e complementares 30 verdes); cartão em Pronto. O front só mostra o E4 como real depois do pacote novo (K-485), que espera também o K-460 entrar.
+- 2026-11-21 18:20: E4.78 (K-496, parte do front) lançada na worktree front-k496 (base dfcc8cd6 (outro repositório), com o K-490). A parte do web do back espera o K-490 back entrar. O Barras.tsx também muda na branch dos gráficos com muitas categorias, parada pela Q-19: o conflito, se houver, fica para o merge dela.
+- 2026-11-21 18:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-37.md a1be468cc3605eec5225fd6f752644c6c4eb1f4f65f74d451c6f15d7f24d74c2
