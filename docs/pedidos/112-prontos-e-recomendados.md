@@ -22,6 +22,8 @@ DECISÃO DO DONO (2026-11-20 21:32): escopo da ausência de um dia: fazer o grup
 - E2.3 (node-backend): K-467, motivo do S1 sem dado real em linguagem do usuário.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
+- E1.7 (tech-lead): review do plano do K-174.
+- E1.8 (devops-engineer): K-472, o test:trava num job da CI.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -41,3 +43,5 @@ DECISÃO DO DONO (2026-11-20 21:32): escopo da ausência de um dia: fazer o grup
 - 2026-11-20 21:53: fila1076: worktree arq-112. E1.1 K-174 (plano do arquiteto) disparada; E1.2 K-274 na mesma branch depois. fila1075: K-120 com pareceres (abe01fc0), na cadeia do back.
 - 2026-11-20 21:55: E1.1 K-174 plano escrito (arq-112, docs/architecture/112-k174-docs-contratos-carga.md): o caso que estoura é insumos-removida.test.ts (carregarInsumos dentro do it); lote 0 medida, lote 1 conferir schemas antes de gerar a base, lote 2 forma fechada de horasUteisEntre com igualdade bit a bit, lote 3 opcional; sem timeout, retry ou cache. E1.2 K-274 disparada na mesma branch.
 - 2026-11-20 21:55: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-2.md a8fbeec4de83f9696d7ff0f7cfb48033130f3560f87a7b8e9504ee7d7cf67f8f
+- 2026-11-20 21:59: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-3.md fca118fd4dd6038517de2fa1ba53dd7d00b5405cef3da2c1354b87142ea3b06a
+- 2026-11-20 21:59: review E1.7 do plano do K-174 disparado; fila1078 worktree do K-472 (E1.8). fila1014: F8 mesclada na develop do front (!64, bdec22a).
