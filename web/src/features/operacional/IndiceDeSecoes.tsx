@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { usePreferenciasPainel } from '@/components/ui'
+import { usePreferenciasPainel, type ItemAtencao } from '@/components/ui'
 import { useAlturaCss } from '@/lib/useAlturaCss'
 
 export type SecaoDoIndice = readonly [id: string, nome: string, cartoes: readonly string[]]
@@ -13,13 +13,36 @@ export const SECAO_MAIS_METRICAS: SecaoDoIndice = ['mais-metricas', 'Mais métri
  */
 const SEM_REF = { current: null } as const
 
+/**
+ * Resumo curto da seção no índice (F8, U3): quantas métricas do "Pede atenção" caem nos cartões dela e quantas estão
+ * ocultas. Só contagem do que a faixa já publica: sem nota, sem cor por equipe, sem cálculo novo.
+ */
+export function resumoDaSecao(
+  cartoes: readonly string[],
+  atencao: readonly Pick<ItemAtencao, 'id'>[],
+  ocultos: number,
+): string {
+  const pedem = atencao.filter((i) => cartoes.includes(i.id)).length
+  const partes: string[] = []
+  if (pedem > 0) partes.push(`${pedem} ${pedem === 1 ? 'métrica pede' : 'métricas pedem'} atenção`)
+  if (ocultos > 0)
+    partes.push(`${ocultos} ${ocultos === 1 ? 'métrica oculta' : 'métricas ocultas'}`)
+  return partes.join(', ')
+}
+
 export function IndiceDeSecoes({
   secoes,
   fixo = false,
+  atencao = [],
 }: {
   secoes: readonly SecaoDoIndice[]
   /** Fixo sob o cabeçalho (md+). Só o Apontamento (K-416): nos painéis o índice fixo cobria alvos rolados. */
   fixo?: boolean
+  /**
+   * Itens que o "Pede atenção" da visão já publica; viram o resumo "Tempo (1 métrica pede atenção)" de cada seção.
+   * `null` = a faixa ainda não sabe (carregando, erro, sem dado real): nenhum resumo, para não ler como "nada pede".
+   */
+  atencao?: readonly Pick<ItemAtencao, 'id'>[] | null
 }) {
   const prefs = usePreferenciasPainel()
   const nav = useRef<HTMLElement>(null)
@@ -42,11 +65,23 @@ export function IndiceDeSecoes({
       className={`flex flex-wrap items-center gap-2 bg-fundo text-sm ${fixo ? 'z-20 fixavel:sticky fixavel:top-[var(--h-cabecalho)]' : ''}`}
     >
       <span className="text-texto-2">Ir para:</span>
-      {visiveis.map(([id, nome]) => (
-        <a key={id} href={`#${id}`} className="alvo inline-flex items-center text-acento underline">
-          {nome}
-        </a>
-      ))}
+      <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {visiveis.map(([id, nome, ids]) => {
+          const maisMetricas = id === SECAO_MAIS_METRICAS[0]
+          const ocultos = prefs && !maisMetricas ? ids.filter((c) => prefs.estaOculto(c)).length : 0
+          const resumo =
+            maisMetricas || atencao === null ? '' : resumoDaSecao(ids, atencao, ocultos)
+          return (
+            <li key={id}>
+              <a href={`#${id}`} className="alvo inline-flex items-center text-acento underline">
+                {nome}
+                {resumo && ' '}
+                {resumo && <span className="font-normal text-texto-2">{`(${resumo})`}</span>}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }

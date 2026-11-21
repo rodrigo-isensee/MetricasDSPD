@@ -27,7 +27,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
     <CartaoMetrica
       {...propsCartao('O7', q, NOTAS_OPERACIONAL.O7)}
       {...(leitura ? { leitura } : {})}
-      className="lg:col-span-12"
+      className="lg:col-span-12 xl:col-span-6"
     >
       {d && (
         <div className="flex flex-col gap-4">
@@ -65,7 +65,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
               ),
             }))}
           />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {d.porTipo.map((t) => (
               <section key={t.tipo} aria-label={`${t.tipo}, escala própria`}>
                 <h4 className="text-sm font-semibold">
