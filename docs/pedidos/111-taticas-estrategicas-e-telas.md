@@ -685,3 +685,4 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 20:02: branch dos gráficos no origin (c5f5e3cb (outro repositório)); deltas E4.91 e E4.92 lançados.
 - 2026-11-21 20:02: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-48.md 766b691f55536bc004059418f86073f4dae62439d2490f268fe96bed9b34c236
 - 2026-11-21 20:02: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-42.md 028782d4dd1548c4e1f15a91f51891bcf54cf217506853f62eff4d22dfbc8cb3
+- 2026-11-21 20:06: E4.91 delta do review dos gráficos aprovado em c5f5e3c (outro repositório) (merge sem perda; limite dividido conforme a emenda; cinco builds falsos provam o gate; 81 vitest; build e size ok). A7 (gate sem teste automático) e A8 (linha de leitura de 21/11 na tabela da emenda) recomendados: vão ao K-465, que mexe na mesma branch. Aguarda o QA E4.92.
