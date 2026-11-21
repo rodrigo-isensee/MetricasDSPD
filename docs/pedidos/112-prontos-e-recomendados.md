@@ -218,3 +218,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:11: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-18.md b6315e7cb35abbf419e8003d972ee50b1707331eac92a0dc1612a6d13ce214b4
 - 2026-11-21 04:14: E1.32 delta do review do K-479 no front aprovado em 0324b45a (outro repositório): A3 e A5 resolvidos, S1 coberta, 3 mutantes mortos. Aguarda a revalidação da segurança.
 - 2026-11-21 04:15: E1.31 segurança do K-479 no front revalidada em 0324b45a (outro repositório): A1 resolvido. Os três portões verdes; lote da develop do front pedido (fila1165). Os A1, A2 e A4 do review viram o cartão K-484.
+- 2026-11-21 04:23: K-478 (GRANTs) integrado na develop (MR !112, develop adbd3fd2; pronto e pg verdes). Entra na próxima promoção do back.
