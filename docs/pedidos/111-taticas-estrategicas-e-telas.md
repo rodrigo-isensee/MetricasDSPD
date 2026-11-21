@@ -478,3 +478,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:26: E4.44 review aprovado em a00979a4 (outro repositório), A1 recomendado (CartaoEI.tsx:173, texto projetos sem teste) entra na volta. Aguarda o QA para a volta única.
 - 2026-11-21 05:27: E4.45 QA aprovado em a00979a4 (outro repositório), 578 testes; A1 e A2 recomendados (origens do O14 sem teste; e2e frouxos). Volta única E4.48 ao react-frontend com os bloqueantes A1 a A3 da UX, os recomendados de UX do front, o A1 do review e os A1 e A2 do QA.
 - 2026-11-21 05:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-31.md 6a38746170147e2826fce607f804e3ea10dca3eed392110df40dfcd58150ef1d
+- 2026-11-21 05:33: L6 integrado na develop (MR !114, develop 8de0e42b; pronto do server 3066 verdes na segunda rodada com a máquina livre, pg e e2e verdes). Segue a promoção do back com K-478 e K-470; o assistente junta a develop na te-l7 (L7).
