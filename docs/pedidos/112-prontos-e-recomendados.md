@@ -20,6 +20,8 @@ DECISÃO DO DONO (2026-11-20 21:32): escopo da ausência de um dia: fazer o grup
 - E2.1 (node-backend): K-471, GRANT por coluna em dim_card_versao para a API, com parecer de segurança.
 - E2.2 (security-engineer): parecer de segurança do K-471.
 - E2.3 (node-backend): K-467, motivo do S1 sem dado real em linguagem do usuário.
+- E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
+- E1.6 (qa-engineer): QA do K-120.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -29,3 +31,4 @@ DECISÃO DO DONO (2026-11-20 21:32): escopo da ausência de um dia: fazer o grup
 - 2026-11-20 21:39: E2.3 K-467 não implementado: o texto técnico é a constante MOTIVO_ESCALA_NAO_PROJETADA em packages/contratos/src/origem.ts:152, usada também pelo S1 isolado, e o web do back já traduz o motivo por mapa. ERRO-JARVIS: o brief apontou visaoGeral.ts:61 sem conferir onde o texto nasce. Decisão técnica: o front separado mostra o motivo cru no K-463; a tradução vai para o front, no K-466 (mapa motivo para frase, como o web do back faz), e o K-467 fecha sem código no back.
 - 2026-11-20 21:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-1.md 2f742207a1c50d31f14f54d5742f652d36b9550cc978901ffbda883d8453a5b7
 - 2026-11-20 21:41: E2.1 K-471 feito sem commit (k471-grant-e6): COLUNAS_API_VERSAO com card_id, vigente_de e data_acordada de dim_card_versao, GRANT por nome só no schema bm; testes unitários e pg (API lê as 3; responsaveis, area_solicitante e SELECT * dão 42501); deploy/sql por regenerar (o db:sql precisa do docker; o script apaga os arquivos ao falhar: melhoria vista). Assistente pela fila1073; depois review e segurança E2.2.
+- 2026-11-20 21:45: E1.3 feita sem commit (o sandbox barra o índice da worktree): K-142 já feito (f79c3795; guia ajustado para pnpm exec); K-120 corrigido (reuseExistingServer só com E2E_REUSAR=1 fora da CI, teste novo no test:trava, 3 mutantes caem); K-229 não vale mais (0c91fe34 publicou a 0.4.0). Commit pela fila1074; review E1.5 e QA E1.6.
