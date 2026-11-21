@@ -663,3 +663,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 19:47: E4.84 conflito resolvido (linha pedido do parecer 110-e2e-develop-vermelho, versão da develop); fechamento do merge pedido (fila1340). O forge-check docs da branch acusa o A3 do parecer de QA dos gráficos com mais de 300 caracteres (já era parte do K-465): o QA encurta a seguir, antes do react-frontend aplicar o limite dividido.
 - 2026-11-21 19:48: merge da develop do front fechado na branch dos gráficos (acd07707 (outro repositório)). E4.85 ao QA (A3 do parecer com mais de 300 caracteres); E4.86 ao react-frontend logo depois.
 - 2026-11-21 19:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-41.md ec2ed35e7a5c7f793680bb0e6e591930c9e038d2ae30e91fd76fe82ca610fb7e
+- 2026-11-21 19:49: E4.85 A3 do parecer de QA dos gráficos encurtado (forge-check docs ok na branch). E4.86 lançada ao react-frontend.
+- 2026-11-21 19:49: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-39.md fbb6aba105af354bbef9808299c79fc3f6a3049bd5d46dcc20a7ac221c2f387f
