@@ -195,6 +195,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.126 (tech-lead): review do K-514.
 - E1.127 (qa-engineer): QA do K-514.
 - E1.128 (ux-designer): revisão de UX do K-514.
+- E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -658,3 +659,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 17:21: K-491 lote reprovado (fila1249): pronto rc 1 com timeouts de 30 s em testes que abrem processo filho (apontamento-entradas, criterios-apontamento-entrada, metricas.aquecimento), fora do que o K-491 muda; provável carga. Lote repetido com load abaixo de 4 e, se cair de novo, os três arquivos na develop pura (fila1309). Seguro novos agentes até lá.
 - 2026-11-21 17:23: E1.126 review do K-514 aprovado em 66b1aa71 (outro repositório) (uma região status; alternar, popover e mostrar-todas não movem o foco; mutante em cópia morto; 247 vitest); A1 recomendado: teste do foco no Mostrar da FaixaAtencao. Aguarda o QA E1.127.
 - 2026-11-21 17:33: K-450 e K-455 mesclados na develop do front (MR !89; pronto e e2e de contraste e cabeçalho verdes); cartões em Pronto. Libera o K-497 e o K-458 (CartaoMetrica).
+- 2026-11-21 17:34: E1.129 (K-497) lançada na worktree front-k497 (base dfcc8cd6 (outro repositório), com o K-450).
+- 2026-11-21 17:34: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-23.md d1a273a375937847955e4fc7ac5449b18589cd4623f259ca0ad8741882dcbe5e
