@@ -26,6 +26,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
 - E1.8 (devops-engineer): K-472, o test:trava num job da CI.
+- E1.9 (software-architect): volta do plano do K-174, inteiros seguros no lote 2.
+- E1.10 (tech-lead): delta do review do plano do K-174 e review do discovery do K-274.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -51,3 +53,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:00: fila1078: worktree k472-ci-trava. E1.8 K-472 disparada (só a CI do GitLab interno; nada que gaste dinheiro).
 - 2026-11-20 22:01: E1.2 K-274 discovery escrito (arq-112, docs/architecture/112-k274-todos-os-times.md): a 0045_bm_nomes_times já está na develop e na homolog (!95); os 47 nomes provisórios saem com a 0045 aplicada e uma projeção depois (sem mudar o BusinessMap); Acelerato sem falta de nome; nunca entraram B0 (ADR 0032), B2 (exceção do 333, renumerar) e B3 (depende da P-098-S1); lotes T0 a T2 com consultas e comandos prontos para o dono. ERRO-JARVIS: o brief citou a 0045 como fora da develop sem conferir. Perguntas pendentes gravadas; review do discovery junto com o do plano do K-174.
 - 2026-11-20 22:02: E1.8 K-472: job test-trava escrito na worktree, sem commit; parado porque a CI do GitLab é do DevOps da Unifique (cabeçalho do .gitlab-ci.yml); vira pendência do dono. GitHub congelado, sem gasto.
+- 2026-11-20 22:02: E1.7 review do plano do K-174 reprovado: A1 bloqueante, a exatidão do lote 2 com Number.isInteger não segura valores extremos (sonda divergiu); ordem e donos aprovados (QA lote 0; node-backend lotes 1 e 2); A2 e A3 recomendados. fila1014: K-440 e F8 publicadas na homolog. Volta E1.9.
+- 2026-11-20 22:03: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-3.md 699d3941922383e1d045b6942d8f23d2b09e6e66fafaebfd540f7bed38df108e
