@@ -271,3 +271,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-24.md df697649e57dd5ed6f940147a6145d9a466f8d5b2c67a9a3976894366e4dcb62
 - 2026-11-21 05:32: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-6.md a5161c67edfda48390232768f50ec58ccaca520d63a39c70d990018a36e2ccee
 - 2026-11-21 05:32: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-18.md 9b3eb7e4db92be085d2ba2aa2d97a5713e49033bd1e19102bee7a3600242ab25
+- 2026-11-21 05:34: E1.36 review do K-484 aprovado sem achados em 410b59a9 (outro repositório) (80.640 pares iguais ao semver). Aguarda segurança e QA. (O frontmatter faltante no front sai com o K-487 no lote.)
+- 2026-11-21 05:34: E1.38 QA do K-484 aprovado em 410b59a (outro repositório) (46 testes, 17 sondas, 5 de 7 mutantes mortos); A1 recomendado (4 casos de ordem de pré-release) vira o K-489. Aguarda a segurança.
+- 2026-11-21 05:35: E1.37 segurança do K-484 aprovada em 410b59a9 (outro repositório), sem achado. Três portões verdes; lote do front pedido (fila1186), depois do K-466.
