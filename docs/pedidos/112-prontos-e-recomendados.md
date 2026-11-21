@@ -34,6 +34,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.13 (node-backend): K-174, lote 1 do plano (conferir os schemas antes de gerar a base).
 - E1.14 (tech-lead): review do lote 1 do K-174.
 - E1.15 (qa-engineer): QA do lote 1 do K-174, com a medida do caso.
+- E1.16 (node-backend): K-174, lote 2 do plano (horasUteisEntre sem percorrer os dias do meio).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -78,3 +79,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:17: fila1084: lote 1 do K-174 commitado (30742d71); .vitest fora do .gitignore, cartão K-475. Review E1.14 e QA E1.15 disparados.
 - 2026-11-20 22:19: E1.14 review do lote 1 do K-174 aprovado em 30742d71 (A1 recomendado: cast sem comentário em insumos.ts:113). Espera o QA E1.15 (os arquivos -antes na worktree são das medidas do QA e não entram).
 - 2026-11-20 22:21: E1.15 QA do lote 1 do K-174 aprovado em 30742d71: caso de 559,8 ms para 22,05 ms (mediana de 10, 3,9% da base; critério abaixo de 10%); mutante morto; 111 testes. M0d (estouros sob carga) não rodada: fila ocupada por um pronto do assistente; refazer com a fila livre. Pareceres e lote pela fila1086.
+- 2026-11-20 22:22: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-5.md 5ff4b5907b8374a4bd5a308ec692a5a7bd33da0f93f658011cfbde9b100f6685
+- 2026-11-20 22:23: fila1086: pareceres do lote 1 commitados (f4edd5b8), lote na cadeia. fila1087: worktree k174-lote2. E1.16 lote 2 disparado.
