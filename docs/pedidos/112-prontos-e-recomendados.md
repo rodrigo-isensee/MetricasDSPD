@@ -182,6 +182,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.113 (node-backend): volta do K-460, o cálculo do O17 filtra a categoria vazia.
 - E1.114 (tech-lead): delta do review do K-474 com a volta do K-503.
 - E1.115 (react-frontend): volta única do K-446 e K-504, alvo de 44 px com ponteiro grosseiro nos Mostrar e testes do CA-9 e do foco da seção.
+- E1.116 (tech-lead): delta do review do K-446 e K-504.
+- E1.117 (qa-engineer): delta do QA do K-446 e K-504.
+- E1.118 (ux-designer): delta da revisão de UX do K-446 e K-504.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -608,3 +611,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:36: K-501 revalidação (8ddec07c) no lote; pareceres do K-460 no origin (e539cb35). E1.114 delta do review do K-474 aprovado em 31f3b0ee (A1 resolvido); lote pedido depois do K-502 (fila1298); A2 é essa ordem e o A3 já está no K-511.
 - 2026-11-21 16:38: E1.115 (volta do K-446 e K-504) feita sem commit: classes de ponteiro grosseiro devolvidas ao Mostrar do marcador e postas no Mostrar nesta visita da FaixaAtencao; testes das classes nos três Mostrar e de foco no Mostrar métricas da seção; 170 verdes, tsc e eslint limpos; mutantes não executados (raciocínio), os deltas os refazem. O botão Mostrar métricas da seção sem as classes de ponteiro grosseiro não é pergunta ao dono: vai ao K-510. Commit pedido (fila1299).
 - 2026-11-21 16:39: E1.113 (volta do K-460) feita sem commit: calcularO17 filtra com semSistemaAC antes de agrupar porSistema; base.n e porCausa seguem sobre todos os incidentes (só some a linha de sistema vazio, como no S12, sem mudança de critério); testes pelo cálculo e pela rota; mutante sem o filtro morto nos dois; metricas 1679, contratos 242, rota 75, TZ=UTC. Commit pedido (fila1300); depois deltas do review e do QA.
+- 2026-11-21 16:39: volta do K-446 e K-504 no origin (2f4b52d6); deltas E1.116 a E1.118 lançados.
+- 2026-11-21 16:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-54.md 47536ab0a8efc57cd5991755ccbafc7fce7d5a9feac12f8e23ff2b47033f38e5
+- 2026-11-21 16:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-37.md 75f57ec1c5260d08c94b0b62ed858cd393f28d7c2f74b3a8eeac76002017955e
+- 2026-11-21 16:40: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-9.md 9b3f55eded3c8cf6bc6d2b7daa89f5cdbba11aad5a567afd493c216beb7a23e1
