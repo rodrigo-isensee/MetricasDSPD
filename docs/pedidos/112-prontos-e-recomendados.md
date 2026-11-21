@@ -36,6 +36,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.15 (qa-engineer): QA do K-462.
 - E2.16 (react-frontend): volta do K-462, testes da frase nos painéis com prefixo e no FL2.
 - E2.17 (qa-engineer): delta do QA do K-462.
+- E2.18 (node-backend): volta do K-471, a guarda K-236 conhece dim_card_versao como leitura parcial.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -133,3 +134,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-8.md b6a315b94d5c66a74faa87616c7abdf3f1575214e1ee16c7e11075f6e03d9e98
 - 2026-11-20 23:28: fila1110: volta do K-462 commitada (915f8393); delta do QA E2.17 disparado.
 - 2026-11-20 23:31: E2.17 delta do QA do K-462 aprovado em 915f8393 (os dois mutantes caem). K-462 aprovado: pareceres e lote pela fila1112.
+- 2026-11-20 23:41: fila1073: K-471 commitado (bd7ac5f0), pg 396 de 397: a guarda K-236 (grants-api-colunas) barra dim_card_versao por ter coluna de pessoa; volta E2.18 para registrar a leitura parcial com as colunas explícitas. A segurança E2.2 vem depois, sobre o código final.
+- 2026-11-20 23:41: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-7.md ba9e157828998146e0f333081c2d50917c55e2bc54ff3fa1bef6eff695f815c8
