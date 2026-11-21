@@ -66,3 +66,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:09: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-1.md 997a640e6f9b41f71d1fe9f5853566764a5fa95200ee4c5ab9a83299dd2fd762
 - 2026-11-20 22:10: E1.11 volta 2 do plano do K-174 feita (o limite de 8,64e15 é necessário; S5 nos casos fixos e como teste do ramo de falha). Delta 2 E1.12. fila971: F13 mesclada na develop do front (!66, feff7b0).
 - 2026-11-20 22:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-5.md 5bd5838ce195aefa6e63a120d79790f7cb7cceda8b6a13b97a30fef331253fcd
+- 2026-11-20 22:12: E1.12 delta 2 aprovado: plano do K-174 aprovado (A2, A5 e A6 recomendados, cartão K-474). Plano e discovery com reviews: commit, docs:check e merge pela fila1080. Próximo: lotes do K-174 (QA lote 0; node-backend lotes 1 e 2).
