@@ -144,7 +144,9 @@ export function ProvedorPainelPreferencias({
           ? `${c.codigo} oculta.`
           : `${c.codigo} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
       setAnuncio(
-        `${resumo} Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.`,
+        prefs.marcadoresOcultas === 'esconder'
+          ? `${resumo} Fica assim nas próximas visitas. Use a faixa de métricas ocultas no topo do painel para voltar.`
+          : `${resumo} Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.`,
       )
       persistirId(id, true)
     }
@@ -160,6 +162,7 @@ export function ProvedorPainelPreferencias({
       painel,
       cartoes,
       ocultos,
+      marcadoresVisiveis: prefs.marcadoresOcultas !== 'esconder',
       visiveis: nucleo.filter((c) => !ocultos.has(c.id)).length,
       total,
       complementaresVisiveis: compl.filter((c) => !ocultos.has(c.id)).length,

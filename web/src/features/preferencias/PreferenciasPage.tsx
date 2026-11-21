@@ -79,6 +79,43 @@ function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
   )
 }
 
+/** Marcadores das métricas ocultas: mostrar (padrão) ou esconder; a faixa do topo do painel continua contando. */
+function MarcadoresOcultas() {
+  const { marcadoresOcultas, definirMarcadoresOcultas } = usePreferencias()
+  const opcoes = [
+    { valor: 'mostrar', rotulo: 'Mostrar' },
+    { valor: 'esconder', rotulo: 'Esconder' },
+  ] as const
+  return (
+    <fieldset
+      className="m-0 min-w-0 rounded-lg border border-borda bg-superficie p-4"
+      data-testid="opcao-marcadores-ocultas"
+    >
+      <legend className="px-1 text-lg font-bold">Marcadores de métricas ocultas</legend>
+      <p id="marcadores-ocultas-ajuda" className="text-sm text-texto-2">
+        Com "Esconder", o lugar de uma métrica oculta fica vazio nos painéis. A linha no topo do
+        painel continua dizendo quantas estão ocultas e deixa mostrá-las de novo.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-4">
+        {opcoes.map((o) => (
+          <label key={o.valor} className="alvo flex cursor-pointer items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="marcadores-ocultas"
+              value={o.valor}
+              className="size-4 accent-[var(--acento)]"
+              aria-describedby="marcadores-ocultas-ajuda"
+              checked={marcadoresOcultas === o.valor}
+              onChange={() => definirMarcadoresOcultas(o.valor)}
+            />
+            {o.rotulo}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
 function RestaurarPadrao({
   ocultos,
   gatilho,
@@ -195,6 +232,7 @@ export default function PreferenciasPage() {
           {ORDEM_NA_TELA.map((p) => (
             <GrupoPainel key={p} painel={p} />
           ))}
+          <MarcadoresOcultas />
           <div className="flex flex-wrap items-center gap-3">
             <RestaurarPadrao
               ocultos={codigosOcultos}

@@ -466,6 +466,9 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
 /** Métrica oculta pela pessoa vira um marcador no lugar (a consulta e os alertas seguem); fora de painel com preferências, sempre cartão. */
 export function CartaoMetrica(p: CartaoMetricaProps) {
   const oculto = !useCartaoVisivel(p.codigo.toLowerCase())
+  const marcadoresVisiveis = usePreferenciasPainel()?.marcadoresVisiveis !== false
+  // Marcadores escondidos nas Preferências: a métrica oculta some; a faixa do topo segue contando (K-445).
+  if (oculto && !marcadoresVisiveis) return null
   return oculto ? (
     <MarcadorOculto codigo={p.codigo} titulo={p.titulo} className={p.className} />
   ) : (

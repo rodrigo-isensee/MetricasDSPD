@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CHAVE_PREFERENCIAS, PREFERENCIAS_PADRAO } from '@metricas-dspd/contratos'
-import { LocalStoragePreferencias, ocultosValidos } from './fonte'
+import { CHAVE_MARCADORES, LocalStoragePreferencias, ocultosValidos } from './fonte'
 
 function armazenamentoFalso(inicial?: string) {
   const dados = new Map<string, string>(
@@ -92,5 +92,30 @@ describe('ocultosValidos', () => {
       'o9',
       'o2',
     ])
+  })
+})
+
+describe('marcadores de métricas ocultas (K-445)', () => {
+  it('sem valor, ilegível ou desconhecido: mostrar; esconder grava e lê de volta sem mexer no perfil', async () => {
+    const arm = armazenamentoFalso('{"versao":1,"paineis":{},"atualizadoEm":"x"}')
+    const f = new LocalStoragePreferencias(arm)
+    expect(await f.obterMarcadores()).toBe('mostrar')
+    arm.dados.set(CHAVE_MARCADORES, 'lixo')
+    expect(await f.obterMarcadores()).toBe('mostrar')
+    await f.salvarMarcadores('esconder')
+    expect(await f.obterMarcadores()).toBe('esconder')
+    expect(arm.dados.get(CHAVE_PREFERENCIAS)).toBe('{"versao":1,"paineis":{},"atualizadoEm":"x"}')
+    await f.salvarMarcadores('mostrar')
+    expect(await f.obterMarcadores()).toBe('mostrar')
+  })
+
+  it('armazenamento que falha na leitura vira mostrar', async () => {
+    const f = new LocalStoragePreferencias({
+      getItem: () => {
+        throw new Error('bloqueado')
+      },
+      setItem: () => undefined,
+    })
+    expect(await f.obterMarcadores()).toBe('mostrar')
   })
 })
