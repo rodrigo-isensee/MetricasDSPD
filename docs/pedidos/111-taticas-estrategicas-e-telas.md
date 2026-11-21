@@ -314,3 +314,4 @@ DECISÃO DO DONO (2026-11-20 16:11): G-3 (E4): o padrão 10 maiores + Outros val
 - 2026-11-20 19:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-22.md 154b458d5acee32e37ce4bec8921b4b357ca38118b8622e0f1f05663f8dad3c5
 - 2026-11-20 19:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-20.md f11d16e422ae741a3df65621600e0240d48f576129f13bfa6f72f7b1d1edacf8
 - 2026-11-20 19:57: fila1063: L6 commitado (7fc4729b). Review E1.28 e QA E1.29 disparados.
+- 2026-11-20 21:32: E1.29 QA do L6 aprovado em 7fc4729b (metricas 1557, contratos 242, mock 271, server 3029; 4 mutantes mortos). Espera o review E1.28.
