@@ -29,6 +29,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.8 (devops-engineer): K-472, o test:trava num job da CI.
 - E1.9 (software-architect): volta do plano do K-174, inteiros seguros no lote 2.
 - E1.10 (tech-lead): delta do review do plano do K-174 e review do discovery do K-274.
+- E1.11 (software-architect): volta 2 do plano do K-174, o limite de 8,64e15 não é equivalente.
+- E1.12 (tech-lead): delta 2 do review do plano do K-174.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -58,4 +60,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:03: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-3.md 699d3941922383e1d045b6942d8f23d2b09e6e66fafaebfd540f7bed38df108e
 - 2026-11-20 22:05: E1.9 volta do plano do K-174 feita (inteiros seguros, limites, guarda final, sorteios extremos, mutantes com dois equivalentes; função interna combinarParcelas testada contra BigInt, desenho novo); linhas 133 e 135 ficaram com referência antiga. E1.10 disparada.
 - 2026-11-20 22:05: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-4.md 2dee5e0370d645de8dbfe53ddfd30947bb553ccabf0dcdb201a3214b2ff6afe9
-- 2026-11-20 22:10: E2.4 K-459 aberta (pronto para fazer, sem depender do dono); worktree pela fila1079.
+- 2026-11-20 22:08: E2.4 K-459 aberta (pronto para fazer, sem depender do dono); worktree pela fila1079.
+- 2026-11-20 22:09: E1.10: discovery do K-274 aprovado (A1 e A2 recomendados); plano do K-174 com o A1 resolvido e A4 bloqueante novo (o limite de 8,64e15 não é mutante equivalente, sonda S5); A5 e A6 recomendados. Volta 2 E1.11.
+- 2026-11-20 22:09: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-4.md bfb398872abc322aaea7f96d3a9b8e04c6124d3fbd338b2afa592f274c00b3a3
+- 2026-11-20 22:09: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-1.md 997a640e6f9b41f71d1fe9f5853566764a5fa95200ee4c5ab9a83299dd2fd762
