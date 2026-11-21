@@ -204,6 +204,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.135 (qa-engineer): delta do QA do K-497.
 - E1.136 (ux-designer): delta da UX do K-497.
 - E1.137 (node-backend): K-461, uma lista só das métricas com origem real nos testes do F6.
+- E1.138 (tech-lead): review do K-461.
+- E1.139 (qa-engineer): QA do K-461.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -691,3 +693,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 17:55: E1.137 (K-461) lançada na worktree k461-lista-real (base dbee4e23, com o K-494). Cuidado do brief: derivar a lista esperada do próprio METRICAS_ORIGEM_REAL tiraria a guarda (o teste passaria a comparar o código com ele mesmo); o pedido é ter a lista esperada num lugar só.
 - 2026-11-21 17:55: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-21.md 28986f75c972fc9a9309987710cae7b09c44ef76aee472370347e3bafbb5f03a
 - 2026-11-21 17:58: E1.137 (K-461) feita sem commit: lista esperada escrita à mão só em server/tests/apoio/origem-real-esperada.ts, usada pelos três testes; nada derivado do mapa; mutante de tirar o O19 do mapa morto nos dois testes sem pg; 74 verdes, tsc e eslint limpos. Commit e push pedidos (fila1318); depois review e QA.
+- 2026-11-21 17:59: entrega conferida d46f5b268e9752a6bd7dc8d5c4618ad04ae35b6e
+- 2026-11-21 17:59: portões lançados: E1.138 K-461; E1.139 K-461.
+- 2026-11-21 18:00: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-60.md 1f519b531cfd17a0d2cc5d724bb802ab14296090e3bc2b009dc2ff5882312587
+- 2026-11-21 18:00: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-43.md 8e4801cec546577a9e85b433a890aee7572e6cbd65b58fc28cb63d1660ec2814
