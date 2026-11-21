@@ -154,6 +154,8 @@
 - E4.58 (qa-engineer): delta do QA do front no contrato 0.5.0.
 - E4.59 (ux-designer): delta da UX do front no contrato 0.5.0.
 - E4.60 (node-backend): K-468 com a develop, conflito no teste de paridade do web e o comentário dos hashes com a origem certa.
+- E4.61 (tech-lead): delta do review do merge da develop no K-468.
+- E4.62 (qa-engineer): delta do QA do merge da develop no K-468.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -532,3 +534,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 06:10: E1.48 segurança do L7 revalidada em ccccc991: fato_vinculo sem coluna de pessoa nem texto livre; GRANT da tabela inteira ao dspd_api correto pelo gerador (vira por coluna sozinho se entrar coluna de pessoa); dim_card_versao por coluna. Aguarda o QA.
 - 2026-11-21 06:12: E1.47 delta do QA do L7 aprovado em ccccc991 (metricas 1671, server 3079). Três portões verdes; lote do L7 pedido (fila1205), depois do K-482.
 - 2026-11-21 06:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-26.md 8938600e8f2d05a037ef1d741237789d287cd4b9ea72d2492b9ba8cf7dbbb53e
+- 2026-11-21 06:38: E4.60 conflito do K-468 com a develop resolvido sem commit (hashes da develop; comentário: extensões mudaram com o L6 e seguem o mock depois do K-482). Commit do merge pedido (fila1208).
+- 2026-11-21 06:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-39.md b014245bdffb37b7b4ee9bfacb86494ce5c8c10f8ec7036dc78a38479eaf268d
+- 2026-11-21 06:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-31.md 7473759827875759391287a1e7410cd287d739496d46a44f40c539ed5105bf91
+- 2026-11-21 06:43: merge da develop no K-468 em 1b05ef3b (mensagem padrão do git; a certa vai no MR). Deltas E4.61 e E4.62 lançados.
