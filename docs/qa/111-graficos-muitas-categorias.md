@@ -67,6 +67,15 @@ Bugs registrados em `docs/qa/bugs/`: nenhum (os achados bloqueantes são requisi
 - Mutante: tirar `+ plano.volumeFixas` de `totalFrase` em `Barras.tsx` derrubou 1 teste (barras-ajustes, "fica depois de Outros no gráfico, fora de Outros, mesmo sendo a maior"). Morto; arquivo restaurado, árvore limpa.
 - A3 (O14) sai desta branch: o O14 passa a ser por Origem da demanda, 6 categorias, na etapa E4.22, por decisão do dono de 19/11 20:45; não conta como bloqueante aqui.
 
+## Revalidação (head c5f5e3c, delta desde 9b16779)
+
+- Diff 9b16779..c5f5e3c: `git diff --stat -- web/src/components/charts` vazio; o código dos gráficos não mudou depois da aprovação. Mudou o que veio da develop no merge, a medição de tamanho (`web/scripts/size.mjs`, `size.test.mjs`, `e2e/scripts/tamanho-bundle.mjs`), a emenda `docs/adr/0003-emenda-111-f8-graficos.md` e documentos.
+- vitest `src/components/charts` e `src/features`, 2 workers: 111 arquivos, 1.754 testes, verdes.
+- `node --test scripts/size.test.mjs`: 8 testes verdes (F8a e F8b falham cada um sozinho acima do teto; parte sem chunk falha). Build com `size.mjs`: F6 192,94 KB (< 200), F8a 127,33 KB (< 130), F8b 8,44 KB (< 10), F11 132,77 KB (< 150); gate `node e2e/scripts/tamanho-bundle.mjs`: rc 0, mesmos F8a e F8b.
+- E2E chromium, 1 worker, `E2E_PORTA=4397 E2E_SEM_ALT=1`, `complementares`, `sustentacao-no-operacional`, `sustentacao-no-operacional-qa` e os 3 specs do apontamento: 181 de 181 verdes (as 4 falhas de alvo de toque a 375 px do parecer anterior passaram, vindo da develop).
+- Achados: A2 e A4 seguem abertos como recomendado (código e teste de componente não mudaram); A3 segue fora desta branch (E4.22). Nenhum bloqueante novo. Sem mutante novo: o código dos gráficos é o mesmo, e os mutantes dos deltas E4.16 e E4.26 continuam valendo. Sem PR ainda; o `bateria` do CI do PR cobre a suíte inteira.
+- Resultado: aprovado, sem bug novo. O `commit:` do frontmatter segue 7d881b4 (parecer não commitado nesta rodada, por ordem do brief).
+
 ## Achados
 
 - A2 (recomendado) web/src/components/charts/Barras.tsx:259 · CA-9 pede, acima de 720 px, rolagem vertical interna rotulada; o código só limita a altura a 720 e pula rótulos. Hoje nenhum domínio fechado passa de 12 linhas, então não há tela afetada; fica como cartão.

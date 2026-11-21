@@ -3,10 +3,10 @@ tipo: review
 contrato: 1
 pedido: 111-taticas-estrategicas-e-telas
 branch: fix/111-graficos-muitas-categorias
-commit: 36528a87f424c140e330f7606df8c6ae0ad54078
+commit: c5f5e3cb5c5ab40d80dd8dc5e661a9b15f50dd7f
 parecer: aprovado
 revisor: tech-lead
-data: 2026-11-20
+data: 2026-11-21
 ---
 
 # Code review: gráficos de barras com muitas categorias e frase do S12 (111, E4.9)
@@ -50,12 +50,31 @@ Lido só `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.
 Lido `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.md`: intervalo `7d881b4..36528a8`. O merge `d99bf0f` traz `22963b5`, que está em `gitlab-front/develop` (o aviso da ferramenta vem de ela olhar `origin`), sem resolução de conflito (`git show --cc` vazio) e sem tocar `charts/` nem `apontamento/textos.ts`; os outros arquivos do domínio vêm da `develop`. Revisado só `36528a8` (`test(web): fecha a cobertura de 100% dos gráficos de barras`). Nada rodado (sem `pnpm`, por ordem do brief); sem MR, sem CI do head para citar: a suíte completa, e2e incluso, fica para o CI do MR.
 
 Nenhuma remoção muda o que a tela mostra:
+
 - **Rótulo do eixo (Barras.tsx:157).** `payload?.value ?? ''` virou padrão `payload = { value: '' }`: igual sem payload; com payload, o recharts sempre passa o `value` da categoria (string).
 - **Margem do valor (Barras.tsx:335).** Passou de `cfg[0]` para o maior entre todas as séries; só vale com `mostraValor`, que exige `unico` (`cfg.length === 1`): mesma conta.
 - **`formatter` do `LabelList` (Barras.tsx:531).** Sai o `typeof v === 'number'`. Valor nulo não chega ao formatter: o `Label` do recharts 3.11 devolve `null` para valor `isNullish` antes de formatar (`Label.js:327`); valor número passa igual. Sem rede própria: A6.
 - **`substantivo` (Barras.tsx:323).** `agrupar?.substantivo ?? ''` uma vez; a frase só existe com `plano`, que só existe com `agrupar`. Mesmo texto.
 - **Singular de Demais (textos.ts:357).** `corte.demais` só não é vazio com 13 ou mais projetos (`agruparMaiores.ts:48`), logo `n >= 3`: o singular nunca aparecia (G-1).
 - **Testes novos.** Tooltip de Outros com a nota e barra comum sem nota, formato da série em linha e o fallback, `TooltipTema` com e sem nota, ordem com categoria sem valor até 12, e as bordas de `planejar` no percentual (contagem ausente conta zero, volume zero dá nulo e não 0/0, série não medida fica nula). O caso do E7 com `porNatureza = []` mantém o sistema na tabela. Afirmam valores, não só passam pelas linhas.
+
+## Revalidação (E4.91): merge da develop e limite dividido
+
+Lido `forge-check parecer delta docs/reviews/111-graficos-muitas-categorias.md`: intervalo `36528a8..c5f5e3c` (o `9b16779` da última aprovação só soma o parecer). Commits da branch no intervalo: `fc6b5a6` (emenda do ADR 0003), o merge `acd0770` de `gitlab-front/develop` (`3c98118`), `5bbc1a1` (size.mjs e testes), `953008e` (gate e2e), `db36153`, `434eb89` e `c5f5e3c` (só documentos). O aviso da ferramenta sobre `3c98118` vem de ela olhar `origin`: o commit está em `gitlab-front/develop`. `git diff 9b16779 c5f5e3c -- web/src/components/charts` vazio: o código dos gráficos não mudou.
+
+- **Merge não perdeu nada.** Base do merge `22963b5`. Dos 36 arquivos que a branch mudou e dos 164 da develop, os de um lado só ficaram iguais ao lado que os mudou (nenhum diferente); nenhum arquivo fora dos dois lados mudou. Três de código mudaram nos dois lados e fundiram sem conflito (`estrategicas.tsx`, `estrategicas.test.tsx`, `ramos.test.tsx`): as linhas trocadas de cada lado aparecem iguais no resultado contra o outro pai, e `git show --cc acd0770 -- web/ e2e/` é vazio. O único conflito, `docs/qa/110-e2e-develop-vermelho.md`, ficou igual ao da develop (parecer de outro pedido; a branch só tinha posto o frontmatter que a develop também tem).
+- **Medição dividida segue a emenda.** `size.mjs` e `tamanho-bundle.mjs` aplicam a tabela da Decisão ao pé da letra: `graficos-*` em F8a (< 130), `charts-*` em F8b (< 10), soma só informativa, parte sem chunk falha, nada compensa entre as partes. Os dois scripts imprimem os mesmos números.
+- **Falha quando uma parte passa.** `size.test.mjs` cobre F8a acima com F8b folgado, F8b acima com F8a folgado e cada parte sem chunk; tirar qualquer termo das duas guardas (`!temX ||` ou `gX >= limite`) derruba um desses testes (lido). O gate não tem teste: sondas em `dist` falso, abaixo.
+- **Emenda coerente com Q-19 = A.** Estado aceita, DECISÃO DO DONO de 2026-11-21 19:45 citada com a pergunta, os tetos 130 e 10 e a soma até 140 iguais à pergunta e ao pedido (linha 242); critério de reversão e "Por que o existente não basta" presentes. A linha 17 e a leitura de 20/11 ficam como registro (histórico E4.90). Falta a leitura nova na tabela: A8.
+- **Rodado.** `vitest run src/components/charts --maxWorkers=2`: 7 arquivos, 81 testes, verde. `pnpm run build` rc 0; `node scripts/size.mjs` rc 0 com F8a 127.33 KB ok, F8b 8.44 KB ok, total 135.77 KB, F6 192.94 KB ok; `node --test scripts/size.test.mjs` 8 de 8; `node e2e/scripts/tamanho-bundle.mjs` com os mesmos F8a e F8b, ok. `forge-check docs` rc 0 na worktree. A branch está no remoto com o head `c5f5e3c` (ref local `gitlab-front/`); sem MR lido, sem CI do head para citar: a suíte completa, e2e incluso, fica para o CI do MR.
+
+## Sondas
+
+- S1 · gate com `graficos-*` 20 KB e `charts-*` 2 KB · espera: rc 0 · obtido: F8a ok, F8b ok, rc 0
+- S2 · gate com `graficos-*` 140 KB e `charts-*` 2 KB · espera: rc 1, só F8a fora · obtido: F8a FORA (bloqueia), F8b ok, rc 1
+- S3 · gate com `graficos-*` 20 KB e `charts-*` 12 KB · espera: rc 1, só F8b fora · obtido: F8b FORA (bloqueia), rc 1
+- S4 · gate sem `charts-*` · espera: rc 1 com a frase do chunk vazio · obtido: F8b FORA, "nenhum chunk charts-* no build", rc 1
+- S5 · gate sem `graficos-*` · espera: rc 1 com a frase do chunk vazio · obtido: F8a FORA, "nenhum chunk graficos-* no build", rc 1
 
 ## Achados
 
@@ -65,3 +84,5 @@ Nenhuma remoção muda o que a tela mostra:
 - A4 (recomendado) web/src/features/complementares/operacionais.tsx:168 · No O19, `ordenarMotivos` põe "Não classificado" por último (MotivoBloqueio.tsx:25). O `Barras` reordena por volume, então o gráfico e a tabela do cartão ficam em ordens diferentes e, com 13+, o motivo pode entrar em Outros. A spec não trata esse caso: vira pergunta à UX ou ao dono, sem inferir.
 - A5 (bloqueante) web/src/components/charts/Barras.tsx:325 · O total da frase ignora `plano.fixas`: no O19 com 13+ motivos e Não classificado, a frase diz "955 de 1.222" e 78% (caso de barras-ajustes.test.tsx:99, NC = 500), e a linha Total da tabela soma 1.722. G-1 pede total preservado: somar as fixas e afirmar o total nesse teste.
 - A6 (recomendado) web/src/components/charts/barras-cobertura.test.tsx:135 · Sem o `typeof` no formatter (Barras.tsx:531), o nulo só não vira "0" porque o recharts pula valor nulo antes de formatar. O teste da categoria sem valor não afirma a ausência do rótulo "0" nem lê a tabela que o nome promete; afirmar os dois.
+- A7 (recomendado) e2e/scripts/tamanho-bundle.mjs:127 · As guardas F8a e F8b do gate (limite e chunk vazio) não têm teste automático; só as sondas S1 a S5 deste review as provam. Um teste node:test com dist falso, como o size.test.mjs, faz a regressão derrubar a suíte.
+- A8 (recomendado) docs/adr/0003-emenda-111-f8-graficos.md:103 · A emenda manda pôr a primeira leitura das duas partes na tabela Leituras; ela só tem a de 20/11. Falta a linha de 2026-11-21 (head c5f5e3c: F8a 127,33 KB, F8b 8,44 KB, manter).
