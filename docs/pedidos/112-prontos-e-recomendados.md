@@ -72,6 +72,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.51 (tech-lead): delta do review do K-480 no front.
 - E2.52 (qa-engineer): delta do QA do K-480 no front.
 - E2.53 (ux-designer): delta da UX do K-480 no front.
+- E2.54 (react-frontend): K-456 e K-448, testes das Preferências e anúncio do Ocultar.
+- E2.55 (react-frontend): K-450 e K-455, recomendados da F7b e da F13 no painel.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -116,6 +118,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.55 (qa-engineer): QA do K-489.
 - E1.56 (software-architect): K-486, a natureza do projeto no plano de métricas complementares como o E4 faz desde o L5.
 - E1.57 (tech-lead): review do K-486.
+- E1.58 (node-backend): K-449, apontamento sem nome de pessoa na rede indefinida e faixa de IP estrita.
+- E1.59 (qa-engineer): K-454, RESP-01 com um teste por rota.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -362,3 +366,7 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:28: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-31.md fc947e66df551f701859f699fb62dd0549c1fefd3c2c79b869e6b004e9651fcc
 - 2026-11-21 07:31: E1.57 review do K-486 aprovado em f680386e; A1 recomendado (o plano diz que o E4 já é dado real, mas ele fica fora de METRICAS_ORIGEM_REAL até a parte do back do K-469) vai ao cartão K-494, que é o passo do back do K-469 (pôr o E4 no mapa real depois do front publicado). Lote pedido (fila1225).
 DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → os 24 cartões [Forge] já estavam em Pronto desde 06:55; também foram para Pronto os 2 cartões [fábrica] (K-395 e K-390), que são sugestões ao Forge · atributos: confere=seguro; forge=0.47.12
+- 2026-11-21 07:35: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-12.md 45ad704e63ce47e568d5c3e7f65c5075acf4ab2b26a1fec088cd69875d3ab217
+- 2026-11-21 07:36: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-13.md 5bda41bb4298132e9ba56a6b116a5484671daf3647565fcbca18ad64e4b3780c
+- 2026-11-21 07:36: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-13.md 91d95a9ef35bcec219650e8cc370ff85f1ec0494b39abda16a2875d1ca226323
+- 2026-11-21 07:36: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-25.md 21ad93e92616005476f3af53d8ae6e11072e9d0e604915a8756e395651382e31
