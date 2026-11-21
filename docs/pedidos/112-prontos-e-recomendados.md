@@ -85,6 +85,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.64 (qa-engineer): delta do QA do K-450.
 - E2.65 (ux-designer): delta da UX do K-450.
 - E2.66 (qa-engineer): K-495, PainelPage.ir espera por estado.
+- E2.67 (tech-lead): review do K-495.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -421,3 +422,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:05: E2.64 delta do QA do K-450 aprovado em 35dd96b5 (3 mutantes mortos; spec de contraste 3 de 3). Três portões verdes; lote do front pedido (fila1251).
 - 2026-11-21 09:11: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-30.md 82b66af48a74b967838699cdb302bdb34e3cc9f9010054bd868be2572fa91e19
 - 2026-11-21 09:13: K-489 integrado na develop do front (MR !85). Em Pronto.
+- 2026-11-21 09:14: E2.66 (K-495) commitada (2c02490 (outro repositório)): ir() espera h1 e o fim do aguardando-coleta com o teto nomeado TETO_PAINEL_PRONTO_MS (30 s) e mensagem de falha; esperarPronto usa a mesma constante; b3-sust-ei-vg 20 e complementares 32 verdes. Push pedido (fila1255).
+- 2026-11-21 09:15: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-37.md 601041f08b0be9264f08a903d48ef67b8647b671459ac12829dfccc562763373
