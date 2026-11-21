@@ -133,6 +133,10 @@
 - E4.41 (tech-lead): delta do review do K-468.
 - E4.42 (react-frontend): front no contrato 0.5.0, L3 e O14 por Origem (E4.22), na branch do K-469.
 - E4.43 (qa-engineer): delta do QA do K-468 no head da volta.
+- E4.44 (tech-lead): review do front no contrato 0.5.0 com o K-469.
+- E4.45 (qa-engineer): QA do front no contrato 0.5.0 com o K-469.
+- E4.46 (security-engineer): revisão de segurança do lock (0.5.0).
+- E4.47 (ux-designer): revisão de UX do front no contrato 0.5.0 com o K-469.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -464,3 +468,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 04:44: K-445 no ar na homolog do front (pipeline 192533, homolog e3520ceb).
 - 2026-11-21 05:13: lote do L6: pg e e2e verdes; pronto do server com 3 falhas de tempo sob carga (load 15 a 29, agentes com cobertura); repetir com a máquina livre (fila1181); não mesclado.
 - 2026-11-21 05:22: E4.42 commitada pelo react-frontend (a00979a (outro repositório)): L3 no front (referenciaP85 única, E9 sem seletor, EI_FL3 em segmento único) e O14 por porOrigem; tsc limpo, cobertura 100% com 4 workers (2125 testes); ET-06 do e2e reescrito, sem rodar. Fora do recorte, por efeito da 0.5.0: CartaoEI.tsx e testes de espera-invisivel, coleta/origem e paridade do mock. Textos antigos do O14 em notas.ts:94 e catalogo-metricas.ts:424 nos dois webs viram o cartão K-488. Push pedido (fila1182); depois review, QA e UX.
+- 2026-11-21 05:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-34.md 119bb73c66a64f5c8ee2c68a941f71cc3c7d3d3e72e36b7b4589dbdc1ec61d70
+- 2026-11-21 05:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-26.md ea8189203cad33f04f14a7c4bad34401722ebac06a26f46ecf07a2cc0cd599b8
+- 2026-11-21 05:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-security-engineer-2.md e32a51f3c658145506d36b8f0ba28a26434f54ff6957677e91c1f0795e9c0ed5
+- 2026-11-21 05:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-8.md df9ac8b15af6e71855eb08a57d4a9a68c1efb60ab854acd958a0ba13ddd36aa7
