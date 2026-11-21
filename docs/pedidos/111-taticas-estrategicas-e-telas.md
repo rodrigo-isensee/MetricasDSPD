@@ -51,6 +51,7 @@
 - E1.37 (node-backend): L4, a data da versão de critério do T12 passa para o dia do merge (21/11).
 - E1.38 (react-frontend): os 2 e2e que ficaram atrás do L1 a L3 (EST-02 e SIS-CONS-03).
 - E1.39 (tech-lead): review dos 2 e2e ajustados ao segmento único do L3.
+- E1.40 (qa-engineer): QA dos 2 e2e ajustados ao segmento único do L3.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -385,3 +386,6 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 00:21: forge-check bloqueou (0.47.10 atrás do repositório); o assistente atualizou o Forge para 0.47.12 pela regra do dono e recarregou os plugins (branch forge/upgrade-0.47.12 só local, com o pre-push.local religado num commit à parte: decisão do tech-lead). E1.38 disparada.
 - 2026-11-21 00:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-28.md 2b754bd2128f22cf3f9d082ad79ec7284fe9c57061207e2394043542d4f0d754
 - 2026-11-21 00:46: fila1098: K-459 MESCLADO na develop do front (!70, 175 e2e verdes). fila1121: E1.38 commitada (f06714fe); review E1.39 disparado; o assistente roda os 2 specs.
+- 2026-11-21 00:48: E1.39 review dos 2 e2e aprovado em f06714fe (nada afrouxado; EST-02 com N menor que 20, sem abas e sem percentil; SIS-CONS-03 com ramo do FL3); A1 e A2 recomendados, cartão K-480. QA E1.40 disparado.
+- 2026-11-21 00:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-23.md 16ced6abf4cc7b2060efe26acd83818ec1bb2f9a3cf2acfecfb0b150a65ff4c7
+- 2026-11-21 00:48: QA E1.40 dos e2e do L3 disparado. fila1113: K-471 pg 398/398; lote pela fila1123. fila1122: pareceres do K-476 commitados; o K-476 roda na frente dos gráficos (que esperam a Q-19).
