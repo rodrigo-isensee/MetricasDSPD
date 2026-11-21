@@ -548,3 +548,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 07:17: E1.49 feita sem commit: cobertura do server em 100% (3 lacunas: lerVinculos sem chamada, ramo T13 real, card sem quadro no projetor), só testes; 3082 testes. Commit pedido (fila1216).
 - 2026-11-21 07:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-40.md 1fc1aa6caa31f74ef5ae67c9eeafce8697dfd5436d563b82516cedc6ca73048f
 - 2026-11-21 07:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-32.md 167784fe947659b3440fb4401217b49f7e9bca91e1660f28c033c852508edb50
+- 2026-11-21 07:21: E1.50 delta do review dos testes do L7 aprovado em 237be385 (A1 e A4 fechados; A8 recomendado novo vai ao K-473). Aguarda o QA.

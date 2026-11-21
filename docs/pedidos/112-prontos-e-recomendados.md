@@ -68,6 +68,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.47 (tech-lead): review do K-480 no front.
 - E2.48 (qa-engineer): QA do K-480 no front.
 - E2.49 (ux-designer): revisão de UX do K-480 no front.
+- E2.50 (react-frontend): volta única do K-480 no front (frase no e2e do K-466, selo sem o código nu, caso atenção).
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -106,6 +107,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.40 (tech-lead): delta do review do K-482.
 - E1.41 (qa-engineer): delta do QA do K-482.
 - E1.42 (node-backend): K-491, teste que pega hash do mock velho em web e e2e, e o comentário do e2e tático.
+- E1.52 (devops-engineer): K-489, testes de ordem de pré-release no checar-pacotes do front.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -329,3 +331,6 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:19: E2.49 UX do K-480 no front: A1 a A3 do K-466 confirmados; A1 bloqueante novo (o e2e de tests-api do K-466 guarda a frase antiga do motivo e vai falhar quando rodar com a API); A2 recomendado (selo com o código S1 nu). Volta única depois de review e QA.
 - 2026-11-21 07:19: E2.47 review do K-480 no front aprovado em 646ddccd (outro repositório); A1 recomendado (falta o caso atencao com o S1 sem dado) entra na volta. Aguarda o QA.
 - 2026-11-21 07:21: K-484 integrado na develop do front (MR !82). K-489 liberado (worktree pedida, fila1217).
+- 2026-11-21 07:21: E2.48 QA do K-480 no front aprovado em 646ddccd (outro repositório) (323 testes; 2 mutantes mortos). Volta única E2.50 com o A1 bloqueante e o A2 da UX e o A1 do review.
+- 2026-11-21 07:21: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-11.md 0089d64cbf20cf0545a15412da854a1fd4cf67667d410c58b453facbdfb19a2e
+- 2026-11-21 07:22: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-6.md e719c29dc87a25542c7e22120abad750562fa0d6a707bdd9d05363088e720419
