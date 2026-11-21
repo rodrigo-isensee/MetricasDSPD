@@ -167,3 +167,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 03:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-14.md a2fcb608562e1499e568aa9a034901517c9e23b44bce2c586e7f1925b5ae34b2
 - 2026-11-21 03:32: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-10.md 2de3bd6323c9bd708b8521295eeb0917c549514e4661e1c20b15bcd79dba771a
 - 2026-11-21 03:32: fila1147: K-470 commitado (7b35d632); review E2.25 e QA E2.26 disparados.
+- 2026-11-21 03:33: E2.26 QA do K-470 aprovado em 7b35d632 (2 mutantes mortos). A1 recomendado: rodando só a pasta businessmap, 15 testes de marcação de critério datado (mudancasCriterio vazio) caíram fora do diff; o pronto do L5 na develop passou com 100%, então o lote do K-470 confirma (se caírem lá, cartão).
