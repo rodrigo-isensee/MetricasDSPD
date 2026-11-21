@@ -73,3 +73,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:13: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-4.md aa9b98acdc2530f51182bc0eddf714588a654582407db2701ea4e9236b92e384
 - 2026-11-20 22:14: fila1080: plano e discovery commitados (2b85560e). fila1081: worktree k174-lote1. E1.13 lote 1 do K-174 disparado.
 - 2026-11-20 22:15: E1.13 lote 1 do K-174 feito sem commit: exigirSchemasResultado antes do gerarBaseMock; teste com espião (mutante derruba); caso de 631 ms para 19 ms (um processo); 111 testes. Commit pela fila1083; review E1.14 e QA E1.15.
+- 2026-11-20 22:16: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-6.md 8f2762db5b92017d86a2bcfc1f0a85d0b5c04ee7f45154da2bd81f96a986bf72
+- 2026-11-20 22:16: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-2.md 009fb6063fb1247b03ed368f7f21be4eb33abf5f0d015e1f47bec9c7ed5fb0b7
+- 2026-11-20 22:17: fila1084: lote 1 do K-174 commitado (30742d71); .vitest fora do .gitignore, cartão K-475. Review E1.14 e QA E1.15 disparados.
