@@ -144,6 +144,9 @@
 - E4.51 (qa-engineer): QA do K-488 no web do back.
 - E4.52 (ux-designer): revisão de UX do K-488 no web do back.
 - E4.53 (react-frontend): volta única de texto do K-488 no web do back.
+- E4.54 (tech-lead): delta do review do K-488.
+- E4.55 (qa-engineer): delta do QA do K-488.
+- E4.56 (ux-designer): delta da UX do K-488.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -500,3 +503,6 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:48: E4.51 QA do K-488 aprovado em f5de3a16 (396 testes; mutante do aviso morre; arquivo restaurado, worktree limpa). Os três portões aprovaram com recomendados de texto visíveis ao usuário; volta única E4.53 com eles antes do lote, para os dois webs saírem com o mesmo texto.
 - 2026-11-21 05:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-33.md c669f66b086ff5ff5d1257b48574cf56596347854a5d8c4f6fb8b8f3b5818752
 - 2026-11-21 05:51: E4.53 volta de texto do K-488 feita sem commit (397 testes). Pelo código (o14.ts), semCampo conta itens entregues ou criados no período: o aviso e o cuidado ficam em demandas (a proposta de UX de trocar por entregas não vale); só o comoSeCalcula fala em entregues. A redação final vai igual para o front no cartão K-490. Commit pedido (fila1193); depois deltas de review, QA e UX.
+- 2026-11-21 05:54: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-36.md 0aa7bda8f3eae3e2fc162ae8f3fa8e12ae28ae0215b5843491c0113779eb3a51
+- 2026-11-21 05:54: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-28.md e34c1c5cf1fac9c76ef8ca426c8edc7403e365c4a8d6c8fd040768ecab4170f2
+- 2026-11-21 05:54: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-10.md 6dca73024b29d6b616ae5645bea9c1910783873dbbbd5bd83a1a697fd7d15712
