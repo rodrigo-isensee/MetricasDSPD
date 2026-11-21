@@ -102,6 +102,7 @@
 - E4.26 (qa-engineer): delta do QA dos gráficos, o total com a categoria fixa e a suíte de features.
 - E4.27 (qa-engineer): fechar o parecer de QA dos gráficos e o frontmatter de dois pareceres.
 - E4.28 (react-frontend): gráficos, fechar a cobertura de 100% do web que o lote acusou.
+- E4.29 (tech-lead): delta do review dos gráficos, a cobertura de 100%.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -340,3 +341,5 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 21:47: E1.34 segurança do L7 aprovada em efc87564, sem achado (sem coluna de pessoa; GRANT por nome ancorado; allow-list intacta; SQL parametrizado; nunca sobrescreve histórico); depende do pg verde no lote. Observação ao arquiteto: DELETE do coletor em fato_vinculo sem uso (defesa em profundidade, igual ao fato_bloqueio). Esperam o review E1.32 e o QA E1.33.
 - 2026-11-20 21:51: E1.33 QA do L7 aprovado em efc87564 (metricas 1548, mock 271, server 3037; mutante de anterior_a_coleta morto; projetor-vinculo.pg fica para o pg do assistente). Espera o review E1.32.
 - 2026-11-20 21:52: E1.32 review do L7 aprovado em efc87564 (13 de 16 mutantes caem; 2 guardas sem teste); A1 a A5 recomendados viram o cartão K-473; A6 teto excedido (232 linhas) registrado no MR; A7 data da versão. L7 aprovado nos três portões: pareceres e lote pela fila1077.
+- 2026-11-20 22:41: E4.28 feita (36528a8): cobertura do web 100% nos quatro eixos; testes novos e código morto removido; 6 testes de outras telas falharam na suíte completa com a máquina carregada (fora do diff). Push pela fila1093; delta do review E4.29 antes do lote.
+- 2026-11-20 22:41: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-25.md 9970e4a5eb9525322d6aee4ade06c0d99fca110b5673b847aba77ebbec528f42
