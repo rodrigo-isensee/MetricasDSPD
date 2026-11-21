@@ -250,3 +250,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:50: E2.34 volta do K-466 feita (f35dd02 (outro repositório); M8 cai; FRASE_DO_MOTIVO em Map; FL2 e SUST no formato real; 322 testes). Push pedido (fila1175); depois delta do QA (com a cobertura) e do review.
 - 2026-11-21 04:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-16.md efa5c2161e5c2b6e47ea21a4aa80700c4b7e8c6bd541c1951f302ff6edc7ed21
 - 2026-11-21 04:51: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-22.md 43f1db446a513c94d7f79466b0daadd176201471e1d7be6a6e232e8b19461b6f
+- 2026-11-21 04:53: E2.36 delta do review do K-466 aprovado em f35dd02c (outro repositório). Aguarda o delta do QA. Recorrente nos relatórios: forge-check docs dá rc=1 por pareceres antigos no back e no front; vira o cartão K-487.
+- 2026-11-21 04:53: K-470 (recomendados do L5) integrado na develop (MR !113, develop d4339d38; pronto verde). Entra na próxima promoção do back.
