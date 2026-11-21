@@ -71,6 +71,7 @@
 - E2.22 (tech-lead): delta do review do K-463.
 - E2.23 (qa-engineer): delta do QA do K-463.
 - E2.24 (ux-designer): delta da revisão de UX do K-463.
+- E2.25 (react-frontend): F5, fechar a cobertura de 100% do web que o lote acusou.
 - E3.1 (node-backend): K-447, cobertura de tools/docs-contratos de volta a 100% (1 ramo, 1 linha e 1 statement descobertos na integração).
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
@@ -355,3 +356,6 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-17.md 5abd42ffd21bb0600c01fe196aed7004dd6f63e39fef0604139466a153ecd540
 - 2026-11-20 23:20: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-26.md 4875a0ca2ef1f5bf23f2eb2c589f03d51ecec645e2c184c163361782d881efef
 - 2026-11-20 23:20: fila1107: merge da develop concluído no O14 (df4f8231); lote quando a máquina estiver livre; delta do review E4.31 disparado. fila1061 e fila1065: L4, L5 e L6 esperam a E1.35 (conflitos do L4 com a develop).
+- 2026-11-20 23:21: fila992: lote da F5 com e2e 60 verdes, pronto caído só na cobertura do web (instruções 99,95%, ramos 99,93%). Não mesclado. E2.25.
+- 2026-11-20 23:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-23.md 87236865d589a9d4e6fdca9c937bdf88a4be457a788f0c71032810d2f1f9269b
+- 2026-11-20 23:22: E4.31 delta do review do merge do O14 aprovado em df4f8231 (58 ids iguais a METRICAS_ORIGEM_REAL; sem achado novo). OK pela fila1108: lote, merge, promoção, publicação e pacotes 0.5.0. E2.25 F5 cobertura disparada.
