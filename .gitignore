@@ -37,3 +37,6 @@ consultas-098-099-*.txt
 
 # Pacotes gerados por empacotamento
 *.tgz
+
+# Cache do vitest, gravado dentro de cada pacote
+.vitest/
