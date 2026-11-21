@@ -32,6 +32,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.11 (software-architect): volta 2 do plano do K-174, o limite de 8,64e15 não é equivalente.
 - E1.12 (tech-lead): delta 2 do review do plano do K-174.
 - E1.13 (node-backend): K-174, lote 1 do plano (conferir os schemas antes de gerar a base).
+- E1.14 (tech-lead): review do lote 1 do K-174.
+- E1.15 (qa-engineer): QA do lote 1 do K-174, com a medida do caso.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -70,3 +72,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:12: E1.12 delta 2 aprovado: plano do K-174 aprovado (A2, A5 e A6 recomendados, cartão K-474). Plano e discovery com reviews: commit, docs:check e merge pela fila1080. Próximo: lotes do K-174 (QA lote 0; node-backend lotes 1 e 2).
 - 2026-11-20 22:13: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-4.md aa9b98acdc2530f51182bc0eddf714588a654582407db2701ea4e9236b92e384
 - 2026-11-20 22:14: fila1080: plano e discovery commitados (2b85560e). fila1081: worktree k174-lote1. E1.13 lote 1 do K-174 disparado.
+- 2026-11-20 22:15: E1.13 lote 1 do K-174 feito sem commit: exigirSchemasResultado antes do gerarBaseMock; teste com espião (mutante derruba); caso de 631 ms para 19 ms (um processo); 111 testes. Commit pela fila1083; review E1.14 e QA E1.15.
