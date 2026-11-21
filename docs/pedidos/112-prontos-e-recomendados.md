@@ -474,3 +474,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:18: E1.80 (K-453) lançada na worktree k453-testes-web (local, sem push).
 - 2026-11-21 10:18: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-15.md 054d462013d8057e067b2d34cb927e9a335fa85c7745cebf52581c4ca2503121
 - 2026-11-21 10:20: E1.80 (K-453) feita sem commit, só testes: origem.test.tsx confere o texto de MOTIVO_ALVOS_NAO_CARREGADOS (mutante do motivo morre); gerar.test.ts com três asserções de presença na Visão geral real (mutante de exportação sem blocos morre) e o nome do caso corrigido para sem a fonte real definida; 28 verdes, tsc e eslint limpos. Commit local pedido (fila1272).
+- 2026-11-21 10:21: entrega conferida 340a07587f7f7a1e8583f71a94bd4a6cbbd46536
