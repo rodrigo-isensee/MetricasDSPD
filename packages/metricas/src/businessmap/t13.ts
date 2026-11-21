@@ -27,15 +27,17 @@ const GRANULARIDADES_T13 = ['story', 'frente'] as const satisfies readonly Granu
 type Situacao = 'dependeu' | 'nao-dependeu' | 'sem-dado'
 
 /**
- * Situação de um card entregue frente aos vínculos (D-14' = A, R-4 = sim, CA-40, CA-21): "dependeu" se algum vínculo
+ * Situação de um card entregue frente aos vínculos (D-14' = A, R-4 = sim, CA-40, CA-21, Q-12): "dependeu" se algum vínculo
  * `predecessor` com card de outro quadro esteve vigente em algum momento antes da conclusão, inclusive o removido antes
- * da entrega (por isso `removido_em` não entra na conta: o que importa é que o vínculo existiu antes). Vínculo com quadro
- * desconhecido e nenhum conhecido que dependa dá "sem dado", nunca "não dependeu".
+ * da entrega (por isso `removido_em` não entra na conta: o que importa é que o vínculo existiu antes). O vínculo que já
+ * estava na primeira coleta do card (`anterior_a_coleta`, Q-12 de 2026-11-20) conta para qualquer entrega, mesmo anterior
+ * a ela; o visto depois só conta a partir do dia em que foi visto. O removido antes da primeira coleta nunca chegou à
+ * base e é invisível. Vínculo com quadro desconhecido e nenhum conhecido que dependa dá "sem dado", nunca "não dependeu".
  */
 function situacaoDe(vinculos: readonly VinculoPredecessor[], concluidoEm: number): Situacao {
   let desconhecido = false
   for (const v of vinculos) {
-    if (v.criado_em > concluidoEm) continue
+    if (!v.anterior_a_coleta && v.criado_em > concluidoEm) continue
     if (v.outro_quadro === true) return 'dependeu'
     if (v.outro_quadro === null) desconhecido = true
   }

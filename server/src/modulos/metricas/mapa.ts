@@ -1,12 +1,14 @@
 import { MOTIVO_NAO_CLASSIFICADO, MOTIVOS_BLOQUEIO, NIVEIS_PRIORIDADE_BM, ORIGENS_DEMANDA, ORIGENS_DEMANDA_CAMPO49, TIPOS_CARD, type NivelPrioridadeBM, type OrigemDemanda, type OrigemDemandaCampo49, type VersaoCriterio } from '@metricas-dspd/contratos';
 import { CALENDARIO_PADRAO, dataIso, diaDeIso, fimDoExpediente, type Calendario } from '@metricas-dspd/metricas/core';
 import type { BaseAC, Chamado, EtapaChamado, ExtensaoAC, UnidadeExibicao, UnidadePrazo } from '@metricas-dspd/metricas/acelerato';
-import type {
-  BaseBM, ConfigBM, DatasProjeto, ExtensaoBM, DimCard, DimColuna, FatoBloqueio, FatoTransicao, FichaResultado, VersaoPrazo,
+import {
+  EXTENSAO_TAMBEM_BM_VAZIA,
+  type BaseBM, type ConfigBM, type DatasProjeto, type ExtensaoBM, type ExtensaoTambemBM, type DimCard, type DimColuna, type FatoBloqueio, type FatoTransicao, type FichaResultado,
+  type VersaoPrazo,
 } from '@metricas-dspd/metricas/businessmap';
 import type {
   LinhaAlvo, LinhaBloqueio, LinhaCard, LinhaChamado, LinhaColuna, LinhaColunaReal, LinhaDominio, LinhaEtapa, LinhaFicha, LinhaGlobal,
-  LinhaSprint, LinhaSprintFilho, LinhaTransicao, LinhaVersaoPrazo,
+  LinhaSprint, LinhaSprintFilho, LinhaTransicao, LinhaVersaoPrazo, LinhaVinculo,
 } from './repositorio.js';
 
 /**
@@ -149,6 +151,20 @@ export function datasProjetoDeVersoes(linhas: readonly LinhaVersaoPrazo[]): Reco
     else lista.push(versao);
   }
   return Object.fromEntries([...por].map(([id, versoes]) => [id, { versoes }]));
+}
+
+/**
+ * Pedido 110 (L7, Q-12): linhas de `fato_vinculo` -> extensão do T13 da biblioteca (só `vinculos`; as demais partes seguem vazias). Os instantes viram milissegundos, como os marcos dos
+ * cards; `anterior_a_coleta` segue como veio (a regra de contar é da biblioteca) e nenhum dado do outro quadro além do booleano chega à extensão.
+ */
+export function extensaoVinculos(linhas: readonly LinhaVinculo[]): ExtensaoTambemBM {
+  return {
+    ...EXTENSAO_TAMBEM_BM_VAZIA,
+    vinculos: linhas.map((l) => ({
+      card_id: l.card_id, relacionado_id: l.card_relacionado_id, tipo: 'predecessor' as const, outro_quadro: l.outro_quadro,
+      criado_em: l.criado_em.getTime(), anterior_a_coleta: l.anterior_a_coleta, removido_em: ms(l.removido_em),
+    })),
+  };
 }
 
 export const fichaDe = (l: LinhaFicha): FichaResultado => ({ ...(l.ficha as Omit<FichaResultado, 'card_id'>), card_id: l.card_id });

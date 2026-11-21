@@ -14,6 +14,7 @@ import {
 import { faseDeDeteccao, TIPOS_DE_BUG, type TransicaoDoPai } from './fase-deteccao.js';
 import { gravarResponsaveis, COLUNAS_VERSAO } from './responsaveis.js';
 import { projetarToque } from './toque-gravacao.js';
+import { derivarVinculos, type VinculoProjetado } from './vinculos.js';
 import {
   agrupar, diaDe, instanteDoBm, noDia, projetarCard, type CardProjetado, type EntradaCard, type LinhaColuna, type LinhaTime, type LinhaTimeWorkflow,
   type LinhaTipo, type LinhaWorkflow, type Referencia, type ReguaTamanho, type TransicaoStg,
@@ -60,6 +61,8 @@ export interface ResultadoProjecao {
   /** 105 (E7.499): sprints projetadas em `dim_sprint` e vínculos filho-Sprint lidos e inseridos em `fato_sprint_filho` (só contagens). */
   sprints: { projetadas: number };
   vinculosSprint: { lidos: number; inseridos: number };
+  /** 110 (L7, Q-12): vínculos predecessor lidos do staging e inseridos em `fato_vinculo` (só contagens). */
+  vinculos: { lidos: number; inseridos: number };
   /** 105: bugs cuja fase de detecção mudou (primeira carga ou troca de linha da tabela) e foi gravada. */
   fasesDeteccaoGravadas: number;
   /** 105 (segurança A1): linhas da régua de tamanho ignoradas por time inexistente em `ref_time` (só a contagem; nunca o time nem o valor). */
@@ -296,6 +299,7 @@ async function projetarLote(
   // 105 (O22, B7b, R6-6): o DELETE + INSERT acima zera o primeiro toque; ele se refaz da staging e do controle do toque, sem chamar a API
   await projetarToque(db, S, ok);
   await projetarSprints(db, S, ok, projetados.map((x) => x.p), inicio, coletaId, acc);
+  await projetarVinculos(db, S, ok, coletaId, inicio, acc);
 
   // I-2: na mesma execução, o conjunto lido pela coleta (muda de dono sem mudar o staging); `null` não sobrescreve nada
   for (const { stg: l } of projetados) {
@@ -319,6 +323,45 @@ async function projetarSprints(db: Consultavel, S: Esquemas, ok: readonly string
   acc.vinculosSprint.lidos += vinculos.length;
   acc.vinculosSprint.inseridos += await inserir(db, `${S.bm}.fato_sprint_filho`, ['sprint_id', 'filho_id', 'coletado_em', 'coleta_id'],
     vinculos.map((v) => [v.sprint_id, v.filho_id, inicio, coletaId]), 'ON CONFLICT ON CONSTRAINT uq_fato_sprint_filho DO NOTHING');
+}
+
+/**
+ * 110 (L7, Q-12): `fato_vinculo`, o vínculo `predecessor` de cada card (regra em `derivarVinculos`), derivado de todas as versões do card no staging, sem chamar a API.
+ * Projeção sem DELETE: UPDATE só do que mudou (`removido_em` preenchido uma vez; `quadro_relacionado_id` e `outro_quadro`, que dependem do relacionado já estar na base),
+ * depois INSERT do que falta; a chave `(card_id, card_relacionado_id, tipo_vinculo, criado_em)` faz a reprojeção não duplicar, e o vínculo removido e recriado é linha nova.
+ * `outro_quadro` nulo = relacionado fora da base ou sem quadro (o T13 o trata como "sem dado"). Só ids e instantes; nenhum título, nenhuma pessoa.
+ */
+async function projetarVinculos(db: Consultavel, S: Esquemas, ok: readonly string[], coletaId: number, inicio: Date, acc: ResultadoProjecao): Promise<void> {
+  const versoes = await linhas<{ id_origem: string; coletado_em: Date; linked_cards: unknown }>(db,
+    `SELECT id_origem, coletado_em, payload -> 'linked_cards' AS linked_cards FROM ${S.bm}.stg_card WHERE id_origem = ANY($1::text[]) ORDER BY id_origem, stg_sk`, [ok]);
+  const porCard = new Map<string, { coletadoEm: Date; linkedCards: unknown }[]>();
+  for (const v of versoes) {
+    const l = porCard.get(v.id_origem) ?? [];
+    l.push({ coletadoEm: new Date(v.coletado_em), linkedCards: v.linked_cards });
+    porCard.set(v.id_origem, l);
+  }
+  const vinculos: VinculoProjetado[] = [...porCard].flatMap(([id, vs]) => derivarVinculos(id, vs));
+  acc.vinculos.lidos += vinculos.length;
+  if (vinculos.length === 0) return;
+  const pedidos = [...new Set([...ok, ...vinculos.map((v) => v.card_relacionado_id)])];
+  const quadros = new Map((await linhas<{ id_origem: string; quadro_id: string | null }>(db,
+    `SELECT DISTINCT ON (id_origem) id_origem, quadro_id FROM ${S.bm}.stg_card WHERE id_origem = ANY($1::text[]) ORDER BY id_origem, stg_sk DESC`, [pedidos])).map((q) => [q.id_origem, q.quadro_id] as const));
+  const registros = vinculos.map((v) => {
+    const quadro = quadros.get(v.card_relacionado_id) ?? null;
+    const meu = quadros.get(v.card_id) ?? null;
+    const outro = quadro === null || meu === null ? null : quadro !== meu;
+    return [v.card_id, v.card_relacionado_id, 'predecessor', quadro, outro, v.criado_em, v.removido_em, v.anterior_a_coleta] as const;
+  });
+  const col = (i: number): unknown[] => registros.map((r) => r[i]);
+  await db.query(
+    `UPDATE ${S.bm}.fato_vinculo AS f SET removido_em = COALESCE(f.removido_em, v.removido_em), quadro_relacionado_id = v.quadro, outro_quadro = v.outro, atualizado_por_coleta_id = $7
+      FROM unnest($1::text[], $2::text[], $3::timestamptz[], $4::timestamptz[], $5::text[], $6::boolean[]) AS v(card_id, rel, criado_em, removido_em, quadro, outro)
+      WHERE f.card_id = v.card_id AND f.card_relacionado_id = v.rel AND f.tipo_vinculo = 'predecessor' AND f.criado_em = v.criado_em
+        AND (f.removido_em, f.quadro_relacionado_id, f.outro_quadro) IS DISTINCT FROM (COALESCE(f.removido_em, v.removido_em), v.quadro, v.outro)`,
+    [col(0), col(1), col(5), col(6), col(3), col(4), coletaId]);
+  acc.vinculos.inseridos += await inserir(db, `${S.bm}.fato_vinculo`,
+    ['card_id', 'card_relacionado_id', 'tipo_vinculo', 'quadro_relacionado_id', 'outro_quadro', 'criado_em', 'removido_em', 'anterior_a_coleta', 'coletado_em', 'atualizado_por_coleta_id'],
+    registros.map((r) => [...r, inicio, coletaId]), 'ON CONFLICT ON CONSTRAINT uq_fato_vinculo DO NOTHING');
 }
 
 type LinhaBug = { card_id: string; tipo: string | null; card_pai: string | null; criado_em: Date; fase_deteccao: string | null };
@@ -387,7 +430,7 @@ export async function projetarBusinessMap(d: DepsProjecao): Promise<ResultadoPro
     const coletaId = Number(ctl.rows[0]!.coleta_id);
     const acc: ResultadoProjecao = {
       coletaId, cards: 0, semCriacao: 0, versoes: 0, eventos: { lidos: 0, inseridos: 0 }, transicoes: { lidas: 0, inseridas: 0, semInstante: 0 }, bloqueios: { lidos: 0, inseridos: 0 }, fatosBloqueio: { lidos: 0, inseridos: 0 }, notas: {},
-      responsaveisGravados: 0, sprints: { projetadas: 0 }, vinculosSprint: { lidos: 0, inseridos: 0 }, fasesDeteccaoGravadas: 0, reguaLinhasDescartadas: 0,
+      responsaveisGravados: 0, sprints: { projetadas: 0 }, vinculosSprint: { lidos: 0, inseridos: 0 }, vinculos: { lidos: 0, inseridos: 0 }, fasesDeteccaoGravadas: 0, reguaLinhasDescartadas: 0,
     };
     if (d.reconstruir === true) for (const t of TABELAS_LIMPAS_NA_RECONSTRUCAO) await db.query(`DELETE FROM ${S.bm}.${t}`);
     const ref = await carregarReferencia(db, S);
@@ -415,6 +458,7 @@ export async function projetarBusinessMap(d: DepsProjecao): Promise<ResultadoPro
     await contagem('projecao_bloqueio_fato', acc.fatosBloqueio.lidos, acc.fatosBloqueio.inseridos, 0);
     await contagem('projecao_sprint', acc.sprints.projetadas, acc.sprints.projetadas, 0);
     await contagem('projecao_sprint_vinculo', acc.vinculosSprint.lidos, acc.vinculosSprint.inseridos, 0);
+    await contagem('projecao_vinculo', acc.vinculos.lidos, acc.vinculos.inseridos, 0);
     // motivo de card fora ou com ressalva (nunca id): `lidos` = quantidade de cards
     for (const [nota, n] of Object.entries(acc.notas)) await contagem(`nota_${nota}`.slice(0, 40), n, n, 0);
     await db.query(`UPDATE ${S.bm}.ctl_coleta SET status = 'sucesso', finalizado_em = $2 WHERE coleta_id = $1`, [coletaId, d.agora()]);

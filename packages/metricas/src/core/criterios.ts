@@ -494,6 +494,18 @@ export const VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3: VersaoCriterio = {
   afeta: ['E4'],
 }
 
+/**
+ * Pedido 110 (plano 110-plano-taticas-estrategicas, L7, decisão do dono Q-12, 2026-11-20): o T13 conta como "dependeu" o vínculo predecessor que já existia na primeira
+ * coleta do card, mesmo para entrega anterior a ela; o vínculo visto depois conta a partir do dia em que foi visto; o removido antes da primeira coleta é invisível.
+ */
+export const VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA: VersaoCriterio = {
+  id: 'criterio-2026-11-21-t13-vinculo-anterior-conta',
+  data: '2026-11-21',
+  descricao:
+    'T13 passou a contar como "dependeu" o vínculo predecessor com card de outro quadro que já existia na primeira coleta do card, inclusive para entrega anterior a ela (antes, só o vínculo visto antes da entrega); o vínculo que aparece depois conta a partir do dia em que foi visto; o vínculo removido antes da primeira coleta não é visto e não conta; sem publicar com menos de 20 itens',
+  afeta: ['T13'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -533,6 +545,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
+  VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
 ]
 
 /**

@@ -16,10 +16,10 @@ import {
   comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
 } from './parte-sem-dado.js';
 import type { FontePesquisa } from './fonte-pesquisa.js';
-import { datasProjetoDeVersoes, extensaoSprints, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
+import { datasProjetoDeVersoes, extensaoSprints, extensaoVinculos, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
 import {
   lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerHistoricoDesdeBM, lerLimiteFrentes,
-  lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerTransicoes, lerVersoesColuna,
+  lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerTransicoes, lerVersoesColuna, lerVinculos,
 } from './repositorio.js';
 
 export type FiltrosMetrica = FiltrosFluxo | FiltrosSustentacao | Record<string, never>;
@@ -346,6 +346,8 @@ export class ServicoMetricas {
       ...(COM_EXTENSAO_TAMBEM.has(id) && this.deps.extensaoTambem && !real ? { tambem: this.deps.extensaoTambem() } : {}),
       // Pedido 105 (E7.499): na base real o T8 e o T15 (E7.504, mesma janela) leem as sprints (janela de execução do card Sprint) e o vínculo dos filhos; só o BusinessMap, nunca misturado com o Acelerato.
       ...((id === 'T8' || id === 'T15') && real ? { ext: { bm: (bm as NonNullable<typeof bm>).extSprints as ExtensaoBM, ac: EXTENSAO_AC_VAZIA } } : {}),
+      // Pedido 110 (L7, Q-12): na base real o T13 lê `fato_vinculo` (só `predecessor`, ids e instantes); a regra de contar o vínculo anterior à coleta é da biblioteca. Só o BusinessMap.
+      ...(id === 'T13' && real ? { tambem: extensaoVinculos(await lerVinculos(this.deps.db, this.deps.S)) } : {}),
       // Pedido 105 (E7.64): na base real o T11 lê `dim_card` (a regra de chegada é da biblioteca); as outras da extensão seguem sem dado real.
       ...(id === 'T11' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonais: entradasSazonaisDeCards(ctxBM), dadoReal: true } } : {}),
       // Pedido 110 (L6, Q-10 refeita e Q-16): na base real o E6 recebe o histórico do prazo (versões de `dim_card_versao`) dos projetos; o server só lê, e a biblioteca escolhe o instante do compromisso, a versão vigente e os replanejamentos. Lido só quando o resultado não está no cache.
