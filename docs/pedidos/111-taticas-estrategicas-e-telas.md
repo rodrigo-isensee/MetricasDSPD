@@ -50,6 +50,7 @@
 - E1.36 (tech-lead): delta do review da resolução do merge do L4 com a develop.
 - E1.37 (node-backend): L4, a data da versão de critério do T12 passa para o dia do merge (21/11).
 - E1.38 (react-frontend): os 2 e2e que ficaram atrás do L1 a L3 (EST-02 e SIS-CONS-03).
+- E1.39 (tech-lead): review dos 2 e2e ajustados ao segmento único do L3.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -382,3 +383,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 00:12: fila1107: lote do O14 com pronto 100% e pg 397; e2e 200 de 202: EST-02 (E1 3 de 20 juntos) e SIS-CONS-03 (aba Todos os projetos do EI-FL3) vêm do L1 a L3 (Q-5) já na develop, não do O14. fila1119: o assistente confirma na develop e, se cair igual, mescla o O14; correção dos 2 testes em item próprio (E1.38).
 - 2026-11-21 00:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-25.md 82b7f2f003bbc0824be94b77bdd85fb9c12844b84b1bdb9978bf76781f320409
 - 2026-11-21 00:21: forge-check bloqueou (0.47.10 atrás do repositório); o assistente atualizou o Forge para 0.47.12 pela regra do dono e recarregou os plugins (branch forge/upgrade-0.47.12 só local, com o pre-push.local religado num commit à parte: decisão do tech-lead). E1.38 disparada.
+- 2026-11-21 00:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-28.md 2b754bd2128f22cf3f9d082ad79ec7284fe9c57061207e2394043542d4f0d754
+- 2026-11-21 00:46: fila1098: K-459 MESCLADO na develop do front (!70, 175 e2e verdes). fila1121: E1.38 commitada (f06714fe); review E1.39 disparado; o assistente roda os 2 specs.
