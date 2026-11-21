@@ -43,6 +43,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.22 (tech-lead): review do K-478.
 - E2.23 (security-engineer): parecer de segurança do K-478.
 - E2.24 (node-backend): K-470, recomendados do L5.
+- E2.25 (tech-lead): review do K-470.
+- E2.26 (qa-engineer): QA do K-470.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -162,3 +164,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 02:33: E2.23 segurança do K-478 aprovada em fb96be1e, sem achado (o erro sai antes do BEGIN dos grants; a guarda pg pega qualquer coluna a mais). K-478 aprovado: pareceres e lote pela fila1140.
 - 2026-11-21 03:25: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-9.md feea7d3fad7381936e9d5c9d9fd96140024f4c02f4c617ecc9795640c426659c
 - 2026-11-21 03:30: E2.24 K-470: A2 e A1 feitos (testes novos no E4; metricas 1654 com 100%); A3 desfeito porque muda o hash das extensões do mock (cartão K-482 para o tech-lead decidir). Commit pela fila1147; review e QA depois.
+- 2026-11-21 03:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-14.md a2fcb608562e1499e568aa9a034901517c9e23b44bce2c586e7f1925b5ae34b2
+- 2026-11-21 03:32: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-10.md 2de3bd6323c9bd708b8521295eeb0917c549514e4661e1c20b15bcd79dba771a
+- 2026-11-21 03:32: fila1147: K-470 commitado (7b35d632); review E2.25 e QA E2.26 disparados.
