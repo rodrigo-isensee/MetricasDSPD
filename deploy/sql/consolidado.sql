@@ -1715,6 +1715,10 @@ CREATE INDEX ix_fato_vinculo_card ON dspd_bm.fato_vinculo (card_id);
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0046_bm_fato_vinculo', now());
 
+DROP INDEX IF EXISTS dspd_bm.ix_fato_vinculo_card;
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0047_bm_fato_vinculo_indice_redundante', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -1783,7 +1787,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.dim_sprint TO dspd_coletor;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_bloqueio TO dspd_coletor;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_vinculo TO dspd_coletor;
+GRANT SELECT, INSERT, UPDATE ON dspd_bm.fato_vinculo TO dspd_coletor;
 
 GRANT SELECT, INSERT ON dspd_bm.ctl_apontamento_cobertura TO dspd_coletor;
 

@@ -154,13 +154,28 @@ describe('lerVinculos e T13 na base real (pedido 110, L7, Q-12)', () => {
     beforeAll(() => { mapaReal.add('T13'); });
     afterAll(() => { mapaReal.delete('T13'); });
 
-    it('o serviço lê fato_vinculo uma vez e entrega os vínculos ao T13; as outras métricas do fluxo nunca o leem', async () => {
-      const base = banco({ cards: [projeto('OK')], transicoes: transicoes(['OK'], []), versoes: [] });
-      const dub = criarDublePg((c) => (c.texto.includes('FROM r_dspd_bm.fato_vinculo') ? [] : base(c)));
-      const app = await buildApp({ db: dub.pool, S: REAL, agora: () => AGORA, nivelLog: 'silent' });
-      const r = await app.inject('/api/v1/metricas/T13?periodo=12m');
-      expect(r.statusCode).toBe(200);
+    it('o serviço lê fato_vinculo uma vez e entrega os vínculos ao T13 (o vínculo anterior à coleta, para outro quadro, conta); as outras métricas do fluxo nunca o leem', async () => {
+      type Bloco = { granularidade: string; entregas: { k: number; n: number } };
+      const demanda = { ...projeto('D1'), granularidade: 'story' };
+      const base = banco({ cards: [demanda], transicoes: transicoes(['D1'], []), versoes: [] });
+      const vinculo = { card_id: 'D1', card_relacionado_id: 'X9', outro_quadro: true, criado_em: new Date('2026-10-09T12:00:00Z'), removido_em: null, anterior_a_coleta: true };
+      const comVinculo = async (linhas: unknown[]) => {
+        const dub = criarDublePg((c) => (c.texto.includes('FROM r_dspd_bm.fato_vinculo') ? linhas : base(c)));
+        const app = await buildApp({ db: dub.pool, S: REAL, agora: () => AGORA, nivelLog: 'silent' });
+        const r = await app.inject('/api/v1/metricas/T13?periodo=12m');
+        expect(r.statusCode).toBe(200);
+        return { dub, app, corpo: r.json() as { porGranularidade: Bloco[] } };
+      };
+      // sem vínculo na base o card entregue "não dependeu"; com o vínculo (criado só depois da entrega, mas anterior à coleta) ele "dependeu": o efeito é do que o dublê entrega
+      const sem = await comVinculo([]);
+      const com = await comVinculo([vinculo]);
+      const dados = (c: { corpo: { porGranularidade: Bloco[] } }): Bloco => c.corpo.porGranularidade.find((b) => b.granularidade === 'story')!;
+      expect(JSON.stringify(sem.corpo)).not.toEqual(JSON.stringify(com.corpo));
+      expect(dados(sem).entregas).toMatchObject({ k: 0, n: 1 });
+      expect(dados(com).entregas).toMatchObject({ k: 1, n: 1 });
+      const dub = com.dub;
       expect(dub.chamadas.filter((c) => /fato_vinculo/.test(c.texto))).toHaveLength(1);
+      const app = com.app;
       expect((await app.inject('/api/v1/metricas/O1')).statusCode).toBe(200);
       expect(dub.chamadas.filter((c) => /fato_vinculo/.test(c.texto))).toHaveLength(1);
     });
