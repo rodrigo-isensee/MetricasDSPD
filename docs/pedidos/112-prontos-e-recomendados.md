@@ -420,3 +420,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:05: E2.63 delta do review do K-450 aprovado em 35dd96b5 (outro repositório) (3 mutantes mortos; truque do e2e aceito); A2 recomendado (afirmar que a resposta foi segurada, para falhar claro se o mock mudar) vai ao K-497. Aguarda o delta do QA.
 - 2026-11-21 09:05: E2.64 delta do QA do K-450 aprovado em 35dd96b5 (3 mutantes mortos; spec de contraste 3 de 3). Três portões verdes; lote do front pedido (fila1251).
 - 2026-11-21 09:11: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-30.md 82b66af48a74b967838699cdb302bdb34e3cc9f9010054bd868be2572fa91e19
+- 2026-11-21 09:13: K-489 integrado na develop do front (MR !85). Em Pronto.
