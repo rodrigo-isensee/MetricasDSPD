@@ -50,6 +50,27 @@ describe('Q1: espera invisível na Visão geral, um segmento nomeado por nível'
   })
 })
 
+describe('K-480: segmento único não leva rótulo no resumo', () => {
+  it('um segmento com amostra: o rótulo some', () => {
+    const r = resumirEspera([seg('Todos os projetos', 27, 64)])
+    expect(r.escolhido?.rotulo).toBeNull()
+    expect(r.escolhido?.est.n).toBe(27)
+  })
+
+  it('um segmento sem amostra: o maior n vem sem rótulo', () => {
+    const r = resumirEspera([seg('Todos os projetos', 7, null)])
+    expect(r.escolhido).toBeNull()
+    expect(r.maiorInsuficiente).toEqual({ rotulo: null, n: 7 })
+  })
+
+  it('vários segmentos seguem com rótulo (escolhido e maior insuficiente)', () => {
+    const ok = resumirEspera([seg('Incidente', 31, 60), seg('Requisição', 25, 40)])
+    expect(ok.escolhido?.rotulo).toBe('Incidente')
+    const falta = resumirEspera([seg('Melhoria', 3, null), seg('Iniciativa', 7, null)])
+    expect(falta.maiorInsuficiente?.rotulo).toBe('Iniciativa')
+  })
+})
+
 describe('textos', () => {
   it('indicador insuficiente nunca mostra número', () => {
     const t = textoIndicador({

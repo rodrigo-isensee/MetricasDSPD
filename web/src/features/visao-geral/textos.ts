@@ -107,16 +107,19 @@ export interface ResumoEI {
 /**
  * Q1 (spec rev. 3): cada nível mostra UM segmento nomeado, o de maior índice entre os com n >= 20
  * nas duas visões. Nunca mediana ou índice de tipos misturados. Empate: o primeiro da lista.
+ * Segmento único (ex.: o EI-FL3, Q-5): não há o que distinguir, então o rótulo não entra no resumo.
  */
 export function resumirEspera(segmentos: readonly SegmentoEI[]): ResumoEI {
+  const unico = segmentos.length === 1
+  const nome = (s: SegmentoEI) => (unico ? null : s.rotulo)
   let escolhido: ResumoEI['escolhido'] = null
   let maior: ResumoEI['maiorInsuficiente'] = null
   for (const s of segmentos) {
     const e = s.estatistica
     if (e.status === 'ok') {
       if (!escolhido || e.valor.indicePct > escolhido.est.valor.indicePct)
-        escolhido = { rotulo: s.rotulo, est: e }
-    } else if (!maior || e.n > maior.n) maior = { rotulo: s.rotulo, n: e.n }
+        escolhido = { rotulo: nome(s), est: e }
+    } else if (!maior || e.n > maior.n) maior = { rotulo: nome(s), n: e.n }
   }
   return { escolhido, maiorInsuficiente: escolhido ? null : maior }
 }
