@@ -158,6 +158,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.89 (agile-coach): retrospectiva parcial do bloco sem GitDev (21/11 09:28 em diante).
 - E1.90 (tech-lead): review do K-493.
 - E1.91 (qa-engineer): QA do K-493.
+- E1.92 (tech-lead): review do K-453.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -527,3 +528,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:15: E1.90 review do K-493 aprovado em 5a294262 sem achados (JSDoc bate com statusNivel; mutante do S1 mudar o status morto; só anotação, contrato compatível). Aguarda o QA E1.91.
 - 2026-11-21 16:15: E1.91 QA do K-493 aprovado em 5a294262 sem achados (contratos 242, metricas 1672; mutante de manter o S1 sem escala no nível morto). Dois portões verdes; commit dos pareceres, push e lote pedidos (fila1287).
 - 2026-11-21 16:16: K-486 mesclado na develop do back (MR !123, develop 02f2c258); cartão em Pronto.
+- 2026-11-21 16:19: portões lançados: E1.92 K-453.
+- 2026-11-21 16:20: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-41.md d64653f883584e8436f0a2c6ff110090be6bdab281dca619e9d26cb3a9e6d90d
