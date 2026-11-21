@@ -3,9 +3,9 @@ import { test, expect } from '../fixtures/base';
 const ROTAS = ['/', '/operacional?cadencia=diaria', '/tatico', '/estrategico', '/operacional?cadencia=sustentacao', '/ajuda'];
 
 for (const w of [320, 375, 640, 768, 1024, 1180, 1280, 1920]) {
-  test(`RESP-01 sem rolagem horizontal da página em ${w} px`, async ({ page }) => {
-    await page.setViewportSize({ width: w, height: 800 });
-    for (const r of ROTAS) {
+  for (const r of ROTAS) {
+    test(`RESP-01 sem rolagem horizontal da página em ${w} px na rota ${r}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 800 });
       await page.goto(r);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       // a visão Sustentação é carregada sob demanda (chunk + dados): mede só depois que o conteúdo da visão está na tela (mutação M3 do QA: sem esta espera o teste media o esqueleto)
@@ -13,8 +13,8 @@ for (const w of [320, 375, 640, 768, 1024, 1180, 1280, 1920]) {
       await expect(page.locator('[aria-busy="true"]')).toHaveCount(0, { timeout: 30_000 });
       const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(sobra, `${r} @${w}`).toBeLessThanOrEqual(0);
-    }
-  });
+    });
+  }
 }
 
 test('RESP-05 largura máxima de 1440 px centralizada em 1920', async ({ page }) => {
