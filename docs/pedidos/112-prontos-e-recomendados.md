@@ -87,6 +87,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.32 (tech-lead): delta do review do K-479 no front.
 - E1.33 (software-architect): K-483, o plano de métricas complementares sem naturezaProjeto.
 - E1.34 (tech-lead): review do K-483.
+- E1.35 (devops-engineer): K-484, faixas do checar-pacotes e eslint nos scripts do front.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -262,3 +263,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:23: E2.35 delta do QA do K-466 aprovado em f35dd02c (outro repositório): M8 cai, bug k466-1 resolvido, cobertura 100% (2132 testes). Review, QA e UX verdes; lote do front pedido (fila1183), depois do K-487.
 - 2026-11-21 05:24: K-466 pareceres em 2f30104b; lote do front depois do K-487. O e2e novo de tests-api fica NÃO rodado (o lote não sobe a API do back); a regra é coberta pelos testes de unidade e pelo mutante M8.
 - 2026-11-21 05:27: K-479 integrado na develop do front (MR !78, 9adcc10a; pronto verde com test:pacotes e checar-pacotes). Entra na próxima promoção do front. K-484 liberado.
+- 2026-11-21 05:28: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-5.md 28931680a6fa6cfa8a751957b257c5daedb3b5451cba066c3d56e5fb6d55cad3
