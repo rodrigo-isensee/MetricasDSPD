@@ -115,6 +115,57 @@ describe('visão geral: alertas dos dois domínios, em blocos separados', () => 
   })
 })
 
+describe('K-493: o status do nível é calculado só sobre os indicadores, sem o que está em semDadoReal', () => {
+  /** 25 chamados P1 dentro do SLA (S2 e S2_P1 dentro); `restauracaoFim` decide a mediana do S1 (alvo de 4 h corridas). */
+  const contexto = (restauracaoFim: string) => {
+    const xs = Array.from({ length: 25 }, (_, i) => chamadoP1(i)).map((x) => ({
+      c: {
+        ...x.c,
+        status_sla_r: 'REALIZADO_NO_PRAZO' as const,
+        status_sla_pa: 'NO_PRAZO' as const,
+        restaurado_em: t(restauracaoFim),
+        data_finalizado: t(restauracaoFim),
+      },
+      e: x.e,
+    }))
+    const baseAC: BaseAC = {
+      chamados: xs.map((x) => x.c),
+      etapas: xs.flatMap((x) => x.e),
+      config: { alvos: ALVOS_PADRAO, criterios: [] },
+    }
+    return {
+      bm: criarContextoBM(umaBase([]), HOJE_TESTE, CALENDARIO_PADRAO),
+      ac: criarContextoAC(baseAC, HOJE_TESTE, CALENDARIO_PADRAO),
+    }
+  }
+  const nivelSust = (r: ReturnType<typeof calcularVisaoGeral>) =>
+    r.niveis.find((n) => n.nivel === 'sustentacao')
+
+  it('com o S1 fora por falta de escala, o status não muda se o valor do S1 muda', () => {
+    const foraDoAlvo = contexto('2026-09-15T17:00-03:00') // mediana de 32 h corridas: S1 fora
+    const dentroDoAlvo = contexto('2026-09-14T11:00-03:00') // mediana de 2 h corridas: S1 dentro
+
+    // sem o S1 omitido, o valor do S1 decide o status (a prova de que ele teria peso)
+    const s1Fora = calcularVisaoGeral(foraDoAlvo.bm, foraDoAlvo.ac, true)
+    const s1Dentro = calcularVisaoGeral(dentroDoAlvo.bm, dentroDoAlvo.ac, true)
+    expect(nivelSust(s1Fora)?.indicadores.find((i) => i.codigo === 'S1')?.status).toBe('fora')
+    expect(nivelSust(s1Dentro)?.indicadores.find((i) => i.codigo === 'S1')?.status).toBe('dentro')
+    expect(nivelSust(s1Fora)?.status).toBe('atencao')
+    expect(nivelSust(s1Dentro)?.status).toBe('dentro')
+
+    // com o S1 em semDadoReal, os dois valores dão o mesmo status, o de S2 e S2_P1
+    const a = calcularVisaoGeral(foraDoAlvo.bm, foraDoAlvo.ac, true, 'sem escala')
+    const b = calcularVisaoGeral(dentroDoAlvo.bm, dentroDoAlvo.ac, true, 'sem escala')
+    for (const r of [a, b]) {
+      expect(nivelSust(r)?.indicadores.map((i) => i.codigo)).toEqual(['S2', 'S2_P1'])
+      expect(nivelSust(r)?.indicadores.every((i) => i.status === 'dentro')).toBe(true)
+      expect(nivelSust(r)?.status).toBe('dentro')
+      expect(r.semDadoReal).toContainEqual({ parte: 'S1', motivo: 'sem escala' })
+      expect(r.alertas.some((x) => x.codigo === 'S1_MEDIANA_ACIMA_ALVO')).toBe(false)
+    }
+  })
+})
+
 describe('visão geral só com dado real (110 E2.321)', () => {
   const baseAC: BaseAC = {
     chamados: [],
