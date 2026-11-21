@@ -375,3 +375,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 07:39: E1.59 (K-454): o qa-engineer deixou a mudança (responsivo.spec.ts +5 -5, um teste por rota, mesmas verificações), mas o relatório voltou vazio, sem provas; o Jarvis conferiu o diff. Commit pedido (fila1228); a prova de execução fica com o QA da entrega. E4.63 (K-490 no front) com o react-frontend.
 - 2026-11-21 07:45: entrega conferida 4fb0c33517e12cc34d97c20ddd2c8267c1357955
 - 2026-11-21 07:46: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-32.md 47b63a1ff29f2ec48b7f7ab1d62670bf3367322aad460a09de3123a9db4092d9
+- 2026-11-21 07:51: E1.60 review do K-454 aprovado em 4fb0c335 com prova: tsc rc 0 e o spec rodado (55 verdes, 48 do RESP-01; mais lento 6,6 s). Lote pedido (fila1230).
