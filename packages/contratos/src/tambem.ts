@@ -353,7 +353,9 @@ export const resultadoT13 = fechado({
 /**
  * E6 Datas do portfólio (D-7, CA-20). Deslize em dias úteis inteiros entre a data comprometida e a conclusão, com
  * sinal (negativo = antes; 0 = na data; tolerância zero). Percentual e P50/P85 só com 20 ou mais projetos.
- * `semData` conta os concluídos sem data comprometida registrada (fora de `projetos` e das estatísticas).
+ * A data comprometida é o prazo do card na versão vigente no instante em que ele entrou na coluna Comprometido (pedido 110, L6; Q-10 refeita e Q-16).
+ * `semData` conta os concluídos que passaram pela coluna mas não têm versão naquele instante ou não têm prazo na versão; `semEntradaNoCompromisso`
+ * conta os que nunca passaram por ela (campo aditivo, opcional no contrato; a biblioteca sempre o envia). Os três casos ficam fora de `projetos` e das estatísticas.
  */
 export const resultadoE6 = fechado({
   ...comum,
@@ -369,6 +371,7 @@ export const resultadoE6 = fechado({
     }),
   ),
   semData: z.number(),
+  semEntradaNoCompromisso: z.number().optional(),
   naData: taxaSchema,
   deslize: p50p85,
 })

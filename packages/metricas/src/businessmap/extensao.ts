@@ -93,13 +93,22 @@ export interface VinculoPredecessor {
   removido_em: number | null
 }
 
-/** Datas do projeto concluído (E6): a comprometida no compromisso (D-7), a final e quantas vezes mudou. */
+/**
+ * Uma versão do prazo do card de projeto (`dim_card_versao`, só leitura): vale de `vigente_desde` (instante, ms) até a versão seguinte.
+ * `data_acordada` = o prazo do card nessa versão, dia civil `AAAA-MM-DD`; `null` = a versão não tem prazo. Nenhum campo de pessoa.
+ */
+export interface VersaoPrazo {
+  vigente_desde: number
+  data_acordada: string | null
+}
+
+/**
+ * Histórico do prazo do projeto (E6, pedido 110 L6, Q-10 refeita e Q-16): todas as versões do card, em qualquer ordem. Quem escolhe o instante do compromisso
+ * (a entrada na coluna Comprometido), a versão vigente nele e os replanejamentos depois dele é a biblioteca (`calcularE6`); a fonte só entrega as versões.
+ * Projeto ausente do mapa = sem versão no instante do compromisso.
+ */
 export interface DatasProjeto {
-  /** Data comprometida no compromisso (instante, ms). */
-  original: number
-  /** Data acordada vigente na conclusão (ms). */
-  final: number
-  replanejamentos: number
+  versoes: readonly VersaoPrazo[]
 }
 
 /** Faixa de concentração de um sistema (ADR 0020, item 4): 1, 2 ou 3 (3 = "3 ou mais") pessoas. Nunca o número exato. */
@@ -132,7 +141,7 @@ export interface ExtensaoTambemBM {
   passagens: Record<string, number>
   /** T13: vínculos `predecessor` (só os que a coleta lê; pai/filho e relativo não entram). */
   vinculos: VinculoPredecessor[]
-  /** E6: datas dos projetos concluídos; ausente = sem data comprometida registrada. */
+  /** E6: histórico do prazo (versões) dos projetos; projeto ausente = sem versão, e o E6 o conta em `semData`. */
   datasProjeto: Record<string, DatasProjeto>
   /** E8: faixa de concentração por sistema na janela de 12 meses que termina em "hoje". */
   conhecimentoSistema: ConhecimentoSistema[]

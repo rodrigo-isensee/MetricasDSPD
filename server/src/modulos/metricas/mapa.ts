@@ -2,11 +2,11 @@ import { MOTIVO_NAO_CLASSIFICADO, MOTIVOS_BLOQUEIO, NIVEIS_PRIORIDADE_BM, ORIGEN
 import { CALENDARIO_PADRAO, dataIso, diaDeIso, fimDoExpediente, type Calendario } from '@metricas-dspd/metricas/core';
 import type { BaseAC, Chamado, EtapaChamado, ExtensaoAC, UnidadeExibicao, UnidadePrazo } from '@metricas-dspd/metricas/acelerato';
 import type {
-  BaseBM, ConfigBM, ExtensaoBM, DimCard, DimColuna, FatoBloqueio, FatoTransicao, FichaResultado,
+  BaseBM, ConfigBM, DatasProjeto, ExtensaoBM, DimCard, DimColuna, FatoBloqueio, FatoTransicao, FichaResultado, VersaoPrazo,
 } from '@metricas-dspd/metricas/businessmap';
 import type {
   LinhaAlvo, LinhaBloqueio, LinhaCard, LinhaChamado, LinhaColuna, LinhaColunaReal, LinhaDominio, LinhaEtapa, LinhaFicha, LinhaGlobal,
-  LinhaSprint, LinhaSprintFilho, LinhaTransicao,
+  LinhaSprint, LinhaSprintFilho, LinhaTransicao, LinhaVersaoPrazo,
 } from './repositorio.js';
 
 /**
@@ -135,6 +135,21 @@ export function extensaoSprints(sprints: readonly LinhaSprint[], filhos: readonl
     naturezaProjeto: {},
     sprintsDadoReal: true,
   };
+}
+
+/**
+ * Pedido 110, L6: as versões do prazo dos projetos (`dim_card_versao`) viram o `datasProjeto` da biblioteca, agrupadas por card e sem escolher nada: nem o instante do
+ * compromisso, nem a versão vigente, nem o replanejamento (tudo isso é do `calcularE6`). Projeto sem versão não aparece no mapa.
+ */
+export function datasProjetoDeVersoes(linhas: readonly LinhaVersaoPrazo[]): Record<string, DatasProjeto> {
+  const por = new Map<string, VersaoPrazo[]>();
+  for (const l of linhas) {
+    const versao: VersaoPrazo = { vigente_desde: l.vigente_de, data_acordada: l.data_acordada };
+    const lista = por.get(l.card_id);
+    if (lista === undefined) por.set(l.card_id, [versao]);
+    else lista.push(versao);
+  }
+  return Object.fromEntries([...por].map(([id, versoes]) => [id, { versoes }]));
 }
 
 export const fichaDe = (l: LinhaFicha): FichaResultado => ({ ...(l.ficha as Omit<FichaResultado, 'card_id'>), card_id: l.card_id });

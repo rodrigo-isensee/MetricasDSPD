@@ -24,6 +24,7 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
   it('card sem passos: nenhum marco', () => {
     expect(derivarMarcos([])).toEqual({
       comprometido_em: null,
+      entrada_compromisso_em: null,
       iniciado_em: null,
       concluido_em: null,
       descartado_em: null,
@@ -41,6 +42,7 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
     ]
     expect(derivarMarcos(passos)).toEqual({
       comprometido_em: 20,
+      entrada_compromisso_em: 20,
       iniciado_em: 30,
       concluido_em: 60,
       descartado_em: null,
@@ -72,6 +74,22 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
     expect(derivarMarcos([p(10, BACKLOG)]).comprometido_em).toBeNull()
   })
 
+  it('L6: entrada_compromisso_em é só a primeira entrada em coluna de compromisso, sem o recurso à seção 3 e sem "Descartado"', () => {
+    // sem seção 2: o comprometido_em cai na seção 3, mas a entrada no compromisso não existe
+    const sem = derivarMarcos([p(10, BACKLOG), p(20, FAZENDO)])
+    expect(sem.comprometido_em).toBe(20)
+    expect(sem.entrada_compromisso_em).toBeNull()
+    // a primeira entrada vale, mesmo depois de passar pela seção 3 e de voltar
+    expect(
+      derivarMarcos([p(10, FAZENDO), p(20, COMPROMETIDO), p(30, BACKLOG), p(40, COMPROMETIDO)]),
+    ).toMatchObject({ comprometido_em: 20, entrada_compromisso_em: 20 })
+    // coluna "Descartado" nunca conta, mesmo com papel de compromisso
+    const descarteComPapel = col({ section: 2, papel: 'compromisso', eh_descarte: true })
+    expect(derivarMarcos([p(5, descarteComPapel)]).entrada_compromisso_em).toBeNull()
+    // coluna sem referência não marca
+    expect(derivarMarcos([p(5, undefined)]).entrada_compromisso_em).toBeNull()
+  })
+
   it('H-23: quem pula a seção 4 entrega na primeira entrada da seção 5', () => {
     expect(derivarMarcos([p(10, FAZENDO), p(20, ARQUIVADA)]).concluido_em).toBe(20)
   })
@@ -85,6 +103,7 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
     const r = derivarMarcos([p(10, FAZENDO), p(20, DESCARTADO), p(30, DESCARTADO)])
     expect(r).toEqual({
       comprometido_em: 10,
+      entrada_compromisso_em: null,
       iniciado_em: 10,
       concluido_em: null,
       descartado_em: 20,
@@ -97,6 +116,7 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
     })
     expect(derivarMarcos([p(5, execucaoDescartada)])).toEqual({
       comprometido_em: null,
+      entrada_compromisso_em: null,
       iniciado_em: null,
       concluido_em: null,
       descartado_em: 5,

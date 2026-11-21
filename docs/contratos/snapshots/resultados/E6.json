@@ -166,6 +166,9 @@
     "semData": {
       "type": "number"
     },
+    "semEntradaNoCompromisso": {
+      "type": "number"
+    },
     "naData": {
       "oneOf": [
         {
