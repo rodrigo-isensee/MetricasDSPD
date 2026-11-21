@@ -138,6 +138,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.69 (software-architect): desenho do K-493 e do K-460 (contratos da próxima versão).
 - E1.70 (tech-lead): review e validação técnica do desenho do K-493 e do K-460.
 - E1.71 (node-backend): K-493, JSDoc e teste do status do nível só sobre indicadores.
+- E1.72 (node-backend): K-460, S12 e O17 recusam sistema vazio e o S12 conta à parte os chamados sem sistema.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -436,3 +437,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:33: GitDev fora do alcance desde 09:28 (HTTPS 403 do nginx em tudo, inclusive pelo Windows; SSH 2244 sem rota). O MR do K-480 back não abriu; o assistente pausou as filas de lote para não gastar a máquina à toa e retoma pelo MR do K-480 back quando o GitDev voltar. Trabalho local (agentes) segue.
 - 2026-11-21 09:34: E1.71 (K-493) feita sem commit: JSDoc no status do nível e em semDadoReal (schemas.ts) e teste em visaoGeral.test.ts (com o S1 sem escala, o S1 não muda o status; mutante morre); contratos 242 e metricas 1672. Commit local e docs:check pedidos (fila1262); push e portões quando o GitDev voltar.
 - 2026-11-21 09:35: entrega conferida 5a29426239ea2a40c4e696925eca5e1f4eb2631f
+- 2026-11-21 09:40: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-16.md aa661012c376ac488b7c75413289b71aa20fda302a454e21ba5ac59f4be48068
