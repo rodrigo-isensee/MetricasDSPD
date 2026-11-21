@@ -176,6 +176,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.107 (react-frontend): volta do K-452, trocar a linha de configuração comentada por texto.
 - E1.108 (ux-designer): volta do K-501, CA-8 por lugar com o texto exato, leitura no caso sem sistema líder, regra única da soma maior que 0 e texto de vazio.
 - E1.109 (devops-engineer): volta do K-503, o campo pedido do parecer do papel da T0.
+- E1.110 (tech-lead): delta do review do K-452.
+- E1.111 (tech-lead): delta do review do K-501.
+- E1.112 (qa-engineer): delta do QA do K-501.
+- E1.113 (node-backend): volta do K-460, o cálculo do O17 filtra a categoria vazia.
+- E1.114 (tech-lead): delta do review do K-474 com a volta do K-503.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -582,3 +587,17 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:30: E1.101 review do K-474 (com K-503 e K-505) reprovado em df64fb6c: A1 bloqueante, o parecer do devops 112-k503-papel-t0.md tem pedido 112-k503-papel-t0 e o forge-check docs falha; volta E1.109 ao devops. A2 recomendado: o K-474 entra na develop depois do K-502 (cita o caso K-502). A3 recomendado: depois do K-502 as citações calendario.ts:297-321 e :311-314 ficam 4 linhas acima; citar msUteisRapido pelo nome; vira o K-511. H-2 coerente (47 linhas da 0045 e 48 ativos).
 - 2026-11-21 16:30: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-8.md 4c5162e241e94be6c2e68b304f1828fda2c0af02a1118faf564a760d16d5ff61
 - 2026-11-21 16:31: Pareceres commitados e lotes pedidos: K-453 (559448dc), K-476 (b73ae3ad) e K-500 (17cd211c). E1.108 (volta do K-501) feita sem commit: CA-8 em três (texto exato na descrição do gráfico e na leitura; N igual a 0 não muda nada); leitura sem sistema líder com texto próprio; regra única soma maior que 0 (CA-0); vazio das barras com texto e data-testid próprios; mock do e2e com variantes. Commits pedidos (fila1293); depois delta do review e do QA. E1.109 (volta do K-503) lançada.
+- 2026-11-21 16:32: K-452 volta commitada (b36f9045) e parecer (12238695) no origin; delta do review E1.110 lançado.
+- 2026-11-21 16:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-51.md 81f4515290dfa46e7561be2e440ccade3de497e8750134088ba51ac8b1975fe9
+- 2026-11-21 16:33: E1.110 delta do K-452 lançado.
+- 2026-11-21 16:33: K-501 volta commitada (1c73fde3, prettier e docs:check ok) e pareceres (584f97c9) no origin; deltas E1.111 e E1.112 lançados.
+- 2026-11-21 16:33: E1.102 review do K-446 e K-504 reprovado em 85300264: A1 bloqueante, o Mostrar do MarcadorOculto perdeu na porta as classes de 44 px com ponteiro grosseiro que o front tem desde 3ef89a8 (CA-9); o resto igual ao front, sem timer, preferência só na chave existente, e2e só no PREF-11. Volta única espera o QA E1.103 (H2) e leva também o A3 e o A4 da UX (alvo de 44 px nos outros Mostrar).
+- 2026-11-21 16:33: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-52.md 237f729f885e278eee65402a3c8d7b6490dfbcaf62e915dada1db0d579154b89
+- 2026-11-21 16:33: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-36.md ce530c6cb9ebdc4bac6fc53f52852d5ff50b7c587526df460c1a9014a7ee4e43
+- 2026-11-21 16:34: E1.110 delta do review do K-452 aprovado em b36f9045 (A1 resolvido, nenhuma chave isolate ativa). Commit do parecer e lote pedidos (fila1295).
+- 2026-11-21 16:34: E1.103 QA do K-446 e K-504 aprovado em 85300264 (CA-1 a CA-8 com teste; 306 vitest; e2e preferencias 18 com axe; mutante de ocultar sem gravar morto); A1 recomendado: CA-9 sem teste das classes de ponteiro grosseiro. Com o review reprovado (A1), volta única E1.115 ao react-frontend depois do commit dos pareceres (fila1295).
+- 2026-11-21 16:34: E1.94 QA do K-460 reprovado em cc969ec5: bug K460-001 (alta), o calcularO17 não filtra categoria vazia ou só espaços (o17.ts:25-28) e emite sistema que o schema novo recusa; com dado real o endpoint do O17 falharia. A1 bloqueante: filtrar o O17 com semSistemaAC e testar pelo cálculo e pela rota; A2 recomendado no mesmo sentido. S12 certo (somas fecham; mutantes mortos). Observação do QA: 29 testes de packages/metricas falham igual na base da6fc4b1 com a causa provável MARCO_ZERO_CRITERIO de 2026-11-19 (criterios.ts:567); vira o K-512 para o tech-lead conferir com TZ=UTC e o comando do pronto. Volta E1.113 ao node-backend.
+- 2026-11-21 16:34: K-474 parecer (af275f52) e volta do K-503 (31f3b0ee) no origin, docs:check ok; delta do review E1.114 lançado.
+- 2026-11-21 16:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-19.md 046398019c3a1bf64f61da23c47724b52edce919aeb032ec0ad61f15429f1fbc
+- 2026-11-21 16:35: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-53.md 58cc4e152c2cef0cedcc0d3c24ce3e80a554df3296675ecb5e0112cdaba36e1a
+- 2026-11-21 16:35: E1.113 (volta do K-460) e E1.114 (delta do K-474) lançadas. E1.112 delta do QA do K-501 aprovado em 1c73fde3 (A1 a A3 atendidos; plano com CT-23 a CT-32); aguarda o delta do review E1.111.
