@@ -108,6 +108,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.41 (qa-engineer): delta do QA do K-482.
 - E1.42 (node-backend): K-491, teste que pega hash do mock velho em web e e2e, e o comentário do e2e tático.
 - E1.52 (devops-engineer): K-489, testes de ordem de pré-release no checar-pacotes do front.
+- E1.53 (tech-lead): review do K-489.
+- E1.54 (security-engineer): segurança do K-489.
+- E1.55 (qa-engineer): QA do K-489.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -334,3 +337,7 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:21: E2.48 QA do K-480 no front aprovado em 646ddccd (outro repositório) (323 testes; 2 mutantes mortos). Volta única E2.50 com o A1 bloqueante e o A2 da UX e o A1 do review.
 - 2026-11-21 07:21: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-11.md 0089d64cbf20cf0545a15412da854a1fd4cf67667d410c58b453facbdfb19a2e
 - 2026-11-21 07:22: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-6.md e719c29dc87a25542c7e22120abad750562fa0d6a707bdd9d05363088e720419
+- 2026-11-21 07:23: E1.52 (K-489) commitada pelo devops-engineer (3124dba (outro repositório)): 4 casos de pré-release iguais ao semver; 50 testes; 3 mutantes mortos. Push pedido (fila1219).
+- 2026-11-21 07:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-29.md 6c9d42c274222d14c20988073168445ce538b5b2330a998640191e0483b33100
+- 2026-11-21 07:24: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-7.md f8197c825dbc652790ff096c68e9734dc17184e9781a1531a4fc50412f7bf862
+- 2026-11-21 07:24: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-23.md d9cb4bc23ba6cd11dbbd68feb53b6609ddcf33d47985d08ac75a9d688f761dd6
