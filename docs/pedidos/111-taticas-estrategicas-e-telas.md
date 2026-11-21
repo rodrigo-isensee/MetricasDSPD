@@ -394,3 +394,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 01:12: E1.40 QA dos 2 e2e do L3 aprovado em f06714fe (105 de 105; mutante de abas no EI-FL3 e de percentil no E1 abaixo de 20 morrem). Pareceres e lote pela fila1127.
 - 2026-11-21 01:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-agile-coach-1.md 5cf9312fa1821f2303d6794d82238c84907587e8c0dccf7a4de5bdc12790d45e
 - 2026-11-21 01:22: E3.5 retrospectiva parcial da noite disparada (agile-coach, só documento, sem testes).
+- 2026-11-21 01:24: E3.5 retrospectiva parcial escrita (docs/retros/111-parcial-21-11-madrugada.md): 6 publicações na homolog com 10 itens; 8 lições (4 ERRO-JARVIS de premissa; pareceres no repositório errado; índice da worktree no sandbox; squash e branches empilhadas; e2e de agente parando a fila; orçamento F8; data da versão à meia-noite; e2e herdados por 11 h); 3 ações e 6 sugestões ao Forge.
