@@ -130,3 +130,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 23:23: E2.15 QA do K-462 reprovado: A1 bloqueante, só o FL3 tem teste da frase; o mutante de maiúscula sempre sobrevive (FL1, FL2 e Sustentação sem asserção). Volta E2.16.
 - 2026-11-20 23:23: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-4.md 004a62c7ab08f8ed23fea45a0197dfdc54b585499122d4fd811041de847833d6
 - 2026-11-20 23:26: E2.16 volta do K-462 feita sem commit: asserções no FL1 (Incidente: o cliente espera), FL2 (O cliente espera) e Sustentação (P3: o cliente espera); o mutante de maiúscula sempre derruba 2. Commit pela fila1110; delta do QA E2.17.
+- 2026-11-20 23:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-8.md b6a315b94d5c66a74faa87616c7abdf3f1575214e1ee16c7e11075f6e03d9e98
+- 2026-11-20 23:28: fila1110: volta do K-462 commitada (915f8393); delta do QA E2.17 disparado.
