@@ -722,3 +722,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 18:42: K-495 e K-499 mesclados na develop do front (MR !90; pronto e e2e b3-sust-ei-vg e estados 30 verdes); cartões em Pronto. Fila do front segue: K-514, K-497, K-496.
 - 2026-11-21 19:04: lote do K-514 no front reprovado (fila1315): pronto rc 1 só pela cobertura de ramos 99,98% (exige 100%); e2e preferencias 19 verdes. Volta E1.142 ao react-frontend para cobrir o ramo com teste (sem afrouxar o limite nem ignorar linha) e delta do review E1.143.
 - 2026-11-21 19:04: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-25.md ee8baf5995544af0457b3dd584d33f64cf0cd98efb4580b4c8cc10323d4898c0
+- 2026-11-21 19:08: Desenho do K-493 e do K-460 (com o parecer do review E1.70) mesclado na develop do back (MR !129, develop c7b2c1d2).
