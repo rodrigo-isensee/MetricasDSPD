@@ -213,6 +213,9 @@ test.describe('lacuna de valor: fluxos a 1280 px', () => {
   }) => {
     await painel.ir('/operacional?cadencia=sustentacao')
     await painel.esperarPronto()
+    // S1 é cartão grande e abre sempre recolhido (P-110-41): o "Leia junto" fica no corpo, então expande antes.
+    await painel.cartao('S1').expandir()
+    await painel.esperarPronto()
     for (const id of ['s1', 's2']) {
       const leia = page.getByTestId(`leia-junto-${id}`)
       await expect(leia.getByRole('link', { name: /PV1/ })).toBeVisible()
@@ -232,6 +235,8 @@ test.describe('lacuna de valor: fluxos a 1280 px', () => {
       [CHAVE] as const,
     )
     await painel.ir('/operacional?cadencia=sustentacao')
+    await painel.esperarPronto()
+    await painel.cartao('S1').expandir()
     await painel.esperarPronto()
     await expect(page.getByTestId('metrica-PV1')).toHaveCount(0)
     await expect(page.getByTestId('leia-junto-s1').getByRole('link', { name: /PV1/ })).toHaveCount(
