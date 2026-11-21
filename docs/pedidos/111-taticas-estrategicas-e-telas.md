@@ -104,6 +104,7 @@
 - E4.28 (react-frontend): gráficos, fechar a cobertura de 100% do web que o lote acusou.
 - E4.29 (tech-lead): delta do review dos gráficos, a cobertura de 100%.
 - E4.30 (node-backend): O14 com a develop que já tem o L1 a L3, os 2 conflitos de teste.
+- E4.31 (tech-lead): delta do review da resolução do merge do O14 com o L1 a L3.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -348,3 +349,4 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:12: fila1051: lote L1 a L3 verde (pronto 100%, pg 397, e2e 34) e MESCLADO na develop do back (!97, 3f1b3afd). Promoção e publicação na cadeia. O14 em conflito com a develop nova (2 testes do server): fila1104 prepara o merge, node-backend resolve.
 - 2026-11-20 23:13: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-16.md 76f553a91c275956b5fc3fc2a706a729236db19585f583613f1ef904d5f0105b
 - 2026-11-20 23:13: fila1104: merge da develop 3f1b3afd na o14-real em andamento com 2 conflitos de teste; E4.30 disparada.
+- 2026-11-20 23:17: E4.30 conflitos do O14 resolvidos sem git add (o sandbox barra o índice): qa-f6-painel com a lista da branch mais T7, EI_FL2, E5, E1, E9 e EI_FL3; painel-real-f6 com sem dado real T12, O26 e E2; server 3057. Commit do merge e lote pela fila1107; delta do review E4.31.
