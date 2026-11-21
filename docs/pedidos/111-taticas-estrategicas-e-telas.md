@@ -616,3 +616,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 09:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-45.md 5089552eb422a75edb666baeffb09e4755300d3c9a4a13a6ca74077a49c253bd
 - 2026-11-21 09:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-37.md b45e3035450ec45d52923d89d8accb661d0a4918a0be287a11abd6c1a31bfc11
 - 2026-11-21 09:12: E4.75 review do K-490 no back aprovado em 17436487 sem achados (igual ao front). Aguarda o QA.
+- 2026-11-21 09:15: E4.76 QA do K-490 no back aprovado em 17436487 (405 testes; e2e complementares 30; 2 de 3 mutantes mortos); A1 recomendado (nenhum teste prova que o CartaoO14 passa a largura do hook ao gráfico, nos dois webs) vai ao K-496. Lote do back pedido (fila1256).
