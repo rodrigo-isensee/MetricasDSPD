@@ -59,6 +59,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.38 (tech-lead): review do K-487 no front.
 - E2.39 (agile-coach): retrospectiva parcial da manhã de 21/11 (pedidos 111 e 112).
 - E2.40 (react-frontend): K-480 no front, recomendados A1 a A3 da UX do K-466 (exportação do S1, frase do motivo, selo da Sustentação).
+- E2.41 (react-frontend): K-480 no web do back, Visão geral com segmento único e o ramo do FL3 no SIS-CONS-03.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -298,3 +299,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 06:38: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-8.md 78de3c9795e6d690313f4ff9c7b856b9455c38dd65063b757b71bdfa5844a086
 - 2026-11-21 06:38: K-480 dividido por repositório: a parte do front (UX A1 a A3 do K-466) vai na E2.40; a parte original (prefixo Todos os projetos no resumo do EI-FL3 e o ramo do FL3 em SIS-CONS-03, review E1.39 do 111) é do web do back e entra depois, numa worktree do back. E4.60 (K-468 com a develop) com o node-backend.
 - 2026-11-21 06:43: E1.42 (K-491) feita sem commit: packages/mock/src/hashesFixados.test.ts (tabela explícita objeto para arquivo:linha; cai com o hash velho em cópia; 275 testes do mock) e o comentário do e2e tático (P-0038, P-0012 e P-0004 seguem os mesmos). Commit pedido (fila1209); depende das linhas do teste de paridade, que o K-468 muda: merge da develop depois do K-468, antes dos portões.
+- 2026-11-21 06:47: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-9.md 26b0e6845a740a4defbcb80496f36a04bda5df01aafd59c555d6f38832417d52
