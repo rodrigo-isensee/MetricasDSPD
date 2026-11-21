@@ -740,3 +740,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 19:50: K-500 prettier commitado (b04cc675): conferi o git diff -w, que mostra só linhas separadoras de tabela, ênfase com asterisco trocada por sublinhado e linhas em branco; texto igual ao aprovado no review E1.96. Segue no lote sem novo review.
 - 2026-11-21 20:03: K-497 mesclado na develop do front na repetição com carga baixa (MR !92; pronto e e2e de contraste verdes): as três falhas anteriores eram carga. Cartão em Pronto.
 - 2026-11-21 20:07: K-451 mesclado na develop do back (MR !131, develop 8819c267); cartão em Pronto. Libera o K-507 (mesmo plano 110).
+- 2026-11-21 20:25: K-500 (MR !132) e a especificação do K-501 (MR !133) mesclados na develop do back (acda1fb7). K-500 em Pronto; o K-501 segue aberto para a tela no front, depois do pacote do K-485. Frentes abertas: 13 (11 no back, 2 no front); a próxima merge libera vaga para o K-509 e o K-507.
