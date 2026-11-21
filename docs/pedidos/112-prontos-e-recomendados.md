@@ -66,6 +66,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.21 (tech-lead): review do K-479.
 - E1.22 (security-engineer): revisão de segurança do K-479 (package.json).
 - E1.23 (qa-engineer): QA do K-479.
+- E1.24 (devops-engineer): K-479 refeito no repositório do front, onde o incidente aconteceu.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -186,3 +187,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 03:56: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-15.md a19b31370cf59dcc3b9e593d0b27755c937657a15b37d850c2c0a712d8f6b5d2
 - 2026-11-21 03:56: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-3.md b0872a4ba4e4f2937c3367f941b28000ddb0de6148b61f67f661563c98f43280
 - 2026-11-21 03:56: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-11.md e4ac2eb3e56f3f928b74015b724cf95c1f5772c0cc97d679b1c77b0fd12eb78a
+- 2026-11-21 03:58: E1.23 QA do K-479 aprovado sem achados (parecer docs/qa/112-k479.md na worktree, head 83f67e28); aguarda review e segurança.
+- 2026-11-21 03:58: E1.22 segurança do K-479 aprovada sem achados (docs/security/112-k479.md na worktree, head 83f67e28); aguarda review.
+- 2026-11-21 03:59: E1.21 review do K-479 reprovado: A1 bloqueante (o incidente da F5 foi no repositório do front; no back as dependências são workspace:* e a checagem não pega o caso). ERRO-JARVIS: o brief E1.20 não nomeou o repositório do incidente. Decisão do time: a branch do back fica sem merge e é descartada na limpeza; o K-479 é refeito no front (E1.24, devops-engineer), com os recomendados A2 (comparar com a faixa declarada) e A3 (caso sem pacote no workspace) incorporados; A4 não se aplica no front.
+- 2026-11-21 04:00: E1.19 (K-482) feito pelo node-backend, sem commit (sandbox); hashes da base iguais, extensões ab5bb312 para ccdec7cb, testes verdes; commit e push pedidos ao assistente (fila1158).
