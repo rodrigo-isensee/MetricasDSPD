@@ -151,3 +151,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 01:48: fila1086: K-174 lote 1 MESCLADO na develop do back (!102, 8e93e1d8). fila1001: K-445 em conflito com a develop do front (F5 squash): 10 arquivos; fila1131 prepara o merge; react-frontend resolve.
 - 2026-11-21 02:24: fila1115: K-471 MESCLADO na develop do back (!103, 39ac8ed7; pg 398). K-478 aberto (worktree pela fila1138).
 - 2026-11-21 02:25: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-8.md ce188cda5b4196ae032281fc226346c39af348d339a3ee5e5ece173aad2c8243
+- 2026-11-21 02:29: E2.21 K-478 feito sem commit (colunasApiVersaoSemPessoa recusa coluna de pessoa no mapa; teste novo cai sem o filtro; lista fixa no K-236; server 3060). Commit e pg pela fila1139; review e segurança depois.
