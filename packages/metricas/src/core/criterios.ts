@@ -422,6 +422,42 @@ export const VERSAO_CRITERIO_T15_TAMANHO_SPRINT: VersaoCriterio = {
   afeta: ['T15'],
 }
 
+/**
+ * Pedido 110 (plano 110-plano-taticas-estrategicas, L1, decisão D-T7): o T7 (Fluxo de frentes) e o EI_FL2 passam a ler o dado real do BusinessMap. Nenhum cálculo muda
+ * (o T7 já usa só a frente); a métrica entra no mapa de origem real. Data = 2026-11-20, depois do marco zero de 19/11: marca nos gráficos.
+ */
+export const VERSAO_CRITERIO_T7_DADO_REAL: VersaoCriterio = {
+  id: 'criterio-2026-11-20-t7-dado-real',
+  data: '2026-11-20',
+  descricao:
+    'T7 (fluxo de frentes) e o EI_FL2 passaram a ser calculados com o dado real do BusinessMap; o cálculo não mudou; sem publicar com menos de 20 frentes',
+  afeta: ['T7', 'EI_FL2'],
+}
+
+/**
+ * Pedido 110 (plano 110-plano-taticas-estrategicas, L2): a previsão de término (E5) passa a ler o dado real do BusinessMap. Nenhum cálculo muda
+ * (a frente adicionada após o início segue o K-376); a métrica entra no mapa de origem real. Data = 2026-11-20, depois do marco zero de 19/11.
+ */
+export const VERSAO_CRITERIO_E5_DADO_REAL: VersaoCriterio = {
+  id: 'criterio-2026-11-20-e5-dado-real',
+  data: '2026-11-20',
+  descricao:
+    'A previsão de término (E5) passou a ser calculada com o dado real do BusinessMap; o cálculo não mudou; sem publicar com menos de 20 itens',
+  afeta: ['E5'],
+}
+
+/**
+ * Pedido 110 (plano 110-plano-taticas-estrategicas, L3, Q-5): E1 e E9 passam a um segmento único com todos os projetos (sai a separação
+ * Iniciativa × Melhoria) e entram no mapa de origem real. Data = 2026-11-20, depois do marco zero de 19/11: marca nos gráficos.
+ */
+export const VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO: VersaoCriterio = {
+  id: 'criterio-2026-11-20-e1-e9-segmento-unico',
+  data: '2026-11-20',
+  descricao:
+    'E1 e E9 passaram a ser calculados com o dado real do BusinessMap e com um segmento único, todos os projetos (sem separar Iniciativa e Melhoria); abaixo de 20 projetos concluídos em 12 semanas o percentil não é publicado e os pontos de cada projeto saem sempre',
+  afeta: ['E1', 'E9', 'EI_FL3'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -455,6 +491,9 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_HABILITADOR_T3,
   VERSAO_CRITERIO_T8_DADO_REAL,
   VERSAO_CRITERIO_T15_TAMANHO_SPRINT,
+  VERSAO_CRITERIO_T7_DADO_REAL,
+  VERSAO_CRITERIO_E5_DADO_REAL,
+  VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
 ]
 
 /**

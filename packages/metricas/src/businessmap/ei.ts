@@ -105,22 +105,25 @@ export function calcularEIBM(ctx: ContextoBM, f: FiltrosFluxo, nivel: NivelBM): 
     }
   }
 
-  // FL1: tipos de demanda (sem "Bug interno", que não é demanda entregável). FL3: tipos de projeto
-  // (Iniciativa, Melhoria; decisão Q4). FL2: frentes não têm tipo, um único segmento.
-  const segmentoPor = nivel === 'FL2' ? null : ('tipo' as const)
+  // FL1: tipos de demanda (sem "Bug interno", que não é demanda entregável). FL3: segmento único com todos os
+  // projetos (Q-5, pedido 110 L3). FL2: frentes não têm tipo, um único segmento.
+  const segmentoPor =
+    nivel === 'FL2' ? null : nivel === 'FL3' ? ('todos' as const) : ('tipo' as const)
   const tiposDoNivel = TIPOS_CARD.filter(
     (t) => (nivel !== 'FL1' || t !== 'Bug interno') && cards.some((m) => m.card.tipo === t),
   )
   const segmentos =
     nivel === 'FL2'
       ? [montar(null, null, itens)]
-      : tiposDoNivel.map((t) =>
-          montar(
-            slug(t),
-            t,
-            itens.filter((x) => x.tipo === t),
-          ),
-        )
+      : nivel === 'FL3'
+        ? [montar('todos', 'Todos os projetos', itens)]
+        : tiposDoNivel.map((t) =>
+            montar(
+              slug(t),
+              t,
+              itens.filter((x) => x.tipo === t),
+            ),
+          )
   return {
     base: baseAmostral(
       segmentos.reduce((s, x) => s + x.n, 0),

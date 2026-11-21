@@ -386,7 +386,7 @@ describe('T1, T2, T3, T4, T5, E1: divisões por zero e dados ausentes', () => {
       ),
     )
     const r = calcularE1(ctxDe(base), F)
-    const inic = r.segmentos.find((s) => s.chave === 'iniciativa')
+    const inic = r.segmentos.find((s) => s.chave === 'todos')
     expect(inic?.estatistica.status).toBe('ok')
     expect(inic?.variacaoMediana.status).toBe('indisponivel')
     expect(inic?.variacaoMediana.atual).not.toBeNull()
@@ -410,7 +410,7 @@ describe('T1, T2, T3, T4, T5, E1: divisões por zero e dados ausentes', () => {
         }
       }),
     )
-    const mel = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'melhoria')
+    const mel = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'todos')
     expect(mel?.estatistica.status).toBe('ok')
     if (mel?.estatistica.status === 'ok') expect(mel.estatistica.valor.fracaoAntesPct).toBe(0)
   })
@@ -708,7 +708,7 @@ describe('E1: variação da mediana contra o ano anterior', () => {
 
   it('com 20 projetos na janela e 20 na janela de um ano antes, calcula a variação percentual', () => {
     const base = umaBase([...projetos('N', '2026-08', 10, 20), ...projetos('A', '2025-08', 17, 20)])
-    const inic = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'iniciativa')
+    const inic = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'todos')
     expect(inic?.variacaoMediana.status).toBe('ok')
     const { atual, anterior, variacaoPct } = inic?.variacaoMediana as {
       atual: number
@@ -732,14 +732,14 @@ describe('E1: variação da mediana contra o ano anterior', () => {
       ] as [string, string][],
     }))
     const base = umaBase([...projetos('N', '2026-08', 10, 20), ...zero])
-    const inic = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'iniciativa')
+    const inic = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'todos')
     expect(inic?.variacaoMediana).toMatchObject({ status: 'indisponivel', anterior: 0 })
     expect(inic?.variacaoMediana.variacaoPct).toBeNull()
   })
 
   it('só o período anterior publicado: atual fica nulo e a variação indisponível', () => {
     const base = umaBase([...projetos('N', '2026-08', 10, 5), ...projetos('A', '2025-08', 17, 20)])
-    const inic = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'iniciativa')
+    const inic = calcularE1(ctxDe(base), F).segmentos.find((s) => s.chave === 'todos')
     expect(inic?.variacaoMediana).toMatchObject({ status: 'indisponivel', atual: null })
     expect(inic?.variacaoMediana.anterior).not.toBeNull()
   })
@@ -755,5 +755,23 @@ describe('auxiliares de fixture', () => {
       umCard({ id: 'U', criado: em(0, '08:00'), trilha: [], dataAcordada: em(2, '12:00') }).card
         .data_acordada,
     ).not.toBeNull()
+  })
+})
+
+describe('E1: segmento único (Q-5, plano 110 L3)', () => {
+  const proj = (tipo: 'Iniciativa' | 'Melhoria', n: number) =>
+    varios(n, (i) => entregue(`${tipo}${i}`, i % 10, (i % 10) + 1, { gran: 'projeto', tipo }))
+
+  it('Iniciativa e Melhoria entram juntas num segmento só (todos); 12 + 8 = 20 publica, 12 + 7 não', () => {
+    const ok = calcularE1(ctxDe(umaBase([...proj('Iniciativa', 12), ...proj('Melhoria', 8)])), F)
+    expect(ok.segmentoPor).toBe('todos')
+    expect(ok.segmentos.map((s) => [s.chave, s.rotulo])).toEqual([['todos', 'Todos os projetos']])
+    expect(ok.segmentos[0]?.n).toBe(20)
+    expect(ok.segmentos[0]?.estatistica.status).toBe('ok')
+    const pouco = calcularE1(ctxDe(umaBase([...proj('Iniciativa', 12), ...proj('Melhoria', 7)])), F)
+    const seg = pouco.segmentos[0]
+    expect(seg?.estatistica).toMatchObject({ status: 'insuficiente', n: 19, minimo: 20 })
+    expect(seg?.estatistica).not.toHaveProperty('valor')
+    expect(seg?.pontos).toHaveLength(19) // os pontos de cada projeto saem sempre
   })
 })

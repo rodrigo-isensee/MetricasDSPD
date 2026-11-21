@@ -96,6 +96,15 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'TENDENCIA_FLUXO',
   // Pedido 077 (L7, K-211): a tendência da sustentação lê só o Acelerato real.
   'TENDENCIA_SUST',
+  // Pedido 110 (plano 110-plano-taticas-estrategicas, L1, decisão D-T7): o T7 Fluxo de frentes e o EI_FL2 leem só a base real (frentes do BusinessMap; nenhum cálculo muda); abaixo de 20 frentes não publica estatística. Versão de critério `criterio-2026-11-20-t7-dado-real`.
+  'T7',
+  'EI_FL2',
+  // Pedido 110 (plano 110-plano-taticas-estrategicas, L2): a Previsão de término (E5) lê só a base real (a frente adicionada após o início segue a regra do K-376; nenhum cálculo muda). Versão de critério `criterio-2026-11-20-e5-dado-real`.
+  'E5',
+  // Pedido 110 (plano 110-plano-taticas-estrategicas, L3, Q-5): E1, E9 e EI_FL3 leem só a base real, com segmento único (todos os projetos, sem separar Iniciativa e Melhoria). Versão de critério `criterio-2026-11-20-e1-e9-segmento-unico`.
+  'E1',
+  'E9',
+  'EI_FL3',
   // Pedido 110 (E2.321, P-110-52): a Visão geral usa o dado real; só compõe as partes de métricas reais (O/T/S e as esperas FL1 e SUST), e o Estratégico, FL2 e FL3 saem sem dado com o motivo.
   'VISAO_GERAL',
 ])

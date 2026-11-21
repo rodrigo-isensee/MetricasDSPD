@@ -189,7 +189,8 @@
           "type": "string",
           "enum": [
             "tipo",
-            "prioridade"
+            "prioridade",
+            "todos"
           ]
         },
         {

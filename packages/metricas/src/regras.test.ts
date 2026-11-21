@@ -210,10 +210,10 @@ describe('regras de ordem e segmentação (B4, Q4, Q5)', () => {
     }
   })
 
-  it('E1 segmenta por tipo de projeto: nenhum segmento mistura Iniciativa e Melhoria', () => {
+  it('E1 tem um segmento único com todos os projetos (Q-5): sem separar Iniciativa e Melhoria', () => {
     const r = calcularE1(ctx.bm, fluxo({ tipo: '12m' }))
-    expect(r.segmentoPor).toBe('tipo')
-    expect(r.segmentos.map((s) => s.rotulo)).toEqual(['Iniciativa', 'Melhoria'])
+    expect(r.segmentoPor).toBe('todos')
+    expect(r.segmentos.map((s) => [s.chave, s.rotulo])).toEqual([['todos', 'Todos os projetos']])
   })
 
   it('E2 conta Melhoria, Iniciativa e Dívida técnica como evolução (Q5)', () => {

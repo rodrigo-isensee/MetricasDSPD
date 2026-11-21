@@ -157,8 +157,9 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   const chaves = (d?.segmentos ?? []).map((s) => s.chave ?? '')
   const [aba, setAba] = useParametroLocal(`ei_${sufixo}`, chaves, chaves[0] ?? '')
   const seg = d && (d.segmentos.find((s) => (s.chave ?? '') === aba) ?? d.segmentos[0])
-  const segmentado = !!d?.segmentoPor
-  const rotuloSeg = seg?.rotulo ? maiusculo(seg.rotulo) : null
+  const unico = d?.segmentoPor === 'todos'
+  const segmentado = !!d?.segmentoPor && !unico
+  const rotuloSeg = seg?.rotulo && !unico ? maiusculo(seg.rotulo) : null
   const idSeg = seg?.chave ? `${sufixo}-${seg.chave}` : sufixo
   const est = seg?.estatistica
   const fmt = (v: number) =>
@@ -168,8 +169,8 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   if (d && seg && est) {
     leitura =
       est.status === 'ok'
-        ? `${nome}o cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`
-        : `${nome}${fmtInteiro(est.n)} de 20 itens mínimos: nenhuma das duas visões é publicada.`
+        ? `${nome}o cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+        : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
   }
   const temSerie =
     !!seg && seg.estatistica.status === 'ok' && seg.serie.some((p) => p.cliente !== null)

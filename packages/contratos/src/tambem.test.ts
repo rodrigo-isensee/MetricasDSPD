@@ -144,11 +144,8 @@ const EXEMPLOS: Record<CodigoTambemFase1, unknown> = {
         faixa: '61 a 90',
       },
     ],
-    segmentoPor: 'tipo',
-    referenciasP85: [
-      { tipo: 'Iniciativa', referenciaP85: { status: 'insuficiente', n: 3, minimo: 20, janela } },
-      { tipo: 'Melhoria', referenciaP85: { status: 'insuficiente', n: 0, minimo: 20, janela } },
-    ],
+    segmentoPor: 'todos',
+    referenciaP85: { status: 'insuficiente', n: 3, minimo: 20, janela },
   },
 }
 

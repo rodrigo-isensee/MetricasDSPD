@@ -248,7 +248,7 @@ export const resultadoE7 = fechado({
   ),
 })
 
-/** E9 Projetos aguardando início. Projeto tem código e título; não é pessoa. Os P85 vêm do E1, um por tipo. */
+/** E9 Projetos aguardando início. Projeto tem código e título; não é pessoa. O P85 vem do E1, um só (Q-5). */
 export const resultadoE9 = fechado({
   ...comum,
   projetos: z.array(
@@ -262,14 +262,9 @@ export const resultadoE9 = fechado({
       faixa: z.string(),
     }),
   ),
-  segmentoPor: z.literal('tipo'),
-  /** Uma referência por tipo de projeto (regra 7, Q4): Iniciativa e Melhoria nunca no mesmo P85; mínimo 20 por tipo. */
-  referenciasP85: z.array(
-    fechado({
-      tipo: z.enum(['Iniciativa', 'Melhoria']),
-      referenciaP85: estatisticaSchema(fechado({ p85: z.number() })),
-    }),
-  ),
+  segmentoPor: z.literal('todos'),
+  /** Q-5: uma referência P85 só, com todos os projetos concluídos; abaixo de 20 sai insuficiente. */
+  referenciaP85: estatisticaSchema(fechado({ p85: z.number() })),
 })
 
 /**

@@ -528,6 +528,18 @@ describe('filtros e aplicabilidade (IF-003, IF-004)', () => {
     expect(fluig).toEqual(todos)
   })
 
+  it('EI-FL3 tem um segmento só (Q-5): Iniciativa e Melhoria juntas, chave todos', () => {
+    const e = [
+      ...cards(12, { gran: 'projeto', tipo: 'Iniciativa' }),
+      ...cards(12, { gran: 'projeto', tipo: 'Melhoria' }),
+    ]
+    const r = calcularEIBM(ctxDe(e), F, 'FL3')
+    expect(r.segmentoPor).toBe('todos')
+    expect(r.segmentos.map((s) => [s.chave, s.rotulo, s.n])).toEqual([
+      ['todos', 'Todos os projetos', 24],
+    ])
+  })
+
   it('O6 segue o filtro de tipo, como o O3 de onde deriva', () => {
     const e = [
       ...cards(25, { tipo: 'Melhoria', classe: 'Padrão' }),

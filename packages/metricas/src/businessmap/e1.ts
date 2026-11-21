@@ -15,11 +15,10 @@ import {
   r2,
   selecionar,
 } from './comum'
-import { slug } from '../slug'
 import type { ContextoBM } from './indice'
 
-/** Tipos de projeto (decisão Q4): cada um tem a própria estatística. */
-export const TIPOS_PROJETO = ['Iniciativa', 'Melhoria'] as const
+/** Segmento único (Q-5, plano 110 L3): todos os projetos juntos; Iniciativa × Melhoria não se separa mais. */
+export const SEGMENTO_TODOS_PROJETOS = { chave: 'todos', rotulo: 'Todos os projetos' } as const
 
 /** Projeto concluído com os tempos em dias úteis (criação → início = "antes do início"). Fonte única do E1 e da referência do E9. */
 export function concluidosDeProjeto(ctx: ContextoBM, f: FiltrosFluxo) {
@@ -36,16 +35,15 @@ export function concluidosDeProjeto(ctx: ContextoBM, f: FiltrosFluxo) {
 
 /**
  * E1: lead time de projetos (criação do card aprovado → entrega), antes e depois do início.
- * Segmentado por tipo de projeto (4.2): Iniciativa e Melhoria nunca entram na mesma mediana.
+ * Um segmento só, com todos os projetos (Q-5): abaixo de 20 concluídos na janela o percentil sai insuficiente; os pontos saem sempre.
  */
 export function calcularE1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE1 {
   const periodo = periodoDe(ctx, f)
   const janela = janelaPercentis(ctx, f, 'projeto')
-  const todos = concluidosDeProjeto(ctx, f)
+  const itens = concluidosDeProjeto(ctx, f)
   const ant = janelaDeslocada(janela, 12)
   const am = (vs: readonly number[]) => amostraBM('projeto', vs, janela)
-  const segmentos = TIPOS_PROJETO.map((tipo) => {
-    const itens = todos.filter((i) => i.m.card.tipo === tipo)
+  const segmentos = [SEGMENTO_TODOS_PROJETOS].map((seg) => {
     const naJanela = itens.filter((i) => dentro(ctx, i.entrega, janela))
     const noPeriodo = itens.filter((i) => dentro(ctx, i.entrega, periodo))
     const antVals = itens.filter((i) => dentro(ctx, i.entrega, ant)).map((i) => i.total)
@@ -55,8 +53,8 @@ export function calcularE1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE1 {
     const antMed = publicavel(antVals.length) ? medianaDe(am(antVals)) : null
     const ok = atualMed !== null && antMed !== null && antMed !== 0
     return {
-      chave: slug(tipo),
-      rotulo: tipo,
+      chave: seg.chave,
+      rotulo: seg.rotulo,
       n: naJanela.length,
       pontos: ordenarNeutro(
         noPeriodo.map((i) => ({
@@ -95,7 +93,7 @@ export function calcularE1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE1 {
     ),
     criterios: criterios('E1', periodo, janela, ctx),
     janelaPercentis: janela,
-    segmentoPor: 'tipo',
+    segmentoPor: 'todos',
     segmentos,
   }
 }

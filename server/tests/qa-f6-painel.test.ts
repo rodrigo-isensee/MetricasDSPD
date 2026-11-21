@@ -105,9 +105,9 @@ describe('QA F6 (CA do selo): origem exata por métrica e motivo', () => {
     const comp = ['O22', 'O23', 'O26'] as MetricaId[];
     for (const id of ficticiasFL1) { expect(origemDaMetrica(id), id).toBe('sem-dado'); expect(motivoDaOrigemSemDado(id), id).toBe('aguardando campo no quadro'); }
     for (const id of comp) expect(origemDaMetrica(id), id).toBe('sem-dado');
-    expect(METRICA_IDS.filter((m) => origemDaMetrica(m) === 'real').sort()).toEqual([...REAIS, ...REAIS_BLOQUEIO, 'O8', 'O12', 'O15', 'O16', 'O17', 'O18', 'O20', 'O21', 'O24', 'O25', 'PV1', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'EI_SUST', 'T1', 'T10', 'T2', 'T3', 'T4', 'T6', 'T8', 'T9', 'T11', 'T15', 'TENDENCIA_FLUXO', 'TENDENCIA_SUST', 'VISAO_GERAL'].sort());
+    expect(METRICA_IDS.filter((m) => origemDaMetrica(m) === 'real').sort()).toEqual([...REAIS, ...REAIS_BLOQUEIO, 'O8', 'O12', 'O15', 'O16', 'O17', 'O18', 'O20', 'O21', 'O24', 'O25', 'PV1', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'EI_SUST', 'T1', 'T10', 'T2', 'T3', 'T4', 'T6', 'T8', 'T9', 'T11', 'T15', 'T7', 'EI_FL2', 'E5', 'E1', 'E9', 'EI_FL3', 'TENDENCIA_FLUXO', 'TENDENCIA_SUST', 'VISAO_GERAL'].sort());
     // FL2 (menos T1, T2, T4 e T6, reais no pedido 105, E7.100, o T9, E7.68, o T10, E7.77, e o T11, E7.64), FL3 nunca reais (a VISAO_GERAL é real desde o pedido 110, E2.321, só com as partes reais; tático e estratégico ficam fora do recorte); da sustentação, só as 7 do plano 056 (E2.115)
-    for (const id of METRICA_IDS.filter((m) => (/^(T|E)\d/.test(m) && !['T1', 'T2', 'T3', 'T4', 'T6', 'T8', 'T9', 'T10', 'T11', 'T15'].includes(m)))) expect(origemDaMetrica(id), id).toBe('sem-dado');
+    for (const id of METRICA_IDS.filter((m) => (/^(T|E)\d/.test(m) && !['T1', 'T2', 'T3', 'T4', 'T6', 'T8', 'T9', 'T10', 'T11', 'T15', 'T7', 'E1', 'E5', 'E9'].includes(m)))) expect(origemDaMetrica(id), id).toBe('sem-dado');
   });
 });
 

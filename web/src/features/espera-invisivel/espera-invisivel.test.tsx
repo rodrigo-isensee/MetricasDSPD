@@ -69,21 +69,18 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(within(el).queryByTestId('par-indice')).toBeNull()
   })
 
-  it('FL2 não segmenta (sem abas); FL3 mostra Iniciativa e Melhoria separadas, ambas em amostra insuficiente', async () => {
+  it('FL2 e FL3 não segmentam (sem abas); FL3 é um segmento único, sem prefixo nem sufixo de tipo', async () => {
     const { el: fl2, unmount } = await pronto('EI-FL2')
     expect(within(fl2).queryByRole('tablist')).toBeNull()
     expect(within(fl2).getByTestId('ei-indice-fl2')).toHaveTextContent('64%')
     unmount()
     const { el: fl3 } = await pronto('EI-FL3')
-    const abas = within(fl3)
-      .getAllByRole('tab')
-      .map((a) => a.textContent)
-    expect(abas.some((t) => t.startsWith('Melhoria'))).toBe(true)
-    expect(abas.some((t) => t.startsWith('Iniciativa'))).toBe(true)
+    expect(within(fl3).queryByRole('tablist')).toBeNull()
+    expect(within(fl3).queryByRole('tab')).toBeNull()
     expect(within(fl3).getByTestId('amostra-insuficiente-EI-FL3')).toBeInTheDocument()
+    expect(within(fl3).getByTestId('leitura-EI-FL3')).not.toHaveTextContent(/Todos os projetos:/)
+    expect(within(fl3).queryByText(/·\s*Todos os projetos/)).toBeNull()
     expect(within(fl3).queryByRole('button', { name: /evolução mensal/ })).toBeNull()
-    await userEvent.click(within(fl3).getByRole('tab', { name: /Iniciativa/ }))
-    expect(within(fl3).getByTestId('amostra-insuficiente-EI-FL3')).toHaveTextContent(/0 de 20/)
   })
 
   it('Sustentação: abas P1 a P5 em horas úteis, legenda de fonte diferente e sem unidade de dias do fluxo', async () => {
@@ -200,6 +197,38 @@ describe('Espera invisível por nível, segmentada', () => {
     await userEvent.click(within(el).getByRole('tab', { name: /Requisição/ }))
     expect(roteador.state.location.search).toContain('ei_fl1=requisicao')
     expect(grafico().getAttribute('data-testid')).toBe('ei-evolucao-fl1-requisicao')
+  })
+
+  it('Estratégico, segmento único com amostra suficiente: a leitura avisa que os tipos de projeto estão juntos, sem rótulo de tipo', async () => {
+    const dados = await fonteDeTeste.obter('EI_FL1', {
+      equipe: [],
+      tipo: [],
+      sistema: [],
+      periodo: { tipo: '12m' },
+    })
+    const ok = dados.segmentos.find((x) => x.estatistica.status === 'ok')!
+    renderizarCartao(
+      <CartaoEI
+        nivel="FL3"
+        periodo={{ tipo: '12m' }}
+        q={{
+          estado: 'ok',
+          dados: {
+            ...dados,
+            nivel: 'FL3',
+            segmentoPor: 'todos',
+            segmentos: [{ ...ok, chave: 'todos', rotulo: 'Todos os projetos' }],
+          },
+          erro: null,
+          atualizando: false,
+          recarregar: () => undefined,
+        }}
+      />,
+    )
+    const leitura = await screen.findByTestId('leitura-EI-FL3')
+    expect(leitura).toHaveTextContent('Todos os tipos de projeto estão juntos.')
+    expect(leitura).not.toHaveTextContent(/Todos os projetos:/)
+    expect(screen.queryByRole('tablist')).toBeNull()
   })
 
   it('Estratégico: com série publicável, o gráfico abre, fecha e devolve o foco (o mock do FL3 tem amostra insuficiente)', async () => {

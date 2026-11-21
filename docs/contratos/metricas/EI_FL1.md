@@ -124,7 +124,7 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.EI_FL1`); a fotografia versionada 
       "required": ["inicio","fim","unidade","quantidade"],
       "additionalProperties": false
     },
-    "segmentoPor": {"anyOf":[{"type":"string","enum":["tipo","prioridade"]},{"type":"null"}]},
+    "segmentoPor": {"anyOf":[{"type":"string","enum":["tipo","prioridade","todos"]},{"type":"null"}]},
     "segmentos": {
       "type": "array",
       "items": {
