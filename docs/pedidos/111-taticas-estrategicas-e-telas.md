@@ -47,6 +47,7 @@
 - E1.33 (qa-engineer): QA do L7.
 - E1.34 (security-engineer): parecer de segurança do L7 (fato_vinculo, GRANT por nome, projetor).
 - E1.35 (node-backend): L4 com a develop que já tem o L1 a L3, conflitos.
+- E1.36 (tech-lead): delta do review da resolução do merge do L4 com a develop.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -359,3 +360,4 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:21: fila992: lote da F5 com e2e 60 verdes, pronto caído só na cobertura do web (instruções 99,95%, ramos 99,93%). Não mesclado. E2.25.
 - 2026-11-20 23:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-23.md 87236865d589a9d4e6fdca9c937bdf88a4be457a788f0c71032810d2f1f9269b
 - 2026-11-20 23:22: E4.31 delta do review do merge do O14 aprovado em df4f8231 (58 ids iguais a METRICAS_ORIGEM_REAL; sem achado novo). OK pela fila1108: lote, merge, promoção, publicação e pacotes 0.5.0. E2.25 F5 cobertura disparada.
+- 2026-11-20 23:25: E1.35 conflitos do L4 resolvidos sem git add (criterios.ts e o teste com a versão do T12 do L4 sobre a develop; o pg do painel real com o lado da develop); metricas 1545 com 100%, server 3056. Commit do merge pela fila1109; delta E1.36 depois do sha.
