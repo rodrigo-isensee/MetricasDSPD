@@ -153,6 +153,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.84 (node-backend): K-502, docblock duplicado em calendario.ts e o mutante da condição 2 do lote 2 do K-174.
 - E1.85 (react-frontend): K-446 no web do back, aviso Desfazer sem cronômetro e Mostrar nesta visita, igual ao front.
 - E1.86 (devops-engineer): K-503, papel que roda a consulta T0 da H-1 do discovery do K-274.
+- E1.87 (react-frontend): K-504, portar ao web do back o marcador do cartão oculto do K-074 F2 e tirar o aviso Desfazer com cronômetro (decisão 1 do K-446).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -503,3 +504,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:42: entrega conferida dc0ccf15afbedfde1f7f4e0f3c031bb9c46dff67
 - 2026-11-21 10:44: E1.86 (K-503) feita sem commit: a T0 segue com o dspd_coletor, sem papel nem GRANT novo; a H-1 deixa de ler pgmigrations e lê o rastro das migrações (0044: coluna ref_workflow.habilitado; 0045: 47 linhas de ref_time com registrado_por correcao-098-E4); parecer 112-k503-papel-t0.md do devops com A1 recomendado (o run_on exato só o dspd_migrador lê). docs:check ok. Para o review conferir: 47 linhas da 0045 contra os 48 times ativos da H-2. Commit local pedido (fila1280).
 - 2026-11-21 10:44: entrega conferida b1ef6c393234a7b69af87d0ae5a7bc01d11b6877
+- 2026-11-21 10:46: E1.87 (K-504) lançada na mesma worktree e branch do K-446 (k446-web-desfazer, por cima do dc0ccf15), por tocar os mesmos arquivos (corte por arquivo).
+- 2026-11-21 10:46: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-19.md b127152e3b991bd282362ae57d69a0da50e9eb961ce92f6e82e3535e14b0a804
