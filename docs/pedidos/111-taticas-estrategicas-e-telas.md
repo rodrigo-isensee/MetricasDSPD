@@ -60,6 +60,7 @@
 - E1.46 (tech-lead): delta do review do merge da develop no L7.
 - E1.47 (qa-engineer): delta do QA do merge da develop no L7.
 - E1.48 (security-engineer): segurança dos GRANTs do L7 (fato_vinculo).
+- E1.49 (node-backend): L7 com a develop, cobertura do server de volta a 100%.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -540,3 +541,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 06:43: merge da develop no K-468 em 1b05ef3b (mensagem padrão do git; a certa vai no MR). Deltas E4.61 e E4.62 lançados.
 - 2026-11-21 06:44: E4.62 delta do QA do merge no K-468 aprovado em 1b05ef3b (81 e 242 testes; hashes iguais aos da develop). Aguarda o delta do review.
 - 2026-11-21 06:45: E4.61 delta do review do merge no K-468 aprovado em 1b05ef3b. Lote pedido (fila1210).
+- 2026-11-21 07:08: lote do L7 não mesclado: pg 403 e e2e 531 verdes; pronto do server caiu só na cobertura (99,93% de ramos e funções, 3 ramos de 4950). E1.49 ao node-backend para cobrir.
+- 2026-11-21 07:08: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-27.md b25320490399b45fba0de1c14af6d2694d8d13329e736ca040656f32a3536f13
