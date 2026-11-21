@@ -183,6 +183,7 @@
 - E4.78 (react-frontend): K-496 no front, a conta de corte do rótulo do O14 vem do Barras e o CartaoO14 passa a largura do hook ao gráfico, com teste.
 - E4.79 (tech-lead): review do K-496.
 - E4.80 (qa-engineer): QA do K-496.
+- E4.81 (react-frontend): K-496 no web do back, igual ao front, mais o teste do tick do Barras.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -639,3 +640,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 18:30: K-473 mesclado na develop do back (MR !127, develop 8422fc09; pronto completo e pg 403 verdes); cartão em Pronto. A próxima promoção à homolog leva a migração 0047 e grants novos, com o SQL em deploy/sql para o DBA: aviso ao dono no marco da promoção.
 - 2026-11-21 18:34: E4.80 QA do K-496 aprovado em baf480e (outro repositório) (456 vitest; e2e complementares 32 com axe; quatro mutantes mortos e um vivo); A1 recomendado: nenhum teste prova que o tick do Barras corta pela largura recebida (mutante corteDoRotulo(110) sobrevive), vai à parte do web do K-496 ou a cartão novo. Dois portões verdes; commit e lote do front pedidos (fila1329). A parte do web do back do K-496 espera o K-490 back entrar.
 - 2026-11-21 18:57: K-490 back mesclado na develop do back (MR !128, develop ebb3348b; pronto completo e e2e complementares 30 verdes); com o front (!88), o K-490 está inteiro; cartão em Pronto. Libera a parte do web do K-496: worktree pedida (fila1330).
+- 2026-11-21 18:57: E4.81 (K-496, parte do web do back) lançada na worktree k496-web (base ebb3348b), com o A1 do QA E4.80 (teste do tick do Barras cortando pela largura recebida).
+- 2026-11-21 18:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-38.md 3e072287ca65b7738bac63817a0562a5bac09e9379c09139b814d11dc711e22e
