@@ -92,6 +92,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.37 (security-engineer): revisão de segurança do K-484.
 - E1.38 (qa-engineer): QA do K-484.
 - E1.39 (node-backend): K-482 com a develop, hash das extensões no teste de paridade do web.
+- E1.40 (tech-lead): delta do review do K-482.
+- E1.41 (qa-engineer): delta do QA do K-482.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -278,3 +280,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:48: lote do K-482 não mesclado: pg verde, pronto do web vermelho no nucleoMock.paridade (hash das extensões novo com a develop + K-482, e o teste do web não foi atualizado; ERRO do brief E1.19, que só citou os testes do mock). Merge da develop na branch pedido (fila1192); depois o node-backend atualiza o hash do teste do web com as 4 condições do review E2.25.
 - 2026-11-21 05:49: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-11.md 5df74b1523d9408320ed9f23d4fc247eb37000d0c8e8bc355122a24d78b7f001
 - 2026-11-21 05:52: E1.39 feita sem commit: só o hash das extensões no teste do web muda (fac7c94b para e9df234a); base 1e620137 e Acelerato 797abc95 iguais; 81 testes do web/src/data e 271 do mock. Comentário antigo com o hash velho em e2e/tests-api/tatico-011-lote2.spec.ts:11: o delta do review decide se entra agora ou vira cartão. Commit pedido (fila1194).
+- 2026-11-21 05:56: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-25.md 5d4aeb275487e4d5dcde046095fb6b8ef569f874b393f508eb82ae9710c3f426
+- 2026-11-21 05:56: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-19.md a3735c7879b22b27ea6d6350cef2b775084eb168b618405a3f253ea375f91fbd
