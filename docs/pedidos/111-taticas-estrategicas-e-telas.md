@@ -184,6 +184,8 @@
 - E4.79 (tech-lead): review do K-496.
 - E4.80 (qa-engineer): QA do K-496.
 - E4.81 (react-frontend): K-496 no web do back, igual ao front, mais o teste do tick do Barras.
+- E4.82 (tech-lead): review do K-496 no web.
+- E4.83 (qa-engineer): QA do K-496 no web.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -643,3 +645,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 18:57: E4.81 (K-496, parte do web do back) lançada na worktree k496-web (base ebb3348b), com o A1 do QA E4.80 (teste do tick do Barras cortando pela largura recebida).
 - 2026-11-21 18:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-38.md 3e072287ca65b7738bac63817a0562a5bac09e9379c09139b814d11dc711e22e
 - 2026-11-21 19:05: E4.81 (K-496 no web do back) feita sem commit: corteDoRotulo exportada do Barras e usada no YAxis e no teste do O14; teste de render da largura do CartaoO14; teste do tick do Barras cortando pela largura recebida (A1 do QA E4.80); três mutantes mortos em cópia com canário; 450 verdes. Commit e push pedidos (fila1331).
+- 2026-11-21 19:06: entrega conferida 40d9294b296882b1c84fca9aa001de8ef3412de8
+- 2026-11-21 19:06: portões lançados: E4.82 K-496 no web; E4.83 K-496 no web.
+- 2026-11-21 19:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-47.md 0385cdde0bfd2d0c4b9f72631cec2a30f7e91fe7c70af95642606aba69941b80
+- 2026-11-21 19:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-39.md 55efc60e9599fcf50d0e5dc2a901e53de907261b35df4e8ceebf7b25d9f483d8
