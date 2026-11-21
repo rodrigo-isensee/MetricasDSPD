@@ -125,6 +125,7 @@
 - E4.33 (software-architect): orçamento F8 dos gráficos, a saída técnica como emenda do ADR 0003.
 - E4.34 (node-backend): K-468, recomendados do O14 por Origem (textos de teste e constante sem uso).
 - E4.35 (node-backend): K-468, conferência do commit com o escopo de arquivos certo.
+- E4.36 (node-backend): K-468, diff mínimo no qa-f6-painel.test.ts (só o título).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -435,3 +436,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 04:08: O14 no ar na homolog (pipeline 192532, homolog 347dd5b1) e pacotes 0.5.0 publicados. E4.34 (K-468) feito pelo node-backend sem commit (sandbox); commit pedido ao assistente (fila1161). K-469 liberado (worktree pedida na fila1161).
 - 2026-11-21 04:12: K-468 commitado pelo assistente (f28495f0, push sem MR). ERRO-JARVIS: o brief E4.34 declarou o escopo em pastas que não batem com os 3 arquivos pedidos no Entregar; a conferência recusou. Conserto: E4.35, conferência pelo mesmo papel com o escopo certo, sem mudar código.
 - 2026-11-21 04:12: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-22.md 48922fb17a9ba8f45689c74aaca403eed769bd41d92a0dca7dd16f31a9146ec1
+- 2026-11-21 04:13: E4.35 parou: qa-f6-painel.test.ts reformatado inteiro no commit f28495f0 (+316 -120). ERRO-JARVIS: a liberação de prettier na fila1161 valia para teste dentro do format:check; o server não entra nele. Decisão do Jarvis (técnica, diff mínimo): opção b, E4.36 restaura o arquivo e reaplica só o título.
+- 2026-11-21 04:13: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-23.md 08b51357d465416c73a226b33fb260e7710f029ae4b25a983ac35c26d0456096

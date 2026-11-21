@@ -216,3 +216,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:10: E1.30 volta do K-479 no front feita (0324b45 (outro repositório), 20 testes verdes); push pedido (fila1163); depois, delta da segurança e do review.
 - 2026-11-21 04:11: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-5.md db35630c7f0d4cf16520a31f1491f8fb793684bd776db7787006153b80161b77
 - 2026-11-21 04:11: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-18.md b6315e7cb35abbf419e8003d972ee50b1707331eac92a0dc1612a6d13ce214b4
+- 2026-11-21 04:14: E1.32 delta do review do K-479 no front aprovado em 0324b45a (outro repositório): A3 e A5 resolvidos, S1 coberta, 3 mutantes mortos. Aguarda a revalidação da segurança.
