@@ -94,3 +94,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:34: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-8.md fa5b67127ef82a14d85257a62c3801cf7d7eab2113ffbc1293d66ec1d9d2b421
 - 2026-11-20 22:34: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-4.md 2dffaf8bf7d21102cdde7fe56bb16b3d39caef0a45b165f57064928cd64146d7
 - 2026-11-20 22:34: fila1091: lote 2 do K-174 commitado (436c4313); review E1.17 e QA E1.18 disparados. fila1092: parecer do K-459 movido para a front-k459. fila1055: F10a mesclada na develop do front (!68, complementares 30 verdes sozinho).
+- 2026-11-20 22:36: E1.17 review do lote 2 do K-174: código aprovado em 436c4313; entra só se o QA medir pelo menos 30% de queda na M0c ou 20% no gerarBaseMock (critério ganho-lote-2 do plano); se não, a branch é descartada e o K-174 fecha pelo lote 1. A1 e A2 recomendados (vão ao K-474).
