@@ -204,6 +204,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.135 (qa-engineer): delta do QA do K-497.
 - E1.136 (ux-designer): delta da UX do K-497.
 - E1.137 (node-backend): K-461, uma lista só das métricas com origem real nos testes do F6.
+- E1.140 (node-backend): K-498, a tabela de hashes fixados do mock acusa fixação nova fora dela.
 - E1.138 (tech-lead): review do K-461.
 - E1.139 (qa-engineer): QA do K-461.
 
@@ -699,3 +700,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 18:00: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-43.md 8e4801cec546577a9e85b433a890aee7572e6cbd65b58fc28cb63d1660ec2814
 - 2026-11-21 18:05: E1.138 review do K-461 aprovado em d46f5b26 (lista independente do código; três mutantes no mapa mortos em cópia; nada ficou mais frouxo); A1 recomendado (o cast as MetricaId[] deixa passar id errado na compilação; o teste pega ao rodar) fica registrado sem cartão. Aguarda o QA E1.139.
 - 2026-11-21 18:10: K-491 mesclado na develop do back na repetição com carga baixa (MR !126, develop 3fee6b94; pronto completo verde): os timeouts anteriores eram carga. Cartão em Pronto; libera o K-498 (hashesFixados). Fila do back segue: K-473, K-490 back, desenho, K-493 e os demais.
+- 2026-11-21 18:11: E1.139 QA do K-461 aprovado em d46f5b26 (74 verdes; mutantes de tirar O25 e pôr T12 mortos em cópia). Dois portões verdes; commit e lote pedidos (fila1321). Lição do QA para os próximos briefs de mutante: o cache do vitest não relê uma dependência mudada numa cópia; forçar a releitura (mudar o arquivo de teste ou limpar o cache) e provar com um canário antes de contar sobrevivente; vai à sugestão do K-506.
+- 2026-11-21 18:11: E1.140 (K-498) lançada na worktree k498-hashes (base 3fee6b94, com o K-491).
+- 2026-11-21 18:11: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-22.md c04d0c5abe1d2299300b70b96afa6753f4423718693474aae4f491ed97310a21
