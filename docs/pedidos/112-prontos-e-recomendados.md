@@ -53,6 +53,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.32 (qa-engineer): QA do K-466.
 - E2.33 (ux-designer): revisão de UX do K-466.
 - E2.34 (react-frontend): volta única do K-466 (QA A1 e A2, review A1).
+- E2.35 (qa-engineer): delta do QA do K-466.
+- E2.36 (tech-lead): delta do review do K-466.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -245,3 +247,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:44: E2.31 review do K-466 aprovado em f89e037b (outro repositório) (docs/reviews/112-k466-visao-geral-recomendados.md na worktree do front); A1 recomendado (testes de FL2 e SUST no formato real, parte ausente de esperaInvisivel) entra no K-480. Aguarda o QA.
 - 2026-11-21 04:47: E2.32 QA do K-466 reprovado em f89e037b (outro repositório): A1 bloqueante (nenhum teste afirma a fonte Acelerato do nível Sustentação sem dado real na exportação; mutante M8 vivo); A2 recomendado (fraseDoMotivo com chave de protótipo). Volta única E2.34 ao react-frontend com QA A1 e A2 e review A1.
 - 2026-11-21 04:48: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-7.md bb5169ad1797bc6a1a484203f671b7f3918b3e659c993d2a46f923dbee7efd85
+- 2026-11-21 04:50: E2.34 volta do K-466 feita (f35dd02 (outro repositório); M8 cai; FRASE_DO_MOTIVO em Map; FL2 e SUST no formato real; 322 testes). Push pedido (fila1175); depois delta do QA (com a cobertura) e do review.
+- 2026-11-21 04:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-16.md efa5c2161e5c2b6e47ea21a4aa80700c4b7e8c6bd541c1951f302ff6edc7ed21
+- 2026-11-21 04:51: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-22.md 43f1db446a513c94d7f79466b0daadd176201471e1d7be6a6e232e8b19461b6f
