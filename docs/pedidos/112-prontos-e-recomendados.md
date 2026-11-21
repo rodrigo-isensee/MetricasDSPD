@@ -11,7 +11,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 
 ## Escopo
 - E1. Cartões prontos com trabalho do time: K-142 (README do Chromium), K-120 (preview órfão na porta 4173), K-229 (seção Não publicado do CHANGELOG), K-175 (trava de suíte única), K-174 (timeout do teste de docs-contratos sob carga, com plano do arquiteto antes) e K-274 (todos os times no BusinessMap e no Acelerato, discovery) · `confirmado`
-- E2. Recomendados das revisões de 20/11: K-465 a K-471 · `confirmado`
+- E2. Recomendados das revisões de 20/11: K-465 a K-473 e o K-459 (e2e herdados na develop do front) · `confirmado`
 - E3. Fora do produto: K-187 é do Forge e segue a regra de contribuição (o projeto só sugere); K-403, K-367, K-368 e K-360 já estavam prontos sem código e foram para Pronto na triagem · `técnico`
 
 ## Etapas
@@ -22,6 +22,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.1 (node-backend): K-471, GRANT por coluna em dim_card_versao para a API, com parecer de segurança.
 - E2.2 (security-engineer): parecer de segurança do K-471.
 - E2.3 (node-backend): K-467, motivo do S1 sem dado real em linguagem do usuário.
+- E2.4 (react-frontend): K-459, e2e vermelhos herdados na develop do front (b12-fluxo, LV-10, CT-51 e alvos de toque de 44 px no apontamento a 375 px).
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -57,3 +58,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:03: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-3.md 699d3941922383e1d045b6942d8f23d2b09e6e66fafaebfd540f7bed38df108e
 - 2026-11-20 22:05: E1.9 volta do plano do K-174 feita (inteiros seguros, limites, guarda final, sorteios extremos, mutantes com dois equivalentes; função interna combinarParcelas testada contra BigInt, desenho novo); linhas 133 e 135 ficaram com referência antiga. E1.10 disparada.
 - 2026-11-20 22:05: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-4.md 2dee5e0370d645de8dbfe53ddfd30947bb553ccabf0dcdb201a3214b2ff6afe9
+- 2026-11-20 22:10: E2.4 K-459 aberta (pronto para fazer, sem depender do dono); worktree pela fila1079.
