@@ -129,6 +129,7 @@
 - E4.37 (react-frontend): K-469, E4 com n fracionário e a contagem à parte (Q-13b), pacotes 0.5.0.
 - E4.38 (tech-lead): review do K-468.
 - E4.39 (qa-engineer): QA do K-468.
+- E4.40 (node-backend): volta do K-468 (A1 comentário da paridade; A2 constante restaurada como deprecated).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -446,3 +447,6 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 04:17: entrega conferida cd21511decae1f8d395228493aceb4818333218e
 - 2026-11-21 04:17: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-32.md b07cb40306f9b8c1b2a7ac1718acca1a837a0b780537d01af87c54fd6048a628
 - 2026-11-21 04:17: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-24.md 311614cac07c4ea23fba9ab3cc8611efcaec4cd4e650322263ee6864aad90aaf
+- 2026-11-21 04:19: E4.39 QA do K-468 aprovado sem achados (docs/qa/111-k468-o14-recom.md na worktree, head cd21511d). Aguarda o review.
+- 2026-11-21 04:20: E4.38 review do K-468 reprovado em cd21511d: A1 (comentário da paridade sem os dois passos; ERRO-JARVIS: o brief E4.34 resumiu o A6 em vez de copiar o achado) e A2 (export retirado dos contratos 0.5.0 publicados pede 0.6.0). Decisão do Jarvis (técnica, menor custo): restaurar a constante como @deprecated em vez de subir para 0.6.0; volta única E4.40 ao node-backend; o delta do review confirma. Nota ao lote do K-482: o tipo ExtensaoBM do pacote metricas também perde um campo (o front não o usa; grep vazio); o tech-lead decide no lote se pede fragmento.
+- 2026-11-21 04:21: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-24.md 2199b869f1ffcecf3a90c7b852937ec8a5e4bf61447d42a664c49a5d16436679
