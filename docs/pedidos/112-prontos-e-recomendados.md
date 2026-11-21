@@ -185,6 +185,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.116 (tech-lead): delta do review do K-446 e K-504.
 - E1.117 (qa-engineer): delta do QA do K-446 e K-504.
 - E1.118 (ux-designer): delta da revisão de UX do K-446 e K-504.
+- E1.119 (tech-lead): delta do review do K-460.
+- E1.120 (qa-engineer): delta do QA do K-460.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -615,3 +617,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-54.md 47536ab0a8efc57cd5991755ccbafc7fce7d5a9feac12f8e23ff2b47033f38e5
 - 2026-11-21 16:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-37.md 75f57ec1c5260d08c94b0b62ed858cd393f28d7c2f74b3a8eeac76002017955e
 - 2026-11-21 16:40: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-9.md 9b3f55eded3c8cf6bc6d2b7daa89f5cdbba11aad5a567afd493c216beb7a23e1
+- 2026-11-21 16:40: volta do K-460 no origin (9158b3d6, docs:check ok); deltas E1.119 e E1.120 lançados.
+- 2026-11-21 16:41: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-55.md c775a73155a899fe08fe749bfbd124a74f0def4c00ce591cda173efbf6c7ef34
+- 2026-11-21 16:41: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-38.md 3781834cac49527076a794b0487f6dddc0ce276a61259f78a88e7dc4db6e52a9
+- 2026-11-21 16:41: E1.118 delta da UX do K-446 e K-504 aprovado em 2f4b52d6 (A2, A3 e A4 resolvidos); o Mostrar métricas da seção sem ponteiro grosseiro (24 px em tablet com toque) entra no K-510. Aguarda os deltas do review E1.116 e do QA E1.117.
