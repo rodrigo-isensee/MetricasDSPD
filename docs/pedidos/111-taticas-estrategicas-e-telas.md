@@ -406,3 +406,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 01:55: fila1057: lote do K-463 (com a develop ab891ba3) com e2e 34 verdes e cobertura de ramos 99,96%. Não mesclado. E2.28.
 - 2026-11-21 01:55: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-27.md dcec704629cba2d48e91557af6d9c083d0c3ad7927a9ea9a1c6e7251c7bcb7af
 - 2026-11-21 01:56: E2.27 delta do review do merge da K-445 aprovado em 50d31260 (união exata dos testes; nada da F5 perdido). OK pela fila1134. Melhoria vista: o brief de delta de merge deve usar git show --remerge-diff, não --cc (vai à retro).
+- 2026-11-21 02:15: E2.28 K-463 com cobertura de ramos 100% (50ce401, teste dos ramos sem nível e sem espera no DTO). Push e lote pela fila1137. fila1122: K-476 MESCLADO na develop do front (!73). fila1136: o L4 espera a vez na trava (soltou entre o teste e o MR); entra depois do K-174 l2.
