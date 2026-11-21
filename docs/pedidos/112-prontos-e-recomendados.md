@@ -199,6 +199,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
 - E1.132 (ux-designer): revisão de UX do K-497.
+- E1.133 (react-frontend): volta única do K-497, o sinal de atualização sem empurrar o conteúdo.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -671,3 +672,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 17:39: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-12.md d8d74cea0967b1aaca940149b36e8092f172f7aafa8834eb9c16228f9857513d
 - 2026-11-21 17:40: E1.132 revisão de UX do K-497 aprovada em bdcaf3a (outro repositório) (A1 e A4 do K-450 resolvidos; texto abaixo do trilho aceito, cerca de 26 px só depois de 150 ms); A1 recomendado (alternativa de chip na linha dos selos, se o deslocamento incomodar) fica registrado sem cartão. O ux-designer não tem shell: o assistente roda o forge-check docs no commit do parecer; não é decisão do dono. Aguarda review E1.130 e QA E1.131.
 - 2026-11-21 17:43: E1.130 review do K-497 aprovado em bdcaf3a (outro repositório) (sem duplicar o anúncio; rótulo trata 2 e 3 ou mais; dois mutantes em cópia mortos; 240 vitest); A1 recomendado: comentário de CartaoMetrica.tsx:226 e cabeçalho do e2e ainda falam em barra no topo. Aguarda o QA E1.131.
+- 2026-11-21 17:44: E1.131 QA do K-497 reprovado em bdcaf3a (outro repositório): bug K497-1 (médio), a barra entrou no fluxo e o cartão cresce 26 px ao aparecer, mesmo com movimento reduzido; o brief pedia nada se move. A UX aceitava o deslocamento, mas deu como alternativa um selo Atualizando... na linha dos selos, sem reservar altura, que atende o QA e a UX: volta única E1.133 ao react-frontend com essa alternativa, teste que meça a altura e o A1 do review (comentários de barra no topo).
