@@ -191,6 +191,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.122 (node-backend): K-512, investigar e corrigir os testes de packages/metricas que ficam vermelhos conforme o ambiente.
 - E1.123 (tech-lead): review do K-508 e K-510.
 - E1.124 (qa-engineer): QA do K-508 e K-510.
+- E1.125 (react-frontend): K-514 no front, anúncio que nomeia o botão, foco depois de Mostrar nesta visita e alvo de 44 px no Mostrar métricas da seção.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -642,3 +643,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:56: E1.124 QA do K-508 e K-510 aprovado em 685c892b (CA-1 a CA-16 testáveis; plano com unidade e e2e); A1 (CA-5 precisa de teste de comportamento) e A2 (CA-15 em e2e ou declarado só classe) recomendados, ficam para a implementação. Aguarda o review E1.123.
 - 2026-11-21 16:56: E1.122 (K-512) sem mudança: não reproduzível (1671 verdes com TZ=UTC, sem TZ, America/Sao_Paulo e Pacific/Kiritimati, na base 02f2c258); o setup testes-marco-zero.setup.ts (1a810d66) já fixa o marco nos testes de cálculo; o vermelho do QA veio provavelmente da cópia por git archive sem o setup ou de mutantes em paralelo. Cartão em Pronto. forge-check vazio --ref fix/112-k512-testes-data: vazio: não verificável (a ref é a base); branch e worktree ficam até a limpeza normal, sem PR.
 - 2026-11-21 16:57: E1.123 review do K-508 e K-510 aprovado em 685c892b (implementável; destinos de foco existem; sem regra inviolável tocada). Recomendados A1 (nome MOTIVO_ALVOS_NAO_CARREGADOS escrito errado na linha 35) e A2 (o dt do NumeroChave precisa de seletor próprio para o CA-10), mais os A1 e A2 do QA, vão no brief da implementação. Dois portões verdes; commit e lote pedidos (fila1305). Implementação: K-508 já pode começar; K-510 depois do K-446/K-504 na develop.
+- 2026-11-21 16:59: E1.125 (K-514) lançada na worktree front-k514 (base ca18f58d (outro repositório)); nenhuma branch pendente do front mexe nesses arquivos (conferido pelo assistente).
+- 2026-11-21 16:59: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-22.md c45c7836a47a6218601e4925099658900a854da475d45ed8e27d6f039918f4ba
