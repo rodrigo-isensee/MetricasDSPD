@@ -54,6 +54,7 @@
 - E1.40 (qa-engineer): QA dos 2 e2e ajustados ao segmento único do L3.
 - E1.41 (node-backend): L5 com a develop, conflitos e a data da versão do E4 para 21/11.
 - E1.42 (tech-lead): delta do review do merge da develop no L5 e da data da versão do E4.
+- E1.43 (node-backend): L6 com a develop, conflitos e a data da versão do E6 para 21/11.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -421,3 +422,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 02:49: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-28.md a0510b9bd2a30bcf69757169a894ddb1a8cfea0709a117f9cb05581f00fb4d76
 - 2026-11-21 03:10: E2.29 K-445 com o trecho descoberto coberto (732ee8a, .catch da leitura dos marcadores e fonte sem salvarMarcadores). Push e lote pela fila1144. fila1127: L3 e2e MESCLADO na develop do back (!107). fila1139: K-478 pg 398/398. Cartão K-481 (reporter de cobertura).
 - 2026-11-21 03:24: fila1142: L5 MESCLADO na develop do back (!108, 0278ca86; pronto 100%, pg 398, e2e 10); promoção e publicação em curso. Próximo: merge da develop na te-l6. K-470 aberto (fila1146).
+- 2026-11-21 03:31: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-20.md 089eff35be5a5b5e7cc556fb3b118b3694315768de0d70c8a19e924a3ed10b12
+- 2026-11-21 03:31: publicar-back: L5, K-174 l2 e L3 e2e NO AR na homolog (pipeline 192530, deploy 9427). fila1142: merge da develop 0278ca86 na te-l6 com 4 conflitos; E1.43 resolve e troca a data do E6 para 2026-11-21.
