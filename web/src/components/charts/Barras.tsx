@@ -154,8 +154,8 @@ interface TickProps {
 }
 
 /** Rótulo do eixo de categorias: truncado com reticências e com o nome completo em `title` (CA-7). */
-function RotuloEixo({ x = 0, y = 0, payload, maximo }: TickProps) {
-  const completo = payload?.value ?? ''
+function RotuloEixo({ x = 0, y = 0, payload = { value: '' }, maximo }: TickProps) {
+  const completo = payload.value
   return (
     <text
       x={x - 4}
@@ -319,6 +319,8 @@ export function Barras({
     legenda.push({ rotulo: 'Em andamento (fora das estatísticas)', cor: 7, padrao: 'listras' })
 
   const unidadeFrase = agrupar?.unidade ?? unidade
+  // `plano` só existe com `agrupar`: o substantivo nunca falta quando a frase é escrita.
+  const substantivo = agrupar?.substantivo ?? ''
   const textoOutros = plano?.outros
     ? `${plano.outros.rotulo.replace(/^Outros \(/, 'Outros: ').replace(/\)$/, '')}, ${formatar(plano.volumeOutros)} ${unidadeFrase}. A lista está em Ver como tabela.`
     : undefined
@@ -330,7 +332,7 @@ export function Barras({
   // Margem do valor no fim da barra: medida pelo maior texto, não fixa (UX A2).
   const maiorValor = mostraValor
     ? noGrafico.reduce(
-        (m, c) => Math.max(m, formatar(c.valores[cfg[0]?.chave ?? ''] ?? 0).length),
+        (m, c) => cfg.reduce((mm, s) => Math.max(mm, formatar(c.valores[s.chave] ?? 0).length), m),
         0,
       )
     : 0
@@ -346,7 +348,7 @@ export function Barras({
           %). Outros: {fmtInteiro(plano.demais.length)} {agrupar?.substantivo},{' '}
           {formatar(plano.volumeOutros)} {unidadeFrase}.
           {plano.semEstatistica.length > 0 &&
-            ` Fora do gráfico por ter menos de 20 itens: ${fmtInteiro(plano.semEstatistica.length)} ${agrupar?.substantivo ?? ''}, ${formatar(plano.volumeSemEstatistica)} ${unidadeFrase}.`}
+            ` Fora do gráfico por ter menos de 20 itens: ${fmtInteiro(plano.semEstatistica.length)} ${substantivo}, ${formatar(plano.volumeSemEstatistica)} ${unidadeFrase}.`}
         </p>
       )}
       {plano.demais.length > 0 && !plano.somavel && (
@@ -526,7 +528,7 @@ export function Barras({
                 <LabelList
                   dataKey={s.chave}
                   position="right"
-                  formatter={(v: unknown) => (typeof v === 'number' ? formatar(v) : '')}
+                  formatter={(v: unknown) => formatar(Number(v))}
                   style={{ fill: 'var(--texto)', fontSize: 12 }}
                 />
               )}

@@ -354,7 +354,7 @@ export const INCOMPLETO = {
 /** AP-PROJETO: os 10 projetos com mais horas e o "ver todos" (097, E5, CA-33 a CA-38). */
 export const MAIORES = {
   mostrando: (n: number) => `Mostrando os ${LIMITE_MAIORES} projetos com mais horas, de ${n}.`,
-  demais: (n: number, horas: string) => `Demais ${n} ${n === 1 ? 'projeto' : 'projetos'}: ${horas}`,
+  demais: (n: number, horas: string) => `Demais ${n} projetos: ${horas}`,
   mostrandoTodos: (n: number) => `Mostrando todos os ${n} projetos.`,
   verTodos: (n: number) => `Ver todos os ${n} projetos`,
   verMaiores: `Ver só os ${LIMITE_MAIORES} maiores`,

@@ -298,6 +298,19 @@ describe('ramos de leitura dos cartões', () => {
     expect(within(a).queryByRole('img')).not.toBeInTheDocument()
   })
 
+  it('E7 com um sistema sem nenhuma natureza informada o mantém na tabela, sem percentual', async () => {
+    let nome = ''
+    const fonte = new FonteAjustada({
+      E7: (r: ResultadoDe<'E7'>) => {
+        nome = r.sistemas[0]!.sistema
+        r.sistemas[0]!.porNatureza = []
+      },
+    })
+    const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
+    const tabela = within(el).getByRole('table', { name: /Entregas e participação por sistema/ })
+    expect(tabela).toHaveTextContent(nome)
+  })
+
   it('E7 com sustentação sem percentual publicado omite a fração de sustentação', async () => {
     const semSust = new FonteAjustada({
       E7: (r: ResultadoDe<'E7'>) => {
