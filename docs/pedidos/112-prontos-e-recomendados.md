@@ -31,6 +31,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.10 (qa-engineer): QA do K-475.
 - E2.11 (tech-lead): review do K-476.
 - E2.12 (qa-engineer): QA do K-476.
+- E2.13 (react-frontend): K-462, recomendados do L3 (frase do EI e comentário).
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -116,3 +117,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:55: E2.10 QA do K-475 aprovado (110 testes; check-ignore confere; nada versionado com .vitest). Pareceres e lote pela fila1100. fila1080: plano do K-174 e discovery do K-274 mesclados na develop do back (!96, 04145ba9). fila1099: K-476 no remoto do front (055062c).
 - 2026-11-20 22:56: E2.11 review do K-476 aprovado em 055062c (nada muda na tela: o .alvo sem camada já vencia o min-h-11); A1 e A2 recomendados, cartão K-477. Espera o QA E2.12. fila1101: prettier dos pareceres do K-475.
 - 2026-11-20 22:57: E2.12 QA do K-476 reprovado só pelo A1: o spec 063 sem hasTouch exige 44 px (falha herdada da develop do front, a mesma que o K-459 corrige com hasTouch). Decisão técnica: o A1 já está resolvido no K-459 (aprovado, na fila do front); o K-476 espera o K-459 entrar na develop, faz merge da develop e o QA só refaz o 063. Sem volta ao autor.
+- 2026-11-20 23:14: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-3.md 28c92db58b45a6693346d84e4ed6a238f7370fe10996e96e10343413a31eeecc
+- 2026-11-20 23:14: fila1105: worktree k462-l3-textos (3f1b3afd). E2.13 K-462 disparado.
