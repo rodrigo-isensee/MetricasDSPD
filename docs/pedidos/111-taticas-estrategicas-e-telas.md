@@ -337,3 +337,4 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 21:44: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-22.md 2f88c826be37c5b8e4d4246a2bba080661631eeb91e31ebd1895d921c8e49cf3
 - 2026-11-20 21:44: brief selado docs/briefs/111-taticas-estrategicas-e-telas-security-engineer-1.md fd609bdc028a17af0578e164a9858dc33055e45351549e56ff4f205666d3a08f
 - 2026-11-20 21:44: fila1071: L7 commitado (efc87564, 25 arquivos, sem a cópia do plano). Review E1.32, QA E1.33 e segurança E1.34 disparados em paralelo.
+- 2026-11-20 21:47: E1.34 segurança do L7 aprovada em efc87564, sem achado (sem coluna de pessoa; GRANT por nome ancorado; allow-list intacta; SQL parametrizado; nunca sobrescreve histórico); depende do pg verde no lote. Observação ao arquiteto: DELETE do coletor em fato_vinculo sem uso (defesa em profundidade, igual ao fato_bloqueio). Esperam o review E1.32 e o QA E1.33.
