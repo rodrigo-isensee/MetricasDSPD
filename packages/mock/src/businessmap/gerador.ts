@@ -215,6 +215,7 @@ export function gerarBaseBusinessMap(
     data_acordada: null,
     responsabilidade_atraso: null,
     origem_demanda: null,
+    origem_campo49: null,
     fase_deteccao: null,
     severidade: null,
     prioridade: null,
@@ -439,6 +440,8 @@ export function gerarBaseBusinessMap(
     })
     // No BusinessMap a severidade do bug é o `priority` do card: uma coluna só (`dim_card.severidade`), então bug tem a prioridade igual à severidade.
     if (card.severidade !== null) card.prioridade = card.severidade
+    // E2.398: o mock grava a mesma opção do campo 49 que o T5 lê (sem "Demanda nova" no mock).
+    card.origem_campo49 = card.origem_demanda
     let linha = linhaStory(r, o.criado, o.mult, o.esquecido ? [2400, 0.5] : o.fila, rapido)
     linha = aplicarDescarte(r, card, linha, o.descarte)
     cards.push(card)

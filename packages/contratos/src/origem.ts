@@ -63,6 +63,8 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'BLOQUEADOS',
   // Pedido 105 (E7.77, decisão do dono de 2026-11-16, opção A): o T10 publica o tempo total dos bloqueios encerrados com o motivo "Aguardando fornecedor", sem separar por fornecedor (o nome fica no texto livre, fora da base). Substitui a P-075-11 "B".
   'T10',
+  // Pedido 110 (P-110-47, E2.299): O14 real; campo ligado na coleta (critério 105 já o afeta). Abaixo de 20 não publica; campo vazio sai contado (`semCampo`).
+  'O14',
   'PV1',
   // Sustentação (E2.115 e E2.117, plano 056 §3): as que o plano calcula só com o dado do Acelerato já carregado (S2, S3, S4, S8, S10). S12 entrou no pedido 099 (D9) só com o volume.
   'S2',
@@ -192,7 +194,6 @@ export const MOTIVO_O27_AGUARDANDO_CARGA =
  * Sustentação: a EI_SUST saiu no pedido 105 (E7.243). S5, S6 e S7 (D2) e S11 (D6a) saíram no pedido 105.
  */
 export const MOTIVO_ORIGEM_MOCK: Partial<Record<MetricaId, string>> = {
-  O14: MOTIVO_AGUARDANDO_CAMPO,
   O26: MOTIVO_O26_HISTORICO_RESPONSAVEIS,
   O27: MOTIVO_O27_AGUARDANDO_CARGA,
 }

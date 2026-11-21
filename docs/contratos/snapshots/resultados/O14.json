@@ -123,7 +123,7 @@
       ],
       "additionalProperties": false
     },
-    "porArea": {
+    "porOrigem": {
       "type": "object",
       "properties": {
         "itens": {
@@ -180,190 +180,15 @@
             "additionalProperties": false
           }
         },
-        "demais": {
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "nome": {
-                  "type": "string"
-                },
-                "entregues": {
-                  "type": "number"
-                },
-                "criados": {
-                  "type": "number"
-                },
-                "porTipo": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "tipo": {
-                        "type": "string",
-                        "enum": [
-                          "Incidente",
-                          "Requisição",
-                          "Melhoria",
-                          "Iniciativa",
-                          "Bug interno",
-                          "Defeito em produção",
-                          "Dívida técnica",
-                          "Habilitador",
-                          "Trabalho de produto"
-                        ]
-                      },
-                      "entregues": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "tipo",
-                      "entregues"
-                    ],
-                    "additionalProperties": false
-                  }
-                }
-              },
-              "required": [
-                "nome",
-                "entregues",
-                "criados",
-                "porTipo"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "semCampo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
         }
       },
       "required": [
         "itens",
-        "demais"
-      ],
-      "additionalProperties": false
-    },
-    "porSistema": {
-      "type": "object",
-      "properties": {
-        "itens": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "nome": {
-                "type": "string"
-              },
-              "entregues": {
-                "type": "number"
-              },
-              "criados": {
-                "type": "number"
-              },
-              "porTipo": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "tipo": {
-                      "type": "string",
-                      "enum": [
-                        "Incidente",
-                        "Requisição",
-                        "Melhoria",
-                        "Iniciativa",
-                        "Bug interno",
-                        "Defeito em produção",
-                        "Dívida técnica",
-                        "Habilitador",
-                        "Trabalho de produto"
-                      ]
-                    },
-                    "entregues": {
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "tipo",
-                    "entregues"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            },
-            "required": [
-              "nome",
-              "entregues",
-              "criados",
-              "porTipo"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "demais": {
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "nome": {
-                  "type": "string"
-                },
-                "entregues": {
-                  "type": "number"
-                },
-                "criados": {
-                  "type": "number"
-                },
-                "porTipo": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "tipo": {
-                        "type": "string",
-                        "enum": [
-                          "Incidente",
-                          "Requisição",
-                          "Melhoria",
-                          "Iniciativa",
-                          "Bug interno",
-                          "Defeito em produção",
-                          "Dívida técnica",
-                          "Habilitador",
-                          "Trabalho de produto"
-                        ]
-                      },
-                      "entregues": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "tipo",
-                      "entregues"
-                    ],
-                    "additionalProperties": false
-                  }
-                }
-              },
-              "required": [
-                "nome",
-                "entregues",
-                "criados",
-                "porTipo"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "itens",
-        "demais"
+        "semCampo"
       ],
       "additionalProperties": false
     }
@@ -371,8 +196,7 @@
   "required": [
     "base",
     "criterios",
-    "porArea",
-    "porSistema"
+    "porOrigem"
   ],
   "additionalProperties": false
 }

@@ -1,5 +1,4 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { CATALOGO_CARTOES } from '@metricas-dspd/contratos'
 import {
@@ -85,16 +84,16 @@ describe('ramos dos componentes complementares', () => {
     }
   })
 
-  it('O14 mostra a linha "demais" quando existe', async () => {
+  it('O14 mostra as origens e o aviso de sem origem informada', async () => {
     const fonte = new FonteAjustada({
       O14: (r: Qualquer) => {
-        r.porArea.demais = structuredClone(r.porArea.itens[0])
-        r.porArea.demais.nome = 'Demais'
+        r.porOrigem.semCampo = 3
       },
     })
     renderizarCartao(<CartaoO14 filtros={FILTROS_FLUXO} />, { fonte })
     const el = await screen.findByTestId('metrica-O14')
     await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
+    expect(within(el).getByText(/3 sem origem informada/)).toBeInTheDocument()
   })
 
   it('Leia junto com id fora do catálogo do painel não desenha nada', async () => {
@@ -119,18 +118,6 @@ describe('ramos dos componentes complementares', () => {
   it('Leia junto fora de um painel não desenha nada', () => {
     const a = render(<LeiaJunto id="O3" />)
     expect(a.container).toBeEmptyDOMElement()
-  })
-
-  it('O14 troca de área para sistema', async () => {
-    const u = userEvent.setup()
-    renderizarCartao(<CartaoO14 filtros={FILTROS_FLUXO} />)
-    const el = await screen.findByTestId('metrica-O14')
-    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
-    await u.click(within(el).getByRole('tab', { name: 'Sistema' }))
-    expect(within(el).getByRole('tab', { name: 'Sistema' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
   })
 
   it('T6 e E5 em granularidade diária escrevem dias', async () => {

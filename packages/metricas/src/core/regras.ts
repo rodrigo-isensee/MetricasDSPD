@@ -41,6 +41,7 @@ export type ChaveSegmentacao =
   | 'fornecedor'
   | 'mes-do-ano'
   | 'faixa-passagens'
+  | 'origem-demanda'
 // Proibidas como segmentação: pessoa, responsável, equipe (equipe é só filtro; comparação entre times é proibida, 7.1).
 
 export type GranularidadeRegra = 'story' | 'frente' | 'projeto' | 'chamado' | 'resposta'
@@ -492,7 +493,7 @@ export const REGRAS_METRICA = {
   },
   O14: {
     dominio: 'businessmap',
-    segmentacao: ['area', 'sistema'],
+    segmentacao: ['origem-demanda'],
     ordem: 'neutra',
     incluiArquivados: true,
     minimo: 0,

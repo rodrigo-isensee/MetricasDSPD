@@ -1,10 +1,10 @@
 import type { ResultadoO14, FiltrosFluxo, TipoCard } from '@metricas-dspd/contratos'
-import { TIPOS_CARD } from '@metricas-dspd/contratos'
+import { ORIGENS_DEMANDA_CAMPO49, TIPOS_CARD } from '@metricas-dspd/contratos'
+import type { OrigemDemandaCampo49 } from '@metricas-dspd/contratos'
 import { baseAmostral, criterios, dentro, ehDemanda, periodoDe, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 import { ordenarNeutro } from '../core/ordenar'
-
-const TOP = 10
+import { publicavel } from '../core/estatistica'
 
 interface Linha {
   nome: string
@@ -14,9 +14,16 @@ interface Linha {
 }
 
 function agrupar(
-  itens: readonly { m: MarcosCard; entregue: boolean; criado: boolean }[],
+  todos: readonly { m: MarcosCard; entregue: boolean; criado: boolean }[],
   chave: (m: MarcosCard) => string,
 ) {
+  // Campo não preenchido (vazio): fica fora do ranking e é contado à parte (aviso de dado faltando), nunca vira um grupo "".
+  const itens = todos.filter((i) => chave(i.m) !== '')
+  const semCampo = todos.length - itens.length
+  // Menos de 20 demandas entregues com o campo: não publica ranking (briefing 7.2), só a contagem do que faltou.
+  if (!publicavel(itens.filter((i) => i.entregue).length)) {
+    return { itens: [], semCampo }
+  }
   const mapa = new Map<string, (typeof itens)[number][]>()
   for (const i of itens) {
     const k = chave(i.m)
@@ -37,18 +44,16 @@ function agrupar(
     [...mapa].map(([nome, xs]) => linha(nome, xs)),
     (l) => [-l.entregues, -l.criados, l.nome],
   )
-  const resto = new Set(todas.slice(TOP).map((r) => r.nome))
-  const demais =
-    resto.size === 0
-      ? null
-      : linha(
-          'Demais',
-          itens.filter((i) => resto.has(chave(i.m))),
-        )
-  return { itens: todas.slice(0, TOP), demais }
+  // O campo tem 6 opções: todas cabem no ranking (sem "Demais").
+  return { itens: todas, semCampo }
 }
 
-/** O14: origem da demanda por área solicitante e por sistema (nunca por pessoa): top 10 e "demais". */
+/** Rótulo do domínio por opção do campo 49 (E2.398). */
+const ROTULO_ORIGEM = Object.fromEntries(
+  ORIGENS_DEMANDA_CAMPO49.map((o) => [o.codigo, o.rotulo]),
+) as Record<OrigemDemandaCampo49, string>
+
+/** O14: demandas pela Origem da demanda (campo 49, as 6 opções com o rótulo do domínio; nunca por pessoa). Sem origem informada fica contado à parte (`semCampo`), nunca inferido. */
 export function calcularO14(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO14 {
   const periodo = periodoDe(ctx, f)
   const itens = selecionar(ctx, f, 'story', { semTipo: true })
@@ -65,7 +70,8 @@ export function calcularO14(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO14 {
       unidade: 'demandas criadas',
     }),
     criterios: criterios('O14', periodo, periodo, ctx),
-    porArea: agrupar(itens, (m) => m.card.area_solicitante),
-    porSistema: agrupar(itens, (m) => m.card.sistema),
+    porOrigem: agrupar(itens, (m) =>
+      m.card.origem_campo49 === null ? '' : ROTULO_ORIGEM[m.card.origem_campo49],
+    ),
   }
 }

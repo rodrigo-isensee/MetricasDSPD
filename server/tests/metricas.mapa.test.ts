@@ -27,6 +27,12 @@ describe('mapa: linhas do banco -> base da biblioteca', () => {
     expect(cardDe({ ...cardNulo, origem_demanda: 'Demanda nova' }, new Map()).origem_demanda).toBeNull();
     expect(cardDe({ ...cardNulo, origem_demanda: 'qualquer' }, new Map()).origem_demanda).toBeNull();
   });
+  it('E2.398: origem_campo49 guarda as 6 opções do campo 49 (Demanda nova inclusive); nulo e valor fora da lista ficam sem origem, nunca inferidos', () => {
+    expect(cardDe({ ...cardNulo, origem_demanda: 'Demanda nova' }, new Map()).origem_campo49).toBe('Demanda nova');
+    expect(cardDe({ ...cardNulo, origem_demanda: 'Configuração incorreta' }, new Map()).origem_campo49).toBe('Configuração incorreta');
+    expect(cardDe({ ...cardNulo, origem_demanda: 'qualquer' }, new Map()).origem_campo49).toBeNull();
+    expect(cardDe(cardNulo, new Map()).origem_campo49).toBeNull();
+  });
   it('card preenchido: nome da coluna pelo ref_coluna, data_acordada = fim do expediente do dia civil', () => {
     const nomes = nomesDeColuna([col('q1', 'c3', 'Em teste')]);
     const c = cardDe({ ...cardNulo, quadro_id: 'q1', coluna_atual_id: 'c3', eh_subtarefa: true, adicionado_apos_inicio_pai: true,

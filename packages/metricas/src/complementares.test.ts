@@ -3,6 +3,7 @@ import {
   fonteDaMetrica,
   MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL,
   MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL,
+  ORIGENS_DEMANDA_CAMPO49,
   type FiltrosFluxo,
   type FiltrosSustentacao,
 } from '@metricas-dspd/contratos'
@@ -287,14 +288,41 @@ describe('O11, O14 e O16', () => {
     expect(r.meses.every((m) => m.definicao === 0 && m.prontos === 0)).toBe(true)
   })
 
-  it('O14: top 10 e "Demais" agrupa o resto, sem pessoa', () => {
-    const especs = Array.from({ length: 12 }, (_, i) => cards(1, 0, { area: `Área ${i}` })[0]).map(
-      (c, i) => ({ ...(c as EspecCard), id: `A${i}` }),
-    )
-    const r = calcularMetrica('O14', F, { bm: bmDe(especs), ac: ctxMock.ac })
-    expect(r.porArea.itens).toHaveLength(10)
-    expect(r.porArea.demais?.entregues).toBe(2)
-    expect(r.porSistema.demais).toBeNull()
+  const ORIG = ORIGENS_DEMANDA_CAMPO49
+  const origens = (n: number, f: (i: number) => (typeof ORIG)[number]['codigo'] | null) =>
+    Array.from({ length: n }, (_, i) => ({
+      ...(cards(1, 0)[0] as EspecCard),
+      id: `A${i}`,
+      origemCampo49: f(i),
+    }))
+
+  it('O14: agrupa pela origem da demanda (campo 49) com o rótulo do domínio, as 6 opções, sem pessoa', () => {
+    const r = calcularMetrica('O14', F, {
+      bm: bmDe(origens(24, (i) => ORIG[i % 6]!.codigo)),
+      ac: ctxMock.ac,
+    })
+    expect(r.porOrigem.itens.map((l) => l.nome).sort()).toEqual(ORIG.map((o) => o.rotulo).sort())
+    expect(r.porOrigem.itens.every((l) => l.entregues === 4)).toBe(true)
+    expect(r.porOrigem.semCampo).toBe(0)
+    expect('porArea' in r || 'porSistema' in r).toBe(false)
+  })
+
+  it('O14: abaixo de 20 entregues não publica o ranking (briefing 7.2)', () => {
+    const r = calcularMetrica('O14', F, {
+      bm: bmDe(origens(12, (i) => ORIG[i % 6]!.codigo)),
+      ac: ctxMock.ac,
+    })
+    expect(r.porOrigem.itens).toEqual([])
+  })
+
+  it('O14: card sem origem fica contado como sem origem informada, fora do ranking e nunca inferido', () => {
+    const r = calcularMetrica('O14', F, {
+      bm: bmDe(origens(24, (i) => (i < 4 ? null : ORIG[5].codigo))),
+      ac: ctxMock.ac,
+    })
+    expect(r.porOrigem.semCampo).toBe(4)
+    expect(r.porOrigem.itens.map((l) => l.nome)).toEqual(['6. Demanda nova'])
+    expect(r.porOrigem.itens[0]?.entregues).toBe(20)
   })
 
   it('O16: bug sem severidade vai para "Sem severidade" e a idade usa só o id do card', () => {

@@ -147,6 +147,24 @@ export const ORIGENS_DEMANDA = [
 ] as const
 export type OrigemDemanda = (typeof ORIGENS_DEMANDA)[number]
 
+/**
+ * Pedido 110 (E2.398, decisão do dono): o O14 agrupa pela Origem da demanda (campo 49 do BusinessMap, dropdown com 6 opções, value_id 126 a 131).
+ * `codigo` é o valor gravado em `dim_card.origem_demanda`; `rotulo` é o texto do domínio (`businessmap-dominio.json`) que o painel mostra.
+ * Diferente de `ORIGENS_DEMANDA` (as 5 falhas do T5), aqui entram as 6 opções, "Demanda nova" inclusive.
+ */
+export const ORIGENS_DEMANDA_CAMPO49 = [
+  { codigo: 'Erro em entrega anterior', rotulo: '1. Erro em entrega anterior' },
+  { codigo: 'Configuração incorreta', rotulo: '2. Configuração incorreta' },
+  { codigo: 'Falta de treinamento do usuário', rotulo: '3. Falta de treinamento do usuário' },
+  { codigo: 'Informação não repassada', rotulo: '4. Informação não repassada' },
+  {
+    codigo: 'Processo manual que deveria estar automatizado',
+    rotulo: '5. Processo manual que deveria estar automatizado',
+  },
+  { codigo: 'Demanda nova', rotulo: '6. Demanda nova' },
+] as const
+export type OrigemDemandaCampo49 = (typeof ORIGENS_DEMANDA_CAMPO49)[number]['codigo']
+
 export const RESPONSABILIDADES_ATRASO = ['Interno', 'Solicitante', 'Terceiro'] as const
 export type ResponsabilidadeAtraso = (typeof RESPONSABILIDADES_ATRASO)[number]
 

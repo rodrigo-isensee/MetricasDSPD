@@ -285,16 +285,16 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     expect(leituras(real.d.chamadas, NO_SEED)).toBe(0);
 
     const fora = await montar();
-    const m = await fora.app.inject('/api/v1/metricas/O14');
+    const m = await fora.app.inject('/api/v1/metricas/O26');
     expect(m.statusCode).toBe(200);
     expect(m.headers['x-estado-dado']).toBe('sem-dado-real');
-    expect(m.json()).toEqual({ estado: 'sem-dado-real', metrica: 'O14', motivo: 'aguardando campo no quadro' });
+    expect(m.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'O26' });
     expect(fora.d.chamadas).toHaveLength(0);
   });
 
   it('as origens do mapa decidem: as reais calculam na base real; as demais respondem sem dado real, sem nenhuma leitura de seed', async () => {
     const { app, d } = await montar({ sle: true });
-    for (const id of ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9', 'O10', 'O11', 'O13', 'O19', 'O21', 'O25', 'T10', 'BLOQUEADOS', 'EI_FL1', 'S1'] as MetricaId[]) {
+    for (const id of ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9', 'O10', 'O11', 'O13', 'O14', 'O19', 'O21', 'O25', 'T10', 'BLOQUEADOS', 'EI_FL1', 'S1'] as MetricaId[]) {
       const r = await app.inject(`/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
       expect(r.headers['x-estado-dado'], id).toBeUndefined();
@@ -302,7 +302,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     }
     expect(leituras(d.chamadas, NO_SEED)).toBe(0);
     const antes = d.chamadas.length;
-    for (const id of ['T12', 'O14', 'O26', 'E2'] as MetricaId[]) {
+    for (const id of ['T12', 'O26', 'E2'] as MetricaId[]) {
       expect(origemDaMetrica(id), id).toBe('sem-dado');
       const r = await app.inject(`/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
