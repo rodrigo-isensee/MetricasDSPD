@@ -124,6 +124,7 @@
 - E4.32 (react-frontend): gráficos, o pacote dos gráficos dentro do orçamento de 135 KB (ADR 0003).
 - E4.33 (software-architect): orçamento F8 dos gráficos, a saída técnica como emenda do ADR 0003.
 - E4.34 (node-backend): K-468, recomendados do O14 por Origem (textos de teste e constante sem uso).
+- E4.35 (node-backend): K-468, conferência do commit com o escopo de arquivos certo.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -432,3 +433,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 03:40: E1.44 delta do review do merge do L6 aprovado em 39f22607 (diff contra a develop é só o L6; E6 fora do mapa; versão de 21/11). OK pela fila1151; depois o merge na te-l7.
 - 2026-11-21 04:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-21.md 07ceac54118a0696f7fa9cf84af8724275bc5a3dc01deeb8839ac83adbea9164
 - 2026-11-21 04:08: O14 no ar na homolog (pipeline 192532, homolog 347dd5b1) e pacotes 0.5.0 publicados. E4.34 (K-468) feito pelo node-backend sem commit (sandbox); commit pedido ao assistente (fila1161). K-469 liberado (worktree pedida na fila1161).
+- 2026-11-21 04:12: K-468 commitado pelo assistente (f28495f0, push sem MR). ERRO-JARVIS: o brief E4.34 declarou o escopo em pastas que não batem com os 3 arquivos pedidos no Entregar; a conferência recusou. Conserto: E4.35, conferência pelo mesmo papel com o escopo certo, sem mudar código.
+- 2026-11-21 04:12: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-22.md 48922fb17a9ba8f45689c74aaca403eed769bd41d92a0dca7dd16f31a9146ec1
