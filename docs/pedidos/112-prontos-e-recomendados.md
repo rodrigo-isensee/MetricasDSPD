@@ -49,6 +49,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.28 (react-frontend): K-477 e K-481, altura do botão com toque no e2e e a cobertura do web listando o arquivo descoberto.
 - E2.29 (tech-lead): review do K-477 e K-481.
 - E2.30 (qa-engineer): QA do K-477 e K-481.
+- E2.31 (tech-lead): review do K-466.
+- E2.32 (qa-engineer): QA do K-466.
+- E2.33 (ux-designer): revisão de UX do K-466.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -233,3 +236,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:35: entrega conferida adb80b2fe53b440b11d3aefd4e592c6c91e9d203
 - 2026-11-21 04:36: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-20.md 1cc720986e890aacaf041f6d9a855d04b3ea2a1685128f689e0b475480a00b40
 - 2026-11-21 04:37: E1.34 review do K-483 aprovado em adb80b2f (só formatação além do conteúdo); A1 recomendado vira o K-486. Lote pedido (fila1173).
+- 2026-11-21 04:39: E2.27 (K-466) commitada pelo react-frontend (f89e037 (outro repositório)): S1 como item com nome e TermoDica, motivo traduzido por mapa, exportação respeita semDadoReal, testes novos, rótulo do link único; 2130 testes e cobertura 100%. O e2e ficou em e2e/tests-api (o mock em worker não deixa injetar semDadoReal) e só roda com a API. Push pedido (fila1174); depois review, QA e revisão de UX.
+- 2026-11-21 04:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-21.md 1dd0f7a98a493e9bef3ee09668916f516770c757ef42da3e12f7d4b0cec16e39
+- 2026-11-21 04:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-15.md 601c20dd9ff757cd6e73934c5cbcc89ceecc87cdd95b558487d1e453c7cf1aae
+- 2026-11-21 04:40: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-1.md 2f6762a5117e20c95eca3f1a4139da33e5d513fa558df10090918e90a448efa8
