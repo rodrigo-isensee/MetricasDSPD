@@ -67,6 +67,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.22 (security-engineer): revisão de segurança do K-479 (package.json).
 - E1.23 (qa-engineer): QA do K-479.
 - E1.24 (devops-engineer): K-479 refeito no repositório do front, onde o incidente aconteceu.
+- E1.25 (tech-lead): review do K-482.
+- E1.26 (qa-engineer): QA do K-482.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -192,3 +194,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 03:59: E1.21 review do K-479 reprovado: A1 bloqueante (o incidente da F5 foi no repositório do front; no back as dependências são workspace:* e a checagem não pega o caso). ERRO-JARVIS: o brief E1.20 não nomeou o repositório do incidente. Decisão do time: a branch do back fica sem merge e é descartada na limpeza; o K-479 é refeito no front (E1.24, devops-engineer), com os recomendados A2 (comparar com a faixa declarada) e A3 (caso sem pacote no workspace) incorporados; A4 não se aplica no front.
 - 2026-11-21 04:00: E1.19 (K-482) feito pelo node-backend, sem commit (sandbox); hashes da base iguais, extensões ab5bb312 para ccdec7cb, testes verdes; commit e push pedidos ao assistente (fila1158).
 - 2026-11-21 04:00: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-3.md 2001f8b0d9f8907eb4296cced40c805889b5f9deedeaf85a7f82b88a6662155e
+- 2026-11-21 04:03: E1.24 (K-479 no front) commitado pelo devops-engineer (199cb58, sem push); entrega do front não é conferível pela ferramenta daqui (outro repositório), fica pelo relatório e pelos portões. Push pedido (fila1160).
+- 2026-11-21 04:03: entrega conferida 2cd0229bbc75d921863eb5862c4d0a36c9a3a071
+- 2026-11-21 04:04: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-16.md e4b339c1e38ed10b97d209544265e7c22662e798bbf9148c5dbd4e3d11ca26a0
+- 2026-11-21 04:04: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-12.md a51dbf905df615a1641c7309800ac00b0c3e28b7ae887e7c3afe77ff1fe00938

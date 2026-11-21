@@ -123,6 +123,7 @@
 - E4.31 (tech-lead): delta do review da resolução do merge do O14 com o L1 a L3.
 - E4.32 (react-frontend): gráficos, o pacote dos gráficos dentro do orçamento de 135 KB (ADR 0003).
 - E4.33 (software-architect): orçamento F8 dos gráficos, a saída técnica como emenda do ADR 0003.
+- E4.34 (node-backend): K-468, recomendados do O14 por Origem (textos de teste e constante sem uso).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -429,3 +430,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 03:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-31.md bfd5c701ec8e905005aae823c8884219df36d6b47cacfd577444036f25a51c4b
 - 2026-11-21 03:38: fila1149: merge da develop na te-l6 concluído (39f22607); delta do review E1.44 disparado. fila1148: pareceres do K-470 commitados (e75309e6).
 - 2026-11-21 03:40: E1.44 delta do review do merge do L6 aprovado em 39f22607 (diff contra a develop é só o L6; E6 fora do mapa; versão de 21/11). OK pela fila1151; depois o merge na te-l7.
+- 2026-11-21 04:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-21.md 07ceac54118a0696f7fa9cf84af8724275bc5a3dc01deeb8839ac83adbea9164

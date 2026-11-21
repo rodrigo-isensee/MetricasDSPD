@@ -2364,3 +2364,4 @@ DECISÃO DO DONO (2026-11-20 13:07): Q-17b (E8, L11): bugs internos não entram 
 - 2026-11-20 12:50: brief selado docs/briefs/110-ship-to-production-node-backend-115.md 1067fd13e131fd26a73071a6cc246db7e1d7a054208c32b826e7e473ac040f53
 - 2026-11-20 12:56: fila991: K-447 formatado (6e6c4dd7); lote do back refaz. fila992: pareceres da F5 em 2d5ad93d; worktree front-f2b (feature/ux-marcadores-ocultas a partir da F5, corte por arquivo). E2.719 K-445.
 - 2026-11-20 12:56: brief selado docs/briefs/110-ship-to-production-react-frontend-105.md 1301d607e791507804820fe0e3541f4ca7830203f0f3febc75dac2a665a70a09
+- 2026-11-21 04:02: O14 por Origem da demanda integrado na develop (MR !110, develop 604fe7f2; pronto, pg e e2e verdes na integração). Segue a promoção para homolog e os pacotes 0.5.0; K-468 (recomendados) liberado.
