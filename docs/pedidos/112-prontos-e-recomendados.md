@@ -69,6 +69,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.48 (qa-engineer): QA do K-480 no front.
 - E2.49 (ux-designer): revisão de UX do K-480 no front.
 - E2.50 (react-frontend): volta única do K-480 no front (frase no e2e do K-466, selo sem o código nu, caso atenção).
+- E2.51 (tech-lead): delta do review do K-480 no front.
+- E2.52 (qa-engineer): delta do QA do K-480 no front.
+- E2.53 (ux-designer): delta da UX do K-480 no front.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -111,6 +114,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.53 (tech-lead): review do K-489.
 - E1.54 (security-engineer): segurança do K-489.
 - E1.55 (qa-engineer): QA do K-489.
+- E1.56 (software-architect): K-486, a natureza do projeto no plano de métricas complementares como o E4 faz desde o L5.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -343,3 +347,9 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:24: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-23.md d9cb4bc23ba6cd11dbbd68feb53b6609ddcf33d47985d08ac75a9d688f761dd6
 - 2026-11-21 07:24: E2.50 volta do K-480 no front feita (fc69c44 (outro repositório)): frase do e2e do K-466 atualizada (o e2e não importa do web; comentário com a origem); selo Dentro da meta, sem Primeiro atendimento e restauração; teste do caso atenção; 324 testes. Push pedido (fila1220); depois deltas de review, QA e UX.
 - 2026-11-21 07:25: K-483 integrado na develop do back (MR !117, develop 63304172). K-486 liberado (mesmo documento).
+- 2026-11-21 07:25: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-30.md 31a351302dd5afea3d82e0552f981e43e0b061d2cd04fd7a3731bd66efc887c9
+- 2026-11-21 07:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-24.md c94ac2de5850c5477fd6447e76b0c5635a725930f1be1a96d445cfd37908f6f2
+- 2026-11-21 07:26: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-3.md 8d55e2043df8bb596b9404b7a327d5fb9e60cb68919156a30f2bb8bb0d9acca0
+- 2026-11-21 07:26: E1.54 segurança e E1.55 QA do K-489 aprovados em 3124dba8 (outro repositório) (50 testes; os 2 mutantes do K-484 caem). Aguarda o review.
+- 2026-11-21 07:26: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-6.md c483dbe141414b336c114c764cf31add472ab05966aecce6930526d6c909fae4
+- 2026-11-21 07:26: E1.53 review do K-489 aprovado em 3124dba8 (outro repositório). Três portões verdes; lote do front pedido (fila1222). E1.56 (K-486) com o software-architect.
