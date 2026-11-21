@@ -152,6 +152,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.83 (software-architect): K-474, recomendados de texto do plano do K-174 e do discovery do K-274.
 - E1.84 (node-backend): K-502, docblock duplicado em calendario.ts e o mutante da condição 2 do lote 2 do K-174.
 - E1.85 (react-frontend): K-446 no web do back, aviso Desfazer sem cronômetro e Mostrar nesta visita, igual ao front.
+- E1.86 (devops-engineer): K-503, papel que roda a consulta T0 da H-1 do discovery do K-274.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -496,3 +497,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:39: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-18.md 919db6df42163c93715dc78c9f5889caa6d2f8a50fc47181b922682c88cad4eb
 - 2026-11-21 10:40: E1.83 (K-474, texto) feita sem commit nos planos 112-k174, 110-k174 e no discovery 112-k274: comandos de medida fixos (M0a e M0d com N=6, pela fila do suite-unica); divisão de tarefas remete à tabela de mutantes; condição 1 não é equivalente (sorteios d1-d0=0 a matam); plano 110 marcado como substituído; H-1 descrita como dspd_coletor com leitura só por READ ONLY; H-2 exige 48 times ativos. Achado novo: pelos GRANTs, o dspd_coletor não lê dspd_core.pgmigrations (grants.ts:97, 150, 155), então a primeira consulta da H-1 falharia na homologação; vira o K-503 (escolha do papel que roda a T0, devops com o arquiteto), a levar junto da pergunta do K-274 ao dono. Commit local e docs:check pedidos (fila1278).
 - 2026-11-21 10:41: E1.85 (K-446 no web do back) feita pela metade sem commit: Decisão 2 aplicada (Mostrar X nesta visita em AvisosCriterioOcultas, alvo de 44 px no toque nos dois botões; teste mata o mutante do rótulo; 154 verdes, tsc e eslint limpos). Decisão 1 (tirar o Desfazer com cronômetro) não aplicada: o web do back não tem o MarcadorOculto do K-074 F2, que a especificação usa como substituto; tirar agora deixaria o usuário sem desfazer. Não é pergunta ao dono: o web do back espelha o front, então o caminho é portar antes o K-074 F2 (cartão K-504) e depois tirar o Desfazer e ajustar os e2e de preferencias.spec.ts:120 e 127. ERRO-JARVIS: brief sem conferir que a dependência existia no back. Commit local da metade pedido (fila1279).
+- 2026-11-21 10:41: entrega conferida ba18e0ad33bfac8cf7c20cd516a5534eb8f4e108
+- 2026-11-21 10:41: E1.86 (K-503) lançada na mesma worktree e branch do K-474 (k474-docs-medida), porque toca o mesmo discovery do K-274 (corte por arquivo).
+- 2026-11-21 10:42: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-7.md db6eeeeac2eee68c20c22a0919dac1b0f35c027a7452f224471f342879f3a051
+- 2026-11-21 10:42: entrega conferida dc0ccf15afbedfde1f7f4e0f3c031bb9c46dff67
