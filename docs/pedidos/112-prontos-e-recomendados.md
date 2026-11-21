@@ -240,3 +240,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-21.md 1dd0f7a98a493e9bef3ee09668916f516770c757ef42da3e12f7d4b0cec16e39
 - 2026-11-21 04:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-15.md 601c20dd9ff757cd6e73934c5cbcc89ceecc87cdd95b558487d1e453c7cf1aae
 - 2026-11-21 04:40: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-1.md 2f6762a5117e20c95eca3f1a4139da33e5d513fa558df10090918e90a448efa8
+- 2026-11-21 04:41: E2.33 revisão de UX do K-466 aprovada em f89e037b (docs/ux/112-k466-visao-geral-recomendados-revisao.md na worktree do front); A1 a A3 recomendados (S1 com código nu na exportação, frase com jargão, selo do cartão com S1 sem avaliação) entram no K-480, mesmo arquivo e mesmo agente, depois do merge do K-466; a redação do A2 é decisão de UX, não do dono.
