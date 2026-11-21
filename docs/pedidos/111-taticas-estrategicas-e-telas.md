@@ -543,3 +543,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 06:45: E4.61 delta do review do merge no K-468 aprovado em 1b05ef3b. Lote pedido (fila1210).
 - 2026-11-21 07:08: lote do L7 não mesclado: pg 403 e e2e 531 verdes; pronto do server caiu só na cobertura (99,93% de ramos e funções, 3 ramos de 4950). E1.49 ao node-backend para cobrir.
 - 2026-11-21 07:08: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-27.md b25320490399b45fba0de1c14af6d2694d8d13329e736ca040656f32a3536f13
+- 2026-11-21 07:17: E1.49 feita sem commit: cobertura do server em 100% (3 lacunas: lerVinculos sem chamada, ramo T13 real, card sem quadro no projetor), só testes; 3082 testes. Commit pedido (fila1216).
