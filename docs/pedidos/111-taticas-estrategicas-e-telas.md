@@ -81,6 +81,7 @@
 - E3.2 (tech-lead): review do teste novo do K-447 (conflito aninhado).
 - E3.3 (qa-engineer): CA-20 do sustentacao-no-operacional segue a regra dos alvos da F9b (44 px só com toque, 24 px sem toque).
 - E3.4 (tech-lead): review da correção do CA-20 e do CT-51.
+- E3.5 (agile-coach): retrospectiva parcial da noite de 20 para 21/11 (pedidos 110 a 112).
 - E4.1 (ux-designer): padrão para gráfico de barras com muitas categorias (S12 e os demais), com o que a pessoa lê no gráfico e na tabela.
 - E4.2 (react-frontend): S12, a frase de leitura volta a nomear o sistema; inventário dos gráficos de barras com categorias demais para o espaço.
 - E4.3 (tech-lead): review da frase do S12.
@@ -391,3 +392,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 00:48: QA E1.40 dos e2e do L3 disparado. fila1113: K-471 pg 398/398; lote pela fila1123. fila1122: pareceres do K-476 commitados; o K-476 roda na frente dos gráficos (que esperam a Q-19).
 - 2026-11-21 01:11: fila1124 e fila1125: a trava da suíte não estava órfã; das 00:50 às 01:09 os lotes do assistente esperaram os e2e do QA E1.40 na l3-e2e. O L4 roda agora; ordem: O14, K-471, K-174 l1 e l2, F5, K-463, K-476, L3 e2e. Lição para a retro: e2e de agente disputa a fila do assistente; disparar e2e de agente só com a cadeia parada. O L3 e2e do assistente sai da fila (o QA prova).
 - 2026-11-21 01:12: E1.40 QA dos 2 e2e do L3 aprovado em f06714fe (105 de 105; mutante de abas no EI-FL3 e de percentil no E1 abaixo de 20 morrem). Pareceres e lote pela fila1127.
+- 2026-11-21 01:22: brief selado docs/briefs/111-taticas-estrategicas-e-telas-agile-coach-1.md 5cf9312fa1821f2303d6794d82238c84907587e8c0dccf7a4de5bdc12790d45e
+- 2026-11-21 01:22: E3.5 retrospectiva parcial da noite disparada (agile-coach, só documento, sem testes).
