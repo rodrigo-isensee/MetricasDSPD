@@ -625,3 +625,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 16:29: K-456 mesclado na develop do front (MR !86, develop do front 39e5da3e + K-456).
 - 2026-11-21 16:43: K-480 front mesclado na develop do front (MR !87; pronto e e2e b3-sust-ei-vg 20 verdes); com o back (!122), o K-480 está inteiro nas develop; cartão em Pronto.
 - 2026-11-21 17:13: K-490 front mesclado na develop do front (MR !88; pronto e e2e complementares 32 verdes).
+- 2026-11-21 17:54: K-494 mesclado na develop do back (MR !125, develop dbee4e23; pronto completo, pg 403 e e2e complementares 30 verdes); cartão em Pronto. O front só mostra o E4 como real depois do pacote novo (K-485), que espera também o K-460 entrar.
