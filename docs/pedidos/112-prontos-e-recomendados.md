@@ -200,6 +200,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.131 (qa-engineer): QA do K-497.
 - E1.132 (ux-designer): revisão de UX do K-497.
 - E1.133 (react-frontend): volta única do K-497, o sinal de atualização sem empurrar o conteúdo.
+- E1.134 (tech-lead): delta do review do K-497.
+- E1.135 (qa-engineer): delta do QA do K-497.
+- E1.136 (ux-designer): delta da UX do K-497.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -675,3 +678,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 17:44: E1.131 QA do K-497 reprovado em bdcaf3a (outro repositório): bug K497-1 (médio), a barra entrou no fluxo e o cartão cresce 26 px ao aparecer, mesmo com movimento reduzido; o brief pedia nada se move. A UX aceitava o deslocamento, mas deu como alternativa um selo Atualizando... na linha dos selos, sem reservar altura, que atende o QA e a UX: volta única E1.133 ao react-frontend com essa alternativa, teste que meça a altura e o A1 do review (comentários de barra no topo).
 - 2026-11-21 17:45: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-24.md 37e67ca5c8866c5b52605d136ee5cefa8e3d27175365ff08ccac7d92c8a2c9b9
 - 2026-11-21 17:46: Pareceres de review e QA do K-497 commitados (6d464828 (outro repositório)); o bug K497-1 e o parecer de UX ficam sem commit até o QA e a UX porem frontmatter nos deltas. Volta E1.133 lançada.
+- 2026-11-21 17:50: E1.133 (volta do K-497) commitada em 96867ae (outro repositório): Atualizando... vira selo na linha dos selos; trilho de volta a absolute; e2e com reducedMotion compara a altura antes e durante; três mutantes mortos em cópia; 172 vitest; e2e 2 verdes. Push pedido (fila1314); deltas E1.134 a E1.136.
+- 2026-11-21 17:50: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-59.md 6a84db196066ec724daf8ae9065eb5f168f01722c9c3c3b825224c8ae1e6a70e
+- 2026-11-21 17:50: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-42.md 169e8f78c8ff53bac9d8df42305b5bff798f6a61a0b2375b2986c6095cd00ba8
+- 2026-11-21 17:50: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-13.md b3fd9ad1e3e0856c035afdff5400b5bcf4cfe7067fbf2d86f2d39380b82f2053
