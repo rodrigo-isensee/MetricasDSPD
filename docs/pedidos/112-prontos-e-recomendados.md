@@ -154,6 +154,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.85 (react-frontend): K-446 no web do back, aviso Desfazer sem cronômetro e Mostrar nesta visita, igual ao front.
 - E1.86 (devops-engineer): K-503, papel que roda a consulta T0 da H-1 do discovery do K-274.
 - E1.87 (react-frontend): K-504, portar ao web do back o marcador do cartão oculto do K-074 F2 e tirar o aviso Desfazer com cronômetro (decisão 1 do K-446).
+- E1.88 (software-architect): K-505, tabela de mutantes do plano 112-k174 com a condição 2 morta pelo teste do K-502.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -507,3 +508,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:46: E1.87 (K-504) lançada na mesma worktree e branch do K-446 (k446-web-desfazer, por cima do dc0ccf15), por tocar os mesmos arquivos (corte por arquivo).
 - 2026-11-21 10:46: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-19.md b127152e3b991bd282362ae57d69a0da50e9eb961ce92f6e82e3535e14b0a804
 - 2026-11-21 10:49: E1.84 (K-502) feita sem commit: docblock solto do calendario.ts removido; a condição 2 do caminho rápido não é mutante equivalente (os sorteios do QA quase não tinham instantes fracionários): teste novo com início fracionário perto de zero e fim longe mata o mutante (Object.is); cálculo sem mudança; metricas 1672 verdes, tsc, eslint e prettier ok. Texto que ficou errado (tabela de mutantes do plano 112-k174, na branch do K-474, e o A1 do parecer de QA do lote 2): vira o K-505. Commit local pedido (fila1281).
+- 2026-11-21 10:49: E1.88 (K-505, plano) lançada na branch do K-474 (k474-docs-medida), mesmo arquivo; a parte do parecer de QA do lote 2 fica com o qa-engineer quando o K-502 passar pelo QA.
+- 2026-11-21 10:49: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-12.md c36021377fe1fd1f69856d6591e0f7d0d7173f389247ad9ac2f6857309103667
+- 2026-11-21 10:49: entrega conferida c87f383b04abaee1cd4ad1ba4ff02945e4d1e6b0
