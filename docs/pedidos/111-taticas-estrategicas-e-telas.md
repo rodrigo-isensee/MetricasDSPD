@@ -190,6 +190,8 @@
 - E4.85 (qa-engineer): encurtar o A3 do parecer de QA dos gráficos com muitas categorias.
 - E4.86 (react-frontend): limite dividido do pacote de gráficos (Q-19 = A) na medição de tamanho do front.
 - E4.87 (react-frontend): o mesmo limite dividido no gate de tamanho do e2e (e2e/scripts/tamanho-bundle.mjs).
+- E4.88 (software-architect): frontmatter na emenda do ADR 0003.
+- E4.89 (ux-designer): frontmatter nas duas especificações de UX dos gráficos com muitas categorias.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -669,3 +671,6 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 19:54: E4.86 commitada em 5bbc1a1 (outro repositório): web/scripts/size.mjs mede F8a (graficos, 127,33 KB < 130) e F8b (charts, 8,44 KB < 10) à parte, com 4 testes e medida forçada falhando nas duas partes. ERRO-JARVIS: o brief deixou de fora o gate e2e/scripts/tamanho-bundle.mjs que a emenda também manda dividir (sem ele o gate falha com 135,77 KB no teto único de 135); E4.87 ao mesmo autor.
 - 2026-11-21 19:54: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-40.md 5cd2683ab95d603b8eb5f6ad17962f1d0d0c5a27b8390d9c9b366be3d2b2fc20
 - 2026-11-21 19:56: E4.87 commitada em 953008e (outro repositório): o gate e2e/scripts/tamanho-bundle.mjs mede F8a e F8b à parte, bloqueantes, com guarda de chunk vazio; contra o build atual sai 0 (127,33 e 8,44 KB); medida forçada falha. Push e carimbo pedidos (fila1342); depois delta do review (com a emenda do ADR 0003) e do QA dos gráficos.
+- 2026-11-21 19:57: branch dos gráficos: A3 do QA commitado (db361539 (outro repositório)); o forge-check docs acusa três documentos sem frontmatter (a emenda do ADR 0003 e as duas especificações de UX dos gráficos); E4.88 ao arquiteto e E4.89 ao UX, um depois do outro (mesma branch); depois push e deltas.
+- 2026-11-21 19:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-software-architect-2.md c941aa89022badc43ea3e123346628ca182b2209942359408d24cc4b6a98a051
+- 2026-11-21 19:57: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-13.md 949516716250a241005e21f0a82e9976b7549138e1f3977d5c403bdd0daa0ec9
