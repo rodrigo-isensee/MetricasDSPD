@@ -12,20 +12,41 @@ import {
 } from '@/components/ui/PreferenciasPainel'
 import { usePreferencias } from './ProvedorPreferencias'
 
-type Foco = { tipo: 'mostrar'; id: string } | { tipo: 'id'; id: string }
+type Foco =
+  | { tipo: 'mostrar'; id: string; anuncio?: string }
+  | { tipo: 'id'; id: string }
+  | { tipo: 'visita'; id: string }
+  | { tipo: 'secao'; ids: readonly string[]; cabecalho: HTMLElement | null }
+
+const doDom = (seletor: string) => document.querySelector<HTMLElement>(seletor)
 
 function focar(f: Foco) {
-  // Ao ocultar, o foco vai ao "Mostrar" do marcador; ao mostrar, volta ao título do cartão.
-  const seletor = f.tipo === 'mostrar' ? '[data-marcador-mostrar]' : '[data-cartao-titulo]'
-  // Sem o marcador na tela (cartão que não o desenha), o foco vai ao h1 em vez de se perder.
-  // Ocultou o último da seção: os cartões somem e fica "Mostrar métricas da seção"; o foco vai a esse botão.
-  const alvo =
-    document.querySelector<HTMLElement>(`[id="${f.id}"] ${seletor}`) ??
-    (f.tipo === 'mostrar'
-      ? (document.querySelector<HTMLElement>(`[data-secao-cartoes~="${f.id}"]`) ??
-        document.querySelector<HTMLElement>('h1'))
-      : null)
+  // Sem o destino na tela, o foco vai ao h1 em vez de se perder no body (WCAG 2.4.3).
+  const h1 = () => doDom('h1')
+  const titulo = (id: string) => doDom(`[id="${id}"] [data-cartao-titulo]`)
+  let alvo: HTMLElement | null
+  if (f.tipo === 'mostrar')
+    // Ao ocultar, o foco vai ao Mostrar do marcador; se a seção esvaziou, ao Mostrar métricas da seção.
+    alvo =
+      doDom(`[id="${f.id}"] [data-marcador-mostrar]`) ??
+      doDom(`[data-secao-cartoes~="${f.id}"]`) ??
+      h1()
+  else if (f.tipo === 'id') alvo = titulo(f.id) ?? h1()
+  // Mostrar nesta visita: o título do cartão que voltou ou, no Resumo, o rótulo do número (seletor próprio).
+  else if (f.tipo === 'visita')
+    alvo = titulo(f.id) ?? doDom(`[data-numero-cartao="${f.id}"]`) ?? h1()
+  else {
+    const primeiro = f.ids.map(titulo).find((t) => t !== null) ?? null
+    alvo = primeiro ?? (f.cabecalho?.isConnected ? f.cabecalho : null) ?? h1()
+  }
   alvo?.focus()
+}
+
+/** Nome do botão que a pessoa tem na tela para voltar: o do marcador ou o da seção que esvaziou. */
+function nomeDoBotaoParaVoltar(id: string): string {
+  const marcador = doDom(`[id="${id}"] [data-marcador-mostrar]`)
+  const secao = marcador ? null : doDom(`[data-secao-cartoes~="${id}"]`)
+  return secao?.textContent.trim() || 'Mostrar no lugar do cartão'
 }
 
 /** Há ajuste da visita quando a lista efetiva difere do padrão da pessoa. */
@@ -65,6 +86,9 @@ export function ProvedorPainelPreferencias({
     if (!f) return
     foco.current = null
     focar(f)
+    // O anúncio nomeia o botão que ficou na tela, só conhecido depois da renderização: o texto muda uma vez.
+    if (f.tipo === 'mostrar' && f.anuncio)
+      setAnuncio(`${f.anuncio} Use ${nomeDoBotaoParaVoltar(f.id)} para voltar.`)
   }, [ocultos])
 
   // O Desfazer do "Mostrar todas" vale enquanto nada mais mudou: tudo visível e o mesmo padrão da pessoa.
@@ -133,7 +157,6 @@ export function ProvedorPainelPreferencias({
     const ocultar = (id: CartaoId) => {
       const c = cartaoPorId(painel, id)
       if (!c || ocultos.has(id)) return
-      foco.current = { tipo: 'mostrar', id }
       // O contador é do grupo do cartão: núcleo e complementares nunca se somam.
       // A pesquisa de percepção é um cartão à parte: não entra em nenhum dos dois contadores.
       const doGrupo = c.grupo === 'nucleo' ? nucleo : compl
@@ -143,14 +166,19 @@ export function ProvedorPainelPreferencias({
         c.grupo === 'percepcao'
           ? `${c.codigo} oculta.`
           : `${c.codigo} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
-      setAnuncio(
-        prefs.marcadoresOcultas === 'esconder'
-          ? `${resumo} Fica assim nas próximas visitas. Use a faixa de métricas ocultas no topo do painel para voltar.`
-          : `${resumo} Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.`,
-      )
+      const base = `${resumo} Fica assim nas próximas visitas.`
+      if (prefs.marcadoresOcultas === 'esconder') {
+        foco.current = { tipo: 'mostrar', id }
+        setAnuncio(`${base} Use a faixa de métricas ocultas no topo do painel para voltar.`)
+      } else foco.current = { tipo: 'mostrar', id, anuncio: base }
       persistirId(id, true)
     }
     const mostrar = (id: CartaoId) => definir(lista.filter((x) => x !== id))
+    // Mostrar nesta visita (clique no botão que sai da tela): o foco tem destino. `alternar` não move o foco.
+    const mostrarNestaVisita = (id: CartaoId) => {
+      if (ocultos.has(id)) foco.current = { tipo: 'visita', id }
+      mostrar(id)
+    }
     const mostrarNoLugar = (id: CartaoId) => {
       foco.current = { tipo: 'id', id }
       // Limpa o anúncio: ocultar de novo o mesmo cartão repete o texto, e o leitor de tela só
@@ -176,9 +204,16 @@ export function ProvedorPainelPreferencias({
       estaOculto: (id) => ocultos.has(id),
       ocultoNoPadrao: (id) => salvos.includes(id),
       ocultarCartao: ocultar,
-      mostrar,
+      mostrar: mostrarNestaVisita,
       mostrarNoLugar,
-      mostrarVarios: (ids) => definir(lista.filter((x) => !ids.includes(x))),
+      mostrarVarios: (ids) => {
+        // O cabeçalho da seção continua no DOM depois que o botão sai: guarda-se agora, para o foco cair nele.
+        const cabecalho = doDom(`[data-secao-cartoes="${ids.join(' ')}"]`)
+          ?.closest('section')
+          ?.querySelector<HTMLElement>('[data-cartao-titulo]')
+        foco.current = { tipo: 'secao', ids, cabecalho: cabecalho ?? null }
+        definir(lista.filter((x) => !ids.includes(x)))
+      },
       alternar: (id, visivel) => (visivel ? mostrar(id) : definir([...ocultos, id])),
       mostrarTodas: () => {
         if (ocultos.size === 0) return

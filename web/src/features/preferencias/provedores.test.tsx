@@ -393,4 +393,77 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
       'Voltaram a ficar ocultas: O3.',
     )
   })
+
+  describe('K510 foco depois de Mostrar (CA-12 e CA-13)', () => {
+    function Cena({ cabecalho, solto = false }: { cabecalho: boolean; solto?: boolean }) {
+      const p = usePreferenciasPainel()
+      return (
+        <div>
+          <h1 tabIndex={-1}>Página</h1>
+          {cabecalho && (
+            <section>
+              <h2 tabIndex={-1} data-cartao-titulo>
+                Seção
+              </h2>
+              <button data-secao-cartoes="o2 o3" onClick={() => p?.mostrarVarios(['o2', 'o3'])}>
+                secao
+              </button>
+            </section>
+          )}
+          {solto && (
+            <button data-secao-cartoes="o2 o3" onClick={() => p?.mostrarVarios(['o2', 'o3'])}>
+              secao-solta
+            </button>
+          )}
+          <button onClick={() => p?.ocultarCartao('o2')}>ocultar-o2</button>
+          <button onClick={() => p?.mostrar('o2')}>mostrar-o2</button>
+          <button onClick={() => p?.alternar('o2', true)}>caixa-o2</button>
+        </div>
+      )
+    }
+    const montar = (cabecalho: boolean, solto = false) =>
+      render(
+        <MemoryRouter>
+          <ProvedorPreferencias fonte={fonteLocal()}>
+            <ProvedorPainelPreferencias painel="operacional">
+              <Cena cabecalho={cabecalho} solto={solto} />
+            </ProvedorPainelPreferencias>
+          </ProvedorPreferencias>
+        </MemoryRouter>,
+      )
+
+    it('K510-CA-13: Mostrar nesta visita sem o título nem o rótulo no DOM leva o foco ao h1, e a caixa do popover não move o foco', async () => {
+      const u = userEvent.setup()
+      montar(false)
+      await u.click(await screen.findByRole('button', { name: 'ocultar-o2' }))
+      await u.click(screen.getByRole('button', { name: 'mostrar-o2' }))
+      expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
+      await u.click(screen.getByRole('button', { name: 'ocultar-o2' }))
+      await u.click(screen.getByRole('button', { name: 'caixa-o2' }))
+      expect(screen.getByRole('button', { name: 'caixa-o2' })).toHaveFocus()
+    })
+
+    it('K-514: Mostrar nesta visita de um cartão que já está visível não move o foco', async () => {
+      const u = userEvent.setup()
+      montar(false)
+      await u.click(await screen.findByRole('button', { name: 'mostrar-o2' }))
+      expect(screen.getByRole('button', { name: 'mostrar-o2' })).toHaveFocus()
+    })
+
+    it('K510-CA-13: Mostrar métricas da seção sem título de cartão nem cabeçalho no DOM leva o foco ao h1', async () => {
+      const u = userEvent.setup()
+      montar(false, true)
+      await u.click(await screen.findByRole('button', { name: 'ocultar-o2' }))
+      await u.click(screen.getByRole('button', { name: 'secao-solta' }))
+      expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
+    })
+
+    it('K510-CA-12: Mostrar métricas da seção sem título de cartão no DOM leva o foco ao cabeçalho da seção', async () => {
+      const u = userEvent.setup()
+      montar(true)
+      await u.click(await screen.findByRole('button', { name: 'ocultar-o2' }))
+      await u.click(screen.getByRole('button', { name: 'secao' }))
+      expect(screen.getByRole('heading', { level: 2 })).toHaveFocus()
+    })
+  })
 })

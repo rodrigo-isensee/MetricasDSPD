@@ -159,7 +159,11 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
       className="flex flex-col gap-1 rounded-md border border-borda bg-superficie-2 p-3"
       data-testid={`numero-${id}`}
     >
-      <dt className="flex items-center gap-1 text-sm font-semibold">
+      <dt
+        tabIndex={-1}
+        data-numero-cartao={cartao}
+        className="flex items-center gap-1 text-sm font-semibold outline-offset-2"
+      >
         {modelo?.rotulo ?? rotulo}
         {(modelo ? modelo.termoTitulo : TERMO_DO_NUMERO[id]) && (
           <TermoDica id={(modelo ? modelo.termoTitulo : TERMO_DO_NUMERO[id]) as string} />

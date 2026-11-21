@@ -487,13 +487,17 @@ describe('Resumo: filtros, preferências e exportação (CA-29, CA-30)', () => {
     expect(screen.queryByTestId('tendencia-sustentacao-sla')).toBeNull()
     expect(screen.getByTestId('tendencia-sustentacao-volume')).toBeInTheDocument()
     const mostrar = within(p85).getByRole('button', { name: 'Mostrar este número nesta visita' })
-    // K-446 CA-8 (rótulo) e CA-9 (alvo de toque de 44 px com ponteiro grosseiro).
+    // K-446 CA-8 (rótulo) e CA-9 (alvo de toque de 44 px com ponteiro grosseiro); K510-CA-16 é o mesmo teste.
     expect(mostrar).toHaveClass(
       '[@media(any-pointer:coarse)]:min-h-11',
       '[@media(any-pointer:coarse)]:min-w-11',
     )
     await userEvent.click(mostrar)
     expect(await screen.findByTestId('numero-p85-valor')).toBeInTheDocument()
+    // K510-CA-10: o botão saiu; o foco vai ao rótulo do número, que aceita foco por programa.
+    const rotulo = p85.querySelector('dt')
+    expect(rotulo).toHaveAttribute('tabindex', '-1')
+    expect(rotulo).toHaveFocus()
     expect(await screen.findByTestId('tendencia-fluxo-p85')).toBeInTheDocument()
     expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBe(antes)
     expect(window.localStorage.length).toBe(1)
