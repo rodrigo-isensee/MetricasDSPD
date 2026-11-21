@@ -64,3 +64,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:09: E1.10: discovery do K-274 aprovado (A1 e A2 recomendados); plano do K-174 com o A1 resolvido e A4 bloqueante novo (o limite de 8,64e15 não é mutante equivalente, sonda S5); A5 e A6 recomendados. Volta 2 E1.11.
 - 2026-11-20 22:09: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-4.md bfb398872abc322aaea7f96d3a9b8e04c6124d3fbd338b2afa592f274c00b3a3
 - 2026-11-20 22:09: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-1.md 997a640e6f9b41f71d1fe9f5853566764a5fa95200ee4c5ab9a83299dd2fd762
+- 2026-11-20 22:10: E1.11 volta 2 do plano do K-174 feita (o limite de 8,64e15 é necessário; S5 nos casos fixos e como teste do ramo de falha). Delta 2 E1.12. fila971: F13 mesclada na develop do front (!66, feff7b0).
+- 2026-11-20 22:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-5.md 5bd5838ce195aefa6e63a120d79790f7cb7cceda8b6a13b97a30fef331253fcd
