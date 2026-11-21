@@ -181,6 +181,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.112 (qa-engineer): delta do QA do K-501.
 - E1.113 (node-backend): volta do K-460, o cálculo do O17 filtra a categoria vazia.
 - E1.114 (tech-lead): delta do review do K-474 com a volta do K-503.
+- E1.115 (react-frontend): volta única do K-446 e K-504, alvo de 44 px com ponteiro grosseiro nos Mostrar e testes do CA-9 e do foco da seção.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -602,3 +603,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:35: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-53.md 58cc4e152c2cef0cedcc0d3c24ce3e80a554df3296675ecb5e0112cdaba36e1a
 - 2026-11-21 16:35: E1.113 (volta do K-460) e E1.114 (delta do K-474) lançadas. E1.112 delta do QA do K-501 aprovado em 1c73fde3 (A1 a A3 atendidos; plano com CT-23 a CT-32); aguarda o delta do review E1.111.
 - 2026-11-21 16:35: E1.111 delta do review do K-501 aprovado em 1c73fde3 (A1 a A3 resolvidos; texto bate com a microcopy por lugar). Dois portões verdes; commit e lote pedidos (fila1297). A implementação no front segue no K-501 depois do pacote de contratos com semSistema (K-485).
+- 2026-11-21 16:36: K-452 revalidação (24285fb4) no lote. Pareceres do K-446 e K-504 no origin (cb35d496); volta única E1.115 lançada com o A1 do review, o A2, A3 e A4 da UX e o A1 do QA; o A1 e o A5 da UX seguem no K-510.
+- 2026-11-21 16:36: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-21.md 2b78a46d893c8b1cdf8de4dbc3a2bee245dce1ae3d5e8f11229f6268f6c38fd1
