@@ -150,6 +150,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.81 (react-frontend): K-452, medir isolate false no vitest do web e adotar só se não perder isolamento entre testes.
 - E1.82 (react-frontend): K-476 no web do back, tirar o min-h-11 sem efeito do AvisoRegistroIncompleto como o front já fez.
 - E1.83 (software-architect): K-474, recomendados de texto do plano do K-174 e do discovery do K-274.
+- E1.84 (node-backend): K-502, docblock duplicado em calendario.ts e o mutante da condição 2 do lote 2 do K-174.
+- E1.85 (react-frontend): K-446 no web do back, aviso Desfazer sem cronômetro e Mostrar nesta visita, igual ao front.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -488,3 +490,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:37: E1.82 (K-476) feita sem commit: min-h-11 fora do AvisoRegistroIncompleto (a classe alvo garante o toque); a asserção do teste confere alvo; 8 verdes, tsc e eslint limpos. Commit local pedido (fila1276).
 - 2026-11-21 10:37: entrega conferida e4742e3beca4a51309eb0ec01a9b5e4e1dc0d4a3
 - 2026-11-21 10:37: entrega conferida 9cfa5e134f31a54d181e0ac1b5a0267cb105e72e
+- 2026-11-21 10:38: E1.84 (K-502) lançada na worktree k502-calendario (local, sem push).
+- 2026-11-21 10:38: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-18.md fa16151059d9d73f3f52c9756b916a577a91ed94e3980349e1f297f12daaa914
+- 2026-11-21 10:39: E1.85 (K-446 no web do back) lançada na worktree k446-web-desfazer (local, sem push); o web do back segue espelhando o front, como no K-476, K-480 e K-490; muda interface, então a revisão de UX entra nos portões.
+- 2026-11-21 10:39: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-18.md 919db6df42163c93715dc78c9f5889caa6d2f8a50fc47181b922682c88cad4eb
