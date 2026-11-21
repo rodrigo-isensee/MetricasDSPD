@@ -169,6 +169,8 @@
 - E4.69 (tech-lead): review do K-494.
 - E4.70 (qa-engineer): QA do K-494.
 - E4.71 (node-backend): volta do K-494, listas à mão do e2e sem o E4.
+- E4.72 (tech-lead): delta do review do K-494.
+- E4.73 (qa-engineer): delta do QA do K-494.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -586,3 +588,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 08:53: E4.66 QA do K-490 no front aprovado em f6135dc7 (419 testes; 2 mutantes mortos; barras legíveis a 375 e 1280 px em navegador); A1 recomendado (COMP-01 semanal a 375 px estourou 30 s uma vez, provável carga) fica para o lote. Lote do front pedido (fila1243). Voltas lançadas: E2.62 (K-450) e E4.71 (K-494).
 - 2026-11-21 08:56: E4.71 volta do K-494 feita sem commit: E4 fora da lista MOCK do e2e complementares (outras listas do e2e já certas); tsc ok; spec complementares 30 verdes, COMP-01 de /estrategico incluído. Commit pedido (fila1245); depois deltas de review e QA.
 - 2026-11-21 08:58: E1.62 (K-473) feita sem commit: teste do COALESCE de removido_em, migração 0047 tirando o índice redundante, nota do T13 sobre a Q-12, GRANT do coletor sem DELETE em fato_vinculo, teste do T13 com um vínculo de verdade; server 3081 (2 falhas esperadas até o db:sql) e metricas 1671. db:sql, commit e push pedidos (fila1246); depois review, segurança (GRANT e migração) e QA.
+- 2026-11-21 08:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-43.md 821ae649dbe05d4fa01299522f6decdf6e15c1e43439ae8c1c3755ba7e0e6207
+- 2026-11-21 08:59: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-35.md e641d9a4dae6a4428acbc6a0b8ba7c04cb728edaa5bf85b155817bf8d21b7f86
