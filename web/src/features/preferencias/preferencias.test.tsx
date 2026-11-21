@@ -740,7 +740,7 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     expect(screen.getByText('Voltaram a ficar ocultas: O9, T5.')).toBeInTheDocument()
   })
 
-  it('"Restaurar padrão": o anúncio do Desfazer é limpo no novo Restaurar e o sumiço por edição é anunciado', async () => {
+  it('"Restaurar padrão": o novo Restaurar anuncia que o Desfazer segue na tela e o sumiço por edição é anunciado', async () => {
     const u = userEvent.setup()
     guardar({ operacional: ['o9'] })
     renderizarApp('/preferencias')
@@ -749,10 +749,13 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await u.click(await screen.findByRole('button', { name: /Desfazer/ }))
     expect(screen.getByText('Voltaram a ficar ocultas: O9.')).toBeInTheDocument()
-    // O Desfazer voltou o O9 a oculto; restaurar de novo não deixa o anúncio velho na região.
+    // O Desfazer voltou o O9 a oculto; restaurar de novo troca o anúncio velho pelo do novo Restaurar.
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await screen.findByRole('button', { name: /Desfazer/ })
+    expect(
+      screen.getByText('Padrão restaurado. O botão Desfazer segue nesta tela.'),
+    ).toBeInTheDocument()
     expect(screen.queryByText('Voltaram a ficar ocultas: O9.')).not.toBeInTheDocument()
     // Edição solta o Desfazer: o sumiço é anunciado.
     await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
@@ -760,6 +763,15 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     expect(
       screen.getByText('O botão Desfazer saiu porque você mudou suas preferências.'),
     ).toBeInTheDocument()
+  })
+
+  it('entrar em /preferencias, ou editar sem Desfazer na tela, não anuncia o sumiço do Desfazer', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/preferencias')
+    await screen.findByTestId('grupo-operacional')
+    expect(screen.queryByText(/O botão Desfazer saiu/)).not.toBeInTheDocument()
+    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    expect(screen.queryByText(/O botão Desfazer saiu/)).not.toBeInTheDocument()
   })
 
   it('"Restaurar padrão" desabilitado explica por quê', async () => {
