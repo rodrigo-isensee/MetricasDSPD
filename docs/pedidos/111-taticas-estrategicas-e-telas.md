@@ -153,6 +153,7 @@
 - E4.57 (tech-lead): delta do review do front no contrato 0.5.0.
 - E4.58 (qa-engineer): delta do QA do front no contrato 0.5.0.
 - E4.59 (ux-designer): delta da UX do front no contrato 0.5.0.
+- E4.60 (node-backend): K-468 com a develop, conflito no teste de paridade do web e o comentário dos hashes com a origem certa.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -530,3 +531,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 06:09: E1.46 delta do review do merge no L7 aprovado em ccccc991 (nada da develop perdido; T13 com 2026-11-21; 0046 depois da 0045; A7 resolvido; A1 a A6 seguem recomendados no K-473). Aguarda QA e segurança.
 - 2026-11-21 06:10: E1.48 segurança do L7 revalidada em ccccc991: fato_vinculo sem coluna de pessoa nem texto livre; GRANT da tabela inteira ao dspd_api correto pelo gerador (vira por coluna sozinho se entrar coluna de pessoa); dim_card_versao por coluna. Aguarda o QA.
 - 2026-11-21 06:12: E1.47 delta do QA do L7 aprovado em ccccc991 (metricas 1671, server 3079). Três portões verdes; lote do L7 pedido (fila1205), depois do K-482.
+- 2026-11-21 06:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-26.md 8938600e8f2d05a037ef1d741237789d287cd4b9ea72d2492b9ba8cf7dbbb53e

@@ -58,6 +58,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.37 (qa-engineer): K-487 no front, frontmatter do parecer 110-e2e-develop-vermelho.
 - E2.38 (tech-lead): review do K-487 no front.
 - E2.39 (agile-coach): retrospectiva parcial da manhã de 21/11 (pedidos 111 e 112).
+- E2.40 (react-frontend): K-480 no front, recomendados A1 a A3 da UX do K-466 (exportação do S1, frase do motivo, selo da Sustentação).
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -294,3 +295,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 06:25: K-487 no front integrado na develop do front (MR !80). Em Pronto no quadro.
 - 2026-11-21 06:36: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-12.md 7f38de852ab1d4c4bfacbcc584103b64253e1e16beedcde875463e5eecdf411f
 - 2026-11-21 06:36: K-466 integrado na develop do front (MR !81; pronto e b3-sust-ei-vg verdes; e2e de tests-api NÃO rodado, sem API). K-480 liberado (worktree pedida, fila1207). K-468 com conflito no teste de paridade do web ao juntar com a develop (K-482): merge pedido em andamento (fila1207). E1.42 (K-491, portão) com o node-backend.
+- 2026-11-21 06:38: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-8.md 78de3c9795e6d690313f4ff9c7b856b9455c38dd65063b757b71bdfa5844a086
+- 2026-11-21 06:38: K-480 dividido por repositório: a parte do front (UX A1 a A3 do K-466) vai na E2.40; a parte original (prefixo Todos os projetos no resumo do EI-FL3 e o ramo do FL3 em SIS-CONS-03, review E1.39 do 111) é do web do back e entra depois, numa worktree do back. E4.60 (K-468 com a develop) com o node-backend.
