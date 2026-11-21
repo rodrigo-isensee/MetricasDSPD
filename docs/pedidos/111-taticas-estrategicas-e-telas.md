@@ -650,3 +650,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 19:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-47.md 0385cdde0bfd2d0c4b9f72631cec2a30f7e91fe7c70af95642606aba69941b80
 - 2026-11-21 19:07: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-39.md 55efc60e9599fcf50d0e5dc2a901e53de907261b35df4e8ceebf7b25d9f483d8
 - 2026-11-21 19:12: E4.82 review do K-496 no web aprovado em 40d9294b sem achados (igual ao front; dois mutantes mortos em cópia com canário; 451 verdes). Aguarda o QA E4.83.
+- 2026-11-21 19:16: E4.83 QA do K-496 no web aprovado em 40d9294b (451 vitest; e2e complementares 30; seis de sete mutantes mortos, inclusive o corteDoRotulo(110)); A1 recomendado: width do YAxis fixo em 110 sobrevive porque o jsdom não mede o eixo; fica registrado sem cartão (só pegável em e2e com medida). Dois portões verdes; commit e lote pedidos (fila1332).
