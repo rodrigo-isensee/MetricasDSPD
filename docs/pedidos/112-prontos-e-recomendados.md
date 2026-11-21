@@ -192,6 +192,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.123 (tech-lead): review do K-508 e K-510.
 - E1.124 (qa-engineer): QA do K-508 e K-510.
 - E1.125 (react-frontend): K-514 no front, anúncio que nomeia o botão, foco depois de Mostrar nesta visita e alvo de 44 px no Mostrar métricas da seção.
+- E1.126 (tech-lead): review do K-514.
+- E1.127 (qa-engineer): QA do K-514.
+- E1.128 (ux-designer): revisão de UX do K-514.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -647,3 +650,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:59: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-22.md c45c7836a47a6218601e4925099658900a854da475d45ed8e27d6f039918f4ba
 - 2026-11-21 17:00: K-454 mesclado na develop do back (MR !124, develop 5142dc61; pronto completo e e2e responsivo 55 verdes); cartão em Pronto.
 - 2026-11-21 17:13: E1.125 (K-514 no front) commitada em 66b1aa7 (outro repositório): anúncio que nomeia o botão da tela; foco no título, no dt do NumeroChave (seletor próprio) ou no h1; foco da seção no primeiro título, no h2 ou no h1; classes de 44 px no Mostrar métricas da seção (CA-15 declarado só classe); nove mutantes mortos; 415 vitest; e2e preferencias 19 de 19. Fora do brief: o Mostrar nesta visita da FaixaAtencao também passa a mover o foco, sem teste próprio (vai ao review). Push e carimbo pedidos (fila1308); classe N, review ∥ QA ∥ UX depois.
+- 2026-11-21 17:16: portões lançados: E1.126 K-514; E1.127 K-514; E1.128 K-514.
+- 2026-11-21 17:16: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-57.md 3e825196ee5c63fba178bb48df1b3586e7e7de8a7bb3adc4a65e160d1c052a42
+- 2026-11-21 17:16: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-40.md df6bc960b03ea4fce0066590dfa7ffe94a3a12fcd6501f7bdad4e8756c5969bd
+- 2026-11-21 17:16: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-11.md 96834db26afc48037d042504bee90ed45ed095b6c9bf9320b00d787e53970865
