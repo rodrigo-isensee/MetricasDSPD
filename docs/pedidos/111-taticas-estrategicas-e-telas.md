@@ -195,6 +195,8 @@
 - E4.90 (software-architect): corpo da emenda do ADR 0003 com o estado aceita e a decisão do dono Q-19 = A.
 - E4.91 (tech-lead): delta do review dos gráficos com muitas categorias (merge da develop, limite dividido e emenda do ADR 0003).
 - E4.92 (qa-engineer): delta do QA dos gráficos com muitas categorias.
+- E4.93 (react-frontend): resolver o conflito do Barras.tsx entre os gráficos com muitas categorias e o K-496.
+- E4.94 (tech-lead): delta do review da resolução do conflito.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -690,3 +692,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 20:27: E4.92 delta do QA dos gráficos aprovado em c5f5e3c (outro repositório) (charts sem mudança desde 9b16779; 1.754 vitest; size 8 de 8 e F6 192,94, F8a 127,33, F8b 8,44 KB; gate rc 0; e2e 181 de 181 com as 4 de alvo de toque a 375 px agora verdes). Dois portões verdes; commit e lote do front pedidos (fila1348). Depois do merge, o K-465 abre por cima, com A7 e A8 do review.
 - 2026-11-21 20:34: K-496 front mesclado na develop do front (MR !93; pronto e e2e complementares 32 verdes); o cartão fica aberto até a parte do web entrar. Frentes abertas: 12 (11 no back e os gráficos no front), no teto; a próxima merge libera vaga.
 - 2026-11-21 20:40: Lote dos gráficos: conflito em web/src/components/charts/Barras.tsx com o K-496 (corteDoRotulo exportada), que entrou antes no front. Merge da develop na branch pedido (fila1349); o react-frontend resolve e o tech-lead revalida o delta.
+- 2026-11-21 20:40: merge da develop do front (b37587f1) em andamento na branch dos gráficos, conflito só no Barras.tsx; E4.93 ao react-frontend.
+- 2026-11-21 20:40: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-41.md b2ec4e1d78745408652ade50a7335bcdbcc366d947026cc8b2a86942f80e45f9
