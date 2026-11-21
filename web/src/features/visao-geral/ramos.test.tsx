@@ -1,9 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { renderizarApp } from '@/test/helpers'
-import { textoAlerta, textoIndicador, type Alerta, type Indicador } from './textos'
+import { fraseDoMotivo, textoAlerta, textoIndicador, type Alerta, type Indicador } from './textos'
 
 const alerta = (codigo: string, valor: number, de: number | null = null) =>
   ({ nivel: 'operacional', metrica: 'X', ancora: 'x', codigo, valor, de }) as unknown as Alerta
@@ -198,7 +199,7 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     expect(screen.getAllByTestId(/^indicador-/).length).toBeGreaterThan(0)
   })
 
-  it('formato real: S1 em semDadoReal aparece no cartão Sustentação com VG-S1, motivo e sem número', async () => {
+  it('formato real: S1 em semDadoReal vira item da lista do cartão Sustentação, com o nome do indicador e sem número', async () => {
     renderizarApp(
       '/',
       new FonteAjustada({
@@ -209,11 +210,72 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     )
     const nivel = await screen.findByTestId('nivel-sustentacao')
     const s1 = within(nivel).getByTestId('s1-sem-dado')
+    expect(s1.tagName).toBe('LI')
+    expect(within(nivel).getByRole('list')).toContainElement(s1)
+    expect(s1).toHaveTextContent('Primeiro atendimento e restauração')
+    expect(within(s1).queryByText('S1')).toBeNull()
     expect(within(s1).getByText('Sem dado real')).toBeInTheDocument()
     expect(within(s1).getByTestId('motivo-sem-dado-real-VG-S1')).toHaveTextContent(
       'Chamado com prioridade sem escala P',
     )
     expect(within(s1).queryByText(/\d+([.,]\d+)? ?(h|dias|%)/)).toBeNull()
+  })
+
+  it('o motivo técnico do S1 sem escala de prioridade chega em frase de quem usa o painel', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { semDadoReal?: { parte: string; motivo: string }[] }) => {
+          r.semDadoReal = [{ parte: 'S1', motivo: MOTIVO_ESCALA_NAO_PROJETADA }]
+        },
+      }),
+    )
+    const motivo = await screen.findByTestId('motivo-sem-dado-real-VG-S1')
+    expect(motivo).toHaveTextContent(
+      'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
+    )
+    expect(motivo).not.toHaveTextContent(/escala_p|ac:reprojetar/)
+  })
+
+  it('FL2 isolado em semDadoReal: só a espera do Tático sai com o aviso; as demais seguem com dado', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: {
+          esperaInvisivel: { nivel: string }[]
+          semDadoReal?: { parte: string; motivo: string }[]
+        }) => {
+          r.esperaInvisivel = r.esperaInvisivel.filter((e) => e.nivel !== 'FL2')
+          r.semDadoReal = [{ parte: 'FL2', motivo: 'Espera do Tático sem fonte' }]
+        },
+      }),
+    )
+    const fl2 = await screen.findByTestId('ei-resumo-fl2')
+    expect(within(fl2).getByText('Sem dado real')).toBeInTheDocument()
+    expect(fl2).toHaveTextContent('Espera do Tático sem fonte')
+    expect(fl2).not.toHaveTextContent(/cliente .* time/)
+    expect(within(screen.getByTestId('ei-resumo-fl1')).queryByText('Sem dado real')).toBeNull()
+    expect(within(screen.getByTestId('ei-resumo-sust')).queryByText('Sem dado real')).toBeNull()
+  })
+
+  it('SUST isolado em semDadoReal: só a espera da Sustentação sai com o aviso', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: {
+          esperaInvisivel: { nivel: string }[]
+          semDadoReal?: { parte: string; motivo: string }[]
+        }) => {
+          r.esperaInvisivel = r.esperaInvisivel.filter((e) => e.nivel !== 'SUST')
+          r.semDadoReal = [{ parte: 'SUST', motivo: 'Espera da Sustentação sem fonte' }]
+        },
+      }),
+    )
+    const sust = await screen.findByTestId('ei-resumo-sust')
+    expect(within(sust).getByText('Sem dado real')).toBeInTheDocument()
+    expect(sust).toHaveTextContent('Espera da Sustentação sem fonte')
+    expect(sust).not.toHaveTextContent(/cliente .* time/)
+    expect(within(screen.getByTestId('ei-resumo-fl1')).queryByText('Sem dado real')).toBeNull()
   })
 
   it('formato real: nível ausente em niveis e presente em semDadoReal mostra o aviso e a faixa fica parcial', async () => {
@@ -234,6 +296,8 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     const nivel = await screen.findByTestId('nivel-estrategico')
     expect(within(nivel).getByText('Sem dado real')).toBeInTheDocument()
     expect(screen.queryByText(/Nada pede atenção agora/)).toBeNull()
+    expect(screen.getByTestId('faixa-atencao-sem-dado-real-parcial')).toBeInTheDocument()
+    expect(screen.queryByTestId('faixa-atencao-sem-dado-real')).toBeNull()
   })
 
   it('todos os níveis sem dado real: a faixa não diz "Nada pede atenção"', async () => {
@@ -256,6 +320,36 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     )
     await screen.findByTestId('nivel-operacional')
     expect(screen.queryByText(/Nada pede atenção agora/)).toBeNull()
+    expect(screen.getByTestId('faixa-atencao-sem-dado-real')).toHaveTextContent(
+      'Sem dado real para verificar o que pede atenção.',
+    )
+    expect(screen.queryByTestId('faixa-atencao-sem-dado-real-parcial')).toBeNull()
+  })
+
+  it('o link do cartão sem dado real usa o mesmo texto do cartão com dado', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { semDadoReal?: { parte: string; motivo: string }[] }) => {
+          r.semDadoReal = [
+            { parte: 'tatico', motivo: 'Sem fonte' },
+            { parte: 'sustentacao', motivo: 'Sem fonte' },
+          ]
+        },
+      }),
+    )
+    const tatico = await screen.findByTestId('nivel-tatico')
+    expect(within(tatico).getByRole('link', { name: 'Abrir Tático' })).toBeInTheDocument()
+    expect(
+      within(screen.getByTestId('nivel-sustentacao')).getByRole('link', {
+        name: 'Abrir Operacional · Sustentação',
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(screen.getByTestId('nivel-operacional')).getByRole('link', {
+        name: 'Abrir Operacional',
+      }),
+    ).toBeInTheDocument()
   })
 
   it('com alertas vazios e sem semDadoReal, a faixa segue dizendo que nada pede atenção', async () => {
@@ -270,5 +364,18 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     )
     await screen.findByTestId('nivel-operacional')
     expect(screen.getByText(/Nada pede atenção agora/)).toBeInTheDocument()
+  })
+})
+
+describe('fraseDoMotivo', () => {
+  it('motivo fora do mapa segue com o texto do servidor', () => {
+    expect(fraseDoMotivo('Fonte do Estratégico ainda não definida')).toBe(
+      'Fonte do Estratégico ainda não definida',
+    )
+  })
+  it('motivo com nome de propriedade de objeto segue como texto, nunca como função', () => {
+    for (const motivo of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+      expect(fraseDoMotivo(motivo)).toBe(motivo)
+    }
   })
 })

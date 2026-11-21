@@ -27,6 +27,7 @@ import {
   useMetrica,
   useModoMock,
 } from '@/data'
+import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { fmtData, fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
 import {
   NOME_DO_NIVEL,
@@ -35,6 +36,8 @@ import {
   textoAlerta,
   termoAlerta,
   termoIndicador,
+  ROTULO_LINK_NIVEL,
+  fraseDoMotivo,
   textoIndicador,
   type Indicador,
 } from './textos'
@@ -45,12 +48,17 @@ type NivelId = Nivel['nivel']
 type NivelEI = ResultadoVisaoGeral['esperaInvisivel'][number]['nivel']
 type SemDado = NonNullable<ResultadoVisaoGeral['semDadoReal']>
 
+/** Nome do S1 no catálogo: o cartão sem dado real fala do indicador, não do código. */
+const NOME_S1 = entradaDoCatalogo('S1').nome
+
 const ORDEM_NIVEIS: NivelId[] = ['operacional', 'tatico', 'estrategico', 'sustentacao']
 const ORDEM_EI_FLUXO: NivelEI[] = ['FL1', 'FL2', 'FL3']
 
 /** Motivo por parte sem dado real (110 E2.321): a parte aparece com o aviso, nunca some nem traz número. */
-const motivoDaParte = (lista: SemDado | undefined, parte: string): string | undefined =>
-  lista?.find((x) => x.parte === parte)?.motivo
+const motivoDaParte = (lista: SemDado | undefined, parte: string): string | undefined => {
+  const motivo = lista?.find((x) => x.parte === parte)?.motivo
+  return motivo === undefined ? undefined : fraseDoMotivo(motivo)
+}
 
 const intervalo = (j: { inicio: string; fim: string }) => `${fmtData(j.inicio)} a ${fmtData(j.fim)}`
 
@@ -100,7 +108,7 @@ function CartaoNivelSemDado({ nivel, motivo }: { nivel: NivelId; motivo: string 
         to={ROTA_DO_NIVEL[nivel]}
         className="alvo w-fit rounded text-sm font-medium text-acento underline"
       >
-        {nivel === 'sustentacao' ? 'Abrir Operacional · Sustentação' : `Abrir ${nome}`}
+        {ROTULO_LINK_NIVEL[nivel]}
       </Link>
     </section>
   )
@@ -145,19 +153,23 @@ function CartaoNivel({ n, motivoS1 }: { n: Nivel; motivoS1?: string | undefined 
             </span>
           </li>
         ))}
+        {motivoS1 !== undefined && (
+          <li data-testid="s1-sem-dado" className="flex flex-col gap-1">
+            <span className="flex flex-wrap items-center gap-1">
+              {NOME_S1}
+              <TermoDica id="mtta" />
+              <TermoDica id="mttr" />
+            </span>
+            <EstadoSemDadoReal codigo="VG-S1" motivo={motivoS1} />
+          </li>
+        )}
       </ul>
-      {motivoS1 !== undefined && (
-        <div data-testid="s1-sem-dado" className="flex flex-col gap-1 text-sm">
-          <span>S1</span>
-          <EstadoSemDadoReal codigo="VG-S1" motivo={motivoS1} />
-        </div>
-      )}
       <p className="text-xs text-texto-2">Fonte: {n.fonte}</p>
       <Link
         to={ROTA_DO_NIVEL[n.nivel]}
         className="alvo w-fit rounded text-sm font-medium text-acento underline"
       >
-        {n.nivel === 'sustentacao' ? 'Abrir Operacional · Sustentação' : `Abrir ${nome}`}
+        {ROTULO_LINK_NIVEL[n.nivel]}
       </Link>
     </section>
   )
