@@ -139,7 +139,11 @@ export function rotuloGrupoAvisos(resumos: readonly string[]): string {
   const primeiras = resumos.map((r) => r.split(' ')[0])
   const comum = primeiras.every((w) => w === primeiras[0]) ? primeiras[0] : undefined
   const itens = comum ? resumos.map((r) => r.slice(comum.length).trim()) : [...resumos]
-  return `${resumos.length} avisos sobre estes dados: ${comum ? `${comum} ` : ''}${itens.join(' e ')}`
+  const lista =
+    itens.length > 2
+      ? `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`
+      : itens.join(' e ')
+  return `${resumos.length} avisos sobre estes dados: ${comum ? `${comum} ` : ''}${lista}`
 }
 
 const CLASSE_BOTAO_GRUPO =

@@ -136,6 +136,9 @@ function notasDoCartaoVisiveis(
   return [...new Set([...fixas, ...(doResultado ?? [])])]
 }
 
+/** Mesmo texto no cartão recolhido e na barra do cartão aberto (K-497). */
+const TEXTO_ATUALIZANDO = 'Atualizando...'
+
 /** Linha do cartão recolhido: o estado (erro, carregando, sem dado real, vazio) nunca some atrás de um "Recolhido." calmo (M1, M2). */
 function resumoDoRecolhido(
   estado: EstadoCartao,
@@ -149,7 +152,7 @@ function resumoDoRecolhido(
   if (estado === 'vazio') return 'Recolhido. Sem dados no período.'
   const total =
     resumoRecolhido ?? `Recolhido.${base ? ` ${fmtInteiro(base.n)} ${base.unidade}.` : ''}`
-  return atualizando ? `${total} Atualizando...` : total
+  return atualizando ? `${total} ${TEXTO_ATUALIZANDO}` : total
 }
 
 function CartaoMetricaVisivel(p: CartaoMetricaProps) {
@@ -220,7 +223,8 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
     }
   }, [atualizando])
   // Sem baixar a opacidade do corpo: texto esmaecido perde o contraste 4,5:1 (axe color-contrast, K-450). A
-  // atualização lenta aparece numa barra fina no topo do corpo, que não troca a cor de nenhum texto.
+  // atualização lenta aparece como o selo "Atualizando..." na linha dos selos (sem reservar altura) e um trilho de
+  // 2 px fora do fluxo no topo do corpo; nenhum dos dois troca a cor de texto nem empurra o conteúdo (K-497).
 
   return (
     <div
@@ -314,6 +318,15 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
           {calibrando && !semDadoReal && <SeloCalibracao />}
           {!recolhido && p.selos}
           <SeloOrigem origem={origem} />
+          {!recolhido && demora && (
+            <span
+              aria-hidden="true"
+              data-testid={`atualizando-barra-${p.codigo}`}
+              className="rounded border border-borda px-2 py-0.5 text-xs text-texto-2"
+            >
+              {TEXTO_ATUALIZANDO}
+            </span>
+          )}
         </div>
         {!recolhido && (
           <BlocoNota
@@ -414,7 +427,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
                     {demora && (
                       <div
                         aria-hidden="true"
-                        data-testid={`atualizando-barra-${p.codigo}`}
+                        data-testid={`atualizando-trilho-${p.codigo}`}
                         className="absolute inset-x-0 top-0 h-0.5 animate-pulse rounded-full bg-acento motion-reduce:animate-none"
                       />
                     )}
