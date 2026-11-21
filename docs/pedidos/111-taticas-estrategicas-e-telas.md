@@ -624,3 +624,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 16:11: GitDev de volta às 16:07 (fora desde 09:28). K-480 back mesclado na develop do back (MR !122, develop b26237e8); o K-480 front refaz o lote porque a develop do front andou para 39e5da3e.
 - 2026-11-21 16:29: K-456 mesclado na develop do front (MR !86, develop do front 39e5da3e + K-456).
 - 2026-11-21 16:43: K-480 front mesclado na develop do front (MR !87; pronto e e2e b3-sust-ei-vg 20 verdes); com o back (!122), o K-480 está inteiro nas develop; cartão em Pronto.
+- 2026-11-21 17:13: K-490 front mesclado na develop do front (MR !88; pronto e e2e complementares 32 verdes).
