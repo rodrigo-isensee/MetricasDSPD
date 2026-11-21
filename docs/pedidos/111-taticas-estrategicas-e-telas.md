@@ -140,6 +140,9 @@
 - E4.47 (ux-designer): revisão de UX do front no contrato 0.5.0 com o K-469.
 - E4.48 (react-frontend): volta única do front no contrato 0.5.0 (E1 no L3, notas, textos e testes).
 - E4.49 (react-frontend): K-488 no web do back, textos do O14 por Origem da demanda.
+- E4.50 (tech-lead): review do K-488 no web do back.
+- E4.51 (qa-engineer): QA do K-488 no web do back.
+- E4.52 (ux-designer): revisão de UX do K-488 no web do back.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -487,3 +490,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-25.md 2c9618546f4ddc08b9032067c5a9dae6c5af1c3a0cfddebd50a0baac11c2cb0d
 - 2026-11-21 05:42: L7 com a develop: 13 arquivos em conflito; o parecer do L4 fica com a versão da develop (assistente, fila1190); os outros 12 e a data da versão do T13 com o node-backend (E1.45).
 - 2026-11-21 05:42: E4.49 (K-488 no web do back) feita sem commit: nota, catálogo (inclusive a pergunta do O14) e aviso de sem origem por Origem da demanda; rótulos a 220 px; 396 testes. Decisões do Jarvis (técnicas): o aviso fica com o que o contrato garante (semCampo sem total; N de M pediria mudar o contrato); 220 px mantido nos dois webs por paridade, e o risco de truncar o nome mais longo (cerca de 34 caracteres) vai ao cartão K-490 com a medida a 375 px; o T12 por área solicitante é outra métrica e não muda sem pergunta. Commit pedido (fila1191).
+- 2026-11-21 05:44: entrega conferida f5de3a16319b52adbbc1276e4ec9f8948c700d45
+- 2026-11-21 05:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-35.md 3a0b19aeab90eb2ef173babf0f2fca3f1ad05fb8a7bbd28be6f8abffac6466d5
+- 2026-11-21 05:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-27.md 014599771661dce2136a3dd5a85c637f8b2406c9e36945ff10489bce7a786b67
+- 2026-11-21 05:45: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-9.md 5e849e3f03a7a9c8cc516f50e4ca73b28f00de816ae0e013e0ad2e0b20e61c9b
