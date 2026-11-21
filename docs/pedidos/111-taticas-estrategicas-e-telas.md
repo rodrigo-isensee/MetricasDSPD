@@ -177,6 +177,8 @@
 - E4.72 (tech-lead): delta do review do K-494.
 - E4.73 (qa-engineer): delta do QA do K-494.
 - E4.74 (react-frontend): K-490 no web do back, cuidado do O14 e largura dos rótulos iguais ao front.
+- E4.75 (tech-lead): review do K-490 no back.
+- E4.76 (qa-engineer): QA do K-490 no back.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -610,3 +612,6 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 09:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-35.md 328cfdd36a1f18f194aef965971f63cfdc601f3f21db40ca0420d20413b9b33f
 - 2026-11-21 09:06: E1.65 review do K-473 aprovado em 8191f6e5. Quatro portões verdes; lote do back pedido (fila1252), com conferência de árvore limpa antes. E4.74 (K-490 no back) com o react-frontend.
 - 2026-11-21 09:09: E4.74 (K-490 no back) feita sem commit: cuidado do O14 igual ao front, rotulos-o14.ts e o teste copiados do front, fluxo.tsx usa o hook; 405 testes. Commit pedido (fila1253); depois review e QA (UX já aprovou os mesmos textos e a mesma largura no front).
+- 2026-11-21 09:10: entrega conferida 17436487693c886dda4dfcf6439dbb1d169bbba4
+- 2026-11-21 09:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-45.md 5089552eb422a75edb666baeffb09e4755300d3c9a4a13a6ca74077a49c253bd
+- 2026-11-21 09:10: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-37.md b45e3035450ec45d52923d89d8accb661d0a4918a0be287a11abd6c1a31bfc11
