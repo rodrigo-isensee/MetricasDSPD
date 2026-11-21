@@ -109,6 +109,7 @@
 - E4.30 (node-backend): O14 com a develop que já tem o L1 a L3, os 2 conflitos de teste.
 - E4.31 (tech-lead): delta do review da resolução do merge do O14 com o L1 a L3.
 - E4.32 (react-frontend): gráficos, o pacote dos gráficos dentro do orçamento de 135 KB (ADR 0003).
+- E4.33 (software-architect): orçamento F8 dos gráficos, a saída técnica como emenda do ADR 0003.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -368,3 +369,5 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:37: fila1058: lote dos gráficos (9b16779a, sozinho): e2e 177 de 179 (os 2 de alvo de toque já corrigidos no K-459); pronto caiu só no orçamento de tamanho F8 gráficos 135,77 KB contra 135 KB (ADR 0003). Não mesclado. E4.32.
 - 2026-11-20 23:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-24.md a6eedc93fd178b361e7404229f3b9883561892184bcb92bc77b483c30b84670f
 - 2026-11-20 23:45: fila1071: pg do L7 em c4d5fe7c com 382 de 383; a falha é o caso (d) antigo do L1 a L3, já corrigido na develop; some no merge da develop na te-l7 (fila1114).
+- 2026-11-20 23:47: E4.32 não cumprida: refatorar o código próprio dos gráficos sem mudar comportamento ganha 0,04 KB; o F8 soma a biblioteca recharts e d3 (cerca de 127 KB) e o código próprio (8,4 KB) num teto só. Saídas: revisar o teto no ADR 0003, tabela sob demanda, alias de d3-time-format, ou cortar texto aprovado (descartada). E4.33 ao arquiteto decidir como emenda do ADR.
+- 2026-11-20 23:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-software-architect-1.md 212bbb217c5a92e545187e34c6169b0f6b6e218e521d60a2fb7991047218df2c
