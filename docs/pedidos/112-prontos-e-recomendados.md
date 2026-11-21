@@ -135,6 +135,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.60 (tech-lead): review do K-454 com prova de execução.
 - E1.61 (node-backend): K-491 com a develop, hashes achados por âncora em vez de número de linha.
 - E1.63 (tech-lead): review do K-491.
+- E1.69 (software-architect): desenho do K-493 e do K-460 (contratos da próxima versão).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -425,3 +426,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:14: E2.66 (K-495) commitada (2c02490 (outro repositório)): ir() espera h1 e o fim do aguardando-coleta com o teto nomeado TETO_PAINEL_PRONTO_MS (30 s) e mensagem de falha; esperarPronto usa a mesma constante; b3-sust-ei-vg 20 e complementares 32 verdes. Push pedido (fila1255).
 - 2026-11-21 09:15: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-37.md 601041f08b0be9264f08a903d48ef67b8647b671459ac12829dfccc562763373
 - 2026-11-21 09:16: E2.67 review do K-495 aprovado em 2c024903 (outro repositório) (nada mais frouxo; não chamar o esperarPronto inteiro está certo por causa do estados.spec); A1 recomendado (quatro literais 30_000 no esperarPronto) vai ao K-499. Lote do front pedido (fila1257).
+- 2026-11-21 09:21: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-7.md 4f07be2539175c2776e4aef30d8a58761ada4f311dc3ff076a3220e5cd09a13b
