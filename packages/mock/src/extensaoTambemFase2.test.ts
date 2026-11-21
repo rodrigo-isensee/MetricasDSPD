@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao'
-import { businessmap, CALENDARIO_PADRAO } from '@metricas-dspd/metricas'
+import { businessmap, CALENDARIO_PADRAO, dataIso } from '@metricas-dspd/metricas'
 import { gerarBaseMock, gerarExtensaoTambemMock, PARAMETROS_FASE2 } from '.'
 import { hashJson } from './prng'
 
@@ -27,7 +27,7 @@ describe('extensão do 011, fase 2: hash por campo e determinismo', () => {
     expect(hashJson(ext.primeiroToque)).toBe('3019ddcd')
     expect(hashJson(ext.passagens)).toBe('91882941')
     expect(hashJson(ext.vinculos)).toBe('aa034b5c')
-    expect(hashJson(ext.datasProjeto)).toBe('c09a7436')
+    expect(hashJson(ext.datasProjeto)).toBe('0db8e1b3')
     expect(hashJson(ext.conhecimentoSistema)).toBe('a9771b2a')
     expect(hashJson(ext.equipeResponsavel)).toBe('4bc47498')
     expect(hashJson(ext.outrosPublicavel)).toBe('16e78a3a')
@@ -222,10 +222,21 @@ describe('ALVO DO E6: datas do portfólio', () => {
     expect(r.projetos.some((p) => p.replanejamentos > 0)).toBe(true)
     expect(SCHEMAS_RESULTADO.E6.safeParse(r).success).toBe(true)
   })
-  it('a data comprometida nunca vem antes do compromisso do projeto e a final nunca antes da original', () => {
+  it('o histórico do prazo começa no compromisso do projeto, com o prazo depois dele, e cada replanejamento o adianta, nunca o antecipa', () => {
     for (const [id, d] of Object.entries(ext.datasProjeto)) {
-      expect(d.original, id).toBeGreaterThanOrEqual(cardPorId.get(id)?.comprometido_em ?? 0)
-      expect(d.final, id).toBeGreaterThanOrEqual(d.original)
+      const comprometido = cardPorId.get(id)?.comprometido_em ?? 0
+      const [primeira, ...demais] = d.versoes
+      expect(primeira?.vigente_desde, id).toBe(comprometido)
+      expect(
+        (primeira?.data_acordada as string) >= dataIso(comprometido, CALENDARIO_PADRAO),
+        id,
+      ).toBe(true)
+      let anterior = primeira
+      for (const v of demais) {
+        expect(v.vigente_desde, id).toBeGreaterThan(anterior?.vigente_desde ?? 0)
+        expect((v.data_acordada as string) > (anterior?.data_acordada as string), id).toBe(true)
+        anterior = v
+      }
     }
   })
 })

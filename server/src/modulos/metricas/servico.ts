@@ -16,10 +16,10 @@ import {
   comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
 } from './parte-sem-dado.js';
 import type { FontePesquisa } from './fonte-pesquisa.js';
-import { extensaoSprints, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
+import { datasProjetoDeVersoes, extensaoSprints, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
 import {
   lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerHistoricoDesdeBM, lerLimiteFrentes,
-  lerLimitesWip, lerSle, lerSprintFilhos, lerSprints, lerTransicoes, lerVersoesColuna,
+  lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerTransicoes, lerVersoesColuna,
 } from './repositorio.js';
 
 export type FiltrosMetrica = FiltrosFluxo | FiltrosSustentacao | Record<string, never>;
@@ -348,6 +348,8 @@ export class ServicoMetricas {
       ...((id === 'T8' || id === 'T15') && real ? { ext: { bm: (bm as NonNullable<typeof bm>).extSprints as ExtensaoBM, ac: EXTENSAO_AC_VAZIA } } : {}),
       // Pedido 105 (E7.64): na base real o T11 lê `dim_card` (a regra de chegada é da biblioteca); as outras da extensão seguem sem dado real.
       ...(id === 'T11' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonais: entradasSazonaisDeCards(ctxBM), dadoReal: true } } : {}),
+      // Pedido 110 (L6, Q-10 refeita e Q-16): na base real o E6 recebe o histórico do prazo (versões de `dim_card_versao`) dos projetos; o server só lê, e a biblioteca escolhe o instante do compromisso, a versão vigente e os replanejamentos. Lido só quando o resultado não está no cache.
+      ...(id === 'E6' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, datasProjeto: datasProjetoDeVersoes(await lerPrazosDosProjetos(this.deps.db, this.deps.S)) } } : {}),
     };
     let resultado = (calcularMetrica as (i: MetricaId, f: unknown, c: ContextosMetricas) => unknown)(id, filtros, ctx);
     // H-24: o SLE do O3 vem da governança (Q-7c); sem ele na base real o O3 sai com os percentis e a nota "SLE não definido".

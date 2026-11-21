@@ -4,10 +4,12 @@ import type {
   DimCard,
   ExtensaoTambemBM,
   FaixaConhecimento,
+  VersaoPrazo,
   VinculoPredecessor,
 } from '@metricas-dspd/metricas/businessmap'
 import {
   CALENDARIO_PADRAO as cal,
+  dataIso,
   diaLocal,
   instanteDe,
   ordenarNeutro,
@@ -234,11 +236,19 @@ export function gerarFase2(base: EntradaFase2): Fase2 {
     // A data comprometida nunca precede o compromisso do próprio projeto (todo concluído tem compromisso).
     const original = Math.max(original0, (c.comprometido_em as number) + 7 * 86_400_000)
     const replanejamentos = naData ? inteiro(rD, 0, 1) : inteiro(rD, 1, 3)
-    datasProjeto[c.card_id] = {
-      original,
-      final: original + replanejamentos * inteiro(rD, 5, 20) * 86_400_000,
-      replanejamentos,
-    }
+    const passo = inteiro(rD, 5, 20) * 86_400_000
+    // Histórico do prazo (pedido 110, L6): a versão do compromisso leva a data original e cada replanejamento uma versão nova, espaçada até a conclusão.
+    const compromisso = c.comprometido_em as number
+    const espaco = Math.floor((conclusao - compromisso) / (replanejamentos + 1))
+    const versoes: VersaoPrazo[] = [
+      { vigente_desde: compromisso, data_acordada: dataIso(original, cal) },
+    ]
+    for (let k = 1; k <= replanejamentos; k++)
+      versoes.push({
+        vigente_desde: compromisso + k * espaco,
+        data_acordada: dataIso(original + k * passo, cal),
+      })
+    datasProjeto[c.card_id] = { versoes }
   }
 
   // E8: faixa por sistema gerada direto (agregado), nunca contada de responsáveis.

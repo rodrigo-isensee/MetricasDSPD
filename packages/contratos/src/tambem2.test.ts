@@ -95,6 +95,7 @@ const EXEMPLOS: Record<CodigoTambemFase2, unknown> = {
       },
     ],
     semData: 2,
+    semEntradaNoCompromisso: 1,
     naData: taxaPouca,
     deslize: { status: 'insuficiente', n: 12, minimo: 20, janela },
   },
@@ -384,6 +385,15 @@ describe('contratos da fase 2 do pedido 011', () => {
         'cardRelacionado',
       ])
         expect(nomes).not.toContain(n)
+    })
+
+    it('E6: semEntradaNoCompromisso é aditivo (opcional, número) e o resultado antigo sem ele segue válido (pedido 110, L6)', () => {
+      const ex = structuredClone(EXEMPLOS.E6) as Record<string, unknown>
+      expect(SCHEMAS_TAMBEM_FASE2.E6.safeParse(ex).success).toBe(true)
+      delete ex['semEntradaNoCompromisso']
+      expect(SCHEMAS_TAMBEM_FASE2.E6.safeParse(ex).success).toBe(true)
+      ex['semEntradaNoCompromisso'] = 'um'
+      expect(SCHEMAS_TAMBEM_FASE2.E6.safeParse(ex).success).toBe(false)
     })
 
     it('E6: deslize é inteiro (dia útil) e pode ser negativo; a lista de pontos não traz pessoa', () => {

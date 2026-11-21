@@ -7,6 +7,7 @@ import {
   EXTENSAO_TAMBEM_BM_VAZIA,
   type DatasProjeto,
   type ExtensaoTambemBM,
+  type VersaoPrazo,
 } from './index'
 import { criarContextoBM } from './indice'
 import { HOJE_TESTE, trilhaSimples, umaBase, type EspecCard } from './testing'
@@ -33,10 +34,18 @@ const concluido = (id: string, extra: Partial<EspecCard> = {}): EspecCard => ({
   ),
   ...extra,
 })
-const datas = (original: string, replanejamentos = 0): DatasProjeto => ({
-  original: t(`${original}T18:00:00-03:00`),
-  final: t(`${original}T18:00:00-03:00`),
-  replanejamentos,
+const v = (desde: string, prazo: string | null): VersaoPrazo => ({
+  vigente_desde: t(desde),
+  data_acordada: prazo,
+})
+/** Versão do prazo do compromisso (entrada em 02/06 às 08:00) e uma versão nova por replanejamento, todas antes da conclusão. */
+const datas = (prazo: string, replanejamentos = 0): DatasProjeto => ({
+  versoes: [
+    v('2026-06-02T08:00:00-03:00', prazo),
+    ...Array.from({ length: replanejamentos }, (_, i) =>
+      v(`2026-07-0${i + 1}T09:00:00-03:00`, `2030-01-0${i + 1}`),
+    ),
+  ],
 })
 const deslizeDe = (original: string): number => {
   const r = calcularE6(ctxDe([concluido('p')]), F, extDe({ p: datas(original) }))
@@ -104,10 +113,11 @@ describe('E6: datas do portfólio (D-7, CA-20)', () => {
     expect(SCHEMAS_RESULTADO.E6.safeParse(r).success).toBe(true)
   })
 
-  it('projeto concluído sem data comprometida vai para semData e fora das contas; sem extensão, tudo é semData', () => {
+  it('projeto concluído sem versão do prazo vai para semData e fora das contas; sem extensão, tudo é semData', () => {
     const cards = [concluido('com'), concluido('sem')]
     const r = calcularE6(ctxDe(cards), F, extDe({ com: datas('2026-09-30') }))
     expect(r.semData).toBe(1)
+    expect(r.semEntradaNoCompromisso).toBe(0)
     expect(r.naData).toMatchObject({ k: 1, n: 1 })
     const vazio = calcularE6(ctxDe(cards), F, undefined)
     expect(vazio.semData).toBe(2)
@@ -137,6 +147,8 @@ describe('E6: datas do portfólio (D-7, CA-20)', () => {
     expect(r20.deslize).toMatchObject({ status: 'ok', n: 20, valor: { p50: 1, p85: 1 } })
   })
 
+  const antigoDatas: DatasProjeto = { versoes: [v('2026-03-02T08:00:00-03:00', '2026-04-29')] }
+
   it('o P50/P85 usa a janela de 12 semanas e a contagem usa o período: projeto antigo conta, mas não entra no percentil', () => {
     const antigo: EspecCard = {
       ...concluido('antigo'),
@@ -151,7 +163,7 @@ describe('E6: datas do portfólio (D-7, CA-20)', () => {
     const r = calcularE6(
       ctxDe([...l20.cards, antigo]),
       F,
-      extDe({ ...l20.mapa, antigo: datas('2026-04-29') }),
+      extDe({ ...l20.mapa, antigo: antigoDatas }),
     )
     expect(r.projetos).toHaveLength(21)
     expect(r.deslize).toMatchObject({ status: 'ok', n: 20 })
@@ -159,7 +171,7 @@ describe('E6: datas do portfólio (D-7, CA-20)', () => {
     const curto = calcularE6(
       ctxDe([...l20.cards, antigo]),
       F12S,
-      extDe({ ...l20.mapa, antigo: datas('2026-04-29') }),
+      extDe({ ...l20.mapa, antigo: antigoDatas }),
     )
     expect(curto.projetos).toHaveLength(20)
   })

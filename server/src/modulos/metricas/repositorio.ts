@@ -78,6 +78,19 @@ export const lerSprintFilhos = async (db: Consultavel, S: Esquemas = esquemasDoA
       WHERE NOT s.descartada ORDER BY f.sprint_id, f.filho_id`)).rows;
 
 /**
+ * Pedido 110, L6 (Q-10 refeita, Q-16): o histórico do prazo (`data_acordada`) dos cards de projeto, uma linha por versão de `dim_card_versao` (`vigente_de` e o prazo
+ * como `AAAA-MM-DD`). Só leitura e só estas três colunas (nunca `responsaveis`, que é de pessoa). O instante do compromisso, a versão vigente nele e os replanejamentos
+ * são da biblioteca (`calcularE6`); aqui nada é escolhido nem filtrado por data. Sem ORDER BY: a biblioteca ordena as versões de cada card.
+ */
+export type LinhaVersaoPrazo = { card_id: string; vigente_de: number; data_acordada: Texto };
+export const lerPrazosDosProjetos = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaVersaoPrazo[]> =>
+  (await db.query<LinhaVersaoPrazo>(
+    `SELECT v.card_id, (extract(epoch FROM v.vigente_de) * 1000)::float8 AS vigente_de, to_char(v.data_acordada, 'YYYY-MM-DD') AS data_acordada
+       FROM ${S.bm}.dim_card_versao v
+       JOIN ${S.bm}.dim_card c ON c.card_id = v.card_id
+      WHERE c.granularidade = 'projeto'`)).rows;
+
+/**
  * Lê a view canônica (`vw_transicao_canonica`: todas as revision + webhooks sem par em `rec_transicao_par`), nunca `fato_transicao`
  * direto: a mesma transição gravada pela coleta e pelo webhook contaria em dobro (auditoria R1/C1).
  * Sem ORDER BY: a biblioteca ordena as transições de cada card (timestamp, destino, origem); ordenar no banco custaria um sort em disco.

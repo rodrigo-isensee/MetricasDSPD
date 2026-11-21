@@ -32,7 +32,7 @@ describe('B11b: extensão do T11 (entradas sazonais)', () => {
     expect(hashJson(gerarExtensaoTambemMock(gerarBaseMock({ escala: 0.2 })))).not.toBe(
       hashJson(ext),
     )
-    expect(hashJson(ext)).toBe('fac7c94b')
+    expect(hashJson(ext)).toBe('e9df234a')
     // a série do T11 (fase 1) segue idêntica depois da fase 2: cada campo novo tem a sua stream
     expect(hashJson(ext.entradasSazonais)).toBe('50d87249')
     expect(hashJson(gerarExtensaoTambemMock(gerarBaseMock({ escala: 0.2 })).entradasSazonais)).toBe(

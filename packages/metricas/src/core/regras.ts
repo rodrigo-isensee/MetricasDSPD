@@ -756,7 +756,7 @@ export const REGRAS_METRICA = {
     minimoSobre: ['taxa', 'percentis'],
     granularidade: 'projeto',
     refBriefing:
-      'pedido 011 E6; D-7 (vale a data registrada no compromisso; tolerância zero), CA-20; deslize em dias úteis com sinal; percentual e P50/P85 do deslize só com 20 ou mais projetos (os pontos saem sempre); mock: extensão datasProjeto, com poucos projetos de propósito (variante lenta)',
+      'pedido 011 E6; D-7, CA-20; data comprometida = prazo da versão do card vigente na primeira entrada na coluna Comprometido (Q-10 refeita e Q-16 de 2026-11-20, sem fallback; tolerância zero); deslize em dias úteis com sinal; percentual e P50/P85 do deslize só com 20 ou mais projetos (os pontos saem sempre); sem entrada na coluna, sem versão ou sem prazo ficam fora, contados à parte; mock: extensão datasProjeto, com poucos projetos de propósito (variante lenta)',
     status: 'ok',
   },
   E7: {

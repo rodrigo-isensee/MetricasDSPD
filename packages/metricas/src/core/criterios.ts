@@ -471,6 +471,18 @@ export const VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO: VersaoCriterio = 
 }
 
 /**
+ * Pedido 110 (plano 110-plano-taticas-estrategicas, L6, decisões do dono Q-10 refeita de 2026-11-20 10:22 e Q-16 = A de 12:45): a data comprometida do E6 é o prazo do
+ * card na versão vigente no instante em que o projeto entrou na coluna Comprometido; o deslize é a conclusão menos esse prazo. Sem fallback para a primeira coluna de trabalho.
+ */
+export const VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO: VersaoCriterio = {
+  id: 'criterio-2026-11-21-e6-compromisso-coluna-comprometido',
+  data: '2026-11-21',
+  descricao:
+    'E6 passou a tomar como data comprometida o prazo do card na versão vigente no instante em que o projeto entrou na coluna Comprometido (antes, a data registrada no compromisso, que podia ser a primeira coluna de trabalho); o deslize é a conclusão menos esse prazo; o replanejamento conta só depois da entrada; o projeto que nunca passou pela coluna, o sem versão naquele instante e o sem prazo ficam fora, contados à parte; sem publicar com menos de 20 projetos',
+  afeta: ['E6'],
+}
+
+/**
  * Pedido 110 (plano 110-plano-taticas-estrategicas, L5, decisões do dono Q-9, Q-13 C e Q-13b, 2026-11-20): o E4 deriva Evoluir e Manter das fatias do T3 das entregas
  * filhas concluídas (a natureza de hoje); o projeto aparece nas duas, proporcional às filhas; projeto sem filha concluída fica numa contagem à parte.
  */
@@ -520,6 +532,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
+  VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
 ]
 
 /**

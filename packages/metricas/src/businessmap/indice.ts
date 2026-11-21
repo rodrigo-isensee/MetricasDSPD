@@ -11,6 +11,7 @@ import { slug } from '../slug'
 import { arquivadoSemDesfecho, descartado, entregueAntesDeExcluir } from './descartado'
 import type { BaseBM, DimCard, DimColuna, FatoBloqueio, FatoTransicao } from './modelo'
 import { ordenarNeutro } from '../core/ordenar'
+import { ehColunaDeCompromisso } from './marcos'
 
 export interface Segmento {
   ini: number
@@ -41,6 +42,11 @@ export interface MarcosCard {
   arquivadoSemDesfecho: boolean
   entrada: number
   compromisso: number | null
+  /**
+   * Pedido 110, L6 (Q-10 refeita): instante da primeira transição real para coluna de papel `compromisso` do quadro do card. `null` = nunca passou por ela
+   * (sem recurso à primeira coluna de trabalho, que é do `compromisso` acima). Só o E6 lê.
+   */
+  entradaCompromisso: number | null
   inicio: number | null
   /** Entrega vigente: null se o card não está entregue agora (inclui reabertos). */
   entrega: number | null
@@ -138,10 +144,16 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
     let aberto: Segmento | null = null
     let entregue = false
     let ultima: DimColuna | undefined
+    let entradaCompromisso: number | null = null
     for (const t of trs) {
       const def = papelDe(card.quadro_id, t.coluna_destino)
       ultima = def
       if (!def) continue
+      if (
+        entradaCompromisso === null &&
+        ehColunaDeCompromisso({ papel: def.papel, eh_descarte: false })
+      )
+        entradaCompromisso = t.timestamp
       if (def.papel === 'entrega') {
         if (aberto) {
           aberto.fim = t.timestamp
@@ -184,6 +196,7 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
       arquivadoSemDesfecho: semDesfecho,
       entrada: card.criado_em,
       compromisso: card.comprometido_em,
+      entradaCompromisso,
       inicio: card.iniciado_em,
       entrega,
       segmentos,
