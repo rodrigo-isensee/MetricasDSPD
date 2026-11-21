@@ -145,6 +145,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.76 (software-architect): K-500, política de mudança de contrato com a coluna de aceite na v1 no §2 e a linha correspondente no §5.
 - E1.77 (ux-designer): K-501, como a tela Chamados por sistema mostra os chamados sem sistema do S12.
 - E1.78 (software-architect): K-451 e K-291, correções de texto no plano 110 (fato_vinculo) e na ADR 0030 (condição de merge do L2d e tabela de Leituras).
+- E1.79 (agile-coach): auditoria da coluna Entrada do KANBAN contra as develop do back e do front (cartões já entregues que ficaram abertos).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -466,3 +467,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:07: K-475 já estava na develop (cache .vitest ignorado desde o E2.7, 43a5c008); a linha ficou na Entrada por erro do quadro e foi para Pronto; a worktree nova pedida (fila1268) não foi criada.
 - 2026-11-21 10:08: E1.78 feita sem commit: K-451 corrigido no plano 110 (a alternativa imutável repete a chave e exigiria outra chave; o L7 adotou a projeção, conferido em grants.ts, projetor.ts, migração 0046 e testes). K-291 já estava na develop (ADR 0030, aprovado no review 110-bl1-dim-sprint) e foi para Pronto. ERRO-JARVIS: segundo cartão da Entrada já entregue (K-475 e K-291); antes de abrir cartão antigo, conferir na develop. Referências antigas de grants.ts nas linhas 231 e 251 do plano ficam fora. Commit local e docs:check pedidos (fila1270).
 - 2026-11-21 10:09: entrega conferida 0f47fddfc1da324d09add10ce2cbc1c59e1afc42
+- 2026-11-21 10:12: K-439 também já estava na develop (migracoes.estatico.test.ts:59-64), terceiro cartão da Entrada já entregue (K-475, K-291, K-439). E1.79 lançada: o agile-coach audita a Entrada inteira antes de eu abrir mais cartão antigo.
+- 2026-11-21 10:12: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-2.md c196bf64388ca13d654331edd458bc0da25fe5bfbc5ce06138eb086c7975dcc8
