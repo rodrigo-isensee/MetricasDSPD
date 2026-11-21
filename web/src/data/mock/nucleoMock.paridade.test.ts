@@ -178,8 +178,9 @@ describe('determinismo da base', () => {
   // Regravada de novo (pedido 105, D6): S11 pela Decisão 18b muda o gerador do Acelerato do mock.
   // Regravada de novo (pedido 105, E7.100): a prioridade nativa separa T1, T2, T4, T6, O6 e O24 (base para ef67b23e).
   // Regravada no merge da develop nos motivos (pedido 105, E7.253): E7.184 junto do E7.100 (base de ef67b23e e 88a5c095 para c2340ec0).
-  // Regravada no merge da develop com o O14 real (pedido 110, E2.299): origem_campo49 no mock (base de c2340ec0 para 1e620137; Acelerato e extensões iguais).
-  // K-482 (retirada de naturezaProjeto): hash das extensões de fac7c94b para e9df234a; base e Acelerato iguais.
+  // Regravada de novo (pedido 110, lote 3, K-298): equipe pequena na semente (base de c2340ec0 para f7a52f35; Acelerato e extensões iguais).
+  // Regravada no merge da develop com o O14 por Origem da demanda (pedido 110, E2.299; mapa real do campo 49 no fix 110-o14-mapa-real): origem_campo49 no mock (base de f7a52f35 para 1e620137; Acelerato e extensões iguais).
+  // Hash das extensões de fac7c94b para e9df234a: mudou com o L6 e segue o mock depois do K-482 (retirada de naturezaProjeto); base e Acelerato iguais.
   it('os hashes da base, do Acelerato e das extensões seguem os de antes', () => {
     const base = mock.gerarBaseMock()
     expect(mock.hashJson(base)).toBe('1e620137')

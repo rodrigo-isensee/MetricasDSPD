@@ -111,6 +111,9 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'VISAO_GERAL',
 ])
 
+/**
+ * @deprecated Sem uso. Fica só para não retirar um export do contrato 0.5.0 já publicado; sai na próxima versão que já quebrar o contrato.
+ */
 export const MOTIVO_AGUARDANDO_CAMPO = 'aguardando campo no quadro'
 
 /**
