@@ -137,6 +137,7 @@
 - E4.45 (qa-engineer): QA do front no contrato 0.5.0 com o K-469.
 - E4.46 (security-engineer): revisão de segurança do lock (0.5.0).
 - E4.47 (ux-designer): revisão de UX do front no contrato 0.5.0 com o K-469.
+- E4.48 (react-frontend): volta única do front no contrato 0.5.0 (E1 no L3, notas, textos e testes).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -472,3 +473,8 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-26.md ea8189203cad33f04f14a7c4bad34401722ebac06a26f46ecf07a2cc0cd599b8
 - 2026-11-21 05:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-security-engineer-2.md e32a51f3c658145506d36b8f0ba28a26434f54ff6957677e91c1f0795e9c0ed5
 - 2026-11-21 05:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-8.md df9ac8b15af6e71855eb08a57d4a9a68c1efb60ab854acd958a0ba13ddd36aa7
+- 2026-11-21 05:25: E4.46 segurança do lock 0.5.0 aprovada em a00979a4 (outro repositório), sem achado novo. Aguarda review, QA e UX.
+- 2026-11-21 05:25: E4.47 revisão de UX reprovada em a00979a4 (outro repositório): A1 e A2 bloqueantes (o E1 do front não acompanhou o L3: seletor e nota de um tipo por vez, contrário à Q-5), A3 bloqueante (nota do E9 falsa com a referência única); A4 a A11 recomendados (A10 e A11 também no web do back, juntam ao K-488). Volta única ao react-frontend quando review e QA fecharem.
+- 2026-11-21 05:26: E4.44 review aprovado em a00979a4 (outro repositório), A1 recomendado (CartaoEI.tsx:173, texto projetos sem teste) entra na volta. Aguarda o QA para a volta única.
+- 2026-11-21 05:27: E4.45 QA aprovado em a00979a4 (outro repositório), 578 testes; A1 e A2 recomendados (origens do O14 sem teste; e2e frouxos). Volta única E4.48 ao react-frontend com os bloqueantes A1 a A3 da UX, os recomendados de UX do front, o A1 do review e os A1 e A2 do QA.
+- 2026-11-21 05:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-31.md 6a38746170147e2826fce607f804e3ea10dca3eed392110df40dfcd58150ef1d
