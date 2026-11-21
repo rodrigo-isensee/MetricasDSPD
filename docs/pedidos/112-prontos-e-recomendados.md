@@ -91,6 +91,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.36 (tech-lead): review do K-484.
 - E1.37 (security-engineer): revisão de segurança do K-484.
 - E1.38 (qa-engineer): QA do K-484.
+- E1.39 (node-backend): K-482 com a develop, hash das extensões no teste de paridade do web.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -275,3 +276,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 05:34: E1.38 QA do K-484 aprovado em 410b59a (outro repositório) (46 testes, 17 sondas, 5 de 7 mutantes mortos); A1 recomendado (4 casos de ordem de pré-release) vira o K-489. Aguarda a segurança.
 - 2026-11-21 05:35: E1.37 segurança do K-484 aprovada em 410b59a9 (outro repositório), sem achado. Três portões verdes; lote do front pedido (fila1186), depois do K-466.
 - 2026-11-21 05:48: lote do K-482 não mesclado: pg verde, pronto do web vermelho no nucleoMock.paridade (hash das extensões novo com a develop + K-482, e o teste do web não foi atualizado; ERRO do brief E1.19, que só citou os testes do mock). Merge da develop na branch pedido (fila1192); depois o node-backend atualiza o hash do teste do web com as 4 condições do review E2.25.
+- 2026-11-21 05:49: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-11.md 5df74b1523d9408320ed9f23d4fc247eb37000d0c8e8bc355122a24d78b7f001
