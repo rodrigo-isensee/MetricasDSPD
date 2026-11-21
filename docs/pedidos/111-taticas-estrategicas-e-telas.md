@@ -594,3 +594,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 08:59: K-473 commitado (8191f6e5) com o SQL de implantação (db:sql rc 0; migracoes.estatico 26 verdes; 9000_grants: coletor sem DELETE em fato_vinculo). ERRO-JARVIS (repetido): o brief E1.62 não declarou deploy/sql, que o assistente gera; a conferência recusou. Conserto: E1.64 com o escopo completo. Classe com quatro portões: review, QA, devops e segurança.
 - 2026-11-21 09:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-32.md 402dcb20e402a4649c40bd4415cf66c4958032189bc7f07d4c0b74062cbd68ad
 - 2026-11-21 09:00: K-488 (textos do O14 no web do back) integrado na develop (MR !121, develop da6fc4b1). Parte do back do K-490 liberada. E4.72 delta do review do K-494 aprovado em 97d7554a.
+- 2026-11-21 09:01: entrega conferida 8191f6e5e13e2cfcc60197dc22a8353cf5733705
+- 2026-11-21 09:01: E4.73 delta do QA do K-494 aprovado em 97d7554a (complementares 30 verdes). Lote pedido (fila1250). E1.64 (K-473) conferida: entrega conferida 8191f6e5; quatro portões a seguir.

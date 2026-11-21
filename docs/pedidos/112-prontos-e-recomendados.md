@@ -81,6 +81,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.60 (tech-lead): review do K-456.
 - E2.61 (qa-engineer): QA do K-456.
 - E2.62 (react-frontend): volta única do K-450 e K-455 (teste da reserva no componente real, e2e de contraste determinístico, ajustes de review e UX).
+- E2.63 (tech-lead): delta do review do K-450.
+- E2.64 (qa-engineer): delta do QA do K-450.
+- E2.65 (ux-designer): delta da UX do K-450.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -408,3 +411,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 08:57: entrega conferida 49e95f4a9d9948be22bb7fd4e2ff3b8ee251361c
 - 2026-11-21 08:57: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-35.md b97e8215bb6a26e02a0eda48268a3e48026efc434f7bec94bf59b4d5e1d6521c
 - 2026-11-21 08:58: E2.62 volta do K-450 e K-455 commitada (35dd96b (outro repositório)): teste no componente real (o mutante da reserva cai), e2e de contraste que segura a resposta do mock durante a medida (truque frágil, o QA roda), reserva também com n=1 e carregando (a faixa de uma fonte pronta espera a outra: efeito de UX a confirmar), aviso de copiado limpo na falha, comentários sem esmaecer; 283 testes. Push pedido (fila1247); depois deltas de review, QA e UX.
+- 2026-11-21 09:00: E1.63 review do K-491 aprovado em 49e95f4a (âncoras estáveis; roda no pronto em 160 ms); A1 recomendado (fixação nova fora da tabela passa sem aviso) vira o K-498. Lote pedido (fila1249). Volta do K-450 enviada (35dd96b5); deltas E2.63 a E2.65.
+- 2026-11-21 09:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-36.md d9f87a3e75e0b3a79e27fae55c2236664ab5d639269ca0602344b79b75f9f290
+- 2026-11-21 09:01: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-29.md cf987ebd5523249a59099a07079841a253c86aebb149ca5ab949299082c2970c
+- 2026-11-21 09:01: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-5.md c231212e8f3ddb0bddb30593cd48d27025b114002f01158d76cd43ef6d87c47e
