@@ -363,3 +363,4 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:25: E1.35 conflitos do L4 resolvidos sem git add (criterios.ts e o teste com a versão do T12 do L4 sobre a develop; o pg do painel real com o lado da develop); metricas 1545 com 100%, server 3056. Commit do merge pela fila1109; delta E1.36 depois do sha.
 - 2026-11-20 23:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-27.md 9c1c3a282fb4289a814a73964fd2b5b5cfcc1f0a9be4233d4498b75f6f85ba76
 - 2026-11-20 23:28: fila1061: merge da develop concluído no L4 (9631b8c9); delta do review E1.36 disparado.
+- 2026-11-20 23:29: E1.36 delta do review do merge do L4 aprovado em 9631b8c9 (cada arquivo igual a um dos lados; diff contra a develop é só o L4). OK pela fila1111, com a guarda da data da versão de critério (não mesclar depois da meia-noite sem ajustar).
