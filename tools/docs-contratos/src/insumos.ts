@@ -79,9 +79,25 @@ export function parametrosDe(openapi: Openapi, rota: string): Parametro[] {
   return (get.parameters ?? []).map(descreverParametro)
 }
 
+/** Confere, antes de qualquer cálculo, que toda métrica tem schema de resultado; o primeiro id sem schema (na ordem de METRICA_IDS) é o que aparece. */
+function exigirSchemasResultado(): Map<MetricaId, z.ZodType> {
+  const schemas = new Map<MetricaId, z.ZodType>()
+  for (const id of METRICA_IDS) {
+    const schema = (SCHEMAS_RESULTADO as Partial<Record<MetricaId, z.ZodType>>)[id]
+    if (schema === undefined) {
+      throw new Error(
+        `contrato resultados/${id} removido: incompatível, exige aceite (registre em docs/contratos/snapshots/aceitas.json) ou restaure o schema em SCHEMAS_RESULTADO`,
+      )
+    }
+    schemas.set(id, schema)
+  }
+  return schemas
+}
+
 /** Insumos reais: contratos, regras, catálogo, OpenAPI versionado e exemplos da base fictícia determinística. */
 export function carregarInsumos(raiz: string): Insumos {
   const openapi = JSON.parse(readFileSync(join(raiz, 'docs/api/openapi.json'), 'utf8')) as Openapi
+  const schemas = exigirSchemasResultado()
   const base = gerarBaseMock()
   const ctx = {
     bm: businessmap.criarContextoBM(base.bm, base.config.hoje, CALENDARIO_PADRAO),
@@ -94,12 +110,7 @@ export function carregarInsumos(raiz: string): Insumos {
     const rota = `/api/v1/metricas/${id}`
     const fonte = fonteDaMetrica(id)
     const sustentacao = fonte === 'acelerato'
-    const schemaResultado = (SCHEMAS_RESULTADO as Partial<Record<MetricaId, z.ZodType>>)[id]
-    if (schemaResultado === undefined) {
-      throw new Error(
-        `contrato resultados/${id} removido: incompatível, exige aceite (registre em docs/contratos/snapshots/aceitas.json) ou restaure o schema em SCHEMAS_RESULTADO`,
-      )
-    }
+    const schemaResultado = schemas.get(id) as z.ZodType
     const exemplo = calcularMetrica(id, filtrosPadrao(id) as never, ctx)
     exigirValido(id, schemaResultado, exemplo)
     const doDominio =
