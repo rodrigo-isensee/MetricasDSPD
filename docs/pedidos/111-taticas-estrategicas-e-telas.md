@@ -377,3 +377,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 00:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-18.md 7a09ec0f5a4adfc55e6df2a31455cab32bc4cf93db588695375973d24adda70c
 - 2026-11-21 00:00: passou da meia-noite: E1.37 troca a data da versão de critério do T12 para 2026-11-21 antes do merge do L4 (A2 do review); fila1116 segura o merge. L5, L6 e L7 seguem a mesma regra no dia do merge.
 - 2026-11-21 00:02: E1.37 feita sem commit: versão do T12 para criterio-2026-11-21-t12-retorno-antes-do-compromisso (criterios.ts e o teste); metricas 1545 com 100%. Commit e lote pela fila1117 (o OK do review vale: é o A2 cumprido).
+- 2026-11-21 00:05: E2.25 F5 com cobertura 100% (2315f4e, teste novo nas guardas do provedor de preferências; 2080 testes). Push e lote pela fila1118. Melhoria vista: node_modules defasado do package.json (cartão K-479).
