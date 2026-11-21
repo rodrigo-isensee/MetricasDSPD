@@ -147,6 +147,9 @@
 - E4.54 (tech-lead): delta do review do K-488.
 - E4.55 (qa-engineer): delta do QA do K-488.
 - E4.56 (ux-designer): delta da UX do K-488.
+- E4.57 (tech-lead): delta do review do front no contrato 0.5.0.
+- E4.58 (qa-engineer): delta do QA do front no contrato 0.5.0.
+- E4.59 (ux-designer): delta da UX do front no contrato 0.5.0.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -510,3 +513,7 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:57: E1.45 L7 com a develop resolvida sem commit: T13 com a data 2026-11-21, 0045 e 0046 em sequência, L6 e L7 juntos no servico, repositorio e mapa; metricas 1671 e server 3077 verdes; faltam o SQL de implantação da 0046 (db:sql sobe Postgres, é do assistente) e o commit do merge (fila1195). Depois, delta do review, QA e segurança (GRANT).
 - 2026-11-21 05:57: E4.54 delta do review do K-488 aprovado em c8acc8dc (397 testes). Aguarda o delta do QA.
 - 2026-11-21 05:58: E4.55 delta do QA do K-488 aprovado em c8acc8dc (397 testes; mutante do plural morre). Três portões verdes; lote do back pedido (fila1196), depois do K-483.
+- 2026-11-21 06:02: E4.48 volta do front no contrato 0.5.0 feita (1c862a8 (outro repositório)): E1 no L3 sem seletor, notas do E1, E9, FL3, E4 e O14 corrigidas, textos do E4, testes de review e QA, e2e mais estritos (sem rodar); 449 testes e cobertura 100%. A9 sem N de M (o contrato não dá o total, mesma razão do K-488). O texto do aviso do O14 difere do web do back (K-488): a paridade vem no K-490. Push pedido (fila1199); depois deltas de UX, review e QA.
+- 2026-11-21 06:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-37.md 0d2a239d95cbec5cba95eaa6089f4a9606986f7c47bf5cbb85fc5c5425f93fe0
+- 2026-11-21 06:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-29.md 549bce690e3e5ac8d4a4f722fa41e94dc702267e09eb29c4ff00b98401eb5ecb
+- 2026-11-21 06:03: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-11.md b619865266106099d0abbacb6744f23757ecfcda03b88cf087e62855dde8a4f9
