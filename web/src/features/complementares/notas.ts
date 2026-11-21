@@ -97,7 +97,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     comoLer: 'Serve para conversar com quem origina a demanda, não para cobrar quem pede.',
     meta: 'Sem meta numérica.',
     cuidados:
-      'Nunca por pessoa. Demanda sem origem informada fica fora do gráfico e é contada ao lado.',
+      'Nunca por pessoa. Demanda entregue ou criada no período sem origem informada fica fora do gráfico e é contada ao lado.',
   },
   O16: {
     oQueE:
