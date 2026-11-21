@@ -202,6 +202,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.144 (react-frontend): K-508 no web, motivo da Visão geral inteira em linguagem do usuário (CA-1 a CA-5).
 - E1.145 (software-architect): K-507 e K-509, textos do plano 110 e da política de mudança de contrato.
 - E1.146 (tech-lead): review do K-507 e K-509.
+- E1.147 (tech-lead): review do K-508.
+- E1.148 (qa-engineer): QA do K-508.
+- E1.149 (ux-designer): revisão de UX do K-508.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -753,3 +756,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 20:52: E1.144 (K-508 no web) feita sem commit: o motivo da Visão geral inteira passa por fraseDoMotivo; o teste do K-453 afirma a frase e a ausência do texto técnico; CA-5 (mesma frase na página e na parte) e CA-3 (motivo fora do mapa dá a frase genérica) com teste; mutante do motivo cru derruba os três; 88 verdes. Commit e push pedidos (fila1354); depois review ∥ QA (classe a confirmar).
 - 2026-11-21 20:54: portões lançados: E1.146 K-507 e K-509.
 - 2026-11-21 20:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-64.md b5bcc22581e0b9934a4002fcc726445bcc622e45bce87561a3c8b966b58aaf98
+- 2026-11-21 20:54: entrega conferida 9c8bd3b46a6056739bf7d51f0b69681b3a8f724c
+- 2026-11-21 20:55: portões lançados: E1.147 K-508; E1.148 K-508; E1.149 K-508.
+- 2026-11-21 20:55: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-65.md 04120dcc707b62be1b3cef80091fff5bd972d29c21d7dbec6c03939b6e4933d1
+- 2026-11-21 20:55: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-45.md 6436488039939bd1d628d4a91d7065cfa04fb21d7ac82a51771d7d93e260674e
+- 2026-11-21 20:55: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-14.md 69d4d57374ffc93382b066f44e172ea72876f323daa231f0f192ca07ac8cae4b
