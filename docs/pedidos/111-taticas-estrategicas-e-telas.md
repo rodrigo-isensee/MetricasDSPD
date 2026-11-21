@@ -53,6 +53,7 @@
 - E1.39 (tech-lead): review dos 2 e2e ajustados ao segmento único do L3.
 - E1.40 (qa-engineer): QA dos 2 e2e ajustados ao segmento único do L3.
 - E1.41 (node-backend): L5 com a develop, conflitos e a data da versão do E4 para 21/11.
+- E1.42 (tech-lead): delta do review do merge da develop no L5 e da data da versão do E4.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -412,3 +413,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 02:30: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-19.md 537926af39e9aac126e65b554a80512dca67cea825ef698e2e7b6864be48adb7
 - 2026-11-21 02:30: fila1139: merge da develop e625462a na te-l5 com 5 conflitos; E1.41 resolve e troca a data da versão do E4 para 2026-11-21.
 - 2026-11-21 02:36: E1.41 conflitos do L5 resolvidos (lado da develop no L1 a L3, L4 e K-462; L5 por cima) e versão do E4 para criterio-2026-11-21-e4-natureza-pelas-fatias-t3; metricas 1552 com 100%, server 3058. O autor editou também o parecer do review (não é dele): o assistente desfaz essa edição (fila1141) e conclui o merge; delta do review depois.
+- 2026-11-21 02:37: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-30.md d34c6e3a64c5687f5fa0d87658162d8f8daeabc3fd182f2fa19d904977808968
+- 2026-11-21 02:37: fila1141: merge da develop na te-l5 concluído (bf2b0288; edição indevida no parecer desfeita). Delta do review E1.42 disparado. publicar-back: L4, K-471, K-462, K-174 l1, K-120 e K-475 NO AR na homolog (pipeline 192529, deploy 9426).
