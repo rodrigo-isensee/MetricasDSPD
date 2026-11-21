@@ -428,3 +428,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 03:36: E1.43 conflitos do L6 resolvidos (develop em tudo do L1 a L5 e K-462; L6 por cima) e versão do E6 para criterio-2026-11-21-e6-compromisso-coluna-comprometido; metricas 1664 com 100%, contratos 242, mock 271, server 3063. Merge pela fila1149; delta do review depois. fila1143: K-463 MESCLADO na develop do front (!74), publicação com o K-476.
 - 2026-11-21 03:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-31.md bfd5c701ec8e905005aae823c8884219df36d6b47cacfd577444036f25a51c4b
 - 2026-11-21 03:38: fila1149: merge da develop na te-l6 concluído (39f22607); delta do review E1.44 disparado. fila1148: pareceres do K-470 commitados (e75309e6).
+- 2026-11-21 03:40: E1.44 delta do review do merge do L6 aprovado em 39f22607 (diff contra a develop é só o L6; E6 fora do mapa; versão de 21/11). OK pela fila1151; depois o merge na te-l7.
