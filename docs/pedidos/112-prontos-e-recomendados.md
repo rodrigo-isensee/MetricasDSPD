@@ -28,6 +28,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.7 (node-backend): K-475, o cache .vitest fora do controle de versão.
 - E2.8 (react-frontend): K-476, o min-h-11 sem efeito no AvisoRegistroIncompleto.
 - E2.9 (tech-lead): review do K-475.
+- E2.10 (qa-engineer): QA do K-475.
 - E1.5 (tech-lead): review do K-120 (E2E_REUSAR) e dos documentos da E1.3, por outra instância.
 - E1.6 (qa-engineer): QA do K-120.
 - E1.7 (tech-lead): review do plano do K-174.
@@ -105,3 +106,5 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:50: E2.7 K-475 feito sem commit (.vitest/ no .gitignore da raiz; check-ignore confere em qualquer pacote). Commit pela fila1097. E2.8 K-476 disparado. fila1070: os 2 e2e de alvo de toque caem igual na develop do front (corrigidos no K-459).
 - 2026-11-20 22:50: E2.6 QA do K-459 aprovado em 6e792e17: 175 de 175 (2 axe repetidos isolados por atropelo em test-results); mutante do cartão que não expande derruba 4; mutante do botão de 24 px em tela de toque derruba o 063. K-459 aprovado: pareceres e lote pela fila1098. Melhoria vista: duas rodadas de playwright na mesma worktree se atropelam (cartão no K-472).
 - 2026-11-20 22:52: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-9.md 37c0949d63e90c1aa6dfd88c506b51ef38e315500e41a5b8dc0d05df232fd9b2
+- 2026-11-20 22:53: E2.9 review do K-475 aprovado em 63a9b98b (check-ignore em todos os pacotes; nada versionado escondido); A1 recomendado (o comentário diz cache, mas é também a saída json). QA curto E2.10 porque o CLAUDE.md exige QA em toda entrega.
+- 2026-11-20 22:53: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-5.md 462a0ab28f7b6b32c495e6829c50bea919f9678557f5d46c99650eed5be815ba
