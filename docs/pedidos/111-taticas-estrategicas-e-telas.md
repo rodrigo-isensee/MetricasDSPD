@@ -431,3 +431,4 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 03:38: fila1149: merge da develop na te-l6 concluído (39f22607); delta do review E1.44 disparado. fila1148: pareceres do K-470 commitados (e75309e6).
 - 2026-11-21 03:40: E1.44 delta do review do merge do L6 aprovado em 39f22607 (diff contra a develop é só o L6; E6 fora do mapa; versão de 21/11). OK pela fila1151; depois o merge na te-l7.
 - 2026-11-21 04:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-21.md 07ceac54118a0696f7fa9cf84af8724275bc5a3dc01deeb8839ac83adbea9164
+- 2026-11-21 04:08: O14 no ar na homolog (pipeline 192532, homolog 347dd5b1) e pacotes 0.5.0 publicados. E4.34 (K-468) feito pelo node-backend sem commit (sandbox); commit pedido ao assistente (fila1161). K-469 liberado (worktree pedida na fila1161).

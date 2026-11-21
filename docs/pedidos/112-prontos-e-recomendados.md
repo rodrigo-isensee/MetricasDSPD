@@ -204,3 +204,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 04:06: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-17.md 2556e27aa9af5a4b09aea22720c6e563029e3f582019060f5649461330f9b74c
 - 2026-11-21 04:06: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-4.md 5a98abe2747308584f1dcd9d600bcb1b8c279e3236a18a098b4788181439d5b6
 - 2026-11-21 04:06: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-13.md a57b77fe9c26638fc9c5432f6899c7f92253930f3f1d2c75cfef3e73b982d780
+- 2026-11-21 04:06: E1.25 review do K-482 aprovado sem achados (docs/reviews/112-k482.md na worktree, head 2cd0229b; as 4 condições cumpridas; sem conflito com o O14). Aguarda o QA.
+- 2026-11-21 04:08: E1.26 QA do K-482 aprovado (docs/qa/112-k482.md na worktree, head 2cd0229b); A1 recomendado (docs/architecture/features/metricas-complementares.md:59 ainda cita o campo) vira cartão. K-482 vai ao lote da develop (fila1161).
+- 2026-11-21 04:08: E1.29 QA do K-479 no front aprovado sem achados (docs/qa/112-k479-front.md na worktree do front, head 199cb587 (outro repositório)); aguarda review e segurança.
