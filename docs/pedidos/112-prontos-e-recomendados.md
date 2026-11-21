@@ -142,6 +142,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.73 (software-architect): K-460, aceite ou /api/v2 da mudança incompatível de pattern no S12 e no O17 (política de mudança §2 e §5).
 - E1.74 (tech-lead): K-460, aceite ou /api/v2 da mudança incompatível de pattern no S12 e no O17 (política de mudança §2 e §5).
 - E1.75 (node-backend): K-460, aceite de uso único do S12 e do O17, fotografias e páginas do contrato regeneradas, docs:check verde.
+- E1.76 (software-architect): K-500, política de mudança de contrato com a coluna de aceite na v1 no §2 e a linha correspondente no §5.
+- E1.77 (ux-designer): K-501, como a tela Chamados por sistema mostra os chamados sem sistema do S12.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -450,3 +452,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:54: E1.75 (K-460) feita sem commit: só o pattern acusado; aceite de S12 e O17 gravado com o hash copiado do docs:check, docs:fotografar e docs:gerar, entradas removidas (aceitas.json vazio); docs:check ok; server 3083 verdes, openapi confirmado. Commit local pedido (fila1264); push e portões quando o GitDev voltar. O PR leva a linha de contrato incompatível para o gate com aceite na v1.
 - 2026-11-21 09:55: entrega conferida cc969ec5169e710227c36a1af277eae5ddcdfe26
 - 2026-11-21 09:55: K-460 commit local cc969ec5 (9 arquivos; docs:check ok). Classe N: review ∥ QA no mesmo head, depois do push (o selo do review exige a branch no origin); push quando o GitDev voltar.
+- 2026-11-21 09:58: E1.76 (K-500) lançada na worktree k500-politica-contratos (local, sem push). E1.77 (K-501) aguarda a worktree.
+- 2026-11-21 09:59: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-9.md ca2c27fe973ff6b3bae59c1e326161cf6584a3c24152f68555aeb626e7edbec6
+- 2026-11-21 09:59: E1.77 (K-501) lançada na worktree k501-ux-sem-sistema (local, sem push).
+- 2026-11-21 09:59: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-6.md a0f730ce80e6e6730a90254347c8f0173939aaa56efdc4a6812da84bee991ae0
