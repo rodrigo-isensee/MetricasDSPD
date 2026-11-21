@@ -435,3 +435,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 09:31: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-15.md 01a882034472722b64307e3eb430582f66050df4fa45adf00bb6ad2326d79b90
 - 2026-11-21 09:33: GitDev fora do alcance desde 09:28 (HTTPS 403 do nginx em tudo, inclusive pelo Windows; SSH 2244 sem rota). O MR do K-480 back não abriu; o assistente pausou as filas de lote para não gastar a máquina à toa e retoma pelo MR do K-480 back quando o GitDev voltar. Trabalho local (agentes) segue.
 - 2026-11-21 09:34: E1.71 (K-493) feita sem commit: JSDoc no status do nível e em semDadoReal (schemas.ts) e teste em visaoGeral.test.ts (com o S1 sem escala, o S1 não muda o status; mutante morre); contratos 242 e metricas 1672. Commit local e docs:check pedidos (fila1262); push e portões quando o GitDev voltar.
+- 2026-11-21 09:35: entrega conferida 5a29426239ea2a40c4e696925eca5e1f4eb2631f
