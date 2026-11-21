@@ -28,7 +28,11 @@ export function SecaoPainel({
       data-testid="secao-oculta"
     >
       <p>Todas as métricas desta seção estão ocultas.</p>
-      <Botao data-secao-cartoes={cartoes.join(' ')} onClick={() => p.mostrarVarios(cartoes)}>
+      <Botao
+        className="[@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+        data-secao-cartoes={cartoes.join(' ')}
+        onClick={() => p.mostrarVarios(cartoes)}
+      >
         {titulo ? 'Mostrar métricas da seção' : 'Mostrar métricas'}
       </Botao>
     </div>
