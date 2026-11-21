@@ -43,6 +43,9 @@
 - E1.29 (qa-engineer): QA do L6.
 - E1.30 (tech-lead): delta do review do L5, o E4 fora do mapa real.
 - E1.31 (qa-engineer): regravar o parecer de QA do L6 na worktree.
+- E1.32 (tech-lead): review do L7.
+- E1.33 (qa-engineer): QA do L7.
+- E1.34 (security-engineer): parecer de segurança do L7 (fato_vinculo, GRANT por nome, projetor).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -329,3 +332,4 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 21:38: fila1058: lote dos gráficos (d99bf0fb, com pareceres e merge da develop 8fa51d08) caiu na cobertura do web (ramos 99,79%) e em 2 e2e de alvo de toque do apontamento a 375 px (24 e 34 px contra 44), já vermelhos na develop (QA E4.10). Não mesclado. Volta E4.28 para a cobertura; os 2 e2e o assistente confere na develop.
 - 2026-11-20 21:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-22.md b42b4c7f674b4731442a7ef8ef64abee063f35de75609c3ef6a585da86cb7480
 - 2026-11-20 21:39: E4.28 disparada (cobertura do web nos gráficos); fila1070: os 2 e2e de alvo de toque do apontamento conferidos na develop. fila1068: pareceres do L6 commitados (ed9d4e3a). E1.30 delta do review do L5 aprovado (fila1069).
+- 2026-11-20 21:39: E1.26 L7 feita sem commit (te-l7): anterior_a_coleta (opcional, ausente = falso, para não mudar o hash do mock); migração 0046_bm_fato_vinculo com chave de idempotência, só predecessor, sem coluna de pessoa; GRANT por nome como projeção (API só SELECT; projetor sem DELETE); projetor deriva do linked_cards do staging sem recoleta; versão de critério; T13 fora do mapa real (decisão separada); nota do cartão no front fica para o react-frontend (cartão). pg não rodado. Commit pela fila1071; review E1.32, QA E1.33 e segurança E1.34.
