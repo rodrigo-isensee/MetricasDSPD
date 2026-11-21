@@ -108,6 +108,7 @@
 - E4.29 (tech-lead): delta do review dos gráficos, a cobertura de 100%.
 - E4.30 (node-backend): O14 com a develop que já tem o L1 a L3, os 2 conflitos de teste.
 - E4.31 (tech-lead): delta do review da resolução do merge do O14 com o L1 a L3.
+- E4.32 (react-frontend): gráficos, o pacote dos gráficos dentro do orçamento de 135 KB (ADR 0003).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -364,3 +365,5 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 23:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-27.md 9c1c3a282fb4289a814a73964fd2b5b5cfcc1f0a9be4233d4498b75f6f85ba76
 - 2026-11-20 23:28: fila1061: merge da develop concluído no L4 (9631b8c9); delta do review E1.36 disparado.
 - 2026-11-20 23:29: E1.36 delta do review do merge do L4 aprovado em 9631b8c9 (cada arquivo igual a um dos lados; diff contra a develop é só o L4). OK pela fila1111, com a guarda da data da versão de critério (não mesclar depois da meia-noite sem ajustar).
+- 2026-11-20 23:37: fila1058: lote dos gráficos (9b16779a, sozinho): e2e 177 de 179 (os 2 de alvo de toque já corrigidos no K-459); pronto caiu só no orçamento de tamanho F8 gráficos 135,77 KB contra 135 KB (ADR 0003). Não mesclado. E4.32.
+- 2026-11-20 23:38: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-24.md a6eedc93fd178b361e7404229f3b9883561892184bcb92bc77b483c30b84670f
