@@ -526,3 +526,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 16:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-31.md 7b7af7de0fe647e96d7284395a21c611852d81853f23ee59105eb6d255f1f777
 - 2026-11-21 16:15: E1.90 review do K-493 aprovado em 5a294262 sem achados (JSDoc bate com statusNivel; mutante do S1 mudar o status morto; só anotação, contrato compatível). Aguarda o QA E1.91.
 - 2026-11-21 16:15: E1.91 QA do K-493 aprovado em 5a294262 sem achados (contratos 242, metricas 1672; mutante de manter o S1 sem escala no nível morto). Dois portões verdes; commit dos pareceres, push e lote pedidos (fila1287).
+- 2026-11-21 16:16: K-486 mesclado na develop do back (MR !123, develop 02f2c258); cartão em Pronto.
