@@ -134,10 +134,141 @@ describe('Página Visão geral: ramos', () => {
     )
   })
 
+  it('DTO sem o nível Sustentação e sem a espera do FL1: omite o cartão e a linha, sem inventar dado', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { niveis: { nivel: string }[]; esperaInvisivel: { nivel: string }[] }) => {
+          r.niveis = r.niveis.filter((n) => n.nivel !== 'sustentacao')
+          r.esperaInvisivel = r.esperaInvisivel.filter((e) => e.nivel !== 'FL1')
+        },
+      }),
+    )
+    await screen.findByTestId('nivel-operacional')
+    expect(screen.queryByTestId('nivel-sustentacao')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('ei-resumo-fl1')).not.toBeInTheDocument()
+    expect(screen.getByTestId('ei-resumo-fl2')).toBeInTheDocument()
+  })
+
   it('?mock=erro: a Visão geral mostra o erro de página dentro do shell', async () => {
     renderizarApp('/?mock=erro')
     expect(await screen.findByTestId('erro-pagina')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect(screen.getByTestId('erro-pagina')).toBeInTheDocument()
+  })
+})
+
+describe('Página Visão geral: partes sem dado real (K-463)', () => {
+  it('com semDadoReal contendo o Estratégico, o cartão do nível mostra o aviso e o motivo, sem número', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { semDadoReal?: { parte: string; motivo: string }[] }) => {
+          r.semDadoReal = [
+            { parte: 'estrategico', motivo: 'Fonte do Estratégico ainda não definida' },
+            { parte: 'FL3', motivo: 'Espera do Estratégico sem fonte' },
+          ]
+        },
+      }),
+    )
+    const nivel = await screen.findByTestId('nivel-estrategico')
+    expect(within(nivel).getByText('Sem dado real')).toBeInTheDocument()
+    expect(within(nivel).getByTestId('motivo-sem-dado-real-VG-estrategico')).toHaveTextContent(
+      'Fonte do Estratégico ainda não definida',
+    )
+    expect(within(nivel).queryByRole('list')).not.toBeInTheDocument()
+    const ei = screen.getByTestId('ei-resumo-fl3')
+    expect(ei).toHaveTextContent('Espera do Estratégico sem fonte')
+    expect(ei).not.toHaveTextContent('Amostra insuficiente')
+    expect(screen.getByTestId('nivel-operacional')).toBeInTheDocument()
+    expect(within(screen.getByTestId('nivel-operacional')).queryByText('Sem dado real')).toBeNull()
+  })
+
+  it('sem o campo semDadoReal, nada muda: nenhum aviso aparece', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { semDadoReal?: unknown }) => {
+          delete r.semDadoReal
+        },
+      }),
+    )
+    await screen.findByTestId('nivel-estrategico')
+    expect(screen.queryByText('Sem dado real')).not.toBeInTheDocument()
+    expect(screen.getAllByTestId(/^indicador-/).length).toBeGreaterThan(0)
+  })
+
+  it('formato real: S1 em semDadoReal aparece no cartão Sustentação com VG-S1, motivo e sem número', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { semDadoReal?: { parte: string; motivo: string }[] }) => {
+          r.semDadoReal = [{ parte: 'S1', motivo: 'Chamado com prioridade sem escala P' }]
+        },
+      }),
+    )
+    const nivel = await screen.findByTestId('nivel-sustentacao')
+    const s1 = within(nivel).getByTestId('s1-sem-dado')
+    expect(within(s1).getByText('Sem dado real')).toBeInTheDocument()
+    expect(within(s1).getByTestId('motivo-sem-dado-real-VG-S1')).toHaveTextContent(
+      'Chamado com prioridade sem escala P',
+    )
+    expect(within(s1).queryByText(/\d+([.,]\d+)? ?(h|dias|%)/)).toBeNull()
+  })
+
+  it('formato real: nível ausente em niveis e presente em semDadoReal mostra o aviso e a faixa fica parcial', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: {
+          niveis: { nivel: string }[]
+          alertas: unknown[]
+          semDadoReal?: { parte: string; motivo: string }[]
+        }) => {
+          r.niveis = r.niveis.filter((n) => n.nivel !== 'estrategico')
+          r.alertas = []
+          r.semDadoReal = [{ parte: 'estrategico', motivo: 'Sem fonte do Estratégico' }]
+        },
+      }),
+    )
+    const nivel = await screen.findByTestId('nivel-estrategico')
+    expect(within(nivel).getByText('Sem dado real')).toBeInTheDocument()
+    expect(screen.queryByText(/Nada pede atenção agora/)).toBeNull()
+  })
+
+  it('todos os níveis sem dado real: a faixa não diz "Nada pede atenção"', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: {
+          niveis: unknown[]
+          alertas: unknown[]
+          semDadoReal?: { parte: string; motivo: string }[]
+        }) => {
+          r.niveis = []
+          r.alertas = []
+          r.semDadoReal = ['operacional', 'tatico', 'estrategico', 'sustentacao'].map((parte) => ({
+            parte,
+            motivo: 'Sem fonte',
+          }))
+        },
+      }),
+    )
+    await screen.findByTestId('nivel-operacional')
+    expect(screen.queryByText(/Nada pede atenção agora/)).toBeNull()
+  })
+
+  it('com alertas vazios e sem semDadoReal, a faixa segue dizendo que nada pede atenção', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { alertas: unknown[]; semDadoReal?: unknown }) => {
+          r.alertas = []
+          delete r.semDadoReal
+        },
+      }),
+    )
+    await screen.findByTestId('nivel-operacional')
+    expect(screen.getByText(/Nada pede atenção agora/)).toBeInTheDocument()
   })
 })
