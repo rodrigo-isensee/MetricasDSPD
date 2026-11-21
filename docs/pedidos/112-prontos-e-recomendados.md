@@ -196,6 +196,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.127 (qa-engineer): QA do K-514.
 - E1.128 (ux-designer): revisão de UX do K-514.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
+- E1.130 (tech-lead): review do K-497.
+- E1.131 (qa-engineer): QA do K-497.
+- E1.132 (ux-designer): revisão de UX do K-497.
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -662,3 +665,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 17:34: E1.129 (K-497) lançada na worktree front-k497 (base dfcc8cd6 (outro repositório), com o K-450).
 - 2026-11-21 17:34: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-23.md d1a273a375937847955e4fc7ac5449b18589cd4623f259ca0ad8741882dcbe5e
 - 2026-11-21 17:37: E1.129 (K-497 no front) commitada em bdcaf3a (outro repositório): texto Atualizando... no cartão aberto, igual ao recolhido, trilho parado com movimento reduzido; rótulo a, b e c; e2e de contraste afirma que segurou a resposta; mutantes mortos; 240 vitest; e2e 1 verde. Decisão do autor a conferir na UX: o texto fica abaixo do trilho e desloca uns 20 px só em atualização lenta. Push pedido (fila1311); depois review ∥ QA ∥ UX.
+- 2026-11-21 17:38: portões lançados: E1.130 K-497; E1.131 K-497; E1.132 K-497.
+- 2026-11-21 17:39: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-58.md 47c7ebff4755ead6248355f48590d0b674336f0a910c3e2c537d2264265a11de
+- 2026-11-21 17:39: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-41.md e0669245e6e22f2081aedc85211aae1234d4a8d16a605c9b47fbc4a9211eb399
+- 2026-11-21 17:39: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-12.md d8d74cea0967b1aaca940149b36e8092f172f7aafa8834eb9c16228f9857513d
