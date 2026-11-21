@@ -48,6 +48,7 @@
 - E1.34 (security-engineer): parecer de segurança do L7 (fato_vinculo, GRANT por nome, projetor).
 - E1.35 (node-backend): L4 com a develop que já tem o L1 a L3, conflitos.
 - E1.36 (tech-lead): delta do review da resolução do merge do L4 com a develop.
+- E1.37 (node-backend): L4, a data da versão de critério do T12 passa para o dia do merge (21/11).
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -373,3 +374,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-20 23:47: E4.32 não cumprida: refatorar o código próprio dos gráficos sem mudar comportamento ganha 0,04 KB; o F8 soma a biblioteca recharts e d3 (cerca de 127 KB) e o código próprio (8,4 KB) num teto só. Saídas: revisar o teto no ADR 0003, tabela sob demanda, alias de d3-time-format, ou cortar texto aprovado (descartada). E4.33 ao arquiteto decidir como emenda do ADR.
 - 2026-11-20 23:48: brief selado docs/briefs/111-taticas-estrategicas-e-telas-software-architect-1.md 212bbb217c5a92e545187e34c6169b0f6b6e218e521d60a2fb7991047218df2c
 - 2026-11-20 23:51: E4.33 arquiteto: emenda do ADR 0003 proposta em docs/adr/0003-emenda-111-f8-graficos.md (worktree front-graficos): F8a biblioteca 130 KB e F8b código próprio 10 KB; recusa o stub de d3-time-format, a tabela sob demanda e o corte de texto. Afrouxa a P-110-32 = B: vira Q-19 ao dono; os gráficos não entram na develop até a resposta.
+- 2026-11-21 00:00: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-18.md 7a09ec0f5a4adfc55e6df2a31455cab32bc4cf93db588695375973d24adda70c
+- 2026-11-21 00:00: passou da meia-noite: E1.37 troca a data da versão de critério do T12 para 2026-11-21 antes do merge do L4 (A2 do review); fila1116 segura o merge. L5, L6 e L7 seguem a mesma regra no dia do merge.
