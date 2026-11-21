@@ -27,7 +27,7 @@ export function AvisoRegistroIncompleto({ registro }: { registro: RegistroIncomp
       <div>
         <button
           type="button"
-          className="alvo inline-flex min-h-11 items-center text-acento underline"
+          className="alvo inline-flex items-center text-acento underline"
           aria-expanded={aberta}
           aria-controls={idLista}
           onClick={() => setAberta((a) => !a)}
