@@ -77,3 +77,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-20 22:16: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-2.md 009fb6063fb1247b03ed368f7f21be4eb33abf5f0d015e1f47bec9c7ed5fb0b7
 - 2026-11-20 22:17: fila1084: lote 1 do K-174 commitado (30742d71); .vitest fora do .gitignore, cartão K-475. Review E1.14 e QA E1.15 disparados.
 - 2026-11-20 22:19: E1.14 review do lote 1 do K-174 aprovado em 30742d71 (A1 recomendado: cast sem comentário em insumos.ts:113). Espera o QA E1.15 (os arquivos -antes na worktree são das medidas do QA e não entram).
+- 2026-11-20 22:21: E1.15 QA do lote 1 do K-174 aprovado em 30742d71: caso de 559,8 ms para 22,05 ms (mediana de 10, 3,9% da base; critério abaixo de 10%); mutante morto; 111 testes. M0d (estouros sob carga) não rodada: fila ocupada por um pronto do assistente; refazer com a fila livre. Pareceres e lote pela fila1086.
