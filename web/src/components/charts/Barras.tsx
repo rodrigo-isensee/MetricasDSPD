@@ -146,6 +146,9 @@ export const margemDoValor = (maiorTexto: number): number =>
 
 const truncar = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1)}…` : t)
 
+/** Caracteres que cabem num rótulo do eixo de `largura` px antes das reticências. */
+export const corteDoRotulo = (largura: number) => Math.floor(largura / 6.5)
+
 interface TickProps {
   x?: number
   y?: number
@@ -423,7 +426,7 @@ export function Barras({
                 stroke={EIXO.stroke}
                 width={larguraRotulos}
                 interval={saltoRotulo}
-                tick={<RotuloEixo maximo={Math.floor(larguraRotulos / 6.5)} />}
+                tick={<RotuloEixo maximo={corteDoRotulo(larguraRotulos)} />}
               />
             </>
           ) : (

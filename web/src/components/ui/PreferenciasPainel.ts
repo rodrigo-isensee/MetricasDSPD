@@ -26,7 +26,7 @@ export interface PreferenciasPainel {
   marcadoresVisiveis?: boolean
   /** "Ocultar esta métrica": anuncia e leva o foco ao próximo título. */
   ocultarCartao: (id: CartaoId) => void
-  /** Mostra uma métrica nesta visita, sem anúncio (caixas do popover, "Mostrar O2 nesta visita"). */
+  /** "Mostrar O2 nesta visita" (botão que sai da tela): sem anúncio; o foco vai ao título do cartão ou ao rótulo do número. */
   mostrar: (id: CartaoId) => void
   /** "Mostrar" do marcador: devolve o cartão e leva o foco ao título dele. */
   mostrarNoLugar: (id: CartaoId) => void

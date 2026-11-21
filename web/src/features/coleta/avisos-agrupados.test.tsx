@@ -49,6 +49,19 @@ describe('F7b avisos de contexto agrupados (K-074)', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
+  it('K-497: com três ou mais resumos o rótulo sai "a, b e c", com vírgula', () => {
+    expect(rotuloGrupoAvisos(['falha da coleta', 'atraso do BusinessMap', 'fonte sem dado'])).toBe(
+      '3 avisos sobre estes dados: falha da coleta, atraso do BusinessMap e fonte sem dado',
+    )
+    expect(
+      rotuloGrupoAvisos([
+        'calibração do BusinessMap',
+        'calibração do Acelerato',
+        'calibração do ERP',
+      ]),
+    ).toBe('3 avisos sobre estes dados: calibração do BusinessMap, do Acelerato e do ERP')
+  })
+
   it('K-450: a palavra comum aparece uma só vez; resumos sem palavra comum seguem inteiros', () => {
     expect(rotuloGrupoAvisos(['calibração do BusinessMap', 'calibração do Acelerato'])).toBe(
       '2 avisos sobre estes dados: calibração do BusinessMap e do Acelerato',
