@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CHAVE_PREFERENCIAS, PREFERENCIAS_PADRAO, cartoesDoPainel } from '@metricas-dspd/contratos'
-import { LocalStoragePreferencias, ocultosDaSugestao, ocultosValidos } from './fonte'
+import { CHAVE_PREFERENCIAS, PREFERENCIAS_PADRAO } from '@metricas-dspd/contratos'
+import { LocalStoragePreferencias, ocultosValidos } from './fonte'
 
 function armazenamentoFalso(inicial?: string) {
   const dados = new Map<string, string>(
@@ -92,18 +92,5 @@ describe('ocultosValidos', () => {
       'o9',
       'o2',
     ])
-  })
-})
-
-describe('ocultosDaSugestao', () => {
-  it('time: só o Operacional visível; gerente: Tático e Estratégico; nada é gravado como papel', () => {
-    const time = ocultosDaSugestao('time')
-    expect(time.operacional).toEqual([])
-    expect(time.tatico).toHaveLength(cartoesDoPainel('tatico').length)
-    const gerente = ocultosDaSugestao('gerente')
-    expect(gerente.tatico).toEqual([])
-    expect(gerente.estrategico).toEqual([])
-    expect(gerente.sustentacao).toHaveLength(cartoesDoPainel('sustentacao').length)
-    expect(ocultosDaSugestao('coordenador').tatico).toEqual([])
   })
 })

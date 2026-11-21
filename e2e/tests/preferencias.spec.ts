@@ -78,7 +78,15 @@ for (const tela of TELAS) {
       }) => {
         await preparar(page, tema)
         await page.goto('/preferencias')
-        await page.getByRole('button', { name: 'Aplicar sugestão do papel Gerente' }).click()
+        // Sem sugestão por papel (K-074 F5): o painel todo oculto vem de desmarcar as caixas do Operacional.
+        const grupo = page.getByTestId('grupo-operacional')
+        // A página mostra o esqueleto até carregar: sem esperar o grupo, `count()` volta 0 e nada é desmarcado.
+        await expect(grupo).toBeVisible()
+        const caixas = grupo.getByRole('checkbox')
+        for (let i = (await caixas.count()) - 1; i >= 0; i--) await caixas.nth(i).uncheck()
+        await expect(
+          page.getByRole('status').filter({ hasText: 'Salvo neste navegador' }),
+        ).toBeVisible()
         await page.goto('/operacional?cadencia=diaria')
         await expect(page.getByTestId('painel-oculto-vazio')).toBeVisible()
         await expect(page.getByTestId('faixa-atencao')).toBeVisible()

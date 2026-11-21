@@ -17,6 +17,7 @@ import type { NivelExportacao } from '@/features/exportar/selecao'
 import { BarraFiltros, useFiltros, type PainelId, type UseFiltros } from '@/features/filtros'
 import {
   BotaoMetricas,
+  DesfazerMostrarTodas,
   FaixaOcultas,
   PainelOcultoVazio,
   ProvedorPainelPreferencias,
@@ -123,6 +124,7 @@ function Casca({
                 {base.depoisDosFiltros}
                 <FaixaOcultas />
                 <PainelOcultoVazio />
+                <DesfazerMostrarTodas />
                 <RestaurarRecolhidos />
                 <CorpoDaFonte dominio={dominio}>{children}</CorpoDaFonte>
               </>
