@@ -56,6 +56,7 @@
 - E1.42 (tech-lead): delta do review do merge da develop no L5 e da data da versão do E4.
 - E1.43 (node-backend): L6 com a develop, conflitos e a data da versão do E6 para 21/11.
 - E1.44 (tech-lead): delta do review do merge da develop no L6 e da data da versão do E6.
+- E1.45 (node-backend): L7 com a develop, conflitos e a data da versão do T13 para 21/11.
 - E2.1 (react-frontend): K-445, F2b, marcadores de ocultas nas Preferências, retomada depois da queda da sessão.
 - E2.2 (tech-lead): review da K-445 (F2b).
 - E2.3 (qa-engineer): QA da K-445 (F2b).
@@ -483,3 +484,5 @@ PENDENTE DO DONO (2026-11-20 23:55): Q-19 (gráficos, orçamento F8 do ADR 0003,
 - 2026-11-21 05:39: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-32.md 9773867299f37b8de3bfdb85e1889bdc699721f1275ad216c04539e61c390a07
 - 2026-11-21 05:39: L6, K-478 e K-470 no ar na homolog (pipeline 192534, homolog ae82970e). Risco: os pacotes mudaram desde a 0.5.0 publicada (16 arquivos em packages/, inclusive contratos) e a versão segue 0.5.0; perguntado ao assistente se a publicação sobrescreveu ou pulou (fila1188); a decisão de versão é do tech-lead.
 - 2026-11-21 05:40: pacotes: a publicação de 05:38 pulou (nenhum pacote novo); o registro tem só a 0.5.0 de 04:07, sem sobrescrita. As mudanças de packages/ do L6, K-478 e K-470 (e as que vêm com K-482 e K-468) não estão em pacote publicado; a versão sobe uma vez, depois que K-482 e K-468 entrarem, com o tech-lead (cartão K-485 ampliado).
+- 2026-11-21 05:42: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-25.md 2c9618546f4ddc08b9032067c5a9dae6c5af1c3a0cfddebd50a0baac11c2cb0d
+- 2026-11-21 05:42: L7 com a develop: 13 arquivos em conflito; o parecer do L4 fica com a versão da develop (assistente, fila1190); os outros 12 e a data da versão do T13 com o node-backend (E1.45).
