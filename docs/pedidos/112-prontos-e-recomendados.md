@@ -146,6 +146,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.77 (ux-designer): K-501, como a tela Chamados por sistema mostra os chamados sem sistema do S12.
 - E1.78 (software-architect): K-451 e K-291, correções de texto no plano 110 (fato_vinculo) e na ADR 0030 (condição de merge do L2d e tabela de Leituras).
 - E1.79 (agile-coach): auditoria da coluna Entrada do KANBAN contra as develop do back e do front (cartões já entregues que ficaram abertos).
+- E1.80 (react-frontend): K-453, testes da 0.4.0 mais firmes no web (origem.test.tsx e gerar.test.ts).
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -470,3 +471,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 10:12: K-439 também já estava na develop (migracoes.estatico.test.ts:59-64), terceiro cartão da Entrada já entregue (K-475, K-291, K-439). E1.79 lançada: o agile-coach audita a Entrada inteira antes de eu abrir mais cartão antigo.
 - 2026-11-21 10:12: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-2.md c196bf64388ca13d654331edd458bc0da25fe5bfbc5ce06138eb086c7975dcc8
 - 2026-11-21 10:17: E1.79 auditoria da Entrada feita (docs/kanban/112-auditoria-entrada.md, 85 cartões): 13 já entregues foram para Pronto (K-439, K-440, K-447, K-459, K-462, K-463, K-408, K-412, K-414, K-415, K-186, K-176, K-457); K-433 e K-436 com prova parcial ficam; 11 parciais (K-476 e K-446 com o web do back atrás do front: se o web do back segue ou se aposenta fica como pergunta ao dono só se bloquear). Livres de corte por arquivo: K-452, K-453, K-458, K-465. K-485 já desbloqueado pelo K-468 e K-482, mas segue o plano de sair depois do K-494. Melhoria vista (develop local do front 110 commits atrás nas worktrees) registrada; base do front a conferir quando o GitDev voltar. K-453 lançado.
+- 2026-11-21 10:18: E1.80 (K-453) lançada na worktree k453-testes-web (local, sem push).
+- 2026-11-21 10:18: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-15.md 054d462013d8057e067b2d34cb927e9a335fa85c7745cebf52581c4ca2503121
