@@ -103,6 +103,7 @@
 - E4.27 (qa-engineer): fechar o parecer de QA dos gráficos e o frontmatter de dois pareceres.
 - E4.28 (react-frontend): gráficos, fechar a cobertura de 100% do web que o lote acusou.
 - E4.29 (tech-lead): delta do review dos gráficos, a cobertura de 100%.
+- E4.30 (node-backend): O14 com a develop que já tem o L1 a L3, os 2 conflitos de teste.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -345,3 +346,5 @@ PENDENTE DO DONO (2026-11-20 21:32): Q-18 (E6): prazo que some e volta conta com
 - 2026-11-20 22:41: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-25.md 9970e4a5eb9525322d6aee4ade06c0d99fca110b5673b847aba77ebbec528f42
 - 2026-11-20 22:44: E4.29 delta do review dos gráficos aprovado em 36528a87 (nenhuma remoção muda a tela; A6 recomendado: teste da categoria sem valor não afirma a ausência do 0). Lote pela fila1095. O parecer de QA tem o A3 com mais de 300 caracteres (forge-check docs do front): cartão K-465.
 - 2026-11-20 23:12: fila1051: lote L1 a L3 verde (pronto 100%, pg 397, e2e 34) e MESCLADO na develop do back (!97, 3f1b3afd). Promoção e publicação na cadeia. O14 em conflito com a develop nova (2 testes do server): fila1104 prepara o merge, node-backend resolve.
+- 2026-11-20 23:13: brief selado docs/briefs/111-taticas-estrategicas-e-telas-node-backend-16.md 76f553a91c275956b5fc3fc2a706a729236db19585f583613f1ef904d5f0105b
+- 2026-11-20 23:13: fila1104: merge da develop 3f1b3afd na o14-real em andamento com 2 conflitos de teste; E4.30 disparada.
