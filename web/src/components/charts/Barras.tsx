@@ -83,6 +83,9 @@ const traco = (t?: 'tracejado' | 'pontilhado') =>
 /** Rótulo longo do eixo vira reticências; o nome completo fica no tooltip e na tabela. */
 const truncar = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1)}…` : t)
 
+/** Caracteres que cabem num rótulo do eixo de `largura` px antes das reticências. */
+export const corteDoRotulo = (largura: number) => Math.floor(largura / 6.5)
+
 /** Colunas ou barras (simples, agrupadas, empilhadas, 100%). Padrão listrado em períodos em andamento. */
 export function Barras({
   categorias,
@@ -221,7 +224,7 @@ export function Barras({
                 stroke={EIXO.stroke}
                 width={larguraRotulos}
                 interval={0}
-                tickFormatter={(v: string) => truncar(v, Math.floor(larguraRotulos / 6.5))}
+                tickFormatter={(v: string) => truncar(v, corteDoRotulo(larguraRotulos))}
               />
             </>
           ) : (
