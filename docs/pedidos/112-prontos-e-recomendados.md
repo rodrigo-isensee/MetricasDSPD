@@ -147,3 +147,4 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - 2026-11-21 00:46: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-9.md f5845a5e6535c06251fb938538cd674cc678a92b8b2ab60f88b459ff66dc5548
 - 2026-11-21 00:46: fila1103: K-476 com a develop do front que tem o K-459 (4f2c1c77); delta do QA E2.20 disparado.
 - 2026-11-21 00:47: E2.20 delta do QA do K-476 aprovado em 4f2c1c77 (063 com toque mede 44 px; 15 verdes). K-476 aprovado: pareceres e lote pela fila1122.
+- 2026-11-21 01:48: fila1086: K-174 lote 1 MESCLADO na develop do back (!102, 8e93e1d8). fila1001: K-445 em conflito com a develop do front (F5 squash): 10 arquivos; fila1131 prepara o merge; react-frontend resolve.
