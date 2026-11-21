@@ -355,3 +355,5 @@ DECISÃO DO DONO (2026-11-21 06:52): cartões do Forge: "Liste todos os cartões
 - 2026-11-21 07:26: E1.53 review do K-489 aprovado em 3124dba8 (outro repositório). Três portões verdes; lote do front pedido (fila1222). E1.56 (K-486) com o software-architect.
 - 2026-11-21 07:26: E2.53 delta da UX do K-480 no front aprovado em fc69c442 (outro repositório); A3 recomendado (selo de 54 caracteres quebra em duas linhas a 375 px) vai à validação da release. Aguarda deltas de review e QA.
 - 2026-11-21 07:27: E1.56 (K-486) feita pelo software-architect sem commit (linhas 26, 48 com nota e 128 do plano de métricas complementares). Prettier, docs:check e commit pedidos (fila1223).
+- 2026-11-21 07:28: E2.52 delta do QA do K-480 no front aprovado em fc69c442 (outro repositório) (32 testes; mutante do caso atenção morre). Aguarda o delta do review.
+- 2026-11-21 07:28: E2.51 delta do review do K-480 no front aprovado em fc69c442 (outro repositório). Três portões verdes; lote do front pedido (fila1224), depois do K-489.
