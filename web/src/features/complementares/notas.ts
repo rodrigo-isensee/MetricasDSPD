@@ -321,7 +321,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   T13: {
     oQueE: 'Quanto das entregas dependeu de trabalho de outro quadro.',
     comoSeCalcula:
-      'Entregas com vínculo predecessor com card de outro quadro (pai/filho e relacionado não contam; o vínculo removido antes da entrega conta). Percentual só com 20 entregas ou mais. O par P50/P85 do lead time com × sem dependência é por tipo, só se cada grupo tiver 20 ou mais. Demandas ou frentes, uma granularidade por vez.',
+      'Entregas com vínculo predecessor com card de outro quadro (pai/filho e relacionado não contam; o vínculo removido antes da entrega conta). O vínculo que já existia na primeira coleta do card conta para qualquer entrega, mesmo anterior a ela; o visto depois conta a partir do dia em que foi visto; o removido antes da primeira coleta nunca chegou à base e não aparece. Percentual só com 20 entregas ou mais. O par P50/P85 do lead time com × sem dependência é por tipo, só se cada grupo tiver 20 ou mais. Demandas ou frentes, uma granularidade por vez.',
     comoLer:
       'Mostra o peso da dependência no prazo. O outro quadro não é identificado, para não virar comparação entre times. Leia junto com o lead time ponta a ponta (T1).',
     meta: 'Sem meta numérica.',

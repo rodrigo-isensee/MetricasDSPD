@@ -80,11 +80,18 @@ describe('fato_vinculo: migração e GRANT por nome', () => {
     expect(ddl.down.join('\n')).toContain('fato_vinculo');
   });
 
-  it('projeção, por nome: o coletor escreve (sem prefixo novo) e a API só lê; tabela de nome parecido não herda nada', () => {
+  it('projeção, por nome: o coletor lê, insere e atualiza (sem DELETE: o projetor nunca apaga) e a API só lê; tabela de nome parecido não herda nada', () => {
     const g = gerarGrants(S_PADRAO, cat).filter((l) => /fato_vinculo/.test(l));
     expect(g).toEqual([
-      'GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_vinculo TO dspd_coletor',
+      'GRANT SELECT, INSERT, UPDATE ON dspd_bm.fato_vinculo TO dspd_coletor',
       'GRANT SELECT ON dspd_bm.fato_vinculo TO dspd_api',
     ]);
+  });
+
+  it('0047 (K-473): tira o índice redundante com a chave única, que já começa por card_id; o down o recria', () => {
+    const d47 = MIGRACOES['0047_bm_fato_vinculo_indice_redundante']!.ddl(S_PADRAO);
+    expect(d47.up).toEqual(['DROP INDEX IF EXISTS dspd_bm.ix_fato_vinculo_card']);
+    expect(d47.down).toEqual(['CREATE INDEX ix_fato_vinculo_card ON dspd_bm.fato_vinculo (card_id)']);
+    expect(ddl.up.join('\n')).toMatch(/uq_fato_vinculo UNIQUE \(card_id,/);
   });
 });

@@ -70,7 +70,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.dim_sprint TO dspd_coletor;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_bloqueio TO dspd_coletor;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON dspd_bm.fato_vinculo TO dspd_coletor;
+GRANT SELECT, INSERT, UPDATE ON dspd_bm.fato_vinculo TO dspd_coletor;
 
 GRANT SELECT, INSERT ON dspd_bm.ctl_apontamento_cobertura TO dspd_coletor;
 

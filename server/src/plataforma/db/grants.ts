@@ -111,7 +111,9 @@ export function gerarGrants(S: Esquemas, cat: Catalogo): string[] {
     const schema = S[chave];
     const tabs = Object.keys(cat[chave]);
     g('SELECT, INSERT', schema, tabs.filter((n) => IMUTAVEL.test(n)), 'dspd_coletor');
-    g('SELECT, INSERT, UPDATE, DELETE', schema, tabs.filter((n) => PROJECAO.test(n)), 'dspd_coletor');
+    g('SELECT, INSERT, UPDATE, DELETE', schema, tabs.filter((n) => PROJECAO.test(n) && n !== 'fato_vinculo'), 'dspd_coletor');
+    // fato_vinculo (110, L7; K-473): o projetor nunca apaga (UPDATE só de removido_em, quadro e marca da coleta; INSERT do resto); sem DELETE, defesa em profundidade (docs/security/111-te-l7.md).
+    g('SELECT, INSERT, UPDATE', schema, tabs.filter((n) => n === 'fato_vinculo'), 'dspd_coletor');
     // ctl_: UPDATE só por coluna, só da execução (status/fim/marca-d'água/erro); demais ctl_ são append-only.
     const ctl = COM(tabs, 'ctl_');
     g('SELECT, INSERT', schema, ctl, 'dspd_coletor');

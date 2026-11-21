@@ -239,6 +239,9 @@ describe('projetarBusinessMap (F4)', () => {
     // o UPDATE nunca reescreve a história da linha: só `removido_em`, o quadro do relacionado e a marca da coleta
     const set = up.texto.slice(up.texto.indexOf(' SET ') + 5, up.texto.indexOf(' FROM '));
     expect(set).not.toMatch(/criado_em|anterior_a_coleta|tipo_vinculo|card_id|card_relacionado_id/);
+    // nunca sobrescrever (K-473, A2 do L7): `removido_em` já gravado vale mais que o recalculado, no SET e na comparação que decide se há o que atualizar
+    expect(set).toContain('removido_em = COALESCE(f.removido_em, v.removido_em)');
+    expect(up.texto).toContain('IS DISTINCT FROM (COALESCE(f.removido_em, v.removido_em), v.quadro, v.outro)');
     expect((await proj(montar({ stg: [stg('1')] }))).vinculos).toEqual({ lidos: 0, inseridos: 0 });
   });
 
