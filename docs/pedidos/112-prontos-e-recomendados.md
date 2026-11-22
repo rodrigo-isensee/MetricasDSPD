@@ -1590,3 +1590,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:37: ADR 0036 do K-548 integrada na develop (MR !172, develop ac4a7f35). Lote do back começou com o K-544 (fila1520).
 - 2026-11-22 07:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-39.md ccaf8a79f06096d6a02a8a0f09e6da6ea6db61fd9dc5439dbdc85972dd24562c
 - 2026-11-22 07:38: pareceres do K-235 Lote 3 commitados (790ab8de) e a linha do roteiro de deploy (983d3512). E1.357 (node-backend) faz a volta única.
+- 2026-11-22 07:40: E1.357 (volta do K-235 Lote 3) feita: findLast com teste, mensagem com os dois remédios, teste da isenção, sem toHaveLength(1), teste de SQL alterado pela mesma conferência, duplo confere a referência; 81 testes, eslint e tsc limpos; mutantes findLast e isenção morrem. Commit pedido (fila1563). Cartões K-570 (review A2) e K-571 (review A5).
