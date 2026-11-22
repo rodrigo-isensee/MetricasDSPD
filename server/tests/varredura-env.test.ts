@@ -33,8 +33,23 @@ const copiar = (nome: string): string => {
   cpSync(join(RAIZ, 'src'), join(copia, 'src'), { recursive: true })
   mkdirSync(join(copia, 'tests'), { recursive: true })
   cpSync(join(RAIZ, 'tests/fixtures'), join(copia, 'tests/fixtures'), { recursive: true })
+  cpSync(join(RAIZ, 'package.json'), join(copia, 'package.json'))
   return copia
 }
+/** Escreve um teste sintético na cópia e devolve, por leitura achada, `arquivo stub=<bool>` (ordenado). */
+const sintetico = (nome: string, linhas: string[]): string[] => {
+  const copia = copiar(nome)
+  const t = 'tests/z.pg.test.ts'
+  writeFileSync(join(copia, t), [...linhas, ''].join('\n'))
+  return varrer(copia, [t])
+    .map((x) => `${x.leitura.arquivo} stub=${String(x.comStub)}`)
+    .sort()
+}
+const BM = 'src/entradas/coleta-businessmap.ts stub=false'
+const BM_OK = 'src/entradas/coleta-businessmap.ts stub=true'
+// o script `bm:coleta` também carrega `--import ./src/entradas/apm-partida.ts`, que lê o .env: os dois arquivos saem juntos
+const AP = 'src/entradas/apm-partida.ts stub=false'
+const AP_OK = 'src/entradas/apm-partida.ts stub=true'
 
 describe('varredura dos *.pg.test.ts atrás de leitura do .env', () => {
   it('todo teste que alcança uma leitura do .env carrega o stub', () => {
@@ -134,6 +149,84 @@ describe('varredura dos *.pg.test.ts atrás de leitura do .env', () => {
         .filter((x) => !x.comStub)
         .map((x) => x.leitura.arquivo),
     ).toEqual(['src/entradas/coleta-businessmap.ts'])
+  })
+})
+
+describe('K-541: limites da varredura fechados (sem ponto e vírgula, como o prettier do projeto)', () => {
+  const IMP = "import { importSemEnv, nodeOptionsSemEnv } from './sem-env.js'"
+  it('script do package.json: `pnpm run bm:coleta` sem NODE_OPTIONS é achado; com NODE_OPTIONS, não; importSemEnv não vale (não chega ao filho do pnpm)', () => {
+    const abre = (env: string): string[] => [
+      IMP,
+      'const f = () => {',
+      `  spawn('pnpm', ['run', 'bm:coleta'], { env: ${env} })`,
+      '}',
+      'void [f, importSemEnv, nodeOptionsSemEnv]',
+    ]
+    expect(sintetico('script-sem', abre('{}'))).toEqual([AP, BM])
+    expect(sintetico('script-com', abre('{ NODE_OPTIONS: nodeOptionsSemEnv }'))).toEqual([
+      AP_OK,
+      BM_OK,
+    ])
+    expect(
+      sintetico('script-args', [
+        IMP,
+        "spawn('pnpm', [...importSemEnv, 'run', 'bm:coleta'], { env: {} })",
+        'void importSemEnv',
+      ]),
+    ).toEqual([AP, BM])
+  })
+  it('dois spawns no mesmo it, sem `;`: o stub do primeiro não cobre o segundo', () => {
+    expect(
+      sintetico('dois-sem-pv', [
+        IMP,
+        "it('x', async () => {",
+        "  const a = spawn(process.execPath, [...importSemEnv, 'src/entradas/ref-sync-tudo.ts'], {})",
+        "  const b = spawn(process.execPath, ['src/entradas/coleta-businessmap.ts'], {})",
+        '  void [a, b]',
+        '})',
+        'void importSemEnv',
+      ]),
+    ).toEqual([BM, 'src/entradas/ref-sync-apontamento.ts stub=true'].sort())
+  })
+  it('stub em comentário de fim de linha não conta', () => {
+    expect(
+      sintetico('comentario', [
+        IMP,
+        "spawn(process.execPath, ['src/entradas/coleta-businessmap.ts'], {}) // ...importSemEnv",
+        'void importSemEnv',
+      ]),
+    ).toEqual([BM])
+  })
+  it('caminho montado com join de literais é seguido', () => {
+    expect(
+      sintetico('join', [
+        "import { join } from 'node:path'",
+        "spawn(process.execPath, [join(process.cwd(), 'src', 'entradas', 'coleta-businessmap.ts')], {})",
+      ]),
+    ).toEqual([BM])
+  })
+  it('stub na chave errada não vale: NODE_OPTIONS é a chave do nodeOptionsSemEnv, e o importSemEnv só vale em spread', () => {
+    expect(
+      sintetico('chave', [
+        IMP,
+        "spawn(process.execPath, ['src/entradas/coleta-businessmap.ts'], { env: { OUTRA: nodeOptionsSemEnv } })",
+        'void importSemEnv',
+      ]),
+    ).toEqual([BM])
+    expect(
+      sintetico('chave-import', [
+        IMP,
+        "spawn(process.execPath, [importSemEnv, 'src/entradas/coleta-businessmap.ts'], {})",
+      ]),
+    ).toEqual([BM])
+  })
+  it('controle: com o stub no lugar certo e sem `;`, o mesmo teste passa', () => {
+    expect(
+      sintetico('controle', [
+        IMP,
+        "spawn(process.execPath, [...importSemEnv, 'src/entradas/coleta-businessmap.ts'], {})",
+      ]),
+    ).toEqual([BM_OK])
   })
 })
 
