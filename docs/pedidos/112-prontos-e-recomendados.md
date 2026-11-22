@@ -414,6 +414,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.343 (qa-engineer): QA da trava de envio do K-309.
 - E1.344 (security-engineer): segurança da trava de envio do K-309.
 - E1.345 (tech-lead): K-545, a conferência da entrega acusou dois arquivos fora do escopo declarado na volta E1.
+- E1.346 (node-backend): K-235, versão de critério para SQL, colunas e campos do Acelerato, registrada no deploy (P-E10-3 A do dono).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1538,4 +1539,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:00: E1.340 (revalidação do QA do K-545) aprovada em 2b70daf0, sem achado: mock 277/277 com 100%, hash 24ebdd3a estável, server 35/35, mutante d' agora morre (A1 fechado). Commit dos quatro pareceres pedido ao assistente (fila1553); depois, entrega conferida e lote.
 - 2026-11-22 07:01: pareceres do K-309 commitados (96496ac1, push feito). Lote aguarda o K-530 e a P-112-K309-1.
 - 2026-11-22 07:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-133.md 6a6a19f5fc77dd7d5e5a1e184e0623b61b874f585476bf6937a26a88418f10e1
-- 2026-11-22 07:08: quadro: K-231 e K-188 (decisão 23A) para Pronto; K-235 para Pronto para fazer (20a, 21a, 22b; Lote 3 já pode andar); K-550 para Pronto (MR !169 do front mesclado, develop do front fb99d5ef). K-545: pareceres revalidados commitados (a59f51b0); a conferência da entrega acusou dois arquivos fora do escopo (o teste de paridade do web e o comentário do e2e, ambos a troca do hash fixado pelo K-491); o erro foi do brief da E1.335, que declarou só packages/mock/. E1.345 (tech-lead) confere que é só o hash.
+- 2026-11-22 07:02: quadro: K-231 e K-188 (decisão 23A) para Pronto; K-235 para Pronto para fazer (20a, 21a, 22b; Lote 3 já pode andar); K-550 para Pronto (MR !169 do front mesclado, develop do front fb99d5ef). K-545: pareceres revalidados commitados (a59f51b0); a conferência da entrega acusou dois arquivos fora do escopo (o teste de paridade do web e o comentário do e2e, ambos a troca do hash fixado pelo K-491); o erro foi do brief da E1.335, que declarou só packages/mock/. E1.345 (tech-lead) confere que é só o hash.
+- 2026-11-22 07:02: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-37.md 942899142b9731abe04238b41fd1172c4969cc3a3867232726d9966e2fd36ad6
+- 2026-11-22 07:02: entrega conferida a59f51b03b7a1f59ba151aa7bc7026cac98ead0b
+- 2026-11-22 07:03: E1.345 (tech-lead) confirmou: os dois arquivos fora do escopo são só a troca do hash das extensões (o mesmo valor do packages/mock), do commit do hash, não do merge; nada a mudar. Entrega do K-545 conferida; ao lote depois do K-530 (fila1554). E1.346 (node-backend, K-235 Lote 3) aberto na worktree k235-lote3.
