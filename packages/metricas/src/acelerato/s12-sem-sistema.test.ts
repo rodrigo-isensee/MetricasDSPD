@@ -161,7 +161,7 @@ describe('O17 e sistema vazio (K-460)', () => {
     }
   })
 
-  it('o cálculo não emite sistema vazio nem só espaços: o incidente sai da lista, segue na base e o resultado passa no schema', () => {
+  it('o cálculo não emite sistema vazio nem só espaços: o incidente sai da lista, segue na base, é contado em semSistema e o resultado passa no schema', () => {
     const r = calcularO17(
       contexto([
         chamado(1, 'Protheus - Compras'),
@@ -177,7 +177,7 @@ describe('O17 e sistema vazio (K-460)', () => {
       { sistema: 'Fluig - Portal', n: 1 },
     ])
     expect(r.base.n).toBe(5)
-    expect('semSistema' in r).toBe(false)
+    expect(r.semSistema).toBe(2) // K-563: os dois sem sistema são contados à parte
     expect(SCHEMAS_RESULTADO.O17.safeParse(r).success).toBe(true)
   })
 })
