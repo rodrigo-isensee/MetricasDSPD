@@ -273,6 +273,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.215 (software-architect): K-546, plano do O26 com dado real a partir de 01/02/2027.
 - E1.216 (tech-lead): K-545, o B8 do O22 atualizado com a develop e os conflitos resolvidos.
 - E1.217 (software-architect): K-545, decisão do contrato do O22 (foraDoCalculo) e proteção contra o O22 com 0 tocados antes da carga B7c.
+- E1.218 (node-backend): K-545, foraDoCalculo opcional e O22 sem dado real até a carga do passado.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1045,3 +1046,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 01:18: K-545: fast-forward da o22-b7c para 003592ea; develop sem mudança (e564929c). K-460 com O17 e S12 regerados (67c91bf0), na fila. E1.217 (arquiteto) lançada: decisão do contrato do O22 e proteção contra o O22 com 0 tocados.
 - 2026-11-21 01:21: K-532 na develop do back (MR !155, develop fd2f7319). Lote do back do K-534 começou (load 0,11).
 - 2026-11-21 01:23: E1.217 (arquiteto): decisão do K-545 escrita: (1) o aceite em aceitas.json não é permitido pela política (campo obrigatório novo em resultado strict); foraDoCalculo fica opcional, versão 0.6.0 ou 0.7.0, e a ordem é back na versão nova, front fixa a versão, depois a carga B7c; (2) o A7 é técnico: o O22 responde Sem dado real até existir carga_toque com sucesso e pendentes 0 em ctl_coleta, sem migração. Implementação volta ao node-backend. Melhoria vista grave vira K-548 (todo resultado strict quebra o front fixado em versão anterior quando o servidor manda chave nova; o portão não acusa; afeta K-460 e K-545). Commit do documento pedido (fila1458).
+- 2026-11-22 01:24: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-27.md ab5f38a69c75ae0d1d62a3ca2c76573e04cc3c2919fd82c84dcdc40b271c7816
+- 2026-11-21 01:24: Documento do K-545 commitado f5642335 (docs:check com o único erro esperado do contrato). E1.218 (node-backend) lançada.
