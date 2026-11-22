@@ -829,3 +829,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:05: K-511 e K-522 na develop do back (MR !143, develop 1adc806b). Lote do back do K-508 começou.
 - 2026-11-21 22:07: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-20.md e4d399c3850ff0715694a0ce2a838f40cb5c01a29ac1c68443088f01cd554fd6
 - 2026-11-21 22:07: E1.163 (K-526, arquiteto) lançada na worktree k526-calendario (base 1adc806b); brief software-architect-20.
+- 2026-11-21 22:07: E1.163 (K-526) feita sem commit: plano 112-k174 linha 25 diz o estado em b040fb7e e ganha nota com o head (horasUteisEntre chama msUteisRapido em calendario.ts:329); plano 110-k174 linha 11 cita ehDiaUtilAntigo :24, horasUteisEntreAntigo :29, somarHorasUteisAntigo :47. Commit pedido (fila1384); depois o review.
