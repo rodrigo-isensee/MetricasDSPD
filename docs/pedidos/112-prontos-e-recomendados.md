@@ -496,6 +496,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.426 (qa-engineer): QA do K548-1.
 - E1.427 (tech-lead): revalidação do review do K-569 pela ADR 0037.
 - E1.428 (qa-engineer): revalidação do QA do K-569 pela ADR 0037.
+- E1.429 (node-backend): K-548, fotografias das outras respostas fechadas.
+- E1.430 (node-backend): K-235, a coleta do Acelerato para só quando a lista natureza_prefixo (incidente ou requisição) muda sem passar pela sincronização oficial (ac.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1819,3 +1821,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:04: E1.424 (segurança do K-234 L2) aprovada em c3f52b04, sem achado: recusa antes de qualquer GET, staging e marca d agua; reconhecimento de lista segue recusado; SQL com parâmetros; nada novo de GRANT, migração ou pessoa; 66/66. Notas: varredura.ts:199 sem ordenar (vai ao L2b); até o L3, um bm:ref-sync que mude a lista para a coleta agendada: o Lote 2 só sobe à homolog junto do Lote 3, ou nenhum ref-sync de lista entra nessa janela (registrar no PR de release).
 - 2026-11-22 09:05: E1.419 (segunda revalidação do QA da F11) aprovada em c325d9c9: e2e 42/42 em 6 rodadas, vitest 17/17, 5 de 6 mutantes mortos (M6 preventScroll vira A4 recomendado, cartão). F11 verde: commit dos pareceres, MR e lote do front pedidos (fila1604).
 - 2026-11-22 09:05: E1.423 (QA do K-234 L2) reprovado em c3f52b04: A1 bloqueante (mutante M2 sobrevive: nenhum teste muda só os quadros sem a opção; falta o caso em coleta-businessmap.test.ts); A2 (.pg do SQL de chavesMudadas) e A3 (coleta reconhecida que termina parcial não grava base nova; registrar decisão ou cobrir) recomendados. 119 testes, 6 de 7 mutantes mortos. Volta única ao autor quando o review E1.422 chegar.
+- 2026-11-22 09:07: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-48.md e26c59a0f7fbfbc7cdb9e0c54a6fb76d2fac460082892a78774d70af73b926e5
+- 2026-11-22 09:07: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-49.md 51e9efd0409a0bd754332955ebf91e9e406dcca749538cb15d9312c9e92dff2b
+- 2026-11-22 09:07: dono, pelo assistente: "nao fique parado". E1.427 (revalidação do review do K-569 pela ADR) reprovada em fe6d48b9: A6 (recorte_desde deve seguir a data 2025-01-01, ADR §3), A7 (constante como string, no molde de DATA_BLOQUEIO_COM_DADO_REAL; instante por instanteDeIso), A8 (faltam os dois casos do oráculo: API sem parâmetro de data e card arquivado às 01:00Z de 01/01/2025 que não vira excluído). O erro foi do brief da E1.420, que deu o recorte_desde como instante. Volta ao node-backend depois do QA E1.428. Abertos E1.429 (K548-2, sobre a branch do K548-1) e E1.430 (natureza_prefixo da 21a, sobre a branch do Lote 3).
