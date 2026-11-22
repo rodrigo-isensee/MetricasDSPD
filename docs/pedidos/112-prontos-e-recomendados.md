@@ -290,6 +290,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.232 (node-backend): volta do K-530, testes da guarda de massa e da fronteira, quadro vazio, data-model.
 - E1.233 (qa-engineer): K-541, limites da varredura de leitores do .env fechados ou declarados.
 - E1.234 (tech-lead): review do K-541.
+- E1.235 (qa-engineer): QA do K-530 (revalidação).
+- E1.236 (tech-lead): review do K-530 (revalidação).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1111,3 +1113,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:27: K-541 commitado bac9332b (17/17, eslint e docs:check rc 0), classe T; review E1.234 lançado.
 - 2026-11-22 02:28: E1.229 (tech-lead): review do K-537 aprovado, sem bloqueante, head 3ac327a9 (outro repositório); 4 mutantes unitários mortos; o mutante sem a vaga falha no e2e a 375 e 1280 px. A1 a A3 recomendados anexados ao K-539 (mesma branch, depois do merge). Falta o QA E1.230.
 - 2026-11-22 02:29: K-546 na develop do back (MR !160, develop 8f9df70d).
+- 2026-11-21 02:30: portões lançados: E1.235 K-530 (revalidação); E1.236 K-530 (revalidação).
+- 2026-11-22 02:31: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-59.md 0b7bddbb88ee46d25151b09d4c17dd0a172fd180aa9cd5136a16dfb9e5572e05
+- 2026-11-22 02:31: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-94.md b1de1e246b4a68d3f4f3ce85556853a41447a03586cf976b7ae937deacbf1e92
+- 2026-11-22 02:31: E1.234 (tech-lead): review do K-541 aprovado; 17/17; sem falso positivo; 5 mutantes mortos; limites conferidos contra o código. A1 e A2 viram K-552. K-541 para a fila do back (fila1475). K-530 volta commitada 0c056d75; revalidações E1.235 (QA) e E1.236 (review) lançadas. K-545 commitado 5004ac34 (classe N), push pedido (fila1474).
