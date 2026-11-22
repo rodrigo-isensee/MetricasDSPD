@@ -352,6 +352,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.281 (react-frontend): K-533 F11, foco no título da seção pelo Ir para.
 - E1.282 (ux-designer): K-564, especificação 110 com o escopo da F11.
 - E1.283 (react-frontend): K-565, busca pendente do filtro sem relógio de parede.
+- E1.284 (react-frontend): K-565 no front, a mesma correção.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1292,3 +1293,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:14: K-418 commitado 39fc7ca4 sobre o K-492 efb699a8 (local; fila1513).
 - 2026-11-22 05:15: reinstalação offline do checkout principal do front rc 0, mas web/node_modules segue com contratos 0.1.0 (fila1512); não afeta o lote (worktree própria com o lockfile). Os agentes do front devem linkar para uma worktree do front com a 0.5.0 (ex.: front-k543), não para o principal.
 - 2026-11-22 05:18: dono, pelo assistente, de novo: "nao fique parado". Sem item novo que não dependa do GitDev ou do dono: as fatias seguintes do front (F4, F12, F14) dependem da F3 na develop; K-510 depende da F3 (mesmos arquivos) e de pergunta ao dono; K-539, K-549 e as P-K530 dependem de resposta do dono (perguntas de manhã, uma por vez); K-146 e K-405 precisam de rede ou do runner. K-075 volta a Entrada como guarda-chuva do K-533. Depois do K-565 no back, a mesma correção no front (mesmo agente, em seguida).
+- 2026-11-22 05:20: E1.283 (K-565, react-frontend) feita sem commit: a busca pendente vale até a navegação (sai quando a renderizada a alcança, muda a rota ou chega URL nunca registrada), com rede de segurança de 20 leituras sem avanço; teste K-565 com relógio falso avançando 60 s sem render; 8/8 no arquivo, 395 na pasta de filtros e operacional; IF-I05 3/3 a 6x e a 24x. Falta a prova do vermelho antes do verde (o autor não rodou o teste contra o código antigo): pendência para o QA. FiltroMulti.tsx:339 ainda usa VALIDADE_MS de 3 s: vira K-566. Commit pedido (fila1515). E1.284 aberta: a mesma correção no front (worktree front-k565).
+- 2026-11-22 05:20: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-40.md 9b5db80a37bb09697a614eba9ea5766c226456a93f36787a79186989c018c251
