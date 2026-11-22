@@ -29,7 +29,7 @@ Mesma barra e mesmo comportamento dos painéis: estado na URL, chips de filtros 
 - Cada cartão declara os filtros que o afetam (`aplicaveis`); o rodapé mostra "não afetam" onde for o caso. Hoje só o mapa de calor ignora quase todos (apenas Pessoa): fica explícito no chip, não só na especificação.
 - Período: a especificação usa "Ano-mês". Proposta: trocar por `FiltroPeriodo` do painel (padrão 12 semanas e meses fechados), com seleção de meses como atalho. Hipótese (ver P-3).
 - Ordem dos filtros: período, pessoa, projeto, tipo, subgrupo, subtarefa, qualidade (do mais usado ao mais fino). Hipótese.
-- Alvo de toque ≥ 44px em 375, rótulo visível em cada filtro, no mobile a barra recolhe num botão "Filtros (n)".
+- Alvo de toque conforme a regra única de `docs/ux/design-system.md` 1.4 (MOB-CA-1 e MOB-CA-2: 44px com ponteiro de toque), rótulo visível em cada filtro, no mobile a barra recolhe num botão "Filtros (n)".
 
 ### 1.3 Estados (todos os cartões)
 - Carregando: esqueleto com altura reservada, sem salto de layout.
@@ -43,7 +43,7 @@ Mesma barra e mesmo comportamento dos painéis: estado na URL, chips de filtros 
 - Mapa de calor: não depende só de cor (o valor em horas aparece na célula ou em dica focável, e a tabela alternativa por "Ver como tabela" entrega o mesmo dado); contraste mínimo 3:1 entre faixas e do texto da célula 4.5:1; navegação por teclado entre células (setas) e leitura "Pessoa A, 12/08, 6,5 horas".
 - Mapa de 60 dias de largura em 375px: rolagem horizontal só dentro do bloco, cabeçalho de linha (pessoa) e coluna de total fixos; nunca rolagem na página.
 - Gráficos de barras: tabela alternativa, rótulos diretos, sem legenda só por cor, padrão ou texto além da cor.
-- Foco visível, ordem lógica, `prefers-reduced-motion` respeitado, alvos ≥ 24px (44px em 375).
+- Foco visível, ordem lógica, `prefers-reduced-motion` respeitado, alvos conforme a regra única de `docs/ux/design-system.md` 1.4 (MOB-CA-1 e MOB-CA-2: 24px sem ponteiro de toque, 44px com).
 - Flags de qualidade (Sem comentário, Genérico etc.) como texto e ícone, nunca só cor.
 
 ## 2. Melhorias e correções de interface à especificação

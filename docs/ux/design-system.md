@@ -47,7 +47,7 @@ Família `--font-sans`: Inter, com fallback para fontes do sistema (ui-sans-seri
 - Raios: 4 (selo de código, status), 6 (botão, nota, aviso), 8 (cartão, faixa), 12 (folha mobile), 9999 (chip).
 - Sombras: só em camadas flutuantes (popover `shadow-lg`, folha `shadow-xl`). Cartões não têm sombra: borda 1 px `--borda`.
 - Foco: `outline 2px solid var(--acento)`, offset 2 px, ambos os temas.
-- **Alvo de toque (regra única; os pareceres citam esta linha):** 24×24 px sem ponteiro de toque (MOB-CA-2); 44×44 px quando o aparelho tem ponteiro de toque, `any-pointer: coarse`, em qualquer largura de 320 a 1366 (MOB-CA-1); campos `input`, `select` e `textarea` com fonte de 16 px no toque (MOB-CA-3). A largura da janela não decide o alvo. Classe `.alvo`; fonte normativa: `docs/ux/compatibilidade-mobile-tablet/02-propostas.md`.
+- **Alvo de toque (regra única; os pareceres citam esta linha):** 24×24 px sem ponteiro de toque (MOB-CA-2); 44×44 px quando o aparelho tem ponteiro de toque, `any-pointer: coarse`, em qualquer largura de 320 a 1366 (MOB-CA-1); campos `input`, `select` e `textarea` com fonte de 16 px no toque (MOB-CA-3). A largura da janela não decide o alvo. Isenção: o link dentro de frase (WCAG 2.5.8, exceção "em linha") fica fora dos 44×44 px, mantidos o sublinhado e o foco visível; o critério para distinguir está na ressalva K-443 de `docs/ux/compatibilidade-mobile-tablet/02-propostas.md` (MOB-CA-1, seção 8). Classe `.alvo`; fonte normativa: `docs/ux/compatibilidade-mobile-tablet/02-propostas.md`.
 - Breakpoints: 640, 768 (filtros sticky e folha), 1024, 1280.
 - Movimento: esqueleto com brilho 1,6 s; `prefers-reduced-motion` zera animações e transições.
 - Altura do cabeçalho `--h-cabecalho` 56 px; `--h-filtros` medido em execução.
