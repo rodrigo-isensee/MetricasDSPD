@@ -400,6 +400,7 @@ DECISÃO DO DONO (2026-11-22 05:58): "3a (K-549, P2 do O26: a contagem de passag
 DECISÃO DO DONO (2026-11-22 06:02): "2a (K-549, P1 do O26: contar as passagens por coleta, com nota em Como ler e critério com data)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:04): "B (para todos os cards, considerar dados a partir de 01/01/2026: regra geral para todas as métricas e cartões, não só o O26)" · atributos: confere=mede; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:08): "4a (K-549, P3 do O26: não ler o card inteiro; conferir na base a data real em que os responsáveis começaram a ser guardados; o que ficar antes dela aparece como sem dado)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:09): "5a (P-K530-2: card marcado como excluído que reaparece no BusinessMap volta a contar, com versão nova na base, sem apagar o histórico)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1415,3 +1416,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:07: antes dew 09/11 voce olha pelo historico do card as trocas.
 - 2026-11-22 06:07: fila de lotes parada desde 05:24 por falta de janela (carga oscilando em 4 com os portões); o Jarvis segura os agentes de teste por 30 min (fila1531). F11 e F6b com os commits das voltas; só os links de node_modules sobram; push autorizado.
 - 2026-11-22 06:08: K-564 mesclado (MR !167, develop 6febeb6f). Lote do front do K-543 começou. PERGUNTA AO DONO (P-K530-2, varredura do BusinessMap): 5a) [recomendada] [reversível] card marcado como excluído que reaparece no BusinessMap volta a contar, com uma versão nova na base (sem apagar o histórico); 5b) [reversível] fica excluído até alguém liberar à mão; 5c) decidam vocês (segue 5a).
+- 2026-11-22 06:09: PERGUNTA AO DONO (P-K530-3): 6a) [recomendada] [reversível] card movido para um quadro fora da lista configurada não vira excluído: ganha a marca fora do recorte e sai das métricas, e volta se o quadro entrar na lista; 6b) [reversível] vira excluído como hoje; 6c) decidam vocês (segue 6a).
