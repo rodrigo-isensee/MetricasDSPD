@@ -851,3 +851,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:32: portões lançados: E1.168 K-520 e K-521.
 - 2026-11-21 22:33: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-73.md 079ff84cab51dda4b8c1551ba4589082cf3894564cf11870fe00c2d759e67dcd
 - 2026-11-21 22:34: K-508 caiu no pronto da integração pela quarta vez, sempre por tempo esgotado em testes que sobem entradas como processo filho, com a carga subindo durante o lote (agentes rodando ao mesmo tempo). E1.169 (node-backend) mede se o K-508 deixa a subida mais lenta; depois o lote roda numa janela sem agentes.
+- 2026-11-21 22:34: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-23.md f6b5bddd44e6969f5e2b666cff9720e400b6b256a6fa0f1ceed74423493503c3
