@@ -295,6 +295,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.237 (ux-designer): revisão de UX do K-537 (revalidação de UX).
 - E1.238 (node-backend): volta 2 do K-530, data-model sobre stg_card_presenca, quadro só com arquivados, saída do parcial no runbook.
 - E1.239 (react-frontend): volta do K-537, selo Atualizando sobreposto à borda do cartão, sem vaga.
+- E1.240 (tech-lead): review do K-513.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1128,3 +1129,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:35: E1.236 (tech-lead): revalidação do review do K-530 reprovada por um bloqueante de documentação (A6: data-model.md:78 diz que stg_card_presenca não existe, mas a migração 0004 a cria); A2 e A1 resolvidos; mutante de :217 vive (A8); A7 runbook. Volta 2 de 3, E1.238, ao node-backend. O review viu varredura.ts:217 com false && na árvore durante a leitura: mutante do QA aplicado na worktree compartilhada; o brief da volta exige cópia por git archive.
 - 2026-11-22 02:36: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-33.md 086d8d71345ebd417dceee427badf302807d45537b224a536aca30c4472dec6b
 - 2026-11-22 02:36: E1.237 (ux-designer): a vaga fixa sai; decisão nova: o selo flutua sobre a borda superior do cartão, fora do fluxo (sem custo de espaço e sem salto em nenhuma largura); não é do dono. Volta única E1.239 ao react-frontend, com os achados do QA.
+- 2026-11-21 02:37: portões lançados: E1.240 K-513.
+- 2026-11-22 02:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-95.md 9fa05e5076c9e50706357b7219eb0f54c1507ab4da3ca295ec57dea663b3bb34
+- 2026-11-22 02:38: K-513 commitado 77e43f36 (1681 testes, cobertura 100%), classe T; review E1.240 lançado. K-545 enviado 5004ac34; portões depois do lote do K-541, que começou. E1.238 (volta 2 do K-530) feita sem commit: data-model e businessmap-api-configuracao corrigidos sobre stg_card_presenca, teste do quadro só com arquivados (mutante de :217 morto), runbook com a saída do parcial. Commit pedido (fila1476).
