@@ -568,6 +568,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.498 (qa-engineer): QA do K-572 no front.
 - E1.499 (ux-designer): revisão de UX do K-572 no front.
 - E1.500 (node-backend): K-563, o O17 (packages/metricas/src/acelerato/o17.
+- E1.501 (ux-designer): K-574, alinhar a documentação de UX à regra vigente do alvo de toque, MOB-CA-1 e MOB-CA-2 (docs/ux/compatibilidade-mobile-tablet/02-propostas.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2064,3 +2065,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:01: carimbo do K-572 no back (d0023143, fila1633 e fila1634). Portões do K-572 lançados sobre 2bb68135 (outro repositório): E1.497 review, E1.498 QA, E1.499 UX (o texto da Visão geral mudou).
 - 2026-11-22 11:00: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-64.md 66a7047a96f3c2cf50eb8457559d0bc109c096a03c1b1c3a9dfab003d5307da1
 - 2026-11-22 11:01: decisão 32a gravada; K-563 (parte do servidor) aberto: E1.500 (node-backend) na worktree k563-o17-sem-sistema (develop d0023143); a tela do O17 vem depois, num cartão do react-frontend. E1.496 (segurança do K-234 Lote 4) aprovada em f9dd2b3a, sem achados, 5 mutantes mortos; informativos (aviso no comando, roteiro, server.md) já no K-573, e o Apontamento e o toque incremental rodando no incremental que vira releitura (coleta-comando.ts 136 a 152) vão ao review. E1.499 (UX do K-572) aprovada: texto do segmento único segue a E1.7; B1 e B2 baixos; 44 px pelo ponteiro de toque é a regra vigente (MOB-CA-1 e 2), orientação para o K-574; parecer gravado na worktree front-k572 (docs/ux/112-k572-revisao.md); sem Bash, o forge-check docs fica para o commit. Melhoria vista (segurança): o hook barra D=mktemp -d seguido de uso no mesmo comando, que o brief pede; vai à fábrica.
+- 2026-11-22 11:04: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-36.md e29fb6148c817f8bf950d308575afcc33c09f624c69da1cee0a9012b886bb8d1
+- 2026-11-22 11:05: dono, pelo assistente: "nao fique parado". K-574 aberto: E1.501 (ux-designer) na worktree k574-alvo-toque (develop d0023143). Em curso: E1.494 e E1.495 (review e QA do K-234 Lote 4), E1.497 e E1.498 (review e QA do K-572), E1.500 (K-563 no servidor). Esperando a develop: K-573 (depois do Lote 4), K-567 e K-568 (depois do K-569), K-562 (depois do K-515).
