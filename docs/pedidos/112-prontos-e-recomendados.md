@@ -571,6 +571,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.501 (ux-designer): K-574, alinhar a documentação de UX à regra vigente do alvo de toque, MOB-CA-1 e MOB-CA-2 (docs/ux/compatibilidade-mobile-tablet/02-propostas.
 - E1.502 (tech-lead): review do K-574.
 - E1.503 (qa-engineer): QA do K-574.
+- E1.504 (ux-designer): K-574, a linha 115 de docs/ux/espera-invisivel-nos-paineis/especificacao.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2080,3 +2081,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:09: E1.503 (QA do K-574) aprovada no head 28f08f08 (o Revisar-sha do brief saiu fec623bb, um merge da develop; ERRO-JARVIS: conferir o Revisar-sha do brief selado antes de disparar); A1 (prova de tablet com toque e da largura de 44), A2 (protótipo design-system-1280.html:67) e A3 (44 em 375 em 059, 063 e revisao-geral-usabilidade/02-propostas) recomendados viram cartão depois do review E1.502.
 - 2026-11-22 11:09: E1.498 (QA do K-572) aprovada em 2bb68135 (outro repositório): 34 vitest, 13 de 13 e2e, mutantes M1 a M3 mortos; A1 (SIS-ROB-03 aceita 6 ou mais destinos) e A2 (EST-02 aceita qualquer contagem) recomendados viram cartão depois do merge. Falta o review E1.497.
 - 2026-11-22 11:09: E1.500 (K-563 no servidor) feita: semSistema opcional no contrato do O17 e no cálculo, no molde do S12 (soma de porSistema mais semSistema = base); sem rota nova (rota genérica); openapi e metricas.md atualizados; 16 testes, tsc rc 0, 5 mutantes mortos; carga acima de 4 em parte das rodadas. Versão 0.7.0 dos pacotes sugerida, a decidir pelo tech-lead depois dos portões. Commit e push pedidos (fila1637).
+- 2026-11-22 11:10: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-37.md 7c5dac823bfead56ad012195791d36acccb683c325e42ff1b14c6900bd4cb200
+- 2026-11-22 11:11: E1.502 (review do K-574) reprovada em 28f08f08 por A1 (linha 115 descrevia teste que o e2e não faz); A2 (isenção do link em frase) e A3 (web/ do back ainda por largura: alinhar ou retirar pela ADR 0034, com o arquiteto) recomendados viram cartão. Volta E1.504 (ux-designer, instância nova: sem a retomada de instância nesta sessão) feita: linha 115 descreve o e2e de hoje (toque só abaixo de 768 px, só altura). Commit pedido (fila1639); revalidação do review depois. K-563: o prettier reescreveria metricas.md e openapi.json inteiros (fora do padrão na base); commit sem prettier neles (fila1638).
