@@ -345,6 +345,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.274 (ux-designer): K-501, especificação de como Chamados por sistema mostra os chamados sem sistema.
 - E1.275 (react-frontend): K-533, fatia F3 no front, nome antes do código em alertas, faixas, popover e preferências.
 - E1.276 (tech-lead): K-492, e2e/ no format:check e formatação só de estilo.
+- E1.277 (react-frontend): K-533, fatia F6b no front, busca no catálogo da Ajuda e cartões no celular.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1258,3 +1259,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:41: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-107.md eab72c726678d969df42cb1af7155e18fa9b857919163b4b883a7a1dfecc1884
 - 2026-11-22 04:45: E1.276 (K-492, tech-lead): e2e/ entra no format e no format:check (o CI já roda o format:check; a deriva foi de 50 para 56 arquivos); 56 arquivos formatados em 2 passadas; prova de só estilo por AST igual (typescript-estree, 56 iguais, 0 diferentes; só EmptyStatement descartado em intensivo-filtros.spec.ts:896 e :901); controle negativo acusou; eslint do e2e rc 0. Commit pedido em dois (fila1507). E4.106 (K-464) lançado depois da branch livre. Melhoria vista: hook barra D=$(mktemp -d) como destino; soma ao K-558.
 - 2026-11-22 04:46: K-492 commitado f2897d57 (package.json) e efb699a8 (56 arquivos de e2e/), locais; push quando o GitDev voltar (fila1507).
+- 2026-11-22 04:50: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-37.md 95331b038639dde543d56d28da13dc6803c43ae13eb3583cbc3d404ad224855f
+- 2026-11-22 04:50: dono, pelo assistente, de novo: "nao fique parado". Aberta a F6b do K-533 (E1.277, react-frontend, worktree front-f6b de gitlab-front/develop 84a4fcc, outro repositório): busca no catálogo da Ajuda e cartões no celular; a F6 não divide arquivo com nenhuma fatia.
