@@ -292,6 +292,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.234 (tech-lead): review do K-541.
 - E1.235 (qa-engineer): QA do K-530 (revalidação).
 - E1.236 (tech-lead): review do K-530 (revalidação).
+- E1.237 (ux-designer): revisão de UX do K-537 (revalidação de UX).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1118,3 +1119,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:31: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-94.md b1de1e246b4a68d3f4f3ce85556853a41447a03586cf976b7ae937deacbf1e92
 - 2026-11-22 02:31: E1.234 (tech-lead): review do K-541 aprovado; 17/17; sem falso positivo; 5 mutantes mortos; limites conferidos contra o código. A1 e A2 viram K-552. K-541 para a fila do back (fila1475). K-530 volta commitada 0c056d75; revalidações E1.235 (QA) e E1.236 (review) lançadas. K-545 commitado 5004ac34 (classe N), push pedido (fila1474).
 - 2026-11-22 02:32: E1.235 (qa-engineer): revalidação do QA do K-530 aprovada, head 0c056d75; A1 e A2 fechados (mutantes mortos), quadro vazio conferido pelo comportamento, 20/20. Falta a revalidação do review E1.236.
+- 2026-11-21 02:34: portões lançados: E1.237 K-537 (revalidação de UX).
+- 2026-11-22 02:35: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-20.md 4cad4e3ba329593d6bd392b786993fbca7b3eb1fa7afaaf8bb479988314a019c
+- 2026-11-22 02:35: K-548 na develop do back (MR !161, develop c4ca3e0b). E1.230 (qa-engineer): QA do K-537 aprovado com um bug baixo K537-1: a vaga fixa cria linha extra de botões, 32 px permanentes, em 9 cartões a 1280 px e 1 por painel a 375 px; 7/7 no e2e; axe zero; 4 de 6 mutantes mortos (A1 recolhido e A2 min-w sem teste). Como a UX aceitou supondo folga no desktop, a decisão volta à UX com a medida (E1.237) antes do merge.
