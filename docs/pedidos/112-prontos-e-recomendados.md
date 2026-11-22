@@ -392,6 +392,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.321 (software-architect): K-548, ADR que revisa a 0007 e corte da S3 e da S1.
 - E1.322 (software-architect): K-549 F0, revisão 9 da ADR 0020 com as respostas do dono.
 - E1.323 (qa-engineer): K-549 T0, roteiro da consulta do início real dos responsáveis.
+- E1.324 (software-architect): inventário do corte refeito para 01/01/2025 e desenho da carga do passado do BusinessMap.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -410,6 +411,7 @@ DECISÃO DO DONO (2026-11-22 06:10): "7a (P-K530-1: a reconciliação conta arqu
 DECISÃO DO DONO (2026-11-22 06:12): "8a (corte P1: vale a data do evento que a métrica conta; entrega para tempo e vazão, criação para chegada, abertura para chamados, estado de hoje para retratos)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:14): "9A (corte P2: quando a janela de 12 semanas não cabe inteira depois de 01/01/2026, a estatística não sai; contagens e séries aparecem com a marca dados desde 01/01/2026; 12m e período personalizado começam no máximo em 01/01/2026; E1 sem comparação anual até 25/03/2027)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:15): "eu mudei quero tudo desde 01/2025 01/01/2025 (troca a decisão B: o corte geral de dados passa de 01/01/2026 para 01/01/2025; vale para as decisões 7a, 8a e 9a)" · atributos: confere=mede; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:16): "sim (fazer a carga do passado do BusinessMap de janeiro a outubro de 2025, só leitura, rodada pelo dono ou pelo devops na máquina da coleta)" · atributos: confere=mede; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1434,3 +1436,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-29.md f9a335a56c0432aff4909e5dfae5179035b995f6d00037bc9451322d6485c808
 - 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-30.md 3b7edac736d4b2bccb3765b944fd2c50334f63c8770177a03a82b1a77b7be67e
 - 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-80.md 9f5f607f8fe1003b5c8efe88ef28b8ede28710f5212fa2838fcbd4257345a004
+- 2026-11-22 06:16: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-31.md 7b575a22d08c83b577b6e458eeb6315b0b96e55249628740667e2294576bd27e
