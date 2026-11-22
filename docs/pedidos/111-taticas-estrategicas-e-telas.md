@@ -206,6 +206,7 @@
 - E4.101 (react-frontend): K-524, CartaoDistribuicao com a alturaCompleta do K-465.
 - E4.102 (tech-lead): review do K-524.
 - E4.104 (react-frontend): K-542, alturaAutomatica sem uso removida.
+- E4.105 (tech-lead): review do K-542.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -734,3 +735,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-22 00:50: K-524 na develop do front (MR !98, develop 9f9d1a1f).
 - 2026-11-22 03:46: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-45.md e31199a938e74cd28372c760cdd9c0c85ac48928b5f5bae4cb592c8b618aca8e
 - 2026-11-22 03:52: E4.104 (K-542) relatório do react-frontend-45: alturaAutomatica removida de agruparMaiores.ts e do teste; sem uso restante; vitest 372/372, cobertura 100% no arquivo, tsc -b limpo. ESLint não pega o .test.ts (padrão da config); fica para o lote.
+- 2026-11-22 04:08: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-53.md 78a1341e5342312b860b79c95fc7d54f8fb89b5ea5501ab9aff850fa9f8ab81d
+- 2026-11-22 04:09: K-542 commitado 97516410 (outro repositório, fila1493), classe T; review E4.105 (tech-lead-53) lançado.

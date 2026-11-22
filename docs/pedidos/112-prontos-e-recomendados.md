@@ -327,6 +327,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.141 (tech-lead): review do K-498.
 - E1.138 (tech-lead): review do K-461.
 - E1.139 (qa-engineer): QA do K-461.
+- E1.259 (tech-lead): review do K-544.
+- E1.260 (qa-engineer): QA do K-544.
+- E1.261 (tech-lead): review do K-551.
+- E1.262 (security-engineer): segurança do K-551.
+- E1.263 (qa-engineer): QA do K-551.
+- E1.264 (tech-lead): review do K-543.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1196,6 +1202,15 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-102.md ae22476730856e072c36801a4acb4b8e6956accb13700de9013788ccdcd7fe66
 - 2026-11-22 04:01: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-62.md 1da7a0a618f02ff1d7891f7edf31755eda5c88bdc35c22dd2751abf4b414a591
 - 2026-11-22 04:01: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-15.md b4e292427148134808f8d7894ea5a0ad5ba20ce9429a5ac11936e4a72460e5ba
-- 2026-11-22 04:02: K-530 volta 3 commitada d03f9f17 (fila1495, só server/tests/varredura-businessmap.test.ts). entrega --etapa codigo: não cumpriu só pelo changelog.d/feat-112-k530-varredura-reconciliacao.md fora do escopo do brief (vem do 4164ffbd); os portões dizem se é o fragmento esperado. parecer delta: review, QA e segurança com revalida: sim (a segurança não via o código desde 4164ffbd). Briefs selados: E1.256 review (tech-lead-102), E1.257 QA (qa-engineer-62), E1.258 segurança (security-engineer-15). Segurança lançada (estática); review e QA esperam o lote do K-517.
-- 2026-11-22 04:02: lote do back do K-517 caiu por carga (load 18,58; timeouts em backup-script, fronteira-eslint e gerador-sql-recusa, que ele não toca; fila1487); o assistente relança sozinho na janela quieta, e o lote do front do K-537 também. K-544 commitado 072e4795 e K-543 commitado 2af66ceb (fila1492): portões a preparar.
-- 2026-11-22 04:10: E1.258 (security-engineer): revalidação da segurança do K-530 aprovada, head d03f9f17, sem achados; só varredura.ts:215-223 mudou no código (quadro_vazio endurece a escrita); só GET com três campos, sem UPDATE nem DELETE, grants iguais; changelog.d/feat-112-k530-varredura-reconciliacao.md é o fragmento esperado e segue. Parecer na worktree sem commit. Melhoria vista (dado para a retro): o brief citou o parecer como de 4164ffbd e o commit dele era b54229f0; o gerador de brief poderia tirar o sha do commit: do parecer. Faltam E1.256 (review) e E1.257 (QA), depois do lote do K-517.
+- 2026-11-22 04:01: K-530 volta 3 commitada d03f9f17 (fila1495, só server/tests/varredura-businessmap.test.ts). entrega --etapa codigo: não cumpriu só pelo changelog.d/feat-112-k530-varredura-reconciliacao.md fora do escopo do brief (vem do 4164ffbd); os portões dizem se é o fragmento esperado. parecer delta: review, QA e segurança com revalida: sim (a segurança não via o código desde 4164ffbd). Briefs selados: E1.256 review (tech-lead-102), E1.257 QA (qa-engineer-62), E1.258 segurança (security-engineer-15). Segurança lançada (estática); review e QA esperam o lote do K-517.
+- 2026-11-22 04:01: lote do back do K-517 caiu por carga (load 18,58; timeouts em backup-script, fronteira-eslint e gerador-sql-recusa, que ele não toca; fila1487); o assistente relança sozinho na janela quieta, e o lote do front do K-537 também. K-544 commitado 072e4795 e K-543 commitado 2af66ceb (fila1492): portões a preparar.
+- 2026-11-22 04:02: E1.258 (security-engineer): revalidação da segurança do K-530 aprovada, head d03f9f17, sem achados; só varredura.ts:215-223 mudou no código (quadro_vazio endurece a escrita); só GET com três campos, sem UPDATE nem DELETE, grants iguais; changelog.d/feat-112-k530-varredura-reconciliacao.md é o fragmento esperado e segue. Parecer na worktree sem commit. Melhoria vista (dado para a retro): o brief citou o parecer como de 4164ffbd e o commit dele era b54229f0; o gerador de brief poderia tirar o sha do commit: do parecer. Faltam E1.256 (review) e E1.257 (QA), depois do lote do K-517.
+- 2026-11-22 04:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-103.md 2c8edd6844d388f2dd52a5f8124d9cb848215bd57060e04bdcb210c68d6587db
+- 2026-11-22 04:07: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-63.md 896466354a0ee20990fe242539d41cfe0e98afa0dfb7c1aef9cf57728ed862db
+- 2026-11-22 04:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-104.md d3224197e0c16287a9c026601c90f7083ab9b1c60b37c2cbbbe022c9428bd2d9
+- 2026-11-22 04:08: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-16.md 21873618844f21fadc2a4c353b40cae235d8e36dd21185b95097efee12980b16
+- 2026-11-22 04:08: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-64.md fc435632c57b1e38b218012656dcb929d7421b7182431c758b0dbb9026ce0240
+- 2026-11-22 04:08: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-105.md 999457db7ba2c0e089f54e7d6c9cdb4854f80111db05e8376043ce59bb7938f8
+- 2026-11-22 04:08: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-102.md 14cbc7a54df8e615ac3c0203cc2f8409c759e884b8f328c2b09d27fc16441b7a
+- 2026-11-22 04:08: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-62.md 0a9fc5a5b8df0592158ef1171a8ae779c75e51e10ec1ee93099f7e11daed1513
+- 2026-11-22 04:09: dono, pelo assistente: "nao fique parado. Continue a fila de trabalho agora." Portões lançados juntos, com teste só abaixo de carga 4: E1.256 review e E1.257 QA do K-530 (d03f9f17); K-544 classe N, E1.259 review e E1.260 QA (072e4795); K-551 classe C, E1.261 review, E1.262 segurança e E1.263 QA (bfbc7188); K-543 classe T no front, E1.264 review (2af66ceb, outro repositório); K-542 classe T no front, E4.105 review no pedido 111.
