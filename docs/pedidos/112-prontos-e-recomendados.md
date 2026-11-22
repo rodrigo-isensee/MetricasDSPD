@@ -245,6 +245,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.187 (qa-engineer): QA do K-534 (revalidação).
 - E1.188 (devops-engineer): volta 2 do K-534, último leitor do .env no ref-sync-tudo e teste que varre os filhos dos *.pg.test.ts.
 - E1.189 (react-frontend): volta do lote do front K-516/K-458/K-518, gravações do Restaurar e do Desfazer juntas.
+- E1.190 (tech-lead): review do K-523.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -932,3 +933,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:23: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-28.md a8dc780123fda1324458e691857a98fb2086213667a6d601a0486f1f25ebb3cd
 - 2026-11-21 23:23: E1.171 (qa-engineer): QA do lote do front aprovado, 0 bugs; vitest 362/362, e2e 24/24, teclado no navegador, 11 mutantes mortos. Volta única E1.189 ao react-frontend com o A1 do review (brief react-frontend-28), lançada depois do lote do back em curso. K-465 na develop do front (MR !96, develop 04a628e3). Lote do back K-446/K-504, K-460, K-461 começou.
 - 2026-11-21 23:26: Lote do back K-446/K-504, K-460, K-461 reprovado só no prettier (s12-sem-sistema.test.ts, O17.md, S12.md): correção de formatação pedida (fila1418). E1.188 (volta 2 do K-534) feita sem commit: NODE_OPTIONS com o stub no ref-sync-tudo.pg.test.ts; varredura dos 66 *.pg.test.ts acha só dois leitores, ambos fechados; varredura-env.test.ts sem banco trava a regressão; praticas.md:67 com a lista. Commit pedido (fila1419). E1.189 (volta do lote do front) lançada.
+- 2026-11-21 23:27: portões lançados: E1.190 K-523.
+- 2026-11-21 23:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-79.md 1963394b065cf4e07c98b5bc0f81fff8c78c09949ffb9f34e5ebcfc61c11cf7a
