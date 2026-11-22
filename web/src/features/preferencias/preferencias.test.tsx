@@ -839,17 +839,19 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     const u = userEvent.setup()
     guardar({ operacional: ['o3'] })
     const { unmount } = renderizarApp('/preferencias')
-    const mostrar = await screen.findByRole('radio', { name: 'Mostrar' })
+    const mostrar = await screen.findByRole('radio', { name: 'Mostrar marcadores (padrão)' })
     expect(mostrar).toBeChecked()
-    await u.click(screen.getByRole('radio', { name: 'Esconder' }))
-    expect(screen.getByRole('radio', { name: 'Esconder' })).toBeChecked()
+    await u.click(screen.getByRole('radio', { name: 'Esconder marcadores' }))
+    expect(screen.getByRole('radio', { name: 'Esconder marcadores' })).toBeChecked()
     expect(window.localStorage.getItem('metricas-dspd:marcadores-ocultas:v1')).toBe('esconder')
     // A escolha não mexe nas métricas ocultas do perfil.
     expect(guardado().paineis.operacional?.ocultar).toEqual(['o3'])
     unmount()
 
     renderizarApp('/operacional?cadencia=semanal')
-    expect(await screen.findByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
+    expect(await screen.findByTestId('faixa-ocultas')).toHaveTextContent(
+      '1 métrica oculta: Tempo de ciclo (O3)',
+    )
     expect(screen.queryByTestId('marcador-oculta-O3')).not.toBeInTheDocument()
     expect(screen.queryByTestId('metrica-O3')).not.toBeInTheDocument()
     // A faixa continua sendo o caminho de volta.
@@ -869,12 +871,24 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
       'Use a faixa de métricas ocultas no topo do painel para voltar.',
     )
-    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
+    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent(
+      '1 métrica oculta: Tempo de ciclo (O3)',
+    )
   })
 
-  it('valor guardado desconhecido ou falha de gravação: mostra e avisa', async () => {
-    const u = userEvent.setup()
+  it('valor guardado desconhecido: a tela lê e mostra "Mostrar marcadores" marcado, com o marcador no painel', async () => {
     window.localStorage.setItem('metricas-dspd:marcadores-ocultas:v1', 'lixo')
+    guardar({ operacional: ['o3'] })
+    const { unmount } = renderizarApp('/preferencias')
+    expect(await screen.findByRole('radio', { name: 'Mostrar marcadores (padrão)' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Esconder marcadores' })).not.toBeChecked()
+    unmount()
+    renderizarApp('/operacional?cadencia=semanal')
+    expect(await screen.findByTestId('marcador-oculta-O3')).toBeInTheDocument()
+  })
+
+  it('falha de gravação: a escolha fica na tela e avisa', async () => {
+    const u = userEvent.setup()
     guardar({ operacional: ['o3'] })
     const f: FontePreferencias = {
       origem: 'navegador',
@@ -884,9 +898,74 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
       salvarMarcadores: () => Promise.reject(new Error('cota')),
     }
     renderizarApp('/preferencias', fonteDeTeste, f)
-    await u.click(await screen.findByRole('radio', { name: 'Esconder' }))
+    await u.click(await screen.findByRole('radio', { name: 'Esconder marcadores' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível salvar')
-    expect(screen.getByRole('radio', { name: 'Esconder' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Esconder marcadores' })).toBeChecked()
+  })
+
+  it('A1 e A2 da UX: o item vem antes dos grupos de painel, com legend menor, e rotula o objeto nos radios', async () => {
+    renderizarApp('/preferencias')
+    const item = await screen.findByTestId('opcao-marcadores-ocultas')
+    const primeiroGrupo = screen.getByTestId('grupo-operacional')
+    expect(
+      item.compareDocumentPosition(primeiroGrupo) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(within(item).getByText('Marcadores de métricas ocultas')).toHaveClass('text-base')
+    expect(
+      within(item)
+        .getAllByRole('radio')
+        .map((r) => r.closest('label')?.textContent),
+    ).toEqual(['Mostrar marcadores (padrão)', 'Esconder marcadores'])
+  })
+
+  it('A3 da review: o texto de ajuda não diz que o lugar fica vazio (a grade se refaz)', async () => {
+    renderizarApp('/preferencias')
+    const item = await screen.findByTestId('opcao-marcadores-ocultas')
+    expect(item).not.toHaveTextContent(/fica vazio/)
+    expect(item).toHaveTextContent('as outras ocupam o lugar dela')
+  })
+
+  it('A4 da UX: com marcadores escondidos a faixa traz o nome de cada métrica e diz que os marcadores estão escondidos', async () => {
+    window.localStorage.setItem('metricas-dspd:marcadores-ocultas:v1', 'esconder')
+    guardar({ operacional: ['o3', 'o9'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    expect(faixa).toHaveTextContent(
+      '2 métricas ocultas: Tempo de ciclo (O3), Os três relógios do pedido (O9)',
+    )
+    expect(faixa).toHaveTextContent('Os marcadores estão escondidos nas Preferências.')
+  })
+
+  it('A4 da UX (contraprova): com marcadores mostrados a faixa segue só com os códigos', async () => {
+    guardar({ operacional: ['o3'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    expect(faixa).toHaveTextContent('1 métrica oculta: O3')
+    expect(faixa).not.toHaveTextContent('escondidos')
+  })
+
+  it('A3 da UX: com marcadores escondidos, ocultar leva o foco ao "Mostrar todas" da faixa', async () => {
+    const u = userEvent.setup()
+    window.localStorage.setItem('metricas-dspd:marcadores-ocultas:v1', 'esconder')
+    renderizarApp('/operacional?cadencia=semanal')
+    await u.click(await screen.findByRole('button', { name: 'Ocultar esta métrica O3' }))
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    await waitFor(() =>
+      expect(within(faixa).getByRole('button', { name: 'Mostrar todas' })).toHaveFocus(),
+    )
+  })
+
+  it('A5 da UX: com marcadores escondidos o link direto a uma métrica oculta ainda tem onde chegar (âncora fora da grade)', async () => {
+    window.localStorage.setItem('metricas-dspd:marcadores-ocultas:v1', 'esconder')
+    guardar({ operacional: ['o3'] })
+    renderizarApp('/operacional?cadencia=semanal#o3')
+    await screen.findByTestId('faixa-ocultas')
+    const ancora = document.getElementById('o3')
+    expect(ancora).not.toBeNull()
+    expect(ancora?.tagName).toBe('SPAN')
+    expect(ancora).toHaveAttribute('aria-hidden', 'true')
+    expect(ancora).toHaveClass('sr-only')
+    expect(screen.queryByTestId('metrica-O3')).not.toBeInTheDocument()
   })
 })
 
@@ -970,5 +1049,121 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
     await u.click(botao as HTMLElement)
     const cartao = await screen.findByTestId(`metrica-${codigo}`)
     await waitFor(() => expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus())
+  })
+})
+
+describe('K-516 recomendados do K-514 (UX A1 a A4, QA A1)', () => {
+  const coarse = ['[@media(any-pointer:coarse)]:min-h-11', '[@media(any-pointer:coarse)]:min-w-11']
+
+  it('A1 e A2 da UX: o Mostrar nesta visita da faixa leva o foco ao link "Ver {código}" do mesmo item e tem alvo de 44 px com toque', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o1', 'o2', 'bloqueados'] })
+    renderizarApp('/operacional?cadencia=diaria')
+    const faixa = await screen.findByTestId('faixa-atencao')
+    await waitFor(() =>
+      expect(within(faixa).queryByTestId('faixa-atencao-carregando')).not.toBeInTheDocument(),
+    )
+    const botao = within(faixa).getAllByRole('button', { name: /^Mostrar .+ nesta visita$/ })[0]
+    expect(botao).toHaveClass(...coarse, 'alvo')
+    const codigo = /Mostrar (\S+) nesta visita/.exec(botao?.textContent ?? '')?.[1] ?? ''
+    await u.click(botao as HTMLElement)
+    const ver = await within(faixa).findByRole('link', { name: new RegExp(`Ver ${codigo}$`) })
+    await waitFor(() => expect(ver).toHaveFocus())
+    // O cartão voltou, mas o foco não saltou para o título dele.
+    expect(
+      within(screen.getByTestId(`metrica-${codigo}`)).getByRole('heading', { level: 3 }),
+    ).not.toHaveFocus()
+  })
+
+  it('A3 da UX: Mostrar nesta visita limpa o anúncio, para o mesmo "ocultar" ser lido de novo', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    await u.click(await screen.findByRole('button', { name: 'Ocultar esta métrica O3' }))
+    expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent('O3 oculta.')
+    const avisos = await screen.findByTestId('avisos-criterio-ocultas')
+    await u.click(within(avisos).getByRole('button', { name: 'Mostrar O9 nesta visita' }))
+    await screen.findByTestId('metrica-O9')
+    expect(screen.getByTestId('anuncio-preferencias')).toBeEmptyDOMElement()
+  })
+
+  it('A4 da UX: com marcadores escondidos e a seção esvaziada, o anúncio nomeia o botão da seção; com cartão na seção, a faixa', async () => {
+    const u = userEvent.setup()
+    window.localStorage.setItem('metricas-dspd:marcadores-ocultas:v1', 'esconder')
+    guardar({ operacional: ['o10'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    await screen.findByTestId('metrica-O7')
+    await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
+    expect(screen.getByTestId('anuncio-preferencias').textContent).toMatch(
+      /Use a faixa de métricas ocultas no topo do painel para voltar\.$/,
+    )
+    await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O7' }))
+    const botao = within(await screen.findByTestId('secao-oculta')).getByRole('button')
+    expect(screen.getByTestId('anuncio-preferencias').textContent).toMatch(
+      new RegExp(`Use ${botao.textContent} para voltar\\.$`),
+    )
+    expect(screen.getByTestId('anuncio-preferencias')).not.toHaveTextContent('faixa de métricas')
+  })
+
+  it('A1 da QA (CA-8 pela tela): a seção esvazia com cartão visível em outra seção e o anúncio nomeia o botão da seção, não o marcador', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o10'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    await u.click(await screen.findByRole('button', { name: 'Ocultar esta métrica O7' }))
+    expect(await screen.findByTestId('secao-oculta')).toBeInTheDocument()
+    expect(screen.getByTestId('metrica-O3')).toBeInTheDocument()
+    expect(screen.queryByTestId('marcador-oculta-O7')).not.toBeInTheDocument()
+    expect(screen.getByTestId('anuncio-preferencias').textContent).toMatch(
+      /Use Mostrar métricas da seção para voltar\.$/,
+    )
+    expect(screen.getByTestId('anuncio-preferencias')).not.toHaveTextContent('no lugar do cartão')
+  })
+})
+
+describe('K-518 Restaurar padrão também volta a mostrar os marcadores (decisão do dono de 21/11)', () => {
+  const CHAVE_MARC = 'metricas-dspd:marcadores-ocultas:v1'
+
+  it('com marcadores escondidos: a confirmação avisa, o padrão volta a Mostrar, grava e o painel desenha o marcador', async () => {
+    const u = userEvent.setup()
+    window.localStorage.setItem(CHAVE_MARC, 'esconder')
+    guardar({ operacional: ['o9'] })
+    const { unmount } = renderizarApp('/preferencias')
+    await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
+    expect(await screen.findByRole('dialog', { name: 'Restaurar o padrão?' })).toHaveTextContent(
+      'Os marcadores das métricas ocultas também voltam a ser mostrados.',
+    )
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    expect(screen.getByRole('radio', { name: 'Mostrar marcadores (padrão)' })).toBeChecked()
+    expect(window.localStorage.getItem(CHAVE_MARC)).toBe('mostrar')
+    unmount()
+    guardar({ operacional: ['o3'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    expect(await screen.findByTestId('marcador-oculta-O3')).toBeInTheDocument()
+  })
+
+  it('o Desfazer devolve também a escolha Esconder de antes', async () => {
+    const u = userEvent.setup()
+    window.localStorage.setItem(CHAVE_MARC, 'esconder')
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/preferencias')
+    await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    await u.click(await screen.findByRole('button', { name: /^Desfazer/ }))
+    expect(screen.getByRole('radio', { name: 'Esconder marcadores' })).toBeChecked()
+    expect(window.localStorage.getItem(CHAVE_MARC)).toBe('esconder')
+    expect(guardado().paineis.operacional?.ocultar).toEqual(['o9'])
+  })
+
+  it('com marcadores já mostrados: a confirmação não fala deles e nada é gravado para eles', async () => {
+    const u = userEvent.setup()
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/preferencias')
+    await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
+    expect(await screen.findByRole('dialog')).not.toHaveTextContent('marcadores')
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    expect(screen.getByRole('radio', { name: 'Mostrar marcadores (padrão)' })).toBeChecked()
+    expect(window.localStorage.getItem(CHAVE_MARC)).toBeNull()
+    await u.click(await screen.findByRole('button', { name: /^Desfazer/ }))
+    expect(window.localStorage.getItem(CHAVE_MARC)).toBeNull()
   })
 })

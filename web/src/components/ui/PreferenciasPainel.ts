@@ -26,8 +26,11 @@ export interface PreferenciasPainel {
   marcadoresVisiveis?: boolean
   /** "Ocultar esta métrica": anuncia e leva o foco ao próximo título. */
   ocultarCartao: (id: CartaoId) => void
-  /** "Mostrar O2 nesta visita" (botão que sai da tela): sem anúncio; o foco vai ao título do cartão ou ao rótulo do número. */
-  mostrar: (id: CartaoId) => void
+  /**
+   * "Mostrar O2 nesta visita" (botão que sai da tela): sem anúncio; o foco vai ao título do cartão ou ao rótulo do número.
+   * Na faixa "Pede atenção" (`'faixa'`) o botão vira o link "Ver O2" do mesmo item e o foco vai a ele, sem saltar na página (K-516).
+   */
+  mostrar: (id: CartaoId, de?: 'faixa') => void
   /** "Mostrar" do marcador: devolve o cartão e leva o foco ao título dele. */
   mostrarNoLugar: (id: CartaoId) => void
   /** Mostra várias de uma vez ('Mostrar métricas da seção'). */
