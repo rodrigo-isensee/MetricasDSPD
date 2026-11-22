@@ -419,6 +419,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.348 (node-backend): K-235, o dono decidiu 26a.
 - E1.349 (qa-engineer): roteiros C0 e C1 do corte, volta da segurança (A6, A7, A8, A9).
 - E1.350 (security-engineer): revalidação de segurança dos roteiros do corte depois da volta.
+- E1.351 (devops-engineer): rodada C0 do corte, na homologação.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1560,3 +1561,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:14: roteiros do corte commitados e enviados (bdd2ff7c parecer, 19d08a87 roteiros). E1.350 (segurança) revalida o delta.
 - 2026-11-22 07:15: lote do K-551 vermelho só pela formatação de dois pareceres; o assistente formatou (ba0293e0, push feito) e repete o lote depois do K-530 e do K-545. Lote do K-530 em curso (fila1551).
 - 2026-11-22 07:16: decisão técnica do Jarvis (fila1557): a checagem de prettier dos pareceres fica no lote; o assistente formata antes, por branch da fila do back, só os pareceres acusados, com commit de estilo conferido por word-diff; roteiro com bloco de código não é formatado.
+- 2026-11-22 07:17: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-17.md ac3a643fc265a9788d207a82d1aa4d0acc01f48df63667b1fb0d1b904f2e81af
+- 2026-11-22 07:19: E1.350 (segurança) aprovou os roteiros do corte em 19d08a87 (A6 a A9 resolvidos; A9 conferido no código). Commit do parecer e MR de docs pedidos ao assistente (fila1558). E1.351 (devops-engineer) roda a C0 na homologação, só leitura, com o papel de leitura do ambiente; resultado em docs/devops/112-corte-c0-resultado-homolog.md.
