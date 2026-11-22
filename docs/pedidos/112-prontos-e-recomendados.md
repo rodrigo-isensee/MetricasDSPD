@@ -239,6 +239,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.181 (node-backend): K-535, testes de processo filho isolados da concorrência no pronto do server.
 - E1.182 (ux-designer): K-538, revisão de UX do K-508 versionada no formato de parecer.
 - E1.183 (devops-engineer): volta do K-534, test:pg inteiro sem .env, texto verdadeiro e teste versionado.
+- E1.184 (node-backend): K-523, comentário no projetor sobre as colunas que o UPDATE do fato_vinculo regrava.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -910,3 +911,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:09: K-536 na develop do back (MR !150, develop 08d903f3). Lote do front do K-465 começou (load 4,82).
 - 2026-11-21 23:09: E1.183 (volta do K-534, devops-engineer) feita sem commit: praticas.md:67 lista o único leitor (coleta-businessmap.ts via coleta-bm-sinal.pg.test.ts) e como foi fechado; o filho carrega o stub sem-env.mjs por --import; scripts/test-pg.test.sh novo no test:trava (ok; mutantes: 8 e 3 falhas); forge-check docs rc 0 conferido por mim. Commit pedido (fila1411); depois a revalidação de review, segurança e QA pelo delta.
 - 2026-11-21 23:10: E1.170 (tech-lead): review do lote do front reprovado por um bloqueante: A1, o Restaurar e o Desfazer gravam perfil e marcadores em duas promessas que escrevem o mesmo estadoSalvar (ProvedorPreferencias.tsx:170 e :181), e o salvo de uma apaga o erro da outra; sonda S1 confirma. Vitest das pastas 318/318, 7 mutantes mortos, prazo de 180 s e test.fail aceitos. A2 anexado ao K-537. A volta única ao react-frontend sai quando o QA E1.171 voltar.
+- 2026-11-21 23:14: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-25.md 95871b84cba4cb479b80e1b52c7186498ea4aa3fd994f0cd99b514860999e8f3
+- 2026-11-21 23:14: E1.184 (K-523, node-backend) lançada na worktree k523-comentario (base 08d903f3); brief node-backend-25.
