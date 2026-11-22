@@ -557,6 +557,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.487 (tech-lead): revalidação do review do K-234 Lote 3.
 - E1.488 (qa-engineer): revalidação do QA do K-234 Lote 3.
 - E1.489 (security-engineer): revalidação de segurança do K-234 Lote 3.
+- E1.490 (react-frontend): K-572, corrigir os 9 testes de ponta a ponta que caem na develop do front sem relação com a F3 (evidência da E1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2032,3 +2033,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:41: E1.487 (revalidação do review do K-234 Lote 3) aprovada em 6dc6f765 com a condição do test:pg verde; A4 (título do caso :105) vira cartão. K-234 Lote 3 verde; commit e lote pedidos (fila1631). Worktree do Lote 4 recriada sobre o Lote 3 aprovado.
 - 2026-11-22 10:41: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-63.md 750cddf1111334c460326c6214490525b829fa0a30400369b26a565a1eac561a
 - 2026-11-22 10:42: E1.485 (node-backend, K-234 Lote 4, releitura dos cards com GET e decisão 31a) aberto sobre o Lote 3 aprovado.
+- 2026-11-22 10:43: K-234 Lote 3 commitado (0536afb8) com as revalidações aprovadas; vai ao lote depois do Lote 2 e do 2b, com o test:pg antes do merge (f1631). K-234 Lote 4 (E1.485) segue em implementação.
+- 2026-11-22 10:49: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-50.md 831f8e620c8975e53aaf03b190493ddc140aad81fc4d6f5a9f2a7da60ed1095a
+- 2026-11-22 10:50: E1.485 (K-234 Lote 4) feita na worktree k234-lote4: campo novo dispara a releitura só com GET desde o menor inicio_carga com sucesso; retomada só com releitura, mesmo domínio e mesmo início (A7); 150 testes e tsc verdes; .pg pulados sem banco (o QA roda). 126 inserções e 41 remoções em 7 arquivos. Ficou de fora, pelo limite de arquivos do brief: aviso no comando, demo-dado-real.sh, server.md, roteiro e .pg (a) a (c): cartão K-573. Commit e push pedidos (fila1632). E1.490 (react-frontend, K-572, as 9 falhas do e2e do front) aberta na worktree front-k572 (develop do front 1083f0a, outro repositório).
