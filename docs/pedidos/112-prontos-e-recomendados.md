@@ -809,3 +809,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:48: K-474 (com K-503 e K-505) na develop do back (MR !141, develop 980d2fdf); libera o K-511.
 - 2026-11-21 21:49: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-18.md e976e25b322d425ca1ea05813637b5b1a3da1cfe4d00e269a43482be1cf6c75b
 - 2026-11-21 21:49: E1.159 (K-511, arquiteto) lançada na worktree k511-citacoes2 (base 980d2fdf); brief software-architect-18 selado e976e25b.
+- 2026-11-21 21:51: E1.159 (K-511) feita sem commit: msUteisRapido citada pelo nome (calendario.ts:293-317 e :307-310) nos planos 110-k174 e 112-k174; o UPDATE do projetor (projetor.ts:356-361) descrito com as quatro colunas no plano 110 linha 157. O arquiteto não tinha Bash: forge-check docs e test -e rodados por mim (existe); docs:check e prettier no commit (fila1374). Fora do escopo vira K-522 (outras citações velhas) e K-523 (comentário da migração 0046).

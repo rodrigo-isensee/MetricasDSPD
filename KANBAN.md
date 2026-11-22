@@ -57,6 +57,8 @@
 | K-075 | Compatibilidade com celular, iPad e tablet (3 fatias, MOB-CA-1 a 27) | 010 | forge:react-frontend | 2026-10-14 | 2026-10-14 08:10 | O discovery está pronto. O usuário delegou as decisões ao time (D1 = B). Entra depois de K-074; o software-architect inclui o orçamento móvel na ADR 0003 |
 | K-520 | [docs] praticas.md:67: a proposta (a) do K-301 chama o test:pg de descartável, mas scripts/test-pg.sh:13 carrega o .env quando ele existe; alinhar o texto ou o script | 112 | forge:tech-lead | 2026-11-21 | 2026-11-21 | A1 do review E1.157 (lote L4); depois do merge do L4 |
 | K-521 | [docs] 112-branches-antigas.md:74: a ponta de github/fix/k313-k307-web tem a seção "Revalidação (E3.159)" no parecer de QA, que não está na develop; levar o texto à develop antes do descarte | 112 | forge:tech-lead | 2026-11-21 | 2026-11-21 | A2 do review E1.157 (lote L4); depois do merge do L4 |
+| K-522 | [docs] Citações velhas de calendario.ts fora do K-511: plano 110-k174-plano-calendario.md linha 21 (`:245-262`, hoje horasUteisEntre em 323-342, e `:195-196`) e plano 112-k174-docs-contratos-carga.md linhas 25 e 84 (`:245-262`); citar pelo nome da função | 112 | forge:software-architect | 2026-11-21 | 2026-11-21 | arquiteto E1.159, fora do escopo; mesmos arquivos do K-511, depois dele |
+| K-523 | [código] Comentário de server/migrations/0046_bm_fato_vinculo.ts:10 diz que só removido_em muda numa linha existente; projetor.ts:357 regrava também quadro_relacionado_id, outro_quadro e atualizado_por_coleta_id | 112 | forge:node-backend | 2026-11-21 | 2026-11-21 | arquiteto E1.159, melhoria vista |
 
 ## Empatizar e definir (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
