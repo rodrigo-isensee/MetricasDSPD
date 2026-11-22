@@ -423,6 +423,18 @@ export const VERSAO_CRITERIO_T15_TAMANHO_SPRINT: VersaoCriterio = {
 }
 
 /**
+ * Pedido 105 (O22, B8; plano do O22 versão 3, seção 5; decisões do dono de 2026-11-16 e P2/P3 de 2026-11-19): o primeiro toque passa ao dado real do BusinessMap. Data = a do
+ * PR (a do merge corrige se escorregar). O O22 segue em `NASCIDAS_DEPOIS_DO_DESCARTE_NATIVO`.
+ */
+export const VERSAO_CRITERIO_O22_PRIMEIRO_TOQUE: VersaoCriterio = {
+  id: 'criterio-2026-11-19-o22-primeira-atualizacao-com-autor',
+  data: '2026-11-19',
+  descricao:
+    "O primeiro toque passou a ser calculado com o dado real do BusinessMap: a primeira atualização do card (movimento, edição ou comentário) feita por uma conta de pessoa depois da criação. Regras automáticas rodam com contas de pessoas e contam como toque. Antes o cartão saía como 'Sem dado real'.",
+  afeta: ['O22'],
+}
+
+/**
  * Pedido 110 (plano 110-plano-taticas-estrategicas, L1, decisão D-T7): o T7 (Fluxo de frentes) e o EI_FL2 passam a ler o dado real do BusinessMap. Nenhum cálculo muda
  * (o T7 já usa só a frente); a métrica entra no mapa de origem real. Data = 2026-11-20, depois do marco zero de 19/11: marca nos gráficos.
  */
@@ -539,6 +551,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_HABILITADOR_T3,
   VERSAO_CRITERIO_T8_DADO_REAL,
   VERSAO_CRITERIO_T15_TAMANHO_SPRINT,
+  VERSAO_CRITERIO_O22_PRIMEIRO_TOQUE,
   VERSAO_CRITERIO_T7_DADO_REAL,
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
@@ -562,7 +575,7 @@ export const ORIGEM_DA_TENDENCIA: Readonly<Partial<Record<MetricaId, readonly Me
  * desenvolvimento) não geram marcação nos gráficos, nem na série nem na janela de percentis. O registro delas
  * permanece intacto (VersaoCriterio, ref_versao_criterio; nunca sobrescrever histórico) e segue aparecendo onde a
  * lista de versões é mostrada. Versões com data igual ou posterior ao marco marcam normalmente, salvo a exceção nominal
- * abaixo: a T15 (P-110-33, opção a da E2.252) nasceu no dia do marco e faz parte do marco zero, sem marcação.
+ * abaixo: a T15 (P-110-33, opção a da E2.252) e o O22 com dado real (carga do passado preenche a janela inteira com o critério novo) nasceram no dia do marco e fazem parte do marco zero, sem marcação.
  */
 export const MARCO_ZERO_CRITERIO = '2026-11-19'
 
@@ -570,7 +583,10 @@ export const MARCO_ZERO_CRITERIO = '2026-11-19'
  * Versões de critério que fazem parte do marco zero mesmo com data igual ao marco: não marcam (P-110-33). Lista nominal,
  * no padrão da NASCIDAS_DEPOIS_DO_DESCARTE_NATIVO; as demais versões seguem a regra de data (>= marco).
  */
-export const VERSOES_DO_MARCO_ZERO: readonly string[] = ['criterio-2026-11-19-t15-tamanho-sprint']
+export const VERSOES_DO_MARCO_ZERO: readonly string[] = [
+  'criterio-2026-11-19-t15-tamanho-sprint',
+  'criterio-2026-11-19-o22-primeira-atualizacao-com-autor',
+]
 
 /**
  * Mudanças de critério de cálculo (T2.6). A lista vive na configuração da base; aqui só se

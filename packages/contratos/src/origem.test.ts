@@ -19,6 +19,7 @@ import {
   MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL,
   MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL,
   MOTIVO_FONTE_REAL_NAO_DEFINIDA,
+  MOTIVO_O22_AGUARDANDO_CARGA,
   MOTIVO_O26_HISTORICO_RESPONSAVEIS,
   MOTIVO_ORIGEM_MOCK,
   MOTIVO_FLUXOS_PROC_NAO_CARREGADOS,
@@ -53,6 +54,7 @@ describe('origemDaMetrica (H-13)', () => {
         ...['O20'], // pedido 099 (lote A2)
         ...['O25'], // pedido 099 (lote A3)
         ...['O24'], // pedido 105 (E7.100): fila da prioridade Média do BusinessMap
+        ...['O22'], // pedido 105 (O22, B8; E2.355): primeiro toque real, com a nota de fora do cálculo
         ...['T1', 'T2', 'T3', 'T4', 'T6'], // T3: pedido 105 (E7.496); T1, T2, T4 e T6: pedido 105 (E7.100, P-7): separação pela prioridade nativa do BusinessMap
         ...['O21'], // pedido 099 (lote A1)
         ...['PV1'],
@@ -276,6 +278,13 @@ describe('notas do S5 e do S7 (pedido 105, D2)', () => {
     }
     expect(MOTIVO_FLUXOS_PROC_NAO_CARREGADOS.length).toBeGreaterThan(0)
     expect(MOTIVO_ESCALA_NAO_PROJETADA.length).toBeGreaterThan(0)
+  })
+})
+
+describe('O22 aguardando a carga do passado (K-545)', () => {
+  it('motivo próprio, exibido como está; o O22 continua no mapa real', () => {
+    expect(MOTIVO_O22_AGUARDANDO_CARGA.length).toBeGreaterThan(0)
+    expect(origemDaMetrica('O22')).toBe('real')
   })
 })
 

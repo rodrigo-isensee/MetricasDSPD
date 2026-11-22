@@ -98,8 +98,8 @@ function varrer(o: unknown, aoNodo: (n: Nodo, caminho: string) => void, caminho 
 }
 
 describe('QA F6 (CA do selo): origem exata por métrica e motivo', () => {
-  it('sem dado real no painel operacional são exatamente O22, O23 e O26 (O22 a O26 menos o O24 e o O25); o O14 (Origem da demanda, campo 49) é real, e as reais são as 12 da H-13 mais BLOQUEADOS, O5 e O19 (pedido 075, 6b), O20 (pedido 099, lote A2), O21 (pedido 099, lote A1), O25 (pedido 099, lote A3), O24 e T1, T2, T4 e T6 (pedido 105, E7.100), T9 (pedido 105, E7.68), O12 (pedido 099, lote C2b), O16 (pedido 099, lote C8), O17 por sistema (pedido 099, B da Q-099-7), O8 no tempo real (pedido 099, A4), S11 pela Decisão 18b (pedido 105, D6a), EI_SUST (pedido 105, E7.243), T11 pelo dim_card (pedido 105, E7.64), T3 (pedido 105, E7.496), T8 pelas sprints (pedido 105, E7.499), T15 pelas mesmas sprints (pedido 105, E7.504) T10 (pedido 105, E7.77) e PV1 (pedido 060)', () => {
-    const comp = ['O22', 'O23', 'O26'] as MetricaId[];
+  it('sem dado real no painel operacional são exatamente O23 e O26 (O22 a O26 menos o O22, real no pedido 105, E2.355, o O24 e o O25); o O14 (Origem da demanda, campo 49) é real, e as reais são as 12 da H-13 mais BLOQUEADOS, O5 e O19 (pedido 075, 6b), O20 (pedido 099, lote A2), O21 (pedido 099, lote A1), O25 (pedido 099, lote A3), O24 e T1, T2, T4 e T6 (pedido 105, E7.100), T9 (pedido 105, E7.68), O12 (pedido 099, lote C2b), O16 (pedido 099, lote C8), O17 por sistema (pedido 099, B da Q-099-7), O8 no tempo real (pedido 099, A4), S11 pela Decisão 18b (pedido 105, D6a), EI_SUST (pedido 105, E7.243), T11 pelo dim_card (pedido 105, E7.64), T3 (pedido 105, E7.496), T8 pelas sprints (pedido 105, E7.499), T15 pelas mesmas sprints (pedido 105, E7.504) T10 (pedido 105, E7.77) e PV1 (pedido 060)', () => {
+    const comp = ['O23', 'O26'] as MetricaId[];
     // Pedido 110 (E2.398): o O14 passou a real (Origem da demanda, campo 49); não há mais métrica fictícia no painel operacional.
     expect(origemDaMetrica('O14')).toBe('real');
     for (const id of comp) expect(origemDaMetrica(id), id).toBe('sem-dado');

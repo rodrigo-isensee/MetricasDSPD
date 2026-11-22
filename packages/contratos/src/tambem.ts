@@ -281,7 +281,8 @@ export const FAIXAS_PRIMEIRO_TOQUE = ['0–0,5', '0,5–1', '1–2', '2–5', '5
 /**
  * O22 Primeiro toque (D-9', CA-43): dias úteis da criação ao primeiro comentário humano. P50/P85/P95 e histograma por
  * tipo (nunca misturados), só com 20 ou mais pedidos tocados do tipo na janela (abaixo, `histograma` é `null`).
- * `semToque` é retrato de hoje: pedidos abertos sem nenhuma reação e a idade do mais antigo.
+ * `semToque` é retrato de hoje: pedidos abertos sem nenhuma reação e a idade do mais antigo. `foraDoCalculo` (sempre enviado pelo servidor; opcional só para o schema publicado, K-545) é a nota (P2 = A do dono):
+ * quantos pedidos dos filtros ficaram fora da conta por leitura incompleta (leituraIncompleta) ou por a origem da primeira atualização ainda não estar disponível (origemPendente; o nome evita o vocabulário de pessoa da trava); só contagens, nunca quem nem o texto.
  */
 export const resultadoO22 = fechado({
   ...comum,
@@ -294,6 +295,7 @@ export const resultadoO22 = fechado({
       semToque: fechado({ itens: z.number(), maisAntigoDiasUteis: z.number().nullable() }),
     }),
   ),
+  foraDoCalculo: fechado({ leituraIncompleta: z.number(), origemPendente: z.number() }).optional(),
 })
 
 /** Faixas de passagens de mão do O26 (D-5' = B): 0, 1, 2, 3 e 4 ou mais. */

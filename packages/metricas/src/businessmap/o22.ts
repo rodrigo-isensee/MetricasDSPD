@@ -36,12 +36,15 @@ const FAIXAS_EM_MEIOS_DIAS: readonly DefFaixa[] = [
 ]
 
 /**
- * O22: primeiro toque (D-9', CA-43). Tempo, em dias úteis, da criação do pedido até o primeiro comentário humano
- * (`primeiro_toque_em`); mudança de coluna e atribuição não contam, e o autor e o texto nunca chegam aqui (ADR 0020). Um bloco por
- * tipo de demanda (regra 7): P50/P85/P95 e histograma só com 20 ou mais pedidos tocados do tipo na janela móvel de 12
- * semanas (o instante do toque define a janela); abaixo disso, "k de n" e histograma nulo. "Sem toque" é retrato de
- * hoje: pedidos abertos cujo primeiro toque ainda não existe, com a idade do mais antigo. Sem a extensão (ou sem o
- * campo do card, que é "sem dado" e não "sem toque"), o card não entra em nenhuma das duas contas.
+ * O22: primeiro toque (D-9', CA-43; critério do pedido 105, dono 2026-11-16). Tempo, em dias úteis, da criação do pedido até o primeiro toque
+ * (`primeiro_toque_em`): a primeira atualização do card (movimento, edição ou comentário interno) feita por uma conta de pessoa,
+ * ESTRITAMENTE depois da criação (instante igual à criação não é toque). Regra automática roda sob conta de pessoa e conta; comentário de
+ * fora (e-mail) não conta; o autor e o texto nunca chegam aqui (ADR 0020). Um bloco por tipo de demanda (regra 7): P50/P85/P95 e histograma
+ * só com 20 ou mais pedidos tocados do tipo na janela móvel de 12 semanas (o instante do toque define a janela); abaixo disso, "k de n" e
+ * histograma nulo. "Sem toque" é retrato de hoje: pedidos abertos cujo primeiro toque ainda não existe, com a idade do mais antigo. Sem a
+ * extensão (ou sem o campo do card, que é "sem dado" e não "sem toque"), o card não entra em nenhuma das duas contas: o card não lido,
+ * com o autor da primeira atualização ainda não disponível (`autor_pendente`, P2 = A: também o encerrado) ou com leitura incompleta fica
+ * AUSENTE de `primeiroToque`, nunca `null`.
  */
 export function calcularO22(
   ctx: ContextoBM,
@@ -51,16 +54,23 @@ export function calcularO22(
   const periodo = periodoDe(ctx, f)
   const janela = janelaPercentis(ctx, f, 'story')
   const toques = ext?.primeiroToque ?? {}
-  const cards = selecionar(ctx, f, 'story')
-    .filter(ehDemanda)
-    .filter((m) => toques[m.card.card_id] !== undefined)
+  const demandas = selecionar(ctx, f, 'story').filter(ehDemanda)
+  const cards = demandas.filter((m) => toques[m.card.card_id] !== undefined)
+  const fora = ext?.toqueForaDoCalculo ?? {}
+  const foraDoCalculo = { leituraIncompleta: 0, origemPendente: 0 }
+  for (const m of demandas) {
+    if (toques[m.card.card_id] !== undefined) continue
+    const s = fora[m.card.card_id]
+    if (s === 'leitura_incompleta') foraDoCalculo.leituraIncompleta++
+    else if (s === 'autor_pendente') foraDoCalculo.origemPendente++
+  }
   let total = 0
   const porTipo = TIPOS_CARD.flatMap((tipo) => {
     const doTipo = cards.filter((m) => m.card.tipo === tipo)
     const tocados = doTipo.flatMap((m) => {
       const t = toques[m.card.card_id]
       if (t === null || t === undefined) return []
-      if (t < m.card.criado_em || t > ctx.hoje || !dentro(ctx, t, janela)) return []
+      if (t <= m.card.criado_em || t > ctx.hoje || !dentro(ctx, t, janela)) return []
       return [r2(du(ctx, horasUteisEntre(m.card.criado_em, t, ctx.cal)))]
     })
     const semToque = doTipo
@@ -109,5 +119,6 @@ export function calcularO22(
     criterios: criterios('O22', periodo, janela, ctx),
     segmentoPor: 'tipo',
     porTipo,
+    foraDoCalculo,
   }
 }

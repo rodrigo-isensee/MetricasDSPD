@@ -640,7 +640,7 @@ export const REGRAS_METRICA = {
     minimoSobre: ['percentis'],
     granularidade: 'story',
     refBriefing:
-      "pedido 011 O22; D-9' (só o primeiro comentário humano, CA-43); dias úteis da criação ao primeiro toque, P50/P85/P95 e histograma por tipo na janela de 12 semanas (regra 7); sem toque é retrato de hoje; mock: extensão primeiroToque (instante, sem autor nem texto)",
+      'pedido 011 O22 e pedido 105 (dono, 2026-11-16): primeiro toque = primeira atualização do card (movimento, edição ou comentário interno) feita por conta de pessoa, estritamente depois da criação; dias úteis da criação ao primeiro toque, P50/P85/P95 e histograma por tipo na janela de 12 semanas (regra 7); sem toque é retrato de hoje; real: dim_card.primeiro_toque_em; mock: extensão primeiroToque (instante, sem autor nem texto)',
     status: 'ok',
   },
   O25: {

@@ -49,6 +49,7 @@ const EXEMPLOS: Record<CodigoTambemFase2, unknown> = {
         semToque: { itens: 0, maisAntigoDiasUteis: null },
       },
     ],
+    foraDoCalculo: { leituraIncompleta: 3, origemPendente: 1 },
   },
   O26: {
     ...comum,

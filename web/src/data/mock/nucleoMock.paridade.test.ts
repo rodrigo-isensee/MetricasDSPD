@@ -181,11 +181,12 @@ describe('determinismo da base', () => {
   // Regravada de novo (pedido 110, lote 3, K-298): equipe pequena na semente (base de c2340ec0 para f7a52f35; Acelerato e extensões iguais).
   // Regravada no merge da develop com o O14 por Origem da demanda (pedido 110, E2.299; mapa real do campo 49 no fix 110-o14-mapa-real): origem_campo49 no mock (base de f7a52f35 para 1e620137; Acelerato e extensões iguais).
   // Hash das extensões de fac7c94b para e9df234a: mudou com o L6 e segue o mock depois do K-482 (retirada de naturezaProjeto); base e Acelerato iguais.
+  // Hash das extensões de e9df234a para 24ebdd3a no merge da develop na branch do O22 (K-545): campo toqueForaDoCalculo vazio no mock; base e Acelerato iguais.
   it('os hashes da base, do Acelerato e das extensões seguem os de antes', () => {
     const base = mock.gerarBaseMock()
     expect(mock.hashJson(base)).toBe('1e620137')
     expect(mock.hashJson(base.ac)).toBe('797abc95')
-    expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('e9df234a')
+    expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('24ebdd3a')
   })
 
   it('a duração do boot é informada e a base do núcleo não altera a gerada (hash estável)', async () => {

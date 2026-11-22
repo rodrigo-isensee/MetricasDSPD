@@ -16618,6 +16618,22 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "foraDoCalculo": {
+                          "type": "object",
+                          "properties": {
+                            "leituraIncompleta": {
+                              "type": "number"
+                            },
+                            "origemPendente": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "leituraIncompleta",
+                            "origemPendente"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
