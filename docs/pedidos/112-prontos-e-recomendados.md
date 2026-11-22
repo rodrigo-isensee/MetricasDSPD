@@ -286,6 +286,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.228 (ux-designer): revisão de UX do K-537.
 - E1.229 (tech-lead): review do K-537.
 - E1.230 (qa-engineer): QA do K-537.
+- E1.231 (tech-lead): review do K-548.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1092,3 +1093,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:08: E1.222 (qa-engineer): QA do K-530 reprovado por dois bloqueantes de teste: A1 a fronteira dos 20% (> por >= sobrevive) e A2 a guarda de massa sem conferir as reconciliações (Set de candidatos sobrevive); 14 testes passam; 13 mutantes, 10 mortos, 1 equivalente. Volta única ao node-backend quando review e segurança voltarem.
 - 2026-11-22 02:09: E1.223 (segurança): K-530 aprovado, sem achados; só GET com três campos, versão nova é cópia da anterior, grants iguais. Observação de correção (card excluído por engano que volta com o mesmo conteúdo segue excluído) já é a P-K530-2 ao dono. Falta o review E1.221.
 - 2026-11-22 02:10: K-547 na develop do back (MR !158, develop a5d1a4cb). K-548 commitado 8c1f7e7d; review a seguir.
+- 2026-11-21 02:10: portões lançados: E1.231 K-548.
