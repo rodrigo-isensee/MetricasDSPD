@@ -1713,3 +1713,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:23: E1.393 (segunda revalidação do review do desenho do K-234) aprovada em 0b29dfbd: A7 a A9 resolvidos; A10 (redação do L4) recomendado. Commit do parecer e MR de docs pedidos (fila1582), com a pergunta sobre a fila1569 (Lote 1 sem sha).
 - 2026-11-22 08:25: E1.394 (qa-engineer) no K-235 Lote 4: 44/44 com a guarda intacta; bug fechado em d24768c3; parecer de QA revalidado e aprovado (A2 e A3 viram cartão). Commit pedido (fila1583); depois, entrega e revalidações do review e da segurança.
 - 2026-11-22 08:26: K-552 integrado na develop (MR !175, develop e82f7f1d, lote verde); cartão em Pronto. Lote do K-551 começou (fila1556).
+- 2026-11-22 08:26: E1.396 (QA do K-569) aprovado em e011e0e9, 0 bugs: 34/34; 7 de 8 mutantes mortos (M7 quase equivalente, A1 recomendado); .pg cobre a consulta mas não as datas no payload (A2 recomendado). Review E1.395 em curso.
