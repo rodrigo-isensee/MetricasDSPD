@@ -418,6 +418,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.347 (security-engineer): revalidação de segurança dos roteiros C0 e C1 do corte.
 - E1.348 (node-backend): K-235, o dono decidiu 26a.
 - E1.349 (qa-engineer): roteiros C0 e C1 do corte, volta da segurança (A6, A7, A8, A9).
+- E1.350 (security-engineer): revalidação de segurança dos roteiros do corte depois da volta.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1555,3 +1556,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:11: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-86.md e5cc627692f1ecf45bc5184ab602cc5b98a984ca7fc39e15d0eb9b0e291f743b
 - 2026-11-22 07:10: E1.347 (segurança, revalidação dos roteiros C0 e C1) reprovado no head e3652a67: bloqueantes A6 (a C1 não fixa o papel de leitura; o backup com PGUSER vazio cai no migrador) e A7 (falta proibir abrir ou imprimir .pgpass, ambiente e credenciais; prompt do psql e docker exec sem -U); recomendados A8 e A9. A1 a A5 da rodada anterior fechados. Parecer regravado sem commit. Volta única ao qa-engineer (E1.349).
 - 2026-11-22 07:13: E1.349 (qa-engineer) feita, sem commit: A7 (C0: conexão só da configuração local, proibido abrir ou imprimir credencial e ambiente, SELECT current_user antes de cada bloco sem colar o nome, docker exec com -U), A6 (C1: papel de leitura fixo; backup em papel separado, PGUSER só no comando), A8 (papel do backup é do DBA ou do devops; verify-full), A9 (ref-sync-apontamento grava; W4 aceita erro-interno; referência trocada para plataforma/config.ts sem conferir no código, a segurança confere). Commits pedidos ao assistente (fila1555); depois, revalidação da segurança.
+- 2026-11-22 07:13: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-25.md 8283e659fc4436840590714cf9840f30942f5a4290d39ddc4f9cf8753e313cdc
+- 2026-11-22 07:14: roteiros do corte commitados e enviados (bdd2ff7c parecer, 19d08a87 roteiros). E1.350 (segurança) revalida o delta.
