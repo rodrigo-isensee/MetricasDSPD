@@ -2143,3 +2143,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:36: K-574 integrado na develop (MR !186, 51756abd; fila1641); cartão em Pronto; o K-576 (recomendados de UX) fica liberado. Lote do back do K-515 começou (fila1528).
 - 2026-11-22 11:36: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-38.md 75b81f9dbe4751d1774876b15f20aebc9f0fdd101974618105eb152ff6ce4a82
 - 2026-11-22 11:36: E1.520 (conflito do K-418) resolvida: só o bloco do SIS-INV-03 difere da develop; prettier ok; SIS-INV-03 5 de 5. Fechamento do merge e lote de novo pedidos (fila1650). ADR 0038 com as revalidações commitada (e68fd728, f1649), MR de docs na janela. K-576 aberto: E1.521 (ux-designer) na worktree k576-alvo-docs (develop 51756abd).
+- 2026-11-22 11:37: K-418 com o merge da develop fechado (d7f7d349, fila1650); lote de novo no fim da fila do back.
