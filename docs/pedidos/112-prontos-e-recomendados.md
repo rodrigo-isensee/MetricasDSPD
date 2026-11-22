@@ -353,6 +353,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.282 (ux-designer): K-564, especificação 110 com o escopo da F11.
 - E1.283 (react-frontend): K-565, busca pendente do filtro sem relógio de parede.
 - E1.284 (react-frontend): K-565 no front, a mesma correção.
+- E1.285 (react-frontend): K-566, FiltroMulti sem relógio de parede, back e front.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1298,3 +1299,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:20: K-565 (back) commitado d82ff3e3 (local; fila1515).
 - 2026-11-22 05:22: E1.284 (K-565 no front, react-frontend) feita sem commit: os dois arquivos do front eram idênticos ao HEAD do back; a correção entrou igual. Vermelho provado: o teste novo contra o código antigo (cópia por git archive) dá 3 falhas; no novo, 440 testes verdes em filtros e operacional; tsc limpo. Como o código antigo é idêntico nos dois repositórios, a prova do vermelho vale também para o back (pendência da E1.283 fechada). IF-I05 do front não rodou (sem playwright na worktree): fica para o lote do front. Commit pedido (fila1516).
 - 2026-11-22 05:23: K-565 (front) commitado 023492af (outro repositório, local; fila1516).
+- 2026-11-22 05:24: dono, pelo assistente, de novo: "nao fique parado". K-566 aberto (E1.285) sobre o K-565 nos dois repositórios (worktrees k566-filtro-multi e front-k566), por corte por arquivo: mesma pasta, mesmo agente, em seguida.
+- 2026-11-22 05:24: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-41.md 69ca347ee09eb9a1bab968e49c5937428a9033e5ba182279bf99f66bfdfa93c7
