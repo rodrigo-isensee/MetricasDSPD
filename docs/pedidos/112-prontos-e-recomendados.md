@@ -416,6 +416,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.345 (tech-lead): K-545, a conferência da entrega acusou dois arquivos fora do escopo declarado na volta E1.
 - E1.346 (node-backend): K-235, versão de critério para SQL, colunas e campos do Acelerato, registrada no deploy (P-E10-3 A do dono).
 - E1.347 (security-engineer): revalidação de segurança dos roteiros C0 e C1 do corte.
+- E1.348 (node-backend): K-235, o dono decidiu 26a.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -456,6 +457,7 @@ PERGUNTA AO DONO (2026-11-22 06:58): "PERGUNTA AO DONO (P-112-K309-1, trava de e
 DECISÃO DO DONO (2026-11-22 06:59): P-112-K309-1: a trava aceita só os prefixos da regra do projeto; o K-309 entra na develop depois do K-530 (feat/) e do K-472 (ci/) → "24a" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 07:05): P-112-HOMOLOG-USUARIO: as consultas T0 e C0 na homologação usam o papel de leitura já configurado no ambiente (o do devops-engineer, com leitura em dspd_bm, dspd_ac e dspd_core), lido pela configuração local; nenhum agente lê nem imprime credencial; nunca o migrador → "voce ja tem o usuario use ele" · atributos: confere=seguro; forge=0.47.14
 PERGUNTA AO DONO (2026-11-22 07:05): "PERGUNTA AO DONO (P-112-K235-4, mudança dos campos de etapa do Acelerato em 12/11 sem registro): 26a) [recomendada] [reversível] registrar agora uma entrada datada de 12/11 que marca só o indicador de apoio (S5) e serve de ponto de partida; 26b) [reversível] registrar sem marcar indicador nenhum, porque a mudança só corrigiu nomes; 26c) decidam vocês (segue 26a)."
+DECISÃO DO DONO (2026-11-22 07:06): P-112-K235-4: entrada nova em CRITERIOS_ACELERATO para o D1a, datada de 2026-11-12, métricas só S5 (apoio), com o codigo dos hashes de hoje; é a linha de base do Lote 3 → "26a" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1548,3 +1550,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:03: E1.345 (tech-lead) confirmou: os dois arquivos fora do escopo são só a troca do hash das extensões (o mesmo valor do packages/mock), do commit do hash, não do merge; nada a mudar. Entrega do K-545 conferida; ao lote depois do K-530 (fila1554). E1.346 (node-backend, K-235 Lote 3) aberto na worktree k235-lote3.
 - 2026-11-22 07:04: lote do back começou com o K-551 (fila1519). K-549 F0 mesclado na develop (MR !170, develop 8ea5a15a). E1.346 (node-backend, K-235 Lote 3) parou na linha de base, como o brief manda: nenhuma entrada de CRITERIOS_ACELERATO corresponde aos hashes de hoje, porque o D1a (38f61bc2, 12/11, nomes dos campos de etapa F3 e retirada de "Qual suporte foi acionado?") mudou os campos sem entrada nem versão. Vira pergunta ao dono (P-112-K235-4), na fila depois da P-112-HOMOLOG-USUARIO; sem código até a resposta. Texto sugerido da linha do roteiro de deploy guardado para o tech-lead.
 - 2026-11-22 07:05: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-24.md 5e2d69d0c773c5698d7e6023174fc92b3fc25ecc8b9506b74e5ba0ad930b6296
+- 2026-11-22 07:07: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-38.md fa73d0436c38fcb35a22ccc7d802408a6f4286cba8e93dd88e1b811f3c9fb462
