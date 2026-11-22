@@ -507,6 +507,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.437 (qa-engineer): revalidação do QA do K548-1.
 - E1.438 (node-backend): K-234, a bm.
 - E1.439 (node-backend): K-548, S1 nos pacotes.
+- E1.440 (tech-lead): review da natureza do K-235.
+- E1.441 (qa-engineer): QA da natureza do K-235.
+- E1.442 (security-engineer): segurança da natureza do K-235.
+- E1.443 (qa-engineer): K-235, a conferência da entrega acusou docs/qa/112-k235-lote3.
+- E1.444 (tech-lead): K-235, a conferência da entrega acusou o parecer docs/reviews/112-k235-lote3.
+- E1.445 (security-engineer): K-235, a conferência da entrega acusou o parecer docs/security/112-k235-lote3.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1869,3 +1875,11 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:20: E1.433 (K-569 pelo texto da ADR) concluída: constante como string com instanteDeIso, recorte_desde como data, dois casos do oráculo; 37/37 e 3/3, tsc limpo; oráculo do literal ok. Commits pedidos (fila1610); depois, revalidação do review e do QA.
 - 2026-11-22 09:21: E1.435 (revalidação do QA do K-234 L2) segue reprovada em 913c8bc3: A1 e A3 resolvidos; A4 bloqueante novo (o dublê ordena e corta sem olhar o SQL; ORDER BY ASC, sem ORDER BY e sem LIMIT sobrevivem; falta caso com dois sucessos de hash diferente). Volta ao autor depois do review E1.434.
 - 2026-11-22 09:21: K548-1 verde: E1.436 (review) e E1.437 (QA) revalidados e aprovados em 4ec21cb3; M3, M10 e M11 morrem; o forge-check docs, rodado pelo Jarvis depois da correção de formato do QA, saiu limpo. Commit dos pareceres e lote pedidos (fila1611).
+- 2026-11-22 09:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-159.md 9cb3c24746e52c28d76f928769b62dd5da4c073450bffe48553d09172dedc06f
+- 2026-11-22 09:22: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-105.md bcf835cf343d47d002e14b11a4b66cfaa60d40cb169411af4ebec50710e03b3e
+- 2026-11-22 09:22: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-33.md ed44509e92adcafa1313d309ee2663b865e02773f3736a261ffa1fb0cac4bea6
+- 2026-11-22 09:23: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-106.md f66eb5c2b1a6a61cdfd2a2f3f99ce35cb34a4b7b471e115f8205e2121d512c0e
+- 2026-11-22 09:23: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-160.md 77780a3463c09156fc3ab101b8210e5e29b14e76bf8288dfc51eed146d5d496a
+- 2026-11-22 09:23: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-34.md 94b69b3827bf9ef6eff1c330b8151f5ba6dec5fccfef3d7f950c1b777c85b586
+- 2026-11-22 09:23: entrega conferida f50181fa01cfaf6d6808d93ffcb700d0694c06e8
+- 2026-11-22 09:23: K-485 (versão nova dos pacotes) integrado na develop (MR !181, develop 810754a2); cartão em Pronto; falta o front fixar a versão antes da promoção à homolog com o K-545. Lote do front da F3 começou (fila1584). K548-1 commitado (de8c93e6) e na fila de lotes. K-569 pela ADR enviado (999b9e7e). Natureza do K-235: conferência da entrega cumpriu depois de declarar os pareceres herdados do Lote 3 (E1.443 a E1.445, conferidos pelos próprios portões); portões E1.440 review, E1.441 QA, E1.442 segurança. E1.438 (K-234 L2b) feito: varredura compara endereço e quadros, carga e portão do toque comparam o endereço, quadros_sha256 na forma nova; 104 testes.
