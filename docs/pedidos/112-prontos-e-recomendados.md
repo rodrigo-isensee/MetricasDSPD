@@ -484,6 +484,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.414 (react-frontend): K-533, o lote também acusou web/src/features/catalogo/CatalogoPage.
 - E1.415 (software-architect): K-548, a linha 24 sem a ressalva obrigatório, a ratificação (perto da linha 51) e a seção Como o gate funciona (perto da linha 58), tudo conforme a ADR 0036 e a seção 7 de docs/architecture/112-k548-contrato-strict.
 - E1.416 (tech-lead): revalidação do review da ADR 0037.
+- E1.417 (software-architect): K-234, em docs/architecture/data-model.
+- E1.418 (tech-lead): segunda revalidação do review da F11.
+- E1.419 (qa-engineer): segunda revalidação do QA da F11.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1784,3 +1787,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:56: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-152.md 8e2848cdd0eed8e15fa663cbd31fdbfd153da17cf4720905d20c8f92fadc3d95
 - 2026-11-22 08:56: ADR 0037 com a volta enviada (27169e8c); E1.416 (tech-lead) revalida. K548-3 commitado (8d0d521e), MR de docs na janela. F11: o assistente parou por cautela com o estado esperado; pedido seguir (fila1598).
 - 2026-11-22 08:56: K-234 Lote 2 commitado e enviado (7e992747). Falta a documentação do data-model §6 antes da entrega (brief ao arquiteto). F11: commits feitos (1143c93, c325d9c, outro repositório); push liberado (fila1599). K548-3: MR na janela.
+- 2026-11-22 08:57: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-43.md bc0015fd16e3257b5ad493ac1e6649e466ff6a914b657f6cffb8c8a08870fe71
+- 2026-11-22 08:57: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-153.md 44d4da9ba76bde327b38d6f114193ac78316ba764d9f8cdfac068927d50dbebf
+- 2026-11-22 08:57: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-98.md 9b48e32c8daf84a3902bd61a087d66021cc80b26c6d1047a408cb24fee7fd61d
+- 2026-11-22 08:57: F11 enviada (c325d9c9, outro repositório); revalidações E1.418 review e E1.419 QA. E1.415 (arquiteto, política do K548-1) feita: linha do obrigatório sem a ressalva, ratificação endurecida pela ADR 0036 D1, Como o gate funciona com a marca x-fechado; forge-check docs rodado pelo Jarvis. Commits do K548-1 pedidos (fila1600). E1.417 (arquiteto) escreve o data-model §6 do K-234 Lote 2.
