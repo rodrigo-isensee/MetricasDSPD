@@ -464,6 +464,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.394 (qa-engineer): K-235, o autor reescreveu o comentário de dominio-acelerato.
 - E1.395 (tech-lead): review do K-569.
 - E1.396 (qa-engineer): QA do K-569.
+- E1.397 (tech-lead): revalidação do review do Lote 4 do K-235.
+- E1.398 (security-engineer): revalidação de segurança do Lote 4 do K-235.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1714,3 +1716,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:25: E1.394 (qa-engineer) no K-235 Lote 4: 44/44 com a guarda intacta; bug fechado em d24768c3; parecer de QA revalidado e aprovado (A2 e A3 viram cartão). Commit pedido (fila1583); depois, entrega e revalidações do review e da segurança.
 - 2026-11-22 08:26: K-552 integrado na develop (MR !175, develop e82f7f1d, lote verde); cartão em Pronto. Lote do K-551 começou (fila1556).
 - 2026-11-22 08:26: E1.396 (QA do K-569) aprovado em e011e0e9, 0 bugs: 34/34; 7 de 8 mutantes mortos (M7 quase equivalente, A1 recomendado); .pg cobre a consulta mas não as datas no payload (A2 recomendado). Review E1.395 em curso.
+- 2026-11-22 08:26: entrega conferida 221431be9f64dee8cb8dd9af7f1be772814f6a5e
+- 2026-11-22 08:26: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-148.md dd80ca4a18f637952462ed52dce2a582f99cc8fda5ab0564a79da4f44a4249ad
+- 2026-11-22 08:26: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-29.md a9cc06edaed7da279e7a2c28320067f8d5b6e51bbec7bb483cef4f1fe04201ac
+- 2026-11-22 08:27: K-235 Lote 4: QA commitado (221431be); entrega conferida; revalidações E1.397 review e E1.398 segurança. F3: MR !103 aberto no front; lote com a suíte e2e inteira, menos o F5-U4b a 1280 px (fila1584).
