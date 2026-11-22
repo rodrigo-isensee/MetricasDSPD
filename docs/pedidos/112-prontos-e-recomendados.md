@@ -240,6 +240,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.182 (ux-designer): K-538, revisão de UX do K-508 versionada no formato de parecer.
 - E1.183 (devops-engineer): volta do K-534, test:pg inteiro sem .env, texto verdadeiro e teste versionado.
 - E1.184 (node-backend): K-523, comentário no projetor sobre as colunas que o UPDATE do fato_vinculo regrava.
+- E1.185 (tech-lead): review do K-534 (revalidação).
+- E1.186 (security-engineer): revisão de segurança do K-534 (revalidação).
+- E1.187 (qa-engineer): QA do K-534 (revalidação).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -915,3 +918,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:14: E1.184 (K-523, node-backend) lançada na worktree k523-comentario (base 08d903f3); brief node-backend-25.
 - 2026-11-21 23:15: E1.181 (K-535, node-backend) feita sem commit: projeto vitest filho com 16 arquivos que sobem entradas, em série e depois dos demais; unit exclui esses; contagem igual (3486, 3083 passam, 403 pulados); com carga artificial (load 9) o projeto filho passou em 68 s sem timeout. Commit pedido (fila1415); depois review e QA.
 - 2026-11-21 23:16: E1.184 (K-523) feita sem commit: 2 linhas de comentário acima do UPDATE de fato_vinculo em projetor.ts:356-357; 0046 e checksums intactos. Typecheck e eslint não rodaram (EROFS no store do pnpm dentro do sandbox): ficam com o assistente no commit (fila1416). K-534 commitado 5e038f5e, push depois do lote do front.
+- 2026-11-21 23:17: portões lançados: E1.185 K-534 (revalidação); E1.186 K-534 (revalidação); E1.187 K-534 (revalidação).
+- 2026-11-21 23:17: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-78.md 4ebba393966fc32ccff82eca0900baafb994d6af37a9f79291c5f960bb083f18
+- 2026-11-21 23:17: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-9.md 7e256ca724f2726b93437f251c9e94ef303be215bbd7c2eedea124760b7b7223
+- 2026-11-21 23:17: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-50.md 819c87d2a3b0f64f1a36c6ba944e9529b6f8eb10a07ccbb7456f9ac774d48ba5
+- 2026-11-21 23:18: K-534 volta enviada 5e038f5e; revalidações E1.185 (review), E1.186 (segurança) e E1.187 (QA) lançadas pelo delta eac9aced..5e038f5e.
