@@ -440,6 +440,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.369 (software-architect): K-234, igual ao Acelerato; mudança nas listas que decidem a coleta, campo, colunas e valor_id, e troca de endereço ou de quadros param a coleta até alguém reconhecer; as listas só de projeção não param; campo novo relê os cards antigos só com GET).
 - E1.370 (software-architect): K-567, K-567 decisão 5a (card marcado como excluído que reaparece no BusinessMap volta a contar, com versão nova na base, sem apagar o histórico); K-568 decisão 6a e complemento (card movido para quadro fora da lista não vira excluído, ganha a marca fora do recorte, sai das métricas e volta se o quadro entrar na lista; o Como ler dos cartões afetados explica o que é fora do recorte; o texto do Como ler é do ux-designer, diga onde ele entra); K-569 decisão 7a (a reconciliação conta arquivados e descartados a partir da data de corte das métricas, hoje 01/01/2025).
 - E1.371 (node-backend): K-235, em vez da tabela fixa METRICAS_POR_CAMPO_AC da seção Lote 4 de docs/analises/073-e10-plano.
+- E1.372 (tech-lead): revalidação do review da F3.
+- E1.373 (qa-engineer): revalidação do QA da F3.
+- E1.374 (ux-designer): revalidação da UX da F3.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1633,3 +1636,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:51: roteiros do corte: a branch saiu da ponta do inventário (112-corte-2026.md), que não vai à develop ainda; decisão técnica do Jarvis (fila1565): branch nova da develop só com os dois roteiros e o parecer de segurança, por cherry-pick, e MR de docs.
 - 2026-11-22 07:51: E1.367 (revalidação do QA da F6b) aprovada em c610fe46 (outro repositório): A1 (mutante de acento morre) e A2 (foco volta ao campo; mutante sem focus morre) resolvidos; 21 testes; A3 (e2e da fronteira 639/640) vira cartão. F6b espera só a revalidação do review (E1.366).
 - 2026-11-22 07:52: E1.363 (volta da F3) feita no front, sem commit: e2e com os textos novos (OP-03, F2-A1, F5-U4b, CT-23 x2, sustentacao-no-operacional:328), código longo omitido no nomeComCodigo (Ver Bloqueados agora), Trabalho em progresso (11a); vitest 195/195, e2e 7/7; F5-U4b a 1280 px falha também na base (axe target-size do Tático, já no parecer do QA). Commit pedido (fila1566). Roteiros do corte em branch própria docs/112-corte-roteiros (c78b8abf), MR na janela.
+- 2026-11-22 07:53: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-140.md 957ae636c40bca0210edec76e5ec63a263c97c5b050477770aa657eac54dcb1c
+- 2026-11-22 07:53: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-91.md 9855e55cd8d8411f7334a2d1f2989b23b148398194298b098fabd429f27203c5
+- 2026-11-22 07:53: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-32.md b1e0fbaac25cd4b512874f7b6a75233a956408fa6b6e8dc8dcca39f63bbebe95
+- 2026-11-22 07:53: volta da F3 commitada e enviada (20aa8d26, outro repositório). Revalidações no mesmo head: E1.372 review, E1.373 QA, E1.374 UX.
