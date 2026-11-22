@@ -1949,3 +1949,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:03: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-166.md 175c15ce04f8c45d001c055d3adc9f6839e9b022c78be15993a579f3fbfb3fd4
 - 2026-11-22 10:03: entrega conferida db9033c286d7919d0700bde7c9575dd81707299e
 - 2026-11-22 10:03: K548-4 enviado (db9033c2); a conferência acusou o fragmento de changelog fora do escopo; declarado pela E1.464 (tech-lead confere o fragmento) e a entrega cumpriu. Portões E1.461 review, E1.462 QA, E1.463 segurança.
+- 2026-11-22 10:04: E1.460 (volta do K-234 L2b) feita: TAREFAS_DA_BASE alargada pelo §3.5; .pg novo da varredura e do toque sem coleta_incremental; data-model §6; linha de falha conferida; guarda hash undefined provada; entidade coleta, mensagem com o reconhecimento e vetor literal; 109 testes, tsc e eslint limpos; mutantes mortos. Commits e merge do 2b no Lote 3 pedidos (fila1621).
