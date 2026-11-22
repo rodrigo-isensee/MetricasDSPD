@@ -466,6 +466,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.396 (qa-engineer): QA do K-569.
 - E1.397 (tech-lead): revalidação do review do Lote 4 do K-235.
 - E1.398 (security-engineer): revalidação de segurança do Lote 4 do K-235.
+- E1.402 (software-architect): K-234, a conferência da entrega acusou docs/architecture/server.
+- E1.399 (tech-lead): review do Lote 1 do K-234.
+- E1.400 (qa-engineer): QA do Lote 1 do K-234.
+- E1.401 (security-engineer): segurança do Lote 1 do K-234.
+- E1.403 (node-backend): K-569, A1 bloqueante do review (docs/reviews/112-k569-reconciliacao.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1720,3 +1725,10 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:26: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-148.md dd80ca4a18f637952462ed52dce2a582f99cc8fda5ab0564a79da4f44a4249ad
 - 2026-11-22 08:26: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-29.md a9cc06edaed7da279e7a2c28320067f8d5b6e51bbec7bb483cef4f1fe04201ac
 - 2026-11-22 08:27: K-235 Lote 4: QA commitado (221431be); entrega conferida; revalidações E1.397 review e E1.398 segurança. F3: MR !103 aberto no front; lote com a suíte e2e inteira, menos o F5-U4b a 1280 px (fila1584).
+- 2026-11-22 08:27: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-39.md 5079f58e906b518983f314a2ef0c430fa936dfb622e18a79b46c0300bbd53ff4
+- 2026-11-22 08:27: entrega conferida 91c322d7afa1755ffb4efa5e3bc5a6597d1a186a
+- 2026-11-22 08:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-149.md 3135afe079817170b1086ce1cbf9fa98968a42a0fa0c8654907fea84c141249b
+- 2026-11-22 08:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-96.md 6d849e8eefd3f09bb87ef0349291032c81966d598724dca404ad3cf5da3f9192
+- 2026-11-22 08:28: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-30.md 285bf29491a4cefd57fde1ea917b2a4f517de9cf8ba427b84f034f2a1470c14b
+- 2026-11-22 08:28: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-44.md 0a1de9301b1baac82035fe74d7fe42a9df62bbd3d764b8ea089195d12a13aa0d
+- 2026-11-22 08:28: K-235 Lote 4 verde: E1.397 review e E1.398 segurança revalidados e aprovados em d24768c3 (QA aprovado na E1.394); commit e fila de lotes depois do Lote 3 (fila1585). K-565: QA revalidado e aprovado nos dois repositórios (feda25cd e 9d1057f2); falta o review E1.388. E1.395 (review do K-569) reprovado: A1 bloqueante (a base decide por discarded_at antes do estado gravado; sonda S1 diverge 100%); A3 e A5 entram na volta; A2 vira cartão; A4 (corte em UTC, não no fuso local) é pergunta ao dono (P-K569-1), na fila depois da 27. Volta única E1.403 ao node-backend. Portões do K-234 L1: E1.399 review, E1.400 QA, E1.401 segurança, em curso.
