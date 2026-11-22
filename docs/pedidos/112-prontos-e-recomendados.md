@@ -514,6 +514,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.444 (tech-lead): K-235, a conferência da entrega acusou o parecer docs/reviews/112-k235-lote3.
 - E1.445 (security-engineer): K-235, a conferência da entrega acusou o parecer docs/security/112-k235-lote3.
 - E1.446 (node-backend): K-234, QA A4 bloqueante e review A3 (o dublê em server/tests/businessmap-coleta-duble.
+- E1.447 (tech-lead): revalidação do review do K-569 (volta 3).
+- E1.448 (qa-engineer): revalidação do QA do K-569 (volta 3).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1888,3 +1890,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:25: E1.434 (revalidação do review do K-234 L2) aprovada em 913c8bc3; A3 recomendado (dublê ordena fixo) coincide com o A4 bloqueante do QA. Segunda volta E1.446 ao node-backend, só dublê e testes.
 - 2026-11-22 09:26: E1.441 (QA da natureza do K-235) aprovado em f50181fa, 0 bugs: 86 testes; 5 casos novos conferem com a 21a; 5 mutantes mortos (M6 não rodado pela carga). Faltam review E1.440 e segurança E1.442.
 - 2026-11-22 09:27: E1.442 (segurança da natureza) aprovada em f50181fa com A1 recomendado, que volta ao autor por regra: projetor.ts relê natureza_prefixo sem comparar com o hash gravado pela coleta (edição direta entre coleta e projeção classifica o lote); correção: projetarAcelerato compara com o natureza_sha256 do último sucesso e recusa com lista-sobrescrita antes de escrever. A volta única sai quando o review E1.440 chegar.
+- 2026-11-22 09:29: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-161.md 302d3fd747e9699698657653ebf04e5e83b56f11d2537e616a136eac4f2c32a3
+- 2026-11-22 09:29: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-107.md d52f776665d9c181ecebb0fee453cb7c60ece578f107debabc63003e508ca60d
+- 2026-11-22 09:29: dono, pelo assistente: "nao fique parado". K-569 volta 3 enviada (999b9e7e); a conferência acusou só os pareceres do próprio K-569 commitados depois da última conferida; revalidações E1.447 review e E1.448 QA lançadas, conferência refeita no fim. Em curso: E1.440 (review da natureza), E1.446 (segunda volta do K-234 L2), E1.439 (K548-4); lote do front da F3.
