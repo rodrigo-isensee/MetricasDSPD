@@ -380,6 +380,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.309 (tech-lead): review do K-564.
 - E1.310 (qa-engineer): QA do K-564.
 - E1.311 (tech-lead): review do K-550.
+- E1.312 (qa-engineer): QA do K-550.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1369,3 +1370,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:44: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-77.md a5029bbb7367a8dc71ce75306f0346d599a5f3a27c325b495370ae24c2cd02a8
 - 2026-11-22 05:44: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-27.md 2afd025739ced2e79ff09f2309233c66881dcddbc9f93c3a4c20aa8ed02b8ec6
 - 2026-11-22 05:45: verdes: K-552 (review E1.286 aprovado, be210f71; A1 a A3 recomendados viram cartão), K-564 (review E1.309 e QA E1.310 aprovados, 7075853d; A1 02-propostas.md:251-252 e A2 frase desatualizada viram cartão; waitForTimeout(300) do F11 vai ao review da F11), K-485 (review E1.304, QA E1.305 e segurança E1.306 aprovados, a7d33f01; A1 recomendado: o @deprecated diz próxima versão que quebrar, e a 0.6.0 já quebra). Pareceres pedidos (fila1524, fila1525). K-515: review E1.287 aprovado (8 mutantes mortos; A1 teste de mapa completo) e UX aprovada; falta o QA. Lançados os portões da F3 (E1.294 a E1.296) e da F6b (E1.297 a E1.299).
+- 2026-11-22 05:45: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-78.md 93db1e66615a1ce0e8c32ff03efbb746bc0c7a6e458b431837270e627f08676f
+- 2026-11-22 05:46: K-552 parecer 0721f453 e K-564 pareceres 31caf86e, enviados (fila1524). K-501: review E1.307 aprovado (A1 Barras.tsx:179 e modo tabela, A2 tabela de reincidência, A3 critérios do O17) e QA aprovado: verde, pareceres pedidos (fila1526). K-550: review E1.311 aprovado (A1 a A3 recomendados; A3 é o título do cartão no quadro), QA E1.312 lançado. K-565 no front: review E1.292 aprovado (A1: o teste de troca de rota não prova a guarda); o bloqueante do review do back (Voltar) vale para os dois. K-492: review E1.300 aprovado (AST de 11 arquivos igual; A1 .prettierignore para relatórios de e2e; A2 .git-blame-ignore-revs) e segurança aprovada; falta o QA. F3: UX E1.296 com ressalvas: nome completo recomendado; A1 alto (andamento x progresso no alerta do O1, recomendação: progresso), A2 médio (indicador do cartão de nível ainda diz WIP), A3 médio (código BLOQUEADOS aparece como nome); entram na volta única da F3 com o review e o QA; forge-check docs rc 0 rodado pelo Jarvis.
