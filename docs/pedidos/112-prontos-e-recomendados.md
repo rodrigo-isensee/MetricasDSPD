@@ -526,6 +526,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.456 (qa-engineer): QA do K-234 Lote 2b.
 - E1.457 (security-engineer): segurança do K-234 Lote 2b.
 - E1.458 (node-backend): K-234, o reconhecimento de lista mudada passa a exigir versão (lista-sobrescrita sem vigência nova, reconhecimento-sem-versao sem a versão datada do Lote 1), abrindo o que o Lote 2 deixou fechado; campo novo detectado por vigente_de maior ou igual ao dia do último sucesso e sem vigência no dia anterior recusa com releitura-pendente até o Lote 4.
+- E1.459 (qa-engineer): K-548, prepare em paralelo o roteiro de QA da S3 e da S1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1929,3 +1930,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:47: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-36.md bd5cbb3040e460c727b69cd24b4fae851b3afcdeaeecc26447905c3195001da5
 - 2026-11-22 09:47: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-57.md 096148ca8145e7da5fa41312980c6699d4be6f5c5d1f857ee5f7877fac010852
 - 2026-11-22 09:47: K-234 L2b enviado (a6d58bce), entrega conferida; portões E1.455 review, E1.456 QA, E1.457 segurança. E1.458 (node-backend, K-234 Lote 3 com a 31a) aberto sobre a branch do 2b. K548-3: MR de docs espera a janela de carga. K548-4: commit pedido (fila1616) ainda não confirmado.
+- 2026-11-22 09:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-111.md cdae8f33e72a4cf7f218689bb2357ae5903e8234067955a249fb15cab3df19ab
+- 2026-11-22 09:51: dono, pelo assistente: "nao fique parado". E1.459 (qa-engineer, K548-7: roteiro de QA da S3 e da S1) aberto, só documento. Máquina com carga 11 e 0,5 GB livres: sem mais agentes de teste até aliviar. Esperando integrações para abrir: K-567 e K-568 e C4 (K-569), K548-5 e K548-6 (K548-4), K-562 (K-515).
