@@ -225,6 +225,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.167 (qa-engineer): K-521, bloco de achados vazio do parecer 099-k313-k307-web.md no formato do forge-check.
 - E1.168 (tech-lead): review do K-520 e K-521.
 - E1.169 (node-backend): K-508, tempo de subida das entradas do servidor no pronto da integração.
+- E1.173 (ux-designer): K-536, desenho do selo Atualizando a 375 px.
+- E1.174 (software-architect): K-528, recomendados A1 a A5 do review do lote L5.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -857,3 +859,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:37: Lote L5 na develop do back (MR !145, develop 2c5d4f83): K-127, K-087, K-207, K-182 e K-074 em Pronto; cartões novos K-528 (recomendados do review), K-529 (spike Acelerato), K-530, K-531, K-532 (restos do K-182) e K-533 (fatias restantes do K-074).
 - 2026-11-21 22:38: E1.151 (react-frontend) entregue: lote K-516/K-458/K-518 em 3 commits (02907ba, ec7bc72, 3d474bd, outro repositório); vitest das pastas 434/434, e2e preferencias + atualizando 24/24, 27 mutantes unitários mortos e e2e conferidos. Defeito achado vira K-536 (selo Atualizando quebra a linha a 375 px no O3; e2e com test.fail). Textos escolhidos pelo autor e o Restaurar desabilitado sem métrica oculta vão à revisão de UX. Push pedido (fila1397); portões (review, QA, UX) depois do lote do K-508, janela quieta.
 - 2026-11-21 22:42: K-526 na develop do back (MR !146, develop 91f7cea0).
+- 2026-11-21 22:43: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-15.md dcedc621d9cf4fcb4d05a34cf9f8eddad0d516ed75d75ec0e2f30f626558cdc9
+- 2026-11-21 22:43: E1.173 (K-536, ux-designer) lançada na worktree ux-k536 (base 91f7cea0); brief ux-designer-15.
