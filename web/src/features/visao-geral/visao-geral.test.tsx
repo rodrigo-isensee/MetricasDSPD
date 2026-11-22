@@ -177,6 +177,17 @@ describe('tela Visão geral', () => {
     expect(within(ei).getByTestId('ei-resumo-sust')).toHaveTextContent(/h úteis/)
   })
 
+  it('K-444 A3: os links de rota da espera invisível levam a classe alvo (44 px no toque)', async () => {
+    renderizarApp('/')
+    const ei = await screen.findByTestId('ei-resumo', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(within(ei).getByTestId('ei-resumo-fl1')).toBeInTheDocument())
+    for (const id of ['ei-resumo-fl1', 'ei-resumo-fl2', 'ei-resumo-fl3', 'ei-resumo-sust']) {
+      for (const link of within(within(ei).getByTestId(id)).getAllByRole('link')) {
+        expect(link, id).toHaveClass('alvo')
+      }
+    }
+  })
+
   it('erro de carregamento: mensagem e "Tentar de novo" recupera a tela', async () => {
     renderizarApp('/?mock=erro-uma-vez:visao-geral')
     const alerta = await screen.findByRole('alert', undefined, { timeout: limiteEspera(8000) })
