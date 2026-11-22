@@ -306,6 +306,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.248 (tech-lead): review do K-537 (revalidação).
 - E1.249 (qa-engineer): QA do K-537 (revalidação).
 - E1.250 (tech-lead): K-545, merge da develop atual e conflito em qa-f6-painel.test.ts.
+- E1.251 (tech-lead): review do K-517.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1170,3 +1171,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 03:29: E1.247 (ux-designer): revalidação de UX do K-537 aprovada, sem achado novo; o selo sobreposto segue a E1.237; O1 a 1280 px fora do e2e é aceitável. K-517 commitado 13c0686c (10/10, eslint rc 0). Datas do histórico das linhas dos portões depois da meia-noite corrigidas para 22/11 (o script de portões também gravava 21/11).
 - 2026-11-22 03:30: E1.246 (tech-lead): revalidação 2 do review do K-530 aprovada, head 10e2e4aa; A6, A7 e A8 resolvidos; A9 recomendado vira K-554; A5 (teto H1 excedido) vai ao MR. Portões verdes: pareceres e fila do back pedidos (fila1485).
 - 2026-11-22 03:33: E1.250 (tech-lead): conflito do K-545 resolvido num clone, merge 50cfc3cf sobre a develop 9084c835; em qa-f6-painel.test.ts ficou a lista única do K-461 com o O22 acrescentado em apoio/origem-real-esperada.ts; remerge-diff só com essas duas mudanças; 153 testes verdes. Fast-forward, push e volta à fila pedidos (fila1486).
+- 2026-11-22 03:34: portões lançados: E1.251 K-517.
+- 2026-11-22 03:34: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-100.md 175749b99f6fe0f23ff67eb4c770893d4cd81f269d7d277a81aaeb0b46442e8b
+- 2026-11-22 03:34: E1.248 (tech-lead): revalidação do review do K-537 aprovada, head 7d8de36d (outro repositório); selo sobre a borda resolve o salto e o K537-1; 64/64 e 19/19; 2 mutantes mortos; A1 (caso zoom 200% com 160 px de layout) segue no K-539. K-530 pareceres 3cb53586, na fila. Review do K-517 (E1.251) lançado. Falta o QA E1.249 do K-537.
