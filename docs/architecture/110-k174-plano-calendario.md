@@ -8,7 +8,7 @@ Pedido 110, etapa E2.265 (`software-architect`), lote 1 de `docs/engineering/110
 
 ## Onde estamos
 
-- **Lote 1 (opção A do plano 092) está na `develop`** (PR 316): `ehDiaUtil` consulta feriados como número de dia (função `ehDiaUtil` em `packages/metricas/src/core/calendario.ts:222-229`, com `feriadosEmDia` em `:205-220`), `criarCalendario` copia o `Set` (`:65`), e `calendario-equivalencia.test.ts` guarda as cópias antigas de `ehDiaUtil`, `horasUteisEntre` e `somarHorasUteis` (`:23`, `:28`, `:46`) para comparar com `Object.is`.
+- **Lote 1 (opção A do plano 092) está na `develop`** (PR 316): `ehDiaUtil` consulta feriados como número de dia (função `ehDiaUtil` em `packages/metricas/src/core/calendario.ts:222-229`, com `feriadosEmDia` em `:205-220`), `criarCalendario` copia o `Set` (`:65`), e `calendario-equivalencia.test.ts` guarda as cópias antigas de `ehDiaUtil`, `horasUteisEntre` e `somarHorasUteis` (funções `ehDiaUtilAntigo`, `horasUteisEntreAntigo` e `somarHorasUteisAntigo`, em `:24`, `:29` e `:47`) para comparar com `Object.is`.
 - **Medido (pedido 092, Histórico 12:30, 12:43 e 13:00):** autor -34% no `carregarInsumos` a frio; QA -6% (1268 para 1189 ms, máquina com load 2,6) e geração do mock -24% (245 para 187 ms). O limiar de 30% do plano não foi reproduzido pelo QA. O estouro sob carga caiu de 4/6 para 2/6, sem sumir, e o caso que estoura é `tools/docs-contratos/src/insumos-removida.test.ts`.
 - **Decisão do tech-lead no PR 316 (13:00):** o lote 2 (opção B) vem; o K-174 não fecha com o lote 1. Decisão técnica do Jarvis: medir o lote 2 com mediana de 10 processos novos, sem outros agentes rodando.
 
