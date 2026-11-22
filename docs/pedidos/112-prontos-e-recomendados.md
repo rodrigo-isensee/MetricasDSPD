@@ -223,6 +223,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.165 (tech-lead): K-520, recomendado A1 do review do lote L4.
 - E1.166 (qa-engineer): K-521, seção de revalidação do parecer de QA da branch antiga levada à develop.
 - E1.167 (qa-engineer): K-521, bloco de achados vazio do parecer 099-k313-k307-web.md no formato do forge-check.
+- E1.168 (tech-lead): review do K-520 e K-521.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -846,3 +847,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-47.md 4d4d59dde0f4c1d17e96d4a88ce83ff5e8591f6101b9ea9fd2cc6cfe31f03e1d
 - 2026-11-21 22:27: E1.166 (K-521) feita sem commit: seção de revalidação da ponta 5240e4e7 de github/fix/k313-k307-web levada ao fim de docs/qa/099-k313-k307-web.md; forge-check docs rc 1 por um bloco de achados vazio que já estava na develop: E1.167 (qa-engineer) ajusta.
 - 2026-11-21 22:32: E1.167 (K-521) feita: bloco de achados vazio omitido em docs/qa/099-k313-k307-web.md; forge-check docs rc 0 (conferido por mim). Commit pedido (fila1392).
+- 2026-11-21 22:32: portões lançados: E1.168 K-520 e K-521.
+- 2026-11-21 22:33: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-73.md 079ff84cab51dda4b8c1551ba4589082cf3894564cf11870fe00c2d759e67dcd
