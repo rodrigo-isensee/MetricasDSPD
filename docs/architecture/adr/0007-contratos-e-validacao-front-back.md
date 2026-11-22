@@ -30,3 +30,5 @@ O pedido 002 exige que trocar `MockFonteMetricas` por `HttpFonteMetricas` seja s
 
 ## Nota de compatibilidade (2026-10-13, review do front via API)
 Os schemas de **resultado** não usam `.strict()`: o Zod padrão descarta campo não declarado (`strip`), que nunca chega à UI, e o corpo bruto da paridade detecta a divergência. Assim, acrescentar campo opcional a um resultado é compatível com front já publicado. Remover ou mudar o tipo de campo declarado continua sendo mudança incompatível. Os schemas de entrada (filtros, query) seguem `.strict()`.
+
+**Correção (2026-11-22, revisada pela [ADR 0036](0036-campo-novo-em-resposta-fechada.md), decisão do dono 1a do K-548):** a nota acima vale para os resultados de `schemas.ts`. Os resultados de `tambem.ts` e as respostas de filtros, referência, `semDadoReal`, coletas, apontamento e PV1 são `.strict()`: ali o front fixado na versão anterior recusa a chave nova, e campo novo nesses objetos é incompatível para o portão até o front publicado fixar a versão com o schema de leitura tolerante (ADR 0036, D1 a D5).
