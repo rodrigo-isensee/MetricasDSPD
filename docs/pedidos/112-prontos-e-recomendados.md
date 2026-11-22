@@ -2077,3 +2077,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:07: K-574 commitado (28f08f08, f1635); classe N; portões E1.502 review e E1.503 QA lançados.
 - 2026-11-22 11:07: K-234 Lote 4 com os pareceres commitado (0efafbaf, f1636); na fila de lotes depois do Lote 3, com o caso menorInicioCarga executado no test:pg.
 - 2026-11-22 11:08: F6b (K-533) integrada na develop do front (MR !104, 3e31eed3, outro repositório; fila1595). Lote do front do K-565 começou (fila1588f); faltam F3 e F11 na fila do front.
+- 2026-11-22 11:09: E1.503 (QA do K-574) aprovada no head 28f08f08 (o Revisar-sha do brief saiu fec623bb, um merge da develop; ERRO-JARVIS: conferir o Revisar-sha do brief selado antes de disparar); A1 (prova de tablet com toque e da largura de 44), A2 (protótipo design-system-1280.html:67) e A3 (44 em 375 em 059, 063 e revisao-geral-usabilidade/02-propostas) recomendados viram cartão depois do review E1.502.
