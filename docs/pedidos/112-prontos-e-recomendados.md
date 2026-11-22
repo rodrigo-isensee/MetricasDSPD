@@ -1917,3 +1917,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:41: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-35.md cc1ef5441fdd32a73167f75ff75775907e57938a093db352a44e6a65f1661d55
 - 2026-11-22 09:41: natureza: volta enviada (a84aa60f), entrega conferida; revalidações E1.452 review, E1.453 QA, E1.454 segurança. K-569 pareceres commitados (a7d33450), na fila de lotes.
 - 2026-11-22 09:43: E1.453 (revalidação do QA da natureza) aprovada em a84aa60f: 64 testes; 10 mutantes mortos. Faltam review E1.452 e segurança E1.454.
+- 2026-11-22 09:43: E1.454 (revalidação de segurança da natureza) aprovada em a84aa60f: A1 fechado (projeção recusa antes de qualquer escrita, sem vazar valor); 64/64; sonda S1. Melhoria vista: o teste de não vazamento olha o JSON e não a message do Error; vira cartão. Falta o review E1.452.
