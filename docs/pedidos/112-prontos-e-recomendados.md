@@ -1629,3 +1629,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:49: E1.359 (revalidação do review do K-235 Lote 3) aprovada em ff2259e9: A1, A3 e A4 resolvidos; A2 e A5 já são os cartões K-570 e K-571; reformatação de fluxo-homologacao.md só de forma. Os três portões verdes no mesmo head; commit dos pareceres e fila de lotes pedidos ao assistente (fila1564).
 - 2026-11-22 07:49: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-40.md aefcc0fd3162d903a1c1a237b96a37e2c0c2a79ead7f05e1d542c5fd2f3e6617
 - 2026-11-22 07:49: E1.371 (node-backend) aberto: K-235 Lote 4 refeito pela 20a (campo afeta em acelerato-dominio.json), worktree k235-lote4 a partir da develop; corre junto com o Lote 3, que não toca dominio-acelerato.ts.
+- 2026-11-22 07:50: K-544 integrado na develop (MR !173, develop 114bf82b, lote verde); cartão em Pronto. Lote do K-545 começou (fila1554).

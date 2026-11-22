@@ -88,7 +88,6 @@
 ## Code review (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
 |---|---|---|---|---|---|---|
-| K-544 | [teste] A lista FILHO do server/vitest.config.ts (K-535) é manual: um teste novo que suba entrada com tsx cai no projeto unit sem aviso; usar o sufixo *.filho.test.ts (como o *.pg.test.ts) ou um teste que acuse spawn com tsx fora da lista | 112 | forge:node-backend | 2026-11-22 | 2026-11-22 04:58 | review reprovou A1 (E1.259), volta feita 9c3f84a1; revalidação de review e QA espera o push (GitDev) |
 | K-543 | [teste front] Recomendados do K-444: o e2e mob-links-toque-k444 mede 44 px só em /ajuda e na 404; medir também os links dos painéis (/tatico, /operacional, Visão geral) com toque emulado (A2 do review E1.206, A1 do QA E1.207); a VisaoGeralPage:244 ficou sem o teste de classe que o autor citou (A3 do review) | 112 | forge:react-frontend | 2026-11-22 | 2026-11-22 04:58 | review aprovado (E1.264), classe T, parecer ef78f7fe (outro repositório); espera o GitDev para o lote do front |
 | K-542 | [front] alturaAutomatica (web/src/components/charts/agruparMaiores.ts) ficou sem uso em produção depois do K-524, só nos testes e no export do index.ts: remover a função, o export e o teste | 111 | forge:react-frontend | 2026-11-22 | 2026-11-22 04:58 | review aprovado (E4.105), classe T, parecer 7388f723 (outro repositório); espera o GitDev para o lote do front |
 
@@ -103,6 +102,7 @@
 ## Pronto
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
 |---|---|---|---|---|---|---|
+| K-544 | [teste] A lista FILHO do server/vitest.config.ts (K-535) é manual: um teste novo que suba entrada com tsx cai no projeto unit sem aviso; usar o sufixo *.filho.test.ts (como o *.pg.test.ts) ou um teste que acuse spawn com tsx fora da lista | 112 | forge:node-backend | 2026-11-22 | 2026-11-22 07:08 | MR !173 mesclado na develop (114bf82b, fila1520) |
 | K-530 | [integração BM] F5 do K-182: varredura e reconciliação, critério da T2.2 (sete coletas seguidas e reconciliação) | 112 | forge:node-backend | 2026-11-21 | 2026-11-22 07:08 | MR !171 mesclado na develop (76eb1f65, fila1551); seguimentos das decisões 5a, 6a (com o texto do Como ler) e 7a viram cartões |
 | K-550 | [docs ux] Emendar docs/ux/112-k536-selo-atualizando.md (A1 da UX E1.228 do K-537): vaga fixa de 6,25 rem em todas as larguras no lugar da reserva em altura a 375 px, CA-1 e CA-2 sem valor absoluto, mais 320 px e zoom 200% | 112 | forge:ux-designer | 2026-11-22 | 2026-11-22 07:02 | MR !169 mesclado na develop do front (fb99d5ef, fila1539) |
 | K-188 | [UX] Tela de administração da lista de times (lista no banco, histórico, carga inicial com as decisões do 052) | 057 | forge:ux-designer | 2026-10-30 | 2026-11-22 07:02 | retirado pela decisão 23a do dono (P-112-K188): times mudam por migração revista; reabre com mais de uma correção de time por mês em dois meses seguidos ou novo pedido do dono |
