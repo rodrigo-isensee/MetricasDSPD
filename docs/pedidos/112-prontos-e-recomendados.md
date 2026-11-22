@@ -488,6 +488,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.418 (tech-lead): segunda revalidação do review da F11.
 - E1.419 (qa-engineer): segunda revalidação do QA da F11.
 - E1.420 (node-backend): K-569, a constante única INICIO_DOS_DADOS sai de server/src/modulos/referencia/cortes.
+- E1.421 (qa-engineer): K-234, a conferência da entrega do Lote 2 acusou docs/qa/112-k234-lote1.
+- E1.422 (tech-lead): review do Lote 2 do K-234.
+- E1.423 (qa-engineer): QA do Lote 2 do K-234.
+- E1.424 (security-engineer): segurança do Lote 2 do K-234.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1795,3 +1799,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:58: roteiros do corte integrados (MR !178, develop 499f889e). E1.417 (arquiteto) data-model §6 do K-234 L2 escrito: chaves comparadas, recusas e o aviso de quadros_sha256 na forma antiga; forge-check docs rodado pelo Jarvis. Melhoria vista: varredura.ts:199 ainda grava quadros_sha256 na forma antiga; entra no L2b, que leva a varredura ao controle. Commit pedido (fila1601).
 - 2026-11-22 08:58: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-47.md d4668a3d45997efb44572cc2fbebd3691dc7bf97a7a87dda561427191bf8d1a6
 - 2026-11-22 08:58: E1.416 (revalidação do review da ADR 0037) aprovada em 27169e8c: A1 a A5 resolvidos (A4 como a P7 aberta ao dono). Commit do parecer e MR de docs, com o inventário (P3 a P6 respondidas), pedidos (fila1602). E1.420 (node-backend) leva a constante do K-569 para packages/metricas/src/core/criterios.ts com o instante de 03:00 UTC derivado, como a ADR manda; depois, review e QA do K-569 de novo.
+- 2026-11-22 08:59: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-99.md e340fa7f06947f9e1f256efa8330be9d668ad142797f39c7cd0cb373f4251bf5
+- 2026-11-22 08:59: entrega conferida c3f52b04e2bbdee5a51426eab60d2f54f8e7c149
+- 2026-11-22 09:00: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-154.md f2560dcf4a2035889649f65b10c718ff2e41b42846132759a090d06305f988cd
+- 2026-11-22 09:00: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-100.md 6b1e0d9d9c0840186adfa6f71d1c0ef4ffa8712e0cb18485e8229e827edfcfd2
+- 2026-11-22 09:00: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-32.md 78577879d8a25c7acf3775443ab9538dd617385cdd1a3daa47b4e4c8b8ad303b
+- 2026-11-22 09:00: K-234 L2: docs commitados (c3f52b04); a conferência acusou o parecer de QA do Lote 1 por base anterior ao commit dos pareceres (erro do Jarvis); E1.421 (qa-engineer) confere que é idêntico; entrega conferida em c3f52b04. Portões do Lote 2: E1.422 review, E1.423 QA, E1.424 segurança. ADR 0037: parecer aprovado commitado (5fb53a45) e estilo do inventário (abca7d55); MR de docs na janela.
