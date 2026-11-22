@@ -1903,3 +1903,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:34: K-234 L2 segunda volta enviada (8c9ad374); revalidações E1.449 QA e E1.450 review.
 - 2026-11-22 09:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-56.md 97c3c4b35e88f6eb6a1ce1ddd75b762eb114eb7f8e23d74ed2e11f59df4afca7
 - 2026-11-22 09:35: E1.440 (review da natureza) aprovado em f50181fa: 64/64, eslint limpo; M4 sobrevive (dublê ignora o campo IN), A1 recomendado; M2 equivalente, A2 cartão. Volta única E1.451 ao node-backend: segurança A1 (projetor compara o hash da natureza) e review A1 (dublê filtra os campos).
+- 2026-11-22 09:36: E1.449 (segunda revalidação do QA do K-234 L2) aprovada em 8c9ad374: 70 testes; ASC e sem ORDER BY morrem; sem LIMIT 1 confirmado equivalente; A2 (.pg) vira cartão. Falta o review E1.450.
