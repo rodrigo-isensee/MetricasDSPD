@@ -591,6 +591,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.521 (ux-designer): K-576, (1) na regra única do alvo de toque em docs/ux/design-system.
 - E1.522 (tech-lead): review do K-576.
 - E1.523 (qa-engineer): QA do K-576.
+- E1.524 (node-backend): K-577, leve a parte de e2e/scripts/verificar-fronteiras.
+- E1.525 (node-backend): K-577, a API em DSPD_MODO_MOCK (scripts/com-api-mock.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2153,3 +2155,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:38: K-576 commitado (5ebe7e53, f1651); entrega conferida; portões E1.522 review e E1.523 QA lançados.
 - 2026-11-22 11:40: E1.523 (QA do K-576) aprovada em 5ebe7e53: os cinco arquivos alinhados; isenção do link testável; A1 (dashboard-metricas e sustentacao-no-operacional ainda por largura), A2 (o que vale sem toque no link em frase) e A3 (preferencias-metricas/02-definicao.md:22) recomendados viram cartão. Falta o review E1.522. Carga chegou a 8,54.
 - 2026-11-22 11:40: E1.522 (review do K-576) aprovada em 5ebe7e53: resolve o A2 do review do K-574; A1 a A3 recomendados. K-576 verde; pareceres, MR e lote de docs pedidos (fila1652). Recomendados do review e do QA no cartão K-582.
+- 2026-11-22 11:45: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-67.md ed383c25466828f3f7157362834446d2ccc8fa3330357aeb8477f81b365f977c
+- 2026-11-22 11:45: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-68.md dc90787615d311c4b43b84dc4a3027ad6d6520d6940fc604aee5a9ce18040847
+- 2026-11-22 11:46: dono, pelo assistente: "nao fique parado". K-577 L1 (E1.524, fronteiras para tools/, worktree k577-l1) e L3 (E1.525, stub pela API em modo mock, worktree k577-l3) abertos em paralelo, como a ADR 0038 permite; base develop 51756abd. K-576 com os pareceres commitado (02526a5f, f1652), MR de docs na janela.
