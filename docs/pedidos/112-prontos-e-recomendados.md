@@ -279,6 +279,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.221 (tech-lead): review do K-530.
 - E1.222 (qa-engineer): QA do K-530.
 - E1.223 (security-engineer): revisão de segurança do K-530.
+- E1.224 (tech-lead): review do K-547.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1062,3 +1063,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 01:34: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-13.md 7d480e907bbc2efe5fe08f92f8ba7936bfd6b2f925b7aeab6b8aa233a4d1add4
 - 2026-11-21 01:34: K-530 commitado 4164ffbd com merge da develop b54229f0 (classe N, gatilho de segurança no server/package.json): portões E1.221 review, E1.222 QA e E1.223 segurança lançados. E1.220 (K-547) feita sem commit; commit pedido (fila1461). Lote do back do K-534 reprovado num teste do web que ele não toca (carga 1 a 12,6); reexecução pedida (fila1460).
 - 2026-11-21 01:34: K-534: o teste do web passou 3 de 3 sozinho (na integração e na develop pura): a falha foi carga; rearmado para a janela quieta, com os agentes de teste segurados (os portões do K-530 esperam). E1.218 (K-545, node-backend) feita sem commit: foraDoCalculo opcional (fotografia, openapi e O22.md regerados; aceitas.json vazio), portão do O22 sem dado real até carga_toque com sucesso e pendentes 0, coletor grava pendentes; 122 testes no server, 244 nos contratos; 3 mutantes mortos. Commit pelo assistente depois do lote do K-534 (fila1462). K-547 commitado 1715d51f.
+- 2026-11-21 01:38: portões lançados: E1.224 K-547.
+- 2026-11-22 01:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-89.md 4a8060ba84c092c47443f86255e319c2618aa3547a1d65a345e311a82f7d1bc4
