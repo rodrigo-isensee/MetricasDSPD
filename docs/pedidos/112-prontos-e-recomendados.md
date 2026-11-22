@@ -532,6 +532,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.462 (qa-engineer): QA do K548-4.
 - E1.463 (security-engineer): segurança do K548-4.
 - E1.464 (tech-lead): K-548, a conferência da entrega acusou changelog.
+- E1.465 (tech-lead): revalidação do review do K-234 Lote 2b.
+- E1.466 (qa-engineer): revalidação do QA do K-234 Lote 2b.
+- E1.467 (security-engineer): revalidação de segurança do K-234 Lote 2b.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1951,3 +1954,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:03: K548-4 enviado (db9033c2); a conferência acusou o fragmento de changelog fora do escopo; declarado pela E1.464 (tech-lead confere o fragmento) e a entrega cumpriu. Portões E1.461 review, E1.462 QA, E1.463 segurança.
 - 2026-11-22 10:04: E1.460 (volta do K-234 L2b) feita: TAREFAS_DA_BASE alargada pelo §3.5; .pg novo da varredura e do toque sem coleta_incremental; data-model §6; linha de falha conferida; guarda hash undefined provada; entidade coleta, mensagem com o reconhecimento e vetor literal; 109 testes, tsc e eslint limpos; mutantes mortos. Commits e merge do 2b no Lote 3 pedidos (fila1621).
 - 2026-11-22 10:04: E1.464 (tech-lead) conferiu o fragmento de changelog do K548-4: nome, seção Adicionado e texto certos; nada a mudar.
+- 2026-11-22 10:06: entrega conferida 16b5dfa8f1a83af48982349fe98b808955e795f0
+- 2026-11-22 10:06: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-167.md d31643eacad2dc0ded5d7e0cefc005d83fcab26cb01dc17146c0281fdf9064f2
+- 2026-11-22 10:06: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-113.md 497416121a9d658d6a011cb6e1ebb0fe22a4f28c44efc080ece7cc5d5f7327db
+- 2026-11-22 10:06: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-38.md 2f97f14489f942d03e048e54fe9bb115ebada8a36aa16a60846a5f5c1a250828
+- 2026-11-22 10:06: K-234 L2b volta enviada (16b5dfa8), entrega conferida; revalidações E1.465 review, E1.466 QA, E1.467 segurança. Merge do 2b no Lote 3 pedido na fila1621.
