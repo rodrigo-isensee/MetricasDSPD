@@ -6,13 +6,21 @@ import type { Page } from '@playwright/test'
 // `dataReferencia` do próprio stub. Com a API real (Postgres) o corpo já vem completo e a rota não muda nada.
 export async function completarReferencia(page: Page): Promise<void> {
   await page.route(/\/api\/v1\/referencia(\?.*)?$/, async (route) => {
-    const resposta = await route.fetch();
-    const corpo = (await resposta.json()) as { dataReferencia: string; ultimaColeta?: unknown; versaoCriterio?: string };
-    if (corpo.ultimaColeta && corpo.versaoCriterio) return route.fulfill({ response: resposta });
-    const d = corpo.dataReferencia;
+    const resposta = await route.fetch()
+    const corpo = (await resposta.json()) as {
+      dataReferencia: string
+      ultimaColeta?: unknown
+      versaoCriterio?: string
+    }
+    if (corpo.ultimaColeta && corpo.versaoCriterio) return route.fulfill({ response: resposta })
+    const d = corpo.dataReferencia
     await route.fulfill({
       response: resposta,
-      json: { dataReferencia: d, ultimaColeta: { businessmap: `${d}T06:00:00-03:00`, acelerato: `${d}T06:00:00-03:00` }, versaoCriterio: 'teste' },
-    });
-  });
+      json: {
+        dataReferencia: d,
+        ultimaColeta: { businessmap: `${d}T06:00:00-03:00`, acelerato: `${d}T06:00:00-03:00` },
+        versaoCriterio: 'teste',
+      },
+    })
+  })
 }

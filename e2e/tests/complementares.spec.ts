@@ -8,10 +8,34 @@ const CHAVE = 'metricas-dspd:preferencias:v1'
 const MOCK = new Set(['O22', 'O26', 'T13', 'T14', 'E6', 'E8', 'S8'])
 
 const PAINEIS = [
-  { rota: '/operacional?cadencia=semanal', n: 15, ids: ['O5', 'O6', 'O8', 'O19', 'O22', 'O20', 'O24', 'O21', 'O25', 'O26', 'O11', 'O13', 'O14', 'O16', 'O27'] },
+  {
+    rota: '/operacional?cadencia=semanal',
+    n: 15,
+    ids: [
+      'O5',
+      'O6',
+      'O8',
+      'O19',
+      'O22',
+      'O20',
+      'O24',
+      'O21',
+      'O25',
+      'O26',
+      'O11',
+      'O13',
+      'O14',
+      'O16',
+      'O27',
+    ],
+  },
   { rota: '/tatico', n: 8, ids: ['T6', 'T8', 'T15', 'T11', 'T12', 'T10', 'T13', 'T14'] },
   { rota: '/estrategico', n: 6, ids: ['E9', 'E4', 'E5', 'E6', 'E7', 'E8'] },
-  { rota: '/operacional?cadencia=sustentacao', n: 6, ids: ['O17', 'S8', 'S9', 'S10', 'S11', 'S12'] },
+  {
+    rota: '/operacional?cadencia=sustentacao',
+    n: 6,
+    ids: ['O17', 'S8', 'S9', 'S10', 'S11', 'S12'],
+  },
 ] as const
 
 // Total de complementares do Operacional (visão semanal), lido da tabela acima: o cartão novo muda um só lugar.
@@ -45,18 +69,27 @@ for (const tela of TELAS) {
     test.use({ viewport: { width: tela.width, height: tela.height } })
 
     for (const p of PAINEIS) {
-      test(`COMP-01 ${p.rota}: recolhida, abre com ${p.n} cartões (selo fictício só onde status é mock), axe AA`, async ({ page, painel, problemas }) => {
+      test(`COMP-01 ${p.rota}: recolhida, abre com ${p.n} cartões (selo fictício só onde status é mock), axe AA`, async ({
+        page,
+        painel,
+        problemas,
+      }) => {
         await painel.ir(p.rota)
         await painel.esperarPronto()
         const det = page.getByTestId('mais-metricas')
-        await expect(det.getByText(new RegExp(`Mais métricas (deste painel|desta visão) · ${p.n} complementares`))).toBeVisible()
+        await expect(
+          det.getByText(
+            new RegExp(`Mais métricas (deste painel|desta visão) · ${p.n} complementares`),
+          ),
+        ).toBeVisible()
         await expect(det).not.toHaveAttribute('open', '')
         for (const id of p.ids) await expect(page.getByTestId(`metrica-${id}`)).toHaveCount(0)
         await det.locator('summary').click()
         for (const id of p.ids) {
           const c = page.getByTestId(`metrica-${id}`)
           await expect(c).toHaveAttribute('data-estado', /^(ok|vazio|insuficiente)$/)
-          if (MOCK.has(id)) await expect(c.getByTestId('selo-ficticio')).toHaveText('Dados fictícios')
+          if (MOCK.has(id))
+            await expect(c.getByTestId('selo-ficticio')).toHaveText('Dados fictícios')
           else await expect(c.getByTestId('selo-ficticio')).toHaveCount(0)
         }
         await painel.esperarPronto()
@@ -77,9 +110,13 @@ for (const tela of TELAS) {
       await expect(page.getByTestId('metrica-E4')).toHaveCount(0)
     })
 
-    test('COMP-03 catálogo: contador em linhas bate com a tabela, grupos Complementar e Núcleo somam o total, axe AA', async ({ page }) => {
+    test('COMP-03 catálogo: contador em linhas bate com a tabela, grupos Complementar e Núcleo somam o total, axe AA', async ({
+      page,
+    }) => {
       await page.goto('/metricas')
-      await expect(page.getByRole('heading', { level: 1, name: 'Catálogo de métricas' })).toBeVisible()
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Catálogo de métricas' }),
+      ).toBeVisible()
       const contagem = page.getByTestId('contagem-catalogo')
       const linhasDaTabela = page.getByRole('table').getByRole('row')
       await expect(contagem).toHaveText(/^\d+ de \d+ linhas$/)
@@ -102,10 +139,16 @@ for (const tela of TELAS) {
 
     test('COMP-04 preferências: grupo Complementares por painel, axe AA', async ({ page }) => {
       await page.goto('/preferencias')
-      await expect(page.getByRole('heading', { level: 1, name: 'Preferências de métricas' })).toBeVisible()
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Preferências de métricas' }),
+      ).toBeVisible()
       await expect(page.getByTestId('contador-sustentacao')).toContainText('6 de 6 complementares')
-      await expect(page.getByTestId('contador-operacional')).toContainText(`${N_OPERACIONAL} de ${N_OPERACIONAL} complementares`)
-      await expect(page.getByTestId('grupo-sustentacao').getByRole('group', { name: 'Complementares' })).toBeVisible()
+      await expect(page.getByTestId('contador-operacional')).toContainText(
+        `${N_OPERACIONAL} de ${N_OPERACIONAL} complementares`,
+      )
+      await expect(
+        page.getByTestId('grupo-sustentacao').getByRole('group', { name: 'Complementares' }),
+      ).toBeVisible()
       const r = await rodarAxe(page)
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
       expect(await semRolagemHorizontal(page)).toBe(true)
@@ -116,7 +159,10 @@ for (const tela of TELAS) {
 test.describe('complementares: fluxos a 1280 px', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test('COMP-05 "Leia junto" no núcleo abre a seção e leva o foco ao cartão', async ({ page, painel }) => {
+  test('COMP-05 "Leia junto" no núcleo abre a seção e leva o foco ao cartão', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=semanal')
     await painel.esperarPronto()
     const leia = page.getByTestId('leia-junto-o3')
@@ -127,20 +173,28 @@ test.describe('complementares: fluxos a 1280 px', () => {
     await expect(cartao.getByRole('heading', { name: 'Previsibilidade' })).toBeFocused()
   })
 
-  test('COMP-05b "Leia junto" do O3 lista O5, O6 e O8 e o caminho O3 para O5 abre o cartão', async ({ page, painel }) => {
+  test('COMP-05b "Leia junto" do O3 lista O5, O6 e O8 e o caminho O3 para O5 abre o cartão', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=semanal')
     await painel.esperarPronto()
     const leia = page.getByTestId('leia-junto-o3')
-    for (const c of ['O5', 'O6', 'O8']) await expect(leia.getByRole('link', { name: new RegExp(c) })).toBeVisible()
+    for (const c of ['O5', 'O6', 'O8'])
+      await expect(leia.getByRole('link', { name: new RegExp(c) })).toBeVisible()
     await leia.getByRole('link', { name: /O5/ }).click()
     const cartao = page.getByTestId('metrica-O5')
     await expect(cartao).toBeVisible()
     await expect(cartao.getByRole('heading', { name: 'Eficiência de fluxo' })).toBeFocused()
   })
 
-  test('COMP-12 catálogo: O17 está na Sustentação (Acelerato) e a coluna Dados diz "Real" ou "Sem dado real" nas 67', async ({ page }) => {
+  test('COMP-12 catálogo: O17 está na Sustentação (Acelerato) e a coluna Dados diz "Real" ou "Sem dado real" nas 67', async ({
+    page,
+  }) => {
     await page.goto('/metricas')
-    await expect(page.getByRole('row', { name: /^O17 .*Sustentação.*Acelerato/ })).toContainText('Real')
+    await expect(page.getByRole('row', { name: /^O17 .*Sustentação.*Acelerato/ })).toContainText(
+      'Real',
+    )
     await expect(page.getByRole('row', { name: /^O5 / })).toContainText('Real')
     await expect(page.getByRole('row', { name: /^O3 / })).toContainText('Real')
     const reais = await page.getByRole('cell', { name: 'Real', exact: true }).count()
@@ -163,7 +217,8 @@ test.describe('complementares: fluxos a 1280 px', () => {
       await page.getByTestId('mais-metricas').locator('summary').click()
       await painel.esperarPronto()
       const faixa = page.getByTestId('faixa-atencao')
-      if (await faixa.count()) for (const id of p.ids) await expect(faixa).not.toContainText(new RegExp(`\\b${id}\\b`))
+      if (await faixa.count())
+        for (const id of p.ids) await expect(faixa).not.toContainText(new RegExp(`\\b${id}\\b`))
     })
   }
 
@@ -173,39 +228,63 @@ test.describe('complementares: fluxos a 1280 px', () => {
     await expect(page.locator('[data-testid^="metrica-"]')).toHaveCount(0)
   })
 
-  test('COMP-09 ocultar complementar reduz a contagem e remove o Leia junto', async ({ page, painel }) => {
+  test('COMP-09 ocultar complementar reduz a contagem e remove o Leia junto', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=semanal')
     await page.getByTestId('mais-metricas').locator('summary').click()
-    await page.getByTestId('metrica-O6').getByRole('button', { name: 'Ocultar esta métrica O6' }).click()
+    await page
+      .getByTestId('metrica-O6')
+      .getByRole('button', { name: 'Ocultar esta métrica O6' })
+      .click()
     await expect(page.getByText(new RegExp(`· ${N_OPERACIONAL - 1} complementares`))).toBeVisible()
     await expect(page.getByTestId('leia-junto-o3').getByRole('link', { name: /O6/ })).toHaveCount(0)
   })
 
-  test('COMP-15 O13 e O16 trazem link para o O15 (L-1) e O6 nunca mostra "Fora da meta" (L-7)', async ({ page, painel }) => {
+  test('COMP-15 O13 e O16 trazem link para o O15 (L-1) e O6 nunca mostra "Fora da meta" (L-7)', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=semanal')
     await page.getByTestId('mais-metricas').locator('summary').click()
     for (const codigo of ['O13', 'O16']) {
       await expect(
-        page.getByTestId(`metrica-${codigo}`).getByRole('link', { name: 'Onde os bugs são encontrados (O15)' }),
+        page
+          .getByTestId(`metrica-${codigo}`)
+          .getByRole('link', { name: 'Onde os bugs são encontrados (O15)' }),
       ).toHaveAttribute('href', '#o15')
     }
-    await expect(page.getByTestId('metrica-O6')).toContainText('Referência do briefing: abaixo de 2,5')
+    await expect(page.getByTestId('metrica-O6')).toContainText(
+      'Referência do briefing: abaixo de 2,5',
+    )
     await expect(page.getByTestId('metrica-O6')).not.toContainText(/fora da meta/i)
   })
 
-  test('COMP-10 tudo oculto: a seção vira uma linha de aviso, nunca some calada', async ({ page, painel }) => {
+  test('COMP-10 tudo oculto: a seção vira uma linha de aviso, nunca some calada', async ({
+    page,
+    painel,
+  }) => {
     await guardar(page, { tatico: ['t6', 't8', 't15', 't10', 't11', 't12', 't13', 't14'] })
     await painel.ir('/tatico')
     await painel.esperarPronto()
     await expect(page.getByTestId('mais-metricas')).toHaveCount(0)
-    await expect(page.getByTestId('mais-metricas-ocultas')).toHaveText('8 complementares ocultas pelas suas preferências.')
+    await expect(page.getByTestId('mais-metricas-ocultas')).toHaveText(
+      '8 complementares ocultas pelas suas preferências.',
+    )
   })
 
-  test('COMP-11 "Restaurar padrão" volta tudo e abre a seção no painel', async ({ page, painel }) => {
+  test('COMP-11 "Restaurar padrão" volta tudo e abre a seção no painel', async ({
+    page,
+    painel,
+  }) => {
     await guardar(page, { tatico: ['t6'], estrategico: ['e4', 'e5'] })
     await page.goto('/preferencias')
     await page.getByRole('button', { name: 'Restaurar padrão' }).click()
-    await page.getByRole('dialog', { name: 'Restaurar o padrão?' }).getByRole('button', { name: 'Restaurar', exact: true }).click()
+    await page
+      .getByRole('dialog', { name: 'Restaurar o padrão?' })
+      .getByRole('button', { name: 'Restaurar', exact: true })
+      .click()
     await page.getByRole('link', { name: 'Tático', exact: true }).first().click()
     await expect(painel.h1).toHaveText('Tático')
     await expect(page.getByTestId('mais-metricas')).toHaveAttribute('open', '')
@@ -213,7 +292,10 @@ test.describe('complementares: fluxos a 1280 px', () => {
     await expect(page.getByTestId('metrica-T8')).toBeVisible()
   })
 
-  test('COMP-12 S8 e S12: denominador dos informados na tabela; cobertura "n de N" só quando parcial', async ({ page, painel }) => {
+  test('COMP-12 S8 e S12: denominador dos informados na tabela; cobertura "n de N" só quando parcial', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/operacional?cadencia=sustentacao')
     await painel.esperarPronto()
     const det = page.getByTestId('mais-metricas')
@@ -231,13 +313,34 @@ test.describe('complementares: fluxos a 1280 px', () => {
     await expect(s12.getByTestId('campo-sem-fonte-S12')).toHaveCount(0)
   })
 
-  test('COMP-13 "Leia junto" em todos os cartões do núcleo que têm complementares', async ({ page, painel }) => {
+  test('COMP-13 "Leia junto" em todos os cartões do núcleo que têm complementares', async ({
+    page,
+    painel,
+  }) => {
     const esperado: Record<string, Record<string, string[]>> = {
-      '/operacional?cadencia=semanal': { o3: ['O5', 'O6', 'O8', 'O26'], o4: ['O8', 'O25'], o9: ['O22'], o7: ['O20', 'O25'], o10: ['O11', 'O22', 'O24'], o15: ['O13', 'O16', 'O27'] },
-      '/tatico': { t1: ['T6', 'T13'], t4: ['T8', 'T11'], t5: ['O14'], t9: ['T6', 'E5', 'E6', 'T14'] },
+      '/operacional?cadencia=semanal': {
+        o3: ['O5', 'O6', 'O8', 'O26'],
+        o4: ['O8', 'O25'],
+        o9: ['O22'],
+        o7: ['O20', 'O25'],
+        o10: ['O11', 'O22', 'O24'],
+        o15: ['O13', 'O16', 'O27'],
+      },
+      '/tatico': {
+        t1: ['T6', 'T13'],
+        t4: ['T8', 'T11'],
+        t5: ['O14'],
+        t9: ['T6', 'E5', 'E6', 'T14'],
+      },
       '/operacional?cadencia=diaria': { bloqueados: ['T10', 'O19'], o1: ['O20'] },
       '/estrategico': { e1: ['E4', 'E5', 'E9'], e2: ['E7'] },
-      '/operacional?cadencia=sustentacao': { s1: ['S9', 'S10', 'PV1'], s2: ['S8', 'S12', 'PV1'], s3: ['S8', 'S12'], s5: ['S11'], s7: ['S11'] },
+      '/operacional?cadencia=sustentacao': {
+        s1: ['S9', 'S10', 'PV1'],
+        s2: ['S8', 'S12', 'PV1'],
+        s3: ['S8', 'S12'],
+        s5: ['S11'],
+        s7: ['S11'],
+      },
     }
     for (const [rota, cartoes] of Object.entries(esperado)) {
       await painel.ir(rota)
@@ -245,12 +348,16 @@ test.describe('complementares: fluxos a 1280 px', () => {
       for (const [id, codigos] of Object.entries(cartoes)) {
         const links = page.getByTestId(`leia-junto-${id}`).getByRole('link')
         await expect(links).toHaveCount(codigos.length)
-        for (const [i, c] of codigos.entries()) await expect(links.nth(i)).toContainText(new RegExp(`^${c} `))
+        for (const [i, c] of codigos.entries())
+          await expect(links.nth(i)).toContainText(new RegExp(`^${c} `))
       }
     }
   })
 
-  test('COMP-14 "Leia junto" entre painéis: T5 leva ao O14 e O15 ao O27, com hash e foco no cartão', async ({ page, painel }) => {
+  test('COMP-14 "Leia junto" entre painéis: T5 leva ao O14 e O15 ao O27, com hash e foco no cartão', async ({
+    page,
+    painel,
+  }) => {
     await painel.ir('/tatico')
     await painel.esperarPronto()
     const t5 = page.getByTestId('leia-junto-t5').getByRole('link', { name: /O14/ })

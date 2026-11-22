@@ -52,7 +52,10 @@ test.beforeEach(async ({ page }) => {
 
 test.describe('099 G3: com a API sem dado real, nenhum número, selo ou simulado', () => {
   for (const [nome, rota] of PAINEIS_COM_CARTOES) {
-    test(`${nome}: todo cartão mostra "Sem dado real" e o motivo, sem número, selo, faixa nem marca "Simulado"`, async ({ painel, page }) => {
+    test(`${nome}: todo cartão mostra "Sem dado real" e o motivo, sem número, selo, faixa nem marca "Simulado"`, async ({
+      painel,
+      page,
+    }) => {
       await painel.ir(rota)
       await painel.esperarPronto()
       await abrirMaisMetricas(page)
@@ -67,16 +70,26 @@ test.describe('099 G3: com a API sem dado real, nenhum número, selo ou simulado
         await expect(bloco, `${codigo}: "Sem dado real"`).toContainText('Sem dado real')
         await expect(cartao.getByTestId(`motivo-sem-dado-real-${codigo}`)).toContainText(MOTIVO)
         // nenhum número: o cartão não traz leitura, base, gráfico nem tabela; só o bloco do estado
-        for (const parte of [`leitura-${codigo}`, `base-${codigo}`]) await expect(cartao.getByTestId(parte), `${codigo}: ${parte}`).toHaveCount(0)
-        await expect(cartao.locator('table, svg[role="img"], canvas'), `${codigo}: gráfico ou tabela`).toHaveCount(0)
-        await expect(cartao.locator('[data-testid*="simulado"]'), `${codigo}: selo, faixa ou marca`).toHaveCount(0)
+        for (const parte of [`leitura-${codigo}`, `base-${codigo}`])
+          await expect(cartao.getByTestId(parte), `${codigo}: ${parte}`).toHaveCount(0)
+        await expect(
+          cartao.locator('table, svg[role="img"], canvas'),
+          `${codigo}: gráfico ou tabela`,
+        ).toHaveCount(0)
+        await expect(
+          cartao.locator('[data-testid*="simulado"]'),
+          `${codigo}: selo, faixa ou marca`,
+        ).toHaveCount(0)
       }
       await expect(page.locator('[data-testid*="simulado"]')).toHaveCount(0)
       await expect(page.getByRole('main').getByText(/Simulado|Dados de exemplo/)).toHaveCount(0)
     })
   }
 
-  test('Resumo: as duas tendências mostram "Sem dado real", sem selo nem a palavra "Simulado"', async ({ painel, page }) => {
+  test('Resumo: as duas tendências mostram "Sem dado real", sem selo nem a palavra "Simulado"', async ({
+    painel,
+    page,
+  }) => {
     await painel.ir(ROTAS.operacionalResumo)
     await painel.esperarPronto()
     for (const id of ['tendencia-fluxo', 'tendencia-sustentacao']) {
