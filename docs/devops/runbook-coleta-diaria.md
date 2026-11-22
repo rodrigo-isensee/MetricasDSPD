@@ -8,13 +8,13 @@ Decisões do dono e riscos aceitos: ADR 0022 item 6 e ADR 0023 §8. Desenho: `do
 
 Horários em America/Sao_Paulo (o fuso está na própria unidade, o relógio do host pode ficar em UTC).
 
-| Unidade (`deploy/systemd/`) | Quando | Comando dentro do container |
-|---|---|---|
-| `metricas-coleta-businessmap.timer` | todo dia 06:00 | `dist/entradas/coleta-businessmap.js incremental --projetar` |
-| `metricas-coleta-acelerato.timer` | todo dia 06:30 | `dist/entradas/coleta.js ac` |
-| `metricas-coleta-acelerato-releitura.timer` | domingo 07:30 | `dist/entradas/coleta.js ac --releitura` |
-| `metricas-referencias.timer` | domingo 05:00 | em sequência: `ref-sync-businessmap.js`, `ref-sync-ac.js`, `ref-sync-calendario.js`, `ref-sync-apontamento.js` (todas em `dist/entradas/`) |
-| `metricas-coleta-falha@.service` | `OnFailure=` de cada serviço acima | e-mail ao dono |
+| Unidade (`deploy/systemd/`)                 | Quando                             | Comando dentro do container                                                                                                                |
+| ------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `metricas-coleta-businessmap.timer`         | todo dia 06:00                     | `dist/entradas/coleta-businessmap.js incremental --projetar`                                                                               |
+| `metricas-coleta-acelerato.timer`           | todo dia 06:30                     | `dist/entradas/coleta.js ac`                                                                                                               |
+| `metricas-coleta-acelerato-releitura.timer` | domingo 07:30                      | `dist/entradas/coleta.js ac --releitura`                                                                                                   |
+| `metricas-referencias.timer`                | domingo 05:00                      | em sequência: `ref-sync-businessmap.js`, `ref-sync-ac.js`, `ref-sync-calendario.js`, `ref-sync-apontamento.js` (todas em `dist/entradas/`) |
+| `metricas-coleta-falha@.service`            | `OnFailure=` de cada serviço acima | e-mail ao dono                                                                                                                             |
 
 Cada serviço chama `docker compose --profile coleta run --rm coleta <script> [args]` (serviço `coleta` do `docker-compose.yml`, imagem do servidor, sem porta publicada). O **Apontamento** (horas do BusinessMap) não tem timer próprio: o incremental roda como etapa do `dist/entradas/coleta-businessmap.js incremental` das 06:00, desde que `PESSOA_ELIMINADA_SAL` esteja no `coleta.env` e a carga inicial do Apontamento (item 4a) já tenha sido feita. As referências (dicionários do BusinessMap e do Acelerato, calendário e subgrupos do Apontamento) rodam toda semana na unidade `metricas-referencias` (domingo 05:00); ela só usa o banco (papel `dspd_ref`), não chama BusinessMap nem Acelerato e não leva credencial no arquivo da unidade. O container `coleta` recebe o `coleta.env` inteiro (apikey, senha do MySQL, sal), embora esses scripts só leiam o banco; o Compose já define `PG_REF_URL` do `dspd_ref` a partir de `DSPD_PWD_REF`, então **não** ponha `PG_REF_URL` no `coleta.env` (nunca com a URL do migrador nem a do coletor). Com `Persistent=true`, se a VM estiver desligada no domingo a unidade roda no boot, talvez junto da coleta; os scripts são idempotentes. A carga inicial (BusinessMap, Apontamento, Acelerato), `bm:criterios-classe-servico` (usa o papel migrador, que o container de coleta não recebe, e grava uma vez só) e a pesquisa de percepção NÃO são agendados: são manuais, com o dono presente (ADR 0022 item 4; ADR 0023 §8).
 
@@ -115,3 +115,16 @@ Para voltar uma versão da imagem: `git -C /opt/metricas-dspd checkout <tag ou c
 - `docker build` da imagem e `docker compose config`: feitos; a imagem traz `docs/architecture/fontes/`.
 - `shellcheck` no `aviso-falha.sh`: limpo. `systemd-analyze calendar` confirma os horários em America/Sao_Paulo. `systemd-analyze verify` não pôde validar por completo no ambiente do agente (diretório de trabalho `/opt/metricas-dspd` inexistente fora da VM): rodar na instalação (item 4).
 - Nenhuma coleta foi executada e nenhum container subiu contra base real.
+
+## 9. Varredura de presença e reconciliação (K-530, F5 do plano 052)
+
+`pnpm --filter @metricas-dspd/server run bm:varredura` (sem argumentos; sem timer: agendar é do dono). Lê só `GET /cards` (`fields=card_id,archived_at,discarded_at`) nos três estados de cada quadro de `BUSINESSMAP_QUADROS_IDS`, sob a trava da fonte.
+
+- Card da base que não aparece em nenhum quadro configurado ganha uma versão nova em `stg_card` com `excluido_detectado = true` (nada é apagado). Só com todos os quadros lidos por inteiro; acima de 20 % da base, nada é marcado e a execução fecha `parcial` (`exclusao_em_massa`).
+- Reconciliação: uma linha por dia, quadro (`entidade = card_<quadro>`) e tipo (`cards_no_recorte`, `arquivados_no_recorte`) em `ctl_reconciliacao`; o recorte de arquivados e descartados é o início da última carga inicial. A primeira linha do dia vale.
+- Quadro que volta sem nenhum card nos três estados, mas que tinha cards na base, é leitura incompleta daquele quadro (`quadro_vazio`): nada é marcado em nenhum quadro e a execução fecha `parcial` (ou `falha`, se nada foi lido).
+- **Sair do parcial `quadro_vazio` quando todos os cards de um quadro foram excluídos de verdade** (a varredura não distingue isso de resposta vazia com status 200 e segura as marcas de todos os quadros): (1) o operador abre o quadro na ferramenta e confere, nos três estados (ativos, arquivados, descartados), que não há nenhum card; (2) confere em `ctl_coleta_falha` que a falha da execução é `varredura_<quadro>` com `quadro_vazio` e que não houve erro de acesso na leitura desse quadro; (3) com a exclusão confirmada, leva o caso ao dono, porque o código não decide a regra: o dono diz se o quadro sai de `BUSINESSMAP_QUADROS_IDS` (a varredura seguinte lê os demais quadros e marca os ausentes) ou se a exclusão é esperada e exige decisão sobre a guarda. Nada é apagado nem editado à mão em `stg_card`. Se o quadro ainda tem cards na ferramenta, o problema é de leitura (chave, permissão ou filtro): corrigir e rodar de novo.
+- **Hoje, card movido para um quadro fora de `BUSINESSMAP_QUADROS_IDS` é marcado como excluído** (some das listas configuradas e não há como distinguir de exclusão). Se isso é o desejado depende de decisão do dono; o comportamento não foi alterado.
+- Saída 0 = sucesso, 3 = parcial ou trava ocupada, 1 = erro. A execução fica em `ctl_coleta` com `tarefa = 'varredura'`.
+
+**Como medir o pronto da T2.2 (sete execuções diárias seguidas, na máquina do dono):** sete linhas consecutivas de `ctl_coleta` com `tarefa = 'coleta_incremental'` e `status = 'sucesso'` em dias civis seguidos, pelo menos uma `tarefa = 'varredura'` com `status = 'sucesso'` nesse período e, em `ctl_reconciliacao`, a divergência (`divergencia_pct`) conferida pelo dono nos tipos acima.

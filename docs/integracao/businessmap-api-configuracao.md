@@ -67,7 +67,7 @@ Todos GET.
 - **Responsáveis** (`owner_user_id`, `co_owner_ids`): pedidos à parte da lista de 4a, lidos **só em memória** e entregues ao projetor na mesma execução, que os grava apenas em `dim_card.responsaveis` e `dim_card_versao.responsaveis` (data-model §9, decisão do usuário de 2026-10-10); nunca em `stg_`. Também alimentam, em memória, `houveTroca` (O26) e a faixa do E8 (ADR 0020 4b e 5). A API do projeto nunca devolve visão por pessoa. **R-1** (reidentificação no E8 e no T14) foi decidida em 2026-10-16 (B, ADR 0020 item 9). Nomes dos responsáveis: §4.9.
 - Campos marcados `[NÃO LIDO]` só entram na lista depois do spike da fase 3; campo novo exige alteração da ADR 0020.
 - Card individual: `GET /cards/{card_id}` [DOC].
-- Exclusão: a API tem `deleteMany`, mas **não há listagem de excluídos** [INF]; usamos a varredura semanal de presença (`stg_card_presenca`, `excluido_detectado`), já no modelo.
+- Exclusão: a API tem `deleteMany`, mas **não há listagem de excluídos** [INF]; usamos a varredura semanal de presença, que grava versão nova de `stg_card` com `excluido_detectado = true` e a contagem em `ctl_reconciliacao`. A tabela `stg_card_presenca` existe (migração `0004_bm_staging`), mas a varredura desta entrega não a usa.
 
 ### 4.3 Histórico de transições
 Duas rotas [DOC], ambas pedem validação no swagger:

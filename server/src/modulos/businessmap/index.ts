@@ -26,3 +26,6 @@ export { coletarToque, TETO_TOQUE_POR_EXECUCAO, VERSAO_COLETOR_TOQUE, type DepsT
 export { analisarArgumentosToque, executarCargaToque } from './toque-comando.js';
 export { gravarLeitura, projetarToque } from './toque-gravacao.js';
 export { lerDominioBm, analisarDominioBm, sincronizarDominioBm, dominiosDeLinhas, motivosDeLinhas, type ResultadoDominioBm } from './dominio-businessmap.js';
+export {
+  analisarArgumentosVarredura, divergenciaPct, executarVarredura, varrerPresenca, VERSAO_COLETOR_VARREDURA, type DepsVarredura, type ResultadoVarredura,
+} from './varredura.js';

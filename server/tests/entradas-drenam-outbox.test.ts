@@ -11,6 +11,7 @@ describe.each([
   ['coleta-businessmap', 'poolColetor', 'poolColetor?.end()'],
   ['apontamento-businessmap', 'pool', 'pool?.end()'],
   ['carga-toque-businessmap', 'pool', 'pool?.end()'],
+  ['varredura-businessmap', 'pool', 'pool?.end()'],
 ])('entrada %s drena a outbox no finally', (nome, nomePool, fechar) => {
   const s = fonte(nome);
   const f = finalmente(s);
