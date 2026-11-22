@@ -287,6 +287,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.229 (tech-lead): review do K-537.
 - E1.230 (qa-engineer): QA do K-537.
 - E1.231 (tech-lead): review do K-548.
+- E1.232 (node-backend): volta do K-530, testes da guarda de massa e da fronteira, quadro vazio, data-model.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1095,3 +1096,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:10: K-547 na develop do back (MR !158, develop a5d1a4cb). K-548 commitado 8c1f7e7d; review a seguir.
 - 2026-11-21 02:10: portões lançados: E1.231 K-548.
 - 2026-11-22 02:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-92.md 6cbfb626028f972fb39c69b45025ad5de21d75fb91ca0767d75150d534da692a
+- 2026-11-22 02:12: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-29.md 3c3e411fd9d677cc75ac3d62162aa216724f7c975a3610e7abb3c137192b184d
+- 2026-11-22 02:12: E1.221 (tech-lead): review do K-530 aprovado, sem bloqueante; 6 de 8 mutantes mortos; 5 recomendados (A2 quadro vazio marca tudo, sonda S1 confirmou; A3 card movido para quadro fora da configuração vira excluído, regra sem pergunta: vira P-K530-3 ao dono; A5 teto H1 excedido, 346 linhas, o PR traz teto: excedido). Volta única E1.232 ao node-backend com os 2 bloqueantes do QA e A1, A2, A4 do review.
