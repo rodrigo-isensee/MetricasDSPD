@@ -36,6 +36,9 @@ export function selecionarAC(
   )
 }
 
+/** Chamado sem sistema (categoria nula, vazia ou só espaços): nunca vira linha por sistema; é contado à parte (K-460). */
+export const semSistemaAC = (categoria: string): boolean => categoria.trim() === ''
+
 export const noIntervalo = (ctx: ContextoAC, ms: number | null, j: Intervalo): boolean => {
   if (ms === null) return false
   const d = diaLocal(ms, ctx.cal)
