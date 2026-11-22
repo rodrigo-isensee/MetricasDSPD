@@ -956,3 +956,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-82.md 46265a5f85fdc70468139ff9a92f8e5f6b78abd64a088b4fd5ff667e50ec7f80
 - 2026-11-21 23:32: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-53.md 43a8435e0ae337b25c65b92c2bf5d137629b1ebb530d305cc8ead102b63c26ba
 - 2026-11-21 23:32: Portões do K-535 (classe N) selados: E1.196 review (tech-lead-82) e E1.197 QA (qa-engineer-53); lançados depois do lote do K-523, que começou (load 2,90).
+- 2026-11-21 23:33: E1.191 (tech-lead): revalidação 2 do review do K-534 aprovada, head 8bd3c6bc; lista de leitores conferida por leitura (só dois, ambos com stub); 3 mutantes acusados. A2 recomendado (varredura não segue imports do próprio teste) anexado ao K-540. Falta a segurança E1.192.
