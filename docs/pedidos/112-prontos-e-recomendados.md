@@ -562,6 +562,7 @@ DECISÃO DO DONO (2026-11-22 09:16): P-K234-1 (31a): campo que já estava no map
 DECISÃO DO DONO (2026-11-22 09:17): C0 na homologação: o dono roda a conferência no ambiente dele, mais tarde, com o roteiro docs/qa/112-corte-c0-roteiro.md e só leitura; a carga do passado (C1) segue esperando o resultado → "Eu rodo mais tarde" · atributos: confere=seguro; forge=0.47.14
 ORDEM DO DONO (2026-11-22 09:18): relançar os cinco trabalhos parados com os mesmos briefs selados: volta do K-569 continuando das edições feitas, revalidações do K-234 L2 e do K548-1 → "Pode retomar" · cartão: E1.433
 ORDEM DO DONO (2026-11-22 09:18): tocar até o fim tudo o que não depende do dono, no teto do time: lotes restantes do K-234 (L2b, L3, L4), do K-548 (K548-4 a K548-7), seguimentos do K-530 (K-567, K-568), corte (C4 a C8 depois da carga), K-562, cartões recomendados → "Acabe tudo que não depende de mim" · cartão: E1.433
+PERGUNTA AO DONO (2026-11-22 09:19): "PERGUNTA AO DONO (P-112-K563, O17 e os chamados sem sistema): 32a) [recomendada] [reversível] o contrato e o cálculo do O17 ganham a contagem de sem sistema e a tela mostra a mesma linha do S12; 32b) aceitar que as barras do O17 não fechem com o total; 32c) só uma nota fixa sem número; 32d) decidam vocês (segue 32a)."
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
