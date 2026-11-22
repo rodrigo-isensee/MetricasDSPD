@@ -253,6 +253,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.195 (qa-engineer): QA do lote do front K-516/K-458/K-518 (revalidação).
 - E1.196 (tech-lead): review do K-535.
 - E1.197 (qa-engineer): QA do K-535.
+- E1.198 (devops-engineer): volta 3 do K-534, pontos cegos da varredura de leitores do .env (inclui o K-540).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -957,3 +958,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:32: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-53.md 43a8435e0ae337b25c65b92c2bf5d137629b1ebb530d305cc8ead102b63c26ba
 - 2026-11-21 23:32: Portões do K-535 (classe N) selados: E1.196 review (tech-lead-82) e E1.197 QA (qa-engineer-53); lançados depois do lote do K-523, que começou (load 2,90).
 - 2026-11-21 23:33: E1.191 (tech-lead): revalidação 2 do review do K-534 aprovada, head 8bd3c6bc; lista de leitores conferida por leitura (só dois, ambos com stub); 3 mutantes acusados. A2 recomendado (varredura não segue imports do próprio teste) anexado ao K-540. Falta a segurança E1.192.
+- 2026-11-21 23:33: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-13.md 19e32420ea02b64547c408de05527afeab7bb5c8fe3aef87e947e25eb575e126
+- 2026-11-21 23:33: E1.192 (segurança): revalidação 2 aprovada, head 8bd3c6bc, com A3 recomendado (varredura não segue imports do teste e cobra o stub por arquivo); recomendado de segurança volta: volta 3 de 3, última, E1.198 ao devops-engineer, junto do A2 do review e do A1 do QA (K-540), no mesmo arquivo.
