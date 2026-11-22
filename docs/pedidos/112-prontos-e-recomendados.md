@@ -528,6 +528,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.458 (node-backend): K-234, o reconhecimento de lista mudada passa a exigir versão (lista-sobrescrita sem vigência nova, reconhecimento-sem-versao sem a versão datada do Lote 1), abrindo o que o Lote 2 deixou fechado; campo novo detectado por vigente_de maior ou igual ao dia do último sucesso e sem vigência no dia anterior recusa com releitura-pendente até o Lote 4.
 - E1.459 (qa-engineer): K-548, prepare em paralelo o roteiro de QA da S3 e da S1.
 - E1.460 (node-backend): K-234, review A1 bloqueante (alargue TAREFAS_DA_BASE em server/src/modulos/businessmap/controle-coleta.
+- E1.461 (tech-lead): review do K548-4.
+- E1.462 (qa-engineer): QA do K548-4.
+- E1.463 (security-engineer): segurança do K548-4.
+- E1.464 (tech-lead): K-548, a conferência da entrega acusou changelog.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1939,3 +1943,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:58: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-58.md cff76a436ddfdc83e9ecf5e08b40dde05ec7f41f0d511ac95fcb4af1cd3c6c93
 - 2026-11-22 09:58: E1.456 (QA do K-234 L2b) reprovado em a6d58bce: 104 testes; 15 de 21 mutantes mortos; A1 (registrarFalha sem teste) e A2 (guarda hash undefined sem teste, não equivalente) bloqueantes; A3 (vetor literal de quadros_sha256) recomendado. Volta única E1.460 ao node-backend com os bloqueantes do review e do QA e os recomendados baratos, incluindo o data-model §6.
 - 2026-11-22 09:58: E1.458 (K-234 Lote 3) feito: reconhecimento de lista exige vigência e versão datada (lista-sobrescrita, reconhecimento-sem-versao); campo novo, inclusive pela 31a, recusa com releitura-pendente; 53 e 61 testes; 12 de 13 mutantes mortos (1 equivalente); falta o .pg (sem PostgreSQL na estação). Commit pedido (fila1620); como o 2b está em volta nos mesmos arquivos, o L3 recebe o 2b depois e só então vai aos portões.
+- 2026-11-22 10:02: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-165.md d54740a363033f3bfe97f4f65efe847028eca91c83844cd62e7c01a3789aea0f
+- 2026-11-22 10:02: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-112.md 99f584ed0e52307a61cd1c7cc0bde9960a0620766568cd1b4ea719b954580435
+- 2026-11-22 10:02: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-37.md 9de3ca9fa3cfaadaf6c14bea2c6ab69d4992fc1d99d30fabf423bfb0fb7faecc
+- 2026-11-22 10:03: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-166.md 175c15ce04f8c45d001c055d3adc9f6839e9b022c78be15993a579f3fbfb3fd4
+- 2026-11-22 10:03: entrega conferida db9033c286d7919d0700bde7c9575dd81707299e
+- 2026-11-22 10:03: K548-4 enviado (db9033c2); a conferência acusou o fragmento de changelog fora do escopo; declarado pela E1.464 (tech-lead confere o fragmento) e a entrega cumpriu. Portões E1.461 review, E1.462 QA, E1.463 segurança.
