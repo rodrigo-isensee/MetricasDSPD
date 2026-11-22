@@ -230,6 +230,43 @@ describe('K-541: limites da varredura fechados (sem ponto e vírgula, como o pre
   })
 })
 
+describe('K-552: parêntese em string e `pnpm <script>` sem `run`', () => {
+  const IMP = "import { importSemEnv } from './sem-env.js'"
+  it('parêntese ou colchete dentro de string comum não desequilibra o comando: o stub do spawn seguinte não cobre o primeiro', () => {
+    for (const txt of ["'('", "'['", '"{"', "'a\\'('"])
+      expect(
+        sintetico('string-abre', [
+          IMP,
+          `const a = spawn(process.execPath, [${txt}, 'src/entradas/coleta-businessmap.ts'], {})`,
+          "const b = spawn(process.execPath, [...importSemEnv, 'src/entradas/ref-sync-tudo.ts'], {})",
+          'void [a, b]',
+        ]),
+      ).toEqual([BM, 'src/entradas/ref-sync-apontamento.ts stub=true'].sort())
+    expect(
+      sintetico('string-fecha', [
+        IMP,
+        "const a = spawn(process.execPath, [...importSemEnv, ')', 'src/entradas/coleta-businessmap.ts'], {})",
+        'void a',
+      ]),
+    ).toEqual([BM_OK])
+  })
+  it('`pnpm bm:coleta` sem a palavra run é achado, e com NODE_OPTIONS não', () => {
+    expect(
+      sintetico('pnpm-sem-run', [
+        "import { execSync } from 'node:child_process'",
+        "execSync('pnpm bm:coleta')",
+      ]),
+    ).toEqual([AP, BM])
+    expect(
+      sintetico('pnpm-sem-run-ok', [
+        "import { execSync } from 'node:child_process'",
+        "import { nodeOptionsSemEnv } from './sem-env.js'",
+        "execSync('pnpm bm:coleta', { env: { NODE_OPTIONS: nodeOptionsSemEnv } })",
+      ]),
+    ).toEqual([AP_OK, BM_OK])
+  })
+})
+
 describe('stub do .env (mecanismo)', () => {
   const filho = (args: string[], env: Record<string, string>): string => {
     const r = spawnSync(process.execPath, args, { env: ambienteFilho(env), encoding: 'utf8' })

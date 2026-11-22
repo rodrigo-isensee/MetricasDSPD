@@ -13,7 +13,9 @@ import { dirname, join, relative, resolve } from 'node:path'
 // (2) dois processos abertos no MESMO comando (um spawn que cita duas entradas, ou um array com duas): o stub do comando vale para os dois,
 // a varredura não sabe qual processo o recebe; (3) `join`/`resolve` só com literais adjacentes na mesma linha (o primeiro argumento variável
 // é ignorado, e chamada quebrada em várias linhas não é fundida); (4) comentário `/* */` no fim de linha de código, ou `//` dentro de string,
-// e o conteúdo de template literal com colchetes, não são tratados; (5) script do package.json que chama outro script, ou entrada que abre
+// e o conteúdo de template literal com colchetes, não são tratados (parêntese ou colchete dentro de string comum '...' ou "..." é tratado: a
+// conta de níveis o ignora; regex literal com aspas dentro pode desalinhar essa máscara; `pnpm <script>` sem `run` abre o script, e um título
+// de describe/it com essas palavras também conta como abertura); (5) script do package.json que chama outro script, ou entrada que abre
 // outra por script, não é seguido; (6) o stub é conferido pelo texto, não pelo efeito (a prova do efeito é o grupo `mecanismo` do teste).
 
 export interface Leitura {
@@ -49,6 +51,10 @@ const fundirJoin = (l: string): string =>
     }
     return `${f}(${a})`
   })
+
+/** Mesmo texto, com os `()[]{};` de dentro de string comum ('...' ou "...") trocados por `_` (mesmo tamanho, mesmos índices): só o recorte de comando usa, para que parêntese ou colchete em string não desequilibre a conta de níveis. */
+const mascarar = (texto: string): string =>
+  texto.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, (s) => s.replace(/[()[\]{};]/g, '_'))
 
 /** Código sem as linhas de comentário inteiras nem o comentário `//` de fim de linha (as menções ao .env ou ao stub em comentário não contam). */
 const codigo = (texto: string): string[] =>
@@ -177,24 +183,25 @@ export function varrer(raiz: string, testes: readonly string[]): Achado[] {
   for (const teste of testes) {
     const arqTeste = join(raiz, teste)
     const texto = lerLinhas(arqTeste).join('\n')
+    const estrutura = mascarar(texto)
     // pontos de partida: arquivo -> comStub (toda menção precisa do stub; import do teste roda no vitest, nunca com stub)
     const inicio = new Map<string, boolean>()
     const marcar = (f: string, stub: boolean): void =>
       void inicio.set(f, (inicio.get(f) ?? true) && stub)
     for (const m of texto.matchAll(CAMINHO)) {
       const f = join(raiz, m[1]!)
-      if (existsSync(f)) marcar(f, comStubNoComando(texto, m.index))
+      if (existsSync(f)) marcar(f, comStubNoComando(estrutura, m.index))
     }
     for (const m of texto.matchAll(NOME)) {
       const f = entradas(m[1]!)
-      if (existsSync(f)) marcar(f, comStubNoComando(texto, m.index))
+      if (existsSync(f)) marcar(f, comStubNoComando(estrutura, m.index))
     }
     for (const [nome, alvos] of scripts) {
       const esc = nome.replace(/[$()*+.?[\\\]^{|}]/g, '\\$&')
-      // `pnpm run <nome>` dentro de um texto, ou o nome sozinho entre aspas (argumento do pnpm); título de describe/it que só cita o nome não abre processo
-      const abre = new RegExp(`\\brun\\s+${esc}(?![\\w:-])|['"\`]${esc}['"\`]`, 'g')
+      // `pnpm run <nome>` ou `pnpm <nome>` (sem `run`) dentro de um texto, ou o nome sozinho entre aspas (argumento do pnpm); título de describe/it que só cita o nome não abre processo
+      const abre = new RegExp(`\\b(?:run|pnpm)\\s+${esc}(?![\\w:-])|['"\`]${esc}['"\`]`, 'g')
       for (const m of texto.matchAll(abre))
-        for (const f of alvos) marcar(f, comStubNoComando(texto, m.index, 0, new Set(), true))
+        for (const f of alvos) marcar(f, comStubNoComando(estrutura, m.index, 0, new Set(), true))
     }
     for (const m of texto.matchAll(IMPORT)) {
       const r = resolverImport(arqTeste, m[1]!)
