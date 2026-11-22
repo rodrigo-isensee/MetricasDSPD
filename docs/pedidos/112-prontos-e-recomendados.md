@@ -1693,3 +1693,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:14: E1.389 (QA do K-565) parou sem rodar nada pela carga (9,5): só leitura feita (diff igual nos dois repositórios, testes novos, nenhum e2e cobre o Voltar com pendente). Relança quando a carga cair, com a mesma lista de passos.
 - 2026-11-22 08:15: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-43.md fd3a2ccf17c51d07d15feece37944e60ce11daf5c1391a82007f6749179a8f1a
 - 2026-11-22 08:15: E1.384 (segurança do K-235 Lote 4) aprovada em a8974a48, sem achado; o bug do QA é falso positivo da guarda, e a correção aceitável é só o comentário. Volta única ao node-backend (E1.391): QA A1, review A1 e A2. QA A2 e A3 viram cartão.
+- 2026-11-22 08:15: R-TETO: memória abaixo do piso (1,8 GB de 2,0 GB); a E1.391 (brief selado node-backend-43) espera memória para sair. Nenhum agente novo até liberar.
