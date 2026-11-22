@@ -923,3 +923,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:17: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-9.md 7e256ca724f2726b93437f251c9e94ef303be215bbd7c2eedea124760b7b7223
 - 2026-11-21 23:17: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-50.md 819c87d2a3b0f64f1a36c6ba944e9529b6f8eb10a07ccbb7456f9ac774d48ba5
 - 2026-11-21 23:18: K-534 volta enviada 5e038f5e; revalidações E1.185 (review), E1.186 (segurança) e E1.187 (QA) lançadas pelo delta eac9aced..5e038f5e.
+- 2026-11-21 23:19: E1.187 (qa-engineer): revalidação do QA do K-534 aprovada, head 5e038f5e; test-pg.test.sh cobre os dois casos; M1 a M3 mortos (3, 8 e 2 falhas). Faltam review E1.185 e segurança E1.186.
