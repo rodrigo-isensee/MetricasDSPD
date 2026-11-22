@@ -501,6 +501,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.431 (node-backend): K-234, QA A1 bloqueante (o mutante que tira quadros_sha256 de CHAVES_COMPARADAS sobrevive; acrescente em server/tests/coleta-businessmap.
 - E1.432 (node-backend): K-548, QA A1 bloqueante (o mutante que lê a marca do objeto novo em vez do antigo sobrevive; no teste marca-ausente-para-true de tools/docs-contratos/src/fotografias.
 - E1.433 (node-backend): K-569, A7, a constante INICIO_DOS_DADOS volta a ser a string 2025-01-01 em packages/metricas/src/core/criterios.
+- E1.434 (tech-lead): revalidação do review do K-234 Lote 2.
+- E1.435 (qa-engineer): revalidação do QA do K-234 Lote 2.
+- E1.436 (tech-lead): revalidação do review do K548-1.
+- E1.437 (qa-engineer): revalidação do QA do K548-1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1838,3 +1842,10 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:10: dono: "me traga as perguntas": modo de decisões, começando pela 27. E1.432 (volta do K548-1) feita: testes do A1 e do A2 e a frase do review A1; M3, M10 e M11 morrem; 31/31. Commits pedidos (fila1605).
 - 2026-11-22 09:11: E1.431 (volta do K-234 L2) feita: caso dos quadros sozinhos, dublê respeitando o WHERE (linhasCtl), casos que matam M7 e M9, decisão da coleta parcial em comentário e teste; 69 testes, tsc limpo; M2, M7, M9 e a tarefa morrem. Commits pedidos (fila1606); depois, revalidações do review e do QA.
 - 2026-11-22 09:11: C0 na homologação pedida ao assistente com o acesso do migrador em sessão só leitura, sem a C1 (fila1607). K548-1: volta commitada (a3ecf0a8 e 4ec21cb3), push pendente. E1.430 (natureza_prefixo, 21a) feito: mudança pela sincronização passa, edição direta recusa (lista-sobrescrita ou reconhecimento-sem-versao), natureza_sha256 fora das chaves comparadas, conferirGrupo reusado; 371 testes; sem mutante; documentação da recusa fica para o Lote 5. Commit pedido (fila1608).
+- 2026-11-22 09:12: entrega conferida 913c8bc3dd5ac243c73248146ef90053f93a322b
+- 2026-11-22 09:12: entrega conferida 4ec21cb3064a27c3ad5c2bc25ae98c85c22cbb56
+- 2026-11-22 09:13: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-157.md adc510a10ff0c98fc1ec93bb1167eb9342cc0d9e0bcdf7a987afa06b1590e395
+- 2026-11-22 09:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-103.md 91b8f4b0304037f4f311bfc0ef38a3b7079b1b8249deed2d16a9538e848db2eb
+- 2026-11-22 09:13: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-158.md 152e76490560942494cbf5a29e4571c129aff96faf4198ffaea30e9366135387
+- 2026-11-22 09:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-104.md e89e46e841555ab5c0bb96a7344965f3ccca5ea5d53adf2c041f1edeb911bfde
+- 2026-11-22 09:14: C0: o assistente só roda com o acesso do migrador depois de confirmar com o dono no chat dele (a decisão chegou pelo Jarvis); nada rodou. Voltas enviadas: K-234 L2 (913c8bc3) e K548-1 (4ec21cb3), entregas conferidas; revalidações E1.434 e E1.435 (K-234 L2), E1.436 e E1.437 (K548-1). E1.433 (K-569 pelo texto da ADR) com as edições feitas e os testes esperando a carga (15). K548-2 feito (E1.429): 9 fotografias de respostas, 4 testes, 123 passando, 100%; commit pedido (fila1609).
