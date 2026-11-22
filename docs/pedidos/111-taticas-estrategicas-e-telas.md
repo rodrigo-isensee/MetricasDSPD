@@ -202,6 +202,7 @@
 - E4.97 (qa-engineer): QA do K-465.
 - E4.98 (ux-designer): revisão de UX do K-465.
 - E4.99 (react-frontend): volta do K-465, um ramo sem cobertura no pronto da integração.
+- E4.100 (tech-lead): review do K-465 volta (delta).
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -716,3 +717,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 22:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-43.md b1b317c9e5e4b10edf2fe353203b6fcb1579543fa701dd1f3820c8e6696c21ac
 - 2026-11-21 22:23: Lote do front do K-465 reprovado: 1 ramo sem cobertura no web (6544/6545), 2218 testes e e2e complementares verdes. E4.99 (volta, react-frontend) lançada em front-k465b: achar e cobrir o ramo só com a cobertura da pasta dos gráficos.
 - 2026-11-21 22:26: E4.99 (react-frontend) feita sem commit: dois ramos descobertos achados por cobertura json da pasta charts (Barras.tsx:222 saltoRotulo e GraficoBase.tsx:51 vez da região com rolagem), cobertos por dois testes novos, sem mudar código de produção; charts 89/89, 0 ramos descobertos nos três arquivos; 2 mutantes mortos. Commit pedido (fila1391); depois o review do delta.
+- 2026-11-21 22:27: portões lançados: E4.100 K-465 volta (delta).
+- 2026-11-21 22:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-51.md 8c1bddd1ff0683fcff6923e4a0a8f3b5b0e36a458501fe7167809ca5f430a9a8
