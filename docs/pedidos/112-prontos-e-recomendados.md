@@ -405,6 +405,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.334 (security-engineer): leitura de segurança dos roteiros C0 e C1 do corte.
 - E1.335 (tech-lead): K-545, hash do T11 no mock e prettier de três pareceres depois do lote vermelho.
 - E1.336 (qa-engineer): volta dos roteiros C0 e C1, worklog e base-alvo.
+- E1.337 (devops-engineer): K-312, comandos de instalação das ferramentas de segurança.
+- E1.338 (software-architect): perguntas antigas do K-188, K-231, K-234 e K-235 revistas.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -432,6 +434,7 @@ DECISÃO DO DONO (2026-11-22 06:35): "14a (corte P4: cada dado mantém a própri
 DECISÃO DO DONO (2026-11-22 06:36): "15a (corte P6: versão de critério e calibração só nas métricas cujo valor muda: E1, T11, tendência do fluxo e Apontamento; as outras ganham a marca dados desde 01/01/2025 quando o período cruza o corte)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:39): "16a (K-309: aplicar a nova trava de envio; o dono roda o comando que o devops preparou)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:42): "17a (base-alvo da carga do passado: primeiro na homologação para conferir, depois na base real, com cópia de segurança antes de cada uma)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:44): "18a (K-312: instalar gitleaks, semgrep e osv-scanner na estação; o devops prepara os comandos e o dono roda)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1496,3 +1499,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:39: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-130.md 7ef3bfdd25fecb578bfdc8f6e583c3c520d9e983a0b81cef03fee89437b1efb8
 - 2026-11-22 06:42: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-83.md 8f551d1b610eac1e153676d2689c07e7fff42729d0383d37e788096f2aa00b5c
 - 2026-11-22 06:43: K-501 mesclado (MR !168, develop 18d40e5a). Lote do back do K-530 começou. MRs de docs da F0 do O26, da ADR 0036 e do K-550 esperam formatação do prettier (o assistente formata só estilo e abre o MR; fila1545 e fila1546). E1.336 (volta dos roteiros C0 e C1 com o worklog e a 17a) lançada.
+- 2026-11-22 06:44: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-16.md 9f4fe944da27b54932fdfaae76aae58a1a4ea25b71e276b4d961e27a85cee6f9
+- 2026-11-22 06:44: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-34.md 4159d996a00e1f6afb2c28282520a73501a210ffae831b72701e228ee4cc7660
+- 2026-11-22 06:44: E1.335 (volta do K-545) feita: o hash mudou porque a branch acrescentou toqueForaDoCalculo vazio ao objeto da extensão (extensaoTambem.ts:92) e o merge da develop manteve o valor dela; hash atualizado para 24ebdd3a com explicação no teste do mock, no de paridade do web e no comentário do e2e tatico-011; pronto do mock 277/277; paridade 8/8. Commit pedido (fila1547). Melhoria vista: depois de merge que toca o mock, rodar extensaoTambem.test.ts antes do commit do merge. E1.337 (comandos das ferramentas) e E1.338 (perguntas antigas) lançadas.
