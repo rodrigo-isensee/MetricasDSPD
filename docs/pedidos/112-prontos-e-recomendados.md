@@ -389,6 +389,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.318 (react-frontend): volta da F11 do K-533, corrida do e2e e foco no Mais métricas.
 - E1.319 (react-frontend): volta da F6b do K-533, teste de acento e foco depois de Limpar.
 - E1.320 (software-architect): inventário do corte de dados em 01/01/2026 para todas as métricas.
+- E1.321 (software-architect): K-548, ADR que revisa a 0007 e corte da S3 e da S1.
+- E1.322 (software-architect): K-549 F0, revisão 9 da ADR 0020 com as respostas do dono.
+- E1.323 (qa-engineer): K-549 T0, roteiro da consulta do início real dos responsáveis.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -405,6 +408,8 @@ DECISÃO DO DONO (2026-11-22 06:09): "6a (P-K530-3: card movido para quadro fora
 DECISÃO DO DONO (2026-11-22 06:10): "mas precisa estar na explicacao de como ler o card o que e esse fora de recorte (complemento da 6a: o Como ler dos cartões afetados explica o que é fora do recorte)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:10): "7a (P-K530-1: a reconciliação conta arquivados e descartados a partir de 01/01/2026, a mesma data das métricas)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:12): "8a (corte P1: vale a data do evento que a métrica conta; entrega para tempo e vazão, criação para chegada, abertura para chamados, estado de hoje para retratos)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:14): "9A (corte P2: quando a janela de 12 semanas não cabe inteira depois de 01/01/2026, a estatística não sai; contagens e séries aparecem com a marca dados desde 01/01/2026; 12m e período personalizado começam no máximo em 01/01/2026; E1 sem comparação anual até 25/03/2027)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:15): "eu mudei quero tudo desde 01/2025 01/01/2025 (troca a decisão B: o corte geral de dados passa de 01/01/2026 para 01/01/2025; vale para as decisões 7a, 8a e 9a)" · atributos: confere=mede; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1425,3 +1430,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:10: E1.320 (arquiteto): inventário do corte de 01/01/2026 em docs/architecture/112-corte-2026.md (worktree corte-2026), sem código. Nos valores de hoje quase nada muda (a janela de 12 semanas começa em 30/08); pesa em 12m, período personalizado, data de referência antes de 25/03/2026, comparação anual do E1, T11 e Apontamento. Sem nova coleta (BusinessMap carregado desde ~01/11/2025, Acelerato com todo o histórico). Exige versão de critério datada da implantação (T2.6). Perguntas P1 a P6 ao dono entram na lista. Melhoria vista: o CLAUDE.md diz que o Acelerato é lido só pela API pública, mas o código e a ADR 0023 leem a tabela MySQL só com leitura: pergunta ao dono (R-DECISAO). Commit pedido (fila1532).
 - 2026-11-22 06:10: PERGUNTA AO DONO (corte P1, qual data do item decide se ele entra): 8a) [recomendada] [reversível] a data do evento que a métrica conta (entrega para tempo e vazão, criação para chegada, abertura para chamados, estado de hoje para retratos); item entregue em 2026 entra com o tempo inteiro; 8b) [reversível] só itens criados ou abertos a partir de 01/01/2026; 8c) [reversível] o tempo é cortado em 01/01/2026; 8d) decidam vocês (segue 8a).
 - 2026-11-22 06:12: PERGUNTA AO DONO (corte P2, janela que cruza 01/01/2026): 9a) [recomendada] [reversível] não publica estatística quando a janela de 12 semanas não cabe inteira depois do corte; 12m e período personalizado começam no máximo em 01/01/2026 com a marca dados desde 01/01/2026; 9b) [reversível] calcula com a janela truncada e marca janela incompleta; 9c) [reversível] os seletores não deixam escolher data anterior; 9d) decidam vocês (segue 9a).
+- 2026-11-22 06:14: dono, pelo assistente: "nao fique parado". Enquanto a pergunta 9 espera: E1.321 (ADR do K-548), E1.322 (F0 do O26) e E1.323 (roteiro da T0), só documentação. Os agentes de teste seguem segurados até 06:37 pela janela dos lotes; depois sai a volta do K-565.
+- 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-29.md f9a335a56c0432aff4909e5dfae5179035b995f6d00037bc9451322d6485c808
+- 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-30.md 3b7edac736d4b2bccb3765b944fd2c50334f63c8770177a03a82b1a77b7be67e
+- 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-80.md 9f5f607f8fe1003b5c8efe88ef28b8ede28710f5212fa2838fcbd4257345a004
