@@ -805,3 +805,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:45: E1.157 (tech-lead): review do lote L4 aprovado, sem bloqueante, head a303ce41; A1 vira K-520 (test-pg.sh carrega .env, contra a proposta do K-301) e A2 vira K-521 (texto de revalidação E3.159 só na branch antiga). Parecer docs/reviews/112-l4-readme-praticas.md na worktree; vai ao lote de documentação.
 - 2026-11-21 21:46: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-17.md 729c2b02315ed22e9f3dda355b6d809db866f01947d357222aab7954bcd031e3
 - 2026-11-21 21:47: E1.158 (lote L5 do arquiteto: K-127, K-207, K-087, K-074, K-182) lançada na worktree l5-conciliacoes (base 3afd7243); brief software-architect-17 selado 729c2b02.
+- 2026-11-21 21:48: K-474 (com K-503 e K-505) na develop do back (MR !141, develop 980d2fdf); libera o K-511.
