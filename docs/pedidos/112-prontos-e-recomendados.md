@@ -800,3 +800,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:40: K-508: o teste que falhou passa duas vezes com o K-508 (47 de 47); as duas falhas do lote foram carga (até 30) dos agentes rodando testes ao mesmo tempo que o pronto completo. Lição: agentes com teste pesado e lotes não rodam juntos; o assistente avisa início e fim de cada lote e o Jarvis abre agentes pesados entre lotes (fila1370).
 - 2026-11-21 21:41: portões lançados: E1.157 lote L4 (K-137, K-301, K-331, K-125).
 - 2026-11-21 21:41: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-68.md 13bf6d21459da40f02eb704b3b445b22c6254da5febe182e239d2f525182a91b
+- 2026-11-21 21:43: K-519 na develop do back (MR !140, develop 3afd7243), parecer 9c42701d; sobe na próxima promoção.
