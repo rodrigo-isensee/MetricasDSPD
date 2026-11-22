@@ -246,6 +246,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.188 (devops-engineer): volta 2 do K-534, último leitor do .env no ref-sync-tudo e teste que varre os filhos dos *.pg.test.ts.
 - E1.189 (react-frontend): volta do lote do front K-516/K-458/K-518, gravações do Restaurar e do Desfazer juntas.
 - E1.190 (tech-lead): review do K-523.
+- E1.191 (tech-lead): review do K-534 (revalidação 2).
+- E1.192 (security-engineer): revisão de segurança do K-534 (revalidação 2).
+- E1.193 (qa-engineer): QA do K-534 (revalidação 2).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -935,3 +938,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:26: Lote do back K-446/K-504, K-460, K-461 reprovado só no prettier (s12-sem-sistema.test.ts, O17.md, S12.md): correção de formatação pedida (fila1418). E1.188 (volta 2 do K-534) feita sem commit: NODE_OPTIONS com o stub no ref-sync-tudo.pg.test.ts; varredura dos 66 *.pg.test.ts acha só dois leitores, ambos fechados; varredura-env.test.ts sem banco trava a regressão; praticas.md:67 com a lista. Commit pedido (fila1419). E1.189 (volta do lote do front) lançada.
 - 2026-11-21 23:27: portões lançados: E1.190 K-523.
 - 2026-11-21 23:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-79.md 1963394b065cf4e07c98b5bc0f81fff8c78c09949ffb9f34e5ebcfc61c11cf7a
+- 2026-11-21 23:28: portões lançados: E1.191 K-534 (revalidação 2); E1.192 K-534 (revalidação 2); E1.193 K-534 (revalidação 2).
+- 2026-11-21 23:28: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-80.md 832a775c8eab023d9d96ab1427f5cf2cca5e2f8219d81069e7ee89c9cf649e83
+- 2026-11-21 23:28: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-10.md c29640fe9eac9f933eb8a01bc0c7a6810b9035926e0aaa8786b35bd07ef30c27
+- 2026-11-21 23:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-51.md dc3962d8aa9cc04ac032a048a2ae1b7b5cfc8990b39ef434a40e47c711348e13
+- 2026-11-21 23:29: K-534 volta 2 commitada 8bd3c6bc; revalidações E1.191 (review), E1.192 (segurança) e E1.193 (QA) lançadas pelo delta 5e038f5e..8bd3c6bc. E1.190 (tech-lead): review do K-523 aprovado, sem achados, head 38e4ddf4; vai à fila do back (fila1421). E1.189 (volta do lote do front) feita sem commit: concluir junta as gravações com prioridade versao-nova, erro, salvo; 2 testes novos; mutante morto; 110 testes das pastas.
