@@ -54,7 +54,7 @@ Impacto
 1. "Ocultar" passa a ser um botão com ícone (olho cortado) e rótulo "Ocultar", com `aria-label="Ocultar Tempo de ciclo (O3) nesta visita"` (o texto final depende da decisão U1).
 2. Ao clicar, o cartão é substituído **no mesmo lugar** por um marcador:
    `[olho cortado] Tempo de ciclo (O3) · oculta nesta visita        [Mostrar]`
-   - Altura de 40 px (44 px no celular), borda tracejada `--borda-controle`, fundo `--superficie-2`: lê-se como espaço vazio, não como alerta.
+   - Altura de 40 px (44 px com ponteiro de toque, MOB-CA-1 e MOB-CA-2), borda tracejada `--borda-controle`, fundo `--superficie-2`: lê-se como espaço vazio, não como alerta.
    - O foco vai para o botão "Mostrar" do marcador (o desfazer fica a um Enter de distância); o `aria-live` anuncia "Tempo de ciclo (O3) oculta. 9 de 10 métricas visíveis." sem a palavra "Desfazer".
    - Sem aviso flutuante e sem cronômetro (resolve H3 e o risco de 2.4.11).
 3. O título da seção mostra a contagem quando houver oculta: "Tempo · 2 de 3 visíveis".

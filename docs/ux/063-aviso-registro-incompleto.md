@@ -42,7 +42,7 @@ Qualquer pessoa que acompanha o painel (decisão do 059), em desktop ou celular,
 
 ### Tela estreita (375 px)
 - A faixa ocupa a largura inteira, texto quebra em linhas, sem rolagem horizontal. Ícone acima ou à esquerda, sem cortar o texto.
-- "Ver quais cards" tem alvo de toque de pelo menos 44 px; a lista abre em coluna, uma linha por card (identificador, depois título, depois projeto, empilhados).
+- "Ver quais cards" segue a regra única de alvo de toque de `docs/ux/design-system.md` 1.4 (MOB-CA-1 e MOB-CA-2: 44 px com ponteiro de toque); a lista abre em coluna, uma linha por card (identificador, depois título, depois projeto, empilhados).
 - O selo "Horas incompletas" no projeto quebra para a linha de baixo do rótulo; a dica abre por toque e fecha com toque fora ou Esc.
 - A faixa não fica fixa na rolagem (não cobre conteúdo).
 
@@ -102,7 +102,7 @@ Para o back-end (o contrato é do back-end; o sinal e a origem são da E1.1):
 - CA-6 QUANDO a resposta da aba deixa de trazer card incompleto (a coleta completou o card) O SISTEMA DEVE remover a faixa, os selos e a nota dos KPIs no mesmo carregamento, sem guardar o aviso no navegador.
 - CA-7 SE os filtros ativos deixam nenhum card incompleto no recorte ENTÃO O SISTEMA DEVE ocultar a faixa e os selos (sujeito à hipótese de recorte do Lugar 1).
 - CA-8 O SISTEMA DEVE não exibir nos textos do aviso os termos "teto", "lote", "1000", "worklog", "paginação" nem valor estimado de horas, registros ou percentual.
-- CA-9 ONDE a tela tem 375 px de largura O SISTEMA DEVE quebrar o texto da faixa e da lista sem rolagem horizontal da página, com alvo de toque de 44 px no botão "Ver quais cards".
+- CA-9 ONDE a tela tem 375 px de largura O SISTEMA DEVE quebrar o texto da faixa e da lista sem rolagem horizontal da página, com o botão "Ver quais cards" no alvo de toque da regra única (MOB-CA-1 e MOB-CA-2: 44 px com ponteiro de toque).
 - CA-10 O SISTEMA DEVE transmitir o aviso por ícone e texto, com contraste de 4.5:1 no texto, sem depender de cor, e anunciar a faixa por `role="status"` uma única vez.
 - CA-11 O SISTEMA DEVE não exibir o aviso, o selo nem a lista associados a pessoa, ranking ou ordenação por pessoa.
 - CA-12 SE o campo do sinal estiver ausente na resposta ENTÃO O SISTEMA DEVE exibir a aba normalmente, sem faixa e sem erro visível.
