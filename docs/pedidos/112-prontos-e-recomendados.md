@@ -544,6 +544,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.474 (qa-engineer): revalidação do QA do K548-4.
 - E1.475 (security-engineer): revalidação de segurança do K548-4.
 - E1.476 (node-backend): K-234, faça o merge de origin/feature/112-k234-lote2b na branch do Lote 3 (worktree k234-lote3).
+- E1.477 (software-architect): K-234, em docs/architecture/data-model.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1991,3 +1992,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:19: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-61.md 79743bc142456017a506c841fb7a89350cb901cdca40168cf0a0b83f167e70d3
 - 2026-11-22 10:19: E1.472 (segunda revalidação de segurança do K-234 L2b) aprovada em 93f41f06, sem achado. K-234 L2b verde nos três portões: commit dos pareceres e lote depois do L2 pedidos (fila1624). E1.476 (node-backend) traz o 2b para o Lote 3 e resolve o §6 do data-model; depois, portões do Lote 3.
 - 2026-11-22 10:20: E1.476 não fez o merge: o git-dir da worktree é só leitura para o agente (não contornou o sandbox). O merge vai ao assistente (fila1625), que deixa o conflito do data-model aberto para um agente resolver o texto; depois o assistente commita.
+- 2026-11-22 10:21: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-44.md f5b820e232b017793a6bd97ea56a988df3242f42ada664fe1a2e78768c931636
+- 2026-11-22 10:21: merge do 2b no Lote 3 em andamento pelo assistente, conflito só no data-model; E1.477 (arquiteto) resolve o texto do §6. E1.474 (revalidação do QA do K548-4) aprovada em 08b539b5: 171 e 203 testes; MU-A a MU-D mortos; A1, A2 e A4 seguem como cartão. Faltam review E1.473 e segurança E1.475.
