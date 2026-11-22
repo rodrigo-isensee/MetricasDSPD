@@ -258,6 +258,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.200 (security-engineer): revisão de segurança do K-534 (revalidação 3).
 - E1.201 (qa-engineer): QA do K-534 (revalidação 3).
 - E1.202 (security-engineer): K-534, sonda longa do parecer de segurança encurtada para o forge-check docs.
+- E1.203 (react-frontend): K-444, links sozinhos com 44 px no toque e marcador dos links em frase (F9 do K-074).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -977,3 +978,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:45: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-12.md 71e74596c1c6379e5c7738f8d37325e9b341231a40bf0b59f4b0a9e434f14d3a
 - 2026-11-21 23:45: E1.199 (tech-lead): revalidação 3 do review do K-534 aprovada, head 3869405b; A3 recomendado (comando inteiro sem ponto e vírgula) anexado ao K-541. Os três portões aprovados; só falta o parecer de segurança passar no forge-check docs (sonda longa): E1.202.
 - 2026-11-21 23:46: K-523 na develop do back (MR !152, develop db25aa91). E1.202: o parecer de segurança do K-534 já passava no forge-check docs (rc 0). K-534 com portões verdes: pareceres e fila do back pedidos (fila1425). Lote do back K-446/K-504 começou.
+- 2026-11-21 23:56: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-29.md 46731b1c3ca15105a00d07ae4a4a69f1ae341bcda147abf6b71b7169ed57603d
+- 2026-11-21 23:56: K-534 pareceres commitados 1b3b78dc, na fila do back. Briefs selados: E1.203 (K-444, react-frontend-29); lançados quando a worktree front-k444 existir (fila1426).

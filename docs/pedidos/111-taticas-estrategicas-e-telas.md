@@ -203,6 +203,7 @@
 - E4.98 (ux-designer): revisão de UX do K-465.
 - E4.99 (react-frontend): volta do K-465, um ramo sem cobertura no pronto da integração.
 - E4.100 (tech-lead): review do K-465 volta (delta).
+- E4.101 (react-frontend): K-524, CartaoDistribuicao com a alturaCompleta do K-465.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -721,3 +722,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 22:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-51.md 8c1bddd1ff0683fcff6923e4a0a8f3b5b0e36a458501fe7167809ca5f430a9a8
 - 2026-11-21 22:32: Volta E4.99 commitada bc3c0ff7. E4.100 (tech-lead): review do delta aprovado, sem achados; só testes; 2 mutantes mortos; charts 89/89 com Barras 192/192, GraficoBase 18/18, agruparMaiores 5/5 ramos. K-465 de volta à fila do front (fila1393).
 - 2026-11-21 23:23: K-465 na develop do front (MR !96, squash 9e626c87, develop 04a628e3): pronto e e2e complementares verdes.
+- 2026-11-21 23:56: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-44.md 606b615227dd909f64b3d72e8d889bc28a882ed30d6a1976213aad23ea6bcd8e
+- 2026-11-21 23:56: Brief selado E4.101 (K-524, react-frontend-44); lançado quando a worktree front-k524 existir (fila1426).
