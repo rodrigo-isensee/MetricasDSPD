@@ -972,3 +972,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-54.md af9e873d3e9b5ef6e4fbce6ff0d9f005b7bb9594f773b77d328d0f68d4f95c0b
 - 2026-11-21 23:40: K-534 volta 3 commitada 3869405b; revalidações E1.199, E1.200 e E1.201 lançadas pelo delta 8bd3c6bc..3869405b.
 - 2026-11-21 23:42: E1.201 (qa-engineer): revalidação 3 do QA do K-534 aprovada, sem achados, head 3869405b; varredura 11/11, mutante do A1 agora morto.
+- 2026-11-21 23:44: E1.200 (segurança): revalidação 3 aprovada, head 3869405b, A3 fechado; A4 recomendado novo (quatro limites da varredura não declarados; nenhum teste atual cai neles, sem atacante). DECISÃO DO TIME (Jarvis): o K-534 chegou ao teto de 3 voltas, o A4 é de declaração de limites e não reabre o defeito; vira o K-541, prioritário depois do merge, em vez de uma quarta volta. Falta o review E1.199.
