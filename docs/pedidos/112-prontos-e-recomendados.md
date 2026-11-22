@@ -300,6 +300,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.242 (qa-engineer): QA do K-545.
 - E1.243 (security-engineer): revisão de segurança do K-545.
 - E1.244 (ux-designer): K-550, especificação do K-536 com o selo sobreposto.
+- E1.245 (node-backend): K-517, hashesFixados pega fixação em duas linhas e por constante.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1149,3 +1150,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 03:04: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-21.md 553de24090897c4e6af74b25e48dddc8acf2a378fc1da001f64f4ac80832598c
 - 2026-11-22 03:05: E1.244 (K-550, ux-designer) feita sem commit: especificação do K-536 emendada com o selo sobreposto; vaga e reserva em altura saem com o porquê; CA-1 a CA-7 novos; histórico das escolhas. Commit pedido (fila1480); depois o review.
 - 2026-11-22 03:11: K-498 (MR !163) e K-496 web (MR !164) na develop do back (develop f22732fa). Libera K-517, K-298 e K-300. Lote do back do K-513 começou.
+- 2026-11-22 03:12: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-31.md 17b2356c9efe2b2d046521c94b357e0a9a8fb9b11e392a5e3e4bbb027cd3be9f
+- 2026-11-22 03:12: E1.245 (K-517) selado (node-backend-31); lançado quando a worktree k517-hashes existir (fila1482). Conferido antes de abrir: K-298 e o A2 do K-300 seguem abertos (test.skip do CA-6 em resumo-equipe.spec.ts no front); a semente do mock é dos pacotes, então dependem da próxima versão (K-485).
