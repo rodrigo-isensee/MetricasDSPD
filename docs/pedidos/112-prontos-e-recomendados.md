@@ -2127,3 +2127,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-125.md c4e676f877bf009746d596c55af42356e17e769d9c73ca933a5073ad62cb27ca
 - 2026-11-22 11:28: K-563 com push (e056fb46, f1645); revalidações E1.514 review e E1.515 QA lançadas sobre o delta dos docs gerados.
 - 2026-11-22 11:29: E1.515 (revalidação do QA do K-563) aprovada em 4b57fd80: fotografia só com semSistema opcional; docs:check ok. Falta a revalidação do review E1.514.
+- 2026-11-22 11:30: E1.514 (revalidação do review do K-563) aprovada em 4b57fd80, sem achados. K-563 (servidor) verde; commit, MR e lote pedidos (fila1646).
