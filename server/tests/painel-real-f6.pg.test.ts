@@ -1,4 +1,4 @@
-import { METRICAS_ORIGEM_REAL, MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL, type MetricaId } from '@metricas-dspd/contratos';
+import { MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL, type MetricaId } from '@metricas-dspd/contratos';
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao';
 import { gerarBaseMock } from '@metricas-dspd/mock';
 import type pg from 'pg';
@@ -10,6 +10,7 @@ import { lerCards, lerTransicoes, lerVersoesColuna } from '../src/modulos/metric
 import { montarEsquemas, prefixoDeTeste } from '../src/plataforma/db/esquemas.js';
 import { migrar } from '../src/plataforma/db/migrar.js';
 import { semear } from '../src/plataforma/db/seed.js';
+import { ORIGEM_REAL_ESPERADA_SET } from './apoio/origem-real-esperada.js';
 import { poolDe, url } from './pg/ctx.js';
 
 // F6 do plano 052 (E2.69) contra PostgreSQL, com o papel `dspd_api` (grants por coluna): a base "real" daqui é o seed mínimo em schemas próprios
@@ -117,12 +118,12 @@ d('F6 do plano 052 e pedido 060: base real, portão do mapa e tipo da coluna na 
       expect(a.statusCode, id).toBe(200);
       expect(a.json(), id).not.toHaveProperty('estado');
       expect(b.statusCode, id).toBe(200);
-      if (METRICAS_ORIGEM_REAL.has(id)) expect(b.json(), id).not.toHaveProperty('estado');
+      if (ORIGEM_REAL_ESPERADA_SET.has(id)) expect(b.json(), id).not.toHaveProperty('estado');
       else expect(b.json(), id).toMatchObject({ estado: 'sem-dado-real', metrica: id });
       // A real nunca devolve o número do seed. O seed só contribui com as extensões fictícias; a prova vale quando elas mudam a resposta
       // desta métrica (o mock difere do mock sem extensões). Quando não mudam (T7 no seed de teste, n 0 nos dois), os corpos coincidem
       // por construção e não há número do seed a comparar.
-      if (METRICAS_ORIGEM_REAL.has(id)) {
+      if (ORIGEM_REAL_ESPERADA_SET.has(id)) {
         const semExtensoes = await semExt.inject(`/api/v1/metricas/${id}`);
         if (semExtensoes.body !== a.body) expect(b.body, id).not.toBe(a.body);
       } else expect(b.body, id).not.toBe(a.body);
@@ -141,9 +142,9 @@ d('F6 do plano 052 e pedido 060: base real, portão do mapa e tipo da coluna na 
     expect(j.niveis.map((n) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao']);
     // As partes sem fonte real saem do mapa: o Estratégico depende de E2 e E3; cada EI de nível, do seu id.
     const esperadas = [
-      ...(METRICAS_ORIGEM_REAL.has('E2') && METRICAS_ORIGEM_REAL.has('E3') ? [] : ['estrategico']),
-      ...(METRICAS_ORIGEM_REAL.has('EI_FL2') ? [] : ['FL2']),
-      ...(METRICAS_ORIGEM_REAL.has('EI_FL3') ? [] : ['FL3']),
+      ...(ORIGEM_REAL_ESPERADA_SET.has('E2') && ORIGEM_REAL_ESPERADA_SET.has('E3') ? [] : ['estrategico']),
+      ...(ORIGEM_REAL_ESPERADA_SET.has('EI_FL2') ? [] : ['FL2']),
+      ...(ORIGEM_REAL_ESPERADA_SET.has('EI_FL3') ? [] : ['FL3']),
     ];
     expect(j.semDadoReal?.map((x) => x.parte)).toEqual(esperadas);
     expect(esperadas).toContain('estrategico');

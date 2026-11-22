@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
 import type { LinhaCard, LinhaColunaReal, LinhaTransicao } from '../src/modulos/metricas/repositorio.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
+import { ORIGEM_REAL_ESPERADA } from './apoio/origem-real-esperada.js';
 import { bancoDoMock } from './base-duble.js';
 import { criarDublePg, type Chamada, type Respondedor } from './duble-pg.js';
 
@@ -77,9 +78,6 @@ async function montar(o: OpcoesReal = {}, extra: { linhas?: string[] } = {}) {
 const TIMES_ALVO = ['Time A', 'Time B'];
 const colB = (id: string, nome: string, tipo: string, papel: string, ordem: number, limite: number) => col(id, nome, tipo, papel, ordem, limite, 'Time B');
 const REAIS = ['O1', 'O2', 'O3', 'O4', 'O6', 'O7', 'O9', 'O10', 'O11', 'O13', 'EI_FL1'] as MetricaId[];
-/** Pedido 075 (lote 6b): voltam ao mapa real com a coleta gravando `fato_bloqueio`. */
-const REAIS_BLOQUEIO = ['BLOQUEADOS', 'O5', 'O19'] as MetricaId[];
-
 /** Banco com dois times reais: serve para provar que nenhum resultado do painel traz o nome de um time (sem comparação, §7.1). */
 function bancoDoisTimes(): Respondedor {
   const base = banco({ cards: [card('A', 'Bug interno'), card('B', 'Melhoria', { equipe: 'Time B', quadro_id: '35' })] });
@@ -105,9 +103,9 @@ describe('QA F6 (CA do selo): origem exata por métrica e motivo', () => {
     // Pedido 110 (E2.398): o O14 passou a real (Origem da demanda, campo 49); não há mais métrica fictícia no painel operacional.
     expect(origemDaMetrica('O14')).toBe('real');
     for (const id of comp) expect(origemDaMetrica(id), id).toBe('sem-dado');
-    expect(METRICA_IDS.filter((m) => origemDaMetrica(m) === 'real').sort()).toEqual([...REAIS, ...REAIS_BLOQUEIO, 'O8', 'O12', 'O14', 'O15', 'O16', 'O17', 'O18', 'O20', 'O21', 'O24', 'O25', 'PV1', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'EI_SUST', 'T1', 'T10', 'T2', 'T3', 'T4', 'T6', 'T8', 'T9', 'T11', 'T15', 'T7', 'EI_FL2', 'E5', 'E1', 'E4', 'E9', 'EI_FL3', 'TENDENCIA_FLUXO', 'TENDENCIA_SUST', 'VISAO_GERAL'].sort());
+    expect(METRICA_IDS.filter((m) => origemDaMetrica(m) === 'real').sort()).toEqual([...ORIGEM_REAL_ESPERADA].sort());
     // FL2 (menos T1, T2, T4 e T6, reais no pedido 105, E7.100, o T9, E7.68, o T10, E7.77, e o T11, E7.64), FL3 nunca reais (a VISAO_GERAL é real desde o pedido 110, E2.321, só com as partes reais; tático e estratégico ficam fora do recorte); da sustentação, só as 7 do plano 056 (E2.115)
-    for (const id of METRICA_IDS.filter((m) => (/^(T|E)\d/.test(m) && !['T1', 'T2', 'T3', 'T4', 'T6', 'T8', 'T9', 'T10', 'T11', 'T15', 'T7', 'E1', 'E4', 'E5', 'E9'].includes(m)))) expect(origemDaMetrica(id), id).toBe('sem-dado');
+    for (const id of METRICA_IDS.filter((m) => (/^(T|E)\d/.test(m) && !ORIGEM_REAL_ESPERADA.includes(m)))) expect(origemDaMetrica(id), id).toBe('sem-dado');
   });
 });
 
