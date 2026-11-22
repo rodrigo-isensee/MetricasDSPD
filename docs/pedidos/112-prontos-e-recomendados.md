@@ -1070,3 +1070,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 01:39: E1.224 (tech-lead): review do K-547 aprovado, sem achados, head 1715d51f. Merge pedido (fila1464).
 - 2026-11-21 01:40: K-548: a homologação do front (25d50b93) usa contratos 0.5.0, igual ao back publicado: nenhuma quebra hoje. A worktree front-e2e-develop está 111 commits atrás da develop do front, por isso o arquiteto viu 0.3.0. O risco vale para a próxima versão; pergunta ao dono fica para a manhã.
 - 2026-11-22 01:49: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-5.md f83ace88402b224e614a3e26f022def14e96d17acb5a0922ceee4693560feb62
+- 2026-11-21 01:52: K-460 na develop do back (MR !156, develop 77165e2f): pronto verde. Libera K-513, K-485 e K-464. Lote do back do K-534 começou (load 0,24).
