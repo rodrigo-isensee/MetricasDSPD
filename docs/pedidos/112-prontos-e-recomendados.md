@@ -299,6 +299,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.241 (tech-lead): review do K-545.
 - E1.242 (qa-engineer): QA do K-545.
 - E1.243 (security-engineer): revisão de segurança do K-545.
+- E1.244 (ux-designer): K-550, especificação do K-536 com o selo sobreposto.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1145,3 +1146,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:52: K-541 na develop do back (MR !162, develop f56bd42e). Lote K-498 e K-496 web começou.
 - 2026-11-22 02:54: E1.243 (segurança): revalidação do B8 do O22 aprovada, sem achados, head 5004ac34; o merge não reabriu caminho de pessoa; o coletor grava só o inteiro pendentes (grant já existia); o portão devolve só booleano. Faltam review E1.241 e QA E1.242.
 - 2026-11-22 02:54: E1.241 (tech-lead): revalidação do review do K-545 aprovada, head 5004ac34; merge sem perda; as duas decisões implementadas como escritas; portão não deixa sair com 0 tocados e não vale em mock. A1 recomendado: carga_toque não renova o cache do contexto BM (operacao/repositorio.ts:73), o O22 só sai de Sem dado real depois da próxima coleta incremental; vai ao roteiro do B7c e aos riscos do PR. Falta o QA E1.242.
+- 2026-11-22 03:04: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-21.md 553de24090897c4e6af74b25e48dddc8acf2a378fc1da001f64f4ac80832598c
