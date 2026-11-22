@@ -233,6 +233,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.178 (tech-lead): review do K-534.
 - E1.179 (qa-engineer): QA do K-534.
 - E1.180 (security-engineer): revisão de segurança do K-534.
+- E1.181 (node-backend): K-535, testes de processo filho isolados da concorrência no pronto do server.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -888,3 +889,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:02: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-48.md b1b54ff50a007735c8f962d9d9cf002f2d6e6a3ad41810643e5c1b65bd873026
 - 2026-11-21 23:02: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-8.md 8b8a61dae86938cac64d68606396322a2aa2b47bb0699b0050b031ae0fc21c4c
 - 2026-11-21 23:02: K-534 enviado (eac9aced): portões lançados E1.178 review, E1.179 QA, E1.180 segurança, no mesmo head. Lote do front K-516/K-458/K-518 enviado (3d474bd, outro repositório). K-535 passa ao node-backend.
+- 2026-11-21 23:02: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-24.md 7afec8c5803c0d76b5d1cdca5847a194c853e1e2353f71f2b20354f0711cea3d
+- 2026-11-21 23:02: E1.181 (K-535, node-backend) lançada na worktree k535-processo-filho (base 675df105). A revisão de UX do K-508 (E1.149) ficou fora da develop: copiada para ser versionada junto da pendência de frontmatter dos pareceres de UX do K-514 e do K-508.
