@@ -213,6 +213,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.155 (tech-lead): review do K-519.
 - E1.156 (tech-lead): lote L4, K-137, K-331, K-125 e a parte de práticas do K-301.
 - E1.157 (tech-lead): review do lote L4 (K-137, K-301, K-331, K-125).
+- E1.158 (software-architect): lote L5 de conciliações, K-127, K-207, K-087, K-074 e K-182.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -802,3 +803,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:41: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-68.md 13bf6d21459da40f02eb704b3b445b22c6254da5febe182e239d2f525182a91b
 - 2026-11-21 21:43: K-519 na develop do back (MR !140, develop 3afd7243), parecer 9c42701d; sobe na próxima promoção.
 - 2026-11-21 21:45: E1.157 (tech-lead): review do lote L4 aprovado, sem bloqueante, head a303ce41; A1 vira K-520 (test-pg.sh carrega .env, contra a proposta do K-301) e A2 vira K-521 (texto de revalidação E3.159 só na branch antiga). Parecer docs/reviews/112-l4-readme-praticas.md na worktree; vai ao lote de documentação.
+- 2026-11-21 21:46: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-17.md 729c2b02315ed22e9f3dda355b6d809db866f01947d357222aab7954bcd031e3
+- 2026-11-21 21:47: E1.158 (lote L5 do arquiteto: K-127, K-207, K-087, K-074, K-182) lançada na worktree l5-conciliacoes (base 3afd7243); brief software-architect-17 selado 729c2b02.
