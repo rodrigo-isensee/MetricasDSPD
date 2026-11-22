@@ -426,6 +426,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.355 (qa-engineer): QA do Lote 3 do K-235.
 - E1.356 (security-engineer): segurança do Lote 3 do K-235.
 - E1.357 (node-backend): K-235, segurança A1 (controle.
+- E1.358 (tech-lead): K-235, a conferência da entrega acusou docs/engineering/fluxo-homologacao.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1591,3 +1592,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-39.md ccaf8a79f06096d6a02a8a0f09e6da6ea6db61fd9dc5439dbdc85972dd24562c
 - 2026-11-22 07:38: pareceres do K-235 Lote 3 commitados (790ab8de) e a linha do roteiro de deploy (983d3512). E1.357 (node-backend) faz a volta única.
 - 2026-11-22 07:40: E1.357 (volta do K-235 Lote 3) feita: findLast com teste, mensagem com os dois remédios, teste da isenção, sem toHaveLength(1), teste de SQL alterado pela mesma conferência, duplo confere a referência; 81 testes, eslint e tsc limpos; mutantes findLast e isenção morrem. Commit pedido (fila1563). Cartões K-570 (review A2) e K-571 (review A5).
+- 2026-11-22 07:39: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-136.md 81938dc1b3528895d0e900826628644011ba7103e4f76142342412c4fa020edd
+- 2026-11-22 07:41: volta do K-235 Lote 3 enviada (ff2259e9). Conferência da entrega acusou docs/engineering/fluxo-homologacao.md fora do escopo (o brief do review E1.354 pediu a linha só no texto; erro do Jarvis). E1.358 (tech-lead) confere que é só a linha. Os três pareceres pedem revalidação (parecer delta: revalida sim).
