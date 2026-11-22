@@ -415,6 +415,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.344 (security-engineer): segurança da trava de envio do K-309.
 - E1.345 (tech-lead): K-545, a conferência da entrega acusou dois arquivos fora do escopo declarado na volta E1.
 - E1.346 (node-backend): K-235, versão de critério para SQL, colunas e campos do Acelerato, registrada no deploy (P-E10-3 A do dono).
+- E1.347 (security-engineer): revalidação de segurança dos roteiros C0 e C1 do corte.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1546,3 +1547,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:02: entrega conferida a59f51b03b7a1f59ba151aa7bc7026cac98ead0b
 - 2026-11-22 07:03: E1.345 (tech-lead) confirmou: os dois arquivos fora do escopo são só a troca do hash das extensões (o mesmo valor do packages/mock), do commit do hash, não do merge; nada a mudar. Entrega do K-545 conferida; ao lote depois do K-530 (fila1554). E1.346 (node-backend, K-235 Lote 3) aberto na worktree k235-lote3.
 - 2026-11-22 07:04: lote do back começou com o K-551 (fila1519). K-549 F0 mesclado na develop (MR !170, develop 8ea5a15a). E1.346 (node-backend, K-235 Lote 3) parou na linha de base, como o brief manda: nenhuma entrada de CRITERIOS_ACELERATO corresponde aos hashes de hoje, porque o D1a (38f61bc2, 12/11, nomes dos campos de etapa F3 e retirada de "Qual suporte foi acionado?") mudou os campos sem entrada nem versão. Vira pergunta ao dono (P-112-K235-4), na fila depois da P-112-HOMOLOG-USUARIO; sem código até a resposta. Texto sugerido da linha do roteiro de deploy guardado para o tech-lead.
+- 2026-11-22 07:05: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-24.md 5e2d69d0c773c5698d7e6023174fc92b3fc25ecc8b9506b74e5ba0ad930b6296
