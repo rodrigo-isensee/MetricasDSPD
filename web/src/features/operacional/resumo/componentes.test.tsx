@@ -3,7 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { ContextoPreferenciasPainel, ProvedorCalibracao } from '@/components/ui'
-import { TEXTO_NOTA_SUSTENTACAO } from '@metricas-dspd/contratos'
+import {
+  MOTIVO_ALVOS_NAO_CARREGADOS,
+  MOTIVO_ESCALA_NAO_PROJETADA,
+  TEXTO_NOTA_SUSTENTACAO,
+} from '@metricas-dspd/contratos'
+import { FRASE_SEM_DADO_GENERICA, fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { SemDadoRealErro, type MetricaQuery } from '@/data'
 import { NumeroChave } from './NumeroChave'
 import type { NumeroModelo } from './modelo'
@@ -52,20 +57,22 @@ describe('NumeroChave', () => {
       '/operacional?cadencia=diaria#o2',
     )
   })
-  it('sem dado real: texto e motivo da API, sem número nem "Tentar de novo"', () => {
+  it('sem dado real: texto e motivo da API em frase simples, sem número nem "Tentar de novo"', () => {
     noRouter(
       <dl>
         <NumeroChave
           {...props}
           estado="sem-dado-real"
-          erro={new SemDadoRealErro('O12', 'aguardando campo no quadro')}
+          erro={new SemDadoRealErro('S1', MOTIVO_ALVOS_NAO_CARREGADOS)}
           modelo={null}
         />
       </dl>,
     )
     const c = screen.getByTestId('numero-acima-p95-sem-dado-real')
     expect(c).toHaveTextContent('Sem dado real')
-    expect(c).toHaveTextContent('Motivo: aguardando campo no quadro')
+    // K-515: a frase do mapa, nunca o texto técnico do contrato.
+    expect(c).toHaveTextContent('Motivo: ' + fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
+    expect(c).not.toHaveTextContent(/ref_alvo_prioridade|ac:ref-sync/)
     expect(screen.queryByTestId('numero-acima-p95-valor')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
   })
@@ -90,9 +97,24 @@ describe('NumeroChave', () => {
         <NumeroChave {...props} estado="sem-dado-real" modelo={null} />
       </dl>,
     )
-    expect(screen.getByTestId('numero-acima-p95-sem-dado-real')).toHaveTextContent(
-      'fonte real ainda não definida',
+    const c = screen.getByTestId('numero-acima-p95-sem-dado-real')
+    expect(c).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(c).not.toHaveTextContent('fonte real ainda não definida')
+  })
+  it('K-515: motivo fora do mapa não repete o texto recebido', () => {
+    noRouter(
+      <dl>
+        <NumeroChave
+          {...props}
+          estado="sem-dado-real"
+          erro={new SemDadoRealErro('S1', 'rode o ac:ref-sync')}
+          modelo={null}
+        />
+      </dl>,
     )
+    const c = screen.getByTestId('numero-acima-p95-sem-dado-real')
+    expect(c).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(c).not.toHaveTextContent(/ac:ref-sync/)
   })
   it('em calibração a meta não é avaliada: o selo toma o lugar do status', () => {
     render(
@@ -303,16 +325,29 @@ const J = { inicio: '2026-07-18', fim: '2026-10-09' }
 
 describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', () => {
   it('sem dado real mostra o estado com o motivo, no lugar das séries', () => {
-    const e = { ...q('sem-dado-real'), erro: new SemDadoRealErro('TENDENCIA_FLUXO', 'sem fonte') }
+    const e = {
+      ...q('sem-dado-real'),
+      erro: new SemDadoRealErro('TENDENCIA_FLUXO', MOTIVO_ESCALA_NAO_PROJETADA),
+    }
     const a = noRouter(<TendenciaFluxo q={e} qO3={q('ok')} />)
-    expect(
-      within(screen.getByTestId('tendencia-fluxo-sem-dado-real')).getByText('sem fonte'),
-    ).toBeInTheDocument()
+    // K-515: a frase do mapa, nunca o texto técnico do contrato.
+    const fluxo = screen.getByTestId('tendencia-fluxo-sem-dado-real')
+    expect(fluxo).toHaveTextContent('Motivo: ' + fraseDoMotivo(MOTIVO_ESCALA_NAO_PROJETADA))
+    expect(fluxo).not.toHaveTextContent(/dim_chamado|escala_p|ac:reprojetar/)
     a.unmount()
-    noRouter(<TendenciaSustentacao q={q('sem-dado-real')} />)
-    expect(screen.getByTestId('tendencia-sustentacao-sem-dado-real')).toHaveTextContent(
-      'fonte real ainda não definida',
-    )
+    const b = noRouter(<TendenciaSustentacao q={q('sem-dado-real')} />)
+    const sust = screen.getByTestId('tendencia-sustentacao-sem-dado-real')
+    expect(sust).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(sust).not.toHaveTextContent('fonte real ainda não definida')
+    b.unmount()
+    const tecnico = {
+      ...q('sem-dado-real'),
+      erro: new SemDadoRealErro('TENDENCIA_SUSTENTACAO', MOTIVO_ESCALA_NAO_PROJETADA),
+    }
+    noRouter(<TendenciaSustentacao q={tecnico} />)
+    const sust2 = screen.getByTestId('tendencia-sustentacao-sem-dado-real')
+    expect(sust2).toHaveTextContent('Motivo: ' + fraseDoMotivo(MOTIVO_ESCALA_NAO_PROJETADA))
+    expect(sust2).not.toHaveTextContent(/dim_chamado|escala_p|ac:reprojetar/)
   })
   it('carregando mostra o esqueleto de altura fixa; erro mostra "Tentar de novo" da série', async () => {
     const a = noRouter(<TendenciaFluxo q={q('carregando')} qO3={q('ok')} />)

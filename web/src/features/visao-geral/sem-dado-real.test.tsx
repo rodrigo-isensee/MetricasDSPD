@@ -4,7 +4,7 @@ import { MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA } from '@metri
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { SemDadoRealErro } from '@/data'
 import { renderizarApp } from '@/test/helpers'
-import { fraseDoMotivo, FRASE_SEM_DADO_GENERICA } from './textos'
+import { fraseDoMotivo, FRASE_SEM_DADO_GENERICA } from '@/lib/fraseDoMotivo'
 
 type R = {
   niveis: { nivel: string }[]
@@ -14,6 +14,18 @@ type R = {
 }
 const GEN = 'fonte real ainda não definida'
 const fonte = (ajuste: (r: R) => void) => new FonteAjustada({ VISAO_GERAL: ajuste })
+/** Fonte em que a Visão geral inteira responde "sem dado real" com o motivo dado (as outras métricas vêm do mock). */
+const fonteDaPaginaSemDadoReal = (motivo: string) => {
+  const base = new FonteAjustada({})
+  return Object.create(base, {
+    obter: {
+      value: (id: string, ...r: unknown[]) =>
+        id === 'VISAO_GERAL'
+          ? Promise.reject(new SemDadoRealErro(id, motivo))
+          : (base.obter as (...a: unknown[]) => Promise<unknown>).call(base, id, ...r),
+    },
+  }) as FonteAjustada
+}
 
 describe('Visão geral: partes sem dado real', () => {
   it('(1) cada parte aparece no lugar, com o título, "Sem dado real ainda" e o motivo em frase simples', async () => {
@@ -63,18 +75,7 @@ describe('Visão geral: partes sem dado real', () => {
   })
 
   it('(CA-5) o mesmo motivo dá a mesma frase na página inteira e na parte', async () => {
-    const inteira = (motivo: string) => {
-      const base = new FonteAjustada({})
-      return Object.create(base, {
-        obter: {
-          value: (id: string, ...r: unknown[]) =>
-            id === 'VISAO_GERAL'
-              ? Promise.reject(new SemDadoRealErro(id, motivo))
-              : (base.obter as (...a: unknown[]) => Promise<unknown>).call(base, id, ...r),
-        },
-      }) as FonteAjustada
-    }
-    const { unmount } = renderizarApp('/', inteira(MOTIVO_ALVOS_NAO_CARREGADOS))
+    const { unmount } = renderizarApp('/', fonteDaPaginaSemDadoReal(MOTIVO_ALVOS_NAO_CARREGADOS))
     const daPagina = (await screen.findByTestId('motivo-sem-dado-real-VISAO_GERAL')).textContent
     unmount()
     renderizarApp(
@@ -89,16 +90,26 @@ describe('Visão geral: partes sem dado real', () => {
     expect(daParte).toContain(fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
   })
 
+  it('(CA-1, CA-4) página inteira com os alvos não carregados mostra a frase, sem o texto técnico', async () => {
+    renderizarApp('/', fonteDaPaginaSemDadoReal(MOTIVO_ALVOS_NAO_CARREGADOS))
+    const m = await screen.findByTestId('motivo-sem-dado-real-VISAO_GERAL')
+    expect(m).toHaveTextContent(
+      'Motivo: Os prazos combinados por prioridade ainda não foram carregados.',
+    )
+    expect(document.body).not.toHaveTextContent(/ref_alvo_prioridade|ac:ref-sync/)
+  })
+
+  it('(CA-2) página inteira com a escala de prioridade não projetada mostra a frase, sem o texto técnico', async () => {
+    renderizarApp('/', fonteDaPaginaSemDadoReal(MOTIVO_ESCALA_NAO_PROJETADA))
+    const m = await screen.findByTestId('motivo-sem-dado-real-VISAO_GERAL')
+    expect(m).toHaveTextContent(
+      'Motivo: A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
+    )
+    expect(document.body).not.toHaveTextContent(/dim_chamado|escala_p|ac:reprojetar/)
+  })
+
   it('(CA-3) motivo fora do mapa na página inteira mostra a frase genérica, sem repetir o texto recebido', async () => {
-    const base = new FonteAjustada({})
-    const fonteX = Object.create(base, {
-      obter: {
-        value: (id: string, ...r: unknown[]) =>
-          id === 'VISAO_GERAL'
-            ? Promise.reject(new SemDadoRealErro(id, 'rode o ac:ref-sync'))
-            : (base.obter as (...a: unknown[]) => Promise<unknown>).call(base, id, ...r),
-      },
-    }) as FonteAjustada
+    const fonteX = fonteDaPaginaSemDadoReal('rode o ac:ref-sync')
     renderizarApp('/', fonteX)
     const m = await screen.findByTestId('motivo-sem-dado-real-VISAO_GERAL')
     expect(m).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)

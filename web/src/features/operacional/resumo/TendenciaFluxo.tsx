@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { JANELA_PERCENTIS_PADRAO, type ResultadoDe } from '@metricas-dspd/contratos'
 import { EstadoErro, EstadoSemDadoReal, usePreferenciasPainel } from '@/components/ui'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { motivoSemDadoReal, type MetricaQuery } from '@/data'
 import { textoJanela } from '@/lib/formatar'
 import {
@@ -74,7 +75,7 @@ export function TendenciaFluxo({
   if (q.estado === 'sem-dado-real')
     return (
       <div id={id} data-testid={`${id}-sem-dado-real`}>
-        <EstadoSemDadoReal codigo="TENDENCIA" motivo={motivoSemDadoReal(q.erro)} />
+        <EstadoSemDadoReal codigo="TENDENCIA" motivo={fraseDoMotivo(motivoSemDadoReal(q.erro))} />
       </div>
     )
   if (q.estado === 'erro') return <ErroTendencia id={id} onTentarDeNovo={q.recarregar} />

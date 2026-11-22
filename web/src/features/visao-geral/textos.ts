@@ -1,10 +1,5 @@
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
-import {
-  MINIMO_AMOSTRA,
-  MOTIVO_ALVOS_NAO_CARREGADOS,
-  MOTIVO_ESCALA_NAO_PROJETADA,
-  MOTIVO_FONTE_REAL_NAO_DEFINIDA,
-} from '@metricas-dspd/contratos'
+import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 
 export type Alerta = ResultadoVisaoGeral['alertas'][number]
@@ -125,20 +120,6 @@ export function resumirEspera(segmentos: readonly SegmentoEI[]): ResumoEI {
 }
 
 export type ParteSemDado = NonNullable<ResultadoVisaoGeral['semDadoReal']>[number]['parte']
-
-/** Frase genérica: usada quando o motivo do servidor não está no mapa (nunca se repete texto técnico na tela). */
-export const FRASE_SEM_DADO_GENERICA = 'Ainda não foi definido de onde vêm os dados desta parte.'
-
-/** Único lugar do mapa motivo -> frase em linguagem simples, sem jargão e sem número. */
-const FRASE_DO_MOTIVO: Record<string, string> = {
-  [MOTIVO_FONTE_REAL_NAO_DEFINIDA]: FRASE_SEM_DADO_GENERICA,
-  [MOTIVO_ALVOS_NAO_CARREGADOS]: 'Os prazos combinados por prioridade ainda não foram carregados.',
-  [MOTIVO_ESCALA_NAO_PROJETADA]:
-    'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.',
-}
-
-export const fraseDoMotivo = (motivo: string): string =>
-  FRASE_DO_MOTIVO[motivo] ?? FRASE_SEM_DADO_GENERICA
 
 /** Título da parte sem dado: o nível, a espera invisível do nível ou o indicador S1. */
 export const TITULO_DA_PARTE: Record<ParteSemDado, string> = {

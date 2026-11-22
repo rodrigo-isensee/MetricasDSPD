@@ -13,6 +13,7 @@ import {
   TabelaDados,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { fmtDiasUteis, fmtInteiro, fmtMes, fmtNumero, fmtPct, textoJanela } from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
 import { CartaoComplementar } from './CartaoComplementar'
@@ -239,7 +240,10 @@ export function CartaoO8({ filtros }: P) {
           {d?.motivoPorTamanho != null && (
             <>
               <h4 className="text-sm font-semibold text-texto">Por tamanho declarado</h4>
-              <EstadoSemDadoReal codigo="O8-por-tamanho" motivo={d.motivoPorTamanho} />
+              <EstadoSemDadoReal
+                codigo="O8-por-tamanho"
+                motivo={fraseDoMotivo(d.motivoPorTamanho)}
+              />
             </>
           )}
           {ok.length > 0 && divide && (
