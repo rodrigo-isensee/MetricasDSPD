@@ -31,6 +31,7 @@
     "ref:sync-calendario": "tsx src/entradas/ref-sync-calendario.ts",
     "bm:spike": "tsx src/entradas/spike-businessmap.ts",
     "bm:coleta": "tsx --import ./src/entradas/apm-partida.ts src/entradas/coleta-businessmap.ts",
+    "bm:varredura": "tsx src/entradas/varredura-businessmap.ts",
     "bm:projetar": "tsx src/entradas/projetor-businessmap.ts",
     "bm:d1-comment": "tsx src/entradas/d1-comentario-businessmap.ts",
     "bm:apontamento": "tsx src/entradas/apontamento-businessmap.ts",
