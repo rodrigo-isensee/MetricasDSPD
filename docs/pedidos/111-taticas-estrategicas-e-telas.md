@@ -719,3 +719,4 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 22:26: E4.99 (react-frontend) feita sem commit: dois ramos descobertos achados por cobertura json da pasta charts (Barras.tsx:222 saltoRotulo e GraficoBase.tsx:51 vez da região com rolagem), cobertos por dois testes novos, sem mudar código de produção; charts 89/89, 0 ramos descobertos nos três arquivos; 2 mutantes mortos. Commit pedido (fila1391); depois o review do delta.
 - 2026-11-21 22:27: portões lançados: E4.100 K-465 volta (delta).
 - 2026-11-21 22:27: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-51.md 8c1bddd1ff0683fcff6923e4a0a8f3b5b0e36a458501fe7167809ca5f430a9a8
+- 2026-11-21 22:32: Volta E4.99 commitada bc3c0ff7. E4.100 (tech-lead): review do delta aprovado, sem achados; só testes; 2 mutantes mortos; charts 89/89 com Barras 192/192, GraficoBase 18/18, agruparMaiores 5/5 ramos. K-465 de volta à fila do front (fila1393).

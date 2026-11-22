@@ -845,3 +845,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:25: K-520 commitado 076a8fe1 (docs:check rc 0, push). E1.166 (K-521, qa-engineer) lançada na mesma worktree; brief qa-engineer-46. Lote do back do K-508 começou (load 2,73).
 - 2026-11-21 22:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-47.md 4d4d59dde0f4c1d17e96d4a88ce83ff5e8591f6101b9ea9fd2cc6cfe31f03e1d
 - 2026-11-21 22:27: E1.166 (K-521) feita sem commit: seção de revalidação da ponta 5240e4e7 de github/fix/k313-k307-web levada ao fim de docs/qa/099-k313-k307-web.md; forge-check docs rc 1 por um bloco de achados vazio que já estava na develop: E1.167 (qa-engineer) ajusta.
+- 2026-11-21 22:32: E1.167 (K-521) feita: bloco de achados vazio omitido em docs/qa/099-k313-k307-web.md; forge-check docs rc 0 (conferido por mim). Commit pedido (fila1392).
