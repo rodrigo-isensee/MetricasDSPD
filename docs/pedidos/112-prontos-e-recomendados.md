@@ -257,6 +257,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.199 (tech-lead): review do K-534 (revalidação 3).
 - E1.200 (security-engineer): revisão de segurança do K-534 (revalidação 3).
 - E1.201 (qa-engineer): QA do K-534 (revalidação 3).
+- E1.202 (security-engineer): K-534, sonda longa do parecer de segurança encurtada para o forge-check docs.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -973,3 +974,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:40: K-534 volta 3 commitada 3869405b; revalidações E1.199, E1.200 e E1.201 lançadas pelo delta 8bd3c6bc..3869405b.
 - 2026-11-21 23:42: E1.201 (qa-engineer): revalidação 3 do QA do K-534 aprovada, sem achados, head 3869405b; varredura 11/11, mutante do A1 agora morto.
 - 2026-11-21 23:44: E1.200 (segurança): revalidação 3 aprovada, head 3869405b, A3 fechado; A4 recomendado novo (quatro limites da varredura não declarados; nenhum teste atual cai neles, sem atacante). DECISÃO DO TIME (Jarvis): o K-534 chegou ao teto de 3 voltas, o A4 é de declaração de limites e não reabre o defeito; vira o K-541, prioritário depois do merge, em vez de uma quarta volta. Falta o review E1.199.
+- 2026-11-21 23:45: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-12.md 71e74596c1c6379e5c7738f8d37325e9b341231a40bf0b59f4b0a9e434f14d3a
+- 2026-11-21 23:45: E1.199 (tech-lead): revalidação 3 do review do K-534 aprovada, head 3869405b; A3 recomendado (comando inteiro sem ponto e vírgula) anexado ao K-541. Os três portões aprovados; só falta o parecer de segurança passar no forge-check docs (sonda longa): E1.202.
