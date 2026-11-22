@@ -354,6 +354,20 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.283 (react-frontend): K-565, busca pendente do filtro sem relógio de parede.
 - E1.284 (react-frontend): K-565 no front, a mesma correção.
 - E1.285 (react-frontend): K-566, FiltroMulti sem relógio de parede, back e front.
+- E1.286 (tech-lead): review do K-552.
+- E1.287 (tech-lead): review do K-515.
+- E1.288 (qa-engineer): QA do K-515.
+- E1.289 (ux-designer): revisão de UX do K-515.
+- E1.290 (tech-lead): review do K-565 no back.
+- E1.291 (qa-engineer): QA do K-565 no back.
+- E1.292 (tech-lead): review do K-565 no front.
+- E1.293 (qa-engineer): QA do K-565 no front.
+- E1.294 (tech-lead): review da F3 do K-533.
+- E1.295 (qa-engineer): QA da F3 do K-533.
+- E1.296 (ux-designer): revisão de UX da F3 do K-533.
+- E1.297 (tech-lead): review da F6b do K-533.
+- E1.298 (qa-engineer): QA da F6b do K-533.
+- E1.299 (ux-designer): revisão de UX da F6b do K-533.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1301,3 +1315,17 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:23: K-565 (front) commitado 023492af (outro repositório, local; fila1516).
 - 2026-11-22 05:24: dono, pelo assistente, de novo: "nao fique parado". K-566 aberto (E1.285) sobre o K-565 nos dois repositórios (worktrees k566-filtro-multi e front-k566), por corte por arquivo: mesma pasta, mesmo agente, em seguida.
 - 2026-11-22 05:24: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-41.md 69ca347ee09eb9a1bab968e49c5937428a9033e5ba182279bf99f66bfdfa93c7
+- 2026-11-22 05:25: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-109.md 88d489abbe339913861d57fd89721b96c6b745dc8b8bb636157cf8246cdd5126
+- 2026-11-22 05:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-65.md fba76a8d5a6c7dfd2cb755df9a06be00b4e9038a4b093c1a44e8354741875b2b
+- 2026-11-22 05:25: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-17.md 2c687969fa93308d55e14c9d5297a70ef34870b67191fa9b654c97ea50c0f2ea
+- 2026-11-22 05:25: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-110.md 3c3286c69b82363612f8d5ec7085ea4acbaf8aa11944dd33cf17179ec8844648
+- 2026-11-22 05:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-66.md 6562b90d139a878b64bacdee6aaf47ed9c7de93b7eb1266a2ec4c2eb169da500
+- 2026-11-22 05:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-111.md 5f99aeb43c51c7f10bf5ec0dd4de16b20fa0446cd7d63ef4ca14aefe5e24a22e
+- 2026-11-22 05:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-112.md b5a2b0eb2a9529730432e6fc27a2c6ddf396f57e9d907dd1df534b547a808062
+- 2026-11-22 05:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-67.md af1d8841a85419a932a637d0e4345c0d36227d9b4b0f193792b69ecf242bc286
+- 2026-11-22 05:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-68.md a99c659ae95e5033185e67dc4bd72b584f8cff40f823fc3185b61d13f7fa3400
+- 2026-11-22 05:28: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-114.md 23a333170e84dbaf1af134f49d487c93354b59dcfa37d36ef9ac34b3f53c3812
+- 2026-11-22 05:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-69.md b7dc942f25d20317128cb2074d303b720da947c0d07225f7f3d696a160d0c8b6
+- 2026-11-22 05:29: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-25.md 04345cbd36770ad46a35ef61d885a0fd510cb67c25a55c4579615a7fbad327a9
+- 2026-11-22 05:29: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-115.md 2fddb25f7c6a8c4937c44eff273488fa447952c9a14c53323a8b159f30abf09d
+- 2026-11-22 05:30: GitDev de volta 05:24 (fila1497); pushes feitos (K-530, K-543, K-542, K-544, K-551, K-552, K-492, K-485, K-418, K-515, K-501, K-564, K-565 back e front, F3, F6b, F11); as recusas do pre-push eram de ambiente (worktrees sem node_modules): install --offline e push de novo. K-517 mesclado (MR !166, develop f443f5f3). Revalidações: K-551 review E1.267, QA E1.268 e segurança E1.269 aprovados (e06c1e55), pareceres 15824e9c, na fila do back; K-544 review E1.270 e QA E1.271 aprovados (9c3f84a1), pareceres pedidos (fila1520). Portões lançados: E1.286 (review K-552), E1.287 a E1.289 (review, QA e UX do K-515), E1.290 e E1.291 (review e QA do K-565 no back), E1.292 e E1.293 (no front). F3 e F6b (E1.294 a E1.299) sem selo: o brief não calcula o sha a revisar de branch que só existe no front (AQ-5); a resolver.
