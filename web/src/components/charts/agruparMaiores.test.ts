@@ -75,6 +75,5 @@ describe('alturaAutomatica (CA-5)', () => {
     expect(alturaAutomatica(11)).toBe(408)
     expect(alturaAutomatica(11)).toBe(11 * 32 + 56)
     expect(alturaAutomatica(60)).toBe(480)
-    expect(alturaAutomatica(60, 720)).toBe(720)
   })
 })

@@ -20,9 +20,9 @@ export const ALTURA_MAXIMA_FECHADO = 720
 /** Altura mínima por linha para o rótulo do eixo ser desenhado sem sobrepor o vizinho (CA-6). */
 export const ALTURA_MINIMA_ROTULO = 24
 
-/** Altura do gráfico horizontal: linhas x 32 + 56, entre 200 e o teto (480 agrupado, 720 domínio fechado). */
-export const alturaAutomatica = (linhas: number, teto = ALTURA_MAXIMA_AGRUPADO): number =>
-  Math.min(teto, Math.max(ALTURA_MINIMA, linhas * ALTURA_LINHA + ALTURA_FOLGA))
+/** Altura do gráfico horizontal agrupado: linhas x 32 + 56, entre 200 e 480. */
+export const alturaAutomatica = (linhas: number): number =>
+  Math.min(ALTURA_MAXIMA_AGRUPADO, alturaCompleta(linhas))
 
 /**
  * Altura do gráfico horizontal sem teto: linhas x 32 + 56, no mínimo 200. Acima de `ALTURA_MAXIMA_FECHADO` o

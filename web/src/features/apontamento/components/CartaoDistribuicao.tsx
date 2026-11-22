@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ID_SEM_PROJETO } from '@metricas-dspd/contratos'
-import { alturaAutomatica, Barras, maioresEDemais, ordenarPorVolume } from '@/components/charts'
+import { alturaCompleta, Barras, maioresEDemais, ordenarPorVolume } from '@/components/charts'
 import { AmostraInsuficiente, Botao, CelulaInsuficiente, TabelaDados } from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
@@ -77,7 +77,7 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
       semLegenda
       {...(bloco === 'projeto' && !verTodos
         ? { agrupar: { substantivo: 'projetos', unidade: 'h' } }
-        : { altura: alturaAutomatica(projetosMostrados.length, Number.POSITIVE_INFINITY) })}
+        : { altura: alturaCompleta(projetosMostrados.length) })}
       categorias={(bloco === 'projeto' && !verTodos ? projetosOrdenados : projetosMostrados).map(
         (l) => ({
           rotulo: rotuloLinha(l),
