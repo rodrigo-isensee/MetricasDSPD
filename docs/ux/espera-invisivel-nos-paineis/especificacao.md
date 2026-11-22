@@ -74,7 +74,7 @@ Hoje uma linha só ("Espera invisível", painel "Espera invisível"; EI_FL2/3/SU
 
 ## Acessibilidade
 - Seção com `h2` (título em pergunta) e cartão com `h3`; âncoras `#ei-*` recebem foco ao chegar por link (como os demais cartões) com foco visível.
-- Botão de evolução: alvo ≥ 44px em 375, nome acessível inclui o nível ("Ver evolução mensal, Operacional"), `aria-expanded`/`aria-controls`.
+- Botão de evolução: alvo ≥ 44×44 px com ponteiro de toque (`any-pointer: coarse`, MOB-CA-1) e ≥ 24×24 px sem toque (MOB-CA-2), nome acessível inclui o nível ("Ver evolução mensal, Operacional"), `aria-expanded`/`aria-controls`.
 - Gráfico com tabela alternativa e marcas de critério não dependentes só de cor (o `SerieLinhas` atual); `prefers-reduced-motion` respeitado na abertura (sem animação).
 - Redirecionador: sem tela intermediária; foco inicial e título do documento são os do painel de destino.
 - Leitura de tela: o `leitura` do cartão segue como resumo textual.
@@ -112,5 +112,5 @@ Nenhuma nova: os mesmos `EI_FL1`, `EI_FL2`, `EI_FL3`, `EI_SUST` (série mensal p
 ## Registro da implementação (feature/espera-invisivel-nos-paineis)
 - Feito: cartão com evolução mensal por botão, seção `espera-invisivel` nos quatro painéis, rota antiga só redireciona (por hash, com `replace`), menu, Visão geral, catálogo (4 linhas), filtros, exportação, preferências e testes E2E (axe, 375 e 1280).
 - Ajuste pedido depois: o mecanismo de prefixo `sust_` (`lerFluxo`, `lerSustentacao`, `escreverFluxo`, `escreverSustentacao`, `useFiltros(..., { prefixo })`) foi restaurado, porque a demanda `sustentacao-no-operacional` põe os dois conjuntos de filtros na mesma URL. Nesta demanda o painel `/sustentacao` continua sem prefixo, e o redirecionador da rota antiga tira o `sust_` ao levar para `/sustentacao` (critério 2); a demanda seguinte passa `sust_*` intactos para `/operacional?cadencia=sustentacao`.
-- E2E: o alvo do botão de evolução exige 44px só em 375 (no desktop vale o piso de 24px do sistema); o teste do menu em 375 abre o menu antes; o foco de Esc parte do gráfico (o Tático não tem abas).
+- E2E: o teste do front (`espera-invisivel-nos-paineis.spec.ts`, commit 2bb68135) emula toque só abaixo de 768 px e mede só a altura do botão de evolução: 44 px com toque (MOB-CA-1, hoje só em 375) e 24 px sem toque (MOB-CA-2); a largura do alvo e o toque a partir de 768 px não são medidos por esse teste (a regra completa segue nas linhas acima); o teste do menu em 375 abre o menu antes; o foco de Esc parte do gráfico (o Tático não tem abas).
 - Critérios atendidos: 1 a 12. Verificação: `pnpm run pronto` verde (cobertura 100%) e `espera-invisivel-nos-paineis.spec.ts` (23), mais `a11y`, `filtros`, `exportar`, `responsivo` e `b3-sust-ei-vg` verdes.
