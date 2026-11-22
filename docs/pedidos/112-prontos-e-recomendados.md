@@ -288,6 +288,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.230 (qa-engineer): QA do K-537.
 - E1.231 (tech-lead): review do K-548.
 - E1.232 (node-backend): volta do K-530, testes da guarda de massa e da fronteira, quadro vazio, data-model.
+- E1.233 (qa-engineer): K-541, limites da varredura de leitores do .env fechados ou declarados.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1100,3 +1101,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:12: E1.221 (tech-lead): review do K-530 aprovado, sem bloqueante; 6 de 8 mutantes mortos; 5 recomendados (A2 quadro vazio marca tudo, sonda S1 confirmou; A3 card movido para quadro fora da configuração vira excluído, regra sem pergunta: vira P-K530-3 ao dono; A5 teto H1 excedido, 346 linhas, o PR traz teto: excedido). Volta única E1.232 ao node-backend com os 2 bloqueantes do QA e A1, A2, A4 do review.
 - 2026-11-22 02:13: E1.231 (tech-lead): review do K-548 aprovado; o pin do front está resolvido (front e homologação em 0.5.0); C1 não quebra; C2 (semEntradaNoCompromisso do E6) já quebra só no modo mock da homologação, porque a chave entrou depois da publicação da 0.5.0 sem subir a versão; C3 só na branch do O22. Recomenda a opção A da pergunta ao dono, com o contexto corrigido. Melhoria vista e A3 viram K-551 (trava de versão); o K-485 (0.6.0) resolve o caso de hoje. Merge pedido (fila1469).
 - 2026-11-22 02:15: E1.232 (volta do K-530) feita sem commit: quadro que volta vazio e tinha cards na base vira leitura incompleta (quadro_vazio), nada marcado; testes da fronteira dos 20%, da guarda com reconciliações, card sem id e quadro vazio; 20/20; todos os mutantes mortos, inclusive os de :131 e :146; data-model.md:78 corrigido; runbook com o comportamento do card movido para quadro fora da configuração (P-K530-3 ao dono). Commit pedido (fila1470); depois a revalidação.
+- 2026-11-22 02:20: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-58.md 10719998c66cd257684edcb8860ae6a9daf2e8b1df44b893e538881f1d3835cb
+- 2026-11-22 02:20: E1.233 (K-541, qa-engineer) lançada na worktree k541-varredura-limites (base a5d1a4cb).
