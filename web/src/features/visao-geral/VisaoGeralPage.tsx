@@ -338,7 +338,10 @@ export default function VisaoGeralPage() {
       )}
       {q.estado === 'sem-dado-real' && (
         <div data-testid="sem-dado-real-VISAO_GERAL">
-          <EstadoSemDadoReal codigo="VISAO_GERAL" motivo={motivoSemDadoReal(q.erro)} />
+          <EstadoSemDadoReal
+            codigo="VISAO_GERAL"
+            motivo={fraseDoMotivo(motivoSemDadoReal(q.erro))}
+          />
         </div>
       )}
       {q.estado === 'erro' && (

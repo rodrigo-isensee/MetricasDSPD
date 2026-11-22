@@ -15,6 +15,7 @@ import {
 import { CartaoMetrica } from '@/components/ui'
 import { SemDadoRealErro } from '@/data'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { fraseDoMotivo } from '@/features/visao-geral/textos'
 import { contarSemDadoReal, origemDoCartao } from './OrigemDosCartoes'
 
 const nota = { oQueE: 'a', comoSeCalcula: 'b', comoLer: 'c', meta: 'd', cuidados: 'e' }
@@ -268,9 +269,13 @@ describe('Visão geral com a API real', () => {
     renderizarApp('/', fonteSemAlvos())
     const estado = await screen.findByTestId('estado-sem-dado-real-VISAO_GERAL')
     expect(estado).toHaveTextContent('Sem dado real')
-    expect(screen.getByTestId('motivo-sem-dado-real-VISAO_GERAL')).toHaveTextContent(
-      MOTIVO_ALVOS_NAO_CARREGADOS,
+    const motivo = screen.getByTestId('motivo-sem-dado-real-VISAO_GERAL')
+    expect(motivo).toHaveTextContent('Motivo: ' + fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
+    expect(motivo).toHaveTextContent(
+      'Motivo: Os prazos combinados por prioridade ainda não foram carregados.',
     )
+    expect(estado).not.toHaveTextContent(/ref_alvo_prioridade|ac:ref-sync/)
+    expect(document.body).not.toHaveTextContent(/ref_alvo_prioridade|ac:ref-sync/)
     expect(screen.queryByTestId('selo-ficticio')).not.toBeInTheDocument()
     expect(screen.queryByTestId('recorte-visao-geral')).not.toBeInTheDocument()
   })
