@@ -403,6 +403,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.332 (qa-engineer): revalidação do QA do K-550.
 - E1.333 (tech-lead): revalidação do review da ADR 0036.
 - E1.334 (security-engineer): leitura de segurança dos roteiros C0 e C1 do corte.
+- E1.335 (tech-lead): K-545, hash do T11 no mock e prettier de três pareceres depois do lote vermelho.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -428,6 +429,7 @@ DECISÃO DO DONO (2026-11-22 06:31): "12a (corte P5: a carga do passado inclui o
 DECISÃO DO DONO (2026-11-22 06:34): "13a (corte P3: o T11 segue a regra geral; 11 e 12/2024 aparecem como sem dado e o T11 fica com histórico curto até 31/12/2026)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:35): "14a (corte P4: cada dado mantém a própria data de início com o motivo; a carga do passado não tenta reconstruí-los)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:36): "15a (corte P6: versão de critério e calibração só nas métricas cujo valor muda: E1, T11, tendência do fluxo e Apontamento; as outras ganham a marca dados desde 01/01/2025 quando o período cruza o corte)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:39): "16a (K-309: aplicar a nova trava de envio; o dono roda o comando que o devops preparou)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1488,3 +1490,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:34: PERGUNTA AO DONO (corte P4, dados que começam depois de 01/01/2025: bloqueios, responsáveis do O26, campo 51 do O12, toque, versões do card): 14a) [recomendada] [reversível] cada um mantém o início próprio com o motivo que já aparece; a carga do passado não tenta reconstruí-los; 14b) abrir discovery de fonte do passado pelo histórico de revisões da API (traz pessoa; recusado pela ADR 0020 R6-2); 14c) decidam vocês (segue 14a).
 - 2026-11-22 06:35: PERGUNTA AO DONO (corte P6, alcance da versão de critério e calibração): 15a) [recomendada] [reversível] marcar a mudança de critério só nas métricas cujo valor padrão muda (E1, T11, tendência do fluxo e Apontamento); as outras ganham a marca dados desde 01/01/2025 quando o período cruza o corte; 15b) [reversível] uma versão para todas as métricas, com 60 dias de calibração no painel inteiro; 15c) decidam vocês (segue 15a).
 - 2026-11-22 06:38: E1.334 (segurança dos roteiros C0 e C1) reprovada: A1 o worklog (12a) não entrou no C1; A2 backup e volta citam a homologação, mas a carga roda na máquina da coleta, que pode ser a base real (contêiner, segredos em /etc/metricas-dspd/coleta.env): falta nomear a base-alvo (decisão do dono) e dizer como parar o timer, o comando, o backup e a restauração naquele ambiente. Recomendados: A3 a carga grava nome de co-responsáveis em dim_responsavel; A4 conexão do psql sem senha na linha; A5 restaurar o backup desfaz eliminação a pedido posterior. O C0 pode rodar já, na mesma base da carga. Volta única ao QA com o devops depois da resposta do dono sobre a base-alvo (pergunta nova).
+- 2026-11-22 06:38: lote do back do K-545 vermelho sobre a develop 6febeb6f (fila1486): hash do B11b em packages/mock (esperado e9df234a, veio 24ebdd3a) e prettier de três pareceres do 110. Não mesclado. Volta E1.335 ao tech-lead.
+- 2026-11-22 06:39: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-130.md 7ef3bfdd25fecb578bfdc8f6e583c3c520d9e983a0b81cef03fee89437b1efb8
