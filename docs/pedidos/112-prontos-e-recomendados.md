@@ -2246,3 +2246,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 16:23: E1.546 (cobertura da F11) feita: ramo da própria F11 (âncora sem alvo em IndiceDeSecoes.tsx:40), caso novo em indice.test.tsx; arquivo em 100 por cento. Commit e volta à fila do front pedidos (fila1677).
 - 2026-11-22 16:26: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-78.md f1c8f49090ca9ce8da9e87a194bf6c3b162507da78fa495c5aa266650d1b61a5
 - 2026-11-22 16:26: test:pg do K-234 L4 vermelho (fila1636): a falha herdada do 2b e o A6 de varredura-businessmap.pg.test.ts, que espera o formato antigo de conferirParametros; volta E1.547 ao node-backend. Lote do back do K-563 começou (fila1646).
+- 2026-11-22 16:27: E1.547 (volta do K-234 L4) feita pela leitura: A6 da varredura no formato novo; nenhuma outra asserção antiga nos .pg; tsc limpo. Commit e test:pg fora do sandbox pedidos depois do merge do 2b (fila1678).
