@@ -72,6 +72,34 @@ const TABELA: Objeto[] = [
 ]
 
 const HASH = /\b[0-9a-f]{8}\b/g
+const CONSTANTE_HASH =
+  /\bconst\s+([A-Za-z_$][\w$]*)\s*(?::\s*string\s*)?=\s*['"`]([0-9a-f]{8})['"`]/g
+
+/**
+ * K-517: a fixação nem sempre cabe numa linha. O prettier quebra `toBe(` e o hash vai para a linha seguinte, e o
+ * hash pode morar numa constante do arquivo usada no `toBe`. Cada linha vira um texto lógico: a própria linha
+ * (sem hash e terminada em `(`) leva junto a linha seguinte, e um nome de constante de hash vira o literal dela.
+ * Linha que já traz um hash literal fica como está (a declaração da constante não conta duas vezes).
+ */
+function linhasLogicas(texto: string): { l: string; linha: number }[] {
+  const linhas = texto.split('\n')
+  const constantes = [...texto.matchAll(CONSTANTE_HASH)].map((m) => ({ nome: m[1]!, valor: m[2]! }))
+  return linhas.map((fisica, i) => {
+    let l = fisica
+    if ((l.match(HASH) ?? []).length === 0 && /\(\s*$/.test(l) && i + 1 < linhas.length) {
+      l = `${l} ${linhas[i + 1]!.trim()}`
+    }
+    if ((l.match(HASH) ?? []).length === 0) {
+      for (const { nome, valor } of constantes) {
+        l = l.replace(
+          new RegExp(`(?<![\\w$.])${nome.replace(/\$/g, '\\$')}(?![\\w$])`, 'g'),
+          `'${valor}'`,
+        )
+      }
+    }
+    return { l, linha: i + 1 }
+  })
+}
 
 function hashDaAncora(
   raiz: string,
@@ -83,10 +111,9 @@ function hashDaAncora(
   } catch {
     return { erro: `${arquivo}: arquivo não encontrado` }
   }
-  const linhas = texto
-    .split('\n')
-    .map((l, i) => ({ l, linha: i + 1 }))
-    .filter(({ l }) => l.includes(ancora) && (l.match(HASH) ?? []).length > 0)
+  const linhas = linhasLogicas(texto).filter(
+    ({ l }) => l.includes(ancora) && (l.match(HASH) ?? []).length > 0,
+  )
   if (linhas.length !== 1) {
     return {
       erro: `${arquivo} [${ancora}]: esperava a âncora em exatamente 1 linha com hash e achou ${linhas.length}`,
@@ -126,13 +153,11 @@ function fixacoesExistentes(raiz: string, pastas: string[] = ['web', 'e2e']): st
       if (e.isDirectory()) {
         if (!PASTAS_FORA.has(e.name)) anda(caminho, fixacao)
       } else if (EXTENSOES.test(e.name)) {
-        readFileSync(caminho, 'utf8')
-          .split('\n')
-          .forEach((l, i) => {
-            if (fixacao.test(l) && (l.match(HASH) ?? []).length > 0) {
-              achadas.push(`${relative(raiz, caminho).split('\\').join('/')}:${i + 1}`)
-            }
-          })
+        for (const { l, linha } of linhasLogicas(readFileSync(caminho, 'utf8'))) {
+          if (fixacao.test(l) && (l.match(HASH) ?? []).length > 0) {
+            achadas.push(`${relative(raiz, caminho).split('\\').join('/')}:${linha}`)
+          }
+        }
       }
     }
   }
@@ -224,6 +249,82 @@ describe('K-491: hashes do mock fixados em web/ e e2e/ seguem os do pacote', () 
           'e2e/b.spec.ts:1: fixação de hash do mock fora da tabela; acrescente uma entrada em consumidores',
           'web/a.test.ts:3: fixação de hash do mock fora da tabela; acrescente uma entrada em consumidores',
         ])
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+  })
+
+  describe('K-517: fixação quebrada em duas linhas ou por constante (pasta temporária)', () => {
+    const MSG = 'fixação de hash do mock fora da tabela; acrescente uma entrada em consumidores'
+    const monta = (arquivo: string, conteudo: string): string => {
+      const dir = mkdtempSync(join(tmpdir(), 'k517-'))
+      mkdirSync(join(dir, 'web'))
+      writeFileSync(join(dir, arquivo), conteudo)
+      return dir
+    }
+
+    it('pega o hash na linha seguinte ao toBe( e acusa a linha do toBe(', () => {
+      const dir = monta('web/a.test.ts', "// x\nexpect(hashJson(base)).toBe(\n  'abcdef01',\n)\n")
+      try {
+        expect(fixacoesExistentes(dir, ['web'])).toEqual(['web/a.test.ts:2'])
+        expect(foraDaTabela(dir, [])).toEqual([`web/a.test.ts:2: ${MSG}`])
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+
+    it('pega o hash numa constante usada no toBe e acusa a linha do uso', () => {
+      const dir = monta(
+        'web/a.test.ts',
+        "const HASH_BASE = 'abcdef01'\n// x\nexpect(hashJson(base)).toBe(HASH_BASE)\n",
+      )
+      try {
+        expect(fixacoesExistentes(dir, ['web'])).toEqual(['web/a.test.ts:3'])
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+
+    it('a âncora resolve as duas formas e a divergência é apontada', () => {
+      const dir = monta(
+        'web/a.test.ts',
+        "const H = '11111111'\nexpect(hashJson(a)).toBe(\n  '22222222',\n)\nexpect(hashJson(b)).toBe(H)\n",
+      )
+      try {
+        expect(
+          hashDaAncora(dir, { arquivo: 'web/a.test.ts', ancora: 'hashJson(a)).toBe(' }),
+        ).toEqual({
+          hash: '22222222',
+          linha: 2,
+        })
+        expect(
+          hashDaAncora(dir, { arquivo: 'web/a.test.ts', ancora: 'hashJson(b)).toBe(' }),
+        ).toEqual({
+          hash: '11111111',
+          linha: 5,
+        })
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
+
+    it('sem falso positivo: toBe( sem hash adiante, constante sem uso e nome parecido', () => {
+      const dir = monta(
+        'web/a.test.ts',
+        [
+          "const H = '11111111'",
+          'expect(hashJson(a)).toBe(',
+          '  outro,',
+          ')',
+          'expect(hashJson(b)).toBe(HH)',
+          'expect(hashJson(c)).toBe(obj.H)',
+          'expect(b).toBe(H)',
+          '',
+        ].join('\n'),
+      )
+      try {
+        expect(fixacoesExistentes(dir, ['web'])).toEqual([])
       } finally {
         rmSync(dir, { recursive: true, force: true })
       }
