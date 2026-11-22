@@ -607,6 +607,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.537 (node-backend): K-235, o pronto da integração (develop atual mais esta branch) caiu só na cobertura de ramos do server, 99,98% (5073 de 5074; o teto é 100%).
 - E1.538 (node-backend): K-577, o scripts/fronteiras.
 - E1.539 (react-frontend): K-584, o K-515 entrou no web/ do repositório do back (congelado pela ADR 0038), mas a interface vive no front.
+- E1.540 (ux-designer): K-582, (1) docs/ux/design-system.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2205,3 +2206,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 12:47: E1.537 (cobertura do K-235 L3) parcial: cópia mesclada pronta em /home/rodrigoisensee/MetricasDSPD-wt/cov.5uBVZC (develop a246462c mais a branch, sem conflito), mas a carga ficou entre 9,6 e 10,1 e a cobertura não rodou; retomada quando a carga baixar de 4.
 - 2026-11-22 12:48: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-52.md 230c0e3a898955a15e78f8f11877aacc873c63de1acecde36d367f0dc6a12091
 - 2026-11-22 12:48: dono, pelo assistente: "nao fique parado". GitDev sem rota (ssh 2244, No route to host): pushes e merges esperam (fila1661). E1.538 (volta do K-577 L1) feita: um caso por global, mock, import dinâmico e por pacote, isenções, zero arquivo sai 1, BM x AC em todo packages/*/src; commits locais pedidos (fila1661); revalidações depois. K-584 aberto: E1.539 (react-frontend, worktree front-k584 de 3e31eed, outro repositório).
+- 2026-11-22 12:53: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-40.md d9cfead6ab8b311b5b4fe436f3cee796d07a6398b2b02cc21ce9476ac8057b74
+- 2026-11-22 12:53: dono, pelo assistente: "nao fique parado". K-582 aberto: E1.540 (ux-designer) na worktree k582-alvo-docs (develop a246462c). Lote do front do K-572 começou (fila1640).
