@@ -307,6 +307,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.249 (qa-engineer): QA do K-537 (revalidação).
 - E1.250 (tech-lead): K-545, merge da develop atual e conflito em qa-f6-painel.test.ts.
 - E1.251 (tech-lead): review do K-517.
+- E1.252 (node-backend): K-544, testes de processo filho fora da lista manual.
+- E1.253 (tech-lead): K-551, trava de versão dos contratos.
+- E1.254 (react-frontend): K-543, e2e dos links dos painéis com 44 px no toque.
+- E1.255 (node-backend): volta 3 do K-530, cobertura do server em 100%.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1176,3 +1180,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 03:34: E1.248 (tech-lead): revalidação do review do K-537 aprovada, head 7d8de36d (outro repositório); selo sobre a borda resolve o salto e o K537-1; 64/64 e 19/19; 2 mutantes mortos; A1 (caso zoom 200% com 160 px de layout) segue no K-539. K-530 pareceres 3cb53586, na fila. Review do K-517 (E1.251) lançado. Falta o QA E1.249 do K-537.
 - 2026-11-22 03:37: E1.251 (tech-lead): review do K-517 aprovado; sem falso positivo (saída igual à da base sobre a árvore real); cada forma pega; 3 mutantes mortos. A1 vira K-555. K-517 para a fila do back (fila1487). Lote do K-530 começou.
 - 2026-11-22 03:37: E1.249 (qa-engineer): revalidação do QA do K-537 aprovada, head 7d8de36d (outro repositório); K537-1 resolvido e fechado; 19/19 no e2e, 64/64; zero saltos e axe zero; 6 de 8 mutantes mortos (M7 e M8 viram recomendados, anexados ao K-539). Incidente: o QA executou por engano um script de mutantes de outra rodada deixado em /tmp/claude-1000 (só numa cópia antiga, sem tocar worktree); limpeza pedida. Portões verdes: pareceres e fila do front pedidos (fila1488).
+- 2026-11-22 03:44: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-32.md 1d2f7698b5348e839e2d2bea0dfe48b31e2ce4040af14891ed3cd3f67e2a387b
+- 2026-11-22 03:44: Lote do back do K-530 reprovado só na cobertura do server (99,93% linhas, 99,75% funções, 99,87% instruções, 99,82% ramos) e na checagem extra de prettier do assistente num .md que já estava fora do padrão. Volta 3 de 3, E1.255, ao node-backend. K-545 integrado localmente (50cfc3cf), enviado e de volta à fila. Etapas novas E1.252 (K-544), E1.253 (K-551), E1.254 (K-543) e E4.104 (K-542) esperando as worktrees (fila1489).

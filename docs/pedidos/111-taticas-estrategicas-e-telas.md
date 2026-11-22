@@ -205,6 +205,7 @@
 - E4.100 (tech-lead): review do K-465 volta (delta).
 - E4.101 (react-frontend): K-524, CartaoDistribuicao com a alturaCompleta do K-465.
 - E4.102 (tech-lead): review do K-524.
+- E4.104 (react-frontend): K-542, alturaAutomatica sem uso removida.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
