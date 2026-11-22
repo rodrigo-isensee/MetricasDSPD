@@ -410,6 +410,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.339 (tech-lead): revalidação do review do K-545.
 - E1.340 (qa-engineer): revalidação do QA do K-545.
 - E1.341 (security-engineer): revalidação da segurança do K-545.
+- E1.342 (tech-lead): review da trava de envio do K-309.
+- E1.343 (qa-engineer): QA da trava de envio do K-309.
+- E1.344 (security-engineer): segurança da trava de envio do K-309.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1509,3 +1512,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:47: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-22.md 08147fb0ce01a161d5c101e00e34aeac0873534f124ca5bcf10f8de2f6cd8ea1
 - 2026-11-22 06:47: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-131.md 343d741e34391eef44df218330ccb82cfeab6e8cd98fde947397400c29c6a0eb
 - 2026-11-22 06:47: E1.337 (devops) comandos das ferramentas em docs/devops/112-k312-ferramentas.md (gitleaks 8.30.1, osv-scanner 2.7.1, semgrep 1.186.0 pelo uv 0.13.9, sem sudo, em ~/.local/bin, com sha256); pendência: licença das regras do registro do semgrep para uso interno. E1.336 (volta dos roteiros) feita: worklog na 4C, base-alvo na seção 0 (homologação, depois a real com aceite escrito do dono), backup em disco POSIX, restauração, A3 a A5. K-309: a pedido do dono, o assistente aplicou a proposta na branch chore/k309-pre-push (6577bb82). Revalidações do K-545 (E1.339 a E1.341) lançadas. Commits de docs pedidos (fila1548).
+- 2026-11-22 06:48: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-132.md db3e89f2a4e53698a0af2a88221608df3323f5743f1ec9e15ad855c3bfe1e9f8
+- 2026-11-22 06:48: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-85.md 1dec94ad63895015512a1c96743b71464562b07c1fd1a463b9bdb61b9e2ba876
+- 2026-11-22 06:48: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-23.md 9bd8e342f938ff4d34e620f073df2adb113a7302505eddebbd1841553d9dc7c0
