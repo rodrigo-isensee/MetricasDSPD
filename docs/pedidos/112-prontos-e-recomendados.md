@@ -823,3 +823,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:58: portões lançados: E1.162 lote L5 (K-127, K-207, K-087, K-074, K-182).
 - 2026-11-21 21:58: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-70.md c417fbbfad010e921f9807febc938e912c1060cc7b7874148b007aa7f7d0b7bd
 - 2026-11-21 21:58: L5 commitado dbb228c7 (prettier só formatação no ADR 0021, conferido por word-diff; docs:check rc 0, push). Homolog do back publicada (pipeline 192539, aa973827, health 200); conteúdo e migração 0047 perguntados ao assistente (fila1381).
+- 2026-11-21 21:59: Homolog do back aa973827 (MR !142) leva 22 merges da develop até 980d2fdf, com a migração 0047 e os grants novos; o deploy não migra: K-527 em Bloqueado (o dono leva ao DBA deploy/sql/0047_bm_fato_vinculo_indice_redundante.sql e deploy/sql/9000_grants.sql).
