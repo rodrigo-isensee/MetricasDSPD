@@ -537,6 +537,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.467 (security-engineer): revalidação de segurança do K-234 Lote 2b.
 - E1.468 (node-backend): K-548, segurança A1 bloqueante e review A3 (server/tests/leitura-contratos.
 - E1.469 (node-backend): K-234, segurança A1 e review A7 (o toque incremental roda depois de coleta parcial e grava host_sha256, e a linha dele vira base do endereço, consolidando o host novo e quebrando a decisão A3 do QA, descrita no comentário de controle-coleta.
+- E1.470 (tech-lead): segunda revalidação do review do K-234 Lote 2b.
+- E1.471 (qa-engineer): segunda revalidação do QA do K-234 Lote 2b.
+- E1.472 (security-engineer): segunda revalidação de segurança do K-234 Lote 2b.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1971,3 +1974,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:12: K-234 Lote 3 commitado e enviado (d8d4b495). O merge do 2b no Lote 3 deu conflito só em docs/architecture/data-model.md; abortado sem mudança. Quando a segunda volta do 2b terminar, o autor do Lote 3 traz o 2b e resolve o §6 num brief próprio.
 - 2026-11-22 10:14: E1.468 (volta do K548-4) feita: teste da rota do apontamento com chave a mais exigindo 500; R6 nas raízes união (PV1); any e unknown fora das folhas; corpos reais do AB3 (A5, A10, n); 171, 120 e 83 testes; tsc e eslint limpos; 4 mutantes mortos. Commits pedidos (fila1622); depois, revalidações.
 - 2026-11-22 10:14: E1.469 (segunda volta do K-234 L2b) feita: carga_toque incremental fora da base; comentários e data-model §6; teste no molde do A3; casos .pg do §7 e do A3 (rodam no CI); título do caso do toque corrigido; 110 testes, tsc limpo; mutante do filtro morto. Commits pedidos (fila1623); depois, revalidações e o merge no Lote 3.
+- 2026-11-22 10:16: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-168.md c65c5e8f8da09089c0b44e98ebe7b0d6eba1a43be28e6c5d51ec076d6d4ed608
+- 2026-11-22 10:16: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-114.md b9a74529c59cd1387065a73cc7e87230aa47626fae65d25f6e5bdd9e93f6aa6b
+- 2026-11-22 10:16: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-39.md 96e5ea7044af7f99ffb016deac4ffd90e1ee36300f2b06ca9d37b32bc89a221f
+- 2026-11-22 10:16: K-234 L2b segunda volta enviada (93f41f06); a conferência acusou só os pareceres commitados depois da última conferida (mesmo caso do K-569); revalidações E1.470 review, E1.471 QA, E1.472 segurança lançadas; conferência refeita no fim.
