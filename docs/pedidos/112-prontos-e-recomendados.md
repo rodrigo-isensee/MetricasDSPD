@@ -863,3 +863,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:43: E1.173 (K-536, ux-designer) lançada na worktree ux-k536 (base 91f7cea0); brief ux-designer-15.
 - 2026-11-21 22:43: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-21.md a110d1a7da30499255b3ef28475fe18619ebc3735e01aff8d4c19472fd9a3a73
 - 2026-11-21 22:44: E1.174 (K-528, arquiteto) lançada na worktree k528-l5-textos (base 91f7cea0); brief software-architect-21.
+- 2026-11-21 22:45: E1.174 (K-528) feita sem commit, sem terminal: A1 a A5 aplicados em docs/architecture/112-l5-conciliacoes.md (F7b sim, MR !62; citações por sha, MR e cartão; frase do load; listas-fechadas.ts:41-44; F5 por merge commit). Prettier, docs:check e commit pedidos (fila1400).
