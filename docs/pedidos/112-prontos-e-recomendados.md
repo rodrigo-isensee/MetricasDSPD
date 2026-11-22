@@ -401,6 +401,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.330 (ux-designer): C7, especificação da marca do corte e dos limites dos seletores.
 - E1.331 (software-architect): ajuste final da F0 do O26, revisão 9 vigente.
 - E1.332 (qa-engineer): revalidação do QA do K-550.
+- E1.333 (tech-lead): revalidação do review da ADR 0036.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1469,3 +1470,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-82.md eeca7f303e852f1288d7e50abc405fc411b9ec7650051decf2fe16a24ebbb93a
 - 2026-11-22 06:29: E1.328 (volta da ADR 0036) feita: sinal de objeto fechado passa a ser a marca x-fechado escrita pelo override de toJSONSchema em todo objeto com catchall never (io output e fotografias de strip não mudam); oráculo do K548-1 com as fotografias reais do O19 (incompatível) e do O17 (compatível); paraLeitura única em packages/contratos/src/leitura.ts; K548-6 em 6a e 6b; prova da D4 pelo diff de docs/contratos/snapshots. forge-check docs rodado pelo Jarvis. Commit e revalidação do review a seguir. Lançados E1.329 a E1.332.
 - 2026-11-22 06:29: PERGUNTA AO DONO (corte P5, worklog de 2025): 12a) [recomendada] [reversível] a carga do passado inclui o worklog de 01/2025 a 10/2025 (dado de pessoa pseudonimizado, lido pela segurança na C1); 12b) [reversível] o worklog fica desde ~11/2025 e o Apontamento de 2025 mostra sem dado de apontamento; 12c) decidam vocês (segue 12a).
+- 2026-11-22 06:30: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-129.md 778157f483efcfa6168d45da91062ac83a5e8d5719d4699450d08cd2063ef14d
+- 2026-11-22 06:30: ADR 0036 volta commitada 9d28082a (fila1538); E1.333 (revalidação do review) lançada.
