@@ -413,6 +413,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.342 (tech-lead): review da trava de envio do K-309.
 - E1.343 (qa-engineer): QA da trava de envio do K-309.
 - E1.344 (security-engineer): segurança da trava de envio do K-309.
+- E1.345 (tech-lead): K-545, a conferência da entrega acusou dois arquivos fora do escopo declarado na volta E1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -450,6 +451,7 @@ DECISÃO DO DONO (2026-11-22 06:56): P-112-K235-3: as versões antigas de lista 
 PERGUNTA AO DONO (2026-11-22 06:57): "PERGUNTA AO DONO (P-112-K188, tela de administração da lista de times): 23a) [recomendada] [reversível] manter mudanças por migração revista e tirar o K-188 do quadro, reabre com mais de uma correção por mês em dois meses seguidos ou novo pedido; 23b) [reversível] retomar o desenho da tela depois do K-274; 23c) [reversível] arquivo versionado de times carregado pela sincronização; 23d) decidam vocês (segue 23a)."
 DECISÃO DO DONO (2026-11-22 06:58): P-112-K188: times seguem mudando por migração revista; K-188 sai do quadro; reabre com mais de uma correção de time por mês em dois meses seguidos ou novo pedido do dono → "23A" · atributos: confere=seguro; forge=0.47.14
 PERGUNTA AO DONO (2026-11-22 06:58): "PERGUNTA AO DONO (P-112-K309-1, trava de envio e os prefixos feat/ e ci/): 24a) [recomendada] [reversível] manter só os prefixos do CLAUDE.md (feature/ e os demais já listados); a trava entra depois que as duas branches abertas com feat/ e ci/ entrarem na develop; 24b) [reversível] incluir feat/ e ci/ na lista, o que muda a trava e pede os três portões de novo; 24c) decidam vocês (segue 24a)."
+DECISÃO DO DONO (2026-11-22 06:59): P-112-K309-1: a trava aceita só os prefixos da regra do projeto; o K-309 entra na develop depois do K-530 (feat/) e do K-472 (ci/) → "24a" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1535,3 +1537,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:58: E1.343 (QA do K-309) aprovado: roteiro 2.1 com 47 ok, shellcheck limpo, 10 de 11 mutantes mortos (M5 equivalente). A1 recomendado: o roteiro só aceita caminho absoluto no 3º argumento (cartão baixo). Os três portões do K-309 aprovados em 6577bb82; commit dos pareceres pedido ao assistente (fila1552). Lote só depois do K-530 e da resposta do dono sobre os prefixos feat/ e ci/ (A1 do review), que entra na fila de perguntas depois da P-112-K188.
 - 2026-11-22 07:00: E1.340 (revalidação do QA do K-545) aprovada em 2b70daf0, sem achado: mock 277/277 com 100%, hash 24ebdd3a estável, server 35/35, mutante d' agora morre (A1 fechado). Commit dos quatro pareceres pedido ao assistente (fila1553); depois, entrega conferida e lote.
 - 2026-11-22 07:01: pareceres do K-309 commitados (96496ac1, push feito). Lote aguarda o K-530 e a P-112-K309-1.
+- 2026-11-22 07:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-133.md 6a6a19f5fc77dd7d5e5a1e184e0623b61b874f585476bf6937a26a88418f10e1
+- 2026-11-22 07:08: quadro: K-231 e K-188 (decisão 23A) para Pronto; K-235 para Pronto para fazer (20a, 21a, 22b; Lote 3 já pode andar); K-550 para Pronto (MR !169 do front mesclado, develop do front fb99d5ef). K-545: pareceres revalidados commitados (a59f51b0); a conferência da entrega acusou dois arquivos fora do escopo (o teste de paridade do web e o comentário do e2e, ambos a troca do hash fixado pelo K-491); o erro foi do brief da E1.335, que declarou só packages/mock/. E1.345 (tech-lead) confere que é só o hash.
