@@ -581,6 +581,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.511 (tech-lead): review da ADR 0038 (K-577).
 - E1.512 (qa-engineer): QA da ADR 0038 (K-577).
 - E1.513 (node-backend): K-563, check.
+- E1.514 (tech-lead): revalidação do review do K-563.
+- E1.515 (qa-engineer): revalidação do QA do K-563.
+- E1.516 (software-architect): K-577, corrija a ADR 0038 nos bloqueantes.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2118,3 +2121,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:25: K-563: o docs:check do commit dos pareceres falhou (docs/contratos/metricas/O17.md e fotografia resultados/O17 sem o semSistema; fila1643); volta E1.513 ao node-backend (docs:gerar e docs:fotografar). Melhoria vista (Jarvis): o brief de mudança de contrato deve pedir docs:gerar, docs:fotografar e docs:check ao autor.
 - 2026-11-22 11:26: E1.513 (volta do K-563) feita: docs:gerar e docs:fotografar mudaram só O17.md e a fotografia resultados/O17.json; docs:check ok. Commits em duas partes pedidos (fila1645): os gerados e depois os pareceres; antes do lote, o Jarvis confere o delta dos pareceres.
 - 2026-11-22 11:26: E1.512 (QA da ADR 0038) reprovada em 3eb6c994: A1 paridade D7 e D15 sem lote; A2 oráculo do L5 não prova G1, G3 e A1; A3 painel não calcula sem substituto no front; A4 size e Lighthouse sem dono depois do L6; A5 a A8 recomendados. Fato novo: nenhum workflow do back roda chromium-api, chromium-api-grafias, perf-api nem a paridade; hoje rodam só à mão. Volta única ao arquiteto depois do review E1.511.
+- 2026-11-22 11:27: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-47.md 633ba89928bf05138ccd35297f462b389ba91c2df7dfeb3d56c7bc90b8fa8eb9
+- 2026-11-22 11:27: E1.511 (review da ADR 0038) reprovada: A1 apontamento-config.test lê docker/web/nginx.conf (segurança), A2 L7 sem substituto verde no front, A3 pergunta do L6 incompleta (sai o e2e de navegador dos PRs). Volta única E1.516 ao arquiteto com os bloqueantes do review e do QA; recomendados no cartão K-581. K-563: dois commits locais (4b57fd80 gerados, e056fb46 pareceres; f1645), push quando o GitDev voltar; os dois pareceres precisam de revalidação (O17.md é do domínio deles); E1.514 e E1.515 selam depois do push.
