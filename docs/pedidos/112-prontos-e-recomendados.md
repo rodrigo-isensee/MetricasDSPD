@@ -1027,3 +1027,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:43: portões lançados: E1.214 K-532.
 - 2026-11-22 00:43: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-86.md f156be57da9c1e4eb31eadee3f01616cee871ab3f920e0f22ca126256f514156
 - 2026-11-21 00:43: K-532 commitado 19fa9d90; E1.214 (review) lançada. K-460: docs:gerar devolve O17 e S12 iguais ao 3c5b942b menos a data de revisão; commit pedido (fila1448). K-537 commitado 3ac327a9, push depois do lote do K-535.
+- 2026-11-21 00:47: E1.214 (tech-lead): review do K-532 aprovado, head 19fa9d90; revisão 6 do ADR 0020 vigente se sustenta; afirmação do O26 confere. A1 anexado ao K-545 (QA e segurança do B8 em e9f14598); A2 e A3 viram K-547. Merge pedido (fila1450).
