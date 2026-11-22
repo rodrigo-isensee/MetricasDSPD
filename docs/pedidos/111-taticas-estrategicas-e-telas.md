@@ -733,3 +733,4 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-22 00:13: E4.102 (tech-lead): review do K-524 aprovado, sem achados, head bf3814ee (outro repositório); nenhuma altura muda; 373/373; cobertura 100%. Parecer e fila do front pedidos (fila1430).
 - 2026-11-22 00:50: K-524 na develop do front (MR !98, develop 9f9d1a1f).
 - 2026-11-22 03:46: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-45.md e31199a938e74cd28372c760cdd9c0c85ac48928b5f5bae4cb592c8b618aca8e
+- 2026-11-22 03:52: E4.104 (K-542) relatório do react-frontend-45: alturaAutomatica removida de agruparMaiores.ts e do teste; sem uso restante; vitest 372/372, cobertura 100% no arquivo, tsc -b limpo. ESLint não pega o .test.ts (padrão da config); fica para o lote.
