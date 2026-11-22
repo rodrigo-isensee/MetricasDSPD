@@ -1,10 +1,16 @@
 import type { FiltrosSustentacao, ResultadoO17 } from '@metricas-dspd/contratos'
 import { CAUSAS_RAIZ, MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL } from '@metricas-dspd/contratos'
 import { ordenarNeutro } from '../core/ordenar'
-import { baseAmostral, criterios, noIntervalo, periodoDe, selecionarAC } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  noIntervalo,
+  periodoDe,
+  selecionarAC,
+  semSistemaAC,
+} from './comum'
 import type { ExtensaoAC } from './extensao'
 import type { ContextoAC } from './indice'
-import { semSistemaAC } from './s12'
 
 /**
  * O17 (Sustentação, fonte Acelerato): incidentes encerrados no período por causa raiz e por sistema

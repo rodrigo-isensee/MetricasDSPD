@@ -10,12 +10,10 @@ import {
   noIntervalo,
   periodoDe,
   selecionarAC,
+  semSistemaAC,
 } from './comum'
 import type { ExtensaoAC } from './extensao'
 import type { ContextoAC } from './indice'
-
-/** Chamado sem sistema (categoria nula, vazia ou só espaços): nunca vira linha por sistema; é contado à parte (K-460). */
-export const semSistemaAC = (categoria: string): boolean => categoria.trim() === ''
 
 /**
  * S12: volume por sistema (categoria); na janela de 12 semanas, contagem e proporção de chamados
