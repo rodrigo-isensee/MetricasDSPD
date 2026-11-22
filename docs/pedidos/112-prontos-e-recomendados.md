@@ -349,6 +349,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.278 (agile-coach): auditoria do backlog, cartões já feitos ou com a dependência em Pronto.
 - E1.279 (devops-engineer): K-418, espera por condição no SIS-INV-03 e causa do IF-I05.
 - E1.280 (tech-lead): K-533 F11, decisão de escopo sem a faixa fixa.
+- E1.281 (react-frontend): K-533 F11, foco no título da seção pelo Ir para.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1274,3 +1275,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:04: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-15.md 0d9dec4e9359dd3afc6eebfd7759ec2c2d425c80a8719fa5a94e2444b545c6cb
 - 2026-11-22 05:04: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-108.md 466ce831e5cb6baf3a69482e65ede7ca844d24d35aa23e1a343f25f077121554
 - 2026-11-22 05:04: dono, pelo assistente, de novo: "nao fique parado". Abertos: E1.279 (K-418, devops, worktree k418-e2e-espera sobre a ponta do K-492, que formatou os mesmos specs; corte por arquivo) e E1.280 (K-533 F11, tech-lead, decisão de escopo no front).
+- 2026-11-22 05:07: E1.275 (K-533 F3, react-frontend) feita sem commit: nome antes do código na faixa Pede atenção (nome do catálogo, código só se não houver nome), no popover e nas Preferências (helper nomeComCodigo em content/termos.ts); alerta do O1 passa a dizer a falha (meta de 90% dos dias); 5 specs do e2e com as strings novas, sem rodar; tsc e eslint limpos; vitest verde em preferencias (110), mas a rodada ampla tinha 11 falhas de texto e não foi rerodada depois do ajuste: os portões rodam. Pontos para a UX: nome completo e não curto (Idade do trabalho em progresso), duas fontes do nome (catálogo e cartao.rotulo). Commit pedido (fila1510).
+- 2026-11-22 05:07: E1.280 (tech-lead, F11): escopo mínimo, um comportamento: o Ir para move o foco ao h2 da seção (hoje só muda o hash); CA-F11-1 a 3. MOB-CA-6 e a Seção atual numa barra caem com a D-1 = a; o resto do MOB-CA-7 já está atendido (F8, OP-22, sem barra fixa abaixo de 768 px). A especificação 110 precisa registrar a queda do MOB-CA-6: vira K-564 (ux-designer). E1.281 aberta ao react-frontend na worktree front-f11.
+- 2026-11-22 05:07: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-38.md a58f71e27931dc105c5203f3f917832dd47a9ce59a445606edc242cb62443624
