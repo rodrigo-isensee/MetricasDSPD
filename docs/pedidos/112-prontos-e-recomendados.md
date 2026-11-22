@@ -518,6 +518,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.448 (qa-engineer): revalidação do QA do K-569 (volta 3).
 - E1.449 (qa-engineer): segunda revalidação do QA do K-234 Lote 2.
 - E1.450 (tech-lead): segunda revalidação do review do K-234 Lote 2.
+- E1.451 (node-backend): K-235, segurança A1 (volta por regra).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1900,3 +1901,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:34: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-108.md 16149d5a13125d8bb18c32ea4725e4173ccd372c0f89457103999965558c4a08
 - 2026-11-22 09:34: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-162.md 5d8ca2186642528a1bba9af60b90bbb52136f8ae55c9c1d56473668c0b88975d
 - 2026-11-22 09:34: K-234 L2 segunda volta enviada (8c9ad374); revalidações E1.449 QA e E1.450 review.
+- 2026-11-22 09:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-56.md 97c3c4b35e88f6eb6a1ce1ddd75b762eb114eb7f8e23d74ed2e11f59df4afca7
+- 2026-11-22 09:35: E1.440 (review da natureza) aprovado em f50181fa: 64/64, eslint limpo; M4 sobrevive (dublê ignora o campo IN), A1 recomendado; M2 equivalente, A2 cartão. Volta única E1.451 ao node-backend: segurança A1 (projetor compara o hash da natureza) e review A1 (dublê filtra os campos).
