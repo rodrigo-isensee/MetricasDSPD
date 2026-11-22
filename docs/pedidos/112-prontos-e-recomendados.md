@@ -540,6 +540,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.470 (tech-lead): segunda revalidação do review do K-234 Lote 2b.
 - E1.471 (qa-engineer): segunda revalidação do QA do K-234 Lote 2b.
 - E1.472 (security-engineer): segunda revalidação de segurança do K-234 Lote 2b.
+- E1.473 (tech-lead): revalidação do review do K548-4.
+- E1.474 (qa-engineer): revalidação do QA do K548-4.
+- E1.475 (security-engineer): revalidação de segurança do K548-4.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1978,3 +1981,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:16: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-114.md b9a74529c59cd1387065a73cc7e87230aa47626fae65d25f6e5bdd9e93f6aa6b
 - 2026-11-22 10:16: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-39.md 96e5ea7044af7f99ffb016deac4ffd90e1ee36300f2b06ca9d37b32bc89a221f
 - 2026-11-22 10:16: K-234 L2b segunda volta enviada (93f41f06); a conferência acusou só os pareceres commitados depois da última conferida (mesmo caso do K-569); revalidações E1.470 review, E1.471 QA, E1.472 segurança lançadas; conferência refeita no fim.
+- 2026-11-22 10:16: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-169.md 108e933d200d700a42134608f8676a90761580c14d2e38687b07292aa3eb57e1
+- 2026-11-22 10:17: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-115.md 7bf429b12728e301f08628831530c2b2bc15f8e1776668401fe89123035bb22f
+- 2026-11-22 10:17: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-40.md c8f531a848f47104b8c7f4a920cabc1d152732b4cbf4bac74189792b34c6c1d3
+- 2026-11-22 10:17: K548-4 volta enviada (08b539b5); revalidações E1.473 review, E1.474 QA, E1.475 segurança.
