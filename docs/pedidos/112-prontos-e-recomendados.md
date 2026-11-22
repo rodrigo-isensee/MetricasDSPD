@@ -597,6 +597,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.527 (qa-engineer): QA da correção do IF-D5 no front.
 - E1.528 (ux-designer): revisão de UX da correção do IF-D5.
 - E1.529 (node-backend): K-577, o prettier --check acusou YAML inválido em.
+- E1.530 (node-backend): K-577, o lote mudou código sem teste.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2176,3 +2177,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:52: E1.527 (QA da correção do IF-D5) aprovada em 72a97472 (outro repositório): IF-D5 1 de 1, catálogo 6 de 6, vermelho antes do verde com o texto antigo. Falta o review E1.526.
 - 2026-11-22 11:53: E1.526 (review da correção do IF-D5) aprovada em 72a97472 (outro repositório): uma linha, guarda intacta, mutante com o texto antigo derruba o IF-D5. Correção verde nos três portões; pareceres, MR e lote do front no início da fila pedidos (fila1656); depois o IF-D5 sai da lista de conhecidas e o K-565 front volta à fila. Melhoria vista (review): forge-check proximo não resolve pedido que atravessa dois repositórios; vai à fábrica.
 - 2026-11-22 11:54: correção do IF-D5 com os pareceres commitada no front (d01d51d8, outro repositório, f1656); lote do front no início da fila.
+- 2026-11-22 11:55: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-70.md d4403c383395440d720db3e417955859ea8dbbdd921129c6ddbe65c9b86b39b6
+- 2026-11-22 11:55: K-577 L1 commitado (eed3eeaf, fila1653); a conferência da entrega não cumpriu (T1: código sem teste, classe C por mexer no ci.yml); volta E1.530 ao node-backend (teste do verificar-fronteiras e justificativa do resto). Portões depois: review, QA, devops e segurança.
