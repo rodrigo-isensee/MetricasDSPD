@@ -599,6 +599,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.529 (node-backend): K-577, o prettier --check acusou YAML inválido em.
 - E1.530 (node-backend): K-577, o lote mudou código sem teste.
 - E1.531 (software-architect): K-581, emende a ADR 0038 com.
+- E1.532 (node-backend): K-577, a conferência da entrega acusou fora do declarado três arquivos que as E1.
+- E1.533 (tech-lead): review do K-577 L1.
+- E1.534 (qa-engineer): QA do K-577 L1.
+- E1.535 (devops-engineer): revisão de devops do K-577 L1.
+- E1.536 (security-engineer): segurança do K-577 L1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2183,3 +2188,10 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:56: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-48.md c1e4565726c9f6efc2dd1583bcbb514545ffdc63b6e34869ef612bd7b316ffe2
 - 2026-11-22 11:56: ADR 0038 integrada na develop (MR !188, adfe7037; fila1649). K-581 aberto: E1.531 (arquiteto, emenda da ADR com os recomendados e o corte L3a e L3b) na worktree k581-adr.
 - 2026-11-22 11:56: E1.530 (teste do K-577 L1) feita: scripts/fronteiras.test.sh no test:trava (árvore limpa rc 0; AC importa BM, BM reexporta AC e Math.random saem rc 1 citando arquivo e linha); FRONTEIRAS_RAIZ no script; mutante fraco (quebrou a sintaxe), o QA refaz. Justificativa do Sem teste para gate.mjs e hash-base-mock.mjs (só movidos, rodam no gate do CI). Commit pedido (fila1657).
+- 2026-11-22 11:57: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-71.md e0fb727308b669a10a6b14f31853c69bd0dca51c9c4552f79d64d19b355f47a7
+- 2026-11-22 11:57: entrega conferida 08d59b2ca3cb87f4ba6cf9f46b107be520ef7c60
+- 2026-11-22 11:58: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-129.md 1ca60cf1812633272eb1c3655a58d250371adc1524af6841af12d8d98d6c0c59
+- 2026-11-22 11:58: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-46.md 1fac5be24221db11cf295d00be9b2b7db49f41f48ce146245ecc8557557ae05f
+- 2026-11-22 11:58: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-184.md 2a6ebc12ef21ea896353774231643a58413de71d28a2207080a51f5b8ccb13c6
+- 2026-11-22 11:58: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-21.md 3b8acba067d216f3c9196f0cf4dda47ce1f1a5d4d86eb7a254d43418d6740d3b
+- 2026-11-22 11:59: K-577 L1 com o teste commitado (08d59b2c, f1657); a conferência acusou e2e/package.json, packages/provar-empacotado.mjs e scripts/fronteiras.test.sh, declarados pela E1.532 e conferidos pelo Jarvis, só leitura (só o caminho novo e o teste); entrega cumpriu; classe C; portões E1.533 review, E1.534 QA, E1.535 devops e E1.536 segurança lançados.
