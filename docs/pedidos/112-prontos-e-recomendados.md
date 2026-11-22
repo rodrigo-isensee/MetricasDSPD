@@ -420,6 +420,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.349 (qa-engineer): roteiros C0 e C1 do corte, volta da segurança (A6, A7, A8, A9).
 - E1.350 (security-engineer): revalidação de segurança dos roteiros do corte depois da volta.
 - E1.351 (devops-engineer): rodada C0 do corte, na homologação.
+- E1.352 (devops-engineer): rodada C0 do corte, na homologação, pelo psql da imagem docker.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1564,3 +1565,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:17: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-17.md ac3a643fc265a9788d207a82d1aa4d0acc01f48df63667b1fb0d1b904f2e81af
 - 2026-11-22 07:19: E1.350 (segurança) aprovou os roteiros do corte em 19d08a87 (A6 a A9 resolvidos; A9 conferido no código). Commit do parecer e MR de docs pedidos ao assistente (fila1558). E1.351 (devops-engineer) roda a C0 na homologação, só leitura, com o papel de leitura do ambiente; resultado em docs/devops/112-corte-c0-resultado-homolog.md.
 - 2026-11-22 07:21: E1.351 (devops) não rodou a C0: a estação não tem o cliente psql (command -v psql vazio, rc 127); nada chegou ao banco, nenhuma credencial lida; falha registrada sem commit em docs/devops/112-corte-c0-resultado-homolog.md. A homologação é o banco do cluster, então o docker exec local não serve. Bloqueio de ambiente: comando ao dono para instalar o postgresql-client (precisa de sudo); depois, repete a E1.351.
+- 2026-11-22 07:19: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-18.md 97dedf2e9ed56fcbeb21254c6423fa02fb68c780a08100d8194c6473ed1593be
+- 2026-11-22 07:23: o assistente lembrou que a estação tem a imagem postgres:17-alpine, com psql 17 (psql-ASSISTENTE); sem sudo. E1.352 (devops) repete a C0 por ela, com a conexão repassada por nome de variável ou .pgpass só leitura, nunca o arquivo de credenciais do projeto. O comando de sudo dado ao dono deixa de ser necessário.
