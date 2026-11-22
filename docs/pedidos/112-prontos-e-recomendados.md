@@ -2030,3 +2030,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:39: E1.489 (revalidação de segurança do K-234 Lote 3) aprovada em 6dc6f765: A1 fechado pelo .pg novo (prova no CI); linhas sem padrão fecha; 55/55. Faltam review E1.487 e QA E1.488.
 - 2026-11-22 10:40: E1.488 (revalidação do QA do K-234 Lote 3) aprovada em 6dc6f765: 147 testes; A1 fechado; A2 residual (M8b, o.codigo = n.codigo sem .pg) e A3 (M24, finalizado_em nulo) recomendados viram cartão. Falta o review E1.487.
 - 2026-11-22 10:41: E1.487 (revalidação do review do K-234 Lote 3) aprovada em 6dc6f765 com a condição do test:pg verde; A4 (título do caso :105) vira cartão. K-234 Lote 3 verde; commit e lote pedidos (fila1631). Worktree do Lote 4 recriada sobre o Lote 3 aprovado.
+- 2026-11-22 10:41: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-63.md 750cddf1111334c460326c6214490525b829fa0a30400369b26a565a1eac561a
+- 2026-11-22 10:42: E1.485 (node-backend, K-234 Lote 4, releitura dos cards com GET e decisão 31a) aberto sobre o Lote 3 aprovado.
