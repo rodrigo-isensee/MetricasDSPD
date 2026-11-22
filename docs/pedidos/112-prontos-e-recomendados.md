@@ -2111,3 +2111,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-179.md a0ca38fedc5e58fa9174c76f0741db33ca82c986c28d40d456aab347ba430f25
 - 2026-11-22 11:23: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-124.md 866b97bc0c23112378f10a579de38b95680382461fd81d858d1fae214c78ceb4
 - 2026-11-22 11:23: ADR 0038 commitada (3eb6c994, f1642); entrega conferida; portões E1.511 review e E1.512 QA lançados.
+- 2026-11-22 11:23: E1.510 (QA do K-563) aprovada em a7a53045: 16 testes, rota do O17 com 2, openapi igual ao versionado; 8 de 8 mutantes mortos; o GET do O17 devolve semSistema (provado numa cópia); A1 recomendado (o teste de rota em server/tests/metricas.test.ts:281 não afirma o campo) vira cartão depois do merge. Falta o review E1.509.
