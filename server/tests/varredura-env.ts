@@ -6,7 +6,15 @@ import { dirname, join, relative, resolve } from 'node:path'
 // grafo de imports relativos delas, e lista cada leitura de .env alcançada (process.loadEnvFile, dotenv, caminho '.env'). Também segue os imports
 // relativos do próprio teste: rodam no processo do vitest, onde o stub não vale, então leitura alcançada por aí é sempre sem stub. O stub
 // (`importSemEnv` ou `nodeOptionsSemEnv` de ./sem-env.ts) é cobrado por processo aberto: tem de estar no mesmo comando que cita a entrada (ou numa
-// const que o comando usa), fora de linha de import. Único limite: nome de entrada montado em tempo de execução.
+// const que o comando usa), fora de linha de import, e na posição certa (`...importSemEnv` no array de argumentos; `NODE_OPTIONS: nodeOptionsSemEnv`
+// no ambiente). Entrada aberta por script do package.json (`pnpm run bm:coleta`) é seguida até os src/**.ts do script e só vale com
+// NODE_OPTIONS (os argumentos do node não chegam ao filho do pnpm). Comando = trecho entre `;` ou quebra de linha que não continua a expressão.
+// Limites declarados (nada além disto fica fora): (1) nome de entrada montado em tempo de execução (variável, template, concatenação);
+// (2) dois processos abertos no MESMO comando (um spawn que cita duas entradas, ou um array com duas): o stub do comando vale para os dois,
+// a varredura não sabe qual processo o recebe; (3) `join`/`resolve` só com literais adjacentes na mesma linha (o primeiro argumento variável
+// é ignorado, e chamada quebrada em várias linhas não é fundida); (4) comentário `/* */` no fim de linha de código, ou `//` dentro de string,
+// e o conteúdo de template literal com colchetes, não são tratados; (5) script do package.json que chama outro script, ou entrada que abre
+// outra por script, não é seguido; (6) o stub é conferido pelo texto, não pelo efeito (a prova do efeito é o grupo `mecanismo` do teste).
 
 export interface Leitura {
   arquivo: string
@@ -26,12 +34,27 @@ const IMPORT = /(?:from|import\(|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g
 const PASSO = /(?:\bentrada:\s*|executarEntrada\(\s*)['"]([a-z0-9-]+)['"]/g
 const CAMINHO = /['"`](?:\.\.\/|\.\/)*((?:src|tests\/fixtures)\/[\w./-]+\.ts)['"`]/g
 const NOME = /['"`]([a-z0-9]+(?:-[a-z0-9]+)*)['"`]/g
-const STUB = /\b(importSemEnv|nodeOptionsSemEnv)\b/
+// posição certa: `...importSemEnv` (spread no array de argumentos do node) ou `NODE_OPTIONS: nodeOptionsSemEnv` (chave do ambiente)
+const STUB_NODE = /\bNODE_OPTIONS['"`]?\s*[:=]\s*nodeOptionsSemEnv\b/
+const STUB = new RegExp(`\\.\\.\\.\\s*importSemEnv\\b|${STUB_NODE.source}`)
 const BLOCO = /(=>|\))\s*$/
 
-/** Código sem as linhas de comentário inteiras (as menções ao .env em comentário não são leitura). */
+/** Funde literais adjacentes dos argumentos de join/resolve da linha: join(raiz, 'src', 'entradas', 'x.ts') vira join(raiz, 'src/entradas/x.ts'). */
+const fundirJoin = (l: string): string =>
+  l.replace(/\b(join|resolve)\(((?:[^()\n]|\([^()\n]*\))*)\)/g, (_m, f: string, args: string) => {
+    let a = args
+    for (let ant = ''; ant !== a;) {
+      ant = a
+      a = a.replace(/(['"`])([^'"`\n,]*)\1\s*,\s*(['"`])([^'"`\n,]*)\3/, '$1$2/$4$1')
+    }
+    return `${f}(${a})`
+  })
+
+/** Código sem as linhas de comentário inteiras nem o comentário `//` de fim de linha (as menções ao .env ou ao stub em comentário não contam). */
 const codigo = (texto: string): string[] =>
-  texto.split('\n').map((l) => (/^\s*(\/\/|\*|\/\*)/.test(l) ? '' : l))
+  texto
+    .split('\n')
+    .map((l) => (/^\s*(\/\/|\*|\/\*)/.test(l) ? '' : fundirJoin(l.replace(/(^|\s)\/\/.*$/, '$1'))))
 
 const resolverImport = (de: string, espec: string): string | null => {
   const base = resolve(dirname(de), espec.replace(/\.js$/, '.ts'))
@@ -40,18 +63,46 @@ const resolverImport = (de: string, espec: string): string | null => {
   return null
 }
 
-/** Início do comando (statement) que contém `pos`: depois do `;` do mesmo nível ou da `{` de corpo de função. */
+/** A quebra de linha em `nl` encerra o comando? (sem ponto e vírgula: o que veio antes não pede continuação e o que vem depois não a continua.) */
+const quebraEncerra = (t: string, nl: number): boolean => {
+  const antes = t.slice(0, nl).trimEnd().slice(-1)
+  const depois = t.slice(nl).trimStart()
+  if (antes === '' || ',+-*/%=&|?:.<>({['.includes(antes)) return false
+  return !/^([.?:+*/%&|,)\]}<>=]|else\b|catch\b|finally\b)/.test(depois)
+}
+/** Início do comando (statement) que contém `pos`: depois do `;` ou da quebra de linha que encerra o comando, no mesmo nível, ou da `{` de corpo de função. */
 const inicioDe = (t: string, pos: number): number => {
   let d = 0
+  let ini = 0
   for (let i = pos - 1; i >= 0; i--) {
     const c = t[i]!
     if (')]}'.includes(c)) d++
     else if ('([{'.includes(c)) {
       if (d > 0) d--
-      else if (c === '{' && BLOCO.test(t.slice(0, i))) return i + 1
-    } else if (c === ';' && d === 0) return i + 1
+      else if (c === '{' && BLOCO.test(t.slice(0, i))) {
+        ini = i + 1
+        break
+      }
+    } else if (c === ';' && d === 0) {
+      ini = i + 1
+      break
+    }
   }
-  return 0
+  // dentro do trecho, o último começo de comando antes de `pos`, no nível de `ini`
+  let nivel = 0
+  let ultimo = ini
+  for (let i = ini; i < pos; i++) {
+    const c = t[i]!
+    if ('([{'.includes(c)) nivel++
+    else if (')]}'.includes(c)) nivel--
+    else if (
+      nivel === 0 &&
+      (c === ';' || (c === '\n' && quebraEncerra(t, i))) &&
+      t.slice(ultimo, i).trim() !== ''
+    )
+      ultimo = i + 1
+  }
+  return ultimo
 }
 /** A declaração em `m` ainda vale em `ate`? Vale se nenhum bloco foi fechado entre as duas (a const é do mesmo escopo ou de um que envolve `ate`). */
 const visivel = (t: string, m: number, ate: number): boolean => {
@@ -71,7 +122,11 @@ const fimDe = (t: string, ini: number): number => {
     else if (')]}'.includes(c)) {
       if (d === 0) return i
       d--
-    } else if (c === ';' && d === 0) return i
+    } else if (
+      d === 0 &&
+      (c === ';' || (c === '\n' && quebraEncerra(t, i) && t.slice(ini, i).trim() !== ''))
+    )
+      return i
   }
   return t.length
 }
@@ -81,11 +136,12 @@ const comStubNoComando = (
   pos: number,
   nivel = 0,
   vistos = new Set<number>(),
+  soNode = false,
 ): boolean => {
   const ini = inicioDe(t, pos)
   const cmd = t.slice(ini, fimDe(t, ini))
   if (/^\s*import\b/.test(cmd)) return false
-  if (STUB.test(cmd)) return true
+  if ((soNode ? STUB_NODE : STUB).test(cmd)) return true
   if (nivel >= 2) return false
   const ids = [...cmd.matchAll(/[A-Za-z_$][\w$]*(?!\s*:)\b/g)].map((m) => m[0])
   for (const id of new Set(ids)) {
@@ -94,7 +150,7 @@ const comStubNoComando = (
     for (const m of t.slice(0, ini).matchAll(decl)) if (visivel(t, m.index, ini)) achou = m.index
     if (achou >= 0 && !vistos.has(achou)) {
       vistos.add(achou)
-      if (comStubNoComando(t, achou, nivel + 1, vistos)) return true
+      if (comStubNoComando(t, achou, nivel + 1, vistos, soNode)) return true
     }
   }
   return false
@@ -105,6 +161,19 @@ export function varrer(raiz: string, testes: readonly string[]): Achado[] {
   const lerLinhas = (a: string): string[] => codigo(readFileSync(a, 'utf8'))
   const entradas = (n: string): string => join(raiz, 'src/entradas', `${n}.ts`)
   const achados: Achado[] = []
+  // scripts do package.json que abrem arquivos de src/: nome -> arquivos
+  const scripts = new Map<string, string[]>()
+  const pkg = join(raiz, 'package.json')
+  if (existsSync(pkg)) {
+    const brutos =
+      (JSON.parse(readFileSync(pkg, 'utf8')) as { scripts?: Record<string, string> }).scripts ?? {}
+    for (const [nome, valor] of Object.entries(brutos)) {
+      const alvos = [...valor.matchAll(/(src\/[\w./-]+\.ts)/g)]
+        .map((m) => join(raiz, m[1]!))
+        .filter((f) => existsSync(f))
+      if (alvos.length > 0) scripts.set(nome, alvos)
+    }
+  }
   for (const teste of testes) {
     const arqTeste = join(raiz, teste)
     const texto = lerLinhas(arqTeste).join('\n')
@@ -119,6 +188,13 @@ export function varrer(raiz: string, testes: readonly string[]): Achado[] {
     for (const m of texto.matchAll(NOME)) {
       const f = entradas(m[1]!)
       if (existsSync(f)) marcar(f, comStubNoComando(texto, m.index))
+    }
+    for (const [nome, alvos] of scripts) {
+      const esc = nome.replace(/[$()*+.?[\\\]^{|}]/g, '\\$&')
+      // `pnpm run <nome>` dentro de um texto, ou o nome sozinho entre aspas (argumento do pnpm); título de describe/it que só cita o nome não abre processo
+      const abre = new RegExp(`\\brun\\s+${esc}(?![\\w:-])|['"\`]${esc}['"\`]`, 'g')
+      for (const m of texto.matchAll(abre))
+        for (const f of alvos) marcar(f, comStubNoComando(texto, m.index, 0, new Set(), true))
     }
     for (const m of texto.matchAll(IMPORT)) {
       const r = resolverImport(arqTeste, m[1]!)
