@@ -342,6 +342,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.271 (qa-engineer): QA do K-544 (revalidação).
 - E1.272 (node-backend): K-552, limites restantes da varredura de leitores do .env.
 - E1.273 (react-frontend): K-515, motivo de sem dado real em linguagem do usuário em todos os lugares.
+- E1.274 (ux-designer): K-501, especificação de como Chamados por sistema mostra os chamados sem sistema.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1244,3 +1245,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:25: E1.272 (K-552, node-backend) feito sem commit: mascarar() troca ()[]{}; dentro de string no recorte de comando (S9); abertura de script aceita pnpm <script> sem run (S10); 2 testes novos, 19/19; mutante (varredura antiga) derruba os 2; limites restantes declarados no cabeçalho e em praticas.md; forge-check docs rc 0 (conferido pelo Jarvis). Commit pedido (fila1504); portões depois do push. Melhoria vista: hook barra heredoc com aspas e mktemp em variável; soma ao K-558.
 - 2026-11-22 04:26: K-552 commitado be210f71 (local); push sem -u por causa do config.lock (fila1504).
 - 2026-11-22 04:30: lote do back do K-517 verde (pronto rc 0, docs:check rc 0), sozinho sobre a develop 9084c835; o MR não abriu (GitDev fora; fila1487). Aguardando o GitDev para o MR.
+- 2026-11-22 04:32: dono, pelo assistente, de novo: "nao fique parado". K-298 e K-300 conferidos na develop (semente com a equipe pequena Marketing e Vendas e o laço do CA-6 que falha sem ela em resumo-equipe.spec.ts:69-95; FiltroEquipeBloco com role=status nos estados) e saem do quadro para Pronto. K-501 aberto (E1.274, ux-designer), worktree ux-k501. K-464 fica: o O14 tem só as 6 origens do campo 49, então o corte em 10 com Demais pode não se aplicar; vai ao arquiteto quando houver vaga.
+- 2026-11-22 04:32: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-23.md 4db4bdf0087543ed5a9a17ef5a3381fd9b10813ce3c4507a19194b26eb82fe67
