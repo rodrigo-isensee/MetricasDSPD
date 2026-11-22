@@ -305,7 +305,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.247 (ux-designer): revisão de UX do K-537 (revalidação).
 - E1.248 (tech-lead): review do K-537 (revalidação).
 - E1.249 (qa-engineer): QA do K-537 (revalidação).
-- E1.250 (tech-lead): K-545, merge da develop 9084c835 e conflito em qa-f6-painel.test.ts.
+- E1.250 (tech-lead): K-545, merge da develop atual e conflito em qa-f6-painel.test.ts.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1099,11 +1099,11 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 01:52: Retrospectiva parcial da madrugada gravada em docs/retros/112-parcial-22-11-madrugada.md (E1.225). ERRO-JARVIS corrigido: o script do histórico datava as linhas depois da meia-noite como 21/11; as linhas de 00:00 a 01:52 foram corrigidas para 22/11.
 - 2026-11-22 01:52: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-28.md b335a396a647cc858056b2ae299df19165f9cf2df345da411c2606f1686b8b60
 - 2026-11-22 01:53: E1.226 (K-513) feita no código sem commit: semSistemaAC movida para acelerato/comum.ts, s12.ts e o17.ts importam de ./comum; sem node_modules na worktree, então typecheck, lint, testes e cobertura ficam com o assistente no commit (fila1466).
-- 2026-11-21 02:01: portões lançados: E1.227 K-546.
+- 2026-11-22 02:01: portões lançados: E1.227 K-546.
 - 2026-11-22 02:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-90.md 8eec19ac1281d86a8f9cd64358502f34a572d34730ffef1243dfbf9fe4536c50
 - 2026-11-22 02:05: E1.227 (tech-lead): review do plano do K-546 aprovado, head 01ff39e4; provas conferidas; regras invioláveis respeitadas; D-1 se sustenta; P1 a P3 bem postas. A1 a A3 recomendados e a implementação viram K-549 (espera as respostas do dono). Merge pedido (fila1467).
 - 2026-11-22 02:06: K-534 na develop do back (MR !157, develop 16b71953). Portões do K-530 lançados na janela.
-- 2026-11-21 02:06: portões lançados: E1.228 K-537; E1.229 K-537; E1.230 K-537.
+- 2026-11-22 02:06: portões lançados: E1.228 K-537; E1.229 K-537; E1.230 K-537.
 - 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-19.md 07a13bca6a41467db5ebb03c5cfd7d99fc6079fe37187fca95949542cdac9360
 - 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-91.md e7723fe4d0ad21dac636106b4d0462ed06d60619ea598605e2ee3a1c881f0cf2
 - 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-57.md 1e5fc1cc4b9d0bbf5b11234d64036497753eccc878d6a62891352dbdb0568baa
@@ -1112,7 +1112,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:08: E1.222 (qa-engineer): QA do K-530 reprovado por dois bloqueantes de teste: A1 a fronteira dos 20% (> por >= sobrevive) e A2 a guarda de massa sem conferir as reconciliações (Set de candidatos sobrevive); 14 testes passam; 13 mutantes, 10 mortos, 1 equivalente. Volta única ao node-backend quando review e segurança voltarem.
 - 2026-11-22 02:09: E1.223 (segurança): K-530 aprovado, sem achados; só GET com três campos, versão nova é cópia da anterior, grants iguais. Observação de correção (card excluído por engano que volta com o mesmo conteúdo segue excluído) já é a P-K530-2 ao dono. Falta o review E1.221.
 - 2026-11-22 02:10: K-547 na develop do back (MR !158, develop a5d1a4cb). K-548 commitado 8c1f7e7d; review a seguir.
-- 2026-11-21 02:10: portões lançados: E1.231 K-548.
+- 2026-11-22 02:10: portões lançados: E1.231 K-548.
 - 2026-11-22 02:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-92.md 6cbfb626028f972fb39c69b45025ad5de21d75fb91ca0767d75150d534da692a
 - 2026-11-22 02:12: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-29.md 3c3e411fd9d677cc75ac3d62162aa216724f7c975a3610e7abb3c137192b184d
 - 2026-11-22 02:12: E1.221 (tech-lead): review do K-530 aprovado, sem bloqueante; 6 de 8 mutantes mortos; 5 recomendados (A2 quadro vazio marca tudo, sonda S1 confirmou; A3 card movido para quadro fora da configuração vira excluído, regra sem pergunta: vira P-K530-3 ao dono; A5 teto H1 excedido, 346 linhas, o PR traz teto: excedido). Volta única E1.232 ao node-backend com os 2 bloqueantes do QA e A1, A2, A4 do review.
@@ -1122,29 +1122,29 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:20: E1.233 (K-541, qa-engineer) lançada na worktree k541-varredura-limites (base a5d1a4cb).
 - 2026-11-22 02:24: E1.233 (K-541, qa-engineer) feita sem commit: a varredura fecha script do package.json, chave errada, join de literais e fim de comando sem ponto e vírgula; seis limites declarados em praticas.md:67 e no comentário; 6 casos novos; os 66 testes pg reais seguem com só 2 achados, ambos com stub; vermelho provado contra a varredura da base. O vitest não rodou (sem node_modules): o assistente roda e commita (fila1473).
 - 2026-11-22 02:24: K-461 na develop do back (MR !159, develop beb4b729).
-- 2026-11-21 02:27: portões lançados: E1.234 K-541.
+- 2026-11-22 02:27: portões lançados: E1.234 K-541.
 - 2026-11-22 02:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-93.md a645aef35aa7848344ef4859f95ec17e198260a8a41082b42422a6cfa85c8653
 - 2026-11-22 02:27: K-541 commitado bac9332b (17/17, eslint e docs:check rc 0), classe T; review E1.234 lançado.
 - 2026-11-22 02:28: E1.229 (tech-lead): review do K-537 aprovado, sem bloqueante, head 3ac327a9 (outro repositório); 4 mutantes unitários mortos; o mutante sem a vaga falha no e2e a 375 e 1280 px. A1 a A3 recomendados anexados ao K-539 (mesma branch, depois do merge). Falta o QA E1.230.
 - 2026-11-22 02:29: K-546 na develop do back (MR !160, develop 8f9df70d).
-- 2026-11-21 02:30: portões lançados: E1.235 K-530 (revalidação); E1.236 K-530 (revalidação).
+- 2026-11-22 02:30: portões lançados: E1.235 K-530 (revalidação); E1.236 K-530 (revalidação).
 - 2026-11-22 02:31: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-59.md 0b7bddbb88ee46d25151b09d4c17dd0a172fd180aa9cd5136a16dfb9e5572e05
 - 2026-11-22 02:31: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-94.md b1de1e246b4a68d3f4f3ce85556853a41447a03586cf976b7ae937deacbf1e92
 - 2026-11-22 02:31: E1.234 (tech-lead): review do K-541 aprovado; 17/17; sem falso positivo; 5 mutantes mortos; limites conferidos contra o código. A1 e A2 viram K-552. K-541 para a fila do back (fila1475). K-530 volta commitada 0c056d75; revalidações E1.235 (QA) e E1.236 (review) lançadas. K-545 commitado 5004ac34 (classe N), push pedido (fila1474).
 - 2026-11-22 02:32: E1.235 (qa-engineer): revalidação do QA do K-530 aprovada, head 0c056d75; A1 e A2 fechados (mutantes mortos), quadro vazio conferido pelo comportamento, 20/20. Falta a revalidação do review E1.236.
-- 2026-11-21 02:34: portões lançados: E1.237 K-537 (revalidação de UX).
+- 2026-11-22 02:34: portões lançados: E1.237 K-537 (revalidação de UX).
 - 2026-11-22 02:35: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-20.md 4cad4e3ba329593d6bd392b786993fbca7b3eb1fa7afaaf8bb479988314a019c
 - 2026-11-22 02:35: K-548 na develop do back (MR !161, develop c4ca3e0b). E1.230 (qa-engineer): QA do K-537 aprovado com um bug baixo K537-1: a vaga fixa cria linha extra de botões, 32 px permanentes, em 9 cartões a 1280 px e 1 por painel a 375 px; 7/7 no e2e; axe zero; 4 de 6 mutantes mortos (A1 recolhido e A2 min-w sem teste). Como a UX aceitou supondo folga no desktop, a decisão volta à UX com a medida (E1.237) antes do merge.
 - 2026-11-22 02:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-30.md 221997e083766987e636d6454054da495f067d4a3dc051c800bcff0b42a74ed5
 - 2026-11-22 02:35: E1.236 (tech-lead): revalidação do review do K-530 reprovada por um bloqueante de documentação (A6: data-model.md:78 diz que stg_card_presenca não existe, mas a migração 0004 a cria); A2 e A1 resolvidos; mutante de :217 vive (A8); A7 runbook. Volta 2 de 3, E1.238, ao node-backend. O review viu varredura.ts:217 com false && na árvore durante a leitura: mutante do QA aplicado na worktree compartilhada; o brief da volta exige cópia por git archive.
 - 2026-11-22 02:36: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-33.md 086d8d71345ebd417dceee427badf302807d45537b224a536aca30c4472dec6b
 - 2026-11-22 02:36: E1.237 (ux-designer): a vaga fixa sai; decisão nova: o selo flutua sobre a borda superior do cartão, fora do fluxo (sem custo de espaço e sem salto em nenhuma largura); não é do dono. Volta única E1.239 ao react-frontend, com os achados do QA.
-- 2026-11-21 02:37: portões lançados: E1.240 K-513.
+- 2026-11-22 02:37: portões lançados: E1.240 K-513.
 - 2026-11-22 02:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-95.md 9fa05e5076c9e50706357b7219eb0f54c1507ab4da3ca295ec57dea663b3bb34
 - 2026-11-22 02:38: K-513 commitado 77e43f36 (1681 testes, cobertura 100%), classe T; review E1.240 lançado. K-545 enviado 5004ac34; portões depois do lote do K-541, que começou. E1.238 (volta 2 do K-530) feita sem commit: data-model e businessmap-api-configuracao corrigidos sobre stg_card_presenca, teste do quadro só com arquivados (mutante de :217 morto), runbook com a saída do parcial. Commit pedido (fila1476).
 - 2026-11-22 02:39: E1.240 (tech-lead): review do K-513 aprovado, sem achados; só movimentação, contrato igual. K-513 para a fila do back (fila1477).
 - 2026-11-22 02:48: E1.239 (volta do K-537) feita sem commit: vaga fora, selo filho do cartão relative, absolute sobre a borda; testes de posição e de recolhido; e2e com 12 casos novos em 3 larguras e 4 painéis (O1 não mostra selo com o filtro usado a 1280 px; o teste cobre 4 de 5 no operacional); 64/64 e 19/19; 7 mutantes mortos em cópia. Commit pedido (fila1478); depois revalidação de review, QA e UX.
-- 2026-11-21 02:50: portões lançados: E1.241 K-545; E1.242 K-545; E1.243 K-545.
+- 2026-11-22 02:50: portões lançados: E1.241 K-545; E1.242 K-545; E1.243 K-545.
 - 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-96.md d8db4e2a43b958bc4bf0477bf36421b60b0256a391af9d8de7dc1c89f4f5976a
 - 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-60.md a652c376bf7a02833e22e0ccc69db96a67f6fdb13213d1ca3e6c018f066b8f9e
 - 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-14.md cff2ef5693d3a1cea866370c0a7ac11f6120fdc2df2b8c6ddbb89b77813fd82b
@@ -1160,9 +1160,11 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 03:12: E1.242 (qa-engineer): QA do K-545 aprovado, sem bug; portão conferido nos quatro estados; 10 de 12 mutantes mortos (M11 equivalente, M9 só no banco). Recomendados viram K-553. Portões verdes: pareceres e fila do back pedidos (fila1483). ORDEM DE RELEASE anotada no K-485: a develop com o K-545 só vai à homolog depois da versão nova dos pacotes e do pin do front, porque o front 0.5.0 recusa o O22 com o campo novo.
 - 2026-11-22 03:14: E1.245 (K-517) feita sem commit: linhasLogicas junta a fixação em duas linhas e resolve a constante; 4 testes novos; mutantes em cópia, cada forma pega; o vitest e o eslint do pacote ficam com o assistente depois do install (fila1484).
 - 2026-11-22 03:25: K-513 na develop do back (MR !165, develop 9084c835).
-- 2026-11-21 03:26: portões lançados: E1.246 K-530 (revalidação 2); E1.247 K-537 (revalidação); E1.248 K-537 (revalidação); E1.249 K-537 (revalidação).
+- 2026-11-22 03:26: portões lançados: E1.246 K-530 (revalidação 2); E1.247 K-537 (revalidação); E1.248 K-537 (revalidação); E1.249 K-537 (revalidação).
 - 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-97.md 711518a8b7325c0aca263daadd5ef42d965119bbb4711af046398a090630581e
 - 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-22.md 877d2813e11db9bc80289247a7b61d3c32bb683e33d64eda81fd342036d3e412
 - 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-98.md b25fa7ceb00278845b04f1a52d1b53c304998bb33af97d4a6c8878562e6676cd
 - 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-61.md b956d4a611bfc43987a047a6696f0c28db3b3507f0d39763d12dab76d67ff4b0
 - 2026-11-22 03:27: Lote do K-545 caiu antes do pronto por conflito em qa-f6-painel.test.ts com a develop 9084c835 (o K-461 mudou a lista esperada da origem real). E1.250 (tech-lead) faz o merge num clone. Revalidações lançadas: E1.246 (review do K-530, volta 2) e E1.247 a E1.249 (UX, review e QA do K-537, volta).
+- 2026-11-22 03:28: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-99.md bb23ebcd90b622907671bf57f5b3e8c76bec54577ce8c4b8f9f658ef9cbff505
+- 2026-11-22 03:29: E1.247 (ux-designer): revalidação de UX do K-537 aprovada, sem achado novo; o selo sobreposto segue a E1.237; O1 a 1280 px fora do e2e é aceitável. K-517 commitado 13c0686c (10/10, eslint rc 0). Datas do histórico das linhas dos portões depois da meia-noite corrigidas para 22/11 (o script de portões também gravava 21/11).
