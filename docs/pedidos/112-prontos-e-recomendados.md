@@ -211,6 +211,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.153 (software-architect): K-519, a linha 157 do plano 110 sobre o fato_vinculo.
 - E1.154 (software-architect): conflito do K-519 com o K-507 na linha 157 do plano 110.
 - E1.155 (tech-lead): review do K-519.
+- E1.156 (tech-lead): lote L4, K-137, K-331, K-125 e a parte de práticas do K-301.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -792,3 +793,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:24: E1.155 review do K-519 aprovado em 6a9dd68b (uma linha; números de grants.ts conferidos); A1 recomendado (o UPDATE do projetor regrava mais colunas que removido_em) somado ao K-511, que mexe nos planos. Lote pedido (fila1363). O forge-check acusa agora a branch forge/upgrade-0.47.13 pronta: o envio é do dono.
 - 2026-11-21 21:28: Lote do K-508 reprovado (fila1356): uma falha em operacionais.test.tsx (O23), tela que o K-508 não mexe, com a memória da máquina no limite. Repetição com carga baixa pedida (fila1364); se cair de novo, o teste roda na develop pura.
 - 2026-11-21 21:28: Lote do K-474 reprovado só no prettier de três documentos (dois planos e o parecer do K-503); docs:check ok. Prettier só nesses arquivos, com prova de diff só de formatação, e lote de novo (fila1365), sem novo review.
+- 2026-11-21 21:32: E1.156 (lote L4 do tech-lead) lançada na worktree l4-docs-tl (base fece0281).
+- 2026-11-21 21:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-67.md 21efa0e339bb44c194c1f6fbe555c4c7713442c8a2b3b7e05923c8f847572cdf
