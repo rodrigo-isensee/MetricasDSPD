@@ -1,6 +1,14 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
@@ -65,7 +73,10 @@ const TABELA: Objeto[] = [
 
 const HASH = /\b[0-9a-f]{8}\b/g
 
-function hashDaAncora(raiz: string, { arquivo, ancora }: Local): { hash?: string; erro?: string } {
+function hashDaAncora(
+  raiz: string,
+  { arquivo, ancora }: Local,
+): { hash?: string; erro?: string; linha?: number } {
   let texto: string
   try {
     texto = readFileSync(join(raiz, arquivo), 'utf8')
@@ -74,19 +85,79 @@ function hashDaAncora(raiz: string, { arquivo, ancora }: Local): { hash?: string
   }
   const linhas = texto
     .split('\n')
-    .filter((l) => l.includes(ancora) && (l.match(HASH) ?? []).length > 0)
+    .map((l, i) => ({ l, linha: i + 1 }))
+    .filter(({ l }) => l.includes(ancora) && (l.match(HASH) ?? []).length > 0)
   if (linhas.length !== 1) {
     return {
       erro: `${arquivo} [${ancora}]: esperava a âncora em exatamente 1 linha com hash e achou ${linhas.length}`,
     }
   }
-  const achados = linhas[0]!.match(HASH) ?? []
+  const achados = linhas[0]!.l.match(HASH) ?? []
   if (achados.length !== 1) {
     return {
       erro: `${arquivo} [${ancora}]: esperava exatamente 1 hash de 8 caracteres e achou ${achados.length}`,
     }
   }
-  return { hash: achados[0] }
+  return { hash: achados[0], linha: linhas[0]!.linha }
+}
+
+const PASTAS_FORA = new Set([
+  'node_modules',
+  'dist',
+  'coverage',
+  'test-results',
+  'playwright-report',
+  '.git',
+])
+const EXTENSOES = /\.[cm]?[jt]sx?$/
+const FIXACAO_WEB = /hashJson/
+const FIXACAO_E2E = /hashJson|\bhash\b/i
+
+/**
+ * K-498: fixação de hash do mock = linha com um token de 8 hexadecimais na mesma linha de hashJson (web/ e e2e/)
+ * ou da palavra "hash" (só e2e/, onde o valor citado em comentário também envelhece). Os comentários de histórico
+ * de web/ (hashes antigos, narrativa das regravações) não fixam nada e ficam de fora. Devolve arquivo:linha.
+ */
+function fixacoesExistentes(raiz: string, pastas: string[] = ['web', 'e2e']): string[] {
+  const achadas: string[] = []
+  const anda = (dir: string, fixacao: RegExp): void => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const caminho = join(dir, e.name)
+      if (e.isDirectory()) {
+        if (!PASTAS_FORA.has(e.name)) anda(caminho, fixacao)
+      } else if (EXTENSOES.test(e.name)) {
+        readFileSync(caminho, 'utf8')
+          .split('\n')
+          .forEach((l, i) => {
+            if (fixacao.test(l) && (l.match(HASH) ?? []).length > 0) {
+              achadas.push(`${relative(raiz, caminho).split('\\').join('/')}:${i + 1}`)
+            }
+          })
+      }
+    }
+  }
+  for (const pasta of pastas) {
+    if (existsSync(join(raiz, pasta))) {
+      anda(join(raiz, pasta), pasta === 'e2e' ? FIXACAO_E2E : FIXACAO_WEB)
+    }
+  }
+  return achadas.sort()
+}
+
+/** Uma mensagem (arquivo e linha) para cada fixação de web/ ou e2e/ que nenhuma entrada da tabela cobre. */
+function foraDaTabela(raiz: string, tabela: Objeto[]): string[] {
+  const cobertas = new Set<string>()
+  for (const { consumidores } of tabela) {
+    for (const local of consumidores) {
+      const { linha } = hashDaAncora(raiz, local)
+      if (linha !== undefined) cobertas.add(`${local.arquivo}:${linha}`)
+    }
+  }
+  return fixacoesExistentes(raiz)
+    .filter((f) => !cobertas.has(f))
+    .map(
+      (f) => `${f}: fixação de hash do mock fora da tabela; acrescente uma entrada em consumidores`,
+    )
 }
 
 /** Devolve uma mensagem por divergência; vazio quando web/ e e2e/ concordam com o pacote. */
@@ -123,6 +194,40 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 describe('K-491: hashes do mock fixados em web/ e e2e/ seguem os do pacote', () => {
   it('web/ e e2e/ não fixam, para o mesmo objeto, valor diferente do que packages/mock fixa', () => {
     expect(divergencias(RAIZ, TABELA)).toEqual([])
+  })
+
+  it('toda fixação de hash em web/ e e2e/ tem entrada na tabela', () => {
+    expect(fixacoesExistentes(RAIZ).length).toBeGreaterThan(0)
+    expect(foraDaTabela(RAIZ, TABELA)).toEqual([])
+  })
+
+  describe('fixação nova fora da tabela (pasta temporária)', () => {
+    it('acusa arquivo e linha da que falta e ignora node_modules', () => {
+      const dir = mkdtempSync(join(tmpdir(), 'k498-'))
+      try {
+        mkdirSync(join(dir, 'web/node_modules'), { recursive: true })
+        mkdirSync(join(dir, 'e2e'))
+        writeFileSync(
+          join(dir, 'web/a.test.ts'),
+          "// x\nexpect(hashJson(b)).toBe('1e620137')\nexpect(hashJson(c)).toBe('abcdef01')\n",
+        )
+        writeFileSync(join(dir, 'web/node_modules/z.ts'), "hashJson('deadbeef')\n")
+        writeFileSync(join(dir, 'e2e/b.spec.ts'), '// hash da base 1e620137\n')
+        const tabela: Objeto[] = [
+          {
+            objeto: 'base',
+            pacote: [],
+            consumidores: [{ arquivo: 'web/a.test.ts', ancora: 'hashJson(b)).toBe(' }],
+          },
+        ]
+        expect(foraDaTabela(dir, tabela)).toEqual([
+          'e2e/b.spec.ts:1: fixação de hash do mock fora da tabela; acrescente uma entrada em consumidores',
+          'web/a.test.ts:3: fixação de hash do mock fora da tabela; acrescente uma entrada em consumidores',
+        ])
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    })
   })
 
   describe('o portão cai com valor velho (cópia temporária)', () => {
