@@ -393,6 +393,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.322 (software-architect): K-549 F0, revisão 9 da ADR 0020 com as respostas do dono.
 - E1.323 (qa-engineer): K-549 T0, roteiro da consulta do início real dos responsáveis.
 - E1.324 (software-architect): inventário do corte refeito para 01/01/2025 e desenho da carga do passado do BusinessMap.
+- E1.325 (security-engineer): leitura de segurança da F0 do O26 (F0s).
+- E1.326 (tech-lead): review da F0 do O26.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -412,6 +414,7 @@ DECISÃO DO DONO (2026-11-22 06:12): "8a (corte P1: vale a data do evento que a 
 DECISÃO DO DONO (2026-11-22 06:14): "9A (corte P2: quando a janela de 12 semanas não cabe inteira depois de 01/01/2026, a estatística não sai; contagens e séries aparecem com a marca dados desde 01/01/2026; 12m e período personalizado começam no máximo em 01/01/2026; E1 sem comparação anual até 25/03/2027)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:15): "eu mudei quero tudo desde 01/2025 01/01/2025 (troca a decisão B: o corte geral de dados passa de 01/01/2026 para 01/01/2025; vale para as decisões 7a, 8a e 9a)" · atributos: confere=mede; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:16): "sim (fazer a carga do passado do BusinessMap de janeiro a outubro de 2025, só leitura, rodada pelo dono ou pelo devops na máquina da coleta)" · atributos: confere=mede; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:19): "10a (P-112-RESTAURAR: com só os marcadores escondidos e nenhuma métrica oculta, o Restaurar padrão fica ativo e volta a mostrar os marcadores)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1440,3 +1443,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:16: PERGUNTA AO DONO (P-112-RESTAURAR, K-539): 10a) [recomendada] [reversível] com só os marcadores escondidos e nenhuma métrica oculta, o Restaurar padrão fica habilitado e volta a mostrar os marcadores; 10b) [reversível] fica desabilitado nesse caso; 10c) decidam vocês (segue 10a).
 - 2026-11-22 06:17: E1.323 (QA) roteiro da T0 feito em docs/qa/112-k549-t0-roteiro.md (worktree k549-t0): 3 consultas SELECT em BEGIN READ ONLY só em dspd_bm (coletas por dia; trocas de responsaveis por dia; menor vigente_de com responsaveis não vazio), saída só números e datas; papel citado dspd_coletor (dspd_api não serve pelo GRANT por coluna). Commit pedido (fila1533); depois vai ao dono rodar (ação do dono).
 - 2026-11-22 06:18: E1.322 (F0 do O26) feita: revisão 9 da ADR 0020 como proposta (R9-1 a R9-9: fonte dim_card_versao.responsaveis por coleta; contagem do compromisso à entrega; início real pela T0, até lá 2026-11-09; dim_card.passagens recalculável; corte geral aplicado); data-model.md com passagens; plano com as respostas. Correção para a T0: responsaveis é NOT NULL DEFAULT vazio, a consulta usa não vazio (o roteiro do QA já usa). forge-check docs rc 0. Commit pedido (fila1534); depois F0s (segurança) e review. Melhoria vista: a ADR 0020 diz em três lugares que o coletor só é importado de modulos/coleta*, mas o teste vale modulos/businessmap (ajuste de redação, sem afrouxar).
+- 2026-11-22 06:19: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-20.md 53cbce3116509195ecbeff98ff7b771ddb38e52834409fba0730ee49a093023e
+- 2026-11-22 06:19: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-127.md b67d97337228331ec8402651eebac67d1cb20eecb7a17cbfd4588d28e8f15941
+- 2026-11-22 06:20: E1.321 (ADR do K-548) feita: ADR 0036 vigente por decisão do dono, revisa a 0007 §32 (nota de correção na 0007); corte em 8 cartões K548-1 a K548-8 na §7 de 112-k548-contrato-strict.md (S3 já; fotografias de respostas no portão; S1 nos pacotes depois do parecer de segurança; versão própria; S1 no front; QA; desfazer a S3 no critério). Achado: o portão só fotografa resultados e eventos (gerador.ts:112-113), filtros, coletas, apontamento e PV1 nunca passaram pelo classificador. forge-check docs rc 0; commit pedido (fila1535). Lançados E1.325 (segurança da F0 do O26) e E1.326 (review da F0). P-112-K504 (anúncio do K-510) não é do dono: é microcopy da UX (correção de 21/11 16:30), sai da lista.
+- 2026-11-22 06:20: PERGUNTA AO DONO (alerta do O1, vocabulário): 11a) [recomendada] [reversível] usar progresso em toda a tela (Trabalho em progresso), como já está no catálogo e no link ao lado; 11b) [reversível] usar andamento em toda a tela; 11c) decidam vocês (segue 11a).
