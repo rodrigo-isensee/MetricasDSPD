@@ -393,6 +393,7 @@ DECISÃO DO DONO (2026-11-21 19:46): Teto de frentes abertas: mantém 12 branche
 DECISÃO DO DONO (2026-11-21 19:50): K-472: o test:trava (trava de suíte, reuso do servidor do e2e, conferência do changelog) passa a rodar na CI num job leve de menos de um minuto; devops faz quando o teto de branches liberar vaga → "A" · atributos: confere=seguro; forge=0.47.12
 ORDEM DO DONO (2026-11-21 21:09): meta do dono (/goal), 21/11 21:09 → "zerar o backlog até segunda às 09 da manhã"
 DECISÃO DO DONO (2026-11-22 05:54): "1a (K-548: o portão acusa campo novo em resposta fechada já; depois a tela ignora campo que não conhece e o servidor segue recusando)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 05:58): "3a (K-549, P2 do O26: a contagem de passagens começa no compromisso, o mesmo início do tempo de ciclo)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1391,3 +1392,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:54: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-27.md 1684e262f7c885d5e40c1c4ea9d49c6e24baae2818676e3ec863ce32d7a189e2
 - 2026-11-22 05:54: PERGUNTA AO DONO (K-549, P2 do plano do O26, início da contagem): 3a) [recomendada] [reversível] desde o compromisso, o mesmo início do tempo de ciclo; 3b) [reversível] desde a criação do card, com as trocas de triagem; 3c) decidam vocês (segue 3a).
 - 2026-11-22 05:56: E1.317 (arquiteto): a troca de owner que o dono vê na tela do card só sai pela API em GET /cards/{id}/revisions/{revision}, que devolve o card inteiro (título, descrição, pessoas), recusado pela ADR 0020 R6-2, e custaria cerca de 55 mil chamadas; a lista de revisões traz só o autor da revisão; não há /cards/{id}/history na OpenAPI v2. A P1 (contagem por coleta) fica como está; voltar à pergunta 2 com essa prova. Contar por troca exigiria afrouxar a R6-2 (não recomendado).
+- 2026-11-22 05:58: PERGUNTA AO DONO (K-549, P1 do O26, refeita com a prova da E1.317): 2a) [recomendada] [reversível] contar por coleta, com nota em Como ler e critério com data; 2b) [reversível] não publicar o O26 até haver fonte por troca; 2c) afrouxar a R6-2 da ADR 0020 e ler o card inteiro por revisão (não recomendado: traz título, descrição e pessoas, cerca de 55 mil chamadas); 2d) decidam vocês (segue 2a).
