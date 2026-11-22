@@ -1,7 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
+import { MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
+import { SemDadoRealErro } from '@/data'
 import { renderizarApp } from '@/test/helpers'
 import { fraseDoMotivo, FRASE_SEM_DADO_GENERICA } from './textos'
 
@@ -59,6 +60,49 @@ describe('Visão geral: partes sem dado real', () => {
 
   it('motivo desconhecido nunca vaza texto técnico: cai na frase genérica', () => {
     expect(fraseDoMotivo('rode o ac:ref-sync')).toBe(FRASE_SEM_DADO_GENERICA)
+  })
+
+  it('(CA-5) o mesmo motivo dá a mesma frase na página inteira e na parte', async () => {
+    const inteira = (motivo: string) => {
+      const base = new FonteAjustada({})
+      return Object.create(base, {
+        obter: {
+          value: (id: string, ...r: unknown[]) =>
+            id === 'VISAO_GERAL'
+              ? Promise.reject(new SemDadoRealErro(id, motivo))
+              : (base.obter as (...a: unknown[]) => Promise<unknown>).call(base, id, ...r),
+        },
+      }) as FonteAjustada
+    }
+    const { unmount } = renderizarApp('/', inteira(MOTIVO_ALVOS_NAO_CARREGADOS))
+    const daPagina = (await screen.findByTestId('motivo-sem-dado-real-VISAO_GERAL')).textContent
+    unmount()
+    renderizarApp(
+      '/',
+      fonte((r) => {
+        r.niveis = r.niveis.filter((n) => n.nivel !== 'estrategico')
+        r.semDadoReal = [{ parte: 'estrategico', motivo: MOTIVO_ALVOS_NAO_CARREGADOS }]
+      }),
+    )
+    const daParte = (await screen.findByTestId('sem-dado-estrategico')).textContent
+    expect(daPagina).toBe('Motivo: ' + fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
+    expect(daParte).toContain(fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
+  })
+
+  it('(CA-3) motivo fora do mapa na página inteira mostra a frase genérica, sem repetir o texto recebido', async () => {
+    const base = new FonteAjustada({})
+    const fonteX = Object.create(base, {
+      obter: {
+        value: (id: string, ...r: unknown[]) =>
+          id === 'VISAO_GERAL'
+            ? Promise.reject(new SemDadoRealErro(id, 'rode o ac:ref-sync'))
+            : (base.obter as (...a: unknown[]) => Promise<unknown>).call(base, id, ...r),
+      },
+    }) as FonteAjustada
+    renderizarApp('/', fonteX)
+    const m = await screen.findByTestId('motivo-sem-dado-real-VISAO_GERAL')
+    expect(m).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(document.body).not.toHaveTextContent(/ac:ref-sync/)
   })
 
   it('(2) nível ausente do array, sem semDadoReal, não quebra a tela nem esvazia a página', async () => {
