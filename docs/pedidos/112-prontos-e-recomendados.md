@@ -861,3 +861,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:42: K-526 na develop do back (MR !146, develop 91f7cea0).
 - 2026-11-21 22:43: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-15.md dcedc621d9cf4fcb4d05a34cf9f8eddad0d516ed75d75ec0e2f30f626558cdc9
 - 2026-11-21 22:43: E1.173 (K-536, ux-designer) lançada na worktree ux-k536 (base 91f7cea0); brief ux-designer-15.
+- 2026-11-21 22:43: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-21.md a110d1a7da30499255b3ef28475fe18619ebc3735e01aff8d4c19472fd9a3a73
+- 2026-11-21 22:44: E1.174 (K-528, arquiteto) lançada na worktree k528-l5-textos (base 91f7cea0); brief software-architect-21.
