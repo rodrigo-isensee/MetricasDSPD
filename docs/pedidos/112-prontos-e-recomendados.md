@@ -494,6 +494,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.424 (security-engineer): segurança do Lote 2 do K-234.
 - E1.425 (tech-lead): review do K548-1.
 - E1.426 (qa-engineer): QA do K548-1.
+- E1.427 (tech-lead): revalidação do review do K-569 pela ADR 0037.
+- E1.428 (qa-engineer): revalidação do QA do K-569 pela ADR 0037.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1811,3 +1813,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:00: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-155.md 4177a722c592606b8e6128ee924d30c0567ea28ed14da211db564148f912ebc1
 - 2026-11-22 09:01: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-101.md 43d3ff64b3de4834072ba5c907de2b6b2ee45c800490bbdcc15f6b853fd2776e
 - 2026-11-22 09:01: K548-1 commitado e enviado (42239a59 código e fotografias, fada8958 política); entrega conferida; portões E1.425 review e E1.426 QA. E1.421 (QA) confirmou que o parecer do Lote 1 na branch do Lote 2 é idêntico (mesmo blob) e não foi alterado. E1.420 (K-569 pela ADR 0037) feito: INICIO_DOS_DADOS só em packages/metricas/src/core/criterios.ts, instanteInicioDosDados derivado (03:00 UTC), varredura importa da biblioteca, bordas 02:59:59Z e 03:00:00Z; 35 e 3 testes; recorte_desde gravado passa a ser o instante. Commit pedido (fila1603); depois, review e QA de novo.
+- 2026-11-22 09:02: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-156.md c7eb4908de9912eff913d56b7fe20334a8226334b3f5594112458f38d244af18
+- 2026-11-22 09:03: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-102.md d3b4f68db6da30bfce2042d57b598a570f1ba78986a6b0678345e43b62041761
+- 2026-11-22 09:03: desenho do K-234 integrado (MR !179, develop 4ca4d4cb). K-569 pela ADR enviado (fe6d48b9); a conferência acusou só o parecer de review do próprio K-569 fora do escopo (arquivo de portão, não de entrega); revalidações E1.427 review e E1.428 QA lançadas, e a conferência é refeita depois delas. E1.418 (revalidação do review da F11) aprovada em c325d9c9: A5 e A2 resolvidos, mutantes M1 e M2 mortos, e2e 7/7; A6 recomendado (scrollIntoView no protótipo vaza entre testes, mesma classe do A4) vira cartão e linha de achado recorrente. Falta o QA E1.419.
