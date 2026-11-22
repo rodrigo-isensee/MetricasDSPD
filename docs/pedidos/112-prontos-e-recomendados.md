@@ -476,6 +476,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.406 (tech-lead): revalidação do review do K-569.
 - E1.407 (qa-engineer): revalidação do QA do K-569.
 - E1.408 (node-backend): K-234, hashes das listas que decidem a coleta (campo, colunas, valor_id) e de endereço e quadros, comparados no bm.
+- E1.409 (tech-lead): review da ADR 0037 do corte.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1753,3 +1754,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:42: K-234 L1: pareceres commitados (1aa8b5aa), na fila de lotes. K-565 back: pareceres commitados (f371d131). E1.408 (node-backend, K-234 Lote 2) aberto em branch sobre o Lote 1 (worktree k234-lote2); o PR sai depois que o Lote 1 entrar.
 - 2026-11-22 08:43: E1.404 (arquiteto) ADR 0037 do corte escrita (0032 e 0036 já tomados): P1 a P6, troca para 01/01/2025, carga do passado e 17a, reconciliação 7a, critério de reversão, leituras; constante única INICIO_DOS_DADOS em packages/metricas/src/core/criterios.ts, dia civil de Brasília, instante 2025-01-01T03:00:00Z derivado dela; regras-metricas.md com a propriedade 7 e a seção do corte; P3 a P6 marcadas. Efeito no K-569: a constante sai de referencia/cortes.ts e vem da biblioteca, e a fronteira passa a 03:00 UTC (hoje meia-noite UTC, 3 horas de diferença): volta ao K-569 depois da revalidação em curso. Decisão técnica do Jarvis, como aplicação da 9A: o E1 sai insuficiente com o motivo carga do passado pendente enquanto a carga não chega. Risco r5 (métrica do Acelerato que é retrato tem duas leituras pela 8a) vai ao dono só se a C4 achar o caso. forge-check docs rodado pelo Jarvis, sem erro. Commit pedido (fila1591); depois, review da ADR.
 - 2026-11-22 08:43: E1.406 (revalidação do review do K-569) aprovada em 2d8a461f: A1, A3 e A5 resolvidos; A2 vira cartão; A4 depende da ADR 0037. Mesmo verde, o K-569 não vai ao lote: a ADR 0037 pede a constante na biblioteca e a fronteira em 03:00 UTC; nova volta ao autor depois do QA E1.407, que está rodando na mesma worktree.
+- 2026-11-22 08:44: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-151.md ed16f0736530172d9c452f53aecc352e20194a05f137b8e0646b8f7b70c5beba
+- 2026-11-22 08:44: ADR 0037 commitada e enviada (6f0668ff). E1.409 (tech-lead) revisa a ADR.
