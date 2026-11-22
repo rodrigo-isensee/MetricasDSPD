@@ -554,6 +554,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.484 (react-frontend): K-533, o e2e da integração (develop do front mais a F3, 1 worker, sem o F5-U4b a 1280 px) teve 11 falhas.
 - E1.485 (node-backend): K-234, o campo novo detectado no Lote 3 deixa de recusar com releitura-pendente e dispara a releitura dos cards antigos só com GET, pelo caminho da carga inicial, com início no menor inicio_carga com sucesso; a retomada só vale para carga sem sucesso com releitura verdadeira, o mesmo dominio_sha256 e o mesmo inicio_carga (A7 do review do desenho), com o ajuste em modo.
 - E1.486 (node-backend): K-234, review A1 bloqueante e segurança A1 (crie server/tests/coleta-businessmap-ca8.
+- E1.487 (tech-lead): revalidação do review do K-234 Lote 3.
+- E1.488 (qa-engineer): revalidação do QA do K-234 Lote 3.
+- E1.489 (security-engineer): revalidação de segurança do K-234 Lote 3.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2019,3 +2022,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:30: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-62.md d5b868e9b124702fbbee461441201cb720baee721b8a2df04e893d1abe555f5f
 - 2026-11-22 10:30: E1.478 (review do K-234 Lote 3) reprovado: A1 bloqueante (falta coleta-businessmap-ca8.pg.test.ts; os filtros de domínio, prefixo e data da versão e o de campo não têm teste); A2 e A3 recomendados. Volta única E1.486 ao node-backend com o .pg, o caso do QA A1, a segurança A1 e os recomendados. O E1.485 (Lote 4) não chegou a ser selado e fica para depois desta volta.
 - 2026-11-22 10:35: E1.486 (volta do K-234 Lote 3) feita: coleta-businessmap-ca8.pg.test.ts novo contra o SQL real (filtros de domínio, prefixo e data, campo novo, troca de coluna); caso lista-duas-datas mata some/every; base única por compararComBase; linhas sem padrão; 147 testes, tsc e eslint limpos; o .pg roda no CI. Commits pedidos (fila1629); depois, revalidações.
+- 2026-11-22 10:36: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-172.md 1db9d2b74058e9497bdcdcb00cab6548c3483d7f870afe3f2f466d4a235dc5ef
+- 2026-11-22 10:36: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-118.md 1c81b317d4d9f34c33bebe0b62f4baa249e96d56127586fe4872575ef047ebce
+- 2026-11-22 10:36: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-43.md 1bd6e96244b993a4000b3edbf5df29851a8ede0d180effadfba66e3cbaf4291b
+- 2026-11-22 10:37: K-234 Lote 3 volta enviada (6dc6f765); revalidações E1.487 review, E1.488 QA, E1.489 segurança.
