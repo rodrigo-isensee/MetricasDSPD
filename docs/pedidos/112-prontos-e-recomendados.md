@@ -1640,3 +1640,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:53: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-91.md 9855e55cd8d8411f7334a2d1f2989b23b148398194298b098fabd429f27203c5
 - 2026-11-22 07:53: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-32.md b1e0fbaac25cd4b512874f7b6a75233a956408fa6b6e8dc8dcca39f63bbebe95
 - 2026-11-22 07:53: volta da F3 commitada e enviada (20aa8d26, outro repositório). Revalidações no mesmo head: E1.372 review, E1.373 QA, E1.374 UX.
+- 2026-11-22 07:54: E1.374 (UX da F3) revalidada: A1 a A3 resolvidos, sem piora; A4 parcial (meta digitada no texto e no catálogo), A5 e A6 baixos viram cartão. Sem Bash na rodada: o Jarvis rodou o forge-check docs na worktree.
