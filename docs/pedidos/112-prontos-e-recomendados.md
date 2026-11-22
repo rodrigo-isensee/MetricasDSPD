@@ -558,6 +558,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.488 (qa-engineer): revalidação do QA do K-234 Lote 3.
 - E1.489 (security-engineer): revalidação de segurança do K-234 Lote 3.
 - E1.490 (react-frontend): K-572, corrigir os 9 testes de ponta a ponta que caem na develop do front sem relação com a F3 (evidência da E1.
+- E1.491 (qa-engineer): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/qa/112-k234-lote3.
+- E1.492 (tech-lead): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/reviews/112-k234-lote3.
+- E1.493 (security-engineer): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/security/112-k234-lote3.
+- E1.494 (tech-lead): review do K-234 Lote 4.
+- E1.495 (qa-engineer): QA do K-234 Lote 4.
+- E1.496 (security-engineer): segurança do K-234 Lote 4.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2037,3 +2043,11 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:49: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-50.md 831f8e620c8975e53aaf03b190493ddc140aad81fc4d6f5a9f2a7da60ed1095a
 - 2026-11-22 10:50: E1.485 (K-234 Lote 4) feita na worktree k234-lote4: campo novo dispara a releitura só com GET desde o menor inicio_carga com sucesso; retomada só com releitura, mesmo domínio e mesmo início (A7); 150 testes e tsc verdes; .pg pulados sem banco (o QA roda). 126 inserções e 41 remoções em 7 arquivos. Ficou de fora, pelo limite de arquivos do brief: aviso no comando, demo-dado-real.sh, server.md, roteiro e .pg (a) a (c): cartão K-573. Commit e push pedidos (fila1632). E1.490 (react-frontend, K-572, as 9 falhas do e2e do front) aberta na worktree front-k572 (develop do front 1083f0a, outro repositório).
 - 2026-11-22 10:52: K-492 integrado na develop (MR !184, fec623bb; lote de 1 verde, fila1527); cartão em Pronto. Próximo do lote do back: K-565.
+- 2026-11-22 10:53: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-119.md 40a0149487099a1fbbde75a6fe6892dfd9440c81ac4f8653ef4495e61eb7ec6a
+- 2026-11-22 10:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-173.md 3b9e5d220865e0cd3029c7b4664d954f820657ca3a94bcebed2e244f0d8e5a36
+- 2026-11-22 10:54: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-44.md be54b0da66f19fd43b205b8f2d5d8d6c6dbfc4622c9f10a9e42a5d668d485c0c
+- 2026-11-22 10:54: entrega conferida f9dd2b3a6abef7cb77dffad039e084e6637e3e0e
+- 2026-11-22 10:55: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-174.md 799fc9477cddc75ed86d18fbe490b910030dc375a8b3c575d61eb06fd7831ec8
+- 2026-11-22 10:55: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-120.md 8fd574f4873fc27880b279c41eadada58cbf755a355e7cf26eb72c926065dfb8
+- 2026-11-22 10:55: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-45.md 5b6044aeca9bfb796f3a1fe6ceae4889d5b7273e0edd81a1a83fcddb617bbf0f
+- 2026-11-22 10:56: E1.490 (K-572) feita na worktree front-k572 (outro repositório): das 9 falhas, 1 era da tela (Visão geral citava segmento no EI-FL3 de segmento único; resumirEspera só cita com mais de um, teste unitário novo) e 8 eram testes desatualizados (EST-02 com n variável, 44 px pelo ponteiro de toque com hasTouch, selo Fictícios pelo nome acessível, menu com 5 destinos, O2 expandido antes do O23); 14 de 14 no Playwright, 34 vitest, tsc, eslint e prettier limpos. Melhoria vista: docs de UX contraditórios sobre o alvo de toque (cartão K-574). Commit, push e carimbo pedidos (fila1633). Portões do K-234 Lote 4 lançados sobre f9dd2b3a, base no commit 6dc6f765 do Lote 3: E1.494 review, E1.495 QA, E1.496 segurança; heranças do Lote 3 declaradas pelas E1.491 a E1.493 e conferidas pelo Jarvis, só leitura (o Lote 4 não toca os pareceres do Lote 3: diff vazio desde 6dc6f765).
