@@ -270,6 +270,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.212 (software-architect): K-532, estado real do O22 e do O26 (parecer da revisão 6 do ADR 0020 já aprovado na develop).
 - E1.213 (node-backend): K-530, F5 da integração BusinessMap: varredura semanal de presença e ctl_reconciliacao.
 - E1.214 (tech-lead): review do K-532.
+- E1.215 (software-architect): K-546, plano do O26 com dado real a partir de 01/02/2027.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1029,3 +1030,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:43: K-532 commitado 19fa9d90; E1.214 (review) lançada. K-460: docs:gerar devolve O17 e S12 iguais ao 3c5b942b menos a data de revisão; commit pedido (fila1448). K-537 commitado 3ac327a9, push depois do lote do K-535.
 - 2026-11-21 00:47: E1.214 (tech-lead): review do K-532 aprovado, head 19fa9d90; revisão 6 do ADR 0020 vigente se sustenta; afirmação do O26 confere. A1 anexado ao K-545 (QA e segurança do B8 em e9f14598); A2 e A3 viram K-547. Merge pedido (fila1450).
 - 2026-11-21 00:50: Lote do back do K-535 começou (load 0,32), sozinho; agentes pesados segurados.
+- 2026-11-22 00:53: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-23.md c9959398fe7ca1e7d44e4dd7a361bbd643f7c312df194a4c2d4954a2c621744d
+- 2026-11-21 00:53: E1.215 (K-546, arquiteto) lançada na worktree k546-o26-plano (base 9a442e4f); só documentação.
