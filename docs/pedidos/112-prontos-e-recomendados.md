@@ -268,6 +268,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.210 (ux-designer): revisão de UX do K-444.
 - E1.211 (tech-lead): review do K-534 (delta do lint).
 - E1.212 (software-architect): K-532, estado real do O22 e do O26 (parecer da revisão 6 do ADR 0020 já aprovado na develop).
+- E1.213 (node-backend): K-530, F5 da integração BusinessMap: varredura semanal de presença e ctl_reconciliacao.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1017,3 +1018,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:31: E1.197 (qa-engineer): QA do K-535 aprovado, sem achados, head 842b23c2; projeto filho 126 passados sem carga e com carga (8 threads por 20 s), zero timeout; contagem por arquivo igual à develop (2058 = 1957 unit + 101 filho); mutante acusado. Falta o review E1.196.
 - 2026-11-22 00:33: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-22.md e526a694b2efaca35816f4ef62a22381b5a7691ad238c3894a63159a4980b715
 - 2026-11-21 00:33: E1.196 (tech-lead): review do K-535 aprovado, head 842b23c2; lista FILHO completa, 226 arquivos nos dois lados sem perda nem duplicação; A1 vira K-544. K-535 com portões verdes: pareceres e fila do back pedidos (fila1440). E1.212 (K-532, arquiteto) lançada: a develop já tem o parecer de segurança da revisão 6 do ADR 0020 aprovado (105-o22-adr.md), contra o que o L5 disse.
+- 2026-11-22 00:38: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-26.md 48d066b51c73ae0bdfe6cf5388f0d1148362912fff6131764c666b87eb01a166
+- 2026-11-21 00:38: E1.213 (K-530, node-backend) selada (brief node-backend-26); lançada quando a worktree k530-reconciliacao existir (fila1441). Migração nova e grants: a promoção à homolog vai precisar do DBA.
