@@ -35,6 +35,28 @@ test.describe('K-444 links sozinhos com toque @movel', () => {
     expect(caixa!.height).toBeGreaterThanOrEqual(43.99)
   })
 
+  // K-543 (A2 do review E1.206, A1 do QA E1.207): os painéis também medem 44 px nos links sozinhos.
+  for (const rota of ['/', '/tatico', '/operacional?cadencia=semanal']) {
+    test('links sozinhos de ' + rota + ' têm 44 px com toque', async ({ page, painel }) => {
+      await pronto(page, painel, rota)
+      expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(true)
+      const medidas = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('main a')]
+          .filter((a) => !a.hasAttribute('data-link-em-frase') && a.offsetParent !== null)
+          .map((a) => {
+            const r = a.getBoundingClientRect()
+            return { nome: a.textContent?.trim().slice(0, 30) ?? '', w: r.width, h: r.height }
+          })
+          .filter((m) => m.w > 0),
+      )
+      expect(medidas.length).toBeGreaterThan(0)
+      const pequenos = medidas.filter((m) => m.h < 43.99 || m.w < 43.99)
+      expect(pequenos.map((m) => m.nome + ' ' + Math.round(m.w) + 'x' + Math.round(m.h))).toEqual(
+        [],
+      )
+    })
+  }
+
   test('A11Y-13: todo link marcado data-link-em-frase está dentro de frase', async ({
     page,
     painel,
