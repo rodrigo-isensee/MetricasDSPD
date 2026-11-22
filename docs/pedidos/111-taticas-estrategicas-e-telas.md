@@ -204,6 +204,7 @@
 - E4.99 (react-frontend): volta do K-465, um ramo sem cobertura no pronto da integração.
 - E4.100 (tech-lead): review do K-465 volta (delta).
 - E4.101 (react-frontend): K-524, CartaoDistribuicao com a alturaCompleta do K-465.
+- E4.102 (tech-lead): review do K-524.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -725,3 +726,6 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 23:56: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-44.md 606b615227dd909f64b3d72e8d889bc28a882ed30d6a1976213aad23ea6bcd8e
 - 2026-11-21 23:56: Brief selado E4.101 (K-524, react-frontend-44); lançado quando a worktree front-k524 existir (fila1426).
 - 2026-11-21 00:00: E4.101 (K-524) feita sem commit: CartaoDistribuicao usa alturaCompleta; alturaAutomatica sem o parâmetro teto; charts e apontamento 373/373; cobertura 100% nos tocados. Melhoria vista vira K-542 (alturaAutomatica sem uso em produção). Commit pedido (fila1427).
+- 2026-11-21 00:01: portões lançados: E4.102 K-524.
+- 2026-11-22 00:05: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-52.md ec3d671e07d822d2b3b12fa556a4206a0d3148dae6d55b197a2c1eb9c8f6f814
+- 2026-11-21 00:05: K-524 commitado bf3814ee (outro repositório), classe T; E4.102 (review) lançada. Forge 0.47.14 instalado pelo dono às 00:04.
