@@ -479,6 +479,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.409 (tech-lead): review da ADR 0037 do corte.
 - E1.410 (node-backend): K-548, S3 no classificador e na política.
 - E1.411 (security-engineer): K-548, parecer de segurança da S1 antes do K548-4.
+- E1.412 (react-frontend): K-533, o pronto do web exige 100% e web/src/lib/useMediaQuery.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1761,3 +1762,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:48: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-46.md 479fca2c5fd22f0ca85759a8c550598ffef14b3465f6fc7589927e716415aca4
 - 2026-11-22 08:48: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-31.md ab4f5559656fcbd6da28855e290abdcf429c66b6358a5cadb05a68e5a09e56cf
 - 2026-11-22 08:49: dono, pelo assistente: "nao fique parado". E1.407 (revalidação do QA do K-569) aprovada em 2d8a461f, 14 de 15 mutantes mortos; M14 (JOIN) sobrevive, A3 recomendado junto do A2 (.pg com duas versões do mesmo card). Pareceres pedidos (fila1592); a volta pela ADR 0037 sai depois do review da ADR (E1.409). Abertos E1.410 (node-backend, K548-1: marca x-fechado e campo novo em objeto fechado incompatível) e E1.411 (security-engineer, K548-3: parecer da S1). O K548-2 espera o K548-1 (ordem de merge do documento).
+- 2026-11-22 08:49: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-47.md 86fac58acb938c4ef27b3b57780be6030776177fef4b20b7edb6bb44a2ad086f
+- 2026-11-22 08:49: lote do front da F6b vermelho só pela cobertura: web/src/lib/useMediaQuery.ts linha 13 sem teste (o web exige 100%); e2e da F6b 6/6. Volta E1.412 ao react-frontend: teste do hook, sem mudar o hook nem o limite.
