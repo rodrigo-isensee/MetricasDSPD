@@ -227,6 +227,26 @@ describe('K-174 lote 2: horasUteisEntre sem percorrer os dias do meio (Object.is
     }
   })
 
+  it('K-502: início fracionário perto de zero e fim longe soma as parcelas em ordem diferente; a condição 2 manda ao laço', () => {
+    // Casos construídos (achados por busca, fixos aqui): sem `isSafeInteger` de início e fim o caminho rápido
+    // devolvia um valor 1 ulp acima do laço, porque `p0 + dias * msDoDia + p1` arredonda em ordem diferente.
+    const cal = criarCalendario({
+      offsetMinutos: 0,
+      turnos: [{ inicioMin: 0, fimMin: 1440 }],
+      feriados: new Set(),
+    })
+    const casos: Array<[number, number]> = [
+      [415778194.30455565, 1700734081172.3044],
+      [129244057.0704639, 1700091339108.0706],
+    ]
+    for (const [inicio, fim] of casos) {
+      expect(Number.isSafeInteger(inicio)).toBe(false)
+      expect(
+        igual(horasUteisEntre(inicio, fim, cal), horasUteisEntreAntigo(inicio, fim, cal)),
+      ).toBe(true)
+    }
+  })
+
   it('cruza feriado, fim de semana e virada de ano, por dias de início e fim', () => {
     const cal = CALENDARIO_PADRAO
     const ini0 = diasDesdeCivil(2025, 12, 15)

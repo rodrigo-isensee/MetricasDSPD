@@ -241,10 +241,6 @@ export function diasUteisNoIntervalo(inicioDia: number, fimDia: number, cal: Cal
   return out
 }
 
-/**
- * Horas úteis entre dois instantes (aditiva em intervalos contíguos).
- * Lança erro se `fim < inicio`. Intervalo nulo devolve 0.
- */
 const LIMITE_DATE_MS = 8.64e15
 const MIN_POR_DIA = 1440
 
