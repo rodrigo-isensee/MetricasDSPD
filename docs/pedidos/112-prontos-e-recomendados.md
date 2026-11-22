@@ -219,6 +219,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.161 (tech-lead): review do K-511 e K-522.
 - E1.162 (tech-lead): review do lote L5 (K-127, K-207, K-087, K-074, K-182).
 - E1.163 (software-architect): K-526, dois detalhes de texto nos planos do calendário.
+- E1.164 (tech-lead): review do K-526.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -830,3 +831,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:07: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-20.md e4d399c3850ff0715694a0ce2a838f40cb5c01a29ac1c68443088f01cd554fd6
 - 2026-11-21 22:07: E1.163 (K-526, arquiteto) lançada na worktree k526-calendario (base 1adc806b); brief software-architect-20.
 - 2026-11-21 22:07: E1.163 (K-526) feita sem commit: plano 112-k174 linha 25 diz o estado em b040fb7e e ganha nota com o head (horasUteisEntre chama msUteisRapido em calendario.ts:329); plano 110-k174 linha 11 cita ehDiaUtilAntigo :24, horasUteisEntreAntigo :29, somarHorasUteisAntigo :47. Commit pedido (fila1384); depois o review.
+- 2026-11-21 22:10: portões lançados: E1.164 K-526.
+- 2026-11-21 22:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-71.md f97e5ed3b3623a2590af5716099a584e9facec992e8dc3481b4513d80c0b788c
