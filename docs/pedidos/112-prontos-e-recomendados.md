@@ -604,6 +604,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.534 (qa-engineer): QA do K-577 L1.
 - E1.535 (devops-engineer): revisão de devops do K-577 L1.
 - E1.536 (security-engineer): segurança do K-577 L1.
+- E1.537 (node-backend): K-235, o pronto da integração (develop atual mais esta branch) caiu só na cobertura de ramos do server, 99,98% (5073 de 5074; o teto é 100%).
+- E1.538 (node-backend): K-577, o scripts/fronteiras.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2195,3 +2197,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:58: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-184.md 2a6ebc12ef21ea896353774231643a58413de71d28a2207080a51f5b8ccb13c6
 - 2026-11-22 11:58: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-21.md 3b8acba067d216f3c9196f0cf4dda47ce1f1a5d4d86eb7a254d43418d6740d3b
 - 2026-11-22 11:59: K-577 L1 com o teste commitado (08d59b2c, f1657); a conferência acusou e2e/package.json, packages/provar-empacotado.mjs e scripts/fronteiras.test.sh, declarados pela E1.532 e conferidos pelo Jarvis, só leitura (só o caminho novo e o teste); entrega cumpriu; classe C; portões E1.533 review, E1.534 QA, E1.535 devops e E1.536 segurança lançados.
+- 2026-11-22 12:43: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-72.md 38dd39effa6318672ce8d96d0a603f27ec86898e5734c4eb12f9e66a63d66f6e
+- 2026-11-22 12:44: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-73.md 279895d71edfe3f1a040727aa6a5d0f59d62696c02a0c349ad8c1e58da8b8b89
+- 2026-11-22 12:44: K-577 L1, portões em 08d59b2c: review E1.533 aprovado (nenhuma regra perdida; Sem teste aceito; A1 a A3 recomendados), devops E1.535 aprovado (CI válido, ruleset intacto, custo de 0,3 s; atenção: mudança em .github pode pedir o rótulo afrouxa-regra do dono no PR), segurança E1.536 aprovada com A1 (sai 0 com zero arquivos), A2 (varredura só em metricas e mock) e A3 (roteiros) recomendados, QA E1.534 reprovado (A1 e A2: o teste só prova Math.random; faltam os outros 8 globais, packages/mock, import dinâmico e por nome de pacote; 14 de 20 mutantes sobreviveram). Volta única E1.538 ao node-backend com QA A1 e A2 e segurança A1 e A2; recomendados no K-585. K-581 feito (E1.531: L1 registrado, L2 com varredura e2e, L3 em L3a e L3b, L5b com falha nomeada, L6 com o mmdc e oráculo não circular, L7 em L7a, L7b e L7c); commit pedido (fila1659). K-576 integrado (MR !189, a246462c; fila1652), em Pronto. Lotes do back vermelhos: K-235 Lote 3 por um ramo sem cobertura no server (5073 de 5074), volta E1.537 ao node-backend; K-235 L4 e K-565 com rc 3091346 sem falha nos logs, provável leitura errada do rc, repetição pedida (fila1658). Lote do front da correção do IF-D5 começou (fila1656); lote do back do K-234 L1 começou (fila1589). Carga chegou a 15.
