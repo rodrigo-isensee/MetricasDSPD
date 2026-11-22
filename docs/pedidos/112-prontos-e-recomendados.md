@@ -801,3 +801,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:41: portões lançados: E1.157 lote L4 (K-137, K-301, K-331, K-125).
 - 2026-11-21 21:41: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-68.md 13bf6d21459da40f02eb704b3b445b22c6254da5febe182e239d2f525182a91b
 - 2026-11-21 21:43: K-519 na develop do back (MR !140, develop 3afd7243), parecer 9c42701d; sobe na próxima promoção.
+- 2026-11-21 21:45: E1.157 (tech-lead): review do lote L4 aprovado, sem bloqueante, head a303ce41; A1 vira K-520 (test-pg.sh carrega .env, contra a proposta do K-301) e A2 vira K-521 (texto de revalidação E3.159 só na branch antiga). Parecer docs/reviews/112-l4-readme-praticas.md na worktree; vai ao lote de documentação.

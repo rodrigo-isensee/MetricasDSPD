@@ -58,6 +58,8 @@
 | K-125 | Avaliar se as branches feature/011-metricas-tambem-back (3 commits de revalidação depois do #92) e feature/011-fase2-back (2) ainda devem ir à develop; depois apagar | 039 | forge:tech-lead | 2026-10-21 | 2026-10-21 | Decisão A do dono no pedido 039 |
 | K-087 | Spike B-5: tipo do campo Time responsável e domínio fechado | 011 | forge:node-backend | 2026-10-14 | 2026-10-14 22:00 | ADR 0020; junto com a integração |
 | K-075 | Compatibilidade com celular, iPad e tablet (3 fatias, MOB-CA-1 a 27) | 010 | forge:react-frontend | 2026-10-14 | 2026-10-14 08:10 | O discovery está pronto. O usuário delegou as decisões ao time (D1 = B). Entra depois de K-074; o software-architect inclui o orçamento móvel na ADR 0003 |
+| K-520 | [docs] praticas.md:67: a proposta (a) do K-301 chama o test:pg de descartável, mas scripts/test-pg.sh:13 carrega o .env quando ele existe; alinhar o texto ou o script | 112 | forge:tech-lead | 2026-11-21 | 2026-11-21 | A1 do review E1.157 (lote L4); depois do merge do L4 |
+| K-521 | [docs] 112-branches-antigas.md:74: a ponta de github/fix/k313-k307-web tem a seção "Revalidação (E3.159)" no parecer de QA, que não está na develop; levar o texto à develop antes do descarte | 112 | forge:tech-lead | 2026-11-21 | 2026-11-21 | A2 do review E1.157 (lote L4); depois do merge do L4 |
 
 ## Empatizar e definir (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
