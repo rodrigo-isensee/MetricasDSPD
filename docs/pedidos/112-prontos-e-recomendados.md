@@ -396,6 +396,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.325 (security-engineer): leitura de segurança da F0 do O26 (F0s).
 - E1.326 (tech-lead): review da F0 do O26.
 - E1.327 (tech-lead): review da ADR 0036 do K-548.
+- E1.328 (software-architect): volta da ADR 0036, sinal de objeto fechado na fotografia.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1453,3 +1454,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:21: E1.324 (arquiteto): inventário refeito para 01/01/2025 (nome e branch mantidos). E1 ganha comparação anual; T11 com histórico curto até 31/12/2026; carga do passado sem código, bm:coleta carga-inicial --inicio=2025-01-01, 25 chamadas por minuto, retomável, só acrescenta, sem --projetar (senão grava os responsáveis de hoje em cards de 2025). Perguntas refeitas P3 a P6. forge-check docs rc 0; commit pedido (fila1536). E1.327 (review da ADR 0036) lançado.
 - 2026-11-22 06:21: K-543 mesclado no front (MR !101, develop do front 2b5e65d3); lote do front do K-542 começou.
 - 2026-11-22 06:22: E1.326 (review da F0 do O26) aprovado, 8f1c97cb: fatos da revisão 9 batem com o código; critérios da R9-9 testáveis. Recomendados: A1 fronteira com instante e fuso; A2 projetarPassagens no fim do lote para todo card (o DELETE + INSERT de dim_card zera a coluna); A3 versões também por mudança de atributo; A4 trocar coleta* por businessmap/** na ADR (linhas 31, 51, 84, 97, 219, 486; não afrouxa); A5 entregas entre coletas caem em sem dado; A6 citar COLUNAS_FORA_DA_API. A1 e A2 cabem na F0 antes da vigência. Falta a segurança E1.325.
+- 2026-11-22 06:24: E1.327 (review da ADR 0036) reprovado: A1 bloqueante, additionalProperties false da fotografia não separa .strict() de strip (io output do Zod 4 marca os dois; O17 e S12 não são strict e têm a marca), então o K548-1 acusaria todo campo opcional novo. A2 a A4 no mesmo texto. Volta E1.328 ao arquiteto (instância nova).
+- 2026-11-22 06:24: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-32.md 17707b10bb37f8c8e051d29d3b585089a659c4ba63602b57e6d4120cb958d2ed
+- 2026-11-22 06:24: E1.325 (segurança da F0 do O26) aprovada, 8f1c97cb, sem achado: revisão 9 pode ir a vigente pelo lado da segurança; ameaças T1 a T7 e abusos CA-1 a CA-4 no parecer; inferência por recorte pequeno é informativa enquanto nenhuma saída levar passagens com id de card. F0 verde (review e segurança). Pareceres pedidos (fila1537). E1.328 (volta da ADR 0036) lançada.
