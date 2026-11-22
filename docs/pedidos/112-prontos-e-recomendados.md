@@ -1104,3 +1104,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:20: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-58.md 10719998c66cd257684edcb8860ae6a9daf2e8b1df44b893e538881f1d3835cb
 - 2026-11-22 02:20: E1.233 (K-541, qa-engineer) lançada na worktree k541-varredura-limites (base a5d1a4cb).
 - 2026-11-22 02:24: E1.233 (K-541, qa-engineer) feita sem commit: a varredura fecha script do package.json, chave errada, join de literais e fim de comando sem ponto e vírgula; seis limites declarados em praticas.md:67 e no comentário; 6 casos novos; os 66 testes pg reais seguem com só 2 achados, ambos com stub; vermelho provado contra a varredura da base. O vitest não rodou (sem node_modules): o assistente roda e commita (fila1473).
+- 2026-11-22 02:24: K-461 na develop do back (MR !159, develop beb4b729).
