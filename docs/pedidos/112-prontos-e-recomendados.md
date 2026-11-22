@@ -301,6 +301,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.243 (security-engineer): revisão de segurança do K-545.
 - E1.244 (ux-designer): K-550, especificação do K-536 com o selo sobreposto.
 - E1.245 (node-backend): K-517, hashesFixados pega fixação em duas linhas e por constante.
+- E1.246 (tech-lead): review do K-530 (revalidação 2).
+- E1.247 (ux-designer): revisão de UX do K-537 (revalidação).
+- E1.248 (tech-lead): review do K-537 (revalidação).
+- E1.249 (qa-engineer): QA do K-537 (revalidação).
+- E1.250 (tech-lead): K-545, merge da develop 9084c835 e conflito em qa-f6-painel.test.ts.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1155,3 +1160,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 03:12: E1.242 (qa-engineer): QA do K-545 aprovado, sem bug; portão conferido nos quatro estados; 10 de 12 mutantes mortos (M11 equivalente, M9 só no banco). Recomendados viram K-553. Portões verdes: pareceres e fila do back pedidos (fila1483). ORDEM DE RELEASE anotada no K-485: a develop com o K-545 só vai à homolog depois da versão nova dos pacotes e do pin do front, porque o front 0.5.0 recusa o O22 com o campo novo.
 - 2026-11-22 03:14: E1.245 (K-517) feita sem commit: linhasLogicas junta a fixação em duas linhas e resolve a constante; 4 testes novos; mutantes em cópia, cada forma pega; o vitest e o eslint do pacote ficam com o assistente depois do install (fila1484).
 - 2026-11-22 03:25: K-513 na develop do back (MR !165, develop 9084c835).
+- 2026-11-21 03:26: portões lançados: E1.246 K-530 (revalidação 2); E1.247 K-537 (revalidação); E1.248 K-537 (revalidação); E1.249 K-537 (revalidação).
+- 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-97.md 711518a8b7325c0aca263daadd5ef42d965119bbb4711af046398a090630581e
+- 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-22.md 877d2813e11db9bc80289247a7b61d3c32bb683e33d64eda81fd342036d3e412
+- 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-98.md b25fa7ceb00278845b04f1a52d1b53c304998bb33af97d4a6c8878562e6676cd
+- 2026-11-22 03:26: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-61.md b956d4a611bfc43987a047a6696f0c28db3b3507f0d39763d12dab76d67ff4b0
+- 2026-11-22 03:27: Lote do K-545 caiu antes do pronto por conflito em qa-f6-painel.test.ts com a develop 9084c835 (o K-461 mudou a lista esperada da origem real). E1.250 (tech-lead) faz o merge num clone. Revalidações lançadas: E1.246 (review do K-530, volta 2) e E1.247 a E1.249 (UX, review e QA do K-537, volta).
