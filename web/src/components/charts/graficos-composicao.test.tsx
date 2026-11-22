@@ -2,7 +2,16 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { ModoTabelaContext } from '../ui'
 import { definirFilaImediata } from './filaDeGraficos'
-import { AreaEmpilhada, Barras, Dispersao, Histograma, MapaCalor, ParEspera, SerieLinhas } from '.'
+import {
+  AreaEmpilhada,
+  Barras,
+  Dispersao,
+  Histograma,
+  MapaCalor,
+  ParEspera,
+  SerieLinhas,
+  corteDoRotulo,
+} from '.'
 
 // Estes testes olham o desenho do gráfico; a fila (filaDeGraficos.test.tsx) tem teste próprio.
 beforeAll(() => definirFilaImediata(true))
@@ -208,6 +217,27 @@ describe('Barras', () => {
     expect(screen.queryByRole('list', { name: 'Legenda' })).toBeNull()
     expect(container.querySelector('.recharts-line')).toBeNull()
     expect(container.textContent).toContain('…')
+  })
+
+  it('horizontal: o tick do eixo corta pela largura recebida, não pelo padrão', () => {
+    const rotulo = 'Rótulo de categoria muito comprido para caber no eixo'
+    expect(corteDoRotulo(130)).toBe(20)
+    const { container } = render(
+      <Barras
+        categorias={[{ rotulo, valores: { a: 3 } }]}
+        series={[{ chave: 'a', rotulo: 'Itens' }]}
+        orientacao="horizontal"
+        larguraRotulos={130}
+        semLegenda
+        descricao="x"
+      />,
+    )
+    const ticks = [
+      ...container.querySelectorAll(
+        '.recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value',
+      ),
+    ]
+    expect(ticks.map((t) => t.textContent)).toEqual([`${rotulo.slice(0, 19)}…`])
   })
 
   it('na tabela sem código do cartão, a tabela não recebe testid', () => {
