@@ -368,6 +368,18 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.297 (tech-lead): review da F6b do K-533.
 - E1.298 (qa-engineer): QA da F6b do K-533.
 - E1.299 (ux-designer): revisão de UX da F6b do K-533.
+- E1.300 (tech-lead): review do K-492.
+- E1.301 (qa-engineer): QA do K-492.
+- E1.302 (security-engineer): segurança do K-492.
+- E1.303 (tech-lead): review do K-418.
+- E1.304 (tech-lead): review do K-485.
+- E1.305 (qa-engineer): QA do K-485.
+- E1.306 (security-engineer): segurança do K-485.
+- E1.307 (tech-lead): review do K-501.
+- E1.308 (qa-engineer): QA do K-501.
+- E1.309 (tech-lead): review do K-564.
+- E1.310 (qa-engineer): QA do K-564.
+- E1.311 (tech-lead): review do K-550.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1331,3 +1343,16 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:30: GitDev de volta 05:24 (fila1497); pushes feitos (K-530, K-543, K-542, K-544, K-551, K-552, K-492, K-485, K-418, K-515, K-501, K-564, K-565 back e front, F3, F6b, F11); as recusas do pre-push eram de ambiente (worktrees sem node_modules): install --offline e push de novo. K-517 mesclado (MR !166, develop f443f5f3). Revalidações: K-551 review E1.267, QA E1.268 e segurança E1.269 aprovados (e06c1e55), pareceres 15824e9c, na fila do back; K-544 review E1.270 e QA E1.271 aprovados (9c3f84a1), pareceres pedidos (fila1520). Portões lançados: E1.286 (review K-552), E1.287 a E1.289 (review, QA e UX do K-515), E1.290 e E1.291 (review e QA do K-565 no back), E1.292 e E1.293 (no front). F3 e F6b (E1.294 a E1.299) sem selo: o brief não calcula o sha a revisar de branch que só existe no front (AQ-5); a resolver.
 - 2026-11-22 05:33: K-537 mesclado no front (MR !100, develop do front 9303e334; fila1488). K-550 (emenda da especificação do selo) fica liberado. E1.289 (UX do K-515) aprovada, dois baixos (B1 fluxos do Registro de Problema; B2 comentário e teste de mapa completo) viram cartão depois do merge; forge-check docs rc 0 rodado pelo Jarvis.
 - 2026-11-22 05:34: E1.293 (QA do K-565 no front) aprovado, 0 bugs: 197 testes em filtros; IF-I05 3/3; vermelho antes do verde provado; M1 a M3 mortos, M4 equivalente vira A1 recomendado (buscaPendente.ts:48, código morto). Desvio: e2e rodou com carga de 6 a 8, acima do teto. Falta o review E1.292 do front.
+- 2026-11-22 05:37: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-118.md 7b88f5c204a89b0f7abc15658fa7371a254949e9d8e98115951a52caada7d62b
+- 2026-11-22 05:37: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-72.md b5f14488610ed628ab11f45a3c6d17c2f9fa291eaf4439899a24ae7e7375e8de
+- 2026-11-22 05:37: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-18.md 00277f180213953d5d399a92863f181ec0c9a59b9c19dda69a10388b6b8c8c12
+- 2026-11-22 05:37: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-119.md ed0d601327de9c1996203d5ea10183414ddf40f1df1d0e30b04de2acf3c007c9
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-120.md 7b9d4d5a8ee83b1a66c067531e2adf500dcb39b2203a26045b90567a1e038e06
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-73.md 89d6fe0ff5c6a4b307312130f685ec19a1022b1a56cab226610da04197aa16a5
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-19.md 93690cc64b09126fe90d61c0eecbc448eab80deb63bf5f98f13d02d45ec27c0d
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-121.md 91457116624c49a0d89aca079a84f2ce2cad0bf1e5d13305e5432085ef8be780
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-74.md 56bb8263783fcddab8fca1a1c9446a66ee886f64dd399290f702cbad56abb7d6
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-122.md 97fc5a2ffed1c3e861adea392ca36b3473f81b6d4223adf4ab3eb79e83f2d960
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-75.md 74117c53e16f9316af6dfc8be4bacd2c7a64f2098a605ddf07a51a0c7416036c
+- 2026-11-22 05:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-123.md d2ac8aca07d90c867135c7464f0d735c071a4799d54d4a0aa68fdc19ade94a48
+- 2026-11-22 05:39: carimbos dos três branches do front criados no back (fila1521). Portões lançados: E1.300 a E1.302 (K-492), E1.303 (K-418), E1.304 a E1.306 (K-485), E1.307 e E1.308 (K-501). Pelo teto adaptativo de 16 agentes, esperam vaga: E1.309 e E1.310 (K-564), E1.311 (K-550) e os portões da F3, F6b e F11 (a selar de novo com os carimbos). K-550 já estava feito (E1.244): a worktree nova ux-k550b foi desfeita; a branch docs/112-k550-selo-vaga, vazia, ficou local.
