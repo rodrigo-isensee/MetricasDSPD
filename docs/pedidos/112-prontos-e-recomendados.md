@@ -346,6 +346,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.275 (react-frontend): K-533, fatia F3 no front, nome antes do código em alertas, faixas, popover e preferências.
 - E1.276 (tech-lead): K-492, e2e/ no format:check e formatação só de estilo.
 - E1.277 (react-frontend): K-533, fatia F6b no front, busca no catálogo da Ajuda e cartões no celular.
+- E1.278 (agile-coach): auditoria do backlog, cartões já feitos ou com a dependência em Pronto.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1261,3 +1262,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:46: K-492 commitado f2897d57 (package.json) e efb699a8 (56 arquivos de e2e/), locais; push quando o GitDev voltar (fila1507).
 - 2026-11-22 04:50: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-37.md 95331b038639dde543d56d28da13dc6803c43ae13eb3583cbc3d404ad224855f
 - 2026-11-22 04:50: dono, pelo assistente, de novo: "nao fique parado". Aberta a F6b do K-533 (E1.277, react-frontend, worktree front-f6b de gitlab-front/develop 84a4fcc, outro repositório): busca no catálogo da Ajuda e cartões no celular; a F6 não divide arquivo com nenhuma fatia.
+- 2026-11-22 04:55: K-558 guardado como sugestão ao Forge na fila local; o envio é do dono, no terminal dele, com o comando de fila do forge. Auditoria do backlog E1.278 ao agile-coach (só leitura).
+- 2026-11-22 04:55: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-6.md dcddfb2e6b2e707f6df3b61a9ac35ea34ad81d2b3d959dd842ebd22d1883ac91
