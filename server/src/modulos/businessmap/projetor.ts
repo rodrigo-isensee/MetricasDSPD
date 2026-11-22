@@ -353,6 +353,8 @@ async function projetarVinculos(db: Consultavel, S: Esquemas, ok: readonly strin
     return [v.card_id, v.card_relacionado_id, 'predecessor', quadro, outro, v.criado_em, v.removido_em, v.anterior_a_coleta] as const;
   });
   const col = (i: number): unknown[] => registros.map((r) => r[i]);
+  // K-523: este UPDATE regrava quatro colunas (removido_em, quadro_relacionado_id, outro_quadro e atualizado_por_coleta_id); o IS DISTINCT FROM compara só as três
+  // primeiras. O comentário da migração 0046 (linha 10), que diz que só removido_em muda, está desatualizado; a migração já foi aplicada e não se edita.
   await db.query(
     `UPDATE ${S.bm}.fato_vinculo AS f SET removido_em = COALESCE(f.removido_em, v.removido_em), quadro_relacionado_id = v.quadro, outro_quadro = v.outro, atualizado_por_coleta_id = $7
       FROM unnest($1::text[], $2::text[], $3::timestamptz[], $4::timestamptz[], $5::text[], $6::boolean[]) AS v(card_id, rel, criado_em, removido_em, quadro, outro)
