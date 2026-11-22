@@ -311,6 +311,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.253 (tech-lead): K-551, trava de versão dos contratos.
 - E1.254 (react-frontend): K-543, e2e dos links dos painéis com 44 px no toque.
 - E1.255 (node-backend): volta 3 do K-530, cobertura do server em 100%.
+- E1.256 (tech-lead): review do K-530 (revalidação 3).
+- E1.257 (qa-engineer): QA do K-530 (revalidação 2).
+- E1.258 (security-engineer): segurança do K-530 (revalidação).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1190,3 +1193,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 03:52: E1.254 (K-543) relatório do react-frontend-34: 3 e2e de toque (44 px) em mob-links-toque-k444.spec.ts e teste da classe alvo em visao-geral.test.tsx; e2e 14/14, vitest 33/33, tsc web limpo; 2 mutantes mortos. Pendências para o lote: tsc do e2e sem saída clara, e2e não rerodado após o prettier, 4 falhas extras no mutante 1 não investigadas. Melhoria vista: hook R-CONFORMIDADE barra $(mktemp -d) apesar da mensagem dizer que libera (Forge, contribuição).
 - 2026-11-22 03:52: E1.253 (K-551) relatório do tech-lead-101: trava em scripts/trava-versao-contratos.sh (versão publicada = ponta de origin/homolog, commit publicado = o mais antigo da homolog com essa version), teste em scripts/trava-versao-contratos.test.sh no test:trava, comando trava:versao fora do pronto até o K-485; 4 mutantes mortos; shellcheck verde. Contra o repo real dá rc 1 (contratos mudaram desde 0.5.0 = K-485). Melhoria vista: ligar no CI exige fetch da homolog (devops), vira cartão.
 - 2026-11-22 03:53: E1.255 (K-530 volta 3) relatório do node-backend: cobertura do server 100% nos quatro números (7410/5036/1644/5762) só com testes em server/tests/varredura-businessmap.test.ts (21 para 31); 11 de 12 mutantes mortos, o 12º equivalente. Cartões K-556, K-557, K-558 abertos das melhorias vistas.
+- 2026-11-22 04:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-102.md ae22476730856e072c36801a4acb4b8e6956accb13700de9013788ccdcd7fe66
+- 2026-11-22 04:01: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-62.md 1da7a0a618f02ff1d7891f7edf31755eda5c88bdc35c22dd2751abf4b414a591
+- 2026-11-22 04:01: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-15.md b4e292427148134808f8d7894ea5a0ad5ba20ce9429a5ac11936e4a72460e5ba
+- 2026-11-22 04:02: K-530 volta 3 commitada d03f9f17 (fila1495, só server/tests/varredura-businessmap.test.ts). entrega --etapa codigo: não cumpriu só pelo changelog.d/feat-112-k530-varredura-reconciliacao.md fora do escopo do brief (vem do 4164ffbd); os portões dizem se é o fragmento esperado. parecer delta: review, QA e segurança com revalida: sim (a segurança não via o código desde 4164ffbd). Briefs selados: E1.256 review (tech-lead-102), E1.257 QA (qa-engineer-62), E1.258 segurança (security-engineer-15). Segurança lançada (estática); review e QA esperam o lote do K-517.
+- 2026-11-22 04:02: lote do back do K-517 caiu por carga (load 18,58; timeouts em backup-script, fronteira-eslint e gerador-sql-recusa, que ele não toca; fila1487); o assistente relança sozinho na janela quieta, e o lote do front do K-537 também. K-544 commitado 072e4795 e K-543 commitado 2af66ceb (fila1492): portões a preparar.
