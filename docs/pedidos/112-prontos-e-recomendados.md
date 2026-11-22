@@ -573,6 +573,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.503 (qa-engineer): QA do K-574.
 - E1.504 (ux-designer): K-574, a linha 115 de docs/ux/espera-invisivel-nos-paineis/especificacao.
 - E1.505 (tech-lead): revalidação do review do K-574.
+- E1.506 (software-architect): K-576, o web/ do repositório do back (web/src/styles/tokens.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2089,3 +2090,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:12: K-574 volta commitada (9ef40bc5, f1639); revalidação do review E1.505 lançada (Revisar-sha da ferramenta exclui commits só de documentação: explica o fec623bb das E1.502, E1.503 e E1.497, que não é erro do gerador). K-572: pareceres commitados no front (59572200, outro repositório, f1640); lote do front logo depois do K-565, antes da F3 e da F11.
 - 2026-11-22 11:13: E1.505 (revalidação do review do K-574) aprovada em 9ef40bc5: A1 resolvido, linha 115 bate com o e2e do front. K-574 verde; commit, MR e lote de docs pedidos (fila1641). Melhoria vista (review): sem forma no forge-check docs para achado bloqueante resolvido, e o parecer delta não vê documentação de UX como domínio; vai à fábrica.
 - 2026-11-22 11:14: K-574 com a revalidação commitado (af58837d, f1641); MR de docs na janela.
+- 2026-11-22 11:16: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-45.md 46e92ae0d165f84fe1651bc24c01c621a3fc0f86334a3d727c12182098361c7f
+- 2026-11-22 11:16: dono, pelo assistente: "nao fique parado". E1.506 (arquiteto, K-576, só análise do web/ do back: alinhar ou retirar) aberta. Esperando: commit do K-563 (fila1638) para os portões; lotes do back (K-565, K-235 L3, L4 e natureza, K-234 L1 a L4, K-569, K548-1, K548-4) e do front (K-565, K-572, F3, F11) com o assistente. Esperam a develop: K-573, K-575, K-567, K-568, K-562, K548-2 (portões), K548-5 e 6.
