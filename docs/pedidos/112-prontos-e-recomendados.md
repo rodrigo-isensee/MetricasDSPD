@@ -280,6 +280,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.222 (qa-engineer): QA do K-530.
 - E1.223 (security-engineer): revisão de segurança do K-530.
 - E1.224 (tech-lead): review do K-547.
+- E1.225 (agile-coach): retrospectiva parcial da madrugada de 22/11.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1068,3 +1069,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 01:39: E1.219 (K-548, arquiteto) feita sem commit: resultados de tambem.ts e filtros são strict e o front valida pelo schema fixado; schemas.ts (O1 a O18, S1 a S12) não são strict, então o K-460 não é afetado. Casos: recorte em /filtros/acelerato desde a 0.4.0 (C1), E6 e O22 no mock. Conferi: a develop do front (3ac327a, base 5ad11aae) fixa a 0.5.0, a mesma que o back publicou; a worktree que o arquiteto leu (0.3.0) está atrasada; versão da homologação perguntada (fila1463). Recomendação: endurecer o portão já (campo novo em objeto fechado vira incompatível), depois o front ler com strip; PERGUNTA AO DONO (A a D) no §6, pendente para a manhã, não urgente se a homologação estiver na 0.5.0.
 - 2026-11-21 01:39: E1.224 (tech-lead): review do K-547 aprovado, sem achados, head 1715d51f. Merge pedido (fila1464).
 - 2026-11-21 01:40: K-548: a homologação do front (25d50b93) usa contratos 0.5.0, igual ao back publicado: nenhuma quebra hoje. A worktree front-e2e-develop está 111 commits atrás da develop do front, por isso o arquiteto viu 0.3.0. O risco vale para a próxima versão; pergunta ao dono fica para a manhã.
+- 2026-11-22 01:49: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-5.md f83ace88402b224e614a3e26f022def14e96d17acb5a0922ceee4693560feb62
