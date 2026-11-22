@@ -244,6 +244,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.186 (security-engineer): revisão de segurança do K-534 (revalidação).
 - E1.187 (qa-engineer): QA do K-534 (revalidação).
 - E1.188 (devops-engineer): volta 2 do K-534, último leitor do .env no ref-sync-tudo e teste que varre os filhos dos *.pg.test.ts.
+- E1.189 (react-frontend): volta do lote do front K-516/K-458/K-518, gravações do Restaurar e do Desfazer juntas.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -928,3 +929,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:20: E1.185 (tech-lead): revalidação do review do K-534 reprovada, volta 2 de 3: stub do coleta-bm-sinal e teste novo corretos (7 falhas na base, 3 no mutante), mas praticas.md:67 afirma que ref-sync-tudo e filhos não leem o .env, e ref-sync-apontamento.ts:19 lê, pelo ref-sync-tudo.pg.test.ts:26 via job.ts:108. Volta ao autor depois da segurança E1.186. Classe repetida (texto afirma mais que o código): AR para a retrospectiva.
 - 2026-11-21 23:22: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-12.md 7295d574ea7ca37bc0f7ee58a0ae5dae0af780980401d550c375fec2bf1560e5
 - 2026-11-21 23:22: E1.186 (segurança): revalidação reprovada pelo mesmo ponto do review (ref-sync-apontamento.ts:19 pelo ref-sync-tudo), com a proposta de um teste que varre os filhos dos *.pg.test.ts. Volta 2 de 3, única, ao devops-engineer: E1.188.
+- 2026-11-21 23:23: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-28.md a8dc780123fda1324458e691857a98fb2086213667a6d601a0486f1f25ebb3cd
+- 2026-11-21 23:23: E1.171 (qa-engineer): QA do lote do front aprovado, 0 bugs; vitest 362/362, e2e 24/24, teclado no navegador, 11 mutantes mortos. Volta única E1.189 ao react-frontend com o A1 do review (brief react-frontend-28), lançada depois do lote do back em curso. K-465 na develop do front (MR !96, develop 04a628e3). Lote do back K-446/K-504, K-460, K-461 começou.
