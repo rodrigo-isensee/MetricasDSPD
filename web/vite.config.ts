@@ -77,6 +77,11 @@ export default defineConfig(({ command }) => ({
     // K-054: render pesado (jsdom + Recharts) é CPU-bound; com todos os núcleos o tempo por teste
     // estourava sob carga. 4 workers mantêm o tempo total e baixam o pico por teste de ~15 s para ~4 s.
     maxWorkers: 4,
+    // K-452 (medido, 4 workers, cobertura, máquina livre): isolate padrão 3m57s e 100%; isolate: false 8m00s, 8 arquivos
+    // vermelhos (vazamento de estado/memória, SIGKILL de worker) e mais lento. Não adotado; a ordem aleatória nem foi preciso rodar.
+    // Vazam: datas-divergentes, apontamento/dez-maiores, complementares/{estrategicas,ramos,taticas,vazio-nota-exclusao},
+    // operacional/ux-o1-o2, painel/painel (e o worker de data/mock/nucleoMock.paridade morreu por SIGKILL).
+    // isolate fica no padrão (true); nenhuma configuração de isolate foi alterada.
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'json-summary', 'html'],
