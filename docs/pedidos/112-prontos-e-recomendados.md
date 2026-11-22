@@ -1472,3 +1472,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:29: PERGUNTA AO DONO (corte P5, worklog de 2025): 12a) [recomendada] [reversível] a carga do passado inclui o worklog de 01/2025 a 10/2025 (dado de pessoa pseudonimizado, lido pela segurança na C1); 12b) [reversível] o worklog fica desde ~11/2025 e o Apontamento de 2025 mostra sem dado de apontamento; 12c) decidam vocês (segue 12a).
 - 2026-11-22 06:30: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-129.md 778157f483efcfa6168d45da91062ac83a5e8d5719d4699450d08cd2063ef14d
 - 2026-11-22 06:30: ADR 0036 volta commitada 9d28082a (fila1538); E1.333 (revalidação do review) lançada.
+- 2026-11-22 06:30: E1.332 (revalidação do QA do K-550) aprovada, c0c0223e: CA-1 com 8 de 9 bate com o e2e; A2 a A8 recomendados viram cartão. Review segue valendo (parecer delta: revalida não). K-550 verde; parecer e MR de docs pedidos (fila1539).
