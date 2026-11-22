@@ -430,6 +430,13 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.359 (tech-lead): revalidação do review do Lote 3 do K-235.
 - E1.360 (qa-engineer): revalidação do QA do Lote 3 do K-235.
 - E1.361 (security-engineer): revalidação de segurança do Lote 3 do K-235.
+- E1.362 (react-frontend): K-565, corrija o bloqueante do review (parecer docs/reviews/112-k565-filtro-pendente.
+- E1.363 (react-frontend): K-533, corrija os e2e que ainda esperam os textos antigos (OP-03, ocultar-lembrado linha 77, sem-sugestao F5-U4b, CT-23 nos dois lugares, sustentacao-no-operacional.
+- E1.364 (tech-lead): revalidação do review da F11.
+- E1.365 (qa-engineer): revalidação do QA da F11.
+- E1.366 (tech-lead): revalidação do review da F6b.
+- E1.367 (qa-engineer): revalidação do QA da F6b.
+- E1.368 (ux-designer): revalidação da UX da F6b.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1603,3 +1610,12 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:40: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-27.md 3c85e6254574b676cded44aedc8c0ff406a73ec4165edc6c7b92986314857868
 - 2026-11-22 07:43: E1.358 (tech-lead): a mudança em fluxo-homologacao.md é a linha do deploy (certa, cita a 26a e 2026-11-12) mais reformatação do prettier (14 trechos, texto igual ignorando espaços). Decisão técnica do Jarvis: aceita a forma, sem reverter. Entrega conferida em ff2259e9. Revalidações no mesmo head: E1.359 review, E1.360 QA, E1.361 segurança.
 - 2026-11-22 07:45: E1.361 (revalidação de segurança do K-235 Lote 3) aprovada em ff2259e9: A1 (findLast, teste da linha 125) e A2 (dois remédios na mensagem) fechados; delta sem outra mudança de segurança. Parecer regravado sem commit. Review e QA em curso.
+- 2026-11-22 07:45: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-44.md 838595fecf92828ad3cb91cb48359a3f992cc38b49fabbd12078db54dba5d4cf
+- 2026-11-22 07:45: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-45.md a2b910d182ea6a5c0c7c7592fcad3d67b6ce357438b7973099b73fefb0f14c29
+- 2026-11-22 07:45: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-45.md 7349744a1d6d8bc3583c887824210a175b52396b8e98fdb14cf00895ec17291d
+- 2026-11-22 07:46: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-138.md 0ed733987434ab6e81a45776f1de9e17bbd709ffafe95e584bb081553b80cd67
+- 2026-11-22 07:46: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-89.md 93c0c4dc960bd33042504c25b560aa6ee5c343111fb026badf6eeaea5623d409
+- 2026-11-22 07:46: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-139.md ac7b15aec39500a6b058929ffec20dbf4a2225ca94449ce1b7962b67fcaeb5ec
+- 2026-11-22 07:46: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-90.md fa413001195fcbbb4e23a236131087011019af298af417cc138b112a578aef47
+- 2026-11-22 07:46: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-31.md 271a037c9b4ecb88e3b46029ece16bf69ccb582b3ad348c73b03005a6adf7750
+- 2026-11-22 07:49: dono: "to com o maximo de paralelismo". Abertos agora, todos em branch já aberta (teto de branches): E1.362 volta do K-565 (react-frontend, back e front), E1.363 volta da F3 (react-frontend, front), revalidações da F11 (E1.364 review, E1.365 QA) e da F6b (E1.366 review, E1.367 QA, E1.368 UX). Com as revalidações do K-235 (E1.359, E1.360), 9 agentes; testes só com carga abaixo de 4 (agora 6).
