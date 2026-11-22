@@ -613,6 +613,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.543 (node-backend): K-234, na integração (develop atual mais esta branch) todos os testes do server passam (165 arquivos, 67 pulados, igual ao lote verde do K-234 L1 na mesma develop), mas a cobertura de ramos fica em 99,98%, um ramo a menos que o teto de 100%.
 - E1.544 (react-frontend): K-533 F6b, dois e2e do catálogo que caem na develop do front depois da F6b.
 - E1.545 (node-backend): K-234 Lote 2b, volta do test:pg do head.
+- E1.546 (react-frontend): K-533, o pronto da integração (develop do front mais a F11) caiu na cobertura do web.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2239,3 +2240,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 14:25: lote do back do K548-4 com o mesmo falso vermelho (rc 3481051, log sem falha; fila1627); correção da captura do rc e nova rodada de K548-1, K548-4, K-235 L4 e K-565 pedidas de novo (fila1673).
 - 2026-11-22 15:17: lote do front da F3 (2ª rodada) com pronto rc 0 e só falhas conhecidas mais COMP-03 e SIS-CONS-01, as mesmas do catálogo da F6b (fila1630); regra e ordem do front passadas ao assistente (fila1675): K-572, IF-D5, correção do catálogo, F3, F11.
 - 2026-11-22 15:20: test:pg do K-234 L3 vermelho pela mesma falha herdada do 2b (fila1631); a correção do 2b (E1.545) vai ao L3 e ao L4 por merge depois de passar fora do sandbox (fila1676). Lote do front da F11 começou (fila1604).
+- 2026-11-22 16:22: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-54.md 9d21c157b489e6c1d988049f7a8b31c7e4eb292d174fbd3b92adcf0bd75fd91e
+- 2026-11-22 16:22: lote do front da F11 vermelho (fila1604): pronto rc 1 pela cobertura do web (99,98 por cento; IndiceDeSecoes.tsx linha 40); e2e fora da lista só com COMP-03, SIS-CONS-01 (catálogo da F6b) e EST-02, que é o b12-fluxo:449 conhecido com a linha deslocada para 447. Volta E1.546 ao react-frontend (cobertura).
