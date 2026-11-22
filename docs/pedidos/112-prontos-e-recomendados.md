@@ -272,6 +272,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.214 (tech-lead): review do K-532.
 - E1.215 (software-architect): K-546, plano do O26 com dado real a partir de 01/02/2027.
 - E1.216 (tech-lead): K-545, o B8 do O22 atualizado com a develop e os conflitos resolvidos.
+- E1.217 (software-architect): K-545, decisão do contrato do O22 (foraDoCalculo) e proteção contra o O22 com 0 tocados antes da carga B7c.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1040,3 +1041,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 01:08: E1.216 (K-545, tech-lead) lançada na worktree o22-b7c (branch feature/105-o22-b7c-b8, ponta f4bf03ac): merge da develop e conflitos.
 - 2026-11-21 01:13: E1.213 (K-530, node-backend) feita sem commit: varredura.ts e entrada bm:varredura (GET /cards com 3 campos, marca excluido_detectado por versão nova sem UPDATE nem DELETE, só com todos os quadros lidos, trava de 20%); ctl_reconciliacao por dia, quadro e tipo; sem migração nova (tabela e grants já existem desde a 0002); 14 testes unitários e um pg; runbook com a medida do pronto da T2.2; 10 mutantes manuais, 9 mortos e o décimo morto depois de reforço. PERGUNTAS AO DONO pendentes (amanhã, uma por vez): P-K530-1 recorte da contagem de arquivados desde a última carga inicial (o código usa isso; recomendação do autor); P-K530-2 card marcado como excluído que reaparece com o mesmo payload fica excluído (decidir o restaurado). Commit e merge da develop pedidos (fila1456).
 - 2026-11-21 01:17: K-444 na develop do front (MR !99, develop 84a4fccf). E1.216 (K-545, tech-lead): merge da develop e564929c feito num clone (o sandbox não grava no .git), ponta 003592ea, conflitos resolvidos sem perda; typecheck, lint, prettier e 331 testes verdes. Bloqueio novo: o docs:check do CI falha com mudança incompatível no contrato do O22 (campo foraDoCalculo obrigatório; a 0.5.0 já saiu sem ele e o front consome) e o A7 do review antigo segue (O22 sai com 0 tocados se a release chegar à main antes da carga B7c). Fast-forward pedido (fila1457); decisão do contrato vai ao tech-lead com o arquiteto antes do PR.
+- 2026-11-22 01:18: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-24.md 3d2bba6e6f78afdbeb09cd771f10a86696be7229a453c5679237e26796133d0d
+- 2026-11-21 01:18: K-545: fast-forward da o22-b7c para 003592ea; develop sem mudança (e564929c). K-460 com O17 e S12 regerados (67c91bf0), na fila. E1.217 (arquiteto) lançada: decisão do contrato do O22 e proteção contra o O22 com 0 tocados.
