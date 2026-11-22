@@ -1010,3 +1010,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:24: portões lançados: E1.211 K-534 (delta do lint).
 - 2026-11-22 00:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-85.md 375260dee23833fe540ae2f164960195d9d028c25c6874ec94ed27ae5253a9ba
 - 2026-11-21 00:24: E1.210 (ux-designer): UX do K-444 aprovada, sem achados; 24 px no desktop aceito (piso MOB-CA-2 e WCAG 2.5.8); link Preferências sozinho está certo; Pular para o conteúdo cabe na 2.5.8. A1 do QA (medir a Visão geral no e2e) fica para cartão. Falta o review E1.206.
+- 2026-11-21 00:25: E1.211 (tech-lead): delta do lint do K-534 aprovado, head 5b097334; mesmo comportamento (varredura 11/11), eslint do server rc 0. K-534 de volta à fila do back (fila1435).
