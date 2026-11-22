@@ -459,6 +459,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.389 (qa-engineer): revalidação do QA do K-565.
 - E1.390 (tech-lead): revalidação do review do desenho do K-234.
 - E1.391 (node-backend): K-235, QA A1 bloqueante (o comentário novo em server/src/modulos/referencia/dominio-acelerato.
+- E1.392 (software-architect): K-234, A7 bloqueante, só no L4 (a frase de retomada sem código novo, perto da linha 93, está errada.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1694,3 +1695,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:15: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-43.md fd3a2ccf17c51d07d15feece37944e60ce11daf5c1391a82007f6749179a8f1a
 - 2026-11-22 08:15: E1.384 (segurança do K-235 Lote 4) aprovada em a8974a48, sem achado; o bug do QA é falso positivo da guarda, e a correção aceitável é só o comentário. Volta única ao node-backend (E1.391): QA A1, review A1 e A2. QA A2 e A3 viram cartão.
 - 2026-11-22 08:15: R-TETO: memória abaixo do piso (1,8 GB de 2,0 GB); a E1.391 (brief selado node-backend-43) espera memória para sair. Nenhum agente novo até liberar.
+- 2026-11-22 08:18: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-38.md 823e9220b7a59b0d1f150aaeaf852cef5f5b065f96a777e8f256fe8e19347c5c
+- 2026-11-22 08:18: E1.390 (revalidação do review do desenho do K-234) segue reprovada em 9c53ea9b por A7 novo (retomada da carga inicial não olha o mapa de campos; só no L4); A1 a A3 resolvidos; L2b aceito pelo review sem ir ao dono; A8 e A9 recomendados. Memória voltou acima do piso: saíram a E1.391 (volta do K-235 Lote 4) e a E1.392 (segunda volta do desenho do K-234, A7 a A9).
