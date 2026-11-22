@@ -473,6 +473,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.403 (node-backend): K-569, A1 bloqueante do review (docs/reviews/112-k569-reconciliacao.
 - E1.404 (software-architect): K-569, escreva a ADR do corte com as respostas do dono P1 a P6 (decisões do pedido de 22/11, das 06.
 - E1.405 (ux-designer): K-562, feche as ambiguidades A1 a A7 que o QA E1.
+- E1.406 (tech-lead): revalidação do review do K-569.
+- E1.407 (qa-engineer): revalidação do QA do K-569.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1741,3 +1743,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:37: E1.405 (UX, K-562) fechou A1 a A7 sem pergunta ao dono (decisões de interface e de teste); a marca de corte fica com o mecanismo comum do painel. A dúvida de data entre 9A (01/01/2026) e 15a (01/01/2025) não é pergunta: o dono trocou para 01/01/2025 às 06:15 e vale para todos. forge-check docs rodado pelo Jarvis. Commit e MR de docs pedidos (fila1586). A implementação do K-562 espera o K-515 entrar (mesma área, corte por arquivo).
 - 2026-11-22 08:38: E1.403 (volta do K-569) feita: base decide pelo estado gravado; arquivados no recorte pelo estado; teste da sonda S1; A3 (payload da versão escolhida por JOIN em stg_sk) e A5 feitos; 35/35, tsc limpo; mutante M3 morto. A4 não vai ao dono: o C4 do corte já diz dia civil de Brasília, e a ADR do corte (E1.404) decide a constante única. Commits pedidos (fila1587); depois, revalidação do review e do QA.
 - 2026-11-22 08:38: E1.401 (segurança do K-234 L1) aprovada em 91c322d7, sem achado; notas: JSDoc de dominio-businessmap.ts:233 ainda diz uma vez por hash; falta índice único em (dominio, referencia), informativo. Falta o QA E1.400.
+- 2026-11-22 08:39: entrega conferida 2d8a461f27b5effc0e1a259bcef3cc142ba081ef
+- 2026-11-22 08:39: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-97.md 3718738c326a4879af551ce86c2fc4a8a08c8adfbc5eca5b201d49ae3b3d7e61
+- 2026-11-22 08:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-150.md f9c9ff4c460bdd4a06c3c2340e6c1a3f3c17df537cf21dca05d108f12a8129fe
+- 2026-11-22 08:40: K-565 verde nos dois repositórios: E1.388 (review) aprovado em feda25cd e 9d1057f2, A1 e A2 resolvidos, 5 de 6 mutantes mortos (M5 equivalente); commit dos pareceres, lote do back e MR do front pedidos (fila1588). K-234 L1 verde: E1.400 (QA) aprovado, 107 testes, 4 mutantes mortos; A1 (.pg com versão antiga sem dia) vira cartão; commit e lote pedidos (fila1589). K-569: volta enviada (2d8a461f), entrega conferida, revalidações E1.406 review e E1.407 QA.
