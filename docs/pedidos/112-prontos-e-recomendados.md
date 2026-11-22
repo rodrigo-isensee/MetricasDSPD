@@ -564,6 +564,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.494 (tech-lead): review do K-234 Lote 4.
 - E1.495 (qa-engineer): QA do K-234 Lote 4.
 - E1.496 (security-engineer): segurança do K-234 Lote 4.
+- E1.497 (tech-lead): review do K-572 no front.
+- E1.498 (qa-engineer): QA do K-572 no front.
+- E1.499 (ux-designer): revisão de UX do K-572 no front.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2053,3 +2056,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:56: E1.490 (K-572) feita na worktree front-k572 (outro repositório): das 9 falhas, 1 era da tela (Visão geral citava segmento no EI-FL3 de segmento único; resumirEspera só cita com mais de um, teste unitário novo) e 8 eram testes desatualizados (EST-02 com n variável, 44 px pelo ponteiro de toque com hasTouch, selo Fictícios pelo nome acessível, menu com 5 destinos, O2 expandido antes do O23); 14 de 14 no Playwright, 34 vitest, tsc, eslint e prettier limpos. Melhoria vista: docs de UX contraditórios sobre o alvo de toque (cartão K-574). Commit, push e carimbo pedidos (fila1633). Portões do K-234 Lote 4 lançados sobre f9dd2b3a, base no commit 6dc6f765 do Lote 3: E1.494 review, E1.495 QA, E1.496 segurança; heranças do Lote 3 declaradas pelas E1.491 a E1.493 e conferidas pelo Jarvis, só leitura (o Lote 4 não toca os pareceres do Lote 3: diff vazio desde 6dc6f765).
 - 2026-11-22 10:57: K548-7 (roteiro) integrado na develop (MR !185, d0023143; fila1619). Lote do front começou com a F6b, 2ª volta (fila1595). Pergunta 32 reapresentada ao dono a pedido dele.
 - 2026-11-22 10:58: K-572 commitado no front (2bb68135, outro repositório, f1633); falta o carimbo no back para a conferência da entrega e os portões (fila1634).
+- 2026-11-22 10:58: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-175.md 81c2bd20413968b876972bd5e195b12ed5b107b6d96a20f96ea49c0c8d38936d
+- 2026-11-22 10:58: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-121.md 1c336b6567a137f04a73dd44093b6940b042c063f921c767ba51bd2c42499b70
+- 2026-11-22 10:59: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-35.md 5adff4733e3d527d6f31e5c34f8ec0f4770b589e3db87e7bfca68854af85f421
+- 2026-11-22 11:01: carimbo do K-572 no back (d0023143, fila1633 e fila1634). Portões do K-572 lançados sobre 2bb68135 (outro repositório): E1.497 review, E1.498 QA, E1.499 UX (o texto da Visão geral mudou).
