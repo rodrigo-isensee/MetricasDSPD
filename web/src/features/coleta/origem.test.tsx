@@ -15,7 +15,7 @@ import {
 import { CartaoMetrica } from '@/components/ui'
 import { SemDadoRealErro } from '@/data'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
-import { fraseDoMotivo } from '@/features/visao-geral/textos'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { contarSemDadoReal, origemDoCartao } from './OrigemDosCartoes'
 
 const nota = { oQueE: 'a', comoSeCalcula: 'b', comoLer: 'c', meta: 'd', cuidados: 'e' }

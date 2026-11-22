@@ -1,7 +1,12 @@
-import { cartoesDoPainel, type PainelComCartoes } from '@metricas-dspd/contratos'
+import {
+  cartoesDoPainel,
+  MOTIVO_ALVOS_NAO_CARREGADOS,
+  type PainelComCartoes,
+} from '@metricas-dspd/contratos'
 import { waitFor } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { SemDadoRealErro } from '@/data'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 
@@ -11,7 +16,8 @@ import { limiteEspera } from '@/test/espera'
  * tem de acabar no estado `sem-dado-real`, com "Sem dado real" e o motivo, e a tela não pode dizer "Simulado", "Dados de exemplo" nem "fictíci".
  * Falha quando algum cartão mostra conteúdo que não veio da fonte (número gerado no navegador, selo, resultado de exemplo).
  */
-const MOTIVO = 'motivo de teste da guarda G4'
+// K-515: o motivo do servidor é técnico; a tela mostra a frase do mapa, nunca o texto cru.
+const MOTIVO = MOTIVO_ALVOS_NAO_CARREGADOS
 const fonteSemNenhumDadoReal = Object.create(fonteDeTeste, {
   tipo: { value: 'api' },
   obter: { value: (id: string) => Promise.reject(new SemDadoRealErro(id, MOTIVO)) },
@@ -86,7 +92,8 @@ describe('G4: painel sem nenhum dado real (ADR 0030, D6)', () => {
           const estado = c.querySelector(`[data-testid="estado-sem-dado-real-${codigo}"]`)
           expect(estado, `${codigo}: bloco "Sem dado real"`).not.toBeNull()
           expect(estado!.textContent).toContain('Sem dado real')
-          expect(estado!.textContent).toContain(MOTIVO)
+          expect(estado!.textContent).toContain(fraseDoMotivo(MOTIVO))
+          expect(estado!.textContent).not.toMatch(/ref_alvo_prioridade|ac:ref-sync/)
           expect(
             c.querySelector('[data-testid*="simulado"]'),
             `${codigo}: selo ou faixa "Simulado"`,

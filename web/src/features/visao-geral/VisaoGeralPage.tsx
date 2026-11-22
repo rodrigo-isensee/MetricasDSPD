@@ -27,13 +27,13 @@ import {
   useMetrica,
   useModoMock,
 } from '@/data'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { fmtData, fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
 import {
   NOME_DO_NIVEL,
   ROTA_DO_NIVEL,
   TITULO_DA_PARTE,
   ROTULO_CURTO_DA_ESPERA,
-  fraseDoMotivo,
   resumirEspera,
   type ParteSemDado,
   textoAlerta,

@@ -4,6 +4,7 @@ import {
   type ResultadoDe,
 } from '@metricas-dspd/contratos'
 import { EstadoSemDadoReal, usePreferenciasPainel } from '@/components/ui'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { motivoSemDadoReal, type MetricaQuery } from '@/data'
 import { textoJanela } from '@/lib/formatar'
 import { fraseDaSerie, fraseDaSerieSla, marcacoesUnicas, serieSla, serieVolume } from './modelo'
@@ -27,7 +28,7 @@ export function TendenciaSustentacao({ q }: { q: MetricaQuery<ResultadoDe<'TENDE
   if (q.estado === 'sem-dado-real')
     return (
       <div id={id} data-testid={`${id}-sem-dado-real`}>
-        <EstadoSemDadoReal codigo="TENDENCIA" motivo={motivoSemDadoReal(q.erro)} />
+        <EstadoSemDadoReal codigo="TENDENCIA" motivo={fraseDoMotivo(motivoSemDadoReal(q.erro))} />
       </div>
     )
   if (q.estado === 'erro') return <ErroTendencia id={id} onTentarDeNovo={q.recarregar} />

@@ -8,7 +8,10 @@ import {
   waitFor,
   within,
 } from '@testing-library/react'
+import { MOTIVO_ALVOS_NAO_CARREGADOS } from '@metricas-dspd/contratos'
 import { ErroApi } from '../../data/http/ErroApi'
+import { SemDadoRealErro } from '../../data/http/SemDadoRealErro'
+import { FRASE_SEM_DADO_GENERICA, fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
@@ -653,6 +656,26 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
     montar({ codigo: 'Z3', estado: 'sem-dado-real' })
     const estado = screen.getByTestId('estado-sem-dado-real-Z3')
     expect(estado).toHaveAttribute('role', 'status')
+  })
+
+  it('K-515: o motivo do sem dado real do cartão é a frase do mapa, nunca o texto técnico', () => {
+    const { unmount } = montar({
+      codigo: 'Z4',
+      estado: 'sem-dado-real',
+      erro: new SemDadoRealErro('Z4', MOTIVO_ALVOS_NAO_CARREGADOS),
+    })
+    const m = screen.getByTestId('motivo-sem-dado-real-Z4')
+    expect(m).toHaveTextContent('Motivo: ' + fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
+    expect(m).not.toHaveTextContent(/ref_alvo_prioridade|ac:ref-sync/)
+    unmount()
+    montar({
+      codigo: 'Z5',
+      estado: 'sem-dado-real',
+      erro: new SemDadoRealErro('Z5', 'rode o ac:ref-sync'),
+    })
+    const g = screen.getByTestId('motivo-sem-dado-real-Z5')
+    expect(g).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(g).not.toHaveTextContent(/ac:ref-sync/)
   })
 
   it('atualizando: o painel anuncia e o cartão só esmaece se passar de 150 ms', async () => {
