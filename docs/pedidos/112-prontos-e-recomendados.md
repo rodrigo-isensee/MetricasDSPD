@@ -397,6 +397,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.326 (tech-lead): review da F0 do O26.
 - E1.327 (tech-lead): review da ADR 0036 do K-548.
 - E1.328 (software-architect): volta da ADR 0036, sinal de objeto fechado na fotografia.
+- E1.329 (qa-engineer): roteiros C0 e C1 do corte de 2025 (conferência e carga do passado).
+- E1.330 (ux-designer): C7, especificação da marca do corte e dos limites dos seletores.
+- E1.331 (software-architect): ajuste final da F0 do O26, revisão 9 vigente.
+- E1.332 (qa-engineer): revalidação do QA do K-550.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -417,6 +421,7 @@ DECISÃO DO DONO (2026-11-22 06:14): "9A (corte P2: quando a janela de 12 semana
 DECISÃO DO DONO (2026-11-22 06:15): "eu mudei quero tudo desde 01/2025 01/01/2025 (troca a decisão B: o corte geral de dados passa de 01/01/2026 para 01/01/2025; vale para as decisões 7a, 8a e 9a)" · atributos: confere=mede; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:16): "sim (fazer a carga do passado do BusinessMap de janeiro a outubro de 2025, só leitura, rodada pelo dono ou pelo devops na máquina da coleta)" · atributos: confere=mede; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:19): "10a (P-112-RESTAURAR: com só os marcadores escondidos e nenhuma métrica oculta, o Restaurar padrão fica ativo e volta a mostrar os marcadores)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:28): "11a (vocabulário do O1: Trabalho em progresso em toda a tela, como no catálogo e no link)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1457,3 +1462,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:24: E1.327 (review da ADR 0036) reprovado: A1 bloqueante, additionalProperties false da fotografia não separa .strict() de strip (io output do Zod 4 marca os dois; O17 e S12 não são strict e têm a marca), então o K548-1 acusaria todo campo opcional novo. A2 a A4 no mesmo texto. Volta E1.328 ao arquiteto (instância nova).
 - 2026-11-22 06:24: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-32.md 17707b10bb37f8c8e051d29d3b585089a659c4ba63602b57e6d4120cb958d2ed
 - 2026-11-22 06:24: E1.325 (segurança da F0 do O26) aprovada, 8f1c97cb, sem achado: revisão 9 pode ir a vigente pelo lado da segurança; ameaças T1 a T7 e abusos CA-1 a CA-4 no parecer; inferência por recorte pequeno é informativa enquanto nenhuma saída levar passagens com id de card. F0 verde (review e segurança). Pareceres pedidos (fila1537). E1.328 (volta da ADR 0036) lançada.
+- 2026-11-22 06:28: dono, pelo assistente, de novo: "nao fique parado". Com a pergunta 11 aberta, lançados só trabalhos de documentação (E1.329 a E1.332); os agentes de teste (volta do K-565, revalidações da F11 e da F6b, volta da F3 depois da 11) saem quando a fila de lotes andar.
+- 2026-11-22 06:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-81.md cbfd320d6551a667a69d12d51841de41da26d62d4cf11d6abefd09e2c2994b64
+- 2026-11-22 06:28: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-30.md 835b119359b9f1b0046d4652171c99df11fbf72055cfe2be823962e648e6c43f
+- 2026-11-22 06:28: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-33.md d2ea027f1f5c4677c7d41fb700ef4ea3fadde889ef5960947192e056fba25577
+- 2026-11-22 06:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-82.md eeca7f303e852f1288d7e50abc405fc411b9ec7650051decf2fe16a24ebbb93a
+- 2026-11-22 06:29: E1.328 (volta da ADR 0036) feita: sinal de objeto fechado passa a ser a marca x-fechado escrita pelo override de toJSONSchema em todo objeto com catchall never (io output e fotografias de strip não mudam); oráculo do K548-1 com as fotografias reais do O19 (incompatível) e do O17 (compatível); paraLeitura única em packages/contratos/src/leitura.ts; K548-6 em 6a e 6b; prova da D4 pelo diff de docs/contratos/snapshots. forge-check docs rodado pelo Jarvis. Commit e revalidação do review a seguir. Lançados E1.329 a E1.332.
