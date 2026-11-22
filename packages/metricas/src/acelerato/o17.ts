@@ -29,12 +29,14 @@ export function calcularO17(
       x.fechado && x.c.natureza === 'incidente' && noIntervalo(ctx, x.c.data_finalizado, periodo),
   )
   const causa = (id: string) => ext?.causasRaiz[id] ?? 'Não informada'
-  // K-460: incidente sem sistema (vazio ou só espaços) não vira linha por sistema; segue na base e na causa raiz.
+  // K-460/K-563: incidente sem sistema (vazio ou só espaços) não vira linha por sistema; segue na base e na causa raiz
+  // e é contado à parte em `semSistema` (só contagem, ausente quando zero), para a soma por sistema fechar com a base.
   const comSistema = defeitos.filter((x) => !semSistemaAC(x.c.categoria_sistema))
   const sistemas = [...new Set(comSistema.map((x) => x.c.categoria_sistema))].map((sistema) => ({
     sistema,
     n: comSistema.filter((x) => x.c.categoria_sistema === sistema).length,
   }))
+  const semSistema = defeitos.length - comSistema.length
   return {
     base: baseAmostral(defeitos.length, 'incidentes encerrados', periodo),
     criterios: criterios('O17', periodo, periodo, ctx),
@@ -50,5 +52,6 @@ export function calcularO17(
             }))
             .filter((x) => x.causa !== 'Não informada' || x.n > 0),
     porSistema: ordenarNeutro(sistemas, (s) => [-s.n, s.sistema]),
+    ...(semSistema > 0 ? { semSistema } : {}),
   }
 }

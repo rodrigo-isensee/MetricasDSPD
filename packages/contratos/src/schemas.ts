@@ -1173,6 +1173,8 @@ export const resultadoO17 = z.object({
   motivoCausaRaiz: z.string().min(1).nullable(),
   /** Sistema nunca vazio (nem só espaços): incidente sem sistema não entra na lista (K-460; no O17 a natureza vem do prefixo da categoria, então não há campo à parte). */
   porSistema: z.array(z.object({ sistema: z.string().regex(/\S/), n: z.number() })),
+  /** Incidentes encerrados sem sistema (categoria nula, vazia ou só espaços): só contagem, sem proporção; ausente quando não há. `soma(porSistema) + semSistema = base.n` (K-563, mesmo molde do S12). */
+  semSistema: z.number().int().min(0).optional(),
 })
 
 const previsaoTermino = estatisticaSchema(
