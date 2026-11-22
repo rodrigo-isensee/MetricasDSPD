@@ -109,7 +109,7 @@ test.describe('fluxos', () => {
     await expect(page.getByTestId('metrica-O9')).toHaveCount(0)
   })
 
-  test('PREF-11 ocultar no cartão, desfazer e foco; nada vai para a URL nem para o perfil', async ({
+  test('PREF-11 (K-446 CA-1 a CA-4) ocultar no cartão, mostrar no marcador e foco, sem aviso Desfazer; nada vai para a URL', async ({
     page,
   }) => {
     await page.goto('/operacional?cadencia=semanal')
@@ -117,15 +117,28 @@ test.describe('fluxos', () => {
     await page.getByRole('button', { name: 'Ocultar esta métrica O3' }).click()
     await expect(page.getByTestId('metrica-O3')).toHaveCount(0)
     await expect(page.getByTestId('anuncio-preferencias')).toHaveText(
-      'O3 oculta. 11 de 12 métricas visíveis. Desfazer',
+      'O3 oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
     )
     await expect(
-      page.getByRole('heading', { level: 3, name: /Os três relógios do pedido/ }),
+      page.getByTestId('marcador-oculta-O3').getByRole('button', { name: /Mostrar O3/ }),
     ).toBeFocused()
     expect(page.url()).not.toContain('ocultar')
-    expect(await page.evaluate((c) => localStorage.getItem(c), CHAVE)).toBeNull()
-    await page.getByTestId('aviso-desfazer').getByRole('button', { name: 'Desfazer' }).click()
+    await expect(page.getByTestId('aviso-desfazer')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Desfazer' })).toHaveCount(0)
+    await page
+      .getByTestId('marcador-oculta-O3')
+      .getByRole('button', { name: /Mostrar O3/ })
+      .click()
     await expect(page.getByTestId('metrica-O3').getByRole('heading', { level: 3 })).toBeFocused()
+    // O Mostrar do marcador devolve o padrão da pessoa ao vazio.
+    const perfil = await page.evaluate(
+      (c) =>
+        JSON.parse(localStorage.getItem(c) ?? '{}') as {
+          paineis?: { operacional?: { ocultar?: string[] } }
+        },
+      CHAVE,
+    )
+    expect(perfil.paineis?.operacional?.ocultar ?? []).toEqual([])
   })
 
   test('PREF-12 "Copiar link" leva só os filtros, nunca a seleção de métricas', async ({

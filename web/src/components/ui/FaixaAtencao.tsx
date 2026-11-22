@@ -177,7 +177,7 @@ export function FaixaAtencao({
                     <button
                       type="button"
                       onClick={() => prefs.mostrar(i.id)}
-                      className="alvo rounded text-acento underline"
+                      className="alvo rounded text-acento underline [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
                     >
                       Mostrar {cod} nesta visita
                     </button>

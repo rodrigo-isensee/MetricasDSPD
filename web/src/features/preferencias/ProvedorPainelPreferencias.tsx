@@ -6,33 +6,31 @@ import {
   type PainelComCartoes,
 } from '@metricas-dspd/contratos'
 import { useLocation } from 'react-router'
-import { Botao, ContextoPreferenciasPainel as Ctx, type PreferenciasPainel } from '@/components/ui'
+import { ContextoPreferenciasPainel as Ctx, type PreferenciasPainel } from '@/components/ui'
 import { usePreferencias } from './ProvedorPreferencias'
 
-type Foco = { tipo: 'indice'; i: number } | { tipo: 'id'; id: string }
-
-const TITULOS = 'main [data-cartao-titulo]'
+type Foco = { tipo: 'mostrar'; id: string } | { tipo: 'id'; id: string }
 
 function focar(f: Foco) {
-  if (f.tipo === 'id') {
-    document.querySelector<HTMLElement>(`[id="${f.id}"] [data-cartao-titulo]`)?.focus()
-    return
-  }
-  const todos = [...document.querySelectorAll<HTMLElement>(TITULOS)]
-  // Sem título depois do cartão ocultado, o foco vai ao último título que sobrou ou ao h1.
-  const alvo = todos[Math.min(f.i, todos.length - 1)] ?? document.querySelector<HTMLElement>('h1')
+  // Ao ocultar, o foco vai ao "Mostrar" do marcador; ao mostrar, volta ao título do cartão.
+  const seletor = f.tipo === 'mostrar' ? '[data-marcador-mostrar]' : '[data-cartao-titulo]'
+  // Sem o marcador na tela (cartão que não o desenha), o foco vai ao h1 em vez de se perder.
+  // Ocultou o último da seção: os cartões somem e fica "Mostrar métricas da seção"; o foco vai a esse botão.
+  const alvo =
+    document.querySelector<HTMLElement>(`[id="${f.id}"] ${seletor}`) ??
+    (f.tipo === 'mostrar'
+      ? (document.querySelector<HTMLElement>(`[data-secao-cartoes~="${f.id}"]`) ??
+        document.querySelector<HTMLElement>('h1'))
+      : null)
   alvo?.focus()
 }
 
-const MS_AVISO = 10_000
-
-interface Aviso {
-  id: CartaoId
-  texto: string
-}
+/** Há ajuste da visita quando a lista efetiva difere do padrão da pessoa. */
+const divergeDoPadrao = (lista: readonly CartaoId[], salvos: readonly CartaoId[]) =>
+  lista.length !== salvos.length || lista.some((x) => !salvos.includes(x))
 
 /**
- * Preferências de UM painel: recorte efetivo da visita, ocultar/mostrar com Desfazer, anúncio em
+ * Preferências de UM painel: recorte efetivo da visita, ocultar/mostrar, anúncio em
  * `aria-live` e gestão de foco. O recorte vale só na renderização (a faixa "Pede atenção", os
  * avisos e o payload nunca dependem dele).
  */
@@ -47,12 +45,12 @@ export function ProvedorPainelPreferencias({
   const cartoes = useMemo(() => cartoesDoPainel(painel), [painel])
   const lista = prefs.ocultosNaVisita(painel)
   const ocultos = useMemo(() => new Set(lista), [lista])
-  const [aviso, setAviso] = useState<Aviso | null>(null)
   const [anuncio, setAnuncio] = useState('')
   const [alvo, setAlvo] = useState<string | null>(null)
   const { hash } = useLocation()
   const foco = useRef<Foco | null>(null)
-  const { definirNaVisita, definirSecaoAberta } = prefs
+  const { definirNaVisita, definirSecaoAberta, definirSalvos } = prefs
+  const salvos = prefs.ocultosSalvos(painel)
 
   useEffect(() => {
     const f = foco.current
@@ -61,15 +59,22 @@ export function ProvedorPainelPreferencias({
     focar(f)
   }, [ocultos])
 
-  useEffect(() => {
-    if (!aviso) return undefined
-    const t = setTimeout(() => setAviso(null), MS_AVISO)
-    return () => clearTimeout(t)
-  }, [aviso])
-
   const definir = useCallback(
     (prox: readonly CartaoId[]) => definirNaVisita(painel, prox),
     [definirNaVisita, painel],
+  )
+
+  // "Ocultar" e "Mostrar" do marcador mudam só o id clicado: no padrão da pessoa (a partir de `salvos`)
+  // e, se houver ajuste da visita, no ajuste da visita. Nunca promovem ao padrão o que só a visita escondeu,
+  // nem apagam dele o que só a visita mostrou.
+  const persistirId = useCallback(
+    (id: CartaoId, oculto: boolean) => {
+      const com = (base: readonly CartaoId[]) =>
+        oculto ? (base.includes(id) ? [...base] : [...base, id]) : base.filter((x) => x !== id)
+      definirSalvos(painel, com(salvos))
+      definirNaVisita(painel, divergeDoPadrao(lista, salvos) ? com(lista) : null)
+    },
+    [definirSalvos, definirNaVisita, painel, lista, salvos],
   )
 
   const irParaComplementar = useCallback(
@@ -109,9 +114,7 @@ export function ProvedorPainelPreferencias({
     const ocultar = (id: CartaoId) => {
       const c = cartaoPorId(painel, id)
       if (!c || ocultos.has(id)) return
-      const titulos = [...document.querySelectorAll<HTMLElement>(TITULOS)]
-      const meu = document.querySelector<HTMLElement>(`[id="${id}"] [data-cartao-titulo]`)
-      foco.current = { tipo: 'indice', i: Math.max(0, meu ? titulos.indexOf(meu) : 0) }
+      foco.current = { tipo: 'mostrar', id }
       // O contador é do grupo do cartão: núcleo e complementares nunca se somam.
       // A pesquisa de percepção é um cartão à parte: não entra em nenhum dos dois contadores.
       const doGrupo = c.grupo === 'nucleo' ? nucleo : compl
@@ -121,11 +124,16 @@ export function ProvedorPainelPreferencias({
         c.grupo === 'percepcao'
           ? `${c.codigo} oculta.`
           : `${c.codigo} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
-      setAnuncio(`${resumo} Desfazer`)
-      setAviso({ id, texto: resumo })
-      definir([...ocultos, id])
+      setAnuncio(
+        `${resumo} Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.`,
+      )
+      persistirId(id, true)
     }
     const mostrar = (id: CartaoId) => definir(lista.filter((x) => x !== id))
+    const mostrarNoLugar = (id: CartaoId) => {
+      foco.current = { tipo: 'id', id }
+      persistirId(id, false)
+    }
     return {
       painel,
       cartoes,
@@ -141,8 +149,10 @@ export function ProvedorPainelPreferencias({
       irParaComplementar,
       alvoAtendido: () => setAlvo(null),
       estaOculto: (id) => ocultos.has(id),
+      ocultoNoPadrao: (id) => salvos.includes(id),
       ocultarCartao: ocultar,
       mostrar,
+      mostrarNoLugar,
       mostrarVarios: (ids) => definir(lista.filter((x) => !ids.includes(x))),
       alternar: (id, visivel) => (visivel ? mostrar(id) : definir([...ocultos, id])),
       mostrarTodas: () => definir([]),
@@ -153,20 +163,15 @@ export function ProvedorPainelPreferencias({
     cartoes,
     ocultos,
     lista,
+    salvos,
     definir,
+    persistirId,
     definirNaVisita,
     definirSecaoAberta,
     prefs,
     alvo,
     irParaComplementar,
   ])
-
-  const desfazer = ({ id }: Aviso) => {
-    foco.current = { tipo: 'id', id }
-    setAnuncio('')
-    setAviso(null)
-    valor.mostrar(id)
-  }
 
   return (
     <Ctx.Provider value={valor}>
@@ -175,15 +180,6 @@ export function ProvedorPainelPreferencias({
       <div role="status" aria-live="polite" className="sr-only" data-testid="anuncio-preferencias">
         {anuncio}
       </div>
-      {aviso && (
-        <div
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md flex-wrap items-center justify-between gap-2 rounded-lg border border-borda-controle bg-superficie p-3 text-sm shadow-lg"
-          data-testid="aviso-desfazer"
-        >
-          <span>{aviso.texto}</span>
-          <Botao onClick={() => desfazer(aviso)}>Desfazer</Botao>
-        </div>
-      )}
     </Ctx.Provider>
   )
 }

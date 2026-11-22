@@ -49,6 +49,7 @@ import { SeloOrigem, useOrigemCartao } from './Ficticios'
 import { EstadoSemDadoReal } from './EstadoSemDadoReal'
 import { EstadoVazio } from './EstadoVazio'
 import { Icone } from './Icone'
+import { MarcadorOculto } from './MarcadorOculto'
 import { ModoTabelaContext, type ModoVisual } from './ModoTabela'
 import { BlocoNota, BotaoNota, type TextoNota } from './NotaMetodologica'
 import { useRecolhido } from './Recolhidos'
@@ -461,8 +462,12 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
   )
 }
 
-/** Métrica oculta pela pessoa não é desenhada (a consulta e os alertas seguem); fora de painel com preferências, sempre. */
+/** Métrica oculta pela pessoa vira um marcador no lugar (a consulta e os alertas seguem); fora de painel com preferências, sempre cartão. */
 export function CartaoMetrica(p: CartaoMetricaProps) {
   const oculto = !useCartaoVisivel(p.codigo.toLowerCase())
-  return oculto ? null : <CartaoMetricaVisivel {...p} />
+  return oculto ? (
+    <MarcadorOculto codigo={p.codigo} titulo={p.titulo} className={p.className} />
+  ) : (
+    <CartaoMetricaVisivel {...p} />
+  )
 }

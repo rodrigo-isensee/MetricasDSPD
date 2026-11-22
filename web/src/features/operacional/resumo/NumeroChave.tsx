@@ -48,7 +48,10 @@ export function NumeroChave({
     corpo = (
       <div className="flex flex-col items-start gap-1 text-sm" data-testid={`numero-${id}-oculto`}>
         <span>{codigo} oculta nas suas preferências.</span>
-        <Botao className="text-xs" onClick={() => prefs?.mostrar(cartao)}>
+        <Botao
+          className="text-xs [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+          onClick={() => prefs?.mostrar(cartao)}
+        >
           Mostrar {codigo} nesta visita
         </Botao>
       </div>
