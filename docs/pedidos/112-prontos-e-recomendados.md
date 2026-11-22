@@ -1088,3 +1088,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-91.md e7723fe4d0ad21dac636106b4d0462ed06d60619ea598605e2ee3a1c881f0cf2
 - 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-57.md 1e5fc1cc4b9d0bbf5b11234d64036497753eccc878d6a62891352dbdb0568baa
 - 2026-11-22 02:07: K-537 enviado 3ac327a9 (outro repositório); portões selados: E1.228 UX (lançada já), E1.229 review e E1.230 QA (lançados depois dos portões do K-530, para não somar carga).
+- 2026-11-22 02:08: E1.228 (ux-designer): UX do K-537 aprovada; aceita a vaga fixa de 6,25 rem em troca de nenhum salto do cabeçalho; não é escolha do dono. A1 (emendar a especificação do K-536) vira K-550; A2 (CA-2 a 320 px no CI) e A3 (linha extra de botões a 320 e 375 px, não medida) vão ao QA E1.230.
