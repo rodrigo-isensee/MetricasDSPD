@@ -210,6 +210,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.152 (devops-engineer): K-472, o test:trava num job leve da CI.
 - E1.153 (software-architect): K-519, a linha 157 do plano 110 sobre o fato_vinculo.
 - E1.154 (software-architect): conflito do K-519 com o K-507 na linha 157 do plano 110.
+- E1.155 (tech-lead): review do K-519.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -786,3 +787,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:18: E1.150 triagem aplicada no quadro (docs/kanban/112-triagem-meta-segunda.md): 79 cartões; 10 fechados com prova (classe C mais as duas sugestões à fábrica K-506 e K-239), 16 novos em Bloqueado com a ação de quem (classe B; 5 já estavam), 46 do time (12 na fila, 34 a fazer em ondas). E1.152 (K-472): job test-trava pronto e parecer de devops; o cartão vai para Bloqueado com o pedido ao DevOps da Unifique. Commit local do job e do parecer pedido (fila1361). K-519: conflito na linha 157 depois do K-507; o arquiteto resolve.
 - 2026-11-21 21:19: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-15.md 6486411972260dc6f4e7fd8742fa88d6f813fba5fc606f7a8db3cbe02cb3ed04
 - 2026-11-21 21:20: E1.154 conflito do K-519 resolvido (linha 157 com o grant sem DELETE do fato_vinculo e o paraApi em grants.ts:133). Fechar o merge e enviar (fila1362); review a seguir.
+- 2026-11-21 21:21: portões lançados: E1.155 K-519.
+- 2026-11-21 21:21: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-66.md 7d60db0abad36a81fb5da100ec314588701f182a0c28c01ee764aa7c6cca47a7
