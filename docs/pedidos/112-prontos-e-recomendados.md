@@ -1437,3 +1437,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-30.md 3b7edac736d4b2bccb3765b944fd2c50334f63c8770177a03a82b1a77b7be67e
 - 2026-11-22 06:14: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-80.md 9f5f607f8fe1003b5c8efe88ef28b8ede28710f5212fa2838fcbd4257345a004
 - 2026-11-22 06:16: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-31.md 7b575a22d08c83b577b6e458eeb6315b0b96e55249628740667e2294576bd27e
+- 2026-11-22 06:16: PERGUNTA AO DONO (P-112-RESTAURAR, K-539): 10a) [recomendada] [reversível] com só os marcadores escondidos e nenhuma métrica oculta, o Restaurar padrão fica habilitado e volta a mostrar os marcadores; 10b) [reversível] fica desabilitado nesse caso; 10c) decidam vocês (segue 10a).
