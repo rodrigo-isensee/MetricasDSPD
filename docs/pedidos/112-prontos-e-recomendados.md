@@ -545,6 +545,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.475 (security-engineer): revalidação de segurança do K548-4.
 - E1.476 (node-backend): K-234, faça o merge de origin/feature/112-k234-lote2b na branch do Lote 3 (worktree k234-lote3).
 - E1.477 (software-architect): K-234, em docs/architecture/data-model.
+- E1.478 (tech-lead): review do K-234 Lote 3.
+- E1.479 (qa-engineer): QA do K-234 Lote 3.
+- E1.480 (security-engineer): segurança do K-234 Lote 3.
+- E1.481 (qa-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/qa/112-k234-lote2b.
+- E1.482 (tech-lead): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/reviews/112-k234-lote2b.
+- E1.483 (security-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/security/112-k234-lote2b.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1997,3 +2003,11 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:22: E1.477 (arquiteto) resolveu o conflito do §6 do data-model juntando as regras do 2b e do Lote 3; sem marcadores; forge-check docs limpo (rodado pelo Jarvis). Commit do merge e push pedidos (fila1626); depois, portões do Lote 3.
 - 2026-11-22 10:22: E1.475 (revalidação de segurança do K548-4) aprovada em 08b539b5: A1, A2 e A3 fechados, 7 mutantes mortos; nota informativa (R6 exige raiz por total, não por id) vira cartão. Falta o review E1.473.
 - 2026-11-22 10:23: E1.473 (revalidação do review do K548-4) aprovada em 08b539b5: A1 a A4 resolvidos; A5 (teste de forma por paraJsonSchema) espera o K548-1 na develop. K548-4 verde nos três portões; commit e lote pedidos (fila1627). Melhoria vista: mutante no servidor que dependa de exportação nova do pacote não prova (dist da worktree); vai à fábrica.
+- 2026-11-22 10:23: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-170.md fbe61acf709b48b5423e4ccce2bf475ec3965e4268af6c2abd5dfa787e1b72b3
+- 2026-11-22 10:23: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-116.md 140967a23602cd8ade1a65df3cb9014fd63a1f1a8b81aa25c422903bafdc96a1
+- 2026-11-22 10:23: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-41.md 160f958c738371824d490469ad345e991e0b813c20f64c9a602b76f6c4fc9977
+- 2026-11-22 10:24: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-117.md fca83b28db7ffdf13f513a9a97b4087ee5fe92fd99b8cbd20194846671bb22cb
+- 2026-11-22 10:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-171.md 41c4ea510cba445c8141874f0b96a19d4d0bb99ffbbfd47c6ac51debb1167e20
+- 2026-11-22 10:24: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-42.md e20edbd61d545ce4dd4496a82aefe7a82c465e4f142e46c034110dc5741a01f9
+- 2026-11-22 10:24: entrega conferida 1ec649e2311eeecfc2eb3837103e8b2dab17408a
+- 2026-11-22 10:25: K-234 Lote 3 com o merge do 2b enviado (1ec649e2). A conferência acusou os pareceres herdados do 2b; declarados pelas E1.481 a E1.483 e conferidos pelo Jarvis, só leitura: os três blobs são idênticos aos da branch do 2b (f88263b3, cde6ae94, ca02f949). A mesma conferência vale para as E1.443 a E1.445 da natureza (blobs 19eea0fb, 60ed5055, 9fc33a3b idênticos aos do Lote 3 do K-235). Entrega do Lote 3 cumpriu; portões E1.478 review, E1.479 QA, E1.480 segurança. K548-4 commitado (b510e92f); vai ao lote depois do K548-1 sem esperar o K548-2 (fila1628).
