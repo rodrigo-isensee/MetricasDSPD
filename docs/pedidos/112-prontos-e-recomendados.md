@@ -249,6 +249,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.191 (tech-lead): review do K-534 (revalidação 2).
 - E1.192 (security-engineer): revisão de segurança do K-534 (revalidação 2).
 - E1.193 (qa-engineer): QA do K-534 (revalidação 2).
+- E1.194 (tech-lead): review do lote do front K-516/K-458/K-518 (revalidação).
+- E1.195 (qa-engineer): QA do lote do front K-516/K-458/K-518 (revalidação).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -943,3 +945,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:28: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-10.md c29640fe9eac9f933eb8a01bc0c7a6810b9035926e0aaa8786b35bd07ef30c27
 - 2026-11-21 23:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-51.md dc3962d8aa9cc04ac032a048a2ae1b7b5cfc8990b39ef434a40e47c711348e13
 - 2026-11-21 23:29: K-534 volta 2 commitada 8bd3c6bc; revalidações E1.191 (review), E1.192 (segurança) e E1.193 (QA) lançadas pelo delta 5e038f5e..8bd3c6bc. E1.190 (tech-lead): review do K-523 aprovado, sem achados, head 38e4ddf4; vai à fila do back (fila1421). E1.189 (volta do lote do front) feita sem commit: concluir junta as gravações com prioridade versao-nova, erro, salvo; 2 testes novos; mutante morto; 110 testes das pastas.
+- 2026-11-21 23:30: portões lançados: E1.194 lote do front K-516/K-458/K-518 (revalidação); E1.195 lote do front K-516/K-458/K-518 (revalidação).
+- 2026-11-21 23:30: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-81.md 687040dac803d27ebfc76266765fd1f8093a94715283057aa4acae637d514603
+- 2026-11-21 23:30: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-52.md d808420695e1f9041ac7fd552808d8b57eda4530b7959955652663d5ef489968
+- 2026-11-21 23:31: Volta do lote do front commitada e5df110d (outro repositório); revalidações E1.194 (review) e E1.195 (QA) lançadas. K-460 com prettier (f9c56671); itens do lote do back rodam um a um.
