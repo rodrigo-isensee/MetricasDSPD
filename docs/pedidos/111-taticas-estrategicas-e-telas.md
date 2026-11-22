@@ -201,6 +201,7 @@
 - E4.96 (tech-lead): review do K-465.
 - E4.97 (qa-engineer): QA do K-465.
 - E4.98 (ux-designer): revisão de UX do K-465.
+- E4.99 (react-frontend): volta do K-465, um ramo sem cobertura no pronto da integração.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -712,3 +713,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 21:43: E4.96 (tech-lead): review do K-465 aprovado, sem bloqueante, head 9c43a9c do front; F8a 127,33 KB e F8b 8,56 KB; 4 mutantes mortos; A1 (alturaAutomatica repete alturaCompleta) vira cartão após o merge; parecer docs/reviews/k465-graficos-rolagem.md na worktree. Falta o QA E4.97.
 - 2026-11-21 21:53: E4.97 (qa-engineer): QA do K-465 aprovado, 0 bugs, head 9c43a9c; vitest charts 87/87, guardas 11/11, e2e S12 + complementares 37/37 (uma rodada anterior teve 18 falhas que não se repetiram), CA-6 e CA-16 medidos em navegador; 12 mutantes mortos. A1 e A2 viram K-525; A1 do review vira K-524. Portões verdes: pareceres e MR na develop do front pedidos (fila1375).
 - 2026-11-21 21:57: Homolog do front publicada: pipeline 192538 (homolog 25d50b93) verde, deploy 9434 às 21:56; bundle index-B_qiAWxE.js no ar.
+- 2026-11-21 22:23: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-43.md b1b317c9e5e4b10edf2fe353203b6fcb1579543fa701dd1f3820c8e6696c21ac
+- 2026-11-21 22:23: Lote do front do K-465 reprovado: 1 ramo sem cobertura no web (6544/6545), 2218 testes e e2e complementares verdes. E4.99 (volta, react-frontend) lançada em front-k465b: achar e cobrir o ramo só com a cobertura da pasta dos gráficos.

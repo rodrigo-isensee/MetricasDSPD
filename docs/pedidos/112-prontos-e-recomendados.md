@@ -220,6 +220,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.162 (tech-lead): review do lote L5 (K-127, K-207, K-087, K-074, K-182).
 - E1.163 (software-architect): K-526, dois detalhes de texto nos planos do calendário.
 - E1.164 (tech-lead): review do K-526.
+- E1.165 (tech-lead): K-520, recomendado A1 do review do lote L4.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -835,3 +836,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-71.md f97e5ed3b3623a2590af5716099a584e9facec992e8dc3481b4513d80c0b788c
 - 2026-11-21 22:14: E1.164 (tech-lead): review do K-526 aprovado, sem achados, head dc124c97; frase sobre b040fb7e conferida por git show. Merge pedido (fila1386). K-465 reprovado no lote do front por 1 ramo sem cobertura (6544/6545), arquivo pedido ao assistente (fila1385).
 - 2026-11-21 22:21: Lote L4 na develop do back (MR !144, develop a65efbe9): K-137 em Pronto; K-331, K-125 e K-301 em Bloqueado com a ação do dono (apagar branches antigas; permissão do test:pg e job de banco). Libera K-520 e K-521.
+- 2026-11-21 22:23: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-72.md e96946063020c65f0243b8389101217f5558c8dc88ce4f73adc7fffc82c42011
+- 2026-11-21 22:23: E1.165 (K-520, tech-lead) lançada na worktree k520-k521 (base a65efbe9). K-521 passa ao qa-engineer (docs/qa é do QA), na mesma branch depois do K-520.
