@@ -388,6 +388,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.317 (software-architect): K-549, conferir o histórico de troca de owner como fonte do O26.
 - E1.318 (react-frontend): volta da F11 do K-533, corrida do e2e e foco no Mais métricas.
 - E1.319 (react-frontend): volta da F6b do K-533, teste de acento e foco depois de Limpar.
+- E1.320 (software-architect): inventário do corte de dados em 01/01/2026 para todas as métricas.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -397,6 +398,7 @@ ORDEM DO DONO (2026-11-21 21:09): meta do dono (/goal), 21/11 21:09 → "zerar o
 DECISÃO DO DONO (2026-11-22 05:54): "1a (K-548: o portão acusa campo novo em resposta fechada já; depois a tela ignora campo que não conhece e o servidor segue recusando)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 05:58): "3a (K-549, P2 do O26: a contagem de passagens começa no compromisso, o mesmo início do tempo de ciclo)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:02): "2a (K-549, P1 do O26: contar as passagens por coleta, com nota em Como ler e critério com data)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:04): "B (para todos os cards, considerar dados a partir de 01/01/2026: regra geral para todas as métricas e cartões, não só o O26)" · atributos: confere=mede; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1405,3 +1407,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:03: E1.297 (review da F6b) reprovado pelo mesmo A1 do QA (CA-2 lê nó solto; mutante de acento sobrevive); A2 CA-4 não prova que Limpar zera painel e grupo; A3 179 linhas, teto excedido vai ao MR; A4 useMediaQuery. Desvio do CA-5 da Ajuda aceito. UX E1.299 aprovada com U1 médio (foco no body). Volta única E1.319 ao react-frontend (instância nova).
 - 2026-11-22 06:03: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-43.md b788e6799a5b13452b6432a89bce4c49a883cf6fe89004dd66c79fde7c929ac6
 - 2026-11-22 06:03: voce para todos os cards considere dados de 01/01/2026
+- 2026-11-22 06:04: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-28.md 8942ca951878c06a069fd3df2b0200f648fee4c7f152f957e92b9e5ded267a9a
+- 2026-11-22 06:05: E1.320 lançada ao arquiteto (inventário do corte de 01/01/2026, conflitos com as regras invioláveis e perguntas ao dono). A P3 do O26 (pergunta 4) segue aberta: o retrato de responsáveis começa em 09/11/2026, então a regra de 01/01/2026 não traz dado do O26 antes disso.
