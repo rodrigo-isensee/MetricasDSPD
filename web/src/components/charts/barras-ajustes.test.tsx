@@ -224,3 +224,18 @@ describe('margem do valor no fim da barra (UX A2)', () => {
     expect(margemDoValor('1.234,5'.length)).toBeGreaterThan(margemDoValor('9'.length))
   })
 })
+
+describe('rótulos do eixo com pouco espaço por linha (CA-6)', () => {
+  const rotulosDoEixo = (container: HTMLElement) =>
+    container.querySelectorAll('.recharts-yAxis .recharts-cartesian-axis-tick').length
+
+  it('com 24 px ou mais por linha mostra todos; abaixo disso pula rótulos em vez de sobrepor', () => {
+    const folgado = desenhar(sistemas(12), { altura: 600 })
+    const todos = rotulosDoEixo(folgado.container)
+    folgado.unmount()
+    // 12 linhas em 200 px: 12 px por linha, metade do mínimo de 24 px, então um rótulo sim, outro não.
+    const apertado = desenhar(sistemas(12), { altura: 200 })
+    expect(todos).toBe(12)
+    expect(rotulosDoEixo(apertado.container)).toBe(6)
+  })
+})

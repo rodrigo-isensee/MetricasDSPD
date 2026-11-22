@@ -24,7 +24,7 @@ import {
   ALTURA_MAXIMA_FECHADO,
   ALTURA_MINIMA_ROTULO,
   LIMITE_MAIORES,
-  alturaAutomatica,
+  alturaCompleta,
 } from './agruparMaiores'
 import { NO_GRAFICO, planejar } from './planejarBarras'
 import {
@@ -107,7 +107,7 @@ export interface BarrasProps {
   linha?: { chave: string; rotulo: string; unidade?: string; formatar?: (v: number) => string }
   /** Legenda e caption da tabela equivalente. */
   descricao: string
-  /** Sem `altura`, a barra horizontal calcula: linhas x 32 + 56 px, entre 200 e 480 (720 sem agrupar). */
+  /** Sem `altura`, a barra horizontal calcula: linhas x 32 + 56 px, no mínimo 200 e no máximo 480 se agrupar; sem agrupar, acima de 720 a área rola por dentro (CA-9); altura explícita nunca rola. */
   altura?: number
   agrupar?: AgruparBarras
   espaco?: number
@@ -207,11 +207,15 @@ export function Barras({
   const noGrafico: readonly CategoriaBarra[] = plano
     ? [...plano.visiveis, ...(plano.outros ? [plano.outros] : []), ...plano.fixas]
     : categorias
+  // Altura do desenho: a informada ou, na barra horizontal, linhas x 32 + 56. O agrupado nunca passa de 480 px
+  // (10 maiores + Outros + fixas); o domínio fechado passa de 720 px com mais de 21 linhas, e então rola por dentro (CA-9).
   const altura =
     alturaInformada ??
     (horizontal
-      ? alturaAutomatica(noGrafico.length, plano ? ALTURA_MAXIMA_AGRUPADO : ALTURA_MAXIMA_FECHADO)
+      ? Math.min(alturaCompleta(noGrafico.length), plano ? ALTURA_MAXIMA_AGRUPADO : Infinity)
       : 260)
+  // Altura explícita manda e nunca rola (CA-17): quem a informa responde pelo espaço que dá ao gráfico.
+  const rolar = alturaInformada === undefined && horizontal && altura > ALTURA_MAXIMA_FECHADO
   // Rótulo do eixo só com espaço: abaixo de 24 px por linha, pula rótulos em vez de sobrepor (CA-6).
   const porLinha = (altura - ALTURA_FOLGA) / Math.max(1, noGrafico.length)
   const saltoRotulo =
@@ -372,6 +376,14 @@ export function Barras({
   return (
     <GraficoBase
       altura={altura}
+      {...(rolar
+        ? {
+            rolagem: {
+              visivel: ALTURA_MAXIMA_FECHADO,
+              rotulo: `${descricao}: ${fmtInteiro(noGrafico.length)} categorias, role para ver todas`,
+            },
+          }
+        : {})}
       tabela={{ legenda: descricao, colunas, linhas }}
       legenda={
         <>

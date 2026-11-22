@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { cloneElement, useEffect, type ReactElement } from 'react'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ModoTabelaContext } from '../ui'
@@ -139,6 +139,37 @@ describe('barra com categoria sem valor medido, até 12 categorias', () => {
       (t) => t.textContent,
     )
     expect(rotulos).toEqual(['Sistema 4', 'Sistema 2', 'Sistema 1', 'Sistema 3'])
+    // Valor no fim de cada barra: só as três categorias com valor, e nenhum "0" no lugar da que não tem (A6).
+    const valores = [...document.querySelectorAll('.recharts-label-list text')].map(
+      (t) => t.textContent,
+    )
+    expect(valores).toEqual(['13', '11', '10'])
+    expect(valores).not.toContain('0')
+  })
+
+  it('a tabela equivalente mostra a categoria sem valor com travessão, nunca com 0', () => {
+    simulado.itens = []
+    render(
+      <ModoTabelaContext.Provider value={{ modo: 'tabela' }}>
+        <Barras
+          descricao="Chamados por sistema"
+          orientacao="horizontal"
+          unidade="chamados"
+          semLegenda
+          series={[{ chave: 'n', rotulo: 'Chamados' }]}
+          agrupar={AGRUPAR}
+          categorias={sistemas(4, (i) => (i === 2 ? null : 10 + i))}
+        />
+      </ModoTabelaContext.Provider>,
+    )
+    const linha = screen.getByRole('row', { name: /Sistema 3/ })
+    expect(within(linha).getByRole('rowheader')).toHaveTextContent('Sistema 3')
+    expect(
+      within(linha)
+        .getAllByRole('cell')
+        .map((c) => c.textContent),
+    ).toEqual(['—'])
+    expect(screen.queryByRole('cell', { name: '0' })).toBeNull()
   })
 })
 

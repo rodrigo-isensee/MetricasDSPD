@@ -49,3 +49,21 @@ describe('fila de montagem dos gráficos (K-102)', () => {
     erro.mockRestore()
   })
 })
+
+describe('fila de montagem com rolagem interna (K-465)', () => {
+  it('a região com rolagem reserva a altura sem o gráfico e o libera na vez dele', async () => {
+    render(
+      <GraficoBase
+        tabela={tabela}
+        altura={900}
+        rolagem={{ visivel: 720, rotulo: 'Chamados: 40 categorias, role para ver todas' }}
+      >
+        <svg data-testid="g5" />
+      </GraficoBase>,
+    )
+    const desenho = screen.getByTestId('grafico-rolagem').firstElementChild as HTMLElement
+    expect(desenho.style.height).toBe('900px')
+    expect(screen.queryByTestId('g5')).toBeNull()
+    expect(await screen.findByTestId('g5')).toBeInTheDocument()
+  })
+})
