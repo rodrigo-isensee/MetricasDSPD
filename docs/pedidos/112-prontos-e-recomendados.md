@@ -259,6 +259,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.201 (qa-engineer): QA do K-534 (revalidação 3).
 - E1.202 (security-engineer): K-534, sonda longa do parecer de segurança encurtada para o forge-check docs.
 - E1.203 (react-frontend): K-444, links sozinhos com 44 px no toque e marcador dos links em frase (F9 do K-074).
+- E1.204 (react-frontend): K-338, foco da folha de filtros do celular na tentativa de novo.
+- E1.205 (react-frontend): K-133, CLS em /tatico: reproduzir e corrigir, ou fechar com a prova.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -981,3 +983,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:56: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-29.md 46731b1c3ca15105a00d07ae4a4a69f1ae341bcda147abf6b71b7169ed57603d
 - 2026-11-21 23:56: K-534 pareceres commitados 1b3b78dc, na fila do back. Briefs selados: E1.203 (K-444, react-frontend-29); lançados quando a worktree front-k444 existir (fila1426).
 - 2026-11-21 00:02: K-446/K-504 na develop do back (MR !153, develop 9a442e4f). Lote do front K-516/K-458/K-518 começou. BLOQUEIO DE AMBIENTE: saiu o Forge 0.47.14 e o forge-check 0.47.13 recusa gerar brief (atrás do repositório); agentes em curso seguem, novas delegações param até o dono atualizar o plugin.
+- 2026-11-22 00:09: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-30.md 73f7cc33371d6570ee191dcb1360f23fc754f368314ebd70277e1e63e83e3bbe
+- 2026-11-22 00:09: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-31.md f5db5aad8866e53cd8dc2cd3ce2564b8efc5b32959eb66c8092916fb85226587
+- 2026-11-21 00:10: Briefs selados E1.204 (K-338, react-frontend-30) e E1.205 (K-133, react-frontend-31); lançados quando as worktrees existirem (fila1428).
