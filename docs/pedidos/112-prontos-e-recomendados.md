@@ -206,6 +206,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.148 (qa-engineer): QA do K-508.
 - E1.149 (ux-designer): revisão de UX do K-508.
 - E1.150 (agile-coach): triagem do backlog inteiro para a meta do dono de zerar até segunda 09:00.
+- E1.151 (react-frontend): lote do front K-516, K-458 e a parte do front do K-518 (preferências e marcadores).
+- E1.152 (devops-engineer): K-472, o test:trava num job leve da CI.
+- E1.153 (software-architect): K-519, a linha 157 do plano 110 sobre o fato_vinculo.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -771,3 +774,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:09: meta nova do dono: zerar o backlog até segunda 23/11 às 09:00. E1.150 ao agile-coach: triagem de todos os cartões abertos em feito pelo time, depende do dono ou do DevOps, ou obsoleto, com ordem e lotes por arquivo dentro do teto de 12.
 - 2026-11-21 21:09: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-4.md d687839da709c18ffdfe8c6d57363a20d54d683cd4083205514f28c619ea3851
 - 2026-11-21 21:12: Lote de 3 [K-476, K-502, K-452] mesclado na develop do back (MR !136 a !138, develop d41f972f; pronto completo verde). Três cartões em Pronto; três vagas: K-516 + K-458 + parte do front do K-518 juntos no front (mesmos arquivos de preferências), K-472 com o devops-engineer (job da CI, decisão do dono A) e K-519 com o arquiteto (worktrees pedidas, fila1358).
+- 2026-11-21 21:13: E1.151 lançada na worktree front-k516-k458 (base b37587f1 (outro repositório)). O frontmatter do parecer de UX do K-514 (parte do K-516) é do ux-designer e sai à parte.
+- 2026-11-21 21:13: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-27.md a996710eb6acb4df7385b33b4ffb073c6e4ac24701b2813e7c65c889faf0a6d5
