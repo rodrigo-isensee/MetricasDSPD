@@ -1117,3 +1117,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:31: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-59.md 0b7bddbb88ee46d25151b09d4c17dd0a172fd180aa9cd5136a16dfb9e5572e05
 - 2026-11-22 02:31: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-94.md b1de1e246b4a68d3f4f3ce85556853a41447a03586cf976b7ae937deacbf1e92
 - 2026-11-22 02:31: E1.234 (tech-lead): review do K-541 aprovado; 17/17; sem falso positivo; 5 mutantes mortos; limites conferidos contra o código. A1 e A2 viram K-552. K-541 para a fila do back (fila1475). K-530 volta commitada 0c056d75; revalidações E1.235 (QA) e E1.236 (review) lançadas. K-545 commitado 5004ac34 (classe N), push pedido (fila1474).
+- 2026-11-22 02:32: E1.235 (qa-engineer): revalidação do QA do K-530 aprovada, head 0c056d75; A1 e A2 fechados (mutantes mortos), quadro vazio conferido pelo comportamento, 20/20. Falta a revalidação do review E1.236.
