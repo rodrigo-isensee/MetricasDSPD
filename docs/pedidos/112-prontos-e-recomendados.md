@@ -386,6 +386,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.315 (ux-designer): revisão de UX da F11 do K-533.
 - E1.316 (ux-designer): volta do K-550, CA-1 com 8 de 9 cartões.
 - E1.317 (software-architect): K-549, conferir o histórico de troca de owner como fonte do O26.
+- E1.318 (react-frontend): volta da F11 do K-533, corrida do e2e e foco no Mais métricas.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1394,3 +1395,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:56: E1.317 (arquiteto): a troca de owner que o dono vê na tela do card só sai pela API em GET /cards/{id}/revisions/{revision}, que devolve o card inteiro (título, descrição, pessoas), recusado pela ADR 0020 R6-2, e custaria cerca de 55 mil chamadas; a lista de revisões traz só o autor da revisão; não há /cards/{id}/history na OpenAPI v2. A P1 (contagem por coleta) fica como está; voltar à pergunta 2 com essa prova. Contar por troca exigiria afrouxar a R6-2 (não recomendado).
 - 2026-11-22 05:58: PERGUNTA AO DONO (K-549, P1 do O26, refeita com a prova da E1.317): 2a) [recomendada] [reversível] contar por coleta, com nota em Como ler e critério com data; 2b) [reversível] não publicar o O26 até haver fonte por troca; 2c) afrouxar a R6-2 da ADR 0020 e ler o card inteiro por revisão (não recomendado: traz título, descrição e pessoas, cerca de 55 mil chamadas); 2d) decidam vocês (segue 2a).
 - 2026-11-22 05:59: E1.313 (review da F11) aprovado, fbbdfb79 (outro repositório): um comportamento, 21 linhas; 3 mutantes mortos; A1 waitForTimeout(300), A2 lógica de foco duplicada com AppShell, A3 preventDefault ignora Ctrl/Cmd/Shift, A4 mock não restaurado e ramo sem seção sem teste: recomendados, viram cartão. UX E1.315 aprovada com ressalvas (M1 médio: alvo Mais métricas é details sem título focável). Falta o QA E1.314.
+- 2026-11-22 05:59: E1.314 (QA da F11) reprovado: A1 bloqueante, corrida no e2e indice-foco-f11.spec.ts:34 (alvos lidos antes de o nav encher; 2 de 3 na Sustentação); A2 recomendado, waitForTimeout por condição. Axe 0 violações; CA-F11-3 3/3. Volta única E1.318 ao react-frontend (instância nova) com o A1 do QA, a espera fixa e o M1 da UX.
+- 2026-11-22 05:59: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-42.md 1c64594419c00c89ad8b27f6e56c4597d7356949a07ac517ff8ef4491571fd0b
