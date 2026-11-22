@@ -276,6 +276,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.218 (node-backend): K-545, foraDoCalculo opcional e O22 sem dado real até a carga do passado.
 - E1.219 (software-architect): K-548, resultados strict e front fixado em versão anterior: prova e saídas.
 - E1.220 (software-architect): K-547, citações do ADR 0020 no documento do K-532.
+- E1.221 (tech-lead): review do K-530.
+- E1.222 (qa-engineer): QA do K-530.
+- E1.223 (security-engineer): revisão de segurança do K-530.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1053,3 +1056,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 01:28: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-25.md db3a552693c566530f208e5c0a545f94a092a543c38fbb8df1d3324512134a00
 - 2026-11-22 01:28: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-26.md c1c45b78e8825e969b74f571ee92ce71411f422341a4fdeaf03b26641261bab7
 - 2026-11-21 01:28: Briefs selados E1.219 (K-548, architect-25) e E1.220 (K-547, architect-26); lançados quando as worktrees existirem (fila1459).
+- 2026-11-21 01:34: portões lançados: E1.221 K-530; E1.222 K-530; E1.223 K-530.
+- 2026-11-22 01:34: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-88.md aef4da4ee23f2a3bfb8e1c0c8967c359adb1e21c0ab084420059bc6073948add
+- 2026-11-22 01:34: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-56.md f4ac2b0113218da48f28e0e1ffac37529b0ef008cc5c1b7ec8db487d0cbab393
+- 2026-11-22 01:34: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-13.md 7d480e907bbc2efe5fe08f92f8ba7936bfd6b2f925b7aeab6b8aa233a4d1add4
+- 2026-11-21 01:34: K-530 commitado 4164ffbd com merge da develop b54229f0 (classe N, gatilho de segurança no server/package.json): portões E1.221 review, E1.222 QA e E1.223 segurança lançados. E1.220 (K-547) feita sem commit; commit pedido (fila1461). Lote do back do K-534 reprovado num teste do web que ele não toca (carga 1 a 12,6); reexecução pedida (fila1460).
