@@ -574,6 +574,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.504 (ux-designer): K-574, a linha 115 de docs/ux/espera-invisivel-nos-paineis/especificacao.
 - E1.505 (tech-lead): revalidação do review do K-574.
 - E1.506 (software-architect): K-576, o web/ do repositório do back (web/src/styles/tokens.
+- E1.507 (software-architect): K-577, escreva a ADR nova (próximo número livre em docs/architecture/adr/, confira na worktree; a última na develop é a 0037) que congela o web/, o e2e/ e o docker/web do repositório do back e define a retirada, a partir da sua análise E1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2093,3 +2094,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:16: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-45.md 46e92ae0d165f84fe1651bc24c01c621a3fc0f86334a3d727c12182098361c7f
 - 2026-11-22 11:16: dono, pelo assistente: "nao fique parado". E1.506 (arquiteto, K-576, só análise do web/ do back: alinhar ou retirar) aberta. Esperando: commit do K-563 (fila1638) para os portões; lotes do back (K-565, K-235 L3, L4 e natureza, K-234 L1 a L4, K-569, K548-1, K548-4) e do front (K-565, K-572, F3, F11) com o assistente. Esperam a develop: K-573, K-575, K-567, K-568, K-562, K548-2 (portões), K548-5 e 6.
 - 2026-11-22 11:18: E1.506 (arquiteto, K-576) feita, só leitura. DECISÃO DO TIME: o web/ do back não é alinhado ao front (ADR 0034 item 1: a interface é o repositório do front); fica congelado, sem mudança de UX, e é retirado depois pelo cartão K-577, com ADR nova, na ordem paridade, testes de pacote, homologação com a imagem do front, e2e *-api no front, e por fim a retirada. Não é pergunta ao dono: a ordem mantém a G3 da ADR 0030 e o A1 da ADR 0003; só antecipar a retirada do e2e/ afrouxaria, e ninguém propõe isso. Melhoria vista: o arquiteto e o UX não têm Bash e o brief pede provas cmd; vai à fábrica.
+- 2026-11-22 11:18: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-46.md 7d20d25a35556d2e821783293dbd88f5aa74ab611a30683fc712b4f93cdaa2a8
+- 2026-11-22 11:18: E1.507 (arquiteto, K-577, ADR da retirada do web/ do back) aberta na worktree k577-adr (develop d0023143).
