@@ -425,6 +425,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.354 (tech-lead): review do Lote 3 do K-235.
 - E1.355 (qa-engineer): QA do Lote 3 do K-235.
 - E1.356 (security-engineer): segurança do Lote 3 do K-235.
+- E1.357 (node-backend): K-235, segurança A1 (controle.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1587,3 +1588,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:34: E1.355 (QA do K-235 Lote 3) aprovado em 8e1dfb1e, 0 bugs: 79 testes passando com 2 workers; vermelho antes do verde feito à mão contra a base; 14 mutantes, 12 mortos. Recomendados (viram cartão, salvo se entrarem na volta): A1 sem teste para a isenção de chave ausente (M2), A2 o duplo não confere a referência da consulta (M9), A3 teste tautológico de SQL alterado. Review E1.354 ainda em curso.
 - 2026-11-22 07:36: E1.354 (review do K-235 Lote 3) aprovado em 8e1dfb1e, sem bloqueante; 44 testes, eslint limpo; recomendados A1 (isenção da chave ausente sem teste, igual ao A1 do QA), A2 (tipo repetido entre criterios-acelerato.ts e controle.ts), A3 (toHaveLength(1) quebra na próxima entrada com codigo), A4 (teste de SQL alterado não exercita a conferência, igual ao A3 do QA), A5 (ac:criterios grava pendentes com uma data só). Linha do roteiro de deploy escrita em docs/engineering/fluxo-homologacao.md (ac:criterios 2026-11-12 antes da primeira coleta com reconhecimento; cobre a data da 26a). Os três portões aprovados; commits pedidos ao assistente (fila1562). Volta única ao autor: segurança A1 e A2 (voltam por regra), mais review A1, A3, A4 e QA A2 (mesmos testes, baratos); review A2 e A5 viram cartão.
 - 2026-11-22 07:37: ADR 0036 do K-548 integrada na develop (MR !172, develop ac4a7f35). Lote do back começou com o K-544 (fila1520).
+- 2026-11-22 07:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-39.md ccaf8a79f06096d6a02a8a0f09e6da6ea6db61fd9dc5439dbdc85972dd24562c
+- 2026-11-22 07:38: pareceres do K-235 Lote 3 commitados (790ab8de) e a linha do roteiro de deploy (983d3512). E1.357 (node-backend) faz a volta única.
