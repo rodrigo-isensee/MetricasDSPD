@@ -1142,3 +1142,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-60.md a652c376bf7a02833e22e0ccc69db96a67f6fdb13213d1ca3e6c018f066b8f9e
 - 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-14.md cff2ef5693d3a1cea866370c0a7ac11f6120fdc2df2b8c6ddbb89b77813fd82b
 - 2026-11-22 02:51: Portões do K-545 selados: E1.241 review e E1.243 segurança lançados agora (só leitura e poucos testes); E1.242 QA depois do lote do K-541.
+- 2026-11-22 02:52: K-541 na develop do back (MR !162, develop f56bd42e). Lote K-498 e K-496 web começou.
