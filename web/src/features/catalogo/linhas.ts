@@ -11,6 +11,8 @@ import { CATALOGO, type PainelDaMetrica } from '@/content/catalogo-metricas'
 export interface LinhaCatalogo {
   codigo: string
   nome: string
+  /** A pergunta que a métrica responde (busca e cartão de lista). */
+  pergunta: string
   painel: PainelDaMetrica
   painelRotulo: string
   grupo: 'Núcleo' | 'Complementar'
@@ -43,6 +45,7 @@ export function linhasDoCatalogo(): LinhaCatalogo[] {
     return {
       codigo: m.codigo,
       nome: m.nome,
+      pergunta: m.pergunta,
       painel: m.painel,
       painelRotulo: ROTULO_PAINEL[m.painel],
       grupo: cartao ? 'Complementar' : 'Núcleo',
