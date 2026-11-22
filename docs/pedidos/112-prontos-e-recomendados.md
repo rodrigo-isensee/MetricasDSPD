@@ -227,6 +227,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.169 (node-backend): K-508, tempo de subida das entradas do servidor no pronto da integração.
 - E1.173 (ux-designer): K-536, desenho do selo Atualizando a 375 px.
 - E1.174 (software-architect): K-528, recomendados A1 a A5 do review do lote L5.
+- E1.175 (tech-lead): review do K-528.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -865,3 +866,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:44: E1.174 (K-528, arquiteto) lançada na worktree k528-l5-textos (base 91f7cea0); brief software-architect-21.
 - 2026-11-21 22:45: E1.174 (K-528) feita sem commit, sem terminal: A1 a A5 aplicados em docs/architecture/112-l5-conciliacoes.md (F7b sim, MR !62; citações por sha, MR e cartão; frase do load; listas-fechadas.ts:41-44; F5 por merge commit). Prettier, docs:check e commit pedidos (fila1400).
 - 2026-11-21 22:45: E1.173 (K-536, ux-designer) feita sem commit: selo Atualizando vai à linha do título ao lado do Recolher (reserva de 246 px a 375 px se não couber), aria-hidden com o aria-live único do ContextoPainel, aceite de 0 px de variação em 375, 768 e 1280 px; test -e conferido por mim. A largura livre é hipótese: a revisão docs/ux/112-k497-revisao.md está no front. Implementação vira K-537 (depois do lote K-516). Commit pedido (fila1401).
+- 2026-11-21 22:46: portões lançados: E1.175 K-528.
+- 2026-11-21 22:46: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-74.md b1a14d9c44c3c2e02d611d5153eda3b1066dc41c24e87753baaf9b4c09464506
+- 2026-11-21 22:46: K-520 e K-521 na develop do back (MR !147, develop 4e87eb65); K-331 em Bloqueado atualizado (todas as branches avaliadas podem ser apagadas pelo dono). K-536 commitado d90fb592. Lote do K-508 começou em janela quieta (load 0,84): review do K-528 (brief tech-lead-74) segurado até o fim do lote.
