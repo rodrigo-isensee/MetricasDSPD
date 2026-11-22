@@ -449,6 +449,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.378 (tech-lead): review do desenho do K-234.
 - E1.379 (ux-designer): K-568, escreva o texto do Como ler que explica o que é fora do recorte (complemento da decisão 6a do dono.
 - E1.380 (software-architect): K-234, A1 bloqueante (o desenho cobre só o bm.
+- E1.382 (tech-lead): review do Lote 4 do K-235.
+- E1.383 (qa-engineer): QA do Lote 4 do K-235.
+- E1.384 (security-engineer): segurança do Lote 4 do K-235.
+- E1.385 (react-frontend): K-533, corrija o A5 bloqueante do review (docs/reviews/112-k533-f11.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1667,3 +1671,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:06: K-545 (O22, primeiro toque) integrado na develop (MR !174, develop d9e82fae, lote verde); cartão em Pronto. Ordem de release: antes de promover à homolog, o K-485 publica a versão nova dos pacotes e o front a fixa.
 - 2026-11-22 08:08: E1.362 (volta do K-565) feita nos dois repositórios: informarRenderizada descarta a pendente quando a URL renderiza (Voltar preservado), contador zera (A2), teste do guarda de rota corrigido; vermelho antes do verde por cópia; back 399/399 e front 200 verdes. Commits pedidos (fila1575); depois, revalidação do review e do QA nos dois repositórios.
 - 2026-11-22 08:08: E1.373 (revalidação do QA da F3) aprovada em 20aa8d26 (outro repositório), 0 bugs: e2e 9 de 10 (o F5-U4b a 1280 px cai igual na base 84a4fcc: axe target-size no Tático, fora da F3, vira cartão com o EST-02), vitest 195/195, 2 mutantes de nomeComCodigo mortos; A3 e A4 recomendados viram cartão. F3 verde nos três portões: commit dos pareceres e MR pedidos (fila1576).
+- 2026-11-22 08:10: entrega conferida a8974a4806c44122bc17da23500355416d7a63e6
+- 2026-11-22 08:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-143.md 5f054723c46a32d2bfc5dbeacffe6908d9fa64bb401b4cd4c73017bd6e56b7c1
+- 2026-11-22 08:10: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-92.md e172153a8a902627b1cef80d8e68a6d04644e67132b8da8884a47f6546b1e9f0
+- 2026-11-22 08:10: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-28.md d35b5ee1d16a73151078ee6a591a023d4501518f2eb666378e4d724c2915be96
+- 2026-11-22 08:11: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-46.md 4841aed7084095c6010a20cc60efeee3eaa6b2b5fb61ae05fa0b5b59441752a8
+- 2026-11-22 08:11: E1.365 (revalidação do QA da F11) aprovada em 28d056d com A3 recomendado (1 de 16 rodadas do spec deu 3 de 5; não reproduziu). Com o review E1.364 reprovado pelo A5, volta única ao react-frontend (E1.385): focarSecao compartilhado, e2e do caso aberto no primeiro toque, causa do A3. F3: pareceres commitados (25419ec6), MR na janela. E1.380 (arquiteto, volta do desenho do K-234) feita: L2b novo com varredura e carga do toque (decisão técnica: a 19a pede igual ao Acelerato, nenhuma métrica muda), L2 e L3 seguros sozinhos (reconhecimento-sem-versao e releitura-pendente), vigente_de maior ou igual ao dia, A4 a A6; P-K234-1 agora afeta o L3. forge-check docs rodado pelo Jarvis, sem erro. Commits pedidos (fila1578). Portões do K-235 Lote 4 lançados: E1.382 review, E1.383 QA, E1.384 segurança; entrega conferida em a8974a48. K-569: a conferência acusou runbook e data-model fora do escopo; vai num brief do tech-lead com o A3 do desenho.
