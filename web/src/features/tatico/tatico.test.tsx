@@ -66,6 +66,12 @@ describe('T1 lead time por prioridade', () => {
     expect(within(tab).getByText(/Média \(P85 do total: 60 dias úteis\)/)).toBeInTheDocument()
     expect(within(tab).queryByText(/Crítica/)).not.toBeInTheDocument()
     expect(el).toHaveTextContent('Leia junto com Demanda × capacidade (T4)')
+    // K-444: único conteúdo do <p>: alvo de 44 px no toque, inline-flex para o min-height valer
+    expect(within(el).getByRole('link', { name: /Leia junto com Demanda/ })).toHaveClass(
+      'alvo',
+      'inline-flex',
+      'items-center',
+    )
     const faixa = within(el).getByTestId('sem-prioridade-T1')
     expect(faixa).toHaveTextContent('Sem prioridade (BusinessMap): 445 de 900 entregues (49%).')
     expect(faixa).toHaveTextContent('só não têm prioridade preenchida no BusinessMap')
@@ -292,6 +298,12 @@ describe('T4 demanda x capacidade', () => {
       'A fila cresce: chegam mais itens do que saem',
     )
     expect(el).not.toHaveTextContent(/semanas para zerar fila/i)
+    // K-444: único conteúdo do <p>: alvo de 44 px no toque, inline-flex para o min-height valer
+    expect(within(el).getByRole('link', { name: 'Veja o lead time (T1)' })).toHaveClass(
+      'alvo',
+      'inline-flex',
+      'items-center',
+    )
     const faixa = within(el).getByTestId('sem-prioridade-T4')
     expect(faixa).toHaveTextContent(
       'Sem prioridade (BusinessMap): nenhum cartão sem prioridade neste recorte.',

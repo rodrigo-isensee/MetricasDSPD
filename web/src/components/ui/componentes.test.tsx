@@ -724,6 +724,15 @@ describe('AvisoCriterio', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('Mudança de critério em 01/06/2026: Novo critério')).toBeInTheDocument()
   })
+
+  it('K-444: "Ver mudanças de critério" é link sozinho, com alvo de toque', () => {
+    render(
+      <MemoryRouter>
+        <AvisoCriterio marcacoes={[{ id: 'm1', data: '2026-06-01', descricao: 'Novo critério' }]} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: 'Ver mudanças de critério' })).toHaveClass('alvo')
+  })
 })
 
 describe('detalhes dos componentes de base', () => {

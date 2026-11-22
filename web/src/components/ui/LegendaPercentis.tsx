@@ -29,7 +29,10 @@ export function LegendaPercentis({
       <p className="mt-1 text-xs">
         {janela.unidade === 'meses' ? 'Últimos' : 'Últimas'} {textoJanela(janela)} · só itens
         entregues · mínimo de {MINIMO_AMOSTRA} itens ·{' '}
-        <Link to={'/ajuda#percentis'} className="alvo text-acento underline">
+        <Link
+          to={'/ajuda#percentis'}
+          className="alvo inline-flex items-center text-acento underline"
+        >
           O que é percentil?
         </Link>
       </p>

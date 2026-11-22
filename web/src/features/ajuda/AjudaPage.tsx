@@ -22,7 +22,7 @@ const INDICE: readonly { id: string; rotulo: string }[] = [
 
 function Ancora({ id, children }: { id: string; children: string }) {
   return (
-    <Link to={`#termo-${id}`} className="text-acento underline">
+    <Link to={`#termo-${id}`} data-link-em-frase className="text-acento underline">
       {children}
     </Link>
   )

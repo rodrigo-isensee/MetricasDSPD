@@ -133,6 +133,12 @@ describe('063: aviso de registro de horas incompleto', () => {
     await aba()
     const nota = within(screen.getByTestId('metrica-AP-KPIS')).getByTestId('nota-kpis-incompleto')
     expect(nota).toHaveTextContent(INCOMPLETO.notaKpis)
+    // K-444: o link vem depois de frase terminada em ponto: está sozinho e leva 44 px no toque
+    expect(within(nota).getByRole('link', { name: INCOMPLETO.irAoAviso })).toHaveClass(
+      'alvo',
+      'inline-flex',
+      'items-center',
+    )
     await u.click(within(nota).getByRole('link', { name: INCOMPLETO.irAoAviso }))
     expect(screen.getByTestId('aviso-registro-incompleto')).toHaveFocus()
     expect(screen.queryAllByTestId('nota-kpis-incompleto')).toHaveLength(1)

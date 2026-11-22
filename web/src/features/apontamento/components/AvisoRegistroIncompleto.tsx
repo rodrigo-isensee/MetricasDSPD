@@ -81,7 +81,7 @@ export function NotaKpisIncompleto() {
       {INCOMPLETO.notaKpis}{' '}
       <a
         href={`#${ID_AVISO_INCOMPLETO}`}
-        className="text-acento underline"
+        className="alvo inline-flex items-center text-acento underline"
         onClick={(e) => {
           e.preventDefault()
           const el = document.getElementById(ID_AVISO_INCOMPLETO)

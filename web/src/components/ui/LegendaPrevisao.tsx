@@ -13,7 +13,10 @@ export function LegendaPrevisao() {
       <p>{termo('previsao').curto}</p>
       <p className="mt-1 text-xs">
         Vale se o escopo não crescer ·{' '}
-        <Link to={ancoraTermo('monte-carlo')} className="alvo text-acento underline">
+        <Link
+          to={ancoraTermo('monte-carlo')}
+          className="alvo inline-flex items-center text-acento underline"
+        >
           O que é Monte Carlo?
         </Link>
       </p>

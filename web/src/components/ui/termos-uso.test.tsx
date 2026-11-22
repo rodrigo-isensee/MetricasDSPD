@@ -74,4 +74,17 @@ describe('termos nos componentes (E2.324)', () => {
     expect(screen.getByText(termo('monte-carlo').curto)).toBeInTheDocument()
     expect(screen.getByText(termo('previsao').curto)).toBeInTheDocument()
   })
+
+  it('K-444: "O que é Monte Carlo?" vem depois de um ponto médio, sozinho: alvo de toque e inline-flex', () => {
+    render(
+      <MemoryRouter>
+        <LegendaPrevisao />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: 'O que é Monte Carlo?' })).toHaveClass(
+      'alvo',
+      'inline-flex',
+      'items-center',
+    )
+  })
 })

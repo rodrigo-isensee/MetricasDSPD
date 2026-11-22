@@ -42,7 +42,7 @@ export function AvisoCriterio({
           </li>
         ))}
       </ul>
-      <Link to="/ajuda#criterios" className="text-acento underline">
+      <Link to="/ajuda#criterios" className="alvo text-acento underline">
         Ver mudanças de critério
       </Link>
     </div>

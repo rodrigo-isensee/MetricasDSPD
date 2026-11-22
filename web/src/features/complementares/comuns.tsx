@@ -29,7 +29,7 @@ export function LinkO15() {
   const nome = 'Onde os bugs são encontrados (O15)'
   if (p?.estaOculto('o15')) return <>{nome}</>
   return (
-    <a href="#o15" className="text-acento underline">
+    <a href="#o15" data-link-em-frase className="text-acento underline">
       {nome}
     </a>
   )

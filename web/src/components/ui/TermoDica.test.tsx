@@ -73,6 +73,15 @@ describe('LegendaPercentis', () => {
     expect(screen.getByText(/Últimas 12 semanas/)).toHaveTextContent(/mínimo de 20 itens/)
   })
 
+  it('K-444: "O que é percentil?" vem depois de um ponto médio, sozinho: alvo de toque e inline-flex', () => {
+    ver(['p50'])
+    expect(screen.getByRole('link', { name: 'O que é percentil?' })).toHaveClass(
+      'alvo',
+      'inline-flex',
+      'items-center',
+    )
+  })
+
   it('A2: a janela vem da prop do cartão', () => {
     render(
       <MemoryRouter>

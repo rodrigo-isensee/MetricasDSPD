@@ -7,7 +7,7 @@ export function PaginaNaoEncontrada() {
       <h1 tabIndex={-1} data-foco-rota className="text-2xl font-bold">
         Página não encontrada
       </h1>
-      <Link to="/" className="text-acento underline">
+      <Link to="/" className="alvo text-acento underline">
         Ir para a Visão geral
       </Link>
     </div>
