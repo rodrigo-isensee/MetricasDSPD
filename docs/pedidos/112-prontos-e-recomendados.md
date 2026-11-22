@@ -971,3 +971,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:40: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-11.md 4e54b8183498c5430386f0852f8d85cbdc1b6f67bbf11ce8d007fef5ed17d92d
 - 2026-11-21 23:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-54.md af9e873d3e9b5ef6e4fbce6ff0d9f005b7bb9594f773b77d328d0f68d4f95c0b
 - 2026-11-21 23:40: K-534 volta 3 commitada 3869405b; revalidações E1.199, E1.200 e E1.201 lançadas pelo delta 8bd3c6bc..3869405b.
+- 2026-11-21 23:42: E1.201 (qa-engineer): revalidação 3 do QA do K-534 aprovada, sem achados, head 3869405b; varredura 11/11, mutante do A1 agora morto.
