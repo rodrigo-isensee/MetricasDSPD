@@ -443,6 +443,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.372 (tech-lead): revalidação do review da F3.
 - E1.373 (qa-engineer): revalidação do QA da F3.
 - E1.374 (ux-designer): revalidação da UX da F3.
+- E1.375 (node-backend): K-569, a reconciliação do BusinessMap conta arquivados e descartados a partir da data de corte das métricas, 01/01/2025 (decisão 7a com o corte geral do dono), por uma constante única compartilhada com o corte; a contagem do lado da base fica simétrica à da ferramenta.
+- E1.376 (node-backend): K-234, o bm.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1643,3 +1645,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:54: E1.374 (UX da F3) revalidada: A1 a A3 resolvidos, sem piora; A4 parcial (meta digitada no texto e no catálogo), A5 e A6 baixos viram cartão. Sem Bash na rodada: o Jarvis rodou o forge-check docs na worktree.
 - 2026-11-22 07:54: E1.370 (arquiteto) desenho dos seguimentos do K-530 gravado (docs/architecture/112-k530-seguimentos.md): K-567 (excluído que reaparece: staging compara hash e marca; varredura devolve o card), K-568 (coluna fora_do_recorte com migração; texto do Como ler pelo ux-designer no front), K-569 (constante única de 01/01/2025 na reconciliação). Lotes em série no mesmo node-backend: L1 K-569, L2 K-567, L3a e L3b K-568, L3c espera o dono; T1 do UX em paralelo. Duas perguntas ao dono na fila depois da 27: P-K568-1 e P-K568-2. Sem Bash na rodada: o Jarvis rodou o forge-check docs (sem erro). Commit pedido (fila1567).
 - 2026-11-22 07:55: E1.364 (revalidação do review da F11) reprovada em 28d056d7 (outro repositório): A1 deixa de bloquear; A5 bloqueante novo, IndiceDeSecoes.tsx:44: com Mais métricas aberto, o primeiro toque no Ir para perde o foco para o h2 (o useFocoDeRota do shell roda depois), sonda S1 em e2e real prova; correção do autor com o focarSecao compartilhado (A2) e e2e do caso aberto no primeiro toque. A volta única sai quando o QA E1.365 chegar.
+- 2026-11-22 07:56: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-41.md e1d8897ac48c0b27a806194a253fc90a9f27837717f6dcdd0fa17eba46550b71
+- 2026-11-22 07:56: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-42.md 823745976dff7dc7e28a5f1191166824e0eb43902c1ff89b6d3cd30bdf92c6a7
+- 2026-11-22 07:57: E1.369 (arquiteto) desenho do K-234 atualizado (docs/analises/073-e9-desenho.md na worktree k234-desenho): 4 lotes em série (versão datada, hashes e reconhecimento, exigir versão, releitura); L2 a L4 sobem juntos à homolog; pergunta nova P-K234-1 (troca de coluna relê os cards antigos?) só para o L4, na fila depois da 27. Commit pedido (fila1568). Abertos E1.375 (node-backend, K-569 L1) e E1.376 (node-backend, K-234 Lote 1), em worktrees novas da develop 114bf82b.
