@@ -458,6 +458,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.388 (tech-lead): revalidação do review do K-565.
 - E1.389 (qa-engineer): revalidação do QA do K-565.
 - E1.390 (tech-lead): revalidação do review do desenho do K-234.
+- E1.391 (node-backend): K-235, QA A1 bloqueante (o comentário novo em server/src/modulos/referencia/dominio-acelerato.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1690,3 +1691,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:14: E1.383 (QA do K-235 Lote 4) reprovado em a8974a48: A1 bloqueante (comentário novo em dominio-acelerato.ts:62 cita BusinessMap e derruba a guarda de dominio-acelerato.qa.test.ts:14; reescrever sem afrouxar a guarda); 177 de 178; 6 de 8 mutantes mortos; A2 (max(40) inalcançável) e A3 (falta .pg com lerVersoes) recomendados. A volta única ao autor sai quando review e segurança chegarem.
 - 2026-11-22 08:14: E1.382 (review do K-235 Lote 4) reprovado em a8974a48 só pela documentação: A1 bloqueante, server.md:221 ainda diz que o ac:ref-sync grava sem marcar métrica; A2 recomendado, o teste do afeta do arquivo real percorre lista vazia sem afirmar. Código correto; 41 testes, 3 mutantes mortos. Volta única quando a segurança E1.384 chegar.
 - 2026-11-22 08:14: E1.389 (QA do K-565) parou sem rodar nada pela carga (9,5): só leitura feita (diff igual nos dois repositórios, testes novos, nenhum e2e cobre o Voltar com pendente). Relança quando a carga cair, com a mesma lista de passos.
+- 2026-11-22 08:15: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-43.md fd3a2ccf17c51d07d15feece37944e60ce11daf5c1391a82007f6749179a8f1a
+- 2026-11-22 08:15: E1.384 (segurança do K-235 Lote 4) aprovada em a8974a48, sem achado; o bug do QA é falso positivo da guarda, e a correção aceitável é só o comentário. Volta única ao node-backend (E1.391): QA A1, review A1 e A2. QA A2 e A3 viram cartão.
