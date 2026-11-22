@@ -500,6 +500,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.430 (node-backend): K-235, a coleta do Acelerato para só quando a lista natureza_prefixo (incidente ou requisição) muda sem passar pela sincronização oficial (ac.
 - E1.431 (node-backend): K-234, QA A1 bloqueante (o mutante que tira quadros_sha256 de CHAVES_COMPARADAS sobrevive; acrescente em server/tests/coleta-businessmap.
 - E1.432 (node-backend): K-548, QA A1 bloqueante (o mutante que lê a marca do objeto novo em vez do antigo sobrevive; no teste marca-ausente-para-true de tools/docs-contratos/src/fotografias.
+- E1.433 (node-backend): K-569, A7, a constante INICIO_DOS_DADOS volta a ser a string 2025-01-01 em packages/metricas/src/core/criterios.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1830,3 +1831,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:08: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-50.md 4138f00d9aee2f31ab1af3366db92b621b10c82058afc3f34827c65222423d18
 - 2026-11-22 09:08: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-51.md a9c6a3e62a7ab9d45c403529fe525c28ea0e1863c2a60b1a4ab8d36b9adf1c8e
 - 2026-11-22 09:08: E1.422 (review do K-234 L2) aprovado, sem bloqueante: a primeira coleta depois do deploy não recusa por falta de dominio_sha256 (chave sem base não é comparada), só por quadros fora de ordem; A1 (dublê ignora o WHERE; M7 e M9 sobrevivem) e A2 (o §4 do desenho contradiz o §3.2, vai ao arquiteto) recomendados. Volta única E1.431 ao node-backend (QA A1, review A1, QA A3). E1.426 (QA do K548-1) reprovado por dois buracos de teste provados por mutação (A1 marca do objeto antigo; A2 propagação de regras em eventos aninhados e em lista); volta única E1.432 só de testes e da frase do review A1.
+- 2026-11-22 09:08: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-52.md ed4375706f49739784422dd406c896d08801f420a0b7eeef341675ec6900111f
+- 2026-11-22 09:09: E1.428 (revalidação do QA do K-569 pela ADR) aprovada em fe6d48b9, 13 de 13 mutantes mortos; com o review reprovado (A6 a A8), volta única E1.433 ao node-backend: constante de novo como string, recorte_desde como data e os dois casos do oráculo da ADR.
