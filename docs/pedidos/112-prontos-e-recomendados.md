@@ -477,6 +477,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.407 (qa-engineer): revalidação do QA do K-569.
 - E1.408 (node-backend): K-234, hashes das listas que decidem a coleta (campo, colunas, valor_id) e de endereço e quadros, comparados no bm.
 - E1.409 (tech-lead): review da ADR 0037 do corte.
+- E1.410 (node-backend): K-548, S3 no classificador e na política.
+- E1.411 (security-engineer): K-548, parecer de segurança da S1 antes do K548-4.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1756,3 +1758,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:43: E1.406 (revalidação do review do K-569) aprovada em 2d8a461f: A1, A3 e A5 resolvidos; A2 vira cartão; A4 depende da ADR 0037. Mesmo verde, o K-569 não vai ao lote: a ADR 0037 pede a constante na biblioteca e a fronteira em 03:00 UTC; nova volta ao autor depois do QA E1.407, que está rodando na mesma worktree.
 - 2026-11-22 08:44: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-151.md ed16f0736530172d9c452f53aecc352e20194a05f137b8e0646b8f7b70c5beba
 - 2026-11-22 08:44: ADR 0037 commitada e enviada (6f0668ff). E1.409 (tech-lead) revisa a ADR.
+- 2026-11-22 08:48: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-46.md 479fca2c5fd22f0ca85759a8c550598ffef14b3465f6fc7589927e716415aca4
+- 2026-11-22 08:48: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-31.md ab4f5559656fcbd6da28855e290abdcf429c66b6358a5cadb05a68e5a09e56cf
+- 2026-11-22 08:49: dono, pelo assistente: "nao fique parado". E1.407 (revalidação do QA do K-569) aprovada em 2d8a461f, 14 de 15 mutantes mortos; M14 (JOIN) sobrevive, A3 recomendado junto do A2 (.pg com duas versões do mesmo card). Pareceres pedidos (fila1592); a volta pela ADR 0037 sai depois do review da ADR (E1.409). Abertos E1.410 (node-backend, K548-1: marca x-fechado e campo novo em objeto fechado incompatível) e E1.411 (security-engineer, K548-3: parecer da S1). O K548-2 espera o K548-1 (ordem de merge do documento).
