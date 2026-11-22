@@ -834,3 +834,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:10: portões lançados: E1.164 K-526.
 - 2026-11-21 22:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-71.md f97e5ed3b3623a2590af5716099a584e9facec992e8dc3481b4513d80c0b788c
 - 2026-11-21 22:14: E1.164 (tech-lead): review do K-526 aprovado, sem achados, head dc124c97; frase sobre b040fb7e conferida por git show. Merge pedido (fila1386). K-465 reprovado no lote do front por 1 ramo sem cobertura (6544/6545), arquivo pedido ao assistente (fila1385).
+- 2026-11-21 22:21: Lote L4 na develop do back (MR !144, develop a65efbe9): K-137 em Pronto; K-331, K-125 e K-301 em Bloqueado com a ação do dono (apagar branches antigas; permissão do test:pg e job de banco). Libera K-520 e K-521.
