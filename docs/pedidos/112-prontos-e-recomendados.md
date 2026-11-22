@@ -505,6 +505,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.435 (qa-engineer): revalidação do QA do K-234 Lote 2.
 - E1.436 (tech-lead): revalidação do review do K548-1.
 - E1.437 (qa-engineer): revalidação do QA do K548-1.
+- E1.438 (node-backend): K-234, a bm.
+- E1.439 (node-backend): K-548, S1 nos pacotes.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -559,6 +561,7 @@ PERGUNTA AO DONO (2026-11-22 09:15): "PERGUNTA AO DONO (P-K234-1, campo que já 
 DECISÃO DO DONO (2026-11-22 09:16): P-K234-1 (31a): campo que já estava no mapa e passa a alimentar outra coluna relê os cards antigos, só com GET, como campo novo para a coluna nova; vale no L3 e no L4 do K-234 → "A" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 09:17): C0 na homologação: o dono roda a conferência no ambiente dele, mais tarde, com o roteiro docs/qa/112-corte-c0-roteiro.md e só leitura; a carga do passado (C1) segue esperando o resultado → "Eu rodo mais tarde" · atributos: confere=seguro; forge=0.47.14
 ORDEM DO DONO (2026-11-22 09:18): relançar os cinco trabalhos parados com os mesmos briefs selados: volta do K-569 continuando das edições feitas, revalidações do K-234 L2 e do K548-1 → "Pode retomar" · cartão: E1.433
+ORDEM DO DONO (2026-11-22 09:18): tocar até o fim tudo o que não depende do dono, no teto do time: lotes restantes do K-234 (L2b, L3, L4), do K-548 (K548-4 a K548-7), seguimentos do K-530 (K-567, K-568), corte (C4 a C8 depois da carga), K-562, cartões recomendados → "Acabe tudo que não depende de mim" · cartão: E1.433
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1859,3 +1862,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-104.md e89e46e841555ab5c0bb96a7344965f3ccca5ea5d53adf2c041f1edeb911bfde
 - 2026-11-22 09:14: C0: o assistente só roda com o acesso do migrador depois de confirmar com o dono no chat dele (a decisão chegou pelo Jarvis); nada rodou. Voltas enviadas: K-234 L2 (913c8bc3) e K548-1 (4ec21cb3), entregas conferidas; revalidações E1.434 e E1.435 (K-234 L2), E1.436 e E1.437 (K548-1). E1.433 (K-569 pelo texto da ADR) com as edições feitas e os testes esperando a carga (15). K548-2 feito (E1.429): 9 fotografias de respostas, 4 testes, 123 passando, 100%; commit pedido (fila1609).
 - 2026-11-22 09:16: foram parados pelo dono ou pelo app, sem resultado: E1.433 (volta do K-569 pelo texto da ADR, edições feitas e testes não rodados), E1.434 e E1.435 (revalidações do K-234 L2), E1.436 e E1.437 (revalidações do K548-1). Não são relançados sem pedido do dono. C0: o assistente não consegue abrir a configuração com a credencial, e ela aponta para o banco local, não para a homologação; dois caminhos levados ao dono (rodar ele mesmo ou dizer como a homologação é alcançada).
+- 2026-11-22 09:19: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-53.md 10b6b330740c991746689cc0e221d2ec00881bbb6138a540ba9469657ad3597b
+- 2026-11-22 09:19: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-54.md 221d56346a33371e8f048d22c41e66add32ad6a19bc697cd8e6ffce16c3dd35b
+- 2026-11-22 09:19: abertos E1.438 (K-234 L2b, sobre a branch do Lote 2; inclui quadros_sha256 na forma nova na varredura) e E1.439 (K548-4, forma de leitura derivada, com os requisitos R1 a R6 da segurança). Ainda dependentes de integração anterior: K-567 e K-568 (mesmos arquivos do K-569), C4 (constante do K-569), K548-5 (depois do K-485 e do K548-4), K-562 (depois do K-515). O K-563 tem pergunta ao dono registrada na especificação da UX (O17, opções 1 a 3): vai à fila de perguntas.
