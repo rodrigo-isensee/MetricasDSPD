@@ -107,7 +107,7 @@ describe('063: aviso de registro de horas incompleto', () => {
     expect(lista).toHaveTextContent('9100000001 · Card de teste incompleto')
     expect(lista).toHaveTextContent('Sem iniciativa (Fora dos quadros coletados)')
     expect(lista.textContent).not.toMatch(/\d+\s*h\b|Pessoa/)
-    expect(botao.className).toMatch(/min-h-11/)
+    expect(botao.className).toMatch(/\balvo\b/)
   })
 
   it('CA-3/CA-4: selo no projeto com dica por foco, Esc fecha, e coluna Observação na tabela', async () => {
