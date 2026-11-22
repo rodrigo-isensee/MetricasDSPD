@@ -527,6 +527,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.457 (security-engineer): segurança do K-234 Lote 2b.
 - E1.458 (node-backend): K-234, o reconhecimento de lista mudada passa a exigir versão (lista-sobrescrita sem vigência nova, reconhecimento-sem-versao sem a versão datada do Lote 1), abrindo o que o Lote 2 deixou fechado; campo novo detectado por vigente_de maior ou igual ao dia do último sucesso e sem vigência no dia anterior recusa com releitura-pendente até o Lote 4.
 - E1.459 (qa-engineer): K-548, prepare em paralelo o roteiro de QA da S3 e da S1.
+- E1.460 (node-backend): K-234, review A1 bloqueante (alargue TAREFAS_DA_BASE em server/src/modulos/businessmap/controle-coleta.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1935,3 +1936,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:54: E1.459 (K548-7) roteiro escrito (docs/qa/112-k548-7-roteiro.md): CT-01 a CT-51, MU-01 a MU-22, CV-01 a CV-05, regras de execução; tipo roteiro, sem parecer. Commit e MR pedidos (fila1619).
 - 2026-11-22 09:55: E1.457 (segurança do K-234 L2b) aprovada em a6d58bce, sem achado: varredura e toque comparam antes de qualquer GET e da marcação de excluído; recusa sem hash novo nem valor; 61/61. Nota: com host ou quadros mudados, varredura e toque param até um bm:coleta reconhecido. Faltam review E1.455 e QA E1.456.
 - 2026-11-22 09:57: E1.455 (review do K-234 L2b) reprovado em a6d58bce: A1 (TAREFAS_DA_BASE não foi alargada como manda o desenho §3.5, e falta o .pg da varredura; sem coleta_incremental de sucesso, varredura e toque com host ou quadros trocados seguem) e A2 (data-model §6 linha 349 desatualizado) bloqueantes; A3 (entidade da falha deve ser coleta), A4 (mensagem diz como reconhecer) e A5 (M6, guarda hash undefined sem teste) recomendados. Volta única ao autor quando o QA E1.456 chegar; o A2 de documentação vai ao arquiteto na mesma rodada.
+- 2026-11-22 09:58: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-58.md cff76a436ddfdc83e9ecf5e08b40dde05ec7f41f0d511ac95fcb4af1cd3c6c93
+- 2026-11-22 09:58: E1.456 (QA do K-234 L2b) reprovado em a6d58bce: 104 testes; 15 de 21 mutantes mortos; A1 (registrarFalha sem teste) e A2 (guarda hash undefined sem teste, não equivalente) bloqueantes; A3 (vetor literal de quadros_sha256) recomendado. Volta única E1.460 ao node-backend com os bloqueantes do review e do QA e os recomendados baratos, incluindo o data-model §6.
