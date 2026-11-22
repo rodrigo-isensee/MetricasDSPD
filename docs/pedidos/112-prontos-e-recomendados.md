@@ -209,6 +209,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.151 (react-frontend): lote do front K-516, K-458 e a parte do front do K-518 (preferências e marcadores).
 - E1.152 (devops-engineer): K-472, o test:trava num job leve da CI.
 - E1.153 (software-architect): K-519, a linha 157 do plano 110 sobre o fato_vinculo.
+- E1.154 (software-architect): conflito do K-519 com o K-507 na linha 157 do plano 110.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -783,3 +784,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:16: E1.153 (K-519) feita sem commit: linha 157 do plano 110 diz que o fato_vinculo fica fora do grant com DELETE (grants.ts:114) e recebe só SELECT, INSERT e UPDATE (grants.ts:116). ERRO-JARVIS: a mesma linha 157 muda no K-507 (na fila); o K-519 espera o K-507 entrar e recebe o merge da develop por cima antes do lote (fila1360). Melhoria vista do arquiteto: citar só número de linha envelhece a cada mudança do código; vale citar o nome da constante junto.
 - 2026-11-21 21:17: K-507 e K-509 mesclados na develop do back (MR !139, develop fece0281); cartões em Pronto. O K-519 já pode receber o merge da develop por cima (fila1360).
 - 2026-11-21 21:18: E1.150 triagem aplicada no quadro (docs/kanban/112-triagem-meta-segunda.md): 79 cartões; 10 fechados com prova (classe C mais as duas sugestões à fábrica K-506 e K-239), 16 novos em Bloqueado com a ação de quem (classe B; 5 já estavam), 46 do time (12 na fila, 34 a fazer em ondas). E1.152 (K-472): job test-trava pronto e parecer de devops; o cartão vai para Bloqueado com o pedido ao DevOps da Unifique. Commit local do job e do parecer pedido (fila1361). K-519: conflito na linha 157 depois do K-507; o arquiteto resolve.
+- 2026-11-21 21:19: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-15.md 6486411972260dc6f4e7fd8742fa88d6f813fba5fc606f7a8db3cbe02cb3ed04

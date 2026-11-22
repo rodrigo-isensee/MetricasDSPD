@@ -197,6 +197,7 @@
 - E4.92 (qa-engineer): delta do QA dos gráficos com muitas categorias.
 - E4.93 (react-frontend): resolver o conflito do Barras.tsx entre os gráficos com muitas categorias e o K-496.
 - E4.94 (tech-lead): delta do review da resolução do conflito.
+- E4.95 (react-frontend): K-465 no front, recomendados dos gráficos com muitas categorias, com A7 e A8 do review E4.91.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -698,3 +699,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 20:44: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-49.md 825721eab2ba0cfe160aac93409d1f70e077626b66c8a9803a1dac1c6da19f02
 - 2026-11-21 20:50: E4.94 delta do review da junção dos gráficos com o K-496 aprovado em 8745a98 (outro repositório) (só o Barras.tsx nos dois lados; corteDoRotulo vira o máximo do RotuloEixo; 503 verdes; mutante sem o corte morto em cópia; size e gate ok). Lote do front de novo pedido (fila1352).
 - 2026-11-21 21:16: Gráficos com muitas categorias (10 maiores + Outros, categoria fixa) mesclados na develop do front (MR !94, merge commit; pronto com o gate de tamanho dividido e e2e complementares 32 verdes). A decisão Q-19 = A está aplicada. Libera o K-465 (com A7 e A8 do review E4.91): worktree pedida (fila1359).
+- 2026-11-21 21:19: E4.95 (K-465) lançada na worktree front-k465b (base 3073f704 (outro repositório), com os gráficos e o K-496).
+- 2026-11-21 21:19: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-42.md 001a071e66c56ccd446da269922759b574bb9e3158e3a9367d71b9fe04772aa2
