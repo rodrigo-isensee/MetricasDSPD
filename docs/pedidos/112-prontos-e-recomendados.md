@@ -1074,3 +1074,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 01:52: K-460 na develop do back (MR !156, develop 77165e2f): pronto verde. Libera K-513, K-485 e K-464. Lote do back do K-534 começou (load 0,24).
 - 2026-11-22 01:52: Retrospectiva parcial da madrugada gravada em docs/retros/112-parcial-22-11-madrugada.md (E1.225). ERRO-JARVIS corrigido: o script do histórico datava as linhas depois da meia-noite como 21/11; as linhas de 00:00 a 01:52 foram corrigidas para 22/11.
 - 2026-11-22 01:52: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-28.md b335a396a647cc858056b2ae299df19165f9cf2df345da411c2606f1686b8b60
+- 2026-11-22 01:53: E1.226 (K-513) feita no código sem commit: semSistemaAC movida para acelerato/comum.ts, s12.ts e o17.ts importam de ./comum; sem node_modules na worktree, então typecheck, lint, testes e cobertura ficam com o assistente no commit (fila1466).
