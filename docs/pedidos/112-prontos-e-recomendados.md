@@ -593,6 +593,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.523 (qa-engineer): QA do K-576.
 - E1.524 (node-backend): K-577, leve a parte de e2e/scripts/verificar-fronteiras.
 - E1.525 (node-backend): K-577, a API em DSPD_MODO_MOCK (scripts/com-api-mock.
+- E1.526 (tech-lead): review da correção do IF-D5 no front.
+- E1.527 (qa-engineer): QA da correção do IF-D5 no front.
+- E1.528 (ux-designer): revisão de UX da correção do IF-D5.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2161,3 +2164,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:46: E1.525 (K-577 L3) parada sem mudança: carga 7,29, worktree sem node_modules, e o oráculo pede Postgres de teste e a API em modo mock; o lote tende a passar de 150 linhas (500 do O17 no modo mock, /referencia completa, sem-dado-real); corte proposto L3a (3 specs só trocam a URL) e L3b (o17-sistema-qa e sem-zero-ajuste, stub sai aqui). ERRO-JARVIS: o PQ-1 do brief apontava o stub que o lote remove. O L3 volta com a carga abaixo de 4, com o corte L3a e L3b e o PQ-1 num arquivo que fica.
 - 2026-11-22 11:48: E1.524 (K-577 L1) feita: tools/fronteiras/verificar-fronteiras.mjs (BM x AC em metricas e mock e globais proibidos) e hash-base-mock.mjs movido; e2e/scripts/verificar-fronteiras.mjs só com painel não calcula até o L7; gate.mjs com 4 etapas; ci.yml com passo novo na rapida; mutante de import BM em AC sai rc 1. Faltou rodar o hash-base e o prettier (sem node_modules e rede): o assistente roda antes do commit (fila1653). Portões depois: review, QA e devops (CI muda).
 - 2026-11-22 11:49: E1.519 (IF-D5) feita na worktree front-if-d5 (outro repositório): causa confirmada na pergunta do O26 (catalogo-metricas.ts:501); nova: Quantas vezes a demanda troca de mãos até ser entregue?; IF-D5 1 de 1 e catálogo da F6b 6 de 6. Commit, push e carimbo pedidos (fila1654); portões review, QA e UX depois. Mesma ideia em outros textos e na especificação de UX: cartão K-583.
+- 2026-11-22 11:49: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-183.md 191150b89cc533cefea7dec77eea23cb491c587ac4f388e5a3430cc0b54f3182
+- 2026-11-22 11:50: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-128.md 92bdcfa15ddcae1d4f3144dc5d649371b992f87d8b0b25b5b2466d627d132a77
+- 2026-11-22 11:50: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-39.md 4110037f7c6b4c8207ca53c837f73215e3e330b04d5087115f660b9e03f892ca
+- 2026-11-22 11:50: correção do IF-D5 commitada no front (72a97472, outro repositório, f1654) e carimbo no back (51756abd, fila1654); portões E1.526 review, E1.527 QA e E1.528 UX lançados.
