@@ -265,6 +265,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.207 (qa-engineer): QA do K-444.
 - E1.208 (react-frontend): K-537, selo Atualizando na linha do título sem salto do cabeçalho (especificação do K-536).
 - E1.209 (devops-engineer): K-534, lint do stub sem-env.mjs no pronto da integração.
+- E1.210 (ux-designer): revisão de UX do K-444.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1002,3 +1003,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 00:21: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-14.md ab5f748d7dd934abd3abe43ca4a4d0b2875c9a4afc20c9cefb65ecdaec72867b
 - 2026-11-21 00:21: Lote do back do K-534 reprovado só no lint do server: server/tests/fixtures/sem-env.mjs:2 'process' is not defined (no-undef). Volta de CI E1.209 ao devops-engineer (brief devops-engineer-14).
 - 2026-11-21 00:22: E1.209 (K-534) feita sem commit: sem-env.mjs importa process de node:process (o eslint do server tem noInlineConfig); lint do server sem erro; varredura 11/11. Commit pedido (fila1434); depois review do delta.
+- 2026-11-21 00:23: portões lançados: E1.210 K-444.
+- 2026-11-22 00:23: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-18.md d356222e25e8e44245974adc47a8738089ffb21849e406e7c40873e3408e4b21
+- 2026-11-21 00:23: E1.207 (qa-engineer): QA do K-444 aprovado, sem defeito; e2e 12/12; axe zero violações; 8 mutantes mortos; a 1280 px os links sozinhos sobem a 24 px e as páginas crescem 4 a 12 px (piso do .alvo, MOB-CA-2): muda a interface, então entra a revisão de UX E1.210. A1 recomendado (e2e mede 44 px só em /ajuda) e o link Pular para o conteúdo vão ao parecer da UX e depois a cartão.
