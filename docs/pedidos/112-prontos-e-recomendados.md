@@ -789,3 +789,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:20: E1.154 conflito do K-519 resolvido (linha 157 com o grant sem DELETE do fato_vinculo e o paraApi em grants.ts:133). Fechar o merge e enviar (fila1362); review a seguir.
 - 2026-11-21 21:21: portões lançados: E1.155 K-519.
 - 2026-11-21 21:21: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-66.md 7d60db0abad36a81fb5da100ec314588701f182a0c28c01ee764aa7c6cca47a7
+- 2026-11-21 21:24: E1.155 review do K-519 aprovado em 6a9dd68b (uma linha; números de grants.ts conferidos); A1 recomendado (o UPDATE do projetor regrava mais colunas que removido_em) somado ao K-511, que mexe nos planos. Lote pedido (fila1363). O forge-check acusa agora a branch forge/upgrade-0.47.13 pronta: o envio é do dono.
