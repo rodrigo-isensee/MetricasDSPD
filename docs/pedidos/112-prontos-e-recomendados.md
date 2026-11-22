@@ -218,6 +218,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.160 (software-architect): K-522, outras citações de calendario.ts nos planos do K-511.
 - E1.161 (tech-lead): review do K-511 e K-522.
 - E1.162 (tech-lead): review do lote L5 (K-127, K-207, K-087, K-074, K-182).
+- E1.163 (software-architect): K-526, dois detalhes de texto nos planos do calendário.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -826,3 +827,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:59: Homolog do back aa973827 (MR !142) leva 22 merges da develop até 980d2fdf, com a migração 0047 e os grants novos; o deploy não migra: K-527 em Bloqueado (o dono leva ao DBA deploy/sql/0047_bm_fato_vinculo_indice_redundante.sql e deploy/sql/9000_grants.sql).
 - 2026-11-21 22:03: E1.162 (tech-lead): review do lote L5 aprovado, sem bloqueante, head dbb228c7; ADR 0021 vigente se sustenta (mediana 0 ms porque o teste só conta tarefa acima de 50 ms; p85 54 a 76 ms; sem Worker 213 a 287 ms); K-074 conferido no git log do front: faltam F1b, F3, F4, F6b, F14, F9/K-444, F11 e F12. A1 a A5 recomendados viram K-528. DECISÃO DO TIME (quadro, P-112-L5-2): o K-182 fecha como guarda-chuva e o resto segue em cartões próprios. P-112-L5-1 (exceção de SLA) fica para depois do spike K-529, que não depende dela. Merge pedido (fila1382); cartões fecham no merge.
 - 2026-11-21 22:05: K-511 e K-522 na develop do back (MR !143, develop 1adc806b). Lote do back do K-508 começou.
+- 2026-11-21 22:07: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-20.md e4d399c3850ff0715694a0ce2a838f40cb5c01a29ac1c68443088f01cd554fd6
+- 2026-11-21 22:07: E1.163 (K-526, arquiteto) lançada na worktree k526-calendario (base 1adc806b); brief software-architect-20.
