@@ -899,3 +899,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:03: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-49.md 1a9036b15c12f3fcb74641914dd200b4713b1ad93d5009f1208f47c0153c597c
 - 2026-11-21 23:03: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-16.md 3f74b3f1d924733d565d83c9736012ecade4bfb2b4871292eb9c24e2f22b60e4
 - 2026-11-21 23:04: E1.179 (qa-engineer): QA do K-534 aprovado, sem bugs, head eac9aced; harness com .env falso: 0 vazamentos no head, 14 e 10 na base; 3 mutantes acusados. Melhoria: o comportamento não tem teste versionado (o forge-check pede teste ou justificativa na classe C, T1); decisão do time, não do dono: entra na volta única do autor depois do review e da segurança, como teste de shell no estilo do test:trava.
+- 2026-11-21 23:04: K-528 na develop do back (MR !149, develop 67fad65d).
