@@ -266,6 +266,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.208 (react-frontend): K-537, selo Atualizando na linha do título sem salto do cabeçalho (especificação do K-536).
 - E1.209 (devops-engineer): K-534, lint do stub sem-env.mjs no pronto da integração.
 - E1.210 (ux-designer): revisão de UX do K-444.
+- E1.211 (tech-lead): review do K-534 (delta do lint).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1006,3 +1007,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:23: portões lançados: E1.210 K-444.
 - 2026-11-22 00:23: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-18.md d356222e25e8e44245974adc47a8738089ffb21849e406e7c40873e3408e4b21
 - 2026-11-21 00:23: E1.207 (qa-engineer): QA do K-444 aprovado, sem defeito; e2e 12/12; axe zero violações; 8 mutantes mortos; a 1280 px os links sozinhos sobem a 24 px e as páginas crescem 4 a 12 px (piso do .alvo, MOB-CA-2): muda a interface, então entra a revisão de UX E1.210. A1 recomendado (e2e mede 44 px só em /ajuda) e o link Pular para o conteúdo vão ao parecer da UX e depois a cartão.
+- 2026-11-21 00:24: portões lançados: E1.211 K-534 (delta do lint).
+- 2026-11-22 00:24: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-85.md 375260dee23833fe540ae2f164960195d9d028c25c6874ec94ed27ae5253a9ba
