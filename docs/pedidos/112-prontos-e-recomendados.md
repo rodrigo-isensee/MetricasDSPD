@@ -417,6 +417,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.346 (node-backend): K-235, versão de critério para SQL, colunas e campos do Acelerato, registrada no deploy (P-E10-3 A do dono).
 - E1.347 (security-engineer): revalidação de segurança dos roteiros C0 e C1 do corte.
 - E1.348 (node-backend): K-235, o dono decidiu 26a.
+- E1.349 (qa-engineer): roteiros C0 e C1 do corte, volta da segurança (A6, A7, A8, A9).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1551,3 +1552,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:04: lote do back começou com o K-551 (fila1519). K-549 F0 mesclado na develop (MR !170, develop 8ea5a15a). E1.346 (node-backend, K-235 Lote 3) parou na linha de base, como o brief manda: nenhuma entrada de CRITERIOS_ACELERATO corresponde aos hashes de hoje, porque o D1a (38f61bc2, 12/11, nomes dos campos de etapa F3 e retirada de "Qual suporte foi acionado?") mudou os campos sem entrada nem versão. Vira pergunta ao dono (P-112-K235-4), na fila depois da P-112-HOMOLOG-USUARIO; sem código até a resposta. Texto sugerido da linha do roteiro de deploy guardado para o tech-lead.
 - 2026-11-22 07:05: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-24.md 5e2d69d0c773c5698d7e6023174fc92b3fc25ecc8b9506b74e5ba0ad930b6296
 - 2026-11-22 07:07: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-38.md fa73d0436c38fcb35a22ccc7d802408a6f4286cba8e93dd88e1b811f3c9fb462
+- 2026-11-22 07:11: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-86.md e5cc627692f1ecf45bc5184ab602cc5b98a984ca7fc39e15d0eb9b0e291f743b
+- 2026-11-22 07:10: E1.347 (segurança, revalidação dos roteiros C0 e C1) reprovado no head e3652a67: bloqueantes A6 (a C1 não fixa o papel de leitura; o backup com PGUSER vazio cai no migrador) e A7 (falta proibir abrir ou imprimir .pgpass, ambiente e credenciais; prompt do psql e docker exec sem -U); recomendados A8 e A9. A1 a A5 da rodada anterior fechados. Parecer regravado sem commit. Volta única ao qa-engineer (E1.349).
