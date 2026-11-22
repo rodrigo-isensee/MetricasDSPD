@@ -596,6 +596,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.526 (tech-lead): review da correção do IF-D5 no front.
 - E1.527 (qa-engineer): QA da correção do IF-D5 no front.
 - E1.528 (ux-designer): revisão de UX da correção do IF-D5.
+- E1.529 (node-backend): K-577, o prettier --check acusou YAML inválido em.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2169,3 +2170,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:50: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-39.md 4110037f7c6b4c8207ca53c837f73215e3e330b04d5087115f660b9e03f892ca
 - 2026-11-22 11:50: correção do IF-D5 commitada no front (72a97472, outro repositório, f1654) e carimbo no back (51756abd, fila1654); portões E1.526 review, E1.527 QA e E1.528 UX lançados.
 - 2026-11-22 11:50: E1.528 (UX da correção do IF-D5) aprovada por leitura: o sujeito é a demanda, sentido do CA-38 mantido. A sugestão dela para notas.ts:274 ainda usa responsável: anotada no K-583 como inválida pela regra. Faltam review E1.526 e QA E1.527.
+- 2026-11-22 11:51: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-69.md b40522524a311f3b67c7cb3563bab440ed48a6bf70f9dff07aad70d38a616b43
+- 2026-11-22 11:51: K-577 L1 sem commit (fila1653): scripts rc 0, mas o prettier achou YAML inválido em ci.yml:193 (name do gate com dois-pontos); volta E1.529 ao node-backend.
