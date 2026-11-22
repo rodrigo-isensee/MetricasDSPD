@@ -340,6 +340,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.269 (security-engineer): segurança do K-551 (revalidação).
 - E1.270 (tech-lead): review do K-544 (revalidação).
 - E1.271 (qa-engineer): QA do K-544 (revalidação).
+- E1.272 (node-backend): K-552, limites restantes da varredura de leitores do .env.
+- E1.273 (react-frontend): K-515, motivo de sem dado real em linguagem do usuário em todos os lugares.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1236,3 +1238,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:18: K-551 commitado a581b941 (pareceres) e e06c1e55 (volta), K-544 fc368085 (pareceres) e 9c3f84a1 (volta), locais (fila1500, fila1501). parecer delta: K-551 review, QA e segurança e K-544 review e QA com revalida: sim; etapas E1.267 a E1.271 registradas. O selo recusa: o head só existe na worktree e o push espera o GitDev; as revalidações saem quando o push sair.
 - 2026-11-22 04:18: E1.264 (tech-lead): review do K-543 aprovado, 2af66ceb (outro repositório), sem bloqueante; pendências do autor fechadas (tsc do e2e rc 0, e2e 14/14 após prettier, vitest 12/12; as 4 falhas do mutante 1 são o mesmo Link em 4 níveis). M1 e M2 mortos, M3 vivo: A1 recomendado vira K-561. Classe T: portões verdes; parecer e fila do front pedidos (fila1502). Melhoria vista: hook R-CONFORMIDADE toma rm -rf de pasta temporária ao lado de git archive como .git; soma ao K-558.
 - 2026-11-22 04:18: K-543 parecer commitado ef78f7fe (outro repositório, local), na fila do front depois do K-537 (fila1502); K-551 e K-544 sobem com o GitDev.
+- 2026-11-22 04:22: dono, pelo assistente: "nao fique parado. Continue a fila de trabalho agora." Com o GitDev fora, abro o que não depende dele: K-552 (E1.272, node-backend; dependência K-541 já em Pronto) e K-515 (E1.273, react-frontend), worktrees k552-varredura-env e k515-motivo-comum a partir de origin/develop 9084c835, sem rastreio (o .git/config.lock de 19/11 impede gravar o upstream). K-540 conferido na develop (varredura-env.ts: fora de linha de import e imports do próprio teste): entrou na volta 3 do K-534 e sai do quadro para Pronto.
+- 2026-11-22 04:22: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-35.md 7991e2e79281baacb0f05b695d44fd6fb0058e998d14d0a280388811de049703
+- 2026-11-22 04:22: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-35.md d9b844c0b5742192a1d4b4f4d07f047c3e2426b58f321d8d2bc7c69dd43639df
