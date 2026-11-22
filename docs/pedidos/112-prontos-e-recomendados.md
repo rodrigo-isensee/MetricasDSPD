@@ -427,6 +427,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.356 (security-engineer): segurança do Lote 3 do K-235.
 - E1.357 (node-backend): K-235, segurança A1 (controle.
 - E1.358 (tech-lead): K-235, a conferência da entrega acusou docs/engineering/fluxo-homologacao.
+- E1.359 (tech-lead): revalidação do review do Lote 3 do K-235.
+- E1.360 (qa-engineer): revalidação do QA do Lote 3 do K-235.
+- E1.361 (security-engineer): revalidação de segurança do Lote 3 do K-235.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1594,3 +1597,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:40: E1.357 (volta do K-235 Lote 3) feita: findLast com teste, mensagem com os dois remédios, teste da isenção, sem toHaveLength(1), teste de SQL alterado pela mesma conferência, duplo confere a referência; 81 testes, eslint e tsc limpos; mutantes findLast e isenção morrem. Commit pedido (fila1563). Cartões K-570 (review A2) e K-571 (review A5).
 - 2026-11-22 07:39: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-136.md 81938dc1b3528895d0e900826628644011ba7103e4f76142342412c4fa020edd
 - 2026-11-22 07:41: volta do K-235 Lote 3 enviada (ff2259e9). Conferência da entrega acusou docs/engineering/fluxo-homologacao.md fora do escopo (o brief do review E1.354 pediu a linha só no texto; erro do Jarvis). E1.358 (tech-lead) confere que é só a linha. Os três pareceres pedem revalidação (parecer delta: revalida sim).
+- 2026-11-22 07:40: entrega conferida ff2259e90f698749a9be5a2724d528af86504a07
+- 2026-11-22 07:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-137.md 7b62c5fe0903f272b6946e76c84dd5935370d69d4f9bc164d86ef46030c7db09
+- 2026-11-22 07:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-88.md ef2d455881a5605c093e2e300dc98d41e779d4f1683f40e9fa7729d9de78238b
+- 2026-11-22 07:40: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-27.md 3c85e6254574b676cded44aedc8c0ff406a73ec4165edc6c7b92986314857868
+- 2026-11-22 07:43: E1.358 (tech-lead): a mudança em fluxo-homologacao.md é a linha do deploy (certa, cita a 26a e 2026-11-12) mais reformatação do prettier (14 trechos, texto igual ignorando espaços). Decisão técnica do Jarvis: aceita a forma, sem reverter. Entrega conferida em ff2259e9. Revalidações no mesmo head: E1.359 review, E1.360 QA, E1.361 segurança.
