@@ -994,3 +994,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 00:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-55.md 56dabc26868aa22a2a95e23603f7f2fb55a6da0161c240dcc555a7fb05d9cb6f
 - 2026-11-21 00:13: K-444 commitado e031c2bd (outro repositório), classe N; portões E1.206 (review) e E1.207 (QA) lançados.
 - 2026-11-21 00:16: E1.204 (K-338): o react-frontend achou o K-338 já entregue no front (9469af3, PR #439, com testes D1, D2, D3); cartão fechado com a prova, sem mudança. ERRO-JARVIS: a triagem marcou o cartão como destravado sem conferir o front; abri a delegação sem procurar o código. Worktree front-k338 a remover.
+- 2026-11-21 00:17: Lote do front K-516/K-458/K-518 na develop do front (MR !97, develop 5ad11aae): pronto e e2e verdes. Libera K-537 e K-539. Lote do back do K-534 começou.
