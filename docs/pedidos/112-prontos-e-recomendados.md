@@ -243,6 +243,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.185 (tech-lead): review do K-534 (revalidação).
 - E1.186 (security-engineer): revisão de segurança do K-534 (revalidação).
 - E1.187 (qa-engineer): QA do K-534 (revalidação).
+- E1.188 (devops-engineer): volta 2 do K-534, último leitor do .env no ref-sync-tudo e teste que varre os filhos dos *.pg.test.ts.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -925,3 +926,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:18: K-534 volta enviada 5e038f5e; revalidações E1.185 (review), E1.186 (segurança) e E1.187 (QA) lançadas pelo delta eac9aced..5e038f5e.
 - 2026-11-21 23:19: E1.187 (qa-engineer): revalidação do QA do K-534 aprovada, head 5e038f5e; test-pg.test.sh cobre os dois casos; M1 a M3 mortos (3, 8 e 2 falhas). Faltam review E1.185 e segurança E1.186.
 - 2026-11-21 23:20: E1.185 (tech-lead): revalidação do review do K-534 reprovada, volta 2 de 3: stub do coleta-bm-sinal e teste novo corretos (7 falhas na base, 3 no mutante), mas praticas.md:67 afirma que ref-sync-tudo e filhos não leem o .env, e ref-sync-apontamento.ts:19 lê, pelo ref-sync-tudo.pg.test.ts:26 via job.ts:108. Volta ao autor depois da segurança E1.186. Classe repetida (texto afirma mais que o código): AR para a retrospectiva.
+- 2026-11-21 23:22: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-12.md 7295d574ea7ca37bc0f7ee58a0ae5dae0af780980401d550c375fec2bf1560e5
+- 2026-11-21 23:22: E1.186 (segurança): revalidação reprovada pelo mesmo ponto do review (ref-sync-apontamento.ts:19 pelo ref-sync-tudo), com a proposta de um teste que varre os filhos dos *.pg.test.ts. Volta 2 de 3, única, ao devops-engineer: E1.188.
