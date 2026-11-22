@@ -1297,3 +1297,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:20: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-40.md 9b5db80a37bb09697a614eba9ea5766c226456a93f36787a79186989c018c251
 - 2026-11-22 05:20: K-565 (back) commitado d82ff3e3 (local; fila1515).
 - 2026-11-22 05:22: E1.284 (K-565 no front, react-frontend) feita sem commit: os dois arquivos do front eram idênticos ao HEAD do back; a correção entrou igual. Vermelho provado: o teste novo contra o código antigo (cópia por git archive) dá 3 falhas; no novo, 440 testes verdes em filtros e operacional; tsc limpo. Como o código antigo é idêntico nos dois repositórios, a prova do vermelho vale também para o back (pendência da E1.283 fechada). IF-I05 do front não rodou (sem playwright na worktree): fica para o lote do front. Commit pedido (fila1516).
+- 2026-11-22 05:23: K-565 (front) commitado 023492af (outro repositório, local; fila1516).
