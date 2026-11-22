@@ -708,3 +708,4 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 21:34: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-50.md 7da18b9e03c6a6b04059b1a2a272ed49d11be15478fed7aba22e9cc9c2f87e0c
 - 2026-11-21 21:34: brief selado docs/briefs/111-taticas-estrategicas-e-telas-qa-engineer-43.md 7b27c389ce1b4b049f7a3f31a00ef5908d9b26e12fb8487a357fa0a4ad301117
 - 2026-11-21 21:34: brief selado docs/briefs/111-taticas-estrategicas-e-telas-ux-designer-14.md 0d94889cf62f1c6b823d8db7ffa52a24dcc836f41485df7420bfaedc632cd090
+- 2026-11-21 21:38: E4.98 revisão de UX do K-465 aprovada (região rotulada e focável; nenhum rótulo pulado; altura explícita não rola). Recomendados: A1 dica visível de rolagem acima da área; A2 altura explícita ainda pode pular rótulo abaixo de 24 px; A3 eixo X e unidade só aparecem no fim da rolagem. Ficam para a volta única se o review ou o QA reprovarem; senão viram cartão. Aguarda review E4.96 e QA E4.97.
