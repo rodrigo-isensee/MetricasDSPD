@@ -4,6 +4,7 @@ import { ordenarNeutro } from '../core/ordenar'
 import { baseAmostral, criterios, noIntervalo, periodoDe, selecionarAC } from './comum'
 import type { ExtensaoAC } from './extensao'
 import type { ContextoAC } from './indice'
+import { semSistemaAC } from './s12'
 
 /**
  * O17 (Sustentação, fonte Acelerato): incidentes encerrados no período por causa raiz e por sistema
@@ -22,9 +23,11 @@ export function calcularO17(
       x.fechado && x.c.natureza === 'incidente' && noIntervalo(ctx, x.c.data_finalizado, periodo),
   )
   const causa = (id: string) => ext?.causasRaiz[id] ?? 'Não informada'
-  const sistemas = [...new Set(defeitos.map((x) => x.c.categoria_sistema))].map((sistema) => ({
+  // K-460: incidente sem sistema (vazio ou só espaços) não vira linha por sistema; segue na base e na causa raiz.
+  const comSistema = defeitos.filter((x) => !semSistemaAC(x.c.categoria_sistema))
+  const sistemas = [...new Set(comSistema.map((x) => x.c.categoria_sistema))].map((sistema) => ({
     sistema,
-    n: defeitos.filter((x) => x.c.categoria_sistema === sistema).length,
+    n: comSistema.filter((x) => x.c.categoria_sistema === sistema).length,
   }))
   return {
     base: baseAmostral(defeitos.length, 'incidentes encerrados', periodo),

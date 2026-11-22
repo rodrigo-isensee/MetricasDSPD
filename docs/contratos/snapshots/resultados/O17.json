@@ -179,7 +179,8 @@
         "type": "object",
         "properties": {
           "sistema": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           },
           "n": {
             "type": "number"
