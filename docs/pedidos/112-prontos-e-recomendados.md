@@ -350,6 +350,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.279 (devops-engineer): K-418, espera por condição no SIS-INV-03 e causa do IF-I05.
 - E1.280 (tech-lead): K-533 F11, decisão de escopo sem a faixa fixa.
 - E1.281 (react-frontend): K-533 F11, foco no título da seção pelo Ir para.
+- E1.282 (ux-designer): K-564, especificação 110 com o escopo da F11.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1279,3 +1280,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:07: E1.280 (tech-lead, F11): escopo mínimo, um comportamento: o Ir para move o foco ao h2 da seção (hoje só muda o hash); CA-F11-1 a 3. MOB-CA-6 e a Seção atual numa barra caem com a D-1 = a; o resto do MOB-CA-7 já está atendido (F8, OP-22, sem barra fixa abaixo de 768 px). A especificação 110 precisa registrar a queda do MOB-CA-6: vira K-564 (ux-designer). E1.281 aberta ao react-frontend na worktree front-f11.
 - 2026-11-22 05:07: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-38.md a58f71e27931dc105c5203f3f917832dd47a9ce59a445606edc242cb62443624
 - 2026-11-22 05:07: K-533 F3 commitada 866a49ee (outro repositório, 20 arquivos, local; push quando o GitDev voltar; fila1510).
+- 2026-11-22 05:11: dono, pelo assistente, de novo: "nao fique parado". Aberto o K-564 (E1.282, ux-designer, worktree ux-k564). K-510 fica: a parte de foco toca AvisosCriterioOcultas, que a F3 acabou de mudar no front (corte por arquivo); o anúncio segue pergunta ao dono; o 44 px já está feito.
+- 2026-11-22 05:11: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-24.md 444691c20589dcb1a4b53d8fb9b8b48f3754608c3dde96d97de153b6262f9c22
