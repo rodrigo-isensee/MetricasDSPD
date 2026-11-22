@@ -833,3 +833,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:07: E1.163 (K-526) feita sem commit: plano 112-k174 linha 25 diz o estado em b040fb7e e ganha nota com o head (horasUteisEntre chama msUteisRapido em calendario.ts:329); plano 110-k174 linha 11 cita ehDiaUtilAntigo :24, horasUteisEntreAntigo :29, somarHorasUteisAntigo :47. Commit pedido (fila1384); depois o review.
 - 2026-11-21 22:10: portões lançados: E1.164 K-526.
 - 2026-11-21 22:10: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-71.md f97e5ed3b3623a2590af5716099a584e9facec992e8dc3481b4513d80c0b788c
+- 2026-11-21 22:14: E1.164 (tech-lead): review do K-526 aprovado, sem achados, head dc124c97; frase sobre b040fb7e conferida por git show. Merge pedido (fila1386). K-465 reprovado no lote do front por 1 ramo sem cobertura (6544/6545), arquivo pedido ao assistente (fila1385).
