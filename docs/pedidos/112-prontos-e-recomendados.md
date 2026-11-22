@@ -294,6 +294,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.236 (tech-lead): review do K-530 (revalidação).
 - E1.237 (ux-designer): revisão de UX do K-537 (revalidação de UX).
 - E1.238 (node-backend): volta 2 do K-530, data-model sobre stg_card_presenca, quadro só com arquivados, saída do parcial no runbook.
+- E1.239 (react-frontend): volta do K-537, selo Atualizando sobreposto à borda do cartão, sem vaga.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1125,3 +1126,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:35: K-548 na develop do back (MR !161, develop c4ca3e0b). E1.230 (qa-engineer): QA do K-537 aprovado com um bug baixo K537-1: a vaga fixa cria linha extra de botões, 32 px permanentes, em 9 cartões a 1280 px e 1 por painel a 375 px; 7/7 no e2e; axe zero; 4 de 6 mutantes mortos (A1 recolhido e A2 min-w sem teste). Como a UX aceitou supondo folga no desktop, a decisão volta à UX com a medida (E1.237) antes do merge.
 - 2026-11-22 02:35: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-30.md 221997e083766987e636d6454054da495f067d4a3dc051c800bcff0b42a74ed5
 - 2026-11-22 02:35: E1.236 (tech-lead): revalidação do review do K-530 reprovada por um bloqueante de documentação (A6: data-model.md:78 diz que stg_card_presenca não existe, mas a migração 0004 a cria); A2 e A1 resolvidos; mutante de :217 vive (A8); A7 runbook. Volta 2 de 3, E1.238, ao node-backend. O review viu varredura.ts:217 com false && na árvore durante a leitura: mutante do QA aplicado na worktree compartilhada; o brief da volta exige cópia por git archive.
+- 2026-11-22 02:36: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-33.md 086d8d71345ebd417dceee427badf302807d45537b224a536aca30c4472dec6b
+- 2026-11-22 02:36: E1.237 (ux-designer): a vaga fixa sai; decisão nova: o selo flutua sobre a borda superior do cartão, fora do fluxo (sem custo de espaço e sem salto em nenhuma largura); não é do dono. Volta única E1.239 ao react-frontend, com os achados do QA.
