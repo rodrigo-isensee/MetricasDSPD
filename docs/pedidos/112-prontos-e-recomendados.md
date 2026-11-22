@@ -225,6 +225,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.167 (qa-engineer): K-521, bloco de achados vazio do parecer 099-k313-k307-web.md no formato do forge-check.
 - E1.168 (tech-lead): review do K-520 e K-521.
 - E1.169 (node-backend): K-508, tempo de subida das entradas do servidor no pronto da integração.
+- E1.170 (tech-lead): review do lote do front K-516/K-458/K-518.
+- E1.171 (qa-engineer): QA do lote do front K-516/K-458/K-518.
+- E1.172 (ux-designer): revisão de UX do lote do front K-516/K-458/K-518.
 - E1.173 (ux-designer): K-536, desenho do selo Atualizando a 375 px.
 - E1.174 (software-architect): K-528, recomendados A1 a A5 do review do lote L5.
 - E1.175 (tech-lead): review do K-528.
@@ -891,3 +894,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:02: K-534 enviado (eac9aced): portões lançados E1.178 review, E1.179 QA, E1.180 segurança, no mesmo head. Lote do front K-516/K-458/K-518 enviado (3d474bd, outro repositório). K-535 passa ao node-backend.
 - 2026-11-21 23:02: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-24.md 7afec8c5803c0d76b5d1cdca5847a194c853e1e2353f71f2b20354f0711cea3d
 - 2026-11-21 23:02: E1.181 (K-535, node-backend) lançada na worktree k535-processo-filho (base 675df105). A revisão de UX do K-508 (E1.149) ficou fora da develop: copiada para ser versionada junto da pendência de frontmatter dos pareceres de UX do K-514 e do K-508.
+- 2026-11-21 23:03: portões lançados: E1.170 lote do front K-516/K-458/K-518; E1.171 lote do front K-516/K-458/K-518; E1.172 lote do front K-516/K-458/K-518.
+- 2026-11-21 23:03: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-77.md ba9b2a07775fca4e82cd23ee8f8b1906d95db1eca5ece5db1b03429cf53b1464
+- 2026-11-21 23:03: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-49.md 1a9036b15c12f3fcb74641914dd200b4713b1ad93d5009f1208f47c0153c597c
+- 2026-11-21 23:03: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-16.md 3f74b3f1d924733d565d83c9736012ecade4bfb2b4871292eb9c24e2f22b60e4
