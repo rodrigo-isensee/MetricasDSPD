@@ -453,6 +453,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.383 (qa-engineer): QA do Lote 4 do K-235.
 - E1.384 (security-engineer): segurança do Lote 4 do K-235.
 - E1.385 (react-frontend): K-533, corrija o A5 bloqueante do review (docs/reviews/112-k533-f11.
+- E1.386 (tech-lead): K-569, a conferência da entrega acusou docs/devops/runbook-coleta-diaria.
+- E1.387 (devops-engineer): K-569, a conferência da entrega acusou docs/devops/runbook-coleta-diaria.
+- E1.388 (tech-lead): revalidação do review do K-565.
+- E1.389 (qa-engineer): revalidação do QA do K-565.
+- E1.390 (tech-lead): revalidação do review do desenho do K-234.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1677,3 +1682,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:10: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-28.md d35b5ee1d16a73151078ee6a591a023d4501518f2eb666378e4d724c2915be96
 - 2026-11-22 08:11: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-46.md 4841aed7084095c6010a20cc60efeee3eaa6b2b5fb61ae05fa0b5b59441752a8
 - 2026-11-22 08:11: E1.365 (revalidação do QA da F11) aprovada em 28d056d com A3 recomendado (1 de 16 rodadas do spec deu 3 de 5; não reproduziu). Com o review E1.364 reprovado pelo A5, volta única ao react-frontend (E1.385): focarSecao compartilhado, e2e do caso aberto no primeiro toque, causa do A3. F3: pareceres commitados (25419ec6), MR na janela. E1.380 (arquiteto, volta do desenho do K-234) feita: L2b novo com varredura e carga do toque (decisão técnica: a 19a pede igual ao Acelerato, nenhuma métrica muda), L2 e L3 seguros sozinhos (reconhecimento-sem-versao e releitura-pendente), vigente_de maior ou igual ao dia, A4 a A6; P-K234-1 agora afeta o L3. forge-check docs rodado pelo Jarvis, sem erro. Commits pedidos (fila1578). Portões do K-235 Lote 4 lançados: E1.382 review, E1.383 QA, E1.384 segurança; entrega conferida em a8974a48. K-569: a conferência acusou runbook e data-model fora do escopo; vai num brief do tech-lead com o A3 do desenho.
+- 2026-11-22 08:12: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-19.md c84c64ee76941367787e252d2af1ce79d0ec0ee8a68b6c7c67b1ed0f237580a1
+- 2026-11-22 08:13: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-144.md 432755b2303b2742daf4d193950557d4b390c50ecb77449cb5a3c7ce3ad3040a
+- 2026-11-22 08:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-93.md 4e941464ed4db66822a50210df09372dd8cda97de1918de412eae3828f5ef127
+- 2026-11-22 08:13: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-145.md ffc327c7a618826d282452dbd0e999412be6ed80254d88c1857394740dec106c
+- 2026-11-22 08:14: volta do K-565 commitada e enviada nos dois repositórios (back feda25cd, front 9d1057f2). Revalidações: E1.388 review e E1.389 QA, cobrindo os dois. Desenho do K-234 com a volta enviado (9c53ea9b); E1.390 revalida o review. E1.387 (devops, K-569): runbook e data-model só descrevem o recorte novo; linha do A3 acrescentada ao runbook; commit pedido (fila1579). E1.386 ficou sem brief (o selo recusou docs/devops ao tech-lead; refeito como E1.387 ao devops).
