@@ -578,6 +578,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.508 (node-backend): K-563, a E1.
 - E1.509 (tech-lead): review do K-563 no servidor.
 - E1.510 (qa-engineer): QA do K-563 no servidor.
+- E1.511 (tech-lead): review da ADR 0038 (K-577).
+- E1.512 (qa-engineer): QA da ADR 0038 (K-577).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2105,3 +2107,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:20: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-123.md cfa970c03797d2aecfb298871de7cde2fa058f26cf398f9c2fb652a4ab376f4a
 - 2026-11-22 11:21: K-563 commitado (a7a53045, fila1637); a conferência acusou o fragmento de changelog fora do escopo, declarado pela E1.508 e conferido pelo Jarvis, só leitura (descreve só o semSistema do O17); entrega cumpriu; classe N; portões E1.509 review e E1.510 QA lançados.
 - 2026-11-22 11:21: E1.507 (K-577) feita: ADR 0038 (congelamento e retirada da web do back) em 7 lotes (L1 fronteiras e hash da base mock para tools/, achado novo: verificar-fronteiras.mjs mora no e2e/; L2 testes de pacote; L3 stub pela API em modo mock; L4 homologação com a imagem do front; L5 e2e *-api no front com Testcontainers; L6 portão de homologação do back; L7 retirada). O L6 afrouxa o portão de homologação do back: vira pergunta ao dono só antes do L6 (não bloqueia L1 a L5; R-DECISAO), com a recomendação de aceitar. Corrige a E1.506 nesse ponto. Commit pedido (fila1642); review e QA depois.
+- 2026-11-22 11:22: entrega conferida 3eb6c994fecc00d251e4210b35cf8175ae8c5326
+- 2026-11-22 11:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-179.md a0ca38fedc5e58fa9174c76f0741db33ca82c986c28d40d456aab347ba430f25
+- 2026-11-22 11:23: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-124.md 866b97bc0c23112378f10a579de38b95680382461fd81d858d1fae214c78ceb4
+- 2026-11-22 11:23: ADR 0038 commitada (3eb6c994, f1642); entrega conferida; portões E1.511 review e E1.512 QA lançados.
