@@ -7,6 +7,7 @@ import { ServicoMetricas } from '../src/modulos/metricas/index.js';
 import { colunasDe, configBM, limitesDosTimes, montarBaseBM, type RefBM } from '../src/modulos/metricas/mapa.js';
 import type { LinhaBloqueio, LinhaCard, LinhaChamado, LinhaColunaReal, LinhaEtapa, LinhaSprint, LinhaSprintFilho, LinhaTransicao } from '../src/modulos/metricas/repositorio.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
+import { ORIGEM_REAL_ESPERADA } from './apoio/origem-real-esperada.js';
 import { bancoDoMock } from './base-duble.js';
 import { criarDublePg, type Chamada, type Respondedor } from './duble-pg.js';
 
@@ -296,6 +297,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     const { app, d } = await montar({ sle: true });
     for (const id of ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9', 'O10', 'O11', 'O13', 'O14', 'O19', 'O21', 'O25', 'E4', 'T10', 'BLOQUEADOS', 'EI_FL1', 'S1'] as MetricaId[]) {
       const r = await app.inject(`/api/v1/metricas/${id}`);
+      expect(ORIGEM_REAL_ESPERADA, id).toContain(id);
       expect(r.statusCode, id).toBe(200);
       expect(r.headers['x-estado-dado'], id).toBeUndefined();
       expect(SCHEMAS_RESULTADO[id].safeParse(r.json()).success, id).toBe(true);
@@ -303,6 +305,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     expect(leituras(d.chamadas, NO_SEED)).toBe(0);
     const antes = d.chamadas.length;
     for (const id of ['T12', 'O26', 'E2'] as MetricaId[]) {
+      expect(ORIGEM_REAL_ESPERADA, id).not.toContain(id);
       expect(origemDaMetrica(id), id).toBe('sem-dado');
       const r = await app.inject(`/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
