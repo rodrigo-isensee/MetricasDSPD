@@ -223,8 +223,9 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
     }
   }, [atualizando])
   // Sem baixar a opacidade do corpo: texto esmaecido perde o contraste 4,5:1 (axe color-contrast, K-450). A
-  // atualização lenta aparece como o selo "Atualizando..." na linha dos selos (sem reservar altura) e um trilho de
-  // 2 px fora do fluxo no topo do corpo; nenhum dos dois troca a cor de texto nem empurra o conteúdo (K-497).
+  // atualização lenta aparece como o selo "Atualizando..." flutuando sobre a borda superior do cartão (fora do fluxo,
+  // sem vaga) e um trilho de 2 px fora do fluxo no topo do corpo; nenhum dos dois troca a cor de texto nem empurra o
+  // conteúdo (K-497, K-537).
 
   return (
     <div
@@ -235,12 +236,26 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
       aria-busy={estado === 'carregando' || atualizando || undefined}
       data-estado={atualizando ? 'atualizando' : estado}
       className={clsx(
-        'self-start rounded-lg bg-superficie text-texto',
+        'relative self-start rounded-lg bg-superficie text-texto',
         'border border-borda',
         p.variante === 'compacto' ? 'p-3' : 'p-4',
         p.className,
       )}
     >
+      {/* Selo de estado do cartão (K-537): preso à borda superior, à direita, fora do fluxo: não ocupa vaga nem linha de botões.
+          Metade da altura (cerca de 11 px) entra no cartão, abaixo do padding; aria-hidden, o anúncio é o aria-live do painel. */}
+      {!recolhido && demora && (
+        <span
+          aria-hidden="true"
+          data-testid={`atualizando-barra-${p.codigo}`}
+          className={clsx(
+            'pointer-events-none absolute top-0 z-10 -translate-y-1/2 whitespace-nowrap rounded border border-borda bg-superficie px-2 py-0.5 text-xs text-texto-2',
+            p.variante === 'compacto' ? 'right-3' : 'right-4',
+          )}
+        >
+          {TEXTO_ATUALIZANDO}
+        </span>
+      )}
       <header>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -318,15 +333,6 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
           {calibrando && !semDadoReal && <SeloCalibracao />}
           {!recolhido && p.selos}
           <SeloOrigem origem={origem} />
-          {!recolhido && demora && (
-            <span
-              aria-hidden="true"
-              data-testid={`atualizando-barra-${p.codigo}`}
-              className="rounded border border-borda px-2 py-0.5 text-xs text-texto-2"
-            >
-              {TEXTO_ATUALIZANDO}
-            </span>
-          )}
         </div>
         {!recolhido && (
           <BlocoNota

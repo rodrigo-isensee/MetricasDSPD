@@ -19,6 +19,7 @@ import {
   AvisoCriterio,
   BadgeBase,
   CartaoMetrica,
+  ProvedorRecolhidos,
   EstadoErro,
   Icone,
   Secao,
@@ -821,24 +822,26 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
   ) =>
     render(
       <MemoryRouter>
-        <ProvedorContextoPainel
-          filtrosAtivos={filtros}
-          removerFiltro={() => undefined}
-          limparFiltros={() => undefined}
-        >
-          <CartaoMetrica
-            codigo="O3"
-            titulo="Tempo de ciclo"
-            pergunta="Em quantos dias?"
-            estado="ok"
-            nota={nota}
-            fonte="BusinessMap"
-            granularidade="demanda"
-            {...p}
+        <ProvedorRecolhidos painel="operacional">
+          <ProvedorContextoPainel
+            filtrosAtivos={filtros}
+            removerFiltro={() => undefined}
+            limparFiltros={() => undefined}
           >
-            <p>corpo</p>
-          </CartaoMetrica>
-        </ProvedorContextoPainel>
+            <CartaoMetrica
+              codigo="O3"
+              titulo="Tempo de ciclo"
+              pergunta="Em quantos dias?"
+              estado="ok"
+              nota={nota}
+              fonte="BusinessMap"
+              granularidade="demanda"
+              {...p}
+            >
+              <p>corpo</p>
+            </CartaoMetrica>
+          </ProvedorContextoPainel>
+        </ProvedorRecolhidos>
       </MemoryRouter>,
     )
 
@@ -859,6 +862,23 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
     expect(estado).toHaveAttribute('role', 'status')
   })
 
+  it('K-537: sem o selo não sobra vaga ao lado do Recolher', () => {
+    montar({})
+    const recolher = screen.getByTestId('recolher-O3')
+    expect(screen.queryByTestId('atualizando-barra-O3')).toBeNull()
+    expect(recolher.previousElementSibling).not.toHaveAttribute('aria-hidden')
+    expect(recolher.parentElement?.querySelector('[aria-hidden="true"]:not(svg)')).toBeNull()
+  })
+
+  it('K-537: recolhido, o selo Atualizando some (A1 do QA)', async () => {
+    const user = userEvent.setup()
+    montar({ atualizando: true })
+    await waitFor(() => expect(screen.getByTestId('atualizando-barra-O3')).toBeInTheDocument())
+    await user.click(screen.getByTestId('recolher-O3'))
+    expect(screen.getByTestId('recolher-O3')).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByTestId('atualizando-barra-O3')).toBeNull()
+  })
+
   it('atualizando: o painel anuncia e a barra de atualização só aparece se passar de 150 ms, sem esmaecer o texto (K-450)', async () => {
     const { rerender } = montar({ atualizando: true })
     const cartao = screen.getByTestId('metrica-O3')
@@ -871,10 +891,19 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
     expect(screen.getByTestId('atualizando-trilho-O3').className).toMatch(
       /motion-reduce:animate-none/,
     )
-    // K-497 (K497-1): o texto é um selo na linha dos selos e o trilho fica fora do fluxo; nada empurra o conteúdo.
-    expect(screen.getByTestId('selos-O3')).toContainElement(
-      screen.getByTestId('atualizando-barra-O3'),
-    )
+    // K-537: o selo flutua sobre a borda superior do cartão, fora do fluxo e sem vaga; o cartão é o referencial.
+    const selo = screen.getByTestId('atualizando-barra-O3')
+    expect(screen.getByTestId('selos-O3')).not.toContainElement(selo)
+    expect(selo.parentElement).toBe(cartao)
+    expect(cartao.className).toMatch(/\brelative\b/)
+    expect(selo.className).toMatch(/\babsolute\b/)
+    expect(selo.className).toMatch(/\btop-0\b/)
+    expect(selo.className).toMatch(/\bright-4\b/)
+    expect(selo.className).toMatch(/-translate-y-1\/2/)
+    expect(selo.className).toMatch(/pointer-events-none/)
+    expect(selo.className).toMatch(/bg-superficie/)
+    expect(selo.className).not.toMatch(/min-w-/)
+    expect(selo.className).toMatch(/whitespace-nowrap/)
     expect(screen.getByTestId('atualizando-barra-O3')).toHaveAttribute('aria-hidden', 'true')
     expect(screen.getByTestId('atualizando-trilho-O3')).toHaveAttribute('aria-hidden', 'true')
     expect(screen.getByTestId('atualizando-trilho-O3').className).toMatch(/\babsolute\b/)
@@ -882,23 +911,25 @@ describe('CartaoMetrica: atualização, janela fixa e rodapé', () => {
     expect(cartao.querySelector('.opacity-80')).toBeNull()
     rerender(
       <MemoryRouter>
-        <ProvedorContextoPainel
-          filtrosAtivos={[]}
-          removerFiltro={() => undefined}
-          limparFiltros={() => undefined}
-        >
-          <CartaoMetrica
-            codigo="O3"
-            titulo="Tempo de ciclo"
-            pergunta="Em quantos dias?"
-            estado="ok"
-            nota={nota}
-            fonte="BusinessMap"
-            granularidade="demanda"
+        <ProvedorRecolhidos painel="operacional">
+          <ProvedorContextoPainel
+            filtrosAtivos={[]}
+            removerFiltro={() => undefined}
+            limparFiltros={() => undefined}
           >
-            <p>corpo</p>
-          </CartaoMetrica>
-        </ProvedorContextoPainel>
+            <CartaoMetrica
+              codigo="O3"
+              titulo="Tempo de ciclo"
+              pergunta="Em quantos dias?"
+              estado="ok"
+              nota={nota}
+              fonte="BusinessMap"
+              granularidade="demanda"
+            >
+              <p>corpo</p>
+            </CartaoMetrica>
+          </ProvedorContextoPainel>
+        </ProvedorRecolhidos>
       </MemoryRouter>,
     )
     expect(screen.getByTestId('anuncio-painel')).toHaveTextContent('Painel atualizado')

@@ -1,5 +1,6 @@
 import { test, expect, rodarAxe } from '../fixtures/base'
 import type { Page } from '@playwright/test'
+import type { FiltroId } from '../pages/BarraFiltros'
 
 // K-450 (UX E2.652 A5, QA E2.637 A1 e E2.58 A2): enquanto um cartão atualiza, o texto mantém o contraste 4,5:1.
 // O corpo não esmaece mais (a opacidade 0,8 dava color-contrast sério no axe); a atualização lenta (mais de 150 ms)
@@ -72,74 +73,128 @@ test.describe('K-497 atualizando: a altura do cartão não muda', () => {
   })
 })
 
-test.describe('K-516 atualizando a 375 px: o selo não quebra a linha dos selos nem sobe o conteúdo', () => {
-  test.use({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' })
+// K-537 (UX K-536, revisto na E1.237): o selo "Atualizando..." flutua sobre a borda superior do cartão, fora do fluxo e sem
+// vaga; o cabeçalho não muda de altura antes, durante e depois dele (0 px). 320 px e zoom 200% (viewport de 640 px a 2x, i.e. 320 CSS px) são definidos aqui:
+// o conjunto pode quebrar linha, mas a altura é a mesma com e sem o selo.
+const LARGURAS = [
+  { nome: '320 px', largura: 320 },
+  { nome: '375 px', largura: 375 },
+  { nome: '768 px', largura: 768 },
+  { nome: '1280 px', largura: 1280 },
+  { nome: 'zoom 200% (640 px a 2x = 320 px de layout)', largura: 320, zoom: true },
+]
 
-  test('com muitos selos na linha, nenhum cabeçalho de cartão muda de altura quando o selo Atualizando entra', async ({
-    painel,
-    page,
-  }) => {
-    // Defeito conhecido, medido por este teste (K-516): no O3 a 375 px o selo da base ocupa quase a linha toda (309 de
-    // 335 px) e o "Atualizando..." (100 px) vai para uma terceira linha, subindo o conteúdo ~30 px na entrada: o salto que
-    // o K-497 quis tirar (UX A1 do K-497 pediu este caso). `test.fail` mantém a suíte verde e acusa quando alguém corrigir
-    // (o teste passa a "passar sem esperar"): aí tire esta linha. A decisão do desenho (reservar a linha ou levar o selo ao
-    // lado do Recolher) é da UX; fica como cartão.
-    test.fail(true, 'selo Atualizando quebra a linha dos selos a 375 px (K-516, cartão aberto)')
-    await segurarRespostasDoMock(page)
-    await painel.ir('/operacional?cadencia=semanal')
-    await painel.esperarPronto()
-    // Altura de cada cartão e quantos selos ele já tem na linha (fonte, base, janela, origem, calibração...).
-    const medir = () =>
-      page.evaluate(() =>
-        Object.fromEntries(
-          [...document.querySelectorAll<HTMLElement>('[data-testid^="metrica-"]')].map((c) => [
-            c.dataset.testid ?? '',
-            {
-              // O cabeçalho (título, selos, nota), não o cartão: o chip de filtros do rodapé muda de texto com a equipe marcada.
-              altura: c.querySelector('header')?.getBoundingClientRect().height ?? 0,
-              selos: c.querySelector('[data-testid^="selos-"]')?.children.length ?? 0,
-              linhaDosSelos:
-                c.querySelector('[data-testid^="selos-"]')?.getBoundingClientRect().height ?? 0,
-            },
-          ]),
-        ),
+/** Interseção do selo flutuante com o código, o título e os botões do cabeçalho do cartão. */
+function seloCobreCabecalho(page: Page, codigo: string) {
+  return page.evaluate((c) => {
+    const cartao = document.querySelector<HTMLElement>(`[data-testid="metrica-${c}"]`)
+    const selo = cartao?.querySelector<HTMLElement>(`[data-testid="atualizando-barra-${c}"]`)
+    if (!cartao || !selo) return true
+    const r = selo.getBoundingClientRect()
+    const alvos = [...cartao.querySelectorAll<HTMLElement>('header span, header h3, header button')]
+    return alvos.some((a) => {
+      if (a === selo) return false
+      const b = a.getBoundingClientRect()
+      return (
+        b.width > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top
       )
-    const antes = await medir()
-    // O caso só vale se a linha dos selos já tem vários: o cartão mais carregado do painel tem 3 (fonte, base e origem).
-    expect(Math.max(...Object.values(antes).map((c) => c.selos))).toBeGreaterThanOrEqual(3)
-    await page.evaluate(() => {
-      ;(window as unknown as Segurador).__segurar = true
     })
-    // Abaixo de 768 px os filtros vivem na folha (FIL-13): abre, marca a equipe e confirma.
-    await painel.filtros.abrirFolha.click()
-    await page.getByRole('dialog').getByRole('checkbox', { name: 'ERP Protheus' }).click()
-    await page.getByRole('button', { name: 'Ver resultados' }).click()
-    await expect(page.locator('[data-testid^="atualizando-barra-"]').first()).toBeVisible({
-      timeout: 5_000,
-    })
-    expect(
-      await page.evaluate(() => (window as unknown as Segurador).__segurados.length),
-      'nenhuma resposta do mock foi retida',
-    ).toBeGreaterThan(0)
-    const comSelo = await page
-      .locator('[data-testid^="atualizando-barra-"]')
-      .evaluateAll((l) =>
-        l.map((e) => e.getAttribute('data-testid')?.replace('atualizando-barra-', '')),
-      )
-    expect(comSelo.length).toBeGreaterThan(0)
-    const durante = await medir()
-    for (const codigo of comSelo) {
-      const id = `metrica-${codigo}`
-      expect(durante[id]?.linhaDosSelos, `linha dos selos de ${id}`).toBe(antes[id]?.linhaDosSelos)
-      expect(durante[id]?.altura, `altura do cabeçalho de ${id}`).toBe(antes[id]?.altura)
-    }
-    await page.evaluate(() => {
-      const w = window as unknown as Segurador
-      w.__segurar = false
-      w.__segurados.splice(0).forEach((soltar) => soltar())
+  }, codigo)
+}
+
+for (const { nome, largura, zoom } of LARGURAS) {
+  test.describe(`K-537 atualizando a ${nome}: o cabeçalho do cartão não muda de altura`, () => {
+    test.use({ viewport: { width: largura, height: 812 }, reducedMotion: 'reduce' })
+
+    test('altura do cabeçalho igual antes, durante e depois do selo Atualizando', async ({
+      painel,
+      page,
+    }) => {
+      await segurarRespostasDoMock(page)
+      await painel.ir('/operacional?cadencia=semanal')
+      await painel.esperarPronto()
+      if (zoom) {
+        // Zoom 200%: o CSS `zoom` do documento dobra o tamanho e o layout reflui como em uma janela de metade da largura.
+        await page.evaluate(() => {
+          document.documentElement.style.zoom = '2'
+        })
+      }
+      // Altura de cada cabeçalho (título, selos, nota), não do cartão: o chip de filtros do rodapé muda de texto com a equipe marcada.
+      const medir = () =>
+        page.evaluate(() =>
+          Object.fromEntries(
+            [...document.querySelectorAll<HTMLElement>('[data-testid^="metrica-"]')].map((c) => [
+              c.dataset.testid ?? '',
+              {
+                cabecalho: c.querySelector('header')?.getBoundingClientRect().height ?? 0,
+                // A linha do título e das ações é a que abriga o selo; não depende do texto da base, que muda com os dados.
+                linhaDoTitulo: c.querySelector('header > div')?.getBoundingClientRect().height ?? 0,
+              },
+            ]),
+          ),
+        )
+      const antes = await medir()
+      await page.evaluate(() => {
+        ;(window as unknown as Segurador).__segurar = true
+      })
+      if (largura < 768) {
+        // Abaixo de 768 px os filtros vivem na folha (FIL-13): abre, marca a equipe e confirma.
+        await painel.filtros.abrirFolha.click()
+        await page.getByRole('dialog').getByRole('checkbox', { name: 'ERP Protheus' }).click()
+        await page.getByRole('button', { name: 'Ver resultados' }).click()
+      } else {
+        await painel.filtros.alternar('equipe', ['ERP Protheus'])
+      }
+      await expect(page.locator('[data-testid^="atualizando-barra-"]').first()).toBeVisible({
+        timeout: 5_000,
+      })
+      expect(
+        await page.evaluate(() => (window as unknown as Segurador).__segurados.length),
+        'nenhuma resposta do mock foi retida',
+      ).toBeGreaterThan(0)
+      const comSelo = await page
+        .locator('[data-testid^="atualizando-barra-"]')
+        .evaluateAll((l) =>
+          l.map((e) => e.getAttribute('data-testid')?.replace('atualizando-barra-', '')),
+        )
+      expect(comSelo.length).toBeGreaterThan(0)
+      const durante = await medir()
+      for (const codigo of comSelo) {
+        const id = `metrica-${codigo}`
+        expect(durante[id]?.cabecalho, `altura do cabeçalho de ${id} durante o selo`).toBe(
+          antes[id]?.cabecalho,
+        )
+        // O selo na borda não cobre o código, o título nem o Recolher (UX A4).
+        expect(
+          await seloCobreCabecalho(page, codigo ?? ''),
+          `selo cobre o cabeçalho de ${id}`,
+        ).toBe(false)
+        // CA-3: o selo fica em uma linha só (altura de uma linha de text-xs com borda, 22 px; 22 * zoom no caso do zoom).
+        const alturaSelo = await page
+          .getByTestId(`atualizando-barra-${codigo}`)
+          .evaluate((e) => e.getBoundingClientRect().height)
+        expect(alturaSelo, `altura do selo de ${id}`).toBeLessThanOrEqual(zoom ? 44.5 : 22.5)
+      }
+      await page.evaluate(() => {
+        const w = window as unknown as Segurador
+        w.__segurar = false
+        w.__segurados.splice(0).forEach((soltar) => soltar())
+      })
+      await expect(page.locator('[data-testid^="atualizando-barra-"]')).toHaveCount(0, {
+        timeout: 5_000,
+      })
+      const depois = await medir()
+      for (const codigo of comSelo) {
+        const id = `metrica-${codigo}`
+        // Depois, o filtro já trocou os dados e o texto da base pode quebrar de outro jeito: o cabeçalho inteiro não serve de
+        // referência, a linha do título (onde o selo mora) sim (CA-2).
+        expect(depois[id]?.linhaDoTitulo, `linha do título de ${id} depois do selo`).toBe(
+          durante[id]?.linhaDoTitulo,
+        )
+      }
     })
   })
-})
+}
 
 test('K-450 atualizando: o axe mede o contraste com a barra visível, sem violação de color-contrast', async ({
   painel,
@@ -178,3 +233,114 @@ test('K-450 atualizando: o axe mede o contraste com a barra visível, sem viola�
   })
   await expect(barra).toBeHidden({ timeout: 5_000 })
 })
+
+// K-537 (QA E1.230, bug K537-1): sem a vaga, o cabeçalho tem a mesma altura com e sem o selo nos cartões que a medida do QA
+// listou: 9 a 1280 px (O10, O7, O15, O18, O1 no operacional; T1, T2, T4, T5 no tático) e 1 por painel a 375 e 320 px.
+// `minimo`: quantos dos cartões listados precisam mostrar o selo com o filtro de equipe (o O1 não reage a ele).
+// Estratégico e sustentação: sem equipe/sem lista, usam o primeiro item do filtro `filtro`.
+const PAINEIS: Array<{
+  rota: string
+  cartoes: string[]
+  minimo: number
+  filtro: FiltroId
+}> = [
+  {
+    rota: '/operacional?cadencia=semanal',
+    cartoes: ['O10', 'O7', 'O15', 'O18', 'O1'],
+    minimo: 4,
+    filtro: 'equipe',
+  },
+  { rota: '/tatico', cartoes: ['T1', 'T2', 'T4', 'T5'], minimo: 4, filtro: 'equipe' },
+  { rota: '/estrategico', cartoes: [], minimo: 0, filtro: 'sistema' },
+  { rota: '/operacional?cadencia=sustentacao', cartoes: [], minimo: 0, filtro: 'equipe' },
+]
+const CASOS_PAINEL = [
+  { largura: 1280, exige: true },
+  { largura: 375, exige: false },
+  { largura: 320, exige: false },
+]
+
+for (const { largura, exige } of CASOS_PAINEL) {
+  for (const { rota, cartoes, minimo, filtro } of PAINEIS) {
+    test.describe(`K-537 sem vaga a ${largura} px em ${rota}`, () => {
+      test.use({ viewport: { width: largura, height: 812 }, reducedMotion: 'reduce' })
+
+      test('o selo flutua e o cabeçalho mantém a altura de antes', async ({ painel, page }) => {
+        await segurarRespostasDoMock(page)
+        await painel.ir(rota)
+        await painel.esperarPronto()
+        const medir = () =>
+          page.evaluate(() =>
+            Object.fromEntries(
+              [...document.querySelectorAll<HTMLElement>('[data-testid^="metrica-"]')].map((c) => [
+                c.dataset.testid ?? '',
+                c.querySelector('header')?.getBoundingClientRect().height ?? 0,
+              ]),
+            ),
+          )
+        const antes = await medir()
+        await page.evaluate(() => {
+          ;(window as unknown as Segurador).__segurar = true
+        })
+        if (largura < 768) {
+          await painel.filtros.abrirFolha.click()
+          const caixa = page.getByRole('dialog').getByRole('checkbox')
+          await (
+            minimo
+              ? page.getByRole('dialog').getByRole('checkbox', { name: 'ERP Protheus' })
+              : caixa.first()
+          ).click()
+          await page.getByRole('button', { name: 'Ver resultados' }).click()
+        } else if (minimo) {
+          await painel.filtros.alternar(filtro, ['ERP Protheus'])
+        } else {
+          await painel.filtros.botao(filtro).click()
+          await page.getByRole('checkbox').first().click()
+          await page.keyboard.press('Escape')
+        }
+        await expect(page.locator('[data-testid^="atualizando-barra-"]').first()).toBeVisible({
+          timeout: 5_000,
+        })
+        const comSelo = await page
+          .locator('[data-testid^="atualizando-barra-"]')
+          .evaluateAll((l) =>
+            l.map((e) => e.getAttribute('data-testid')?.replace('atualizando-barra-', '') ?? ''),
+          )
+        if (exige) {
+          const presentes = cartoes.filter((c) => comSelo.includes(c))
+          expect(
+            presentes.length,
+            `cartões listados com selo: ${presentes.join(', ')}`,
+          ).toBeGreaterThanOrEqual(minimo)
+        }
+        const durante = await medir()
+        for (const c of comSelo) {
+          const id = `metrica-${c}`
+          expect(durante[id], `cabeçalho de ${id} com o selo`).toBe(antes[id])
+          expect(await seloCobreCabecalho(page, c), `selo cobre o cabeçalho de ${id}`).toBe(false)
+          const pos = await page.evaluate((cod) => {
+            const cartao = document.querySelector<HTMLElement>(`[data-testid="metrica-${cod}"]`)
+            const selo = document.querySelector<HTMLElement>(
+              `[data-testid="atualizando-barra-${cod}"]`,
+            )
+            if (!cartao || !selo) return null
+            const a = cartao.getBoundingClientRect()
+            const b = selo.getBoundingClientRect()
+            return {
+              centro: b.top + b.height / 2 - a.top,
+              dentro: b.right <= a.right && b.left >= a.left,
+            }
+          }, c)
+          // O centro do selo fica na borda superior do cartão e o selo inteiro cabe na largura dele.
+          expect(Math.abs(pos?.centro ?? 99), `selo de ${id} na borda`).toBeLessThanOrEqual(1)
+          expect(pos?.dentro, `selo de ${id} dentro da largura`).toBe(true)
+        }
+        await page.evaluate(() => {
+          const w = window as unknown as Segurador
+          w.__segurar = false
+          w.__segurados.splice(0).forEach((soltar) => soltar())
+        })
+      })
+    })
+  }
+}
