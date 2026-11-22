@@ -216,7 +216,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.158 (software-architect): lote L5 de conciliações, K-127, K-207, K-087, K-074 e K-182.
 - E1.159 (software-architect): K-511, citações de linha e o UPDATE do projetor no fato_vinculo nos planos.
 - E1.160 (software-architect): K-522, outras citações de calendario.ts nos planos do K-511.
-- E1.161 (tech-lead): review do K-511 e do K-522.
+- E1.161 (tech-lead): review do K-511 e K-522.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -815,3 +815,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:52: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-19.md c8a01b39196615a5c7d9c4824fa9cfcaae544c85e72fac2c430bc4cbca293ceb
 - 2026-11-21 21:52: K-511 commitado 9b0cc38d (docs:check rc 0, prettier sem mudança, push). E1.160 (K-522) lançada na mesma worktree, corte por arquivo; brief software-architect-19.
 - 2026-11-21 21:53: E1.160 (K-522) feita sem commit: ehDiaUtil, feriadosEmDia e horasUteisEntre citadas pelo nome nos planos 110-k174 (l.11, l.21) e 112-k174 (l.19, l.25, l.84); demais citações conferidas. Commit pedido (fila1376); depois o review E1.161 dos dois. Melhoria vista (fábrica): o software-architect não tem Bash, e os briefs pedem forge-check e test -e; vai para a retrospectiva.
+- 2026-11-21 21:54: portões lançados: E1.161 K-511 e K-522.
+- 2026-11-21 21:55: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-69.md 8851f755f87b9d9ba17a61572d23dde77c5fd7b3ca69e951091ca24b0199d3fd
+- 2026-11-21 21:55: E1.158 (lote L5) feita sem commit, sem Bash: docs/architecture/112-l5-conciliacoes.md e ADR 0021 passado a vigente (sonda 1b com mediana 0 ms, docs/qa/bugs/C6-operacional-playwright-1-64.md:59-63). Proposta: fechar K-127, K-207 (com spike novo de impacto, urgência e exceção de SLA na API do Acelerato), K-087 (não se aplica: plano 052 linha 131), K-182 (restam F5, F7 webhook, O22 e O26 como cartões); K-074 só depois de o tech-lead confirmar no git log da develop do front (faltariam F1b, F3, F4, F6b e F14). Perguntas P-112-L5-1 (exceção de SLA) e P-112-L5-2 (fechar K-182) no documento. Commit pedido (fila1377); depois o review E1.162.
