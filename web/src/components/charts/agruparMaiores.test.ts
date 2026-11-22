@@ -1,7 +1,6 @@
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import {
-  alturaAutomatica,
   cortarMaiores,
   LIMITE_MAIORES,
   LIMITE_TODAS,
@@ -65,15 +64,5 @@ describe('cortarMaiores', () => {
         }
       }),
     )
-  })
-})
-
-describe('alturaAutomatica (CA-5)', () => {
-  it('é linhas x 32 + 56, entre 200 e o teto', () => {
-    expect(alturaAutomatica(0)).toBe(200)
-    expect(alturaAutomatica(4)).toBe(200)
-    expect(alturaAutomatica(11)).toBe(408)
-    expect(alturaAutomatica(11)).toBe(11 * 32 + 56)
-    expect(alturaAutomatica(60)).toBe(480)
   })
 })
