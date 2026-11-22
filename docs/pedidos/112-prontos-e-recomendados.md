@@ -347,6 +347,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.276 (tech-lead): K-492, e2e/ no format:check e formatação só de estilo.
 - E1.277 (react-frontend): K-533, fatia F6b no front, busca no catálogo da Ajuda e cartões no celular.
 - E1.278 (agile-coach): auditoria do backlog, cartões já feitos ou com a dependência em Pronto.
+- E1.279 (devops-engineer): K-418, espera por condição no SIS-INV-03 e causa do IF-I05.
+- E1.280 (tech-lead): K-533 F11, decisão de escopo sem a faixa fixa.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1267,3 +1269,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:58: E1.278 (agile-coach): auditoria do backlog, 49 cartões de Entrada e Bloqueado. (a) K-141 já pronto desde 27/10 (docs/kanban/historico.md:410), estava em Bloqueado: vai a Pronto. (b) K-485 e K-075 com a dependência em Pronto: vão a Pronto para fazer; K-542, K-543 e K-544 já tinham branch: vão a Code review com o estado real. 44 seguem. Parciais anotados: K-510 (44 px feito, falta anúncio e foco), K-471 (GRANT feito, falta ref_coluna, E6 e front), K-200 (git provado na main; falta a VM e a limpeza, do dono). Melhoria vista: forge-check kanban poderia acusar cartão cuja última linha do histórico é Pronto e segue noutra coluna (candidata ao Forge, dado da retro).
 - 2026-11-22 04:58: E1.277 (K-533 F6b, react-frontend) feita sem commit: busca por nome e pergunta no catálogo da Ajuda (sem acento e maiúscula, com contagem e limpar), coluna Pergunta, cartões de lista abaixo de 640 px com link de 44 px (useMediaQuery novo); 5 vitest (CA-1 a CA-5) e 6 e2e em 1280x800 e 375x667; 36/36 no chromium; tsc, eslint e prettier limpos. Desvio para a UX: a guarda do CA-5 da Ajuda contra a palavra distribuição passou a valer fora de #catalogo (a coluna Pergunta a traz). Sem mutante (os portões o fazem). Fora: filtros na URL (C2) e filtros em folha no celular. Commit pedido (fila1508). Aviso: o front principal tem contratos 0.1.0 no node_modules.
 - 2026-11-22 04:59: K-533 F6b commitada 2f79e649 (outro repositório, 6 arquivos, local; push quando o GitDev voltar; fila1508). O lote do front instala pelo lockfile numa worktree própria: o contratos 0.1.0 do checkout principal não afeta.
+
+
+- 2026-11-22 05:04: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-15.md 0d9dec4e9359dd3afc6eebfd7759ec2c2d425c80a8719fa5a94e2444b545c6cb
+- 2026-11-22 05:04: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-108.md 466ce831e5cb6baf3a69482e65ede7ca844d24d35aa23e1a343f25f077121554
+- 2026-11-22 05:04: dono, pelo assistente, de novo: "nao fique parado". Abertos: E1.279 (K-418, devops, worktree k418-e2e-espera sobre a ponta do K-492, que formatou os mesmos specs; corte por arquivo) e E1.280 (K-533 F11, tech-lead, decisão de escopo no front).
