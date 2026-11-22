@@ -587,6 +587,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.517 (tech-lead): revalidação do review da ADR 0038.
 - E1.518 (qa-engineer): revalidação do QA da ADR 0038.
 - E1.519 (react-frontend): K-533, defeito na develop do front depois do merge da F6b.
+- E1.520 (devops-engineer): K-418, o assistente fez git merge da develop sobre a branch do K-418 e o único conflito ficou em e2e/tests/intensivo-sistemico.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2136,3 +2137,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:31: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-126.md 76ec363575dcc928a5ec6160daa6e9b35ec4acaeade6dd317471fd319e5e932f
 - 2026-11-22 11:32: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-51.md 48e7149f86e2d5269a0e68baa8c0af93d8772f33ceb6283d10a4871254bbb3dc
 - 2026-11-22 11:33: E1.518 (revalidação do QA da ADR 0038) aprovada em f1815254: A1 a A4 fechados; A9 recomendado (falha nomeada no oráculo de G2, G4, F11 e Lighthouse) no K-581. Falta o review E1.517. Lote do front do K-565 vermelho (fila1588f e fila1588): só o IF-D5 (intensivo-filtros:761, verificarSemPessoa acha responsável no catálogo /metricas); causa provável na develop do front (pergunta da F6b em catalogo-metricas.ts:501), não no K-565; correção E1.519 (react-frontend, worktree front-if-d5 de 3e31eed, outro repositório). K-565 front fora da fila até lá; K-572 segura ou aceita só o IF-D5 (fila1648). Lote do back do K-418 com conflito em e2e/tests/intensivo-sistemico.spec.ts (fila1527): merge pedido ao assistente, texto resolvido pelo devops-engineer depois (fila1648). K-563 com as revalidações commitado (82eebd34, f1646), no fim da fila do back.
+- 2026-11-22 11:34: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-20.md c9e374a0a8a4efee565ee41e1cc05bfe9b00c3e405d648bacaff9e0f674c60e8
+- 2026-11-22 11:35: E1.517 (revalidação do review da ADR 0038) aprovada em f1815254: A1 a A3 fechados; A7 recomendado (o mmdc do Mermaid também vem do e2e/) no K-581. ADR 0038 verde; commit, MR e lote de docs pedidos (fila1649). Fila do front: IF-D5 conhecido também na F3 e na F11 até a correção E1.519 entrar. Conflito do K-418: E1.520 (devops-engineer) resolve o texto do merge em andamento.
