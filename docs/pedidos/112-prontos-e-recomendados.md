@@ -267,6 +267,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.209 (devops-engineer): K-534, lint do stub sem-env.mjs no pronto da integração.
 - E1.210 (ux-designer): revisão de UX do K-444.
 - E1.211 (tech-lead): review do K-534 (delta do lint).
+- E1.212 (software-architect): K-532, estado real do O22 e do O26 (parecer da revisão 6 do ADR 0020 já aprovado na develop).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1014,3 +1015,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:26: E1.206 (tech-lead): review do K-444 aprovado, head e031c2bd (outro repositório); 1416/1416 nas pastas, e2e 8/8, 4 mutantes mortos. A1 (descrição do MR não pode dizer que o desktop não muda) vai ao MR; A2, A3 e o A1 do QA viram K-543. Portões verdes: pareceres e fila do front pedidos (fila1436). K-534 de volta à fila do back (c31320fa).
 - 2026-11-21 00:29: K-133 fechado como Pronto: não reproduz: medida em janela quieta (carga 1,97 a 3,49), 9 cargas com CLS total 0,030 a 0,031 e da seção 0,000, contra o 0,073 a 0,100 do bug. Lote do back do K-460 começou.
 - 2026-11-21 00:31: E1.197 (qa-engineer): QA do K-535 aprovado, sem achados, head 842b23c2; projeto filho 126 passados sem carga e com carga (8 threads por 20 s), zero timeout; contagem por arquivo igual à develop (2058 = 1957 unit + 101 filho); mutante acusado. Falta o review E1.196.
+- 2026-11-22 00:33: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-22.md e526a694b2efaca35816f4ef62a22381b5a7691ad238c3894a63159a4980b715
+- 2026-11-21 00:33: E1.196 (tech-lead): review do K-535 aprovado, head 842b23c2; lista FILHO completa, 226 arquivos nos dois lados sem perda nem duplicação; A1 vira K-544. K-535 com portões verdes: pareceres e fila do back pedidos (fila1440). E1.212 (K-532, arquiteto) lançada: a develop já tem o parecer de segurança da revisão 6 do ADR 0020 aprovado (105-o22-adr.md), contra o que o L5 disse.
