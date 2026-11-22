@@ -22,7 +22,7 @@ Pedido 112, etapa E1.1 (`software-architect`). Plano sem código. Ele continua `
   - monta os três contextos, inclusive os índices BM e AC, que chamam `horasUteisEntre` por segmento (`:86-90`);
   - calcula as métricas que vêm antes da removida;
   - só então percebe que falta o schema (`:97-102`).
-- **O passo 2 do plano 110 (lote 2 do 092) não foi feito.** A função `horasUteisEntre` (`calendario.ts:323-342`) ainda percorre o intervalo dia a dia.
+- **O passo 2 do plano 110 (lote 2 do 092) não estava feito na `b040fb7e`.** Naquele commit, a função `horasUteisEntre` percorria o intervalo dia a dia. **Atualização K-526:** o lote 2 entrou depois. No head atual, `horasUteisEntre` (`calendario.ts:323-342`) chama primeiro o caminho rápido `msUteisRapido` (`:329`), que soma d0 e d1 pelo laço e conta os dias do meio em forma fechada (`:293-317`). Só quando esse caminho devolve `undefined` a função percorre o intervalo dia a dia (`:331-341`).
 - **O commit `e90993ee` (branch `fix/k174-docs-contratos-carga`, anotado pelo K-331) não entra.** Ele põe um cache de leitura do disco em `insumos.test.ts` (10 inserções e 2 remoções; `docs/engineering/110-branches-antigas.md:76-82`). O custo medido não está na leitura do disco, e os casos de `insumos.test.ts` levam de 26 a 67 ms (pedido 092). O cache esconde o sintoma e não toca o caso que estoura. A branch segue para descarte pela decisão 7a do pedido 104.
 
 ### Por que o caso estoura
