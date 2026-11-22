@@ -535,6 +535,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.465 (tech-lead): revalidação do review do K-234 Lote 2b.
 - E1.466 (qa-engineer): revalidação do QA do K-234 Lote 2b.
 - E1.467 (security-engineer): revalidação de segurança do K-234 Lote 2b.
+- E1.468 (node-backend): K-548, segurança A1 bloqueante e review A3 (server/tests/leitura-contratos.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1962,3 +1963,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:07: E1.462 (QA do K548-4) aprovado em db9033c2, 0 bugs: 414 e 83 testes; mutantes MU-10 a MU-19 mortos; A1 (CT-22 espera o K548-1), A2 (R1 por contagem), A3 (rota O1 só no ramo semDadoReal), A4 (guarda de suíte vazia no teste de import) viram cartão. Observação ao arquiteto: paraLeitura roda na carga do módulo, inclusive no servidor (falha fechada). Faltam review E1.461 e segurança E1.463.
 - 2026-11-22 10:08: E1.463 (segurança do K548-4) reprovada em db9033c2: A1 (o teste do apontamento não prova o 500 com chave a mais; R3 e AB5 sem prova na rota com dado de pessoa) e A2 (R6 só confere raiz objeto; PV1 é união e o mutante com estado num ramo passa) bloqueantes; A3 (corpos reais para A5, A10 e n) recomendado, pode ir ao K548-7. Volta única ao autor quando o review E1.461 chegar.
 - 2026-11-22 10:08: E1.467 (revalidação de segurança do K-234 L2b) aprovada em 16b5dfa8 com A1 recomendado que volta por regra: o toque incremental grava host_sha256 e roda com coleta parcial, então o host novo vira base pela linha do toque e quebra a decisão A3 para o host; correção: não gravar o host no incremental ou excluir carga_toque incremental da base, com teste no molde do A3. Volta única depois de review E1.465 e QA E1.466.
+- 2026-11-22 10:10: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-59.md 1c81d8d5256b4f560470821656e9a7762e36f97cda028f02029d4d5c673b5f85
+- 2026-11-22 10:10: E1.461 (review do K548-4) aprovado em db9033c2, A1 a A5 recomendados. Volta única E1.468 ao node-backend: segurança A1 e A2 (com review A3 e A4) e os recomendados baratos. E1.466 (revalidação do QA do K-234 L2b) aprovada em 16b5dfa8: os 6 sobreviventes morrem, T4 equivalente; o .pg cobre o A1 do review pela leitura (prova no CI). Falta o review E1.465; depois, volta pelo A1 da segurança (host do toque incremental).
