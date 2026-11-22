@@ -1,6 +1,6 @@
 # K-501 - Chamados sem sistema no S12 (Chamados por sistema)
 
-Propósito: definir como o cartão S12 mostra os chamados sem sistema, contados à parte pelo K-460, para que a soma bata com o total do mês. Público: react-frontend, qa-engineer, tech-lead. Pedido 112, etapa E1.77. Estado: especificação do ux-designer; a validação do usuário no protótipo não se aplica (sem tela nova, só uma linha de texto no padrão já validado), mas a escolha entre as alternativas vai ao usuário como R-DECISAO se ele quiser rever.
+Propósito: definir como o cartão S12 mostra os chamados sem sistema, contados à parte pelo K-460, para que a soma bata com o total do mês. Público: react-frontend, qa-engineer, tech-lead. Pedido 112, etapas E1.77 e E1.274 (a E1.274 acrescenta tabela alternativa, 375 px, os dois temas e o O17). Estado: especificação do ux-designer; a validação do usuário no protótipo não se aplica (sem tela nova, só uma linha de texto no padrão já validado), mas a escolha entre as alternativas vai ao usuário como R-DECISAO se ele quiser rever.
 
 ## Contexto
 
@@ -114,8 +114,24 @@ As frases usam a ordem "Fora de...: N chamados" para não depender de concordân
 
 Rastreabilidade: o qa-engineer converte cada `CA-n` em teste (nome ou comentário com o `CA-n`). O snapshot `docs/contratos/snapshots/resultados/S12.json` desta base é só o JSON Schema e não traz os campos novos: os testes de unidade usam fixtures próprias. O **mock do e2e precisa de uma variante com `meses[].semSistema` e `semSistemaJanela`** (campos trazidos pelo K-460), mais uma variante só com chamados sem sistema (`porSistema` vazio) e a variante atual sem os campos.
 
+## Tabela alternativa, leitor de tela, 375 px e temas (E1.274)
+
+O `Barras` já gera a tabela equivalente do gráfico (legenda = `descricao`, `Barras.tsx:171`); não muda. Por isso a frase "Fora do gráfico: ..." na `descricao` (CA-8a) chega à tabela alternativa e ao leitor de tela, e a tabela continua só com sistemas nomeados (sem linha "Sem sistema informado").
+
+- `CA-10` QUANDO N é maior que 0 e há sistema nomeado O SISTEMA DEVE exibir a frase "Fora do gráfico: {N} {chamado/chamados} sem sistema informado." na legenda (caption) da tabela alternativa do gráfico, e a tabela DEVE listar só sistemas nomeados.
+- `CA-11` QUANDO N é maior que 0 O SISTEMA DEVE manter as linhas `s12-sem-sistema` e `s12-sem-sistema-janela` como parágrafos de texto comuns (não `aria-hidden`, sem `role="alert"`), lidos na ordem gráfico, linha, tabela, linha.
+- `CA-12` ENQUANTO a largura da janela é 375 px O SISTEMA DEVE quebrar as linhas de sem sistema em várias linhas de texto, sem rolagem horizontal da página e sem texto cortado, com as barras e a tabela como hoje.
+- `CA-13` ENQUANTO o tema é claro ou escuro O SISTEMA DEVE desenhar as linhas de sem sistema com o token `text-texto-2`, sem cor literal, e a informação DEVE ser legível sem depender de cor (só palavra e número). Contraste: `lido`; o QA mede com axe nos dois temas.
+
+## O17 tem o mesmo problema? Sim, e o conserto é maior
+
+- Evidência (`lido`): `packages/metricas/src/acelerato/o17.ts:27-52`. O `porSistema` filtra `semSistemaAC` (K-460/K-513), mas `base` usa `defeitos.length`, que inclui os sem sistema, e `porCausa` também os conta. Logo a soma das barras "Por sistema" fica menor que a base ("N incidentes encerrados") e que a soma da causa raiz.
+- Diferença para o S12: o contrato do O17 (`schemas.ts:1164-1176`) **não tem campo de marcador** (o comentário diz "não há campo à parte"). O S12 só precisa de front; o O17 precisa antes de um campo novo no contrato e no cálculo (`semSistema` inteiro opcional, mesma regra: ausente ou 0 = nada na tela). Isso é back-end e contrato, fora desta especificação.
+- Desenho proposto para quando o campo existir (mesmo desenho do S12, alternativa A): sob as barras "Por sistema", linha "Sem sistema informado: {N} {incidente/incidentes}. Fora das barras; com eles, os sistemas somam os incidentes encerrados ({T})." e, na descrição do gráfico, "Fora do gráfico: {N} {incidente/incidentes} sem sistema informado." Caso sem sistema nomeado: "Nenhum sistema com nome no período." e a linha só com N. A unidade é incidente, nunca chamado. Os critérios CA-0 a CA-13 valem com "incidente" no lugar de "chamado" e `base.n` no lugar de T.
+- Enquanto o campo não existir, o cartão do O17 não pode afirmar que as barras fecham com o total; nenhuma frase nova de fechamento entra sem o dado.
+
 ## Fora do escopo e perguntas
 
-- Nenhuma pergunta de regra de negócio: a definição de "sem sistema" é a do K-460.
-- Fora do escopo: o O17 (porSistema de incidentes) tem a mesma lacuna, mas o K-460 não o trata; se o usuário quiser o mesmo desenho lá, vira demanda própria.
+- Nenhuma pergunta de regra de negócio sobre o S12: a definição de "sem sistema" é a do K-460.
+- Pergunta ao dono (R-DECISAO), O17: abrir demanda para o contrato e o cálculo do O17 ganharem `semSistema` e a tela o mesmo desenho? Opções: (1) sim, mesmo desenho do S12 (recomendado: mesma lacuna, mesmo padrão, custo pequeno); (2) não, aceitar que as barras do O17 não fechem com a base; (3) só uma nota fixa sem contagem (não recomendado: sem número o leitor não fecha a conta).
 - Hipótese (não validada com o usuário): o texto "Sem sistema informado" é entendido pelo time de sustentação sem explicação; confirmar na homologação.
