@@ -335,6 +335,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.264 (tech-lead): review do K-543.
 - E1.265 (tech-lead): volta do K-551, caso de versão menor com src mudado.
 - E1.266 (node-backend): volta do K-544, guarda lendo as subpastas de server/tests.
+- E1.267 (tech-lead): review do K-551 (revalidação).
+- E1.268 (qa-engineer): QA do K-551 (revalidação).
+- E1.269 (security-engineer): segurança do K-551 (revalidação).
+- E1.270 (tech-lead): review do K-544 (revalidação).
+- E1.271 (qa-engineer): QA do K-544 (revalidação).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1228,3 +1233,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:15: E1.257 (qa-engineer): revalidação 2 do QA do K-530 aprovada, d03f9f17, sem bug; 31/31; 6 de 8 mutantes mortos, B5 equivalente, B1 (filtro status em_andamento) só se prova no pg: A1 recomendado vira K-559. Docs batem com o código; changelog.d segue. Portões do K-530 verdes no head d03f9f17 (review E1.256, QA E1.257, segurança E1.258): pareceres e fila do back pedidos (fila1499). Voltas lançadas: E1.265 (K-551, tech-lead-106) e E1.266 (K-544, node-backend-34), instâncias novas. Cartões: K-559 (K-530 QA A1), K-560 (recomendados do K-551), sem cartão do K-544: os dois achados entraram na volta.
 - 2026-11-22 04:16: E1.265 (tech-lead, volta do K-551): caso da version 0.4.9 abaixo da publicada com src mudado, rc 1 esperado; 9/9 com carga 2,84; mutante M3 morto em pasta própria (mktemp -d); shellcheck limpo; só scripts/trava-versao-contratos.test.sh. Commit pedido em dois (pareceres, depois o teste; fila1500); depois a revalidação do review.
 - 2026-11-22 04:16: K-530 pareceres commitados 24cd8e26 (local; push quando o GitDev voltar), na fila do back depois do K-517 e do K-545 (fila1499). E1.266 (node-backend, volta do K-544): varredura recursiva em filho-lista.test.ts, caso da subpasta, aspas duplas e crase; 6/6, tsc limpo; mutantes M5, M8, M8b, M8c mortos em pasta própria. Commit pedido em dois (fila1501); depois a revalidação.
+- 2026-11-22 04:18: K-551 commitado a581b941 (pareceres) e e06c1e55 (volta), K-544 fc368085 (pareceres) e 9c3f84a1 (volta), locais (fila1500, fila1501). parecer delta: K-551 review, QA e segurança e K-544 review e QA com revalida: sim; etapas E1.267 a E1.271 registradas. O selo recusa: o head só existe na worktree e o push espera o GitDev; as revalidações saem quando o push sair.
+- 2026-11-22 04:18: E1.264 (tech-lead): review do K-543 aprovado, 2af66ceb (outro repositório), sem bloqueante; pendências do autor fechadas (tsc do e2e rc 0, e2e 14/14 após prettier, vitest 12/12; as 4 falhas do mutante 1 são o mesmo Link em 4 níveis). M1 e M2 mortos, M3 vivo: A1 recomendado vira K-561. Classe T: portões verdes; parecer e fila do front pedidos (fila1502). Melhoria vista: hook R-CONFORMIDADE toma rm -rf de pasta temporária ao lado de git archive como .git; soma ao K-558.
