@@ -1171,7 +1171,8 @@ export const resultadoO17 = z.object({
     .nullable(),
   /** Motivo de `porCausa` nulo; null quando a causa raiz é publicada. */
   motivoCausaRaiz: z.string().min(1).nullable(),
-  porSistema: z.array(z.object({ sistema: z.string(), n: z.number() })),
+  /** Sistema nunca vazio (nem só espaços): incidente sem sistema não entra na lista (K-460; no O17 a natureza vem do prefixo da categoria, então não há campo à parte). */
+  porSistema: z.array(z.object({ sistema: z.string().regex(/\S/), n: z.number() })),
 })
 
 const previsaoTermino = estatisticaSchema(
@@ -1394,13 +1395,16 @@ export const resultadoS12 = z.object({
       mes,
       emAndamento: z.boolean(),
       total: z.number(),
-      porSistema: z.array(z.object({ sistema: z.string(), n: z.number() })),
+      /** Sistema nunca vazio (nem só espaços): o chamado sem sistema vai em `semSistema` (K-460). */
+      porSistema: z.array(z.object({ sistema: z.string().regex(/\S/), n: z.number() })),
+      /** Chamados do mês sem sistema (categoria nula, vazia ou só espaços): só contagem, sem proporção; ausente quando não há. `soma(porSistema) + semSistema = total`. */
+      semSistema: z.number().int().min(0).optional(),
     }),
   ),
   /** Janela de percentis (12 semanas): chamados e reincidentes (campo `reincidente` preenchido) por sistema. */
   reincidencia: z.array(
     z.object({
-      sistema: z.string(),
+      sistema: z.string().regex(/\S/),
       chamados: z.number(),
       /** Chamados do sistema com o campo `reincidente` informado: denominador da proporção. */
       informados: z.number(),
@@ -1408,6 +1412,14 @@ export const resultadoS12 = z.object({
       proporcao: taxaSchema,
     }),
   ),
+  /** Chamados da janela sem sistema, fora de `reincidencia` (K-460): só contagem, sem proporção; ausente quando não há. Com `reincidencia`, fecha com `cobertura`. */
+  semSistemaJanela: z
+    .object({
+      chamados: z.number().int().min(0),
+      informados: z.number().int().min(0),
+      reincidentes: z.number().int().min(0),
+    })
+    .optional(),
   /** Pedido 099 (D9): null = o registro posterior de exceção de SLA não tem fonte (nunca 0%); vem com a nota `excecao-sla-s12-sem-fonte`. */
   excecaoSla: taxaSchema.nullable(),
   /** Notas da publicação sem dado (os textos vivem em `origem.ts`). */

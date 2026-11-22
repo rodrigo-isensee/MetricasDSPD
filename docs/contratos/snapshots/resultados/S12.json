@@ -174,7 +174,8 @@
               "type": "object",
               "properties": {
                 "sistema": {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "\\S"
                 },
                 "n": {
                   "type": "number"
@@ -186,6 +187,11 @@
               ],
               "additionalProperties": false
             }
+          },
+          "semSistema": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           }
         },
         "required": [
@@ -203,7 +209,8 @@
         "type": "object",
         "properties": {
           "sistema": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           },
           "chamados": {
             "type": "number"
@@ -283,6 +290,32 @@
         ],
         "additionalProperties": false
       }
+    },
+    "semSistemaJanela": {
+      "type": "object",
+      "properties": {
+        "chamados": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "informados": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "reincidentes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "chamados",
+        "informados",
+        "reincidentes"
+      ],
+      "additionalProperties": false
     },
     "excecaoSla": {
       "anyOf": [

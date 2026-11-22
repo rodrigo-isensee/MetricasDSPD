@@ -255,6 +255,45 @@ describe('GET /api/v1/metricas/:id', () => {
     expect((await get(mock.app, '/api/v1/metricas/O17')).json().campoDisponivel).toBe(true);
   });
 
+  it('K-460: S12 com chamados sem sistema responde 200 no schema, sem linha de sistema vazio e com a contagem à parte', async () => {
+    const semSistema = (i: number) => (i % 5 === 0 ? (i % 10 === 0 ? '' : '   ') : null);
+    const suja = {
+      ...base,
+      ac: { ...base.ac, chamados: base.ac.chamados.map((c, i) => (semSistema(i) === null ? c : { ...c, categoria_sistema: semSistema(i) as string })) },
+    };
+    const { app } = await montar(bancoDoMock(suja));
+    const r = await get(app, '/api/v1/metricas/S12');
+    expect(r.statusCode).toBe(200);
+    const j = r.json() as {
+      meses: { total: number; porSistema: { sistema: string; n: number }[]; semSistema?: number }[];
+      reincidencia: { sistema: string; chamados: number }[];
+      semSistemaJanela?: { chamados: number };
+      cobertura: { total: number };
+    };
+    expect(SCHEMAS_RESULTADO.S12.safeParse(j).success).toBe(true);
+    expect(j.meses.flatMap((m) => m.porSistema).every((x) => x.sistema.trim() !== '')).toBe(true);
+    expect(j.meses.reduce((t, m) => t + (m.semSistema ?? 0), 0)).toBeGreaterThan(0);
+    for (const m of j.meses) expect(m.porSistema.reduce((t, x) => t + x.n, 0) + (m.semSistema ?? 0)).toBe(m.total);
+    expect(j.reincidencia.every((x) => x.sistema.trim() !== '')).toBe(true);
+    expect(j.reincidencia.reduce((t, x) => t + x.chamados, 0) + (j.semSistemaJanela?.chamados ?? 0)).toBe(j.cobertura.total);
+  });
+
+  it('K-460: O17 com chamados sem sistema responde 200 no schema, sem linha de sistema vazio e com a base inteira', async () => {
+    const semSistema = (i: number) => (i % 5 === 0 ? (i % 10 === 0 ? '' : '   ') : null);
+    const suja = {
+      ...base,
+      ac: { ...base.ac, chamados: base.ac.chamados.map((c, i) => (semSistema(i) === null ? c : { ...c, categoria_sistema: semSistema(i) as string })) },
+    };
+    const { app } = await montar(bancoDoMock(suja));
+    const r = await get(app, '/api/v1/metricas/O17');
+    expect(r.statusCode).toBe(200);
+    const j = r.json() as { base: { n: number }; porSistema: { sistema: string; n: number }[] };
+    expect(SCHEMAS_RESULTADO.O17.safeParse(j).success).toBe(true);
+    expect(j.porSistema.length).toBeGreaterThan(0);
+    expect(j.porSistema.every((x) => x.sistema.trim() !== '')).toBe(true);
+    expect(j.porSistema.reduce((t, x) => t + x.n, 0)).toBeLessThan(j.base.n);
+  });
+
   it('o contrato OpenAPI não tem rota, parâmetro nem campo de pessoa', async () => {
     const { app } = await montar();
     await app.ready();
