@@ -2026,3 +2026,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:36: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-118.md 1c81b317d4d9f34c33bebe0b62f4baa249e96d56127586fe4872575ef047ebce
 - 2026-11-22 10:36: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-43.md 1bd6e96244b993a4000b3edbf5df29851a8ede0d180effadfba66e3cbaf4291b
 - 2026-11-22 10:37: K-234 Lote 3 volta enviada (6dc6f765); revalidações E1.487 review, E1.488 QA, E1.489 segurança.
+- 2026-11-22 10:37: E1.484 (F3): nenhuma das 11 falhas é da F3: 2 por ENOSPC no /tmp e 9 caem igual na develop do front sem a F3. Decisão técnica do Jarvis: mesclar a F3 se o e2e repetir só essas 9; elas ficam conhecidas nos lotes do front até o cartão K-572 (aberto) as corrigir; limpeza do /tmp pedida (fila1630). ADR 0037 e inventário do corte integrados (MR !183, develop 5c26f8c6). Lote do back do K-492 começou.
