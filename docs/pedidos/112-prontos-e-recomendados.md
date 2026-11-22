@@ -251,6 +251,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.193 (qa-engineer): QA do K-534 (revalidação 2).
 - E1.194 (tech-lead): review do lote do front K-516/K-458/K-518 (revalidação).
 - E1.195 (qa-engineer): QA do lote do front K-516/K-458/K-518 (revalidação).
+- E1.196 (tech-lead): review do K-535.
+- E1.197 (qa-engineer): QA do K-535.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -950,3 +952,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:30: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-52.md d808420695e1f9041ac7fd552808d8b57eda4530b7959955652663d5ef489968
 - 2026-11-21 23:31: Volta do lote do front commitada e5df110d (outro repositório); revalidações E1.194 (review) e E1.195 (QA) lançadas. K-460 com prettier (f9c56671); itens do lote do back rodam um a um.
 - 2026-11-21 23:31: K-538 na develop do back (MR !151, develop 515889fe). E1.193 (qa-engineer): revalidação 2 do QA do K-534 aprovada; varredura 8/8, mutantes acusados; A1 recomendado (regex STUB casa até o import) vira K-540. K-535 commitado 842b23c2; review e QA a seguir.
+- 2026-11-21 23:31: portões lançados: E1.196 K-535; E1.197 K-535.
+- 2026-11-21 23:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-82.md 46265a5f85fdc70468139ff9a92f8e5f6b78abd64a088b4fd5ff667e50ec7f80
+- 2026-11-21 23:32: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-53.md 43a8435e0ae337b25c65b92c2bf5d137629b1ebb530d305cc8ead102b63c26ba
+- 2026-11-21 23:32: Portões do K-535 (classe N) selados: E1.196 review (tech-lead-82) e E1.197 QA (qa-engineer-53); lançados depois do lote do K-523, que começou (load 2,90).
