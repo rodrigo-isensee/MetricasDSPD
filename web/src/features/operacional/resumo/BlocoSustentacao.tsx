@@ -53,7 +53,10 @@ function ConteudoSustentacao() {
       <p className="text-xs text-texto-2" data-testid="nota-janelas-alerta">
         Esta faixa olha as últimas {JANELA_ALERTA}; a aba {ROTULO_VISAO.sustentacao} olha o período
         escolhido no filtro (padrão: 6 meses). Por isso os resultados podem ser diferentes.{' '}
-        <Link to={destinoVisao('sustentacao')} className="alvo text-acento underline">
+        <Link
+          to={destinoVisao('sustentacao')}
+          className="alvo inline-flex items-center text-acento underline"
+        >
           Abrir a aba {ROTULO_VISAO.sustentacao}
         </Link>
       </p>

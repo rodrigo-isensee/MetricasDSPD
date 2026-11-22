@@ -55,6 +55,10 @@ describe('FrescorFonte', () => {
     expect(
       screen.getByRole('link', { name: 'Detalhes da coleta (página Dados): BusinessMap' }),
     ).toHaveAttribute('href', '/dados?fonte=bm')
+    // K-444: o link é um item da linha de flex (sozinho), com alvo de toque
+    expect(
+      screen.getByRole('link', { name: 'Detalhes da coleta (página Dados): BusinessMap' }),
+    ).toHaveClass('alvo')
   })
 
   it('Acelerato no cenário padrão: atual, sem aviso de falha e Detalhes da coleta aponta para a aba certa', async () => {
@@ -138,6 +142,8 @@ describe('SemDadosDaFonte', () => {
     expect(await screen.findByText('Ainda não há dados desta fonte')).toBeInTheDocument()
     expect(screen.getByText(/primeira coleta do Acelerato ainda não terminou/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Voltar à Visão geral' })).toHaveAttribute('href', '/')
+    // K-444: link sozinho, alvo de toque
+    expect(screen.getByRole('link', { name: 'Voltar à Visão geral' })).toHaveClass('alvo')
   })
 })
 

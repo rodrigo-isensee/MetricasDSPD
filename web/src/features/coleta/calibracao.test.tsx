@@ -60,6 +60,10 @@ describe('calibração: componentes', () => {
     expect(
       screen.getByRole('link', { name: 'Saiba mais sobre o período de ajuste' }),
     ).toHaveAttribute('href', '/dados?fonte=ac#calibracao')
+    // K-444: link sozinho (item de flex ao lado do parágrafo) leva .alvo, 44 px no toque
+    expect(screen.getByRole('link', { name: 'Saiba mais sobre o período de ajuste' })).toHaveClass(
+      'alvo',
+    )
   })
 
   it('"Pede atenção" omite métricas em calibração e avisa; o id do item vale quando não há código', () => {

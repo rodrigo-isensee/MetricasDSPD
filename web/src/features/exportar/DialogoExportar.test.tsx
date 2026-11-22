@@ -119,6 +119,10 @@ describe('Exportar de um painel', () => {
       'href',
       '/preferencias',
     )
+    // K-444: link dentro de frase ("... neste painel ou em Preferências."), isento dos 44 px e marcado para o A11Y-13
+    expect(within(dlg).getByRole('link', { name: 'Preferências' })).toHaveAttribute(
+      'data-link-em-frase',
+    )
     expect(within(dlg).getByRole('button', { name: 'Gerar arquivo' })).toBeDisabled()
   })
 

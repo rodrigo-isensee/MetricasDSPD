@@ -132,7 +132,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
           </p>
           {t4Visivel && (
             <p className="text-sm">
-              <a className="alvo text-acento underline" href="#t4">
+              <a className="alvo inline-flex items-center text-acento underline" href="#t4">
                 Leia junto com Demanda × capacidade (T4)
               </a>
             </p>

@@ -17,13 +17,13 @@ export function Rodape() {
           {data ? `Dados até ${fmtData(data)}.` : ''}
         </p>
         <p className="flex flex-wrap gap-x-4 gap-y-1">
-          <Link to="/ajuda" className="text-acento underline">
+          <Link to="/ajuda" className="alvo text-acento underline">
             Ajuda
           </Link>
-          <Link to="/ajuda#regras" className="text-acento underline">
+          <Link to="/ajuda#regras" className="alvo text-acento underline">
             Regras de uso
           </Link>
-          <Link to="/ajuda#catalogo" className="text-acento underline">
+          <Link to="/ajuda#catalogo" className="alvo text-acento underline">
             Catálogo de métricas
           </Link>
         </p>

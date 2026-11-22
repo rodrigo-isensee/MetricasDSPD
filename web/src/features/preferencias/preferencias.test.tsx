@@ -238,6 +238,10 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     await u.click(botao)
     const dlg = await screen.findByRole('dialog', { name: 'Métricas desta visão' })
     expect(within(dlg).getAllByRole('checkbox')).toHaveLength(27)
+    // K-444: "se edita em Preferências" é link dentro de frase: isento dos 44 px, marcado para o A11Y-13
+    expect(within(dlg).getByRole('link', { name: 'Preferências' })).toHaveAttribute(
+      'data-link-em-frase',
+    )
     await u.click(within(dlg).getByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
     expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
       'Métricas: 11 de 12 (+15 complementares)',
@@ -612,6 +616,10 @@ describe('outras telas', () => {
     )
     expect(screen.queryByRole('button', { name: /Ocultar esta métrica/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Métricas:/ })).not.toBeInTheDocument()
+    // K-444: o link vem depois de frase terminada em ponto: está sozinho, 44 px no toque
+    expect(
+      within(screen.getByTestId('preferencias-valem')).getByRole('link', { name: 'Preferências' }),
+    ).toHaveClass('alvo', 'inline-flex', 'items-center')
   })
 
   it('ocultos salvos antes da mudança (ids ei-*) continuam valendo, a seção sai do "Ir para" e a chave solta `espera-invisivel` é ignorada', async () => {

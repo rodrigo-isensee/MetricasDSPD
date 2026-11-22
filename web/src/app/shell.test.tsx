@@ -190,10 +190,10 @@ describe('Erros de rota', () => {
 
   it('PaginaNaoEncontrada tem h1 e link para a Visão geral', async () => {
     montar('/zzz', [{ path: '*', Component: PaginaNaoEncontrada }])
-    expect(await screen.findByRole('link', { name: 'Ir para a Visão geral' })).toHaveAttribute(
-      'href',
-      '/',
-    )
+    const link = await screen.findByRole('link', { name: 'Ir para a Visão geral' })
+    expect(link).toHaveAttribute('href', '/')
+    // K-444: link sozinho, alvo de toque
+    expect(link).toHaveClass('alvo')
   })
 })
 

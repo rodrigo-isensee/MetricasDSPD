@@ -122,7 +122,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
             ) : null}
           </SeletorLocal>
           <p className="text-sm">
-            <a className="alvo text-acento underline" href="#t1">
+            <a className="alvo inline-flex items-center text-acento underline" href="#t1">
               Veja o lead time (T1)
             </a>
           </p>

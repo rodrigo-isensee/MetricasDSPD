@@ -169,7 +169,7 @@ export function DialogoExportar({
                     </p>
                     <p className="text-texto-2">
                       Escolha as métricas em &quot;Métricas&quot; neste painel ou em{' '}
-                      <Link to="/preferencias" className="text-acento underline">
+                      <Link to="/preferencias" data-link-em-frase className="text-acento underline">
                         Preferências
                       </Link>
                       .

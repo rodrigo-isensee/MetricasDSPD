@@ -85,7 +85,7 @@ export function BotaoMetricas() {
           </Dialog.Title>
           <Dialog.Description className="mt-1 text-sm text-texto-2">
             Marque o que aparece. Vale para esta visita; o padrão se edita em{' '}
-            <Link to="/preferencias" className="text-acento underline">
+            <Link to="/preferencias" data-link-em-frase className="text-acento underline">
               Preferências
             </Link>
             .

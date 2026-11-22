@@ -26,6 +26,10 @@ describe('O6 Previsibilidade e links para o O15', () => {
     expect(
       screen.getByRole('link', { name: 'Onde os bugs são encontrados (O15)' }),
     ).toHaveAttribute('href', '#o15')
+    // K-444: link dentro de frase, isento dos 44 px, marcado para o A11Y-13
+    expect(
+      screen.getByRole('link', { name: 'Onde os bugs são encontrados (O15)' }),
+    ).toHaveAttribute('data-link-em-frase')
   })
 
   it('com o O15 oculto nas preferências, o O13 cita o O15 em texto, sem link morto', async () => {

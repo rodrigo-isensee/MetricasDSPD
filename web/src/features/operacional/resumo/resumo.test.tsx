@@ -453,6 +453,12 @@ describe('Resumo: alertas por fonte (CA-28)', () => {
         name: 'Abrir a aba Sustentação',
       }),
     ).toHaveAttribute('href', expect.stringContaining('cadencia=sustentacao'))
+    // K-444: depois do ponto final o link está sozinho: 44 px no toque, e inline-flex para o min-height valer dentro do <p>
+    expect(
+      within(screen.getByTestId('nota-janelas-alerta')).getByRole('link', {
+        name: 'Abrir a aba Sustentação',
+      }),
+    ).toHaveClass('alvo', 'inline-flex', 'items-center')
     expect((await numero('s2')).querySelector('[data-status="dentro"]')).not.toBeNull()
   })
 })

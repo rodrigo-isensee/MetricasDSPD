@@ -318,7 +318,7 @@ export default function VisaoGeralPage() {
       />
       <p className="text-sm text-texto-2" data-testid="preferencias-valem">
         As preferências de métricas valem para os painéis. Esta tela mostra tudo.{' '}
-        <Link to="/preferencias" className="text-acento underline">
+        <Link to="/preferencias" className="alvo inline-flex items-center text-acento underline">
           Preferências
         </Link>
       </p>

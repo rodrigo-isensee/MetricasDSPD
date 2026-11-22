@@ -52,5 +52,17 @@ describe('Ajuda: termos autoexplicativos', () => {
       'href',
       '/ajuda#catalogo',
     )
+    // K-444: os três links do rodapé são links sozinhos, com alvo de toque
+    for (const nome of ['Ajuda', 'Regras de uso', 'Catálogo de métricas'])
+      expect(within(rodape).getByRole('link', { name: nome })).toHaveClass('alvo')
+  })
+
+  it('K-444: as âncoras dentro da frase "Usamos P50..." levam o marcador data-link-em-frase', async () => {
+    renderizarApp('/ajuda')
+    const ancora = (await screen.findAllByRole('link', { name: 'P50' })).find((a) =>
+      a.getAttribute('href')?.includes('#termo-p50'),
+    )
+    expect(ancora).toHaveAttribute('data-link-em-frase')
+    expect(ancora).not.toHaveClass('alvo')
   })
 })
