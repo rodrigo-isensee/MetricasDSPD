@@ -492,6 +492,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.422 (tech-lead): review do Lote 2 do K-234.
 - E1.423 (qa-engineer): QA do Lote 2 do K-234.
 - E1.424 (security-engineer): segurança do Lote 2 do K-234.
+- E1.425 (tech-lead): review do K548-1.
+- E1.426 (qa-engineer): QA do K548-1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1805,3 +1807,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:00: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-100.md 6b1e0d9d9c0840186adfa6f71d1c0ef4ffa8712e0cb18485e8229e827edfcfd2
 - 2026-11-22 09:00: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-32.md 78577879d8a25c7acf3775443ab9538dd617385cdd1a3daa47b4e4c8b8ad303b
 - 2026-11-22 09:00: K-234 L2: docs commitados (c3f52b04); a conferência acusou o parecer de QA do Lote 1 por base anterior ao commit dos pareceres (erro do Jarvis); E1.421 (qa-engineer) confere que é idêntico; entrega conferida em c3f52b04. Portões do Lote 2: E1.422 review, E1.423 QA, E1.424 segurança. ADR 0037: parecer aprovado commitado (5fb53a45) e estilo do inventário (abca7d55); MR de docs na janela.
+- 2026-11-22 09:00: entrega conferida fada8958eee26ff9ecbfa08bee557fdcc66d9877
+- 2026-11-22 09:00: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-155.md 4177a722c592606b8e6128ee924d30c0567ea28ed14da211db564148f912ebc1
+- 2026-11-22 09:01: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-101.md 43d3ff64b3de4834072ba5c907de2b6b2ee45c800490bbdcc15f6b853fd2776e
+- 2026-11-22 09:01: K548-1 commitado e enviado (42239a59 código e fotografias, fada8958 política); entrega conferida; portões E1.425 review e E1.426 QA. E1.421 (QA) confirmou que o parecer do Lote 1 na branch do Lote 2 é idêntico (mesmo blob) e não foi alterado. E1.420 (K-569 pela ADR 0037) feito: INICIO_DOS_DADOS só em packages/metricas/src/core/criterios.ts, instanteInicioDosDados derivado (03:00 UTC), varredura importa da biblioteca, bordas 02:59:59Z e 03:00:00Z; 35 e 3 testes; recorte_desde gravado passa a ser o instante. Commit pedido (fila1603); depois, review e QA de novo.
