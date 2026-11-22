@@ -480,6 +480,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.410 (node-backend): K-548, S3 no classificador e na política.
 - E1.411 (security-engineer): K-548, parecer de segurança da S1 antes do K548-4.
 - E1.412 (react-frontend): K-533, o pronto do web exige 100% e web/src/lib/useMediaQuery.
+- E1.413 (software-architect): K-569, A1 bloqueante (o oráculo de ausência do texto 2025-01-01 no código falha por causa do feriado de 1º de janeiro em packages/metricas/src/core/calendario.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1765,3 +1766,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:49: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-47.md 86fac58acb938c4ef27b3b57780be6030776177fef4b20b7edb6bb44a2ad086f
 - 2026-11-22 08:49: lote do front da F6b vermelho só pela cobertura: web/src/lib/useMediaQuery.ts linha 13 sem teste (o web exige 100%); e2e da F6b 6/6. Volta E1.412 ao react-frontend: teste do hook, sem mudar o hook nem o limite.
 - 2026-11-22 08:50: detalhe do vermelho da F6b: além de useMediaQuery.ts:13, CatalogoPage.tsx:107 com ramo descoberto (93,75%). O brief da E1.412 só cita o hook; quando ela voltar, o Jarvis confere a cobertura do CatalogoPage e, se faltar, manda o complemento ao mesmo autor.
+- 2026-11-22 08:50: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-41.md 467111fd25751832fdaa8ed88dce7d4387606042efb8bed77d342b5d18948923
+- 2026-11-22 08:50: E1.409 (review da ADR 0037) reprovado: A1 (oráculo de ausência falha pelo feriado de 1º de janeiro no calendário) e A2 (a varredura do K-569 corta no processo, não na API) bloqueantes; A3 e A5 de texto; A4 (métricas do Acelerato contadas pelo encerramento têm a mesma dúvida de âncora da 8a) vira pergunta ao dono escrita pelo arquiteto. E1 insuficiente por carga pendente aceito como aplicação da 9A, valendo para qualquer janela que cruze o início da carga. O K-569 muda o patch (fronteira em 03:00 UTC) e volta a review e QA depois da ADR. Volta única ao arquiteto (E1.413).
