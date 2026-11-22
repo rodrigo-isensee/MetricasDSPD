@@ -513,6 +513,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.443 (qa-engineer): K-235, a conferência da entrega acusou docs/qa/112-k235-lote3.
 - E1.444 (tech-lead): K-235, a conferência da entrega acusou o parecer docs/reviews/112-k235-lote3.
 - E1.445 (security-engineer): K-235, a conferência da entrega acusou o parecer docs/security/112-k235-lote3.
+- E1.446 (node-backend): K-234, QA A4 bloqueante e review A3 (o dublê em server/tests/businessmap-coleta-duble.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1883,3 +1884,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:23: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-34.md 94b69b3827bf9ef6eff1c330b8151f5ba6dec5fccfef3d7f950c1b777c85b586
 - 2026-11-22 09:23: entrega conferida f50181fa01cfaf6d6808d93ffcb700d0694c06e8
 - 2026-11-22 09:23: K-485 (versão nova dos pacotes) integrado na develop (MR !181, develop 810754a2); cartão em Pronto; falta o front fixar a versão antes da promoção à homolog com o K-545. Lote do front da F3 começou (fila1584). K548-1 commitado (de8c93e6) e na fila de lotes. K-569 pela ADR enviado (999b9e7e). Natureza do K-235: conferência da entrega cumpriu depois de declarar os pareceres herdados do Lote 3 (E1.443 a E1.445, conferidos pelos próprios portões); portões E1.440 review, E1.441 QA, E1.442 segurança. E1.438 (K-234 L2b) feito: varredura compara endereço e quadros, carga e portão do toque comparam o endereço, quadros_sha256 na forma nova; 104 testes.
+- 2026-11-22 09:25: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-55.md 038759232a3491404bc5c5caa89c0f4919210b29b5260429bd4ae23ad4425132
+- 2026-11-22 09:25: E1.434 (revalidação do review do K-234 L2) aprovada em 913c8bc3; A3 recomendado (dublê ordena fixo) coincide com o A4 bloqueante do QA. Segunda volta E1.446 ao node-backend, só dublê e testes.
