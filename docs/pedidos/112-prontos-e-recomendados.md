@@ -516,6 +516,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.446 (node-backend): K-234, QA A4 bloqueante e review A3 (o dublê em server/tests/businessmap-coleta-duble.
 - E1.447 (tech-lead): revalidação do review do K-569 (volta 3).
 - E1.448 (qa-engineer): revalidação do QA do K-569 (volta 3).
+- E1.449 (qa-engineer): segunda revalidação do QA do K-234 Lote 2.
+- E1.450 (tech-lead): segunda revalidação do review do K-234 Lote 2.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1895,3 +1897,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:29: dono, pelo assistente: "nao fique parado". K-569 volta 3 enviada (999b9e7e); a conferência acusou só os pareceres do próprio K-569 commitados depois da última conferida; revalidações E1.447 review e E1.448 QA lançadas, conferência refeita no fim. Em curso: E1.440 (review da natureza), E1.446 (segunda volta do K-234 L2), E1.439 (K548-4); lote do front da F3.
 - 2026-11-22 09:33: E1.446 (segunda volta do K-234 L2) feita: dublê segue ORDER BY e LIMIT do texto do SQL; caso de dois sucessos de hash diferente; 70/70; ORDER BY ASC e sem ORDER BY morrem; sem LIMIT 1 sobrevive e é equivalente (a produção lê só a primeira linha com ORDER BY DESC). Decisão técnica do Jarvis: aceitar o mutante como equivalente, a confirmar pelo QA. Commits pedidos (fila1613); depois, revalidação do QA e do review.
 - 2026-11-22 09:34: E1.448 (revalidação do QA do K-569, volta 3) aprovada em 999b9e7e: 37 e 3 testes; 14 de 14 mutantes mortos; A2 e A3 (.pg) seguem como cartão. Falta o review E1.447.
+- 2026-11-22 09:34: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-108.md 16149d5a13125d8bb18c32ea4725e4173ccd372c0f89457103999965558c4a08
+- 2026-11-22 09:34: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-162.md 5d8ca2186642528a1bba9af60b90bbb52136f8ae55c9c1d56473668c0b88975d
+- 2026-11-22 09:34: K-234 L2 segunda volta enviada (8c9ad374); revalidações E1.449 QA e E1.450 review.
