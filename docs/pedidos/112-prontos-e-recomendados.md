@@ -1985,3 +1985,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:17: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-115.md 7bf429b12728e301f08628831530c2b2bc15f8e1776668401fe89123035bb22f
 - 2026-11-22 10:17: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-40.md c8f531a848f47104b8c7f4a920cabc1d152732b4cbf4bac74189792b34c6c1d3
 - 2026-11-22 10:17: K548-4 volta enviada (08b539b5); revalidações E1.473 review, E1.474 QA, E1.475 segurança.
+- 2026-11-22 10:18: E1.470 (segunda revalidação do review do K-234 L2b) aprovada em 93f41f06: A6 e A7 resolvidos, sem achado aberto; 110 testes; M11 morto. Faltam QA E1.471 e segurança E1.472.
