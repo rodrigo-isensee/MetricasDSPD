@@ -208,6 +208,7 @@
 - E4.104 (react-frontend): K-542, alturaAutomatica sem uso removida.
 - E4.105 (tech-lead): review do K-542.
 - E4.106 (software-architect): K-464, conferir se o corte em 10 do O14 ainda se aplica.
+- E4.107 (tech-lead): K-485, subir a versão dos pacotes e o changelog.
 
 ## Fora do escopo
 - O que o pedido 110 já fechou (0.4.0, F2, F9a, F9b e os portões já dados); a retrospectiva do 110 é dele.
@@ -742,3 +743,5 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-22 04:13: K-542 parecer commitado 7388f723 (outro repositório, local; push quando o GitDev voltar), na fila do front depois do K-543 (fila1498).
 - 2026-11-22 04:41: brief selado docs/briefs/111-taticas-estrategicas-e-telas-software-architect-4.md 5b0ecf7bb0df9902508332b655995fd1e52be0dc8d555e2dcfaaafce2cd82255
 - 2026-11-22 04:46: E4.106 (software-architect): K-464 obsoleto. O O14 nunca passa de 6 categorias (mapa.ts:26-27 aceita só as 6 opções do campo 49; o resto vai a semCampo, o14.ts:20-22 e :73-75; comum.ts:155-165; o14.ts:47 diz "todas cabem no ranking, sem Demais"; o contrato resultadoO14 não tem Demais, schemas.ts:1111-1130). Pela decisão G-1 (20/11 16:11) o corte só vem a partir de 13 categorias. O fluxo.tsx:384 citado é hoje a contagem semOrigem; o O14 já desenha todas as linhas no Barras (fluxo.tsx:377-420, K-496). QA E4.10 A3 e UX E4.11 A5 viram não aplicáveis. Baixa do cartão pelo Jarvis; reabre se o campo 49 passar a ter 13 ou mais opções. Sem Bash, o arquiteto não rodou forge-check docs (análise sem arquivo; nada a conferir).
+- 2026-11-22 04:58: K-485 liberado pela auditoria E1.278 (K-482 e K-468 em Pronto); E4.107 ao tech-lead, worktree k485-versao de origin/develop 9084c835; só a subida local e o changelog, sem publicar (GitDev fora).
+- 2026-11-22 04:58: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-54.md 9eda637b0ef242a88cfa1bca8d03fa797647ba715485f96182c206da660c6bf2
