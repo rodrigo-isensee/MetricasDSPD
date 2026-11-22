@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { ErroColetaBm } from '../src/modulos/businessmap/coleta.js';
-import { coletarToque, TETO_TOQUE_POR_EXECUCAO, type DepsToque, type ModoToque } from '../src/modulos/businessmap/toque-coleta.js';
+import { conjuntoDaCarga, coletarToque, EXCLUIR_BUG_INTERNO_DA_CARGA, TETO_TOQUE_POR_EXECUCAO, type DepsToque, type ModoToque } from '../src/modulos/businessmap/toque-coleta.js';
 import { analisarArgumentosToque, executarCargaToque } from '../src/modulos/businessmap/toque-comando.js';
 import { ErroBusinessMap } from '../src/plataforma/http.js';
 import { criarDublePg, type Chamada, type Resposta } from './duble-pg.js';
@@ -116,13 +116,19 @@ describe('coletarToque: carga (R6-8)', () => {
     const contagens = sqls(chamadas, 'INSERT INTO dspd_bm.ctl_coleta_contagem').map((c) => [c.valores[1], c.valores[2], c.valores[3], c.valores[4]]);
     expect(contagens).toEqual([['toque_card', 3, 3, 0], ['toque_evento', 3, 3, 0]]);
     expect(sqls(chamadas, 'UPDATE dspd_bm.ctl_coleta SET status')[0]!.valores).toEqual([9, 'sucesso', AGORA, null]);
+    // K-545: o marcador de pendentes vai a ctl_coleta.parametros antes do fechamento
+    expect(sqls(chamadas, "jsonb_set(parametros, '{pendentes}'").map((c) => c.valores)).toEqual([[9, 0]]);
   });
 
-  it('a fila da carga: story que não é "Bug interno" criada nas últimas 12 semanas, sem linha vigente lido nem autor_pendente, e quem falhou vai para o fim', async () => {
+  it('a fila da carga: story ("Bug interno" só fora com o interruptor P4) criada nas últimas 12 semanas, sem linha vigente lido nem autor_pendente, e quem falhou vai para o fim', async () => {
     const { d, chamadas } = deps({ cards: {} }, {});
     await coletarToque(d, carga);
     const q = sqls(chamadas, 'FROM dspd_bm.dim_card c')[0]!;
+    expect(EXCLUIR_BUG_INTERNO_DA_CARGA).toBe(true); // P4 = A do dono: Bug interno fora da carga
     expect(q.texto).toContain("c.granularidade = 'story' AND c.tipo IS DISTINCT FROM 'Bug interno' AND c.criado_em >= $1");
+    // o filtro é este e só este
+    expect(conjuntoDaCarga(true)).toBe("c.granularidade = 'story' AND c.tipo IS DISTINCT FROM 'Bug interno' AND c.criado_em >= $1");
+    expect(conjuntoDaCarga(false)).toBe("c.granularidade = 'story' AND c.criado_em >= $1");
     expect(q.texto).toContain("(l.estado IS NULL OR l.estado = 'leitura_incompleta')");
     expect(q.texto).toContain('ORDER BY COALESCE(f.n, 0), c.criado_em, c.card_id');
     expect(q.texto).toContain("entidade = 'toque'");
@@ -203,6 +209,8 @@ describe('coletarToque: carga (R6-8)', () => {
     x.d.agora = () => new Date(AGORA.getTime() + x.pedidos.length * 13 * 60_000);
     const r = await coletarToque(x.d, { tipo: 'carga', janelaMin: 50 });
     expect(r).toMatchObject({ estado: 'sucesso', parada: 'janela', lidos: 2, pendentes: 1 });
+    // K-545: parada pela janela fecha com sucesso, mas o marcador leva pendentes = 1 (o O22 segue sem dado real)
+    expect(sqls(x.chamadas, "jsonb_set(parametros, '{pendentes}'").map((c) => c.valores)).toEqual([[9, 1]]);
     expect(sqls(x.chamadas, 'INSERT INTO dspd_bm.ctl_toque_leitura').map((c) => c.valores[0])).toEqual(['1', '2']);
     expect(sqls(x.chamadas, 'UPDATE dspd_bm.dim_card')[0]!.valores).toEqual([['1', '2']]);
     const zero = deps({ cards: { '1': { revisao: 1 } } }, { fila: [{ card_id: '1' }] });
@@ -262,6 +270,7 @@ describe('coletarToque: incremental com teto (R6-9)', () => {
     expect(t).toContain("c.toque_situacao IN ('autor_pendente', 'sem_toque') AND r.revisao_atual > l.revisao_lida THEN 2");
     expect(t).toContain("WHEN l.estado = 'leitura_incompleta' THEN 3");
     expect(t).toContain("c.concluido_em IS NULL AND NOT (c.arquivado_em IS NOT NULL OR c.excluido_em IS NOT NULL OR c.motivo_descarte IS NOT NULL) THEN 4");
+    expect(t).toContain("c.granularidade = 'story' AND c.tipo IS DISTINCT FROM 'Bug interno' AND c.criado_em >= $1"); // P4 = A: Bug interno fora do incremental
     expect(t).toContain('ORDER BY prioridade, falhas, lido_em NULLS FIRST, criado_em, card_id');
     expect(t).not.toContain("'com_toque'");
     expect(t).toContain("stg_card WHERE id_origem = c.card_id ORDER BY stg_sk DESC LIMIT 1");
@@ -301,6 +310,7 @@ describe('coletarToque: portão de carga (R6-8)', () => {
     const r = await coletarToque(x.d, { tipo: 'portao', amostra: 4 });
     const sorteios = sqls(x.chamadas, 'ORDER BY random()').map((c) => [c.valores[1], c.valores[2]]);
     expect(sorteios).toEqual([[true, 2], [false, 2]]);
+    for (const c of sqls(x.chamadas, 'ORDER BY random()')) expect(c.texto).toContain("c.tipo IS DISTINCT FROM 'Bug interno'"); // P4 = A: o portão também
     expect(r).toMatchObject({ modo: 'portao', estado: 'sucesso', candidatos: 4, lidos: 4, revisaoMaiorQueUm: 4, listaConfere: 4, arquivadosNaFila: 2, errosEmArquivados: 0, portao: { passou: true, motivos: [] } });
     expect(sqls(x.chamadas, 'ctl_coleta (tarefa')[0]!.valores[2]).toContain('"amostra":4');
   });

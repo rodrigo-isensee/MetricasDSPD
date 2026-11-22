@@ -89,5 +89,5 @@ export function gerarExtensaoTambemMock(base: BaseParaExtensaoTambem): ExtensaoT
     equipes: base.bm.config.equipes,
     config: base.config,
   })
-  return { entradasSazonais: entradas, ...fase2 }
+  return { entradasSazonais: entradas, toqueForaDoCalculo: {}, ...fase2 }
 }

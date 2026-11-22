@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { ServicoMetricas } from '../src/modulos/metricas/index.js';
 import { colunasDe, configBM, limitesDosTimes, montarBaseBM, type RefBM } from '../src/modulos/metricas/mapa.js';
-import type { LinhaBloqueio, LinhaCard, LinhaChamado, LinhaColunaReal, LinhaEtapa, LinhaSprint, LinhaSprintFilho, LinhaTransicao } from '../src/modulos/metricas/repositorio.js';
+import type { LinhaBloqueio, LinhaCard, LinhaChamado, LinhaColunaReal, LinhaEtapa, LinhaSprint, LinhaSprintFilho, LinhaToque, LinhaTransicao } from '../src/modulos/metricas/repositorio.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { ORIGEM_REAL_ESPERADA } from './apoio/origem-real-esperada.js';
 import { bancoDoMock } from './base-duble.js';
@@ -55,7 +55,7 @@ const ALVOS = [
   ['P4', '4', 'util', '44', 'util', 'h', 'dia'], ['P5', '8.8', 'util', '88', 'util', 'dia', 'dia'],
 ].map(([prioridade, pa, upa, r, ur, epa, er]) => ({ prioridade, prazo_pa_horas: pa, unidade_pa: upa, prazo_r_horas: r, unidade_r: ur, exibir_pa: epa, exibir_r: er }));
 
-type OpcoesReal = { sle?: boolean; cards?: LinhaCard[]; chamados?: LinhaChamado[]; bloqueios?: LinhaBloqueio[]; coleta?: string; semAlvos?: boolean; fluxosProc?: string[]; etapas?: LinhaEtapa[]; entregues?: boolean | string[]; sprints?: LinhaSprint[]; sprintFilhos?: LinhaSprintFilho[] };
+type OpcoesReal = { sle?: boolean; cards?: LinhaCard[]; chamados?: LinhaChamado[]; bloqueios?: LinhaBloqueio[]; coleta?: string; semAlvos?: boolean; fluxosProc?: string[]; etapas?: LinhaEtapa[]; entregues?: boolean | string[]; sprints?: LinhaSprint[]; sprintFilhos?: LinhaSprintFilho[]; toques?: LinhaToque[] };
 /** Banco falso: o que é do schema `r_` é a base real mínima; qualquer leitura fora dele cairia no seed do mock (schemas sem prefixo), e os testes provam que não cai. */
 function banco(o: OpcoesReal = {}): Respondedor {
   const doSeed = bancoDoMock(seed);
@@ -69,6 +69,7 @@ function banco(o: OpcoesReal = {}): Respondedor {
     if (x.includes('FROM r_dspd_ac.ref_alvo_prioridade')) return o.semAlvos === true ? [] : ALVOS;
     if (x.includes('FROM r_dspd_bm.dim_sprint')) return o.sprints ?? [];
     if (x.includes('FROM r_dspd_bm.fato_sprint_filho')) return o.sprintFilhos ?? [];
+    if (x.includes('FROM r_dspd_bm.dim_card') && x.includes('toque_situacao IN')) return o.toques ?? [];
     if (x.includes('FROM r_dspd_bm.dim_card')) return cards;
     if (x.includes('vw_transicao_canonica')) return cards.flatMap((k) => [tr(k.card_id, null, '1', '2026-09-01T12:00:00Z'), tr(k.card_id, '1', '2', '2026-09-02T12:00:00Z'), tr(k.card_id, '2', '3', '2026-09-03T12:00:00Z'), ...(o.entregues === true ? [tr(k.card_id, '3', '4', '2026-09-08T12:00:00Z')] : Array.isArray(o.entregues) && o.entregues.includes(k.card_id) ? [tr(k.card_id, '3', '4', '2026-09-20T12:00:00Z')] : [])]);
     if (x.includes('FROM r_dspd_bm.ref_coluna c')) return COLUNAS;
@@ -83,7 +84,8 @@ function banco(o: OpcoesReal = {}): Respondedor {
   };
 }
 const leituras = (chamadas: Chamada[], tabela: RegExp): number => chamadas.filter((c) => tabela.test(c.texto)).length;
-const NA_REAL = /FROM r_dspd_bm\.dim_card/;
+// só a leitura dos cards (a do primeiro toque, `toque_situacao IN`, é outra consulta: pedido 105, O22 B8)
+const NA_REAL = /FROM r_dspd_bm\.dim_card(?![^;]*toque_situacao IN)/;
 const NO_SEED = /FROM dspd_bm\.dim_card/;
 const AC_REAL = /FROM r_dspd_ac\.dim_chamado/;
 const AC_SEED = /FROM dspd_ac\.dim_chamado/;

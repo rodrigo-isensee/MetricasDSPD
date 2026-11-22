@@ -32,7 +32,9 @@ describe('B11b: extensão do T11 (entradas sazonais)', () => {
     expect(hashJson(gerarExtensaoTambemMock(gerarBaseMock({ escala: 0.2 })))).not.toBe(
       hashJson(ext),
     )
-    expect(hashJson(ext)).toBe('e9df234a')
+    // regravado no merge da develop na branch do O22 (K-545): a develop fixava e9df234a (L6 e K-482) e a branch 82329bc3; o campo novo
+    // toqueForaDoCalculo: {} (O22, nota de fora do cálculo) entra no objeto; sem ele o hash é e9df234a e a série do T11 segue 50d87249
+    expect(hashJson(ext)).toBe('24ebdd3a')
     // a série do T11 (fase 1) segue idêntica depois da fase 2: cada campo novo tem a sua stream
     expect(hashJson(ext.entradasSazonais)).toBe('50d87249')
     expect(hashJson(gerarExtensaoTambemMock(gerarBaseMock({ escala: 0.2 })).entradasSazonais)).toBe(

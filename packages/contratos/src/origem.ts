@@ -30,6 +30,8 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'O25',
   // Pedido 105 (E7.100, decisões do dono de 2026-11-16: campo de urgência do BM, "leitura 2", P-1): o O24 usa a fila da prioridade Média (campo `priority` do BusinessMap) no lugar da classe Padrão; card sem prioridade fica fora da fila e contado à parte, nunca Média por omissão.
   'O24',
+  // Pedido 105 (O22, B8; E2.355; P2 = A do dono): o O22 lê o primeiro toque projetado em `dim_card`; o que ficou fora da conta (leitura incompleta, autor ainda não disponível) vai contado em `foraDoCalculo`.
+  'O22',
   // Pedido 105 (E7.100, decisões do dono de 2026-11-16, P-7: "liga já"): T1, T2, T4 e T6 separam pela prioridade nativa do BusinessMap (Crítica, Alta, Média, Baixa); as quatro passam de 20 entregues em 12 semanas (consulta pri-d). Card sem prioridade fica fora e contado (P-3); abaixo de 20 por nível = insuficiente, nunca somado a outro; T4 nunca agregado.
   // T2: o SLE segue "não definido" até o dono aprovar os prazos propostos (D-T2); os 60 dias de dado limpo recomeçam na troca (P-5).
   'T1',
@@ -195,7 +197,14 @@ export const MOTIVO_O27_AGUARDANDO_CARGA =
   'aguardando a carga do campo Causa Raiz dos bugs do BusinessMap'
 
 /**
- * Fictícias com motivo. FL1: campo ainda por criar na WS1 (H-13); O22 a O24 seguem mock até a F6b, sem motivo próprio; o O26 tem o seu (E7.55).
+ * K-545 (decisão 2): o O22 só publica número depois da carga do passado do primeiro toque (carga_toque do tipo carga, com sucesso e sem
+ * pendentes); antes disso, 0 tocados seria número que não descreve a base real (ADR 0030). Frase em minúsculas sem ponto final; texto provisório, a UX revisa.
+ */
+export const MOTIVO_O22_AGUARDANDO_CARGA =
+  'aguardando a carga do histórico do primeiro toque dos cards'
+
+/**
+ * Fictícias com motivo. FL1: campo ainda por criar na WS1 (H-13); O23 segue mock até a F6b, sem motivo próprio; o O26 tem o seu (E7.55).
  * Sustentação: a EI_SUST saiu no pedido 105 (E7.243). S5, S6 e S7 (D2) e S11 (D6a) saíram no pedido 105.
  */
 export const MOTIVO_ORIGEM_MOCK: Partial<Record<MetricaId, string>> = {
@@ -203,7 +212,7 @@ export const MOTIVO_ORIGEM_MOCK: Partial<Record<MetricaId, string>> = {
   O27: MOTIVO_O27_AGUARDANDO_CARGA,
 }
 
-/** Motivo genérico da métrica fora do mapa real que não tem motivo próprio (O22 a O24, FL2, FL3, Visão geral e a tendência da sustentação). */
+/** Motivo genérico da métrica fora do mapa real que não tem motivo próprio (O23, O24, FL2, FL3, Visão geral e a tendência da sustentação). */
 export const MOTIVO_FONTE_REAL_NAO_DEFINIDA = 'fonte real ainda não definida'
 
 /**

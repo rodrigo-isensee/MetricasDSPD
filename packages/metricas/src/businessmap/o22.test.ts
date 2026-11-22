@@ -154,6 +154,13 @@ describe("O22: primeiro toque (D-9', CA-43)", () => {
     expect(doTipo(r, 'Requisição')?.distribuicao).toMatchObject({ status: 'ok', n: 20 })
   })
 
+  it('toque estritamente depois da criação: instante igual ao da criação não conta (pedido 105)', () => {
+    const { cards, toques } = tocados(20, 'Requisição', [6])
+    const igual = pedido('igual', 'Requisição')
+    const r = calcularO22(ctxDe([...cards, igual]), F, extDe({ ...toques, igual: t(CRIADO) }))
+    expect(doTipo(r, 'Requisição')?.distribuicao).toMatchObject({ status: 'ok', n: 20 })
+  })
+
   it('"ainda sem toque": só pedido aberto com campo nulo; idade do mais antigo em dias úteis; entregue e arquivado ficam fora', () => {
     const ctxCards = [
       aberto('novo', 'Requisição', '2026-10-07T08:00:00-03:00'),
@@ -201,5 +208,35 @@ describe("O22: primeiro toque (D-9', CA-43)", () => {
       'tipo',
     ])
     expect(JSON.stringify(r)).not.toMatch(/Pessoa|autor|comentario|texto/i)
+  })
+
+  it('nota de fora do cálculo (P2 = A): leitura incompleta e autor pendente contados pelos filtros, nunca como sem toque', () => {
+    const { cards, toques } = tocados(20, 'Requisição', [6])
+    const fora = [
+      aberto('inc1', 'Requisição', '2026-09-25T08:00:00-03:00'),
+      aberto('inc2', 'Melhoria', '2026-09-25T08:00:00-03:00'),
+      aberto('pend1', 'Requisição', '2026-09-25T08:00:00-03:00'),
+      pedido('pend-encerrado', 'Requisição'),
+      aberto('bug', 'Bug interno', '2026-09-25T08:00:00-03:00'),
+    ]
+    const ext: ExtensaoTambemBM = {
+      ...extDe(toques),
+      toqueForaDoCalculo: {
+        inc1: 'leitura_incompleta',
+        inc2: 'leitura_incompleta',
+        pend1: 'autor_pendente',
+        'pend-encerrado': 'autor_pendente',
+        bug: 'leitura_incompleta',
+      },
+    }
+    const r = calcularO22(ctxDe([...cards, ...fora]), F, ext)
+    expect(r.foraDoCalculo).toEqual({ leituraIncompleta: 2, origemPendente: 2 })
+    expect(doTipo(r, 'Requisição')?.semToque.itens).toBe(0)
+    const so = calcularO22(ctxDe([...cards, ...fora]), { ...F, tipo: ['Melhoria'] }, ext)
+    expect(so.foraDoCalculo).toEqual({ leituraIncompleta: 1, origemPendente: 0 })
+    expect(calcularO22(ctxDe(cards), F, extDe(toques)).foraDoCalculo).toEqual({
+      leituraIncompleta: 0,
+      origemPendente: 0,
+    })
   })
 })

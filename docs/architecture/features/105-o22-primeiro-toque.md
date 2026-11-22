@@ -63,7 +63,7 @@ Regras completas: ADR 0020 R6-3 a R6-6. A constante `AUTOR_DO_TOQUE` segue a lei
 - `down` reversível: remove as duas tabelas, as duas colunas e o valor do `CHECK` (só antes de carga real; depois da carga, a remoção de staging segue a regra de migração revisada do §1).
 
 ## 5. Contrato front e back (alto nível)
-Sem rota nova. O DTO do O22 em `GET /api/metricas` ganha, se o B8 precisar, a contagem dos cards fora do cálculo por motivo (`leituraIncompleta`, `autorPendente`, `naoLido`), inteiros sem pessoa. Forma final com o node-backend e a política de mudança de contrato (`docs/api/metricas.md`).
+Sem rota nova. O DTO do O22 em `GET /api/metricas` ganha `foraDoCalculo { leituraIncompleta, origemPendente }`, opcional no schema e sempre enviado pelo servidor (K-545), inteiros sem pessoa (`origemPendente` = autor da primeira atualização ainda não disponível, P2 = A). O card não lido fica fora da nota. Contrato em `docs/api/metricas.md`.
 
 ## 6. Custo e operação
 - Carga do passado: cerca de 3.450 a 3.750 chamadas de revisões, 20 a 60 de comentários e cerca de 20 de listagem; cerca de 6 h 30 a 7 h a 550/h, em 7 ou 8 janelas de 1 h (1 ou 2 noites). Coleta diária não roda junto (mesma trava de fonte).

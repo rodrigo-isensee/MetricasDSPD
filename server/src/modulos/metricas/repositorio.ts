@@ -65,6 +65,35 @@ export const lerCards = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente
       ORDER BY card_id`)).rows;
 
 /**
+ * Pedido 105 (O22, B8; ADR 0020 R6-6): o primeiro toque projetado em `dim_card` (`primeiro_toque_em`, `toque_situacao`; nenhuma é coluna de pessoa). Só `com_toque` (instante) e
+ * `sem_toque` (`null`) entram no cálculo; `nao_lido`, `autor_pendente` (inclusive o card já encerrado, P2 = A) e `leitura_incompleta` ficam de fora, nunca como "sem toque".
+ *  */
+export type LinhaToque = { card_id: string; toque_situacao: string; primeiro_toque_em: Date | null };
+export const lerToques = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaToque[]> =>
+  (await db.query<LinhaToque>(
+    `SELECT card_id, toque_situacao, primeiro_toque_em FROM ${S.bm}.dim_card
+      WHERE toque_situacao IN ('com_toque', 'sem_toque') ORDER BY card_id`)).rows;
+
+/** O22 (P2 = A): os cards fora da conta por leitura incompleta ou autor ainda não disponível (só situação; nenhuma coluna de pessoa). */
+export type LinhaToqueFora = { card_id: string; toque_situacao: 'leitura_incompleta' | 'autor_pendente' };
+export const lerToquesForaDoCalculo = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaToqueFora[]> =>
+  (await db.query<LinhaToqueFora>(
+    `SELECT card_id, toque_situacao FROM ${S.bm}.dim_card
+      WHERE toque_situacao IN ('leitura_incompleta', 'autor_pendente') ORDER BY card_id`)).rows;
+export const toqueForaDeLinhas = (linhas: readonly LinhaToqueFora[]): Record<string, 'leitura_incompleta' | 'autor_pendente'> =>
+  Object.fromEntries(linhas.map((l) => [l.card_id, l.toque_situacao]));
+
+/** Extensão `primeiroToque` da biblioteca a partir das linhas: `com_toque` = instante em ms; `sem_toque` = `null`; qualquer outra situação não entra (ausente = sem dado). */
+export function primeiroToqueDeLinhas(linhas: readonly LinhaToque[]): Record<string, number | null> {
+  const r: Record<string, number | null> = {};
+  for (const l of linhas) {
+    if (l.toque_situacao === 'com_toque' && l.primeiro_toque_em !== null) r[l.card_id] = l.primeiro_toque_em.getTime();
+    else if (l.toque_situacao === 'sem_toque') r[l.card_id] = null;
+  }
+  return r;
+}
+
+/**
  * Pedido 105 (E7.499, D-T8 "A"): a janela de execução de cada Sprint (`dim_sprint`, sem a descartada ou excluída) e o vínculo dos filhos com ela (`fato_sprint_filho`). Só ids e
  * instantes (nenhuma coluna de pessoa nem título); o recorte, o teto de dias úteis e as sprints sem datas são da biblioteca.
  */
@@ -220,6 +249,19 @@ export const lerAlvos = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente
 
 /** Mesmo formato do `ParametrosCarga` da coleta (`businessmap/coleta.ts`): só o `inicio_carga` interessa aqui. */
 const InicioDaCarga = z.object({ inicio_carga: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) });
+
+/**
+ * K-545 (O22): a carga do passado do primeiro toque terminou = existe execução `carga_toque` do tipo `carga` com sucesso e `pendentes = 0` (gravado pelo coletor ao fechar).
+ * Execução que parou pela janela fecha com sucesso e pendentes > 0: não conta. Só lê `ctl_coleta` (sem migração nem GRANT novo).
+ */
+export const lerCargaToqueConcluida = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<boolean> => {
+  const r = await db.query<{ concluida: unknown }>(
+    `SELECT EXISTS (
+       SELECT 1 FROM ${S.bm}.ctl_coleta
+        WHERE tarefa = 'carga_toque' AND parametros ->> 'tipo' = 'carga' AND status = 'sucesso'
+          AND parametros ->> 'pendentes' ~ '^[0-9]+$' AND (parametros ->> 'pendentes')::int = 0) AS concluida`);
+  return r.rows[0]?.concluida === true;
+};
 
 /**
  * Pedido 077 (L3a): início do histórico do BusinessMap = menor `inicio_carga` das cargas iniciais de cards com sucesso (o apontamento nunca

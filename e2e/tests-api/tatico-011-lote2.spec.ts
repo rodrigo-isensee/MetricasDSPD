@@ -8,7 +8,7 @@ import type { Page } from '@playwright/test';
 // o total do bloco soma só os visíveis (TT-20 a TT-23 provam o contrato na resposta; TT-09 a TT-13 provam a tela).
 // Obrigações: CA-2, CA-5, CA-6, CA-7, CA-8, CA-11, CA-12, CA-14, CA-16, CA-24, CA-28, CA-29, CA-30, CA-31, CA-32, CA-34,
 // CA-36, CA-45 (R-1 = B, T14-M1 = B), CA-50, CA-51 (arquivo à parte), regras 7.1 (sem comparar times) e "abaixo de 20 não publica".
-// Dado determinístico do mock (hash da extensão e9df234a, cadastro de membros simulado): equipe=erp-protheus não tem projeto
+// Dado determinístico do mock (hash da extensão 24ebdd3a, cadastro de membros simulado): equipe=erp-protheus não tem projeto
 // oculto em "demandas" e tem P-0038 oculto em "frentes"; equipe=plataforma-5g tem P-0012 oculto em "demandas" e P-0004 em "frentes".
 
 const ROTA = '/tatico?equipe=erp-protheus';

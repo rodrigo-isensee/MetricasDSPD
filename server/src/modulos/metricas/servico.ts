@@ -1,5 +1,5 @@
 import {
-  AJUSTE_PRIORIDADE_COM_FONTE, BLOQUEIOS_COM_DADO_REAL, CATALOGO_CARTOES, METRICA_IDS, MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA, MOTIVO_FLUXOS_PROC_NAO_CARREGADOS, corpoSemDadoReal, fonteDaMetrica, origemDaMetrica, type FiltrosFluxo, type FiltrosSustentacao, type MetricaId, type VersaoCriterio,
+  AJUSTE_PRIORIDADE_COM_FONTE, BLOQUEIOS_COM_DADO_REAL, CATALOGO_CARTOES, METRICA_IDS, MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA, MOTIVO_FLUXOS_PROC_NAO_CARREGADOS, MOTIVO_O22_AGUARDANDO_CARGA, corpoSemDadoReal, fonteDaMetrica, origemDaMetrica, type FiltrosFluxo, type FiltrosSustentacao, type MetricaId, type VersaoCriterio,
 } from '@metricas-dspd/contratos';
 import {
   acelerato, businessmap, calcularMetrica, CALENDARIO_PADRAO, criarCalendario, dataIso, isoLocal, pesquisa, type Calendario, type ContextosMetricas, type ExtensoesMetricas,
@@ -18,8 +18,9 @@ import {
 import type { FontePesquisa } from './fonte-pesquisa.js';
 import { datasProjetoDeVersoes, extensaoSprints, extensaoVinculos, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
 import {
-  lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerHistoricoDesdeBM, lerLimiteFrentes,
-  lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerTransicoes, lerVersoesColuna, lerVinculos,
+  lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerCargaToqueConcluida, lerHistoricoDesdeBM, lerLimiteFrentes,
+  lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerToques, lerToquesForaDoCalculo, toqueForaDeLinhas, primeiroToqueDeLinhas, lerTransicoes,
+  lerVersoesColuna, lerVinculos,
 } from './repositorio.js';
 
 export type FiltrosMetrica = FiltrosFluxo | FiltrosSustentacao | Record<string, never>;
@@ -72,7 +73,13 @@ type Carga<B> = { versao: string; base: B; finalizadoEm: Date | null; inicio: st
   /** Pedido 077 (L3a): início do histórico carregado (menor `inicio_carga` das cargas iniciais do BusinessMap); ausente = sem carga inicial válida. */
   historicoDesde?: string;
   /** Pedido 105 (E7.499): sprints e filhos da base real (só o BusinessMap; vazia no modo mock); o T8 e o T15 (E7.504) são as únicas métricas que os lêem. Só a carga do BusinessMap a preenche. */
-  extSprints?: ExtensaoBM };
+  extSprints?: ExtensaoBM;
+  /** Pedido 105 (O22, B8): o primeiro toque lido de `dim_card` (só na base real; o O22 é a única métrica que o lê). */
+  primeiroToque?: Record<string, number | null>;
+  /** O22 (P2 = A): cards fora da conta por leitura incompleta ou autor pendente. */
+  toqueFora?: Record<string, 'leitura_incompleta' | 'autor_pendente'>;
+  /** K-545: a carga do passado do primeiro toque terminou (só lida na base real). */
+  cargaToqueConcluida?: boolean };
 type Entrada<B> = { lidoEm: number; carga: Promise<Carga<B>> | null; atual: Carga<B> | null };
 
 /** Fonte de dados da métrica: `fonteDaMetrica` é o ponto único (a PV1 é `pesquisa`, nunca BusinessMap nem Acelerato). */
@@ -177,6 +184,9 @@ export class ServicoMetricas {
       versao, base, finalizadoEm, inicio: primeiro === null ? null : dataIso(primeiro, CALENDARIO_PADRAO), cal, sleDefinido: ref.sle.length > 0,
       ...(desde !== undefined ? { historicoDesde: desde } : {}),
       extSprints: real ? extensaoSprints(await lerSprints(db, S), await lerSprintFilhos(db, S), cal) : EXTENSAO_BM_VAZIA,
+      primeiroToque: real ? primeiroToqueDeLinhas(await lerToques(db, S)) : {},
+      toqueFora: real ? toqueForaDeLinhas(await lerToquesForaDoCalculo(db, S)) : {},
+      ...(real ? { cargaToqueConcluida: await lerCargaToqueConcluida(db, S) } : {}),
     };
   }
 
@@ -288,6 +298,10 @@ export class ServicoMetricas {
     const ac = dom === 'businessmap' ? null : await this.carga('acelerato', agora);
     // Pedido 077 (L5, A14): a tendência do fluxo sem carga inicial com sucesso não tem início de histórico; sem ele não se publica a série.
     if (id === 'TENDENCIA_FLUXO' && this.deps.modoMock !== true && bm?.historicoDesde === undefined) return semDado();
+    // K-545 (decisão 2): o O22 sem a carga do passado concluída (carga_toque tipo carga, sucesso, pendentes = 0) não publica número; o modo mock não é barrado.
+    if (id === 'O22' && this.deps.modoMock !== true && bm?.cargaToqueConcluida !== true) {
+      return { ...semDado(), resultado: { ...corpoSemDadoReal(id), motivo: MOTIVO_O22_AGUARDANDO_CARGA }, chave: `${id}|aguardando-carga` };
+    }
     if (ac !== null && ac.base.config.alvos.length === 0 && METRICAS_COM_ALVOS.includes(id)) {
       // L18 (dono, 15/11, E3.298): na API padrão o S1 sem alvos responde "sem dado real" com o motivo; o 503 fica só no modo mock explícito.
       if (this.deps.modoMock !== true) return { ...semDado(), resultado: { ...corpoSemDadoReal(id), motivo: MOTIVO_ALVOS_NAO_CARREGADOS }, chave: `${id}|sem-alvos` };
@@ -349,6 +363,8 @@ export class ServicoMetricas {
       // Pedido 110 (L7, Q-12): na base real o T13 lê `fato_vinculo` (só `predecessor`, ids e instantes); a regra de contar o vínculo anterior à coleta é da biblioteca. Só o BusinessMap.
       ...(id === 'T13' && real ? { tambem: extensaoVinculos(await lerVinculos(this.deps.db, this.deps.S)) } : {}),
       // Pedido 105 (E7.64): na base real o T11 lê `dim_card` (a regra de chegada é da biblioteca); as outras da extensão seguem sem dado real.
+      // Pedido 105 (O22, B8): na base real o O22 lê o primeiro toque projetado em `dim_card`; card não lido, com autor pendente ou leitura incompleta fica ausente (sem dado), nunca "sem toque".
+      ...(id === 'O22' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, primeiroToque: (bm as NonNullable<typeof bm>).primeiroToque as Record<string, number | null>, toqueForaDoCalculo: (bm as NonNullable<typeof bm>).toqueFora as Record<string, 'leitura_incompleta' | 'autor_pendente'> } } : {}),
       ...(id === 'T11' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, entradasSazonais: entradasSazonaisDeCards(ctxBM), dadoReal: true } } : {}),
       // Pedido 110 (L6, Q-10 refeita e Q-16): na base real o E6 recebe o histórico do prazo (versões de `dim_card_versao`) dos projetos; o server só lê, e a biblioteca escolhe o instante do compromisso, a versão vigente e os replanejamentos. Lido só quando o resultado não está no cache.
       ...(id === 'E6' && real ? { tambem: { ...EXTENSAO_TAMBEM_BM_VAZIA, datasProjeto: datasProjetoDeVersoes(await lerPrazosDosProjetos(this.deps.db, this.deps.S)) } } : {}),

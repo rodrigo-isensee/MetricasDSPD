@@ -70,7 +70,7 @@ export interface EntradaFase2 {
   config: ConfigMock
 }
 
-type Fase2 = Omit<ExtensaoTambemBM, 'entradasSazonais'>
+type Fase2 = Omit<ExtensaoTambemBM, 'entradasSazonais' | 'toqueForaDoCalculo'>
 
 const ativa = (c: DimCard): boolean =>
   !c.eh_subtarefa && c.excluido_em === null && c.motivo_descarte === null

@@ -2,6 +2,7 @@ import { gerarBaseMock } from '@metricas-dspd/mock';
 import type pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ServicoMetricas } from '../src/modulos/metricas/index.js';
+import { lerCargaToqueConcluida } from '../src/modulos/metricas/repositorio.js';
 import { montarEsquemas, prefixoDeTeste } from '../src/plataforma/db/esquemas.js';
 import { migrar } from '../src/plataforma/db/migrar.js';
 import { semear } from '../src/plataforma/db/seed.js';
@@ -71,5 +72,21 @@ d('historicoDesde do BusinessMap (L3a) sobre o PostgreSQL', () => {
     const sust = await s.calcular('TENDENCIA_SUST', { equipe: [], prioridade: [], periodo: { tipo: '12s' } } as never, {}, AGORA);
     expect(meses(fluxo.resultado).some((m) => m.janelaIncompleta !== undefined)).toBe(true);
     expect(meses(sust.resultado).some((m) => m.janelaIncompleta !== undefined)).toBe(false);
+  });
+
+  // K-545: a carga do passado do primeiro toque só conta como concluída com tipo carga, sucesso e pendentes = 0.
+  it('lerCargaToqueConcluida: só carga_toque tipo carga, sucesso e pendentes = 0 conta', async () => {
+    const lida = () => lerCargaToqueConcluida(api, E);
+    expect(await lida()).toBe(false);
+    await coleta('carga_toque', 'sucesso', { tipo: 'carga' }); // sem marcador
+    await coleta('carga_toque', 'sucesso', { tipo: 'carga', pendentes: 3 }); // parou pela janela
+    await coleta('carga_toque', 'sucesso', { tipo: 'incremental', pendentes: 0 }); // outro tipo
+    await coleta('carga_toque', 'falha', { tipo: 'carga', pendentes: 0 }); // sem sucesso
+    await coleta('carga_toque', 'parcial', { tipo: 'carga', pendentes: 0 });
+    await coleta('coleta_incremental', 'sucesso', { tipo: 'carga', pendentes: 0 }); // outra tarefa
+    await coleta('carga_toque', 'sucesso', { tipo: 'carga', pendentes: 'x' }); // marcador inválido
+    expect(await lida()).toBe(false);
+    await coleta('carga_toque', 'sucesso', { tipo: 'carga', pendentes: 0 });
+    expect(await lida()).toBe(true);
   });
 });

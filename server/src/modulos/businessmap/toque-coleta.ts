@@ -82,8 +82,16 @@ const ehObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 
 /** Arquivado ou descartado, como `dim_card` os guarda. */
 const ARQUIVADO = '(c.arquivado_em IS NOT NULL OR c.excluido_em IS NOT NULL OR c.motivo_descarte IS NOT NULL)';
-/** Conjunto do O22: `ehDemandaCard` (story que não é "Bug interno") criada na janela de 12 semanas, em qualquer estado. */
-const CONJUNTO = `c.granularidade = 'story' AND c.tipo IS DISTINCT FROM 'Bug interno' AND c.criado_em >= $1`;
+/**
+ * P4 (dono, resposta A: "bug interno não entra nos indicadores de incidentes"): o tipo "Bug interno" fica fora da carga. Ponto ÚNICO do filtro, ligado (`true`): a carga, o
+ * incremental e o portão pulam o tipo (cerca de 400 chamadas a menos; o O22 já o ignorava por `ehDemanda`, então não muda número). Para desligar, troque aqui e em mais nenhum lugar.
+ */
+export const EXCLUIR_BUG_INTERNO_DA_CARGA = true;
+/** Conjunto da carga do O22: stories criadas na janela de 12 semanas, em qualquer estado; sem "Bug interno" só com `excluirBugInterno` (função pura, para o teste cobrir os dois lados). */
+export const conjuntoDaCarga = (excluirBugInterno: boolean): string =>
+  `c.granularidade = 'story'${excluirBugInterno ? " AND c.tipo IS DISTINCT FROM 'Bug interno'" : ''} AND c.criado_em >= $1`;
+const CONJUNTO = conjuntoDaCarga(EXCLUIR_BUG_INTERNO_DA_CARGA);
+
 /** Falhas anteriores por card (R-T8, A5 do parecer de segurança): quem falha em execuções seguidas vai para o fim da fila, sem parar a execução. */
 const FALHAS = (S: Esquemas): string => `LEFT JOIN (SELECT id_origem, count(*) AS n FROM ${S.bm}.ctl_coleta_falha WHERE entidade = 'toque' GROUP BY id_origem) f ON f.id_origem = c.card_id`;
 const VIGENTE = (S: Esquemas): string => `LEFT JOIN LATERAL (SELECT estado, revisao_lida, lido_em FROM ${S.bm}.ctl_toque_leitura WHERE card_id = c.card_id ORDER BY leitura_sk DESC LIMIT 1) l ON true`;
@@ -328,6 +336,8 @@ export async function coletarToque(d: DepsToque, modo: ModoToque): Promise<Resum
     if (modo.tipo === 'portao') r.portao = veredito(r, amostra);
     await registrarContagem(d.pool, S, coletaId, 'toque_card', { lidos: r.lidos + r.falhas, inseridos: r.lidos, falhas: r.falhas });
     await registrarContagem(d.pool, S, coletaId, 'toque_evento', { lidos: r.eventosNovos, inseridos: r.eventosNovos, falhas: 0 });
+    // K-545: marcador da carga do passado; só `pendentes = 0` com sucesso libera o O22 (a API lê em ctl_coleta.parametros).
+    await d.pool.query(`UPDATE ${S.bm}.ctl_coleta SET parametros = jsonb_set(parametros, '{pendentes}', to_jsonb($2::int), true) WHERE coleta_id = $1`, [coletaId, r.pendentes]);
     await emTransacao(d.pool, (db) => fecharColeta(db, {
       fonte: 'businessmap', coletaId, status: r.estado, agora: d.agora(),
       erroResumo: r.estado === 'sucesso' ? null : `${r.falhas} falha(s) do toque (${Object.keys(r.errosPorCodigo).join(', ')})`.slice(0, 500),

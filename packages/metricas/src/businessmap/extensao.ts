@@ -142,6 +142,11 @@ export interface ExtensaoTambemBM {
   dadoReal?: boolean
   /** O22: instante do primeiro comentário humano; `null` = ainda sem toque; ausente = sem dado. */
   primeiroToque: Record<string, number | null>
+  /**
+   * O22 (P2 = A do dono): cards que ficaram FORA do cálculo por falta de leitura, por situação: `leitura_incompleta` (a leitura do card não fechou) e `autor_pendente`
+   * (o autor da primeira atualização ainda não está disponível, inclusive o card já encerrado). Só situação, nunca autor nem texto; o O22 conta o que cai nos filtros.
+   */
+  toqueForaDoCalculo: Record<string, 'leitura_incompleta' | 'autor_pendente'>
   /** O26: número de passagens de mão por card entregue (inteiro >= 0); ausente = sem dado. */
   passagens: Record<string, number>
   /** T13: vínculos `predecessor` (só os que a coleta lê; pai/filho e relativo não entram). */
@@ -172,6 +177,7 @@ export interface ExtensaoTambemBM {
 export const EXTENSAO_TAMBEM_BM_VAZIA: ExtensaoTambemBM = {
   entradasSazonais: [],
   primeiroToque: {},
+  toqueForaDoCalculo: {},
   passagens: {},
   vinculos: [],
   datasProjeto: {},

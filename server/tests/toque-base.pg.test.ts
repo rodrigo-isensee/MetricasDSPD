@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { coletarToque } from '../src/modulos/businessmap/toque-coleta.js';
+import { coletarToque, EXCLUIR_BUG_INTERNO_DA_CARGA } from '../src/modulos/businessmap/toque-coleta.js';
 import { gravarLeitura, projetarToque } from '../src/modulos/businessmap/toque-gravacao.js';
 import type { ResultadoToque } from '../src/modulos/businessmap/toque.js';
 import { hash, novaColeta, poolDe, S, unico, url } from './pg/ctx.js';
@@ -191,7 +191,7 @@ d('toque: coleta contra o banco (R6-8 e R6-9)', () => {
     }) as never,
   });
 
-  it('a carga lê o conjunto do O22 (story, sem "Bug interno", 12 semanas, qualquer estado), grava e projeta; relançar não relê o que ficou lido', async () => {
+  it('a carga lê o conjunto do O22 (story, 12 semanas, qualquer estado; "Bug interno" só fora se EXCLUIR_BUG_INTERNO_DA_CARGA, P4), grava e projeta; relançar não relê o que ficou lido', async () => {
     const sufixo = String(Math.floor(Math.random() * 1e5)).padStart(5, '0');
     const id = (n: number): string => `7${sufixo}${n}`;
     await card(id(1), { criado: dias(10) });
@@ -204,10 +204,11 @@ d('toque: coleta contra o banco (R6-8 e R6-9)', () => {
     const r = await coletarToque(deps, { tipo: 'carga' });
     const meus = (await dono.query<{ card_id: string; toque_situacao: string | null; primeiro_toque_em: Date | null }>(
       `SELECT card_id, toque_situacao, primeiro_toque_em FROM ${S.bm}.dim_card WHERE card_id = ANY($1) ORDER BY card_id`, [[1, 2, 3, 4, 5].map(id)])).rows;
-    expect(meus.map((x) => [x.card_id, x.toque_situacao])).toEqual([[id(1), 'com_toque'], [id(2), 'autor_pendente'], [id(3), null], [id(4), null], [id(5), null]]);
+    expect(meus.map((x) => [x.card_id, x.toque_situacao])).toEqual([[id(1), 'com_toque'], [id(2), 'autor_pendente'], [id(3), EXCLUIR_BUG_INTERNO_DA_CARGA ? null : 'sem_toque'], [id(4), null], [id(5), null]]);
     expect(meus[0]!.primeiro_toque_em).not.toBeNull();
     expect(r.lidos).toBeGreaterThanOrEqual(2);
     expect(r).toMatchObject({ estado: 'sucesso', parada: 'fim', falhas: 0, arquivadosLidos: 1 });
+    expect(r.lidos).toBeGreaterThanOrEqual(EXCLUIR_BUG_INTERNO_DA_CARGA ? 2 : 3);
     const de = await dono.query(`SELECT 1 FROM ${S.bm}.ctl_coleta WHERE coleta_id = $1 AND tarefa = 'carga_toque' AND status = 'sucesso'`, [r.coletaId]);
     expect(de.rowCount).toBe(1);
     const segunda = await coletarToque(deps, { tipo: 'carga' });
