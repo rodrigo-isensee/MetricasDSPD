@@ -612,6 +612,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.542 (node-backend): K-577, bloqueio-sem-dado-065.
 - E1.543 (node-backend): K-234, na integração (develop atual mais esta branch) todos os testes do server passam (165 arquivos, 67 pulados, igual ao lote verde do K-234 L1 na mesma develop), mas a cobertura de ramos fica em 99,98%, um ramo a menos que o teto de 100%.
 - E1.544 (react-frontend): K-533 F6b, dois e2e do catálogo que caem na develop do front depois da F6b.
+- E1.545 (node-backend): K-234 Lote 2b, volta do test:pg do head.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2232,3 +2233,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 14:08: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-53.md 7b0968f935cbc3a46b5566d833d4be287d02c6ec7814fb8c1834e094618a6993
 - 2026-11-22 14:08: lote do front do K-572 com pronto rc 0 e só 3 falhas fora das 9 (fila1640): IF-D5 (conhecido), COMP-03 a 375 px e SIS-CONS-01, as duas do catálogo que a F6b mudou; confirmação na develop sozinha e merge condicionado pedidos (fila1670). Correção dos dois e2e do catálogo: E1.544 (react-frontend, worktree front-f6b-e2e de 3e31eed, outro repositório).
 - 2026-11-22 14:11: E1.544 (dois e2e do catálogo da F6b) feita na worktree front-f6b-e2e (outro repositório): defeito dos testes, não da tela; SIS-CONS-01 lê as colunas pelos índices novos (a coluna Pergunta entrou; a checagem de fonte também estava fraca) e COMP-03 conta cartões abaixo de 640 px; os dois e o catálogo da F6b passam com 1 worker. Commit, push e carimbo pedidos (fila1671); review e QA depois.
+- 2026-11-22 14:11: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-77.md 315079ecb5716e71b9babece8c10a43f01247eb4a7e157cbf94abca59f6a4c95
+- 2026-11-22 14:12: K-234 L2b: test:pg do head 8906e2c9 vermelho (fila1624): coleta-businessmap-qa.pg.test.ts (QA da F3) recebe parametros-mudaram (host_sha256) em vez da falha simulada; volta E1.545 ao node-backend. Lote do front da F3 (2ª rodada) e lote do back do K548-4 começaram (fila1630, fila1627).
