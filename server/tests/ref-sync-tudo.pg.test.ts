@@ -5,6 +5,7 @@ import { montarEsquemas, prefixoDeTeste } from '../src/plataforma/db/esquemas.js
 import { migrar } from '../src/plataforma/db/migrar.js';
 import { urlDoPapel } from '../src/plataforma/db/pool.js';
 import { poolDe, url } from './pg/ctx.js';
+import { nodeOptionsSemEnv } from './sem-env.js';
 
 const d = describe.skipIf(!url);
 
@@ -18,8 +19,9 @@ d('ref:sync-tudo contra PostgreSQL (idempotência no mesmo dia)', () => {
   let dono: pg.Pool;
 
   const rodar = (): Promise<Saida> => {
+    // Hermético (K-534): o passo bm:ref-sync-apontamento lê o .env da raiz por process.loadEnvFile; o NODE_OPTIONS leva o stub ao ref-sync-tudo e, pelo ambiente herdado (job.ts), aos filhos.
     const env = {
-      PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '', ...(process.env.TMPDIR ? { TMPDIR: process.env.TMPDIR } : {}),
+      NODE_OPTIONS: nodeOptionsSemEnv, PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '', ...(process.env.TMPDIR ? { TMPDIR: process.env.TMPDIR } : {}),
       DSPD_SCHEMA_PREFIXO: P, PG_REF_URL: urlDoPapel(url!, 'dspd_ref', process.env.DSPD_PWD_REF ?? 'ref_dev'),
     };
     return new Promise((resolve) => {

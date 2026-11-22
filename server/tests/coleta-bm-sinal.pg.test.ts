@@ -13,6 +13,7 @@ import { urlDoPapel } from '../src/plataforma/db/pool.js';
 import { temOpenssl } from './acelerato-tls-helper.js';
 import { cenarioVazio, subirServidorBm, type ServidorBm } from './businessmap-coleta-duble.js';
 import { poolDe, url } from './pg/ctx.js';
+import { importSemEnv } from './sem-env.js';
 
 // Pedido 110 (E2.136, F3): SIGTERM no meio da coleta do BusinessMap, com a entrada real. O BusinessMap é um servidor HTTPS local do teste
 // (a configuração exige https; o certificado é gerado na hora e entra pelo NODE_EXTRA_CA_CERTS só do filho): responde a primeira página
@@ -100,7 +101,8 @@ d('F3 (pedido 110): SIGTERM no meio da coleta do BusinessMap', () => {
     BUSINESSMAP_URL_BASE: `https://127.0.0.1:${porta}`, BUSINESSMAP_APIKEY: 'chave-f3-sinal-0123456789', BUSINESSMAP_QUADROS_IDS: String(Q),
   });
   const filho = (): { fim: Promise<number | null>; kill: () => void } => {
-    const f = spawn(process.execPath, ['--import', 'tsx', 'src/entradas/coleta-businessmap.ts', 'incremental'], { cwd: process.cwd(), env: ambiente(), stdio: ['ignore', 'ignore', 'pipe'] });
+    // Hermético (K-534): a entrada lê o .env da raiz por process.loadEnvFile; o stub versionado (sem-env.ts) torna a chamada um no-op.
+    const f = spawn(process.execPath, [...importSemEnv, '--import', 'tsx', 'src/entradas/coleta-businessmap.ts', 'incremental'], { cwd: process.cwd(), env: ambiente(), stdio: ['ignore', 'ignore', 'pipe'] });
     let erro = '';
     f.stderr.on('data', (b: Buffer) => { erro = (erro + b.toString('utf8')).slice(-2000); });
     const fim = new Promise<number | null>((r) => f.once('close', r));
