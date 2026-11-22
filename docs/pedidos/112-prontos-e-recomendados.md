@@ -884,3 +884,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:56: K-534 commitado eac9aced (classe C, sensível: scripts/test-pg.sh): portões review, QA e segurança (E1.178 a E1.180) esperam o push, que sai depois do lote do K-508.
 - 2026-11-21 22:56: E1.177 (tech-lead): review do K-536 aprovado, sem bloqueante, head d90fb592; conferido contra o front (ContextoPainel.tsx:88-95, revisão do K-497 A1). A1 a A3 recomendados (largura ao lado do Recolher pouco provável a 375 px, e2e em três larguras, 320 px e zoom 200%) anexados ao K-537. Merge pedido (fila1406).
 - 2026-11-21 23:01: K-508 na develop do back (MR !148, develop 675df105): pronto verde na janela quieta (carga 1,24 a 5,37).
+- 2026-11-21 23:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-76.md 80650384fbb21face8bbdaabd109f1ce2d9990de5f24e2019eb3366707ea52a7
+- 2026-11-21 23:02: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-48.md b1b54ff50a007735c8f962d9d9cf002f2d6e6a3ad41810643e5c1b65bd873026
+- 2026-11-21 23:02: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-8.md 8b8a61dae86938cac64d68606396322a2aa2b47bb0699b0050b031ae0fc21c4c
+- 2026-11-21 23:02: K-534 enviado (eac9aced): portões lançados E1.178 review, E1.179 QA, E1.180 segurança, no mesmo head. Lote do front K-516/K-458/K-518 enviado (3d474bd, outro repositório). K-535 passa ao node-backend.
