@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CHAVE_PREFERENCIAS, origemDaMetrica } from '@metricas-dspd/contratos'
 import { CATALOGO } from '@/content/catalogo-metricas'
 import { renderizarApp } from '@/test/helpers'
@@ -190,5 +190,149 @@ describe('Catálogo de métricas (seção da Ajuda; /metricas continua abrindo)'
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await roteador.navigate('/estrategico')
     expect(await screen.findByTestId('metrica-E4')).toBeInTheDocument()
+  })
+})
+
+describe('Busca no catálogo e cartões no celular (F6b)', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  const emCelular = () =>
+    vi.stubGlobal('matchMedia', (consulta: string) => ({
+      matches: consulta === '(max-width: 639px)',
+      media: consulta,
+      onchange: null,
+      addEventListener() {},
+      removeEventListener() {},
+      dispatchEvent: () => false,
+    }))
+
+  const BUSCA = { name: 'Buscar por nome ou pergunta' }
+
+  it('CA-1: busca por nome, sem distinguir maiúscula nem acento, e a contagem acompanha', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    await u.type(screen.getByRole('searchbox', BUSCA), 'TEMPO DE CICLO')
+    const esperadas = LINHAS.filter((l) => /tempo de ciclo/i.test(l.nome)).length
+    expect(esperadas).toBeGreaterThan(0)
+    expect(screen.getByTestId('contagem-catalogo')).toHaveTextContent(
+      `${esperadas} de ${total} linhas`,
+    )
+    const tabela = screen.getByRole('table', { name: /^Catálogo de métricas:/ })
+    expect(within(tabela).getAllByRole('row').slice(1)).toHaveLength(esperadas)
+  })
+
+  it('CA-2: busca pela pergunta da métrica, e a tabela tem a coluna Pergunta', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    expect(
+      within(screen.getByRole('table', { name: /^Catálogo de métricas:/ })).getByRole(
+        'columnheader',
+        { name: 'Pergunta' },
+      ),
+    ).toBeInTheDocument()
+    await u.type(screen.getByRole('searchbox', BUSCA), 'comecando mais do que conseguimos')
+    const tabela = screen.getByRole('table', { name: /^Catálogo de métricas:/ })
+    const o1 = within(tabela).getByRole('row', { name: /^O1 / })
+    expect(o1).toHaveTextContent('Estamos começando mais do que conseguimos terminar?')
+    expect(within(tabela).getAllByRole('row').slice(1).length).toBeLessThan(total)
+  })
+
+  it('CA-2b: nome acentuado digitado sem acento acha a métrica ("vazao semanal" acha "Vazão semanal")', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    await u.type(screen.getByRole('searchbox', BUSCA), 'vazao semanal')
+    expect(screen.queryByTestId('catalogo-vazio')).not.toBeInTheDocument()
+    const tabela = screen.getByRole('table', { name: /^Catálogo de métricas:/ })
+    const achadas = within(tabela).getAllByRole('row').slice(1)
+    expect(achadas.length).toBeGreaterThan(0)
+    expect(achadas.length).toBeLessThan(total)
+    for (const linha of achadas) expect(linha).toHaveTextContent('Vazão semanal')
+  })
+
+  it('CA-3: busca combina com os filtros de painel e grupo', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    await u.selectOptions(screen.getByLabelText('Painel'), 'sustentacao')
+    await u.type(screen.getByRole('searchbox', BUSCA), 'tempo')
+    const esperadas = LINHAS.filter(
+      (l) => l.painel === 'sustentacao' && /tempo/i.test(`${l.nome} ${l.pergunta}`),
+    ).length
+    expect(esperadas).toBeGreaterThan(0)
+    expect(screen.getByTestId('contagem-catalogo')).toHaveTextContent(
+      `${esperadas} de ${total} linhas`,
+    )
+  })
+
+  it('CA-4: sem resultado, explica e "Limpar busca e filtros" devolve a lista inteira', async () => {
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    await u.selectOptions(screen.getByLabelText('Painel'), 'sustentacao')
+    await u.selectOptions(screen.getByLabelText('Grupo'), 'Núcleo')
+    await u.type(screen.getByRole('searchbox', BUSCA), 'zzzxyz')
+    expect(screen.getByTestId('catalogo-vazio')).toHaveTextContent(
+      'Nenhuma métrica encontrada para "zzzxyz"',
+    )
+    expect(screen.queryByRole('table', { name: /^Catálogo de métricas:/ })).not.toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: 'Limpar busca e filtros' }))
+    expect(screen.getByLabelText('Painel')).toHaveValue('todos')
+    expect(screen.getByLabelText('Grupo')).toHaveValue('Todos')
+    expect(screen.getByRole('searchbox', BUSCA)).toHaveValue('')
+    expect(screen.getByRole('searchbox', BUSCA)).toHaveFocus()
+    expect(screen.getByTestId('contagem-catalogo')).toHaveTextContent(`${total} de ${total} linhas`)
+    expect(screen.getByRole('table', { name: /^Catálogo de métricas:/ })).toBeInTheDocument()
+  })
+
+  it('CA-5 (T10): no celular cada métrica vira cartão de lista, sem tabela, com pergunta e link', async () => {
+    emCelular()
+    const u = userEvent.setup()
+    renderizarApp('/ajuda')
+    await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+    expect(screen.queryByRole('table', { name: /^Catálogo de métricas:/ })).not.toBeInTheDocument()
+    const lista = screen.getByRole('list', { name: 'Catálogo de métricas' })
+    expect(within(lista).getAllByRole('listitem')).toHaveLength(total)
+    const o1 = within(lista)
+      .getAllByRole('listitem')
+      .find((li) => li.textContent.includes('(O1)')) as HTMLElement
+    expect(o1).toHaveTextContent('Estamos começando mais do que conseguimos terminar?')
+    expect(o1).toHaveTextContent('Operacional')
+    expect(o1).toHaveTextContent('BusinessMap')
+    expect(within(o1).getByRole('link', { name: /Ir ao painel de .*, código O1/ })).toHaveAttribute(
+      'href',
+      '/operacional?cadencia=diaria#o1',
+    )
+    await u.type(screen.getByRole('searchbox', BUSCA), 'idade')
+    expect(within(lista).getAllByRole('listitem').length).toBeLessThan(total)
+  })
+})
+
+// Fica por último: resetModules recarrega as páginas, e os testes seguintes não podem compartilhar o contexto antigo.
+describe('Filtros que zeram a lista (F6b)', () => {
+  it('CA-4b: só os filtros (painel e grupo) zeram a lista, com a busca vazia, e a mensagem diz "com estes filtros"', async () => {
+    // No catálogo real todo painel tem os dois grupos; um catálogo sem complementares do painel de sustentação cria o caso.
+    vi.resetModules()
+    vi.doMock('./linhas', () => ({
+      linhasDoCatalogo: () =>
+        LINHAS.filter((l) => !(l.painel === 'sustentacao' && l.grupo === 'Complementar')),
+    }))
+    try {
+      const { renderizarApp: renderizar } = await import('@/test/helpers')
+      const u = userEvent.setup()
+      renderizar('/ajuda')
+      await screen.findByRole('heading', { level: 2, name: 'Catálogo de métricas' })
+      await u.selectOptions(screen.getByLabelText('Painel'), 'sustentacao')
+      await u.selectOptions(screen.getByLabelText('Grupo'), 'Complementar')
+      expect(screen.getByRole('searchbox', { name: 'Buscar por nome ou pergunta' })).toHaveValue('')
+      expect(screen.getByTestId('catalogo-vazio')).toHaveTextContent(
+        'Nenhuma métrica encontrada com estes filtros.',
+      )
+    } finally {
+      vi.doUnmock('./linhas')
+      vi.resetModules()
+    }
   })
 })

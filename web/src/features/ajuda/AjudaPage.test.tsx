@@ -23,7 +23,11 @@ describe('Ajuda: termos autoexplicativos', () => {
     expect(h.closest('section')).toHaveTextContent(/100 entregas/)
     const gl = screen.getByRole('heading', { name: 'Glossário' })
     expect(h.compareDocumentPosition(gl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(screen.queryByText(/desvio|distribuição|quantil/i)).toBeNull()
+    // O catálogo (F6b) cita a pergunta de cada métrica, com a linguagem do próprio painel; a regra vale para o texto da Ajuda.
+    const catalogo = document.getElementById('catalogo') as HTMLElement
+    expect(
+      screen.queryAllByText(/desvio|distribuição|quantil/i).filter((n) => !catalogo.contains(n)),
+    ).toEqual([])
   })
 
   it('CA-7: a âncora de um termo recebe o foco ao abrir /ajuda#termo-percentil', async () => {
