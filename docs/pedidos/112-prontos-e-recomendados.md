@@ -588,6 +588,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.518 (qa-engineer): revalidação do QA da ADR 0038.
 - E1.519 (react-frontend): K-533, defeito na develop do front depois do merge da F6b.
 - E1.520 (devops-engineer): K-418, o assistente fez git merge da develop sobre a branch do K-418 e o único conflito ficou em e2e/tests/intensivo-sistemico.
+- E1.521 (ux-designer): K-576, (1) na regra única do alvo de toque em docs/ux/design-system.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2140,3 +2141,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:34: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-20.md c9e374a0a8a4efee565ee41e1cc05bfe9b00c3e405d648bacaff9e0f674c60e8
 - 2026-11-22 11:35: E1.517 (revalidação do review da ADR 0038) aprovada em f1815254: A1 a A3 fechados; A7 recomendado (o mmdc do Mermaid também vem do e2e/) no K-581. ADR 0038 verde; commit, MR e lote de docs pedidos (fila1649). Fila do front: IF-D5 conhecido também na F3 e na F11 até a correção E1.519 entrar. Conflito do K-418: E1.520 (devops-engineer) resolve o texto do merge em andamento.
 - 2026-11-22 11:36: K-574 integrado na develop (MR !186, 51756abd; fila1641); cartão em Pronto; o K-576 (recomendados de UX) fica liberado. Lote do back do K-515 começou (fila1528).
+- 2026-11-22 11:36: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-38.md 75b81f9dbe4751d1774876b15f20aebc9f0fdd101974618105eb152ff6ce4a82
+- 2026-11-22 11:36: E1.520 (conflito do K-418) resolvida: só o bloco do SIS-INV-03 difere da develop; prettier ok; SIS-INV-03 5 de 5. Fechamento do merge e lote de novo pedidos (fila1650). ADR 0038 com as revalidações commitada (e68fd728, f1649), MR de docs na janela. K-576 aberto: E1.521 (ux-designer) na worktree k576-alvo-docs (develop 51756abd).
