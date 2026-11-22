@@ -1078,3 +1078,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 01:53: E1.226 (K-513) feita no código sem commit: semSistemaAC movida para acelerato/comum.ts, s12.ts e o17.ts importam de ./comum; sem node_modules na worktree, então typecheck, lint, testes e cobertura ficam com o assistente no commit (fila1466).
 - 2026-11-21 02:01: portões lançados: E1.227 K-546.
 - 2026-11-22 02:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-90.md 8eec19ac1281d86a8f9cd64358502f34a572d34730ffef1243dfbf9fe4536c50
+- 2026-11-22 02:05: E1.227 (tech-lead): review do plano do K-546 aprovado, head 01ff39e4; provas conferidas; regras invioláveis respeitadas; D-1 se sustenta; P1 a P3 bem postas. A1 a A3 recomendados e a implementação viram K-549 (espera as respostas do dono). Merge pedido (fila1467).
