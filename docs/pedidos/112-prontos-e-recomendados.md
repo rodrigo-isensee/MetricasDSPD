@@ -402,6 +402,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.331 (software-architect): ajuste final da F0 do O26, revisão 9 vigente.
 - E1.332 (qa-engineer): revalidação do QA do K-550.
 - E1.333 (tech-lead): revalidação do review da ADR 0036.
+- E1.334 (security-engineer): leitura de segurança dos roteiros C0 e C1 do corte.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1479,3 +1480,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:31: PERGUNTA AO DONO (corte P3, T11 sazonalidade de 24 meses): 13a) [recomendada] [reversível] aplica o corte: 11/2024 e 12/2024 aparecem como sem dado e o T11 fica com histórico curto até 31/12/2026; 13b) [reversível] o T11 fica fora da regra e conta 11 e 12/2024 só com os cards ainda ativos (subcontado); 13c) decidam vocês (segue 13a).
 - 2026-11-22 06:32: E1.333 (revalidação do review da ADR 0036) aprovada, 9d28082a: A1 resolvido pela marca x-fechado (entra em ESTRUTURAIS com regra própria); A2 a A4 resolvidos; sem achado novo. ADR 0036 verde; parecer e MR de docs pedidos (fila1542). Os cartões K548-1 a K548-8 entram no quadro depois do merge.
 - 2026-11-22 06:33: E1.329 (QA) roteiros C0 (6 consultas só leitura, agregados) e C1 (pré-condições P1 a P7 com backup e parecer de segurança; comando sem --projetar; contagens 4A e 4B; retomada; limite de 5%; como voltar) feitos. Pontos: responsaveis nunca é nulo (cardinality > 0); historicoDesde vira 2025-01-01 sozinho quando a carga fecha, então a 4B tem de ser na mesma janela; staging e fatos barram UPDATE, DELETE e TRUNCATE, o único retorno completo é o backup (decisão do dono na P4 do roteiro). Commit pedido (fila1543); a leitura de segurança do C1 sai depois.
+- 2026-11-22 06:33: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-21.md 7ad1edb33ab0bf39499b8da7b531297ce45ad4c53569424ff6f5575acdebc684
+- 2026-11-22 06:33: K-542 mesclado no front (MR !102); lote do K-545 começou; E1.334 (segurança dos roteiros C0 e C1) lançada.
