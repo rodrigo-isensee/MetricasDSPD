@@ -385,12 +385,14 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.314 (qa-engineer): QA da F11 do K-533.
 - E1.315 (ux-designer): revisão de UX da F11 do K-533.
 - E1.316 (ux-designer): volta do K-550, CA-1 com 8 de 9 cartões.
+- E1.317 (software-architect): K-549, conferir o histórico de troca de owner como fonte do O26.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
 DECISÃO DO DONO (2026-11-21 19:46): Teto de frentes abertas: mantém 12 branches com trabalho aberto (H6); a fila esvazia em lotes de até 3 e cada merge libera uma branch nova → "A" · atributos: confere=seguro; forge=0.47.12
 DECISÃO DO DONO (2026-11-21 19:50): K-472: o test:trava (trava de suíte, reuso do servidor do e2e, conferência do changelog) passa a rodar na CI num job leve de menos de um minuto; devops faz quando o teto de branches liberar vaga → "A" · atributos: confere=seguro; forge=0.47.12
 ORDEM DO DONO (2026-11-21 21:09): meta do dono (/goal), 21/11 21:09 → "zerar o backlog até segunda às 09 da manhã"
+DECISÃO DO DONO (2026-11-22 05:54): "1a (K-548: o portão acusa campo novo em resposta fechada já; depois a tela ignora campo que não conhece e o servidor segue recusando)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1381,6 +1383,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:47: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-79.md 72dfc4fb01b9583888063a8d4aa2f0fd6172a3c0ddd462a04bbbffa6aaa1a914
 - 2026-11-22 05:49: E1.312 (QA do K-550) reprovado por A1 bloqueante: o CA-1 promete 9 cartões a 1280 px e o e2e exige 8 de 9 (o O1 não reage ao filtro). A2 a A8 recomendados (zoom 200% a 160 px, linha extra a 375 e 320, cabeçalho inteiro, corte por ancestral, aria-live, Tab e clique, contraste num tema) viram cartão. Volta E1.316 à UX (instância nova). Portões da F11 (E1.313 a E1.315) lançados. Dono perguntou o que falta para acabar o backlog: resposta com os quatro grupos (integração, recomendados, decisões do dono, ações do dono fora do sistema).
 - 2026-11-22 05:49: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-29.md 627ef3ed7d4cc5d17d6406cb19088945d2b63158e198642c8ececc5aa673aa59
-- 2026-11-22 05:51: DECISÃO DO DONO (K-548): "1a": a verificação de contrato passa a acusar campo novo em resposta fechada já (S3); em seguida a tela passa a ignorar campo que não conhece e o servidor segue recusando (S1, com parecer de segurança); quando a tela no ar tiver essa versão, a S3 volta ao normal. Arquiteto escreve a ADR que revisa a ADR 0007; cartões a abrir.
-- 2026-11-22 05:51: PERGUNTA AO DONO (K-549, P1 do plano do O26): 2a) [recomendada] [reversível] contar as passagens por coleta, com nota em Como ler e critério com data; 2b) [reversível] não publicar o O26 até haver fonte por revisão; 2c) decidam vocês (segue 2a).
 - 2026-11-22 05:51: K-515 pareceres 4475c742, enviados; lote no fim da fila do back (fila1528). K-550 enviado c0c0223e.
+- 2026-11-22 05:52: o card tem no historico a troca do campo owner
+- 2026-11-22 05:45: PERGUNTA AO DONO (K-548, regra de campo novo em resposta fechada): 1a) [recomendada] [reversível] o portão acusa já (S3) e depois a tela ignora campo que não conhece, com o servidor recusando (S1); 1b) [reversível] só o portão honesto; 1c) [reversível] inverter a ordem de release; 1d) manter como está; 1e) decidam vocês (segue 1a).
+- 2026-11-22 05:54: PERGUNTA AO DONO (K-549, P1 do plano do O26): 2a) [recomendada] [reversível] contar as passagens por coleta, com nota em Como ler e critério com data; 2b) [reversível] não publicar o O26 até haver fonte por revisão; 2c) decidam vocês (segue 2a). Resposta do dono às 05:52: "o card tem no historico a troca do campo owner"; vai ao arquiteto (E1.317) conferir essa fonte; a P1 fica aberta até o parecer.
+- 2026-11-22 05:53: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-27.md 93c6800bdc3b17b25188cc59c9ecf76a96561a0624c36ecddd116a1ca882b2a1
+- 2026-11-22 05:54: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-27.md 1684e262f7c885d5e40c1c4ea9d49c6e24baae2818676e3ec863ce32d7a189e2
