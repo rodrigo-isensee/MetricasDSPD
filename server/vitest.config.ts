@@ -1,26 +1,10 @@
 import { defineConfig } from 'vitest/config'
+import { FILHO } from './vitest.filho.ts'
 
 // Três projetos: `unit` (sem banco, sempre roda), `filho` (testes que sobem entrada como processo filho) e `pg` (contra o Postgres do Compose; sem PG_TESTE_URL fica pulado).
 // `filho` (K-535) roda depois dos demais e em série: cada filho leva cerca de 0,6 s sozinho e estourava o tempo com a suíte inteira disputando os núcleos.
 // `pg` roda um conjunto de schemas por execução (globalSetup/globalTeardown) e sem paralelismo de arquivos.
-const FILHO = [
-  'tests/apm-partida.test.ts',
-  'tests/apontamento-entradas.test.ts',
-  'tests/coleta-nomes-env.test.ts',
-  'tests/criterios-apontamento-entrada.test.ts',
-  'tests/job.test.ts',
-  'tests/migrar-entrada.test.ts',
-  'tests/preparar-versao.test.ts',
-  'tests/ref-sync-ac-entrada.test.ts',
-  'tests/ref-sync-apontamento-entrada.test.ts',
-  'tests/ref-sync-businessmap-entrada.test.ts',
-  'tests/ref-sync-calendario-entrada.test.ts',
-  'tests/ref-sync-sle-entrada.test.ts',
-  'tests/ref-sync-tudo.test.ts',
-  'tests/reprojetar-escala-ac-entrada.test.ts',
-  'tests/reprojetar-etapas-ac-entrada.test.ts',
-  'tests/reprojetar-fluxo-ac-entrada.test.ts',
-]
+// A lista FILHO vive em vitest.filho.ts; tests/filho-lista.test.ts falha se um teste que sobe tsx ficar fora dela (K-544).
 
 export default defineConfig({
   test: {
