@@ -1032,3 +1032,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:50: Lote do back do K-535 começou (load 0,32), sozinho; agentes pesados segurados.
 - 2026-11-22 00:53: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-23.md c9959398fe7ca1e7d44e4dd7a361bbd643f7c312df194a4c2d4954a2c621744d
 - 2026-11-21 00:53: E1.215 (K-546, arquiteto) lançada na worktree k546-o26-plano (base 9a442e4f); só documentação.
+- 2026-11-21 00:57: Quadro: K-529 (spike do Acelerato, precisa de acesso à API e da P-112-L5-1) e K-531 (webhook, espera a liberação do dono) passam a Bloqueado com a ação do dono. Time no teto de 12 frentes.
