@@ -536,6 +536,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.466 (qa-engineer): revalidação do QA do K-234 Lote 2b.
 - E1.467 (security-engineer): revalidação de segurança do K-234 Lote 2b.
 - E1.468 (node-backend): K-548, segurança A1 bloqueante e review A3 (server/tests/leitura-contratos.
+- E1.469 (node-backend): K-234, segurança A1 e review A7 (o toque incremental roda depois de coleta parcial e grava host_sha256, e a linha dele vira base do endereço, consolidando o host novo e quebrando a decisão A3 do QA, descrita no comentário de controle-coleta.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1965,3 +1966,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:08: E1.467 (revalidação de segurança do K-234 L2b) aprovada em 16b5dfa8 com A1 recomendado que volta por regra: o toque incremental grava host_sha256 e roda com coleta parcial, então o host novo vira base pela linha do toque e quebra a decisão A3 para o host; correção: não gravar o host no incremental ou excluir carga_toque incremental da base, com teste no molde do A3. Volta única depois de review E1.465 e QA E1.466.
 - 2026-11-22 10:10: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-59.md 1c81d8d5256b4f560470821656e9a7762e36f97cda028f02029d4d5c673b5f85
 - 2026-11-22 10:10: E1.461 (review do K548-4) aprovado em db9033c2, A1 a A5 recomendados. Volta única E1.468 ao node-backend: segurança A1 e A2 (com review A3 e A4) e os recomendados baratos. E1.466 (revalidação do QA do K-234 L2b) aprovada em 16b5dfa8: os 6 sobreviventes morrem, T4 equivalente; o .pg cobre o A1 do review pela leitura (prova no CI). Falta o review E1.465; depois, volta pelo A1 da segurança (host do toque incremental).
+- 2026-11-22 10:11: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-60.md 1225a893f8dc87466440fbbeb9b65f564262f15cfe2f841bebe8bf0148841890
+- 2026-11-22 10:11: E1.465 (revalidação do review do K-234 L2b) aprovada em 16b5dfa8: A1 a A5 resolvidos; A6 (.pg do §7 e título do caso do toque) e A7 (o mesmo do A1 da segurança: toque incremental consolida o host novo). Decisão técnica do Jarvis: a carga_toque incremental sai da base, preservando a decisão A3. Segunda volta E1.469 ao node-backend.
