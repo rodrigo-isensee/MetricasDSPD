@@ -395,6 +395,7 @@ DECISÃO DO DONO (2026-11-21 19:50): K-472: o test:trava (trava de suíte, reuso
 ORDEM DO DONO (2026-11-21 21:09): meta do dono (/goal), 21/11 21:09 → "zerar o backlog até segunda às 09 da manhã"
 DECISÃO DO DONO (2026-11-22 05:54): "1a (K-548: o portão acusa campo novo em resposta fechada já; depois a tela ignora campo que não conhece e o servidor segue recusando)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 05:58): "3a (K-549, P2 do O26: a contagem de passagens começa no compromisso, o mesmo início do tempo de ciclo)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:02): "2a (K-549, P1 do O26: contar as passagens por coleta, com nota em Como ler e critério com data)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1399,3 +1400,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:59: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-42.md 1c64594419c00c89ad8b27f6e56c4597d7356949a07ac517ff8ef4491571fd0b
 - 2026-11-22 06:00: E1.298 (QA da F6b) reprovado: A1 bloqueante, o mutante sem normalize(NFD) sobrevive (o CA-2 de catalogo.test.tsx lê um nó solto; nenhum teste prova previsao achando Previsão); A2 foco cai no body depois de Limpar (= U1 da UX); A3 sem e2e da fronteira 639/640. Axe 0, 44 px, sem rolagem. Volta única quando o review E1.297 voltar.
 - 2026-11-22 06:01: E1.294 (review da F3) reprovado: A1 e A2 bloqueantes, dois e2e com o texto antigo (ocultar-lembrado-k074-f2.spec.ts:77 espera 1 métrica oculta: O5; sem-sugestao-por-papel-k074-f5.spec.ts:102 procura /O3 /). Produção correta; 1 mutante morto; vitest 105/105 e 117/117. Recomendados: A3 paridade entre catálogo e cartao.rotulo (só o O17 diverge), A4 comentário antigo, A5 três termos para o O1 (WIP, andamento, progresso: é a decisão 11 do dono), A6 parênteses aninhados. Volta única quando o QA E1.295 voltar, com A2 e A3 da UX.
+- 2026-11-22 06:02: PERGUNTA AO DONO (K-549, P3 do O26, entregas com início antes de 09/11/2026): 4a) [recomendada] [reversível] ficam fora, contadas em sem dado; 4b) [reversível] contam só as trocas vistas desde 09/11; 4c) decidam vocês (segue 4a).
