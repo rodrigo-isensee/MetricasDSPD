@@ -872,3 +872,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:46: K-520 e K-521 na develop do back (MR !147, develop 4e87eb65); K-331 em Bloqueado atualizado (todas as branches avaliadas podem ser apagadas pelo dono). K-536 commitado d90fb592. Lote do K-508 começou em janela quieta (load 0,84): review do K-528 (brief tech-lead-74) segurado até o fim do lote.
 - 2026-11-21 22:51: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-10.md 27d695c644fd53364989a043d054296abc33df820b2ab683800e6d95de5fd2da
 - 2026-11-21 22:52: E1.176 (K-534, devops-engineer) lançada na worktree k534-test-pg (base 4e87eb65); brief devops-engineer-10. Toca script de credencial: o portão de segurança entra no review.
+- 2026-11-21 22:53: E1.175 (tech-lead): review do K-528 aprovado, sem achados, head 7967cb55; shas e MRs do front conferidos no git log. Merge pedido junto da especificação do K-536 (fila1403).
