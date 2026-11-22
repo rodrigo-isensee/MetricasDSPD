@@ -551,6 +551,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.481 (qa-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/qa/112-k234-lote2b.
 - E1.482 (tech-lead): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/reviews/112-k234-lote2b.
 - E1.483 (security-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/security/112-k234-lote2b.
+- E1.484 (react-frontend): K-533, o e2e da integração (develop do front mais a F3, 1 worker, sem o F5-U4b a 1280 px) teve 11 falhas.
+- E1.485 (node-backend): K-234, o campo novo detectado no Lote 3 deixa de recusar com releitura-pendente e dispara a releitura dos cards antigos só com GET, pelo caminho da carga inicial, com início no menor inicio_carga com sucesso; a retomada só vale para carga sem sucesso com releitura verdadeira, o mesmo dominio_sha256 e o mesmo inicio_carga (A7 do review do desenho), com o ajuste em modo.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2011,3 +2013,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:24: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-42.md e20edbd61d545ce4dd4496a82aefe7a82c465e4f142e46c034110dc5741a01f9
 - 2026-11-22 10:24: entrega conferida 1ec649e2311eeecfc2eb3837103e8b2dab17408a
 - 2026-11-22 10:25: K-234 Lote 3 com o merge do 2b enviado (1ec649e2). A conferência acusou os pareceres herdados do 2b; declarados pelas E1.481 a E1.483 e conferidos pelo Jarvis, só leitura: os três blobs são idênticos aos da branch do 2b (f88263b3, cde6ae94, ca02f949). A mesma conferência vale para as E1.443 a E1.445 da natureza (blobs 19eea0fb, 60ed5055, 9fc33a3b idênticos aos do Lote 3 do K-235). Entrega do Lote 3 cumpriu; portões E1.478 review, E1.479 QA, E1.480 segurança. K548-4 commitado (b510e92f); vai ao lote depois do K548-1 sem esperar o K548-2 (fila1628).
+- 2026-11-22 10:29: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-49.md b4d6a7ce8269bc62dbe8821dd4a4a9c82824a732f80b9ad0f7c0aa12d6f95237
+- 2026-11-22 10:30: F3: lote do front vermelho, 11 falhas de e2e (899 passaram); volta E1.484 ao react-frontend para separar preexistentes de causadas pela F3. E1.479 (QA do K-234 Lote 3) reprovado: A1 bloqueante (some trocado por every sobrevive; falta caso com duas datas novas e só uma com versão); A2 (.pg do SQL novo) recomendado. E1.480 (segurança do Lote 3) aprovada com A1 recomendado que volta por regra (dublê ignora domínio, prefixo e vigente_desde; M3 e M4 sobrevivem; .pg no molde do Acelerato). Volta única do Lote 3 depois do review E1.478. O Lote 4 (E1.485) espera a volta do Lote 3, pelo corte por arquivo.
