@@ -296,6 +296,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.238 (node-backend): volta 2 do K-530, data-model sobre stg_card_presenca, quadro só com arquivados, saída do parcial no runbook.
 - E1.239 (react-frontend): volta do K-537, selo Atualizando sobreposto à borda do cartão, sem vaga.
 - E1.240 (tech-lead): review do K-513.
+- E1.241 (tech-lead): review do K-545.
+- E1.242 (qa-engineer): QA do K-545.
+- E1.243 (security-engineer): revisão de segurança do K-545.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1134,3 +1137,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:38: K-513 commitado 77e43f36 (1681 testes, cobertura 100%), classe T; review E1.240 lançado. K-545 enviado 5004ac34; portões depois do lote do K-541, que começou. E1.238 (volta 2 do K-530) feita sem commit: data-model e businessmap-api-configuracao corrigidos sobre stg_card_presenca, teste do quadro só com arquivados (mutante de :217 morto), runbook com a saída do parcial. Commit pedido (fila1476).
 - 2026-11-22 02:39: E1.240 (tech-lead): review do K-513 aprovado, sem achados; só movimentação, contrato igual. K-513 para a fila do back (fila1477).
 - 2026-11-22 02:48: E1.239 (volta do K-537) feita sem commit: vaga fora, selo filho do cartão relative, absolute sobre a borda; testes de posição e de recolhido; e2e com 12 casos novos em 3 larguras e 4 painéis (O1 não mostra selo com o filtro usado a 1280 px; o teste cobre 4 de 5 no operacional); 64/64 e 19/19; 7 mutantes mortos em cópia. Commit pedido (fila1478); depois revalidação de review, QA e UX.
+- 2026-11-21 02:50: portões lançados: E1.241 K-545; E1.242 K-545; E1.243 K-545.
+- 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-96.md d8db4e2a43b958bc4bf0477bf36421b60b0256a391af9d8de7dc1c89f4f5976a
+- 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-60.md a652c376bf7a02833e22e0ccc69db96a67f6fdb13213d1ca3e6c018f066b8f9e
+- 2026-11-22 02:51: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-14.md cff2ef5693d3a1cea866370c0a7ac11f6120fdc2df2b8c6ddbb89b77813fd82b
+- 2026-11-22 02:51: Portões do K-545 selados: E1.241 review e E1.243 segurança lançados agora (só leitura e poucos testes); E1.242 QA depois do lote do K-541.
