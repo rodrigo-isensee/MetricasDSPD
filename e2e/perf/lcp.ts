@@ -1,16 +1,16 @@
-import type { Browser, BrowserContext, Page } from '@playwright/test';
+import type { Browser, BrowserContext, Page } from '@playwright/test'
 
 // Helper de Web Vitals por PerformanceObserver (ADR 0003: F1 LCP, F2 CLS, F3 INP, C6 tarefas longas).
 // O observador é instalado com addInitScript, antes de qualquer script da página, com `buffered: true`.
 
 export interface VitaisPagina {
-  lcpMs: number | null;
-  lcpElemento: string | null;
-  cls: number;
-  tarefasLongasMs: number[];
-  maiorTarefaLongaMs: number;
+  lcpMs: number | null
+  lcpElemento: string | null
+  cls: number
+  tarefasLongasMs: number[]
+  maiorTarefaLongaMs: number
   /** Maior duração de interação (event timing) vista; aproxima o INP quando há poucas interações. */
-  inpMs: number | null;
+  inpMs: number | null
 }
 
 const SCRIPT_OBSERVADORES = `
@@ -30,16 +30,29 @@ const SCRIPT_OBSERVADORES = `
     v.inp = Math.max(v.inp || 0, e.duration);
   }, { durationThreshold: 16 });
 })();
-`;
+`
 
 export async function instalarObservadores(alvo: Page | BrowserContext): Promise<void> {
-  await alvo.addInitScript(SCRIPT_OBSERVADORES);
+  await alvo.addInitScript(SCRIPT_OBSERVADORES)
 }
 
 export async function lerVitais(page: Page): Promise<VitaisPagina> {
   return page.evaluate(() => {
-    const v = (window as unknown as { __vitais?: { lcp: number | null; lcpEl: string | null; cls: number; longtasks: number[]; inp: number | null } }).__vitais;
-    if (!v) throw new Error('Observadores de performance não instalados (chame instalarObservadores antes de navegar).');
+    const v = (
+      window as unknown as {
+        __vitais?: {
+          lcp: number | null
+          lcpEl: string | null
+          cls: number
+          longtasks: number[]
+          inp: number | null
+        }
+      }
+    ).__vitais
+    if (!v)
+      throw new Error(
+        'Observadores de performance não instalados (chame instalarObservadores antes de navegar).',
+      )
     return {
       lcpMs: v.lcp,
       lcpElemento: v.lcpEl,
@@ -47,8 +60,8 @@ export async function lerVitais(page: Page): Promise<VitaisPagina> {
       tarefasLongasMs: v.longtasks,
       maiorTarefaLongaMs: v.longtasks.reduce((m, x) => Math.max(m, x), 0),
       inpMs: v.inp,
-    };
-  });
+    }
+  })
 }
 
 /**
@@ -67,19 +80,19 @@ export async function medirCargaFria(
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',
     serviceWorkers: 'block',
-  });
+  })
   try {
-    await instalarObservadores(contexto);
-    const page = await contexto.newPage();
+    await instalarObservadores(contexto)
+    const page = await contexto.newPage()
     if (opcoes.throttleCpu && opcoes.throttleCpu > 1) {
-      const cdp = await contexto.newCDPSession(page);
-      await cdp.send('Emulation.setCPUThrottlingRate', { rate: opcoes.throttleCpu });
+      const cdp = await contexto.newCDPSession(page)
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: opcoes.throttleCpu })
     }
-    await page.goto(url, { waitUntil: 'load' });
-    await page.waitForLoadState('networkidle');
-    await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => r())));
-    return await lerVitais(page);
+    await page.goto(url, { waitUntil: 'load' })
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => r())))
+    return await lerVitais(page)
   } finally {
-    await contexto.close();
+    await contexto.close()
   }
 }

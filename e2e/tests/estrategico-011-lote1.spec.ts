@@ -5,7 +5,10 @@ import type { Page } from '@playwright/test'
 const semRolagemHorizontal = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
 
-async function abrir(page: Page, painel: { ir: (r: string) => Promise<void>; esperarPronto: () => Promise<void> }) {
+async function abrir(
+  page: Page,
+  painel: { ir: (r: string) => Promise<void>; esperarPronto: () => Promise<void> },
+) {
   await painel.ir('/estrategico')
   await painel.esperarPronto()
   await page.getByTestId('mais-metricas').locator('summary').click()
@@ -15,16 +18,25 @@ async function abrir(page: Page, painel: { ir: (r: string) => Promise<void>; esp
 test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test('ET-01 CA-3: a seção nova tem o título A e traz E9, E4, E6, E5, E7 e E8', async ({ page, painel }) => {
+  test('ET-01 CA-3: a seção nova tem o título A e traz E9, E4, E6, E5, E7 e E8', async ({
+    page,
+    painel,
+  }) => {
     await abrir(page, painel)
     await expect(
-      page.getByRole('heading', { name: 'Onde o parque se concentra, e qual o risco de continuidade?' }),
+      page.getByRole('heading', {
+        name: 'Onde o parque se concentra, e qual o risco de continuidade?',
+      }),
     ).toBeVisible()
-    for (const id of ['E9', 'E4', 'E6', 'E5', 'E7', 'E8']) await expect(page.getByTestId(`metrica-${id}`)).toBeVisible()
+    for (const id of ['E9', 'E4', 'E6', 'E5', 'E7', 'E8'])
+      await expect(page.getByTestId(`metrica-${id}`)).toBeVisible()
     await expect(page.getByText('O que custa manter o parque')).toHaveCount(0)
   })
 
-  test('ET-02 CA-13 e D2 = A: o E7 não mostra nenhum valor em R$ nem custo como métrica', async ({ page, painel }) => {
+  test('ET-02 CA-13 e D2 = A: o E7 não mostra nenhum valor em R$ nem custo como métrica', async ({
+    page,
+    painel,
+  }) => {
     await abrir(page, painel)
     const e7 = page.getByTestId('metrica-E7')
     await expect(e7.getByRole('table')).toBeVisible()
@@ -34,14 +46,21 @@ test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
     await expect(e7.getByText('Dados fictícios')).toHaveCount(0)
   })
 
-  test('ET-03 CA-9, CA-46 e R-1 = B: o E8 só conta sistemas por faixa e não nomeia nenhum sistema', async ({ page, painel }) => {
+  test('ET-03 CA-9, CA-46 e R-1 = B: o E8 só conta sistemas por faixa e não nomeia nenhum sistema', async ({
+    page,
+    painel,
+  }) => {
     await abrir(page, painel)
     const e7 = page.getByTestId('metrica-E7')
     await expect(e7.getByRole('table')).toBeVisible()
-    const nomes = (await e7.locator('tbody tr th, tbody tr td:first-child').allInnerTexts()).map((t) => t.trim()).filter((t) => t.length > 2)
+    const nomes = (await e7.locator('tbody tr th, tbody tr td:first-child').allInnerTexts())
+      .map((t) => t.trim())
+      .filter((t) => t.length > 2)
     expect(nomes.length).toBeGreaterThanOrEqual(3)
     const e8 = page.getByTestId('metrica-E8')
-    await expect(e8.getByTestId('e8-selo')).toHaveText('Mede risco de continuidade do parque. Não mostra nem avalia pessoas.')
+    await expect(e8.getByTestId('e8-selo')).toHaveText(
+      'Mede risco de continuidade do parque. Não mostra nem avalia pessoas.',
+    )
     const texto = await e8.innerText()
     for (const n of nomes) expect(texto, `E8 não pode citar "${n}"`).not.toContain(n)
     expect(texto).not.toMatch(/@/)
@@ -57,7 +76,10 @@ test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
     await expect(page.getByTestId('e8-selo').locator('svg')).toHaveAttribute('aria-hidden', 'true')
   })
 
-  test('ET-05 CA-16: E6 a E9 trazem "Como ler", "Ver como tabela" e o selo fictício só onde o status é mock (E6, E8)', async ({ page, painel }) => {
+  test('ET-05 CA-16: E6 a E9 trazem "Como ler", "Ver como tabela" e o selo fictício só onde o status é mock (E6, E8)', async ({
+    page,
+    painel,
+  }) => {
     await abrir(page, painel)
     for (const id of ['E6', 'E7', 'E8', 'E9']) {
       const c = page.getByTestId(`metrica-${id}`)
@@ -65,10 +87,14 @@ test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
       await expect(c.getByTestId('selo-ficticio')).toHaveCount(id === 'E6' || id === 'E8' ? 1 : 0)
     }
     // Tabela equivalente inline (semTabela no cabeçalho): E6, E7 e E9 trazem a tabela; o E8 traz os três números em dl.
-    for (const id of ['E6', 'E7', 'E9']) await expect(page.getByTestId(`metrica-${id}`).getByRole('table')).toBeVisible()
+    for (const id of ['E6', 'E7', 'E9'])
+      await expect(page.getByTestId(`metrica-${id}`).getByRole('table')).toBeVisible()
   })
 
-  test('ET-06 E9 (Q-5): segmento único, sem abas nem seletor de tipo, e uma só referência P85 com todos os projetos', async ({ page, painel }) => {
+  test('ET-06 E9 (Q-5): segmento único, sem abas nem seletor de tipo, e uma só referência P85 com todos os projetos', async ({
+    page,
+    painel,
+  }) => {
     await abrir(page, painel)
     const e9 = page.getByTestId('metrica-E9')
     await expect(e9).toBeVisible()
@@ -76,21 +102,32 @@ test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
     await expect(e9.getByRole('tablist')).toHaveCount(0)
     await expect(e9.getByTestId('e9-mostrando')).toHaveCount(0)
     // Uma referência só: o P85 de todos os projetos concluídos, ou a mensagem de amostra insuficiente (nunca as duas, nunca mais de uma).
-    const referencia = e9.getByText(/P85 do tempo antes do início dos projetos concluídos \(E1\): \d+ dias úteis/)
+    const referencia = e9.getByText(
+      /P85 do tempo antes do início dos projetos concluídos \(E1\): \d+ dias úteis/,
+    )
     const sem = e9.getByTestId('e9-sem-referencia')
     const [nRef, nSem] = [await referencia.count(), await sem.count()]
-    expect(nRef + nSem, 'exatamente uma referência P85 ou a mensagem de amostra insuficiente').toBe(1)
+    expect(nRef + nSem, 'exatamente uma referência P85 ou a mensagem de amostra insuficiente').toBe(
+      1,
+    )
     if (nSem) await expect(sem).toContainText('menos de 20 projetos concluídos')
   })
 
-  test('ET-07 axe AA com a seção aberta e sem erros de console', async ({ page, painel, problemas }) => {
+  test('ET-07 axe AA com a seção aberta e sem erros de console', async ({
+    page,
+    painel,
+    problemas,
+  }) => {
     await abrir(page, painel)
     const r = await rodarAxe(page)
     expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
     expect(problemas).toEqual([])
   })
 
-  test('ET-08 CA-5: abaixo de 20 não publica estatística (E9 sem referência, E7 só k de n)', async ({ page, painel }) => {
+  test('ET-08 CA-5: abaixo de 20 não publica estatística (E9 sem referência, E7 só k de n)', async ({
+    page,
+    painel,
+  }) => {
     await abrir(page, painel)
     const sem = page.getByTestId('e9-sem-referencia')
     if (await sem.count()) await expect(sem).toContainText('menos de 20 projetos concluídos')
@@ -98,7 +135,10 @@ test.describe('Estratégico, lote 1 do 011 (E6 a E9)', () => {
     if (await sem.count()) expect(e9).not.toMatch(/P85 do tempo antes do início[^\n]*:\s*\d/)
   })
 
-  test('ET-09 estado de falha: a API do E7 fora do ar mostra erro no cartão sem derrubar o painel', async ({ page, painel }) => {
+  test('ET-09 estado de falha: a API do E7 fora do ar mostra erro no cartão sem derrubar o painel', async ({
+    page,
+    painel,
+  }) => {
     await page.route(/\/E7(\?|$)/, (r) => r.abort())
     await painel.ir('/estrategico')
     await painel.esperarPronto()
@@ -116,7 +156,9 @@ test.describe('Estratégico, lote 1: reflow a 360 px (WCAG 1.4.10)', () => {
     expect(await semRolagemHorizontal(page)).toBe(true)
     const faixas = page.getByTestId('e8-faixas')
     if (await faixas.count()) {
-      const tops = await faixas.locator('> div').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
+      const tops = await faixas
+        .locator('> div')
+        .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
       expect(new Set(tops).size).toBe(tops.length)
     }
     for (const id of ['E6', 'E7', 'E8', 'E9']) {

@@ -440,7 +440,9 @@ test.describe('K-024 Estratégico', () => {
     await e1.esperarPronto()
     await expect(e1.raiz).toContainText(/Amostra insuficiente/)
     // Q-5: um segmento só, com todos os tipos de projeto juntos; a base é a contagem desse segmento (< 20)
-    const base = (await e1.raiz.getByTestId('e1-bases').innerText()).match(/Percentis:\s*([\d.]+) de 20 projetos mínimos/)
+    const base = (await e1.raiz.getByTestId('e1-bases').innerText()).match(
+      /Percentis:\s*([\d.]+) de 20 projetos mínimos/,
+    )
     expect(base, 'a base do E1 mostra "n de 20 projetos mínimos"').not.toBeNull()
     expect(Number(base![1]!.replace('.', ''))).toBeLessThan(20)
     await expect(e1.raiz.getByRole('tab')).toHaveCount(0)

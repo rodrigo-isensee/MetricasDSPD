@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page } from '@playwright/test'
 
 // Medição de troca de filtro (ADR 0003: F4 resposta visual < 100 ms; F5 painel atualizado < 500 ms).
 //
@@ -10,9 +10,9 @@ import type { Page } from '@playwright/test';
 // texto do `main`. Se nenhuma das duas existir o resultado vem com `motivo` e o teste do QA falha de forma explícita.
 
 export interface MedicaoTroca {
-  respostaVisualMs: number | null;
-  painelAtualizadoMs: number | null;
-  motivo?: string;
+  respostaVisualMs: number | null
+  painelAtualizadoMs: number | null
+  motivo?: string
 }
 
 const SCRIPT = `
@@ -44,10 +44,10 @@ const SCRIPT = `
   };
   w.__trocaFiltro.checar = checar;
 })();
-`;
+`
 
 export async function prepararMedicaoTroca(page: Page): Promise<void> {
-  await page.evaluate(SCRIPT);
+  await page.evaluate(SCRIPT)
 }
 
 /**
@@ -56,52 +56,67 @@ export async function prepararMedicaoTroca(page: Page): Promise<void> {
  * A marca `filtro-clique` é gravada no listener de `click` em fase de captura, antes de qualquer código do app.
  */
 export const SELETOR_OPCAO_FILTRO =
-  'input[type="checkbox"], input[type="radio"], [role="checkbox"], [role="radio"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [data-testid^="chip-filtro-"] button, [data-testid="limpar-filtros"]';
+  'input[type="checkbox"], input[type="radio"], [role="checkbox"], [role="radio"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [data-testid^="chip-filtro-"] button, [data-testid="limpar-filtros"]'
 
 export async function medirTrocaFiltro(
   page: Page,
   acao: () => Promise<void>,
   opcoes: { limiteMs?: number; seletorGatilho?: string } = {},
 ): Promise<MedicaoTroca> {
-  const limiteMs = opcoes.limiteMs ?? 10_000;
-  const seletor = opcoes.seletorGatilho ?? SELETOR_OPCAO_FILTRO;
-  await prepararMedicaoTroca(page);
+  const limiteMs = opcoes.limiteMs ?? 10_000
+  const seletor = opcoes.seletorGatilho ?? SELETOR_OPCAO_FILTRO
+  await prepararMedicaoTroca(page)
   // Só o clique que de fato aplica o filtro arma a medição (abrir o popover não conta). Listener único por página.
   await page.evaluate((sel) => {
-    const w = window as unknown as { __trocaFiltro: { armar: () => void }; __trocaFiltroListener?: (ev: Event) => void };
-    if (w.__trocaFiltroListener) document.removeEventListener('click', w.__trocaFiltroListener, true);
+    const w = window as unknown as {
+      __trocaFiltro: { armar: () => void }
+      __trocaFiltroListener?: (ev: Event) => void
+    }
+    if (w.__trocaFiltroListener)
+      document.removeEventListener('click', w.__trocaFiltroListener, true)
     w.__trocaFiltroListener = (ev: Event) => {
-      if (ev.target instanceof Element && ev.target.closest(sel)) w.__trocaFiltro.armar();
-    };
-    document.addEventListener('click', w.__trocaFiltroListener, true);
-  }, seletor);
-  await acao();
+      if (ev.target instanceof Element && ev.target.closest(sel)) w.__trocaFiltro.armar()
+    }
+    document.addEventListener('click', w.__trocaFiltroListener, true)
+  }, seletor)
+  await acao()
   const resultado = await page
     .waitForFunction(
       () => {
-        const e = (window as unknown as { __trocaFiltro: { final: number | null; visual: number | null; t0: number; checar: () => void } }).__trocaFiltro;
-        e.checar();
-        return e.final !== null ? { visual: e.visual, final: e.final, t0: e.t0 } : false;
+        const e = (
+          window as unknown as {
+            __trocaFiltro: {
+              final: number | null
+              visual: number | null
+              t0: number
+              checar: () => void
+            }
+          }
+        ).__trocaFiltro
+        e.checar()
+        return e.final !== null ? { visual: e.visual, final: e.final, t0: e.t0 } : false
       },
       undefined,
       { timeout: limiteMs, polling: 'raf' },
     )
     .then((h) => h.jsonValue())
-    .catch(() => null);
+    .catch(() => null)
 
   if (!resultado) {
     const parcial = await page.evaluate(() => {
-      const e = (window as unknown as { __trocaFiltro: { visual: number | null; t0: number } }).__trocaFiltro;
-      return { visual: e.visual, t0: e.t0 };
-    });
+      const e = (window as unknown as { __trocaFiltro: { visual: number | null; t0: number } })
+        .__trocaFiltro
+      return { visual: e.visual, t0: e.t0 }
+    })
     return {
       respostaVisualMs: parcial.visual === null ? null : parcial.visual - parcial.t0,
       painelAtualizadoMs: null,
-      motivo: 'Painel não chegou ao estado final no limite (falta data-estado/aria-busy ou o conteúdo não mudou).',
-    };
+      motivo:
+        'Painel não chegou ao estado final no limite (falta data-estado/aria-busy ou o conteúdo não mudou).',
+    }
   }
   return {
     respostaVisualMs: resultado.visual === null ? null : resultado.visual - resultado.t0,
     painelAtualizadoMs: resultado.final - resultado.t0,
-  };
+  }
 }

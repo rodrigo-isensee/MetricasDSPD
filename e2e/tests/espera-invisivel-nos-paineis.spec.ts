@@ -25,10 +25,30 @@ async function pronto(page: Page) {
 
 test.describe('redirecionamento da rota antiga (critério 2)', () => {
   const CASOS = [
-    ['/espera-invisivel?periodo=4s&equipe=fluig#ei-fl1', '/operacional?cadencia=semanal', 'EI-FL1', ['cadencia=semanal', 'periodo=4s', 'equipe=fluig']],
-    ['/espera-invisivel?periodo=4s&equipe=fluig#ei-fl2', '/tatico', 'EI-FL2', ['periodo=4s', 'equipe=fluig']],
-    ['/espera-invisivel?periodo=6m&equipe=fluig&tipo=incidente#ei-fl3', '/estrategico', 'EI-FL3', ['periodo=6m']],
-    ['/espera-invisivel?periodo=4s&equipe=fluig&sust_prioridade=P1#ei-sust', '/operacional?cadencia=sustentacao', 'EI-SUST', ['prioridade=p1']],
+    [
+      '/espera-invisivel?periodo=4s&equipe=fluig#ei-fl1',
+      '/operacional?cadencia=semanal',
+      'EI-FL1',
+      ['cadencia=semanal', 'periodo=4s', 'equipe=fluig'],
+    ],
+    [
+      '/espera-invisivel?periodo=4s&equipe=fluig#ei-fl2',
+      '/tatico',
+      'EI-FL2',
+      ['periodo=4s', 'equipe=fluig'],
+    ],
+    [
+      '/espera-invisivel?periodo=6m&equipe=fluig&tipo=incidente#ei-fl3',
+      '/estrategico',
+      'EI-FL3',
+      ['periodo=6m'],
+    ],
+    [
+      '/espera-invisivel?periodo=4s&equipe=fluig&sust_prioridade=P1#ei-sust',
+      '/operacional?cadencia=sustentacao',
+      'EI-SUST',
+      ['prioridade=p1'],
+    ],
   ] as const
   for (const [entrada, rota, cartao, trechos] of CASOS) {
     test(`${entrada} termina em ${rota} e foca ${cartao}`, async ({ page }) => {
@@ -38,7 +58,8 @@ test.describe('redirecionamento da rota antiga (critério 2)', () => {
       expect(url.hash).toBe(`#${cartao.toLowerCase()}`)
       for (const t of trechos) expect(url.search.toLowerCase()).toContain(t.toLowerCase())
       // O painel normaliza (replace) depois de carregar as opções: espera a URL assentar.
-      if (rota === '/estrategico') await expect.poll(() => new URL(page.url()).search).not.toMatch(/equipe|tipo/)
+      if (rota === '/estrategico')
+        await expect.poll(() => new URL(page.url()).search).not.toMatch(/equipe|tipo/)
       if (rota === '/operacional?cadencia=sustentacao') {
         expect(url.search.toLowerCase()).toContain('sust_prioridade=p1') // CA-13: só os filtros da Sustentação, já com o prefixo
         expect(url.search).not.toContain('equipe')
@@ -75,11 +96,15 @@ for (const tela of TELAS) {
       if (tela.width < 1024) await page.getByTestId('abrir-menu').click()
       const nav = page.getByRole('navigation', { name: 'Navegação principal' }).first()
       await expect(nav).toBeAttached()
-      await expect(page.getByRole('link', { name: 'Espera invisível', exact: true }).filter({ visible: true })).toHaveCount(0)
+      await expect(
+        page.getByRole('link', { name: 'Espera invisível', exact: true }).filter({ visible: true }),
+      ).toHaveCount(0)
     })
 
     for (const [codigo, ancora, rota, nivel] of PAINEIS) {
-      test(`${nivel}: seção com título-pergunta, cartão do nível, evolução aberta, axe e sem rolagem horizontal (critérios 3 a 6, 11)`, async ({ page }) => {
+      test(`${nivel}: seção com título-pergunta, cartão do nível, evolução aberta, axe e sem rolagem horizontal (critérios 3 a 6, 11)`, async ({
+        page,
+      }) => {
         await page.goto(rota)
         await pronto(page)
         const cartao = page.getByTestId(`metrica-${codigo}`)
@@ -123,20 +148,27 @@ for (const tela of TELAS) {
 }
 
 test.describe('Operacional (critério 3)', () => {
-  test('EI-FL1 depois de "Qualidade", fora de "Tempo", no "Ir para" e ausente na diária', async ({ page }) => {
+  test('EI-FL1 depois de "Qualidade", fora de "Tempo", no "Ir para" e ausente na diária', async ({
+    page,
+  }) => {
     await page.goto('/operacional?cadencia=semanal')
     await pronto(page)
     const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id))
     expect(ids.indexOf('espera-invisivel')).toBe(ids.indexOf('qualidade') + 1)
     await expect(page.locator('#tempo').getByTestId('metrica-EI-FL1')).toHaveCount(0)
-    await page.getByRole('navigation', { name: 'Ir para' }).getByRole('link', { name: 'Espera invisível' }).click()
+    await page
+      .getByRole('navigation', { name: 'Ir para' })
+      .getByRole('link', { name: 'Espera invisível' })
+      .click()
     await expect(page).toHaveURL(/#espera-invisivel$/)
     await page.goto('/operacional?cadencia=diaria')
     await pronto(page)
     await expect(page.getByTestId('metrica-EI-FL1')).toHaveCount(0)
   })
 
-  test('aba por tipo atualiza ei_fl1 na URL e o gráfico aberto acompanha (critério 6)', async ({ page }) => {
+  test('aba por tipo atualiza ei_fl1 na URL e o gráfico aberto acompanha (critério 6)', async ({
+    page,
+  }) => {
     await page.goto('/operacional?cadencia=semanal')
     await pronto(page)
     const cartao = page.getByTestId('metrica-EI-FL1')
@@ -170,25 +202,36 @@ test.describe('Visão geral e catálogo (critérios 7 e 8)', () => {
       await page.goto('/')
       await pronto(page)
       const link = page.getByTestId(`ei-resumo-${nivel}`).getByRole('link')
-      await expect(link).toHaveAttribute('href', new RegExp(`^${rota.replace('?', '\\?')}.*#${cartao.toLowerCase()}$`))
+      await expect(link).toHaveAttribute(
+        'href',
+        new RegExp(`^${rota.replace('?', '\\?')}.*#${cartao.toLowerCase()}$`),
+      )
       await link.click()
-      await expect(page).toHaveURL(new RegExp(`${rota.replace('?', '\\?')}.*#${cartao.toLowerCase()}$`))
+      await expect(page).toHaveURL(
+        new RegExp(`${rota.replace('?', '\\?')}.*#${cartao.toLowerCase()}$`),
+      )
       await expect(page.getByTestId(`metrica-${cartao}`)).toBeVisible()
     }
   })
 
-  test('catálogo: quatro linhas de espera, com painel real, e sem opção "Espera invisível" no filtro Painel', async ({ page }) => {
+  test('catálogo: quatro linhas de espera, com painel real, e sem opção "Espera invisível" no filtro Painel', async ({
+    page,
+  }) => {
     await page.goto('/metricas')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     for (const [, , , nivel] of PAINEIS)
-      await expect(page.getByRole('row', { name: new RegExp(`Espera invisível · ${nivel}`) })).toHaveCount(1)
+      await expect(
+        page.getByRole('row', { name: new RegExp(`Espera invisível · ${nivel}`) }),
+      ).toHaveCount(1)
     await expect(page.getByRole('option', { name: 'Espera invisível' })).toHaveCount(0)
     await expect(page.getByRole('row', { name: /Espera invisível/ })).toHaveCount(4)
   })
 })
 
 test.describe('Preferências (critério 9)', () => {
-  test('oculto salvo antes da mudança continua valendo: marcador no lugar e seção fora do "Ir para"', async ({ page }) => {
+  test('oculto salvo antes da mudança continua valendo: marcador no lugar e seção fora do "Ir para"', async ({
+    page,
+  }) => {
     await page.addInitScript(
       ([chave]) =>
         localStorage.setItem(
@@ -205,21 +248,37 @@ test.describe('Preferências (critério 9)', () => {
     await pronto(page)
     await expect(page.getByTestId('metrica-EI-FL2')).toHaveCount(0)
     await expect(page.getByTestId('secao-oculta')).toBeVisible()
-    await expect(page.getByRole('navigation', { name: 'Ir para' }).getByRole('link', { name: 'Espera invisível' })).toHaveCount(0)
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Ir para' })
+        .getByRole('link', { name: 'Espera invisível' }),
+    ).toHaveCount(0)
     await page.goto('/operacional?cadencia=semanal')
     await pronto(page)
     await expect(page.getByTestId('metrica-EI-FL1')).toHaveCount(0)
-    await expect(page.getByRole('navigation', { name: 'Ir para' }).getByRole('link', { name: 'Espera invisível' })).toHaveCount(0)
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Ir para' })
+        .getByRole('link', { name: 'Espera invisível' }),
+    ).toHaveCount(0)
   })
 })
 
 test.describe('Preferências pela UI (critério 9)', () => {
-  test('desmarcar a Espera invisível do Tático grava só { tatico: [ei-fl2] } e o painel respeita', async ({ page }) => {
+  test('desmarcar a Espera invisível do Tático grava só { tatico: [ei-fl2] } e o painel respeita', async ({
+    page,
+  }) => {
     await page.goto('/preferencias')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await page.getByTestId('grupo-tatico').getByRole('checkbox', { name: /EI-FL2/ }).uncheck()
+    await page
+      .getByTestId('grupo-tatico')
+      .getByRole('checkbox', { name: /EI-FL2/ })
+      .uncheck()
     await expect(page.getByText('Salvo neste navegador')).toBeVisible()
-    const gravado = await page.evaluate((chave) => JSON.parse(localStorage.getItem(chave) ?? 'null'), CHAVE)
+    const gravado = await page.evaluate(
+      (chave) => JSON.parse(localStorage.getItem(chave) ?? 'null'),
+      CHAVE,
+    )
     expect(gravado.paineis.tatico.ocultar).toEqual(['ei-fl2'])
     await page.goto('/tatico')
     await pronto(page)
@@ -228,7 +287,9 @@ test.describe('Preferências pela UI (critério 9)', () => {
 })
 
 test.describe('Exportação (critério 10)', () => {
-  test('o botão do painel lista a espera invisível do próprio nível; "Vários painéis" não tem a opção antiga', async ({ page }) => {
+  test('o botão do painel lista a espera invisível do próprio nível; "Vários painéis" não tem a opção antiga', async ({
+    page,
+  }) => {
     await page.goto('/operacional?cadencia=sustentacao')
     await pronto(page)
     await page.getByRole('button', { name: 'Exportar', exact: true }).click()
