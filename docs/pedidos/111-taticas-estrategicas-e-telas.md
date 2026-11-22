@@ -738,3 +738,4 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-22 04:08: brief selado docs/briefs/111-taticas-estrategicas-e-telas-tech-lead-53.md 78a1341e5342312b860b79c95fc7d54f8fb89b5ea5501ab9aff850fa9f8ab81d
 - 2026-11-22 04:09: K-542 commitado 97516410 (outro repositório, fila1493), classe T; review E4.105 (tech-lead-53) lançado.
 - 2026-11-22 04:12: E4.105 (tech-lead): review do K-542 aprovado, head 97516410 (outro repositório), base 84a4fcc (outro repositório), sem achados; sem uso restante de alturaAutomatica; ALTURA_MAXIMA_AGRUPADO segue em uso; 22/22 com carga 3,75. Classe T: portões verdes; parecer e fila do front pedidos (fila1498). Melhoria vista (dado para a retro, repetida do K-524): Revisar-sha e Base-sha do brief de outro repositório saem com o sha do produto.
+- 2026-11-22 04:13: K-542 parecer commitado 7388f723 (outro repositório, local; push quando o GitDev voltar), na fila do front depois do K-543 (fila1498).
