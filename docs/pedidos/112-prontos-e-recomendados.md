@@ -567,6 +567,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.497 (tech-lead): review do K-572 no front.
 - E1.498 (qa-engineer): QA do K-572 no front.
 - E1.499 (ux-designer): revisão de UX do K-572 no front.
+- E1.500 (node-backend): K-563, o O17 (packages/metricas/src/acelerato/o17.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -623,6 +624,7 @@ DECISÃO DO DONO (2026-11-22 09:17): C0 na homologação: o dono roda a conferê
 ORDEM DO DONO (2026-11-22 09:18): relançar os cinco trabalhos parados com os mesmos briefs selados: volta do K-569 continuando das edições feitas, revalidações do K-234 L2 e do K548-1 → "Pode retomar" · cartão: E1.433
 ORDEM DO DONO (2026-11-22 09:18): tocar até o fim tudo o que não depende do dono, no teto do time: lotes restantes do K-234 (L2b, L3, L4), do K-548 (K548-4 a K548-7), seguimentos do K-530 (K-567, K-568), corte (C4 a C8 depois da carga), K-562, cartões recomendados → "Acabe tudo que não depende de mim" · cartão: E1.433
 PERGUNTA AO DONO (2026-11-22 09:19): "PERGUNTA AO DONO (P-112-K563, O17 e os chamados sem sistema): 32a) [recomendada] [reversível] o contrato e o cálculo do O17 ganham a contagem de sem sistema e a tela mostra a mesma linha do S12; 32b) aceitar que as barras do O17 não fechem com o total; 32c) só uma nota fixa sem número; 32d) decidam vocês (segue 32a)."
+DECISÃO DO DONO (2026-11-22 10:59): P-112-K563 (32a): o contrato e o cálculo do O17 ganham a contagem de chamados sem sistema, e a tela do O17 mostra a mesma linha Sem sistema informado do S12; vale no K-563 → "A" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -2060,3 +2062,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 10:58: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-121.md 1c336b6567a137f04a73dd44093b6940b042c063f921c767ba51bd2c42499b70
 - 2026-11-22 10:59: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-35.md 5adff4733e3d527d6f31e5c34f8ec0f4770b589e3db87e7bfca68854af85f421
 - 2026-11-22 11:01: carimbo do K-572 no back (d0023143, fila1633 e fila1634). Portões do K-572 lançados sobre 2bb68135 (outro repositório): E1.497 review, E1.498 QA, E1.499 UX (o texto da Visão geral mudou).
+- 2026-11-22 11:00: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-64.md 66a7047a96f3c2cf50eb8457559d0bc109c096a03c1b1c3a9dfab003d5307da1
+- 2026-11-22 11:01: decisão 32a gravada; K-563 (parte do servidor) aberto: E1.500 (node-backend) na worktree k563-o17-sem-sistema (develop d0023143); a tela do O17 vem depois, num cartão do react-frontend. E1.496 (segurança do K-234 Lote 4) aprovada em f9dd2b3a, sem achados, 5 mutantes mortos; informativos (aviso no comando, roteiro, server.md) já no K-573, e o Apontamento e o toque incremental rodando no incremental que vira releitura (coleta-comando.ts 136 a 152) vão ao review. E1.499 (UX do K-572) aprovada: texto do segmento único segue a E1.7; B1 e B2 baixos; 44 px pelo ponteiro de toque é a regra vigente (MOB-CA-1 e 2), orientação para o K-574; parecer gravado na worktree front-k572 (docs/ux/112-k572-revisao.md); sem Bash, o forge-check docs fica para o commit. Melhoria vista (segurança): o hook barra D=mktemp -d seguido de uso no mesmo comando, que o brief pede; vai à fábrica.
