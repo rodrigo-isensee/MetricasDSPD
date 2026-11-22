@@ -237,6 +237,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.179 (qa-engineer): QA do K-534.
 - E1.180 (security-engineer): revisão de segurança do K-534.
 - E1.181 (node-backend): K-535, testes de processo filho isolados da concorrência no pronto do server.
+- E1.182 (ux-designer): K-538, revisão de UX do K-508 versionada no formato de parecer.
+- E1.183 (devops-engineer): volta do K-534, test:pg inteiro sem .env, texto verdadeiro e teste versionado.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -901,3 +903,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:04: E1.179 (qa-engineer): QA do K-534 aprovado, sem bugs, head eac9aced; harness com .env falso: 0 vazamentos no head, 14 e 10 na base; 3 mutantes acusados. Melhoria: o comportamento não tem teste versionado (o forge-check pede teste ou justificativa na classe C, T1); decisão do time, não do dono: entra na volta única do autor depois do review e da segurança, como teste de shell no estilo do test:trava.
 - 2026-11-21 23:04: K-528 na develop do back (MR !149, develop 67fad65d).
 - 2026-11-21 23:05: E1.172 (ux-designer): revisão de UX do lote K-516/K-458/K-518 aprovada com ressalvas, sem bloqueante, head 3d474bd (outro repositório); textos da ajuda e Nome (código) aprovados. A1 a A3 recomendados viram K-539. PERGUNTA AO DONO P-112-RESTAURAR: com só os marcadores escondidos e nada oculto, o Restaurar padrão habilita? Recomendação A (habilitar). Não bloqueia o merge do lote.
+- 2026-11-21 23:06: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-17.md 6b58af68cc011747a3984152b905609ac04c55d91147f18f2d384c7c48632ab0
+- 2026-11-21 23:07: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-11.md f6a0baf20fc630b1f3367d104dfa295359bd2dedb4cc9c3f16673abecc4c1322
+- 2026-11-21 23:07: E1.178 (tech-lead): review do K-534 reprovado por um bloqueante (praticas.md:67 diz que a proposta não contraria a regra, mas coleta-bm-sinal.pg.test.ts:103 sobe coleta-businessmap.ts, que faz loadEnvFile do .env na linha 20); script correto. E1.180 (segurança): aprovado, A1 recomendado no mesmo ponto (stub de loadEnvFile no spawn). Volta única E1.183 ao devops-engineer com o bloqueante, os dois recomendados e o teste versionado do QA. E1.182 (K-538, ux-designer) lançada.
