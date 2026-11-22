@@ -589,6 +589,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.519 (react-frontend): K-533, defeito na develop do front depois do merge da F6b.
 - E1.520 (devops-engineer): K-418, o assistente fez git merge da develop sobre a branch do K-418 e o único conflito ficou em e2e/tests/intensivo-sistemico.
 - E1.521 (ux-designer): K-576, (1) na regra única do alvo de toque em docs/ux/design-system.
+- E1.522 (tech-lead): review do K-576.
+- E1.523 (qa-engineer): QA do K-576.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2145,3 +2147,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:36: E1.520 (conflito do K-418) resolvida: só o bloco do SIS-INV-03 difere da develop; prettier ok; SIS-INV-03 5 de 5. Fechamento do merge e lote de novo pedidos (fila1650). ADR 0038 com as revalidações commitada (e68fd728, f1649), MR de docs na janela. K-576 aberto: E1.521 (ux-designer) na worktree k576-alvo-docs (develop 51756abd).
 - 2026-11-22 11:37: K-418 com o merge da develop fechado (d7f7d349, fila1650); lote de novo no fim da fila do back.
 - 2026-11-22 11:37: E1.521 (K-576) feita: isenção do link em frase na regra única; protótipo e frases de 059, 063 e revisao-geral-usabilidade/02-propostas pela regra MOB-CA-1 e 2; forge-check docs ok. Commit pedido (fila1651); review e QA depois.
+- 2026-11-22 11:38: entrega conferida 5ebe7e5339b36a1ab1b19fa78b8a739060cd878e
+- 2026-11-22 11:38: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-182.md 02961ec398ff6eae41eb06ea8f00ca0d700585495643c70bb6401a0e78bdc525
+- 2026-11-22 11:38: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-127.md 3e4c541bca79288048472395d8d7dd6be7a7255cbba0a7330dad7aba64d9e15c
+- 2026-11-22 11:38: K-576 commitado (5ebe7e53, f1651); entrega conferida; portões E1.522 review e E1.523 QA lançados.
