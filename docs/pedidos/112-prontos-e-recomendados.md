@@ -2168,3 +2168,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:50: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-128.md 92bdcfa15ddcae1d4f3144dc5d649371b992f87d8b0b25b5b2466d627d132a77
 - 2026-11-22 11:50: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-39.md 4110037f7c6b4c8207ca53c837f73215e3e330b04d5087115f660b9e03f892ca
 - 2026-11-22 11:50: correção do IF-D5 commitada no front (72a97472, outro repositório, f1654) e carimbo no back (51756abd, fila1654); portões E1.526 review, E1.527 QA e E1.528 UX lançados.
+- 2026-11-22 11:50: E1.528 (UX da correção do IF-D5) aprovada por leitura: o sujeito é a demanda, sentido do CA-38 mantido. A sugestão dela para notas.ts:274 ainda usa responsável: anotada no K-583 como inválida pela regra. Faltam review E1.526 e QA E1.527.
