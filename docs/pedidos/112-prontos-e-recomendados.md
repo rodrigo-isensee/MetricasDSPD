@@ -407,6 +407,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.336 (qa-engineer): volta dos roteiros C0 e C1, worklog e base-alvo.
 - E1.337 (devops-engineer): K-312, comandos de instalação das ferramentas de segurança.
 - E1.338 (software-architect): perguntas antigas do K-188, K-231, K-234 e K-235 revistas.
+- E1.339 (tech-lead): revalidação do review do K-545.
+- E1.340 (qa-engineer): revalidação do QA do K-545.
+- E1.341 (security-engineer): revalidação da segurança do K-545.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1502,3 +1505,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:44: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-16.md 9f4fe944da27b54932fdfaae76aae58a1a4ea25b71e276b4d961e27a85cee6f9
 - 2026-11-22 06:44: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-34.md 4159d996a00e1f6afb2c28282520a73501a210ffae831b72701e228ee4cc7660
 - 2026-11-22 06:44: E1.335 (volta do K-545) feita: o hash mudou porque a branch acrescentou toqueForaDoCalculo vazio ao objeto da extensão (extensaoTambem.ts:92) e o merge da develop manteve o valor dela; hash atualizado para 24ebdd3a com explicação no teste do mock, no de paridade do web e no comentário do e2e tatico-011; pronto do mock 277/277; paridade 8/8. Commit pedido (fila1547). Melhoria vista: depois de merge que toca o mock, rodar extensaoTambem.test.ts antes do commit do merge. E1.337 (comandos das ferramentas) e E1.338 (perguntas antigas) lançadas.
+- 2026-11-22 06:46: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-84.md 5f73ae5f978314b6f0a066bcb2d77eddb0e769084ba91d1a21dce4ba4cb06e35
+- 2026-11-22 06:47: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-22.md 08147fb0ce01a161d5c101e00e34aeac0873534f124ca5bcf10f8de2f6cd8ea1
+- 2026-11-22 06:47: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-131.md 343d741e34391eef44df218330ccb82cfeab6e8cd98fde947397400c29c6a0eb
+- 2026-11-22 06:47: E1.337 (devops) comandos das ferramentas em docs/devops/112-k312-ferramentas.md (gitleaks 8.30.1, osv-scanner 2.7.1, semgrep 1.186.0 pelo uv 0.13.9, sem sudo, em ~/.local/bin, com sha256); pendência: licença das regras do registro do semgrep para uso interno. E1.336 (volta dos roteiros) feita: worklog na 4C, base-alvo na seção 0 (homologação, depois a real com aceite escrito do dono), backup em disco POSIX, restauração, A3 a A5. K-309: a pedido do dono, o assistente aplicou a proposta na branch chore/k309-pre-push (6577bb82). Revalidações do K-545 (E1.339 a E1.341) lançadas. Commits de docs pedidos (fila1548).
