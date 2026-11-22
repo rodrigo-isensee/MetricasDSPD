@@ -572,6 +572,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.502 (tech-lead): review do K-574.
 - E1.503 (qa-engineer): QA do K-574.
 - E1.504 (ux-designer): K-574, a linha 115 de docs/ux/espera-invisivel-nos-paineis/especificacao.
+- E1.505 (tech-lead): revalidação do review do K-574.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2084,3 +2085,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:10: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-37.md 7c5dac823bfead56ad012195791d36acccb683c325e42ff1b14c6900bd4cb200
 - 2026-11-22 11:11: E1.502 (review do K-574) reprovada em 28f08f08 por A1 (linha 115 descrevia teste que o e2e não faz); A2 (isenção do link em frase) e A3 (web/ do back ainda por largura: alinhar ou retirar pela ADR 0034, com o arquiteto) recomendados viram cartão. Volta E1.504 (ux-designer, instância nova: sem a retomada de instância nesta sessão) feita: linha 115 descreve o e2e de hoje (toque só abaixo de 768 px, só altura). Commit pedido (fila1639); revalidação do review depois. K-563: o prettier reescreveria metricas.md e openapi.json inteiros (fora do padrão na base); commit sem prettier neles (fila1638).
 - 2026-11-22 11:11: E1.497 (review do K-572) aprovada em 2bb68135 (outro repositório): os 8 testes seguem a especificação citada; mutante de resumirEspera morto; A1 recomendado (EST-02 aceita qualquer número). K-572 verde nos três portões (review, QA, UX); pareceres, MR e lote do front pedidos (fila1640), com a regra de nenhuma das 9 falhas conhecidas. Recomendados do K-572 no cartão K-575 e do K-574 no K-576. Melhoria vista (review): para item do outro repositório, o brief diz grave no back e a PQ-1 aponta o front, e o Revisar-sha sai do back; ERRO-JARVIS no gerador local (gates.py), corrigir: parecer na worktree revisada e Revisar-sha do head dela.
+- 2026-11-22 11:12: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-177.md 7638fbb1e00809e7513e2f549f6591ce0dfc0e9b82bad0fd4b65646ad535a040
+- 2026-11-22 11:12: K-574 volta commitada (9ef40bc5, f1639); revalidação do review E1.505 lançada (Revisar-sha da ferramenta exclui commits só de documentação: explica o fec623bb das E1.502, E1.503 e E1.497, que não é erro do gerador). K-572: pareceres commitados no front (59572200, outro repositório, f1640); lote do front logo depois do K-565, antes da F3 e da F11.
