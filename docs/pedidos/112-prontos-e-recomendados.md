@@ -254,6 +254,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.196 (tech-lead): review do K-535.
 - E1.197 (qa-engineer): QA do K-535.
 - E1.198 (devops-engineer): volta 3 do K-534, pontos cegos da varredura de leitores do .env (inclui o K-540).
+- E1.199 (tech-lead): review do K-534 (revalidação 3).
+- E1.200 (security-engineer): revisão de segurança do K-534 (revalidação 3).
+- E1.201 (qa-engineer): QA do K-534 (revalidação 3).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -963,3 +966,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:35: E1.194 (tech-lead): revalidação do review do lote do front aprovada, head e5df110d (outro repositório); testes novos falham na base, passam no head; 282/282. A3 recomendado (prioridade erro e versao-nova sem teste) anexado ao K-539. Há uma sonda solta e2e/tests/zz-sonda-qa.spec.ts na worktree, que não entra no commit. Falta o QA E1.195.
 - 2026-11-21 23:38: E1.195 (qa-engineer): revalidação do QA do lote do front aprovada, head e5df110d (outro repositório); vitest 364/364, e2e preferencias 21/21, falha de gravação forçada no navegador mostra o alerta no Restaurar e no Desfazer; mutante morto. Portões verdes: pareceres e lote do front pedidos (fila1423).
 - 2026-11-21 23:38: E1.198 (volta 3 do K-534) feita sem commit: varredura segue os imports do próprio teste, cobra o stub por processo aberto e ignora a linha de import; 3 casos novos com mutante (falham na varredura antiga, 3 de 11); 66 testes reais sem falso positivo; praticas.md:67 declara só o limite do nome montado em tempo de execução. Commit pedido (fila1424); depois a revalidação 3 dos três portões.
+- 2026-11-21 23:40: portões lançados: E1.199 K-534 (revalidação 3); E1.200 K-534 (revalidação 3); E1.201 K-534 (revalidação 3).
+- 2026-11-21 23:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-83.md 615ee6f0a823a3e93fc923103ef88471383b1f9f61763a0c177db1033f623f0d
+- 2026-11-21 23:40: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-11.md 4e54b8183498c5430386f0852f8d85cbdc1b6f67bbf11ce8d007fef5ed17d92d
+- 2026-11-21 23:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-54.md af9e873d3e9b5ef6e4fbce6ff0d9f005b7bb9594f773b77d328d0f68d4f95c0b
+- 2026-11-21 23:40: K-534 volta 3 commitada 3869405b; revalidações E1.199, E1.200 e E1.201 lançadas pelo delta 8bd3c6bc..3869405b.
