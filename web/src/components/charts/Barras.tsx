@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- Cell ainda é a forma suportada de pintar barras individuais (padrão listrado em período em andamento) */
-import { useId, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import {
   Bar,
   CartesianGrid,
   Cell,
   ComposedChart,
+  LabelList,
   Line,
   ReferenceArea,
   ReferenceLine,
@@ -17,6 +18,15 @@ import { fmtInteiro } from '@/lib/formatar'
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
 import { PadroesSvg } from './PadroesSvg'
+import {
+  ALTURA_FOLGA,
+  ALTURA_MAXIMA_AGRUPADO,
+  ALTURA_MAXIMA_FECHADO,
+  ALTURA_MINIMA_ROTULO,
+  LIMITE_MAIORES,
+  alturaAutomatica,
+} from './agruparMaiores'
+import { NO_GRAFICO, planejar } from './planejarBarras'
 import {
   EIXO,
   PADROES,
@@ -39,6 +49,20 @@ export interface SerieBarra {
 
 export interface CategoriaBarra {
   rotulo: string
+  /**
+   * Volume da categoria (ordenação e soma de "Outros"). Sem ele, vale a soma dos valores. Obrigatório de fato
+   * quando os valores são percentuais (modo `percentual` com taxas): informe a contagem total da categoria.
+   */
+  total?: number
+  /**
+   * Contagem por série, para "Outros" recalcular o percentual sobre a soma das contagens (nunca a média dos
+   * percentuais, CA-12). Só entra quando `valores` guarda percentuais de 0 a 100.
+   */
+  contagens?: Record<string, number>
+  /** Fica sempre no fim do gráfico e da tabela, fora do corte e de Outros (ex.: "Não classificado" do O19). */
+  fixaNoFim?: boolean
+  /** Marca a barra "Outros" montada pelo componente: quantas categorias ela reúne. */
+  outros?: number
   /** Mês/semana em andamento: desenhado com padrão listrado e rótulo (D9). */
   emAndamento?: boolean
   valores: Record<string, number | null>
@@ -48,6 +72,20 @@ export interface ReferenciaBarra {
   valor: number
   rotulo: string
   traco?: 'tracejado' | 'pontilhado'
+}
+
+/**
+ * Padrão "10 maiores + Outros" (pedido 111, G-1 e G-3): só para barras horizontais de categoria nominal
+ * (sistema, área, motivo, causa, projeto). Até 12 categorias mostra todas; com 13 ou mais, as 10 maiores e uma
+ * barra final "Outros (N substantivo)" com a soma. A tabela equivalente traz a lista completa.
+ */
+export interface AgruparBarras {
+  /** Plural das categorias na barra e na frase ("sistemas", "áreas", "motivos", "causas", "projetos"). */
+  substantivo: string
+  /** Unidade da frase de leitura; sem ela vale `unidade`. */
+  unidade?: string
+  /** `false` quando a medida por categoria não soma (taxa, mediana): corta nas 10 primeiras, sem Outros (CA-11). */
+  somavel?: boolean
 }
 
 export interface BarrasProps {
@@ -69,7 +107,9 @@ export interface BarrasProps {
   linha?: { chave: string; rotulo: string; unidade?: string; formatar?: (v: number) => string }
   /** Legenda e caption da tabela equivalente. */
   descricao: string
+  /** Sem `altura`, a barra horizontal calcula: linhas x 32 + 56 px, entre 200 e 480 (720 sem agrupar). */
   altura?: number
+  agrupar?: AgruparBarras
   espaco?: number
   larguraRotulos?: number
   /** Esconde a legenda HTML (série única). */
@@ -81,10 +121,58 @@ const traco = (t?: 'tracejado' | 'pontilhado') =>
   t === 'pontilhado' ? '2 4' : t === 'tracejado' ? '6 4' : undefined
 
 /** Rótulo longo do eixo vira reticências; o nome completo fica no tooltip e na tabela. */
+/** Largura abaixo da qual o rótulo do eixo cede espaço à barra (CA-19). */
+const LARGURA_COMPACTA = 640
+const BARRA_MINIMA = 120
+const MARGEM_ESQUERDA = 4
+
+/**
+ * Abaixo de 640 px o rótulo ocupa no máximo 40% da largura e a barra fica com pelo menos 120 px (CA-19);
+ * a barra mínima manda quando os dois limites brigam. De 640 px para cima vale a largura informada.
+ */
+export function larguraRotulosEfetiva(
+  informada: number,
+  largura: number | undefined,
+  margemDireita: number,
+): number {
+  if (largura === undefined || largura >= LARGURA_COMPACTA) return informada
+  const comBarra = largura - BARRA_MINIMA - MARGEM_ESQUERDA - margemDireita
+  return Math.max(48, Math.min(informada, Math.floor(largura * 0.4), comBarra))
+}
+
+/** Margem direita do gráfico com o valor no fim da barra: 7 px por caractere do maior texto mais 16, no mínimo 40 (UX A2). */
+export const margemDoValor = (maiorTexto: number): number =>
+  Math.max(40, Math.ceil(maiorTexto * 7) + 16)
+
 const truncar = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1)}…` : t)
 
 /** Caracteres que cabem num rótulo do eixo de `largura` px antes das reticências. */
 export const corteDoRotulo = (largura: number) => Math.floor(largura / 6.5)
+
+interface TickProps {
+  x?: number
+  y?: number
+  payload?: { value: string }
+  maximo: number
+}
+
+/** Rótulo do eixo de categorias: truncado com reticências e com o nome completo em `title` (CA-7). */
+function RotuloEixo({ x = 0, y = 0, payload = { value: '' }, maximo }: TickProps) {
+  const completo = payload.value
+  return (
+    <text
+      x={x - 4}
+      y={y}
+      dy={4}
+      textAnchor="end"
+      fill={EIXO.tick.fill}
+      fontSize={EIXO.tick.fontSize}
+    >
+      <title>{completo}</title>
+      {truncar(completo, maximo)}
+    </text>
+  )
+}
 
 /** Colunas ou barras (simples, agrupadas, empilhadas, 100%). Padrão listrado em períodos em andamento. */
 export function Barras({
@@ -98,16 +186,40 @@ export function Barras({
   faixa,
   linha,
   descricao,
-  altura = 260,
+  altura: alturaInformada,
+  agrupar,
   espaco,
-  larguraRotulos = 110,
+  larguraRotulos: larguraInformada = 110,
   semLegenda,
   extra,
 }: BarrasProps) {
   const horizontal = orientacao === 'horizontal'
-  const dados = categorias.map((c) => ({
+  const [larguraGrafico, setLarguraGrafico] = useState<number>()
+  const plano =
+    agrupar && horizontal
+      ? planejar(
+          categorias,
+          series.map((s) => s.chave),
+          modo,
+          agrupar,
+        )
+      : undefined
+  const noGrafico: readonly CategoriaBarra[] = plano
+    ? [...plano.visiveis, ...(plano.outros ? [plano.outros] : []), ...plano.fixas]
+    : categorias
+  const altura =
+    alturaInformada ??
+    (horizontal
+      ? alturaAutomatica(noGrafico.length, plano ? ALTURA_MAXIMA_AGRUPADO : ALTURA_MAXIMA_FECHADO)
+      : 260)
+  // Rótulo do eixo só com espaço: abaixo de 24 px por linha, pula rótulos em vez de sobrepor (CA-6).
+  const porLinha = (altura - ALTURA_FOLGA) / Math.max(1, noGrafico.length)
+  const saltoRotulo =
+    porLinha >= ALTURA_MINIMA_ROTULO ? 0 : Math.ceil(ALTURA_MINIMA_ROTULO / porLinha) - 1
+  const dados = noGrafico.map((c) => ({
     __rotulo: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
     __andamento: c.emAndamento ?? false,
+    __outros: c.outros !== undefined,
     ...c.valores,
   }))
   const uid = uidSvg(useId())
@@ -126,6 +238,8 @@ export function Barras({
   const empilha = modo !== 'agrupado'
   const fmtEixo = (v: number) => (modo === 'percentual' ? `${Math.round(v * 100)}%` : formatar(v))
 
+  const agrupou =
+    plano !== undefined && (plano.demais.length > 0 || plano.semEstatistica.length > 0)
   const colunas = [
     { chave: '__cat', titulo: 'Categoria' },
     ...cfg.map((s) => ({
@@ -142,9 +256,21 @@ export function Barras({
           },
         ]
       : []),
+    ...(agrupou ? [{ chave: '__no', titulo: 'No gráfico' }] : []),
   ]
-  const linhas = categorias.map((c) => ({
+  const naTabela = plano ? plano.todas : categorias
+  const linhasCategorias = naTabela.map((c) => ({
     __cat: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
+    ...(plano && agrupou
+      ? {
+          __no:
+            plano.visiveis.includes(c) || plano.fixas.includes(c)
+              ? NO_GRAFICO.propria
+              : plano.demais.includes(c) && plano.somavel
+                ? NO_GRAFICO.outros
+                : NO_GRAFICO.tabela,
+        }
+      : {}),
     ...Object.fromEntries(
       cfg.map((s) => [
         s.chave,
@@ -160,6 +286,28 @@ export function Barras({
         }
       : {}),
   }))
+  // Total da tabela agrupada: a soma das linhas fecha com o total do cartão (CA-8). Só quando a medida soma
+  // (UX A1) e, no percentual, só quando os valores são contagens (T5); com percentuais (E7) a soma não fecha (UX A6).
+  const somaNaTabela =
+    plano !== undefined &&
+    plano.somavel &&
+    (modo !== 'percentual' || !categorias.some((c) => c.contagens))
+  const linhas =
+    agrupou && somaNaTabela
+      ? [
+          ...linhasCategorias,
+          {
+            __cat: 'Total',
+            ...Object.fromEntries(
+              cfg.map((s) => [
+                s.chave,
+                formatar(plano.todas.reduce((t, c) => t + (c.valores[s.chave] ?? 0), 0)),
+              ]),
+            ),
+            __no: '',
+          },
+        ]
+      : linhasCategorias
 
   const legenda: ItemLegenda[] = cfg.map((s) => ({
     rotulo: s.rotulo,
@@ -173,6 +321,54 @@ export function Barras({
   if (categorias.some((c) => c.emAndamento))
     legenda.push({ rotulo: 'Em andamento (fora das estatísticas)', cor: 7, padrao: 'listras' })
 
+  const unidadeFrase = agrupar?.unidade ?? unidade
+  // `plano` só existe com `agrupar`: o substantivo nunca falta quando a frase é escrita.
+  const substantivo = agrupar?.substantivo ?? ''
+  const textoOutros = plano?.outros
+    ? `${plano.outros.rotulo.replace(/^Outros \(/, 'Outros: ').replace(/\)$/, '')}, ${formatar(plano.volumeOutros)} ${unidadeFrase}. A lista está em Ver como tabela.`
+    : undefined
+  const totalFrase = plano
+    ? plano.volumeVisiveis + plano.volumeOutros + plano.volumeSemEstatistica + plano.volumeFixas
+    : 0
+  const unico = cfg.length === 1 && modo === 'agrupado'
+  const mostraValor = unico && horizontal && plano !== undefined
+  // Margem do valor no fim da barra: medida pelo maior texto, não fixa (UX A2).
+  const maiorValor = mostraValor
+    ? noGrafico.reduce(
+        (m, c) => cfg.reduce((mm, s) => Math.max(mm, formatar(c.valores[s.chave] ?? 0).length), m),
+        0,
+      )
+    : 0
+  const margemDireita = linha ? 8 : mostraValor ? margemDoValor(maiorValor) : 16
+  const larguraRotulos = larguraRotulosEfetiva(larguraInformada, larguraGrafico, margemDireita)
+  const notas = plano && (
+    <>
+      {plano.outros && (
+        <p className="mt-2 text-sm text-texto-2" data-testid="barras-frase-outros">
+          Os {LIMITE_MAIORES} maiores somam {formatar(plano.volumeVisiveis)} de{' '}
+          {formatar(totalFrase)} {unidadeFrase} (
+          {fmtInteiro(Math.round((plano.volumeVisiveis / Math.max(1, totalFrase)) * 100))}
+          %). Outros: {fmtInteiro(plano.demais.length)} {agrupar?.substantivo},{' '}
+          {formatar(plano.volumeOutros)} {unidadeFrase}.
+          {plano.semEstatistica.length > 0 &&
+            ` Fora do gráfico por ter menos de 20 itens: ${fmtInteiro(plano.semEstatistica.length)} ${substantivo}, ${formatar(plano.volumeSemEstatistica)} ${unidadeFrase}.`}
+        </p>
+      )}
+      {plano.demais.length > 0 && !plano.somavel && (
+        <p className="mt-2 text-sm text-texto-2" data-testid="barras-aviso-corte">
+          Mostrando {LIMITE_MAIORES} de {fmtInteiro(plano.demais.length + plano.visiveis.length)}.
+          As demais estão em Ver como tabela.
+        </p>
+      )}
+      {plano.semEstatistica.length > 0 && (
+        <p className="mt-2 text-sm text-texto-2" data-testid="barras-aviso-sem-estatistica">
+          {fmtInteiro(plano.semEstatistica.length)} {agrupar?.substantivo} com menos de 20 itens não
+          publicam estatística: ficam fora do gráfico e de Outros, só em Ver como tabela.
+        </p>
+      )}
+    </>
+  )
+
   return (
     <GraficoBase
       altura={altura}
@@ -180,6 +376,7 @@ export function Barras({
       legenda={
         <>
           {!semLegenda && <Legenda itens={legenda} />}
+          {notas}
           {extra}
         </>
       }
@@ -188,13 +385,19 @@ export function Barras({
         width="100%"
         height="100%"
         initialDimension={{ width: 640, height: altura }}
+        onResize={(largura) => setLarguraGrafico(largura)}
       >
         <ComposedChart
           data={dados}
           layout={horizontal ? 'vertical' : 'horizontal'}
           {...(modo === 'percentual' ? { stackOffset: 'expand' as const } : {})}
           {...(espaco !== undefined ? { barCategoryGap: espaco } : {})}
-          margin={{ top: 8, right: linha ? 8 : 16, bottom: 4, left: 4 }}
+          margin={{
+            top: 8,
+            right: margemDireita,
+            bottom: 4,
+            left: 4,
+          }}
         >
           <PadroesSvg uid={uid} />
           <CartesianGrid
@@ -220,11 +423,10 @@ export function Barras({
               <YAxis
                 type="category"
                 dataKey="__rotulo"
-                tick={EIXO.tick}
                 stroke={EIXO.stroke}
                 width={larguraRotulos}
-                interval={0}
-                tickFormatter={(v: string) => truncar(v, corteDoRotulo(larguraRotulos))}
+                interval={saltoRotulo}
+                tick={<RotuloEixo maximo={corteDoRotulo(larguraRotulos)} />}
               />
             </>
           ) : (
@@ -266,6 +468,12 @@ export function Barras({
                 formatar={(v, k) =>
                   k === linha?.chave ? (linha.formatar ?? formatar)(v) : formatar(v)
                 }
+                {...(plano?.outros
+                  ? {
+                      nota: (rotulo: string | number) =>
+                        rotulo === plano.outros?.rotulo ? textoOutros : undefined,
+                    }
+                  : {})}
               />
             }
             cursor={{ fill: 'var(--superficie-2)' }}
@@ -303,17 +511,30 @@ export function Barras({
               strokeWidth={s.padrao === 'contorno' ? 2 : 1}
               isAnimationActive={false}
             >
-              {dados.map((d, i) => (
-                <Cell
-                  key={i}
-                  fill={
-                    d.__andamento
-                      ? preenchimento('listras', s.cor, uid)
-                      : preenchimento(s.padrao, s.cor, uid)
-                  }
-                  stroke={corSerie(s.cor)}
+              {dados.map((d, i) => {
+                // Outros em cor neutra quando há uma série só; empilhado mantém as cores e o texto do rótulo (CA-16).
+                const neutro = d.__outros && unico
+                const cor = neutro ? 7 : s.cor
+                return (
+                  <Cell
+                    key={i}
+                    fill={
+                      d.__andamento
+                        ? preenchimento('listras', cor, uid)
+                        : preenchimento(neutro ? 'liso' : s.padrao, cor, uid)
+                    }
+                    stroke={corSerie(cor)}
+                  />
+                )
+              })}
+              {unico && horizontal && plano && (
+                <LabelList
+                  dataKey={s.chave}
+                  position="right"
+                  formatter={(v: unknown) => formatar(Number(v))}
+                  style={{ fill: 'var(--texto)', fontSize: 12 }}
                 />
-              ))}
+              )}
             </Bar>
           ))}
           {linha && !horizontal && (

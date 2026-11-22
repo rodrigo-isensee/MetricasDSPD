@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Tamanho gzip do bundle por chunk (ADR 0003, F6 a F9). Node puro, sem dependências.
 // Uso: node scripts/tamanho-bundle.mjs [--dist ../web/dist] [--json saida.json]
-// Código de saída: 1 se algum item que BLOQUEIA (F6, F8, F9-fora-do-inicial) estourar; alertas (F7, tamanho de F9) não falham.
+// Código de saída: 1 se algum item que BLOQUEIA (F6, F8a, F8b, F9-fora-do-inicial) estourar; alertas (F7, tamanho de F9) não falham.
 //
 // Classificação (nesta ordem):
 //  1. Inicial: arquivos .js ligados ao index.html (script module + modulepreload) e, transitivamente, as importações
 //     ESTÁTICAS entre eles. Importações dinâmicas (`import("./x.js")`) NÃO são iniciais.
-//  2. Gráficos (F8, ADR 0003: Recharts + components/charts): `graficos-<hash>.js` (Recharts/d3, manualChunks do vite.config.ts) e
-//     `charts-<hash>.js` (código de components/charts), a mesma regra de web/scripts/size.mjs (o do pronto). Teto 135 KB (P-110-32 = B).
+//  2. Gráficos (F8 dividido, emenda do ADR 0003, pedido 111, Q-19 = A), a mesma regra de web/scripts/size.mjs (o do pronto):
+//     F8a `graficos-<hash>.js` (Recharts/d3, manualChunks do vite.config.ts), teto 130 KB;
+//     F8b `charts-<hash>.js` (código de components/charts), teto 10 KB. Cada parte tem a guarda de chunk vazio.
 //  3. Mock + biblioteca: nome com "mock", "metrics", "metricas" ou "modelo", ou assinatura do gerador (constantes do PRNG/hash).
 //  4. Demais chunks de rota (nome termina em "Page-<hash>") e compartilhados.
 // Se houver `.vite/manifest.json`, o nome lógico dos chunks vem dele (preferido); senão vale o nome do arquivo.
@@ -25,7 +26,7 @@ const opt = (nome, padrao) => {
 const dist = resolve(opt('--dist', join(aqui, '..', '..', 'web', 'dist')))
 const saidaJson = opt('--json', null)
 
-const LIMITE = { F6: 200, F7: 60, F8: 135, F9: 120 } // KB gzip (ADR 0003)
+const LIMITE = { F6: 200, F7: 60, F8a: 130, F8b: 10, F9: 120 } // KB gzip (ADR 0003)
 
 if (!existsSync(join(dist, 'index.html'))) {
   console.error(`Sem build em ${dist}. Rode "pnpm run build" na raiz antes.`)
@@ -73,7 +74,8 @@ const reMock = /1831565813|2166136261|mulberry32/ // assinaturas do PRNG/hash do
 const classificar = (f) => {
   const nome = basename(f)
   if (inicial.has(f)) return 'inicial'
-  if (/^(graficos|charts)-/.test(nome)) return 'graficos'
+  if (/^graficos-/.test(nome)) return 'graficos-bib'
+  if (/^charts-/.test(nome)) return 'graficos-proprio'
   if (/mock|metrics|metricas|modelo/i.test(nome) || reMock.test(conteudo.get(f))) return 'mock'
   if (/Page-[\w-]+\.m?js$/.test(nome)) return 'rota'
   return 'compartilhado'
@@ -110,16 +112,32 @@ const item = (id, nome, valorKB, limite, bloqueia, extra = '') =>
 item('F6', 'Bundle JS inicial (gzip)', soma('inicial'), LIMITE.F6, true)
 for (const l of linhas.filter((x) => x.classe === 'rota'))
   item('F7', `Chunk de rota ${basename(l.arquivo)}`, l.gzip, LIMITE.F7, false, 'alerta')
-const graficos = linhas.filter((l) => l.classe === 'graficos')
-item(
-  'F8',
-  'Chunk de gráficos (gzip, soma)',
-  soma('graficos'),
-  LIMITE.F8,
-  true,
-  graficos.length ? '' : 'nenhum chunk graficos-* no build: a medida não leu nada',
+const parteGraficos = (id, nome, classe, limite, padrao) => {
+  const presentes = linhas.filter((l) => l.classe === classe)
+  item(
+    id,
+    nome,
+    soma(classe),
+    limite,
+    true,
+    presentes.length ? '' : `nenhum chunk ${padrao} no build: a medida não leu nada`,
+  )
+  if (!presentes.length) itens[itens.length - 1].ok = false
+}
+parteGraficos(
+  'F8a',
+  'Biblioteca de gráficos graficos-* (gzip, soma)',
+  'graficos-bib',
+  LIMITE.F8a,
+  'graficos-*',
 )
-if (!graficos.length) itens[itens.length - 1].ok = false
+parteGraficos(
+  'F8b',
+  'Código próprio dos gráficos charts-* (gzip, soma)',
+  'graficos-proprio',
+  LIMITE.F8b,
+  'charts-*',
+)
 item(
   'F9',
   'Chunk do mock + biblioteca (gzip, soma)',

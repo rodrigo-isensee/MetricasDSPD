@@ -165,10 +165,12 @@ export function CartaoO19({ filtros }: P) {
               unidade="dias úteis"
               larguraRotulos={220}
               modo="empilhado"
+              agrupar={{ substantivo: 'motivos' }}
               categorias={motivos.map((m) => {
                 const nc = m.motivo === MOTIVO_NAO_CLASSIFICADO
                 return {
                   rotulo: `${m.motivo} · ${fmtInteiro(m.bloqueios)} ${plural(m.bloqueios, 'bloqueio', 'bloqueios')}`,
+                  ...(nc ? { fixaNoFim: true } : {}),
                   valores: { dias: nc ? null : m.diasUteis, nc: nc ? m.diasUteis : null },
                 }
               })}

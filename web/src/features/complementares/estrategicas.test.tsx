@@ -282,6 +282,19 @@ describe('ramos de leitura dos cartões', () => {
     expect(within(a).queryByRole('img')).not.toBeInTheDocument()
   })
 
+  it('E7 com um sistema sem nenhuma natureza informada o mantém na tabela, sem percentual', async () => {
+    let nome = ''
+    const fonte = new FonteAjustada({
+      E7: (r: ResultadoDe<'E7'>) => {
+        nome = r.sistemas[0]!.sistema
+        r.sistemas[0]!.porNatureza = []
+      },
+    })
+    const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
+    const tabela = within(el).getByRole('table', { name: /Entregas e participação por sistema/ })
+    expect(tabela).toHaveTextContent(nome)
+  })
+
   it('E7 com sustentação sem percentual publicado omite a fração de sustentação', async () => {
     const semSust = new FonteAjustada({
       E7: (r: ResultadoDe<'E7'>) => {
@@ -419,7 +432,7 @@ describe('ramos de leitura dos cartões', () => {
     expect(el.textContent).not.toMatch(/\d%/)
   })
 
-  it('E7 com mais de 10 sistemas desenha os 10 maiores e resume os demais, a tabela lista todos', async () => {
+  it('E7 com mais de 12 sistemas desenha os 10 maiores e a barra Outros, a tabela lista todos', async () => {
     const fonte = new FonteAjustada({
       E7: (r: ResultadoDe<'E7'>) => {
         const base = r.sistemas[0]!
@@ -432,9 +445,10 @@ describe('ramos de leitura dos cartões', () => {
       },
     })
     const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
-    expect(within(el).getByTestId('e7-demais')).toHaveTextContent(
-      /Demais 4 sistemas: 74 de 500 entregas\./,
+    expect(within(el).getByTestId('barras-frase-outros')).toHaveTextContent(
+      'Os 10 maiores somam 255 de 329 entregas (78%). Outros: 4 sistemas, 74 entregas.',
     )
+    expect(within(el).queryByTestId('e7-demais')).toBeNull()
     const tabela = within(el).getByRole('table', { name: /Entregas e participação por sistema/ })
     expect(within(tabela).getAllByRole('row')).toHaveLength(15)
   })

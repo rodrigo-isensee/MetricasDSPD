@@ -1,4 +1,4 @@
-// Orçamento de bundle (ADR 0003, F6 a F9). Rode depois do `pnpm run build`.
+// Orçamento de bundle (ADR 0003, F6 a F9; F8 em F8a e F8b pela emenda do pedido 111). Rode depois do `pnpm run build`.
 // Classifica os chunks de dist/assets (gzip) em inicial, rota, gráficos e mock/biblioteca.
 import { readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
@@ -9,7 +9,14 @@ const dir = new URL('../dist/assets/', import.meta.url).pathname
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8')
 const iniciais = new Set([...html.matchAll(/assets\/([^"']+\.js)/g)].map((m) => m[1]))
 const KB = 1024
-const limites = { inicial: 200, rota: 60, graficos: 135, mock: 120, exportar: 150 }
+const limites = {
+  inicial: 200,
+  rota: 60,
+  graficosBib: 130,
+  graficosProprio: 10,
+  mock: 120,
+  exportar: 150,
+}
 
 const arquivos = readdirSync(dir).filter((f) => f.endsWith('.js'))
 const linhas = arquivos.map((f) => {
@@ -17,7 +24,8 @@ const linhas = arquivos.map((f) => {
   const gz = gzipSync(codigo).length / KB
   let tipo = 'rota'
   if (iniciais.has(f)) tipo = 'inicial'
-  else if (/^(graficos|charts)-/.test(f)) tipo = 'graficos'
+  else if (/^graficos-/.test(f)) tipo = 'graficos-bib'
+  else if (/^charts-/.test(f)) tipo = 'graficos-proprio'
   else if (/^(exportar-pdf|desenhista)-/.test(f)) tipo = 'exportar'
   // Dependências opcionais do jsPDF (html(), SVG): nunca pedidas pelo app; só informativas.
   else if (/^(purify\.es|html2canvas|index\.es)-/.test(f)) tipo = 'opcional'
@@ -44,11 +52,21 @@ for (const l of linhas.filter((x) => x.tipo === 'rota')) {
   const alerta = l.gz >= limites.rota
   if (alerta) console.log(`F7 alerta: ${l.f} ${l.gz.toFixed(2)} KB (>= ${limites.rota})`)
 }
-const g = soma('graficos')
+const gb = soma('graficos-bib')
+const gp = soma('graficos-proprio')
+const temBib = linhas.some((l) => l.tipo === 'graficos-bib')
+const temProprio = linhas.some((l) => l.tipo === 'graficos-proprio')
 console.log(
-  `F8 gráficos: ${g.toFixed(2)} KB (< ${limites.graficos}) ${g < limites.graficos ? 'ok' : 'FALHOU'}`,
+  `F8a biblioteca de gráficos (graficos-*): ${gb.toFixed(2)} KB (< ${limites.graficosBib}) ${temBib && gb < limites.graficosBib ? 'ok' : 'FALHOU'}`,
 )
-if (g >= limites.graficos) falhou = true
+console.log(
+  `F8b código próprio dos gráficos (charts-*): ${gp.toFixed(2)} KB (< ${limites.graficosProprio}) ${temProprio && gp < limites.graficosProprio ? 'ok' : 'FALHOU'}`,
+)
+console.log(`F8 total (informativo): ${(gb + gp).toFixed(2)} KB`)
+if (!temBib) console.log('F8a FALHOU: nenhum chunk graficos-* no build: a medida não leu nada')
+if (!temProprio) console.log('F8b FALHOU: nenhum chunk charts-* no build: a medida não leu nada')
+if (!temBib || gb >= limites.graficosBib) falhou = true
+if (!temProprio || gp >= limites.graficosProprio) falhou = true
 const x = soma('exportar')
 console.log(
   `F11 exportar-pdf (jsPDF + desenhista): ${x.toFixed(2)} KB (< ${limites.exportar}; só sob demanda) ${x < limites.exportar ? 'ok' : 'FALHOU'}`,

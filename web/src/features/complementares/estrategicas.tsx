@@ -285,9 +285,6 @@ function leituraE7(d: ResultadoE7): string | undefined {
   return `O sistema ${s.sistema} ficou com ${textoTaxa(s.participacao)} das entregas do período${sust?.status === 'ok' ? `, ${textoTaxa(sust)} delas de sustentação` : ''}.`
 }
 
-/** Sistemas desenhados no gráfico do E7; o restante vai só para a tabela e para a linha "demais". */
-const MAX_SISTEMAS_E7 = 10
-
 /**
  * E7: participação de cada sistema nas entregas do período (decisão D2 = A: sem valores monetários, mesmo que a
  * API ainda devolva os campos de custo; eles nunca são lidos aqui).
@@ -309,8 +306,6 @@ export function CartaoE7({ filtros }: P) {
           s.participacao?.status === 'ok'
             ? `${s.sistema} · ${textoTaxa(s.participacao)} (${fmtInteiro(s.entregas)})`
             : `${s.sistema} · ${fmtInteiro(s.entregas)} de ${fmtInteiro(r.total)}`
-        const noGrafico = r.sistemas.slice(0, MAX_SISTEMAS_E7)
-        const demais = r.sistemas.slice(MAX_SISTEMAS_E7)
         return (
           <div className="flex flex-col gap-3">
             {r.total < 20 && (
@@ -323,9 +318,16 @@ export function CartaoE7({ filtros }: P) {
                 modo="percentual"
                 unidade="% das entregas do sistema"
                 larguraRotulos={190}
-                altura={60 + 34 * noGrafico.length}
-                categorias={noGrafico.map((s) => ({
+                agrupar={{ substantivo: 'sistemas', unidade: 'entregas' }}
+                categorias={r.sistemas.map((s) => ({
                   rotulo: rotulo(s),
+                  total: s.entregas,
+                  contagens: Object.fromEntries(
+                    NATUREZAS.map((n) => {
+                      const t = s.porNatureza.find((x) => x.natureza === n.chave)?.taxa
+                      return [n.chave, t?.k ?? 0]
+                    }),
+                  ),
                   valores: Object.fromEntries(
                     NATUREZAS.map((n) => {
                       const t = s.porNatureza.find((x) => x.natureza === n.chave)?.taxa
@@ -340,13 +342,6 @@ export function CartaoE7({ filtros }: P) {
                   padrao: n.padrao,
                 }))}
               />
-            )}
-            {demais.length > 0 && (
-              <p className="text-sm text-texto-2" data-testid="e7-demais">
-                Demais {fmtInteiro(demais.length)} {plural(demais.length, 'sistema', 'sistemas')}:{' '}
-                {fmtInteiro(demais.reduce((t, x) => t + x.entregas, 0))} de {fmtInteiro(r.total)}{' '}
-                entregas. A tabela lista todos os sistemas.
-              </p>
             )}
             <TabelaDados
               codigo="E7"

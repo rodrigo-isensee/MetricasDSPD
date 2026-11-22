@@ -344,6 +344,54 @@ describe('ramos dos componentes complementares', () => {
     expect(el).toHaveTextContent('Chamados abertos no sistema depois do atendimento')
   })
 
+  it('S12 com o maior grupo sem nome no dado: o cartão diz que falta o sistema, não começa em "é o sistema"', async () => {
+    const fonte = new FonteAjustada({
+      S12: (r: Qualquer) => {
+        r.meses = [
+          {
+            mes: '2026-10',
+            emAndamento: false,
+            total: 215,
+            porSistema: [
+              { sistema: '', n: 100 },
+              { sistema: 'Sistema de Gestão Integrada de Atendimento ao Cliente Final', n: 40 },
+              { sistema: 'ERP', n: 10 },
+            ],
+          },
+          {
+            mes: '2026-11',
+            emAndamento: true,
+            total: 65,
+            porSistema: [{ sistema: '  ', n: 65 }],
+          },
+        ]
+        r.campoDisponivel = true
+        r.reincidencia = [
+          {
+            sistema: '',
+            chamados: 165,
+            informados: 100,
+            reincidentes: 5,
+            proporcao: { status: 'ok', k: 5, n: 100, pct: 5 },
+          },
+        ]
+      },
+    })
+    renderizarCartao(<CartaoS12 filtros={FILTROS_SUSTENTACAO} />, { fonte })
+    const leitura = await screen.findByTestId('leitura-S12')
+    expect(leitura.textContent).toMatch(
+      /^O maior grupo de chamados no período não tem sistema informado no dado: 165\./,
+    )
+    // O grupo sem nome ganha o rótulo no gráfico (a categoria que o S12 entrega à barra) e na tabela de reincidência,
+    // nunca barra ou célula vazia. A checagem do gráfico lê as categorias da barra, que a tabela não alcança.
+    const el = screen.getByTestId('metrica-S12')
+    const doGrafico = categoriasDaBarras.chamadas.at(-1)!
+    expect(doGrafico).toContain('Sem sistema informado')
+    expect(doGrafico).not.toContain('')
+    const tabela = await within(el).findByRole('table', { name: /Reincidência por sistema/ })
+    expect(within(tabela).getByRole('rowheader', { name: 'Sem sistema informado' })).toBeVisible()
+  })
+
   it('S12 sem meses e com exceção de SLA nula: a nota fixa aparece e o texto da reincidência não diz que nada é publicado', async () => {
     const fonte = new FonteAjustada({
       S12: (r: Qualquer) => {
