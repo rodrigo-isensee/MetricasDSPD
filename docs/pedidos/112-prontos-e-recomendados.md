@@ -404,6 +404,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.333 (tech-lead): revalidação do review da ADR 0036.
 - E1.334 (security-engineer): leitura de segurança dos roteiros C0 e C1 do corte.
 - E1.335 (tech-lead): K-545, hash do T11 no mock e prettier de três pareceres depois do lote vermelho.
+- E1.336 (qa-engineer): volta dos roteiros C0 e C1, worklog e base-alvo.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -430,6 +431,7 @@ DECISÃO DO DONO (2026-11-22 06:34): "13a (corte P3: o T11 segue a regra geral; 
 DECISÃO DO DONO (2026-11-22 06:35): "14a (corte P4: cada dado mantém a própria data de início com o motivo; a carga do passado não tenta reconstruí-los)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:36): "15a (corte P6: versão de critério e calibração só nas métricas cujo valor muda: E1, T11, tendência do fluxo e Apontamento; as outras ganham a marca dados desde 01/01/2025 quando o período cruza o corte)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:39): "16a (K-309: aplicar a nova trava de envio; o dono roda o comando que o devops preparou)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:42): "17a (base-alvo da carga do passado: primeiro na homologação para conferir, depois na base real, com cópia de segurança antes de cada uma)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1492,3 +1494,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:38: E1.334 (segurança dos roteiros C0 e C1) reprovada: A1 o worklog (12a) não entrou no C1; A2 backup e volta citam a homologação, mas a carga roda na máquina da coleta, que pode ser a base real (contêiner, segredos em /etc/metricas-dspd/coleta.env): falta nomear a base-alvo (decisão do dono) e dizer como parar o timer, o comando, o backup e a restauração naquele ambiente. Recomendados: A3 a carga grava nome de co-responsáveis em dim_responsavel; A4 conexão do psql sem senha na linha; A5 restaurar o backup desfaz eliminação a pedido posterior. O C0 pode rodar já, na mesma base da carga. Volta única ao QA com o devops depois da resposta do dono sobre a base-alvo (pergunta nova).
 - 2026-11-22 06:38: lote do back do K-545 vermelho sobre a develop 6febeb6f (fila1486): hash do B11b em packages/mock (esperado e9df234a, veio 24ebdd3a) e prettier de três pareceres do 110. Não mesclado. Volta E1.335 ao tech-lead.
 - 2026-11-22 06:39: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-130.md 7ef3bfdd25fecb578bfdc8f6e583c3c520d9e983a0b81cef03fee89437b1efb8
+- 2026-11-22 06:42: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-83.md 8f551d1b610eac1e153676d2689c07e7fff42729d0383d37e788096f2aa00b5c
+- 2026-11-22 06:43: K-501 mesclado (MR !168, develop 18d40e5a). Lote do back do K-530 começou. MRs de docs da F0 do O26, da ADR 0036 e do K-550 esperam formatação do prettier (o assistente formata só estilo e abre o MR; fila1545 e fila1546). E1.336 (volta dos roteiros C0 e C1 com o worklog e a 17a) lançada.
