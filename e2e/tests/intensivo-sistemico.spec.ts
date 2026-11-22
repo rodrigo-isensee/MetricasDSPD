@@ -545,16 +545,19 @@ test.describe('SIS-INV regras invioláveis na interface', () => {
     expect(problemas).toEqual([])
   })
 
-  test('SIS-INV-03 BusinessMap x Acelerato: cada painel mostra só a sua fonte; filtro do fluxo não muda a Sustentação', async ({
-    page,
-  }) => {
-    const problemas: string[] = []
-    for (const [rota, fonte, outra] of [
-      ['/operacional?cadencia=semanal', 'BusinessMap', 'Acelerato'],
-      ['/tatico', 'BusinessMap', 'Acelerato'],
-      ['/estrategico', 'BusinessMap', 'Acelerato'],
-      ['/operacional?cadencia=sustentacao', 'Acelerato', 'BusinessMap'],
-    ] as const) {
+  // K-418: um teste por painel e um para o EI-SUST, cada um sozinho bem abaixo do orçamento do teste (sem aumentar timeout):
+  // com tudo num teste só (4 painéis com "Mais métricas" + 2 cargas do EI-SUST) o teste gastava ~18 s dos 30 s de partida
+  // e estourava sob carga da máquina, embora cada espera (prontos) seja por condição e termine assim que a tela assenta.
+  for (const [rota, fonte, outra] of [
+    ['/operacional?cadencia=semanal', 'BusinessMap', 'Acelerato'],
+    ['/tatico', 'BusinessMap', 'Acelerato'],
+    ['/estrategico', 'BusinessMap', 'Acelerato'],
+    ['/operacional?cadencia=sustentacao', 'Acelerato', 'BusinessMap'],
+  ] as const) {
+    test(`SIS-INV-03 BusinessMap x Acelerato ${rota}: o painel mostra só a fonte ${fonte}`, async ({
+      page,
+    }) => {
+      const problemas: string[] = []
       await page.goto(rota)
       await prontos(page)
       await abrirMaisMetricas(page)
@@ -563,7 +566,14 @@ test.describe('SIS-INV regras invioláveis na interface', () => {
         if (t.includes(`Fonte: ${outra}`))
           problemas.push(`${rota} ${c}: Fonte ${outra} num painel de ${fonte}`)
       }
-    }
+      expect(problemas).toEqual([])
+    })
+  }
+
+  test('SIS-INV-03 BusinessMap x Acelerato: filtro do fluxo não muda a Sustentação (EI-SUST)', async ({
+    page,
+  }) => {
+    const problemas: string[] = []
     // Espera invisível: o bloco da Sustentação ignora os filtros do fluxo (números e texto do cartão)
     const numeros = (t: string) => (t.match(/\d[\d.,]*/g) ?? []).join(' ')
     await page.goto('/espera-invisivel#ei-sust') // a página antiga redireciona: o EI-SUST vive na Sustentação
