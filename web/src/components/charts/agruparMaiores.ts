@@ -24,6 +24,13 @@ export const ALTURA_MINIMA_ROTULO = 24
 export const alturaAutomatica = (linhas: number, teto = ALTURA_MAXIMA_AGRUPADO): number =>
   Math.min(teto, Math.max(ALTURA_MINIMA, linhas * ALTURA_LINHA + ALTURA_FOLGA))
 
+/**
+ * Altura do gráfico horizontal sem teto: linhas x 32 + 56, no mínimo 200. Acima de `ALTURA_MAXIMA_FECHADO` o
+ * `Barras` mostra só esse teto e rola por dentro (CA-9), sem pular rótulo.
+ */
+export const alturaCompleta = (linhas: number): number =>
+  Math.max(ALTURA_MINIMA, linhas * ALTURA_LINHA + ALTURA_FOLGA)
+
 /** Valor decrescente; empate pela ordem alfabética pt-BR. A mesma ordem no gráfico e na tabela (CA-4). */
 export function ordenarPorVolume<T>(
   itens: readonly T[],

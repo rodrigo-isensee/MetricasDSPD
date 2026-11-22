@@ -153,6 +153,49 @@ describe('Barras com agrupar (10 maiores + Outros)', () => {
     expect(container.querySelector<HTMLElement>('figure > div')!.style.height).toBe('700px')
   })
 
+  describe('domínio fechado acima de 720 px rola por dentro (CA-9)', () => {
+    const fechado = (n: number, props = {}) =>
+      desenhar(sistemas(n), false, { agrupar: undefined, ...props })
+
+    it('com 30 linhas a área visível fica em 720 px, é região rotulada e focável, e o desenho tem a altura inteira', () => {
+      const { container } = fechado(30)
+      const regiao = screen.getByRole('region', { name: /30 categorias, role para ver todas/ })
+      expect(regiao).toBe(screen.getByTestId('grafico-rolagem'))
+      expect(regiao).toHaveAttribute('tabindex', '0')
+      expect(regiao.style.height).toBe('720px')
+      expect(regiao.style.overflowY).toBe('auto')
+      // 30 x 32 + 56 = 1.016 px de desenho dentro dos 720 px visíveis.
+      const desenho = container.querySelector<HTMLElement>('[data-testid="grafico-rolagem"] > div')
+      expect(desenho!.style.height).toBe('1016px')
+    })
+
+    it('com a altura inteira nenhum rótulo é pulado: as 30 categorias aparecem na ordem recebida', () => {
+      fechado(30)
+      expect(rotulos()).toEqual(Array.from({ length: 30 }, (_, i) => `Sistema ${i + 1}`))
+    })
+
+    it('no limite: 21 linhas (728 px) rolam; 20 linhas (696 px) não rolam e ficam na altura calculada', () => {
+      const { unmount } = fechado(21)
+      expect(screen.getByTestId('grafico-rolagem').style.height).toBe('720px')
+      unmount()
+      const sem = fechado(20)
+      expect(screen.queryByTestId('grafico-rolagem')).toBeNull()
+      expect(screen.queryByRole('region')).toBeNull()
+      expect(sem.container.querySelector<HTMLElement>('figure > div')!.style.height).toBe('696px')
+    })
+
+    it('altura explícita manda e nunca rola, mesmo acima de 720 px (CA-17)', () => {
+      const { container } = fechado(30, { altura: 900 })
+      expect(screen.queryByTestId('grafico-rolagem')).toBeNull()
+      expect(container.querySelector<HTMLElement>('figure > div')!.style.height).toBe('900px')
+    })
+
+    it('agrupado nunca rola: 10 maiores e Outros cabem nos 480 px', () => {
+      desenhar(sistemas(60))
+      expect(screen.queryByTestId('grafico-rolagem')).toBeNull()
+    })
+  })
+
   it('sem agrupar, barra horizontal de domínio fechado mantém todas as categorias na ordem recebida (CA-9)', () => {
     const cats: CategoriaBarra[] = [
       { rotulo: 'Fazendo', valores: { n: 1 } },
