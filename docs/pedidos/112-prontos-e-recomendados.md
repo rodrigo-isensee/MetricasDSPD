@@ -522,6 +522,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.452 (tech-lead): revalidação do review da natureza.
 - E1.453 (qa-engineer): revalidação do QA da natureza.
 - E1.454 (security-engineer): revalidação de segurança da natureza.
+- E1.455 (tech-lead): review do K-234 Lote 2b.
+- E1.456 (qa-engineer): QA do K-234 Lote 2b.
+- E1.457 (security-engineer): segurança do K-234 Lote 2b.
+- E1.458 (node-backend): K-234, o reconhecimento de lista mudada passa a exigir versão (lista-sobrescrita sem vigência nova, reconhecimento-sem-versao sem a versão datada do Lote 1), abrindo o que o Lote 2 deixou fechado; campo novo detectado por vigente_de maior ou igual ao dia do último sucesso e sem vigência no dia anterior recusa com releitura-pendente até o Lote 4.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1919,3 +1923,9 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:43: E1.453 (revalidação do QA da natureza) aprovada em a84aa60f: 64 testes; 10 mutantes mortos. Faltam review E1.452 e segurança E1.454.
 - 2026-11-22 09:43: E1.454 (revalidação de segurança da natureza) aprovada em a84aa60f: A1 fechado (projeção recusa antes de qualquer escrita, sem vazar valor); 64/64; sonda S1. Melhoria vista: o teste de não vazamento olha o JSON e não a message do Error; vira cartão. Falta o review E1.452.
 - 2026-11-22 09:44: E1.452 (revalidação do review da natureza) aprovada em a84aa60f: A1 resolvido; 64/64, eslint limpo; M4, M7 e M8 mortos. Natureza verde nos três portões; commit e lote depois do Lote 3 pedidos (fila1618).
+- 2026-11-22 09:46: entrega conferida a6d58bceb178119ff998eb9b503e514554aced4e
+- 2026-11-22 09:47: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-164.md ebc4617bbac8c7e21723fea1b208417ee2513c0c244ba750e4832a3738c8289f
+- 2026-11-22 09:47: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-110.md 124ddcfeaab5a2afcffb6775d5dbefea88c436abcec2379c40a1278070fe9ee8
+- 2026-11-22 09:47: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-36.md bd5cbb3040e460c727b69cd24b4fae851b3afcdeaeecc26447905c3195001da5
+- 2026-11-22 09:47: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-57.md 096148ca8145e7da5fa41312980c6699d4be6f5c5d1f857ee5f7877fac010852
+- 2026-11-22 09:47: K-234 L2b enviado (a6d58bce), entrega conferida; portões E1.455 review, E1.456 QA, E1.457 segurança. E1.458 (node-backend, K-234 Lote 3 com a 31a) aberto sobre a branch do 2b. K548-3: MR de docs espera a janela de carga. K548-4: commit pedido (fila1616) ainda não confirmado.
