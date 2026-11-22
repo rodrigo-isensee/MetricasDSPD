@@ -471,6 +471,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.400 (qa-engineer): QA do Lote 1 do K-234.
 - E1.401 (security-engineer): segurança do Lote 1 do K-234.
 - E1.403 (node-backend): K-569, A1 bloqueante do review (docs/reviews/112-k569-reconciliacao.
+- E1.404 (software-architect): K-569, escreva a ADR do corte com as respostas do dono P1 a P6 (decisões do pedido de 22/11, das 06.
+- E1.405 (ux-designer): K-562, feche as ambiguidades A1 a A7 que o QA E1.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1733,3 +1735,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:28: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-44.md 0a1de9301b1baac82035fe74d7fe42a9df62bbd3d764b8ea089195d12a13aa0d
 - 2026-11-22 08:28: K-235 Lote 4 verde: E1.397 review e E1.398 segurança revalidados e aprovados em d24768c3 (QA aprovado na E1.394); commit e fila de lotes depois do Lote 3 (fila1585). K-565: QA revalidado e aprovado nos dois repositórios (feda25cd e 9d1057f2); falta o review E1.388. E1.395 (review do K-569) reprovado: A1 bloqueante (a base decide por discarded_at antes do estado gravado; sonda S1 diverge 100%); A3 e A5 entram na volta; A2 vira cartão; A4 (corte em UTC, não no fuso local) é pergunta ao dono (P-K569-1), na fila depois da 27. Volta única E1.403 ao node-backend. Portões do K-234 L1: E1.399 review, E1.400 QA, E1.401 segurança, em curso.
 - 2026-11-22 08:32: E1.399 (review do K-234 L1) aprovado em 91c322d7, sem bloqueante; A1 recomendado (falta .pg com versão antiga sem dia na base) vira cartão. QA e segurança em curso.
+- 2026-11-22 08:36: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-40.md 56248ed1c92d139047b5e46fc9b475cdba20ed31f98a8bfc0f06c9cc14efc1f6
+- 2026-11-22 08:36: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-34.md 73facbf7914dd0dd1bf5f018b4a23a0c1174dbc7d6af52d54cd06022dcb63699
+- 2026-11-22 08:36: dono, pelo assistente: "nao fique parado". Abertos E1.404 (arquiteto, ADR do corte, C3; resolve também onde mora a constante única de 01/01/2025, que o K-569 criou em referencia/cortes.ts e o C4 pede em packages/metricas, dia civil de Brasília) e E1.405 (ux-designer, ambiguidades A1 a A7 do K-562). Correção: o A4 do review do K-569 (corte em UTC) não é pergunta ao dono: o inventário do corte (C4) já diz dia civil de Brasília; vai à ADR e ao K-569. Em curso também: E1.388 (review do K-565), E1.400 e E1.401 (QA e segurança do K-234 L1), E1.403 (volta do K-569).
