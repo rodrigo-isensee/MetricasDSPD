@@ -519,6 +519,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.449 (qa-engineer): segunda revalidação do QA do K-234 Lote 2.
 - E1.450 (tech-lead): segunda revalidação do review do K-234 Lote 2.
 - E1.451 (node-backend): K-235, segurança A1 (volta por regra).
+- E1.452 (tech-lead): revalidação do review da natureza.
+- E1.453 (qa-engineer): revalidação do QA da natureza.
+- E1.454 (security-engineer): revalidação de segurança da natureza.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1908,3 +1911,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 09:38: E1.447 (revalidação do review do K-569, volta 3) aprovada em 999b9e7e: A6, A7 e A8 resolvidos; 37/37 e 3/3; M12, M13 e M14 mortos. K-569 verde; commit e lote pedidos (fila1615). Depois do K-569 na develop: K-567 e K-568 (seguimentos do K-530) e o C4 do corte.
 - 2026-11-22 09:38: E1.439 (K548-4) feito: paraLeitura clona cada nó e tira só o catchall never; nó desconhecido e objeto aberto lançam; SCHEMAS_RESULTADO_LEITURA e formas de leitura exportadas; R1 a R4 e R6 com testes (414 em contratos, 100%; 83 no servidor); 4 mutantes mortos. Notas: o teste de forma das fotografias espera o K548-1 na develop; muitos objetos do contrato não são .strict() (cartão, se o dono quiser tudo fechado); R3 do apontamento só no schema; .meta(id) não copiado; o front deve usar semDadoRealLeitura. Commit pedido (fila1616); depois, review, QA e segurança.
 - 2026-11-22 09:39: E1.451 (volta da natureza) feita: projetarAcelerato compara o hash da natureza com o último sucesso e recusa com lista-sobrescrita antes de escrever; dublê filtra ref_dominio pelos campos; 5 testes novos; 565 testes, tsc limpo; M4 e a remoção da conferência do projetor morrem. Commits pedidos (fila1617); depois, revalidações dos três portões.
+- 2026-11-22 09:40: entrega conferida a84aa60f83a165a8ab1f41d1b568d387f376c0df
+- 2026-11-22 09:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-163.md ef30a8f950b560a4745b88d58e32bb49e98dedd4a4402c4ff46c7a64b94b3784
+- 2026-11-22 09:40: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-109.md 45de7a3672876fee3f0b61f6fe3d2fe42826bfa3e48fde174990d6b7c2aff279
+- 2026-11-22 09:41: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-35.md cc1ef5441fdd32a73167f75ff75775907e57938a093db352a44e6a65f1661d55
+- 2026-11-22 09:41: natureza: volta enviada (a84aa60f), entrega conferida; revalidações E1.452 review, E1.453 QA, E1.454 segurança. K-569 pareceres commitados (a7d33450), na fila de lotes.
