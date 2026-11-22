@@ -10,13 +10,14 @@ Node 24 ou superior (`nvm install 24 && nvm use 24`).
 
 ## Computador novo (checklist)
 
-Na ordem; os itens com `sudo` são do dono da máquina. O E2E e o Chromium do Playwright são do repositório do front-end e não entram aqui.
+Na ordem; os itens com `sudo` são do dono da máquina (K-137).
 
 - [ ] Node 24 (`nvm install 24 && nvm use 24`) e `corepack enable` (pnpm fixado no `packageManager`).
 - [ ] Docker no WSL2 (Docker Desktop com a integração da distro, ou Docker Engine pelo apt), conforme `docs/architecture/server.md` (seção "Instalar Docker no WSL2").
 - [ ] Usuário no grupo `docker` (`sudo usermod -aG docker $USER`, dono) e sessão nova (feche o terminal ou `wsl --shutdown`) **antes de abrir o Claude Code**: a sessão aberta antes não herda o grupo. Confira com `docker run --rm hello-world`, sem `sudo`.
-- [ ] `cp .env.example .env` e as senhas preenchidas pelo dono. Credenciais só no `.env`, que não vai para o git; agentes não leem o `.env`.
+- [ ] `cp .env.example .env` e as senhas preenchidas pelo dono (o `scripts/db.sh` carrega o `.env` da raiz). Para a homologação local (`pnpm run homolog:subir`), o mesmo com `.env.homolog.example` → `.env.homolog`. Credenciais só nesses arquivos, que não vão para o git; agentes não os leem.
 - [ ] `pnpm install` na raiz.
+- [ ] Navegador e bibliotecas de sistema do Playwright, para a E2E: `cd e2e && pnpm exec playwright install chromium` e, pelo dono, `sudo pnpm exec playwright install-deps chromium` (sem as bibliotecas o Chromium não abre: falta `libnspr4`, `docs/qa/bugs/ENV-025-001-chromium-sem-libnspr4.md`). Sem `sudo`, o contorno é `pnpm run chromium:local` em `e2e/` (seção Verificar).
 - [ ] `git config core.hooksPath .githooks` (ativa o `pre-push`, que bloqueia envio para a `main` e roda lint e typecheck).
 - [ ] `pnpm run db:up && pnpm run db:migrate` (banco local, seção abaixo).
 - [ ] `pnpm run pronto` verde na raiz.
