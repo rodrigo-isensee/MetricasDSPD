@@ -1559,3 +1559,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:13: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-25.md 8283e659fc4436840590714cf9840f30942f5a4290d39ddc4f9cf8753e313cdc
 - 2026-11-22 07:14: roteiros do corte commitados e enviados (bdd2ff7c parecer, 19d08a87 roteiros). E1.350 (segurança) revalida o delta.
 - 2026-11-22 07:15: lote do K-551 vermelho só pela formatação de dois pareceres; o assistente formatou (ba0293e0, push feito) e repete o lote depois do K-530 e do K-545. Lote do K-530 em curso (fila1551).
+- 2026-11-22 07:16: decisão técnica do Jarvis (fila1557): a checagem de prettier dos pareceres fica no lote; o assistente formata antes, por branch da fila do back, só os pareceres acusados, com commit de estilo conferido por word-diff; roteiro com bloco de código não é formatado.
