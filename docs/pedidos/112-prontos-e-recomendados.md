@@ -426,6 +426,7 @@ DECISÃO DO DONO (2026-11-22 06:19): "10a (P-112-RESTAURAR: com só os marcadore
 DECISÃO DO DONO (2026-11-22 06:28): "11a (vocabulário do O1: Trabalho em progresso em toda a tela, como no catálogo e no link)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:31): "12a (corte P5: a carga do passado inclui o worklog de 01/2025 a 10/2025, com a leitura da segurança na C1; a regra vale também para o Apontamento e a PV1)" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 06:34): "13a (corte P3: o T11 segue a regra geral; 11 e 12/2024 aparecem como sem dado e o T11 fica com histórico curto até 31/12/2026)" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-22 06:35): "14a (corte P4: cada dado mantém a própria data de início com o motivo; a carga do passado não tenta reconstruí-los)" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -1484,3 +1485,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:33: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-21.md 7ad1edb33ab0bf39499b8da7b531297ce45ad4c53569424ff6f5575acdebc684
 - 2026-11-22 06:33: K-542 mesclado no front (MR !102); lote do K-545 começou; E1.334 (segurança dos roteiros C0 e C1) lançada.
 - 2026-11-22 06:34: PERGUNTA AO DONO (corte P4, dados que começam depois de 01/01/2025: bloqueios, responsáveis do O26, campo 51 do O12, toque, versões do card): 14a) [recomendada] [reversível] cada um mantém o início próprio com o motivo que já aparece; a carga do passado não tenta reconstruí-los; 14b) abrir discovery de fonte do passado pelo histórico de revisões da API (traz pessoa; recusado pela ADR 0020 R6-2); 14c) decidam vocês (segue 14a).
+- 2026-11-22 06:35: PERGUNTA AO DONO (corte P6, alcance da versão de critério e calibração): 15a) [recomendada] [reversível] marcar a mudança de critério só nas métricas cujo valor padrão muda (E1, T11, tendência do fluxo e Apontamento); as outras ganham a marca dados desde 01/01/2025 quando o período cruza o corte; 15b) [reversível] uma versão para todas as métricas, com 60 dias de calibração no painel inteiro; 15c) decidam vocês (segue 15a).
