@@ -387,6 +387,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.316 (ux-designer): volta do K-550, CA-1 com 8 de 9 cartões.
 - E1.317 (software-architect): K-549, conferir o histórico de troca de owner como fonte do O26.
 - E1.318 (react-frontend): volta da F11 do K-533, corrida do e2e e foco no Mais métricas.
+- E1.319 (react-frontend): volta da F6b do K-533, teste de acento e foco depois de Limpar.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1401,3 +1402,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 06:00: E1.298 (QA da F6b) reprovado: A1 bloqueante, o mutante sem normalize(NFD) sobrevive (o CA-2 de catalogo.test.tsx lê um nó solto; nenhum teste prova previsao achando Previsão); A2 foco cai no body depois de Limpar (= U1 da UX); A3 sem e2e da fronteira 639/640. Axe 0, 44 px, sem rolagem. Volta única quando o review E1.297 voltar.
 - 2026-11-22 06:01: E1.294 (review da F3) reprovado: A1 e A2 bloqueantes, dois e2e com o texto antigo (ocultar-lembrado-k074-f2.spec.ts:77 espera 1 métrica oculta: O5; sem-sugestao-por-papel-k074-f5.spec.ts:102 procura /O3 /). Produção correta; 1 mutante morto; vitest 105/105 e 117/117. Recomendados: A3 paridade entre catálogo e cartao.rotulo (só o O17 diverge), A4 comentário antigo, A5 três termos para o O1 (WIP, andamento, progresso: é a decisão 11 do dono), A6 parênteses aninhados. Volta única quando o QA E1.295 voltar, com A2 e A3 da UX.
 - 2026-11-22 06:02: PERGUNTA AO DONO (K-549, P3 do O26, entregas com início antes de 09/11/2026): 4a) [recomendada] [reversível] ficam fora, contadas em sem dado; 4b) [reversível] contam só as trocas vistas desde 09/11; 4c) decidam vocês (segue 4a).
+- 2026-11-22 06:03: E1.297 (review da F6b) reprovado pelo mesmo A1 do QA (CA-2 lê nó solto; mutante de acento sobrevive); A2 CA-4 não prova que Limpar zera painel e grupo; A3 179 linhas, teto excedido vai ao MR; A4 useMediaQuery. Desvio do CA-5 da Ajuda aceito. UX E1.299 aprovada com U1 médio (foco no body). Volta única E1.319 ao react-frontend (instância nova).
+- 2026-11-22 06:03: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-43.md b788e6799a5b13452b6432a89bce4c49a883cf6fe89004dd66c79fde7c929ac6
+- 2026-11-22 06:03: voce para todos os cards considere dados de 01/01/2026
