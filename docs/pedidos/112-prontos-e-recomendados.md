@@ -282,6 +282,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.224 (tech-lead): review do K-547.
 - E1.225 (agile-coach): retrospectiva parcial da madrugada de 22/11.
 - E1.226 (node-backend): K-513, semSistemaAC para acelerato/comum.ts.
+- E1.227 (tech-lead): review do K-546.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1075,3 +1076,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 01:52: Retrospectiva parcial da madrugada gravada em docs/retros/112-parcial-22-11-madrugada.md (E1.225). ERRO-JARVIS corrigido: o script do histórico datava as linhas depois da meia-noite como 21/11; as linhas de 00:00 a 01:52 foram corrigidas para 22/11.
 - 2026-11-22 01:52: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-28.md b335a396a647cc858056b2ae299df19165f9cf2df345da411c2606f1686b8b60
 - 2026-11-22 01:53: E1.226 (K-513) feita no código sem commit: semSistemaAC movida para acelerato/comum.ts, s12.ts e o17.ts importam de ./comum; sem node_modules na worktree, então typecheck, lint, testes e cobertura ficam com o assistente no commit (fila1466).
+- 2026-11-21 02:01: portões lançados: E1.227 K-546.
+- 2026-11-22 02:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-90.md 8eec19ac1281d86a8f9cd64358502f34a572d34730ffef1243dfbf9fe4536c50
