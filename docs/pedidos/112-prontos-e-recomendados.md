@@ -437,6 +437,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.366 (tech-lead): revalidação do review da F6b.
 - E1.367 (qa-engineer): revalidação do QA da F6b.
 - E1.368 (ux-designer): revalidação da UX da F6b.
+- E1.369 (software-architect): K-234, igual ao Acelerato; mudança nas listas que decidem a coleta, campo, colunas e valor_id, e troca de endereço ou de quadros param a coleta até alguém reconhecer; as listas só de projeção não param; campo novo relê os cards antigos só com GET).
+- E1.370 (software-architect): K-567, K-567 decisão 5a (card marcado como excluído que reaparece no BusinessMap volta a contar, com versão nova na base, sem apagar o histórico); K-568 decisão 6a e complemento (card movido para quadro fora da lista não vira excluído, ganha a marca fora do recorte, sai das métricas e volta se o quadro entrar na lista; o Como ler dos cartões afetados explica o que é fora do recorte; o texto do Como ler é do ux-designer, diga onde ele entra); K-569 decisão 7a (a reconciliação conta arquivados e descartados a partir da data de corte das métricas, hoje 01/01/2025).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1619,3 +1621,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:46: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-90.md fa413001195fcbbb4e23a236131087011019af298af417cc138b112a578aef47
 - 2026-11-22 07:46: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-31.md 271a037c9b4ecb88e3b46029ece16bf69ccb582b3ad348c73b03005a6adf7750
 - 2026-11-22 07:49: dono: "to com o maximo de paralelismo". Abertos agora, todos em branch já aberta (teto de branches): E1.362 volta do K-565 (react-frontend, back e front), E1.363 volta da F3 (react-frontend, front), revalidações da F11 (E1.364 review, E1.365 QA) e da F6b (E1.366 review, E1.367 QA, E1.368 UX). Com as revalidações do K-235 (E1.359, E1.360), 9 agentes; testes só com carga abaixo de 4 (agora 6).
+- 2026-11-22 07:47: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-35.md 4c365a446abb0f8b91d34faddca8df1a83c00759a613d813540f022712a7147a
+- 2026-11-22 07:47: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-36.md 754834111e28fb9e855ad1ff4664e9afaf545a8a73e76b30779f1920aa4a36ae
+- 2026-11-22 07:52: E1.368 (UX da F6b) revalidada: U1 resolvido (foco volta ao campo de busca depois de Limpar; teste catalogo.test.tsx:285, só lido); U2 a U5 baixos seguem. Sem Bash na rodada: o Jarvis rodou o forge-check docs na worktree. Abertos E1.369 (arquiteto, desenho do K-234 atualizado) e E1.370 (arquiteto, desenho de K-567, K-568 e K-569), em duas worktrees novas (vagas do K-530, K-548 e K-549 F0 na develop).
