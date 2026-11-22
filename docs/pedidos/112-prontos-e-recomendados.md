@@ -215,6 +215,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.157 (tech-lead): review do lote L4 (K-137, K-301, K-331, K-125).
 - E1.158 (software-architect): lote L5 de conciliações, K-127, K-207, K-087, K-074 e K-182.
 - E1.159 (software-architect): K-511, citações de linha e o UPDATE do projetor no fato_vinculo nos planos.
+- E1.160 (software-architect): K-522, outras citações de calendario.ts nos planos do K-511.
+- E1.161 (tech-lead): review do K-511 e do K-522.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -810,3 +812,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:49: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-18.md e976e25b322d425ca1ea05813637b5b1a3da1cfe4d00e269a43482be1cf6c75b
 - 2026-11-21 21:49: E1.159 (K-511, arquiteto) lançada na worktree k511-citacoes2 (base 980d2fdf); brief software-architect-18 selado e976e25b.
 - 2026-11-21 21:51: E1.159 (K-511) feita sem commit: msUteisRapido citada pelo nome (calendario.ts:293-317 e :307-310) nos planos 110-k174 e 112-k174; o UPDATE do projetor (projetor.ts:356-361) descrito com as quatro colunas no plano 110 linha 157. O arquiteto não tinha Bash: forge-check docs e test -e rodados por mim (existe); docs:check e prettier no commit (fila1374). Fora do escopo vira K-522 (outras citações velhas) e K-523 (comentário da migração 0046).
+- 2026-11-21 21:52: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-19.md c8a01b39196615a5c7d9c4824fa9cfcaae544c85e72fac2c430bc4cbca293ceb
+- 2026-11-21 21:52: K-511 commitado 9b0cc38d (docs:check rc 0, prettier sem mudança, push). E1.160 (K-522) lançada na mesma worktree, corte por arquivo; brief software-architect-19.
