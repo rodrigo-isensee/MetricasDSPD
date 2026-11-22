@@ -949,3 +949,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 23:30: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-81.md 687040dac803d27ebfc76266765fd1f8093a94715283057aa4acae637d514603
 - 2026-11-21 23:30: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-52.md d808420695e1f9041ac7fd552808d8b57eda4530b7959955652663d5ef489968
 - 2026-11-21 23:31: Volta do lote do front commitada e5df110d (outro repositório); revalidações E1.194 (review) e E1.195 (QA) lançadas. K-460 com prettier (f9c56671); itens do lote do back rodam um a um.
+- 2026-11-21 23:31: K-538 na develop do back (MR !151, develop 515889fe). E1.193 (qa-engineer): revalidação 2 do QA do K-534 aprovada; varredura 8/8, mutantes acusados; A1 recomendado (regex STUB casa até o import) vira K-540. K-535 commitado 842b23c2; review e QA a seguir.
