@@ -283,6 +283,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.225 (agile-coach): retrospectiva parcial da madrugada de 22/11.
 - E1.226 (node-backend): K-513, semSistemaAC para acelerato/comum.ts.
 - E1.227 (tech-lead): review do K-546.
+- E1.228 (ux-designer): revisão de UX do K-537.
+- E1.229 (tech-lead): review do K-537.
+- E1.230 (qa-engineer): QA do K-537.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1080,3 +1083,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:01: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-90.md 8eec19ac1281d86a8f9cd64358502f34a572d34730ffef1243dfbf9fe4536c50
 - 2026-11-22 02:05: E1.227 (tech-lead): review do plano do K-546 aprovado, head 01ff39e4; provas conferidas; regras invioláveis respeitadas; D-1 se sustenta; P1 a P3 bem postas. A1 a A3 recomendados e a implementação viram K-549 (espera as respostas do dono). Merge pedido (fila1467).
 - 2026-11-22 02:06: K-534 na develop do back (MR !157, develop 16b71953). Portões do K-530 lançados na janela.
+- 2026-11-21 02:06: portões lançados: E1.228 K-537; E1.229 K-537; E1.230 K-537.
+- 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-19.md 07a13bca6a41467db5ebb03c5cfd7d99fc6079fe37187fca95949542cdac9360
+- 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-91.md e7723fe4d0ad21dac636106b4d0462ed06d60619ea598605e2ee3a1c881f0cf2
+- 2026-11-22 02:07: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-57.md 1e5fc1cc4b9d0bbf5b11234d64036497753eccc878d6a62891352dbdb0568baa
+- 2026-11-22 02:07: K-537 enviado 3ac327a9 (outro repositório); portões selados: E1.228 UX (lançada já), E1.229 review e E1.230 QA (lançados depois dos portões do K-530, para não somar carga).
