@@ -263,6 +263,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.205 (react-frontend): K-133, CLS em /tatico: reproduzir e corrigir, ou fechar com a prova.
 - E1.206 (tech-lead): review do K-444.
 - E1.207 (qa-engineer): QA do K-444.
+- E1.208 (react-frontend): K-537, selo Atualizando na linha do título sem salto do cabeçalho (especificação do K-536).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -995,3 +996,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:13: K-444 commitado e031c2bd (outro repositório), classe N; portões E1.206 (review) e E1.207 (QA) lançados.
 - 2026-11-21 00:16: E1.204 (K-338): o react-frontend achou o K-338 já entregue no front (9469af3, PR #439, com testes D1, D2, D3); cartão fechado com a prova, sem mudança. ERRO-JARVIS: a triagem marcou o cartão como destravado sem conferir o front; abri a delegação sem procurar o código. Worktree front-k338 a remover.
 - 2026-11-21 00:17: Lote do front K-516/K-458/K-518 na develop do front (MR !97, develop 5ad11aae): pronto e e2e verdes. Libera K-537 e K-539. Lote do back do K-534 começou.
+- 2026-11-22 00:18: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-32.md 9b863f1edae2d819e3e502dd6e59699a37b55de54ecd48209fb849623d302941
+- 2026-11-21 00:18: E1.205 (K-133): medida inconclusiva pela carga (5,7 a 10,9): 10 de 12 cargas com CLS 0,030, duas com 0,057, nenhuma no 0,073 a 0,100 do bug; a variante com API não roda no front. Medida repetida pelo assistente numa janela quieta (fila1433) antes de decidir. E1.208 (K-537) selado, brief react-frontend-32.
