@@ -1290,3 +1290,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:14: K-533 F11 commitada fbbdfb79 (outro repositório, 3 arquivos, local; fila1512). A reinstalação do checkout principal do front ficou para depois (há processo rodando nele). K-565 aberto (E1.283, react-frontend, worktree k565-filtro-pendente); o front tem o mesmo buscaPendente.ts.
 - 2026-11-22 05:14: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-39.md e735fb299b3edfcd21ac07685b9aa39a60dae08de3c7518d211b4ed3f24797ca
 - 2026-11-22 05:14: K-418 commitado 39fc7ca4 sobre o K-492 efb699a8 (local; fila1513).
+- 2026-11-22 05:15: reinstalação offline do checkout principal do front rc 0, mas web/node_modules segue com contratos 0.1.0 (fila1512); não afeta o lote (worktree própria com o lockfile). Os agentes do front devem linkar para uma worktree do front com a 0.5.0 (ex.: front-k543), não para o principal.
