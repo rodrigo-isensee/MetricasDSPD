@@ -575,6 +575,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.505 (tech-lead): revalidação do review do K-574.
 - E1.506 (software-architect): K-576, o web/ do repositório do back (web/src/styles/tokens.
 - E1.507 (software-architect): K-577, escreva a ADR nova (próximo número livre em docs/architecture/adr/, confira na worktree; a última na develop é a 0037) que congela o web/, o e2e/ e o docker/web do repositório do back e define a retirada, a partir da sua análise E1.
+- E1.508 (node-backend): K-563, a E1.
+- E1.509 (tech-lead): review do K-563 no servidor.
+- E1.510 (qa-engineer): QA do K-563 no servidor.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2096,3 +2099,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:18: E1.506 (arquiteto, K-576) feita, só leitura. DECISÃO DO TIME: o web/ do back não é alinhado ao front (ADR 0034 item 1: a interface é o repositório do front); fica congelado, sem mudança de UX, e é retirado depois pelo cartão K-577, com ADR nova, na ordem paridade, testes de pacote, homologação com a imagem do front, e2e *-api no front, e por fim a retirada. Não é pergunta ao dono: a ordem mantém a G3 da ADR 0030 e o A1 da ADR 0003; só antecipar a retirada do e2e/ afrouxaria, e ninguém propõe isso. Melhoria vista: o arquiteto e o UX não têm Bash e o brief pede provas cmd; vai à fábrica.
 - 2026-11-22 11:18: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-46.md 7d20d25a35556d2e821783293dbd88f5aa74ab611a30683fc712b4f93cdaa2a8
 - 2026-11-22 11:18: E1.507 (arquiteto, K-577, ADR da retirada do web/ do back) aberta na worktree k577-adr (develop d0023143).
+- 2026-11-22 11:20: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-65.md 0bfa05fb198cfa1306a3b33c1186634e63965658d02114f51ace152e77c0e09c
+- 2026-11-22 11:20: entrega conferida a7a53045ead7d7fad1513a2e64b18cb2ca95f17d
+- 2026-11-22 11:20: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-178.md d5a391bbf97c8f36aca12482d7c1717fcedb471e5d2e368fc55c7ae955ea9f90
+- 2026-11-22 11:20: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-123.md cfa970c03797d2aecfb298871de7cde2fa058f26cf398f9c2fb652a4ab376f4a
+- 2026-11-22 11:21: K-563 commitado (a7a53045, fila1637); a conferência acusou o fragmento de changelog fora do escopo, declarado pela E1.508 e conferido pelo Jarvis, só leitura (descreve só o semSistema do O17); entrega cumpriu; classe N; portões E1.509 review e E1.510 QA lançados.
