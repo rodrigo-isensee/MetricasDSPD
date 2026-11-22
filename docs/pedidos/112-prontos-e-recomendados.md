@@ -271,6 +271,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.213 (node-backend): K-530, F5 da integração BusinessMap: varredura semanal de presença e ctl_reconciliacao.
 - E1.214 (tech-lead): review do K-532.
 - E1.215 (software-architect): K-546, plano do O26 com dado real a partir de 01/02/2027.
+- E1.216 (tech-lead): K-545, o B8 do O22 atualizado com a develop e os conflitos resolvidos.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1035,3 +1036,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 00:57: Quadro: K-529 (spike do Acelerato, precisa de acesso à API e da P-112-L5-1) e K-531 (webhook, espera a liberação do dono) passam a Bloqueado com a ação do dono. Time no teto de 12 frentes.
 - 2026-11-21 01:03: E1.215 (K-546) feita sem commit: plano do O26 em docs/architecture/112-k546-o26-plano.md; fonte é o histórico por coleta em dim_card_versao.responsaveis desde 09/11 (a coleta por revisão está fechada pela R6-2 do ADR 0020), coluna dim_card.passagens sem pessoa, passo projetarPassagens; fatias T0 a H; virada por data em contratos. Três perguntas ao dono com recomendação (P1 contagem por coleta: a; P2 desde o compromisso; P3 entregas antes de 09/11 em sem dado: a), pendentes; não bloqueiam até dezembro. Commit pedido (fila1453); depois o review.
 - 2026-11-21 01:04: K-535 na develop do back (MR !154, develop e564929c). Lote do front do K-444 começou.
+- 2026-11-22 01:08: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-87.md 4d77b07e46751c556d22628b11a6c1111389816e9f80f6e8af4ed9937c5ed844
+- 2026-11-21 01:08: E1.216 (K-545, tech-lead) lançada na worktree o22-b7c (branch feature/105-o22-b7c-b8, ponta f4bf03ac): merge da develop e conflitos.
