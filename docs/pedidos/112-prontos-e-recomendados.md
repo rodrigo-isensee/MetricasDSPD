@@ -558,6 +558,7 @@ DECISÃO DO DONO (2026-11-22 09:15): P-K568-2 (30b): o Apontamento não tira as 
 PERGUNTA AO DONO (2026-11-22 09:15): "PERGUNTA AO DONO (P-K234-1, campo que já estava no mapa e passa a alimentar outra coluna): 31a) [recomendada] [reversível] relê os cards antigos, porque para a coluna nova é um campo novo; 31b) [reversível] não relê, e os cards antigos ficam com o valor na coluna antiga até serem modificados; 31c) decidam vocês (segue 31a)."
 DECISÃO DO DONO (2026-11-22 09:16): P-K234-1 (31a): campo que já estava no mapa e passa a alimentar outra coluna relê os cards antigos, só com GET, como campo novo para a coluna nova; vale no L3 e no L4 do K-234 → "A" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 09:17): C0 na homologação: o dono roda a conferência no ambiente dele, mais tarde, com o roteiro docs/qa/112-corte-c0-roteiro.md e só leitura; a carga do passado (C1) segue esperando o resultado → "Eu rodo mais tarde" · atributos: confere=seguro; forge=0.47.14
+ORDEM DO DONO (2026-11-22 09:18): relançar os cinco trabalhos parados com os mesmos briefs selados: volta do K-569 continuando das edições feitas, revalidações do K-234 L2 e do K548-1 → "Pode retomar" · cartão: E1.433
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
