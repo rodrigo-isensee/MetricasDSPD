@@ -2152,3 +2152,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:38: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-127.md 3e4c541bca79288048472395d8d7dd6be7a7255cbba0a7330dad7aba64d9e15c
 - 2026-11-22 11:38: K-576 commitado (5ebe7e53, f1651); entrega conferida; portões E1.522 review e E1.523 QA lançados.
 - 2026-11-22 11:40: E1.523 (QA do K-576) aprovada em 5ebe7e53: os cinco arquivos alinhados; isenção do link testável; A1 (dashboard-metricas e sustentacao-no-operacional ainda por largura), A2 (o que vale sem toque no link em frase) e A3 (preferencias-metricas/02-definicao.md:22) recomendados viram cartão. Falta o review E1.522. Carga chegou a 8,54.
+- 2026-11-22 11:40: E1.522 (review do K-576) aprovada em 5ebe7e53: resolve o A2 do review do K-574; A1 a A3 recomendados. K-576 verde; pareceres, MR e lote de docs pedidos (fila1652). Recomendados do review e do QA no cartão K-582.
