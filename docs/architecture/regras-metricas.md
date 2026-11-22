@@ -161,6 +161,7 @@ Um único arquivo `regras.property.test.ts` itera a matriz; cada propriedade dec
 | 4   | Fronteira de amostra: n = 19 na classe → partes de `minimoSobre` ausentes (status insuficiente, "k de n"); n = 20 → publicadas                                                                                    | `minimo = 20`                              | `minimo = 0` (O1, BLOQUEADOS, O7, T9, E3, S3); VISAO_GERAL             |
 | 5   | Embaralhar a entrada (cards, transições, bugs/falhas, chamados) não muda a saída nem a ordem                                                                                                                      | todas                                      | nenhuma                                                                |
 | 6   | Nenhuma chave por pessoa: varredura recursiva do resultado não encontra chave nem valor de categoria `pessoa`, `responsavel`, `assignee`, `usuario`, `autor`, `criador`; `equipe` só aparece como filtro aplicado | todas                                      | nenhuma                                                                |
+| 7   | Corte geral (ADR 0037): o item cujo evento contado (âncora da seção "Corte geral de dados") cai em 31/12/2024 23:59 de Brasília não muda o resultado; em 01/01/2025 00:00 de Brasília (03:00 UTC), entra. Vale para cada fonte em separado | todas                                      | VISAO_GERAL testa só que cada bloco é idêntico ao da métrica de origem. Retratos de hoje (O1, O2, BLOQUEADOS, O10, T9, E9) e a parte retrato de T7, O11, O22 e O24: o evento é o estado no instante do retrato, e a fronteira de 31/12/2024 não se constrói; o teste afirma que o item aberto no retrato, criado em 31/12/2024 23:59 de Brasília, entra com a idade inteira. A C4 confere a lista contra o código; id que não for retrato sai dela (exceção órfã falha). Métricas do Acelerato contadas pelo encerramento ou pela saída de etapa: a âncora espera a P7 (ADR 0037, r5) |
 
 Meta-testes (bloqueiam o `npm run pronto`):
 
@@ -182,3 +183,41 @@ O11 mede o intervalo Requested -> In Progress sem criar sexto papel de coluna. "
 - Cálculo em `businessmap/o2.ts`, sobre `semMoverHaDiasUteis` (mudança de coluna; tempo apontado nunca). Parado = acima de `LIMITE_PARADO_DIAS_UTEIS` (5 dias úteis, constante única em `core/criterios`).
 - Versão de critério v1: `VERSAO_CRITERIO_PARADOS_V1` (`criterio-2026-10-14-parados-v1`, `afeta: ['O2']`), na lista `VERSOES_DA_BIBLIOTECA` (`core/criterios`), que `marcacoesNoPeriodo` soma às da base sem repetir id; o mock e a base não mudam. Mudar o limite = mudar a constante e registrar nova versão no mesmo commit.
 - Publicação: "k de n" sempre; percentual só com n >= 20 (WIP atual). Quebra por etapa igual à do O2.
+
+## Corte geral de dados: 01/01/2025 (ADR 0037, pedido 112)
+
+O corte vale para todas as métricas, cartões, o Apontamento e a PV1. A data foi decidida pelo dono em B (06:04) e trocada às 06:15. O detalhe e as razões estão na ADR 0037.
+
+- **Constante única:** `INICIO_DOS_DADOS = '2025-01-01'` em `packages/metricas/src/core/criterios.ts`, dia civil de Brasília. O instante (`2025-01-01T03:00:00Z`) sai de uma função derivada da constante, nunca de um segundo literal. O servidor (inclusive a reconciliação do K-569) importa de `@metricas-dspd/metricas/core`.
+- **Filtro de leitura na biblioteca.** Nada é apagado nem deixa de ser coletado. BusinessMap e Acelerato aplicam o corte cada um nos próprios itens.
+- **Âncora (8a): a data do evento que a métrica conta.**
+
+  | Evento | Quando o item entra |
+  | --- | --- |
+  | entrega (tempo e vazão) | entregue a partir de 01/01/2025, com o tempo inteiro, mesmo criado antes |
+  | criação (chegada; T11, T12) | criado a partir de 01/01/2025 |
+  | abertura (chamados do Acelerato: S3, S5, S8) | aberto a partir de 01/01/2025 |
+  | encerramento ou saída de etapa no Acelerato (S1, S2, S4, S6, S7, S9, S10, S11, S12, O17, EI e tendência da sustentação) | pendente da P7 (abertura ou evento contado); não se implementa antes da resposta |
+  | estado de hoje (retratos, exceção nominal da propriedade 7) | o item aberto hoje entra com a idade inteira |
+  | registro de worklog (Apontamento) e resposta (PV1) | registro ou resposta a partir de 01/01/2025 |
+
+  Se uma métrica tiver dois eventos possíveis, o caso vai ao dono antes da implementação. Não se resolve por inferência. É o caso das métricas do Acelerato contadas pelo encerramento (P7 em `112-corte-2026.md`, seção 9).
+- **Janela (9A):** a estatística não sai quando a janela de 12 semanas não cabe inteira a partir de 01/01/2025, ou seja, com data de referência anterior a 25/03/2025. Vale para percentis, taxas, medianas, Monte Carlo e a comparação semestral do O3. O estado é "insuficiente", com o motivo do corte.
+- **Contagens e séries** que cruzam o corte levam a marca "dados desde 01/01/2025", no molde de `historicoDesde`.
+- **Períodos:** `12m`, personalizado e data de referência começam no máximo em 01/01/2025.
+- **Carga do passado pendente (14a):** qualquer estatística cuja janela cruze o menor `inicio_carga` com sucesso da fonte dela sai "insuficiente", com o motivo "carga do passado pendente". Hoje só a comparação anual do E1 cruza.
+- **E1:** sem comparação anual para data de referência anterior a 25/03/2026.
+- **T11 (13a):** 11/2024 e 12/2024 aparecem como "sem dado", com `historicoCurto` até 31/12/2026.
+- **Inícios próprios (14a):** cada dado vale a partir do maior entre o corte e o início dele.
+
+  | Dado | Início |
+  | --- | --- |
+  | bloqueios | 01/11/2026 |
+  | responsáveis do O26 | 09/11/2026 |
+  | campo 51 do O12 | 16/11/2026 |
+  | toque do O22 | o dele |
+  | versões do card | primeira coleta de cada card |
+
+- **Versão de critério e calibração (15a):** uma versão T2.6, datada da implantação. `afeta` = E1, T11 e TENDENCIA_FLUXO; o Apontamento recebe a marcação pela lista `criterios` do próprio contrato. As outras métricas não calibram e ganham só a marca quando o período cruza o corte. Mudar `INICIO_DOS_DADOS` exige uma versão nova no mesmo commit.
+- **Reconciliação (7a):** conta arquivados e descartados a partir do corte. O corte é aplicado no processo, com o instante de 03:00 UTC da função derivada, nos dois lados: o recorte da leitura da API e a contagem na base. A varredura lê a API sem filtro de data, porque a lista inteira decide quem foi excluído.
+- **Propriedade 7** (seção 3): fronteira do corte por métrica e por fonte.
