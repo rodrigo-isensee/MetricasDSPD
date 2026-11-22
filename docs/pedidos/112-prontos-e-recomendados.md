@@ -422,6 +422,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.351 (devops-engineer): rodada C0 do corte, na homologação.
 - E1.352 (devops-engineer): rodada C0 do corte, na homologação, pelo psql da imagem docker.
 - E1.353 (tech-lead): K-235, o autor não pôde importar referencia dentro do módulo acelerato (ADR 0013 §9, teste estático e lint), então as entradas de critério chegam por DepsColeta.
+- E1.354 (tech-lead): review do Lote 3 do K-235.
+- E1.355 (qa-engineer): QA do Lote 3 do K-235.
+- E1.356 (security-engineer): segurança do Lote 3 do K-235.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1574,3 +1577,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:24: E1.348 (node-backend, K-235 Lote 3) feito, sem commit: entrada 073:E10-linha-de-base-d1a (S5, decisão 26a) com codigo, hashesDoCodigo e exigirVersaoDoCodigo em controle.ts, conferência no coletor; 122 linhas em 8 arquivos; 96 testes do módulo passando com 2 workers; sem mutante. Desvio: o acelerato não pode importar referencia (ADR 0013 §9), então as entradas chegam por DepsColeta.criteriosDoCodigo, fiado em server/src/entradas/coleta.ts, fora do escopo do brief; a escolha (injeção ou liberar o coletor no teste estático) vai ao tech-lead. Texto sugerido para o roteiro de deploy guardado. Commit pedido ao assistente (fila1560).
 - 2026-11-22 07:26: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-134.md bd58916accc2caa0bb99db960c7797397c0e5b7b15fd982780103d50d3b87955
 - 2026-11-22 07:26: K-235 Lote 3 commitado e enviado (8e1dfb1e; o push falhou duas vezes por instalação parcial na worktree, resolvida com pnpm install --offline). E1.353 (tech-lead) decide o desvio da fiação em server/src/entradas/coleta.ts; depois, conferência da entrega e os portões da classe.
+- 2026-11-22 07:27: entrega conferida 8e1dfb1eadf13bb0e50bba248800effb28078ab8
+- 2026-11-22 07:28: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-135.md 1a6f70b708da402ed6e0012415cd8a48a0fcc8dd482ab82e0c61e5364d0387d2
+- 2026-11-22 07:28: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-87.md ac6aa8134c47ee6abab370a8489de59e69fcef4fb3567a1560fb929f8e45589e
+- 2026-11-22 07:28: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-26.md 74ad914f5edd4dd834fa0543298736c9984fede267f58a32699aae9ac5e447d7
+- 2026-11-22 07:28: E1.353 (tech-lead) decidiu (a): a injeção por DepsColeta fica, sem mudança (o teste estático K-308 guarda a fronteira do coletor; evita ciclo referencia-acelerato; falha segura confirmada, 35/35). Entrega do K-235 Lote 3 conferida em 8e1dfb1e; classe N, mais segurança pelo gatilho. Portões no mesmo head: E1.354 review (com a linha do roteiro de deploy), E1.355 QA, E1.356 segurança.
