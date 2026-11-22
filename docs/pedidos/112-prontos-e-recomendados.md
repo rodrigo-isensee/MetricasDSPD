@@ -205,6 +205,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.147 (tech-lead): review do K-508.
 - E1.148 (qa-engineer): QA do K-508.
 - E1.149 (ux-designer): revisão de UX do K-508.
+- E1.150 (agile-coach): triagem do backlog inteiro para a meta do dono de zerar até segunda 09:00.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -223,6 +224,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
 DECISÃO DO DONO (2026-11-21 19:46): Teto de frentes abertas: mantém 12 branches com trabalho aberto (H6); a fila esvazia em lotes de até 3 e cada merge libera uma branch nova → "A" · atributos: confere=seguro; forge=0.47.12
 DECISÃO DO DONO (2026-11-21 19:50): K-472: o test:trava (trava de suíte, reuso do servidor do e2e, conferência do changelog) passa a rodar na CI num job leve de menos de um minuto; devops faz quando o teto de branches liberar vaga → "A" · atributos: confere=seguro; forge=0.47.12
+ORDEM DO DONO (2026-11-21 21:09): meta do dono (/goal), 21/11 21:09 → "zerar o backlog até segunda às 09 da manhã"
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -766,3 +768,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 20:59: E1.147 review do K-508 aprovado em 9c8bd3b4 (só a frase; nenhum texto técnico na tela; mutante morto em cópia com canário; 88 verdes); A1 recomendado (fonte falsa repetida em sem-dado-real.test.tsx) vai ao K-515 junto do A1 da UX. Aguarda o QA E1.148.
 - 2026-11-21 21:03: E1.148 QA do K-508 aprovado em 9c8bd3b4 (88 vitest; e2e shell, estados e intensivo-sistemico 88 verdes; três mutantes mortos em cópia com canário). Três portões verdes; lote pedido (fila1356). Recomendados do review, da UX e do QA somados ao K-515 (teste do CA-2 na página inteira, auxiliar da fonte falsa, motivo cru em mais lugares).
 - 2026-11-21 21:08: Pareceres do K-508 (f8176fd3, sem o de UX, que está sem frontmatter) e do K-507/K-509 (efd0ba4e) no origin, na fila do back. tmpfs com 1,3 GB livres (86% usado): a cópia de mutante /tmp/claude-1000/mut (1,1 GB) será apagada (fila1357). Lição: as cópias de mutante com node_modules enchem o tmpfs; o brief passa a mandar apagar a cópia no fim e o QA cuida disso.
+- 2026-11-21 21:09: meta nova do dono: zerar o backlog até segunda 23/11 às 09:00. E1.150 ao agile-coach: triagem de todos os cartões abertos em feito pelo time, depende do dono ou do DevOps, ou obsoleto, com ordem e lotes por arquivo dentro do teto de 12.
+- 2026-11-21 21:09: brief selado docs/briefs/112-prontos-e-recomendados-agile-coach-4.md d687839da709c18ffdfe8c6d57363a20d54d683cd4083205514f28c619ea3851
