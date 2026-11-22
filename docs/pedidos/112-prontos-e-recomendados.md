@@ -230,6 +230,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.175 (tech-lead): review do K-528.
 - E1.176 (devops-engineer): K-534, scripts/test-pg.sh deixa de ler o .env.
 - E1.177 (tech-lead): review do K-536.
+- E1.178 (tech-lead): review do K-534.
+- E1.179 (qa-engineer): QA do K-534.
+- E1.180 (security-engineer): revisão de segurança do K-534.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -877,3 +880,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:53: portões lançados: E1.177 K-536.
 - 2026-11-21 22:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-75.md 60c2a5a0b95cc3f0f271c46fac355276bab06bbd0e64aaec7b3dccf0c9874897
 - 2026-11-21 22:54: E1.176 (K-534, devops-engineer) feita sem commit: test-pg.sh sem carga do .env, senhas de teste fixas, docker compose por --env-file /dev/null (prova com .env falso: 3 valores lidos sem a flag, 0 com ela); praticas.md descreve o script novo. Commit pedido (fila1405); depois review, QA e segurança. E1.177 (review do K-536) lançada; o K-536 ficou fora do lote de documentação até o review.
+- 2026-11-21 22:55: portões lançados: E1.178 K-534; E1.179 K-534; E1.180 K-534.
+- 2026-11-21 22:56: K-534 commitado eac9aced (classe C, sensível: scripts/test-pg.sh): portões review, QA e segurança (E1.178 a E1.180) esperam o push, que sai depois do lote do K-508.
