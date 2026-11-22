@@ -261,6 +261,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.203 (react-frontend): K-444, links sozinhos com 44 px no toque e marcador dos links em frase (F9 do K-074).
 - E1.204 (react-frontend): K-338, foco da folha de filtros do celular na tentativa de novo.
 - E1.205 (react-frontend): K-133, CLS em /tatico: reproduzir e corrigir, ou fechar com a prova.
+- E1.206 (tech-lead): review do K-444.
+- E1.207 (qa-engineer): QA do K-444.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -987,3 +989,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 00:09: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-31.md f5db5aad8866e53cd8dc2cd3ce2564b8efc5b32959eb66c8092916fb85226587
 - 2026-11-21 00:10: Briefs selados E1.204 (K-338, react-frontend-30) e E1.205 (K-133, react-frontend-31); lançados quando as worktrees existirem (fila1428).
 - 2026-11-21 00:11: E1.203 (K-444, react-frontend) feita sem commit: alvo ou inline-flex nos links sozinhos (Rodape, AvisoCriterio, Erros, Legendas, CartaoT1, CartaoT4, BlocoSustentacao, AvisoRegistroIncompleto; os já com alvo ficaram, com teste), e o link Preferências da VisaoGeralPage:321; data-link-em-frase em BotaoMetricas, DialogoExportar, LinkO15 e Ancora da Ajuda; 537 testes das pastas; e2e novo mob-links-toque-k444 (12 com o de fundamentos); 14 mutantes mortos. Commit pedido (fila1429).
+- 2026-11-21 00:13: portões lançados: E1.206 K-444; E1.207 K-444.
+- 2026-11-22 00:13: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-84.md 853f30cfcb3efa8f284d4cd0716bc4e801f3e3ac9f6829fcfdaf4140c276ba8a
+- 2026-11-22 00:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-55.md 56dabc26868aa22a2a95e23603f7f2fb55a6da0161c240dcc555a7fb05d9cb6f
+- 2026-11-21 00:13: K-444 commitado e031c2bd (outro repositório), classe N; portões E1.206 (review) e E1.207 (QA) lançados.
