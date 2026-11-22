@@ -580,6 +580,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.510 (qa-engineer): QA do K-563 no servidor.
 - E1.511 (tech-lead): review da ADR 0038 (K-577).
 - E1.512 (qa-engineer): QA da ADR 0038 (K-577).
+- E1.513 (node-backend): K-563, check.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2113,3 +2114,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:23: ADR 0038 commitada (3eb6c994, f1642); entrega conferida; portões E1.511 review e E1.512 QA lançados.
 - 2026-11-22 11:23: E1.510 (QA do K-563) aprovada em a7a53045: 16 testes, rota do O17 com 2, openapi igual ao versionado; 8 de 8 mutantes mortos; o GET do O17 devolve semSistema (provado numa cópia); A1 recomendado (o teste de rota em server/tests/metricas.test.ts:281 não afirma o campo) vira cartão depois do merge. Falta o review E1.509.
 - 2026-11-22 11:24: E1.509 (review do K-563) aprovada em a7a53045, sem achados: contrato e cálculo batem com a 32a; mudança do teste antigo do S12 legítima; 3 mutantes mortos. K-563 (servidor) verde; pareceres, MR e lote pedidos (fila1643). Decisão do tech-lead: versão 0.7.0 dos pacotes num cartão à parte (K-578) depois do merge; a homolog não depende dela (schema não estrito). Cartões novos: K-578 (versão), K-579 (tela do O17, depois do K-578), K-580 (A1 do QA).
+- 2026-11-22 11:25: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-66.md 3c44d527a4f2e37bef379903a92a22eb43e97bbb9e254de88637e6147d410251
+- 2026-11-22 11:25: K-563: o docs:check do commit dos pareceres falhou (docs/contratos/metricas/O17.md e fotografia resultados/O17 sem o semSistema; fila1643); volta E1.513 ao node-backend (docs:gerar e docs:fotografar). Melhoria vista (Jarvis): o brief de mudança de contrato deve pedir docs:gerar, docs:fotografar e docs:check ao autor.
