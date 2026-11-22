@@ -83,18 +83,19 @@ function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
 function MarcadoresOcultas() {
   const { marcadoresOcultas, definirMarcadoresOcultas } = usePreferencias()
   const opcoes = [
-    { valor: 'mostrar', rotulo: 'Mostrar' },
-    { valor: 'esconder', rotulo: 'Esconder' },
+    { valor: 'mostrar', rotulo: 'Mostrar marcadores', padrao: true },
+    { valor: 'esconder', rotulo: 'Esconder marcadores', padrao: false },
   ] as const
   return (
     <fieldset
       className="m-0 min-w-0 rounded-lg border border-borda bg-superficie p-4"
       data-testid="opcao-marcadores-ocultas"
     >
-      <legend className="px-1 text-lg font-bold">Marcadores de métricas ocultas</legend>
+      <legend className="px-1 text-base font-bold">Marcadores de métricas ocultas</legend>
       <p id="marcadores-ocultas-ajuda" className="text-sm text-texto-2">
-        Com "Esconder", o lugar de uma métrica oculta fica vazio nos painéis. A linha no topo do
-        painel continua dizendo quantas estão ocultas e deixa mostrá-las de novo.
+        Com "Esconder marcadores", uma métrica oculta não deixa marca no painel e as outras ocupam o
+        lugar dela. A linha no topo do painel continua dizendo quantas estão ocultas e deixa
+        mostrá-las de novo.
       </p>
       <div className="mt-2 flex flex-wrap gap-4">
         {opcoes.map((o) => (
@@ -108,7 +109,7 @@ function MarcadoresOcultas() {
               checked={marcadoresOcultas === o.valor}
               onChange={() => definirMarcadoresOcultas(o.valor)}
             />
-            {o.rotulo}
+            {o.padrao ? `${o.rotulo} (padrão)` : o.rotulo}
           </label>
         ))}
       </div>
@@ -123,7 +124,7 @@ function RestaurarPadrao({
   ocultos: readonly string[]
   gatilho: RefObject<HTMLButtonElement | null>
 }) {
-  const { restaurarPadrao } = usePreferencias()
+  const { restaurarPadrao, marcadoresOcultas } = usePreferencias()
   const [aberto, setAberto] = useState(false)
   return (
     <Dialog.Root open={aberto} onOpenChange={setAberto}>
@@ -155,6 +156,8 @@ function RestaurarPadrao({
             {ocultos.join(', ')}) {ocultos.length === 1 ? 'volta' : 'voltam'} a aparecer em todos os
             painéis e a seção "Mais métricas deste painel" volta a abrir. Você pode desfazer logo
             depois, sem prazo, pelo botão que aparece nesta tela.
+            {marcadoresOcultas === 'esconder' &&
+              ' Os marcadores das métricas ocultas também voltam a ser mostrados.'}
           </Dialog.Description>
           <div className="mt-4 flex justify-end gap-2">
             <Dialog.Close asChild>
@@ -226,10 +229,11 @@ export default function PreferenciasPage() {
         </div>
       ) : (
         <>
+          {/* Antes dos grupos: numa página longa (um grupo por painel) o item ficava no fim, difícil de achar (UX A1 do K-445). */}
+          <MarcadoresOcultas />
           {ORDEM_NA_TELA.map((p) => (
             <GrupoPainel key={p} painel={p} />
           ))}
-          <MarcadoresOcultas />
           <div className="flex flex-wrap items-center gap-3">
             <RestaurarPadrao ocultos={codigosOcultos} gatilho={gatilho} />
             {codigosOcultos.length === 0 && (

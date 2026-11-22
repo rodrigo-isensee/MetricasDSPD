@@ -151,6 +151,33 @@ test.describe('fluxos', () => {
     expect(perfil.paineis?.operacional?.ocultar ?? []).toEqual([])
   })
 
+  test('PREF-17 (K-516) teclado: Tab chega ao "Mostrar métricas da seção", Enter devolve os cartões e o foco vai ao título do primeiro', async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      ([chave]) =>
+        localStorage.setItem(
+          chave as string,
+          JSON.stringify({
+            versao: 1,
+            paineis: { operacional: { ocultar: ['o10', 'o7'] } },
+            atualizadoEm: '2026-10-10T00:00:00.000Z',
+          }),
+        ),
+      [CHAVE],
+    )
+    await page.goto('/operacional?cadencia=semanal')
+    const botao = page.getByRole('button', { name: 'Mostrar métricas da seção' })
+    await expect(botao).toBeVisible()
+    // Só o teclado, a partir do título da seção (o h2 aceita foco programático): um Tab alcança o botão da seção vazia.
+    await page.getByRole('region', { name: 'Backlog' }).getByRole('heading', { level: 2 }).focus()
+    await page.keyboard.press('Tab')
+    await expect(botao).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('secao-oculta')).toHaveCount(0)
+    await expect(page.getByTestId('metrica-O10').getByRole('heading', { level: 3 })).toBeFocused()
+  })
+
   test('PREF-12 "Copiar link" leva só os filtros, nunca a seleção de métricas', async ({
     page,
     context,
@@ -234,23 +261,55 @@ test.describe('fluxos', () => {
     await expect(page.getByTestId('marcador-oculta-O3')).toBeVisible()
 
     await page.goto('/preferencias')
-    await expect(page.getByRole('radio', { name: 'Mostrar' })).toBeChecked()
-    await page.getByRole('radio', { name: 'Esconder' }).click()
+    await expect(page.getByRole('radio', { name: 'Mostrar marcadores (padrão)' })).toBeChecked()
+    await page.getByRole('radio', { name: 'Esconder marcadores' }).click()
     await expect(page.getByText('Salvo neste navegador')).toBeVisible()
 
     await page.goto('/operacional?cadencia=semanal')
-    await expect(page.getByTestId('faixa-ocultas')).toContainText('1 métrica oculta: O3')
+    await expect(page.getByTestId('faixa-ocultas')).toContainText(
+      '1 métrica oculta: Tempo de ciclo (O3)',
+    )
     await expect(page.getByTestId('marcador-oculta-O3')).toHaveCount(0)
     await expect(page.getByTestId('metrica-O3')).toHaveCount(0)
 
     // Persistência: depois de recarregar, a escolha e a contagem continuam.
     await page.reload()
-    await expect(page.getByTestId('faixa-ocultas')).toContainText('1 métrica oculta: O3')
+    await expect(page.getByTestId('faixa-ocultas')).toContainText(
+      '1 métrica oculta: Tempo de ciclo (O3)',
+    )
     await expect(page.getByTestId('marcador-oculta-O3')).toHaveCount(0)
 
     await page.goto('/preferencias')
-    await page.getByRole('radio', { name: 'Mostrar' }).click()
+    await page.getByRole('radio', { name: 'Mostrar marcadores (padrão)' }).click()
     await page.goto('/operacional?cadencia=semanal')
     await expect(page.getByTestId('marcador-oculta-O3')).toBeVisible()
+  })
+})
+
+test.describe('toque emulado (K-516)', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
+
+  test('PREF-18 com ponteiro grosseiro, "Mostrar métricas da seção" mede ao menos 44 x 44 px', async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      ([chave]) =>
+        localStorage.setItem(
+          chave as string,
+          JSON.stringify({
+            versao: 1,
+            paineis: { operacional: { ocultar: ['o10', 'o7'] } },
+            atualizadoEm: '2026-10-10T00:00:00.000Z',
+          }),
+        ),
+      [CHAVE],
+    )
+    await page.goto('/operacional?cadencia=semanal')
+    expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(true)
+    const caixa = await page
+      .getByRole('button', { name: 'Mostrar métricas da seção' })
+      .boundingBox()
+    expect(caixa?.width).toBeGreaterThanOrEqual(44)
+    expect(caixa?.height).toBeGreaterThanOrEqual(44)
   })
 })

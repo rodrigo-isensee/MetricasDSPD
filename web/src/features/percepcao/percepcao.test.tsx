@@ -497,12 +497,13 @@ describe('painel Sustentação com a PV1', () => {
 
   // Aquecimento (K-151): a primeira renderização completa do painel (redirecionamento, página lazy e
   // cartões) é a mais cara do arquivo e, na CI carregada, estourou a espera do primeiro teste.
-  // Paga-se aqui, no hook, e não no relógio do teste.
+  // Paga-se aqui, no hook, e não no relógio do teste. O prazo do hook é explícito (K-516): sob a carga do `pronto`
+  // (10 workers) o aquecimento passou dos 60 s herdados do `vi.setConfig` acima, e o arquivo caiu por HookTimeoutError.
   beforeAll(async () => {
     const r = renderizarApp('/sustentacao', fonte)
     await screen.findByTestId('metrica-PV1')
     r.unmount()
-  })
+  }, 180_000)
 
   it('a seção fica no fim do painel, depois de S1 e S2 e de "Mais métricas"', async () => {
     renderizarApp('/sustentacao', fonte)

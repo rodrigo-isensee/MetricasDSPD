@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
@@ -6,7 +6,7 @@ import { PREFERENCIAS_PADRAO } from '@metricas-dspd/contratos'
 import { usePreferenciasPainel } from '@/components/ui'
 import { BotaoMetricas } from './BotaoMetricas'
 import { DesfazerMostrarTodas, MostrarTodas } from './MostrarTodas'
-import type { FontePreferencias } from './fonte'
+import { ErroVersaoMaisNova, type FontePreferencias } from './fonte'
 import { ProvedorPainelPreferencias } from './ProvedorPainelPreferencias'
 import { ProvedorPreferencias, usePreferencias } from './ProvedorPreferencias'
 
@@ -392,6 +392,62 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
       'Voltaram a ficar ocultas: O3.',
     )
+  })
+
+  describe('review A1 (E1.170): gravações juntas do Restaurar e do Desfazer', () => {
+    function Cena() {
+      const p = usePreferencias()
+      return (
+        <div>
+          <button onClick={() => p.definirMarcadoresOcultas('esconder')}>esconder</button>
+          <button onClick={p.restaurarPadrao}>restaurar</button>
+          <button onClick={p.desfazerRestaurarPadrao}>desfazer</button>
+          <output data-testid="estado">{p.estadoSalvar}</output>
+        </div>
+      )
+    }
+    const montar = (f: FontePreferencias) =>
+      render(
+        <MemoryRouter>
+          <ProvedorPreferencias fonte={f}>
+            <Cena />
+          </ProvedorPreferencias>
+        </MemoryRouter>,
+      )
+
+    it('Restaurar padrão: perfil falha e marcadores salvam, o erro continua à vista', async () => {
+      const u = userEvent.setup()
+      const f: FontePreferencias = {
+        ...fonteLocal(),
+        salvar: () => Promise.reject(new Error('rede')),
+        obterMarcadores: () => Promise.resolve('esconder'),
+        salvarMarcadores: () => Promise.resolve(),
+      }
+      montar(f)
+      await u.click(await screen.findByRole('button', { name: 'restaurar' }))
+      await waitFor(() => expect(screen.getByTestId('estado')).toHaveTextContent('erro'))
+      await new Promise((r) => setTimeout(r, 20))
+      expect(screen.getByTestId('estado')).toHaveTextContent('erro')
+    })
+
+    it('Desfazer: perfil falha com versão nova e marcadores salvam, o aviso continua', async () => {
+      const u = userEvent.setup()
+      let falha = false
+      const f: FontePreferencias = {
+        ...fonteLocal(),
+        salvar: () => (falha ? Promise.reject(new ErroVersaoMaisNova()) : Promise.resolve()),
+        obterMarcadores: () => Promise.resolve('esconder'),
+        salvarMarcadores: () => Promise.resolve(),
+      }
+      montar(f)
+      await u.click(await screen.findByRole('button', { name: 'restaurar' }))
+      await waitFor(() => expect(screen.getByTestId('estado')).toHaveTextContent('salvo'))
+      falha = true
+      await u.click(screen.getByRole('button', { name: 'desfazer' }))
+      await waitFor(() => expect(screen.getByTestId('estado')).toHaveTextContent('versao-nova'))
+      await new Promise((r) => setTimeout(r, 20))
+      expect(screen.getByTestId('estado')).toHaveTextContent('versao-nova')
+    })
   })
 
   describe('K510 foco depois de Mostrar (CA-12 e CA-13)', () => {

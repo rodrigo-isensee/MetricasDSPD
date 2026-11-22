@@ -203,8 +203,8 @@ export function FaixaAtencao({
                     </span>
                     <button
                       type="button"
-                      onClick={() => prefs.mostrar(i.id)}
-                      className="alvo rounded text-acento underline"
+                      onClick={() => prefs.mostrar(i.id, 'faixa')}
+                      className="alvo rounded text-acento underline [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
                     >
                       {i.rotuloMostrar ?? `Mostrar ${cod} nesta visita`}
                     </button>
@@ -222,16 +222,20 @@ export function FaixaAtencao({
                 </span>
               </>
             )
-            const cls =
-              'alvo inline-flex max-w-full items-center gap-2 rounded-md border border-borda bg-superficie-2 px-3 py-1.5 text-sm text-texto hover:bg-acento-fundo'
+            // `data-atencao-ver`: onde o foco cai quando o botão Mostrar deste item vira este link (K-516).
+            const comum = {
+              className:
+                'alvo inline-flex max-w-full items-center gap-2 rounded-md border border-borda bg-superficie-2 px-3 py-1.5 text-sm text-texto hover:bg-acento-fundo',
+              'data-atencao-ver': i.id,
+            }
             return (
               <li key={i.id} className="flex min-w-0 max-w-full items-center gap-1">
                 {interno ? (
-                  <a href={i.para} className={cls}>
+                  <a href={i.para} {...comum}>
                     {conteudo}
                   </a>
                 ) : (
-                  <Link to={i.para} className={cls}>
+                  <Link to={i.para} {...comum}>
                     {conteudo}
                   </Link>
                 )}

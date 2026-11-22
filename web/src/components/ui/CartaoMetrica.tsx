@@ -486,7 +486,10 @@ export function CartaoMetrica(p: CartaoMetricaProps) {
   const oculto = !useCartaoVisivel(p.codigo.toLowerCase())
   const marcadoresVisiveis = usePreferenciasPainel()?.marcadoresVisiveis !== false
   // Marcadores escondidos nas Preferências: a métrica oculta some; a faixa do topo segue contando (K-445).
-  if (oculto && !marcadoresVisiveis) return null
+  // A âncora fica (fora do fluxo da grade): o link direto `#o3` a uma métrica oculta rola até o lugar dela, e a faixa do topo
+  // explica (UX A5 do K-445).
+  if (oculto && !marcadoresVisiveis)
+    return <span id={p.codigo.toLowerCase()} aria-hidden="true" className="sr-only" />
   return oculto ? (
     <MarcadorOculto codigo={p.codigo} titulo={p.titulo} className={p.className} />
   ) : (

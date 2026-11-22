@@ -8,7 +8,10 @@ import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 export function FaixaOcultas() {
   const p = usePreferenciasPainel()
   if (!p || p.ocultos.size === 0) return null
-  const ids = p.cartoes.filter((c) => p.ocultos.has(c.id)).map((c) => c.codigo)
+  const ocultas = p.cartoes.filter((c) => p.ocultos.has(c.id))
+  // Com os marcadores escondidos a faixa é a única marca na tela: traz o nome (UX A4 do K-445) e diz por que não há marcador.
+  const escondidos = p.marcadoresVisiveis === false
+  const ids = ocultas.map((c) => (escondidos ? `${c.rotulo} (${c.codigo})` : c.codigo))
   return (
     <>
       <div
@@ -20,6 +23,9 @@ export function FaixaOcultas() {
           {p.ocultos.size} {p.ocultos.size === 1 ? 'métrica oculta' : 'métricas ocultas'}:{' '}
           {ids.join(', ')}
         </span>
+        {escondidos && (
+          <span className="text-texto-2">Os marcadores estão escondidos nas Preferências.</span>
+        )}
         <MostrarTodas />
         <Botao onClick={p.usarMinhas}>Usar minhas preferências</Botao>
       </div>

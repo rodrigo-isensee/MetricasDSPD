@@ -23,6 +23,7 @@ import {
   type MarcadoresOcultas,
 } from './fonte'
 
+type ResultadoSalvar = 'salvo' | 'erro' | 'versao-nova'
 export type EstadoSalvar = 'ocioso' | 'salvo' | 'erro' | 'versao-nova'
 
 export interface PreferenciasValor {
@@ -81,6 +82,7 @@ export function ProvedorPreferencias({
     visita: Partial<Record<PainelComCartoes, readonly CartaoId[]>>
     abertas: Partial<Record<PainelComCartoes, boolean>>
     codigos: readonly string[]
+    marcadores: MarcadoresOcultas
   } | null>(null)
   const atual = useRef(prefs)
 
@@ -114,13 +116,34 @@ export function ProvedorPreferencias({
       // A escolha fica na tela mesmo se salvar falhar (spec, fluxo 5).
       atual.current = prox
       setPrefs(prox)
-      fonte.salvar(prox).then(
-        () => setEstadoSalvar('salvo'),
-        (e: unknown) => setEstadoSalvar(e instanceof ErroVersaoMaisNova ? 'versao-nova' : 'erro'),
+      return fonte.salvar(prox).then(
+        (): ResultadoSalvar => 'salvo',
+        (e: unknown): ResultadoSalvar => (e instanceof ErroVersaoMaisNova ? 'versao-nova' : 'erro'),
       )
     },
     [fonte],
   )
+
+  // A escolha fica na tela mesmo se salvar falhar, como as demais.
+  const gravarMarcadores = useCallback(
+    (m: MarcadoresOcultas) => {
+      setMarcadores(m)
+      return (fonte.salvarMarcadores?.(m) ?? Promise.resolve()).then(
+        (): ResultadoSalvar => 'salvo',
+        (): ResultadoSalvar => 'erro',
+      )
+    },
+    [fonte],
+  )
+
+  // Uma ou mais gravações juntas: o estado final prioriza a falha, para o salvo de uma não apagar o aviso da outra.
+  const concluir = useCallback((gravacoes: Promise<ResultadoSalvar>[]) => {
+    void Promise.all(gravacoes).then((rs) =>
+      setEstadoSalvar(
+        rs.includes('versao-nova') ? 'versao-nova' : rs.includes('erro') ? 'erro' : 'salvo',
+      ),
+    )
+  }, [])
 
   const valor = useMemo<PreferenciasValor>(() => {
     const salvos = (p: PainelComCartoes) => ocultosValidos(p, prefs.paineis[p]?.ocultar)
@@ -129,20 +152,15 @@ export function ProvedorPreferencias({
       origem: fonte.origem,
       estadoSalvar,
       marcadoresOcultas: marcadores,
-      definirMarcadoresOcultas: (m) => {
-        // A escolha fica na tela mesmo se salvar falhar, como as demais.
-        setMarcadores(m)
-        void (fonte.salvarMarcadores?.(m) ?? Promise.resolve()).then(
-          () => setEstadoSalvar('salvo'),
-          () => setEstadoSalvar('erro'),
-        )
-      },
+      definirMarcadoresOcultas: (m) => concluir([gravarMarcadores(m)]),
       ocultosSalvos: salvos,
       ocultosNaVisita: (p) => visita[p] ?? salvos(p),
       definirSalvos: (p, ocultos) => {
         // Uma edição nova do perfil torna o desfazer antigo obsoleto: ele apagaria a edição.
         setRestauracao(null)
-        gravar({ ...atual.current.paineis, [p]: { ocultar: ocultosValidos(p, ocultos) } })
+        concluir([
+          gravar({ ...atual.current.paineis, [p]: { ocultar: ocultosValidos(p, ocultos) } }),
+        ])
       },
       // "Mostrar tudo" inclui os complementares: a seção abre na visita (D-4), sem entrar no perfil.
       restaurarPadrao: () => {
@@ -150,6 +168,7 @@ export function ProvedorPreferencias({
           paineis: atual.current.paineis,
           visita,
           abertas,
+          marcadores,
           // Nomeia o que o Desfazer devolve: o padrão salvo e o ajuste da visita (ambos voltam).
           codigos: PAINEIS_COM_CARTOES.flatMap((p) => {
             const voltam = [...salvos(p), ...(visita[p] ?? [])]
@@ -158,7 +177,8 @@ export function ProvedorPreferencias({
               .map((c) => c.codigo)
           }),
         })
-        gravar({})
+        // K-518: o padrão também mostra os marcadores dos cartões ocultos; o Desfazer devolve a escolha de antes.
+        concluir([gravar({}), ...(marcadores !== 'mostrar' ? [gravarMarcadores('mostrar')] : [])])
         setVisita({})
         setAbertas(Object.fromEntries(PAINEIS_COM_CARTOES.map((p) => [p, true])))
       },
@@ -166,7 +186,12 @@ export function ProvedorPreferencias({
       codigosRestaurados: restauracao?.codigos ?? [],
       desfazerRestaurarPadrao: () => {
         if (!restauracao) return
-        gravar(restauracao.paineis)
+        concluir([
+          gravar(restauracao.paineis),
+          ...(restauracao.marcadores !== marcadores
+            ? [gravarMarcadores(restauracao.marcadores)]
+            : []),
+        ])
         setVisita(restauracao.visita)
         setAbertas(restauracao.abertas)
         setRestauracao(null)
@@ -188,7 +213,19 @@ export function ProvedorPreferencias({
         })
       },
     }
-  }, [prefs, marcadores, pronto, estadoSalvar, visita, abertas, restauracao, fonte, gravar])
+  }, [
+    prefs,
+    marcadores,
+    pronto,
+    estadoSalvar,
+    visita,
+    abertas,
+    restauracao,
+    fonte,
+    gravar,
+    gravarMarcadores,
+    concluir,
+  ])
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
 }
