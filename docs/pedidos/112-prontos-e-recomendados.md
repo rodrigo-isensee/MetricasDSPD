@@ -445,6 +445,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.374 (ux-designer): revalidação da UX da F3.
 - E1.375 (node-backend): K-569, a reconciliação do BusinessMap conta arquivados e descartados a partir da data de corte das métricas, 01/01/2025 (decisão 7a com o corte geral do dono), por uma constante única compartilhada com o corte; a contagem do lado da base fica simétrica à da ferramenta.
 - E1.376 (node-backend): K-234, o bm.
+- E1.377 (tech-lead): review do desenho dos seguimentos do K-530.
+- E1.378 (tech-lead): review do desenho do K-234.
+- E1.379 (ux-designer): K-568, escreva o texto do Como ler que explica o que é fora do recorte (complemento da decisão 6a do dono.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1651,3 +1654,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 07:57: E1.372 (revalidação do review da F3) aprovada em 20aa8d26 (outro repositório), sem teste rodado (carga 5 a 8; os e2e rodam no CI do MR): A1, A2 e A5 resolvidos; A3, A4, A6 e novos A7 (Preferências mostram (EI-FL1)) e A8 (sem unitário de nomeComCodigo) viram cartão. F3 espera o QA E1.373.
 - 2026-11-22 07:59: E1.376 (K-234 Lote 1) implementado sem teste rodado (carga 9,7 a 14; worktree sem node_modules): referenciaDaVersaoBm(sha, dia), sincronizarDominioBm com o dia, testes unitário e pg novos, server.md atualizado. Instalação, commit e push pedidos ao assistente (fila1569); os testes ficam com o QA da passada de portões (review, QA e segurança).
 - 2026-11-22 08:00: E1.371 (K-235 Lote 4) implementado sem teste rodado (carga 4 a 14): afeta em versao_criterio de acelerato-dominio.json, validado contra METRICAS_SUSTENTACAO (id desconhecido ou do BusinessMap recusa), gravado em ref_versao_criterio_metrica na mesma transação; 5 testes novos; sem .pg. O arquivo real fica sem afeta: cada mudança futura declara as suas métricas no PR (20a), e não há mudança de lista pendente, então nada ao dono agora. Instalação, commit e push pedidos (fila1570).
+- 2026-11-22 08:00: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-141.md 535e63d0d0c437503976c25ae0cd095f77de7dc2ac7a2998aa231ddf96991fc5
+- 2026-11-22 08:00: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-142.md ffb1edfc64a4d4805ae6001a9146f6b1d127681a90eac40adc2a1f94ed3b1d7e
+- 2026-11-22 08:00: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-33.md 4e02f7e2f79c6681ba2b3eda013d8f6e39252bbc021f1bc0befa9224e5238991
+- 2026-11-22 08:01: E1.366 (revalidação do review da F6b) aprovada em c610fe46 (outro repositório): A1 e A2 resolvidos (mutantes NFD, diacrítico e setPainel morrem); A3 e A4 viram cartão; 181 linhas, MR com teto: excedido. F6b verde: commit dos pareceres e MR pedidos (fila1571). Desenhos commitados: seguimentos do K-530 (dd0c1b52) e K-234 (1258b495). Abertos E1.377 e E1.378 (tech-lead, review dos dois desenhos) e E1.379 (ux-designer, texto do Como ler do fora do recorte).
