@@ -1110,3 +1110,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-93.md a645aef35aa7848344ef4859f95ec17e198260a8a41082b42422a6cfa85c8653
 - 2026-11-22 02:27: K-541 commitado bac9332b (17/17, eslint e docs:check rc 0), classe T; review E1.234 lançado.
 - 2026-11-22 02:28: E1.229 (tech-lead): review do K-537 aprovado, sem bloqueante, head 3ac327a9 (outro repositório); 4 mutantes unitários mortos; o mutante sem a vaga falha no e2e a 375 e 1280 px. A1 a A3 recomendados anexados ao K-539 (mesma branch, depois do merge). Falta o QA E1.230.
+- 2026-11-22 02:29: K-546 na develop do back (MR !160, develop 8f9df70d).
