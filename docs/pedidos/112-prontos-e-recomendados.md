@@ -598,6 +598,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.528 (ux-designer): revisão de UX da correção do IF-D5.
 - E1.529 (node-backend): K-577, o prettier --check acusou YAML inválido em.
 - E1.530 (node-backend): K-577, o lote mudou código sem teste.
+- E1.531 (software-architect): K-581, emende a ADR 0038 com.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2179,3 +2180,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:54: correção do IF-D5 com os pareceres commitada no front (d01d51d8, outro repositório, f1656); lote do front no início da fila.
 - 2026-11-22 11:55: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-70.md d4403c383395440d720db3e417955859ea8dbbdd921129c6ddbe65c9b86b39b6
 - 2026-11-22 11:55: K-577 L1 commitado (eed3eeaf, fila1653); a conferência da entrega não cumpriu (T1: código sem teste, classe C por mexer no ci.yml); volta E1.530 ao node-backend (teste do verificar-fronteiras e justificativa do resto). Portões depois: review, QA, devops e segurança.
+- 2026-11-22 11:56: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-48.md c1e4565726c9f6efc2dd1583bcbb514545ffdc63b6e34869ef612bd7b316ffe2
+- 2026-11-22 11:56: ADR 0038 integrada na develop (MR !188, adfe7037; fila1649). K-581 aberto: E1.531 (arquiteto, emenda da ADR com os recomendados e o corte L3a e L3b) na worktree k581-adr.
