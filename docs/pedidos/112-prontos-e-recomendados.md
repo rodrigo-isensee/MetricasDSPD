@@ -461,6 +461,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.391 (node-backend): K-235, QA A1 bloqueante (o comentário novo em server/src/modulos/referencia/dominio-acelerato.
 - E1.392 (software-architect): K-234, A7 bloqueante, só no L4 (a frase de retomada sem código novo, perto da linha 93, está errada.
 - E1.393 (tech-lead): segunda revalidação do review do desenho do K-234.
+- E1.394 (qa-engineer): K-235, o autor reescreveu o comentário de dominio-acelerato.
+- E1.395 (tech-lead): review do K-569.
+- E1.396 (qa-engineer): QA do K-569.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1702,3 +1705,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:20: E1.392 (segunda volta do desenho do K-234) feita: A7 (retomada só com releitura, mesmo dominio_sha256 e mesmo inicio_carga; detecção antes do ponto de retomada; ParametrosCarga com as duas chaves; teste c), A8 (corte da lacuna em 17/11; vazio quer dizer lacuna aberta), A9 (risco da janela parada no §5; aviso no PR de release que promover L2 ou L3 sem o seguinte). forge-check docs rodado pelo Jarvis. Commit pedido (fila1581); depois, revalidação do review.
 - 2026-11-22 08:21: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-146.md 2a478cb83f03767541043de212a13688619f073444d42837a2e30f72dce081fe
 - 2026-11-22 08:21: desenho do K-234 com a segunda volta enviado (0b29dfbd). E1.393 (tech-lead) revalida o review.
+- 2026-11-22 08:21: entrega conferida 43387aa4c7127577436348d967fadccd998f03c0
+- 2026-11-22 08:22: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-94.md bf17600a1a7567ee499d4e5daa693d32bc41d1607d98dd15174f79d73b30b5ba
+- 2026-11-22 08:22: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-147.md 9e7e4c4c1aa2aa98007ea65b0840d4c8c68d9df05e1baee23c8c2b1acdad40a6
+- 2026-11-22 08:22: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-95.md edd337845342b6cc7f74b4a5a8abf1366f899a1a27f95cf85e69446fc327701b
+- 2026-11-22 08:22: K-569: runbook enviado (43387aa4); entrega conferida; portões E1.395 review e E1.396 QA. K-235 Lote 4: volta enviada (d24768c3); a conferência acusou o arquivo do bug do QA fora do escopo; E1.394 (qa-engineer, codigo) roda os testes, fecha o bug e revalida o QA; depois, entrega e revalidações do review e da segurança (server.md mudou).
