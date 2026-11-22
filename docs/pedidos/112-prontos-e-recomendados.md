@@ -475,6 +475,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.405 (ux-designer): K-562, feche as ambiguidades A1 a A7 que o QA E1.
 - E1.406 (tech-lead): revalidação do review do K-569.
 - E1.407 (qa-engineer): revalidação do QA do K-569.
+- E1.408 (node-backend): K-234, hashes das listas que decidem a coleta (campo, colunas, valor_id) e de endereço e quadros, comparados no bm.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1748,3 +1749,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 08:40: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-150.md f9c9ff4c460bdd4a06c3c2340e6c1a3f3c17df537cf21dca05d108f12a8129fe
 - 2026-11-22 08:40: K-565 verde nos dois repositórios: E1.388 (review) aprovado em feda25cd e 9d1057f2, A1 e A2 resolvidos, 5 de 6 mutantes mortos (M5 equivalente); commit dos pareceres, lote do back e MR do front pedidos (fila1588). K-234 L1 verde: E1.400 (QA) aprovado, 107 testes, 4 mutantes mortos; A1 (.pg com versão antiga sem dia) vira cartão; commit e lote pedidos (fila1589). K-569: volta enviada (2d8a461f), entrega conferida, revalidações E1.406 review e E1.407 QA.
 - 2026-11-22 08:40: K-551 integrado na develop (MR !176, develop 7186cf13, lote verde); cartão em Pronto. Lote do front da F6b começou (fila1571).
+- 2026-11-22 08:41: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-45.md 2aebd27e6db289b99523fbc91cffd5d9f8ea5e14e41cc36fc2dd6d5c4296f8d5
+- 2026-11-22 08:42: K-234 L1: pareceres commitados (1aa8b5aa), na fila de lotes. K-565 back: pareceres commitados (f371d131). E1.408 (node-backend, K-234 Lote 2) aberto em branch sobre o Lote 1 (worktree k234-lote2); o PR sai depois que o Lote 1 entrar.
