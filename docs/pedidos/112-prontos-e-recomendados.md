@@ -608,6 +608,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.538 (node-backend): K-577, o scripts/fronteiras.
 - E1.539 (react-frontend): K-584, o K-515 entrou no web/ do repositório do back (congelado pela ADR 0038), mas a interface vive no front.
 - E1.540 (ux-designer): K-582, (1) docs/ux/design-system.
+- E1.541 (node-backend): K-235, na cópia mesclada /home/rodrigoisensee/MetricasDSPD-wt/cov.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2210,3 +2211,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 12:53: dono, pelo assistente: "nao fique parado". K-582 aberto: E1.540 (ux-designer) na worktree k582-alvo-docs (develop a246462c). Lote do front do K-572 começou (fila1640).
 - 2026-11-22 12:53: lote do back do K-234 L1 verde (pronto, docs:check e prettier rc 0; fila1589), mas o MR não abriu (GitDev fora); o merge espera o GitDev voltar.
 - 2026-11-22 12:54: E1.540 (K-582) feita: ressalva do link em frase isenta de qualquer mínimo, com data-link-em-frase e A11Y-13; dashboard-metricas, sustentacao-no-operacional (inclusive a linha 271, fora da lista, para não ficar em conflito; protótipo por any-pointer coarse) e preferencias-metricas pela regra única; forge-check docs ok. Commit pedido (fila1662); review e QA depois do push.
+- 2026-11-22 12:59: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-74.md ade02dc1794f7fbb612e0dd492d0ec5221ad1d9b9f46ce377c873074e8acd146
+- 2026-11-22 13:00: E1.537 (cobertura do K-235 L3) concluída (o segundo relatório não chegou pela ferramenta; lido do registro do agente): na cópia mesclada falham 5 testes do server (primeiro-toque-servico com 3 casos do O22, qa-f6-painel com O22 real, plataforma2 com openapi diferente); com teste falhando a cobertura cai para 99,98% (ramos do O22 em servico.ts:302 e 367, do K-545). A develop sozinha passa no pronto, então a falha nasce da junção com o K-235 L3: volta E1.541 ao node-backend. Melhoria vista: o vitest não gera cobertura com teste falhando, e o pronto mostra só o 99,98 por cento.
