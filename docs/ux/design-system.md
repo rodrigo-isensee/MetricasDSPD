@@ -47,7 +47,7 @@ Família `--font-sans`: Inter, com fallback para fontes do sistema (ui-sans-seri
 - Raios: 4 (selo de código, status), 6 (botão, nota, aviso), 8 (cartão, faixa), 12 (folha mobile), 9999 (chip).
 - Sombras: só em camadas flutuantes (popover `shadow-lg`, folha `shadow-xl`). Cartões não têm sombra: borda 1 px `--borda`.
 - Foco: `outline 2px solid var(--acento)`, offset 2 px, ambos os temas.
-- Alvo: 24 px mínimo, 44 px abaixo de 768 px (classe `.alvo`).
+- **Alvo de toque (regra única; os pareceres citam esta linha):** 24×24 px sem ponteiro de toque (MOB-CA-2); 44×44 px quando o aparelho tem ponteiro de toque, `any-pointer: coarse`, em qualquer largura de 320 a 1366 (MOB-CA-1); campos `input`, `select` e `textarea` com fonte de 16 px no toque (MOB-CA-3). A largura da janela não decide o alvo. Classe `.alvo`; fonte normativa: `docs/ux/compatibilidade-mobile-tablet/02-propostas.md`.
 - Breakpoints: 640, 768 (filtros sticky e folha), 1024, 1280.
 - Movimento: esqueleto com brilho 1,6 s; `prefers-reduced-motion` zera animações e transições.
 - Altura do cabeçalho `--h-cabecalho` 56 px; `--h-filtros` medido em execução.
@@ -128,7 +128,7 @@ Selo permanente no cabeçalho: ícone "i" + "Dados fictícios", âmbar, botão c
 Erro de um cartão não derruba a página; erro de rota usa ErroPagina; 404 explica e volta à Visão geral.
 
 ## 3. Faça / Não faça (resumo)
-- Faça: ícone + texto para todo status; base amostral em todo número; "Como ler" em todo cartão; alvos 44 px no mobile; reservar altura nos estados.
+- Faça: ícone + texto para todo status; base amostral em todo número; "Como ler" em todo cartão; alvos conforme a regra de alvo de toque da seção 1.4 (MOB-CA-1 e MOB-CA-2); reservar altura nos estados.
 - Não faça: cor sozinha; ranking, meta ou comparação por pessoa ou equipe; misturar fontes; publicar n < 20; esconder o aviso de dados fictícios; sobrescrever histórico em explicações de dado.
 
 ## 4. Mapeamento para o Figma
