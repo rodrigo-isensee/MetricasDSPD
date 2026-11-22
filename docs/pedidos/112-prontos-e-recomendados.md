@@ -614,6 +614,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.544 (react-frontend): K-533 F6b, dois e2e do catálogo que caem na develop do front depois da F6b.
 - E1.545 (node-backend): K-234 Lote 2b, volta do test:pg do head.
 - E1.546 (react-frontend): K-533, o pronto da integração (develop do front mais a F11) caiu na cobertura do web.
+- E1.547 (node-backend): K-234 Lote 4, volta do test:pg do head (A6 da varredura).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2243,3 +2244,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 16:22: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-54.md 9d21c157b489e6c1d988049f7a8b31c7e4eb292d174fbd3b92adcf0bd75fd91e
 - 2026-11-22 16:22: lote do front da F11 vermelho (fila1604): pronto rc 1 pela cobertura do web (99,98 por cento; IndiceDeSecoes.tsx linha 40); e2e fora da lista só com COMP-03, SIS-CONS-01 (catálogo da F6b) e EST-02, que é o b12-fluxo:449 conhecido com a linha deslocada para 447. Volta E1.546 ao react-frontend (cobertura).
 - 2026-11-22 16:23: E1.546 (cobertura da F11) feita: ramo da própria F11 (âncora sem alvo em IndiceDeSecoes.tsx:40), caso novo em indice.test.tsx; arquivo em 100 por cento. Commit e volta à fila do front pedidos (fila1677).
+- 2026-11-22 16:26: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-78.md f1c8f49090ca9ce8da9e87a194bf6c3b162507da78fa495c5aa266650d1b61a5
+- 2026-11-22 16:26: test:pg do K-234 L4 vermelho (fila1636): a falha herdada do 2b e o A6 de varredura-businessmap.pg.test.ts, que espera o formato antigo de conferirParametros; volta E1.547 ao node-backend. Lote do back do K-563 começou (fila1646).
