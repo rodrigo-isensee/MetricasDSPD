@@ -221,6 +221,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.163 (software-architect): K-526, dois detalhes de texto nos planos do calendário.
 - E1.164 (tech-lead): review do K-526.
 - E1.165 (tech-lead): K-520, recomendado A1 do review do lote L4.
+- E1.166 (qa-engineer): K-521, seção de revalidação do parecer de QA da branch antiga levada à develop.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -839,3 +840,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 22:23: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-72.md e96946063020c65f0243b8389101217f5558c8dc88ce4f73adc7fffc82c42011
 - 2026-11-21 22:23: E1.165 (K-520, tech-lead) lançada na worktree k520-k521 (base a65efbe9). K-521 passa ao qa-engineer (docs/qa é do QA), na mesma branch depois do K-520.
 - 2026-11-21 22:24: E1.165 (K-520) feita sem commit: praticas.md:67 diz que scripts/test-pg.sh:13 carrega o .env (senhas DSPD_PWD_* das linhas 18 e 19) e o que mudaria no script; forge-check docs rc 0. Melhoria vista vira K-534 (bug: o script contraria a regra vigente do dono; cumprir a regra, sem decisão nova). Commit pedido (fila1390); depois o K-521 do qa-engineer na mesma branch.
+- 2026-11-21 22:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-46.md 0b449c57247dea8ab8f5ba2b14387a1ee4bb376b250e722cab0b37d3fa1eb678
+- 2026-11-21 22:25: K-520 commitado 076a8fe1 (docs:check rc 0, push). E1.166 (K-521, qa-engineer) lançada na mesma worktree; brief qa-engineer-46. Lote do back do K-508 começou (load 2,73).
