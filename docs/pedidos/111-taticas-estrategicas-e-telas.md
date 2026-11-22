@@ -724,3 +724,4 @@ DECISÃO DO DONO (2026-11-21 19:48): Restaurar padrão também volta a mostrar o
 - 2026-11-21 23:23: K-465 na develop do front (MR !96, squash 9e626c87, develop 04a628e3): pronto e e2e complementares verdes.
 - 2026-11-21 23:56: brief selado docs/briefs/111-taticas-estrategicas-e-telas-react-frontend-44.md 606b615227dd909f64b3d72e8d889bc28a882ed30d6a1976213aad23ea6bcd8e
 - 2026-11-21 23:56: Brief selado E4.101 (K-524, react-frontend-44); lançado quando a worktree front-k524 existir (fila1426).
+- 2026-11-21 00:00: E4.101 (K-524) feita sem commit: CartaoDistribuicao usa alturaCompleta; alturaAutomatica sem o parâmetro teto; charts e apontamento 373/373; cobertura 100% nos tocados. Melhoria vista vira K-542 (alturaAutomatica sem uso em produção). Commit pedido (fila1427).
