@@ -289,6 +289,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.231 (tech-lead): review do K-548.
 - E1.232 (node-backend): volta do K-530, testes da guarda de massa e da fronteira, quadro vazio, data-model.
 - E1.233 (qa-engineer): K-541, limites da varredura de leitores do .env fechados ou declarados.
+- E1.234 (tech-lead): review do K-541.
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -1105,3 +1106,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 02:20: E1.233 (K-541, qa-engineer) lançada na worktree k541-varredura-limites (base a5d1a4cb).
 - 2026-11-22 02:24: E1.233 (K-541, qa-engineer) feita sem commit: a varredura fecha script do package.json, chave errada, join de literais e fim de comando sem ponto e vírgula; seis limites declarados em praticas.md:67 e no comentário; 6 casos novos; os 66 testes pg reais seguem com só 2 achados, ambos com stub; vermelho provado contra a varredura da base. O vitest não rodou (sem node_modules): o assistente roda e commita (fila1473).
 - 2026-11-22 02:24: K-461 na develop do back (MR !159, develop beb4b729).
+- 2026-11-21 02:27: portões lançados: E1.234 K-541.
+- 2026-11-22 02:27: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-93.md a645aef35aa7848344ef4859f95ec17e198260a8a41082b42422a6cfa85c8653
+- 2026-11-22 02:27: K-541 commitado bac9332b (17/17, eslint e docs:check rc 0), classe T; review E1.234 lançado.
