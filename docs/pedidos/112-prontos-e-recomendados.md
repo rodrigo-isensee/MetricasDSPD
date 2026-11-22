@@ -351,6 +351,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.280 (tech-lead): K-533 F11, decisão de escopo sem a faixa fixa.
 - E1.281 (react-frontend): K-533 F11, foco no título da seção pelo Ir para.
 - E1.282 (ux-designer): K-564, especificação 110 com o escopo da F11.
+- E1.283 (react-frontend): K-565, busca pendente do filtro sem relógio de parede.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1286,3 +1287,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 05:13: K-564 commitado 7075853d (prettier só no arquivo, 24 linhas de formatação; local; push quando o GitDev voltar; fila1511).
 - 2026-11-22 05:13: E1.281 (K-533 F11, react-frontend) feita sem commit: irParaSecao em IndiceDeSecoes.tsx (preventDefault, hash, scrollIntoView com o scroll-padding e foco no h2 [data-cartao-titulo]); 2 vitest novos (245 na pasta operacional); e2e novo indice-foco-f11.spec.ts com CA-F11-1 a 3, 2 rodadas verdes; OP-22 verde. Para o review: o CA-F11-2 do e2e usa waitForTimeout(300) antes do blur (espera fixa, o padrão que o K-418 tira). Commit pedido (fila1512); pedido ao assistente reinstalar offline o node_modules do checkout principal do front (contratos 0.1.0, o package.json pede 0.5.0).
 - 2026-11-22 05:14: E1.279 (K-418, devops) feita sem commit: SIS-INV-03 dividido em um teste por painel e um do EI-SUST (6 cargas de página num só teste estouravam os 30 s sob carga; as esperas de prontos() já eram por condição), sem aumentar timeout; 15/15 em 3 rodadas. IF-I05 não mudou: causa provada, VALIDADE_MS = 3000 em web/src/features/filtros/buscaPendente.ts é relógio de parede; sob carga o clique em Semanal vem 5,5 s depois do pushState do filtro e a cadência perde o filtro (3 de 3 com CPU 24x). Vira K-565 (defeito do produto em máquina lenta). As partes de CI do K-418 (OOM do job de cobertura, vaga presa) seguem no cartão, dependem do runner. Commit pedido (fila1513).
+- 2026-11-22 05:14: K-533 F11 commitada fbbdfb79 (outro repositório, 3 arquivos, local; fila1512). A reinstalação do checkout principal do front ficou para depois (há processo rodando nele). K-565 aberto (E1.283, react-frontend, worktree k565-filtro-pendente); o front tem o mesmo buscaPendente.ts.
+- 2026-11-22 05:14: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-39.md e735fb299b3edfcd21ac07685b9aa39a60dae08de3c7518d211b4ed3f24797ca
