@@ -2075,3 +2075,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:06: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-176.md c3b788da640f85d25506bf42f375b71650dc97a2bd0e5318e4f259f7b689b689
 - 2026-11-22 11:06: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-122.md a9657ec9e7a96351312caad566e37254ebdeea87903b8e1b75645f06bf333b85
 - 2026-11-22 11:07: K-574 commitado (28f08f08, f1635); classe N; portões E1.502 review e E1.503 QA lançados.
+- 2026-11-22 11:07: K-234 Lote 4 com os pareceres commitado (0efafbaf, f1636); na fila de lotes depois do Lote 3, com o caso menorInicioCarga executado no test:pg.
