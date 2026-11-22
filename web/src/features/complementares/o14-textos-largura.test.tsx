@@ -1,17 +1,25 @@
-import { renderHook, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, renderHook, screen, waitFor, within } from '@testing-library/react'
 import { ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { FILTROS_FLUXO, FonteAjustada } from '@/features/painel/testes/fonteFixa'
+import { corteDoRotulo } from '@/components/charts/Barras'
 import { renderizarCartao } from '@/test/helpers'
 import { CartaoO14 } from './fluxo'
 import { NOTAS_COMPLEMENTARES } from './notas'
-import {
-  LARGURA_ROTULO_O14,
-  LARGURA_ROTULO_O14_ESTREITA,
-  corteDoRotulo,
-  useLarguraRotuloO14,
-} from './rotulos-o14'
+import { LARGURA_ROTULO_O14, LARGURA_ROTULO_O14_ESTREITA, useLarguraRotuloO14 } from './rotulos-o14'
+
+const larguras = vi.hoisted(() => ({ recebidas: [] as (number | undefined)[] }))
+vi.mock('@/components/charts/Barras', async (original) => {
+  const m = await original<typeof import('@/components/charts/Barras')>()
+  return {
+    ...m,
+    Barras: (p: Parameters<typeof m.Barras>[0]) => {
+      larguras.recebidas.push(p.larguraRotulos)
+      return m.Barras(p)
+    },
+  }
+})
 
 type Qualquer = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -92,6 +100,20 @@ describe('O14: largura dos rótulos (UX E4.59 A12)', () => {
     expect(maisLonga.length).toBeGreaterThan(corteDoRotulo(LARGURA_ROTULO_O14))
     // Em qualquer largura a numeração "N. " (3 caracteres) cabe antes do corte.
     expect(corteDoRotulo(LARGURA_ROTULO_O14_ESTREITA)).toBeGreaterThan(3)
+  })
+
+  it('o cartão passa ao gráfico a largura do hook, estreita ou não', async () => {
+    for (const [estreita, esperada] of [
+      [false, LARGURA_ROTULO_O14],
+      [true, LARGURA_ROTULO_O14_ESTREITA],
+    ] as const) {
+      simular(estreita)
+      larguras.recebidas.length = 0
+      await aviso(0)
+      expect(larguras.recebidas.length).toBeGreaterThan(0)
+      expect(new Set(larguras.recebidas)).toEqual(new Set([esperada]))
+      cleanup()
+    }
   })
 
   function simular(estreita: boolean) {

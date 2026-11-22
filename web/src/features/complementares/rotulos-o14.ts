@@ -7,9 +7,6 @@ export const LARGURA_ROTULO_O14_ESTREITA = 140
 
 const TELA_ESTREITA = '(max-width: 639px)'
 
-/** Caracteres que cabem no rótulo antes das reticências (mesma regra do componente Barras). */
-export const corteDoRotulo = (largura: number) => Math.floor(largura / 6.5)
-
 function assinar(aviso: () => void) {
   const m = window.matchMedia(TELA_ESTREITA)
   m.addEventListener('change', aviso)
