@@ -569,6 +569,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.499 (ux-designer): revisão de UX do K-572 no front.
 - E1.500 (node-backend): K-563, o O17 (packages/metricas/src/acelerato/o17.
 - E1.501 (ux-designer): K-574, alinhar a documentação de UX à regra vigente do alvo de toque, MOB-CA-1 e MOB-CA-2 (docs/ux/compatibilidade-mobile-tablet/02-propostas.
+- E1.502 (tech-lead): review do K-574.
+- E1.503 (qa-engineer): QA do K-574.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2069,3 +2071,7 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 11:05: dono, pelo assistente: "nao fique parado". K-574 aberto: E1.501 (ux-designer) na worktree k574-alvo-toque (develop d0023143). Em curso: E1.494 e E1.495 (review e QA do K-234 Lote 4), E1.497 e E1.498 (review e QA do K-572), E1.500 (K-563 no servidor). Esperando a develop: K-573 (depois do Lote 4), K-567 e K-568 (depois do K-569), K-562 (depois do K-515).
 - 2026-11-22 11:05: E1.495 (QA do K-234 Lote 4) aprovada em f9dd2b3a, sem achados: 150 testes; 15 de 17 mutantes mortos, M11 e M12 cobertos pelo .pg no CI (caso menorInicioCarga; a prova só vale com o caso executado, não pulado, no test:pg do sha); vermelho antes do verde em 7 de 58. Falta o review E1.494. E1.501 (K-574) feita: design-system seção 1.4 com a regra única do alvo (MOB-CA-1, 2 e 3) e a especificação da espera invisível por ID; commit pedido (fila1635). Achado: o web/ do back (tokens.css 133 a 143) ainda usa 44 px por largura, mas a fonte viva das telas é o repositório do front, que já segue MOB-CA-1 e 2; informativo.
 - 2026-11-22 11:06: E1.494 (review do K-234 Lote 4) aprovada em f9dd2b3a: ~49 linhas de produção, desenho seguido, mutante da guarda de domínio morto; sobras do K-573 não impedem o lote; A1 e A2 recomendados (comentários) vão ao K-573. K-234 Lote 4 verde nos três portões; commit dos pareceres e lote pedidos (fila1636), com o caso menorInicioCarga executado no test:pg como condição. A melhoria vista do review (desenho fora da develop) não procede: a develop tem as seções 3.4 e 7 (72716cd0); a branch do Lote 4 parte de base anterior.
+- 2026-11-22 11:06: entrega conferida 28f08f08ae0cad352b0a5cd60387e355707e1918
+- 2026-11-22 11:06: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-176.md c3b788da640f85d25506bf42f375b71650dc97a2bd0e5318e4f259f7b689b689
+- 2026-11-22 11:06: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-122.md a9657ec9e7a96351312caad566e37254ebdeea87903b8e1b75645f06bf333b85
+- 2026-11-22 11:07: K-574 commitado (28f08f08, f1635); classe N; portões E1.502 review e E1.503 QA lançados.
