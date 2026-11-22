@@ -212,6 +212,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.154 (software-architect): conflito do K-519 com o K-507 na linha 157 do plano 110.
 - E1.155 (tech-lead): review do K-519.
 - E1.156 (tech-lead): lote L4, K-137, K-331, K-125 e a parte de práticas do K-301.
+- E1.157 (tech-lead): review do lote L4 (K-137, K-301, K-331, K-125).
 - E1.129 (react-frontend): K-497 no front, recomendados do K-450.
 - E1.130 (tech-lead): review do K-497.
 - E1.131 (qa-engineer): QA do K-497.
@@ -797,3 +798,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-21 21:32: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-67.md 21efa0e339bb44c194c1f6fbe555c4c7713442c8a2b3b7e05923c8f847572cdf
 - 2026-11-21 21:39: E1.156 (lote L4) feita sem commit: README com o passo do Playwright e a frase errada sobre o e2e corrigida (K-137); praticas.md já tinha a regra do dono e ganhou a proposta de permissão do test:pg e do job de banco, ambas do dono (K-301); docs/engineering/112-branches-antigas.md avalia seis branches antigas: cinco podem ser descartadas com prova, a feature/087-k215-recorte-sust espera o K-215 (K-331, K-125); apagar é do dono. Commits e push pedidos (fila1369); depois review.
 - 2026-11-21 21:40: K-508: o teste que falhou passa duas vezes com o K-508 (47 de 47); as duas falhas do lote foram carga (até 30) dos agentes rodando testes ao mesmo tempo que o pronto completo. Lição: agentes com teste pesado e lotes não rodam juntos; o assistente avisa início e fim de cada lote e o Jarvis abre agentes pesados entre lotes (fila1370).
+- 2026-11-21 21:41: portões lançados: E1.157 lote L4 (K-137, K-301, K-331, K-125).
+- 2026-11-21 21:41: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-68.md 13bf6d21459da40f02eb704b3b445b22c6254da5febe182e239d2f525182a91b
