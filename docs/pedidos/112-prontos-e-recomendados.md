@@ -343,6 +343,8 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.272 (node-backend): K-552, limites restantes da varredura de leitores do .env.
 - E1.273 (react-frontend): K-515, motivo de sem dado real em linguagem do usuário em todos os lugares.
 - E1.274 (ux-designer): K-501, especificação de como Chamados por sistema mostra os chamados sem sistema.
+- E1.275 (react-frontend): K-533, fatia F3 no front, nome antes do código em alertas, faixas, popover e preferências.
+- E1.276 (tech-lead): K-492, e2e/ no format:check e formatação só de estilo.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -1251,3 +1253,6 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 04:34: K-501 commitado c802f3bb (local; push quando o GitDev voltar; fila1505).
 - 2026-11-22 04:36: E1.273 (K-515, react-frontend) feito sem commit: fraseDoMotivo e FRASE_SEM_DADO_GENERICA em web/src/lib/fraseDoMotivo.ts, usadas em NumeroChave, TendenciaFluxo, TendenciaSustentacao, CartaoMetrica, O8 e O17; Visão geral igual; O12 inalterado (já monta frase de usuário); quatro frases novas no mapa (O8 régua, O27, fluxos do PROC, cálculo não definido) para a revisão de UX; spec 112-k508-k510 corrigida; CA-1 a CA-4 na página inteira; 946 testes com 5 antigos ajustados; 7 mutantes, todos mortos. Commit pedido (fila1506); portões review, QA e UX depois do push.
 - 2026-11-22 04:37: K-515 commitado b925d810 (16 arquivos, local; push quando o GitDev voltar; fila1506).
+- 2026-11-22 04:41: dono, pelo assistente, de novo: "nao fique parado". Abertos sem o GitDev: E1.275 (K-533 F3 no front, react-frontend, worktree front-f3 de gitlab-front/develop 84a4fcc), E1.276 (K-492, tech-lead, worktree k492-prettier-e2e), E4.106 no pedido 111 (K-464, arquiteto, só análise).
+- 2026-11-22 04:41: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-36.md 86dd211cb73183db384937f8804850583587b7f120007cc368356021eec5d9c5
+- 2026-11-22 04:41: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-107.md eab72c726678d969df42cb1af7155e18fa9b857919163b4b883a7a1dfecc1884
