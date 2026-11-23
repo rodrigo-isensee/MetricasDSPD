@@ -19,6 +19,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E8. Diretriz do dono (23/11): a regra dos textos para leigos vale para todos os gráficos de todos os painéis (Operacional primeiro, depois Tático, Estratégico e Sustentação), inclusive o O9 dos três relógios: termo técnico explicado no próprio cartão com exemplo usando os números do gráfico, o que é medido com início e fim, rótulos do dia a dia junto do termo · `confirmado`
 - E9. Filtro: ao escolher um setor, a lista de times mostra só os times daquele setor · `confirmado`
 - E10. Regra dos 20 itens (4a): estatística mostrada abaixo de 20 com o aviso amostra pequena e a contagem; mudança de critério registrada e marcada · `confirmado`
+- E11. Na homolog, a trava de mudança de critério da coleta não trava (vale só na produção): hoje pela operação (ac:ref-sync e --reconhecer-mudanca), depois por código · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
@@ -38,6 +39,10 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E10.1 (software-architect): K-592, desenho da mudança da regra dos 20 itens.
 - E5.5 (react-frontend): volta única do O4 e O7 (review A1 e UX O7-1).
 - E1.2 (react-frontend): K-586 e K-590, textos para leigos do Operacional na tela.
+- E5.6 (tech-lead): revalidação do review do O4 e O7.
+- E5.7 (qa-engineer): revalidação do QA do O4 e O7.
+- E4.3 (tech-lead): review do O1 com o WIP de hoje.
+- E4.4 (qa-engineer): QA do O1 com o WIP de hoje.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -47,6 +52,7 @@ PERGUNTA AO DONO (2026-11-23 14:36): "PERGUNTA AO DONO (P-113-MIN20): times pequ
 DECISÃO DO DONO (2026-11-23 14:36): regra dos 20 itens: a estatística passa a aparecer mesmo abaixo de 20, com o aviso amostra pequena, use com cuidado e quantos itens entraram; muda a regra inviolável do CLAUDE.md e do briefing, como mudança de critério registrada com data e marcada nos gráficos (T2.6) → "4a" · atributos: confere=seguro; forge=0.47.15
 PERGUNTA AO DONO (2026-11-23 14:42): "PERGUNTA AO DONO (P-113-PRAZO): para os textos para leigos chegarem à homolog até 16h, 5a) [recomendada] [reversível] o time aplica já a proposta do UX nos cartões do Operacional e você valida na própria homolog (os outros painéis depois); 5b) aplicar já em todos os painéis, sem validação prévia (risco de não caber até 16h); 5c) manter a validação antes, e os textos ficam para depois das 16h."
 DECISÃO DO DONO (2026-11-23 14:43): textos para leigos: o time aplica já a proposta do UX nos cartões do Operacional e o dono valida na própria homolog; os outros painéis depois → "5a" · atributos: confere=seguro; forge=0.47.15
+DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta (parametros-mudaram, vocabulario_sha256 no Acelerato) não deve travar a homolog; vale só para a produção; hoje: ac:ref-sync e coleta com --reconhecer-mudanca na homolog; depois: mudança permanente no back (cartão K-593) → "na hml voce pode parar de mostrar o erro de mudanca de de creterio ele so vale para a producao" · atributos: confere=seguro; forge=0.47.15
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -84,3 +90,8 @@ DECISÃO DO DONO (2026-11-23 14:43): textos para leigos: o time aplica já a pro
 - 2026-11-23 14:44: E1.2 (react-frontend, textos para leigos do Operacional e explicação do O5 na tela, decisão 5a) aberta na worktree front-113-textos; entra no lote da homolog se ficar pronta até 15:20 (fila1687). Erro de mudança de critério na homolog: texto exato e efeito do ref-sync pedidos ao assistente (fila1686), sem mudar regra nem código.
 - 2026-11-23 14:45: E10.1 (desenho da regra dos 20) feito: ADR 0039 proposta na worktree k592-min20 (contrato só com campos novos opcionais; aviso Amostra pequena: só {n} itens; marca de critério 113:amostra-pequena pela ref_versao_criterio; lotes L1 a L8; frases novas do CLAUDE.md e do briefing). Duas perguntas ao dono travam o começo: P-K592-1 (a partir de quantos itens o número aparece; recomendada: a partir de 1) e P-K592-2 (semáforo da meta, SLE, Monte Carlo e contagem do O15; recomendada: Monte Carlo, O15 e histograma entram com aviso; semáforo e SLE seguem exigindo 20). Feitas ao dono depois da homolog das 16h, porque o K-592 não cabe nela.
 - 2026-11-23 14:46: E5.5 (volta do O4 e O7) feita: teste do O7 confere valores (mutante da saída morto); eixo do O7 com E e S e o mês uma vez (Barras.tsx com campo opcional eixo, aditivo); frase fixa acima do gráfico (O7-2 da UX, a mais). Commits pedidos (fila1688); revalidação rápida de review e QA depois.
+- 2026-11-23 14:48: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-2.md 81e6dbf344f3691efc353f4e156b2ff830641414cee85904f7d4dc9874b08fde
+- 2026-11-23 14:49: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-2.md e25ff09ba0bd0d2387e52102520494b2f25fa2f332769670bbc633fc9b3a597e
+- 2026-11-23 14:49: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-3.md 76ed3bd6c75bb5e8a8eb291a239ca33b98d1af511f6bef394f5bcd456413603e
+- 2026-11-23 14:49: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-3.md 52289d5c5e9efb0ccbca483d26f06274d759f60ca949d0c2194e7b4e94ee8c71
+- 2026-11-23 14:49: ordens do dono pelo assistente: (1) foco nos erros do pedido 113 e desta tarde até terminar; (2) ao acabar, retomar sem novo aviso os itens não finalizados da última sessão (fila1679 e o resto pendente do pedido 112); (3) Remote Control liberado para a conta nova.
