@@ -68,6 +68,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E2.5 (tech-lead): revalidação do review do P50.
 - E2.6 (react-frontend): volta do review do P50 (frase do T6).
 - E2.7 (tech-lead): revalidação do review do P50.
+- E13.5 (react-frontend): volta única das cores sólidas.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -181,3 +182,5 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 15:53: E2.6 (frase do T6) feita: prazo no P50 ou antes e quantidade no P50 ou mais, nos dois lugares; 422 vitest. Commit pedido (fila1708).
 - 2026-11-23 15:54: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-8.md cef8fc00244993836daa7da391399bf33e22fbc3a5abab68add84b5f2e1d6d2c
 - 2026-11-23 15:54: P50 com a frase do T6 commitado (541c2ea0, outro repositório); revalidação E2.7 do review lançada.
+- 2026-11-23 15:55: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-13.md b9d300a923ae51f164effd8cb9f5d0bb0908cef738541f10d9cf7417937655f1
+- 2026-11-23 15:55: E13.3 (QA das cores sólidas) reprovado em 6dc71fb5 (outro repositório): A1 bloqueante, segmentos vizinhos com contraste de 1,02 a 2,01:1 sem borda; 370 vitest e 45 e2e de a11y verdes; mutante morto. Volta única E13.5 ao react-frontend com os bloqueantes do review (O15), do QA e da UX (borda) e a repetição de cor a partir da 7ª série; cores distintas mantidas em P1 a P5 até a resposta da pergunta 9.
