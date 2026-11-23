@@ -138,3 +138,4 @@ DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só
 - 2026-11-23 15:16: correção do dono pelo assistente (15:16): o P50 segue a mesma régua do P85 e do P95: 50 de cada 100 itens terminaram em até este tempo (ou seja, metade; tempo típico), em termos.ts e em toda frase-resumo, legenda ou Como ler; como correção seguinte, de preferência na segunda subida.
 - 2026-11-23 15:16: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-8.md 1355537047d6fcc9931f5b2c53e939b1b9dc63749b5a88812f53fac2108ec11a
 - 2026-11-23 15:17: E2.1 (react-frontend, P50 na mesma régua do P85 e do P95) aberta na worktree front-113-p50, a partir da branch dos textos (416e983, outro repositório); vai na segunda subida com o O4 e o O7.
+- 2026-11-23 15:19: E5.9 (revalidação do QA do O7) aprovada em 1d558d1c: eixo sem sobreposição a 375 e a 1280 px; bug K-589-2 fechado. O4 e O7 verdes; MR e lote da segunda subida pedidos (fila1697).
