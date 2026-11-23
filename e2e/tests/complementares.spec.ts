@@ -134,19 +134,24 @@ for (const tela of TELAS) {
         page.getByRole('heading', { level: 2, name: 'Catálogo de métricas' }),
       ).toBeVisible()
       const contagem = page.getByTestId('contagem-catalogo')
-      const linhasDaTabela = page.getByTestId('tabela-catalogo').getByRole('row')
+      // abaixo de 640 px (T10, F6b) o catálogo vira lista de cartões, sem tabela: cada cartão é uma linha
+      const celular = page.viewportSize()!.width < 640
+      const linhasDaTabela = celular
+        ? page.getByTestId('catalogo-cartao')
+        : page.getByTestId('tabela-catalogo').getByRole('row')
+      const cabecalho = celular ? 0 : 1
       await expect(contagem).toHaveText(/^\d+ de \d+ linhas$/)
       // total derivado da tabela renderizada (cabeçalho fora), sem número fixo
-      const total = (await linhasDaTabela.count()) - 1
+      const total = (await linhasDaTabela.count()) - cabecalho
       expect(total).toBeGreaterThan(0)
       await expect(contagem).toHaveText(`${total} de ${total} linhas`)
       await page.getByRole('combobox', { name: 'Grupo' }).selectOption('Complementar')
       await expect(contagem).not.toHaveText(`${total} de ${total} linhas`)
-      const complementares = (await linhasDaTabela.count()) - 1
+      const complementares = (await linhasDaTabela.count()) - cabecalho
       await expect(contagem).toHaveText(`${complementares} de ${total} linhas`)
       await page.getByRole('combobox', { name: 'Grupo' }).selectOption('Núcleo')
       await expect(contagem).toHaveText(`${total - complementares} de ${total} linhas`)
-      expect((await linhasDaTabela.count()) - 1).toBe(total - complementares)
+      expect((await linhasDaTabela.count()) - cabecalho).toBe(total - complementares)
       await page.getByRole('combobox', { name: 'Grupo' }).selectOption('Complementar')
       const r = await rodarAxe(page)
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])

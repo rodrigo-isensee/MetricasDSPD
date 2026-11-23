@@ -100,14 +100,15 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
     await expect(linhas.first()).toBeVisible()
     const dados = await linhas.evaluateAll((trs) =>
       trs.map((tr) => {
+        // colunas do catálogo (F6b): código, métrica, pergunta, painel, grupo, fonte, granularidade, dados, abrir
         const td = [...tr.querySelectorAll('td,th')].map((c) => (c.textContent ?? '').trim())
         const a = tr.querySelector('a')
         return {
           codigo: td[0] ?? '',
           nome: td[1] ?? '',
-          painel: td[2] ?? '',
-          fonte: td[4] ?? '',
-          gran: td[5] ?? '',
+          painel: td[3] ?? '',
+          fonte: td[5] ?? '',
+          gran: td[6] ?? '',
           href: a?.getAttribute('href') ?? '',
         }
       }),
