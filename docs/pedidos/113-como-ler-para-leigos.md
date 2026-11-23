@@ -80,6 +80,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.8 (ux-designer): revalidação de UX das cores sólidas.
 - E13.9 (react-frontend): teste do O15 com 3 cores.
 - E13.10 (tech-lead): segunda revalidação do review das cores sólidas.
+- E15.3 (node-backend): K-597 L1 e L2, Acelerato só com Incidente.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -229,3 +230,5 @@ PERGUNTA AO DONO (2026-11-23 16:36): "PERGUNTA AO DONO (P-K600-1): no modo por s
 - 2026-11-23 16:42: testes das cores commitados (ebcc0642, outro repositório; 69 verdes); revalidação E13.10 do review lançada; QA E13.7 ainda rodando.
 - 2026-11-23 16:46: E13.10 (segunda revalidação do review das cores) aprovada em ebcc0642 (outro repositório): A5 a A7 resolvidos; mutante do O15 morto. Falta o QA E13.7.
 - 2026-11-23 16:47: E13.7 (revalidação do QA das cores) aprovada em ebcc0642 (outro repositório): borda separa os segmentos (contraste com a borda de 3,06 a 8,47); 332 vitest e 45 e2e de a11y. Cores sólidas verdes; MR e lote depois do H pedidos (fila1719). Ordem das subidas: F, A, H, G.
+- 2026-11-23 16:48: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-2.md b12bfce3935526fdc8b5cbcde8f798fc7f70bc63db1f0b0f581a9b77d6fb9ff3
+- 2026-11-23 16:48: aviso do vigia (time parado, K-235): o K-235 L3 espera o commit do controle.ts na fila do assistente (fila1679, item 4), retomada depois das subidas do 113 por ordem do dono. Para o time não parar, abri o K-597 L1 e L2 (E15.3, node-backend, worktree k597-l1), que não depende do dono.
