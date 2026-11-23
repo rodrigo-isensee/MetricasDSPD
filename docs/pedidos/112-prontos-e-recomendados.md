@@ -2249,3 +2249,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 16:27: E1.547 (volta do K-234 L4) feita pela leitura: A6 da varredura no formato novo; nenhuma outra asserção antiga nos .pg; tsc limpo. Commit e test:pg fora do sandbox pedidos depois do merge do 2b (fila1678).
 - 2026-11-22 16:41: K-563 (servidor, decisão 32a) integrado na develop (MR !190, dd5b8884; lote verde, rc 0 lido certo; fila1646); cartão em Pronto; K-578 (versão 0.7.0) e K-580 ficam liberados, mas não são abertos agora pela ordem do dono de só fechar o que está em andamento.
 - 2026-11-22 17:00: K-418 integrado na develop (MR !191, ce224f15; pronto rc 0 e intensivo-sistemico 70 passed; fila1650); cartão em Pronto.
+- 2026-11-23 14:14: conta do Claude trocada pelo dono (a antiga bateu o limite semanal); retomada. Nenhum pedido das filas 1661 a 1678 foi feito pelo assistente (worktrees sem commit); lista única e completa reenviada (fila1679).
