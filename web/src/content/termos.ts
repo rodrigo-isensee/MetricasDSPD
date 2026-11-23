@@ -66,18 +66,22 @@ export const TERMOS: readonly Termo[] = [
   n(
     'percentil',
     'Percentil',
-    'Valor que separa uma parte dos itens do resto. P85 = 85 de cada 100 itens ficam neste valor ou abaixo.',
+    'Um jeito de resumir muitos tempos: ordene todos do menor para o maior e escolha o que está numa posição. P85 é o que está na posição 85 de 100: 85 de cada 100 itens levaram este tempo ou menos.',
   ),
-  n('p50', 'P50 (mediana)', 'Metade dos itens terminou em até este tempo. É o tempo típico.'),
+  n(
+    'p50',
+    'P50 (mediana)',
+    'Tempo típico: metade dos itens terminou em até este tempo. É o valor do meio, o mesmo que a mediana.',
+  ),
   n(
     'p85',
     'Prazo seguro (P85)',
-    '85 de cada 100 itens terminaram em até este tempo. É o prazo seguro para combinar com o cliente.',
+    '85 de cada 100 itens terminaram em até este tempo. É o prazo seguro para combinar com o cliente, com segurança razoável.',
   ),
   n(
     'p95',
     'P95',
-    '95 de cada 100 itens terminaram em até este tempo. Acima disso é exceção e merece atenção.',
+    'Limite do normal: 95 de cada 100 itens terminaram em até este tempo. Passar daqui é exceção e merece atenção.',
   ),
   n(
     'mediana',
@@ -198,7 +202,11 @@ export const TERMOS: readonly Termo[] = [
     'Aging',
     'Idade de um item ainda em andamento: do início até a data de corte, em dias úteis.',
   ),
-  f('vazao', 'Vazão', 'Demandas entregáveis ao solicitante concluídas por semana.'),
+  f(
+    'vazao',
+    'Vazão',
+    'Quantas demandas foram entregues por semana. É o ritmo de entrega, contado em demandas, não em horas.',
+  ),
   f(
     'espera-invisivel',
     'Espera invisível',
