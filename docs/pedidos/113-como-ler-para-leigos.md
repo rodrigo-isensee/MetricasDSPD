@@ -72,6 +72,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E5.10 (react-frontend): teste do app desatualizado pelo O4 empilhado.
 - E14.2 (tech-lead): review da frase do S3.
 - E14.3 (qa-engineer): QA da frase do S3.
+- E5.11 (qa-engineer): revalidação do QA do O4 e O7 (teste do app).
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -200,3 +201,5 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 16:22: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-9.md c691dc9ce081f6a39bcd4e8c515d853de040bb7d2e80c71c69599a30106e3e41
 - 2026-11-23 16:22: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-9.md 6e3e17bc8bdc3ff781b2f677acdde7053c3f1f06db8879ee3e86fe454e6d6adf
 - 2026-11-23 16:22: aviso do vigia (time parado, primeiro K-235): por ordem do dono as correções do 113 vêm antes; o time segue nelas. Portões do S3 lançados: E14.2 review e E14.3 QA em aeaa41f8 (outro repositório).
+- 2026-11-23 16:23: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-10.md cb2474cff914d4ee31a70173f98325c623937ef26604240dc339a6232d135af3
+- 2026-11-23 16:24: A com o teste do app commitado (ccfcd436, outro repositório), lote enfileirado depois do F; revalidação do QA E5.11 lançada. G com a volta commitada (9e8916ed) e o A mesclado nela (0068d2bd); revalidações da G depois dos portões do S3.
