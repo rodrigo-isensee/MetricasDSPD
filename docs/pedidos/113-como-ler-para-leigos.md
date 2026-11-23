@@ -227,3 +227,4 @@ PERGUNTA AO DONO (2026-11-23 16:36): "PERGUNTA AO DONO (P-K600-1): no modo por s
 - 2026-11-23 16:40: E13.9 (testes das cores) feita: O15 com 3 preenchimentos conferidos pela legenda, corNaPosicao sem repetir até a 9ª, borda var(--superficie) no empilhado; commit pedido (fila1718); revalidação do review depois.
 - 2026-11-23 16:42: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-11.md b771bd83b27c3aa04b242466e6be836c8420f08c607d4fc0784b02cd28e2a765
 - 2026-11-23 16:42: testes das cores commitados (ebcc0642, outro repositório; 69 verdes); revalidação E13.10 do review lançada; QA E13.7 ainda rodando.
+- 2026-11-23 16:46: E13.10 (segunda revalidação do review das cores) aprovada em ebcc0642 (outro repositório): A5 a A7 resolvidos; mutante do O15 morto. Falta o QA E13.7.
