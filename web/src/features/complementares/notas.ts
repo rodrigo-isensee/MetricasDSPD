@@ -48,9 +48,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'A parte do tempo de ciclo em que o item esteve em coluna de execução, sem fila nem bloqueio.',
     comoSeCalcula:
-      'Horas úteis em execução ÷ horas úteis do ciclo (início à entrega), por tipo. Não-execução = fila + bloqueio. Mostra a mediana das razões por item e a razão agregada (soma ÷ soma).',
+      'Para cada item entregue, dividimos as horas úteis em que ele esteve em coluna de trabalho pelas horas úteis do começo até a entrega. Fila e bloqueio contam como tempo parado, e o bloqueio conta como parado mesmo dentro de uma coluna de trabalho. O cartão mostra, por tipo, duas barras. Mediana por item (barra azul): calculamos a eficiência de cada item e mostramos a do item do meio, em que cada item pesa igual. Razão agregada (barra laranja hachurada): somamos todas as horas de trabalho e dividimos pela soma de todas as horas do ciclo, de modo que os itens mais longos pesam mais. As duas barras podem diferir no mesmo tipo: se poucos itens muito longos passaram quase o tempo todo esperando, a razão agregada cai e a mediana quase não se mexe.',
     comoLer:
-      'Uma eficiência baixa diz que o tempo está na espera, não no trabalho. Leia ao lado do tempo de ciclo (O3).',
+      'Eficiência baixa quer dizer que o tempo vai para a espera, não para o trabalho: 30%, por exemplo, quer dizer que o item esperou 70% do tempo. Se a razão agregada fica bem abaixo da mediana, os itens mais longos são os que mais esperam. Leia junto com o tempo de ciclo (O3).',
     meta: SEM_ALVO,
     cuidados:
       'Bloqueio conta como não-execução mesmo dentro de coluna de execução: o tempo bloqueado sai do tempo de execução (decisão de 11/10). Itens de tipos diferentes não se somam.',
@@ -58,8 +58,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   O6: {
     oQueE: 'O quanto o prazo varia: a razão entre o P85 e o P50 do tempo de ciclo.',
     comoSeCalcula:
-      'P85 ÷ P50 do tempo de ciclo, por prioridade (Crítica, Alta, Média e Baixa), na janela de percentis. Só com 20 itens ou mais.',
-    comoLer: 'Razão próxima de 1 é previsível; acima de 2,5 o prazo varia demais.',
+      'Dividimos o prazo seguro (P85) pelo tempo típico (P50) do tempo de ciclo, por prioridade (Crítica, Alta, Média e Baixa), nas últimas 12 semanas. Só com 20 itens ou mais na prioridade.',
+    comoLer:
+      'Perto de 1: os itens levam tempos parecidos e o prazo é fácil de prever. Acima de 2,5: o prazo varia demais para prometer com segurança.',
     meta: 'Referência do briefing: abaixo de 2,5.',
     cuidados: 'Use junto com O3 e O8. Não compara times.',
   },
@@ -67,8 +68,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'O tamanho das demandas, medido pelo tempo em execução, e quantas passam do P85 anterior.',
     comoSeCalcula:
-      'Mediana, média e P85 do tempo em execução (dias úteis) por tipo (dado real do BusinessMap, o mesmo do O3). A divisão por tamanho declarado (P, M, G) fica sem dado real até o campo de tamanho existir no quadro. Só com 20 itens ou mais.',
-    comoLer: 'Olhe a mediana e o P85 juntos; a média aparece sempre ao lado deles, nunca sozinha.',
+      'Para cada tipo, medimos o tempo que os itens entregues levaram em trabalho (em dias úteis, o mesmo dado do O3) e mostramos o tempo típico (a mediana), o prazo seguro (P85) e a média. A divisão por tamanho declarado (P, M, G) fica sem dado real até o campo de tamanho existir no quadro. Só com 20 itens ou mais.',
+    comoLer:
+      'Olhe primeiro o tempo típico e o prazo seguro (P85). A média vem sempre ao lado, porque um item muito grande a puxa para cima. Se o prazo seguro é muito maior que o tempo típico, há itens bem maiores que os demais.',
     meta: 'Sem meta; leia com O3 e O4.',
     cuidados:
       'A média isolada esconde itens muito grandes. O tamanho declarado, quando existir, é do card, não da pessoa.',
@@ -76,25 +78,26 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   O11: {
     oQueE: 'O backlog dividido em itens ainda em definição e itens prontos para começar.',
     comoSeCalcula:
-      'Retrato no fim de cada mês, por tipo. "Semanas de backlog pronto" = prontos ÷ vazão semanal mediana (em definição = seção Requested; pronto = In Progress, já comprometido; mede o intervalo de Requested até In Progress).',
+      'Tiramos uma foto no fim de cada mês, por tipo: quantos itens estão ainda em definição (na seção "Requested" do quadro) e quantos já estão prontos para começar (comprometidos, na seção "In Progress"). "Semanas de backlog pronto" é a quantidade de itens prontos dividida pela vazão semanal típica (a mediana das semanas). O backlog é a fila de itens que ainda não começaram.',
     comoLer:
-      'Pouco pronto significa que o time pode ficar sem o que fazer; muito pronto parado envelhece.',
+      'Pouco pronto quer dizer que o time pode ficar sem o que fazer. Muito pronto parado quer dizer que os itens envelhecem esperando. Cada mês é uma foto; não é uma série dia a dia.',
     meta: SEM_ALVO,
     cuidados: 'É um retrato mensal, não uma série diária.',
   },
   O13: {
     oQueE: 'Quantos defeitos em produção foram entregues no mês e quanto pesam na vazão total.',
     comoSeCalcula:
-      'Contagem mensal de entregues do tipo Defeito em produção e o percentual sobre a vazão de demandas. Abaixo de 20 entregas, só "k de n".',
+      'Contamos, por mês, as entregas do tipo "Defeito em produção" e o percentual sobre todas as demandas entregues no mês. Abaixo de 20 entregas no mês, mostramos só a contagem, no formato "k de n" (por exemplo, "3 de 14": 3 defeitos em 14 entregas).',
     comoLer:
-      'Leia junto com Onde os bugs são encontrados (O15). Mais defeitos não significa mais valor.',
+      'Leia junto com "Onde os bugs são encontrados" (O15). Mais defeitos entregues não significam mais valor: é capacidade gasta em consertar o que já estava em produção.',
     meta: 'Sem alvo de volume.',
     cuidados: 'Nunca vale como meta de volume, nem por equipe nem por pessoa.',
   },
   O14: {
     oQueE: `De onde vem a demanda: volume por Origem da demanda, o campo do card com ${N_ORIGENS} categorias.`,
-    comoSeCalcula: `Itens entregues no período, por Origem da demanda (${N_ORIGENS} categorias), abertos por tipo.`,
-    comoLer: 'Serve para conversar com quem origina a demanda, não para cobrar quem pede.',
+    comoSeCalcula: `Contamos os itens entregues no período por Origem da demanda (um campo do card com uma lista fixa de ${N_ORIGENS} categorias), separados por tipo. Item sem origem informada fica fora do gráfico e é contado ao lado.`,
+    comoLer:
+      'Mostra de onde vem o trabalho. Serve para conversar sobre a demanda com quem a origina, não para cobrar nada da origem.',
     meta: 'Sem meta numérica.',
     cuidados:
       'Nunca por pessoa. Demanda entregue ou criada no período sem origem informada fica fora do gráfico e é contada ao lado.',
@@ -103,16 +106,18 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'A entrada e a correção de bugs por mês, o estoque aberto, por severidade, e a idade dos mais antigos.',
     comoSeCalcula:
-      'Bugs = Bug interno + Defeito em produção. Idade em dias úteis; densidade = bugs por entrega concluída no mês (com 20 entregas ou mais).',
-    comoLer: 'Veja se o estoque cresce. Leia junto com Onde os bugs são encontrados (O15).',
+      'Bug é "Bug interno" ou "Defeito em produção". Por mês, mostramos quantos bugs entraram, quantos foram corrigidos e quantos seguem abertos (o estoque), por gravidade, e a idade dos mais antigos em dias úteis. A densidade é o número de bugs por entrega concluída no mês, só com 20 entregas ou mais; por exemplo, 1 bug a cada 5 entregas é densidade 0,2.',
+    comoLer:
+      'Veja se o estoque aberto cresce: se sim, entram mais bugs do que saem. Leia junto com "Onde os bugs são encontrados" (O15). Os mais antigos aparecem só pelo código do card.',
     meta: 'Sem alvo de volume.',
     cuidados: 'Os itens mais antigos aparecem pelo identificador do card, sem nome de pessoa.',
   },
   O17: {
     oQueE: 'A causa raiz e o sistema dos incidentes já encerrados.',
     comoSeCalcula:
-      'Contagem de incidentes encerrados por sistema (dado real do Acelerato). A causa raiz não é contada: no Acelerato ela é registrada em texto livre. Sem mínimo de amostra: é contagem.',
-    comoLer: 'Concentração indica onde investir em prevenção.',
+      'Contamos os incidentes encerrados por sistema (dado do Acelerato). A causa raiz não é contada, porque no Acelerato ela é escrita em texto livre. Como é contagem, não há mínimo de 20.',
+    comoLer:
+      'Onde os incidentes se concentram, vale investir em prevenção. Os números são por sistema, nunca por pessoa.',
     meta: SEM_ALVO,
     cuidados:
       'A causa raiz não é contada, porque é texto livre no Acelerato. Por sistema, nunca por pessoa.',
@@ -169,8 +174,8 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'A parcela dos incidentes abertos que são reincidentes, isto é, voltaram como novo chamado com o ticket anterior informado.',
     comoSeCalcula:
-      'Incidentes com resposta "sim" ÷ incidentes com resposta (sim ou não) no campo "Este problema já ocorreu nos últimos 90 dias?", por mês de abertura. Sem resposta fica fora da conta e o cartão diz quantos incidentes ficaram sem resposta no campo (decisão do dono, pedido 105). Só publica com 20 ou mais incidentes com resposta.',
-    comoLer: 'Reabertura alta sugere correção que não resolveu.',
+      'No campo "Este problema já ocorreu nos últimos 90 dias?", contamos os incidentes abertos no mês que têm resposta (sim ou não). A taxa é os "sim" ÷ o total com resposta. Sem resposta fica de fora, e o cartão diz quantos ficaram sem (decisão do dono, pedido 105). Só é mostrada com 20 incidentes com resposta ou mais.',
+    comoLer: 'Taxa alta sugere que a correção anterior não resolveu de vez. A meta é abaixo de 5%.',
     meta: 'Abaixo de 5%.',
     cuidados:
       'Depende do preenchimento do campo no Acelerato: com menos de 20 incidentes com resposta, o cartão mostra dados insuficientes até o campo ser preenchido.',
@@ -179,8 +184,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'O tempo que o chamado passa em Pendente, por motivo, e se o retorno veio no prazo prometido.',
     comoSeCalcula:
-      'Horas úteis na etapa Pendente (P50, P85 e P95 por motivo) e retornos até a previsão ÷ pendências com previsão.',
-    comoLer: 'Mostra onde o chamado espera por alguém de fora da sustentação.',
+      'Somamos as horas úteis que cada chamado ficou na etapa "Pendente" (esperando retorno de alguém de fora da sustentação), por motivo. Mostramos o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95) por motivo. Também mostramos quantos retornos vieram até a data prevista: retornos no prazo ÷ pendências com previsão.',
+    comoLer:
+      'Mostra onde o chamado espera por retorno de fora da sustentação. O motivo ainda não é preenchido no Acelerato; por isso aparece como "Não classificado".',
     meta: SEM_ALVO,
     cuidados:
       'Motivos com menos de 20 pendências não publicam percentis. O motivo da pendência não está sendo preenchido no Acelerato; por isso aparece como Não classificado.',
@@ -188,8 +194,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   S10: {
     oQueE: 'Quanto o chamado espera entre a escalação e o aceite por alguém.',
     comoSeCalcula:
-      'Horas úteis em Aguardando atribuição (P50, P85, P95 e histograma) e o percentual aceito em até 15 minutos, por prioridade.',
-    comoLer: 'Fila longa antes do aceite pesa na restauração (S1).',
+      'Contamos as horas úteis que o chamado ficou em "Aguardando atribuição", entre ser escalado e alguém aceitá-lo. Mostramos o tempo típico (P50), o prazo seguro (P85), o limite do normal (P95), um histograma (gráfico de barras que mostra quantos chamados caíram em cada faixa de tempo) e o percentual aceito em até 15 minutos, por prioridade.',
+    comoLer:
+      'Fila longa antes do aceite atrasa a resolução (veja S1). A meta é aceite em até 15 minutos.',
     meta: 'Aceite em até 15 minutos.',
     cuidados: 'Prioridades com menos de 20 chamados não publicam percentis.',
   },
@@ -197,8 +204,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Se os chamados que pedem análise de causa (P1, P2 e encerrados por contorno) receberam avaliação de Problema.',
     comoSeCalcula:
-      '% com avaliação registrada. Conta como avaliação: no fluxo do PROC, o campo próprio de avaliação de Problema; nos fluxos antigos, a passagem do chamado pela etapa Causa Raiz. Encerrado por contorno é o chamado encerrado com o motivo Contorno Aplicado. Chamados sem fluxo definido ficam fora e são contados à parte.\n\nConversão: das avaliações, quantas terminaram em Registro de Problema aberto. Vale a decisão registrada no chamado, não o vínculo: "Aberto" no campo de avaliação conta como Registro de Problema aberto; "Não aplicável e com justificativa" só entra no total. Vale só para os fluxos do PROC e, com menos de 20 avaliações, não é publicada.',
-    comoLer: 'Baixa avaliação deixa causas sem tratamento.',
+      '"Problema" é o registro que investiga a causa de fundo de incidentes repetidos. Entre os chamados que pedem análise de causa (os P1, os P2 e os encerrados por contorno), contamos quantos receberam uma avaliação registrada. P1 e P2 são prioridades do chamado, não percentis. Contorno é o chamado encerrado com o motivo "Contorno aplicado". Avaliação é o campo próprio de avaliação de Problema; nos fluxos antigos, é a passagem do chamado pela etapa "Causa Raiz". Chamados sem fluxo definido ficam de fora e são contados à parte.\n\nConversão: das avaliações, quantas terminaram com um Registro de Problema aberto. Vale a decisão registrada no chamado, não o vínculo: "Aberto" no campo de avaliação conta como Registro de Problema aberto; "Não aplicável e com justificativa" só entra no total. Vale só para os fluxos do PROC (o processo de atendimento de chamados) e, com menos de 20 avaliações, não é publicada.',
+    comoLer:
+      'Poucas avaliações deixam causas sem tratamento. Os grupos se sobrepõem: um chamado P1 pode ter sido encerrado por contorno.',
     meta: SEM_ALVO,
     cuidados: 'Os grupos se sobrepõem: um P1 pode ter contorno.',
   },
@@ -206,8 +214,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Quais sistemas geram mais chamados, a reincidência por sistema e quantos chamados foram abertos no sistema depois do atendimento.',
     comoSeCalcula:
-      'Chamados por sistema no mês; reincidentes (campo de reincidência preenchido) e proporção por sistema na janela de 12 semanas; % de chamados abertos no sistema depois do atendimento.',
-    comoLer: 'Reincidência alta em um sistema sugere olhar a causa.',
+      'Contamos os chamados por sistema em cada mês. Mostramos também os chamados reincidentes (campo de reincidência preenchido) e a proporção por sistema nas últimas 12 semanas, e a parte dos chamados abertos no sistema depois do atendimento. Hoje só o volume por sistema vem com dado real; os outros dois ficam "sem dado". Sem dado não é zero: quer dizer que ainda não sabemos.',
+    comoLer:
+      'Veja quais sistemas geram mais chamados. Reincidência alta num sistema sugere olhar a causa. Os números são por sistema, nunca por pessoa.',
     meta: 'Sem meta; por sistema, nunca por pessoa.',
     cuidados:
       'Reincidência depende do preenchimento do campo. Hoje só o volume por sistema vem da base real. Reincidência e chamados abertos no sistema depois do atendimento ficam sem dado (hoje essa marca não vem do Acelerato); sem dado não é zero.',
@@ -215,9 +224,9 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   O19: {
     oQueE: 'Quantos dias úteis de bloqueio cada causa somou e quantas vezes ela travou o trabalho.',
     comoSeCalcula:
-      'Bloqueios encerrados no período, por motivo do domínio fechado (7). Soma em dias úteis e contagem sempre; o percentual é sobre os dias úteis bloqueados e, com P50 e P85 da duração, só com 20 bloqueios ou mais na causa. Bloqueios ainda abertos ficam fora da soma (estão em "Bloqueados agora").',
+      'Somamos, por motivo (a lista fechada de 7 motivos possíveis), os dias úteis dos bloqueios já encerrados no período e contamos quantas vezes cada motivo travou o trabalho. O percentual é sobre o total de dias bloqueados. Quando um motivo tem 20 bloqueios ou mais, mostramos também o tempo típico (P50) e o prazo seguro (P85) da duração. Bloqueios ainda abertos ficam fora desta soma: estão em "Bloqueados agora".',
     comoLer:
-      'As causas aparecem da que mais somou dias para a que menos somou: o motivo não é pessoa. Leia junto com os bloqueados agora e a eficiência de fluxo (O5).',
+      'A lista vai do motivo que mais somou dias ao que menos somou. Mostra onde o fluxo trava; o motivo é uma causa, não uma pessoa. Leia junto com "Bloqueados agora" e com a eficiência de fluxo (O5).',
     meta: 'Sem meta numérica.',
     cuidados:
       'Mostra onde o fluxo trava, não quem bloqueou. Não vale como nota de pessoa nem de time.',
@@ -226,27 +235,27 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Quantos itens estão em cada etapa do quadro, dia a dia, para ver onde o trabalho se acumula.',
     comoSeCalcula:
-      'Contagem diária (censo) de itens por coluna, com uma equipe filtrada, ou por papel da coluna, com "Todas". A frase de leitura aponta a fila a partir do compromisso com maior crescimento no período; o Backlog nunca é o destaque. Cards arquivados e excluídos permanecem até o instante do arquivamento.',
+      'Todo dia contamos os itens em cada coluna do quadro (quando uma equipe está filtrada) ou em cada tipo de coluna, como fila ou trabalho (com "Todas"). Itens arquivados ou excluídos continuam contados até o dia em que saíram. A frase de leitura aponta a fila que mais cresceu no período; o Backlog nunca é o destaque.',
     comoLer:
-      'Uma faixa que engorda enquanto as entregas ficam estáveis indica acúmulo naquela etapa. A linha tracejada marca mudança de critério de cálculo. Leia junto com o WIP e o limite (O1) e a entrada × saída (O7).',
+      'Cada faixa é uma etapa do quadro. Uma faixa que engorda enquanto as entregas ficam estáveis indica trabalho se acumulando ali. A linha tracejada marca o dia em que a regra de cálculo mudou. Leia junto com o limite de trabalho em andamento (O1) e com entrada × saída (O7).',
     meta: 'Sem meta numérica.',
     cuidados: 'Não é estatística: é contagem. Sem transição no período, não há o que mostrar.',
   },
   O21: {
     oQueE: 'Quanto das entregas voltou para uma etapa anterior e por onde essa volta acontece.',
     comoSeCalcula:
-      'Entregas do período com ao menos uma transição de retorno até a conclusão. Matriz de origem e destino só com retornos; o retorno a partir de "Entregue" é a reabertura. P50 e P85 do ciclo com × sem retorno, por tipo, só se cada grupo tiver 20 entregas ou mais. Percentual só com 20 entregas ou mais.',
+      'Das entregas do período, vemos quantas voltaram pelo menos uma vez para uma etapa anterior antes de ficarem prontas. A tabela mostra de qual etapa para qual etapa os itens voltaram (voltar de "Entregue" é uma reabertura). Comparamos o prazo seguro (P85) e o tempo típico (P50) das entregas com retorno e sem retorno, por tipo, só quando cada grupo tem 20 entregas ou mais. O percentual também só aparece com 20 entregas ou mais.',
     comoLer:
-      'Mostra o peso do retrabalho no prazo, não de quem errou. Com "Todas" as equipes, a matriz usa o papel da coluna. Leia junto com a vazão de defeitos (O13) e a eficiência de fluxo (O5).',
+      'Mostra o quanto o retrabalho aumenta o prazo, não quem errou. Com "Todas" as equipes, a tabela usa o tipo da coluna. Leia junto com a vazão de defeitos (O13) e a eficiência de fluxo (O5).',
     meta: 'Sem meta numérica.',
     cuidados: 'Abaixo de 20 entregas, só "k de n". Não compara times.',
   },
   O22: {
     oQueE: 'Quanto tempo um pedido espera até alguém reagir a ele.',
     comoSeCalcula:
-      'Dias úteis da criação ao primeiro comentário humano, por tipo. P50, P85 e P95 na janela móvel de 12 semanas, só com 20 pedidos tocados no tipo. Mudança de coluna e atribuição não contam como toque; comentário de automação também não. Guarda-se só o instante, nunca quem comentou nem o texto.',
+      'Contamos os dias úteis entre a criação do pedido e o primeiro comentário humano nele. Mudar de coluna, atribuir ou comentário de automação não contam como reação. Mostramos o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95) por tipo, nas últimas 12 semanas, só com 20 pedidos com reação no tipo. Só o momento da reação é guardado, nunca quem comentou nem o texto.',
     comoLer:
-      'Um tipo por vez. O bloco "Ainda sem toque" é o retrato de hoje: pedidos abertos sem nenhuma reação e a idade do mais antigo. Leia junto com os três relógios (O9) e o envelhecimento do backlog (O10).',
+      'Veja um tipo por vez. Por exemplo: prazo seguro de 3 dias úteis quer dizer que, em 85 de cada 100 pedidos, houve uma reação em até 3 dias úteis. O bloco "Ainda sem toque" é a foto de hoje: os pedidos abertos sem nenhuma reação e a idade do mais antigo. Leia junto com os três relógios (O9) e o envelhecimento do backlog (O10).',
     meta: 'Sem meta numérica.',
     cuidados: 'Não mede quem reage, só o tempo da fila.',
   },
@@ -254,18 +263,18 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Quantos pedidos começaram antes de outros mais antigos e quanto esperaram os que foram ultrapassados.',
     comoSeCalcula:
-      'Só a prioridade Média, mesmo tipo, na fila de cada equipe. Um início é "fora de ordem" se havia um pedido mais antigo ainda não iniciado. Espera: dias úteis entre o início do primeiro item que passou na frente e o início do ultrapassado. Percentual só com 20 inícios; P50 e P85 só com 20 ultrapassados no tipo. A prioridade é a do cartão no BusinessMap; cartão sem prioridade não entra no cálculo e é contado à parte.',
+      'Olhamos só a prioridade Média, no mesmo tipo, na fila de cada equipe. Um item começou "fora de ordem" quando havia um pedido mais antigo que ainda não tinha começado. A espera é o número de dias úteis entre o início do item que passou na frente e o início do pedido mais antigo que foi ultrapassado. O percentual só aparece com 20 inícios; o tempo típico (P50) e o prazo seguro (P85) da espera, só com 20 pedidos ultrapassados no tipo. A prioridade é a do card no BusinessMap; card sem prioridade fica de fora e é contado à parte.',
     comoLer:
-      'A ordem de chegada vale para a prioridade Média. Crítica, Alta e Baixa têm regra própria e ficam fora. O cartão mostra o custo de passar na frente, não um erro. Leia junto com o envelhecimento do backlog (O10) e a aderência ao SLE (T2).',
+      'O cartão mostra o custo de passar na frente, não um erro: às vezes há motivo para isso. Valem só os pedidos de prioridade Média; Crítica, Alta e Baixa têm regra própria. Leia junto com o envelhecimento do backlog (O10) e a aderência ao prazo esperado (T2).',
     meta: 'Sem meta numérica.',
     cuidados: 'Não aponta quem escolheu o que começar.',
   },
   O25: {
     oQueE: 'Quanto do que encerrou foi descartado e quanto esforço já tinha sido consumido.',
     comoSeCalcula:
-      'Descartados (estado nativo "descartado" e card excluído sem entrega) ÷ encerrados (entregues + descartados) no período, só com 20 encerrados ou mais. Tempo consumido: do início ao descarte, em dias úteis, separando antes e depois do início. O mês corrente é parcial. Motivo preenchido sem descarte vira aviso de preenchimento e fica fora da taxa.',
+      'Descartado é o item cancelado sem ser entregue (inclui o card excluído sem entrega). A taxa de descarte é descartados ÷ encerrados (entregues mais descartados) no período, só com 20 encerrados ou mais. Mostramos também quantos dias úteis de trabalho já tinham sido gastos até o descarte, separando o descarte antes e depois do início do trabalho. O mês atual é parcial. Motivo preenchido sem descarte vira aviso de preenchimento e fica fora da taxa.',
     comoLer:
-      'Descartar cedo é saudável; o custo está no que foi descartado depois de começar. Leia junto com a vazão (O4) e a entrada × saída (O7).',
+      'Descartar cedo é saudável; o que custa caro é descartar depois de começar. Leia junto com a vazão (O4) e com entrada × saída (O7).',
     meta: 'Sem meta numérica.',
     cuidados:
       'A divisão por motivo só aparece quando a integração lê o catálogo de motivos do BusinessMap; sem ela, o cartão mostra a taxa e o tempo consumido.',
@@ -273,18 +282,18 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   O26: {
     oQueE: 'Quantas vezes o responsável por uma demanda mudou até ela ser entregue.',
     comoSeCalcula:
-      'Número de trocas de responsável por card entregue (alguém sai e outro entra, ou o conjunto é substituído; incluir um co-responsável não conta). Histograma por faixa (0, 1, 2, 3, 4 ou mais) e P85 do ciclo por faixa, por tipo; percentual e P85 só com 20 entregas ou mais na faixa. Entregas sem a contagem ficam à parte.',
+      'Contamos quantas vezes o responsável de um card mudou até ele ser entregue. Conta quando um sai e outro entra, ou quando todo o grupo é trocado; incluir mais um responsável não conta. Agrupamos os itens em faixas: 0, 1, 2, 3 e 4 ou mais trocas, e mostramos, por tipo, a parte de entregas em cada faixa e o prazo seguro (P85) do tempo de ciclo da faixa. O percentual e o P85 só aparecem com 20 entregas ou mais na faixa. Entregas sem a contagem ficam à parte.',
     comoLer:
-      'Conta trocas, nunca quem. Não existe filtro nem abertura por pessoa. Leia junto com a eficiência de fluxo (O5) e o tempo de ciclo (O3).',
+      'O cartão conta quantas trocas houve, nunca quais. Não existe filtro nem abertura por pessoa. Leia junto com a eficiência de fluxo (O5) e o tempo de ciclo (O3).',
     meta: 'Sem meta numérica.',
     cuidados: 'Não é avaliação de pessoa nem de time.',
   },
   O27: {
     oQueE: 'Por que os bugs do BusinessMap acontecem: a causa raiz registrada, por tipo de bug.',
     comoSeCalcula:
-      'Bugs concluídos ou descartados nas últimas 12 semanas, inclusive arquivados. Bugs em aberto estão no O16. Filtros de equipe, sistema e setor valem; o filtro de tipo não. Uma coluna para Bug interno e outra para Defeito em produção, nunca somadas. Cada causa mostra o número de bugs e o percentual sobre os bugs com causa; "Não é bug" e "Outros" contam como causa. Bug sem causa informada é contado à parte e fica fora dos percentuais. Cada coluna só mostra a distribuição com 20 bugs com causa ou mais.',
+      'Reunimos os bugs concluídos ou descartados nas últimas 12 semanas (inclui arquivados). Bug em aberto está no O16. Os filtros de equipe, sistema e setor valem; o de tipo não. Mostramos duas colunas separadas: "Bug interno" e "Defeito em produção", sem somá-las. Cada causa mostra quantos bugs tem e o percentual sobre os bugs que têm causa informada; "Não é bug" e "Outros" contam como causa. Bug sem causa informada é contado à parte e fica fora dos percentuais. Cada coluna só mostra a distribuição com 20 bugs com causa ou mais.',
     comoLer:
-      'As causas seguem a ordem do campo no BusinessMap; as 3 maiores levam o destaque "3 maiores" e viram a ação trimestral. Leia junto com Onde os bugs são encontrados (O15), o estoque e a idade de bugs (O16) e a causa raiz dos incidentes (O17, do Acelerato).',
+      'As causas seguem a ordem do campo no BusinessMap. As 3 maiores levam o destaque "3 maiores" e viram a ação do trimestre. Leia junto com "Onde os bugs são encontrados" (O15), com o estoque e a idade de bugs (O16) e com a causa raiz dos incidentes (O17, do Acelerato). Não some com os incidentes do Acelerato.',
     meta: 'Sem meta numérica; as 3 maiores causas viram ação trimestral.',
     cuidados:
       'É bug do BusinessMap, não incidente do Acelerato: não somar com o O17 nem com o S3. Nenhuma pessoa e nenhuma comparação entre equipes; a equipe é só filtro. A descrição de "Outros" nunca aparece.',

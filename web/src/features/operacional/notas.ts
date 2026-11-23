@@ -7,11 +7,12 @@ export const NOTAS_OPERACIONAL: Record<
   TextoNota
 > = {
   O1: {
-    oQueE: 'Quantidade de itens em execução por coluna e no fluxo, contra o limite combinado.',
+    oQueE:
+      'Quantos itens estão em andamento ao mesmo tempo (em inglês, WIP), por coluna e no total, comparado ao limite combinado.',
     comoSeCalcula:
-      'Itens com início e sem entrega no dia; bloqueados e itens em colunas de fila contam.',
+      'Todo dia contamos os itens que já começaram e ainda não foram entregues. Itens parados esperando (em fila ou bloqueados) também contam. Comparamos esse total com o limite combinado para o quadro.',
     comoLer:
-      'O que importa é por quantos dias a linha ficou acima do limite e o que aconteceu com o tempo de ciclo depois de cada pico.',
+      'Veja por quantos dias a linha ficou acima do limite. Depois veja se os itens passaram a levar mais tempo para ser entregues (o tempo de ciclo: do começo do trabalho até a entrega). Muito trabalho começado ao mesmo tempo costuma atrasar todos.',
     meta: 'Dentro do limite em 90% dos dias.',
     cuidados:
       'Se uma coluna de espera for criada fora do limite o número melhora e a entrega piora; aqui toda fila conta.',
@@ -19,8 +20,9 @@ export const NOTAS_OPERACIONAL: Record<
   O2: {
     oQueE: 'A idade de cada item ainda em andamento, posicionado na etapa onde está.',
     comoSeCalcula:
-      'Dias úteis desde o início (primeira entrada em coluna de execução) até a data de corte; percentis calculados com os itens concluídos do tipo na janela de percentis. O destaque "sem mover" conta itens em andamento sem mudar de coluna há mais de 5 dias úteis; o percentual só sai com 20 itens em andamento ou mais, senão "k de n".',
-    comoLer: `Percorra da direita para a esquerda; comece pelos itens acima da linha do P85. A pergunta é "o que precisa acontecer hoje para este item andar?". P50: ${textoTermo('p50')} P85: ${textoTermo('p85')} P95: ${textoTermo('p95')}`,
+      'Para cada item que já começou e ainda não foi entregue, contamos há quantos dias úteis ele está em andamento. O começo é o dia em que o item entrou pela primeira vez numa coluna de trabalho. Comparamos essa idade com o tempo que os itens do mesmo tipo, entregues nas últimas 12 semanas, levaram: o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95). O destaque "sem mover" mostra os itens que ficaram mais de 5 dias úteis na mesma coluna. O percentual só aparece com 20 itens em andamento ou mais; com menos, aparece só a contagem, no formato "k de n" (por exemplo, "3 de 8").',
+    comoLer:
+      'Leia da direita (itens mais velhos) para a esquerda. Comece pelos itens acima da linha do prazo seguro (P85): eles já estão mais velhos do que 85 de cada 100 itens que terminaram. Para cada um, pergunte: o que precisa acontecer hoje para este item andar? Acima do limite do normal (P95) é exceção e pede um plano de ação. Abaixo do gráfico, a legenda explica P50, P85 e P95.',
     meta: 'Nenhum item acima do P95 sem plano de ação.',
     cuidados:
       'É um retrato de hoje e só olha o que ainda dá para salvar; não substitui o tempo de ciclo.',
@@ -28,8 +30,9 @@ export const NOTAS_OPERACIONAL: Record<
   BLOQUEADOS: {
     oQueE: 'Os itens que estão parados esperando alguém ou alguma coisa, e há quanto tempo.',
     comoSeCalcula:
-      'Bloqueio marcado no card e ainda aberto hoje; o tempo é contado em dias úteis desde o início do bloqueio.',
-    comoLer: 'Comece pelo mais antigo: a pergunta é quem pode destravar o quê.',
+      'Listamos os itens marcados como bloqueados no card (a ficha do trabalho no quadro) que ainda não foram liberados. O tempo é o número de dias úteis desde que o bloqueio começou; sábados, domingos e feriados não contam.',
+    comoLer:
+      'Comece pelo bloqueio mais antigo. Pergunte: que ajuda ou decisão libera este item? Um item bloqueado não sai da coluna onde está; por isso ele continua aparecendo no andamento.',
     meta: 'Sem meta numérica.',
     cuidados:
       'O bloqueio não move o card de coluna; o tempo continua na etapa onde o problema ocorreu. Esta lista não é a análise de bloqueios por causa.',
@@ -37,8 +40,9 @@ export const NOTAS_OPERACIONAL: Record<
   O3: {
     oQueE: 'Tempo entre o início efetivo e a entrega.',
     comoSeCalcula:
-      'Dias úteis, da primeira entrada em coluna de execução até a entrega em produção, para os itens concluídos na janela de percentis; descartados saem; subtarefas não contam.',
-    comoLer: `Por percentil, não pela média: "85% em até Y dias" é a afirmação negociável. P50: ${textoTermo('p50')} P85: ${textoTermo('p85')} P95: ${textoTermo('p95')}`,
+      'Para cada item entregue nas últimas 12 semanas, contamos os dias úteis desde que ele começou (a primeira entrada numa coluna de trabalho) até a entrega em produção. Itens descartados e subtarefas ficam de fora. Depois ordenamos os tempos e mostramos o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95). Por exemplo, se o prazo seguro (P85) é de 9 dias úteis, 85 de cada 100 itens entregues levaram 9 dias úteis ou menos.',
+    comoLer:
+      'Use o prazo seguro (P85) para combinar prazos: "em 85 de cada 100 casos entregamos em até tantos dias úteis". Não use a média: os poucos itens muito demorados a puxam para cima e ela engana. Leia um tipo de demanda por vez. A legenda abaixo do gráfico explica P50, P85 e P95.',
     meta: 'Reduzir o P85 em 20% no semestre.',
     cuidados:
       'Nunca misture tipos (um incidente de 4 horas e um projeto de 40 dias não têm distribuição comum); abaixo de 20 itens não há percentil.',
@@ -46,8 +50,9 @@ export const NOTAS_OPERACIONAL: Record<
   O4: {
     oQueE: textoTermo('vazao'),
     comoSeCalcula:
-      'Contagem por semana de entrega; subtarefas não contam; reabertos reabrem o original.',
-    comoLer: 'Olhe a faixa, não só a média; ela é a base das previsões.',
+      'Contamos quantas demandas foram entregues em cada semana. Subtarefas não entram. Um item reaberto volta a ser o item original, em vez de contar como um item novo. Mostramos a faixa (do mínimo ao máximo semanal) e a mediana: a semana do meio, com metade das semanas acima e metade abaixo.',
+    comoLer:
+      'Olhe a faixa em que a vazão costuma ficar e a linha da mediana. Faixa estreita quer dizer ritmo estável e previsão mais fácil; faixa larga quer dizer semanas muito diferentes entre si. É com esse ritmo que se prevê quanto cabe em cada prazo.',
     meta: 'Reduzir a amplitude da variação.',
     cuidados:
       'Vazão não é produtividade individual nem serve para comparar equipes; só prevê o próprio futuro.',
@@ -55,8 +60,9 @@ export const NOTAS_OPERACIONAL: Record<
   O7: {
     oQueE: 'Cards criados e concluídos por mês e tipo.',
     comoSeCalcula:
-      'Entrada = criação do card (chegada do pedido); saída = entrega; saldo = entrada menos saída.',
-    comoLer: 'Observe o saldo ao longo dos meses, não o de um mês isolado.',
+      'Por mês e por tipo de demanda, contamos quantos pedidos chegaram (entrada: o dia em que o card foi criado) e quantos foram entregues (saída). O saldo é a entrada menos a saída: saldo positivo quer dizer que ficaram itens a mais esperando.',
+    comoLer:
+      'Se o saldo fica positivo mês após mês, a fila cresce naquele tipo. Olhe vários meses seguidos: um mês isolado pode refletir férias ou feriados.',
     meta: 'Saída maior ou igual à entrada por tipo no trimestre.',
     cuidados:
       'Mês é um recorte grosseiro (feriados, férias, sazonalidade); dois meses não são tendência.',
@@ -64,9 +70,9 @@ export const NOTAS_OPERACIONAL: Record<
   O9: {
     oQueE: 'Três medidas do mesmo item com pontos de partida diferentes.',
     comoSeCalcula:
-      'Cliente = entrada até entrega; equipe = compromisso até entrega; ciclo = início até entrega, em dias úteis; o aceite fica fora.',
+      'Medimos o mesmo item a partir de três pontos de partida, sempre até a entrega e em dias úteis. Relógio do cliente: desde o dia em que o pedido chegou. Relógio da equipe: desde o dia em que a equipe se comprometeu a fazer. Relógio do trabalho (tempo de ciclo): desde o dia em que o trabalho começou. A etapa de aceite fica de fora. O cartão mostra o tempo típico (P50, a mediana) e o prazo seguro (P85) de cada relógio.',
     comoLer:
-      'Cliente muito maior que equipe indica problema de priorização e fila; equipe muito maior que ciclo indica espera interna e bloqueio.',
+      'Compare os três relógios. Se o do cliente é bem maior que o da equipe, o pedido esperou muito antes de a equipe se comprometer (prioridade e fila). Se o da equipe é bem maior que o do trabalho, o item esperou depois do compromisso, em fila ou bloqueado. O melhor é os três ficarem próximos.',
     meta: 'Reduzir a distância entre o lead time do cliente e o cycle time.',
     cuidados:
       'Faixas largas escondem a distribuição; exige que o card nasça na chegada do pedido, senão o relógio do cliente não existe.',
@@ -74,9 +80,9 @@ export const NOTAS_OPERACIONAL: Record<
   O10: {
     oQueE: 'Idade dos itens que ainda não começaram.',
     comoSeCalcula:
-      'Data de corte menos entrada (criação do card), em dias corridos; só itens sem início.',
+      'Para cada item que ainda não começou, contamos há quantos dias ele existe: da criação do card até hoje. Aqui os dias são corridos (contam sábados, domingos e feriados), diferente dos outros cartões, que contam dias úteis.',
     comoLer:
-      'A barra da direita é a mais importante: item parado há mais de 180 dias provavelmente não será feito. Nas linhas de evolução, P50 (mediana) é a idade que metade dos itens parados não passa e P85 é a idade que 85 de cada 100 não passam.',
+      'A barra da direita (os itens mais velhos) é a mais importante: um item parado há mais de 180 dias provavelmente nunca será feito; decida mantê-lo ou encerrá-lo. As linhas mês a mês mostram a idade típica (P50: metade dos itens parados tem esta idade ou menos) e a idade do P85 (85 de cada 100 itens parados têm esta idade ou menos).',
     meta: 'Nenhum item acima de 180 dias sem decisão explícita de manter ou encerrar.',
     cuidados:
       'A visão do cliente costuma ter os itens mais velhos porque ninguém arquiva o pedido de outra pessoa; exige que o card nasça na chegada do pedido.',
@@ -85,9 +91,9 @@ export const NOTAS_OPERACIONAL: Record<
     oQueE:
       'Compromissos com prazo acordado, quantos venceram sem entrega e, quando o campo existir no quadro, de que tipo foi a responsabilidade do atraso.',
     comoSeCalcula:
-      'O prazo é o prazo do card no BusinessMap, lido como está hoje: se o prazo for mudado depois do compromisso, vale o novo (o histórico fica guardado). Conta o card que passou pelo ponto de compromisso; card ainda no backlog, mesmo com prazo, não conta. Um card descartado antes do prazo sai da conta; descartado depois do prazo conta como vencido. Vence quando o prazo é anterior à entrega (ou a hoje, se ainda não foi entregue).',
+      'Contamos os itens que têm prazo combinado no BusinessMap e que já passaram do ponto em que a equipe se comprometeu a fazê-los. Item que ainda está na fila de espera do quadro (o backlog) não entra, mesmo com prazo. Um item vence quando o prazo é anterior à data de entrega; se ainda não foi entregue, vale o dia de hoje. O prazo usado é o que está no item hoje: se mudou depois do compromisso, vale o novo (o histórico fica guardado). Item descartado antes do prazo sai da conta; descartado depois do prazo conta como vencido.',
     comoLer:
-      'A linha decrescente é o que se apresenta às áreas. Enquanto o campo de responsabilidade não existir no quadro, as barras mostram acordos sem vencer e vencidos, sem a divisão por tipo de responsabilidade.',
+      'Veja quantos acordos venceram sem entrega. A linha que desce é a que se mostra às áreas que fizeram o pedido. Enquanto o quadro não tiver o campo que diz o tipo de responsabilidade pelo atraso, as barras mostram só "sem vencer" e "vencidos", sem dividir por esse tipo.',
     meta: 'Zero vencidos por causa interna. Não avaliada enquanto a responsabilidade do atraso estiver sem dado real.',
     cuidados:
       'O prazo pode ser mudado depois do compromisso, e o cartão usa o prazo atual: um prazo empurrado reduz os vencidos sem que a entrega tenha melhorado. O BusinessMap não diz quando o prazo foi acordado; a base só sabe desde quando a coleta o viu. Quando o campo de responsabilidade existir, ele precisa ser preenchido no vencimento, nunca depois; "Não classificado" mostra o que ficou sem preencher. Não compara times nem avalia pessoas.',
@@ -95,8 +101,9 @@ export const NOTAS_OPERACIONAL: Record<
   O15: {
     oQueE: 'Distribuição dos bugs pela fase em que foram detectados.',
     comoSeCalcula:
-      'Contenção = bugs detectados antes da homologação sobre o total; escape = bugs em produção sobre o total. A fase é a coluna do card da demanda quando o bug foi aberto. Fase com menos de 20 bugs não mostra contagem.',
-    comoLer: 'Onde aparecem diz mais que quantos são.',
+      'Cada bug entra na fase em que estava a demanda quando o bug foi aberto (a fase é a coluna do quadro). Contenção: dos bugs, quantos foram achados antes da homologação (a etapa em que o negócio valida antes de ir para produção). Escape: dos bugs, quantos foram achados já em produção. Fase com menos de 20 bugs não mostra contagem.',
+    comoLer:
+      'Olhe onde os bugs aparecem, mais do que quantos são: quanto mais cedo achamos, mais barato é corrigir. Muitos bugs achados cedo é bom sinal, porque a detecção funciona. A meta é subir a contenção e baixar o escape.',
     meta: 'Elevar a contenção e reduzir o escape; não há meta sobre o volume de bugs internos.',
     cuidados:
       'Bug interno registrado é sinal de que a detecção funciona; cobrar o volume faz a equipe parar de registrar. Número baixo pode ser qualidade boa ou detecção ruim.',
@@ -104,8 +111,9 @@ export const NOTAS_OPERACIONAL: Record<
   O18: {
     oQueE: 'A vazão do mês decomposta em entregas limpas e com bug.',
     comoSeCalcula:
-      'Bug vinculado até 30 dias após a entrega conta para o mês da entrega; depois disso entra como defeito em produção do mês corrente.',
-    comoLer: 'Leia sempre ao lado da vazão (O4).',
+      'Pegamos o que foi entregue no mês e separamos o que saiu limpo do que teve bug. Um bug ligado a uma entrega em até 30 dias depois dela conta para o mês dessa entrega. Depois de 30 dias, conta como defeito em produção do mês em que apareceu.',
+    comoLer:
+      'Leia sempre junto com a vazão semanal (O4): entregar limpo é bom, e mais ainda quando o ritmo se mantém ou aumenta. Um mês recente ainda pode receber bugs ligados nos 30 dias seguintes.',
     meta: 'Elevar a taxa de entrega limpa mantendo ou aumentando a vazão.',
     cuidados:
       'Sem o corte de 30 dias nenhum mês fecha; densidade entre os afetados bem maior que a geral aponta tamanho e complexidade, não qualidade geral.',

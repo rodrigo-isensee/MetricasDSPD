@@ -70,10 +70,10 @@ describe('O14: textos iguais aos do back (K-488)', () => {
       `De onde vem a demanda: volume por Origem da demanda, o campo do card com ${n} categorias.`,
     )
     expect(nota.comoSeCalcula).toBe(
-      `Itens entregues no período, por Origem da demanda (${n} categorias), abertos por tipo.`,
+      `Contamos os itens entregues no período por Origem da demanda (um campo do card com uma lista fixa de ${n} categorias), separados por tipo. Item sem origem informada fica fora do gráfico e é contado ao lado.`,
     )
     expect(nota.comoLer).toBe(
-      'Serve para conversar com quem origina a demanda, não para cobrar quem pede.',
+      'Mostra de onde vem o trabalho. Serve para conversar sobre a demanda com quem a origina, não para cobrar nada da origem.',
     )
     expect(nota.cuidados).toBe(
       'Nunca por pessoa. Demanda entregue ou criada no período sem origem informada fica fora do gráfico e é contada ao lado.',
