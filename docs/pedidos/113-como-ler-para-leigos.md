@@ -18,6 +18,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E6. O7 Entrada x saída por tipo vira um gráfico só, com os tipos em cores na mesma barra (por mês, entrada e saída lado a lado, empilhadas por tipo, uma legenda), tabela e meta conferíveis · `confirmado`
 - E8. Diretriz do dono (23/11): a regra dos textos para leigos vale para todos os gráficos de todos os painéis (Operacional primeiro, depois Tático, Estratégico e Sustentação), inclusive o O9 dos três relógios: termo técnico explicado no próprio cartão com exemplo usando os números do gráfico, o que é medido com início e fim, rótulos do dia a dia junto do termo · `confirmado`
 - E9. Filtro: ao escolher um setor, a lista de times mostra só os times daquele setor · `confirmado`
+- E10. Regra dos 20 itens (4a): estatística mostrada abaixo de 20 com o aviso amostra pequena e a contagem; mudança de critério registrada e marcada · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
@@ -29,11 +30,16 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E5.1 (react-frontend): K-588 e K-589, O4 empilhado por tipo e O7 em um gráfico só.
 - E8.1 (ux-designer): K-586, textos para leigos do Tático, Estratégico e Sustentação.
 - E9.1 (react-frontend): K-591, ao escolher o setor a lista de times mostra só os times dele.
+- E5.2 (tech-lead): review do O4 empilhado e do O7 em um gráfico.
+- E5.3 (qa-engineer): QA do O4 empilhado e do O7 em um gráfico.
+- E5.4 (ux-designer): revisão de UX do O4 e do O7.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
 DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número de itens em andamento; regra do dono: limite de WIP = 2 itens por pessoa do time, sem medir por pessoa; diagnóstico só leitura pelo arquiteto antes de mudar → "2a" · atributos: confere=seguro; forge=0.47.14
 PERGUNTA AO DONO (2026-11-23 14:35): "PERGUNTA AO DONO (P-113-WIP-H): no cartão do WIP, abaixo do número grande, a frase Hoje há N itens e as barras Fila e Execução mostram número maior que zero? 3a) sim, mostram itens; 3b) não, também dão zero; 3c) não sei, vou olhar."
+PERGUNTA AO DONO (2026-11-23 14:36): "PERGUNTA AO DONO (P-113-MIN20): times pequenos com menos de 20 itens. 4a) [recomendada] [reversível] mostrar a estatística mesmo abaixo de 20, com o aviso amostra pequena, use com cuidado e quantos itens entraram; 4b) [reversível] baixar o mínimo para outro número (ex.: 10); 4c) [reversível] tirar o mínimo sem aviso."
+DECISÃO DO DONO (2026-11-23 14:36): regra dos 20 itens: a estatística passa a aparecer mesmo abaixo de 20, com o aviso amostra pequena, use com cuidado e quantos itens entraram; muda a regra inviolável do CLAUDE.md e do briefing, como mudança de critério registrada com data e marcada nos gráficos (T2.6) → "4a" · atributos: confere=seguro; forge=0.47.15
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -52,3 +58,8 @@ PERGUNTA AO DONO (2026-11-23 14:35): "PERGUNTA AO DONO (P-113-WIP-H): no cartão
 - 2026-11-23 14:35: correção do dono (literal): "outro ponto ao selecionar o setor nao esta aparecendo so os times deste setor"
 - 2026-11-23 14:35: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-2.md 07b41c792eb9e0b7c1d8c75401af96d34a6de36526e832a68992072a33c4e6a0
 - 2026-11-23 14:35: E5.1 (O4 e O7) feita na worktree front-113-graficos (outro repositório): O4 abre com Empilhar por tipo marcado; O7 em um único gráfico de barras empilhadas por tipo, com duas categorias por mês (entrada e saída) e uma legenda; tabela e meta intactas; 39 vitest e e2e OP-13 e OP-14 verdes; risco visual: rótulos do eixo com muitos meses (UX olha). Commit, push e carimbo pedidos (fila1682). E4.1 (diagnóstico do WIP) feita, só leitura: H1 (mais provável) o número grande do O1 é Dias dentro do limite, que dá 0 de 0 quando o BusinessMap não tem limit nas colunas, e o WIP real aparece na frase e nas barras; H2 o dado não chega (coluna sem papel ou tipo, ou card sem time). Limite hoje é a soma dos limit de coluna do BusinessMap; o número de pessoas por time não existe em lugar nenhum. Perguntas ao dono: P-113-WIP-H (o que o cartão mostra na frase e nas barras), depois P-113-WIP-LIM (fonte do número de pessoas) e P-113-WIP-QUEM.
+- 2026-11-23 14:36: pedido do dono (literal): "tire a regra de 230 itens minimo, tenho times pequenso que vao mostrar melhos de 20 para amostragem" (lido como a regra de 20 itens mínimos; toca regra inviolável do CLAUDE.md e do briefing: vira decisão P-113-MIN20)
+- 2026-11-23 14:37: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-1.md 6df49a97aa4c5aa8162440adb41b3eccf9a8d52737685ad0b26d840342d3d71b
+- 2026-11-23 14:37: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-1.md 373462e2e0bca267b9de9f52ce4a8c815e240fcbf1dcd5be137d919680c30a6a
+- 2026-11-23 14:37: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-3.md ba11f0901b70add3e91bbed2284d87544f032787f40816b78c5e259887a497a3
+- 2026-11-23 14:38: resposta do dono (literal): "3a,4a". 3a responde a P-113-WIP-H: a frase e as barras do cartão do WIP mostram itens; é só a tela: o número grande do O1 passa a ser o WIP de hoje e aparece sem limite definido em vez de 0 de 0. 4a já anotada como DECISÃO DO DONO.
