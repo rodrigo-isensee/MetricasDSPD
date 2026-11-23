@@ -177,3 +177,4 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 15:50: P50 com a volta commitado (4f40cc65, outro repositório; 711 vitest); revalidação do review E2.5 lançada.
 - 2026-11-23 15:51: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-12.md 4a08b2c8cfe9fc8e7533c8228877a0e48577c82ad20911f0f9fc2d48dad7b501
 - 2026-11-23 15:51: E2.5 (revalidação do review do P50) segue reprovada em 4f40cc65: A1 e A2 resolvidos, mas a frase nova do T6 só vale para a tabela de prazo (A3 e A4); volta E2.6 com a frase sugerida pelo review.
+- 2026-11-23 15:53: E2.6 (frase do T6) feita: prazo no P50 ou antes e quantidade no P50 ou mais, nos dois lugares; 422 vitest. Commit pedido (fila1708).
