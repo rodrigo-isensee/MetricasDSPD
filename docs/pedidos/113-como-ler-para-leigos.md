@@ -45,6 +45,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E4.3 (tech-lead): review do O1 com o WIP de hoje.
 - E4.4 (qa-engineer): QA do O1 com o WIP de hoje.
 - E12.1 (ux-designer): K-594, gráfico do Tempo de ciclo (O3) mais claro.
+- E4.5 (react-frontend): volta do QA do O1 (teste do número grande).
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -101,3 +102,7 @@ DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta 
 - 2026-11-23 14:51: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-4.md cbea120619093cc6c6bcb777bf14e93b19feff60e5ad2c2372540413639e24c1
 - 2026-11-23 14:51: correção do dono (literal): "P85 hoje comparado à janela anterior (01/03/2026 a 23/05/2026): −47%. essa mensagfem eu nao sei o que quer dizer, as coisas precisam ficar mais claras". Vai junto com o O3 (K-594): a comparação passa a dizer em palavras o que mudou, com os dois prazos em dias e se é melhor ou pior.
 - 2026-11-23 14:52: E1.2 (textos para leigos do Operacional) feita na worktree front-113-textos (outro repositório): 11 cartões de fluxo, O5 (Mediana por item e Razão agregada conferidas no o5.ts), complementares e a Sustentação do Operacional (O17, S8 a S12), glossário p50, p85, p95, percentil e vazão; números inventados do documento retirados; 849 vitest e typecheck verdes. Falta: notas S1 a S7 e Espera invisível, linha Palavras usadas aqui e Ajuda, Meta e Cuidados (pergunta 1 do UX). Commit pedido (fila1690). E12.1 (UX do O3) feita: histograma por faixa de dias com as linhas Tempo típico e Prazo seguro; precisa das faixas pela biblioteca T2.5 e de uma propriedade nova no Barras; não cabe na homolog das 16h.
+- 2026-11-23 14:53: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-6.md 179c2930abfcf3ac35adbfc079d8bb64a39a1fba9e93dc1ff9357680e678bf16
+- 2026-11-23 14:53: resposta do dono (literal): "A" à pergunta 6 (gráfico do Tempo de ciclo): lida como 6a, barras por faixa de dias com Tempo típico e Prazo seguro, sem o P95 no gráfico (P95 só na tabela).
+- 2026-11-23 14:54: resposta do dono (literal): "6a" (confirma o A anterior: Tempo de ciclo em barras por faixa de dias, Tempo típico e Prazo seguro, sem o P95 no gráfico).
+- 2026-11-23 14:54: E5.6 (revalidação do review do O4 e O7) aprovada em 00baf61d; E4.3 (review do O1) aprovado em cb10bae0, com A1 recomendado (sem limite, o cartão ainda mostra a linha Limite em 0 e a faixa acima do limite; anterior ao K-587) e A2 (limite anulável no contrato); E4.4 (QA do O1) reprovada pelo A1 (teste do número grande não pega o mutante); volta E4.5 ao react-frontend. Assistente autorizado a rodar prettier só em termos.ts (fila1691).
