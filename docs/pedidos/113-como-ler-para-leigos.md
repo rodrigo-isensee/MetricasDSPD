@@ -16,11 +16,11 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E4. WIP (O1) zerado: o número de itens em andamento aparece 0 com trabalho em andamento (2a); diagnosticar e corrigir; limite de WIP = 2 itens por pessoa do time, sem medir nem mostrar por pessoa · `confirmado`
 - E5. O4 Vazão semanal abre já empilhado por tipo (caixa marcada por padrão, o dono ainda desmarca), com legenda dos tipos, tabela e mediana certas · `confirmado`
 - E6. O7 Entrada x saída por tipo vira um gráfico só, com os tipos em cores na mesma barra (por mês, entrada e saída lado a lado, empilhadas por tipo, uma legenda), tabela e meta conferíveis · `confirmado`
+- E8. Diretriz do dono (23/11): a regra dos textos para leigos vale para todos os gráficos de todos os painéis (Operacional primeiro, depois Tático, Estratégico e Sustentação), inclusive o O9 dos três relógios: termo técnico explicado no próprio cartão com exemplo usando os números do gráfico, o que é medido com início e fim, rótulos do dia a dia junto do termo · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
 - Mudar cálculo, número, regra de métrica ou layout dos cartões.
-- Painéis Tático, Estratégico e de Sustentação (fora dos cartões que aparecem no Operacional).
 
 ## Etapas
 - E1.1 (ux-designer): inventário dos textos Como ler e Como é calculado de cada cartão do Operacional no repositório do front, glossário dos termos e proposta de texto para leigos, para o dono validar.
@@ -42,3 +42,4 @@ DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número d
 - 2026-11-23 14:32: correção do dono pelo assistente: O5 Eficiência de fluxo, o Como ler e Como é calculado explica em linguagem simples Mediana por item (barra azul) e Razão agregada (barra hachurada laranja) e por que dão valores diferentes no mesmo tipo (ex.: Bug interno 90 x ~60 por cento); texto sugerido a conferir com o cálculo real. Entra nos textos para leigos (K-586) e vira o cartão K-590.
 - 2026-11-23 14:32: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-1.md f09f426b21d0e0764dafeded7013394570a381ac24326d0c62954929b363360e
 - 2026-11-23 14:32: E1.1 (ux-designer, textos para leigos), E4.1 (software-architect, diagnóstico do WIP, worktree k587-wip) e E5.1 (react-frontend, O4 e O7, worktree front-113-graficos de 3e31eed, outro repositório) em andamento. O texto do O5 (K-590) entra na volta do UX depois do primeiro relatório.
+- 2026-11-23 14:33: diretriz do dono pelo assistente (23/11): vale para TODOS os gráficos, não só o Operacional; em cada cartão: (1) todo termo técnico do gráfico, legenda ou frase-resumo explicado no Como ler, em frase simples, com exemplo usando os números do próprio gráfico (ex.: P85 = 85 de cada 100 demandas ficaram prontas em até X dias; é o prazo seguro para prometer); (2) o que é medido diz em uma ou duas frases o que conta, onde começa e onde termina; (3) as explicações ficam no próprio cartão, não em página separada; (4) rótulos do dia a dia junto do termo técnico (normalmente com P50, quase sempre com P85). Inclui o O9 (três relógios Cliente, Equipe e Ciclo).
