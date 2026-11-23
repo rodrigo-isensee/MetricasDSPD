@@ -114,3 +114,4 @@ DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta 
 - 2026-11-23 14:56: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-4.md df1d5a3b0a04255d91f501cfabf0a899219dfe2a41188ead0ad74aa8cec54552
 - 2026-11-23 14:57: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-5.md 50e4d55230f69d1761f69aef4cf0d51a6f5175b5cc2647b835ad31ea1c92c97b
 - 2026-11-23 14:57: textos do Operacional commitados no front (aca608e6, outro repositório) com carimbo; portões E1.3 review e E1.4 QA lançados. O1 com pareceres e teste commitados (39c4b4b2); revalidação do QA E4.6 lançada. Falta a revalidação do QA do O4 e O7 (E5.7) em curso.
+- 2026-11-23 15:00: E4.6 (revalidação do QA do O1) aprovada em 39c4b4b2: mutante do A1 morto; A2 recomendado (e2e OP-09 não confere o número grande) vira cartão. O1 verde; MR pedido (fila1693).
