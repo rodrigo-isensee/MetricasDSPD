@@ -203,3 +203,4 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 16:22: aviso do vigia (time parado, primeiro K-235): por ordem do dono as correções do 113 vêm antes; o time segue nelas. Portões do S3 lançados: E14.2 review e E14.3 QA em aeaa41f8 (outro repositório).
 - 2026-11-23 16:23: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-10.md cb2474cff914d4ee31a70173f98325c623937ef26604240dc339a6232d135af3
 - 2026-11-23 16:24: A com o teste do app commitado (ccfcd436, outro repositório), lote enfileirado depois do F; revalidação do QA E5.11 lançada. G com a volta commitada (9e8916ed) e o A mesclado nela (0068d2bd); revalidações da G depois dos portões do S3.
+- 2026-11-23 16:30: E5.11 (revalidação do QA do A) aprovada em ccfcd436 (outro repositório). O4 e O7 verdes nos portões; merge liberado com o lote verde (fila1716).
