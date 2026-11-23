@@ -72,6 +72,7 @@
 | K-591 | [web, talvez API] Filtro: ao escolher um setor, a lista de times deve mostrar só os times daquele setor (hoje mostra todos) | 113 | forge:react-frontend | 2026-11-23 | 2026-11-23 14:36 | correção do dono, urgente |
 | K-592 | [arquitetura + back + web] Regra dos 20 itens (decisão 4a do dono, 23/11): estatística aparece mesmo abaixo de 20, com o aviso amostra pequena, use com cuidado e quantos itens entraram; muda a regra inviolável do CLAUDE.md e do briefing como mudança de critério com data e marca (T2.6) | 113 | forge:software-architect | 2026-11-23 | 2026-11-23 14:39 | correção do dono, urgente |
 | K-593 | [back + devops] Trava de mudança de critério da coleta (parametros-mudaram) só na produção: na homolog a coleta reconhece a mudança sozinha (decisão do dono, 23/11); hoje resolvido na homolog com ac:ref-sync e --reconhecer-mudanca; afrouxa regra fora da produção, com parecer de segurança | 113 | forge:software-architect | 2026-11-23 | 2026-11-23 14:52 | depois da homolog das 16h; o back não sobe hoje |
+| K-594 | [ux + web] O3 Tempo de ciclo com gráfico de leitura clara para leigos (o atual está ilegível, dono 23/11); UX propõe em 15 min, react-frontend aplica | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 14:55 | correção do dono, urgente |
 
 ## Idear e prototipar (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |

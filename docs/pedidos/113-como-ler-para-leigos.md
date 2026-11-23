@@ -20,6 +20,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E9. Filtro: ao escolher um setor, a lista de times mostra só os times daquele setor · `confirmado`
 - E10. Regra dos 20 itens (4a): estatística mostrada abaixo de 20 com o aviso amostra pequena e a contagem; mudança de critério registrada e marcada · `confirmado`
 - E11. Na homolog, a trava de mudança de critério da coleta não trava (vale só na produção): hoje pela operação (ac:ref-sync e --reconhecer-mudanca), depois por código · `confirmado`
+- E12. O3 Tempo de ciclo: trocar o gráfico por um de leitura mais clara para leigos · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
@@ -43,6 +44,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E5.7 (qa-engineer): revalidação do QA do O4 e O7.
 - E4.3 (tech-lead): review do O1 com o WIP de hoje.
 - E4.4 (qa-engineer): QA do O1 com o WIP de hoje.
+- E12.1 (ux-designer): K-594, gráfico do Tempo de ciclo (O3) mais claro.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -95,3 +97,5 @@ DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta 
 - 2026-11-23 14:49: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-3.md 76ed3bd6c75bb5e8a8eb291a239ca33b98d1af511f6bef394f5bcd456413603e
 - 2026-11-23 14:49: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-3.md 52289d5c5e9efb0ccbca483d26f06274d759f60ca949d0c2194e7b4e94ee8c71
 - 2026-11-23 14:49: ordens do dono pelo assistente: (1) foco nos erros do pedido 113 e desta tarde até terminar; (2) ao acabar, retomar sem novo aviso os itens não finalizados da última sessão (fila1679 e o resto pendente do pedido 112); (3) Remote Control liberado para a conta nova.
+- 2026-11-23 14:50: correção do dono (literal): "o grafico de Tempo de ciclo esta ilegivel, preciso que mude ele para um grafico que seja mais claro a leitura"
+- 2026-11-23 14:51: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-4.md cbea120619093cc6c6bcb777bf14e93b19feff60e5ad2c2372540413639e24c1
