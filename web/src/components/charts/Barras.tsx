@@ -282,14 +282,17 @@ export function Barras({
   // Cor e padrão presos à posição da série na lista completa recebida (antes do filtro): quando uma série some,
   // as demais mantêm cor e padrão (K-366).
   const semPadrao = series.filter((s) => !s.padrao).length
+  const empilha = modo !== 'agrupado'
+  // Barras empilhadas: cor sólida distinta por categoria, sem hachura nem textura (pedido 113, E13.1).
   const cfg = series
     .map((s, i) => ({
       ...s,
       cor: s.cor ?? corNaPosicao(i),
-      padrao: s.padrao ?? (semPadrao >= 2 ? (PADROES[i % PADROES.length] as Padrao) : 'liso'),
+      padrao: empilha
+        ? 'liso'
+        : (s.padrao ?? (semPadrao >= 2 ? (PADROES[i % PADROES.length] as Padrao) : 'liso')),
     }))
     .filter((s) => categorias.some((c) => c.valores[s.chave] != null))
-  const empilha = modo !== 'agrupado'
   const fmtEixo = (v: number) => (modo === 'percentual' ? `${Math.round(v * 100)}%` : formatar(v))
 
   const agrupou =
@@ -582,8 +585,8 @@ export function Barras({
               {...(horizontal ? {} : { yAxisId: 'esq' })}
               {...(empilha ? { stackId: 'pilha' } : {})}
               fill={preenchimento(s.padrao, s.cor, uid)}
-              stroke={corSerie(s.cor)}
-              strokeWidth={s.padrao === 'contorno' ? 2 : 1}
+              stroke={empilha ? 'var(--superficie)' : corSerie(s.cor)}
+              strokeWidth={empilha ? 2 : s.padrao === 'contorno' ? 2 : 1}
               isAnimationActive={false}
             >
               {dados.map((d, i) => {
@@ -598,7 +601,8 @@ export function Barras({
                         ? preenchimento('listras', cor, uid)
                         : preenchimento(neutro ? 'liso' : s.padrao, cor, uid)
                     }
-                    stroke={corSerie(cor)}
+                    stroke={empilha ? 'var(--superficie)' : corSerie(cor)}
+                    strokeWidth={empilha ? 2 : s.padrao === 'contorno' ? 2 : 1}
                   />
                 )
               })}

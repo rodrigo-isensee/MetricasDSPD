@@ -142,21 +142,28 @@ describe('TooltipTema', () => {
 })
 
 describe('tema dos gráficos', () => {
-  it('cor por posição cicla de 1 a 6; cada tipo de demanda tem cor e padrão fixos', () => {
+  it('cor por posição usa 1 a 6 e 8 a 10, sem repetir antes da 10ª série; cada tipo de demanda tem cor sólida fixa', () => {
     expect(corNaPosicao(0)).toBe(1)
-    expect(corNaPosicao(6)).toBe(1)
+    expect(corNaPosicao(6)).toBe(8)
     expect(marcaDoTipo('Incidente')).toEqual({ cor: 1, padrao: 'liso' })
-    expect(marcaDoTipo('Melhoria')).toEqual({ cor: 3, padrao: 'pontos' })
+    expect(marcaDoTipo('Melhoria')).toEqual({ cor: 3, padrao: 'liso' })
     expect(marcaDoTipo('Tipo desconhecido')).toEqual({ cor: 1, padrao: 'liso' })
-    expect(marcaDoTipo('Dívida técnica')).toEqual({ cor: 1, padrao: 'listras' })
+    expect(marcaDoTipo('Dívida técnica')).toEqual({ cor: 8, padrao: 'liso' })
   })
 
-  it('nenhum tipo repete a marca (cor e padrão), inclusive Habilitador e Trabalho de produto (WCAG 1.4.1)', () => {
+  it('corNaPosicao: nenhuma cor se repete até a 9ª posição e a 10ª repete a 1ª', () => {
+    const nove = Array.from({ length: 9 }, (_, i) => corNaPosicao(i))
+    expect(new Set(nove).size).toBe(9)
+    expect(corNaPosicao(9)).toBe(corNaPosicao(0))
+  })
+
+  it('nenhum tipo repete a cor, sem textura em nenhum, inclusive Habilitador e Trabalho de produto (WCAG 1.4.1)', () => {
     expect(ORDEM_TIPOS).toContain('Habilitador')
     expect(ORDEM_TIPOS).toContain('Trabalho de produto')
     const marcas = ORDEM_TIPOS.map((t) => {
       const m = marcaDoTipo(t)
-      return `${m.cor}|${m.padrao}`
+      expect(m.padrao).toBe('liso')
+      return m.cor
     })
     expect(new Set(marcas).size).toBe(ORDEM_TIPOS.length)
   })

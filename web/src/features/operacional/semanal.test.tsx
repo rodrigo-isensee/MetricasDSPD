@@ -331,6 +331,21 @@ describe('O15 bugs por fase (E1 a E3)', () => {
     )
     expect(within(el).queryByText(/Dentro da meta|Fora da meta/)).toBeNull()
   })
+  it('O15: os três grupos (contido, negócio, produção) têm preenchimento sólido distinto: serie-1, 2 e 3', async () => {
+    renderizarApp(URL, new FonteFixa({ O15: dto(20) }))
+    const el = await cartao('O15')
+    const cor = (rotulo: string) =>
+      within(el)
+        .getAllByText(rotulo)
+        .map((t) => t.querySelector('rect[rx]'))
+        .find((r) => r !== null)
+        ?.getAttribute('fill')
+    expect([
+      cor('Contido pela equipe'),
+      cor('Chegou ao negócio'),
+      cor('Escapou para produção'),
+    ]).toEqual(['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)'])
+  })
   it('E1: com 19 bugs só contagens', async () => {
     renderizarApp(URL, new FonteFixa({ O15: dto(19) }))
     const el = await cartao('O15')

@@ -225,3 +225,33 @@ describe('Outros nas bordas do cálculo', () => {
     expect(plano.outros?.valores).toEqual({ a: 3, b: null })
   })
 })
+
+describe('espessura do contorno das barras agrupadas', () => {
+  const larguras = () =>
+    [...document.querySelectorAll('.recharts-bar-rectangle path')].map((p) =>
+      p.getAttribute('stroke-width'),
+    )
+
+  function agrupado(padrao: 'contorno' | 'liso') {
+    simulado.itens = []
+    desenhar(sistemas(3), {
+      modo: 'agrupado',
+      orientacao: 'vertical',
+      series: [{ chave: 'n', rotulo: 'Chamados', padrao }],
+    })
+  }
+
+  it('série com padrão contorno desenha a borda mais grossa (2) em cada barra', () => {
+    agrupado('contorno')
+    const l = larguras()
+    expect(l.length).toBeGreaterThan(0)
+    expect(new Set(l)).toEqual(new Set(['2']))
+  })
+
+  it('série lisa desenha a borda fina (1)', () => {
+    agrupado('liso')
+    const l = larguras()
+    expect(l.length).toBeGreaterThan(0)
+    expect(new Set(l)).toEqual(new Set(['1']))
+  })
+})

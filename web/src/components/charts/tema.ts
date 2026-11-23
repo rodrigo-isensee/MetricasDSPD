@@ -1,13 +1,16 @@
 /** Cores e padrões dos gráficos: leem as mesmas variáveis CSS do tema (claro/escuro). */
-export type IndiceCor = 1 | 2 | 3 | 4 | 5 | 6 | 7
+export type IndiceCor = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 export type Padrao = 'liso' | 'listras' | 'pontos' | 'hachura' | 'cruzado' | 'contorno'
 
 export const PADROES: readonly Padrao[] = ['liso', 'listras', 'pontos', 'hachura', 'cruzado']
 
 export const corSerie = (i: IndiceCor): string => `var(--serie-${i})`
 
-/** Cor de série na posição `n` (0-based), ciclando de 1 a 6 e deixando 7 para "Outros". */
-export const corNaPosicao = (n: number): IndiceCor => ((n % 6) + 1) as IndiceCor
+const CORES_POR_POSICAO: readonly IndiceCor[] = [1, 2, 3, 4, 5, 6, 8, 9, 10]
+
+/** Cor de série na posição `n` (0-based): 1 a 6 e 8 a 10 (a 7 é do "Outros"); só cicla a partir da 10ª série. */
+export const corNaPosicao = (n: number): IndiceCor =>
+  CORES_POR_POSICAO[n % CORES_POR_POSICAO.length] as IndiceCor
 
 export const EIXO = {
   stroke: 'var(--borda-controle)',
@@ -27,11 +30,14 @@ export const ORDEM_TIPOS = [
   'Trabalho de produto',
 ] as const
 
-/** Cor e padrão FIXOS por tipo de demanda, iguais em todo o sistema (spec 5; cor nunca é o único canal). */
+/** Cor de cada tipo, na ordem de ORDEM_TIPOS: uma cor sólida distinta por tipo (a 7 é do "Outros"). */
+const CORES_DOS_TIPOS: readonly IndiceCor[] = [1, 2, 3, 4, 5, 6, 8, 9, 10]
+
+/** Cor FIXA por tipo de demanda, igual em todo o sistema; sempre sólida, sem hachura nem textura (pedido 113, E13.1). */
 export function marcaDoTipo(tipo: string): { cor: IndiceCor; padrao: Padrao } {
+  // Tipo fora da lista cai no primeiro (indexOf devolve -1); o índice fica sempre dentro das 9 cores.
   const i = Math.max(0, (ORDEM_TIPOS as readonly string[]).indexOf(tipo))
-  // Cor (ciclo de 6) e padrão (ciclo de 5) combinados dão marcas únicas até 30 tipos.
-  return { cor: corNaPosicao(i), padrao: PADROES[i % PADROES.length] as Padrao }
+  return { cor: CORES_DOS_TIPOS[i] as IndiceCor, padrao: 'liso' }
 }
 
 /** Rótulo da unidade no eixo Y (R3): vertical, à esquerda ou à direita do eixo. */

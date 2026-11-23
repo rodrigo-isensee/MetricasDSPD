@@ -131,6 +131,46 @@ describe('Barras', () => {
     expect(preenchimento('Gama')).toMatch(/-hachura-4\)$/)
   })
 
+  it('barras empilhadas: cor sólida distinta por categoria, sem hachura nem textura, mesmo com padrão informado', () => {
+    const cats = [{ rotulo: 'Jan', valores: { p1: 2, p2: 3, p3: 1 } }]
+    const ss = [
+      { chave: 'p1', rotulo: 'P1', padrao: 'hachura' as const },
+      { chave: 'p2', rotulo: 'P2', padrao: 'pontos' as const },
+      { chave: 'p3', rotulo: 'P3' },
+    ]
+    const { container } = render(
+      <Barras categorias={cats} series={ss} modo="empilhado" descricao="Volume por prioridade" />,
+    )
+    const legenda = screen.getByRole('list', { name: 'Legenda' })
+    const cores = ['P1', 'P2', 'P3'].map((r) =>
+      within(legenda).getByText(r).querySelector('rect[rx]')?.getAttribute('fill'),
+    )
+    expect(cores).toEqual(['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)'])
+    expect(container.querySelector('.recharts-bar-rectangle [fill^="url("]')).toBeNull()
+  })
+
+  it('barras empilhadas: segmentos com borda var(--superficie); lado a lado usa a cor da série', () => {
+    const cats = [{ rotulo: 'Jan', valores: { p1: 2, p2: 3 } }]
+    const ss = [
+      { chave: 'p1', rotulo: 'P1' },
+      { chave: 'p2', rotulo: 'P2' },
+    ]
+    const { container, unmount } = render(
+      <Barras categorias={cats} series={ss} modo="empilhado" descricao="Volume" />,
+    )
+    const bordas = Array.from(container.querySelectorAll('.recharts-bar-rectangle path')).map((e) =>
+      e.getAttribute('stroke'),
+    )
+    expect(bordas.length).toBeGreaterThan(0)
+    expect(new Set(bordas)).toEqual(new Set(['var(--superficie)']))
+    unmount()
+    const lado = render(<Barras categorias={cats} series={ss} descricao="Volume" />)
+    const bordasLado = Array.from(
+      lado.container.querySelectorAll('.recharts-bar-rectangle path'),
+    ).map((e) => e.getAttribute('stroke'))
+    expect(bordasLado).not.toContain('var(--superficie)')
+  })
+
   it('tooltip da linha usa o formatador próprio da linha', async () => {
     const { container } = render(
       <Barras
