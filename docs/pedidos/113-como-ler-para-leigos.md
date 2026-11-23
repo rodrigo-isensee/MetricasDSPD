@@ -16,6 +16,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E4. WIP (O1) zerado: o número de itens em andamento aparece 0 com trabalho em andamento (2a); diagnosticar e corrigir; limite de WIP = 2 itens por pessoa do time, sem medir nem mostrar por pessoa · `confirmado`
 - E5. O4 Vazão semanal abre já empilhado por tipo (caixa marcada por padrão, o dono ainda desmarca), com legenda dos tipos, tabela e mediana certas · `confirmado`
 - E6. O7 Entrada x saída por tipo vira um gráfico só, com os tipos em cores na mesma barra (por mês, entrada e saída lado a lado, empilhadas por tipo, uma legenda), tabela e meta conferíveis · `confirmado`
+- E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
 - Mudar cálculo, número, regra de métrica ou layout dos cartões.
@@ -36,3 +37,5 @@ DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número d
 - 2026-11-23 14:31: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-1.md 5539dbfe9f2c2a426bcf244493a81fee8cd2cb3a8f6cb5688e21552dc80a8427
 - 2026-11-23 14:31: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-1.md 4c4ae4802c3b6aff00e63d172b6aaf557710c84244a88f90cd3d48b831429b48
 - 2026-11-23 14:31: correção do dono pelo assistente: O7 Entrada x saída por tipo vira UM gráfico só, tipos em cores na mesma barra; leitura sugerida: por mês, entrada e saída lado a lado, cada uma empilhada por tipo, mesma cor por tipo e uma legenda; tabela e meta (saída >= entrada por tipo no trimestre) conferíveis; pode ir junto com o O4.
+- 2026-11-23 14:31: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-1.md 01d998aa4a815097024483a25c3e72ed1ae75646037e5615fe86ad17d3113b75
+- 2026-11-23 14:32: correção do dono pelo assistente: O5 Eficiência de fluxo, o Como ler e Como é calculado explica em linguagem simples Mediana por item (barra azul) e Razão agregada (barra hachurada laranja) e por que dão valores diferentes no mesmo tipo (ex.: Bug interno 90 x ~60 por cento); texto sugerido a conferir com o cálculo real. Entra nos textos para leigos (K-586) e vira o cartão K-590.
