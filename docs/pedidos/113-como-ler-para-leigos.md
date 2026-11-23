@@ -21,6 +21,8 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E10. Regra dos 20 itens (4a): estatística mostrada abaixo de 20 com o aviso amostra pequena e a contagem; mudança de critério registrada e marcada · `confirmado`
 - E11. Na homolog, a trava de mudança de critério da coleta não trava (vale só na produção): hoje pela operação (ac:ref-sync e --reconhecer-mudanca), depois por código · `confirmado`
 - E12. O3 Tempo de ciclo: trocar o gráfico por um de leitura mais clara para leigos · `confirmado`
+- E13. Barras empilhadas por categoria com cores sólidas, sem hachura (todo gráfico do tipo), depois da homolog das 16h · `confirmado`
+- E14. S3: frase-resumo e gráfico com o mesmo recorte · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
@@ -115,3 +117,4 @@ DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta 
 - 2026-11-23 14:57: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-5.md 50e4d55230f69d1761f69aef4cf0d51a6f5175b5cc2647b835ad31ea1c92c97b
 - 2026-11-23 14:57: textos do Operacional commitados no front (aca608e6, outro repositório) com carimbo; portões E1.3 review e E1.4 QA lançados. O1 com pareceres e teste commitados (39c4b4b2); revalidação do QA E4.6 lançada. Falta a revalidação do QA do O4 e O7 (E5.7) em curso.
 - 2026-11-23 15:00: E4.6 (revalidação do QA do O1) aprovada em 39c4b4b2: mutante do A1 morto; A2 recomendado (e2e OP-09 não confere o número grande) vira cartão. O1 verde; MR pedido (fila1693).
+- 2026-11-23 15:00: correção do dono pelo assistente (~15h, depois da homolog das 16h): nos gráficos de barras empilhadas por categoria (ex.: S3 Volume mensal por prioridade, P1 a P5), trocar hachuras e padrões por cores sólidas distintas, com legenda; vale para todo gráfico desse tipo (inclui O4 e O7); acessibilidade por contraste, rótulo e tabela; a barra Em andamento pode manter tratamento diferente. Achado no S3: a frase diz 175 chamados em out/2026 com 11 por cento em P1 e P2, mas a barra vai até ~125; conferir o recorte (mudança de critério de 19/11).
