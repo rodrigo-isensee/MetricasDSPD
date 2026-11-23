@@ -23,6 +23,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E12. O3 Tempo de ciclo: trocar o gráfico por um de leitura mais clara para leigos · `confirmado`
 - E13. Barras empilhadas por categoria com cores sólidas, sem hachura (todo gráfico do tipo), depois da homolog das 16h · `confirmado`
 - E14. S3: frase-resumo e gráfico com o mesmo recorte · `confirmado`
+- E15. Acelerato só com Incidente, em qualquer aba (7a); Requisição e Problema saem; mudança de critério registrada e marcada · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
@@ -62,6 +63,7 @@ PERGUNTA AO DONO (2026-11-23 14:42): "PERGUNTA AO DONO (P-113-PRAZO): para os te
 DECISÃO DO DONO (2026-11-23 14:43): textos para leigos: o time aplica já a proposta do UX nos cartões do Operacional e o dono valida na própria homolog; os outros painéis depois → "5a" · atributos: confere=seguro; forge=0.47.15
 DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta (parametros-mudaram, vocabulario_sha256 no Acelerato) não deve travar a homolog; vale só para a produção; hoje: ac:ref-sync e coleta com --reconhecer-mudanca na homolog; depois: mudança permanente no back (cartão K-593) → "na hml voce pode parar de mostrar o erro de mudanca de de creterio ele so vale para a producao" · atributos: confere=seguro; forge=0.47.15
 PERGUNTA AO DONO (2026-11-23 15:01): "PERGUNTA AO DONO (P-113-INC): só Incidente conta no Acelerato; Requisição e Problema saem da aba Sustentação. Os cartões de sustentação que aparecem no Operacional (O17, S8 a S12 e os mostrados lá) seguem a mesma regra? 7a) [recomendada] [reversível] sim, todo cálculo do Acelerato passa a contar só Incidente, em qualquer aba, como mudança de critério com data e marca nos gráficos; 7b) só a aba Sustentação muda; o que aparece no Operacional fica como está."
+DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só a categoria Incidente, em qualquer aba (Sustentação e os cartões de sustentação do Operacional); Requisição e Problema saem; mudança de critério com data e marca nos gráficos (T2.6); depois da homolog das 16h → "7a" · atributos: confere=seguro; forge=0.47.15
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.

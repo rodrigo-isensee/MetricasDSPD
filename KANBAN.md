@@ -75,6 +75,7 @@
 | K-594 | [ux + web] O3 Tempo de ciclo com gráfico de leitura clara para leigos (o atual está ilegível, dono 23/11); UX propõe em 15 min, react-frontend aplica | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 14:55 | correção do dono, urgente |
 | K-595 | [ux + web] Barras empilhadas por categoria com cores sólidas, sem hachura nem padrão (S3 P1 a P5, O4, O7 e todo gráfico do tipo); legenda por cor; acessibilidade por contraste, rótulo e tabela; Em andamento pode manter tratamento próprio | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 15:00 | correção do dono; depois da homolog das 16h |
 | K-596 | [web + back] S3 Volume mensal por prioridade: a frase-resumo diz 175 chamados em out/2026 e a barra vai até ~125; conferir se frase e gráfico usam o mesmo recorte (mudança de critério de 19/11) | 113 | forge:react-frontend | 2026-11-23 | 2026-11-23 15:00 | achado do dono; depois da homolog das 16h |
+| K-597 | [arquitetura + back] Acelerato só com a categoria Incidente (decisão 7a do dono, 23/11): Requisição e Problema saem de todo cálculo do Acelerato, em qualquer aba; mudança de critério com data e marca (T2.6) | 113 | forge:software-architect | 2026-11-23 | 2026-11-23 15:05 | depois da homolog das 16h; muda o back |
 
 ## Idear e prototipar (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
