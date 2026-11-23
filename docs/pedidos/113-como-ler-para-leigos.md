@@ -13,6 +13,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E1. Reescrever, para leigos, o "Como ler" e o "Como é calculado" de todos os cartões do painel Operacional, inclusive os de sustentação que aparecem nele · `confirmado`
 - E2. Explicar em palavras simples, com exemplo, cada termo hoje solto (P50, P85, P95, janela de 12 semanas, dias úteis, amostra mínima de 20, e os outros que o inventário achar) · `confirmado`
 - E3. O dono vê e aprova os textos novos antes de irem para a tela (protótipo de texto) · `confirmado`
+- E4. WIP (O1) zerado: o número de itens em andamento aparece 0 com trabalho em andamento (2a); diagnosticar e corrigir; limite de WIP = 2 itens por pessoa do time, sem medir nem mostrar por pessoa · `confirmado`
 
 ## Fora do escopo
 - Mudar cálculo, número, regra de métrica ou layout dos cartões.
@@ -21,5 +22,10 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 ## Etapas
 - E1.1 (ux-designer): inventário dos textos Como ler e Como é calculado de cada cartão do Operacional no repositório do front, glossário dos termos e proposta de texto para leigos, para o dono validar.
 
+## Decisões do usuário (registro literal)
+PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
+DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número de itens em andamento; regra do dono: limite de WIP = 2 itens por pessoa do time, sem medir por pessoa; diagnóstico só leitura pelo arquiteto antes de mudar → "2a" · atributos: confere=seguro; forge=0.47.14
+
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
+- 2026-11-23 14:24: pedido do dono (literal): "outro ponto o wip e de 2 por pessoa do time vi que esta zerado na metrica de wip." Recibo enviado com a pergunta 2 (o que está zerado: itens, limite ou os dois).

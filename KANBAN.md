@@ -65,6 +65,7 @@
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
 |---|---|---|---|---|---|---|
 | K-586 | [ux + web] Como ler e Como é calculado do Operacional para leigos: todos os cartões do Operacional (inclusive os de sustentação nele), termos P50, P85, P95, janela de 12 semanas, dias úteis e amostra mínima explicados com exemplo; o dono valida os textos antes da tela | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 14:23 | prioridade do dono; pedido 112 em pausa |
+| K-587 | [bug BM + regra] WIP do Operacional (O1) mostra 0 itens em andamento com trabalho em andamento (decisão 2a); limite = 2 itens por pessoa do time (dono, 23/11), sem medir por pessoa; diagnóstico só leitura do arquiteto antes da correção | 113 | forge:software-architect | 2026-11-23 | 2026-11-23 14:26 | prioridade do dono |
 
 ## Idear e prototipar (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
