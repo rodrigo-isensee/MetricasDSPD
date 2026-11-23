@@ -56,6 +56,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E5.8 (react-frontend): volta do QA do O7 (eixo a 375 px).
 - E5.9 (qa-engineer): revalidação do QA do O7 (eixo a 375 px).
 - E2.1 (react-frontend): P50 na mesma régua do P85 e do P95.
+- E13.1 (react-frontend): K-595, barras empilhadas por categoria com cores sólidas.
+- E14.1 (react-frontend): K-596, frase do S3 e gráfico com o mesmo recorte.
+- E15.2 (software-architect): análise das contagens da coleta e do Sem tipo nas horas.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -68,6 +71,7 @@ DECISÃO DO DONO (2026-11-23 14:43): textos para leigos: o time aplica já a pro
 DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta (parametros-mudaram, vocabulario_sha256 no Acelerato) não deve travar a homolog; vale só para a produção; hoje: ac:ref-sync e coleta com --reconhecer-mudanca na homolog; depois: mudança permanente no back (cartão K-593) → "na hml voce pode parar de mostrar o erro de mudanca de de creterio ele so vale para a producao" · atributos: confere=seguro; forge=0.47.15
 PERGUNTA AO DONO (2026-11-23 15:01): "PERGUNTA AO DONO (P-113-INC): só Incidente conta no Acelerato; Requisição e Problema saem da aba Sustentação. Os cartões de sustentação que aparecem no Operacional (O17, S8 a S12 e os mostrados lá) seguem a mesma regra? 7a) [recomendada] [reversível] sim, todo cálculo do Acelerato passa a contar só Incidente, em qualquer aba, como mudança de critério com data e marca nos gráficos; 7b) só a aba Sustentação muda; o que aparece no Operacional fica como está."
 DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só a categoria Incidente, em qualquer aba (Sustentação e os cartões de sustentação do Operacional); Requisição e Problema saem; mudança de critério com data e marca nos gráficos (T2.6); depois da homolog das 16h → "7a" · atributos: confere=seguro; forge=0.47.15
+PERGUNTA AO DONO (2026-11-23 15:23): "PERGUNTA AO DONO (P-113-ORG): a coleta achou 628 chamados SSSC das equipes do DSPD em organizações fora das 2 do recorte (ADR 0023 item 5); pela regra, o painel de sustentação só publica dado real depois da sua resposta. 8a) [recomendada] [reversível] manter o recorte nas 2 organizações do DSPD e publicar, com o aviso de quantos chamados ficaram fora; 8b) [reversível] incluir também essas organizações (o time levanta quais são, só a lista de organizações, antes de mudar); 8c) não publicar até o time levantar quais são."
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -139,3 +143,7 @@ DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só
 - 2026-11-23 15:16: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-8.md 1355537047d6fcc9931f5b2c53e939b1b9dc63749b5a88812f53fac2108ec11a
 - 2026-11-23 15:17: E2.1 (react-frontend, P50 na mesma régua do P85 e do P95) aberta na worktree front-113-p50, a partir da branch dos textos (416e983, outro repositório); vai na segunda subida com o O4 e o O7.
 - 2026-11-23 15:19: E5.9 (revalidação do QA do O7) aprovada em 1d558d1c: eixo sem sobreposição a 375 e a 1280 px; bug K-589-2 fechado. O4 e O7 verdes; MR e lote da segunda subida pedidos (fila1697).
+- 2026-11-23 15:23: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-9.md f3b106e14897b0ebf071077bee9884d9dc6ff155e2ab7e09187f84fbe42f60cc
+- 2026-11-23 15:23: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-10.md d795dc007c1dad387d328c6ba181352618c54fc7553e5c57c6dcca11facad843
+- 2026-11-23 15:23: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-4.md 453dab1a9137cf17c6f25fbe1cb7d5c87709f13751cc641c640fc2b2684dcb52
+- 2026-11-23 15:23: ordem do dono pelo assistente (15:22): acelerar, usar 4 agentes em paralelo nas correções que não mexem nos lotes do 113 em curso: cores sólidas, frase do S3, pergunta dos 628 chamados SSSC e contagens da coleta, investigação do Sem tipo nas horas por tipo (17 por cento das horas com type_id nulo) e o P50. Nunca dois pronto juntos; e2e serial; pesados pela fila do assistente.
