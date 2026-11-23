@@ -28,10 +28,12 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E4.1 (software-architect): K-587, diagnóstico do WIP zerado no Operacional.
 - E5.1 (react-frontend): K-588 e K-589, O4 empilhado por tipo e O7 em um gráfico só.
 - E8.1 (ux-designer): K-586, textos para leigos do Tático, Estratégico e Sustentação.
+- E9.1 (react-frontend): K-591, ao escolher o setor a lista de times mostra só os times dele.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
 DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número de itens em andamento; regra do dono: limite de WIP = 2 itens por pessoa do time, sem medir por pessoa; diagnóstico só leitura pelo arquiteto antes de mudar → "2a" · atributos: confere=seguro; forge=0.47.14
+PERGUNTA AO DONO (2026-11-23 14:35): "PERGUNTA AO DONO (P-113-WIP-H): no cartão do WIP, abaixo do número grande, a frase Hoje há N itens e as barras Fila e Execução mostram número maior que zero? 3a) sim, mostram itens; 3b) não, também dão zero; 3c) não sei, vou olhar."
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -48,3 +50,5 @@ DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número d
 - 2026-11-23 14:34: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-2.md 87f12f010e0b96f85005f8246eeb5b1fa245ea6717c312380b6bed548181d07a
 - 2026-11-23 14:34: dono: "preciso delas urgentes". Para ganhar tempo, um segundo ux-designer (E8.1, worktree k586-demais) faz em paralelo os textos do Tático, Estratégico e Sustentação, enquanto o primeiro (E1.1) faz o Operacional; o glossário é unificado na validação.
 - 2026-11-23 14:35: correção do dono (literal): "outro ponto ao selecionar o setor nao esta aparecendo so os times deste setor"
+- 2026-11-23 14:35: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-2.md 07b41c792eb9e0b7c1d8c75401af96d34a6de36526e832a68992072a33c4e6a0
+- 2026-11-23 14:35: E5.1 (O4 e O7) feita na worktree front-113-graficos (outro repositório): O4 abre com Empilhar por tipo marcado; O7 em um único gráfico de barras empilhadas por tipo, com duas categorias por mês (entrada e saída) e uma legenda; tabela e meta intactas; 39 vitest e e2e OP-13 e OP-14 verdes; risco visual: rótulos do eixo com muitos meses (UX olha). Commit, push e carimbo pedidos (fila1682). E4.1 (diagnóstico do WIP) feita, só leitura: H1 (mais provável) o número grande do O1 é Dias dentro do limite, que dá 0 de 0 quando o BusinessMap não tem limit nas colunas, e o WIP real aparece na frase e nas barras; H2 o dado não chega (coluna sem papel ou tipo, ou card sem time). Limite hoje é a soma dos limit de coluna do BusinessMap; o número de pessoas por time não existe em lugar nenhum. Perguntas ao dono: P-113-WIP-H (o que o cartão mostra na frase e nas barras), depois P-113-WIP-LIM (fonte do número de pessoas) e P-113-WIP-QUEM.
