@@ -59,6 +59,8 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.1 (react-frontend): K-595, barras empilhadas por categoria com cores sólidas.
 - E14.1 (react-frontend): K-596, frase do S3 e gráfico com o mesmo recorte.
 - E15.2 (software-architect): análise das contagens da coleta e do Sem tipo nas horas.
+- E2.2 (tech-lead): review do P50 na mesma régua.
+- E2.3 (qa-engineer): QA do P50 na mesma régua.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -72,6 +74,7 @@ DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta 
 PERGUNTA AO DONO (2026-11-23 15:01): "PERGUNTA AO DONO (P-113-INC): só Incidente conta no Acelerato; Requisição e Problema saem da aba Sustentação. Os cartões de sustentação que aparecem no Operacional (O17, S8 a S12 e os mostrados lá) seguem a mesma regra? 7a) [recomendada] [reversível] sim, todo cálculo do Acelerato passa a contar só Incidente, em qualquer aba, como mudança de critério com data e marca nos gráficos; 7b) só a aba Sustentação muda; o que aparece no Operacional fica como está."
 DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só a categoria Incidente, em qualquer aba (Sustentação e os cartões de sustentação do Operacional); Requisição e Problema saem; mudança de critério com data e marca nos gráficos (T2.6); depois da homolog das 16h → "7a" · atributos: confere=seguro; forge=0.47.15
 PERGUNTA AO DONO (2026-11-23 15:23): "PERGUNTA AO DONO (P-113-ORG): a coleta achou 628 chamados SSSC das equipes do DSPD em organizações fora das 2 do recorte (ADR 0023 item 5); pela regra, o painel de sustentação só publica dado real depois da sua resposta. 8a) [recomendada] [reversível] manter o recorte nas 2 organizações do DSPD e publicar, com o aviso de quantos chamados ficaram fora; 8b) [reversível] incluir também essas organizações (o time levanta quais são, só a lista de organizações, antes de mudar); 8c) não publicar até o time levantar quais são."
+DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações do recorte: o recorte continua nas 2 organizações do DSPD e o painel de sustentação publica dado real, com o aviso de quantos chamados ficaram fora (ADR 0023 item 5 respondida) → "8a" · atributos: confere=seguro; forge=0.47.15
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -147,3 +150,6 @@ PERGUNTA AO DONO (2026-11-23 15:23): "PERGUNTA AO DONO (P-113-ORG): a coleta ach
 - 2026-11-23 15:23: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-10.md d795dc007c1dad387d328c6ba181352618c54fc7553e5c57c6dcca11facad843
 - 2026-11-23 15:23: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-4.md 453dab1a9137cf17c6f25fbe1cb7d5c87709f13751cc641c640fc2b2684dcb52
 - 2026-11-23 15:23: ordem do dono pelo assistente (15:22): acelerar, usar 4 agentes em paralelo nas correções que não mexem nos lotes do 113 em curso: cores sólidas, frase do S3, pergunta dos 628 chamados SSSC e contagens da coleta, investigação do Sem tipo nas horas por tipo (17 por cento das horas com type_id nulo) e o P50. Nunca dois pronto juntos; e2e serial; pesados pela fila do assistente.
+- 2026-11-23 15:26: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-5.md 57301e3ceeee6db45cdf39c568ed0b740367a9ac087f7c33653a3056f5eb5229
+- 2026-11-23 15:26: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-7.md a946d42770d083c6276abee49fd7c9e671c36580be35bbb4398dbb74cfd9cccd
+- 2026-11-23 15:26: P50 na mesma régua commitado no front (2ff08ea2, outro repositório) e carimbo; portões E2.2 review e E2.3 QA lançados; o MR só entra depois do E (!108).
