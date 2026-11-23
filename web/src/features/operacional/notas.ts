@@ -50,7 +50,7 @@ export const NOTAS_OPERACIONAL: Record<
   O4: {
     oQueE: textoTermo('vazao'),
     comoSeCalcula:
-      'Contamos quantas demandas foram entregues em cada semana. Subtarefas não entram. Um item reaberto volta a ser o item original, em vez de contar como um item novo. Mostramos a faixa (do mínimo ao máximo semanal) e a mediana: a semana do meio, com metade das semanas acima e metade abaixo.',
+      'Contamos quantas demandas foram entregues em cada semana. Subtarefas não entram. Um item reaberto volta a ser o item original, em vez de contar como um item novo. Mostramos a faixa (do mínimo ao máximo semanal) e a mediana: a semana do meio, com 50 de cada 100 semanas acima e 50 abaixo.',
     comoLer:
       'Olhe a faixa em que a vazão costuma ficar e a linha da mediana. Faixa estreita quer dizer ritmo estável e previsão mais fácil; faixa larga quer dizer semanas muito diferentes entre si. É com esse ritmo que se prevê quanto cabe em cada prazo.',
     meta: 'Reduzir a amplitude da variação.',
@@ -82,7 +82,7 @@ export const NOTAS_OPERACIONAL: Record<
     comoSeCalcula:
       'Para cada item que ainda não começou, contamos há quantos dias ele existe: da criação do card até hoje. Aqui os dias são corridos (contam sábados, domingos e feriados), diferente dos outros cartões, que contam dias úteis.',
     comoLer:
-      'A barra da direita (os itens mais velhos) é a mais importante: um item parado há mais de 180 dias provavelmente nunca será feito; decida mantê-lo ou encerrá-lo. As linhas mês a mês mostram a idade típica (P50: metade dos itens parados tem esta idade ou menos) e a idade do P85 (85 de cada 100 itens parados têm esta idade ou menos).',
+      'A barra da direita (os itens mais velhos) é a mais importante: um item parado há mais de 180 dias provavelmente nunca será feito; decida mantê-lo ou encerrá-lo. As linhas mês a mês mostram a idade típica (P50: 50 de cada 100 itens parados têm esta idade ou menos) e a idade do P85 (85 de cada 100 itens parados têm esta idade ou menos).',
     meta: 'Nenhum item acima de 180 dias sem decisão explícita de manter ou encerrar.',
     cuidados:
       'A visão do cliente costuma ter os itens mais velhos porque ninguém arquiva o pedido de outra pessoa; exige que o card nasça na chegada do pedido.',

@@ -71,7 +71,7 @@ export const TERMOS: readonly Termo[] = [
   n(
     'p50',
     'P50 (mediana)',
-    'Tempo típico: metade dos itens terminou em até este tempo. É o valor do meio, o mesmo que a mediana.',
+    'Tempo típico: 50 de cada 100 itens terminaram em até este tempo, ou seja, metade. É o valor do meio, o mesmo que a mediana.',
   ),
   n(
     'p85',
@@ -146,7 +146,7 @@ export const TERMOS: readonly Termo[] = [
   n(
     'prev-p50',
     'P50 da previsão de prazo',
-    'Em 50 de cada 100 simulações o trabalho termina até este período. É o cenário típico, com metade de chance.',
+    'Em 50 de cada 100 simulações o trabalho termina até este período. É o cenário típico.',
   ),
   n(
     'prev-p85',
@@ -161,7 +161,7 @@ export const TERMOS: readonly Termo[] = [
   n(
     'prev-itens-p50',
     'P50 da previsão de quantidade',
-    'Em 50 de cada 100 simulações cabem pelo menos tantos itens no prazo. É o cenário típico, com metade de chance.',
+    'Em 50 de cada 100 simulações cabem pelo menos tantos itens no prazo. É o cenário típico.',
   ),
   n(
     'prev-itens-p85',

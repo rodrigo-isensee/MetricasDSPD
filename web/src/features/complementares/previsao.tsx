@@ -109,8 +109,8 @@ export function CartaoT6({ filtros }: P) {
               )}
               <SemPrioridade {...r.semPrioridade} universo="itens entregues" codigo="T6" />
               <Leia>
-                O P50 é uma chance de meio a meio. A previsão vale se o escopo não crescer; uma
-                prioridade por vez.
+                Em 50 de cada 100 simulações, o prazo sai no P50 ou antes e a quantidade fica no P50
+                ou mais. A previsão vale se o escopo não crescer; uma prioridade por vez.
               </Leia>
             </div>
           </SeletorLocal>
@@ -242,7 +242,7 @@ export function CartaoT15({ filtros }: P) {
       leitura={
         d
           ? ok
-            ? `A metade das sprints dura até ${fmtDiasUteis(ok.p50)} e 85% duram até ${fmtDiasUteis(ok.p85)}; a média é ${fmtDiasUteis(ok.media)}.`
+            ? `50 de cada 100 sprints duram até ${fmtDiasUteis(ok.p50)} e 85 de cada 100 duram até ${fmtDiasUteis(ok.p85)}; a média é ${fmtDiasUteis(ok.media)}.`
             : `Só ${fmtInteiro(d.sprintsNoRecorte)} ${plural(d.sprintsNoRecorte, 'sprint', 'sprints')} no recorte: abaixo de 20 não se publica estatística.`
           : undefined
       }

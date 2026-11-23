@@ -316,17 +316,17 @@ describe('O3 tempo de ciclo (C1 a C3)', () => {
     renderizarApp('/operacional?cadencia=semanal', new FonteFixa({ O3: dto }))
     const el = await cartao('O3')
     expect(within(el).getByTestId('leitura-O3')).toHaveTextContent(
-      'Melhoria: 85% ficam prontos em até 9 dias úteis; metade em até 4 dias úteis. 1 item passou do P95 (limite que 95 de cada 100 itens respeitaram).',
+      'Melhoria: 85 de cada 100 itens ficam prontos em até 9 dias úteis; 50 de cada 100, em até 4 dias úteis. 1 item passou do P95 (limite que 95 de cada 100 itens respeitaram).',
     )
     expect(within(el).queryByText(/^m[eé]dia/i)).not.toBeInTheDocument()
     expect(
-      within(el).getByText('P50, metade dos itens terminou em até 4 dias úteis'),
+      within(el).getByText('P50, 50 de cada 100 itens terminaram em até 4 dias úteis'),
     ).toBeInTheDocument()
     await userEvent.click(within(el).getByRole('tab', { name: /Incidente/ }))
     expect(await within(el).findByTestId('amostra-insuficiente-O3')).toHaveTextContent(
       '19 de 20 itens mínimos',
     )
-    expect(within(el).queryByText(/metade dos itens terminou em até/)).not.toBeInTheDocument()
+    expect(within(el).queryByText(/50 de cada 100 itens terminaram em até/)).not.toBeInTheDocument()
     expect(within(el).getAllByRole('tab').length).toBe(2)
   })
 })

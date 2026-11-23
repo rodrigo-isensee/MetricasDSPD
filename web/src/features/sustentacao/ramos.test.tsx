@@ -216,7 +216,7 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
     ).toBeInTheDocument()
     expect(
       await screen.findByText(
-        'Em 1 prioridade, a metade dos chamados demora mais que o prazo combinado',
+        'Em 1 prioridade, 50 de cada 100 chamados demoram mais que o prazo combinado',
       ),
     ).toBeInTheDocument()
   })
@@ -244,7 +244,7 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
     ).toBeInTheDocument()
     expect(
       await screen.findByText(
-        /Em \d+ prioridades, a metade dos chamados demora mais que o prazo combinado/,
+        /Em \d+ prioridades, 50 de cada 100 chamados demoram mais que o prazo combinado/,
       ),
     ).toBeInTheDocument()
   })

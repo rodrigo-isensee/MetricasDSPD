@@ -514,7 +514,7 @@ function leituraO22(d: ResultadoO22, tipo: string | null): string | undefined {
       : ''
   if (b.distribuicao.status !== 'ok')
     return `Em ${b.tipo}, só ${fmtInteiro(b.distribuicao.n)} ${plural(b.distribuicao.n, 'pedido foi tocado', 'pedidos foram tocados')}: o tempo até a primeira reação não é publicado.${t2}`
-  return `Metade dos pedidos de ${b.tipo} recebe a primeira reação em até ${dias(b.distribuicao.valor.p50)}; 85% em até ${num(b.distribuicao.valor.p85)}.${t2}`
+  return `50 de cada 100 pedidos de ${b.tipo} recebem a primeira reação em até ${dias(b.distribuicao.valor.p50)}; 85 de cada 100, em até ${num(b.distribuicao.valor.p85)}.${t2}`
 }
 
 /** O22: tempo até a primeira reação humana, por tipo (um por vez), e o retrato dos pedidos ainda sem toque. */

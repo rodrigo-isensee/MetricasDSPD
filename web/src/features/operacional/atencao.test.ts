@@ -139,7 +139,7 @@ describe('atencao.ts: Sustentação e contagens', () => {
     const a = itensSustentacao(s2([true, 'fora']), s1(['fora', true], ['fora', true]))
     expect(a.map((i) => [i.id, i.para, i.texto])).toEqual([
       ['s2', '#s2', 'Em 1 prioridade, menos de 90% dos chamados cumprem o prazo'],
-      ['s1', '#s1', 'Em 2 prioridades, a metade dos chamados demora mais que o prazo combinado'],
+      ['s1', '#s1', 'Em 2 prioridades, 50 de cada 100 chamados demoram mais que o prazo combinado'],
     ])
     expect(itensSustentacao(s2([true, 'dentro']), s1(['dentro', true]))).toEqual([])
   })

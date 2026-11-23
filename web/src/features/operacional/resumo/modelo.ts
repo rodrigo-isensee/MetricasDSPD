@@ -164,7 +164,7 @@ export function numeroP85(o3: ResultadoDe<'O3'>): NumeroModelo {
       ...base,
       valor: fmtNumero(e.valor.p85, 0),
       leitura: `85 de cada 100 itens do tipo ${c.tipo} foram entregues em até ${fmtNumero(e.valor.p85, 0)} dias úteis, contando do início do trabalho à entrega. Quanto menor, melhor.`,
-      secundario: `Tempo típico: metade dos itens saiu em até ${fmtNumero(e.valor.p50, 0)} dias úteis`,
+      secundario: `Tempo típico: 50 de cada 100 itens saíram em até ${fmtNumero(e.valor.p50, 0)} dias úteis`,
       base: frase,
     }
   return {
@@ -299,13 +299,13 @@ export function numeroS1(s1: ResultadoDe<'S1'>): NumeroModelo {
           leitura:
             k === 0
               ? m === 1
-                ? 'Bom: na única prioridade avaliada, a metade dos chamados não passou do prazo.'
-                : `Bom: em nenhuma das ${fmtInteiro(m)} prioridades a metade dos chamados passou do prazo.`
-              : `Atenção: ${m === 1 ? 'na única prioridade avaliada' : `em ${fmtInteiro(k)} de ${fmtInteiro(m)} prioridades`}, a metade dos chamados demorou mais que o prazo combinado.`,
+                ? 'Bom: na única prioridade avaliada, 50 de cada 100 chamados foram resolvidos dentro do prazo.'
+                : `Bom: em nenhuma das ${fmtInteiro(m)} prioridades, 50 de cada 100 chamados demoraram mais que o prazo combinado.`
+              : `Atenção: ${m === 1 ? 'na única prioridade avaliada' : `em ${fmtInteiro(k)} de ${fmtInteiro(m)} prioridades`}, 50 de cada 100 chamados demoraram mais que o prazo combinado.`,
         }
       : {}),
     base: baseChamados(s1.base.n),
-    meta: 'Esperado: em cada prioridade, metade dos chamados é resolvida dentro do prazo combinado. Quanto menos prioridades fora do prazo, melhor.',
+    meta: 'Esperado: em cada prioridade, 50 de cada 100 chamados são resolvidos dentro do prazo combinado. Quanto menos prioridades fora do prazo, melhor.',
     ...(m > 0 ? { status: k > 0 ? ('fora' as const) : ('dentro' as const) } : {}),
     ...(m > 0 ? {} : { insuficiente: NENHUMA }),
     link: LINK_NUMERO.s1,

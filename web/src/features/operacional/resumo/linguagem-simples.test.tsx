@@ -74,22 +74,22 @@ describe('Resumo em linguagem simples (E2.354)', () => {
 
   it('CA-3: leitura do cartão de prazo, com zero e com k maior que zero', () => {
     expect(numeroS1(sust([prio(false, true), prio(false, true)])).leitura).toBe(
-      'Bom: em nenhuma das 2 prioridades a metade dos chamados passou do prazo.',
+      'Bom: em nenhuma das 2 prioridades, 50 de cada 100 chamados demoraram mais que o prazo combinado.',
     )
     expect(numeroS1(sust([prio(true, true), prio(false, true), prio(false, true)])).leitura).toBe(
-      'Atenção: em 1 de 3 prioridades, a metade dos chamados demorou mais que o prazo combinado.',
+      'Atenção: em 1 de 3 prioridades, 50 de cada 100 chamados demoraram mais que o prazo combinado.',
     )
     expect(numeroS2(sust([prio(false, true), prio(false, true)])).leitura).toBe(
       'Bom: em todas as 2 prioridades, 90% ou mais dos chamados foram atendidos e resolvidos no prazo.',
     )
   })
 
-  it('prioridade única avaliada: S1 e S2 dizem "não passou" no bom e "na única" na atenção', () => {
+  it('prioridade única avaliada: S1 e S2 dizem o bom e "na única" na atenção', () => {
     expect(numeroS1(sust([prio(false, true)])).leitura).toBe(
-      'Bom: na única prioridade avaliada, a metade dos chamados não passou do prazo.',
+      'Bom: na única prioridade avaliada, 50 de cada 100 chamados foram resolvidos dentro do prazo.',
     )
     expect(numeroS1(sust([prio(true, true)])).leitura).toBe(
-      'Atenção: na única prioridade avaliada, a metade dos chamados demorou mais que o prazo combinado.',
+      'Atenção: na única prioridade avaliada, 50 de cada 100 chamados demoraram mais que o prazo combinado.',
     )
     expect(numeroS2(sust([prio(false, true)])).leitura).toBe(
       'Bom: na única prioridade avaliada, 90% ou mais dos chamados foram atendidos e resolvidos no prazo.',
@@ -122,7 +122,9 @@ describe('Resumo em linguagem simples (E2.354)', () => {
       unmount()
       return texto
     }
-    expect(ver(true)).toBe('Em nenhuma das 2 prioridades a metade dos chamados passou do prazo.')
+    expect(ver(true)).toBe(
+      'Em nenhuma das 2 prioridades, 50 de cada 100 chamados demoraram mais que o prazo combinado.',
+    )
     expect(ver(false)).toMatch(/^Bom: /)
   })
 

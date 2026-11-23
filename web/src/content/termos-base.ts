@@ -13,7 +13,7 @@ export type PercentilPublicado = (typeof PERCENTIS_PUBLICADOS)[number]
 export const PORQUE_MINIMO = `Com menos de ${MINIMO_AMOSTRA} itens, o percentil muda muito de uma semana para outra e enganaria.`
 
 const LEITURA_PERCENTIL: Record<PercentilPublicado, string> = {
-  p50: 'P50, metade dos itens terminou em até',
+  p50: 'P50, 50 de cada 100 itens terminaram em até',
   p85: 'P85, 85 de cada 100 itens terminaram em até',
   p95: 'P95, 95 de cada 100 itens terminaram em até',
 }
