@@ -69,6 +69,7 @@
 | K-588 | [web] O4 Vazão semanal abre empilhado por tipo (Empilhar por tipo marcado por padrão; o usuário desmarca); legenda com os tipos, Ver como tabela e linha da mediana conferidas | 113 | forge:react-frontend | 2026-11-23 | 2026-11-23 14:31 | correção do dono |
 | K-589 | [ux + web] O7 Entrada x saída por tipo em um gráfico só: por mês, entrada e saída lado a lado, empilhadas por tipo, mesma cor por tipo, uma legenda; tabela e meta (saída >= entrada por tipo no trimestre) conferíveis | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 14:33 | correção do dono; junto com o K-588 (mesma área de gráficos de tipo) |
 | K-590 | [ux + web] O5 Eficiência de fluxo: Como ler explica Mediana por item (barra azul) e Razão agregada (barra laranja hachurada) e por que diferem no mesmo tipo, conferido com o cálculo real | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 14:34 | correção do dono; texto entra junto com o K-586 |
+| K-591 | [web, talvez API] Filtro: ao escolher um setor, a lista de times deve mostrar só os times daquele setor (hoje mostra todos) | 113 | forge:react-frontend | 2026-11-23 | 2026-11-23 14:36 | correção do dono, urgente |
 
 ## Idear e prototipar (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |

@@ -17,6 +17,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E5. O4 Vazão semanal abre já empilhado por tipo (caixa marcada por padrão, o dono ainda desmarca), com legenda dos tipos, tabela e mediana certas · `confirmado`
 - E6. O7 Entrada x saída por tipo vira um gráfico só, com os tipos em cores na mesma barra (por mês, entrada e saída lado a lado, empilhadas por tipo, uma legenda), tabela e meta conferíveis · `confirmado`
 - E8. Diretriz do dono (23/11): a regra dos textos para leigos vale para todos os gráficos de todos os painéis (Operacional primeiro, depois Tático, Estratégico e Sustentação), inclusive o O9 dos três relógios: termo técnico explicado no próprio cartão com exemplo usando os números do gráfico, o que é medido com início e fim, rótulos do dia a dia junto do termo · `confirmado`
+- E9. Filtro: ao escolher um setor, a lista de times mostra só os times daquele setor · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
@@ -46,3 +47,4 @@ DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número d
 - 2026-11-23 14:33: diretriz do dono pelo assistente (23/11): vale para TODOS os gráficos, não só o Operacional; em cada cartão: (1) todo termo técnico do gráfico, legenda ou frase-resumo explicado no Como ler, em frase simples, com exemplo usando os números do próprio gráfico (ex.: P85 = 85 de cada 100 demandas ficaram prontas em até X dias; é o prazo seguro para prometer); (2) o que é medido diz em uma ou duas frases o que conta, onde começa e onde termina; (3) as explicações ficam no próprio cartão, não em página separada; (4) rótulos do dia a dia junto do termo técnico (normalmente com P50, quase sempre com P85). Inclui o O9 (três relógios Cliente, Equipe e Ciclo).
 - 2026-11-23 14:34: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-2.md 87f12f010e0b96f85005f8246eeb5b1fa245ea6717c312380b6bed548181d07a
 - 2026-11-23 14:34: dono: "preciso delas urgentes". Para ganhar tempo, um segundo ux-designer (E8.1, worktree k586-demais) faz em paralelo os textos do Tático, Estratégico e Sustentação, enquanto o primeiro (E1.1) faz o Operacional; o glossário é unificado na validação.
+- 2026-11-23 14:35: correção do dono (literal): "outro ponto ao selecionar o setor nao esta aparecendo so os times deste setor"
