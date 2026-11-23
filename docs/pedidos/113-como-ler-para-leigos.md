@@ -24,6 +24,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13. Barras empilhadas por categoria com cores sólidas, sem hachura (todo gráfico do tipo), depois da homolog das 16h · `confirmado`
 - E14. S3: frase-resumo e gráfico com o mesmo recorte · `confirmado`
 - E15. Acelerato só com Incidente, em qualquer aba (7a); Requisição e Problema saem; mudança de critério registrada e marcada · `confirmado`
+- E16. Apontamento com dois modos de recorte que se excluem (por projeto, ou por setor e equipe), com o outro modo travado e explicado · `confirmado`
 - E7. O5 Eficiência de fluxo: o Como ler explica Mediana por item e Razão agregada e por que diferem no mesmo tipo, conferido com o cálculo real · `confirmado`
 
 ## Fora do escopo
@@ -204,3 +205,4 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 16:23: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-10.md cb2474cff914d4ee31a70173f98325c623937ef26604240dc339a6232d135af3
 - 2026-11-23 16:24: A com o teste do app commitado (ccfcd436, outro repositório), lote enfileirado depois do F; revalidação do QA E5.11 lançada. G com a volta commitada (9e8916ed) e o A mesclado nela (0068d2bd); revalidações da G depois dos portões do S3.
 - 2026-11-23 16:30: E5.11 (revalidação do QA do A) aprovada em ccfcd436 (outro repositório). O4 e O7 verdes nos portões; merge liberado com o lote verde (fila1716).
+- 2026-11-23 16:31: correção do dono pelo assistente (~16h25), aba Apontamento: dois modos de recorte que se excluem: por projeto (todos os apontamentos de todas as pessoas que trabalharam no projeto, de qualquer setor ou equipe) ou por setor e equipe (só as pessoas daquele time e os apontamentos delas, em qualquer projeto); ao escolher um modo, os filtros do outro ficam desabilitados ou limpos, com uma frase dizendo por quê; os demais filtros valem para os dois.

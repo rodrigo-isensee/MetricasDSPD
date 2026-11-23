@@ -78,6 +78,7 @@
 | K-597 | [arquitetura + back] Acelerato só com a categoria Incidente (decisão 7a do dono, 23/11): Requisição e Problema saem de todo cálculo do Acelerato, em qualquer aba; mudança de critério com data e marca (T2.6) | 113 | forge:software-architect | 2026-11-23 | 2026-11-23 15:05 | depois da homolog das 16h; muda o back |
 | K-598 | [web] Aviso na Sustentação de quantos chamados SSSC ficaram fora das 2 organizações do recorte (decisão 8a do dono, ADR 0023 item 5) | 113 | forge:react-frontend | 2026-11-23 | 2026-11-23 15:30 | depois da homolog das 16h |
 | K-599 | [bm + apontamento] Sem tipo nas horas por tipo (cerca de 17 por cento das horas com type_id nulo): causa provável é a coluna criada sem preencher o passado (migração 0029; releitura só até 12 meses); confirmar com a consulta QB na homolog e decidir o preenchimento | 113 | forge:node-backend | 2026-11-23 | 2026-11-23 15:30 | diagnóstico E15.2; consulta só de contagem pelo assistente |
+| K-600 | [arquitetura + web, talvez back] Apontamento com dois modos de recorte que se excluem: por projeto (todas as pessoas que trabalharam nele, de qualquer time) ou por setor e equipe (só as pessoas do time, em qualquer projeto); o outro modo fica travado com uma frase; demais filtros valem nos dois | 113 | forge:software-architect | 2026-11-23 | 2026-11-23 16:32 | correção do dono; se mexer no back, não sobe hoje |
 
 ## Idear e prototipar (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
