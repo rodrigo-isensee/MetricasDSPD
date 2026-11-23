@@ -74,6 +74,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E14.2 (tech-lead): review da frase do S3.
 - E14.3 (qa-engineer): QA da frase do S3.
 - E5.11 (qa-engineer): revalidação do QA do O4 e O7 (teste do app).
+- E16.1 (software-architect): K-600, plano dos dois modos de recorte do Apontamento.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -206,3 +207,5 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 16:24: A com o teste do app commitado (ccfcd436, outro repositório), lote enfileirado depois do F; revalidação do QA E5.11 lançada. G com a volta commitada (9e8916ed) e o A mesclado nela (0068d2bd); revalidações da G depois dos portões do S3.
 - 2026-11-23 16:30: E5.11 (revalidação do QA do A) aprovada em ccfcd436 (outro repositório). O4 e O7 verdes nos portões; merge liberado com o lote verde (fila1716).
 - 2026-11-23 16:31: correção do dono pelo assistente (~16h25), aba Apontamento: dois modos de recorte que se excluem: por projeto (todos os apontamentos de todas as pessoas que trabalharam no projeto, de qualquer setor ou equipe) ou por setor e equipe (só as pessoas daquele time e os apontamentos delas, em qualquer projeto); ao escolher um modo, os filtros do outro ficam desabilitados ou limpos, com uma frase dizendo por quê; os demais filtros valem para os dois.
+- 2026-11-23 16:31: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-5.md e3cf17fd0647c4988f32c139b9baeda3206676291ab9e43633042e922633b736
+- 2026-11-23 16:32: E16.1 (arquiteto, plano dos dois modos do Apontamento) aberta na worktree k600-apont. Lote do F com pronto rc 0 às 16:29, e2e rodando; o A vem depois.
