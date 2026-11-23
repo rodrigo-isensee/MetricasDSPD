@@ -70,6 +70,8 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E2.7 (tech-lead): revalidação do review do P50.
 - E13.5 (react-frontend): volta única das cores sólidas.
 - E5.10 (react-frontend): teste do app desatualizado pelo O4 empilhado.
+- E14.2 (tech-lead): review da frase do S3.
+- E14.3 (qa-engineer): QA da frase do S3.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -195,3 +197,6 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 16:07: primeira subida NO AR na homolog do front (homolog 7d0ac80c contém 86fa6743; deploy 16:05): textos novos e o O1 com o WIP de hoje conferidos nos pedaços do bundle carregados sob demanda. O aviso do publicar.sh só olhava o bundle principal (o assistente corrige).
 - 2026-11-23 16:16: lote do A (O4/O7) caiu só no app.test.tsx do O4 (2255 testes verdes; previsto), parado; roda de novo depois do commit da E5.10. Lote do F (P50) com conflito em termos.ts e operacional/notas.ts contra a develop do front (o E entrou por squash e o F nasceu dos commits dele); merge com o lado do F e conferência do diff pedidos ao assistente (fila1713).
 - 2026-11-23 16:21: E5.10 (teste do app do O4) feita: app.test.tsx exige o cabeçalho Categoria e as colunas por tipo, e que Itens concluídos não exista mais; 23 de 23; suíte completa não terminou pela carga (o pronto do lote roda). Commit e novo lote do A pedidos (fila1714).
+- 2026-11-23 16:22: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-9.md c691dc9ce081f6a39bcd4e8c515d853de040bb7d2e80c71c69599a30106e3e41
+- 2026-11-23 16:22: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-9.md 6e3e17bc8bdc3ff781b2f677acdde7053c3f1f06db8879ee3e86fe454e6d6adf
+- 2026-11-23 16:22: aviso do vigia (time parado, primeiro K-235): por ordem do dono as correções do 113 vêm antes; o time segue nelas. Portões do S3 lançados: E14.2 review e E14.3 QA em aeaa41f8 (outro repositório).
