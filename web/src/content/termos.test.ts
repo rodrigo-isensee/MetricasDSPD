@@ -94,6 +94,7 @@ const CITAM_O_TERMO_HOJE = new Set([
   'features/complementares/previsao.tsx',
   'features/complementares/sustentacao.tsx',
   'features/complementares/taticas.tsx',
+  'features/espera-invisivel/notas.ts',
   'features/estrategico/components/CartaoE1.tsx',
   'features/estrategico/notas.ts',
   'features/exportar/modelo.ts',

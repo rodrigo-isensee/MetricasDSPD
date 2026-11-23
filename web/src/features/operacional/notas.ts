@@ -23,7 +23,7 @@ export const NOTAS_OPERACIONAL: Record<
       'Para cada item que já começou e ainda não foi entregue, contamos há quantos dias úteis ele está em andamento. O começo é o dia em que o item entrou pela primeira vez numa coluna de trabalho. Comparamos essa idade com o tempo que os itens do mesmo tipo, entregues nas últimas 12 semanas, levaram: o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95). O destaque "sem mover" mostra os itens que ficaram mais de 5 dias úteis na mesma coluna. O percentual só aparece com 20 itens em andamento ou mais; com menos, aparece só a contagem, no formato "k de n" (por exemplo, "3 de 8").',
     comoLer:
       'Leia da direita (itens mais velhos) para a esquerda. Comece pelos itens acima da linha do prazo seguro (P85): eles já estão mais velhos do que 85 de cada 100 itens que terminaram. Para cada um, pergunte: o que precisa acontecer hoje para este item andar? Acima do limite do normal (P95) é exceção e pede um plano de ação. Abaixo do gráfico, a legenda explica P50, P85 e P95.',
-    meta: 'Nenhum item acima do P95 sem plano de ação.',
+    meta: 'Nenhum item acima do limite do normal (P95) sem plano de ação.',
     cuidados:
       'É um retrato de hoje e só olha o que ainda dá para salvar; não substitui o tempo de ciclo.',
   },
@@ -43,7 +43,7 @@ export const NOTAS_OPERACIONAL: Record<
       'Para cada item entregue nas últimas 12 semanas, contamos os dias úteis desde que ele começou (a primeira entrada numa coluna de trabalho) até a entrega em produção. Itens descartados e subtarefas ficam de fora. Depois ordenamos os tempos e mostramos o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95). Por exemplo, se o prazo seguro (P85) é de 9 dias úteis, 85 de cada 100 itens entregues levaram 9 dias úteis ou menos.',
     comoLer:
       'Use o prazo seguro (P85) para combinar prazos: "em 85 de cada 100 casos entregamos em até tantos dias úteis". Não use a média: os poucos itens muito demorados a puxam para cima e ela engana. Leia um tipo de demanda por vez. A legenda abaixo do gráfico explica P50, P85 e P95.',
-    meta: 'Reduzir o P85 em 20% no semestre.',
+    meta: 'Reduzir o prazo seguro (P85) em 20% no semestre.',
     cuidados:
       'Nunca misture tipos (um incidente de 4 horas e um projeto de 40 dias não têm distribuição comum); abaixo de 20 itens não há percentil.',
   },
