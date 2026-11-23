@@ -78,6 +78,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.6 (tech-lead): revalidação do review das cores sólidas.
 - E13.7 (qa-engineer): revalidação do QA das cores sólidas.
 - E13.8 (ux-designer): revalidação de UX das cores sólidas.
+- E13.9 (react-frontend): teste do O15 com 3 cores.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -220,3 +221,5 @@ PERGUNTA AO DONO (2026-11-23 16:36): "PERGUNTA AO DONO (P-K600-1): no modo por s
 - 2026-11-23 16:34: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-6.md 865cbf75de79a21c7aabc0f811928462986b35967f345b5ad5022777910b3512
 - 2026-11-23 16:34: revalidações das cores sólidas lançadas no head 0068d2bd (outro repositório): E13.6 review, E13.7 QA, E13.8 UX.
 - 2026-11-23 16:36: E16.1 (plano dos dois modos do Apontamento) feito: docs/architecture/113-apontamento-dois-modos.md na worktree k600-apont. Hoje o filtro de equipe e setor olha o card, não a pessoa; a base não guarda a equipe de cada pessoa. Contrato ganha modo opcional (projeto ou equipe); nove lotes, com parecer de segurança antes do banco. Pergunta ao dono P-K600-1 (quem é pessoa da equipe; recomendada V1: responsável por algum card da equipe nos últimos 12 meses).
+- 2026-11-23 16:37: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-15.md 30740ba1201565fbf837c0433aab4903bc4c24b48fcbff899f149c2ed961ecbb
+- 2026-11-23 16:37: E13.6 (revalidação do review das cores) segue reprovada em 0068d2bd: o código resolveu O15, borda e cores, mas o teste do O15 não chegou ao commit (A5 bloqueante); A6 e A7 recomendados. Volta E13.9 ao react-frontend (só testes).
