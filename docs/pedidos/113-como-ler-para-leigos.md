@@ -65,6 +65,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.2 (tech-lead): review das cores sólidas.
 - E13.3 (qa-engineer): QA das cores sólidas.
 - E13.4 (ux-designer): revisão de UX das cores sólidas.
+- E2.5 (tech-lead): revalidação do review do P50.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -171,3 +172,5 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 15:38: E13.4 (UX das cores sólidas) aprovado com ressalvas: A1 alto (borda fina na cor da superfície entre segmentos), A2 médio (cores próximas para daltonismo, medir no QA), A4 médio (a 7ª série repete a 1ª; usar 8 a 10), A3 decisão do dono (P1 a P5 sem noção de mais forte), A5 (Em andamento com listras). Volta única depois do review e do QA.
 - 2026-11-23 15:41: E13.2 (review das cores sólidas) reprovado em 6dc71fb5 (outro repositório): A1 bloqueante, no O15 as 3 séries usam a mesma cor e só o padrão as separava; com o liso forçado ficam iguais; A2 a A4 recomendados (A4 igual ao A4 da UX). Volta única depois do QA E13.3.
 - 2026-11-23 15:46: lote da primeira subida (D, B e E sobre a develop do front 3724f518, outro repositório): pronto rc 0, e2e com 279 passados e só as 3 falhas conhecidas do K-572; merge, promoção e publicação liberados (fila1706).
+- 2026-11-23 15:49: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-7.md 07ce58c2da385c35b90fd65ef62a2ddc16c64f0a7e412a9f4b945d90d4b77c14
+- 2026-11-23 15:50: P50 com a volta commitado (4f40cc65, outro repositório; 711 vitest); revalidação do review E2.5 lançada.
