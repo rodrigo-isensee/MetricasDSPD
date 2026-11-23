@@ -67,6 +67,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.4 (ux-designer): revisão de UX das cores sólidas.
 - E2.5 (tech-lead): revalidação do review do P50.
 - E2.6 (react-frontend): volta do review do P50 (frase do T6).
+- E2.7 (tech-lead): revalidação do review do P50.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -178,3 +179,5 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 15:51: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-12.md 4a08b2c8cfe9fc8e7533c8228877a0e48577c82ad20911f0f9fc2d48dad7b501
 - 2026-11-23 15:51: E2.5 (revalidação do review do P50) segue reprovada em 4f40cc65: A1 e A2 resolvidos, mas a frase nova do T6 só vale para a tabela de prazo (A3 e A4); volta E2.6 com a frase sugerida pelo review.
 - 2026-11-23 15:53: E2.6 (frase do T6) feita: prazo no P50 ou antes e quantidade no P50 ou mais, nos dois lugares; 422 vitest. Commit pedido (fila1708).
+- 2026-11-23 15:54: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-8.md cef8fc00244993836daa7da391399bf33e22fbc3a5abab68add84b5f2e1d6d2c
+- 2026-11-23 15:54: P50 com a frase do T6 commitado (541c2ea0, outro repositório); revalidação E2.7 do review lançada.
