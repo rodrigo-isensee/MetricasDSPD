@@ -15,6 +15,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E3. O dono vê e aprova os textos novos antes de irem para a tela (protótipo de texto) · `confirmado`
 - E4. WIP (O1) zerado: o número de itens em andamento aparece 0 com trabalho em andamento (2a); diagnosticar e corrigir; limite de WIP = 2 itens por pessoa do time, sem medir nem mostrar por pessoa · `confirmado`
 - E5. O4 Vazão semanal abre já empilhado por tipo (caixa marcada por padrão, o dono ainda desmarca), com legenda dos tipos, tabela e mediana certas · `confirmado`
+- E6. O7 Entrada x saída por tipo vira um gráfico só, com os tipos em cores na mesma barra (por mês, entrada e saída lado a lado, empilhadas por tipo, uma legenda), tabela e meta conferíveis · `confirmado`
 
 ## Fora do escopo
 - Mudar cálculo, número, regra de métrica ou layout dos cartões.
@@ -32,3 +33,6 @@ DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número d
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
 - 2026-11-23 14:24: pedido do dono (literal): "outro ponto o wip e de 2 por pessoa do time vi que esta zerado na metrica de wip." Recibo enviado com a pergunta 2 (o que está zerado: itens, limite ou os dois).
 - 2026-11-23 14:30: correção do dono pelo assistente (literal do assistente): O4 Vazão semanal deve abrir já empilhado por tipo (caixa Empilhar por tipo marcada por padrão; o dono ainda pode desmarcar); conferir legenda com os tipos, a tabela Ver como tabela e a linha da mediana. Forge atualizado para 0.47.15.
+- 2026-11-23 14:31: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-1.md 5539dbfe9f2c2a426bcf244493a81fee8cd2cb3a8f6cb5688e21552dc80a8427
+- 2026-11-23 14:31: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-1.md 4c4ae4802c3b6aff00e63d172b6aaf557710c84244a88f90cd3d48b831429b48
+- 2026-11-23 14:31: correção do dono pelo assistente: O7 Entrada x saída por tipo vira UM gráfico só, tipos em cores na mesma barra; leitura sugerida: por mês, entrada e saída lado a lado, cada uma empilhada por tipo, mesma cor por tipo e uma legenda; tabela e meta (saída >= entrada por tipo no trimestre) conferíveis; pode ir junto com o O4.
