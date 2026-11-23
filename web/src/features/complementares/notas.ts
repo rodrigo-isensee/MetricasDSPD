@@ -126,7 +126,8 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE: 'Uma previsão de prazo ou de quantidade de itens a partir da vazão semanal real.',
     comoSeCalcula:
       'Simulação de Monte Carlo sobre a vazão semanal de uma prioridade na janela de percentis. Mostra P50, P85 e P95; só com 20 itens ou mais.',
-    comoLer: 'Para um compromisso externo use o P85. O P50 é uma chance de meio a meio.',
+    comoLer:
+      'Para um compromisso externo use o P85. Em 50 de cada 100 simulações, o prazo sai no P50 ou antes e a quantidade fica no P50 ou mais.',
     meta: 'Compromisso externo no P85.',
     cuidados:
       'Vale se o escopo não crescer. Uma prioridade por vez; stories de prioridades diferentes não se misturam. Cartão sem prioridade fica fora e é contado à parte.',
@@ -385,7 +386,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     comoSeCalcula:
       'Retrato do dia dos projetos aprovados e ainda não iniciados, com a espera em dias úteis desde a criação do card do projeto (que nasce com a aprovação na comissão), em faixas de 0–30, 31–90, 91–180 e mais de 180. A linha de referência é o P85 do tempo antes do início dos projetos concluídos (E1), todos os tipos juntos. Ela só aparece com 20 projetos concluídos nas últimas 12 semanas; antes disso, o retrato aparece sem a linha.',
     comoLer:
-      'Cada ponto é um projeto; a forma indica a faixa. Projeto acima da linha de referência já espera mais do que 85% dos projetos concluídos esperaram. Leia junto com o lead time de projetos (E1) e as iniciadas × concluídas (E4).',
+      'Cada ponto é um projeto; a forma indica a faixa. Projeto acima da linha de referência já espera mais do que 85 de cada 100 projetos concluídos esperaram. Leia junto com o lead time de projetos (E1) e as iniciadas × concluídas (E4).',
     meta: 'Sem meta numérica.',
     cuidados:
       'O filtro de período não se aplica: é o retrato de hoje. A referência reúne Iniciativa e Melhoria. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',

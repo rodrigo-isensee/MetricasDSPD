@@ -32,7 +32,7 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
   const acima = p && c ? c.pontos.filter((x) => x.cicloDiasUteis > p.p95).length : 0
   const leitura =
     c && p
-      ? `${c.tipo}: 85% ficam prontos em até ${fmtDiasUteis(p.p85, 0)}; metade em até ${fmtDiasUteis(p.p50, 0)}. ${fmtInteiro(acima)} ${plural(acima, 'item passou', 'itens passaram')} do P95 (limite que 95 de cada 100 itens respeitaram).`
+      ? `${c.tipo}: 85 de cada 100 itens ficam prontos em até ${fmtDiasUteis(p.p85, 0)}; 50 de cada 100, em até ${fmtDiasUteis(p.p50, 0)}. ${fmtInteiro(acima)} ${plural(acima, 'item passou', 'itens passaram')} do P95 (limite que 95 de cada 100 itens respeitaram).`
       : c
         ? `${c.tipo}: percentis indisponíveis, ${fmtInteiro(c.n)} de 20 itens mínimos.`
         : undefined

@@ -103,7 +103,7 @@ describe('Resumo: números-chave (CA-26)', () => {
     const p85 = await numero('p85')
     expect(p85).toHaveTextContent(/Prazo seguro de entrega · Melhoria/)
     expect(within(p85).getByTestId('numero-p85-valor')).toHaveTextContent(/\d+ dias úteis/)
-    expect(p85).toHaveTextContent(/Tempo típico: metade dos itens saiu em até \d+ dias úteis/)
+    expect(p85).toHaveTextContent(/Tempo típico: 50 de cada 100 itens saíram em até \d+ dias úteis/)
     expect(p85).toHaveTextContent(
       /Calculado com \d+ itens entregues nas últimas 12 semanas, só do tipo mais frequente \(Melhoria\)/,
     )

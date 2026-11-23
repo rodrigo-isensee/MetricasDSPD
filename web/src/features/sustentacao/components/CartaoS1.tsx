@@ -157,7 +157,7 @@ export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
   const leitura =
     d &&
     (primeira && e?.status === 'ok'
-      ? `${primeira.prioridade}: metade dos chamados restaura em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85% em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
+      ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
       : 'Nenhuma prioridade tem 20 chamados para publicar mediana e P85.')
   const todasInsuf = d?.prioridades.every(
     (l) => l.restauracao.estatistica.status === 'insuficiente',

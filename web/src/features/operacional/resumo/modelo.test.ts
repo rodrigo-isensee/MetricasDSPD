@@ -41,7 +41,7 @@ describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
       id: 'p85',
       rotulo: 'Prazo seguro de entrega · Melhoria',
       valor: '9',
-      secundario: 'Tempo típico: metade dos itens saiu em até 4 dias úteis',
+      secundario: 'Tempo típico: 50 de cada 100 itens saíram em até 4 dias úteis',
       leitura:
         '85 de cada 100 itens do tipo Melhoria foram entregues em até 9 dias úteis, contando do início do trabalho à entrega. Quanto menor, melhor.',
       base: 'Calculado com 90 itens entregues nas últimas 12 semanas, só do tipo mais frequente (Melhoria).',
@@ -252,7 +252,7 @@ describe('demais números', () => {
     expect(numeroS1(s1([['sem-referencia', false]])).valor).toBeNull()
     // D-06: o S1 escreve o alvo, como S2, O3, O2 e O12
     expect(numeroS1(s1([['dentro', true]])).meta).toBe(
-      'Esperado: em cada prioridade, metade dos chamados é resolvida dentro do prazo combinado. Quanto menos prioridades fora do prazo, melhor.',
+      'Esperado: em cada prioridade, 50 de cada 100 chamados são resolvidos dentro do prazo combinado. Quanto menos prioridades fora do prazo, melhor.',
     )
   })
   it('S3: volume sempre publicado e P1+P2 em k de n quando há menos de 20', () => {

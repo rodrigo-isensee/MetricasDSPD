@@ -355,7 +355,7 @@ describe('O22 Primeiro toque', () => {
       }),
     )
     expect(el).toHaveTextContent(
-      'Metade dos pedidos de Requisição recebe a primeira reação em até 0,8 dia útil; 85% em até 3,5. Há 6 pedidos ainda sem nenhuma reação, o mais antigo há 9 dias úteis.',
+      '50 de cada 100 pedidos de Requisição recebem a primeira reação em até 0,8 dia útil; 85 de cada 100, em até 3,5. Há 6 pedidos ainda sem nenhuma reação, o mais antigo há 9 dias úteis.',
     )
     expect(within(el).getByTestId('o22-faixa')).toHaveTextContent(
       'P50 0,8 · P85 3,5 · P95 5,5 dias úteis',

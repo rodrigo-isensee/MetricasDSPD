@@ -131,7 +131,7 @@ export function itensSustentacao(
   if (fora1)
     itens.push({
       id: 's1',
-      texto: `Em ${fora1} ${prioridades(fora1)}, a metade dos chamados demora mais que o prazo combinado`,
+      texto: `Em ${fora1} ${prioridades(fora1)}, 50 de cada 100 chamados demoram mais que o prazo combinado`,
       para: '#s1',
     })
   return itens
