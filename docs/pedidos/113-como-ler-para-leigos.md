@@ -25,6 +25,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 ## Etapas
 - E1.1 (ux-designer): inventário dos textos Como ler e Como é calculado de cada cartão do Operacional no repositório do front, glossário dos termos e proposta de texto para leigos, para o dono validar.
 - E4.1 (software-architect): K-587, diagnóstico do WIP zerado no Operacional.
+- E5.1 (react-frontend): K-588 e K-589, O4 empilhado por tipo e O7 em um gráfico só.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -39,3 +40,5 @@ DECISÃO DO DONO (2026-11-23 14:25): WIP (O1): o que está zerado é o número d
 - 2026-11-23 14:31: correção do dono pelo assistente: O7 Entrada x saída por tipo vira UM gráfico só, tipos em cores na mesma barra; leitura sugerida: por mês, entrada e saída lado a lado, cada uma empilhada por tipo, mesma cor por tipo e uma legenda; tabela e meta (saída >= entrada por tipo no trimestre) conferíveis; pode ir junto com o O4.
 - 2026-11-23 14:31: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-1.md 01d998aa4a815097024483a25c3e72ed1ae75646037e5615fe86ad17d3113b75
 - 2026-11-23 14:32: correção do dono pelo assistente: O5 Eficiência de fluxo, o Como ler e Como é calculado explica em linguagem simples Mediana por item (barra azul) e Razão agregada (barra hachurada laranja) e por que dão valores diferentes no mesmo tipo (ex.: Bug interno 90 x ~60 por cento); texto sugerido a conferir com o cálculo real. Entra nos textos para leigos (K-586) e vira o cartão K-590.
+- 2026-11-23 14:32: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-1.md f09f426b21d0e0764dafeded7013394570a381ac24326d0c62954929b363360e
+- 2026-11-23 14:32: E1.1 (ux-designer, textos para leigos), E4.1 (software-architect, diagnóstico do WIP, worktree k587-wip) e E5.1 (react-frontend, O4 e O7, worktree front-113-graficos de 3e31eed, outro repositório) em andamento. O texto do O5 (K-590) entra na volta do UX depois do primeiro relatório.
