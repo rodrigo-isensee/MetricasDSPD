@@ -35,9 +35,10 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
   // Hoje com número e alguma coluna com null: a barra daquela coluna sai sem a série Bloqueados; avisa em vez de calar.
   const colunaSemBloqueio =
     !semBloqueio && !!d && (d.porColuna ?? d.porTipoColuna).some((c) => c.bloqueados === null)
+  const temLimite = !!h && h.limite > 0
   const leitura =
     d && h
-      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima), ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}. Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.`
+      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso ${temLimite ? `para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : 'sem limite definido'}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ''}`
       : undefined
   return (
     <CartaoMetrica
@@ -50,19 +51,23 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
       {d && h && (
         <div className="flex flex-col gap-4">
           <NumeroGrande
-            data-testid="o1-dias-dentro"
-            valor={
-              d.diasDentroDoLimite.status === 'ok'
-                ? fmtPct(d.diasDentroDoLimite.pct, 0)
-                : `${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)}`
-            }
+            data-testid="o1-wip-hoje"
+            valor={fmtInteiro(h.total)}
             rotulo={
-              d.diasDentroDoLimite.status === 'ok'
-                ? `Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)}`
-                : 'dias dentro do limite (percentual só com 20 dias úteis ou mais)'
+              temLimite
+                ? `${plural(h.total, 'item', 'itens')} em progresso hoje (limite ${fmtInteiro(h.limite)})`
+                : `${plural(h.total, 'item', 'itens')} em progresso hoje, sem limite definido`
             }
-            textoCompleto={`Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`}
+            textoCompleto={`WIP de hoje: ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ', sem limite definido'}`}
           />
+          {temLimite && (
+            <p className="text-sm text-texto-2" data-testid="o1-dias-dentro">
+              {`Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`}
+              {d.diasDentroDoLimite.status === 'ok'
+                ? ` (${fmtPct(d.diasDentroDoLimite.pct, 0)})`
+                : ' (percentual só com 20 dias úteis ou mais)'}
+            </p>
+          )}
           {d.porColuna ? (
             <Barras
               descricao={

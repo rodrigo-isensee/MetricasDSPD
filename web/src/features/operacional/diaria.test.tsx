@@ -112,8 +112,58 @@ describe('O1 WIP e limite (A1, A2)', () => {
     expect(within(el).getByTestId('o1-selecione-equipe')).toHaveTextContent(
       'Selecione uma equipe para ver por coluna. Limite somado de 2 equipes.',
     )
+    expect(within(el).getByTestId('o1-wip-hoje')).toHaveTextContent('4')
     expect(within(el).getByTestId('o1-dias-dentro')).toHaveTextContent('0 de 1')
     expect(within(el).getByTestId('o1-dias-dentro')).not.toHaveTextContent('%')
+  })
+})
+
+describe('O1 número grande (K-587)', () => {
+  const dtoLimite = (limite: number) => ({
+    ...COMUM,
+    hoje: { total: 5, limite, bloqueados: 0, acimaDoLimite: 0 },
+    porColuna: null,
+    porTipoColuna: [
+      { tipoColuna: 'fila', itens: 2, bloqueados: 0 },
+      { tipoColuna: 'execucao', itens: 3, bloqueados: 0 },
+    ],
+    equipesConsideradas: 1,
+    serie: [{ data: '2026-10-08', wip: 5, bloqueados: 0, limite, acimaDoLimite: false }],
+    diasDentroDoLimite: { status: 'insuficiente', k: 0, n: 0, minimo: 20 },
+    statusMeta: 'dentro',
+  })
+  it('sem limite configurado: o número grande é o WIP de hoje com "sem limite definido", nunca "0 de 0"', async () => {
+    renderizarApp('/operacional?cadencia=diaria', new FonteFixa({ O1: dtoLimite(0) }))
+    const el = await cartao('O1')
+    const g = within(el).getByTestId('o1-wip-hoje')
+    expect(g).toHaveTextContent('5')
+    expect(g).toHaveTextContent('sem limite definido')
+    expect(el.textContent).not.toMatch(/0 de 0/)
+    expect(within(el).queryByTestId('o1-dias-dentro')).not.toBeInTheDocument()
+  })
+  it('com limite: o número grande é o WIP de hoje e dias dentro do limite fica como informação secundária', async () => {
+    renderizarApp('/operacional?cadencia=diaria', new FonteFixa({ O1: dtoLimite(6) }))
+    const el = await cartao('O1')
+    expect(within(el).getByTestId('o1-wip-hoje')).toHaveTextContent('5')
+    expect(within(el).getByTestId('o1-wip-hoje')).toHaveTextContent('limite 6')
+    expect(within(el).getByTestId('o1-dias-dentro')).toHaveTextContent(
+      'Dias dentro do limite: 0 de 0',
+    )
+  })
+  it('o valor visível do número grande é exatamente o WIP de hoje, mesmo com dias dentro do limite diferente do total', async () => {
+    const base = dtoLimite(6)
+    renderizarApp(
+      '/operacional?cadencia=diaria',
+      new FonteFixa({
+        O1: { ...base, diasDentroDoLimite: { status: 'insuficiente', k: 3, n: 8, minimo: 20 } },
+      }),
+    )
+    const el = await cartao('O1')
+    const g = within(el).getByTestId('o1-wip-hoje')
+    // o elemento visível (aria-hidden) com a cifra: o contêiner também carrega o texto sr-only, que não prova o valor mostrado
+    const cifra = g.querySelector('p[aria-hidden="true"]') as HTMLElement
+    expect(cifra.textContent).toBe('5')
+    expect(cifra.textContent).not.toBe('3')
   })
 })
 
