@@ -64,6 +64,7 @@
 ## Empatizar e definir (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
 |---|---|---|---|---|---|---|
+| K-586 | [ux + web] Como ler e Como é calculado do Operacional para leigos: todos os cartões do Operacional (inclusive os de sustentação nele), termos P50, P85, P95, janela de 12 semanas, dias úteis e amostra mínima explicados com exemplo; o dono valida os textos antes da tela | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 14:23 | prioridade do dono; pedido 112 em pausa |
 
 ## Idear e prototipar (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
