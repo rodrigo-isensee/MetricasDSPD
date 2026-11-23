@@ -81,6 +81,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.9 (react-frontend): teste do O15 com 3 cores.
 - E13.10 (tech-lead): segunda revalidação do review das cores sólidas.
 - E15.3 (node-backend): K-597 L1 e L2, Acelerato só com Incidente.
+- E8.2 (react-frontend): K-586, textos para leigos do Tático, Estratégico e Sustentação, e Meta e Cuidados.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -247,3 +248,5 @@ PERGUNTA AO DONO (2026-11-23 16:58): "PERGUNTA AO DONO (P-113-PAPEL, como 14): n
 - 2026-11-23 16:54: DECISÃO do dono à pergunta 10 (P-K600-1), literal: "vou te passar a lista hj" = 10c (contra a recomendada 10a): no Apontamento por setor e equipe, a pessoa da equipe vem de uma lista pessoa e equipe que o dono entrega hoje; cadastro novo de dado pessoal: parecer de segurança antes do banco, lista guardada fora do código e sem expor além do que o Apontamento já mostra.
 - 2026-11-23 16:58: E15.3 (K-597 L1 e L2) feita: NATUREZA_CONTADA e filtro único em selecionarAC; O17 e S8 sem filtro próprio; natureza aceita nulo; T1 (paridade base mista e só incidentes nas 15 métricas e na Visão geral), T2 (proíbe filtro de natureza fora de comum.ts), T3; L2 com a marca 113:acelerato-so-incidente e T4; 1708 e 3152 testes verdes. Commits pedidos (fila1720); portões depois. Decisões do dono gravadas: 11a para todas as métricas (responde também a P-K592-2), 10c (lista pessoa e equipe do dono, hoje), 9a, 12a com o ajuste (limite do BusinessMap quando existir, senão 2 por pessoa pela lista). Pergunta 13 (Meta e Cuidados) enviada.
 - 2026-11-23 16:58: P50 na mesma régua no ar na homolog do front (pipeline 192825, homolog beda8a58, deploy 16:57).
+- 2026-11-23 16:58: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-16.md a5cebb7e74ff1193d541be3f52137e7034c33aec04097a5518e5c33940c1c8d7
+- 2026-11-23 16:59: E8.2 (react-frontend, textos para leigos do Tático, Estratégico e Sustentação e Meta e Cuidados pela 13a) aberta na worktree front-113-demais (develop do front 7eadd32, outro repositório).
