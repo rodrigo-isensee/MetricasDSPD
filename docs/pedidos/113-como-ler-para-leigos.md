@@ -52,6 +52,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E1.3 (tech-lead): review dos textos para leigos do Operacional.
 - E1.4 (qa-engineer): QA dos textos para leigos do Operacional.
 - E4.6 (qa-engineer): revalidação do QA do O1.
+- E15.1 (software-architect): K-597, desenho do Acelerato só com Incidente.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -123,3 +124,5 @@ DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só
 - 2026-11-23 15:00: correção do dono pelo assistente (~15h, depois da homolog das 16h): nos gráficos de barras empilhadas por categoria (ex.: S3 Volume mensal por prioridade, P1 a P5), trocar hachuras e padrões por cores sólidas distintas, com legenda; vale para todo gráfico desse tipo (inclui O4 e O7); acessibilidade por contraste, rótulo e tabela; a barra Em andamento pode manter tratamento diferente. Achado no S3: a frase diz 175 chamados em out/2026 com 11 por cento em P1 e P2, mas a barra vai até ~125; conferir o recorte (mudança de critério de 19/11).
 - 2026-11-23 15:01: correção do dono (literal, chegou partida em duas mensagens): "outra correcao, apenas a categoria incidente deve ser levada em conta no acelerato, as demais requicisao, problema e requisicao nao deve entrar na aba sustentacao"
 - 2026-11-23 15:01: E1.3 (review dos textos do Operacional) aprovado em aca608e6: só texto; O5 confere com o5.ts; termos explicados; A1 (O26 perdeu o nunca quem) e A2 (O10 diz até hoje, o cálculo vai até a data de corte) recomendados, entram na rodada seguinte dos textos. Testes não rodados pela carga (11); ficam com o QA E1.4.
+- 2026-11-23 15:02: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-3.md 4274dab126e4f1d1bbb721f175a448d64957cf50c6fc946dbed7e62fad0a98f9
+- 2026-11-23 15:03: E1.4 (QA dos textos do Operacional) aprovado em aca608e6 (673 vitest); A1 recomendado: o O19 mantém a palavra responsável (já existia), que o verificarSemPessoa barra se aparecer no main. Textos verdes; MR e entrada no lote pedidos (fila1694). E15.1 (arquiteto, Acelerato só Incidente) aberta na worktree k597-incidente.
