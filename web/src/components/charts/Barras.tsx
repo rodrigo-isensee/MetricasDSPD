@@ -65,6 +65,11 @@ export interface CategoriaBarra {
   outros?: number
   /** Mês/semana em andamento: desenhado com padrão listrado e rótulo (D9). */
   emAndamento?: boolean
+  /**
+   * Rótulo curto do eixo X das colunas (ex.: "E" e "S" no O7), com o mês opcional numa segunda linha. O rótulo
+   * completo continua na tabela equivalente e no tooltip. Com ele, o eixo mostra todos os rótulos, sem pular.
+   */
+  eixo?: { curto: string; mes?: string }
   valores: Record<string, number | null>
 }
 
@@ -123,6 +128,8 @@ const traco = (t?: 'tracejado' | 'pontilhado') =>
 /** Rótulo longo do eixo vira reticências; o nome completo fica no tooltip e na tabela. */
 /** Largura abaixo da qual o rótulo do eixo cede espaço à barra (CA-19). */
 const LARGURA_COMPACTA = 640
+/** Largura por barra abaixo da qual o mês do eixo do O7 perde o ano ("mai/2026" vira "mai"). */
+const LARGURA_MINIMA_MES_COM_ANO = 36
 const BARRA_MINIMA = 120
 const MARGEM_ESQUERDA = 4
 
@@ -170,6 +177,44 @@ function RotuloEixo({ x = 0, y = 0, payload = { value: '' }, maximo }: TickProps
     >
       <title>{completo}</title>
       {truncar(completo, maximo)}
+    </text>
+  )
+}
+
+interface TickCurtoProps {
+  x?: number
+  y?: number
+  payload?: { value: string }
+  porRotulo: ReadonlyMap<string, { curto: string; mes?: string }>
+  /** Pouco espaço por barra (menos de 36 px): o mês perde o ano, que fica na tabela e no tooltip. */
+  estreito?: boolean
+}
+
+/** Rótulo curto do eixo X (O7-1): a letra da barra e, quando houver, o mês numa segunda linha, sem truncar. */
+function RotuloCurto({
+  x = 0,
+  y = 0,
+  payload = { value: '' },
+  porRotulo,
+  estreito,
+}: TickCurtoProps) {
+  const eixo = porRotulo.get(payload.value) ?? { curto: payload.value }
+  return (
+    <text
+      x={x}
+      y={y}
+      dy={12}
+      textAnchor="middle"
+      fill={EIXO.tick.fill}
+      fontSize={EIXO.tick.fontSize}
+    >
+      <title>{payload.value}</title>
+      {eixo.curto}
+      {eixo.mes && (
+        <tspan x={x - 4} dy={14} textAnchor="start">
+          {estreito ? eixo.mes.split('/')[0] : eixo.mes}
+        </tspan>
+      )}
     </text>
   )
 }
@@ -226,6 +271,11 @@ export function Barras({
     __outros: c.outros !== undefined,
     ...c.valores,
   }))
+  const eixoCurto = new Map(
+    noGrafico.flatMap((c) =>
+      c.eixo ? [[c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo, c.eixo] as const] : [],
+    ),
+  )
   const uid = uidSvg(useId())
   // Duas ou mais séries sem padrão informado: cada uma recebe um padrão por posição (cor nunca é o único canal, A6).
   // Série sem nenhum valor em nenhuma categoria não entra: nem na legenda, nem na tabela, nem no desenho.
@@ -446,10 +496,23 @@ export function Barras({
               <XAxis
                 type="category"
                 dataKey="__rotulo"
-                tick={EIXO.tick}
                 stroke={EIXO.stroke}
-                interval="preserveStartEnd"
-                minTickGap={8}
+                {...(eixoCurto.size
+                  ? {
+                      tick: (
+                        <RotuloCurto
+                          porRotulo={eixoCurto}
+                          estreito={
+                            larguraGrafico !== undefined &&
+                            larguraGrafico / Math.max(1, noGrafico.length) <
+                              LARGURA_MINIMA_MES_COM_ANO
+                          }
+                        />
+                      ),
+                      interval: 0,
+                      height: 44,
+                    }
+                  : { tick: EIXO.tick, interval: 'preserveStartEnd' as const, minTickGap: 8 })}
               />
               <YAxis
                 yAxisId="esq"

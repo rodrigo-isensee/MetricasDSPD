@@ -220,13 +220,14 @@ test.describe('K-023 Operacional semanal', () => {
     await expect(o4.raiz).toContainText(/Faixa e mediana indisponíveis: \d+ de 20 itens mínimos\./)
   })
 
-  test('OP-14 O7: um pequeno múltiplo por tipo, escala própria, mês corrente em andamento, 4 semanas avisa', async ({
+  test('OP-14 O7: um gráfico só com entrada e saída empilhadas por tipo, mês corrente em andamento, 4 semanas avisa', async ({
     painel,
   }) => {
     await painel.ir(SEM)
     const o7 = painel.cartao('O7')
     await o7.esperarPronto()
-    expect(await o7.raiz.getByText(/\(escala própria\)/).count()).toBe(6)
+    await expect(o7.raiz.getByText(/\(escala própria\)/)).toHaveCount(0)
+    await expect(o7.raiz.getByRole('list', { name: 'Legenda' })).toHaveCount(1)
     await expect(o7.raiz).toContainText(/em andamento/i)
     await painel.ir(SEM + '&periodo=4s')
     await o7.esperarPronto()

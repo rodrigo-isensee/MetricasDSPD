@@ -98,7 +98,34 @@ describe('O7 entrada x saída (A1 a A5, R9)', () => {
     expect(within(el).getByTestId('o7-aviso-6-meses')).toHaveTextContent(
       'Este gráfico mostra no mínimo 6 meses.',
     )
-    expect(within(el).getAllByText('(escala própria)')).toHaveLength(2)
+    expect(within(el).queryByText('(escala própria)')).toBeNull()
+    // Um gráfico só: uma legenda com os tipos, e entrada e saída lado a lado por mês, cada uma empilhada por tipo.
+    expect(within(el).getAllByRole('list', { name: 'Legenda' })).toHaveLength(1)
+    expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(/Melhoria/)
+    expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(/Incidente/)
+    await userEvent.click(within(el).getByRole('button', { name: /Ver como tabela/i }))
+    const tabelaGrafico = within(el).getByRole('table', {
+      name: 'Entrada e saída por mês, empilhadas por tipo',
+    })
+    expect(tabelaGrafico).toHaveTextContent(/ago\S*\/2026 entrada/i)
+    expect(tabelaGrafico).toHaveTextContent(/ago\S*\/2026 saída/i)
+    // Valores, não só rótulos: em ago/2026 a entrada é 3 e a saída é 2 (por tipo); a saída não pode trazer a entrada.
+    const celulas = (re: RegExp) => {
+      const linha = within(tabelaGrafico)
+        .getAllByRole('row')
+        .find((l) => re.test(l.textContent))
+      if (!linha) throw new Error(`linha ${String(re)} ausente da tabela`)
+      return [...linha.querySelectorAll('td')].map((c) => c.textContent.trim())
+    }
+    expect(celulas(/ago\S*\/2026 entrada/i)).toEqual(['3', '3'])
+    expect(celulas(/ago\S*\/2026 saída/i)).toEqual(['2', '2'])
+    expect(celulas(/out\S*\/2026 saída/i)).toEqual(['0', '0'])
+    // Eixo curto: E e S em cada barra e o mês uma vez (UX O7-1).
+    expect(
+      within(el).getByText(
+        'Em cada mês, a barra E é a entrada e a barra S é a saída. Cada cor é um tipo.',
+      ),
+    ).toBeInTheDocument()
     expect(within(el).getByRole('columnheader', { name: /Saldo acumulado/i })).toBeInTheDocument()
     const linhas = within(resumo).getAllByRole('row').slice(1)
     expect(linhas[0]).toHaveTextContent('Melhoria')
