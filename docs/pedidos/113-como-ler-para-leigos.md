@@ -69,6 +69,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E2.6 (react-frontend): volta do review do P50 (frase do T6).
 - E2.7 (tech-lead): revalidação do review do P50.
 - E13.5 (react-frontend): volta única das cores sólidas.
+- E5.10 (react-frontend): teste do app desatualizado pelo O4 empilhado.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -188,3 +189,5 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 16:00: primeira subida mesclada na develop do front (86fa6743, outro repositório): D (!106), B (!107, O1 com o WIP de hoje) e E (!108, textos para leigos do Operacional com o O5); promoção à homolog e publicação com o assistente.
 - 2026-11-23 16:03: consulta QB (Sem tipo nas horas) rodada pelo dono na homolog, só leitura: D 10,3 por cento das horas em cards cujo último registro coletado não tem type_id; J 5,2 por cento com type_id mas sem categoria (tipo não mapeado na referência); nenhuma hora por coluna antiga, card fora da base ou falha da janela diária. Hipótese da coluna antiga descartada. Próximo passo (K-599, depois das subidas): contar J por type_id para mapear os tipos que faltam na referência e conferir se os cards de D estão sem tipo no próprio BusinessMap.
 - 2026-11-23 16:05: consulta QA1 (Acelerato) rodada pelo dono na homolog, só leitura: 6150 chamados; incidentes 2657 (2426 com fluxo, 92 com fluxo múltiplo, 139 sem etapas); requisições 2562; sem natureza 931, dos quais os 368 com workflow fora do domínio. Diagnóstico: os 368 de workflow fora da lista são todos sem natureza e saem com a regra só Incidente (7a), então não é preciso atualizar a lista de workflows; restam 139 incidentes sem etapas (5,2 por cento) que ficam fora do PROC e sem nível de resolução, a medir depois da 7a.
+- 2026-11-23 16:06: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-14.md 93dda79f767f24e4cc02d3b055ef254e70c294152d8fc6bfcd90d9fc49ba9ae3
+- 2026-11-23 16:06: E13.5 (volta das cores) feita: O15 com 3 cores; borda de 2 px na cor da superfície no empilhado; corNaPosicao sem repetir até a 10ª série; 38 testes verdes. Achado: web/src/app/app.test.tsx:134 espera o cabeçalho Itens concluídos no O4, que sumiu com o O4 empilhado (K-588): o pronto do lote do A deve cair; correção E5.10 ao react-frontend e aviso ao assistente (fila1710).
