@@ -33,6 +33,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E5.2 (tech-lead): review do O4 empilhado e do O7 em um gráfico.
 - E5.3 (qa-engineer): QA do O4 empilhado e do O7 em um gráfico.
 - E5.4 (ux-designer): revisão de UX do O4 e do O7.
+- E4.2 (react-frontend): K-587, o número grande do O1 passa a ser o WIP de hoje.
+- E9.2 (node-backend): K-591, o servidor manda o setor de cada time nas opções do filtro.
+- E10.1 (software-architect): K-592, desenho da mudança da regra dos 20 itens.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -63,3 +66,7 @@ DECISÃO DO DONO (2026-11-23 14:36): regra dos 20 itens: a estatística passa a 
 - 2026-11-23 14:37: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-1.md 373462e2e0bca267b9de9f52ce4a8c815e240fcbf1dcd5be137d919680c30a6a
 - 2026-11-23 14:37: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-3.md ba11f0901b70add3e91bbed2284d87544f032787f40816b78c5e259887a497a3
 - 2026-11-23 14:38: resposta do dono (literal): "3a,4a". 3a responde a P-113-WIP-H: a frase e as barras do cartão do WIP mostram itens; é só a tela: o número grande do O1 passa a ser o WIP de hoje e aparece sem limite definido em vez de 0 de 0. 4a já anotada como DECISÃO DO DONO.
+- 2026-11-23 14:39: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-3.md da133ec0fdd5782914c13df69c922d3bb8395601634c0e0edff66875d4afebf7
+- 2026-11-23 14:39: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-1.md a36c52cdeb47f55413ca900f07cda45f446829b19efa7566a6826a01fb33564d
+- 2026-11-23 14:39: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-2.md 0a35a90b694df155d3492a20ab2e1ef5b9d502a1935e00cdb97f23f54886e233
+- 2026-11-23 14:40: prazo do dono pelo assistente: correções do 113 na homolog até as 16:00, prioridade máxima. Plano enviado (fila1683): só o front sobe; até 16h entram O4 e O7, O1 com o WIP de hoje, a correção do IF-D5 e os 2 e2e do catálogo, num lote único com os specs tocados; depois de 16h: textos para leigos (validação do dono), O5, filtro de setor (servidor), regra dos 20 e limite por pessoa. Em curso: review e QA do O4 e O7, react-frontend no O1, node-backend no setor, arquiteto na regra dos 20. Textos do Tático, Estratégico e Sustentação entregues (docs/ux/113-como-ler-leigos-demais.md) e do Operacional (docs/ux/113-como-ler-leigos.md), aguardando o dono.
