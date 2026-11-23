@@ -498,7 +498,7 @@ const COMPLEMENTARES: readonly Compl[] = [
   [
     'O26',
     'Passagens de mão',
-    'Quantas trocas de responsável uma demanda sofre até ser entregue?',
+    'Quantas vezes a demanda troca de mãos até ser entregue?',
     'operacional',
     'BusinessMap',
     'demanda',
