@@ -37,6 +37,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E9.2 (node-backend): K-591, o servidor manda o setor de cada time nas opções do filtro.
 - E10.1 (software-architect): K-592, desenho da mudança da regra dos 20 itens.
 - E5.5 (react-frontend): volta única do O4 e O7 (review A1 e UX O7-1).
+- E1.2 (react-frontend): K-586 e K-590, textos para leigos do Operacional na tela.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -45,6 +46,7 @@ PERGUNTA AO DONO (2026-11-23 14:35): "PERGUNTA AO DONO (P-113-WIP-H): no cartão
 PERGUNTA AO DONO (2026-11-23 14:36): "PERGUNTA AO DONO (P-113-MIN20): times pequenos com menos de 20 itens. 4a) [recomendada] [reversível] mostrar a estatística mesmo abaixo de 20, com o aviso amostra pequena, use com cuidado e quantos itens entraram; 4b) [reversível] baixar o mínimo para outro número (ex.: 10); 4c) [reversível] tirar o mínimo sem aviso."
 DECISÃO DO DONO (2026-11-23 14:36): regra dos 20 itens: a estatística passa a aparecer mesmo abaixo de 20, com o aviso amostra pequena, use com cuidado e quantos itens entraram; muda a regra inviolável do CLAUDE.md e do briefing, como mudança de critério registrada com data e marcada nos gráficos (T2.6) → "4a" · atributos: confere=seguro; forge=0.47.15
 PERGUNTA AO DONO (2026-11-23 14:42): "PERGUNTA AO DONO (P-113-PRAZO): para os textos para leigos chegarem à homolog até 16h, 5a) [recomendada] [reversível] o time aplica já a proposta do UX nos cartões do Operacional e você valida na própria homolog (os outros painéis depois); 5b) aplicar já em todos os painéis, sem validação prévia (risco de não caber até 16h); 5c) manter a validação antes, e os textos ficam para depois das 16h."
+DECISÃO DO DONO (2026-11-23 14:43): textos para leigos: o time aplica já a proposta do UX nos cartões do Operacional e o dono valida na própria homolog; os outros painéis depois → "5a" · atributos: confere=seguro; forge=0.47.15
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -77,3 +79,6 @@ PERGUNTA AO DONO (2026-11-23 14:42): "PERGUNTA AO DONO (P-113-PRAZO): para os te
 - 2026-11-23 14:42: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-4.md 4828eaf48a2f795153faf816db1f550683e90d2bb328f5d9207eeb78d4bfd80a
 - 2026-11-23 14:42: E5.3 (QA do O4 e O7) aprovada em 442e20cb (outro repositório), mutantes M1 e M2 mortos; E5.2 (review) reprovada por A1 (teste do O7 sem valor; o mutante que troca saída por entrada sobrevive); E5.4 (UX) aprova o O4 e pede o eixo curto do O7 (O7-1). Volta única E5.5 ao react-frontend (A1 e O7-1). Pergunta P-113-PRAZO enviada ao dono (textos para leigos até 16h).
 - 2026-11-23 14:43: E4.2 (O1 com o WIP de hoje) feita na worktree front-113-o1 (outro repositório): número grande = hoje.total; sem limite definido quando o limite é 0; Dias dentro do limite como linha secundária só com limite; 245 vitest do operacional e tsc verdes. Commit, push e carimbo pedidos (fila1685); review e QA rápidos depois.
+- 2026-11-23 14:43: pedido do dono (literal): "na hml voce pode parar de mostrar o erro de mudanca de de creterio ele so vale para a producao"
+- 2026-11-23 14:44: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-5.md 46a9eadf4683379fa9fab8653c5530f0fc4cad3f52627dfa7a1b90bc11a4f5f7
+- 2026-11-23 14:44: E1.2 (react-frontend, textos para leigos do Operacional e explicação do O5 na tela, decisão 5a) aberta na worktree front-113-textos; entra no lote da homolog se ficar pronta até 15:20 (fila1687). Erro de mudança de critério na homolog: texto exato e efeito do ref-sync pedidos ao assistente (fila1686), sem mudar regra nem código.
