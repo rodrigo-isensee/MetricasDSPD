@@ -75,6 +75,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E14.3 (qa-engineer): QA da frase do S3.
 - E5.11 (qa-engineer): revalidação do QA do O4 e O7 (teste do app).
 - E16.1 (software-architect): K-600, plano dos dois modos de recorte do Apontamento.
+- E13.6 (tech-lead): revalidação do review das cores sólidas.
+- E13.7 (qa-engineer): revalidação do QA das cores sólidas.
+- E13.8 (ux-designer): revalidação de UX das cores sólidas.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -211,3 +214,7 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 16:32: E16.1 (arquiteto, plano dos dois modos do Apontamento) aberta na worktree k600-apont. Lote do F com pronto rc 0 às 16:29, e2e rodando; o A vem depois.
 - 2026-11-23 16:32: E14.2 (review do S3) aprovado em aeaa41f8 (outro repositório): números só do DTO, frase igual à antiga quando as barras somam o total; A1 e A2 recomendados (caso de teste sem diferença; ramo inútil no teste). Falta o QA E14.3.
 - 2026-11-23 16:33: E14.3 (QA do S3) aprovado em aeaa41f8 (outro repositório): 37 testes; casos de barras iguais ao total e mês sem chamados conferidos numa cópia; mutante morto; A1 recomendado (esses casos sem teste no head). S3 verde; MR e lote depois do A pedidos (fila1717). Ficam para revalidar as cores sólidas (G).
+- 2026-11-23 16:33: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-10.md 8c91188f4898b888a5b009be487a81b0fcca56ee492c7b082074133ba29ba281
+- 2026-11-23 16:34: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-11.md 65dba0adbabe54bdcbd905f598cab4184f17cf2a93727d5ea42b4fd585220fca
+- 2026-11-23 16:34: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-6.md 865cbf75de79a21c7aabc0f811928462986b35967f345b5ad5022777910b3512
+- 2026-11-23 16:34: revalidações das cores sólidas lançadas no head 0068d2bd (outro repositório): E13.6 review, E13.7 QA, E13.8 UX.
