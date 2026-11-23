@@ -55,6 +55,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E15.1 (software-architect): K-597, desenho do Acelerato só com Incidente.
 - E5.8 (react-frontend): volta do QA do O7 (eixo a 375 px).
 - E5.9 (qa-engineer): revalidação do QA do O7 (eixo a 375 px).
+- E2.1 (react-frontend): P50 na mesma régua do P85 e do P95.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -134,3 +135,6 @@ DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só
 - 2026-11-23 15:07: E5.8 (eixo do O7 a 375 px) feita: só Barras.tsx, mês sem o ano quando a barra tem menos de 36 px; 0 sobreposição e 0 fora do SVG a 375 e a 1280 px; semanal 23 de 23 e OP-14 verdes. Commits pedidos (fila1696); revalidação do QA depois.
 - 2026-11-23 15:08: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-6.md bad62ab8b99b4c2f087db60e7d89ba6a3b3a04d763f83e0cf667b3ee2d7e5e5d
 - 2026-11-23 15:08: E5.9 (revalidação do QA do eixo do O7) lançada em 1d558d1c. E15.1 (desenho do Acelerato só Incidente) feito: docs/architecture/113-acelerato-so-incidente.md na worktree k597-incidente; filtro único em selecionarAC (comum.ts) por natureza incidente (prefixos SSSC-I); O17 e S8 perdem o filtro próprio; marca 113:acelerato-so-incidente; lotes L1, L2 (node-backend), L3a e L3b (react-frontend com UX), L4 (QA). Para o dono, depois das 16h: P-113-INC-2 (o S7 segue a 7a e pode cair perto de zero, ou vira exceção) e o aviso de que saem também as categorias sem natureza (desenvolvimento, GMUD, Outros).
+- 2026-11-23 15:16: correção do dono pelo assistente (15:16): o P50 segue a mesma régua do P85 e do P95: 50 de cada 100 itens terminaram em até este tempo (ou seja, metade; tempo típico), em termos.ts e em toda frase-resumo, legenda ou Como ler; como correção seguinte, de preferência na segunda subida.
+- 2026-11-23 15:16: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-8.md 1355537047d6fcc9931f5b2c53e939b1b9dc63749b5a88812f53fac2108ec11a
+- 2026-11-23 15:17: E2.1 (react-frontend, P50 na mesma régua do P85 e do P95) aberta na worktree front-113-p50, a partir da branch dos textos (416e983, outro repositório); vai na segunda subida com o O4 e o O7.
