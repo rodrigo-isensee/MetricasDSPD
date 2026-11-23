@@ -62,6 +62,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E2.2 (tech-lead): review do P50 na mesma régua.
 - E2.3 (qa-engineer): QA do P50 na mesma régua.
 - E2.4 (react-frontend): volta do review e do QA do P50.
+- E13.2 (tech-lead): review das cores sólidas.
+- E13.3 (qa-engineer): QA das cores sólidas.
+- E13.4 (ux-designer): revisão de UX das cores sólidas.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -161,3 +164,7 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 15:30: E14.1 (frase do S3) feita na worktree front-113-s3 (outro repositório): a frase usa meses.total (todo chamado aberto no mês) e as barras só os de prioridade P1 a P5; a frase passa a dizer quantos ficam fora das barras e que a porcentagem é sobre o total; causa provável a confirmar com dado real (cerca de 50 chamados sem P1 a P5 em out/2026; a regra só Incidente, 7a, pode mudar isso). Commit pedido (fila1704).
 - 2026-11-23 15:35: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-11.md 399be6c7d5bdbe7d300255d69fbc8e812f0e70a06a59226944d1383ad8f243ed
 - 2026-11-23 15:35: E2.3 (QA do P50) aprovado em 2ff08ea2 (888 vitest; nenhuma palavra de pessoa), com A1 a A3 (outras frases de percentil fora da régua). Volta única E2.4 ao react-frontend: review A1 (mediana genérica de volta) e as frases do QA, que são do mesmo pedido do dono.
+- 2026-11-23 15:36: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-6.md 06a5fb8c7f489c7986828bb1450e94d9bb23eb319baefdd79bda862d4ed7923d
+- 2026-11-23 15:36: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-8.md 9b5f47def865423bf26c8bc3e3299f3d2755651fbf852ac98b2dddab43adad12
+- 2026-11-23 15:36: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-5.md 39955a48f5a74f5877e1a2c794af2f67d6c3bc9124c3ffee01099cfd934226b8
+- 2026-11-23 15:37: E2.4 (volta do P50) feita: mediana genérica de volta ao texto anterior; chance de meio a meio, metade das semanas e 85 por cento dos projetos na régua N de cada 100; título de teste; vitest não rodado pela carga (o assistente roda antes do commit, fila1705). Cores sólidas commitadas (6dc71fb5) e S3 (aeaa41f8), outro repositório; portões E13.2 review, E13.3 QA e E13.4 UX das cores lançados; S3 depois.
