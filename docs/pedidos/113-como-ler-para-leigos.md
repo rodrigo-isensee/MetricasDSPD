@@ -61,6 +61,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E15.2 (software-architect): análise das contagens da coleta e do Sem tipo nas horas.
 - E2.2 (tech-lead): review do P50 na mesma régua.
 - E2.3 (qa-engineer): QA do P50 na mesma régua.
+- E2.4 (react-frontend): volta do review e do QA do P50.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -158,3 +159,5 @@ DECISÃO DO DONO (2026-11-23 15:26): 628 chamados SSSC fora das 2 organizações
 - 2026-11-23 15:29: E2.2 (review do P50) reprovado em 2ff08ea2 (outro repositório): A1 bloqueante, o termo genérico mediana (termos.ts:89) passou a falar de tempo e fica errado para a vazão e a eficiência; voltar ao texto de 416e983; A2 recomendado (título de teste). Volta depois do QA E2.3.
 - 2026-11-23 15:30: E13.1 (cores sólidas) feita na worktree front-113-cores (outro repositório): Barras empilhado ou percentual sempre liso; marcaDoTipo com 9 cores distintas; séries 8 a 10 novas nos temas; contraste calculado acima de 4,5:1; testes ajustados e 1 novo; e2e de a11y não rodado pela carga. Commit pedido (fila1703); portões depois.
 - 2026-11-23 15:30: E14.1 (frase do S3) feita na worktree front-113-s3 (outro repositório): a frase usa meses.total (todo chamado aberto no mês) e as barras só os de prioridade P1 a P5; a frase passa a dizer quantos ficam fora das barras e que a porcentagem é sobre o total; causa provável a confirmar com dado real (cerca de 50 chamados sem P1 a P5 em out/2026; a regra só Incidente, 7a, pode mudar isso). Commit pedido (fila1704).
+- 2026-11-23 15:35: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-11.md 399be6c7d5bdbe7d300255d69fbc8e812f0e70a06a59226944d1383ad8f243ed
+- 2026-11-23 15:35: E2.3 (QA do P50) aprovado em 2ff08ea2 (888 vitest; nenhuma palavra de pessoa), com A1 a A3 (outras frases de percentil fora da régua). Volta única E2.4 ao react-frontend: review A1 (mediana genérica de volta) e as frases do QA, que são do mesmo pedido do dono.
