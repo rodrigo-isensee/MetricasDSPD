@@ -46,6 +46,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E4.4 (qa-engineer): QA do O1 com o WIP de hoje.
 - E12.1 (ux-designer): K-594, gráfico do Tempo de ciclo (O3) mais claro.
 - E4.5 (react-frontend): volta do QA do O1 (teste do número grande).
+- E1.3 (tech-lead): review dos textos para leigos do Operacional.
+- E1.4 (qa-engineer): QA dos textos para leigos do Operacional.
+- E4.6 (qa-engineer): revalidação do QA do O1.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -107,3 +110,7 @@ DECISÃO DO DONO (2026-11-23 14:49): a trava de mudança de critério da coleta 
 - 2026-11-23 14:54: resposta do dono (literal): "6a" (confirma o A anterior: Tempo de ciclo em barras por faixa de dias, Tempo típico e Prazo seguro, sem o P95 no gráfico).
 - 2026-11-23 14:54: E5.6 (revalidação do review do O4 e O7) aprovada em 00baf61d; E4.3 (review do O1) aprovado em cb10bae0, com A1 recomendado (sem limite, o cartão ainda mostra a linha Limite em 0 e a faixa acima do limite; anterior ao K-587) e A2 (limite anulável no contrato); E4.4 (QA do O1) reprovada pelo A1 (teste do número grande não pega o mutante); volta E4.5 ao react-frontend. Assistente autorizado a rodar prettier só em termos.ts (fila1691).
 - 2026-11-23 14:55: E4.5 (volta do teste do O1) feita: o teste lê o número visível (5, diferente de dias dentro do limite 3); o mutante cai. Commits pedidos (fila1692); revalidação do QA depois.
+- 2026-11-23 14:56: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-4.md e0dbbd823118a99173fe3173ad215fe06586e8b2c2d1d0adf54accf0704d383a
+- 2026-11-23 14:56: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-4.md df1d5a3b0a04255d91f501cfabf0a899219dfe2a41188ead0ad74aa8cec54552
+- 2026-11-23 14:57: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-5.md 50e4d55230f69d1761f69aef4cf0d51a6f5175b5cc2647b835ad31ea1c92c97b
+- 2026-11-23 14:57: textos do Operacional commitados no front (aca608e6, outro repositório) com carimbo; portões E1.3 review e E1.4 QA lançados. O1 com pareceres e teste commitados (39c4b4b2); revalidação do QA E4.6 lançada. Falta a revalidação do QA do O4 e O7 (E5.7) em curso.
