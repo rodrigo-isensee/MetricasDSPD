@@ -54,6 +54,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E4.6 (qa-engineer): revalidação do QA do O1.
 - E15.1 (software-architect): K-597, desenho do Acelerato só com Incidente.
 - E5.8 (react-frontend): volta do QA do O7 (eixo a 375 px).
+- E5.9 (qa-engineer): revalidação do QA do O7 (eixo a 375 px).
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -131,3 +132,5 @@ DECISÃO DO DONO (2026-11-23 15:02): Acelerato: todo cálculo passa a contar só
 - 2026-11-23 15:04: E5.7 (revalidação do QA do O4 e O7) reprovada em 00baf61d: a 375 px os meses do eixo do O7 se sobrepõem e out/2026 fica cortado (bug K-589-2, médio); 1280 px certo; outros gráficos do Barras sem mudança. Volta E5.8 ao react-frontend (eixo a 375 px). Lote único do front disparado pelo assistente com D, A, B e E; A sai do merge e entra numa segunda subida depois da correção (fila1695).
 - 2026-11-23 15:05: erro de critério da homolog resolvido pela operação: o dono rodou o ref-sync (nada mudou) e a coleta do Acelerato com --reconhecer-mudanca no pod da API da homolog: estado ok, coleta 25 (6344 chamados lidos, 1069 inseridos), projeção 26. A coleta avisou 628 chamados SSSC fora das organizações do recorte (ADR 0023 item 5), pergunta ao dono depois das 16h; contagens fora_dominio_workflow 1166 e natureza_sem_prefixo 1045 vão à análise do arquiteto junto com o K-597 (só Incidente).
 - 2026-11-23 15:07: E5.8 (eixo do O7 a 375 px) feita: só Barras.tsx, mês sem o ano quando a barra tem menos de 36 px; 0 sobreposição e 0 fora do SVG a 375 e a 1280 px; semanal 23 de 23 e OP-14 verdes. Commits pedidos (fila1696); revalidação do QA depois.
+- 2026-11-23 15:08: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-6.md bad62ab8b99b4c2f087db60e7d89ba6a3b3a04d763f83e0cf667b3ee2d7e5e5d
+- 2026-11-23 15:08: E5.9 (revalidação do QA do eixo do O7) lançada em 1d558d1c. E15.1 (desenho do Acelerato só Incidente) feito: docs/architecture/113-acelerato-so-incidente.md na worktree k597-incidente; filtro único em selecionarAC (comum.ts) por natureza incidente (prefixos SSSC-I); O17 e S8 perdem o filtro próprio; marca 113:acelerato-so-incidente; lotes L1, L2 (node-backend), L3a e L3b (react-frontend com UX), L4 (QA). Para o dono, depois das 16h: P-113-INC-2 (o S7 segue a 7a e pode cair perto de zero, ou vira exceção) e o aviso de que saem também as categorias sem natureza (desenvolvimento, GMUD, Outros).
