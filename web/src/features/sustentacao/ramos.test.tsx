@@ -135,6 +135,37 @@ describe('S3: entrada de chamados', () => {
     )
   })
 
+  it('frase e barras no mesmo recorte: chamados sem prioridade de P1 a P5 aparecem na frase', async () => {
+    renderizarCartao(<CartaoS3 filtros={FILTROS_SUSTENTACAO} />, {
+      fonte: new FonteAjustada({
+        S3: (r: {
+          meses: {
+            emAndamento: boolean
+            total: number
+            p1p2Pct: number | null
+            porPrioridade: { prioridade: string; n: number; pct: number | null }[]
+          }[]
+        }) =>
+          r.meses.forEach((m, i) => {
+            m.emAndamento = false
+            m.total = 175
+            m.p1p2Pct = 11
+            m.porPrioridade = ['P1', 'P2', 'P3', 'P4', 'P5'].map((prioridade, k) => ({
+              prioridade,
+              n: i >= 0 ? [10, 9, 60, 30, 16][k]! : 0,
+              pct: null,
+            }))
+          }),
+      }),
+    })
+    const el = await pronto('S3')
+    const leitura = within(el).getByTestId('leitura-S3')
+    expect(leitura).toHaveTextContent(
+      'entraram 175 chamados (125 em P1 a P5, que são as barras, e 50 sem prioridade de P1 a P5)',
+    )
+    expect(leitura).toHaveTextContent('11% em P1 e P2 (sobre o total de 175)')
+  })
+
   it('na visão de proporção, lista os meses sem proporção (menos de 20 chamados)', async () => {
     renderizarCartao(<CartaoS3 filtros={FILTROS_SUSTENTACAO} />, {
       url: '/?s3=proporcao',

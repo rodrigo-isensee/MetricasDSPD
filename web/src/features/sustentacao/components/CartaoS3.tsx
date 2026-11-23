@@ -17,9 +17,11 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
   const d = q.dados
   const prop = modo === 'proporcao'
   const ultimo = d && [...d.meses].reverse().find((x) => !x.emAndamento && x.total > 0)
+  const nasBarras = ultimo ? ultimo.porPrioridade.reduce((a, x) => a + x.n, 0) : 0
+  const foraDaEscala = ultimo ? Math.max(0, ultimo.total - nasBarras) : 0
   const leitura = d
     ? ultimo
-      ? `Em ${fmtMes(ultimo.mes)} entraram ${fmtInteiro(ultimo.total)} chamados${ultimo.p1p2Pct === null ? '; a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.' : `, com ${fmtPct(ultimo.p1p2Pct, 0)} em P1 e P2.`}`
+      ? `Em ${fmtMes(ultimo.mes)} entraram ${fmtInteiro(ultimo.total)} chamados${foraDaEscala > 0 ? ` (${fmtInteiro(nasBarras)} em P1 a P5, que são as barras, e ${fmtInteiro(foraDaEscala)} sem prioridade de P1 a P5)` : ''}${ultimo.p1p2Pct === null ? '; a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.' : `, com ${fmtPct(ultimo.p1p2Pct, 0)} em P1 e P2${foraDaEscala > 0 ? ` (sobre o total de ${fmtInteiro(ultimo.total)})` : ''}.`}`
       : 'Sem mês fechado com chamados no período.'
     : undefined
   const semProporcao = d?.meses.filter((x) => x.total < 20) ?? []
