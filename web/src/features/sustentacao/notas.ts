@@ -4,68 +4,75 @@ import type { TextoNota } from '@/components/ui'
 export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
   S1: {
     oQueE:
-      'Tempo até o primeiro atendimento (MTTA) e até a restauração validada (MTTR), em cada prioridade.',
+      'Dois tempos de cada chamado, por prioridade. Primeiro atendimento (MTTA): do momento em que o chamado é aberto até alguém da sustentação tocar nele. Restauração (MTTR): do momento em que é aberto até o serviço voltar e a solução ser confirmada por quem pediu.',
     comoSeCalcula:
-      'Mede só os chamados da escala P1 a P5 da matriz; os de outras escalas (DSPD-*, SSSC-*, com prazos próprios) e os sem prazo ficam de fora e o cartão diz quantos são. P1 (primeiro atendimento e restauração) e o primeiro atendimento de P2 contam em horas corridas, 24 h por dia. Os demais prazos contam em horas úteis do expediente da Sustentação (1 dia útil = 8 h 48 min). Na restauração (MTTR), o tempo em que o chamado ficou pendente ou em validação não entra na conta. Chamados abertos no sistema depois do atendimento ficam de fora do cálculo. Hoje essa marca não vem do Acelerato, então nenhum chamado sai do cálculo por esse motivo.',
-    comoLer: 'Cada barra é comparada ao alvo da sua prioridade (100% = alvo).',
+      'O primeiro atendimento é o primeiro comentário do chamado; um pedido de informação ao solicitante já conta. A restauração só termina quando a solução é validada; o tempo em que o chamado ficou pendente (esperando o solicitante) ou em validação não entra na conta. Mede só os chamados da escala P1 a P5 da matriz Impacto × Urgência (P1 é o mais grave; aqui "P" é prioridade, não percentil); os de outras escalas (DSPD-*, SSSC-*, com prazos próprios) e os sem prazo ficam de fora e o cartão diz quantos são. P1 (primeiro atendimento e restauração) e o primeiro atendimento de P2 contam em horas corridas, 24 h por dia. Os demais prazos contam em horas úteis do expediente da Sustentação (1 dia útil = 8 h 48 min). Para cada prioridade o cartão mostra o tempo típico (P50, a mediana: 50 de cada 100 chamados levaram até esse tempo), o prazo seguro (P85: 85 de cada 100 levaram até esse tempo), o limite do normal (P95: 95 de cada 100 levaram até esse tempo) e a média. Entram os chamados das últimas 12 semanas; prioridade com menos de 20 chamados não mostra esses números. Chamados abertos no sistema depois do atendimento ficam de fora do cálculo. Hoje essa marca não vem do Acelerato, então nenhum chamado sai do cálculo por esse motivo.',
+    comoLer:
+      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Cada barra é um tempo comparado ao alvo da sua prioridade: 100% é exatamente o alvo; abaixo de 100%, mais rápido que o alvo; acima, mais lento. Use o tempo típico (P50) e o prazo seguro (P85); a média só está na tabela porque um chamado muito demorado a puxa para cima. Nunca some prioridades: P1 e P5 têm compromissos muito diferentes.',
     meta: 'Os prazos da matriz Impacto × Urgência.',
     cuidados:
-      'O pedido de informação ao solicitante, sendo o primeiro comentário, já marca o primeiro atendimento. Use mediana e P85; a média aparece só na tabela, nunca sozinha. Nunca agregue prioridades.',
+      'O pedido de informação ao solicitante, sendo o primeiro comentário, já marca o primeiro atendimento. Use o tempo típico (P50) e o prazo seguro (P85); a média aparece só na tabela, nunca sozinha. Nunca agregue prioridades.',
   },
   S2: {
-    oQueE: 'Percentual de chamados dentro do prazo, por prioridade e tipo de prazo.',
+    oQueE:
+      'De cada 100 chamados, quantos tiveram o primeiro atendimento dentro do prazo e quantos foram restaurados dentro do prazo (SLA: o prazo combinado para atender e para resolver). Dois placares separados, por prioridade.',
     comoSeCalcula:
-      'Chamados fechados dentro do prazo ÷ chamados fechados; primeiro atendimento e restauração separados. Chamados abertos no sistema depois do atendimento ficam de fora do cálculo. Hoje essa marca não vem do Acelerato, então nenhum chamado sai do cálculo por esse motivo.',
+      'Cada prioridade tem o seu prazo, os mesmos do cartão anterior (S1). Percentual = chamados fechados dentro do prazo ÷ chamados fechados. O primeiro atendimento e a restauração são contados cada um por si. Só entram os chamados fechados no período escolhido no painel; prioridade com menos de 20 não mostra percentual. Chamados abertos no sistema depois do atendimento ficam de fora do cálculo. Hoje essa marca não vem do Acelerato, então nenhum chamado sai do cálculo por esse motivo.',
     comoLer:
-      'Falhar no primeiro atendimento é problema de triagem e fila; falhar na restauração é diagnóstico, escalação ou dependência.',
+      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Falhar no primeiro atendimento aponta problema na triagem e na fila; falhar na restauração aponta diagnóstico difícil, escalação ou dependência de terceiros. P1 e P5 não se somam, porque os prazos são muito diferentes.',
     meta: 'Acima de 90%.',
     cuidados: 'P1 e P5 têm compromissos incomparáveis; nunca agregar.',
   },
   S3: {
-    oQueE: 'Contagem mensal de chamados por prioridade.',
-    comoSeCalcula: 'Chamados abertos no mês, pela prioridade da matriz Impacto × Urgência.',
+    oQueE:
+      'Quantos chamados chegam por mês e de que prioridade, para ver se a mistura de chamados graves e leves está mudando.',
+    comoSeCalcula:
+      'Conta os chamados abertos em cada mês, pela prioridade da matriz Impacto × Urgência (P1 crítico a P5 planejado; aqui "P" é prioridade, não percentil). Pode ser visto em quantidade ou em proporção. Em mês com menos de 20 chamados, a proporção de P1 e P2 não é mostrada. O mês em andamento aparece listrado, porque ainda está incompleto.',
     comoLer:
-      'Mês com menos aderência pode ser piora do atendimento ou só mais P1 e P2. O mês em andamento aparece listrado.',
+      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Se a aderência ao prazo (S2) piorou num mês, pode ser que o atendimento tenha piorado ou que simplesmente tenham chegado mais chamados graves; este gráfico mostra qual dos dois foi. Quando se usa prioridade alta só para furar a fila, a mistura muda sem o ambiente ter piorado; confira com o cartão de reclassificação (S7).',
     meta: 'Proporção de P1 e P2 estável (texto, sem status).',
     cuidados:
       'Inflação de prioridade (prioridade como fila preferencial) desloca a distribuição sem que o ambiente piore; cruze com S7.',
   },
   S4: {
-    oQueE: 'Onde o chamado foi resolvido e quanto tempo passou em cada etapa, por prioridade.',
+    oQueE:
+      'Em qual nível de atendimento cada chamado foi resolvido: o primeiro nível (N1), os intermediários ou o especialista (N3), e quanto tempo o chamado passou em cada etapa. Uma prioridade por vez.',
     comoSeCalcula:
-      'O nível vem da etapa de atendimento (fonte da verdade), não da equipe atribuída. Percentuais e tempos somem com menos de 20 chamados na prioridade ou na combinação prioridade × nível.',
+      'Entram os chamados fechados. O nível é o da etapa de atendimento em que o chamado terminou (fonte da verdade), não o da equipe a que foi atribuído. Percentual = chamados resolvidos naquele nível ÷ chamados fechados da prioridade. O tempo por etapa é o tempo típico (P50, a mediana: 50 de cada 100 chamados passaram até esse tempo naquela etapa). Prioridade, ou prioridade × nível, com menos de 20 chamados não mostra percentual nem tempo.',
     comoLer:
-      'Mede a eficácia da base de conhecimento do N1 e a carga no N3, o recurso mais escasso. Leia ao lado de S1 e da reabertura.',
+      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Mostra se a base de conhecimento do primeiro nível (N1) dá conta dos chamados e quanto sobra para o especialista (N3), que é o recurso mais escasso. Resolver mais no N1 é bom desde que o chamado não fique preso lá; por isso olhe junto com o tempo de restauração (S1) e a reabertura (S8). Não compara níveis nem pessoas.',
     meta: 'Nenhuma isolada.',
     cuidados:
-      'Se o N1 for cobrado por resolver, vai segurar chamados que deveriam escalar e o custo aparece no tempo de restauração. Não é comparação de níveis nem de pessoas.',
+      'Se o primeiro nível (N1) for cobrado por resolver, vai segurar chamados que deveriam escalar e o custo aparece no tempo de restauração. Não é comparação de níveis nem de pessoas.',
   },
   S5: {
-    oQueE: 'A distribuição dos motivos de escalação.',
+    oQueE:
+      'Por que os chamados saíram do primeiro nível (N1) e foram resolvidos em outro nível (N2 ou N3) ou pelo fornecedor: quantos foram por cada motivo. Escalar é passar o chamado adiante porque o primeiro nível não pôde resolver.',
     comoSeCalcula:
-      'Campo "Motivo da escalação" dos chamados dos cinco fluxos do PROC. Motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado". "Não informado" aparece só na tabela.',
+      'Conta os chamados escalados, pelo campo "Motivo da escalação", nos cinco fluxos do PROC (o processo de incidente). Percentual = chamados do motivo ÷ chamados escalados. Um motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" e só aparece na tabela. Com menos de 20 chamados escalados, só as contagens são mostradas, sem percentual.',
     comoLer:
-      'Cada motivo aponta para uma ação diferente; um motivo pequeno também merece leitura própria.',
-    meta: 'Reduzir a escalação por falta de conhecimento técnico no N1 (texto).',
+      'Cada motivo pede uma ação diferente: falta de conhecimento pede treinamento ou base de conhecimento; falta de acesso, liberação de acesso. Um motivo pequeno também merece leitura própria.',
+    meta: 'Reduzir a escalação por falta de conhecimento técnico no primeiro nível (N1; meta em texto).',
     cuidados: 'Distingue escalação legítima de escalação por comodidade.',
   },
   S6: {
-    oQueE: 'A distribuição do motivo de encerramento.',
+    oQueE:
+      'Como os chamados terminaram: resolvidos de verdade, resolvidos com contorno, reclassificados (nem eram incidente), sem retorno do solicitante ou duplicados.',
     comoSeCalcula:
-      'Campo "Motivo de encerramento" dos chamados dos cinco fluxos do PROC. Motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado". "Não informado" aparece só na tabela.',
+      'Conta os chamados encerrados pelo campo "Motivo de encerramento", nos cinco fluxos do PROC. Percentual = chamados do motivo ÷ chamados encerrados. Contorno é uma solução provisória: o serviço volta, mas a causa de fundo continua. Taxa de contorno = encerrados por contorno ÷ todos os encerrados. Motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" (só na tabela). Com menos de 20 chamados, só a contagem.',
     comoLer:
-      'Contorno é o insumo da Gestão de Problemas; reclassificado mede qualidade da entrada; sem retorno e duplicado medem higiene.',
+      'Contorno é a matéria-prima da Gestão de Problemas: cada um pode virar um Registro de Problema (o cadastro para tratar a causa de fundo). "Reclassificado" mostra a qualidade do que entra; "sem retorno" e "duplicado" mostram a organização da fila.',
     meta: 'Acompanhamento contínuo da taxa de contorno (texto).',
     cuidados:
       'Um quinto a um terço por contorno significa causa raiz viva. "Outro" e "Não informado" aparecem separados.',
   },
   S7: {
     oQueE:
-      'Dois fenômenos diferentes, medidos separados: ajuste manual de prioridade e reclassificação de tipo.',
+      'Duas coisas diferentes, contadas separadas. Ajuste de prioridade: quantos chamados tiveram a prioridade mudada à mão, e quantos desses têm justificativa. Reclassificação de tipo: quantos chamados foram encerrados como "Reclassificado, não é incidente" (não eram incidente).',
     comoSeCalcula:
-      'Ajuste manual = campo "Prioridade ajustada manualmente = Sim", e justificado = campo de justificativa preenchido (não vazio); tipo = motivo de encerramento "Reclassificado, não é incidente".',
+      'Conta, por mês, os chamados com o campo "Prioridade ajustada manualmente" marcado "Sim" (ajuste de prioridade); desses, "justificado" é o que tem o campo de justificativa preenchido (não vazio). A reclassificação de tipo conta os chamados encerrados com o motivo "Reclassificado, não é incidente". Percentual só em mês com 20 chamados ou mais. Os dois blocos nunca são somados.',
     comoLer:
-      'Ajuste de prioridade alto e estável indica matriz mal calibrada; de tipo, catálogo confuso.',
+      'Ajuste de prioridade frequente e constante sugere que a matriz Impacto × Urgência não está bem calibrada. Reclassificação de tipo frequente sugere que o catálogo de tipos confunde quem abre o chamado. Os motivos do ajuste ainda são texto livre; por isso a tela não os lista.',
     meta: 'Sempre justificada; reduzir a reclassificação de tipo.',
     cuidados:
       'As razões ficam em campo livre e ainda não há lista fechada; por isso esta tela não lista motivos. Os dois blocos nunca são somados.',

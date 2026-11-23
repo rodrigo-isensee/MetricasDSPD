@@ -1,31 +1,36 @@
-import { textoTermo } from '@/content/termos'
 import type { TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Estratégico (spec de UX, seção 4). */
 export const NOTAS_ESTRATEGICO = {
   E1: {
-    oQueE: 'Tempo da aprovação na comissão até a entrega.',
+    oQueE:
+      'Quanto tempo um projeto leva desde a aprovação na comissão (quando o card do projeto nasce) até a entrega, e quanto desse tempo é espera antes de começar.',
     comoSeCalcula:
-      'Do dia em que o card do projeto é criado até a entrega, em dias úteis, dividido em tempo antes do início e tempo de execução. Hoje todos os projetos entram juntos, sem separar Iniciativa e Melhoria, porque ainda não há projetos concluídos suficientes para separar. Com menos de 20 projetos concluídos nas últimas 12 semanas, não publicamos mediana nem P85. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
-    comoLer: `Se mais da metade do tempo passa antes do início, o gargalo está na priorização, não na execução. O número reúne todos os tipos de projeto, então não diz nada sobre Iniciativa ou Melhoria em separado. Mediana: ${textoTermo('mediana')} P85: ${textoTermo('p85')}`,
-    meta: '−25% da mediana ao ano.',
+      'Cada projeto concluído tem dois trechos. Antes do início: da aprovação até o trabalho começar. Execução: do começo até a entrega. Tudo em dias úteis. O cartão mostra o tempo típico (P50, a mediana: 50 de cada 100 projetos levaram até esse tempo) e o prazo seguro (P85: 85 de cada 100 projetos levaram até esse tempo). Entram os projetos concluídos nas últimas 12 semanas, todos os tipos juntos (Iniciativa e Melhoria), porque ainda não há projetos concluídos suficientes para separar. Com menos de 20 projetos concluídos nessa janela, o tempo típico (P50) e o prazo seguro (P85) não aparecem (poucos projetos enganariam). A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
+    comoLer:
+      'Veja a barra dividida: se mais da metade do tempo é "Antes do início", a demora está em decidir e priorizar, não em construir. A variação do tempo típico (P50) compara com a janela anterior: negativa significa projetos mais rápidos. O número reúne todos os tipos de projeto, então não diz nada sobre Iniciativa ou Melhoria em separado.',
+    meta: '−25% do tempo típico (P50) ao ano.',
     cuidados:
-      'Poucos projetos por ano tornam a amostra pequena: abaixo de 20 não publicamos mediana nem P85. O tempo do TAP anterior à aprovação está fora do escopo.',
+      'Poucos projetos por ano tornam a amostra pequena: abaixo de 20 não publicamos o tempo típico (P50) nem o prazo seguro (P85). O tempo do TAP anterior à aprovação está fora do escopo.',
   },
   E2: {
-    oQueE: 'Percentual da capacidade entregue por objetivo estratégico.',
+    oQueE:
+      'De tudo o que foi entregue para evoluir produtos e serviços no trimestre, quanto serve a cada objetivo estratégico da empresa e quanto não serve a nenhum.',
     comoSeCalcula:
-      'Itens entregues no trimestre, agrupados pelo objetivo estratégico do projeto de origem. Evolução = Melhoria, Iniciativa e Dívida técnica.',
+      'Conta as demandas entregues no trimestre e as agrupa pelo objetivo estratégico do projeto de origem. Só entra a evolução (Melhoria, Iniciativa e Dívida técnica); manutenção e obrigação legal ficam fora desta conta. Percentual = entregas ligadas a objetivo ÷ entregas de evolução. A barra de cada trimestre é a divisão por objetivo; "Fora de objetivo" é o que não está ligado a nenhum.',
     comoLer:
-      'É o teste de coerência entre discurso e execução; "Fora de objetivo" é o que merece explicação.',
+      'É o teste de coerência entre o que a empresa diz que prioriza e o que de fato foi entregue. "Fora de objetivo" é o que precisa de explicação. Manutenção e obrigação legal são legítimas e não precisam ser forçadas dentro de um objetivo.',
     meta: '≥ 60% da evolução vinculada a objetivos declarados.',
     cuidados:
       'Manutenção e obrigação legal são categorias legítimas; forçar tudo em um objetivo gera classificação decorativa.',
   },
   E3: {
-    oQueE: 'O ganho medido contra o previsto.',
-    comoSeCalcula: 'Ganho medido ÷ ganho previsto, com o previsto declarado antes do início.',
-    comoLer: 'Entregar não é o mesmo que resolver; 40% do ganho é aprendizado, não falha.',
+    oQueE:
+      'Se aquilo que foi entregue trouxe o resultado que justificou fazer a iniciativa. Compara o ganho que se mediu depois com o ganho que foi previsto antes de começar.',
+    comoSeCalcula:
+      'Cada iniciativa declara, antes de começar, o resultado esperado (o ganho previsto). Depois da entrega, mede-se o ganho real. Atingimento = ganho medido ÷ ganho previsto; 100% quer dizer que o previsto foi alcançado. O cartão também conta quantas iniciativas ainda não têm resultado declarado.',
+    comoLer:
+      'Entregar não é o mesmo que resolver o problema. Um atingimento de 40% não é falha: é aprendizado sobre aquilo que se previa. Sem resultado declarado antes do início, o painel mede movimento, não valor.',
     meta: '100% das iniciativas com resultado declarado antes do início.',
     cuidados: 'Sem esse fechamento o painel mede movimento, não valor.',
   },

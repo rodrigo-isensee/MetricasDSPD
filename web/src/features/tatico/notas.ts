@@ -1,68 +1,78 @@
-import { textoTermo } from '@/content/termos'
 import type { TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Tático (spec de UX, seção 4). */
 export const NOTAS_TATICO = {
   T1: {
-    oQueE: 'Tempo do pedido à entrega, em quatro blocos.',
+    oQueE:
+      'Quanto tempo o solicitante espera, do dia em que o pedido entra no quadro até o dia da entrega, e em que etapa esse tempo passou: Fila, Espera, Execução ou Homologação. Só dias úteis.',
     comoSeCalcula:
-      'Entrada → entrega, dividido pelos marcos e pelo tipo de coluna (fila/execução) das transições; a soma das medianas dos blocos não é a mediana do total (as duas aparecem separadas).',
-    comoLer: 'Cada bloco tem um dono diferente.',
+      'Começa quando o pedido entra e termina quando ele é entregue. O tempo é dividido em quatro etapas. Fila: do pedido até a equipe se comprometer com ele. Espera: depois do compromisso, o tempo parado em coluna de fila ou bloqueado. Execução: o tempo em coluna de trabalho. Homologação: o tempo na validação, antes da entrega. Cada etapa mostra o tempo típico (a mediana: metade dos pedidos levou menos, metade levou mais). Essas medianas não somam o total, porque a mediana de cada etapa e a mediana do total são calculadas cada uma por si. Só entram as entregas das últimas 12 semanas, e uma prioridade com menos de 20 entregas não aparece.',
+    comoLer:
+      'Cada cor é uma etapa, e cada etapa pede uma ação de um responsável diferente: Fila é de quem prioriza; Espera, do fluxo do time; Execução, do time que faz; Homologação, de quem valida no negócio. O número ao lado da prioridade é o prazo seguro (P85): em 85 de cada 100 pedidos o total ficou nesse número de dias úteis ou menos. Fila grande quer dizer pedido esperando para começar; não quer dizer equipe lenta.',
     meta: 'Publicar por prioridade e reduzir a fila.',
     cuidados:
       'Expor a fila costuma incomodar no primeiro ciclo; leia com a demanda × capacidade: "temos mais pedidos do que capacidade", não "o time é lento". Aceite fica fora (medido à parte).',
   },
   T2: {
-    oQueE: 'Percentual de demandas entregues dentro do SLE publicado.',
+    oQueE:
+      'De cada 100 demandas entregues, quantas ficaram prontas dentro do prazo combinado para a sua prioridade (SLE). O tempo conta do início do trabalho até a entrega, em dias úteis.',
     comoSeCalcula:
-      'Entregues com tempo de ciclo ≤ SLE da prioridade, nas últimas 12 semanas; o SLE da prioridade é o P85 publicado (com data). Cartão sem prioridade fica fora e é contado à parte.',
+      'O prazo combinado (SLE) de cada prioridade é o prazo seguro (P85): o prazo em que 85 de cada 100 demandas daquela prioridade ficaram prontas, publicado com data. Entre as entregas das últimas 12 semanas, contamos quantas levaram esse prazo ou menos. Cartão sem prioridade fica fora e é contado à parte. O prazo combinado só vale depois de 60 dias de dados limpos e 20 entregas na prioridade; antes disso aparece "SLE ainda não definido".',
     comoLer:
-      'Um prazo por prioridade, não um prazo único; o mapa indica em que etapa o tempo se perdeu.',
+      'Se o resultado está bem abaixo da meta, as entregas estão passando do prazo combinado; se está sempre perto de 100%, o prazo combinado pode estar folgado demais. Cada prioridade tem o seu prazo, não há um prazo único. O mapa de calor mostra, para as entregas que passaram do prazo, em qual etapa o tempo mais pesou (Fila, Espera, Execução ou Homologação); quanto mais escura a célula, mais entregas.',
     meta: '85% por prioridade.',
     cuidados:
-      'O SLE é um valor de configuração com data de publicação; só é válido após 60 dias de dados limpos e 20 itens por prioridade. Enquanto o dono não aprovar os prazos, o SLE fica não definido. A contagem dos 60 dias recomeça desde a troca de critério marcada no gráfico, quando a separação passou a ser pela prioridade do cartão.',
+      'O prazo combinado (SLE) é um valor de configuração com data de publicação; só é válido após 60 dias de dados limpos e 20 itens por prioridade. Enquanto o dono não aprovar os prazos, o SLE fica não definido. A contagem dos 60 dias recomeça desde a troca de critério marcada no gráfico, quando a separação passou a ser pela prioridade do cartão.',
   },
   T3: {
-    oQueE: 'Como as entregas se dividiram entre quatro fatias do trabalho, pelo tipo do card.',
+    oQueE:
+      'Em que tipo de trabalho as entregas do período foram gastas: produto novo, habilitador, correção em produção ou saúde técnica e de processo. Cada demanda entregue conta uma vez, pelo tipo do card.',
     comoSeCalcula:
-      'Itens entregues no período agrupados pelo tipo do card: Produto (Item de trabalho, História, Gestão, Acompanhamento de atividades e qualquer tipo sem categoria própria), Habilitador (Enabler), Correção em produção (Incidente de Produção, Bug de Produção, Chamado) e Saúde técnica e de processo (Débito técnico, Processos, Kaizen, Otimização de processo). Bug interno fica fora, projeto e frente acima não mudam a fatia, e o setor é só filtro.',
+      'Entram as demandas entregues no período filtrado. Cada uma cai em uma só fatia, conforme o tipo do card: Produto (Item de trabalho, História, Gestão, Acompanhamento de atividades e qualquer tipo sem categoria própria), Habilitador (Enabler: o que prepara o terreno para outras entregas), Correção em produção (Incidente de Produção, Bug de Produção, Chamado) e Saúde técnica e de processo (Débito técnico, Processos, Kaizen, Otimização de processo). Bug interno fica fora, projeto e frente acima não mudam a fatia, e o setor é só filtro. O percentual de cada fatia é as entregas dela ÷ todas as entregas. Você pode contar por itens (quantas demandas) ou por dias úteis em execução (quanto tempo de trabalho cada uma tomou).',
     comoLer:
-      'Mostra a divisão realizada, sem comparar com combinado. Fatia com menos de 20 entregas mostra só a contagem, sem percentual, e a soma dos percentuais mostrados pode ficar abaixo de 100%.',
+      'Mostra como o trabalho se dividiu de fato; não compara com nenhum combinado. Uma fatia com menos de 20 entregas mostra só a contagem, sem percentual (com poucas entregas o percentual enganaria), e por isso a soma dos percentuais na tela pode ficar abaixo de 100%.',
     meta: 'Sem meta numérica.',
     cuidados:
       'Contar cards distorce quando os tamanhos diferem muito; use o tempo em execução para conferir. Critério com data: o Enabler passou a ser Habilitador em 17/11/2026 (marca no gráfico).',
   },
   T4: {
-    oQueE: 'Chegada de pedidos contra a vazão.',
+    oQueE:
+      'Quantos pedidos novos chegam por semana e quantos saem prontos por semana, para saber se a fila está crescendo ou diminuindo. Conta cada semana, por prioridade.',
     comoSeCalcula:
-      'Contagem semanal por prioridade de entradas (criação) e saídas (entrega); saldo = vazão − chegada.',
+      'Chegada: pedidos criados na semana. Vazão: demandas entregues na semana. A tabela mostra a faixa das últimas semanas (do menor ao maior valor) e a mediana, que é o valor típico. Razão: total de pedidos que chegaram ÷ total de entregas, nas semanas completas do período. Razão 1,0 quer dizer que chega tanto quanto sai; acima de 1,0 a fila cresce; abaixo, ela encolhe. Backlog: pedidos que já chegaram e ainda esperam. Semanas para zerar: quantas semanas a fila levaria para acabar; só existe quando a fila não está crescendo. Entram as semanas completas do período escolhido no painel; prioridade com menos de 20 itens não mostra razão, faixas nem semanas para zerar.',
     comoLer:
-      'Enquanto a linha de chegada estiver acima da de vazão, nenhuma melhoria de produtividade estabiliza o prazo.',
+      'A meta é razão entre 0,9 e 1,0: a chegada quase igual à capacidade. Enquanto a chegada ficar acima da vazão (linha tracejada acima da linha cheia, com a faixa colorida entre as duas), a fila só cresce e o prazo não estabiliza, por mais que se trabalhe. A diferença entre as linhas é o tamanho desse crescimento.',
     meta: 'Razão entre 0,9 e 1,0.',
     cuidados: 'Calcule por prioridade; leia junto do lead time (T1).',
   },
   T5: {
-    oQueE: 'Parcela da demanda que chega por falha anterior.',
-    comoSeCalcula: 'Demanda de falha ÷ demanda total, por origem da demanda, no período.',
-    comoLer: 'É a parcela da carga que pode ser eliminada em vez de acelerada.',
+    oQueE:
+      'Quanto do trabalho que chega só existe porque algo feito antes não saiu certo (correção, retrabalho). Conta, por sistema ou por área, quantos pedidos são de falha em relação a todos os pedidos.',
+    comoSeCalcula:
+      'Cada pedido que chegou no período é classificado pela origem da demanda; os de origem "falha" são a demanda de falha. Parcela de falha = pedidos de falha ÷ todos os pedidos. Grupo com menos de 20 itens não mostra a parcela.',
+    comoLer:
+      'Trabalho de falha é o que pode deixar de existir se a causa for tratada, em vez de apenas ser feito mais rápido. A barra mostra de onde vem cada falha (a origem). Esta tela fala de sistemas e áreas, não de pessoas, e não serve para ranquear.',
     meta: '−15% ao semestre nos dois sistemas mais afetados.',
     cuidados: 'Mostra sistemas e áreas, não pessoas ou equipes; não use para ranquear.',
   },
   T7: {
-    oQueE: 'WIP, envelhecimento e tempo de ciclo de features e pacotes.',
+    oQueE:
+      'Quantas frentes estão em andamento ao mesmo tempo, há quanto tempo cada uma está aberta e quanto tempo as frentes já concluídas levaram. Frente é um pacote de entrega que reúne várias histórias (stories), entre a história e o projeto.',
     comoSeCalcula:
-      'Mesmas definições do nível operacional, na granularidade de frente (feature e pacote contam igual).',
-    comoLer: `Um time pode ter WIP baixo de stories e estar dividido entre seis frentes. P50: ${textoTermo('p50')} P85: ${textoTermo('p85')} P95: ${textoTermo('p95')}`,
+      'Em andamento: a frente já começou e ainda não foi entregue; frente em fila ou bloqueada também conta. Idade: do início da frente até hoje, em dias úteis. Tempo de ciclo: do início da frente até a entrega, nas frentes entregues nas últimas 12 semanas. As linhas de referência vêm das frentes já entregues. Tempo típico (P50): 50 de cada 100 frentes levaram até esse tempo. Prazo seguro (P85): 85 de cada 100 levaram até esse tempo. Limite do normal (P95): 95 de cada 100 levaram até esse tempo. Uma frente aberta acima da linha do prazo seguro (P85) já está mais velha do que 85 de cada 100 frentes entregues. Feature e pacote contam igual. Frente nunca se mistura com história nem com projeto no mesmo gráfico. Com menos de 20 frentes entregues, as linhas não aparecem.',
+    comoLer:
+      'Ter poucas histórias em andamento não basta: o time pode estar espalhado por seis frentes ao mesmo tempo. Olhe as barras de frentes abertas por projeto e, no gráfico de idade, as que passaram da linha do prazo seguro (P85): são as que precisam de atenção ou de ser quebradas em partes menores.',
     meta: 'Sem limite de frentes, por decisão do dono.',
     cuidados:
       'Frente que não cabe em 1 ou 2 sprints precisa ser quebrada; a granularidade de frente nunca entra no histograma de story.',
   },
   T9: {
-    oQueE: 'Percentual de frentes concluídas e quanto o escopo cresceu.',
+    oQueE:
+      'Quanto de um projeto está de fato pronto e quanto ele cresceu desde o início. Conta as frentes (pacotes de entrega) do projeto: quantas foram concluídas e quantas foram acrescentadas depois que o projeto começou.',
     comoSeCalcula:
-      'Concluídas ÷ total (originais + adicionadas); adicionadas = frentes criadas depois do início do projeto.',
+      'Avanço = frentes concluídas ÷ todas as frentes do projeto (as que existiam no início mais as adicionadas depois). Escopo adicionado: frentes criadas depois da data de início do projeto. O avanço é sempre calculado pelas frentes, nunca declarado por alguém. Projeto sem data de início fica fora e é contado à parte.',
     comoLer:
-      'Um projeto pode entregar frentes e ainda estar mais longe do fim do que no mês anterior.',
+      'O projeto pode entregar frentes e ainda estar mais longe do fim do que no mês anterior, se o escopo crescer mais depressa do que as entregas. Escopo que cresce é informação, não erro; ele só precisa estar visível. Contar frentes é uma aproximação, porque elas têm tamanhos diferentes.',
     meta: 'Avanço calculado, nunca declarado.',
     cuidados:
       'Contar frentes é aproximação (têm tamanhos diferentes); escopo crescente é informação, não erro.',

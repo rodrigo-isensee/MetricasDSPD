@@ -113,31 +113,34 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     cuidados: 'Os itens mais antigos aparecem pelo identificador do card, sem nome de pessoa.',
   },
   O17: {
-    oQueE: 'A causa raiz e o sistema dos incidentes já encerrados.',
+    oQueE:
+      'Em quais sistemas nascem os incidentes já encerrados, para saber onde vale investir em prevenção.',
     comoSeCalcula:
-      'Contamos os incidentes encerrados por sistema (dado do Acelerato). A causa raiz não é contada, porque no Acelerato ela é escrita em texto livre. Como é contagem, não há mínimo de 20.',
+      'Contamos os incidentes encerrados por sistema (dado do Acelerato). A causa raiz não é contada, porque no Acelerato ela é escrita em texto livre. Não há mínimo de 20: é só contagem.',
     comoLer:
-      'Onde os incidentes se concentram, vale investir em prevenção. Os números são por sistema, nunca por pessoa.',
+      'Se poucos sistemas concentram muitos incidentes, é ali que prevenir dá mais retorno. Os números são por sistema, nunca por pessoa.',
     meta: SEM_ALVO,
     cuidados:
       'A causa raiz não é contada, porque é texto livre no Acelerato. Por sistema, nunca por pessoa.',
   },
   T6: {
-    oQueE: 'Uma previsão de prazo ou de quantidade de itens a partir da vazão semanal real.',
+    oQueE:
+      'Uma estimativa de quando um conjunto de itens deve ficar pronto, ou de quantos itens cabem em um prazo, com base no ritmo real de entregas por semana.',
     comoSeCalcula:
-      'Simulação de Monte Carlo sobre a vazão semanal de uma prioridade na janela de percentis. Mostra P50, P85 e P95; só com 20 itens ou mais.',
+      'Pega a quantidade de itens entregues em cada uma das últimas 12 semanas da prioridade escolhida e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas com as reais. Cada simulação termina em uma data. Tempo típico (P50): em 50 de cada 100 simulações o trabalho terminou até essa data (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100, o cenário mais cauteloso. Para quantidade o raciocínio é o mesmo: no prazo seguro (P85), em 85 de cada 100 simulações cabem pelo menos aquele número de itens no prazo. Só com 20 itens ou mais na prioridade; uma prioridade por vez.',
     comoLer:
-      'Para um compromisso externo use o P85. Em 50 de cada 100 simulações, o prazo sai no P50 ou antes e a quantidade fica no P50 ou mais.',
-    meta: 'Compromisso externo no P85.',
+      'Para prometer algo a alguém use o prazo seguro (P85); o tempo típico (P50) tem só meia chance de acontecer. A previsão mostra chances, não promessas, e só vale se o escopo não crescer.',
+    meta: 'Compromisso externo no prazo seguro (P85).',
     cuidados:
       'Vale se o escopo não crescer. Uma prioridade por vez; stories de prioridades diferentes não se misturam. Cartão sem prioridade fica fora e é contado à parte.',
   },
   T8: {
-    oQueE: 'O que a sprint entregou do que comprometeu, o que sobrou e o que entrou depois.',
+    oQueE:
+      'Em cada sprint, quantos itens foram combinados no começo, quantos ficaram prontos, quantos sobraram para a sprint seguinte e quantos entraram no meio do caminho sem estar no plano.',
     comoSeCalcula:
-      'A sprint vai do primeiro início de execução à primeira conclusão do próprio card Sprint. Sprint sem as duas datas, ou com mais de 30 dias úteis, fica fora da conta e é contada à parte. Entregue do comprometido ÷ comprometido; carry-over = o que foi comprometido e não foi entregue; entrada não planejada = filhos criados depois do início da sprint ÷ itens da sprint. Mostra por sprint, sem comparar times.',
+      'A sprint começa quando o primeiro item entra em execução e termina quando o card da própria Sprint é concluído pela primeira vez. Sprint sem as duas datas, ou com mais de 30 dias úteis, fica fora da conta e é contada à parte. Entregue do comprometido = itens prontos ÷ itens combinados. Carry-over (o que sobrou) = o que foi comprometido e não foi entregue. Entrada não planejada = filhos criados depois do início da sprint ÷ itens da sprint. Cada barra é uma sprint; sprints de times diferentes não se comparam.',
     comoLer:
-      'Leia sempre junto com a entrada não planejada. 100% não é objetivo. Com menos de 20 sprints no recorte nenhuma estatística é publicada.',
+      'Entregar 100% do combinado não é o objetivo. Um número alto pode esconder uma sprint com pouco combinado; um número baixo pode ser só muita coisa nova no meio. Por isso leia a entrega junto com a entrada não planejada. Com menos de 20 sprints no recorte, nenhuma estatística é mostrada (poucas sprints enganariam).',
     meta: 'Sem alvo de 100%.',
     cuidados:
       'Limite do dado: o BusinessMap não guarda a data em que o filho foi ligado à sprint. Por isso o não planejado é o filho criado depois do início da sprint; quem foi criado antes e ligado depois conta como planejado. Não compara sprints entre times nem usa pontos como meta.',
@@ -146,78 +149,85 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Quantos dias úteis dura uma sprint, do começo ao fim, nas sprints do recorte do filtro de time.',
     comoSeCalcula:
-      'Cada sprint dura do primeiro início de execução à primeira conclusão do próprio card Sprint, em dias úteis (a mesma janela do cartão Sprint). Mostra o P50 (mediana), o P85 e a média juntos. Sprint sem as duas datas, ou com mais de 30 dias úteis, fica fora da conta e é contada à parte.',
+      'Cada sprint dura do primeiro início de execução à primeira conclusão do próprio card Sprint, em dias úteis (a mesma janela do cartão Sprint). O cartão mostra três números. Tempo típico (P50): 50 de cada 100 sprints duraram até esse tempo. Prazo seguro (P85): 85 de cada 100 sprints duraram até esse tempo. E a média, que é a soma das durações ÷ o número de sprints. Sprint sem as duas datas, ou com mais de 30 dias úteis, fica fora da conta e é contada à parte.',
     comoLer:
-      'Leia o P50 e o P85 primeiro: a média sozinha engana quando há sprints muito longas ou muito curtas. Com menos de 20 sprints no recorte só se mostra a contagem.',
+      'Leia primeiro o tempo típico (P50) e o prazo seguro (P85): se os dois estão perto, as sprints têm duração parecida; se estão distantes, há sprints bem mais longas do que o normal. A média sozinha engana, porque uma sprint muito longa a empurra para cima. Com menos de 20 sprints no recorte só se mostra a contagem.',
     meta: 'Sem meta numérica.',
     cuidados:
       'Com mais de um time no filtro (ou nenhum), as sprints dos times se somam; para ver um time, filtre por ele. Não compara times nem ordena sprints. Só BusinessMap.',
   },
   E4: {
-    oQueE: 'Quantos projetos começaram e quantos terminaram por trimestre.',
+    oQueE:
+      'Em cada trimestre, quantos projetos começaram, quantos terminaram e quantos continuam abertos, além de quanto do trabalho foi para manter o que existe e quanto foi para evoluir.',
     comoSeCalcula:
-      'Projetos com início e conclusão no trimestre, acumulado em aberto e a proporção entre manter e evoluir. A natureza vem das entregas concluídas de cada projeto, hoje, e não da data de início: cada projeto conta nas duas naturezas, na proporção dessas entregas (Manter = Correção em produção e Saúde técnica; Evoluir = Produto e Habilitador). Por isso o número por natureza é fracionário e aparece com uma casa decimal. Projeto iniciado sem nenhuma entrega concluída não entra na conta de manter e evoluir: é contado à parte, em linha própria.',
-    comoLer: 'Muito começar e pouco terminar enche o fluxo de projetos abertos.',
+      'Conta os projetos com data de início e os com data de conclusão em cada trimestre. "Em aberto" é o acumulado dos que começaram e ainda não terminaram. Manter e evoluir: o tipo de trabalho de um projeto vem das entregas que ele já concluiu, e não da data de início. Manter = Correção em produção e Saúde técnica; Evoluir = Produto e Habilitador. Um projeto com entregas dos dois tipos entra nos dois, em proporção; por isso o número pode ter uma casa decimal (por exemplo, 2,5 projetos em Evoluir: 2 inteiros mais metade de outro). Um número assim não é erro. Projeto iniciado sem nenhuma entrega concluída fica fora de manter e evoluir e é contado à parte, em linha própria.',
+    comoLer:
+      'Se começam muito mais projetos do que terminam, a fila de projetos abertos só cresce. Com poucos projetos por trimestre, leia como tendência, não como precisão.',
     meta: SEM_ALVO,
     cuidados:
       'Poucos projetos por trimestre: a leitura é de tendência, não de precisão. Um n como 2,5 não é erro: é a divisão de um projeto entre as duas naturezas.',
   },
   E5: {
-    oQueE: 'Uma previsão de término de cada projeto, pela vazão das frentes concluídas.',
+    oQueE:
+      'Quando o projeto deve terminar, olhando o ritmo com que as frentes (pacotes de entrega) dele foram concluídas nas últimas semanas.',
     comoSeCalcula:
-      'Monte Carlo sobre a vazão semanal de frentes (não de stories) na janela, para as frentes que restam. Só com 20 frentes ou mais.',
-    comoLer: 'Sempre ao lado do crescimento de escopo. Para compromisso externo use o P85.',
-    meta: 'Compromisso externo no P85.',
+      'Pega quantas frentes foram concluídas em cada uma das últimas 12 semanas (frentes, não histórias) e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas, até acabarem as frentes que faltam. Cada simulação termina em uma data. Tempo típico (P50): em 50 de cada 100 simulações o projeto terminou até essa data (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100. Só com 20 frentes concluídas ou mais.',
+    comoLer:
+      'Para prometer a alguém, use o prazo seguro (P85). Sempre olhe junto o crescimento do escopo: frentes acrescentadas depois do início atrasam o fim e a previsão não as conhece. A previsão mostra chances, não promessas.',
+    meta: 'Compromisso externo no prazo seguro (P85).',
     cuidados:
       'Frentes adicionadas após o início atrasam o término; nunca leia a previsão sem elas.',
   },
   S8: {
     oQueE:
-      'A parcela dos incidentes abertos que são reincidentes, isto é, voltaram como novo chamado com o ticket anterior informado.',
+      'De cada 100 incidentes, quantos são a volta de um problema que já tinha sido tratado. Conta, por mês de abertura, os que foram abertos de novo com o chamado anterior informado.',
     comoSeCalcula:
-      'No campo "Este problema já ocorreu nos últimos 90 dias?", contamos os incidentes abertos no mês que têm resposta (sim ou não). A taxa é os "sim" ÷ o total com resposta. Sem resposta fica de fora, e o cartão diz quantos ficaram sem (decisão do dono, pedido 105). Só é mostrada com 20 incidentes com resposta ou mais.',
-    comoLer: 'Taxa alta sugere que a correção anterior não resolveu de vez. A meta é abaixo de 5%.',
+      'A pergunta no chamado é: "Este problema já ocorreu nos últimos 90 dias?". Taxa = chamados com resposta "sim" ÷ chamados com resposta (sim ou não). Chamado sem resposta fica fora da conta, e o cartão diz quantos ficaram sem resposta (decisão do dono, pedido 105). Só mostra o percentual com 20 incidentes com resposta ou mais; antes, "dados insuficientes".',
+    comoLer:
+      'A meta é abaixo de 5%. Taxa alta sugere que a correção anterior não resolveu a causa. O número depende de o campo ser preenchido nos chamados.',
     meta: 'Abaixo de 5%.',
     cuidados:
       'Depende do preenchimento do campo no Acelerato: com menos de 20 incidentes com resposta, o cartão mostra dados insuficientes até o campo ser preenchido.',
   },
   S9: {
     oQueE:
-      'O tempo que o chamado passa em Pendente, por motivo, e se o retorno veio no prazo prometido.',
+      'Quanto tempo o chamado fica parado esperando algo de quem está fora da sustentação, e se essa parte respondeu dentro da data que ela mesma prometeu.',
     comoSeCalcula:
-      'Somamos as horas úteis que cada chamado ficou na etapa "Pendente" (esperando retorno de alguém de fora da sustentação), por motivo. Mostramos o tempo típico (P50), o prazo seguro (P85) e o limite do normal (P95) por motivo. Também mostramos quantos retornos vieram até a data prevista: retornos no prazo ÷ pendências com previsão.',
+      'Cada pendência vai de quando o chamado entra na etapa "Pendente" até ele sair dela, em horas úteis. Para cada motivo, o cartão mostra o tempo típico (P50: 50 de cada 100 pendências duraram até esse tempo), o prazo seguro (P85: 85 de cada 100) e o limite do normal (P95: 95 de cada 100). O retorno no prazo = pendências em que o retorno veio até a data prevista ÷ pendências que tinham data prevista. Motivo com menos de 20 pendências não mostra tempo típico (P50), prazo seguro (P85) nem limite do normal (P95).',
     comoLer:
-      'Mostra onde o chamado espera por retorno de fora da sustentação. O motivo ainda não é preenchido no Acelerato; por isso aparece como "Não classificado".',
+      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Mostra onde o chamado fica esperando alguém de fora. Hoje o motivo da pendência não é preenchido no Acelerato; por isso quase tudo aparece como "Não classificado".',
     meta: SEM_ALVO,
     cuidados:
-      'Motivos com menos de 20 pendências não publicam percentis. O motivo da pendência não está sendo preenchido no Acelerato; por isso aparece como Não classificado.',
+      'Motivos com menos de 20 pendências não publicam o tempo típico (P50), o prazo seguro (P85) nem o limite do normal (P95). O motivo da pendência não está sendo preenchido no Acelerato; por isso aparece como Não classificado.',
   },
   S10: {
-    oQueE: 'Quanto o chamado espera entre a escalação e o aceite por alguém.',
+    oQueE:
+      'Quanto tempo um chamado escalado fica na fila antes de alguém aceitá-lo. Conta da entrada na etapa "Aguardando atribuição" até o aceite, em horas úteis.',
     comoSeCalcula:
-      'Contamos as horas úteis que o chamado ficou em "Aguardando atribuição", entre ser escalado e alguém aceitá-lo. Mostramos o tempo típico (P50), o prazo seguro (P85), o limite do normal (P95), um histograma (gráfico de barras que mostra quantos chamados caíram em cada faixa de tempo) e o percentual aceito em até 15 minutos, por prioridade.',
+      'Para cada prioridade, o cartão mostra o tempo típico (P50: 50 de cada 100 chamados esperaram até esse tempo), o prazo seguro (P85: 85 de cada 100) e o limite do normal (P95: 95 de cada 100), e um histograma (gráfico de barras que mostra quantos chamados caíram em cada faixa de tempo de espera). Também mostra o percentual aceito em até 15 minutos, que é a meta.',
     comoLer:
-      'Fila longa antes do aceite atrasa a resolução (veja S1). A meta é aceite em até 15 minutos.',
+      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Quanto mais barras longas à direita do histograma, mais chamados esperaram. Uma fila longa antes do aceite aumenta o tempo até restaurar o serviço (S1). A meta é que o aceite ocorra em até 15 minutos.',
     meta: 'Aceite em até 15 minutos.',
-    cuidados: 'Prioridades com menos de 20 chamados não publicam percentis.',
+    cuidados:
+      'Prioridades com menos de 20 chamados não publicam o tempo típico (P50), o prazo seguro (P85) nem o limite do normal (P95).',
   },
   S11: {
     oQueE:
-      'Se os chamados que pedem análise de causa (P1, P2 e encerrados por contorno) receberam avaliação de Problema.',
+      'De cada 100 chamados que mereciam uma análise de causa (os de prioridade P1, os de P2 e os encerrados por contorno), quantos foram de fato avaliados. E, das avaliações, quantas viraram um Registro de Problema (o cadastro para tratar a causa de fundo). P1 e P2 são prioridades do chamado, não percentis.',
     comoSeCalcula:
       '"Problema" é o registro que investiga a causa de fundo de incidentes repetidos. Entre os chamados que pedem análise de causa (os P1, os P2 e os encerrados por contorno), contamos quantos receberam uma avaliação registrada. P1 e P2 são prioridades do chamado, não percentis. Contorno é o chamado encerrado com o motivo "Contorno aplicado". Avaliação é o campo próprio de avaliação de Problema; nos fluxos antigos, é a passagem do chamado pela etapa "Causa Raiz". Chamados sem fluxo definido ficam de fora e são contados à parte.\n\nConversão: das avaliações, quantas terminaram com um Registro de Problema aberto. Vale a decisão registrada no chamado, não o vínculo: "Aberto" no campo de avaliação conta como Registro de Problema aberto; "Não aplicável e com justificativa" só entra no total. Vale só para os fluxos do PROC (o processo de atendimento de chamados) e, com menos de 20 avaliações, não é publicada.',
     comoLer:
-      'Poucas avaliações deixam causas sem tratamento. Os grupos se sobrepõem: um chamado P1 pode ter sido encerrado por contorno.',
+      'Avaliação baixa deixa causas sem tratamento, e elas voltam como novos chamados. Os grupos se sobrepõem (um P1 pode ter contorno), então os percentuais dos grupos não somam 100%.',
     meta: SEM_ALVO,
     cuidados: 'Os grupos se sobrepõem: um P1 pode ter contorno.',
   },
   S12: {
     oQueE:
-      'Quais sistemas geram mais chamados, a reincidência por sistema e quantos chamados foram abertos no sistema depois do atendimento.',
+      'Quais sistemas recebem mais chamados e em quais deles os problemas voltam. Conta chamados por sistema e mês.',
     comoSeCalcula:
-      'Contamos os chamados por sistema em cada mês. Mostramos também os chamados reincidentes (campo de reincidência preenchido) e a proporção por sistema nas últimas 12 semanas, e a parte dos chamados abertos no sistema depois do atendimento. Hoje só o volume por sistema vem com dado real; os outros dois ficam "sem dado". Sem dado não é zero: quer dizer que ainda não sabemos.',
+      'Conta os chamados do mês, por sistema. Reincidente é o chamado que repete um problema já ocorrido (campo de reincidência preenchido). Proporção de reincidência de um sistema = reincidentes ÷ chamados do sistema, nas últimas 12 semanas. Também mostra a parte dos chamados abertos no sistema depois do atendimento. Hoje só o volume por sistema vem com dado real; os outros dois ficam "sem dado". Sem dado não é zero: quer dizer que ainda não sabemos.',
     comoLer:
-      'Veja quais sistemas geram mais chamados. Reincidência alta num sistema sugere olhar a causa. Os números são por sistema, nunca por pessoa.',
+      'Um sistema com muitos chamados, ou com reincidência alta, é candidato a tratar a causa. Os números são por sistema, nunca por pessoa.',
     meta: 'Sem meta; por sistema, nunca por pessoa.',
     cuidados:
       'Reincidência depende do preenchimento do campo. Hoje só o volume por sistema vem da base real. Reincidência e chamados abertos no sistema depois do atendimento ficam sem dado (hoje essa marca não vem do Acelerato); sem dado não é zero.',
@@ -301,92 +311,98 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   },
   T10: {
     oQueE:
-      'Quanto tempo o trabalho fica bloqueado esperando fornecedores e quantas vezes isso aconteceu.',
+      'Quanto tempo o trabalho ficou parado esperando algo de fora (fornecedor ou dependência externa) e quantas vezes isso aconteceu. Cada bloqueio conta do dia em que o item foi bloqueado até o dia em que foi liberado, em dias úteis.',
     comoSeCalcula:
-      'Bloqueios encerrados com os motivos "Dependência Externa" e "Aguardando fornecedor", somados sem separar por fornecedor: o nome do fornecedor fica em texto livre, que não entra na base. Contagem e dias úteis somados pelo período do painel; P50, P85 e P95 da duração na janela móvel de 12 semanas, só com 20 bloqueios ou mais.',
+      'Entram os bloqueios já encerrados com os motivos "Dependência Externa" e "Aguardando fornecedor", somados sem separar por fornecedor: o nome do fornecedor fica em texto livre, que não entra na base. O cartão mostra quantas vezes (contagem) e quantos dias úteis ao todo, pelo período do painel. Com 20 bloqueios ou mais nas últimas 12 semanas, mostra também quanto cada bloqueio durou: tempo típico (P50: 50 de cada 100 bloqueios duraram até esse tempo), prazo seguro (P85: 85 de cada 100) e limite do normal (P95: 95 de cada 100). Com menos de 20, só a contagem e o total.',
     comoLer:
-      'Uma linha só, com o total esperando fornecedores. Leia junto com os bloqueados agora e os acordos e vencidos (O12).',
+      'Uma linha só, com o total de tempo esperando terceiros. Serve para saber se essa espera pesa no prazo. Leia junto com os bloqueados agora e os acordos e vencidos (O12). Não há prazo contratado nesta fase, então o cartão não diz se está "dentro" ou "acima" do contrato.',
     meta: 'Sem meta numérica.',
     cuidados:
       'Nesta fase não há prazo contratado: o cartão não compara com contrato nem diz "dentro" ou "acima". Não vale como nota do fornecedor nem de pessoa.',
   },
   T11: {
-    oQueE: 'Quantas demandas chegam em cada mês, ano a ano, para ver o que se repete.',
+    oQueE:
+      'Quantos pedidos chegam em cada mês, ano a ano, para ver se há meses que se repetem como mais cheios.',
     comoSeCalcula:
-      'Contagem (censo) de demandas criadas por mês, nos 24 meses fechados mais o mês corrente. O período do painel não atua: a janela é fixa. A média mensal é só uma referência de contagem, não estatística de tempo.',
+      'Conta os pedidos criados em cada mês: os 24 meses fechados e o mês corrente (ainda parcial). Não é percentil nem tempo: é só contagem de pedidos, sem mínimo de 20. A média mensal que aparece é uma referência de contagem. O período do painel não muda esta janela.',
     comoLer:
-      'O número está em cada célula; a cor só reforça. Um tipo de demanda por vez ou todos. O mês corrente é parcial. Leia junto com demanda × capacidade (T4) e a previsão (T6).',
+      'Cada célula tem o número de pedidos do mês; a cor mais escura só reforça o número maior. Compare o mesmo mês em anos diferentes: se ele é alto todo ano, é sazonal. Um tipo de demanda por vez ou todos. Leia junto com demanda × capacidade (T4) e a previsão (T6).',
     meta: 'Sem meta numérica.',
     cuidados:
       'Com menos de dois anos de histórico, ainda não dá para separar padrão de acaso. Mostra chegada de demanda, não desempenho.',
   },
   T12: {
-    oQueE: 'Quanto das demandas de cada área precisou de ida e volta antes de começar.',
+    oQueE:
+      'De cada 100 pedidos de uma área, quantos precisaram voltar para esclarecimento antes de começar. Conta do pedido até o início do trabalho.',
     comoSeCalcula:
-      '"Ida e volta" é o bloqueio com o motivo de ida e volta antes do início, ou o retorno do card da coluna de compromisso para o backlog. Por área solicitante, em ordem de volume. Percentual só com 20 demandas ou mais na área; abaixo, "k de n".',
+      'Um pedido teve "ida e volta" se foi bloqueado com o motivo de ida e volta antes do início, ou se voltou da coluna de compromisso para o backlog. O percentual de cada área = pedidos com ida e volta ÷ todos os pedidos da área. As áreas aparecem em ordem de volume. Área com menos de 20 pedidos mostra só "k de n", sem percentual.',
     comoLer:
-      'Mede a clareza do pedido que chega, para combinar com a área o que um pedido precisa trazer. Não é nota da área.',
+      'Mostra se os pedidos chegam claros o bastante para começar de primeira, para combinar com cada área o que um pedido precisa trazer. Não é nota da área nem comparação entre áreas.',
     meta: 'Sem meta numérica.',
     cuidados: 'Não compara áreas nem times. Leia junto com a origem da demanda (O14).',
   },
   T13: {
-    oQueE: 'Quanto das entregas dependeu de trabalho de outro quadro.',
+    oQueE:
+      'De cada 100 entregas, quantas só puderam terminar depois que um trabalho de outro quadro ficou pronto, e quanto isso aumenta o tempo de espera do solicitante.',
     comoSeCalcula:
-      'Entregas com vínculo predecessor com card de outro quadro (pai/filho e relacionado não contam; o vínculo removido antes da entrega conta). Percentual só com 20 entregas ou mais. O par P50/P85 do lead time com × sem dependência é por tipo, só se cada grupo tiver 20 ou mais. Demandas ou frentes, uma granularidade por vez.',
+      'Depende de outro quadro a entrega que tem um card de outro quadro ligado como "predecessor" (precisa ficar pronto antes). Ligação do tipo pai/filho ou relacionado não conta; ligação removida antes da entrega conta. Percentual = entregas com dependência ÷ todas as entregas; com menos de 20 entregas, só "k de n". O gráfico compara o lead time (do pedido à entrega) das entregas com e sem dependência: tempo típico (P50: 50 de cada 100 entregas levaram até esse tempo) e prazo seguro (P85: 85 de cada 100). Cada grupo precisa de 20 entregas ou mais, por tipo. Demandas ou frentes, uma por vez.',
     comoLer:
-      'Mostra o peso da dependência no prazo. O outro quadro não é identificado, para não virar comparação entre times. Leia junto com o lead time ponta a ponta (T1).',
+      'A diferença entre os dois grupos mostra quanto a dependência pesa no prazo. O outro quadro não é identificado, para não virar comparação entre times. Leia junto com o lead time ponta a ponta (T1).',
     meta: 'Sem meta numérica.',
     cuidados:
       'Entregas com quadro do vínculo desconhecido ficam à parte, nunca contam como "não dependeu".',
   },
   T14: {
-    oQueE: 'Que parte de cada projeto em andamento é do meu time.',
+    oQueE:
+      'De cada projeto em andamento, quanto das demandas está sob responsabilidade do time escolhido no filtro e quanto está com outros times.',
     comoSeCalcula:
-      'Demandas do projeto (frentes, se escolhido) pelo campo "Time responsável" do card: meu time, outros times (somados) e sem time informado. Percentual só com 20 demandas ou mais com time informado. A equipe escolhida no filtro define "meu time". Projetos em ordem de total de demandas, do maior para o menor (o total não aparece nos projetos com restante não exibido); esses vão ao fim, por código.',
+      'Para cada projeto, conta as demandas (ou as frentes, se escolhido) pelo campo "Time responsável" do card, em três grupos: o time do filtro, outros times (somados) e sem time informado. Percentual = demandas do grupo ÷ demandas com time informado, e só aparece com 20 demandas ou mais com time informado. A equipe escolhida no filtro define o time do filtro. Projetos em ordem de total de demandas, do maior para o menor (o total não aparece nos projetos com restante não exibido); esses vão ao fim, por código.',
     comoLer:
-      'Mostra a parte do projeto que é do meu time, para entender a cobrança por entregas em que atuo pouco. Quando os outros times somam poucas pessoas, só a fatia do meu time é mostrada, sem o total do projeto.',
+      'Ajuda a entender quanto de um projeto passa por este time e quanto passa por outros, para conversar sobre prazos que dependem de várias partes. Nenhum outro time é nomeado ou comparado. Quando os outros times somam poucos integrantes, só a fatia do time do filtro é mostrada, sem o total do projeto.',
     meta: 'Sem meta numérica; não existe participação mínima esperada.',
     cuidados:
       'Não é nota do time nem comparação: nenhum outro time é nomeado, listado nem ordenado.',
   },
   E6: {
-    oQueE: 'Se a data comprometida de um projeto se confirma: o deslize de cada projeto concluído.',
+    oQueE:
+      'Se a data prometida para um projeto foi cumprida. Para cada projeto concluído, mostra quantos dias úteis ele terminou antes ou depois da data comprometida.',
     comoSeCalcula:
-      'Dias úteis entre a data comprometida (a registrada no compromisso) e a conclusão, com sinal: negativo é antes, 0 é na data. Tolerância zero: entregar até a data é cumprir. Alterações posteriores da data contam como replanejamentos. Percentual e P50/P85 só com 20 projetos ou mais; abaixo, os pontos e o "k de n".',
+      'O deslize = dias úteis entre a data comprometida (a registrada no compromisso) e o dia da conclusão. Número negativo: terminou antes. Zero: terminou na data. Positivo: terminou depois. Não há tolerância: entregar até a data é cumprir. Se a data mudou depois, a mudança conta como replanejamento. O percentual cumprido, o tempo típico (P50) e o prazo seguro (P85) do deslize só aparecem com 20 projetos ou mais; abaixo disso só os pontos e o "k de n".',
     comoLer:
-      'Cada ponto é um projeto; a forma mostra os replanejamentos (círculo 0, losango 1, triângulo 2 ou mais). Leia junto com a previsão de término (E5) e o avanço real (T9).',
+      'Cada ponto é um projeto. A forma diz quantos replanejamentos ele teve (círculo: nenhum; losango: um; triângulo: dois ou mais). Pontos acima de zero são atrasos. Leia junto com a previsão de término (E5) e o avanço real (T9). Poucos projetos terminam por ano, então é normal ficar abaixo de 20 e ver só os pontos.',
     meta: 'Sem meta numérica.',
     cuidados:
       'Poucos projetos terminam por ano: é esperado ficar abaixo de 20. Projeto concluído sem data comprometida registrada fica fora da conta e é contado à parte.',
   },
   E7: {
     oQueE:
-      'Quanto das entregas do período vai para cada sistema do parque, por natureza do trabalho.',
+      'De todas as entregas do período, quantas foram para cada sistema, e de que tipo de trabalho.',
     comoSeCalcula:
-      'Contagem de demandas entregues por sistema ÷ total de entregas do período, sem subtarefa, dividida nas quatro naturezas do T3 (Sustentação, Evolução, Projetos, Dívida técnica). Percentual só com 20 entregas ou mais no sistema; abaixo, "k de n". Sistemas de menos volume ficam no fim.',
+      'Conta as demandas entregues no período por sistema (sem subtarefa) e divide pelo total de entregas. A barra de cada sistema é dividida nas quatro naturezas do T3 (Sustentação, Evolução, Projetos, Dívida técnica). Percentual só com 20 entregas ou mais no sistema; abaixo, "k de n". Os sistemas com menos entregas ficam no fim.',
     comoLer:
-      'Mostra onde as entregas se concentram, em ordem de volume. Leia junto com a alocação da capacidade (T3) e a capacidade por objetivo (E2).',
+      'Mostra onde as entregas se concentram, em ordem de volume. É participação nas entregas, não horas nem valor em dinheiro. Leia junto com a alocação da capacidade (T3) e a capacidade por objetivo (E2).',
     meta: 'Sem meta numérica.',
     cuidados:
       'É participação nas entregas, não esforço medido nem valor em dinheiro. Nunca horas apontadas, nunca por equipe nem por pessoa. Não inclui os chamados da sustentação (Acelerato), que estão no S12.',
   },
   E8: {
     oQueE:
-      'Quantos sistemas tiveram as entregas feitas por uma só pessoa, por duas, ou por três ou mais.',
+      'Em quantos sistemas o conhecimento está concentrado em poucas mãos, o que é um risco para a continuidade. Para cada sistema olha quantos contribuidores distintos entregaram nos últimos 12 meses e conta os sistemas por faixa: 1, 2, ou 3 ou mais.',
     comoSeCalcula:
-      'Contagem de sistemas por faixa de pessoas distintas nas entregas dos últimos 12 meses. O número de pessoas por sistema chega já contado; com menos de 5 sistemas com entregas, as faixas não são mostradas.',
+      'O número de contribuidores por sistema já chega contado, sem identificar ninguém. Cada sistema entra em uma faixa. Só entram os últimos 12 meses. Com menos de 5 sistemas com entregas, as faixas não são mostradas.',
     comoLer:
-      'Mede o risco de continuidade do parque. Mostra só quantos sistemas estão em cada faixa, sem nomear sistema nem pessoa.',
+      'Quanto mais sistemas na faixa "1", maior o risco de parar se esse conhecimento faltar. O cartão não nomeia sistema nem pessoa e não pode ser filtrado por equipe ou sistema.',
     meta: 'Sem meta numérica.',
     cuidados:
       'Não mostra nem avalia pessoas. Não há filtro por equipe nem por sistema, para não apontar quem entrega.',
   },
   E9: {
-    oQueE: 'Quanto tempo um projeto aprovado espera para começar.',
+    oQueE:
+      'Quanto tempo cada projeto já aprovado está esperando para começar, hoje. Conta do dia em que o card do projeto nasceu (a aprovação na comissão) até hoje, em dias úteis.',
     comoSeCalcula:
-      'Retrato do dia dos projetos aprovados e ainda não iniciados, com a espera em dias úteis desde a criação do card do projeto (que nasce com a aprovação na comissão), em faixas de 0–30, 31–90, 91–180 e mais de 180. A linha de referência é o P85 do tempo antes do início dos projetos concluídos (E1), todos os tipos juntos. Ela só aparece com 20 projetos concluídos nas últimas 12 semanas; antes disso, o retrato aparece sem a linha.',
+      'É uma foto do dia: só os projetos aprovados e ainda não iniciados. A espera de cada um entra em uma faixa: 0 a 30, 31 a 90, 91 a 180 ou mais de 180 dias úteis. A linha de referência é o prazo seguro (P85) do tempo de espera antes do início dos projetos já concluídos (E1), todos os tipos juntos: 85 de cada 100 projetos concluídos esperaram até esse tempo para começar. A linha só aparece com 20 projetos concluídos nas últimas 12 semanas; antes disso, o retrato aparece sem a linha.',
     comoLer:
-      'Cada ponto é um projeto; a forma indica a faixa. Projeto acima da linha de referência já espera mais do que 85 de cada 100 projetos concluídos esperaram. Leia junto com o lead time de projetos (E1) e as iniciadas × concluídas (E4).',
+      'Cada ponto é um projeto; a forma indica a faixa de espera. Um projeto acima da linha já espera mais do que 85 de cada 100 projetos concluídos esperaram, e merece uma decisão: começar ou desistir. Leia junto com o lead time de projetos (E1) e as iniciadas × concluídas (E4).',
     meta: 'Sem meta numérica.',
     cuidados:
       'O filtro de período não se aplica: é o retrato de hoje. A referência reúne Iniciativa e Melhoria. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
