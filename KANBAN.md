@@ -76,6 +76,8 @@
 | K-595 | [ux + web] Barras empilhadas por categoria com cores sólidas, sem hachura nem padrão (S3 P1 a P5, O4, O7 e todo gráfico do tipo); legenda por cor; acessibilidade por contraste, rótulo e tabela; Em andamento pode manter tratamento próprio | 113 | forge:ux-designer | 2026-11-23 | 2026-11-23 15:00 | correção do dono; depois da homolog das 16h |
 | K-596 | [web + back] S3 Volume mensal por prioridade: a frase-resumo diz 175 chamados em out/2026 e a barra vai até ~125; conferir se frase e gráfico usam o mesmo recorte (mudança de critério de 19/11) | 113 | forge:react-frontend | 2026-11-23 | 2026-11-23 15:00 | achado do dono; depois da homolog das 16h |
 | K-597 | [arquitetura + back] Acelerato só com a categoria Incidente (decisão 7a do dono, 23/11): Requisição e Problema saem de todo cálculo do Acelerato, em qualquer aba; mudança de critério com data e marca (T2.6) | 113 | forge:software-architect | 2026-11-23 | 2026-11-23 15:05 | depois da homolog das 16h; muda o back |
+| K-598 | [web] Aviso na Sustentação de quantos chamados SSSC ficaram fora das 2 organizações do recorte (decisão 8a do dono, ADR 0023 item 5) | 113 | forge:react-frontend | 2026-11-23 | 2026-11-23 15:30 | depois da homolog das 16h |
+| K-599 | [bm + apontamento] Sem tipo nas horas por tipo (cerca de 17 por cento das horas com type_id nulo): causa provável é a coluna criada sem preencher o passado (migração 0029; releitura só até 12 meses); confirmar com a consulta QB na homolog e decidir o preenchimento | 113 | forge:node-backend | 2026-11-23 | 2026-11-23 15:30 | diagnóstico E15.2; consulta só de contagem pelo assistente |
 
 ## Idear e prototipar (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |
