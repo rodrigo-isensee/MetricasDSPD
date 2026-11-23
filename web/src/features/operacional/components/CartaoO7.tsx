@@ -1,5 +1,5 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { Barras } from '@/components/charts'
+import { Barras, marcaDoTipo } from '@/components/charts'
 import { CartaoMetrica, Icone, TabelaDados } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { diffDias, fmtInteiro, fmtMes } from '@/lib/formatar'
@@ -9,7 +9,7 @@ import { propsCartao } from '@/features/painel/propsCartao'
 
 const SITUACAO = { cresce: 'A fila cresce', estavel: 'Estável', diminui: 'A fila diminui' } as const
 
-/** O7: entrada x saída por tipo, um pequeno múltiplo por tipo (escala própria). Saldo acumulado conforme a decisão F4 (calculado na biblioteca). */
+/** O7: entrada x saída por tipo, um gráfico só, entrada e saída por mês lado a lado, empilhadas por tipo. Saldo acumulado conforme a decisão F4 (calculado na biblioteca). */
 export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O7', filtros)
   const d = q.dados
@@ -20,6 +20,21 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
   // A ordem (saldo acumulado decrescente, F4) vem da biblioteca.
   const ordenado = d?.porTipo ?? []
   const acima = ordenado.filter((t) => t.entradaAcimaDaSaidaNoTrimestre)
+  // Um gráfico só: por mês, a barra de entrada e a de saída lado a lado, cada uma empilhada por tipo,
+  // com a mesma cor e o mesmo padrão do tipo nas duas (uma série por tipo, uma legenda).
+  const meses = [...new Set(ordenado.flatMap((t) => t.meses.map((m) => m.mes)))].sort()
+  const categorias = meses.flatMap((mes) =>
+    (['entrada', 'saida'] as const).map((lado) => ({
+      rotulo: `${fmtMes(mes)} ${lado === 'entrada' ? 'entrada' : 'saída'}`,
+      // Eixo curto (UX O7-1): E e S em cada barra e o mês uma vez, sob a barra de entrada.
+      eixo: lado === 'entrada' ? { curto: 'E', mes: fmtMes(mes) } : { curto: 'S' },
+      emAndamento: ordenado.some((t) => t.meses.some((m) => m.mes === mes && m.emAndamento)),
+      valores: Object.fromEntries(
+        ordenado.map((t) => [t.tipo, t.meses.find((m) => m.mes === mes)?.[lado] ?? null]),
+      ),
+    })),
+  )
+  const series = ordenado.map((t) => ({ chave: t.tipo, rotulo: t.tipo, ...marcaDoTipo(t.tipo) }))
   const leitura = d
     ? `Entraram ${fmtInteiro(d.totais.entrou)} e saíram ${fmtInteiro(d.totais.saiu)} cards em ${fmtInteiro(d.mesesExibidos)} meses.${acima.length ? ` Entrada acima da saída no trimestre: ${acima.map((t) => t.tipo).join(', ')}.` : ' Nenhum tipo tem entrada acima da saída no trimestre.'}`
     : undefined
@@ -65,29 +80,17 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
               ),
             }))}
           />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {d.porTipo.map((t) => (
-              <section key={t.tipo} aria-label={`${t.tipo}, escala própria`}>
-                <h4 className="text-sm font-semibold">
-                  {t.tipo} <span className="font-normal text-texto-2">(escala própria)</span>
-                </h4>
-                <Barras
-                  descricao={`Entrada e saída por mês: ${t.tipo}`}
-                  unidade="cards"
-                  altura={180}
-                  categorias={t.meses.map((m) => ({
-                    rotulo: fmtMes(m.mes),
-                    emAndamento: m.emAndamento,
-                    valores: { entrada: m.entrada, saida: m.saida },
-                  }))}
-                  series={[
-                    { chave: 'entrada', rotulo: 'Entrada', cor: 1, padrao: 'liso' },
-                    { chave: 'saida', rotulo: 'Saída', cor: 2, padrao: 'listras' },
-                  ]}
-                />
-              </section>
-            ))}
-          </div>
+          <p className="text-sm">
+            Em cada mês, a barra E é a entrada e a barra S é a saída. Cada cor é um tipo.
+          </p>
+          <Barras
+            descricao="Entrada e saída por mês, empilhadas por tipo"
+            unidade="cards"
+            modo="empilhado"
+            altura={300}
+            categorias={categorias}
+            series={series}
+          />
         </div>
       )}
       <LeiaJunto id="o7" />

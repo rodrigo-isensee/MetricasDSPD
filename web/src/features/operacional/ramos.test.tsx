@@ -196,18 +196,21 @@ describe('O2: idade do WIP', () => {
 })
 
 describe('O4: empilhar por tipo', () => {
-  it('liga e desliga o empilhamento por tipo, com legenda dos tipos', async () => {
+  it('abre empilhado por tipo, com legenda dos tipos, e o usuário desmarca e marca de novo', async () => {
     renderizarCartao(<CartaoO4 filtros={FILTROS_FLUXO} />)
     const el = await pronto('O4')
+    const caixa = within(el).getByRole('checkbox', { name: 'Empilhar por tipo' })
+    expect(caixa).toBeChecked()
+    expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(/Melhoria/)
+    expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(/Mediana/)
+    await userEvent.click(caixa)
     expect(within(el).queryByRole('list', { name: 'Legenda' })?.textContent ?? '').not.toContain(
       'Melhoria',
     )
-    await userEvent.click(within(el).getByRole('checkbox', { name: 'Empilhar por tipo' }))
+    await userEvent.click(caixa)
     await waitFor(() =>
       expect(within(el).getByRole('list', { name: 'Legenda' })).toHaveTextContent(/Melhoria/),
     )
-    await userEvent.click(within(el).getByRole('checkbox', { name: 'Empilhar por tipo' }))
-    expect(within(el).queryByRole('list', { name: 'Legenda' })).toBeNull()
   })
 })
 
@@ -284,5 +287,28 @@ describe('Painel Operacional: faixa semanal', () => {
     await screen.findByTestId('faixa-atencao')
     await waitFor(() => expect(screen.queryByTestId('faixa-atencao-carregando')).toBeNull())
     expect(screen.queryByText(/O prazo seguro de entrega aumentou/)).toBeNull()
+  })
+})
+
+describe('O7: tipo sem movimento em um mês', () => {
+  it('o mês que o tipo não tem entra vazio na tabela do gráfico, sem quebrar os outros tipos', async () => {
+    renderizarCartao(<CartaoO7 filtros={{ ...FILTROS_FLUXO, periodo: { tipo: '6m' } }} />, {
+      fonte: new FonteAjustada({
+        O7: (r: { porTipo: { meses: { mes: string }[] }[] }) => {
+          // O primeiro tipo perde o seu primeiro mês; o mês continua existindo nos demais tipos.
+          r.porTipo[0]!.meses.shift()
+        },
+      }),
+    })
+    const el = await pronto('O7')
+    await userEvent.click(within(el).getByRole('button', { name: /Ver como tabela/i }))
+    const tabela = within(el).getByRole('table', {
+      name: 'Entrada e saída por mês, empilhadas por tipo',
+    })
+    const linhas = within(tabela).getAllByRole('row').slice(1)
+    expect(linhas.length).toBeGreaterThan(0)
+    const primeira = [...linhas[0]!.querySelectorAll('td')].map((c) => c.textContent.trim())
+    expect(primeira[0]).not.toMatch(/^\d+$/)
+    expect(primeira.slice(1).some((c) => /^\d+$/.test(c))).toBe(true)
   })
 })

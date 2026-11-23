@@ -130,9 +130,11 @@ describe('cartão de referência O4 e estados simulados (?mock=)', () => {
       /a vazão ficou entre \d+ e \d+ itens por semana; a mediana é \d+/,
     )
     await userEvent.click(within(cartao).getByRole('button', { name: 'Ver como tabela' }))
-    expect(
-      within(cartao).getByRole('columnheader', { name: /Itens concluídos/ }),
-    ).toBeInTheDocument()
+    // O4 abre empilhado por tipo (K-588): uma coluna "<Tipo> (itens)" por tipo, sem a coluna única "Itens concluídos".
+    expect(within(cartao).getByRole('columnheader', { name: 'Categoria' })).toBeInTheDocument()
+    const colunasTipo = within(cartao).getAllByRole('columnheader', { name: / \(itens\)$/ })
+    expect(colunasTipo.length).toBeGreaterThanOrEqual(1)
+    expect(within(cartao).queryByRole('columnheader', { name: /Itens concluídos/ })).toBeNull()
     expect(within(cartao).getAllByRole('rowheader').length).toBeGreaterThanOrEqual(12)
     expect(within(cartao).getByText(/em andamento/)).toBeInTheDocument()
   })

@@ -18,7 +18,7 @@ import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
   const m = entradaDoCatalogo('O4')
   const q = useMetrica('O4', filtros)
-  const [porTipo, setPorTipo] = useState(false)
+  const [porTipo, setPorTipo] = useState(true)
   const d = q.dados
   const faixa = d?.faixa
   // A janela da faixa vem do resultado: o texto "últimas N semanas" nunca é escrito à mão (4.0.3).
