@@ -97,7 +97,7 @@ describe('motivo "não classificado" (pedido 075, lote 5a)', () => {
       duracao: dur,
     })
 
-    it('CA-2 e CA-4: "não classificado" por último mesmo sendo o maior, somado ao total e com legenda hachurada', async () => {
+    it('CA-2 e CA-4: "não classificado" por último mesmo sendo o maior, somado ao total e com legenda em cor sólida', async () => {
       renderizarCartao(<CartaoO19 filtros={FILTROS_FLUXO} />, {
         fonte: new FonteFixa({
           O19: {
@@ -127,7 +127,7 @@ describe('motivo "não classificado" (pedido 075, lote 5a)', () => {
         'Bloqueio sem motivo classificado somou 70 dias úteis em 40 bloqueios.',
       )
       expect(el.querySelector('table')).toHaveAttribute('aria-describedby', 'o19-apoio-motivo')
-      expect(el.querySelector('[fill*="url(#"]')).not.toBeNull()
+      expect(el.querySelector('[fill*="url(#"]')).toBeNull()
       expect(within(el).getAllByText(NC).length).toBeGreaterThan(1)
       expect(within(el).getByTestId('apoio-nao-classificado')).toBeInTheDocument()
       // CA-5: nenhum cabeçalho, legenda ou rótulo com segmento de pessoa

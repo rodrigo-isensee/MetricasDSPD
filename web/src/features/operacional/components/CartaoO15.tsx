@@ -8,9 +8,9 @@ import { propsCartao, textoTaxa } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
 const GRUPOS = [
-  { chave: 'contido', rotulo: 'Contido pela equipe', padrao: 'liso' },
-  { chave: 'negocio', rotulo: 'Chegou ao negócio', padrao: 'listras' },
-  { chave: 'producao', rotulo: 'Escapou para produção', padrao: 'cruzado' },
+  { chave: 'contido', rotulo: 'Contido pela equipe', cor: 1, padrao: 'liso' },
+  { chave: 'negocio', rotulo: 'Chegou ao negócio', cor: 2, padrao: 'liso' },
+  { chave: 'producao', rotulo: 'Escapou para produção', cor: 3, padrao: 'liso' },
 ] as const
 
 type DadosO15 = NonNullable<ReturnType<typeof useMetrica<'O15'>>['dados']>
@@ -105,7 +105,7 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
               series={GRUPOS.map((g) => ({
                 chave: g.chave,
                 rotulo: g.rotulo,
-                cor: 7 as const,
+                cor: g.cor,
                 padrao: g.padrao,
               }))}
             />

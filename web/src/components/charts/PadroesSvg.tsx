@@ -1,6 +1,6 @@
 import { idPadrao, PADROES, type IndiceCor } from './tema'
 
-const CORES: IndiceCor[] = [1, 2, 3, 4, 5, 6, 7]
+const CORES: IndiceCor[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 /**
  * Definições SVG de padrões (listras, pontos, hachura, cruzado) por cor de série. Existem para que
