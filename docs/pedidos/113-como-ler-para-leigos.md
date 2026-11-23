@@ -79,6 +79,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E13.7 (qa-engineer): revalidação do QA das cores sólidas.
 - E13.8 (ux-designer): revalidação de UX das cores sólidas.
 - E13.9 (react-frontend): teste do O15 com 3 cores.
+- E13.10 (tech-lead): segunda revalidação do review das cores sólidas.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -224,3 +225,5 @@ PERGUNTA AO DONO (2026-11-23 16:36): "PERGUNTA AO DONO (P-K600-1): no modo por s
 - 2026-11-23 16:37: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-15.md 30740ba1201565fbf837c0433aab4903bc4c24b48fcbff899f149c2ed961ecbb
 - 2026-11-23 16:37: E13.6 (revalidação do review das cores) segue reprovada em 0068d2bd: o código resolveu O15, borda e cores, mas o teste do O15 não chegou ao commit (A5 bloqueante); A6 e A7 recomendados. Volta E13.9 ao react-frontend (só testes).
 - 2026-11-23 16:40: E13.9 (testes das cores) feita: O15 com 3 preenchimentos conferidos pela legenda, corNaPosicao sem repetir até a 9ª, borda var(--superficie) no empilhado; commit pedido (fila1718); revalidação do review depois.
+- 2026-11-23 16:42: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-11.md b771bd83b27c3aa04b242466e6be836c8420f08c607d4fc0784b02cd28e2a765
+- 2026-11-23 16:42: testes das cores commitados (ebcc0642, outro repositório; 69 verdes); revalidação E13.10 do review lançada; QA E13.7 ainda rodando.
