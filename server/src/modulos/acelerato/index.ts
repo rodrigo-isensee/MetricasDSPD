@@ -1,4 +1,4 @@
-export { carregarConfigAcelerato, carregarConfigColetaAcelerato, VARIAVEIS_ACELERATO, type ConfigAcelerato } from './config.js';
+export { carregarConfigAcelerato, carregarConfigColetaAcelerato, modoDeReconhecimento, VARIAVEIS_ACELERATO, type AmbienteColeta, type ConfigAcelerato, type ModoReconhecimento } from './config.js';
 export { coletarAcelerato, type DepsColeta, type LogColeta, type ModoColeta, type ResultadoColeta } from './coletor.js';
 export { CAMPOS_RECORTE, type CriterioDoCodigo } from './controle.js';
 export { ErroColeta, type CodigoErro } from './erros.js';

@@ -18,7 +18,7 @@ d('reprojeção do fluxo (D2) dos chamados já projetados (pg)', () => {
   const prefixo = prefixoDeTeste();
   const E = montarEsquemas(prefixo);
   const relogio = new Date('2026-11-15T12:00:00Z');
-  const log = { info: () => undefined, error: () => undefined };
+  const log = { info: () => undefined, error: () => undefined, warn: () => undefined };
   let dono: pg.Pool, coletor: pg.Pool;
 
   const estatisticas = (etapas: [string, string][]): string => JSON.stringify({

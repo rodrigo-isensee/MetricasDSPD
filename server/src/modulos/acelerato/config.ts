@@ -84,6 +84,25 @@ export function carregarConfigAcelerato(env: NodeJS.ProcessEnv = process.env): C
   };
 }
 
+/**
+ * Ambiente da coleta (K-593). `DSPD_AMBIENTE` ausente ou vazia vale `producao` (padrão seguro: a trava de mudança de critério fica ligada).
+ * Só o literal `homologacao` a desliga (reconhecimento automático). Qualquer outro valor é recusado, citando só o nome da variável.
+ */
+export const VARIAVEL_AMBIENTE = 'DSPD_AMBIENTE';
+export type AmbienteColeta = 'producao' | 'homologacao';
+const esquemaAmbiente = z.enum(['producao', 'homologacao']).default('producao');
+
+export function carregarAmbienteColeta(env: NodeJS.ProcessEnv = process.env): AmbienteColeta {
+  const r = esquemaAmbiente.safeParse(env[VARIAVEL_AMBIENTE] === '' ? undefined : env[VARIAVEL_AMBIENTE]);
+  if (!r.success) throw new ErroConfiguracao(`Configuração inválida (variáveis: ${VARIAVEL_AMBIENTE})`, [VARIAVEL_AMBIENTE]);
+  return r.data;
+}
+
+/** Como uma mudança de parâmetro é reconhecida: por pessoa (`--reconhecer-mudanca`, em qualquer ambiente), automática só na homologação, ou não é (trava). */
+export type ModoReconhecimento = 'pessoa' | 'automatico-homologacao' | 'nenhum';
+export const modoDeReconhecimento = (porPessoa: boolean, ambiente: AmbienteColeta): ModoReconhecimento =>
+  porPessoa ? 'pessoa' : ambiente === 'homologacao' ? 'automatico-homologacao' : 'nenhum';
+
 /** Nomes (nunca valores) das variáveis que falharam. */
 export const variaveisInvalidas = (e: z.ZodError): string[] => [...new Set(e.issues.map((i) => String(i.path[0])))];
 
@@ -91,7 +110,7 @@ export const variaveisInvalidas = (e: z.ZodError): string[] => [...new Set(e.iss
  * Configuração da coleta manual do Acelerato (K-304): a do worker (banco do coletor) e a do MySQL, validadas juntas. Se faltar ou for inválida
  * alguma, a falha lista os NOMES de todas de uma vez (nunca valor, nem parte dele), como `ErroConfiguracao`.
  */
-export function carregarConfigColetaAcelerato(env: NodeJS.ProcessEnv = process.env): { worker: ConfigWorker; config: ConfigAcelerato } {
+export function carregarConfigColetaAcelerato(env: NodeJS.ProcessEnv = process.env): { worker: ConfigWorker; config: ConfigAcelerato; ambiente: AmbienteColeta } {
   const nomes: string[] = [];
   let worker: ConfigWorker | undefined;
   let config: ConfigAcelerato | undefined;
@@ -107,9 +126,16 @@ export function carregarConfigColetaAcelerato(env: NodeJS.ProcessEnv = process.e
     if (!(e instanceof ErroColeta) || e.codigo !== 'configuracao-invalida' || e.coluna === undefined) throw e;
     nomes.push(...e.coluna.split(','));
   }
-  if (worker === undefined || config === undefined) {
+  let ambiente: AmbienteColeta = 'producao';
+  try {
+    ambiente = carregarAmbienteColeta(env);
+  } catch (e) {
+    // carregarAmbienteColeta só lança ErroConfiguracao (safeParse + throw próprio): não há outro erro a repassar.
+    nomes.push(...(e as ErroConfiguracao).nomes);
+  }
+  if (worker === undefined || config === undefined || nomes.length > 0) {
     const unicos = [...new Set(nomes)];
     throw new ErroConfiguracao(`Configuração inválida (variáveis: ${unicos.join(', ')})`, unicos);
   }
-  return { worker, config };
+  return { worker, config, ambiente };
 }

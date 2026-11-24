@@ -1,6 +1,6 @@
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
-import type { ConfigAcelerato } from './config.js';
+import type { AmbienteColeta, ConfigAcelerato } from './config.js';
 import { ErroColeta } from './erros.js';
 import { CAMPOS_ETAPA_F3, COLUNAS_DA_LINHA, NOMES_CAMPO_FATIA_F1, TABELA_ORIGEM, campoDominioEtapa } from './listas-fechadas.js';
 import { CAMPO_ETAPA_FLUXO } from './referencia.js';
@@ -18,8 +18,12 @@ export type TarefaAcelerato = 'coleta_incremental' | 'varredura';
 export type ParametrosColeta = {
   host_sha256: string; banco_sha256: string; tabela: string; colunas_sha256: string; campos_sha256: string;
   sql_sha256: string; tls_sha256: string; fluxo_sha256: string; recorte_sha256: string; vocabulario_sha256: string; sincronizado_em_max: string | null;
+  /** K-593: só quando alguma chave comparada mudou e a coleta seguiu por reconhecimento. Guarda só nomes de chave, nunca valor. Não entra em `CHAVES_COMPARADAS`. */
+  reconhecimento?: { modo: 'pessoa' | 'automatico-homologacao'; chaves: string[] };
+  /** K-593: gravado em toda linha de sucesso da coleta na homologação (com ou sem reconhecimento); a produção ignora essas linhas como base. Não entra em `CHAVES_COMPARADAS`. */
+  ambiente?: 'homologacao';
 };
-/** Mudança de qualquer uma destas, sem a opção de reconhecer, recusa a coleta (CA-8); com a opção, as listas ainda exigem versão de critério (`exigirVersaoDasListas`). */
+/** Mudança de qualquer uma destas, sem a opção de reconhecer e fora da homologação (reconhecimento automático, K-593), recusa a coleta (CA-8); com a opção, as listas ainda exigem versão de critério (`exigirVersaoDasListas`). */
 export const CHAVES_COMPARADAS = ['host_sha256', 'banco_sha256', 'tabela', 'colunas_sha256', 'campos_sha256', 'sql_sha256', 'tls_sha256', 'fluxo_sha256', 'recorte_sha256', 'vocabulario_sha256'] as const;
 
 /**
@@ -125,9 +129,14 @@ export async function exigirVersaoDoCodigo(
   if (versao.rows.length === 0) throw new ErroColeta('reconhecimento-sem-versao', { coluna: mudadas[0] as string });
 }
 
-export async function ultimoSucesso(db: Consultavel, S: Esquemas): Promise<UltimoSucesso> {
+/**
+ * Último sucesso como base de comparação. Na produção (padrão) ignora toda linha de sucesso gravada pela homologação (`parametros.ambiente` = homologacao; e, por defesa, as de reconhecimento automático) (K-593):
+ * numa base compartilhada por engano, nem o reconhecimento automático nem a base da homologação destravam a produção. A marca d'água não muda.
+ */
+export async function ultimoSucesso(db: Consultavel, S: Esquemas, ambiente: AmbienteColeta = 'producao'): Promise<UltimoSucesso> {
+  const filtro = ambiente === 'producao' ? ` AND COALESCE(parametros->>'ambiente', '') <> 'homologacao' AND COALESCE(parametros->'reconhecimento'->>'modo', '') <> 'automatico-homologacao'` : '';
   const p = await db.query<{ parametros: Partial<ParametrosColeta> | null; finalizado_em: Date | null }>(
-    `SELECT parametros, finalizado_em FROM ${S.ac}.ctl_coleta WHERE status = 'sucesso' AND tarefa IN ('coleta_incremental', 'varredura') ORDER BY coleta_id DESC LIMIT 1`);
+    `SELECT parametros, finalizado_em FROM ${S.ac}.ctl_coleta WHERE status = 'sucesso' AND tarefa IN ('coleta_incremental', 'varredura')${filtro} ORDER BY coleta_id DESC LIMIT 1`);
   const m = await db.query<{ marca: Date | null }>(
     `SELECT max(marca_dagua_ate) AS marca FROM ${S.ac}.ctl_coleta WHERE tarefa = 'coleta_incremental' AND status = 'sucesso'`);
   return { marca: m.rows[0]?.marca ?? null, parametros: p.rows[0]?.parametros ?? null, finalizadoEm: p.rows[0]?.finalizado_em ?? null };

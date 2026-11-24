@@ -14,7 +14,7 @@ type Registro = { obj: Record<string, unknown>; msg: string };
 
 function montar(banco: Banco, mysql: Mysql, extra: Partial<DepsColeta> = {}) {
   const logs: Registro[] = [];
-  const log = { info: (obj: Record<string, unknown>, msg: string) => logs.push({ obj, msg }), error: (obj: Record<string, unknown>, msg: string) => logs.push({ obj, msg }) };
+  const log = { info: (obj: Record<string, unknown>, msg: string) => logs.push({ obj, msg }), error: (obj: Record<string, unknown>, msg: string) => logs.push({ obj, msg }), warn: (obj: Record<string, unknown>, msg: string) => logs.push({ obj, msg }) };
   const esperas: number[] = [];
   const deps: DepsColeta = {
     pool: banco.pool, config: CONFIG, tls: TLS, S: montarEsquemas(''), agora: () => AGORA, log, cliente: { conectar: mysql.conectar },

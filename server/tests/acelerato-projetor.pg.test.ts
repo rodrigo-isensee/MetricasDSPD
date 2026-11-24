@@ -19,7 +19,7 @@ d('projetor do Acelerato (pg)', () => {
   let dono: pg.Pool, coletor: pg.Pool;
   let relogio = new Date('2026-10-30T12:00:00Z');
   const agora = () => relogio;
-  const log = { info: () => undefined, error: () => undefined };
+  const log = { info: () => undefined, error: () => undefined, warn: () => undefined };
   const tabela = [linha({ ticket_key: 81 }), linha({ ticket_key: 82, data_pronto: '2026-09-02 10:00:00' }), linha({ ticket_key: 83, lixeira: 1 })];
   const coletar = (t = tabela) => coletarAcelerato({
     pool: coletor, config: CONFIG, tls: TLS, S: E, agora, log, cliente: { conectar: criarMysqlFalso(t).conectar }, dormir: () => Promise.resolve(),

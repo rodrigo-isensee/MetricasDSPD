@@ -19,7 +19,7 @@ d('CA-8 e ac:ref-sync contra PostgreSQL (recorte, vocabulário e natureza_prefix
   const coletar = (reconhecerMudanca = false) => {
     relogio = new Date(relogio.getTime() + 3_600_000);
     return coletarAcelerato({
-      pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => relogio, log: { info: () => undefined, error: () => undefined },
+      pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => relogio, log: { info: () => undefined, error: () => undefined, warn: () => undefined },
       cliente: { conectar: mysql.conectar }, dormir: () => Promise.resolve(), reconhecerMudanca,
     }, 'incremental');
   };
