@@ -33,6 +33,16 @@ export const NOMES_PRIORIDADE = {
   P5: 'P5 (Planejado / Muito baixo)',
 } as const
 
+/**
+ * Nome antes do código (K-533, F3): "Idade do trabalho em progresso (O2)". O código fica entre parênteses, depois do
+ * nome; sem nome conhecido, só o código. Usado por faixas, alertas, popover e Preferências.
+ */
+export function nomeComCodigo(nome: string | undefined, codigo: string): string {
+  if (!nome) return codigo
+  // Identificador interno (ex.: BLOQUEADOS) não é código de métrica: não aparece ao lado do nome.
+  return /^[A-Z]{1,2}\d*$/.test(codigo) ? `${nome} (${codigo})` : nome
+}
+
 /** Frase das cinco prioridades, para a dica do SLA e a Ajuda. */
 export const LISTA_PRIORIDADES = Object.values(NOMES_PRIORIDADE).join(', ')
 

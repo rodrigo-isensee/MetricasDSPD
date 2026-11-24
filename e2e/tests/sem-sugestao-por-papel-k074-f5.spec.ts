@@ -65,7 +65,9 @@ for (const tela of TELAS) {
       await expect(page.getByRole('button', { name: /Desfazer/ })).toHaveCount(0)
       await page.getByRole('button', { name: 'Restaurar padrão' }).click()
       const dlg = page.getByRole('dialog', { name: 'Restaurar o padrão?' })
-      await expect(dlg).toContainText('As 2 métricas ocultas (O9, T5) voltam a aparecer')
+      await expect(dlg).toContainText(
+        'As 2 métricas ocultas (Os três relógios do pedido (O9), Demanda de falha (T5)) voltam a aparecer',
+      )
       await expect(dlg).toContainText('desfazer logo depois, sem prazo')
       const r = await rodarAxe(page)
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
@@ -75,7 +77,9 @@ for (const tela of TELAS) {
       await page.getByRole('button', { name: 'Restaurar padrão' }).click()
       await dlg.getByRole('button', { name: 'Restaurar', exact: true }).click()
       expect(await padrao(page)).toEqual({})
-      const desfazer = page.getByRole('button', { name: 'Desfazer: voltar a ocultar O9, T5' })
+      const desfazer = page.getByRole('button', {
+        name: 'Desfazer: voltar a ocultar Os três relógios do pedido (O9), Demanda de falha (T5)',
+      })
       await expect(desfazer).toBeFocused()
       const r2 = await rodarAxe(page)
       expect(r2.bloqueantes, JSON.stringify(r2.bloqueantes)).toEqual([])
@@ -95,7 +99,10 @@ for (const tela of TELAS) {
       await page.getByRole('button', { name: 'Restaurar padrão' }).click()
       await dlg.getByRole('button', { name: 'Restaurar', exact: true }).click()
       await expect(page.getByRole('button', { name: /Desfazer/ })).toBeVisible()
-      await page.getByTestId('grupo-operacional').getByRole('checkbox', { name: /O3 / }).uncheck()
+      await page
+        .getByTestId('grupo-operacional')
+        .getByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ })
+        .uncheck()
       await expect(page.getByRole('button', { name: /Desfazer/ })).toHaveCount(0)
       expect((await padrao(page)).operacional?.ocultar).toEqual(['o3'])
     })
@@ -108,11 +115,13 @@ for (const tela of TELAS) {
       await guardar(page, { operacional: ['o9', 'o3'] })
       await page.goto('/operacional?cadencia=semanal')
       const faixa = page.getByTestId('faixa-ocultas')
-      await expect(faixa).toContainText('2 métricas ocultas: O3, O9')
+      await expect(faixa).toContainText(
+        '2 métricas ocultas: Tempo de ciclo (O3), Os três relógios do pedido (O9)',
+      )
       await faixa.getByRole('button', { name: 'Mostrar todas' }).click()
       const dlg = page.getByRole('dialog', { name: 'Mostrar todas as métricas?' })
       await expect(dlg).toContainText(
-        'As 2 métricas ocultas (O3, O9) passam a aparecer nesta visita',
+        'As 2 métricas ocultas (Tempo de ciclo (O3), Os três relógios do pedido (O9)) passam a aparecer nesta visita',
       )
       await expect(dlg).toContainText('Seu padrão salvo não muda')
       const r = await rodarAxe(page)
@@ -123,7 +132,9 @@ for (const tela of TELAS) {
       await dlg.getByRole('button', { name: 'Mostrar', exact: true }).click()
       await expect(page.getByTestId('metrica-O9')).toBeVisible()
       expect((await padrao(page)).operacional?.ocultar).toEqual(['o9', 'o3'])
-      const desfazer = page.getByRole('button', { name: 'Desfazer: voltar a ocultar O3, O9' })
+      const desfazer = page.getByRole('button', {
+        name: 'Desfazer: voltar a ocultar Tempo de ciclo (O3), Os três relógios do pedido (O9)',
+      })
       await expect(desfazer).toBeFocused()
       const r2 = await rodarAxe(page)
       expect(r2.bloqueantes, JSON.stringify(r2.bloqueantes)).toEqual([])
@@ -153,9 +164,13 @@ for (const tela of TELAS) {
       const folha = page.getByTestId('popover-metricas')
       await folha.getByRole('button', { name: 'Mostrar todas' }).click()
       const dlg = page.getByRole('dialog', { name: 'Mostrar todas as métricas?' })
-      await expect(dlg).toContainText('A métrica oculta (O9) passa a aparecer nesta visita')
+      await expect(dlg).toContainText(
+        'A métrica oculta (Os três relógios do pedido (O9)) passa a aparecer nesta visita',
+      )
       await dlg.getByRole('button', { name: 'Mostrar', exact: true }).click()
-      const desfazer = folha.getByRole('button', { name: 'Desfazer: voltar a ocultar O9' })
+      const desfazer = folha.getByRole('button', {
+        name: 'Desfazer: voltar a ocultar Os três relógios do pedido (O9)',
+      })
       await expect(desfazer).toBeFocused()
       const r = await rodarAxe(page)
       expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])

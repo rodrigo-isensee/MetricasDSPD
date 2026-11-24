@@ -10,6 +10,7 @@ import {
   ContextoPreferenciasPainel as Ctx,
   type PreferenciasPainel,
 } from '@/components/ui/PreferenciasPainel'
+import { nomeComCodigo } from '@/content/termos'
 import { usePreferencias } from './ProvedorPreferencias'
 
 type Foco =
@@ -176,8 +177,8 @@ export function ProvedorPainelPreferencias({
       const qual = c.grupo === 'nucleo' ? 'métricas' : 'complementares'
       const resumo =
         c.grupo === 'percepcao'
-          ? `${c.codigo} oculta.`
-          : `${c.codigo} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
+          ? `${nomeComCodigo(c.rotulo, c.codigo)} oculta.`
+          : `${nomeComCodigo(c.rotulo, c.codigo)} oculta. ${restantes} de ${doGrupo.length} ${qual} visíveis.`
       const base = `${resumo} Fica assim nas próximas visitas.`
       foco.current = {
         tipo: 'mostrar',
@@ -238,7 +239,9 @@ export function ProvedorPainelPreferencias({
         // Depois do `definir`, que solta o snapshot anterior: este é o novo.
         setMostrouTodas({
           visitaAntes: divergeDoPadrao(lista, salvos) ? [...lista] : null,
-          codigos: cartoes.filter((c) => ocultos.has(c.id)).map((c) => c.codigo),
+          codigos: cartoes
+            .filter((c) => ocultos.has(c.id))
+            .map((c) => nomeComCodigo(c.rotulo, c.codigo)),
           padrao: salvos.join(),
         })
       },

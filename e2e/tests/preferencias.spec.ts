@@ -58,7 +58,9 @@ for (const tela of TELAS) {
       }) => {
         await preparar(page, tema, { operacional: ['o9', 'o10'] })
         await page.goto('/operacional?cadencia=semanal')
-        await expect(page.getByTestId('faixa-ocultas')).toContainText('2 métricas ocultas: O9, O10')
+        await expect(page.getByTestId('faixa-ocultas')).toContainText(
+          '2 métricas ocultas: Os três relógios do pedido (O9), Envelhecimento do backlog (O10)',
+        )
         await expect(page.locator('[aria-busy="true"]')).toHaveCount(0)
         let r = await rodarAxe(page)
         expect(r.bloqueantes, JSON.stringify(r.bloqueantes)).toEqual([])
@@ -104,7 +106,7 @@ test.describe('fluxos', () => {
     await page.goto('/preferencias')
     await page
       .getByTestId('grupo-operacional')
-      .getByRole('checkbox', { name: /O9 Os três relógios/ })
+      .getByRole('checkbox', { name: /Os três relógios do pedido \(O9\)/ })
       .uncheck()
     await expect(
       page.getByRole('status').filter({ hasText: 'Salvo neste navegador' }),
@@ -127,7 +129,7 @@ test.describe('fluxos', () => {
     await page.getByRole('button', { name: 'Ocultar esta métrica O3' }).click()
     await expect(page.getByTestId('metrica-O3')).toHaveCount(0)
     await expect(page.getByTestId('anuncio-preferencias')).toHaveText(
-      'O3 oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
+      'Tempo de ciclo (O3) oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
     )
     await expect(
       page.getByTestId('marcador-oculta-O3').getByRole('button', { name: /Mostrar O3/ }),

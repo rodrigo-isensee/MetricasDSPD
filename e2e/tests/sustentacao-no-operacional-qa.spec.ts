@@ -222,7 +222,7 @@ test.describe('CT-23 perfil do localStorage: antigo, novo, corrompido e versão 
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await page
       .locator('[data-testid="grupo-sustentacao"]')
-      .getByRole('checkbox', { name: /^S5 / })
+      .getByRole('checkbox', { name: /Motivos da escalação \(S5\)/ })
       .uncheck()
     await expect(page.getByText('Salvo neste navegador')).toBeVisible()
     const g = JSON.parse((await lerPrefs(page))!) as Record<string, unknown> & {
@@ -277,7 +277,7 @@ test.describe('CT-23 perfil do localStorage: antigo, novo, corrompido e versão 
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await page
       .locator('[data-testid="grupo-sustentacao"]')
-      .getByRole('checkbox', { name: /^S5 / })
+      .getByRole('checkbox', { name: /Motivos da escalação \(S5\)/ })
       .uncheck()
     expect(await lerPrefs(page), 'A6: versao maior que 1 não é sobrescrita').toBe(futuro)
   })
@@ -412,7 +412,7 @@ test.describe('CT-29 axe com Mais métricas aberto e com cartão oculto', () => 
       await new PainelPage(page).esperarPronto()
       await expect(page.getByTestId('metrica-S1')).toHaveCount(0)
       await expect(page.getByTestId('faixa-ocultas')).toContainText(
-        '3 métricas ocultas: S1, S3, PV1',
+        '3 métricas ocultas: Primeiro atendimento e restauração (S1), Volume mensal por prioridade (S3), Percepção de valor do serviço (PV1)',
       )
     })
   }

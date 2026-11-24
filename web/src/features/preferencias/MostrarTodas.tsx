@@ -1,5 +1,6 @@
 import { Dialog } from 'radix-ui'
 import { useRef } from 'react'
+import { nomeComCodigo } from '@/content/termos'
 import { Botao } from '@/components/ui/Botao'
 import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 import { rotuloDesfazer } from './rotuloDesfazer'
@@ -12,7 +13,9 @@ export function MostrarTodas() {
   const p = usePreferenciasPainel()
   const gatilho = useRef<HTMLButtonElement>(null)
   if (!p) return null
-  const ocultas = p.cartoes.filter((c) => p.ocultos.has(c.id)).map((c) => c.codigo)
+  const ocultas = p.cartoes
+    .filter((c) => p.ocultos.has(c.id))
+    .map((c) => nomeComCodigo(c.rotulo, c.codigo))
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>

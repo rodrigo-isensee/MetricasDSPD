@@ -44,9 +44,9 @@ test.describe('K-006 Operacional diário', () => {
     await painel.esperarPronto()
     await expect(painel.faixaAtencao).toContainText(/mais tempo que 95 de cada 100 itens/)
     for (const [nome, id] of [
-      [/Ver O2/, 'o2'],
-      [/Ver BLOQUEADOS/, 'bloqueados'],
-      [/Ver O1/, 'o1'],
+      [/Ver Idade do trabalho em progresso \(O2\)/, 'o2'],
+      [/Ver Bloqueados agora/, 'bloqueados'],
+      [/Ver Trabalho em progresso e limite \(O1\)/, 'o1'],
     ] as const) {
       const link = painel.faixaAtencao.getByRole('link', { name: nome })
       await expect(link).toHaveAttribute('href', new RegExp(`#${id}$`))
@@ -302,7 +302,9 @@ test.describe('K-023 Operacional semanal', () => {
     await expect(painel.faixaAtencao).not.toContainText(
       /O12: vencidos por causa interna sem dado real/,
     )
-    await expect(painel.faixaAtencao.getByRole('link', { name: /Ver O12/ })).toHaveCount(1)
+    await expect(
+      painel.faixaAtencao.getByRole('link', { name: /Ver Acordos e vencidos \(O12\)/ }),
+    ).toHaveCount(1)
     // o hash decide a visão (CA-12): `#o12` sem `cadencia` abre a Semanal, com o O12
     await painel.ir('/operacional#o12')
     await painel.esperarPronto()

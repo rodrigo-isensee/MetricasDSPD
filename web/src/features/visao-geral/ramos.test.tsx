@@ -27,7 +27,7 @@ describe('textos da Visão geral', () => {
   it('todo código de alerta tem frase com os números do DTO (com e sem denominador)', () => {
     const casos: [string, string][] = [
       ['O2_ACIMA_P95', '3 de 10 itens acima do P95 de idade'],
-      ['O1_WIP_ACIMA_LIMITE', 'WIP dentro do limite em 3 de 10 dias úteis'],
+      ['O1_WIP_ACIMA_LIMITE', 'Trabalho em progresso dentro do limite em só 3 de 10 dias úteis'],
       ['O12_VENCIDOS_INTERNOS', '3 itens vencidos por causa interna'],
       ['O10_BACKLOG_180', '3 itens do backlog com mais de 180 dias'],
       ['T2_ABAIXO_85', 'Aderência ao SLE abaixo de 85% em 3 de 10 prioridades'],
@@ -46,7 +46,7 @@ describe('textos da Visão geral', () => {
   it('todo indicador tem frase; valor ausente conta zero; código desconhecido cai no formato genérico', () => {
     const casos: [string, string][] = [
       ['O2', '3 de 10 acima do P95 de idade (O2)'],
-      ['O1', 'WIP dentro do limite em 3% dos dias (O1)'],
+      ['O1', 'Trabalho em progresso dentro do limite em 3% dos dias úteis (O1)'],
       ['BLOQUEADOS', '3 bloqueados agora'],
       ['T2', '3 de 10 prioridades com aderência abaixo de 85% (T2)'],
       ['T4', '3 de 10 prioridades fora de 0,9 a 1,0 (T4)'],

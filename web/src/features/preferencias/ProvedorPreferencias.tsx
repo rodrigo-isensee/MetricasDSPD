@@ -16,6 +16,7 @@ import {
   type PainelComCartoes,
   type PreferenciasMetricas,
 } from '@metricas-dspd/contratos'
+import { nomeComCodigo } from '@/content/termos'
 import {
   ErroVersaoMaisNova,
   ocultosValidos,
@@ -174,7 +175,7 @@ export function ProvedorPreferencias({
             const voltam = [...salvos(p), ...(visita[p] ?? [])]
             return cartoesDoPainel(p)
               .filter((c) => voltam.includes(c.id))
-              .map((c) => c.codigo)
+              .map((c) => nomeComCodigo(c.rotulo, c.codigo))
           }),
         })
         // K-518: o padrão também mostra os marcadores dos cartões ocultos; o Desfazer devolve a escolha de antes.

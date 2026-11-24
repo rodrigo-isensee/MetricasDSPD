@@ -1,5 +1,6 @@
 import { AvisosCriterioOcultas } from './AvisosCriterioOcultas'
 import { MostrarTodas } from './MostrarTodas'
+import { nomeComCodigo } from '@/content/termos'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
 import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
@@ -11,7 +12,7 @@ export function FaixaOcultas() {
   const ocultas = p.cartoes.filter((c) => p.ocultos.has(c.id))
   // Com os marcadores escondidos a faixa é a única marca na tela: traz o nome (UX A4 do K-445) e diz por que não há marcador.
   const escondidos = p.marcadoresVisiveis === false
-  const ids = ocultas.map((c) => (escondidos ? `${c.rotulo} (${c.codigo})` : c.codigo))
+  const ids = ocultas.map((c) => nomeComCodigo(c.rotulo, c.codigo))
   return (
     <>
       <div
