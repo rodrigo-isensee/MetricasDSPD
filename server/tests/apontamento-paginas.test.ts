@@ -196,7 +196,7 @@ describe('coleta: card acima de 1000 registros lido por todas as paginas (K-200)
     const m = await montar({}, { registros: regs(2500), paginar: 1000, falharNaPagina: 2 });
     await coletarApontamentos(m.deps, carga);
     expect(m.e.cobertura).toEqual([]);
-    expect(m.e.falhas.map((f) => f.erro)).toEqual(['indisponivel']);
+    expect(m.e.falhas.map((f) => f.erro)).toEqual(['indisponivel (HTTP 500)']);
   });
   it('all_pages que muda no meio: parcial com paginacao_instavel, sem `completo` e sem marcar incompleto', async () => {
     const m = await montar({ cobertura: [incompleto('9100000000')] }, { registros: regs(2500), paginar: 1000, paginasInformadas: (p, reais) => (p === 2 ? reais + 1 : undefined) });

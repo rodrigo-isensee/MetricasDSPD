@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
 import { comTravaDaFonte } from '../../plataforma/db/trava.js';
-import { ErroBusinessMap, type ClienteHttp } from '../../plataforma/http.js';
+import { ErroBusinessMap, falhaGravada, type ClienteHttp } from '../../plataforma/http.js';
 import { INICIO_DOS_DADOS, instanteInicioDosDados } from '@metricas-dspd/metricas/core';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
 import { ORIENTACAO_RECONHECER, recusaSemReconhecimento, quadrosSha256 } from './controle-coleta.js';
@@ -134,7 +134,7 @@ async function lerQuadro(d: DepsVarredura, S: Esquemas, coletaId: number, quadro
       if (!(e instanceof ErroBusinessMap)) throw e;
       l.completo = false;
       falhas.push(e.tipo);
-      await registrarFalha(d.pool, S, coletaId, `varredura_${quadro}_${estado}`, e.tipo);
+      await registrarFalha(d.pool, S, coletaId, `varredura_${quadro}_${estado}`, falhaGravada(e));
       // autenticação e limites não passam na próxima leitura: as demais do quadro seriam inúteis
       if (!['indisponivel', 'tempo-esgotado', 'http', 'formato'].includes(e.tipo)) break;
     }

@@ -143,10 +143,17 @@ export class ErroBusinessMap extends Error {
     readonly tipo: TipoErroHttp,
     mensagem: string,
     readonly status?: number,
+    /** Última causa da falha de disponibilidade: `HTTP <status>` ou `rede` (sem URL, sem corpo, sem dado de pessoa). */
+    readonly causa?: string,
   ) {
     super(mensagem);
     this.name = 'ErroBusinessMap';
   }
+}
+
+/** Texto gravado em `ctl_coleta_falha.erro` (K-613): o código e, em `indisponivel`, a última causa (`indisponivel (HTTP 503)` ou `indisponivel (rede)`). */
+export function falhaGravada(e: ErroBusinessMap): string {
+  return e.causa === undefined ? e.tipo : `${e.tipo} (${e.causa})`;
 }
 
 export interface ConfigHttp {
@@ -337,7 +344,7 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
     for (;;) {
       await esperarVaga();
       log({ evento: 'requisicao', caminho });
-      let motivo: { tipo: 'indisponivel' | 'tempo-esgotado'; texto: string };
+      let motivo: { tipo: 'indisponivel' | 'tempo-esgotado'; texto: string; status?: number; causa?: string };
       try {
         const resp = await fetchImpl(alvo, {
           method: 'GET',
@@ -361,7 +368,7 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
             interromper(new ErroBusinessMap('limite-requisicoes', `GET ${caminho}: retry_after acima de ${RETRY_AFTER_MAXIMO_S} s; execução interrompida`, 429));
           }
           const espera = segundos * 1000;
-          if (esperas >= MAX_ESPERAS_429) throw new ErroBusinessMap('indisponivel', `GET ${caminho}: limite de 429 esgotado`, 429);
+          if (esperas >= MAX_ESPERAS_429) throw new ErroBusinessMap('indisponivel', `GET ${caminho}: limite de 429 esgotado`, 429, 'HTTP 429');
           esperas += 1;
           log({ evento: 'espera-429', caminho, status, esperaMs: espera });
           await dormir(espera);
@@ -369,7 +376,7 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
         }
         if (status >= 500) {
           await resp.body?.cancel();
-          motivo = { tipo: 'indisponivel', texto: `HTTP ${status}` };
+          motivo = { tipo: 'indisponivel', texto: `HTTP ${status}`, status, causa: `HTTP ${status}` };
         } else if (status >= 400) {
           await resp.body?.cancel();
           throw new ErroBusinessMap('http', `GET ${caminho} respondeu ${status}`, status);
@@ -389,10 +396,11 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
         motivo = {
           tipo: esgotou ? 'tempo-esgotado' : 'indisponivel',
           texto: esgotou ? 'tempo esgotado' : /^[A-Z_]{3,30}$/.test(codigo) ? `erro de rede ${codigo}` : 'erro de rede',
+          ...(esgotou ? {} : { causa: 'rede' }),
         };
       }
       falhas += 1;
-      if (falhas >= MAX_TENTATIVAS) throw new ErroBusinessMap(motivo.tipo, `GET ${caminho}: ${motivo.texto} (${MAX_TENTATIVAS} tentativas)`);
+      if (falhas >= MAX_TENTATIVAS) throw new ErroBusinessMap(motivo.tipo, `GET ${caminho}: ${motivo.texto} (${MAX_TENTATIVAS} tentativas)`, motivo.status, motivo.causa);
       log({ evento: 'nova-tentativa', caminho });
       await dormir(falhas === 1 ? 1000 : 4000);
     }

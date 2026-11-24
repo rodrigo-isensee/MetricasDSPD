@@ -314,6 +314,19 @@ describe('F3: falhas (só código e id, nunca texto)', () => {
     expect(m.banco.estado.marca).toBeUndefined();
   });
 
+  it('K-613: 429 curto esgotado grava indisponivel (HTTP 429) e a coleta segue para o próximo stream; o 429 longo continua fatal', async () => {
+    const m = await montar({ cards: { '35|active': [card(1)], '35|discarded': [card(9, { discarded_at: '2026-01-01T00:00:00Z' })] }, porPagina: 100, users: {}, status: { '35|archived': 429 }, corpos: {} });
+    const r = await coletarCards(m.deps, carga);
+    expect(r).toMatchObject({ estado: 'parcial', falhas: { indisponivel: 1 } });
+    expect(r.streams.map((s) => [s.estado, s.lidos, s.falhas])).toEqual([['active', 1, 0], ['archived', 0, 1], ['discarded', 1, 0]]);
+    expect(m.banco.estado.falhas).toEqual([{ entidade: 'card_35_archived', idOrigem: null, erro: 'indisponivel (HTTP 429)' }]);
+    const longo = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35]);
+    const cliente = { ...longo.deps.cliente, get: () => Promise.reject(new ErroBusinessMap('limite-requisicoes', 'x', 429)) } as unknown as DepsColeta['cliente'];
+    const rl = await coletarCards({ ...longo.deps, cliente }, carga);
+    expect(rl.streams.length).toBeLessThan(3);
+    expect(rl.falhas).toMatchObject({ 'limite-requisicoes': 1 });
+  });
+
   it('autenticação (401) é fatal: para a execução, não pede nomes e fecha como falha com a categoria', async () => {
     const m = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: USUARIOS, status: { '35|active': 401 }, corpos: {} }, {}, [35, 23]);
     const r = await coletarCards(m.deps, carga);

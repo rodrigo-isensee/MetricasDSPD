@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ehDoCardOuDoLote, lerComentariosDoLote, lerRevisoesDoCard, lerToqueDoCard, MAX_CARDS_POR_LOTE } from '../src/modulos/businessmap/toque-leitura.js';
-import { criarClienteHttp, type ClienteHttp, type ErroBusinessMap } from '../src/plataforma/http.js';
+import { codigoDoErro, ehDoCardOuDoLote, lerComentariosDoLote, lerRevisoesDoCard, lerToqueDoCard, MAX_CARDS_POR_LOTE } from '../src/modulos/businessmap/toque-leitura.js';
+import { criarClienteHttp, ErroBusinessMap as Erro, type ClienteHttp, type ErroBusinessMap } from '../src/plataforma/http.js';
 
 // Pedido 105, B7a (O22, ADR 0020 R6-2, R6-4, R6-7): leitura de revisões e comentários. Fetch falso, dados fictícios, nenhuma rede.
 const MARCADOR = 'MARCADOR-LEITURA-105';
@@ -130,7 +130,7 @@ describe('lerComentariosDoLote (R6-2, R-T2, R-T8)', () => {
     const formato = montar(() => ({ corpo: { data: EMAIL } }));
     expect((await lerComentariosDoLote(formato.cliente, ['1'])).porCard.get('1')).toEqual({ ok: false, codigo: 'toque_comentarios_formato' });
     const fora = montar(() => ({ status: 503 }));
-    expect((await lerComentariosDoLote(fora.cliente, ['1'])).porCard.get('1')).toEqual({ ok: false, codigo: 'toque_comentarios_indisponivel' });
+    expect((await lerComentariosDoLote(fora.cliente, ['1'])).porCard.get('1')).toEqual({ ok: false, codigo: 'toque_comentarios_indisponivel_http_503' });
   });
 
   it('erro fatal (401) sobe, não vira falha do lote; o erro que não é do cliente também sobe', async () => {
@@ -215,5 +215,14 @@ describe('lerToqueDoCard (R6-4)', () => {
   it('caso 11: falha HTTP no meio do card propaga (nenhum resultado, nada para gravar)', async () => {
     const { cliente } = montar(() => ({ status: 500 }));
     expect((await falha(lerToqueDoCard({ ...base, cliente, revisao: 4, relerRevisao: async () => null }))).tipo).toBe('indisponivel');
+  });
+});
+
+describe('K-613: código do lote com a última causa', () => {
+  it('indisponivel leva http_<status> ou rede; sem causa segue o código antigo', () => {
+    expect(codigoDoErro('toque_listagem', new Erro('indisponivel', 'x', 503, 'HTTP 503'))).toBe('toque_listagem_indisponivel_http_503');
+    expect(codigoDoErro('toque_listagem', new Erro('indisponivel', 'x', undefined, 'rede'))).toBe('toque_listagem_indisponivel_rede');
+    expect(codigoDoErro('toque_listagem', new Erro('indisponivel', 'x'))).toBe('toque_listagem_indisponivel');
+    expect(codigoDoErro('toque_listagem', new Erro('limite-requisicoes', 'x', 429))).toBe('toque_listagem_limite-requisicoes');
   });
 });

@@ -131,6 +131,21 @@ describe('resolverResponsaveis (DT-2): pede só o que falta ou passou de 30 dias
     const bug = clienteCom(() => { throw new Error('bug'); });
     await expect(resolverResponsaveis(db.pool, bug.cliente, ['5'], AGORA, S)).rejects.toThrow('bug');
   });
+
+  // K-613, A4 do QA: a falha devolvida leva a causa (falhaGravada), não só o tipo
+  it('/users com 5xx repetido devolve a falha com a causa: indisponivel (HTTP 500)', async () => {
+    const db = bancoCom();
+    const falha = clienteCom(() => { throw new ErroBusinessMap('indisponivel', 'GET /users: HTTP 500', 500, 'HTTP 500'); });
+    expect(await resolverResponsaveis(db.pool, falha.cliente, ['5', '6'], AGORA, S)).toEqual({ pedidos: 2, resolvidos: 0, naoResolvidos: 0, falha: 'indisponivel (HTTP 500)' });
+    expect(upserts(db.chamadas)).toEqual([]);
+  });
+
+  it('/users com falha de rede devolve a falha com a causa: indisponivel (rede)', async () => {
+    const db = bancoCom();
+    const falha = clienteCom(() => { throw new ErroBusinessMap('indisponivel', 'GET /users: rede', undefined, 'rede'); });
+    expect(await resolverResponsaveis(db.pool, falha.cliente, ['5'], AGORA, S)).toEqual({ pedidos: 1, resolvidos: 0, naoResolvidos: 0, falha: 'indisponivel (rede)' });
+    expect(upserts(db.chamadas)).toEqual([]);
+  });
 });
 
 describe('resolverResponsaveis com a lista de supressão (059, A1 da segurança da coleta): quem pediu eliminação não volta por /users', () => {
