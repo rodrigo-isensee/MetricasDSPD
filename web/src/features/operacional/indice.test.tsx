@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { ContextoPreferenciasPainel, type PreferenciasPainel } from '@/components/ui'
 import { IndiceDeSecoes, SECAO_MAIS_METRICAS, resumoDaSecao } from './IndiceDeSecoes'
@@ -128,5 +129,86 @@ describe('IndiceDeSecoes com resumo por seção (F8, U3)', () => {
     ).toBeInTheDocument()
     // Um cartão que pede atenção e está oculto: o resumo diz "métrica" nas duas partes (A5 da UX).
     expect(screen.queryByRole('link', { name: /Fluxo/ })).not.toBeInTheDocument()
+  })
+})
+
+describe('F11: o Ir para leva o foco ao título da seção (CA-F11-1 e 2)', () => {
+  function montar() {
+    window.location.hash = ''
+    Element.prototype.scrollIntoView = () => {}
+    render(
+      <>
+        <IndiceDeSecoes
+          secoes={[
+            ['prazos', 'Prazos', []],
+            ['fluxo', 'Fluxo', []],
+          ]}
+        />
+        <section id="prazos">
+          <h2 id="prazos-titulo" tabIndex={-1} data-cartao-titulo>
+            Prazos
+          </h2>
+        </section>
+        <section id="fluxo">
+          <h2 id="fluxo-titulo" tabIndex={-1} data-cartao-titulo>
+            Fluxo
+          </h2>
+        </section>
+      </>,
+    )
+  }
+
+  it('tocar uma seção foca o h2 dela e atualiza o hash', async () => {
+    montar()
+    await userEvent.click(screen.getByRole('link', { name: 'Fluxo' }))
+    expect(screen.getByRole('heading', { name: 'Fluxo' })).toHaveFocus()
+    expect(window.location.hash).toBe('#fluxo')
+  })
+
+  it('tocar de novo a seção do hash atual também move o foco', async () => {
+    montar()
+    const link = screen.getByRole('link', { name: 'Prazos' })
+    await userEvent.click(link)
+    expect(screen.getByRole('heading', { name: 'Prazos' })).toHaveFocus()
+    ;(document.activeElement as HTMLElement).blur()
+    await userEvent.click(link)
+    expect(window.location.hash).toBe('#prazos')
+    expect(screen.getByRole('heading', { name: 'Prazos' })).toHaveFocus()
+  })
+
+  it('"Mais métricas" recolhido ou aberto: o foco vai à summary, não à primeira subseção', async () => {
+    window.location.hash = ''
+    Element.prototype.scrollIntoView = () => {}
+    render(
+      <>
+        <IndiceDeSecoes secoes={[SECAO_MAIS_METRICAS]} />
+        <details id="mais-metricas">
+          <summary>Mais métricas deste painel</summary>
+          <h2 id="compl-x-titulo" tabIndex={-1} data-cartao-titulo>
+            Subseção
+          </h2>
+        </details>
+      </>,
+    )
+    const resumo = screen.getByText('Mais métricas deste painel')
+    await userEvent.click(screen.getByRole('link', { name: 'Mais métricas' }))
+    expect(resumo).toHaveFocus()
+    expect(window.location.hash).toBe('#mais-metricas')
+    ;(document.activeElement as HTMLElement).blur()
+    document.querySelector('details')!.open = true
+    await userEvent.click(screen.getByRole('link', { name: 'Mais métricas' }))
+    expect(resumo).toHaveFocus()
+  })
+
+  it('seção sem alvo na página: deixa o clique nativo, sem foco movido nem preventDefault', () => {
+    window.location.hash = ''
+    Element.prototype.scrollIntoView = () => {}
+    render(<IndiceDeSecoes secoes={[['ausente', 'Ausente', []]]} />)
+    const link = screen.getByRole('link', { name: 'Ausente' })
+    const antes = document.activeElement
+    const clique = new MouseEvent('click', { bubbles: true, cancelable: true })
+    link.dispatchEvent(clique)
+    expect(clique.defaultPrevented).toBe(false)
+    expect(document.activeElement).toBe(antes)
   })
 })

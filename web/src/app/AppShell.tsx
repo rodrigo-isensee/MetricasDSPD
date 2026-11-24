@@ -5,6 +5,7 @@ import { TituloErroContext } from '@/components/ui/TituloErro'
 import { useFonte } from '@/data'
 import { CalibracaoDasFontes } from '@/features/coleta/CalibracaoDasFontes'
 import { OrigemDosCartoes } from '@/features/coleta/OrigemDosCartoes'
+import { focarSecao } from '@/lib/focarSecao'
 import { useAlturaCss } from '@/lib/useAlturaCss'
 import { AvisoDadosFicticios } from './AvisoDadosFicticios'
 import { focarTituloDaRota } from './focoDeRota'
@@ -36,16 +37,7 @@ function useFocoDeRota() {
     if (!hash) return undefined
     const id = decodeURIComponent(hash.slice(1))
     let tentativas = 0
-    const buscar = () => {
-      const alvo = document.getElementById(id)
-      if (alvo) {
-        alvo.scrollIntoView({ block: 'start' })
-        const titulo = alvo.querySelector<HTMLElement>('[data-cartao-titulo]') ?? alvo
-        titulo.focus({ preventScroll: true })
-        return true
-      }
-      return false
-    }
+    const buscar = () => focarSecao(id)
     if (buscar()) return undefined
     const t = setInterval(() => {
       if (buscar() || ++tentativas > 40) clearInterval(t)
