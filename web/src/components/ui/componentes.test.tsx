@@ -616,6 +616,29 @@ describe('FaixaAtencao', () => {
     )
   })
 
+  it('K-533 F3 / P4: o link da faixa traz o nome antes do código, com nome do item ou do catálogo; sem nome conhecido, só o código', () => {
+    wrap(
+      <FaixaAtencao
+        titulo="Atenção"
+        itens={[
+          { id: 'o2', texto: 'Item O2', para: '#o2' },
+          { id: 'x', texto: 'Item X', para: '#x', codigo: 'T2', nome: 'Aderência ao prazo' },
+          { id: 'z', texto: 'Item Z', para: '#z', codigo: 'ZZ' },
+          { id: 'bloqueados', texto: 'Item B', para: '#b', codigo: 'BLOQUEADOS' },
+        ]}
+      />,
+    )
+    // O identificador interno não aparece como código (A3 da revisão de UX).
+    expect(screen.getByRole('link', { name: /Item B.*Ver Bloqueados agora$/ })).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /Item O2.*Ver Idade do trabalho em progresso \(O2\)/ }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /Item X.*Ver Aderência ao prazo \(T2\)/ }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Item Z.*Ver ZZ$/ })).toBeInTheDocument()
+  })
+
   it('caso misto com alertas: os alertas das demais métricas continuam aparecendo', () => {
     wrap(<FaixaAtencao titulo="Atenção" itens={itens} estado="parcial" />)
     expect(screen.getByRole('link', { name: /Item A/ })).toBeInTheDocument()
@@ -623,7 +646,9 @@ describe('FaixaAtencao', () => {
 
   it('lista os alertas com link interno ou de rota e o rótulo padrão; "Ver todos" expande e recolhe', async () => {
     wrap(<FaixaAtencao titulo="Atenção" vazio="Nada" itens={itens} maximo={2} />)
-    expect(screen.getByRole('link', { name: /Item A.*Ver O1/ })).toHaveAttribute('href', '#a')
+    expect(
+      screen.getByRole('link', { name: /Item A.*Ver Trabalho em progresso e limite \(O1\)/ }),
+    ).toHaveAttribute('href', '#a')
     expect(screen.getByRole('link', { name: /Item B.*Abrir B/ })).toHaveAttribute(
       'href',
       '/operacional#b',

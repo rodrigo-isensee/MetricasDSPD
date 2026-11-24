@@ -325,7 +325,10 @@ test.describe('Sustentação no Operacional: redirecionamentos, hash, preferênc
     ).not.toHaveCount(0)
     await page.goto('/preferencias')
     const grupos = page.locator('[data-testid^="grupo-"]')
-    await grupos.nth(1).getByRole('checkbox', { name: /^S5 / }).uncheck()
+    await grupos
+      .nth(1)
+      .getByRole('checkbox', { name: /Motivos da escalação \(S5\)/ })
+      .uncheck()
     await expect(page.getByText('Salvo neste navegador')).toBeVisible()
     const gravado = JSON.parse(
       (await page.evaluate((k) => localStorage.getItem(k), PREFS)) ?? 'null',

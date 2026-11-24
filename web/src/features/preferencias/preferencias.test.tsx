@@ -59,13 +59,17 @@ describe('perfil /preferencias', () => {
     const u = userEvent.setup()
     renderizarApp('/preferencias')
     const grupo = await screen.findByTestId('grupo-operacional')
-    await u.click(within(grupo).getByRole('checkbox', { name: /O9 Os três relógios/ }))
+    await u.click(
+      within(grupo).getByRole('checkbox', { name: /Os três relógios do pedido \(O9\)/ }),
+    )
     expect(await screen.findByText('Salvo neste navegador')).toBeInTheDocument()
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
       '11 de 12 do núcleo e 15 de 15 complementares visíveis',
     )
     expect(guardado().paineis.operacional?.ocultar).toEqual(['o9'])
-    await u.click(within(grupo).getByRole('checkbox', { name: /O9 Os três relógios/ }))
+    await u.click(
+      within(grupo).getByRole('checkbox', { name: /Os três relógios do pedido \(O9\)/ }),
+    )
     expect(guardado().paineis.operacional?.ocultar).toEqual([])
   })
 
@@ -92,7 +96,7 @@ describe('perfil /preferencias', () => {
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     expect(guardado().paineis).toEqual({})
     const desfazer = await screen.findByRole('button', {
-      name: 'Desfazer: voltar a ocultar O9, T5',
+      name: 'Desfazer: voltar a ocultar Os três relógios do pedido (O9), Demanda de falha (T5)',
     })
     await waitFor(() => expect(desfazer).toHaveFocus())
     await act(() => vi.advanceTimersByTimeAsync(60_000))
@@ -116,7 +120,7 @@ describe('perfil /preferencias', () => {
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await screen.findByRole('button', { name: /Desfazer/ })
-    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    await u.click(await screen.findByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ }))
     expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
   })
 
@@ -128,7 +132,7 @@ describe('perfil /preferencias', () => {
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     const dlg = await screen.findByRole('dialog', { name: 'Restaurar o padrão?' })
     expect(dlg).toHaveTextContent(
-      'As 2 métricas ocultas (O9, T5) voltam a aparecer em todos os painéis e a seção "Mais métricas deste painel" volta a abrir.',
+      'As 2 métricas ocultas (Os três relógios do pedido (O9), Demanda de falha (T5)) voltam a aparecer em todos os painéis e a seção "Mais métricas deste painel" volta a abrir.',
     )
     await u.click(within(dlg).getByRole('button', { name: 'Cancelar' }))
     expect(screen.getByTestId('contador-operacional')).toHaveTextContent(
@@ -148,7 +152,7 @@ describe('perfil /preferencias', () => {
     renderizarApp('/preferencias')
     await u.click(await screen.findByRole('button', { name: 'Restaurar padrão' }))
     expect(await screen.findByRole('dialog')).toHaveTextContent(
-      'A métrica oculta (O9) volta a aparecer',
+      'A métrica oculta (Os três relógios do pedido (O9)) volta a aparecer',
     )
   })
 
@@ -160,7 +164,7 @@ describe('perfil /preferencias', () => {
       salvar: () => Promise.reject(new Error('cota')),
     }
     renderizarApp('/preferencias', fonteDeTeste, f)
-    const caixa = await screen.findByRole('checkbox', { name: /O9 Os três relógios/ })
+    const caixa = await screen.findByRole('checkbox', { name: /Os três relógios do pedido \(O9\)/ })
     await u.click(caixa)
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Não foi possível salvar suas preferências. Tente de novo.',
@@ -176,7 +180,9 @@ describe('perfil /preferencias', () => {
       salvar: () => Promise.reject(new ErroVersaoMaisNova()),
     }
     renderizarApp('/preferencias', fonteDeTeste, f)
-    await u.click(await screen.findByRole('checkbox', { name: /O9 Os três relógios/ }))
+    await u.click(
+      await screen.findByRole('checkbox', { name: /Os três relógios do pedido \(O9\)/ }),
+    )
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Suas preferências foram salvas por uma versão mais nova do sistema e não serão alteradas aqui.',
     )
@@ -242,11 +248,11 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     expect(within(dlg).getByRole('link', { name: 'Preferências' })).toHaveAttribute(
       'data-link-em-frase',
     )
-    await u.click(within(dlg).getByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    await u.click(within(dlg).getByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ }))
     expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
       'Métricas: 11 de 12 (+15 complementares)',
     )
-    await u.click(within(dlg).getByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    await u.click(within(dlg).getByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ }))
     expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
       'Métricas: 12 de 12 (+15 complementares)',
     )
@@ -263,7 +269,7 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     await u.click(
       await screen.findByRole('button', { name: 'Métricas: 12 de 12 (+15 complementares)' }),
     )
-    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    await u.click(await screen.findByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ }))
     expect(window.localStorage.getItem(CHAVE_PREFERENCIAS)).toBeNull()
   })
 
@@ -277,12 +283,16 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     const dlg = await screen.findByRole('dialog')
     await u.click(within(dlg).getByRole('button', { name: 'Mostrar todas' }))
     const conf = await screen.findByRole('dialog', { name: 'Mostrar todas as métricas?' })
-    expect(conf).toHaveTextContent('A métrica oculta (O9) passa a aparecer nesta visita.')
+    expect(conf).toHaveTextContent(
+      'A métrica oculta (Os três relógios do pedido (O9)) passa a aparecer nesta visita.',
+    )
     await u.click(within(conf).getByRole('button', { name: 'Mostrar' }))
     expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
       'Métricas: 12 de 12 (+15 complementares)',
     )
-    const desfazer = within(dlg).getByRole('button', { name: 'Desfazer: voltar a ocultar O9' })
+    const desfazer = within(dlg).getByRole('button', {
+      name: 'Desfazer: voltar a ocultar Os três relógios do pedido (O9)',
+    })
     await waitFor(() => expect(desfazer).toHaveFocus())
     await u.click(desfazer)
     expect(screen.getByTestId('botao-metricas')).toHaveTextContent(
@@ -308,9 +318,11 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     expect(marcador).toHaveTextContent(/\(O3\) · oculta/)
     expect(within(marcador).getByRole('button', { name: /Mostrar O3/ })).toHaveFocus()
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'O3 oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
+      'Tempo de ciclo (O3) oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
     )
-    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
+    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent(
+      '1 métrica oculta: Tempo de ciclo (O3)',
+    )
     expect(
       screen.getByRole('button', { name: 'Métricas: 11 de 12 (+15 complementares)' }),
     ).toBeInTheDocument()
@@ -340,7 +352,9 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     await screen.findByTestId('metrica-O3')
     await u.click(screen.getByRole('button', { name: 'Ocultar esta métrica O3' }))
     await u.click(
-      within(screen.getByTestId('marcador-oculta-O3')).getByRole('button', { name: /Mostrar O3/ }),
+      within(screen.getByTestId('marcador-oculta-O3')).getByRole('button', {
+        name: /Mostrar O3/,
+      }),
     )
     const cartao = await screen.findByTestId('metrica-O3')
     expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus()
@@ -363,7 +377,7 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     expect(screen.queryByTestId('aviso-desfazer')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Desfazer' })).not.toBeInTheDocument()
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'O3 oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
+      'Tempo de ciclo (O3) oculta. 11 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar no lugar do cartão para voltar.',
     )
     const marcador = screen.getByTestId('marcador-oculta-O3')
     const mostrar = within(marcador).getByRole('button', { name: /Mostrar O3/ })
@@ -416,7 +430,7 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
       }),
     ).toHaveFocus()
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'PV1 oculta. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
+      'Percepção de valor do serviço (PV1) oculta. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
     )
   })
 
@@ -437,10 +451,14 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     guardar({ operacional: ['o9', 'o3'] })
     renderizarApp('/operacional?cadencia=semanal')
     const faixa = await screen.findByTestId('faixa-ocultas')
-    expect(faixa).toHaveTextContent('2 métricas ocultas: O3, O9')
+    expect(faixa).toHaveTextContent(
+      '2 métricas ocultas: Tempo de ciclo (O3), Os três relógios do pedido (O9)',
+    )
     await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
     const conf = await screen.findByRole('dialog', { name: 'Mostrar todas as métricas?' })
-    expect(conf).toHaveTextContent('As 2 métricas ocultas (O3, O9) passam a aparecer nesta visita.')
+    expect(conf).toHaveTextContent(
+      'As 2 métricas ocultas (Tempo de ciclo (O3), Os três relógios do pedido (O9)) passam a aparecer nesta visita.',
+    )
     expect(conf).toHaveTextContent('Seu padrão salvo não muda')
     // Cancelar não muda nada.
     await u.click(within(conf).getByRole('button', { name: 'Cancelar' }))
@@ -485,7 +503,7 @@ describe('painel: o que nunca é recortado', () => {
     const botao = within(faixa).getAllByRole('button', { name: /^Mostrar .+ nesta visita$/ })[0]
     expect(botao).toBeDefined()
     const rotulo = (botao as HTMLElement).textContent
-    const codigo = /Mostrar (\S+) nesta visita/.exec(rotulo)?.[1] ?? ''
+    const codigo = /Mostrar .+ \((\S+)\) nesta visita/.exec(rotulo)?.[1] ?? ''
     await u.click(botao as HTMLElement)
     expect(await screen.findByTestId(`metrica-${codigo}`)).toBeInTheDocument()
   })
@@ -511,9 +529,11 @@ describe('painel: o que nunca é recortado', () => {
     const url = destinoDoCartao(alvo as CartaoCatalogo).split('#')[0] as string
     const primeira = renderizarApp(url)
     const avisos = await screen.findByTestId('avisos-criterio-ocultas')
-    expect(avisos).toHaveTextContent(`Critério alterado em ${alvo?.codigo} (oculta) em`)
+    expect(avisos).toHaveTextContent(
+      `Critério alterado em ${alvo?.rotulo} (${alvo?.codigo}) (oculta) em`,
+    )
     const botao = within(avisos).getAllByRole('button', {
-      name: `Mostrar ${alvo?.codigo} nesta visita`,
+      name: `Mostrar ${alvo?.rotulo} (${alvo?.codigo}) nesta visita`,
     })[0] as HTMLElement
     expect(botao).toHaveClass(
       '[@media(any-pointer:coarse)]:min-h-11',
@@ -704,7 +724,7 @@ describe('K-074 F5 / U4: "Mostrar todas" com Desfazer sem prazo', () => {
     await u.click(within(faixa).getByRole('button', { name: 'Mostrar todas' }))
     await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
     const desfazer = await screen.findByRole('button', {
-      name: 'Desfazer: voltar a ocultar O3, O9',
+      name: 'Desfazer: voltar a ocultar Tempo de ciclo (O3), Os três relógios do pedido (O9)',
     })
     await waitFor(() => expect(desfazer).toHaveFocus())
     await act(() => vi.advanceTimersByTimeAsync(60_000))
@@ -748,7 +768,11 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     await waitFor(() =>
       expect(screen.getByRole('button', { name: 'Restaurar padrão' })).toHaveFocus(),
     )
-    expect(screen.getByText('Voltaram a ficar ocultas: O9, T5.')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Voltaram a ficar ocultas: Os três relógios do pedido (O9), Demanda de falha (T5).',
+      ),
+    ).toBeInTheDocument()
   })
 
   it('"Restaurar padrão": o novo Restaurar anuncia que o Desfazer segue na tela e o sumiço por edição é anunciado', async () => {
@@ -759,7 +783,9 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
     await u.click(await screen.findByRole('button', { name: /Desfazer/ }))
-    expect(screen.getByText('Voltaram a ficar ocultas: O9.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Voltaram a ficar ocultas: Os três relógios do pedido (O9).'),
+    ).toBeInTheDocument()
     // O Desfazer voltou o O9 a oculto; restaurar de novo troca o anúncio velho pelo do novo Restaurar.
     await u.click(screen.getByRole('button', { name: 'Restaurar padrão' }))
     await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
@@ -767,9 +793,11 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     expect(
       screen.getByText('Padrão restaurado. O botão Desfazer segue nesta tela.'),
     ).toBeInTheDocument()
-    expect(screen.queryByText('Voltaram a ficar ocultas: O9.')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('Voltaram a ficar ocultas: Os três relógios do pedido (O9).'),
+    ).not.toBeInTheDocument()
     // Edição solta o Desfazer: o sumiço é anunciado.
-    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    await u.click(await screen.findByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ }))
     expect(screen.queryByRole('button', { name: /Desfazer/ })).not.toBeInTheDocument()
     expect(
       screen.getByText('O botão Desfazer saiu porque você mudou suas preferências.'),
@@ -781,7 +809,7 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     renderizarApp('/preferencias')
     await screen.findByTestId('grupo-operacional')
     expect(screen.queryByText(/O botão Desfazer saiu/)).not.toBeInTheDocument()
-    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    await u.click(await screen.findByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ }))
     expect(screen.queryByText(/O botão Desfazer saiu/)).not.toBeInTheDocument()
   })
 
@@ -802,7 +830,7 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
     await u.click(await screen.findByRole('button', { name: /Desfazer/ }))
     const anuncio = screen.getByTestId('anuncio-preferencias')
-    expect(anuncio).toHaveTextContent('Voltaram a ficar ocultas: O9.')
+    expect(anuncio).toHaveTextContent('Voltaram a ficar ocultas: Os três relógios do pedido (O9).')
     await waitFor(() =>
       expect(
         within(screen.getByTestId('faixa-ocultas')).getByRole('button', { name: 'Mostrar todas' }),
@@ -827,7 +855,7 @@ describe('K-074 F5 (volta): texto, foco e anúncio do Desfazer', () => {
     await u.click(await screen.findByRole('button', { name: 'Mostrar' }))
     await screen.findByRole('button', { name: /Desfazer/ })
     await u.click(screen.getByRole('button', { name: /^Métricas: 12 de 12/ }))
-    await u.click(await screen.findByRole('checkbox', { name: /O3 Tempo de ciclo/ }))
+    await u.click(await screen.findByRole('checkbox', { name: /Tempo de ciclo \(O3\)/ }))
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
       'O botão Desfazer saiu porque o recorte mudou.',
     )
@@ -840,7 +868,9 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     guardar({ operacional: ['o3'] })
     renderizarApp('/operacional?cadencia=semanal')
     expect(await screen.findByTestId('marcador-oculta-O3')).toBeInTheDocument()
-    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent('1 métrica oculta: O3')
+    expect(screen.getByTestId('faixa-ocultas')).toHaveTextContent(
+      '1 métrica oculta: Tempo de ciclo (O3)',
+    )
   })
 
   it('esconder: a pessoa escolhe em Preferências, grava e os marcadores somem; a faixa segue contando', async () => {
@@ -944,11 +974,11 @@ describe('K-445 marcadores de métricas ocultas (U2)', () => {
     expect(faixa).toHaveTextContent('Os marcadores estão escondidos nas Preferências.')
   })
 
-  it('A4 da UX (contraprova): com marcadores mostrados a faixa segue só com os códigos', async () => {
+  it('K-533 F3 / P4: com marcadores mostrados a faixa também traz o nome antes do código', async () => {
     guardar({ operacional: ['o3'] })
     renderizarApp('/operacional?cadencia=semanal')
     const faixa = await screen.findByTestId('faixa-ocultas')
-    expect(faixa).toHaveTextContent('1 métrica oculta: O3')
+    expect(faixa).toHaveTextContent('1 métrica oculta: Tempo de ciclo (O3)')
     expect(faixa).not.toHaveTextContent('escondidos')
   })
 
@@ -987,7 +1017,7 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
     const botao = within(await screen.findByTestId('secao-oculta')).getByRole('button')
     const anuncio = screen.getByTestId('anuncio-preferencias')
     expect(anuncio).toHaveTextContent(
-      'O7 oculta. 10 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
+      'Entrada × saída por tipo (O7) oculta. 10 de 12 métricas visíveis. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
     )
     expect(anuncio).not.toHaveTextContent('Mostrar no lugar do cartão')
     expect(anuncio).toHaveTextContent(`Use ${botao.textContent} para voltar.`)
@@ -1053,7 +1083,7 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
     renderizarApp('/operacional?cadencia=semanal')
     const avisos = await screen.findByTestId('avisos-criterio-ocultas')
     const botao = within(avisos).getAllByRole('button', { name: /^Mostrar .+ nesta visita$/ })[0]
-    const codigo = /Mostrar (\S+) nesta visita/.exec(botao?.textContent ?? '')?.[1] ?? ''
+    const codigo = /Mostrar .+ \((\S+)\) nesta visita/.exec(botao?.textContent ?? '')?.[1] ?? ''
     await u.click(botao as HTMLElement)
     const cartao = await screen.findByTestId(`metrica-${codigo}`)
     await waitFor(() => expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus())
@@ -1073,9 +1103,11 @@ describe('K-516 recomendados do K-514 (UX A1 a A4, QA A1)', () => {
     )
     const botao = within(faixa).getAllByRole('button', { name: /^Mostrar .+ nesta visita$/ })[0]
     expect(botao).toHaveClass(...coarse, 'alvo')
-    const codigo = /Mostrar (\S+) nesta visita/.exec(botao?.textContent ?? '')?.[1] ?? ''
+    const codigo = /Mostrar .+ \((\S+)\) nesta visita/.exec(botao?.textContent ?? '')?.[1] ?? ''
     await u.click(botao as HTMLElement)
-    const ver = await within(faixa).findByRole('link', { name: new RegExp(`Ver ${codigo}$`) })
+    const ver = await within(faixa).findByRole('link', {
+      name: new RegExp(`Ver .+ \\(${codigo}\\)$`),
+    })
     await waitFor(() => expect(ver).toHaveFocus())
     // O cartão voltou, mas o foco não saltou para o título dele.
     expect(
@@ -1088,9 +1120,15 @@ describe('K-516 recomendados do K-514 (UX A1 a A4, QA A1)', () => {
     guardar({ operacional: ['o9'] })
     renderizarApp('/operacional?cadencia=semanal')
     await u.click(await screen.findByRole('button', { name: 'Ocultar esta métrica O3' }))
-    expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent('O3 oculta.')
+    expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
+      'Tempo de ciclo (O3) oculta.',
+    )
     const avisos = await screen.findByTestId('avisos-criterio-ocultas')
-    await u.click(within(avisos).getByRole('button', { name: 'Mostrar O9 nesta visita' }))
+    await u.click(
+      within(avisos).getByRole('button', {
+        name: 'Mostrar Os três relógios do pedido (O9) nesta visita',
+      }),
+    )
     await screen.findByTestId('metrica-O9')
     expect(screen.getByTestId('anuncio-preferencias')).toBeEmptyDOMElement()
   })

@@ -3,6 +3,8 @@ import { Link } from 'react-router'
 import { useCalibracaoPronta, useEmCalibracao } from './Calibracao'
 import { Icone } from './Icone'
 import { TermoDica } from './TermoDica'
+import { CATALOGO } from '@/content/catalogo-metricas'
+import { nomeComCodigo } from '@/content/termos'
 import { usePreferenciasPainel } from './PreferenciasPainel'
 
 export interface ItemAtencao {
@@ -10,13 +12,21 @@ export interface ItemAtencao {
   texto: string
   /** Âncora do cartão na mesma página (`#o2`) ou rota (`/operacional#o2`). */
   para: string
-  /** Código do cartão para o rótulo do link ("Ver O2"); padrão: o `id` em maiúsculas. */
+  /** Código do cartão para o rótulo do link ("Ver Idade do trabalho em progresso (O2)"); padrão: o `id` em maiúsculas. */
   codigo?: string
+  /** Nome da métrica, antes do código; padrão: o nome do catálogo para o código (K-533). */
+  nome?: string
   rotuloLink?: string
-  /** Texto do botão "mostrar nesta visita" da métrica oculta; padrão: "Mostrar {código} nesta visita". */
+  /** Texto do botão "mostrar nesta visita" da métrica oculta; padrão: "Mostrar {nome} ({código}) nesta visita". */
   rotuloMostrar?: string
   /** Id do termo em `content/termos.ts` citado na frase: dica ao lado, fora do link (CA-11). */
   termo?: string
+}
+
+/** Nome e código do item para os rótulos: o nome vem antes do código (K-533). */
+function nomeDoItem(i: ItemAtencao): string {
+  const codigo = i.codigo ?? i.id.toUpperCase()
+  return nomeComCodigo(i.nome ?? CATALOGO.find((e) => e.id === codigo)?.nome, codigo)
 }
 
 /** Títulos da faixa por painel (spec 7.3): Visão geral e Operacional "hoje", Tático e Sustentação "na semana", Estratégico "agora". */
@@ -188,7 +198,7 @@ export function FaixaAtencao({
           {lista.map((i) => {
             // Alerta de métrica oculta continua aqui (nunca é filtrado), com selo e volta pontual (CA-8).
             if (prefs?.estaOculto(i.id)) {
-              const cod = i.codigo ?? i.id.toUpperCase()
+              const nomeCod = nomeDoItem(i)
               return (
                 <li key={i.id}>
                   <span
@@ -206,7 +216,7 @@ export function FaixaAtencao({
                       onClick={() => prefs.mostrar(i.id, 'faixa')}
                       className="alvo rounded text-acento underline [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
                     >
-                      {i.rotuloMostrar ?? `Mostrar ${cod} nesta visita`}
+                      {i.rotuloMostrar ?? `Mostrar ${nomeCod} nesta visita`}
                     </button>
                   </span>
                 </li>
@@ -218,7 +228,7 @@ export function FaixaAtencao({
                 <Icone nome="alerta" className="size-4 text-alerta" />
                 <span className="min-w-0">{i.texto}</span>
                 <span className="text-acento underline">
-                  {i.rotuloLink ?? `Ver ${i.codigo ?? i.id.toUpperCase()}`}
+                  {i.rotuloLink ?? `Ver ${nomeDoItem(i)}`}
                 </span>
               </>
             )

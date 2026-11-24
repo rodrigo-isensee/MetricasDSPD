@@ -6,6 +6,7 @@ import {
   cartoesDoPainel,
   type PainelComCartoes,
 } from '@metricas-dspd/contratos'
+import { nomeComCodigo } from '@/content/termos'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
 import { usePreferencias } from './ProvedorPreferencias'
@@ -65,7 +66,7 @@ function GrupoPainel({ painel }: { painel: PainelComCartoes }) {
                         }
                       />
                       <span>
-                        <strong>{c.codigo}</strong> {c.rotulo}
+                        <strong>{c.rotulo}</strong> ({c.codigo})
                       </span>
                     </label>
                   </li>
@@ -192,7 +193,7 @@ export default function PreferenciasPage() {
   const codigosOcultos = PAINEIS_COM_CARTOES.flatMap((p) =>
     cartoesDoPainel(p)
       .filter((c) => prefs.ocultosSalvos(p).includes(c.id))
-      .map((c) => c.codigo),
+      .map((c) => nomeComCodigo(c.rotulo, c.codigo)),
   )
   const gatilho = useRef<HTMLButtonElement>(null)
   const focarGatilho = useRef(false)

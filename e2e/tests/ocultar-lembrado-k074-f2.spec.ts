@@ -74,7 +74,9 @@ test.describe('F2 padrão da pessoa: sem perda e sem promoção', () => {
   }) => {
     await guardar(page, ['o5'])
     await page.goto('/operacional?cadencia=semanal')
-    await expect(page.getByTestId('faixa-ocultas')).toContainText('1 métrica oculta: O5')
+    await expect(page.getByTestId('faixa-ocultas')).toContainText(
+      '1 métrica oculta: Eficiência de fluxo (O5)',
+    )
     // F5: "Mostrar todas" pede confirmação que nomeia o que muda; a faixa só some depois do "Mostrar".
     await page.getByRole('button', { name: 'Mostrar todas' }).click()
     await page
@@ -85,7 +87,9 @@ test.describe('F2 padrão da pessoa: sem perda e sem promoção', () => {
     await page.getByRole('button', { name: 'Ocultar esta métrica O3' }).click()
     expect(await padrao(page)).toEqual(['o5', 'o3'])
     await page.reload()
-    await expect(page.getByTestId('faixa-ocultas')).toContainText('2 métricas ocultas: O3, O5')
+    await expect(page.getByTestId('faixa-ocultas')).toContainText(
+      '2 métricas ocultas: Tempo de ciclo (O3), Eficiência de fluxo (O5)',
+    )
     await expect(page.getByTestId('metrica-O3')).toHaveCount(0)
   })
 

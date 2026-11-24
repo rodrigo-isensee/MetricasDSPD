@@ -548,7 +548,7 @@ describe('painel Sustentação com a PV1', () => {
     expect(within(leia).queryByRole('link', { name: /PV1/ })).toBeNull()
     expect(
       screen.getByText(
-        'PV1 oculta. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
+        'Percepção de valor do serviço (PV1) oculta. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
       ),
     ).toBeInTheDocument()
     await u.click(screen.getByRole('button', { name: 'Mostrar métricas da seção' }))
@@ -565,7 +565,9 @@ describe('painel Sustentação com a PV1', () => {
     const antes = botao.textContent
     await u.click(botao)
     const pop = await screen.findByTestId('popover-metricas')
-    const caixa = within(pop).getByRole('checkbox', { name: /PV1 Percepção de valor do serviço/ })
+    const caixa = within(pop).getByRole('checkbox', {
+      name: /Percepção de valor do serviço \(PV1\)/,
+    })
     expect(caixa).toBeChecked()
     expect(within(pop).getByText('Percepção de valor')).toBeVisible()
     await u.click(caixa)
@@ -585,7 +587,9 @@ describe('Preferências com a PV1', () => {
     const u = userEvent.setup()
     renderizarApp('/preferencias')
     const grupo = await screen.findByTestId('grupo-sustentacao')
-    const caixa = within(grupo).getByRole('checkbox', { name: /PV1 Percepção de valor do serviço/ })
+    const caixa = within(grupo).getByRole('checkbox', {
+      name: /Percepção de valor do serviço \(PV1\)/,
+    })
     expect(
       within(grupo).getByRole('group', { name: 'Percepção de valor (pesquisa)' }),
     ).toBeVisible()

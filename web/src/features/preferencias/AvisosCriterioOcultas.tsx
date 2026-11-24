@@ -1,6 +1,7 @@
 import { fmtData } from '@/lib/formatar'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
+import { nomeComCodigo } from '@/content/termos'
 import { useCriterios } from '@/data'
 import type { PreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
@@ -23,13 +24,14 @@ export function AvisosCriterioOcultas({ p }: { p: PreferenciasPainel }) {
           >
             <Icone nome="alerta" className="size-4 text-atencao" />
             <span>
-              Critério alterado em {c.codigo} (oculta) em {fmtData(v.data)}.
+              Critério alterado em {nomeComCodigo(c.rotulo, c.codigo)} (oculta) em {fmtData(v.data)}
+              .
             </span>
             <Botao
               className="[@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
               onClick={() => p.mostrar(c.id)}
             >
-              Mostrar {c.codigo} nesta visita
+              Mostrar {nomeComCodigo(c.rotulo, c.codigo)} nesta visita
             </Botao>
           </div>
         </li>

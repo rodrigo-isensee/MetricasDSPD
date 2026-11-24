@@ -39,7 +39,7 @@ export function textoAlerta(a: Alerta): string {
     case 'O2_ACIMA_P95':
       return `${kde(a.valor, a.de)} itens acima do P95 de idade`
     case 'O1_WIP_ACIMA_LIMITE':
-      return `WIP dentro do limite em ${kde(a.valor, a.de)} dias úteis (meta: 90% dos dias)`
+      return `Trabalho em progresso dentro do limite em só ${kde(a.valor, a.de)} dias úteis (meta: 90% dos dias úteis)`
     case 'O12_VENCIDOS_INTERNOS':
       return `${fmtInteiro(a.valor)} itens vencidos por causa interna`
     case 'O10_BACKLOG_180':
@@ -83,7 +83,7 @@ export function textoIndicador(i: Indicador): string {
     case 'O2':
       return `${kde(v, i.de)} acima do P95 de idade (O2)`
     case 'O1':
-      return `WIP dentro do limite em ${fmtPct(v, 0)} dos dias (O1)`
+      return `Trabalho em progresso dentro do limite em ${fmtPct(v, 0)} dos dias úteis (O1)`
     case 'BLOQUEADOS':
       return `${fmtInteiro(v)} bloqueados agora`
     case 'T2':

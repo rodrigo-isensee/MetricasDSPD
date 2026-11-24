@@ -44,7 +44,7 @@ function GrupoCaixas({
                 onChange={(e) => p.alternar(c.id, e.target.checked)}
               />
               <span>
-                <strong>{c.codigo}</strong> {c.rotulo}
+                <strong>{c.rotulo}</strong> ({c.codigo})
               </span>
             </label>
           </li>

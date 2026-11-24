@@ -390,7 +390,7 @@ describe('ProvedorPreferencias e ProvedorPainelPreferencias', () => {
     await u.click(screen.getByRole('button', { name: 'desfazer-mostrar-todas' }))
     expect(screen.getByTestId('oculto-o3')).toHaveTextContent('true')
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
-      'Voltaram a ficar ocultas: O3.',
+      'Voltaram a ficar ocultas: Tempo de ciclo (O3).',
     )
   })
 
