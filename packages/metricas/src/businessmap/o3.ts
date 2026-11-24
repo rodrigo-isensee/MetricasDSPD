@@ -2,6 +2,7 @@ import type { ResultadoO3 } from '@metricas-dspd/contratos'
 import { TIPOS_CARD, type Intervalo, type Janela, type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, isoDeDia } from '../core/calendario'
+import { faixasDiasCiclo } from '../core/histograma'
 import { percentisDe, publicavel, resumoComMedia } from '../core/estatistica'
 import { JANELA_POR_GRANULARIDADE, janelaDeslocada, janelaMovelDia } from '../core/janela'
 import { semanasEntre } from '../core/series'
@@ -106,6 +107,13 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
       total += naJanela.length
       const atual = estatistica.status === 'ok' ? estatistica.valor.p85 : null
       const ant = p85NaJanela(es, anterior).p85
+      const faixas = faixasDiasCiclo(
+        amostraBM(
+          'story',
+          naJanela.map((e) => e.ciclo),
+          janela,
+        ),
+      )
       const ok = atual !== null && ant !== null
       return {
         tipo,
@@ -120,6 +128,7 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
           })),
           (x) => [x.cardId],
         ),
+        ...(faixas === null ? {} : { faixasDias: faixas }),
         serieP85: semanas.map((s) => {
           const r = p85NaJanela(es, janelaMovelDia(s.fimDia, espec))
           return { semana: s.chave, n: r.n, p85: r.p85 === null ? null : r2(r.p85) }

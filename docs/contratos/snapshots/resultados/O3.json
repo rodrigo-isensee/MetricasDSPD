@@ -360,6 +360,36 @@
               "additionalProperties": false
             }
           },
+          "faixasDias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rotulo": {
+                  "type": "string"
+                },
+                "de": {
+                  "type": "number"
+                },
+                "ate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "contagem": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "rotulo",
+                "de",
+                "ate",
+                "contagem"
+              ],
+              "additionalProperties": false
+            }
+          },
           "serieP85": {
             "type": "array",
             "items": {
