@@ -160,6 +160,13 @@ export const resultadoO2 = z.object({
 })
 
 const serieP85 = z.array(z.object({ semana: iso, n: z.number(), p85: z.number().nullable() }))
+/** Faixa de dias úteis do O3 (inclusiva nas duas pontas; `ate` null = aberta, "24+"). */
+export const faixaDiasSchema = z.object({
+  rotulo: z.string(),
+  de: z.number(),
+  ate: z.number().nullable(),
+  contagem: z.number(),
+})
 export const resultadoO3 = z.object({
   ...comum,
   janelaPercentis: janelaSchema,
@@ -178,6 +185,8 @@ export const resultadoO3 = z.object({
           cicloDiasUteis: z.number(),
         }),
       ),
+      /** K-594: itens prontos por faixa de dias úteis, só do tipo. Ausente abaixo de 20 itens. Não altera percentil, n nem série. */
+      faixasDias: z.array(faixaDiasSchema).optional(),
       serieP85,
       variacaoP85: z.object({
         status: z.enum(['ok', 'indisponivel']),

@@ -1,6 +1,7 @@
-import type { FaixaHistograma } from '@metricas-dspd/contratos'
+import type { FaixaDias, FaixaHistograma } from '@metricas-dspd/contratos'
 import type { Amostra } from './amostra'
 import { publicavel } from './estatistica'
+import { percentil } from './percentil'
 
 export interface DefFaixa {
   min: number
@@ -134,4 +135,33 @@ export function histogramaEmpilhado(
       empilhado,
     }
   })
+}
+
+/** Larguras candidatas (dias úteis) das faixas do O3; a menor que deixa o P85 numa faixa fechada vence. */
+const LARGURAS_CICLO = [3, 5, 10, 20, 50] as const
+/** Largura final, usada quando nenhuma das candidatas deixa o P85 numa faixa fechada. */
+const LARGURA_CICLO_MAXIMA = 100
+/** Faixas fechadas do O3 antes da aberta: no máximo 8 + 1 = 9 barras (teto 10). */
+const FECHADAS_CICLO = 8
+
+/**
+ * Faixas de dias úteis do tempo de ciclo (O3) de UMA classe (tipo): largura fixa, 8 faixas fechadas e a última
+ * aberta ("24+" com largura 3). Só conta; nenhum percentil muda. Null abaixo de 20 itens (mesma regra do histograma).
+ * A largura sai do P85 da própria amostra, para que o "prazo seguro" caia numa faixa fechada quando couber.
+ */
+export function faixasDiasCiclo(a: Amostra): FaixaDias[] | null {
+  if (!publicavel(a.valores.length)) return null
+  const p85 = percentil(a.valores, 0.85)
+  const largura = LARGURAS_CICLO.find((w) => p85 < FECHADAS_CICLO * w) ?? LARGURA_CICLO_MAXIMA
+  const defs: DefFaixa[] = []
+  for (let i = 0; i < FECHADAS_CICLO; i++)
+    defs.push({ min: i * largura, max: (i + 1) * largura - 1 })
+  defs.push({ min: FECHADAS_CICLO * largura, max: null })
+  return contarFaixas(a.valores, defs).map((f) => ({
+    // largura mínima 3 (LARGURAS_CICLO): faixa fechada nunca tem min === max
+    rotulo: f.max === null ? `${f.min}+` : `${f.min}-${f.max}`,
+    de: f.min,
+    ate: f.max,
+    contagem: f.contagem,
+  }))
 }

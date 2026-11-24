@@ -25,6 +25,7 @@ export type ResultadoO1 = z.infer<typeof s.resultadoO1>
 export type ResultadoBloqueados = z.infer<typeof s.resultadoBloqueados>
 export type ResultadoO2 = z.infer<typeof s.resultadoO2>
 export type ResultadoO3 = z.infer<typeof s.resultadoO3>
+export type FaixaDias = z.infer<typeof s.faixaDiasSchema>
 export type ResultadoO4 = z.infer<typeof s.resultadoO4>
 export type ResultadoO7 = z.infer<typeof s.resultadoO7>
 export type ResultadoO9 = z.infer<typeof s.resultadoO9>
