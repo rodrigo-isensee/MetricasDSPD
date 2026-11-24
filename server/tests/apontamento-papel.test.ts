@@ -58,7 +58,7 @@ describe('papel dspd_api_apontamento (R4-5)', () => {
     for (const g of selects) expect(g, g).toMatch(/^GRANT SELECT \([a-z_, ]+\) ON \w+\.\w+ TO dspd_api_apontamento$/);
     expect(selects.map((g) => /ON \w+\.(\w+) TO/.exec(g)![1]).sort()).toEqual([
       'apt_pessoa_time', 'ctl_apontamento_cobertura', 'ctl_coleta', 'dim_card', 'dim_card_raiz', 'dim_responsavel', 'fato_apontamento', 'ref_apontamento_regra_tipo', 'ref_apontamento_subgrupo',
-      'ref_apontamento_termo', 'ref_calendario', 'ref_calendario_aplicacao', 'ref_dominio', 'ref_feriado', 'ref_versao_criterio',
+      'ref_apontamento_termo', 'ref_calendario', 'ref_calendario_aplicacao', 'ref_dominio', 'ref_feriado', 'ref_pessoa_setor', 'ref_versao_criterio',
       'ref_versao_criterio_metrica',
     ]);
     expect(doPapel.join('\n')).not.toMatch(/INSERT|UPDATE|DELETE|TRUNCATE|stg_|evt_|cfg_|dspd_ac\./);
@@ -73,7 +73,7 @@ describe('papel dspd_api_apontamento (R4-5)', () => {
       const tabela = /ON \w+\.(\w+) TO/.exec(g)![1]!;
       return /\(([^)]+)\)/.exec(g)![1]!.split(', ').map((c) => `${tabela}.${c}`).filter((id) => COLUNAS_PESSOA.some((p) => p.endsWith(`.${id}`)));
     });
-    expect(pessoa.sort()).toEqual(['apt_pessoa_time.pessoa_ref', 'dim_responsavel.pessoa_ref', 'dim_responsavel.responsavel_nome', 'fato_apontamento.pessoa_ref']);
+    expect(pessoa.sort()).toEqual(['apt_pessoa_time.pessoa_ref', 'dim_responsavel.pessoa_ref', 'dim_responsavel.responsavel_nome', 'fato_apontamento.pessoa_ref', 'ref_pessoa_setor.pessoa_ref']);
   });
   it('toda coluna concedida existe no catálogo das migrações (nome errado não pode ser descartado em silêncio)', () => {
     const cat = catalogo();
@@ -102,6 +102,6 @@ describe('papel dspd_api_apontamento (R4-5)', () => {
   });
   it('o dspd_api continua sem nenhuma tabela da aba nem coluna de pessoa (K-085 inalterado)', () => {
     const api = grants.filter((g) => g.endsWith(' TO dspd_api'));
-    expect(api.join('\n')).not.toMatch(/fato_apontamento|dim_card_raiz|dim_responsavel|ref_apontamento|cfg_pessoa|stg_apontamento|evt_apontamento|pessoa_ref|responsavel_nome/);
+    expect(api.join('\n')).not.toMatch(/fato_apontamento|dim_card_raiz|dim_responsavel|ref_apontamento|ref_pessoa_setor|cfg_pessoa|stg_apontamento|evt_apontamento|pessoa_ref|responsavel_nome/);
   });
 });

@@ -46,6 +46,8 @@ const CLASSIFICACAO_API: Record<string, Classe> = {
   'dspd_bm.ref_apontamento_subgrupo': 'fora da API',
   'dspd_bm.ref_apontamento_termo': 'fora da API',
   'dspd_bm.ref_apontamento_regra_tipo': 'fora da API',
+  // Pedido 113 (K-600 L2, M2.1): setor da pessoa pela lista do RH; dado pessoal, nenhum privilégio ao dspd_api.
+  'dspd_bm.ref_pessoa_setor': 'fora da API',
   // Por coluna (ADR 0020, M-4): a API lê tem_entrega e faixa_concentracao, nunca a contagem `entregas`.
   'dspd_bm.agg_conhecimento_sistema': 'por coluna',
 };

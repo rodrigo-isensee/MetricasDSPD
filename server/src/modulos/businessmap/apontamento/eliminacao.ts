@@ -8,7 +8,7 @@ import { hmacUsuario, SAL_MINIMO_BYTES } from './supressao.js';
 
 // Pedido 059 (K-193), A4 (CA-AP-10), ADR 0020 revisão 4 R4-6: eliminação a pedido do titular. Procedimento do `dspd_migrador` (dono; o
 // `dspd_coletor` segue sem DELETE e sem UPDATE de pessoa), manual e numa transação: (1) grava o HMAC do `user_id` na lista de supressão,
-// (2) apaga a linha de `dim_responsavel` (o nome e o `user_id`), (3) anula `pessoa_ref` nas linhas de `fato_apontamento`. As horas ficam como
+// (2) apaga as linhas da pessoa em `ref_pessoa_setor` (113, K-600 L2) e depois a de `dim_responsavel` (o nome e o `user_id`), (3) anula `pessoa_ref` nas linhas de `fato_apontamento`. As horas ficam como
 // agregado do time (nenhuma linha do fato é apagada nem tem valor de hora alterado). A coleta seguinte não recria a pessoa: a supressão é
 // consultada antes de `/users`, no worklog e na coleta de cards (`resolverResponsaveis`, A1 da segurança da coleta). Roda sob a trava da fonte do BusinessMap, para não correr junto com uma coleta. Não há prazo nem expurgo
 // automático aqui (o prazo é do DPO, decisão do dono). O `user_id` só existe em memória e na entrada padrão (`--usuario=-`, A2 da segurança da coleta; o argumento só para teste); a saída traz só contagens.
@@ -86,6 +86,8 @@ export async function eliminarPessoa(d: DepsEliminacao, args: ArgsEliminacao): P
       `INSERT INTO ${S.bm}.cfg_pessoa_eliminada (hash_usuario, eliminada_em) VALUES (decode($1, 'hex'), $2::date) ON CONFLICT ON CONSTRAINT cfg_pessoa_eliminada_pkey DO NOTHING`,
       [hash, diaCivil(d.agora())]);
     if (ref !== null) {
+      // Pedido 113 (K-600 L2, M2.4): o setor da pessoa cai antes da linha de `dim_responsavel`; a FK `ON DELETE RESTRICT` recusa a ordem inversa. Única remoção permitida do gatilho da tabela (dono = migrador).
+      await db.query(`DELETE FROM ${S.bm}.ref_pessoa_setor WHERE pessoa_ref = $1`, [ref]);
       await db.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = $1`, [args.usuarioId]);
       await db.query(`UPDATE ${S.bm}.fato_apontamento SET pessoa_ref = NULL WHERE pessoa_ref = $1`, [ref]);
     }

@@ -31,6 +31,8 @@ try {
   pool = criarPool(cfg.PG_MIGRADOR_URL, { statementTimeoutMs: 120_000, max: 2, log: (msg, ctx) => log.warn(ctx, msg) });
   const r = await eliminarPessoa({ pool, S: montarEsquemas(cfg.DSPD_SCHEMA_PREFIXO), sal: cfg.PESSOA_ELIMINADA_SAL, agora: () => new Date() }, args);
   process.stdout.write(`${JSON.stringify(r, null, 2)}\n`);
+  // Pedido 113 (K-600 L2, A7): pessoa eliminada que continua na lista do RH vira "sem par" na carga seguinte, e a carga não grava. Texto fixo, sem nome.
+  if (r.confirmado) process.stderr.write('aviso: se a pessoa eliminada consta da lista privada do RH, tire-a do arquivo antes da próxima carga do setor (ela viraria "sem par" e a carga não grava)\n');
 } catch (e) {
   // `uso`, `trava` e `configuracao` trazem texto fixo nosso; o resto sai só como código (a mensagem do banco ou da configuração pode trazer valor)
   process.stderr.write(`bm:eliminar-pessoa falhou: ${e instanceof ErroColetaBm ? `${e.codigo} (${e.message})` : 'erro-interno'}\n`);
