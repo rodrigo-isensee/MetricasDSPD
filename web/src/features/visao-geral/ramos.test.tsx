@@ -1,14 +1,16 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {
+  MOTIVO_ALVOS_NAO_CARREGADOS,
   MOTIVO_ESCALA_NAO_PROJETADA,
   type Dominio,
   type EstadoColeta,
 } from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
+import { FRASE_SEM_DADO_GENERICA, fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { renderizarApp } from '@/test/helpers'
-import { fraseDoMotivo, textoAlerta, textoIndicador, type Alerta, type Indicador } from './textos'
+import { textoAlerta, textoIndicador, type Alerta, type Indicador } from './textos'
 
 const alerta = (codigo: string, valor: number, de: number | null = null) =>
   ({ nivel: 'operacional', metrica: 'X', ancora: 'x', codigo, valor, de }) as unknown as Alerta
@@ -178,12 +180,14 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     )
     const nivel = await screen.findByTestId('nivel-estrategico')
     expect(within(nivel).getByText('Sem dado real')).toBeInTheDocument()
-    expect(within(nivel).getByTestId('motivo-sem-dado-real-VG-estrategico')).toHaveTextContent(
-      'Fonte do Estratégico ainda não definida',
-    )
+    // K-515: motivo fora do mapa vira a frase genérica, nunca o texto recebido.
+    const m = within(nivel).getByTestId('motivo-sem-dado-real-VG-estrategico')
+    expect(m).toHaveTextContent(FRASE_SEM_DADO_GENERICA)
+    expect(m).not.toHaveTextContent('Fonte do Estratégico ainda não definida')
     expect(within(nivel).queryByRole('list')).not.toBeInTheDocument()
     const ei = screen.getByTestId('ei-resumo-fl3')
-    expect(ei).toHaveTextContent('Espera do Estratégico sem fonte')
+    expect(ei).toHaveTextContent(FRASE_SEM_DADO_GENERICA)
+    expect(ei).not.toHaveTextContent('Espera do Estratégico sem fonte')
     expect(ei).not.toHaveTextContent('Amostra insuficiente')
     expect(screen.getByTestId('nivel-operacional')).toBeInTheDocument()
     expect(within(screen.getByTestId('nivel-operacional')).queryByText('Sem dado real')).toBeNull()
@@ -220,8 +224,9 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     expect(within(s1).queryByText('S1')).toBeNull()
     expect(within(s1).getByText('Sem dado real')).toBeInTheDocument()
     expect(within(s1).getByTestId('motivo-sem-dado-real-VG-S1')).toHaveTextContent(
-      'Chamado com prioridade sem escala P',
+      FRASE_SEM_DADO_GENERICA,
     )
+    expect(s1).not.toHaveTextContent('Chamado com prioridade sem escala P')
     expect(within(s1).queryByText(/\d+([.,]\d+)? ?(h|dias|%)/)).toBeNull()
   })
 
@@ -235,10 +240,8 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
       }),
     )
     const motivo = await screen.findByTestId('motivo-sem-dado-real-VG-S1')
-    expect(motivo).toHaveTextContent(
-      'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.',
-    )
-    expect(motivo).not.toHaveTextContent(/escala_p|ac:reprojetar|na base/)
+    expect(motivo).toHaveTextContent(fraseDoMotivo(MOTIVO_ESCALA_NAO_PROJETADA))
+    expect(motivo).not.toHaveTextContent(/escala_p|ac:reprojetar/)
   })
 
   class SemCalibracao extends FonteAjustada {
@@ -304,13 +307,13 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
           semDadoReal?: { parte: string; motivo: string }[]
         }) => {
           r.esperaInvisivel = r.esperaInvisivel.filter((e) => e.nivel !== 'FL2')
-          r.semDadoReal = [{ parte: 'FL2', motivo: 'Espera do Tático sem fonte' }]
+          r.semDadoReal = [{ parte: 'FL2', motivo: MOTIVO_ALVOS_NAO_CARREGADOS }]
         },
       }),
     )
     const fl2 = await screen.findByTestId('ei-resumo-fl2')
     expect(within(fl2).getByText('Sem dado real')).toBeInTheDocument()
-    expect(fl2).toHaveTextContent('Espera do Tático sem fonte')
+    expect(fl2).toHaveTextContent(fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
     expect(fl2).not.toHaveTextContent(/cliente .* time/)
     expect(within(screen.getByTestId('ei-resumo-fl1')).queryByText('Sem dado real')).toBeNull()
     expect(within(screen.getByTestId('ei-resumo-sust')).queryByText('Sem dado real')).toBeNull()
@@ -325,13 +328,13 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
           semDadoReal?: { parte: string; motivo: string }[]
         }) => {
           r.esperaInvisivel = r.esperaInvisivel.filter((e) => e.nivel !== 'SUST')
-          r.semDadoReal = [{ parte: 'SUST', motivo: 'Espera da Sustentação sem fonte' }]
+          r.semDadoReal = [{ parte: 'SUST', motivo: MOTIVO_ALVOS_NAO_CARREGADOS }]
         },
       }),
     )
     const sust = await screen.findByTestId('ei-resumo-sust')
     expect(within(sust).getByText('Sem dado real')).toBeInTheDocument()
-    expect(sust).toHaveTextContent('Espera da Sustentação sem fonte')
+    expect(sust).toHaveTextContent(fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
     expect(sust).not.toHaveTextContent(/cliente .* time/)
     expect(within(screen.getByTestId('ei-resumo-fl1')).queryByText('Sem dado real')).toBeNull()
   })
@@ -422,18 +425,5 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     )
     await screen.findByTestId('nivel-operacional')
     expect(screen.getByText(/Nada pede atenção agora/)).toBeInTheDocument()
-  })
-})
-
-describe('fraseDoMotivo', () => {
-  it('motivo fora do mapa segue com o texto do servidor', () => {
-    expect(fraseDoMotivo('Fonte do Estratégico ainda não definida')).toBe(
-      'Fonte do Estratégico ainda não definida',
-    )
-  })
-  it('motivo com nome de propriedade de objeto segue como texto, nunca como função', () => {
-    for (const motivo of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
-      expect(fraseDoMotivo(motivo)).toBe(motivo)
-    }
   })
 })

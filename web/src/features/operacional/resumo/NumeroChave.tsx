@@ -8,6 +8,7 @@ import {
   useEmCalibracao,
   usePreferenciasPainel,
 } from '@/components/ui'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { motivoSemDadoReal, type EstadoMetrica } from '@/data'
 import { TEXTO_RESUMO } from '@/content/termos'
 import { useDestinoNaVisao } from './destinos'
@@ -68,7 +69,7 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
           <Icone nome="info" /> {TEXTO_RESUMO.semDadoReal}
         </span>
         <span className="text-sm">
-          <span className="font-semibold">Motivo:</span> {motivoSemDadoReal(erro)}
+          <span className="font-semibold">Motivo:</span> {fraseDoMotivo(motivoSemDadoReal(erro))}
         </span>
       </div>
     )

@@ -1,6 +1,12 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { CATALOGO_CARTOES, ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
+import {
+  CATALOGO_CARTOES,
+  MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL,
+  MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL,
+  ORIGENS_DEMANDA_CAMPO49,
+} from '@metricas-dspd/contratos'
+import { FRASE_SEM_DADO_GENERICA, fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import {
   FILTROS_FLUXO,
   FILTROS_SUSTENTACAO,
@@ -444,13 +450,28 @@ describe('ramos dos componentes complementares', () => {
     const el = await screen.findByTestId('metrica-O8')
     const aviso = await within(el).findByTestId('estado-sem-dado-real-O8-por-tamanho')
     expect(aviso).toHaveTextContent('Sem dado real')
-    expect(within(el).getByTestId('motivo-sem-dado-real-O8-por-tamanho')).toHaveTextContent(
-      'campo de tamanho',
-    )
+    // K-515: texto que o servidor mandou e o mapa não conhece nunca vai à tela; entra a frase genérica.
+    const m = within(el).getByTestId('motivo-sem-dado-real-O8-por-tamanho')
+    expect(m).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(m).not.toHaveTextContent(/no quadro|WS1/)
     expect(el).toHaveTextContent('Por tamanho declarado')
     expect(el).toHaveTextContent('Mediana')
     expect(el).toHaveTextContent('P85')
     expect(within(el).queryByTestId('nota-O8-sem-tamanho')).not.toBeInTheDocument()
+  })
+
+  it('K-515: O8 com o motivo do contrato mostra a frase do mapa, sem o texto cru', async () => {
+    const fonte = new FonteAjustada({
+      O8: (r: Qualquer) => {
+        for (const t of r.tipos) t.porTamanho = null
+        r.motivoPorTamanho = MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL
+      },
+    })
+    renderizarCartao(<CartaoO8 filtros={FILTROS_FLUXO} />, { fonte })
+    const el = await screen.findByTestId('metrica-O8')
+    const m = await within(el).findByTestId('motivo-sem-dado-real-O8-por-tamanho')
+    expect(m).toHaveTextContent('Motivo: ' + fraseDoMotivo(MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL))
+    expect(m).not.toHaveTextContent(MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL)
   })
 
   it('O8 com porTamanho nulo e sem motivo (contrato permite) não quebra: o gráfico por tamanho sai sem barras, sem aviso', async () => {
@@ -668,8 +689,37 @@ describe('ramos dos componentes complementares', () => {
     })
     renderizarCartao(<CartaoO17 filtros={FILTROS_SUSTENTACAO} />, { fonte: semMotivo })
     const el = await screen.findByTestId('metrica-O17')
+    // K-515: sem motivo no corpo vale a frase genérica do mapa, nunca o texto técnico do contrato.
+    const m = await within(el).findByTestId('motivo-sem-dado-real-O17-causa-raiz')
+    expect(m).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(m).not.toHaveTextContent(/fonte real ainda não definida|causa raiz sem dado real/)
+  })
+
+  it('K-515: O17 com texto técnico desconhecido no motivo mostra a frase genérica, sem repetir o texto', async () => {
+    const fonte = new FonteAjustada({
+      O17: (r: Qualquer) => {
+        r.porCausa = null
+        r.motivoCausaRaiz = 'rode o ac:ref-sync (ref_dominio)'
+      },
+    })
+    renderizarCartao(<CartaoO17 filtros={FILTROS_SUSTENTACAO} />, { fonte })
+    const el = await screen.findByTestId('metrica-O17')
+    const m = await within(el).findByTestId('motivo-sem-dado-real-O17-causa-raiz')
+    expect(m).toHaveTextContent('Motivo: ' + FRASE_SEM_DADO_GENERICA)
+    expect(el).not.toHaveTextContent(/ac:ref-sync|ref_dominio/)
+  })
+
+  it('K-515: O17 com o motivo do contrato mostra a frase do mapa', async () => {
+    const fonte = new FonteAjustada({
+      O17: (r: Qualquer) => {
+        r.porCausa = null
+        r.motivoCausaRaiz = MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL
+      },
+    })
+    renderizarCartao(<CartaoO17 filtros={FILTROS_SUSTENTACAO} />, { fonte })
+    const el = await screen.findByTestId('metrica-O17')
     expect(await within(el).findByTestId('motivo-sem-dado-real-O17-causa-raiz')).toHaveTextContent(
-      'causa raiz sem dado real',
+      'Motivo: ' + fraseDoMotivo(MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL),
     )
   })
 

@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
+import { MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
 import type {
   EstadoColeta,
   FiltrosFluxo,
@@ -10,6 +10,7 @@ import type {
   VersaoCriterio,
 } from '@metricas-dspd/contratos'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import {
   CAMPO_PESSOAL,
   LIMITE_METRICAS,
@@ -323,7 +324,7 @@ describe('Visão geral, seções por fonte e conteúdo', () => {
       niveis: base.niveis.filter((n) => n.nivel !== 'estrategico'),
       semDadoReal: [
         { parte: 'estrategico', motivo: 'Sem fonte do Estratégico' },
-        { parte: 'tatico', motivo: 'Sem fonte do Tático' },
+        { parte: 'tatico', motivo: MOTIVO_ALVOS_NAO_CARREGADOS },
         { parte: 'S1', motivo: MOTIVO_ESCALA_NAO_PROJETADA },
         { parte: 'FL2', motivo: 'Espera sem fonte' },
         { parte: 'SUST', motivo: 'Espera da Sustentação sem fonte' },
@@ -350,10 +351,8 @@ describe('Visão geral, seções por fonte e conteúdo', () => {
       'Visão geral · Primeiro atendimento e restauração (S1)',
     )
     expect(porId('VISAO_GERAL_EI_SUST').fonte).toBe('Acelerato')
-    expect(porId('VISAO_GERAL_S1').semDadoReal).toBe(
-      'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.',
-    )
-    expect(porId('VISAO_GERAL_tatico').semDadoReal).toBe('Sem fonte do Tático')
+    expect(porId('VISAO_GERAL_S1').semDadoReal).toBe(fraseDoMotivo(MOTIVO_ESCALA_NAO_PROJETADA))
+    expect(porId('VISAO_GERAL_tatico').semDadoReal).toBe(fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
     // As partes com dado seguem como antes.
     expect(porId('VISAO_GERAL_operacional').semDadoReal).toBeUndefined()
     expect(porId('VISAO_GERAL_operacional').tabela).not.toBeNull()
@@ -364,13 +363,13 @@ describe('Visão geral, seções por fonte e conteúdo', () => {
     const base: ResultadoVisaoGeral = await fonte.obter('VISAO_GERAL', {})
     const vg: ResultadoVisaoGeral = {
       ...base,
-      semDadoReal: [{ parte: 'sustentacao', motivo: 'Sem fonte da Sustentação' }],
+      semDadoReal: [{ parte: 'sustentacao', motivo: MOTIVO_ALVOS_NAO_CARREGADOS }],
     }
     const b = blocosVisaoGeral(vg, [], () => CONTEXTO).find(
       (x) => x.id === 'VISAO_GERAL_sustentacao',
     )!
     expect(b.fonte).toBe('Acelerato')
-    expect(b.semDadoReal).toBe('Sem fonte da Sustentação')
+    expect(b.semDadoReal).toBe(fraseDoMotivo(MOTIVO_ALVOS_NAO_CARREGADOS))
     expect(b.tabela).toBeNull()
     expect(b.base).toBe('')
     expect(b.amostraInsuficiente).toEqual([])
