@@ -118,8 +118,8 @@ d('QA da F3 (E2.49): motivo por chave, transição inválida, incremental com ar
         { coluna_id: '90281', section: 3, motivo: null, vigente_ate: '2026-11-03' }, { coluna_id: '90281', section: 2, motivo: 'correcao', vigente_ate: null },
         { coluna_id: '90282', section: 4, motivo: null, vigente_ate: '2026-11-03' }, { coluna_id: '90282', section: 3, motivo: 'processo', vigente_ate: null },
       ]);
-      // as falhas das rodadas pendentes ficaram no controle só com o código
-      expect(await n(`SELECT count(*)::int AS n FROM ${S.bm}.ctl_coleta_falha WHERE coleta_id = $1 AND entidade = 'referencia' AND erro = 'referencia-motivo' AND id_origem IS NULL`, [r1.coletaId])).toBe(1);
+      // K-614: as falhas da rodada pendente ficaram no controle, uma linha por chave (só ids)
+      expect(await n(`SELECT count(*)::int AS n FROM ${S.bm}.ctl_coleta_falha WHERE coleta_id = $1 AND entidade = 'referencia' AND erro = 'referencia-motivo' AND id_origem IN ('ref_coluna:${QR}|90281', 'ref_coluna:${QR}|90282')`, [r1.coletaId])).toBe(2);
     } finally {
       await c.query('ROLLBACK');
       c.release();
