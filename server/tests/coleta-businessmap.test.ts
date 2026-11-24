@@ -513,6 +513,21 @@ describe('K-234 L2: controle de mudança da coleta (hashes de endereço, quadros
     recusada(m, 'parametros-mudaram (host_sha256)', 'parametros-mudaram');
   });
 
+  it('A3 (decisão): toque incremental de sucesso depois da coleta parcial não vira base do endereço; a carga do toque (tipo carga) vira', async () => {
+    // A1 da segurança e A7 do review (L2b): o toque incremental roda depois de coleta parcial e grava o host novo; a linha dele não consolida
+    const tarefa = 'coleta_incremental';
+    const linhas = (tipo: string) => [
+      { coletaId: 1, tarefa, status: 'sucesso', parametros: base({ host_sha256: 'x'.repeat(64) }) },
+      { coletaId: 2, tarefa, status: 'parcial', parametros: base() },
+      { coletaId: 3, tarefa: 'carga_toque', status: 'sucesso', parametros: { tipo, host_sha256: base()['host_sha256']! } },
+    ];
+    const m = await seca({ refDominio: lista, linhasCtl: linhas('incremental') });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    recusada(m, 'parametros-mudaram (host_sha256)', 'parametros-mudaram');
+    const carregada = await seca({ refDominio: lista, linhasCtl: linhas('carga') });
+    expect(await coletarCards(carregada.deps, carga)).toMatchObject({ estado: 'sucesso' });
+  });
+
   it('endereco-quadros: com a opção, host e quadros mudados passam e gravam os hashes novos', async () => {
     const m = await seca({ refDominio: lista, base: base({ host_sha256: 'x'.repeat(64), quadros_sha256: 'y'.repeat(64) }) }, { reconhecerMudanca: true });
     expect(await coletarCards(m.deps, carga)).toMatchObject({ estado: 'sucesso' });

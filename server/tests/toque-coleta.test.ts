@@ -63,13 +63,17 @@ function api(c: Cenario) {
 }
 
 interface LinhaFila { card_id: string; criado_em?: Date; arquivado?: boolean }
-interface OpcoesBanco { fila?: LinhaFila[]; interrompidas?: string[]; falharEm?: string[]; travaOcupada?: boolean; estoque?: number }
+interface OpcoesBanco { fila?: LinhaFila[]; interrompidas?: string[]; falharEm?: string[]; travaOcupada?: boolean; estoque?: number; baseHost?: string; baseOutras?: Record<string, string> }
 function banco(op: OpcoesBanco = {}) {
   const linhas = (op.fila ?? []).map((l) => ({ card_id: l.card_id, criado_em: l.criado_em ?? CRIADO, arquivado: l.arquivado ?? false }));
   return criarDublePg((c: Chamada): Resposta => {
     if (op.falharEm?.some((t) => c.texto.includes(t)) === true) return new Error('banco caiu');
     if (c.texto.includes('pg_try_advisory_lock')) return [{ ok: op.travaOcupada !== true }];
     if (c.texto.includes("tarefa = 'carga_toque' AND status = 'em_andamento'")) return (op.interrompidas ?? []).map((coleta_id) => ({ coleta_id }));
+    if (c.texto.includes('AS valor FROM dspd_bm.ctl_coleta')) {
+      const valor = c.valores[1] === 'host_sha256' ? op.baseHost : op.baseOutras?.[c.valores[1] as string];
+      return valor === undefined ? [] : [{ valor }];
+    }
     if (c.texto.includes('INSERT INTO dspd_bm.ctl_coleta (tarefa')) return [{ coleta_id: '9' }];
     if (c.texto.includes('ORDER BY random()')) return linhas.filter((l) => l.arquivado === c.valores[1]).slice(0, Number(c.valores[2]));
     if (c.texto.includes('FROM dspd_bm.dim_card c')) return linhas;
@@ -85,6 +89,40 @@ const deps = (c: Cenario, o: OpcoesBanco = {}, agora: () => Date = () => AGORA) 
   return { d: { cliente: a.cliente, pool: b.pool, S, hostBase: 'bm.exemplo.test', agora }, ...a, ...b };
 };
 const carga: ModoToque = { tipo: 'carga' };
+
+describe('K-234 Lote 2b: carga e portão do toque comparam o endereço com a base da coleta', () => {
+  const OUTRO = 'a'.repeat(64);
+  const abertura = (chamadas: Chamada[]): Record<string, unknown> => JSON.parse(sqls(chamadas, 'INSERT INTO dspd_bm.ctl_coleta (tarefa')[0]!.valores[2] as string) as Record<string, unknown>;
+  for (const modo of [{ tipo: 'carga' }, { tipo: 'portao' }] as ModoToque[]) {
+    it(`endereco-mudou (${modo.tipo}): recusa sem nenhum GET, fecha falha só com o nome da chave e não grava o hash novo`, async () => {
+      const t = deps({ cards: { '1': { revisao: 1 } } }, { fila: [{ card_id: '1' }], baseHost: OUTRO });
+      await expect(coletarToque(t.d, modo)).rejects.toMatchObject({ codigo: 'parametros-mudaram', message: 'parametros-mudaram (host_sha256); reconheça com bm:coleta incremental --reconhecer-mudanca' });
+      expect(t.pedidos).toHaveLength(0);
+      expect(abertura(t.chamadas)).not.toHaveProperty('host_sha256');
+      expect(sqls(t.chamadas, 'SET status = $2, finalizado_em')[0]!.valores).toContain('falha');
+      expect(falhasGravadas(t.chamadas)).toEqual([[9, null, 'parametros-mudaram']]); // QA A1: a linha de falha é gravada, sem id de card e só o código
+      expect(sqls(t.chamadas, 'INSERT INTO dspd_bm.ctl_coleta_falha')[0]!.texto).toContain("'coleta'"); // review A3: entidade 'coleta', como a recusa da coleta
+    });
+  }
+  it('endereco-igual-ou-sem-base: segue e grava o hash do endereço', async () => {
+    const sem = deps({ cards: { '1': { revisao: 1 } } }, { fila: [{ card_id: '1' }] });
+    await expect(coletarToque(sem.d, carga)).resolves.toMatchObject({ estado: 'sucesso' });
+    expect(abertura(sem.chamadas)).toHaveProperty('host_sha256');
+    const igual = deps({ cards: { '1': { revisao: 1 } } }, { fila: [{ card_id: '1' }], baseHost: String(abertura(sem.chamadas).host_sha256) });
+    await expect(coletarToque(igual.d, carga)).resolves.toMatchObject({ estado: 'sucesso' });
+  });
+  it('chave-nao-comparada: só o host vai à comparação; base com quadros e lista diferentes não recusa a carga', async () => {
+    const sem = deps({ cards: { '1': { revisao: 1 } } }, { fila: [{ card_id: '1' }] });
+    await coletarToque(sem.d, carga);
+    const t = deps({ cards: { '1': { revisao: 1 } } }, { fila: [{ card_id: '1' }], baseHost: String(abertura(sem.chamadas).host_sha256), baseOutras: { quadros_sha256: OUTRO, dominio_sha256: OUTRO } });
+    await expect(coletarToque(t.d, carga)).resolves.toMatchObject({ estado: 'sucesso' });
+    expect(sqls(t.chamadas, 'AS valor FROM dspd_bm.ctl_coleta').map((c) => c.valores[1])).toEqual(['host_sha256']);
+  });
+  it('incremental-nao-compara: o incremental é etapa do bm:coleta, que já conferiu', async () => {
+    const t = deps({ cards: { '1': { revisao: 1 } } }, { fila: [{ card_id: '1' }], baseHost: OUTRO });
+    await expect(coletarToque(t.d, { tipo: 'incremental' })).resolves.toMatchObject({ estado: 'sucesso' });
+  });
+});
 
 describe('coletarToque: carga (R6-8)', () => {
   const cenario = (): Cenario => ({

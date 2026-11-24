@@ -3,7 +3,8 @@ import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
 import { ErroBusinessMap, type ClienteHttp } from '../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
-import { exigirEsquemaSemSeedNoPool } from './coleta.js';
+import { ErroColetaBm, exigirEsquemaSemSeedNoPool } from './coleta.js';
+import { ORIENTACAO_RECONHECER, recusaSemReconhecimento } from './controle-coleta.js';
 import { normalizarToque, type MotivoLeitura, type ResultadoToque } from './toque.js';
 import { gravarLeitura, projetarToque } from './toque-gravacao.js';
 import { codigoDoErro, ehDoCardOuDoLote, lerComentariosDoLote, lerToqueDoCard, lerTodasAsPaginas, MAX_CARDS_POR_LOTE } from './toque-leitura.js';
@@ -156,8 +157,8 @@ async function revisoesFrescas(cliente: Pick<ClienteHttp, 'get'>, ids: readonly 
   return achados;
 }
 
-async function registrarFalha(db: Consultavel, S: Esquemas, coletaId: number, idOrigem: string | null, erro: string): Promise<void> {
-  await db.query(`INSERT INTO ${S.bm}.ctl_coleta_falha (coleta_id, entidade, id_origem, erro) VALUES ($1, 'toque', $2, $3)`, [coletaId, idOrigem, erro]);
+async function registrarFalha(db: Consultavel, S: Esquemas, coletaId: number, idOrigem: string | null, erro: string, entidade: 'toque' | 'coleta' = 'toque'): Promise<void> {
+  await db.query(`INSERT INTO ${S.bm}.ctl_coleta_falha (coleta_id, entidade, id_origem, erro) VALUES ($1, '${entidade}', $2, $3)`, [coletaId, idOrigem, erro]);
 }
 
 async function registrarContagem(db: Consultavel, S: Esquemas, coletaId: number, entidade: string, c: { lidos: number; inseridos: number; falhas: number }): Promise<void> {
@@ -293,12 +294,21 @@ export async function coletarToque(d: DepsToque, modo: ModoToque): Promise<Resum
   await exigirEsquemaSemSeedNoPool(d.pool, S);
   const inicio = d.agora();
   await fecharInterrompidas(d.pool, S, inicio);
-  const parametros = { tipo: modo.tipo, host_sha256: sha256(d.hostBase), janela_min: modo.tipo === 'carga' ? (modo.janelaMin ?? JANELA_PADRAO_MIN) : null,
+  // K-234 Lote 2b: carga e portão comparam o endereço com a base da coleta (o incremental é etapa do `bm:coleta`, que já conferiu); a recusa não grava o hash novo
+  const hostHash = sha256(d.hostBase);
+  const recusa = modo.tipo === 'incremental' ? null : await recusaSemReconhecimento(d.pool, S, { host_sha256: hostHash });
+  const parametros = { tipo: modo.tipo, ...(recusa === null ? { host_sha256: hostHash } : {}), janela_min: modo.tipo === 'carga' ? (modo.janelaMin ?? JANELA_PADRAO_MIN) : null,
     teto: modo.tipo === 'incremental' ? (modo.teto ?? TETO_TOQUE_POR_EXECUCAO) : null, amostra: modo.tipo === 'portao' ? (modo.amostra ?? AMOSTRA_PADRAO) : null };
   const aberta = await d.pool.query<{ coleta_id: string }>(
     `INSERT INTO ${S.bm}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor, parametros) VALUES ('carga_toque', $1, 'em_andamento', $2, $3::jsonb) RETURNING coleta_id`,
     [inicio, VERSAO_COLETOR_TOQUE, JSON.stringify(parametros)]);
   const coletaId = Number(aberta.rows[0]!.coleta_id);
+  if (recusa !== null) {
+    const texto = `${recusa.codigo} (${recusa.chaves.join(', ')})`; // só nomes de chave
+    await registrarFalha(d.pool, S, coletaId, null, recusa.codigo, 'coleta'); // entidade 'coleta', como a recusa da coleta (§3.5)
+    await emTransacao(d.pool, (db) => fecharColeta(db, { fonte: 'businessmap', coletaId, status: 'falha', erroResumo: texto, agora: d.agora() }, S));
+    throw new ErroColetaBm(recusa.codigo, `${texto}; ${ORIENTACAO_RECONHECER}`);
+  }
   let chamadas = 0;
   const get = ((caminho: string, opcoes?: Parameters<ClienteHttp['get']>[1]) => { chamadas += 1; return d.cliente.get(caminho, opcoes); }) as ClienteHttp['get'];
   const cliente: Pick<ClienteHttp, 'get'> = { get };

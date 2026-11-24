@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { ErroColetaBm } from '../src/modulos/businessmap/coleta.js';
+import { quadrosSha256 } from '../src/modulos/businessmap/controle-coleta.js';
+import { createHash } from 'node:crypto';
 import { analisarArgumentosVarredura, divergenciaPct, executarVarredura, varrerPresenca, type DepsVarredura } from '../src/modulos/businessmap/varredura.js';
 import { INICIO_DOS_DADOS, instanteInicioDosDados } from '@metricas-dspd/metricas/core';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
@@ -16,7 +18,7 @@ afterEach(async () => { for (const s of abertos.splice(0)) await s.fechar(); });
 const card = (id: number, extra: Cartao = {}): Cartao => ({ card_id: id, ...extra });
 interface Base { id_origem: string; quadro_id: string; arquivado: boolean; archived_at: string | null; discarded_at: string | null }
 /** `inicioCarga` fica só para provar que uma carga inicial recente não muda o recorte (o código não consulta mais inicio_carga). */
-interface OpBanco { base?: Base[]; inicioCarga?: string; travaOcupada?: boolean; reconciliacaoJaGravada?: boolean; interrompidas?: string[]; baseFalha?: boolean; fechamentoFalha?: boolean; semRowCount?: boolean }
+interface OpBanco { base?: Base[]; inicioCarga?: string; travaOcupada?: boolean; reconciliacaoJaGravada?: boolean; interrompidas?: string[]; baseFalha?: boolean; fechamentoFalha?: boolean; semRowCount?: boolean; baseCtl?: Record<string, string> }
 
 function banco(op: OpBanco = {}) {
   const marcados: string[][] = [];
@@ -24,12 +26,14 @@ function banco(op: OpBanco = {}) {
   const falhas: unknown[][] = [];
   const contagens: unknown[][] = [];
   const fechamentos: unknown[][] = [];
+  const aberturas: Record<string, unknown>[] = [];
   const responder = (c: Chamada): Resposta => {
     const t = c.texto;
     const v = c.valores;
     if (t.startsWith('SELECT coleta_id')) return (op.interrompidas ?? []).map((id) => ({ coleta_id: id }));
     if (t.includes('pg_try_advisory_lock')) return [{ ok: op.travaOcupada !== true }];
-    if (t.startsWith('INSERT INTO dspd_bm.ctl_coleta (')) return [{ coleta_id: '77' }];
+    if (t.includes('AS valor FROM dspd_bm.ctl_coleta')) { const b = op.baseCtl?.[v[1] as string]; return b === undefined ? [] : [{ valor: b }]; }
+    if (t.startsWith('INSERT INTO dspd_bm.ctl_coleta (')) { aberturas.push(JSON.parse(v[2] as string) as Record<string, unknown>); return [{ coleta_id: '77' }]; }
     if (t.includes('SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado')) return op.baseFalha === true ? new Error('banco caiu: valor-sensivel') : op.base ?? [];
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
       const ids = (v[0] as string[]).filter((i) => (op.base ?? []).some((b) => b.id_origem === i));
@@ -43,7 +47,7 @@ function banco(op: OpBanco = {}) {
     if (t.includes('INSERT INTO dspd_core.outbox')) return [{ evento_id: '1' }];
     return [];
   };
-  return { ...criarDublePg(responder), marcados, reconciliacoes, falhas, contagens, fechamentos };
+  return { ...criarDublePg(responder), marcados, reconciliacoes, falhas, contagens, fechamentos, aberturas };
 }
 
 async function montar(cards: Record<string, Cartao[]>, op: OpBanco = {}, quadros: number[] = [35], status: Record<string, number> = {}) {
@@ -340,6 +344,62 @@ describe('K-530: varredura de presença', () => {
   it('argumentos: nenhum é aceito', () => {
     expect(() => analisarArgumentosVarredura([])).not.toThrow();
     expect(() => analisarArgumentosVarredura(['--x'])).toThrow(ErroColetaBm);
+  });
+});
+
+const sha = (t: string): string => createHash('sha256').update(t).digest('hex');
+
+describe('K-234 Lote 2b: a varredura compara endereço e quadros com a base da coleta', () => {
+  it('endereco-mudou: recusa antes de qualquer GET, fecha falha só com o nome da chave e não grava o hash novo', async () => {
+    const { bd, deps, servidor } = await montar({ '35|active': [card(1)] }, { baseCtl: { host_sha256: sha('outro.exemplo.test') } });
+    await expect(varrerPresenca(deps)).rejects.toMatchObject({ codigo: 'parametros-mudaram', message: 'parametros-mudaram (host_sha256); reconheça com bm:coleta incremental --reconhecer-mudanca' });
+    expect(servidor.pedidos?.length ?? 0).toBe(0);
+    expect(bd.aberturas[0]).not.toHaveProperty('host_sha256');
+    expect(bd.fechamentos[0]).toContain('falha');
+    expect(bd.marcados).toEqual([]);
+    expect(bd.falhas).toEqual([[77, 'coleta', 'parametros-mudaram']]); // QA A1 e review A3: a linha de falha é gravada, com a entidade 'coleta' e só o código
+    expect(bd.fechamentos[0]).toContain('parametros-mudaram (host_sha256)');
+  });
+
+  it('quadros-mudaram: recusa pelo nome quadros_sha256', async () => {
+    const { deps } = await montar({ '35|active': [card(1)] }, { baseCtl: { quadros_sha256: quadrosSha256([35, 36]) } });
+    await expect(varrerPresenca(deps)).rejects.toMatchObject({ codigo: 'parametros-mudaram', message: 'parametros-mudaram (quadros_sha256); reconheça com bm:coleta incremental --reconhecer-mudanca' });
+  });
+
+  it('quadros-sha256-forma-nova: ids ordenados e sem repetição; mesma base na outra ordem não recusa e a linha grava a forma nova', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1)], '36|active': [card(2)] }, { baseCtl: { quadros_sha256: quadrosSha256([35, 36]) }, base: base([1]).concat(base([2], '36')) }, [36, 35, 36]);
+    await expect(varrerPresenca(deps)).resolves.toMatchObject({ estado: 'sucesso' });
+    expect(bd.aberturas[0]).toMatchObject({ quadros_sha256: quadrosSha256([35, 36]), host_sha256: sha('bm.exemplo.test') });
+  });
+
+  it('quadros-mudaram: a linha de falha também é gravada (entidade coleta, só o código)', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1)] }, { baseCtl: { quadros_sha256: quadrosSha256([35, 36]) } });
+    await expect(varrerPresenca(deps)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    expect(bd.falhas).toEqual([[77, 'coleta', 'parametros-mudaram']]);
+  });
+
+  it('chave-nao-comparada: a base com dominio_sha256 diferente não recusa a varredura (a lista não é dela)', async () => {
+    const { deps } = await montar({ '35|active': [card(1)] }, {
+      base: base([1]), baseCtl: { host_sha256: sha('bm.exemplo.test'), quadros_sha256: quadrosSha256([35]), dominio_sha256: sha('lista-mudada') } });
+    await expect(varrerPresenca(deps)).resolves.toMatchObject({ estado: 'sucesso' });
+  });
+
+  it('base-alargada: a varredura e o toque também servem de base para o endereço; os quadros só a varredura; a lista só a coleta', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1)] }, { base: base([1]) });
+    await varrerPresenca(deps);
+    const tarefas = (chave: string): unknown => bd.chamadas.find((c) => c.texto.includes('AS valor FROM dspd_bm.ctl_coleta') && c.valores[1] === chave)?.valores[0];
+    expect(tarefas('host_sha256')).toEqual(['coleta_incremental', 'varredura', 'carga_toque']);
+    expect(tarefas('quadros_sha256')).toEqual(['coleta_incremental', 'varredura']);
+    expect(tarefas('dominio_sha256')).toBeUndefined(); // a varredura não compara a lista
+  });
+
+  it('quadros-sha256-vetor: a forma persistida é o sha256 de "9,10,35" para [35, 9, 10, 9] (ordem numérica, sem repetição, vírgula)', () => {
+    expect(quadrosSha256([35, 9, 10, 9])).toBe('9acc87930bf4e1998b36dfbb84a108e66e0ee92e53f8447b90c2d80a9e7de084');
+  });
+
+  it('sem-base: sem linha de sucesso com a chave, não compara', async () => {
+    const { deps } = await montar({ '35|active': [card(1)] }, { base: base([1]) });
+    await expect(varrerPresenca(deps)).resolves.toMatchObject({ estado: 'sucesso' });
   });
 });
 

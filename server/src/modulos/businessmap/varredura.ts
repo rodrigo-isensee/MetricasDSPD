@@ -5,6 +5,7 @@ import { comTravaDaFonte } from '../../plataforma/db/trava.js';
 import { ErroBusinessMap, type ClienteHttp } from '../../plataforma/http.js';
 import { INICIO_DOS_DADOS, instanteInicioDosDados } from '@metricas-dspd/metricas/core';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
+import { ORIENTACAO_RECONHECER, recusaSemReconhecimento, quadrosSha256 } from './controle-coleta.js';
 import { ErroColetaBm, ESTADOS, exigirEsquemaSemSeedNoPool, type EstadoCard } from './coleta.js';
 import { desembrulhar } from './spike-forma.js';
 
@@ -190,11 +191,20 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
   // K-569 (ADR 0037): o corte geral das métricas vem da biblioteca (03:00Z = 00:00 de Brasília), o mesmo instante dos dois lados da contagem
   const desde = instanteInicioDosDados();
   const recorteDesde: string = INICIO_DOS_DADOS;
+  // K-234 Lote 2b: endereço e quadros comparados com a base ANTES de qualquer GET; a recusa não grava o hash novo (a próxima conferência segue a base)
+  const hashes = { host_sha256: sha256(d.hostBase), quadros_sha256: quadrosSha256(d.quadros) };
+  const recusa = await recusaSemReconhecimento(d.pool, S, hashes);
   const aberta = await d.pool.query<{ coleta_id: string }>(
     `INSERT INTO ${S.bm}.ctl_coleta (tarefa, iniciado_em, status, sobreposicao_s, versao_coletor, parametros)
      VALUES ('${TAREFA_VARREDURA}', $1, 'em_andamento', 0, $2, $3::jsonb) RETURNING coleta_id`,
-    [inicio, VERSAO_COLETOR_VARREDURA, JSON.stringify({ tipo: 'varredura', host_sha256: sha256(d.hostBase), quadros_sha256: sha256([...d.quadros].join(',')), recorte_desde: recorteDesde })]);
+    [inicio, VERSAO_COLETOR_VARREDURA, JSON.stringify({ tipo: 'varredura', ...(recusa === null ? hashes : {}), recorte_desde: recorteDesde })]);
   const coletaId = Number(aberta.rows[0]!.coleta_id);
+  if (recusa !== null) {
+    const texto = `${recusa.codigo} (${recusa.chaves.join(', ')})`; // só nomes de chave
+    await registrarFalha(d.pool, S, coletaId, 'coleta', recusa.codigo);
+    await emTransacao(d.pool, (db) => fecharColeta(db, { fonte: 'businessmap', coletaId, status: 'falha', erroResumo: texto, agora: d.agora() }, S));
+    throw new ErroColetaBm(recusa.codigo, `${texto}; ${ORIENTACAO_RECONHECER}`);
+  }
   const falhas: string[] = [];
   try {
     const leituras = new Map<number, LeituraQuadro>();

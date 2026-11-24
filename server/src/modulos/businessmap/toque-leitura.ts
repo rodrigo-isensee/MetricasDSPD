@@ -136,7 +136,8 @@ export interface DepsToqueDoCard {
  * confere de novo. Falha de chamada propaga (o card fica não lido: nenhuma linha de controle nem evento, falha com `id_origem = card_id`, tudo do chamador, R6-4).
  */
 export async function lerToqueDoCard(d: DepsToqueDoCard): Promise<ResultadoToque> {
-  const itensRevisao = d.revisao === 1 ? [] : await lerRevisoesDoCard(d.cliente, d.cardId);
+  // `await` incondicional: um `await` só num ramo do ternário faz o v8 contar o ramo implícito do `if` abaixo com valor negativo ao juntar os relatórios dos workers.
+  const itensRevisao = await (d.revisao === 1 ? Promise.resolve<unknown[]>([]) : lerRevisoesDoCard(d.cliente, d.cardId));
   const entrada = { cardId: d.cardId, revisao: d.revisao, criadoEm: d.criadoEm, itensRevisao, comentarios: d.comentarios };
   const primeira = normalizarToque(entrada);
   if (primeira.motivo !== 'lista_curta' && primeira.motivo !== 'lista_longa') return primeira;

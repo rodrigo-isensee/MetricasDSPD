@@ -165,6 +165,7 @@ export function bancoFalso(op: OpcoesBanco = {}) {
       const linhas = op.linhasCtl
         .filter((l) => !t.includes("status = 'sucesso'") || l.status === 'sucesso')
         .filter((l) => !t.includes('tarefa = ANY($1::text[])') || (v[0] as string[]).includes(l.tarefa))
+        .filter((l) => !t.includes("COALESCE(parametros ->> 'tipo', '') = 'incremental'") || !(l.tarefa === 'carga_toque' && (l.parametros['tipo'] ?? '') === 'incremental'))
         .filter((l) => !t.includes('parametros ->> $2 IS NOT NULL') || l.parametros[chave] !== undefined)
         // ordem e corte também seguem o texto: sem ORDER BY fica a ordem de inserção; ASC inverte; sem LIMIT 1 volta tudo
         .sort((a, b) => (t.includes('ORDER BY coleta_id DESC') ? b.coletaId - a.coletaId : t.includes('ORDER BY coleta_id ASC') ? a.coletaId - b.coletaId : 0));
