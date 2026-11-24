@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { MemoryRouter, useLocation } from 'react-router'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { Provedores } from '@/app/App'
 import type { Dominio, OpcoesFiltro } from '@metricas-dspd/contratos'
@@ -272,5 +272,27 @@ describe('useFiltros: URL canônica e avisos (IF-005, IF-006)', () => {
     const r = montar(url.startsWith('/sust') ? 'sustentacao' : 'operacional', url)
     await waitFor(() => expect(r.result.current.uso.invalidos).toEqual(['período personalizado']))
     expect(r.result.current.loc.search).toBe('')
+  })
+})
+
+describe('useFiltros: busca pendente e Voltar (K-565)', () => {
+  it('K-565: depois de mudar o filtro e apertar Voltar, a próxima ação parte da URL do Voltar', async () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <Provedores fonte={fonteDeTeste}>
+        <MemoryRouter initialEntries={['/operacional?periodo=4s']}>{children}</MemoryRouter>
+      </Provedores>
+    )
+    const r = renderHook(
+      () => ({ uso: useFiltros('operacional'), loc: useLocation(), nav: useNavigate() }),
+      { wrapper },
+    )
+    await waitFor(() => expect(r.result.current.uso.opcoes).toBeDefined())
+    act(() => r.result.current.uso.definir({ equipe: ['fluig'] }))
+    expect(r.result.current.loc.search).toContain('equipe=fluig')
+    act(() => void r.result.current.nav(-1))
+    expect(r.result.current.loc.search).not.toContain('equipe=')
+    act(() => r.result.current.uso.definir({ periodo: { tipo: '6m' } }))
+    expect(r.result.current.loc.search).toContain('periodo=6m')
+    expect(r.result.current.loc.search).not.toContain('equipe=')
   })
 })
