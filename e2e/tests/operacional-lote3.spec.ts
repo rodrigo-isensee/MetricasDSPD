@@ -72,6 +72,8 @@ test('L3-01b O23 é bloco do O2 na visão diária (não é cartão), com destaqu
 }) => {
   await painel.ir('/operacional?cadencia=diaria')
   await painel.esperarPronto()
+  // O2 é cartão grande e abre recolhido (P-110-41, docs/ux 110-expandir): o bloco O23 só existe com o cartão expandido.
+  await painel.cartao('O2').expandir()
   const bloco = page.getByTestId('o23-parados')
   await expect(bloco).toBeVisible()
   await expect(page.getByTestId('metrica-O2').getByTestId('o23-parados')).toHaveCount(1)
@@ -159,9 +161,11 @@ test('L3-06 erro permanente em O21: continua falhando e não derruba os vizinhos
   await expect(painel.cartao('O25').erro).toHaveCount(0)
 })
 
-test('L3-07 O23 no O2: erro do O2 não deixa o bloco órfão', async ({ page }) => {
+test('L3-07 O23 no O2: erro do O2 não deixa o bloco órfão', async ({ page, painel }) => {
   await page.goto('/operacional?cadencia=diaria&mock=erro:o2')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  // Recolhido, o cartão só resume a falha; o estado de erro completo (estado-erro-O2) vive no corpo expandido (P-110-41).
+  await painel.cartao('O2').expandir()
   await expect(page.getByTestId('estado-erro-O2')).toBeVisible()
   await expect(page.getByTestId('o23-parados')).toHaveCount(0)
 })

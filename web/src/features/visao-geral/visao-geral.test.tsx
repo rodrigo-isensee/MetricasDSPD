@@ -48,6 +48,12 @@ describe('Q1: espera invisível na Visão geral, um segmento nomeado por nível'
     const r = resumirEspera([{ ...seg('x', 27, 64), chave: null, rotulo: null }])
     expect(r.escolhido?.rotulo).toBeNull()
   })
+
+  it('segmento único com rótulo (FL3, "Todos os projetos") não é citado: não há aba nem o que nomear', () => {
+    const r = resumirEspera([seg('Todos os projetos', 3, null)])
+    expect(r.maiorInsuficiente).toEqual({ rotulo: null, n: 3 })
+    expect(resumirEspera([seg('Todos os projetos', 27, 64)]).escolhido?.rotulo).toBeNull()
+  })
 })
 
 describe('textos', () => {

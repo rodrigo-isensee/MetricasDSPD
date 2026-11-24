@@ -104,7 +104,8 @@ test.describe('Selo de frescor e calibração nos painéis', () => {
 
   test('CT-31 aviso de dados fictícios aparece no mock', async ({ page }) => {
     await page.goto('/operacional?cadencia=diaria')
-    await expect(page.getByText(/dados fictícios/i).first()).toBeVisible()
+    // MOB-CA-9: abaixo de 1536 px o texto visível é "Fictícios"; o nome acessível do selo continua "Dados fictícios".
+    await expect(page.getByRole('button', { name: 'Dados fictícios' })).toBeVisible()
   })
 })
 
