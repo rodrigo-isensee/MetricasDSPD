@@ -2,10 +2,22 @@
  * Última URL (pathname + busca) que o app mandou navegar e que o React Router ainda não renderizou.
  * No React Router 7 a navegação é uma transição: num painel pesado o render da URL nova atrasa, e
  * uma segunda ação do usuário (outro filtro, a cadência) que partisse da URL do último render
- * desfaria a primeira (IF-001, IS-003). Todas as escritas de URL partem daqui; o valor é descartado
- * quando a URL renderizada o alcança, quando muda a rota, ou depois de `VALIDADE_MS` (rede de
- * segurança para navegações interrompidas ou normalizadas para outra URL).
+ * desfaria a primeira (IF-001, IS-003). Todas as escritas de URL partem daqui.
+ *
+ * A validade depende da navegação, não do relógio (K-565): em máquina lenta o render da URL nova pode
+ * levar mais que qualquer prazo fixo. A pendente vale enquanto a URL renderizada for a de partida ou
+ * uma intermediária já registrada (o render ainda não terminou); some quando a renderizada a alcança,
+ * quando muda a rota, quando chega uma URL que o app nunca registrou (navegação normalizada ou
+ * substituída) ou depois de `MAX_CONSULTAS_SEM_AVANCO` leituras sem a renderizada avançar (rede de
+ * segurança para navegação interrompida; conta leituras, não tempo, e recomeça quando a renderizada
+ * avança para uma intermediária).
+ *
+ * O alcance é informado no render por `informarRenderizada` (efeito do `useFiltros`), não só na próxima
+ * leitura: senão Voltar depois de a pendente renderizar a faria renascer.
  */
+export const MAX_CONSULTAS_SEM_AVANCO = 20
+
+/** Prazo que o FiltroMulti ainda usa para as suas emissões (outro mecanismo, fora da busca pendente). */
 export const VALIDADE_MS = 3000
 
 interface Pendente {
@@ -13,27 +25,61 @@ interface Pendente {
   search: string
   /** Valores inválidos já avisados nessa navegação (vários filtros normalizam a mesma URL no mesmo instante). */
   invalidos: string[]
-  em: number
+  /** URLs renderizáveis que ainda não significam "a navegação terminou": a de partida e as registradas antes. */
+  anteriores: Set<string>
+  consultas: number
 }
 
 let pendente: Pendente | null = null
+/** Última busca renderizada informada (`informarRenderizada` ou `buscaVigente`): a URL de partida da próxima navegação. */
+let ultima: { pathname: string; search: string } | null = null
 
 export function registrarBusca(pathname: string, search: string, invalidos: string[] = []): void {
-  pendente = { pathname, search, invalidos, em: Date.now() }
+  const anteriores = new Set<string>()
+  if (pendente && pendente.pathname === pathname) {
+    for (const s of pendente.anteriores) anteriores.add(s)
+    anteriores.add(pendente.search)
+  } else if (ultima && ultima.pathname === pathname) {
+    anteriores.add(ultima.search)
+  }
+  anteriores.delete(search)
+  pendente = { pathname, search, invalidos, anteriores, consultas: 0 }
 }
 
-/** Inválidos da navegação pendente desta rota (vazio sem pendente válida). */
+/** Inválidos da navegação pendente desta rota (vazio sem pendente). */
 export function invalidosPendentes(pathname: string): string[] {
-  if (!pendente || pendente.pathname !== pathname || Date.now() - pendente.em > VALIDADE_MS)
-    return []
+  if (!pendente || pendente.pathname !== pathname) return []
   return pendente.invalidos
 }
 
-/** Busca vigente: a pendente (se ainda válida para esta rota) ou a da URL renderizada. */
+/**
+ * Registra a URL que o React Router acabou de renderizar, sem ler a busca vigente. Quem renderiza chama
+ * isto num efeito sobre `location` (`useFiltros`): a pendente que o render alcançou é descartada na hora,
+ * e não na próxima leitura. Sem isso, B renderiza, o usuário aperta Voltar para A (que está em
+ * `anteriores`) e a ação seguinte partiria de B, desfazendo o Voltar.
+ */
+export function informarRenderizada(pathname: string, search: string): void {
+  const mudou = !ultima || ultima.pathname !== pathname || ultima.search !== search
+  ultima = { pathname, search }
+  if (!pendente) return
+  if (
+    pendente.pathname !== pathname ||
+    pendente.search === search ||
+    !pendente.anteriores.has(search)
+  ) {
+    pendente = null
+    return
+  }
+  // A renderizada avançou para uma intermediária: a navegação anda, a contagem de leituras recomeça.
+  if (mudou) pendente.consultas = 0
+}
+
+/** Busca vigente: a pendente (se a navegação dela ainda não terminou nesta rota) ou a da URL renderizada. */
 export function buscaVigente(pathname: string, search: string): string {
+  informarRenderizada(pathname, search)
   if (!pendente) return search
-  const expirou = Date.now() - pendente.em > VALIDADE_MS
-  if (expirou || pendente.pathname !== pathname || pendente.search === search) {
+  pendente.consultas += 1
+  if (pendente.consultas > MAX_CONSULTAS_SEM_AVANCO) {
     pendente = null
     return search
   }
@@ -43,4 +89,5 @@ export function buscaVigente(pathname: string, search: string): string {
 /** Só para testes. */
 export function limparBuscaPendente(): void {
   pendente = null
+  ultima = null
 }

@@ -13,7 +13,12 @@ import {
   paramsDeFluxo,
   textoBusca,
 } from './codec'
-import { buscaVigente, invalidosPendentes, registrarBusca } from './buscaPendente'
+import {
+  buscaVigente,
+  informarRenderizada,
+  invalidosPendentes,
+  registrarBusca,
+} from './buscaPendente'
 import { useMemoriaAtual, useMemoriaFiltros } from './memoria'
 import {
   PAINEIS,
@@ -288,6 +293,10 @@ export function useFiltros(
     return { p, invalidos: temInvalidos }
   }, [leitura, opcoes, params, ehSust, config, prefixo])
   const invalidosAgora = leitura.invalidos
+  // A URL que acabou de renderizar alcança (e descarta) a busca pendente; sem isto Voltar a faria renascer (K-565).
+  useEffect(() => {
+    informarRenderizada(location.pathname, location.search)
+  }, [location.pathname, location.search])
   useEffect(() => {
     if (!normalizada) return
     // Dois conjuntos de filtros na mesma URL (o Resumo tem o do fluxo e o da Sustentação) normalizam no mesmo
