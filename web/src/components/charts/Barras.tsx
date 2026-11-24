@@ -17,6 +17,7 @@ import {
 import { fmtInteiro } from '@/lib/formatar'
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
+import { textoTotalDica } from './dica'
 import { PadroesSvg } from './PadroesSvg'
 import {
   ALTURA_FOLGA,
@@ -70,7 +71,20 @@ export interface CategoriaBarra {
    * completo continua na tabela equivalente e no tooltip. Com ele, o eixo mostra todos os rótulos, sem pular.
    */
   eixo?: { curto: string; mes?: string }
+  /**
+   * Categoria da cauda (ex.: faixas acima do prazo seguro no histograma do O3): barra com padrão listrado,
+   * explicada pela legenda `rotuloCauda`. Quem diz quais são é o servidor; o componente não decide.
+   */
+  cauda?: boolean
   valores: Record<string, number | null>
+}
+
+/** Linha vertical sobre uma categoria do eixo X, com o rótulo escrito sobre ela (histograma do O3, F2). */
+export interface MarcaNaCategoria {
+  /** Rótulo da categoria onde a linha cai, como em `CategoriaBarra.rotulo` (indicado pelo servidor). */
+  categoria: string
+  rotulo: string
+  traco: 'tracejado' | 'solido'
 }
 
 export interface ReferenciaBarra {
@@ -108,6 +122,13 @@ export interface BarrasProps {
   unidade?: string
   formatar?: (v: number) => string
   referencias?: readonly ReferenciaBarra[]
+  /**
+   * Linhas verticais sobre categorias do eixo X (só em colunas). O rótulo fica escrito sobre a linha e a
+   * descrição vai no `aria-label`; categoria que não existe no gráfico não desenha a linha.
+   */
+  marcasNaCategoria?: readonly MarcaNaCategoria[]
+  /** Legenda das categorias com `cauda`; sem ela, a cauda não entra na legenda. */
+  rotuloCauda?: string
   /**
    * Faixa sombreada entre um mínimo e um máximo (ex.: vazão O4, e o molde de O3, O9 e T4), com a linha
    * de mediana em `referencias`. Entra na legenda; é desenhada atrás das barras.
@@ -224,6 +245,36 @@ function RotuloCurto({
   )
 }
 
+interface RotuloMarcaProps {
+  x: number
+  y: number
+  rotulo: string
+  categoria: string
+  indice: number
+}
+
+/** O viewBox da linha de referência é cartesiano (x, y do topo); o tipo do recharts também admite o polar. */
+const xDaMarca = (v: unknown): number => (v as { x?: number } | undefined)?.x ?? 0
+const yDaMarca = (v: unknown): number => (v as { y?: number } | undefined)?.y ?? 0
+
+/** Rótulo escrito sobre a linha da marca; marcas seguidas alternam a altura para não se sobrepor. */
+function RotuloMarca({ x, y, rotulo, categoria, indice }: RotuloMarcaProps) {
+  return (
+    <text
+      x={x + 4}
+      y={y + 12 + (indice % 2) * 14}
+      textAnchor="start"
+      fill="var(--texto)"
+      fontSize={EIXO.tick.fontSize}
+      fontWeight={600}
+      role="img"
+      aria-label={`${rotulo}, na faixa ${categoria}`}
+    >
+      {rotulo}
+    </text>
+  )
+}
+
 /** Colunas ou barras (simples, agrupadas, empilhadas, 100%). Padrão listrado em períodos em andamento. */
 export function Barras({
   categorias,
@@ -234,6 +285,8 @@ export function Barras({
   unidade = 'itens',
   formatar = (v) => fmtInteiro(v),
   referencias = [],
+  marcasNaCategoria = [],
+  rotuloCauda,
   faixa,
   linha,
   descricao,
@@ -275,6 +328,7 @@ export function Barras({
     __rotulo: c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo,
     __andamento: c.emAndamento ?? false,
     __outros: c.outros !== undefined,
+    __cauda: c.cauda ?? false,
     ...c.valores,
   }))
   const eixoCurto = new Map(
@@ -305,7 +359,7 @@ export function Barras({
   const totalDe = (c: CategoriaBarra) => cfg.reduce((t, s) => t + (c.valores[s.chave] ?? 0), 0)
   const semValor = (c: CategoriaBarra) => cfg.every((s) => c.valores[s.chave] == null)
   const textoTotal = (c: CategoriaBarra) =>
-    `${c.rotulo}: ${formatar(totalDe(c))} ${unidade}${c.emAndamento ? ' (em andamento, ainda pode mudar)' : ''}`
+    textoTotalDica(c.rotulo, formatar(totalDe(c)), unidade, c.emAndamento)
   const totais = new Map(
     comTotal
       ? noGrafico
@@ -404,6 +458,12 @@ export function Barras({
   if (faixa) legenda.push({ rotulo: faixa.rotulo, cor: 7, padrao: 'pontos' })
   for (const r of referencias)
     legenda.push({ rotulo: r.rotulo, cor: 7, traco: r.traco ?? 'tracejado' })
+  const marcas = horizontal
+    ? []
+    : marcasNaCategoria.filter((m) => noGrafico.some((c) => c.rotulo === m.categoria))
+  for (const m of marcas) legenda.push({ rotulo: m.rotulo, cor: 7, traco: m.traco })
+  if (rotuloCauda && noGrafico.some((c) => c.cauda))
+    legenda.push({ rotulo: rotuloCauda, cor: 7, padrao: 'listras' })
   if (linha) legenda.push({ rotulo: linha.rotulo, cor: 7, traco: 'solido' })
   if (categorias.some((c) => c.emAndamento))
     legenda.push({ rotulo: 'Em andamento (fora das estatísticas)', cor: 7, padrao: 'listras' })
@@ -614,6 +674,32 @@ export function Barras({
               strokeDasharray={traco(r.traco) ?? '6 4'}
             />
           ))}
+          {marcas.map((m, i) => {
+            const alvo = noGrafico.find((c) => c.rotulo === m.categoria)
+            const x = alvo?.emAndamento ? `${alvo.rotulo} (em andamento)` : m.categoria
+            return (
+              <ReferenceLine
+                key={`${m.rotulo}-${m.categoria}`}
+                x={x}
+                yAxisId="esq"
+                stroke="var(--texto)"
+                strokeWidth={2}
+                strokeDasharray={m.traco === 'tracejado' ? '6 4' : undefined}
+                label={{
+                  content: (props) => (
+                    <RotuloMarca
+                      x={xDaMarca(props.viewBox)}
+                      y={yDaMarca(props.viewBox)}
+                      rotulo={m.rotulo}
+                      categoria={m.categoria}
+                      indice={i}
+                    />
+                  ),
+                }}
+                ifOverflow="visible"
+              />
+            )
+          })}
           {cfg.map((s) => (
             <Bar
               key={s.chave}
@@ -634,7 +720,7 @@ export function Barras({
                   <Cell
                     key={i}
                     fill={
-                      d.__andamento
+                      d.__andamento || d.__cauda
                         ? preenchimento('listras', cor, uid)
                         : preenchimento(neutro ? 'liso' : s.padrao, cor, uid)
                     }

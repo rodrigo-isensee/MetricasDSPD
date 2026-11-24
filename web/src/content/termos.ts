@@ -80,7 +80,7 @@ export const TERMOS: readonly Termo[] = [
   ),
   n(
     'p50',
-    'P50 (mediana)',
+    'Tempo típico (P50)',
     'Tempo típico: 50 de cada 100 itens terminaram em até este tempo, ou seja, metade. É o valor do meio, o mesmo que a mediana.',
   ),
   n(
@@ -90,7 +90,7 @@ export const TERMOS: readonly Termo[] = [
   ),
   n(
     'p95',
-    'P95',
+    'Limite do normal (P95)',
     'Limite do normal: 95 de cada 100 itens terminaram em até este tempo. Passar daqui é exceção e merece atenção.',
   ),
   n(

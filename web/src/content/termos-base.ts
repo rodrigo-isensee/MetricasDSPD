@@ -24,3 +24,33 @@ export const leituraPercentil = (p: PercentilPublicado, valorComUnidade: string)
 
 /** Âncora do termo na Ajuda (`/ajuda#termo-p85`). */
 export const ancoraTermo = (id: string): string => `/ajuda#termo-${id}`
+
+/** Nome, sigla e "de cada 100" de cada nível, na fonte única (decisão 26a): a régua só acrescenta cor e traço. */
+export const NIVEIS_PERCENTIL: Record<
+  PercentilPublicado,
+  { nome: string; sigla: 'P50' | 'P85' | 'P95'; deCada100: 50 | 85 | 95 }
+> = {
+  p50: { nome: 'Tempo típico', sigla: 'P50', deCada100: 50 },
+  p85: { nome: 'Prazo seguro', sigla: 'P85', deCada100: 85 },
+  p95: { nome: 'Limite do normal', sigla: 'P95', deCada100: 95 },
+}
+
+/** Rótulo curto de legenda e de linha de referência: "Prazo seguro (P85)". */
+export const rotuloDoNivel = (p: PercentilPublicado): string =>
+  `${NIVEIS_PERCENTIL[p].nome} (${NIVEIS_PERCENTIL[p].sigla})`
+
+/** O que se conta e o que aconteceu com cada um na frase de "cada 100" (A2 da UX). */
+export interface TextoCada100 {
+  /** "itens" (padrão) ou "chamados". */
+  substantivo?: string
+  /** "terminaram" (padrão), "ficaram"... */
+  verbo?: string
+}
+
+/** Frase de "cada 100": "85 de cada 100 itens terminaram em até 9 dias úteis". */
+export const fraseDeCada100 = (
+  p: PercentilPublicado,
+  valorComUnidade: string,
+  { substantivo = 'itens', verbo = 'terminaram' }: TextoCada100 = {},
+): string =>
+  `${NIVEIS_PERCENTIL[p].deCada100} de cada 100 ${substantivo} ${verbo} em até ${valorComUnidade}`

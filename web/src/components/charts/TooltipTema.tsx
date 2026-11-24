@@ -1,3 +1,5 @@
+import { unidadeEmPalavras } from './unidades'
+
 interface Item {
   name?: string | number | undefined
   value?: unknown
@@ -76,7 +78,7 @@ export function TooltipTema({
                     ? v
                     : ''}
                 {unidade && cores?.[String(p.dataKey)] && typeof v === 'number'
-                  ? ` ${unidade}`
+                  ? ` ${unidadeEmPalavras(unidade)}`
                   : ''}
               </li>
             )

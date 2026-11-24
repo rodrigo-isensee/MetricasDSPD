@@ -103,6 +103,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
               <SerieLinhas
                 descricao={`Chegada e vazão por semana, prioridade ${sel.classe}`}
                 unidade="itens por semana"
+                periodo="semana"
                 formatarX={fmtDataCurta}
                 pontos={sel.semanas.map((w) => ({
                   x: w.semana,
