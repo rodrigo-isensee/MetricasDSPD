@@ -63,7 +63,9 @@ export interface ResultadoLoteComentarios {
 }
 
 /** Código de falha do lote por tipo do erro do cliente (R6-7): `toque_comentarios_http_<status>` ou `toque_comentarios_<tipo>`. Nunca a mensagem. */
-export const codigoDoErro = (prefixo: string, e: ErroBusinessMap): string => (e.tipo === 'http' ? `${prefixo}_http_${String(e.status)}` : `${prefixo}_${e.tipo}`);
+/** `http` leva o status; `indisponivel` leva a última causa (`http_503` ou `rede`, K-613) quando o cliente a informou. */
+export const codigoDoErro = (prefixo: string, e: ErroBusinessMap): string =>
+  e.tipo === 'http' ? `${prefixo}_http_${String(e.status)}` : e.tipo === 'indisponivel' && e.causa !== undefined ? `${prefixo}_indisponivel_${e.causa.toLowerCase().replace(' ', '_')}` : `${prefixo}_${e.tipo}`;
 const codigoDaFalha = (e: ErroBusinessMap): string => codigoDoErro('toque_comentarios', e);
 
 async function lerLote(cliente: Pick<ClienteHttp, 'get'>, ids: readonly string[], saida: ResultadoLoteComentarios, contar: (caminho: string) => void): Promise<void> {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CAMPOS_WORKLOG, ErroBusinessMap, TETO_WORKLOG, type ClienteHttp } from '../../../plataforma/http.js';
+import { CAMPOS_WORKLOG, ErroBusinessMap, falhaGravada, TETO_WORKLOG, type ClienteHttp } from '../../../plataforma/http.js';
 
 // Pedido 059 (K-193), A2 e A3, e pedido 063 (K-200, ADR 0025 revisada): leitura do `/loggedTime` por lote de cards. A API PAGINA: cada
 // consulta pede `page=1`, lê `pagination.all_pages` e pede `page=2..all_pages`, com os mesmos parâmetros. Cada página é entregue a `aoLer`
@@ -99,7 +99,7 @@ export async function lerLote(
       if (!(e instanceof ErroBusinessMap) || !(NAO_FATAIS.has(e.tipo) || e.tipo === 'limite-bytes')) throw e;
       // resposta grande demais: divide por cards (relê; a staging não duplica); erro de rede ou de forma não divide
       if (e.tipo === 'limite-bytes' && cards.length > 1) return dividir();
-      return aoLer({ cards, itens: [], completo: false, falha: e.tipo });
+      return aoLer({ cards, itens: [], completo: false, falha: falhaGravada(e) });
     }
     if (paginas === null) {
       // contingência: sem `pagination` não há como saber se há mais registros; página cheia é tratada como possivelmente truncada

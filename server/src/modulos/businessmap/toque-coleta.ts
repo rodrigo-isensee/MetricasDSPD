@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
-import { ErroBusinessMap, type ClienteHttp } from '../../plataforma/http.js';
+import { ErroBusinessMap, falhaGravada, type ClienteHttp } from '../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
 import { ErroColetaBm, exigirEsquemaSemSeedNoPool } from './coleta.js';
 import { ORIENTACAO_RECONHECER, recusaSemReconhecimento } from './controle-coleta.js';
@@ -337,7 +337,7 @@ export async function coletarToque(d: DepsToque, modo: ModoToque): Promise<Resum
       x.r.parada = 'fatal';
       x.r.falhas += 1;
       x.r.errosPorCodigo[e.tipo] = (x.r.errosPorCodigo[e.tipo] ?? 0) + 1;
-      await registrarFalha(d.pool, S, coletaId, null, e.tipo);
+      await registrarFalha(d.pool, S, coletaId, null, falhaGravada(e));
     }
     const { r } = x;
     r.chamadas = chamadas;

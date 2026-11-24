@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { CAMPOS_WORKLOG, criarClienteHttp, ErroBusinessMap, lotesDeUserIds, LOTE_USER_IDS, type ConfigHttp, type EventoHttp } from '../src/plataforma/http.js';
+import { CAMPOS_WORKLOG, criarClienteHttp, ErroBusinessMap, falhaGravada, lotesDeUserIds, LOTE_USER_IDS, type ConfigHttp, type EventoHttp } from '../src/plataforma/http.js';
 
 // Servidor falso local: nenhuma chamada ao BusinessMap real. Cada servidor guarda o que recebeu.
 const CHAVE = 'chave-secreta-de-teste-0123456789';
@@ -212,6 +212,8 @@ describe('cliente HTTP: redirect, segredo e erros', () => {
     const c = criarClienteHttp(cfg(eco.url), { ...k, log: (e) => eventos.push(e) });
     const e = await falhaDe(c.get('/cards'));
     expect(e.tipo).toBe('indisponivel');
+    expect(e).toMatchObject({ status: 500, causa: 'HTTP 500' });
+    expect(falhaGravada(e as ErroBusinessMap)).toBe('indisponivel (HTTP 500)');
     expect(eco.pedidos).toHaveLength(3);
     expect(e.cause).toBeUndefined();
     const visivel = [e.message, e.stack ?? '', JSON.stringify(e), String(e), JSON.stringify(eventos), JSON.stringify(Object.entries(e))].join('\n');
@@ -229,6 +231,9 @@ describe('cliente HTTP: redirect, segredo e erros', () => {
     expect(e.tipo).toBe('indisponivel');
     expect(e.cause).toBeUndefined();
     expect(e.message).toBe('GET /boards: erro de rede ECONNREFUSED (3 tentativas)');
+    expect(e).toMatchObject({ causa: 'rede' });
+    expect(e.status).toBeUndefined();
+    expect(falhaGravada(e as ErroBusinessMap)).toBe('indisponivel (rede)');
     expect(e.message).not.toContain('127.0.0.1');
     expect(k.esperas).toEqual([1000, 4000]);
   });
@@ -335,7 +340,7 @@ describe('cliente HTTP: 401, 403 e 429', () => {
     const f = await novo((_q, r) => json(r, 429, { retry_after: 2, detalhe: 'interno' }));
     const k = relogio();
     const e = await falhaDe(criarClienteHttp(cfg(f.url), k).get('/boards'));
-    expect(e).toMatchObject({ tipo: 'indisponivel', status: 429 });
+    expect(e).toMatchObject({ tipo: 'indisponivel', status: 429, causa: 'HTTP 429' });
     expect(e.message).not.toContain('interno');
     expect(k.esperas).toEqual([2000, 2000, 2000, 2000, 2000]);
     expect(f.pedidos).toHaveLength(6);
@@ -493,5 +498,28 @@ describe('cliente HTTP: limitador e páginas', () => {
     const e = await falhaDe(criarClienteHttp(cfg(g.url)).listarPaginas('/boards', { esquemaItem: z.object({ a: z.number() }) }));
     expect(e.tipo).toBe('formato');
     expect(e.message).not.toContain('"x"');
+  });
+});
+
+describe('K-613: causa da falha de disponibilidade', () => {
+  it('429 curto esgotado segue indisponivel (não interrompe a coleta) com a causa HTTP 429; o longo continua limite-requisicoes', async () => {
+    const f = await subir((_q, r) => json(r, 429, { retry_after: 1 }));
+    try {
+      const e = await falhaDe(criarClienteHttp(cfg(f.url), relogio()).get('/boards'));
+      expect(e).toMatchObject({ tipo: 'indisponivel', status: 429 });
+      expect(falhaGravada(e as ErroBusinessMap)).toBe('indisponivel (HTTP 429)');
+    } finally {
+      await new Promise<void>((ok) => f.server.close(() => ok()));
+    }
+  });
+
+  it('5xx com o último status diferente do primeiro grava o último', async () => {
+    const f = await subir((_q, r, n) => json(r, n === 1 ? 500 : 503, {}));
+    try {
+      const e = await falhaDe(criarClienteHttp(cfg(f.url), relogio()).get('/boards'));
+      expect(falhaGravada(e as ErroBusinessMap)).toBe('indisponivel (HTTP 503)');
+    } finally {
+      await new Promise<void>((ok) => f.server.close(() => ok()));
+    }
   });
 });

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import { contarColetasDoSeed, descreverColetasDoSeed, tomarTravaDoSeed } from '../../plataforma/db/guarda-seed.js';
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
-import { ErroBusinessMap, type ClienteHttp } from '../../plataforma/http.js';
+import { ErroBusinessMap, falhaGravada, type ClienteHttp } from '../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
 import { CAMPOS_CARD, cardTemEtiqueta, CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, extrairResponsaveis, revisionIdDaTransicao, transicoesDoCard, type DominiosCamposCustomizados, type MapaTagsDeClasse } from './allow-list.js';
 import { conferirParametros, hashesDaColeta } from './controle-coleta.js';
@@ -349,7 +349,7 @@ export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<Res
     } catch (e) {
       if (!(e instanceof ErroBusinessMap)) throw e;
       x.falhas.push(e.tipo);
-      await registrarFalha(d.pool, S, coletaId, 'tags', null, e.tipo);
+      await registrarFalha(d.pool, S, coletaId, 'tags', null, falhaGravada(e));
       fatal = true;
     }
     for (const quadro of d.quadros) {
@@ -364,7 +364,7 @@ export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<Res
           if (!(e instanceof ErroBusinessMap)) throw e;
           c.falhas += 1;
           x.falhas.push(e.tipo);
-          await registrarFalha(d.pool, S, coletaId, `card_${quadro}_${estado}`, null, e.tipo);
+          await registrarFalha(d.pool, S, coletaId, `card_${quadro}_${estado}`, null, falhaGravada(e));
           fatal = !NAO_FATAIS.has(e.tipo);
         }
         streams.push(c);

@@ -121,7 +121,7 @@ describe('lerLote: divisão no teto de 1000 (CT-71, ADR 0025 item 4)', () => {
     expect(fs[0]).toMatchObject({ completo: false, falha: 'formato' });
     const s5 = await subir([registroWorklog()], { falharCards: ['9100000000'] });
     const f5 = await ler(cliente(s5), ['9100000000']);
-    expect(f5[0]).toMatchObject({ completo: false, falha: 'indisponivel' });
+    expect(f5[0]).toMatchObject({ completo: false, falha: 'indisponivel (HTTP 500)' });
   });
   it('o histórico e as categorias nunca são chamados pela leitura (contador zero; o falso responderia 403 ao primeiro)', async () => {
     const s = await subir([registroWorklog()]);

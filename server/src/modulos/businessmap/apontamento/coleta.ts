@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { esquemasDoAmbiente, type Esquemas } from '../../../plataforma/db/esquemas.js';
 import { emTransacao, type Consultavel, type PoolLike } from '../../../plataforma/db/pool.js';
-import { ErroBusinessMap, type ClienteHttp } from '../../../plataforma/http.js';
+import { ErroBusinessMap, falhaGravada, type ClienteHttp } from '../../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../../operacao/index.js';
 import { ErroColetaBm, exigirEsquemaSemSeedNoPool, SOBREPOSICAO_S } from '../coleta.js';
 import { resolverResponsaveis } from '../usuarios.js';
@@ -355,7 +355,7 @@ export async function coletarApontamentos(d: DepsApontamento, modo: ModoApontame
       if (!(e instanceof ErroBusinessMap)) throw e;
       fatal = true;
       x.falhas.push(e.tipo);
-      await registrarFalha(d.pool, S, coletaId, 'apontamento', null, e.tipo);
+      await registrarFalha(d.pool, S, coletaId, 'apontamento', null, falhaGravada(e));
     }
     if (recusaEmMassa(x)) {
       x.falhas.push('recusa_em_massa');

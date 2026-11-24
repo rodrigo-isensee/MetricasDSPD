@@ -1,6 +1,6 @@
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
-import { CAMPOS_USERS, ErroBusinessMap, lotesDeUserIds, type ClienteHttp } from '../../plataforma/http.js';
+import { CAMPOS_USERS, ErroBusinessMap, falhaGravada, lotesDeUserIds, type ClienteHttp } from '../../plataforma/http.js';
 import { SAL_MINIMO_BYTES, usuariosSuprimidos } from './apontamento/supressao.js';
 import { desembrulhar } from './spike-forma.js';
 
@@ -80,7 +80,7 @@ export async function resolverResponsaveis(
       corpo = await cliente.get('/users', { consulta: { fields: CAMPOS_USERS, user_ids: lote } });
     } catch (e) {
       if (!(e instanceof ErroBusinessMap)) throw e;
-      falha = e.tipo;
+      falha = falhaGravada(e);
       break;
     }
     // só o que foi pedido: id que a API devolver a mais não entra
