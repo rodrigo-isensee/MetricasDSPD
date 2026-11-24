@@ -325,7 +325,11 @@ export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<Res
       } catch (e) {
         x.falhas.push(codigoDe(e));
         if (e instanceof ErroReferencia) x.motivosPendentes.push(...e.pendentes);
-        await registrarFalha(d.pool, S, coletaId, 'referencia', null, codigoDe(e));
+        // K-614: cada chave pendente (só ids) vira uma linha com a chave em id_origem, para a consulta e a tela de coletas.
+        // Chave fora do formato da coluna (ASCII visível, até 64) não é gravada (segue no resultado). Sem chave, a linha única de antes. O motivo é do dono (U-1).
+        const chaves = e instanceof ErroReferencia ? e.pendentes.filter((k) => k.length <= 64 && /^[\x21-\x7E]+$/.test(k)) : [];
+        if (chaves.length === 0) await registrarFalha(d.pool, S, coletaId, 'referencia', null, codigoDe(e));
+        else for (const k of chaves) await registrarFalha(d.pool, S, coletaId, 'referencia', k, codigoDe(e));
       }
     }
     const streams: ResumoStream[] = [];

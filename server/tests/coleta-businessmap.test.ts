@@ -413,9 +413,24 @@ describe('F3: referência da F2 chamada pelo comando', () => {
     });
     const r = await coletarCards(m.deps, carga);
     expect(r).toMatchObject({ estado: 'parcial', referencia: null, motivosPendentes: ['ref_coluna:25|2532'], falhas: { 'referencia-motivo': 1 } });
-    expect(m.banco.estado.falhas).toEqual([{ entidade: 'referencia', idOrigem: null, erro: 'referencia-motivo' }]);
+    expect(m.banco.estado.falhas).toEqual([{ entidade: 'referencia', idOrigem: 'ref_coluna:25|2532', erro: 'referencia-motivo' }]); // K-614: a chave (só ids) vai ao controle
     expect(m.banco.estado.stg).toHaveLength(1);
-    expect(JSON.stringify(m.banco.estado)).not.toContain('2532'); // as chaves vão só ao resultado, nunca ao banco
+  });
+
+  it('K-614: uma linha por chave pendente; chave fora do formato não é gravada e, sem chave, fica a linha única', async () => {
+    const m = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35], {
+      etapaReferencia: () => Promise.reject(new ErroReferencia('motivo', 'x', ['ref_coluna:25|1', 'ref_tipo_card:7', 'com espaço'])),
+    });
+    await coletarCards(m.deps, carga);
+    expect(m.banco.estado.falhas).toEqual([
+      { entidade: 'referencia', idOrigem: 'ref_coluna:25|1', erro: 'referencia-motivo' },
+      { entidade: 'referencia', idOrigem: 'ref_tipo_card:7', erro: 'referencia-motivo' },
+    ]);
+    const v = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35], {
+      etapaReferencia: () => Promise.reject(new ErroReferencia('motivo', 'x')),
+    });
+    await coletarCards(v.deps, carga);
+    expect(v.banco.estado.falhas).toEqual([{ entidade: 'referencia', idOrigem: null, erro: 'referencia-motivo' }]);
   });
 
   it('ErroColetaBm carrega o código', () => {
