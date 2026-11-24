@@ -111,11 +111,12 @@ export const lerCalendario = (db: Consultavel, S: Esquemas): Promise<CalendarioD
 export interface ColetaLida { id: string; status: 'sucesso' | 'parcial' | 'falha'; iniciadoEm: Date; finalizadoEm: Date }
 type RowColeta = { coleta_id: string; status: ColetaLida['status']; iniciado_em: Date; finalizado_em: Date };
 
-/** Última coleta do worklog (`tarefa = 'apontamento'`) que terminou, e a última bem-sucedida: o mínimo de `ctl_coleta` para o frescor. */
+/** Última coleta do worklog (`tarefa = 'apontamento'`) que terminou, e a última bem-sucedida: o mínimo de `ctl_coleta` para o frescor. A linha do `bm:apontamento-tipo-passado` (K-599 L3, `parametros.tipo = 'tipo_passado'`) não é leitura da API e não conta (R4). */
 export async function lerUltimasColetas(db: Consultavel, S: Esquemas): Promise<{ ultima: ColetaLida | null; ultimaOk: ColetaLida | null }> {
   const sql = (extra: string): string =>
     `SELECT coleta_id, status, iniciado_em, finalizado_em FROM ${S.bm}.ctl_coleta
-     WHERE tarefa = 'apontamento' AND status <> 'em_andamento' AND finalizado_em IS NOT NULL${extra}
+     WHERE tarefa = 'apontamento' AND status <> 'em_andamento' AND finalizado_em IS NOT NULL
+       AND COALESCE(parametros ->> 'tipo', '') <> 'tipo_passado'${extra}
      ORDER BY finalizado_em DESC, coleta_id DESC LIMIT 1`;
   const lida = (x: RowColeta | undefined): ColetaLida | null =>
     x === undefined ? null : { id: String(x.coleta_id), status: x.status, iniciadoEm: x.iniciado_em, finalizadoEm: x.finalizado_em };

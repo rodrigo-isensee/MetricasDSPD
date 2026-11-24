@@ -22,7 +22,8 @@ export const COLUNAS_API_APONTAMENTO: Readonly<Record<string, readonly string[]>
   'bm.ref_apontamento_subgrupo': ['codigo', 'rotulo', 'incluido_por_versao_id'],
   'bm.ref_apontamento_termo': ['incluido_por_versao_id'],
   'bm.ref_apontamento_regra_tipo': ['incluido_por_versao_id'],
-  'bm.ctl_coleta': ['coleta_id', 'tarefa', 'status', 'iniciado_em', 'finalizado_em'],
+  // `parametros` (K-599 L3): o frescor ignora a linha `tipo = 'tipo_passado'`; guarda tipo, hash do host e datas, sem pessoa nem texto livre.
+  'bm.ctl_coleta': ['coleta_id', 'tarefa', 'status', 'iniciado_em', 'finalizado_em', 'parametros'],
   // Pedido 063 (K-200, ADR 0020 R4-5 revista): estado de cobertura por card (sem pessoa nem horas); nunca `ctl_coleta_falha`.
   'bm.ctl_apontamento_cobertura': ['cobertura_sk', 'card_id', 'estado', 'detectado_em'],
   'core.ref_calendario': ['calendario_id', 'offset_minutos'],

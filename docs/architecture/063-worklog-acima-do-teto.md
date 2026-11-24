@@ -32,7 +32,7 @@ Conferência com a constituição: o projeto não tem `docs/constituicao.md`; co
 
 **Na API do projeto (o que chega à tela):**
 
-- O papel `dspd_api_apontamento` lê de `ctl_coleta` só `coleta_id, tarefa, status, iniciado_em, finalizado_em` (`COLUNAS_API_APONTAMENTO`, `grants.ts`). Ele **não tem acesso a `ctl_coleta_falha`**.
+- O papel `dspd_api_apontamento` lê de `ctl_coleta` só `coleta_id, tarefa, status, iniciado_em, finalizado_em, parametros` (`parametros` só para o frescor ignorar a linha `tipo_passado`, K-599 L3; guarda host em hash e datas, sem pessoa) (`COLUNAS_API_APONTAMENTO`, `grants.ts`). Ele **não tem acesso a `ctl_coleta_falha`**.
 - `GET /api/apontamento` (`servico.ts`, `montarApontamento`) devolve só `frescor: { selo, ultimaColetaOk }`. O selo vem de `seloFrescor`, que só tem quatro valores: `sem-coleta`, `falha`, `atrasado` e `atual`. Coleta `parcial` não tem selo próprio. Sem nenhuma coleta `sucesso`, o selo é `sem-coleta`.
 - `useApontamento.ts` só repassa a resposta. **Hoje nenhum dado diz à tela quais cards estão incompletos.** O único registro dos 5 cards são as 5 linhas `lote_no_teto` da coleta 8 em `ctl_coleta_falha`.
 

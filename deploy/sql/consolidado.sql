@@ -2149,7 +2149,7 @@ GRANT SELECT (incluido_por_versao_id) ON dspd_bm.ref_apontamento_termo TO dspd_a
 
 GRANT SELECT (incluido_por_versao_id) ON dspd_bm.ref_apontamento_regra_tipo TO dspd_api_apontamento;
 
-GRANT SELECT (coleta_id, tarefa, status, iniciado_em, finalizado_em) ON dspd_bm.ctl_coleta TO dspd_api_apontamento;
+GRANT SELECT (coleta_id, tarefa, status, iniciado_em, finalizado_em, parametros) ON dspd_bm.ctl_coleta TO dspd_api_apontamento;
 
 GRANT SELECT (cobertura_sk, card_id, estado, detectado_em) ON dspd_bm.ctl_apontamento_cobertura TO dspd_api_apontamento;
 
