@@ -1,11 +1,30 @@
 import { ID_SEM_PROJETO, respostaApontamentoSchema } from '@metricas-dspd/contratos';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { montarEsquemas, S_PADRAO } from '../src/plataforma/db/esquemas.js';
 import { nomeDoOrigin, nomesAceitos, origemPermitida } from '../src/modulos/apontamento/hosts.js';
 import { abrirPoolApontamento, criarRede, type RedeDaAba } from '../src/modulos/apontamento/index.js';
 import { serializadorDaAba } from '../src/modulos/apontamento/rotas.js';
 import { criarDublePg, type Chamada, type Resposta } from './duble-pg.js';
+
+// K548-4 (A1 da segurança): gancho que acrescenta chave a mais no corpo montado, na raiz ou em todo objeto, para provar que a rota segue na forma estrita.
+const extra = vi.hoisted(() => ({ modo: 'nenhum' as 'nenhum' | 'raiz' | 'todos' }));
+vi.mock('../src/modulos/apontamento/servico.js', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../src/modulos/apontamento/servico.js')>();
+  const injetar = (v: unknown, fundo: boolean): unknown => {
+    if (Array.isArray(v)) return v.map((x) => injetar(x, fundo));
+    if (typeof v !== 'object' || v === null) return v;
+    const filhos = Object.entries(v).map(([k, x]) => [k, fundo ? injetar(x, fundo) : x]);
+    return { ...Object.fromEntries(filhos), email: 'x@y.z' };
+  };
+  return {
+    ...original,
+    montarApontamento: async (...a: Parameters<typeof original.montarApontamento>) => {
+      const corpo = await original.montarApontamento(...a);
+      return extra.modo === 'nenhum' ? corpo : (injetar(corpo, extra.modo === 'todos') as typeof corpo);
+    },
+  };
+});
 
 // Pedido 059 (K-193), trilha B4: rota única `GET /api/apontamento` contra banco falso (o SQL de verdade é provado em `apontamento-rota.pg.test.ts`).
 // Casos do plano de testes: CA-AP-3 (log e erro), CA-AP-4 (interruptor), CA-AP-5 (nenhuma outra rota), CA-AP-6 (consulta estrita), CA-AP-7 (cabeçalhos),
@@ -73,6 +92,23 @@ async function montar(op: Opcoes & { nomesReais?: boolean; redeLocal?: string; h
 }
 const get = (app: Awaited<ReturnType<typeof montar>>['app'], url: string, headers: Record<string, string> = {}) =>
   app.inject({ method: 'GET', url, headers: { host: 'localhost:3000', ...headers } });
+
+describe('K548-4 A1: a rota serializa a forma estrita (R3, AB5)', () => {
+  it.each(['raiz', 'todos'] as const)('chave a mais no corpo montado (%s): 500 INTERNAL_ERROR sem o dado', async (modo) => {
+    const { app } = await montar();
+    extra.modo = 'nenhum';
+    expect((await get(app, '/api/apontamento')).statusCode).toBe(200);
+    extra.modo = modo;
+    try {
+      const r = await get(app, '/api/apontamento');
+      expect(r.statusCode).toBe(500);
+      expect(r.json()).toEqual({ error: { code: 'INTERNAL_ERROR', message: 'Erro interno.' } });
+      expect(r.body).not.toContain('x@y.z');
+    } finally {
+      extra.modo = 'nenhum';
+    }
+  });
+});
 
 describe('GET /api/apontamento: resposta', () => {
   it('devolve o contrato, só BusinessMap, calculado pela biblioteca, com no-store e sem CORS (CA-AP-7, CT-30)', async () => {

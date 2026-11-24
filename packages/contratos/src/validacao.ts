@@ -2,6 +2,16 @@ import { z } from 'zod'
 import type { MetricaId } from './comum'
 import type { ResultadoDe } from './metricas'
 import * as s from './schemas'
+import { versaoCriterioSchema } from './comum'
+import { estadoColetaSchema, paginaColetasSchema } from './coletas'
+import { respostaApontamentoSchema } from './apontamento'
+import { paraLeitura } from './leitura'
+import {
+  opcoesFiltroFluxoSchema,
+  opcoesFiltroSustentacaoSchema,
+  referenciaSchema,
+} from './referencia'
+import { semDadoRealSchema } from './origem'
 import {
   resultadoO19,
   resultadoT10,
@@ -113,3 +123,20 @@ export type ItensMeta = z.infer<typeof itensMetaSchema>
 /** O2 como a API devolve (e como o mock se alinha): o DTO do contrato mais `itensMeta`. */
 export const resultadoO2PaginadoSchema = s.resultadoO2.extend({ itensMeta: itensMetaSchema })
 export type ResultadoO2Paginado = z.infer<typeof resultadoO2PaginadoSchema>
+
+/**
+ * Formas de leitura (ADR 0036 D3, K-548): as mesmas dos schemas estritos acima, derivadas por `paraLeitura`, com
+ * chave desconhecida descartada em todo nível. Só o front lê por elas; o servidor segue com as estritas.
+ */
+export const SCHEMAS_RESULTADO_LEITURA = Object.fromEntries(
+  Object.entries(SCHEMAS_RESULTADO).map(([id, schema]) => [id, paraLeitura(schema)]),
+) as typeof SCHEMAS_RESULTADO
+export const resultadoO2PaginadoLeitura = paraLeitura(resultadoO2PaginadoSchema)
+export const semDadoRealLeitura = paraLeitura(semDadoRealSchema)
+export const opcoesFiltroFluxoLeitura = paraLeitura(opcoesFiltroFluxoSchema)
+export const opcoesFiltroSustentacaoLeitura = paraLeitura(opcoesFiltroSustentacaoSchema)
+export const referenciaLeitura = paraLeitura(referenciaSchema)
+export const versaoCriterioLeitura = paraLeitura(versaoCriterioSchema)
+export const estadoColetaLeitura = paraLeitura(estadoColetaSchema)
+export const paginaColetasLeitura = paraLeitura(paginaColetasSchema)
+export const respostaApontamentoLeitura = paraLeitura(respostaApontamentoSchema)
