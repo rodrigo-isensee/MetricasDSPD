@@ -190,7 +190,7 @@ describe('T14: participação do meu time no projeto (Q-T14-1 = B, Q-T14-5 = D, 
       expect(p?.meuTime.status, `n=${comTime} semTime=${semTime}`).toBe(status)
       expect(p?.meuTime).toMatchObject({ k: 4, n: comTime })
       expect(p?.total).toBe(comTime + semTime)
-      if (status === 'insuficiente') expect(p?.meuTime).not.toHaveProperty('pct')
+      if (status === 'insuficiente') expect(p?.meuTime).toHaveProperty('pct')
     }
   })
 
@@ -399,6 +399,7 @@ describe('T14: participação do meu time no projeto (Q-T14-1 = B, Q-T14-5 = D, 
       k: 6,
       n: 12,
       minimo: 20,
+      pct: 50,
     })
   })
 

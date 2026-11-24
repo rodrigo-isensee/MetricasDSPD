@@ -136,9 +136,15 @@ describe('E6: datas do portfólio (D-7, CA-20)', () => {
   it('fronteira 19/20: percentual e P50/P85 do deslize só com 20 projetos; a lista sai sempre', () => {
     const l19 = lote(19)
     const r19 = calcularE6(ctxDe(l19.cards), F, extDe(l19.mapa))
-    expect(r19.naData).toEqual({ status: 'insuficiente', k: 8, n: 19, minimo: 20 })
+    expect(r19.naData).toEqual({
+      status: 'insuficiente',
+      k: 8,
+      n: 19,
+      minimo: 20,
+      pct: (8 / 19) * 100,
+    })
     expect(r19.deslize).toMatchObject({ status: 'insuficiente', n: 19 })
-    expect(r19.deslize).not.toHaveProperty('valor')
+    expect(r19.deslize).toHaveProperty('valor')
     expect(r19.projetos).toHaveLength(19)
 
     const l20 = lote(20)

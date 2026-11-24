@@ -18,6 +18,8 @@ import {
   estatisticaSchema,
   marcacaoCriterioSchema,
   percentisSchema,
+  PISO_AMOSTRA,
+  SEM_VALOR_ABAIXO_DO_PISO,
   taxaSchema,
 } from './comum'
 
@@ -50,17 +52,19 @@ export const pctDiasUteisSchema = z.discriminatedUnion('status', [
     totalDiasUteis: z.number(),
     pct: z.number(),
   }),
-  z.object({
-    status: z.literal('insuficiente'),
-    bloqueios: z
-      .number()
-      .int()
-      .max(MINIMO_AMOSTRA - 1),
-    diasUteis: z.number(),
-    totalDiasUteis: z.number(),
-    minimo: z.literal(MINIMO_AMOSTRA),
-    pct: z.exactOptional(z.number()),
-  }),
+  z
+    .object({
+      status: z.literal('insuficiente'),
+      bloqueios: z
+        .number()
+        .int()
+        .max(MINIMO_AMOSTRA - 1),
+      diasUteis: z.number(),
+      totalDiasUteis: z.number(),
+      minimo: z.literal(MINIMO_AMOSTRA),
+      pct: z.exactOptional(z.number()),
+    })
+    .refine((o) => o.pct === undefined || o.bloqueios >= PISO_AMOSTRA, SEM_VALOR_ABAIXO_DO_PISO),
 ])
 export type PctDiasUteis = z.infer<typeof pctDiasUteisSchema>
 

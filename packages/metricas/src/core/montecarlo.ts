@@ -9,8 +9,8 @@ import { ordenar, percentilOrdenado } from './percentil'
  * misturar BusinessMap com Acelerato nem story com frente ou projeto, porque a função só recebe uma
  * amostra. A amostra traz os itens entregues por período (dia útil ou semana) dentro da janela móvel.
  *
- * Regra de 20 itens: `n` é o total de itens entregues na janela (a soma da vazão); abaixo de 20 a
- * previsão é `insuficiente` e a simulação nem roda. O resultado é sempre P50/P85/P95, nunca média.
+ * Regra do limite (ADR 0039, decisão 11a): `n` é o total de itens entregues na janela (a soma da vazão); de 1 a 19 a
+ * previsão sai `insuficiente` COM `valor` (amostra pequena); com 0 item a simulação nem roda. O resultado é sempre P50/P85/P95, nunca média.
  */
 
 /** Gerador pseudoaleatório injetado: devolve números em [0, 1). Nunca `Math.random` dentro do núcleo. */

@@ -69,7 +69,13 @@ describe("T13: dependências entre quadros (D-14' = A, R-4 = sim)", () => {
         vinculo('removido', { removido_em: t('2026-09-15T09:00:00-03:00') }),
       ]),
     )
-    expect(story(r)?.entregas).toEqual({ status: 'insuficiente', k: 2, n: 3, minimo: 20 })
+    expect(story(r)?.entregas).toEqual({
+      status: 'insuficiente',
+      k: 2,
+      n: 3,
+      minimo: 20,
+      pct: (2 / 3) * 100,
+    })
     expect(story(r)?.semDado).toBe(0)
   })
 
@@ -166,7 +172,7 @@ describe("T13: dependências entre quadros (D-14' = A, R-4 = sim)", () => {
     expect(c19?.grupoAbaixoDoMinimo).toBe('sem')
     expect(c19?.com.status).toBe('ok')
     expect(c19?.sem).toMatchObject({ status: 'insuficiente', n: 19 })
-    expect(c19?.sem).not.toHaveProperty('valor')
+    expect(c19?.sem).toHaveProperty('valor')
 
     const sem20 = grupo('s', 20, 'Melhoria', false)
     const r20 = calcularT13(ctxDe([...com.cards, ...sem20.cards]), F, extDe(com.vinculos))

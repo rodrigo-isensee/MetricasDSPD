@@ -75,8 +75,14 @@ describe('O25: descarte', () => {
     expect(ok.encerrados).toMatchObject({ status: 'ok', k: 5, n: 22 })
     expect(ok.encerrados.status === 'ok' && ok.encerrados.pct).toBeCloseTo((5 / 22) * 100, 6)
     const pouco = calcularO25(ctxDe([...entregues(3), descartadoDepois('d1')]), F)
-    expect(pouco.encerrados).toEqual({ status: 'insuficiente', k: 1, n: 4, minimo: 20 })
-    expect(JSON.stringify(pouco.encerrados)).not.toContain('pct')
+    expect(pouco.encerrados).toEqual({
+      status: 'insuficiente',
+      k: 1,
+      n: 4,
+      minimo: 20,
+      pct: 25,
+    })
+    expect(JSON.stringify(pouco.encerrados)).toContain('pct')
     expect(ok.base).toMatchObject({ n: 22 })
     expect(SCHEMAS_RESULTADO.O25.safeParse(ok).success).toBe(true)
   })
@@ -97,7 +103,7 @@ describe('O25: descarte', () => {
     const mel = r.consumido.depoisDoInicio.porTipo[0]!
     expect(mel).toMatchObject({ tipo: 'Melhoria', itens: 2, diasUteis: 4 })
     expect(mel.estatistica).toMatchObject({ status: 'insuficiente', n: 2 })
-    expect(JSON.stringify(mel.estatistica)).not.toContain('p50')
+    expect(JSON.stringify(mel.estatistica)).toContain('p50')
   })
 
   it('com 20 descartados depois do início publica P50/P85/P95 do consumido; o antes do início não entra', () => {

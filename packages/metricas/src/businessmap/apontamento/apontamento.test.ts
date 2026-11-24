@@ -449,14 +449,45 @@ describe('qualidade: flags não excludentes, completo e o3', () => {
     expect(q.geral.porFlag[0]?.pct).toEqual({ status: 'ok', n: 32, pct: (5 / 32) * 100 })
   })
 
-  it('por pessoa: percentual só com 20 apontamentos ou mais; abaixo, só contagem; sem pessoa fica fora', () => {
+  it('por pessoa: com 20 ou mais, ok; com 1 a 19, insuficiente com pct (amostra pequena, 18b); sem pessoa fica fora', () => {
     const q = calcularQualidade(cenario(), new Set())
     expect(q.porPessoa.map((p) => p.pessoaRef)).toEqual(['p1', 'p2'])
     const [p1, p2] = q.porPessoa
     expect(p1?.completos).toMatchObject({ status: 'ok', k: 20, n: 25 })
-    expect(p2?.completos).toEqual({ status: 'insuficiente', k: 0, n: 5, minimo: 20 })
+    expect(p2?.completos).toEqual({
+      status: 'insuficiente',
+      k: 0,
+      n: 5,
+      minimo: 20,
+      pct: 0,
+    })
     expect(p2?.porFlag.every((f) => f.pct.status === 'insuficiente')).toBe(true)
     expect(p1?.porFlag.every((f) => f.pct.status === 'ok')).toBe(true)
+  })
+
+  it('por pessoa com 1 e com 19 apontamentos: insuficiente com k, n e pct (decisão 18b)', () => {
+    const ls = [
+      ...muitas(1, { pessoaRef: 'p1' }),
+      ...muitas(19, { pessoaRef: 'p2', flags: ['sem-comentario'] }),
+      ...muitas(20, { pessoaRef: 'p3' }),
+    ]
+    const q = calcularQualidade(ls, new Set())
+    const por = (ref: string) => q.porPessoa.find((p) => p.pessoaRef === ref)
+    expect(por('p1')?.completos).toEqual({
+      status: 'insuficiente',
+      k: 1,
+      n: 1,
+      minimo: 20,
+      pct: 100,
+    })
+    expect(por('p2')?.completos).toEqual({
+      status: 'insuficiente',
+      k: 0,
+      n: 19,
+      minimo: 20,
+      pct: 0,
+    })
+    expect(por('p3')?.completos).toEqual({ status: 'ok', k: 20, n: 20, pct: 100 })
   })
 
   it('valor atípico entra como flag e tira o apontamento de "completo"', () => {

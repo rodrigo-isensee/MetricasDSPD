@@ -69,13 +69,31 @@ d('O21 Fluxo reverso com dado real (099, lote A1): PostgreSQL, papel dspd_api', 
     expect(r.corpo.matriz.celulas.length).toBeGreaterThan(0)
   }, 60_000)
 
-  it('(b) abaixo de 20 entregas a taxa é "insuficiente", sem percentual; cada grupo do par com × sem só tem estatística com 20 itens', async () => {
-    const curto = await o21(`periodo=custom&de=${DIA}&ate=${DIA}`)
-    expect(curto.status).toBe(200)
+  it('(b) abaixo de 20 entregas a taxa é "insuficiente": com n 0 fica sem percentual; de 1 a 19, com o percentual da amostra pequena; cada grupo do par com × sem só tem estatística com 20 itens', async () => {
+    // n 0 (decisão 11a: o percentual só existe a partir de 1 item): um domingo sem entregas.
+    const vazio = await o21(`periodo=custom&de=${DIA}&ate=${DIA}`)
+    expect(vazio.status).toBe(200)
+    expect(vazio.corpo.entregas.n).toBe(0)
+    expect(vazio.corpo.entregas.status).toBe('insuficiente')
+    expect(vazio.corpo.entregas.minimo).toBe(20)
+    expect(vazio.corpo.entregas).not.toHaveProperty('pct')
+    // n de 1 a 19: procura, a partir do fim, a menor janela que já tenha entregas (a semente decide qual; a suposição fica explícita aqui).
+    let curto: Awaited<ReturnType<typeof o21>> | undefined
+    for (const dias of [3, 7, 14, 21, 30, 45, 60, 90]) {
+      const de = new Date(Date.UTC(2026, 9, 9) - dias * 86_400_000).toISOString().slice(0, 10)
+      const r = await o21(`periodo=custom&de=${de}&ate=2026-10-09`)
+      expect(r.status).toBe(200)
+      if (r.corpo.entregas.n >= 1) {
+        curto = r
+        break
+      }
+    }
+    expect(curto, 'nenhuma janela de até 90 dias com entregas na semente').toBeDefined()
+    if (!curto) return
     expect(curto.corpo.entregas.n).toBeLessThan(20)
     expect(curto.corpo.entregas.status).toBe('insuficiente')
     expect(curto.corpo.entregas.minimo).toBe(20)
-    expect(curto.corpo.entregas).not.toHaveProperty('pct')
+    expect(curto.corpo.entregas.pct).toBeGreaterThanOrEqual(0)
     const longo = await o21('periodo=12m')
     for (const c of longo.corpo.comparacoes)
       for (const g of [c.com, c.sem]) {

@@ -249,11 +249,11 @@ describe('pedido 105 (E7.504): T15 tamanho das sprints, pela mesma janela do T8'
     expect(j.estatistica.valor).toEqual({ p50: 6, p85: 6, p95: 6, media: 6 }); // 02/09 a 10/09, menos o feriado de 07/09;
   });
 
-  it('com 19 sprints só a contagem, sem estatística', async () => {
+  it('com 19 sprints a estatística sai insuficiente (amostra pequena), com o valor e o aviso', async () => {
     const { j } = await t15(mundo(19));
     expect(j.sprintsNoRecorte).toBe(19);
     expect(j.estatistica.status).toBe('insuficiente');
-    expect(j.estatistica).not.toHaveProperty('valor');
+    expect(j.estatistica.valor).toEqual({ p50: 6, p85: 6, p95: 6, media: 6 }); // mesmas sprints do caso de 20
   });
 
   it('sem as duas datas ou acima de 30 dias úteis: fora da conta e contada, igual ao T8', async () => {

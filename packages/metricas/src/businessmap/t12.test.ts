@@ -178,7 +178,7 @@ describe('T12: qualidade da entrada por área (D-8 = A)', () => {
     })
     expect(r.areas[1]).toEqual({
       area: 'Comercial',
-      taxa: { status: 'insuficiente', k: 4, n: 19, minimo: 20 },
+      taxa: { status: 'insuficiente', k: 4, n: 19, minimo: 20, pct: (4 / 19) * 100 },
     })
     expect(r.total).toMatchObject({ status: 'ok', k: 9, n: 39 })
     expect(r.base).toMatchObject({ n: 39, unidade: 'demandas criadas' })

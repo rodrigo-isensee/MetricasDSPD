@@ -86,7 +86,7 @@ describe('TENDENCIA_FLUXO', () => {
     )
     const mel19 = mes(r19, '2026-08').p85PorTipo.find((c) => c.tipo === 'Melhoria')!
     expect(mel19.estatistica).toMatchObject({ status: 'insuficiente', n: 19, minimo: 20 })
-    expect('valor' in mel19.estatistica).toBe(false)
+    expect('valor' in mel19.estatistica).toBe(true)
     expect(mes(r19, '2026-08').concluidos).toBe(19)
     expect(r19.base).toMatchObject({ n: 19, unidade: 'itens concluídos' })
   })
@@ -297,6 +297,7 @@ describe('TENDENCIA_SUST', () => {
       k: 19,
       n: 19,
       minimo: 20,
+      pct: 100,
     })
     expect(r19.base).toMatchObject({ n: 19, unidade: 'chamados abertos' })
   })
@@ -346,7 +347,13 @@ describe('S3.janela', () => {
       ctxAC(baseAC([...p(5, 'P2', '2026-09-10'), ...p(14, 'P3', '2026-09-11')]), H),
       FS,
     )
-    expect(pouco.janela.p1p2).toEqual({ status: 'insuficiente', k: 5, n: 19, minimo: 20 })
+    expect(pouco.janela.p1p2).toEqual({
+      status: 'insuficiente',
+      k: 5,
+      n: 19,
+      minimo: 20,
+      pct: (5 / 19) * 100,
+    })
   })
   it('a janela é o período inteiro (não a soma de meses) e respeita período custom', () => {
     const base = baseAC([...p(20, 'P1', '2026-09-10'), ...p(3, 'P3', '2026-07-20')])

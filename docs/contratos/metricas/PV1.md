@@ -545,15 +545,15 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
             {
               "codigo": "resolve",
               "faixas": [
-                {"faixa":1,"contagem":{"status":"insuficiente","k":0,"n":4,"minimo":20}},
-                {"faixa":2,"contagem":{"status":"insuficiente","k":2,"n":4,"minimo":20}}
+                {"faixa":1,"contagem":{"status":"insuficiente","k":0,"n":4,"minimo":20,"pct":0}},
+                {"faixa":2,"contagem":{"status":"insuficiente","k":2,"n":4,"minimo":20,"pct":50}}
               ]
             },
             {
               "codigo": "prazo",
               "faixas": [
-                {"faixa":1,"contagem":{"status":"insuficiente","k":1,"n":4,"minimo":20}},
-                {"faixa":2,"contagem":{"status":"insuficiente","k":1,"n":4,"minimo":20}}
+                {"faixa":1,"contagem":{"status":"insuficiente","k":1,"n":4,"minimo":20,"pct":25}},
+                {"faixa":2,"contagem":{"status":"insuficiente","k":1,"n":4,"minimo":20,"pct":25}}
               ]
             }
           ]
@@ -569,15 +569,18 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
             {
               "codigo": "resolve",
               "faixas": [
-                {"faixa":1,"contagem":{"status":"insuficiente","k":0,"n":3,"minimo":20}},
-                {"faixa":2,"contagem":{"status":"insuficiente","k":1,"n":3,"minimo":20}}
+                {"faixa":1,"contagem":{"status":"insuficiente","k":0,"n":3,"minimo":20,"pct":0}},
+                {
+                  "faixa": 2,
+                  "contagem": {"status":"insuficiente","k":1,"n":3,"minimo":20,"pct":33.33333333333333}
+                }
               ]
             },
             {
               "codigo": "prazo",
               "faixas": [
-                {"faixa":1,"contagem":{"status":"insuficiente","k":0,"n":3,"minimo":20}},
-                {"faixa":2,"contagem":{"status":"insuficiente","k":0,"n":3,"minimo":20}}
+                {"faixa":1,"contagem":{"status":"insuficiente","k":0,"n":3,"minimo":20,"pct":0}},
+                {"faixa":2,"contagem":{"status":"insuficiente","k":0,"n":3,"minimo":20,"pct":0}}
               ]
             }
           ]
@@ -598,8 +601,14 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         "status": "publicado",
         "n": 14,
         "concordam": [
-          {"codigo":"resolve","contagem":{"status":"insuficiente","k":9,"n":14,"minimo":20}},
-          {"codigo":"prazo","contagem":{"status":"insuficiente","k":11,"n":14,"minimo":20}}
+          {
+            "codigo": "resolve",
+            "contagem": {"status":"insuficiente","k":9,"n":14,"minimo":20,"pct":64.28571428571429}
+          },
+          {
+            "codigo": "prazo",
+            "contagem": {"status":"insuficiente","k":11,"n":14,"minimo":20,"pct":78.57142857142857}
+          }
         ]
       }
     }

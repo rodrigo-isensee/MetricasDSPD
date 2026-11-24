@@ -1,6 +1,6 @@
 # Contrato da métrica EI_FL3
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL3. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL3. Público: time (back-end, front-end, QA). Revisão: 2026-11-24.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -306,6 +306,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         "status": "insuficiente",
         "n": 3,
         "minimo": 20,
+        "valor": {"cliente":113.27,"time":65.84,"indicePct":41.87,"acimaDe50":false},
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [

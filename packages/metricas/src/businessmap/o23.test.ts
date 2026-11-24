@@ -114,7 +114,13 @@ describe('O23: estoque parado dentro do WIP (bloco parados do O2)', () => {
     const r = calcularO2(criarContextoBM(base, HOJE_TESTE, CALENDARIO_PADRAO), F)
     const velhos = r.itens.filter((i) => i.semMoverHaDiasUteis > LIMITE_PARADO_DIAS_UTEIS).length
     expect(r.parados.limiteDiasUteis).toBe(5)
-    expect(r.parados.taxa).toEqual({ status: 'insuficiente', k: velhos, n: 3, minimo: 20 })
+    expect(r.parados.taxa).toEqual({
+      status: 'insuficiente',
+      k: velhos,
+      n: 3,
+      minimo: 20,
+      pct: (velhos / 3) * 100,
+    })
     expect(velhos).toBeGreaterThan(0)
     expect(velhos).toBeLessThan(3)
     expect(r.parados.porEtapa.reduce((s, e) => s + e.k, 0)).toBe(velhos)

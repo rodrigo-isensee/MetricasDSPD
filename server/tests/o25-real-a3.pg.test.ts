@@ -74,14 +74,14 @@ d('O25 Descarte com dado real (099, lote A3): PostgreSQL, papel dspd_api', () =>
     }
   }, 60_000);
 
-  it('(b) abaixo de 20 encerrados a taxa é "insuficiente", sem percentual', async () => {
+  it('(b) abaixo de 20 encerrados a taxa é "insuficiente", com o percentual da amostra pequena (de 1 a 19)', async () => {
     const r = await o25(`periodo=custom&de=${DIA_DO_DESCARTE}&ate=${DIA_DO_DESCARTE}`);
     expect(r.status).toBe(200);
     expect(r.corpo.encerrados.n).toBeGreaterThan(0);
     expect(r.corpo.encerrados.n).toBeLessThan(20);
     expect(r.corpo.encerrados.status).toBe('insuficiente');
     expect(r.corpo.encerrados.minimo).toBe(20);
-    expect(r.corpo.encerrados).not.toHaveProperty('pct');
+    expect(r.corpo.encerrados.pct).toBeGreaterThanOrEqual(0);
   }, 60_000);
 
   it('(c) nenhum campo de pessoa, de motivo nem de comentário de descarte na resposta', async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { METRICA_IDS, MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
+import { METRICA_IDS, MINIMO_AMOSTRA, PISO_AMOSTRA } from '@metricas-dspd/contratos'
 import { fonteDaMetrica } from '@metricas-dspd/contratos'
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao'
 import type { FiltrosFluxo, FiltrosSustentacao } from '@metricas-dspd/contratos'
@@ -47,9 +47,15 @@ function conferirRegraDos20(no: unknown, caminho: string, falhas: string[]): voi
   if (o.status === 'ok' && typeof o.n === 'number' && 'valor' in o && o.n < MINIMO_AMOSTRA)
     falhas.push(`${caminho}: ok com n=${o.n}`)
   if (o.status === 'insuficiente') {
-    if ('valor' in o) falhas.push(`${caminho}: insuficiente carrega valor`)
-    if (typeof o.n === 'number' && o.n >= MINIMO_AMOSTRA)
-      falhas.push(`${caminho}: insuficiente com n=${o.n}`)
+    // ADR 0039: de PISO_AMOSTRA a 19 o insuficiente carrega valor/pct (amostra pequena); com 0 item, nunca.
+    const n = typeof o.n === 'number' ? o.n : (o.bloqueios as number | undefined)
+    const comNumero = 'valor' in o || 'pct' in o
+    if (typeof n === 'number' && n >= MINIMO_AMOSTRA)
+      falhas.push(`${caminho}: insuficiente com n=${n}`)
+    if (typeof n === 'number' && n < PISO_AMOSTRA && comNumero)
+      falhas.push(`${caminho}: insuficiente com n=${n} carrega número`)
+    if (typeof n === 'number' && n >= PISO_AMOSTRA && n < MINIMO_AMOSTRA && !comNumero)
+      falhas.push(`${caminho}: amostra pequena (n=${n}) sem valor nem pct`)
   }
   for (const [k, v] of Object.entries(o)) conferirRegraDos20(v, `${caminho}.${k}`, falhas)
 }

@@ -88,8 +88,14 @@ describe('O21: fluxo reverso', () => {
     expect(ok.entregas).toMatchObject({ status: 'ok', k: 5, n: 20 })
     expect(ok.entregas.status === 'ok' && ok.entregas.pct).toBe(25)
     const pouco = calcularO21(ctxDe([...ids('s', 15, sem), ...ids('c', 4, com)]), F)
-    expect(pouco.entregas).toEqual({ status: 'insuficiente', k: 4, n: 19, minimo: 20 })
-    expect(JSON.stringify(pouco.entregas)).not.toContain('pct')
+    expect(pouco.entregas).toEqual({
+      status: 'insuficiente',
+      k: 4,
+      n: 19,
+      minimo: 20,
+      pct: (4 / 19) * 100,
+    })
+    expect(JSON.stringify(pouco.entregas)).toContain('pct')
     expect(ok.base).toMatchObject({ n: 20, unidade: 'entregas' })
     expect(SCHEMAS_RESULTADO.O21.safeParse(ok).success).toBe(true)
   })
@@ -191,7 +197,7 @@ describe('O21: fluxo reverso', () => {
       sem: { status: 'insuficiente', n: 19 },
     })
     expect(grupo(3, 4)).toMatchObject({ grupoAbaixoDoMinimo: 'ambos' })
-    expect(JSON.stringify(grupo(19, 20)?.com)).not.toContain('p50')
+    expect(JSON.stringify(grupo(19, 20)?.com)).toContain('p50')
   })
 
   it('regra 7: o par é por tipo; tipos nunca se juntam e cada grupo conta só dentro do seu tipo', () => {

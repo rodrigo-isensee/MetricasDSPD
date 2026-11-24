@@ -40,7 +40,13 @@ const pares = (n: number, extra: Partial<EspecCard> = {}): EspecCard[] =>
 describe('O24: ordem de chegada', () => {
   it('um card que inicia com um mais antigo, do mesmo grupo, ainda esperando está fora de ordem (CA-17)', () => {
     const r = calcularO24(ctxDe([card('a', C1, I2), card('b', C2, I1)]), F)
-    expect(r.inicios).toEqual({ status: 'insuficiente', k: 1, n: 2, minimo: 20 })
+    expect(r.inicios).toEqual({
+      status: 'insuficiente',
+      k: 1,
+      n: 2,
+      minimo: 20,
+      pct: 50,
+    })
     expect(r.meses).toEqual([
       { mes: '2026-08', emOrdem: 0, foraDeOrdem: 0, emAndamento: false },
       { mes: '2026-09', emOrdem: 1, foraDeOrdem: 1, emAndamento: false },
@@ -80,7 +86,7 @@ describe('O24: ordem de chegada', () => {
     const pouco = calcularO24(ctxDe(pares(19)), F).custo.porTipo[0]!
     expect(pouco).toMatchObject({ ultrapassados: 19 })
     expect(pouco.estatistica).toMatchObject({ status: 'insuficiente', n: 19 })
-    expect(JSON.stringify(pouco.estatistica)).not.toContain('p50')
+    expect(JSON.stringify(pouco.estatistica)).toContain('p50')
   })
 
   it('regra 7: o custo é por tipo e cada tipo exige 20 (nunca juntos)', () => {

@@ -12,7 +12,7 @@ import {
   somarHorasUteis,
 } from './calendario'
 import { criteriosDe, marcacoesNoPeriodo } from './criterios'
-import { estatisticaEspera, indiceEspera, pontoEspera } from './espera'
+import { estatisticaEspera, indiceEspera, pontoEspera, pontoEsperaAmostraPequena } from './espera'
 import { contarFaixas, indiceFaixa } from './histograma'
 import { janelaDeslocada, janelaMovel } from './janela'
 import { ordenarNeutro } from './ordenar'
@@ -113,9 +113,18 @@ describe('espera invisível: bordas', () => {
     expect(indiceEspera(10, 4)).toBe(60)
   })
 
-  it('estatística e ponto só publicam com 20 itens ou mais', () => {
+  it('o ponto mensal só publica com 20 itens ou mais; de 1 a 19 as medianas vão no irmão', () => {
     const itens = (n: number) => Array.from({ length: n }, (_, i) => ({ cliente: 10 + i, time: 4 }))
-    expect(estatisticaEspera(itens(19), janela).status).toBe('insuficiente')
+    const e19 = estatisticaEspera(itens(19), janela)
+    expect(e19).toMatchObject({ status: 'insuficiente', n: 19 })
+    expect(e19).toHaveProperty('valor')
+    expect(estatisticaEspera(itens(0), janela)).not.toHaveProperty('valor')
+    expect(pontoEsperaAmostraPequena(itens(0))).toBeUndefined()
+    expect(pontoEsperaAmostraPequena(itens(20))).toBeUndefined()
+    expect(pontoEsperaAmostraPequena(itens(19))).toMatchObject({
+      n: 19,
+      valor: { cliente: 19, time: 4 },
+    })
     const ok = estatisticaEspera(itens(20), janela)
     expect(ok.status).toBe('ok')
     expect(pontoEspera(itens(19))).toEqual({ n: 19, cliente: null, time: null, indicePct: null })

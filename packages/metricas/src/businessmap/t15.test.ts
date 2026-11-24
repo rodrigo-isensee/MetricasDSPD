@@ -68,7 +68,7 @@ describe('T15: tamanho das sprints', () => {
     const r = calcularT15(ctxDe(m.cards), F, extReal(m.sprints, m.vinc))
     expect(r.sprintsNoRecorte).toBe(19)
     expect(r.estatistica.status).toBe('insuficiente')
-    expect(r.estatistica).not.toHaveProperty('valor')
+    expect(r.estatistica).toHaveProperty('valor')
     expect(SCHEMAS_RESULTADO.T15.safeParse(r).success).toBe(true)
   })
 
