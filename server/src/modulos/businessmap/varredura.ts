@@ -3,8 +3,9 @@ import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
 import { comTravaDaFonte } from '../../plataforma/db/trava.js';
 import { ErroBusinessMap, type ClienteHttp } from '../../plataforma/http.js';
+import { INICIO_DOS_DADOS, instanteInicioDosDados } from '@metricas-dspd/metricas/core';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
-import { ErroColetaBm, ESTADOS, exigirEsquemaSemSeedNoPool, filtroDeData, inicioDaCarga, type EstadoCard } from './coleta.js';
+import { ErroColetaBm, ESTADOS, exigirEsquemaSemSeedNoPool, type EstadoCard } from './coleta.js';
 import { desembrulhar } from './spike-forma.js';
 
 // F5 do plano 052 (T2.2, parte 2; K-530): varredura semanal de PRESENÇA dos cards e reconciliação de contagem. Só GET `/cards` com `fields`
@@ -80,7 +81,7 @@ interface LeituraQuadro {
   completo: boolean;
   /** Todos os ids vistos no quadro, nos três estados (a presença). */
   todos: Set<string>;
-  /** Ids que entram na contagem do recorte (ativos, e arquivados e descartados a partir do início da carga). */
+  /** Ids que entram na contagem do recorte (ativos, e arquivados e descartados a partir do corte das métricas). */
   recorte: Set<string>;
   arquivadosNoRecorte: Set<string>;
   lidos: Record<EstadoCard, number>;
@@ -103,15 +104,6 @@ async function fecharInterrompidas(pool: PoolLike, S: Esquemas, agora: Date): Pr
   for (const l of r.rows) {
     await emTransacao(pool, (db) => fecharColeta(db, { fonte: 'businessmap', coletaId: l.coleta_id, status: 'falha', erroResumo: 'desconhecido: execução anterior interrompida', agora }, S));
   }
-}
-
-/** Início do recorte da contagem: o da última carga inicial concluída (o mesmo piso de arquivados e descartados da base); sem carga, hoje menos 12 meses. */
-async function inicioDoRecorte(db: Consultavel, S: Esquemas, agora: Date): Promise<string> {
-  const r = await db.query<{ inicio: string | null }>(
-    `SELECT parametros ->> 'inicio_carga' AS inicio FROM ${S.bm}.ctl_coleta
-     WHERE tarefa = 'coleta_incremental' AND status = 'sucesso' AND parametros ->> 'tipo' = 'carga_inicial' ORDER BY coleta_id DESC LIMIT 1`);
-  const inicio = r.rows[0]?.inicio;
-  return typeof inicio === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(inicio) ? inicio : inicioDaCarga(agora);
 }
 
 /** Lista os ids de um quadro nos três estados, página por página. Falha de leitura (indisponível, tempo, formato) marca o quadro incompleto e segue. */
@@ -149,14 +141,18 @@ async function lerQuadro(d: DepsVarredura, S: Esquemas, coletaId: number, quadro
   return l;
 }
 
-interface CardDaBase { id_origem: string; quadro_id: string; arquivado: boolean }
+interface CardDaBase { id_origem: string; quadro_id: string; arquivado: boolean; archived_at: string | null; discarded_at: string | null }
+
+/** Mesma regra da ferramenta (`lerQuadro`), decidida pelo estado gravado: arquivado usa só `archived_at`; senão, com `discarded_at`, usa ele; ativo sempre conta (data ausente ou ilegível conta como dentro). */
+const baseNoRecorte = (c: CardDaBase, desde: number): boolean =>
+  c.arquivado ? dentroDoRecorte(c.archived_at, desde) : c.discarded_at !== null ? dentroDoRecorte(c.discarded_at, desde) : true;
 
 /** Última versão de cada card (de qualquer quadro) que não está marcada como excluída, só dos quadros configurados. */
 async function cardsDaBase(db: Consultavel, S: Esquemas, quadros: readonly number[]): Promise<CardDaBase[]> {
   const r = await db.query<CardDaBase>(
-    `SELECT id_origem, quadro_id, arquivado FROM (
-       SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado FROM ${S.bm}.stg_card ORDER BY id_origem, stg_sk DESC
-     ) u WHERE NOT excluido_detectado AND quadro_id = ANY($1::text[])`, [quadros.map(String)]);
+    `SELECT u.id_origem, u.quadro_id, u.arquivado, s.payload ->> 'archived_at' AS archived_at, s.payload ->> 'discarded_at' AS discarded_at FROM (
+       SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado, stg_sk FROM ${S.bm}.stg_card ORDER BY id_origem, stg_sk DESC
+     ) u JOIN ${S.bm}.stg_card s ON s.stg_sk = u.stg_sk WHERE NOT u.excluido_detectado AND u.quadro_id = ANY($1::text[])`, [quadros.map(String)]);
   return r.rows;
 }
 
@@ -191,8 +187,9 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
   const inicio = d.agora();
   const dia = diaCivil(inicio);
   await fecharInterrompidas(d.pool, S, inicio);
-  const recorteDesde = await inicioDoRecorte(d.pool, S, inicio);
-  const desde = Date.parse(filtroDeData(recorteDesde));
+  // K-569 (ADR 0037): o corte geral das métricas vem da biblioteca (03:00Z = 00:00 de Brasília), o mesmo instante dos dois lados da contagem
+  const desde = instanteInicioDosDados();
+  const recorteDesde: string = INICIO_DOS_DADOS;
   const aberta = await d.pool.query<{ coleta_id: string }>(
     `INSERT INTO ${S.bm}.ctl_coleta (tarefa, iniciado_em, status, sobreposicao_s, versao_coletor, parametros)
      VALUES ('${TAREFA_VARREDURA}', $1, 'em_andamento', 0, $2, $3::jsonb) RETURNING coleta_id`,
@@ -247,9 +244,10 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
       quadros.push(resumo);
       if (!l.completo) continue;
       const doQuadro = base.filter((c) => c.quadro_id === String(quadro) && !retirados.has(c.id_origem));
+      const doRecorte = doQuadro.filter((c) => baseNoRecorte(c, desde));
       const pares: [string, number, number][] = [
-        ['cards_no_recorte', l.recorte.size, doQuadro.length],
-        ['arquivados_no_recorte', l.arquivadosNoRecorte.size, doQuadro.filter((c) => c.arquivado).length],
+        ['cards_no_recorte', l.recorte.size, doRecorte.length],
+        ['arquivados_no_recorte', l.arquivadosNoRecorte.size, doRecorte.filter((c) => c.arquivado).length],
       ];
       for (const [tipo, ferramenta, naBase] of pares) {
         const pct = divergenciaPct(ferramenta, naBase);

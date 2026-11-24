@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { ErroColetaBm } from '../src/modulos/businessmap/coleta.js';
 import { analisarArgumentosVarredura, divergenciaPct, executarVarredura, varrerPresenca, type DepsVarredura } from '../src/modulos/businessmap/varredura.js';
+import { INICIO_DOS_DADOS, instanteInicioDosDados } from '@metricas-dspd/metricas/core';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { criarClienteHttp } from '../src/plataforma/http.js';
 import { subirServidorBm, type Cartao, type ServidorBm } from './businessmap-coleta-duble.js';
@@ -13,7 +14,8 @@ const abertos: ServidorBm[] = [];
 afterEach(async () => { for (const s of abertos.splice(0)) await s.fechar(); });
 
 const card = (id: number, extra: Cartao = {}): Cartao => ({ card_id: id, ...extra });
-interface Base { id_origem: string; quadro_id: string; arquivado: boolean }
+interface Base { id_origem: string; quadro_id: string; arquivado: boolean; archived_at: string | null; discarded_at: string | null }
+/** `inicioCarga` fica só para provar que uma carga inicial recente não muda o recorte (o código não consulta mais inicio_carga). */
 interface OpBanco { base?: Base[]; inicioCarga?: string; travaOcupada?: boolean; reconciliacaoJaGravada?: boolean; interrompidas?: string[]; baseFalha?: boolean; fechamentoFalha?: boolean; semRowCount?: boolean }
 
 function banco(op: OpBanco = {}) {
@@ -27,7 +29,6 @@ function banco(op: OpBanco = {}) {
     const v = c.valores;
     if (t.startsWith('SELECT coleta_id')) return (op.interrompidas ?? []).map((id) => ({ coleta_id: id }));
     if (t.includes('pg_try_advisory_lock')) return [{ ok: op.travaOcupada !== true }];
-    if (t.includes("parametros ->> 'inicio_carga'")) return op.inicioCarga === undefined ? [] : [{ inicio: op.inicioCarga }];
     if (t.startsWith('INSERT INTO dspd_bm.ctl_coleta (')) return [{ coleta_id: '77' }];
     if (t.includes('SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado')) return op.baseFalha === true ? new Error('banco caiu: valor-sensivel') : op.base ?? [];
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
@@ -53,7 +54,8 @@ async function montar(cards: Record<string, Cartao[]>, op: OpBanco = {}, quadros
   const deps: DepsVarredura = { cliente, pool: bd.pool, S, quadros, hostBase: 'bm.exemplo.test', agora: () => AGORA };
   return { servidor, bd, deps };
 }
-const base = (ids: number[], quadro = '35', arquivado = false): Base[] => ids.map((i) => ({ id_origem: String(i), quadro_id: quadro, arquivado }));
+const base = (ids: number[], quadro = '35', arquivado = false, datas: Partial<Pick<Base, 'archived_at' | 'discarded_at'>> = {}): Base[] =>
+  ids.map((i) => ({ id_origem: String(i), quadro_id: quadro, arquivado, archived_at: null, discarded_at: null, ...datas }));
 
 describe('K-530: varredura de presença', () => {
   it('exclusão abaixo da guarda: nova versão com excluido_detectado, nenhum UPDATE/DELETE em stg_card, contagem da base já sem o marcado', async () => {
@@ -338,6 +340,88 @@ describe('K-530: varredura de presença', () => {
   it('argumentos: nenhum é aceito', () => {
     expect(() => analisarArgumentosVarredura([])).not.toThrow();
     expect(() => analisarArgumentosVarredura(['--x'])).toThrow(ErroColetaBm);
+  });
+});
+
+describe('K-569: a reconciliação conta arquivados e descartados a partir de 01/01/2025 nos dois lados', () => {
+  const cenario = async (inicioCarga?: string) =>
+    montar(
+      {
+        '35|active': [card(1)],
+        '35|archived': [card(2, { archived_at: '2025-01-01T02:59:59Z' }), card(3, { archived_at: '2025-01-01T03:00:00Z' })],
+        '35|discarded': [card(4, { discarded_at: '2025-01-01T02:59:59Z' }), card(5, { discarded_at: '2025-01-01T03:00:00Z' })],
+      },
+      {
+        base: [
+          ...base([1]),
+          ...base([2], '35', true, { archived_at: '2025-01-01T02:59:59Z' }),
+          ...base([3], '35', true, { archived_at: '2025-01-01T03:00:00Z' }),
+          ...base([4], '35', false, { discarded_at: '2025-01-01T02:59:59Z' }),
+          ...base([5], '35', false, { discarded_at: '2025-01-01T03:00:00Z' }),
+        ],
+        inicioCarga,
+      },
+    );
+
+  it('borda 02:59:59Z (fora) e 03:00:00Z (dentro): arquivado e descartado ficam fora ou dentro nos dois lados (fronteira >=)', async () => {
+    const { bd, deps } = await cenario();
+    await varrerPresenca(deps);
+    // dentro: ativo 1, arquivado 3, descartado 5; a base conta o mesmo, sem divergência
+    expect(bd.reconciliacoes[0]!.slice(2, 6)).toEqual(['cards_no_recorte', 3, 3, 0]);
+    expect(bd.reconciliacoes[1]!.slice(2, 6)).toEqual(['arquivados_no_recorte', 1, 1, 0]);
+  });
+
+  it('S1: arquivado com archived_at em 2025 e discarded_at em 2024 conta nos dois lados (a base decide pelo estado gravado)', async () => {
+    const { bd, deps } = await montar(
+      { '35|active': [], '35|archived': [card(7, { archived_at: '2025-06-01T00:00:00Z', discarded_at: '2024-06-01T00:00:00Z' })], '35|discarded': [] },
+      { base: base([7], '35', true, { archived_at: '2025-06-01T00:00:00Z', discarded_at: '2024-06-01T00:00:00Z' }) },
+    );
+    await varrerPresenca(deps);
+    expect(bd.reconciliacoes[0]!.slice(2, 6)).toEqual(['cards_no_recorte', 1, 1, 0]);
+    expect(bd.reconciliacoes[1]!.slice(2, 6)).toEqual(['arquivados_no_recorte', 1, 1, 0]);
+  });
+
+  it('base com carga inicial recente (2025-11-02) usa o mesmo corte de 01/01/2025, e o recorte_desde do controle é o corte', async () => {
+    const { bd, deps } = await cenario('2025-11-02');
+    await varrerPresenca(deps);
+    expect(bd.reconciliacoes[0]!.slice(2, 5)).toEqual(['cards_no_recorte', 3, 3]);
+    const abertura = bd.chamadas.find((c) => c.texto.startsWith('INSERT INTO dspd_bm.ctl_coleta ('))!;
+    expect(JSON.parse(abertura.valores[2] as string).recorte_desde).toBe(INICIO_DOS_DADOS);
+    expect(instanteInicioDosDados()).toBe(Date.parse('2025-01-01T03:00:00Z'));
+  });
+
+  it('oráculo ADR 0037 §3: a leitura da API não leva parâmetro de data (o corte é aplicado na reconciliação, não na consulta)', async () => {
+    const { servidor, deps } = await cenario();
+    await varrerPresenca(deps);
+    const consultas = servidor.pedidos.filter((p) => p.caminho.endsWith('/cards'));
+    expect(consultas.length).toBeGreaterThan(0);
+    for (const p of consultas) {
+      const chaves = [...p.consulta.keys()];
+      expect(chaves.filter((k) => /(_from|_to|_after|_before|_since|_until|date)/i.test(k))).toEqual([]);
+      expect([...p.consulta.values()].some((v) => v.includes('2025-01-01'))).toBe(false);
+    }
+  });
+
+  it('oráculo ADR 0037 §3: arquivado às 01:00Z de 01/01/2025 (22:00 de 31/12 em Brasília) fica fora do recorte e não vira excluído', async () => {
+    const { bd, deps } = await montar(
+      { '35|active': [card(1)], '35|archived': [card(8, { archived_at: '2025-01-01T01:00:00Z' })], '35|discarded': [] },
+      { base: [...base([1]), ...base([8], '35', true, { archived_at: '2025-01-01T01:00:00Z' })] },
+    );
+    const r = await varrerPresenca(deps);
+    expect(r.excluidos.marcados).toBe(0);
+    expect(r.excluidos.candidatos).toBe(0);
+    expect(bd.marcados).toEqual([]);
+    // fora do recorte nos dois lados: só o ativo conta
+    expect(bd.reconciliacoes[0]!.slice(2, 6)).toEqual(['cards_no_recorte', 1, 1, 0]);
+    expect(bd.reconciliacoes[1]!.slice(2, 6)).toEqual(['arquivados_no_recorte', 0, 0, 0]);
+  });
+
+  it('a base traz as datas do payload (archived_at e discarded_at) na consulta da contagem', async () => {
+    const { bd, deps } = await cenario();
+    await varrerPresenca(deps);
+    const sql = bd.chamadas.map((c) => c.texto).find((t) => t.includes('SELECT DISTINCT ON (id_origem)'))!;
+    expect(sql).toContain("payload ->> 'archived_at'");
+    expect(sql).toContain("payload ->> 'discarded_at'");
   });
 });
 
