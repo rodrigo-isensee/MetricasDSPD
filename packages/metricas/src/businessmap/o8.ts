@@ -52,23 +52,20 @@ export function calcularO8(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO8 {
     )
     const res = resumoComMedia(amostra)
     const ref = p85NaJanela(todos, anterior).p85
+    const valorDe = (v: { p50: number; p85: number; media: number }) => ({
+      mediana: r2(v.p50),
+      media: r2(v.media),
+      p85: r2(v.p85),
+      acimaP85AnteriorPct:
+        ref === null ? null : r2((es.filter((e) => e.ciclo > ref).length / es.length) * 100),
+    })
+    // De 1 a 19 entregas o `valor` sai junto do insuficiente (amostra pequena, ADR 0039); com 0, sem `valor`.
     const estatistica =
       res.status === 'ok'
-        ? {
-            ...res,
-            valor: {
-              mediana: r2(res.valor.p50),
-              media: r2(res.valor.media),
-              p85: r2(res.valor.p85),
-              acimaP85AnteriorPct:
-                ref === null
-                  ? null
-                  : r2((es.filter((e) => e.ciclo > ref).length / es.length) * 100),
-            },
-          }
-        : // Insuficiente: o L1 do contrato (ADR 0039) tornou `valor` opcional, mas aqui ele é de outra forma (percentis);
-          // o cálculo ainda não o emite, então só o descartamos do tipo, sem mudar o resultado.
-          { status: res.status, n: res.n, minimo: res.minimo, janela: res.janela }
+        ? { ...res, valor: valorDe(res.valor) }
+        : res.valor === undefined
+          ? { status: res.status, n: res.n, minimo: res.minimo, janela: res.janela }
+          : { ...res, valor: valorDe(res.valor) }
     return {
       tipo,
       n: es.length,

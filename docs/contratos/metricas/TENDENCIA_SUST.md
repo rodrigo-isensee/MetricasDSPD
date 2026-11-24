@@ -1,6 +1,6 @@
 # Contrato da métrica TENDENCIA_SUST
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-24.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -244,8 +244,14 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
       "prioridades": [
         {
           "prioridade": "P1",
-          "primeiroAtendimento": {"taxa":{"status":"insuficiente","k":6,"n":6,"minimo":20},"statusMeta":"sem-referencia"},
-          "restauracao": {"taxa":{"status":"insuficiente","k":6,"n":6,"minimo":20},"statusMeta":"sem-referencia"}
+          "primeiroAtendimento": {
+            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "statusMeta": "sem-referencia"
+          },
+          "restauracao": {
+            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "statusMeta": "sem-referencia"
+          }
         },
         {
           "prioridade": "P2",
@@ -262,8 +268,14 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
       "prioridades": [
         {
           "prioridade": "P1",
-          "primeiroAtendimento": {"taxa":{"status":"insuficiente","k":6,"n":6,"minimo":20},"statusMeta":"sem-referencia"},
-          "restauracao": {"taxa":{"status":"insuficiente","k":6,"n":6,"minimo":20},"statusMeta":"sem-referencia"}
+          "primeiroAtendimento": {
+            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "statusMeta": "sem-referencia"
+          },
+          "restauracao": {
+            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "statusMeta": "sem-referencia"
+          }
         },
         {
           "prioridade": "P2",

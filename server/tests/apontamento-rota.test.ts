@@ -146,6 +146,16 @@ describe('GET /api/apontamento: resposta', () => {
     expect(por('p4').utilizacao.status).toBe('ok');
     await app.close();
   });
+  it('?pessoa= com menos de 20 apontamentos: completos (kpis e geral) com status insuficiente, n e pct (amostra pequena, 18b)', async () => {
+    const { app } = await montar({ linhas: Array.from({ length: 19 }, (_, i) => linha({ data: `2026-10-${String(1 + i).padStart(2, '0')}`, pessoa_ref: '3' })) });
+    const corpo = respostaApontamentoSchema.parse((await get(app, '/api/apontamento?pessoa=p3')).json());
+    for (const c of [corpo.kpis.completos, corpo.qualidade.geral.completos, ...corpo.qualidade.porPessoa.map((p) => p.completos)]) {
+      expect(c.status).toBe('insuficiente');
+      expect(c.n).toBe(19);
+      expect(c).toHaveProperty('pct');
+    }
+    await app.close();
+  });
   it('repassa período e filtros à consulta e à biblioteca (janela pedida, filtro por pessoa)', async () => {
     const { app, db } = await montar();
     const corpo = respostaApontamentoSchema.parse((await get(app, '/api/apontamento?de=2026-10-01&ate=2026-10-31&pessoa=p2&nivelMatriz=subgrupo')).json());

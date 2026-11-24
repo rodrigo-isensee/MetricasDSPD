@@ -1,5 +1,5 @@
-import type { Estatistica, Intervalo } from '@metricas-dspd/contratos'
-import { estatistica, publicavel } from './estatistica'
+import type { AmostraPequena, Estatistica, Intervalo } from '@metricas-dspd/contratos'
+import { amostraPequena, estatistica, publicavel } from './estatistica'
 import { mediana } from './percentil'
 
 /** Visão do cliente e do time do MESMO item (mesma unidade). */
@@ -37,7 +37,7 @@ function medianas(itens: readonly ParVisoes[]): MedianasEspera {
 
 /**
  * Estatística de UM segmento (um tipo de demanda, uma prioridade, ou o próprio nível quando a
- * granularidade já é o segmento). Abaixo de 20 itens nenhuma das duas visões é calculada.
+ * granularidade já é o segmento). De 1 a 19 itens sai `insuficiente` com o valor (amostra pequena, ADR 0039); com 0, sem valor.
  */
 export function estatisticaEspera(
   itens: readonly ParVisoes[],
@@ -53,3 +53,21 @@ export function pontoEspera(itens: readonly ParVisoes[]): PontoEspera {
   const m = medianas(itens)
   return { n: itens.length, cliente: m.cliente, time: m.time, indicePct: m.indicePct }
 }
+
+/**
+ * Irmão do ponto mensal para 1 a 19 itens (ADR 0039; o campo de corte próprio `cliente`/`time`/`indicePct` segue nulo):
+ * `n` e as medianas calculadas. Ausente com 0 item e com 20 ou mais.
+ */
+export function pontoEsperaAmostraPequena(
+  itens: readonly ParVisoes[],
+): AmostraPequenaEspera | undefined {
+  if (!amostraPequena(itens.length)) return undefined
+  const m = medianas(itens)
+  return { n: itens.length, valor: { cliente: m.cliente, time: m.time, indicePct: m.indicePct } }
+}
+
+export type AmostraPequenaEspera = AmostraPequena<{
+  cliente: number
+  time: number
+  indicePct: number
+}>

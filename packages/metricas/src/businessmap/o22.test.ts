@@ -99,7 +99,7 @@ describe("O22: primeiro toque (D-9', CA-43)", () => {
     const r19 = doTipo(calcularO22(ctxDe(c19.cards), F, extDe(c19.toques)), 'Requisição')
     const r20 = doTipo(calcularO22(ctxDe(c20.cards), F, extDe(c20.toques)), 'Requisição')
     expect(r19?.distribuicao).toMatchObject({ status: 'insuficiente', n: 19, minimo: 20 })
-    expect(r19?.distribuicao).not.toHaveProperty('valor')
+    expect(r19?.distribuicao).toHaveProperty('valor')
     expect(r19?.histograma).toBeNull()
     expect(r20?.distribuicao).toMatchObject({ status: 'ok', n: 20 })
     expect(r20?.histograma).not.toBeNull()

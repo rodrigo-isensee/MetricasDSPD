@@ -34,12 +34,20 @@ describe('preverTermino', () => {
     })
   })
 
-  it('abaixo de 20 itens entregues é insuficiente e não consome o PRNG', () => {
+  it('com 0 item entregue é insuficiente, sem valor, e não consome o PRNG', () => {
     let chamadas = 0
     const prng = () => (chamadas++, 0.5)
-    const r = preverTermino(amostra([1, 0, 3]), 5, 'semana', { prng })
-    expect(r).toMatchObject({ status: 'insuficiente', n: 4, minimo: 20 })
+    const r = preverTermino(amostra([0, 0, 0]), 5, 'semana', { prng })
+    expect(r).toMatchObject({ status: 'insuficiente', n: 0, minimo: 20 })
+    expect(r).not.toHaveProperty('valor')
     expect(chamadas).toBe(0)
+  })
+
+  it('de 1 a 19 itens entregues é insuficiente COM valor (amostra pequena, decisão 11a)', () => {
+    const r = preverTermino(amostra([1, 0, 3]), 5, 'semana', { prng: criarPrng(1), simulacoes: 50 })
+    expect(r).toMatchObject({ status: 'insuficiente', n: 4, minimo: 20 })
+    expect(r.status === 'insuficiente' && r.valor?.periodos.p50).toBeGreaterThan(0)
+    expect(r.status === 'insuficiente' && r.valor?.simulacoes).toBe(50)
   })
 
   it('exatamente 20 itens já publica', () => {
@@ -93,11 +101,13 @@ describe('preverItens', () => {
     })
   })
 
-  it('abaixo de 20 itens é insuficiente', () => {
-    expect(preverItens(amostra([2, 3]), 4, 'semana', { prng: criarPrng(1) })).toMatchObject({
-      status: 'insuficiente',
-      n: 5,
-    })
+  it('de 1 a 19 itens é insuficiente COM valor; com 0, sem valor', () => {
+    const r = preverItens(amostra([2, 3]), 4, 'semana', { prng: criarPrng(1) })
+    expect(r).toMatchObject({ status: 'insuficiente', n: 5 })
+    expect(r).toHaveProperty('valor')
+    const zero = preverItens(amostra([0, 0]), 4, 'semana', { prng: criarPrng(1) })
+    expect(zero).toMatchObject({ status: 'insuficiente', n: 0 })
+    expect(zero).not.toHaveProperty('valor')
   })
 
   it('P85 é conservador: abaixo da mediana quando há variação', () => {

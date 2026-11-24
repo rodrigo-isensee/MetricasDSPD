@@ -1,5 +1,6 @@
 import {
   MINIMO_AMOSTRA,
+  PISO_AMOSTRA,
   type Estatistica,
   type Intervalo,
   type Percentis,
@@ -10,12 +11,21 @@ import {
 import type { Amostra } from './amostra'
 import { media, mediana, ordenar, percentilOrdenado } from './percentil'
 
-export { MINIMO_AMOSTRA }
+export { MINIMO_AMOSTRA, PISO_AMOSTRA }
 
+/** `n` a partir de 20: estatística `ok`, sem aviso. */
 export const publicavel = (n: number): boolean => n >= MINIMO_AMOSTRA
 
-/** Aplica a regra de mínimo: abaixo de 20 itens a função de cálculo nem é chamada. */
+/** `n` de `PISO_AMOSTRA` a 19: a estatística é calculada e sai como `insuficiente` com o valor (amostra pequena, ADR 0039). */
+export const amostraPequena = (n: number): boolean => n >= PISO_AMOSTRA && n < MINIMO_AMOSTRA
+
+/**
+ * Regra do limite (ADR 0039): n >= 20 é `ok`; de `PISO_AMOSTRA` a 19 é `insuficiente` COM `valor` (amostra pequena, a interface
+ * mostra o aviso e `n`); com 0 item a função de cálculo nem é chamada e não há `valor`.
+ */
 export function estatistica<T>(n: number, janela: Intervalo, calcular: () => T): Estatistica<T> {
+  if (amostraPequena(n))
+    return { status: 'insuficiente', n, minimo: MINIMO_AMOSTRA, valor: calcular(), janela }
   if (!publicavel(n)) return { status: 'insuficiente', n, minimo: MINIMO_AMOSTRA, janela }
   return { status: 'ok', n, valor: calcular(), janela }
 }
@@ -51,15 +61,17 @@ export function resumoComMedia(a: Amostra): Estatistica<PercentisComMedia> {
   }))
 }
 
-/** k de n; o percentual só é publicado com n >= 20. */
+/** k de n; de 1 a 19 o percentual sai em `insuficiente` (amostra pequena); com n = 0 não há percentual. */
 export function taxa(k: number, n: number): Taxa {
+  if (amostraPequena(n))
+    return { status: 'insuficiente', k, n, minimo: MINIMO_AMOSTRA, pct: (k / n) * 100 }
   if (!publicavel(n)) return { status: 'insuficiente', k, n, minimo: MINIMO_AMOSTRA }
   return { status: 'ok', k, n, pct: (k / n) * 100 }
 }
 
 /**
  * Participação em dias úteis (O19-pct = B, 2026-10-16): `diasUteis` da causa sobre `totalDiasUteis`, em dias úteis
- * já arredondados para publicação. O mínimo de 20 vale sobre o número de `bloqueios` da causa, nunca sobre os dias.
+ * já arredondados para publicação. O limite de 20 (e o piso) vale sobre o número de `bloqueios` da causa, nunca sobre os dias.
  * Total zero com 20 ou mais bloqueios (todos fora do expediente) publica 0%.
  */
 export function pctDiasUteis(
@@ -67,6 +79,15 @@ export function pctDiasUteis(
   diasUteis: number,
   totalDiasUteis: number,
 ): PctDiasUteis {
+  if (amostraPequena(bloqueios))
+    return {
+      status: 'insuficiente',
+      bloqueios,
+      diasUteis,
+      totalDiasUteis,
+      minimo: MINIMO_AMOSTRA,
+      pct: totalDiasUteis === 0 ? 0 : (diasUteis / totalDiasUteis) * 100,
+    }
   if (!publicavel(bloqueios))
     return { status: 'insuficiente', bloqueios, diasUteis, totalDiasUteis, minimo: MINIMO_AMOSTRA }
   return {

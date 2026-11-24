@@ -109,6 +109,43 @@ describe('amostra pequena (ADR 0039)', () => {
     ).toBe(true)
   })
 
+  it('valor e pct com n = 0 são recusados (sem item não há estatística)', () => {
+    const schema = estatisticaSchema(percentisSchema)
+    const valor = { p50: 1, p85: 2, p95: 3 }
+    const base = { status: 'insuficiente', minimo: 20, janela }
+    expect(schema.safeParse({ ...base, n: 0, valor }).success).toBe(false)
+    expect(schema.safeParse({ ...base, n: 0 }).success).toBe(true)
+    expect(
+      taxaSchema.safeParse({ status: 'insuficiente', k: 0, n: 0, minimo: 20, pct: 0 }).success,
+    ).toBe(false)
+    expect(taxaSchema.safeParse({ status: 'insuficiente', k: 0, n: 0, minimo: 20 }).success).toBe(
+      true,
+    )
+    const pd = { status: 'insuficiente', diasUteis: 0, totalDiasUteis: 0, minimo: 20 }
+    expect(pctDiasUteisSchema.safeParse({ ...pd, bloqueios: 0, pct: 0 }).success).toBe(false)
+    expect(pctDiasUteisSchema.safeParse({ ...pd, bloqueios: 0 }).success).toBe(true)
+  })
+
+  it('pct não numérico é recusado na taxa e no pctDiasUteis', () => {
+    for (const pct of ['50', null, undefined, Number.NaN, {}]) {
+      expect(
+        taxaSchema.safeParse({ status: 'insuficiente', k: 5, n: 10, minimo: 20, pct }).success,
+        `pct do tipo ${typeof pct}`,
+      ).toBe(false)
+      expect(
+        pctDiasUteisSchema.safeParse({
+          status: 'insuficiente',
+          bloqueios: 5,
+          diasUteis: 3,
+          totalDiasUteis: 10,
+          minimo: 20,
+          pct,
+        }).success,
+        `pct do tipo ${typeof pct}`,
+      ).toBe(false)
+    }
+  })
+
   it('pctDiasUteisSchema insuficiente aceita pct opcional', () => {
     const base = {
       status: 'insuficiente',

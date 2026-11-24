@@ -18,7 +18,7 @@ import { criteriosDe, marcacoesNoPeriodo } from './criterios'
 import { histograma, FAIXAS } from './histograma'
 import { diaDentro, janelaMovel, JANELA_POR_GRANULARIDADE } from './janela'
 import { percentil } from './percentil'
-import { percentis, resumoComMedia, taxa } from './estatistica'
+import { pctDiasUteis, percentis, resumoComMedia, taxa } from './estatistica'
 import { mesesEntre, resolverPeriodo, semanasEntre } from './series'
 
 const t = (s: string) => instanteDeIso(s, cal)
@@ -123,10 +123,21 @@ describe('regra de mínimo de 20 itens', () => {
       Array.from({ length: n }, (_, i) => i + 1),
       janela,
     )
-  it.each([1, 19])('n=%i é insuficiente e não carrega valor', (n) => {
-    const e = percentis(amostra(n))
+  it('n=0 é insuficiente e não carrega valor', () => {
+    const e = percentis(amostra(0))
     expect(e.status).toBe('insuficiente')
     expect(e).not.toHaveProperty('valor')
+    expect(resumoComMedia(amostra(0))).not.toHaveProperty('valor')
+  })
+  it.each([1, 19])('n=%i é insuficiente e carrega o valor calculado (amostra pequena)', (n) => {
+    const e = percentis(amostra(n))
+    expect(e).toMatchObject({ status: 'insuficiente', n, minimo: 20 })
+    expect(e).toHaveProperty('valor')
+    const r = resumoComMedia(amostra(n))
+    expect(r.status === 'insuficiente' && r.valor?.media).toBe((n + 1) / 2)
+    expect(r.status === 'insuficiente' && r.valor?.p50).toBe(
+      e.status === 'insuficiente' ? e.valor?.p50 : undefined,
+    )
   })
   it('n=20 publica; média só junto dos percentis', () => {
     const e = resumoComMedia(amostra(20))
@@ -134,9 +145,36 @@ describe('regra de mínimo de 20 itens', () => {
     if (e.status === 'ok')
       expect(Object.keys(e.valor).sort()).toEqual(['media', 'p50', 'p85', 'p95'])
   })
-  it('taxa esconde o percentual abaixo de 20 mas mantém k de n', () => {
-    expect(taxa(5, 19)).toEqual({ status: 'insuficiente', k: 5, n: 19, minimo: 20 })
+  it('taxa de 1 a 19 sai com o pct; com n = 0 não há pct', () => {
+    expect(taxa(5, 19)).toEqual({
+      status: 'insuficiente',
+      k: 5,
+      n: 19,
+      minimo: 20,
+      pct: (5 / 19) * 100,
+    })
+    expect(taxa(1, 1)).toMatchObject({ status: 'insuficiente', n: 1, pct: 100 })
+    expect(taxa(0, 0)).toEqual({ status: 'insuficiente', k: 0, n: 0, minimo: 20 })
     expect(taxa(10, 20)).toEqual({ status: 'ok', k: 10, n: 20, pct: 50 })
+  })
+  it('pctDiasUteis de 1 a 19 bloqueios sai com o pct; com 0, sem pct; de 20 em diante como antes', () => {
+    expect(pctDiasUteis(5, 3, 12)).toEqual({
+      status: 'insuficiente',
+      bloqueios: 5,
+      diasUteis: 3,
+      totalDiasUteis: 12,
+      minimo: 20,
+      pct: 25,
+    })
+    expect(pctDiasUteis(1, 0, 0)).toMatchObject({ status: 'insuficiente', pct: 0 })
+    expect(pctDiasUteis(0, 0, 0)).not.toHaveProperty('pct')
+    expect(pctDiasUteis(20, 3, 12)).toEqual({
+      status: 'ok',
+      bloqueios: 20,
+      diasUteis: 3,
+      totalDiasUteis: 12,
+      pct: 25,
+    })
   })
   it('histograma só existe com 20 itens', () => {
     expect(histograma(amostra(19), FAIXAS.rapida)).toBeNull()

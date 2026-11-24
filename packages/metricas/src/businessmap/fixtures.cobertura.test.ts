@@ -771,7 +771,7 @@ describe('E1: segmento único (Q-5, plano 110 L3)', () => {
     const pouco = calcularE1(ctxDe(umaBase([...proj('Iniciativa', 12), ...proj('Melhoria', 7)])), F)
     const seg = pouco.segmentos[0]
     expect(seg?.estatistica).toMatchObject({ status: 'insuficiente', n: 19, minimo: 20 })
-    expect(seg?.estatistica).not.toHaveProperty('valor')
+    expect(seg?.estatistica).toHaveProperty('valor')
     expect(seg?.pontos).toHaveLength(19) // os pontos de cada projeto saem sempre
   })
 })

@@ -5,7 +5,7 @@
  */
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
-import { METRICA_IDS, MINIMO_AMOSTRA, type MetricaId } from '@metricas-dspd/contratos'
+import { METRICA_IDS, MINIMO_AMOSTRA, PISO_AMOSTRA, type MetricaId } from '@metricas-dspd/contratos'
 import { fonteDaMetrica, resultadoPV1 } from '@metricas-dspd/contratos'
 import {
   gerarBaseMock,
@@ -18,6 +18,9 @@ import { calcularMetrica, type ContextosMetricas } from './calcular'
 import { acelerato, businessmap, pesquisa } from '.'
 import type { BasePesquisa } from './pesquisa'
 import { slug } from './slug'
+import { criarAmostraInterna } from './core/amostra'
+import { pctDiasUteis, percentis, resumoComMedia, taxa } from './core/estatistica'
+import { percentil } from './core/percentil'
 import { CALENDARIO_PADRAO } from './core/calendario'
 import { REGRAS_METRICA, type ChaveSegmentacao, type RegraMetrica } from './core/regras'
 import type { BaseBM } from './businessmap/modelo'
@@ -506,12 +509,14 @@ describe(`P4: ${P.p4.nome}`, () => {
       const regra = REGRAS_METRICA[id]
       const completo = plano(calc(id, CTX))
       const nos = nosDeEstatistica(completo, id)
-      // Todo nó, em qualquer n, obedece à regra: ok só com n >= 20 e insuficiente nunca carrega valor.
+      // Todo nó, em qualquer n, obedece à regra (ADR 0039): ok só com n >= 20; insuficiente de PISO_AMOSTRA a 19 carrega
+      // valor ou pct (amostra pequena); com 0 item, nunca.
       for (const x of nos) {
         expect(x.status === 'ok', `${x.caminho} n=${x.n}`).toBe(x.n >= MINIMO_AMOSTRA)
-        if (x.status === 'insuficiente') {
-          expect(x.noBruto).not.toHaveProperty('valor')
-          expect(x.noBruto).not.toHaveProperty('pct')
+        // Nós sintéticos (noBruto vazio: T3, motivos de S5/S6) são de corte próprio, dos lotes L3.
+        if (x.status === 'insuficiente' && Object.keys(x.noBruto).length > 0) {
+          const comNumero = 'valor' in (x.noBruto as object) || 'pct' in (x.noBruto as object)
+          expect(comNumero, `${x.caminho} n=${x.n}`).toBe(x.n >= PISO_AMOSTRA)
         }
       }
       const alvo = nos.filter((x) => x.status === 'ok').sort((a, b) => b.n - a.n)[0]
@@ -543,8 +548,11 @@ describe(`P4: ${P.p4.nome}`, () => {
           expect(abaixo?.n ?? 0).toBeLessThan(MINIMO_AMOSTRA)
           if (abaixo) {
             expect(abaixo.status).toBe('insuficiente')
-            expect(abaixo.noBruto).not.toHaveProperty('valor')
-            expect(abaixo.noBruto).not.toHaveProperty('pct')
+            if (Object.keys(abaixo.noBruto).length > 0) {
+              const comNumero =
+                'valor' in (abaixo.noBruto as object) || 'pct' in (abaixo.noBruto as object)
+              expect(comNumero, `${id} n=${abaixo.n}`).toBe(abaixo.n >= PISO_AMOSTRA)
+            }
           }
           // Fronteira exata quando remover um item tira exatamente 1 da contagem (20 publica, 19 não).
           // Se um item vale mais de 1 (ex.: T4 conta chegada e vazão), 19 não é alcançável por remoção.
@@ -748,7 +756,13 @@ function conferirPesquisa(no: unknown, caminho: string, falhas: string[]): void 
   const o = no as Record<string, unknown>
   if (o.status === 'ok' && typeof o.n === 'number' && o.n < MINIMO_AMOSTRA)
     falhas.push(`${caminho}: percentual com n=${o.n}`)
-  if (o.status === 'insuficiente' && ('pct' in o || 'valor' in o))
+  // A taxa da pesquisa (participação) segue a regra comum: pct de PISO_AMOSTRA a 19, nunca com n = 0. O anonimato (MINIMOS_PESQUISA) é outro.
+  if (
+    o.status === 'insuficiente' &&
+    ('pct' in o || 'valor' in o) &&
+    typeof o.n === 'number' &&
+    o.n < PISO_AMOSTRA
+  )
     falhas.push(`${caminho}: insuficiente com valor`)
   if (o.status === 'base-insuficiente' && ('perguntas' in o || 'concordam' in o))
     falhas.push(`${caminho}: base insuficiente com faixas`)
@@ -910,5 +924,61 @@ describe('meta: toda métrica tem teste, sem exceção órfã', () => {
         if (!executados[chave]?.has(id)) sem.push(`${chave}:${id}`)
       }
     expect(sem, 'métrica sem teste de propriedade e sem exceção nominal').toEqual([])
+  })
+})
+
+describe('biblioteca: n < piso sem valor; piso <= n < 20 insuficiente com valor; n >= 20 como antes (ADR 0039)', () => {
+  const janelaProp = { inicio: '2026-07-18', fim: '2026-10-09' }
+  const amostraDe = (valores: number[]) =>
+    criarAmostraInterna('businessmap', 'story', valores, janelaProp)
+  const valoresArb = fc.array(fc.integer({ min: 0, max: 500 }), { minLength: 0, maxLength: 60 })
+
+  it('percentis e resumoComMedia', () => {
+    fc.assert(
+      fc.property(valoresArb, (vs) => {
+        const a = amostraDe(vs)
+        const direto =
+          vs.length === 0
+            ? undefined
+            : { p50: percentil(vs, 0.5), p85: percentil(vs, 0.85), p95: percentil(vs, 0.95) }
+        const e = percentis(a)
+        const r = resumoComMedia(a)
+        const n = vs.length
+        if (n < PISO_AMOSTRA) {
+          expect(e).toEqual({ status: 'insuficiente', n, minimo: MINIMO_AMOSTRA, janela: a.janela })
+          expect(r).not.toHaveProperty('valor')
+        } else if (n < MINIMO_AMOSTRA) {
+          expect(e).toEqual({
+            status: 'insuficiente',
+            n,
+            minimo: MINIMO_AMOSTRA,
+            valor: direto,
+            janela: a.janela,
+          })
+          expect(r.status === 'insuficiente' && r.valor).toMatchObject(direto ?? {})
+        } else {
+          expect(e).toEqual({ status: 'ok', n, valor: direto, janela: a.janela })
+          expect(r.status).toBe('ok')
+        }
+      }),
+      { numRuns: 200, seed: 20261123 },
+    )
+  })
+
+  it('taxa e pctDiasUteis', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 60 }), fc.integer({ min: 0, max: 60 }), (n, d) => {
+        const k = Math.min(d, n)
+        const t = taxa(k, n)
+        if (n < PISO_AMOSTRA) expect(t).toEqual({ status: 'insuficiente', k, n, minimo: 20 })
+        else if (n < MINIMO_AMOSTRA)
+          expect(t).toEqual({ status: 'insuficiente', k, n, minimo: 20, pct: (k / n) * 100 })
+        else expect(t).toEqual({ status: 'ok', k, n, pct: (k / n) * 100 })
+        const p = pctDiasUteis(n, k, d)
+        expect(p.status === 'ok').toBe(n >= MINIMO_AMOSTRA)
+        expect('pct' in p).toBe(n >= PISO_AMOSTRA)
+      }),
+      { numRuns: 200, seed: 20261123 },
+    )
   })
 })

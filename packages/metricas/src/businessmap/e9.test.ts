@@ -119,7 +119,7 @@ describe('E9: projetos aguardando início', () => {
     )
     expect(r.segmentoPor).toBe('todos')
     expect(ref(r)).toMatchObject({ status: 'insuficiente', n: 19, minimo: 20 })
-    expect(JSON.stringify(r.referenciaP85)).not.toContain('p85')
+    expect(JSON.stringify(r.referenciaP85)).toContain('p85')
   })
 
   it('com 20 concluídos a referência é o P85 do "antes do início" importado do E1', () => {

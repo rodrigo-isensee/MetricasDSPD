@@ -301,7 +301,13 @@ describe('O23-2 / INV-1: fronteira 19/20 do percentual de parados', () => {
     }))
   it('19 itens: "k de n" sem percentual; 20: percentual publicado', () => {
     const r19 = calcularO2(criarContextoBM(umaBase(n(19)), HOJE_TESTE, CALENDARIO_PADRAO), F12S)
-    expect(r19.parados.taxa).toEqual({ status: 'insuficiente', k: 5, n: 19, minimo: 20 })
+    expect(r19.parados.taxa).toEqual({
+      status: 'insuficiente',
+      k: 5,
+      n: 19,
+      minimo: 20,
+      pct: (5 / 19) * 100,
+    })
     const r20 = calcularO2(criarContextoBM(umaBase(n(20)), HOJE_TESTE, CALENDARIO_PADRAO), F12S)
     expect(r20.parados.taxa).toMatchObject({ status: 'ok', k: 5, n: 20, pct: 25 })
   })

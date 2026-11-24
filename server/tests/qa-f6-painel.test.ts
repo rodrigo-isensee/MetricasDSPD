@@ -117,15 +117,17 @@ describe('QA F6 (abaixo de 20 não publica, P-3): todo cartão real com estatís
       const r = await app.inject(`/api/v1/metricas/${id}`);
       expect(r.statusCode, id).toBe(200);
       varrer(r.json(), (n, p) => {
-        // estatística publicada exige n >= 20 (O1.diasDentroDoLimite conta dias da janela, não itens: n = dias)
+        // estatística publicada exige n >= 20, ou n de 1 a 19 sob status insuficiente (amostra pequena, ADR 0039)
+        // (O1.diasDentroDoLimite conta dias da janela, não itens: n = dias)
         for (const k of ['p50', 'p85', 'p95', 'pct']) {
-          if (typeof n[k] === 'number' && !(typeof n.n === 'number' && n.n >= 20)) throw new Error(`${id}${p}.${k} publicado com n<20`);
+          const pequena = n.status === 'insuficiente' && typeof n.n === 'number' && n.n >= 1;
+          if (typeof n[k] === 'number' && !(typeof n.n === 'number' && n.n >= 20) && !pequena) throw new Error(`${id}${p}.${k} publicado com n<20 fora de insuficiente`);
         }
         if (n.status === 'insuficiente' || n.status === 'insuficiente-amostra') {
           insuficientes += 1;
           expect(n.minimo, `${id}${p}`).toBe(20);
           expect(Number(n.n), `${id}${p}`).toBeLessThan(20);
-          expect(Object.keys(n).some((k) => /^p\d\d$/.test(k)), `${id}${p}`).toBe(false);
+          if (!(typeof n.n === 'number' && n.n >= 1)) expect(Object.keys(n).some((k) => /^p\d\d$/.test(k)), `${id}${p}`).toBe(false);
         }
       });
     }

@@ -391,6 +391,9 @@ export const statusMetaSchema = z.enum(['dentro', 'fora', 'sem-referencia'])
 /** `sem-referencia`: não há como avaliar (amostra insuficiente ou meta não numérica). */
 export type StatusMeta = z.infer<typeof statusMetaSchema>
 
+/** Com n abaixo de `PISO_AMOSTRA` (0 item) não há estatística: `valor`/`pct` nesse caso é recusado (A1 do review do L1). */
+export const SEM_VALOR_ABAIXO_DO_PISO = 'valor ou pct só com n a partir de PISO_AMOSTRA'
+
 export const percentisSchema = z.object({ p50: z.number(), p85: z.number(), p95: z.number() })
 export type Percentis = z.infer<typeof percentisSchema>
 
@@ -410,16 +413,18 @@ export function estatisticaSchema<T extends z.ZodType>(valor: T) {
       valor,
       janela: janelaCalculoSchema,
     }),
-    z.object({
-      status: z.literal('insuficiente'),
-      n: z
-        .number()
-        .int()
-        .max(MINIMO_AMOSTRA - 1),
-      minimo: z.literal(MINIMO_AMOSTRA),
-      valor: z.exactOptional(valor),
-      janela: janelaCalculoSchema,
-    }),
+    z
+      .object({
+        status: z.literal('insuficiente'),
+        n: z
+          .number()
+          .int()
+          .max(MINIMO_AMOSTRA - 1),
+        minimo: z.literal(MINIMO_AMOSTRA),
+        valor: z.exactOptional(valor),
+        janela: janelaCalculoSchema,
+      })
+      .refine((o) => o.valor === undefined || o.n >= PISO_AMOSTRA, SEM_VALOR_ABAIXO_DO_PISO),
   ])
 }
 export type Estatistica<T> =
@@ -458,16 +463,18 @@ export const taxaSchema = z.discriminatedUnion('status', [
     n: z.number().int().min(MINIMO_AMOSTRA),
     pct: z.number(),
   }),
-  z.object({
-    status: z.literal('insuficiente'),
-    k: z.number(),
-    n: z
-      .number()
-      .int()
-      .max(MINIMO_AMOSTRA - 1),
-    minimo: z.literal(MINIMO_AMOSTRA),
-    pct: z.exactOptional(z.number()),
-  }),
+  z
+    .object({
+      status: z.literal('insuficiente'),
+      k: z.number(),
+      n: z
+        .number()
+        .int()
+        .max(MINIMO_AMOSTRA - 1),
+      minimo: z.literal(MINIMO_AMOSTRA),
+      pct: z.exactOptional(z.number()),
+    })
+    .refine((o) => o.pct === undefined || o.n >= PISO_AMOSTRA, SEM_VALOR_ABAIXO_DO_PISO),
 ])
 export type Taxa =
   | { status: 'ok'; k: number; n: number; pct: number }

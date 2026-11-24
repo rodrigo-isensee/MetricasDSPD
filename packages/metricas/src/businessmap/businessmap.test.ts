@@ -114,7 +114,7 @@ describe('regra de 20 itens nas métricas', () => {
     }))
     const c = calcularO3(ctxDe(e), F).classes.find((x) => x.tipo === 'Melhoria')
     expect(c?.estatistica.status).toBe('insuficiente')
-    expect(c?.estatistica).not.toHaveProperty('valor')
+    expect(c?.estatistica).toHaveProperty('valor')
     expect(c?.pontos).toHaveLength(19)
     e.push({
       id: 'C19',
@@ -146,7 +146,7 @@ describe('regra de 20 itens nas métricas', () => {
     const seg = r.segmentos[0]
     expect(r.segmentoPor).toBe('tipo')
     expect(seg?.estatistica.status).toBe('insuficiente')
-    expect(seg?.estatistica).not.toHaveProperty('valor')
+    expect(seg?.estatistica).toHaveProperty('valor')
   })
 
   it('espera invisível: (cliente - time) / cliente sobre as medianas', () => {

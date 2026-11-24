@@ -85,7 +85,7 @@ describe('O19: bloqueios por causa', () => {
     const forn = r.motivos.find((m) => m.motivo === 'Dependência Externa')
     expect(forn).toMatchObject({ bloqueios: 3, diasUteis: 12 })
     expect(forn?.duracao).toMatchObject({ status: 'insuficiente', n: 3, minimo: 20 })
-    expect(forn?.duracao).not.toHaveProperty('valor')
+    expect(forn?.duracao).toHaveProperty('valor')
     expect(r.motivos[1]).toMatchObject({ bloqueios: 0, diasUteis: 0 })
     expect(r.totalDiasUteis).toBe(52)
     expect(r.base).toMatchObject({ n: 23, unidade: 'bloqueios encerrados' })
@@ -114,13 +114,14 @@ describe('O19: bloqueios por causa', () => {
     })
     const pj = janela.pctDoTotal as Extract<typeof janela.pctDoTotal, { status: 'ok' }>
     expect(pj.pct).toBeCloseTo((janela.diasUteis / r.totalDiasUteis) * 100, 9)
-    // o longo (1 bloqueio) está abaixo de 20 bloqueios: não publica o percentual, mesmo dominando os dias
+    // o longo (1 bloqueio) está abaixo de 20 bloqueios: sai como amostra pequena (insuficiente, com o pct), mesmo dominando os dias
     expect(valid.pctDoTotal).toEqual({
       status: 'insuficiente',
       bloqueios: 1,
       diasUteis: valid.diasUteis,
       totalDiasUteis: r.totalDiasUteis,
       minimo: 20,
+      pct: (valid.diasUteis / r.totalDiasUteis) * 100,
     })
     expect(valid.diasUteis).toBeGreaterThan(janela.diasUteis)
     expect(SCHEMAS_RESULTADO.O19.safeParse(r).success).toBe(true)
@@ -139,7 +140,7 @@ describe('O19: bloqueios por causa', () => {
     )
     const m = (x: string) => r.motivos.find((y) => y.motivo === x)!.pctDoTotal
     expect(m('Aguardando publicação GMUD')).toMatchObject({ status: 'insuficiente', bloqueios: 19 })
-    expect(JSON.stringify(m('Aguardando publicação GMUD'))).not.toContain('pct')
+    expect(JSON.stringify(m('Aguardando publicação GMUD'))).toContain('pct')
     expect(m('Dependência Externa')).toMatchObject({ status: 'ok', bloqueios: 20 })
     const pcts = r.motivos.flatMap((x) => (x.pctDoTotal.status === 'ok' ? [x.pctDoTotal.pct] : []))
     expect(pcts.every((v) => v >= 0 && v <= 100)).toBe(true)
@@ -257,6 +258,7 @@ describe('T10: tempo de terceiros (total esperando fornecedores, sem separar por
       status: 'insuficiente',
       n: 19,
       minimo: 20,
+      valor: expect.anything(),
       janela: r19.esperaFornecedores?.duracao.janela,
     })
     const r20 = com(20)

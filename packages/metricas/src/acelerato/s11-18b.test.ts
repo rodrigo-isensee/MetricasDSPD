@@ -146,7 +146,7 @@ describe('S11: regra pelo fluxo do chamado (Decisão 18b)', () => {
     )
     const r = calcularS11(ctxDe(xs, [], PROC), F)
     expect(r.escopo.status).toBe('insuficiente')
-    expect(r.escopo).not.toHaveProperty('pct')
+    expect(r.escopo).toHaveProperty('pct')
   })
 })
 
@@ -173,7 +173,7 @@ describe('S11: conversão pela decisão registrada no chamado (E7.101)', () => {
   it('fronteira: 19 avaliações não publicam; 20 publicam', () => {
     const r19 = calcularS11(ctxDe(avaliacoes(19, 19), [], PROC), F)
     expect(r19.conversao).toMatchObject({ status: 'insuficiente', k: 19, n: 19, minimo: 20 })
-    expect(r19.conversao).not.toHaveProperty('pct')
+    expect(r19.conversao).toHaveProperty('pct')
     const r20 = calcularS11(ctxDe(avaliacoes(10, 20), [], PROC), F)
     expect(r20.conversao).toMatchObject({ status: 'ok', k: 10, n: 20, pct: 50 })
   })

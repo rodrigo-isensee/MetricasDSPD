@@ -145,14 +145,17 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
     expect(achados.slice(0, 20)).toEqual([]);
   });
 
-  it('regra dos 20 itens: estatística insuficiente nunca carrega valor; percentil e percentual só sob status ok com n >= 20', () => {
+  it('regra dos 20 itens: valor só com n >= 1; de 1 a 19 sai sob status insuficiente (amostra pequena); status ok só com n >= 20', () => {
     const achados: string[] = [];
     for (const r of respostas) {
       for (const { obj, caminho, ancestrais } of percorrer(r.corpo)) {
         const onde = `${r.id}?${r.q} ${caminho.join('.')}`;
         if (obj.status === 'insuficiente') {
           if (typeof obj.n === 'number' && obj.n >= 20) achados.push(`${onde}: insuficiente com n=${obj.n}`);
-          for (const { obj: sub } of percorrer(obj)) for (const k of ['valor', 'pct', 'p50', 'p85', 'p95', 'media']) if (k in sub && sub[k] !== null) achados.push(`${onde}: insuficiente publica ${k}`);
+          // de 1 a 19 o valor sai junto do aviso (ADR 0039); com n = 0 (ou sem n) nada de número
+          const nIns = typeof obj.n === 'number' ? obj.n : typeof obj.bloqueios === 'number' ? obj.bloqueios : undefined;
+          if (nIns === undefined || nIns < 1)
+            for (const { obj: sub } of percorrer(obj)) for (const k of ['valor', 'pct', 'p50', 'p85', 'p95', 'media']) if (k in sub && sub[k] !== null) achados.push(`${onde}: insuficiente publica ${k}`);
         }
         if (obj.status === 'ok' && typeof obj.n === 'number' && 'minimo' in obj === false && ('valor' in obj || 'pct' in obj) && obj.n < 20) achados.push(`${onde}: ok com n=${obj.n}`);
         const chave = (['p50', 'p85', 'p95', 'pct'] as const).find((k) => k in obj && obj[k] !== null && typeof obj[k] !== 'object');
@@ -160,12 +163,13 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
           // o "n" mais próximo (o próprio objeto ou um ancestral) governa o valor: tem de ser >= 20 e não insuficiente
           // Denominador: numa fatia de distribuição ({ n, pct } sem status) é o total do nó pai (n, total ou base.n);
           // numa estatística/taxa ou ponto de série ({ n, p85 }) é o n do próprio nó.
-          const nDe = (a: Record<string, unknown>): number | undefined => typeof a.n === 'number' ? a.n : typeof a.total === 'number' ? a.total
+          const nDe = (a: Record<string, unknown>): number | undefined => typeof a.n === 'number' ? a.n : typeof a.bloqueios === 'number' ? a.bloqueios : typeof a.total === 'number' ? a.total
             : typeof (a.base as { n?: unknown } | undefined)?.n === 'number' ? (a.base as { n: number }).n : undefined;
           const fatia = chave === 'pct' && !('status' in obj) && typeof obj.n === 'number';
           const cadeia = fatia ? ancestrais : [...ancestrais, obj];
           const dono = [...cadeia].reverse().find((a) => nDe(a) !== undefined);
-          const guardado = dono !== undefined && nDe(dono)! >= 20 && dono.status !== 'insuficiente';
+          const nDono = dono ? nDe(dono) : undefined;
+          const guardado = dono !== undefined && nDono !== undefined && ((nDono >= 20 && dono.status !== 'insuficiente') || (dono.status === 'insuficiente' && nDono >= 1 && nDono < 20));
           if (!guardado) achados.push(`${onde}: ${chave}=${String(obj[chave])} com n=${String(dono ? nDe(dono) : '?')} fora de estatística ok`);
         }
       }
