@@ -44,5 +44,6 @@
   "0044_bm_ref_workflow_habilitado": "b8ac920754c69f845012cbfb0316ecd97a1ce14b6fac055a37b1c84fa884dcfa",
   "0045_bm_nomes_times": "f0c63172efcf2bbb2d423732577099051b4376981c20925696284c6289f1903c",
   "0046_bm_fato_vinculo": "33a9f97506728d593d16f9f0ba83afa3e488f2e04c620ddc7c41d71cd5fa9a92",
-  "0047_bm_fato_vinculo_indice_redundante": "b134f8097e84e52a40899e9ba59124f2a35afeac57f3c3972375d840b79b8730"
+  "0047_bm_fato_vinculo_indice_redundante": "b134f8097e84e52a40899e9ba59124f2a35afeac57f3c3972375d840b79b8730",
+  "0048_bm_ref_pessoa_setor": "a0edaa351e843aaf75a3cee1dca4ecc67a0649447c9a683e2b48a09f94269f7f"
 }

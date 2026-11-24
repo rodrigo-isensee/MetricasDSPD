@@ -18,6 +18,8 @@ export const COLUNAS_API_APONTAMENTO: Readonly<Record<string, readonly string[]>
   // Pedido 097 (K-337): o setor do card sai do quadro (`dim_card.quadro_id`) pelo mapa `setor_quadro` do `ref_dominio` (nome sem sobrenome); nenhuma coluna de pessoa.
   'bm.ref_dominio': ['campo', 'codigo', 'rotulo', 'ordem', 'vigente_ate'],
   'bm.dim_responsavel': ['pessoa_ref', 'responsavel_nome'],
+  // Pedido 113 (K-600 L2, M2.2): setor da pessoa pela lista do RH; só chave opaca, centro de custo e vigência (nunca nome, cadastro, hash do arquivo nem vínculo).
+  'bm.ref_pessoa_setor': ['pessoa_ref', 'centro_custo', 'vigente_de', 'vigente_ate'],
   'bm.apt_pessoa_time': ['pessoa_ref', 'vigencia_ate'],
   'bm.ref_apontamento_subgrupo': ['codigo', 'rotulo', 'incluido_por_versao_id'],
   'bm.ref_apontamento_termo': ['incluido_por_versao_id'],
@@ -52,6 +54,8 @@ export const TABELAS_FORA_DA_API: readonly string[] = [
   'dspd_bm.ref_apontamento_subgrupo', 'dspd_bm.ref_apontamento_termo', 'dspd_bm.ref_apontamento_regra_tipo',
   // Pedido 105 (O22, ADR 0020 R6-4): o controle de leitura do primeiro toque fica fora da API; ela lê a situação já projetada em `dim_card` (R6-6).
   'dspd_bm.ctl_toque_leitura',
+  // Pedido 113 (K-600 L2, M2.1): o setor da pessoa é dado pessoal (pseudônimo + centro de custo); sem o prefixo `ref_` valendo, o `dspd_api` a leria inteira. Só coletor, `dspd_ref` e o papel da aba.
+  'dspd_bm.ref_pessoa_setor',
 ];
 
 /**

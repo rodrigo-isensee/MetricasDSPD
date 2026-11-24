@@ -74,12 +74,15 @@ describe('eliminarPessoa', () => {
     const r = await eliminarPessoa(deps(b), { usuarioId: USUARIO, confirmar: true });
     expect(r).toEqual({ confirmado: true, jaSuprimida: false, linhaDePessoa: true, apontamentosDesvinculados: 4 });
     const g = gravacoes(b);
-    expect(g.map((c) => /^(\w+)( INTO| FROM)? (\S+)/.exec(c.texto)!.filter((_, i) => i === 1 || i === 3).join(' '))).toEqual(['INSERT dspd_bm.cfg_pessoa_eliminada', 'DELETE dspd_bm.dim_responsavel', 'UPDATE dspd_bm.fato_apontamento']);
+    expect(g.map((c) => /^(\w+)( INTO| FROM)? (\S+)/.exec(c.texto)!.filter((_, i) => i === 1 || i === 3).join(' '))).toEqual(['INSERT dspd_bm.cfg_pessoa_eliminada', 'DELETE dspd_bm.ref_pessoa_setor', 'DELETE dspd_bm.dim_responsavel', 'UPDATE dspd_bm.fato_apontamento']);
     expect(g[0]!.valores).toEqual([hmacUsuario(SAL, USUARIO), '2026-11-03']);
     expect(g[0]!.texto).toContain('ON CONFLICT ON CONSTRAINT cfg_pessoa_eliminada_pkey DO NOTHING');
-    expect(g[1]!.valores).toEqual([USUARIO]);
-    expect(g[2]!.texto).toBe('UPDATE dspd_bm.fato_apontamento SET pessoa_ref = NULL WHERE pessoa_ref = $1');
-    expect(g[2]!.valores).toEqual(['17']);
+    // 113 (K-600 L2, M2.4): o setor da pessoa cai ANTES de dim_responsavel (a FK RESTRICT recusa a ordem inversa), só pelo pessoa_ref
+    expect(g[1]!.texto).toBe('DELETE FROM dspd_bm.ref_pessoa_setor WHERE pessoa_ref = $1');
+    expect(g[1]!.valores).toEqual(['17']);
+    expect(g[2]!.valores).toEqual([USUARIO]);
+    expect(g[3]!.texto).toBe('UPDATE dspd_bm.fato_apontamento SET pessoa_ref = NULL WHERE pessoa_ref = $1');
+    expect(g[3]!.valores).toEqual(['17']);
     const todos = sqls(b);
     expect(todos).toContain('BEGIN');
     expect(todos).toContain('COMMIT');

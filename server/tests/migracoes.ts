@@ -45,6 +45,7 @@ import * as m0044 from '../migrations/0044_bm_ref_workflow_habilitado.js';
 import * as m0045 from '../migrations/0045_bm_nomes_times.js';
 import * as m0046 from '../migrations/0046_bm_fato_vinculo.js';
 import * as m0047 from '../migrations/0047_bm_fato_vinculo_indice_redundante.js';
+import * as m0048 from '../migrations/0048_bm_ref_pessoa_setor.js';
 import type { Ddl } from '../src/plataforma/db/ddl.js';
 import type { Esquemas } from '../src/plataforma/db/esquemas.js';
 
@@ -75,6 +76,7 @@ export const MIGRACOES: Record<string, Modulo> = {
   '0045_bm_nomes_times': m0045,
   '0046_bm_fato_vinculo': m0046,
   '0047_bm_fato_vinculo_indice_redundante': m0047,
+  '0048_bm_ref_pessoa_setor': m0048,
 };
 
 export const arquivosDeMigracao = (): string[] =>

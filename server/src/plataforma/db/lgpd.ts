@@ -21,6 +21,8 @@ export const COLUNAS_PESSOA: readonly string[] = [
   // E2.21: view definer que diz quem é do time; só a rota da aba a lê (GRANT por coluna), nunca o `dspd_api`.
   'dspd_bm.apt_pessoa_time.pessoa_ref',
   'dspd_bm.cfg_pessoa_eliminada.hash_usuario',
+  // Pedido 113 (K-600 L2, M2.2): chave opaca da pessoa no setor pela lista do RH (0048); tabela fora do `dspd_api`; o papel da aba lê só pessoa_ref, centro_custo e a vigência.
+  'dspd_bm.ref_pessoa_setor.pessoa_ref',
 ];
 
 /** Exceções por `schema.tabela.coluna`, com justificativa. Sem curinga nem prefixo. Nova exceção exige mudar o data-model §9. */

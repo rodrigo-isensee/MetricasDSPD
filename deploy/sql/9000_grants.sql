@@ -116,6 +116,8 @@ GRANT SELECT ON dspd_bm.ref_limite_frentes TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_limite_wip_fluxo TO dspd_coletor;
 
+GRANT SELECT ON dspd_bm.ref_pessoa_setor TO dspd_coletor;
+
 GRANT SELECT ON dspd_bm.ref_quadro TO dspd_coletor;
 
 GRANT SELECT ON dspd_bm.ref_sle TO dspd_coletor;
@@ -200,6 +202,8 @@ GRANT SELECT, INSERT ON dspd_bm.ref_limite_frentes TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_limite_wip_fluxo TO dspd_ref;
 
+GRANT SELECT, INSERT ON dspd_bm.ref_pessoa_setor TO dspd_ref;
+
 GRANT SELECT, INSERT ON dspd_bm.ref_quadro TO dspd_ref;
 
 GRANT SELECT, INSERT ON dspd_bm.ref_sle TO dspd_ref;
@@ -229,6 +233,8 @@ GRANT UPDATE (vigente_ate) ON dspd_bm.ref_ficha_resultado TO dspd_ref;
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_limite_frentes TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_limite_wip_fluxo TO dspd_ref;
+
+GRANT UPDATE (vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_ref;
 
 GRANT UPDATE (vigente_ate) ON dspd_bm.ref_quadro TO dspd_ref;
 
@@ -423,6 +429,8 @@ GRANT SELECT (card_id, titulo, tipo, equipe, quadro_id) ON dspd_bm.dim_card TO d
 GRANT SELECT (campo, codigo, rotulo, ordem, vigente_ate) ON dspd_bm.ref_dominio TO dspd_api_apontamento;
 
 GRANT SELECT (pessoa_ref, responsavel_nome) ON dspd_bm.dim_responsavel TO dspd_api_apontamento;
+
+GRANT SELECT (pessoa_ref, centro_custo, vigente_de, vigente_ate) ON dspd_bm.ref_pessoa_setor TO dspd_api_apontamento;
 
 GRANT SELECT (pessoa_ref, vigencia_ate) ON dspd_bm.apt_pessoa_time TO dspd_api_apontamento;
 
