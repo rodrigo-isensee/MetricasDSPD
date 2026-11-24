@@ -14,5 +14,6 @@
     "webhookSk",
     "payloadSha256"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

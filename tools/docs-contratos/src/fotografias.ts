@@ -4,12 +4,21 @@ import { z } from 'zod'
 export type Classificacao = { compativeis: string[]; incompativeis: string[] }
 type Json = { [chave: string]: unknown }
 
+/** Marca do objeto `.strict()` na fotografia (ADR 0036 D1). */
+const MARCA_FECHADO = 'x-fechado'
+
 /** JSON Schema estável de um schema Zod (saída), sem `$schema`, com reutilizações inline. */
 export function paraJsonSchema(schema: z.ZodType): Json {
   const { $schema: _, ...resto } = z.toJSONSchema(schema, {
     io: 'output',
     unrepresentable: 'any',
     reused: 'inline',
+    // `additionalProperties: false` sai também em objeto `strip` (modo de saída); só o `catchall` never é `.strict()`.
+    override: ({ zodSchema, jsonSchema }) => {
+      const def = zodSchema._zod.def as { type: string; catchall?: z.core.$ZodType }
+      if (def.type === 'object' && def.catchall?._zod.def.type === 'never')
+        jsonSchema[MARCA_FECHADO] = true
+    },
   }) as Json
   return resto
 }
@@ -44,9 +53,13 @@ const ESTRUTURAIS = new Set([
   'additionalProperties',
   'anyOf',
   'oneOf',
+  MARCA_FECHADO,
 ])
 /** Anotações sem efeito na validação: mudar não quebra consumidor (a fotografia só fica desatualizada). */
 const ANOTACOES = new Set(['description', 'title', 'examples', '$comment'])
+
+/** `campoNovoEmFechado`: campo novo opcional em objeto de fotografia com a marca é incompatível (respostas; não eventos). */
+type Regras = { campoNovoEmFechado: boolean }
 
 /**
  * Classifica a mudança entre duas fotografias de JSON Schema (resultado de métrica ou payload de evento), na SAÍDA.
@@ -58,7 +71,12 @@ const ANOTACOES = new Set(['description', 'title', 'examples', '$comment'])
  * Decisão conservadora: valor novo de enum e opcional que vira obrigatório não estão na política (§2); até o texto
  * decidir, contam como incompatíveis.
  */
-export function classificar(antigo: unknown, novo: unknown, caminho = '$'): Classificacao {
+export function classificar(
+  antigo: unknown,
+  novo: unknown,
+  caminho = '$',
+  regras: Regras = { campoNovoEmFechado: true },
+): Classificacao {
   const r: Classificacao = { compativeis: [], incompativeis: [] }
   const nova = (c: string[], msg: string): void => {
     c.push(`${caminho}: ${msg}`)
@@ -68,6 +86,8 @@ export function classificar(antigo: unknown, novo: unknown, caminho = '$'): Clas
     return r
   }
   for (const k of new Set([...Object.keys(antigo), ...Object.keys(novo)])) {
+    if (k === MARCA_FECHADO && antigo[k] === true && novo[k] !== true)
+      nova(r.incompativeis, 'marca x-fechado removida (objeto deixou de ser fechado)')
     if (ESTRUTURAIS.has(k) || ANOTACOES.has(k)) continue
     if (canonico(antigo[k]) !== canonico(novo[k]))
       nova(
@@ -82,7 +102,7 @@ export function classificar(antigo: unknown, novo: unknown, caminho = '$'): Clas
       nova(r.incompativeis, 'variantes da união mudaram')
       return r
     }
-    va.forEach((item, i) => juntar(r, classificar(item, vn[i], `${caminho}[${i}]`)))
+    va.forEach((item, i) => juntar(r, classificar(item, vn[i], `${caminho}[${i}]`, regras)))
     return r
   }
   if (canonico(antigo['type']) !== canonico(novo['type'])) {
@@ -106,12 +126,12 @@ export function classificar(antigo: unknown, novo: unknown, caminho = '$'): Clas
       nova(r.incompativeis, `valor ${canonico(v)} novo no enum (fora da política; conservador)`)
   }
   if (antigo['items'] !== undefined || novo['items'] !== undefined) {
-    juntar(r, classificar(antigo['items'], novo['items'], `${caminho}[]`))
+    juntar(r, classificar(antigo['items'], novo['items'], `${caminho}[]`, regras))
   }
-  juntar(r, classificarTupla(antigo, novo, caminho))
-  juntar(r, classificarAdicionais(antigo, novo, caminho))
+  juntar(r, classificarTupla(antigo, novo, caminho, regras))
+  juntar(r, classificarAdicionais(antigo, novo, caminho, regras))
   if (ehObjeto(antigo['properties']) || ehObjeto(novo['properties'])) {
-    juntar(r, classificarCampos(antigo, novo, caminho))
+    juntar(r, classificarCampos(antigo, novo, caminho, regras))
   }
   return r
 }
@@ -121,7 +141,12 @@ function juntar(destino: Classificacao, parte: Classificacao): void {
   destino.incompativeis.push(...parte.incompativeis)
 }
 
-function classificarTupla(antigo: Json, novo: Json, caminho: string): Classificacao {
+function classificarTupla(
+  antigo: Json,
+  novo: Json,
+  caminho: string,
+  regras: Regras,
+): Classificacao {
   const r: Classificacao = { compativeis: [], incompativeis: [] }
   const pa = antigo['prefixItems']
   const pn = novo['prefixItems']
@@ -130,16 +155,21 @@ function classificarTupla(antigo: Json, novo: Json, caminho: string): Classifica
     r.incompativeis.push(`${caminho}: itens da tupla mudaram`)
     return r
   }
-  pa.forEach((item, i) => juntar(r, classificar(item, pn[i], `${caminho}[${i}]`)))
+  pa.forEach((item, i) => juntar(r, classificar(item, pn[i], `${caminho}[${i}]`, regras)))
   return r
 }
 
 /** `strict` x `passthrough` (booleano ou ausente) e o tipo do valor de um `record` (schema). */
-function classificarAdicionais(antigo: Json, novo: Json, caminho: string): Classificacao {
+function classificarAdicionais(
+  antigo: Json,
+  novo: Json,
+  caminho: string,
+  regras: Regras,
+): Classificacao {
   const r: Classificacao = { compativeis: [], incompativeis: [] }
   const aa = antigo['additionalProperties']
   const an = novo['additionalProperties']
-  if (ehObjeto(aa) && ehObjeto(an)) return classificar(aa, an, `${caminho}{}`)
+  if (ehObjeto(aa) && ehObjeto(an)) return classificar(aa, an, `${caminho}{}`, regras)
   if (canonico(aa) !== canonico(an))
     r.incompativeis.push(
       `${caminho}: additionalProperties mudou de ${canonico(aa)} para ${canonico(an)}`,
@@ -147,7 +177,12 @@ function classificarAdicionais(antigo: Json, novo: Json, caminho: string): Class
   return r
 }
 
-function classificarCampos(antigo: Json, novo: Json, caminho: string): Classificacao {
+function classificarCampos(
+  antigo: Json,
+  novo: Json,
+  caminho: string,
+  regras: Regras,
+): Classificacao {
   const r: Classificacao = { compativeis: [], incompativeis: [] }
   const pa = (antigo['properties'] ?? {}) as Json
   const pn = (novo['properties'] ?? {}) as Json
@@ -159,7 +194,7 @@ function classificarCampos(antigo: Json, novo: Json, caminho: string): Classific
       r.incompativeis.push(`${aqui}: campo removido (ou renomeado)`)
       continue
     }
-    juntar(r, classificar(pa[campo], pn[campo], aqui))
+    juntar(r, classificar(pa[campo], pn[campo], aqui, regras))
     if (obrigA.has(campo) && !obrigN.has(campo))
       r.incompativeis.push(`${aqui}: campo obrigatório virou opcional`)
     if (!obrigA.has(campo) && obrigN.has(campo))
@@ -170,6 +205,10 @@ function classificarCampos(antigo: Json, novo: Json, caminho: string): Classific
   for (const campo of Object.keys(pn).filter((c) => !(c in pa))) {
     const aqui = `${caminho}.${campo}`
     if (obrigN.has(campo)) r.incompativeis.push(`${aqui}: campo novo obrigatório`)
+    else if (regras.campoNovoEmFechado && antigo[MARCA_FECHADO] === true)
+      r.incompativeis.push(
+        `${aqui}: campo novo em objeto fechado (o consumidor fixado na versão anterior recusa a resposta; ADR 0036)`,
+      )
     else r.compativeis.push(`${aqui}: campo novo opcional`)
   }
   return r
@@ -220,7 +259,7 @@ export function avaliarFotografias(
     const c =
       e.atual === undefined
         ? { compativeis: [], incompativeis: ['contrato removido'] }
-        : classificar(e.fotografia, e.atual)
+        : classificar(e.fotografia, e.atual, '$', { campoNovoEmFechado: e.grupo !== 'eventos' })
     const hash = hashMudanca(e.fotografia, e.atual)
     if (c.incompativeis.length > 0) {
       pendentes.add(`${id}|${hash}`)

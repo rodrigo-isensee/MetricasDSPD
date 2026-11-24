@@ -256,7 +256,8 @@
                           "required": [
                             "p85"
                           ],
-                          "additionalProperties": false
+                          "additionalProperties": false,
+                          "x-fechado": true
                         },
                         "janela": {
                           "type": "object",
@@ -319,7 +320,8 @@
                           "required": [
                             "p85"
                           ],
-                          "additionalProperties": false
+                          "additionalProperties": false,
+                          "x-fechado": true
                         },
                         "janela": {
                           "type": "object",
@@ -365,7 +367,8 @@
                 "pct",
                 "cicloP85"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           }
         },
@@ -375,7 +378,8 @@
           "semDado",
           "faixas"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     }
   },
@@ -385,5 +389,6 @@
     "segmentoPor",
     "porTipo"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

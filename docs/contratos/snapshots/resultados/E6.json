@@ -160,7 +160,8 @@
           "deslizeDiasUteis",
           "replanejamentos"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     },
     "semData": {
@@ -259,7 +260,8 @@
                 "p50",
                 "p85"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             "janela": {
               "type": "object",
@@ -326,7 +328,8 @@
                 "p50",
                 "p85"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             "janela": {
               "type": "object",
@@ -374,5 +377,6 @@
     "naData",
     "deslize"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

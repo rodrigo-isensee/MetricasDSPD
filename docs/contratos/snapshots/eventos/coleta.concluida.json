@@ -26,5 +26,6 @@
     "coletaId",
     "status"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }
