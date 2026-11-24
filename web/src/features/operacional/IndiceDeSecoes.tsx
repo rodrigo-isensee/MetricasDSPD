@@ -1,5 +1,6 @@
-import { useRef } from 'react'
+import { useRef, type MouseEvent } from 'react'
 import { usePreferenciasPainel, type ItemAtencao } from '@/components/ui'
+import { focarSecao } from '@/lib/focarSecao'
 import { useAlturaCss } from '@/lib/useAlturaCss'
 
 export type SecaoDoIndice = readonly [id: string, nome: string, cartoes: readonly string[]]
@@ -28,6 +29,18 @@ export function resumoDaSecao(
   if (ocultos > 0)
     partes.push(`${ocultos} ${ocultos === 1 ? 'métrica oculta' : 'métricas ocultas'}`)
   return partes.join(', ')
+}
+
+/**
+ * F11 (CA-F11-1 a 3): o Ir para leva o foco ao título da seção, também quando o hash já é o da seção (sem
+ * hashchange o shell não reage). O hash segue atualizado; o scroll-padding-top da página cuida do cabeçalho e do
+ * índice fixo, porque scrollIntoView o respeita.
+ */
+function irParaSecao(e: MouseEvent<HTMLAnchorElement>, id: string) {
+  if (!document.getElementById(id)) return
+  e.preventDefault()
+  if (window.location.hash !== `#${id}`) window.location.hash = id
+  focarSecao(id)
 }
 
 export function IndiceDeSecoes({
@@ -73,7 +86,11 @@ export function IndiceDeSecoes({
             maisMetricas || atencao === null ? '' : resumoDaSecao(ids, atencao, ocultos)
           return (
             <li key={id}>
-              <a href={`#${id}`} className="alvo inline-flex items-center text-acento underline">
+              <a
+                href={`#${id}`}
+                onClick={(e) => irParaSecao(e, id)}
+                className="alvo inline-flex items-center text-acento underline"
+              >
                 {nome}
                 {resumo && ' '}
                 {resumo && <span className="font-normal text-texto-2">{`(${resumo})`}</span>}
