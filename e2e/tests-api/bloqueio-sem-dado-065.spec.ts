@@ -1,9 +1,9 @@
 import { test, expect, rodarAxe } from '../fixtures/base'
 import { ROTAS } from '../fixtures/constantes'
 
-// QA 065 (K-205), invertido no pedido 075 (lote 6b, K-204). Roda contra a SPA em VITE_FONTE=api e a API de teste `server/tests/pg/api-stub-065.ts`
-// (E2E_API_URL=http://127.0.0.1:3199), que aplica as regras de publicação do servidor na base real: BLOQUEADOS, O5 e O19 voltaram ao
-// mapa real e a parte de bloqueio do O1 e do O2 sai calculada, sem a nota "sem dado real". Sem banco.
+// QA 065 (K-205), invertido no pedido 075 (lote 6b, K-204). Roda contra a SPA em VITE_FONTE=api e a API real em modo mock
+// (`scripts/com-api-mock.sh`, ADR 0038), que aplica as regras de publicação do servidor: BLOQUEADOS, O5 e O19 voltaram ao
+// mapa real e a parte de bloqueio do O1 e do O2 sai calculada, sem a nota "sem dado real".
 
 /** O O5 fica em "Mais métricas" (fechado por padrão): abre pelo teclado/clique no resumo antes de olhar o cartão. */
 async function abrirMaisMetricas(page: import('@playwright/test').Page) {

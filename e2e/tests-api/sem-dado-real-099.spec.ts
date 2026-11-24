@@ -5,7 +5,7 @@ import { completarReferencia } from '../fixtures/referencia-completa'
 
 // G3 da ADR 0030 (D6), pedido 099 (K-275): substitui o `simulado-070-l3.spec.ts` (que exigia o selo "Simulado").
 // Roda contra a SPA em VITE_FONTE=api. A API responde `sem-dado-real` para TODA métrica (a rota abaixo troca a resposta de
-// /metricas/:id; o resto do stub `server/tests/pg/api-stub-065.ts` fica como está, sem banco). Falha quando um cartão do painel
+// /metricas/:id; o resto vem da API real em modo mock, `scripts/com-api-mock.sh`). Falha quando um cartão do painel
 // mostra número, selo, faixa ou marca d'água "Simulado", ou quando o navegador baixa o chunk do mock ou o Worker (ADR 0030, G1/G3).
 
 const MOTIVO = 'motivo de teste da guarda G3'
