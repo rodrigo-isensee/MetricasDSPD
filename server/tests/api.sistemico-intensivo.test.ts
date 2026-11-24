@@ -169,7 +169,9 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
           const cadeia = fatia ? ancestrais : [...ancestrais, obj];
           const dono = [...cadeia].reverse().find((a) => nDe(a) !== undefined);
           const nDono = dono ? nDe(dono) : undefined;
-          const guardado = dono !== undefined && nDono !== undefined && ((nDono >= 20 && dono.status !== 'insuficiente') || (dono.status === 'insuficiente' && nDono >= 1 && nDono < 20));
+          // envelope de amostra pequena ({ n, valor }, ADR 0039): o valor de dentro sai com n de 1 a 19 e a chave do envelope no caminho
+          const noEnvelope = caminho.includes('faixasDasLinhasAmostraPequena') && nDono !== undefined && nDono >= 1 && nDono < 20;
+          const guardado = noEnvelope || (dono !== undefined && nDono !== undefined && ((nDono >= 20 && dono.status !== 'insuficiente') || (dono.status === 'insuficiente' && nDono >= 1 && nDono < 20)));
           if (!guardado) achados.push(`${onde}: ${chave}=${String(obj[chave])} com n=${String(dono ? nDe(dono) : '?')} fora de estatística ok`);
         }
       }

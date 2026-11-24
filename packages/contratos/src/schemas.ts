@@ -22,6 +22,7 @@ import {
   ORIGENS_DEMANDA,
   PRIORIDADES,
   TIPOS_CARD,
+  amostraPequenaSchema,
   baseAmostralSchema,
   criteriosSchema,
   estatisticaSchema,
@@ -167,6 +168,8 @@ export const faixaDiasSchema = z.object({
   ate: z.number().nullable(),
   contagem: z.number(),
 })
+/** Rótulo da faixa de dias úteis em que cai cada linha (P50, P85, P95). */
+const faixasDasLinhasSchema = z.object({ p50: z.string(), p85: z.string(), p95: z.string() })
 export const resultadoO3 = z.object({
   ...comum,
   janelaPercentis: janelaSchema,
@@ -185,8 +188,14 @@ export const resultadoO3 = z.object({
           cicloDiasUteis: z.number(),
         }),
       ),
-      /** K-594: itens prontos por faixa de dias úteis, só do tipo. Ausente abaixo de 20 itens. Não altera percentil, n nem série. */
+      /** K-594: itens prontos por faixa de dias úteis, só do tipo. Ausente abaixo de 20 itens (de 1 a 19 vale `faixasDiasAmostraPequena`). Não altera percentil, n nem série. */
       faixasDias: z.array(faixaDiasSchema).optional(),
+      /** Decisão 11a (ADR 0039, molde do L3a): de 1 a 19 itens as faixas saem aqui, com `n`; `faixasDias` segue ausente. */
+      faixasDiasAmostraPequena: amostraPequenaSchema(z.array(faixaDiasSchema)).optional(),
+      /** K-594 B1: rótulo da faixa em que cai cada linha (P50, P85, P95), pelo mesmo `indiceFaixa`; só com 20 itens ou mais. De 1 a 19 vale `faixasDasLinhasAmostraPequena`. */
+      faixasDasLinhas: faixasDasLinhasSchema.optional(),
+      /** Decisão 11a (ADR 0039, molde do L3a): de 1 a 19 itens as faixas das linhas saem aqui, com `n`; `faixasDasLinhas` segue ausente. */
+      faixasDasLinhasAmostraPequena: amostraPequenaSchema(faixasDasLinhasSchema).optional(),
       serieP85,
       variacaoP85: z.object({
         status: z.enum(['ok', 'indisponivel']),

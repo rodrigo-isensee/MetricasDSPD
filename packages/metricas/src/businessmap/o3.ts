@@ -2,8 +2,8 @@ import type { ResultadoO3 } from '@metricas-dspd/contratos'
 import { TIPOS_CARD, type Intervalo, type Janela, type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, isoDeDia } from '../core/calendario'
-import { faixasDiasCiclo } from '../core/histograma'
-import { percentisDe, publicavel, resumoComMedia } from '../core/estatistica'
+import { faixasDiasCiclo, rotuloDaFaixaDias } from '../core/histograma'
+import { amostraPequena, percentisDe, publicavel, resumoComMedia } from '../core/estatistica'
 import { JANELA_POR_GRANULARIDADE, janelaDeslocada, janelaMovelDia } from '../core/janela'
 import { semanasEntre } from '../core/series'
 import { ordenarNeutro } from '../core/ordenar'
@@ -128,7 +128,25 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
           })),
           (x) => [x.cardId],
         ),
-        ...(faixas === null ? {} : { faixasDias: faixas }),
+        // 20 ou mais: `faixasDias` como sempre; de 1 a 19: o irmão `faixasDiasAmostraPequena` (ADR 0039, decisão 11a).
+        ...(faixas === null
+          ? {}
+          : amostraPequena(naJanela.length)
+            ? { faixasDiasAmostraPequena: { n: naJanela.length, valor: faixas } }
+            : { faixasDias: faixas }),
+        // 20 ou mais: `faixasDasLinhas` solto; de 1 a 19: dentro do envelope de amostra pequena, com `n` (decisão 11a, molde do L3a).
+        ...(faixas === null || estatistica.valor === undefined
+          ? {}
+          : (() => {
+              const linhas = {
+                p50: rotuloDaFaixaDias(estatistica.valor.p50, faixas),
+                p85: rotuloDaFaixaDias(estatistica.valor.p85, faixas),
+                p95: rotuloDaFaixaDias(estatistica.valor.p95, faixas),
+              }
+              return amostraPequena(naJanela.length)
+                ? { faixasDasLinhasAmostraPequena: { n: naJanela.length, valor: linhas } }
+                : { faixasDasLinhas: linhas }
+            })()),
         serieP85: semanas.map((s) => {
           const r = p85NaJanela(es, janelaMovelDia(s.fimDia, espec))
           return { semana: s.chave, n: r.n, p85: r.p85 === null ? null : r2(r.p85) }

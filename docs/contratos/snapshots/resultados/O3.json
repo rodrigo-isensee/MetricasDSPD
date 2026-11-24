@@ -390,6 +390,106 @@
               "additionalProperties": false
             }
           },
+          "faixasDiasAmostraPequena": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 19
+              },
+              "valor": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "rotulo": {
+                      "type": "string"
+                    },
+                    "de": {
+                      "type": "number"
+                    },
+                    "ate": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "contagem": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "rotulo",
+                    "de",
+                    "ate",
+                    "contagem"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "n",
+              "valor"
+            ],
+            "additionalProperties": false
+          },
+          "faixasDasLinhas": {
+            "type": "object",
+            "properties": {
+              "p50": {
+                "type": "string"
+              },
+              "p85": {
+                "type": "string"
+              },
+              "p95": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "p50",
+              "p85",
+              "p95"
+            ],
+            "additionalProperties": false
+          },
+          "faixasDasLinhasAmostraPequena": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 19
+              },
+              "valor": {
+                "type": "object",
+                "properties": {
+                  "p50": {
+                    "type": "string"
+                  },
+                  "p85": {
+                    "type": "string"
+                  },
+                  "p95": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "p50",
+                  "p85",
+                  "p95"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "n",
+              "valor"
+            ],
+            "additionalProperties": false
+          },
           "serieP85": {
             "type": "array",
             "items": {

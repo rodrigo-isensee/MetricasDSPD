@@ -1,13 +1,34 @@
 import { describe, expect, it } from 'vitest'
 import { criarAmostraInterna } from './amostra'
-import { faixasDiasCiclo } from './histograma'
+import { faixasDiasCiclo, rotuloDaFaixaDias } from './histograma'
 
 const J = { inicio: '2026-01-01', fim: '2026-03-25' }
 const amostra = (v: number[]) => criarAmostraInterna('businessmap', 'story', v, J)
 
 describe('faixasDiasCiclo (O3, K-594)', () => {
-  it('abaixo de 20 itens não publica faixas', () => {
-    expect(faixasDiasCiclo(amostra(Array.from({ length: 19 }, () => 2)))).toBeNull()
+  it('de 1 a 19 itens devolve as faixas (decisão 11a); sem item, null', () => {
+    expect(faixasDiasCiclo(amostra([]))).toBeNull()
+    for (const n of [1, 19, 20]) {
+      const f = faixasDiasCiclo(amostra(Array.from({ length: n }, () => 2))) as NonNullable<
+        ReturnType<typeof faixasDiasCiclo>
+      >
+      expect(f, `n ${n}`).toHaveLength(9)
+      expect(
+        f.reduce((s, x) => s + x.contagem, 0),
+        `n ${n}`,
+      ).toBe(n)
+    }
+  })
+
+  it('rotuloDaFaixaDias usa o floor das faixas (P decimal na borda)', () => {
+    const f = faixasDiasCiclo(amostra(Array.from({ length: 20 }, () => 2))) as NonNullable<
+      ReturnType<typeof faixasDiasCiclo>
+    >
+    expect(rotuloDaFaixaDias(2.9, f)).toBe('0-2')
+    expect(rotuloDaFaixaDias(3, f)).toBe('3-5')
+    expect(rotuloDaFaixaDias(5.99, f)).toBe('3-5')
+    expect(rotuloDaFaixaDias(24, f)).toBe('24+')
+    expect(rotuloDaFaixaDias(500.5, f)).toBe('24+')
   })
 
   it('largura 3, 8 faixas fechadas e a última aberta (24+), contagem soma o n', () => {

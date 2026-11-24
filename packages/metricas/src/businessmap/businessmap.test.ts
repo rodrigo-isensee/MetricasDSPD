@@ -116,6 +116,12 @@ describe('regra de 20 itens nas métricas', () => {
     expect(c?.estatistica.status).toBe('insuficiente')
     expect(c?.estatistica).toHaveProperty('valor')
     expect(c?.pontos).toHaveLength(19)
+    // decisão 11a: de 1 a 19, `faixasDias` segue ausente e o irmão traz as faixas com `n`
+    expect(c).not.toHaveProperty('faixasDias')
+    expect(c?.faixasDiasAmostraPequena?.n).toBe(19)
+    expect(c?.faixasDiasAmostraPequena?.valor.reduce((t, x) => t + x.contagem, 0)).toBe(19)
+    expect(c).not.toHaveProperty('faixasDasLinhas')
+    expect(c?.faixasDasLinhasAmostraPequena?.n).toBe(19)
     e.push({
       id: 'C19',
       criado: '2026-09-01T09:00-03:00',
@@ -132,7 +138,7 @@ describe('regra de 20 itens nas métricas', () => {
     // K-594: faixas só com 20 ou mais, e a soma das faixas é o n da classe
     const com20 = calcularO3(ctxDe(e), F).classes.find((x) => x.tipo === 'Melhoria')
     expect(com20?.faixasDias?.reduce((t, x) => t + x.contagem, 0)).toBe(com20?.n)
-    expect(c).not.toHaveProperty('faixasDias')
+    expect(com20).not.toHaveProperty('faixasDiasAmostraPequena')
   })
 
   it('espera invisível: se as visões não chegam a 20 itens, nenhuma é publicada', () => {
