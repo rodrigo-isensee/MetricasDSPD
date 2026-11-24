@@ -6,9 +6,10 @@ import { seloFrescorSchema } from './coletas'
  * Contrato de `GET /api/apontamento` (aba Apontamento, pedido 059, plano §3.9, versão 1).
  * Rota única e resposta agregada; nenhum campo traz `user_id`, `responsavel_id`, comentário, título de subtarefa ou
  * e-mail. Horas em segundos inteiros (o front só formata). Pessoa só por `pessoaRef` (chave opaca, ADR 0020 R4-4).
- * Cláusulas da exceção: o1 ordem neutra, o2 sem semáforo nem média por pessoa, o3 piso de 20 apontamentos para
- * percentual, o4 fora da exportação. Mudar a forma depois que o front começar é mudança de contrato
- * (`docs/contratos/politica-de-mudanca.md`).
+ * Cláusulas da exceção: o1 ordem neutra, o2 sem semáforo nem média por pessoa, o3 percentual a partir de 1 apontamento,
+ * abaixo de 20 com o aviso de amostra pequena e `n` (decisão 18b, 2026-11-23, ADR 0039; o `pct` abaixo de 20 em
+ * `pctComPisoSchema`, objeto fechado pela ADR 0036, entra no lote L4 do K-592; até lá ali só `n`), o4 fora da exportação.
+ * Mudar a forma depois que o front começar é mudança de contrato (`docs/contratos/politica-de-mudanca.md`).
  */
 export const VERSAO_CONTRATO_APONTAMENTO = 1 as const
 
@@ -75,7 +76,7 @@ export type NivelMatriz = (typeof NIVEIS_MATRIZ)[number]
 export const FAIXAS_DIARIO = ['zero', 'ate-4h', '4h-a-8h', 'mais-de-8h'] as const // faixas fixas (M-6 do UX)
 export type FaixaDiario = (typeof FAIXAS_DIARIO)[number]
 
-/** Percentual com piso de 20 (o3; P-1 do UX): abaixo do mínimo não há `pct`, só a contagem `n`. */
+/** Percentual com limite de 20 (o3; P-1 do UX): abaixo de 20 ainda só `n`, sem `pct`, até o L4 do K-592 (decisão 18b). */
 export const pctComPisoSchema = z.discriminatedUnion('status', [
   z
     .object({
@@ -213,7 +214,7 @@ export const kpisApontamentoSchema = z
     segundos,
     apontamentos: contagem,
     pessoasAtivas: contagem,
-    completos: taxaSchema, // k de n apontamentos sem flag; % só com n >= 20
+    completos: taxaSchema, // k de n apontamentos sem flag; % a partir de 1 (abaixo de 20, amostra pequena)
     atipicos: contagem, // apontamentos com valor-atipico no recorte (CA-7)
   })
   .strict()
@@ -234,7 +235,10 @@ const qualidadePorFlagSchema = z
 export const qualidadeApontamentoSchema = z
   .object({
     geral: z.object({ completos: taxaSchema, porFlag: z.array(qualidadePorFlagSchema) }).strict(),
-    /** o3: percentuais por pessoa só com 20 apontamentos ou mais; abaixo, só contagem. */
+    /**
+     * o3: percentual por pessoa; abaixo de 20 apontamentos, amostra pequena: `completos` (taxa) já traz o `pct` de 1 a 19;
+     * o `pct` por flag (`pctComPisoSchema`) só no L4 do K-592.
+     */
     porPessoa: z.array(
       z
         .object({
