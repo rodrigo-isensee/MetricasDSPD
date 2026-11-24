@@ -26,7 +26,7 @@ const MENSAGEM: Record<CodigoErro, string> = {
   'fora-do-recorte': 'Linha fora do recorte do DSPD',
   'listas-vazias': 'Listas fechadas do recorte vazias em ref_dominio',
   'parametros-mudaram': 'Parâmetros da coleta mudaram sem reconhecimento (--reconhecer-mudanca)',
-  'reconhecimento-sem-versao': 'Lista de ref_dominio mudou sem versão de critério na data: rode o ac:ref-sync',
+  'reconhecimento-sem-versao': 'Mudança sem versão de critério: se for lista de ref_dominio, rode o ac:ref-sync; se for SQL, colunas ou campos, registre a entrada de critério com os hashes e rode o ac:criterios',
   'lista-sobrescrita': 'Lista de ref_dominio mudou sem vigência nova: volte a lista pelo ac:ref-sync',
   'recarga-suspeita': 'Ausentes acima do limite: recarga suspeita da origem',
   'esquema-com-seed': 'Esquema com coleta do seed (seed-mock): rode o db:limpar-seed antes da coleta real',

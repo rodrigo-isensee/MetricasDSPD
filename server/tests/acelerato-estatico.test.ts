@@ -167,3 +167,11 @@ describe('migração 0016 (recorte e CHECK de SLA do staging)', () => {
     expect(up.join('\n')).not.toMatch(/\bUPDATE\b|\bDELETE\b|GRANT/);
   });
 });
+
+describe('E10 Lote 3: hashes do código num lugar só', () => {
+  it('sql_sha256, colunas_sha256 e campos_sha256 são calculados só por hashesDoCodigo, em controle.ts (a CI compara com a última entrada de critério)', () => {
+    const calculam = fontesModulo.filter((f) => /\b(sql_sha256|colunas_sha256|campos_sha256):\s*(sqlSha256\(|sha256Texto\()/.test(codigo(f)));
+    expect(calculam.map((f) => basename(f))).toEqual(['controle.ts']);
+    expect(codigo(join(MODULO, 'controle.ts'))).toContain('...hashesDoCodigo()');
+  });
+});

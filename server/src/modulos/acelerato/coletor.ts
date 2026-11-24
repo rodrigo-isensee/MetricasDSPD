@@ -7,7 +7,8 @@ import {
 import { comSessaoMysql, type DepsCliente, type SessaoMysql } from './cliente-mysql.js';
 import type { ConfigAcelerato } from './config.js';
 import {
-  exigirVersaoDasListas, hashesDasListas, montarParametros, parametrosDiferentes, registrarContagens, registrarFalha, registrarSucesso, ultimoSucesso, type Contagem, type TarefaAcelerato,
+  exigirVersaoDasListas, exigirVersaoDoCodigo, hashesDasListas, montarParametros, parametrosDiferentes, registrarContagens, registrarFalha, registrarSucesso, ultimoSucesso,
+  type Contagem, type CriterioDoCodigo, type TarefaAcelerato,
 } from './controle.js';
 import { ErroColeta, comoErroColeta, exigirEsquemaSemSeedNoPool, repetivel } from './erros.js';
 import { NOMES_CAMPO_FATIA_F1, NOMES_ETAPA_LISTA, NOMES_ETAPA_PREENCHIDO } from './listas-fechadas.js';
@@ -42,6 +43,8 @@ export type DepsColeta = {
   dormir?: (ms: number) => Promise<void>;
   /** Mudança de lista, de SQL ou de origem reconhecida por uma pessoa (T2.6): sem isto a coleta é recusada. */
   reconhecerMudanca?: boolean;
+  /** Entradas de critério com `codigo` (E10, Lote 3); sem elas, reconhecer mudança de SQL, colunas ou campos é recusado. */
+  criteriosDoCodigo?: readonly CriterioDoCodigo[];
 };
 
 export type ResultadoColeta =
@@ -216,6 +219,7 @@ async function executar(
     } else {
       // Opção C (E10, P-E10-1): reconhecer só vale com vigência nova e versão de critério (`ac:ref-sync`); antes de qualquer conexão MySQL e do desvio abaixo.
       await exigirVersaoDasListas(d.pool, d.S, base, anterior.parametros, anterior.finalizadoEm);
+      await exigirVersaoDoCodigo(d.pool, d.S, base, anterior.parametros, d.criteriosDoCodigo ?? []);
       if (modo === 'incremental' && anterior.parametros.recorte_sha256 !== undefined && anterior.parametros.recorte_sha256 !== base.recorte_sha256) {
         // P-E3-2 (decisão do dono): reconhecer mudança de recorte (tipo, organização ou equipe) relê o recorte inteiro, no mesmo caminho da releitura semanal
         // (só leitura; só acrescenta versões). Sem a chave anterior (primeira coleta após o deploy da chave) não há mudança conhecida: não relê.
