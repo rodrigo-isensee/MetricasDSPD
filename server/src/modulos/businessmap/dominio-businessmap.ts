@@ -222,7 +222,8 @@ export function listasDoArquivo(a: ArquivoDominioBm): Record<string, { codigo: s
   return listas;
 }
 
-export const referenciaDaVersaoBm = (sha256: string): string => `069:ref-bm-campos:${sha256}`;
+/** Versão com data (K-234 L1, 19a; mesma regra da P-E10-4 do Acelerato): voltar a um arquivo já visto, em outro dia, registra versão nova. As antigas (`069:ref-bm-campos:<sha256>`, sem dia) ficam como estão. */
+export const referenciaDaVersaoBm = (sha256: string, dia: string): string => `069:ref-bm-campos:${sha256}:${dia}`;
 
 /** `recusados`: campos que mudaram e foram recusados, por data anterior à última vigência ou por vigência já aberta na data (K-383); só o nome do campo e a mensagem fixa, nunca valor. */
 export interface ResultadoDominioBm { sha256: string; campos: number; inseridas: number; fechadas: number; versaoRegistrada: boolean; recusados: { campo: string; mensagem: string }[] }
@@ -250,7 +251,7 @@ export async function sincronizarDominioBm(pool: PoolLike, S: Esquemas, lido: Do
     }
     let versaoRegistrada = false;
     if (plano.inserir.length + plano.fechar.length > 0) {
-      const referencia = referenciaDaVersaoBm(lido.sha256);
+      const referencia = referenciaDaVersaoBm(lido.sha256, hoje);
       const existe = await db.query(`SELECT 1 FROM ${S.core}.ref_versao_criterio WHERE dominio = 'businessmap' AND referencia = $1`, [referencia]);
       if (existe.rows.length === 0) {
         const v = lido.arquivo.versao_criterio;
