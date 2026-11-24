@@ -5,6 +5,10 @@
  */
 /** Valor de `ref_dominio.campo` do mapa `quadro_id` (codigo) -> nome do setor sem sobrenome (rotulo). */
 export const CAMPO_SETOR_QUADRO = 'setor_quadro';
+/** Valor de `ref_dominio.campo` do mapa centro de custo (codigo) -> nome do setor (rotulo), K-600 L3. Código organizacional, nunca dado de pessoa. */
+export const CAMPO_SETOR_CENTRO_CUSTO = 'setor_centro_custo';
+/** Centro de custo: só dígitos. */
+export const CENTRO_CUSTO = /^\d{1,10}$/;
 /** Id de quadro: só dígitos. */
 export const CODIGO_QUADRO = /^\d{1,10}$/;
 /** Nome de quadro com sobrenome: termina em " - " mais letras maiúsculas (ex.: "Plataformas - SOBRENOME"). */
