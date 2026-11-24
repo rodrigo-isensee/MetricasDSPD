@@ -16,7 +16,7 @@ describe('CT-49: marcas da D-7, da D-10 do 066 e do 069 em ref_versao_criterio (
     const gravadas = await registrarCriteriosAcelerato(d.pool, S, '2026-11-02', AGORA);
     expect(gravadas).toEqual(['056:D-7', '056:D-10', '066:S8-com-resposta', '069:L9-b-campos-etapa', '069:L9-c-ordem-fluxo', '105:S11-avaliacao-18b', '105:S11-conversao-avaliacao', '105:S8-so-respondidos', '105:EI_SUST', '105:S1-escala-p', '105:S1-pausa-validacao', '098:recorte-todos-os-times', '098:vocabulario-times-novos', '098:vocabulario-etapas-times-novos', '073:E10-linha-de-base-d1a', '113:acelerato-so-incidente', '113:q4-fora-recorte-incidente-v2']);
     const versoes = d.chamadas.filter((c) => c.texto.includes('INSERT INTO dspd_core.ref_versao_criterio ('));
-    expect(versoes.map((c) => [c.valores[0], c.valores[3]])).toEqual([['2026-11-02', '056:D-7'], ['2026-11-02', '056:D-10'], ['2026-11-02', '066:S8-com-resposta'], ['2026-11-02', '069:L9-b-campos-etapa'], ['2026-11-02', '069:L9-c-ordem-fluxo'], ['2026-11-02', '105:S11-avaliacao-18b'], ['2026-11-02', '105:S11-conversao-avaliacao'], ['2026-11-02', '105:S8-so-respondidos'], ['2026-11-02', '105:EI_SUST'], ['2026-11-02', '105:S1-escala-p'], ['2026-11-02', '105:S1-pausa-validacao'], ['2026-11-02', '098:recorte-todos-os-times'], ['2026-11-02', '098:vocabulario-times-novos'], ['2026-11-02', '098:vocabulario-etapas-times-novos'], ['2026-11-02', '073:E10-linha-de-base-d1a'], ['2026-11-02', '113:acelerato-so-incidente'], ['2026-11-02', '113:q4-fora-recorte-incidente-v2']]);
+    expect(versoes.map((c) => [c.valores[0], c.valores[3]])).toEqual([['2026-11-02', '056:D-7'], ['2026-11-02', '056:D-10'], ['2026-11-02', '066:S8-com-resposta'], ['2026-11-02', '069:L9-b-campos-etapa'], ['2026-11-02', '069:L9-c-ordem-fluxo'], ['2026-11-02', '105:S11-avaliacao-18b'], ['2026-11-02', '105:S11-conversao-avaliacao'], ['2026-11-02', '105:S8-so-respondidos'], ['2026-11-02', '105:EI_SUST'], ['2026-11-02', '105:S1-escala-p'], ['2026-11-02', '105:S1-pausa-validacao'], ['2026-11-02', '098:recorte-todos-os-times'], ['2026-11-02', '098:vocabulario-times-novos'], ['2026-11-02', '098:vocabulario-etapas-times-novos'], ['2026-11-12', '073:E10-linha-de-base-d1a'], ['2026-11-24', '113:acelerato-so-incidente'], ['2026-11-24', '113:q4-fora-recorte-incidente-v2']]);
     expect(versoes.every((c) => c.texto.includes("'acelerato'"))).toBe(true);
     const metricas = d.chamadas.filter((c) => c.texto.includes('ref_versao_criterio_metrica')).map((c) => [c.valores[0], c.valores[1]]);
     expect(metricas).toEqual([['1', 'S4'], ['1', 'S9'], ['1', 'S10'], ['2', 'S8'], ['3', 'S8'], ['5', 'S5'], ['5', 'S6'], ['5', 'S7'], ['5', 'S9'], ['5', 'S11'], ['6', 'S11'], ['7', 'S11'], ['8', 'S8'], ['9', 'EI_SUST'], ['10', 'S1'], ['11', 'S1'], ...['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'O17', 'EI_SUST', 'TENDENCIA_SUST'].map((m) => ['12', m]), ...['S1', 'S2', 'S3', 'S4', 'S10', 'EI_SUST'].map((m) => ['13', m]), ...['S1', 'S9', 'EI_SUST'].map((m) => ['14', m]), ['15', 'S5'], ...['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'O17', 'EI_SUST', 'TENDENCIA_SUST'].map((m) => ['16', m])]);
@@ -37,6 +37,37 @@ describe('K-597 T4: critério 113:acelerato-so-incidente (decisão 7a)', () => {
     const c = CRITERIOS_ACELERATO.find((x) => x.referencia === '113:acelerato-so-incidente');
     expect(c?.metricas).toEqual(METRICAS_SUSTENTACAO);
     expect(c?.metricas).toHaveLength(15);
+  });
+});
+
+describe('K-571 (decisão 29a): cada marca com a sua data', () => {
+  const rodar = async (dia: string, existentes: readonly string[] = []) => {
+    let id = 0;
+    const d = criarDublePg((q) => (q.texto.startsWith('SELECT 1') ? (existentes.includes(String(q.valores[0])) ? [{ x: 1 }] : []) : q.texto.includes('RETURNING versao_id') ? [{ versao_id: String(++id) }] : []));
+    const gravadas = await registrarCriteriosAcelerato(d.pool, S, dia, AGORA);
+    const datas = d.chamadas.filter((c) => c.texto.includes('INSERT INTO dspd_core.ref_versao_criterio (')).map((c) => [c.valores[3], c.valores[0]]);
+    return { d, gravadas, datas };
+  };
+  const TRES = ['073:E10-linha-de-base-d1a', '113:acelerato-so-incidente', '113:q4-fora-recorte-incidente-v2'];
+  const outras = CRITERIOS_ACELERATO.map((c) => c.referencia).filter((r) => !TRES.includes(r));
+  it('as três marcas pendentes saem com as datas certas, qualquer que seja a data do comando', async () => {
+    for (const dia of ['2026-11-24', '2030-01-01']) {
+      const { gravadas, datas } = await rodar(dia, outras);
+      expect(gravadas).toEqual(TRES);
+      expect(datas).toEqual([['073:E10-linha-de-base-d1a', '2026-11-12'], ['113:acelerato-so-incidente', '2026-11-24'], ['113:q4-fora-recorte-incidente-v2', '2026-11-24']]);
+    }
+  });
+  it('as datas moram na entrada; só estas três declaram data própria', () => {
+    expect(CRITERIOS_ACELERATO.filter((c) => c.vigenteDesde !== undefined).map((c) => [c.referencia, c.vigenteDesde])).toEqual([['073:E10-linha-de-base-d1a', '2026-11-12'], ['113:acelerato-so-incidente', '2026-11-24'], ['113:q4-fora-recorte-incidente-v2', '2026-11-24']]);
+  });
+  it('marca sem data própria usa a data do comando', async () => {
+    const { datas } = await rodar('2026-11-30', CRITERIOS_ACELERATO.map((c) => c.referencia).filter((r) => r !== '105:S1-escala-p'));
+    expect(datas).toEqual([['105:S1-escala-p', '2026-11-30']]);
+  });
+  it('repetir não grava de novo: marcas já existentes ficam como estão (sem UPDATE nem DELETE)', async () => {
+    const { d, gravadas } = await rodar('2026-11-24', CRITERIOS_ACELERATO.map((c) => c.referencia));
+    expect(gravadas).toEqual([]);
+    expect(d.chamadas.some((c) => /INSERT|UPDATE|DELETE/.test(c.texto))).toBe(false);
   });
 });
 
