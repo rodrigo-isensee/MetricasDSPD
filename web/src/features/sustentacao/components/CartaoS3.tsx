@@ -9,6 +9,9 @@ import { NOTAS_SUSTENTACAO } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
 const MODOS = ['absoluto', 'proporcao'] as const
+const SEM_PRIORIDADE = 'Sem prioridade (P1 a P5)'
+const soma = (x: { porPrioridade: readonly { n: number }[] }) =>
+  x.porPrioridade.reduce((a, p) => a + p.n, 0)
 
 export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
   const m = entradaDoCatalogo('S3')
@@ -17,11 +20,16 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
   const d = q.dados
   const prop = modo === 'proporcao'
   const ultimo = d && [...d.meses].reverse().find((x) => !x.emAndamento && x.total > 0)
-  const nasBarras = ultimo ? ultimo.porPrioridade.reduce((a, x) => a + x.n, 0) : 0
+  const nasBarras = ultimo ? soma(ultimo) : 0
   const foraDaEscala = ultimo ? Math.max(0, ultimo.total - nasBarras) : 0
+  const p1p2 = ultimo
+    ? ultimo.porPrioridade
+        .filter((x) => x.prioridade === 'P1' || x.prioridade === 'P2')
+        .reduce((a, x) => a + x.n, 0)
+    : 0
   const leitura = d
     ? ultimo
-      ? `Em ${fmtMes(ultimo.mes)} entraram ${fmtInteiro(ultimo.total)} chamados${foraDaEscala > 0 ? ` (${fmtInteiro(nasBarras)} em P1 a P5, que são as barras, e ${fmtInteiro(foraDaEscala)} sem prioridade de P1 a P5)` : ''}${ultimo.p1p2Pct === null ? '; a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.' : `, com ${fmtPct(ultimo.p1p2Pct, 0)} em P1 e P2${foraDaEscala > 0 ? ` (sobre o total de ${fmtInteiro(ultimo.total)})` : ''}.`}`
+      ? `Em ${fmtMes(ultimo.mes)} entraram ${fmtInteiro(ultimo.total)} chamados${ultimo.p1p2Pct === null ? '; a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.' : `; ${fmtInteiro(p1p2)} (${fmtPct(ultimo.p1p2Pct, 0)}) foram P1 ou P2.`}${foraDaEscala > 0 ? ` ${fmtInteiro(foraDaEscala)} chamados não têm prioridade de P1 a P5.` : ''}`
       : 'Sem mês fechado com chamados no período.'
     : undefined
   const semProporcao = d?.meses.filter((x) => x.total < 20) ?? []
@@ -77,10 +85,14 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
                 ...Object.fromEntries(
                   x.porPrioridade.map((p) => [p.prioridade, prop ? p.pct : p.n]),
                 ),
+                ...(!prop && x.total > soma(x) ? { [SEM_PRIORIDADE]: x.total - soma(x) } : {}),
                 ...(prop ? { p1p2: x.p1p2Pct } : {}),
               },
             }))}
-            series={PRIORIDADES.map((p) => ({ chave: p, rotulo: p }))}
+            series={[
+              ...PRIORIDADES.map((p) => ({ chave: p, rotulo: p })),
+              ...(prop ? [] : [{ chave: SEM_PRIORIDADE, rotulo: SEM_PRIORIDADE, cor: 7 as const }]),
+            ]}
             {...(prop
               ? {
                   linha: {

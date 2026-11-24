@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Barras } from '@/components/charts'
-import { CartaoMetrica, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, SeloAmostraPequena, LIMITE_LINHAS, TabelaDados } from '@/components/ui'
 import type { BaseAmostral } from '@metricas-dspd/contratos'
 import { useParametroLocal } from '@/features/filtros'
 import { fmtInteiro, fmtMes, fmtPct } from '@/lib/formatar'
@@ -69,6 +69,7 @@ export function CartaoMotivos({
     >
       <div className="flex flex-col gap-3">
         {extra}
+        {total < 20 && <SeloAmostraPequena n={total} />}
         {visao === 'distribuicao' ? (
           <>
             <Barras
@@ -113,18 +114,27 @@ export function CartaoMotivos({
             )}
           </>
         ) : (
-          <Barras
-            descricao={`Evolução mensal dos motivos (${sufixo}), 100% empilhado`}
-            unidade="%"
-            modo="empilhado"
-            formatar={(v) => fmtPct(v, 0)}
-            categorias={evolucao.map((e) => ({
-              rotulo: fmtMes(e.mes),
-              emAndamento: e.emAndamento,
-              valores: Object.fromEntries(e.motivos.map((m) => [m.motivo, m.pct])),
-            }))}
-            series={motivos.map((m) => ({ chave: m.motivo, rotulo: m.motivo }))}
-          />
+          <>
+            {evolucao.length < 3 && (
+              <p className="text-sm text-texto-2" data-testid={`${chave}-poucos-meses`}>
+                Só há {evolucao.length} {evolucao.length === 1 ? 'mês' : 'meses'} com dado (
+                {evolucao.map((e) => fmtMes(e.mes)).join(', ')}). Com poucos meses a evolução ainda
+                não mostra tendência.
+              </p>
+            )}
+            <Barras
+              descricao={`Evolução mensal dos motivos (${sufixo}), 100% empilhado`}
+              unidade="%"
+              modo="empilhado"
+              formatar={(v) => fmtPct(v, 0)}
+              categorias={evolucao.map((e) => ({
+                rotulo: fmtMes(e.mes),
+                emAndamento: e.emAndamento,
+                valores: Object.fromEntries(e.motivos.map((m) => [m.motivo, m.pct])),
+              }))}
+              series={motivos.map((m) => ({ chave: m.motivo, rotulo: m.motivo }))}
+            />
+          </>
         )}
         <LeiaJunto id={chave} />
       </div>

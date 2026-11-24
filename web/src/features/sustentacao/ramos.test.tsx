@@ -5,6 +5,7 @@ import { renderizarApp, renderizarCartao } from '@/test/helpers'
 import { CartaoS1 } from './components/CartaoS1'
 import { CartaoS3 } from './components/CartaoS3'
 import { CartaoS4 } from './components/CartaoS4'
+import { CartaoS5 } from './components/CartaoS5'
 import { CartaoS6 } from './components/CartaoS6'
 import { CartaoS7 } from './components/CartaoS7'
 import { limiteEspera } from '@/test/espera'
@@ -135,7 +136,7 @@ describe('S3: entrada de chamados', () => {
     )
   })
 
-  it('frase e barras no mesmo recorte: chamados sem prioridade de P1 a P5 aparecem na frase', async () => {
+  it('a frase fala do total e a barra tem a série Sem prioridade (P1 a P5)', async () => {
     renderizarCartao(<CartaoS3 filtros={FILTROS_SUSTENTACAO} />, {
       fonte: new FonteAjustada({
         S3: (r: {
@@ -160,10 +161,9 @@ describe('S3: entrada de chamados', () => {
     })
     const el = await pronto('S3')
     const leitura = within(el).getByTestId('leitura-S3')
-    expect(leitura).toHaveTextContent(
-      'entraram 175 chamados (125 em P1 a P5, que são as barras, e 50 sem prioridade de P1 a P5)',
-    )
-    expect(leitura).toHaveTextContent('11% em P1 e P2 (sobre o total de 175)')
+    expect(leitura).toHaveTextContent('entraram 175 chamados; 19 (11%) foram P1 ou P2.')
+    expect(leitura).toHaveTextContent('50 chamados não têm prioridade de P1 a P5.')
+    expect(within(el).getAllByText('Sem prioridade (P1 a P5)').length).toBeGreaterThan(0)
   })
 
   it('na visão de proporção, lista os meses sem proporção (menos de 20 chamados)', async () => {
@@ -278,5 +278,38 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
         /Em \d+ prioridades, 50 de cada 100 chamados demoram mais que o prazo combinado/,
       ),
     ).toBeInTheDocument()
+  })
+})
+
+describe('S5: evolução mensal com poucos meses (Q2) e amostra pequena', () => {
+  it('mostra a evolução com 1 mês, o aviso de poucos meses e o selo de amostra pequena', async () => {
+    renderizarCartao(<CartaoS5 filtros={FILTROS_SUSTENTACAO} />, {
+      url: '/?s5=evolucao',
+      fonte: new FonteAjustada({
+        S5: (r: { evolucao: unknown[]; base: { n: number } }) => {
+          r.evolucao = r.evolucao.slice(0, 1)
+          r.base.n = 5
+        },
+      }),
+    })
+    const el = await pronto('S5')
+    expect(within(el).getByTestId('s5-poucos-meses')).toHaveTextContent(
+      /Só há 1 mês com dado \(.+\)\./,
+    )
+    expect(within(el).getByTestId('selo-amostra-pequena')).toHaveTextContent('5 itens')
+  })
+  it('com 2 meses diz meses no plural', async () => {
+    renderizarCartao(<CartaoS5 filtros={FILTROS_SUSTENTACAO} />, {
+      url: '/?s5=evolucao',
+      fonte: new FonteAjustada({
+        S5: (r: { evolucao: unknown[] }) => {
+          r.evolucao = r.evolucao.slice(0, 2)
+        },
+      }),
+    })
+    const el = await pronto('S5')
+    expect(within(el).getByTestId('s5-poucos-meses')).toHaveTextContent(
+      /Só há 2 meses com dado \(.+, .+\)\./,
+    )
   })
 })
