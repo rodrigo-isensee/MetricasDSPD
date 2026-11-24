@@ -14,6 +14,8 @@ import type { MarcacaoCriterio } from '@metricas-dspd/contratos'
 import { fmtData, fmtNumero } from '@/lib/formatar'
 import { GraficoBase } from './GraficoBase'
 import { Legenda, type ItemLegenda } from './Legenda'
+import { LegendaEmAndamento, type PeriodoEmAndamento } from './LegendaEmAndamento'
+import { PontoLinha } from './PontoLinha'
 import { PadroesSvg } from './PadroesSvg'
 import { EIXO, corNaPosicao, idPadrao, rotuloEixoY, corSerie, uidSvg, type IndiceCor } from './tema'
 import { TooltipTema } from './TooltipTema'
@@ -58,6 +60,8 @@ export interface SerieLinhasProps {
   unidadeDireita?: string
   descricao: string
   altura?: number
+  /** Período do ponto em andamento, para a legenda; sem ele, "mês" se `x` for AAAA-MM e "período" nos demais. */
+  periodo?: PeriodoEmAndamento
 }
 
 const dash = (t?: SerieLinha['traco']) =>
@@ -84,9 +88,11 @@ export function SerieLinhas({
   unidadeDireita,
   descricao,
   altura = 260,
+  periodo,
 }: SerieLinhasProps) {
   const uid = uidSvg(useId())
   const cfg = series.map((s, i) => ({ ...s, cor: s.cor ?? corNaPosicao(i) }))
+  const emAndamento = new Set(pontos.flatMap((p, i) => (p.emAndamento ? [i] : [])))
   const dados = pontos.map((p) => {
     const linha: Record<string, unknown> = { __x: p.x, ...p.valores }
     faixas.forEach((f, i) => {
@@ -140,6 +146,11 @@ export function SerieLinhas({
       legenda={
         <>
           <Legenda itens={legenda} />
+          {pontos.some((p) => p.emAndamento) && (
+            <LegendaEmAndamento
+              periodo={periodo ?? (pontos[0]?.x.length === 7 ? 'mês' : 'período')}
+            />
+          )}
           {marcadas.length > 0 && (
             <ul className="mt-2 list-none space-y-1 p-0 text-xs text-texto-2">
               {marcadas.map(({ m }) => (
@@ -235,7 +246,15 @@ export function SerieLinhas({
               stroke={corSerie(s.cor)}
               strokeWidth={2.5}
               {...(dash(s.traco) ? { strokeDasharray: dash(s.traco) as string } : {})}
-              dot={{ r: 3, fill: corSerie(s.cor) }}
+              dot={(p: { cx?: number; cy?: number; index: number }) => (
+                <PontoLinha
+                  key={`${s.chave}-${p.index}`}
+                  cx={p.cx}
+                  cy={p.cy}
+                  cor={corSerie(s.cor)}
+                  vazado={emAndamento.has(p.index)}
+                />
+              )}
               connectNulls={false}
               isAnimationActive={false}
             />

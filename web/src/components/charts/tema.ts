@@ -1,4 +1,6 @@
 /** Cores e padrões dos gráficos: leem as mesmas variáveis CSS do tema (claro/escuro). */
+import { unidadeEmPalavras } from './unidades'
+
 export type IndiceCor = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 export type Padrao = 'liso' | 'listras' | 'pontos' | 'hachura' | 'cruzado' | 'contorno'
 
@@ -42,7 +44,7 @@ export function marcaDoTipo(tipo: string): { cor: IndiceCor; padrao: Padrao } {
 
 /** Rótulo da unidade no eixo Y (R3): vertical, à esquerda ou à direita do eixo. */
 export const rotuloEixoY = (unidade: string, lado: 'esq' | 'dir' = 'esq') => ({
-  value: unidade,
+  value: unidadeEmPalavras(unidade),
   angle: lado === 'esq' ? -90 : 90,
   position: lado === 'esq' ? ('insideLeft' as const) : ('insideRight' as const),
   style: { fill: 'var(--texto-2)', fontSize: 12, textAnchor: 'middle' as const },

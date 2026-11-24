@@ -53,6 +53,23 @@ describe('contraste do texto de atenção (cobertura-S12 e afins)', () => {
   })
 })
 
+/** Régua de percentis: o rótulo é texto na cor do nível, então vale o 4,5:1 do texto normal nas três superfícies. */
+describe('contraste da régua de percentis (113, L0)', () => {
+  it.each([
+    ['claro', SELETORES.claro],
+    ['escuro', SELETORES.escuro],
+  ])('tema %s: as três cores passam de 4,5:1 e são diferentes entre si', (_tema, abre) => {
+    const b = bloco(abre)
+    const cores = ['regua-p50', 'regua-p85', 'regua-p95'].map((n) => token(b, n))
+    expect(new Set(cores).size).toBe(3)
+    for (const cor of cores) {
+      for (const sobre of ['superficie', 'fundo', 'superficie-2']) {
+        expect(contraste(cor, token(b, sobre))).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+  })
+})
+
 /** Declaração `scroll-padding-top` do bloco `html` dentro do @media (min-width: 48rem) and (min-height: 37.5rem). */
 const scrollPaddingDesktop = (): string => {
   const bloco =

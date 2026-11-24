@@ -34,6 +34,10 @@
   --serie-8: #8c564b;
   --serie-9: #00829a;
   --serie-10: #5f7f1f;
+  /* Régua de percentis (decisão 26a): uma cor fixa por nível em todo o sistema; sempre junto do nome e do traço. */
+  --regua-p50: #00695c;
+  --regua-p85: #9a4a00;
+  --regua-p95: #a3123f;
   --rampa-1: #dbe8f7;
   --rampa-2: #a9c8ec;
   --rampa-3: #6fa2dc;
@@ -76,6 +80,9 @@
   --serie-8: #c98b5a;
   --serie-9: #5fd0e0;
   --serie-10: #a3d65c;
+  --regua-p50: #4fd1b5;
+  --regua-p85: #ffb15c;
+  --regua-p95: #ff8fab;
   --rampa-1: #1c2d4a;
   --rampa-2: #254271;
   --rampa-3: #33609f;
