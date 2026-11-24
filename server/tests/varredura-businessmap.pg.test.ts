@@ -1,7 +1,12 @@
+import { createHash } from 'node:crypto';
 import type pg from 'pg';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { coletarCards } from '../src/modulos/businessmap/coleta.js';
+import { conferirParametros, dominioSha256, hashesDaColeta, quadrosSha256 } from '../src/modulos/businessmap/controle-coleta.js';
+import { coletarToque } from '../src/modulos/businessmap/toque-coleta.js';
 import { varrerPresenca, VERSAO_COLETOR_VARREDURA, type DepsVarredura } from '../src/modulos/businessmap/varredura.js';
+import { montarEsquemas, prefixoDeTeste, type Esquemas } from '../src/plataforma/db/esquemas.js';
+import { migrar } from '../src/plataforma/db/migrar.js';
 import { criarClienteHttp } from '../src/plataforma/http.js';
 import { subirServidorBm, type Cartao, type ServidorBm } from './businessmap-coleta-duble.js';
 import { poolDe, S, url } from './pg/ctx.js';
@@ -22,6 +27,8 @@ d('F5 do plano 052: varredura de presença e ctl_reconciliacao contra PostgreSQL
   afterAll(async () => {
     // estas coletas não podem aparecer no estado de coleta dos outros testes; o staging e a reconciliação ficam (append-only)
     await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor IN ('bm-f3/1', $1))`, [VERSAO_COLETOR_VARREDURA]);
+    // K-234 Lote 2b: a varredura agora serve de base do endereço e dos quadros; as linhas deste arquivo não podem virar base dos outros
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'varredura' AND versao_coletor = $1`, [VERSAO_COLETOR_VARREDURA]);
     await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor = 'bm-f3/1' AND parametros ->> 'quadros_sha256' IS NOT NULL AND coleta_id IN (SELECT coleta_id FROM ${S.bm}.stg_card WHERE quadro_id = $1)`, [String(Q)]);
     await Promise.all([dono, coletor, api].map((p) => p.end()));
   });
@@ -79,5 +86,76 @@ d('F5 do plano 052: varredura de presença e ctl_reconciliacao contra PostgreSQL
     expect((await falhaDoBanco(coletor, `UPDATE ${S.bm}.stg_card SET excluido_detectado = false WHERE quadro_id = $1`, [String(Q)])).code).toBeDefined();
     expect((await api.query(`SELECT dia, entidade, tipo, contagem_ferramenta, contagem_base, divergencia_pct FROM ${S.bm}.ctl_reconciliacao WHERE entidade = $1`, [`card_${Q}`])).rowCount).toBe(2);
     expect((await falhaDoBanco(api, `SELECT 1 FROM ${S.bm}.stg_card LIMIT 1`)).code).toBe('42501');
+  });
+});
+
+// K-234 Lote 2b (§3.5 do desenho 073-e9): sem nenhuma coleta_incremental de sucesso, a varredura e a carga do toque de sucesso já são base (host e quadros).
+// Cada caso usa o próprio conjunto de schemas, sem nenhuma coleta_incremental, para a base ser só a linha que o caso grava; removido ao final.
+d('K-234 Lote 2b: varredura e toque como base do controle de mudança (PostgreSQL)', () => {
+  const sha = (t: string): string => createHash('sha256').update(t).digest('hex');
+  const criados: Esquemas[] = [];
+  let db: pg.Pool;
+  const semGet = { get: () => Promise.reject(new Error('nenhum GET era esperado')) } as unknown as DepsVarredura['cliente'];
+  const novo = async (): Promise<Esquemas> => {
+    const p = prefixoDeTeste();
+    criados.push(montarEsquemas(p));
+    await migrar(url!, { prefixo: p });
+    return criados[criados.length - 1]!;
+  };
+  const sucesso = (E: Esquemas, tarefa: string, parametros: object): Promise<unknown> =>
+    db.query(`INSERT INTO ${E.bm}.ctl_coleta (tarefa, iniciado_em, finalizado_em, status, versao_coletor, parametros) VALUES ($1, now(), now(), 'sucesso', 'teste-2b', $2::jsonb)`, [tarefa, JSON.stringify(parametros)]);
+  const contar = async (E: Esquemas, tabela: string, onde = 'true'): Promise<number> => Number((await db.query<{ n: string }>(`SELECT count(*) AS n FROM ${E.bm}.${tabela} WHERE ${onde}`)).rows[0]!.n);
+  const falhaGravada = async (E: Esquemas): Promise<unknown[]> => (await db.query(`SELECT c.tarefa, c.status, c.erro_resumo, c.parametros, f.entidade, f.id_origem, f.erro FROM ${E.bm}.ctl_coleta c JOIN ${E.bm}.ctl_coleta_falha f USING (coleta_id) WHERE c.status = 'falha' ORDER BY c.coleta_id`)).rows;
+  const depsV = (E: Esquemas, host: string, quadros: number[]): DepsVarredura => ({ cliente: semGet, pool: db, S: E, quadros, hostBase: host, agora: () => AGORA });
+  beforeAll(() => { db = poolDe(); });
+  afterAll(async () => {
+    for (const E of criados) for (const s of [E.bm, E.ac, E.core]) await db.query(`DROP SCHEMA IF EXISTS ${s} CASCADE`);
+    await db.end();
+  });
+
+  it('só com uma varredura de sucesso na base: varredura com endereço ou quadros trocados recusa, sem GET e sem nada gravado além da falha', async () => {
+    for (const [host, quadros, chave] of [['bm.b.test', [1, 2], 'host_sha256'], ['bm.a.test', [1, 3], 'quadros_sha256']] as const) {
+      const E = await novo();
+      await sucesso(E, 'varredura', { tipo: 'varredura', host_sha256: sha('bm.a.test'), quadros_sha256: quadrosSha256([1, 2]) });
+      await expect(varrerPresenca(depsV(E, host, [...quadros]))).rejects.toMatchObject({ codigo: 'parametros-mudaram', message: expect.stringContaining(`(${chave})`) as unknown });
+      expect(await falhaGravada(E)).toEqual([expect.objectContaining({ tarefa: 'varredura', status: 'falha', erro_resumo: `parametros-mudaram (${chave})`, entidade: 'coleta', id_origem: null, erro: 'parametros-mudaram' })]);
+      expect(await contar(E, 'ctl_coleta', "status = 'falha' AND parametros ->> 'host_sha256' IS NOT NULL")).toBe(0); // o hash novo não vira base
+      expect(await contar(E, 'stg_card')).toBe(0);
+      expect(await contar(E, 'ctl_reconciliacao')).toBe(0);
+    }
+  });
+
+  it('só com uma carga do toque de sucesso na base: carga e portão com endereço trocado recusam', async () => {
+    const E = await novo();
+    await sucesso(E, 'carga_toque', { tipo: 'carga', host_sha256: sha('bm.a.test') });
+    for (const tipo of ['carga', 'portao'] as const) {
+      await expect(coletarToque({ cliente: semGet, pool: db, S: E, hostBase: 'bm.b.test', agora: () => AGORA }, { tipo })).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    }
+    expect(await falhaGravada(E)).toEqual([
+      expect.objectContaining({ tarefa: 'carga_toque', erro_resumo: 'parametros-mudaram (host_sha256)', entidade: 'coleta', id_origem: null }),
+      expect.objectContaining({ tarefa: 'carga_toque', erro_resumo: 'parametros-mudaram (host_sha256)', entidade: 'coleta', id_origem: null }),
+    ]);
+    expect(await contar(E, 'stg_toque_instante')).toBe(0);
+  });
+  it('A6: uma varredura de sucesso sem dominio_sha256 não esconde a lista mudada na coleta seguinte (a base da lista é a coleta, no SQL real)', async () => {
+    const E = await novo();
+    const X = hashesDaColeta('bm.a.test', [1, 2], [{ campo: 'c', codigo: '1', rotulo: 'x' }]);
+    const Y = { ...X, dominio_sha256: dominioSha256([{ campo: 'c', codigo: '1', rotulo: 'y' }]) };
+    await sucesso(E, 'coleta_incremental', X);
+    await sucesso(E, 'varredura', { tipo: 'varredura', host_sha256: X.host_sha256, quadros_sha256: X.quadros_sha256 }); // mais nova, sem a chave da lista
+    expect(await conferirParametros(db, E, Y, false)).toEqual({ codigo: 'parametros-mudaram', chaves: ['dominio_sha256'] });
+    expect(await conferirParametros(db, E, X, false)).toBeNull();
+  });
+
+  it('A3 (decisão): o toque incremental de sucesso depois da coleta parcial não vira base do endereço; a carga do toque vira (SQL real)', async () => {
+    for (const [tipo, recusa] of [['incremental', true], ['carga', false]] as const) {
+      const E = await novo();
+      const antigo = { host_sha256: sha('bm.a.test') };
+      await sucesso(E, 'coleta_incremental', antigo);
+      await sucesso(E, 'carga_toque', { tipo, host_sha256: sha('bm.b.test') });
+      const r = await conferirParametros(db, E, { host_sha256: sha('bm.b.test'), quadros_sha256: '', dominio_sha256: '' }, false);
+      // quadros e lista sem base de sucesso com a chave aqui: só o endereço é comparado
+      expect(r?.chaves.includes('host_sha256') ?? false).toBe(recusa);
+    }
   });
 });
