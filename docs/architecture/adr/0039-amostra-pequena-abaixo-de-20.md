@@ -47,7 +47,7 @@ Regra: **nenhum campo que existe hoje muda de significado**. O valor abaixo de 2
 - `pctDiasUteisSchema`: a variante `insuficiente` ganha `pct` opcional.
 - Campos de corte próprio (`null` ou `0` hoje): ficam como estão e ganham um irmão opcional `<campo>AmostraPequena`, com a forma única `amostraPequenaSchema(T) = { n: inteiro de piso a 19, valor: T }` exportada de `comum.ts`. Ex.: `p85: null` + `p85AmostraPequena: { n: 7, valor: 12.4 }`. O O11, que hoje devolve `0`, segue devolvendo `0` no campo velho (mudar para `null` alarga o tipo, `politica-de-mudanca.md:23`) e ganha o irmão.
 - Ausência do campo novo = "não calculado" (abaixo do piso, ou item fora do escopo da P-K592-2). O front novo lê assim: `status === 'ok'` → número; `insuficiente` com `valor`/`pct` → número com o aviso; sem ele → "amostra insuficiente" como hoje.
-- Em `schemas.ts` (O1 a O18, S1 a S12, objetos abertos): compatível, só `docs:fotografar` e `openapi:verificar`. Em `tambem.ts` e `apontamento.ts` (fechados): incompatível pela ADR 0036 D1; o lote L4 só começa quando a S1 da ADR 0036 estiver no pin do front publicado (o critério dela), ou por aceite na v1 com a A1 provada (o servidor não emite a chave enquanto o pin do front for anterior). Não se abre `/api/v2` para isto.
+- Em `schemas.ts` (O1 a O18, S1 a S12, objetos abertos): compatível, só `docs:fotografar` e `openapi:verificar`. Em `tambem.ts` e `apontamento.ts` (fechados): incompatível pela ADR 0036 D1; o lote L4 só começa quando a S1 da ADR 0036 estiver no pin do front publicado (o critério dela), ou por aceite na v1 com a A1 provada (o servidor não emite a chave enquanto o pin do front for anterior). Não se abre `/api/v2` para isto. Atualização de 2026-11-24 (E10.38): a S1 já está na 0.6.0, que é o pin do front; o front passa a ler com a forma de leitura no K548-6a, sobre a 0.6.0 (desvio da D4 registrado na ADR 0036), e o L4 segue o caminho do aceite na v1, com a A1 provada pelo K548-6a na homologação do front (item 6, L4a e L4b).
 
 ### 3. Piso absoluto
 
@@ -70,7 +70,7 @@ Com 0 item não há estatística (não é regra, é aritmética: sem valores nã
 
 ### 6. Lotes (até 150 linhas alteradas cada; fotografias e `openapi.json` gerados contam à parte)
 
-Ordem: L1 → L2 → (L3a, L3b, L3c, L5, L6 em paralelo) → L4 quando o portão dele abrir → L7 no front depois da publicação → L8 junto. O `qa-engineer` prepara os testes desde o L1. Todo lote passa por review do `tech-lead` e QA.
+Ordem: L1 → L2 → (L3a, L3b, L3c, L5, L6 em paralelo) → L4a e L4b quando o portão deles abrir (K548-6a na homologação do front) → L7 no front depois da publicação → L8 junto. O `qa-engineer` prepara os testes desde o L1. Todo lote passa por review do `tech-lead` e QA.
 
 **L1 · contrato** (node-backend). `comum.ts`: `valor` opcional em `estatisticaSchema`/`insuficiente`, `pct` em `taxaSchema`, `PISO_AMOSTRA` (valor da P-K592-1), `amostraPequenaSchema`, docstrings; `tambem.ts`: `pct` em `pctDiasUteisSchema`. Testes em `contratos.test.ts`. `docs:fotografar` (compatível, objeto aberto) e `openapi:verificar`. Depende: P-K592-1. Oráculo: `contratos.test.ts` aceita `insuficiente` com e sem `valor`, recusa `valor` com `n` ≥ 20; `pnpm run docs:check` rc=0 sem entrada em `aceitas.json`.
 
@@ -82,11 +82,23 @@ Ordem: L1 → L2 → (L3a, L3b, L3c, L5, L6 em paralelo) → L4 quando o portão
 
 **L3c · corte próprio, Acelerato** (node-backend). S3, S4, S5, S6. Mesmo molde e oráculo; nenhum import de `businessmap` (lint de fronteiras verde).
 
-**L4 · corte próprio em objeto fechado** (node-backend). E7, O21, T13, T8, T11, apontamento (`comum.ts:44`, `qualidade.ts`). Depende: a S1 da ADR 0036 no pin do front publicado, ou aceite na v1 com a A1 provada (o servidor não emite a chave enquanto o pin for anterior). Oráculo: o do L3a, mais o `docs:check` com a entrada de aceite usada e removida no mesmo PR (ou sem aceite, se a S1 já valer), e a prova da A1 citada no PR.
+**L4 · corte próprio em objeto fechado** (node-backend). Cortado em dois lotes pelo teto H1 (2026-11-24, E10.37 e E10.38; decisão do time, sem pergunta ao dono):
+
+- **L4a · `tambem.ts`**: E7, O21, T13, T8, T11.
+- **L4b · apontamento**: `businessmap/apontamento/comum.ts:44` e `qualidade.ts`. O Apontamento ganha aqui a marca de critério T2.6 (`113:amostra-pequena`, linha `businessmap`, item 5): ficou fora do L5 porque o campo só muda neste lote (review E10.33); o L4b estende a lista do L5 e o teste de completude dele.
+
+Depende (os dois): o K548-6a (S1 no front, sobre a 0.6.0; ADR 0036, desvio da D4) na homologação do front antes da promoção do back que leva o lote; no PR de release para a `main`, front e back sobem juntos (back sozinho com o front estrito na `main` recusaria o cartão). Oráculo (cada um): o do L3a, mais o `docs:check` com a entrada de aceite usada e removida no mesmo PR, e a prova da A1 citada no PR (o K548-6a na homologação do front). No L4b, também o teste do L5 com a métrica do Apontamento na linha `businessmap`.
 
 **L5 · marca T2.6** (node-backend). `server/src/modulos/referencia/criterios-amostra-pequena.ts` no molde de `criterios-classe-servico.ts`, a entrada que o chama com a data de vigência, `CRITERIOS_MOCK` e o hash da base mock. Depende: L1 (a lista de métricas sai do inventário); corre em paralelo com o L2. Oráculo: teste de banco grava uma linha por domínio, não duplica na segunda chamada e a lista de métricas bate com a do código; um resultado de série que cruza a data traz a marca em `criterios.serie`.
 
-**L6 · julgamento** (node-backend). `visaoGeral.ts` e `statusMeta` conforme a P-K592-2. Na resposta (a) recomendada, só testes: com `valor` abaixo de 20 o semáforo continua `sem-referencia`/`insuficiente`. Depende: L2.
+**L6 · julgamento** (node-backend). `visaoGeral.ts` e `statusMeta` pela resposta (c) da P-K592-2 (11a: o semáforo entra), no molde do L3a (texto reescrito em 2026-11-24, E10.38; o anterior era da opção (a)):
+
+- `statusMeta` continua `sem-referencia` com n < 20, como hoje. Mudá-lo faria o front de hoje mostrar o veredito sem o aviso (a alternativa "status `ok` com marca", recusada abaixo).
+- Entra o irmão opcional `statusMetaAmostraPequena` = `amostraPequenaSchema(T)`, com `n` de 1 a 19 e `valor` igual ao veredito que o cálculo daria com a mesma regra de 20 em diante (`T` = os valores de `statusMeta` sem `sem-referencia`). Vai em `VISAO_GERAL` e em todo objeto com `statusMeta` (`schemas.ts:104,155,286,317`). Ausente com n ≥ 20 e com n = 0.
+- Esses objetos são abertos (sem `x-fechado`): compatível, só `docs:fotografar` e `openapi:verificar`, sem aceite e sem depender da S1 nem do L4. O SIS-INV já reconhece o sufixo `AmostraPequena`.
+- O SLE já entrou no L3b. O L7 mostra o veredito com o aviso e o `n`.
+
+Depende: L2. Oráculo: com n = 19, `statusMeta` = `sem-referencia` e o irmão com `n` e o veredito; com n = 20, sem irmão e `statusMeta` idêntico ao de hoje; `pnpm run docs:check` rc=0 sem entrada em `aceitas.json`.
 
 **L7 · interface** (react-frontend, no repositório do front; ux-designer revisa). `AmostraInsuficiente` vira o aviso de amostra pequena com o número; `CelulaInsuficiente` mostra o valor com o rótulo curto; gráficos com ponto/linha de amostra pequena marcados; pin na versão que traz L1 a L3. O `web/` do back **não** ganha a tela (ADR 0038, item 1): lá entra só o que mantém os portões verdes. Depende: publicação dos pacotes com L1 a L3c e a API correspondente no ambiente (ADR 0034). Oráculo: teste de componente em que nenhum número com `n` < 20 é renderizado sem o texto "amostra pequena" e o `n`; e2e `*-api` num cartão com n entre piso e 19.
 
@@ -121,7 +133,7 @@ Ordem: L1 → L2 → (L3a, L3b, L3c, L5, L6 em paralelo) → L4 quando o portão
 - **Piora:** número instável na tela (P95 de 3 itens é quase o maior deles); mais campos irmãos no contrato; janela em que o front antigo segue mostrando "insuficiente" até trocar o pin (lado seguro).
 - **A manter:** nenhuma estatística fora da biblioteca; BM × AC e granularidades separadas; nenhum número abaixo de 20 sem aviso e `n`; `MINIMOS_PESQUISA` intacto.
 - **Segurança (R-SEGURANCA):** sem gatilho de segurança. Não toca autenticação, dado pessoal, coletor, banco além de uma linha de referência pelo migrador, CI, Docker nem dependência. Ponto conferido: na pesquisa, o percentual abaixo de 20 é derivado do "k de n" que já é publicado, e o anonimato (5 e 3) não muda; não há dado novo exposto. O `security-engineer` confirma no review do L1.
-- **Riscos:** (r1) um ponto de corte próprio fora do inventário fica sem o valor: o L5 confere a lista contra `METRICA_IDS` e o QA procura `publicavel(`/`MINIMO_AMOSTRA` fora de `core/`. (r2) o front novo esquecer o aviso num cartão: oráculo do L7. (r3) L4 preso à ADR 0036: os cartões fechados ficam como hoje até lá, nunca com número sem aviso.
+- **Riscos:** (r1) um ponto de corte próprio fora do inventário fica sem o valor: o L5 confere a lista contra `METRICA_IDS` e o QA procura `publicavel(`/`MINIMO_AMOSTRA` fora de `core/`. (r2) o front novo esquecer o aviso num cartão: oráculo do L7. (r3) L4a e L4b presos ao K548-6a (ADR 0036): os cartões fechados ficam como hoje até lá, nunca com número sem aviso; promover o back com o L4 antes do K548-6a na homologação do front derruba os cartões fechados.
 
 ## Por que o existente não basta
 
@@ -137,5 +149,6 @@ Na leitura de 60 dias após o L2 em produção, em mais da metade das classes qu
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | 2026-11-23                    | P-K592-1 e P-K592-2 sem resposta; L1 a L8 não começados                                                           | pendente                             |
 | 2026-11-24                    | P-K592-1 (a) e P-K592-2 (c) respondidas pela 11a; 18b estende ao Apontamento; L1 e L2 na `develop`; L8 nos textos | manter                               |
+| 2026-11-24                    | L6 reescrito para a (c); L4 cortado em L4a e L4b; S1 do front (K548-6a) sobre a 0.6.0 (ADR 0036, D4)              | ajustar (feito)                      |
 | fim do L7                     | cartões do front com n entre piso e 19: todos com aviso e `n` (teste de componente e e2e)                         | pendente                             |
 | 60 dias após o L2 em produção | P85 com amostra pequena × P85 ao chegar a 20, por classe e domínio                                                | pendente                             |
