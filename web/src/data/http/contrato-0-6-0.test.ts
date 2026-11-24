@@ -1,0 +1,74 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it, vi } from 'vitest'
+import { MockFonteMetricas } from '../mock/MockFonteMetricas'
+import { HttpFonteMetricas } from './HttpFonteMetricas'
+
+// QA do F1 (K-594, pedido 113): o front no pin 0.6.0 aceita a resposta do estado das coletas do back 0.6.0
+// (foraDoRecorte preenchido ou null; K-598) e o O22 com foraDoCalculo (K-545), pelos schemas do próprio pacote.
+const json = (corpo: unknown) =>
+  new Response(JSON.stringify(corpo), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json', 'X-Request-Id': 'req-12345678' },
+  })
+const FLUXO = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' as const } }
+
+describe('contrato 0.6.0: estado das coletas', () => {
+  it('o pin do web é o 0.6.0 exato e o instalado é o 0.6.0', () => {
+    const lido = (c: string) =>
+      JSON.parse(readFileSync(c, 'utf8')) as {
+        version?: string
+        dependencies?: Record<string, string>
+      }
+    expect(lido('package.json').dependencies?.['@metricas-dspd/contratos']).toBe('0.6.0')
+    expect(lido('node_modules/@metricas-dspd/contratos/package.json').version).toBe('0.6.0')
+  })
+
+  it.each([
+    ['preenchido', { chamados: 7, medidoEm: '2026-11-24T10:00:00-03:00' }],
+    ['null', null],
+  ])('foraDoRecorte %s do back 0.6.0 é aceito e chega intacto', async (_n, fora) => {
+    const base = await new MockFonteMetricas({ latenciaMs: 0 }).estadoColeta('acelerato')
+    const corpo = { ...base, foraDoRecorte: fora }
+    const http = new HttpFonteMetricas({ fetchImpl: vi.fn().mockResolvedValue(json(corpo)) })
+    expect((await http.estadoColeta('acelerato')).foraDoRecorte).toStrictEqual(fora)
+  })
+
+  it('resposta do back 0.5.0 (sem o campo) e foraDoRecorte malformado viram RESPOSTA_INVALIDA', async () => {
+    const base = await new MockFonteMetricas({ latenciaMs: 0 }).estadoColeta('acelerato')
+    const { foraDoRecorte: _f, ...semCampo } = base
+    for (const corpo of [
+      semCampo,
+      { ...base, foraDoRecorte: { chamados: -1, medidoEm: 'x' } },
+      {
+        ...base,
+        foraDoRecorte: { chamados: 1, medidoEm: '2026-11-24T10:00:00-03:00', equipe: 'a' },
+      },
+    ]) {
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      const http = new HttpFonteMetricas({ fetchImpl: vi.fn().mockResolvedValue(json(corpo)) })
+      await expect(http.estadoColeta('acelerato')).rejects.toMatchObject({
+        code: 'RESPOSTA_INVALIDA',
+      })
+    }
+  })
+
+  it('o mock devolve foraDoRecorte null nos dois domínios', async () => {
+    const m = new MockFonteMetricas({ latenciaMs: 0 })
+    expect((await m.estadoColeta('businessmap')).foraDoRecorte).toBeNull()
+    expect((await m.estadoColeta('acelerato')).foraDoRecorte).toBeNull()
+  })
+})
+
+describe('contrato 0.6.0: O22 com foraDoCalculo', () => {
+  it.each([
+    ['preenchido', { leituraIncompleta: 3, origemPendente: 2 }],
+    ['ausente', undefined],
+  ])('foraDoCalculo %s é aceito', async (_n, fora) => {
+    const m = new MockFonteMetricas({ latenciaMs: 0 })
+    const base = (await m.obter('O22', { ...FLUXO })) as Record<string, unknown>
+    const corpo = fora ? { ...base, foraDoCalculo: fora } : base
+    const http = new HttpFonteMetricas({ fetchImpl: vi.fn().mockResolvedValue(json(corpo)) })
+    const r = (await http.obter('O22', FLUXO)) as unknown as { foraDoCalculo?: unknown }
+    expect(r.foraDoCalculo).toStrictEqual(fora)
+  })
+})
