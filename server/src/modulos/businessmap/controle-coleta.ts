@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
-import type { LinhaRefDominio } from './dominio-businessmap.js';
+import { hojeEmBrasilia } from '../../plataforma/data.js';
+import { CAMPO_CUSTOMIZADO, PREFIXO_VALOR_ID, colunasDosCampos, type LinhaRefDominio } from './dominio-businessmap.js';
+import { COLUNAS_LISTA } from './allow-list.js';
 
 // K-234, Lote 2 (§3.2 do desenho 073-e9): controle de mudança da coleta do BusinessMap, no molde do CA-8 do Acelerato. Só hashes; nunca o valor.
 export const CHAVES_COMPARADAS = ['host_sha256', 'quadros_sha256', 'dominio_sha256'] as const;
@@ -34,29 +36,79 @@ export const hashesDaColeta = (hostBase: string, quadros: readonly number[], lin
 // Mesma decisão para o endereço no toque incremental (A1 da segurança e A7 do review do K-234 L2b): ele roda depois de coleta parcial e grava `host_sha256`,
 // então a linha dele (`carga_toque` com `tipo = 'incremental'`) fica fora da base. Só a carga e o portão do toque entram (coberto no caso "A3 (decisão): toque incremental").
 export async function chavesMudadas(db: Consultavel, S: Esquemas, atual: Partial<HashesColeta>): Promise<ChaveComparada[]> {
+  return (await compararComBase(db, S, atual)).mudadas;
+}
+
+/** Como `chavesMudadas`, e devolve também o `finalizado_em` da linha-base de cada chave mudada (K-234 L3: o dia da base da lista sai da mesma linha da comparação). */
+async function compararComBase(db: Consultavel, S: Esquemas, atual: Partial<HashesColeta>): Promise<{ mudadas: ChaveComparada[]; finalizadoEm: Partial<Record<ChaveComparada, Date | null>> }> {
   const mudadas: ChaveComparada[] = [];
+  const finalizadoEm: Partial<Record<ChaveComparada, Date | null>> = {};
   for (const k of CHAVES_COMPARADAS) {
     const hash = atual[k];
     if (hash === undefined) continue; // chave que o chamador não compara (a varredura e o toque não têm lista)
-    const r = await db.query<{ valor: string }>(
-      `SELECT parametros ->> $2 AS valor FROM ${S.bm}.ctl_coleta WHERE status = 'sucesso' AND tarefa = ANY($1::text[]) AND NOT (tarefa = 'carga_toque' AND COALESCE(parametros ->> 'tipo', '') = 'incremental') AND parametros ->> $2 IS NOT NULL ORDER BY coleta_id DESC LIMIT 1`,
+    const r = await db.query<{ valor: string; finalizado_em: Date | null }>(
+      `SELECT finalizado_em, parametros ->> $2 AS valor FROM ${S.bm}.ctl_coleta WHERE status = 'sucesso' AND tarefa = ANY($1::text[]) AND NOT (tarefa = 'carga_toque' AND COALESCE(parametros ->> 'tipo', '') = 'incremental') AND parametros ->> $2 IS NOT NULL ORDER BY coleta_id DESC LIMIT 1`,
       [TAREFAS_DA_BASE[k], k]);
     const base = r.rows[0]?.valor;
-    if (base !== undefined && base !== hash) mudadas.push(k);
+    if (base !== undefined && base !== hash) { mudadas.push(k); finalizadoEm[k] = r.rows[0]!.finalizado_em; }
   }
-  return mudadas;
+  return { mudadas, finalizadoEm };
 }
 
-export type RecusaDeParametros = { codigo: 'parametros-mudaram' | 'reconhecimento-sem-versao'; chaves: ChaveComparada[] };
+export type RecusaDeParametros = { codigo: 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita' | 'releitura-pendente'; chaves: ChaveComparada[] };
+
+const PREFIXO_VERSAO_BM = '069:ref-bm-campos:';
+/** Campos de `ref_dominio` que `dominio_sha256` cobre (os mesmos de `linhasDaColeta`); só constantes do código. */
+const CAMPOS_DA_COLETA: readonly string[] = [CAMPO_CUSTOMIZADO, ...COLUNAS_LISTA, ...COLUNAS_LISTA.map((c) => `${PREFIXO_VALOR_ID}${c}`)];
+
 /**
- * Sem a opção, qualquer chave mudada recusa. Com a opção, endereço e quadros passam (decisão de operação); a lista mudada recusa com
- * `reconhecimento-sem-versao` até o Lote 3 trazer a conferência de vigência e versão (A2 do review: o L2 nasce fechado).
+ * K-234 L3 (§3.3): lista mudada, com a opção, precisa de vigência nova (`vigente_de` ou `vigente_ate` no dia do último sucesso ou depois) e, para cada
+ * data nova, da versão `businessmap` `069:ref-bm-campos:` com `vigente_desde` nessa data (a mesma consulta do Acelerato). Devolve o código da recusa ou `null`.
  */
-export async function conferirParametros(db: Consultavel, S: Esquemas, atual: HashesColeta, reconhecer: boolean): Promise<RecusaDeParametros | null> {
-  const chaves = await chavesMudadas(db, S, atual);
+async function recusaDeVersaoDaLista(db: Consultavel, S: Esquemas, dia: string): Promise<'lista-sobrescrita' | 'reconhecimento-sem-versao' | null> {
+  const datas = await db.query<{ tem_versao: boolean }>(
+    `SELECT EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio v WHERE v.dominio = 'businessmap' AND starts_with(v.referencia, $3) AND v.vigente_desde = d.data) AS tem_versao
+       FROM (SELECT vigente_de AS data FROM ${S.bm}.ref_dominio WHERE campo = ANY($1::text[]) AND vigente_de >= $2::date
+             UNION SELECT vigente_ate FROM ${S.bm}.ref_dominio WHERE campo = ANY($1::text[]) AND vigente_ate >= $2::date) d`,
+    [CAMPOS_DA_COLETA, dia, PREFIXO_VERSAO_BM]);
+  if (datas.rows.length === 0) return 'lista-sobrescrita';
+  return datas.rows.some((r) => !r.tem_versao) ? 'reconhecimento-sem-versao' : null;
+}
+
+/**
+ * K-234 L3 (§3.4, A3 e decisão 31a): há campo novo no mapa? Um par (`field_id`, coluna) vigente e válido (`colunasDosCampos`) é novo quando tem linha com
+ * `vigente_de >= dia` e nenhuma linha do mesmo par cobre o dia anterior a `dia`. O par, e não só o `field_id`, faz o campo que troca de coluna contar como novo
+ * para a coluna nova. Um campo gravado no mesmo dia do último sucesso conta (a releitura a mais é o lado seguro). Só nomes; o `field_id` não sai daqui.
+ */
+async function haCampoNovo(db: Consultavel, S: Esquemas, dia: string, linhas: readonly LinhaRefDominio[]): Promise<boolean> {
+  const validos = colunasDosCampos(linhas);
+  if (validos.size === 0) return false;
+  const r = await db.query<{ codigo: string; rotulo: string }>(
+    `SELECT DISTINCT n.codigo, n.rotulo FROM ${S.bm}.ref_dominio n WHERE n.campo = $1 AND n.vigente_de >= $2::date
+       AND NOT EXISTS (SELECT 1 FROM ${S.bm}.ref_dominio o WHERE o.campo = n.campo AND o.codigo = n.codigo AND o.rotulo = n.rotulo
+                         AND o.vigente_de <= $2::date - 1 AND (o.vigente_ate IS NULL OR o.vigente_ate >= $2::date))`,
+    [CAMPO_CUSTOMIZADO, dia]);
+  return r.rows.some((l) => validos.get(l.codigo) === l.rotulo);
+}
+
+/**
+ * Sem a opção, qualquer chave mudada recusa. Com a opção, endereço e quadros passam (decisão de operação); a lista mudada passa pela conferência de
+ * versão (`lista-sobrescrita`, `reconhecimento-sem-versao`) e, se entrou campo novo, recusa com `releitura-pendente` até o Lote 4 trazer a releitura
+ * (o L3 nasce fechado, como o L2). `linhas`: as vigentes que a coleta lê, para o gatilho de campo novo.
+ */
+export async function conferirParametros(
+  db: Consultavel, S: Esquemas, atual: HashesColeta, reconhecer: boolean, linhas: readonly LinhaRefDominio[],
+): Promise<RecusaDeParametros | null> {
+  const { mudadas: chaves, finalizadoEm } = await compararComBase(db, S, atual);
   if (chaves.length === 0) return null;
   if (!reconhecer) return { codigo: 'parametros-mudaram', chaves };
-  return chaves.includes('dominio_sha256') ? { codigo: 'reconhecimento-sem-versao', chaves: ['dominio_sha256'] } : null;
+  if (!chaves.includes('dominio_sha256')) return null;
+  // a chave mudou, logo tem linha-base: o dia civil (Brasília) do último sucesso que a deu (sem `finalizado_em`, `1970-01-01`: o mais rígido)
+  const fim = finalizadoEm.dominio_sha256;
+  const dia = fim === null || fim === undefined ? '1970-01-01' : hojeEmBrasilia(fim);
+  const versao = await recusaDeVersaoDaLista(db, S, dia);
+  if (versao !== null) return { codigo: versao, chaves: ['dominio_sha256'] };
+  return (await haCampoNovo(db, S, dia, linhas)) ? { codigo: 'releitura-pendente', chaves: ['dominio_sha256'] } : null;
 }
 
 /**

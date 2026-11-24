@@ -132,8 +132,15 @@ export interface OpcoesBanco {
   /** K-234: hash da última linha de sucesso de `ctl_coleta` com a chave (`host_sha256`, `quadros_sha256`, `dominio_sha256`); sem a chave, não há base. */
   base?: Record<string, string>;
   /** K-234: linhas de `ctl_coleta` que o dublê filtra como o SQL de `chavesMudadas` (status, tarefa, chave presente, a mais recente); vale no lugar de `base`. */
-  linhasCtl?: { coletaId: number; tarefa: string; status: string; parametros: Record<string, string> }[];
+  linhasCtl?: { coletaId: number; tarefa: string; status: string; parametros: Record<string, string>; finalizadoEm?: Date }[];
+  /** K-234 L3: `finalizado_em` da linha que deu a base de `dominio_sha256` quando a base vem de `base` (padrão: 2026-11-01). */
+  finalizadoBase?: Date;
+  /** K-234 L3: histórico de vigências de `ref_dominio` (inclui as fechadas), em datas `AAAA-MM-DD`; o dublê aplica as cláusulas de data que estão no SQL. */
+  historico?: { campo: string; codigo: string; rotulo: string; vigenteDe: string; vigenteAte?: string }[];
+  /** K-234 L3: datas de `vigente_desde` das versões `businessmap` com o prefixo `069:ref-bm-campos:` em `ref_versao_criterio`. */
+  versoes?: string[];
 }
+const diaAntes = (d: string): string => new Date(Date.parse(`${d}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 
 export interface EstadoBanco {
   aberta?: { params: readonly unknown[]; parametros: Record<string, unknown> };
@@ -170,9 +177,31 @@ export function bancoFalso(op: OpcoesBanco = {}) {
         // ordem e corte também seguem o texto: sem ORDER BY fica a ordem de inserção; ASC inverte; sem LIMIT 1 volta tudo
         .sort((a, b) => (t.includes('ORDER BY coleta_id DESC') ? b.coletaId - a.coletaId : t.includes('ORDER BY coleta_id ASC') ? a.coletaId - b.coletaId : 0));
       const cortadas = t.includes('LIMIT 1') ? linhas.slice(0, 1) : linhas;
-      return cortadas.map((l) => ({ valor: l.parametros[chave] ?? null }));
+      return cortadas.map((l) => ({ valor: l.parametros[chave] ?? null, finalizado_em: l.finalizadoEm ?? new Date('2026-11-01T12:00:00Z') }));
     }
-    if (t.includes('AS valor FROM dspd_bm.ctl_coleta')) return op.base?.[v[1] as string] === undefined ? [] : [{ valor: op.base[v[1] as string] }];
+    // O dublê aplica a comparação de data que está no texto (`>=` ou `>`, `- 1` ou não): mudar o SQL muda o resultado (mata os mutantes de limite).
+    const compara = (x: string, op2: string, dia: string): boolean => (op2 === '>=' ? x >= dia : op2 === '>' ? x > dia : x <= dia);
+    if (t.includes('AS tem_versao')) {
+      const dia = v[1] as string;
+      const h = (op.historico ?? []).filter((x) => (v[0] as string[]).includes(x.campo));
+      const opDe = /vigente_de (>=|>) \$2::date/.exec(t)?.[1] ?? '>=';
+      const opAte = /vigente_ate (>=|>) \$2::date/.exec(t)?.[1] ?? '>=';
+      const datas = new Set([...h.map((x) => x.vigenteDe).filter((d) => compara(d, opDe, dia)), ...h.flatMap((x) => (x.vigenteAte !== undefined && compara(x.vigenteAte, opAte, dia) ? [x.vigenteAte] : []))]);
+      return [...datas].map((d) => ({ tem_versao: (op.versoes ?? []).includes(d) }));
+    }
+    if (t.includes('SELECT DISTINCT n.codigo, n.rotulo')) {
+      const dia = v[1] as string;
+      const h = op.historico ?? [];
+      const opNovo = /n\.vigente_de (>=|>) \$2::date/.exec(t)?.[1] ?? '>=';
+      const antes = /o\.vigente_de <= \$2::date - 1/.test(t) ? diaAntes(dia) : dia;
+      const exigeRotulo = t.includes('o.rotulo = n.rotulo');
+      const exigeAte = t.includes('o.vigente_ate >= $2::date');
+      return h.filter((n) => n.campo === v[0] && compara(n.vigenteDe, opNovo, dia)
+        && !h.some((o) => o.campo === n.campo && o.codigo === n.codigo && (!exigeRotulo || o.rotulo === n.rotulo) && o.vigenteDe <= antes
+          && (o.vigenteAte === undefined || (exigeAte && o.vigenteAte >= dia))))
+        .map((n) => ({ codigo: n.codigo, rotulo: n.rotulo }));
+    }
+    if (t.includes('AS valor FROM dspd_bm.ctl_coleta')) return op.base?.[v[1] as string] === undefined ? [] : [{ valor: op.base[v[1] as string], finalizado_em: op.finalizadoBase ?? new Date('2026-11-01T12:00:00Z') }];
     if (t.includes('max(marca_dagua_ate)')) return [{ marca: op.marca ?? null }];
     // F4: o projetor roda na mesma execução (`--projetar`) e lê o que a coleta acabou de gravar no staging
     if (t.includes("'projecao'")) return [{ coleta_id: '88' }];

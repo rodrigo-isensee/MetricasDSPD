@@ -469,13 +469,99 @@ describe('K-234 L2: controle de mudança da coleta (hashes de endereço, quadros
     recusada(m, 'parametros-mudaram (host_sha256)', 'parametros-mudaram');
   });
 
-  it('lista-coleta: lista da coleta mudada recusa sem GET; com a opção ainda recusa (reconhecimento-sem-versao, o L2 nasce fechado)', async () => {
+  it('lista-coleta: lista mudada sem a opção recusa sem GET; com a opção e vigência nova sem versão datada, reconhecimento-sem-versao', async () => {
     const velha = { dominio_sha256: dominioSha256([L('sistema', 'a')]) };
-    for (const [opcao, codigo] of [[false, 'parametros-mudaram'], [true, 'reconhecimento-sem-versao']] as const) {
-      const m = await seca({ refDominio: lista, base: base(velha) }, { reconhecerMudanca: opcao });
-      await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo });
-      recusada(m, `${codigo} (dominio_sha256)`, codigo);
-    }
+    const sem = await seca({ refDominio: lista, base: base(velha) });
+    await expect(coletarCards(sem.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    recusada(sem, 'parametros-mudaram (dominio_sha256)', 'parametros-mudaram');
+    const m = await seca({ refDominio: lista, base: base(velha), historico: [{ campo: 'sistema', codigo: 'b', rotulo: 'b', vigenteDe: '2026-11-05' }], versoes: ['2026-11-04'] }, { reconhecerMudanca: true });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'reconhecimento-sem-versao' });
+    recusada(m, 'reconhecimento-sem-versao (dominio_sha256)', 'reconhecimento-sem-versao');
+  });
+
+  it('lista-sobrescrita: com a opção, lista mudada sem nenhuma vigência nova desde o dia do último sucesso recusa sem GET', async () => {
+    const velha = { dominio_sha256: dominioSha256([L('sistema', 'a')]) };
+    // a vigência de 2026-10-01 é anterior ao dia do último sucesso (2026-11-01): nada novo
+    const m = await seca({ refDominio: lista, base: base(velha), historico: [{ campo: 'sistema', codigo: 'a', rotulo: 'a', vigenteDe: '2026-10-01' }] }, { reconhecerMudanca: true });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'lista-sobrescrita' });
+    recusada(m, 'lista-sobrescrita (dominio_sha256)', 'lista-sobrescrita');
+  });
+
+  it('lista-vigencia-fechada-no-dia: vigência fechada no próprio dia do último sucesso é data nova e exige versão', async () => {
+    const velha = { dominio_sha256: dominioSha256([L('sistema', 'a')]) };
+    const m = await seca({ refDominio: lista, base: base(velha), historico: [{ campo: 'sistema', codigo: 'a', rotulo: 'a', vigenteDe: '2026-10-01', vigenteAte: '2026-11-01' }] }, { reconhecerMudanca: true });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'reconhecimento-sem-versao' });
+  });
+
+  it('lista-duas-datas: duas datas novas, só uma com versão datada, recusa reconhecimento-sem-versao (a falta de uma basta; mata some trocado por every)', async () => {
+    const velha = { dominio_sha256: dominioSha256([L('sistema', 'a')]) };
+    const historico = [
+      { campo: 'sistema', codigo: 'b', rotulo: 'b', vigenteDe: '2026-11-03' }, { campo: 'sistema', codigo: 'c', rotulo: 'c', vigenteDe: '2026-11-05' },
+    ];
+    const m = await seca({ refDominio: lista, base: base(velha), historico, versoes: ['2026-11-03'] }, { reconhecerMudanca: true });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'reconhecimento-sem-versao' });
+    recusada(m, 'reconhecimento-sem-versao (dominio_sha256)', 'reconhecimento-sem-versao');
+  });
+
+  describe('K-234 L3: campo novo (A3, 31a) recusa com releitura-pendente até o L4', () => {
+    const CAMPO = (codigo: string, coluna: string): { campo: string; codigo: string; rotulo: string; ordem: number } => L('campo_customizado', codigo, coluna);
+    const vigentes = [CAMPO('101', 'sistema'), L('sistema', 'a')];
+    const velha = { dominio_sha256: 'z'.repeat(64) };
+    const rodar = async (historico: NonNullable<OpcoesBanco['historico']>, o: { refDominio?: OpcoesBanco['refDominio']; versoes?: string[]; opcao?: boolean; modo?: ModoColeta } = {}): Promise<Montagem & { modo: ModoColeta }> => {
+      const m = await seca({ refDominio: o.refDominio ?? vigentes, base: base(velha), historico, versoes: o.versoes ?? ['2026-11-05'], marca: new Date('2026-11-01T12:00:00Z') }, { reconhecerMudanca: o.opcao ?? true });
+      return Object.assign(m, { modo: o.modo ?? carga });
+    };
+    const pendente = async (m: Montagem & { modo: ModoColeta }): Promise<void> => {
+      await expect(coletarCards(m.deps, m.modo)).rejects.toMatchObject({ codigo: 'releitura-pendente' });
+      recusada(m, 'releitura-pendente (dominio_sha256)', 'releitura-pendente');
+    };
+    const passa = async (m: Montagem & { modo: ModoColeta }): Promise<void> => {
+      expect(await coletarCards(m.deps, m.modo)).toMatchObject({ estado: 'sucesso' });
+    };
+    const novo = { campo: 'campo_customizado', codigo: '101', rotulo: 'sistema', vigenteDe: '2026-11-05' };
+
+    it('campo-novo: com a opção e a versão datada, campo vigente depois do último sucesso recusa sem GET, na carga inicial e no incremental', async () => {
+      await pendente(await rodar([novo]));
+      await pendente(await rodar([novo], { modo: { tipo: 'incremental' } }));
+    });
+
+    it('campo-novo-mesmo-dia: campo gravado no dia do último sucesso conta como novo (a releitura a mais é o lado seguro)', async () => {
+      await pendente(await rodar([{ ...novo, vigenteDe: '2026-11-01' }], { versoes: ['2026-11-01'] }));
+    });
+
+    it('campo-antigo: campo que já cobria o dia anterior ao último sucesso não recusa, mesmo com a lista mudada por outro valor', async () => {
+      const antigo = { ...novo, vigenteDe: '2026-10-01' };
+      await passa(await rodar([antigo, { campo: 'sistema', codigo: 'a', rotulo: 'a', vigenteDe: '2026-11-05' }]));
+      // linha do mesmo field_id para outra coluna, aberta e fechada depois do dia: não é o par vigente (sistema), que já existia
+      await passa(await rodar([antigo, { ...novo, rotulo: 'fornecedor', vigenteAte: '2026-11-05' }]));
+      // linha do mesmo par fechada depois do dia do último sucesso ainda cobria o dia; a nova do mesmo par não é campo novo
+      await passa(await rodar([{ ...novo, vigenteDe: '2026-10-01', vigenteAte: '2026-11-03' }, { ...novo, vigenteDe: '2026-11-05' }], { versoes: ['2026-11-03', '2026-11-05'] }));
+    });
+
+    it('campo-novo-fuso: o dia do último sucesso é o de Brasília (01h UTC de 02/11 ainda é 01/11)', async () => {
+      const m = await seca({ refDominio: vigentes, base: base(velha), historico: [{ ...novo, vigenteDe: '2026-11-01' }], versoes: ['2026-11-01'], finalizadoBase: new Date('2026-11-02T01:00:00Z') }, { reconhecerMudanca: true });
+      await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'releitura-pendente' });
+    });
+
+    it('campo-trocou-coluna (31a): mesmo field_id que passa a alimentar outra coluna conta como campo novo para a coluna nova', async () => {
+      const historico = [{ ...novo, vigenteDe: '2026-10-01', vigenteAte: '2026-11-05' }, { ...novo, rotulo: 'fornecedor' }];
+      await pendente(await rodar(historico, { refDominio: [CAMPO('101', 'fornecedor'), L('sistema', 'a')] }));
+    });
+
+    it('campo-fora-do-mapa: campo com coluna fora do enum ou field 36 não vale como campo novo', async () => {
+      const historico = [{ ...novo, rotulo: 'inexistente' }, { ...novo, codigo: '36' }];
+      await passa(await rodar(historico, { refDominio: [CAMPO('101', 'inexistente'), CAMPO('36', 'sistema'), L('sistema', 'a')] }));
+    });
+
+    it('campo-sem-opcao: sem a opção a recusa continua sendo parametros-mudaram, sem a conferência de campo', async () => {
+      const m = await rodar([novo], { opcao: false });
+      await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    });
+
+    it('campo-novo-sem-base: sem nenhuma linha de sucesso com dominio_sha256 nada é conferido, nem campo novo', async () => {
+      const m = await seca({ refDominio: vigentes, historico: [novo], linhasCtl: [{ coletaId: 1, tarefa: 'coleta_incremental', status: 'sucesso', parametros: {} }] }, { reconhecerMudanca: true });
+      expect(await coletarCards(m.deps, carga)).toMatchObject({ estado: 'sucesso' });
+    });
   });
 
   it('endereco-quadros: quadros mudados sozinhos, sem a opção, recusam sem GET (quadros_sha256 é chave comparada)', async () => {
