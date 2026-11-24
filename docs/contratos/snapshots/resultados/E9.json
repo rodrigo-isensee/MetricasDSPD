@@ -254,6 +254,18 @@
               "type": "number",
               "const": 20
             },
+            "valor": {
+              "type": "object",
+              "properties": {
+                "p85": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "p85"
+              ],
+              "additionalProperties": false
+            },
             "janela": {
               "type": "object",
               "properties": {

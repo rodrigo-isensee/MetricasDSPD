@@ -481,6 +481,30 @@
                           "type": "number",
                           "const": 20
                         },
+                        "valor": {
+                          "type": "object",
+                          "properties": {
+                            "cliente": {
+                              "type": "number"
+                            },
+                            "time": {
+                              "type": "number"
+                            },
+                            "indicePct": {
+                              "type": "number"
+                            },
+                            "acimaDe50": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "cliente",
+                            "time",
+                            "indicePct",
+                            "acimaDe50"
+                          ],
+                          "additionalProperties": false
+                        },
                         "janela": {
                           "type": "object",
                           "properties": {

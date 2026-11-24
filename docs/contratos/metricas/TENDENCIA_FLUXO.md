@@ -1,6 +1,6 @@
 # Contrato da métrica TENDENCIA_FLUXO
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_FLUXO. Público: time (back-end, front-end, QA). Revisão: 2026-11-20.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_FLUXO. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -174,6 +174,12 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.TENDENCIA_FLUXO`); a fotografia ve
                         "status": {"type":"string","const":"insuficiente"},
                         "n": {"type":"integer","minimum":-9007199254740991,"maximum":19},
                         "minimo": {"type":"number","const":20},
+                        "valor": {
+                          "type": "object",
+                          "properties": {"p50":{"type":"number"},"p85":{"type":"number"}},
+                          "required": ["p50","p85"],
+                          "additionalProperties": false
+                        },
                         "janela": {
                           "type": "object",
                           "properties": {

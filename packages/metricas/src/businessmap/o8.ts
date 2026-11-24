@@ -66,7 +66,9 @@ export function calcularO8(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO8 {
                   : r2((es.filter((e) => e.ciclo > ref).length / es.length) * 100),
             },
           }
-        : res
+        : // Insuficiente: o L1 do contrato (ADR 0039) tornou `valor` opcional, mas aqui ele é de outra forma (percentis);
+          // o cálculo ainda não o emite, então só o descartamos do tipo, sem mudar o resultado.
+          { status: res.status, n: res.n, minimo: res.minimo, janela: res.janela }
     return {
       tipo,
       n: es.length,

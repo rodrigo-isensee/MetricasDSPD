@@ -219,6 +219,9 @@
             "minimo": {
               "type": "number",
               "const": 20
+            },
+            "pct": {
+              "type": "number"
             }
           },
           "required": [
@@ -278,6 +281,9 @@
             "minimo": {
               "type": "number",
               "const": 20
+            },
+            "pct": {
+              "type": "number"
             }
           },
           "required": [
@@ -351,6 +357,9 @@
                   "minimo": {
                     "type": "number",
                     "const": 20
+                  },
+                  "pct": {
+                    "type": "number"
                   }
                 },
                 "required": [
@@ -410,6 +419,9 @@
                   "minimo": {
                     "type": "number",
                     "const": 20
+                  },
+                  "pct": {
+                    "type": "number"
                   }
                 },
                 "required": [

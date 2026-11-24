@@ -14,6 +14,8 @@ import {
   METRICAS_SUSTENTACAO,
   METRICA_IDS,
   MINIMO_AMOSTRA,
+  PISO_AMOSTRA,
+  amostraPequenaSchema,
   PERIODOS_PADRAO,
   TIPOS_CARD,
   TIPOS_FILTRO,
@@ -24,6 +26,7 @@ import {
   filtrosFluxoSchema,
   filtrosSustentacaoSchema,
   periodoSchema,
+  pctDiasUteisSchema,
   percentisSchema,
   taxaSchema,
   tipoFiltroSchema,
@@ -56,6 +59,15 @@ describe('regra dos 20 itens (estatisticaSchema)', () => {
     expect(schema.safeParse({ ...base, n: 5, minimo: 10 }).success).toBe(false)
   })
 
+  it('insuficiente aceita valor opcional (amostra pequena) e recusa n >= 20', () => {
+    const base = { status: 'insuficiente', minimo: 20, janela }
+    expect(schema.safeParse({ ...base, n: 7, valor }).success).toBe(true)
+    expect(schema.safeParse({ ...base, n: 7 }).success).toBe(true)
+    expect(schema.safeParse({ ...base, n: 19, valor }).success).toBe(true)
+    expect(schema.safeParse({ ...base, n: 20, valor }).success).toBe(false)
+    expect(schema.safeParse({ ...base, n: 7, valor: { p50: 1 } }).success).toBe(false)
+  })
+
   it('rejeita status desconhecido', () => {
     expect(schema.safeParse({ status: 'talvez', n: 30, valor, janela }).success).toBe(false)
   })
@@ -72,6 +84,42 @@ describe('taxa k de n (taxaSchema)', () => {
       false,
     )
     expect(taxaSchema.safeParse({ status: 'insuficiente', k: 5, n: 10 }).success).toBe(false)
+  })
+})
+
+describe('amostra pequena (ADR 0039)', () => {
+  it('o piso é 1 e o limite do aviso segue 20', () => {
+    expect(PISO_AMOSTRA).toBe(1)
+    expect(MINIMO_AMOSTRA).toBe(20)
+  })
+
+  it('amostraPequenaSchema aceita n de PISO_AMOSTRA a 19 e recusa o resto', () => {
+    const s = amostraPequenaSchema(percentisSchema)
+    const valor = { p50: 1, p85: 2, p95: 3 }
+    expect(s.safeParse({ n: PISO_AMOSTRA, valor }).success).toBe(true)
+    expect(s.safeParse({ n: 19, valor }).success).toBe(true)
+    expect(s.safeParse({ n: 0, valor }).success).toBe(false)
+    expect(s.safeParse({ n: 20, valor }).success).toBe(false)
+    expect(s.safeParse({ n: 7 }).success).toBe(false)
+  })
+
+  it('taxa insuficiente aceita pct opcional', () => {
+    expect(
+      taxaSchema.safeParse({ status: 'insuficiente', k: 5, n: 10, minimo: 20, pct: 50 }).success,
+    ).toBe(true)
+  })
+
+  it('pctDiasUteisSchema insuficiente aceita pct opcional', () => {
+    const base = {
+      status: 'insuficiente',
+      bloqueios: 5,
+      diasUteis: 3,
+      totalDiasUteis: 10,
+      minimo: 20,
+    }
+    expect(pctDiasUteisSchema.safeParse(base).success).toBe(true)
+    expect(pctDiasUteisSchema.safeParse({ ...base, pct: 30 }).success).toBe(true)
+    expect(pctDiasUteisSchema.safeParse({ ...base, bloqueios: 20 }).success).toBe(false)
   })
 })
 
