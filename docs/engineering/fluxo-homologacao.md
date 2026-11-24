@@ -26,6 +26,7 @@ feature/* fix/* docs/* chore/*
 ```
 
 Regras:
+
 - Branches de trabalho saem da `develop` (e não mais da `main`); hotfix é a exceção (§6).
 - Toda promoção é **por pull request**, nunca push direto, nem entre `develop` e `homolog`.
 - Só se promove adiante, de degrau em degrau: nada pula `homolog`.
@@ -34,11 +35,11 @@ Regras:
 
 ## 3. Quem mescla
 
-| Degrau | Quem mescla | Por quê |
-|---|---|---|
-| feature → develop | `tech-lead` (após review e QA do cartão); em dispensa de review, ninguém | é o fluxo de hoje, com agentes; a develop não é produção |
-| develop → homolog | `tech-lead`, com o Jarvis abrindo o PR; o usuário é avisado | é rotina de time, sem decisão de produto; os gates automáticos decidem |
-| homolog → main | **somente o usuário** | a main é do usuário (CLAUDE.md); é a validação de negócio |
+| Degrau            | Quem mescla                                                              | Por quê                                                                |
+| ----------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| feature → develop | `tech-lead` (após review e QA do cartão); em dispensa de review, ninguém | é o fluxo de hoje, com agentes; a develop não é produção               |
+| develop → homolog | `tech-lead`, com o Jarvis abrindo o PR; o usuário é avisado              | é rotina de time, sem decisão de produto; os gates automáticos decidem |
+| homolog → main    | **somente o usuário**                                                    | a main é do usuário (CLAUDE.md); é a validação de negócio              |
 
 Ressalva: no GitDev, quem mescla é quem a branch protegida deixa ("Allowed to merge"): na `main`, só o usuário; em `develop` e `homolog`, quando protegidas (alvo: hoje só a `main` está protegida, e a de `develop` e `homolog` fica a pedir ao DevOps), o papel que mescla (o tech-lead envia `develop` e `homolog`, decisão do dono P-110-10). Se o token do assistente tem `Maintainer` ou só `Developer` é pergunta aberta ao dono (`docs/devops/110-gitdev-normalizar.md` §2.7); nenhum agente mescla na `main`, e o merge de MR pelo assistente passa pelo prompt de permissão.
 
@@ -46,17 +47,19 @@ Ressalva: no GitDev, quem mescla é quem a branch protegida deixa ("Allowed to m
 
 **Hoje** nenhum destes checks roda no pipeline (os testes entram depois, decisão do dono); vale a suíte local anexada ao MR (P-110-18). A tabela é o **alvo** do pipeline do DevOps: os nomes dos jobs não mudam (`rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`, `perf`), e quando eles existirem a `develop` passa a exigi-los por "Pipelines must succeed" (§15).
 
-| Gate | Evento | Obrigatório para mesclar (alvo) | Roda |
-|---|---|---|---|
-| 1. MR → `develop` | pipeline de MR, destino `develop` | `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `banco` pulado pelo `filtro` conta como sucesso | rápido: feedback em minutos |
-| 2. MR → `homolog` | pipeline de MR, destino `homolog` | **todos**: `rapida`, `testes`, `banco` (sem o filtro: sempre), `build`, `e2e`, `openapi`, `imagem`, `perf` (perf + Lighthouse; roda em MR para `homolog` e para `main`) | suíte completa; o `banco` com migrações do zero **e** sobre cópia do esquema de homolog (migração forward-only ensaiada) |
-| 2b. após o merge em `homolog` | pipeline de branch `homolog` | hoje: a publicação para homologação do DevOps; alvo: portão com qualidade, banco, e2e, perf/Lighthouse, migração e smoke da pilha (E2E contra o ambiente implantado fica pendente, H4) | não obrigatório para MR; é o que alimenta o gate 3 |
-| 3. MR → `main` | pipeline de MR, destino `main` | `rapida`, `testes`, `banco`, `build`, `e2e`, `perf` **+** o job que substitui o antigo `homolog-aprovada` (abaixo) | revalidação barata; a prova pesada já foi feita em homolog |
+| Gate                          | Evento                            | Obrigatório para mesclar (alvo)                                                                                                                                                        | Roda                                                                                                                     |
+| ----------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 1. MR → `develop`             | pipeline de MR, destino `develop` | `rapida`, `testes`, `filtro`, `banco`, `openapi`, `imagem`, `build`, `e2e`, `seguranca`; `banco` pulado pelo `filtro` conta como sucesso                                               | rápido: feedback em minutos                                                                                              |
+| 2. MR → `homolog`             | pipeline de MR, destino `homolog` | **todos**: `rapida`, `testes`, `banco` (sem o filtro: sempre), `build`, `e2e`, `openapi`, `imagem`, `perf` (perf + Lighthouse; roda em MR para `homolog` e para `main`)                | suíte completa; o `banco` com migrações do zero **e** sobre cópia do esquema de homolog (migração forward-only ensaiada) |
+| 2b. após o merge em `homolog` | pipeline de branch `homolog`      | hoje: a publicação para homologação do DevOps; alvo: portão com qualidade, banco, e2e, perf/Lighthouse, migração e smoke da pilha (E2E contra o ambiente implantado fica pendente, H4) | não obrigatório para MR; é o que alimenta o gate 3                                                                       |
+| 3. MR → `main`                | pipeline de MR, destino `main`    | `rapida`, `testes`, `banco`, `build`, `e2e`, `perf` **+** o job que substitui o antigo `homolog-aprovada` (abaixo)                                                                     | revalidação barata; a prova pesada já foi feita em homolog                                                               |
 
 Critério de promoção `homolog` → `main` (hoje conferido pelo `tech-lead` no MR e pelo usuário ao mesclar; depois, por um job do pipeline + decisão humana):
+
 1. O commit candidato é exatamente o HEAD de `homolog` (sem commit novo desde o início do soak).
 2. A suíte verde nesse commit (hoje a local, anexada ao MR; depois, o portão do pipeline de `homolog`). A rodada noturna agendada é informativa por enquanto (decisão do usuário, 2026-10-12) e só volta com um Schedule do GitDev e a troca de `EXIGIR_NOTURNA` para `true` em `tools/homolog/src/aprovacao.ts`. Mudança só de docs também passa por homolog; não há rótulo de dispensa.
 3. Se a mudança toca coleta ou migração: pelo menos um ciclo de carga incremental completo em homolog, com a contagem de linhas conferida e histórico intacto (cards arquivados e excluídos presentes).
+   - Roteiro de deploy (E10, Lote 3): se a release traz entrada nova em `CRITERIOS_ACELERATO` (mudança de SQL, colunas ou campos do Acelerato), o migrador roda `pnpm --filter @metricas-dspd/server run ac:criterios <AAAA-MM-DD>` com a data de vigência da entrada (na release do Lote 3, `2026-11-12`, decisão 26a do pedido 112) **antes** da primeira coleta com `--reconhecer-mudanca`; a data vale para todas as entradas ainda não gravadas, então confira antes, só lendo `ref_versao_criterio` (domínio `acelerato`), que faltam apenas as entradas novas da release; sem a versão gravada a coleta recusa com `reconhecimento-sem-versao`.
 4. Parecer do QA da candidata em `docs/qa/` e notas de versão no PR.
 5. **Aprovação do usuário**: ele revisa e mescla.
 
@@ -66,11 +69,11 @@ O job que substitui o antigo `homolog-aprovada` (a escrever pelo DevOps; `docs/d
 
 Alvo: as regras abaixo; hoje só a `main` está protegida, e a proteção de `develop` e `homolog` fica a pedir ao DevOps. Settings > Repository > Protected branches (detalhe e estado em `docs/devops/110-gitdev-normalizar.md` §2.1 e §2.2, a conferir no GitDev):
 
-| Branch | Regras |
-|---|---|
-| `main` | push `No one`; merge só do usuário (dono); force push desligado; MR de release com merge commit; 1 aprovação do dono. A origem `homolog` ou `hotfix/*` é conferida pelo `tech-lead` e pelo usuário até o job do pipeline (§4). |
-| `homolog` | push `No one`; merge por MR (tech-lead ou usuário); force push desligado; merge commit, sem squash; branch nunca deletada. |
-| `develop` | push `No one`; merge por MR (tech-lead); force push desligado; squash por MR (§15). |
+| Branch    | Regras                                                                                                                                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `main`    | push `No one`; merge só do usuário (dono); force push desligado; MR de release com merge commit; 1 aprovação do dono. A origem `homolog` ou `hotfix/*` é conferida pelo `tech-lead` e pelo usuário até o job do pipeline (§4). |
+| `homolog` | push `No one`; merge por MR (tech-lead ou usuário); force push desligado; merge commit, sem squash; branch nunca deletada.                                                                                                     |
+| `develop` | push `No one`; merge por MR (tech-lead); force push desligado; squash por MR (§15).                                                                                                                                            |
 
 - "Pipelines must succeed" só liga quando o pipeline tiver os testes: antes disso bloquearia todo MR. Até lá vale a regra P-110-18 (§15).
 - O gate vive em **scripts do repositório** (`pnpm run ...`); o pipeline só decide quando chamá-los.
@@ -79,6 +82,7 @@ Alvo: as regras abaixo; hoje só a `main` está protegida, e a proteção de `de
 ## 6. Hotfix
 
 Defeito em produção, urgente demais para esperar o ciclo:
+
 1. `hotfix/<slug>` sai da `main` (que é o que está em produção).
 2. MR para `main`, com a suíte verde e **aprovação do usuário**, sem soak. Só vale `hotfix/*` que (a) seja do próprio repositório, (b) saia da ponta atual da `main`, (c) tenha de 1 a 10 commits novos (conteúdo maior vai por homolog) e (d) tenha a suíte completa verde para o SHA do MR (hoje a local, anexada ao MR). Quem confere é o `tech-lead` no MR, até o job do pipeline (§4) fazer isso.
 3. Imediatamente depois, o tech-lead leva a correção às demais branches: MR `main` → `homolog` e depois `main` → `develop` (merge commit, mesma correção, sem cherry-pick, para o git reconhecer que já está lá).
@@ -92,11 +96,12 @@ Defeito encontrado em homolog: corrige em `fix/` → `develop` → promove de no
 Problema: promoção por merge commit deixa a branch de destino com um commit de merge que a origem não tem. Isso é inofensivo (o conteúdo é o mesmo) e **não** se corrige com "merge reverso" a cada promoção.
 
 Regras:
+
 - Promoção = PR com **merge commit** (não squash, não rebase: squash/rebase reescrevem SHAs e fazem as branches divergirem de verdade).
 - `develop → homolog` e `homolog → main` são sempre **para frente**; as branches só divergem pelos commits de merge de promoção, e o git resolve com o merge-base correto.
 - Só há fluxo reverso em duas situações: hotfix (§6) e ressincronização pós-release, em que o tech-lead faz `main → homolog → develop` por PR com a mensagem `chore(release): sincroniza vX.Y.Z`. Fazer isso **uma vez por release**, nunca por PR de feature.
 - Nunca commitar direto em `homolog` ou `main`; nunca `rebase` nem `force` nelas.
-- O GitDev oferece *fast-forward merge*: promover `develop → homolog → main` por fast-forward deixaria as três branches idênticas no instante da promoção e eliminaria a ressincronização, mas o projeto fica com merge commit (fast-forward desligado, `docs/devops/110-gitdev-normalizar.md` §2.2); trocar é decisão do usuário.
+- O GitDev oferece _fast-forward merge_: promover `develop → homolog → main` por fast-forward deixaria as três branches idênticas no instante da promoção e eliminaria a ressincronização, mas o projeto fica com merge commit (fast-forward desligado, `docs/devops/110-gitdev-normalizar.md` §2.2); trocar é decisão do usuário.
 - Feature → develop em **squash**: um commit por cartão, mensagem em Conventional Commits, o que alimenta o CHANGELOG (§8). (Hoje o histórico mostra merge de PR; mudar para squash é decisão do usuário, ver perguntas.)
 
 ## 8. Versionamento, tags e notas de versão
@@ -117,6 +122,7 @@ Regras:
 ## 10. O que o pipeline novo deve cobrir (sem renomear os jobs)
 
 Alvo para o pipeline do DevOps (`devops/pipelines`); o time só revisa. Era o desenho do antigo `ci.yml`:
+
 1. Pipeline de MR para os destinos `develop`, `homolog` e `main`; pipeline de branch em `homolog` e `main` para o deploy e a tag; push em outras branches continua (feedback do autor).
 2. `banco`: o `filtro` continua para destino `develop`; para destino `homolog` ou `main` o job roda sempre (`$CI_MERGE_REQUEST_TARGET_BRANCH_NAME != "develop"`). Mesmo nome, mesmo job.
 3. `perf`: só em MR para `homolog` e `main`; a rodada noturna (Schedule do GitDev) roda contra a ponta de `homolog`.
@@ -130,6 +136,7 @@ Duração: o gate 2 deve caber em ~30 min; se `perf` estourar, o `perf` completo
 ## 11. Aprovações e perguntas
 
 Mudanças que exigem **aprovação do usuário** antes de valer:
+
 1. `CLAUDE.md`: seção "Fluxo de uma demanda" (passos 6 e 7: PR para `develop`, promoção por `homolog`, usuário mescla `homolog`→`main`) e a seção "A main é do usuário" (acrescentar `homolog` como branch protegida, de mesclagem do tech-lead ou do usuário).
 2. `.claude/agents/jarvis.md` (Versionamento): hoje diz "a `develop` é a branch de PR para a `main`" e "`gh pr merge` é do usuário"; passa a: develop → homolog → main, tech-lead mescla até `homolog`.
 3. `.claude/agents/tech-lead.md`: responsabilidade de mesclar PRs nos dois primeiros degraus, tags `-rc`, ressincronização.
@@ -139,6 +146,7 @@ Mudanças que exigem **aprovação do usuário** antes de valer:
 7. Workflow `ci.yml` (jobs novos e condições), com o QA.
 
 Perguntas que só o usuário responde:
+
 1. **Quem mescla `develop → homolog`**: o tech-lead (proposta) ou você? Aceita que agentes mesclem o MR nesses dois degraus?
 2. **Soak**: 1 noite/24 h é suficiente? Mais para mudanças de coleta ou de critério de cálculo? Dispensa para docs?
 3. **Feature → develop em squash** (changelog limpo) ou manter merge de PR como hoje?
@@ -154,18 +162,19 @@ Perguntas que só o usuário responde:
 
 ## 13. O que está implementado e como usar
 
-| Peça | Onde |
-|---|---|
-| Ambiente Docker Compose separado (projeto `metricasdspd-homolog`, portas 15432/13000/18080 só em `127.0.0.1`, volume próprio, limites de memória, sem webhook, sem senha padrão) | `docker-compose.homolog.yml`, `.env.homolog.example` |
-| Comandos (lógica testada, cobertura 100%) | `pnpm run homolog:subir`, `homolog:derrubar [-- --volume]`, `homolog:smoke`, `homolog:migracao -- --origem <dir da main> --destino .`; código em `tools/homolog/` |
-| Pipeline no push em `homolog` | pipeline do DevOps (`devops/pipelines`, incluído pelo `.gitlab-ci.yml`): hoje a publicação para homologação; portão com os testes e rodada noturna (Schedule) quando os testes entrarem |
-| Regra de aprovação do MR para a `main` | lógica em `tools/homolog/src/aprovacao.ts`; o job do pipeline que a usa é do DevOps (§4). Os antigos `.github/workflows/homolog.yml`, `homolog-aprovada.yml` e `homolog-reavalia.yml` não rodam mais (GitHub congelado) e saem quando o pipeline os cobrir |
+| Peça                                                                                                                                                                             | Onde                                                                                                                                                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ambiente Docker Compose separado (projeto `metricasdspd-homolog`, portas 15432/13000/18080 só em `127.0.0.1`, volume próprio, limites de memória, sem webhook, sem senha padrão) | `docker-compose.homolog.yml`, `.env.homolog.example`                                                                                                                                                                                                       |
+| Comandos (lógica testada, cobertura 100%)                                                                                                                                        | `pnpm run homolog:subir`, `homolog:derrubar [-- --volume]`, `homolog:smoke`, `homolog:migracao -- --origem <dir da main> --destino .`; código em `tools/homolog/`                                                                                          |
+| Pipeline no push em `homolog`                                                                                                                                                    | pipeline do DevOps (`devops/pipelines`, incluído pelo `.gitlab-ci.yml`): hoje a publicação para homologação; portão com os testes e rodada noturna (Schedule) quando os testes entrarem                                                                    |
+| Regra de aprovação do MR para a `main`                                                                                                                                           | lógica em `tools/homolog/src/aprovacao.ts`; o job do pipeline que a usa é do DevOps (§4). Os antigos `.github/workflows/homolog.yml`, `homolog-aprovada.yml` e `homolog-reavalia.yml` não rodam mais (GitHub congelado) e saem quando o pipeline os cobrir |
 
 Uso local (sob demanda, nunca em rotina; respeite o teto de recursos): `cp .env.homolog.example .env.homolog`, preencha as senhas (12+ caracteres, nada de `*_dev`), `chmod 600 .env.homolog`, `pnpm run homolog:subir` (build, migração, seed mock e smoke), abrir `http://127.0.0.1:18080`, `pnpm run homolog:derrubar` ao terminar (o volume é preservado; `-- --volume` apaga os dados). Só mock até as integrações (H-7).
 
 Volume local de homologação criado antes da migração 0013 (papel `dspd_pesquisa`): o `db:migrate` falha com "Papéis ausentes". Defina `DSPD_PWD_PESQUISA` (forte, obrigatória) no `.env.homolog` e rode `docker/postgres/reparar-papeis.sh` como administrador, ou recrie o volume (`homolog:derrubar -- --volume`). Passo descrito em [`carga-da-pesquisa-de-percepcao.md`](carga-da-pesquisa-de-percepcao.md).
 
 Observações do desenho (alvo do pipeline novo):
+
 - Documentação pura (só `docs/` e `.md` da raiz) roda só `docs:check` no portão (H-2); a noturna classifica pelo diff contra a `main`.
 - `hotfix/*` segue as regras do §6 (sem soak); vale a aprovação do usuário no MR.
 - O portão de um push só de docs compara com o push anterior (`CI_COMMIT_BEFORE_SHA`); a noturna compara com a `main` e fecha a lacuna.

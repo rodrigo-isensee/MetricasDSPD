@@ -1,5 +1,6 @@
 import { pino } from 'pino';
 import { carregarConfigColetaAcelerato, coletarAcelerato, ErroColeta, prepararTlsDaConfig, projetarAcelerato } from '../modulos/acelerato/index.js';
+import { CRITERIOS_ACELERATO } from '../modulos/referencia/index.js';
 import { categoriaDoErro, ErroConfiguracao } from '../plataforma/categoria-erro.js';
 import { criarPool } from '../plataforma/db/pool.js';
 import { montarEsquemas } from '../plataforma/db/esquemas.js';
@@ -28,7 +29,9 @@ try {
   instalarSinais('coleta-ac', () => p.end());
   const r = await coletarAcelerato({
     pool, config, tls, S, agora: () => new Date(), log, reconhecerMudanca: opcoes.includes('--reconhecer-mudanca'),
-  }, releitura ? 'releitura' : 'incremental');
+    // E10, Lote 3: as entradas de critério que trazem os hashes do código (a coleta só reconhece mudança de SQL, colunas ou campos com a versão gravada).
+    criteriosDoCodigo: CRITERIOS_ACELERATO.flatMap((c) => (c.codigo === undefined ? [] : [{ referencia: c.referencia, codigo: c.codigo }])),
+  },releitura ? 'releitura' : 'incremental');
   // F2: projeta o staging na dimensão e nos intervalos por etapa (independente e repetível; só roda depois de uma coleta concluída).
   // F4: a projeção toma a trava da fonte numa chamada própria, depois que o coletor soltou a dele (aninhar faria a coleta sair 3 sempre).
   // Com uma reprojeção em curso a trava não vem: a projeção fica para a próxima coleta e o job sai 3.

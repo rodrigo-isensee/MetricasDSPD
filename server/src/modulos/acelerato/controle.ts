@@ -53,11 +53,17 @@ export function hashesDasListas(linhas: readonly LinhaLista[], linhasDominiosEta
   };
 }
 
+/** Hashes do código que lê o Acelerato (SQL, colunas e campos); o coletor os registra e a CI os compara com a última entrada de critério que os traz (E10, Lote 3). */
+export type HashesDoCodigo = Pick<ParametrosColeta, 'sql_sha256' | 'colunas_sha256' | 'campos_sha256'>;
+export const hashesDoCodigo = (): HashesDoCodigo => ({
+  sql_sha256: sqlSha256(), colunas_sha256: sha256Texto(COLUNAS_DA_LINHA.join(',')),
+  campos_sha256: sha256Texto([...NOMES_CAMPO_FATIA_F1, ...CAMPOS_ETAPA_F3.map((c) => `${c.nome}|${c.tratamento}`)].join('\n')),
+});
+
 export function montarParametros(config: ConfigAcelerato, sincronizadoEmMax: string | null, ordemFluxo: ReadonlyMap<number, number>, listas: HashesListas): ParametrosColeta {
   return {
-    host_sha256: sha256Texto(config.host), banco_sha256: sha256Texto(config.banco), tabela: TABELA_ORIGEM,
-    colunas_sha256: sha256Texto(COLUNAS_DA_LINHA.join(',')), campos_sha256: sha256Texto([...NOMES_CAMPO_FATIA_F1, ...CAMPOS_ETAPA_F3.map((c) => `${c.nome}|${c.tratamento}`)].join('\n')),
-    sql_sha256: sqlSha256(), tls_sha256: config.tlsSha256, fluxo_sha256: fluxoSha256(ordemFluxo), ...listas, sincronizado_em_max: sincronizadoEmMax,
+    host_sha256: sha256Texto(config.host), banco_sha256: sha256Texto(config.banco), tabela: TABELA_ORIGEM, ...hashesDoCodigo(),
+    tls_sha256: config.tlsSha256, fluxo_sha256: fluxoSha256(ordemFluxo), ...listas, sincronizado_em_max: sincronizadoEmMax,
   };
 }
 
@@ -95,6 +101,28 @@ export async function exigirVersaoDasListas(
     if (datas.rows.length === 0) throw new ErroColeta('lista-sobrescrita', { coluna: chave });
     if (datas.rows.some((r) => !r.tem_versao)) throw new ErroColeta('reconhecimento-sem-versao', { coluna: chave });
   }
+}
+
+/** Entrada de critério com os hashes do código que tinha quando foi escrita (injetada pela entrada; o módulo não importa a referência, ADR 0013 §9). */
+export type CriterioDoCodigo = { referencia: string; codigo: HashesDoCodigo };
+const CHAVES_DO_CODIGO = ['sql_sha256', 'colunas_sha256', 'campos_sha256'] as const;
+
+/**
+ * E10, Lote 3 (P-E10-3): ao reconhecer mudança de SQL, colunas ou campos, a entrada de critério cujo `codigo` é igual aos hashes atuais precisa estar gravada em
+ * `ref_versao_criterio` (domínio acelerato, `criterios-ac` no deploy). Sem entrada ou sem versão: `reconhecimento-sem-versao`, só com o nome da chave.
+ */
+export async function exigirVersaoDoCodigo(
+  db: Consultavel, S: Esquemas, atual: ParametrosColeta, anterior: Partial<ParametrosColeta>, criterios: readonly CriterioDoCodigo[],
+): Promise<void> {
+  // Só as chaves que mudaram em relação à última coleta com sucesso (chave ausente na anterior = primeira coleta com ela, não é mudança).
+  const mudadas = CHAVES_DO_CODIGO.filter((k) => anterior[k] !== undefined && anterior[k] !== atual[k]);
+  if (mudadas.length === 0) return;
+  // A última entrada com os hashes atuais: a mesma que a CI confere; código que volta a um estado antigo não reaproveita a entrada velha.
+  const entrada = criterios.findLast((c) => CHAVES_DO_CODIGO.every((k) => c.codigo[k] === atual[k]));
+  // A consulta é a mesma para qualquer chave mudada (depende só da entrada): uma vez basta, e a recusa nomeia a primeira chave mudada.
+  if (entrada === undefined) throw new ErroColeta('reconhecimento-sem-versao', { coluna: mudadas[0] as string });
+  const versao = await db.query(`SELECT 1 FROM ${S.core}.ref_versao_criterio v WHERE v.dominio = 'acelerato' AND v.referencia = $1`, [entrada.referencia]);
+  if (versao.rows.length === 0) throw new ErroColeta('reconhecimento-sem-versao', { coluna: mudadas[0] as string });
 }
 
 export async function ultimoSucesso(db: Consultavel, S: Esquemas): Promise<UltimoSucesso> {

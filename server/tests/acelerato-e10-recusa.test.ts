@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GRUPOS_DE_LISTA, exigirVersaoDasListas, type ParametrosColeta } from '../src/modulos/acelerato/controle.js';
+import { GRUPOS_DE_LISTA, exigirVersaoDasListas, hashesDoCodigo, type ParametrosColeta } from '../src/modulos/acelerato/controle.js';
 import { coletarAcelerato, type DepsColeta } from '../src/modulos/acelerato/index.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { CONFIG, LISTAS_BANCO, TLS, criarBancoMemoria, criarMysqlFalso, linha } from './acelerato-duble.js';
@@ -89,5 +89,71 @@ describe('E10 Lote 2: recusa do reconhecimento sem versão ou com sobrescrita', 
     const p = { recorte_sha256: 'a' } as ParametrosColeta;
     await exigirVersaoDasListas(db as never, montarEsquemas(''), { recorte_sha256: 'b' } as ParametrosColeta, p, null);
     expect(dias).toEqual(['1970-01-01']);
+  });
+});
+
+describe('E10 Lote 3: reconhecer mudança de SQL, colunas ou campos exige a versão da entrada de critério', () => {
+  const ENTRADA = [{ referencia: '073:E10-linha-de-base-d1a', codigo: hashesDoCodigo() }];
+  // A consulta do código passa a referência (texto) em v[0]; as das listas passam a lista de campos.
+  const comVersao = (tem: boolean) => ((c: unknown) => (typeof c === 'string' ? (tem ? [{ tem_versao: true }] : []) : [{ tem_versao: true }])) as never;
+  it.each(['sql_sha256', 'colunas_sha256', 'campos_sha256'] as const)('%s mudou, entrada sem versão gravada: recusa com reconhecimento-sem-versao e só o nome da chave', async (chave) => {
+    const { mysql, deps, comListas } = await cenario(comVersao(false));
+    const antes = mysql.reg.conexoes;
+    const banco = comListas([...LISTAS_BANCO]);
+    banco.estado.ctl[0]!.parametros![chave] = 'hash-antigo';
+    const erro = await coletarAcelerato(deps(banco, { reconhecerMudanca: true, criteriosDoCodigo: ENTRADA }), 'incremental').catch((e: unknown) => e);
+    expect(erro).toMatchObject({ codigo: 'reconhecimento-sem-versao', coluna: chave });
+    expect(mysql.reg.conexoes).toBe(antes);
+    expect(banco.estado.ctl.at(-1)).toMatchObject({ status: 'falha', marcaAte: null, erro: `reconhecimento-sem-versao (${chave})` });
+  });
+  it('sql_sha256 mudou e nenhuma entrada traz os hashes atuais: recusa', async () => {
+    const { deps, comListas } = await cenario(comVersao(true));
+    const banco = comListas([...LISTAS_BANCO]);
+    banco.estado.ctl[0]!.parametros!.sql_sha256 = 'hash-antigo';
+    const outra = [{ referencia: 'x', codigo: { ...hashesDoCodigo(), sql_sha256: 'outro' } }];
+    for (const criteriosDoCodigo of [undefined, [], outra]) {
+      await expect(coletarAcelerato(deps(banco, { reconhecerMudanca: true, ...(criteriosDoCodigo ? { criteriosDoCodigo } : {}) }), 'incremental'))
+        .rejects.toMatchObject({ codigo: 'reconhecimento-sem-versao', coluna: 'sql_sha256' });
+    }
+  });
+  it('sql_sha256 mudou, entrada com versão gravada: o reconhecimento passa', async () => {
+    const { deps, comListas } = await cenario(comVersao(true));
+    const banco = comListas([...LISTAS_BANCO]);
+    banco.estado.ctl[0]!.parametros!.sql_sha256 = 'hash-antigo';
+    expect((await coletarAcelerato(deps(banco, { reconhecerMudanca: true, criteriosDoCodigo: ENTRADA }), 'incremental')).estado).toBe('ok');
+  });
+  it('a consulta recebe a referência da última entrada com os hashes atuais; entrada antiga repetida não vale (código que volta a estado antigo)', async () => {
+    const recebidas: unknown[] = [];
+    const gravadas = new Set(['antiga']);
+    const { deps, comListas } = await cenario(((c: unknown) => {
+      if (typeof c !== 'string') return [{ tem_versao: true }];
+      recebidas.push(c);
+      return gravadas.has(c) ? [{ tem_versao: true }] : [];
+    }) as never);
+    const banco = comListas([...LISTAS_BANCO]);
+    banco.estado.ctl[0]!.parametros!.sql_sha256 = 'hash-antigo';
+    const repetidas = [{ referencia: 'antiga', codigo: hashesDoCodigo() }, { referencia: 'nova', codigo: hashesDoCodigo() }];
+    await expect(coletarAcelerato(deps(banco, { reconhecerMudanca: true, criteriosDoCodigo: repetidas }), 'incremental'))
+      .rejects.toMatchObject({ codigo: 'reconhecimento-sem-versao', coluna: 'sql_sha256' });
+    expect(recebidas).toEqual(['nova']);
+    gravadas.add('nova');
+    expect((await coletarAcelerato(deps(banco, { reconhecerMudanca: true, criteriosDoCodigo: repetidas }), 'incremental')).estado).toBe('ok');
+    expect(recebidas).toEqual(['nova', 'nova']);
+  });
+  it('chave de código ausente na linha anterior não é conferida: reconhecido, sem entrada nem versão, passa', async () => {
+    const { deps, comListas } = await cenario(comVersao(false));
+    const banco = comListas([...LISTAS_BANCO]);
+    delete banco.estado.ctl[0]!.parametros!.sql_sha256;
+    expect((await coletarAcelerato(deps(banco, { reconhecerMudanca: true }), 'incremental')).estado).toBe('ok');
+    const outro = comListas([...LISTAS_BANCO]);
+    outro.estado.ctl[0]!.parametros!.colunas_sha256 = 'hash-antigo';
+    await expect(coletarAcelerato(deps(outro, { reconhecerMudanca: true }), 'incremental'))
+      .rejects.toMatchObject({ codigo: 'reconhecimento-sem-versao', coluna: 'colunas_sha256' });
+  });
+  it('host mudado e reconhecido passa sem versão do código', async () => {
+    const { deps, comListas } = await cenario(comVersao(false));
+    const banco = comListas([...LISTAS_BANCO]);
+    banco.estado.ctl[0]!.parametros!.host_sha256 = 'host-antigo';
+    expect((await coletarAcelerato(deps(banco, { reconhecerMudanca: true }), 'incremental')).estado).toBe('ok');
   });
 });

@@ -6,7 +6,9 @@ import type { Consultavel } from '../../plataforma/db/pool.js';
  * `ref_versao_criterio` (domínio `acelerato`) com a data de vigência e as métricas afetadas, para os gráficos marcarem a quebra. Idempotente
  * pela `referencia`: registrar de novo não duplica. Escrita em `dspd_core` por quem tem privilégio de referência (o migrador); nunca pelo coletor.
  */
-export type CriterioAcelerato = { referencia: string; descricao: string; motivo: string; metricas: readonly string[] };
+/** E10, Lote 3 (P-E10-3): hashes do SQL, das colunas e dos campos que o código tinha quando a entrada foi escrita; a CI compara com os atuais e a coleta confere ao reconhecer mudança. */
+export type CodigoDoCriterio = { sql_sha256: string; colunas_sha256: string; campos_sha256: string };
+export type CriterioAcelerato = { referencia: string; descricao: string; motivo: string; metricas: readonly string[]; codigo?: CodigoDoCriterio };
 
 export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
   {
@@ -92,6 +94,17 @@ export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
     descricao: 'Vocabulário dos times novos do Acelerato, parte 2: etapas de trabalho contam como tempo do time, Nova GMUD e To-Do como fila inicial, Projeto Concluído e Não Aprovado / Cancelado como fim, e Aguardando Atualização, RDM, Teste e Execução como espera não decidida',
     motivo: 'Vigente desde 2026-11-19. Decisões do dono Q1 = A e Q2 = A (pedido 098): as quatro esperas novas não pausam o prazo e seguem como tempo do time contado à parte, como Aguardando Mudança e Aguardando Aprovação. Afeta S1 (pelo tempo por etapa), S9 e a espera invisível (EI_SUST); o tempo por etapa deixa de perder essas etapas.',
     metricas: ['S1', 'S9', 'EI_SUST'],
+  },
+  {
+    referencia: '073:E10-linha-de-base-d1a',
+    descricao: 'Linha de base do código de coleta do Acelerato: campos de etapa da fatia F3 mudados e "Qual suporte foi acionado?" retirado da lista (D1a), vigentes desde 2026-11-12',
+    motivo: 'Decisão 26a do dono (pedido 112, K-235, Lote 3 do E10): entrada só acrescentada, com os hashes de SQL, colunas e campos de 2026-11-22; vigência 2026-11-12, data da mudança D1a. Muda o valor decidido do S5. Afeta S5.',
+    metricas: ['S5'],
+    codigo: {
+      sql_sha256: '1c6b8c32eaf276123dcd6842cc85af5780dd7a8fbafa53638feeeeccb825695a',
+      colunas_sha256: '8ba17722a64ed293df019aef7924fd49a8ecf864659e54a56029358591706c68',
+      campos_sha256: '3763d8670691f9e89c26b0b35d83ae0e81d71bdc53d191ef4ff9e9a825a63260',
+    },
   },
 ];
 
