@@ -158,7 +158,8 @@
           "ordem",
           "tipoColuna"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     },
     "dias": {
@@ -184,7 +185,8 @@
           "contagens",
           "emProgresso"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     },
     "destaque": {
@@ -207,7 +209,8 @@
             "de",
             "para"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "x-fechado": true
         },
         {
           "type": "null"
@@ -247,5 +250,6 @@
     "destaque",
     "mudancasCriterio"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

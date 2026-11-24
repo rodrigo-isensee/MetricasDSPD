@@ -16,7 +16,8 @@
         "status",
         "fonte"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     },
     {
       "type": "object",
@@ -69,7 +70,8 @@
                   "ordem",
                   "texto"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "x-fechado": true
               }
             }
           },
@@ -78,7 +80,8 @@
             "vigenteDesde",
             "perguntas"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "x-fechado": true
         },
         "participacao": {
           "type": "object",
@@ -161,7 +164,8 @@
             "convidados",
             "taxa"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "x-fechado": true
         },
         "consolidado": {
           "oneOf": [
@@ -187,7 +191,8 @@
                 "n",
                 "minimo"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             {
               "type": "object",
@@ -305,7 +310,8 @@
                             "faixa",
                             "contagem"
                           ],
-                          "additionalProperties": false
+                          "additionalProperties": false,
+                          "x-fechado": true
                         }
                       }
                     },
@@ -313,7 +319,8 @@
                       "codigo",
                       "faixas"
                     ],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   }
                 }
               },
@@ -322,7 +329,8 @@
                 "n",
                 "perguntas"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           ]
         },
@@ -347,7 +355,8 @@
                 "status",
                 "motivo"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             {
               "type": "object",
@@ -483,7 +492,8 @@
                                       "faixa",
                                       "contagem"
                                     ],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "x-fechado": true
                                   }
                                 }
                               },
@@ -491,7 +501,8 @@
                                 "codigo",
                                 "faixas"
                               ],
-                              "additionalProperties": false
+                              "additionalProperties": false,
+                              "x-fechado": true
                             }
                           }
                         },
@@ -500,7 +511,8 @@
                           "n",
                           "perguntas"
                         ],
-                        "additionalProperties": false
+                        "additionalProperties": false,
+                        "x-fechado": true
                       }
                     },
                     "required": [
@@ -508,7 +520,8 @@
                       "outras",
                       "bloco"
                     ],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   }
                 }
               },
@@ -516,7 +529,8 @@
                 "status",
                 "areas"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           ]
         },
@@ -557,7 +571,8 @@
                       "n",
                       "minimo"
                     ],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   },
                   {
                     "type": "object",
@@ -646,7 +661,8 @@
                             "codigo",
                             "contagem"
                           ],
-                          "additionalProperties": false
+                          "additionalProperties": false,
+                          "x-fechado": true
                         }
                       }
                     },
@@ -655,7 +671,8 @@
                       "n",
                       "concordam"
                     ],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   }
                 ]
               }
@@ -665,7 +682,8 @@
               "versaoId",
               "bloco"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "x-fechado": true
           }
         },
         "oQueMudou": {
@@ -686,7 +704,8 @@
                 "trimestre",
                 "texto"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             {
               "type": "null"
@@ -830,7 +849,8 @@
         "criterios",
         "base"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     }
   ]
 }

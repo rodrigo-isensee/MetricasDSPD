@@ -260,7 +260,8 @@
           "area",
           "taxa"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     }
   },
@@ -270,5 +271,6 @@
     "total",
     "areas"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

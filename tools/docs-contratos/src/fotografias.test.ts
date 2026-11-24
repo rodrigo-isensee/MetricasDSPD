@@ -1,3 +1,4 @@
+import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import {
@@ -361,6 +362,110 @@ describe('lerAceites', () => {
       lerAceites(JSON.stringify({ aceitas: muitos }))
     } catch (e) {
       expect((e as Error).message).not.toContain('aceitas.10.')
+    }
+  })
+})
+
+describe('S3: objeto fechado (ADR 0036, K548-1)', () => {
+  const real = (id: 'O19' | 'O17') => paraJsonSchema(SCHEMAS_RESULTADO[id])
+  const comCampoNovo = (j: Record<string, unknown>): Record<string, unknown> => ({
+    ...j,
+    properties: { ...(j['properties'] as object), novoOpcional: { type: 'string' } },
+  })
+
+  it('marca-fechado: .strict() e z.strictObject levam x-fechado; z.object não; o modo de saída segue com additionalProperties false', () => {
+    expect(paraJsonSchema(z.object({ a: z.string() }).strict())['x-fechado']).toBe(true)
+    expect(paraJsonSchema(z.strictObject({ a: z.string() }))['x-fechado']).toBe(true)
+    const aberto = paraJsonSchema(z.object({ a: z.string() }))
+    expect(aberto).not.toHaveProperty('x-fechado')
+    expect(aberto['additionalProperties']).toBe(false)
+    const aninhado = paraJsonSchema(z.object({ n: z.object({ b: z.string() }).strict() }))
+    expect(aninhado).not.toHaveProperty('x-fechado')
+    expect((aninhado['properties'] as Record<string, unknown>)['n']).toHaveProperty(
+      'x-fechado',
+      true,
+    )
+  })
+
+  it('marca-fechado: a fotografia real de O19 tem a marca na raiz e a de O17 não a tem em nenhum nó', () => {
+    expect(real('O19')['x-fechado']).toBe(true)
+    expect(JSON.stringify(real('O17'))).not.toContain('x-fechado')
+  })
+
+  it('campo-novo-fechado: campo opcional novo na raiz de O19 (fotografia com a marca) é incompatível', () => {
+    const r = classificar(real('O19'), comCampoNovo(real('O19')))
+    expect(r.compativeis).toEqual([])
+    expect(r.incompativeis).toEqual([expect.stringContaining('campo novo em objeto fechado')])
+    expect(r.incompativeis[0]).toContain('ADR 0036')
+  })
+
+  it('campo-novo-aberto: campo opcional novo na raiz de O17 (objeto strip, additionalProperties false) segue compatível', () => {
+    const r = classificar(real('O17'), comCampoNovo(real('O17')))
+    expect(r.incompativeis).toEqual([])
+    expect(r.compativeis).toEqual(['$.novoOpcional: campo novo opcional'])
+  })
+
+  it('campo-novo-fechado: vale também em objeto aninhado e dentro de lista', () => {
+    const interno = { 'x-fechado': true, ...campos({ a: texto }) }
+    const antigo = campos({ itens: { type: 'array', items: interno } })
+    const novo = campos({
+      itens: { type: 'array', items: comCampoNovo(interno) },
+    })
+    expect(classificar(antigo, novo).incompativeis).toEqual([
+      expect.stringContaining('$.itens[].novoOpcional: campo novo em objeto fechado'),
+    ])
+  })
+
+  it('marca-ausente-para-true: a fotografia antiga sem a marca e o schema com a marca é compatível (só desatualizada)', () => {
+    const antigo = campos({ a: texto })
+    const novo = { 'x-fechado': true, ...antigo }
+    expect(classificar(antigo, novo)).toEqual({ compativeis: [], incompativeis: [] })
+    expect(
+      avaliarFotografias([{ grupo: 'resultados', nome: 'X', atual: novo, fotografia: antigo }], [])
+        .problemas,
+    ).toEqual([expect.stringContaining('fotografia desatualizada')])
+    // a marca lida é a do objeto antigo: campo opcional novo + marca nova, sem marca antiga, é compatível
+    const comNovo = { 'x-fechado': true, ...campos({ a: texto, b: texto }, ['a']) }
+    expect(classificar(antigo, comNovo).incompativeis).toEqual([])
+    expect(classificar(antigo, comNovo).compativeis).toEqual(['$.b: campo novo opcional'])
+  })
+
+  it('marca-removida: true para ausente é incompatível', () => {
+    const fechado = { 'x-fechado': true, ...campos({ a: texto }) }
+    const r = classificar(fechado, campos({ a: texto }))
+    expect(r.incompativeis).toEqual([expect.stringContaining('marca x-fechado removida')])
+  })
+
+  it('evento-fechado: no grupo eventos, campo opcional novo em objeto com a marca segue compatível', () => {
+    const antigo = { 'x-fechado': true, ...campos({ a: texto }) }
+    const novo = { 'x-fechado': true, ...campos({ a: texto, b: texto }, ['a']) }
+    const entrada = (grupo: string) => ({ grupo, nome: 'N', atual: novo, fotografia: antigo })
+    expect(avaliarFotografias([entrada('eventos')], []).problemas).toEqual([
+      expect.stringContaining('fotografia desatualizada'),
+    ])
+    expect(avaliarFotografias([entrada('resultados')], []).problemas).toEqual([
+      expect.stringContaining('mudança INCOMPATÍVEL'),
+    ])
+  })
+
+  it('evento-fechado: a regra do grupo eventos vale também em objeto aninhado e em lista', () => {
+    const interno = { 'x-fechado': true, ...campos({ a: texto }) }
+    const novoInterno = { 'x-fechado': true, ...campos({ a: texto, b: texto }, ['a']) }
+    const aninhado = (i: Record<string, unknown>) => campos({ n: i })
+    const emLista = (i: Record<string, unknown>) => campos({ itens: { type: 'array', items: i } })
+    for (const forma of [aninhado, emLista]) {
+      const entrada = (grupo: string) => ({
+        grupo,
+        nome: 'N',
+        atual: forma(novoInterno),
+        fotografia: forma(interno),
+      })
+      expect(avaliarFotografias([entrada('eventos')], []).problemas).toEqual([
+        expect.stringContaining('fotografia desatualizada'),
+      ])
+      expect(avaliarFotografias([entrada('resultados')], []).problemas).toEqual([
+        expect.stringContaining('mudança INCOMPATÍVEL'),
+      ])
     }
   })
 })

@@ -287,7 +287,8 @@
                 "natureza",
                 "taxa"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           }
         },
@@ -297,7 +298,8 @@
           "participacao",
           "porNatureza"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     }
   },
@@ -307,5 +309,6 @@
     "total",
     "sistemas"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

@@ -137,7 +137,8 @@
         "n",
         "total"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     },
     "inicios": {
       "oneOf": [
@@ -225,7 +226,8 @@
           "foraDeOrdem",
           "emAndamento"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     },
     "marcacoes": {
@@ -428,7 +430,8 @@
               "ultrapassados",
               "estatistica"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "x-fechado": true
           }
         }
       },
@@ -436,7 +439,8 @@
         "segmentoPor",
         "porTipo"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     },
     "grupo": {
       "type": "string",
@@ -453,5 +457,6 @@
     "custo",
     "grupo"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

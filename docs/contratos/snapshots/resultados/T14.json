@@ -310,7 +310,8 @@
                     "outrosTimes",
                     "semTime"
                   ],
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "x-fechado": true
                 },
                 {
                   "type": "object",
@@ -340,7 +341,8 @@
                       "required": [
                         "k"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "x-fechado": true
                     }
                   },
                   "required": [
@@ -350,7 +352,8 @@
                     "titulo",
                     "meuTime"
                   ],
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "x-fechado": true
                 }
               ]
             }
@@ -361,7 +364,8 @@
           "total",
           "projetos"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     }
   },
@@ -372,5 +376,6 @@
     "semEquipe",
     "porGranularidade"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

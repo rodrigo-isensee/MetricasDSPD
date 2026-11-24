@@ -170,7 +170,8 @@
           "idadeDiasUteis",
           "faixa"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     },
     "segmentoPor": {
@@ -201,7 +202,8 @@
               "required": [
                 "p85"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             "janela": {
               "type": "object",
@@ -264,7 +266,8 @@
               "required": [
                 "p85"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             "janela": {
               "type": "object",
@@ -311,5 +314,6 @@
     "segmentoPor",
     "referenciaP85"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

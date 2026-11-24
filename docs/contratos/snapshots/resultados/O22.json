@@ -306,7 +306,8 @@
                     "faixa",
                     "itens"
                   ],
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "x-fechado": true
                 }
               },
               {
@@ -331,7 +332,8 @@
               "itens",
               "maisAntigoDiasUteis"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "x-fechado": true
           }
         },
         "required": [
@@ -340,7 +342,8 @@
           "histograma",
           "semToque"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     },
     "foraDoCalculo": {
@@ -357,7 +360,8 @@
         "leituraIncompleta",
         "origemPendente"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     }
   },
   "required": [
@@ -366,5 +370,6 @@
     "segmentoPor",
     "porTipo"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

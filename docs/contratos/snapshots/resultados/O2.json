@@ -538,7 +538,8 @@
               "etapa",
               "k"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "x-fechado": true
           }
         }
       },
@@ -547,7 +548,8 @@
         "taxa",
         "porEtapa"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     },
     "notas": {
       "type": "array",

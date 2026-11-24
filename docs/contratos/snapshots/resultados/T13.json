@@ -529,7 +529,8 @@
                 "sem",
                 "grupoAbaixoDoMinimo"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           }
         },
@@ -539,7 +540,8 @@
           "semDado",
           "comparacoes"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     }
   },
@@ -549,5 +551,6 @@
     "segmentoPor",
     "porGranularidade"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

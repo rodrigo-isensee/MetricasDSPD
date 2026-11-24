@@ -219,7 +219,8 @@
               "retornos",
               "reaberto"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "x-fechado": true
           }
         }
       },
@@ -227,7 +228,8 @@
         "eixo",
         "celulas"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     },
     "reaberturas": {
       "type": "number"
@@ -561,7 +563,8 @@
           "sem",
           "grupoAbaixoDoMinimo"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     }
   },
@@ -574,5 +577,6 @@
     "segmentoPor",
     "comparacoes"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }

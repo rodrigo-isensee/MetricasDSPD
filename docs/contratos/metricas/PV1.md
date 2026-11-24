@@ -1,6 +1,6 @@
 # Contrato da métrica PV1
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica PV1. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica PV1. Público: time (back-end, front-end, QA). Revisão: 2026-11-24.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -50,7 +50,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
         "fonte": {"type":"string","const":"pesquisa"}
       },
       "required": ["status","fonte"],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     },
     {
       "type": "object",
@@ -74,12 +75,14 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                   "texto": {"type":"string"}
                 },
                 "required": ["codigo","ordem","texto"],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "x-fechado": true
               }
             }
           },
           "required": ["versaoId","vigenteDesde","perguntas"],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "x-fechado": true
         },
         "participacao": {
           "type": "object",
@@ -115,7 +118,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
             }
           },
           "required": ["respondentes","convidados","taxa"],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "x-fechado": true
         },
         "consolidado": {
           "oneOf": [
@@ -127,7 +131,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                 "minimo": {"type":"number","const":5}
               },
               "required": ["status","n","minimo"],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             {
               "type": "object",
@@ -183,17 +188,20 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                             }
                           },
                           "required": ["faixa","contagem"],
-                          "additionalProperties": false
+                          "additionalProperties": false,
+                          "x-fechado": true
                         }
                       }
                     },
                     "required": ["codigo","faixas"],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   }
                 }
               },
               "required": ["status","n","perguntas"],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           ]
         },
@@ -206,7 +214,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                 "motivo": {"type":"string","enum":["primeiro-ciclo","base-insuficiente"]}
               },
               "required": ["status","motivo"],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             {
               "type": "object",
@@ -281,26 +290,31 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                                       }
                                     },
                                     "required": ["faixa","contagem"],
-                                    "additionalProperties": false
+                                    "additionalProperties": false,
+                                    "x-fechado": true
                                   }
                                 }
                               },
                               "required": ["codigo","faixas"],
-                              "additionalProperties": false
+                              "additionalProperties": false,
+                              "x-fechado": true
                             }
                           }
                         },
                         "required": ["status","n","perguntas"],
-                        "additionalProperties": false
+                        "additionalProperties": false,
+                        "x-fechado": true
                       }
                     },
                     "required": ["rotulo","outras","bloco"],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   }
                 }
               },
               "required": ["status","areas"],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             }
           ]
         },
@@ -322,7 +336,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                       "minimo": {"type":"number","const":5}
                     },
                     "required": ["status","n","minimo"],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   },
                   {
                     "type": "object",
@@ -364,18 +379,21 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                             }
                           },
                           "required": ["codigo","contagem"],
-                          "additionalProperties": false
+                          "additionalProperties": false,
+                          "x-fechado": true
                         }
                       }
                     },
                     "required": ["status","n","concordam"],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "x-fechado": true
                   }
                 ]
               }
             },
             "required": ["trimestre","versaoId","bloco"],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "x-fechado": true
           }
         },
         "oQueMudou": {
@@ -387,7 +405,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
                 "texto": {"type":"string","maxLength":500}
               },
               "required": ["trimestre","texto"],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "x-fechado": true
             },
             {"type":"null"}
           ]
@@ -463,7 +482,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.PV1`); a fotografia versionada usa
         "criterios",
         "base"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     }
   ]
 }

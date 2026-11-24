@@ -286,7 +286,8 @@
           "diasUteis",
           "duracao"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "x-fechado": true
       }
     },
     "totalDiasUteis": {
@@ -449,7 +450,8 @@
         "diasUteis",
         "duracao"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-fechado": true
     },
     "motivoSemFornecedores": {
       "type": "string"
@@ -461,5 +463,6 @@
     "fornecedores",
     "totalDiasUteis"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-fechado": true
 }
