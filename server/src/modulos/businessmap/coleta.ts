@@ -53,7 +53,7 @@ export async function linhasDaColeta(db: Consultavel, S: Esquemas): Promise<Linh
 export const dominiosDaColeta = async (db: Consultavel, S: Esquemas): Promise<DominiosCamposCustomizados> => dominiosDeLinhas(await linhasDaColeta(db, S));
 
 export class ErroColetaBm extends Error {
-  constructor(readonly codigo: 'uso' | 'sem-marca' | 'trava' | 'configuracao' | 'cards-falhou' | 'dicionario' | 'esquema-com-seed' | 'parametros-mudaram' | 'reconhecimento-sem-versao', mensagem: string) {
+  constructor(readonly codigo: 'uso' | 'sem-marca' | 'trava' | 'configuracao' | 'cards-falhou' | 'dicionario' | 'esquema-com-seed' | 'parametros-mudaram' | 'reconhecimento-sem-versao' | 'lista-sobrescrita' | 'releitura-pendente', mensagem: string) {
     super(mensagem);
     this.name = 'ErroColetaBm';
   }
@@ -298,7 +298,7 @@ export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<Res
   // K-234: hashes comparados com a base ANTES de abrir a linha, de qualquer GET e da etapa da referência; a recusa não grava o hash novo
   const linhas = await linhasDaColeta(d.pool, S);
   const hashes = hashesDaColeta(d.hostBase, d.quadros, linhas);
-  const recusa = await conferirParametros(d.pool, S, hashes, d.reconhecerMudanca === true);
+  const recusa = await conferirParametros(d.pool, S, hashes, d.reconhecerMudanca === true, linhas);
   const parametros = {
     tipo: modo.tipo, ...(recusa === null ? hashes : {}), paginas,
     ...(inicioCarga === null ? {} : { inicio_carga: inicioCarga, iniciada_em: iso(iniciadaEm) }),
