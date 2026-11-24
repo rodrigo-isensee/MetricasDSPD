@@ -29,7 +29,7 @@ const MARCADORES = ['MARCADOR-069-A', 'MARCADOR-069-B', 'MARCADOR-069-C', 'MARCA
 
 const deps = (banco: ReturnType<typeof criarBancoMemoria>, mysql: ReturnType<typeof criarMysqlFalso>) => {
   const logs: unknown[] = [];
-  const log = { info: (o: Record<string, unknown>, m: string) => logs.push([o, m]), error: (o: Record<string, unknown>, m: string) => logs.push([o, m]) };
+  const log = { info: (o: Record<string, unknown>, m: string) => logs.push([o, m]), error: (o: Record<string, unknown>, m: string) => logs.push([o, m]), warn: (o: Record<string, unknown>, m: string) => logs.push([o, m]) };
   const d: DepsColeta = { pool: banco.pool, config: CONFIG, tls: TLS, S, agora: () => AGORA, log, cliente: { conectar: mysql.conectar }, dormir: () => Promise.resolve() };
   return { d, logs };
 };

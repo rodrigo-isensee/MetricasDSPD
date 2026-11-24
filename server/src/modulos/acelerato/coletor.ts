@@ -5,10 +5,10 @@ import {
   Contadores, camposEtapa, registroChamado, registroContagem, registroEtapas, registroSaida, reincidente90d, type ChamadoLido, type DominiosEtapa, type EtapaLida, type ListasRecorte, type OrdemFluxo,
 } from './allow-list.js';
 import { comSessaoMysql, type DepsCliente, type SessaoMysql } from './cliente-mysql.js';
-import type { ConfigAcelerato } from './config.js';
+import { modoDeReconhecimento, type AmbienteColeta, type ConfigAcelerato } from './config.js';
 import {
   exigirVersaoDasListas, exigirVersaoDoCodigo, hashesDasListas, montarParametros, parametrosDiferentes, registrarContagens, registrarFalha, registrarSucesso, ultimoSucesso,
-  type Contagem, type CriterioDoCodigo, type TarefaAcelerato,
+  type Contagem, type CriterioDoCodigo, type ParametrosColeta, type TarefaAcelerato,
 } from './controle.js';
 import { ErroColeta, comoErroColeta, exigirEsquemaSemSeedNoPool, repetivel } from './erros.js';
 import { NOMES_CAMPO_FATIA_F1, NOMES_ETAPA_LISTA, NOMES_ETAPA_PREENCHIDO } from './listas-fechadas.js';
@@ -31,6 +31,7 @@ export type ModoColeta = 'incremental' | 'releitura';
 export type LogColeta = {
   info: (obj: Record<string, unknown>, msg: string) => void;
   error: (obj: Record<string, unknown>, msg: string) => void;
+  warn: (obj: Record<string, unknown>, msg: string) => void;
 };
 export type DepsColeta = {
   pool: PoolLike;
@@ -42,8 +43,10 @@ export type DepsColeta = {
   cliente?: DepsCliente;
   /** Espera entre tentativas; o teste injeta uma que não espera. */
   dormir?: (ms: number) => Promise<void>;
-  /** Mudança de lista, de SQL ou de origem reconhecida por uma pessoa (T2.6): sem isto a coleta é recusada. */
+  /** Mudança de lista, de SQL ou de origem reconhecida por uma pessoa (T2.6): sem isto, e fora da homologação (`ambiente`), a coleta é recusada. */
   reconhecerMudanca?: boolean;
+  /** K-593: ambiente da coleta (`DSPD_AMBIENTE`). Ausente vale `producao`: a trava de mudança de critério fica ligada. */
+  ambiente?: AmbienteColeta;
   /** Entradas de critério com `codigo` (E10, Lote 3); sem elas, reconhecer mudança de SQL, colunas ou campos é recusado. */
   criteriosDoCodigo?: readonly CriterioDoCodigo[];
 };
@@ -211,7 +214,8 @@ async function executar(
 ): Promise<Extract<ResultadoColeta, { estado: 'ok' }>> {
   let modo = modoPedido, tarefa = tarefaPedida;
   const { listas, linhas } = await carregarListasLidas(d.pool, d.S);
-  const anterior = await ultimoSucesso(d.pool, d.S);
+  const ambiente = d.ambiente ?? 'producao';
+  const anterior = await ultimoSucesso(d.pool, d.S, ambiente);
 
   const ordemFluxo = await carregarOrdemFluxo(d.pool, d.S);
   // Os domínios dos campos de etapa sobem para a partida: o hash é do mesmo retrato das listas que a leitura usa (K-224).
@@ -220,14 +224,21 @@ async function executar(
 
   // CA-8: mudança de origem, de lista (recorte, vocabulário, ordem das etapas do fluxo) ou de SQL sem reconhecimento recusa a coleta, antes de abrir qualquer conexão.
   const base = montarParametros(d.config, null, ordemFluxo, hashes);
+  let reconhecimento: ParametrosColeta['reconhecimento'];
   if (anterior.parametros !== null) {
-    if (d.reconhecerMudanca !== true) {
-      const mudou = parametrosDiferentes(base, anterior.parametros);
+    const mudou = parametrosDiferentes(base, anterior.parametros);
+    const como = modoDeReconhecimento(d.reconhecerMudanca === true, ambiente);
+    if (como === 'nenhum') {
       if (mudou.length > 0) throw new ErroColeta('parametros-mudaram', { coluna: mudou.join(',') });
     } else {
       // Opção C (E10, P-E10-1): reconhecer só vale com vigência nova e versão de critério (`ac:ref-sync`); antes de qualquer conexão MySQL e do desvio abaixo.
+      // K-593: na homologação o reconhecimento é automático (todas as chaves), pelo mesmo caminho; `lista-sobrescrita` e `reconhecimento-sem-versao` seguem travando.
       await exigirVersaoDasListas(d.pool, d.S, base, anterior.parametros, anterior.finalizadoEm);
       await exigirVersaoDoCodigo(d.pool, d.S, base, anterior.parametros, d.criteriosDoCodigo ?? []);
+      if (mudou.length > 0) {
+        reconhecimento = { modo: como, chaves: mudou };
+        if (como === 'automatico-homologacao') d.log.warn({ ambiente, chaves: mudou }, 'mudança de critério reconhecida automaticamente (homologação)');
+      }
       if (modo === 'incremental' && anterior.parametros.recorte_sha256 !== undefined && anterior.parametros.recorte_sha256 !== base.recorte_sha256) {
         // P-E3-2 (decisão do dono): reconhecer mudança de recorte (tipo, organização ou equipe) relê o recorte inteiro, no mesmo caminho da releitura semanal
         // (só leitura; só acrescenta versões). Sem a chave anterior (primeira coleta após o deploy da chave) não há mudança conhecida: não relê.
@@ -271,7 +282,7 @@ async function executar(
   }
   const lido = leitura;
   return emTransacao(d.pool, async (db) => {
-    const parametros = montarParametros(d.config, lido.maxSincronizado, ordemFluxo, hashes);
+    const parametros = { ...montarParametros(d.config, lido.maxSincronizado, ordemFluxo, hashes), ...(reconhecimento !== undefined ? { reconhecimento } : {}), ...(ambiente === 'homologacao' ? { ambiente } : {}) };
     const coletaId = await registrarSucesso(db, d.S, {
       tarefa, iniciadoEm, finalizadoEm: d.agora(), marcaDe: inicioInstante, marcaAte,
       sobreposicaoS: modo === 'incremental' ? d.config.margemHoras * 3600 : 0, parametros,

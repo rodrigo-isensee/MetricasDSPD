@@ -14,7 +14,7 @@ type Banco = ReturnType<typeof criarBancoMemoria>;
 type Mysql = ReturnType<typeof criarMysqlFalso>;
 
 function deps(banco: Banco, mysql: Mysql, extra: Partial<DepsColeta> = {}): DepsColeta {
-  const log = { info: () => undefined, error: () => undefined };
+  const log = { info: () => undefined, error: () => undefined, warn: () => undefined };
   return { pool: banco.pool, config: CONFIG, tls: TLS, S: montarEsquemas(''), agora: () => AGORA, log, cliente: { conectar: mysql.conectar }, dormir: () => Promise.resolve(), ...extra };
 }
 const q1 = (mysql: Mysql) => mysql.reg.consultas.filter((c) => c.sql.startsWith('SELECT ticket_key, tipo_ticket_key'));

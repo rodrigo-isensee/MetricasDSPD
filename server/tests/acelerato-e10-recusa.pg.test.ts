@@ -20,7 +20,7 @@ d('E10 Lote 2: recusa do reconhecimento contra PostgreSQL', () => {
   const coletar = (reconhecerMudanca = false) => {
     relogio = new Date(relogio.getTime() + 3_600_000);
     return coletarAcelerato({
-      pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => relogio, log: { info: () => undefined, error: () => undefined },
+      pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => relogio, log: { info: () => undefined, error: () => undefined, warn: () => undefined },
       cliente: { conectar: mysql.conectar }, dormir: () => Promise.resolve(), reconhecerMudanca,
     }, 'incremental');
   };

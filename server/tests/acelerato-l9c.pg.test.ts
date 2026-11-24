@@ -30,7 +30,7 @@ d('L9-c (pg): previsao_retorno booleano e projeção da F3', () => {
 
   let relogio = new Date('2026-11-05T10:00:00Z');
   const coletar = (t: ReturnType<typeof linha>[], reconhecerMudanca = false) => coletarAcelerato({
-    pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => relogio, log: { info: () => undefined, error: () => undefined },
+    pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => relogio, log: { info: () => undefined, error: () => undefined, warn: () => undefined },
       cliente: { conectar: criarMysqlFalso(t).conectar }, dormir: () => Promise.resolve(), reconhecerMudanca,
     }, 'releitura');
     const etapa = (campos: { nome: string; tipo: string; valor: string; kanbanStatusKey?: number }[]) =>

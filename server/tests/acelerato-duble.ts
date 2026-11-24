@@ -182,7 +182,10 @@ export function criarBancoMemoria(opcoes: { listas?: Linha[]; vigencias?: (campo
     if (t.includes('.ref_versao_criterio')) return (opcoes.vigencias ?? (() => [{ tem_versao: true }]))(v[0] as string[], v[1] as string);
     if (t.includes('.ref_dominio')) return opcoes.listas ?? LISTAS_BANCO;
     if (t.startsWith('SELECT parametros')) {
-      const ult = [...e.ctl].reverse().find((x) => x.status === 'sucesso');
+      // K-593: espelha o filtro de `ultimoSucesso` da produção (só se o texto da consulta o trouxer): ignora o reconhecimento automático da homologação.
+      const semAutomatico = t.includes('automatico-homologacao');
+      const semHomolog = t.includes("<> 'homologacao'");
+      const ult = [...e.ctl].reverse().find((x) => x.status === 'sucesso' && !(semHomolog && x.parametros?.ambiente === 'homologacao') && !(semAutomatico && (x.parametros?.reconhecimento as { modo?: string } | undefined)?.modo === 'automatico-homologacao'));
       return ult ? [{ parametros: ult.parametros, finalizado_em: ult.finalizadoEm }] : [];
     }
     if (t.startsWith('SELECT max(marca_dagua_ate)')) {

@@ -23,7 +23,7 @@ d('reprojeção das etapas D-7 em 8 h 48 (pg)', () => {
   const E = montarEsquemas(prefixo);
   const SUST = acelerato.CALENDARIO_SUSTENTACAO_PADRAO;
   const relogio = new Date('2026-11-14T02:30:00Z'); // 23:30 de 13/11 em Brasília
-  const log = { info: () => undefined, error: () => undefined };
+  const log = { info: () => undefined, error: () => undefined, warn: () => undefined };
   let dono: pg.Pool, coletor: pg.Pool;
 
   const estatisticas = (etapas: [string, number][]): string => JSON.stringify({

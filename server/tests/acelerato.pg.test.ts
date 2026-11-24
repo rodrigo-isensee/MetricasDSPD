@@ -16,7 +16,7 @@ d('coletor do Acelerato: staging, controle e papéis (pg)', () => {
   const E = montarEsquemas(prefixo);
   let dono: pg.Pool, coletor: pg.Pool, api: pg.Pool;
   const tabela = [linha({ ticket_key: 91 }), linha({ ticket_key: 92 }), linha({ ticket_key: 93, lixeira: 1, arquivado: 1 })];
-  const log = { info: () => undefined, error: () => undefined };
+  const log = { info: () => undefined, error: () => undefined, warn: () => undefined };
   const deps = (mysql = criarMysqlFalso(tabela)) => ({
     pool: coletor, config: CONFIG, tls: TLS, S: E, agora: () => new Date('2026-10-30T12:00:00Z'), log, cliente: { conectar: mysql.conectar },
     dormir: () => Promise.resolve(),

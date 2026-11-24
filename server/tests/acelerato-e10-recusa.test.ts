@@ -13,7 +13,7 @@ const cenario = async (vigencias?: Vigencias) => {
   const primeiro = criarBancoMemoria();
   const mysql = criarMysqlFalso([linha()]);
   const deps = (banco: ReturnType<typeof criarBancoMemoria>, extra: Partial<DepsColeta> = {}): DepsColeta => ({
-    pool: banco.pool, config: CONFIG, tls: TLS, S: montarEsquemas(''), agora: () => AGORA, log: { info: () => undefined, error: () => undefined },
+    pool: banco.pool, config: CONFIG, tls: TLS, S: montarEsquemas(''), agora: () => AGORA, log: { info: () => undefined, error: () => undefined, warn: () => undefined },
     cliente: { conectar: mysql.conectar }, dormir: () => Promise.resolve(), ...extra,
   });
   await coletarAcelerato(deps(primeiro), 'incremental');
