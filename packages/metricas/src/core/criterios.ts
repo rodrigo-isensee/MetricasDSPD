@@ -1,4 +1,4 @@
-import { diaDeIso } from './calendario'
+import { CALENDARIO_PADRAO, diaDeIso, instanteDeIso } from './calendario'
 import {
   METRICA_IDS,
   fonteDaMetrica,
@@ -9,6 +9,17 @@ import {
 } from '@metricas-dspd/contratos'
 
 export type { VersaoCriterio }
+
+/**
+ * Início dos dados das métricas (decisão 7a, ADR 0037, K-569): primeiro dia civil de Brasília (1º de janeiro de 2025).
+ * Constante única: quem corta por data importa daqui; arquivados e descartados contam a partir deste dia.
+ */
+export const INICIO_DOS_DADOS = '2025-01-01'
+
+/** Instante (epoch ms) em que `INICIO_DOS_DADOS` começa em Brasília (03:00 UTC): sempre derivado do dia civil, nunca um segundo literal. */
+export function instanteInicioDosDados(cal = CALENDARIO_PADRAO): number {
+  return instanteDeIso(INICIO_DOS_DADOS, cal)
+}
 
 /**
  * O23 (estoque parado dentro do WIP, bloco do O2): limite em dias úteis, em constante única (A8).
