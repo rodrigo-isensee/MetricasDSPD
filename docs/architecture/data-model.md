@@ -333,7 +333,8 @@ A biblioteca recebe o `Calendario` montado a partir das tabelas de calendário (
 {
   "tipo": "carga_inicial",
   "host_sha256": "<sha256 do host da API>",
-  "quadros_sha256": "<sha256 dos ids de quadro, separados por vírgula>",
+  "quadros_sha256": "<sha256 dos ids de quadro, sem repetição, em ordem crescente, separados por vírgula>",
+  "dominio_sha256": "<sha256 das linhas campo|codigo|rotulo das listas que decidem a coleta>",
   "inicio_carga": "AAAA-MM-DD",
   "iniciada_em": "AAAA-MM-DDTHH:MM:SSZ",
   "paginas": { "<quadro>|<estado>": { "ultima": 3, "total": 7 } }
@@ -341,6 +342,12 @@ A biblioteca recebe o `Calendario` montado a partir das tabelas de calendário (
 ```
 
 - `tipo`: `carga_inicial` ou `incremental`. `inicio_carga` e `iniciada_em` só existem na carga inicial; no incremental `paginas` fica vazio.
+- Chaves comparadas (K-234, Lote 2; `server/src/modulos/businessmap/controle-coleta.ts`). Só hashes, nunca o valor:
+  - `host_sha256`: sha256 do host da API.
+  - `quadros_sha256`: sha256 dos ids de quadro de `BUSINESSMAP_QUADROS_IDS` **sem repetição e em ordem crescente**, unidos por vírgula. Só trocar a ordem ou repetir um id não muda o hash. Linhas gravadas antes do Lote 2 têm o hash na ordem da configuração; se essa ordem não era crescente ou tinha repetição, a primeira coleta depois do Lote 2 vê a chave como mudada.
+  - `dominio_sha256` (nova): sha256 das linhas vigentes de `ref_dominio` que decidem a coleta (`campo` em `campo_customizado`, nas colunas de lista e nos `valor_id_<coluna>`; as mesmas de `linhasDaColeta`), cada uma como `campo|codigo|rotulo`, ordenadas e unidas por quebra de linha. A coluna `ordem` fica fora (reordenar a lista não muda o hash); lista vazia dá um hash estável.
+  - Comparação: cada chave é comparada com o valor dela na **última linha de sucesso que a tem** (`tarefa = 'coleta_incremental'`, `status = 'sucesso'`, `parametros ->> <chave>` não nulo, maior `coleta_id`), por chave, não com a última linha. Chave sem nenhuma linha de sucesso que a tenha não é comparada (é o caso de `dominio_sha256` até a primeira coleta de sucesso depois do Lote 2). As linhas de `varredura` e `carga_toque` não servem de base.
+  - A comparação roda antes de qualquer GET. Sem `--reconhecer-mudanca`, qualquer chave mudada recusa com `parametros-mudaram`; com a opção, `host_sha256` e `quadros_sha256` passam, e `dominio_sha256` mudada recusa com `reconhecimento-sem-versao` até o Lote 3. A recusa abre e fecha a linha com `status = 'falha'`, sem os hashes novos em `parametros` (a base não anda), com `erro_resumo` = código e nomes das chaves, e registra a falha em `ctl_coleta_falha` (`entidade = 'coleta'`, só o código).
 - `paginas`: uma entrada por leitura, com a chave `quadro|estado` (`estado` em `active`, `archived`, `discarded`); `ultima` é a última página concluída e `total` o total de páginas que a API informou. Cada página grava os cards, as transições e esta entrada (`jsonb_set`) na mesma transação; daí o `GRANT UPDATE (parametros)` (§8).
 - Retomada: uma carga inicial cuja última carga inicial não fechou `sucesso` (e com o mesmo `inicio_carga`, se `--inicio` for dado) copia `paginas`, `inicio_carga` e `iniciada_em`, pula as leituras com `ultima >= total` e relê a última página concluída das demais (a deduplicação do staging cobre a releitura). A marca d'água de uma carga retomada é o `iniciada_em` da primeira tentativa. Risco conhecido: a retomada por número de página pode deixar de fora card não modificado que mudou de página entre as tentativas; coberto pela varredura da F5 (A4 do review da F3).
 | `ctl_coleta_contagem` | (`coleta_id`, `entidade`) PK, `lidos`, `inseridos`, `ja_existentes`, `falhas` |

@@ -20,7 +20,13 @@ describe('analisarArgumentos', () => {
   it('--projetar (F4): vale nos dois modos, uma vez só', () => {
     expect(analisarArgumentos(['incremental', '--projetar'])).toEqual({ modo: 'incremental', projetar: true });
     expect(analisarArgumentos(['carga-inicial', '--inicio=2024-11-02', '--projetar', '--motivo=processo'])).toEqual({ modo: 'carga-inicial', inicio: '2024-11-02', motivo: 'processo', projetar: true });
-    expect(() => analisarArgumentos(['incremental', '--projetar', '--projetar'])).toThrow(/^uso: bm:coleta .*\[--projetar\]$/);
+    expect(() => analisarArgumentos(['incremental', '--projetar', '--projetar'])).toThrow(/^uso: bm:coleta .*\[--projetar\] \[--reconhecer-mudanca\]$/);
+  });
+
+  it('--reconhecer-mudanca (K-234): vale nos dois modos, uma vez só', () => {
+    expect(analisarArgumentos(['incremental', '--reconhecer-mudanca'])).toEqual({ modo: 'incremental', reconhecerMudanca: true });
+    expect(analisarArgumentos(['carga-inicial', '--reconhecer-mudanca', '--projetar'])).toEqual({ modo: 'carga-inicial', projetar: true, reconhecerMudanca: true });
+    expect(() => analisarArgumentos(['incremental', '--reconhecer-mudanca', '--reconhecer-mudanca'])).toThrow(ErroColetaBm);
   });
 
   it('modo, início da carga e motivo global', () => {
@@ -218,6 +224,15 @@ describe('executarColeta: trava, referência em transação do papel de referên
     await expect(executarColeta(m.deps, { modo: 'incremental' })).rejects.toMatchObject({ codigo: 'configuracao' });
     expect(m.coletor.chamadas).toEqual([]);
     expect(m.servidor.pedidos).toEqual([]);
+  });
+
+  it('K-234, --reconhecer-mudanca chega à coleta: com o endereço diferente da base, sem a opção recusa; com a opção segue', async () => {
+    const base = { host_sha256: 'x'.repeat(64) };
+    const marca = new Date('2026-11-01T06:00:00Z');
+    const sem = await montar(cenario(), { base, marca });
+    await expect(executarColeta(sem.deps, { modo: 'incremental' })).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    const com = await montar(cenario(), { base, marca });
+    expect((await executarColeta(com.deps, { modo: 'incremental', reconhecerMudanca: true })).estado).toBe('sucesso');
   });
 
   it('incremental com marca: usa a data de hoje na referência, o tamanho de página e o esquema configurados', async () => {

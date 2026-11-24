@@ -3,6 +3,7 @@ import {
   CAMPOS_CUSTOMIZADOS_FORA, CAMPOS_PEDIDO_CARDS, EXPAND_COLETA, ErroColetaBm, coletarCards, codigoDe, dominiosDaColeta, inicioDaCarga,
   filtroDeData, type DepsColeta, type ModoColeta,
 } from '../src/modulos/businessmap/coleta.js';
+import { dominioSha256, hashesDaColeta, quadrosSha256 } from '../src/modulos/businessmap/controle-coleta.js';
 import { ErroReferencia } from '../src/modulos/businessmap/referencia.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { EXPAND_CARDS, ErroBusinessMap, criarClienteHttp, type EventoHttp } from '../src/plataforma/http.js';
@@ -419,6 +420,110 @@ describe('F3: referência da F2 chamada pelo comando', () => {
 
   it('ErroColetaBm carrega o código', () => {
     expect(new ErroColetaBm('uso', 'x')).toMatchObject({ name: 'ErroColetaBm', codigo: 'uso' });
+  });
+});
+
+describe('K-234 L2: controle de mudança da coleta (hashes de endereço, quadros e lista da coleta)', () => {
+  const L = (campo: string, codigo: string, rotulo = codigo, ordem = 1): { campo: string; codigo: string; rotulo: string; ordem: number } => ({ campo, codigo, rotulo, ordem });
+  const lista = [L('sistema', 'a'), L('sistema', 'b'), L('motivo_bloqueio', 'x')];
+  const doBanco = lista.filter((l) => l.campo === 'sistema'); // só o que o coletor lê
+  const base = (o: Record<string, string> = {}): Record<string, string> => ({ ...hashesDaColeta('bm.exemplo.test', [35], doBanco), ...o });
+  const seca = async (o: OpcoesBanco, extra: Partial<DepsColeta> = {}, quadros = [35]): Promise<Montagem> =>
+    montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: USUARIOS, status: {}, corpos: {} }, o, quadros, extra);
+  const recusada = (m: Montagem, resumo: string, codigo: string): void => {
+    expect(m.servidor.pedidos).toHaveLength(0); // nenhum GET (nem tags, nem referência)
+    expect(m.banco.estado.fechamentos).toEqual([{ coletaId: 77, status: 'falha', erro: resumo }]);
+    expect(m.banco.estado.falhas).toEqual([{ entidade: 'coleta', idOrigem: null, erro: codigo }]);
+    expect(m.banco.estado.stg).toEqual([]);
+    expect(m.banco.estado.marca).toBeUndefined();
+    expect(m.banco.estado.aberta!.parametros).not.toHaveProperty('dominio_sha256'); // a recusa não grava o hash novo
+  };
+
+  it('hashes: quadros em outra ordem ou repetidos dão o mesmo valor; lista por campo e código, sem a ordem; vazia é estável', () => {
+    expect(quadrosSha256([36, 35, 35])).toBe(quadrosSha256([35, 36]));
+    expect(quadrosSha256([35])).not.toBe(quadrosSha256([35, 36]));
+    expect(dominioSha256([L('s', 'b'), L('s', 'a')])).toBe(dominioSha256([L('s', 'a', 'a', 9), L('s', 'b')]));
+    expect(dominioSha256([L('s', 'a')])).not.toBe(dominioSha256([L('s', 'a'), L('s', 'b')]));
+    expect(dominioSha256([L('s', 'a', 'A')])).not.toBe(dominioSha256([L('s', 'a', 'B')]));
+    expect(dominioSha256([])).toBe(dominioSha256([]));
+  });
+
+  it('endereco-quadros: host mudado recusa sem GET, com a linha falha só com nomes de chave', async () => {
+    const m = await seca({ refDominio: lista, base: base({ host_sha256: 'x'.repeat(64) }) });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    recusada(m, 'parametros-mudaram (host_sha256)', 'parametros-mudaram');
+  });
+
+  it('lista-coleta: lista da coleta mudada recusa sem GET; com a opção ainda recusa (reconhecimento-sem-versao, o L2 nasce fechado)', async () => {
+    const velha = { dominio_sha256: dominioSha256([L('sistema', 'a')]) };
+    for (const [opcao, codigo] of [[false, 'parametros-mudaram'], [true, 'reconhecimento-sem-versao']] as const) {
+      const m = await seca({ refDominio: lista, base: base(velha) }, { reconhecerMudanca: opcao });
+      await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo });
+      recusada(m, `${codigo} (dominio_sha256)`, codigo);
+    }
+  });
+
+  it('endereco-quadros: quadros mudados sozinhos, sem a opção, recusam sem GET (quadros_sha256 é chave comparada)', async () => {
+    const m = await seca({ refDominio: lista, base: base({ quadros_sha256: 'y'.repeat(64) }) });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    recusada(m, 'parametros-mudaram (quadros_sha256)', 'parametros-mudaram');
+  });
+
+  it('base: só linha de sucesso da tarefa com a chave vale; sem nenhuma, a primeira coleta não recusa (SQL de chavesMudadas pelo dublê)', async () => {
+    const h = base();
+    const ruim = { ...h, host_sha256: 'x'.repeat(64) };
+    const tarefa = 'coleta_incremental';
+    // parcial mais nova com hash diferente não vira base (status); linha de outra tarefa também não (tarefa)
+    const m = await seca({ refDominio: lista, linhasCtl: [
+      { coletaId: 1, tarefa, status: 'sucesso', parametros: h },
+      { coletaId: 2, tarefa, status: 'parcial', parametros: ruim },
+      { coletaId: 3, tarefa: 'projecao', status: 'sucesso', parametros: ruim },
+    ] });
+    expect(await coletarCards(m.deps, carga)).toMatchObject({ estado: 'sucesso' });
+    // primeira coleta: a última linha de sucesso (de antes do deploy) não tem a chave e não pode virar base nula
+    const primeira = await seca({ refDominio: lista, linhasCtl: [{ coletaId: 1, tarefa, status: 'sucesso', parametros: {} }] });
+    expect(await coletarCards(primeira.deps, carga)).toMatchObject({ estado: 'sucesso' });
+  });
+
+  it('A4: com dois sucessos de hash diferente, só o mais novo vale como base (ORDER BY DESC e LIMIT 1)', async () => {
+    const tarefa = 'coleta_incremental';
+    const velho = { ...base(), host_sha256: 'x'.repeat(64) };
+    // o mais novo é o que bate com a configuração; o mais velho (inserido por último) tem outro hash e recusaria se virasse base
+    const m = await seca({ refDominio: lista, linhasCtl: [
+      { coletaId: 2, tarefa, status: 'sucesso', parametros: base() },
+      { coletaId: 1, tarefa, status: 'sucesso', parametros: velho },
+    ] });
+    expect(await coletarCards(m.deps, carga)).toMatchObject({ estado: 'sucesso' });
+    // invertido: o mais novo tem o hash diferente e recusa
+    const r = await seca({ refDominio: lista, linhasCtl: [
+      { coletaId: 1, tarefa, status: 'sucesso', parametros: base() },
+      { coletaId: 2, tarefa, status: 'sucesso', parametros: velho },
+    ] });
+    await expect(coletarCards(r.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+  });
+
+  it('A3 (decisão): coleta com a opção que termina parcial não grava base nova; a seguinte, sem a opção, recusa de novo', async () => {
+    const tarefa = 'coleta_incremental';
+    // a base segue a última linha de SUCESSO: a parcial com o host novo (coletaId 2) não conta
+    const m = await seca({ refDominio: lista, linhasCtl: [
+      { coletaId: 1, tarefa, status: 'sucesso', parametros: base({ host_sha256: 'x'.repeat(64) }) },
+      { coletaId: 2, tarefa, status: 'parcial', parametros: base() },
+    ] });
+    await expect(coletarCards(m.deps, carga)).rejects.toMatchObject({ codigo: 'parametros-mudaram' });
+    recusada(m, 'parametros-mudaram (host_sha256)', 'parametros-mudaram');
+  });
+
+  it('endereco-quadros: com a opção, host e quadros mudados passam e gravam os hashes novos', async () => {
+    const m = await seca({ refDominio: lista, base: base({ host_sha256: 'x'.repeat(64), quadros_sha256: 'y'.repeat(64) }) }, { reconhecerMudanca: true });
+    expect(await coletarCards(m.deps, carga)).toMatchObject({ estado: 'sucesso' });
+    expect(m.banco.estado.aberta!.parametros).toMatchObject(base());
+  });
+
+  it('projecao-nao-para: lista só de projeção (motivo_bloqueio) e quadros em outra ordem não recusam; sem linha com a chave, não compara', async () => {
+    const m = await seca({ refDominio: lista, base: { ...base(), quadros_sha256: quadrosSha256([36, 35]) } }, {}, [35, 36]);
+    expect(await coletarCards(m.deps, carga)).toMatchObject({ estado: 'sucesso' });
+    const sem = await seca({ refDominio: lista });
+    expect(await coletarCards(sem.deps, carga)).toMatchObject({ estado: 'sucesso' });
   });
 });
 

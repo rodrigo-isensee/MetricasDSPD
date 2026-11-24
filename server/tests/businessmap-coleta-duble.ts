@@ -129,6 +129,10 @@ export interface OpcoesBanco {
   suprimidos?: string[];
   /** Linhas vigentes de `dspd_bm.ref_dominio` (campo_customizado e colunas de lista) que o coletor lê (069 L2-a). */
   refDominio?: { campo: string; codigo: string; rotulo: string }[];
+  /** K-234: hash da última linha de sucesso de `ctl_coleta` com a chave (`host_sha256`, `quadros_sha256`, `dominio_sha256`); sem a chave, não há base. */
+  base?: Record<string, string>;
+  /** K-234: linhas de `ctl_coleta` que o dublê filtra como o SQL de `chavesMudadas` (status, tarefa, chave presente, a mais recente); vale no lugar de `base`. */
+  linhasCtl?: { coletaId: number; tarefa: string; status: string; parametros: Record<string, string> }[];
 }
 
 export interface EstadoBanco {
@@ -155,6 +159,19 @@ export function bancoFalso(op: OpcoesBanco = {}) {
     if (t.includes('pg_try_advisory_lock')) return [{ ok: op.travaOcupada !== true }];
     if (t.includes("status = 'em_andamento' AND versao_coletor")) return (op.interrompidas ?? []).map((coleta_id) => ({ coleta_id }));
     if (t.includes("parametros ->> 'tipo' = 'carga_inicial'")) return op.ultimaCarga === undefined ? [] : [op.ultimaCarga];
+    if (t.includes('AS valor FROM dspd_bm.ctl_coleta') && op.linhasCtl !== undefined) {
+      // O dublê só respeita a cláusula que está no texto: tirar uma do SQL muda o resultado (mata os mutantes do WHERE).
+      const chave = v[1] as string;
+      const linhas = op.linhasCtl
+        .filter((l) => !t.includes("status = 'sucesso'") || l.status === 'sucesso')
+        .filter((l) => !t.includes('tarefa = ANY($1::text[])') || (v[0] as string[]).includes(l.tarefa))
+        .filter((l) => !t.includes('parametros ->> $2 IS NOT NULL') || l.parametros[chave] !== undefined)
+        // ordem e corte também seguem o texto: sem ORDER BY fica a ordem de inserção; ASC inverte; sem LIMIT 1 volta tudo
+        .sort((a, b) => (t.includes('ORDER BY coleta_id DESC') ? b.coletaId - a.coletaId : t.includes('ORDER BY coleta_id ASC') ? a.coletaId - b.coletaId : 0));
+      const cortadas = t.includes('LIMIT 1') ? linhas.slice(0, 1) : linhas;
+      return cortadas.map((l) => ({ valor: l.parametros[chave] ?? null }));
+    }
+    if (t.includes('AS valor FROM dspd_bm.ctl_coleta')) return op.base?.[v[1] as string] === undefined ? [] : [{ valor: op.base[v[1] as string] }];
     if (t.includes('max(marca_dagua_ate)')) return [{ marca: op.marca ?? null }];
     // F4: o projetor roda na mesma execução (`--projetar`) e lê o que a coleta acabou de gravar no staging
     if (t.includes("'projecao'")) return [{ coleta_id: '88' }];
@@ -197,7 +214,7 @@ export function bancoFalso(op: OpcoesBanco = {}) {
       return [];
     }
     if (t.includes('FROM dspd_bm.dim_responsavel WHERE')) return (op.frescos ?? []).map((responsavel_id) => ({ responsavel_id }));
-    if (t.includes('FROM dspd_bm.ref_dominio')) return op.refDominio ?? [];
+    if (t.includes('FROM dspd_bm.ref_dominio')) return (op.refDominio ?? []).filter((l) => (v[0] as string[]).includes(l.campo));
     if (t.startsWith('INSERT INTO dspd_bm.dim_responsavel')) {
       estado.usuarios.push({ ids: v[0] as string[], nomes: v[1] as string[], agora: v[2] });
       return [];
