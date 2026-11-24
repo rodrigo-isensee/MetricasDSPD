@@ -165,6 +165,7 @@ export function CartaoO19({ filtros }: P) {
               unidade="dias úteis"
               larguraRotulos={220}
               modo="empilhado"
+              somaTotal
               agrupar={{ substantivo: 'motivos' }}
               categorias={motivos.map((m) => {
                 const nc = m.motivo === MOTIVO_NAO_CLASSIFICADO
@@ -645,6 +646,7 @@ export function CartaoO24({ filtros }: P) {
             <Barras
               descricao="Inícios por mês: em ordem de chegada e fora de ordem"
               modo="empilhado"
+              somaTotal
               unidade="inícios"
               categorias={r.meses.map((m) => ({
                 rotulo: fmtMes(m.mes),

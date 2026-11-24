@@ -401,3 +401,38 @@ describe('nota de fora do fluxo (pedido 105, D2)', () => {
     expect(screen.queryByTestId('nota')).toBeNull()
   })
 })
+
+describe('S3 empilhado com o total do mês primeiro (K-604)', () => {
+  it('em Absoluto, cada barra traz o total do mês em chamados; em Proporção, sem total', async () => {
+    const { el } = await cartao('S3', SEM_CALIBRACAO)
+    const nomes = () =>
+      within(el)
+        .queryAllByRole('img')
+        .map((i) => i.getAttribute('aria-label') ?? '')
+    await waitFor(() => expect(nomes().some((n) => /: \d[\d.]* chamados\. P\d/.test(n))).toBe(true))
+    await userEvent.click(within(el).getByRole('button', { name: 'Proporção' }))
+    await waitFor(() => expect(nomes().some((n) => / chamados\. P\d/.test(n))).toBe(false))
+  })
+  it('o total do mês em Absoluto é a soma das prioridades da coluna (e não uma a menos)', async () => {
+    const { el } = await cartao('S3', SEM_CALIBRACAO)
+    const re = /^(.+): (\d[\d.]*) chamados\. P\d.*: (\d[\d.]*) chamados$/
+    await waitFor(() =>
+      expect(
+        within(el)
+          .queryAllByRole('img')
+          .some((i) => re.test(i.getAttribute('aria-label') ?? '')),
+      ).toBe(true),
+    )
+    const num = (t: string) => Number(t.replace(/\./g, ''))
+    const porMes = new Map<string, { total: number; soma: number }>()
+    for (const i of within(el).queryAllByRole('img')) {
+      const m = re.exec(i.getAttribute('aria-label') ?? '')
+      if (!m) continue
+      const atual = porMes.get(m[1] as string) ?? { total: num(m[2] as string), soma: 0 }
+      atual.soma += num(m[3] as string)
+      porMes.set(m[1] as string, atual)
+    }
+    expect(porMes.size).toBeGreaterThan(0)
+    for (const { total, soma } of porMes.values()) expect(soma).toBe(total)
+  })
+})

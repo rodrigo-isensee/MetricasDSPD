@@ -77,6 +77,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
               }
               orientacao="horizontal"
               modo="empilhado"
+              somaTotal
               unidade="itens"
               larguraRotulos={190}
               categorias={d.porColuna.map((c) => ({
@@ -101,6 +102,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
                 }
                 orientacao="horizontal"
                 modo="empilhado"
+                somaTotal
                 unidade="itens"
                 altura={140}
                 categorias={d.porTipoColuna.map((c) => ({

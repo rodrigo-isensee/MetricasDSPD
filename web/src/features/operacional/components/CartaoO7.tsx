@@ -25,7 +25,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
   const meses = [...new Set(ordenado.flatMap((t) => t.meses.map((m) => m.mes)))].sort()
   const categorias = meses.flatMap((mes) =>
     (['entrada', 'saida'] as const).map((lado) => ({
-      rotulo: `${fmtMes(mes)} ${lado === 'entrada' ? 'entrada' : 'saída'}`,
+      rotulo: `${fmtMes(mes)} - ${lado === 'entrada' ? 'Entrada' : 'Saída'}`,
       // Eixo curto (UX O7-1): E e S em cada barra e o mês uma vez, sob a barra de entrada.
       eixo: lado === 'entrada' ? { curto: 'E', mes: fmtMes(mes) } : { curto: 'S' },
       emAndamento: ordenado.some((t) => t.meses.some((m) => m.mes === mes && m.emAndamento)),
@@ -87,6 +87,7 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
             descricao="Entrada e saída por mês, empilhadas por tipo"
             unidade="cards"
             modo="empilhado"
+            somaTotal
             altura={300}
             categorias={categorias}
             series={series}

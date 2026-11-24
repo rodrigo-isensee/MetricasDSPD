@@ -78,6 +78,7 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
             }
             unidade="acordos"
             modo="empilhado"
+            somaTotal
             categorias={d.meses.map((m) => ({
               rotulo: fmtMes(m.mes),
               emAndamento: m.emAndamento,
