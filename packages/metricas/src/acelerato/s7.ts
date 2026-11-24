@@ -4,7 +4,14 @@ import { justificativaInformada, type Chamado } from './modelo'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import { taxa } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
-import { baseAmostral, criterios, noIntervalo, periodoDe, selecionarAC } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  noIntervalo,
+  periodoDe,
+  selecionarAC,
+  selecionarReclassificacaoS7,
+} from './comum'
 import type { ContextoAC } from './indice'
 import { motivoEncerramentoDe, separarPorFluxoProc } from './motivos'
 
@@ -22,15 +29,20 @@ const reclassificado = (x: { c: Chamado }): boolean =>
  */
 export function calcularS7(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS7 {
   const periodo = periodoDe(ctx, f)
-  const todos = selecionarAC(ctx, f)
-  const dosPeriodo = todos.filter(
-    (x) =>
-      noIntervalo(ctx, x.c.aberto_em, periodo) ||
-      (x.fechado && noIntervalo(ctx, x.c.data_finalizado, periodo)),
-  )
-  const { dentro, fora } = separarPorFluxoProc(ctx, dosPeriodo)
+  // Decisão 15b: a reclassificação olha todos os chamados (exceção à 7a, em comum.ts); o ajuste de prioridade segue só com incidente.
+  const doPeriodo = (xs: ReturnType<typeof selecionarAC>) =>
+    xs.filter(
+      (x) =>
+        noIntervalo(ctx, x.c.aberto_em, periodo) ||
+        (x.fechado && noIntervalo(ctx, x.c.data_finalizado, periodo)),
+    )
+  const todosNat = doPeriodo(selecionarReclassificacaoS7(ctx, f))
+  const { dentro: dentroTodos, fora } = separarPorFluxoProc(ctx, todosNat)
+  const { dentro } = separarPorFluxoProc(ctx, doPeriodo(selecionarAC(ctx, f)))
   const abertos = dentro.filter((x) => noIntervalo(ctx, x.c.aberto_em, periodo))
-  const fechados = dentro.filter((x) => x.fechado && noIntervalo(ctx, x.c.data_finalizado, periodo))
+  const fechados = dentroTodos.filter(
+    (x) => x.fechado && noIntervalo(ctx, x.c.data_finalizado, periodo),
+  )
   const meses = mesesEntre(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.hojeDia)
   const doMes = <T>(xs: readonly T[], quando: (x: T) => number, ini: number, fim: number) =>
     xs.filter((x) => {

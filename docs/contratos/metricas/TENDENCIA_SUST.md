@@ -234,7 +234,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
 
 ```json
 {
-  "base": {"n":2017,"unidade":"chamados abertos","janela":{"inicio":"2026-04-01","fim":"2026-09-30"}},
+  "base": {"n":1205,"unidade":"chamados abertos","janela":{"inicio":"2026-04-01","fim":"2026-09-30"}},
   "criterios": {"serie":[],"janela":[]},
   "meses": [
     {
@@ -245,21 +245,21 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         {
           "prioridade": "P1",
           "primeiroAtendimento": {
-            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "taxa": {"status":"insuficiente","k":5,"n":5,"minimo":20,"pct":100},
             "statusMeta": "sem-referencia"
           },
           "restauracao": {
-            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "taxa": {"status":"insuficiente","k":5,"n":5,"minimo":20,"pct":100},
             "statusMeta": "sem-referencia"
           }
         },
         {
           "prioridade": "P2",
-          "primeiroAtendimento": {"taxa":{"status":"ok","k":52,"n":57,"pct":91.22807017543859},"statusMeta":"dentro"},
-          "restauracao": {"taxa":{"status":"ok","k":48,"n":57,"pct":84.21052631578947},"statusMeta":"fora"}
+          "primeiroAtendimento": {"taxa":{"status":"ok","k":25,"n":27,"pct":92.5925925925926},"statusMeta":"dentro"},
+          "restauracao": {"taxa":{"status":"ok","k":26,"n":27,"pct":96.29629629629629},"statusMeta":"dentro"}
         }
       ],
-      "volume": 318
+      "volume": 193
     },
     {
       "mes": "2026-05",
@@ -269,21 +269,21 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         {
           "prioridade": "P1",
           "primeiroAtendimento": {
-            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "taxa": {"status":"insuficiente","k":4,"n":4,"minimo":20,"pct":100},
             "statusMeta": "sem-referencia"
           },
           "restauracao": {
-            "taxa": {"status":"insuficiente","k":6,"n":6,"minimo":20,"pct":100},
+            "taxa": {"status":"insuficiente","k":4,"n":4,"minimo":20,"pct":100},
             "statusMeta": "sem-referencia"
           }
         },
         {
           "prioridade": "P2",
-          "primeiroAtendimento": {"taxa":{"status":"ok","k":61,"n":69,"pct":88.40579710144928},"statusMeta":"fora"},
-          "restauracao": {"taxa":{"status":"ok","k":56,"n":69,"pct":81.15942028985508},"statusMeta":"fora"}
+          "primeiroAtendimento": {"taxa":{"status":"ok","k":29,"n":34,"pct":85.29411764705883},"statusMeta":"fora"},
+          "restauracao": {"taxa":{"status":"ok","k":30,"n":34,"pct":88.23529411764706},"statusMeta":"fora"}
         }
       ],
-      "volume": 328
+      "volume": 193
     }
   ]
 }

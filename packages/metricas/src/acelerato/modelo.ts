@@ -31,7 +31,7 @@ export interface Chamado {
   organizacao: 'DSPD Sustentação'
   tipo_fila: 'DSPD - SSSC'
   equipe: string
-  natureza: 'incidente' | 'requisicao'
+  natureza: 'incidente' | 'requisicao' | null
   categoria_sistema: string
   excluido: boolean
   status: 'Concluído' | 'Aberto'

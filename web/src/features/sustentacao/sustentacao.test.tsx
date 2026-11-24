@@ -214,7 +214,7 @@ describe('painel Sustentação', () => {
     const { el } = await cartao('S1', SEM_CALIBRACAO)
     const mttr = within(el).getByTestId('s1-mttr')
     expect(within(mttr).getByTestId('s1-insuficiente-mttr-p1')).toHaveTextContent(
-      'Amostra insuficiente (10 de 20 itens mínimos)',
+      'Amostra insuficiente (4 de 20 itens mínimos)',
     )
     expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
       /\d+ chamados abertos depois do atendimento \(de fora do cálculo\)/,
@@ -241,8 +241,8 @@ describe('painel Sustentação', () => {
     const { el } = await cartao('S2', SEM_CALIBRACAO)
     const t = within(el).getByTestId('tabela-S2-detalhe')
     const p2 = within(t).getByRole('row', { name: /^P2/ })
-    expect(p2).toHaveTextContent('89,6% · 146 de 163')
-    expect(p2).toHaveTextContent('74,2% · 121 de 163')
+    expect(p2).toHaveTextContent('86,7% · 85 de 98')
+    expect(p2).toHaveTextContent('78,6% · 77 de 98')
     expect(p2).toHaveTextContent('Abaixo de 90%')
     expect(within(t).getByRole('row', { name: /^P5/ })).toHaveTextContent('Acima de 90%')
   })
@@ -285,9 +285,15 @@ describe('painel Sustentação', () => {
       'P5',
     ])
     expect(within(el).queryByRole('tab', { name: /todos/i })).toBeNull()
+    // Com o mock só de incidentes, o N1 da P2 tem 13 chamados com tempo (menos de 20); a P3 tem amostra para mostrar o tempo.
+    await userEvent.click(within(el).getByRole('tab', { name: /^P3/ }))
+    const tP3 = within(el).getByTestId('tabela-S4-detalhe')
+    expect(within(tP3).getByRole('row', { name: /^N1/ })).toHaveTextContent(/h úteis/)
     await userEvent.click(within(el).getByRole('tab', { name: /^P2/ }))
     const t = within(el).getByTestId('tabela-S4-detalhe')
-    expect(within(t).getByRole('row', { name: /^N1/ })).toHaveTextContent(/h úteis/)
+    expect(within(t).getByRole('row', { name: /^N1/ })).toHaveTextContent(
+      'Amostra insuficiente (13 de 20 itens mínimos)',
+    )
     expect(within(t).getByRole('row', { name: /^N3/ })).toHaveTextContent('Amostra insuficiente')
     expect(within(t).getByRole('row', { name: /^Fornecedor/ })).toHaveTextContent('não se aplica')
     expect(

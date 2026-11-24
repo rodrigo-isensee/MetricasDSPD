@@ -282,7 +282,7 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
 ```json
 {
   "base": {
-    "n": 931,
+    "n": 563,
     "unidade": "chamados",
     "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
   },
@@ -297,39 +297,39 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
     {
       "chave": "p1",
       "rotulo": "P1",
-      "n": 10,
+      "n": 4,
       "estatistica": {
         "status": "insuficiente",
-        "n": 10,
+        "n": 4,
         "minimo": 20,
-        "valor": {"cliente":11.32,"time":1.39,"indicePct":87.7,"acimaDe50":true},
+        "valor": {"cliente":13.9,"time":2.32,"indicePct":83.3,"acimaDe50":true},
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":16,"cliente":null,"time":null,"indicePct":null},
-        {"mes":"2026-09","n":8,"cliente":null,"time":null,"indicePct":null}
+        {"mes":"2026-08","n":12,"cliente":null,"time":null,"indicePct":null},
+        {"mes":"2026-09","n":3,"cliente":null,"time":null,"indicePct":null}
       ]
     },
     {
       "chave": "p2",
       "rotulo": "P2",
-      "n": 57,
+      "n": 37,
       "estatistica": {
         "status": "ok",
-        "n": 57,
-        "valor": {"cliente":15.6,"time":3.79,"indicePct":75.68,"acimaDe50":true},
+        "n": 37,
+        "valor": {"cliente":14.73,"time":3.41,"indicePct":76.84,"acimaDe50":true},
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":86,"cliente":14.9,"time":4.22,"indicePct":71.68},
-        {"mes":"2026-09","n":52,"cliente":15.98,"time":4.13,"indicePct":74.18}
+        {"mes":"2026-08","n":55,"cliente":14.66,"time":3.7,"indicePct":74.75},
+        {"mes":"2026-09","n":31,"cliente":14.66,"time":3.49,"indicePct":76.2}
       ]
     }
   ],
   "composicao": {
-    "chamados": 931,
+    "chamados": 563,
     "semEtapas": 0,
-    "filaInicial": {"chamados":928,"horasUteis":2280.22},
+    "filaInicial": {"chamados":560,"horasUteis":1344.38},
     "finais": {"chamados":0,"horasUteis":0},
     "naoDecididas": {"chamados":0,"horasUteis":0,"etapas":[]}
   }

@@ -19,21 +19,49 @@ export const periodoDe = (ctx: ContextoAC, f: FiltrosSustentacao): Intervalo =>
 export const janelaPercentis = (ctx: ContextoAC, f: FiltrosSustentacao): Janela =>
   janelaMovel(periodoDe(ctx, f).fim, JANELA_POR_GRANULARIDADE.chamado)
 
-/** Chamados da população DSPD-SSSC (não excluídos) que passam pelos filtros de equipe e prioridade. */
-export function selecionarAC(
+/** Decisão 7a do dono (pedido 113): todo cálculo do Acelerato conta só a natureza incidente (ADR 0031 §3). Regra num lugar só. */
+export const NATUREZA_CONTADA = 'incidente' as const
+
+type OpcoesSelecao = { semPrioridade?: boolean }
+
+function filtrarAC(
   ctx: ContextoAC,
   f: FiltrosSustentacao,
-  o: { semPrioridade?: boolean } = {},
+  o: OpcoesSelecao,
+  naturezaOk: (x: ChamadoCalc) => boolean,
 ): ChamadoCalc[] {
   const equipes = f.equipe
   return ctx.idx.chamados.filter(
     (x) =>
+      naturezaOk(x) &&
       !x.c.excluido &&
       (equipes.length === 0 || equipes.includes(x.equipeId)) &&
       (o.semPrioridade ||
         f.prioridade.length === 0 ||
         (x.c.prioridade !== undefined && f.prioridade.includes(x.c.prioridade))),
   )
+}
+
+/** Chamados da população DSPD-SSSC, só de incidente e não excluídos, que passam pelos filtros de equipe e prioridade. */
+export function selecionarAC(
+  ctx: ContextoAC,
+  f: FiltrosSustentacao,
+  o: OpcoesSelecao = {},
+): ChamadoCalc[] {
+  return filtrarAC(ctx, f, o, (x) => x.c.natureza === NATUREZA_CONTADA)
+}
+
+/**
+ * EXCEÇÃO REGISTRADA à regra 7a (decisão 15b do dono, pedido 113, K-597): só a reclassificação do S7 olha chamados de qualquer natureza, porque
+ * o chamado reclassificado ("Reclassificado, não é incidente") deixa de ser incidente por definição. É o único ponto da biblioteca que não aplica
+ * `NATUREZA_CONTADA`; as demais métricas, e o ajuste de prioridade do S7, seguem por `selecionarAC`. Mesmos filtros de exclusão, equipe e prioridade.
+ */
+export function selecionarReclassificacaoS7(
+  ctx: ContextoAC,
+  f: FiltrosSustentacao,
+  o: OpcoesSelecao = {},
+): ChamadoCalc[] {
+  return filtrarAC(ctx, f, o, () => true)
 }
 
 /** Chamado sem sistema (categoria nula, vazia ou só espaços): nunca vira linha por sistema; é contado à parte (K-460). */
