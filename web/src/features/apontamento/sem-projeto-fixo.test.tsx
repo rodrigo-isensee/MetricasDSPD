@@ -184,13 +184,13 @@ describe('097 K-341: linha sem projeto fixa embaixo do AP-PROJETO', () => {
 
   it('A1: a frase de leitura não escolhe a linha sem projeto, mesmo sendo a de mais horas', async () => {
     const cartao = await renderizar(com([semProjeto(500), ...projetos(3)]))
-    expect(cartao).toHaveTextContent('Projeto 00 reúne a maior parte das horas apontadas')
-    expect(cartao).not.toHaveTextContent('Sem iniciativa reúne')
+    expect(cartao).toHaveTextContent('O projeto que mais recebeu horas é Projeto 00')
+    expect(cartao).not.toHaveTextContent('é Sem iniciativa')
   })
 
   it('A1: só com a linha sem projeto, não há frase de leitura', async () => {
     const cartao = await renderizar(com([semProjeto(12)]))
-    expect(cartao).not.toHaveTextContent('reúne a maior parte das horas')
+    expect(cartao).not.toHaveTextContent('que mais recebeu horas')
   })
 
   it('o selo de incompleto da linha sem projeto continua na lista de selos', async () => {
