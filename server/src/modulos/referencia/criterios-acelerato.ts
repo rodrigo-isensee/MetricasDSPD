@@ -106,6 +106,12 @@ export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
       campos_sha256: '3763d8670691f9e89c26b0b35d83ae0e81d71bdc53d191ef4ff9e9a825a63260',
     },
   },
+  {
+    referencia: '113:acelerato-so-incidente',
+    descricao: 'Todo cálculo do Acelerato conta só incidente; requisição, problema e categorias sem natureza saem. Exceção: o S7 conta todos os chamados na reclassificação. A série inteira é recalculada',
+    motivo: 'Decisão 7a do dono (pedido 113, 2026-11-23 15:02): todo cálculo do Acelerato conta só a categoria Incidente, em qualquer aba. Incidente pela regra da ADR 0031 §3 (natureza incidente). A regra mora no recorte comum da biblioteca. Exceção da decisão 15b: a reclassificação do S7 conta chamados de qualquer natureza; o ajuste de prioridade do S7 segue só com incidente.',
+    metricas: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'O17', 'EI_SUST', 'TENDENCIA_SUST'],
+  },
 ];
 
 /**

@@ -20,7 +20,7 @@ const SEM_CAMPO = taxa(0, 0)
  */
 export function calcularS8(ctx: ContextoAC, f: FiltrosSustentacao, ext?: ExtensaoAC): ResultadoS8 {
   const periodo = periodoDe(ctx, f)
-  const abertos = selecionarAC(ctx, f).filter((x) => x.c.natureza === 'incidente')
+  const abertos = selecionarAC(ctx, f)
   const meses = mesesEntre(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.hojeDia)
   const ausente = ext?.reincidenteAusente ?? {}
   let n = 0

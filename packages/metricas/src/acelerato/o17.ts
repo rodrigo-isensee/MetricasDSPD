@@ -25,8 +25,7 @@ export function calcularO17(
 ): ResultadoO17 {
   const periodo = periodoDe(ctx, f)
   const defeitos = selecionarAC(ctx, f).filter(
-    (x) =>
-      x.fechado && x.c.natureza === 'incidente' && noIntervalo(ctx, x.c.data_finalizado, periodo),
+    (x) => x.fechado && noIntervalo(ctx, x.c.data_finalizado, periodo),
   )
   const causa = (id: string) => ext?.causasRaiz[id] ?? 'Não informada'
   // K-460/K-563: incidente sem sistema (vazio ou só espaços) não vira linha por sistema; segue na base e na causa raiz
