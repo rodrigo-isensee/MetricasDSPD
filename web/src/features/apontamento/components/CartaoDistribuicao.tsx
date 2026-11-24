@@ -6,7 +6,15 @@ import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
 import { separarSemProjeto } from '../dezMaiores'
 import { fmtApontamentos, fmtHoras } from '../formatar'
-import { CARTOES, INCOMPLETO, MAIORES, RESUMO_PROJETO, SUBGRUPO_SEM_COMENTARIO } from '../textos'
+import {
+  CARTOES,
+  FRASE_TOPO,
+  INCOMPLETO,
+  MAIORES,
+  RESUMO_PROJETO,
+  SUBGRUPO_SEM_COMENTARIO,
+  TIPO_SEM_TIPO,
+} from '../textos'
 import type { LinhaDistribuicao, RespostaApontamento } from '../types'
 import { SeloHorasIncompletas, temIncompleto } from './AvisoRegistroIncompleto'
 import { CartaoApontamento } from './CartaoApontamento'
@@ -37,18 +45,32 @@ const CFG: Record<
   },
 }
 
+/** Linha de tipo sem tipo no BusinessMap: o id vem do back; a exibição renomeia (113, K-605 L3, A5). */
+const ID_SEM_TIPO = 'sem-tipo'
+const ID_SEM_COMENTARIO = 'nao-classificado'
+
 const rotuloLinha = (l: LinhaDistribuicao): string =>
-  l.foraDoEscopo ? `${l.rotulo} (Fora dos quadros coletados)` : l.rotulo
+  l.id === ID_SEM_TIPO
+    ? TIPO_SEM_TIPO.rotulo
+    : l.foraDoEscopo
+      ? `${l.rotulo} (Fora dos quadros coletados)`
+      : l.rotulo
 
 function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
   const cfg = CFG[bloco]
   const recebidas = r.distribuicao[cfg.chave]
   const [verTodos, setVerTodos] = useState(false)
   // AP-PROJETO: a linha sem projeto sai das dez vagas e das contagens e fica fixa no fim (097, K-341, decisão 3a).
+  // AP-TIPO: a linha sem tipo no BusinessMap tem o mesmo tratamento (113, K-605 L3).
   const { projetos, semProjeto } =
     bloco === 'projeto'
       ? separarSemProjeto(recebidas)
-      : { projetos: recebidas, semProjeto: undefined }
+      : bloco === 'tipo'
+        ? {
+            projetos: recebidas.filter((l) => l.id !== ID_SEM_TIPO),
+            semProjeto: recebidas.find((l) => l.id === ID_SEM_TIPO),
+          }
+        : { projetos: recebidas, semProjeto: undefined }
   // Padrão 10 maiores + Outros do componente de barras (111, G-1): até 12 projetos mostra todos; com 13 ou mais,
   // os 10 maiores e a barra Outros. A mesma ordenação vale para o gráfico, a tabela e a soma dos demais.
   const corte =
@@ -71,7 +93,7 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
     <Barras
       orientacao="horizontal"
       descricao={`${cfg.titulo} (horas apontadas)`}
-      unidade="h"
+      unidade="horas"
       formatar={(v) => fmtNumero(v, 1)}
       larguraRotulos={200}
       semLegenda
@@ -128,9 +150,19 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
           </Botao>
         </div>
       )}
-      {semProjeto && (
+      {semProjeto && bloco === 'projeto' && (
         <p className="text-sm text-texto-2" data-testid="linha-sem-projeto">
           {MAIORES.semProjeto(rotuloLinha(semProjeto), fmtHoras(semProjeto.segundos))}
+        </p>
+      )}
+      {semProjeto && bloco === 'tipo' && (
+        <p className="text-sm text-texto-2" data-testid="linha-sem-tipo">
+          {TIPO_SEM_TIPO.frase(
+            fmtHoras(semProjeto.segundos),
+            semProjeto.participacao.status === 'ok'
+              ? `${fmtNumero(semProjeto.participacao.pct, 0)}%`
+              : undefined,
+          )}
         </p>
       )}
       {comSelo.length > 0 && (
@@ -180,17 +212,18 @@ export function CartaoDistribuicao({ bloco }: { bloco: Bloco }) {
   const r = d.resposta
   const cfg = CFG[bloco]
   const linhas = r?.distribuicao[cfg.chave] ?? []
-  // A frase de leitura nunca escolhe a linha sem projeto (097, decisão 1a, A1 do review da E4.72).
+  // A frase de leitura nunca escolhe a linha sem projeto (097, decisão 1a, A1 do review da E4.72), nem Sem tipo
+  // nem Sem comentário (113, K-605 L3, A5).
   const topo = linhas
-    .filter((l) => l.id !== ID_SEM_PROJETO)
+    .filter((l) => l.id !== ID_SEM_PROJETO && l.id !== ID_SEM_TIPO && l.id !== ID_SEM_COMENTARIO)
     .reduce<LinhaDistribuicao | undefined>(
       (m, l) => (m === undefined || l.segundos > m.segundos ? l : m),
       undefined,
     )
   const leitura = topo
-    ? `${rotuloLinha(topo)} reúne a maior parte das horas apontadas: ${fmtHoras(topo.segundos)}${
+    ? `${FRASE_TOPO[bloco]} é ${rotuloLinha(topo)}: ${fmtHoras(topo.segundos)}${
         topo.participacao.status === 'ok'
-          ? ` (${fmtNumero(topo.participacao.pct, 0)}%)`
+          ? ` (${fmtNumero(topo.participacao.pct, 0)}% do total)`
           : ` em ${fmtApontamentos(topo.apontamentos)}`
       }.`
     : undefined

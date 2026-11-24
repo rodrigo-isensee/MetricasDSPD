@@ -175,7 +175,7 @@ export const CARTOES = {
   tipo: {
     pergunta: 'Em que tipos de card o tempo foi apontado?',
     comoLer:
-      'Horas apontadas por tipo de card do BusinessMap (por exemplo, tarefa, correção). Cada barra mostra a parte do total do recorte.',
+      'Horas apontadas por tipo de card do BusinessMap (por exemplo, tarefa, correção). Cada barra mostra as horas apontadas naquele tipo; a parte do total está na tabela.',
     criterio: 'Tipo de card do BusinessMap.',
   },
   subgrupo: {
@@ -352,6 +352,20 @@ export const INCOMPLETO = {
   projetosComSelo: 'Projetos com horas incompletas',
 } as const
 /** AP-PROJETO: os 10 projetos com mais horas e o "ver todos" (097, E5, CA-33 a CA-38). */
+/** Início da frase de leitura dos três cartões de horas (113, K-605 L3, A5). */
+export const FRASE_TOPO = {
+  projeto: 'O projeto que mais recebeu horas',
+  tipo: 'O tipo que mais recebeu horas',
+  subgrupo: 'O subgrupo que mais recebeu horas',
+} as const
+
+/** Linha de card sem tipo no BusinessMap: rótulo na exibição e frase do mesmo padrão da linha sem projeto. */
+export const TIPO_SEM_TIPO = {
+  rotulo: 'Sem tipo no BusinessMap',
+  frase: (horas: string, pct?: string) =>
+    `${horas}${pct ? ` (${pct})` : ''} foram apontadas em cards sem tipo no BusinessMap; não dá para dizer em que tipo foram gastas.`,
+} as const
+
 export const MAIORES = {
   mostrando: (n: number) => `Mostrando os ${LIMITE_MAIORES} projetos com mais horas, de ${n}.`,
   demais: (n: number, horas: string) => `Demais ${n} projetos: ${horas}`,
