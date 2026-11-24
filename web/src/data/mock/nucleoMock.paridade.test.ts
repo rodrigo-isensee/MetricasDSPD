@@ -150,9 +150,15 @@ describe.each(SEMENTES)('paridade do núcleo, semente %s', (semente) => {
         await nucleo.estadoColeta(d),
         await nucleo.historicoColetas(d, 1),
       )
-      expect(await nucleo.estadoColeta(d)).toStrictEqual(
-        lib.montarEstadoColeta(d, coletas[d], versoes, lib.instanteDeIso(r.base.config.hoje, cal)),
-      )
+      expect(await nucleo.estadoColeta(d)).toStrictEqual({
+        ...lib.montarEstadoColeta(
+          d,
+          coletas[d],
+          versoes,
+          lib.instanteDeIso(r.base.config.hoje, cal),
+        ),
+        foraDoRecorte: null,
+      })
       expect(await nucleo.historicoColetas(d, 1)).toStrictEqual(lib.paginarColetas(coletas[d], 1))
     }
     expect(await nucleo.dataReferencia()).toBe(r.hoje)

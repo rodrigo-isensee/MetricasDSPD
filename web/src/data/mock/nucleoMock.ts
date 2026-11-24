@@ -292,12 +292,16 @@ export class NucleoMock {
       this.carregarColetas(),
       this.criterios(),
     ])
-    return lib.montarEstadoColeta(
-      dominio,
-      coletas[dominio],
-      versoes,
-      lib.instanteDeIso(base.config.hoje, lib.CALENDARIO_PADRAO),
-    )
+    // Contrato 0.6.0: o mock não mede chamados fora do recorte (null vale nos dois domínios).
+    return {
+      ...lib.montarEstadoColeta(
+        dominio,
+        coletas[dominio],
+        versoes,
+        lib.instanteDeIso(base.config.hoje, lib.CALENDARIO_PADRAO),
+      ),
+      foraDoRecorte: null,
+    }
   }
 
   async historicoColetas(dominio: Dominio, pagina: number): Promise<PaginaColetas> {
