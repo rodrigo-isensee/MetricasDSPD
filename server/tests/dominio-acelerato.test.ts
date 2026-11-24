@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { METRICAS_SUSTENTACAO } from '@metricas-dspd/contratos';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
@@ -294,5 +295,46 @@ describe('arquivo versionado: domínios cpe_* e etapa_fluxo (pedido 099, D1 1b e
       const idx = nomes.flatMap((n, k) => (n === nome ? [k] : []));
       expect(idx[idx.length - 1]! - idx[0]!).toBe(idx.length - 1);
     }
+  });
+});
+
+describe('K-235 Lote 4: afeta declarado no arquivo do domínio (decisão 20a, 15a e 22b)', () => {
+  const comAfeta = (afeta?: unknown): string => {
+    const b = base({ equipe: [{ codigo: '10', rotulo: 'SSSC TOTVS' }] }) as { versao_criterio: Record<string, unknown> };
+    if (afeta !== undefined) b.versao_criterio.afeta = afeta;
+    return JSON.stringify(b);
+  };
+  const executar = () => criarDublePg((q) => {
+    if (q.texto.includes('RETURNING versao_id')) return [{ versao_id: '88' }];
+    return [];
+  });
+  const metricas = (d: ReturnType<typeof executar>) => d.chamadas.filter((c) => c.texto.startsWith('INSERT INTO dspd_core.ref_versao_criterio_metrica'));
+
+  it('afeta com métricas da sustentação grava uma linha por métrica, na mesma transação da versão, só em dspd_core', async () => {
+    const lido = analisarDominio(comAfeta(['S1', 'S2', 'S1']));
+    const d = executar();
+    expect(await sincronizarDominio(d.pool, S, lido, HOJE, AGORA)).toMatchObject({ inseridas: 1, versaoRegistrada: true });
+    expect(metricas(d).map((c) => c.valores)).toEqual([['88', 'S1'], ['88', 'S2']]);
+    const i = d.chamadas.findIndex((c) => c.texto.includes('RETURNING versao_id'));
+    expect(d.chamadas.slice(0, i).some((c) => c.texto === 'BEGIN')).toBe(true);
+    expect(d.chamadas.at(-1)!.texto).toBe('COMMIT');
+  });
+  it('arquivo sem afeta grava a versão sem métrica', async () => {
+    const lido = analisarDominio(comAfeta());
+    expect(lido.arquivo.versao_criterio.afeta).toEqual([]);
+    const d = executar();
+    expect(await sincronizarDominio(d.pool, S, lido, HOJE, AGORA)).toMatchObject({ versaoRegistrada: true });
+    expect(metricas(d)).toEqual([]);
+  });
+  it('afeta com id desconhecido recusa o arquivo', () => {
+    expect(() => analisarDominio(comAfeta(['X99']))).toThrow(ErroDominio);
+  });
+  it('afeta com métrica do BusinessMap recusa o arquivo (as fontes não se misturam)', () => {
+    for (const m of ['O1', 'O8', 'T10']) expect(() => analisarDominio(comAfeta([m]))).toThrow(ErroDominio);
+  });
+  it('o arquivo real é aceito e todo id do seu afeta (hoje vazio, 22b) está em METRICAS_SUSTENTACAO', () => {
+    expect(() => lerDominio()).not.toThrow();
+    expect(lerDominio().arquivo.versao_criterio.afeta).toBeInstanceOf(Array);
+    for (const m of lerDominio().arquivo.versao_criterio.afeta) expect(METRICAS_SUSTENTACAO).toContain(m);
   });
 });

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
+import { METRICA_IDS, METRICAS_SUSTENTACAO } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type PoolLike } from '../../plataforma/db/pool.js';
 
@@ -57,6 +58,9 @@ export const esquemaDominio = z
         descricao: textoSeguro(300),
         motivo: textoSeguro(500),
         referencia: textoSeguro(300),
+        // Métricas que a mudança afeta (T2.6, decisão 15a: só as cujo valor muda): vão para `ref_versao_criterio_metrica`. Omitido = nenhuma.
+        // Só métricas da sustentação: as fontes não se misturam (id de outra fonte ou desconhecido recusa a carga).
+        afeta: z.array(z.enum(METRICA_IDS).refine((m) => METRICAS_SUSTENTACAO.includes(m), 'métrica fora da sustentação')).max(40).default([]),
       })
       .strict(),
     schema: z.literal('dspd_ac'),
@@ -163,8 +167,8 @@ export const referenciaDaVersao = (sha256: string, dia: string): string => `056:
 /**
  * Lê as vigentes, planeja e grava numa transação só (tudo ou nada). Sem diferença nada é gravado (idempotente); com diferença
  * grava a vigência e registra a versão de critério (T2.6) com o hash do arquivo e a data da carga (P-E10-4), uma por hash e dia:
- * voltar a um arquivo já visto deixa versão nova, com data nova; repetir a mesma carga no mesmo dia não duplica. A versão não marca métrica:
- * quais métricas a mudança afeta é decisão de negócio e não se infere aqui.
+ * voltar a um arquivo já visto deixa versão nova, com data nova; repetir a mesma carga no mesmo dia não duplica. As métricas marcadas são as de
+ * `versao_criterio.afeta` do arquivo (decisão de negócio, escrita no PR que muda o arquivo); sem `afeta` a versão não marca métrica.
  */
 export async function sincronizarDominio(
   pool: PoolLike, S: Esquemas, lido: DominioLido, hoje: string, agora: Date,
@@ -190,9 +194,12 @@ export async function sincronizarDominio(
       const existe = await db.query(`SELECT 1 FROM ${S.core}.ref_versao_criterio WHERE dominio = 'acelerato' AND referencia = $1`, [referencia]);
       if (existe.rows.length === 0) {
         const v = lido.arquivo.versao_criterio;
-        await db.query(
+        const nova = await db.query<{ versao_id: string }>(
           `INSERT INTO ${S.core}.ref_versao_criterio (vigente_desde, dominio, descricao, motivo, referencia, registrado_em)
-           VALUES ($1, 'acelerato', $2, $3, $4, $5)`, [hoje, v.descricao, v.motivo, referencia, agora.toISOString()]);
+           VALUES ($1, 'acelerato', $2, $3, $4, $5) RETURNING versao_id`, [hoje, v.descricao, v.motivo, referencia, agora.toISOString()]);
+        for (const m of new Set(v.afeta)) {
+          await db.query(`INSERT INTO ${S.core}.ref_versao_criterio_metrica (versao_id, metrica_id) VALUES ($1, $2)`, [nova.rows[0]!.versao_id, m]);
+        }
         versaoRegistrada = true;
       }
     }
