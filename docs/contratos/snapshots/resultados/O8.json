@@ -265,6 +265,33 @@
                     "type": "number",
                     "const": 20
                   },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "mediana": {
+                        "type": "number"
+                      },
+                      "media": {
+                        "type": "number"
+                      },
+                      "p85": {
+                        "type": "number"
+                      },
+                      "acimaP85AnteriorPct": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mediana",
+                      "media",
+                      "p85",
+                      "acimaP85AnteriorPct"
+                    ],
+                    "additionalProperties": false
+                  },
                   "janela": {
                     "type": "object",
                     "properties": {

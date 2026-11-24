@@ -313,6 +313,81 @@
                     "type": "number",
                     "const": 20
                   },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "cliente": {
+                        "type": "object",
+                        "properties": {
+                          "p50": {
+                            "type": "number"
+                          },
+                          "p85": {
+                            "type": "number"
+                          },
+                          "p95": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "p50",
+                          "p85",
+                          "p95"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "equipe": {
+                        "type": "object",
+                        "properties": {
+                          "p50": {
+                            "type": "number"
+                          },
+                          "p85": {
+                            "type": "number"
+                          },
+                          "p95": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "p50",
+                          "p85",
+                          "p95"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "ciclo": {
+                        "type": "object",
+                        "properties": {
+                          "p50": {
+                            "type": "number"
+                          },
+                          "p85": {
+                            "type": "number"
+                          },
+                          "p95": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "p50",
+                          "p85",
+                          "p95"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "distanciaClienteCicloP50": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "cliente",
+                      "equipe",
+                      "ciclo",
+                      "distanciaClienteCicloP50"
+                    ],
+                    "additionalProperties": false
+                  },
                   "janela": {
                     "type": "object",
                     "properties": {
@@ -572,6 +647,164 @@
                   "minimo": {
                     "type": "number",
                     "const": 20
+                  },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "cliente": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "rotulo": {
+                              "type": "string"
+                            },
+                            "min": {
+                              "type": "number"
+                            },
+                            "max": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "contagem": {
+                              "type": "number"
+                            },
+                            "empilhado": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "classe": {
+                                    "type": "string"
+                                  },
+                                  "contagem": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "classe",
+                                  "contagem"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "rotulo",
+                            "min",
+                            "max",
+                            "contagem"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "equipe": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "rotulo": {
+                              "type": "string"
+                            },
+                            "min": {
+                              "type": "number"
+                            },
+                            "max": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "contagem": {
+                              "type": "number"
+                            },
+                            "empilhado": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "classe": {
+                                    "type": "string"
+                                  },
+                                  "contagem": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "classe",
+                                  "contagem"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "rotulo",
+                            "min",
+                            "max",
+                            "contagem"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "ciclo": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "rotulo": {
+                              "type": "string"
+                            },
+                            "min": {
+                              "type": "number"
+                            },
+                            "max": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "contagem": {
+                              "type": "number"
+                            },
+                            "empilhado": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "classe": {
+                                    "type": "string"
+                                  },
+                                  "contagem": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "classe",
+                                  "contagem"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "rotulo",
+                            "min",
+                            "max",
+                            "contagem"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "cliente",
+                      "equipe",
+                      "ciclo"
+                    ],
+                    "additionalProperties": false
                   },
                   "janela": {
                     "type": "object",

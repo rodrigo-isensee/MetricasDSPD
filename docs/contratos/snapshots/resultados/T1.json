@@ -307,6 +307,64 @@
                     "type": "number",
                     "const": 20
                   },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "blocos": {
+                        "type": "object",
+                        "properties": {
+                          "fila": {
+                            "type": "number"
+                          },
+                          "espera": {
+                            "type": "number"
+                          },
+                          "execucao": {
+                            "type": "number"
+                          },
+                          "homologacao": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "fila",
+                          "espera",
+                          "execucao",
+                          "homologacao"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "total": {
+                        "type": "object",
+                        "properties": {
+                          "p50": {
+                            "type": "number"
+                          },
+                          "p85": {
+                            "type": "number"
+                          },
+                          "p95": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "p50",
+                          "p85",
+                          "p95"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "fracaoFilaPct": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "blocos",
+                      "total",
+                      "fracaoFilaPct"
+                    ],
+                    "additionalProperties": false
+                  },
                   "janela": {
                     "type": "object",
                     "properties": {

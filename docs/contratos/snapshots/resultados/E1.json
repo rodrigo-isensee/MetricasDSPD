@@ -306,6 +306,47 @@
                     "type": "number",
                     "const": 20
                   },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "total": {
+                        "type": "object",
+                        "properties": {
+                          "p50": {
+                            "type": "number"
+                          },
+                          "p85": {
+                            "type": "number"
+                          },
+                          "p95": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "p50",
+                          "p85",
+                          "p95"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "medianaAntesDoInicio": {
+                        "type": "number"
+                      },
+                      "medianaExecucao": {
+                        "type": "number"
+                      },
+                      "fracaoAntesPct": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "total",
+                      "medianaAntesDoInicio",
+                      "medianaExecucao",
+                      "fracaoAntesPct"
+                    ],
+                    "additionalProperties": false
+                  },
                   "janela": {
                     "type": "object",
                     "properties": {

@@ -305,6 +305,90 @@
                     "type": "number",
                     "const": 20
                   },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "chegada": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "mediana": {
+                            "type": "number"
+                          },
+                          "media": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "min",
+                          "max",
+                          "mediana",
+                          "media"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "vazao": {
+                        "type": "object",
+                        "properties": {
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "mediana": {
+                            "type": "number"
+                          },
+                          "media": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "min",
+                          "max",
+                          "mediana",
+                          "media"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "razao": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "backlog": {
+                        "type": "number"
+                      },
+                      "semanasParaZerar": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "filaCresce": {
+                        "type": "boolean"
+                      },
+                      "saldo": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "chegada",
+                      "vazao",
+                      "razao",
+                      "backlog",
+                      "semanasParaZerar",
+                      "filaCresce",
+                      "saldo"
+                    ],
+                    "additionalProperties": false
+                  },
                   "janela": {
                     "type": "object",
                     "properties": {

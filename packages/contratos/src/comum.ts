@@ -1,7 +1,16 @@
 import { z } from 'zod'
 
-/** Regra de amostra mínima (briefing 4.2): abaixo disto, a estatística não é publicada. */
+/**
+ * Limite da amostra pequena (ADR 0039; briefing 4.2): abaixo disto (e a partir de `PISO_AMOSTRA`) a estatística aparece, sempre
+ * com o aviso "amostra pequena" e quantos itens entraram. De 20 em diante é `ok`, sem aviso. O nome é mantido (renomear quebra o front fixado).
+ */
 export const MINIMO_AMOSTRA = 20
+
+/**
+ * Piso absoluto da amostra pequena (decisões 4a e 11a do dono, pedido 113): a estatística aparece a partir de 1 item.
+ * Com 0 item não há estatística (sem valores não há percentil; taxa com n = 0 é divisão por zero).
+ */
+export const PISO_AMOSTRA = 1
 
 export type Dominio = 'businessmap' | 'acelerato'
 
@@ -389,8 +398,9 @@ export const percentisComMediaSchema = percentisSchema.extend({ media: z.number(
 export type PercentisComMedia = z.infer<typeof percentisComMediaSchema>
 
 /**
- * Estatística de distribuição sujeita à regra dos 20 itens (D8 da spec de UX).
- * `insuficiente` nunca carrega o valor: a interface mostra "n de 20 itens mínimos".
+ * Estatística de distribuição (D8 da spec de UX; ADR 0039). `ok` (n >= 20) carrega `valor`. `insuficiente` (n <= 19) leva `valor`
+ * OPCIONAL: presente = amostra pequena (n de `PISO_AMOSTRA` a 19), que a interface mostra sempre com o aviso e `n`; ausente =
+ * "não calculado" (abaixo do piso), e a interface mostra "amostra insuficiente" como antes. Com n >= 20 o `insuficiente` é recusado.
  */
 export function estatisticaSchema<T extends z.ZodType>(valor: T) {
   return z.discriminatedUnion('status', [
@@ -407,16 +417,39 @@ export function estatisticaSchema<T extends z.ZodType>(valor: T) {
         .int()
         .max(MINIMO_AMOSTRA - 1),
       minimo: z.literal(MINIMO_AMOSTRA),
+      valor: z.exactOptional(valor),
       janela: janelaCalculoSchema,
     }),
   ])
 }
 export type Estatistica<T> =
   | { status: 'ok'; n: number; valor: T; janela: JanelaCalculo }
-  | { status: 'insuficiente'; n: number; minimo: typeof MINIMO_AMOSTRA; janela: JanelaCalculo }
+  | {
+      status: 'insuficiente'
+      n: number
+      minimo: typeof MINIMO_AMOSTRA
+      valor?: T
+      janela: JanelaCalculo
+    }
 
 /**
- * Taxa k de n. Abaixo de 20 itens o percentual não é publicado, mas "k de n" permanece.
+ * Forma única do irmão `<campo>AmostraPequena` dos campos de corte próprio (`null` ou `0` hoje, que seguem como estão):
+ * `n` de `PISO_AMOSTRA` a 19 e o `valor` calculado. Ausente = não calculado.
+ */
+export function amostraPequenaSchema<T extends z.ZodType>(valor: T) {
+  return z.object({
+    n: z
+      .number()
+      .int()
+      .min(PISO_AMOSTRA)
+      .max(MINIMO_AMOSTRA - 1),
+    valor,
+  })
+}
+export type AmostraPequena<T> = { n: number; valor: T }
+
+/**
+ * Taxa k de n. Abaixo de 20 itens "k de n" permanece e o `pct` é opcional: presente = amostra pequena (mostrar com o aviso e `n`).
  */
 export const taxaSchema = z.discriminatedUnion('status', [
   z.object({
@@ -433,11 +466,12 @@ export const taxaSchema = z.discriminatedUnion('status', [
       .int()
       .max(MINIMO_AMOSTRA - 1),
     minimo: z.literal(MINIMO_AMOSTRA),
+    pct: z.exactOptional(z.number()),
   }),
 ])
 export type Taxa =
   | { status: 'ok'; k: number; n: number; pct: number }
-  | { status: 'insuficiente'; k: number; n: number; minimo: typeof MINIMO_AMOSTRA }
+  | { status: 'insuficiente'; k: number; n: number; minimo: typeof MINIMO_AMOSTRA; pct?: number }
 
 /** Base amostral declarada em todo resultado ("Base: 87 itens · 12 semanas"). */
 export const baseAmostralSchema = z.object({

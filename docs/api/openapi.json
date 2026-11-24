@@ -2259,6 +2259,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -2852,6 +2855,26 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -3072,6 +3095,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -4180,6 +4206,30 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          },
+                                          "media": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95",
+                                          "media"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -4918,6 +4968,26 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "valor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "min": {
+                                      "type": "number"
+                                    },
+                                    "max": {
+                                      "type": "number"
+                                    },
+                                    "mediana": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "min",
+                                    "max",
+                                    "mediana"
+                                  ],
+                                  "additionalProperties": false
                                 },
                                 "janela": {
                                   "type": "object",
@@ -6064,6 +6134,81 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "cliente": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "equipe": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "ciclo": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "distanciaClienteCicloP50": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "cliente",
+                                          "equipe",
+                                          "ciclo",
+                                          "distanciaClienteCicloP50"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -6329,6 +6474,164 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "cliente": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "rotulo": {
+                                                  "type": "string"
+                                                },
+                                                "min": {
+                                                  "type": "number"
+                                                },
+                                                "max": {
+                                                  "type": [
+                                                    "number",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "contagem": {
+                                                  "type": "number"
+                                                },
+                                                "empilhado": {
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "classe": {
+                                                        "type": "string"
+                                                      },
+                                                      "contagem": {
+                                                        "type": "number"
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "classe",
+                                                      "contagem"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                }
+                                              },
+                                              "required": [
+                                                "rotulo",
+                                                "min",
+                                                "max",
+                                                "contagem"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "equipe": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "rotulo": {
+                                                  "type": "string"
+                                                },
+                                                "min": {
+                                                  "type": "number"
+                                                },
+                                                "max": {
+                                                  "type": [
+                                                    "number",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "contagem": {
+                                                  "type": "number"
+                                                },
+                                                "empilhado": {
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "classe": {
+                                                        "type": "string"
+                                                      },
+                                                      "contagem": {
+                                                        "type": "number"
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "classe",
+                                                      "contagem"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                }
+                                              },
+                                              "required": [
+                                                "rotulo",
+                                                "min",
+                                                "max",
+                                                "contagem"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "ciclo": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "rotulo": {
+                                                  "type": "string"
+                                                },
+                                                "min": {
+                                                  "type": "number"
+                                                },
+                                                "max": {
+                                                  "type": [
+                                                    "number",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "contagem": {
+                                                  "type": "number"
+                                                },
+                                                "empilhado": {
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "classe": {
+                                                        "type": "string"
+                                                      },
+                                                      "contagem": {
+                                                        "type": "number"
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "classe",
+                                                      "contagem"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                }
+                                              },
+                                              "required": [
+                                                "rotulo",
+                                                "min",
+                                                "max",
+                                                "contagem"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "cliente",
+                                          "equipe",
+                                          "ciclo"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -7025,6 +7328,64 @@
                                         20
                                       ]
                                     },
+                                    "valor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "faixas": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "rotulo": {
+                                                "type": "string"
+                                              },
+                                              "min": {
+                                                "type": "number"
+                                              },
+                                              "max": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "contagem": {
+                                                "type": "number"
+                                              },
+                                              "empilhado": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "classe": {
+                                                      "type": "string"
+                                                    },
+                                                    "contagem": {
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "classe",
+                                                    "contagem"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "rotulo",
+                                              "min",
+                                              "max",
+                                              "contagem"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "faixas"
+                                      ],
+                                      "additionalProperties": false
+                                    },
                                     "janela": {
                                       "type": "object",
                                       "properties": {
@@ -7203,6 +7564,64 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "valor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "faixas": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "rotulo": {
+                                                "type": "string"
+                                              },
+                                              "min": {
+                                                "type": "number"
+                                              },
+                                              "max": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "contagem": {
+                                                "type": "number"
+                                              },
+                                              "empilhado": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "classe": {
+                                                      "type": "string"
+                                                    },
+                                                    "contagem": {
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "classe",
+                                                    "contagem"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "rotulo",
+                                              "min",
+                                              "max",
+                                              "contagem"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "faixas"
+                                      ],
+                                      "additionalProperties": false
                                     },
                                     "janela": {
                                       "type": "object",
@@ -7823,6 +8242,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -7940,6 +8362,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -8493,6 +8918,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -8558,6 +8986,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -8637,6 +9068,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -8702,6 +9136,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -9212,6 +9649,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -9297,6 +9737,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "number"
                                       },
                                       "janela": {
                                         "type": "object",
@@ -9408,6 +9851,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "number"
                                       },
                                       "janela": {
                                         "type": "object",
@@ -9527,6 +9973,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -9612,6 +10061,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "valor": {
+                                      "type": "number"
                                     },
                                     "janela": {
                                       "type": "object",
@@ -9723,6 +10175,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "valor": {
+                                      "type": "number"
                                     },
                                     "janela": {
                                       "type": "object",
@@ -10322,6 +10777,34 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "medianaPct": {
+                                            "type": "number"
+                                          },
+                                          "agregadaPct": {
+                                            "type": "number"
+                                          },
+                                          "horasExecucao": {
+                                            "type": "number"
+                                          },
+                                          "horasFila": {
+                                            "type": "number"
+                                          },
+                                          "horasBloqueio": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "medianaPct",
+                                          "agregadaPct",
+                                          "horasExecucao",
+                                          "horasFila",
+                                          "horasBloqueio"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -10925,6 +11408,26 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "razao": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "razao"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -11532,6 +12035,33 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "mediana": {
+                                            "type": "number"
+                                          },
+                                          "media": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "acimaP85AnteriorPct": {
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "mediana",
+                                          "media",
+                                          "p85",
+                                          "acimaP85AnteriorPct"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -12576,6 +13106,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -14513,6 +15046,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -14616,6 +15152,26 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -15646,6 +16202,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -15821,6 +16380,26 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -15948,6 +16527,26 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -16532,6 +17131,26 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -17111,6 +17730,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -17294,6 +17916,26 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "valor": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95"
+                                            ],
+                                            "additionalProperties": false
                                           },
                                           "janela": {
                                             "type": "object",
@@ -17813,6 +18455,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -17886,6 +18531,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -18078,6 +18726,26 @@
                                                 "enum": [
                                                   20
                                                 ]
+                                              },
+                                              "valor": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "p50": {
+                                                    "type": "number"
+                                                  },
+                                                  "p85": {
+                                                    "type": "number"
+                                                  },
+                                                  "p95": {
+                                                    "type": "number"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "p50",
+                                                  "p85",
+                                                  "p95"
+                                                ],
+                                                "additionalProperties": false
                                               },
                                               "janela": {
                                                 "type": "object",
@@ -18701,6 +19369,9 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "pct": {
+                                              "type": "number"
                                             }
                                           },
                                           "required": [
@@ -18795,6 +19466,18 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "valor": {
+                                              "type": "object",
+                                              "properties": {
+                                                "p85": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "p85"
+                                              ],
+                                              "additionalProperties": false
                                             },
                                             "janela": {
                                               "type": "object",
@@ -19963,6 +20646,64 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "blocos": {
+                                            "type": "object",
+                                            "properties": {
+                                              "fila": {
+                                                "type": "number"
+                                              },
+                                              "espera": {
+                                                "type": "number"
+                                              },
+                                              "execucao": {
+                                                "type": "number"
+                                              },
+                                              "homologacao": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "fila",
+                                              "espera",
+                                              "execucao",
+                                              "homologacao"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "total": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "fracaoFilaPct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "blocos",
+                                          "total",
+                                          "fracaoFilaPct"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -20551,6 +21292,9 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -21691,6 +22435,90 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "chegada": {
+                                            "type": "object",
+                                            "properties": {
+                                              "min": {
+                                                "type": "number"
+                                              },
+                                              "max": {
+                                                "type": "number"
+                                              },
+                                              "mediana": {
+                                                "type": "number"
+                                              },
+                                              "media": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "min",
+                                              "max",
+                                              "mediana",
+                                              "media"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "vazao": {
+                                            "type": "object",
+                                            "properties": {
+                                              "min": {
+                                                "type": "number"
+                                              },
+                                              "max": {
+                                                "type": "number"
+                                              },
+                                              "mediana": {
+                                                "type": "number"
+                                              },
+                                              "media": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "min",
+                                              "max",
+                                              "mediana",
+                                              "media"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "razao": {
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ]
+                                          },
+                                          "backlog": {
+                                            "type": "number"
+                                          },
+                                          "semanasParaZerar": {
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ]
+                                          },
+                                          "filaCresce": {
+                                            "type": "boolean"
+                                          },
+                                          "saldo": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "chegada",
+                                          "vazao",
+                                          "razao",
+                                          "backlog",
+                                          "semanasParaZerar",
+                                          "filaCresce",
+                                          "saldo"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -22344,6 +23172,68 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "pctFalha": {
+                                            "type": "number"
+                                          },
+                                          "origens": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "origem": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "Demanda de valor",
+                                                    "Erro em entrega anterior",
+                                                    "Configuração incorreta",
+                                                    "Falta de treinamento do usuário",
+                                                    "Informação não repassada",
+                                                    "Processo manual que deveria estar automatizado"
+                                                  ]
+                                                },
+                                                "n": {
+                                                  "type": "number"
+                                                },
+                                                "pct": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "origem",
+                                                "n",
+                                                "pct"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "origemMaior": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string",
+                                                "enum": [
+                                                  "Erro em entrega anterior",
+                                                  "Configuração incorreta",
+                                                  "Falta de treinamento do usuário",
+                                                  "Informação não repassada",
+                                                  "Processo manual que deveria estar automatizado"
+                                                ]
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "pctFalha",
+                                          "origens",
+                                          "origemMaior"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -22537,6 +23427,68 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "pctFalha": {
+                                            "type": "number"
+                                          },
+                                          "origens": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "origem": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "Demanda de valor",
+                                                    "Erro em entrega anterior",
+                                                    "Configuração incorreta",
+                                                    "Falta de treinamento do usuário",
+                                                    "Informação não repassada",
+                                                    "Processo manual que deveria estar automatizado"
+                                                  ]
+                                                },
+                                                "n": {
+                                                  "type": "number"
+                                                },
+                                                "pct": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "origem",
+                                                "n",
+                                                "pct"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "origemMaior": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string",
+                                                "enum": [
+                                                  "Erro em entrega anterior",
+                                                  "Configuração incorreta",
+                                                  "Falta de treinamento do usuário",
+                                                  "Informação não repassada",
+                                                  "Processo manual que deveria estar automatizado"
+                                                ]
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "pctFalha",
+                                          "origens",
+                                          "origemMaior"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -23233,6 +24185,26 @@
                                     20
                                   ]
                                 },
+                                "valor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "p50": {
+                                      "type": "number"
+                                    },
+                                    "p85": {
+                                      "type": "number"
+                                    },
+                                    "p95": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "p50",
+                                    "p85",
+                                    "p95"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "janela": {
                                   "type": "object",
                                   "properties": {
@@ -23398,6 +24370,64 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "valor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "faixas": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "rotulo": {
+                                            "type": "string"
+                                          },
+                                          "min": {
+                                            "type": "number"
+                                          },
+                                          "max": {
+                                            "type": [
+                                              "number",
+                                              "null"
+                                            ]
+                                          },
+                                          "contagem": {
+                                            "type": "number"
+                                          },
+                                          "empilhado": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "classe": {
+                                                  "type": "string"
+                                                },
+                                                "contagem": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "classe",
+                                                "contagem"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "rotulo",
+                                          "min",
+                                          "max",
+                                          "contagem"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "faixas"
+                                  ],
+                                  "additionalProperties": false
                                 },
                                 "janela": {
                                   "type": "object",
@@ -24510,6 +25540,51 @@
                                                 20
                                               ]
                                             },
+                                            "valor": {
+                                              "type": "object",
+                                              "properties": {
+                                                "periodos": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "p50": {
+                                                      "type": "number"
+                                                    },
+                                                    "p85": {
+                                                      "type": "number"
+                                                    },
+                                                    "p95": {
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "p50",
+                                                    "p85",
+                                                    "p95"
+                                                  ],
+                                                  "additionalProperties": false
+                                                },
+                                                "granularidade": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "dia",
+                                                    "semana"
+                                                  ]
+                                                },
+                                                "itens": {
+                                                  "type": "number"
+                                                },
+                                                "simulacoes": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "periodos",
+                                                "granularidade",
+                                                "itens",
+                                                "simulacoes"
+                                              ],
+                                              "additionalProperties": false
+                                            },
                                             "janela": {
                                               "type": "object",
                                               "properties": {
@@ -24678,6 +25753,51 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "valor": {
+                                              "type": "object",
+                                              "properties": {
+                                                "itens": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "p50": {
+                                                      "type": "number"
+                                                    },
+                                                    "p85": {
+                                                      "type": "number"
+                                                    },
+                                                    "p95": {
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "p50",
+                                                    "p85",
+                                                    "p95"
+                                                  ],
+                                                  "additionalProperties": false
+                                                },
+                                                "granularidade": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "dia",
+                                                    "semana"
+                                                  ]
+                                                },
+                                                "periodos": {
+                                                  "type": "number"
+                                                },
+                                                "simulacoes": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "itens",
+                                                "granularidade",
+                                                "periodos",
+                                                "simulacoes"
+                                              ],
+                                              "additionalProperties": false
                                             },
                                             "janela": {
                                               "type": "object",
@@ -25226,6 +26346,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -25291,6 +26414,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -25377,6 +26503,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -25442,6 +26571,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -25999,6 +27131,26 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -26148,6 +27300,26 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "valor": {
+                                      "type": "object",
+                                      "properties": {
+                                        "p50": {
+                                          "type": "number"
+                                        },
+                                        "p85": {
+                                          "type": "number"
+                                        },
+                                        "p95": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "p50",
+                                        "p85",
+                                        "p95"
+                                      ],
+                                      "additionalProperties": false
                                     },
                                     "janela": {
                                       "type": "object",
@@ -27138,6 +28310,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -27211,6 +28386,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -27704,6 +28882,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -27828,6 +29009,26 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "valor": {
+                                              "type": "object",
+                                              "properties": {
+                                                "p50": {
+                                                  "type": "number"
+                                                },
+                                                "p85": {
+                                                  "type": "number"
+                                                },
+                                                "p95": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "p50",
+                                                "p85",
+                                                "p95"
+                                              ],
+                                              "additionalProperties": false
                                             },
                                             "janela": {
                                               "type": "object",
@@ -27956,6 +29157,26 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "valor": {
+                                              "type": "object",
+                                              "properties": {
+                                                "p50": {
+                                                  "type": "number"
+                                                },
+                                                "p85": {
+                                                  "type": "number"
+                                                },
+                                                "p95": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "p50",
+                                                "p85",
+                                                "p95"
+                                              ],
+                                              "additionalProperties": false
                                             },
                                             "janela": {
                                               "type": "object",
@@ -28505,6 +29726,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -28595,6 +29819,9 @@
                                                   "enum": [
                                                     20
                                                   ]
+                                                },
+                                                "pct": {
+                                                  "type": "number"
                                                 }
                                               },
                                               "required": [
@@ -29184,6 +30411,30 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "valor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "p50": {
+                                      "type": "number"
+                                    },
+                                    "p85": {
+                                      "type": "number"
+                                    },
+                                    "p95": {
+                                      "type": "number"
+                                    },
+                                    "media": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "p50",
+                                    "p85",
+                                    "p95",
+                                    "media"
+                                  ],
+                                  "additionalProperties": false
                                 },
                                 "janela": {
                                   "type": "object",
@@ -29842,6 +31093,47 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "total": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "medianaAntesDoInicio": {
+                                            "type": "number"
+                                          },
+                                          "medianaExecucao": {
+                                            "type": "number"
+                                          },
+                                          "fracaoAntesPct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "total",
+                                          "medianaAntesDoInicio",
+                                          "medianaExecucao",
+                                          "fracaoAntesPct"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -30434,6 +31726,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -30510,6 +31805,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -32088,6 +33386,51 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "periodos": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "granularidade": {
+                                            "type": "string",
+                                            "enum": [
+                                              "dia",
+                                              "semana"
+                                            ]
+                                          },
+                                          "itens": {
+                                            "type": "number"
+                                          },
+                                          "simulacoes": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "periodos",
+                                          "granularidade",
+                                          "itens",
+                                          "simulacoes"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -32638,6 +33981,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -32736,6 +34082,22 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "valor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "p50": {
+                                      "type": "number"
+                                    },
+                                    "p85": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "p50",
+                                    "p85"
+                                  ],
+                                  "additionalProperties": false
                                 },
                                 "janela": {
                                   "type": "object",
@@ -33247,6 +34609,9 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -33331,6 +34696,9 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "pct": {
+                                              "type": "number"
                                             }
                                           },
                                           "required": [
@@ -34344,6 +35712,18 @@
                                     20
                                   ]
                                 },
+                                "valor": {
+                                  "type": "object",
+                                  "properties": {
+                                    "p85": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "p85"
+                                  ],
+                                  "additionalProperties": false
+                                },
                                 "janela": {
                                   "type": "object",
                                   "properties": {
@@ -34943,6 +36323,30 @@
                                               20
                                             ]
                                           },
+                                          "valor": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              },
+                                              "media": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95",
+                                              "media"
+                                            ],
+                                            "additionalProperties": false
+                                          },
                                           "janela": {
                                             "type": "object",
                                             "properties": {
@@ -35138,6 +36542,30 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "valor": {
+                                            "type": "object",
+                                            "properties": {
+                                              "p50": {
+                                                "type": "number"
+                                              },
+                                              "p85": {
+                                                "type": "number"
+                                              },
+                                              "p95": {
+                                                "type": "number"
+                                              },
+                                              "media": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "p50",
+                                              "p85",
+                                              "p95",
+                                              "media"
+                                            ],
+                                            "additionalProperties": false
                                           },
                                           "janela": {
                                             "type": "object",
@@ -35666,6 +37094,9 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -35749,6 +37180,9 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -36301,6 +37735,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -36819,6 +38256,26 @@
                                                   "enum": [
                                                     20
                                                   ]
+                                                },
+                                                "valor": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "p50": {
+                                                      "type": "number"
+                                                    },
+                                                    "p85": {
+                                                      "type": "number"
+                                                    },
+                                                    "p95": {
+                                                      "type": "number"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "p50",
+                                                    "p85",
+                                                    "p95"
+                                                  ],
+                                                  "additionalProperties": false
                                                 },
                                                 "janela": {
                                                   "type": "object",
@@ -37870,6 +39327,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -38340,6 +39800,9 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -38476,6 +39939,9 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -38989,6 +40455,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -39066,6 +40535,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -39586,6 +41058,26 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -39685,6 +41177,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -40201,6 +41696,26 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "p50": {
+                                            "type": "number"
+                                          },
+                                          "p85": {
+                                            "type": "number"
+                                          },
+                                          "p95": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "p50",
+                                          "p85",
+                                          "p95"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -40347,6 +41862,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -40792,6 +42310,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -40870,6 +42391,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -40950,6 +42474,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -41504,6 +43031,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [
@@ -41608,6 +43138,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -41983,6 +43516,9 @@
                                           "enum": [
                                             20
                                           ]
+                                        },
+                                        "pct": {
+                                          "type": "number"
                                         }
                                       },
                                       "required": [
@@ -42147,6 +43683,9 @@
                                                           "enum": [
                                                             20
                                                           ]
+                                                        },
+                                                        "pct": {
+                                                          "type": "number"
                                                         }
                                                       },
                                                       "required": [
@@ -42344,6 +43883,9 @@
                                                                     "enum": [
                                                                       20
                                                                     ]
+                                                                  },
+                                                                  "pct": {
+                                                                    "type": "number"
                                                                   }
                                                                 },
                                                                 "required": [
@@ -42516,6 +44058,9 @@
                                                           "enum": [
                                                             20
                                                           ]
+                                                        },
+                                                        "pct": {
+                                                          "type": "number"
                                                         }
                                                       },
                                                       "required": [
@@ -43304,6 +44849,30 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "cliente": {
+                                            "type": "number"
+                                          },
+                                          "time": {
+                                            "type": "number"
+                                          },
+                                          "indicePct": {
+                                            "type": "number"
+                                          },
+                                          "acimaDe50": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "cliente",
+                                          "time",
+                                          "indicePct",
+                                          "acimaDe50"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -44079,6 +45648,30 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "cliente": {
+                                            "type": "number"
+                                          },
+                                          "time": {
+                                            "type": "number"
+                                          },
+                                          "indicePct": {
+                                            "type": "number"
+                                          },
+                                          "acimaDe50": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "cliente",
+                                          "time",
+                                          "indicePct",
+                                          "acimaDe50"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -44856,6 +46449,30 @@
                                           20
                                         ]
                                       },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "cliente": {
+                                            "type": "number"
+                                          },
+                                          "time": {
+                                            "type": "number"
+                                          },
+                                          "indicePct": {
+                                            "type": "number"
+                                          },
+                                          "acimaDe50": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "cliente",
+                                          "time",
+                                          "indicePct",
+                                          "acimaDe50"
+                                        ],
+                                        "additionalProperties": false
+                                      },
                                       "janela": {
                                         "type": "object",
                                         "properties": {
@@ -45595,6 +47212,30 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "valor": {
+                                        "type": "object",
+                                        "properties": {
+                                          "cliente": {
+                                            "type": "number"
+                                          },
+                                          "time": {
+                                            "type": "number"
+                                          },
+                                          "indicePct": {
+                                            "type": "number"
+                                          },
+                                          "acimaDe50": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "cliente",
+                                          "time",
+                                          "indicePct",
+                                          "acimaDe50"
+                                        ],
+                                        "additionalProperties": false
                                       },
                                       "janela": {
                                         "type": "object",
@@ -46458,6 +48099,30 @@
                                                 20
                                               ]
                                             },
+                                            "valor": {
+                                              "type": "object",
+                                              "properties": {
+                                                "cliente": {
+                                                  "type": "number"
+                                                },
+                                                "time": {
+                                                  "type": "number"
+                                                },
+                                                "indicePct": {
+                                                  "type": "number"
+                                                },
+                                                "acimaDe50": {
+                                                  "type": "boolean"
+                                                }
+                                              },
+                                              "required": [
+                                                "cliente",
+                                                "time",
+                                                "indicePct",
+                                                "acimaDe50"
+                                              ],
+                                              "additionalProperties": false
+                                            },
                                             "janela": {
                                               "type": "object",
                                               "properties": {
@@ -46994,6 +48659,22 @@
                                                 20
                                               ]
                                             },
+                                            "valor": {
+                                              "type": "object",
+                                              "properties": {
+                                                "p50": {
+                                                  "type": "number"
+                                                },
+                                                "p85": {
+                                                  "type": "number"
+                                                }
+                                              },
+                                              "required": [
+                                                "p50",
+                                                "p85"
+                                              ],
+                                              "additionalProperties": false
+                                            },
                                             "janela": {
                                               "type": "object",
                                               "properties": {
@@ -47510,6 +49191,9 @@
                                                   "enum": [
                                                     20
                                                   ]
+                                                },
+                                                "pct": {
+                                                  "type": "number"
                                                 }
                                               },
                                               "required": [
@@ -47593,6 +49277,9 @@
                                                   "enum": [
                                                     20
                                                   ]
+                                                },
+                                                "pct": {
+                                                  "type": "number"
                                                 }
                                               },
                                               "required": [
@@ -48453,6 +50140,9 @@
                                   "enum": [
                                     20
                                   ]
+                                },
+                                "pct": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -48854,6 +50544,9 @@
                                       "enum": [
                                         20
                                       ]
+                                    },
+                                    "pct": {
+                                      "type": "number"
                                     }
                                   },
                                   "required": [
@@ -49037,6 +50730,9 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number"
                                       }
                                     },
                                     "required": [

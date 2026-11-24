@@ -1,6 +1,6 @@
 # Contrato da métrica EI_FL1
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL1. Público: time (back-end, front-end, QA). Revisão: 2026-11-20.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL1. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -172,6 +172,17 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.EI_FL1`); a fotografia versionada 
                   "status": {"type":"string","const":"insuficiente"},
                   "n": {"type":"integer","minimum":-9007199254740991,"maximum":19},
                   "minimo": {"type":"number","const":20},
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "cliente": {"type":"number"},
+                      "time": {"type":"number"},
+                      "indicePct": {"type":"number"},
+                      "acimaDe50": {"type":"boolean"}
+                    },
+                    "required": ["cliente","time","indicePct","acimaDe50"],
+                    "additionalProperties": false
+                  },
                   "janela": {
                     "type": "object",
                     "properties": {

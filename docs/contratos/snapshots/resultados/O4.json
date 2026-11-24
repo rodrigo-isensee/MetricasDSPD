@@ -288,6 +288,26 @@
               "type": "number",
               "const": 20
             },
+            "valor": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "mediana": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "min",
+                "max",
+                "mediana"
+              ],
+              "additionalProperties": false
+            },
             "janela": {
               "type": "object",
               "properties": {

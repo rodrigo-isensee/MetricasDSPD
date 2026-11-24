@@ -217,6 +217,9 @@
                         "minimo": {
                           "type": "number",
                           "const": 20
+                        },
+                        "pct": {
+                          "type": "number"
                         }
                       },
                       "required": [
@@ -305,6 +308,18 @@
                         "minimo": {
                           "type": "number",
                           "const": 20
+                        },
+                        "valor": {
+                          "type": "object",
+                          "properties": {
+                            "p85": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "p85"
+                          ],
+                          "additionalProperties": false
                         },
                         "janela": {
                           "type": "object",

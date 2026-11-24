@@ -199,6 +199,9 @@
                   "minimo": {
                     "type": "number",
                     "const": 20
+                  },
+                  "pct": {
+                    "type": "number"
                   }
                 },
                 "required": [
@@ -278,6 +281,9 @@
                   "minimo": {
                     "type": "number",
                     "const": 20
+                  },
+                  "valor": {
+                    "type": "number"
                   },
                   "janela": {
                     "type": "object",
@@ -383,6 +389,9 @@
                   "minimo": {
                     "type": "number",
                     "const": 20
+                  },
+                  "valor": {
+                    "type": "number"
                   },
                   "janela": {
                     "type": "object",
@@ -496,6 +505,9 @@
                 "minimo": {
                   "type": "number",
                   "const": 20
+                },
+                "pct": {
+                  "type": "number"
                 }
               },
               "required": [
@@ -575,6 +587,9 @@
                 "minimo": {
                   "type": "number",
                   "const": 20
+                },
+                "valor": {
+                  "type": "number"
                 },
                 "janela": {
                   "type": "object",
@@ -680,6 +695,9 @@
                 "minimo": {
                   "type": "number",
                   "const": 20
+                },
+                "valor": {
+                  "type": "number"
                 },
                 "janela": {
                   "type": "object",

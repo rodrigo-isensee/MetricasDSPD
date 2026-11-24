@@ -264,6 +264,68 @@
                     "type": "number",
                     "const": 20
                   },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "pctFalha": {
+                        "type": "number"
+                      },
+                      "origens": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "origem": {
+                              "type": "string",
+                              "enum": [
+                                "Demanda de valor",
+                                "Erro em entrega anterior",
+                                "Configuração incorreta",
+                                "Falta de treinamento do usuário",
+                                "Informação não repassada",
+                                "Processo manual que deveria estar automatizado"
+                              ]
+                            },
+                            "n": {
+                              "type": "number"
+                            },
+                            "pct": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "origem",
+                            "n",
+                            "pct"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "origemMaior": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "Erro em entrega anterior",
+                              "Configuração incorreta",
+                              "Falta de treinamento do usuário",
+                              "Informação não repassada",
+                              "Processo manual que deveria estar automatizado"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "pctFalha",
+                      "origens",
+                      "origemMaior"
+                    ],
+                    "additionalProperties": false
+                  },
                   "janela": {
                     "type": "object",
                     "properties": {
@@ -451,6 +513,68 @@
                   "minimo": {
                     "type": "number",
                     "const": 20
+                  },
+                  "valor": {
+                    "type": "object",
+                    "properties": {
+                      "pctFalha": {
+                        "type": "number"
+                      },
+                      "origens": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "origem": {
+                              "type": "string",
+                              "enum": [
+                                "Demanda de valor",
+                                "Erro em entrega anterior",
+                                "Configuração incorreta",
+                                "Falta de treinamento do usuário",
+                                "Informação não repassada",
+                                "Processo manual que deveria estar automatizado"
+                              ]
+                            },
+                            "n": {
+                              "type": "number"
+                            },
+                            "pct": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "origem",
+                            "n",
+                            "pct"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "origemMaior": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "Erro em entrega anterior",
+                              "Configuração incorreta",
+                              "Falta de treinamento do usuário",
+                              "Informação não repassada",
+                              "Processo manual que deveria estar automatizado"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "pctFalha",
+                      "origens",
+                      "origemMaior"
+                    ],
+                    "additionalProperties": false
                   },
                   "janela": {
                     "type": "object",

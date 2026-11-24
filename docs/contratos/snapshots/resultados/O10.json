@@ -271,6 +271,64 @@
                   "type": "number",
                   "const": 20
                 },
+                "valor": {
+                  "type": "object",
+                  "properties": {
+                    "faixas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rotulo": {
+                            "type": "string"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "contagem": {
+                            "type": "number"
+                          },
+                          "empilhado": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "classe": {
+                                  "type": "string"
+                                },
+                                "contagem": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "classe",
+                                "contagem"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "rotulo",
+                          "min",
+                          "max",
+                          "contagem"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "faixas"
+                  ],
+                  "additionalProperties": false
+                },
                 "janela": {
                   "type": "object",
                   "properties": {
@@ -443,6 +501,64 @@
                 "minimo": {
                   "type": "number",
                   "const": 20
+                },
+                "valor": {
+                  "type": "object",
+                  "properties": {
+                    "faixas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rotulo": {
+                            "type": "string"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "max": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "contagem": {
+                            "type": "number"
+                          },
+                          "empilhado": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "classe": {
+                                  "type": "string"
+                                },
+                                "contagem": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "classe",
+                                "contagem"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "rotulo",
+                          "min",
+                          "max",
+                          "contagem"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "faixas"
+                  ],
+                  "additionalProperties": false
                 },
                 "janela": {
                   "type": "object",

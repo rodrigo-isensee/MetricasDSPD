@@ -40,7 +40,7 @@ export const paradosSchema = fechado({
 
 /**
  * Participação da causa no total de dias úteis bloqueados (O19-pct = B, 2026-10-16). O percentual é sobre os DIAS úteis;
- * o mínimo de 20 vale sobre o número de BLOQUEIOS da causa (abaixo, só `diasUteis` de `totalDiasUteis`, sem `pct`).
+ * o mínimo de 20 vale sobre o número de BLOQUEIOS da causa (abaixo, `diasUteis` de `totalDiasUteis` e `pct` opcional: presente = amostra pequena, com o aviso e o número de bloqueios; ADR 0039).
  */
 export const pctDiasUteisSchema = z.discriminatedUnion('status', [
   z.object({
@@ -59,6 +59,7 @@ export const pctDiasUteisSchema = z.discriminatedUnion('status', [
     diasUteis: z.number(),
     totalDiasUteis: z.number(),
     minimo: z.literal(MINIMO_AMOSTRA),
+    pct: z.exactOptional(z.number()),
   }),
 ])
 export type PctDiasUteis = z.infer<typeof pctDiasUteisSchema>

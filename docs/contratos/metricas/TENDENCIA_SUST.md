@@ -1,6 +1,6 @@
 # Contrato da métrica TENDENCIA_SUST
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-18.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica TENDENCIA_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -147,7 +147,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.TENDENCIA_SUST`); a fotografia ver
                             "status": {"type":"string","const":"insuficiente"},
                             "k": {"type":"number"},
                             "n": {"type":"integer","minimum":-9007199254740991,"maximum":19},
-                            "minimo": {"type":"number","const":20}
+                            "minimo": {"type":"number","const":20},
+                            "pct": {"type":"number"}
                           },
                           "required": ["status","k","n","minimo"],
                           "additionalProperties": false
@@ -181,7 +182,8 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.TENDENCIA_SUST`); a fotografia ver
                             "status": {"type":"string","const":"insuficiente"},
                             "k": {"type":"number"},
                             "n": {"type":"integer","minimum":-9007199254740991,"maximum":19},
-                            "minimo": {"type":"number","const":20}
+                            "minimo": {"type":"number","const":20},
+                            "pct": {"type":"number"}
                           },
                           "required": ["status","k","n","minimo"],
                           "additionalProperties": false
