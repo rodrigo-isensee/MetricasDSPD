@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { FASES_DETECCAO, METRICA_IDS, MOTIVOS_BLOQUEIO, SEVERIDADES, TAMANHOS_REGUA, type FaseDeteccao, type MotivoBloqueio } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type PoolLike } from '../../plataforma/db/pool.js';
-import { CAMPO_SETOR_QUADRO, CODIGO_QUADRO, ErroDominio, planejarDominio, ROTULOS_SETOR, setorFechado, textoSeguro, type LinhaVigente } from '../referencia/index.js';
+import { CAMPO_SETOR_CENTRO_CUSTO, CAMPO_SETOR_QUADRO, CENTRO_CUSTO, CODIGO_QUADRO, ErroDominio, planejarDominio, ROTULOS_SETOR, setorFechado, textoSeguro, type LinhaVigente } from '../referencia/index.js';
 import { CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, VALOR_DESCONHECIDO } from './allow-list.js';
 import type { ReguaTamanho } from './normalizador.js';
 
@@ -84,7 +84,8 @@ const valorTamanhoRegua = z.object({ codigo: z.string().regex(CODIGO_TAMANHO_REG
 
 // L10a do 097 (E7) e P-110-50 (K-342): quadro (codigo, só dígitos) -> setor (rotulo, um dos 6 da lista fechada, sem sobrenome). Par fora da lista recusa a carga.
 const valorSetor = z
-  .object({ codigo: z.string().regex(CODIGO_QUADRO), rotulo: z.enum(ROTULOS_SETOR) })
+  // K-600 L3: `centro_custo` opcional (só dígitos): código organizacional, nunca de pessoa. Quadro só com terceiros (31 e 79) fica sem ele.
+  .object({ codigo: z.string().regex(CODIGO_QUADRO), rotulo: z.enum(ROTULOS_SETOR), centro_custo: z.string().regex(CENTRO_CUSTO).optional() })
   .strict()
   .refine((v) => setorFechado(v.codigo, v.rotulo), 'setor fora da lista fechada');
 
@@ -138,6 +139,13 @@ export const criarEsquemaDominioBm = (tipos: readonly string[] = TIPOS_SELECAO_U
       if (nomes.has(v.rotulo)) ctx.addIssue({ code: 'custom', path: ['setores', i, 'rotulo'], message: 'rótulo repetido' });
       quadros.add(q);
       nomes.add(v.rotulo);
+    }
+    const centros = new Set<string>();
+    for (const [i, v] of d.setores.entries()) {
+      if (v.centro_custo === undefined) continue;
+      const c = String(Number(v.centro_custo));
+      if (centros.has(c)) ctx.addIssue({ code: 'custom', path: ['setores', i, 'centro_custo'], message: 'centro de custo repetido' });
+      centros.add(c);
     }
     const ids = new Set<string>();
     const colunas = new Set<string>();
@@ -215,7 +223,9 @@ export function listasDoArquivo(a: ArquivoDominioBm): Record<string, { codigo: s
     listas[`${PREFIXO_VALOR_ID}${c.coluna}`] = c.valores.flatMap((v) => (v.value_id === undefined ? [] : [{ codigo: String(Number(v.value_id)), rotulo: v.codigo }]));
   }
   listas[CAMPO_MOTIVO_BLOQUEIO] = a.motivo_bloqueio;
-  listas[CAMPO_SETOR_QUADRO] = a.setores;
+  listas[CAMPO_SETOR_QUADRO] = a.setores.map((v) => ({ codigo: v.codigo, rotulo: v.rotulo }));
+  // K-600 L3: centro de custo normalizado, sem zeros à esquerda (codigo) -> nome do setor (rotulo); sempre presente, mesmo vazio, para fechar o que saiu.
+  listas[CAMPO_SETOR_CENTRO_CUSTO] = a.setores.flatMap((v) => (v.centro_custo === undefined ? [] : [{ codigo: String(Number(v.centro_custo)), rotulo: v.rotulo }]));
   listas[CAMPO_PRIORIDADE_SEVERIDADE] = a.prioridade_severidade;
   listas[CAMPO_FASE_DETECCAO_COLUNA] = a.fase_deteccao_coluna;
   listas[CAMPO_TAMANHO_REGUA] = a.tamanho_regua;

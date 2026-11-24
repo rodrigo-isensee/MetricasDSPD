@@ -47,7 +47,7 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
   const versoes = async (c: pg.PoolClient, sha: string): Promise<number> =>
     Number((await c.query(`SELECT count(*) AS n FROM ${S.core}.ref_versao_criterio WHERE dominio = 'businessmap' AND referencia LIKE $1`, [`069:ref-bm-campos:${sha}:%`])).rows[0].n);
 
-  it('o arquivo real (campos 48 Causa Raiz com 12 opções, 49 Origem da Demanda com 6 e 51 Responsabilidade do Atraso com 3, com as listas valor_id_*, mapa priority -> severidade) grava as linhas do arquivo (os 3 campos, suas opções e os value_id, 6 setores, 4 de prioridade, as colunas da fase de detecção, as 63 linhas da régua de tamanho e os 11 motivos de bloqueio), registra a versão de critério com as métricas afetadas O8, O14, O17, BLOQUEADOS, O2, O19, T10 e T12 (E7.102, E7.203, E7.184 e E7.214 chegam juntas) e repetir não grava mais nada', async () => {
+  it('o arquivo real (campos 48 Causa Raiz com 12 opções, 49 Origem da Demanda com 6 e 51 Responsabilidade do Atraso com 3, com as listas valor_id_*, mapa priority -> severidade) grava as linhas do arquivo (os 3 campos, suas opções e os value_id, 6 setores, 4 de prioridade, as colunas da fase de detecção, as 4 linhas de centro de custo, as 63 linhas da régua de tamanho e os 11 motivos de bloqueio), registra a versão de critério do K-600 L3 sem métrica afetada (afeta vazio, sem marca T2.6) e repetir não grava mais nada', async () => {
     await comoRef(async (pool, c) => {
       const real = lerDominioBm();
       const a = real.arquivo;
@@ -65,9 +65,11 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       // cada campo grava 1 linha de campo_customizado, uma por opção e uma por value_id (valor_id_<coluna>)
       const doCampo = a.campos.length + a.campos.reduce((n, c) => n + 2 * c.valores.length, 0);
       expect(doCampo).toBe(45);
-      const esperadas = doCampo + a.setores.length + a.prioridade_severidade.length + a.fase_deteccao_coluna.length + a.motivo_bloqueio.length + a.tamanho_regua.length;
+      const comCentroCusto = a.setores.filter((v) => v.centro_custo !== undefined).length;
+      expect(comCentroCusto).toBe(4);
+      const esperadas = doCampo + a.setores.length + comCentroCusto + a.prioridade_severidade.length + a.fase_deteccao_coluna.length + a.motivo_bloqueio.length + a.tamanho_regua.length;
       expect(await sincronizarDominioBm(pool, S, real, D1, AGORA)).toMatchObject({ campos: 3, inseridas: esperadas, fechadas: 0, versaoRegistrada: true });
-      expect(esperadas).toBe(476);
+      expect(esperadas).toBe(480);
       expect((await linhas(c, 'campo_customizado')).map((l) => [l.codigo, l.rotulo])).toEqual([['48', 'causa_raiz'], ['49', 'origem_demanda'], ['51', 'responsabilidade_atraso']]);
       for (const campo of a.campos) {
         expect((await linhas(c, campo.coluna)).map((l) => l.codigo).sort()).toEqual(campo.valores.map((v) => v.codigo).sort());
@@ -95,11 +97,13 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
         ['1', 'Crítica', null], ['2', 'Alta', null], ['3', 'Média', null], ['4', 'Baixa', null]]);
       expect((await linhas(c, 'setor_quadro')).map((l) => [l.codigo, l.rotulo])).toEqual([
         ['23', 'Sistemas Corporativos'], ['24', 'Escritório de Processos e Projetos'], ['25', 'Sistemas de Vendas e Operações'], ['27', 'Plataformas'], ['31', 'Ciência de Dados'], ['79', 'Marketing e Vendas']]);
+      expect((await linhas(c, 'setor_centro_custo')).map((l) => [l.codigo, l.rotulo])).toEqual([
+        ['65302', 'Escritório de Processos e Projetos'], ['65304', 'Sistemas de Vendas e Operações'], ['65305', 'Sistemas Corporativos'], ['65308', 'Plataformas']]);
       expect(await versoes(c, real.sha256)).toBe(1);
       const metricas = (await c.query(
         `SELECT m.metrica_id FROM ${S.core}.ref_versao_criterio v JOIN ${S.core}.ref_versao_criterio_metrica m USING (versao_id) WHERE v.referencia = $1`,
         [referenciaDaVersaoBm(real.sha256, D1)])).rows.map((r) => r.metrica_id);
-      expect(metricas.sort()).toEqual(['BLOQUEADOS', 'O14', 'O17', 'O19', 'O2', 'O8', 'T10', 'T12']);
+      expect(metricas).toEqual([]);
       expect(await sincronizarDominioBm(pool, S, real, D2, AGORA)).toMatchObject({ inseridas: 0, fechadas: 0, versaoRegistrada: false });
       expect(await versoes(c, real.sha256)).toBe(1);
     });

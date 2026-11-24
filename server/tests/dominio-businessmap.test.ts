@@ -61,7 +61,9 @@ describe('bm:ref-sync: o arquivo versionado', () => {
     expect(listas['valor_id_causa_raiz']).toHaveLength(12);
     expect(listas['valor_id_origem_demanda']![0]).toEqual({ codigo: '126', rotulo: 'Erro em entrega anterior' });
     expect(listas['origem_demanda']![0]).toEqual({ codigo: 'Erro em entrega anterior', rotulo: '1. Erro em entrega anterior' });
-    expect(lido.arquivo.versao_criterio.afeta).toEqual(['O8', 'O14', 'O17', 'BLOQUEADOS', 'O2', 'O19', 'T10', 'T12']);
+    // K-600 L3: o arquivo traz a versão própria do centro de custo, sem métrica marcada (T2.6 falsa seria pior que nenhuma)
+    expect(lido.arquivo.versao_criterio.afeta).toEqual([]);
+    expect(lido.arquivo.versao_criterio.descricao).toContain('113:centro-de-custo-do-setor');
   });
 
   it('E7.214: o campo 51 (Responsabilidade do Atraso) traz as 3 opções do catálogo pelo value_id, com o código do contrato; o campo 42 (pessoa) não entra', () => {
@@ -92,16 +94,12 @@ describe('bm:ref-sync: o arquivo versionado', () => {
     expect(lido.arquivo.campos[0]!.valores.map((v) => v.rotulo)).toEqual(ROTULOS);
     expect(new Set(lido.arquivo.campos[0]!.valores.map((v) => v.codigo)).size).toBe(12);
     expect(listasDoArquivo(lido.arquivo)['campo_customizado']).toEqual([{ codigo: '48', rotulo: 'causa_raiz' }, { codigo: '49', rotulo: 'origem_demanda' }, { codigo: '51', rotulo: 'responsabilidade_atraso' }]);
-    expect(lido.arquivo.versao_criterio.descricao).toContain('2026-11-16');
     // C8a: escrito AQUI, não importado do código (B-1 da ADR 0020); fato da OpenAPI v2 do BusinessMap, escala decrescente
     expect(lido.arquivo.prioridade_severidade).toEqual([
       { codigo: '1', rotulo: 'Crítica' }, { codigo: '2', rotulo: 'Alta' }, { codigo: '3', rotulo: 'Média' }, { codigo: '4', rotulo: 'Baixa' },
     ]);
     // 105 (E7.102, E7.203 e E7.184): uma versão de critério marca a régua de tamanho (O8), os campos 48 e 49 pelo value_id (O14, O17)
     // e os 11 motivos de bloqueio do BusinessMap (BLOQUEADOS, O2, O19, T10, T12)
-    expect(lido.arquivo.versao_criterio.afeta).toEqual(['O8', 'O14', 'O17', 'BLOQUEADOS', 'O2', 'O19', 'T10', 'T12']);
-    expect(lido.arquivo.versao_criterio.descricao).toContain('105:tamanho-pela-regua-do-time');
-    expect(lido.arquivo.versao_criterio.descricao).toContain('motivos de bloqueio');
     expect(lido.arquivo.motivo_bloqueio.map((m) => m.codigo)).toEqual(['1', '2', '3', '6', '7', '9', '10', '11', '12', '13', '14']);
     expect(lido.sha256).toBe(createHash('sha256').update(readFileSync(ARQUIVO_DOMINIO_BM, 'utf8')).digest('hex'));
     expect(TIPOS_SELECAO_UNICA).toEqual(['dropdown']);
@@ -128,11 +126,12 @@ describe('bm:ref-sync: o arquivo versionado', () => {
       valor_id_sistema: [],
       motivo_bloqueio: [],
       setor_quadro: [],
+      setor_centro_custo: [],
       prioridade_severidade: [],
       fase_deteccao_coluna: [],
       tamanho_regua: [],
     });
-    expect(listasDoArquivo(aceita([]).arquivo)).toEqual({ campo_customizado: [], motivo_bloqueio: [], setor_quadro: [], prioridade_severidade: [], fase_deteccao_coluna: [], tamanho_regua: [] });
+    expect(listasDoArquivo(aceita([]).arquivo)).toEqual({ campo_customizado: [], motivo_bloqueio: [], setor_quadro: [], setor_centro_custo: [], prioridade_severidade: [], fase_deteccao_coluna: [], tamanho_regua: [] });
   });
 
   it.each(PROIBIDOS)('CA-069-1: o field %s no arquivo recusa a carga inteira, sem valor na mensagem', (id) => {
@@ -271,7 +270,7 @@ describe('sincronizarDominioBm (dublê de PostgreSQL)', () => {
     expect(sql.join('\n')).not.toMatch(/dspd_ac|DELETE|TRUNCATE/);
     const versao = d.chamadas.find((c) => c.texto.includes('INSERT INTO dspd_core.ref_versao_criterio'))!;
     expect(versao.valores).toEqual([HOJE, 'Teste do bm:ref-sync', 'Teste', `069:ref-bm-campos:${lido.sha256}:${HOJE}`, AGORA.toISOString()]);
-    expect(d.chamadas.find((c) => c.texto.includes('campo = ANY'))!.valores).toEqual([['campo_customizado', 'area_solicitante', 'valor_id_area_solicitante', 'motivo_bloqueio', 'setor_quadro', 'prioridade_severidade', 'fase_deteccao_coluna', 'tamanho_regua']]);
+    expect(d.chamadas.find((c) => c.texto.includes('campo = ANY'))!.valores).toEqual([['campo_customizado', 'area_solicitante', 'valor_id_area_solicitante', 'motivo_bloqueio', 'setor_quadro', 'setor_centro_custo', 'prioridade_severidade', 'fase_deteccao_coluna', 'tamanho_regua']]);
   });
 
   it('já vigente e igual: nada é gravado e nenhuma versão é registrada; versão já existente não duplica', async () => {
@@ -352,10 +351,10 @@ describe('bm:ref-sync: lista setores (097 L10a)', () => {
 
   it('o arquivo versionado traz os 6 quadros que o dono nomeou (o 35 fica fora até a P-097-10)', () => {
     expect(lerDominioBm().arquivo.setores).toEqual([
-      { codigo: '23', rotulo: 'Sistemas Corporativos' },
-      { codigo: '24', rotulo: 'Escritório de Processos e Projetos' },
-      { codigo: '25', rotulo: 'Sistemas de Vendas e Operações' },
-      { codigo: '27', rotulo: 'Plataformas' },
+      { codigo: '23', rotulo: 'Sistemas Corporativos', centro_custo: '65305' },
+      { codigo: '24', rotulo: 'Escritório de Processos e Projetos', centro_custo: '65302' },
+      { codigo: '25', rotulo: 'Sistemas de Vendas e Operações', centro_custo: '65304' },
+      { codigo: '27', rotulo: 'Plataformas', centro_custo: '65308' },
       { codigo: '31', rotulo: 'Ciência de Dados' },
       { codigo: '79', rotulo: 'Marketing e Vendas' },
     ]);
@@ -420,6 +419,44 @@ describe('bm:ref-sync: lista setores (097 L10a)', () => {
     ['quadro da lista com rótulo novo', [{ codigo: '27', rotulo: 'Plataformas Digitais' }]],
   ])('recusa setor fora da lista fechada: %s', (_n, setores) => {
     expect(recusa(comSetores(setores))).toContain('inválido');
+  });
+});
+
+// K-600 L3 (decisão 16a): centro de custo no setor. Código organizacional; quadros 31 e 79 (só terceiros) ficam sem centro.
+describe('bm:ref-sync: centro de custo do setor (K-600 L3)', () => {
+  const comSetores = (setores: unknown[]): string => arquivo([], { setores });
+
+  it('o arquivo versionado liga 65305 -> 23, 65302 -> 24, 65304 -> 25, 65308 -> 27 e deixa 31 e 79 sem centro', () => {
+    const lido = lerDominioBm().arquivo;
+    expect(listasDoArquivo(lido).setor_centro_custo).toEqual([
+      { codigo: '65305', rotulo: 'Sistemas Corporativos' },
+      { codigo: '65302', rotulo: 'Escritório de Processos e Projetos' },
+      { codigo: '65304', rotulo: 'Sistemas de Vendas e Operações' },
+      { codigo: '65308', rotulo: 'Plataformas' },
+    ]);
+    expect(lido.setores.filter((v) => ['31', '79'].includes(v.codigo)).every((v) => v.centro_custo === undefined)).toBe(true);
+  });
+
+  it('grava o centro normalizado, sem zeros à esquerda (065308 vira 65308)', () => {
+    const l = listasDoArquivo(analisarDominioBm(comSetores([{ codigo: '27', rotulo: 'Plataformas', centro_custo: '065308' }])).arquivo);
+    expect(l.setor_centro_custo).toEqual([{ codigo: '65308', rotulo: 'Plataformas' }]);
+  });
+
+  it('setor_quadro continua só com codigo e rotulo (o centro não vaza para a lista do quadro)', () => {
+    const l = listasDoArquivo(analisarDominioBm(comSetores([{ codigo: '27', rotulo: 'Plataformas', centro_custo: '65308' }])).arquivo);
+    expect(l.setor_quadro).toEqual([{ codigo: '27', rotulo: 'Plataformas' }]);
+    expect(l.setor_centro_custo).toEqual([{ codigo: '65308', rotulo: 'Plataformas' }]);
+  });
+
+  it.each([
+    ['centro não numérico', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: 'abc' }]],
+    ['centro com sinal', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '-1' }]],
+    ['centro vazio', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '' }]],
+    ['centro com mais de 10 dígitos', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '12345678901' }]],
+    ['centro repetido em dois setores', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '65308' }, { codigo: '23', rotulo: 'Sistemas Corporativos', centro_custo: '065308' }]],
+  ])('recusa a carga: %s, sem o valor na mensagem', (_n, setores) => {
+    const msg = recusa(comSetores(setores));
+    expect(msg).not.toMatch(/65308|abc|12345678901/);
   });
 });
 
