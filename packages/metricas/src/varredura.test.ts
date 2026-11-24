@@ -70,29 +70,29 @@ describe.each(CENARIOS)('varredura de filtros (%s)', (_nome, ctx) => {
   const equipes = [...new Set(ctx.bm.idx.marcos.map((m) => m.slugEquipe))].sort()
   const sistemas = [...new Set(ctx.bm.idx.marcos.map((m) => m.slugSistema))].sort()
 
-  // Uma execução por métrica (it.each): a varredura inteira numa só passava de 15 s com a máquina carregada;
-  // cada métrica isolada leva uma fração disso e uma falha aponta a métrica.
+  // Um caso por métrica e por período (it.each): a métrica inteira numa só chegava a 35 s com a máquina
+  // carregada (T6: 13 s quieta). Cada caso leva uma fração, mantém os mesmos 5 recortes e o mesmo oráculo
+  // (contrato + determinismo), e uma falha aponta métrica e período. Nenhuma combinação foi retirada.
   const idsB = METRICA_IDS.filter((id) => fonteDaMetrica(id) === 'businessmap' && !ehTendencia(id))
-  it.each(idsB)(
-    'fluxo: todo resultado respeita o contrato em qualquer combinação de filtros (%s)',
-    (id) => {
-      for (const periodo of PERIODOS) {
-        const todos = { equipe: [], tipo: [], sistema: [], periodo }
-        const recortes = [
-          todos,
-          { ...todos, equipe: equipes.slice(0, 1) },
-          { ...todos, equipe: equipes.slice(0, 3), sistema: sistemas.slice(0, 2) },
-          { ...todos, tipo: [TIPOS_FILTRO[0]] },
-          { ...todos, tipo: [TIPOS_FILTRO[1], TIPOS_FILTRO[3]], sistema: sistemas.slice(2, 3) },
-        ]
-        for (const f of recortes) {
-          const r = calc(id, f, ctx)
-          valida(id, r)
-          expect(calc(id, f, ctx)).toEqual(r)
-        }
+  const casosB = idsB.flatMap((id) => PERIODOS.map((periodo) => [id, periodo] as const))
+  it.each(casosB)(
+    'fluxo: todo resultado respeita o contrato em qualquer combinação de filtros (%s, %j)',
+    (id, periodo) => {
+      const todos = { equipe: [], tipo: [], sistema: [], periodo }
+      const recortes = [
+        todos,
+        { ...todos, equipe: equipes.slice(0, 1) },
+        { ...todos, equipe: equipes.slice(0, 3), sistema: sistemas.slice(0, 2) },
+        { ...todos, tipo: [TIPOS_FILTRO[0]] },
+        { ...todos, tipo: [TIPOS_FILTRO[1], TIPOS_FILTRO[3]], sistema: sistemas.slice(2, 3) },
+      ]
+      for (const f of recortes) {
+        const r = calc(id, f, ctx)
+        valida(id, r)
+        expect(calc(id, f, ctx)).toEqual(r)
       }
     },
-    // Folga explícita: cada id tem o próprio tempo, e a suíte do mock disputa CPU no `pnpm -r`.
+    // Folga explícita: a suíte do mock disputa CPU no `pnpm -r`.
     30_000,
   )
 
