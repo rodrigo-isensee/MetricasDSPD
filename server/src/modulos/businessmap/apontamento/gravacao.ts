@@ -18,16 +18,18 @@ const SQL_VALORES = COLUNAS_REGISTRO.map(V).join(', ');
 /**
  * Cards do escopo da aba (Q-A1): os de `dim_card` (todos os estados), menos os de workflow "fora de todo cálculo" (H-7, pela
  * referência vigente), com o `type_id` da última versão do card na staging (só em memória: entra na classificação). Ordem estável.
+ * K-599 L3: o SQL do escopo é a constante `sqlEscopoDoWorklog`, usada também por `bm:apontamento-tipo-passado` (a regra não se duplica).
  */
-export async function escopoDoWorklog(db: Consultavel, S: Esquemas): Promise<CardDoEscopo[]> {
-  const r = await db.query<CardDoEscopo>(
-    `SELECT c.card_id, s.type_id FROM ${S.bm}.dim_card c
+export const sqlEscopoDoWorklog = (S: Esquemas): string =>
+  `SELECT c.card_id, s.type_id FROM ${S.bm}.dim_card c
      LEFT JOIN LATERAL (SELECT payload ->> 'type_id' AS type_id, payload ->> 'workflow_id' AS workflow_id
                           FROM ${S.bm}.stg_card WHERE id_origem = c.card_id ORDER BY stg_sk DESC LIMIT 1) s ON true
      WHERE c.card_id ~ '^[1-9][0-9]{0,11}$'
        AND NOT EXISTS (SELECT 1 FROM ${S.bm}.ref_time_workflow w
-                        WHERE w.workflow_id = s.workflow_id AND w.vigente_ate IS NULL AND w.motivo_fora = 'fora_de_todo_calculo')
-     ORDER BY length(c.card_id), c.card_id`);
+                        WHERE w.workflow_id = s.workflow_id AND w.vigente_ate IS NULL AND w.motivo_fora = 'fora_de_todo_calculo')`;
+
+export async function escopoDoWorklog(db: Consultavel, S: Esquemas): Promise<CardDoEscopo[]> {
+  const r = await db.query<CardDoEscopo>(`${sqlEscopoDoWorklog(S)} ORDER BY length(c.card_id), c.card_id`);
   return r.rows;
 }
 

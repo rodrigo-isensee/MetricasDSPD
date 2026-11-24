@@ -146,7 +146,7 @@ d('059: papel dspd_api_apontamento e rota da aba no PostgreSQL', () => {
       `SELECT codigo, rotulo, incluido_por_versao_id FROM ${S.bm}.ref_apontamento_subgrupo LIMIT 1`,
       `SELECT incluido_por_versao_id FROM ${S.bm}.ref_apontamento_termo LIMIT 1`,
       `SELECT incluido_por_versao_id FROM ${S.bm}.ref_apontamento_regra_tipo LIMIT 1`,
-      `SELECT coleta_id, tarefa, status, iniciado_em, finalizado_em FROM ${S.bm}.ctl_coleta LIMIT 1`,
+      `SELECT coleta_id, tarefa, status, iniciado_em, finalizado_em, parametros FROM ${S.bm}.ctl_coleta LIMIT 1`,
       `SELECT calendario_id, offset_minutos FROM ${S.core}.ref_calendario LIMIT 1`,
       `SELECT dominio, classe, calendario_id, vigente_ate FROM ${S.core}.ref_calendario_aplicacao LIMIT 1`,
       `SELECT calendario_id, data, incluido_por_versao_id FROM ${S.core}.ref_feriado LIMIT 1`,
