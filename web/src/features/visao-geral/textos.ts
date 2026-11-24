@@ -124,12 +124,14 @@ export interface ResumoEI {
 export function resumirEspera(segmentos: readonly SegmentoEI[]): ResumoEI {
   let escolhido: ResumoEI['escolhido'] = null
   let maior: ResumoEI['maiorInsuficiente'] = null
+  // Segmento único (FL3, "Todos os projetos"): não há o que nomear nem aba no cartão de destino (K-469); o resumo só cita segmento quando há mais de um.
+  const nomear = segmentos.length > 1
   for (const s of segmentos) {
     const e = s.estatistica
     if (e.status === 'ok') {
       if (!escolhido || e.valor.indicePct > escolhido.est.valor.indicePct)
-        escolhido = { rotulo: s.rotulo, est: e }
-    } else if (!maior || e.n > maior.n) maior = { rotulo: s.rotulo, n: e.n }
+        escolhido = { rotulo: nomear ? s.rotulo : null, est: e }
+    } else if (!maior || e.n > maior.n) maior = { rotulo: nomear ? s.rotulo : null, n: e.n }
   }
   return { escolhido, maiorInsuficiente: escolhido ? null : maior }
 }

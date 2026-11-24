@@ -89,7 +89,8 @@ test.describe('redirecionamento da rota antiga (critério 2)', () => {
 
 for (const tela of TELAS) {
   test.describe(`${tela.nome} px`, () => {
-    test.use({ viewport: { width: tela.width, height: tela.height } })
+    // MOB-CA-1 e 2 (compatibilidade-mobile-tablet): o alvo de 44 px vale por ponteiro de toque, não por largura; o celular de 375 é emulado com toque.
+    test.use({ viewport: { width: tela.width, height: tela.height }, hasTouch: tela.width < 768 })
 
     test('menu sem "Espera invisível" (critério 1)', async ({ page }) => {
       await page.goto('/')
@@ -121,7 +122,7 @@ for (const tela of TELAS) {
           await expect(botao).toHaveAttribute('aria-expanded', 'false')
           await botao.scrollIntoViewIfNeeded()
           const alvo = await botao.boundingBox()
-          // 44px no celular (375); no desktop vale o piso de 24px do sistema de design.
+          // 44px com ponteiro de toque (celular de 375, MOB-CA-1); sem toque vale o piso de 24px do sistema de design (MOB-CA-2).
           expect(alvo!.height).toBeGreaterThanOrEqual((tela.width < 768 ? 44 : 24) - 1)
           const antes = page.url()
           await botao.click()

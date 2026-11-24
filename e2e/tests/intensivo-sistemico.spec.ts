@@ -663,7 +663,7 @@ test.describe('SIS-ROB robustez', () => {
       .evaluateAll((as) =>
         as.map((a) => a.getAttribute('href') ?? '').filter((h) => h.startsWith('/')),
       )
-    expect(destinos.length).toBeGreaterThanOrEqual(6) // a Sustentação deixou o menu (CA-1): 6 destinos de painel, mais Preferências e Ajuda quando presentes
+    expect(destinos.length).toBeGreaterThanOrEqual(5) // menu-alvo de 5 destinos (Visão geral, Operacional, Tático, Estratégico, Dados e coletas), compatibilidade-mobile-tablet 01-diagnostico; Preferências e Ajuda ficam fora da navegação principal
     for (let volta = 0; volta < 4; volta++)
       for (const d of destinos)
         await nav.locator(`a[href="${d}"]`).first().click({ noWaitAfter: true })

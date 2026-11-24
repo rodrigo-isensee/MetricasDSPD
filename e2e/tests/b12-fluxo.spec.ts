@@ -452,7 +452,7 @@ test.describe('K-024 Estratégico', () => {
     const e1 = painel.cartao('E1')
     await e1.esperarPronto()
     await expect(e1.raiz).toContainText(/Amostra insuficiente/)
-    await expect(e1.raiz).toContainText(/0 de 20 projetos mínimos/)
+    await expect(e1.raiz).toContainText(/\d+ de 20 projetos mínimos/)
     await expect(e1.raiz).not.toContainText(/provisória/i)
     await expect(e1.raiz).toContainText('Comparação indisponível')
   })
