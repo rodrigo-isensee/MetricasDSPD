@@ -36,9 +36,10 @@ FROM ACELERATO_CHAMADOS c,
        nome VARCHAR(255) PATH '$.nomeCampo', valor VARCHAR(80) PATH '$.valor')) f
 WHERE c.ticket_key IN (<chaves>) AND f.nome IN (<nomes>)
 
--- Q4 contagem fora das organizações do recorte
+-- Q4 contagem fora das organizações do recorte, só categorias de incidente (K-598; 2ª versão: a 1ª contava todas as categorias)
 SELECT COUNT(*) AS n FROM ACELERATO_CHAMADOS
 WHERE tipo_ticket_key IN (<tipos>) AND equipe_key IN (<equipes>) AND organizacao_key NOT IN (<organizacoes>)
+  AND (<prefixos>)
 
 -- Q5 saída do recorte (releitura semanal)
 SELECT ticket_key, tipo_ticket_key, organizacao_key, equipe_key, lixeira, data_atualizacao

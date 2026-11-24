@@ -12,8 +12,9 @@ import {
 } from './controle.js';
 import { ErroColeta, comoErroColeta, exigirEsquemaSemSeedNoPool, repetivel } from './erros.js';
 import { NOMES_CAMPO_FATIA_F1, NOMES_ETAPA_LISTA, NOMES_ETAPA_PREENCHIDO } from './listas-fechadas.js';
+import { carregarNaturezaPorPrefixo } from './projetor.js';
 import { carregarDominiosEtapaLidos, carregarListasLidas, carregarOrdemFluxo } from './referencia.js';
-import { DATA_MINIMA, Q1_CHAMADOS, Q2_ETAPAS, Q3_CAMPOS, Q4_FORA_ORGANIZACOES, Q5_SAIDA, Q6_CAMPOS_ETAPA_LISTA, Q7_CAMPOS_ETAPA_PREENCHIDO, TAMANHO_PAGINA, expandir } from './sql.js';
+import { DATA_MINIMA, prefixoParaLike, Q1_CHAMADOS, Q2_ETAPAS, Q3_CAMPOS, Q4_FORA_ORGANIZACOES, Q5_SAIDA, Q6_CAMPOS_ETAPA_LISTA, Q7_CAMPOS_ETAPA_PREENCHIDO, TAMANHO_PAGINA, expandir } from './sql.js';
 import {
   chamadosConhecidos, gravarChamado, gravarEtapa, ultimasDeChamados, ultimasDeEtapas, type MarcasStaging, type Registro,
 } from './staging.js';
@@ -57,7 +58,7 @@ export type ResultadoColeta =
       etapas: { lidos: number; inseridos: number; jaExistentes: number };
       foraDoRecorte: number;
       ausentes: number;
-      /** Chamados SSSC das equipes do recorte fora das organizações do recorte (só contagem); `null` se não foi medido nesta coleta. */
+      /** Chamados das equipes do recorte, com categoria de incidente, fora das organizações do recorte (só contagem; K-598); `null` se não foi medido nesta coleta. */
       foraOrganizacoes: number | null;
       contagens: Record<string, number>;
       sincronizadoEmMax: string | null;
@@ -98,8 +99,15 @@ const lotes = <T>(itens: readonly T[], n: number): T[][] => {
 const chaves = (m: ReadonlyMap<number, string>): number[] => [...m.keys()];
 
 type PedidoLeitura = {
-  listas: ListasRecorte; dominiosEtapa: DominiosEtapa; ordemFluxo: OrdemFluxo; inicio: string; medirForaOrganizacoes: boolean; conhecidos: ReadonlyMap<string, MarcasStaging> | null;
+  listas: ListasRecorte; dominiosEtapa: DominiosEtapa; ordemFluxo: OrdemFluxo; inicio: string; medirForaOrganizacoes: boolean; prefixosIncidente: readonly string[]; conhecidos: ReadonlyMap<string, MarcasStaging> | null;
 };
+
+async function prefixosDeIncidente(db: PoolLike, S: Esquemas): Promise<string[]> {
+  const natureza = await carregarNaturezaPorPrefixo(db, S);
+  const prefixos = [...natureza.entries()].filter(([, n]) => n === 'incidente').map(([p]) => p);
+  if (prefixos.length === 0) throw new ErroColeta('listas-vazias', { entidade: 'ref_dominio', coluna: 'natureza_prefixo' });
+  return prefixos;
+}
 
 /** Uma passada de leitura da origem, com contadores novos (uma nova tentativa recomeça do zero). */
 async function ler(s: SessaoMysql, p: PedidoLeitura): Promise<Leitura> {
@@ -140,7 +148,7 @@ async function ler(s: SessaoMysql, p: PedidoLeitura): Promise<Leitura> {
     cursor = proximo;
   }
   if (p.medirForaOrganizacoes) {
-    const r = await s.consultar(expandir(Q4_FORA_ORGANIZACOES, tamanhos), [...chaves(listas.tipos), ...chaves(listas.equipes), ...chaves(listas.organizacoes)]);
+    const r = await s.consultar(expandir(Q4_FORA_ORGANIZACOES, { ...tamanhos, prefixos: p.prefixosIncidente.length }), [...chaves(listas.tipos), ...chaves(listas.equipes), ...chaves(listas.organizacoes), ...p.prefixosIncidente.map(prefixoParaLike)]);
     L.foraOrganizacoes = registroContagem(r[0]);
   }
   if (p.conhecidos !== null) await lerSaida(s, p.conhecidos, listas, L);
@@ -235,7 +243,10 @@ async function executar(
   const inicioInstante = comMarca ? new Date(anterior.marca!.getTime() - margemMs) : null;
   const inicio = inicioInstante === null ? DATA_MINIMA : instanteParaTexto(inicioInstante);
   const conhecidos = modo === 'releitura' ? await chamadosConhecidos(d.pool, d.S) : null;
-  const pedido: PedidoLeitura = { listas, dominiosEtapa, ordemFluxo, inicio, medirForaOrganizacoes: modo === 'releitura' || anterior.marca === null, conhecidos };
+  // K-598: a contagem fora do recorte só olha categoria de incidente; os prefixos vêm de `natureza_prefixo` (a mesma lista da projeção). Sem nenhum, falha fechado.
+  const medirForaOrganizacoes = modo === 'releitura' || anterior.marca === null;
+  const prefixosIncidente = medirForaOrganizacoes ? await prefixosDeIncidente(d.pool, d.S) : [];
+  const pedido: PedidoLeitura = { listas, dominiosEtapa, ordemFluxo, inicio, medirForaOrganizacoes, prefixosIncidente, conhecidos };
 
   const dormir = d.dormir ?? esperar;
   let leitura: Leitura | undefined;
@@ -308,7 +319,7 @@ async function executar(
         { entidade: 'chamado_ausente', lidos: ausentesGravados.lidos, inseridos: ausentesGravados.inseridos, jaExistentes: ausentesGravados.jaExistentes, falhas: 0 },
       ] : []),
       ...lido.contadores.entradas().map(([entidade, n]) => ({ entidade, lidos: n, inseridos: 0, jaExistentes: 0, falhas: 0 })),
-      ...(lido.foraOrganizacoes === null ? [] : [{ entidade: 'fora_organizacoes_recorte', lidos: lido.foraOrganizacoes, inseridos: 0, jaExistentes: 0, falhas: 0 }]),
+      ...(lido.foraOrganizacoes === null ? [] : [{ entidade: 'fora_recorte_incidente', lidos: lido.foraOrganizacoes, inseridos: 0, jaExistentes: 0, falhas: 0 }]),
     ];
     await registrarContagens(db, d.S, coletaId, contagens);
 

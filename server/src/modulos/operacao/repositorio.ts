@@ -84,3 +84,25 @@ export async function lerMarcaDagua(db: Consultavel, dominio: Dominio, S: Esquem
   const x = r.rows[0];
   return x === undefined ? null : { coletaId: String(x.coleta_id), finalizadoEm: x.finalizado_em };
 }
+
+/**
+ * Entidade de `ctl_coleta_contagem` da contagem fora do recorte com categoria de incidente (K-598). É a 2ª versão da consulta Q4: a linha
+ * antiga `fora_organizacoes_recorte` (todas as categorias) fica na base como histórico e não é lida aqui.
+ */
+export const ENTIDADE_FORA_DO_RECORTE = 'fora_recorte_incidente';
+
+/**
+ * Última medição de chamados com categoria de incidente fora das organizações do recorte (só o Acelerato; BusinessMap devolve `null` sem
+ * consultar). A coleta incremental não mede, então vale a última medição de uma coleta bem-sucedida (primeira carga ou releitura), com a data dela.
+ * Só número e data: nunca organização, equipe nem pessoa.
+ */
+export async function lerForaDoRecorte(db: Consultavel, dominio: Dominio, S: Esquemas = esquemasDoAmbiente()): Promise<{ chamados: number; medidoEm: Date } | null> {
+  if (dominio !== 'acelerato') return null;
+  const s = S[FONTE.acelerato.chave];
+  const r = await db.query<{ lidos: string | number; finalizado_em: Date }>(
+    `SELECT n.lidos, c.finalizado_em FROM ${s}.ctl_coleta_contagem n JOIN ${s}.ctl_coleta c ON c.coleta_id = n.coleta_id
+     WHERE n.entidade = $1 AND c.status = 'sucesso' AND c.tarefa = ANY($2) AND c.finalizado_em IS NOT NULL
+     ORDER BY c.finalizado_em DESC, c.coleta_id DESC LIMIT 1`, [ENTIDADE_FORA_DO_RECORTE, ['coleta_incremental', 'varredura']]);
+  const x = r.rows[0];
+  return x === undefined ? null : { chamados: Number(x.lidos), medidoEm: x.finalizado_em };
+}

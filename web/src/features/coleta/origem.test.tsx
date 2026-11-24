@@ -66,6 +66,7 @@ const fonteApi = () =>
             },
           ],
           metricasEmCalibracao: ['O1'],
+          foraDoRecorte: null,
         }),
     },
   }) as typeof fonteDeTeste

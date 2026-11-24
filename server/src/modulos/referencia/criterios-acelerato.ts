@@ -112,6 +112,17 @@ export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
     motivo: 'Decisão 7a do dono (pedido 113, 2026-11-23 15:02): todo cálculo do Acelerato conta só a categoria Incidente, em qualquer aba. Incidente pela regra da ADR 0031 §3 (natureza incidente). A regra mora no recorte comum da biblioteca. Exceção da decisão 15b: a reclassificação do S7 conta chamados de qualquer natureza; o ajuste de prioridade do S7 segue só com incidente.',
     metricas: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'O17', 'EI_SUST', 'TENDENCIA_SUST'],
   },
+  {
+    referencia: '113:q4-fora-recorte-incidente-v2',
+    descricao: 'Q4 versão 2: a contagem de chamados fora das organizações do recorte passa a contar só categorias de incidente (a versão 1 contava todas); a medição nova grava a entidade fora_recorte_incidente e a antiga fica como histórico',
+    motivo: 'Decisões 8a e 25b do dono (pedido 113, K-598): o aviso de chamados fora do recorte conta só incidente, como todo o Acelerato. Entrada só acrescentada (marca T2.6), com os hashes de SQL, colunas e campos de 2026-11-24; o SQL mudou (Q4 com o teste de prefixo de categoria), colunas e campos não. Não muda o valor de nenhuma métrica; muda o número do aviso.',
+    metricas: [],
+    codigo: {
+      sql_sha256: '5153a0f11a3bc5c2a1e137b3d148e9bbd5298aa4698748ad6c46327d7004dee8',
+      colunas_sha256: '8ba17722a64ed293df019aef7924fd49a8ecf864659e54a56029358591706c68',
+      campos_sha256: '3763d8670691f9e89c26b0b35d83ae0e81d71bdc53d191ef4ff9e9a825a63260',
+    },
+  },
 ];
 
 /**

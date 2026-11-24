@@ -111,3 +111,41 @@ describe('servico', () => {
     expect(paginaColetasSchema.parse(await historicoColetas(pool, 'businessmap', 1))).toMatchObject({ total: 3, pagina: 1 });
   });
 });
+
+describe('K-598: foraDoRecorte no estado de coleta (T-F1, T-F2, T-F4)', () => {
+  const medicao = (coletaId: string, lidos: number, fim: string) => ({ lidos, finalizado_em: d(fim), coleta_id: coletaId });
+  /** Responde só a leitura da medição; as demais consultas do estado voltam vazias. */
+  const comMedicoes = (linhas: ReturnType<typeof medicao>[]) =>
+    criarDublePg((c) => (c.texto.includes('ctl_coleta_contagem n JOIN') ? linhas : []));
+
+  it('T-F1: devolve a última medição com sucesso e a data dela, lendo só a entidade nova', async () => {
+    const { pool, chamadas } = comMedicoes([medicao('9', 41, '2026-10-12T09:01:00Z')]);
+    const e = estadoColetaSchema.parse(await estadoColeta(pool, 'acelerato', d('2026-10-13T12:00:00Z'), montarEsquemas()));
+    expect(e.foraDoRecorte).toEqual({ chamados: 41, medidoEm: '2026-10-12T06:01:00-03:00' });
+    const q = chamadas.find((c) => c.texto.includes('ctl_coleta_contagem n JOIN'))!;
+    expect(q.valores).toEqual(['fora_recorte_incidente', ['coleta_incremental', 'varredura']]);
+    expect(q.texto).toContain("c.status = 'sucesso'");
+    expect(q.texto).toContain('ORDER BY c.finalizado_em DESC, c.coleta_id DESC LIMIT 1');
+    expect(q.texto).not.toContain('fora_organizacoes_recorte');
+  });
+
+  it('T-F1: medição de 0 chamados é 0, não nulo (o front esconde o aviso, o contrato diz que foi medido)', async () => {
+    const { pool } = comMedicoes([medicao('9', 0, '2026-10-12T09:01:00Z')]);
+    expect((await estadoColeta(pool, 'acelerato', d('2026-10-13T12:00:00Z'), montarEsquemas())).foraDoRecorte).toMatchObject({ chamados: 0 });
+  });
+
+  it('T-F2: BusinessMap dá null e nem consulta a medição; Acelerato sem medição também dá null', async () => {
+    const bm = comMedicoes([medicao('9', 41, '2026-10-12T09:01:00Z')]);
+    expect((await estadoColeta(bm.pool, 'businessmap', d('2026-10-13T12:00:00Z'), montarEsquemas())).foraDoRecorte).toBeNull();
+    expect(bm.chamadas.some((c) => c.texto.includes('ctl_coleta_contagem n JOIN'))).toBe(false);
+    const ac = comMedicoes([]);
+    expect((await estadoColeta(ac.pool, 'acelerato', d('2026-10-13T12:00:00Z'), montarEsquemas())).foraDoRecorte).toBeNull();
+  });
+
+  it('T-F4: a resposta só traz as chaves chamados e medidoEm no aviso (nada de organização, equipe nem pessoa)', async () => {
+    const { pool } = comMedicoes([{ ...medicao('9', 5, '2026-10-12T09:01:00Z'), organizacao: 'X', equipe: 'Y', pessoa_ref: 'Z' } as never]);
+    const e = await estadoColeta(pool, 'acelerato', d('2026-10-13T12:00:00Z'), montarEsquemas());
+    expect(Object.keys(e.foraDoRecorte!).sort()).toEqual(['chamados', 'medidoEm']);
+    expect(JSON.stringify(e)).not.toMatch(/organizacao|equipe|pessoa/i);
+  });
+});

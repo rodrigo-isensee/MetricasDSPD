@@ -65,7 +65,7 @@ d('QA 105 S1 escala P (pg)', () => {
   it('projetor grava escala_p na dimensão: P= true, família mapeada = false, prioridade vazia/fora do mapa = nulo', async () => {
     await dono.query(`DELETE FROM ${E.ac}.dim_chamado`);
     const coletor = criarPool(urlDoPapel(url!, 'dspd_coletor', process.env.DSPD_PWD_COLETOR ?? 'coletor_dev'), { max: 2 });
-    for (const [i, l] of [...LISTAS_BANCO, { campo: 'natureza_prefixo', codigo: 'SSSC - Incidente', rotulo: 'incidente' }, ...['P2 - Alta', 'SSSC - INCIDENTE - BAIXA', 'DHO - X'].map((c) => ({ campo: 'prioridade', codigo: c, rotulo: c }))].entries()) {
+    for (const [i, l] of [...LISTAS_BANCO, ...['P2 - Alta', 'SSSC - INCIDENTE - BAIXA', 'DHO - X'].map((c) => ({ campo: 'prioridade', codigo: c, rotulo: c }))].entries()) {
       await dono.query(`INSERT INTO ${E.ac}.ref_dominio (campo, codigo, vigente_de, rotulo, ordem) VALUES ($1, $2, '2026-01-01', $3, $4) ON CONFLICT DO NOTHING`, [l.campo, l.codigo, l.rotulo, i]);
     }
     const tabela = [[701, 'P2 - Alta'], [702, 'SSSC - INCIDENTE - BAIXA'], [703, 'DHO - X'], [704, null]].map(([k, p]) => linha({ ticket_key: k as number, prioridade: p as string | null }));

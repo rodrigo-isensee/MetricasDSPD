@@ -381,6 +381,7 @@ describe('contexto dos dados por cartão (P-4)', () => {
     falhasRecentes: [],
     calibracao: [],
     metricasEmCalibracao: ['O3'],
+    foraDoRecorte: null,
     ...extra,
   })
 

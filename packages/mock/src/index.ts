@@ -20,7 +20,12 @@ export { derivar, hashJson, type Prng } from './prng'
 export { PASSOS_TAMBEM, PARAMETROS_TAMBEM, type PassoTambem } from './businessmap/tambem'
 export { LATENCIA_MAX_MS, LATENCIA_MIN_MS, sortearLatencia } from './latencia'
 export { CONFIG_PADRAO, type ConfigMock }
-export { gerarColetasMock, type ColetasMock } from './coletas'
+export {
+  CHAMADOS_FORA_DO_RECORTE_MOCK,
+  foraDoRecorteMock,
+  gerarColetasMock,
+  type ColetasMock,
+} from './coletas'
 export { gerarExtensoesMock } from './complementares'
 export { gerarExtensaoTambemMock, PARAMETROS_SAZONAIS } from './businessmap/extensaoTambem'
 export { PARAMETROS_FASE2 } from './businessmap/extensaoTambemFase2'

@@ -30,7 +30,7 @@ d('projetor do Acelerato (pg)', () => {
     await migrar(url!, { prefixo });
     dono = poolDe();
     coletor = criarPool(urlDoPapel(url!, 'dspd_coletor', process.env.DSPD_PWD_COLETOR ?? 'coletor_dev'), { max: 2 });
-    const listas = [...LISTAS_BANCO, { campo: 'natureza_prefixo', codigo: 'SSSC - Incidente', rotulo: 'incidente' }];
+    const listas = [...LISTAS_BANCO];
     for (const [i, l] of listas.entries()) {
       await dono.query(`INSERT INTO ${E.ac}.ref_dominio (campo, codigo, vigente_de, rotulo, ordem) VALUES ($1, $2, '2026-01-01', $3, $4)`, [l.campo, l.codigo, l.rotulo, i]);
     }

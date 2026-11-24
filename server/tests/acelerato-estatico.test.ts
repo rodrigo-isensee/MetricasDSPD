@@ -3,7 +3,7 @@ import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ddl as ddl0016 } from '../migrations/0016_ac_stg_chamado_recorte.js';
 import { COLUNAS_DA_LINHA, COLUNAS_LIDAS } from '../src/modulos/acelerato/listas-fechadas.js';
-import { CONSULTAS, Q1_CHAMADOS, Q2_ETAPAS, Q3_CAMPOS, Q4_FORA_ORGANIZACOES, Q5_SAIDA, Q6_CAMPOS_ETAPA_LISTA, Q7_CAMPOS_ETAPA_PREENCHIDO, SET_TETO, sha256Texto, sqlSha256, textoVersionado } from '../src/modulos/acelerato/sql.js';
+import { CONSULTAS, Q1_CHAMADOS, Q2_ETAPAS, Q3_CAMPOS, Q4_FORA_ORGANIZACOES, Q5_SAIDA, Q6_CAMPOS_ETAPA_LISTA, Q7_CAMPOS_ETAPA_PREENCHIDO, SET_TETO, expandir, prefixoParaLike, sha256Texto, sqlSha256, textoVersionado } from '../src/modulos/acelerato/sql.js';
 import { COLUNAS_PESSOA } from '../src/plataforma/db/lgpd.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { COLUNAS_50, COLUNAS_BARRADAS } from './fixtures/acelerato-linha-50-colunas.js';
@@ -71,6 +71,12 @@ describe('CT-14/15: só SELECT, filtro de origem, valores por placeholder', () =
       expect(Q1_CHAMADOS).toContain(c);
     }
     expect(Q4_FORA_ORGANIZACOES).toContain('organizacao_key NOT IN (<organizacoes>)');
+    // K-598: só categoria de incidente, pelos prefixos por placeholder (nunca texto no SQL).
+    expect(Q4_FORA_ORGANIZACOES).toContain('AND (<prefixos>)');
+    expect(expandir(Q4_FORA_ORGANIZACOES, { tipos: 1, equipes: 1, organizacoes: 1, prefixos: 2 })).toContain("(BINARY categoria LIKE CONCAT(?, '%') OR BINARY categoria LIKE CONCAT(?, '%'))");
+    expect(() => expandir(Q4_FORA_ORGANIZACOES, { tipos: 1, equipes: 1, organizacoes: 1, prefixos: 0 })).toThrow(RangeError);
+    expect(prefixoParaLike('SSSC-I-')).toBe('SSSC-I-');
+    expect(prefixoParaLike('a%b_c\\d')).toBe('a\\%b\\_c\\\\d');
     expect(Q5_SAIDA).toContain('WHERE ticket_key IN (<ids>)');
   });
 
