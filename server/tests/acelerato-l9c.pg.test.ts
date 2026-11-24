@@ -76,7 +76,7 @@ d('L9-c (pg): previsao_retorno booleano e projeção da F3', () => {
   }, 120_000);
 
   it('projetor: versão nova do staging projeta as colunas da F3; vazio depois de valor não apaga; versão antiga e histórico ficam', async () => {
-    const listas = [...LISTAS_BANCO, { campo: 'natureza_prefixo', codigo: 'SSSC - Incidente', rotulo: 'incidente' },
+    const listas = [...LISTAS_BANCO,
       ...F3.flatMap((c) => ['Alfa', 'Beta', 'SIM'].map((v) => ({ campo: campoDominioEtapa(c), codigo: v, rotulo: v })))];
     for (const [i, l] of listas.entries())
       await dono.query(`INSERT INTO ${E.ac}.ref_dominio (campo, codigo, vigente_de, rotulo, ordem) VALUES ($1, $2, '2026-01-01', $3, $4)`, [l.campo, l.codigo, l.rotulo, i]);

@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
  * `?, ?, ?` pela quantidade, nunca por texto. As 11 colunas barradas nunca aparecem aqui; nunca `*`; nunca uma coluna
  * `json` inteira (só por caminho de `JSON_TABLE` ou por nome exato).
  */
-export type Lista = 'tipos' | 'organizacoes' | 'equipes' | 'chaves' | 'nomes' | 'ids';
+export type Lista = 'tipos' | 'organizacoes' | 'equipes' | 'chaves' | 'nomes' | 'ids' | 'prefixos';
 
 /** Q1: uma página de chamados do recorte. Ordem e página por chave composta, sem `OFFSET`. */
 export const Q1_CHAMADOS = [
@@ -76,11 +76,19 @@ export const Q7_CAMPOS_ETAPA_PREENCHIDO = [
   'WHERE c.ticket_key IN (<chaves>) AND f.nome IN (<nomes>)',
 ].join('\n');
 
-/** Contagem dos chamados SSSC das equipes do recorte fora das organizações do recorte (A2 do review). Só um número. */
+/**
+ * Contagem dos chamados das equipes do recorte, fora das organizações do recorte, com categoria de incidente (A2 do review; K-598, decisões
+ * 8a e 25b do dono). Segunda versão da consulta: a primeira contava todas as categorias. `<prefixos>` expande, pela quantidade, em um teste
+ * de prefixo da categoria por prefixo de incidente de `natureza_prefixo`, ligados por OR; os prefixos vão só por placeholder. Só um número.
+ */
 export const Q4_FORA_ORGANIZACOES = [
   'SELECT COUNT(*) AS n FROM ACELERATO_CHAMADOS',
   'WHERE tipo_ticket_key IN (<tipos>) AND equipe_key IN (<equipes>) AND organizacao_key NOT IN (<organizacoes>)',
+  '  AND (<prefixos>)',
 ].join('\n');
+
+/** Escapa a barra, o `%` e o `_` do prefixo: ele vale como texto, nunca como curinga do LIKE. */
+export const prefixoParaLike = (prefixo: string): string => prefixo.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 /** Saída do recorte (releitura semanal): ids já conhecidos e não vistos, só por chave, as 3 chaves do recorte, lixeira e data. */
 export const Q5_SAIDA = [
@@ -112,9 +120,10 @@ export const sqlSha256 = (): string => sha256Texto(textoVersionado());
 
 /** Expande `<lista>` em `?, ?, ?` (quantidade, nunca valor). Lista vazia é recusada: `IN ()` não é SQL e esconderia um recorte vazio. */
 export function expandir(modelo: string, tamanhos: Partial<Record<Lista, number>>): string {
-  return modelo.replace(/<(tipos|organizacoes|equipes|chaves|nomes|ids)>/g, (_t, nome: Lista) => {
+  return modelo.replace(/<(tipos|organizacoes|equipes|chaves|nomes|ids|prefixos)>/g, (_t, nome: Lista) => {
     const n = tamanhos[nome];
     if (n === undefined || !Number.isInteger(n) || n < 1 || n > 5000) throw new RangeError(`lista ${nome}: tamanho inválido`);
+    if (nome === 'prefixos') return Array.from({ length: n }, () => "BINARY categoria LIKE CONCAT(?, '%')").join(' OR ');
     return Array.from({ length: n }, () => '?').join(', ');
   });
 }

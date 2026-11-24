@@ -54,6 +54,19 @@ export type JanelaCalibracao = z.infer<typeof janelaCalibracaoSchema>
 export const seloFrescorSchema = z.enum(['atual', 'atrasado', 'falha', 'sem-coleta'])
 export type SeloFrescor = z.infer<typeof seloFrescorSchema>
 
+/**
+ * Chamados com categoria de incidente (prefixo de incidente) das equipes do recorte que ficaram em outras organizações (K-598, decisões 8a e 25b):
+ * só a contagem e quando foi medida, sem organização, equipe nem pessoa. O BusinessMap é sempre `null`; o Acelerato é `null` sem nenhuma medição.
+ */
+export const foraDoRecorteSchema = z
+  .object({
+    chamados: z.number().int().nonnegative(),
+    /** Fim da coleta que mediu, no mesmo formato de `fim` do evento. */
+    medidoEm: z.string(),
+  })
+  .strict()
+export type ForaDoRecorte = z.infer<typeof foraDoRecorteSchema>
+
 export const estadoColetaSchema = z
   .object({
     dominio: z.enum(['businessmap', 'acelerato']),
@@ -67,6 +80,7 @@ export const estadoColetaSchema = z
     /** Só as vigentes. */
     calibracao: z.array(janelaCalibracaoSchema),
     metricasEmCalibracao: z.array(z.enum(METRICA_IDS)),
+    foraDoRecorte: foraDoRecorteSchema.nullable(),
   })
   .strict()
 export type EstadoColeta = z.infer<typeof estadoColetaSchema>

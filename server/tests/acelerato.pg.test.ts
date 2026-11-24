@@ -51,7 +51,7 @@ d('coletor do Acelerato: staging, controle e papéis (pg)', () => {
     const tudo = JSON.stringify((await Promise.all(['stg_chamado', 'stg_etapa', 'ctl_coleta', 'ctl_coleta_contagem', 'ctl_coleta_falha']
       .map((t) => dono.query(`SELECT * FROM ${E.ac}.${t}`)))).map((x) => x.rows));
     for (const p of [...PROIBIDOS, CONFIG.senha, CONFIG.host, CONFIG.usuario]) expect(tudo.includes(p), p).toBe(false);
-    expect(await n('ctl_coleta_contagem', "entidade = 'fora_organizacoes_recorte'")).toBe(1);
+    expect(await n('ctl_coleta_contagem', "entidade = 'fora_recorte_incidente'")).toBe(1);
   });
 
   it('segunda coleta: hash igual ignora (nada novo, nada apagado); o excluído e o arquivado permanecem', async () => {

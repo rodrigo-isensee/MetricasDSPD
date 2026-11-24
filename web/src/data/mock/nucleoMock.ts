@@ -288,6 +288,7 @@ export class NucleoMock {
       coletas[dominio],
       versoes,
       lib.instanteDeIso(base.config.hoje, lib.CALENDARIO_PADRAO),
+      mock.foraDoRecorteMock(dominio, coletas[dominio]),
     )
   }
 

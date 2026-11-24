@@ -47,7 +47,7 @@ d('CA-8 e ac:ref-sync contra PostgreSQL (recorte, vocabulário e natureza_prefix
   it('natureza_prefixo: o ac:ref-sync grava a versão de critério e a coleta seguinte não é recusada (P-E3-1)', async () => {
     expect((await coletar()).estado).toBe('ok');
     const lido = arquivo({ natureza_prefixo: [{ codigo: 'SSSC-I', rotulo: 'incidente' }] }, 'natureza');
-    expect(await sincronizarDominio(ref, E, lido, '2026-11-05', relogio)).toMatchObject({ inseridas: 1, fechadas: 0, versaoRegistrada: true });
+    expect(await sincronizarDominio(ref, E, lido, '2026-11-05', relogio)).toMatchObject({ inseridas: 1, fechadas: 2, versaoRegistrada: true }); // K-598: LISTAS_BANCO já semeia os 2 prefixos (incidente e requisição), que a lista nova fecha
     expect(await versoes(lido.sha256, '2026-11-05')).toBe(1);
     expect((await coletar()).estado).toBe('ok'); // sem --reconhecer-mudanca
   }, 60_000);

@@ -6,7 +6,7 @@ import {
 import { montarEstadoColeta, paginarColetas } from '@metricas-dspd/metricas/core'
 import { CRITERIOS_MOCK } from './criterios'
 import { gerarBaseMock, type BaseMock } from './index'
-import { gerarColetasMock } from './coletas'
+import { CHAMADOS_FORA_DO_RECORTE_MOCK, foraDoRecorteMock, gerarColetasMock } from './coletas'
 import { hashJson } from './prng'
 
 const base: BaseMock = gerarBaseMock({ escala: 0.2 })
@@ -57,5 +57,15 @@ describe('gerarColetasMock', () => {
     expect(p.itens).toHaveLength(20)
     expect(p.itens[0]?.id).toBe('bm-2026-10-09')
     expect(p.total).toBe(c.businessmap.length)
+  })
+})
+
+describe('foraDoRecorteMock (K-598)', () => {
+  it('só o Acelerato tem o aviso, medido na última coleta ok; BusinessMap e sem coleta dão null', () => {
+    expect(foraDoRecorteMock('businessmap', c.businessmap)).toBeNull()
+    expect(foraDoRecorteMock('acelerato', [])).toBeNull()
+    const aviso = foraDoRecorteMock('acelerato', c.acelerato)
+    expect(aviso).toEqual({ chamados: CHAMADOS_FORA_DO_RECORTE_MOCK, medidoEm: expect.any(String) })
+    expect(Object.keys(aviso!).sort()).toEqual(['chamados', 'medidoEm'])
   })
 })

@@ -2,6 +2,7 @@ import {
   POR_PAGINA_COLETAS,
   type Dominio,
   type EstadoColeta,
+  type ForaDoRecorte,
   type EventoColeta,
   type PaginaColetas,
   type VersaoCriterio,
@@ -21,6 +22,7 @@ export function montarEstadoColeta(
   eventos: readonly EventoColeta[],
   versoes: readonly VersaoCriterio[],
   agoraMs: number,
+  foraDoRecorte: ForaDoRecorte | null = null,
 ): EstadoColeta {
   const ordenados = [...eventos].sort(maisRecentePrimeiro)
   const ultimaTentativa = ordenados[0] ?? null
@@ -51,6 +53,7 @@ export function montarEstadoColeta(
     ),
     calibracao: vig,
     metricasEmCalibracao: metricasEmCalibracao(vig),
+    foraDoRecorte,
   }
 }
 

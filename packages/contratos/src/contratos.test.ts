@@ -300,7 +300,28 @@ describe('coletas (integração real)', () => {
     falhasRecentes: [],
     calibracao: [],
     metricasEmCalibracao: [],
+    foraDoRecorte: null,
   }
+
+  it('T-F3: foraDoRecorte é obrigatório, anulável, strict, e chamados é inteiro >= 0', () => {
+    const { foraDoRecorte: _omitido, ...semCampo } = estado
+    expect(estadoColetaSchema.safeParse(semCampo).success).toBe(false)
+    expect(estadoColetaSchema.safeParse({ ...estado, foraDoRecorte: null }).success).toBe(true)
+    const aviso = { chamados: 37, medidoEm: '2026-11-22T06:01:10-03:00' }
+    expect(estadoColetaSchema.safeParse({ ...estado, foraDoRecorte: aviso }).success).toBe(true)
+    expect(
+      estadoColetaSchema.safeParse({ ...estado, foraDoRecorte: { ...aviso, chamados: 0 } }).success,
+    ).toBe(true)
+    for (const ruim of [
+      { ...aviso, chamados: -1 },
+      { ...aviso, chamados: 1.5 },
+      { ...aviso, organizacao: 'x' },
+      { chamados: 1 },
+      { medidoEm: aviso.medidoEm },
+    ]) {
+      expect(estadoColetaSchema.safeParse({ ...estado, foraDoRecorte: ruim }).success).toBe(false)
+    }
+  })
 
   it('aceita o formato válido e rejeita campo extra em todos os níveis (nada por pessoa)', () => {
     expect(contagensColetaSchema.safeParse(contagens).success).toBe(true)

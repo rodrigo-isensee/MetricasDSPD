@@ -101,7 +101,7 @@ d('outbox e rotas no Postgres', () => {
     const id = await novaColeta(migrador, S.ac);
     await migrador.query(`UPDATE ${S.ac}.ctl_coleta SET tarefa = 'reconciliacao' WHERE coleta_id = $1`, [id]);
     expect(await emTransacao(coletor, (c) => fecharColeta(c, { fonte: 'acelerato', coletaId: id, status: 'falha', erroResumo: 'indisponivel: x', agora: AGORA }, S))).toBe(true);
-    const e = await migrador.query<{ payload: { coletaId: string; status: string } }>(`SELECT payload FROM ${S.core}.outbox WHERE tipo = 'coleta.concluida' AND payload->>'coletaId' = $1`, [String(id)]);
+    const e = await migrador.query<{ payload: { coletaId: string; status: string } }>(`SELECT payload FROM ${S.core}.outbox WHERE tipo = 'coleta.concluida' AND fonte = 'acelerato' AND payload->>'coletaId' = $1`, [String(id)]);
     expect(e.rows[0]!.payload).toMatchObject({ status: 'falha' });
     expect((await migrador.query<{ status: string }>(`SELECT status FROM ${S.ac}.ctl_coleta WHERE coleta_id = $1`, [id])).rows[0]!.status).toBe('falha');
     expect(await emTransacao(coletor, (c) => fecharColeta(c, { fonte: 'acelerato', coletaId: id, status: 'sucesso', agora: AGORA }, S))).toBe(false);

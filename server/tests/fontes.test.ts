@@ -7,6 +7,7 @@ const coleta = (id: string, status: string) => ({
   coleta_id: id, iniciado_em: new Date('2026-10-09T09:00:00Z'), finalizado_em: new Date('2026-10-09T09:01:00Z'), status, erro_resumo: status === 'falha' ? 'tempo-esgotado: x' : null,
 });
 const responder: Respondedor = (c) => {
+  if (c.valores[0] === 'fora_recorte_incidente') return []; // K-598: sem medição fora do recorte; antes do teste de ctl_coleta_contagem (a consulta também junta essa tabela)
   if (c.texto.includes('ctl_coleta_contagem')) return [{ coleta_id: '1', entidade: 'card', lidos: 10, inseridos: 4, ja_existentes: 6 }];
   if (c.texto.includes('ref_versao_criterio v'))
     return c.valores[0] === 'pesquisa'

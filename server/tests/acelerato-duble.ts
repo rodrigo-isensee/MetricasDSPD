@@ -33,6 +33,9 @@ export const LISTAS_BANCO = [
   { campo: 'prioridade', codigo: DOMINIO_FIXTURE.prioridade, rotulo: DOMINIO_FIXTURE.prioridade },
   { campo: 'categoria', codigo: DOMINIO_FIXTURE.categoria, rotulo: DOMINIO_FIXTURE.categoria },
   { campo: 'descricao_workflow', codigo: 'Fluxo Ficticio', rotulo: 'Fluxo Ficticio' },
+  // K-598: a contagem fora do recorte lê os prefixos de incidente daqui (a categoria da fixture começa por `SSSC - Incidente`).
+  { campo: 'natureza_prefixo', codigo: 'SSSC - Incidente', rotulo: 'incidente' },
+  { campo: 'natureza_prefixo', codigo: 'SSSC - Requisicao', rotulo: 'requisicao' },
 ];
 
 const chaveData = (l: LinhaMysql): string => String(l.data_atualizacao);
@@ -102,7 +105,10 @@ export function criarMysqlFalso(tabela: LinhaMysql[], opcoes: OpcoesMysql = {}) 
     if (sql.startsWith(Q4_FORA_ORGANIZACOES.slice(0, 40))) {
       const [nt, ne, no] = numerosDe(sql) as [number, number, number];
       const tipos = v.slice(0, nt); const eqs = v.slice(nt, nt + ne); const orgs = v.slice(nt + ne, nt + ne + no);
-      return [{ n: tabela.filter((l) => tipos.includes(l.tipo_ticket_key) && eqs.includes(l.equipe_key) && !orgs.includes(l.organizacao_key)).length }];
+      // K-598: o resto dos valores são os prefixos de incidente (curingas do LIKE escapados); a categoria precisa começar por um deles, respeitando a caixa.
+      const prefixos = v.slice(nt + ne + no).map((x) => String(x).replace(/\\([\\%_])/g, '$1'));
+      return [{ n: tabela.filter((l) => tipos.includes(l.tipo_ticket_key) && eqs.includes(l.equipe_key) && !orgs.includes(l.organizacao_key)
+        && prefixos.some((p) => String(l.categoria).startsWith(p))).length }];
     }
     if (sql.startsWith(Q5_SAIDA.slice(0, 40))) {
       return tabela.filter((l) => v.includes(l.ticket_key)).map((l) => ({

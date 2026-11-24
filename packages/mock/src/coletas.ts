@@ -1,4 +1,4 @@
-import type { Dominio, EventoColeta } from '@metricas-dspd/contratos'
+import type { Dominio, EventoColeta, ForaDoRecorte } from '@metricas-dspd/contratos'
 
 import {
   CALENDARIO_PADRAO,
@@ -16,6 +16,23 @@ const FALHA_BM = '2026-10-09'
 const MIN_06H = 360
 
 export type ColetasMock = Record<Dominio, EventoColeta[]>
+
+/** Chamados de incidente de outras organizações no mock (K-598): valor fictício, não é dado real. */
+export const CHAMADOS_FORA_DO_RECORTE_MOCK = 37
+
+/** Aviso do estado de coleta no mock: só o Acelerato, medido na última coleta ok; o BusinessMap vai sempre `null`. */
+export function foraDoRecorteMock(
+  dominio: Dominio,
+  eventos: readonly EventoColeta[],
+): ForaDoRecorte | null {
+  if (dominio !== 'acelerato') return null
+  const ultimaOk = eventos
+    .filter((e) => e.resultado === 'ok')
+    .sort((a, b) => b.fim.localeCompare(a.fim))[0]
+  return ultimaOk === undefined
+    ? null
+    : { chamados: CHAMADOS_FORA_DO_RECORTE_MOCK, medidoEm: ultimaOk.fim }
+}
 
 export function gerarColetasMock(base: BaseMock): ColetasMock {
   const hoje = Date.parse(base.config.hoje)

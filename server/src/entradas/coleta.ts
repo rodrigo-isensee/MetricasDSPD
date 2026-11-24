@@ -39,7 +39,7 @@ try {
   const projecao = travada?.executou ? travada.valor : null;
   process.stdout.write(`${JSON.stringify({ coleta: r, projecao }, null, 2)}\n`);
   if (r.estado === 'ok' && r.foraOrganizacoes !== null && r.foraOrganizacoes > 0) {
-    process.stderr.write(`ATENÇÃO: ${r.foraOrganizacoes} chamado(s) SSSC das equipes ficam fora das organizações do recorte; leve ao dono antes de publicar o painel (ADR 0023, item 5).\n`);
+    process.stderr.write(`ATENÇÃO: ${r.foraOrganizacoes} chamado(s) com categoria de incidente das equipes do recorte ficam em outras organizações e fora do recorte; o painel da Sustentação avisa esse número (decisões 8a e 25b). Número diferente do anterior volta ao dono; a publicação não é bloqueada.\n`);
   }
   process.exitCode = r.estado === 'ok' && travada?.executou ? CODIGO.OK : CODIGO.PARCIAL;
 } catch (e) {

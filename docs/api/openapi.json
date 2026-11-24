@@ -1288,6 +1288,31 @@
                           "TENDENCIA_SUST"
                         ]
                       }
+                    },
+                    "foraDoRecorte": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "chamados": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "medidoEm": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "chamados",
+                            "medidoEm"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -1299,7 +1324,8 @@
                     "proximaPrevista",
                     "falhasRecentes",
                     "calibracao",
-                    "metricasEmCalibracao"
+                    "metricasEmCalibracao",
+                    "foraDoRecorte"
                   ],
                   "additionalProperties": false
                 }

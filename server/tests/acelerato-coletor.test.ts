@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { coletarAcelerato, ErroColeta, type DepsColeta, type ResultadoColeta } from '../src/modulos/acelerato/index.js';
 import { COLUNAS_DA_LINHA } from '../src/modulos/acelerato/listas-fechadas.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
-import { CONFIG, TLS, criarBancoMemoria, criarMysqlFalso, linha, sha256, type OpcoesMysql } from './acelerato-duble.js';
+import { CONFIG, LISTAS_BANCO, TLS, criarBancoMemoria, criarMysqlFalso, linha, sha256, type OpcoesMysql } from './acelerato-duble.js';
 import { COLUNAS_BARRADAS, DOMINIO_FIXTURE, PROIBIDOS, linhaComColunaDesconhecida, linhaForaDoRecorte } from './fixtures/acelerato-linha-50-colunas.js';
 
 const AGORA = new Date('2026-10-30T12:00:00Z');
@@ -58,7 +58,7 @@ describe('primeira carga', () => {
     expect(r.marcaDagua).toBe('2026-09-02T13:30:00.000Z');
     expect(r.sincronizadoEmMax).toBe('2026-09-02 10:40:00');
     expect(e.contagens.map((c) => c.entidade)).toEqual([
-      'chamado', 'etapa', 'fora_dominio_motivo_escalacao', 'fora_dominio_prioridade_ajustada', 'tipo_texto_motivo_encerramento', 'fora_organizacoes_recorte',
+      'chamado', 'etapa', 'fora_dominio_motivo_escalacao', 'fora_dominio_prioridade_ajustada', 'tipo_texto_motivo_encerramento', 'fora_recorte_incidente',
     ]);
   });
 
@@ -89,9 +89,36 @@ describe('primeira carga', () => {
     const r = ok(await coletarAcelerato(deps, 'incremental'));
     expect(r.foraOrganizacoes).toBe(1);
     expect(r.chamados.lidos).toBe(1);
-    expect(banco.estado.contagens.find((c) => c.entidade === 'fora_organizacoes_recorte')).toMatchObject({ lidos: 1 });
+    expect(banco.estado.contagens.find((c) => c.entidade === 'fora_recorte_incidente')).toMatchObject({ lidos: 1 });
+    expect(banco.estado.contagens.some((c) => c.entidade === 'fora_organizacoes_recorte')).toBe(false);
     expect(JSON.stringify([banco.estado, logs])).not.toContain('900000005');
     expect(JSON.stringify(banco.estado)).not.toContain(D.organizacaoFora);
+  });
+
+  it('K-598: a contagem fora das organizações conta só categoria de incidente; requisição e categoria sem prefixo ficam de fora', async () => {
+    const banco = criarBancoMemoria();
+    const base = { organizacao_key: D.organizacaoKeyFora, organizacao: D.organizacaoFora };
+    const mysql = criarMysqlFalso([
+      linha(),
+      linha({ ticket_key: 900000005, ...base }),
+      linha({ ticket_key: 900000006, ...base, categoria: 'SSSC - Requisicao - Acesso' }),
+      linha({ ticket_key: 900000007, ...base, categoria: 'OUTRA - Incidente - X' }),
+      linha({ ticket_key: 900000008, ...base, categoria: 'sssc - incidente - minusculo' }),
+    ]);
+    const { deps } = montar(banco, mysql);
+    expect(ok(await coletarAcelerato(deps, 'incremental')).foraOrganizacoes).toBe(1);
+    const q4 = mysql.reg.consultas.find((c) => c.sql.includes('NOT IN'))!;
+    expect(q4.sql).toContain("AND (BINARY categoria LIKE CONCAT(?, '%'))");
+    expect(q4.valores.slice(-1)).toEqual(['SSSC - Incidente']);
+  });
+
+  it('K-598: o coletor escapa os curingas do prefixo (SSSC_%) antes de passar à Q4', async () => {
+    const listas = [...LISTAS_BANCO.filter((l) => l.campo !== 'natureza_prefixo'), { campo: 'natureza_prefixo', codigo: 'SSSC_%', rotulo: 'incidente' }];
+    const banco = criarBancoMemoria({ listas });
+    const mysql = criarMysqlFalso([linha()]);
+    ok(await coletarAcelerato(montar(banco, mysql).deps, 'incremental'));
+    const q4 = mysql.reg.consultas.find((c) => c.sql.includes('NOT IN'))!;
+    expect(q4.valores.slice(-1)).toEqual(['SSSC\\_\\%']);
   });
 
   it('a contagem fora das organizações só roda na primeira carga e na releitura', async () => {
@@ -313,6 +340,14 @@ describe('falhas fecham sem gravar pela metade', () => {
     expect(r).toEqual({ estado: 'em-uso' });
     expect(mysql.reg.conexoes).toBe(0);
     expect(banco.estado.ctl).toHaveLength(0);
+  });
+
+  it('K-598: ref_dominio só com prefixos de requisição (nenhum de incidente): a coleta não começa, listas-vazias', async () => {
+    const listas = LISTAS_BANCO.filter((l) => l.campo !== 'natureza_prefixo').concat([{ campo: 'natureza_prefixo', codigo: 'SSSC - Requisicao', rotulo: 'requisicao' }]);
+    const banco = criarBancoMemoria({ listas });
+    const mysql = criarMysqlFalso([linha()]);
+    await expect(coletarAcelerato(montar(banco, mysql).deps, 'incremental')).rejects.toMatchObject({ codigo: 'listas-vazias' });
+    expect(banco.estado.stgChamado).toHaveLength(0);
   });
 
   it('listas de recorte vazias em ref_dominio: a coleta não começa', async () => {
