@@ -1,6 +1,6 @@
 import type { FaixaDias, FaixaHistograma } from '@metricas-dspd/contratos'
 import type { Amostra } from './amostra'
-import { publicavel } from './estatistica'
+import { PISO_AMOSTRA, publicavel } from './estatistica'
 import { percentil } from './percentil'
 
 export interface DefFaixa {
@@ -146,11 +146,12 @@ const FECHADAS_CICLO = 8
 
 /**
  * Faixas de dias úteis do tempo de ciclo (O3) de UMA classe (tipo): largura fixa, 8 faixas fechadas e a última
- * aberta ("24+" com largura 3). Só conta; nenhum percentil muda. Null abaixo de 20 itens (mesma regra do histograma).
+ * aberta ("24+" com largura 3). Só conta; nenhum percentil muda. Devolve as faixas a partir de 1 item (decisão 11a);
+ * quem chama separa a amostra pequena (1 a 19, `amostraPequena`) do publicável (20 ou mais). Null só com 0 item.
  * A largura sai do P85 da própria amostra, para que o "prazo seguro" caia numa faixa fechada quando couber.
  */
 export function faixasDiasCiclo(a: Amostra): FaixaDias[] | null {
-  if (!publicavel(a.valores.length)) return null
+  if (a.valores.length < PISO_AMOSTRA) return null
   const p85 = percentil(a.valores, 0.85)
   const largura = LARGURAS_CICLO.find((w) => p85 < FECHADAS_CICLO * w) ?? LARGURA_CICLO_MAXIMA
   const defs: DefFaixa[] = []
@@ -164,4 +165,13 @@ export function faixasDiasCiclo(a: Amostra): FaixaDias[] | null {
     ate: f.max,
     contagem: f.contagem,
   }))
+}
+
+/**
+ * Rótulo da faixa (entre as `faixas` do O3 já calculadas) em que cai um valor em dias úteis: o mesmo `indiceFaixa`
+ * (floor) que contou os itens, para o front não repetir arredondamento.
+ */
+export function rotuloDaFaixaDias(valor: number, faixas: readonly FaixaDias[]): string {
+  const defs: DefFaixa[] = faixas.map((f) => ({ min: f.de, max: f.ate }))
+  return (faixas[indiceFaixa(valor, defs)] as FaixaDias).rotulo
 }

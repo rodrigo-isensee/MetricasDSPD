@@ -38,6 +38,8 @@ describe('CA-8 (113-o3-grafico): o campo novo é o único a mais', () => {
     expect(cDepois?.estatistica.status).toBe('ok')
     expect(cDepois?.faixasDias).toBeDefined()
     expect(cAntes).not.toHaveProperty('faixasDias')
+    expect(cDepois?.faixasDasLinhas).toBeDefined()
+    expect(cAntes).not.toHaveProperty('faixasDasLinhas')
 
     expect(cDepois?.estatistica).toEqual(cAntes?.estatistica)
     expect(cDepois?.n).toBe(cAntes?.n)
@@ -47,7 +49,7 @@ describe('CA-8 (113-o3-grafico): o campo novo é o único a mais', () => {
     const semFaixas = (r: typeof depois) =>
       JSON.stringify({
         ...r,
-        classes: r.classes.map(({ faixasDias: _f, ...resto }) => resto),
+        classes: r.classes.map(({ faixasDias: _f, faixasDasLinhas: _l, ...resto }) => resto),
       })
     expect(semFaixas(depois)).toBe(semFaixas(antes))
   })
