@@ -4,13 +4,13 @@ import { completarReferencia } from '../fixtures/referencia-completa'
 
 // K-466 (pedido 112, E2.27): a Visão geral com partes sem dado real (`semDadoReal`) nunca traz número nelas, diz o motivo em frase de quem
 // usa o painel, não estoura a largura e passa no axe. A resposta da API é simulada por page.route (a massa do E2E não traz `semDadoReal`).
-// A frase abaixo repete a de web/src/features/visao-geral/textos.ts (fraseDoMotivo): o projeto do e2e não importa do web (alias `@/` e
+// A frase abaixo repete a de web/src/lib/fraseDoMotivo.ts (MOTIVO_ESCALA_NAO_PROJETADA): o projeto do e2e não importa do web (alias `@/` e
 // pacote contratos fora do seu tsconfig); se a frase mudar lá, mude aqui.
 // Roda contra a SPA em VITE_FONTE=api e o stub do back (E2E_API_URL); o QA roda, não o front.
 const MOTIVO_ESCALA =
   'escala da prioridade dos chamados não projetada (dim_chamado.escala_p); o dono roda o ac:reprojetar-escala'
 const FRASE_ESCALA =
-  'A escala de prioridade (P1 a P5) dos chamados ainda não está disponível; por isso este indicador não é calculado por prioridade.'
+  'A escala de prioridade (P1 a P5) dos chamados ainda não foi calculada na base.'
 const INTERVALO = { inicio: '2026-07-18', fim: '2026-10-09' }
 const JANELA = { ...INTERVALO, unidade: 'semanas', quantidade: 12 }
 

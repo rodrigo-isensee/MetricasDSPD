@@ -1,5 +1,9 @@
 import { useState } from 'react'
-import { TEXTO_NOTA_S12, type FiltrosSustentacao } from '@metricas-dspd/contratos'
+import {
+  MOTIVO_FONTE_REAL_NAO_DEFINIDA,
+  TEXTO_NOTA_S12,
+  type FiltrosSustentacao,
+} from '@metricas-dspd/contratos'
 import { Barras, Histograma } from '@/components/charts'
 import {
   AmostraInsuficiente,
@@ -10,6 +14,7 @@ import {
   TabelaDados,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { fmtInteiro, fmtMes, fmtPct, textoJanela } from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
 import { fmtHU } from '@/features/sustentacao/formatar'
@@ -43,7 +48,7 @@ export function CartaoO17({ filtros }: P) {
           {r.porCausa === null ? (
             <EstadoSemDadoReal
               codigo="O17-causa-raiz"
-              motivo={r.motivoCausaRaiz ?? 'causa raiz sem dado real'}
+              motivo={fraseDoMotivo(r.motivoCausaRaiz ?? MOTIVO_FONTE_REAL_NAO_DEFINIDA)}
             />
           ) : (
             <Barras

@@ -14,7 +14,7 @@ import {
 import { textoSeloFrescor, type FonteDoCartao, type TextoNota } from '@/components/ui'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { ROTULO_FILTRO, ROTULO_PERIODO } from '@/features/filtros/paineis'
-import { fraseDoMotivo } from '@/features/visao-geral/textos'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { aplicaveisDe } from '@/features/painel/propsCartao'
 import { fmtData, fmtDataHora, fmtInteiro, fmtNumero, textoJanela } from '@/lib/formatar'
 

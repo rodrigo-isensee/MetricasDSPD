@@ -20,6 +20,7 @@ import type { FiltroFluxoChave } from '@metricas-dspd/contratos'
 /** Filtros que podem atuar num cartão do fluxo: os do contrato e o Setor (097 L11; entra no contrato com o L10b). */
 export type FiltroCartaoChave = FiltroFluxoChave | 'setor'
 import { SemDadoRealErro } from '@/data/http/SemDadoRealErro'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { fmtInteiro, fmtIntervalo } from '@/lib/formatar'
 import { AlternarTabela } from './AlternarTabela'
 import { AvisoCriterio } from './AvisoCriterio'
@@ -408,7 +409,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
             )}
             {semDadoReal && (
               <div className="mt-3">
-                <EstadoSemDadoReal codigo={p.codigo} motivo={motivoSemDadoReal} />
+                <EstadoSemDadoReal codigo={p.codigo} motivo={fraseDoMotivo(motivoSemDadoReal)} />
               </div>
             )}
             {estado === 'vazio' && (

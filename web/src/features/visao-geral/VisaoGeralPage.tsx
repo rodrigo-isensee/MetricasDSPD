@@ -28,6 +28,7 @@ import {
   useModoMock,
 } from '@/data'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { fmtData, fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
 import {
   NOME_DO_NIVEL,
@@ -37,7 +38,6 @@ import {
   termoAlerta,
   termoIndicador,
   ROTULO_LINK_NIVEL,
-  fraseDoMotivo,
   textoIndicador,
   type Indicador,
 } from './textos'
