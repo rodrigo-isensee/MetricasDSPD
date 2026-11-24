@@ -96,6 +96,7 @@ export function CartaoO15({ filtros }: { filtros: FiltrosFluxo }) {
               descricao="Bugs por fase de detecção, na ordem do processo"
               unidade="bugs"
               modo="empilhado"
+              somaTotal
               categorias={d.fases.map((f) => ({
                 rotulo: f.fase,
                 valores: Object.fromEntries(

@@ -348,7 +348,10 @@ describe('Histograma', () => {
       />,
     )
     const linha = screen.getByRole('row', { name: /3-5/ })
-    expect(within(linha).getByRole('cell')).toHaveTextContent('0')
+    // Uma célula por classe e a coluna Total (K-604): todas em zero.
+    const celulas = within(linha).getAllByRole('cell')
+    expect(celulas.length).toBeGreaterThan(0)
+    for (const c of celulas) expect(c).toHaveTextContent('0')
   })
 })
 

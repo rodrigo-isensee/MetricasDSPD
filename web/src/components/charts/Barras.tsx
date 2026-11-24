@@ -99,6 +99,11 @@ export interface BarrasProps {
   /** `vertical` = colunas; `horizontal` = barras horizontais. */
   orientacao?: 'vertical' | 'horizontal'
   modo?: 'agrupado' | 'empilhado' | 'percentual'
+  /**
+   * Liga o total da coluna (dica, rótulo acessível e tabela) nas barras empilhadas. Só para contagens, que
+   * somam com sentido; tempos (medianas por bloco, T1) e proporções ficam sem total (K-604).
+   */
+  somaTotal?: boolean
   /** Unidade para eixo e tabela ("itens", "dias úteis", "%"). */
   unidade?: string
   formatar?: (v: number) => string
@@ -225,6 +230,7 @@ export function Barras({
   series,
   orientacao = 'vertical',
   modo = 'agrupado',
+  somaTotal = false,
   unidade = 'itens',
   formatar = (v) => fmtInteiro(v),
   referencias = [],
@@ -293,6 +299,23 @@ export function Barras({
         : (s.padrao ?? (semPadrao >= 2 ? (PADROES[i % PADROES.length] as Padrao) : 'liso')),
     }))
     .filter((s) => categorias.some((c) => c.valores[s.chave] != null))
+  // Dica e tabela das empilhadas trazem o total da coluna primeiro: soma dos valores recebidos, sem métrica nova.
+  // Fora do percentual e de unidade em %, onde os valores já são proporções e a soma não é contagem.
+  const comTotal = somaTotal && modo === 'empilhado' && unidade !== '%'
+  const totalDe = (c: CategoriaBarra) => cfg.reduce((t, s) => t + (c.valores[s.chave] ?? 0), 0)
+  const semValor = (c: CategoriaBarra) => cfg.every((s) => c.valores[s.chave] == null)
+  const textoTotal = (c: CategoriaBarra) =>
+    `${c.rotulo}: ${formatar(totalDe(c))} ${unidade}${c.emAndamento ? ' (em andamento, ainda pode mudar)' : ''}`
+  const totais = new Map(
+    comTotal
+      ? noGrafico
+          .filter((c) => !semValor(c))
+          .map(
+            (c) =>
+              [c.emAndamento ? `${c.rotulo} (em andamento)` : c.rotulo, textoTotal(c)] as const,
+          )
+      : [],
+  )
   const fmtEixo = (v: number) => (modo === 'percentual' ? `${Math.round(v * 100)}%` : formatar(v))
 
   const agrupou =
@@ -304,6 +327,9 @@ export function Barras({
       titulo: `${s.rotulo} (${unidade})`,
       alinhar: 'direita' as const,
     })),
+    ...(comTotal
+      ? [{ chave: '__total', titulo: `Total (${unidade})`, alinhar: 'direita' as const }]
+      : []),
     ...(linha
       ? [
           {
@@ -334,6 +360,7 @@ export function Barras({
         c.valores[s.chave] == null ? '—' : formatar(c.valores[s.chave] as number),
       ]),
     ),
+    ...(comTotal ? { __total: semValor(c) ? '—' : formatar(totalDe(c)) } : {}),
     ...(linha
       ? {
           __linha:
@@ -361,6 +388,9 @@ export function Barras({
                 formatar(plano.todas.reduce((t, c) => t + (c.valores[s.chave] ?? 0), 0)),
               ]),
             ),
+            ...(comTotal
+              ? { __total: formatar(plano.todas.reduce((t, c) => t + totalDe(c), 0)) }
+              : {}),
             __no: '',
           },
         ]
@@ -546,6 +576,13 @@ export function Barras({
                 formatar={(v, k) =>
                   k === linha?.chave ? (linha.formatar ?? formatar)(v) : formatar(v)
                 }
+                {...(comTotal
+                  ? {
+                      total: (rotulo: string | number) => totais.get(String(rotulo)),
+                      unidade,
+                      cores: Object.fromEntries(cfg.map((s) => [s.chave, corSerie(s.cor)])),
+                    }
+                  : {})}
                 {...(plano?.outros
                   ? {
                       nota: (rotulo: string | number) =>
@@ -603,6 +640,12 @@ export function Barras({
                     }
                     stroke={empilha ? 'var(--superficie)' : corSerie(cor)}
                     strokeWidth={empilha ? 2 : s.padrao === 'contorno' ? 2 : 1}
+                    {...(comTotal && noGrafico[i] && !semValor(noGrafico[i])
+                      ? {
+                          role: 'img',
+                          'aria-label': `${textoTotal(noGrafico[i])}. ${s.rotulo}: ${formatar(noGrafico[i].valores[s.chave] ?? 0)} ${unidade}`,
+                        }
+                      : {})}
                   />
                 )
               })}

@@ -61,6 +61,7 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
             descricao="Entregas por mês, com e sem bug, e densidade de bugs"
             unidade="cards"
             modo="empilhado"
+            somaTotal
             categorias={d.meses.map((m) => ({
               rotulo: m.emApuracaoAte
                 ? `${fmtMes(m.mes)} (em apuração até ${fmtDataCurta(m.emApuracaoAte)})`

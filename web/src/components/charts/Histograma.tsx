@@ -47,6 +47,7 @@ export function Histograma({
       categorias={categorias}
       series={series}
       modo={empilhado ? 'empilhado' : 'agrupado'}
+      somaTotal={empilhado}
       unidade={unidadeY}
       descricao={`${descricao} (faixas em ${unidadeX})`}
       altura={altura}

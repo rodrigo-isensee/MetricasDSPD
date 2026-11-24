@@ -321,6 +321,7 @@ export function CartaoO11({ filtros }: P) {
           <Barras
             descricao="Backlog no fim de cada mês: em definição e pronto"
             modo="empilhado"
+            somaTotal
             unidade="itens"
             categorias={r.meses.map((m) => ({
               rotulo: fmtMes(m.mes),
@@ -411,6 +412,7 @@ export function CartaoO14({ filtros }: P) {
             descricao="Itens entregues por origem da demanda, por tipo"
             orientacao="horizontal"
             modo="empilhado"
+            somaTotal
             unidade="itens entregues"
             larguraRotulos={larguraRotulos}
             categorias={linhas.map((l) => ({

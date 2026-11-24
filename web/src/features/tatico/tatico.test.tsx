@@ -65,6 +65,9 @@ describe('T1 lead time por prioridade', () => {
     const tab = within(el).getByTestId('tabela-T1')
     expect(within(tab).getByText(/Média \(P85 do total: 60 dias úteis\)/)).toBeInTheDocument()
     expect(within(tab).queryByText(/Crítica/)).not.toBeInTheDocument()
+    // K-604: o T1 empilha medianas por bloco; somar seria número de tempo novo, então não há coluna Total
+    expect(within(tab).queryByRole('columnheader', { name: /^Total/ })).toBeNull()
+    expect(el.querySelectorAll('[role="img"][aria-label*="Total"]')).toHaveLength(0)
     expect(el).toHaveTextContent('Leia junto com Demanda × capacidade (T4)')
     // K-444: único conteúdo do <p>: alvo de 44 px no toque, inline-flex para o min-height valer
     expect(within(el).getByRole('link', { name: /Leia junto com Demanda/ })).toHaveClass(

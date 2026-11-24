@@ -90,6 +90,7 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
             }))}
             series={series}
             modo={porTipo ? 'empilhado' : 'agrupado'}
+            somaTotal={porTipo}
             unidade="itens"
             semLegenda={!porTipo}
             {...(faixa?.status === 'ok'

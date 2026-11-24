@@ -69,6 +69,7 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
             unidade={prop ? '%' : 'chamados'}
             formatar={prop ? (v) => fmtPct(v, 0) : fmtInteiro}
             modo="empilhado"
+            somaTotal={!prop}
             categorias={d.meses.map((x) => ({
               rotulo: fmtMes(x.mes),
               emAndamento: x.emAndamento,

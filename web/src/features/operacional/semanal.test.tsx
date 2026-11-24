@@ -107,8 +107,8 @@ describe('O7 entrada x saída (A1 a A5, R9)', () => {
     const tabelaGrafico = within(el).getByRole('table', {
       name: 'Entrada e saída por mês, empilhadas por tipo',
     })
-    expect(tabelaGrafico).toHaveTextContent(/ago\S*\/2026 entrada/i)
-    expect(tabelaGrafico).toHaveTextContent(/ago\S*\/2026 saída/i)
+    expect(tabelaGrafico).toHaveTextContent(/ago\S*\/2026 - entrada/i)
+    expect(tabelaGrafico).toHaveTextContent(/ago\S*\/2026 - saída/i)
     // Valores, não só rótulos: em ago/2026 a entrada é 3 e a saída é 2 (por tipo); a saída não pode trazer a entrada.
     const celulas = (re: RegExp) => {
       const linha = within(tabelaGrafico)
@@ -117,9 +117,9 @@ describe('O7 entrada x saída (A1 a A5, R9)', () => {
       if (!linha) throw new Error(`linha ${String(re)} ausente da tabela`)
       return [...linha.querySelectorAll('td')].map((c) => c.textContent.trim())
     }
-    expect(celulas(/ago\S*\/2026 entrada/i)).toEqual(['3', '3'])
-    expect(celulas(/ago\S*\/2026 saída/i)).toEqual(['2', '2'])
-    expect(celulas(/out\S*\/2026 saída/i)).toEqual(['0', '0'])
+    expect(celulas(/ago\S*\/2026 - entrada/i)).toEqual(['3', '3', '6'])
+    expect(celulas(/ago\S*\/2026 - saída/i)).toEqual(['2', '2', '4'])
+    expect(celulas(/out\S*\/2026 - saída/i)).toEqual(['0', '0', '0'])
     // Eixo curto: E e S em cada barra e o mês uma vez (UX O7-1).
     expect(
       within(el).getByText(
