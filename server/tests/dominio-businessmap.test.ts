@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  ARQUIVO_DOMINIO_BM, criarEsquemaDominioBm, fasesDeLinhas, prioridadesDeLinhas, reguaDeLinhas, TIPOS_SELECAO_UNICA, TAMANHO_MAXIMO_ARQUIVO, analisarDominioBm, dominiosDeLinhas, lerDominioBm, listasDoArquivo, sincronizarDominioBm,
+  ARQUIVO_DOMINIO_BM, criarEsquemaDominioBm, fasesDeLinhas, prioridadesDeLinhas, reguaDeLinhas, TIPOS_SELECAO_UNICA, TAMANHO_MAXIMO_ARQUIVO, analisarDominioBm, dominiosDeLinhas, lerDominioBm, listasDoArquivo, referenciaDaVersaoBm, sincronizarDominioBm,
 } from '../src/modulos/businessmap/dominio-businessmap.js';
 import { reguaSoDeTimesDaReferencia } from '../src/modulos/businessmap/projetor.js';
 import { TIMES } from '../migrations/0019_bm_carga_inicial_times.js';
@@ -270,7 +270,7 @@ describe('sincronizarDominioBm (dublê de PostgreSQL)', () => {
     expect(sql.filter((t) => t.startsWith('INSERT INTO dspd_bm.ref_dominio'))).toHaveLength(2);
     expect(sql.join('\n')).not.toMatch(/dspd_ac|DELETE|TRUNCATE/);
     const versao = d.chamadas.find((c) => c.texto.includes('INSERT INTO dspd_core.ref_versao_criterio'))!;
-    expect(versao.valores).toEqual([HOJE, 'Teste do bm:ref-sync', 'Teste', `069:ref-bm-campos:${lido.sha256}`, AGORA.toISOString()]);
+    expect(versao.valores).toEqual([HOJE, 'Teste do bm:ref-sync', 'Teste', `069:ref-bm-campos:${lido.sha256}:${HOJE}`, AGORA.toISOString()]);
     expect(d.chamadas.find((c) => c.texto.includes('campo = ANY'))!.valores).toEqual([['campo_customizado', 'area_solicitante', 'valor_id_area_solicitante', 'motivo_bloqueio', 'setor_quadro', 'prioridade_severidade', 'fase_deteccao_coluna', 'tamanho_regua']]);
   });
 
@@ -294,6 +294,17 @@ describe('sincronizarDominioBm (dublê de PostgreSQL)', () => {
     expect(r).toMatchObject({ inseridas: 0, fechadas: 0, versaoRegistrada: false });
     expect(r.recusados.map((x) => x.campo)).toEqual(['campo_customizado']);
     expect(retro.chamadas.some((c) => /^(INSERT|UPDATE)/.test(c.texto))).toBe(false);
+  });
+
+  it('K-234 L1: a referência da versão leva o sha e o dia; mesmo arquivo em outro dia gera referência diferente, e no mesmo dia a versão existente não duplica', async () => {
+    expect(referenciaDaVersaoBm(lido.sha256, '2026-11-04')).toBe(`069:ref-bm-campos:${lido.sha256}:2026-11-04`);
+    expect(referenciaDaVersaoBm(lido.sha256, '2026-11-05')).not.toBe(referenciaDaVersaoBm(lido.sha256, '2026-11-04'));
+    const novo = criarDublePg(() => []);
+    await sincronizarDominioBm(novo.pool, S, lido, HOJE, AGORA);
+    const consulta = novo.chamadas.find((c) => c.texto.includes('FROM dspd_core.ref_versao_criterio'))!;
+    expect(consulta.valores).toEqual([`069:ref-bm-campos:${lido.sha256}:${HOJE}`]);
+    const jaExiste = criarDublePg((c) => (c.texto.includes('SELECT 1 FROM dspd_core.ref_versao_criterio') ? [{ '?column?': 1 }] : []));
+    expect(await sincronizarDominioBm(jaExiste.pool, S, lido, HOJE, AGORA)).toMatchObject({ inseridas: 2, versaoRegistrada: false });
   });
 
   describe('K-383: grava por campo, append-only', () => {

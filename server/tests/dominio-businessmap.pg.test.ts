@@ -45,7 +45,7 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
   const linhas = async (c: pg.PoolClient, campoRef: string): Promise<{ codigo: string; rotulo: string; vigente_de: string; vigente_ate: string | null }[]> =>
     (await c.query(`SELECT codigo, rotulo, vigente_de::text, vigente_ate::text FROM ${S.bm}.ref_dominio WHERE campo = $1 ORDER BY codigo, vigente_de`, [campoRef])).rows;
   const versoes = async (c: pg.PoolClient, sha: string): Promise<number> =>
-    Number((await c.query(`SELECT count(*) AS n FROM ${S.core}.ref_versao_criterio WHERE dominio = 'businessmap' AND referencia = $1`, [referenciaDaVersaoBm(sha)])).rows[0].n);
+    Number((await c.query(`SELECT count(*) AS n FROM ${S.core}.ref_versao_criterio WHERE dominio = 'businessmap' AND referencia LIKE $1`, [`069:ref-bm-campos:${sha}:%`])).rows[0].n);
 
   it('o arquivo real (campos 48 Causa Raiz com 12 opções, 49 Origem da Demanda com 6 e 51 Responsabilidade do Atraso com 3, com as listas valor_id_*, mapa priority -> severidade) grava as linhas do arquivo (os 3 campos, suas opções e os value_id, 6 setores, 4 de prioridade, as colunas da fase de detecção, as 63 linhas da régua de tamanho e os 11 motivos de bloqueio), registra a versão de critério com as métricas afetadas O8, O14, O17, BLOQUEADOS, O2, O19, T10 e T12 (E7.102, E7.203, E7.184 e E7.214 chegam juntas) e repetir não grava mais nada', async () => {
     await comoRef(async (pool, c) => {
@@ -98,7 +98,7 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       expect(await versoes(c, real.sha256)).toBe(1);
       const metricas = (await c.query(
         `SELECT m.metrica_id FROM ${S.core}.ref_versao_criterio v JOIN ${S.core}.ref_versao_criterio_metrica m USING (versao_id) WHERE v.referencia = $1`,
-        [referenciaDaVersaoBm(real.sha256)])).rows.map((r) => r.metrica_id);
+        [referenciaDaVersaoBm(real.sha256, D1)])).rows.map((r) => r.metrica_id);
       expect(metricas.sort()).toEqual(['BLOQUEADOS', 'O14', 'O17', 'O19', 'O2', 'O8', 'T10', 'T12']);
       expect(await sincronizarDominioBm(pool, S, real, D2, AGORA)).toMatchObject({ inseridas: 0, fechadas: 0, versaoRegistrada: false });
       expect(await versoes(c, real.sha256)).toBe(1);
@@ -114,6 +114,21 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       const r2 = await sincronizarDominioBm(pool, S, analisarDominioBm(t([], 'm2')), D2, AGORA);
       expect(r2).toMatchObject({ inseridas: 0, fechadas: 1 });
       expect((await linhas(c, 'motivo_bloqueio'))[0]?.vigente_ate).toBe(D2);
+    });
+  });
+
+  it('K-234 L1: voltar ao arquivo A depois do B, em outro dia, registra a terceira versão de critério (referência com o dia)', async () => {
+    await comoRef(async (pool, c) => {
+      const A = analisarDominioBm(texto([campo('Area Um')]), TIPOS);
+      const B = analisarDominioBm(texto([campo('Area Dois')]), TIPOS);
+      const D3 = '2026-11-06';
+      expect(await sincronizarDominioBm(pool, S, A, D1, AGORA)).toMatchObject({ versaoRegistrada: true });
+      expect(await sincronizarDominioBm(pool, S, B, D2, AGORA)).toMatchObject({ versaoRegistrada: true });
+      expect(await sincronizarDominioBm(pool, S, A, D3, AGORA)).toMatchObject({ versaoRegistrada: true });
+      expect(await versoes(c, A.sha256)).toBe(2);
+      expect(await versoes(c, B.sha256)).toBe(1);
+      const refs = (await c.query(`SELECT referencia FROM ${S.core}.ref_versao_criterio WHERE dominio = 'businessmap' AND referencia LIKE $1`, [`069:ref-bm-campos:${A.sha256}:%`])).rows.map((r) => r.referencia).sort();
+      expect(refs).toEqual([referenciaDaVersaoBm(A.sha256, D1), referenciaDaVersaoBm(A.sha256, D3)]);
     });
   });
 
