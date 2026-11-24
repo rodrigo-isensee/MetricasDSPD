@@ -13,6 +13,9 @@ import { novaColeta, poolDe, S, url } from './pg/ctx.js';
 // 9029 cards): o arquivo da F3 do autor conta linhas por quadro e não pode ver as daqui. Cada teste usa um `inicio` próprio,
 // porque a retomada da carga olha a última carga de todos os quadros.
 const d = describe.skipIf(!url);
+// Mesmo endereço dos outros arquivos .pg: a base do controle de parâmetros (K-234) é a última coleta de sucesso do banco inteiro; outro host aqui
+// recusa com parametros-mudaram (host_sha256) antes de a falha no meio da página acontecer.
+const HOST = 'bm.exemplo.test';
 const QR = 9028;
 const QC = 9029;
 const base = 700_000_000 + Math.floor(Math.random() * 90_000_000);
@@ -40,7 +43,12 @@ d('QA da F3 (E2.49): motivo por chave, transição inválida, incremental com ar
   let dono: pg.Pool, coletor: pg.Pool, ref: pg.Pool;
   const servidores: ServidorBm[] = [];
   beforeAll(() => { dono = poolDe(); coletor = poolDe('dspd_coletor'); ref = poolDe('dspd_ref'); });
-  afterEach(async () => { for (const s of servidores.splice(0)) await s.fechar(); });
+  afterEach(async () => {
+    for (const s of servidores.splice(0)) await s.fechar();
+    // Cada teste usa um quadro próprio (QR, QC) e o controle de parâmetros (K-234) compara `quadros_sha256` com a última coleta de sucesso do banco:
+    // a de um teste viraria a base do seguinte e recusaria com parametros-mudaram antes do cenário dele. Sai da base ao fim de cada teste (a trava em si não muda).
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor = 'bm-f3/1' AND status = 'sucesso' AND parametros ->> 'quadros_sha256' IS NOT NULL`);
+  });
   afterAll(async () => {
     // as coletas daqui não podem aparecer no estado de coleta dos outros testes (tarefa coleta_incremental); o staging fica (append-only)
     await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor = 'bm-f3/1')`);
@@ -54,7 +62,7 @@ d('QA da F3 (E2.49): motivo por chave, transição inválida, incremental com ar
     servidores.push(s);
     return s;
   }
-  const deps = (s: ServidorBm, agora: () => Date, pool: PoolLike = coletor): DepsColeta => ({ cliente: cliente(s), pool, S, quadros: [QC], hostBase: 'bm.qa.test', agora });
+  const deps = (s: ServidorBm, agora: () => Date, pool: PoolLike = coletor): DepsColeta => ({ cliente: cliente(s), pool, S, quadros: [QC], hostBase: HOST, agora });
   const n = async (sql: string, params: unknown[] = []): Promise<number> => Number((await dono.query<{ n: string }>(sql, params)).rows[0]!.n);
   const em = (iso: string) => () => new Date(iso);
 
@@ -69,7 +77,7 @@ d('QA da F3 (E2.49): motivo por chave, transição inválida, incremental com ar
     };
   }
   const depsComando = (s: ServidorBm, poolRef: PoolLike, agora: () => Date): DepsComando => ({
-    cliente: cliente(s), poolColetor: coletor, poolRef, conf: lerConferencia(), quadros: [QR], hostBase: 'bm.qa.test', agora, S,
+    cliente: cliente(s), poolColetor: coletor, poolRef, conf: lerConferencia(), quadros: [QR], hostBase: HOST, agora, S,
   });
 
   it('CT-A: mudança de significado só grava quando TODAS as chaves pendentes têm motivo; a chave dita sai das pendentes; processo e correção por chave vão para a linha certa', async () => {

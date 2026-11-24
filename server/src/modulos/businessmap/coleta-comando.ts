@@ -20,11 +20,13 @@ export interface ArgsColeta {
   motivo?: Motivo | MotivosPorChave;
   /** Projeta o staging logo depois da coleta, na mesma execução: é o que leva os responsáveis lidos em memória ao projetor (I-2). */
   projetar?: boolean;
+  /** K-234: reconhece mudança de endereço ou de quadros (a lista mudada recusa até o Lote 3). */
+  reconhecerMudanca?: boolean;
 }
 
 const TABELAS_REF = 'ref_quadro|ref_workflow|ref_coluna|ref_tipo_card';
 const MOTIVO_CHAVE = new RegExp(`^--motivo-chave=(${TABELAS_REF}):([0-9A-Za-z|_-]{1,64})=(processo|correcao)$`);
-const USO = 'uso: bm:coleta carga-inicial|incremental [--inicio=AAAA-MM-DD (só carga-inicial)] [--motivo=processo|correcao | --motivo-chave=tabela:chave=processo|correcao ...] [--projetar]';
+const USO = 'uso: bm:coleta carga-inicial|incremental [--inicio=AAAA-MM-DD (só carga-inicial)] [--motivo=processo|correcao | --motivo-chave=tabela:chave=processo|correcao ...] [--projetar] [--reconhecer-mudanca]';
 
 /** Argumentos do comando. Qualquer coisa fora do formato é recusada com a linha de uso (sem eco do valor recebido). */
 export function analisarArgumentos(argv: readonly string[]): ArgsColeta {
@@ -33,12 +35,14 @@ export function analisarArgumentos(argv: readonly string[]): ArgsColeta {
   let inicio: string | undefined;
   let global: Motivo | undefined;
   let projetar = false;
+  let reconhecer = false;
   const porChave = new Map<string, Motivo>();
   for (const o of opcoes) {
     const i = /^--inicio=(\d{4}-\d{2}-\d{2})$/.exec(o);
     const g = /^--motivo=(processo|correcao)$/.exec(o);
     const k = MOTIVO_CHAVE.exec(o);
     if (o === '--projetar' && !projetar) projetar = true;
+    else if (o === '--reconhecer-mudanca' && !reconhecer) reconhecer = true;
     else if (i !== null && modo === 'carga-inicial' && inicio === undefined && !Number.isNaN(Date.parse(i[1]!))) inicio = i[1]!;
     else if (g !== null && global === undefined) global = g[1] as Motivo;
     else if (k !== null) porChave.set(`${k[1]} ${k[2]}`, k[3] as Motivo);
@@ -47,7 +51,7 @@ export function analisarArgumentos(argv: readonly string[]): ArgsColeta {
   if (global !== undefined && porChave.size > 0) throw new ErroColetaBm('uso', `${USO} (use --motivo ou --motivo-chave, não os dois)`);
   return {
     modo, ...(inicio === undefined ? {} : { inicio }), ...(global !== undefined ? { motivo: global } : porChave.size > 0 ? { motivo: porChave } : {}),
-    ...(projetar ? { projetar } : {}),
+    ...(projetar ? { projetar } : {}), ...(reconhecer ? { reconhecerMudanca: true } : {}),
   };
 }
 
@@ -118,6 +122,7 @@ export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<
   const r = await comTravaDaFonte(d.poolColetor, 'businessmap', async () => {
     const coleta = await coletarCards({
       cliente: d.cliente, pool: d.poolColetor, ...(d.S === undefined ? {} : { S: d.S }), quadros: d.quadros, hostBase: d.hostBase, agora: d.agora,
+      ...(args.reconhecerMudanca === true ? { reconhecerMudanca: true } : {}),
       ...(d.paginaTamanho === undefined ? {} : { paginaTamanho: d.paginaTamanho }),
       etapaReferencia: etapaReferencia(d, agora.toISOString().slice(0, 10), args.inicio ?? inicioDaCarga(agora), args.motivo),
       ...(args.projetar === true ? { responsaveis } : {}),

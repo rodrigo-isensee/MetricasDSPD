@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.js';
 import { contarColetasDoSeed, descreverColetasDoSeed, tomarTravaDoSeed } from '../../plataforma/db/guarda-seed.js';
@@ -6,6 +5,7 @@ import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/d
 import { ErroBusinessMap, type ClienteHttp } from '../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
 import { CAMPOS_CARD, cardTemEtiqueta, CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, extrairResponsaveis, revisionIdDaTransicao, transicoesDoCard, type DominiosCamposCustomizados, type MapaTagsDeClasse } from './allow-list.js';
+import { conferirParametros, hashesDaColeta } from './controle-coleta.js';
 import { CAMPO_CUSTOMIZADO, PREFIXO_VALOR_ID, dominiosDeLinhas, type LinhaRefDominio } from './dominio-businessmap.js';
 import { ErroReferencia } from './referencia.js';
 import { desembrulhar } from './spike-forma.js';
@@ -44,15 +44,16 @@ export { CAMPOS_CUSTOMIZADOS_FORA };
  * Mapa `field_id` -> domínio (ADR 0020, 4d), montado do `ref_dominio` vigente (carregado do arquivo versionado pelo `bm:ref-sync`, pedido 069 L2-a).
  * Sem linha vigente, o mapa é vazio e nenhum campo é gravado. Os fields 36 e 42 saem do mapa depois da leitura, mesmo que alguém os insira no banco.
  */
-export async function dominiosDaColeta(db: Consultavel, S: Esquemas): Promise<DominiosCamposCustomizados> {
+export async function linhasDaColeta(db: Consultavel, S: Esquemas): Promise<LinhaRefDominio[]> {
   const r = await db.query<LinhaRefDominio>(
     `SELECT campo, codigo, rotulo FROM ${S.bm}.ref_dominio WHERE vigente_ate IS NULL AND campo = ANY($1::text[]) ORDER BY campo, ordem, codigo`,
     [[CAMPO_CUSTOMIZADO, ...COLUNAS_LISTA, ...COLUNAS_LISTA.map((c) => `${PREFIXO_VALOR_ID}${c}`)]]);
-  return dominiosDeLinhas(r.rows);
+  return r.rows;
 }
+export const dominiosDaColeta = async (db: Consultavel, S: Esquemas): Promise<DominiosCamposCustomizados> => dominiosDeLinhas(await linhasDaColeta(db, S));
 
 export class ErroColetaBm extends Error {
-  constructor(readonly codigo: 'uso' | 'sem-marca' | 'trava' | 'configuracao' | 'cards-falhou' | 'dicionario' | 'esquema-com-seed', mensagem: string) {
+  constructor(readonly codigo: 'uso' | 'sem-marca' | 'trava' | 'configuracao' | 'cards-falhou' | 'dicionario' | 'esquema-com-seed' | 'parametros-mudaram' | 'reconhecimento-sem-versao', mensagem: string) {
     super(mensagem);
     this.name = 'ErroColetaBm';
   }
@@ -81,6 +82,8 @@ export interface DepsColeta {
   quadros: readonly number[];
   /** Só para o hash que vai a `ctl_coleta` (E1.2); nunca gravado em claro. */
   hostBase: string;
+  /** `--reconhecer-mudanca` (K-234): segue com endereço ou quadros diferentes da base; a lista mudada ainda recusa até o Lote 3. */
+  reconhecerMudanca?: boolean;
   agora: () => Date;
   paginaTamanho?: number;
   /** Etapa da referência da F2 (transação do papel de referência), rodada depois de abrir a coleta e antes dos cards. */
@@ -121,7 +124,6 @@ const ParametrosCarga = z.object({
 });
 type Paginas = z.infer<typeof ParametrosCarga>['paginas'];
 
-const sha256 = (t: string): string => createHash('sha256').update(t).digest('hex');
 const iso = (d: Date): string => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 const dataUtc = (d: Date): string => d.toISOString().slice(0, 10);
 
@@ -293,16 +295,26 @@ export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<Res
     filtro = () => ({ last_modified_from: desde });
   }
 
+  // K-234: hashes comparados com a base ANTES de abrir a linha, de qualquer GET e da etapa da referência; a recusa não grava o hash novo
+  const linhas = await linhasDaColeta(d.pool, S);
+  const hashes = hashesDaColeta(d.hostBase, d.quadros, linhas);
+  const recusa = await conferirParametros(d.pool, S, hashes, d.reconhecerMudanca === true);
   const parametros = {
-    tipo: modo.tipo, host_sha256: sha256(d.hostBase), quadros_sha256: sha256([...d.quadros].join(',')), paginas,
+    tipo: modo.tipo, ...(recusa === null ? hashes : {}), paginas,
     ...(inicioCarga === null ? {} : { inicio_carga: inicioCarga, iniciada_em: iso(iniciadaEm) }),
   };
-  const dominios = await dominiosDaColeta(d.pool, S);
+  const dominios = dominiosDeLinhas(linhas);
   const aberta = await d.pool.query<{ coleta_id: string }>(
     `INSERT INTO ${S.bm}.ctl_coleta (tarefa, iniciado_em, status, marca_dagua_de, sobreposicao_s, versao_coletor, parametros)
      VALUES ('coleta_incremental', $1, 'em_andamento', $2, $3, $4, $5::jsonb) RETURNING coleta_id`,
     [inicio, marcaDe, modo.tipo === 'incremental' ? SOBREPOSICAO_S : 0, VERSAO_COLETOR, JSON.stringify(parametros)]);
   const coletaId = Number(aberta.rows[0]!.coleta_id);
+  if (recusa !== null) {
+    const texto = `${recusa.codigo} (${recusa.chaves.join(', ')})`; // só nomes de chave
+    await registrarFalha(d.pool, S, coletaId, 'coleta', null, recusa.codigo);
+    await emTransacao(d.pool, (db) => fecharColeta(db, { fonte: 'businessmap', coletaId, status: 'falha', erroResumo: texto, agora: d.agora() }, S));
+    throw new ErroColetaBm(recusa.codigo, texto);
+  }
   const x: Execucao = { d, S, coletaId, filtro, dominios, mapaTags: undefined, vistos: new Set(), falhas: [], motivosPendentes: [], cardsComEtiqueta: 0 };
 
   try {
