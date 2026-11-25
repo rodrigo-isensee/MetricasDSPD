@@ -51,7 +51,7 @@ export function CartaoO5({ filtros }: P) {
       leitura={
         d
           ? primeiro
-            ? `Em ${primeiro.tipo}, a mediana é ${fmtPct(primeiro.medianaPct, 0)} do ciclo em execução; o restante é fila e bloqueio.`
+            ? `Em ${primeiro.tipo}, o item típico passa ${fmtPct(primeiro.medianaPct, 0)} do tempo sendo trabalhado; o resto é fila e bloqueio.`
             : 'Nenhum tipo tem 20 itens: a eficiência não é publicada.'
           : undefined
       }
@@ -62,16 +62,35 @@ export function CartaoO5({ filtros }: P) {
             <Barras
               descricao={`Eficiência de fluxo por tipo, nas últimas ${textoJanela(r.janelaPercentis)}`}
               orientacao="horizontal"
-              unidade="% do ciclo em execução"
+              unidade="% do tempo em execução"
               formatar={(v) => fmtPct(v, 0)}
-              categorias={ok.map((t) => ({
-                rotulo: t.tipo,
-                valores: { mediana: t.medianaPct, agregada: t.agregadaPct },
-              }))}
-              series={[
-                { chave: 'mediana', rotulo: 'Mediana por item' },
-                { chave: 'agregada', rotulo: 'Razão agregada' },
+              semLegenda
+              categorias={ok.map((t) => ({ rotulo: t.tipo, valores: { mediana: t.medianaPct } }))}
+              series={[{ chave: 'mediana', rotulo: 'Mediana por item' }]}
+            />
+          )}
+          {ok.length > 0 && (
+            <TabelaDados
+              codigo="O5"
+              legenda="Eficiência de fluxo por tipo: mediana por item e razão agregada"
+              colunas={[
+                { chave: 'tipo', titulo: 'Tipo' },
+                {
+                  chave: 'mediana',
+                  titulo: 'Mediana por item (% do tempo em execução)',
+                  alinhar: 'direita',
+                },
+                {
+                  chave: 'agregada',
+                  titulo: 'Razão agregada (% do tempo em execução)',
+                  alinhar: 'direita',
+                },
               ]}
+              linhas={ok.map((t) => ({
+                tipo: t.tipo,
+                mediana: fmtPct(t.medianaPct, 0),
+                agregada: fmtPct(t.agregadaPct, 0),
+              }))}
             />
           )}
           {ok.length === 0 && (
@@ -81,7 +100,9 @@ export function CartaoO5({ filtros }: P) {
             <ListaInsuficientes itens={faltam.map((t) => ({ rotulo: t.tipo, n: t.n }))} />
           )}
           <Leia>
-            Leia ao lado do tempo de ciclo (O3). Fila e bloqueio contam como não-execução.
+            Leia ao lado do tempo de ciclo (O3). Fila e bloqueio contam como não-execução. A barra
+            mostra o item típico (a mediana); a razão agregada, na tabela, vê o conjunto: quanto do
+            tempo de todos os itens do tipo, somados, foi de execução.
           </Leia>
         </div>
       )}
@@ -108,7 +129,7 @@ export function CartaoO6({ filtros }: P) {
       leitura={
         d
           ? primeiro
-            ? `Prioridade ${primeiro.classe}: P85 ÷ P50 = ${fmtNumero(primeiro.razao, 1)} (P50 ${fmtDiasUteis(primeiro.p50)}, P85 ${fmtDiasUteis(primeiro.p85)}).`
+            ? `Em ${primeiro.classe}, o prazo seguro é ${fmtNumero(primeiro.razao, 1)} vezes o tempo típico (${fmtDiasUteis(primeiro.p85)} contra ${fmtDiasUteis(primeiro.p50)}).`
             : maioriaSemPrioridade(d.semPrioridade)
               ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem 20 itens e a razão não é publicada.'
               : 'Nenhuma prioridade tem 20 itens: a razão não é publicada.'
@@ -119,25 +140,29 @@ export function CartaoO6({ filtros }: P) {
         <div className="flex flex-col gap-3">
           {ok.length > 0 && (
             <Barras
-              descricao="Razão P85 ÷ P50 do tempo de ciclo, por prioridade"
-              unidade="P85 ÷ P50"
+              descricao="Quanto o prazo seguro é maior que o tempo típico, por prioridade"
+              unidade="vezes"
               formatar={(v) => fmtNumero(v, 1)}
               semLegenda
               categorias={ok.map((c) => ({ rotulo: c.classe, valores: { razao: c.razao } }))}
-              series={[{ chave: 'razao', rotulo: 'P85 ÷ P50' }]}
+              series={[{ chave: 'razao', rotulo: 'Vezes o tempo típico' }]}
               referencias={[
                 { valor: r.alvoMax, rotulo: `Referência: abaixo de ${fmtNumero(r.alvoMax, 1)}` },
               ]}
             />
           )}
           {ok.length === 0 && (
-            <AmostraInsuficiente n={maiorN(faltam)} codigo="O6" oQue="A razão P85 ÷ P50" />
+            <AmostraInsuficiente
+              n={maiorN(faltam)}
+              codigo="O6"
+              oQue="A razão entre o prazo seguro (P85) e o tempo típico (P50)"
+            />
           )}
           {ok.length > 0 && (
             <ListaInsuficientes itens={faltam.map((c) => ({ rotulo: c.classe, n: c.n }))} />
           )}
           <SemPrioridade {...r.semPrioridade} universo="itens entregues" codigo="O6" />
-          <Leia>Referência do briefing, não meta de pessoa. Leia com O3 e O8.</Leia>
+          <Leia>Referência de leitura, não meta de pessoa. Leia com O3 e O8.</Leia>
         </div>
       )}
     </CartaoComplementar>
@@ -166,7 +191,7 @@ function FaixasPorTamanho({
               ? 'sem entregas neste tamanho'
               : x.mediana == null
                 ? `amostra insuficiente (${fmtInteiro(x.n)} de ${MINIMO_AMOSTRA} itens mínimos)`
-                : `mediana ${fmtDiasUteis(x.mediana)} (${fmtInteiro(x.n)} itens)`
+                : `tempo típico ${fmtDiasUteis(x.mediana)} (${fmtInteiro(x.n)} itens)`
           return (
             <li key={f}>
               {f}: {texto}
@@ -206,7 +231,7 @@ export function CartaoO8({ filtros }: P) {
       leitura={
         d
           ? primeiro
-            ? `Em ${primeiro.tipo}, a mediana do tempo em execução é ${fmtDiasUteis(primeiro.v.mediana)} e o P85 é ${fmtDiasUteis(primeiro.v.p85)}.`
+            ? `Em ${primeiro.tipo}, o tempo típico em execução é ${fmtDiasUteis(primeiro.v.mediana)} e o prazo seguro (P85) é ${fmtDiasUteis(primeiro.v.p85)}.`
             : 'Nenhum tipo tem 20 itens: as estatísticas de tamanho não são publicadas.'
           : undefined
       }
@@ -223,7 +248,11 @@ export function CartaoO8({ filtros }: P) {
                 { chave: 'mediana', titulo: 'Mediana', alinhar: 'direita' },
                 { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
                 { chave: 'media', titulo: 'Média (só com mediana e P85)', alinhar: 'direita' },
-                { chave: 'acima', titulo: 'Acima do P85 anterior', alinhar: 'direita' },
+                {
+                  chave: 'acima',
+                  titulo: 'Itens acima do prazo seguro anterior (%)',
+                  alinhar: 'direita',
+                },
               ]}
               linhas={ok.map((t) => ({
                 tipo: t.tipo,
@@ -270,6 +299,7 @@ export function CartaoO8({ filtros }: P) {
               }))}
               series={FAIXAS_O8.filter((t) => t !== 'Sem tamanho' || temSemTamanho).map((t) => ({
                 chave: t,
+                padrao: 'liso' as const,
                 rotulo: t === 'Sem tamanho' ? t : `Tamanho ${t}`,
               }))}
             />

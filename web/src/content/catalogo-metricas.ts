@@ -372,7 +372,7 @@ const COMPLEMENTARES: readonly Compl[] = [
   [
     'O5',
     'Eficiência de fluxo',
-    'Quanto do ciclo é trabalho de fato e quanto é fila e bloqueio?',
+    'Que parte do tempo o item está de fato sendo trabalhado?',
     'operacional',
     'BusinessMap',
     'demanda',
@@ -381,11 +381,11 @@ const COMPLEMENTARES: readonly Compl[] = [
   [
     'O6',
     'Previsibilidade',
-    'O prazo de um item é previsível ou varia demais?',
+    'Quanto o prazo seguro é maior que o tempo típico?',
     'operacional',
     'BusinessMap',
     'demanda',
-    'P85 ÷ P50 abaixo de 2,5',
+    'Prazo seguro (P85) até 2,5 vezes o tempo típico (P50)',
   ],
   [
     'O8',

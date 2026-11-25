@@ -575,7 +575,7 @@ describe('ramos dos componentes complementares', () => {
     const itens = within(bloco).getAllByRole('listitem')
     expect(itens.map((i) => i.textContent.split(':')[0])).toEqual(SEIS)
     expect(itens[0]).toHaveTextContent('PP: sem entregas neste tamanho')
-    expect(itens[1]).toHaveTextContent('P: mediana')
+    expect(itens[1]).toHaveTextContent('P: tempo típico')
     expect(itens[3]).toHaveTextContent('G: amostra insuficiente (7 de 20 itens mínimos)')
     expect(itens[5]).toHaveTextContent('XG: sem entregas neste tamanho')
     expect(bloco.textContent).not.toMatch(/: 0\b/)
