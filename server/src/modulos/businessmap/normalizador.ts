@@ -276,20 +276,23 @@ const CATEGORIAS_DE_BUG: readonly string[] = ['bug_interno', 'defeito_producao']
 /**
  * Pedido 105 (O18): entrega do bug pelos vínculos do próprio bug. Só card de tipo bug tem origem; vale vínculo `parent` ou `relative` com um card
  * item que não seja bug (vínculo de bug com bug não liga a entrega; card ligado fora do staging ou de tipo sem referência não vale, sem palpite).
- * Várias entregas: a de menor id, contada em `varias_entregas_bug`; bug sem entrega ligada: nulo, contado em `bug_sem_entrega`. Só o id do card, nunca texto.
+ * Pai primeiro (36b); só sem pai vale o relacionado. Várias no grupo: a de menor id, contada em `varias_entregas_bug`; bug sem entrega ligada: nulo, contado em `bug_sem_entrega`. Só o id do card, nunca texto.
  */
 function origemDoBug(e: EntradaCard, tipoRef: LinhaTipo | undefined, ref: Referencia, criado: number, notas: string[]): string | null {
   if (tipoRef?.eh_item !== true || !CATEGORIAS_DE_BUG.includes(tipoRef.categoria ?? '')) return null;
-  const candidatas = Array.isArray(e.card.linked_cards)
-    ? [...new Set((e.card.linked_cards as unknown[]).flatMap((l) => {
+  const validas = Array.isArray(e.card.linked_cards)
+    ? (e.card.linked_cards as unknown[]).flatMap((l) => {
       const v = l as { card_id?: unknown; link_type?: unknown } | null;
       const id = v !== null && typeof v === 'object' && typeof v.link_type === 'string' && VINCULOS_BUG_ENTREGA.includes(v.link_type) ? texto(v.card_id) : null;
       if (id === null || id === e.id) return [];
       const tipo = e.tipoDoPai(id);
       const t = tipo === undefined ? undefined : noDia(ref.tipos.get(tipo), diaDe(criado), notas);
-      return t?.eh_item === true && !CATEGORIAS_DE_BUG.includes(t.categoria ?? '') ? [id] : [];
-    }))].sort((a, b) => Number(a) - Number(b))
+      return t?.eh_item === true && !CATEGORIAS_DE_BUG.includes(t.categoria ?? '') ? [{ id, pai: (v as { link_type: string }).link_type === 'parent' }] : [];
+    })
     : [];
+  // decisão 36b (2026-11-24): o pai vale primeiro; o relacionado só quando não há pai; dentro do grupo, o de menor id
+  const doPai = validas.some((c) => c.pai);
+  const candidatas = [...new Set(validas.filter((c) => c.pai === doPai).map((c) => c.id))].sort((a, b) => Number(a) - Number(b));
   if (candidatas.length > 1) notas.push('varias_entregas_bug');
   if (candidatas.length === 0) notas.push('bug_sem_entrega');
   return candidatas[0] ?? null;

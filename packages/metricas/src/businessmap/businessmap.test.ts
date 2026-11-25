@@ -360,6 +360,38 @@ describe('qualidade (O15, O18)', () => {
     expect(r.totais).toMatchObject({ entregues: 1, comBug: 1, bugs: 1 })
   })
 
+  it('O18 (35b): bug descartado não conta; ativo conta; janela de 30 dias como antes', () => {
+    const entrega: EspecCard = {
+      id: 'E1',
+      criado: '2026-07-01T09:00-03:00',
+      trilha: trilhaSimples(
+        '2026-07-01T09:00-03:00',
+        '2026-07-01T10:00-03:00',
+        '2026-07-02T08:00-03:00',
+        '2026-07-10T17:00-03:00',
+      ),
+    }
+    const bug = (id: string, criado: string, extra: Partial<EspecCard> = {}): EspecCard => ({
+      id,
+      tipo: 'Bug interno',
+      origemBug: 'E1',
+      criado,
+      trilha: [['Aguardando priorização', criado]],
+      ...extra,
+    })
+    const r = calcularO18(
+      ctxDe([
+        entrega,
+        bug('B1', '2026-07-12T09:00-03:00'),
+        bug('B2', '2026-07-13T09:00-03:00', { descarte: '2026-07-14T09:00-03:00' }),
+        bug('B3', '2026-08-09T09:00-03:00'), // 30 dias depois: conta
+        bug('B4', '2026-08-12T09:00-03:00'), // 33 dias depois: fora
+      ]),
+      { ...F, periodo: { tipo: '6m' } },
+    )
+    expect(r.totais).toMatchObject({ entregues: 1, comBug: 1, bugs: 2 })
+  })
+
   it('O15 calcula contenção e escape pela fase; abaixo de 20 bugs só sobram contagens', () => {
     const bugs: EspecCard[] = (['Desenvolvimento', 'Revisão de código', 'Produção'] as const).map(
       (fase, i) => ({

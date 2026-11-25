@@ -12,10 +12,10 @@ export const JANELA_ATRIBUICAO_BUG_DIAS = 30
 
 /**
  * Bug do O18: pelo tipo, sem exigir fase de detecção (essa é do O15). A entrega do bug vem de `origem_bug`, projetada dos vínculos do
- * BusinessMap (pai e filho ou relacionado; pedido 105, decisão do dono O18 = c).
+ * BusinessMap (pai e filho ou relacionado; pedido 105, decisão do dono O18 = c). Só bug ativo conta: descartado ou excluído fica fora (35b, como no O15).
  */
 const ehBugVinculado = (m: MarcosCard): boolean =>
-  m.card.tipo === 'Bug interno' || m.card.tipo === 'Defeito em produção'
+  m.ativo && (m.card.tipo === 'Bug interno' || m.card.tipo === 'Defeito em produção')
 
 /** O18: entregas com e sem bug, densidade geral e entre os afetados. */
 export function calcularO18(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO18 {

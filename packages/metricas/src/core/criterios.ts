@@ -295,6 +295,15 @@ export const VERSAO_CRITERIO_MOTIVOS_PROC_DADO_REAL: VersaoCriterio = {
   afeta: ['S5', 'S6', 'S7'],
 }
 
+/** Pedido 113 (E18.35, decisões 35b e 36b, 2026-11-24): O18 conta só o bug ativo e liga o bug ao pai primeiro. */
+export const VERSAO_CRITERIO_O18_ATIVO_E_PAI: VersaoCriterio = {
+  id: 'criterio-2026-11-24-o18-ativo-e-pai',
+  data: '2026-11-24',
+  descricao:
+    'O18: só o bug ativo conta (bug descartado ou excluído deixa de marcar a entrega); com bug ligado ao pai e a um relacionado, vale o pai, e o relacionado só quando não há pai',
+  afeta: ['O18'],
+}
+
 /**
  * Pedido 105 (E7.4, O18 = c do dono, 2026-11-15): o bug é da entrega quando ligado a ela no BusinessMap por vínculo pai e filho ou relacionado;
  * vínculo de bug com bug não liga a entrega; a janela de 30 dias da entrega (briefing 4.2) segue. O bug conta pelo tipo, sem exigir fase de detecção.
@@ -567,6 +576,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_AJUSTE_PRIORIDADE_DADO_REAL,
   VERSAO_CRITERIO_MOTIVOS_PROC_DADO_REAL,
   VERSAO_CRITERIO_O18_VINCULOS,
+  VERSAO_CRITERIO_O18_ATIVO_E_PAI,
   VERSAO_CRITERIO_T9_ESCOPO_CRIADO_EM,
   VERSAO_CRITERIO_T11_DADO_REAL,
   VERSAO_CRITERIO_O12_RESPONSABILIDADE_DADO_REAL,
