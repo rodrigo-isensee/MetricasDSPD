@@ -1,7 +1,7 @@
 import type { ResultadoT2 } from '@metricas-dspd/contratos'
 import { NIVEIS_PRIORIDADE_BM, META_ADERENCIA_SLE_PCT } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { publicavel, taxa } from '../core/estatistica'
+import { amostraPequena, publicavel, taxa } from '../core/estatistica'
 import { maximo } from '../core/extremos'
 import {
   baseAmostral,
@@ -57,6 +57,14 @@ export function calcularT2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT2 {
       classe,
       sle: suficiente && cfg ? { diasUteis: sleDias, publicadoEm: cfg.publicado_em } : null,
       n: xs.length,
+      ...(cfg && amostraPequena(xs.length)
+        ? {
+            sleAmostraPequena: {
+              n: xs.length,
+              valor: { diasUteis: sleDias, publicadoEm: cfg.publicado_em },
+            },
+          }
+        : {}),
       dentroDoSle: t,
       statusMeta:
         t.status === 'ok'

@@ -252,7 +252,8 @@ export const resultadoO7 = z.object({
 })
 
 const tres = z.object({ cliente: percentisSchema, equipe: percentisSchema, ciclo: percentisSchema })
-const doisP = z.object({ p50: z.number(), p85: z.number() }).nullable()
+const doisPValor = z.object({ p50: z.number(), p85: z.number() })
+const doisP = doisPValor.nullable()
 export const resultadoO9 = z.object({
   ...comum,
   janelaPercentis: janelaSchema,
@@ -275,6 +276,10 @@ export const resultadoO9 = z.object({
           cliente: doisP,
           equipe: doisP,
           ciclo: doisP,
+          /** Decisão 11a (ADR 0039, L3a): com `n` de 1 a 19 o P50/P85 do relógio sai aqui, com `n`; o campo sem sufixo segue `null`. */
+          clienteAmostraPequena: amostraPequenaSchema(doisPValor).optional(),
+          equipeAmostraPequena: amostraPequenaSchema(doisPValor).optional(),
+          cicloAmostraPequena: amostraPequenaSchema(doisPValor).optional(),
         }),
       ),
     }),
@@ -297,6 +302,9 @@ export const resultadoO10 = z.object({
           n: z.number(),
           p50: z.number().nullable(),
           p85: z.number().nullable(),
+          /** Decisão 11a (ADR 0039, L3a): com `n` de 1 a 19 o P50 e o P85 saem aqui, com `n`; os campos sem sufixo seguem `null`. */
+          p50AmostraPequena: amostraPequenaSchema(z.number()).optional(),
+          p85AmostraPequena: amostraPequenaSchema(z.number()).optional(),
         }),
       ),
     }),
@@ -343,6 +351,8 @@ export const resultadoO15 = z.object({
       grupo: z.enum(['contido', 'negocio', 'producao']),
       /** Bugs da fase; `null` abaixo do mínimo de 20 (a fase não publica contagem, só entra no total de `base.n`). */
       contagem: z.number().int().nullable(),
+      /** Decisão 11a (ADR 0039, L3a; P-K592-2 = c): com 1 a 19 bugs na fase a contagem sai aqui, com `n`; `contagem` segue `null`. */
+      contagemAmostraPequena: amostraPequenaSchema(z.number().int()).optional(),
     }),
   ),
   /**
@@ -428,6 +438,10 @@ export const resultadoT2 = z.object({
       classe,
       /** null = "SLE: não publicado" (classe sem SLE publicado ou amostra insuficiente). */
       sle: z.object({ diasUteis: z.number(), publicadoEm: iso }).nullable(),
+      /** K-592 L3b: com 1 a 19 itens na classe e SLE publicado, o SLE com o aviso (`sle` segue null). Ausente: 20 ou mais, ou sem SLE. */
+      sleAmostraPequena: amostraPequenaSchema(
+        z.object({ diasUteis: z.number(), publicadoEm: iso }),
+      ).optional(),
       n: z.number(),
       dentroDoSle: taxaSchema.nullable(),
       statusMeta: statusMetaSchema,
@@ -444,6 +458,8 @@ const medidaFatia = z.object({
   /** itens ou dias úteis em execução. */
   quantidade: z.number(),
   pct: z.number().nullable(),
+  /** K-592 L3b: percentual da fatia com 1 a 19 entregas (`n` = entregas da fatia); `pct` segue null. Ausente com 20 ou mais. */
+  pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
 })
 export const resultadoT3 = z.object({
   ...comum,
@@ -524,6 +540,9 @@ export const resultadoT5 = z.object({
       atualPct: z.number().nullable(),
       anteriorPct: z.number().nullable(),
       variacaoPct: z.number().nullable(),
+      /** K-592 L3b: com 1 a 19 itens no semestre anterior (`n`), os dois campos de cima seguem null e saem aqui. Ausentes com 20 ou mais. */
+      anteriorPctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+      variacaoPctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
     }),
   ),
 })
@@ -611,6 +630,10 @@ const segmentoE1 = z.object({
     atual: z.number().nullable(),
     anterior: z.number().nullable(),
     variacaoPct: z.number().nullable(),
+    /** K-592 L3b: medianas de 1 a 19 projetos (`n` de cada janela; na variação, o menor dos dois); os campos de cima seguem null. */
+    atualAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+    anteriorAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+    variacaoPctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
   }),
 })
 export const resultadoE1 = z.object({
@@ -626,6 +649,8 @@ const categoriaE2 = z.object({
   tipo: z.enum(['objetivo', 'obrigacao-legal', 'manutencao', 'fora-de-objetivo']),
   n: z.number(),
   pct: z.number().nullable(),
+  /** K-592 L3b: percentual com 1 a 19 itens no trimestre (`n` = itens do trimestre); `pct` segue null. Ausente com 20 ou mais. */
+  pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
 })
 export const resultadoE2 = z.object({
   ...comum,
@@ -721,9 +746,19 @@ export const resultadoS3 = z.object({
       mes,
       emAndamento: z.boolean(),
       total: z.number(),
-      porPrioridade: z.array(z.object({ prioridade, n: z.number(), pct: z.number().nullable() })),
+      porPrioridade: z.array(
+        z.object({
+          prioridade,
+          n: z.number(),
+          pct: z.number().nullable(),
+          /** K-592 L3c (ADR 0039): de 1 a 19 chamados no mês, o percentual no envelope com `n`; o `pct` segue null. */
+          pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+        }),
+      ),
       /** P1 + P2 em %, null com menos de 20 chamados no mês. */
       p1p2Pct: z.number().nullable(),
+      /** K-592 L3c: de 1 a 19 chamados no mês, o P1 + P2 em % com `n`; `p1p2Pct` segue null. */
+      p1p2PctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
       /** `null` enquanto `prioridade_ajustada_manualmente` não vem da fonte (L9-a, ADR 0026): nunca zero falso. */
       ajustesManuais: z.number().nullable(),
     }),
@@ -752,6 +787,8 @@ export const resultadoS4 = z.object({
           n: z.number(),
           /** % da prioridade; null com menos de 20 chamados na prioridade. */
           pct: z.number().nullable(),
+          /** K-592 L3c (ADR 0039): de 1 a 19 chamados na prioridade, o percentual no envelope com `n`; o `pct` segue null. */
+          pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
           /** Tempo na etapa de atendimento do nível (horas úteis); null para Fornecedor. Mínimo de 20 na célula prioridade x nível. */
           tempoEtapa: estatisticaSchema(percentisSchema).nullable(),
         }),
@@ -760,20 +797,24 @@ export const resultadoS4 = z.object({
   ),
 })
 
+/** K-592 L3c (ADR 0039): `pct` segue null abaixo de 20; de 1 a 19 o percentual vem em `pctAmostraPequena` (n = base do percentual). */
+const linhaMotivo = <T extends readonly [string, ...string[]]>(valores: T) =>
+  z.object({
+    motivo: z.enum(valores),
+    n: z.number(),
+    pct: z.number().nullable(),
+    pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+  })
 const distMotivo = <T extends readonly [string, ...string[]]>(valores: T) =>
   z.object({
     ...comum,
-    motivos: z.array(
-      z.object({ motivo: z.enum(valores), n: z.number(), pct: z.number().nullable() }),
-    ),
+    motivos: z.array(linhaMotivo(valores)),
     evolucao: z.array(
       z.object({
         mes,
         emAndamento: z.boolean(),
         n: z.number(),
-        motivos: z.array(
-          z.object({ motivo: z.enum(valores), n: z.number(), pct: z.number().nullable() }),
-        ),
+        motivos: z.array(linhaMotivo(valores)),
       }),
     ),
   })
@@ -1032,7 +1073,15 @@ export const resultadoO8 = z
          * faixa com `n` de 1 a 19 também vem com `mediana` nula (insuficiente). "Sem tamanho" vem por último, só com `n` maior que 0.
          */
         porTamanho: z
-          .array(z.object({ tamanho, n: z.number(), mediana: z.number().nullable() }))
+          .array(
+            z.object({
+              tamanho,
+              n: z.number(),
+              mediana: z.number().nullable(),
+              /** Decisão 11a (ADR 0039, L3a): com `n` de 1 a 19 a mediana sai aqui, com `n`; `mediana` segue `null`. */
+              medianaAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+            }),
+          )
           .nullable(),
       }),
     ),
@@ -1068,6 +1117,8 @@ export const resultadoO11 = z.object({
   ),
   /** Prontos no último retrato ÷ vazão semanal mediana; null sem vazão publicável. */
   semanasDeBacklogPronto: z.number().nullable(),
+  /** Decisão 11a (ADR 0039, L3a): com 1 a 19 itens na vazão da janela (`n`) o valor sai aqui; `semanasDeBacklogPronto` segue `null`. */
+  semanasDeBacklogProntoAmostraPequena: amostraPequenaSchema(z.number()).optional(),
 })
 
 /** O13: vazão de defeitos em produção. Sem alvo de volume. */
@@ -1137,6 +1188,8 @@ const blocoOrigem = z.object({
   itens: z.array(linhaOrigem),
   /** Demandas do período com o campo vazio: fora do ranking, contadas para o aviso de dado faltando. */
   semCampo: z.number().int().min(0),
+  /** Decisão 11a (ADR 0039, L3a): com 1 a 19 demandas entregues com o campo (`n`) o ranking sai aqui; `itens` segue vazio. */
+  itensAmostraPequena: amostraPequenaSchema(z.array(linhaOrigem)).optional(),
 })
 /**
  * O14: demandas agrupadas pela Origem da demanda (campo 49 do BusinessMap, as 6 opções com o rótulo do domínio; nunca por pessoa).
@@ -1159,6 +1212,8 @@ export const resultadoO16 = z.object({
       estoqueFim: z.number(),
       /** Bugs com origem informada por entrega concluída no mês; null com menos de 20 entregas. */
       densidade: z.number().nullable(),
+      /** Decisão 11a (ADR 0039, L3a): com 1 a 19 entregas no mês (`n`) a densidade sai aqui; `densidade` segue `null`. */
+      densidadeAmostraPequena: amostraPequenaSchema(z.number()).optional(),
     }),
   ),
   abertosPorSeveridade: z.array(
@@ -1311,7 +1366,12 @@ export const resultadoE4 = z.object({
 export const resultadoE5 = z.object({
   ...comum,
   janelaPercentis: janelaSchema,
-  vazaoSemanal: z.object({ n: z.number(), mediana: z.number().nullable() }),
+  vazaoSemanal: z.object({
+    n: z.number(),
+    mediana: z.number().nullable(),
+    /** K-592 L3b: mediana com 1 a 19 frentes concluídas (`n`); `mediana` segue null. Ausente com 20 ou mais. */
+    medianaAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+  }),
   projetos: z.array(
     z.object({
       projetoId: z.string(),

@@ -4,7 +4,15 @@ import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import { pctOuNulo, taxa } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
-import { baseAmostral, criterios, noIntervalo, periodoDe, r2, selecionarAC } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  noIntervalo,
+  pctPequeno,
+  periodoDe,
+  r2,
+  selecionarAC,
+} from './comum'
 import type { ContextoAC } from './indice'
 import { ordenarNeutro } from '../core/ordenar'
 import { motivoEncerramentoDe, separarPorFluxoProc } from './motivos'
@@ -29,7 +37,7 @@ export function calcularS6(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS6 
   const contagem = (ys: typeof xs) =>
     MOTIVOS_ENCERRAMENTO_PUBLICADOS.map((motivo) => {
       const n = ys.filter((x) => motivoDe(x) === motivo).length
-      return { motivo, n, pct: p(n, ys.length) }
+      return { motivo, n, pct: p(n, ys.length), ...pctPequeno(n, ys.length, 'pct') }
     })
   return {
     base: baseAmostral(xs.length, 'chamados encerrados', periodo),

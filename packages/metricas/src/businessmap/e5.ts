@@ -1,6 +1,6 @@
 import type { ResultadoE5, FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso } from '../core/calendario'
-import { medianaDe, publicavel } from '../core/estatistica'
+import { amostraPequena, medianaDe, publicavel } from '../core/estatistica'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { criarPrng, preverTermino } from '../core/montecarlo'
 import { ordenarNeutro } from '../core/ordenar'
@@ -57,6 +57,10 @@ export function calcularE5(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE5 {
     vazaoSemanal: {
       n: v.total,
       mediana: publicavel(v.total) ? medianaDe(amostra) : null,
+      // De 1 a 19 frentes concluídas: o irmão com `n` (ADR 0039, decisão 11a); `mediana` segue null.
+      ...(amostraPequena(v.total)
+        ? { medianaAmostraPequena: { n: v.total, valor: medianaDe(amostra) } }
+        : {}),
     },
     projetos: ordenarNeutro(linhas, (l) => [l.projetoId]),
   }

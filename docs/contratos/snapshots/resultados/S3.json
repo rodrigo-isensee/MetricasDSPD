@@ -160,6 +160,24 @@
                     "number",
                     "null"
                   ]
+                },
+                "pctAmostraPequena": {
+                  "type": "object",
+                  "properties": {
+                    "n": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 19
+                    },
+                    "valor": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "n",
+                    "valor"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [
@@ -175,6 +193,24 @@
               "number",
               "null"
             ]
+          },
+          "p1p2PctAmostraPequena": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 19
+              },
+              "valor": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "n",
+              "valor"
+            ],
+            "additionalProperties": false
           },
           "ajustesManuais": {
             "type": [

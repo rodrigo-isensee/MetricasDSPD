@@ -5,7 +5,7 @@ import {
   TIPOS_CARD,
 } from '@metricas-dspd/contratos'
 import { diaDeIso } from '../core/calendario'
-import { medianaDe, publicavel, resumoComMedia } from '../core/estatistica'
+import { amostraPequena, medianaDe, publicavel, resumoComMedia } from '../core/estatistica'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { amostraBM } from './amostra'
 import { baseAmostral, criterios, janelaPercentis, periodoDe, r2, selecionar } from './comum'
@@ -74,20 +74,24 @@ export function calcularO8(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO8 {
         ? null
         : TAMANHOS.map((tamanho) => {
             const xs = es.filter((e) => (e.m.card.tamanho_declarado ?? 'Sem tamanho') === tamanho)
+            const medianaDaFaixa = () =>
+              r2(
+                medianaDe(
+                  amostraBM(
+                    'story',
+                    xs.map((e) => e.ciclo),
+                    janela,
+                  ),
+                ),
+              )
             return {
               tamanho,
               n: xs.length,
-              mediana: publicavel(xs.length)
-                ? r2(
-                    medianaDe(
-                      amostraBM(
-                        'story',
-                        xs.map((e) => e.ciclo),
-                        janela,
-                      ),
-                    ),
-                  )
-                : null,
+              mediana: publicavel(xs.length) ? medianaDaFaixa() : null,
+              // De 1 a 19 entregas a mediana sai no irmão, com `n` (ADR 0039, L3a); `mediana` segue null.
+              ...(amostraPequena(xs.length)
+                ? { medianaAmostraPequena: { n: xs.length, valor: medianaDaFaixa() } }
+                : {}),
             }
           }).filter((t) => t.tamanho !== 'Sem tamanho' || t.n > 0),
     }

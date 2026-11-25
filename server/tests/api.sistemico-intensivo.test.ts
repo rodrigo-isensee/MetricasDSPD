@@ -155,7 +155,7 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
           // de 1 a 19 o valor sai junto do aviso (ADR 0039); com n = 0 (ou sem n) nada de número
           const nIns = typeof obj.n === 'number' ? obj.n : typeof obj.bloqueios === 'number' ? obj.bloqueios : undefined;
           if (nIns === undefined || nIns < 1)
-            for (const { obj: sub } of percorrer(obj)) for (const k of ['valor', 'pct', 'p50', 'p85', 'p95', 'media']) if (k in sub && sub[k] !== null) achados.push(`${onde}: insuficiente publica ${k}`);
+            for (const { obj: sub, caminho: cSub } of percorrer(obj)) if (!cSub.some((c) => c.endsWith('AmostraPequena'))) for (const k of ['valor', 'pct', 'p50', 'p85', 'p95', 'media']) if (k in sub && sub[k] !== null) achados.push(`${onde}: insuficiente publica ${k}`);
         }
         if (obj.status === 'ok' && typeof obj.n === 'number' && 'minimo' in obj === false && ('valor' in obj || 'pct' in obj) && obj.n < 20) achados.push(`${onde}: ok com n=${obj.n}`);
         const chave = (['p50', 'p85', 'p95', 'pct'] as const).find((k) => k in obj && obj[k] !== null && typeof obj[k] !== 'object');
@@ -170,13 +170,38 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
           const dono = [...cadeia].reverse().find((a) => nDe(a) !== undefined);
           const nDono = dono ? nDe(dono) : undefined;
           // envelope de amostra pequena ({ n, valor }, ADR 0039): o valor de dentro sai com n de 1 a 19 e a chave do envelope no caminho
-          const noEnvelope = caminho.includes('faixasDasLinhasAmostraPequena') && nDono !== undefined && nDono >= 1 && nDono < 20;
+          const noEnvelope = caminho.some((c) => c.endsWith('AmostraPequena')) && nDono !== undefined && nDono >= 1 && nDono < 20;
           const guardado = noEnvelope || (dono !== undefined && nDono !== undefined && ((nDono >= 20 && dono.status !== 'insuficiente') || (dono.status === 'insuficiente' && nDono >= 1 && nDono < 20)));
           if (!guardado) achados.push(`${onde}: ${chave}=${String(obj[chave])} com n=${String(dono ? nDe(dono) : '?')} fora de estatística ok`);
         }
       }
     }
     expect([...new Set(achados.map((a) => a.replace(/\?[^ ]* /, ' ').replace(/\.\d+(?=\.|:|$)/g, '.*').replace(/=[\d.]+ com n=\d+/, '=x com n<20')))].slice(0, 40)).toEqual([]);
+  });
+
+  // Campo velho sem número: null, 0 ou lista vazia (o O14 usa itens: []). Qualquer outro valor solto é achado.
+  const campoSemNumero = (v: unknown): boolean => v === null || v === 0 || (Array.isArray(v) && v.length === 0);
+
+  it('irmãos: o campo velho sem número aceita null, 0 e lista vazia; valor solto continua achado', () => {
+    expect([null, 0, []].every(campoSemNumero)).toBe(true);
+    expect([5, 12.5, 'x', [1], [{ nome: 'a' }], {}, { n: 1 }].some(campoSemNumero)).toBe(false);
+  });
+
+  it('irmãos <campo>AmostraPequena: só com n de 1 a 19 e o campo velho (se existir) sem número (K-592 L3c)', () => {
+    const achados: string[] = [];
+    for (const r of respostas) {
+      for (const { obj, caminho } of percorrer(r.corpo)) {
+        for (const k of Object.keys(obj)) {
+          if (!k.endsWith('AmostraPequena')) continue;
+          const env = obj[k] as { n?: unknown } | undefined;
+          const onde = `${r.id}?${r.q} ${caminho.join('.')}.${k}`;
+          if (typeof env?.n !== 'number' || env.n < 1 || env.n > 19) achados.push(`${onde}: n=${String(env?.n)} fora de 1 a 19`);
+          const velho = k.slice(0, -'AmostraPequena'.length);
+          if (velho in obj && !campoSemNumero(obj[velho])) achados.push(`${onde}: campo velho ${velho} publicado junto do irmão`);
+        }
+      }
+    }
+    expect([...new Set(achados.map((a) => a.replace(/\?[^ ]* /, ' ').replace(/\.\d+(?=\.|:|$)/g, '.*')))].slice(0, 40)).toEqual([]);
   });
 
   it('histogramas: a soma das faixas bate com o n da estatística', () => {

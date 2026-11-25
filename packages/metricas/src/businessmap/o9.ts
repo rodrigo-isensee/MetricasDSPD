@@ -2,7 +2,7 @@ import type { ResultadoO9 } from '@metricas-dspd/contratos'
 import { TIPOS_CARD, type Intervalo } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
-import { percentisDe, estatistica, publicavel } from '../core/estatistica'
+import { percentisDe, estatistica, publicavel, amostraPequena } from '../core/estatistica'
 import { contarFaixas, FAIXAS } from '../core/histograma'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { mesesEntre } from '../core/series'
@@ -92,27 +92,27 @@ export function calcularO9(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO9 {
       const j = janelaMovelDia(Math.min(b.fimDia, ctx.hojeDia), espec)
       const w = noInt(j)
       const ok = publicavel(w.length)
+      // De 1 a 19 entregas o P50/P85 sai no irmão `<relogio>AmostraPequena`, com `n` (ADR 0039, L3a); o campo velho segue null.
+      const pequena = amostraPequena(w.length)
+      const relogio = (pega: (r: Relogios) => number) => {
+        const vs = w.map(pega)
+        return {
+          velho: ok ? doisP(vs, j) : null,
+          irmao: pequena ? { n: w.length, valor: doisP(vs, j) } : undefined,
+        }
+      }
+      const cliente = relogio((r) => r.cliente)
+      const equipe = relogio((r) => r.equipe)
+      const ciclo = relogio((r) => r.ciclo)
       return {
         mes: b.chave,
         n: w.length,
-        cliente: ok
-          ? doisP(
-              w.map((r) => r.cliente),
-              j,
-            )
-          : null,
-        equipe: ok
-          ? doisP(
-              w.map((r) => r.equipe),
-              j,
-            )
-          : null,
-        ciclo: ok
-          ? doisP(
-              w.map((r) => r.ciclo),
-              j,
-            )
-          : null,
+        cliente: cliente.velho,
+        equipe: equipe.velho,
+        ciclo: ciclo.velho,
+        ...(cliente.irmao ? { clienteAmostraPequena: cliente.irmao } : {}),
+        ...(equipe.irmao ? { equipeAmostraPequena: equipe.irmao } : {}),
+        ...(ciclo.irmao ? { cicloAmostraPequena: ciclo.irmao } : {}),
       }
     })
     return { tipo, n: rs.length, relogios, histogramas, serieMensal }

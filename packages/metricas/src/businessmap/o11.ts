@@ -1,7 +1,7 @@
 import type { ResultadoO11, FiltrosFluxo } from '@metricas-dspd/contratos'
 import { TIPOS_CARD } from '@metricas-dspd/contratos'
 import { diaDeIso, fimDoExpediente } from '../core/calendario'
-import { medianaDe, publicavel } from '../core/estatistica'
+import { amostraPequena, medianaDe, publicavel } from '../core/estatistica'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { mesesEntre } from '../core/series'
 import { amostraBM } from './amostra'
@@ -60,11 +60,23 @@ export function calcularO11(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO11 {
   const janela = janelaMovelDia(diaDeIso(periodo.fim), JANELA_POR_GRANULARIDADE.story)
   const v = vazaoSemanal(ctx, cards.filter(ehDemanda), janela)
   const mediana = publicavel(v.total) ? medianaDe(amostraBM('story', v.contagens, janela)) : 0
+  // De 1 a 19 itens na vazão o valor sai no irmão, com `n` (ADR 0039, L3a); o campo velho segue null (a mediana velha segue 0).
+  const medianaPequena = amostraPequena(v.total)
+    ? medianaDe(amostraBM('story', v.contagens, janela))
+    : 0
   const ultimo = linhas[linhas.length - 1]
   return {
     base: baseAmostral(ultimo ? ultimo.definicao + ultimo.prontos : 0, 'itens no backlog', null),
     criterios: criterios('O11', periodo, periodo, ctx),
     meses: linhas,
     semanasDeBacklogPronto: ultimo && mediana > 0 ? r2(ultimo.prontos / mediana) : null,
+    ...(ultimo && medianaPequena > 0
+      ? {
+          semanasDeBacklogProntoAmostraPequena: {
+            n: v.total,
+            valor: r2(ultimo.prontos / medianaPequena),
+          },
+        }
+      : {}),
   }
 }

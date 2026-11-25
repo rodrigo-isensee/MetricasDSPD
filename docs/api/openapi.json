@@ -6905,6 +6905,99 @@
                                           "type": "null"
                                         }
                                       ]
+                                    },
+                                    "clienteAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "object",
+                                          "properties": {
+                                            "p50": {
+                                              "type": "number"
+                                            },
+                                            "p85": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "p50",
+                                            "p85"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "equipeAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "object",
+                                          "properties": {
+                                            "p50": {
+                                              "type": "number"
+                                            },
+                                            "p85": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "p50",
+                                            "p85"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "cicloAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "object",
+                                          "properties": {
+                                            "p50": {
+                                              "type": "number"
+                                            },
+                                            "p85": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "p50",
+                                            "p85"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     }
                                   },
                                   "required": [
@@ -7864,6 +7957,42 @@
                                         "number",
                                         "null"
                                       ]
+                                    },
+                                    "p50AmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "p85AmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     }
                                   },
                                   "required": [
@@ -9006,6 +9135,26 @@
                                     "type": "null"
                                   }
                                 ]
+                              },
+                              "contagemAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -12283,6 +12432,24 @@
                                             "number",
                                             "null"
                                           ]
+                                        },
+                                        "medianaAmostraPequena": {
+                                          "type": "object",
+                                          "properties": {
+                                            "n": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 19
+                                            },
+                                            "valor": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "n",
+                                            "valor"
+                                          ],
+                                          "additionalProperties": false
                                         }
                                       },
                                       "required": [
@@ -12789,6 +12956,24 @@
                             "number",
                             "null"
                           ]
+                        },
+                        "semanasDeBacklogProntoAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -13750,6 +13935,75 @@
                               "type": "integer",
                               "minimum": 0,
                               "maximum": 9007199254740991
+                            },
+                            "itensAmostraPequena": {
+                              "type": "object",
+                              "properties": {
+                                "n": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 19
+                                },
+                                "valor": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "nome": {
+                                        "type": "string"
+                                      },
+                                      "entregues": {
+                                        "type": "number"
+                                      },
+                                      "criados": {
+                                        "type": "number"
+                                      },
+                                      "porTipo": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "tipo": {
+                                              "type": "string",
+                                              "enum": [
+                                                "Incidente",
+                                                "Requisição",
+                                                "Melhoria",
+                                                "Iniciativa",
+                                                "Bug interno",
+                                                "Defeito em produção",
+                                                "Dívida técnica",
+                                                "Habilitador",
+                                                "Trabalho de produto"
+                                              ]
+                                            },
+                                            "entregues": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "tipo",
+                                            "entregues"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "nome",
+                                      "entregues",
+                                      "criados",
+                                      "porTipo"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": [
+                                "n",
+                                "valor"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "required": [
@@ -14184,6 +14438,24 @@
                                   "number",
                                   "null"
                                 ]
+                              },
+                              "densidadeAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -21390,6 +21662,37 @@
                                   }
                                 ]
                               },
+                              "sleAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "object",
+                                    "properties": {
+                                      "diasUteis": {
+                                        "type": "number"
+                                      },
+                                      "publicadoEm": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "diasUteis",
+                                      "publicadoEm"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
+                              },
                               "n": {
                                 "type": "number"
                               },
@@ -21964,6 +22267,24 @@
                                       "number",
                                       "null"
                                     ]
+                                  },
+                                  "pctAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -21983,6 +22304,24 @@
                                       "number",
                                       "null"
                                     ]
+                                  },
+                                  "pctAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -23718,6 +24057,42 @@
                                   "number",
                                   "null"
                                 ]
+                              },
+                              "anteriorPctAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "variacaoPctAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -31354,6 +31729,60 @@
                                       "number",
                                       "null"
                                     ]
+                                  },
+                                  "atualAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "anteriorAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "variacaoPctAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -31818,6 +32247,24 @@
                                         "number",
                                         "null"
                                       ]
+                                    },
+                                    "pctAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     }
                                   },
                                   "required": [
@@ -33401,6 +33848,24 @@
                                 "number",
                                 "null"
                               ]
+                            },
+                            "medianaAmostraPequena": {
+                              "type": "object",
+                              "properties": {
+                                "n": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 19
+                                },
+                                "valor": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "n",
+                                "valor"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "required": [
@@ -37787,6 +38252,24 @@
                                         "number",
                                         "null"
                                       ]
+                                    },
+                                    "pctAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     }
                                   },
                                   "required": [
@@ -37802,6 +38285,24 @@
                                   "number",
                                   "null"
                                 ]
+                              },
+                              "p1p2PctAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               },
                               "ajustesManuais": {
                                 "type": [
@@ -38319,6 +38820,24 @@
                                         "number",
                                         "null"
                                       ]
+                                    },
+                                    "pctAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     },
                                     "tempoEtapa": {
                                       "anyOf": [
@@ -38883,6 +39402,24 @@
                                   "number",
                                   "null"
                                 ]
+                              },
+                              "pctAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -38931,6 +39468,24 @@
                                         "number",
                                         "null"
                                       ]
+                                    },
+                                    "pctAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     }
                                   },
                                   "required": [
@@ -39359,6 +39914,24 @@
                                   "number",
                                   "null"
                                 ]
+                              },
+                              "pctAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -39407,6 +39980,24 @@
                                         "number",
                                         "null"
                                       ]
+                                    },
+                                    "pctAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     }
                                   },
                                   "required": [

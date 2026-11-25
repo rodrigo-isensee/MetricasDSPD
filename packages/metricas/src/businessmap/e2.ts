@@ -1,7 +1,7 @@
 import type { ResultadoE2 } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
-import { pctOuNulo, taxa } from '../core/estatistica'
+import { amostraPequena, pctOuNulo, taxa } from '../core/estatistica'
 import { trimestresEntre } from '../core/series'
 import { baseAmostral, criterios, ehDemanda, periodoDe, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
@@ -68,7 +68,17 @@ export function calcularE2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE2 {
         n: xs.length,
         segmentos: ordem.map((o) => {
           const n = xs.filter((x) => x.cat.nome === o.nome).length
-          return { categoria: o.nome, tipo: o.tipo, n, pct: pctOuNulo(n, xs.length) }
+          const fatia = taxa(n, xs.length)
+          // De 1 a 19 itens no trimestre: o irmão `pctAmostraPequena` com `n` (ADR 0039, decisão 11a); `pct` segue null.
+          return {
+            categoria: o.nome,
+            tipo: o.tipo,
+            n,
+            pct: pctOuNulo(n, xs.length),
+            ...(amostraPequena(xs.length) && fatia.pct !== undefined
+              ? { pctAmostraPequena: { n: xs.length, valor: fatia.pct } }
+              : {}),
+          }
         }),
         evolucaoVinculada: vinc(xs),
       }
