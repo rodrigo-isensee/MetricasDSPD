@@ -71,6 +71,8 @@ export interface FatoTransicao {
   usuario: string
   timestamp: number
   direcao: 'avanco' | 'retorno'
+  /** Quadro em que a transição aconteceu (O21: o papel da coluna vale no quadro da volta, não no quadro atual do card). Ausente = quadro do card. */
+  quadro_id?: string
 }
 
 export interface FatoBloqueio {

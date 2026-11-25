@@ -5,6 +5,7 @@ import {
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
+  VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_T7_DADO_REAL,
@@ -63,6 +64,15 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
     expect(origemDaMetrica('E6')).not.toBe('real')
+  })
+
+  it('O21 (34a): registra a mudança de critério de 2026-11-24, afetando só o O21', () => {
+    const v = VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA
+    expect([...v.afeta]).toEqual(['O21'])
+    expect(v.data).toBe('2026-11-24')
+    expect(v.id).toBe('criterio-2026-11-24-o21-entrega-para-entrega')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
 
   it('L7: T13 registra a mudança de critério de 2026-11-21 (Q-12), afetando só ela', () => {

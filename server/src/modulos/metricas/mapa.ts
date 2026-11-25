@@ -68,6 +68,7 @@ export function transicaoDe(l: LinhaTransicao, nomes: NomesColuna, quadros: Map<
   return {
     card_id: l.card_id, coluna_origem: nome(nomes, q, l.coluna_origem_id), coluna_destino: nome(nomes, q, l.coluna_destino_id) as string,
     tipo_coluna: campo(l.tipo_coluna), usuario: '', timestamp: l.ocorrido_em, direcao: campo(l.direcao),
+    ...(q !== null ? { quadro_id: q } : {}),
   };
 }
 

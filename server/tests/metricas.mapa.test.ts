@@ -58,6 +58,14 @@ describe('mapa: linhas do banco -> base da biblioteca', () => {
     expect(transicaoDe({ ...base, quadro_id: null, coluna_origem_id: null }, nomes, quadros)).toMatchObject({ coluna_origem: null, coluna_destino: 'Feito' });
     expect(transicaoDe({ ...base, card_id: 'zz', quadro_id: null, coluna_origem_id: null }, nomes, quadros).coluna_destino).toBe('c2');
   });
+  it('transição: o quadro_id que segue para a biblioteca é o da linha, o do card ou nenhum (o O21 resolve o papel da coluna por ele)', () => {
+    const nomes = nomesDeColuna([col('q1', 'c1', 'Fila'), col('q1', 'c2', 'Feito'), col('q2', 'c1', 'Fila'), col('q2', 'c2', 'Feito')]);
+    const base = { card_id: 'c1', tipo_coluna: 'fila', direcao: 'retorno', ocorrido_em: T.getTime(), coluna_origem_id: 'c1', coluna_destino_id: 'c2' };
+    const quadros = new Map([['c1', 'q1']]);
+    expect(transicaoDe({ ...base, quadro_id: 'q2' }, nomes, quadros).quadro_id).toBe('q2');
+    expect(transicaoDe({ ...base, quadro_id: null }, nomes, quadros).quadro_id).toBe('q1');
+    expect(transicaoDe({ ...base, card_id: 'zz', quadro_id: null }, nomes, quadros)).not.toHaveProperty('quadro_id');
+  });
   it('bloqueio: duração numérica, fim nulo, coluna sem nome vira vazio', () => {
     const nomes = nomesDeColuna([col('q1', 'c1', 'Fila')]);
     const quadros = new Map([['c1', 'q1']]);
