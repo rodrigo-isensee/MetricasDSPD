@@ -1,5 +1,5 @@
 import type { FaixaHistograma } from '@metricas-dspd/contratos'
-import { Barras, type CategoriaBarra, type SerieBarra } from './Barras'
+import { Barras, type CategoriaBarra, type MarcaNaCategoria, type SerieBarra } from './Barras'
 import { PADROES, corNaPosicao, type Padrao } from './tema'
 
 interface Props {
@@ -8,8 +8,16 @@ interface Props {
   unidadeX: string
   /** O que cada item é ("itens", "frentes"). */
   unidadeY?: string
+  /** Título visível do eixo X. */
+  tituloX?: string
+  /** Título visível do eixo Y. */
+  tituloY?: string
   descricao: string
   altura?: number
+  /** Linhas verticais nas faixas indicadas pelo servidor (O3: tempo típico e prazo seguro). */
+  marcas?: readonly MarcaNaCategoria[]
+  /** Rótulo da faixa a partir da qual vem a cauda (as faixas à direita dela) e o texto da legenda. */
+  cauda?: { apos: string; rotulo: string }
 }
 
 /**
@@ -21,9 +29,14 @@ export function Histograma({
   faixas,
   unidadeX,
   unidadeY = 'itens',
+  tituloX,
+  tituloY,
   descricao,
   altura = 220,
+  marcas,
+  cauda,
 }: Props) {
+  const iCauda = cauda ? faixas.findIndex((f) => f.rotulo === cauda.apos) : -1
   const classes = [...new Set(faixas.flatMap((f) => (f.empilhado ?? []).map((e) => e.classe)))]
   const empilhado = classes.length > 0
   const series: SerieBarra[] = empilhado
@@ -34,8 +47,9 @@ export function Histograma({
         padrao: PADROES[i % PADROES.length] as Padrao,
       }))
     : [{ chave: 'contagem', rotulo: unidadeY, cor: 1 }]
-  const categorias: CategoriaBarra[] = faixas.map((f) => ({
+  const categorias: CategoriaBarra[] = faixas.map((f, i) => ({
     rotulo: f.rotulo,
+    ...(iCauda >= 0 && i > iCauda ? { cauda: true } : {}),
     valores: empilhado
       ? Object.fromEntries(
           classes.map((c) => [c, f.empilhado?.find((e) => e.classe === c)?.contagem ?? 0]),
@@ -49,10 +63,15 @@ export function Histograma({
       modo={empilhado ? 'empilhado' : 'agrupado'}
       somaTotal={empilhado}
       unidade={unidadeY}
+      {...(tituloX ? { tituloX } : {})}
+      {...(tituloY ? { tituloY } : {})}
+      todosRotulos
       descricao={`${descricao} (faixas em ${unidadeX})`}
       altura={altura}
       espaco={2}
-      semLegenda={!empilhado}
+      semLegenda={!empilhado && !marcas?.length && iCauda < 0}
+      {...(marcas ? { marcasNaCategoria: marcas } : {})}
+      {...(cauda && iCauda >= 0 ? { rotuloCauda: cauda.rotulo } : {})}
     />
   )
 }

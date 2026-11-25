@@ -1,26 +1,36 @@
 import { TIPOS_CARD, type FiltrosFluxo } from '@metricas-dspd/contratos'
-import { Dispersao, SerieLinhas } from '@/components/charts'
+import { SerieLinhas } from '@/components/charts'
 import {
   AmostraInsuficiente,
   CartaoMetrica,
   CelulaInsuficiente,
   NumeroGrande,
+  SeloAmostraPequena,
   SeletorLocal,
   TabelaDados,
 } from '@/components/ui'
-import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
-import { leituraPercentil } from '@/content/termos-base'
+import { NIVEIS_PERCENTIL, fraseDeCada100, leituraPercentil } from '@/content/termos-base'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
-import { fmtData, fmtDataCurta, fmtDiasUteis, fmtInteiro, fmtNumero, plural } from '@/lib/formatar'
+import { fmtData, fmtDataCurta, fmtDiasUteis, fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
-import { diaNum, isoDoDia, propsCartao, slug } from '@/features/painel/propsCartao'
+import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { tipoPredominante } from '../resumo/modelo'
+import { HistogramaO3 } from './HistogramaO3'
 
 const VALORES = TIPOS_CARD.map(slug)
+const unidadeDias = (n: number) => (Math.round(n) === 1 ? 'dia útil' : 'dias úteis')
 
-/** O3: tempo de ciclo, UM tipo por vez. Percentis só com 20 itens ou mais; média nunca é exibida. */
+/** Dois prazos e o sentido da mudança, em palavras (menos dias é melhor). Sem os dois prazos, nada a dizer. */
+const textoVariacao = (anterior: number, atual: number): string => {
+  const a = Math.round(anterior)
+  const h = Math.round(atual)
+  const sentido = h < a ? 'melhorou' : h > a ? 'piorou' : 'ficou igual'
+  return `${fmtDiasUteis(anterior, 0)} antes, ${fmtDiasUteis(atual, 0)} agora: o prazo seguro ${sentido}.`
+}
+
+/** O3: tempo de ciclo, UM tipo por vez. Com 20 itens ou mais, percentis normais; de 1 a 19, só com o valor do servidor e o selo de amostra pequena; sem valor, o aviso. Média nunca é exibida. */
 export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O3', filtros)
   const d = q.dados
@@ -28,11 +38,13 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
   const [aba, setAba] = useParametroLocal('o3', VALORES, slug(maior ?? TIPOS_CARD[0]))
   const c = d?.classes.find((x) => slug(x.tipo) === aba)
   const est = c?.estatistica
-  const p = est?.status === 'ok' ? est.valor : undefined
-  const acima = p && c ? c.pontos.filter((x) => x.cicloDiasUteis > p.p95).length : 0
+  // Decisão 11a: de 1 a 19 itens o servidor pode mandar o valor junto (com o selo); sem ele, segue o aviso.
+  const p = est?.valor
+  const frase = (n: 'p50' | 'p85', v: number) =>
+    fraseDeCada100(n, fmtDiasUteis(v, 0), { verbo: 'ficam prontos' })
   const leitura =
     c && p
-      ? `${c.tipo}: 85 de cada 100 itens ficam prontos em até ${fmtDiasUteis(p.p85, 0)}; 50 de cada 100, em até ${fmtDiasUteis(p.p50, 0)}. ${fmtInteiro(acima)} ${plural(acima, 'item passou', 'itens passaram')} do P95 (limite que 95 de cada 100 itens respeitaram).`
+      ? `${c.tipo}: ${frase('p50', p.p50)}; ${frase('p85', p.p85)}.`
       : c
         ? `${c.tipo}: percentis indisponíveis, ${fmtInteiro(c.n)} de 20 itens mínimos.`
         : undefined
@@ -41,7 +53,9 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
     <CartaoMetrica
       {...propsCartao('O3', q, NOTAS_OPERACIONAL.O3)}
       notasDoCartao={d?.notas}
-      {...(d && est?.status === 'insuficiente' ? { baseVariante: 'insuficiente' as const } : {})}
+      {...(d && est?.status === 'insuficiente' && !p
+        ? { baseVariante: 'insuficiente' as const }
+        : {})}
       {...(leitura ? { leitura } : {})}
       {...(d ? { janelaPercentis: d.janelaPercentis, periodo: filtros.periodo } : {})}
       className="lg:col-span-12"
@@ -85,55 +99,25 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                   <div className="lg:col-span-8">
-                    <Dispersao
-                      descricao={`Tempo de ciclo por data de entrega (${c.tipo})`}
-                      rotuloY="Tempo de ciclo (dias úteis)"
-                      eixoX={{ tipo: 'data', formatar: (x) => fmtDataCurta(isoDoDia(x)) }}
-                      pontos={c.pontos.map((x) => ({
-                        id: x.cardId,
-                        rotulo: `${x.cardId} ${x.titulo}`,
-                        x: diaNum(x.dataEntrega),
-                        y: x.cicloDiasUteis,
-                        forma: p && x.cicloDiasUteis > p.p95 ? 'triangulo' : 'circulo',
-                      }))}
-                      referencias={
-                        p
-                          ? [
-                              { valor: p.p50, rotulo: 'P50', traco: 'pontilhado' },
-                              { valor: p.p85, rotulo: 'P85', traco: 'tracejado' },
-                              { valor: p.p95, rotulo: 'P95', traco: 'solido' },
-                            ]
-                          : []
-                      }
-                      legendaFormas={p ? { triangulo: 'acima do P95' } : {}}
-                    />
-                    {p && (
-                      <LegendaPercentis
-                        percentis={['p50', 'p85', 'p95']}
-                        janela={d.janelaPercentis}
-                      />
-                    )}
+                    <HistogramaO3 classe={c} valor={p} />
                   </div>
                   <div className="flex flex-col gap-2 lg:col-span-4">
                     {p ? (
                       <>
+                        {est.status === 'insuficiente' && <SeloAmostraPequena n={est.n} />}
                         <NumeroGrande
                           valor={fmtNumero(p.p50, 0)}
-                          rotulo="dias úteis · 50% em até"
+                          rotulo={`${NIVEIS_PERCENTIL.p50.nome} · ${unidadeDias(p.p50)}`}
+                          complemento={frase('p50', p.p50)}
                           termo="p50"
                           textoCompleto={leituraPercentil('p50', fmtDiasUteis(p.p50, 0))}
                         />
                         <NumeroGrande
                           valor={fmtNumero(p.p85, 0)}
-                          rotulo="dias úteis · 85% em até"
+                          rotulo={`${NIVEIS_PERCENTIL.p85.nome} · ${unidadeDias(p.p85)}`}
+                          complemento={frase('p85', p.p85)}
                           termo="p85"
                           textoCompleto={leituraPercentil('p85', fmtDiasUteis(p.p85, 0))}
-                        />
-                        <NumeroGrande
-                          valor={fmtNumero(p.p95, 0)}
-                          rotulo="dias úteis · 95% em até"
-                          termo="p95"
-                          textoCompleto={leituraPercentil('p95', fmtDiasUteis(p.p95, 0))}
                         />
                       </>
                     ) : (
@@ -145,13 +129,16 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                 </div>
                 {v && (
                   <p className="text-sm" data-testid="o3-variacao">
-                    {v.status === 'ok' && v.variacaoPct !== null
-                      ? `P85 hoje comparado à janela anterior (${fmtData(v.janelaAnterior.inicio)} a ${fmtData(v.janelaAnterior.fim)}): ${v.variacaoPct >= 0 ? '+' : '−'}${fmtNumero(Math.abs(v.variacaoPct), 0)}%.`
+                    {v.status === 'ok' &&
+                    v.variacaoPct !== null &&
+                    v.atual !== null &&
+                    v.anterior !== null
+                      ? `Janela anterior (${fmtData(v.janelaAnterior.inicio)} a ${fmtData(v.janelaAnterior.fim)}): ${textoVariacao(v.anterior, v.atual)}`
                       : 'Comparação indisponível: amostra insuficiente em uma das janelas.'}
                   </p>
                 )}
                 <SerieLinhas
-                  descricao={`Como o P85 evoluiu (${c.tipo})`}
+                  descricao={`Como o prazo seguro evoluiu (${c.tipo})`}
                   unidade="dias úteis"
                   formatarX={(x) => fmtDataCurta(x)}
                   pontos={c.serieP85.map((s) => ({ x: s.semana, valores: { p85: s.p85 } }))}

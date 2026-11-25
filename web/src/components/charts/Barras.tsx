@@ -129,6 +129,12 @@ export interface BarrasProps {
   marcasNaCategoria?: readonly MarcaNaCategoria[]
   /** Legenda das categorias com `cauda`; sem ela, a cauda não entra na legenda. */
   rotuloCauda?: string
+  /** Título do eixo X (ex.: "Dias úteis até ficar pronto"): fica visível sob os rótulos. */
+  tituloX?: string
+  /** Título do eixo Y quando difere da unidade (ex.: "Itens"). */
+  tituloY?: string
+  /** Mostra todos os rótulos da categoria no eixo X, sem pular (histograma); quebra em duas linhas se preciso. */
+  todosRotulos?: boolean
   /**
    * Faixa sombreada entre um mínimo e um máximo (ex.: vazão O4, e o molde de O3, O9 e T4), com a linha
    * de mediana em `referencias`. Entra na legenda; é desenhada atrás das barras.
@@ -287,6 +293,9 @@ export function Barras({
   referencias = [],
   marcasNaCategoria = [],
   rotuloCauda,
+  tituloX,
+  tituloY,
+  todosRotulos,
   faixa,
   linha,
   descricao,
@@ -374,6 +383,15 @@ export function Barras({
 
   const agrupou =
     plano !== undefined && (plano.demais.length > 0 || plano.semEstatistica.length > 0)
+  // A1 do QA do F2: a tabela diz em que faixa cai cada marca e quais faixas são a cauda.
+  const comObservacao =
+    !horizontal &&
+    (marcasNaCategoria.length > 0 || (!!rotuloCauda && categorias.some((c) => c.cauda)))
+  const observacao = (c: CategoriaBarra) =>
+    [
+      ...marcasNaCategoria.filter((m) => m.categoria === c.rotulo).map((m) => m.rotulo),
+      ...(rotuloCauda && c.cauda ? [rotuloCauda] : []),
+    ].join('; ') || '—'
   const colunas = [
     { chave: '__cat', titulo: 'Categoria' },
     ...cfg.map((s) => ({
@@ -394,6 +412,7 @@ export function Barras({
         ]
       : []),
     ...(agrupou ? [{ chave: '__no', titulo: 'No gráfico' }] : []),
+    ...(comObservacao ? [{ chave: '__obs', titulo: 'Marcas e cauda' }] : []),
   ]
   const naTabela = plano ? plano.todas : categorias
   const linhasCategorias = naTabela.map((c) => ({
@@ -415,6 +434,7 @@ export function Barras({
       ]),
     ),
     ...(comTotal ? { __total: semValor(c) ? '—' : formatar(totalDe(c)) } : {}),
+    ...(comObservacao ? { __obs: observacao(c) } : {}),
     ...(linha
       ? {
           __linha:
@@ -605,7 +625,19 @@ export function Barras({
                       interval: 0,
                       height: 44,
                     }
-                  : { tick: EIXO.tick, interval: 'preserveStartEnd' as const, minTickGap: 8 })}
+                  : todosRotulos
+                    ? { tick: EIXO.tick, interval: 0, height: tituloX ? 58 : 40 }
+                    : { tick: EIXO.tick, interval: 'preserveStartEnd' as const, minTickGap: 8 })}
+                {...(tituloX
+                  ? {
+                      label: {
+                        value: tituloX,
+                        position: 'insideBottom' as const,
+                        offset: 0,
+                        style: { fill: 'var(--texto-2)', fontSize: 12 },
+                      },
+                    }
+                  : {})}
               />
               <YAxis
                 yAxisId="esq"
@@ -614,7 +646,7 @@ export function Barras({
                 stroke={EIXO.stroke}
                 tickFormatter={fmtEixo}
                 width={60}
-                label={rotuloEixoY(modo === 'percentual' ? '%' : unidade)}
+                label={rotuloEixoY(modo === 'percentual' ? '%' : (tituloY ?? unidade))}
               />
               {linha && (
                 <YAxis
