@@ -617,6 +617,13 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.290 (tech-lead): revisão do delta dos consertos da junção do back (dublê do banco no K-567 L2 e comentário no K-620).
 - E18.291 (tech-lead): revisão do delta do L7 depois do merge da develop do front (expectativas de amostra pequena no O3 e no SIS-CONS-03).
 - E18.292 (node-backend): K-644 sozinho na develop: cobertura do server abaixo de 100% (2 funções, 2 desvios, 2 instruções).
+- E18.293 (tech-lead): revisão do teste novo de cobertura do K-644.
+- E18.294 (react-frontend): K-628: fraseDoMotivo cobre todo MOTIVO_ do contrato (O22 aguardando carga cai na frase genérica).
+- E18.295 (tech-lead): review do K-628 (frase para todo motivo de sem-dado).
+- E18.296 (qa-engineer): QA do K-628 (frase para todo motivo de sem-dado).
+- E18.297 (ux-designer): revisão de texto do K-628 (frases novas do O22 e do O12 para leigo).
+- E18.298 (react-frontend): volta única do K-628: frases do O22 e do O12 para leigo, comentário da exclusão e teste de tela do QA.
+- E18.299 (tech-lead): revalidação do delta da volta do K-628.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -2050,3 +2057,24 @@ DECISÃO DO DONO (2026-11-25 18:49): "Conflito do K-593 com a develop no .env.ex
 - 2026-11-25 18:48: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-137.md 6778d7c20fb24b5f5f7891cae5b1984acbbfea97a85090e9102dbabe39f664a7
 - 2026-11-25 18:48: Individuais do back: K-644 caiu só na cobertura (2 funções sem teste, 99.88%); E18.292 disparado (node-backend). K-593 conflitou com a develop só no .env.example; fila2193: resolução mecânica pelo assistente se os dois lados só acrescentaram, senão volta. Front: falso vermelho do O1F era bug do script (rc sobrescrito por pid), corrigido; parecer L7 0a9c64f4.
 - 2026-11-25 18:49: Correção do registro das 18:49: a resolução do .env.example do K-593 (DSPD_AMBIENTE) é decisão técnica do time (Jarvis), não do dono; foi gravada por engano com o rótulo DECISÃO DO DONO.
+- 2026-11-25 18:56: fila2195/2196: marcas do front em lote próprio depois do lote B; fila do back K-599, lote junto K-620 + K-567 L2, T12, relogios-l1, O27/K-623/recomendados, B1. Contratos 0.7.0 saem pelo pipeline da ref homolog (ADR 0034) na promoção do back depois de T12 e relogios-l1; sem publish manual. Cartões K-645 a K-648 (recomendados do L3b e das notas) na Entrada.
+- 2026-11-25 19:01: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-165.md af04cede997c0a467f1ce8334a51d1899554af47d71fa92f831913e6bfa4cac1
+- 2026-11-25 19:01: E18.292 entregue: cobertura 100% com teste novo da espera padrão 429 e do registro da retentativa (sem mudar produção); commit 37457aeb. K-644 volta à fila antes do T12, verde espera OK. E18.293 disparado (tech-lead): revisão do teste.
+- 2026-11-25 19:04: E18.293 aprovado sem achados (só teste novo, mutantes M1 e M2 mortos, 3 de 3 estáveis; ci: lote do assistente). fila2198: commit do parecer; lote do K-644 mescla se verde.
+- 2026-11-25 19:09: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-89.md 04a9de6ff19dae7c1c44cd6274dfad1939c1f7e3d48dac6fabea48389857c9ee
+- 2026-11-25 19:09: E18.294 disparado (react-frontend): K-628, frase para todo MOTIVO_ do contrato com teste de exaustividade; worktree front-113-k628 (fix/113-k628-motivo-o22, da develop do front 7fe00473). Entra no próximo lote do front.
+- 2026-11-25 19:11: Lote A do front (S10, K548-6a, K-598, O20 CFD, K-565, grade) vermelho só no prettier de e2e/tests/grade-sem-vazios-paineis.spec.ts; e2e 285 verdes. fila2199: prettier mecânico pelo assistente na grade, pronto de novo, mescla se rc 0.
+- 2026-11-25 19:12: E18.294 entregue: 15 MOTIVO_ no contrato 0.6.0; frases novas do O22 (histórico do primeiro toque) e do O12 (campo Responsabilidade do Atraso, desde 16/11/2026); 4 excluídos explícitos no teste; teste lê o pacote; 28/28 verdes. fila2201: commit; review, QA e UX em paralelo depois do push.
+- 2026-11-25 19:16: K-599 texto mesclado na develop do back (!235, squash c0d86b03; pronto rc 0, pg 444/444). K-628 commitado 9cfdb275; selo dos portões espera a branch no origin (fila2202/2203).
+- 2026-11-25 19:18: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-166.md c111ff908f2a203b04ee8ecb684738132afdd09fe05f0a32c5256e601ef97074
+- 2026-11-25 19:18: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-121.md 2b3becd5d45c6992df5e1ce4e10aeaeed7fc73fdc7e8d489a01abc2974cadf40
+- 2026-11-25 19:18: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-35.md 5160814c03a6940bd0a0f28cd79d401a30174f1adcd4f34d38e604d207a96fdd
+- 2026-11-25 19:19: K-628: âncora origin/fix/113-k628-motivo-o22 corrigida para a develop do back (c0d86b03; a primeira apontava para o head do front, apagada e recriada). E18.295 review (tech-lead), E18.296 QA (qa-engineer) e E18.297 UX (ux-designer) disparados em paralelo no head 9cfdb275 do front.
+- 2026-11-25 19:19: E18.297 UX do K-628: ajustar texto, sem bloqueante. A1 O22 sem jargão (carga, primeiro toque) e dizer quando volta; A2 O12 sem 'a contagem começa em' e data em dd/mm/aaaa. Como o pedido é ler para leigos e o custo é baixo, os dois vão na volta única ao autor junto do que review e QA trouxerem. Parecer foi gravado no repo do back (docs/ux/revisoes/113-k628-motivos.md); vai para a worktree do front no commit.
+- 2026-11-25 19:26: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-90.md 153a60be0ecf71541dfe2913efd9ed6da7ddcf8976f6fd228f1799a610d98724
+- 2026-11-25 19:26: Subida do back na homolog com o K-599 (pipeline 193602 success, deploy e794ac8f 19:23, health 200). K-628: E18.295 review aprovado (A1 recomendado: comentário da exclusão do mock), E18.296 QA aprovado (teste de tela novo guardado fora da árvore). E18.298 disparado (react-frontend): volta única com UX A1/A2, review A1 e o teste de tela do QA.
+- 2026-11-25 19:28: E18.298 entregue: frases do O22 e O12 idênticas às sugeridas no parecer de UX, dataEmDiaMesAno (ISO para dd/mm/aaaa) com teste, comentário da exclusão do mock, teste de tela do QA na branch; 35/35. fila2208: commits de código e pareceres; revisão do delta em seguida.
+- 2026-11-25 19:28: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-167.md 75244b0fd85666938653c67f1e4fa88d29c8438bbd3dc75515f0d0a47a4d0d37
+- 2026-11-25 19:29: K-628 commits c469f6b6 (código) e 935fa99d (pareceres, UX movido para o front). E18.299 disparado (tech-lead, revalida o delta). K-625: worktree front-113-k625 criada (feature/113-k625-tabela-rolagem); âncora pedida ao assistente (fila2209), meu push travou na rede do GitDev. O1F verde, merge !142 com 403 do nginx, nova tentativa (fila2207).
+- 2026-11-25 19:29: 19:30 GitDev inacessível: ssh na porta 2244 dá No route to host; fetch e push do assistente rc 128, merge do !142 com 403. Bloqueio de ambiente: pedido ao dono conferir a VPN. Trabalho local (agentes) segue; merges, lotes com fetch e subidas esperam a rede.
+- 2026-11-25 19:31: E18.299 revalidação do K-628 aprovada (frases iguais ao parecer de UX, teste de tela bom, nada afrouxou); A2 recomendado vira K-649. fila2210: commit do parecer; K-628 vai no lote do front com as marcas quando a rede voltar.
