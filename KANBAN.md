@@ -101,6 +101,10 @@
 | K-630 | [web] Tipos com o nome real (31a): codec do filtro aceita id e nome vindos de opcoes.tipos (slug do nome real), legendas e cores com tipos em número variável, tirar trabalho-produto do e2e e dos testes; contratos 0.7.0 | 113 | forge:react-frontend | 2026-11-24 | 2026-11-24 21:10 | depois do back dos tipos |
 | K-631 | [server] allow-list.ts devolve desconhecido para campo personalizado sem seleção; a nota campo_sem_selecao nunca dispara e o dono lê fora do domínio quando é vazio (tamanho S, 2 testes) | 113 | forge:node-backend | 2026-11-24 | 2026-11-24 21:50 | depois das correções |
 | K-627 | [produto] Apontamento diário por pessoa (pedido do dono 24/11 ~20h35): bate na regra inviolável de nenhuma métrica individual e na ADR 0020; pergunta 37 com a alternativa por equipe e setor sem nomes | 113 | forge:jarvis | 2026-11-24 | 2026-11-24 20:35 | aguarda o dono (pergunta 37) |
+| K-645 | [server] Varredura do BusinessMap (L3b): teste para o repasse de erro que não é ErroBusinessMap (mutante M6 vivo); recomendado A1 do review | 113 | forge:node-backend | 2026-11-25 | 2026-11-25 18:55 | depois do merge do L3b |
+| K-646 | [server] Varredura do BusinessMap (L3b): guarda !conferenciaFalhou repetida (:327 e :337) precisa de uma afirmação a mais no teste; recomendado A2 do review | 113 | forge:node-backend | 2026-11-25 | 2026-11-25 18:55 | depois do merge do L3b |
+| K-647 | [server] Varredura do BusinessMap (L3b): na contagem varredura_excluido_detectado, lidos não fecha com inseridos + já existentes; recomendado A3 do review | 113 | forge:node-backend | 2026-11-25 | 2026-11-25 18:55 | depois do merge do L3b |
+| K-648 | [web] Notas fora do recorte (K-568): foraDoRecorte.ts:13 "como ele entra na conta" lê mal no O3 e no O12, onde o descartado não entra; trocar por "se e como"; recomendado A5 do review | 113 | forge:react-frontend | 2026-11-25 | 2026-11-25 18:55 | depois do merge das notas |
 
 ## Empatizar e definir (WIP 2)
 | ID | Cartão | Pedido | Responsável | Entrou | Na coluna desde | Obs. |

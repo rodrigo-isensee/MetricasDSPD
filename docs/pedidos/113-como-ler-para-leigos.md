@@ -434,6 +434,189 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.109 (react-frontend): lote único do front: lint do teste do QA do EI-FL1 e 3 e2e na junção L7, L1 e EI-FL1.
 - E18.110 (node-backend): coleta das 06:00 e toque saem parciais por limite de requisições do BusinessMap (HTTP 429) (K-644).
 - E18.106 (react-frontend): marcas e avisos de mudança de critério só na produção (decisão 42a do dono).
+- E18.111 (react-frontend): filtro: ao escolher um setor, a lista de times mostra só os times daquele setor (K-591).
+- E18.112 (node-backend): K-591 no back: por que as equipes do filtro chegam sem setorId na homolog.
+- E18.113 (react-frontend): marcas de critério: padrão desligado, ligar só no build da produção (decisão 42a).
+- E18.114 (tech-lead): code review do K-644 (429 na coleta e orçamento do toque).
+- E18.115 (qa-engineer): QA do K-644 (429 na coleta e orçamento do toque).
+- E18.116 (react-frontend): volta única da grade sem espaços em branco (review, QA e UX).
+- E18.125 (node-backend): volta do K-644: documentação do 429 e do orçamento, teste do Retry-After e changelog.
+- E18.118 (react-frontend): filtro se perde com a máquina lenta (K-565 e K-566).
+- E18.119 (react-frontend): fluxo cumulativo (O20) com etapas que dá para marcar e desmarcar (Parte 2 da especificação do EI-FL1 e CFD).
+- E18.120 (react-frontend): aviso na Sustentação de quantos chamados SSSC ficaram fora do recorte (K-598 L2, decisão 8a).
+- E18.121 (react-frontend): horas sem tipo no AP-TIPO (K-599): a tela usa o tipo passado que o back já grava.
+- E18.122 (node-backend): ver os cards no O10 (visão do time) e no O12 vencidos: parte do servidor (K-620).
+- E18.123 (node-backend): trava de mudança de critério da coleta só na produção: L4 e L5 (K-593).
+- E18.117 (software-architect): texto final da exceção da regularidade do apontamento com as decisões 38c, 39a, 41a, 46c, 47b e 48a.
+- E18.124 (software-architect): desenho curto do K-567, K-568 e K-569 (card excluído que reaparece, movido para quadro fora, arquivados desde o corte).
+- E18.126 (tech-lead): revalidação do review do K-644 pela volta.
+- E18.127 (tech-lead): revalidação do review da grade sem espaços em branco pela volta.
+- E18.128 (qa-engineer): revalidação do QA da grade sem espaços em branco pela volta.
+- E18.129 (ux-designer): revalidação da UX da grade sem espaços em branco pela volta.
+- E18.130 (react-frontend): e2e das marcas de critério com a chave ligada no build de teste.
+- E18.131 (node-backend): K-644: conta de rodadas do toque na documentação.
+- E18.132 (tech-lead): code review do K-565 e K-566 (filtro em máquina lenta).
+- E18.133 (qa-engineer): QA do K-565 e K-566 (filtro em máquina lenta).
+- E18.134 (tech-lead): code review do aviso dos chamados fora do recorte (K-598 L2).
+- E18.135 (qa-engineer): QA do aviso dos chamados fora do recorte (K-598 L2).
+- E18.136 (tech-lead): code review do K-593 L4 e L5 (trava de critério só na produção).
+- E18.137 (qa-engineer): QA do K-593 L4 e L5.
+- E18.138 (node-backend): T12 no dado real com a linha Área não informada (decisão 44b).
+- E18.139 (node-backend): O18: contagens do que ficou fora da conta (K-623 L-O18a).
+- E18.140 (software-architect): discovery do K-274: todos os times no BusinessMap e no Acelerato e os nomes reais dos 47 times Workflow.
+- E18.141 (react-frontend): O15 com amostra pequena por fase (K-623 L-O15b).
+- E10.70 (react-frontend): K548-6a: e2e SIS-ROB-04 (recarregar no meio do carregamento) cai no lote do front.
+- E18.142 (security-engineer): parecer de segurança (S0) do desenho da regularidade do apontamento.
+- E18.143 (node-backend): K-599: comando do tipo passado achou 0 preenchíveis de 5397 horas sem tipo.
+- E18.144 (tech-lead): code review do K-620 (lista de cards do O10 e do O12, servidor).
+- E18.145 (qa-engineer): QA do K-620 (lista de cards do O10 e do O12, servidor).
+- E18.146 (security-engineer): parecer de segurança (S0) do K-620 (lista de cards com título e link).
+- E18.147 (tech-lead): code review do O20 com etapas marcáveis.
+- E18.148 (qa-engineer): QA do O20 com etapas marcáveis.
+- E18.149 (ux-designer): revisão de UX do O20 com etapas marcáveis.
+- E18.150 (react-frontend): segunda volta da grade sem espaços em branco (review: SecaoPainel, col-span responsivo, gráficos).
+- E18.151 (tech-lead): code review das marcas de mudança de critério só na produção (decisão 42a).
+- E18.152 (qa-engineer): QA das marcas de mudança de critério só na produção.
+- E18.153 (security-engineer): parecer de segurança do desenho do K-567 a K-569 (antes do L2 e do L3b).
+- E18.154 (node-backend): K-567 L2: card excluído que reaparece volta a contar, com versão nova e sem apagar o histórico.
+- E18.155 (software-architect): regularidade: ADR 0020 R10 final e plano de lotes do código (49a, 50a, 51b, parecer de segurança).
+- E18.156 (react-frontend): volta única do K-565 e K-566 (review A1 e A2, QA A1 a A4).
+- E18.157 (node-backend): K-599 fechado na causa: as horas sem tipo são de cards sem tipo no BusinessMap; só o texto da linha melhora.
+- E18.158 (tech-lead): code review do K-567 L2 (card excluído que volta é restaurado).
+- E18.159 (qa-engineer): QA do K-567 L2 (card excluído que volta é restaurado).
+- E18.160 (security-engineer): segurança do K-567 L2 (staging e varredura do BusinessMap).
+- E18.161 (tech-lead): code review do K-599 texto (Sem tipo no BusinessMap).
+- E18.162 (qa-engineer): QA do K-599 texto (Sem tipo no BusinessMap).
+- E18.163 (node-backend): regularidade B2: cálculo na biblioteca e capacidade de 8 h 48 min.
+- E18.164 (tech-lead): code review do T12 com dado real (44b).
+- E18.165 (qa-engineer): QA do T12 com dado real (44b).
+- E18.166 (node-backend): volta do K-567 L2: documentação e changelog (review A1 a A3) e teste do ramo <> $4 (A5).
+- E18.167 (node-backend): volta do K-599 texto: documentação com o rótulo novo (review A1 a A3).
+- E18.168 (tech-lead): code review do K-623 L-O18a (bugs fora da conta do O18).
+- E18.169 (qa-engineer): QA do K-623 L-O18a (bugs fora da conta do O18).
+- E18.170 (qa-engineer): parecer de QA do T12 gravado em docs/qa (o E18.165 testou mas não gravou o arquivo).
+- E18.171 (tech-lead): revalidação do review do K-599 texto (só o delta da documentação).
+- E18.172 (tech-lead): revalidação do review do K-565 e K-566 (delta da volta).
+- E18.173 (qa-engineer): revalidação do QA do K-565 e K-566 (delta da volta).
+- E18.174 (node-backend): regularidade B1: subgrupo Ausência no dicionário e no coletor.
+- E18.175 (react-frontend): volta única das marcas só na produção (review A1, A2, A5; QA A1, A2; decisão do time sobre A3 e A4).
+- E18.176 (node-backend): volta do T12 (review A1 contrato incompatível, A2 texto da nota).
+- E18.177 (tech-lead): revalidação do review do K-567 L2 (delta da documentação).
+- E18.178 (node-backend): volta única do K-623 L-O18a (review A1 a A3, QA A1).
+- E18.179 (tech-lead): code review da regularidade B2 (cálculo e capacidade).
+- E18.180 (qa-engineer): QA da regularidade B2 (cálculo e capacidade).
+- E18.181 (tech-lead): revalidação do review do K-623 O18 (delta da volta).
+- E18.182 (qa-engineer): revalidação do QA do K-623 O18 (delta da volta).
+- E18.183 (react-frontend): volta das marcas: rodar e ajustar os testes da volta escrita sem execução.
+- E18.184 (software-architect): decisão escrita da mudança incompatível do contrato do T12 (campo notas em objeto fechado).
+- E18.185 (tech-lead): code review do K-637 (ajustes do O3).
+- E18.186 (qa-engineer): QA do K-637 (ajustes do O3).
+- E18.187 (ux-designer): revisão de UX do K-637 (ajustes do O3).
+- E18.188 (node-backend): guarda do T12: o servidor não emite notas enquanto o front não fixar os contratos 0.7.0.
+- E18.189 (node-backend): relógios: testes dos ramos sem cobertura em relogios.ts depois do conflito resolvido.
+- E18.190 (node-backend): volta da regularidade B2 (review A1 a A5).
+- E18.191 (node-backend): volta de texto do K-623 O18 (review A4).
+- E18.192 (node-backend): regularidade B1: plurais dos termos de palavra inteira e de par.
+- E18.193 (software-architect): K-274 B0: ADR 0032 (workflow 333 como frente) e o plano 098 na develop.
+- E18.194 (tech-lead): revalidação do review das marcas (delta da volta).
+- E18.195 (qa-engineer): revalidação do QA das marcas (delta da volta).
+- E18.196 (security-engineer): parecer curto de segurança do K-274 B0 (ADR 0032 e plano 098).
+- E18.197 (tech-lead): review do K-274 B0 (ADR 0032 e plano 098).
+- E18.198 (react-frontend): grade sem espaços: meia coluna sozinha na linha ocupa a linha toda (O4, T5, E4).
+- E18.199 (tech-lead): segunda revalidação do review do K-623 O18 (texto e teste do QA).
+- E18.200 (software-architect): volta única do K-274 B0 (review A1 a A5, segurança A1).
+- E18.201 (node-backend): K-567 L3a: coluna fora_do_recorte, projeção e corte.
+- E18.202 (devops-engineer): DevOps: chave das marcas na produção e DSPD_AMBIENTE na homologação.
+- E18.203 (tech-lead): revalidação do review do T12 e aprovação do aceite na v1.
+- E18.204 (qa-engineer): revalidação do QA do T12 (nota em dois valores e guarda).
+- E18.205 (tech-lead): revalidação do review da regularidade B2.
+- E18.206 (tech-lead): review do delta do L7 (textos de amostra pequena na Visão geral e no T1).
+- E18.207 (tech-lead): revalidação do review do K-274 B0.
+- E18.208 (node-backend): B1: teste pg do dicionário com o subgrupo Ausência.
+- E18.209 (devops-engineer): DevOps: DSPD_AMBIENTE na homologação publicada pelo pipeline (não só o Compose local).
+- E18.210 (node-backend): volta da regularidade B2: a API não lê DSPD_AMBIENTE (review A7) e teste da deduplicação (A9).
+- E18.211 (tech-lead): review da ficha do DevOps (chaves por ambiente).
+- E18.212 (node-backend): volta do T12: contratos 0.7.0 (review A3) e teste da guarda (A4).
+- E18.213 (devops-engineer): volta da ficha do DevOps (review A1 a A6).
+- E18.214 (ux-designer): regularidade F1a: especificação da tela Regularidade do apontamento.
+- E18.215 (tech-lead): segunda revalidação do review da regularidade B2.
+- E18.216 (react-frontend): lote COMP-01 + L4 vermelho no A11Y-03 (axe com popover, nota e tabela abertos).
+- E18.217 (tech-lead): revalidação final do review do T12 (contratos 0.7.0).
+- E18.218 (node-backend): K-274 B2: exceção de nível do workflow 333 em código.
+- E18.219 (node-backend): K-567 L3a: migração passa à 0050 e conferência final.
+- E18.220 (ux-designer): regularidade F1a: tela com todas as pessoas numa tabela (decisão 55b).
+- E18.221 (tech-lead): code review da regularidade B1 (subgrupo Ausência).
+- E18.222 (qa-engineer): QA da regularidade B1 (subgrupo Ausência).
+- E18.223 (security-engineer): segurança da regularidade B1 (dicionário e coletor).
+- E18.224 (qa-engineer): revalidação do QA da regularidade B2 (voltas 1 e 2).
+- E18.225 (tech-lead): revalidação do review da ficha do DevOps.
+- E18.226 (security-engineer): segurança: a decisão 55b (todas as pessoas numa tabela) muda o parecer da regularidade?
+- E18.227 (qa-engineer): revalidação final do QA do T12 (contratos 0.7.0).
+- E18.228 (tech-lead): code review do K-567 L3a (fora_do_recorte).
+- E18.229 (qa-engineer): QA do K-567 L3a (fora_do_recorte).
+- E18.230 (security-engineer): segurança do K-567 L3a (migração com coluna nova e GRANT derivado).
+- E18.231 (node-backend): relógios: resolver o conflito com a develop nova (testes do mock).
+- E18.232 (node-backend): volta do K-567 L3a: corte nas cinco leituras de dim_card (QA A2).
+- E18.233 (node-backend): volta do B1: termos estreitados (58a) e preposição de nos pares.
+- E18.234 (ux-designer): F1a: porcentagem na célula (57b), frase e bloqueio de impressão (56a).
+- E18.235 (security-engineer): texto do aceite complementar do L-13 (risco que sobra depois da 58a).
+- E18.236 (qa-engineer): revalidação do QA do K-567 L3a.
+- E18.237 (node-backend): regularidade B3: contrato e rota no perímetro do dspd_api_apontamento.
+- E18.238 (react-frontend): e2e: o padrão de amostra pequena casa 1 item (cartão do review do L7).
+- E18.239 (tech-lead): revalidação do review do K-567 L3a (corte nas cinco leituras).
+- E18.240 (security-engineer): revalidação da segurança do K-567 L3a (corte nas cinco leituras).
+- E18.241 (node-backend): K-274 B2: duas falhas do .pg na vigência inicial do 333.
+- E18.242 (node-backend): recomendados do back: link do card, teste lento do O1 e corte dos chamados no início da janela.
+- E18.243 (tech-lead): revalidação do review do B1 (58a e preposição).
+- E18.244 (qa-engineer): revalidação do QA do B1 (58a e preposição).
+- E18.245 (security-engineer): revalidação da segurança do B1 e texto final do aceite do L-13.
+- E18.246 (tech-lead): review dos recomendados do back (corte dos chamados em lerInicioAC, prazo do teste lento).
+- E18.247 (qa-engineer): QA dos recomendados do back.
+- E18.248 (tech-lead): code review do K-274 B2 (workflow 333 como frente de correção).
+- E18.249 (qa-engineer): QA do K-274 B2.
+- E18.250 (security-engineer): segurança do K-274 B2.
+- E18.251 (node-backend): volta dos recomendados do back: teste de corte que convive com o L3a.
+- E18.252 (node-backend): volta do K-274 B2: data-model (A1), teste do 333 em outro quadro (A2), down sem ramo vazio (A3).
+- E18.253 (node-backend): O27: dois testes ainda esperam sem dado real.
+- E18.254 (node-backend): regularidade B3: o terceiro some a partir do 31º dia sem apontamento (leitura da 50a).
+- E18.255 (tech-lead): revalidação do review do K-274 B2.
+- E18.256 (tech-lead): revalidação do review dos recomendados do back.
+- E18.257 (node-backend): relógios: conflito com a develop que trouxe o O1.
+- E18.258 (react-frontend): grade: tsc vermelho em nucleoMock (foraDoRecorte) depois do merge da develop do front.
+- E18.259 (tech-lead): code review da regularidade B3 (contrato e rota).
+- E18.260 (qa-engineer): QA da regularidade B3.
+- E18.261 (security-engineer): segurança da regularidade B3 (rota com dado pessoal).
+- E18.262 (node-backend): K-567 L3b: a varredura marca o card fora do recorte (6a e 29a).
+- E18.263 (react-frontend): K-568 F1: Como ler dos cartões do BusinessMap explica o card fora do recorte.
+- E18.264 (tech-lead): revalidação do review da grade (segunda volta e cartão sozinho).
+- E18.265 (qa-engineer): revalidação do QA da grade.
+- E18.266 (ux-designer): revisão de UX da grade sem espaços (cartão sozinho ocupa a linha).
+- E18.267 (devops-engineer): DevOps: interruptor da regularidade por ambiente (D1) e runbook §9 para o L3b do K-567.
+- E18.268 (tech-lead): review do D1 da regularidade e do runbook do L3b.
+- E18.269 (node-backend): B3: teste que prende o interruptor ao valor 1 (review A3) e checagens pequenas (A4, A5).
+- E18.270 (devops-engineer): volta do D1 e runbook (review A1 a A5).
+- E18.271 (tech-lead): revalidação do review do B3 (A3 a A5).
+- E18.272 (qa-engineer): revalidação do QA do B3.
+- E18.273 (security-engineer): revalidação da segurança do B3 (interruptor).
+- E18.274 (tech-lead): revalidação do review do D1 e runbook.
+- E18.275 (devops-engineer): devops revalida a linha do compose de dev e atualiza o commit da ficha (review A6).
+- E18.276 (devops-engineer): runbook §9: o que o código do L3b trouxe a mais.
+- E18.277 (tech-lead): review das notas do fora do recorte (K-568 F1).
+- E18.278 (qa-engineer): QA das notas do fora do recorte (K-568 F1).
+- E18.279 (ux-designer): revisão de UX das notas do fora do recorte.
+- E18.280 (tech-lead): revalidação final do D1 e runbook.
+- E18.281 (react-frontend): lote dos 9 do front: quatro falhas na junção (O3, A11Y-03, COMP-01 semanal a 375, SIS-CONS-03).
+- E18.282 (tech-lead): code review do K-567 L3b (varredura fora do recorte).
+- E18.283 (qa-engineer): QA do K-567 L3b.
+- E18.284 (security-engineer): segurança do K-567 L3b.
+- E18.285 (devops-engineer): parecer de devops do K-567 L3a e L3b (deploy/sql da migração 0050).
+- E18.286 (react-frontend): volta única das notas do fora do recorte (review A1 a A4, UX A1).
+- E18.287 (tech-lead): revalidação do review das notas do K-568.
+- E18.288 (ux-designer): revalidação da UX das notas do K-568.
+- E18.289 (node-backend): lote integrado do back: três testes unitários quebram na junção (staging do K-567 L2 e QA F6).
+- E18.290 (tech-lead): revisão do delta dos consertos da junção do back (dublê do banco no K-567 L2 e comentário no K-620).
+- E18.291 (tech-lead): revisão do delta do L7 depois do merge da develop do front (expectativas de amostra pequena no O3 e no SIS-CONS-03).
+- E18.292 (node-backend): K-644 sozinho na develop: cobertura do server abaixo de 100% (2 funções, 2 desvios, 2 instruções).
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -556,6 +739,28 @@ DECISÃO DO DONO (2026-11-25 10:21): Pelo assistente 10:20; leitura a confirmar 
 PERGUNTA AO DONO (2026-11-25 10:21): tipo=duas-leituras → "PERGUNTA AO DONO (P-113-CRIT, como 42): o que sai na homolog com tirar a mudança de critério? 42a) [recomendada] [reversível] só some da tela: as marcas e avisos de mudança de critério deixam de aparecer nos gráficos da homolog; o registro continua no código e volta a aparecer na produção; nenhuma correção atrasa; 42b) [reversível] além de esconder, para o trabalho que só cuida das marcas (uma parte do mínimo de 20, hoje parada); as outras correções seguem; 42c) tirar as marcas também do código das correções de hoje (refaz O1, O18, O21, relógios e tipos; atrasa tudo e as marcas teriam de ser refeitas para a produção)."
 DECISÃO DO DONO (2026-11-25 10:22): Pergunta 42 (P-113-CRIT): na homolog as marcas e avisos de mudança de critério só somem da tela; o registro fica no código e volta na produção; nenhuma correção atrasa. A regra T2.6 do CLAUDE.md segue valendo na produção. → "42a" · atributos: confere=seguro; forge=0.47.17
 DECISÃO DO DONO (2026-11-25 12:32): Pelo assistente 12:40: depois das correções, fazer na ordem do arquivo; K-591 entra junto das correções; acabamento técnico (K-632 a K-642 e recomendados) em segundo plano; itens do dono e DevOps decididos caso a caso; fechar K-200, K-216, K-405, K-472, K-358, K-370, K-301, K-384, K-527, K-572, K-606, K-594, K-558, K-624; adiar para depois da produção K-146, K-183, K-577. → "revisao do backlog aprovada (arquivo revisao-backlog-2026-11-25-APROVADA.md)" · atributos: confere=seguro; forge=0.47.18
+ORDEM DO DONO (2026-11-25 12:36): Pelo assistente 12:36 (/goal do dono): correções que faltam e o grupo 1 da revisão do backlog na homolog até 23:59 de 25/11; grupo 2 se couber; front e back em paralelo, subidas autorizadas; perguntas do dono já. → "tudo entregue na hml inclusive o backlog ate a meia noite" · cartão: E18
+PERGUNTA AO DONO (2026-11-25 12:37): tipo=nenhuma-serve → "PERGUNTA AO DONO (como 43 a 48, fila2063; uma resposta por número): 43a) [recomendada] consulta só do campo 41 e das etiquetas agora; 43b) tudo junto depois. 44a) T12 segue Sem dado real; 44b) [recomendada] T12 com o total em Área não informada. 45a) [recomendada] T5 segue Sem dado real; 45b) T5 só com o total. 46a) [recomendada] dia completo 8 h 48 min; 46b) 8,48 h decimais; 46c) 8 h 48 também na capacidade. 47a) [recomendada] só CLT; 47b) terceiros também. 48a) [recomendada] nome Regularidade do apontamento; 48b) outro nome. Mais a aprovação do texto da exceção e a consulta só de leitura do O14."
+DECISÃO DO DONO (2026-11-25 12:40): Pelo assistente 12:45: 43a roda agora a consulta só do campo 41 e das etiquetas SISTEMA; 44b T12 já no dado real com Área não informada e nota; 45a T5 segue Sem dado real com motivo claro; 46c 8 h 48 min também na capacidade da aba Apontamento (muda números publicados; completo de 8 h 47 a 8 h 49; classes sem, abaixo, completo, acima); 47b terceiros entram com o mesmo cálculo, contra a recomendação, com a decisão e o risco de vínculo no texto da exceção; 48a nome Regularidade do apontamento. → "43a, 44b, 45a, 46c, 47b, 48a" · atributos: confere=seguro; forge=0.47.18; revertida=46c-contra-46a,47b-contra-47a
+PERGUNTA AO DONO (2026-11-25 13:00): tipo=nenhuma-serve → "PERGUNTA AO DONO (como 49 e 50, fila2073): 49a) [recomendada] subgrupo novo Ausência no dicionário do apontamento com os termos que o dono indicar, o dia sai inteiro da conta; 49b) card ou quadro de ausência indicado pelo id; 49c) nenhum dia sai até haver forma combinada; e se as horas de ausência continuam na aba Apontamento. 50a) [recomendada] terceiro some depois de 30 dias corridos sem apontamento; 50b) some quando o usuário é desativado no BusinessMap; 50c) aparece enquanto tiver apontamento nos 12 meses."
+DECISÃO DO DONO (2026-11-25 13:11): Pelo assistente 13:15: seções 1.1 e 1.2 de 113-regularidade-apontamento.md em 217e4f91 aprovadas; 49a subgrupo Ausência no dicionário, dia com hora de ausência sai inteiro da regularidade, e as horas de ausência continuam contando na capacidade e na distribuição; 50a terceiro some depois de 30 dias corridos sem apontamento; PR do texto no CLAUDE.md e no briefing com merge pelo dono; seguir com parecer de segurança e código. → "texto da exceção aprovado como está; 49a com as horas de ausência continuando na aba Apontamento; 50a" · atributos: confere=seguro; forge=0.47.18
+DECISÃO DO DONO (2026-11-25 13:14): Pelo assistente 13:20 (49a): férias; folga; afastamento; licença (maternidade, paternidade, médica); atestado; abono; feriado; compensação de horas; ponte; ausência. → "lista de termos do subgrupo Ausência confirmada como enviada" · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-25 13:21): tipo=vale-o-achado → "PERGUNTA AO DONO (como 51, fila2084): com a 49a a aba Apontamento mostraria horas e dias de ausência por pessoa, com nome (permite inferir licença de saúde). 51a) [recomendada] a ausência some da visão por pessoa e fica só na do time; 51b) o dono aceita o risco L-11 e a ausência aparece por pessoa. Aceite de L-2, L-3 e L-12 (e L-11 na 51b) gravado pelo dono em docs/security/aceites/113-como-ler-para-leigos.md."
+DECISÃO DO DONO (2026-11-25 13:24): Pelo assistente 13:25: a ausência aparece também por pessoa na aba Apontamento (contra a recomendação 51a); aceite em docs/security/aceites/113-como-ler-para-leigos.md, commit 7074394d, com a frase do dono Eu aceito; grave por mim; seguir com a ADR 0020 R10 (49a, 50a, 51b) e o código com o interruptor desligado na produção. → "51b; aceite dos riscos L-2, L-3, L-11 e L-12 por escrito, gravado pelo assistente a pedido do dono" · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-25 13:47): tipo=duas-leituras → "P-098-S1 (reenviada 13:48): o workflow 333 é correcao ou processo? 52a) [recomendada] correcao; 52b) processo. Trava só o B3 do K-274."
+DECISÃO DO DONO (2026-11-25 14:04): "DECISÃO DO DONO (14:05): 52a, o workflow 333 é correção (fecha a P-098-S1; destrava o B3 do K-274). 53b (contra a recomendação): a hora de ausência com comentário de até 3 palavras continua recebendo a marca genérico na aba Apontamento; o B1 da regularidade segue sem essa exceção. O dono autorizou descartar o modo de diagnóstico não gravado do K-599 (feito pelo assistente, cópia em patch)." · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-25 14:04): tipo=duas-leituras → "Q-R10: o texto aprovado diz férias ou afastamento e a lista da 49a é mais larga. 54a) [recomendada] ler como todo o grupo Ausência, sem mudar o texto (registro na ADR); 54b) ajustar o texto e aprovar de novo. Não segura código."
+DECISÃO DO DONO (2026-11-25 14:11): "DECISÃO DO DONO (14:09): 54a, férias ou afastamento do texto aprovado vale como todo o grupo Ausência da 49a, sem mudar o texto; registrar na ADR 0020 (R10-7)." · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-25 15:24): tipo=duas-leituras → "Regularidade, tela (P-1 da UX): 55a) [recomendada] uma pessoa por vez: lista alfabética de nomes e, ao escolher, a tabela dos 13 meses dessa pessoa; 55b) todas as pessoas abertas numa tabela só; 55c) mapa de calor com todas as pessoas e meses. Reversível."
+DECISÃO DO DONO (2026-11-25 15:26): "DECISÃO DO DONO (15:27): 55b (contra a recomendação), na tela Regularidade do apontamento todas as pessoas abertas numa tabela só (ordem alfabética, sem ranking, sem cor de bom ou ruim, como no texto aprovado)." · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-25 15:40): tipo=vale-o-achado → "Segurança da 55b (E18.226): sem bloqueio; L-12 e L-9 mais prováveis; o aceite de 217e4f91 não vale para o parecer novo. 56a) [recomendada] aceito os riscos com a 55b (aceite novo com o texto do parecer, commit 066f7967) e o time põe a frase de que os números não servem para comparar pessoas e bloqueia a impressão da tabela (A6, A7); 56b) volta à 55a e o aceite anterior segue."
+DECISÃO DO DONO (2026-11-25 15:42): "DECISÃO DO DONO (15:45): 56a, aceite dos riscos refeito com a 55b (L-2, L-3, L-12 com a tabela única, L-11 pela 51b), gravado pelo assistente com autorização do dono (b927833b); o time põe a frase os números não servem para comparar pessoas e bloqueia a impressão da tabela (A6, A7)." · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-25 15:42): tipo=duas-leituras → "Regularidade, D-5 da UX: 57a) [recomendada] só as contagens de dias em cada célula, sem porcentagem (lado a lado convida a comparar); 57b) com a porcentagem de dias completos em cada célula. Segura só o contrato do B3."
+DECISÃO DO DONO (2026-11-25 15:45): "DECISÃO DO DONO (15:50): 57b (contra a recomendação), cada célula da tabela da regularidade mostra também a porcentagem de dias completos. 58a: estreitar compensação (só compensação de horas), atestado (só sozinho ou atestado médico) e abono (só abono de falta e abono de horas); aceitar o risco que sobra (ponte, feriado, ausência) com as frases de exemplo num aceite escrito complementar, que o dono lê inteiro antes de gravar." · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-25 16:14): tipo=nenhuma-serve → "Validação do desenho da tela Regularidade do apontamento (docs/ux, 90b88711), antes da tela: 59a) [recomendada] aprovo como está; 59b) quero mudar algo (o dono diz o quê)."
+DECISÃO DO DONO (2026-11-25 16:26): "DECISÃO DO DONO (16:20): 59a, aprovado o desenho da tela Regularidade do apontamento como está (wireframes de 1280 e 375 px, especificação 90b88711). A tela (F1b) começa quando o contrato do B3 for publicado na versão de contratos que o front usa." · atributos: confere=seguro; forge=0.47.18
+DECISÃO DO DONO (2026-11-25 16:29): "DECISÃO DO DONO (16:29): aceite complementar do L-13 lido inteiro e aceito; gravado pelo assistente com autorização do dono em docs/security/aceites/113-como-ler-para-leigos-l13.md (10e2fa6d); push a refazer (rc 1, fila2164)." · atributos: confere=seguro; forge=0.47.18
+DECISÃO DO DONO (2026-11-25 18:49): "Conflito do K-593 com a develop no .env.example (DSPD_AMBIENTE): fica um bloco só, linha comentada e vazia (vazio = produção), comentários do K-593 (só a coleta do Acelerato lê; a API não), e as 2 linhas da develop sobre as marcas 42a em bloco separado, sem vincular as marcas a DSPD_AMBIENTE (as marcas usam a chave de build do front). Decisão técnica do time (fila2194)." · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -1474,3 +1679,374 @@ DECISÃO DO DONO (2026-11-25 12:32): Pelo assistente 12:40: depois das correçõ
 - 2026-11-25 12:13: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-90.md 0f670b721c237d24027ec2593c77499cfb80b74d91206c0a64cd6b32710c072b
 - 2026-11-25 12:15: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-64.md d6f7c670eece9bd6006614e670aa9fc9a2e970c29f72037e3bbf93317c4144a3
 - 2026-11-25 12:15: 12:20 retomada depois da queda do tmux (10:23 a 12:08). Desde então: L3 e O21 subiram na homolog do back (11:37); K-631 na develop (!226); dono liberou lotes do front e do back em paralelo hoje e mandou seguir o backlog inteiro depois das correções e revê-lo; 42a. Abertos: E3.34, E18.107 e E18.108 (conflitos do O1, relógios e O27 com a develop), E10.69 (K548-6a contrato-0-6-0), E18.109 (L7, L1 e EI-FL1 juntos), E18.110 (K-644, 429 na coleta e no toque; espera instalação), E18.106 (marcas só na produção); retomados K-637 e review e QA da grade. Backlog aberto entregue ao assistente (128 linhas).
+- 2026-11-25 12:36: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-65.md 4477c483ffe55c63da18fa8dd29e5f8ada7a72348ff42df7466e848af5d4cb3b
+- 2026-11-25 12:36: E18.106 (marcas só na produção) feito: chave VITE_MARCAS_CRITERIO (só desligada esconde), escondida nos pontos comuns dos gráficos e no aviso; falta o build da homolog receber desligada (devops). E18.110 (K-644) feito: coleta repete o 429 isolado com Retry-After (3 vezes, teto 120 s, tentativas em ctl_coleta_falha); toque com orçamento de 400 requisições por rodada, para limpo com pendentes. Commits pedidos (fila2062); gates no head novo. E18.111 (K-591) aberto.
+- 2026-11-25 12:38: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-91.md 7fdcdfe1b419140cd9b0c337ec124d98c2a95be9b69419739e078a2d71037140
+- 2026-11-25 12:38: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-66.md 796d38dde16eedd401f073747877b6a442667bc71df3ae06812ce97b979a3923
+- 2026-11-25 12:39: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-108.md 4925529af7afa34fe5d0eacd51751e45c18cf0e40f5e83067834e77e8420f76d
+- 2026-11-25 12:39: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-85.md 86542774e70f0cf638352be7d919ef176af1aeb9abdebf14717ae886b8192327
+- 2026-11-25 12:39: E18.104 (QA da grade, 3a088947) reprovado pelo mesmo A1 da UX (no Apontamento o cartão tipo fica sozinho e o buraco muda de lado); A2 e A3 recomendados; 4 mutantes mortos, e2e 51 verdes. Volta única quando o review sair. E18.113 (marcas com padrão desligado), E18.114 e E18.115 (review e QA do K-644), E18.112 (K-591 no back) abertos.
+- 2026-11-25 12:40: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-67.md 7ea2e2a221d05527ff74251ae953d09c840191d7e4c049bd35204ba53bca0134
+- 2026-11-25 12:40: E18.103 (review da grade) reprovado: A1 vizinho sozinho (641 px em branco), A2 e2e aceita o defeito, A3 cabeçalho fixo cobre o índice Ir para; A4 a A6 recomendados. DECISÃO DO TIME (apresentação): se um cartão da linha é largo, o vizinho também ocupa a largura toda (empilhados, ordem de leitura). Volta única E18.116 com review, QA e UX.
+- 2026-11-25 12:41: E18.112 (K-591 no back): código e dado versionado certos; a homolog está sem a lista setor_quadro (o homolog:subir não roda o bm:ref-sync); pedido ao dono o ref-sync no pod ou a consulta só de leitura (fila2065). Consulta do campo 41 e das etiquetas (43a) enviada. Texto da exceção da regularidade: Q-R1 e Q-R2 já respondidas por 39a e 41a; commit do documento pedido para o arquiteto fechar o texto.
+- 2026-11-25 12:45: E18.115 (QA do K-644, acc7a2fc) aprovado, 0 bugs; teste novo do QA (7 casos) a commitar; 17 de 20 mutantes mortos com os do autor e mais 2 com os do QA; A1 e A2 recomendados viram cartão. Falta o review E18.114.
+- 2026-11-25 12:48: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-92.md aae16405a6228bb9dfcf4cf197a756ad702cab022f0a5b60d93c90e7c779d13d
+- 2026-11-25 12:48: E18.114 (review do K-644, acc7a2fc) reprovado só por documentação desatualizada (A1 a A3); código certo; A4, A6 e A8 entram na volta, A5 e A7 viram cartão. Volta E18.125 ao node-backend.
+- 2026-11-25 12:51: E18.125 (volta do K-644) feita: documentação do 429 e do orçamento, teste do Retry-After, log da repetição (retentativa-429), changelog; 136 testes, tsc e docs:check ok. Commit pedido (fila2069); revalidação do review no head novo.
+- 2026-11-25 12:51: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-68.md 777200650e8e643a06e51f3e4b28809306a0d81be127285d5a667f3d61238362
+- 2026-11-25 12:52: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-69.md 3cc35d54a4b9a666bf552af00d455cffa395a9c2dbd7f35e6856dd93f5e1d88c
+- 2026-11-25 12:52: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-70.md 186e8d89698ce9505687616ac22b9273fa8b132d157ed070ba589974da8d3a0c
+- 2026-11-25 12:52: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-71.md 30ffab9d162ca6a9baa3e1537d09a6b9c8afd59d5a5fdf0d7a90c469eb9864e9
+- 2026-11-25 12:52: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-93.md 2b3f60b65f5ce7f858aecf3539a362f81b91f2dff662ffeff58a1e1e1852d7a0
+- 2026-11-25 12:54: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-94.md 393e8ddb49d397bc7c138d570828bb3f17ba2d3211fd9fb7ef85ad64401a5f37
+- 2026-11-25 12:54: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-19.md 2e696feccdbb520a6ea0774d6e5a35ea6e3bbf073a5714ba3eaed0bd616e4f51
+- 2026-11-25 12:54: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-20.md 514eadf8eb1adce7898290e78b0b62077f8e9087a8734a411ae1385b4a94e982
+- 2026-11-25 12:55: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-109.md afc1987fbfb20f8b3fd97dee6a06e97c65e5f68490efaf74b686967fde13cec5
+- 2026-11-25 12:55: E18.116 (volta da grade) feita: vizinho do cartão largo também ocupa a linha (useGradeSemVazios na Secao), largura pelo total de linhas e contagem por tabela, isolate no cabeçalho fixo, altura e sombra; e2e mede o branco ao lado; 490 vitest e 53 e2e verdes; 5 grades soltas fora da Secao ficam sem a promoção (cartão). Commit pedido (fila2070). Abertos: E18.118 a E18.124 (K-565/566, O20, K-598, K-599, K-620, K-593, K-567) e E18.117 (texto final da regularidade).
+- 2026-11-25 12:56: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-110.md 5906f13f6b1205150f96d28e0095665befc26902119825ee7e3e48b110026dc7
+- 2026-11-25 12:56: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-86.md 7c6c763ac248f55663066a5ce819409c20242d260adde1d1d0ae1839e120a727
+- 2026-11-25 12:57: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-24.md 16905278ce77204e7da8e95ffbb753143056d4269824c2c4ade15e75ad7b39cd
+- 2026-11-25 12:57: E18.121 (K-599 no front) sem mudança: o contrato 0.6.0 não tem campo novo; a correção é o comando do K-599 L3 já na homolog (bm:apontamento-tipo-passado), pedido ao dono no pod (fila2071). Grade 4fb4a894: abertos E18.127 a E18.129 (revalidações de review, QA e UX). E18.126 (revalidação do review do K-644) aberto.
+- 2026-11-25 12:58: E18.118 (K-565 e K-566) feito: validade por relógio trocada por contagem de leituras e de chegadas atrasadas (reaproveita a fix/112-k565-filtro-pendente); 202 testes e tsc ok; commit pedido (fila2072). E18.128 (revalidação do QA da grade) aberto.
+- 2026-11-25 13:00: E18.117 (texto final da exceção da regularidade) feito, sem colchetes, com 38c, 39a, 41a, 46c, 47b e 48a; tela no perímetro da aba Apontamento, sem papel nem tabela nova; vai ao dono aprovar; perguntas 49 e 50 abertas; parecer de segurança antes de código. E18.124 (desenho do K-567 a K-569) feito: K-569 já na develop; L2, L3a e L3b pelo node-backend com segurança antes de L2 e L3b. Commits pedidos (fila2073).
+- 2026-11-25 13:00: E18.123 (K-593 L4 e L5) feito: DSPD_AMBIENTE no .env.example (padrão produção), rascunho da ficha do DevOps em docs/engineering, mensagem da trava e runbook dizendo onde vale; 74 testes e tsc ok; commit pedido (fila2074). K-599 sem mudança de front: branch apagada; comando do K-599 e ref-sync do K-591 com o dono.
+- 2026-11-25 13:01: E18.120 (K-598 L2) feito: aviso Fora do recorte na Sustentação com o número que o back manda (categoria de incidente, 25b), sem nome de organização; não aparece sem o campo nem com zero (decisão do time, apresentação); commit pedido (fila2075).
+- 2026-11-25 13:03: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-72.md 884bfab91e10bc1854e462beda8b03ad1a76a0cec31a063ff56d6a07becde122
+- 2026-11-25 13:03: E18.113 (marcas com padrão desligado) feito: só ligada mostra; Dockerfile com desligada; 8 testes antigos com a chave ligada no próprio arquivo; 558 testes e tsc ok. E18.130 aberto: e2e com o build de teste ligado. Cartão para o DevOps: --build-arg VITE_MARCAS_CRITERIO=ligada no pipeline da produção antes da primeira publicação (T2.6).
+- 2026-11-25 13:04: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-95.md a91fcbc5ad89632c1a52b02e68d2d837fcd747415b02612882d6bcd5deac8507
+- 2026-11-25 13:04: E18.126 (revalidação do review do K-644, f8d271c8): A1, A3, A4, A6 e A8 resolvidos; A2 falta uma frase da conta de rodadas em server.md:261 (E18.131); A9 recomendado. Sobre CI: neste projeto os MRs não têm pipeline (P-110-42) e o lote local (pronto, pg, e2e) é a prova de integração; o review cita o lote, não o CI.
+- 2026-11-25 13:06: E18.131 feito: conta de rodadas em server.md (9 ou 10 rodadas), último bloqueante do review do K-644; aceito como correção mecânica de uma frase com docs:check verde, sem nova revalidação. K-644 pronto: lote do back pedido (fila2077).
+- 2026-11-25 13:08: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-111.md 0d38fcb2116ef30d48a6feb923f1c6e063dc1938547db0c43f41c76c492716bc
+- 2026-11-25 13:08: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-87.md d78528ae142274e7eece2b374f794c3fefe998018d913b8070dc22c8fdea3532
+- 2026-11-25 13:08: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-112.md d8d2cd7b00913dbd323495a742241a57703a86101f87ef9f33cd4f6fc42013d3
+- 2026-11-25 13:09: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-88.md 5895de106a67bdffd51cad17f37b0f9458f3ad5678e3df590998865b610e5a1c
+- 2026-11-25 13:09: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-113.md 060c2d5924bb7ab824cb620d04a453e6483cf0f7ba17a1108d26cff54b719d38
+- 2026-11-25 13:09: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-89.md 0dc276a52a8773a65f1f8a2cda1bd9f858c2e99786ee1161dd354b1decde3f88
+- 2026-11-25 13:09: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-96.md b5c827db382236165ce763d84c8b016460cc523a29359c2a164380490d20f407
+- 2026-11-25 13:09: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-21.md 9f9b8713e69d34f953d84ebc5ffcf6640cad5429d683c0bddb1d2677170aab89
+- 2026-11-25 13:10: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-97.md 9fbcaa3b5152ffbec6efbb89c70f6c3b07fe6d8ae4ca6bff3a4081a17207a41a
+- 2026-11-25 13:10: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-73.md 9f7834cb5a608a62abd756b5224084ab30c4f56b479c5faefe6b848e07294b2b
+- 2026-11-25 13:11: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-74.md 92b6b433088ec61cb08752034a3fc2d305564d2e11d9121393ed008083384005
+- 2026-11-25 13:12: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-16.md 087cbac3ce2dcafcace9b0631a2c2c533b69ad081365b1066e9e98e2244d62b1
+- 2026-11-25 13:12: Grade 4fb4a894: QA (E18.128) e UX (E18.129) revalidados aprovados; A6 da UX (só pares de meia coluna) vira cartão; falta a revalidação do review (E18.127). E18.119 (O20 com etapas marcáveis) feito, commit pedido (fila2079). Lote do front K548, COMP-01 e L4 caiu só no SIS-ROB-04: E10.70 investiga no K548-6a; COMP-01 e L4 relançados sem ele. E18.142 (segurança da regularidade) aberto. PQ da UX rodadas pelo Jarvis.
+- 2026-11-25 13:13: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-98.md 4115eec174831d4db7ff0efebc9959826f446c388242d402fb355df3739b8e9b
+- 2026-11-25 13:13: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-114.md 6628bb350bf888e838b1e91646fe5ead07f25e32b06e0ca5ffdd5770f4c9dda2
+- 2026-11-25 13:14: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-90.md df299996f9e072d43c644909b123e274978b7b43ba232604488fbfe7b711f1a5
+- 2026-11-25 13:14: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-17.md ecb2744a8e557fa4cf3398f64b173b7b6f6be001d1f6ccdad8e506349830683c
+- 2026-11-25 13:14: Abertos E18.143 (K-599: por que 0 preenchíveis), E18.144 (review do K-620); QA e segurança do K-620 esperam vaga (teto 16). Contagem de excluido_detectado do K-567: o papel da API não lê evt_card; o dono roda com o papel da coleta.
+- 2026-11-25 13:16: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-115.md 8ff39af060dbb7cce6b57df4cf676ef5866b07efb6e7bc43efd1b219701c4a1e
+- 2026-11-25 13:16: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-91.md f7948e50c2e6d03499c9a328088911c3f157c910fcf33449c930555b211beb8e
+- 2026-11-25 13:16: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-25.md 53afda3d46f45804b1a4dc81a5ad073848f001e696bd87ae0253d55a52137f1c
+- 2026-11-25 13:17: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-75.md b100eb32a3889f6aa16b455012eea5c69103c81b8d500a6eb3fc727bdca96c29
+- 2026-11-25 13:17: E18.127 (revalidação do review da grade) reprovado: A7 SecaoPainel fora do gancho, A8 col-span responsivo não reconhecido; A9 e A10 recomendados entram; A11 vira cartão. DECISÃO DO TIME (apresentação): em modo gráfico o cartão não alarga, só a tabela longa visível. Segunda volta E18.150.
+- 2026-11-25 13:19: E18.134 (review do K-598, 9d6cf5fe) aprovado; A1 a A3 recomendados (testes) viram cartão. K-567: contagem de excluido_detectado na homolog = 0 (sem versão de critério no L2, pela 15a). L2 do K-567 aberto (branch fix/113-k567-l2-excluido-volta) com parecer de segurança do desenho em paralelo.
+- 2026-11-25 13:20: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-116.md 507e834cb1e06cd0cef2f0077217c4bfb01baa672a5128f2b7abf7fd82e5a4e5
+- 2026-11-25 13:21: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-92.md 21fe33a455e28087e2bea14a8d9a31ee9d79d8595d945b9723ca031dad7a3ca7
+- 2026-11-25 13:21: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-18.md e7d6d06dda9fbc92aaeb3b369caa40949f5499562260be9116a58f7540ea48bd
+- 2026-11-25 13:21: E18.142 (segurança da regularidade) riscos aceitos com condições M-R1 a M-R9 e abuso AB-R1 a AB-R12; A1 a A5 recomendados entram na ADR 0020 R10 antes do código; interruptor da tela desligado na produção até base legal, RIPD, aviso e retenção. Pergunta 51 e aceite ao dono (fila2084).
+- 2026-11-25 13:23: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-99.md 39892400e2c76d4835a33c2b5a54cf5f88e98456213e686a4ec2366f177d9379
+- 2026-11-25 13:24: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-22.md 730a311e1fc0fcd5aa310cd2206adf4cc7dcf9c14a0f254951f61861caccd66e
+- 2026-11-25 13:27: E18.143 (K-599): --aplicar existe mas usa a mesma regra; causa provável: as horas sem tipo apontam para cards fora do recorte da coleta (dim_card e workflow); modo --diagnostico feito sem commit; consulta só de leitura equivalente pedida ao dono (fila2085). E18.137 (QA do K-593) aberto.
+- 2026-11-25 13:28: E18.136 (review do K-593 L4 e L5, 8229a931) aprovado; A1 recomendado (texto do .env.example e por onde a homolog recebe a variável) vira cartão. Falta o QA E18.137. E18.147 (review do O20) aberto.
+- 2026-11-25 13:28: E18.132 (review do K-565, 7edcdce0) reprovado: A1 o limite do FiltroMulti conta seleções e não cliques (filtro volta e perde uma escolha, provado); A2 recomendado (Voltar antes da pendente aparecer). Volta única depois do QA E18.133. E18.148 (QA do O20) aberto.
+- 2026-11-25 13:31: K-599: consulta do dono = 5397 sem tipo, todas com card na staging e nenhuma com type_id numérico. Segunda consulta só de leitura (forma do campo e chaves com tipo no nome) enviada (fila2086) para separar card sem tipo no BusinessMap de tipo em outra forma.
+- 2026-11-25 13:33: E18.137 (QA do K-593 L4 e L5) aprovado, 6 de 6 mutantes mortos; K-593 pronto, lote do back pedido (fila2087). E18.149 (UX do O20) aberto.
+- 2026-11-25 13:34: E18.153 (segurança do desenho do K-567 a K-569) aprovado; A1 a A3 recomendados entram no L3a e no L3b antes do merge (contagem por quadro antes do 29a, falha fechada na conferência, down que recusa com marcas). E18.154 (K-567 L2) aberto.
+- 2026-11-25 13:36: O18 integrado na develop do back (!227, 0f9aaf7e; pronto, 443 pg e 100 e2e verdes). K-593 L4/L5 commitado (e849a8ab); sem DSPD_AMBIENTE a coleta vale produção (trava ligada), a API sobe normal: lote liberado depois do K-644 (fila2089). E18.133 (QA do K-565, 7edcdce0) reprovado: A1 Voltar deixa o filtro Tipo marcado e a ação seguinte o devolve à URL (bug também na base); A2 a A4 recomendados (e2e não reproduz a falha original, mutantes M1/M6/M2). Volta única ao autor com o A1 e o A2 do review. E18.149 (UX do O20) aprovado com A1 a A4 recomendados (foco em Mostrar todas, chave de armazenamento única, anúncio sem a etapa, rótulo longo do eixo); viram cartão.
+- 2026-11-25 13:38: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-77.md 4827dbe97d413d2e249b3604b31ebbea376e8eb9d875e779e55ab2155a7e7426
+- 2026-11-25 13:39: E18.135 (QA do K-598 L2, 9d6cf5f) aprovado, 0 bugs, A1 e A2 recomendados (mutante M7 do domínio; 375 px sem e2e): K-598 PRONTO, commit e lote pedidos (fila2090). E18.147 (review do O20, ff6b6ff) aprovado com A1 a A5 recomendados (teto excedido no MR; guardas sem teste; e2e confere chave errada). E18.144 (review do K-620, b40392a0) aprovado com A1 a A7 recomendados; A1 importante: o tipo da lista é z.enum(TIPOS_CARD) e quebra o tsc ao fundir com os tipos de nome real; quem entrar por último na develop usa o schema aberto. Abertos: E18.156 (volta única do K-565), E18.151 e E18.152 (review e QA das marcas), E18.138 (T12), E18.139 (K-623 O18). E18.141, E18.140 e E18.155 esperam vaga (teto de 16).
+- 2026-11-25 13:41: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-100.md 774420fcfccb314dd8981b9723ec1b524f7d196942d1660ebe84f5041e583a50
+- 2026-11-25 13:41: K-599: a segunda consulta do dono (13:40) fechou a causa: as 5397 horas sem tipo são de 1132 cards com type_id nulo em todas as versões, sem outra chave de tipo; não têm tipo no BusinessMap. Nada se preenche nem se infere. DECISÃO DO TIME: o modo --diagnostico não commitado é descartado; a linha passa a dizer Sem tipo no BusinessMap (E18.157, na fila do teto).
+- 2026-11-25 13:41: E18.146 (segurança do K-620, b40392a0) aprovado, A1 recomendado (link-card.ts:23 aceita localhost com ponto, espaço e chave aninhada no modelo; só o operador escreve; vira cartão). K-620 espera só o QA E18.145. E18.141 (K-623 O15) aberto.
+- 2026-11-25 13:43: E18.154 (K-567 L2) feito: card excluído que volta no mesmo quadro é restaurado (A1 do desenho), eventos excluido_detectado e restaurado em cada virada da cadeia, sem migração; tsc e lint limpos, 197 vitest; .pg escritos para o lote. Falta no mesmo item: teste da biblioteca (O25 e vazão), runbook §9 e changelog.d (volta depois dos portões). Commit pedido (fila2092); portões no head do commit. E18.140 (K-274) aberto.
+- 2026-11-25 13:44: E18.141 (K-623 O15 no front) parado sem mudança: o pacote de contratos fixado no front (0.6.0 antigo) não tem fases[].contagemAmostraPequena, que já existe no back (schemas.ts:355). DECISÃO DO TIME: o O15 do front entra junto com a publicação dos contratos 0.7.0 (a dos tipos com nome real, K-630), sem tarball avulso; o plano do cartão fica no relatório. E18.155 (regularidade R10 e lotes) aberto.
+- 2026-11-25 13:45: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-117.md 7e4f0d3b2616f552f2b180ef3fc34e0bc693abfbedec17517daea594a585443c
+- 2026-11-25 13:45: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-93.md 267d952c9e1ea9e31e64a8b058fe8847bd622ce9129d1ecc2484c79976b35482
+- 2026-11-25 13:45: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-19.md 9218bc654ff4c7a7430da1b9cd8cf4b775ed0882940dcb9ddb44da9569ef771f
+- 2026-11-25 13:46: E18.145 (QA do K-620) aprovado, 0 bugs, A1 a A4 recomendados (teste da equipe em rota 404, teste do link vazio no mock, sem dado real não prova o portão, desempate por cardId); E18.148 (QA do O20, ff6b6ff) aprovado, 0 bugs, A1 e A2 recomendados. K-620 e O20 PRONTOS: commits e lotes pedidos (fila2093). E18.139 (K-623 L-O18a) feito: totais opcionais bugsSemEntrega, bugsForaDaJanela e bugsEntregaNaoConcluida na biblioteca; a worktree ficou misturada com o diff do O18 (merge barrado no sandbox); o assistente arruma e commita (fila2094). DECISÃO DO TIME: bug ligado a frente cai em bugsEntregaNaoConcluida (a origem não é story entregue); o texto do cartão diz que a origem não é uma entrega concluída de story. Abertos: E18.157 (K-599 texto), E18.158 a E18.160 (review, QA e segurança do K-567 L2, e489c4c7).
+- 2026-11-25 13:47: E18.140 (discovery do K-274) feito: os 47 nomes já estão na 0045 (develop e homolog); falta conferir na homolog a 0045 e a projeção depois dela (H-1 a H-6, só leitura) e o 333 como frente (P-098-S1). Commit e consulta T0 pedidos (fila2095); P-113-K274-1 a 3 só depois do resultado da consulta.
+- 2026-11-25 13:50: E18.157 (K-599 texto) feito: rótulo Sem tipo no BusinessMap, testes da rota (121) e changelog; sem campo de dica no contrato, a dica vira cartão do front. O descarte do modo --diagnostico foi negado como destrutivo; não se contorna: o commit leva só os 3 arquivos do texto e os 4 do diagnóstico ficam fora, descarte só com o OK do dono (fila2096).
+- 2026-11-25 13:51: K-620 commitado (teste de QA cbc52ac6; pareceres 6aeeb1fe), lote do back depois do K-593. O20: teste de QA commitado (2a0d08d3), MR 138 do front com a linha do teto; os 3 pareceres pararam na lista privada (2 números a conferir, fila2097); lote do front depois do K-598.
+- 2026-11-25 13:52: E18.155 (regularidade) feito: ADR 0020 revisão 10 (aceita; vigente com o merge do texto da exceção) e lotes B1 dicionário, B2 cálculo, B3 rota, F1 tela, D1 interruptor, L6 fechamento; risco novo L-13 (falso positivo de termos) para a segurança ler no B1. DECISÃO DO TIME (Q-R9a): os termos confirmados pelo dono na 49a casam por palavra inteira e por par de palavras (ponte, folga, abono, ausência; licença maternidade, paternidade, médica), os demais por prefixo, sem expressão regular; é a forma de aplicar exatamente a lista da 49a sem falso positivo. Q-R11 vira a pergunta 53 ao dono, depois da 52; Q-R10 depois. B2 abre já (fila2098).
+- 2026-11-25 13:52: E18.138 (T12 com dado real, 44b) feito: T12 na origem real, versão de critério 2026-11-25-t12-dado-real (marca oculta na homolog, 42a), nota t12-area-nao-informada no resultado (contrato aditivo); 448 + 254 + 193 testes e tsc limpos. Geração da documentação do contrato, commit e sha pedidos (fila2099); a nota na tela vai com os contratos 0.7.0.
+- 2026-11-25 13:53: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-118.md c53509a11f916288255441186105b38c53b449bc406ab4e32651c793500aa438
+- 2026-11-25 13:54: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-94.md 9ec5ba59e2bf81080072acd1e3eae8cb3c424488258471a7517c026ba670d5bc
+- 2026-11-25 13:54: E18.160 (segurança do K-567 L2, e489c4c7) aprovado sem achados. Suíte pg completa no head: 449 testes verdes (projetor 22, varredura 10, staging 7). K-567 L2 espera review E18.158 e QA E18.159. K-599 texto commitado (4f6a201b; diagnóstico fora, sem descarte): E18.161 review e E18.162 QA abertos. K-623 O18: limpeza destrutiva barrada; DECISÃO DO TIME: branch nova a partir da develop com os 5 arquivos copiados, a velha fica para a limpeza normal (fila2100). O20: pareceres commitados (1877ac65; os 2 números eram referência de código).
+- 2026-11-25 13:54: E18.159 (QA do K-567 L2, e489c4c7) aprovado, A1 recomendado (mutantes M4 e M9 só os .pg pegam; os .pg passaram no lote do assistente, 449 verdes; a morte dos mutantes no pg fica em cartão). K-567 L2 espera só o review E18.158.
+- 2026-11-25 13:57: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-119.md d0389becfcd23337673cd6dd08e557a237d96faec4f3f2c687f322dad5ee4194
+- 2026-11-25 13:57: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-95.md 6a0a4c14312f69f860842f8c7e9e02c3e5853a1d2262e4683ffb450ef00a8136
+- 2026-11-25 13:58: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-102.md 2676c4fdae789c58ce9ec7c702ee776160199bd3282b9574523cb22343ccce94
+- 2026-11-25 13:58: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-103.md c01d7bd4eca550ab5e61010ebf26cdbb15052b2a13ea491f6b814b516ab5aa56
+- 2026-11-25 13:59: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-104.md d99b2cf388450a88238022f4c84b32bee967d4659cf9ad803fe2535a4791844c
+- 2026-11-25 13:59: E18.151 (review das marcas, front d811009) reprovado: A1 o O27 ainda mostra Critério desde com a chave desligada; A2 dois erros de eslint no teste; A3 a A6 recomendados. DECISÃO DO TIME (leitura da 42a, pode tirar a mudança de critério até a produção): vale para todo aviso de critério, inclusive o texto do arquivo exportado (A3) e a nota Versão vigente desde do Apontamento e a data da quebra do PV1 (A4); volta única depois do QA E18.152. E18.158 (review do K-567 L2) reprovado só por documentação (A1 data-model, A2 runbook §9, A3 changelog); E18.162 (QA do K-599 texto) aprovado; E18.161 (review) reprovado por docs/api/apontamento.md:41. Abertos: E18.163 (regularidade B2), E18.166 (volta do K-567 L2), E18.167 (volta do K-599 texto), E18.164 e E18.165 (review e QA do T12, 59d5d4d7). Commits: K-274 cd704631, regularidade 066f7967, T12 59d5d4d7.
+- 2026-11-25 14:01: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-120.md ee75d72ec58b9ccb1282b18483382736ac078cc041b448d57b0db8ce797a12ff
+- 2026-11-25 14:01: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-96.md 201b748f77a0e34fdc3c707bab8eed0efb4a7494f005b60d9d818ec163b6c8b3
+- 2026-11-25 14:02: K-623 L-O18a commitado na branch nova (68595ec3, só o K-623 no diff): E18.168 review e E18.169 QA abertos. E18.167 (volta do K-599 texto) feita: docs da API, server.md e changelog; commits pedidos (fila2101), depois revalidação só do delta. K-592 L5: lote vermelho só no desempenho do mock (T6 a frio 328 ms contra 300, máquina carregada); o assistente relança, sem mesclar com vermelho. K-274: o número que bateu na lista é de pedido, sem nome (cd704631).
+- 2026-11-25 14:04: E18.156 (volta do K-565 e K-566) feita: limite por emissões (S1 e ramo testados), pendente descartada em POP, contador de POP no FiltroMulti corrige o QA A1 (botão volta a Todas); 207 vitest e 5 e2e K565 verdes. Commit pedido; revalidação do delta por review e QA. Lote do S10 caiu só no e2e COMP-01 conhecido da develop do front; relança depois do lote COMP-01 + L4. B1 da regularidade: branch pedida (fila2102).
+- 2026-11-25 14:06: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-97.md a349f6140998dbac861a103d2b9cd004bdc0b348cac5ab39402d93c2fafb4d18
+- 2026-11-25 14:06: E18.165 (QA do T12, 59d5d4d7) testou e aprovou (2 testes novos, 4 mutantes mortos), mas não gravou o arquivo do parecer: E18.170 grava o parecer em docs/qa a partir dos testes. A marca do T12 oculta na homologação se prova no item das marcas.
+- 2026-11-25 14:06: E18.166 (volta do K-567 L2) feita: data-model (docs/architecture), runbook §9 com as contagens novas, changelog e teste do ramo <> $4 (mutante M5 morto). Commits pedidos (fila2103); revalidação do review só no delta.
+- 2026-11-25 14:08: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-121.md 12100dd97e9939170e9776205e59d47170406a8207403ccee62aa086df5e3e1a
+- 2026-11-25 14:08: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-105.md a4edf451ad5ba8b1b8d331f0198336ee0b5bc78192ce7dea3ace2cabbb9bc450
+- 2026-11-25 14:09: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-123.md 676dafe8ad7c8479336a73c3a74c5c1cada93678f5c011cb6c022717064874a5
+- 2026-11-25 14:09: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-99.md 5ea9222e89487299a95099d16cb7248328cd72e868d71f2b6dabcdb3c0895b62
+- 2026-11-25 14:10: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-79.md e3b3639cd31e6c05d8debfe58a7f1de4658e064eeb0ee3e688a452c285ec2fe6
+- 2026-11-25 14:10: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-106.md 42f723f4738ad342cd05d35678ecc0416f21dcae0262a4bf13c89543305ae0ee
+- 2026-11-25 14:10: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-124.md fa4aea1cf231cc09d6ade009455a8b48286ae434480e1dd8f4f46c65b9c25905
+- 2026-11-25 14:11: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-107.md de61436adecb20c630a473556a2327ce3b6be0a5adb0b9e2c1f9ba845fb4629e
+- 2026-11-25 14:11: E18.152 (QA das marcas) reprovado: A1 AvisosCriterioOcultas e A2 O27 mostram aviso sem a chave. E18.164 (review do T12) reprovado: A1 docs:check acusa contrato incompatível (notas em objeto fechado), A2 a nota diz todas mesmo com área em parte. DECISÕES DO TIME: o T12 do back entra só junto com os contratos 0.7.0 do front; K-623, quarto total bugsEntregaForaDoRecorte para o bug com entrega fora do recorte do cartão (QA A1), sem mudar a regra 35b e 36b; regularidade B2, capacidade de 8 h 48 min dia a dia a partir da data da versão (período que cruza a data mistura as jornadas). E18.163 (regularidade B2) feito: 338 testes, commit pedido (fila2104). E18.168 (review do K-623) reprovado: fotografia do contrato e guardas sem teste. Abertos: E18.171 a E18.178 (revalidações do K-599, K-565 e K-567; volta das marcas, do T12 e do K-623; B1 da regularidade).
+- 2026-11-25 14:15: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-125.md 98f2a01d4eec816ac081b2465cddaaee3b5a7900e094278300581a23a26dbe06
+- 2026-11-25 14:15: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-100.md 417f1b409cb3d4b33f041ce417f721e43fe0e6db0eb44dfd5de2bc82cf7daf16
+- 2026-11-25 14:16: E18.171 (revalidação do review do K-599 texto, 0bf32054) aprovada: K-599 texto PRONTO, commit e lote pedidos (fila2105). Regularidade B2 commitado (cf05cad7): E18.179 review e E18.180 QA abertos. Relançados os 5 itens da trava da manhã: E3.34 (O1), E18.107 (relógios), E18.108 (O27), E18.109 (L7, L1, EI-FL1), E12.33 (K-637).
+- 2026-11-25 14:17: E18.177 (revalidação do review do K-567 L2, 6c83edfc) aprovada; A4 a A8 recomendados viram cartão. K-567 L2 PRONTO; excluido_detectado na homolog = 0 (15a). Commit e lote pedidos (fila2106). Fila do back: K-593 L4/L5, K-620, K-599 texto, K-567 L2, SUBIR.
+- 2026-11-25 14:19: E18.178 (volta do K-623 O18) feita: quarto total bugsEntregaForaDoRecorte, guardas e limite de 30 dias testados, docs:check 0. DECISÃO DO TIME: o teste de soma do QA passa a somar também a classe nova (a decisão de 14:11 já previa); a revalidação do QA ajusta o próprio teste, a do review confere o delta. Commit do autor pedido (fila2107). K-567 L2 commitado (4072b93d), lote depois do K-599 texto.
+- 2026-11-25 14:20: E18.175 (volta das marcas) escrita sem execução: a worktree do front não tem node_modules. Cobre review A1, A2, A5, QA A1, A2 e a decisão do time (exportação, nota do Apontamento, data da quebra do PV1). Install pedido (fila2108); depois, uma etapa de execução e ajuste dos testes antes do commit.
+- 2026-11-25 14:21: E18.173 (revalidação do QA do K-565, front 3708ea77) aprovada: K565-04 passa, bug k565-1 fechado, M1, M6 e M2 mortos; A2 vira cartão. Espera a revalidação do review E18.172.
+- 2026-11-25 14:24: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-126.md 82e746a23874cdbf01148746b22d17864ea610775a32449601737d3c03cd38d7
+- 2026-11-25 14:24: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-101.md 2dae2ceff72d9f0425718a36ff652f34e0d3eb2501bc8915ae08eb76ea0a341c
+- 2026-11-25 14:24: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-80.md c5ebc9c38aab2ecc4894192c0d43fe26b847e277ebcb1df8a867ceada2ddc1ef
+- 2026-11-25 14:25: E12.33 (K-637, ajustes do O3) feito: selo de amostra pequena único, rótulo da marca ancorado na borda direita, testes da variação do prazo, aviso sem histograma; tsc ok; rodada completa e commit pedidos (fila2109). K-623 volta commitada (ae90d88e): E18.181 e E18.182 (revalidações) abertas. Marcas: install feito, E18.183 (rodar e ajustar os testes da volta) aberto.
+- 2026-11-25 14:26: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-23.md a30d11965840849f62d52a24883b78fdd6bf1cf955350ef8b51bfd119140e36e
+- 2026-11-25 14:26: E18.176 (volta do T12) feita: nota em dois valores (todas, parte), fotografia do contrato e docs:check 0 (aceite de uso único, removido no mesmo PR, como manda a política §2). Falta a decisão escrita do arquiteto e do tech-lead para o aceite na v1 (A1 a A4): E18.184 aberto. Commit do autor pedido (fila2110); o QA ajusta os ids da nota na revalidação.
+- 2026-11-25 14:27: E18.172 (revalidação do review do K-565, front 3708ea77) aprovada; A3 novo recomendado (POP antes do render sem vitest, só o e2e cobre) vira cartão. K-565 e K-566 PRONTOS: commit dos pareceres e lote do front pedidos (fila2111).
+- 2026-11-25 14:30: E18.180 (QA da regularidade B2, cf05cad7) aprovado sem achados; 17 mutantes, todos mortos depois do teste de limite de cobertura. Espera o review E18.179. A data 2026-11-25 da versão é a da subida à homologação; a de produção se registra na release.
+- 2026-11-25 14:31: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-127.md 06ebbb9bf9b01d4571273ba054cb9b140266d852b47a6c73006bd460b7446f6f
+- 2026-11-25 14:31: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-102.md 20b65887be24d10534f933a813c1e1b906adee879895889059f27890309dae38
+- 2026-11-25 14:31: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-26.md e2403ab463e806f79ae22d3ae21c8762183fab8b7f25bb7d29d9180b4e2213ce
+- 2026-11-25 14:32: K-637 commitado (front d46cdb61; 179 vitest verdes): E18.185 review, E18.186 QA e E18.187 UX abertos.
+- 2026-11-25 14:32: E18.182 (revalidação do QA do K-623, ae90d88e) aprovada: somas com a classe nova, teste novo de uma classe só, 6 mutantes mortos. Espera a revalidação do review E18.181.
+- 2026-11-25 14:33: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-108.md 2d7b90f6184169f69e63b463aecd883ec740399668bdf833e67c46de8cb88323
+- 2026-11-25 14:35: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-109.md 496bc1ce7d3cce82332c58f0cb6e0b00c639c01b544ee04d1207e9438777fe03
+- 2026-11-25 14:35: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-110.md 72d28aa88e5999004d43ac200e1021aaf6e015b7359a418b9363e87caf221e43
+- 2026-11-25 14:35: Ordem do dono (14:30, via assistente): juntar o que der nos lotes; front num lote (S10, K548-6a, K-598, O20, K-565) depois do COMP-01 + L4; back num lote (K-644, K-593, K-620, K-599 texto, K-567 L2); vermelho cai para os individuais. T12 volta commitada (1068c72d); E18.188 (guarda das notas) aberto. E18.107 (conflito dos relógios) resolvido, cobertura de relogios.ts 99,97%: E18.189 aberto. E18.179 (review da regularidade B2) reprovado: A1 a capacidade muda sem marca T2.6 na aba; DECISÃO DO TIME: ligar as versões do apontamento aos criterios da aba (oculta na homolog); E18.190 (volta) aberto. E18.187 (UX do K-637) aprovado com A1 texto do aviso e A2 rótulo na 3a faixa, recomendados.
+- 2026-11-25 14:36: E18.183 (execução da volta das marcas) feita: 1 teste da exportação ajustado à 42a, tsc, eslint e prettier ok. Commit pedido (fila2113); depois revalidação de review e QA.
+- 2026-11-25 14:37: E18.108 (conflito do O27) resolvido no conteúdo; git add e commit do merge pelo assistente (fila2114); cobertura do server ok e metricas 100%.
+- 2026-11-25 14:40: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-111.md 2456585806bf6e5c4bce0f9ed2a115bac34f746e738d657df89d444ec6d282bb
+- 2026-11-25 14:40: E18.181 (revalidação do review do K-623, ae90d88e) reprovada só por texto: A4 a API e o changelog prometem que a soma fecha com os bugs criados no período, e não fecha (código certo); A5 recomendado, o teste do QA tem de entrar na branch antes do merge. E18.191 (texto) aberto.
+- 2026-11-25 14:41: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-112.md cc90af333715acf1606bf2ac78183b57a405e34fe6fa6b2ced9820cef8514070
+- 2026-11-25 14:41: E18.174 (regularidade B1) feito: tipos de termo palavra inteira e par no classificador, subgrupo Ausência na versão v4 do dicionário, migração 0049 só troca o CHECK do termo, AB-R2, R5, R8 e R10 testados; .pg e nome do CHECK a provar no lote. DECISÕES DO TIME: plurais dos termos de palavra inteira e de par casam (E18.192 aberto); ausência de log continua casando, risco aceito e registrado como L-13; a releitura desde o mês mais antigo da janela é o comando bm:apontamento carga-inicial --inicio, ação depois da release (vai à lista de ações da subida).
+- 2026-11-25 14:42: E18.191 (texto do K-623) feito: a API e o changelog dizem o que cada contagem conta, sem prometer a soma; docs:check ok. Commits pedidos (fila2115) com o teste do QA na branch; depois revalidação do review.
+- 2026-11-25 14:47: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-24.md 9d6e52c24038545f2d6cca8726dd183567e9e39ba64af82b0b03a0e492fcda10
+- 2026-11-25 14:47: Com a 52a, E18.193 (K-274 B0: ADR 0032 e plano 098) aberto. Branches pedidas para o K-567 L3a e para o cartão do DevOps (chave das marcas na produção e DSPD_AMBIENTE na homolog) (fila2116).
+- 2026-11-25 14:49: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-128.md 12eda439e49e377b7fd8d8bf8db875b0b1668a2981c82aa713d7256cdf79e176
+- 2026-11-25 14:49: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-103.md a12588e9cc5a94e73b7e09358d06a1dbde3ce382488a244af146fa38f90e664e
+- 2026-11-25 14:49: Volta das marcas commitada (front 0b43f477; 297 vitest do apontamento verdes): E18.194 e E18.195 (revalidações de review e QA) abertas.
+- 2026-11-25 14:50: E18.188 (guarda das notas do T12) feito: guarda num ponto só antes do cache, NOTA_T12_NA_RESPOSTA false, resposta válida no schema 0.6.0, reversão testada; docs da API corrigidos; docs:check ok. Commits pedidos (fila2117); depois revalidação do review (com a aprovação do tech-lead ao aceite §5) e do QA (3 casos com o id antigo).
+- 2026-11-25 14:51: E18.190 (volta da regularidade B2) feita: versões do apontamento juntadas aos criterios da aba, capacidade oculta na homolog por DSPD_AMBIENTE (agora lido também pela API), A2 a A5 tratados; testes e tsc verdes. DECISÃO DO TIME: o B2 só entra na develop depois que o DevOps puser DSPD_AMBIENTE=homologacao nos pods da API e da coleta da homolog (sem ela a marca aparece na homolog, contra a 42a; valor inválido derruba a API). Commit pedido (fila2118); revalidação do review a seguir.
+- 2026-11-25 14:51: E18.109 (L7, L1 e EI-FL1) feito: os 3 e2e passam na junção; causa no L7 (texto Amostra pequena: N itens deixou a Visão geral, o T1 e dois e2e para trás), corrigido; EI-FL1 só lint do teste do QA; L1 sem mudança. Commits pedidos (fila2119); revisão do delta do L7 antes do lote. Defeito latente do L7: o padrão itens? não casa 1 item em e2e/pages/CartaoMetrica.ts:82 e outros 4 specs; vira volta pequena.
+- 2026-11-25 14:53: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-20.md cac2513801f53c4484cd92bc9935533f704481a367322ac2dcbd87951fc1d1b7
+- 2026-11-25 14:53: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-129.md 5e4f2614786c443ce0a99555aea9e945cee6a5ab35d23a80bedd7e8473ed176c
+- 2026-11-25 14:54: K-592 L5 integrado na develop do back (!228, ca47f928; pronto e 444 pg verdes). E18.185 (review do K-637, front d46cdb61) aprovado com A1 a A5 recomendados; espera o QA E18.186. E18.193 (K-274 B0) feito: ADR 0032 e plano 098 (risco R7: B2 e B3 no mesmo passo da release); E18.196 segurança e E18.197 review abertos.
+- 2026-11-25 14:57: E18.189 (cobertura dos relógios) feita: 3 testes de borda, metricas 100%; commit do merge e lote pedidos (fila2120); a branch dos tipos vem depois dos relógios.
+- 2026-11-25 14:58: E18.192 (plurais do B1) feito: 7 formas no plural no dicionário v4 (19 termos), falsos positivos fora; 192 testes verdes. db:sql, .pg e commit do B1 pedidos (fila2121); depois review, QA e segurança.
+- 2026-11-25 14:59: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-81.md ec9ac653368173b4536717ae98e82dbbc3eb6ae4ad07baa48076c296228ddd85
+- 2026-11-25 14:59: E18.150 (segunda volta da grade) feita: meia coluna pela largura real (A8), [largo, B, C] lado a lado (A9), grade do topo do Operacional (A7), modo gráfico sem alargar, 5 mutantes mortos, 2136 vitest e 55 e2e verdes. Achado: O4 sozinho deixa 51% em branco. DECISÃO DO TIME (ordem do dono sobre os espaços em branco): meia coluna sozinha na linha ocupa a linha toda (O4, T5, E4); E18.198 aberto antes do commit.
+- 2026-11-25 14:59: E18.186 (QA do K-637) aprovado, 0 bugs; A1 recomendado (o mock não tem faixasDias: sem e2e do histograma do O3) vira cartão. K-637 PRONTO: commits e lote do front pedidos (fila2122).
+- 2026-11-25 15:00: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-130.md fb6e598077ac4dcc99096596679d1f705d056eafdbf600c31237599ae251104d
+- 2026-11-25 15:01: O27 merge commitado (1bed3f86), vai ao próximo lote do back. K-623 texto e teste do QA commitados (5a4abb5a, 9d288cad, e3e6bfd4): E18.199 (revalidação final do review) aberta. E3.34 (conflito do O1) resolvido no conteúdo, coberturas e typecheck verdes; git add e merge pelo assistente (fila2123). E18.197 (review do K-274 B0) reprovado: A1 o T-B2.4 contradiz o tipo_api auto do §3.3; A2 o evento de reversão grava marca T2.6 falsa em 12 métricas sem registro; volta única ao arquiteto depois da segurança E18.196. K-637 commitado (15553d38, f32bb05f) no lote único do front.
+- 2026-11-25 15:02: Homolog do back publicada (pipeline 193490, homolog 16c2340a, deploy 15:00:55, health 200): sobem K-631, O18 (regras 35b e 36b) e K-592 L5.
+- 2026-11-25 15:02: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-25.md ba7ae1065446654765e5fd7303363c6a792a86c888d1d8ab8d1b593ff4195f4d
+- 2026-11-25 15:02: Subida do back promovida e publicada. Ação do dono pedida: reprojeção do BusinessMap na homolog (projetor-businessmap --reconstruir) para o O18 (fila2124). E18.196 (segurança do K-274 B0) aprovado, A1 recomendado (retirada da exceção com tipo 0 volta sem motivo). DECISÃO DO TIME: toda mudança de nível do 333 vinda da exceção ou da retirada dela pede --motivo-chave (falha fechada, sem marca falsa). E18.200 (volta do B0) aberto.
+- 2026-11-25 15:04: Lote integrado do back começou (develop 0fe8440f): K-644, K-593 L4/L5, K-620, K-599 texto, K-567 L2. O1 merge commitado (5d123469); próximo lote do back: O1, O27 e relógios, depois os tipos.
+- 2026-11-25 15:05: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-113.md ea628bbc046564f96a5bf14a0d790aee6224da3f45c8ae6158ba454b6c744085
+- 2026-11-25 15:05: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-3.md 9dca9cad6803932ba01741eae48cd0c910a668889939f710e96837e000efbe6d
+- 2026-11-25 15:06: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-131.md d16c967784d1271f285a5f5d8032052b1c7fd009cc091f188f29a19c90700c4f
+- 2026-11-25 15:06: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-104.md 9586974d1c773b61a7967da48427ab4b7f4f603583f208826b9f9ec6dd05768c
+- 2026-11-25 15:06: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-132.md 2d7ccc339621037964f2545e517edaa0cdcb7e3a6bba95adc67528c7363c7b36
+- 2026-11-25 15:06: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-133.md 790a3511ee4588db84516ee57adf87e6541e9a364af97dbc97ac78247b3aa491
+- 2026-11-25 15:07: E18.199 (revalidação final do K-623) aprovada: K-623 PRONTO. E18.194 e E18.195 (revalidações das marcas) aprovadas: marcas só na produção PRONTO. Commits e lotes pedidos (fila2125). E18.200 (volta do K-274 B0) feita: regra única de par sob exceção, falha fechada com --motivo-chave em todo evento do 333, tabela de efeitos, T-B3.1 com consultas exatas. Abertos: E18.201 (K-567 L3a), E18.202 (DevOps: chaves por ambiente), E18.203 e E18.204 (revalidações do T12), E18.205 (revalidação do B2), E18.206 (delta do L7). Commits do T12 (10111863, 3da4daa9), do B2 (e5c1d8bc), do L7 (cfcd543f) e do EI-FL1 (8534621d).
+- 2026-11-25 15:07: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-134.md 3a95e743dfd8fa80b08dc31aa0deb08e58ef164b7bf6e8c63bb40e0f6722d601
+- 2026-11-25 15:10: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-114.md 3f48f8e49d73400ee368a57a148772436c083566935a6e52a7f0001b28b921dd
+- 2026-11-25 15:11: Dono rodou a reprojeção na homolog (15:09; coleta 59, 19144 cards, nada inserido em eventos e transições): O18 com 35b e 36b na homolog. B1: db:sql igual ao escrito à mão; pg vermelho só no teste 059 do dicionário (12 subgrupos, agora 13): E18.208 aberto. E18.204 (revalidação do QA do T12) aprovada; falta o review E18.203.
+- 2026-11-25 15:12: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-4.md bb53bd2c3b22e296dee107f7d866299e55b9659d9481102f89d63495a184cf8f
+- 2026-11-25 15:12: E18.208 (pg do dicionário do B1) feito: 13 subgrupos; nova suíte pg e commit pedidos (fila2127). E18.207 (revalidação do K-274 B0) aprovada: K-274 B0 PRONTO, commits pedidos. E18.202 (DevOps) feito só para Compose (produção na VM e homolog local): VITE_MARCAS_CRITERIO=ligada no compose de produção, DSPD_AMBIENTE no compose da homolog; faltou a homolog publicada pelo pipeline e o CronJob da coleta: E18.209 aberto.
+- 2026-11-25 15:15: E18.209 (DevOps, homolog publicada) feito: DSPD_AMBIENTE entra fora do repositório (Secret da homolog no OpenBao, pipeline em devops/pipelines); ficha com o texto do chamado ao DevOps da Unifique e a conferência pelo Rancher. Ação do dono pedida: abrir o chamado (fila2128); trava só a subida do B2. Commit da ficha pedido; review a seguir.
+- 2026-11-25 15:16: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-115.md ad8f96578116fe3e566847fd41ab72f71c6cf4838c2855123c935ba328143449
+- 2026-11-25 15:16: E18.205 (revalidação do review do B2) reprovada: A7 o teste T9 da K-593 exige que só o Acelerato leia DSPD_AMBIENTE e a API passou a ler. DECISÃO DO TIME: a API não lê o ambiente; a 42a na homolog já é feita pelo front (todo aviso de critério some sem VITE_MARCAS_CRITERIO); o B2 deixa de depender do chamado ao DevOps. A9 teste da deduplicação. E18.210 aberto.
+- 2026-11-25 15:16: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-135.md 2e1a38f676d875977101415e0818dd1c42b3c28ff9be448d4eb1f908ef313056
+- 2026-11-25 15:17: E18.206 (review do delta do L7, front cfcd543f) aprovado; A1 teste com n = 1 e A2 padrão itens? em e2e viram cartão. Lote L7, L1 e EI-FL1 do front liberado (fila2130).
+- 2026-11-25 15:18: K-274 B0 integrado na develop do back (!230, 41cb4c91; docs:check ok): ADR 0032 e plano 098. Próximo do K-274: B2 (exceção do 333 em código, node-backend) e B3 no mesmo passo da release.
+- 2026-11-25 15:18: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-116.md d199ee416ed0c3dcc1646671df406f16fa24296dfd7cf7909c51a3a67c1b6ce8
+- 2026-11-25 15:18: E18.203 (revalidação do review do T12) reprovada por A3: a trava de versão K-551 exige contratos 0.7.0 na branch; aceite na v1 aprovado pelo tech-lead (§5 da decisão), com a A4 valendo com a 0.7.0. DECISÃO DO TIME: a 0.7.0 nasce no T12 e os itens seguintes com contrato (tipos, K-620) entram na mesma 0.7.0. E18.212 aberto.
+- 2026-11-25 15:19: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-5.md 6948917d4dc3a5c3dbfe0d5ce70ae184ac4b80e9f5ec754cff0dbf5819000b7d
+- 2026-11-25 15:20: E18.211 (review da ficha do DevOps, 89557554) reprovado: a ficha, o chamado, o .env.example e o compose da homolog ainda põem a variável na API; só o CronJob do Acelerato a lê. E18.213 (volta) aberto; texto do chamado corrigido ao dono (fila2131).
+- 2026-11-25 15:20: E18.210 (B2 sem ambiente na API) feito: leitura removida da API, versões sempre nos criterios, T9 da K-593 verde, teste da deduplicação (mutante morto); 158 e 208 testes verdes. Commit pedido (fila2132); revalidação do review a seguir.
+- 2026-11-25 15:20: E18.212 (T12 com contratos 0.7.0) feito: os três pacotes em 0.7.0, changelog corrigido, teste da defesa da guarda; a trava K-551 passa simulada com o commit. Commits pedidos (fila2133); revalidação do review a seguir.
+- 2026-11-25 15:21: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-27.md e6662d310c345e8ab7e6d1c64b6880fba461abd8896101b78ec77945d1582431
+- 2026-11-25 15:21: L7 delta commitado (3447054e); L7, L1 e EI-FL1 no lote único do front. E18.214 (regularidade F1a, especificação da tela pela UX) aberto em paralelo ao B3. Branch do K-274 B2 pedida (fila2134).
+- 2026-11-25 15:22: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-136.md 573a4f1c85413ead324ea4975a5530644bb02cb32de5e62c6b3ef41bc99d9904
+- 2026-11-25 15:22: E18.213 (volta da ficha do DevOps) feita: só o CronJob do Acelerato recebe DSPD_AMBIENTE, compose da homolog sem a variável, conferência do bundle sem falso positivo, produção pelo pipeline (ADR 0033) com a pergunta do build-arg no chamado. Commit pedido (fila2135); revalidação a seguir.
+- 2026-11-25 15:24: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-83.md ae027147de91060ef5822f38271b1ea9e5a97929e8a40a56634122ae4fc8ad6e
+- 2026-11-25 15:24: Lote COMP-01 + L4 do front vermelho só no A11Y-03 (axe com popover, nota e tabela abertos), fora da lista conhecida; sem merge. E18.216 (reproduzir na junção e corrigir na branch culpada) aberto. Lote único do front começou: S10, K548-6a, K-598, O20, K-565, K-637, marcas, L7, L1, EI-FL1.
+- 2026-11-25 15:24: E18.201 (K-567 L3a) escrito: migração fora_do_recorte com down que recusa (A3), projeção, COLUNAS_VERSAO, CORTE_CARDS, GRANT pelo catálogo, testes e .pg; deploy/sql à mão (db:sql sem Docker no sandbox); suíte do server ainda rodando no agente. Conflito de número: o B1 da regularidade e o L3a usam os dois a 0049. DECISÃO DO TIME: o B1 fica com a 0049 (está mais perto do merge) e o L3a passa à 0050 antes do commit.
+- 2026-11-25 15:24: E18.214 (regularidade F1a) feito: especificação com lista alfabética, tabela de uma pessoa por vez, sem gráfico, filtro, ordenação nem cor, microcopy M-1 a M-14 e CA-RG-1 a 23; a confirmar com o B3 os nomes de campo e a paginação. DECISÃO DO TIME: P-2 texto genérico de quem saiu do time; P-3 posição no menu com o react-frontend. P-1 vira a pergunta 55 ao dono.
+- 2026-11-25 15:24: Lote único do front: conflito ao juntar as marcas (graficos.test.tsx). DECISÃO DO TIME: as marcas saem do lote, os outros 9 seguem; depois a develop nova entra na branch das marcas e um agente resolve o conflito (fila2136). Pergunta 55 enviada.
+- 2026-11-25 15:26: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-137.md dd7acc8e5e3b6b5899fe6982f98ccc8538fc02ae4c08e57d7a5c9b4c94b46825
+- 2026-11-25 15:26: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-117.md f8decedf31260ee5fbee96efe0fe0e5aa61d8484d7bd92ed996bb16d9179e453
+- 2026-11-25 15:26: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-118.md dfce0b601a600ea8459e5463f5841b00346e01bf50c9de0db7f967f653578ac9
+- 2026-11-25 15:27: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-28.md 0675eca581dcbfaef65780f2e0ca00c9d6ff088701ad7f3ffb434471e2492daf
+- 2026-11-25 15:27: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-138.md 4fc1c4d5230018b2a821af0e6f5394bbb58036b7a260655d472714d9b1717881
+- 2026-11-25 15:27: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-105.md 1f45a9fc7783cc6c9672dd5d5a49a21ba78ec730ec971ed5a53b97f4149dc581
+- 2026-11-25 15:28: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-21.md dbce6265e498bdd506df33757f784ad889bf03b44c02af4b1c4e9831c4405f51
+- 2026-11-25 15:28: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-106.md fc6fd880f716f881fcf6f5137712ba72af4073bea2b4abde667bb9e374f73092
+- 2026-11-25 15:29: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-139.md 5f9a6b6499576e8f37a87bb723a1f52c361d7a5a55461a6aa621aca2946cafc1
+- 2026-11-25 15:30: E18.215 (segunda revalidação do review do B2, e817e60d) aprovada; condição: o B2 entra na develop junto ou depois das marcas do front (a 42a fica com o front). B1 commitado (3cab5c94; pg 443 verde): E18.221 review, E18.222 QA e E18.223 segurança abertos. E18.220 (F1a com a 55b) e E18.224 (revalidação do QA do B2) abertos. Ficha do DevOps commitada (99e7eda4): E18.225 aberto. E18.217 (T12 final), E18.218 (K-274 B2) e E18.219 (L3a na 0050) abertos.
+- 2026-11-25 15:30: E18.219 (L3a na 0050) feito; tsc e lint limpos; o teste de sequência das migrações falha até a 0049 do B1 entrar na develop (esperado). Commit pedido (fila2138); portões em paralelo; o L3a entra depois do B1.
+- 2026-11-25 15:31: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-22.md 3941d7fd7054c2f08b3c1481f53cd0371c5468a41f60038f6079040480ff575b
+- 2026-11-25 15:32: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-107.md 692370bebbaf9b706af06ae84c4911debc4194b4c900b93d9f496ae9d6ced2b4
+- 2026-11-25 15:33: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-140.md 08cd978014119cc6b7c8edfc41096c910c7a04745f40f38b0b0a212edecd1a2d
+- 2026-11-25 15:33: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-108.md 645b5d249cd11c4c62dc806be6bd034f731fa8075c0d97ce73cbfad39a0dd032
+- 2026-11-25 15:33: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-23.md 48a0233ee0a71d5e133e3ff80db87c6bfbd3e3670edd18d1e9119fb1258a3ae0
+- 2026-11-25 15:34: Lote integrado do back vermelho só no prettier de 2 arquivos do K-620 (pg 450 e e2e 100 verdes): prettier mecânico e relance do integrado pedidos (fila2139). E18.224 (revalidação do QA do B2) aprovada: B2 pronto, entra junto ou depois das marcas do front. E18.225 (revalidação da ficha do DevOps) aprovada: ficha PRONTA. E18.216 (A11Y-03) não reproduziu em 8 rodadas na junção; hipótese de instabilidade sob carga; relance pedido com captura do r.bloqueantes se repetir (fila2140). E18.228 a E18.230 (review, QA e segurança do L3a) abertos.
+- 2026-11-25 15:35: Lote integrado do back com O1, O27 e K-623 começou (develop b660c34e); relógios fora por conflito com a develop nova (criterios.ts e coletas.test.ts do mock): merge com conflito marcado pedido (fila2141), agente resolve depois.
+- 2026-11-25 15:36: E18.227 (QA final do T12, fd3b586d) aprovado; A2 recomendado (teste do O1 em painel-real-f6 estoura 5 s sob carga) vira cartão. T12 PRONTO: commits e lote do back pedidos (fila2142); publica os contratos 0.7.0.
+- 2026-11-25 15:40: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-120.md 50c949d3747387235beeeec7eb42ec4e972bb9e55f12ba406bcee620ffcf748b
+- 2026-11-25 15:40: E18.222 (QA do B1, 3cab5c94) aprovado, 0 bugs; licença de maternidade (com de) não casa: DECISÃO DO TIME, o par aceita a preposição de entre as palavras (volta pequena do B1 depois do review). Relógios: merge da develop nova com conflitos em 7 testes do mock; E18.231 aberto. T12 commitado (c2a4393b, 368354e4), lote depois dos integrados.
+- 2026-11-25 15:41: E18.221 (review do B1, 3cab5c94) aprovado; A1 recomendado: ponte, feriado e compensação também aparecem em comentário de trabalho (ponte de rede, plantão no feriado), pergunta ao dono depois da 56. DECISÃO DO TIME: o B1 segue como está (espera só a segurança E18.223); a preposição de nos pares e o que o dono decidir sobre ponte e compensação vão num ajuste pequeno do dicionário depois do merge (B1b). E18.229 (QA do L3a) reprovado: A1 o teste de sequência falha sem a 0049 do B1 (resolve com o B1 na develop antes); A2 cinco leituras de dim_card sem CORTE_CARDS (lerToques, lerToquesForaDoCalculo, lerSprintFilhos, lerPrazosDosProjetos, lerInicioBM); volta única depois do review e da segurança.
+- 2026-11-25 15:41: E18.230 (segurança do L3a, d38d8123) aprovado; A1 (sequência sem a 0049) igual ao QA; cartão para o L3b: varredura.ts:168 copia a versão sem fora_do_recorte e staging.ts:35 deduplica só pelo hash (sem efeito hoje). L3a espera o review E18.228 para a volta única.
+- 2026-11-25 15:42: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-121.md 43d8a7f885830a8039a9ca86faa7d4c13d3900199e557e3239079ec64a73f3cf
+- 2026-11-25 15:42: E18.223 (segurança do B1) aprovado com A1 (L-13 é aceite do dono, não do time: corrige a anotação das 14:41) e A2 (prefixos compensac e atestad mais largos que a lista da 49a); os dois voltam antes do merge: pergunta 58 ao dono depois da 57 (fila2145). E18.228 (review do L3a) aprovado sem achado; E18.232 (volta do L3a: corte nas cinco leituras e reserva da 49 no teste de sequência) aberto. E18.218 (K-274 B2) feito: migração 0051, exceção do 333, regra do par, T-B2.1 a T-B2.6; db:sql, pg e commit pedidos.
+- 2026-11-25 15:44: E18.232 (volta do L3a) feita: CORTE_CARDS nas cinco leituras (lerInicioBM não recua a janela), reserva da 49 no teste de sequência; 48 testes verdes. Commit e pg pedidos (fila2146); revalidação do QA a seguir.
+- 2026-11-25 15:46: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-122.md b72ecc7a6ffbf2ed992b9a607d6149f915f20167c8a5e682d1a562687be47af7
+- 2026-11-25 15:46: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-29.md 8b9c482840712f7c670eede435edd831ac347b637c8c5ceb63c27e351f8b6e6e
+- 2026-11-25 15:46: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-25.md 6f88c12736c7b9538970a2a73bc0570b718502672addfbd6eb7043831829042e
+- 2026-11-25 15:46: Abertos pela 57b e 58a: E18.233 (volta do B1: termos estreitados e preposição de nos pares), E18.234 (especificação com porcentagem na célula, frase e bloqueio de impressão), E18.235 (texto do aceite complementar do L-13 para o dono ler). Regularidade docs commitados (e23ce562).
+- 2026-11-25 15:48: E18.234 (especificação da regularidade com 57b e 56a) feita: linha Dias completos em porcentagem em cada célula, frase M-1b à parte, regra de impressão que esconde a tabela (D-8), CA-RG-25 a 31; validação do dono na especificação antes da tela (F1b). Commit pedido (fila2147).
+- 2026-11-25 15:49: E18.231 (conflito dos relógios 2) resolvido: só os hashes esperados da base do mock, regravados para a base combinada; cobertura do mock e do metricas verdes. git add e commit do merge pelo assistente (fila2148). Cartão: a nota hash-base-fase-a cita hashes antigos.
+- 2026-11-25 15:50: Especificação da regularidade commitada (90b88711). Branches pedidas para a regularidade B3 (a partir do B2) e para a correção do padrão itens? nos e2e (cartão do L7) (fila2149).
+- 2026-11-25 15:53: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-109.md 634ed60a0e37372a812b9e8ad501bcddae885dc2216d671a8e68dca5238fdff0
+- 2026-11-25 15:53: Volta do L3a commitada (141ab2b5); suíte pg completa no head verde (450). E18.236 (revalidação do QA do L3a) aberta. Relógios merge commitado (5aed1e5e), lote do back depois do T12.
+- 2026-11-25 15:54: E18.233 (volta do B1) feita: dicionário v5 com 29 termos, preposição de nos pares, CHECK da 0049 aceita a forma de comentário de uma palavra. DECISÃO DO TIME (leitura da 58a): atestado sozinho é o comentário que é só essa palavra (é a única leitura que tira atestado de capacidade técnica, um dos exemplos que o dono mandou estreitar); o texto do aceite complementar registra isso. db:sql, pg e commit pedidos (fila2150); revalidação de review, QA e segurança a seguir.
+- 2026-11-25 15:54: E18.235 (texto do aceite complementar do L-13) escrito no parecer de segurança do B1: 23 frases que continuam em Ausência, efeito, quatro critérios de reabertura (o item 2 estreita o critério (vi) da R10, dito no texto). Pendências: tirar as 3 frases de atestado (a leitura do time é comentário de uma palavra), testar as 2 com a preposição de no head da volta e preencher o commit. Fecha na revalidação da segurança do B1; só então o texto vai ao dono.
+- 2026-11-25 15:55: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-123.md 59c67f7618ccb318428ff3c33ccdc2b501e54a4e080a27508b360608990a282f
+- 2026-11-25 15:55: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-84.md 41ceac69f35ac54a4b475ca077cc925e52c07bf3ac388a211a0d2429fe58ea2b
+- 2026-11-25 15:56: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-141.md 6d86b8fa55887a13df9a7d6df099434730515f086be3c6b23bab14807c586f29
+- 2026-11-25 15:56: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-26.md 6c01aa0190aa6c1b7da33b931fa4f23313fe38f56de4cc9802c7bce82e9a8811
+- 2026-11-25 15:56: E18.236 (revalidação do QA do L3a) aprovada, bug da 0049 fechado. Abertos: E18.237 (regularidade B3, contrato e rota, com 55b e 57b), E18.238 (padrão de amostra no singular nos e2e), E18.239 e E18.240 (revalidações de review e segurança do L3a).
+- 2026-11-25 15:57: E18.238 (amostra no singular nos e2e) sem mudança: a branch nasceu da develop do front sem o L7. O agente leu que itens? casa item, o que não é verdade (itens? casa iten e itens), então o defeito do cartão continua. DECISÃO DO TIME: o cartão espera o L7 entrar na develop do front e refaz nesta branch depois do merge da develop; branch sem commit até lá.
+- 2026-11-25 15:59: E18.240 (revalidação da segurança do L3a, 141ab2b5) aprovada sem achado. L3a espera só a revalidação do review E18.239.
+- 2026-11-25 15:59: K-274 B2: db:sql igual ao escrito à mão; pg vermelho em 2 testes do próprio item (T-B2.2 (3) e (5), T-B2.5) em referencia-workflow-motivo.pg; nada commitado. Pedido o diff completo das falhas (fila2151) para a volta do autor.
+- 2026-11-25 15:59: E18.239 (revalidação do review do L3a, 141ab2b5) aprovada; A1 (lerInicioAC sem o corte dos chamados) e A2 (prova do corte no .pg) viram cartão. K-567 L3a PRONTO; entra depois do B1 (merge da develop, reserva da 49 sai, db:sql) (fila2152).
+- 2026-11-25 16:00: E18.198 (cartão sozinho na linha) feito: toda meia coluna sem par sobe para a linha toda (O4, T5, E4, corrida ímpar), e2e mede também grade de um cartão e linha ímpar (8 verdes), 359 + 110 vitest verdes; features inteiro estourou o tempo sob carga. Vitest completo, tsc e commit pedidos ao assistente (fila2153); revalidações a seguir.
+- 2026-11-25 16:00: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-124.md 223730196501a6515d243e0c34d617898d46a482543d1d8ae419037ca830d4b1
+- 2026-11-25 16:00: K-274 B2: as duas falhas do pg são a vigência inicial do 333 (esperava 2026-11-02, a base de teste já tem 2025-11-02); o resto bate. E18.241 aberto para o autor corrigir o teste ou o código.
+- 2026-11-25 16:01: E18.241 (pg do K-274 B2) feito: a causa era o teste (a carga inicial abre a vigência no início da carga); o que se prova não muda. Nova suíte pg e commit pedidos (fila2154).
+- 2026-11-25 16:04: Para não parar: branch pedida para um pacote de recomendados do back num agente só (validador do link do K-620, prazo do teste lento do O1 em painel-real-f6, corte dos chamados em lerInicioAC) (fila2155). Esperando: commits do B1, da grade e do K-274 B2 e os lotes do assistente; B3 em curso.
+- 2026-11-25 16:05: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-125.md 9b3df4c009fda06845d52b87917d11f2612d69c6b34332f4b8c50a408d0052a6
+- 2026-11-25 16:05: E18.242 (recomendados do back: link do card, teste lento do O1, corte dos chamados em lerInicioAC) aberto.
+- 2026-11-25 16:06: Lote do S10 vermelho de novo só no COMP-01 /estrategico (falha da develop do front que o COMP-01 corrige). DECISÃO DO TIME: o lote COMP-01 + L4 vai primeiro, sem pôr a falha na lista de conhecidas; depois o S10 e os outros 8 (fila2156).
+- 2026-11-25 16:07: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-142.md 295fd5d62fe2e765d33925069e727b64177899648be2bc46a8373164354ca869
+- 2026-11-25 16:07: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-110.md f940de1cc29b0f658629d5452ceb0c8319efd1ee073a5df6bab267f3f41e86d1
+- 2026-11-25 16:07: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-27.md 532e0007ff1b5d91b1a4ee95d78b2d09fae62b2e0489bab08bbab593acef6f25
+- 2026-11-25 16:08: B1 volta commitada (7745fb49; db:sql igual, pg 443): E18.243 a E18.245 (revalidações de review, QA e segurança com o texto final do aceite do L-13) abertas. E18.242 (recomendados do back) feito em 2 de 3: prazo do teste lento do O1 e corte dos chamados em lerInicioAC; o do link espera o K-620 na develop. Commit pedido (fila2157). Front: lote COMP-01 + L4 relançado primeiro, depois o lote dos 9.
+- 2026-11-25 16:09: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-143.md 8dbd3e60b1444a4188aca79331924e29399eafd924ebe3fe5bb53d663eb0187d
+- 2026-11-25 16:09: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-111.md 33a4d7109b52ad17550cefdbb9bd96358bb5f898123beffc1fdaa6693eaaf295
+- 2026-11-25 16:13: E18.244 (revalidação do QA do B1, 7745fb49) aprovada, 0 bugs; o teste do QA ganhou casos (99) e entra no commit dos pareceres. B1 espera o review E18.243 e a segurança E18.245 (com o texto final do aceite).
+- 2026-11-25 16:15: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-144.md d4d09148e92b873de522270dd91ac291ee1933017204a775f469ffb152a61142
+- 2026-11-25 16:15: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-112.md 428fbcd8cd31b2a1237e16be727a5fa8cc73b08f0210e1f5906566559cf6720d
+- 2026-11-25 16:16: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-28.md ed4a666431f9eced0f74124368001e0a813fdc0b3d6aa9307ca26c8efaf88c08
+- 2026-11-25 16:16: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-126.md 82627f3edf082eeb4a74ebb7228489bc03df9cbaabf3e0c5f0b1f13709aeacdf
+- 2026-11-25 16:17: E18.237 (regularidade B3) feito: contrato strict com pctCompleto (57b), rota desligada por padrão (404 sem corpo), resposta única com todas as pessoas (55b), no-store, AB-R1 a R12 da rota; p95 com banco falso 65 a 70 ms. DECISÃO DO TIME (leitura da 50a, some quando passa 30 dias): o terceiro aparece até o 30º dia sem apontamento e some a partir do 31º; o autor usou some no 30º, ajuste de uma constante na volta. pg, p95 real e commit pedidos (fila2160). B1 PRONTO (7745fb49): commits e lote pedidos; texto do aceite complementar do L-13 ao dono (fila2159). Recomendados: review pediu teste que convive com o L3a: E18.251. K-274 B2 commitado (53631d35, pg 451): E18.248 a E18.250 abertos. Lote do back 2 (O1, O27, K-623) vermelho no pg o27-causa-raiz e no e2e SIS-VIS: o assistente cai para os individuais.
+- 2026-11-25 16:17: E18.251 (volta dos recomendados) feita: asserção por CORTE_CHAMADOS, comentário corrigido. Commit pedido (fila2161); revalidação do review a seguir.
+- 2026-11-25 16:20: E18.250 (segurança do K-274 B2, 53631d35) aprovado sem achados; A1 do B0 resolvido; .pg provado no lote do assistente (451 verdes). Espera review E18.248 e QA E18.249.
+- 2026-11-25 16:20: Para não parar: branches pedidas para o K-567 L3b (a partir do L3a) e para as notas do front do K-568 (F1 do desenho) (fila2162). Esperando do dono: validação do desenho da tela (59) e o aceite complementar do L-13.
+- 2026-11-25 16:21: E18.249 (QA do K-274 B2, 53631d35) aprovado sem bug; 7 casos novos do QA; A1 recomendado (filtro redundante em referencia.ts:251) vira cartão. Espera só o review E18.248.
+- 2026-11-25 16:23: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-127.md ab7dd5465eeadcd9c67caf3b43c6ae6bd2fd27f6c89f5b499faece8165eb5f2c
+- 2026-11-25 16:23: E18.248 (review do K-274 B2) reprovado só por documentação: A1 data-model sem a coluna motivo e a regra do par sob exceção; A2 e A3 recomendados. E18.252 (volta) aberto.
+- 2026-11-25 16:25: E18.252 (volta do K-274 B2) feita: data-model, teste do 333 em outro quadro (mutante morto), down do .pg sempre com asserção. pg e commit pedidos (fila2163); revalidação do review a seguir.
+- 2026-11-25 17:23: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-128.md 92d98354111a8a7b17f26f3a338fca101056044d9dc212524eebde1eacabc506
+- 2026-11-25 17:23: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-129.md 8ef49d02feedd04067164b8dd39c7c20614e12897f6fe1a51bfa2ecccfae83b0
+- 2026-11-25 17:23: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-145.md fa94943dde96c1198a08088dbd3884965c9d1d5b59d711eb4799f0f012411fef
+- 2026-11-25 17:24: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-146.md 6d9468ed6db01ea1240d64054a436891f997d84d53a1282234421562a7d85768
+- 2026-11-25 17:24: Front: COMP-01 e L4 integrados (!139, !140) e publicados na homolog (16:56). Back: O1 integrado (!231, 62246e8b). O27 vermelho: dois testes esperam o O27 sem dado real (E18.253 aberto). Relógios com conflito de novo com a develop nova (merge com conflito pedido). Lote dos 9 do front vermelho em prettier de 5 arquivos e no e2e intensivo-sistemico:217 (prettier mecânico e detalhe da falha pedidos, fila2165). Grade: tsc falha por base antiga do front; merge da develop do front pedido. Aceite do L-13 enviado (10e2fa6d). B3 commitado (80902547, p95 real 132 ms): E18.254 (regra dos 30 dias) aberto antes dos portões. E18.255 e E18.256 (revalidações do K-274 B2 e dos recomendados) abertos. B1 pareceres commitados (0df0f819).
+- 2026-11-25 17:25: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-130.md 8e6e2985387adb7bec372a934371b559bc33d211e17bbf18c53758d9470b8b94
+- 2026-11-25 17:25: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-85.md 2b3c16582997dfe4cfddb72e66af51fb930e43775fb2f66683e157495e3c6842
+- 2026-11-25 17:26: Prettier commitado em quatro branches do front; lote dos 9 relançado. E18.254 (regra dos 30 dias do B3) feito; commit pedido (fila2166). E18.257 (conflito dos relógios 3) e E18.258 (tsc da grade) abertos.
+- 2026-11-25 17:27: E18.253 (testes do O27 real) feito: o O27 real é o esperado (origem real, E18.45); lista das reais e caso pg atualizados. pg, commit e relance do lote pedidos (fila2167).
+- 2026-11-25 17:27: E18.258 (tsc da grade): node_modules velho (contratos 0.5.0 instalado, lock pede 0.6.0); reinstalação pelo assistente pedida (fila2168). E18.255 (revalidação do review do K-274 B2, 24602e77) aprovada; A4 recomendado (segundo caso do par sob exceção no data-model) vira cartão. K-274 B2 PRONTO; lote depois do B1 e do L3a; o B3 (comando com --motivo-chave na homolog) é ação do dono no passo da subida (R7).
+- 2026-11-25 17:27: Lote do K-623 vermelho só no prettier do teste do QA (pg 444 verde): prettier mecânico e relance pedidos. E18.256 (revalidação dos recomendados) aprovada: recomendados do back PRONTOS (o delta depois do QA só troca uma asserção); commits e lote pedidos (fila2169).
+- 2026-11-25 17:28: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-113.md ca8341f844faa4e3c4e39ef93e7f5aacb8883f92aa5252285b80cd30851a5315
+- 2026-11-25 17:28: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-29.md ed2aebf1f2264c02017ac304c7a2d7399cd367a5389928611f7283c9c2be7b51
+- 2026-11-25 17:29: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-148.md cab05f95ea00a3c1acd65b0baf731329803121c59e4fa2ef840b468caf8f2d2d
+- 2026-11-25 17:29: B3 com a regra dos 30 dias commitado (5488d11b): E18.259 review, E18.260 QA e E18.261 segurança abertos.
+- 2026-11-25 17:33: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-86.md 403333acbbe018e470881c1b2892fcfd05876ada489830bdbcc02bf76407d221
+- 2026-11-25 17:35: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-133.md 4efe62aa43fd830aa01a835a4b8f58fa21c914c4423504f1ddcd904d6afbe9e6
+- 2026-11-25 17:35: Homolog do back publicada com o O1 (pipeline 193581, 17:33, health 200). Grade: contratos 0.6.0 reinstalado, tsc ok, merge da develop e trabalho da grade commitados (fe064595); revalidações a seguir. Relógios: conflito 3 resolvido (cobertura 100%), git add e commit do merge pelo assistente. E18.261 (segurança do B3) aprovado sem achado. E18.262 (K-567 L3b, sem o runbook, que é do devops) e E18.263 (notas do fora do recorte no front) abertos.
+- 2026-11-25 17:36: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-114.md 77f422371525f95e9ff41f34dec31e5e69a24c81f336e927bf2072e0d2b8697f
+- 2026-11-25 17:36: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-30.md 32f974ce8a60de42460a9c35bac339edb0b88904e22f166d9e6a4f6c35926d9b
+- 2026-11-25 17:36: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-150.md 052a68770bd7713a55e608b353b211e38e1f0c334003baae0166fc0bfd63972c
+- 2026-11-25 17:36: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-115.md 77f422371525f95e9ff41f34dec31e5e69a24c81f336e927bf2072e0d2b8697f
+- 2026-11-25 17:36: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-31.md 32f974ce8a60de42460a9c35bac339edb0b88904e22f166d9e6a4f6c35926d9b
+- 2026-11-25 17:37: Lote integrado do back relançado (K-644, K-593, K-620, K-599 texto, K-567 L2). O O1 do front entra depois do lote dos 9. E18.264 a E18.266 (revalidações de review, QA e UX da grade, fe064595) abertos.
+- 2026-11-25 17:37: E18.260 (QA do B3, 5488d11b) aprovado, 0 bugs, 9 casos novos; A1 recomendado: o contrato entrega os meses do mais antigo ao mais recente e a tela pede o contrário (o F1b inverte na leitura). B3 espera só o review E18.259.
+- 2026-11-25 17:37: E18.259 (review do B3, 5488d11b) aprovado com A1 a A6 recomendados (A3, nenhum teste prende o interruptor ao valor 1, é o primeiro cartão a fazer depois do merge; A1 e A2 já cobertos pelo teste do QA). Regularidade B3 PRONTO; ordem de entrada B1, B2 (com as marcas do front), B3 (fila2171).
+- 2026-11-25 17:38: E18.266 (UX da grade, fe064595) aprovado; A1 gráfico promovido fica largo e baixo (mais altura com data-par-largo) e A2 tabela curta na linha inteira afasta rótulo e valor (max-w); recomendados, viram cartão. Grade espera review E18.264 e QA E18.265.
+- 2026-11-25 17:40: Para não parar: branch pedida para o DevOps (D1 da regularidade e runbook §9 do L3b) (fila2172). Esperando lotes do assistente (back: O27, K-623, recomendados, depois B1; front: lote dos 9) e as revalidações da grade e o L3b e as notas do K-568 em curso.
+- 2026-11-25 17:41: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-6.md 4c7b7d493b83c6edf5f866589f1c0be0824331a38f108f6f8f70964280c80987
+- 2026-11-25 17:41: E18.267 (DevOps: interruptor da regularidade por ambiente e runbook §9 do L3b) aberto.
+- 2026-11-25 17:42: Dono (17:45) pôs REGULARIDADE_APONTAMENTO=1 na API da homolog pelo Rancher; vale quando o B3 subir. O D1 (E18.267) registra o valor no chart/values para a próxima instalação não perder (recado ao agente na revisão).
+- 2026-11-25 17:45: O27 testes do dado real commitados (febfe6ea; pg 444); lote integrado com K-623 e recomendados na fila. E18.267 (DevOps) feito: REGULARIDADE_APONTAMENTO 0 na produção e 1 na homolog local, ficha com o chamado da homolog publicada, runbook §9 do L3b (nomes das contagens a conferir no review do L3b). Commit pedido (fila2173); review a seguir.
+- 2026-11-25 17:47: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-153.md 6a90c4ddfbdaf382b739d64bd64a490d3c574675d1b776471d590367c010806b
+- 2026-11-25 17:47: DevOps da regularidade commitado (69cf4945, com o registro do 1 pelo Rancher): E18.268 (review) aberto.
+- 2026-11-25 17:51: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-134.md ef35fa11ccbd97fd6d83a51e7b44c29b3e6e3746776dead03f7e574d871a1437
+- 2026-11-25 17:51: DECISÃO DO TIME: os recomendados A3 a A5 do review do B3 entram antes do merge (o A3 protege a produção: só o valor 1 liga a rota). E18.269 aberto; depois, revalidação curta do review.
+- 2026-11-25 17:53: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-7.md 3f0f33bd4b42a086983fb71d26d7cd9592b87a784a1f1d624a1747d4c9c6b18c
+- 2026-11-25 17:53: E18.268 (review do D1 e runbook) reprovado: A1 commit da ficha na base; A2 runbook descreve o L3b no presente; A3 a A5 recomendados. E18.270 (volta) aberto.
+- 2026-11-25 17:54: E18.269 (B3, A3 a A5) feito: regularidadeLigada só com 1, contrato confere os 13 meses, CA-AP-5 na rota irmã; 297 + 25 testes verdes. Commit pedido (fila2174); revalidações curtas a seguir.
+- 2026-11-25 17:54: E18.270 (volta do D1 e runbook) feita: commit da ficha corrigido, trecho do L3b marcado como a partir do L3b, compose de dev com a variável, values do Helm pelo chamado do dono. Commit pedido (fila2175); revalidação a seguir.
+- 2026-11-25 17:57: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-154.md aa2f658d6b6e9de2be181ffba07a22fb7ee4f3f85e1d7dce18b98ab50046325f
+- 2026-11-25 17:57: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-116.md d2688305a4471a7e82f8d53ca99d58fb0dc52bb6c498f22cc04592c82d86e8b4
+- 2026-11-25 17:57: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-30.md fe4495d428dccee1e4bb228599ea629ca91f7c0e9bea8ab9739e62f9d264b6e3
+- 2026-11-25 17:57: B3 com A3 a A5 commitado (a6ac0aad); os commits dos pareceres e do teste do QA do B3 não tinham saído (falha no script do assistente): teste do QA agora, pareceres depois. E18.271 a E18.273 (revalidações curtas do B3) abertos.
+- 2026-11-25 18:01: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-155.md 8a8802b7cf4f17e8c53ca2c53c81d7b45081a3c72a1af6ea54e2ae6fc7993d49
+- 2026-11-25 18:01: K-620: o prettier só foi gravado agora (f735adae; falha no script do assistente); lote integrado do back relançado. B3 teste do QA commitado (7ee7d5ca). DevOps da regularidade volta commitada (9141b629): E18.274 (revalidação) aberta.
+- 2026-11-25 18:01: E18.263 (notas do fora do recorte) feito: texto de docs/ux/112-k568 aplicado no Como ler dos cartões do BusinessMap, frase de não confundir com descartado onde o cartão fala de descartados; dúvidas para a revisão de UX (premissa do descartado no O3, cartões que não leem cards). Vitest completo e commit pedidos (fila2177); portões a seguir; sobe junto com o L3b.
+- 2026-11-25 18:01: E18.272 (revalidação do QA do B3, a6ac0aad) aprovada, 5 mutantes mortos. B3 espera a revalidação do review e da segurança.
+- 2026-11-25 18:04: E18.273 (revalidação da segurança do B3, a6ac0aad) aprovada sem achado; efeito registrado: valor inválido da variável recusa a partida da API inteira. B3 espera só a revalidação do review E18.271.
+- 2026-11-25 18:04: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-8.md 0c5dd232fe602218996f841501b96e6d79f5098e061931c07e821eaf6708af5e
+- 2026-11-25 18:04: E18.271 (revalidação do review do B3, a6ac0aad) aprovada: B3 PRONTO de novo, pareceres a commitar (fila2178). E18.274 (revalidação do D1 e runbook) reprovada por A6: a linha do compose de dev entrou depois do parecer de devops; E18.275 (devops revalida e atualiza a ficha) aberto.
+- 2026-11-25 18:05: E18.262 (K-567 L3b) feito: conferência por card_ids (6a), quadro retirado (29a), A1 e A2 da segurança, notas do L3a corrigidas, marca T2.6 bm-fora-do-recorte; 3355 + 2224 testes verdes; .pg em schemas próprios. Achado: o L3a (141ab2b5) quebrava painel-real-f6; corrigido na branch do L3b. DECISÃO DO TIME: o L3a não vai sozinho; entra com o L3b pela branch do L3b (como o desenho pede). pg, commit e oráculo do A1 pedidos (fila2179). Runbook ganha conferencia, conferencia_formato e quadro_retirado_<id> (cartão do devops).
+- 2026-11-25 18:05: E18.275 feito: devops revalidou a linha do compose de dev e a ficha aponta 9141b629. Commit só da ficha pedido (fila2180); revalidação do review a seguir.
+- 2026-11-25 18:09: E18.265 (revalidação do QA da grade, fe064595) aprovada: spec novo por painel (12 casos), 20 e2e da grade, 83 de a11y e responsivo, 328 vitest verdes; o spec novo entra no commit dos pareceres. Grade espera o review E18.264.
+- 2026-11-25 18:09: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-9.md cb78dbbab3bf9825d60bf4dff7206ede45bab2343593646ebf59ed26ab653e6b
+- 2026-11-25 18:09: E18.276 (runbook com o que o L3b trouxe a mais) aberto na mesma branch do DevOps, antes da revalidação, para um review só.
+- 2026-11-25 18:10: E18.276 feito: runbook §9 com as falhas conferencia e conferencia_formato, a contagem por quadro de origem e o aviso da primeira varredura; ficha atualizada. Commits pedidos (fila2181); revalidação única do review a seguir.
+- 2026-11-25 18:12: Ficha do DevOps das chaves por ambiente integrada (!233, a284ab17). Ficha da regularidade commitada (9ab42ea1). Oráculo do A1 do L3b: SQL só leitura por quadro fora da lista mandado ao assistente para o dono (fila2182).
+- 2026-11-25 18:13: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-117.md afb73fd9aef8f483a0d63992510ac8cfb35bb9b846ce7f33e8d7206b1dcb22c9
+- 2026-11-25 18:13: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-32.md fcebb3746ad1b02b013a96c762f29c8011cb7561d0c58a0924c7a11998eb13e1
+- 2026-11-25 18:13: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-157.md 77f5782f275ee764cbb690caebab730741df34f1848fb59153f88f385f0b22da
+- 2026-11-25 18:13: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-118.md afb73fd9aef8f483a0d63992510ac8cfb35bb9b846ce7f33e8d7206b1dcb22c9
+- 2026-11-25 18:14: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-33.md fcebb3746ad1b02b013a96c762f29c8011cb7561d0c58a0924c7a11998eb13e1
+- 2026-11-25 18:14: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-158.md 0363e1fd41d0cfd1312f50408140740bacdbedcdc5e686de2cc6b260f0429656
+- 2026-11-25 18:14: Notas do K-568 commitadas (front 651d312f; 1782 vitest verdes): E18.277 review, E18.278 QA e E18.279 UX abertos. Runbook e ficha commitados (be0971ee, 0a8cf919): E18.280 (revalidação final) aberta.
+- 2026-11-25 18:16: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-87.md dde440d87d442396ac287bbecbbdf2e63b9178b1f4918c81a638acc4f08ca5db
+- 2026-11-25 18:17: Lote dos 9 do front vermelho na junção: O3 (K-637 x L7), A11Y-03, COMP-01 semanal a 375, SIS-CONS-03; logs guardados; E18.281 (reproduzir e corrigir na branch dona) aberto. DECISÃO DO TIME: quebrar o lote; lote A (S10, K548-6a, K-598, O20, K-565) já, lote B (K-637, L7, L1, EI-FL1) depois do conserto (fila2183). E18.280 (revalidação final do D1 e runbook) aprovada: PRONTO. E18.279 (UX das notas do K-568) pede ajuste: A1 bloqueante, a frase de descartado é falsa no O3 e no O12 antes do prazo; frase neutra proposta; volta única depois do review e do QA.
+- 2026-11-25 18:18: E18.264 (revalidação do review da grade, fe064595) aprovada; A12 a A14 recomendados viram cartão. Grade sem espaços PRONTA: commits e lote pedidos (fila2184).
+- 2026-11-25 18:19: E18.277 (review das notas do K-568) reprovado: A1 o O17 é do Acelerato e recebeu o texto (BusinessMap e Acelerato não se misturam); A2 a frase do descartado é falsa no O3 e no O12 (igual ao A1 da UX); A3 e A4 recomendados. Volta única depois do QA E18.278.
+- 2026-11-25 18:22: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-31.md 6043c6a141c0974d45bc88beec5d589a2f3aa39b1be9685aad53150f1dc702bf
+- 2026-11-25 18:22: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-160.md a9c4408478aff234294a8a6a7946c41e8eff54c08a07e43a12e7595467949e5a
+- 2026-11-25 18:22: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-120.md 70a01c37ca6dd2364f5b39ec7c09e56cb327c63602319156f77ac56b19e7287b
+- 2026-11-25 18:22: brief selado docs/briefs/113-como-ler-para-leigos-devops-engineer-10.md f950d55887bc93c80204a21c16074148a02fcac4183fa8322217c81e45a8bab8
+- 2026-11-25 18:23: L3b commitado (4a5a0cca; pg 454 verde). Classe C pela migração em deploy/sql: E18.282 review, E18.283 QA, E18.284 segurança e E18.285 devops abertos; teto excedido (259 linhas) a declarar no MR se o review não cortar.
+- 2026-11-25 18:26: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-88.md af372d4a6f47a95469f8b473b30b6715e517c5937097979f963a489d374e9533
+- 2026-11-25 18:26: E18.278 (QA das notas do K-568) aprovado, 0 bugs, A1 recomendado (teste novo do QA mata o mutante da frase sempre ligada). E18.286 (volta única: O17 do Acelerato fora, frase neutra do descartado, testes) aberto.
+- 2026-11-25 18:27: E18.285 (devops do L3a e L3b) aprovado; A1 depois do merge do B1 rodar db:sql (conflito previsto em consolidado, checksums e migracoes.ts); A2 recomendado. L3b espera review, QA e segurança.
+- 2026-11-25 18:28: E18.286 (volta das notas do K-568) feita: fonte do cartão declarada (O17 e S8 a S12 do Acelerato fora do texto), frase neutra do descartado com o CA-4 citado, testes sem lista copiada; 18 testes verdes. Commits pedidos (fila2185); revalidação de review e UX a seguir.
+- 2026-11-25 18:29: E18.283 (QA do L3b, 4a5a0cca) aprovado sem achado; teste novo de arquivado e descartado; o mutante de NOT fora_do_recorte só o pg mata (lote do assistente). L3b espera review e segurança.
+- 2026-11-25 18:29: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-161.md 08df81c9403d02bd54a7fd14466d9813d6358f78692b2e14c9e03e01edea582e
+- 2026-11-25 18:29: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-34.md d9b90d5bd2e0e0287872e4726feb1e76a98d6cf6c0098f19cd62824401fee2e1
+- 2026-11-25 18:30: E18.281 (junção dos 9) feito: O3 e SIS-CONS-03 eram do L7 (textos de amostra pequena), corrigidos na branch do L7 com merge da develop do front; A11Y-03 e COMP-01 semanal não reproduzem (17 a 20 s na junção e na develop pura; estouraram 30 s só sob carga). DECISÃO DO TIME: lote B com a máquina calma, sem afrouxar timeout; merge só depois da revisão do delta do L7 (fila2186).
+- 2026-11-25 18:30: E18.288 (revalidação da UX das notas do K-568) aprovada; A4 recomendado (comentário cita O27 sem conferir). E18.284 (segurança do L3b) aprovado; A1 recomendado: o oráculo do dono (contagem por quadro fora da lista na homolog) antes do merge. L3b espera o review E18.282; notas do K-568 esperam a revalidação do review E18.287.
+- 2026-11-25 18:32: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-136.md 476881f2d55d871626dd5388eae51a63676ae741f9a81b62e35343a6f256fd4a
+- 2026-11-25 18:34: E18.289 disparado (node-backend): falhas da junção do back (staging K-567 L2 e QA F6 K-620). E18.282 review do L3b aprovado, 3 recomendados viram cartão; teto H1 divisível, PR leva a linha teto:. E18.287 revalidação do review das notas K-568 aprovada, A5 recomendado vira cartão. Individuais do back: K-644, K-593, K-599 seguem; K-567 L2 e K-620 seguram até o conserto (fila2188).
+- 2026-11-25 18:35: E18.289 entregue: falhas 1 e 2 eram o dublê do banco sem excluido_detectado (k567-l2, só teste); falha 3 era comentário de servico.ts:120 citando BUSINESSMAP_URL_CARD (k620, só comentário). Pareceres commitados: notas K-568 a9e8816b, L3b f256b5a8. fila2189: commit dos 2 consertos e lote K-620 + K-567 L2 sem mesclar até a revisão do delta.
+- 2026-11-25 18:39: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-163.md fd6077b9112795b8aed606df92906a181f9bbed1b459ea42af32559f8b6ccd51
+- 2026-11-25 18:40: Consertos commitados: k567-l2 e636a413, k620 b4179dfd. E18.290 disparado (tech-lead): revisão do delta dos dois. Lote junto K-620 + K-567 L2 roda depois dos individuais, sem mesclar até o OK.
+- 2026-11-25 18:44: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-164.md a2d5bfffbbd5445c1f7f618b069c6e8e890fa48bd12d784e692f0e07778ab511
+- 2026-11-25 18:44: E18.290 aprovado sem achados (dublê v[6] confere com staging.ts:43; comentário do K-620 só texto); ci: sem pipeline no MR, prova é o lote do assistente (P-110-42). fila2190: commit do parecer e mescla do lote junto K-620 + K-567 L2 se verde. E18.291 disparado (tech-lead): delta do merge no L7.
+- 2026-11-25 18:45: Parecer E18.290 commitado eb1a122b (k567-l2). Lote junto K-620 + K-567 L2 mescla se verde, depois dos individuais de K-644, K-593 e K-599.
+- 2026-11-25 18:46: lote113b do front (O1F) veio vermelho com rc 1500274, mas o log mostra 165 arquivos e 2440 testes verdes e o e2e 162 verdes: provável falso vermelho do script. fila2191: preservar logs, rodar de novo só o pronto com rc correto e mesclar se 0.
+- 2026-11-25 18:46: E18.291 aprovado sem achados (delta do merge no L7: 3 testes, expectativas mais estritas, nada da develop perdido; ci: lote do assistente). fila2192: commit do parecer e OK para o lote B do front (K-637, L7, L1, EI-FL1) depois do lote A, mescla se verde.
+- 2026-11-25 18:48: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-137.md 6778d7c20fb24b5f5f7891cae5b1984acbbfea97a85090e9102dbabe39f664a7
+- 2026-11-25 18:48: Individuais do back: K-644 caiu só na cobertura (2 funções sem teste, 99.88%); E18.292 disparado (node-backend). K-593 conflitou com a develop só no .env.example; fila2193: resolução mecânica pelo assistente se os dois lados só acrescentaram, senão volta. Front: falso vermelho do O1F era bug do script (rc sobrescrito por pid), corrigido; parecer L7 0a9c64f4.
+- 2026-11-25 18:49: Correção do registro das 18:49: a resolução do .env.example do K-593 (DSPD_AMBIENTE) é decisão técnica do time (Jarvis), não do dono; foi gravada por engano com o rótulo DECISÃO DO DONO.
