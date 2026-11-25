@@ -109,7 +109,7 @@ export const COLUNAS_LISTA = [
 
 /**
  * 4d: domínios fechados de campos customizados: `field_id` -> (valor recebido -> código de `ref_dominio`).
- * Sem entrada para o `field_id`, o campo não entra. Valor fora do domínio vira `desconhecido`, nunca o texto recebido.
+ * Sem entrada para o `field_id`, o campo não entra. Valor fora do domínio vira `desconhecido`, nunca o texto recebido; campo sem seleção vira `valor: null` (K-631).
  * Campo de tipo usuário ou texto livre não deve constar aqui (ADR 0020, 4d): o cartão para e a decisão volta ao usuário.
  */
 export type DominiosCamposCustomizados = ReadonlyMap<string, ReadonlyMap<string, string>>;
@@ -130,11 +130,15 @@ function chavesDoValor(c: Objeto): string[] {
   return chaves;
 }
 
+const vazio = (v: unknown): boolean => v === undefined || v === null || v === '';
+/** Sem seleção: `value` ausente, nulo ou vazio e `values` ausente, nula ou lista só de itens ausentes, nulos ou vazios. Nada do conteúdo é lido além disso. */
+const semSelecao = (c: Objeto): boolean => vazio(c.value) && (vazio(c.values) || (Array.isArray(c.values) && c.values.every(vazio)));
+
 export function reduzirCamposCustomizados(
   campos: unknown, dominios: DominiosCamposCustomizados,
-): { field_id: string; valor: string }[] | undefined {
+): { field_id: string; valor: string | null }[] | undefined {
   if (!Array.isArray(campos)) return undefined;
-  const saida: { field_id: string; valor: string }[] = [];
+  const saida: { field_id: string; valor: string | null }[] = [];
   for (const c of campos) {
     if (!ehObjeto(c) || (typeof c.field_id !== 'string' && typeof c.field_id !== 'number')) continue;
     const id = String(c.field_id);
@@ -142,6 +146,8 @@ export function reduzirCamposCustomizados(
     if (dominio === undefined) continue;
     // E7.86: a seleção vem em `value` (escalar) ou em `values[]` (dropdown, `value_id`). Só entra o código do domínio fechado; o resto do objeto
     // (texto da opção, descrição de "Outros", qualquer chave extra) nunca é lido para a saída.
+    // K-631: campo sem seleção (sem `value` e sem item em `values[]`) sai com `valor: null`, distinto de `desconhecido` (valor presente fora do domínio).
+    if (semSelecao(c)) { saida.push({ field_id: id, valor: null }); continue; }
     const valor = chavesDoValor(c).map((k) => dominio.get(k)).find((v) => v !== undefined);
     saida.push({ field_id: id, valor: valor ?? VALOR_DESCONHECIDO });
   }

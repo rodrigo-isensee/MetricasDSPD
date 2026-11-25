@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { reduzirCamposCustomizados } from '../src/modulos/businessmap/allow-list.js';
 import { FORA_DE_TODO_CALCULO, TIMES_PROPRIOS } from '../migrations/0019_bm_carga_inicial_times.js';
 import {
   agrupar, dataAcordada, diaDe, FUSO_DO_PRAZO, instanteDoBm, projetarCard, FUSO_PADRAO_BM, type EntradaCard, type LinhaColuna, type Referencia, type TransicaoStg,
@@ -358,6 +359,16 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     expect(p.notas).not.toContain('campo_fora_do_dominio');
   });
 
+  it('K-631: da allow-list ao normalizador, campo sem seleção dá campo_sem_selecao e valor fora da lista dá campo_fora_do_dominio (contagem, nunca o valor)', () => {
+    const dominios = new Map([['501', new Map([['1', 'expedita']])]]);
+    const vazio = proj(cf(...reduzirCamposCustomizados([{ field_id: 501, values: [] }], dominios)!), [], {}, COM_MAPA);
+    expect(vazio.notas).toContain('campo_sem_selecao');
+    expect(vazio.notas).not.toContain('campo_fora_do_dominio');
+    const fora = proj(cf(...reduzirCamposCustomizados([{ field_id: 501, values: [{ value_id: 99 }] }], dominios)!), [], {}, COM_MAPA);
+    expect(fora.notas).toContain('campo_fora_do_dominio');
+    expect(fora.notas).not.toContain('campo_sem_selecao');
+    expect(vazio.dim.origem_demanda).toBeNull();
+  });
   it('pedido 105 (E7.100): severidade, a prioridade do painel, não vem de campo customizado; só do priority nativo pelo mapa', () => {
     const p = proj(card({ priority: 2, custom_fields: [{ field_id: '503', valor: 'Crítica' }] }), [], {}, { ...COM_MAPA, prioridades: new Map([['2', 'Alta']]) });
     expect(p.dim.severidade).toBe('Alta');
