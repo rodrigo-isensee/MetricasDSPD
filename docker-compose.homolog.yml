@@ -53,6 +53,8 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       # Pedido 060 (Q3): a homologação é demonstração com dado fictício; só aqui o modo mock da API sobe por variável (selo no cabeçalho x-dados-ficticios).
       DSPD_MODO_MOCK: homologacao
+      # Regularidade do apontamento (ADR 0020 rev. 10, R10-8, pedido 113): ligada só na homologação; a produção fixa "0".
+      REGULARIDADE_APONTAMENTO: "1"
     ports: ["127.0.0.1:${HOMOLOG_API_PORT:-13000}:3000"]
     depends_on:
       migrate: { condition: service_completed_successfully }

@@ -42,6 +42,8 @@ services:
       PG_API_URL: postgres://dspd_api:${DSPD_PWD_API:?defina DSPD_PWD_API}@${DB_HOST:?defina DB_HOST}:${DB_PORT:-5432}/${DB_NOME:-metricas}?sslmode=verify-full
       PG_APONTAMENTO_URL: postgres://dspd_api_apontamento:${DSPD_PWD_APONTAMENTO:?defina DSPD_PWD_APONTAMENTO}@${DB_HOST:?defina DB_HOST}:${DB_PORT:-5432}/${DB_NOME:-metricas}?sslmode=verify-full
       APONTAMENTO_NOMES: "0"
+      # Regularidade do apontamento (ADR 0020 rev. 10, R10-8, pedido 113): literal "0" até o dono ligar (base legal, aviso às pessoas, RIPD e retenção). A rota responde 404 sem corpo.
+      REGULARIDADE_APONTAMENTO: "0"
       APONTAMENTO_PUBLICACAO_LOOPBACK: "1"
       LOG_LEVEL: ${LOG_LEVEL:-info}
     volumes:
