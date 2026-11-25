@@ -412,6 +412,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E3.32 (qa-engineer): revalidação do QA do O1 no front pela volta.
 - E18.92 (tech-lead): revalidação do review do K-605 L4 pelos textos das decisões 13a e 26a.
 - E18.93 (react-frontend): lote do S10: prettier do teste e rolagem horizontal em 375 px (RESP-01).
+- E18.94 (agile-coach): quadro: os 16 cartões do 113 parados em Empatizar e definir (WIP 10) para as colunas certas.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -1409,3 +1410,5 @@ DECISÃO DO TIME (2026-11-25 09:24, não é do dono; lotes de O1, O18, L3 e L5 c
 - 2026-11-25 09:24: Lote do O18 caiu só no prettier de 2 testes (pg 443, e2e 100 verdes): aval mecânico e subida do back com o O22 enquanto relança (fila2039). S10 8562dfa1 de volta à fila do front depois do F3.
 - 2026-11-25 09:24: Correção do registro: a linha de 09:24 sobre o prettier mecânico saiu como DECISÃO DO DONO pela ferramenta (anotar --tipo decisao); é decisão do time e foi reescrita como DECISÃO DO TIME. Melhoria para a fábrica: anotar sem tipo para decisão do time. Lote do F3 do front em curso.
 - 2026-11-25 09:31: MARCO: back na homolog 09:30 (homolog 8581ff72, pipeline 193335 verde, deploy 9548, /health/live 200) com o O22 (primeiro toque sem aguardando carga).
+- 2026-11-25 09:39: brief selado docs/briefs/113-como-ler-para-leigos-agile-coach-1.md 382cb055d2848b35ee0554bb87bacd4a1e9722121bc0f6fab249d8fd3be54b0a
+- 2026-11-25 09:41: E18.94 (quadro) feito pelo agile-coach: 16 cartões do 113 conciliados com o Histórico, Empatizar vazia, forge-check kanban rc 0; melhoria vista: falta coluna ou marca para aprovado na fila de lote (vai à retrospectiva).

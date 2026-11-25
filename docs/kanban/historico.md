@@ -1034,3 +1034,19 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-20T08:55:33-03:00 | K-443 | Entrada | Pronto | Na develop do back (!85, 37250a464); links sozinhos levados ao K-444 · custo total: lacuna |
 | 2026-11-20T09:29:14-03:00 | K-438 | Entrada | Pronto | Na develop do front (!44, d05d018), com o e2e vermelho (!43); pronto e 156 e2e verdes · custo total: lacuna |
 | 2026-11-20T09:38:26-03:00 | K-441 | Entrada | Pronto | Sem mudança de código (E2.620): tirar expandir(page, T9) em intensivo-sistemico.spec.ts:320 derruba o SIS-CONS-04 (T9: 10 projetos contra 0; 2 com escopo crescido contra 0); as asserções existentes já guardam o T9 · custo total: lacuna |
+| 2026-11-25T09:41:30-03:00 | K-586 | Empatizar e definir | Pronto | 113 E18.94: conciliação do quadro com o Histórico do pedido · custo total: lacuna |
+| 2026-11-25T09:41:30-03:00 | K-588 | Empatizar e definir | Pronto | 113 E18.94: conciliação do quadro com o Histórico do pedido · custo total: lacuna |
+| 2026-11-25T09:41:31-03:00 | K-589 | Empatizar e definir | Pronto | 113 E18.94: conciliação do quadro com o Histórico do pedido · custo total: lacuna |
+| 2026-11-25T09:41:31-03:00 | K-590 | Empatizar e definir | Pronto | 113 E18.94: conciliação do quadro com o Histórico do pedido · custo total: lacuna |
+| 2026-11-25T09:41:32-03:00 | K-595 | Empatizar e definir | Pronto | 113 E18.94: conciliação do quadro com o Histórico do pedido · custo total: lacuna |
+| 2026-11-25T09:41:32-03:00 | K-596 | Empatizar e definir | Pronto | 113 E18.94: conciliação do quadro com o Histórico do pedido · custo total: lacuna |
+| 2026-11-25T09:41:32-03:00 | K-597 | Empatizar e definir | Pronto | 113 E18.94: conciliação do quadro com o Histórico do pedido · custo total: lacuna |
+| 2026-11-25T09:41:33-03:00 | K-587 | Empatizar e definir | QA | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:33-03:00 | K-600 | Empatizar e definir | Code review | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:33-03:00 | K-592 | Empatizar e definir | Em andamento | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:34-03:00 | K-605 | Empatizar e definir | Em andamento | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:34-03:00 | K-591 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:34-03:00 | K-593 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:35-03:00 | K-598 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:35-03:00 | K-594 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-25T09:41:36-03:00 | K-599 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
