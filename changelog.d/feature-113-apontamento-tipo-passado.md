@@ -4,4 +4,4 @@
 
 ### Ações do dono na base real depois da release 113
 
-- Rodar `pnpm --filter @metricas-dspd/server run bm:apontamento-tipo-passado` (conta) e depois com `--aplicar`: o "Sem tipo" nas horas do Apontamento cai.
+- Rodar `pnpm --filter @metricas-dspd/server run bm:apontamento-tipo-passado` (conta) e depois com `--aplicar`: a linha "Sem tipo no BusinessMap" das horas do Apontamento não cai por esse comando: as consultas do dono provaram que os cards não têm tipo no BusinessMap e que nada é preenchível. A linha só diminui quando o tipo for posto no card, no BusinessMap.

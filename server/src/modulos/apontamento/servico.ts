@@ -127,7 +127,7 @@ function linhaDaBiblioteca(l: LinhaBruta, rotulosSubgrupo: ReadonlyMap<string, s
     data: l.data,
     segundos: l.segundos,
     // uma entrada por categoria do card (`dim_card.tipo`); `id` = menor `type_id` da categoria, em dígitos (valor aceito pelo filtro `tipo`)
-    tipo: l.typeId === null || l.tipo === null ? { id: TIPO_SEM_ID, rotulo: 'Sem tipo' } : { id: cat.idDaCategoria.get(l.typeId) as string, rotulo: l.tipo },
+    tipo: l.typeId === null || l.tipo === null ? { id: TIPO_SEM_ID, rotulo: 'Sem tipo no BusinessMap' } : { id: cat.idDaCategoria.get(l.typeId) as string, rotulo: l.tipo },
     equipe: equipeDe(l.equipe),
     setor: setorDe(l.quadroId, setores),
     projeto: { id: l.projetoId ?? ID_SEM_PROJETO, rotulo: l.projetoTitulo ?? (l.projetoId === null ? 'Sem iniciativa' : `Card ${l.projetoId}`), foraDoEscopo: l.foraDoEscopo },

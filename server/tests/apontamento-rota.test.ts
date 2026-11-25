@@ -268,13 +268,13 @@ describe('GET /api/apontamento: resposta', () => {
     expect(hist.texto).not.toContain('data_apontamento');
     await app.close();
   });
-  it('K-272 (A2): a linha "Sem tipo" fica à parte em porTipo, sem opção', async () => {
+  it('K-272 (A2): a linha "Sem tipo no BusinessMap" fica à parte em porTipo, sem opção', async () => {
     const { app } = await montar({ linhas: [
       linha({ type_id: '12', tipo: 'Melhoria', segundos: 3600 }),
       linha({ type_id: null, tipo: null, segundos: 900, data: '2026-10-23' }),
     ] });
     const r = respostaApontamentoSchema.parse((await get(app, '/api/apontamento?de=2026-10-01&ate=2026-10-31')).json());
-    const sem = r.distribuicao.porTipo.filter((l) => l.rotulo === 'Sem tipo');
+    const sem = r.distribuicao.porTipo.filter((l) => l.rotulo === 'Sem tipo no BusinessMap');
     expect(sem).toHaveLength(1);
     expect(sem[0]!.segundos).toBe(900);
     expect(r.opcoes.tipos.map((t) => t.rotulo)).toEqual(['Melhoria']);
@@ -538,7 +538,7 @@ describe('moldura da resposta: calendário, dimensões, frescor e janelas', () =
       ],
     });
     const c = respostaApontamentoSchema.parse((await get(app, '/api/apontamento?de=2026-10-01&ate=2026-10-31')).json());
-    expect(c.opcoes.tipos.map((t) => [t.id, t.rotulo]).sort()).toEqual([['12', 'Tipo Novo']]); // K-272: "Sem tipo" (categoria nula) soma, mas não é opção
+    expect(c.opcoes.tipos.map((t) => [t.id, t.rotulo]).sort()).toEqual([['12', 'Tipo Novo']]); // K-272: "Sem tipo no BusinessMap" (categoria nula) soma, mas não é opção
     expect(c.opcoes.projetos.map((p) => p.rotulo).sort()).toEqual(['Card 900', 'Sem iniciativa']);
     expect(c.opcoes.subgrupos.map((g) => g.rotulo).sort()).toEqual(['Execução técnica', 'codigo-sem-rotulo']);
     expect(c.qualidade.geral.porFlag.find((f) => f.flag === 'sem-iniciativa')!.apontamentos).toBe(3);
