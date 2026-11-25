@@ -166,7 +166,8 @@ const ehSust = (m: string): boolean => m.startsWith('S') || m === 'EI_SUST';
 /** Cada versão de critério fica na fonte das métricas que ela afeta (a do mock repete as duas em ambas as fontes). */
 export function criteriosDaFonte(base: BaseMock, fonte: 'businessmap' | 'acelerato'): VersaoCriterio[] {
   const lista = fonte === 'businessmap' ? base.bm.config.criterios : base.ac.config.criterios;
-  return lista.filter((c) => c.afeta.every((m) => (fonte === 'acelerato' ? ehSust(m) : !ehSust(m))));
+  // VISAO_GERAL é das duas fontes (cada uma no seu domínio, como em `METRICAS_AMOSTRA_PEQUENA`): fica de fora da classificação, senão o critério do Acelerato que a lista seria descartado.
+  return lista.filter((c) => c.afeta.filter((m) => m !== 'VISAO_GERAL').every((m) => (fonte === 'acelerato' ? ehSust(m) : !ehSust(m))));
 }
 
 /** Versões de critério (`dspd_core`) da fonte (ou da pesquisa): uma linha por versão e uma por métrica afetada. */

@@ -77,11 +77,14 @@ describe('/dados: Falhas recentes, Histórico e Mudanças de critério (cenário
   it('mudanças de critério: só as métricas da fonte da aba, com link para os critérios', async () => {
     const a = renderizarApp('/dados?fonte=bm')
     const bm = await tabela(/Mudanças de critério/)
-    expect(linhas(bm)).toHaveLength(1)
+    // K-592 L5: a marca da amostra pequena (03/08/2026 no mock) entra depois da de 02/03/2026, só a do BusinessMap.
+    expect(linhas(bm)).toHaveLength(2)
     expect(linhas(bm)[0]).toHaveTextContent('02/03/2026')
     expect(linhas(bm)[0]).toHaveTextContent(
       'O7, O9, O10, T1, EI_FL1, EI_FL2, EI_FL3'.replaceAll('_', '-'),
     )
+    expect(linhas(bm)[1]).toHaveTextContent('03/08/2026')
+    expect(linhas(bm)[1]).toHaveTextContent('amostra pequena')
     expect(screen.getByRole('link', { name: 'Ver critérios' })).toHaveAttribute(
       'href',
       '/ajuda#criterios',
@@ -89,9 +92,11 @@ describe('/dados: Falhas recentes, Histórico e Mudanças de critério (cenário
     a.unmount()
     renderizarApp('/dados?fonte=ac')
     const ac = await tabela(/Mudanças de critério/)
-    expect(linhas(ac)).toHaveLength(1)
+    expect(linhas(ac)).toHaveLength(2)
     expect(linhas(ac)[0]).toHaveTextContent('01/06/2026')
     expect(linhas(ac)[0]).toHaveTextContent('S1, S2, S3, S4, S5, S6, S7, EI-SUST')
+    expect(linhas(ac)[1]).toHaveTextContent('03/08/2026')
+    expect(linhas(ac)[1]).toHaveTextContent('amostra pequena')
   })
 
   it('nenhuma tabela tem coluna por pessoa', async () => {

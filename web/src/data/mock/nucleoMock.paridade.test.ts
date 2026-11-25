@@ -190,14 +190,14 @@ describe('determinismo da base', () => {
   // Hash das extensões de e9df234a para 24ebdd3a no merge da develop na branch do O22 (K-545): campo toqueForaDoCalculo vazio no mock; base e Acelerato iguais.
   it('os hashes da base, do Acelerato e das extensões seguem os de antes', () => {
     const base = mock.gerarBaseMock()
-    expect(mock.hashJson(base)).toBe('1e620137')
-    expect(mock.hashJson(base.ac)).toBe('797abc95')
+    expect(mock.hashJson(base)).toBe('6ddeccfb')
+    expect(mock.hashJson(base.ac)).toBe('a0d024d4')
     expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('24ebdd3a')
   })
 
   it('a duração do boot é informada e a base do núcleo não altera a gerada (hash estável)', async () => {
     const { bootMs } = await new NucleoMock().iniciar()
     expect(bootMs).toBeGreaterThanOrEqual(0)
-    expect(mock.hashJson(mock.gerarBaseMock())).toBe('1e620137')
+    expect(mock.hashJson(mock.gerarBaseMock())).toBe('6ddeccfb')
   })
 })

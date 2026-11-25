@@ -10,16 +10,16 @@ import { hashJson } from './prng'
  */
 describe('B11a: ajuste do mock da fase 1', () => {
   it('Acelerato intacto: hash da base (escala 1 e 0,2) igual ao de antes do ajuste', () => {
-    expect(hashJson(gerarBaseMock().ac)).toBe('797abc95')
-    expect(hashJson(gerarBaseMock({ escala: 0.2 }).ac)).toBe('4a73ffc7')
+    expect(hashJson(gerarBaseMock().ac)).toBe('a0d024d4')
+    expect(hashJson(gerarBaseMock({ escala: 0.2 }).ac)).toBe('de0c7df2')
   })
 
   it('sem nenhum passo, a base do BusinessMap é a de antes (hash anterior), com ou sem a opção "tambem: false"', () => {
-    expect(hashJson(gerarBaseBusinessMap(CONFIG_PADRAO, { tambem: false }))).toBe('289a410f')
+    expect(hashJson(gerarBaseBusinessMap(CONFIG_PADRAO, { tambem: false }))).toBe('5914533a')
     expect(hashJson(gerarBaseBusinessMap(CONFIG_PADRAO, { omitir: PASSOS_TAMBEM }))).toBe(
-      '289a410f',
+      '5914533a',
     )
-    expect(hashJson(gerarBaseBusinessMap(CONFIG_PADRAO))).not.toBe('289a410f')
+    expect(hashJson(gerarBaseBusinessMap(CONFIG_PADRAO))).not.toBe('5914533a')
   })
 
   it('streams próprias: o que nenhum passo toca sai idêntico e nenhum card some, só os de projeto parado entram', () => {

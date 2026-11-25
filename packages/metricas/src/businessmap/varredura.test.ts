@@ -33,10 +33,11 @@ const FILTROS: FiltrosFluxo[] = [
 
 describe('B8: varredura por coluna, O1 sem regressão', () => {
   // Impressão digital regravada no B11a , de novo no ajuste do O23 e no K-298 do 110 (a base do mock mudou de propósito); a refatoração da varredura segue provada pela comparação com o estado ingênuo abaixo.
+  // Regravada no K-592 L5 (E10.68, T2.6, ADR 0039): o mock ganhou a marca de critério `criterio-2026-08-03-amostra-pequena-bm`, e o O1 passa a trazê-la em `criterios.serie` e `criterios.janela` nos filtros cujo período cruza 2026-08-03. Verificado: com `criterios` zerado, o resultado volta ao hash anterior 0ca9e106; só esse campo mudou. A develop (O22) não toca em packages.
   it('o resultado do O1 mantém a impressão digital (base do mock do B11a)', () => {
     const h = createHash('sha256')
     for (const f of FILTROS) h.update(JSON.stringify(calcularO1(novoCtx(), f)))
-    expect(h.digest('hex')).toBe('0ca9e106294b4c71ee58ece3f9079c73d881eec8ec3fc8d5c60b65f63e8a1ba1')
+    expect(h.digest('hex')).toBe('fe3610eae43ab3a068d734df9703af14893794f1899c9d245342b2731816be83')
   })
 
   it('a soma das colunas é o total, e o total é o estadoEm por dia', () => {
