@@ -18,7 +18,7 @@ import {
 import type { FontePesquisa } from './fonte-pesquisa.js';
 import { datasProjetoDeVersoes, extensaoSprints, extensaoVinculos, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
 import {
-  lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerCargaToqueConcluida, lerHistoricoDesdeBM, lerLimiteFrentes,
+  lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerCargaToqueConcluida, lerHistoricoDesdeBM, lerUltimoToqueGravado, lerLimiteFrentes,
   lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerToques, lerToquesForaDoCalculo, toqueForaDeLinhas, primeiroToqueDeLinhas, lerTransicoes,
   lerVersoesColuna, lerVinculos,
 } from './repositorio.js';
@@ -153,7 +153,9 @@ export class ServicoMetricas {
     const S = this.deps.S;
     const m = await marcaDagua(this.deps.db, dom, S);
     const v = await lerVersaoCriterioVigente(this.deps.db, '9999-12-31', S);
-    return { versao: `${m?.coletaId ?? '0'}:${v ?? '0'}`, finalizadoEm: m?.finalizadoEm ?? null };
+    // O22 (fix 113): a leitura do toque (`carga_toque`) não está entre as tarefas da marca d'água, mas muda o dado do O22; entra na versão só no BusinessMap real.
+    const t = dom === 'businessmap' && this.real ? `:t${await lerUltimoToqueGravado(this.deps.db, S)}` : '';
+    return { versao: `${m?.coletaId ?? '0'}:${v ?? '0'}${t}`, finalizadoEm: m?.finalizadoEm ?? null };
   }
 
   private async carregarBM({ versao, finalizadoEm }: Marca): Promise<Carga<ReturnType<typeof montarBaseBM>>> {
