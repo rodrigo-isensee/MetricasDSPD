@@ -411,6 +411,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E3.31 (tech-lead): revalidação do review do O1 no front pela volta.
 - E3.32 (qa-engineer): revalidação do QA do O1 no front pela volta.
 - E18.92 (tech-lead): revalidação do review do K-605 L4 pelos textos das decisões 13a e 26a.
+- E18.93 (react-frontend): lote do S10: prettier do teste e rolagem horizontal em 375 px (RESP-01).
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -527,6 +528,7 @@ DECISÃO DO DONO (2026-11-24 20:44): Dono via assistente ~21h15; exceção 37c. 
 PERGUNTA AO DONO (2026-11-24 20:44): Terceira da exceção 37c; o arquiteto confirma no desenho se existe tipo de hora de férias. → "Pergunta 41 (regularidade por pessoa): como tratar férias, afastamentos e folgas? O sistema não sabe hoje quando alguém está de férias, a não ser que isso seja apontado. (a) recomendada: se houver um tipo de hora de férias ou afastamento no apontamento, esses dias saem da conta; os outros dias sem apontamento contam como sem apontamento, e a tela avisa em palavras simples que férias e afastamentos não apontados aparecem como sem apontamento; (b) contar como sem apontamento, sem aviso; (c) só publicar quando houver uma fonte oficial de férias e afastamentos."
 DECISÃO DO DONO (2026-11-24 20:47): Dono via assistente ~21h20. → "41 = 41a (ferias/afastamento apontados saem da conta; os outros dias sem apontamento contam como sem apontamento, com aviso na tela). 40 = 40a (S10 mantem so Incidente; o cartao explica que incidente raramente passa pela fila, mostra quantos passaram e abre na prioridade com dado)." · atributos: confere=seguro; forge=0.47.15
 ORDEM DO DONO (2026-11-24 20:53): Dono ~20h50 via assistente. Lista: O1, O14/O27, O22, S10 (40a), O15/O18 (33a, 35b, 36b), O21 (34a), O10 (só time e rótulos), O9 e relógios (32a), textos EI-FL1 e O3 1 dias, mínimo de 20 na tela (K-592), tipos (31a). Depois das correções: regularidade por pessoa, ver os cards, rolagem das tabelas, CFD marcável, barras novas O11 e O25. → "FOCO NAS CORRECOES ... TODAS AS CORRECOES NA HOMOLOG AMANHA (25/11) AS 08:00. Trabalhe a noite toda, um lote por vez (carga < 12), com os portoes de sempre; promocao do back e do front para a homolog AUTORIZADA pelo dono quantas vezes for preciso ate 08:00." · cartão: E18
+DECISÃO DO TIME (2026-11-25 09:24, não é do dono; lotes de O1, O18, L3 e L5 caíram só por formatação de teste): "lote que cai só no prettier de arquivo de teste recebe prettier --write só nesses arquivos pelo assistente, com conferência de que o diff é só formatação, e relança, avisando no retorno (aval mecânico para as correções de hoje)." · atributos: confere=seguro; forge=0.47.17
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -1401,3 +1403,9 @@ ORDEM DO DONO (2026-11-24 20:53): Dono ~20h50 via assistente. Lista: O1, O14/O27
 - 2026-11-25 09:08: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-103.md bdda5afc8bdc14cb54bd25aaab3c09d653f166d1dfeb8b3e19a4e50bf9d43265
 - 2026-11-25 09:11: E3.31 (revalidação do review do O1 no front, 28debbd6) aprovado; A4 recomendado (frase sem limite aparece duas vezes) vira cartão para a UX. Falta a revalidação do QA E3.32. E18.92 (revalidação do review do L4) aberto.
 - 2026-11-25 09:12: E3.32 (revalidação do QA do O1 no front, 28debbd6) aprovado; O1 do front pronto, lote no fim da fila do front (fila2035). KANBAN: linha de estado K-113C das correções e responsáveis acertados (R-WIP).
+- 2026-11-25 09:17: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-58.md cb78351470b69646bc1118a7b881e1ee782e6efce1d2d773bb7f0583a12c66a8
+- 2026-11-25 09:18: E18.92 (revalidação do review do K-605 L4, 927aac00): textos das decisões 13a e 26a corretos; barrou só o prettier de fluxo.tsx e notas.ts (A3); A4 recomendado (faixas PP a XG e card sem régua) vira cartão. Prettier mecânico pelo assistente (fila2037), o format:check do lote confirma. S10 com o time (E18.93: prettier e RESP-01).
+- 2026-11-25 09:23: E18.93 (lote do S10): prettier do teste feito; RESP-01 em 375 px não reproduz na branch (3 de 3 e em 320 px), provável carga da máquina no lote. Commit e relance pedidos (fila2038).
+- 2026-11-25 09:24: Lote do O18 caiu só no prettier de 2 testes (pg 443, e2e 100 verdes): aval mecânico e subida do back com o O22 enquanto relança (fila2039). S10 8562dfa1 de volta à fila do front depois do F3.
+- 2026-11-25 09:24: Correção do registro: a linha de 09:24 sobre o prettier mecânico saiu como DECISÃO DO DONO pela ferramenta (anotar --tipo decisao); é decisão do time e foi reescrita como DECISÃO DO TIME. Melhoria para a fábrica: anotar sem tipo para decisão do time. Lote do F3 do front em curso.
+- 2026-11-25 09:31: MARCO: back na homolog 09:30 (homolog 8581ff72, pipeline 193335 verde, deploy 9548, /health/live 200) com o O22 (primeiro toque sem aguardando carga).
