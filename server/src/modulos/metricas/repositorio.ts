@@ -264,6 +264,18 @@ export const lerCargaToqueConcluida = async (db: Consultavel, S: Esquemas = esqu
 };
 
 /**
+ * O22 (fix 113, E18.29): id da última execução de leitura do primeiro toque (`carga_toque`, sucesso ou parcial) que gravou projeção em `dim_card`.
+ * Entra na versão de carga do BusinessMap: sem isso, a carga do toque terminar não invalidava o cache e o O22 seguia "aguardando a carga".
+ * Só lê `ctl_coleta` (sem migração nem GRANT novo); só o id, nunca parâmetro.
+ */
+export const lerUltimoToqueGravado = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<string> => {
+  const r = await db.query<{ coleta_id: unknown }>(
+    `SELECT max(coleta_id) AS coleta_id FROM ${S.bm}.ctl_coleta WHERE tarefa = 'carga_toque' AND status IN ('sucesso', 'parcial') AND finalizado_em IS NOT NULL`);
+  const v = r.rows[0]?.coleta_id;
+  return v === null || v === undefined ? '0' : String(v);
+};
+
+/**
  * Pedido 077 (L3a): início do histórico do BusinessMap = menor `inicio_carga` das cargas iniciais de cards com sucesso (o apontamento nunca
  * entra: sua tarefa é outra). O `min` se toma aqui, sobre as linhas válidas; linha inválida é ignorada e só a contagem sai (nunca o conteúdo).
  */

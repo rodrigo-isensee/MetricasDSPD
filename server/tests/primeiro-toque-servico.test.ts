@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 // Pedido 105 (O22, B8): o serviço lê o primeiro toque de `dim_card` na base real e o entrega à biblioteca, com o mapa de origem real do contrato (o O22 já é 'real'). Nada de pessoa: só instante e situação.
 import { MOTIVO_O22_AGUARDANDO_CARGA } from '@metricas-dspd/contratos';
+import { TTL_VERSAO_MS } from '../src/modulos/metricas/servico.js';
 import { buildApp } from '../src/app.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { bancoDoMock } from './base-duble.js';
@@ -25,6 +26,7 @@ describe('O22 na base real: primeiro toque de dim_card', () => {
     const chamadas: string[] = [];
     const d = criarDublePg((c) => {
       const x = c.texto;
+      if (x.includes('max(coleta_id)')) return [{ coleta_id: null }];
       if (x.includes("tarefa = 'carga_toque'")) { chamadas.push(x); return [{ concluida: marcador }]; }
       if (!x.includes('r_dspd')) return doSeed(c);
       if (x.includes('FROM r_dspd_bm.dim_card') && x.includes('toque_situacao IN')) return toques;
@@ -77,5 +79,35 @@ describe('O22 na base real: primeiro toque de dim_card', () => {
   it('modo mock explícito: o portão não dispara, mesmo sem carga', async () => {
     const r = await montar(umCard, umToque, false, true);
     expect((r.json() as { estado?: string }).estado).toBeUndefined();
+  });
+
+  // Fix 113 (E18.29): a carga do toque fecha sem nova coleta incremental; a versão de carga tem de mudar, ou o cache segue "aguardando a carga" (motivo antigo).
+  it('a carga do toque fecha depois do primeiro acesso: passado o TTL, o motivo antigo some e o número real aparece', async () => {
+    let concluida = false;
+    let toqueId = '0';
+    let agora = AGORA.getTime();
+    const d = criarDublePg((c) => {
+      const x = c.texto;
+      if (x.includes('max(coleta_id)')) return [{ coleta_id: toqueId }];
+      if (x.includes("tarefa = 'carga_toque'")) return [{ concluida }];
+      if (!x.includes('r_dspd')) return doSeed(c);
+      if (x.includes('FROM r_dspd_bm.dim_card') && x.includes('toque_situacao IN')) return umToque;
+      if (x.includes('FROM r_dspd_bm.dim_card')) return umCard;
+      if (x.includes('FROM r_dspd_bm.ref_coluna c')) return COLUNAS;
+      if (x.includes('FROM r_dspd_bm.ref_time')) return [{ nome: 'Time A' }];
+      if (x.includes('.ctl_coleta')) return [{ coleta_id: '9', finalizado_em: new Date('2026-10-09T12:00:00Z') }];
+      if (x.includes('FROM r_dspd_core.ref_versao_criterio')) return [{ versao_id: '1' }];
+      return [];
+    });
+    const app = await buildApp({ db: d.pool, S: REAL, agora: () => new Date(agora), nivelLog: 'silent' });
+    const antes = (await app.inject('/api/v1/metricas/O22')).json() as { estado?: string; motivo?: string };
+    expect(antes).toEqual({ estado: 'sem-dado-real', metrica: 'O22', motivo: MOTIVO_O22_AGUARDANDO_CARGA });
+    concluida = true;
+    toqueId = '42';
+    agora += TTL_VERSAO_MS + 1;
+    const depois = (await app.inject('/api/v1/metricas/O22')).json() as { estado?: string; motivo?: string; base?: { n: number } };
+    expect(depois.estado).toBeUndefined();
+    expect(depois.motivo).toBeUndefined();
+    expect(depois.base?.n).toBe(1);
   });
 });
