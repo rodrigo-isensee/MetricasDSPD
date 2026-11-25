@@ -413,6 +413,27 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.92 (tech-lead): revalidação do review do K-605 L4 pelos textos das decisões 13a e 26a.
 - E18.93 (react-frontend): lote do S10: prettier do teste e rolagem horizontal em 375 px (RESP-01).
 - E18.94 (agile-coach): quadro: os 16 cartões do 113 parados em Empatizar e definir (WIP 10) para as colunas certas.
+- E18.95 (node-backend): campo personalizado sem seleção vira campo_sem_selecao, não fora do domínio (K-631).
+- E18.96 (react-frontend): e2e COMP-01 de /estrategico falha na develop do front (K-643).
+- E18.97 (tech-lead): code review do K-631 (campo sem seleção).
+- E18.98 (qa-engineer): QA do K-631 (campo sem seleção).
+- E3.33 (node-backend): cobertura de ramos do server no lote do O1 (1 ramo sem teste).
+- E18.99 (node-backend): volta do K-631: teste de values com itens vazios e fragmento do changelog.
+- E18.100 (tech-lead): code review do conserto do e2e COMP-01 (K-643).
+- E18.101 (react-frontend): grade de cartões sem espaços em branco (ordem do dono 25/11 10:03).
+- E18.102 (tech-lead): revalidação do review do K-631 pela volta.
+- E10.68 (node-backend): lote do K-592 L5: impressão digital do O1 mudou ao juntar com a develop.
+- E12.33 (react-frontend): ajustes recomendados do O3 na homolog (K-637).
+- E18.103 (tech-lead): code review da grade sem espaços em branco (pedido do dono 25/11 10:03).
+- E18.104 (qa-engineer): QA da grade sem espaços em branco.
+- E18.105 (ux-designer): revisão de UX da grade sem espaços em branco.
+- E3.34 (node-backend): conflito do O1 com a develop (criterios.ts e metricas.mapa.test.ts).
+- E18.107 (node-backend): conflito dos relógios novos com a develop (criterios.ts).
+- E18.108 (node-backend): conflito do O27 com a develop (api.sistemico-intensivo.test.ts).
+- E10.69 (react-frontend): K548-6a: teste contrato-0-6-0 falha com a forma de leitura (foraDoRecorte malformado aceito).
+- E18.109 (react-frontend): lote único do front: lint do teste do QA do EI-FL1 e 3 e2e na junção L7, L1 e EI-FL1.
+- E18.110 (node-backend): coleta das 06:00 e toque saem parciais por limite de requisições do BusinessMap (HTTP 429) (K-644).
+- E18.106 (react-frontend): marcas e avisos de mudança de critério só na produção (decisão 42a do dono).
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -530,6 +551,11 @@ PERGUNTA AO DONO (2026-11-24 20:44): Terceira da exceção 37c; o arquiteto conf
 DECISÃO DO DONO (2026-11-24 20:47): Dono via assistente ~21h20. → "41 = 41a (ferias/afastamento apontados saem da conta; os outros dias sem apontamento contam como sem apontamento, com aviso na tela). 40 = 40a (S10 mantem so Incidente; o cartao explica que incidente raramente passa pela fila, mostra quantos passaram e abre na prioridade com dado)." · atributos: confere=seguro; forge=0.47.15
 ORDEM DO DONO (2026-11-24 20:53): Dono ~20h50 via assistente. Lista: O1, O14/O27, O22, S10 (40a), O15/O18 (33a, 35b, 36b), O21 (34a), O10 (só time e rótulos), O9 e relógios (32a), textos EI-FL1 e O3 1 dias, mínimo de 20 na tela (K-592), tipos (31a). Depois das correções: regularidade por pessoa, ver os cards, rolagem das tabelas, CFD marcável, barras novas O11 e O25. → "FOCO NAS CORRECOES ... TODAS AS CORRECOES NA HOMOLOG AMANHA (25/11) AS 08:00. Trabalhe a noite toda, um lote por vez (carga < 12), com os portoes de sempre; promocao do back e do front para a homolog AUTORIZADA pelo dono quantas vezes for preciso ate 08:00." · cartão: E18
 DECISÃO DO TIME (2026-11-25 09:24, não é do dono; lotes de O1, O18, L3 e L5 caíram só por formatação de teste): "lote que cai só no prettier de arquivo de teste recebe prettier --write só nesses arquivos pelo assistente, com conferência de que o diff é só formatação, e relança, avisando no retorno (aval mecânico para as correções de hoje)." · atributos: confere=seguro; forge=0.47.17
+ORDEM DO DONO (2026-11-25 10:04): Pelo assistente 10:03, print do Apontamento (Onde o esforço foi gasto): cartões em 2 colunas, o da direita alto (Horas por subgrupo, 11 linhas) deixa buraco na esquerda; vale para todas as páginas com cartões em grade de alturas diferentes; prioridade junto das correções. → "esses espacos em branco precisam ser resolvidos" · cartão: E18
+DECISÃO DO DONO (2026-11-25 10:21): Pelo assistente 10:20; leitura a confirmar com o dono (pergunta 42): o que exatamente sai da homolog. → "pode tirar a mudanca de criterio. vamos ter isso so depois da producao." · atributos: confere=seguro; forge=0.47.17
+PERGUNTA AO DONO (2026-11-25 10:21): tipo=duas-leituras → "PERGUNTA AO DONO (P-113-CRIT, como 42): o que sai na homolog com tirar a mudança de critério? 42a) [recomendada] [reversível] só some da tela: as marcas e avisos de mudança de critério deixam de aparecer nos gráficos da homolog; o registro continua no código e volta a aparecer na produção; nenhuma correção atrasa; 42b) [reversível] além de esconder, para o trabalho que só cuida das marcas (uma parte do mínimo de 20, hoje parada); as outras correções seguem; 42c) tirar as marcas também do código das correções de hoje (refaz O1, O18, O21, relógios e tipos; atrasa tudo e as marcas teriam de ser refeitas para a produção)."
+DECISÃO DO DONO (2026-11-25 10:22): Pergunta 42 (P-113-CRIT): na homolog as marcas e avisos de mudança de critério só somem da tela; o registro fica no código e volta na produção; nenhuma correção atrasa. A regra T2.6 do CLAUDE.md segue valendo na produção. → "42a" · atributos: confere=seguro; forge=0.47.17
+DECISÃO DO DONO (2026-11-25 12:32): Pelo assistente 12:40: depois das correções, fazer na ordem do arquivo; K-591 entra junto das correções; acabamento técnico (K-632 a K-642 e recomendados) em segundo plano; itens do dono e DevOps decididos caso a caso; fechar K-200, K-216, K-405, K-472, K-358, K-370, K-301, K-384, K-527, K-572, K-606, K-594, K-558, K-624; adiar para depois da produção K-146, K-183, K-577. → "revisao do backlog aprovada (arquivo revisao-backlog-2026-11-25-APROVADA.md)" · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -1412,3 +1438,39 @@ DECISÃO DO TIME (2026-11-25 09:24, não é do dono; lotes de O1, O18, L3 e L5 c
 - 2026-11-25 09:31: MARCO: back na homolog 09:30 (homolog 8581ff72, pipeline 193335 verde, deploy 9548, /health/live 200) com o O22 (primeiro toque sem aguardando carga).
 - 2026-11-25 09:39: brief selado docs/briefs/113-como-ler-para-leigos-agile-coach-1.md 382cb055d2848b35ee0554bb87bacd4a1e9722121bc0f6fab249d8fd3be54b0a
 - 2026-11-25 09:41: E18.94 (quadro) feito pelo agile-coach: 16 cartões do 113 conciliados com o Histórico, Empatizar vazia, forge-check kanban rc 0; melhoria vista: falta coluna ou marca para aprovado na fila de lote (vai à retrospectiva).
+- 2026-11-25 09:46: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-83.md 478f4d8ab4aa51dfcf147c112eb6fd00f5cdf25e8d3e21efd4f0a5b17639114b
+- 2026-11-25 09:46: Time sem item de correção para abrir; K-631 (campo sem seleção vira campo_sem_selecao, ajuda a ler o O14 e o O27 em branco) aberto como E18.95 na branch fix/113-k631-campo-sem-selecao.
+- 2026-11-25 09:53: F3 do O3 integrado na develop do front (!136, ac2e5382; develop 9680140c): pronto e e2e 162 verdes. Subida do front em seguida.
+- 2026-11-25 09:53: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-59.md 0458a0a2b258866f4d9aafc82456dadf989c283ce906764716df6b472e342335
+- 2026-11-25 09:53: E18.95 (K-631) feito: allow-list devolve nulo para campo sem seleção, normalizador já contava campo_sem_selecao; 3 testes novos, 520 verdes; commit pedido (fila2043). E18.96 (COMP-01 do estratégico, K-643) aberto no front.
+- 2026-11-25 09:56: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-104.md e71a170642204cb1f3d76aefaea758dfa04aa043294906db56884f2a6fafafd5
+- 2026-11-25 09:56: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-83.md 80c4d20b6b7aa24e4237bbbb6eb7128c2b10c8e0add5f9ff3d6803e238140ae7
+- 2026-11-25 09:57: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-84.md 71c758a1dbb42246215ca44a77b8683eac567267d46a5535ed5055c497efaf1c
+- 2026-11-25 10:00: MARCO: front na homolog 09:58 (homolog ae60956f, pipeline 193359 verde, deploy 9550) com o F3 do O3 (1 dia útil, nome do nível, selo junto dos números, eixos com título, prazo seguro em palavras, rótulos do O10).
+- 2026-11-25 10:02: E18.98 (QA do K-631, 90cb192f) aprovado: 23 casos novos do QA, 10 mutantes mortos (o teste do QA precisa entrar no commit). Objeto vazio em values conta como seleção: fica como está (mudar seria regra do dono). Falta o review E18.97.
+- 2026-11-25 10:02: E18.96 (COMP-01, K-643) feito: lista MOCK do teste velha (E4 é dado real desde o contrato 0.5.0); só o spec mudou, sem afrouxar; /estrategico verde 3 de 3. Commit pedido (fila2045).
+- 2026-11-25 10:02: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-85.md 01efe51ecbfad1efe2ebe19447ed75bd7a54f37432892fbd0b221c50c9bf0224
+- 2026-11-25 10:02: E18.97 (review do K-631) reprovado só por teste: A1 values com itens vazios sem teste (o teste do QA pode cobrir); A2 changelog. Código correto; O14 e O27 não mudam de número. Volta E18.99.
+- 2026-11-25 10:03: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-105.md 3b42c35cd37de8d5a6116bb8e2725de67cafd2bd80dc5e214e1bd5ece3320163
+- 2026-11-25 10:03: DECISÃO DO TIME (apresentação, autonomia do dono para apresentação): cartão com tabela longa ocupa a largura toda da grade; tabela com muitas linhas ganha altura máxima com rolagem interna e cabeçalho fixo, com teclado e leitor de tela (junta o K-625); nada de masonry por colunas (quebra a ordem de leitura e do teclado). Branch do front fix/113-grade-sem-vazios a partir da develop do front.
+- 2026-11-25 10:07: E18.100 (review do COMP-01, K-643, 6c6ad4a0) aprovado sem achados; mudança só de teste e2e (classe T), mutante morto; lote do front logo depois do S10 (fila2048).
+- 2026-11-25 10:07: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-60.md c4e5e4a633e30d09f259e3ed9bc18875430f82e19ef15e1ce2827c0a80cf6eb6
+- 2026-11-25 10:07: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-106.md f77e026b7ee96887a549fbedb0125023e8a785e35ff9640e3be1a953b0b707b3
+- 2026-11-25 10:09: E18.102 (revalidação do review do K-631, 62b14eb6) aprovado; K-631 pronto, lote no back depois do O21 (fila2049). E18.101 (grade sem espaços em branco) em curso no front.
+- 2026-11-25 10:14: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-86.md c2c337cc1f892089256939a448e74e88a17bc398bc2a7bcf44cede508015ca56
+- 2026-11-25 10:14: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-61.md 5fe6ce9fa876410430c08bee04cddf9bf26475e9ffb8698a5dbe329cdbb09a63
+- 2026-11-25 10:14: E18.101 (grade sem espaços em branco) feito: cartão com tabela de mais de 10 linhas ocupa a largura toda, tabela longa com altura máxima, rolagem interna e cabeçalho fixo, região rolável por teclado; 487 testes e e2e 4 de 4 verdes. Commit pedido (fila2051); review, QA e UX no head novo.
+- 2026-11-25 10:15: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-107.md fe2fed4a6f0b74f17160746cfa7a8a1ec11b2ee4a29769b6e8f821c4da5d8640
+- 2026-11-25 10:15: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-84.md 4c765a85621f1894486d6fd82a0002928c4a4e68de9440fbd08cdd5eceaaa8bf
+- 2026-11-25 10:15: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-23.md fdb8b174a1d7a9c88851ece329a8de3c48ede8d0483ff9d7a87e7556d5293498
+- 2026-11-25 10:16: E3.33 (cobertura do server no O1) feito: teste do ramo pessoas_por_time em configBM (mapa.ts:178), server 100% de ramos; commit e relance pedidos (fila2052). E18.103 a E18.105 (review, QA e UX da grade, 3a088947) abertos.
+- 2026-11-25 10:17: E18.105 (UX da grade, 3a088947) reprovado: A1 no Apontamento o cartão vizinho do largo fica sozinho e o buraco muda de lado; A2 a A5 recomendados (largura pelas linhas totais, salto de layout pelo efeito, altura máxima maior, indício de mais linhas). PQ do UX rodadas pelo Jarvis. Volta única depois de review e QA.
+- 2026-11-25 10:23: E10.68 (impressão digital do O1 no L5) resolvido: a diferença é só a marca de critério nova do L5 em criterios.serie e janela (com criterios zerado o hash volta ao antigo); hash atualizado com o motivo; metricas 100%. Pela 42a o registro fica no código: L5 volta à fila do back (fila2055). Branch do front fix/113-marcas-so-producao preparada para a 42a.
+- 2026-11-25 12:11: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-62.md 3b9708795a3f6a72993755fb668af8db11575bb4b3dd8f2789f1a35bc9c6751f
+- 2026-11-25 12:12: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-87.md 07bec3fe72be0484884a7aa67a12ea3c746b6a8236218d612aaadfdf9db34c27
+- 2026-11-25 12:12: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-88.md fe3f5a6cd7f4336246c681709b0155b7d5084eb106f74ce76b5eb07fa0e2c7f7
+- 2026-11-25 12:12: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-89.md f0091497b8adc13b485d83d36bef8e3ce42deeead134a92b75d60d656d5a96b4
+- 2026-11-25 12:12: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-63.md 217546bea843dd59a90ce81a79995c40bdb89899ea3285a458670dd9459271fa
+- 2026-11-25 12:13: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-90.md 0f670b721c237d24027ec2593c77499cfb80b74d91206c0a64cd6b32710c072b
+- 2026-11-25 12:15: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-64.md d6f7c670eece9bd6006614e670aa9fc9a2e970c29f72037e3bbf93317c4144a3
+- 2026-11-25 12:15: 12:20 retomada depois da queda do tmux (10:23 a 12:08). Desde então: L3 e O21 subiram na homolog do back (11:37); K-631 na develop (!226); dono liberou lotes do front e do back em paralelo hoje e mandou seguir o backlog inteiro depois das correções e revê-lo; 42a. Abertos: E3.34, E18.107 e E18.108 (conflitos do O1, relógios e O27 com a develop), E10.69 (K548-6a contrato-0-6-0), E18.109 (L7, L1 e EI-FL1 juntos), E18.110 (K-644, 429 na coleta e no toque; espera instalação), E18.106 (marcas só na produção); retomados K-637 e review e QA da grade. Backlog aberto entregue ao assistente (128 linhas).
