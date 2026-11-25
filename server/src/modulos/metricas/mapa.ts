@@ -121,6 +121,8 @@ export type RefBM = {
   fichas: LinhaFicha[]; criterios: VersaoCriterio[];
   /** Setor de cada quadro (L10b do 097): `id` = quadro, `nome` = rótulo do dicionário, já sem sobrenome. Ausente = nenhum. */
   setores?: { id: string; nome: string }[];
+  /** Decisões 12a e 20a (pedido 113): pessoas distintas por time com horas nas últimas 4 semanas (só a contagem). Ausente = ainda não lida (sem limite por pessoa). */
+  pessoasPorTime?: Record<string, number>;
 };
 
 /**
@@ -174,6 +176,7 @@ export function configBM(r: RefBM, colunasReais?: readonly DimColuna[]): ConfigB
   return {
     ...(colunasReais === undefined ? {} : { limite_wip_por_coluna: true }),
     limite_wip_fluxo: colunasReais === undefined ? Object.fromEntries(r.limitesWip.map((x) => [x.equipe, x.limite])) : limitesDosTimes(colunasReais),
+    ...(r.pessoasPorTime === undefined ? {} : { pessoas_por_time: r.pessoasPorTime }),
     limite_frentes: r.limiteFrentes,
     sle: r.sle.map((x) => ({ classe: campo(x.classe), dias_uteis: Number(x.valor), publicado_em: x.desde })),
     alocacao: r.alocacao.map((x) => ({ natureza: campo(x.classe), pct: Number(x.valor) })),

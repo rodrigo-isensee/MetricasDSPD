@@ -9,6 +9,7 @@ import {
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_T7_DADO_REAL,
+  VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSOES_DA_BIBLIOTECA,
 } from './criterios'
 
@@ -86,5 +87,13 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
   it('ids de versão são únicos na biblioteca', () => {
     const ids = VERSOES_DA_BIBLIOTECA.map((v) => v.id)
     expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('O1: registra a mudança do limite de todos os times (2026-11-24), afetando só o O1', () => {
+    const v = VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES
+    expect([...v.afeta]).toEqual(['O1'])
+    expect(v.id).toBe('criterio-2026-11-24-o1-limite-de-todos-os-times')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
 })

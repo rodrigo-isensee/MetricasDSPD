@@ -15,6 +15,9 @@ import { estadoEm } from './estado'
 import { varreduraPorColuna } from './varredura'
 import type { ContextoBM } from './indice'
 
+/** Decisão 12a: itens de WIP por pessoa quando o time não tem limite no BusinessMap. */
+const LIMITE_POR_PESSOA = 2
+
 /** O1: WIP e aderência ao limite. Fila e bloqueados contam como WIP. */
 export function calcularO1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO1 {
   const periodo = periodoDe(ctx, f)
@@ -25,13 +28,30 @@ export function calcularO1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO1 {
     f.equipe.length === 0
       ? equipesDoRecorte(ctx, f)
       : equipesDoRecorte(ctx, f).filter((e) => f.equipe.includes(slug(e.nome)))
-  const limite = equipesSel.reduce(
-    (s, e) => s + (ctx.idx.base.config.limite_wip_fluxo[e.nome] ?? 0),
-    0,
-  )
+  const cfg = ctx.idx.base.config
+  // Decisões 12a e 20a: limite do time = soma dos limit das colunas no BusinessMap; sem limite lá, 2 itens por pessoa (pessoas que lançaram horas nas últimas 4 semanas).
+  // O limite de vários times é a soma dos limites de cada um, e só existe quando TODOS os times do recorte têm limite: somar só os que têm limite (ex.: 13 de 48 times)
+  // compararia o WIP de todos com o limite de poucos. Faltando um, não há limite (0 = sem limite) e a aderência não é publicada.
+  const limiteDoTime = (nome: string): number | null => {
+    const bm = cfg.limite_wip_fluxo[nome] ?? 0
+    if (bm > 0) return bm
+    const pessoas = cfg.pessoas_por_time?.[nome]
+    return pessoas !== undefined && pessoas > 0 ? LIMITE_POR_PESSOA * pessoas : null
+  }
+  let limite: number
+  let semLimite: boolean
+  if (cfg.limite_wip_por_coluna === true) {
+    const limites = equipesSel.map((e) => limiteDoTime(e.nome))
+    const completo = limites.length > 0 && limites.every((l) => l !== null)
+    limite = completo ? limites.reduce<number>((s, l) => s + l, 0) : 0
+    // H-12: 0 = sem limite; o WIP aparece sem aderência.
+    semLimite = limite === 0
+  } else {
+    // Base semeada (sem a marca): a regra de sempre, limite do fluxo por equipe.
+    limite = equipesSel.reduce((s, e) => s + (cfg.limite_wip_fluxo[e.nome] ?? 0), 0)
+    semLimite = false
+  }
 
-  // H-12: com o limite vindo das colunas, 0 = sem limite; sem esta marca (base semeada) vale a regra de sempre.
-  const semLimite = ctx.idx.base.config.limite_wip_por_coluna === true && limite === 0
   const dias = diasUteisNoIntervalo(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.cal)
   const {
     total: { wip, bloqueados: bloq },

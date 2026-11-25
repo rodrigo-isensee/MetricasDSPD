@@ -91,3 +91,61 @@ describe('O1 contra o limite da coluna (H-12)', () => {
     expect(r.serie.some((s) => s.acimaDoLimite)).toBe(true)
   })
 })
+
+// Pedido 113, E3.20 (decisões 12a e 20a): o limite sem filtro de equipe era a soma só dos times com limite no BusinessMap (13 de 48 equipes) contra o WIP de todos.
+describe('O1: limite de vários times (12a e 20a)', () => {
+  const baseTimes = (
+    limiteFluxo: Record<string, number>,
+    pessoas?: Record<string, number>,
+  ): BaseBM => {
+    const b = base(limiteFluxo, true)
+    b.cards[0]!.quadro_id = '35'
+    return {
+      ...b,
+      config: {
+        ...b.config,
+        equipes: ['Equipe A', 'Equipe B', 'Equipe C'].map((nome) => ({ nome, sistemas: [] })),
+        ...(pessoas ? { pessoas_por_time: pessoas } : {}),
+      },
+    }
+  }
+  const o1 = (b: BaseBM, equipe: string[]) =>
+    calcularO1(criarContextoBM(b, HOJE_TESTE, CALENDARIO_PADRAO), { ...F, equipe })
+
+  it('reproduz o bug: sem filtro, time sem limite e sem pessoas conhecidas no recorte: nenhum limite, nenhum dentro e fora', () => {
+    const r = o1(baseTimes({ 'Equipe A': 13 }), [])
+    expect(r.hoje.limite).toBe(0)
+    expect(r.hoje.acimaDoLimite).toBe(0)
+    expect(r.serie.every((s) => s.limite === 0 && !s.acimaDoLimite)).toBe(true)
+    expect(r.diasDentroDoLimite.status).toBe('insuficiente')
+    expect(r.statusMeta).toBe('sem-referencia')
+  })
+
+  it('sem filtro, todos os times com limite (BusinessMap ou 2 por pessoa): soma dos limites de cada time', () => {
+    const r = o1(baseTimes({ 'Equipe A': 3 }, { 'Equipe B': 2, 'Equipe C': 1 }), [])
+    expect(r.hoje.limite).toBe(3 + 4 + 2)
+    expect(r.equipesConsideradas).toBe(3)
+  })
+
+  it('com filtro: limite do BusinessMap quando existe; senão 2 vezes as pessoas; senão sem limite', () => {
+    const b = baseTimes({ 'Equipe A': 3 }, { 'Equipe B': 2 })
+    expect(o1(b, ['equipe-a']).hoje.limite).toBe(3)
+    expect(o1(b, ['equipe-b']).hoje.limite).toBe(4)
+    const c = o1(b, ['equipe-c'])
+    expect(c.hoje.limite).toBe(0)
+    expect(c.statusMeta).toBe('sem-referencia')
+  })
+
+  it('o limite do BusinessMap vence a contagem de pessoas', () => {
+    expect(o1(baseTimes({ 'Equipe A': 3 }, { 'Equipe A': 10 }), ['equipe-a']).hoje.limite).toBe(3)
+  })
+
+  it('time com 0 pessoas e sem limite no BusinessMap: sem limite (não vira 0 por pessoa somado)', () => {
+    const r = o1(baseTimes({ 'Equipe A': 3 }, { 'Equipe B': 0 }), ['equipe-b'])
+    expect(r.hoje.limite).toBe(0)
+    expect(r.statusMeta).toBe('sem-referencia')
+    expect(o1(baseTimes({ 'Equipe A': 3, 'Equipe C': 1 }, { 'Equipe B': 0 }), []).hoje.limite).toBe(
+      0,
+    )
+  })
+})

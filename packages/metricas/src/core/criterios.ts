@@ -539,6 +539,18 @@ export const VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA: VersaoCriterio = {
 }
 
 /**
+ * Pedido 113 (E3.23, decisões 12a e 20a, T2.6): o limite do O1 sem filtro de equipe deixou de somar só os times com limite no BusinessMap;
+ * agora só existe quando todos os times do recorte têm limite (BusinessMap ou 2 por pessoa), senão o O1 fica sem referência.
+ */
+export const VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES: VersaoCriterio = {
+  id: 'criterio-2026-11-24-o1-limite-de-todos-os-times',
+  data: '2026-11-24',
+  descricao:
+    'O1 passou a calcular o limite de WIP de vários times só quando todos os times do recorte têm limite (limite do BusinessMap ou 2 itens por pessoa que lançou horas nas últimas 4 semanas); antes somava só os times com limite e comparava com o WIP de todos; sem limite em algum time, o O1 aparece sem aderência (sem referência)',
+  afeta: ['O1'],
+}
+
+/**
  * Pedido 113 (E18.44, decisão do dono 34a, 2026-11-24): no O21, coluna final para coluna final não conta como volta nem como reabertura;
  * reabertura é só sair de "Entregue" para uma etapa anterior.
  */
@@ -592,6 +604,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
+  VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
 ]
 

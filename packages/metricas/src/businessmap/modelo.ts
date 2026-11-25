@@ -127,6 +127,11 @@ export interface ConfigBM {
   limite_wip_fluxo: Record<string, number>
   /** Base real (H-12): o limite vem das colunas do quadro e 0 = sem limite (o WIP aparece sem aderência). Ausente = regra anterior. */
   limite_wip_por_coluna?: boolean
+  /**
+   * Decisões 12a e 20a (pedido 113): pessoas diferentes que lançaram horas em cards do time nas últimas 4 semanas, por nome de equipe. Só a contagem (nunca nomes).
+   * Time sem limite no BusinessMap usa 2 itens por pessoa. Ausente ou time ausente = contagem desconhecida (sem limite definido para o time).
+   */
+  pessoas_por_time?: Record<string, number>
   /** Nulo = sem limite vigente na base (nunca 0). */
   limite_frentes: number | null
   sle: SlePublicado[]
