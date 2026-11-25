@@ -278,7 +278,7 @@ test.describe('complementares: fluxos a 1280 px', () => {
       ).toHaveAttribute('href', '#o15')
     }
     await expect(page.getByTestId('metrica-O6')).toContainText(
-      'Referência do briefing: abaixo de 2,5',
+      'Referência de leitura, não meta de pessoa: abaixo de 2,5',
     )
     await expect(page.getByTestId('metrica-O6')).not.toContainText(/fora da meta/i)
   })

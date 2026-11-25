@@ -48,27 +48,28 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'A parte do tempo de ciclo em que o item esteve em coluna de execução, sem fila nem bloqueio.',
     comoSeCalcula:
-      'Para cada item entregue, dividimos as horas úteis em que ele esteve em coluna de trabalho pelas horas úteis do começo até a entrega. Fila e bloqueio contam como tempo parado, e o bloqueio conta como parado mesmo dentro de uma coluna de trabalho. O cartão mostra, por tipo, duas barras. Mediana por item (barra azul): calculamos a eficiência de cada item e mostramos a do item do meio, em que cada item pesa igual. Razão agregada (barra laranja hachurada): somamos todas as horas de trabalho e dividimos pela soma de todas as horas do ciclo, de modo que os itens mais longos pesam mais. As duas barras podem diferir no mesmo tipo: se poucos itens muito longos passaram quase o tempo todo esperando, a razão agregada cai e a mediana quase não se mexe.',
+      'Para cada item entregue, dividimos as horas úteis em que ele esteve em coluna de trabalho pelas horas úteis do começo até a entrega. Fila e bloqueio contam como tempo parado, e o bloqueio conta como parado mesmo dentro de uma coluna de trabalho. O gráfico mostra, por tipo, uma barra: a mediana por item, que é a eficiência do item do meio, em que cada item pesa igual. A tabela traz também a razão agregada: somamos todas as horas de trabalho e dividimos pela soma de todas as horas do ciclo, de modo que os itens mais longos pesam mais. As duas podem diferir no mesmo tipo: se poucos itens muito longos passaram quase o tempo todo esperando, a razão agregada cai e a mediana quase não se mexe.',
     comoLer:
-      'Eficiência baixa quer dizer que o tempo vai para a espera, não para o trabalho: 30%, por exemplo, quer dizer que o item esperou 70% do tempo. Se a razão agregada fica bem abaixo da mediana, os itens mais longos são os que mais esperam. Leia junto com o tempo de ciclo (O3).',
+      'Eficiência baixa quer dizer que o tempo vai para a espera, não para o trabalho: 30%, por exemplo, quer dizer que o item esperou 70% do tempo. Se a razão agregada, na tabela, fica bem abaixo da mediana, os itens mais longos são os que mais esperam. Leia junto com o tempo de ciclo (O3).',
     meta: SEM_ALVO,
     cuidados:
       'Bloqueio conta como não-execução mesmo dentro de coluna de execução: o tempo bloqueado sai do tempo de execução (decisão de 11/10). Itens de tipos diferentes não se somam.',
   },
   O6: {
-    oQueE: 'O quanto o prazo varia: a razão entre o P85 e o P50 do tempo de ciclo.',
+    oQueE:
+      'O quanto o prazo varia: a razão entre o prazo seguro (P85) e o tempo típico (P50) do tempo de ciclo.',
     comoSeCalcula:
       'Dividimos o prazo seguro (P85) pelo tempo típico (P50) do tempo de ciclo, por prioridade (Crítica, Alta, Média e Baixa), nas últimas 12 semanas. Só com 20 itens ou mais na prioridade.',
     comoLer:
-      'Perto de 1: os itens levam tempos parecidos e o prazo é fácil de prever. Acima de 2,5: o prazo varia demais para prometer com segurança.',
-    meta: 'Referência do briefing: abaixo de 2,5.',
+      'Vezes que o prazo seguro (P85) é maior que o tempo típico (P50). Perto de 1: os itens levam tempos parecidos e o prazo é fácil de prever. Acima de 2,5: o prazo varia demais para prometer com segurança.',
+    meta: 'Referência de leitura, não meta de pessoa: abaixo de 2,5.',
     cuidados: 'Use junto com O3 e O8. Não compara times.',
   },
   O8: {
     oQueE:
-      'O tamanho das demandas, medido pelo tempo em execução, e quantas passam do P85 anterior.',
+      'O tamanho das demandas, medido pelo tempo em execução, e quantos passam do prazo seguro (P85) anterior.',
     comoSeCalcula:
-      'Para cada tipo, medimos o tempo que os itens entregues levaram em trabalho (em dias úteis, o mesmo dado do O3) e mostramos o tempo típico (a mediana), o prazo seguro (P85) e a média. A divisão por tamanho declarado (P, M, G) fica sem dado real até o campo de tamanho existir no quadro. Só com 20 itens ou mais.',
+      'Para cada tipo, medimos o tempo que os itens entregues levaram em trabalho (em dias úteis, o mesmo dado do O3) e mostramos o tempo típico (a mediana), o prazo seguro (P85) e a média. A divisão por tamanho declarado (P, M, G) aparece quando o item tem tamanho no quadro; sem tamanho, o item entra na faixa "Sem tamanho". Só com 20 itens ou mais.',
     comoLer:
       'Olhe primeiro o tempo típico e o prazo seguro (P85). A média vem sempre ao lado, porque um item muito grande a puxa para cima. Se o prazo seguro é muito maior que o tempo típico, há itens bem maiores que os demais.',
     meta: 'Sem meta; leia com O3 e O4.',

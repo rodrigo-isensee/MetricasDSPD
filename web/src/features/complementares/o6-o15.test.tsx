@@ -12,7 +12,7 @@ describe('O6 Previsibilidade e links para o O15', () => {
     renderizarCartao(<CartaoO6 filtros={FILTROS_FLUXO} />)
     const cartao = await screen.findByTestId('metrica-O6')
     await waitFor(() => expect(cartao).toHaveAttribute('data-estado', 'ok'))
-    expect(cartao.textContent).toMatch(/Referência do briefing: abaixo de 2,5/)
+    expect(cartao.textContent).toMatch(/Referência de leitura, não meta de pessoa: abaixo de 2,5/)
     expect(cartao.textContent).not.toMatch(/fora da meta/i)
   })
 
