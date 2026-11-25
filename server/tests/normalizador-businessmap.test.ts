@@ -222,9 +222,13 @@ describe('projetarCard: granularidade, equipe, tipo e pai (H-1, H-2, H-7, H-17, 
     const origem = (vinculos: unknown, extra: Partial<EntradaCard> = porTipo, c: Record<string, unknown> = {}) => proj(card({ linked_cards: vinculos, ...c }), [], extra);
     expect(origem([{ card_id: 20, link_type: 'parent' }]).dim.origem_bug).toBe('20');
     expect(origem([{ card_id: 20, link_type: 'relative' }]).dim.origem_bug).toBe('20');
-    const varias = origem([{ card_id: 21, link_type: 'relative' }, { card_id: 20, link_type: 'parent' }, { card_id: 20, link_type: 'relative' }]);
+    const varias = origem([{ card_id: 21, link_type: 'parent' }, { card_id: 20, link_type: 'parent' }, { card_id: 20, link_type: 'relative' }]);
     expect(varias.dim.origem_bug).toBe('20');
     expect(varias.notas).toContain('varias_entregas_bug');
+    // 36b: o pai vale mesmo com relacionado de id menor; sem pai, o relacionado de menor id
+    tipos['900'] = '11'; tipos['500'] = '11';
+    expect(origem([{ card_id: 500, link_type: 'relative' }, { card_id: 900, link_type: 'parent' }]).dim.origem_bug).toBe('900');
+    expect(origem([{ card_id: 900, link_type: 'relative' }, { card_id: 500, link_type: 'relative' }]).dim.origem_bug).toBe('500');
     const comBug = origem([{ card_id: 22, link_type: 'parent' }, { card_id: 23, link_type: 'relative' }]);
     expect(comBug.dim.origem_bug).toBeNull();
     expect(comBug.notas).toContain('bug_sem_entrega');
