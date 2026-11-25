@@ -151,7 +151,7 @@ describe('E7.86: causa raiz (field 48, dropdown) na fronteira', () => {
       { field_id: 48 },
     ], D);
     expect(r).toEqual([
-      { field_id: '48', valor: 'outros' }, { field_id: '48', valor: 'desconhecido' }, { field_id: '48', valor: 'desconhecido' }, { field_id: '48', valor: 'desconhecido' },
+      { field_id: '48', valor: 'outros' }, { field_id: '48', valor: 'desconhecido' }, { field_id: '48', valor: 'desconhecido' }, { field_id: '48', valor: null }, // K-631: sem seleção
     ]);
     expect(JSON.stringify(r)).not.toContain(DESCRICAO);
     const card = registroCard({ card_id: 1, custom_fields: [{ field_id: 48, value: DESCRICAO }, { field_id: 40, value: 'x' }] }, D);
@@ -165,6 +165,17 @@ describe('campos customizados (4d, B-5)', () => {
     const r = registroCard(CARD_API, DOMINIOS);
     expect(r.custom_fields).toEqual([{ field_id: 'sistema', valor: 'sis_a' }, { field_id: 'time', valor: 'desconhecido' }]);
     expect(JSON.stringify(r)).not.toContain(MARCADOR);
+  });
+  it('K-631: campo sem seleção (value nulo ou vazio, values vazio) sai com valor nulo, distinto de desconhecido', () => {
+    const D4 = new Map([['48', new Map([['12', 'outros']])]]);
+    for (const c of [{ field_id: 48 }, { field_id: 48, value: null }, { field_id: 48, value: '' }, { field_id: 48, values: [] }, { field_id: 48, value: null, values: null }]) {
+      expect(reduzirCamposCustomizados([c], D4)).toEqual([{ field_id: '48', valor: null }]);
+    }
+  });
+  it('K-631: valor presente fora da lista continua desconhecido (campo_fora_do_dominio)', () => {
+    const D4 = new Map([['48', new Map([['12', 'outros']])]]);
+    expect(reduzirCamposCustomizados([{ field_id: 48, value: 'x' }], D4)).toEqual([{ field_id: '48', valor: 'desconhecido' }]);
+    expect(reduzirCamposCustomizados([{ field_id: 48, values: [{ value_id: 99 }] }], D4)).toEqual([{ field_id: '48', valor: 'desconhecido' }]);
   });
   it('sem domínios nada entra; valor não escalar vira `desconhecido`; formato inesperado é ignorado', () => {
     expect(registroCard(CARD_API).custom_fields).toEqual([]);
