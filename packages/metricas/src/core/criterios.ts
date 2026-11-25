@@ -529,6 +529,18 @@ export const VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA: VersaoCriterio = {
   afeta: ['T13'],
 }
 
+/**
+ * Pedido 113 (E18.44, decisão do dono 34a, 2026-11-24): no O21, coluna final para coluna final não conta como volta nem como reabertura;
+ * reabertura é só sair de "Entregue" para uma etapa anterior.
+ */
+export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
+  id: 'criterio-2026-11-24-o21-entrega-para-entrega',
+  data: '2026-11-24',
+  descricao:
+    'O21 deixou de contar como volta e como reabertura a passagem de uma coluna final para outra coluna final; reabertura passa a ser só sair de "Entregue" para uma etapa anterior',
+  afeta: ['O21'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -570,6 +582,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
+  VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
 ]
 
 /**

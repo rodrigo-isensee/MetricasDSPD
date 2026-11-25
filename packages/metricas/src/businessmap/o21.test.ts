@@ -10,7 +10,7 @@ import { calcularO21, calcularO3, calcularO4, calcularT1 } from './index'
 import { criarContextoBM, type ContextoBM } from './indice'
 import { ordenarNeutro } from '../core/ordenar'
 import { instanteDeIso } from '../core/calendario'
-import type { DimCard, FatoTransicao } from './modelo'
+import type { DimCard, DimColuna, FatoTransicao } from './modelo'
 import { entreguesDe } from './o3'
 import { selecionar } from './comum'
 import { HOJE_TESTE, trilhaSimples, umaBase, type EspecCard } from './testing'
@@ -122,6 +122,100 @@ describe('O21: fluxo reverso', () => {
       { origem: 'Em teste', destino: 'Em desenvolvimento', retornos: 2, reaberto: false },
       { origem: 'Entregue', destino: 'Em desenvolvimento', retornos: 1, reaberto: true },
     ])
+  })
+
+  describe('34a e quadro da volta', () => {
+    const colQ2 = (coluna: string, papel: DimColuna['papel'], ordem: number): DimColuna => ({
+      quadro_id: 'q2',
+      coluna,
+      tipo_coluna: 'execucao',
+      papel,
+      ordem,
+      limite_wip: null,
+    })
+    const ctxQ2 = (extras: Partial<FatoTransicao>[], cols: DimColuna[] = []) => {
+      const base = ctxComExtras([sem('s1')], extras)
+      return criarContextoBM(
+        { ...base.idx.base, colunas: [...base.idx.base.colunas, ...cols] },
+        HOJE_TESTE,
+        CALENDARIO_PADRAO,
+      )
+    }
+    const doisEntregue = [
+      colQ2('Entregue A', 'entrega', 8),
+      colQ2('Entregue B', 'entrega', 9),
+      colQ2('Fazendo', 'trabalho', 3),
+    ]
+
+    it('a volta em outro quadro usa o papel da coluna nesse quadro, não o do quadro atual do card', () => {
+      const ctx = ctxQ2(
+        [{ quadro_id: 'q2', coluna_origem: 'Fazendo', coluna_destino: 'Fazendo' }],
+        doisEntregue,
+      )
+      expect(calcularO21(ctx, F).matriz.celulas).toEqual([
+        { origem: 'trabalho', destino: 'trabalho', retornos: 1, reaberto: false },
+      ])
+    })
+
+    it('equipe única com card em um quadro e volta registrada em outro vai ao eixo por papel, não por coluna', () => {
+      const ctx = ctxQ2(
+        [{ quadro_id: 'q2', coluna_origem: 'Fazendo', coluna_destino: 'Fazendo' }],
+        doisEntregue,
+      )
+      expect(calcularO21(ctx, { ...F, equipe: ['equipe-a'] }).matriz.celulas).toEqual([
+        { origem: 'trabalho', destino: 'trabalho', retornos: 1, reaberto: false },
+      ])
+    })
+
+    it('entrega para entrega não conta como volta nem como reabertura', () => {
+      const ctx = ctxQ2(
+        [{ quadro_id: 'q2', coluna_origem: 'Entregue B', coluna_destino: 'Entregue A' }],
+        doisEntregue,
+      )
+      const r = calcularO21(ctx, F)
+      expect(r.matriz.celulas).toEqual([])
+      expect(r.reaberturas).toBe(0)
+      expect(r.entregas).toMatchObject({ k: 0, n: 1 })
+    })
+
+    it('trabalho para trabalho conta e sair de entregue para etapa anterior reabre', () => {
+      const ctx = ctxQ2(
+        [
+          { quadro_id: 'q2', coluna_origem: 'Entregue A', coluna_destino: 'Fazendo' },
+          { quadro_id: 'q2', coluna_origem: 'Fazendo', coluna_destino: 'Fazendo' },
+        ],
+        doisEntregue,
+      )
+      const r = calcularO21(ctx, F)
+      expect(r.reaberturas).toBe(1)
+      expect(r.matriz.celulas).toEqual([
+        { origem: 'trabalho', destino: 'trabalho', retornos: 1, reaberto: false },
+        { origem: 'entrega', destino: 'trabalho', retornos: 1, reaberto: true },
+      ])
+    })
+
+    it('sem-papel fica no fim da ordem por papel', () => {
+      const ctx = ctxComExtras(
+        [sem('s1')],
+        [
+          { coluna_origem: 'Coluna removida' },
+          {
+            coluna_origem: 'Em teste',
+            timestamp: instanteDeIso('2026-09-17T09:00:00-03:00', CALENDARIO_PADRAO),
+          },
+          {
+            coluna_origem: 'Entregue',
+            coluna_destino: 'Em teste',
+            timestamp: instanteDeIso('2026-09-18T09:00:00-03:00', CALENDARIO_PADRAO),
+          },
+        ],
+      )
+      expect(calcularO21(ctx, F).matriz.celulas.map((c) => c.origem)).toEqual([
+        'trabalho',
+        'entrega',
+        'sem-papel',
+      ])
+    })
   })
 
   it('R5: com "Todas" ou mais de uma equipe, o eixo é papel e nenhuma célula é equipe', () => {
