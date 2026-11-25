@@ -5,6 +5,7 @@ export const FILHO = [
   'tests/apontamento-entradas.test.ts',
   'tests/coleta-nomes-env.test.ts',
   'tests/criterios-apontamento-entrada.test.ts',
+  'tests/criterios-amostra-pequena-entrada.test.ts',
   'tests/job.test.ts',
   'tests/migrar-entrada.test.ts',
   'tests/preparar-versao.test.ts',
