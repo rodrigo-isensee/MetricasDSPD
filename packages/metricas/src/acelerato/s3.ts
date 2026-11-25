@@ -4,7 +4,15 @@ import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import { pctOuNulo, publicavel, taxa } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
-import { baseAmostral, criterios, noIntervalo, periodoDe, r2, selecionarAC } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  noIntervalo,
+  pctPequeno,
+  periodoDe,
+  r2,
+  selecionarAC,
+} from './comum'
 import type { ContextoAC } from './indice'
 
 /** Dia local de abertura dos chamados (a base do S3), reusado pela tendência mensal. */
@@ -27,7 +35,12 @@ export function calcularS3(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS3 
     const por = PRIORIDADES.map((p) => {
       const n = doMes.filter((x) => x.c.prioridade === p).length
       const pct = pctOuNulo(n, doMes.length)
-      return { prioridade: p, n, pct: pct === null ? null : r2(pct) }
+      return {
+        prioridade: p,
+        n,
+        pct: pct === null ? null : r2(pct),
+        ...pctPequeno(n, doMes.length, 'pct'),
+      }
     })
     const p1p2 = doMes.filter((x) => x.c.prioridade === 'P1' || x.c.prioridade === 'P2').length
     return {
@@ -36,6 +49,7 @@ export function calcularS3(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS3 
       total: doMes.length,
       porPrioridade: por,
       p1p2Pct: publicavel(doMes.length) ? r2((p1p2 / doMes.length) * 100) : null,
+      ...pctPequeno(p1p2, doMes.length, 'p1p2Pct'),
       ajustesManuais: doMes.filter((x) => x.c.prioridade_ajustada_manualmente).length,
     }
   })

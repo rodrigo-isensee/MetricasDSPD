@@ -922,6 +922,99 @@
                       "type": "null"
                     }
                   ]
+                },
+                "clienteAmostraPequena": {
+                  "type": "object",
+                  "properties": {
+                    "n": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 19
+                    },
+                    "valor": {
+                      "type": "object",
+                      "properties": {
+                        "p50": {
+                          "type": "number"
+                        },
+                        "p85": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "p50",
+                        "p85"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "n",
+                    "valor"
+                  ],
+                  "additionalProperties": false
+                },
+                "equipeAmostraPequena": {
+                  "type": "object",
+                  "properties": {
+                    "n": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 19
+                    },
+                    "valor": {
+                      "type": "object",
+                      "properties": {
+                        "p50": {
+                          "type": "number"
+                        },
+                        "p85": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "p50",
+                        "p85"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "n",
+                    "valor"
+                  ],
+                  "additionalProperties": false
+                },
+                "cicloAmostraPequena": {
+                  "type": "object",
+                  "properties": {
+                    "n": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 19
+                    },
+                    "valor": {
+                      "type": "object",
+                      "properties": {
+                        "p50": {
+                          "type": "number"
+                        },
+                        "p85": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "p50",
+                        "p85"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "n",
+                    "valor"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [

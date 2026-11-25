@@ -8,6 +8,7 @@ import {
   criterios,
   janelaPercentis,
   noIntervalo,
+  pctPequeno,
   periodoDe,
   prioridadesAlvo,
   r2,
@@ -57,7 +58,13 @@ export function calcularS4(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS4 
               return { p50: r2(p.p50), p85: r2(p.p85), p95: r2(p.p95) }
             })
           }
-          return { nivel, n: dele.length, pct: pct === null ? null : r2(pct), tempoEtapa }
+          return {
+            nivel,
+            n: dele.length,
+            pct: pct === null ? null : r2(pct),
+            ...pctPequeno(dele.length, daPrioridade.length, 'pct'),
+            tempoEtapa,
+          }
         }),
       }
     }),

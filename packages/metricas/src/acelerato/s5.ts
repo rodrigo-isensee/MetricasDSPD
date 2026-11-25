@@ -4,7 +4,15 @@ import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import { pctOuNulo } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
-import { baseAmostral, criterios, noIntervalo as noP, periodoDe, r2, selecionarAC } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  noIntervalo as noP,
+  pctPequeno,
+  periodoDe,
+  r2,
+  selecionarAC,
+} from './comum'
 import type { ContextoAC } from './indice'
 import { ordenarNeutro } from '../core/ordenar'
 import { motivoEscalacaoDe, separarPorFluxoProc } from './motivos'
@@ -37,7 +45,7 @@ export function calcularS5(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS5 
     motivos: ordenarNeutro(
       MOTIVOS_ESCALACAO_PUBLICADOS.map((motivo) => {
         const n = xs.filter((x) => motivoDe(x) === motivo).length
-        return { motivo, n, pct: p(n, xs.length) }
+        return { motivo, n, pct: p(n, xs.length), ...pctPequeno(n, xs.length, 'pct') }
       }),
       (x) => [-x.n, MOTIVOS_ESCALACAO_PUBLICADOS.indexOf(x.motivo)],
     ),
@@ -54,7 +62,7 @@ export function calcularS5(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS5 
         n: doMes.length,
         motivos: MOTIVOS_ESCALACAO_PUBLICADOS.map((motivo) => {
           const n = doMes.filter((x) => motivoDe(x) === motivo).length
-          return { motivo, n, pct: p(n, doMes.length) }
+          return { motivo, n, pct: p(n, doMes.length), ...pctPequeno(n, doMes.length, 'pct') }
         }),
       }
     }),

@@ -4,7 +4,7 @@ import type { OrigemDemandaCampo49 } from '@metricas-dspd/contratos'
 import { baseAmostral, criterios, dentro, ehDemanda, periodoDe, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 import { ordenarNeutro } from '../core/ordenar'
-import { publicavel } from '../core/estatistica'
+import { amostraPequena, publicavel } from '../core/estatistica'
 
 interface Linha {
   nome: string
@@ -21,9 +21,21 @@ function agrupar(
   const itens = todos.filter((i) => chave(i.m) !== '')
   const semCampo = todos.length - itens.length
   // Menos de 20 demandas entregues com o campo: não publica ranking (briefing 7.2), só a contagem do que faltou.
-  if (!publicavel(itens.filter((i) => i.entregue).length)) {
-    return { itens: [], semCampo }
+  const nEntregues = itens.filter((i) => i.entregue).length
+  // De 1 a 19 o ranking sai no irmão `itensAmostraPequena`, com `n` (ADR 0039, L3a); `itens` segue vazio.
+  if (!publicavel(nEntregues)) {
+    return amostraPequena(nEntregues)
+      ? { itens: [], semCampo, itensAmostraPequena: { n: nEntregues, valor: montar(itens, chave) } }
+      : { itens: [], semCampo }
   }
+  return { itens: montar(itens, chave), semCampo }
+}
+
+/** Uma linha por origem, ordenada (entregues, criados, nome); o campo tem 6 opções: todas cabem (sem "Demais"). */
+function montar(
+  itens: readonly { m: MarcosCard; entregue: boolean; criado: boolean }[],
+  chave: (m: MarcosCard) => string,
+): Linha[] {
   const mapa = new Map<string, (typeof itens)[number][]>()
   for (const i of itens) {
     const k = chave(i.m)
@@ -44,8 +56,7 @@ function agrupar(
     [...mapa].map(([nome, xs]) => linha(nome, xs)),
     (l) => [-l.entregues, -l.criados, l.nome],
   )
-  // O campo tem 6 opções: todas cabem no ranking (sem "Demais").
-  return { itens: todas, semCampo }
+  return todas
 }
 
 /** Rótulo do domínio por opção do campo 49 (E2.398). */

@@ -1,7 +1,13 @@
 import type { ResultadoE1 } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaLocal, horasUteisEntre, isoDeDia, trimestreDeDia } from '../core/calendario'
-import { medianaDe, percentisDe, estatistica, publicavel } from '../core/estatistica'
+import {
+  amostraPequena,
+  medianaDe,
+  percentisDe,
+  estatistica,
+  publicavel,
+} from '../core/estatistica'
 import { janelaDeslocada } from '../core/janela'
 import { ordenarNeutro } from '../core/ordenar'
 import { amostraBM } from './amostra'
@@ -52,6 +58,17 @@ export function calcularE1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE1 {
       : null
     const antMed = publicavel(antVals.length) ? medianaDe(am(antVals)) : null
     const ok = atualMed !== null && antMed !== null && antMed !== 0
+    // De 1 a 19 projetos numa das janelas: irmãos `...AmostraPequena` com `n` (ADR 0039, decisão 11a); os campos velhos seguem null.
+    // Só é chamada sob `amostraPequena` (n >= PISO_AMOSTRA = 1), então `vs` nunca é vazio.
+    const medDe = (vs: readonly number[]) => medianaDe(am(vs))
+    const atualPeq = amostraPequena(naJanela.length)
+    const antPeq = amostraPequena(antVals.length)
+    const atualV = atualMed ?? (atualPeq ? medDe(naJanela.map((i) => i.total)) : null)
+    const antV = antMed ?? (antPeq ? medDe(antVals) : null)
+    const varPeq =
+      (atualPeq || antPeq) && atualV !== null && antV !== null && antV !== 0
+        ? r2(((atualV - antV) / antV) * 100)
+        : null
     return {
       chave: seg.chave,
       rotulo: seg.rotulo,
@@ -82,6 +99,20 @@ export function calcularE1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE1 {
         atual: atualMed === null ? null : r2(atualMed),
         anterior: antMed === null ? null : r2(antMed),
         variacaoPct: ok ? r2(((atualMed - antMed) / antMed) * 100) : null,
+        ...(atualPeq && atualV !== null
+          ? { atualAmostraPequena: { n: naJanela.length, valor: r2(atualV) } }
+          : {}),
+        ...(antPeq && antV !== null
+          ? { anteriorAmostraPequena: { n: antVals.length, valor: r2(antV) } }
+          : {}),
+        ...(varPeq !== null
+          ? {
+              variacaoPctAmostraPequena: {
+                n: Math.min(naJanela.length, antVals.length),
+                valor: varPeq,
+              },
+            }
+          : {}),
       },
     }
   })

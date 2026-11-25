@@ -1,7 +1,7 @@
 import type { ResultadoO16, FiltrosFluxo } from '@metricas-dspd/contratos'
 import { SEVERIDADES } from '@metricas-dspd/contratos'
 import { diaDeIso, fimDoExpediente, horasUteisEntre, isoDeDia } from '../core/calendario'
-import { publicavel } from '../core/estatistica'
+import { amostraPequena, publicavel } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
 import { ordenarNeutro } from '../core/ordenar'
 import { ehBugCard } from './apoio'
@@ -34,6 +34,10 @@ export function calcularO16(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO16 {
       correcao: bugs.filter((m) => dentro(ctx, m.entrega, j)).length,
       estoqueFim: bugs.filter((m) => aberto(m, t)).length,
       densidade: publicavel(nEntregas) ? r2(comOrigem / nEntregas) : null,
+      // De 1 a 19 entregas no mês a densidade sai no irmão, com `n` (ADR 0039, L3a); `densidade` segue null.
+      ...(amostraPequena(nEntregas)
+        ? { densidadeAmostraPequena: { n: nEntregas, valor: r2(comOrigem / nEntregas) } }
+        : {}),
     }
   })
 

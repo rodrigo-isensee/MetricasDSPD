@@ -1,7 +1,7 @@
 import type { ResultadoT3 } from '@metricas-dspd/contratos'
 import { FATIAS_T3, type FatiaT3, type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { publicavel } from '../core/estatistica'
+import { amostraPequena, publicavel } from '../core/estatistica'
 import { baseAmostral, criterios, dentro, du, ehDemanda, periodoDe, r2, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 
@@ -59,11 +59,24 @@ export function calcularT3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT3 {
       const horas = dele.reduce((s, m) => s + (m.cicloHU as number), 0)
       const pct = (q: number, total: number) =>
         fatiaOk && total > 0 ? r2((q / total) * 100) : null
+      // De 1 a 19 entregas na fatia: o irmão `pctAmostraPequena` com `n` (ADR 0039, decisão 11a); `pct` segue null.
+      const pequena = (q: number, total: number) =>
+        amostraPequena(dele.length) && total > 0
+          ? { pctAmostraPequena: { n: dele.length, valor: r2((q / total) * 100) } }
+          : {}
       return {
         natureza,
         abaixoDe20: !publicavel(dele.length),
-        itens: { quantidade: r2(dele.length), pct: pct(dele.length, totalItens) },
-        tempo: { quantidade: r2(du(ctx, horas)), pct: pct(du(ctx, horas), du(ctx, totalHoras)) },
+        itens: {
+          quantidade: r2(dele.length),
+          pct: pct(dele.length, totalItens),
+          ...pequena(dele.length, totalItens),
+        },
+        tempo: {
+          quantidade: r2(du(ctx, horas)),
+          pct: pct(du(ctx, horas), du(ctx, totalHoras)),
+          ...pequena(du(ctx, horas), du(ctx, totalHoras)),
+        },
       }
     }),
   }

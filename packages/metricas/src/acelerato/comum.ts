@@ -9,7 +9,7 @@ import {
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import { criteriosDe } from '../core/criterios'
-import { arredondar } from '../core/estatistica'
+import { arredondar, taxa } from '../core/estatistica'
 import { JANELA_POR_GRANULARIDADE, janelaMovel } from '../core/janela'
 import { resolverPeriodo } from '../core/series'
 import type { ChamadoCalc, ContextoAC } from './indice'
@@ -84,6 +84,22 @@ export const criterios = (id: MetricaId, serie: Intervalo, janela: Intervalo, ct
   criteriosDe(id, serie, janela, ctx.criterios)
 
 export const r2 = (v: number): number => arredondar(v)
+
+/**
+ * Irmão `<campo>AmostraPequena` de um percentual k de n (ADR 0039, L3c): de 1 a 19 itens, `{ n, valor }` com o percentual da
+ * biblioteca (`taxa`); com 0 ou 20 ou mais, vazio (o campo velho segue como está). Para espalhar no objeto: `...pctPequeno(k, n, 'pct')`.
+ */
+export function pctPequeno<K extends string>(
+  k: number,
+  n: number,
+  chave: K,
+): Partial<Record<`${K}AmostraPequena`, { n: number; valor: number }>> {
+  const t = taxa(k, n)
+  if (t.status !== 'insuficiente' || t.pct === undefined) return {}
+  return { [`${chave}AmostraPequena`]: { n, valor: r2(t.pct) } } as Partial<
+    Record<`${K}AmostraPequena`, { n: number; valor: number }>
+  >
+}
 
 export function prioridadesAlvo(f: FiltrosSustentacao): readonly Prioridade[] {
   return f.prioridade.length === 0

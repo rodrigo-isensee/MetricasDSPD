@@ -2,7 +2,7 @@ import type { ResultadoO15 } from '@metricas-dspd/contratos'
 import { FASES_DETECCAO } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
-import { publicavel, taxa } from '../core/estatistica'
+import { amostraPequena, publicavel, taxa } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
 import { baseAmostral, criterios, periodoDe, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
@@ -48,11 +48,16 @@ export function calcularO15(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO15 {
   return {
     base: baseAmostral(bugs.length, 'bugs registrados', periodo),
     criterios: criterios('O15', periodo, periodo, ctx),
-    fases: FASES_DETECCAO.map((fase) => ({
-      fase,
-      grupo: GRUPO[fase],
-      contagem: contagemDaFase(bugs.filter((m) => m.card.fase_deteccao === fase).length),
-    })),
+    fases: FASES_DETECCAO.map((fase) => {
+      const n = bugs.filter((m) => m.card.fase_deteccao === fase).length
+      return {
+        fase,
+        grupo: GRUPO[fase],
+        contagem: contagemDaFase(n),
+        // De 1 a 19 bugs na fase a contagem sai no irmão, com `n` (ADR 0039, L3a; P-K592-2 = c); `contagem` segue null.
+        ...(amostraPequena(n) ? { contagemAmostraPequena: { n, valor: n } } : {}),
+      }
+    }),
     bugsSemFase: doPeriodo.length - bugs.length,
     contencao: cont(bugs),
     escape: esc(bugs),

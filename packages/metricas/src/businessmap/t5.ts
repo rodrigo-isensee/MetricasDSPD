@@ -2,7 +2,7 @@ import type { ResultadoT5 } from '@metricas-dspd/contratos'
 import { ORIGENS_DEMANDA, type Intervalo, type OrigemDemanda } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
-import { estatistica, publicavel } from '../core/estatistica'
+import { amostraPequena, estatistica, publicavel } from '../core/estatistica'
 import { somarMeses, isoDeDia } from '../core/calendario'
 import { slug } from '../slug'
 import { baseAmostral, criterios, ehDemanda, periodoDe, r2, selecionar } from './comum'
@@ -77,11 +77,28 @@ export function calcularT5(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT5 {
       ? r2((doAnt.filter((m) => m.card.origem_demanda !== null).length / doAnt.length) * 100)
       : null
     const ok = anteriorPct !== null && anteriorPct !== 0
+    // De 1 a 19 itens no semestre anterior: irmãos `...AmostraPequena` com `n` (ADR 0039, decisão 11a); os campos velhos seguem null.
+    const aPeq = amostraPequena(doAnt.length)
+      ? r2((doAnt.filter((m) => m.card.origem_demanda !== null).length / doAnt.length) * 100)
+      : null
     return {
       sistema: g.nome,
       atualPct,
       anteriorPct,
       variacaoPct: ok ? r2(((atualPct - anteriorPct) / anteriorPct) * 100) : null,
+      ...(aPeq === null
+        ? {}
+        : {
+            anteriorPctAmostraPequena: { n: doAnt.length, valor: aPeq },
+            ...(aPeq !== 0
+              ? {
+                  variacaoPctAmostraPequena: {
+                    n: doAnt.length,
+                    valor: r2(((atualPct - aPeq) / aPeq) * 100),
+                  },
+                }
+              : {}),
+          }),
     }
   })
   return {

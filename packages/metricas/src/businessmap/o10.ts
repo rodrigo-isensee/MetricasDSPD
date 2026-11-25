@@ -2,7 +2,7 @@ import type { ResultadoO10 } from '@metricas-dspd/contratos'
 import { TIPOS_CARD, type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, fimDoExpediente, isoDeDia } from '../core/calendario'
-import { percentisDe, estatistica, publicavel } from '../core/estatistica'
+import { percentisDe, estatistica, publicavel, amostraPequena } from '../core/estatistica'
 import { FAIXAS, histogramaEmpilhado } from '../core/histograma'
 import { mesesEntre } from '../core/series'
 import { baseAmostral, criterios, periodoDe, r2, selecionar } from './comum'
@@ -57,16 +57,30 @@ export function calcularO10(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO10 {
       serie: meses.map((b) => {
         const xs = idadesNaoIniciados(ctx, dele, Math.min(b.fimDia, ref))
         const ok = publicavel(xs.length)
-        const p = ok
-          ? percentisDe(
-              amostraBM(
-                'story',
-                xs.map((x) => x.idade),
-                periodo,
-              ),
-            )
-          : null
-        return { mes: b.chave, n: xs.length, p50: p ? r2(p.p50) : null, p85: p ? r2(p.p85) : null }
+        // De 1 a 19 itens o P50 e o P85 saem nos irmãos, com `n` (ADR 0039, L3a); os campos velhos seguem null.
+        const pequena = amostraPequena(xs.length)
+        const p =
+          ok || pequena
+            ? percentisDe(
+                amostraBM(
+                  'story',
+                  xs.map((x) => x.idade),
+                  periodo,
+                ),
+              )
+            : null
+        return {
+          mes: b.chave,
+          n: xs.length,
+          p50: p && ok ? r2(p.p50) : null,
+          p85: p && ok ? r2(p.p85) : null,
+          ...(p && pequena
+            ? {
+                p50AmostraPequena: { n: xs.length, valor: r2(p.p50) },
+                p85AmostraPequena: { n: xs.length, valor: r2(p.p85) },
+              }
+            : {}),
+        }
       }),
     }
   })
