@@ -1,17 +1,24 @@
+import * as contratos from '@metricas-dspd/contratos'
 import {
   MOTIVO_ALVOS_NAO_CARREGADOS,
   MOTIVO_CALCULO_NAO_DEFINIDO,
   MOTIVO_ESCALA_NAO_PROJETADA,
   MOTIVO_FLUXOS_PROC_NAO_CARREGADOS,
   MOTIVO_FONTE_REAL_NAO_DEFINIDA,
+  MOTIVO_O12_RESPONSABILIDADE_SEM_DADO_REAL,
   MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL,
+  MOTIVO_O22_AGUARDANDO_CARGA,
   MOTIVO_O26_HISTORICO_RESPONSAVEIS,
   MOTIVO_O27_AGUARDANDO_CARGA,
   MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL,
   MOTIVO_S11_CONVERSAO_SEM_DADO_REAL,
 } from '@metricas-dspd/contratos'
-import * as contratos from '@metricas-dspd/contratos'
-import { FRASE_SEM_DADO_GENERICA, fraseDoMotivo } from './fraseDoMotivo'
+import {
+  FRASE_SEM_DADO_GENERICA,
+  MOTIVOS_COM_FRASE,
+  dataEmDiaMesAno,
+  fraseDoMotivo,
+} from './fraseDoMotivo'
 
 // Texto literal de cada frase (nunca a própria função como oráculo): trocar a frase de uma entrada por outra quebra o teste.
 const FRASES_LITERAIS: ReadonlyArray<readonly [string, string, string]> = [
@@ -51,6 +58,16 @@ const FRASES_LITERAIS: ReadonlyArray<readonly [string, string, string]> = [
     'Aguardando a carga do campo Causa Raiz dos bugs do BusinessMap.',
   ],
   [
+    'O12_RESPONSABILIDADE',
+    MOTIVO_O12_RESPONSABILIDADE_SEM_DADO_REAL,
+    'Ainda não há cards vencidos com o campo "Responsabilidade do Atraso" preenchido. Esta parte começa a ser contada em 16/11/2026.',
+  ],
+  [
+    'O22_AGUARDANDO_CARGA',
+    MOTIVO_O22_AGUARDANDO_CARGA,
+    'O histórico de quando cada card foi mexido pela primeira vez ainda não foi carregado. Esta parte aparece assim que ele chegar.',
+  ],
+  [
     'O17_CAUSA_RAIZ',
     MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL,
     'A causa raiz do incidente é registrada em texto livre no Acelerato e por isso não é contada.',
@@ -66,6 +83,26 @@ const FRASES_LITERAIS: ReadonlyArray<readonly [string, string, string]> = [
     'Aguardando o vínculo do chamado com o Registro de Problema.',
   ],
 ]
+
+// Exports MOTIVO_ string do contrato que NÃO são motivo de "sem dado real" (categorias de bloqueio/escalação e um export
+// obsoleto sem uso). MOTIVO_ORIGEM_MOCK também sai pelo filtro de tipo (typeof valor === 'string'), pois é um objeto
+// (mapa por métrica), não um motivo. Qualquer outro MOTIVO_ novo no contrato sem frase faz o teste abaixo falhar.
+const FORA_DO_MAPA = new Set(['MOTIVO_NAO_CLASSIFICADO', 'MOTIVO_OUTRO', 'MOTIVO_AGUARDANDO_CAMPO'])
+
+describe('cobertura do contrato (K-628)', () => {
+  const motivosDoContrato: Array<[string, string]> = []
+  for (const [nome, valor] of Object.entries(contratos)) {
+    if (nome.startsWith('MOTIVO_') && typeof valor === 'string' && !FORA_DO_MAPA.has(nome)) {
+      motivosDoContrato.push([nome, valor])
+    }
+  }
+  it('o contrato exporta motivos (a leitura do pacote não veio vazia)', () => {
+    expect(motivosDoContrato.length).toBeGreaterThanOrEqual(12)
+  })
+  it.each(motivosDoContrato)('%s tem frase própria no mapa', (_nome, motivo) => {
+    expect(MOTIVOS_COM_FRASE.has(motivo)).toBe(true)
+  })
+})
 
 describe('fraseDoMotivo (K-515)', () => {
   it.each(FRASES_LITERAIS)('%s mostra o texto literal esperado', (_nome, motivo, frase) => {
@@ -84,7 +121,7 @@ describe('fraseDoMotivo (K-515)', () => {
   })
   it('o motivo O22 aguardando a carga tem a frase própria', () => {
     expect(fraseDoMotivo(contratos.MOTIVO_O22_AGUARDANDO_CARGA)).toBe(
-      'Aguardando a carga do histórico do primeiro toque dos cards.',
+      'O histórico de quando cada card foi mexido pela primeira vez ainda não foi carregado. Esta parte aparece assim que ele chegar.',
     )
   })
   it('todo MOTIVO_ de "sem dado" exportado do contrato tem frase própria', () => {
@@ -105,5 +142,15 @@ describe('fraseDoMotivo (K-515)', () => {
     for (const [nome, v] of motivos) {
       expect(fraseDoMotivo(v), nome).not.toBe(FRASE_SEM_DADO_GENERICA)
     }
+  })
+})
+
+describe('dataEmDiaMesAno (O12)', () => {
+  it.each([
+    ['2026-11-16', '16/11/2026'],
+    ['2026-11-16T00:00:00.000Z', '16/11/2026'],
+    ['16/11/2026', '16/11/2026'],
+  ])('%s vira %s', (entrada, saida) => {
+    expect(dataEmDiaMesAno(entrada)).toBe(saida)
   })
 })
