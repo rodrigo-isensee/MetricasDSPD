@@ -1761,6 +1761,10 @@ ALTER TABLE dspd_bm.ref_apontamento_termo ADD CONSTRAINT ck_ref_apontamento_term
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0050_bm_ref_apontamento_termo_forma', now());
 
+ALTER TABLE dspd_bm.ref_workflow ADD COLUMN motivo text NULL CHECK (motivo IN ('processo','correcao'));
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0051_bm_ref_workflow_motivo', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;

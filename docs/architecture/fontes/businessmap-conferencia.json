@@ -28,6 +28,9 @@
   ],
   "excecoes_compromisso": [],
   "excecoes_entrega": [],
+  "excecoes_nivel_workflow": [
+    { "quadro_id": "79", "workflow_id": "333", "nivel": "feature", "base": "decisão 10 do dono, pedido 098, 2026-11-12; P-098-S1 = 52a, pedido 113, 2026-11-25" }
+  ],
   "colunas_descartado": [
     { "workflow_id": "105", "coluna_id": "1307" },
     { "workflow_id": "177", "coluna_id": "1358" },

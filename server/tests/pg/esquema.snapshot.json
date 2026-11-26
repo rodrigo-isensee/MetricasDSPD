@@ -608,6 +608,7 @@
  "dspd_bm.ref_workflow.tipo_api smallint NOT NULL",
  "dspd_bm.ref_workflow.nivel text NOT NULL",
  "dspd_bm.ref_workflow.habilitado boolean NULL",
+ "dspd_bm.ref_workflow.motivo text NULL",
  "dspd_bm.stg_apontamento.stg_sk bigint NOT NULL",
  "dspd_bm.stg_apontamento.logged_time_id text NOT NULL",
  "dspd_bm.stg_apontamento.card_id text NOT NULL",

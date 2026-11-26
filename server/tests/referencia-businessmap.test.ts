@@ -116,7 +116,7 @@ describe('F2: leitura da referência (só GET) e regras por folha', () => {
   it('H-1: o nível sai do workflow; o mesmo quadro tem feature (type 1) e story (type 0); 35 é projeto; type 2 e type desconhecido ficam fora', async () => {
     expect([nivelDoWorkflow('25', 1), nivelDoWorkflow('25', 0), nivelDoWorkflow('35', 0), nivelDoWorkflow('25', 2)]).toEqual(['feature', 'story', 'projeto', 'nenhum']);
     const { lida } = await ler();
-    const w = linhasWorkflow('25', lida.workflows.get(25));
+    const w = linhasWorkflow('25', lida.workflows.get(25), conf);
     expect(w.ignorados).toBe(1);
     expect(w.linhas.map((l) => [l.workflow_id, l.tipo_api, l.nivel])).toEqual([['191', 1, 'feature'], ['192', 0, 'story'], ['193', 2, 'nenhum']]);
   });
@@ -290,11 +290,27 @@ describe('F2: carga com vigência (U-1) e folha sem conferência', () => {
     expect(p.operacoes.some((o) => o.esp.tabela === 'ref_quadro')).toBe(false);
   });
 
+  it('E18.409: renomear tipo de card (so rotulo, tabela sem motivo) abre vigencia nova com motivo nulo e sem marca de calculo', async () => {
+    const { lida } = await ler();
+    const vig = comoVigentes(planejar(lida, vazio, conf, opts));
+    const { lida: depois } = await ler((c) => {
+      c['/cardTypes'] = { data: TIPOS.map((t) => (t.type_id === 5 ? { ...t, name: 'Tipo Renomeado' } : t)) };
+    });
+    const p = planejar(depois, vig, conf, { hoje: '2026-11-09', inicioCarga: INICIO });
+    expect(p.mudancas).toEqual([{ tabela: 'ref_tipo_card', chave: '5', classe: 'rotulo' }]);
+    expect(p.metricasMarcadas).toEqual([]);
+    expect(p.pendentes).toEqual([]);
+    const op = p.operacoes.find((o) => o.esp.tabela === 'ref_tipo_card')!;
+    expect(op.motivo).toBeNull();
+    expect(op.fechar).toBeDefined();
+    expect(op.linha.nome).toBe('Tipo Renomeado');
+  });
+
   it('E2.389: is_enabled do workflow vira habilitado (0/1/booleano; ausente ou estranho = nulo); mudança abre vigência nova sem marca de cálculo', async () => {
     const { lida } = await ler((c) => {
       c['/boards/25/workflows'] = { data: [{ workflow_id: 191, name: 'Iniciativas', type: 1, is_enabled: 1 }, { workflow_id: 192, name: 'Time A', type: 0, is_enabled: 0 }, { workflow_id: 193, name: 'Linha', type: 2, is_enabled: true }, { workflow_id: 195, name: 'Sem campo', type: 0 }, { workflow_id: 196, name: 'Estranho', type: 0, is_enabled: 'sim' }] };
     });
-    expect(linhasWorkflow('25', lida.workflows.get(25)).linhas.map((l) => [l.workflow_id, l.habilitado])).toEqual([['191', true], ['192', false], ['193', true], ['195', null], ['196', null]]);
+    expect(linhasWorkflow('25', lida.workflows.get(25), conf).linhas.map((l) => [l.workflow_id, l.habilitado])).toEqual([['191', true], ['192', false], ['193', true], ['195', null], ['196', null]]);
     const vig = comoVigentes(planejar(lida, vazio, conf, { hoje: HOJE, inicioCarga: HOJE }));
     const { lida: depois } = await ler((c) => {
       c['/boards/25/workflows'] = { data: [{ workflow_id: 191, name: 'Iniciativas', type: 1, is_enabled: 0 }, { workflow_id: 192, name: 'Time A', type: 0, is_enabled: 0 }, { workflow_id: 193, name: 'Linha', type: 2, is_enabled: true }, { workflow_id: 195, name: 'Sem campo', type: 0 }, { workflow_id: 196, name: 'Estranho', type: 0, is_enabled: 'sim' }] };
@@ -342,7 +358,7 @@ describe('F2: carga com vigência (U-1) e folha sem conferência', () => {
 
 describe('F2: forma inesperada da resposta e lista da F1 com a exceção de trabalho', () => {
   it('workflows, tipos e colunas fora do formato: o que não tem id ou tipo conhecido sai e é contado; nada é inferido', () => {
-    const w = linhasWorkflow('25', { data: ['x', { workflow_id: 0, type: 0 }, { workflow_id: 5, type: '0' }, { workflow_id: 6, type: -1 }, { workflow_id: 8, type: 0 }] });
+    const w = linhasWorkflow('25', { data: ['x', { workflow_id: 0, type: 0 }, { workflow_id: 5, type: '0' }, { workflow_id: 6, type: -1 }, { workflow_id: 8, type: 0 }] }, conf);
     expect(w.ignorados).toBe(4);
     expect(w.linhas).toEqual([{ quadro_id: '25', workflow_id: '8', nome: 'Workflow 8', tipo_api: 0, nivel: 'story', habilitado: null }]);
     expect(linhasTipoCard({ data: ['x', { type_id: 9 }, { name: 'Sem id' }] }, conf)).toEqual([{ tipo_id: '9', nome: 'Tipo 9', eh_item: true, categoria: 'produto' }]);
@@ -376,7 +392,8 @@ describe('F2: forma inesperada da resposta e lista da F1 com a exceção de trab
     });
     const p = planejar(depois, comoVigentes(base), conf, opts);
     expect(p.mudancas).toEqual([{ tabela: 'ref_workflow', chave: '25|191', classe: 'rotulo' }]);
-    expect(p.operacoes.map((o) => o.motivo)).toEqual([null]);
+    // T-B2.5: com comMotivo, o rótulo de workflow grava motivo correcao (como em ref_coluna); sem marca
+    expect(p.operacoes.map((o) => o.motivo)).toEqual(['correcao']);
     expect(p.metricasMarcadas).toEqual([]);
   });
 
@@ -486,5 +503,113 @@ describe('F2 volta 1: chaves ausentes, folhas sem papel e campo de pessoa', () =
     }
     expect(msg).not.toBe('');
     expect(msg).not.toMatch(/MARCA-|@x\.test/);
+  });
+});
+
+describe('K-274 B2 (ADR 0032, plano 098 §3.3): exceção de nível do workflow 333', () => {
+  const confSem = { ...conf, excecoes_nivel_workflow: [] };
+  const chave = 'ref_workflow:79|333';
+  const arquivo = (extra: Record<string, unknown>): string => JSON.stringify({ ...JSON.parse(JSON.stringify(conf)), ...extra });
+  const excecao = { quadro_id: '79', workflow_id: '333', nivel: 'feature', base: 'decisão do dono' };
+  const lida333 = (tipo: number, outro = 0): ReferenciaLida => ({
+    quadros: [79], estruturas: new Map(), tipos: { data: [] },
+    workflows: new Map<number, unknown>([[79, { data: [{ workflow_id: 333, name: 'Frente', type: tipo }, { workflow_id: 334, name: 'Outro', type: outro }] }]]),
+  });
+  /** Vigentes como a carga os deixaria sem a exceção (333 story), com uma coluna para a carga não ser a inicial; depois troca o 333 pelo que o caso pede. */
+  const vigentesCom = (dele: { nivel: string; tipo_api: number; motivo: string | null }): Vigentes => {
+    const v = comoVigentes(planejar(lida333(0), vazio, confSem, opts));
+    v.ref_coluna = [{ quadro_id: '79', coluna_id: '1', vigente_de: INICIO, vigente_ate: null }];
+    v.ref_workflow = v.ref_workflow.map((l) => (l.workflow_id === '333' ? { ...l, ...dele } : l));
+    return v;
+  };
+  const linha333 = (cs: Chamada[]): Chamada | undefined => escritas(cs).find((c) => c.texto.includes('.ref_workflow (') && c.valores.includes('333'));
+
+  it('T-B2.1: arquivo com exceção duplicada, nível fora do enum ou campo extra é recusado só com o caminho do campo; sem o campo vale []', () => {
+    expect(analisarConferencia(arquivo({ excecoes_nivel_workflow: [excecao] })).excecoes_nivel_workflow).toHaveLength(1);
+    const semCampo = JSON.parse(JSON.stringify(conf)) as Record<string, unknown>;
+    delete semCampo.excecoes_nivel_workflow;
+    expect(analisarConferencia(JSON.stringify(semCampo)).excecoes_nivel_workflow).toEqual([]);
+    for (const ruim of [[excecao, excecao], [{ ...excecao, nivel: 'story' }], [{ ...excecao, nivel: 'qualquer' }], [{ ...excecao, extra: 1 }]]) {
+      let msg = '';
+      try { analisarConferencia(arquivo({ excecoes_nivel_workflow: ruim })); } catch (e) { msg = e instanceof Error ? e.message : String(e); }
+      expect(msg).toContain('excecoes_nivel_workflow');
+      expect(msg).not.toContain('decisão do dono');
+    }
+  });
+
+  it('T-B2.1: linhasWorkflow com a exceção só troca story; tipo_api é sempre o da API; outro workflow não é tocado', () => {
+    const nivel = (t: number) => linhasWorkflow('79', lida333(t).workflows.get(79), conf).linhas.map((l) => [l.workflow_id, l.tipo_api, l.nivel]);
+    expect(nivel(0)).toEqual([['333', 0, 'feature'], ['334', 0, 'story']]);
+    expect(nivel(1)).toEqual([['333', 1, 'feature'], ['334', 0, 'story']]);
+    expect(nivel(2)).toEqual([['333', 2, 'nenhum'], ['334', 0, 'story']]);
+    expect(linhasWorkflow('79', lida333(0).workflows.get(79), confSem).linhas[0]!.nivel).toBe('story');
+    // a exceção é do par (quadro, workflow): o mesmo id 333 em outro quadro continua story (A2 do review)
+    expect(linhasWorkflow('25', lida333(0).workflows.get(79), conf).linhas[0]).toMatchObject({ workflow_id: '333', nivel: 'story' });
+  });
+
+  it('T-B2.2 (2), (3) e (5): sem motivo recusa e não grava nada; com correcao grava feature sem marca; a segunda carga não muda nada', async () => {
+    const v = vigentesCom({ nivel: 'story', tipo_api: 0, motivo: null });
+    const semMotivo = dubleCom(v);
+    await expect(sincronizarReferencia(semMotivo.pool, lida333(0), conf, opts, S)).rejects.toMatchObject({ name: 'ErroReferencia', tipo: 'motivo', pendentes: [chave] });
+    expect(escritas(semMotivo.chamadas)).toEqual([]);
+
+    const db = dubleCom(v);
+    const r = await sincronizarReferencia(db.pool, lida333(0), conf, { ...opts, motivo: new Map([['ref_workflow 79|333', 'correcao' as const]]) }, S);
+    expect(r.marca).toBe(false);
+    expect(linha333(db.chamadas)!.valores).toEqual(expect.arrayContaining(['feature', 'correcao']));
+    expect(escritas(db.chamadas).some((c) => c.texto.includes('ref_versao_criterio'))).toBe(false);
+
+    const depois = comoVigentes(planejar(lida333(0), v, conf, { ...opts, motivo: 'correcao' }));
+    const p2 = planejar(lida333(0), { ...v, ref_workflow: v.ref_workflow.map((x) => depois.ref_workflow.find((n) => n.workflow_id === x.workflow_id) ?? x) }, conf, opts);
+    expect([p2.operacoes, p2.pendentes, p2.metricasMarcadas]).toEqual([[], [], []]);
+  });
+
+  it('T-B2.2 (4): com processo grava feature com motivo processo e a marca em METRICAS_DO_FLUXO', () => {
+    const p = planejar(lida333(0), vigentesCom({ nivel: 'story', tipo_api: 0, motivo: null }), conf, { ...opts, motivo: 'processo' });
+    expect(p.operacoes.map((o) => [o.linha.nivel, o.motivo])).toEqual([['feature', 'processo']]);
+    expect(p.metricasMarcadas).toHaveLength(12);
+  });
+
+  describe('T-B2.4: par sob exceção, falha fechada', () => {
+    const parte = { nivel: 'feature', tipo_api: 0, motivo: 'correcao' };
+    const caso = (nome: string, tipo: number, c: typeof conf, nivelEsperado: string) =>
+      it(nome, () => {
+        const v = vigentesCom(parte);
+        const sem = planejar(lida333(tipo), v, c, opts);
+        expect(sem.pendentes.map((m) => `${m.tabela}:${m.chave}`)).toEqual([chave]);
+        const cor = planejar(lida333(tipo), v, c, { ...opts, motivo: 'correcao' });
+        expect(cor.operacoes.map((o) => [o.linha.tipo_api, o.linha.nivel, o.motivo])).toEqual([[tipo, nivelEsperado, 'correcao']]);
+        expect(cor.metricasMarcadas).toEqual([]);
+        const pro = planejar(lida333(tipo), v, c, { ...opts, motivo: 'processo' });
+        expect(pro.metricasMarcadas).toHaveLength(12);
+        const novas = comoVigentes(cor).ref_workflow;
+        const de = planejar(lida333(tipo), { ...v, ref_workflow: v.ref_workflow.map((x) => novas.find((n) => n.workflow_id === x.workflow_id) ?? x) }, c, opts);
+        expect([de.operacoes, de.pendentes]).toEqual([[], []]);
+      });
+    caso('(b) reversão: entrada no arquivo e API type 1', 1, conf, 'feature');
+    caso('(c) retirada: entrada fora do arquivo e API type 0 grava story com o motivo dado', 0, confSem, 'story');
+    caso('(d) entrada no arquivo e API type 2 grava nenhum', 2, conf, 'nenhum');
+
+    it('(a) outro workflow, fora do arquivo e sem divergência, que muda de type segue processo automático com marca', () => {
+      const p = planejar(lida333(0, 1), vigentesCom(parte), conf, opts);
+      expect(p.pendentes).toEqual([]);
+      expect(p.mudancas).toContainEqual({ tabela: 'ref_workflow', chave: '79|334', classe: 'processo' });
+      expect(p.metricasMarcadas).toHaveLength(12);
+    });
+
+    it('(e) vigente feature com tipo_api 1 e entrada fora do arquivo: nenhuma mudança e nenhuma pendência', () => {
+      const p = planejar(lida333(1), vigentesCom({ nivel: 'feature', tipo_api: 1, motivo: 'correcao' }), confSem, opts);
+      expect([p.operacoes, p.pendentes, p.mudancas]).toEqual([[], [], []]);
+    });
+  });
+
+  it('T-B2.5: renomear só o nome grava motivo correcao, sem marca nem pendência; motivo nulo resolve como antes no vigenteEm', () => {
+    const l = lida333(0);
+    l.workflows.set(79, { data: [{ workflow_id: 333, name: 'Outro nome', type: 0 }, { workflow_id: 334, name: 'Outro', type: 0 }] });
+    const p = planejar(l, vigentesCom({ nivel: 'feature', tipo_api: 0, motivo: 'correcao' }), conf, opts);
+    expect(p.pendentes).toEqual([]);
+    expect(p.operacoes.map((o) => [o.linha.workflow_id, o.linha.nivel, o.motivo])).toEqual([['333', 'feature', 'correcao']]);
+    expect(p.metricasMarcadas).toEqual([]);
+    expect(vigenteEm([{ vigente_de: '2025-01-01', motivo: null }, { vigente_de: '2026-11-10', motivo: null }], '2026-01-01')?.vigente_de).toBe('2025-01-01');
   });
 });
