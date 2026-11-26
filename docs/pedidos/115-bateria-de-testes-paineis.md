@@ -62,6 +62,7 @@ ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas me
 - E2.37 (ux-designer): revalida a revisão de UX do K-662 e dos textos do Tático pela volta E2.30 (só leitura).
 - E2.38 (react-frontend): volta dos textos do Apontamento pelo lote do front: 4 erros de lint no-unnecessary-condition em textos-plural-telas.test.tsx.
 - E2.39 (react-frontend): volta dos textos do Tático pelo lote do front: 1 erro de lint no-unnecessary-type-assertion em plurais-e-rotulos.test.tsx:66.
+- E2.40 (node-backend): B1a do 115 junta a develop nova e fecha a cobertura de ramos do pacote metricas (99,95% contra 100% no pronto do lote).
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:03): Dono 26/11 08:06 na sessão; cartão K-653 → "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..." · cartão: E1
@@ -166,3 +167,6 @@ DECISÃO DO DONO (2026-11-26 11:43): P-115-6, dono 26/11 via assistente 11:43: o
 - 2026-11-26 15:44: E2.38 lint dos textos do Apontamento corrigido (28acae7); lote do front relançado pelo assistente depois do de K-662 e Tático.
 - 2026-11-26 19:15: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-12.md a84644995b9cfd6cf6d6b93c968169533d3188de09e8733746edbd8094143efd
 - 2026-11-26 19:17: E2.39 lint dos textos do Tático corrigido (16c81b4); lote do front relançado pelo assistente. O e2e anterior caiu por disco cheio no /tmp (limpo).
+- 2026-11-26 19:22: B3 do 115 no lote: vermelho só por timeout (16 no pronto, 1 no pg) com a máquina carregada; e2e verde. Relançamento com load baixo; o Jarvis segura agentes com teste pesado enquanto os lotes rodam.
+- 2026-11-26 20:12: K-661 (mapa dia a dia) e textos do Apontamento (K-660) na homolog do front (deploy 9674, 85ef4ac6).
+- 2026-11-26 20:17: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-7.md fdf5e85eff7b3dd6d1a259eabb74215118b34db4650e99d209124aded0994de5
