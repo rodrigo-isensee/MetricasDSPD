@@ -119,7 +119,7 @@ export interface EntradaCard {
 
 export interface LinhaDimCard {
   card_id: string; tipo: string | null; card_pai: string | null; criado_em: Date; comprometido_em: Date | null;
-  iniciado_em: Date | null; concluido_em: Date | null; arquivado_em: Date | null; motivo_descarte: string | null;
+  iniciado_em: Date | null; saiu_backlog_em: Date | null; concluido_em: Date | null; arquivado_em: Date | null; motivo_descarte: string | null;
   titulo: string | null; granularidade: string | null; equipe: string | null; quadro_id: string | null;
   coluna_atual_id: string | null; excluido_em: Date | null;
   classe_servico: string | null; sistema: string | null; area_solicitante: string | null; fornecedor: string | null; objetivo_estrategico: string | null;
@@ -416,7 +416,7 @@ export function projetarCard(e: EntradaCard, ref: Referencia): CardProjetado | n
   return {
     dim: {
       card_id: e.id, tipo: tipoRef?.eh_item === true ? TIPO_DA_CATEGORIA[tipoRef.categoria as CategoriaTipoCard] : null, card_pai: pai, criado_em: new Date(criado),
-      comprometido_em: data(marcos.comprometido_em), iniciado_em: data(marcos.iniciado_em), concluido_em: data(marcos.concluido_em),
+      comprometido_em: data(marcos.comprometido_em), iniciado_em: data(marcos.iniciado_em), saiu_backlog_em: data(marcos.saiu_backlog_em), concluido_em: data(marcos.concluido_em),
       arquivado_em: data(descartadoEm ?? arquivadoNativo), motivo_descarte: motivo, titulo: titulo === null ? null : titulo.slice(0, 500),
       granularidade: dentro ? granularidade : null, equipe: dentro ? equipe : null, quadro_id: quadro, coluna_atual_id: texto(e.card.column_id),
       excluido_em: e.excluidoDetectado ? e.coletadoEm : null, data_acordada: dataAcordada(e.card.deadline, notas), origem_bug: origemBug, ...colunasDeLista(e.card, ref.camposLista, notas), classe_servico: classeDeServicoDasTags(e.card, notas),

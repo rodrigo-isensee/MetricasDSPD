@@ -32,6 +32,8 @@ export interface DimCard {
   criado_em: number
   comprometido_em: number | null
   iniciado_em: number | null
+  /** Pedido 113, E18.51: primeira saída do backlog (marco `saiu_backlog_em` de `derivarMarcos`); null = nunca saiu ou sem referência. */
+  saiu_backlog_em: number | null
   concluido_em: number | null
   arquivado_em: number | null
   motivo_descarte: string | null

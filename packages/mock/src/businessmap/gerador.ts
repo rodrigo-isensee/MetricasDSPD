@@ -204,6 +204,7 @@ export function gerarBaseBusinessMap(
     card_pai: null,
     comprometido_em: null,
     iniciado_em: null,
+    saiu_backlog_em: null,
     concluido_em: null,
     arquivado_em: null,
     motivo_descarte: null,
@@ -243,6 +244,7 @@ export function gerarBaseBusinessMap(
         direcao: 'avanco',
       })
       if (d.papel === 'compromisso' && card.comprometido_em === null) card.comprometido_em = e.t
+      if (card.saiu_backlog_em === null && d.papel !== 'backlog') card.saiu_backlog_em = e.t
       if (card.iniciado_em === null && d.tipo_coluna === 'execucao' && d.papel === 'trabalho') {
         card.iniciado_em = e.t
       }

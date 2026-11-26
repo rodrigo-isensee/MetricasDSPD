@@ -50,7 +50,7 @@ export function cardDe(l: LinhaCard, nomes: NomesColuna): DimCard {
     card_id: l.card_id, titulo: l.titulo ?? '', tipo: campo(l.tipo), classe_servico: campo(l.classe_servico),
     sistema: l.sistema ?? '', area_solicitante: l.area_solicitante ?? '', fornecedor: l.fornecedor,
     objetivo_estrategico: l.objetivo_estrategico, card_pai: l.card_pai, criado_em: l.criado_em.getTime(),
-    comprometido_em: ms(l.comprometido_em), iniciado_em: ms(l.iniciado_em), concluido_em: ms(l.concluido_em),
+    comprometido_em: ms(l.comprometido_em), iniciado_em: ms(l.iniciado_em), saiu_backlog_em: ms(l.saiu_backlog_em), concluido_em: ms(l.concluido_em),
     arquivado_em: ms(l.arquivado_em), motivo_descarte: l.motivo_descarte, responsaveis: [],
     tamanho_declarado: campo(l.tamanho_declarado), granularidade: campo(l.granularidade), equipe: l.equipe ?? '',
     quadro_id: l.quadro_id ?? '', coluna_atual: nome(nomes, l.quadro_id, l.coluna_atual_id), excluido_em: ms(l.excluido_em),

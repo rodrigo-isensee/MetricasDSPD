@@ -26,7 +26,7 @@ import {
 // projeção refeita por card. Nunca escreve nome: `dim_responsavel` é do coletor (F3) e nem consta das tabelas que a reconstrução limpa
 // (DT-1). Não tem cliente HTTP: reprojetar nunca chama o BusinessMap (nem `/users`).
 
-export const VERSAO_PROJETOR = 'bm-f4/3';
+export const VERSAO_PROJETOR = 'bm-f4/4';
 export const TAMANHO_LOTE = 500;
 /** DT-1: a reconstrução limpa SÓ estas tabelas. As outras (evt, versão, fato de transição) são append-only e se completam por idempotência; `fato_bloqueio` é atualizado (fim, duração, motivo), nunca apagado; `dim_responsavel` nunca. */
 export const TABELAS_LIMPAS_NA_RECONSTRUCAO = ['dim_card'] as const;
@@ -298,7 +298,7 @@ async function projetarLote(
 
   // dim_card: projeção, refeita por card (a história fica no staging e em dim_card_versao); `responsaveis` nunca vem do staging
   await db.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = ANY($1::text[])`, [ok]);
-  const COLUNAS_DIM = ['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'concluido_em', 'arquivado_em', 'motivo_descarte', 'titulo',
+  const COLUNAS_DIM = ['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em', 'motivo_descarte', 'titulo',
     'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'classe_servico', 'fase_deteccao', 'origem_bug', 'severidade', 'tamanho_declarado', ...COLUNAS_LISTA] as const;
   await inserir(db, `${S.bm}.dim_card`, [...COLUNAS_DIM, 'responsaveis', 'coletado_em', 'atualizado_por_coleta_id'],
     projetados.map(({ p }) => [...COLUNAS_DIM.map((c) => (p.dim as unknown as Record<string, Valor>)[c] ?? null), respDe(p.dim.card_id), inicio, coletaId]), '');

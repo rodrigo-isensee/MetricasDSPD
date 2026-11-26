@@ -18,10 +18,10 @@ const t11 = businessmap.calcularT11(ctx, F, ext)
  */
 describe('B11b: extensão do T11 (entradas sazonais)', () => {
   it('base intacta: hashes do núcleo e do Acelerato iguais aos de antes da extensão', () => {
-    expect(hashJson(base)).toBe('6ddeccfb')
+    expect(hashJson(base)).toBe('9d6dd8b5')
     // regravado no D3 do 099 (unidade dos prazos em config.alvos) e no K-314 (unidade de exibição em config.alvos); ver docs/qa/evidencias/hash-base-fase-a.nota.md
     expect(hashJson(base.ac)).toBe('a0d024d4')
-    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('beacc3e0')
+    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('ad6f9097')
     expect(hashJson(gerarBaseMock({ escala: 0.2 }).ac)).toBe('de0c7df2')
   })
 

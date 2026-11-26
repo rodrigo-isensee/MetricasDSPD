@@ -25,7 +25,7 @@ const VERSOES = COLUNAS.map((c) => ({ quadro_id: '35', coluna_id: c.coluna_id, t
 /** Card entregue em `fim` (ISO), iniciado três dias antes; só o que a regra de leitura exige. */
 const entregue = (id: string, tipo: string, fim: number): LinhaCard => ({
   card_id: id, tipo, classe_servico: null, sistema: null, area_solicitante: null, fornecedor: null, objetivo_estrategico: null, card_pai: null,
-  criado_em: new Date(fim - 5 * DIA), comprometido_em: new Date(fim - 4 * DIA), iniciado_em: new Date(fim - 3 * DIA), concluido_em: new Date(fim),
+  criado_em: new Date(fim - 5 * DIA), comprometido_em: new Date(fim - 4 * DIA), iniciado_em: new Date(fim - 3 * DIA), saiu_backlog_em: new Date(fim - 4 * DIA), concluido_em: new Date(fim),
   arquivado_em: null, motivo_descarte: null, tamanho_declarado: null, titulo: 'Card de teste', granularidade: 'story', equipe: 'Time A', quadro_id: '35',
   coluna_atual_id: '4', excluido_em: null, eh_subtarefa: false, data_acordada: null, responsabilidade_atraso: null, origem_demanda: null, fase_deteccao: null,
   severidade: null, origem_bug: null, causa_raiz: null, adicionado_apos_inicio_pai: false,

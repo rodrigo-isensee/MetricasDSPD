@@ -125,3 +125,13 @@ Motivo: o gerador do BusinessMap passa a preencher `origem_campo49` (campo 49, a
 | cards           | 5029            | 5029               |
 
 Motivo: as duas regravações de 2026-11-19 acima (K-298 na develop e O14 pela Origem da demanda nesta branch) foram feitas a partir da mesma base (c2340ec0); com as duas juntas, a base passa a ter a equipe pequena e o campo 49 ao mesmo tempo. Regravada por `node scripts/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-fase-a.json` (em e2e) com o merge resolvido; os hashes dos testes do mock (base 1e620137, escala 0,2 32f764f6) passam.
+
+## Regravação de 2026-11-24 (pedido 113, E18.56: campo saiu_backlog_em no mock)
+
+|                 | antes    | agora              |
+| --------------- | -------- | ------------------ |
+| hashBase        | 1e620137 | e48e6b79           |
+| hashBusinessMap | 8e8e31a8 | 8ac4422e           |
+| hashAcelerato   | 797abc95 | 797abc95 (intacto) |
+
+Motivo: o campo `saiu_backlog_em` entrou na base do mock (relógios novos, lotes L1 a L4); escala 0,2 de 32f764f6 para fb340c5d. Regravada por `node scripts/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-fase-a.json` (em e2e); `--comparar` confirmou. Mudança mecânica, sem regra nova.

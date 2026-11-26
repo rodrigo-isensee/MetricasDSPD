@@ -2,10 +2,10 @@
   "layout": "pacotes",
   "mock": "packages/mock/src/index.ts",
   "semente": 20261009,
-  "hashBase": "1e620137",
-  "hashBusinessMap": "8e8e31a8",
+  "hashBase": "e48e6b79",
+  "hashBusinessMap": "8ac4422e",
   "hashAcelerato": "797abc95",
   "cards": 5029,
   "chamados": 6062,
-  "geracaoMs": 575
+  "geracaoMs": 213
 }

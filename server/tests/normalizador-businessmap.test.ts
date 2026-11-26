@@ -113,6 +113,12 @@ describe('projetarCard: marcos, transições e eventos (H-9, H-10, H-11, H-23, b
     expect(p.eventos.map((e) => e.tipo)).toEqual(['criado']);
   });
 
+  it('113 (relógios novos): saiu_backlog_em é a primeira entrada fora do backlog, com o papel do dia; só no backlog fica nulo', () => {
+    const p = proj(card(), [tr('1', '2026-03-02T10:00:00Z'), tr('2', '2026-03-03T10:00:00Z'), tr('1', '2026-03-04T10:00:00Z')]);
+    expect(em(p.dim.saiu_backlog_em)).toBe('2026-03-03T10:00:00.000Z');
+    expect(em(proj(card(), [tr('1', '2026-03-02T10:00:00Z')]).dim.saiu_backlog_em)).toBeNull();
+  });
+
   it('H-23: quem pulou a seção 2 compromete na primeira entrada da seção 3; quem pulou a 4 entrega na 5', () => {
     const p = proj(card(), [tr('1', '2026-03-02T10:00:00Z'), tr('3', '2026-03-04T10:00:00Z'), tr('7', '2026-03-08T10:00:00Z')]);
     expect([p.dim.comprometido_em, p.dim.concluido_em].map(em)).toEqual(['2026-03-04T10:00:00.000Z', '2026-03-08T10:00:00.000Z']);
@@ -438,7 +444,7 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     expect(com.notas).toEqual(sem.notas);
     for (const c of LISTA) expect(sem.dim[c]).toBeNull();
     const antes = Object.fromEntries(Object.entries(sem.dim).filter(([k]) => !(LISTA as readonly string[]).includes(k)));
-    expect(Object.keys(antes)).toEqual(['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'concluido_em', 'arquivado_em',
+    expect(Object.keys(antes)).toEqual(['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em',
       'motivo_descarte', 'titulo', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'origem_bug', 'classe_servico', 'severidade']);
     expect(sem.dim.classe_servico).toBeNull();
   });

@@ -15,7 +15,7 @@ const REAL = montarEsquemas('r_');
 const doSeed = bancoDoMock(gerarBaseMock({ escala: 0.25 }));
 const card = (id: string) => ({
   card_id: id, tipo: 'Melhoria', classe_servico: null, sistema: null, area_solicitante: null, fornecedor: null, objetivo_estrategico: null, card_pai: null,
-  criado_em: new Date('2026-09-01T11:00:00Z'), comprometido_em: null, iniciado_em: null, concluido_em: null, arquivado_em: null, motivo_descarte: null, tamanho_declarado: null,
+  criado_em: new Date('2026-09-01T11:00:00Z'), comprometido_em: null, iniciado_em: null, saiu_backlog_em: null, concluido_em: null, arquivado_em: null, motivo_descarte: null, tamanho_declarado: null,
   titulo: 'Card', granularidade: 'story', equipe: 'Time A', quadro_id: '35', coluna_atual_id: '1', excluido_em: null, eh_subtarefa: false, data_acordada: null,
   responsabilidade_atraso: null, origem_demanda: null, fase_deteccao: null, severidade: null, origem_bug: null, causa_raiz: null, adicionado_apos_inicio_pai: false,
 });

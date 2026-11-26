@@ -76,6 +76,9 @@ export function umCard(e: EspecCard): { card: DimCard; trs: FatoTransicao[] } {
     trs.find((x) => colunas.find((c) => c.coluna === x.coluna_destino)?.papel === papel)
       ?.timestamp ?? null
   const ini = trs.find((x) => ['Em desenvolvimento'].includes(x.coluna_destino))?.timestamp ?? null
+  const saiu =
+    trs.find((x) => colunas.find((c) => c.coluna === x.coluna_destino)?.papel !== 'backlog')
+      ?.timestamp ?? null
   const ultima = trs[trs.length - 1]
   const card: DimCard = {
     card_id: e.id,
@@ -90,6 +93,7 @@ export function umCard(e: EspecCard): { card: DimCard; trs: FatoTransicao[] } {
     criado_em: t(e.criado),
     comprometido_em: first('compromisso'),
     iniciado_em: ini,
+    saiu_backlog_em: saiu,
     concluido_em: ultima && ultima.coluna_destino === 'Entregue' ? ultima.timestamp : null,
     arquivado_em: e.descarte ? t(e.descarte) : null,
     motivo_descarte: e.descarte ? 'Duplicado' : null,

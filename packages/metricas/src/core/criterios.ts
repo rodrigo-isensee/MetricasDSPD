@@ -539,6 +539,18 @@ export const VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA: VersaoCriterio = {
 }
 
 /**
+ * Pedido 113 (plano 113-relogios, L4, decisão do dono 32a, 2026-11-24): os relógios Equipe e Ciclo do O9 (e a visão do time da espera invisível EI_FL1) mudam
+ * de ponto de partida. O Tempo de ciclo do O3 e as demais métricas seguem do início do trabalho até a entrega.
+ */
+export const VERSAO_CRITERIO_TRES_RELOGIOS: VersaoCriterio = {
+  id: 'criterio-2026-11-24-tres-relogios',
+  data: '2026-11-24',
+  descricao:
+    'Equipe passa a contar da saída do backlog; Ciclo passa a contar do compromisso (os dois até a entrega); isso vale para o O9 e para a espera invisível da visão operacional; o Tempo de ciclo do O3 e as demais métricas não mudam',
+  afeta: ['O9', 'EI_FL1'],
+}
+
+/**
  * Pedido 113 (E3.23, decisões 12a e 20a, T2.6): o limite do O1 sem filtro de equipe deixou de somar só os times com limite no BusinessMap;
  * agora só existe quando todos os times do recorte têm limite (BusinessMap ou 2 por pessoa), senão o O1 fica sem referência.
  */
@@ -604,6 +616,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
+  VERSAO_CRITERIO_TRES_RELOGIOS,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
 ]
