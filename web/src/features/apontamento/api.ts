@@ -1,10 +1,5 @@
 import { ErroApi } from '@/data/http/ErroApi'
-import {
-  respostaApontamentoSchema,
-  type ConsultaApontamento,
-  type FonteApontamento,
-  type RespostaApontamento,
-} from './types'
+import { type ConsultaApontamento, type FonteApontamento, type RespostaApontamento } from './types'
 
 export const TEMPO_LIMITE_MS = 15_000
 const CAMINHO = '/api/apontamento'
@@ -90,7 +85,9 @@ export function criarFonteHttpApontamento({
       } catch {
         if (signal?.aborted) throw new DOMException('Aborted', 'AbortError')
       }
-      const r = respostaApontamentoSchema.safeParse(json)
+      // Forma de leitura (ADR 0036 S1): chave nova em objeto fechado é ignorada. Fora do chunk inicial.
+      const { respostaApontamentoLeitura } = await import('@metricas-dspd/contratos/validacao')
+      const r = respostaApontamentoLeitura.safeParse(json)
       // Sem o corpo no log: ele pode conter nome de pessoa. Só o código.
       if (!r.success) throw new ErroApi(resp.status, 'RESPOSTA_INVALIDA')
       return r.data

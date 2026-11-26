@@ -33,16 +33,15 @@ describe('contrato 0.6.0: estado das coletas', () => {
     expect((await http.estadoColeta('acelerato')).foraDoRecorte).toStrictEqual(fora)
   })
 
-  it('resposta do back 0.5.0 (sem o campo) e foraDoRecorte malformado viram RESPOSTA_INVALIDA', async () => {
+  it('resposta do back 0.5.0 (sem o campo) e foraDoRecorte com tipo errado viram RESPOSTA_INVALIDA', async () => {
     const base = await new MockFonteMetricas({ latenciaMs: 0 }).estadoColeta('acelerato')
     const { foraDoRecorte: _f, ...semCampo } = base
     for (const corpo of [
       semCampo,
       { ...base, foraDoRecorte: { chamados: -1, medidoEm: 'x' } },
-      {
-        ...base,
-        foraDoRecorte: { chamados: 1, medidoEm: '2026-11-24T10:00:00-03:00', equipe: 'a' },
-      },
+      { ...base, foraDoRecorte: { chamados: '1', medidoEm: '2026-11-24T10:00:00-03:00' } },
+      { ...base, foraDoRecorte: { chamados: 1, medidoEm: 5 } },
+      { ...base, foraDoRecorte: { chamados: 1 } },
     ]) {
       vi.spyOn(console, 'error').mockImplementation(() => {})
       const http = new HttpFonteMetricas({ fetchImpl: vi.fn().mockResolvedValue(json(corpo)) })
@@ -50,6 +49,19 @@ describe('contrato 0.6.0: estado das coletas', () => {
         code: 'RESPOSTA_INVALIDA',
       })
     }
+  })
+
+  it('chave desconhecida em foraDoRecorte é ignorada pela forma de leitura (ADR 0036) e não chega à tela', async () => {
+    const base = await new MockFonteMetricas({ latenciaMs: 0 }).estadoColeta('acelerato')
+    const corpo = {
+      ...base,
+      foraDoRecorte: { chamados: 1, medidoEm: '2026-11-24T10:00:00-03:00', equipe: 'a' },
+    }
+    const http = new HttpFonteMetricas({ fetchImpl: vi.fn().mockResolvedValue(json(corpo)) })
+    expect((await http.estadoColeta('acelerato')).foraDoRecorte).toStrictEqual({
+      chamados: 1,
+      medidoEm: '2026-11-24T10:00:00-03:00',
+    })
   })
 
   it('o mock devolve foraDoRecorte null nos dois domínios', async () => {

@@ -1,12 +1,5 @@
 import type { z } from 'zod'
 import {
-  estadoColetaSchema,
-  opcoesFiltroFluxoSchema,
-  opcoesFiltroSustentacaoSchema,
-  paginaColetasSchema,
-  referenciaSchema,
-  semDadoRealSchema,
-  versaoCriterioSchema,
   type ContratoMetricas,
   type Dominio,
   type EstadoColeta,
@@ -35,8 +28,9 @@ export interface OpcoesHttp {
 }
 
 /**
- * Fonte de dados pela API (GET /api/v1/...). Cada resposta é validada pelo Zod do contrato: formato
- * errado vira `ErroApi`, nunca dado na tela (os schemas de resultado descartam campo desconhecido).
+ * Fonte de dados pela API (GET /api/v1/...). Cada resposta é lida pela forma de leitura do Zod do
+ * contrato (ADR 0036 S1): formato errado vira `ErroApi`, nunca dado na tela; chave nova em objeto fechado é
+ * ignorada, não derruba a tela.
  * Cache e deduplicação: React Query (chave) e navegador (`Cache-Control`/`ETag`); nada próprio aqui.
  */
 export class HttpFonteMetricas implements FonteMetricas {
@@ -100,45 +94,55 @@ export class HttpFonteMetricas implements FonteMetricas {
     opcoes?: OpcoesObter,
   ): Promise<ResultadoDe<K>> {
     // Os 46 schemas de resultado ficam fora do chunk inicial: só a fonte `api` os baixa, na 1a métrica.
-    const { SCHEMAS_RESULTADO, resultadoO2PaginadoSchema } =
+    // Forma de leitura (ADR 0036 S1): chave nova em objeto fechado é ignorada, não derruba a tela.
+    const { SCHEMAS_RESULTADO_LEITURA, resultadoO2PaginadoLeitura, semDadoRealLeitura } =
       await import('@metricas-dspd/contratos/validacao')
     const o2 = id === 'O2'
     const q = filtrosParaQuery(filtros, o2 ? { pageSize: String(PAGINA_O2) } : {})
-    const schema = (o2 ? resultadoO2PaginadoSchema : SCHEMAS_RESULTADO[id]) as z.ZodType<
+    const schema = (o2 ? resultadoO2PaginadoLeitura : SCHEMAS_RESULTADO_LEITURA[id]) as z.ZodType<
       ResultadoDe<K>
     >
     // Métrica sem fonte real: a API responde 200 com o estado `sem-dado-real` e o motivo, sem resultado (pedido 060, P3).
     const r = await this.buscar(
       `/metricas/${id}${q ? `?${q}` : ''}`,
-      semDadoRealSchema.or(schema),
+      semDadoRealLeitura.or(schema),
       opcoes?.signal,
     )
     if ('estado' in r) throw new SemDadoRealErro(r.metrica, r.motivo)
     return r
   }
 
-  opcoesFiltro<D extends Dominio>(dominio: D): Promise<Extract<OpcoesFiltro, { dominio: D }>> {
+  async opcoesFiltro<D extends Dominio>(
+    dominio: D,
+  ): Promise<Extract<OpcoesFiltro, { dominio: D }>> {
+    const { opcoesFiltroFluxoLeitura, opcoesFiltroSustentacaoLeitura } =
+      await import('@metricas-dspd/contratos/validacao')
     // O schema é o do domínio pedido: resposta de outro domínio vira RESPOSTA_INVALIDA.
-    const schema: z.ZodType<OpcoesFiltro> =
-      dominio === 'businessmap' ? opcoesFiltroFluxoSchema : opcoesFiltroSustentacaoSchema
+    const schema = (
+      dominio === 'businessmap' ? opcoesFiltroFluxoLeitura : opcoesFiltroSustentacaoLeitura
+    ) as z.ZodType<OpcoesFiltro>
     return this.buscar(`/filtros/${dominio}`, schema) as Promise<
       Extract<OpcoesFiltro, { dominio: D }>
     >
   }
 
-  criterios(): Promise<VersaoCriterio[]> {
-    return this.buscar('/criterios', versaoCriterioSchema.array())
+  async criterios(): Promise<VersaoCriterio[]> {
+    const { versaoCriterioLeitura } = await import('@metricas-dspd/contratos/validacao')
+    return this.buscar('/criterios', versaoCriterioLeitura.array())
   }
 
   async dataReferencia(): Promise<string> {
-    return (await this.buscar('/referencia', referenciaSchema)).dataReferencia
+    const { referenciaLeitura } = await import('@metricas-dspd/contratos/validacao')
+    return (await this.buscar('/referencia', referenciaLeitura)).dataReferencia
   }
 
-  estadoColeta(dominio: Dominio): Promise<EstadoColeta> {
-    return this.buscar(`/fontes/${dominio}/estado`, estadoColetaSchema)
+  async estadoColeta(dominio: Dominio): Promise<EstadoColeta> {
+    const { estadoColetaLeitura } = await import('@metricas-dspd/contratos/validacao')
+    return this.buscar(`/fontes/${dominio}/estado`, estadoColetaLeitura)
   }
 
-  historicoColetas(dominio: Dominio, pagina: number): Promise<PaginaColetas> {
-    return this.buscar(`/fontes/${dominio}/coletas?pagina=${pagina}`, paginaColetasSchema)
+  async historicoColetas(dominio: Dominio, pagina: number): Promise<PaginaColetas> {
+    const { paginaColetasLeitura } = await import('@metricas-dspd/contratos/validacao')
+    return this.buscar(`/fontes/${dominio}/coletas?pagina=${pagina}`, paginaColetasLeitura)
   }
 }
