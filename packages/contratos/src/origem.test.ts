@@ -61,6 +61,7 @@ describe('origemDaMetrica (H-13)', () => {
         ...['O21'], // pedido 099 (lote A1)
         ...['PV1'],
         ...['VISAO_GERAL'], // pedido 110 (E2.321, P-110-52)
+        ...['T12'], // pedido 113 (E18.138, decisão 44b)
         ...['S2', 'S3', 'S4', 'S8', 'S10', 'S12'], // S12 só com o volume (pedido 099, D9)
         ...['S9'], // pedido 099 (D5a)
         ...['TENDENCIA_FLUXO', 'TENDENCIA_SUST'], // pedido 077 (L5, L7)
@@ -233,7 +234,7 @@ describe('estado sem dado real (pedido 060, P3)', () => {
     expect(motivoDaOrigemSemDado('PV1')).toBeNull()
   })
 
-  it('C1/C2 (pedido 075, 6b): BLOQUEADOS, O5 e O19 são reais e sem motivo de mock; T12 segue fora do mapa real (o T10 entrou no pedido 105, E7.77), com o motivo genérico (SEG-A5)', () => {
+  it('C1/C2 (pedido 075, 6b): BLOQUEADOS, O5 e O19 são reais e sem motivo de mock; T12 entrou no mapa real no pedido 113 (E18.138); o T10 entrou no pedido 105, E7.77', () => {
     for (const id of ['BLOQUEADOS', 'O5', 'O19'] as const) {
       expect(METRICAS_ORIGEM_REAL.has(id), id).toBe(true)
       expect(origemDaMetrica(id), id).toBe('real')
@@ -245,10 +246,9 @@ describe('estado sem dado real (pedido 060, P3)', () => {
     expect(origemDaMetrica('T10')).toBe('real')
     expect(motivoDaOrigemSemDado('T10')).toBeNull()
     for (const id of ['T12'] as const) {
-      expect(METRICAS_ORIGEM_REAL.has(id), id).toBe(false)
-      expect(origemDaMetrica(id), id).toBe('sem-dado')
-      expect(MOTIVO_ORIGEM_MOCK[id], id).toBeUndefined()
-      expect(motivoSemDadoReal(id), id).toBe(MOTIVO_FONTE_REAL_NAO_DEFINIDA)
+      expect(METRICAS_ORIGEM_REAL.has(id), id).toBe(true)
+      expect(origemDaMetrica(id), id).toBe('real')
+      expect(motivoDaOrigemSemDado(id), id).toBeNull()
     }
   })
 

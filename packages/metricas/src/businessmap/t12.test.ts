@@ -370,6 +370,28 @@ describe('T12 L4 (Q-4, 2026-11-20): volta do compromisso para qualquer coluna an
     expect(SCHEMAS_RESULTADO.T12.safeParse(r).success).toBe(true)
   })
 
+  it('E18.138 (decisão 44b): todas as demandas sem área = uma só linha "Área não informada" com o total certo e a nota; com área em todas, sem nota', () => {
+    const cards = muitos(25, '', (i) => ({ id: `S${i}` }))
+    const bl = Array.from({ length: 5 }, (_, i) => bloqueio(`S${i}`, '2026-08-04T09:00:00-03:00'))
+    const r = calcularT12(ctxDe(cards, bl), F)
+    expect(r.areas).toEqual([
+      { area: 'Área não informada', taxa: { status: 'ok', k: 5, n: 25, pct: 20 } },
+    ])
+    expect(r.total).toMatchObject({ status: 'ok', k: 5, n: 25, pct: 20 })
+    expect(r.notas).toEqual(['t12-area-nao-informada-todas'])
+    expect(SCHEMAS_RESULTADO.T12.safeParse(r).success).toBe(true)
+    const comArea = calcularT12(ctxDe(muitos(2, 'Financeiro')), F)
+    expect(comArea.notas).toBeUndefined()
+  })
+
+  it('A2 (review): área em parte das demandas = nota "parte", nunca a que diz "todas"', () => {
+    const cards = [...muitos(2, 'Financeiro'), ...muitos(1, '', (i) => ({ id: `Z${i}` }))]
+    const r = calcularT12(ctxDe(cards, []), F)
+    expect(r.areas.map((x) => x.area)).toEqual(['Financeiro', 'Área não informada'])
+    expect(r.notas).toEqual(['t12-area-nao-informada-parte'])
+    expect(SCHEMAS_RESULTADO.T12.safeParse(r).success).toBe(true)
+  })
+
   it('abaixo de 20 itens não publica o percentual, com a volta nova', () => {
     const r = calcularT12(
       emBase([voltaDoCompromisso('A', 'Aguardando priorização')], semBacklog),

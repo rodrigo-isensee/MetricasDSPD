@@ -40,6 +40,8 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'T6',
   // Pedido 105 (E7.496, T3 = A do dono, 2026-11-17): o T3 lê `dim_card.tipo` do BusinessMap (quatro fatias pelo tipo: Produto, Habilitador, Correção em produção, Saúde técnica e de processo); sem acordado, desvio nem selo de meta; fatia abaixo de 20 mostra só a contagem. Versão de critério `criterio-2026-11-17-habilitador-t3`.
   'T3',
+  // Pedido 113 (E18.138, decisão 44b do dono): o T12 lê a base real; sem o campo Gerência (41) carregado, todas as demandas ficam na linha "Área não informada" (com a nota `t12-area-nao-informada-todas`; com área em parte delas, `t12-area-nao-informada-parte`); a separação por área aparece quando o campo carregar, sem mudar o código. Versão de critério `criterio-2026-11-25-t12-dado-real`.
+  'T12',
   // Pedido 099 (lote C8, E3.237): O16 real pelos bugs (`ref_tipo_card`) e transições; o bug sem severidade aparece como "Sem severidade" até o `bm:ref-sync` com a reprojeção do C8a.
   'O16',
   // Pedido 099 (lote A1, E3.219): o O21 Fluxo reverso lê a `direcao` (avanço, retorno) das transições já na base (Q-RO-1) e o ciclo do O3.
@@ -323,10 +325,30 @@ export const NOTA_MOTIVOS_IDS = [
   's7-nao-igual-vazio',
 ] as const satisfies readonly NotaMotivosId[]
 export const notaMotivosIdSchema = z.enum(NOTA_MOTIVOS_IDS)
-/** Texto de qualquer nota que o cartão mostra (os dos cinco enums). */
+/**
+ * Pedido 113 (E18.138, decisão 44b do dono): nota só do T12, em enum à parte (os outros enums não crescem). Duas notas: `-todas` quando toda demanda está sem área
+ * solicitante (campo Gerência (41) ainda não carregou) e `-parte` quando só uma parte está. O texto vive só aqui.
+ */
+export const TEXTO_NOTA_T12 = {
+  't12-area-nao-informada-todas':
+    'Hoje todas as demandas aparecem na linha "Área não informada": a separação por área chega com o campo Gerência.',
+  't12-area-nao-informada-parte':
+    'Parte das demandas ainda não tem área e aparece na linha "Área não informada" até o campo Gerência carregar.',
+} as const
+export type NotaT12Id = keyof typeof TEXTO_NOTA_T12
+export const NOTA_T12_IDS = [
+  't12-area-nao-informada-todas',
+  't12-area-nao-informada-parte',
+] as const satisfies readonly NotaT12Id[]
+export const notaT12IdSchema = z.enum(NOTA_T12_IDS)
+/** Texto de qualquer nota que o cartão mostra (os dos seis enums). */
 export const TEXTO_NOTA_QUALQUER: Readonly<
-  Record<NotaCartaoId | NotaSustentacaoId | NotaS12Id | NotaS1Id | NotaMotivosId, string>
+  Record<
+    NotaCartaoId | NotaSustentacaoId | NotaS12Id | NotaS1Id | NotaMotivosId | NotaT12Id,
+    string
+  >
 > = {
+  ...TEXTO_NOTA_T12,
   ...TEXTO_NOTA_CARTAO,
   ...TEXTO_NOTA_SUSTENTACAO,
   ...TEXTO_NOTA_S12,

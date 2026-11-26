@@ -69,6 +69,18 @@ export function teveIdaEVolta(
 /** Card sem área solicitante: linha à parte, contada, nunca inferida (Q-4). */
 export const AREA_NAO_INFORMADA = 'Área não informada'
 
+/** Nota só quando há demanda sem área: `-todas` se a linha "Área não informada" é a única, `-parte` se há área em outras. */
+function notaDeArea(porArea: ReadonlyMap<string, unknown>): Pick<ResultadoT12, 'notas'> {
+  if (!porArea.has(AREA_NAO_INFORMADA)) return {}
+  return {
+    notas: [
+      porArea.size === 1
+        ? ('t12-area-nao-informada-todas' as const)
+        : ('t12-area-nao-informada-parte' as const),
+    ],
+  }
+}
+
 export function calcularT12(
   ctx: ContextoBM,
   f: FiltrosFluxo,
@@ -103,5 +115,6 @@ export function calcularT12(
     criterios: criterios('T12', periodo, periodo, ctx),
     total: taxa(itens.filter((i) => i.ida).length, itens.length),
     areas,
+    ...notaDeArea(porArea),
   }
 }

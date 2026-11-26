@@ -503,6 +503,18 @@ export const VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO: VersaoCriterio = 
 }
 
 /**
+ * Pedido 113 (E18.138, decisão 44b do dono, 2026-11-25): o T12 entra no mapa de origem real com o total de ida e volta de todas as demandas na linha
+ * "Área não informada" e a nota de que a separação por área chega com o campo Gerência (41). Só o BusinessMap; abaixo de 20 demandas não publica o percentual.
+ */
+export const VERSAO_CRITERIO_T12_DADO_REAL: VersaoCriterio = {
+  id: 'criterio-2026-11-25-t12-dado-real',
+  data: '2026-11-25',
+  descricao:
+    'T12 passou a ser calculado com o dado real do BusinessMap; enquanto o campo Gerência não carrega, todas as demandas ficam na linha "Área não informada", com nota; abaixo de 20 demandas o percentual não é publicado',
+  afeta: ['T12'],
+}
+
+/**
  * Pedido 110 (plano 110-plano-taticas-estrategicas, L6, decisões do dono Q-10 refeita de 2026-11-20 10:22 e Q-16 = A de 12:45): a data comprometida do E6 é o prazo do
  * card na versão vigente no instante em que o projeto entrou na coluna Comprometido; o deslize é a conclusão menos esse prazo. Sem fallback para a primeira coluna de trabalho.
  */
@@ -613,6 +625,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E1_E9_SEGMENTO_UNICO,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
+  VERSAO_CRITERIO_T12_DADO_REAL,
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,

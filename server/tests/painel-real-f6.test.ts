@@ -99,6 +99,23 @@ async function montar(o: OpcoesReal = {}, extra: { linhas?: string[] } = {}) {
   return { app, d };
 }
 
+describe('pedido 113 (E18.138, decisão 44b): T12 com dado real e a linha "Área não informada"', () => {
+  it('todas as demandas (sem área solicitante) ficam numa só linha "Área não informada", com o total certo e a nota; sem pessoa nem equipe', async () => {
+    const cards = Array.from({ length: 25 }, (_, i) => card(`D${i}`, 'Melhoria', { criado_em: new Date(`2026-08-${String((i % 27) + 1).padStart(2, '0')}T12:00:00Z`) }));
+    const { app } = await montar({ cards });
+    const r = await app.inject('/api/v1/metricas/T12');
+    expect(r.statusCode).toBe(200);
+    expect(r.headers['x-estado-dado']).toBeUndefined();
+    const j = r.json() as { areas: { area: string; taxa: { n: number } }[]; total: { n: number }; notas?: string[] };
+    expect(SCHEMAS_RESULTADO.T12.safeParse(j).success).toBe(true);
+    expect(j.areas.map((a) => [a.area, a.taxa.n])).toEqual([['Área não informada', 25]]);
+    expect(j.total.n).toBe(25);
+    // E18.188: a guarda tira a chave `notas` até o front fixar os contratos 0.7.0 (a volta com a constante `true` está em guarda-t12.test.ts).
+    expect('notas' in j).toBe(false);
+    expect(JSON.stringify(j)).not.toContain('Time A');
+  }, 60_000);
+});
+
 describe('pedido 105 (E7.64): T11 com dado real pelo dim_card', () => {
   const demandas = (n: number, extra: Partial<LinhaCard> = {}): LinhaCard[] =>
     Array.from({ length: n }, (_, i) => card(`D${i}`, 'Melhoria', { criado_em: new Date(`2026-08-${String((i % 27) + 1).padStart(2, '0')}T12:00:00Z`), ...extra }));
@@ -297,7 +314,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
 
   it('as origens do mapa decidem: as reais calculam na base real; as demais respondem sem dado real, sem nenhuma leitura de seed', async () => {
     const { app, d } = await montar({ sle: true });
-    for (const id of ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9', 'O10', 'O11', 'O13', 'O14', 'O19', 'O21', 'O25', 'E4', 'T10', 'BLOQUEADOS', 'EI_FL1', 'S1'] as MetricaId[]) {
+    for (const id of ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9', 'O10', 'O11', 'O13', 'O14', 'O19', 'O21', 'O25', 'E4', 'T10', 'T12', 'BLOQUEADOS', 'EI_FL1', 'S1'] as MetricaId[]) {
       const r = await app.inject(`/api/v1/metricas/${id}`);
       expect(ORIGEM_REAL_ESPERADA, id).toContain(id);
       expect(r.statusCode, id).toBe(200);
@@ -306,7 +323,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     }
     expect(leituras(d.chamadas, NO_SEED)).toBe(0);
     const antes = d.chamadas.length;
-    for (const id of ['T12', 'O26', 'E2'] as MetricaId[]) {
+    for (const id of ['O26', 'E2'] as MetricaId[]) {
       expect(ORIGEM_REAL_ESPERADA, id).not.toContain(id);
       expect(origemDaMetrica(id), id).toBe('sem-dado');
       const r = await app.inject(`/api/v1/metricas/${id}`);
@@ -684,12 +701,8 @@ describe('pedido 075 6b: bloqueios com dado real na base real', () => {
     for (const t of ['bloqueados', 'bloqueadoHaDiasUteis', 'bloqueioMotivo', 'motivo', 'cardId']) expect(PESSOA.test(t), t).toBe(false);
   });
 
-  it('S7: T12 segue "sem dado real" com o motivo genérico; T10 (pedido 105, E7.77) é real: total dos bloqueios encerrados de fornecedor, sem nome nem pessoa', async () => {
+  it('S7: T12 é real (pedido 113, E18.138; teste próprio abaixo); T10 (pedido 105, E7.77) é real: total dos bloqueios encerrados de fornecedor, sem nome nem pessoa', async () => {
     const { app } = await real({ bloqueios: [...BLOQUEIOS, bloq('A', 'Aguardando fornecedor', '2026-09-14T12:00:00Z', '2026-09-15T12:00:00Z', '8'), bloq('A', 'Dependência Externa', '2026-09-14T12:00:00Z', '2026-09-15T12:00:00Z', '8'), bloq('A', 'Aguardando publicação GMUD', '2026-09-14T12:00:00Z', '2026-09-15T12:00:00Z', '8')] });
-    const t12 = await app.inject('/api/v1/metricas/T12');
-    expect(t12.statusCode).toBe(200);
-    expect(t12.headers['x-estado-dado']).toBe('sem-dado-real');
-    expect(t12.json()).toMatchObject({ estado: 'sem-dado-real', metrica: 'T12', motivo: 'fonte real ainda não definida' });
     const r = await app.inject('/api/v1/metricas/T10');
     expect(r.statusCode).toBe(200);
     expect(r.headers['x-estado-dado']).toBeUndefined();

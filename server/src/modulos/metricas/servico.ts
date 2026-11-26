@@ -16,6 +16,7 @@ import {
   comCorteDaSerieO1, comNotaExcecaoSlaSemFonte, comNotaS12SemFonte, comNotaS1PrimeiroAtendimento, comNotaS5SemRisco, comNotaAjusteNaoIgualVazio, semParteDeAjusteDePrioridade, semParteDeBloqueio,
 } from './parte-sem-dado.js';
 import type { FontePesquisa } from './fonte-pesquisa.js';
+import { NOTA_T12_NA_RESPOSTA, comGuardaDaNotaT12 } from './guarda-t12.js';
 import { linkDoCard } from '../../plataforma/link-card.js';
 import { datasProjetoDeVersoes, extensaoSprints, extensaoVinculos, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
 import {
@@ -434,6 +435,8 @@ export class ServicoMetricas {
     if (real) resultado = comNotaS12SemFonte(id, resultado);
     // Pedido 099 (D4, Q-099-5b = A): o S1 real traz a nota de que o primeiro atendimento inclui resposta automática. Só publicação.
     if (real) resultado = comNotaS1PrimeiroAtendimento(id, resultado);
+    // Pedido 113 (E18.188): guarda do T12, nos dois modos e antes do cache; sem a chave `notas` até o front fixar os contratos 0.7.0.
+    resultado = comGuardaDaNotaT12(id, resultado, NOTA_T12_NA_RESPOSTA);
     mapa.set(chave, resultado);
     if (mapa.size > (this.deps.maxResultados ?? MAX_RESULTADOS)) mapa.delete(mapa.keys().next().value as string);
     return { resultado, dataReferencia, versaoCriterio, chave };

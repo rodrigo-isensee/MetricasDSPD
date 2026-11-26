@@ -30387,6 +30387,16 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "notas": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "t12-area-nao-informada-todas",
+                              "t12-area-nao-informada-parte"
+                            ]
+                          }
                         }
                       },
                       "required": [
