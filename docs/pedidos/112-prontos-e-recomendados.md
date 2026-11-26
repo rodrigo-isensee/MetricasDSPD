@@ -615,6 +615,27 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.545 (node-backend): K-234 Lote 2b, volta do test:pg do head.
 - E1.546 (react-frontend): K-533, o pronto da integração (develop do front mais a F11) caiu na cobertura do web.
 - E1.547 (node-backend): K-234 Lote 4, volta do test:pg do head (A6 da varredura).
+- E1.548 (tech-lead): revalidação do review do K-235 Lote 3 (cobertura do controle.ts).
+- E1.549 (qa-engineer): revalidação do QA do K-235 Lote 3 (cobertura do controle.ts).
+- E1.550 (security-engineer): revalidação de segurança do K-235 Lote 3.
+- E1.551 (tech-lead): review do K-584, frase comum do motivo de sem dado real no front.
+- E1.552 (qa-engineer): QA do K-584, frase comum do motivo de sem dado real no front.
+- E1.553 (qa-engineer): revalidação do QA da F11 (só teste de cobertura).
+- E1.554 (react-frontend): K-584, volta única do review e do QA.
+- E1.555 (node-backend): K-234 L2b, teste de banco da QA da F3 vermelho.
+- E1.556 (qa-engineer): revalidação do QA do K-234 Lote 2b (teste de banco da F3).
+- E1.557 (tech-lead): revalidação do review da F11 (só teste de cobertura).
+- E1.558 (tech-lead): revalidação do review do K-584.
+- E1.559 (qa-engineer): revalidação do QA do K-584.
+- E1.560 (node-backend): K-234 2b, juntar com a develop (L2 já mesclado).
+- E1.561 (tech-lead): review do merge do K-234 2b com a develop.
+- E1.562 (tech-lead): review do K-577 L3a (três specs de tests-api contra a API mock).
+- E1.563 (node-backend): um ramo sem cobertura no server no lote do K-234 2b.
+- E1.564 (tech-lead): revisão rápida da correção de cobertura do K-234 2b.
+- E1.565 (node-backend): resolver o conflito do merge da develop no K-234 Lote 3.
+- E1.566 (tech-lead): review do merge do K-234 Lote 3 com a develop (2b em squash).
+- E1.567 (node-backend): um ramo sem cobertura no server no lote do K-234 L3.
+- E1.568 (tech-lead): revisão rápida do teste novo do K-234 L3 (cobertura).
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -673,6 +694,7 @@ ORDEM DO DONO (2026-11-22 09:18): tocar até o fim tudo o que não depende do do
 PERGUNTA AO DONO (2026-11-22 09:19): "PERGUNTA AO DONO (P-112-K563, O17 e os chamados sem sistema): 32a) [recomendada] [reversível] o contrato e o cálculo do O17 ganham a contagem de sem sistema e a tela mostra a mesma linha do S12; 32b) aceitar que as barras do O17 não fechem com o total; 32c) só uma nota fixa sem número; 32d) decidam vocês (segue 32a)."
 DECISÃO DO DONO (2026-11-22 10:59): P-112-K563 (32a): o contrato e o cálculo do O17 ganham a contagem de chamados sem sistema, e a tela do O17 mostra a mesma linha Sem sistema informado do S12; vale no K-563 → "A" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 13:30): nada novo é aberto; o time fecha o que está em andamento (pushes, merges, lotes, voltas e portões em curso) → "vpn conectada, foque em terminar o que voce tem em andamento meu limite esta chegando ao fim" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-23 14:18): o time para a fila; nada novo é disparado; o foco passa às correções que o dono vai passar → "preciso que voce pare e foque nas correcoes que eu vou passar" · atributos: confere=seguro; forge=0.47.14
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -2250,3 +2272,84 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-22 16:41: K-563 (servidor, decisão 32a) integrado na develop (MR !190, dd5b8884; lote verde, rc 0 lido certo; fila1646); cartão em Pronto; K-578 (versão 0.7.0) e K-580 ficam liberados, mas não são abertos agora pela ordem do dono de só fechar o que está em andamento.
 - 2026-11-22 17:00: K-418 integrado na develop (MR !191, ce224f15; pronto rc 0 e intensivo-sistemico 70 passed; fila1650); cartão em Pronto.
 - 2026-11-23 14:14: conta do Claude trocada pelo dono (a antiga bateu o limite semanal); retomada. Nenhum pedido das filas 1661 a 1678 foi feito pelo assistente (worktrees sem commit); lista única e completa reenviada (fila1679).
+- 2026-11-23 14:21: pedido novo do dono (literal): "preciso que para todas as metricas operacioanis sejam feitas melhorias no como ler e como e calculado, nao esta auto explicativo, preciso que leigos consigam enteder as metricas, varias tem p50,85 sem explicar o que sao cara uma dessass coisas." Recibo enviado; vira pedido próprio depois da confirmação.
+- 2026-11-23 17:49: retomada da fila1679 pela ordem do dono (retomar o 112 sem novo aviso), sem passar na frente do 113: commits só de git agora (fila1735, itens 1 a 5 e 9 a 11); test:pg, e2e e lotes depois das subidas do front do 113. K-235 L3 vai à revalidação de review, QA e segurança quando vier o sha do controle.ts.
+- 2026-11-23 17:58: fila1735 (só git): K-577 L1 docs 2c659099 e testes 1d28fed8; K-581 6957dea1; K-582 8f3724bd; K-584 2d886d8e (outro repositório); F11 d8dc59de (outro repositório); F6b já mesclado (!106). K-235 L3 e K-234 L2 não commitados, motivo pedido (fila1739). Test:pg, e2e e lotes depois das subidas do front do 113.
+- 2026-11-23 18:03: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-185.md 738b1167a5614a1acab93950ef7fa0208ed34abb349dcab15c4e7d279e2d1d43
+- 2026-11-23 18:03: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-130.md 8ffaa7e6431aa45a0f13c7404345e66220a0b7c0bbadd4cf0b83b3e852d302e1
+- 2026-11-23 18:03: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-47.md 828a5b7971c082ddb6ee99343f753e9eb4c26fb153050b51b6e838f747cf59cd
+- 2026-11-23 18:05: E1.550 (revalidação de segurança do K-235 L3, 93909d3c) aprovada: mesma recusa nos mesmos casos, trava de versão mantida, consulta parametrizada sem dado de pessoa; 19 testes. Faltam review E1.548 e QA E1.549.
+- 2026-11-23 18:05: E1.549 (revalidação do QA do K-235 L3, 93909d3c) aprovada: 375 testes; controle.ts com 100 por cento de ramos (38/38); mutante da saída cedo morto. Falta o review E1.548.
+- 2026-11-23 18:09: E1.548 (revalidação do review do K-235 L3, 93909d3c) aprovada: mesma regra, uma consulta só; mutantes M6 a M9 mortos, M10 sobreviveu (qual chave a recusa nomeia), recomendado A6 vira cartão. K-235 L3 com os três portões verdes: pareceres e lote do back depois das subidas do front do 113 (fila1749).
+- 2026-11-23 21:25: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-186.md 5f772129ab1b6e7497d13de3835bd959910292daeb50a1a55300e06f85e845a5
+- 2026-11-23 21:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-131.md c96e68276f9b064065fccd1f2b0bda08cf850244ad3164c458586737cf7c1d02
+- 2026-11-23 21:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-132.md 4af2d10c82e81f7de24a263e25505d98cb5ac94f24db6676a171ab55f6168158
+- 2026-11-23 21:26: Ordem do dono (21:25, pelo assistente): subir K-584 e F11 para a homolog. Portões lançados: E1.551 review e E1.552 QA do K-584 (2d886d8e, outro repositório); E1.553 revalidação do QA da F11 (d8dc59de, só teste). Dono perguntou pelo backlog do 112: ordem dos pesados da fila1679 passada ao assistente (fila1773), intercalada com a fila do back, um por vez.
+- 2026-11-23 21:31: fila1773 item 12: K-234 L1 mesclado na develop do back (MR !195, e23d6c51).
+- 2026-11-23 21:33: E1.551 (review do K-584, 2d886d8e, outro repositório) reprovado por A1: e2e/tests-api/visao-geral-sem-dado-real-k466.spec.ts:12 e 119 com a frase antiga do S1 (chromium-api ficaria vermelho); porta fiel ao K-515; sem conflito com a develop do front. A2 (motivo técnico cru na Visão geral, K-508 do back não portado) vira cartão. Volta única ao react-frontend depois do QA E1.552.
+- 2026-11-23 21:38: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-55.md 9031557999d1ae67149ad79b6bce3a9f78f69ec6cf17e06d0a509a4af6b1840e
+- 2026-11-23 21:39: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-79.md 2aef8d7097f8b240b493520bea1d82e1c3878d095bd9a4600e798133868ec57d
+- 2026-11-23 21:39: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-80.md bcf1857226b51f8b26177880618442f435b2325f77a07a685ad39a753a16b585
+- 2026-11-23 21:39: fila1773 itens 6 e 7: test:pg do K-234 L2b vermelho (coleta-businessmap-qa.pg: CT-B, CT-C e CT-D param em parametros-mudaram quadros_sha256 antes da falha simulada); L4 com o commit local 63eee3cb vermelho pelas mesmas 3 falhas, não enviado. E1.555 com o node-backend (brief 80). K-584: volta única E1.554 com o react-frontend (brief 55).
+- 2026-11-23 21:41: K-235 Lote 3 mesclado na develop do back (MR !196, 2b1f5582): pronto rc 0, test:pg 406 verdes. Natureza e L4 do K-235 recebem o L3 e rodam o lote na fila (item 13).
+- 2026-11-23 21:41: E1.555 (K-234 L2b) feita: causa era a coleta de sucesso do CT-A (quadros QR) virar base dos testes seguintes (quadros QC); afterEach move essas coletas para reconciliacao, como o afterAll; produção e trava intactas; tsc do server ok. test:pg fora do sandbox, commit, merge no L3 e L4 e o item 7 pedidos (fila1775).
+- 2026-11-23 21:48: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-133.md 36f7143a6018c511dfb318c875254727d8545a1cbf901c160b94a8ed487f694d
+- 2026-11-23 21:48: K-234: L2b test:pg da QA da F3 verde (4) e commit 238c0e8a; 2b mesclado no L3 (1a8b40be) e no L4 (923147fb); test:pg inteiro do L4 verde (424). Revalidação rápida do QA do 2b (E1.556) antes dos lotes.
+- 2026-11-23 21:49: E1.556 (revalidação do QA do K-234 L2b, 238c0e8a) aprovada: só o teste mudou (host e isolamento entre testes); trava de critério segue provada em varredura-businessmap.pg e toque-coleta. Pareceres e lotes do K-234 (2b, L3, L4) na fila do back (fila1780).
+- 2026-11-23 21:54: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-187.md bc0a3a0c8ac4d1ae29ccdb0157116534369a71253e6d04ef27b981bea7f49309
+- 2026-11-23 21:56: E1.557 (revalidação do review da F11, d8dc59de, outro repositório) aprovada; com o QA E1.553, a F11 está verde. Portão aberto ao assistente para subir a F11 sozinha (fila1784); o K-584 segue na volta E1.554 e sobe depois.
+- 2026-11-23 22:10: F11 (K-533) mesclada no front (!120, 5d37f577, outro repositório; develop 90664e9f): pronto rc 0 e e2e da F11 13 verdes; promoção e publicação em curso.
+- 2026-11-23 22:12: E1.554 (volta do K-584) feita: e2e k466 com a frase atual do S1 e comentário apontando a fonte; texto literal das 10 frases e da genérica; mutante FLUXOS_PROC x ALVOS morto; 227 testes, tsc ok. Commit pedido (fila1788); depois revalidação de review e QA.
+- 2026-11-23 22:13: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-188.md 2826e98a8f7ad0607b1d6f224f5cfa34f90fca79531bafac906556d0a3c40fd2
+- 2026-11-23 22:13: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-134.md 83b66decf07c1ed292d6edc9c3ff39da93e4449e86997d2607a54911325afda4
+- 2026-11-23 22:16: E1.558 (review) e E1.559 (QA) do K-584 revalidados e aprovados no 3013dc22 (outro repositório): só testes no delta; e2e k466 2 de 2; mutante morto. Portão aberto ao assistente (fila1790); A2 do review (motivo técnico cru na Visão geral, porta do K-508) vira cartão.
+- 2026-11-23 22:16: F11 (K-533) publicada na homolog (aviso do assistente 22:16). K-584 com portão aberto, lote na fila (fila1790).
+- 2026-11-23 22:45: Lote do K-584 vermelho no e2e de API (13 falhas em 6 specs; pronto e e2e chromium verdes): parte espera o motivo cru (o K-584 troca motivo desconhecido pela frase genérica, de propósito) e parte espera P95 no gráfico do O2 (mudança do 113 já na develop). Rodada dos mesmos specs na develop sozinha pedida (fila1805) para separar.
+- 2026-11-23 22:49: Base da develop do front (90664e9f) sem o K-584 tem as mesmas falhas do e2e de API; nenhuma nova do K-584. Falhas registradas como conhecidas no cartão K-606; K-584 liberado para mesclar (fila1807).
+- 2026-11-23 22:59: K-584 publicado na homolog (aviso do assistente 22:59).
+- 2026-11-23 23:42: K548-4 mesclado na develop do back (!201, ee9a3990): pronto rc 0, test:pg 407 verdes.
+- 2026-11-24 00:36: K548-1 mesclado na develop do back (!202, 9cb8dd64): pronto rc 0, test:pg 407 verdes.
+- 2026-11-24 01:07: K-235 Lote 4 (20a) mesclado na develop do back (!203, bc244d4a): pronto rc 0, test:pg 407. Faltam a natureza (21a) e o Lote 5 docs do K-235.
+- 2026-11-24 01:52: K-565 mesclado na develop do back (!204, b99fd10b): pronto rc 0, test:pg 407.
+- 2026-11-24 03:11: K-569 mesclado na develop do back (!206, fd27c0dd): pronto rc 0, test:pg 407, e2e de métricas 100 verdes. Item 13 da fila1679 concluído (K548-1, K548-4, K-235 L4, K-565, K-569).
+- 2026-11-24 03:11: Item 13 do backlog fechado (K548-1, K548-4, K-235 L4, K-565, K-569 na develop do back). Fila do back: K-234 L2, 2b, L3, L4; depois K-598, K-599, K-593, K-594. Itens 8 (K-577 L3a) e 14 (K-572, F3) enfileirados (fila1822).
+- 2026-11-24 03:12: K-572 (correção dos e2e herdados, pareceres feitos) sobe antes da F3 (fila1823), com a lista de quais conhecidas passam a verdes.
+- 2026-11-24 03:26: Lote do K-234 L2 vermelho no test:pg (coleta-businessmap-qa.pg, o mesmo que o 2b corrigiu); orientação ao assistente: rodar o 2b, que leva o L2, ou levar a correção do 2b ao L2 (fila1824).
+- 2026-11-24 03:27: K-234 L2 não está contido no 2b e o merge traria código do 2b com conflito; decisão técnica: cherry-pick só do teste do 2b (238c0e8a, coleta-businessmap-qa.pg) no L2 e novo lote (fila1825).
+- 2026-11-24 03:50: K-572 (e2e herdados do front) mesclado (!128, 14e55366, outro repositório; develop 39771fd0): os 5 specs com 185 verdes e zero falha; a lista de conhecidas do K-572 fica vazia (fila1826); só as do K-606 (tests-api) seguem aceitas. Promoção e publicação em curso; depois a F3.
+- 2026-11-24 03:56: K-572 publicado na homolog (aviso do assistente 03:56).
+- 2026-11-24 04:22: K-234 Lote 2 mesclado na develop do back (!207, b7037518): pronto rc 0, test:pg 407. Seguem 2b, L3 e L4.
+- 2026-11-24 04:47: F3 (K-533, nomes antes de códigos) mesclada no front (!103, a981b304, outro repositório; develop 59819357): pronto rc 0 e e2e 194 verdes sem nenhuma falha; promoção e publicação em curso. Item 14 do backlog fechado com o K-572.
+- 2026-11-24 04:53: F3 publicada na homolog (aviso do assistente 04:53).
+- 2026-11-24 05:16: K-234 2b em conflito com a develop (data-model.md e pareceres do L2, que já entrou): pareceres pela develop e data-model.md para o node-backend juntar (fila1832). K-598 L1: suíte pg inteira com 1 falha no outbox.pg; E15.23 com o node-backend (brief 28).
+- 2026-11-24 05:16: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-81.md 7a05d289fbba6a80b0242b5d7c5921ae34540361a51b90e61d95cc9f91a30de3
+- 2026-11-24 05:18: E1.560 (merge do K-234 2b com a develop) feita: 6 conflitos resolvidos (2b mantém o L2; varredura com o corte do K-569 e a comparação do 2b, sem inicio_carga); 128 testes sem banco. test:pg dos 5 .pg e commit do merge pedidos (fila1835); review confere antes do lote. K-593: E11.11 com o node-backend para juntar com a develop.
+- 2026-11-24 05:21: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-189.md 4ab0566726010146bfee9c3c870434fb536fdf46a0cbc9a351c2b5d996103de9
+- 2026-11-24 05:25: E1.561 (review do merge do K-234 2b, 5f84045a) aprovado: nada da develop perdido (L2, K-569, K-545); remoção do inicio_carga correta; mutantes mortos. Portão do 2b aberto (fila1838); depois L3 e L4.
+- 2026-11-24 05:43: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-190.md bdcdf9ca81a9ee6926281152424d9f2e2dae5c118baf13cafb47acd9b018a7f8
+- 2026-11-24 05:44: Item 8 (K-577 L3a): 3 specs de tests-api contra a API mock, 16 verdes; commit b3319f9f, push sem force. Classe T (só testes): review E1.562 com o tech-lead.
+- 2026-11-24 05:45: E1.562 (review do K-577 L3a, b3319f9f) aprovado: só comentários, nenhuma asserção mudou, sem referência ao stub nos 3 specs; outros 3 arquivos ainda citam o stub e ficam para o L3b. Recomendado A1 (redação em motivo-nao-classificado-075-l5a.spec.ts:8) vira cartão. Portão aberto (fila1841).
+- 2026-11-24 05:45: fila1841 (K-577 L3a): review commitado (e89b8339), push sem force; MR e lote no fim da fila do back.
+- 2026-11-24 06:19: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-82.md cabfa17ed999e3c0fbe7c3543d40ed8f94eb14d2561dce8bd5846b7de381dc4a
+- 2026-11-24 06:19: Lote do K-234 2b (77fefed3, com merge da develop) vermelho só na cobertura do server (Branches 5121 de 5122); pg 415 verdes; nada mesclado. E1.563 (node-backend) acha e cobre o ramo.
+- 2026-11-24 06:20: fila1838: o ramo descoberto do 2b é de server/src/modulos/businessmap/toque-leitura.ts (58 de 59, arquivo sem mudança no 2b; algum teste ou dublê mudou). Fila do back segue sem o 2b (fila1847): K-598, K-593, K-594 B1, K-577 L3a; 2b, L3 e L4 depois do E1.563.
+- 2026-11-24 06:30: E1.563 feito: o ramo de toque-leitura.ts:142 era artefato do v8 (await só num lado do ternário, contagem negativa ao juntar workers); await incondicional, mesmo comportamento; cobertura do server 100 por cento (3297 testes). Commit pedido (fila1849); depois revisão rápida e o 2b volta à fila.
+- 2026-11-24 06:31: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-191.md 79a7b891256e32a4ff5139ad220f5b26bb677eae476ac64d1e106633edde6aea
+- 2026-11-24 06:33: E1.564 (revisão rápida do 2b, fc9b4bbf) aprovada: mesmo comportamento, mutante M14 morto, prettier do server fora do format:check (sem achado). 2b de volta ao fim da fila do back (fila1850).
+- 2026-11-24 07:10: Lote do K-577 L3a parou no install (ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY: node_modules antigo da worktree k577-l3, o pnpm pede confirmação sem terminal). Pedido o install com confirmModulesPurge=false só no comando (fila1855).
+- 2026-11-24 07:31: K-234 Lote 2b mesclado na develop do back (!208, squash bf7ff3a9; pronto rc 0, pg 416/416; MR sem pipeline, caso P-110-42). L3 e L4 do K-234 seguem na fila.
+- 2026-11-24 07:34: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-83.md 15b6a583b26051b54ae1fa4162f23c9e814bc428f96b6d8ed17ac037895c31ec
+- 2026-11-24 07:34: K-234 L3: merge da develop (com o 2b) deu conflito em 12 arquivos. Os 4 pareceres ficam do lado da develop pelo assistente (fila1858); código, testes e data-model.md com o node-backend (E1.565). K-577 L3a: o lote caiu numa queda momentânea do GitDev (já responde) e foi relançado.
+- 2026-11-24 07:39: E1.565 feito: 8 arquivos do L3 resolvidos (data-model, coleta e controle-coleta do lado do L3 mantendo recusaSemReconhecimento do 2b; varredura e seu teste do lado da develop com o corte do K-569; dublê e teste de coleta juntando os dois); typecheck e 3315 testes do server verdes. test:pg e commit do merge pedidos (fila1859); review do merge depois.
+- 2026-11-24 08:04: Item 8 (K-577 L3a) mesclado na develop do back (!209, squash 7294a921; pronto rc 0, pg 416/416; MR sem pipeline, caso P-110-42). O L3b (3 arquivos que ainda citam o stub) fica no K-608.
+- 2026-11-24 08:10: fila1859 (K-234 L3): test:pg inteiro verde (69 arquivos, 429); merge commitado (2b5e82f2), push sem force; L3 espera o review do merge.
+- 2026-11-24 08:51: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-192.md 68382cea3484d24a8c5933a9c37d7291643fde131e93de1ca9fc0c2c29cd658f
+- 2026-11-24 08:54: E1.566 (review do merge do K-234 L3, 2b5e82f2) aprovado: delta do L3 idêntico antes e depois do merge (só o dublê junta os dois lados); recusaSemReconhecimento do 2b mantida; K-569 intacto; 101 testes e 2 mutantes mortos. Portão do L3 aberto (fila1867).
+- 2026-11-24 09:33: Lote do K-234 L3 vermelho só no desempenho do mock (ADR 0003, T6 2a chamada 300,4 ms contra 300, carga 8 a 9); pg 429 verdes. Mesma causa do K-593 (K-611). Plano: janela quieta sem agentes para os lotes, um por vez: K-593, K-234 L3, K-594 B1, K-614 (fila1884).
+- 2026-11-24 10:20: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-84.md 890145e7ba1317d0293adb1553acf3b9302131a0c35c68fab687fb5ee8f1456d
+- 2026-11-24 10:20: Janela: lote do K-234 L3 (4e5e2397) vermelho só na cobertura do server (Branches 5148 de 5149); pg 429 verdes. E1.567 (node-backend, 1 worker) acha e cobre o ramo.
+- 2026-11-24 10:38: E1.567 feito: o ramo era real (controle-coleta.ts:108, base da lista sem finalizado_em, do L3); coberto por teste novo com banco falso, sem mudar código; cobertura do server 100 por cento, 3316 testes. Commit pedido (fila1896); revisão rápida antes do lote.
+- 2026-11-24 12:11: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-193.md 5dc8fc8065c98082a2f7881edef59f5dd67514176bc33adb6da560dc32711163
+- 2026-11-24 12:14: E1.568 (revisão rápida do K-234 L3, c24085dc) aprovada: teste novo prova o comportamento (4 mutantes mortos), merge 4e5e2397 sem perda. Portão aberto, lote agora (fila1903); é o último do back antes da subida.
+- 2026-11-24 12:26: Lote do K-234 L3 caiu de novo só no desempenho do mock (T6 p95 301,2 contra 300) com um agente do front rodando a suíte com cobertura ao mesmo tempo; pg 433 verdes. Regra do time a partir daqui: nenhum agente com suíte pesada durante lote do back (fila1907). Relança quando o agente do front terminar.
+- 2026-11-24 13:10: K-234 L3 mesclado na develop do back (!213, squash 91afdd4f; pronto rc 0, pg 433/433). Falta o L4 do K-234.
