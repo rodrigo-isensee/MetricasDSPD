@@ -295,6 +295,15 @@ describe('cliente HTTP: 401, 403 e 429', () => {
     expect(f.pedidos).toHaveLength(2);
   });
 
+  it('429 esgotado (5 esperas) vira indisponivel com esperaSugeridaMs igual ao retry_after (K-644)', async () => {
+    const f = await novo((_q, r) => json(r, 429, { retry_after: 7 }));
+    const k = relogio();
+    const e = await falhaDe(criarClienteHttp(cfg(f.url), k).get('/boards'));
+    expect(e).toMatchObject({ tipo: 'indisponivel', status: 429, causa: 'HTTP 429', esperaSugeridaMs: 7000 });
+    expect(k.esperas).toEqual([7000, 7000, 7000, 7000, 7000]);
+    expect(f.pedidos).toHaveLength(6);
+  });
+
   it('429: usa o cabeçalho Retry-After sem corpo válido; sem nada, 60 s; limites de 1 s e 120 s', async () => {
     const casos: [Resposta, number][] = [
       [(_q, r) => { r.writeHead(429, { 'retry-after': '3' }); r.end('não é json'); }, 3000],

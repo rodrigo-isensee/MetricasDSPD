@@ -315,16 +315,88 @@ describe('F3: falhas (só código e id, nunca texto)', () => {
   });
 
   it('K-613: 429 curto esgotado grava indisponivel (HTTP 429) e a coleta segue para o próximo stream; o 429 longo continua fatal', async () => {
-    const m = await montar({ cards: { '35|active': [card(1)], '35|discarded': [card(9, { discarded_at: '2026-01-01T00:00:00Z' })] }, porPagina: 100, users: {}, status: { '35|archived': 429 }, corpos: {} });
+    const esperas: number[] = [];
+    const m = await montar({ cards: { '35|active': [card(1)], '35|discarded': [card(9, { discarded_at: '2026-01-01T00:00:00Z' })] }, porPagina: 100, users: {}, status: { '35|archived': 429 }, corpos: {} }, {}, [35],
+      { dormir: (ms) => { esperas.push(ms); return Promise.resolve(); } });
     const r = await coletarCards(m.deps, carga);
     expect(r).toMatchObject({ estado: 'parcial', falhas: { indisponivel: 1 } });
     expect(r.streams.map((s) => [s.estado, s.lidos, s.falhas])).toEqual([['active', 1, 0], ['archived', 0, 1], ['discarded', 1, 0]]);
-    expect(m.banco.estado.falhas).toEqual([{ entidade: 'card_35_archived', idOrigem: null, erro: 'indisponivel (HTTP 429)' }]);
+    // K-644: 1 leitura + 3 repetições (padrão), cada espera limitada ao teto; o número de leituras fica em `tentativas`
+    expect(m.banco.estado.falhas).toEqual([{ entidade: 'card_35_archived', idOrigem: null, erro: 'indisponivel (HTTP 429)', tentativas: 4 }]);
+    expect(esperas).toEqual([60_000, 60_000, 60_000]);
     const longo = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35]);
     const cliente = { ...longo.deps.cliente, get: () => Promise.reject(new ErroBusinessMap('limite-requisicoes', 'x', 429)) } as unknown as DepsColeta['cliente'];
     const rl = await coletarCards({ ...longo.deps, cliente }, carga);
     expect(rl.streams.length).toBeLessThan(3);
     expect(rl.falhas).toMatchObject({ 'limite-requisicoes': 1 });
+  });
+
+  describe('K-644: 429 isolado espera e repete a página antes de falhar', () => {
+    const erro429 = (ms?: number): ErroBusinessMap => new ErroBusinessMap('indisponivel', 'x', 429, 'HTTP 429', ms);
+    /** Cliente que falha as primeiras `n` leituras de `/cards` com 429 esgotado e depois delega ao servidor falso. */
+    const comFalhas = (m: Montagem, n: number, ms?: number): { chamadas: () => number } => {
+      const real = m.deps.cliente.get;
+      let falhou = 0;
+      m.deps.cliente = { get: ((caminho: string, o: never) => (caminho === '/cards' && falhou < n ? (falhou += 1, Promise.reject(erro429(ms))) : real(caminho, o))) as never };
+      return { chamadas: () => falhou };
+    };
+
+    it('429 seguido de sucesso não vira parcial: espera o Retry-After sugerido, relê a mesma página e a coleta fecha em sucesso sem falha gravada', async () => {
+      const esperas: number[] = [];
+      const m = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: USUARIOS, status: {}, corpos: {} }, {}, [35], { dormir: (ms) => { esperas.push(ms); return Promise.resolve(); } });
+      const f = comFalhas(m, 2, 7000);
+      const r = await coletarCards(m.deps, carga);
+      expect(f.chamadas()).toBe(2);
+      expect(r).toMatchObject({ estado: 'sucesso', falhas: {} });
+      expect(r.streams.find((s) => s.estado === 'active')).toMatchObject({ lidos: 1, falhas: 0 });
+      expect(m.banco.estado.falhas).toEqual([]);
+      expect(esperas).toEqual([7000, 7000]);
+    });
+
+    it('A6: a repetição que dá certo deixa rastro (tentativa e espera, nada mais); sem repetição não há evento', async () => {
+      const eventos: unknown[] = [];
+      const m = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: USUARIOS, status: {}, corpos: {} }, {}, [35], { dormir: () => Promise.resolve(), registrarRetentativa: (e) => eventos.push(e) });
+      comFalhas(m, 2, 7000);
+      expect((await coletarCards(m.deps, carga)).estado).toBe('sucesso');
+      expect(eventos).toEqual([{ evento: 'retentativa-429', tentativa: 1, esperaMs: 7000 }, { evento: 'retentativa-429', tentativa: 2, esperaMs: 7000 }, { evento: 'retentativa-429-ok', leituras: 3 }]);
+      const limpa: unknown[] = [];
+      const n = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: USUARIOS, status: {}, corpos: {} }, {}, [35], { registrarRetentativa: (e) => limpa.push(e) });
+      expect((await coletarCards(n.deps, carga)).estado).toBe('sucesso');
+      expect(limpa).toEqual([]);
+    });
+
+    it('a espera é limitada pelo teto do parâmetro (espera429MaxMs), mesmo com Retry-After maior', async () => {
+      const esperas: number[] = [];
+      const m = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35], { espera429MaxMs: 5000, dormir: (ms) => { esperas.push(ms); return Promise.resolve(); } });
+      comFalhas(m, 1, 120_000);
+      expect((await coletarCards(m.deps, carga)).estado).toBe('sucesso');
+      expect(esperas).toEqual([5000]);
+    });
+
+    it('429 além do teto de tentativas vira parcial e as leituras gastas ficam em ctl_coleta_falha.tentativas', async () => {
+      const m = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35], { tentativas429: 2, dormir: () => Promise.resolve() });
+      const f = comFalhas(m, 99, 1000);
+      const r = await coletarCards(m.deps, carga);
+      expect(f.chamadas()).toBe(3 * 3); // 3 streams x (1 leitura + 2 repetições)
+      expect(r).toMatchObject({ estado: 'falha', falhas: { indisponivel: 3 } });
+      expect(m.banco.estado.falhas.map((x) => [x.entidade, x.erro, x.tentativas])).toEqual([
+        ['card_35_active', 'indisponivel (HTTP 429)', 3], ['card_35_archived', 'indisponivel (HTTP 429)', 3], ['card_35_discarded', 'indisponivel (HTTP 429)', 3],
+      ]);
+    });
+
+    it('tentativas429 = 0 desliga a repetição; erro que não é 429 esgotado (500, limite-requisicoes, autenticação) nunca é repetido', async () => {
+      const m = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35], { tentativas429: 0, dormir: () => Promise.reject(new Error('não deve esperar')) });
+      comFalhas(m, 99);
+      expect((await coletarCards(m.deps, carga)).falhas).toMatchObject({ indisponivel: 3 });
+      expect(m.banco.estado.falhas.every((x) => x.tentativas === undefined)).toBe(true); // 1 leitura = padrão da coluna
+      for (const e of [new ErroBusinessMap('indisponivel', 'x', 503, 'HTTP 503'), new ErroBusinessMap('limite-requisicoes', 'x', 429), new ErroBusinessMap('autenticacao', 'x', 401)]) {
+        const n = await montar({ cards: { '35|active': [card(1)] }, porPagina: 100, users: {}, status: {}, corpos: {} }, {}, [35], { dormir: () => Promise.reject(new Error('não deve esperar')) });
+        let chamadas = 0;
+        n.deps.cliente = { get: ((caminho: string) => { if (caminho === '/cards') chamadas += 1; return caminho === '/cards' ? Promise.reject(e) : Promise.resolve({ data: [] }); }) as never };
+        await coletarCards(n.deps, carga);
+        expect(chamadas).toBe(e.tipo === 'indisponivel' ? 3 : 1); // 503 segue para os 3 streams, uma leitura cada; os fatais param no primeiro
+      }
+    });
   });
 
   it('autenticação (401) é fatal: para a execução, não pede nomes e fecha como falha com a categoria', async () => {

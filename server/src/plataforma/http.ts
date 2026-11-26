@@ -145,6 +145,8 @@ export class ErroBusinessMap extends Error {
     readonly status?: number,
     /** Última causa da falha de disponibilidade: `HTTP <status>` ou `rede` (sem URL, sem corpo, sem dado de pessoa). */
     readonly causa?: string,
+    /** K-644: espera sugerida pelo último 429 (ms, já limitada a `RETRY_AFTER_MAXIMO_S`); só em `indisponivel` por 429 esgotado. Quem chama decide se espera mais e tenta de novo. */
+    readonly esperaSugeridaMs?: number,
   ) {
     super(mensagem);
     this.name = 'ErroBusinessMap';
@@ -368,7 +370,7 @@ export function criarClienteHttp(cfg: ConfigHttp, deps: DepsHttp = {}) {
             interromper(new ErroBusinessMap('limite-requisicoes', `GET ${caminho}: retry_after acima de ${RETRY_AFTER_MAXIMO_S} s; execução interrompida`, 429));
           }
           const espera = segundos * 1000;
-          if (esperas >= MAX_ESPERAS_429) throw new ErroBusinessMap('indisponivel', `GET ${caminho}: limite de 429 esgotado`, 429, 'HTTP 429');
+          if (esperas >= MAX_ESPERAS_429) throw new ErroBusinessMap('indisponivel', `GET ${caminho}: limite de 429 esgotado`, 429, 'HTTP 429', espera);
           esperas += 1;
           log({ evento: 'espera-429', caminho, status, esperaMs: espera });
           await dormir(espera);
