@@ -1,5 +1,5 @@
 import { CAUSAS_RAIZ_BUG, type FiltrosFluxo, type ResultadoO27 } from '@metricas-dspd/contratos'
-import { taxa } from '../core/estatistica'
+import { amostraPequena, taxa } from '../core/estatistica'
 import { ehBugCard } from './apoio'
 import { baseAmostral, criterios, dentro, janelaPercentis, periodoDe, selecionar } from './comum'
 import { instanteDoDescarte } from './descartado'
@@ -14,7 +14,7 @@ const CODIGOS: ReadonlySet<string> = new Set(CAUSAS_RAIZ_BUG.map((c) => c.codigo
 /**
  * O27: causa raiz dos bugs do BusinessMap (campo 48), por tipo. Entram os bugs fechados na janela de 12 semanas: concluídos ou descartados
  * (arquivados entram; excluídos e subtarefas ficam fora). O filtro de tipo não atua (cada tipo é uma coluna). O mínimo de 20 vale por tipo
- * sobre os bugs com causa; sem causa (ou com valor fora do domínio) conta à parte e nunca entra no denominador. Nenhum dado do Acelerato.
+ * sobre os bugs com causa (de 1 a 19: `causasAmostraPequena`, ADR 0039); sem causa (ou com valor fora do domínio) conta à parte e nunca entra no denominador. Nenhum dado do Acelerato.
  */
 export function calcularO27(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO27 {
   const periodo = periodoDe(ctx, f)
@@ -30,13 +30,13 @@ export function calcularO27(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO27 {
       return dentro(ctx, instante, janela)
     })
   /** As 12 opções do campo, na ordem do campo, com n e % sobre os bugs com causa; `null` abaixo de 20 (a taxa da biblioteca não publica). */
-  const causasDe = (comCausa: number, conta: (codigo: string) => number) => {
-    const linhas = CAUSAS_RAIZ_BUG.flatMap((c) => {
-      const t = taxa(conta(c.codigo), comCausa)
-      return t.status === 'ok' ? [{ causa: c.codigo, rotulo: c.rotulo, n: t.k, pct: t.pct }] : []
+  const linhasDe = (comCausa: number, conta: (codigo: string) => number) =>
+    CAUSAS_RAIZ_BUG.map((c) => {
+      const k = conta(c.codigo)
+      return { causa: c.codigo, rotulo: c.rotulo, n: k, pct: (k / comCausa) * 100 }
     })
-    return linhas.length > 0 ? linhas : null
-  }
+  const causasDe = (comCausa: number, conta: (codigo: string) => number) =>
+    taxa(0, comCausa).status === 'ok' ? linhasDe(comCausa, conta) : null
   const porTipo = TIPOS_BUG.map((tipo) => {
     const doTipo = fechados.filter((m) => m.card.tipo === tipo)
     const causaDe = (m: (typeof doTipo)[number]): string | null =>
@@ -50,6 +50,15 @@ export function calcularO27(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO27 {
       naoInformada: doTipo.length - comCausa.length,
       comCausa: comCausa.length,
       causas: causasDe(comCausa.length, conta),
+      // De 1 a 19 bugs com causa (ADR 0039, decisão 11a): `causas` segue `null` e o irmão traz as linhas e o n.
+      ...(amostraPequena(comCausa.length)
+        ? {
+            causasAmostraPequena: {
+              n: comCausa.length,
+              valor: linhasDe(comCausa.length, conta),
+            },
+          }
+        : {}),
     }
   })
   return {

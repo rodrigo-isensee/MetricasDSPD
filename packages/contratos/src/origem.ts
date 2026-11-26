@@ -113,6 +113,8 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'E4',
   // Pedido 110 (E2.321, P-110-52): a Visão geral usa o dado real; só compõe as partes de métricas reais (O/T/S e as esperas FL1 e SUST), e o Estratégico, FL2 e FL3 saem sem dado com o motivo.
   'VISAO_GERAL',
+  // Pedido 113 (E18.45, O27): o O27 lê a base real (campo Causa Raiz dos bugs do BusinessMap); de 1 a 19 bugs com causa sai a amostra pequena (ADR 0039).
+  'O27',
 ])
 
 /**
@@ -190,6 +192,7 @@ export const O26_DATA_DADO_REAL = '01/02/2027'
 export const MOTIVO_O26_HISTORICO_RESPONSAVEIS = `A base guarda a troca de responsável dos cards desde ${O26_INICIO_HISTORICO_RESPONSAVEIS}; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de ${O26_DATA_DADO_REAL}.`
 
 /**
+ * Pedido 113 (E18.45): o O27 entrou no mapa real e a constante deixou de ser usada pelo mapa de motivos; fica exportada (o front a conhece).
  * Pedido 105 (E7.218, O27): o O27 só entra no mapa real depois da carga real do campo Causa Raiz (bm:ref-sync, recoleta completa dos bugs e
  * bm:projetar); até lá, publicar seria uma coluna inteira de "não informada". Frase em minúsculas sem ponto final.
  */
@@ -209,7 +212,6 @@ export const MOTIVO_O22_AGUARDANDO_CARGA =
  */
 export const MOTIVO_ORIGEM_MOCK: Partial<Record<MetricaId, string>> = {
   O26: MOTIVO_O26_HISTORICO_RESPONSAVEIS,
-  O27: MOTIVO_O27_AGUARDANDO_CARGA,
 }
 
 /** Motivo genérico da métrica fora do mapa real que não tem motivo próprio (O23, O24, FL2, FL3, Visão geral e a tendência da sustentação). */

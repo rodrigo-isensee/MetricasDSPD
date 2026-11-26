@@ -184,12 +184,16 @@ describe('origem do cartão (pedido 060)', () => {
   })
 })
 
+// A tela diz 1 cartão no singular e n cartões no plural; o texto esperado segue o mesmo número.
+const textoCartoesSemDadoReal = (n: number) =>
+  `${n} ${n === 1 ? 'cartão' : 'cartões'} sem dado real`
+
 describe('painel com API real: estado "Sem dado real" por cartão e nota do cabeçalho', () => {
   it('O26 mostra Sem dado real e o motivo, sem número nem selo fictício; O2 segue com dado; o cabeçalho conta', async () => {
     renderizarApp('/operacional?cadencia=semanal#o26', fonteApi())
     const nota = await screen.findByTestId('nota-sem-dado-real-operacional')
     const n = contarSemDadoReal('operacional', 'api')
-    expect(nota).toHaveTextContent(`${n} cartões sem dado real`)
+    expect(nota).toHaveTextContent(textoCartoesSemDadoReal(n))
     const o12 = await screen.findByTestId('metrica-O26')
     const estado = await within(o12).findByTestId('estado-sem-dado-real-O26')
     expect(estado).toHaveTextContent('Sem dado real')
@@ -207,7 +211,7 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
   it('no Tático a nota conta os cartões sem dado real, e o T5 está entre eles', async () => {
     renderizarApp('/tatico', fonteApi())
     const nota = await screen.findByTestId('nota-sem-dado-real-tatico')
-    expect(nota).toHaveTextContent(`${contarSemDadoReal('tatico', 'api')} cartões sem dado real`)
+    expect(nota).toHaveTextContent(textoCartoesSemDadoReal(contarSemDadoReal('tatico', 'api')))
     const t5 = await screen.findByTestId('metrica-T5')
     expect(await within(t5).findByTestId('estado-sem-dado-real-T5')).toBeInTheDocument()
     expect(within(t5).queryByTestId('selo-ficticio')).not.toBeInTheDocument()
@@ -229,7 +233,7 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
   it('acessibilidade: o estado e a nota dizem em texto, com ícone decorativo (nunca só cor)', async () => {
     renderizarApp('/operacional?cadencia=semanal#o26', fonteApi())
     const nota = await screen.findByTestId('nota-sem-dado-real-operacional')
-    expect(nota.textContent.trim()).toMatch(/cartões sem dado real$/)
+    expect(nota.textContent.trim()).toMatch(/cart(ão|ões) sem dado real$/)
     expect(nota.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     const o15 = await screen.findByTestId('metrica-O26')
     const estado = await within(o15).findByTestId('estado-sem-dado-real-O26')

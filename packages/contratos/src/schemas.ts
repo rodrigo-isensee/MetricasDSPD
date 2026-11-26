@@ -1185,6 +1185,13 @@ const rotulosCausaBug = CAUSAS_RAIZ_BUG.map((c) => c.rotulo) as [
   ...(typeof CAUSAS_RAIZ_BUG)[number]['rotulo'][],
 ]
 
+const linhaCausaBug = z.object({
+  causa: z.enum(codigosCausaBug),
+  rotulo: z.enum(rotulosCausaBug),
+  n: z.number().int().min(0),
+  pct: z.number(),
+})
+
 /**
  * O27 (Operacional, fonte BusinessMap): causa raiz dos bugs fechados (concluídos ou descartados) na janela de 12 semanas. Uma coluna por tipo
  * (Bug interno e Defeito em produção), nunca uma soma dos dois. `n` = bugs fechados do tipo; `naoInformada` = sem causa ou com valor fora do
@@ -1202,16 +1209,9 @@ export const resultadoO27 = z.object({
       naoEBug: z.number().int().min(0),
       naoInformada: z.number().int().min(0),
       comCausa: z.number().int().min(0),
-      causas: z
-        .array(
-          z.object({
-            causa: z.enum(codigosCausaBug),
-            rotulo: z.enum(rotulosCausaBug),
-            n: z.number().int().min(0),
-            pct: z.number(),
-          }),
-        )
-        .nullable(),
+      causas: z.array(linhaCausaBug).nullable(),
+      /** Pedido 113 (E18.45, ADR 0039, decisão 11a): de 1 a 19 bugs com causa, as mesmas linhas de `causas` (que segue `null`), com o `n`. Ausente com 0 ou com 20 ou mais. */
+      causasAmostraPequena: amostraPequenaSchema(z.array(linhaCausaBug)).optional(),
     }),
   ),
   porSistema: z.null(),

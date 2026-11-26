@@ -8,8 +8,8 @@ import { semear } from '../src/plataforma/db/seed.js';
 import { poolDe, url } from './pg/ctx.js';
 
 // Pedido 105 (E7.218, L2 do O27): a leitura da coluna `dim_card.causa_raiz` pelo papel `dspd_api` (GRANT por coluna) e o cálculo da biblioteca sobre ela.
-// Base semeada em schemas próprios; os bugs entram no formato que a coleta grava (código do domínio, ou nulo). O O27 ainda não está no mapa de origem
-// real (só entra com a carga real): na API real ele responde "sem dado real"; o cálculo é provado em modo mock, que lê a mesma base semeada.
+// Base semeada em schemas próprios; os bugs entram no formato que a coleta grava (código do domínio, ou nulo). O O27 entrou no mapa de origem
+// real no pedido 113 (E18.45): na API real ele lê a mesma base semeada e responde com dado; sem a coluna Sistema afetado, porSistema segue nulo com o motivo.
 const d = describe.skipIf(!url);
 const AGORA = new Date('2026-10-10T15:00:00Z');
 type Coluna = { tipo: string; n: number; naoEBug: number; naoInformada: number; comCausa: number; causas: { causa: string; n: number; pct: number }[] | null };
@@ -84,10 +84,14 @@ d('O27 Causa raiz dos bugs (105, E7.218): PostgreSQL, papel dspd_api', () => {
     expect(coluna(r.corpo, 'Bug interno')).toMatchObject({ n: 30, naoInformada: 11, comCausa: 19, causas: null });
   }, 60_000);
 
-  it('na API real, antes da carga real, o O27 responde "sem dado real" com o motivo, sem ler nada', async () => {
+  it('na API real o O27 é real (pedido 113, E18.45): lê a base semeada, janela de 12 semanas, e por sistema segue nulo com o motivo do campo Sistema afetado', async () => {
     const r = await o27(false);
     expect(r.status).toBe(200);
-    expect(r.corpo).toMatchObject({ estado: 'sem-dado-real', metrica: 'O27' });
-    expect(r.texto).toMatch(/Causa Raiz/);
+    expect(r.corpo).not.toHaveProperty('estado');
+    expect(r.corpo).toMatchObject({ base: { n: 30, unidade: 'bugs fechados' }, porSistema: null });
+    expect(r.corpo.motivoPorSistema).toMatch(/aguardando o campo Sistema afetado/);
+    const j = (r.corpo as unknown as { base: { janela: { inicio: string; fim: string } } }).base.janela;
+    expect(Math.round((Date.parse(j.fim) - Date.parse(j.inicio)) / 86_400_000 / 7)).toBe(12);
+    expect(coluna(r.corpo, 'Bug interno')).toMatchObject({ n: 30, comCausa: 19, naoInformada: 11, causas: null });
   }, 60_000);
 });
