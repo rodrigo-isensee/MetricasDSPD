@@ -3,7 +3,6 @@
 - **Modo:** verificar (QA exploratório e por cálculo independente; correções viram cartões)
 - **Objetivo:** achar erros de cálculo, de texto e de apresentação nas métricas dos painéis Operacional, Sustentação, Apontamento e Tático.
 - **Clareza:** 2 confirmado; 1 técnico; 0 suposição; 0 perguntas
-- **Depende de:** nada.
 
 ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..."
 
@@ -46,6 +45,22 @@ ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas me
 - E2.20 (react-frontend): K-660, textos do Apontamento da bateria (A3 a A8, sem o mapa diário).
 - E2.21 (react-frontend): K-661, mapa dia a dia do Apontamento com as células zero da biblioteca e marca do mês em andamento.
 - E2.22 (node-backend): lote B1a do desenho 115-consertos-calculo (mesesEntre com o mês parcial e versão de critério), com a exceção da P-115-6.
+- E2.23 (react-frontend): K-662, testes quebrados pela troca de metricas e mock para 0.6.0 (calibração e sustentação).
+- E2.24 (tech-lead): code review do lote B1a (meses parciais) no head 37424bb6.
+- E2.25 (qa-engineer): QA do lote B1a (meses parciais) no head 37424bb6.
+- E2.26 (tech-lead): code review de quatro itens de front da bateria (K-662, K-661, textos do Tático, textos do Apontamento), um parecer por item.
+- E2.27 (qa-engineer): QA dos mesmos quatro itens de front, um parecer por item.
+- E2.28 (ux-designer): revisão de UX dos mesmos quatro itens de front, um parecer por item.
+- E2.29 (tech-lead): plano em lotes do K-658 (regra 4a na tela com os pacotes 0.7.0 publicados): F0 subir o front para 0.7.0 e os cartões que faltam.
+- E2.30 (react-frontend): voltas únicas do K-662 e dos textos do Tático (review E2.26, QA E2.27, UX E2.28).
+- E2.31 (react-frontend): voltas únicas do K-661 e dos textos do Apontamento (QA E2.27 e recomendados baratos de review e UX).
+- E2.32 (tech-lead): revalida o review do K-661 (dfc28b1) e dos textos do Apontamento (c9ab3ab) pela volta E2.31.
+- E2.33 (qa-engineer): revalida o QA do K-661 e dos textos do Apontamento pela volta E2.31.
+- E2.34 (ux-designer): revalida a revisão de UX do K-661 e dos textos do Apontamento pela volta E2.31.
+- E2.35 (tech-lead): revalida o review do K-662 e dos textos do Tático pela volta E2.30.
+- E2.36 (qa-engineer): revalida o QA do K-662 e dos textos do Tático pela volta E2.30.
+- E2.37 (ux-designer): revalida a revisão de UX do K-662 e dos textos do Tático pela volta E2.30 (só leitura).
+- E2.38 (react-frontend): volta dos textos do Apontamento pelo lote do front: 4 erros de lint no-unnecessary-condition em textos-plural-telas.test.tsx.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:03): Dono 26/11 08:06 na sessão; cartão K-653 → "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..." · cartão: E1
@@ -108,3 +123,43 @@ DECISÃO DO DONO (2026-11-26 11:43): P-115-6, dono 26/11 via assistente 11:43: o
 - 2026-11-26 11:47: E2.19 textos do Tático entregues sem o T4 (D5, D7 com rotuloProjeto, D8, D10 mesmo período seis meses antes, D11, D12, D13, D14); 68 testes. Pendências: plural do T4 fica no F1a; D7 na dispersão do T7 precisa do projetoId no contrato (back, cartão); conferir o mapeamento do D14 contra o t3.ts no review.
 - 2026-11-26 11:50: E2.21 K-661 entregue: célula de faixa zero vale como ausência no mapa e na tabela; fixture com uma célula por dia como a biblioteca; 300 testes. A2 é do back (capacidade.ts:82): cartão K-666. fila2315: commits do K-661 e dos textos do Tático.
 - 2026-11-26 11:50: E2.20 textos do Apontamento entregues (A3 plurais com fmtApontamentos, A4, A6, A7, jargão flags); 302 testes. A5 espera os contratos 0.7.0 publicados (o L4b está na develop do back, mas o pacote 0.6.0 não tem o pct); A8 precisa do id do projeto no achado (back, cartão). fila2316: commit.
+- 2026-11-26 12:06: E2.22 B1a entregue: mesesEntre corta o primeiro e o último mês no período, Balde com parcial (interno), versão criterio-2026-11-26-meses-parciais com os 21 ids; 25 linhas de produção; 21 páginas geradas (fora do teto, P-115-6 = 2a); sem aceite (schema igual); testes novos com propriedade e as 21 métricas; vermelho na base 122 de 143. Divergências com o oráculo do QA: O12 12s 36 vencidos (não 30), O7 entrou 1.617 (não 1.632, 15 excluídos): o QA refaz no reteste. fila2319: commit; review e QA a seguir.
+- 2026-11-26 12:16: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-7.md 18de0434709651ddee325b68b4ae45b1ca129a13a91a00599b59e6e2901abe3e
+- 2026-11-26 12:20: Lote do front VERDE: textos da Sustentação (K-660, DEF-4 a DEF-9 com a volta) mesclados (!163, 5c1aa3be); develop do front b4c8465e.
+- 2026-11-26 12:20: Homolog do front publicada com os textos da Sustentação (pipeline 193738, homolog 3c428f6b, deploy 12:19). Observação: o bundle informado é o mesmo de antes (index-DKNpQqkx.js); conferir com o assistente se o build pegou o merge.
+- 2026-11-26 12:38: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-6.md b3369d9bb8086965fc9a82d7a734df4e9b863cbd2740e09c21bbc856e030c363
+- 2026-11-26 12:38: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-7.md 4dd29bf51a232fc4f5107ce88e21d48af680f225dcca07556430738a2cd5cec0
+- 2026-11-26 12:48: E2.24 review do B1a aprovado (corte por mês provado por propriedade, 20 chamadas conferidas, recontagem própria confirma O7 1.617 e O12 202 acordos e 36 vencidos, T2.6 com 21 ids, 8 mutantes mortos, teto 66 linhas à mão). A1 e A2 recomendados (data em apuração até do O18; teste do O11 fraco). Falta o QA E2.25.
+- 2026-11-26 12:48: E2.25 QA do B1a aprovado (recontagem independente: S3 e S7 4s 202, 12s 575; O12 12s 202 e 36, 4s 109 e 24; O7 1.617; vermelho na base; 11 de 12 mutantes mortos, M12 em campo interno vira A1). B1a aprovado em review e QA; fila2323: commit dos pareceres e lote depois do B3.
+- 2026-11-26 12:51: E2.23 K-662: as 4 falhas eram dados novos do mock 0.6.0 (não defeito de tela); testes ajustados sem afrouxar (calibração P2 85 de 98, S1 P1 com 4 itens, S2, S4 com P3); vitest de web/src/features 1867 verdes. fila2325: commits da versão e dos textos do O9; review e QA no sha.
+- 2026-11-26 12:54: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-7.md 053f9cf2a06d6a25c42c2f97bcb227c1523fd9ede394408d04fe235e4bca5617
+- 2026-11-26 12:54: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-8.md 05e98bb7981c987393f29c53c8d7c6515780d9ce3c5564fece82595019274ddc
+- 2026-11-26 12:54: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-2.md ba0be1b28750c51f38aded6df615ed5b5c2edb7170b00bae23598c0546a2944f
+- 2026-11-26 12:58: E2.28 UX dos quatro itens de front aprovada com ressalvas, sem bloqueante: K-662 (glossário termos.ts:198 e :201 e meta do O9 ainda com os nomes antigos), K-661 (rótulo de leitor de tela do dia vazio, distinção só por tom, Como ler com a faixa 0 h), Tático (rádio do T3, dispersão do T7, plural do T4 e meta trimestre do T4 ficam para o F1a e o lote do T4), Apontamento (jargão heurística, dicionário e worklog). Viram cartão ou entram na volta se review e QA trouxerem bloqueante.
+- 2026-11-26 13:09: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-8.md 0796308d1cbb74018541a5cdacfa58be3a5823c6561d1d7f3257e513d30924e2
+- 2026-11-26 13:15: E2.26 review dos quatro itens: K-662 reprovado (A1 contrato-0-6-0.test.ts:84 cai com o mock 0.6.0; A2 pergunta do O9 no catalogo-metricas.ts:90); K-661 aprovado; Tático reprovado (A1 notas-sem-simulado.test.ts:22 com o texto antigo; A2 CartaoT3.tsx:26 compara q === 1 com tempo fracionário, o 1 dias continua); Apontamento aprovado. Os vermelhos estão fora dos arquivos que o autor testou: na volta, vitest inteiro do web. Volta única de K-662 e Tático quando o QA E2.27 sair.
+- 2026-11-26 13:28: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-8.md 7ec171c4a15fbf1b01867eee896f0548d1f291d2c2ffa5febced36279602bf1f
+- 2026-11-26 13:28: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-9.md 9cb7b321f00830218c196362dab19f0625680892ec965961fa9c68caf88b9b2c
+- 2026-11-26 13:28: E2.27 QA dos quatro itens de front: os quatro com defeitos de teste ou texto (K-662 pergunta e meta do O9 e nota sem teste; K-661 tabela alternativa sem teste do zero; Tático plural do T4 e testes dos plurais; Apontamento testes dos plurais do KPI e da matriz). E2.30 (K-662 e Tático) e E2.31 (K-661 e Apontamento) voltas únicas disparadas, com o vitest inteiro do web.
+- 2026-11-26 13:41: E2.29 plano do K-658 entregue (docs/architecture/115-k658-regra-4a-0-7-0.md): F0 sobe o front para 0.7.0 (typecheck limpo; 12 falhas de teste por versão e mock), 15 lotes L1 a L15 por cartão, classe N; L1 depende do K-662; O2, S1, T5 e T7 esperam o L10 do back; o F0 do 115-consertos vira F0b para a 0.8.0. Início depois do merge do K-662.
+- 2026-11-26 14:22: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-10.md 8451a7f7728405c011f896d385a296afd26bf1ad18129cdbc268c361bac19cd9
+- 2026-11-26 14:22: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-3.md 0a7b0f423e87c38cc5972117504f503f2756bbad0af4e98e45c641fe9889fe60
+- 2026-11-26 14:22: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-10.md d79542b97e727e1c923a5b1b15706251ea279da56c1837b782e7452d964e4c2d
+- 2026-11-26 14:24: E2.31 voltas do K-661 (dfc28b1) e dos textos do Apontamento (c9ab3ab) entregues; revalidações E2.32 (review), E2.33 (QA) e E2.34 (UX) disparadas. Suíte inteira do web dá timeout falso quando roda em paralelo: só os arquivos tocados nas revalidações.
+- 2026-11-26 14:26: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-4.md 7f27231d510056bbb9ff2bfc4ccdc1ca85680dde4d260e54f035335096e0f50a
+- 2026-11-26 14:26: E2.34 primeira tentativa não cumprida: o brief pedia forge-check e testes a um ux-designer sem Bash (erro do Jarvis no brief). Refeito só por leitura com os deltas extraídos (ux-k661.diff e ux-k660.diff); brief ux-designer-4. Para a retrospectiva: brief de UX nunca pede comando.
+- 2026-11-26 14:26: E2.34 UX revalidada: K-661 aprovado (A2 visual do dia útil vazio fica recomendado, vira cartão); textos do Apontamento aprovados. Aguarda review E2.32 e QA E2.33.
+- 2026-11-26 14:30: E2.33 QA revalidado: K-661 (dfc28b1) e textos do Apontamento (c9ab3ab) aprovados; mutantes K2 e P2 a P6 morrem. Falta só o review E2.32.
+- 2026-11-26 14:34: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-11.md f83ff37d40c76a281fe354d3203e4872c75ba478d93ae3332e31a7abeb1b6b53
+- 2026-11-26 14:34: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-11.md aef9ec859ae7d16f4ff11ed02568ced2eed337b27c96e6ae0fa1fe5f445ff128
+- 2026-11-26 14:34: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-5.md 1698c3ec62cdbd0e655a999cefb0e6ab8a171a4ae6a9e756f6694b73e180a1ab
+- 2026-11-26 14:35: E2.30 voltas entregues: K-662 (42c60f3, com extra: hash da paridade do mock regravado pela 0.6.0) e textos do Tático (23234d5). Revalidações E2.35 review, E2.36 QA e E2.37 UX (só leitura) disparadas.
+- 2026-11-26 14:35: E2.32 review revalidado: K-661 (dfc28b1) aprovado; textos do Apontamento (c9ab3ab) aprovado com recomendado (texto acessível do KPI de possível erro com n = 1 sem teste, CartaoKpis.tsx:53, vira cartão K-673). Os dois aprovados nos três portões; lote do front pedido ao assistente.
+- 2026-11-26 14:35: E2.37 UX revalidada: K-662 (42c60f3) aprovado; Tático (23234d5) aprovado com ressalvas. DECISÃO DO TIME: o relógio do O9 segue com o nome Ciclo e o glossário explica as duas contagens (não bloqueia; não passa no teste de bloqueante para perguntar ao dono). Recomendados viram cartões: K-674 dispersão do T7 agrupa por título sem aviso; K-675 catálogo do Tático ainda diz no acumulado do trimestre (decisão 7a).
+- 2026-11-26 14:38: K-661 (pareceres em c277b849) e textos do Apontamento (2a6e2193) no lote do front pelo assistente, um MR cada.
+- 2026-11-26 14:42: E2.35 review revalidado: K-662 (42c60f3) aprovado (hash da paridade conferido: só a extensão muda com o mock 0.6.0); textos do Tático (23234d5) aprovado. Recomendados viram cartões: K-676 testes do texto do T5 e do chip de meta do T7; K-677 leitura do T4 diz saem 1 quando a vazão mediana é 1. Falta o QA E2.36.
+- 2026-11-26 14:45: E2.36 QA revalidado: K-662 (42c60f36) aprovado, extras do hash e do contrato aceitos; textos do Tático (23234d56) aprovado, 1 bug baixo (T7 acha a coluna pelo título, CartaoT7.tsx:99; fecha no back, junto do K-674). Os dois aprovados nos três portões; próximo lote do front pedido ao assistente.
+- 2026-11-26 14:46: K-662 (pareceres em 3212f182) e textos do Tático (96bcdfab) enviados; entram no próximo lote do front.
+- 2026-11-26 15:33: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-11.md 5f8c3c72c5902f374819b7b1214548a0669d781c96ac327930969ce2a3dd6e46
+- 2026-11-26 15:34: Lote do front de K-661 e textos do Apontamento vermelho: 4 erros de lint no teste dos textos (volta E2.38) e um timeout de e2e com a máquina carregada. Lote de K-662 e textos do Tático começou.
+- 2026-11-26 15:44: E2.38 lint dos textos do Apontamento corrigido (28acae7); lote do front relançado pelo assistente depois do de K-662 e Tático.
