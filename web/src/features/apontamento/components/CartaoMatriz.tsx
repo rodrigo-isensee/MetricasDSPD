@@ -1,7 +1,7 @@
 import { SeletorCadencia, TabelaDados } from '@/components/ui'
-import { fmtInteiro, fmtNumero } from '@/lib/formatar'
+import { fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos } from '../dados'
-import { fmtHoras } from '../formatar'
+import { fmtApontamentos, fmtHoras } from '../formatar'
 import { ordenarPorTotal } from '../ordem'
 import { CARTOES, NIVEIS, ROTULO_NIVEL } from '../textos'
 import type { RespostaApontamento } from '../types'
@@ -45,7 +45,7 @@ function Matriz({ r }: { r: RespostaApontamento }) {
               ]
             }),
           ),
-          t: `${fmtHoras(l.segundos)} · ${fmtInteiro(l.apontamentos)} apontamentos`,
+          t: `${fmtHoras(l.segundos)} · ${fmtApontamentos(l.apontamentos)}`,
         }))}
       />
       <NotaNomesOcultos r={r} />

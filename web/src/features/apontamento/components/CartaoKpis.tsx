@@ -1,7 +1,7 @@
 import { AmostraInsuficiente, Icone, NumeroGrande } from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
-import { fmtHoras } from '../formatar'
+import { fmtApontamentos, fmtHoras } from '../formatar'
 import { ANOMALIA, CARTOES, INCOMPLETO } from '../textos'
 import type { RespostaApontamento } from '../types'
 import { NotaKpisIncompleto, temIncompleto } from './AvisoRegistroIncompleto'
@@ -50,7 +50,7 @@ function Kpis({ r }: { r: RespostaApontamento }) {
         <NumeroGrande
           valor={fmtInteiro(kpis.atipicos)}
           rotulo={ANOMALIA.marca}
-          textoCompleto={`${ANOMALIA.marca}: ${fmtInteiro(kpis.atipicos)} apontamentos`}
+          textoCompleto={`${ANOMALIA.marca}: ${fmtApontamentos(kpis.atipicos)}`}
           complemento={
             kpis.atipicos > 0 ? (
               <span className="inline-flex items-center gap-1">
@@ -73,7 +73,7 @@ export function CartaoKpis() {
   const { resposta } = useDadosAba()
   const k = resposta?.kpis
   const leitura = k
-    ? `${fmtHoras(k.segundos)} apontadas em ${fmtInteiro(k.apontamentos)} apontamentos por ${fmtInteiro(k.pessoasAtivas)} ${k.pessoasAtivas === 1 ? 'pessoa' : 'pessoas'}.`
+    ? `${fmtHoras(k.segundos)} apontadas em ${fmtApontamentos(k.apontamentos)} por ${fmtInteiro(k.pessoasAtivas)} ${k.pessoasAtivas === 1 ? 'pessoa' : 'pessoas'}.`
     : undefined
   return (
     <CartaoApontamento

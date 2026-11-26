@@ -2,6 +2,7 @@ import { Barras } from '@/components/charts'
 import { AmostraInsuficiente, Botao, CelulaInsuficiente, TabelaDados } from '@/components/ui'
 import { fmtInteiro, fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos, useTotaisPorPessoa } from '../dados'
+import { fmtApontamentos } from '../formatar'
 import { ordenarPorTotal } from '../ordem'
 import { CARTOES, EXECUCAO_TECNICA, FLAGS } from '../textos'
 import type { PctComPiso, QualidadePorFlag, RespostaApontamento } from '../types'
@@ -80,7 +81,7 @@ function QualidadeGeral({ r }: { r: RespostaApontamento }) {
       />
       <TabelaDados
         codigo="AP-QUALIDADE-detalhe"
-        legenda="Qualidade geral: as flags não são excludentes, por isso a soma dos percentuais passa de 100%"
+        legenda="Qualidade geral: um apontamento pode ter mais de um problema, por isso a soma dos percentuais pode passar de 100%"
         colunas={[
           { chave: 'f', titulo: 'Situação' },
           { chave: 'a', titulo: 'Apontamentos (parte)', alinhar: 'direita' },
@@ -116,7 +117,7 @@ export function CartaoQualidadeGeral() {
   const leitura = g
     ? g.completos.status === 'ok'
       ? `${fmtNumero(g.completos.pct, 0)}% dos apontamentos estão completos (${fmtInteiro(g.completos.k)} de ${fmtInteiro(g.completos.n)}).`
-      : `${fmtInteiro(g.completos.k)} de ${fmtInteiro(g.completos.n)} apontamentos estão completos; o percentual aparece com 20 apontamentos ou mais.`
+      : `${fmtInteiro(g.completos.k)} de ${fmtApontamentos(g.completos.n)} estão completos; o percentual aparece com 20 apontamentos ou mais.`
     : undefined
   return (
     <CartaoApontamento

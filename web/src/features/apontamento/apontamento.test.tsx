@@ -736,7 +736,7 @@ describe('qualidade e distribuição', () => {
     await cartao('AP-QUALIDADE')
     const el = screen.getByTestId('metrica-AP-QUALIDADE')
     expect(within(el).getByTestId('nota-AP-QUALIDADE')).toHaveTextContent(
-      'Por isso as barras somam mais de 100%',
+      'os percentuais somam mais de 100%',
     )
     expect(within(el).getByTestId('leitura-AP-QUALIDADE')).toHaveTextContent(
       /\d+% dos apontamentos estão completos/,

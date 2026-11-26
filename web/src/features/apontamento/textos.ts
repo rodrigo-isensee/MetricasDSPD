@@ -1,6 +1,7 @@
 import type { TextoNota } from '@/components/ui'
 import { LIMITE_MAIORES } from '@/components/charts'
 import { fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
+import { fmtApontamentos } from './formatar'
 import type { FaixaDiario, FiltroQualidade, FlagQualidade, NivelMatriz } from './types'
 
 /**
@@ -149,22 +150,22 @@ export const CARTOES = {
   kpis: {
     pergunta: 'Quanto foi apontado neste período?',
     comoLer:
-      "Horas, apontamentos e pessoas que apontaram no período e nos filtros escolhidos. Horas são a soma do tempo registrado no BusinessMap, não a jornada de trabalho. 'Completos' é a parte dos apontamentos sem nenhum problema de qualidade; só aparece como percentual com 20 apontamentos ou mais.",
-    criterio: 'Fonte: worklog do BusinessMap. O Acelerato não entra.',
+      "Horas, apontamentos e pessoas que apontaram no período e nos filtros escolhidos. As horas incluem as de Outra área; o número de pessoas conta só as do time, sem Outra área. Horas são a soma do tempo registrado no BusinessMap, não a jornada de trabalho. 'Completos' é a parte dos apontamentos sem nenhum problema de qualidade; só aparece como percentual com 20 apontamentos ou mais.",
+    criterio: 'Fonte: apontamentos de horas do BusinessMap. O Acelerato não entra.',
   },
   qualidadeGeral: {
     pergunta: 'Os apontamentos descrevem o trabalho feito?',
     comoLer:
-      "Cada apontamento pode ter mais de um problema (por exemplo, sem comentário e sem vínculo). Por isso as barras somam mais de 100%. 'Completo' significa nenhum problema encontrado. A qualidade avalia o texto do apontamento, não a pessoa nem o trabalho.",
+      "Cada apontamento pode ter mais de um problema (por exemplo, sem comentário e sem vínculo). Por isso, se algum apontamento tiver dois ou mais problemas, a soma das barras passa do total de apontamentos e os percentuais somam mais de 100%. 'Completo' significa nenhum problema encontrado. A qualidade avalia o texto do apontamento, não a pessoa nem o trabalho.",
     criterio:
-      'Classificação por palavras-chave do dicionário. É uma heurística: confira a lista antes de tirar conclusões.',
+      'Classificação automática por palavras do comentário; pode errar. Confira alguns apontamentos antes de concluir.',
   },
   qualidadePessoa: {
     pergunta: 'Em quais recortes os apontamentos têm menos detalhe?',
     comoLer:
       "Mostra, para cada pessoa, quantos apontamentos tiveram cada problema. O percentual só aparece com 20 apontamentos ou mais; abaixo disso você vê só a contagem. A lista segue ordem alfabética; use 'Ordem' se quiser outra. Não há meta nem comparação com a média.",
     criterio:
-      'Classificação por palavras-chave do dicionário. É uma heurística: confira a lista antes de tirar conclusões.',
+      'Classificação automática por palavras do comentário; pode errar. Confira alguns apontamentos antes de concluir.',
   },
   projeto: {
     pergunta: 'Quais projetos receberam mais horas apontadas?',
@@ -181,8 +182,8 @@ export const CARTOES = {
   subgrupo: {
     pergunta: 'Que tipo de atividade as horas descrevem?',
     comoLer:
-      "O subgrupo vem das palavras do comentário e do tipo do card, segundo o dicionário vigente. É uma estimativa, não uma verdade. 'Sem comentário' aqui conta só os apontamentos sem comentário que também não se encaixam em nenhum grupo por tipo de card. 'Execução técnica' mostra comentários que o dicionário não reconheceu: é um sinal para ampliar o dicionário, não uma falha de preenchimento.",
-    criterio: 'Dicionário de subgrupos. Mudanças aparecem como marca no gráfico.',
+      "O subgrupo vem das palavras do comentário e do tipo do card, segundo a lista de palavras que o painel usa para classificar. É uma estimativa, não uma verdade. 'Sem comentário' aqui conta só os apontamentos sem comentário que também não se encaixam em nenhum grupo por tipo de card. 'Execução técnica' mostra comentários que nenhuma palavra dessa lista reconheceu: é um sinal para ampliar a lista, não uma falha de preenchimento.",
+    criterio: 'Lista de palavras por subgrupo. Mudanças aparecem como marca no gráfico.',
   },
   matriz: {
     pergunta: 'Como o tempo de cada pessoa se divide entre as categorias?',
@@ -193,7 +194,7 @@ export const CARTOES = {
   capacidadeMensal: {
     pergunta: 'O tempo apontado acompanha a capacidade de cada mês?',
     comoLer:
-      'Capacidade é a soma, por pessoa, dos dias úteis do mês (sem fins de semana e feriados) vezes as horas por dia do calendário. Utilização é o apontado dividido pela capacidade e pode passar de 100%. A base cobre só parte da jornada, então leia como comparação entre meses, não como ocupação total.',
+      'Capacidade é a soma, por pessoa, dos dias úteis do mês que caem dentro do intervalo dela (do primeiro ao último apontamento do recorte, sem fins de semana e feriados) vezes as horas por dia do calendário. Quem entrou ou saiu no mês, ou foi filtrado por tipo, tem capacidade menor que a do mês inteiro. Utilização é o apontado dividido pela capacidade e pode passar de 100%. A base cobre só parte da jornada, então leia como comparação entre meses, não como ocupação total.',
     criterio: 'Calendário com feriados.',
   },
   capacidadePessoa: {
@@ -260,7 +261,7 @@ export function fraseDoAchado(a: AchadoLido, rotuloForaDoEscopo = false): FraseD
       const n = num(v.n)
       if (pct === null || n === null) return null
       return {
-        frase: `${fmtNumero(pct, 0)}% das horas apontadas (${fmtNumero(n, 0)} apontamentos) estão em 'Sem comentário' e sem regra por tipo de card. Falta comentário no apontamento.`,
+        frase: `${fmtNumero(pct, 0)}% das horas apontadas (${fmtApontamentos(n)}) estão em 'Sem comentário' e sem regra por tipo de card. Falta comentário no apontamento.`,
         atalho: {
           tipo: 'filtro',
           rotulo: SUBGRUPO_SEM_COMENTARIO.atalho,
@@ -302,7 +303,10 @@ export function fraseDoAchado(a: AchadoLido, rotuloForaDoEscopo = false): FraseD
       const limite = num(v.limite)
       if (n === null || limite === null) return null
       return {
-        frase: `${fmtNumero(n, 0)} dias com mais de ${fmtNumero(limite, 0)} h apontadas por uma pessoa foram marcados como possível erro de apontamento.`,
+        frase:
+          n === 1
+            ? `1 dia com mais de ${fmtNumero(limite, 0)} h apontadas por uma pessoa foi marcado como possível erro de apontamento.`
+            : `${fmtNumero(n, 0)} dias com mais de ${fmtNumero(limite, 0)} h apontadas por uma pessoa foram marcados como possível erro de apontamento.`,
         atalho: { tipo: 'ancora', rotulo: 'Ver mapa diário', ancora: 'ap-diario' },
       }
     }
@@ -394,7 +398,7 @@ export const SUBGRUPO_SEM_COMENTARIO = {
   atalho: 'Ver apontamentos do subgrupo Sem comentário',
 } as const
 
-/** Nota de execução técnica no cartão de Qualidade (pedido 089, D2): sinal para ampliar o dicionário, não falha. */
+/** Nota de execução técnica no cartão de Qualidade (pedido 089, D2): sinal para ampliar a lista de palavras, não falha. */
 export const EXECUCAO_TECNICA = {
   titulo: 'Execução técnica',
   /** Contagem na linha abaixo do título; singular com 1 (B-1); unidade das horas dita por extenso. */
@@ -405,6 +409,6 @@ export const EXECUCAO_TECNICA = {
         : `${pctTexto}% das horas apontadas`
     })`,
   explicacao:
-    'Comentário com texto que a lista de palavras-chave (dicionário) não reconheceu. Não conta como problema de qualidade: é um sinal para ampliar essa lista.',
+    'Comentário com texto que a lista de palavras usada na classificação não reconheceu. Não conta como problema de qualidade: é um sinal para ampliar essa lista.',
   atalho: 'Ver apontamentos de execução técnica',
 } as const
