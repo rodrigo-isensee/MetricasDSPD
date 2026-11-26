@@ -17,10 +17,14 @@ import {
 /** Frase genérica: usada quando o motivo do servidor não está no mapa (nunca se repete texto técnico na tela). */
 export const FRASE_SEM_DADO_GENERICA = 'Ainda não foi definido de onde vêm os dados desta parte.'
 
-/** Data sempre em dd/mm/aaaa: aceita ISO (aaaa-mm-dd, com ou sem hora) e devolve o texto como veio se já estiver em dd/mm/aaaa. */
+/** Data sempre em dd/mm/aaaa: aceita ISO (aaaa-mm-dd, com ou sem hora); data inválida (mês fora de 1 a 12, dia fora do mês) ou outro formato volta como veio. */
 export const dataEmDiaMesAno = (data: string): string => {
   const iso = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(data)
-  return iso ? `${iso[3]}/${iso[2]}/${iso[1]}` : data
+  if (!iso) return data
+  const [, ano, mes, dia] = iso
+  const diasDoMes = new Date(Date.UTC(Number(ano), Number(mes), 0)).getUTCDate()
+  if (Number(mes) < 1 || Number(mes) > 12 || Number(dia) < 1 || Number(dia) > diasDoMes) return data
+  return `${dia}/${mes}/${ano}`
 }
 
 /**
