@@ -43,6 +43,8 @@ export type DepsApp = {
   extensaoTambem?: (() => ExtensaoTambemBM) | null;
   /** Fonte da pesquisa de percepção (PV1); padrão = a leitura de `pesq_*` (ou a do mock, no modo mock). */
   pesquisa?: FontePesquisa;
+  /** Modelo do endereço do card no BusinessMap (`BUSINESSMAP_URL_CARD`, K-620); sem ele a lista de cards sai com `link: null`. */
+  urlCardBusinessMap?: string;
   /** Aquece a base em memória e o código das métricas antes de aceitar requisições (SNO-005). Padrão: desligado (testes). */
   aquecer?: boolean;
   /** Prazo máximo que a subida espera pelo aquecimento (ms). Padrão 5000, bem abaixo do pluginTimeout de 10 s. */
@@ -87,7 +89,7 @@ export async function buildApp(deps: DepsApp): Promise<FastifyInstance> {
     transform: jsonSchemaTransform,
   });
   await app.register(async (i) => rotasSaude(i, deps.db));
-  const servico = new ServicoMetricas({ db: deps.db, S: deps.S, modoMock,
+  const servico = new ServicoMetricas({ db: deps.db, S: deps.S, modoMock, ...(deps.urlCardBusinessMap === undefined ? {} : { urlCard: deps.urlCardBusinessMap }),
     log: (contexto, mensagem) => { app.log.warn(contexto, mensagem); },
     extensoes: deps.extensoes === undefined ? mock?.extensoesMock : deps.extensoes ?? undefined,
     extensaoTambem: deps.extensaoTambem === undefined ? mock?.extensaoTambemMock : deps.extensaoTambem ?? undefined,

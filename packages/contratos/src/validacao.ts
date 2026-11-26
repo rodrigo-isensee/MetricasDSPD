@@ -6,6 +6,7 @@ import { versaoCriterioSchema } from './comum'
 import { estadoColetaSchema, paginaColetasSchema } from './coletas'
 import { respostaApontamentoSchema } from './apontamento'
 import { paraLeitura } from './leitura'
+import { SCHEMAS_LISTA_CARDS } from './lista-cards'
 import {
   opcoesFiltroFluxoSchema,
   opcoesFiltroSustentacaoSchema,
@@ -140,3 +141,9 @@ export const versaoCriterioLeitura = paraLeitura(versaoCriterioSchema)
 export const estadoColetaLeitura = paraLeitura(estadoColetaSchema)
 export const paginaColetasLeitura = paraLeitura(paginaColetasSchema)
 export const respostaApontamentoLeitura = paraLeitura(respostaApontamentoSchema)
+
+/** Lista de cards do O10 e do O12 (K-620): as formas de leitura do front, derivadas das estritas de `lista-cards.ts`. */
+export const SCHEMAS_LISTA_CARDS_LEITURA = {
+  O10: paraLeitura(SCHEMAS_LISTA_CARDS.O10),
+  O12: paraLeitura(SCHEMAS_LISTA_CARDS.O12),
+} as const

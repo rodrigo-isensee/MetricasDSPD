@@ -26,10 +26,31 @@ function conta(m: MarcosCard): boolean {
   return descarte !== null && m.card.data_acordada < descarte.instante
 }
 
-function vencido(ctx: ContextoBM, m: MarcosCard): boolean {
+export function vencido(ctx: ContextoBM, m: MarcosCard): boolean {
   // Descartado depois do prazo venceu sem entrega; os demais comparam com a entrega ou com hoje.
   if (m.descartado) return true
   return (m.card.data_acordada as number) < (m.entrega ?? ctx.hoje)
+}
+
+/** Seleção única do O12 (cartão e lista de cards): acordos do período e os meses dele. */
+export function acordosDoO12(ctx: ContextoBM, f: FiltrosFluxo) {
+  const periodo = periodoDe(ctx, f)
+  const cards = selecionar(ctx, f, 'story', { semTipo: true, incluirInativos: true }).filter(conta)
+  const meses = mesesEntre(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.hojeDia)
+  return { periodo, cards, meses }
+}
+
+/** Os cards vencidos do período, com o mês do acordo (a mesma conta de `totais.vencidos` do O12). */
+export function vencidosO12(ctx: ContextoBM, f: FiltrosFluxo): { m: MarcosCard; mes: string }[] {
+  const { cards, meses } = acordosDoO12(ctx, f)
+  const out: { m: MarcosCard; mes: string }[] = []
+  for (const b of meses) {
+    for (const m of cards) {
+      const d = diaLocal(m.card.data_acordada as number, ctx.cal)
+      if (d >= b.inicioDia && d <= b.fimDia && vencido(ctx, m)) out.push({ m, mes: b.chave })
+    }
+  }
+  return out
 }
 
 /**
@@ -42,9 +63,7 @@ export function calcularO12(
   /** Só os testes passam outro valor: o interruptor é a constante do contrato. */
   comResponsabilidade: boolean = RESPONSABILIDADE_ATRASO_COM_FONTE,
 ): ResultadoO12 {
-  const periodo = periodoDe(ctx, f)
-  const cards = selecionar(ctx, f, 'story', { semTipo: true, incluirInativos: true }).filter(conta)
-  const meses = mesesEntre(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.hojeDia)
+  const { periodo, cards, meses } = acordosDoO12(ctx, f)
   const tot = zero()
   let acordos = 0
   let vencidos = 0

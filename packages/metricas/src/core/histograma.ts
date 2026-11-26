@@ -68,6 +68,11 @@ export const FAIXAS = {
 
 export type PresetFaixas = keyof typeof FAIXAS
 
+/** Rótulo da faixa de backlog (dias corridos) em que a idade cai: o mesmo que o histograma do O10 publica. */
+export function rotuloFaixaBacklog(idadeDiasCorridos: number): string {
+  return rotulo(FAIXAS.backlog[indiceFaixa(idadeDiasCorridos, FAIXAS.backlog)] as DefFaixa)
+}
+
 export function indiceFaixa(valor: number, faixas: readonly DefFaixa[]): number {
   const v = Math.floor(valor)
   for (let i = 0; i < faixas.length; i++) {

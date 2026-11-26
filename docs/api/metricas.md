@@ -65,6 +65,17 @@ Janela do cálculo (`base.janela`, `estatistica.janela`, `previsao.janela`, `jan
 ### Paginação do O2
 `GET /metricas/O2?page=1&pageSize=50` pagina somente `itens` (padrão 50, máx. 200, ordenados por `idadeDiasUteis` decrescente, desempate `cardId`). `tipos`, referências e contagens são sempre do conjunto completo. Meta no corpo: `itensMeta: { page, pageSize, total }`. [Diverge do `{ data, meta }` padrão por manter o DTO existente; o front hoje recebe todos os itens, então `page` ausente = todos até o máximo de 200 e `total` informa o resto.] Outras métricas ignoram `page`.
 
+### Lista de cards do O10 e do O12 (K-620, pedido 113)
+`GET /api/v1/metricas/O10/cards` e `GET /api/v1/metricas/O12/cards`: os cards por trás do número, sob demanda (o front chama só quando a pessoa abre "Ver os cards"). Rotas novas e aditivas: os schemas `resultadoO10` e `resultadoO12` não mudam. Contrato em `packages/contratos/src/lista-cards.ts` (`LISTAS_CARDS`, `listaCardsO10`, `listaCardsO12`, fechados com `.strict()`); formas de leitura do front em `SCHEMAS_LISTA_CARDS_LEITURA` (ADR 0036).
+
+- **Entrada:** a mesma do cartão de fluxo (`equipe`, `setor`, `tipo`, `sistema`, `periodo`, `de`, `ate`, `dataReferencia`, `page`, `pageSize`), estrita: parâmetro desconhecido (inclusive de pessoa) -> 400. A lista vale para a visão do time e não exige equipe filtrada. `page` padrão 1; `pageSize` padrão 50, máx. 200.
+- **Resposta 200:** `{ metrica: "O10" | "O12", dataReferencia, itens, itensMeta: { page, pageSize, total } }`. Fora do mapa real (e sem o modo mock) responde o corpo "sem dado real" do cartão, com `x-estado-dado: sem-dado-real`.
+- **Item do O12 (acordo vencido no período):** `cardId`, `titulo`, `tipo`, `link` (`string | null`), `mesAcordo` (AAAA-MM), `dataAcordada` (AAAA-MM-DD), `situacao` (`aberto-vencido`, `entregue-com-atraso` ou `descartado-apos-prazo`), `diasAtrasoUteis`. Ordem: `diasAtrasoUteis` decrescente, desempate `cardId`. `itensMeta.total` = `totais.vencidos` do cartão com os mesmos filtros.
+- **Item do O10 (backlog não iniciado da visão do time, na data de referência):** `cardId`, `titulo`, `tipo`, `link`, `idadeDiasCorridos`, `idadeDiasUteis`, `faixa` (o mesmo rótulo do histograma do O10, por exemplo `91-180`). Ordem: `idadeDiasCorridos` decrescente, desempate `cardId`. `itensMeta.total` = `time.n`; a contagem por `faixa` é a do histograma. O O10 segue em dias corridos (faixas e marca de 180 dias); `idadeDiasUteis` é a leitura adicional pedida pelo dono, sem mudar o critério.
+- **Sem pessoa:** nenhum campo de pessoa, de responsabilidade do atraso nem de área solicitante. O `titulo` já é publicado no O2 e no Bloqueados (mesma coluna e mesmo GRANT; nenhum GRANT novo). Mesmo cálculo da biblioteca (T2.5): a lista sai da seleção do cartão, sem regra própria.
+- **`link`:** montado no servidor a partir de `BUSINESSMAP_URL_CARD` (modelo https não secreto, com `{card}` obrigatório e `{quadro}` opcional; sem credencial, sem localhost nem IP; inválido recusa a partida pelo nome da variável). `cardId` e `quadro_id` só com dígitos entram no endereço; fora disso ou sem a variável, `link` é `null` e a tela mostra só o identificador. O formato real do endereço do card é a confirmar (`devops-engineer`).
+- **Cache:** a lista não entra no cache de resultados; `etag` pela chave do cálculo mais a página; `cache-control: private, max-age=60`.
+
 ### Erros
 Formato único: `{ "error": { "code": string, "message": string, "details"?: [] } }`
 
