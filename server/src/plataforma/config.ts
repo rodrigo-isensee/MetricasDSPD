@@ -3,6 +3,7 @@ import { PREFIXO_VALIDO } from './db/esquemas.js';
 import { urlDoPapel } from './db/pool.js';
 import { ErroConfiguracao } from './categoria-erro.js';
 import { faixaPrivada } from './faixas-ip.js';
+import { modeloDeLinkValido } from './link-card.js';
 
 /**
  * Configuração por variáveis de ambiente, validada na inicialização (falha rápida). Cada entrada lê só o que usa:
@@ -53,6 +54,8 @@ const esquemaApi = z.object({
   // (os testes e o E2E ativam por injeção em `buildApp`, nunca por variável). Qualquer outro valor recusa a partida.
   DSPD_MODO_MOCK: vazioIndefinido(z.literal('homologacao').optional()),
   HOST: z.string().min(1).default('0.0.0.0'),
+  // K-620: modelo do endereço do card no BusinessMap, não secreto (`{card}` obrigatório, `{quadro}` opcional). Inválido recusa a partida pelo NOME; o valor nunca vai à mensagem.
+  BUSINESSMAP_URL_CARD: vazioIndefinido(z.string().refine(modeloDeLinkValido, 'modelo https com {card}, sem credencial nem localhost').optional()),
   // Webhook do BusinessMap (S-12): as duas variáveis juntas ligam a rota; nenhuma, a rota não existe.
   PG_WEBHOOK_URL: vazioIndefinido(urlPg.optional()),
   WEBHOOK_BM_SEGREDO: vazioIndefinido(z.string().min(16, 'segredo curto').optional()),

@@ -26,15 +26,20 @@ function idadesNaoIniciados(ctx: ContextoBM, cards: readonly MarcosCard[], d: nu
   return out
 }
 
-/** O10: envelhecimento do backlog. Visão do time = tudo; visão do cliente = área solicitante externa (P5). */
-export function calcularO10(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO10 {
+/** Seleção única do O10 (cartão e lista de cards): os cards do recorte e o backlog do time na data de referência. */
+export function backlogDoTimeO10(ctx: ContextoBM, f: FiltrosFluxo) {
   const periodo = periodoDe(ctx, f)
   const ref = diaDeIso(periodo.fim)
   const cards = selecionar(ctx, f, 'story', { incluirInativos: true }).filter(
     (m) => !m.card.eh_subtarefa,
   )
+  return { periodo, ref, cards, time: idadesNaoIniciados(ctx, cards, ref) }
+}
+
+/** O10: envelhecimento do backlog. Visão do time = tudo; visão do cliente = área solicitante externa (P5). */
+export function calcularO10(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO10 {
+  const { periodo, ref, cards, time } = backlogDoTimeO10(ctx, f)
   const internas = new Set(ctx.idx.base.config.areas_internas)
-  const time = idadesNaoIniciados(ctx, cards, ref)
   const cliente = time.filter((x) => !internas.has(x.m.card.area_solicitante))
   const classes = TIPOS_CARD as readonly string[]
 

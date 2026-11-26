@@ -76,3 +76,4 @@ export {
   type LimiaresAchado,
   type LinhaApontamento,
 } from './apontamento'
+export { listarCardsO10, listarCardsO12, type ItemListaO10, type ItemListaO12 } from './lista-cards'

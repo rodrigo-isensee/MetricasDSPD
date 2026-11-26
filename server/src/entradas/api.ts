@@ -22,7 +22,7 @@ const modoMock = cfg.DSPD_MODO_MOCK === 'homologacao';
 if (modoMock) {
   try { await exigirMockSemColetaReal(pool, S); } catch (e) { await pool.end(); await poolWebhook?.end(); await poolApontamento?.end(); throw e; }
 }
-const app = await buildApp({ db: pool, apontamento, S, agora: () => new Date(), nivelLog: cfg.LOG_LEVEL, webhook, modoMock, aquecer: true });
+const app = await buildApp({ db: pool, apontamento, S, agora: () => new Date(), nivelLog: cfg.LOG_LEVEL, webhook, modoMock, aquecer: true, ...(cfg.BUSINESSMAP_URL_CARD === undefined ? {} : { urlCardBusinessMap: cfg.BUSINESSMAP_URL_CARD }) });
 const encerrar = async (): Promise<void> => { await app.close(); await pool.end(); await poolWebhook?.end(); await poolApontamento?.end(); };
 process.once('SIGTERM', () => void encerrar());
 process.once('SIGINT', () => void encerrar());
