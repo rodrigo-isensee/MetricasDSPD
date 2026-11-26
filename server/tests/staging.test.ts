@@ -30,9 +30,22 @@ describe('gravarStgCard', () => {
     expect(chamadas[0]!.texto).toContain('dspd_bm.stg_card');
   });
   it('payload igual à última versão: já existente, sem INSERT', async () => {
-    const { pool, chamadas } = criarDublePg(() => [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}') }]);
+    const { pool, chamadas } = criarDublePg(() => [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}'), excluido_detectado: false }]);
     expect(await gravarStgCard(pool, entrada())).toBe('ja_existente');
     expect(chamadas).toHaveLength(1);
+  });
+  it('K-567: hash igual com a marca de exclusão diferente da entrada vira versão nova, encadeada na última', async () => {
+    const { pool, chamadas } = criarDublePg((c) => (ehSelect(c) ? [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}'), excluido_detectado: true }] : [{ stg_sk: '4' }]));
+    expect(await gravarStgCard(pool, entrada({ excluidoDetectado: false }))).toBe('inserido');
+    expect(chamadas[1]!.valores[1]).toBe('3');
+    expect(chamadas[1]!.valores[6]).toBe(false);
+  });
+  it('K-567: hash igual e marca igual (nas duas pontas) segue já existente', async () => {
+    for (const marca of [true, false]) {
+      const { pool, chamadas } = criarDublePg(() => [{ stg_sk: '3', payload_sha256: sha('{"card_id":1}'), excluido_detectado: marca }]);
+      expect(await gravarStgCard(pool, entrada({ excluidoDetectado: marca }))).toBe('ja_existente');
+      expect(chamadas).toHaveLength(1);
+    }
   });
   it('payload novo encadeia na última versão', async () => {
     const { pool, chamadas } = criarDublePg((c) => (ehSelect(c) ? [{ stg_sk: '3', payload_sha256: sha('y') }] : [{ stg_sk: '4' }]));
@@ -42,7 +55,7 @@ describe('gravarStgCard', () => {
   it('conflito (zero linhas): relê e vira já existente se a outra transação gravou o mesmo conteúdo', async () => {
     let selects = 0;
     const { pool } = criarDublePg((c) => {
-      if (ehSelect(c)) return ++selects === 1 ? [] : [{ stg_sk: '1', payload_sha256: sha('{"card_id":1}') }];
+      if (ehSelect(c)) return ++selects === 1 ? [] : [{ stg_sk: '1', payload_sha256: sha('{"card_id":1}'), excluido_detectado: false }];
       return [];
     });
     expect(await gravarStgCard(pool, entrada())).toBe('ja_existente');

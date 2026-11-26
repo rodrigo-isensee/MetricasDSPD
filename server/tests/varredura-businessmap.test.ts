@@ -18,10 +18,11 @@ afterEach(async () => { for (const s of abertos.splice(0)) await s.fechar(); });
 const card = (id: number, extra: Cartao = {}): Cartao => ({ card_id: id, ...extra });
 interface Base { id_origem: string; quadro_id: string; arquivado: boolean; archived_at: string | null; discarded_at: string | null }
 /** `inicioCarga` fica só para provar que uma carga inicial recente não muda o recorte (o código não consulta mais inicio_carga). */
-interface OpBanco { base?: Base[]; inicioCarga?: string; travaOcupada?: boolean; reconciliacaoJaGravada?: boolean; interrompidas?: string[]; baseFalha?: boolean; fechamentoFalha?: boolean; semRowCount?: boolean; baseCtl?: Record<string, string> }
+interface OpBanco { base?: Base[]; inicioCarga?: string; travaOcupada?: boolean; reconciliacaoJaGravada?: boolean; interrompidas?: string[]; baseFalha?: boolean; fechamentoFalha?: boolean; semRowCount?: boolean; baseCtl?: Record<string, string>; excluidos?: { id_origem: string; quadro_id: string }[] }
 
 function banco(op: OpBanco = {}) {
   const marcados: string[][] = [];
+  const voltas: string[][] = [];
   const reconciliacoes: unknown[][] = [];
   const falhas: unknown[][] = [];
   const contagens: unknown[][] = [];
@@ -35,7 +36,9 @@ function banco(op: OpBanco = {}) {
     if (t.includes('AS valor FROM dspd_bm.ctl_coleta')) { const b = op.baseCtl?.[v[1] as string]; return b === undefined ? [] : [{ valor: b }]; }
     if (t.startsWith('INSERT INTO dspd_bm.ctl_coleta (')) { aberturas.push(JSON.parse(v[2] as string) as Record<string, unknown>); return [{ coleta_id: '77' }]; }
     if (t.includes('SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado')) return op.baseFalha === true ? new Error('banco caiu: valor-sensivel') : op.base ?? [];
+    if (t.startsWith('SELECT id_origem, quadro_id FROM (')) return op.excluidos ?? [];
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
+      if (v[3] === false) { const ids = (v[0] as string[]).filter((i) => (op.excluidos ?? []).some((b) => b.id_origem === i)); voltas.push(ids); return { rows: [], rowCount: ids.length }; }
       const ids = (v[0] as string[]).filter((i) => (op.base ?? []).some((b) => b.id_origem === i));
       marcados.push(ids);
       return { rows: [], rowCount: op.semRowCount === true ? undefined : ids.length };
@@ -47,7 +50,7 @@ function banco(op: OpBanco = {}) {
     if (t.includes('INSERT INTO dspd_core.outbox')) return [{ evento_id: '1' }];
     return [];
   };
-  return { ...criarDublePg(responder), marcados, reconciliacoes, falhas, contagens, fechamentos, aberturas };
+  return { ...criarDublePg(responder), marcados, voltas, reconciliacoes, falhas, contagens, fechamentos, aberturas };
 }
 
 async function montar(cards: Record<string, Cartao[]>, op: OpBanco = {}, quadros: number[] = [35], status: Record<string, number> = {}) {
@@ -76,7 +79,8 @@ describe('K-530: varredura de presença', () => {
     const sql = bd.chamadas.map((c) => c.texto).join('\n');
     expect(sql).not.toMatch(/\b(UPDATE|DELETE)\b[^;]*stg_card/);
     expect(sql).not.toMatch(/(DELETE FROM|TRUNCATE)/);
-    expect(sql).toMatch(/INSERT INTO dspd_bm\.stg_card[\s\S]*true/);
+    expect(sql).toMatch(/INSERT INTO dspd_bm\.stg_card[\s\S]*\$4::boolean/);
+    expect(bd.chamadas.find((c) => c.texto.startsWith('INSERT INTO dspd_bm.stg_card'))!.valores[3]).toBe(true);
     // recorte: o arquivado de 2024 fica fora da contagem da ferramenta; a base tem os 3 arquivados e 19 ativos (sem o 99)
     const [dia, entidade, tipo, ferr, naBase] = bd.reconciliacoes[0]!;
     expect([dia, entidade, tipo, ferr, naBase]).toEqual(['2026-11-22', 'card_35', 'cards_no_recorte', 21, 22]);
@@ -403,6 +407,60 @@ describe('K-234 Lote 2b: a varredura compara endereço e quadros com a base da c
   });
 });
 
+describe('K-567: card excluído que reaparece volta a contar', () => {
+  const contagem = (bd: ReturnType<typeof banco>, entidade: string): unknown[] | undefined => bd.contagens.find((c) => c[1] === entidade);
+  it('visto no mesmo quadro da última versão: volta com versão nova sem a marca, só por INSERT, e entra na base da reconciliação', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1), card(2)] }, { base: base([1]), excluidos: [{ id_origem: '2', quadro_id: '35' }] });
+    const r = await varrerPresenca(deps);
+    expect(r.reaparecidos).toEqual({ restaurados: 1, outroQuadro: 0 });
+    expect(bd.voltas).toEqual([['2']]);
+    expect(contagem(bd, 'varredura_reaparecido')!.slice(2)).toEqual([1, 1, 0, 0]);
+    const sql = bd.chamadas.map((c) => c.texto).join('\n');
+    expect(sql).not.toMatch(/\b(UPDATE|DELETE)\b[^;]*stg_card/);
+    // a volta acontece antes da leitura da base (a base já a enxerga)
+    const iVolta = bd.chamadas.findIndex((c) => c.texto.startsWith('INSERT INTO dspd_bm.stg_card'));
+    const iBase = bd.chamadas.findIndex((c) => c.texto.includes('SELECT DISTINCT ON (id_origem) id_origem, quadro_id, arquivado, excluido_detectado'));
+    expect(iVolta).toBeGreaterThan(-1);
+    expect(iVolta).toBeLessThan(iBase);
+  });
+  it('visto só em outro quadro da lista: só conta, nada é gravado', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1)], '36|active': [card(2)] }, { base: base([1]), excluidos: [{ id_origem: '2', quadro_id: '35' }] }, [35, 36]);
+    const r = await varrerPresenca(deps);
+    expect(r.reaparecidos).toEqual({ restaurados: 0, outroQuadro: 1 });
+    expect(bd.voltas).toEqual([]);
+    expect(contagem(bd, 'varredura_reaparecido_outro_quadro')!.slice(2, 4)).toEqual([1, 0]);
+  });
+  it('card excluído que continua sumido não volta nem conta', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1)] }, { base: base([1]), excluidos: [{ id_origem: '2', quadro_id: '35' }] });
+    const r = await varrerPresenca(deps);
+    expect(r.reaparecidos).toEqual({ restaurados: 0, outroQuadro: 0 });
+    expect(bd.voltas).toEqual([]);
+  });
+  it('a volta acontece com leitura parcial (ver o card é prova positiva), sem exclusão', async () => {
+    const { bd, deps } = await montar({ '35|active': [card(1), card(2)] }, { base: base([1, 9]), excluidos: [{ id_origem: '2', quadro_id: '35' }] }, [35], { '35|archived': 500 } as Record<string, number>);
+    const r = await varrerPresenca(deps);
+    expect(r.estado).toBe('parcial');
+    expect(r.excluidos.adiadosPorLeituraIncompleta).toBe(true);
+    expect(r.reaparecidos.restaurados).toBe(1);
+    expect(bd.marcados).toEqual([]);
+  });
+  it('A5: o INSERT da volta e o da marca só copiam a última versão com a marca CONTRÁRIA (<> $4), e $4 é a marca pedida', async () => {
+    const vistos = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => card(i));
+    const { bd, deps } = await montar({ '35|active': vistos }, { base: base([1, 3, 4, 5, 6, 7, 8, 9, 10]), excluidos: [{ id_origem: '2', quadro_id: '35' }] });
+    await varrerPresenca(deps);
+    const inserts = bd.chamadas.filter((c) => c.texto.startsWith('INSERT INTO dspd_bm.stg_card'));
+    expect(inserts.length).toBeGreaterThanOrEqual(2);
+    for (const i of inserts) expect(i.texto).toMatch(/s\.excluido_detectado <> \$4::boolean/);
+    expect(inserts.map((i) => i.valores[3]).sort()).toEqual([false, true]);
+  });
+  it('a guarda de massa não conta as voltas: restaurar não é candidato à exclusão', async () => {
+    const { deps } = await montar({ '35|active': [card(1), card(2), card(3)] }, { base: base([1, 2, 3]), excluidos: [{ id_origem: '4', quadro_id: '35' }] });
+    const r = await varrerPresenca(deps);
+    expect(r.excluidos.candidatos).toBe(0);
+    expect(r.excluidos.guardaDeMassa).toBe(false);
+  });
+});
+
 describe('K-569: a reconciliação conta arquivados e descartados a partir de 01/01/2025 nos dois lados', () => {
   const cenario = async (inicioCarga?: string) =>
     montar(
@@ -479,7 +537,7 @@ describe('K-569: a reconciliação conta arquivados e descartados a partir de 01
   it('a base traz as datas do payload (archived_at e discarded_at) na consulta da contagem', async () => {
     const { bd, deps } = await cenario();
     await varrerPresenca(deps);
-    const sql = bd.chamadas.map((c) => c.texto).find((t) => t.includes('SELECT DISTINCT ON (id_origem)'))!;
+    const sql = bd.chamadas.map((c) => c.texto).find((t) => t.includes('SELECT DISTINCT ON (id_origem)') && t.includes('payload'))!;
     expect(sql).toContain("payload ->> 'archived_at'");
     expect(sql).toContain("payload ->> 'discarded_at'");
   });

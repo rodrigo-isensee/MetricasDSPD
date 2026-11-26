@@ -49,6 +49,8 @@ interface Cenario {
   /** 110 (L7): versões do `stg_card` com a lista de vínculos e o quadro mais recente de cada card. */
   versoesVinculo?: { id_origem: string; coletado_em: Date; linked_cards: unknown }[];
   quadros?: { id_origem: string; quadro_id: string | null }[];
+  /** K-567 (A2): a cadeia de marcas de exclusão do `stg_card`, uma linha por versão, em ordem. */
+  cadeia?: { id_origem: string; excluido_detectado: boolean; coletado_em: Date }[];
 }
 function montar(c: Cenario) {
   const ids = c.ids ?? (c.stg ?? []).map((x) => x.id_origem);
@@ -60,6 +62,7 @@ function montar(c: Cenario) {
     for (const [tabela, linhas] of Object.entries(REF_LINHAS)) if (t.includes(`FROM dspd_bm.${tabela}`)) return linhas as never[];
     if (t.startsWith('SELECT DISTINCT id_origem')) return ids.filter((i) => i > (q.valores[0] as string)).slice(0, TAMANHO_LOTE).map((id_origem) => ({ id_origem }));
     if (t.includes('SELECT DISTINCT ON (id_origem) stg_sk')) return (c.stg ?? []).filter((x) => (q.valores[0] as string[]).includes(x.id_origem));
+    if (t.startsWith('SELECT id_origem, excluido_detectado, coletado_em FROM dspd_bm.stg_card')) return c.cadeia ?? [];
     if (t.includes("payload -> 'is_blocked'")) return c.bloqueios ?? [];
     if (t.includes('AS ini')) return c.fatos ?? [];
     if (t.includes('ref_calendario_aplicacao')) return c.calendario === true ? [{ calendario_id: '1', offset_minutos: 0 }] : [];
@@ -112,6 +115,22 @@ describe('projetarBusinessMap (F4)', () => {
     expect(entidades).toEqual(expect.arrayContaining(['projecao_card', 'projecao_transicao', 'projecao_evento', 'projecao_versao', 'nota_pai_sprint']));
     // nenhuma contagem leva id de card, de coluna ou nome: as entidades são nomes fixos
     expect(entidades.every((e) => /^[a-z_]+$/.test(String(e)))).toBe(true);
+  });
+
+  it('K-567 (A2): a cadeia de marcas do card vira os eventos de exclusão e de volta, na ordem das versões', async () => {
+    const em = (h: string) => new Date(`2026-11-01T${h}:00Z`);
+    const d = montar({
+      stg: [stg('1')],
+      cadeia: [
+        { id_origem: '1', excluido_detectado: false, coletado_em: em('08') },
+        { id_origem: '1', excluido_detectado: true, coletado_em: em('09') },
+        { id_origem: '1', excluido_detectado: false, coletado_em: em('10') },
+      ],
+    });
+    await proj(d);
+    const evt = com(d, 'INSERT INTO dspd_bm.evt_card')[0]!;
+    const todos = evt.valores.flat() as unknown[];
+    expect(todos).toEqual(expect.arrayContaining(['excluido_detectado', 'restaurado', em('09'), em('10')]));
   });
 
   it('pagina a staging por id: lê lotes até acabar', async () => {

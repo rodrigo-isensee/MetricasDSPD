@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { reduzirCamposCustomizados } from '../src/modulos/businessmap/allow-list.js';
 import { FORA_DE_TODO_CALCULO, TIMES_PROPRIOS } from '../migrations/0019_bm_carga_inicial_times.js';
 import {
-  agrupar, dataAcordada, diaDe, FUSO_DO_PRAZO, instanteDoBm, projetarCard, FUSO_PADRAO_BM, type EntradaCard, type LinhaColuna, type Referencia, type TransicaoStg,
+  agrupar, dataAcordada, diaDe, eventosDeExclusao, FUSO_DO_PRAZO, instanteDoBm, projetarCard, FUSO_PADRAO_BM, type EntradaCard, type LinhaColuna, type Referencia, type TransicaoStg,
 } from '../src/modulos/businessmap/normalizador.js';
 
 // Nomes de time e workflow fora vêm das constantes da migração 0019 (não de times inventados).
@@ -133,6 +133,25 @@ describe('projetarCard: marcos, transições e eventos (H-9, H-10, H-11, H-23, b
     expect(em(soArquivado.dim.arquivado_em)).toBe('2026-03-20T00:00:00.000Z');
   });
 
+  it('K-567 (A2): a cadeia de versões gera excluido_detectado e restaurado em cada virada de marca, no instante da coleta da versão', () => {
+    const t = (h: number): Date => new Date(`2026-10-30T${String(h).padStart(2, '0')}:00:00Z`);
+    const cadeiaDeMarcas = [
+      { excluidoDetectado: false, coletadoEm: t(1) }, { excluidoDetectado: true, coletadoEm: t(2) }, { excluidoDetectado: true, coletadoEm: t(3) },
+      { excluidoDetectado: false, coletadoEm: t(4) }, { excluidoDetectado: true, coletadoEm: t(5) }, { excluidoDetectado: false, coletadoEm: t(6) },
+    ];
+    expect(eventosDeExclusao('7', cadeiaDeMarcas).map((e) => [e.tipo, e.ocorrido_em.toISOString()])).toEqual([
+      ['excluido_detectado', '2026-10-30T02:00:00.000Z'], ['restaurado', '2026-10-30T04:00:00.000Z'],
+      ['excluido_detectado', '2026-10-30T05:00:00.000Z'], ['restaurado', '2026-10-30T06:00:00.000Z'],
+    ]);
+    const p = proj(card(), [], { cadeiaDeMarcas, excluidoDetectado: false });
+    expect(p.eventos.map((e) => e.tipo)).toEqual(['criado', 'excluido_detectado', 'restaurado', 'excluido_detectado', 'restaurado']);
+    expect(p.dim.excluido_em).toBeNull();
+  });
+  it('K-567: cadeia que começa marcada gera excluido_detectado; cadeia sem marca não gera nada; a cadeia manda mais que a última versão', () => {
+    expect(eventosDeExclusao('7', [{ excluidoDetectado: true, coletadoEm: new Date('2026-10-30T10:00:00Z') }]).map((e) => e.tipo)).toEqual(['excluido_detectado']);
+    expect(eventosDeExclusao('7', [{ excluidoDetectado: false, coletadoEm: new Date('2026-10-30T10:00:00Z') }])).toEqual([]);
+    expect(proj(card(), [], { excluidoDetectado: true, cadeiaDeMarcas: [{ excluidoDetectado: false, coletadoEm: new Date('2026-10-30T10:00:00Z') }] }).eventos.map((e) => e.tipo)).toEqual(['criado']);
+  });
   it('card excluído detectado (F5) entra como evento e como excluido_em, no instante da coleta', () => {
     const p = proj(card(), [], { excluidoDetectado: true });
     expect(p.eventos.map((e) => e.tipo)).toEqual(['criado', 'excluido_detectado']);

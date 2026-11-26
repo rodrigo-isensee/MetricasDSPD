@@ -158,7 +158,7 @@ export interface EstadoBanco {
 export function bancoFalso(op: OpcoesBanco = {}) {
   const estado: EstadoBanco = { stg: [], revisoes: [], checkpoints: [], falhas: [], contagens: [], usuarios: [], fechamentos: [] };
   let sk = 100;
-  const ultimas = new Map<string, { stg_sk: string; payload_sha256: Buffer }>();
+  const ultimas = new Map<string, { stg_sk: string; payload_sha256: Buffer; excluido_detectado: boolean }>();
   const responder = (c: Chamada): Resposta => {
     const t = c.texto;
     const v = c.valores;
@@ -221,7 +221,7 @@ export function bancoFalso(op: OpcoesBanco = {}) {
     if (t.startsWith('INSERT INTO dspd_bm.stg_card')) {
       if (op.falharAoGravar === true) return new Error('falha simulada do banco');
       sk += 1;
-      ultimas.set(v[0] as string, { stg_sk: String(sk), payload_sha256: v[2] as Buffer });
+      ultimas.set(v[0] as string, { stg_sk: String(sk), payload_sha256: v[2] as Buffer, excluido_detectado: v[6] as boolean });
       estado.stg.push({ idOrigem: v[0] as string, quadro: v[4] as string, arquivado: v[5] as boolean, payload: v[3] as string, coleta: v[8] });
       return [{ stg_sk: String(sk) }];
     }

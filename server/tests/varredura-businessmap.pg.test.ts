@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type pg from 'pg';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { gravarStgCard } from '../src/modulos/businessmap/staging.js';
 import { coletarCards } from '../src/modulos/businessmap/coleta.js';
 import { conferirParametros, dominioSha256, hashesDaColeta, quadrosSha256 } from '../src/modulos/businessmap/controle-coleta.js';
 import { coletarToque } from '../src/modulos/businessmap/toque-coleta.js';
@@ -9,7 +10,7 @@ import { montarEsquemas, prefixoDeTeste, type Esquemas } from '../src/plataforma
 import { migrar } from '../src/plataforma/db/migrar.js';
 import { criarClienteHttp } from '../src/plataforma/http.js';
 import { subirServidorBm, type Cartao, type ServidorBm } from './businessmap-coleta-duble.js';
-import { poolDe, S, url } from './pg/ctx.js';
+import { novaColeta, poolDe, S, url } from './pg/ctx.js';
 
 // F5 do plano 052 (K-530) contra o PostgreSQL local: a varredura marca excluído por NOVA versão de stg_card (nunca UPDATE nem DELETE), a reconciliação
 // vai a ctl_reconciliacao com os papéis certos (coletor insere, api só lê, ninguém altera). O BusinessMap é o servidor falso. O test:pg real roda só no CI.
@@ -157,5 +158,112 @@ d('K-234 Lote 2b: varredura e toque como base do controle de mudança (PostgreSQ
       // quadros e lista sem base de sucesso com a chave aqui: só o endereço é comparado
       expect(r?.chaves.includes('host_sha256') ?? false).toBe(recusa);
     }
+  });
+});
+
+// K-567 (5a) e sobra do K-569: cada caso usa o próprio quadro e semeia o staging pelo gravador do coletor (sem coleta real).
+d('K-567: card excluído que reaparece volta com versão nova (PostgreSQL)', () => {
+  let dono: pg.Pool, coletor: pg.Pool;
+  let coleta = 0;
+  const servidores: ServidorBm[] = [];
+  const quadroDe = (k: number): number => Q + k;
+  beforeAll(async () => { dono = poolDe(); coletor = poolDe('dspd_coletor'); coleta = await novaColeta(dono, S.bm); });
+  afterEach(async () => {
+    for (const s of servidores.splice(0)) await s.fechar();
+    // as varreduras deste bloco não podem virar base do endereço e dos quadros do caso seguinte nem de outros arquivos
+    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor = $1)`, [VERSAO_COLETOR_VARREDURA]);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'varredura' AND versao_coletor = $1`, [VERSAO_COLETOR_VARREDURA]);
+  });
+  afterAll(async () => { await Promise.all([dono, coletor].map((p) => p.end())); });
+
+  const semear = (id: number, quadro: number, excluido: boolean, extra: Cartao = {}): Promise<unknown> =>
+    gravarStgCard(coletor, { idOrigem: String(id), card: card(id, extra), coletaId: coleta, agora: new Date('2026-11-01T10:00:00Z'), quadroId: String(quadro), arquivado: false, excluidoDetectado: excluido }, S);
+  const deps = async (cards: Record<string, Cartao[]>, quadros: number[], status: Record<string, number> = {}): Promise<DepsVarredura> => {
+    const s = await subirServidorBm({ cards, porPagina: 100, users: {}, status, corpos: {} });
+    servidores.push(s);
+    const cliente = criarClienteHttp({ urlBase: s.url, apikey: 'chave-k567-de-teste-0123456789', limitePorMinuto: 1000, timeoutMs: 2000 }, { dormir: () => Promise.resolve() });
+    return { cliente, pool: coletor, S, quadros, hostBase: 'bm.exemplo.test', agora: () => AGORA };
+  };
+  const cadeia = async (id: number): Promise<{ excluido_detectado: boolean; anterior_sk: string | null; stg_sk: string; quadro_id: string }[]> =>
+    (await dono.query<{ excluido_detectado: boolean; anterior_sk: string | null; stg_sk: string; quadro_id: string }>(
+      `SELECT excluido_detectado, anterior_sk, stg_sk, quadro_id FROM ${S.bm}.stg_card WHERE id_origem = $1 ORDER BY stg_sk`, [String(id)])).rows;
+
+  it('visto no mesmo quadro: volta com versão nova encadeada, histórico intacto; a segunda execução não duplica', async () => {
+    const q = quadroDe(1); const [a, b] = [q * 10 + 1, q * 10 + 2];
+    await semear(a, q, false); await semear(b, q, false); await semear(a, q, true);
+    const dp = await deps({ [`${q}|active`]: [card(a), card(b)] }, [q]);
+    const r = await varrerPresenca(dp);
+    expect(r.reaparecidos).toEqual({ restaurados: 1, outroQuadro: 0 });
+    const c = await cadeia(a);
+    expect(c.map((v) => v.excluido_detectado)).toEqual([false, true, false]);
+    expect(c[2]!.anterior_sk).toBe(c[1]!.stg_sk);
+    expect(c[2]!.quadro_id).toBe(String(q));
+    // a base da reconciliação já conta o card que voltou
+    const rec = await dono.query<{ tipo: string; contagem_ferramenta: number; contagem_base: number }>(
+      `SELECT tipo, contagem_ferramenta, contagem_base FROM ${S.bm}.ctl_reconciliacao WHERE entidade = $1 ORDER BY tipo`, [`card_${q}`]);
+    expect(rec.rows.find((l) => l.tipo === 'cards_no_recorte')).toMatchObject({ contagem_ferramenta: 2, contagem_base: 2 });
+    const de_novo = await varrerPresenca(dp);
+    expect(de_novo.reaparecidos).toEqual({ restaurados: 0, outroQuadro: 0 });
+    expect(await cadeia(a)).toHaveLength(3);
+  });
+
+  it('visto só em outro quadro da lista: só conta, nenhuma versão nova', async () => {
+    const [q1, q2] = [quadroDe(2), quadroDe(3)]; const [x, y] = [q1 * 10 + 1, q1 * 10 + 2];
+    await semear(x, q1, false); await semear(y, q1, false); await semear(x, q1, true);
+    const r = await varrerPresenca(await deps({ [`${q1}|active`]: [card(y)], [`${q2}|active`]: [card(x)] }, [q1, q2]));
+    expect(r.reaparecidos).toEqual({ restaurados: 0, outroQuadro: 1 });
+    expect((await cadeia(x)).map((v) => v.excluido_detectado)).toEqual([false, true]);
+  });
+
+  it('com leitura parcial o visto volta, e nada é excluído', async () => {
+    const q = quadroDe(4); const [a, b] = [q * 10 + 1, q * 10 + 2];
+    await semear(a, q, false); await semear(b, q, false); await semear(a, q, true);
+    const dp = await deps({ [`${q}|active`]: [card(a), card(b)] }, [q], { [`${q}|archived`]: 500 });
+    const r = await varrerPresenca(dp);
+    expect(r.estado).toBe('parcial');
+    expect(r.reaparecidos.restaurados).toBe(1);
+    expect(r.excluidos.marcados).toBe(0);
+  });
+});
+
+// Sobra do K-569: as datas de arquivado e descartado vêm do payload gravado (não de coluna), com a fronteira de 01/01/2025 às 03:00 UTC.
+d('K-569: a contagem da base usa as datas do payload (PostgreSQL)', () => {
+  let dono: pg.Pool, coletor: pg.Pool;
+  let coleta = 0;
+  let servidor: ServidorBm | undefined;
+  beforeAll(async () => { dono = poolDe(); coletor = poolDe('dspd_coletor'); coleta = await novaColeta(dono, S.bm); });
+  afterEach(async () => {
+    await servidor?.fechar();
+    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor = $1)`, [VERSAO_COLETOR_VARREDURA]);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'varredura' AND versao_coletor = $1`, [VERSAO_COLETOR_VARREDURA]);
+  });
+  afterAll(async () => { await Promise.all([dono, coletor].map((p) => p.end())); });
+
+  it('arquivado de 31/12/2024 e de 01/01/2025 às 03:00Z; descartado idem: só o de 2025 conta, na ferramenta e na base, sem divergência', async () => {
+    const q = Q + 9;
+    const [ativo, arqFora, arqDentro, desFora, desDentro] = [q * 10 + 1, q * 10 + 2, q * 10 + 3, q * 10 + 4, q * 10 + 5] as [number, number, number, number, number];
+    const grava = (id: number, extra: Cartao, arquivado: boolean): Promise<unknown> =>
+      gravarStgCard(coletor, { idOrigem: String(id), card: card(id, extra), coletaId: coleta, agora: new Date('2026-11-01T10:00:00Z'), quadroId: String(q), arquivado, excluidoDetectado: false }, S);
+    await grava(ativo, {}, false);
+    await grava(arqFora, { archived_at: '2024-12-31T23:00:00Z' }, true);
+    await grava(arqDentro, { archived_at: '2025-01-01T03:00:00Z' }, true);
+    await grava(desFora, { discarded_at: '2024-12-31T23:00:00Z' }, false);
+    await grava(desDentro, { discarded_at: '2025-01-01T03:00:00Z' }, false);
+    servidor = await subirServidorBm({
+      cards: {
+        [`${q}|active`]: [card(ativo)],
+        [`${q}|archived`]: [card(arqFora, { archived_at: '2024-12-31T23:00:00Z' }), card(arqDentro, { archived_at: '2025-01-01T03:00:00Z' })],
+        [`${q}|discarded`]: [card(desFora, { discarded_at: '2024-12-31T23:00:00Z' }), card(desDentro, { discarded_at: '2025-01-01T03:00:00Z' })],
+      },
+      porPagina: 100, users: {}, status: {}, corpos: {},
+    });
+    const cliente = criarClienteHttp({ urlBase: servidor.url, apikey: 'chave-k569-de-teste-0123456789', limitePorMinuto: 1000, timeoutMs: 2000 }, { dormir: () => Promise.resolve() });
+    const r = await varrerPresenca({ cliente, pool: coletor, S, quadros: [q], hostBase: 'bm.exemplo.test', agora: () => AGORA });
+    expect(r.excluidos.marcados).toBe(0);
+    const linhas = await dono.query<{ tipo: string; contagem_ferramenta: number; contagem_base: number; divergencia_pct: string }>(
+      `SELECT tipo, contagem_ferramenta, contagem_base, divergencia_pct FROM ${S.bm}.ctl_reconciliacao WHERE entidade = $1 ORDER BY tipo`, [`card_${q}`]);
+    expect(linhas.rows.map((l) => [l.tipo, l.contagem_ferramenta, l.contagem_base, Number(l.divergencia_pct)])).toEqual([
+      ['arquivados_no_recorte', 1, 1, 0], ['cards_no_recorte', 3, 3, 0],
+    ]);
   });
 });

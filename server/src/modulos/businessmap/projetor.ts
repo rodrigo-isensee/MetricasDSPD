@@ -217,6 +217,12 @@ async function projetarLote(
   const stg = await linhas<LinhaStaging>(db,
     `SELECT DISTINCT ON (id_origem) stg_sk, id_origem, payload, excluido_detectado, coletado_em FROM ${S.bm}.stg_card
       WHERE id_origem = ANY($1::text[]) ORDER BY id_origem, stg_sk DESC`, [ids]);
+  // K-567 (A2): a cadeia de marcas de cada card (só marca e instante, sem payload), para os eventos de exclusão e de volta
+  const cadeia = new Map<string, { excluidoDetectado: boolean; coletadoEm: Date }[]>();
+  for (const v of await linhas<{ id_origem: string; excluido_detectado: boolean; coletado_em: Date }>(db,
+    `SELECT id_origem, excluido_detectado, coletado_em FROM ${S.bm}.stg_card WHERE id_origem = ANY($1::text[]) ORDER BY id_origem, stg_sk`, [ids])) {
+    cadeia.set(v.id_origem, [...(cadeia.get(v.id_origem) ?? []), { excluidoDetectado: v.excluido_detectado, coletadoEm: new Date(v.coletado_em) }]);
+  }
   const revisoes = await linhas<{ card_id: string; payload: Record<string, unknown> }>(db,
     `SELECT card_id, payload FROM ${S.bm}.stg_revision WHERE card_id = ANY($1::text[]) AND payload ->> 'start' IS NOT NULL ORDER BY revision_sk`, [ids]);
   const revDe = new Map<string, { payload: Record<string, unknown> }[]>();
@@ -238,7 +244,7 @@ async function projetarLote(
   for (const l of stg) {
     acc.cards += 1;
     const entrada: EntradaCard = {
-      id: l.id_origem, card: l.payload, coletadoEm: new Date(l.coletado_em), excluidoDetectado: l.excluido_detectado,
+      id: l.id_origem, card: l.payload, coletadoEm: new Date(l.coletado_em), excluidoDetectado: l.excluido_detectado, cadeiaDeMarcas: cadeia.get(l.id_origem) ?? [],
       transicoes: transicoesDoStaging(revDe.get(l.id_origem) ?? [], acc.transicoes), tipoDoPai: (id) => tiposDosPais.get(id),
     };
     const p = projetarCard(entrada, ref);

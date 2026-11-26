@@ -16,7 +16,7 @@ export type EntradaStgCard = {
 };
 
 /**
- * Grava uma versão de stg_card (ADR 0014, data-model §3.1): dedup contra a ÚLTIMA versão; INSERT com
+ * Grava uma versão de stg_card (ADR 0014, data-model §3.1): dedup contra a ÚLTIMA versão (hash e marca de exclusão, K-567); INSERT com
  * `ON CONFLICT ON CONSTRAINT uq_stg_card DO NOTHING RETURNING stg_sk` (alvo explícito, sem DO UPDATE).
  * Zero linhas devolvidas = outro coletor gravou sobre a mesma anterior: relê e reavalia (até 5 vezes).
  * Como ON CONFLICT não gera erro, a transação do chamador não é abortada. Exige READ COMMITTED (padrão),
@@ -29,10 +29,11 @@ export async function gravarStgCard(
   const payload = serializar(registroCard(card, dominios, mapaTags));
   const sha256 = createHash('sha256').update(payload).digest();
   for (let tentativa = 0; tentativa < 5; tentativa++) {
-    const r = await db.query<{ stg_sk: string; payload_sha256: Buffer }>(
-      `SELECT stg_sk, payload_sha256 FROM ${S.bm}.stg_card WHERE id_origem = $1 ORDER BY stg_sk DESC LIMIT 1`, [idOrigem]);
+    const r = await db.query<{ stg_sk: string; payload_sha256: Buffer; excluido_detectado: boolean }>(
+      `SELECT stg_sk, payload_sha256, excluido_detectado FROM ${S.bm}.stg_card WHERE id_origem = $1 ORDER BY stg_sk DESC LIMIT 1`, [idOrigem]);
     const ultima = r.rows[0];
-    if (ultima && Buffer.compare(ultima.payload_sha256, sha256) === 0) return 'ja_existente';
+    // K-567: hash igual com a marca de exclusão diferente da que a entrada grava (card que reapareceu) também vira versão nova
+    if (ultima && Buffer.compare(ultima.payload_sha256, sha256) === 0 && ultima.excluido_detectado === excluidoDetectado) return 'ja_existente';
     const ins = await db.query<{ stg_sk: string }>(
       `INSERT INTO ${S.bm}.stg_card
          (id_origem, anterior_sk, payload_sha256, payload, quadro_id, arquivado, excluido_detectado, coletado_em, coleta_id)
