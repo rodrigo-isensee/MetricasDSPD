@@ -104,7 +104,9 @@ export function CartaoO3({ filtros }: { filtros: FiltrosFluxo }) {
                   <div className="flex flex-col gap-2 lg:col-span-4">
                     {p ? (
                       <>
-                        {est.status === 'insuficiente' && <SeloAmostraPequena n={est.n} />}
+                        {est.status === 'insuficiente' && (
+                          <SeloAmostraPequena n={c.faixasDiasAmostraPequena?.n ?? est.n} />
+                        )}
                         <NumeroGrande
                           valor={fmtNumero(p.p50, 0)}
                           rotulo={`${NIVEIS_PERCENTIL.p50.nome} · ${unidadeDias(p.p50)}`}

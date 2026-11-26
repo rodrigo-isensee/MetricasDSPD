@@ -118,6 +118,73 @@ describe('O3: histograma por faixas (K-594 F3)', () => {
     expect(within(el).queryByText(/acima do P95/)).not.toBeInTheDocument()
   })
 
+  const comVariacao = (anterior: number, atual: number) => ({
+    ...dto,
+    classes: [
+      {
+        ...dto.classes[0],
+        variacaoP85: { status: 'ok', atual, anterior, variacaoPct: 0, janelaAnterior: J },
+      },
+    ],
+  })
+
+  it.each([
+    [5, 9, 'piorou'],
+    [7, 7, 'ficou igual'],
+  ])('variação do prazo seguro de %i para %i: %s', async (anterior, atual, sentido) => {
+    renderizarApp(
+      '/operacional?cadencia=semanal',
+      new FonteFixa({ O3: comVariacao(anterior, atual) }),
+    )
+    const el = await screen.findByTestId('metrica-O3')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(4000),
+    })
+    expect(within(el).getByTestId('o3-variacao')).toHaveTextContent(
+      `${anterior} dias úteis antes, ${atual} dias úteis agora: o prazo seguro ${sentido}.`,
+    )
+  })
+
+  it('sem faixas de dias mas com valor: a coluna do histograma mostra o aviso de sem dado', async () => {
+    renderizarApp(
+      '/operacional?cadencia=semanal',
+      new FonteFixa({
+        O3: {
+          ...dto,
+          classes: [{ ...dto.classes[0], faixasDias: undefined, faixasDasLinhas: undefined }],
+        },
+      }),
+    )
+    const el = await screen.findByTestId('metrica-O3')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(4000),
+    })
+    expect(await within(el).findByTestId('o3-histograma-sem-dado')).toHaveTextContent(
+      'Sem dado para desenhar o histograma',
+    )
+    expect(within(el).queryByTestId('o3-histograma')).not.toBeInTheDocument()
+  })
+
+  it('P85 nas últimas faixas: o rótulo da marca termina na linha (ancorado no fim)', async () => {
+    renderizarApp(
+      '/operacional?cadencia=semanal',
+      new FonteFixa({
+        O3: {
+          ...dto,
+          classes: [{ ...dto.classes[0], faixasDasLinhas: { p50: '3-5', p85: '9+', p95: '9+' } }],
+        },
+      }),
+    )
+    const el = await screen.findByTestId('metrica-O3')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(4000),
+    })
+    const rotulo = await within(el).findByLabelText(/^Prazo seguro: 7 dias úteis, na faixa 9\+/)
+    expect(rotulo).toHaveAttribute('text-anchor', 'end')
+    const tipico = within(el).getByLabelText(/^Tempo típico: 4 dias úteis, na faixa 3-5/)
+    expect(tipico).toHaveAttribute('text-anchor', 'start')
+  })
+
   it('a tabela equivalente diz a faixa de cada marca e a cauda; o P95 fica no resumo', async () => {
     const el = await abrir()
     const [botao] = within(el).getAllByRole('button', { name: 'Ver como tabela' })
@@ -133,8 +200,8 @@ describe('O3: histograma por faixas (K-594 F3)', () => {
   it('de 1 a 19 itens: histograma com o selo e o n; sem faixas: só o aviso de amostra insuficiente', async () => {
     const el = await abrir()
     await userEvent.click(within(el).getByRole('tab', { name: /Incidente/ }))
-    expect((await within(el).findAllByTestId('selo-amostra-pequena')).length).toBe(2)
-    expect(within(el).getAllByTestId('selo-amostra-pequena')[0]).toHaveTextContent(
+    expect(await within(el).findAllByTestId('selo-amostra-pequena')).toHaveLength(1)
+    expect(within(el).getByTestId('selo-amostra-pequena')).toHaveTextContent(
       'Amostra pequena: 5 itens',
     )
     expect(within(el).getByTestId('o3-histograma')).toBeInTheDocument()

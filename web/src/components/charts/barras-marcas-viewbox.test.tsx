@@ -32,6 +32,8 @@ afterAll(() => definirFilaImediata(false))
 const FAIXAS: CategoriaBarra[] = [
   { rotulo: '0-2', valores: { n: 4 } },
   { rotulo: '3-5', valores: { n: 9 } },
+  { rotulo: '6-8', valores: { n: 3 } },
+  { rotulo: '9+', valores: { n: 1 } },
 ]
 const MARCAS: MarcaNaCategoria[] = [
   { categoria: '3-5', rotulo: 'Tempo típico: 4 dias úteis', traco: 'tracejado' },
