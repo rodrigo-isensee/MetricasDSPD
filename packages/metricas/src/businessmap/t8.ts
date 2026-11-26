@@ -1,6 +1,6 @@
 import type { ResultadoT8, FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, diasUteisNoIntervalo } from '../core/calendario'
-import { MINIMO_AMOSTRA, taxa } from '../core/estatistica'
+import { amostraPequena, MINIMO_AMOSTRA, taxa } from '../core/estatistica'
 import { baseAmostral, criterios, periodoDe, selecionar } from './comum'
 import {
   EXTENSAO_BM_VAZIA,
@@ -116,6 +116,11 @@ export function calcularT8(
   const fechadas = publicadas.filter((s) => !s.emAndamento)
   const soma = (k: 'itens' | 'comprometidos' | 'entreguesDoComprometido' | 'entradaNaoPlanejada') =>
     fechadas.reduce((t, s) => t + s[k], 0)
+  // K-592 L4a (ADR 0039, 11a): de 1 a 19 sprints (base real) o cálculo sai nos irmãos; os campos velhos seguem vazios/insuficientes
+  const pequena = real && amostraPequena(sprints.length)
+  const fechadasPequenas = sprints.filter((s) => !s.emAndamento)
+  const somaPequena = (k: Parameters<typeof soma>[0]) =>
+    fechadasPequenas.reduce((t, s) => t + s[k], 0)
   const foraDaConta = real
     ? { semDatas, acimaDoTeto, tetoDiasUteis: TETO_DIAS_UTEIS_SPRINT }
     : undefined
@@ -145,6 +150,21 @@ export function calcularT8(
             minimo: MINIMO_AMOSTRA,
           },
         },
+    ...(pequena
+      ? {
+          sprintsAmostraPequena: { n: sprints.length, valor: sprints },
+          agregadoAmostraPequena: {
+            n: sprints.length,
+            valor: {
+              entreguePct: taxa(
+                somaPequena('entreguesDoComprometido'),
+                somaPequena('comprometidos'),
+              ),
+              naoPlanejadoPct: taxa(somaPequena('entradaNaoPlanejada'), somaPequena('itens')),
+            },
+          },
+        }
+      : {}),
     ...(foraDaConta ? { foraDaConta, sprintsNoRecorte: sprints.length } : {}),
   }
 }

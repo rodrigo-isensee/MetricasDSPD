@@ -14,6 +14,7 @@ import {
   NATUREZAS_ENTREGA,
   TIPOS_CARD,
   baseAmostralSchema,
+  amostraPequenaSchema,
   criteriosSchema,
   estatisticaSchema,
   marcacaoCriterioSchema,
@@ -207,24 +208,28 @@ export const resultadoT10 = fechado({
   motivoSemFornecedores: z.string().optional(),
 })
 
+const anosT11 = z.array(
+  fechado({
+    ano: z.number().int(),
+    meses: z.array(
+      fechado({
+        mes: z.number().int().min(1).max(12),
+        entradas: z.number().nullable(),
+        emAndamento: z.boolean(),
+      }),
+    ),
+  }),
+)
 /** T11 Sazonalidade da chegada: 24 meses fechados mais o corrente, sem depender do período do filtro (CA-12). */
 export const resultadoT11 = fechado({
   ...comum,
-  anos: z.array(
-    fechado({
-      ano: z.number().int(),
-      meses: z.array(
-        fechado({
-          mes: z.number().int().min(1).max(12),
-          entradas: z.number().nullable(),
-          emAndamento: z.boolean(),
-        }),
-      ),
-    }),
-  ),
+  anos: anosT11,
   marcacoes,
   mesesComDado: z.number(),
   mediaMensal: z.number().nullable(),
+  /** K-592 L4a: com 1 a 19 demandas na janela (`n`, base real), a média mensal e os anos com o aviso; `mediaMensal` segue null e `anos` vazio. Ausentes com 20 ou mais. */
+  mediaMensalAmostraPequena: amostraPequenaSchema(z.number().nullable()).optional(),
+  anosAmostraPequena: amostraPequenaSchema(anosT11).optional(),
   historicoCurto: z.boolean(),
 })
 
@@ -248,6 +253,8 @@ export const resultadoE7 = fechado({
       entregas: z.number(),
       /** `taxa(entregas, total)` com 20 ou mais entregas no sistema; `null` abaixo (a interface monta o "k de n" com `entregas` e `total`). */
       participacao: taxaSchema.nullable(),
+      /** K-592 L4a: participação do sistema com 1 a 19 entregas (`n` = entregas do sistema); `participacao` segue null. Ausente com 20 ou mais. */
+      participacaoAmostraPequena: amostraPequenaSchema(taxaSchema).optional(),
       porNatureza: z.array(fechado({ natureza: z.enum(NATUREZAS_ENTREGA), taxa: taxaSchema })),
     }),
   ),

@@ -1284,28 +1284,33 @@ export const resultadoT6 = z.object({
   ),
 })
 
+const sprintT8 = z.object({
+  /** Id do card-template pai que representa a sprint no BusinessMap. */
+  sprintId: z.string(),
+  nome: z.string(),
+  inicio: iso,
+  fim: iso,
+  emAndamento: z.boolean(),
+  itens: z.number(),
+  comprometidos: z.number(),
+  entreguesDoComprometido: z.number(),
+  carryOver: z.number(),
+  /** Filhos ligados ao pai depois do início da sprint (entrada não planejada). */
+  entradaNaoPlanejada: z.number(),
+  entreguePct: taxaSchema,
+  naoPlanejadoPct: taxaSchema,
+})
+
 /** T8: sprint (agregado; sem alvo de 100%). */
 export const resultadoT8 = z.object({
   ...comum,
-  sprints: z.array(
-    z.object({
-      /** Id do card-template pai que representa a sprint no BusinessMap. */
-      sprintId: z.string(),
-      nome: z.string(),
-      inicio: iso,
-      fim: iso,
-      emAndamento: z.boolean(),
-      itens: z.number(),
-      comprometidos: z.number(),
-      entreguesDoComprometido: z.number(),
-      carryOver: z.number(),
-      /** Filhos ligados ao pai depois do início da sprint (entrada não planejada). */
-      entradaNaoPlanejada: z.number(),
-      entreguePct: taxaSchema,
-      naoPlanejadoPct: taxaSchema,
-    }),
-  ),
+  sprints: z.array(sprintT8),
   agregado: z.object({ entreguePct: taxaSchema, naoPlanejadoPct: taxaSchema }),
+  /** K-592 L4a: com 1 a 19 sprints no recorte (`n`, base real), as sprints e o agregado com o aviso; `sprints` segue vazia e `agregado` insuficiente. Ausentes com 20 ou mais. */
+  sprintsAmostraPequena: amostraPequenaSchema(z.array(sprintT8)).optional(),
+  agregadoAmostraPequena: amostraPequenaSchema(
+    z.object({ entreguePct: taxaSchema, naoPlanejadoPct: taxaSchema }),
+  ).optional(),
   /**
    * Pedido 105 (E7.499, D-T8 "A"): só com dado real. Sprints que ficam fora da conta, contadas à parte: `semDatas` = sem primeiro início ou sem primeira
    * conclusão de execução; `acimaDoTeto` = janela com mais de `tetoDiasUteis` dias úteis. Ausente = dado fictício (a sprint do mock tem sempre as duas datas).
