@@ -15,7 +15,12 @@ export function HistogramaO3({ classe: c, valor }: { classe: Classe; valor: Valo
   const pequena = c.faixasDiasAmostraPequena
   const dasFaixas = c.faixasDias ?? pequena?.valor
   const linhas = c.faixasDasLinhas ?? c.faixasDasLinhasAmostraPequena?.valor
-  if (!dasFaixas) return null
+  if (!dasFaixas)
+    return valor ? (
+      <p className="text-sm text-texto-2" data-testid="o3-histograma-sem-dado" role="status">
+        Sem dado para desenhar o histograma deste tipo.
+      </p>
+    ) : null
   const base = pequena?.n ?? c.n
   const faixas = dasFaixas.map(({ rotulo, de, ate, contagem }) => ({
     rotulo,
@@ -33,7 +38,7 @@ export function HistogramaO3({ classe: c, valor }: { classe: Classe; valor: Valo
       : []
   return (
     <div className="flex flex-col gap-2" data-testid="o3-histograma">
-      {pequena && <SeloAmostraPequena n={pequena.n} />}
+      {pequena && !valor && <SeloAmostraPequena n={pequena.n} />}
       <Histograma
         faixas={faixas}
         unidadeX="dias úteis"

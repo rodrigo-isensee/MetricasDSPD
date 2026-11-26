@@ -257,6 +257,8 @@ interface RotuloMarcaProps {
   rotulo: string
   categoria: string
   indice: number
+  /** Marca nas últimas faixas: o texto termina na linha em vez de começar nela, para não sair do gráfico. */
+  noFim?: boolean
 }
 
 /** O viewBox da linha de referência é cartesiano (x, y do topo); o tipo do recharts também admite o polar. */
@@ -264,12 +266,12 @@ const xDaMarca = (v: unknown): number => (v as { x?: number } | undefined)?.x ??
 const yDaMarca = (v: unknown): number => (v as { y?: number } | undefined)?.y ?? 0
 
 /** Rótulo escrito sobre a linha da marca; marcas seguidas alternam a altura para não se sobrepor. */
-function RotuloMarca({ x, y, rotulo, categoria, indice }: RotuloMarcaProps) {
+function RotuloMarca({ x, y, rotulo, categoria, indice, noFim = false }: RotuloMarcaProps) {
   return (
     <text
-      x={x + 4}
+      x={noFim ? x - 4 : x + 4}
       y={y + 12 + (indice % 2) * 14}
-      textAnchor="start"
+      textAnchor={noFim ? 'end' : 'start'}
       fill="var(--texto)"
       fontSize={EIXO.tick.fontSize}
       fontWeight={600}
@@ -725,6 +727,9 @@ export function Barras({
                       rotulo={m.rotulo}
                       categoria={m.categoria}
                       indice={i}
+                      noFim={
+                        noGrafico.findIndex((c) => c.rotulo === m.categoria) >= noGrafico.length - 2
+                      }
                     />
                   ),
                 }}
