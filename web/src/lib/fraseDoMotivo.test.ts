@@ -150,7 +150,32 @@ describe('dataEmDiaMesAno (O12)', () => {
     ['2026-11-16', '16/11/2026'],
     ['2026-11-16T00:00:00.000Z', '16/11/2026'],
     ['16/11/2026', '16/11/2026'],
+    ['2028-02-29', '29/02/2028'],
+    ['2026-12-31', '31/12/2026'],
   ])('%s vira %s', (entrada, saida) => {
     expect(dataEmDiaMesAno(entrada)).toBe(saida)
+  })
+
+  it.each([
+    ['2026-13-45'],
+    ['2026-13-01'],
+    ['2026-00-10'],
+    ['2026-04-31'],
+    ['2026-02-29'],
+    ['2026-11-00'],
+    ['2026-13-45T00:00:00.000Z'],
+  ])('data inválida %s volta como veio', (entrada) => {
+    expect(dataEmDiaMesAno(entrada)).toBe(entrada)
+  })
+
+  it('29/02 de ano bissexto é válido e de ano comum não', () => {
+    expect(dataEmDiaMesAno('2024-02-29')).toBe('29/02/2024')
+    expect(dataEmDiaMesAno('2026-02-29')).toBe('2026-02-29')
+  })
+
+  it('texto com sufixo depois da data não é convertido (âncora)', () => {
+    expect(dataEmDiaMesAno('2026-11-16 e mais texto')).toBe('2026-11-16 e mais texto')
+    expect(dataEmDiaMesAno('2026-11-161')).toBe('2026-11-161')
+    expect(dataEmDiaMesAno('x2026-11-16')).toBe('x2026-11-16')
   })
 })
