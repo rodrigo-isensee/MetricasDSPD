@@ -9,7 +9,7 @@ import {
 import type { FiltrosSustentacao, ResultadoS1 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
-import { fmtInteiro, fmtNumero, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtNumero, fmtPct, plural } from '@/lib/formatar'
 import { fmtPrazo } from '../formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { TextoInsuficiente } from './comuns'
@@ -66,7 +66,7 @@ function Bloco({
             }
           })}
           series={[
-            { chave: 'p50', rotulo: 'Mediana' },
+            { chave: 'p50', rotulo: 'Tempo típico' },
             { chave: 'p85', rotulo: 'P85' },
           ]}
           referencias={[{ valor: 100, rotulo: 'Alvo (100%)' }]}
@@ -90,11 +90,11 @@ function Bloco({
         <div className="mt-2">
           <TabelaDados
             codigo={`S1-${k}-detalhe`}
-            legenda={`${medida.titulo}: alvo, mediana, P85, P95 e média por prioridade (a média nunca aparece sozinha)`}
+            legenda={`${medida.titulo}: alvo, tempo típico, P85, P95 e média por prioridade (a média nunca aparece sozinha)`}
             colunas={[
               { chave: 'p', titulo: 'Prioridade' },
               { chave: 'alvo', titulo: 'Alvo', alinhar: 'direita' },
-              { chave: 'p50', titulo: 'Mediana', termo: 'p50', alinhar: 'direita' },
+              { chave: 'p50', titulo: 'Tempo típico', termo: 'p50', alinhar: 'direita' },
               { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
               { chave: 'p95', titulo: 'P95', termo: 'p95', alinhar: 'direita' },
               { chave: 'media', titulo: 'Média (referência)', alinhar: 'direita' },
@@ -110,7 +110,7 @@ function Bloco({
                 p85: celula(c, 'p85', horasPorDiaUtil),
                 p95: celula(c, 'p95', horasPorDiaUtil),
                 media: celula(c, 'media', horasPorDiaUtil),
-                base: `${fmtInteiro(c.n)} chamados`,
+                base: `${fmtInteiro(c.n)} ${plural(c.n, 'chamado', 'chamados')}`,
                 status:
                   c.statusMeta === 'sem-referencia' ? (
                     <TextoInsuficiente n={c.n} />
@@ -119,8 +119,8 @@ function Bloco({
                       status={c.statusMeta}
                       texto={
                         c.statusMeta === 'dentro'
-                          ? 'Mediana dentro do alvo'
-                          : 'Mediana acima do alvo'
+                          ? 'Tempo típico dentro do alvo'
+                          : 'Tempo típico acima do alvo'
                       }
                     />
                   ),
@@ -197,10 +197,9 @@ export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
       {d && (
         <div className="flex flex-col gap-6">
           <p className="text-sm text-texto-2" data-testid="s1-excecoes">
-            {fmtInteiro(d.excecoesForaDaApuracao)}{' '}
-            {d.excecoesForaDaApuracao === 1 ? 'chamado aberto' : 'chamados abertos'} depois do
-            atendimento (de fora do cálculo). Hoje essa marca não vem do Acelerato, então nenhum
-            chamado sai do cálculo por esse motivo.
+            {d.excecoesForaDaApuracao === 0
+              ? 'Nenhum chamado ficou de fora do cálculo por ter sido registrado depois do atendimento (o Acelerato hoje não informa essa marca).'
+              : `${fmtInteiro(d.excecoesForaDaApuracao)} ${plural(d.excecoesForaDaApuracao, 'chamado registrado', 'chamados registrados')} depois do atendimento ${plural(d.excecoesForaDaApuracao, 'ficou', 'ficaram')} de fora do cálculo.`}
           </p>
           {notaForaDaMatriz(d.foraDaMatriz)}
           <p className="text-sm text-texto-2" data-testid="s1-dia-util">

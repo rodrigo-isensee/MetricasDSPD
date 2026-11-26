@@ -53,7 +53,8 @@ describe('formatação do prazo do S1 (K-314, Q-099-11)', () => {
     expect(fmtPrazo(8.8, null, 'util', 8.8)).toBe('8,8 h úteis')
   })
 
-  it('fmtHU segue em h úteis (S4, S9, S10)', () => {
+  it('fmtHU segue em h úteis (S4, S9, S10), com singular em 1', () => {
+    expect(fmtHU(1)).toBe('1 h útil')
     expect(fmtHU(0.25)).toBe('0,25 h úteis')
     expect(fmtHU(26.4)).toBe('26,4 h úteis')
   })
@@ -218,14 +219,14 @@ describe('painel Sustentação', () => {
       'Amostra pequena: 10 itens',
     )
     expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
-      /\d+ chamados abertos depois do atendimento \(de fora do cálculo\)/,
+      /\d+ chamados registrados depois do atendimento ficaram de fora do cálculo/,
     )
     expect(within(el).getByTestId('s1-fora-da-matriz')).toHaveTextContent(
       /Mede só os chamados da escala P1 a P5 da matriz\. Fora da conta: \d+ de outras escalas \(DSPD-\*, SSSC-\*, com prazos próprios\) e \d+ sem prazo\./,
     )
     const tabela = within(mttr).getByTestId('tabela-S1-MTTR-detalhe')
     expect(within(tabela).getByRole('row', { name: /^P2/ })).toHaveTextContent(
-      'Mediana dentro do alvo',
+      'Tempo típico dentro do alvo',
     )
     expect(within(tabela).getByRole('row', { name: /^P4/ })).toHaveTextContent(/dias? úteis/)
     expect(within(tabela).getByRole('row', { name: /^P1/ })).toHaveTextContent('Amostra pequena')
@@ -233,7 +234,7 @@ describe('painel Sustentação', () => {
     expect(
       within(tabela).getByRole('columnheader', { name: 'Média (referência)' }),
     ).toBeInTheDocument()
-    expect(within(tabela).getByRole('columnheader', { name: 'Mediana' })).toBeInTheDocument()
+    expect(within(tabela).getByRole('columnheader', { name: 'Tempo típico' })).toBeInTheDocument()
   })
 
   it('S2: primeiro atendimento e restauração separados, com "k de n" e status por célula', async () => {
