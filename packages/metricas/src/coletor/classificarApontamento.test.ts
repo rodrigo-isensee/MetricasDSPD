@@ -822,3 +822,251 @@ describe('A3: orçamento de tempo (plano §3.4)', () => {
     expect(r.qtdPalavras).toBe(palavrasOraculo(enorme).length)
   })
 })
+
+// Pedido 113 (regularidade, lote B1, ADR 0020 R10-7, Q-R9): termo de palavra inteira (`=ponte`) e de par de palavras (`licenca medica`), sem expressão regular.
+describe('classificarApontamento: palavra inteira e par de palavras (Q-R9)', () => {
+  const dAusencia: DicionarioApontamento = {
+    versao: 'teste-ausencia',
+    termos: [
+      {
+        prioridade: 0,
+        subgrupo: 'ausencia',
+        termos: [
+          'ferias',
+          '=ponte',
+          '=pontes',
+          '=folga',
+          '=folgas',
+          '=abono',
+          '=abonos',
+          '=ausencia',
+          '=ausencias',
+          'licenca medica',
+          'licencas medicas',
+          'licenca maternidade',
+          'licencas maternidade',
+          'licenca paternidade',
+          'licencas paternidade',
+        ],
+      },
+      { prioridade: 2, subgrupo: 'testes', termos: ['teste'] },
+    ],
+    regrasPorTipo: [
+      { prioridade: 1, subgrupo: 'gestao-backlog-rituais', typeId: KAIZEN, condicao: 'sempre' },
+    ],
+  }
+  const s = (c: string | null, t: string | null = TAREFA) =>
+    classificarApontamento({ comentario: c, typeId: t }, dAusencia).subgrupo
+
+  it('palavra inteira: casa a palavra exata (acento, caixa, pontuação) e não casa quem só começa com ela', () => {
+    for (const c of [
+      'ponte',
+      'Ponte!',
+      'a ponte caiu',
+      'abono',
+      'FOLGA',
+      'ausência',
+      'sem ponte, sem teste',
+      'pontes',
+      'Pontes do feriado',
+      'folgas',
+      'abonos',
+      'ausências',
+      'ausencias',
+    ]) {
+      expect(s(c), c).toBe('ausencia')
+    }
+    for (const c of [
+      'ponteiro',
+      'ponteiros',
+      'abonar',
+      'folgado',
+      'folgados',
+      'ponteiras',
+      'importe',
+    ]) {
+      expect(s(c), c).not.toBe('ausencia')
+    }
+  })
+
+  it('par de palavras: as duas inteiras, vizinhas e na ordem; a palavra solta, de permeio ou invertida não casa', () => {
+    for (const c of [
+      'licença médica',
+      'Licença-Médica',
+      'licenca, medica',
+      'em licença maternidade desde ontem',
+      'licença paternidade',
+      'licenças médicas',
+      'Licenças-Médicas',
+      'licenças maternidade',
+      'licenças paternidade',
+    ]) {
+      expect(s(c), c).toBe('ausencia')
+    }
+    for (const c of [
+      'licença de software',
+      'licença do banco',
+      'licença',
+      'médica',
+      'medição',
+      'medicamento',
+      'licença e médica',
+      'médica licença',
+      'licenças de software',
+      'licenças',
+      'médicas',
+      'licenças e médicas',
+      'medições',
+      'maternidade',
+    ]) {
+      expect(s(c), c).not.toBe('ausencia')
+    }
+    expect(s('licença de software')).toBe(SUBGRUPO_EXECUCAO_TECNICA)
+  })
+
+  it('prefixo segue como era: férias, férias coletivas; e o prefixo não vira palavra inteira', () => {
+    expect(s('feriasss')).toBe('ausencia')
+    expect(s('férias coletivas')).toBe('ausencia')
+  })
+
+  it('prioridade 0 vence todas as regras, inclusive a por tipo "sempre", e o termo de trabalho', () => {
+    expect(s('férias', KAIZEN)).toBe('ausencia')
+    expect(s('teste e folga')).toBe('ausencia')
+    expect(s('teste', KAIZEN)).toBe('gestao-backlog-rituais')
+    expect(s(null, KAIZEN)).toBe('gestao-backlog-rituais')
+  })
+
+  it('a marca "genérico" continua valendo para a hora de ausência (decisão do dono 53b): até 3 palavras', () => {
+    const curto = classificarApontamento({ comentario: 'férias', typeId: null }, dAusencia)
+    expect(flagsDaMascara(curto.flags)).toEqual(['generico'])
+    const longo = classificarApontamento(
+      { comentario: 'férias de verão com a família toda', typeId: null },
+      dAusencia,
+    )
+    expect(flagsDaMascara(longo.flags)).toEqual([])
+  })
+
+  it('o termo de forma nova não depende da ordem dos termos nem se repete entre chamadas (dicionário preparado uma vez)', () => {
+    const invertido: DicionarioApontamento = {
+      ...dAusencia,
+      termos: dAusencia.termos.map((r) => ({ ...r, termos: [...r.termos].reverse() })),
+    }
+    for (const c of [
+      'ponte',
+      'licença médica',
+      'ponteiro',
+      'licença de software',
+      'férias',
+      'teste',
+    ]) {
+      const a = classificarApontamento({ comentario: c, typeId: null }, dAusencia)
+      expect(classificarApontamento({ comentario: c, typeId: null }, invertido), c).toEqual(a)
+      expect(classificarApontamento({ comentario: c, typeId: null }, dAusencia), c).toEqual(a)
+    }
+  })
+})
+
+// Pedido 113 (E18.233, decisão 58a do dono): par com a preposição `de` entre as duas palavras e termo "só a palavra" (`==atestado`).
+describe('classificarApontamento: par com preposição e só a palavra (58a)', () => {
+  const d58a: DicionarioApontamento = {
+    versao: 'teste-58a',
+    termos: [
+      {
+        prioridade: 0,
+        subgrupo: 'ausencia',
+        termos: [
+          '==atestado',
+          '==atestados',
+          'atestado medico',
+          'atestados medicos',
+          'licenca maternidade',
+          'compensacao horas',
+          'compensacoes horas',
+          'abono falta',
+          'abono faltas',
+          'abonos falta',
+          'abonos faltas',
+          'abono hora',
+          'abono horas',
+          'abonos hora',
+          'abonos horas',
+        ],
+      },
+    ],
+    regrasPorTipo: [],
+  }
+  const s = (c: string) => classificarApontamento({ comentario: c, typeId: TAREFA }, d58a).subgrupo
+
+  it('a preposição de entre as duas palavras do par casa, com e sem ela', () => {
+    for (const c of [
+      'licença de maternidade',
+      'Licença DE Maternidade',
+      'licença maternidade',
+      'compensação de horas',
+      'compensação horas',
+      'compensações de horas',
+      'abono de falta',
+      'abono de faltas',
+      'abonos de faltas',
+      'abono de horas',
+      'abono de hora',
+      'abonos de horas',
+      'abono falta',
+      'em licença de maternidade desde ontem',
+    ]) {
+      expect(s(c), c).toBe('ausencia')
+    }
+  })
+
+  it('só a preposição de: outra preposição, duas palavras no meio ou palavra solta não casam', () => {
+    for (const c of [
+      'licença da maternidade',
+      'licença em maternidade',
+      'licença de longa maternidade',
+      'compensação financeira',
+      'compensação de erro',
+      'abono salarial',
+      'abono de natal',
+      'abono',
+      'compensação',
+    ]) {
+      expect(s(c), c).not.toBe('ausencia')
+    }
+  })
+
+  it('atestado sozinho (com plural, caixa, acento e pontuação) ou atestado médico casa; atestado de outra coisa não', () => {
+    for (const c of [
+      'atestado',
+      'Atestado!',
+      'atestados',
+      ' ATESTADO. ',
+      'atestado médico',
+      'atestado de médico',
+      'atestados médicos',
+    ]) {
+      expect(s(c), c).toBe('ausencia')
+    }
+    for (const c of [
+      'atestado de capacidade técnica',
+      'atestado técnico',
+      'emitir atestado',
+      'atestado e teste',
+      'atestadora',
+      'atestados de capacidade',
+    ]) {
+      expect(s(c), c).not.toBe('ausencia')
+    }
+  })
+
+  it('o termo "só a palavra" não depende da ordem dos termos', () => {
+    const invertido: DicionarioApontamento = {
+      ...d58a,
+      termos: d58a.termos.map((r) => ({ ...r, termos: [...r.termos].reverse() })),
+    }
+    for (const c of ['atestado', 'atestado de capacidade técnica', 'licença de maternidade']) {
+      expect(classificarApontamento({ comentario: c, typeId: null }, invertido), c).toEqual(
+        classificarApontamento({ comentario: c, typeId: null }, d58a),
+      )
+    }
+  })
+})

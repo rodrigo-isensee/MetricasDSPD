@@ -47,6 +47,7 @@ import * as m0046 from '../migrations/0046_bm_fato_vinculo.js';
 import * as m0047 from '../migrations/0047_bm_fato_vinculo_indice_redundante.js';
 import * as m0048 from '../migrations/0048_bm_ref_pessoa_setor.js';
 import * as m0049 from '../migrations/0049_bm_dim_card_saiu_backlog.js';
+import * as m0050 from '../migrations/0050_bm_ref_apontamento_termo_forma.js';
 import type { Ddl } from '../src/plataforma/db/ddl.js';
 import type { Esquemas } from '../src/plataforma/db/esquemas.js';
 
@@ -79,6 +80,7 @@ export const MIGRACOES: Record<string, Modulo> = {
   '0047_bm_fato_vinculo_indice_redundante': m0047,
   '0048_bm_ref_pessoa_setor': m0048,
   '0049_bm_dim_card_saiu_backlog': m0049,
+  '0050_bm_ref_apontamento_termo_forma': m0050,
 };
 
 export const arquivosDeMigracao = (): string[] =>

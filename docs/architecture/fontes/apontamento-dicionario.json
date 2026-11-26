@@ -1,6 +1,7 @@
 {
-  "versao": "2026-11-10-v3",
+  "versao": "2026-11-25-v5",
   "subgrupos": [
+    { "codigo": "ausencia", "rotulo": "Ausência", "prioridade": 0 },
     { "codigo": "gestao-backlog-rituais", "rotulo": "Gestão de backlog/rituais ágeis", "prioridade": 1 },
     { "codigo": "testes", "rotulo": "Testes (unitários/integrados)", "prioridade": 2 },
     { "codigo": "reunioes-comunicacao", "rotulo": "Reuniões/Comunicação com áreas", "prioridade": 3 },
@@ -15,6 +16,7 @@
     { "codigo": "nao-classificado", "rotulo": "Sem comentário", "prioridade": 12 }
   ],
   "termos": [
+    { "subgrupo": "ausencia", "termos": ["ferias", "=folga", "=folgas", "afastament", "licenca maternidade", "licencas maternidade", "licenca paternidade", "licencas paternidade", "licenca medica", "licencas medicas", "==atestado", "==atestados", "atestado medico", "atestados medicos", "abono falta", "abono faltas", "abonos falta", "abonos faltas", "abono hora", "abono horas", "abonos hora", "abonos horas", "feriado", "compensacao horas", "compensacoes horas", "=ponte", "=pontes", "=ausencia", "=ausencias"] },
     { "subgrupo": "testes", "termos": ["test", "homolog"] },
     { "subgrupo": "reunioes-comunicacao", "termos": ["reuni", "call", "meet", "alinhament"] },
     { "subgrupo": "analise-diagnostico", "termos": ["analise", "analisa", "analisei", "analisou", "diagnos"] },
