@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import { ContextoNota, NotaAmostraTabela, useNotaDaTabela } from './NotaAmostraTabela'
 import { RodapeExpandir, useCorteDeLinhas } from './ExpandirLinhas'
+import { LINHAS_TABELA_LONGA, useMarcarCartaoLargo } from './CartaoLargo'
 import { RegiaoRolavel } from './RegiaoRolavel'
 import { TermoDica } from './TermoDica'
 
@@ -11,6 +12,8 @@ export interface ColunaTabela {
   /** Id do termo em `content/termos.ts`: mostra a dica "O que é P85?" ao lado do título (CA-1, CA-9). */
   termo?: string
 }
+
+export { LINHAS_TABELA_LONGA }
 
 export type LinhaTabela = Record<string, ReactNode>
 
@@ -54,6 +57,9 @@ export function TabelaDados({
   const corte = useCorteDeLinhas(linhas.length, limite)
   const visiveis = limite === undefined ? linhas : linhas.slice(0, corte.quantas)
   const cortada = limite !== undefined && corte.cortavel
+  // A rolagem interna vale para as linhas desenhadas; a largura do cartão, para o total (igual ao expandir e nos dois modos).
+  const longa = visiveis.length > LINHAS_TABELA_LONGA
+  useMarcarCartaoLargo(linhas.length)
   const descrito = [descritoPor, cortada ? idTexto : undefined, temNota ? idNota : undefined]
     .filter(Boolean)
     .join(' ')
@@ -62,6 +68,7 @@ export function TabelaDados({
       <RegiaoRolavel
         rotulo={`Tabela de ${legenda}`}
         testid={codigo ? `tabela-${codigo}` : undefined}
+        vertical={longa}
       >
         <table
           id={idTabela}
@@ -69,13 +76,13 @@ export function TabelaDados({
           aria-describedby={descrito || undefined}
         >
           <caption className="px-3 py-2 text-left text-xs text-texto-2">{legenda}</caption>
-          <thead className="bg-superficie-2">
+          <thead>
             <tr>
               {colunas.map((c, j) => (
                 <th
                   key={c.chave}
                   scope="col"
-                  className={`px-3 py-2 font-semibold ${c.alinhar === 'direita' ? 'text-right' : 'text-left'}${j === 0 ? ' sticky left-0 z-10 bg-superficie-2' : ''}`}
+                  className={`bg-superficie-2 px-3 py-2 font-semibold ${c.alinhar === 'direita' ? 'text-right' : 'text-left'}${j === 0 ? ' sticky left-0 top-0 z-20' : ' sticky top-0 z-10'}`}
                 >
                   {c.titulo}
                   {c.termo && (

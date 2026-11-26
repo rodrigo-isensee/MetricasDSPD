@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Botao } from '@/components/ui/Botao'
 import { Secao } from '@/components/ui/Secao'
 import { usePreferenciasPainel } from '@/components/ui/PreferenciasPainel'
+import { useGradeSemVazios } from '@/components/ui/useGradeSemVazios'
 
 /**
  * `Secao` que conhece o recorte: com todos os cartões dela ocultos mostra a orientação para voltar;
@@ -20,6 +21,8 @@ export function SecaoPainel({
   children: ReactNode
 }) {
   const p = usePreferenciasPainel()
+  const grade = useRef<HTMLDivElement>(null)
+  useGradeSemVazios(grade)
   if (p?.tudoOculto) return null
   const vazia = !!p && cartoes.every((c) => p.estaOculto(c))
   const corpo = vazia ? (
@@ -39,7 +42,12 @@ export function SecaoPainel({
   ) : (
     children
   )
-  if (!titulo) return <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">{corpo}</div>
+  if (!titulo)
+    return (
+      <div ref={grade} className="grade-sem-vazios grid grid-cols-1 gap-4 lg:grid-cols-12">
+        {corpo}
+      </div>
+    )
   return (
     <Secao titulo={titulo} {...resto}>
       {corpo}

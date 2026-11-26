@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import {
   JANELA_PERCENTIS_PADRAO,
   NOTAS_FIXAS_DO_CARTAO,
@@ -25,6 +25,7 @@ import { fmtInteiro, fmtIntervalo } from '@/lib/formatar'
 import { AlternarTabela } from './AlternarTabela'
 import { AvisoCriterio } from './AvisoCriterio'
 import { BadgeBase } from './BadgeBase'
+import { ContextoCartaoLargo } from './CartaoLargo'
 import { Botao } from './Botao'
 import {
   ProvedorCartaoCalibracao,
@@ -112,6 +113,8 @@ export interface CartaoMetricaProps {
   /** Altura reservada para o esqueleto (padrão: gráfico + frase de leitura, sem salto de layout). */
   alturaEsqueleto?: number
   children?: ReactNode
+  /** Ocupa a largura toda da grade (grid-column 1 / -1); acontece sozinho quando há tabela longa dentro (K-625). */
+  largo?: boolean
   /** Texto junto do estado vazio (por exemplo, o que ficou fora da conta); só aparece no estado vazio. */
   complementoVazio?: ReactNode
 }
@@ -159,6 +162,12 @@ function resumoDoRecolhido(
 function CartaoMetricaVisivel(p: CartaoMetricaProps) {
   const [modo, setModo] = useState<ModoVisual>('grafico')
   const [notaAberta, setNotaAberta] = useState(false)
+  const [tabelasLongas, setTabelasLongas] = useState(0)
+  const registrarTabelaLonga = useCallback(() => {
+    setTabelasLongas((n) => n + 1)
+    return () => setTabelasLongas((n) => n - 1)
+  }, [])
+  const largo = !!p.largo || tabelasLongas > 0
   const idTitulo = useId()
   const idLeitura = useId()
   const idNota = useId()
@@ -236,6 +245,8 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
       aria-labelledby={idTitulo}
       aria-busy={estado === 'carregando' || atualizando || undefined}
       data-estado={atualizando ? 'atualizando' : estado}
+      data-largo={largo || undefined}
+      style={largo ? { gridColumn: '1 / -1' } : undefined}
       className={clsx(
         'relative self-start rounded-lg bg-superficie text-texto',
         'border border-borda',
@@ -346,127 +357,129 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
         )}
       </header>
 
-      <div id={idCorpo}>
-        {recolhido ? (
-          <>
-            <p
-              role={estado === 'erro' ? 'status' : undefined}
-              className="mt-2 text-sm text-texto-2"
-              data-testid={`resumo-recolhido-${p.codigo}`}
-            >
-              {resumo}
-            </p>
-            {estado === 'erro' && p.onTentarDeNovo && (
-              <div className="mt-2">
-                <Botao
-                  aria-label={`Tentar de novo: ${p.titulo}`}
-                  onClick={() => {
-                    botaoRecolher.current?.focus()
-                    p.onTentarDeNovo?.()
+      <ContextoCartaoLargo.Provider value={registrarTabelaLonga}>
+        <div id={idCorpo}>
+          {recolhido ? (
+            <>
+              <p
+                role={estado === 'erro' ? 'status' : undefined}
+                className="mt-2 text-sm text-texto-2"
+                data-testid={`resumo-recolhido-${p.codigo}`}
+              >
+                {resumo}
+              </p>
+              {estado === 'erro' && p.onTentarDeNovo && (
+                <div className="mt-2">
+                  <Botao
+                    aria-label={`Tentar de novo: ${p.titulo}`}
+                    onClick={() => {
+                      botaoRecolher.current?.focus()
+                      p.onTentarDeNovo?.()
+                    }}
+                  >
+                    Tentar de novo
+                  </Botao>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-sm text-texto-2">{p.pergunta}</p>
+              {notas.length > 0 && (
+                <ul
+                  className="mt-1 flex flex-col gap-0.5 text-xs text-texto-2"
+                  data-testid={`notas-cartao-${p.codigo}`}
+                >
+                  {notas.map((n) => (
+                    <li key={n} className="flex items-start gap-1">
+                      <Icone nome="info" className="mt-0.5 size-3.5 shrink-0" />
+                      {TEXTO_NOTA_QUALQUER[n]}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {estado === 'carregando' && (
+                <div className="mt-3">
+                  <EsqueletoCartao
+                    codigo={p.codigo}
+                    titulo={p.titulo}
+                    altura={alturaCorpo}
+                    alturaMobile={alturaMobile}
+                    brilho={esq.brilho}
+                  />
+                </div>
+              )}
+              {estado === 'erro' && (
+                <div className="mt-3">
+                  <EstadoErro
+                    codigo={p.codigo}
+                    erro={p.erro ?? null}
+                    {...(p.onTentarDeNovo ? { onTentarDeNovo: p.onTentarDeNovo } : {})}
+                  />
+                </div>
+              )}
+              {semDadoReal && (
+                <div className="mt-3">
+                  <EstadoSemDadoReal codigo={p.codigo} motivo={fraseDoMotivo(motivoSemDadoReal)} />
+                </div>
+              )}
+              {estado === 'vazio' && (
+                <div className="mt-3">
+                  <EstadoVazio codigo={p.codigo} />
+                  {p.complementoVazio && <div className="mt-2">{p.complementoVazio}</div>}
+                </div>
+              )}
+
+              {ok && (
+                <ModoTabelaContext.Provider
+                  value={{
+                    modo,
+                    idLeitura,
+                    legenda: `${p.codigo} ${p.titulo}. ${p.pergunta}`,
+                    codigo: p.codigo,
+                    titulo: p.titulo,
                   }}
                 >
-                  Tentar de novo
-                </Botao>
-              </div>
-            )}
-          </>
-        ) : (
-          <>
-            <p className="mt-2 text-sm text-texto-2">{p.pergunta}</p>
-            {notas.length > 0 && (
-              <ul
-                className="mt-1 flex flex-col gap-0.5 text-xs text-texto-2"
-                data-testid={`notas-cartao-${p.codigo}`}
-              >
-                {notas.map((n) => (
-                  <li key={n} className="flex items-start gap-1">
-                    <Icone nome="info" className="mt-0.5 size-3.5 shrink-0" />
-                    {TEXTO_NOTA_QUALQUER[n]}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {estado === 'carregando' && (
-              <div className="mt-3">
-                <EsqueletoCartao
-                  codigo={p.codigo}
-                  titulo={p.titulo}
-                  altura={alturaCorpo}
-                  alturaMobile={alturaMobile}
-                  brilho={esq.brilho}
-                />
-              </div>
-            )}
-            {estado === 'erro' && (
-              <div className="mt-3">
-                <EstadoErro
-                  codigo={p.codigo}
-                  erro={p.erro ?? null}
-                  {...(p.onTentarDeNovo ? { onTentarDeNovo: p.onTentarDeNovo } : {})}
-                />
-              </div>
-            )}
-            {semDadoReal && (
-              <div className="mt-3">
-                <EstadoSemDadoReal codigo={p.codigo} motivo={fraseDoMotivo(motivoSemDadoReal)} />
-              </div>
-            )}
-            {estado === 'vazio' && (
-              <div className="mt-3">
-                <EstadoVazio codigo={p.codigo} />
-                {p.complementoVazio && <div className="mt-2">{p.complementoVazio}</div>}
-              </div>
-            )}
-
-            {ok && (
-              <ModoTabelaContext.Provider
-                value={{
-                  modo,
-                  idLeitura,
-                  legenda: `${p.codigo} ${p.titulo}. ${p.pergunta}`,
-                  codigo: p.codigo,
-                  titulo: p.titulo,
-                }}
-              >
-                <ProvedorCartaoCalibracao ativo={calibrando}>
-                  <div className="relative mt-1">
-                    {demora && (
-                      <div
-                        aria-hidden="true"
-                        data-testid={`atualizando-trilho-${p.codigo}`}
-                        className="absolute inset-x-0 top-0 h-0.5 animate-pulse rounded-full bg-acento motion-reduce:animate-none"
-                      />
-                    )}
-                    {p.leitura && (
-                      <p
-                        id={idLeitura}
-                        className="mt-2 text-sm font-medium [overflow-wrap:anywhere]"
-                        data-testid={`leitura-${p.codigo}`}
-                      >
-                        {p.leitura}
-                      </p>
-                    )}
-                    {p.criterios && (
-                      <div className="mt-2 flex flex-col gap-2">
-                        <AvisoCriterio marcacoes={p.criterios.serie} />
-                        <AvisoCriterio
-                          marcacoes={p.criterios.janela.filter(
-                            (m) => !p.criterios?.serie.some((s) => s.id === m.id),
-                          )}
-                          tipo="janela"
-                          janela={janelaTxt}
+                  <ProvedorCartaoCalibracao ativo={calibrando}>
+                    <div className="relative mt-1">
+                      {demora && (
+                        <div
+                          aria-hidden="true"
+                          data-testid={`atualizando-trilho-${p.codigo}`}
+                          className="absolute inset-x-0 top-0 h-0.5 animate-pulse rounded-full bg-acento motion-reduce:animate-none"
                         />
-                      </div>
-                    )}
-                    <div className="relative mt-3">{p.children}</div>
-                  </div>
-                </ProvedorCartaoCalibracao>
-              </ModoTabelaContext.Provider>
-            )}
-          </>
-        )}
-      </div>
+                      )}
+                      {p.leitura && (
+                        <p
+                          id={idLeitura}
+                          className="mt-2 text-sm font-medium [overflow-wrap:anywhere]"
+                          data-testid={`leitura-${p.codigo}`}
+                        >
+                          {p.leitura}
+                        </p>
+                      )}
+                      {p.criterios && (
+                        <div className="mt-2 flex flex-col gap-2">
+                          <AvisoCriterio marcacoes={p.criterios.serie} />
+                          <AvisoCriterio
+                            marcacoes={p.criterios.janela.filter(
+                              (m) => !p.criterios?.serie.some((s) => s.id === m.id),
+                            )}
+                            tipo="janela"
+                            janela={janelaTxt}
+                          />
+                        </div>
+                      )}
+                      <div className="relative mt-3">{p.children}</div>
+                    </div>
+                  </ProvedorCartaoCalibracao>
+                </ModoTabelaContext.Provider>
+              )}
+            </>
+          )}
+        </div>
+      </ContextoCartaoLargo.Provider>
 
       {!recolhido && (
         <footer className="mt-3 flex flex-wrap items-center gap-2">

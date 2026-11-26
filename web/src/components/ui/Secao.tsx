@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import { useGradeSemVazios } from './useGradeSemVazios'
 
 /** Seção de painel: `h2` + pergunta do ritual (3.4) + conteúdo. Cartões dentro dela usam `h3`. */
 export function Secao({
@@ -12,6 +13,8 @@ export function Secao({
   id?: string
   children: ReactNode
 }) {
+  const grade = useRef<HTMLDivElement>(null)
+  useGradeSemVazios(grade)
   return (
     <section
       aria-labelledby={id ? `${id}-titulo` : undefined}
@@ -29,7 +32,9 @@ export function Secao({
         </h2>
         {pergunta && <p className="text-sm text-texto-2">{pergunta}</p>}
       </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">{children}</div>
+      <div ref={grade} className="grade-sem-vazios grid grid-cols-1 gap-4 lg:grid-cols-12">
+        {children}
+      </div>
     </section>
   )
 }

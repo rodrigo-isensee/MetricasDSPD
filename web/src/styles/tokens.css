@@ -222,3 +222,28 @@ body {
       100% no-repeat scroll;
   background-color: var(--superficie);
 }
+
+/* Tabela longa (rola também na vertical): além das bordas laterais, sombra embaixo enquanto há mais linhas (K-625). */
+.rolagem-sombra[data-vertical] {
+  background:
+    linear-gradient(to right, var(--superficie) 30%, transparent) left center / 24px 100% no-repeat
+      local,
+    linear-gradient(to left, var(--superficie) 30%, transparent) right center / 24px 100% no-repeat
+      local,
+    linear-gradient(to top, var(--superficie) 30%, transparent) center bottom / 100% 32px no-repeat
+      local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.28), transparent) left center / 10px 100%
+      no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.28), transparent) right center / 10px
+      100% no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.35), transparent) center bottom / 100%
+      14px no-repeat scroll;
+  background-color: var(--superficie);
+}
+
+/* Grade sem vaga em branco: o par de um cartão largo também ocupa a largura toda (K-625; ver `useGradeSemVazios`). */
+@media (min-width: 1024px) {
+  .grade-sem-vazios > [data-par-largo] {
+    grid-column: 1 / -1;
+  }
+}
