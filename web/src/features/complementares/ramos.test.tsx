@@ -777,4 +777,25 @@ describe('ramos dos componentes complementares', () => {
     })
     expect(await screen.findByTestId('percentis-S10')).toBeInTheDocument()
   })
+
+  it('S10 com P1 vazia abre na primeira prioridade com dado e resume o n de cada uma', async () => {
+    renderizarCartao(<CartaoS10 filtros={FILTROS_SUSTENTACAO} />, {
+      fonte: new FonteAjustada({
+        S10: (r: Qualquer) => {
+          r.prioridades.forEach((p: Qualquer, i: number) => {
+            p.n = i === 2 ? 30 : 0
+            p.estatistica =
+              i === 2
+                ? { status: 'ok', n: 30, valor: { p50: 1, p85: 2, p95: 3 }, janela: r.base.janela }
+                : { status: 'insuficiente', n: 0 }
+            p.histograma = null
+          })
+        },
+      }),
+    })
+    expect(await screen.findByTestId('percentis-S10')).toHaveTextContent(/P50.*P85.*P95/)
+    const resumo = screen.getByTestId('resumo-S10')
+    expect(resumo).toHaveTextContent(/raramente passa pela fila de atribuição/)
+    expect(resumo).toHaveTextContent(/P1 0 · P2 0 · P3 30/)
+  })
 })

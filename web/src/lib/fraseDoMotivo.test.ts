@@ -10,6 +10,7 @@ import {
   MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL,
   MOTIVO_S11_CONVERSAO_SEM_DADO_REAL,
 } from '@metricas-dspd/contratos'
+import * as contratos from '@metricas-dspd/contratos'
 import { FRASE_SEM_DADO_GENERICA, fraseDoMotivo } from './fraseDoMotivo'
 
 // Texto literal de cada frase (nunca a própria função como oráculo): trocar a frase de uma entrada por outra quebra o teste.
@@ -79,6 +80,30 @@ describe('fraseDoMotivo (K-515)', () => {
   it('motivo com nome de propriedade de objeto vira a frase genérica, nunca função', () => {
     for (const m of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
       expect(fraseDoMotivo(m)).toBe(FRASE_SEM_DADO_GENERICA)
+    }
+  })
+  it('o motivo O22 aguardando a carga tem a frase própria', () => {
+    expect(fraseDoMotivo(contratos.MOTIVO_O22_AGUARDANDO_CARGA)).toBe(
+      'Aguardando a carga do histórico do primeiro toque dos cards.',
+    )
+  })
+  it('todo MOTIVO_ de "sem dado" exportado do contrato tem frase própria', () => {
+    // Fora: rótulos de categoria (não classificado, Outro) o motivo que já é a frase genérica e o export obsoleto AGUARDANDO_CAMPO.
+    const rotulos = new Set<string>([
+      contratos.MOTIVO_NAO_CLASSIFICADO,
+      contratos.MOTIVO_OUTRO,
+      contratos.MOTIVO_FONTE_REAL_NAO_DEFINIDA,
+    ])
+    const motivos = Object.entries(contratos).filter(
+      ([k, v]) =>
+        k.startsWith('MOTIVO_') &&
+        k !== 'MOTIVO_AGUARDANDO_CAMPO' &&
+        typeof v === 'string' &&
+        !rotulos.has(v),
+    ) as [string, string][]
+    expect(motivos.length).toBeGreaterThan(10)
+    for (const [nome, v] of motivos) {
+      expect(fraseDoMotivo(v), nome).not.toBe(FRASE_SEM_DADO_GENERICA)
     }
   })
 })
