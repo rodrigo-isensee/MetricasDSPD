@@ -201,3 +201,37 @@ describe('mapa diário: célula focada fora das colunas fixas (A-2)', () => {
     expect(() => rolarCelulaParaVista(td)).not.toThrow()
   })
 })
+
+describe('mapa diário: dia sem apontamento (K-661, QA A1)', () => {
+  it('a tabela alternativa lista só os dias com apontamento, sem a célula zero', async () => {
+    renderizar(
+      URL_ABA,
+      fonteDe(() => RESPOSTA_FICTICIA),
+    )
+    await mapa()
+    const comApontamento = RESPOSTA_FICTICIA.diario.linhas.flatMap((l) =>
+      l.celulas.filter((c) => c.faixa !== 'zero'),
+    ).length
+    const todas = RESPOSTA_FICTICIA.diario.linhas.flatMap((l) => l.celulas).length
+    expect(todas).toBeGreaterThan(comApontamento)
+    const cartao = screen.getByTestId('metrica-AP-DIARIO')
+    await userEvent.click(within(cartao).getByRole('button', { name: /ver como tabela/i }))
+    const tabela = within(cartao).getByRole('table')
+    const corpo = tabela.querySelectorAll('tbody tr')
+    expect(corpo).toHaveLength(comApontamento)
+    expect(within(tabela).queryByText('0,0 h')).toBeNull()
+  })
+
+  it('o dia útil vazio é lido como "sem apontamento", não como 0,0 horas', async () => {
+    renderizar(
+      URL_ABA,
+      fonteDe(() => RESPOSTA_FICTICIA),
+    )
+    const el = await mapa()
+    const rotulos = Array.from(el.querySelectorAll('td[data-lin]')).map((td) =>
+      td.getAttribute('aria-label'),
+    )
+    expect(rotulos.some((r) => r?.endsWith(', sem apontamento'))).toBe(true)
+    expect(rotulos.some((r) => r?.includes('0,0 horas') || r?.includes('faixa 0 h'))).toBe(false)
+  })
+})
