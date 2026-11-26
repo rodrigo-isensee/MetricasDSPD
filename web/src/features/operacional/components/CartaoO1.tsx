@@ -25,7 +25,7 @@ const seriesBarra = (semBloqueio: boolean): SerieBarra[] => [
       ]),
 ]
 
-/** O1: WIP e limite. A quebra por coluna só existe com uma equipe (porColuna != null); sempre mostra o tempo acima do limite. */
+/** O1: WIP e limite. A quebra por coluna só existe com uma equipe (porColuna != null); mostra o tempo acima do limite só quando há limite. */
 export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O1', filtros)
   const d = q.dados
@@ -36,9 +36,13 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
   const colunaSemBloqueio =
     !semBloqueio && !!d && (d.porColuna ?? d.porTipoColuna).some((c) => c.bloqueados === null)
   const temLimite = !!h && h.limite > 0
+  // Com uma equipe (quebra por coluna) a frase fala dela; sem filtro, do recorte.
+  const SEM_LIMITE = d?.porColuna
+    ? 'Sem limite definido para esta equipe'
+    : 'Sem limite definido para todas as equipes do recorte'
   const leitura =
     d && h
-      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso ${temLimite ? `para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : 'sem limite definido'}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ''}`
+      ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ` ${SEM_LIMITE}.`}`
       : undefined
   return (
     <CartaoMetrica
@@ -56,10 +60,15 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             rotulo={
               temLimite
                 ? `${plural(h.total, 'item', 'itens')} em progresso hoje (limite ${fmtInteiro(h.limite)})`
-                : `${plural(h.total, 'item', 'itens')} em progresso hoje, sem limite definido`
+                : `${plural(h.total, 'item', 'itens')} em progresso hoje`
             }
-            textoCompleto={`WIP de hoje: ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ', sem limite definido'}`}
+            textoCompleto={`WIP de hoje: ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ''}`}
           />
+          {!temLimite && (
+            <p className="text-sm text-texto-2" data-testid="o1-sem-limite">
+              {SEM_LIMITE}.
+            </p>
+          )}
           {temLimite && (
             <p className="text-sm text-texto-2" data-testid="o1-dias-dentro">
               {`Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`}
@@ -90,7 +99,7 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             <div>
               <p className="mb-2 text-sm text-texto-2" data-testid="o1-selecione-equipe">
                 Selecione uma equipe para ver por coluna.
-                {d.equipesConsideradas > 1
+                {temLimite && d.equipesConsideradas > 1
                   ? ` Limite somado de ${fmtInteiro(d.equipesConsideradas)} equipes.`
                   : ''}
               </p>
@@ -129,32 +138,47 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             formatarX={(x) => fmtDataCurta(x)}
             pontos={d.serie.map((p) => ({
               x: p.data,
-              valores: { wip: p.wip, limite: p.limite },
+              valores: temLimite ? { wip: p.wip, limite: p.limite } : { wip: p.wip },
             }))}
             series={[
               { chave: 'wip', rotulo: 'WIP total', cor: 1, traco: 'solido' },
-              { chave: 'limite', rotulo: 'Limite', cor: 7, traco: 'tracejado' },
+              ...(temLimite
+                ? [
+                    {
+                      chave: 'limite',
+                      rotulo: 'Limite',
+                      cor: 7 as const,
+                      traco: 'tracejado' as const,
+                    },
+                  ]
+                : []),
             ]}
-            faixas={[
-              {
-                de: 'limite',
-                ate: 'wip',
-                rotulo: 'WIP acima do limite',
-                cor: 2,
-                padrao: 'hachura',
-                somenteAcima: true,
-              },
-            ]}
+            faixas={
+              temLimite
+                ? [
+                    {
+                      de: 'limite',
+                      ate: 'wip',
+                      rotulo: 'WIP acima do limite',
+                      cor: 2 as const,
+                      padrao: 'hachura' as const,
+                      somenteAcima: true,
+                    },
+                  ]
+                : []
+            }
             marcacoes={d.criterios.serie}
           />
-          <p className="text-sm text-texto-2">
-            Dias acima do limite no período:{' '}
-            {fmtInteiro(d.serie.filter((p) => p.acimaDoLimite).length)} (
-            {d.base.janela
-              ? `${fmtData(d.base.janela.inicio)} a ${fmtData(d.base.janela.fim)}`
-              : ''}
-            ).
-          </p>
+          {temLimite && (
+            <p className="text-sm text-texto-2">
+              Dias acima do limite no período:{' '}
+              {fmtInteiro(d.serie.filter((p) => p.acimaDoLimite).length)} (
+              {d.base.janela
+                ? `${fmtData(d.base.janela.inicio)} a ${fmtData(d.base.janela.fim)}`
+                : ''}
+              ).
+            </p>
+          )}
         </div>
       )}
       <LeiaJunto id="o1" />
