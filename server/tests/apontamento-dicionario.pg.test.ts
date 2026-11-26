@@ -220,7 +220,7 @@ d('059: dicionário do apontamento (ref:sync) no PostgreSQL', () => {
     await expect(carregarDicionario(coletor, S)).rejects.toMatchObject({ codigo: 'dicionario' });
   });
 
-  it('o arquivo versionado do repositório carrega inteiro (12 subgrupos) quando os dois tipos existem na referência', async () => {
+  it('o arquivo versionado do repositório carrega inteiro (13 subgrupos) quando os dois tipos existem na referência', async () => {
     const real = lerDicionario();
     const achados = await dono.query<{ nome: string }>(`SELECT nome FROM ${S.bm}.ref_tipo_card WHERE vigente_ate IS NULL AND lower(nome) IN ('kaizen', 'incidente de produção')`);
     const tem = new Set(achados.rows.map((x) => x.nome.toLowerCase()));
@@ -229,7 +229,7 @@ d('059: dicionário do apontamento (ref:sync) no PostgreSQL', () => {
       if (!tem.has(nome.toLowerCase())) await dono.query(`INSERT INTO ${S.bm}.ref_tipo_card (tipo_id, vigente_de, nome, eh_item, categoria) VALUES ($1, '2020-01-01', $2, false, NULL)`, [String(proximo++), nome]);
     }
     const r = await sincronizarDicionario(como(ref), S, real, DIA, new Date());
-    expect(r).toMatchObject({ subgrupos: 12, regras: 2, versaoRegistrada: true });
+    expect(r).toMatchObject({ subgrupos: 13, regras: 2, versaoRegistrada: true });
     expect(await n('ref_apontamento_termo')).toBe(real.arquivo.termos.flatMap((t) => t.termos).length);
     expect(analisarDicionario(JSON.stringify(real.arquivo)).arquivo).toEqual(real.arquivo);
   });

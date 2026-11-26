@@ -1755,6 +1755,12 @@ ALTER TABLE dspd_bm.dim_card ADD COLUMN saiu_backlog_em timestamptz(3) NULL;
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0049_bm_dim_card_saiu_backlog', now());
 
+ALTER TABLE dspd_bm.ref_apontamento_termo DROP CONSTRAINT ref_apontamento_termo_termo_normalizado_check;
+
+ALTER TABLE dspd_bm.ref_apontamento_termo ADD CONSTRAINT ck_ref_apontamento_termo_forma CHECK (termo_normalizado ~ '^(={0,2}[a-z0-9]{2,40}|[a-z0-9]{2,40} [a-z0-9]{2,40})$');
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0050_bm_ref_apontamento_termo_forma', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;

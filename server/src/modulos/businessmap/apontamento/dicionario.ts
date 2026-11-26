@@ -37,11 +37,17 @@ export const normalizar = (t: string): string => t.normalize('NFD').replace(/\p{
 const texto = (max: number): z.ZodString => z.string().min(1).max(max).regex(/^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}@]+$/u, 'caractere não aceito');
 const codigo = z.string().min(1).max(80).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 
+/**
+ * Forma do termo (Q-R9, ADR 0020 R10-7): `ferias` (prefixo), `=ponte` (palavra inteira), `==atestado` (o comentário é só essa palavra) ou `licenca medica` (par de palavras, com `de` aceito entre as duas). Sem expressão
+ * regular do dicionário e sem coluna nova: a forma vai no próprio texto, e é a mesma do CHECK da migração 0049 em `ref_apontamento_termo`.
+ */
+export const FORMA_DO_TERMO = /^(?:={0,2}[a-z0-9]{2,40}|[a-z0-9]{2,40} [a-z0-9]{2,40})$/;
+
 export const esquemaDicionario = z
   .object({
     versao: z.string().regex(/^[A-Za-z0-9._-]{1,40}$/),
-    subgrupos: z.array(z.object({ codigo, rotulo: texto(120), prioridade: z.number().int().min(1).max(32_000) }).strict()).min(1).max(100),
-    termos: z.array(z.object({ subgrupo: codigo, termos: z.array(z.string().regex(/^[a-z0-9]{2,40}$/)).min(1).max(MAX_TERMOS) }).strict()).max(100),
+    subgrupos: z.array(z.object({ codigo, rotulo: texto(120), prioridade: z.number().int().min(0).max(32_000) }).strict()).min(1).max(100),
+    termos: z.array(z.object({ subgrupo: codigo, termos: z.array(z.string().max(40).regex(FORMA_DO_TERMO)).min(1).max(MAX_TERMOS) }).strict()).max(100),
     regrasPorTipo: z.array(z.object({ tipoRotulo: texto(80), condicao: z.enum(['sempre', 'sem-comentario']), subgrupo: codigo }).strict()).max(100),
     subtarefa: z.array(z.object({ codigo, rotulo: texto(120) }).strict()).min(1).max(20),
   })
@@ -63,7 +69,7 @@ export const esquemaDicionario = z
     const codigos = new Set(d.subgrupos.map((s) => s.codigo));
     for (const [i, t] of d.termos.entries()) if (!codigos.has(t.subgrupo)) erro(['termos', i, 'subgrupo'], 'subgrupo inexistente');
     for (const [i, r] of d.regrasPorTipo.entries()) if (!codigos.has(r.subgrupo)) erro(['regrasPorTipo', i, 'subgrupo'], 'subgrupo inexistente');
-    // um termo só pertence a um subgrupo (casamento por início de palavra; o empate já é a prioridade entre subgrupos)
+    // um termo só pertence a um subgrupo (casamento por início de palavra, palavra inteira ou par; o empate já é a prioridade entre subgrupos)
     const todos = d.termos.flatMap((t) => t.termos);
     if (todos.length > MAX_TERMOS) erro(['termos'], `mais de ${MAX_TERMOS} termos no total`);
     if (new Set(todos).size !== todos.length) erro(['termos'], 'termo repetido entre subgrupos');

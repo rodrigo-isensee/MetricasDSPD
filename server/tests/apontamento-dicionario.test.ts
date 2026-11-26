@@ -1,4 +1,4 @@
-import { classificarApontamento } from '@metricas-dspd/metricas/coletor';
+import { classificarApontamento, flagsDaMascara as flagsDeMascara } from '@metricas-dspd/metricas/coletor';
 import { describe, expect, it } from 'vitest';
 import {
   analisarDicionario, carregarDicionario, ErroDicionario, lerDicionario, planejarDicionario, sincronizarDicionario,
@@ -30,16 +30,16 @@ const recusa = (f: () => unknown): ErroDicionario => {
 };
 
 describe('arquivo versionado do dicionário (como está no discovery)', () => {
-  it('o arquivo do repositório é válido: 12 subgrupos, os termos da seção 4, as duas regras por tipo e os dois códigos de subtarefa', () => {
+  it('o arquivo do repositório é válido: 13 subgrupos (o Ausência antes de todos), os termos da seção 4, as duas regras por tipo e os dois códigos de subtarefa', () => {
     const { arquivo, sha256 } = lerDicionario();
-    expect(arquivo.versao).toBe('2026-11-10-v3');
+    expect(arquivo.versao).toBe('2026-11-25-v5');
     expect(arquivo.subgrupos.map((s) => [s.prioridade, s.codigo])).toEqual([
-      [1, 'gestao-backlog-rituais'], [2, 'testes'], [3, 'reunioes-comunicacao'], [4, 'analise-diagnostico'], [5, 'gestao-mudanca'], [6, 'documentacao'],
+      [0, 'ausencia'], [1, 'gestao-backlog-rituais'], [2, 'testes'], [3, 'reunioes-comunicacao'], [4, 'analise-diagnostico'], [5, 'gestao-mudanca'], [6, 'documentacao'],
       [7, 'configuracao-infra'], [8, 'apoio-areas'], [9, 'desenvolvimento-correcao'], [10, 'incidente-sem-detalhe'], [11, 'execucao-tecnica'], [12, 'nao-classificado'],
     ]);
     // pedido 089 (D3): o rótulo do subgrupo sem comentário
     expect(arquivo.subgrupos.find((s) => s.codigo === 'nao-classificado')!.rotulo).toBe('Sem comentário');
-    expect(arquivo.termos.flatMap((t) => t.termos)).toHaveLength(2 + 4 + 5 + 3 + 1 + 3 + 1 + 10);
+    expect(arquivo.termos.flatMap((t) => t.termos)).toHaveLength(12 + 17 + 2 + 4 + 5 + 3 + 1 + 3 + 1 + 10);
     expect(arquivo.regrasPorTipo).toEqual([
       { tipoRotulo: 'Kaizen', condicao: 'sempre', subgrupo: 'gestao-backlog-rituais' },
       { tipoRotulo: 'Incidente de Produção', condicao: 'sem-comentario', subgrupo: 'incidente-sem-detalhe' },
@@ -60,7 +60,72 @@ describe('arquivo versionado do dicionário (como está no discovery)', () => {
     expect(c(null, '22')).toBe('incidente-sem-detalhe');
     expect(c('algo sem termo', '22')).toBe('execucao-tecnica');
     expect(c(null, '33')).toBe('nao-classificado');
-    expect(dic.versao).toBe('2026-11-10-v3');
+    expect(dic.versao).toBe('2026-11-25-v5');
+  });
+});
+
+// Pedido 113 (regularidade, lote B1, ADR 0020 R10-7, Q-R9 e Q-R11): subgrupo Ausência, avaliado antes de todas as regras, com termo de prefixo, de palavra
+// inteira (`=ponte`) e de par de palavras (`licenca medica`). Frases de teste sintéticas: nenhum nome de pessoa.
+describe('subgrupo Ausência do arquivo versionado (E18.174)', () => {
+  const classificarComo = async (): Promise<(c: string | null, typeId?: string | null) => string> => {
+    const { arquivo } = lerDicionario();
+    const db = criarDublePg(bancoComoResposta(planejarComoBanco(arquivo)));
+    const dic = await carregarDicionario(db.pool, S);
+    return (c, typeId = null) => classificarApontamento({ comentario: c, typeId }, dic).subgrupo;
+  };
+  it('o arquivo traz o subgrupo "Ausência" de prioridade 0, um só, com os termos do dono nas formas da Q-R9 e o plural', () => {
+    const { arquivo } = lerDicionario();
+    expect(arquivo.subgrupos.filter((s) => s.codigo === 'ausencia')).toEqual([{ codigo: 'ausencia', rotulo: 'Ausência', prioridade: 0 }]);
+    expect(Math.min(...arquivo.subgrupos.map((s) => s.prioridade))).toBe(0);
+    expect(arquivo.termos.find((t) => t.subgrupo === 'ausencia')!.termos).toEqual([
+      'ferias', '=folga', '=folgas', 'afastament', 'licenca maternidade', 'licencas maternidade', 'licenca paternidade', 'licencas paternidade', 'licenca medica',
+      'licencas medicas', '==atestado', '==atestados', 'atestado medico', 'atestados medicos', 'abono falta', 'abono faltas', 'abonos falta', 'abonos faltas', 'abono hora',
+      'abono horas', 'abonos hora', 'abonos horas', 'feriado', 'compensacao horas', 'compensacoes horas', '=ponte', '=pontes', '=ausencia', '=ausencias',
+    ]);
+  });
+  it('cada termo da lista do dono casa, com acento, caixa e em frase', async () => {
+    const sub = await classificarComo();
+    for (const c of ['Férias', 'FÉRIAS de julho', 'folga', 'Folga compensatória', 'afastamento', 'licença maternidade', 'Licença Paternidade',
+      'licença médica', 'licença-médica', 'atestado', 'atestados', 'atestado médico', 'abono de falta', 'abono de horas', 'abonos de faltas', 'feriado', 'feriados', 'compensação de horas',
+      'compensações de horas', 'ponte', 'ponte do feriado', 'ausência', 'ausencia hoje', 'pontes', 'folgas', 'ausências', 'licenças médicas', 'licenças maternidade', 'licenças paternidade',
+      'licença de maternidade', 'licença de paternidade', 'licenças de maternidade']) expect(sub(c), c).toBe('ausencia');
+  });
+  it("falsos positivos da Q-R9 não casam: ponteiro, licença de software, medição (e vizinhos); 'ausência de log' é o resíduo da palavra inteira", async () => {
+    const sub = await classificarComo();
+    for (const c of ['ponteiro', 'ponteiros nulos', 'licença de software', 'licença do banco', 'licenças', 'licenças de software', 'medições', 'medição', 'medicamento', 'folgado', 'abonar', 'maternidade', 'paternidade', 'licenca', 'medica', 'maternidade licenca', 'compensação financeira', 'compensacao', 'atestado de capacidade técnica', 'atestado técnico', 'abono salarial', 'abono', 'abonos']) {
+      expect(sub(c), c).not.toBe('ausencia');
+    }
+    // "ausência de log": a palavra "ausência" É inteira, então a forma decidida na Q-R9 (palavra inteira) não a separa; resíduo conhecido, a pergunta vai ao
+    // relatório e ao tech-lead (L-13). O teste registra o comportamento de hoje para a mudança de forma, se vier, ser consciente.
+    expect(sub('ausência de log')).toBe('ausencia');
+    expect(sub('ausências de log')).toBe('ausencia'); // o plural segue o mesmo resíduo (L-13)
+    expect(sub('licença de software')).toBe('execucao-tecnica');
+    expect(sub('ponteiro')).toBe('execucao-tecnica');
+    expect(sub('medição')).toBe('execucao-tecnica');
+  });
+  it('a palavra inteira e o par exigem palavras vizinhas e inteiras: separador de pontuação vale, palavra no meio não', async () => {
+    const sub = await classificarComo();
+    expect(sub('licença, médica')).toBe('ausencia');
+    expect(sub('licença e médica')).toBe('execucao-tecnica');
+    expect(sub('a ponte caiu')).toBe('ausencia');
+    expect(sub('pontes')).toBe('ausencia');
+    expect(sub('ponteiras')).toBe('execucao-tecnica');
+  });
+  it('vem antes de todas as regras, inclusive a por tipo "sempre" (Kaizen) e os termos de trabalho', async () => {
+    const sub = await classificarComo();
+    expect(sub('férias', '11')).toBe('ausencia');
+    expect(sub('reunião de férias', null)).toBe('ausencia');
+    expect(sub('teste e ajuste, folga amanhã')).toBe('ausencia');
+    expect(sub('reunião de teste', '11')).toBe('gestao-backlog-rituais');
+    expect(sub(null, '11')).toBe('gestao-backlog-rituais');
+  });
+  it('decisão 53b (Q-R11): a hora de ausência segue com a marca "genérico" quando o comentário tem até 3 palavras (a regra não muda)', async () => {
+    const { arquivo } = lerDicionario();
+    const db = criarDublePg(bancoComoResposta(planejarComoBanco(arquivo)));
+    const dic = await carregarDicionario(db.pool, S);
+    const r = classificarApontamento({ comentario: 'férias', typeId: null }, dic);
+    expect(r).toMatchObject({ subgrupo: 'ausencia', qtdPalavras: 1 });
+    expect(flagsDeMascara(r.flags)).toEqual(['generico']);
   });
 });
 
@@ -89,7 +154,7 @@ describe('termos em radicais (E2.61, A1 do QA da trilha B): o casamento por iní
     const { arquivo } = lerDicionario();
     const termos = arquivo.termos.flatMap((t) => t.termos);
     for (const [radical] of RADICAIS) expect(termos, radical).toContain(radical === 'analise' ? 'analisa' : radical);
-    expect(arquivo.versao).toBe('2026-11-10-v3');
+    expect(arquivo.versao).toBe('2026-11-25-v5');
   });
   for (const [radical, subgrupo, casam, naoCasam] of RADICAIS) {
     it(`${radical}: ${casam.join(', ')} casam em ${subgrupo}; ${naoCasam.join(', ')} não`, async () => {
@@ -125,7 +190,7 @@ describe('analisarDicionario: validação do arquivo (recusa sem eco do valor)',
   });
   it('termo com maiúscula, acento, espaço, 1 caractere ou repetido entre subgrupos', () => {
     const com = (termos: string[], extra: unknown[] = []): unknown => ({ ...base(), termos: [{ subgrupo: 'b', termos }, ...extra] });
-    for (const ruim of ['Teste', 'análise', 'dois palavras', 'x', 'a_b', '']) expect(invalido(com([ruim])), ruim).toMatch(/termos\.0/);
+    for (const ruim of ['Teste', 'análise', 'três palavras seguidas', 'x', 'a_b', '', '=', '==', 'ponte=', ' ponte', 'ponte ', 'a b', '=a b', '===ponte', `${'a'.repeat(21)} ${'b'.repeat(20)}`]) expect(invalido(com([ruim])), ruim).toMatch(/termos\.0/);
     expect(invalido(com(['teste', 'teste']))).toMatch(/termos/);
     expect(invalido(com(['teste'], [{ subgrupo: 'a', termos: ['teste'] }]))).toMatch(/termos/);
     expect(invalido(com(['teste'], [{ subgrupo: 'b', termos: ['outro'] }]))).toMatch(/termos/);
@@ -139,7 +204,7 @@ describe('analisarDicionario: validação do arquivo (recusa sem eco do valor)',
     expect(invalido(sub([{ codigo: 'a', rotulo: 'A', prioridade: 1 }, { codigo: 'a', rotulo: 'A2', prioridade: 2 }]))).toMatch(/subgrupos/);
     expect(invalido(sub([{ codigo: 'a', rotulo: 'A', prioridade: 1 }, { codigo: 'b', rotulo: 'B', prioridade: 1 }]))).toMatch(/subgrupos/);
     expect(invalido(sub([{ codigo: 'A', rotulo: 'A', prioridade: 1 }]))).toMatch(/subgrupos/);
-    expect(invalido(sub([{ codigo: 'a', rotulo: 'A', prioridade: 0 }]))).toMatch(/subgrupos/);
+    expect(invalido(sub([{ codigo: 'a', rotulo: 'A', prioridade: -1 }]))).toMatch(/subgrupos/);
     expect(invalido({ ...base(), termos: [{ subgrupo: 'zzz', termos: ['teste'] }] })).toMatch(/termos\.0/);
     expect(invalido({ ...base(), regrasPorTipo: [{ tipoRotulo: 'Kaizen', condicao: 'sempre', subgrupo: 'zzz' }] })).toMatch(/regrasPorTipo\.0/);
     expect(invalido({ ...base(), regrasPorTipo: [{ tipoRotulo: 'Kaizen', condicao: 'sempre', subgrupo: 'a' }, { tipoRotulo: 'KAIZEN', condicao: 'sempre', subgrupo: 'b' }] })).toMatch(/regrasPorTipo/);

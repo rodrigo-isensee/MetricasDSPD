@@ -1,0 +1,7 @@
+### Adicionado
+
+- Dicionário do apontamento ganha o subgrupo "Ausência" (código `ausencia`, prioridade 0, avaliado antes de todas as regras) com os termos do dono: férias, folga, afastamento, licença maternidade, paternidade e médica, atestado, abono, feriado, compensação, ponte e ausência. Termos estreitados pela decisão 58a do dono: compensação só como "compensação de horas"; atestado só sozinho (o comentário é só a palavra, com plural) ou "atestado médico"; abono só "abono de falta" e "abono de horas" (com plurais). O par de palavras aceita a preposição "de" entre as duas (licença de maternidade, compensação de horas). A forma `==atestado` (comentário só com a palavra) é nova. Só linhas novas na `ref_apontamento_*`; a forma do termo (prefixo, palavra inteira `=ponte`, par de palavras `licenca medica`) vai no próprio texto e o classificador ganha esses dois tipos de casamento, sem expressão regular. Migração 0049 troca só o CHECK de `ref_apontamento_termo.termo_normalizado` (sem coluna, tabela nem view). A marca "genérico" segue valendo para a hora de ausência (pedido 113, E18.174, ADR 0020 R10-7).
+
+### Mudanças de critério de cálculo
+
+- 2026-11-25: dicionário do apontamento na versão `2026-11-25-v5`: comentário com termo de ausência passa a cair em "Ausência" (antes caía em outro subgrupo, em geral execução técnica). Versão de critério com data, marcada na distribuição da aba (T2.6; oculta na homologação, 42a). Pedido 113, E18.174.

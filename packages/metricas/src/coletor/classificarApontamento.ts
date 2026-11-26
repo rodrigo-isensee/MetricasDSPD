@@ -16,7 +16,15 @@ import { ordenarNeutro } from '../core/ordenar'
 export const SUBGRUPO_EXECUCAO_TECNICA = 'execucao-tecnica'
 export const SUBGRUPO_NAO_CLASSIFICADO = 'nao-classificado'
 
-/** Regra por termo: casa se algum termo (já normalizado) aparece no início de uma palavra do comentário. */
+/**
+ * Regra por termo: casa se algum termo (já normalizado) casa o comentário. A FORMA do termo diz como (sem coluna nova no
+ * dicionário, sem expressão regular, ADR 0020 R4-2 e R10-7; Q-R9 do pedido 113):
+ * - `ferias`: prefixo, uma palavra que COMEÇA com o termo (o casamento de sempre);
+ * - `=ponte`: palavra inteira, a palavra é exatamente o termo (`ponteiro` não casa);
+ * - `==atestado`: o comentário é SÓ essa palavra (decisão 58a do dono: atestado "sozinho"; `atestado de capacidade tecnica` não casa);
+ * - `licenca medica`: par de palavras seguidas, as duas inteiras e nessa ordem (`licenca de software` não casa); a preposição `de` entre as
+ *   duas também vale (`licenca de maternidade` casa o par `licenca maternidade`), sem expressão regular.
+ */
 export interface RegraPorTermo {
   prioridade: number
   subgrupo: string
@@ -148,11 +156,35 @@ function termosQueCasam(
   return casados
 }
 
+/** Marca do termo de palavra inteira (forma `=ponte`); o par de palavras leva um espaço entre as duas. */
+export const MARCA_PALAVRA_INTEIRA = '='
+/** Marca do termo "só a palavra" (forma `==atestado`): o comentário inteiro tem uma única palavra e é ela. */
+export const MARCA_SO_A_PALAVRA = '=='
+/** Preposição aceita entre as duas palavras de um par (`licenca de maternidade`). */
+export const PREPOSICAO_DO_PAR = 'de'
+
+const ehSoAPalavra = (termo: string): boolean => termo.startsWith(MARCA_SO_A_PALAVRA)
+const ehPalavraInteira = (termo: string): boolean =>
+  termo.startsWith(MARCA_PALAVRA_INTEIRA) && !ehSoAPalavra(termo)
+const ehPar = (termo: string): boolean => termo.includes(' ')
+
+/** Pares de palavras vizinhas ("a b"), na ordem do comentário; "a de b" também vale como o par "a b". */
+function paresDe(palavras: readonly string[]): Set<string> {
+  const pares = new Set<string>()
+  for (let i = 0; i + 1 < palavras.length; i += 1) pares.add(`${palavras[i]} ${palavras[i + 1]}`)
+  for (let i = 0; i + 2 < palavras.length; i += 1)
+    if (palavras[i + 1] === PREPOSICAO_DO_PAR) pares.add(`${palavras[i]} ${palavras[i + 2]}`)
+  return pares
+}
+
 type Regra = ({ tipo: 'termo' } & RegraPorTermo) | ({ tipo: 'tipo' } & RegraPorTipo)
 
 interface Preparado {
   readonly regras: readonly Regra[]
+  /** Só os termos de prefixo, ordenados (o caminhar duplo de `termosQueCasam`). */
   readonly termosOrdenados: readonly string[]
+  /** Termos de palavra inteira (`=ponte`) e de par de palavras, casados por conjunto. */
+  readonly termosExatos: readonly string[]
 }
 
 /** Regras ordenadas por prioridade e subgrupo e termos únicos ordenados: preparados uma vez por dicionário (objeto). */
@@ -165,9 +197,15 @@ function preparar(dicionario: DicionarioApontamento): Preparado {
     ...dicionario.termos.map((r) => ({ tipo: 'termo' as const, ...r })),
     ...dicionario.regrasPorTipo.map((r) => ({ tipo: 'tipo' as const, ...r })),
   ]
+  const todos = dicionario.termos.flatMap((r) => r.termos)
   const novo: Preparado = {
     regras: ordenarNeutro(regras, (r) => [r.prioridade, r.subgrupo]),
-    termosOrdenados: ordenarPalavras(dicionario.termos.flatMap((r) => r.termos)),
+    termosOrdenados: ordenarPalavras(
+      todos.filter((t) => !t.startsWith(MARCA_PALAVRA_INTEIRA) && !ehPar(t)),
+    ),
+    termosExatos: [
+      ...new Set(todos.filter((t) => t.startsWith(MARCA_PALAVRA_INTEIRA) || ehPar(t))),
+    ],
   }
   preparados.set(dicionario, novo)
   return novo
@@ -185,8 +223,20 @@ export function classificarApontamento(
   const qtdPalavras = palavras.length
   const ordenadas = ordenarPalavras(palavras)
 
-  const { regras, termosOrdenados } = preparar(dicionario)
+  const { regras, termosOrdenados, termosExatos } = preparar(dicionario)
   const casados = termosQueCasam(ordenadas, termosOrdenados)
+  if (termosExatos.length > 0) {
+    const inteiras = new Set(palavras)
+    const pares = paresDe(palavras)
+    for (const t of termosExatos) {
+      const casa = ehSoAPalavra(t)
+        ? palavras.length === 1 && palavras[0] === t.slice(MARCA_SO_A_PALAVRA.length)
+        : ehPalavraInteira(t)
+          ? inteiras.has(t.slice(MARCA_PALAVRA_INTEIRA.length))
+          : pares.has(t)
+      if (casa) casados.add(t)
+    }
+  }
   const casou = regras.find((r) =>
     r.tipo === 'termo'
       ? r.termos.some((t) => casados.has(t))
