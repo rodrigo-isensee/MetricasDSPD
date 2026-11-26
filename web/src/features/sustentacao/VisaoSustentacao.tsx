@@ -11,6 +11,7 @@ import {
 import { textoPeriodoCurto } from '@/features/filtros/paineis'
 import { itensSustentacao } from '@/features/operacional/atencao'
 import { CartaoEISust } from '@/features/espera-invisivel/components/CartaoEI'
+import { AvisoForaDoRecorte } from './components/AvisoForaDoRecorte'
 import { CartaoS1 } from './components/CartaoS1'
 import { CartaoS2 } from './components/CartaoS2'
 import { CartaoS3 } from './components/CartaoS3'
@@ -81,6 +82,7 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
         chamado só fica de fora do cálculo que depende dessa informação. Os chamados sem prazo são
         contados no cartão de prazos. Quando o cadastro é completado, os números são atualizados.
       </p>
+      <AvisoForaDoRecorte />
       <Atencao filtros={filtros} />
       <IndiceDeSecoes secoes={SECOES} atencao={publicados} />
       <SecaoPainel
