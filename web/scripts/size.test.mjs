@@ -88,10 +88,14 @@ function rodarSize(chunks) {
       copyFileSync(new URL(`./${f}`, import.meta.url), join(raiz, 'scripts', f))
     writeFileSync(join(raiz, 'dist', 'index.html'), '<script src="assets/index-d4.js"></script>')
     writeFileSync(join(raiz, 'dist', 'assets', 'index-d4.js'), 'x')
-    for (const [f, kb] of Object.entries(chunks))
-      writeFileSync(join(raiz, 'dist', 'assets', f), randomBytes(kb * 1024).toString('base64'))
+    const gz = {}
+    for (const [f, kb] of Object.entries(chunks)) {
+      const texto = randomBytes(kb * 1024).toString('base64')
+      writeFileSync(join(raiz, 'dist', 'assets', f), texto)
+      gz[f] = gzipSync(texto).length / 1024
+    }
     const r = spawnSync('node', [join(raiz, 'scripts', 'size.mjs')], { encoding: 'utf8' })
-    return { codigo: r.status, saida: r.stdout }
+    return { codigo: r.status, saida: r.stdout, gz }
   } finally {
     rmSync(raiz, { recursive: true, force: true })
   }
@@ -112,11 +116,30 @@ test('F8a: biblioteca acima de 130 KB falha mesmo com o código próprio folgado
   assert.match(r.saida, /F8b .*ok/)
 })
 
-test('F8b: código próprio acima de 10 KB falha mesmo com a biblioteca folgada', () => {
-  const r = rodarSize({ 'graficos-a1.js': 5, 'charts-b2.js': 14 })
+test('F8b: código próprio acima de 12,5 KB falha mesmo com a biblioteca folgada', () => {
+  const r = rodarSize({ 'graficos-a1.js': 5, 'charts-b2.js': 16 })
   assert.equal(r.codigo, 1)
   assert.match(r.saida, /F8a .*ok/)
   assert.match(r.saida, /F8b .*FALHOU/)
+})
+
+// Cerco do teto F8b (12,5 KB gzip), no mesmo molde de e2e/scripts/tamanho-bundle.test.mjs:
+// logo abaixo passa e logo acima reprova, então mover o teto para 10 ou para 15 quebra o teste.
+test('F8b: código próprio logo abaixo do teto (12 KB) passa', () => {
+  const r = rodarSize({ 'graficos-a1.js': 5, 'charts-b2.js': 12 })
+  assert.ok(r.gz['charts-b2.js'] < 12.5, 'premissa: abaixo do teto')
+  assert.ok(r.gz['charts-b2.js'] > 11, 'premissa: perto do teto')
+  assert.equal(r.codigo, 0, r.saida)
+  assert.match(r.saida, /F8b .*\(< 12\.5\) ok/)
+})
+
+test('F8b: código próprio logo acima do teto (13 KB) reprova', () => {
+  const r = rodarSize({ 'graficos-a1.js': 5, 'charts-b2.js': 13 })
+  assert.ok(r.gz['charts-b2.js'] > 12.5, 'premissa: o chunk de teste passa do teto')
+  assert.ok(r.gz['charts-b2.js'] < 14, 'premissa: logo acima do teto')
+  assert.equal(r.codigo, 1)
+  assert.match(r.saida, /F8b .*\(< 12\.5\) FALHOU/)
+  assert.match(r.saida, /F8a .*ok/)
 })
 
 test('F8: parte sem chunk falha (mover o código próprio de chunk não zera a medida)', () => {

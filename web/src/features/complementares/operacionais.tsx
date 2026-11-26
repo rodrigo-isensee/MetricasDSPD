@@ -270,6 +270,7 @@ export function CartaoO20({ filtros }: P) {
                 formatarX={(x) => fmtDataCurta(x)}
                 series={faixas.map((f) => ({ chave: f.chave, rotulo: f.rotulo }))}
                 marcacoes={r.mudancasCriterio}
+                etapasMarcaveis={{ armazem: 'metricas:o20:etapas-escondidas' }}
                 pontos={r.dias.map((dia) => ({
                   x: dia.dia,
                   valores: Object.fromEntries(

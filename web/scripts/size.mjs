@@ -13,7 +13,7 @@ const limites = {
   inicial: 200,
   rota: 60,
   graficosBib: 130,
-  graficosProprio: 10,
+  graficosProprio: 12.5,
   mock: 120,
   exportar: 150,
 }

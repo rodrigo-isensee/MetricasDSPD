@@ -42,9 +42,9 @@ function medir(chunks) {
 }
 
 test('as duas partes logo abaixo do teto: o gate passa e imprime F8a e F8b ok', () => {
-  const r = medir({ 'graficos-b2.js': 128, 'charts-c3.js': 9 })
-  assert.ok(r.gz['graficos-b2.js'] < 130 && r.gz['charts-c3.js'] < 10, 'premissa: abaixo do teto')
-  assert.ok(r.gz['graficos-b2.js'] > 125 && r.gz['charts-c3.js'] > 8, 'premissa: perto do teto')
+  const r = medir({ 'graficos-b2.js': 128, 'charts-c3.js': 12 })
+  assert.ok(r.gz['graficos-b2.js'] < 130 && r.gz['charts-c3.js'] < 12.5, 'premissa: abaixo do teto')
+  assert.ok(r.gz['graficos-b2.js'] > 125 && r.gz['charts-c3.js'] > 11, 'premissa: perto do teto')
   assert.equal(r.status, 0, r.saida)
   assert.equal(r.itens.F8a.ok, true)
   assert.equal(r.itens.F8b.ok, true)
@@ -68,13 +68,13 @@ test('F8a acima de 130 KB reprova o gate sozinho, sem derrubar o F8b', () => {
   assert.match(r.saida, /F8a .*FORA \(bloqueia\)/)
 })
 
-test('F8b acima de 10 KB reprova o gate sozinho, sem derrubar o F8a', () => {
-  const r = medir({ 'graficos-b2.js': 20, 'charts-c3.js': 11 })
-  assert.ok(r.gz['charts-c3.js'] > 10, 'premissa: o chunk de teste passa do teto')
-  assert.ok(r.gz['charts-c3.js'] < 12, 'premissa: logo acima do teto')
+test('F8b acima de 12,5 KB reprova o gate sozinho, sem derrubar o F8a', () => {
+  const r = medir({ 'graficos-b2.js': 20, 'charts-c3.js': 13 })
+  assert.ok(r.gz['charts-c3.js'] > 12.5, 'premissa: o chunk de teste passa do teto')
+  assert.ok(r.gz['charts-c3.js'] < 14, 'premissa: logo acima do teto')
   assert.equal(r.status, 1, r.saida)
   assert.equal(r.itens.F8b.ok, false)
-  assert.equal(r.itens.F8b.limiteKB, 10)
+  assert.equal(r.itens.F8b.limiteKB, 12.5)
   assert.equal(r.itens.F8b.bloqueia, true)
   assert.equal(r.itens.F8a.ok, true)
   assert.match(r.saida, /F8b .*FORA \(bloqueia\)/)

@@ -1,4 +1,5 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { ModoTabelaContext } from '../ui'
 import { definirFilaImediata } from './filaDeGraficos'
@@ -265,5 +266,158 @@ describe('GraficoMensal', () => {
       </div>,
     )
     expect(b.container.querySelector('svg')).not.toBeNull()
+  })
+})
+
+describe('AreaEmpilhada com etapas marcáveis (O20)', () => {
+  const tres = [
+    { chave: 'a', rotulo: 'Backlog' },
+    { chave: 'b', rotulo: 'Em andamento' },
+    { chave: 'c', rotulo: 'Em teste' },
+  ]
+  const pts = [
+    { x: '2026-09-01', valores: { a: 100, b: 3, c: 1 } },
+    { x: '2026-09-08', valores: { a: 110, b: 4, c: 2 } },
+  ]
+  const ARM = 'teste:etapas'
+  const ui = () => (
+    <AreaEmpilhada
+      pontos={pts}
+      series={tres}
+      formatarX={(x) => x.slice(5)}
+      unidade="itens"
+      descricao="CFD"
+      etapasMarcaveis={{ armazem: ARM }}
+    />
+  )
+  const caixa = (n: string) => screen.getByRole('checkbox', { name: n })
+  const faixas = (c: HTMLElement) => c.querySelectorAll('.recharts-area').length
+
+  it('mostra o grupo com uma caixa por faixa, todas marcadas, e "Mostrar todas" desabilitado', () => {
+    window.sessionStorage.clear()
+    const { container } = render(ui())
+    const g = screen.getByRole('group', { name: 'Etapas no gráfico' })
+    expect(within(g).getAllByRole('checkbox')).toHaveLength(3)
+    for (const c of within(g).getAllByRole('checkbox')) expect(c).toBeChecked()
+    expect(screen.getByRole('button', { name: 'Mostrar todas' })).toBeDisabled()
+    expect(screen.getByText('3 de 3 etapas visíveis')).toBeInTheDocument()
+    expect(faixas(container)).toBe(3)
+  })
+
+  it('desmarca e marca de novo: some e volta a faixa, anuncia, ajusta o eixo e mantém a tabela inteira', async () => {
+    window.sessionStorage.clear()
+    const u = userEvent.setup()
+    const { container } = render(ui())
+    const topo = () =>
+      Math.max(
+        ...[...container.querySelectorAll('svg text')]
+          .map((t) => Number(t.textContent))
+          .filter((n) => Number.isFinite(n)),
+      )
+    const antes = topo()
+    expect(antes).toBeGreaterThanOrEqual(110)
+    await u.click(caixa('Backlog'))
+    expect(topo()).toBeLessThan(20)
+    expect(faixas(container)).toBe(2)
+    expect(screen.getByRole('status')).toHaveTextContent('Mostrando 2 de 3 etapas.')
+    expect(container.textContent).toContain('soma das etapas visíveis')
+    expect(screen.getByTestId('nota-etapas-escondidas')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Mostrar todas' })).toBeEnabled()
+    await u.click(caixa('Backlog'))
+    expect(faixas(container)).toBe(3)
+    expect(topo()).toBe(antes)
+    expect(screen.queryByTestId('nota-etapas-escondidas')).not.toBeInTheDocument()
+  })
+
+  it('a faixa que volta mantém a mesma cor e o mesmo padrão', async () => {
+    window.sessionStorage.clear()
+    const u = userEvent.setup()
+    const { container } = render(ui())
+    const cor = () =>
+      [...container.querySelectorAll('.recharts-area-area')].map((e) => e.getAttribute('fill'))
+    const antes = cor()
+    await u.click(caixa('Backlog'))
+    expect(cor()).toEqual(antes.slice(1))
+    await u.click(caixa('Backlog'))
+    expect(cor()).toEqual(antes)
+  })
+
+  it('a última caixa marcada fica desabilitada (focável) com a dica ligada', async () => {
+    window.sessionStorage.clear()
+    const u = userEvent.setup()
+    const { container } = render(ui())
+    await u.click(caixa('Backlog'))
+    await u.click(caixa('Em teste'))
+    const ultima = caixa('Em andamento')
+    expect(ultima).toHaveAttribute('aria-disabled', 'true')
+    expect(ultima).toHaveAccessibleDescription('Pelo menos uma etapa precisa ficar no gráfico.')
+    await u.click(ultima)
+    expect(ultima).toBeChecked()
+    expect(faixas(container)).toBe(1)
+  })
+
+  it('"Mostrar todas" reexibe tudo e volta a desabilitar', async () => {
+    window.sessionStorage.clear()
+    const u = userEvent.setup()
+    const { container } = render(ui())
+    await u.click(caixa('Backlog'))
+    await u.click(screen.getByRole('button', { name: 'Mostrar todas' }))
+    expect(faixas(container)).toBe(3)
+    expect(screen.getByRole('status')).toHaveTextContent('Mostrando 3 de 3 etapas.')
+    expect(screen.getByRole('button', { name: 'Mostrar todas' })).toBeDisabled()
+  })
+
+  it('teclado: Tab alcança a caixa, Espaço alterna e o foco fica nela', async () => {
+    window.sessionStorage.clear()
+    const u = userEvent.setup()
+    render(ui())
+    await u.tab()
+    await u.tab()
+    expect(caixa('Backlog')).toHaveFocus()
+    await u.keyboard(' ')
+    expect(caixa('Backlog')).not.toBeChecked()
+    expect(caixa('Backlog')).toHaveFocus()
+  })
+
+  it('lembra só na aba (sessionStorage): recarregar restaura; nada em localStorage; chave desconhecida é ignorada; etapa nova nasce visível', async () => {
+    window.sessionStorage.clear()
+    window.localStorage.clear()
+    const u = userEvent.setup()
+    const a = render(ui())
+    await u.click(caixa('Backlog'))
+    expect(JSON.parse(window.sessionStorage.getItem(ARM) as string)).toEqual(['a'])
+    expect(window.localStorage.length).toBe(0)
+    a.unmount()
+    render(ui())
+    expect(caixa('Backlog')).not.toBeChecked()
+    expect(caixa('Em teste')).toBeChecked()
+    cleanup()
+    window.sessionStorage.setItem(ARM, JSON.stringify(['a', 'fantasma']))
+    render(
+      <AreaEmpilhada
+        pontos={pts}
+        series={[...tres, { chave: 'd', rotulo: 'Nova etapa' }]}
+        formatarX={(x) => x}
+        unidade="itens"
+        descricao="CFD"
+        etapasMarcaveis={{ armazem: ARM }}
+      />,
+    )
+    expect(caixa('Nova etapa')).toBeChecked()
+    expect(caixa('Backlog')).not.toBeChecked()
+    expect(screen.getByText('3 de 4 etapas visíveis')).toBeInTheDocument()
+  })
+
+  it('no modo tabela, mostra todas as etapas independentemente da seleção', () => {
+    window.sessionStorage.setItem(ARM, JSON.stringify(['a']))
+    render(
+      <ModoTabelaContext.Provider
+        value={{ modo: 'tabela', idLeitura: 'l', legenda: 'x', codigo: 'E3' }}
+      >
+        {ui()}
+      </ModoTabelaContext.Provider>,
+    )
+    expect(screen.getByRole('columnheader', { name: 'Backlog (itens)' })).toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'Etapas no gráfico' })).not.toBeInTheDocument()
   })
 })

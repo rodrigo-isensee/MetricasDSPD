@@ -249,7 +249,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     comoSeCalcula:
       'Todo dia contamos os itens em cada coluna do quadro (quando uma equipe está filtrada) ou em cada tipo de coluna, como fila ou trabalho (com "Todas"). Itens arquivados ou excluídos continuam contados até o dia em que saíram. A frase de leitura aponta a fila que mais cresceu no período; o Backlog nunca é o destaque.',
     comoLer:
-      'Cada faixa é uma etapa do quadro. Uma faixa que engorda enquanto as entregas ficam estáveis indica trabalho se acumulando ali. A linha tracejada marca o dia em que a regra de cálculo mudou. Leia junto com o limite de trabalho em andamento (O1) e com entrada × saída (O7).',
+      'Cada faixa é uma etapa do quadro. Uma faixa que engorda enquanto as entregas ficam estáveis indica trabalho se acumulando ali. A linha tracejada marca o dia em que a regra de cálculo mudou. Leia junto com o limite de trabalho em andamento (O1) e com entrada × saída (O7). Desmarque uma etapa para escondê-la e ler melhor as outras; o eixo se ajusta ao que está visível. A tabela continua com todas as etapas. A escolha vale só enquanto esta aba do navegador estiver aberta.',
     meta: 'Sem meta numérica.',
     cuidados: 'Não é estatística: é contagem. Sem transição no período, não há o que mostrar.',
   },

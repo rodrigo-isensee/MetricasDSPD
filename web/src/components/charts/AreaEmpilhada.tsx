@@ -12,7 +12,9 @@ import {
 import type { MarcacaoCriterio } from '@metricas-dspd/contratos'
 import { fmtData, fmtDataCurta, fmtInteiro } from '@/lib/formatar'
 import { GraficoBase } from './GraficoBase'
-import { Legenda, type ItemLegenda } from './Legenda'
+import { Legenda } from './Legenda'
+import { LegendaMarcavel } from './LegendaMarcavel'
+import { useEtapasVisiveis } from './useEtapasVisiveis'
 import { PadroesSvg } from './PadroesSvg'
 import type { PontoSerie } from './SerieLinhas'
 import {
@@ -27,6 +29,7 @@ import {
   type Padrao,
 } from './tema'
 import { TooltipTema } from './TooltipTema'
+import { unidadeEmPalavras } from './unidades'
 
 export interface SerieArea {
   chave: string
@@ -45,6 +48,11 @@ interface Props {
   /** Mudanças de critério (T2.6): linha vertical tracejada no primeiro ponto em/depois da data. */
   marcacoes?: readonly MarcacaoCriterio[]
   altura?: number
+  /**
+   * Legenda marcável (O20): `armazem` é a chave do sessionStorage da escolha (só nesta aba). A tabela
+   * equivalente mantém todas as faixas; só o desenho filtra.
+   */
+  etapasMarcaveis?: { armazem: string }
 }
 
 function pontoDaMarcacao(pontos: readonly PontoSerie[], m: MarcacaoCriterio): string | null {
@@ -62,6 +70,7 @@ export function AreaEmpilhada({
   descricao,
   marcacoes = [],
   altura = 260,
+  etapasMarcaveis,
 }: Props) {
   const uid = uidSvg(useId())
   const cfg = series.map((s, i) => ({
@@ -69,15 +78,17 @@ export function AreaEmpilhada({
     cor: s.cor ?? corNaPosicao(i),
     padrao: s.padrao ?? (PADROES[(i + 1) % PADROES.length] as Padrao),
   }))
+  const { escondidas, alternar, mostrarTodas } = useEtapasVisiveis(
+    etapasMarcaveis?.armazem ?? '',
+    cfg.map((s) => s.chave),
+  )
+  const filtrando = etapasMarcaveis !== undefined && escondidas.size > 0
+  // A cor e o padrão vêm da posição na lista completa: esconder uma faixa não reatribui nada.
+  const visiveis = etapasMarcaveis ? cfg.filter((s) => !escondidas.has(s.chave)) : cfg
   const dados = pontos.map((p) => ({ __x: p.x, ...p.valores }))
   const marcadas = marcacoes
     .map((m) => ({ m, x: pontoDaMarcacao(pontos, m) }))
     .filter((x): x is { m: MarcacaoCriterio; x: string } => x.x !== null)
-  const legenda: ItemLegenda[] = cfg.map((s) => ({
-    rotulo: s.rotulo,
-    cor: s.cor,
-    padrao: s.padrao,
-  }))
   return (
     <GraficoBase
       altura={altura}
@@ -101,7 +112,26 @@ export function AreaEmpilhada({
           ),
         })),
       }}
-      legenda={<Legenda itens={legenda} />}
+      legenda={
+        etapasMarcaveis ? (
+          <>
+            <LegendaMarcavel
+              itens={cfg}
+              escondidas={escondidas}
+              onAlternar={alternar}
+              onMostrarTodas={mostrarTodas}
+            />
+            {filtrando && (
+              <p className="mt-1 text-sm text-texto-2" data-testid="nota-etapas-escondidas">
+                As faixas visíveis se empilham sem as escondidas; a altura de cada faixa continua
+                sendo a quantidade de itens da etapa.
+              </p>
+            )}
+          </>
+        ) : (
+          <Legenda itens={cfg} />
+        )
+      }
     >
       <ResponsiveContainer
         width="100%"
@@ -117,7 +147,12 @@ export function AreaEmpilhada({
             stroke={EIXO.stroke}
             tickFormatter={formatar}
             width={64}
-            label={rotuloEixoY(unidade)}
+            label={{
+              ...rotuloEixoY(unidade),
+              ...(filtrando && {
+                value: `${unidadeEmPalavras(unidade)} (soma das etapas visíveis)`,
+              }),
+            }}
           />
           <Tooltip
             content={
@@ -140,9 +175,11 @@ export function AreaEmpilhada({
               )}
             />
           ))}
-          {cfg.map((s) => (
+          {visiveis.map((s) => (
             <Area
-              key={s.chave}
+              // A chave leva a seleção: remonta as faixas na ordem original, senão o Recharts empilha a
+              // que voltou por último (a empilhagem segue a ordem de registro).
+              key={`${s.chave}|${[...escondidas].join(',')}`}
               dataKey={s.chave}
               name={s.rotulo}
               stackId="a"
