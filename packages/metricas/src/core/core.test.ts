@@ -176,8 +176,12 @@ describe('regra de mínimo de 20 itens', () => {
       pct: 25,
     })
   })
-  it('histograma só existe com 20 itens', () => {
-    expect(histograma(amostra(19), FAIXAS.rapida)).toBeNull()
+  it('histograma existe a partir de 1 item (decisão 11a); com 0 item é null', () => {
+    expect(histograma(amostra(0), FAIXAS.rapida)).toBeNull()
+    for (const n of [1, 5, 19, 20]) {
+      const hn = histograma(amostra(n), FAIXAS.rapida)
+      expect(hn?.reduce((s, f) => s + f.contagem, 0)).toBe(n)
+    }
     const h = histograma(amostra(25), FAIXAS.rapida)
     expect(h?.reduce((s, f) => s + f.contagem, 0)).toBe(25)
     expect(h?.map((f) => f.rotulo)).toEqual(['0-1', '2-3', '4-5', '6-10', '11-20', '+20'])

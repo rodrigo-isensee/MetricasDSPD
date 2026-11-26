@@ -1,6 +1,6 @@
 import type { FaixaDias, FaixaHistograma } from '@metricas-dspd/contratos'
 import type { Amostra } from './amostra'
-import { PISO_AMOSTRA, publicavel } from './estatistica'
+import { PISO_AMOSTRA } from './estatistica'
 import { percentil } from './percentil'
 
 export interface DefFaixa {
@@ -100,11 +100,13 @@ export function contarFaixas(
 }
 
 /**
- * Histograma de uma única amostra (logo, de uma única classe e granularidade).
- * Devolve null abaixo de 20 itens: histograma é distribuição e não se publica.
+ * Histograma de uma única amostra (logo, de uma única classe e granularidade). Devolve as faixas a partir de 1 item
+ * (decisão 11a, ADR 0039); quem chama separa a amostra pequena (1 a 19, `amostraPequena`: o valor sai no irmão
+ * `<campo>AmostraPequena` ou na estatística `insuficiente` com `valor`, sempre com `n`) do publicável (20 ou mais).
+ * Null só com 0 item.
  */
 export function histograma(a: Amostra, faixas: readonly DefFaixa[]): FaixaHistograma[] | null {
-  if (!publicavel(a.valores.length)) return null
+  if (a.valores.length < PISO_AMOSTRA) return null
   return contarFaixas(a.valores, faixas)
 }
 

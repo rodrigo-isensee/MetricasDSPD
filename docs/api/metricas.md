@@ -129,7 +129,7 @@ Plano: `docs/architecture/features/metricas-complementares.md`. Mesmas rotas e f
 | S8 | `campoDisponivel`, `cobertura{n,total}`, `metaMaxPct`, `meses[{encerrados (incidentes abertos no mês),informados (com o campo `reincidente` informado: denominador do mês),reabertos,taxa}]`, `total`, `statusMeta` | equipe, prioridade, período |
 | S1 (pedido 105, E7.238) | `foraDaMatriz?{outrasEscalas:number,semPrazo:number}` (campo novo opcional, aditivo): o S1 mede só os chamados da escala P1 a P5 da matriz (`dim_chamado.escala_p`, migração 0040; critério `105:S1-escala-p`); aqui, os chamados fechados na janela e nos filtros de equipe que ficaram fora: de outras escalas (DSPD-*, SSSC-*, prazos próprios) e sem prioridade (sem prazo). Só contagem, não depende do filtro de prioridade. `base.n` e `excecoesForaDaApuracao` contam só a escala P. Sem a coluna preenchida (reprojeção `ac:reprojetar-escala` ainda não rodada), o S1 real responde `sem-dado-real` com o motivo `MOTIVO_ESCALA_NAO_PROJETADA` | equipe, prioridade, período |
 | S9 | `porMotivo[{motivo,n,estatistica}]` (horas úteis), `cumprimentoPrevisao:Taxa` | equipe, prioridade, período |
-| S10 | `prioridades[{prioridade,n,estatistica,histograma|null,aceitosEm15min:Taxa}]` (horas úteis) | equipe, prioridade, período |
+| S10 | `prioridades[{prioridade,n,estatistica,histograma|null,histogramaAmostraPequena?:{n,valor:faixas},aceitosEm15min:Taxa}]` (horas úteis); de 1 a 19 chamados `histograma` segue `null` e as faixas saem em `histogramaAmostraPequena` com `n` (decisão 11a, ADR 0039) | equipe, prioridade, período |
 | S11 | `escopo:Taxa`, `porGrupo[{grupo:P1|P2|Contorno,taxa}]` (se sobrepõem), `semFluxo:number`, `conversao:Taxa` ou nulo, `motivoConversao:string` ou nulo | equipe, período (prioridade não atua) |
 | S12 | `campoDisponivel`, `cobertura{n,total}` (janela de 12 semanas), `parametros{janelaSemanas}`, `meses[{total,porSistema}]`, `reincidencia[{sistema,chamados,informados,reincidentes,proporcao:Taxa}]` (janela de 12 semanas; proporção = reincidentes ÷ informados), `excecaoSla:Taxa|null` (null = sem fonte; ver pedido 099, D9), `notas?` | equipe, prioridade, período |
 
@@ -594,3 +594,13 @@ Mudança de critério (T2.6) com data **2026-11-17**, versão `criterio-2026-11-
 - **Fatia abaixo de 20:** `abaixoDe20 = true`, `itens.pct = null` e `tempo.pct = null` (a contagem `itens.quantidade` continua); nada se junta a outra fatia, e a soma dos percentuais publicados pode ficar abaixo de 100%. Com menos de 20 entregas no total, `status = 'insuficiente'` e todos os percentuais vêm `null`.
 - **Mudança incompatível do contrato (T3 ainda sem consumidor além do painel tático):** saem `acordadoPct`, `desvioPP` e `statusMeta` (D-T3b: sem acordado, sem desvio, sem selo de meta); `naturezas[].natureza` deixa de ser `Sustentação | Evolução | Projetos | Dívida técnica`. O alerta `T3_DESVIO` da Visão geral deixou de existir (`alertaCodigo` perde o valor; a Visão geral não alerta mais por T3). O E7 não muda: segue com `NATUREZAS_ENTREGA` e `naturezaDe`.
 - **Setor** continua só filtro: nenhuma resposta traz fatia ou bloco por setor.
+
+## Amostra pequena no histograma e nas séries (K-592 L9, decisão 11a, ADR 0039)
+
+Aditivo (objeto aberto): de 1 a 19 itens o valor aparece junto do irmão `<campo>AmostraPequena` com `n`; o campo velho segue `null`; com 20 ou mais só o campo velho; com 0 item nada.
+
+- **T7:** `histograma` fica `status: 'insuficiente'` com `valor.faixas` e `n` de 1 a 19 frentes concluídas (já previsto no envelope `estatistica`).
+- **S10:** `prioridades[].histogramaAmostraPequena?: { n, valor: FaixaHistograma[] }`.
+- **Espera invisível (EI_FL1, EI_FL2, EI_FL3, EI_SUST):** `segmentos[].serie[].medianasAmostraPequena?: { n, valor: { cliente, time, indicePct } }`; `cliente`, `time` e `indicePct` seguem `null`.
+- **O3:** `classes[].serieP85[].p85AmostraPequena?: { n, valor }`; `classes[].variacaoP85` ganha `atualAmostraPequena?`, `anteriorAmostraPequena?` (cada um com o `n` do seu lado) e `variacaoPctAmostraPequena?` (`n` = o menor dos dois lados, com os dois lados calculados e ao menos um abaixo de 20). `atual`, `anterior` e `variacaoPct` seguem `null` abaixo de 20.
+- **O22 (pendente):** `histograma` segue `null` abaixo de 20. O irmão exige campo novo em objeto fechado (ADR 0036) e espera a decisão de aceite na v1 ou `/api/v2`.

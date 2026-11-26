@@ -3,7 +3,12 @@ import { TIPOS_CARD, type Granularidade, type MetricaId } from '@metricas-dspd/c
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { slug } from '../slug'
 import { diaDeIso, diaLocal, horasUteisEntre } from '../core/calendario'
-import { estatisticaEspera, pontoEspera, type ParVisoes } from '../core/espera'
+import {
+  estatisticaEspera,
+  pontoEspera,
+  pontoEsperaAmostraPequena,
+  type ParVisoes,
+} from '../core/espera'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { mesesEntre } from '../core/series'
 import {
@@ -97,9 +102,13 @@ export function calcularEIBM(ctx: ContextoBM, f: FiltrosFluxo, nivel: NivelBM): 
         const j = janelaMovelDia(Math.min(b.fimDia, ctx.hojeDia), espec)
         const a = diaDeIso(j.inicio)
         const z = diaDeIso(j.fim)
+        const itensDoMes = doSegmento.filter((x) => x.dia >= a && x.dia <= z).map((x) => x.v)
+        // De 1 a 19 itens: as medianas saem no irmão `medianasAmostraPequena`, com `n` (decisão 11a, ADR 0039).
+        const pequena = pontoEsperaAmostraPequena(itensDoMes)
         return {
           mes: b.chave,
-          ...pontoEspera(doSegmento.filter((x) => x.dia >= a && x.dia <= z).map((x) => x.v)),
+          ...pontoEspera(itensDoMes),
+          ...(pequena === undefined ? {} : { medianasAmostraPequena: pequena }),
         }
       }),
     }

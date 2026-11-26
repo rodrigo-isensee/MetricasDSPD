@@ -367,6 +367,70 @@
               }
             ]
           },
+          "histogramaAmostraPequena": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 19
+              },
+              "valor": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "rotulo": {
+                      "type": "string"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "contagem": {
+                      "type": "number"
+                    },
+                    "empilhado": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "classe": {
+                            "type": "string"
+                          },
+                          "contagem": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "classe",
+                          "contagem"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "rotulo",
+                    "min",
+                    "max",
+                    "contagem"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "n",
+              "valor"
+            ],
+            "additionalProperties": false
+          },
           "aceitosEm15min": {
             "oneOf": [
               {

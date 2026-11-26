@@ -1,6 +1,6 @@
 # Contrato da métrica EI_SUST
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-24.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_SUST. Público: time (back-end, front-end, QA). Revisão: 2026-11-26.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -205,7 +205,25 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.EI_SUST`); a fotografia versionada
                 "n": {"type":"number"},
                 "cliente": {"type":["number","null"]},
                 "time": {"type":["number","null"]},
-                "indicePct": {"type":["number","null"]}
+                "indicePct": {"type":["number","null"]},
+                "medianasAmostraPequena": {
+                  "type": "object",
+                  "properties": {
+                    "n": {"type":"integer","minimum":1,"maximum":19},
+                    "valor": {
+                      "type": "object",
+                      "properties": {
+                        "cliente": {"type":"number"},
+                        "time": {"type":"number"},
+                        "indicePct": {"type":"number"}
+                      },
+                      "required": ["cliente","time","indicePct"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["n","valor"],
+                  "additionalProperties": false
+                }
               },
               "required": ["mes","n","cliente","time","indicePct"],
               "additionalProperties": false
@@ -306,8 +324,22 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":12,"cliente":null,"time":null,"indicePct":null},
-        {"mes":"2026-09","n":3,"cliente":null,"time":null,"indicePct":null}
+        {
+          "mes": "2026-08",
+          "n": 12,
+          "cliente": null,
+          "time": null,
+          "indicePct": null,
+          "medianasAmostraPequena": {"n":12,"valor":{"cliente":12.37,"time":1.56,"indicePct":87.38}}
+        },
+        {
+          "mes": "2026-09",
+          "n": 3,
+          "cliente": null,
+          "time": null,
+          "indicePct": null,
+          "medianasAmostraPequena": {"n":3,"valor":{"cliente":15.08,"time":1.43,"indicePct":90.49}}
+        }
       ]
     },
     {

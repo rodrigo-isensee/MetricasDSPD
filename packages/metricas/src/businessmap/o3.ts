@@ -38,11 +38,17 @@ const naJanelaDe = (es: readonly Entregue[], j: Intervalo): Entregue[] => {
 export function p85NaJanela(
   es: readonly Entregue[],
   j: Intervalo,
-): { p85: number | null; n: number } {
+): { p85: number | null; n: number; pequeno: number | null } {
   const vals = naJanelaDe(es, j).map((e) => e.ciclo)
+  const p85 =
+    publicavel(vals.length) || amostraPequena(vals.length)
+      ? percentisDe(amostraBM('story', vals, j)).p85
+      : null
   return {
     n: vals.length,
-    p85: publicavel(vals.length) ? percentisDe(amostraBM('story', vals, j)).p85 : null,
+    p85: publicavel(vals.length) ? p85 : null,
+    // 1 a 19 itens (decisão 11a, ADR 0039): o P85 calculado, que o chamador põe no irmão `<campo>AmostraPequena`.
+    pequeno: amostraPequena(vals.length) ? p85 : null,
   }
 }
 
@@ -106,7 +112,8 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
     ({ tipo, es, naJanela, estatistica }) => {
       total += naJanela.length
       const atual = estatistica.status === 'ok' ? estatistica.valor.p85 : null
-      const ant = p85NaJanela(es, anterior).p85
+      const antJ = p85NaJanela(es, anterior)
+      const ant = antJ.p85
       const faixas = faixasDiasCiclo(
         amostraBM(
           'story',
@@ -115,6 +122,26 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
         ),
       )
       const ok = atual !== null && ant !== null
+      // Irmãos de amostra pequena (decisão 11a): o lado com 1 a 19 itens mostra o valor, com o `n` do lado.
+      const atualPeq =
+        estatistica.valor !== undefined && amostraPequena(naJanela.length)
+          ? r2(estatistica.valor.p85)
+          : null
+      const antPeq = antJ.pequeno === null ? null : r2(antJ.pequeno)
+      const atualVal = atual === null ? atualPeq : r2(atual)
+      const antVal = ant === null ? antPeq : r2(ant)
+      // A variação só existe com os dois lados calculados (>= 1 item) e ao menos um abaixo de 20; `n` = o menor dos dois.
+      const varPeq =
+        !ok &&
+        atualVal !== null &&
+        antVal !== null &&
+        antVal !== 0 &&
+        (atualPeq !== null || antPeq !== null)
+          ? {
+              n: Math.min(naJanela.length, antJ.n),
+              valor: r2(((atualVal - antVal) / antVal) * 100),
+            }
+          : null
       return {
         tipo,
         n: naJanela.length,
@@ -149,7 +176,12 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
             })()),
         serieP85: semanas.map((s) => {
           const r = p85NaJanela(es, janelaMovelDia(s.fimDia, espec))
-          return { semana: s.chave, n: r.n, p85: r.p85 === null ? null : r2(r.p85) }
+          return {
+            semana: s.chave,
+            n: r.n,
+            p85: r.p85 === null ? null : r2(r.p85),
+            ...(r.pequeno === null ? {} : { p85AmostraPequena: { n: r.n, valor: r2(r.pequeno) } }),
+          }
         }),
         variacaoP85: {
           status: ok ? ('ok' as const) : ('indisponivel' as const),
@@ -157,6 +189,11 @@ export function calcularO3(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO3 {
           anterior: ant === null ? null : r2(ant),
           variacaoPct: ok && ant !== 0 ? r2(((atual - ant) / ant) * 100) : null,
           janelaAnterior: { inicio: anterior.inicio, fim: anterior.fim },
+          ...(atualPeq === null
+            ? {}
+            : { atualAmostraPequena: { n: naJanela.length, valor: atualPeq } }),
+          ...(antPeq === null ? {} : { anteriorAmostraPequena: { n: antJ.n, valor: antPeq } }),
+          ...(varPeq === null ? {} : { variacaoPctAmostraPequena: varPeq }),
         },
       }
     },

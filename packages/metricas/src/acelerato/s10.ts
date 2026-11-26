@@ -1,5 +1,5 @@
 import type { ResultadoS10, FiltrosSustentacao } from '@metricas-dspd/contratos'
-import { estatistica, percentisDe, taxa } from '../core/estatistica'
+import { amostraPequena, estatistica, percentisDe, taxa } from '../core/estatistica'
 import { FAIXAS, histograma } from '../core/histograma'
 import { amostraAC } from './amostra'
 import {
@@ -37,6 +37,7 @@ export function calcularS10(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS1
     const doP = xs.filter((x) => x.c.prioridade === prioridade)
     total += doP.length
     const amostra = amostraAC(prioridade, doP.map(horasDe), janela)
+    const faixas = histograma(amostra, FAIXAS.atribuicao)
     return {
       prioridade,
       n: doP.length,
@@ -44,7 +45,11 @@ export function calcularS10(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS1
         const p = percentisDe(amostra)
         return { p50: r2(p.p50), p85: r2(p.p85), p95: r2(p.p95) }
       }),
-      histograma: histograma(amostra, FAIXAS.atribuicao),
+      // 20 ou mais: `histograma` como sempre; de 1 a 19: o irmão `histogramaAmostraPequena`, com `n` (decisão 11a, ADR 0039).
+      histograma: faixas === null || amostraPequena(doP.length) ? null : faixas,
+      ...(faixas !== null && amostraPequena(doP.length)
+        ? { histogramaAmostraPequena: { n: doP.length, valor: faixas } }
+        : {}),
       aceitosEm15min: taxa(doP.filter((x) => horasDe(x) <= ACEITE_RAPIDO_HORAS).length, doP.length),
     }
   })
