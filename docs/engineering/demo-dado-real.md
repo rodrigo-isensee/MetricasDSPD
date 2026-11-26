@@ -6,7 +6,7 @@ Pedido 087, E4.1 (K-258). Quem roda é o **dono**, com o `.env` dele, no checkou
 pnpm run demo:dado-real
 ```
 
-Primeira coleta do Acelerato depois do L9-c (o `ac:` recusa com a categoria `parametros-mudaram`): rode de novo com a opção, que o script repassa só à etapa do Acelerato.
+Primeira coleta do Acelerato depois do L9-c (o `ac:` recusa com a categoria `parametros-mudaram`; essa trava só vale em **produção**, isto é, com `DSPD_AMBIENTE` vazio ou `producao`; em `homologacao` a mudança é reconhecida sozinha e o comando não recusa; ver `docs/engineering/113-k593-ambiente.md`): rode de novo com a opção, que o script repassa só à etapa do Acelerato.
 
 ```
 pnpm run demo:dado-real -- --reconhecer-mudanca

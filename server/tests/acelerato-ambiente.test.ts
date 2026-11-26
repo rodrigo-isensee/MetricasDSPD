@@ -41,3 +41,15 @@ describe('K-593 T2: modoDeReconhecimento', () => {
     expect(modoDeReconhecimento(porPessoa, ambiente)).toBe(esperado);
   });
 });
+
+describe('K-593 L5: mensagem da trava diz em que ambiente ela vale', () => {
+  it('parametros-mudaram cita produção, a homologação automática e a ficha', async () => {
+    const { ErroColeta } = await import('../src/modulos/acelerato/erros.js');
+    const m = new ErroColeta('parametros-mudaram', { coluna: 'x' }).message;
+    expect(m).toContain('--reconhecer-mudanca');
+    expect(m).toContain('só vale em produção');
+    expect(m).toContain('113-k593-ambiente.md');
+    expect(m).toContain('em homologação o reconhecimento é automático');
+    expect(m).not.toContain('DSPD_AMBIENTE'); // T9: só config.ts do Acelerato cita a variável
+  });
+});
