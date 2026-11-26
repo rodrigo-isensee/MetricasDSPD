@@ -64,12 +64,24 @@ describe('fonte HTTP da aba', () => {
   })
 
   it('resposta fora do contrato vira RESPOSTA_INVALIDA, sem eco do corpo', async () => {
-    const { fetchFalso } = criarFetchFalso({ resposta: () => ({ ...RESPOSTA_FICTICIA, extra: 1 }) })
+    const { fetchFalso } = criarFetchFalso({
+      resposta: () => ({ ...RESPOSTA_FICTICIA, versaoContrato: 'Pessoa' }),
+    })
     const fonte = criarFonteHttpApontamento({ fetchImpl: fetchFalso })
     const erro = await fonte.buscar(PADRAO).catch((e: unknown) => e)
     expect(erro).toBeInstanceOf(ErroApi)
     expect((erro as ErroApi).code).toBe('RESPOSTA_INVALIDA')
-    expect((erro as ErroApi).message).not.toMatch(/Pessoa|extra/)
+    expect((erro as ErroApi).message).not.toMatch(/Pessoa/)
+  })
+
+  it('forma de leitura: chave nova na raiz e em objeto fechado é ignorada, sem derrubar a tela', async () => {
+    const { fetchFalso } = criarFetchFalso({
+      resposta: () => ({ ...RESPOSTA_FICTICIA, chaveNova: 1 }),
+    })
+    const fonte = criarFonteHttpApontamento({ fetchImpl: fetchFalso })
+    const r = await fonte.buscar(PADRAO)
+    expect(r).toStrictEqual(RESPOSTA_FICTICIA)
+    expect(r).not.toHaveProperty('chaveNova')
   })
 
   it('corpo que não é JSON também vira RESPOSTA_INVALIDA', async () => {

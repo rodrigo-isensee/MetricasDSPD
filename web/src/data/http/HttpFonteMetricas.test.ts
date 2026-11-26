@@ -111,6 +111,20 @@ describe('HttpFonteMetricas', () => {
     expect((r as unknown as { itensMeta: { total: number } }).itensMeta.total).toBeGreaterThan(0)
   })
 
+  // `itensMeta` é objeto fechado (strict): só com chave nova dentro dele o mapa estrito derruba a resposta.
+  it('O2 paginado: chave nova em itensMeta (objeto fechado) é ignorada (forma de leitura, ADR 0036 S1)', async () => {
+    const mock = new MockFonteMetricas({ latenciaMs: 0 })
+    const o2 = await mock.obter('O2', FLUXO)
+    const { itensMeta } = o2 as unknown as { itensMeta: Record<string, unknown> }
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(json({ ...o2, itensMeta: { ...itensMeta, chaveNova: 'x' } }))
+    const r = await new HttpFonteMetricas({ fetchImpl }).obter('O2', FLUXO)
+    const { resultadoO2PaginadoSchema } = await import('@metricas-dspd/contratos/validacao')
+    expect(r).toStrictEqual(resultadoO2PaginadoSchema.parse(o2))
+    expect((r as unknown as { itensMeta: object }).itensMeta).not.toHaveProperty('chaveNova')
+  })
+
   it('demais métodos usam as rotas e os schemas do contrato', async () => {
     const mock = new MockFonteMetricas({ latenciaMs: 0 })
     const respostas: Record<string, unknown> = {
@@ -192,6 +206,70 @@ describe('HttpFonteMetricas', () => {
     await expect(http.dataReferencia()).rejects.toMatchObject({ code: 'RESPOSTA_INVALIDA' })
     expect(JSON.stringify(log.mock.calls)).not.toContain('lixo')
     log.mockRestore()
+  })
+
+  // O19 é de objeto fechado (`tambem.ts`): com o mapa estrito, chave nova derruba a resposta. O1 não serve (strip).
+  it('forma de leitura: chave nova em objeto fechado (O19) é aceita e ignorada; campo inválido de verdade segue recusado', async () => {
+    const mock = new MockFonteMetricas({ latenciaMs: 0 })
+    const o19 = await mock.obter('O19', FLUXO)
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const invalida = { ...o19, abertosForaDaSoma: 'muitos' }
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(json({ ...o19, chaveNova: 'x' }))
+      .mockResolvedValueOnce(json(invalida))
+    const http = new HttpFonteMetricas({ fetchImpl })
+    const r = await http.obter('O19', FLUXO)
+    expect(r).toStrictEqual(o19)
+    expect(r).not.toHaveProperty('chaveNova')
+    await expect(http.obter('O19', FLUXO)).rejects.toMatchObject({ code: 'RESPOSTA_INVALIDA' })
+    log.mockRestore()
+  })
+
+  it('forma de leitura: chave nova na raiz das demais respostas é ignorada, uma por rota', async () => {
+    const mock = new MockFonteMetricas({ latenciaMs: 0 })
+    const esperado: Record<string, unknown> = {
+      '/api/v1/filtros/businessmap': await mock.opcoesFiltro('businessmap'),
+      '/api/v1/filtros/acelerato': await mock.opcoesFiltro('acelerato'),
+      '/api/v1/criterios': await mock.criterios(),
+      '/api/v1/referencia': {
+        dataReferencia: '2026-10-09',
+        ultimaColeta: { businessmap: null, acelerato: null },
+        versaoCriterio: '0',
+      },
+      '/api/v1/fontes/acelerato/estado': await mock.estadoColeta('acelerato'),
+      '/api/v1/fontes/businessmap/coletas?pagina=2': await mock.historicoColetas('businessmap', 2),
+    }
+    const comChave = (v: unknown): unknown =>
+      Array.isArray(v) ? v.map(comChave) : { ...(v as object), chaveNova: 'x' }
+    const fetchImpl = vi.fn<typeof fetch>((url) =>
+      Promise.resolve(json(comChave(esperado[url as string]))),
+    )
+    const http = new HttpFonteMetricas({ fetchImpl })
+    expect(await http.opcoesFiltro('businessmap')).toStrictEqual(
+      esperado['/api/v1/filtros/businessmap'],
+    )
+    expect(await http.opcoesFiltro('acelerato')).toStrictEqual(
+      esperado['/api/v1/filtros/acelerato'],
+    )
+    expect(await http.criterios()).toStrictEqual(esperado['/api/v1/criterios'])
+    expect(await http.dataReferencia()).toBe('2026-10-09')
+    expect(await http.estadoColeta('acelerato')).toStrictEqual(
+      esperado['/api/v1/fontes/acelerato/estado'],
+    )
+    expect(await http.historicoColetas('businessmap', 2)).toStrictEqual(
+      esperado['/api/v1/fontes/businessmap/coletas?pagina=2'],
+    )
+  })
+
+  it('campo opcional ausente na resposta HTTP continua aceito; chave nova junto também', async () => {
+    const mock = new MockFonteMetricas({ latenciaMs: 0 })
+    const opcoes = await mock.opcoesFiltro('businessmap')
+    const { setores: _setores, ...semSetores } = opcoes as unknown as Record<string, unknown>
+    const fetchImpl = vi.fn().mockResolvedValue(json({ ...semSetores, chaveNova: 'x' }))
+    const r = await new HttpFonteMetricas({ fetchImpl }).opcoesFiltro('businessmap')
+    expect(r).toStrictEqual(semSetores)
+    expect(r).not.toHaveProperty('setores')
   })
 
   it('falha de rede vira ErroApi REDE_INDISPONIVEL', async () => {
