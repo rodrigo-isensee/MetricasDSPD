@@ -100,7 +100,7 @@ function ConteudoFluxo({ filtros, visao }: { filtros: FiltrosFluxo; visao: 'diar
       <SecaoPainel
         cartoes={['ei-fl1']}
         id="espera-invisivel"
-        titulo="Quanto do tempo do solicitante fica fora da nossa gestão?"
+        titulo="Quanto tempo uma demanda espera até o time assumi-la?"
       >
         <CartaoEIFL1 filtros={filtros} />
       </SecaoPainel>

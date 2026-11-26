@@ -15,7 +15,7 @@ import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica, type MetricaQuery } from '@/data'
 import { useParametroLocal } from '@/features/filtros'
 import { aplicaveisDe } from '@/features/painel/propsCartao'
-import { fmtInteiro, fmtMes, fmtNumero, fmtPct } from '@/lib/formatar'
+import { fmtDiasUteis, fmtInteiro, fmtMes, fmtNumero, fmtPct } from '@/lib/formatar'
 import { NOTAS_EI } from '../notas'
 
 /** A evolução tem a própria tabela equivalente: testid `tabela-EI-FL1-evolucao`, sem repetir o do par. */
@@ -146,6 +146,20 @@ export function ComposicaoSust({ c }: { c: Composicao }) {
   )
 }
 
+/** Frase-resumo do FL1 (spec 113, 1.2): só formatação dos valores da API. */
+function leituraFL1(
+  nome: string,
+  v: { cliente: number; time: number; indicePct: number; acimaDe50?: boolean },
+): string {
+  const z = Math.round(v.indicePct)
+  const cada100 = z === 0 ? 'menos de 1' : fmtInteiro(z)
+  const foram = z > 1 ? 'foram' : 'foi'
+  // D com os números já arredondados que aparecem na tela (uma casa).
+  const r1 = (n: number) => Math.round(n * 10) / 10
+  const d = r1(r1(v.cliente) - r1(v.time))
+  return `${nome}Uma demanda típica (P50) leva ${fmtDiasUteis(v.cliente, 1)} da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva ${fmtDiasUteis(v.time, 1)}. A diferença, cerca de ${fmtDiasUteis(d, 1)}, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de ${cada100} ${foram} de espera.${v.acimaDe50 ? ' Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.' : ''}`
+}
+
 const maiusculo = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** Cartão de Espera invisível de UM nível: abas por segmento nos níveis que separam por classe (FL1, FL2, SUST); o FL3 tem segmento único, sem aba. Sempre as duas visões juntas. */
@@ -169,7 +183,9 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
   if (d && seg && est) {
     leitura =
       est.status === 'ok'
-        ? `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+        ? nivel === 'FL1'
+          ? leituraFL1(nome, est.valor)
+          : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
         : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
   }
   const temSerie =
@@ -199,20 +215,44 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
               <NumeroGrande
                 data-testid={`ei-cliente-${idSeg}`}
                 valor={fmtNumero(est.valor.cliente, nivel === 'SUST' ? 2 : 1)}
-                rotulo={`Visão do cliente (${cfg.unidade})`}
-                textoCompleto={`Visão do cliente: ${fmt(est.valor.cliente)}`}
+                rotulo={
+                  nivel === 'FL1'
+                    ? `Visão do cliente: criação até a entrega (${cfg.unidade})`
+                    : `Visão do cliente (${cfg.unidade})`
+                }
+                textoCompleto={
+                  nivel === 'FL1'
+                    ? `Visão do cliente, da criação até a entrega: ${fmt(est.valor.cliente)}`
+                    : `Visão do cliente: ${fmt(est.valor.cliente)}`
+                }
               />
               <NumeroGrande
                 data-testid={`ei-time-${idSeg}`}
                 valor={fmtNumero(est.valor.time, nivel === 'SUST' ? 2 : 1)}
-                rotulo={`Visão do time (${cfg.unidade})`}
-                textoCompleto={`Visão do time: ${fmt(est.valor.time)}`}
+                rotulo={
+                  nivel === 'FL1'
+                    ? `Visão do time: compromisso até a entrega (${cfg.unidade})`
+                    : `Visão do time (${cfg.unidade})`
+                }
+                textoCompleto={
+                  nivel === 'FL1'
+                    ? `Visão do time, do compromisso até a entrega: ${fmt(est.valor.time)}`
+                    : `Visão do time: ${fmt(est.valor.time)}`
+                }
               />
               <NumeroGrande
                 data-testid={`ei-indice-${idSeg}`}
                 valor={fmtPct(est.valor.indicePct, 0)}
-                rotulo="Espera invisível"
-                textoCompleto={`Espera invisível: ${fmtPct(est.valor.indicePct, 0)}`}
+                rotulo={
+                  nivel === 'FL1'
+                    ? 'Espera invisível: parte do tempo total da demanda'
+                    : 'Espera invisível'
+                }
+                textoCompleto={
+                  nivel === 'FL1'
+                    ? `Espera invisível, parte do tempo total que foi espera antes do compromisso: ${fmtPct(est.valor.indicePct, 0)}`
+                    : `Espera invisível: ${fmtPct(est.valor.indicePct, 0)}`
+                }
               />
             </div>
             <ParEspera
@@ -254,8 +294,20 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
                   valores: { cliente: p.cliente, time: p.time },
                 }))}
                 series={[
-                  { chave: 'cliente', rotulo: 'Visão do cliente', cor: 1, traco: 'solido' },
-                  { chave: 'time', rotulo: 'Visão do time', cor: 2, traco: 'tracejado' },
+                  {
+                    chave: 'cliente',
+                    rotulo:
+                      nivel === 'FL1' ? 'Visão do cliente (criação → entrega)' : 'Visão do cliente',
+                    cor: 1,
+                    traco: 'solido',
+                  },
+                  {
+                    chave: 'time',
+                    rotulo:
+                      nivel === 'FL1' ? 'Visão do time (compromisso → entrega)' : 'Visão do time',
+                    cor: 2,
+                    traco: 'tracejado',
+                  },
                 ]}
                 faixas={[{ de: 'cliente', ate: 'time', rotulo: 'Espera invisível' }]}
               />

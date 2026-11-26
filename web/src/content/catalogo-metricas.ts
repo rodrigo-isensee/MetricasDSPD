@@ -316,7 +316,7 @@ const NUCLEO: readonly EntradaCatalogo[] = [
     codigo: 'EI',
     nome: 'Espera invisível · Operacional',
     pergunta:
-      'Quanto do tempo que o solicitante experimenta acontece fora do período em que estávamos efetivamente trabalhando?',
+      'Parte do tempo entre a criação e a entrega em que a demanda ainda não estava com o time.',
     painel: 'operacional',
     fonte: 'BusinessMap',
     granularidade: 'demanda',

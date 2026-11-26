@@ -14,7 +14,17 @@ const BASE: TextoNota = {
 
 /** Notas da Espera invisível por nível (spec de UX, seção "Espera invisível"). */
 export const NOTAS_EI: Record<'FL1' | 'FL2' | 'FL3' | 'SUST', TextoNota> = {
-  FL1: BASE,
+  FL1: {
+    ...BASE,
+    oQueE:
+      'A parte do tempo de uma demanda, entre a criação e a entrega, em que ela esperava antes de o time assumi-la.',
+    comoSeCalcula:
+      'Visão do cliente: do dia em que o cartão foi criado no quadro até a entrega. Visão do time: do dia em que o cartão entrou pela primeira vez na coluna de compromisso (aquela em que o time se compromete a fazer a demanda; se o quadro não tem essa coluna, vale a primeira coluna de trabalho) até a entrega. Tudo em dias úteis, no tempo típico (P50) das demandas entregues nas últimas 12 semanas, em um tipo de demanda por vez (aba). Espera invisível = (visão do cliente − visão do time) ÷ visão do cliente. Só entram demandas entregues que passaram pelo compromisso. Com menos de 20 demandas entregues no tipo, nenhuma das duas visões é publicada.',
+    comoLer:
+      'As duas visões são verdadeiras e medem pontos de partida diferentes; o que importa é a distância entre elas. Exemplo (números de ilustração) para ler o número: se uma demanda leva 20 dias úteis da criação à entrega e 15 depois de o time assumir, 5 dias foram de espera, 25% do total: de cada 100 dias úteis da demanda, 25 foram de espera. A visão do cliente é a que o solicitante sente; a do time orienta a melhoria interna. Acima de 50%, mais da metade do tempo foi espera antes de o time assumir. Percentual baixo quer dizer que o time assume a demanda logo depois de ela nascer; percentual alto, que ela espera na fila antes de começar.',
+    cuidados:
+      'Só serve para comparar se as datas estiverem registradas com disciplina: se o cartão só for criado quando o trabalho começa, a visão do cliente deixa de existir e o percentual sai perto de zero mesmo havendo fila. Nunca use para comparar tipos de demanda entre si como ranking.',
+  },
   FL2: BASE,
   FL3: {
     ...BASE,
