@@ -8,6 +8,7 @@
  * - séries devolvem `marcacoes` (T2.6, praticas.md §3), exceto o O20, que usa `mudancasCriterio` (plano §2).
  */
 import { z } from 'zod'
+import { notaT12IdSchema } from './origem'
 import {
   MINIMO_AMOSTRA,
   MOTIVOS_BLOQUEIO_PUBLICADOS,
@@ -238,6 +239,8 @@ export const resultadoT12 = fechado({
   ...comum,
   total: taxaSchema,
   areas: z.array(fechado({ area: z.string(), taxa: taxaSchema })),
+  /** Pedido 113 (E18.138, decisão 44b): nota da linha "Área não informada" (o texto vive em `origem.ts`). */
+  notas: z.array(notaT12IdSchema).optional(),
 })
 
 /**

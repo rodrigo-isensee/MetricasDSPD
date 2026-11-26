@@ -6,6 +6,7 @@ import {
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
+  VERSAO_CRITERIO_T12_DADO_REAL,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_T7_DADO_REAL,
@@ -40,13 +41,13 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     for (const id of ['E1', 'E9', 'EI_FL3'] as const) expect(origemDaMetrica(id)).toBe('real')
   })
 
-  it('L4: T12 registra a mudança de critério de 2026-11-21, afetando só ela, sem entrar no mapa real', () => {
+  it('L4: T12 registra a mudança de critério de 2026-11-21, afetando só ela (entrou no mapa real em E18.138)', () => {
     const v = VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO
     expect([...v.afeta]).toEqual(['T12'])
     expect(v.id).toBe('criterio-2026-11-21-t12-retorno-antes-do-compromisso')
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
-    expect(origemDaMetrica('T12')).not.toBe('real')
+    expect(origemDaMetrica('T12')).toBe('real')
   })
 
   it('L5: E4 registra a natureza pelas fatias do T3 (2026-11-21), afetando só ela, e entra no mapa real (K-494, E4.64)', () => {
@@ -82,6 +83,14 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(v.id).toBe('criterio-2026-11-21-t13-vinculo-anterior-conta')
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+  })
+
+  it('E18.138: T12 entra no mapa real e na biblioteca, depois do marco zero, afetando só ele', () => {
+    expect([...VERSAO_CRITERIO_T12_DADO_REAL.afeta]).toEqual(['T12'])
+    expect(VERSAO_CRITERIO_T12_DADO_REAL.id).toBe('criterio-2026-11-25-t12-dado-real')
+    expect(VERSAO_CRITERIO_T12_DADO_REAL.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(VERSAO_CRITERIO_T12_DADO_REAL)
+    expect(origemDaMetrica('T12')).toBe('real')
   })
 
   it('ids de versão são únicos na biblioteca', () => {
