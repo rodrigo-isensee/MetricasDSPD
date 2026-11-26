@@ -235,9 +235,9 @@ function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] 
         </span>
       ) : (
         <span>
-          Amostra insuficiente
+          Amostra pequena
           {r.maiorInsuficiente
-            ? ` (${fmtInteiro(r.maiorInsuficiente.n)} de 20 ${cfg.entidade}${r.maiorInsuficiente.rotulo ? `, no maior segmento: ${r.maiorInsuficiente.rotulo}` : ''})`
+            ? `: ${fmtInteiro(r.maiorInsuficiente.n)} ${r.maiorInsuficiente.n === 1 ? 'item' : 'itens'}${r.maiorInsuficiente.rotulo ? ` (no maior segmento: ${r.maiorInsuficiente.rotulo})` : ''}`
             : ''}
         </span>
       )}
@@ -407,7 +407,7 @@ export default function VisaoGeralPage() {
             </h2>
             <p className="text-sm text-texto-2">
               Sempre as duas visões, de um segmento nomeado por nível: o de maior índice entre os
-              com 20 itens ou mais.
+              que não têm amostra pequena.
             </p>
             <ul className="flex flex-col gap-2 text-sm">{ORDEM_EI_FLUXO.map(linhaEI)}</ul>
             <hr className="border-borda" />

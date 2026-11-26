@@ -116,7 +116,7 @@ describe('categoria fixa no fim (O19, Não classificado)', () => {
   })
 })
 
-describe('frase fecha com o total, dizendo o que ficou fora por ter menos de 20 (review A1)', () => {
+describe('frase fecha com o total, dizendo o que ficou fora por não ter valor calculado (review A1)', () => {
   it('soma o volume das categorias sem estatística no total e o diz na frase', () => {
     const cats: CategoriaBarra[] = [
       ...sistemas(13),
@@ -126,7 +126,7 @@ describe('frase fecha com o total, dizendo o que ficou fora por ter menos de 20 
     desenhar(cats)
     // 955 + 267 + 10 = 1.232.
     expect(screen.getByTestId('barras-frase-outros')).toHaveTextContent(
-      'Os 10 maiores somam 955 de 1.232 chamados (78%). Outros: 3 sistemas, 267 chamados. Fora do gráfico por ter menos de 20 itens: 2 sistemas, 10 chamados.',
+      'Os 10 maiores somam 955 de 1.232 chamados (78%). Outros: 3 sistemas, 267 chamados. Fora do gráfico por não ter valor calculado: 2 sistemas, 10 chamados.',
     )
   })
 })

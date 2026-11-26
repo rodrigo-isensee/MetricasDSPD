@@ -535,7 +535,7 @@ describe('TendenciaFluxo e TendenciaSustentacao (sem painel de preferências)', 
       noRouter(<TendenciaSustentacao q={q('ok', t([incompleto('2026-07')]))} />)
       const vazio = screen.getByTestId('tendencia-sustentacao-sla-vazio')
       expect(vazio).toHaveTextContent(
-        'Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve 20 chamados ou mais com as 12 semanas completas.',
+        'Ainda não há histórico suficiente: em nenhum dos últimos 6 meses uma prioridade teve chamados suficientes para um valor calculado com as 12 semanas completas.',
       )
       expect(screen.queryByTestId('tendencia-sustentacao-sla-alternar')).toBeNull()
       expect(screen.getByTestId('tendencia-sustentacao-volume-frase')).toHaveTextContent(

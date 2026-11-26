@@ -215,7 +215,7 @@ describe('painel Sustentação', () => {
     const { el } = await cartao('S1', SEM_CALIBRACAO)
     const mttr = within(el).getByTestId('s1-mttr')
     expect(within(mttr).getByTestId('s1-insuficiente-mttr-p1')).toHaveTextContent(
-      'Amostra insuficiente (10 de 20 itens mínimos)',
+      'Amostra pequena: 10 itens',
     )
     expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
       /\d+ chamados abertos depois do atendimento \(de fora do cálculo\)/,
@@ -228,9 +228,7 @@ describe('painel Sustentação', () => {
       'Mediana dentro do alvo',
     )
     expect(within(tabela).getByRole('row', { name: /^P4/ })).toHaveTextContent(/dias? úteis/)
-    expect(within(tabela).getByRole('row', { name: /^P1/ })).toHaveTextContent(
-      'Amostra insuficiente',
-    )
+    expect(within(tabela).getByRole('row', { name: /^P1/ })).toHaveTextContent('Amostra pequena')
     // a média só aparece ao lado da mediana, nunca sozinha
     expect(
       within(tabela).getByRole('columnheader', { name: 'Média (referência)' }),
@@ -251,7 +249,7 @@ describe('painel Sustentação', () => {
   it('S2: célula com menos de 20 chamados perde o percentual e mantém "k de n"', async () => {
     const { el } = await cartao('S2', '/sustentacao?periodo=4s')
     const t = within(el).getByTestId('tabela-S2-detalhe')
-    const insuf = within(t).getAllByText(/Amostra insuficiente \(\d+ de 20 itens mínimos\)/)
+    const insuf = within(t).getAllByText(/Amostra pequena: \d+ itens/)
     expect(insuf.length).toBeGreaterThan(0)
     const linha = insuf[0]?.closest('tr') as HTMLElement
     expect(linha.textContent).toMatch(/\d+ de \d+/)
@@ -289,7 +287,7 @@ describe('painel Sustentação', () => {
     await userEvent.click(within(el).getByRole('tab', { name: /^P2/ }))
     const t = within(el).getByTestId('tabela-S4-detalhe')
     expect(within(t).getByRole('row', { name: /^N1/ })).toHaveTextContent(/h úteis/)
-    expect(within(t).getByRole('row', { name: /^N3/ })).toHaveTextContent('Amostra insuficiente')
+    expect(within(t).getByRole('row', { name: /^N3/ })).toHaveTextContent('Amostra pequena')
     expect(within(t).getByRole('row', { name: /^Fornecedor/ })).toHaveTextContent('não se aplica')
     expect(
       within(el).getByText('Leia ao lado de S1 (tempo) e da reabertura; sem meta isolada.'),

@@ -51,6 +51,17 @@ describe('ramos dos componentes complementares', () => {
   it('lista de insuficientes vazia não desenha nada; seção fora de um painel não desenha nada', () => {
     const a = render(<ListaInsuficientes itens={[]} />)
     expect(a.container).toBeEmptyDOMElement()
+    const c = render(
+      <ListaInsuficientes
+        itens={[
+          { rotulo: 'Frente A', n: 1, valor: '5 dias' },
+          { rotulo: 'Frente B', n: 7 },
+        ]}
+      />,
+    )
+    expect(c.container).toHaveTextContent('Frente A: 5 dias, amostra pequena (1 item)')
+    expect(c.container).toHaveTextContent('Frente B: amostra pequena (7 itens)')
+    c.unmount()
     const b = render(<MaisMetricas fonte="BusinessMap" renderizar={() => null} />)
     expect(b.container).toBeEmptyDOMElement()
   })

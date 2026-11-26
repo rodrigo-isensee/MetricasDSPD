@@ -46,7 +46,14 @@ describe('BadgeBase e AmostraInsuficiente', () => {
     expect(screen.getByText(/18\/07 a 09\/10\/2026/)).toBeInTheDocument()
   })
 
-  it('amostra insuficiente mostra "n de 20", o medidor acessível e sugere remover filtros ativos', async () => {
+  it('selo de amostra pequena: singular com 1 item, plural com 12', () => {
+    const { rerender } = render(<BadgeBase base={{ ...base, n: 1 }} variante="insuficiente" />)
+    expect(screen.getByText('Amostra pequena: 1 item')).toBeInTheDocument()
+    rerender(<BadgeBase base={{ ...base, n: 12 }} variante="insuficiente" />)
+    expect(screen.getByText('Amostra pequena: 12 itens')).toBeInTheDocument()
+  })
+
+  it('amostra pequena mostra "n itens" sem mínimo nem medidor e sugere remover filtros ativos', async () => {
     const remover = vi.fn()
     render(
       <ProvedorContextoPainel
@@ -57,10 +64,9 @@ describe('BadgeBase e AmostraInsuficiente', () => {
         <AmostraInsuficiente n={12} codigo="O3" />
       </ProvedorContextoPainel>,
     )
-    expect(screen.getByText(/12 de 20 itens mínimos/, { selector: 'p' })).toBeInTheDocument()
-    const m = screen.getByRole('meter')
-    expect(m).toHaveAttribute('aria-valuenow', '12')
-    expect(m).toHaveAttribute('aria-valuemax', '20')
+    expect(screen.getByText(/Amostra pequena: 12 itens/, { selector: 'p' })).toBeInTheDocument()
+    expect(screen.queryByRole('meter')).toBeNull()
+    expect(screen.queryByText(/de 20|mínimo/)).toBeNull()
     await userEvent.click(screen.getByRole('button', { name: 'Remover filtro Sistema' }))
     expect(remover).toHaveBeenCalledWith('sistema')
     expect(screen.getByTestId('amostra-insuficiente-O3')).toBeInTheDocument()
@@ -128,7 +134,7 @@ describe('CartaoMetrica', () => {
       </ProvedorContextoPainel>,
     )
     expect(screen.getByText('Nenhum item encontrado')).toBeInTheDocument()
-    expect(screen.queryByText('Amostra insuficiente')).not.toBeInTheDocument()
+    expect(screen.queryByText('Amostra pequena')).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }))
     expect(limpar).toHaveBeenCalled()
     expect(
@@ -155,7 +161,7 @@ describe('CartaoMetrica', () => {
     ]) {
       expect(within(nota).getByRole('heading', { name: t })).toBeInTheDocument()
     }
-    expect(within(nota).getByText(/menos de 20 itens não são publicadas/)).toBeInTheDocument()
+    expect(within(nota).getByText(/Amostra pequena: com poucos itens/)).toBeInTheDocument()
     await userEvent.keyboard(' ')
     expect(botao).toHaveAttribute('aria-expanded', 'false')
   })
@@ -337,14 +343,27 @@ describe('SeletorCadencia', () => {
   })
 })
 
-describe('AmostraInsuficiente: o porquê do mínimo', () => {
-  it('CA-13: explica por que menos de 20 itens não publica percentil', () => {
+describe('AmostraInsuficiente: o porquê do aviso', () => {
+  it('a frase serve a qualquer oQue, no plural ou no feminino, e sem oQue', () => {
+    const { rerender } = render(<AmostraInsuficiente n={12} oQue="os percentuais" />)
+    expect(
+      screen.getByText(/Aqui há 12 itens\. Os percentuais: ainda sem valor calculado;/),
+    ).toBeVisible()
+    rerender(<AmostraInsuficiente n={12} oQue="a proporção" />)
+    expect(
+      screen.getByText(/Aqui há 12 itens\. A proporção: ainda sem valor calculado;/),
+    ).toBeVisible()
+    rerender(<AmostraInsuficiente n={12} />)
+    expect(screen.getByText(/Esta estatística: ainda sem valor calculado;/)).toBeVisible()
+    expect(screen.queryByText(/ainda não foi calculada/)).toBeNull()
+  })
+
+  it('CA-13: explica por que poucos itens não publicam percentil, sem citar mínimo', () => {
     render(<AmostraInsuficiente n={12} oQue="Percentis" />)
     expect(
-      screen.getByText(
-        'Com menos de 20 itens, o percentil muda muito de uma semana para outra e enganaria.',
-      ),
+      screen.getByText(/Percentis: ainda sem valor calculado; com tão poucos itens, mudaria muito/),
     ).toBeInTheDocument()
+    expect(screen.queryByText(/20|mínimo/)).toBeNull()
     expect(screen.queryByText(/P50|P85|P95/)).toBeNull()
   })
 })

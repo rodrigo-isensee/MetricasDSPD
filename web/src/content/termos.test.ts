@@ -49,9 +49,10 @@ describe('fonte única dos termos', () => {
     }
   })
 
-  it('a janela e o mínimo vêm dos parâmetros, e o texto respeita o limite de duas frases', () => {
+  it('a janela vem dos parâmetros e o termo de amostra pequena não cita mínimo, e o texto respeita o limite de duas frases', () => {
     expect(termo('janela').curto).toContain('12 semanas')
-    expect(termo('minimo-20').curto).toContain('20 itens')
+    expect(termo('minimo-20').curto).not.toMatch(/20|mínimo/)
+    expect(termo('minimo-20').curto).toContain('amostra pequena')
     for (const t of TERMOS.filter((x) => x.grupo === 'numeros')) {
       expect((t.curto.match(/\. /g) ?? []).length).toBeLessThanOrEqual(1)
     }

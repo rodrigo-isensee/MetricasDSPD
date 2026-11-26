@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 import { Botao } from './Botao'
 import { Icone } from './Icone'
 
@@ -84,8 +83,8 @@ export function BlocoNota({ id, aberta, nota, nestaTela, testid }: BlocoProps) {
           <li>Filtros aplicados: {nestaTela?.filtros ?? 'nenhum'}</li>
           <li>Base amostral: {nestaTela?.base ?? 'não informada'}</li>
           <li>
-            Regra de amostra mínima: estatísticas com menos de {MINIMO_AMOSTRA} itens não são
-            publicadas.
+            Amostra pequena: com poucos itens o valor aparece sempre com o aviso e o número de
+            itens.
           </li>
         </ul>
       </section>

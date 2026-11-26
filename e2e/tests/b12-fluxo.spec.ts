@@ -192,7 +192,7 @@ test.describe('K-023 Operacional semanal', () => {
     }
   })
 
-  test('OP-10/11 O3: P50/P85/P95 juntos, tipo < 20 mostra meter e sem percentis', async ({
+  test('OP-10/11 O3: P50/P85/P95 juntos, tipo com amostra pequena mostra o aviso com n, sem medidor e sem percentis', async ({
     painel,
   }) => {
     await painel.ir(SEM)
@@ -201,10 +201,8 @@ test.describe('K-023 Operacional semanal', () => {
     await expect(o3.raiz).toContainText('(amostra insuficiente)')
     for (const p of ['P50', 'P85', 'P95']) await expect(o3.raiz).toContainText(p)
     await o3.raiz.getByRole('tab', { name: /Dívida técnica/ }).click()
-    const meter = o3.raiz.getByRole('meter')
-    await expect(meter).toBeVisible()
-    await expect(meter).toHaveAttribute('aria-valuemax', '20')
-    await expect(o3.raiz).toContainText(/Amostra insuficiente/)
+    await expect(o3.raiz.getByRole('meter')).toHaveCount(0)
+    await expect(o3.raiz).toContainText(/Amostra pequena: \d+ itens?/)
   })
 
   test('OP-13 O4: semana em andamento rotulada e faixa/mediana só com >= 20', async ({
@@ -453,7 +451,7 @@ test.describe('K-024 Estratégico', () => {
     await painel.ir('/estrategico')
     const e1 = painel.cartao('E1')
     await e1.esperarPronto()
-    await expect(e1.raiz).toContainText(/Amostra insuficiente/)
+    await expect(e1.raiz).toContainText(/Amostra pequena/)
     await expect(e1.raiz).toContainText(/\d+ de 20 projetos mínimos/)
     await expect(e1.raiz).not.toContainText(/provisória/i)
     await expect(e1.raiz).toContainText('Comparação indisponível')

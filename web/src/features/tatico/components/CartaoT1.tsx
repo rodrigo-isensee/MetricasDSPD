@@ -90,8 +90,8 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
             <ul className="text-sm">
               {insuficientes.map((c) => (
                 <li key={c.classe} data-testid={`amostra-insuficiente-T1-${slug(c.classe)}`}>
-                  <strong>{c.classe}:</strong> Amostra insuficiente ({fmtInteiro(c.n)} de 20 itens
-                  mínimos), sem barra.
+                  <strong>{c.classe}:</strong> Amostra pequena: {fmtInteiro(c.n)}{' '}
+                  {c.n === 1 ? 'item' : 'itens'}, sem barra.
                 </li>
               ))}
             </ul>

@@ -1,6 +1,5 @@
 import clsx from 'clsx'
-import { JANELA_PERCENTIS_PADRAO, MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
-import { PORQUE_MINIMO } from '@/content/termos-base'
+import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { fmtInteiro, textoJanela } from '@/lib/formatar'
 import { Botao } from './Botao'
 import { filtrosUnicos, useContextoPainel } from './ContextoPainel'
@@ -14,7 +13,7 @@ interface Props {
   /** O que deixou de ser publicado ("Percentis", "Histograma", "Taxa"). */
   oQue?: string
   /**
-   * `padrao`: alerta (triângulo âmbar) com sugestões para chegar a 20. `lenta` (6.3.1): E1, T7,
+   * `padrao`: alerta (triângulo âmbar) com sugestões para ampliar a amostra. `lenta` (6.3.1): E1, T7,
    * EI-FL2 e EI-FL3, em que poucos itens terminam e isso é ESPERADO: visual neutro (ícone "i"),
    * sem sugerir mudar filtro, janela ou regra.
    */
@@ -34,8 +33,9 @@ const EXPLICACAO: Record<NonNullable<Props['entidade']>, string> = {
 }
 
 /**
- * Substitui a estatística afetada (nunca o cartão inteiro) quando há de 1 a 19 itens (6.3).
- * Mostra a base declarada e uma barra `role="meter"` com o progresso até 20.
+ * Aviso de amostra pequena (ADR 0039, L7): substitui só a estatística que o servidor ainda não calculou
+ * (nunca o cartão inteiro) e mostra sempre o número de itens. Quando o servidor manda o valor, o
+ * consumidor mostra o valor com o `SeloAmostraPequena`, e não este aviso. Sem cálculo e sem mínimo aqui.
  */
 export function AmostraInsuficiente({
   n,
@@ -48,8 +48,7 @@ export function AmostraInsuficiente({
   className,
 }: Props) {
   const { filtrosAtivos, removerFiltro } = useContextoPainel()
-  const pct = Math.min(100, (n / MINIMO_AMOSTRA) * 100)
-  const texto = `${fmtInteiro(n)} de ${MINIMO_AMOSTRA} itens mínimos`
+  const texto = `${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`
   const lenta = variante === 'lenta'
   const sugestoes = filtrosUnicos(filtrosAtivos)
   return (
@@ -63,17 +62,17 @@ export function AmostraInsuficiente({
       data-testid={codigo ? `amostra-insuficiente-${codigo}` : 'amostra-insuficiente'}
     >
       <p className={clsx('flex items-center gap-2 font-semibold', !lenta && 'text-atencao')}>
-        <Icone nome={lenta ? 'info' : 'alerta'} /> Amostra insuficiente
+        <Icone nome={lenta ? 'info' : 'alerta'} /> Amostra pequena: {texto}
       </p>
       {lenta ? (
         <>
           <p className="mt-1">
-            Foram concluídos {fmtInteiro(n)} {entidade} nas últimas {textoJanela(janela)} ({texto}).
+            Foram concluídos {fmtInteiro(n)} {entidade} nas últimas {textoJanela(janela)}.
           </p>
           <p className="mt-1">
-            Isso é esperado: {EXPLICACAO[entidade]}, então em {textoJanela(janela)} é comum ficar
-            abaixo de {MINIMO_AMOSTRA}. Só publicamos percentis com pelo menos {MINIMO_AMOSTRA}{' '}
-            itens, para não mostrar uma precisão que os dados não sustentam.
+            Isso é esperado: {EXPLICACAO[entidade]}, então em {textoJanela(janela)} é comum ter
+            poucos. Com tão poucos, os percentis ainda não foram calculados, para não mostrar uma
+            precisão que os dados não sustentam.
           </p>
           <p className="mt-1">
             Cada {entidade === 'projetos' ? 'projeto' : 'frente'} concluído aparece como ponto e a
@@ -82,37 +81,15 @@ export function AmostraInsuficiente({
         </>
       ) : (
         <p className="mt-1">
-          Só publicamos {oQue ? oQue.toLowerCase() : 'esta estatística'} com pelo menos{' '}
-          {MINIMO_AMOSTRA} itens. Aqui há {fmtInteiro(n)} {n === 1 ? 'item' : 'itens'} ({texto}).
-          <span className="mt-1 block">{PORQUE_MINIMO}</span>
+          Aqui há {texto}. {maiuscula(oQue ?? 'esta estatística')}: ainda sem valor calculado; com
+          tão poucos itens, mudaria muito de uma semana para outra. Use com cuidado.
         </p>
       )}
-      <div className="mt-2 flex items-center gap-2">
-        <div
-          role="meter"
-          aria-valuenow={n}
-          aria-valuemin={0}
-          aria-valuemax={MINIMO_AMOSTRA}
-          aria-label={texto}
-          className={clsx(
-            'h-2 w-40 overflow-hidden rounded-full border bg-superficie',
-            lenta ? 'border-borda-controle' : 'border-atencao',
-          )}
-        >
-          <div
-            className={clsx('h-full', lenta ? 'bg-texto-2' : 'bg-atencao')}
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-        <span className="text-xs tabular-nums">
-          {fmtInteiro(n)}/{MINIMO_AMOSTRA}
-        </span>
-      </div>
       {(!lenta || sugestoes.length > 0 || acoes) && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {sugestoes.length > 0 ? (
             <>
-              {!lenta && <span>Para chegar a {MINIMO_AMOSTRA}, tente:</span>}
+              {!lenta && <span>Para ter mais itens, tente:</span>}
               {sugestoes.map((f) => (
                 <Botao key={f.chave} onClick={() => removerFiltro(f.chave)} className="text-xs">
                   Remover filtro {f.rotulo}
@@ -129,15 +106,35 @@ export function AmostraInsuficiente({
   )
 }
 
+const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+
 /**
  * Célula de tabela para estatística não publicada: nunca em branco (6.3). A explicação não fica em
  * `title` (sem equivalente no toque): a `TabelaDados` escreve a nota sob a tabela (MOB-CA-26).
  */
-export function CelulaInsuficiente() {
+export function CelulaInsuficiente({ valor, n }: { valor?: React.ReactNode; n?: number } = {}) {
+  if (valor !== undefined && valor !== null) {
+    return (
+      <span data-testid="celula-amostra-pequena">
+        {valor}{' '}
+        <span className="text-xs text-atencao">
+          amostra pequena{n === undefined ? '' : `: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`}
+        </span>
+      </span>
+    )
+  }
+  return <CelulaSemValor />
+}
+
+/** Sem valor do servidor: o travessão e a nota sob a tabela (a nota fala só de estatística não calculada). */
+function CelulaSemValor() {
   usePedirNota()
   return (
-    <span>
-      <span aria-hidden="true">—</span> amostra insuficiente
+    <span data-testid="celula-sem-valor">
+      <span aria-hidden="true" data-testid="celula-travessao">
+        —
+      </span>{' '}
+      amostra pequena
     </span>
   )
 }

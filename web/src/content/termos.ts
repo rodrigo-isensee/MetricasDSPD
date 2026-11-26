@@ -1,4 +1,4 @@
-import { JANELA_PERCENTIS_PADRAO, MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
+import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { textoJanela } from '@/lib/formatar'
 
 /**
@@ -20,7 +20,6 @@ export {
   ancoraTermo,
   leituraPercentil,
   PERCENTIS_PUBLICADOS,
-  PORQUE_MINIMO,
   type PercentilPublicado,
 } from './termos-base'
 
@@ -140,8 +139,8 @@ export const TERMOS: readonly Termo[] = [
   ),
   n(
     'minimo-20',
-    `Mínimo de ${MINIMO_AMOSTRA} itens`,
-    `Com menos de ${MINIMO_AMOSTRA} itens o percentil oscila demais e enganaria; por isso não é mostrado.`,
+    'Amostra pequena',
+    'Com poucos itens o percentil oscila demais de uma semana para outra. O valor aparece sempre com o aviso de amostra pequena e o número de itens: use com cuidado.',
   ),
   n(
     'monte-carlo',

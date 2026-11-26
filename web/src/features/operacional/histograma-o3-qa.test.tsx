@@ -90,7 +90,9 @@ describe('O3 histograma: bordas (QA K-594 F3)', () => {
 
   it('QA-03 0 itens sem faixas: só o aviso de amostra insuficiente, sem histograma nem selo', async () => {
     const el = await abrir([classe('Melhoria', 0, insuf(0))])
-    expect(within(el).getByTestId('amostra-insuficiente-O3')).toHaveTextContent('0 de 20')
+    expect(within(el).getByTestId('amostra-insuficiente-O3')).toHaveTextContent(
+      'Amostra pequena: 0 itens',
+    )
     expect(within(el).queryByTestId('o3-histograma')).not.toBeInTheDocument()
     expect(within(el).queryByTestId('selo-amostra-pequena')).not.toBeInTheDocument()
   })

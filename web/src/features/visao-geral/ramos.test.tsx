@@ -64,17 +64,24 @@ describe('textos da Visão geral', () => {
     expect(textoIndicador(ind('BLOQUEADOS', null))).toBe('0 bloqueados agora')
   })
 
-  it('indicador sem amostra declarada: frase curta; com amostra: "n de 20"', () => {
+  it('indicador sem amostra declarada: frase curta; com amostra: "Amostra pequena: n itens"', () => {
     expect(
       textoIndicador({ ...ind('O2', null), status: 'insuficiente' } as unknown as Indicador),
-    ).toBe('Amostra insuficiente')
+    ).toBe('Amostra pequena')
     expect(
       textoIndicador({
         ...ind('O2', null),
         status: 'insuficiente',
         amostra: { n: 7 },
       } as unknown as Indicador),
-    ).toBe('Amostra insuficiente (7 de 20 itens mínimos)')
+    ).toBe('Amostra pequena: 7 itens')
+    expect(
+      textoIndicador({
+        ...ind('O2', null),
+        status: 'insuficiente',
+        amostra: { n: 1 },
+      } as unknown as Indicador),
+    ).toBe('Amostra pequena: 1 item')
   })
 })
 
@@ -132,12 +139,42 @@ describe('Página Visão geral: ramos', () => {
       }),
     )
     const fl1 = await screen.findByTestId('ei-resumo-fl1')
-    expect(fl1).toHaveTextContent(/Amostra insuficiente \(9 de 20 demandas, no maior segmento: /)
-    expect(screen.getByTestId('ei-resumo-fl2')).toHaveTextContent(
-      /Amostra insuficiente \(4 de 20 frentes\)/,
-    )
+    expect(fl1).toHaveTextContent(/Amostra pequena: 9 itens \(no maior segmento: /)
+    expect(screen.getByTestId('ei-resumo-fl2')).toHaveTextContent(/Amostra pequena: 4 itens/)
     expect(screen.getByTestId('ei-resumo-fl3')).toHaveTextContent(
-      /^Estratégico:Amostra insuficiente\s*Ver todos/,
+      /^Estratégico:Amostra pequena\s*Ver todos/,
+    )
+  })
+
+  it('espera invisível com 1 item no maior segmento insuficiente: fala "1 item" no singular', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: {
+          esperaInvisivel: {
+            nivel: string
+            segmentos: { rotulo: string | null; estatistica: unknown }[]
+          }[]
+        }) => {
+          const fl2 = r.esperaInvisivel.find(
+            (e) => e.nivel === 'FL2',
+          ) as (typeof r.esperaInvisivel)[number]
+          fl2.segmentos = [
+            {
+              rotulo: null,
+              estatistica: {
+                status: 'insuficiente',
+                n: 1,
+                minimo: 20,
+                janela: { inicio: '2026-07-18', fim: '2026-10-09' },
+              },
+            },
+          ]
+        },
+      }),
+    )
+    expect(await screen.findByTestId('ei-resumo-fl2')).toHaveTextContent(
+      /Amostra pequena: 1 item(?!s)/,
     )
   })
 
@@ -188,7 +225,7 @@ describe('Página Visão geral: partes sem dado real (K-463)', () => {
     const ei = screen.getByTestId('ei-resumo-fl3')
     expect(ei).toHaveTextContent(FRASE_SEM_DADO_GENERICA)
     expect(ei).not.toHaveTextContent('Espera do Estratégico sem fonte')
-    expect(ei).not.toHaveTextContent('Amostra insuficiente')
+    expect(ei).not.toHaveTextContent('Amostra pequena')
     expect(screen.getByTestId('nivel-operacional')).toBeInTheDocument()
     expect(within(screen.getByTestId('nivel-operacional')).queryByText('Sem dado real')).toBeNull()
   })

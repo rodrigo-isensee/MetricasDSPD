@@ -256,7 +256,7 @@ describe('CA-2: vazio', () => {
 })
 
 describe('CA-3 e o3: amostra insuficiente', () => {
-  it('de 1 a 19 apontamentos: soma e contagem ficam; o percentual vira "amostra insuficiente"', async () => {
+  it('de 1 a 19 apontamentos: soma e contagem ficam; o percentual vira "amostra pequena"', async () => {
     await cartao('AP-KPIS', URL_ABA, fonteCom(respostaInsuficiente()))
     const kpis = screen.getByTestId('metrica-AP-KPIS')
     expect(within(kpis).getByTestId('kpi-horas')).toHaveTextContent('19,5 h')
@@ -265,7 +265,7 @@ describe('CA-3 e o3: amostra insuficiente', () => {
     expect(within(kpis).getByTestId('amostra-insuficiente-AP-KPIS')).toBeInTheDocument()
     const util = await screen.findByTestId('tabela-AP-CAPACIDADE-PESSOA-detalhe')
     expect(util).not.toHaveTextContent('%')
-    expect(within(util).getAllByText('amostra insuficiente').length).toBeGreaterThan(0)
+    expect(within(util).getAllByText(/amostra pequena/).length).toBeGreaterThan(0)
   })
 
   it('por pessoa, quem tem menos de 20 apontamentos mostra só soma e contagem; quem tem 20 ou mais mostra o percentual', async () => {
@@ -275,7 +275,7 @@ describe('CA-3 e o3: amostra insuficiente', () => {
       within(tabela).getByRole('row', { name: new RegExp(`^${nome}\\b`) })
     expect(linha('Pessoa 1')).toHaveTextContent('%')
     expect(linha('Pessoa 7')).not.toHaveTextContent('%')
-    expect(linha('Pessoa 7')).toHaveTextContent('amostra insuficiente')
+    expect(linha('Pessoa 7')).toHaveTextContent('amostra pequena')
     const cap = screen.getByTestId('tabela-AP-CAPACIDADE-PESSOA-detalhe')
     expect(within(cap).getByRole('row', { name: /^Pessoa 7\b/ })).not.toHaveTextContent('%')
     expect(within(cap).getByRole('row', { name: /^Pessoa 1\b/ })).toHaveTextContent(

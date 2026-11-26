@@ -69,4 +69,22 @@ describe('Ajuda: termos autoexplicativos', () => {
     expect(ancora).toHaveAttribute('data-link-em-frase')
     expect(ancora).not.toHaveClass('alvo')
   })
+
+  it('o texto da Ajuda e o termo de amostra pequena (curto e rótulo) não citam mínimo nem 20 itens', async () => {
+    renderizarApp('/ajuda')
+    const como = (
+      await screen.findByRole('heading', { name: 'Como lemos os números', level: 2 })
+    ).closest('section') as HTMLElement
+    expect(como).toHaveTextContent('aviso de amostra pequena')
+    expect(como.textContent).not.toMatch(/mínimo|20 itens/i)
+    const entrada = document.getElementById('termo-minimo-20') as HTMLElement
+    expect(entrada).toHaveTextContent('Amostra pequena')
+    expect(entrada.textContent).not.toMatch(/mínimo|20 itens/i)
+    expect(termo('minimo-20').rotulo).not.toMatch(/mínimo|20/i)
+    expect(termo('minimo-20').curto).not.toMatch(/mínimo|20 itens/i)
+    const resumo = (await screen.findByText(/O Resumo é a primeira tela/)).closest(
+      'section',
+    ) as HTMLElement
+    expect(resumo.textContent).not.toMatch(/mínimo|20 itens/i)
+  })
 })

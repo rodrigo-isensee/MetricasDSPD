@@ -52,7 +52,7 @@ test.describe('K-008 Sustentacao', () => {
 
   test('SUS-04 S1 por prioridade; P1 insuficiente', async ({ page }) => {
     await expect(page.getByTestId('s1-insuficiente-mtta-p1')).toBeVisible()
-    await expect(page.getByTestId('s1-insuficiente-mtta-p1')).toContainText(/Amostra insuficiente/)
+    await expect(page.getByTestId('s1-insuficiente-mtta-p1')).toContainText(/Amostra pequena/)
     for (const p of ['p2', 'p3', 'p4', 'p5'])
       await expect(page.getByTestId(`s1-mtta`)).toContainText(p.toUpperCase())
   })
@@ -181,7 +181,7 @@ test.describe('K-025 Espera invisivel dentro de cada painel', () => {
       expect(cli, `${c} cliente x time`).toBe(tim)
       if (await cartao.locator('[data-testid^="amostra-insuficiente"]').count())
         await expect(cartao.locator('[data-testid^="amostra-insuficiente"]').first()).toContainText(
-          /Amostra insuficiente/,
+          /Amostra pequena/,
         )
     }
   })
@@ -257,7 +257,7 @@ test.describe('K-026 Visao geral', () => {
       const r = page.getByTestId(`ei-resumo-${n}`)
       await expect(r).toBeVisible()
       const t = await r.innerText()
-      if (!/Amostra insuficiente/i.test(t))
+      if (!/Amostra pequena/i.test(t))
         (expect(t, n).toMatch(/cliente/i), expect(t, n).toMatch(/time/i))
     }
     await expect(page.getByTestId('ei-fonte-sust')).toContainText(/Fonte diferente/)
