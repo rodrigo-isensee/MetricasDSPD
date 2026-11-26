@@ -762,6 +762,10 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.435 (ux-designer): revalida a revisão de UX da tela do K-600 pela mesma volta (só leitura).
 - E18.436 (software-architect): desenho curto do K-731, projeto no painel estratégico pela regra do K-668.
 - E18.437 (tech-lead): review do desenho do K-731 e classe dos lotes C1 e C2.
+- E18.438 (react-frontend): volta da tela do K-600 pelo review E18.433 e QA E18.434.
+- E18.439 (software-architect): volta do desenho do K-731 pelo review E18.437 (A1 consulta Q-3 com a janela de 12 semanas; A2 aviso só do E1 e do E9; A4 data da versão).
+- E18.440 (tech-lead): revalida o review da tela do K-600 pela volta E18.438.
+- E18.441 (qa-engineer): revalida o QA da tela do K-600 pela volta E18.438 (M9 e M13).
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -2570,3 +2574,13 @@ DECISÃO DO DONO (2026-11-26 16:41): P-K668-FL3, dono 26/11 via assistente: mesm
 - 2026-11-26 16:44: E18.435 UX da tela do K-600 revalidada: aprovada com ressalvas, sem bloqueante (link antigo abre Por setor e equipe, decisão 2a cumprida; A3 resolvido). Recomendados A1, A2, A6 e o vazio (A5, CA-17 e CA-18) viram o cartão K-739.
 - 2026-11-26 16:50: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-204.md cd4530c66e91ceaa9c4fe9837b5f400ba3492c6136783fb6456bf8e33ef79740
 - 2026-11-26 16:50: E18.436 desenho do K-731 entregue: projeto vem hoje de dim_card.granularidade projeto para qualquer card do quadro 35 (regra H-1) e alimenta E1 a E9, EI_FL3, T7, T9, T14 e a Visão geral; a regra do K-668 entra no normalizador (C1, depois do B1 na develop) com versão de critério (C2); sem migração nem GRANT; risco de E1, E5 ou E9 abaixo de 20 (consulta Q-3 antecipa). Review E18.437 disparado.
+- 2026-11-26 16:53: Conferência do assistente: a homolog usa 8 h na capacidade, não 8 h 48 min (decisão 46c). Causa: o B2 da regularidade (70049dda1), aprovado em 25/11, nunca entrou na develop; esperava o DevOps pôr DSPD_AMBIENTE=homologacao na homolog. Perguntado ao assistente se a variável já está lá.
+- 2026-11-26 17:38: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-120.md 81f7b113a6e4facc425b4a1b4065888c1909ab90b5f86441548980fdbc12dc88
+- 2026-11-26 17:38: E18.433 review da tela do K-600: L5b2 aprovada; L5a reprovada só pelo A3 (contratos 0.6.0 recusa modo; espera os pacotes 0.8.0 publicados) e sai com o nome novo feature/113-k600-l5a-estado; L5b1 reprovada (link de node_modules versionado); L5b3 reprovada pelo teto (166 linhas; corte em L5b3a e L5b3b). E18.434 QA aprovou as quatro (recomendados M9 e M13). Volta E18.438 disparada. Portões do K-679 (E5.25 a E5.27), volta do K-684 (E5.24) e review do K-731 (E18.437) disparados.
+- 2026-11-26 17:45: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-34.md 4a524d6c3b99b6d8ec5de0891e5b81d80bea5b8937d703f0f01590427795de8a
+- 2026-11-26 17:45: E18.437 review do desenho do K-731: C1 e C2 aprovados (classe N; C2 com segurança pelos pacotes), reprovado só pela Q-3 sem a janela do E1. Volta E18.439 ao arquiteto. C2 parte da develop depois do K-695; C1 espera o K-668 B1.
+- 2026-11-26 17:48: E18.439 volta do desenho do K-731 entregue: Q-3 em três partes (Q-3a GET do E1 com 12 semanas pelo assistente; Q-3b e Q-3c SQL de contagem para o DevOps); aviso só do E1 e da referência P85 do E9; ordem K-695, B1, C1 e C2 em lote; data da versão só no critério. Q-3a pedida ao assistente; revalidação do review quando a Q-3 voltar.
+- 2026-11-26 17:56: E18.438 volta da tela do K-600 entregue: L5b1 250be5a sem o link de node_modules; L5b2 498a9cf refeita; L5b3 cortada em L5b3a d5a3a06 (faixa do link antigo, cerca de 68 linhas) e L5b3b e5ff132 (notas e marca do setor, cerca de 108 linhas) com os testes M9 e M13; L5a renomeada feature/113-k600-l5a-estado (A3 espera os pacotes 0.8.0). Revalidações a disparar.
+- 2026-11-26 17:56: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-205.md 51605adecb91101e831a8d5315c26307bf9fdaffc2c4f2cf6d27435702ed4521
+- 2026-11-26 17:56: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-146.md b807ddb869c2a82944f6556845ea90c72ecb2a7e388946929c8cdbb909851158
+- 2026-11-26 18:05: E18.440 review da tela do K-600 revalidado: L5b1 250be5a, L5b2 498a9cf, L5b3a d5a3a06 e L5b3b e5ff132 aprovadas; a L5a segue barrada pelo A3 (pacotes 0.8.0) e a marca do setor depende do 774ce4025 do back na develop. Aguarda QA E18.441.

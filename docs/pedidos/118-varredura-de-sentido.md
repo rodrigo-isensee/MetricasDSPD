@@ -55,6 +55,52 @@
 - E5.19 (ux-designer): revisão de UX do K-684 no head 82bd8b6 (só leitura).
 - E5.20 (react-frontend): volta única do K-684 pelo review E5.17: tirar faixaDoValor; o rótulo do percentil ganha uma casa decimal quando o arredondado cairia em outra faixa (decisão do time).
 - E5.23 (node-backend): K-679 lotes A e D: data de entrega é a primeira entrada na entrega (decisão do dono P-K679-1 = 1a), inclusive o caso H6, com versão de critério datada e teste de regressão.
+- E5.24 (react-frontend): volta do K-684 pelo A4 do review E5.21 (casas até o número caber na faixa).
+- E5.25 (tech-lead): code review do K-679 lotes A e D no head 65d611575.
+- E5.26 (qa-engineer): QA do K-679 lotes A e D no head 65d611575.
+- E5.27 (security-engineer): segurança do K-679 (versão dos pacotes).
+- E5.30 (node-backend): K-738 lote L1 do desenho 118-k671: T7, T9 e EI-FL2 deixam de aplicar os filtros de equipe e setor (decisão do dono P-K671-1 = 1a), tabela de aplicabilidade e versão de critério datada.
+- E5.31 (node-backend): volta única do K-679 pelo review E5.25 (A1 só voltar a trabalho reabre a entrega; A2 O11 e T6 no afeta) e pelo QA E5.26 (A1).
+- E5.32 (tech-lead): revalida o review do K-679 pela volta E5.31 (df41ea515).
+- E5.33 (qa-engineer): revalida o QA do K-679 pela volta E5.31 (df41ea515).
+- E5.34 (node-backend): K-728, O4 conta Bug interno com os mesmos tipos do O3 (decisão do dono P-S1-2).
+- E5.35 (software-architect): desenho curto do K-705, EI-SUST em três partes (decisão do dono P-705-1 = 1a).
+- E5.36 (tech-lead): code review do K-738 no head 7853213e7.
+- E5.37 (qa-engineer): QA do K-738 no head 7853213e7.
+- E5.38 (security-engineer): segurança do K-738 (versão dos pacotes).
+- E5.39 (node-backend): K-679, 2 erros de lint no-unsafe-return no teste do marco-zero que barraram o push.
+- E6.1 (react-frontend): grupo FA, textos do Operacional: K-727 (P-S1-1), K-682, K-692 e K-683.
+- E5.40 (node-backend): K-679, deixar a worktree com dependências completas para o lint do pre-push passar (scripts/lint-alterados.sh dá 33 erros de tipo não resolvido).
+- E5.41 (node-backend): volta do K-738 pelo review E5.36 (A1 teste do web setor-aplicaveis) e QA E5.37 (A1 sistema provado no cálculo).
+- E6.5 (node-backend): grupo BA, back da Sustentação: K-706 linha Sem nível no S4 (P-S3-1) e K-712 sistema inativo junto (P-S3-2).
+- E6.6 (react-frontend): grupo FE, front da Sustentação: K-717, K-709, K-710, K-715 e K-716.
+- E6.7 (tech-lead): code review do grupo FA no head 4644633.
+- E6.8 (qa-engineer): QA do grupo FA no head 4644633.
+- E6.9 (ux-designer): revisão de UX do grupo FA no head 4644633 (só leitura).
+- E6.10 (node-backend): K-747, diagnóstico da base do O15 com filtro (parece devolver a do O18), sem mudar código.
+- E6.11 (react-frontend): volta única do grupo FA pelo review E6.7, QA E6.8 e UX E6.9.
+- E6.12 (react-frontend): grupo FF, front do Apontamento: K-730 (P-S4-1), K-721, K-723, K-724, K-725 e K-726.
+- E6.13 (react-frontend): K-747 no front, diagnóstico de onde o cabeçalho do O15 pode mostrar a base do O18, sem mudar código.
+- E6.14 (tech-lead): revalida o review do grupo FA pela volta E6.11 (500ba25).
+- E6.15 (qa-engineer): revalida o QA do grupo FA pela volta E6.11 (500ba25).
+- E6.16b (react-frontend): grupo FA, lint e formato do review E6.14 (A4 e A5).
+- E6.19 (tech-lead): code review do grupo FE no head 42ee92e.
+- E6.20 (qa-engineer): QA do grupo FE no head 42ee92e.
+- E6.21 (ux-designer): revisão de UX do grupo FE no head 42ee92e (só leitura).
+- E6.22 (tech-lead): revalida o review do K-738 pela volta E5.41 (b966d70ea).
+- E6.23 (tech-lead): revalida o review do grupo FA pela volta E6.16b (5d69e5a), A4 e A5.
+- E6.24 (node-backend): volta do grupo BA pelo QA E6.17 (A1 testes do O17 e do O8 no complementares.test.ts) e recomendados do review E6.16.
+- E6.25 (react-frontend): volta única do grupo FE pelo review E6.19, QA E6.20 e UX E6.21.
+- E6.26 (tech-lead): revalida o review do grupo BA pela volta E6.24 (ddd1590ae).
+- E6.27 (qa-engineer): revalida o QA do grupo BA pela volta E6.24 (ddd1590ae).
+- E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
+- E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
+- E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
+- E6.2 (tech-lead): code review do K-728 no head 6f3aae1f5.
+- E6.3 (qa-engineer): QA do K-728 no head 6f3aae1f5.
+- E6.4 (security-engineer): segurança do K-728 (versão dos pacotes).
+- E5.28 (tech-lead): revalida o review do K-684 pela volta E5.24 (a80de3b).
+- E5.29 (qa-engineer): revalida o QA do K-684 pela volta E5.24 (a80de3b).
 - E5.21 (tech-lead): revalida o review do K-684 pela volta E5.20 (1f68481).
 - E5.22 (qa-engineer): revalida o QA do K-684 pela volta E5.20 (1f68481).
 - E4.7 (node-backend): volta única do K-621 e K-670 pelo review E4.4, QA E4.5 e segurança E4.6.
@@ -91,6 +137,9 @@ DECISÃO DO DONO (2026-11-26 16:47): P-118-C, dono 26/11 via assistente: um só 
 DECISÃO DO DONO (2026-11-26 16:48): P-118-D, dono 26/11 via assistente: o E5 mostra a previsão do portfólio (54 frentes restantes, quando terminam) e não publica data por projeto enquanto não houver como dividir a vazão; some o 1 semana por projeto (versão de critério datada) → "4a: o E5 mostra a previsão do portfólio e não publica data por projeto" · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 16:48): P-118-A, dono 26/11 via assistente: o completo do Apontamento mede só o texto; card sem iniciativa sai do denominador e vira linha própria (sem iniciativa, 86%); o Como ler fica; 6% passa a cerca de 46% (versão de critério datada; liga ao K-668, que deixa iniciativa NULL nas horas fora de projeto) → "1a" · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 16:51): P-118-B, dono 26/11 via assistente: capacidade e utilização ficam só no consolidado e no recorte por setor, onde a pessoa conta uma vez; sai a utilização por equipe (capacidade contada em dobro); liga ao K-600 (modo setor e equipe) → "2a: por equipe a tela mostra só horas apontadas" · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-26 17:56): tipo=duas-leituras → "P-705-5: na espera invisível da Sustentação, a parte espera do solicitante 1a) inclui também fornecedor, terceiros e janela de mudança, que estão na mesma lista de etapas de espera (recomendado); 1b) só o solicitante, e os outros viram uma quarta parte"
+DECISÃO DO DONO (2026-11-26 18:02): ORDEM DO DONO 26/11 via assistente: colocar em desenvolvimento todas as correções do exploratório (N1 a N39) e da simulação 118, não só as que têm branch, em paralelo pelos autores, por severidade; o assistente leva cada uma a lote quando aprovada → "coloque para fazer" · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-26 18:08): tipo=duas-leituras → "P-K728-1: com o Bug interno contando no O4 (sua decisão), a previsão do O11 e o T6 calculam a vazão sem Bug interno, e a mediana deixa de bater com a do O4. 1a) O11 e T6 também passam a contar Bug interno, com data marcada (recomendado, tudo coerente); 1b) ficam como estão, com uma nota explicando a diferença"
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -177,3 +226,81 @@ DECISÃO DO DONO (2026-11-26 16:51): P-118-B, dono 26/11 via assistente: capacid
 - 2026-11-26 16:44: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-13.md 3e025d73832085d33aa52d39749639457ece6e530738822f03da10c03d2d675c
 - 2026-11-26 16:46: brief selado docs/briefs/118-varredura-de-sentido-node-backend-10.md e31737af6416f5011b73dfab3349509074761fa559717c790dd0fd9d62847705
 - 2026-11-26 16:50: E5.22 QA do K-684 revalidado e aprovado (1f68481): vermelho na base provado, mutante morto, sem achados. Aguarda review E5.21.
+- 2026-11-26 16:53: E5.21 review do K-684 revalidado: A1 a A3 resolvidos, novo A4 bloqueante (P85 com 2 casas: 11,96 em 9-11 vira 12 com uma casa; aumentar as casas até o número caber na faixa, com teste de 11,96). Volta ao autor quando houver memória.
+- 2026-11-26 17:35: K-621/K-670: suíte pg verde (456/456) no 14584abc7; pareceres commitados (05ec3264); espera o K-274 B2 na develop. K-679 lotes A e D entregues (65d611575): primeira entrada na entrega, versão de critério com 40 métricas afetadas, 5 testes; docs:check a refazer com node_modules próprio. Portões a disparar.
+- 2026-11-26 17:36: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-6.md 56009862e156c610f3b2a66626833636b7f43795f0eeb5acddf36655478d745a
+- 2026-11-26 17:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-8.md 554f7881e32fabddde1ca8effb17de755a5804fcfa6d8b16a309c53561ea9586
+- 2026-11-26 17:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-14.md 45ddf564290e5de1d2de03874788ec9ae4d74e86980c87664141679f0cde590a
+- 2026-11-26 17:36: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-4.md 48d3cdcf9e82390aa1c4ab22977a200dc91df4e2e1e37df676e143e10492b00d
+- 2026-11-26 17:39: E5.26 QA do K-679 aprovado com ressalva (65d611575): vermelho na base e 2 mutantes mortos; A1: mover para backlog ou compromisso também zera a entrega (a decisão do dono diz voltar a trabalho); vai ao review E5.25 para julgar se é bloqueante. docs:check fica para o CI (zod ausente no install offline da worktree).
+- 2026-11-26 17:40: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-9.md 380a5d42fcf81085811c7451c7159faf19ad3e52e067f93f8868d5090a5b3d71
+- 2026-11-26 17:40: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-15.md e566bd0e4788a38ab330b66b6db3229266e8c242e29b399f44882e9bf7a25cd7
+- 2026-11-26 17:40: E5.27 segurança do K-679 aprovada (65d611575), sem achados; ignorar node_modules como link vira o cartão K-744. E5.24 volta do K-684 entregue (a80de3b): casas até o número caber na faixa; revalidações E5.28 e E5.29.
+- 2026-11-26 17:44: brief selado docs/briefs/118-varredura-de-sentido-node-backend-11.md 6f1086ba6a901a45f2710aa7227108dc65245b1ea40b68bc27cb1fd508aecc75
+- 2026-11-26 17:45: brief selado docs/briefs/118-varredura-de-sentido-node-backend-12.md 777c31a823350e7173f47de4f3d7cb9e573472b9efb0191f56eb39ed9df8120a
+- 2026-11-26 17:45: E5.25 review do K-679 reprovado: A1 voltar a backlog ou compromisso também re-data (contra a decisão 1a); A2 O11 e T6 faltam no afeta. DECISÃO DO TIME pelo literal do dono (só muda se voltou a trabalho): só a coluna de trabalho reabre; não precisa perguntar de novo. Volta única E5.31.
+- 2026-11-26 17:47: E5.29 QA do K-684 revalidado e aprovado em a80de3b, sem achados (mutante de casas morre). Aguarda review E5.28.
+- 2026-11-26 17:47: E5.28 review do K-684 aprovado na 3ª rodada (a80de3b). K-684 aprovado nos três portões; lote do front pedido ao assistente.
+- 2026-11-26 17:48: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-10.md aafbf3b042d864a98bfb6766280b98f9799dd83aa2f83a23ddf572569e46a65f
+- 2026-11-26 17:48: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-16.md bb9aaa780a79432c297d71a9c86c1b9d4dd9252acba7b0bba4ea8550d0b83300
+- 2026-11-26 17:52: E5.33 QA do K-679 revalidado e aprovado em df41ea515: S1 e S2 falham na base, 3 mutantes mortos, nenhum leitor de entrega fora do afeta. Aguarda review E5.32.
+- 2026-11-26 17:52: brief selado docs/briefs/118-varredura-de-sentido-node-backend-13.md a32293c63b63c246e462179f0ed67f95f4da8808a79409b89c8260b4185eab0d
+- 2026-11-26 17:52: brief selado docs/briefs/118-varredura-de-sentido-software-architect-3.md 31cb6d7a4db94da8c8230fad261a1dd6935aa7876b6a8927686accbbf79bb728
+- 2026-11-26 17:53: E5.32 review do K-679 revalidado e aprovado (df41ea515); nenhum leitor de entrega fora do afeta (grep conferido). K-679 aprovado nos três portões; lote pedido ao assistente. Disparados E5.34 (K-728, O4 com Bug interno) e E5.35 (desenho do K-705).
+- 2026-11-26 17:56: E5.35 desenho do K-705 entregue (docs/architecture/118-k705-ei-sust-tres-partes.md): listas de etapas iguais, fila inicial e espera viram partes próprias ao lado do tempo do time; contrato aditivo; função irmã de trios na biblioteca; versão de critério 118:EI_SUST-tres-partes; lotes K-717, L1 a L4. DECISÃO DO TIME: P-705-6 mediana por parte (recomendada; apresentação) e P-705-7 o índice sai só da tela, a API mantém (sem /api/v2); não passam no teste de bloqueante. P-705-5 (espera do solicitante inclui fornecedor, terceiros e janela de mudança?) vai ao dono pela manhã.
+- 2026-11-26 17:58: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-11.md 5442bfd1457a5bdfa563d2eed18e9efce81f87a4b01699d03d8d4b2ebf429169
+- 2026-11-26 17:58: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-17.md aa7f2fac78ea838d6a98b763ed6d874ed2d1ee5e7f57b6a36709df1815d2da8b
+- 2026-11-26 17:58: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-5.md 3bb7b80413d489150083922f7056e6c31575c1efa3dc135701b79621360c8c57
+- 2026-11-26 18:01: brief selado docs/briefs/118-varredura-de-sentido-node-backend-14.md 4fac08bda3bc3632662c2f6bbbb011a5b631b4a190d8e694023370418aeb559e
+- 2026-11-26 18:02: E5.36 review do K-738 reprovado por um bloqueante: o teste do web setor-aplicaveis.test.ts espera setor no EI_FL2 e quebra no CI deste PR. Volta única quando o QA E5.37 sair. Plano das correções por ondas enviado ao assistente (pedidos-assistente/plano-correcoes-118-jarvis.md).
+- 2026-11-26 18:03: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-7.md 59a2b9326903a559c64d525769ce06085787168d8b0f2879722e8204702ad0fb
+- 2026-11-26 18:03: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-12.md 093e3b920260f73f36dfd43feb01d8dfa9c8b8dfef88eaaaaff4e76aa14083fb
+- 2026-11-26 18:03: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-18.md 556c70d817e585cbe94dd7bba6b6e53b949ce39c7516e0a50f25a8cdc9b81a78
+- 2026-11-26 18:04: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-6.md 9ac50d069a9244bcdf24864b51a9e84b9af5af3d0ed2be28f6fd34b7d4758c35
+- 2026-11-26 18:05: E5.39 K-679: o lint do push caiu porque a worktree ficou sem node_modules (o Jarvis pediu ao assistente para apagar os links; erro do Jarvis). Instalação refeita, eslint limpo, sem mudar código; push pedido de novo.
+- 2026-11-26 18:07: brief selado docs/briefs/118-varredura-de-sentido-node-backend-15.md 34c5742bf9c421afb7b5d66a35f91a54cd20ceceea1af7ce476361752ac460d8
+- 2026-11-26 18:08: E6.2 review do K-728 aprovado (6f3aae1f5): tendência herda pela ORIGEM_DA_TENDENCIA; recomendados A1 teste da herança, A2 O11 e T6 seguem o O4 (pergunta ao dono P-K728-1, de manhã), A3 renomear concluidosDeDemanda. E5.37 QA do K-738 aprovado (9 mutantes mortos; A1 sistema só provado pela tabela vira cartão). K-600 QA revalidado: as quatro partes aprovadas.
+- 2026-11-26 18:08: brief selado docs/briefs/118-varredura-de-sentido-node-backend-16.md 7e22dab8f4d11bb7cd37895b71589f429d4a78b3f0e4b5c2485f04b1d14bc3f7
+- 2026-11-26 18:10: E6.4 segurança do K-728 aprovada (6f3aae1f5), sem achados. Aguarda QA E6.3.
+- 2026-11-26 18:10: E5.40 K-679: causa do lint do push era o cache do eslint gravado sem dependências; cache limpo, lint-alterados limpo, sem mudar código. Push pedido de novo. Melhoria para a retro: invalidar o cache do eslint quando as dependências mudam (cartão K-745).
+- 2026-11-26 18:32: E6.3 QA do K-728 aprovado (6f3aae1f5); recomendados A1 teste da herança O4 para a tendência (cartão K-746), A2 O11 segue o O4 (pergunta P-K728-1 ao dono). K-728 aprovado nos três portões; lote pedido ao assistente.
+- 2026-11-26 18:32: brief selado docs/briefs/118-varredura-de-sentido-node-backend-17.md 4a004a7a5f11587e46e73dacf4298b8d76aa1b96c5196c786c35e1cae5a58369
+- 2026-11-26 18:41: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-8.md a3f6af6def808ddb6ff5e4c65de8258ac4cc9bc9bc657e541984f81a23c0ff2e
+- 2026-11-26 18:42: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-13.md e3d3ea38d418bfe30aacbb18b0fffc6664b8f776b06de69e4efab38acf1f4dd3
+- 2026-11-26 18:42: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-19.md 13ab11c6d89c2a656f8264b6e337dfc307194540cff26b4a426acb0b7ea2048b
+- 2026-11-26 18:42: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-3.md 2b9d4d0d2ded152eb4ff2c9f1dd1af45a828e15863ebeafb4f07491d83d844f3
+- 2026-11-26 18:43: Nota sobre P-S1-1: o dono respondeu 1a na lista do assistente (decisoes-pendentes-dono.md), em que 1a era manter alerta e meta no P95; a pergunta registrada aqui numerava ao contrário (1a = P85). Vale o conteúdo que o assistente transcreveu junto: P95, P85 só de referência. E6.9 UX do grupo FA: K-727, K-682 e K-692 aprovados; A1 bloqueante no K-683 (mascarar a unidade no front esconde o defeito do servidor, K-747); A3 recomendado (teste do O18).
+- 2026-11-26 18:48: E6.7 review do grupo FA reprovado: A1 K-683 mascara defeito do servidor (reverter 4644633 e fechar pelo K-747; mesmo bloqueante da UX); A2 K-682 o texto último mês fechado fica falso quando o mês fechado tem menos de 20 entregas; A3 regex da janela que cruza o ano. K-727 e K-692 corretos. Volta única quando o QA E6.8 sair.
+- 2026-11-26 18:52: brief selado docs/briefs/118-varredura-de-sentido-node-backend-18.md 3b7e8bb1a3a2536b36cbd914af1ddb53e14e27c0a1c2e9d56c3f4cc125ac89dd
+- 2026-11-26 18:54: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-9.md d1c8778fbb3b1b343aae6b595ef33f32ef2f1a1d78e8f93740aae162d8a11895
+- 2026-11-26 18:54: E6.8 QA do grupo FA reprovado: A1 K-683 (igual review e UX), A2 o teste do K-692 não usa o CartaoO2 (mutante sobrevive). Volta única E6.11 com os três pareceres; o K-683 sai do grupo e vai ao K-747. /tmp chegou a 100% por cópias de mutante deixadas por agentes; o Jarvis apagou as de agentes já encerrados (61% agora). Para a retro: cópia isolada de mutante precisa ser apagada pelo próprio agente.
+- 2026-11-26 18:57: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-10.md 8b394f72e9cccfd50ed012f3280ace10ac0bb5f5657fe5297c46f92beeb24754
+- 2026-11-26 18:58: E6.10 diagnóstico do K-747: pelo código o O15 sempre devolve bugs registrados; hipóteses: leitura do cartão vizinho (O18), cache ou proxy da homolog sem Vary, build diferente. Consulta GET pedida ao assistente.
+- 2026-11-26 18:59: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-11.md 2f4acdc26f1c272366b6479b650d235a53f60733c12347d5a501aba24d9f2f9d
+- 2026-11-26 19:00: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-14.md 264e291cdc9642946ea8333925b1939d04a06b1fdd52b9dfb1cfb015e731c661
+- 2026-11-26 19:00: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-20.md 3a06105a460525a2b8bef2968f736ac480d6c843505a3fcb6858f527605ac35d
+- 2026-11-26 19:01: E6.13 diagnóstico do K-747 no front: nenhum ponto monta o O15 com dados do O18; hipótese mais provável leitura trocada (selos lado a lado); o selo de amostra pequena esconde a unidade (cartão K-748 à UX). Confirmação de leitura do selo pedida ao assistente.
+- 2026-11-26 19:04: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-15.md a8c140bc9f36a56d4ec96851b193db0d72256ff27c78a767f08ac1ead8a58c85
+- 2026-11-26 19:04: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-21.md 0d86d028622387643f25a5a7c7bc59672b105634cc5816d0a19a7b5734bc157b
+- 2026-11-26 19:04: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-7.md f124d167ba37c915c9be6440305d3ac13631e135e3b39aeda906283ef2e26f64
+- 2026-11-26 19:06: E6.15 QA do grupo FA revalidado e aprovado (500ba25): mutantes do K-692 e do O18 morrem; K-683 revertido. Aguarda review E6.14.
+- 2026-11-26 19:06: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-12.md 8884d6ec1a269c800d4979375c301b602696ef04ad9d28399095042de43d41e4
+- 2026-11-26 19:07: E6.14 review do grupo FA: A1 a A3 resolvidos; novos A4 (eslint no CartaoO18) e A5 (prettier em CartaoMetrica e CartaoO4); volta E6.16b disparada. E6.18 segurança do grupo BA aprovada (81733699f), sem achados. Para a retro: o brief de código do front precisa cobrar eslint e prettier --check no diff inteiro antes de entregar.
+- 2026-11-26 19:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-17.md fefaecc775b169f635d9dea049e901d0bb26103f72e009d47cc1d66bfd061077
+- 2026-11-26 19:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-16.md 7a7c50fac850e6cd3bb55ce014b28659fe49cfc67a38825bdc481eac5455444c
+- 2026-11-26 19:08: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-22.md 17437788dd4c99145917c7def0f0870ed9d563a031a3fdfbf8316aeaa35a1e13
+- 2026-11-26 19:08: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-4.md f337357c861f113d91c33af3630bd8b1c1ecf77aa3da65c0cbf126567cea8f66
+- 2026-11-26 19:08: E6.16 review do grupo BA aprovado (81733699f); recomendados A1 trim junta nomes com espaço nas pontas (descrever na versão de critério), A2 11 arquivos e dois comportamentos (teto excedido marcado no PR). Segurança já aprovada; aguarda QA E6.17.
+- 2026-11-26 19:09: E6.21 UX do grupo FE aprovada sem bloqueante; recomendados A1 Como ler do EI-SUST diz que não separa fila e espera (contradiz P-705-1), A2 âncora só age uma vez por hash, A3 foco não vai ao cartão aberto, A4 S1 mistura 23,29 h e dias. Entram na volta se o review ou o QA pedirem; senão viram cartão.
+- 2026-11-26 19:10: E6.22 review do K-738 revalidado e aprovado (b966d70ea). K-738 aprovado nos três portões; lote pedido ao assistente. O aviso na tela (L2) fica para o front depois.
+- 2026-11-26 19:12: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-18.md c725ae2a51b5cce90637d475c60394e9da3516a953be81df086951ba951bde57
+- 2026-11-26 19:14: brief selado docs/briefs/118-varredura-de-sentido-node-backend-19.md ecdc017d847a5964db9dd8bfb4ab3c9c36175a2eb66db715aa43cb86bfd3ae8d
+- 2026-11-26 19:14: E6.17 QA do grupo BA reprovado: A1 os testes do O17 e do O8 em complementares.test.ts esperam versões de critério anteriores ao marco zero (falham também na base); A2 caso do S4 com Fornecedor e semNivel. Volta E6.24.
+- 2026-11-26 19:16: E6.23 review do grupo FA aprovado (5d69e5a). Grupo FA (K-727, K-682, K-692) aprovado nos três portões; K-683 revertido e encaminhado ao K-747. Lote do front pedido ao assistente.
+- 2026-11-26 19:17: E6.20 QA do grupo FE reprovado: A1 a Visão geral põe o Estratégico sob Fluxo (últimas 12 semanas), mas a janela dele é de 12 meses; A2 falta teste da fronteira de 1.000% do S1. Volta única quando o review E6.19 sair, com os recomendados da UX.
+- 2026-11-26 19:18: E6.19 review do grupo FE reprovado: A1 typecheck com 6 erros no teste do K-709; A2 o K-716 reescreveu uma frase certa (decisão do dono 15b de 23/11: S7 conta todas as naturezas); erro do brief do Jarvis, que não citou a 15b; reverter. Volta única E6.25 com review, QA (Estratégico em 12 meses) e UX. Para a retro: brief de texto precisa citar as decisões do dono que tocam o mesmo cartão.
+- 2026-11-26 19:18: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-13.md bb05c3ce6bd1e5076db8331d99a4ea3529e92fbed1dfb38986e5c6d0f6039942
+- 2026-11-26 19:18: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-19.md ef46d9138179afab3df20146a3f0e7faded96e71bbaf37a72e1d24e2b54f62c9
+- 2026-11-26 19:18: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-23.md 56546737612d6340bbbd32c2da86c025147de9e03e54d26d2d73e8d2c579b8d7
+- 2026-11-26 19:20: E6.27 QA do grupo BA revalidado e aprovado (ddd1590ae): marco zero provado com o módulo real, mutante morto. Aguarda review E6.26.
+- 2026-11-26 19:20: E6.26 review do grupo BA revalidado e aprovado (ddd1590ae); teto excedido (11 arquivos) marcado no MR. Grupo BA (K-706 e K-712) aprovado nos três portões; lote pedido ao assistente.

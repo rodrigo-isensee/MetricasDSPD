@@ -61,6 +61,7 @@ ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas me
 - E2.36 (qa-engineer): revalida o QA do K-662 e dos textos do Tático pela volta E2.30.
 - E2.37 (ux-designer): revalida a revisão de UX do K-662 e dos textos do Tático pela volta E2.30 (só leitura).
 - E2.38 (react-frontend): volta dos textos do Apontamento pelo lote do front: 4 erros de lint no-unnecessary-condition em textos-plural-telas.test.tsx.
+- E2.39 (react-frontend): volta dos textos do Tático pelo lote do front: 1 erro de lint no-unnecessary-type-assertion em plurais-e-rotulos.test.tsx:66.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:03): Dono 26/11 08:06 na sessão; cartão K-653 → "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..." · cartão: E1
@@ -163,3 +164,5 @@ DECISÃO DO DONO (2026-11-26 11:43): P-115-6, dono 26/11 via assistente 11:43: o
 - 2026-11-26 15:33: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-11.md 5f8c3c72c5902f374819b7b1214548a0669d781c96ac327930969ce2a3dd6e46
 - 2026-11-26 15:34: Lote do front de K-661 e textos do Apontamento vermelho: 4 erros de lint no teste dos textos (volta E2.38) e um timeout de e2e com a máquina carregada. Lote de K-662 e textos do Tático começou.
 - 2026-11-26 15:44: E2.38 lint dos textos do Apontamento corrigido (28acae7); lote do front relançado pelo assistente depois do de K-662 e Tático.
+- 2026-11-26 19:15: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-12.md a84644995b9cfd6cf6d6b93c968169533d3188de09e8733746edbd8094143efd
+- 2026-11-26 19:17: E2.39 lint dos textos do Tático corrigido (16c81b4); lote do front relançado pelo assistente. O e2e anterior caiu por disco cheio no /tmp (limpo).
