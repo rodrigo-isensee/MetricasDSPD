@@ -9,7 +9,7 @@ import {
   type PctComPiso,
   type PessoaRef,
 } from '@metricas-dspd/contratos'
-import { publicavel } from '../../core/estatistica'
+import { amostraPequena, publicavel } from '../../core/estatistica'
 import { ordenarNeutro } from '../../core/ordenar'
 
 import type { LinhaApontamento } from './tipos'
@@ -37,10 +37,18 @@ export const somaSegundos = (itens: readonly { segundos: number }[]): number =>
   itens.reduce((s, i) => s + i.segundos, 0)
 
 /**
- * Percentual `parte` de `total` com o piso de 20 (o3): `n` é o número de apontamentos da base do percentual e abaixo
- * de 20 só a contagem sai. Sem teto: a utilização pode passar de 100%. Total zero publica 0%.
+ * Percentual `parte` de `total` com o limite de 20 (o3): `n` é o número de apontamentos da base do percentual. De 1 a 19 o
+ * `pct` sai com status `insuficiente` (amostra pequena, a interface mostra com o aviso e `n`; decisão 18b, ADR 0039, L4b);
+ * com 0 apontamento só a contagem. Sem teto: a utilização pode passar de 100%. Total zero publica 0%.
  */
 export function pctComPiso(parte: number, total: number, n: number): PctComPiso {
+  if (amostraPequena(n))
+    return {
+      status: 'insuficiente',
+      n,
+      minimo: MINIMO_AMOSTRA,
+      pct: total === 0 ? 0 : (parte / total) * 100,
+    }
   if (!publicavel(n)) return { status: 'insuficiente', n, minimo: MINIMO_AMOSTRA }
   return { status: 'ok', n, pct: total === 0 ? 0 : (parte / total) * 100 }
 }

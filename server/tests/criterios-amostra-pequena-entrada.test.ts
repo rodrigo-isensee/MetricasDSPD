@@ -26,10 +26,10 @@ describe('entrada criterios-amostra-pequena', () => {
     expect(r.stderr).not.toContain('.env');
   });
   it('data inválida ou argumento a mais: uso e código 2, antes de qualquer conexão', () => {
-    for (const args of [['2026-13-40'], ['2026-11-23', 'x']]) {
+    for (const args of [['2026-13-40'], ['2026-11-23', 'x'], ['2026-11-23', '2026-11-25', '2026-11-26']]) {
       const r = spawnSync(process.execPath, ['--import', 'data:text/javascript,process.loadEnvFile=()=>undefined', '--import', TSX, ENTRADA, ...args], { env: ambienteFilho({}), encoding: 'utf8', timeout: 60_000 });
       expect(r.status).toBe(2);
-      expect(r.stderr).toContain('uso: criterios-amostra-pequena [AAAA-MM-DD]');
+      expect(r.stderr).toContain('uso: criterios-amostra-pequena [AAAA-MM-DD');
     }
   });
 });

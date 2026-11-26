@@ -14,8 +14,8 @@ describe('K-592 L5 (QA): vigência por argumento e idempotência por domínio e 
     const d = criarDublePg((q) => (q.texto.startsWith('SELECT 1') ? [] : q.texto.includes('RETURNING versao_id') ? [{ versao_id: String(++seq) }] : []));
     await registrarCriterioAmostraPequena(d.pool, S, '2027-01-15', AGORA);
     const versoes = d.chamadas.filter((c) => c.texto.includes('INSERT INTO dspd_core.ref_versao_criterio ('));
-    expect(versoes).toHaveLength(3);
-    expect(versoes.map((v) => v.valores[0])).toEqual(['2027-01-15', '2027-01-15', '2027-01-15']);
+    expect(versoes).toHaveLength(4);
+    expect(versoes.map((v) => v.valores[0])).toEqual(['2027-01-15', '2027-01-15', '2027-01-15', '2027-01-15']);
   });
 
   it('a consulta de existência filtra por domínio e por referência', async () => {
@@ -25,6 +25,28 @@ describe('K-592 L5 (QA): vigência por argumento e idempotência por domínio e 
     expect(consultas.every((c) => /dominio = \$1 AND referencia = \$2/.test(c.texto))).toBe(true);
     expect(consultas.map((c) => c.valores)).toEqual([
       ['businessmap', REFERENCIA_AMOSTRA_PEQUENA], ['acelerato', REFERENCIA_AMOSTRA_PEQUENA], ['pesquisa', REFERENCIA_AMOSTRA_PEQUENA],
+      ['businessmap', '113:amostra-pequena-apontamento'],
     ]);
+  });
+
+  // E18.334 (A1 do review do L4b): na homolog o L5 já rodou; a marca do Apontamento tem de entrar mesmo assim, com vigência própria, sem tocar a linha do L5.
+  it('onde as três linhas do L5 já estão gravadas, grava só a versão própria do Apontamento, com a vigência própria, sem UPDATE nem DELETE', async () => {
+    const d = criarDublePg((q) => {
+      if (q.texto.startsWith('SELECT 1')) return q.valores[1] === REFERENCIA_AMOSTRA_PEQUENA ? [{ '?column?': 1 }] : [];
+      return q.texto.includes('RETURNING versao_id') ? [{ versao_id: '9' }] : [];
+    });
+    const gravadas = await registrarCriterioAmostraPequena(d.pool, S, '2026-11-23', AGORA, '2026-11-25');
+    expect(gravadas).toEqual(['businessmap:113:amostra-pequena-apontamento']);
+    const versoes = d.chamadas.filter((c) => c.texto.includes('INSERT INTO dspd_core.ref_versao_criterio ('));
+    expect(versoes).toHaveLength(1);
+    expect(versoes[0]!.valores[0]).toBe('2026-11-25');
+    expect(versoes[0]!.valores[1]).toBe('businessmap');
+    expect(versoes[0]!.valores[4]).toBe('113:amostra-pequena-apontamento');
+    expect(d.chamadas.filter((c) => c.texto.includes('ref_versao_criterio_metrica')).map((c) => c.valores)).toEqual([['9', 'apontamento-amostra-pequena']]);
+    expect(d.chamadas.some((c) => /\b(UPDATE|DELETE)\b/.test(c.texto))).toBe(false);
+    // segunda chamada: já tem tudo, não grava nada
+    const tudo = criarDublePg((q) => (q.texto.startsWith('SELECT 1') ? [{ '?column?': 1 }] : []));
+    expect(await registrarCriterioAmostraPequena(tudo.pool, S, '2026-11-23', AGORA)).toEqual([]);
+    expect(tudo.chamadas.filter((c) => c.texto.includes('INSERT'))).toEqual([]);
   });
 });
