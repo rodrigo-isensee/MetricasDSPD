@@ -6,12 +6,17 @@ import type { Consultavel } from '../../plataforma/db/pool.js';
  * passa a aparecer com o aviso de amostra pequena e a contagem; antes não era publicada. De 20 itens em diante nada muda. A vigência é a que a entrada recebe
  * (padrão: o dia das decisões), nunca inferida. UMA linha por domínio (BM, Acelerato e pesquisa nunca se juntam numa linha), mesma `referencia`.
  * As métricas de cada domínio são as que chamam um ponto de corte da biblioteca (estatística, taxa, percentual de dias úteis, percentis, histograma, espera, Monte Carlo, ou o
- * `MINIMO_AMOSTRA` direto): o teste confere esta lista contra o código de `packages/metricas` e contra `METRICA_IDS`, para nenhuma ficar de fora. `VISAO_GERAL` entra nas linhas de BM e de Acelerato (cada uma no seu domínio, como em `criterios.ts` e `alvos-acelerato.ts`). O Apontamento fica fora (cartão do L4: id, família e vigência próprios).
+ * `MINIMO_AMOSTRA` direto): o teste confere esta lista contra o código de `packages/metricas` e contra `METRICA_IDS`, para nenhuma ficar de fora. `VISAO_GERAL` entra nas linhas de BM e de Acelerato (cada uma no seu domínio, como em `criterios.ts` e `alvos-acelerato.ts`). O Apontamento tem versão PRÓPRIA (E18.334, A1/A3 do review do L4b e do L5): referência `113:amostra-pequena-apontamento`, domínio `businessmap`, só a métrica `apontamento-amostra-pequena` (não é um `MetricaId`: é a marca que `lerCriterios` da aba lista na família `amostra-pequena`) e vigência própria. É gravada à parte, sempre que faltar, também onde a linha `113:amostra-pequena` do L5 já existe (a linha do L5 nunca é reescrita); o teste confere que a biblioteca da aba chama o ponto de corte.
  * Idempotente pela `referencia` e pelo domínio; só INSERT, nunca UPDATE nem DELETE (não sobrescreve histórico). Escrita em `dspd_core` por quem tem privilégio de
  * referência (o migrador); nunca pelo coletor nem pela rota.
  */
 export const REFERENCIA_AMOSTRA_PEQUENA = '113:amostra-pequena';
 export const DATA_VIGENCIA_AMOSTRA_PEQUENA = '2026-11-23';
+/** Referência e vigência próprias da marca do Apontamento (E18.334). A vigência padrão repete a das decisões 4a e 11a; o dono informa outra se for outra (nunca inferida). */
+export const REFERENCIA_AMOSTRA_PEQUENA_APONTAMENTO = '113:amostra-pequena-apontamento';
+export const DATA_VIGENCIA_AMOSTRA_PEQUENA_APONTAMENTO = '2026-11-23';
+/** Marca da aba Apontamento (L4b): a aba tem id próprio, fora de `METRICA_IDS`; só a versão própria `businessmap` do Apontamento a leva (não está na lista do L5). */
+export const METRICA_AMOSTRA_PEQUENA_APONTAMENTO = 'apontamento-amostra-pequena';
 export type DominioAmostraPequena = 'businessmap' | 'acelerato' | 'pesquisa';
 
 export const METRICAS_AMOSTRA_PEQUENA: Readonly<Record<DominioAmostraPequena, readonly string[]>> = {
@@ -32,8 +37,18 @@ export const CRITERIO_AMOSTRA_PEQUENA = {
   metricas: METRICAS_AMOSTRA_PEQUENA,
 } as const;
 
-/** Registra se faltar, uma linha por domínio, com a data civil `vigenteDesde` (AAAA-MM-DD). Devolve `dominio:referencia` das gravadas agora (vazio se já existiam). */
-export async function registrarCriterioAmostraPequena(db: Consultavel, S: Esquemas, vigenteDesde: string, agora: Date): Promise<string[]> {
+export const CRITERIO_AMOSTRA_PEQUENA_APONTAMENTO = {
+  referencia: REFERENCIA_AMOSTRA_PEQUENA_APONTAMENTO,
+  descricao: 'Na aba Apontamento, abaixo de 20 itens a estatística passa a aparecer com o aviso de amostra pequena e a contagem; antes não era publicada',
+  motivo: 'Decisões 11a e 18b do dono (pedido 113): a regra de amostra pequena vale também para a aba Apontamento. De 20 itens em diante nada muda.',
+  metricas: [METRICA_AMOSTRA_PEQUENA_APONTAMENTO],
+} as const;
+
+/**
+ * Registra se faltar, uma linha por domínio (L5), com a data civil `vigenteDesde` (AAAA-MM-DD), e a versão própria do Apontamento (`businessmap`, referência
+ * própria, `vigenteDesdeApontamento`, padrão `vigenteDesde`), mesmo quando a linha do L5 já existe. Devolve `dominio:referencia` das gravadas agora (vazio se já existiam).
+ */
+export async function registrarCriterioAmostraPequena(db: Consultavel, S: Esquemas, vigenteDesde: string, agora: Date, vigenteDesdeApontamento: string = vigenteDesde): Promise<string[]> {
   const c = CRITERIO_AMOSTRA_PEQUENA;
   const gravadas: string[] = [];
   for (const dominio of Object.keys(c.metricas) as DominioAmostraPequena[]) {
@@ -45,6 +60,16 @@ export async function registrarCriterioAmostraPequena(db: Consultavel, S: Esquem
     const id = r.rows[0]!.versao_id;
     for (const m of c.metricas[dominio]) await db.query(`INSERT INTO ${S.core}.ref_versao_criterio_metrica (versao_id, metrica_id) VALUES ($1, $2)`, [id, m]);
     gravadas.push(`${dominio}:${c.referencia}`);
+  }
+  const a = CRITERIO_AMOSTRA_PEQUENA_APONTAMENTO;
+  const jaTem = await db.query(`SELECT 1 FROM ${S.core}.ref_versao_criterio WHERE dominio = $1 AND referencia = $2`, ['businessmap', a.referencia]);
+  if (jaTem.rows.length === 0) {
+    const r = await db.query<{ versao_id: string }>(
+      `INSERT INTO ${S.core}.ref_versao_criterio (vigente_desde, dominio, descricao, motivo, referencia, registrado_em)
+       VALUES ($1, $2, $3, $4, $5, $6) RETURNING versao_id`, [vigenteDesdeApontamento, 'businessmap', a.descricao, a.motivo, a.referencia, agora.toISOString()]);
+    const id = r.rows[0]!.versao_id;
+    for (const m of a.metricas) await db.query(`INSERT INTO ${S.core}.ref_versao_criterio_metrica (versao_id, metrica_id) VALUES ($1, $2)`, [id, m]);
+    gravadas.push(`businessmap:${a.referencia}`);
   }
   return gravadas;
 }

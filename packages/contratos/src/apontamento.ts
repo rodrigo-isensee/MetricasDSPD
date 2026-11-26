@@ -1,5 +1,11 @@
 import { z } from 'zod'
-import { MINIMO_AMOSTRA, marcacaoCriterioSchema, taxaSchema } from './comum'
+import {
+  MINIMO_AMOSTRA,
+  PISO_AMOSTRA,
+  SEM_VALOR_ABAIXO_DO_PISO,
+  marcacaoCriterioSchema,
+  taxaSchema,
+} from './comum'
 import { seloFrescorSchema } from './coletas'
 
 /**
@@ -8,7 +14,7 @@ import { seloFrescorSchema } from './coletas'
  * e-mail. Horas em segundos inteiros (o front só formata). Pessoa só por `pessoaRef` (chave opaca, ADR 0020 R4-4).
  * Cláusulas da exceção: o1 ordem neutra, o2 sem semáforo nem média por pessoa, o3 percentual a partir de 1 apontamento,
  * abaixo de 20 com o aviso de amostra pequena e `n` (decisão 18b, 2026-11-23, ADR 0039; o `pct` abaixo de 20 em
- * `pctComPisoSchema`, objeto fechado pela ADR 0036, entra no lote L4 do K-592; até lá ali só `n`), o4 fora da exportação.
+ * `pctComPisoSchema`, objeto fechado pela ADR 0036: campo opcional `pct` na variante `insuficiente`, aceite na v1 do L4b do K-592, ADR 0039), o4 fora da exportação.
  * Mudar a forma depois que o front começar é mudança de contrato (`docs/contratos/politica-de-mudanca.md`).
  */
 export const VERSAO_CONTRATO_APONTAMENTO = 1 as const
@@ -76,7 +82,10 @@ export type NivelMatriz = (typeof NIVEIS_MATRIZ)[number]
 export const FAIXAS_DIARIO = ['zero', 'ate-4h', '4h-a-8h', 'mais-de-8h'] as const // faixas fixas (M-6 do UX)
 export type FaixaDiario = (typeof FAIXAS_DIARIO)[number]
 
-/** Percentual com limite de 20 (o3; P-1 do UX): abaixo de 20 ainda só `n`, sem `pct`, até o L4 do K-592 (decisão 18b). */
+/**
+ * Percentual com limite de 20 (o3; P-1 do UX). Abaixo de 20 o `pct` é OPCIONAL (decisão 18b, ADR 0039, L4b): presente = amostra pequena
+ * (n de `PISO_AMOSTRA` a 19), que a interface mostra sempre com o aviso e `n`; ausente = não calculado (0 apontamento).
+ */
 export const pctComPisoSchema = z.discriminatedUnion('status', [
   z
     .object({
@@ -94,8 +103,10 @@ export const pctComPisoSchema = z.discriminatedUnion('status', [
         .nonnegative()
         .max(MINIMO_AMOSTRA - 1),
       minimo: z.literal(MINIMO_AMOSTRA),
+      pct: z.exactOptional(z.number().nonnegative()),
     })
-    .strict(),
+    .strict()
+    .refine((o) => o.pct === undefined || o.n >= PISO_AMOSTRA, SEM_VALOR_ABAIXO_DO_PISO),
 ])
 export type PctComPiso = z.infer<typeof pctComPisoSchema>
 
@@ -236,8 +247,8 @@ export const qualidadeApontamentoSchema = z
   .object({
     geral: z.object({ completos: taxaSchema, porFlag: z.array(qualidadePorFlagSchema) }).strict(),
     /**
-     * o3: percentual por pessoa; abaixo de 20 apontamentos, amostra pequena: `completos` (taxa) já traz o `pct` de 1 a 19;
-     * o `pct` por flag (`pctComPisoSchema`) só no L4 do K-592.
+     * o3: percentual por pessoa; abaixo de 20 apontamentos, amostra pequena: `completos` (taxa) e o `pct` por flag
+     * (`pctComPisoSchema`) trazem o `pct` de 1 a 19.
      */
     porPessoa: z.array(
       z

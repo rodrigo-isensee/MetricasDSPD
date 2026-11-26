@@ -52871,6 +52871,10 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number",
+                                        "minimum": 0
                                       }
                                     },
                                     "required": [
@@ -52965,6 +52969,10 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number",
+                                        "minimum": 0
                                       }
                                     },
                                     "required": [
@@ -53059,6 +53067,10 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number",
+                                        "minimum": 0
                                       }
                                     },
                                     "required": [
@@ -53234,6 +53246,10 @@
                                             "enum": [
                                               20
                                             ]
+                                          },
+                                          "pct": {
+                                            "type": "number",
+                                            "minimum": 0
                                           }
                                         },
                                         "required": [
@@ -53420,6 +53436,10 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "pct": {
+                                              "type": "number",
+                                              "minimum": 0
                                             }
                                           },
                                           "required": [
@@ -53584,6 +53604,10 @@
                                               "enum": [
                                                 20
                                               ]
+                                            },
+                                            "pct": {
+                                              "type": "number",
+                                              "minimum": 0
                                             }
                                           },
                                           "required": [
@@ -53701,6 +53725,10 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number",
+                                        "minimum": 0
                                       }
                                     },
                                     "required": [
@@ -53829,6 +53857,10 @@
                                         "enum": [
                                           20
                                         ]
+                                      },
+                                      "pct": {
+                                        "type": "number",
+                                        "minimum": 0
                                       }
                                     },
                                     "required": [

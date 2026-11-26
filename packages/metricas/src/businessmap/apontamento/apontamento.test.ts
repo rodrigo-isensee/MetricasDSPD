@@ -168,8 +168,14 @@ describe('comum: segundos, piso de 20 e ordem neutra de pessoas', () => {
     expect(somaSegundos([])).toBe(0)
   })
 
-  it('percentual com piso: abaixo de 20 só a contagem; sem teto; total zero publica 0%', () => {
-    expect(pctComPiso(1, 4, 19)).toEqual({ status: 'insuficiente', n: 19, minimo: 20 })
+  it('percentual com piso: de 1 a 19 sai com pct e status insuficiente (amostra pequena, 18b); 0 só a contagem; sem teto; total zero publica 0%', () => {
+    // L4b (ADR 0039): n = 1, 5 e 19 mostram o pct com o aviso; n = 20 é ok como antes; n = 0 não tem estatística
+    expect(pctComPiso(1, 4, 1)).toEqual({ status: 'insuficiente', n: 1, minimo: 20, pct: 25 })
+    expect(pctComPiso(2, 4, 5)).toEqual({ status: 'insuficiente', n: 5, minimo: 20, pct: 50 })
+    expect(pctComPiso(0, 0, 5)).toEqual({ status: 'insuficiente', n: 5, minimo: 20, pct: 0 })
+    expect(pctComPiso(0, 0, 0)).toEqual({ status: 'insuficiente', n: 0, minimo: 20 })
+    expect('pct' in pctComPiso(1, 4, 0)).toBe(false)
+    expect(pctComPiso(1, 4, 19)).toEqual({ status: 'insuficiente', n: 19, minimo: 20, pct: 25 })
     expect(pctComPiso(1, 4, 20)).toEqual({ status: 'ok', n: 20, pct: 25 })
     expect(pctComPiso(30, 10, 40)).toEqual({ status: 'ok', n: 40, pct: 300 })
     expect(pctComPiso(5, 0, 25)).toEqual({ status: 'ok', n: 25, pct: 0 })
@@ -408,9 +414,14 @@ describe('distribuição por projeto, tipo e subgrupo', () => {
     expect(d.porSubgrupo.map((l) => l.id)).toEqual(['testes', 'nao-classificado'])
   })
 
-  it('base abaixo de 20: só contagem, nunca percentual', () => {
+  it('base abaixo de 20: percentual com o aviso de amostra pequena (n e pct, status insuficiente)', () => {
     const d = calcularDistribuicao(muitas(5))
-    expect(d.porTipo[0]?.participacao).toEqual({ status: 'insuficiente', n: 5, minimo: 20 })
+    expect(d.porTipo[0]?.participacao).toEqual({
+      status: 'insuficiente',
+      n: 5,
+      minimo: 20,
+      pct: 100,
+    })
   })
 
   it('recorte vazio: listas vazias e base zero', () => {
@@ -463,6 +474,24 @@ describe('qualidade: flags não excludentes, completo e o3', () => {
     })
     expect(p2?.porFlag.every((f) => f.pct.status === 'insuficiente')).toBe(true)
     expect(p1?.porFlag.every((f) => f.pct.status === 'ok')).toBe(true)
+  })
+
+  it('qualidade geral e por flag com n = 1, 5 e 20: pct com o aviso abaixo de 20 e ok a partir de 20 (L4b)', () => {
+    const com = (n: number) =>
+      calcularQualidade(muitas(n, { pessoaRef: 'p1', flags: ['generico'] }), new Set())
+    const generico = (n: number) => com(n).geral.porFlag.find((f) => f.flag === 'generico')?.pct
+    expect(generico(1)).toEqual({ status: 'insuficiente', n: 1, minimo: 20, pct: 100 })
+    expect(generico(5)).toEqual({ status: 'insuficiente', n: 5, minimo: 20, pct: 100 })
+    expect(generico(20)).toEqual({ status: 'ok', n: 20, pct: 100 })
+    expect(com(5).porPessoa[0]?.porFlag.find((f) => f.flag === 'sem-comentario')?.pct).toEqual({
+      status: 'insuficiente',
+      n: 5,
+      minimo: 20,
+      pct: 0,
+    })
+    expect(
+      com(0).geral.porFlag.every((f) => f.pct.status === 'insuficiente' && !('pct' in f.pct)),
+    ).toBe(true)
   })
 
   it('por pessoa com 1 e com 19 apontamentos: insuficiente com k, n e pct (decisão 18b)', () => {
@@ -525,11 +554,11 @@ describe('matriz pessoa x categoria (um nível por vez)', () => {
     expect(p1?.celulas.map((c) => c.colunaId)).toEqual(['7', '8'])
     expect(p1?.celulas[1]).toMatchObject({ segundos: 10 * H }) // 5 apontamentos de 2 h
     expect(p1?.celulas[0]?.participacao).toEqual({ status: 'ok', n: 25, pct: 80 })
-    // p2 só tem tipo 7: a célula do tipo 8 existe, zerada, sem percentual (5 apontamentos)
+    // p2 só tem tipo 7: a célula do tipo 8 existe, zerada, com 0% de amostra pequena (5 apontamentos)
     expect(p2?.celulas[1]).toEqual({
       colunaId: '8',
       segundos: 0,
-      participacao: { status: 'insuficiente', n: 5, minimo: 20 },
+      participacao: { status: 'insuficiente', n: 5, minimo: 20, pct: 0 },
     })
   })
 
@@ -554,7 +583,12 @@ describe('capacidade com calendário e feriados', () => {
   it('jornada do calendário em segundos e utilização sem teto', () => {
     expect(horasPorDiaSegundos(CAL)).toBe(8 * H)
     expect(utilizacao(10 * H, 5 * H, 40)).toEqual({ status: 'ok', n: 40, pct: 200 })
-    expect(utilizacao(10 * H, 5 * H, 3)).toEqual({ status: 'insuficiente', n: 3, minimo: 20 })
+    expect(utilizacao(10 * H, 5 * H, 3)).toEqual({
+      status: 'insuficiente',
+      n: 3,
+      minimo: 20,
+      pct: 200,
+    })
   })
 
   it('por pessoa: dias úteis do intervalo (sem fim de semana nem feriado) x jornada', () => {
@@ -1282,8 +1316,11 @@ describe('propriedades do cálculo da aba', () => {
     fc.assert(
       fc.property(fc.array(linhaArb, { maxLength: 60 }), (ls) => {
         const r = rodar(ls)
-        const sem = (p: { status: string }, n: number) =>
-          n < 20 ? p.status === 'insuficiente' : p.status === 'ok'
+        // L4b: de 1 a 19 o pct sai com o aviso (insuficiente + pct); com 0 não há pct; com 20 ou mais, ok
+        const sem = (p: { status: string; pct?: number }, n: number) =>
+          n < 20
+            ? p.status === 'insuficiente' && (p.pct !== undefined) === n >= 1
+            : p.status === 'ok'
         for (const p of r.qualidade.porPessoa) {
           expect(p.completos.status === 'ok').toBe(p.apontamentos >= 20)
           for (const f of p.porFlag) expect(sem(f.pct, p.apontamentos)).toBe(true)

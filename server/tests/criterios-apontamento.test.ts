@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LIMIARES_ACHADO_PADRAO } from '@metricas-dspd/metricas/businessmap';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { CRITERIOS_APONTAMENTO, METRICA_ACHADOS_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, registrarCriteriosApontamento } from '../src/modulos/referencia/criterios-apontamento.js';
+import { METRICA_AMOSTRA_PEQUENA_APONTAMENTO } from '../src/modulos/referencia/criterios-amostra-pequena.js';
 import { lerCriterios, lerRotulosSubgrupo } from '../src/modulos/apontamento/repositorio.js';
 import { LIMITE_ATIPICO_SEGUNDOS } from '../src/modulos/apontamento/servico.js';
 import { criarDublePg } from './duble-pg.js';
@@ -43,10 +44,12 @@ describe('E2.21: limiares provisórios dos achados da aba Apontamento em ref_ver
       { versao_id: '5', vigente_desde: '2026-11-01', descricao: 'a', familia: 'dicionario' },
       { versao_id: '6', vigente_desde: '2026-11-02', descricao: 'b', familia: 'calendario' },
       { versao_id: '7', vigente_desde: '2026-11-03', descricao: 'c', familia: 'achados' },
+      { versao_id: '8', vigente_desde: '2026-11-23', descricao: 'd', familia: 'amostra-pequena' },
     ]);
-    expect((await lerCriterios(d.pool, S)).map((x) => x.id)).toEqual(['dicionario-5', 'calendario-6', 'achados-7']);
+    expect((await lerCriterios(d.pool, S)).map((x) => x.id)).toEqual(['dicionario-5', 'calendario-6', 'achados-7', 'amostra-pequena-8']);
     const sql = d.chamadas[0]!.texto;
     expect(sql).toContain(METRICA_DICIONARIO_APONTAMENTO);
+    expect(sql).toContain(METRICA_AMOSTRA_PEQUENA_APONTAMENTO); // L4b (T2.6): a marca da amostra pequena entra na lista da aba
     expect(sql).not.toMatch(/v\.referencia/); // `referencia` não está no GRANT do papel da aba
   });
   it('pedido 089 (B): o rótulo do subgrupo vem da linha mais recente do código, sem ler `vigente_ate` (fora do GRANT da aba)', async () => {

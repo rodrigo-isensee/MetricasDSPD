@@ -222,13 +222,21 @@ describe('contrato da aba Apontamento (plano 059, §3.9)', () => {
       expect(pessoaRefSchema.safeParse(ruim).success, ruim).toBe(false)
   })
 
-  it('percentual com piso de 20 (o3): ok exige n >= 20, insuficiente exige n < 20 e não carrega pct', () => {
+  it('percentual com piso de 20 (o3): ok exige n >= 20, insuficiente exige n < 20 e carrega pct só de 1 a 19 (amostra pequena, L4b)', () => {
     expect(pctComPisoSchema.safeParse(ok(20, 10)).success).toBe(true)
     expect(pctComPisoSchema.safeParse(ok(19, 10)).success).toBe(false)
     expect(pctComPisoSchema.safeParse(pouco(19)).success).toBe(true)
     expect(pctComPisoSchema.safeParse(pouco(0)).success).toBe(true)
     expect(pctComPisoSchema.safeParse(pouco(20)).success).toBe(false)
-    expect(pctComPisoSchema.safeParse({ ...pouco(5), pct: 50 }).success).toBe(false)
+    // L4b (ADR 0039, decisão 18b): pct opcional na variante insuficiente, de n = 1 a 19; com n = 0 é recusado (não há estatística)
+    expect(pctComPisoSchema.safeParse({ ...pouco(1), pct: 50 }).success).toBe(true)
+    expect(pctComPisoSchema.safeParse({ ...pouco(5), pct: 50 }).success).toBe(true)
+    expect(pctComPisoSchema.safeParse({ ...pouco(19), pct: 0 }).success).toBe(true)
+    expect(pctComPisoSchema.safeParse({ ...pouco(0), pct: 50 }).success).toBe(false)
+    expect(pctComPisoSchema.safeParse({ ...pouco(5), pct: -1 }).success).toBe(false)
+    expect(pctComPisoSchema.safeParse({ ...pouco(5), pct: undefined }).success).toBe(false)
+    expect(pctComPisoSchema.safeParse({ ...pouco(20), pct: 50 }).success).toBe(false)
+    expect(pctComPisoSchema.safeParse({ ...pouco(5), pct: 50, extra: 1 }).success).toBe(false)
     expect(pctComPisoSchema.safeParse(ok(25, -1)).success).toBe(false)
   })
 
