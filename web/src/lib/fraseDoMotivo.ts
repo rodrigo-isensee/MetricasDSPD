@@ -5,16 +5,23 @@ import {
   MOTIVO_FLUXOS_PROC_NAO_CARREGADOS,
   MOTIVO_FONTE_REAL_NAO_DEFINIDA,
   MOTIVO_O12_RESPONSABILIDADE_SEM_DADO_REAL,
-  MOTIVO_O22_AGUARDANDO_CARGA,
   MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL,
+  MOTIVO_O22_AGUARDANDO_CARGA,
   MOTIVO_O26_HISTORICO_RESPONSAVEIS,
   MOTIVO_O27_AGUARDANDO_CARGA,
   MOTIVO_O8_POR_TAMANHO_SEM_DADO_REAL,
   MOTIVO_S11_CONVERSAO_SEM_DADO_REAL,
+  O12_INICIO_RESPONSABILIDADE,
 } from '@metricas-dspd/contratos'
 
 /** Frase genérica: usada quando o motivo do servidor não está no mapa (nunca se repete texto técnico na tela). */
 export const FRASE_SEM_DADO_GENERICA = 'Ainda não foi definido de onde vêm os dados desta parte.'
+
+/** Data sempre em dd/mm/aaaa: aceita ISO (aaaa-mm-dd, com ou sem hora) e devolve o texto como veio se já estiver em dd/mm/aaaa. */
+export const dataEmDiaMesAno = (data: string): string => {
+  const iso = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(data)
+  return iso ? `${iso[3]}/${iso[2]}/${iso[1]}` : data
+}
 
 /**
  * Único lugar do mapa motivo -> frase em linguagem simples, sem jargão e sem número, usado em todo lugar que
@@ -36,15 +43,21 @@ const FRASE_DO_MOTIVO: ReadonlyMap<string, string> = new Map([
     'Aguardando a régua de tamanho aprovada: nenhum card tem tamanho pela régua do time.',
   ],
   [MOTIVO_O27_AGUARDANDO_CARGA, 'Aguardando a carga do campo Causa Raiz dos bugs do BusinessMap.'],
-  [MOTIVO_O22_AGUARDANDO_CARGA, 'Aguardando a carga do histórico do primeiro toque dos cards.'],
   [
     MOTIVO_O12_RESPONSABILIDADE_SEM_DADO_REAL,
-    'Aguardando o preenchimento do campo "Responsabilidade do Atraso" nos cards vencidos; a contagem começa em 16/11/2026.',
+    `Ainda não há cards vencidos com o campo "Responsabilidade do Atraso" preenchido. Esta parte começa a ser contada em ${dataEmDiaMesAno(O12_INICIO_RESPONSABILIDADE)}.`,
+  ],
+  [
+    MOTIVO_O22_AGUARDANDO_CARGA,
+    'O histórico de quando cada card foi mexido pela primeira vez ainda não foi carregado. Esta parte aparece assim que ele chegar.',
   ],
   [MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL, MOTIVO_O17_CAUSA_RAIZ_SEM_DADO_REAL],
   [MOTIVO_O26_HISTORICO_RESPONSAVEIS, MOTIVO_O26_HISTORICO_RESPONSAVEIS],
   [MOTIVO_S11_CONVERSAO_SEM_DADO_REAL, MOTIVO_S11_CONVERSAO_SEM_DADO_REAL],
 ])
+
+/** Mapa lido pelo teste que confere a cobertura de todo MOTIVO_ do contrato (K-628). */
+export const MOTIVOS_COM_FRASE: ReadonlySet<string> = new Set(FRASE_DO_MOTIVO.keys())
 
 export const fraseDoMotivo = (motivo: string): string =>
   FRASE_DO_MOTIVO.get(motivo) ?? FRASE_SEM_DADO_GENERICA
