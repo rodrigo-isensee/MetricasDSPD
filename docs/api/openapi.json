@@ -10996,6 +10996,26 @@
                             "bugs": {
                               "type": "number"
                             },
+                            "bugsSemEntrega": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "bugsForaDaJanela": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "bugsEntregaNaoConcluida": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "bugsEntregaForaDoRecorte": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
                             "taxaLimpa": {
                               "oneOf": [
                                 {
