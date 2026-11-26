@@ -3057,6 +3057,28 @@
                             "sem-referencia"
                           ]
                         },
+                        "statusMetaAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "string",
+                              "enum": [
+                                "dentro",
+                                "fora"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
+                        },
                         "notas": {
                           "type": "array",
                           "items": {
@@ -12527,6 +12549,28 @@
                                   "fora",
                                   "sem-referencia"
                                 ]
+                              },
+                              "statusMetaAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "string",
+                                    "enum": [
+                                      "dentro",
+                                      "fora"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -22528,6 +22572,28 @@
                                   "sem-referencia"
                                 ]
                               },
+                              "statusMetaAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "string",
+                                    "enum": [
+                                      "dentro",
+                                      "fora"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
+                              },
                               "estouros": {
                                 "type": "object",
                                 "properties": {
@@ -23807,6 +23873,28 @@
                                   "fora",
                                   "sem-referencia"
                                 ]
+                              },
+                              "statusMetaAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "type": "string",
+                                    "enum": [
+                                      "dentro",
+                                      "fora"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               },
                               "totais": {
                                 "type": "object",
@@ -33626,6 +33714,28 @@
                             "fora",
                             "sem-referencia"
                           ]
+                        },
+                        "statusMetaAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "string",
+                              "enum": [
+                                "dentro",
+                                "fora"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -38303,6 +38413,28 @@
                                       "fora",
                                       "sem-referencia"
                                     ]
+                                  },
+                                  "statusMetaAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "string",
+                                        "enum": [
+                                          "dentro",
+                                          "fora"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -38523,6 +38655,28 @@
                                       "fora",
                                       "sem-referencia"
                                     ]
+                                  },
+                                  "statusMetaAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "string",
+                                        "enum": [
+                                          "dentro",
+                                          "fora"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -39016,6 +39170,28 @@
                                       "fora",
                                       "sem-referencia"
                                     ]
+                                  },
+                                  "statusMetaAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "string",
+                                        "enum": [
+                                          "dentro",
+                                          "fora"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -39102,6 +39278,28 @@
                                       "fora",
                                       "sem-referencia"
                                     ]
+                                  },
+                                  "statusMetaAmostraPequena": {
+                                    "type": "object",
+                                    "properties": {
+                                      "n": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 19
+                                      },
+                                      "valor": {
+                                        "type": "string",
+                                        "enum": [
+                                          "dentro",
+                                          "fora"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "n",
+                                      "valor"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -42583,6 +42781,28 @@
                             "fora",
                             "sem-referencia"
                           ]
+                        },
+                        "statusMetaAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "string",
+                              "enum": [
+                                "dentro",
+                                "fora"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -49930,6 +50150,28 @@
                                           "type": "null"
                                         }
                                       ]
+                                    },
+                                    "statusMetaAmostraPequena": {
+                                      "type": "object",
+                                      "properties": {
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 19
+                                        },
+                                        "valor": {
+                                          "type": "string",
+                                          "enum": [
+                                            "dentro",
+                                            "fora"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "n",
+                                        "valor"
+                                      ],
+                                      "additionalProperties": false
                                     }
                                   },
                                   "required": [
@@ -51239,6 +51481,28 @@
                                             "fora",
                                             "sem-referencia"
                                           ]
+                                        },
+                                        "statusMetaAmostraPequena": {
+                                          "type": "object",
+                                          "properties": {
+                                            "n": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 19
+                                            },
+                                            "valor": {
+                                              "type": "string",
+                                              "enum": [
+                                                "dentro",
+                                                "fora"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "n",
+                                            "valor"
+                                          ],
+                                          "additionalProperties": false
                                         }
                                       },
                                       "required": [
@@ -51325,6 +51589,28 @@
                                             "fora",
                                             "sem-referencia"
                                           ]
+                                        },
+                                        "statusMetaAmostraPequena": {
+                                          "type": "object",
+                                          "properties": {
+                                            "n": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 19
+                                            },
+                                            "valor": {
+                                              "type": "string",
+                                              "enum": [
+                                                "dentro",
+                                                "fora"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "n",
+                                            "valor"
+                                          ],
+                                          "additionalProperties": false
                                         }
                                       },
                                       "required": [

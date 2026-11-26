@@ -1,7 +1,7 @@
 import type { ResultadoS1 } from '@metricas-dspd/contratos'
 import type { Prioridade } from '@metricas-dspd/contratos'
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
-import { resumoComMedia } from '../core/estatistica'
+import { resumoComMedia, statusMetaAmostraPequena } from '../core/estatistica'
 import { amostraAC } from './amostra'
 import {
   baseAmostral,
@@ -77,6 +77,7 @@ export function calcularS1(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS1 
           : p50 <= alvoHoras
             ? ('dentro' as const)
             : ('fora' as const),
+      ...statusMetaAmostraPequena(vals.length, est.valor?.p50, (v) => v <= alvoHoras),
     }
   }
   return {

@@ -30,6 +30,10 @@ const fluxo = (periodo: FiltrosFluxo['periodo']): FiltrosFluxo => ({
 })
 const sust: FiltrosSustentacao = { equipe: [], prioridade: [], periodo: { tipo: '6m' } }
 
+/** L6 (ADR 0039): repassa o veredito de amostra pequena do cartão ao indicador (só presente de 1 a 19). */
+const irmao = (v: Indicador['statusMetaAmostraPequena']) =>
+  v === undefined ? {} : { statusMetaAmostraPequena: v }
+
 function statusNivel(ind: readonly Indicador[]): NivelVG['status'] {
   if (ind.some((i) => i.status === 'fora')) return 'atencao'
   if (ind.some((i) => i.status === 'dentro')) return 'dentro'
@@ -128,6 +132,7 @@ export function calcularVisaoGeral(
       // O1 sem limite de WIP no recorte ('sem-referencia') sai sem meta, nunca vaza para o enum.
       status: o1.statusMeta === 'sem-referencia' ? 'sem-meta' : o1.statusMeta,
       amostra: null,
+      ...irmao(o1.statusMetaAmostraPequena),
     },
     {
       metrica: 'BLOQUEADOS',
@@ -254,6 +259,7 @@ export function calcularVisaoGeral(
               e2.evolucaoVinculada.status === 'insuficiente'
                 ? { n: e2.evolucaoVinculada.n, minimo: MINIMO_AMOSTRA }
                 : null,
+            ...irmao(e2.statusMetaAmostraPequena),
           },
         ]
 
@@ -323,6 +329,7 @@ export function calcularVisaoGeral(
       status:
         p1.restauracao.statusMeta === 'sem-referencia' ? 'insuficiente' : p1.restauracao.statusMeta,
       amostra: p1Taxa.status === 'insuficiente' ? { n: p1Taxa.n, minimo: MINIMO_AMOSTRA } : null,
+      ...irmao(p1.restauracao.statusMetaAmostraPequena),
     },
   ]
 

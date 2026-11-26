@@ -155,7 +155,16 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.TENDENCIA_SUST`); a fotografia ver
                         }
                       ]
                     },
-                    "statusMeta": {"type":"string","enum":["dentro","fora","sem-referencia"]}
+                    "statusMeta": {"type":"string","enum":["dentro","fora","sem-referencia"]},
+                    "statusMetaAmostraPequena": {
+                      "type": "object",
+                      "properties": {
+                        "n": {"type":"integer","minimum":1,"maximum":19},
+                        "valor": {"type":"string","enum":["dentro","fora"]}
+                      },
+                      "required": ["n","valor"],
+                      "additionalProperties": false
+                    }
                   },
                   "required": ["taxa","statusMeta"],
                   "additionalProperties": false
@@ -190,7 +199,16 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.TENDENCIA_SUST`); a fotografia ver
                         }
                       ]
                     },
-                    "statusMeta": {"type":"string","enum":["dentro","fora","sem-referencia"]}
+                    "statusMeta": {"type":"string","enum":["dentro","fora","sem-referencia"]},
+                    "statusMetaAmostraPequena": {
+                      "type": "object",
+                      "properties": {
+                        "n": {"type":"integer","minimum":1,"maximum":19},
+                        "valor": {"type":"string","enum":["dentro","fora"]}
+                      },
+                      "required": ["n","valor"],
+                      "additionalProperties": false
+                    }
                   },
                   "required": ["taxa","statusMeta"],
                   "additionalProperties": false
@@ -246,11 +264,13 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           "prioridade": "P1",
           "primeiroAtendimento": {
             "taxa": {"status":"insuficiente","k":5,"n":5,"minimo":20,"pct":100},
-            "statusMeta": "sem-referencia"
+            "statusMeta": "sem-referencia",
+            "statusMetaAmostraPequena": {"n":5,"valor":"dentro"}
           },
           "restauracao": {
             "taxa": {"status":"insuficiente","k":5,"n":5,"minimo":20,"pct":100},
-            "statusMeta": "sem-referencia"
+            "statusMeta": "sem-referencia",
+            "statusMetaAmostraPequena": {"n":5,"valor":"dentro"}
           }
         },
         {
@@ -270,11 +290,13 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           "prioridade": "P1",
           "primeiroAtendimento": {
             "taxa": {"status":"insuficiente","k":4,"n":4,"minimo":20,"pct":100},
-            "statusMeta": "sem-referencia"
+            "statusMeta": "sem-referencia",
+            "statusMetaAmostraPequena": {"n":4,"valor":"dentro"}
           },
           "restauracao": {
             "taxa": {"status":"insuficiente","k":4,"n":4,"minimo":20,"pct":100},
-            "statusMeta": "sem-referencia"
+            "statusMeta": "sem-referencia",
+            "statusMetaAmostraPequena": {"n":4,"valor":"dentro"}
           }
         },
         {

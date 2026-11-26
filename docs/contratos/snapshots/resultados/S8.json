@@ -313,6 +313,28 @@
         "fora",
         "sem-referencia"
       ]
+    },
+    "statusMetaAmostraPequena": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 19
+        },
+        "valor": {
+          "type": "string",
+          "enum": [
+            "dentro",
+            "fora"
+          ]
+        }
+      },
+      "required": [
+        "n",
+        "valor"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

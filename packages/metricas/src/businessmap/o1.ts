@@ -1,7 +1,7 @@
 import type { ResultadoO1 } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diasUteisNoIntervalo, fimDoExpediente, isoDeDia } from '../core/calendario'
-import { taxa } from '../core/estatistica'
+import { statusMetaAmostraPequena, taxa } from '../core/estatistica'
 import { slug } from '../slug'
 import {
   baseAmostral,
@@ -123,5 +123,10 @@ export function calcularO1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO1 {
           ? 'dentro'
           : 'fora'
         : 'sem-referencia',
+    ...statusMetaAmostraPequena(
+      diasDentroDoLimite.n,
+      semLimite ? null : diasDentroDoLimite.pct,
+      (v) => v >= 90,
+    ),
   }
 }

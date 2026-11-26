@@ -326,6 +326,23 @@ describe('Acelerato', () => {
     ).toBe('insuficiente')
   })
 
+  it('S2 com 19 chamados: statusMeta sem-referencia e o veredito no irmão com n (ADR 0039, L6); com 20 sem irmão', () => {
+    const de = (n: number) =>
+      criarContextoAC(
+        baseDe(n, (i) => ({
+          status_sla_r: i < 4 ? 'REALIZADO_APOS_VENCIMENTO' : 'REALIZADO_NO_PRAZO',
+        })),
+        HOJE,
+        CALENDARIO_PADRAO,
+      )
+    const r = (n: number) =>
+      calcularS2(de(n), F).prioridades.find((p) => p.prioridade === 'P3')?.restauracao
+    expect(r(19)?.statusMeta).toBe('sem-referencia')
+    expect(r(19)?.statusMetaAmostraPequena).toEqual({ n: 19, valor: 'fora' })
+    expect(r(20)?.statusMeta).toBe('fora')
+    expect(r(20)).not.toHaveProperty('statusMetaAmostraPequena')
+  })
+
   it('S7 mantém ajuste de prioridade e reclassificação de tipo em blocos separados', () => {
     const ctx = criarContextoAC(
       baseDe(22, (i) => ({

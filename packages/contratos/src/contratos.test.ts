@@ -16,6 +16,7 @@ import {
   MINIMO_AMOSTRA,
   PISO_AMOSTRA,
   amostraPequenaSchema,
+  statusMetaAmostraPequenaSchema,
   PERIODOS_PADRAO,
   TIPOS_CARD,
   TIPOS_FILTRO,
@@ -101,6 +102,14 @@ describe('amostra pequena (ADR 0039)', () => {
     expect(s.safeParse({ n: 0, valor }).success).toBe(false)
     expect(s.safeParse({ n: 20, valor }).success).toBe(false)
     expect(s.safeParse({ n: 7 }).success).toBe(false)
+  })
+
+  it('statusMetaAmostraPequenaSchema aceita n de 1 a 19 com veredito e recusa o resto (L6)', () => {
+    const s = statusMetaAmostraPequenaSchema
+    expect(s.safeParse({ n: 19, valor: 'fora' }).success).toBe(true)
+    expect(s.safeParse({ n: 1, valor: 'dentro' }).success).toBe(true)
+    expect(s.safeParse({ n: 20, valor: 'dentro' }).success).toBe(false)
+    expect(s.safeParse({ n: 5, valor: 'sem-referencia' }).success).toBe(false)
   })
 
   it('taxa insuficiente aceita pct opcional', () => {
