@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import {
+  NavigationType,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+  useSearchParams,
+} from 'react-router'
 import type { FiltrosFluxo, FiltrosSustentacao, OpcoesFiltro } from '@metricas-dspd/contratos'
 import { PERIODOS_PADRAO, TIPO_ID } from '@metricas-dspd/contratos'
 import { useOpcoesFiltro } from '@/data'
@@ -14,7 +20,12 @@ import {
   textoBusca,
 } from './codec'
 import { equipesForaDoSetor } from './cascataSetor'
-import { buscaVigente, invalidosPendentes, registrarBusca } from './buscaPendente'
+import {
+  buscaVigente,
+  informarRenderizada,
+  invalidosPendentes,
+  registrarBusca,
+} from './buscaPendente'
 import { useMemoriaAtual, useMemoriaFiltros } from './memoria'
 import {
   PAINEIS,
@@ -197,6 +208,7 @@ export function useFiltros(
   o: OpcaoHook = {},
 ): UseFiltros<FiltrosFluxo> | UseFiltros<FiltrosSustentacao> {
   const prefixo = o.prefixo ?? ''
+  const tipoNavegacao = useNavigationType()
   const {
     config,
     params,
@@ -305,6 +317,10 @@ export function useFiltros(
     return { p, invalidos: temInvalidos }
   }, [leitura, opcoes, params, ehSust, config, prefixo])
   const invalidosAgora = leitura.invalidos
+  // A URL que acabou de renderizar alcança (e descarta) a busca pendente; sem isto Voltar a faria renascer (K-565).
+  useEffect(() => {
+    informarRenderizada(location.pathname, location.search, tipoNavegacao === NavigationType.Pop)
+  }, [location.pathname, location.search, tipoNavegacao])
   useEffect(() => {
     if (!normalizada) return
     // Dois conjuntos de filtros na mesma URL (o Resumo tem o do fluxo e o da Sustentação) normalizam no mesmo

@@ -1,10 +1,11 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Dica } from '@/components/ui'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import type { Dominio, OpcoesFiltro } from '@metricas-dspd/contratos'
 import { renderizarBarra } from '@/test/helpers'
+import { informarRenderizada } from './buscaPendente'
 import { FiltroMulti } from './FiltroMulti'
 import { FiltroPeriodo } from './FiltroPeriodo'
 
@@ -93,6 +94,93 @@ describe('FiltroMulti', () => {
     rerender(el(['d']))
     await userEvent.click(screen.getByLabelText('Alfa'))
     expect(onChange).toHaveBeenLastCalledWith(['d', 'a'], true)
+  })
+
+  it('K-566: a URL atrasada mais de 3 s (máquina lenta) não desfaz a marcação; prop de fora ressincroniza', async () => {
+    const onChange = vi.fn()
+    const el = (sel: string[]) => (
+      <FiltroMulti id="x" rotulo="Equipe" opcoes={opcoes} selecionados={sel} onChange={onChange} />
+    )
+    const { rerender } = render(el([]))
+    await userEvent.click(screen.getByRole('button', { name: 'Equipe: Todas' }))
+    await userEvent.click(screen.getByLabelText('Alfa'))
+    await userEvent.click(screen.getByLabelText('Beta'))
+    // relógio de parede 10 s adiante: o prazo antigo (3 s) já teria expirado
+    const agora = Date.now()
+    const relogio = vi.spyOn(Date, 'now').mockReturnValue(agora + 10_000)
+    try {
+      rerender(el(['a']))
+      await userEvent.click(screen.getByLabelText('Gama'))
+      expect(onChange).toHaveBeenLastCalledWith(['a', 'b', 'c'], true)
+    } finally {
+      relogio.mockRestore()
+    }
+  })
+
+  it('K-566: uma prop que o filtro nunca emitiu (mudança de fora) ressincroniza mesmo com emissões pendentes', async () => {
+    const onChange = vi.fn()
+    const el = (sel: string[]) => (
+      <FiltroMulti id="x" rotulo="Equipe" opcoes={opcoes} selecionados={sel} onChange={onChange} />
+    )
+    const { rerender } = render(el([]))
+    await userEvent.click(screen.getByRole('button', { name: 'Equipe: Todas' }))
+    await userEvent.click(screen.getByLabelText('Alfa'))
+    await userEvent.click(screen.getByLabelText('Beta'))
+    rerender(el(['c']))
+    await userEvent.click(screen.getByLabelText('Alfa'))
+    expect(onChange).toHaveBeenLastCalledWith(['c', 'a'], true)
+  })
+
+  describe('K-566: o limite de chegadas atrasadas conta emissões, não seleções distintas', () => {
+    const quatro = [...opcoes, { id: 'd', nome: 'Delta' }]
+    const montar = async () => {
+      const onChange = vi.fn()
+      const el = (sel: string[]) => (
+        <FiltroMulti
+          id="x"
+          rotulo="Equipe"
+          opcoes={quatro}
+          selecionados={sel}
+          onChange={onChange}
+        />
+      )
+      const r = render(el([]))
+      await userEvent.click(screen.getByRole('button', { name: 'Equipe: Todas' }))
+      // emite a, ab, a, ab, abc: 5 emissões, só 3 seleções distintas
+      for (const n of ['Alfa', 'Beta', 'Beta', 'Beta', 'Gama'])
+        await userEvent.click(screen.getByLabelText(n))
+      return { onChange, el, rerender: r.rerender }
+    }
+
+    it('quatro chegadas atrasadas (menos que as 5 emissões) não desfazem a marcação', async () => {
+      const { onChange, el, rerender } = await montar()
+      for (const sel of [['a'], ['a', 'b'], ['a'], ['a', 'b']]) rerender(el(sel))
+      await userEvent.click(screen.getByLabelText('Delta'))
+      expect(onChange).toHaveBeenLastCalledWith(['a', 'b', 'c', 'd'], true)
+    })
+
+    it('passado o número de emissões, a prop é mudança de fora e ressincroniza', async () => {
+      const { onChange, el, rerender } = await montar()
+      for (const sel of [['a'], ['a', 'b'], ['a'], ['a', 'b'], ['a']]) rerender(el(sel))
+      rerender(el(['a', 'b']))
+      await userEvent.click(screen.getByLabelText('Delta'))
+      expect(onChange).toHaveBeenLastCalledWith(['a', 'b', 'd'], true)
+    })
+  })
+
+  it('K-565: Voltar (POP) sem a prop mudar devolve o botão e a ação seguinte à URL do Voltar', async () => {
+    const onChange = vi.fn()
+    render(
+      <FiltroMulti id="x" rotulo="Equipe" opcoes={opcoes} selecionados={[]} onChange={onChange} />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Equipe: Todas' }))
+    await userEvent.click(screen.getByLabelText('Alfa'))
+    expect(screen.getByTestId('filtro-x')).toHaveAccessibleName('Equipe: Alfa')
+    // o render da URL com Alfa nunca chegou; Voltar leva à URL sem Alfa (a prop segue vazia)
+    act(() => informarRenderizada('/operacional', '', true))
+    expect(screen.getByTestId('filtro-x')).toHaveAccessibleName('Equipe: Todas')
+    await userEvent.click(screen.getByLabelText('Beta'))
+    expect(onChange).toHaveBeenLastCalledWith(['b'], true)
   })
 
   it('o botão acompanha as caixas marcadas, mesmo antes de a URL chegar', async () => {
