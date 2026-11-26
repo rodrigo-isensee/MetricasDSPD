@@ -430,6 +430,10 @@ describe('CA-6: tabela alternativa em todo gráfico', () => {
     const primeira = RESPOSTA_FICTICIA.diario.linhas[0]!.celulas[0]!
     const dia = primeira.data.split('-').reverse().join('/')
     expect(within(tabela).getAllByRole('row').length).toBeGreaterThan(20)
+    // K-651: 10 linhas visíveis, o resto rola por dentro
+    expect(tabela).toHaveAttribute('data-linhas-visiveis', '10')
+    expect(tabela).toHaveAttribute('tabindex', '0')
+    expect(tabela).toHaveAccessibleName(/role para os lados e para baixo/)
     expect(within(tabela).getAllByText(dia).length).toBeGreaterThan(0)
     expect(within(tabela).getAllByText('Pessoa 1').length).toBeGreaterThan(0)
   })

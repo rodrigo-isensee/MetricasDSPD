@@ -228,6 +228,9 @@ function Mapa({
   )
 }
 
+/** K-651: a tabela do dia a dia mostra 10 linhas e rola o resto por dentro. */
+const LINHAS_VISIVEIS_DIARIO = 10
+
 function TabelaDoMapa({
   diario,
   linhas,
@@ -242,6 +245,7 @@ function TabelaDoMapa({
   return (
     <TabelaDados
       codigo="AP-DIARIO"
+      linhasVisiveis={LINHAS_VISIVEIS_DIARIO}
       legenda={`Horas apontadas por pessoa e dia${doRecorte(setores, equipes)}, de ${fmtData(diario.de)} a ${fmtData(diario.ate)}`}
       colunas={[
         { chave: 'p', titulo: 'Pessoa' },

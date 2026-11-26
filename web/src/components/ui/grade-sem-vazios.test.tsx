@@ -36,6 +36,49 @@ describe('K-625: tabela longa rola por dentro', () => {
   })
 })
 
+describe('K-651: tabela com número de linhas visíveis', () => {
+  it('com mais linhas que o limite: altura de 10 linhas, rolagem interna, foco, rótulo e cabeçalho fixo', () => {
+    render(
+      <TabelaDados legenda="Horas" colunas={colunas} linhas={linhas(25)} linhasVisiveis={10} />,
+    )
+    const regiao = screen.getByRole('region', {
+      name: 'Tabela de Horas, role para os lados e para baixo',
+    })
+    expect(regiao).toHaveAttribute('tabindex', '0')
+    expect(regiao).toHaveAttribute('data-linhas-visiveis', '10')
+    // o jsdom simplifica o calc: 4,25 rem + 10 * 2,25 rem = 26,75 rem, mais 10 px de borda
+    expect(regiao.style.maxHeight).toBe('calc(10px + 26.75rem)')
+    expect(regiao.className).toMatch(/overflow-y-auto/)
+    expect(regiao.className).not.toMatch(/max-h-/)
+    expect(screen.getAllByRole('row')).toHaveLength(26)
+    expect(screen.getByRole('columnheader', { name: 'Horas' }).className).toMatch(/sticky top-0/)
+  })
+
+  it('com 5 linhas visíveis: rola com 6 linhas e não rola com 5 (o limite vem da propriedade, não de 10)', () => {
+    const { unmount } = render(
+      <TabelaDados legenda="Horas" colunas={colunas} linhas={linhas(6)} linhasVisiveis={5} />,
+    )
+    const rola = screen.getByRole('region', {
+      name: 'Tabela de Horas, role para os lados e para baixo',
+    })
+    expect(rola).toHaveAttribute('data-vertical', 'true')
+    expect(rola.style.maxHeight).toBe('calc(5px + 15.5rem)')
+    unmount()
+    render(<TabelaDados legenda="Horas" colunas={colunas} linhas={linhas(5)} linhasVisiveis={5} />)
+    const quieta = screen.getByRole('region', { name: 'Tabela de Horas, role para os lados' })
+    expect(quieta).not.toHaveAttribute('data-vertical')
+  })
+
+  it('com 10 linhas ou menos: sem rolagem vertical', () => {
+    render(
+      <TabelaDados legenda="Horas" colunas={colunas} linhas={linhas(10)} linhasVisiveis={10} />,
+    )
+    const regiao = screen.getByRole('region', { name: 'Tabela de Horas, role para os lados' })
+    expect(regiao).not.toHaveAttribute('data-vertical')
+    expect(regiao.style.maxHeight).toBe('')
+  })
+})
+
 describe('K-625: cartão com tabela longa ocupa a largura toda da grade', () => {
   const montar = (n: number, largo?: boolean) =>
     render(
