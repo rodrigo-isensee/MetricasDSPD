@@ -4,14 +4,15 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent,
   type RefObject,
   type ReactNode,
 } from 'react'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
+import { assinarPop, lerEpocaPop } from './buscaPendente'
 import type { OpcaoFiltro } from '@metricas-dspd/contratos'
-import { VALIDADE_MS } from './buscaPendente'
 
 interface Props {
   /** Usado no data-testid (`filtro-equipe`). */
@@ -327,8 +328,15 @@ export function FiltroMulti(props: Props) {
   }
   // Seleções emitidas que a prop ainda não alcançou: uma prop igual a uma emissão anterior (a URL de um
   // clique antigo, que chega atrasada sob carga) não sobrescreve `atual` (IF-002/IS-003). Uma prop que
-  // nunca foi emitida é mudança de fora (chip removido, Limpar) e ressincroniza.
-  const emitida = useRef<{ chaves: Set<string>; ultima: string; em: number } | null>(null)
+  // nunca foi emitida é mudança de fora (chip removido, Limpar) e ressincroniza. A validade não depende do
+  // relógio (K-566: máquina lenta atrasa a URL além de qualquer prazo): cada emissão produz no máximo uma
+  // chegada atrasada, então `atrasadas` (props antigas já ignoradas) só vale até o número de emissões.
+  const emitida = useRef<{
+    chaves: Set<string>
+    ultima: string
+    emissoes: number
+    atrasadas: number
+  } | null>(null)
   const chaveProp = selecionados.join('\u0000')
   useEffect(() => {
     const pend = emitida.current
@@ -336,20 +344,37 @@ export function FiltroMulti(props: Props) {
       pend &&
       pend.ultima !== chaveProp &&
       pend.chaves.has(chaveProp) &&
-      Date.now() - pend.em < VALIDADE_MS
-    )
+      pend.atrasadas < pend.emissoes
+    ) {
+      pend.atrasadas += 1
       return
+    }
     // A URL (fonte da prop) alcançou a última seleção emitida (ou mudou por fora): ressincroniza.
     emitida.current = null
     fixar(chaveProp === '' ? [] : chaveProp.split('\u0000'))
   }, [chaveProp])
+  // Voltar/Avançar: a URL é outra e as marcações exibidas partem dela, mesmo que a prop não tenha mudado
+  // (o render da seleção emitida nunca chegou a acontecer, K-565 QA A1).
+  const epocaPop = useSyncExternalStore(assinarPop, lerEpocaPop)
+  const epocaVista = useRef(epocaPop)
+  useEffect(() => {
+    if (epocaVista.current === epocaPop) return
+    epocaVista.current = epocaPop
+    emitida.current = null
+    fixar(chaveProp === '' ? [] : chaveProp.split('\u0000'))
+  }, [epocaPop, chaveProp])
   const registrar = (ids: string[]) => {
     // Marcar todas vira "Todas" na URL (prop vazia): é essa a chave que a prop vai alcançar.
     const todas = opcoes.length > 0 && opcoes.every((o) => ids.includes(o.id))
     const chave = todas ? '' : ids.join('\u0000')
     const chaves = emitida.current?.chaves ?? new Set<string>()
     chaves.add(chave)
-    emitida.current = { chaves, ultima: chave, em: Date.now() }
+    emitida.current = {
+      chaves,
+      ultima: chave,
+      emissoes: (emitida.current?.emissoes ?? 0) + 1,
+      atrasadas: 0,
+    }
     // "Todas" não é uma lista marcada: as caixas voltam a vazias, como a URL vai ficar.
     fixar(todas ? [] : ids)
   }
