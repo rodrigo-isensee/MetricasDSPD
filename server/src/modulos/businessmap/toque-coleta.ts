@@ -20,6 +20,11 @@ import { codigoDoErro, ehDoCardOuDoLote, lerComentariosDoLote, lerToqueDoCard, l
 export const VERSAO_COLETOR_TOQUE = 'bm-toque/1';
 /** Teto de chamadas por execução do incremental (R6-9), para caber nos 15 minutos da coleta diária. */
 export const TETO_TOQUE_POR_EXECUCAO = 150;
+/**
+ * K-644: orçamento de requisições da carga por rodada, abaixo das 550/h do cliente (a conta tem 600/h e a coleta das 06:00 divide a hora). Ao chegar nele a rodada para limpa
+ * (`parada: 'teto'`, sucesso com pendentes) e o resto fica para a seguinte, em vez de bater no limite por hora (`limite-requisicoes`, parcial).
+ */
+export const ORCAMENTO_CARGA_PADRAO = 400;
 export const JANELA_PADRAO_MIN = 60;
 export const AMOSTRA_PADRAO = 50;
 /** O conjunto do O22: stories de demanda criadas nas últimas 12 semanas. */
@@ -28,7 +33,7 @@ const SEMANA_MS = 7 * 86_400_000;
 const ESTADOS_DA_FORMA = new Set<MotivoLeitura | null>(['lista_com_buraco', 'lista_curta', 'lista_longa', 'revisao_invalida']);
 
 export type ModoToque =
-  | { tipo: 'carga'; janelaMin?: number | undefined }
+  | { tipo: 'carga'; janelaMin?: number | undefined; orcamento?: number | undefined }
   | { tipo: 'portao'; amostra?: number | undefined }
   | { tipo: 'incremental'; teto?: number | undefined };
 
@@ -182,10 +187,11 @@ interface Execucao {
   cardsComFalha: number;
 }
 
-/** Janela (carga) ou teto de chamadas (incremental) esgotados; o portão não tem limite (são poucos cards). */
+/** Janela ou orçamento de chamadas (carga) ou teto de chamadas (incremental) esgotados; o portão não tem limite (são poucos cards). */
 function motivoDeParar(x: Execucao): 'janela' | 'teto' | null {
   if (x.modo.tipo === 'carga' && x.d.agora().getTime() - x.inicio.getTime() >= (x.modo.janelaMin ?? JANELA_PADRAO_MIN) * 60_000) return 'janela';
   if (x.modo.tipo === 'incremental' && x.chamadas() >= (x.modo.teto ?? TETO_TOQUE_POR_EXECUCAO)) return 'teto';
+  if (x.modo.tipo === 'carga' && x.chamadas() >= (x.modo.orcamento ?? ORCAMENTO_CARGA_PADRAO)) return 'teto';
   return null;
 }
 
@@ -298,7 +304,7 @@ export async function coletarToque(d: DepsToque, modo: ModoToque): Promise<Resum
   const hostHash = sha256(d.hostBase);
   const recusa = modo.tipo === 'incremental' ? null : await recusaSemReconhecimento(d.pool, S, { host_sha256: hostHash });
   const parametros = { tipo: modo.tipo, ...(recusa === null ? { host_sha256: hostHash } : {}), janela_min: modo.tipo === 'carga' ? (modo.janelaMin ?? JANELA_PADRAO_MIN) : null,
-    teto: modo.tipo === 'incremental' ? (modo.teto ?? TETO_TOQUE_POR_EXECUCAO) : null, amostra: modo.tipo === 'portao' ? (modo.amostra ?? AMOSTRA_PADRAO) : null };
+    teto: modo.tipo === 'incremental' ? (modo.teto ?? TETO_TOQUE_POR_EXECUCAO) : null, orcamento: modo.tipo === 'carga' ? (modo.orcamento ?? ORCAMENTO_CARGA_PADRAO) : null, amostra: modo.tipo === 'portao' ? (modo.amostra ?? AMOSTRA_PADRAO) : null };
   const aberta = await d.pool.query<{ coleta_id: string }>(
     `INSERT INTO ${S.bm}.ctl_coleta (tarefa, iniciado_em, status, versao_coletor, parametros) VALUES ('carga_toque', $1, 'em_andamento', $2, $3::jsonb) RETURNING coleta_id`,
     [inicio, VERSAO_COLETOR_TOQUE, JSON.stringify(parametros)]);
@@ -323,7 +329,8 @@ export async function coletarToque(d: DepsToque, modo: ModoToque): Promise<Resum
     try {
       for (let i = 0; i < fila.length;) {
         // incremental: o lote não passa do que resta do teto (a listagem e os comentários também contam como chamada)
-        const tamanho = modo.tipo === 'incremental' ? Math.min(MAX_CARDS_POR_LOTE, Math.max(1, (modo.teto ?? TETO_TOQUE_POR_EXECUCAO) - chamadas)) : MAX_CARDS_POR_LOTE;
+        const restante = modo.tipo === 'incremental' ? (modo.teto ?? TETO_TOQUE_POR_EXECUCAO) - chamadas : modo.tipo === 'carga' ? (modo.orcamento ?? ORCAMENTO_CARGA_PADRAO) - chamadas : null;
+        const tamanho = restante === null ? MAX_CARDS_POR_LOTE : Math.min(MAX_CARDS_POR_LOTE, Math.max(1, restante));
         const parar = motivoDeParar(x);
         if (parar !== null) {
           x.r.parada = parar;

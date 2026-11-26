@@ -74,8 +74,24 @@ export const exigirEsquemaSemSeedNoPool = (pool: PoolLike, S: Esquemas): Promise
 
 export type ModoColeta = { tipo: 'carga_inicial'; inicio?: string | undefined } | { tipo: 'incremental' };
 
+/** K-644: novas tentativas de uma leitura que esgotou os 429 do cliente (além da primeira) e teto da espera entre elas. */
+export const TENTATIVAS_429_PADRAO = 3;
+export const ESPERA_429_MAX_MS_PADRAO = 120_000;
+/** Sem `Retry-After` conhecido, espera a janela do limite por minuto. */
+const ESPERA_429_SEM_DICA_MS = 60_000;
+
+export type EventoRetentativa429 = { evento: 'retentativa-429'; tentativa: number; esperaMs: number } | { evento: 'retentativa-429-ok'; leituras: number };
+
 export interface DepsColeta {
   cliente: Pick<ClienteHttp, 'get'>;
+  /** K-644: quantas vezes a coleta repete uma leitura que parou em 429 (padrão 3; 0 desliga). Cada repetição espera o `Retry-After` (ou 60 s) até `espera429MaxMs`. */
+  tentativas429?: number;
+  /** K-644: teto, em ms, da espera entre repetições por 429 (padrão 120 000). */
+  espera429MaxMs?: number;
+  /** Espera injetável (testes). */
+  dormir?: (ms: number) => Promise<void>;
+  /** K-644: rastro da repetição por 429 (só número da tentativa e espera, sem caminho, sem chave): `retentativa-429` a cada espera e `retentativa-429-ok` quando a leitura deu certo depois de repetir. */
+  registrarRetentativa?: (e: EventoRetentativa429) => void;
   /** Papel `dspd_coletor`. */
   pool: PoolLike;
   S?: Esquemas;
@@ -160,8 +176,38 @@ const idDeCard = (card: unknown): string | null => {
   return typeof id === 'number' && Number.isInteger(id) && id > 0 ? String(id) : null;
 };
 
-async function registrarFalha(db: Consultavel, S: Esquemas, coletaId: number, entidade: string, idOrigem: string | null, erro: string): Promise<void> {
-  await db.query(`INSERT INTO ${S.bm}.ctl_coleta_falha (coleta_id, entidade, id_origem, erro) VALUES ($1, $2, $3, $4)`, [coletaId, entidade, idOrigem, erro]);
+async function registrarFalha(db: Consultavel, S: Esquemas, coletaId: number, entidade: string, idOrigem: string | null, erro: string, tentativas = 1): Promise<void> {
+  await db.query(`INSERT INTO ${S.bm}.ctl_coleta_falha (coleta_id, entidade, id_origem, erro, tentativas) VALUES ($1, $2, $3, $4, $5)`, [coletaId, entidade, idOrigem, erro, tentativas]);
+}
+
+/**
+ * K-644: 429 isolado não derruba a página. O cliente já espera o `Retry-After` algumas vezes; se ainda assim esgota (`indisponivel`, status 429), a coleta espera de novo
+ * (o `Retry-After` do último 429, ou 60 s, no máximo `espera429MaxMs`) e repete a MESMA leitura, até `tentativas429` vezes. Só o 429 esgotado repete: autenticação e
+ * `limite-requisicoes` (retry_after acima do teto do cliente, limite por hora) continuam parando a execução. `tentativas()` devolve quantas leituras a última chamada
+ * gastou (1 = sem repetição), para `ctl_coleta_falha.tentativas`.
+ */
+export function comRetentativa429(cliente: Pick<ClienteHttp, 'get'>, cfg: { tentativas429?: number | undefined; espera429MaxMs?: number | undefined; dormir?: ((ms: number) => Promise<void>) | undefined; registrar?: ((e: EventoRetentativa429) => void) | undefined }): { cliente: Pick<ClienteHttp, 'get'>; tentativas: () => number } {
+  const repeticoes = Math.max(0, cfg.tentativas429 ?? TENTATIVAS_429_PADRAO);
+  const teto = Math.max(0, cfg.espera429MaxMs ?? ESPERA_429_MAX_MS_PADRAO);
+  const dormir = cfg.dormir ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  let ultima = 1;
+  const get = (async (caminho: string, opcoes?: Parameters<ClienteHttp['get']>[1]) => {
+    ultima = 1;
+    for (;;) {
+      try {
+        const r = await cliente.get(caminho, opcoes);
+        if (ultima > 1) cfg.registrar?.({ evento: 'retentativa-429-ok', leituras: ultima });
+        return r;
+      } catch (e) {
+        if (!(e instanceof ErroBusinessMap) || e.tipo !== 'indisponivel' || e.status !== 429 || ultima > repeticoes) throw e;
+        ultima += 1;
+        const espera = Math.min(e.esperaSugeridaMs ?? ESPERA_429_SEM_DICA_MS, teto);
+        cfg.registrar?.({ evento: 'retentativa-429', tentativa: ultima - 1, esperaMs: espera });
+        await dormir(espera);
+      }
+    }
+  }) as ClienteHttp['get'];
+  return { cliente: { get }, tentativas: () => ultima };
 }
 
 async function registrarContagem(db: Consultavel, S: Esquemas, coletaId: number, entidade: string, c: { lidos: number; inseridos: number; jaExistentes: number; falhas: number }): Promise<void> {
@@ -263,7 +309,9 @@ async function lerStream(x: Execucao, quadro: number, estado: EstadoCard, primei
  * quadro e estado (relê a última, o dedupe cobre). Incremental: `last_modified_from` = marca d'água menos a sobreposição, nos três
  * estados. Marca d'água só em sucesso; a de uma carga retomada é a do início da primeira tentativa (nada modificado no meio se perde).
  */
-export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<ResultadoColeta> {
+export async function coletarCards(d0: DepsColeta, modo: ModoColeta): Promise<ResultadoColeta> {
+  const repetidor = comRetentativa429(d0.cliente, { tentativas429: d0.tentativas429, espera429MaxMs: d0.espera429MaxMs, dormir: d0.dormir, registrar: d0.registrarRetentativa });
+  const d: DepsColeta = { ...d0, cliente: repetidor.cliente };
   const S = d.S ?? esquemasDoAmbiente();
   await exigirEsquemaSemSeedNoPool(d.pool, S);
   const inicio = d.agora();
@@ -349,7 +397,7 @@ export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<Res
     } catch (e) {
       if (!(e instanceof ErroBusinessMap)) throw e;
       x.falhas.push(e.tipo);
-      await registrarFalha(d.pool, S, coletaId, 'tags', null, falhaGravada(e));
+      await registrarFalha(d.pool, S, coletaId, 'tags', null, falhaGravada(e), repetidor.tentativas());
       fatal = true;
     }
     for (const quadro of d.quadros) {
@@ -364,7 +412,7 @@ export async function coletarCards(d: DepsColeta, modo: ModoColeta): Promise<Res
           if (!(e instanceof ErroBusinessMap)) throw e;
           c.falhas += 1;
           x.falhas.push(e.tipo);
-          await registrarFalha(d.pool, S, coletaId, `card_${quadro}_${estado}`, null, falhaGravada(e));
+          await registrarFalha(d.pool, S, coletaId, `card_${quadro}_${estado}`, null, falhaGravada(e), repetidor.tentativas());
           fatal = !NAO_FATAIS.has(e.tipo);
         }
         streams.push(c);

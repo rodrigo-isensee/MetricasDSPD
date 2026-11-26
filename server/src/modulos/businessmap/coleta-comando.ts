@@ -2,7 +2,7 @@ import { esquemasDoAmbiente, type Esquemas } from '../../plataforma/db/esquemas.
 import { emTransacao, type PoolLike } from '../../plataforma/db/pool.js';
 import { comTravaDaFonte } from '../../plataforma/db/trava.js';
 import type { ClienteHttp } from '../../plataforma/http.js';
-import { coletarCards, ErroColetaBm, inicioDaCarga, type ModoColeta, type ResultadoColeta } from './coleta.js';
+import { coletarCards, ErroColetaBm, type DepsColeta, inicioDaCarga, type ModoColeta, type ResultadoColeta } from './coleta.js';
 import type { ResultadoApontamento } from './apontamento/coleta.js';
 import type { ResumoToque } from './toque-coleta.js';
 import type { Conferencia } from './conferencia.js';
@@ -57,6 +57,8 @@ export function analisarArgumentos(argv: readonly string[]): ArgsColeta {
 
 export interface DepsComando {
   cliente: Pick<ClienteHttp, 'get'>;
+  /** K-644: rastro da repetição por 429 da coleta de cards (repassado a `coletarCards`). */
+  registrarRetentativa?: DepsColeta['registrarRetentativa'];
   /** Papel `dspd_coletor`: cards, controle, `dim_responsavel` e a contagem da referência. */
   poolColetor: PoolLike;
   /** Papel `dspd_ref`: só a transação da carga da referência. */
@@ -123,6 +125,7 @@ export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<
     const coleta = await coletarCards({
       cliente: d.cliente, pool: d.poolColetor, ...(d.S === undefined ? {} : { S: d.S }), quadros: d.quadros, hostBase: d.hostBase, agora: d.agora,
       ...(args.reconhecerMudanca === true ? { reconhecerMudanca: true } : {}),
+      ...(d.registrarRetentativa === undefined ? {} : { registrarRetentativa: d.registrarRetentativa }),
       ...(d.paginaTamanho === undefined ? {} : { paginaTamanho: d.paginaTamanho }),
       etapaReferencia: etapaReferencia(d, agora.toISOString().slice(0, 10), args.inicio ?? inicioDaCarga(agora), args.motivo),
       ...(args.projetar === true ? { responsaveis } : {}),

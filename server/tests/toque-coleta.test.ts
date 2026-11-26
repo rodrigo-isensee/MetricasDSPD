@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { ErroColetaBm } from '../src/modulos/businessmap/coleta.js';
-import { conjuntoDaCarga, coletarToque, EXCLUIR_BUG_INTERNO_DA_CARGA, TETO_TOQUE_POR_EXECUCAO, type DepsToque, type ModoToque } from '../src/modulos/businessmap/toque-coleta.js';
+import { conjuntoDaCarga, coletarToque, ORCAMENTO_CARGA_PADRAO, EXCLUIR_BUG_INTERNO_DA_CARGA, TETO_TOQUE_POR_EXECUCAO, type DepsToque, type ModoToque } from '../src/modulos/businessmap/toque-coleta.js';
 import { analisarArgumentosToque, executarCargaToque } from '../src/modulos/businessmap/toque-comando.js';
 import { ErroBusinessMap } from '../src/plataforma/http.js';
 import { criarDublePg, type Chamada, type Resposta } from './duble-pg.js';
@@ -368,7 +368,39 @@ describe('coletarToque: portão de carga (R6-8)', () => {
   });
 });
 
+describe('coletarToque: carga com orçamento de requisições por rodada (K-644)', () => {
+  it('para limpo no orçamento: sucesso com pendentes (não parcial), sem erro de limite, e o orçamento fica nos parâmetros', async () => {
+    const cards: Record<string, CardFalso> = {};
+    for (let i = 1; i <= 6; i += 1) cards[String(i)] = { revisao: 3 };
+    const x = deps({ cards }, { fila: Object.keys(cards).map((card_id) => ({ card_id })) });
+    const r = await coletarToque(x.d, { tipo: 'carga', orcamento: 5 });
+    // listagem (1) + comentários (1) + 1 revisão por card: 5 chamadas fecham depois do 3º card
+    expect(r).toMatchObject({ modo: 'carga', estado: 'sucesso', parada: 'teto', lidos: 3, pendentes: 3, chamadas: 5, falhas: 0, errosPorCodigo: {} });
+    expect(sqls(x.chamadas, 'ctl_coleta (tarefa')[0]!.valores[2]).toContain('"orcamento":5');
+    expect(sqls(x.chamadas, "jsonb_set(parametros, '{pendentes}'").map((c) => c.valores)).toEqual([[9, 3]]);
+  });
+
+  it('orçamento esgotado antes do lote: nenhuma chamada nova; o padrão (400) não limita uma fila pequena', async () => {
+    expect(ORCAMENTO_CARGA_PADRAO).toBe(400);
+    const cards: Record<string, CardFalso> = { '1': { revisao: 1 }, '2': { revisao: 1 } };
+    const x = deps({ cards }, { fila: [{ card_id: '1' }, { card_id: '2' }] });
+    expect(await coletarToque(x.d, { tipo: 'carga', orcamento: 2 })).toMatchObject({ estado: 'sucesso', parada: 'teto', lidos: 0, pendentes: 2, chamadas: 2 });
+    const padrao = deps({ cards }, { fila: [{ card_id: '1' }, { card_id: '2' }] });
+    expect(await coletarToque(padrao.d, carga)).toMatchObject({ parada: 'fim', lidos: 2, pendentes: 0 });
+    expect(sqls(padrao.chamadas, 'ctl_coleta (tarefa')[0]!.valores[2]).toContain('"orcamento":400');
+  });
+});
+
 describe('bm:carga-toque: argumentos e trava', () => {
+  it('K-644: --orcamento sozinho ou com --janela, em qualquer ordem, de 1 a 500; repetido ou fora do limite é recusado', () => {
+    expect(analisarArgumentosToque(['--orcamento=300'])).toEqual({ tipo: 'carga', janelaMin: 60, orcamento: 300 });
+    expect(analisarArgumentosToque(['--janela=5', '--orcamento=1'])).toEqual({ tipo: 'carga', janelaMin: 5, orcamento: 1 });
+    expect(analisarArgumentosToque(['--orcamento=500', '--janela=9'])).toEqual({ tipo: 'carga', janelaMin: 9, orcamento: 500 });
+    for (const ruim of [['--orcamento=0'], ['--orcamento=501'], ['--orcamento=1', '--orcamento=2'], ['--janela=1', '--janela=2'], ['--orcamento=1', '--amostra'], ['--orcamento=1', '--janela=2', '--janela=3']]) {
+      expect(() => analisarArgumentosToque(ruim), ruim.join(' ')).toThrow(ErroColetaBm);
+    }
+  });
+
   it('sem argumento é a carga com janela de 60 minutos; --janela e --amostra com limites; o resto é recusado sem eco', () => {
     expect(analisarArgumentosToque([])).toEqual({ tipo: 'carga', janelaMin: 60 });
     expect(analisarArgumentosToque(['--janela=5'])).toEqual({ tipo: 'carga', janelaMin: 5 });

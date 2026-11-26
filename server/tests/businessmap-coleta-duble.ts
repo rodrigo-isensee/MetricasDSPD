@@ -147,7 +147,7 @@ export interface EstadoBanco {
   stg: { idOrigem: string; quadro: string; arquivado: boolean; payload: string; coleta: unknown }[];
   revisoes: { cardId: string; revisionId: string; payload: string; coleta: unknown }[];
   checkpoints: { chave: string; ultima: number; total: number }[];
-  falhas: { entidade: string; idOrigem: unknown; erro: string }[];
+  falhas: { entidade: string; idOrigem: unknown; erro: string; tentativas?: number }[]; // `tentativas` só aparece quando passou de 1 (o padrão da coluna)
   contagens: { entidade: string; lidos: number; inseridos: number; jaExistentes: number; falhas: number }[];
   usuarios: { ids: string[]; nomes: string[]; agora: unknown }[];
   marca?: { coletaId: unknown; ate: unknown };
@@ -236,7 +236,7 @@ export function bancoFalso(op: OpcoesBanco = {}) {
       return [];
     }
     if (t.startsWith('INSERT INTO dspd_bm.ctl_coleta_falha')) {
-      estado.falhas.push({ entidade: v[1] as string, idOrigem: v[2], erro: v[3] as string });
+      estado.falhas.push({ entidade: v[1] as string, idOrigem: v[2], erro: v[3] as string, ...(typeof v[4] === 'number' && v[4] > 1 ? { tentativas: v[4] } : {}) });
       return [];
     }
     if (t.startsWith('INSERT INTO dspd_bm.ctl_coleta_contagem')) {
