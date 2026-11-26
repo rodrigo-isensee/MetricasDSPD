@@ -125,6 +125,11 @@ export function NumeroChave({ estado, modelo, rotulo, id, codigo, onTentarDeNovo
             {modelo.termoUnidade && <TermoDica id={modelo.termoUnidade} />}
           </span>
         )}
+        {modelo.valor !== null && modelo.pequena && (
+          <span className="text-sm font-medium text-atencao" data-testid={`numero-${id}-pequena`}>
+            {modelo.pequena}
+          </span>
+        )}
         {modelo.valor !== null && modelo.leitura && (
           <span className="text-sm" data-testid={`numero-${id}-leitura`}>
             {emCalibracao(codigo) ? semVeredito(modelo.leitura) : modelo.leitura}

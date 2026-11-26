@@ -20,7 +20,7 @@ describe('leituraS12', () => {
 
   it('abaixo do mínimo mostra "k de n"', () => {
     const t = leituraS12(base({ status: 'insuficiente', k: 1, n: 4 }), ['Sistema A', 12])
-    expect(t).toContain('atendimento: 1 de 4.')
+    expect(t).toContain('atendimento: 1 de 4 (amostra pequena, sem percentual).')
   })
 
   it('nome longo aparece inteiro no começo da frase', () => {

@@ -59,7 +59,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'O quanto o prazo varia: a razão entre o prazo seguro (P85) e o tempo típico (P50) do tempo de ciclo.',
     comoSeCalcula:
-      'Dividimos o prazo seguro (P85) pelo tempo típico (P50) do tempo de ciclo, por prioridade (Crítica, Alta, Média e Baixa), nas últimas 12 semanas. Só com 20 itens ou mais na prioridade.',
+      'Dividimos o prazo seguro (P85) pelo tempo típico (P50) do tempo de ciclo, por prioridade (Crítica, Alta, Média e Baixa), nas últimas 12 semanas. Com menos de 20 itens na prioridade, a razão aparece com o aviso de amostra pequena e quantos itens entraram.',
     comoLer:
       'Vezes que o prazo seguro (P85) é maior que o tempo típico (P50). Perto de 1: os itens levam tempos parecidos e o prazo é fácil de prever. Acima de 2,5: o prazo varia demais para prometer com segurança.',
     meta: 'Referência de leitura, não meta de pessoa: abaixo de 2,5.',
@@ -69,7 +69,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'O tamanho das demandas, medido pelo tempo em execução, e quantos passam do prazo seguro (P85) anterior.',
     comoSeCalcula:
-      'Para cada tipo, medimos o tempo que os itens entregues levaram em trabalho (em dias úteis, o mesmo dado do O3) e mostramos o tempo típico (a mediana), o prazo seguro (P85) e a média. A divisão por tamanho declarado (P, M, G) aparece quando o item tem tamanho no quadro; sem tamanho, o item entra na faixa "Sem tamanho". Só com 20 itens ou mais.',
+      'Para cada tipo, medimos o tempo que os itens entregues levaram em trabalho (em dias úteis, o mesmo dado do O3) e mostramos o tempo típico (a mediana), o prazo seguro (P85) e a média. A divisão por tamanho declarado (P, M, G) aparece quando o item tem tamanho no quadro; sem tamanho, o item entra na faixa "Sem tamanho". Com menos de 20 itens, o tipo aparece com o aviso de amostra pequena e quantos itens entraram; a divisão por tamanho só mostra o tempo típico com 20 itens ou mais na faixa.',
     comoLer:
       'Olhe primeiro o tempo típico e o prazo seguro (P85). A média vem sempre ao lado, porque um item muito grande a puxa para cima. Se o prazo seguro é muito maior que o tempo típico, há itens bem maiores que os demais.',
     meta: 'Sem meta; leia com O3 e O4.',
@@ -128,7 +128,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Uma estimativa de quando um conjunto de itens deve ficar pronto, ou de quantos itens cabem em um prazo, com base no ritmo real de entregas por semana.',
     comoSeCalcula:
-      'Pega a quantidade de itens entregues em cada uma das últimas 12 semanas da prioridade escolhida e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas com as reais. Cada simulação termina em uma data. Tempo típico (P50): em 50 de cada 100 simulações o trabalho terminou até essa data (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100, o cenário mais cauteloso. Para quantidade o raciocínio é o mesmo: no prazo seguro (P85), em 85 de cada 100 simulações cabem pelo menos aquele número de itens no prazo. Só com 20 itens ou mais na prioridade; uma prioridade por vez.',
+      'Pega a quantidade de itens entregues em cada uma das últimas 12 semanas da prioridade escolhida e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas com as reais. Cada simulação termina em uma data. Tempo típico (P50): em 50 de cada 100 simulações o trabalho terminou até essa data (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100, o cenário mais cauteloso. Para quantidade o raciocínio é o mesmo: no prazo seguro (P85), em 85 de cada 100 simulações cabem pelo menos aquele número de itens no prazo. Com menos de 20 itens na prioridade, a previsão aparece com o aviso de amostra pequena e quantos itens entraram; uma prioridade por vez.',
     comoLer:
       'Para prometer algo a alguém use o prazo seguro (P85); o tempo típico (P50) tem só meia chance de acontecer. A previsão mostra chances, não promessas, e só vale se o escopo não crescer.',
     meta: 'Compromisso externo no prazo seguro (P85).',
@@ -141,7 +141,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     comoSeCalcula:
       'A sprint começa quando o primeiro item entra em execução e termina quando o card da própria Sprint é concluído pela primeira vez. Sprint sem as duas datas, ou com mais de 30 dias úteis, fica fora da conta e é contada à parte. Entregue do comprometido = itens prontos ÷ itens combinados. Carry-over (o que sobrou) = o que foi comprometido e não foi entregue. Entrada não planejada = filhos criados depois do início da sprint ÷ itens da sprint. Cada barra é uma sprint; sprints de times diferentes não se comparam.',
     comoLer:
-      'Entregar 100% do combinado não é o objetivo. Um número alto pode esconder uma sprint com pouco combinado; um número baixo pode ser só muita coisa nova no meio. Por isso leia a entrega junto com a entrada não planejada. Com menos de 20 sprints no recorte, nenhuma estatística é mostrada (poucas sprints enganariam).',
+      'Entregar 100% do combinado não é o objetivo. Um número alto pode esconder uma sprint com pouco combinado; um número baixo pode ser só muita coisa nova no meio. Por isso leia a entrega junto com a entrada não planejada. Com menos de 20 sprints no recorte, a taxa aparece com o aviso de amostra pequena e quantas sprints entraram (poucas sprints enganam); se ela não puder ser calculada, só o aviso aparece.',
     meta: 'Sem alvo de 100%.',
     cuidados:
       'Limite do dado: o BusinessMap não guarda a data em que o filho foi ligado à sprint. Por isso o não planejado é o filho criado depois do início da sprint; quem foi criado antes e ligado depois conta como planejado. Não compara sprints entre times nem usa pontos como meta.',
@@ -152,7 +152,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     comoSeCalcula:
       'Cada sprint dura do primeiro início de execução à primeira conclusão do próprio card Sprint, em dias úteis (a mesma janela do cartão Sprint). O cartão mostra três números. Tempo típico (P50): 50 de cada 100 sprints duraram até esse tempo. Prazo seguro (P85): 85 de cada 100 sprints duraram até esse tempo. E a média, que é a soma das durações ÷ o número de sprints. Sprint sem as duas datas, ou com mais de 30 dias úteis, fica fora da conta e é contada à parte.',
     comoLer:
-      'Leia primeiro o tempo típico (P50) e o prazo seguro (P85): se os dois estão perto, as sprints têm duração parecida; se estão distantes, há sprints bem mais longas do que o normal. A média sozinha engana, porque uma sprint muito longa a empurra para cima. Com menos de 20 sprints no recorte só se mostra a contagem.',
+      'Leia primeiro o tempo típico (P50) e o prazo seguro (P85): se os dois estão perto, as sprints têm duração parecida; se estão distantes, há sprints bem mais longas do que o normal. A média sozinha engana, porque uma sprint muito longa a empurra para cima. Com menos de 20 sprints no recorte, os valores aparecem com o aviso de amostra pequena e quantas sprints entraram; se não puderem ser calculados, só o aviso aparece.',
     meta: 'Sem meta numérica.',
     cuidados:
       'Com mais de um time no filtro (ou nenhum), as sprints dos times se somam; para ver um time, filtre por ele. Não compara times nem ordena sprints. Só BusinessMap.',
@@ -172,7 +172,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Quando o projeto deve terminar, olhando o ritmo com que as frentes (pacotes de entrega) dele foram concluídas nas últimas semanas.',
     comoSeCalcula:
-      'Pega quantas frentes foram concluídas em cada uma das últimas 12 semanas (frentes, não histórias) e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas, até acabarem as frentes que faltam. Cada simulação termina em uma data. Tempo típico (P50): em 50 de cada 100 simulações o projeto terminou até essa data (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100. Só com 20 frentes concluídas ou mais.',
+      'Pega quantas frentes foram concluídas em cada uma das últimas 12 semanas (frentes, não histórias) e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas, até acabarem as frentes que faltam. Cada simulação termina em uma data. Tempo típico (P50): em 50 de cada 100 simulações o projeto terminou até essa data (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100. Com menos de 20 frentes concluídas, a previsão aparece com o aviso de amostra pequena e quantas frentes entraram.',
     comoLer:
       'Para prometer a alguém, use o prazo seguro (P85). Sempre olhe junto o crescimento do escopo: frentes acrescentadas depois do início atrasam o fim e a previsão não as conhece. A previsão mostra chances, não promessas.',
     meta: 'Compromisso externo no prazo seguro (P85).',
@@ -216,7 +216,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'De cada 100 chamados que mereciam uma análise de causa (os de prioridade P1, os de P2 e os encerrados por contorno), quantos foram de fato avaliados. E, das avaliações, quantas viraram um Registro de Problema (o cadastro para tratar a causa de fundo). P1 e P2 são prioridades do chamado, não percentis.',
     comoSeCalcula:
-      '"Problema" é o registro que investiga a causa de fundo de incidentes repetidos. Entre os chamados que pedem análise de causa (os P1, os P2 e os encerrados por contorno), contamos quantos receberam uma avaliação registrada. P1 e P2 são prioridades do chamado, não percentis. Contorno é o chamado encerrado com o motivo "Contorno aplicado". Avaliação é o campo próprio de avaliação de Problema; nos fluxos antigos, é a passagem do chamado pela etapa "Causa Raiz". Chamados sem fluxo definido ficam de fora e são contados à parte.\n\nConversão: das avaliações, quantas terminaram com um Registro de Problema aberto. Vale a decisão registrada no chamado, não o vínculo: "Aberto" no campo de avaliação conta como Registro de Problema aberto; "Não aplicável e com justificativa" só entra no total. Vale só para os fluxos do PROC (o processo de atendimento de chamados) e, com menos de 20 avaliações, não é publicada.',
+      '"Problema" é o registro que investiga a causa de fundo de incidentes repetidos. Entre os chamados que pedem análise de causa (os P1, os P2 e os encerrados por contorno), contamos quantos receberam uma avaliação registrada. P1 e P2 são prioridades do chamado, não percentis. Contorno é o chamado encerrado com o motivo "Contorno aplicado". Avaliação é o campo próprio de avaliação de Problema; nos fluxos antigos, é a passagem do chamado pela etapa "Causa Raiz". Chamados sem fluxo definido ficam de fora e são contados à parte.\n\nConversão: das avaliações, quantas terminaram com um Registro de Problema aberto. Vale a decisão registrada no chamado, não o vínculo: "Aberto" no campo de avaliação conta como Registro de Problema aberto; "Não aplicável e com justificativa" só entra no total. Vale só para os fluxos do PROC (o processo de atendimento de chamados) e, com menos de 20 avaliações, aparece com o aviso de amostra pequena e quantas avaliações entraram.',
     comoLer:
       'Avaliação baixa deixa causas sem tratamento, e elas voltam como novos chamados. Os grupos se sobrepõem (um P1 pode ter contorno), então os percentuais dos grupos não somam 100%.',
     meta: SEM_ALVO,
@@ -294,7 +294,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   O26: {
     oQueE: 'Quantas vezes o responsável por uma demanda mudou até ela ser entregue.',
     comoSeCalcula:
-      'Contamos quantas vezes o responsável de um card mudou até ele ser entregue. Conta quando um sai e outro entra, ou quando todo o grupo é trocado; incluir mais um responsável não conta. Agrupamos os itens em faixas: 0, 1, 2, 3 e 4 ou mais trocas, e mostramos, por tipo, a parte de entregas em cada faixa e o prazo seguro (P85) do tempo de ciclo da faixa. O percentual e o P85 só aparecem com 20 entregas ou mais na faixa. Entregas sem a contagem ficam à parte.',
+      'Contamos quantas vezes o responsável de um card mudou até ele ser entregue. Conta quando um sai e outro entra, ou quando todo o grupo é trocado; incluir mais um responsável não conta. Agrupamos os itens em faixas: 0, 1, 2, 3 e 4 ou mais trocas, e mostramos, por tipo, a parte de entregas em cada faixa e o prazo seguro (P85) do tempo de ciclo da faixa. Com menos de 20 entregas na faixa, o percentual e o P85 aparecem com o aviso de amostra pequena e quantas entregas entraram. Entregas sem a contagem ficam à parte.',
     comoLer:
       'O cartão conta quantas trocas houve, nunca quais. Não existe filtro nem abertura por pessoa. Leia junto com a eficiência de fluxo (O5) e o tempo de ciclo (O3).',
     meta: 'Sem meta numérica.',
@@ -336,7 +336,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'De cada 100 pedidos de uma área, quantos precisaram voltar para esclarecimento antes de começar. Conta do pedido até o início do trabalho.',
     comoSeCalcula:
-      'Um pedido teve "ida e volta" se foi bloqueado com o motivo de ida e volta antes do início, ou se voltou da coluna de compromisso para o backlog. O percentual de cada área = pedidos com ida e volta ÷ todos os pedidos da área. As áreas aparecem em ordem de volume. Área com menos de 20 pedidos mostra só "k de n", sem percentual.',
+      'Um pedido teve "ida e volta" se foi bloqueado com o motivo de ida e volta antes do início, ou se voltou da coluna de compromisso para o backlog. O percentual de cada área = pedidos com ida e volta ÷ todos os pedidos da área. As áreas aparecem em ordem de volume. Área com menos de 20 pedidos mostra o "k de n" com o aviso de amostra pequena (o percentual, quando o servidor o manda, vem com o mesmo aviso).',
     comoLer:
       'Mostra se os pedidos chegam claros o bastante para começar de primeira, para combinar com cada área o que um pedido precisa trazer. Não é nota da área nem comparação entre áreas.',
     meta: 'Sem meta numérica.',

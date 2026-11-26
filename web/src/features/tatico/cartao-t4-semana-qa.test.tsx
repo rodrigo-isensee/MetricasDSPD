@@ -30,3 +30,24 @@ describe('T4: legenda do ponto em andamento diz "semana"', () => {
     expect(legenda).toHaveTextContent('semana em andamento (ainda pode mudar)')
   })
 })
+
+describe('T4: aba da prioridade traz a contagem de itens (L11, decisão 11a)', () => {
+  it('cada aba mostra "(n)" e a pequena leva "(amostra pequena)"', async () => {
+    renderizarCartao(<CartaoT4 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T4: (r: { classes: { classe: string; estatistica: Record<string, unknown> }[] }) => {
+          const media = r.classes.find((c) => c.classe === 'Média')
+          if (!media) throw new Error('fixture sem a prioridade Média')
+          media.estatistica = { ...media.estatistica, status: 'insuficiente', n: 7, minimo: 20 }
+        },
+      }),
+    })
+    const el = await screen.findByTestId('metrica-T4')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
+    const aba = await within(el).findByRole('tab', { name: /Média/ })
+    expect(aba).toHaveTextContent('(7)')
+    expect(aba).toHaveTextContent('(amostra pequena)')
+  })
+})

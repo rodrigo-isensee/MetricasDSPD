@@ -350,7 +350,7 @@ export function CartaoT12({ filtros }: P) {
               a: a.area,
               k: fmtInteiro(a.taxa.k),
               n: fmtInteiro(a.taxa.n),
-              p: a.taxa.status === 'ok' ? textoTaxa(a.taxa) : '— menos de 20',
+              p: textoTaxa(a.taxa),
             }))}
           />
           <Leia>

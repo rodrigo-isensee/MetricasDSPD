@@ -2,9 +2,21 @@ import clsx from 'clsx'
 import { fmtInteiro } from '@/lib/formatar'
 import { Icone } from './Icone'
 
+const UNIDADES = {
+  item: ['item', 'itens'],
+  sprint: ['sprint', 'sprints'],
+  frente: ['frente', 'frentes'],
+  avaliacao: ['avaliação', 'avaliações'],
+  chamado: ['chamado', 'chamados'],
+} as const
+
+export type UnidadeSelo = keyof typeof UNIDADES
+
 interface Props {
-  /** Quantos itens entraram (vem do servidor). */
+  /** Quantos entraram (vem do servidor). */
   n: number
+  /** O que se conta: o padrão é "item"; sprints, frentes, avaliações e chamados dizem a sua. */
+  unidade?: UnidadeSelo
   className?: string
 }
 
@@ -13,7 +25,8 @@ interface Props {
  * Não diz "mínimo de 20 itens". Quem decide se a amostra é pequena é o servidor; este componente só mostra o
  * aviso quando o chamador o renderiza.
  */
-export function SeloAmostraPequena({ n, className }: Props) {
+export function SeloAmostraPequena({ n, unidade = 'item', className }: Props) {
+  const [singular, plural] = UNIDADES[unidade]
   return (
     <p
       className={clsx(
@@ -24,7 +37,7 @@ export function SeloAmostraPequena({ n, className }: Props) {
     >
       <Icone nome="alerta" className="size-3.5" />
       <span>
-        Amostra pequena: {fmtInteiro(n)} {n === 1 ? 'item' : 'itens'}. Use com cuidado.
+        Amostra pequena: {fmtInteiro(n)} {n === 1 ? singular : plural}. Use com cuidado.
       </span>
     </p>
   )

@@ -28,6 +28,8 @@ function fixar(lista: (r: Dto) => Linha[], ns: number[]) {
       else {
         x.estatistica.status = 'insuficiente'
         x.estatistica.minimo = 20
+        // sem valor do servidor: o caso "não calculado" (com valor é o caso da L11, em l11-valor-abaixo-de-20.test.tsx)
+        delete x.estatistica.valor
       }
       x.estatistica.n = n
       x.estatistica.janela = JAN
@@ -63,7 +65,7 @@ describe('K-605 L4 (QA): O5, O6 e O8 com 0, 1 a 19 e 20 ou mais itens', () => {
     const c = await abrir('O5', <CartaoO5 filtros={FILTROS_FLUXO} />, f)
     expect(tabelas(c)).toHaveLength(0)
     expect(c.textContent).not.toMatch(/o item típico passa/)
-    expect(c.textContent).toMatch(/Nenhum tipo tem 20 itens/)
+    expect(c.textContent).toMatch(/ainda não têm valor calculado|sem valor calculado/)
   })
 
   it('O5 com 20 itens publica; 19 do outro tipo fica fora da tabela e entra na lista de insuficientes', async () => {
@@ -103,7 +105,7 @@ describe('K-605 L4 (QA): O5, O6 e O8 com 0, 1 a 19 e 20 ou mais itens', () => {
       const f = new FonteAjustada({ O6: fixar((r) => r.classes, [n, n]) })
       const c = await abrir('O6', <CartaoO6 filtros={FILTROS_FLUXO} />, f)
       expect(c.textContent).not.toMatch(/o prazo seguro é [\d,]+ vezes o tempo típico/)
-      expect(c.textContent).toMatch(/Nenhuma prioridade tem 20 itens|sem prioridade/)
+      expect(c.textContent).toMatch(/Nenhuma prioridade tem valor calculado|sem prioridade/)
       document.body.innerHTML = ''
     }
     const f = new FonteAjustada({ O6: fixar((r) => r.classes, [20]) })

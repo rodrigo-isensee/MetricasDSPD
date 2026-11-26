@@ -31,7 +31,7 @@ describe('T1 e T2: nenhuma prioridade com amostra suficiente', () => {
     })
     const el = await pronto('T1')
     expect(within(el).getByTestId('leitura-T1')).toHaveTextContent(
-      'Nenhuma prioridade tem amostra suficiente para publicar o lead time.',
+      'Nenhuma prioridade tem valor calculado para o lead time: poucos itens.',
     )
   })
 

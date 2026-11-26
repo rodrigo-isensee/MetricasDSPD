@@ -69,7 +69,7 @@ export function CartaoMotivos({
     >
       <div className="flex flex-col gap-3">
         {extra}
-        {total < 20 && <SeloAmostraPequena n={total} />}
+        {total < 20 && <SeloAmostraPequena n={total} unidade="chamado" />}
         {visao === 'distribuicao' ? (
           <>
             <Barras

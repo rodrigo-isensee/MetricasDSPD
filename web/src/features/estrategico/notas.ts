@@ -6,12 +6,12 @@ export const NOTAS_ESTRATEGICO = {
     oQueE:
       'Quanto tempo um projeto leva desde a aprovação na comissão (quando o card do projeto nasce) até a entrega, e quanto desse tempo é espera antes de começar.',
     comoSeCalcula:
-      'Cada projeto concluído tem dois trechos. Antes do início: da aprovação até o trabalho começar. Execução: do começo até a entrega. Tudo em dias úteis. O cartão mostra o tempo típico (P50, a mediana: 50 de cada 100 projetos levaram até esse tempo) e o prazo seguro (P85: 85 de cada 100 projetos levaram até esse tempo). Entram os projetos concluídos nas últimas 12 semanas, todos os tipos juntos (Iniciativa e Melhoria), porque ainda não há projetos concluídos suficientes para separar. Com menos de 20 projetos concluídos nessa janela, o tempo típico (P50) e o prazo seguro (P85) não aparecem (poucos projetos enganariam). A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
+      'Cada projeto concluído tem dois trechos. Antes do início: da aprovação até o trabalho começar. Execução: do começo até a entrega. Tudo em dias úteis. O cartão mostra o tempo típico (P50, a mediana: 50 de cada 100 projetos levaram até esse tempo) e o prazo seguro (P85: 85 de cada 100 projetos levaram até esse tempo). Entram os projetos concluídos nas últimas 12 semanas, todos os tipos juntos (Iniciativa e Melhoria), porque ainda não há projetos concluídos suficientes para separar. Com menos de 20 projetos concluídos nessa janela, o cartão mostra cada projeto como ponto e quantos projetos entraram, e ainda não calcula o tempo típico (P50) nem o prazo seguro (P85) (poucos projetos enganariam). A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
     comoLer:
       'Veja a barra dividida: se mais da metade do tempo é "Antes do início", a demora está em decidir e priorizar, não em construir. A variação do tempo típico (P50) compara com a janela anterior: negativa significa projetos mais rápidos. O número reúne todos os tipos de projeto, então não diz nada sobre Iniciativa ou Melhoria em separado.',
     meta: '−25% do tempo típico (P50) ao ano.',
     cuidados:
-      'Poucos projetos por ano tornam a amostra pequena: abaixo de 20 não publicamos o tempo típico (P50) nem o prazo seguro (P85). O tempo do TAP anterior à aprovação está fora do escopo.',
+      'Poucos projetos por ano tornam a amostra pequena: abaixo de 20 o cartão mostra só os pontos e quantos projetos entraram, sem o tempo típico (P50) nem o prazo seguro (P85). O tempo do TAP anterior à aprovação está fora do escopo.',
   },
   E2: {
     oQueE:

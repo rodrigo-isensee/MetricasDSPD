@@ -48,15 +48,20 @@ export interface NumeroModelo {
   /** Alvo, em texto (nunca só cor). */
   meta?: string
   status?: 'dentro' | 'fora'
-  /** "Poucos itens entregues (14) para uma conta confiável: o mínimo é 20." */
+  /** "Poucos itens entregues (14): o prazo ainda não foi calculado." (sem valor do servidor) */
   insuficiente?: string
+  /** Amostra pequena COM valor do servidor (decisão 11a): o número aparece, e este aviso com o n fica junto dele. */
+  pequena?: string
   /** Parte sem dado real (099, O12): "Sem dado real" e o motivo no lugar do número, nunca 0. */
   semDadoReal?: string
   visao: 'diaria' | 'semanal' | 'sustentacao'
 }
 
 const poucos = (n: number) =>
-  `Poucos itens (${fmtInteiro(n)}) para uma conta confiável; o mínimo é ${MINIMO_AMOSTRA}.`
+  `Amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}, sem valor calculado.`
+
+const avisoPequena = (n: number) =>
+  `Amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}. Use com cuidado.`
 
 type ClasseO3 = ResultadoDe<'O3'>['classes'][number]
 
@@ -150,7 +155,7 @@ export function numeroP85(o3: ResultadoDe<'O3'>): NumeroModelo {
       ...base,
       valor: null,
       base: `${calculado('0 itens entregues')} nas últimas ${J}.`,
-      insuficiente: `Poucos itens entregues (0) para uma conta confiável: o mínimo é ${MINIMO_AMOSTRA}. Por isso não mostramos o prazo.`,
+      insuficiente: 'Amostra pequena: 0 itens entregues, sem prazo calculado.',
     }
   const e = c.estatistica
   const empate = tiposEmpatados(o3)
@@ -159,19 +164,21 @@ export function numeroP85(o3: ResultadoDe<'O3'>): NumeroModelo {
       ? ` ${empate.join(' e ')} ${empate.length === 1 ? 'tem' : 'têm'} a mesma quantidade.`
       : ''
   }`
-  if (e.status === 'ok')
+  const v = e.valor
+  if (v)
     return {
       ...base,
-      valor: fmtNumero(e.valor.p85, 0),
-      leitura: `85 de cada 100 itens do tipo ${c.tipo} foram entregues em até ${fmtNumero(e.valor.p85, 0)} dias úteis, contando do início do trabalho à entrega. Quanto menor, melhor.`,
-      secundario: `Tempo típico: 50 de cada 100 itens saíram em até ${fmtNumero(e.valor.p50, 0)} dias úteis`,
+      ...(e.status === 'ok' ? {} : { pequena: avisoPequena(e.n) }),
+      valor: fmtNumero(v.p85, 0),
+      leitura: `85 de cada 100 itens do tipo ${c.tipo} foram entregues em até ${fmtNumero(v.p85, 0)} dias úteis, contando do início do trabalho à entrega. Quanto menor, melhor.`,
+      secundario: `Tempo típico: 50 de cada 100 itens saíram em até ${fmtNumero(v.p50, 0)} dias úteis`,
       base: frase,
     }
   return {
     ...base,
     valor: null,
     base: frase,
-    insuficiente: `Poucos itens entregues (${fmtInteiro(e.n)}) para uma conta confiável: o mínimo é ${MINIMO_AMOSTRA}. Por isso não mostramos o prazo.`,
+    insuficiente: `Amostra pequena: ${fmtInteiro(e.n)} ${e.n === 1 ? 'item entregue' : 'itens entregues'}, sem prazo calculado.`,
   }
 }
 
@@ -316,7 +323,9 @@ export function numeroS1(s1: ResultadoDe<'S1'>): NumeroModelo {
 const textoUrgentes = (t: Taxa): string =>
   t.status === 'ok'
     ? `${TEXTO_RESUMO.urgentes}: ${fmtPct(t.pct, 0)} (${fmtInteiro(t.k)} de ${fmtInteiro(t.n)})`
-    : `${TEXTO_RESUMO.urgentes}: ${fmtInteiro(t.k)} de ${fmtInteiro(t.n)} (o percentual só aparece com ${MINIMO_AMOSTRA} chamados ou mais)`
+    : t.pct !== undefined
+      ? `${TEXTO_RESUMO.urgentes}: ${fmtPct(t.pct, 0)} (${fmtInteiro(t.k)} de ${fmtInteiro(t.n)} ${t.n === 1 ? 'chamado' : 'chamados'}, amostra pequena)`
+      : `${TEXTO_RESUMO.urgentes}: ${fmtInteiro(t.k)} de ${fmtInteiro(t.n)} (amostra pequena: o percentual ainda não foi calculado)`
 
 export function numeroS3(s3: ResultadoDe<'S3'>): NumeroModelo {
   return {
@@ -407,12 +416,13 @@ export function serieP85(
     const c = m.p85PorTipo.find((x) => x.tipo === tipo)
     if (!c) return semValor(m.mes, 0)
     const e = c.estatistica
-    if (e.status === 'ok')
+    const v = e.valor
+    if (v)
       return {
         mes: m.mes,
-        valor: e.valor.p85,
+        valor: v.p85,
         n: e.n,
-        texto: `${fmtNumero(e.valor.p85, 0)} dias úteis`,
+        texto: `${fmtNumero(v.p85, 0)} dias úteis${e.status === 'ok' ? '' : ` (amostra pequena: ${fmtInteiro(e.n)} ${e.n === 1 ? 'item' : 'itens'})`}`,
       }
     return semValor(m.mes, e.n)
   })

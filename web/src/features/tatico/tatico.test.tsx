@@ -44,7 +44,7 @@ describe('T1 lead time por prioridade', () => {
     renderizarApp('/tatico', new FonteFixa({ T1: dto }))
     const el = await cartao('T1')
     expect(await within(el).findByTestId('leitura-T1')).toHaveTextContent(
-      'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem amostra suficiente',
+      'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem valor calculado',
     )
   })
 
@@ -53,7 +53,7 @@ describe('T1 lead time por prioridade', () => {
     renderizarApp('/tatico', new FonteFixa({ T1: dto }))
     const el = await cartao('T1')
     expect(await within(el).findByTestId('amostra-insuficiente-T1-critica')).toHaveTextContent(
-      'Amostra pequena: 1 item, sem barra.',
+      'Amostra pequena: 1 item, sem valor calculado.',
     )
   })
 
@@ -61,7 +61,7 @@ describe('T1 lead time por prioridade', () => {
     renderizarApp('/tatico', new FonteFixa({ T1: t1 }))
     const el = await cartao('T1')
     expect(await within(el).findByTestId('amostra-insuficiente-T1-critica')).toHaveTextContent(
-      'Amostra pequena: 12 itens, sem barra.',
+      'Amostra pequena: 12 itens, sem valor calculado.',
     )
     expect(within(el).getByTestId('amostra-insuficiente-T1-baixa')).toBeInTheDocument()
     expect(within(el).getByTestId('leitura-T1')).toHaveTextContent(

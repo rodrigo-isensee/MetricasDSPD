@@ -292,8 +292,7 @@ const textoAvaliacoes = (n: number) => `${fmtInteiro(n)} ${n === 1 ? 'avaliaçã
 export function CartaoS11({ filtros }: P) {
   const q = useMetrica('S11', filtros)
   const d = q.dados
-  const celula = (t: Parameters<typeof textoTaxa>[0]) =>
-    t.status === 'ok' ? textoTaxa(t) : `${fmtInteiro(t.k)} de ${fmtInteiro(t.n)}`
+  const celula = (t: Parameters<typeof textoTaxa>[0]) => textoTaxa(t)
   return (
     <CartaoComplementar
       id="S11"
@@ -338,14 +337,16 @@ export function CartaoS11({ filtros }: P) {
               <div className="flex flex-col gap-1" data-testid="s11-conversao">
                 <p className="text-sm font-medium">
                   Avaliações que viraram Registro de Problema:{' '}
-                  {conversao.status === 'ok'
+                  {conversao.status === 'ok' || conversao.pct !== undefined
                     ? textoTaxa(conversao)
-                    : `Amostra insuficiente (${textoAvaliacoes(conversao.n)})`}
+                    : `Amostra pequena (${textoAvaliacoes(conversao.n)}), sem percentual`}
                 </p>
                 <Leia>
                   {conversao.status === 'ok'
                     ? `Mostra quantas avaliações de Problema terminaram em Registro de Problema aberto, pela decisão registrada no chamado. "Não aplicável" entra no total, mas não conta como aberto. Base: ${textoAvaliacoes(conversao.n)}.`
-                    : `A conversão ainda não é mostrada: há ${textoAvaliacoes(conversao.n)} registradas e são precisas pelo menos 20. Isto não significa zero.`}
+                    : conversao.pct !== undefined
+                      ? `Amostra pequena: ${textoAvaliacoes(conversao.n)} registradas; use o percentual com cuidado, ele muda muito com poucas avaliações. Base: ${textoAvaliacoes(conversao.n)}.`
+                      : `A conversão ainda não tem percentual: há ${textoAvaliacoes(conversao.n)} registradas, amostra pequena. Isto não significa zero.`}
                   {fora > 0 &&
                     ` ${textoAvaliacoes(fora)} ${fora === 1 ? 'ficou fora da conversão: esse chamado não tem' : 'ficaram fora da conversão: esses chamados não têm'} decisão registrada no campo.`}
                 </Leia>

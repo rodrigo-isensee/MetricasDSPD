@@ -122,7 +122,7 @@ describe.each([
   it('19 itens têm o selo; 20 itens não têm (fronteira)', async () => {
     montar(3, 19)
     const el = await pronto(codigo)
-    expect(within(el).getByTestId('selo-amostra-pequena')).toHaveTextContent('19 itens')
+    expect(within(el).getByTestId('selo-amostra-pequena')).toHaveTextContent('19 chamados')
   })
   it('com 20 itens não há selo', async () => {
     montar(3, 20)

@@ -451,7 +451,7 @@ describe('SeletorLocal', () => {
     render(<Caso />)
     const aba = (n: string) => screen.getByRole('tab', { name: new RegExp(n) })
     expect(aba('Alfa')).toHaveTextContent('(3)')
-    expect(aba('Beta')).toHaveTextContent('(amostra insuficiente)')
+    expect(aba('Beta')).toHaveTextContent('(amostra pequena)')
     aba('Alfa').focus()
     await userEvent.keyboard('{ArrowRight}')
     expect(aba('Beta')).toHaveFocus()

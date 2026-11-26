@@ -70,13 +70,22 @@ export function termoIndicador(i: Indicador): string | undefined {
   return i.status !== 'insuficiente' && i.codigo === 'O2' ? 'acima-p95' : undefined
 }
 
-/** Frase de um indicador do cartão de nível. Nunca um número quando a amostra é insuficiente (B3). */
+/**
+ * Frase de um indicador do cartão de nível. Decisão 11a: com amostra pequena e valor do servidor, o número aparece junto
+ * de "amostra pequena" e do n; sem valor, só o aviso e o n.
+ */
 export function textoIndicador(i: Indicador): string {
-  if (i.status === 'insuficiente') {
+  if (i.status !== 'insuficiente') return fraseIndicador(i)
+  const n = i.amostra?.n ?? i.base.n
+  const aviso = `amostra pequena: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`
+  if (i.valor === null)
     return i.amostra
       ? `Amostra pequena: ${fmtInteiro(i.amostra.n)} ${i.amostra.n === 1 ? 'item' : 'itens'}`
       : 'Amostra pequena'
-  }
+  return `${fraseIndicador(i)} · ${aviso}`
+}
+
+function fraseIndicador(i: Indicador): string {
   const v = i.valor ?? 0
   switch (i.codigo) {
     case 'O2':

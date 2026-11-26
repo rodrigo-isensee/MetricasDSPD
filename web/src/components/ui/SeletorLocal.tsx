@@ -6,7 +6,7 @@ export interface ItemSeletor {
   rotulo: string
   /** Contagem exibida na aba (ex.: itens abertos do tipo). */
   contagem?: number
-  /** Marca "(amostra insuficiente)" na aba. */
+  /** Marca "(amostra pequena)" na aba; o `n` é a `contagem`, sempre junto (ADR 0039). */
   insuficiente?: boolean
 }
 
@@ -82,7 +82,7 @@ export function SeletorLocal({ codigo, rotulo, valor, onChange, itens, anuncio, 
                 <span className="ml-1 text-xs tabular-nums">({it.contagem})</span>
               )}
               {it.insuficiente && (
-                <span className="ml-1 text-xs text-atencao">(amostra insuficiente)</span>
+                <span className="ml-1 text-xs text-atencao">(amostra pequena)</span>
               )}
             </button>
           )

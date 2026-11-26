@@ -66,9 +66,7 @@ describe('T15: tamanho das sprints', () => {
       x.estatistica = { status: 'insuficiente', n: 7, minimo: 20, janela: JANELA }
       x.foraDaConta = { semDatas: 0, acimaDoTeto: 0, tetoDiasUteis: 30 }
     })
-    expect(el).toHaveTextContent(
-      'Só 7 sprints no recorte: abaixo de 20 não se publica estatística.',
-    )
+    expect(el).toHaveTextContent('Só 7 sprints no recorte: amostra pequena, sem valor calculado.')
     expect(within(el).queryByText(/Média/)).toBeNull()
     // A3: sem média, a frase "Leia sobre a média" não aparece (sem depender de maiúscula).
     expect(within(el).queryByText(/a média só vale/i)).toBeNull()

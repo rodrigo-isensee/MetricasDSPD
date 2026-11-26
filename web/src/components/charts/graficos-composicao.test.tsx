@@ -451,7 +451,7 @@ describe('SerieLinhas', () => {
     expect(screen.getByRole('columnheader', { name: 'WIP (itens)' })).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'P50 (dias)' })).toBeInTheDocument()
     expect(screen.getByRole('row', { name: /m08 \(em andamento\)/ })).toBeInTheDocument()
-    expect(screen.getAllByText('— amostra insuficiente')).toHaveLength(1)
+    expect(screen.getAllByText('— amostra pequena')).toHaveLength(1)
   })
 
   it('série da direita sem unidade própria usa a unidade principal', () => {

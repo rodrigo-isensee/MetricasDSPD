@@ -58,7 +58,7 @@ describe('T8 com dado real: sprints fora da conta e mínimo de sprints', () => {
     expect(el).not.toHaveTextContent(/fora desta conta/)
   })
 
-  it('abaixo de 20 sprints no recorte diz que não publica estatística e não mostra "k de n" de itens', async () => {
+  it('abaixo de 20 sprints sem valor do servidor diz que a taxa não foi calculada e não mostra "k de n" de itens', async () => {
     const el = await cartao((x) => {
       x.sprintsNoRecorte = 7
       x.sprints = []
@@ -68,7 +68,7 @@ describe('T8 com dado real: sprints fora da conta e mínimo de sprints', () => {
       }
     })
     expect(el).toHaveTextContent(
-      'Só 7 sprints no recorte: abaixo de 20 não se publica estatística; amplie o período para ver a taxa.',
+      'Só 7 sprints no recorte: amostra pequena, sem taxa calculada; amplie o período para ver a taxa.',
     )
     expect(el).not.toHaveTextContent(/0 de 7 do comprometido/)
   })
@@ -83,7 +83,7 @@ describe('T8 com dado real: sprints fora da conta e mínimo de sprints', () => {
       }
     })
     expect(el).toHaveTextContent(
-      'Só 1 sprint no recorte: abaixo de 20 não se publica estatística; amplie o período para ver a taxa.',
+      'Só 1 sprint no recorte: amostra pequena, sem taxa calculada; amplie o período para ver a taxa.',
     )
   })
 

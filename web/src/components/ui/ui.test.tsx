@@ -161,7 +161,7 @@ describe('CartaoMetrica', () => {
     ]) {
       expect(within(nota).getByRole('heading', { name: t })).toBeInTheDocument()
     }
-    expect(within(nota).getByText(/Amostra pequena: com poucos itens/)).toBeInTheDocument()
+    expect(within(nota).getByText(/Amostra pequena: se o valor existe/)).toBeInTheDocument()
     await userEvent.keyboard(' ')
     expect(botao).toHaveAttribute('aria-expanded', 'false')
   })
@@ -246,7 +246,7 @@ describe('StatusMeta, TabelaDados e SeletorLocal', () => {
     expect(screen.getByText('itens por semana', { selector: 'caption' })).toBeInTheDocument()
   })
 
-  it('seletor local: setas movem e selecionam, mostra contagem e "(amostra insuficiente)"', async () => {
+  it('seletor local: setas movem e selecionam, mostra contagem e "(amostra pequena)"', async () => {
     function Exemplo() {
       const [v, setV] = useState('a')
       return (
@@ -265,9 +265,7 @@ describe('StatusMeta, TabelaDados e SeletorLocal', () => {
       )
     }
     render(<Exemplo />)
-    expect(
-      screen.getByRole('tab', { name: /Dívida técnica.*amostra insuficiente/ }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: /Dívida técnica.*amostra pequena/ })).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: /Melhoria.*\(49\)/ })).toHaveAttribute(
       'aria-selected',
       'true',

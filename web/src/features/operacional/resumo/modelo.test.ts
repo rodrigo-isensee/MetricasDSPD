@@ -70,10 +70,52 @@ describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
   it('abaixo de 20 itens não publica', () => {
     const n = numeroP85(o3(classe('Dívida técnica', 14, 'insuficiente')))
     expect(n.valor).toBeNull()
-    expect(n.insuficiente).toBe(
-      'Poucos itens entregues (14) para uma conta confiável: o mínimo é 20. Por isso não mostramos o prazo.',
-    )
+    expect(n.insuficiente).toBe('Amostra pequena: 14 itens entregues, sem prazo calculado.')
     expect(n.secundario).toBeUndefined()
+  })
+  it('L11 (11a): de 1 a 19 itens com valor do servidor, mostra o número com o aviso de amostra pequena e o n', () => {
+    const c = {
+      tipo: 'Dívida técnica',
+      n: 14,
+      estatistica: {
+        status: 'insuficiente',
+        n: 14,
+        minimo: 20,
+        valor: { p50: 3.2, p85: 8, p95: 12 },
+        janela: J,
+      },
+    }
+    const n = numeroP85(o3(c as never))
+    expect(n.valor).toBe('8')
+    expect(n.pequena).toBe('Amostra pequena: 14 itens. Use com cuidado.')
+    expect(n.insuficiente).toBeUndefined()
+    expect(n.secundario).toContain('3 dias úteis')
+  })
+  it('L11 (11a): na série mensal, o ponto pequeno com valor leva o n no texto', () => {
+    const p = serieP85(
+      {
+        meses: [
+          {
+            mes: '2026-09',
+            p85PorTipo: [
+              {
+                tipo: 'Bug',
+                estatistica: {
+                  status: 'insuficiente',
+                  n: 1,
+                  minimo: 20,
+                  valor: { p50: 2, p85: 5, p95: 6 },
+                  janela: J,
+                },
+              },
+            ],
+          },
+        ],
+      } as never,
+      'Bug',
+    )
+    expect(p[0]).toMatchObject({ valor: 5, n: 1 })
+    expect(p[0]?.texto).toBe('5 dias úteis (amostra pequena: 1 item)')
   })
   it('sem nenhuma classe', () => {
     const n = numeroP85(o3())
@@ -82,7 +124,7 @@ describe('número P85 (P1: tipo predominante, nunca entre tipos)', () => {
       rotulo: 'Prazo seguro de entrega',
       base: 'Calculado com 0 itens entregues nas últimas 12 semanas.',
     })
-    expect(n.insuficiente).toContain('(0)')
+    expect(n.insuficiente).toContain('0 itens')
   })
 })
 
@@ -269,7 +311,7 @@ describe('demais números', () => {
     } as never)
     expect(poucos).toMatchObject({ valor: '1', unidade: 'chamado aberto' })
     expect(poucos.secundario).toBe(
-      'Urgentes, P1 (Crítico) e P2 (Alto): 1 de 1 (o percentual só aparece com 20 chamados ou mais)',
+      'Urgentes, P1 (Crítico) e P2 (Alto): 1 de 1 (amostra pequena: o percentual ainda não foi calculado)',
     )
   })
 })
@@ -281,7 +323,8 @@ describe('séries mensais', () => {
     janelaPercentis: J,
     ...extra,
   })
-  const poucos = (n: number) => `Poucos itens (${n}) para uma conta confiável; o mínimo é 20.`
+  const poucos = (n: number) =>
+    `Amostra pequena: ${n} ${n === 1 ? 'item' : 'itens'}, sem valor calculado.`
   it('P85 do tipo escolhido; mês sem o tipo ou insuficiente fica sem valor', () => {
     const t = {
       meses: [
@@ -468,5 +511,69 @@ describe('frase de leitura e utilidades', () => {
     expect(
       marcacoesUnicas({ serie: [m], janela: [m, { ...m, id: 'b' }] }).map((x) => x.id),
     ).toEqual(['a', 'b'])
+  })
+})
+
+describe('L11 (11a): singular e plural da amostra pequena', () => {
+  const pequena = (n: number, valor?: object) => ({
+    tipo: 'Bug',
+    n,
+    estatistica: { status: 'insuficiente', n, minimo: 20, janela: J, ...(valor ? { valor } : {}) },
+  })
+  const V = { p50: 2, p85: 5, p95: 6 }
+  it('P85 com 1 item e valor: o aviso diz "1 item"; com 2, "2 itens"', () => {
+    expect(numeroP85(o3(pequena(1, V) as never)).pequena).toBe(
+      'Amostra pequena: 1 item. Use com cuidado.',
+    )
+    expect(numeroP85(o3(pequena(2, V) as never)).pequena).toBe(
+      'Amostra pequena: 2 itens. Use com cuidado.',
+    )
+  })
+  it('P85 com 1 item e sem valor: "1 item entregue"; com 3, "3 itens entregues"', () => {
+    expect(numeroP85(o3(pequena(1) as never)).insuficiente).toBe(
+      'Amostra pequena: 1 item entregue, sem prazo calculado.',
+    )
+    expect(numeroP85(o3(pequena(3) as never)).insuficiente).toBe(
+      'Amostra pequena: 3 itens entregues, sem prazo calculado.',
+    )
+  })
+  it('S3: urgentes com percentual e poucos chamados dizem "chamado" (1) e "chamados" (5)', () => {
+    const s3 = (n: number) =>
+      ({
+        base: { n, unidade: 'chamados abertos' },
+        janela: { total: n, p1p2: { status: 'insuficiente', k: 1, n, minimo: 20, pct: 20 } },
+      }) as never
+    expect(numeroS3(s3(1)).secundario).toBe(
+      'Urgentes, P1 (Crítico) e P2 (Alto): 20% (1 de 1 chamado, amostra pequena)',
+    )
+    expect(numeroS3(s3(5)).secundario).toBe(
+      'Urgentes, P1 (Crítico) e P2 (Alto): 20% (1 de 5 chamados, amostra pequena)',
+    )
+  })
+  it('série P85: mês sem valor com 1 item diz "1 item"; mês pequeno com valor, "1 item" e "2 itens"', () => {
+    const mes = (m: string, c: object) => ({
+      mes: m,
+      fimDoMes: `${m}-28`,
+      janelaPercentis: J,
+      concluidos: 0,
+      p85PorTipo: [c],
+    })
+    const t = {
+      meses: [
+        mes('2026-08', pequena(1)),
+        mes('2026-09', pequena(2, V)),
+        mes('2026-10', pequena(1, V)),
+        mes('2026-11', {
+          tipo: 'Bug',
+          n: 30,
+          estatistica: { status: 'ok', n: 30, valor: V, janela: J },
+        }),
+      ],
+    } as never
+    const s = serieP85(t, 'Bug')
+    expect(s[0]?.texto).toBe('Amostra pequena: 1 item, sem valor calculado.')
+    expect(s[1]?.texto).toBe('5 dias úteis (amostra pequena: 2 itens)')
+    expect(s[2]?.texto).toBe('5 dias úteis (amostra pequena: 1 item)')
+    expect(s[3]?.texto).toBe('5 dias úteis')
   })
 })
