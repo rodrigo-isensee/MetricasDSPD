@@ -133,12 +133,30 @@ describe('O1 número grande (K-587)', () => {
     statusMeta: 'dentro',
   })
   it('sem limite configurado: o número grande é o WIP de hoje com "sem limite definido", nunca "0 de 0"', async () => {
-    renderizarApp('/operacional?cadencia=diaria', new FonteFixa({ O1: dtoLimite(0) }))
+    renderizarApp(
+      '/operacional?cadencia=diaria',
+      new FonteFixa({ O1: { ...dtoLimite(0), statusMeta: 'sem-referencia' } }),
+    )
     const el = await cartao('O1')
     const g = within(el).getByTestId('o1-wip-hoje')
     expect(g).toHaveTextContent('5')
-    expect(g).toHaveTextContent('sem limite definido')
-    expect(el.textContent).not.toMatch(/0 de 0/)
+    expect(within(el).getByTestId('o1-sem-limite')).toHaveTextContent(
+      'Sem limite definido para todas as equipes do recorte',
+    )
+    expect(g.textContent).not.toMatch(/limite 0/)
+    expect(el.textContent).not.toMatch(
+      /0 de 0|Dias dentro do limite|limite 0|limite de 0|ficou dentro/i,
+    )
+    expect(el.textContent).not.toMatch(/Dias acima do limite/)
+    // leitor de tela: o resumo fala o número de itens e a frase, sem limite numérico
+    expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
+      /5 itens em progresso, 0 deles bloqueados\. Sem limite definido para todas as equipes do recorte\./,
+    )
+    // a frase fala uma vez só ao leitor de tela: o número grande não a repete
+    expect(g.textContent).not.toMatch(/Sem limite definido/)
+    // sem limite, a série Limite e a faixa acima do limite saem do gráfico
+    expect(within(el).queryAllByText('Limite')).toHaveLength(0)
+    expect(within(el).queryAllByText('WIP acima do limite')).toHaveLength(0)
     expect(within(el).queryByTestId('o1-dias-dentro')).not.toBeInTheDocument()
   })
   it('com limite: o número grande é o WIP de hoje e dias dentro do limite fica como informação secundária', async () => {
@@ -149,6 +167,38 @@ describe('O1 número grande (K-587)', () => {
     expect(within(el).getByTestId('o1-dias-dentro')).toHaveTextContent(
       'Dias dentro do limite: 0 de 0',
     )
+    expect(within(el).queryByTestId('o1-sem-limite')).not.toBeInTheDocument()
+    expect(within(el).getAllByText('Limite').length).toBeGreaterThan(0)
+    expect(within(el).getAllByText('WIP acima do limite').length).toBeGreaterThan(0)
+  })
+  it('sem limite e sem filtro: não soma limite de equipes; com uma equipe a frase fala dela', async () => {
+    renderizarApp(
+      '/operacional?cadencia=diaria',
+      new FonteFixa({ O1: { ...dtoLimite(0), equipesConsideradas: 48 } }),
+    )
+    const el = await cartao('O1')
+    expect(el.textContent).not.toMatch(/Limite somado/)
+    expect(within(el).getByTestId('o1-sem-limite')).toHaveTextContent(
+      'Sem limite definido para todas as equipes do recorte',
+    )
+  })
+  it('sem limite com uma equipe: "Sem limite definido para esta equipe"', async () => {
+    renderizarApp(
+      '/operacional?cadencia=diaria',
+      new FonteFixa({
+        O1: {
+          ...dtoLimite(0),
+          porColuna: [
+            { coluna: 'Execução', tipoColuna: 'execucao', itens: 3, bloqueados: 0, limite: null },
+          ],
+        },
+      }),
+    )
+    const el = await cartao('O1')
+    expect(within(el).getByTestId('o1-sem-limite')).toHaveTextContent(
+      'Sem limite definido para esta equipe',
+    )
+    expect(el.textContent).not.toMatch(/todas as equipes/)
   })
   it('o valor visível do número grande é exatamente o WIP de hoje, mesmo com dias dentro do limite diferente do total', async () => {
     const base = dtoLimite(6)
