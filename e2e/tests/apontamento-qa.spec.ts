@@ -227,7 +227,7 @@ test.describe('recorte vazio e amostra insuficiente (CA-2, CA-3, o3)', () => {
     await semear(page, () => respostaInsuficiente())
     await abrir(page)
     await expect(cartao(page, 'AP-KPIS')).toContainText(
-      /amostra insuficiente|menos de 20|20 apontamentos/i,
+      /amostra pequena|menos de 20|20 apontamentos/i,
     )
     // a soma de horas e a contagem seguem visíveis
     await expect(cartao(page, 'AP-KPIS')).toContainText('19,5')

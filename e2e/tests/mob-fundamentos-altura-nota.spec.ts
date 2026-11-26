@@ -74,7 +74,9 @@ for (const altura of [500, 800]) {
       await abrir(page, '/operacional/apontamento')
       const nota = page.getByTestId('nota-amostra-insuficiente').first()
       await expect(nota).toBeVisible()
-      await expect(nota).toContainText('com menos de 20 itens a estatística não é publicada')
+      await expect(nota).toContainText(
+        'o servidor ainda não calculou esta estatística com tão poucos itens',
+      )
       const idNota = await nota.getAttribute('id')
       const tabela = page.locator(`table[aria-describedby~="${idNota}"]`)
       await expect(tabela).toHaveCount(1)

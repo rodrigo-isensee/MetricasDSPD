@@ -76,13 +76,11 @@ export class CartaoMetrica {
     await expect(botao).toHaveAttribute('aria-expanded', 'true')
   }
 
-  /** "n de 20 itens mínimos" do estado de amostra insuficiente; `null` se o estado não aparece. */
-  async amostraInsuficiente(): Promise<{ n: number; minimo: number } | null> {
+  /** "Amostra pequena: n itens" do estado de amostra pequena; `null` se o estado não aparece. */
+  async amostraInsuficiente(): Promise<{ n: number } | null> {
     if (!(await this.insuficiente.isVisible())) return null
-    const m = (await this.insuficiente.innerText()).match(
-      /(\d+) de (\d+) (?:itens|projetos|frentes)/,
-    )
-    return m ? { n: Number(m[1]), minimo: Number(m[2]) } : null
+    const m = (await this.insuficiente.innerText()).match(/Amostra pequena: (\d+) itens?/)
+    return m ? { n: Number(m[1]) } : null
   }
 
   /** Número de itens do BadgeBase ("em 384 itens"), ou null. */

@@ -1,6 +1,5 @@
 import clsx from 'clsx'
 import type { BaseAmostral } from '@metricas-dspd/contratos'
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 import { fmtData, fmtInteiro, fmtIntervalo } from '@/lib/formatar'
 import { Icone } from './Icone'
 
@@ -38,7 +37,7 @@ export function BadgeBase({ base, variante = 'ok', k, className, ...resto }: Pro
       {insuf && <Icone nome="alerta" className="size-3.5" />}
       {insuf ? (
         <span>
-          Amostra insuficiente: {fmtInteiro(base.n)} de {MINIMO_AMOSTRA} itens mínimos
+          Amostra pequena: {fmtInteiro(base.n)} {base.n === 1 ? 'item' : 'itens'}
         </span>
       ) : variante === 'censo' && k !== undefined ? (
         <span>

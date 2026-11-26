@@ -1,17 +1,21 @@
 import type { ReactNode } from 'react'
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 import { Icone, usePreferenciasPainel } from '@/components/ui'
 import { fmtInteiro } from '@/lib/formatar'
 
-/** Itens de uma lista que ficaram sem estatística publicada (menos de 20): nunca o número parcial. */
-export function ListaInsuficientes({ itens }: { itens: readonly { rotulo: string; n: number }[] }) {
+/** Itens de uma lista que ficaram sem valor calculado pelo servidor: mostra o aviso de amostra pequena e o `n`; com `valor`, mostra o valor junto do aviso. */
+export function ListaInsuficientes({
+  itens,
+}: {
+  itens: readonly { rotulo: string; n: number; valor?: string }[]
+}) {
   if (itens.length === 0) return null
   return (
     <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm" data-testid="lista-insuficientes">
       {itens.map((i) => (
         <li key={i.rotulo} className="inline-flex items-center gap-1 text-atencao">
           <Icone nome="alerta" className="size-3.5" />
-          {i.rotulo}: amostra insuficiente ({fmtInteiro(i.n)} de {MINIMO_AMOSTRA} itens mínimos)
+          {i.rotulo}: {i.valor !== undefined && `${i.valor}, `}amostra pequena ({fmtInteiro(i.n)}{' '}
+          {i.n === 1 ? 'item' : 'itens'})
         </li>
       ))}
     </ul>

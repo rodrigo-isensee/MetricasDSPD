@@ -138,7 +138,7 @@ describe('Barras com agrupar (10 maiores + Outros)', () => {
     const nomes = rotulos()
     expect(nomes).not.toContain('Pequeno 1')
     expect(screen.getByTestId('barras-aviso-sem-estatistica')).toHaveTextContent(
-      '2 sistemas com menos de 20 itens não publicam estatística',
+      '2 sistemas sem valor calculado',
     )
   })
 

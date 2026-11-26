@@ -65,12 +65,12 @@ describe('LegendaPercentis', () => {
       </MemoryRouter>,
     )
 
-  it('CA-2/CA-3: mostra só os percentis presentes, com janela e mínimo do parâmetro', () => {
+  it('CA-2/CA-3: mostra só os percentis presentes, com a janela do parâmetro e sem mínimo', () => {
     ver(['p50', 'p95'])
     expect(screen.getByText(termo('p50').curto)).toBeInTheDocument()
     expect(screen.getByText(termo('p95').curto)).toBeInTheDocument()
     expect(screen.queryByText(termo('p85').curto)).toBeNull()
-    expect(screen.getByText(/Últimas 12 semanas/)).toHaveTextContent(/mínimo de 20 itens/)
+    expect(screen.getByText(/Últimas 12 semanas/)).not.toHaveTextContent(/mínimo|20 itens/)
   })
 
   it('K-444: "O que é percentil?" vem depois de um ponto médio, sozinho: alvo de toque e inline-flex', () => {

@@ -176,11 +176,11 @@ test('L3-08 amostra abaixo de 20 (Dívida técnica, Plataforma 5G): O25 e O21 se
   await abrir(page, '/operacional?cadencia=semanal&tipo=divida-tecnica&equipe=plataforma-5g')
   await expect(page.locator('[data-testid^="metrica-"][aria-busy="true"]')).toHaveCount(0)
   const o25 = page.getByTestId('metrica-O25')
-  await expect(o25).toContainText(/Amostra insuficiente: \d+ de 20 itens mínimos/)
+  await expect(o25).toContainText(/Amostra pequena: \d+ itens?/)
   await expect(o25).toContainText('percentual não publicado, menos de 20')
   await expect(o25).not.toContainText(/\d%/)
   const o21 = page.getByTestId('metrica-O21')
-  await expect(o21).toContainText(/Amostra insuficiente: \d+ de 20 itens mínimos/)
+  await expect(o21).toContainText(/Amostra pequena: \d+ itens?/)
   await expect(o21).not.toContainText(/P50 \d|P85 \d|P95 \d/)
   for (const id of ['O19', 'O22', 'O24'] as const) {
     await expect(page.getByTestId(`metrica-${id}`), id).toHaveAttribute('data-estado', 'vazio')

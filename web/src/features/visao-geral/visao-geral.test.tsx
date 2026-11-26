@@ -67,7 +67,7 @@ describe('textos', () => {
       status: 'insuficiente',
       amostra: { n: 12, minimo: 20 },
     })
-    expect(t).toBe('Amostra insuficiente (12 de 20 itens mínimos)')
+    expect(t).toBe('Amostra pequena: 12 itens')
   })
   it('alerta com "k de n"', () => {
     expect(
@@ -174,7 +174,7 @@ describe('tela Visão geral', () => {
       'href',
       '/operacional?cadencia=sustentacao#ei-sust',
     )
-    expect(within(ei).getByTestId('ei-resumo-fl3')).toHaveTextContent('Amostra insuficiente')
+    expect(within(ei).getByTestId('ei-resumo-fl3')).toHaveTextContent('Amostra pequena')
     expect(within(ei).getByTestId('ei-resumo-fl3')).not.toHaveTextContent('%')
     expect(within(ei).getByTestId('ei-resumo-fl2')).toHaveTextContent('64%')
     expect(within(ei).getByTestId('ei-fonte-sust')).toHaveTextContent(

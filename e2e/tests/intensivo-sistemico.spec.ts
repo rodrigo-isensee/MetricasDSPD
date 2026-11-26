@@ -230,7 +230,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
         /: (?:([^:]+): )?cliente ([\d.,]+) .*?, time ([\d.,]+) .*?espera invisível ([\d.,]+ ?%) \(([\d.]+)/,
       )
       const ins = texto.match(
-        /Amostra insuficiente \(([\d.]+) de 20 [^,)]+(?:, no maior segmento: ([^)]+))?\)/,
+        /Amostra pequena: ([\d.]+) (?:itens|item)(?: \(no maior segmento: ([^)]+)\))?/,
       )
       expect(ok ?? ins, texto).not.toBeNull()
       await linha.getByRole('link').click()
@@ -264,7 +264,7 @@ test.describe('SIS-CONS consistência entre painéis, catálogo e exportação',
             ['índice', ok[4]!.replace(' ', '')],
             ['n', ok[5]],
           ]
-        : [['n de 20', `${ins![1]} de 20`]]
+        : [['amostra pequena', `Amostra pequena: ${ins![1]} ${ins![1] === '1' ? 'item' : 'itens'}`]]
       for (const [rot, v] of esperados)
         if (!alvo.replace(/ %/g, '%').includes(v!))
           problemas.push(
@@ -498,7 +498,7 @@ test.describe('SIS-INV regras invioláveis na interface', () => {
     expect(achados).toEqual([])
   })
 
-  test('SIS-INV-02 regra dos 20: recorte estreito; todo cartão insuficiente diz "n de 20" e nenhum mostra percentil', async ({
+  test('SIS-INV-02 regra dos 20: recorte estreito; todo cartão insuficiente diz "Amostra pequena: n itens" e nenhum mostra percentil', async ({
     page,
   }) => {
     test.setTimeout(120_000)
@@ -521,9 +521,9 @@ test.describe('SIS-INV regras invioláveis na interface', () => {
         const b = blocos.nth(i)
         const t = (await b.innerText()).replace(/\s+/g, ' ')
         const id = await b.getAttribute('data-testid')
-        if (!/\d+ de 20/.test(t)) problemas.push(`${rota} ${id}: sem "n de 20"`)
-        const m = t.match(/(\d+) de 20/)
-        if (m && Number(m[1]) >= 20) problemas.push(`${rota} ${id}: insuficiente com ${m[1]}`)
+        const m = t.match(/Amostra pequena: (\d+) (?:itens|item)/)
+        if (!m) problemas.push(`${rota} ${id}: sem "Amostra pequena: n itens"`)
+        else if (Number(m[1]) >= 20) problemas.push(`${rota} ${id}: insuficiente com ${m[1]}`)
       }
       for (const c of await codigos(page)) {
         const cartao = page.getByTestId(`metrica-${c}`)
@@ -573,7 +573,7 @@ test.describe('SIS-INV regras invioláveis na interface', () => {
     const semChips = (t: string) =>
       t
         .split('\n')
-        .filter((l) => !/Filtros aplicados|Remover filtro|Para chegar a 20|sem filtros/.test(l))
+        .filter((l) => !/Filtros aplicados|Remover filtro|Para ter mais itens|sem filtros/.test(l))
         .join('\n')
     expect(numeros(semChips(depois)), 'números do EI-SUST mudaram com filtro do fluxo').toBe(
       numeros(semChips(antes)),

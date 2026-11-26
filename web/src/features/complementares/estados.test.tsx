@@ -127,7 +127,7 @@ describe.each(CARTOES)('%s: estados do cartão', (codigo, Cartao, tipo) => {
         expect(screen.getByRole('button', { name: /tentar de novo/i })).toBeInTheDocument()
       // Sem estatística de distribuição (só contagens), não há o que rebaixar.
       if (modo === 'insuficiente' && !SEM_MINIMO.has(codigo))
-        expect(el.textContent).toMatch(/amostra insuficiente|de 20 itens mínimos|\d+ de \d+/i)
+        expect(el.textContent).toMatch(/amostra pequena|de 20 itens mínimos|\d+ de \d+/i)
     },
   )
 })

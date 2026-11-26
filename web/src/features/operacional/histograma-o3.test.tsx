@@ -140,7 +140,9 @@ describe('O3: histograma por faixas (K-594 F3)', () => {
     expect(within(el).getByTestId('o3-histograma')).toBeInTheDocument()
     expect(within(el).getByTestId('o3-base')).toHaveTextContent('Base: 5 itens')
     await userEvent.click(within(el).getByRole('tab', { name: /Requisição/ }))
-    expect(await within(el).findByTestId('amostra-insuficiente-O3')).toHaveTextContent('3 de 20')
+    expect(await within(el).findByTestId('amostra-insuficiente-O3')).toHaveTextContent(
+      'Amostra pequena: 3 itens',
+    )
     expect(within(el).queryByTestId('o3-histograma')).not.toBeInTheDocument()
   })
 })

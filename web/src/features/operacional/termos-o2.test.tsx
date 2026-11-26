@@ -17,7 +17,7 @@ describe('O2: legenda dos percentis (E2.324, CA-2, CA-3, CA-6)', () => {
       expect(legenda).toHaveTextContent(termo(id).curto)
     }
     expect(legenda).toHaveTextContent('Últimas 12 semanas')
-    expect(legenda).toHaveTextContent('mínimo de 20 itens')
+    expect(legenda).not.toHaveTextContent(/mínimo|20 itens/)
     expect(within(legenda).getByRole('link', { name: 'O que é percentil?' })).toHaveAttribute(
       'href',
       '/ajuda#percentis',

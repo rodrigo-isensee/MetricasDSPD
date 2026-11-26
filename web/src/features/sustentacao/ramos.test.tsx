@@ -1,7 +1,8 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { FILTROS_SUSTENTACAO, FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { renderizarApp, renderizarCartao } from '@/test/helpers'
+import { TextoInsuficiente } from './components/comuns'
 import { CartaoS1 } from './components/CartaoS1'
 import { CartaoS3 } from './components/CartaoS3'
 import { CartaoS4 } from './components/CartaoS4'
@@ -222,7 +223,7 @@ describe('S6 e S7', () => {
       }),
     })
     const el = await pronto('S7')
-    expect(within(el).getAllByText(/5 de 20/).length).toBeGreaterThan(0)
+    expect(within(el).getAllByText(/Amostra pequena: 5 itens/).length).toBeGreaterThan(0)
   })
 })
 
@@ -278,6 +279,15 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
         /Em \d+ prioridades, 50 de cada 100 chamados demoram mais que o prazo combinado/,
       ),
     ).toBeInTheDocument()
+  })
+})
+
+describe('TextoInsuficiente: singular e plural', () => {
+  it('diz "1 item" com n = 1 e "12 itens" com n = 12', () => {
+    const { rerender } = render(<TextoInsuficiente n={1} />)
+    expect(screen.getByText('Amostra pequena: 1 item')).toBeInTheDocument()
+    rerender(<TextoInsuficiente n={12} />)
+    expect(screen.getByText('Amostra pequena: 12 itens')).toBeInTheDocument()
   })
 })
 

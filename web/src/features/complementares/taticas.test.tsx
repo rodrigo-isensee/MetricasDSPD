@@ -460,9 +460,7 @@ describe('T13 Dependências entre quadros', () => {
     )
     expect(within(el).queryByText(/31 de 88/)).not.toBeInTheDocument()
     // L2T-001: o selo usa o n das frentes (11), nunca o das demandas (88).
-    expect(within(el).getByTestId('base-T13')).toHaveTextContent(
-      'Amostra insuficiente: 11 de 20 itens mínimos',
-    )
+    expect(within(el).getByTestId('base-T13')).toHaveTextContent('Amostra pequena: 11 itens')
     expect(within(el).getByTestId('base-T13')).not.toHaveTextContent(/88/)
     expect(within(el).getByTestId('t13-sem-par')).toBeInTheDocument()
   })

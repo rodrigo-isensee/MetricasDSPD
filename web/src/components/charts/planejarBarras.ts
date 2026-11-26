@@ -15,7 +15,7 @@ export interface Plano {
   demais: CategoriaBarra[]
   /** Barra final "Outros", quando a medida soma. */
   outros?: CategoriaBarra
-  /** Categorias sem estatística publicada (menos de 20 itens): só na tabela (CA-13). */
+  /** Categorias sem estatística publicada (o servidor não mandou valor): só na tabela (CA-13). */
   semEstatistica: CategoriaBarra[]
   volumeVisiveis: number
   volumeOutros: number

@@ -269,7 +269,7 @@ describe('O2 idade (B1 a B3)', () => {
     renderizarApp('/operacional?cadencia=diaria', new FonteFixa({ O2: o2(itens, insuf(12)) }))
     const el = await cartao('O2')
     expect(await within(el).findByTestId('amostra-insuficiente-O2')).toHaveTextContent(
-      '12 de 20 itens mínimos',
+      'Amostra pequena: 12 itens',
     )
     expect(within(el).getByRole('tab', { name: /amostra insuficiente/ })).toBeInTheDocument()
     expect(within(el).getByTestId('o2-lista')).toHaveTextContent('Titulo A')
@@ -374,7 +374,7 @@ describe('O3 tempo de ciclo (C1 a C3)', () => {
     ).toBeInTheDocument()
     await userEvent.click(within(el).getByRole('tab', { name: /Incidente/ }))
     expect(await within(el).findByTestId('amostra-insuficiente-O3')).toHaveTextContent(
-      '19 de 20 itens mínimos',
+      'Amostra pequena: 19 itens',
     )
     expect(within(el).queryByText(/50 de cada 100 itens terminaram em até/)).not.toBeInTheDocument()
     expect(within(el).getAllByRole('tab').length).toBe(2)

@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useId, useState } from 'react'
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 
 /** Texto da nota escrita sob a tabela (MOB-CA-26): o `title` não tem equivalente no toque nem no teclado. */
-export const TEXTO_NOTA_INSUFICIENTE = `Amostra insuficiente: com menos de ${MINIMO_AMOSTRA} itens a estatística não é publicada.`
+export const TEXTO_NOTA_INSUFICIENTE =
+  'Amostra pequena: com tão poucos itens, esta estatística ainda não foi calculada. Use com cuidado.'
 
 export interface Registro {
   /** Avisa a tabela que há uma célula com amostra insuficiente; devolve quem desfaz o aviso. */

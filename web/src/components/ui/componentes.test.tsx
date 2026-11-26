@@ -838,7 +838,8 @@ describe('detalhes dos componentes de base', () => {
     )
     expect(screen.getByText(/Base: 3 itens/)).toBeInTheDocument()
     expect(screen.getByText('· 09/10/2026')).toBeInTheDocument()
-    expect(screen.getByText(/Aqui há 1 item \(/)).toBeInTheDocument()
+    expect(screen.getByText(/Aqui há 1 item\./)).toBeInTheDocument()
+    expect(screen.getByText(/Amostra pequena: 1 item$/)).toBeInTheDocument()
   })
 })
 

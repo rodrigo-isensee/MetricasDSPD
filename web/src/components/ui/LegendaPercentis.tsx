@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
-import { JANELA_PERCENTIS_PADRAO, MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
+import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { PERCENTIS_PUBLICADOS, termo } from '@/content/termos'
 import { textoJanela } from '@/lib/formatar'
 
 /**
  * "Como ler" dos percentis (CA-2, CA-3): só os presentes no cartão, em texto sempre visível, com a
- * janela e o mínimo vindos dos parâmetros. Percentil fora de 50/85/95 não é renderizado (CA-14).
+ * janela vinda dos parâmetros. Percentil fora de 50/85/95 não é renderizado (CA-14).
  */
 export function LegendaPercentis({
   percentis,
@@ -28,7 +28,7 @@ export function LegendaPercentis({
       </ul>
       <p className="mt-1 text-xs">
         {janela.unidade === 'meses' ? 'Últimos' : 'Últimas'} {textoJanela(janela)} · só itens
-        entregues · mínimo de {MINIMO_AMOSTRA} itens ·{' '}
+        entregues ·{' '}
         <Link
           to={'/ajuda#percentis'}
           className="alvo inline-flex items-center text-acento underline"

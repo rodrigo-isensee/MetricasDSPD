@@ -175,7 +175,7 @@ describe('O9 três relógios (B2)', () => {
     expect(within(el).getAllByRole('heading', { level: 4 })).toHaveLength(3)
     await userEvent.click(within(el).getByRole('tab', { name: /Incidente/ }))
     expect(await within(el).findByTestId('amostra-insuficiente-O9')).toHaveTextContent(
-      '12 de 20 itens mínimos',
+      'Amostra pequena: 12 itens',
     )
     expect(within(el).queryByTestId('tabela-O9-relogios')).toBeNull()
     expect(within(el).queryAllByRole('heading', { level: 4 })).toHaveLength(0)

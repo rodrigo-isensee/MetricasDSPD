@@ -518,7 +518,7 @@ export function Barras({
           %). Outros: {fmtInteiro(plano.demais.length)} {agrupar?.substantivo},{' '}
           {formatar(plano.volumeOutros)} {unidadeFrase}.
           {plano.semEstatistica.length > 0 &&
-            ` Fora do gráfico por ter menos de 20 itens: ${fmtInteiro(plano.semEstatistica.length)} ${substantivo}, ${formatar(plano.volumeSemEstatistica)} ${unidadeFrase}.`}
+            ` Fora do gráfico por não ter valor calculado: ${fmtInteiro(plano.semEstatistica.length)} ${substantivo}, ${formatar(plano.volumeSemEstatistica)} ${unidadeFrase}.`}
         </p>
       )}
       {plano.demais.length > 0 && !plano.somavel && (
@@ -529,8 +529,8 @@ export function Barras({
       )}
       {plano.semEstatistica.length > 0 && (
         <p className="mt-2 text-sm text-texto-2" data-testid="barras-aviso-sem-estatistica">
-          {fmtInteiro(plano.semEstatistica.length)} {agrupar?.substantivo} com menos de 20 itens não
-          publicam estatística: ficam fora do gráfico e de Outros, só em Ver como tabela.
+          {fmtInteiro(plano.semEstatistica.length)} {agrupar?.substantivo} sem valor calculado:
+          ficam fora do gráfico e de Outros, só em Ver como tabela.
         </p>
       )}
     </>

@@ -48,11 +48,20 @@ describe('T1 lead time por prioridade', () => {
     )
   })
 
+  it('prioridade com 1 item só: a amostra pequena fala "1 item" no singular, sem barra', async () => {
+    const dto = { ...t1, classes: [{ classe: 'Crítica', n: 1, estatistica: insuf(1) }] }
+    renderizarApp('/tatico', new FonteFixa({ T1: dto }))
+    const el = await cartao('T1')
+    expect(await within(el).findByTestId('amostra-insuficiente-T1-critica')).toHaveTextContent(
+      'Amostra pequena: 1 item, sem barra.',
+    )
+  })
+
   it('A1/A2/A3: blocos e P85 por prioridade, n<20 sem barra, n=20 publica, só papéis como donos', async () => {
     renderizarApp('/tatico', new FonteFixa({ T1: t1 }))
     const el = await cartao('T1')
     expect(await within(el).findByTestId('amostra-insuficiente-T1-critica')).toHaveTextContent(
-      'Amostra insuficiente (12 de 20 itens mínimos)',
+      'Amostra pequena: 12 itens, sem barra.',
     )
     expect(within(el).getByTestId('amostra-insuficiente-T1-baixa')).toBeInTheDocument()
     expect(within(el).getByTestId('leitura-T1')).toHaveTextContent(

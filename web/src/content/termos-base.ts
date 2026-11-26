@@ -1,5 +1,3 @@
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
-
 /**
  * Parte curta da fonte única dos termos (E2.381): o que o pacote inicial precisa, sem os textos longos de
  * `termos.ts` (que só as telas com dica, legenda ou Ajuda carregam, sob demanda).
@@ -8,9 +6,6 @@ import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 /** Só estes percentis são publicados (CA-14). */
 export const PERCENTIS_PUBLICADOS = ['p50', 'p85', 'p95'] as const
 export type PercentilPublicado = (typeof PERCENTIS_PUBLICADOS)[number]
-
-/** O porquê do mínimo, para a amostra insuficiente (CA-13). */
-export const PORQUE_MINIMO = `Com menos de ${MINIMO_AMOSTRA} itens, o percentil muda muito de uma semana para outra e enganaria.`
 
 const LEITURA_PERCENTIL: Record<PercentilPublicado, string> = {
   p50: 'P50, 50 de cada 100 itens terminaram em até',

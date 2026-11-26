@@ -1,5 +1,4 @@
 import type { ResultadoVisaoGeral } from '@metricas-dspd/contratos'
-import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 
 export type Alerta = ResultadoVisaoGeral['alertas'][number]
@@ -75,8 +74,8 @@ export function termoIndicador(i: Indicador): string | undefined {
 export function textoIndicador(i: Indicador): string {
   if (i.status === 'insuficiente') {
     return i.amostra
-      ? `Amostra insuficiente (${fmtInteiro(i.amostra.n)} de ${MINIMO_AMOSTRA} itens mínimos)`
-      : 'Amostra insuficiente'
+      ? `Amostra pequena: ${fmtInteiro(i.amostra.n)} ${i.amostra.n === 1 ? 'item' : 'itens'}`
+      : 'Amostra pequena'
   }
   const v = i.valor ?? 0
   switch (i.codigo) {

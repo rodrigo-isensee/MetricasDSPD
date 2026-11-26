@@ -83,10 +83,11 @@ export default function AjudaPage() {
           Usamos <Ancora id="p50">P50</Ancora>, <Ancora id="p85">P85</Ancora> e{' '}
           <Ancora id="p95">P95</Ancora> numa <Ancora id="janela">janela móvel</Ancora> de{' '}
           {textoJanela(JANELA_PERCENTIS_PADRAO)}, com{' '}
-          <Ancora id="minimo-20">mínimo de itens</Ancora> e <Ancora id="media">média</Ancora> nunca
-          sozinha. O tempo do fluxo de projeto é em <Ancora id="dias-uteis">dias úteis</Ancora>; o
-          da Sustentação, em <Ancora id="horas-uteis">horas úteis</Ancora> (nas prioridades P4 e P5
-          do chamado, em dias úteis).
+          <Ancora id="minimo-20">aviso de amostra pequena</Ancora> e{' '}
+          <Ancora id="media">média</Ancora> nunca sozinha. O tempo do fluxo de projeto é em{' '}
+          <Ancora id="dias-uteis">dias úteis</Ancora>; o da Sustentação, em{' '}
+          <Ancora id="horas-uteis">horas úteis</Ancora> (nas prioridades P4 e P5 do chamado, em dias
+          úteis).
         </p>
       </section>
       <section id="resumo" tabIndex={-1} className="outline-none">
@@ -96,9 +97,9 @@ export default function AjudaPage() {
           (fluxo de projeto, do BusinessMap, e Sustentação, do Acelerato), sem somar nem comparar os
           dois. Os números usam a janela de {textoJanela(JANELA_PERCENTIS_PADRAO)} e a tendência
           mostra os últimos 6 meses fechados, cada ponto com a janela de{' '}
-          {textoJanela(JANELA_PERCENTIS_PADRAO)} até o fim do mês. Mês com menos de 20 itens aparece
-          sem valor. O Resumo não tem filtros e não é uma métrica: os detalhes estão nas visões
-          Diária, Semanal e Sustentação.
+          {textoJanela(JANELA_PERCENTIS_PADRAO)} até o fim do mês. Mês com poucos itens aparece com
+          o aviso de amostra pequena e o número de itens. O Resumo não tem filtros e não é uma
+          métrica: os detalhes estão nas visões Diária, Semanal e Sustentação.
         </p>
       </section>
       <section>
