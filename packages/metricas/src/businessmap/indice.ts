@@ -47,6 +47,8 @@ export interface MarcosCard {
    * (sem recurso à primeira coluna de trabalho, que é do `compromisso` acima). Só o E6 lê.
    */
   entradaCompromisso: number | null
+  /** Pedido 113, E18.51: primeira saída do backlog (`dim_card.saiu_backlog_em`). Só o O9 e o EI_FL1 leem, pelo relógio Equipe. */
+  saidaBacklog: number | null
   inicio: number | null
   /** Entrega vigente: null se o card não está entregue agora (inclui reabertos). */
   entrega: number | null
@@ -197,6 +199,7 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
       entrada: card.criado_em,
       compromisso: card.comprometido_em,
       entradaCompromisso,
+      saidaBacklog: card.saiu_backlog_em,
       inicio: card.iniciado_em,
       entrega,
       segmentos,

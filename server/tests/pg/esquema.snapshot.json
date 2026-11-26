@@ -343,6 +343,7 @@
  "dspd_bm.dim_card.sistema_origem text NOT NULL DEFAULT 'businessmap'::text",
  "dspd_bm.dim_card.primeiro_toque_em timestamp with time zone NULL",
  "dspd_bm.dim_card.toque_situacao text NULL",
+ "dspd_bm.dim_card.saiu_backlog_em timestamp with time zone NULL",
  "dspd_bm.dim_card_raiz.card_id text NOT NULL",
  "dspd_bm.dim_card_raiz.raiz_card_id text NOT NULL",
  "dspd_bm.dim_card_raiz.profundidade smallint NOT NULL",

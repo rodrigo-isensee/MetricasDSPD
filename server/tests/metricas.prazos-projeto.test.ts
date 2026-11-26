@@ -16,7 +16,7 @@ const t = (iso: string): number => Date.parse(iso);
 
 const projeto = (id: string): LinhaCard => ({
   card_id: id, tipo: 'Trabalho de produto', classe_servico: null, sistema: null, area_solicitante: null, fornecedor: null, objetivo_estrategico: null, card_pai: null,
-  criado_em: new Date('2026-06-01T12:00:00Z'), comprometido_em: new Date('2026-06-02T12:00:00Z'), iniciado_em: new Date('2026-07-01T12:00:00Z'),
+  criado_em: new Date('2026-06-01T12:00:00Z'), comprometido_em: new Date('2026-06-02T12:00:00Z'), iniciado_em: new Date('2026-07-01T12:00:00Z'), saiu_backlog_em: new Date('2026-06-02T12:00:00Z'),
   concluido_em: new Date('2026-09-30T12:00:00Z'), arquivado_em: null, motivo_descarte: null, tamanho_declarado: null, titulo: 'Projeto de teste', granularidade: 'projeto',
   equipe: 'Time A', quadro_id: '35', coluna_atual_id: '4', excluido_em: null, eh_subtarefa: false, data_acordada: null,
   responsabilidade_atraso: null, origem_demanda: null, fase_deteccao: null, severidade: null, origem_bug: null, causa_raiz: null, adicionado_apos_inicio_pai: false,

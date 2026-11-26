@@ -8,8 +8,8 @@ const ext = gerarExtensoesMock(base)
 
 describe('extensões mock das métricas complementares', () => {
   it('não altera a base: hashes do núcleo intactos', () => {
-    expect(hashJson(base)).toBe('6ddeccfb')
-    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('beacc3e0')
+    expect(hashJson(base)).toBe('9d6dd8b5')
+    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('ad6f9097')
   })
 
   it('é determinística pela semente e pura da base', () => {

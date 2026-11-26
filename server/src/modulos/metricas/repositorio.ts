@@ -14,7 +14,7 @@ type Texto = string | null;
 
 export type LinhaCard = {
   card_id: string; tipo: Texto; classe_servico: Texto; sistema: Texto; area_solicitante: Texto; fornecedor: Texto;
-  objetivo_estrategico: Texto; card_pai: Texto; criado_em: Date; comprometido_em: Instante; iniciado_em: Instante;
+  objetivo_estrategico: Texto; card_pai: Texto; criado_em: Date; comprometido_em: Instante; iniciado_em: Instante; saiu_backlog_em: Instante;
   concluido_em: Instante; arquivado_em: Instante; motivo_descarte: Texto; tamanho_declarado: Texto; titulo: Texto;
   granularidade: Texto; equipe: Texto; quadro_id: Texto; coluna_atual_id: Texto; excluido_em: Instante;
   eh_subtarefa: boolean | null; data_acordada: Texto; responsabilidade_atraso: Texto; origem_demanda: Texto;
@@ -57,7 +57,7 @@ export type LinhaEtapa = { chamado_id: string; etapa: string; entrada: number; s
 export const lerCards = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<LinhaCard[]> =>
   (await db.query<LinhaCard>(
     `SELECT card_id, tipo, classe_servico, sistema, area_solicitante, fornecedor, objetivo_estrategico, card_pai,
-            criado_em, comprometido_em, iniciado_em, concluido_em, arquivado_em, motivo_descarte, tamanho_declarado,
+            criado_em, comprometido_em, iniciado_em, saiu_backlog_em, concluido_em, arquivado_em, motivo_descarte, tamanho_declarado,
             titulo, granularidade, equipe, quadro_id, coluna_atual_id, excluido_em, eh_subtarefa, data_acordada,
             responsabilidade_atraso, origem_demanda, fase_deteccao, severidade, origem_bug, causa_raiz, adicionado_apos_inicio_pai
        FROM ${S.bm}.dim_card

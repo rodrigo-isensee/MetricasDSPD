@@ -20,10 +20,10 @@ describe('pesquisa mock (PV1): determinismo e isolamento', () => {
     expect(hashJson(gerarPesquisaMock(CONFIG_PADRAO))).toBe(hashJson(pesq))
     expect(hashJson(gerarPesquisaMock({ ...CONFIG_PADRAO, semente: 7 }))).not.toBe(hashJson(pesq))
   })
-  it('não toca a base de BusinessMap e Acelerato: hashes 6ddeccfb e beacc3e0 intactos', () => {
+  it('não toca a base de BusinessMap e Acelerato: hashes 9d6dd8b5 e ad6f9097 intactos', () => {
     gerarPesquisaMock(CONFIG_PADRAO)
-    expect(hashJson(gerarBaseMock())).toBe('6ddeccfb')
-    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('beacc3e0')
+    expect(hashJson(gerarBaseMock())).toBe('9d6dd8b5')
+    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('ad6f9097')
   })
 })
 

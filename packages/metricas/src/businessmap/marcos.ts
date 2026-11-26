@@ -42,6 +42,12 @@ export interface MarcosDerivados {
   concluido_em: number | null
   /** H-11: primeira entrada em coluna "Descartado". */
   descartado_em: number | null
+  /**
+   * Pedido 113, E18.43 (relógios novos, decisão 32a; plano 113-relogios seção 4): primeira entrada em coluna que não é de backlog, com o papel da
+   * coluna como era no dia (decisão 30a). "Descartado" nunca conta; coluna sem referência ou sem papel não marca; card que nasce fora do
+   * backlog sai na criação (a primeira posição). `null` = nunca saiu do backlog (ou nada tem referência).
+   */
+  saiu_backlog_em: number | null
 }
 
 /** A coluna conta como entrada no compromisso (L6): papel `compromisso` e não é a coluna "Descartado". Única regra, usada pelo marco e pelo índice. */
@@ -66,6 +72,10 @@ export function derivarMarcos(passos: readonly Passo[]): MarcosDerivados {
     ),
     concluido_em: primeiro(ordenados, (c) => !c.eh_descarte && c.papel === 'entrega'),
     descartado_em: primeiro(ordenados, (c) => c.eh_descarte),
+    saiu_backlog_em: primeiro(
+      ordenados,
+      (c) => !c.eh_descarte && c.papel !== null && c.papel !== 'backlog',
+    ),
   }
 }
 

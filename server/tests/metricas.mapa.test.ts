@@ -28,6 +28,7 @@ const cardNulo: LinhaCard = {
   criado_em: T,
   comprometido_em: null,
   iniciado_em: null,
+  saiu_backlog_em: null,
   concluido_em: null,
   arquivado_em: null,
   motivo_descarte: null,

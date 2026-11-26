@@ -52,7 +52,7 @@ export function mapearBM(base: BaseMock, coletaId: number, S: Esquemas = esquema
     card_id: c.card_id, tipo: c.tipo, classe_servico: c.classe_servico, sistema: c.sistema,
     area_solicitante: c.area_solicitante, fornecedor: c.fornecedor, objetivo_estrategico: c.objetivo_estrategico,
     card_pai: c.card_pai, criado_em: dt(c.criado_em), comprometido_em: dtn(c.comprometido_em),
-    iniciado_em: dtn(c.iniciado_em), concluido_em: dtn(c.concluido_em), arquivado_em: dtn(c.arquivado_em),
+    iniciado_em: dtn(c.iniciado_em), saiu_backlog_em: dtn(c.saiu_backlog_em), concluido_em: dtn(c.concluido_em), arquivado_em: dtn(c.arquivado_em),
     motivo_descarte: c.motivo_descarte, tamanho_declarado: c.tamanho_declarado, titulo: c.titulo,
     granularidade: c.granularidade, equipe: c.equipe, quadro_id: c.quadro_id,
     coluna_atual_id: col(c.quadro_id, c.coluna_atual), excluido_em: dtn(c.excluido_em),

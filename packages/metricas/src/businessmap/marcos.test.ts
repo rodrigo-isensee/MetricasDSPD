@@ -28,6 +28,7 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
       iniciado_em: null,
       concluido_em: null,
       descartado_em: null,
+      saiu_backlog_em: null,
     })
   })
 
@@ -46,6 +47,7 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
       iniciado_em: 30,
       concluido_em: 60,
       descartado_em: null,
+      saiu_backlog_em: 20,
     })
   })
 
@@ -107,6 +109,7 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
       iniciado_em: 10,
       concluido_em: null,
       descartado_em: 20,
+      saiu_backlog_em: 10,
     })
     const execucaoDescartada = col({
       section: 3,
@@ -120,7 +123,40 @@ describe('derivarMarcos (T2.4: marcos do card pelas transições)', () => {
       iniciado_em: null,
       concluido_em: null,
       descartado_em: 5,
+      saiu_backlog_em: null,
     })
+  })
+
+  it('E18.43: saiu_backlog_em é a primeira entrada fora do backlog; voltar e sair de novo não muda (a primeira vale)', () => {
+    const passos = [p(10, BACKLOG), p(20, COMPROMETIDO), p(30, BACKLOG), p(40, FAZENDO)]
+    expect(derivarMarcos(passos).saiu_backlog_em).toBe(20)
+  })
+
+  it('E18.43: card que nasce fora do backlog sai na criação (seção 2, seção 3 e quadro sem backlog)', () => {
+    expect(derivarMarcos([p(10, COMPROMETIDO), p(20, FAZENDO)]).saiu_backlog_em).toBe(10)
+    expect(derivarMarcos([p(10, FAZENDO)]).saiu_backlog_em).toBe(10)
+  })
+
+  it('E18.43: card que só está no backlog não saiu', () => {
+    expect(derivarMarcos([p(10, BACKLOG)]).saiu_backlog_em).toBeNull()
+  })
+
+  it('E18.43: ir do backlog para Descartado não é saída; vale a próxima coluna fora do backlog (revivido)', () => {
+    const r = derivarMarcos([
+      p(10, BACKLOG),
+      p(20, DESCARTADO),
+      p(30, BACKLOG),
+      p(40, COMPROMETIDO),
+    ])
+    expect(r.saiu_backlog_em).toBe(40)
+    expect(derivarMarcos([p(10, BACKLOG), p(20, DESCARTADO)]).saiu_backlog_em).toBeNull()
+  })
+
+  it('E18.43: coluna sem referência e coluna sem papel não marcam; vale a próxima com papel; independe da ordem de chegada', () => {
+    const semPapel = col({ section: 3 })
+    const passos = [p(40, FAZENDO), p(10, BACKLOG), p(20, undefined), p(30, semPapel)]
+    expect(derivarMarcos(passos).saiu_backlog_em).toBe(40)
+    expect(derivarMarcos([p(5, undefined)]).saiu_backlog_em).toBeNull()
   })
 
   it('coluna sem referência existe no histórico, mas não marca nada', () => {
