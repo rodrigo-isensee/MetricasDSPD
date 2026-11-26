@@ -1,3 +1,4 @@
+import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
 import { fmtData } from '@/lib/formatar'
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
@@ -7,7 +8,8 @@ import type { PreferenciasPainel } from '@/components/ui/PreferenciasPainel'
 
 /** Mudança de critério em métrica oculta nunca some: gera aviso no painel com "Mostrar X" (CA-11). */
 export function AvisosCriterioOcultas({ p }: { p: PreferenciasPainel }) {
-  const versoes = useCriterios().data ?? []
+  const criterios = useCriterios().data ?? []
+  const versoes = marcasCriterioLigadas() ? criterios : []
   const avisos = p.cartoes
     .filter((c) => p.ocultos.has(c.id))
     .flatMap((c) =>

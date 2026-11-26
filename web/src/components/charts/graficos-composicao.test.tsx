@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ModoTabelaContext } from '../ui'
 import { definirFilaImediata } from './filaDeGraficos'
 import { AreaEmpilhada, Barras, Dispersao, Histograma, MapaCalor, ParEspera, SerieLinhas } from '.'
@@ -26,6 +26,10 @@ const tabela = (ui: React.ReactElement, codigo = 'X') =>
       {ui}
     </ModoTabelaContext.Provider>,
   )
+
+// Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
+beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
+afterEach(() => vi.unstubAllEnvs())
 
 describe('Barras', () => {
   const categorias = [

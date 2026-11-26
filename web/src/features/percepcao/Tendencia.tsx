@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import type { ResultadoPV1 } from '@metricas-dspd/contratos'
 import { Icone, RegiaoRolavel } from '@/components/ui'
+import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
 import { fmtData, fmtInteiro } from '@/lib/formatar'
 import { fmtTri, textoContagem } from './formatar'
 
@@ -10,7 +11,7 @@ type Ponto = Ok['tendencia'][number]
 
 /** " em dd/mm/aaaa" quando há data da quebra (L-8); vazio quando não há. */
 function textoDataQuebra(d: Ok, anterior: Ponto, atual: Ponto): string {
-  const data = dataDaQuebra(d, anterior, atual)
+  const data = marcasCriterioLigadas() ? dataDaQuebra(d, anterior, atual) : undefined
   return data ? ` em ${fmtData(data)}` : ''
 }
 

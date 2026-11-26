@@ -27,7 +27,10 @@ const guardado = (): PreferenciasMetricas =>
   JSON.parse(window.localStorage.getItem(CHAVE_PREFERENCIAS) ?? 'null') as PreferenciasMetricas
 const todos = (p: PainelComCartoes) => cartoesDoPainel(p).map((c) => c.id)
 
-afterEach(() => vi.useRealTimers())
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllEnvs()
+})
 
 describe('perfil /preferencias', () => {
   it('lista um grupo por painel com todas as métricas, por seção, e começa com tudo visível', async () => {
@@ -517,7 +520,8 @@ describe('painel: o que nunca é recortado', () => {
     expect(within(faixa).queryByText('métrica oculta')).not.toBeInTheDocument()
   })
 
-  it('K-446 CA-6, CA-7 e CA-9: a nota oferece "Mostrar {codigo} nesta visita" (alvo de toque de 44 px), vale só na visita e a recarga volta ao padrão', async () => {
+  it('K-446 CA-6, CA-7 e CA-9: a nota oferece "Mostrar {codigo} nesta visita" (alvo de toque de 44 px), vale só na visita e a recarga volta ao padrão, com a chave ligada', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     const u = userEvent.setup()
     const versoes = await fonteDeTeste.criterios()
     const alvo = CATALOGO_CARTOES.find((c) =>
@@ -1077,7 +1081,16 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
     await waitFor(() => expect(within(primeiro).getByRole('heading', { level: 3 })).toHaveFocus())
   })
 
+  it('sem a chave, a métrica oculta não gera aviso de critério (decisão 42a)', async () => {
+    guardar({ operacional: ['o9'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    await screen.findByRole('region', { name: 'Backlog' })
+    expect(screen.queryByTestId('avisos-criterio-ocultas')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Critério alterado em/)).toBeNull()
+  })
+
   it('K510-CA-11: "Mostrar {codigo} nesta visita" do aviso de critério leva o foco ao título do cartão', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     const u = userEvent.setup()
     guardar({ operacional: ['o9'] })
     renderizarApp('/operacional?cadencia=semanal')
@@ -1116,6 +1129,7 @@ describe('K-516 recomendados do K-514 (UX A1 a A4, QA A1)', () => {
   })
 
   it('A3 da UX: Mostrar nesta visita limpa o anúncio, para o mesmo "ocultar" ser lido de novo', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     const u = userEvent.setup()
     guardar({ operacional: ['o9'] })
     renderizarApp('/operacional?cadencia=semanal')

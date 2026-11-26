@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { FiltroFluxoChave, MarcacaoCriterio } from '@metricas-dspd/contratos'
 import { CartaoMetrica, type EstadoCartao } from '@/components/ui'
+import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
 import { fmtData } from '@/lib/formatar'
 import { useDadosAba } from '../dados'
 import { notaDe, type TextosCartao } from '../textos'
@@ -59,11 +60,12 @@ export function CartaoApontamento({
   const d = useDadosAba()
   const periodo = d.resposta?.periodo
   const estado: EstadoCartao = d.estado
-  const vigente = familiaCriterio
-    ? d.resposta?.criterios
-        .filter((c) => c.id.startsWith(familiaCriterio))
-        .reduce<string | null>((a, c) => (a === null || c.data > a ? c.data : a), null)
-    : null
+  const vigente =
+    familiaCriterio && marcasCriterioLigadas()
+      ? d.resposta?.criterios
+          .filter((c) => c.id.startsWith(familiaCriterio))
+          .reduce<string | null>((a, c) => (a === null || c.data > a ? c.data : a), null)
+      : null
   const textoBase = comoLerExtra ? { ...texto, comoLer: `${texto.comoLer} ${comoLerExtra}` } : texto
   const nota = notaDe(
     vigente

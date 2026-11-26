@@ -1,3 +1,4 @@
+import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
 import {
   APLICABILIDADE_FLUXO,
   fonteDaMetrica,
@@ -366,6 +367,7 @@ export function textoBase(b: DtoComum['base'], k?: number): string {
 }
 
 export function textoCriterios(c: { data: string; descricao: string; id: string }[]): string[] {
+  if (!marcasCriterioLigadas()) return []
   const vistos = new Set<string>()
   return c
     .filter((x) => !vistos.has(x.id) && vistos.add(x.id))

@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ContextoPreferenciasPainel, ProvedorCalibracao } from '@/components/ui'
 import {
   MOTIVO_ALVOS_NAO_CARREGADOS,
@@ -29,6 +29,10 @@ const modelo = (extra: Partial<NumeroModelo> = {}): NumeroModelo => ({
   ...extra,
 })
 const noRouter = (ui: React.ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>)
+
+// Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
+beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
+afterEach(() => vi.unstubAllEnvs())
 
 describe('NumeroChave', () => {
   const props = {

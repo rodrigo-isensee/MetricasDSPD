@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CATALOGO_CARTOES, CAUSAS_RAIZ_BUG } from '@metricas-dspd/contratos'
 import { ContextoPreferenciasPainel, type PreferenciasPainel } from '@/components/ui'
 import { FILTROS_FLUXO, COMUM, FonteFixa } from '@/features/painel/testes/fonteFixa'
@@ -65,6 +65,8 @@ async function abrir(porTipo: unknown[], criterios?: Criterios) {
 
 const INTERNO = [9, 3, 6, 2, 1, 4, 0, 5, 6, 1, 4, 2] // 43 com causa
 const PRODUCAO = [1, 0, 8, 6, 0, 0, 3, 2, 0, 1, 7, 2] // 30 com causa
+
+afterEach(() => vi.unstubAllEnvs())
 
 describe('O27 Causa raiz dos bugs', () => {
   it('mostra duas colunas com título próprio, sem total entre elas (CA-1)', async () => {
@@ -208,7 +210,8 @@ describe('O27 Causa raiz dos bugs', () => {
     ).toBeInTheDocument()
   })
 
-  it('traz a nota fixa, o por sistema aguardando e a marca de critério (CA-7, CA-8)', async () => {
+  it('traz a nota fixa, o por sistema aguardando e a marca de critério com a chave ligada (CA-7, CA-8)', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     await abrir([coluna('Bug interno', INTERNO, 7), coluna('Defeito em produção', PRODUCAO, 0)], {
       serie: [],
       janela: [
@@ -226,6 +229,21 @@ describe('O27 Causa raiz dos bugs', () => {
       screen.getByText('Por sistema: aguardando o campo Sistema afetado no BusinessMap.'),
     ).toBeInTheDocument()
     expect(screen.getByText('Critério desde 16/11/2026.')).toBeInTheDocument()
+  })
+
+  it('sem a chave, o cartão não mostra "Critério desde" (decisão 42a)', async () => {
+    await abrir([coluna('Bug interno', INTERNO, 7), coluna('Defeito em produção', PRODUCAO, 0)], {
+      serie: [],
+      janela: [
+        {
+          id: 'criterio-2026-11-16-o27-causa-raiz-bug',
+          data: '2026-11-16',
+          descricao: 'O27 passou a mostrar a causa raiz',
+        },
+      ],
+    })
+    expect(screen.getByTestId('o27-nota')).toBeInTheDocument()
+    expect(screen.queryByText(/Critério desde/)).toBeNull()
   })
 
   it('não mostra pessoa nem texto livre nas colunas (CA-9)', async () => {

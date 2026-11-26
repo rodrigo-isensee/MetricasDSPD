@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { FiltrosDe, MetricaId, ResultadoDe } from '@metricas-dspd/contratos'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
 import { COMUM, FILTROS_FLUXO, FonteFixa, JANELA, insuf } from '@/features/painel/testes/fonteFixa'
@@ -62,6 +62,10 @@ class FonteErro extends MockFonteMetricas {
 }
 
 const base = (n: number, unidade = 'itens') => ({ ...COMUM, base: { ...COMUM.base, n, unidade } })
+
+// Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
+beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
+afterEach(() => vi.unstubAllEnvs())
 
 describe('O19 Bloqueios por causa', () => {
   const motivo = (m: string, b: number, d: number, pct: unknown, duracao: unknown) => ({

@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CATALOGO_CARTOES, fonteDaMetrica, type ResultadoPV1 } from '@metricas-dspd/contratos'
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao'
 import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
@@ -105,6 +105,10 @@ async function cartao(dto: ResultadoPV1, url = '/') {
   await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'))
   return { ...r, el }
 }
+
+// Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
+beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
+afterEach(() => vi.unstubAllEnvs())
 
 describe('os resultados de teste respeitam o schema do contrato', () => {
   it.each([
@@ -419,6 +423,13 @@ describe('CartaoPV1: tendência e versão do questionário', () => {
     )
     const t = within(el).getByTestId('tendencia')
     expect(within(t).getByTestId('quebra-serie')).toHaveTextContent('em 15/05/2026')
+  })
+
+  it('sem a chave, a coluna da quebra fica sem data (decisão 42a)', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'desligada')
+    const { el } = await cartao(resultado())
+    const t = within(el).getByTestId('tendencia')
+    expect(within(t).getByTestId('quebra-serie')).toHaveTextContent(/^Questionário alterado$/)
   })
 
   it('a tendência diz que mostra só o lado que concorda (L-4)', async () => {

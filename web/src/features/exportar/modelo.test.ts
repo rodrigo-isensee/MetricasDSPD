@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { MOTIVO_ALVOS_NAO_CARREGADOS, MOTIVO_ESCALA_NAO_PROJETADA } from '@metricas-dspd/contratos'
 import type {
   EstadoColeta,
@@ -54,6 +54,8 @@ const bloco = async (id: MetricaId, filtros: FiltrosFluxo | FiltrosSustentacao =
     contexto: CONTEXTO,
   })
 }
+
+afterEach(() => vi.unstubAllEnvs())
 
 describe('O12 com a responsabilidade do atraso sem dado real (099, CA-O12-8)', () => {
   const dtoO12 = (motivoResponsabilidade: string | null) => ({
@@ -203,7 +205,12 @@ describe('bloco de cada família de DTO (nada é recalculado)', () => {
     })
     expect(t[0]).toContain('3 recortes (n = 5, 12;')
   })
-  it('mudança de critério vem do DTO, sem repetir a mesma marca', () => {
+  it('sem a chave, o arquivo exportado não traz "Critério alterado em" (decisão 42a)', () => {
+    const marca = { id: 'c1', data: '2026-03-02', descricao: 'Novo marco de início' }
+    expect(textoCriterios([marca])).toEqual([])
+  })
+  it('mudança de critério vem do DTO, sem repetir a mesma marca, com a chave ligada', () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     const marca = { id: 'c1', data: '2026-03-02', descricao: 'Novo marco de início' }
     expect(textoCriterios([marca, marca])).toEqual([
       'Critério alterado em 02/03/2026: Novo marco de início',
@@ -312,6 +319,12 @@ describe('Visão geral, seções por fonte e conteúdo', () => {
     expect(blocos.filter((b) => b.fonte === 'BusinessMap').length).toBeGreaterThan(0)
     expect(blocos.some((b) => b.id.startsWith('VISAO_GERAL_EI_'))).toBe(true)
     const versao: VersaoCriterio = { id: 'v', data: '2026-02-01', descricao: 'd', afeta: ['S1'] }
+    expect(
+      blocosVisaoGeral(vg, [versao], () => CONTEXTO).find(
+        (b) => b.id === 'VISAO_GERAL_sustentacao',
+      )!.criterios,
+    ).toEqual([])
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     const comCriterio = blocosVisaoGeral(vg, [versao], () => CONTEXTO)
     expect(comCriterio.find((b) => b.id === 'VISAO_GERAL_sustentacao')!.criterios).toHaveLength(1)
     expect(comCriterio.find((b) => b.id === 'VISAO_GERAL_operacional')!.criterios).toEqual([])
