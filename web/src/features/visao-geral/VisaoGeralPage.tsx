@@ -77,7 +77,7 @@ function StatusIndicador({ i }: { i: Indicador }) {
   // Em calibração a meta não é avaliada: nada de Dentro/Fora (CA-05).
   if (useEmCalibracao()(i.codigo)) return <SeloCalibracao testid={`calibracao-${i.codigo}`} />
   if (i.status === 'insuficiente')
-    return <StatusMeta status="sem-referencia" texto="Amostra insuficiente" />
+    return <StatusMeta status="sem-referencia" texto="Amostra pequena" />
   return <StatusMeta status={i.status === 'sem-meta' ? 'sem-meta' : i.status} />
 }
 
@@ -87,7 +87,7 @@ const ROTULO_STATUS: Record<
 > = {
   atencao: { status: 'fora', texto: 'Atenção' },
   dentro: { status: 'dentro', texto: 'Dentro da meta' },
-  insuficiente: { status: 'sem-referencia', texto: 'Amostra insuficiente' },
+  insuficiente: { status: 'sem-referencia', texto: 'Amostra pequena' },
   'sem-meta': { status: 'sem-meta', texto: 'Sem meta numérica' },
 }
 

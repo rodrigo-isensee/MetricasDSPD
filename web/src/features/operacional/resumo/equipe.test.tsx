@@ -216,7 +216,7 @@ describe('Resumo: filtro Equipe por bloco (097 L5)', () => {
     const p85 = await espera('p85')
     await waitFor(() =>
       expect(within(p85).getByTestId('numero-p85-insuficiente')).toHaveTextContent(
-        'Poucos itens entregues (14) para uma conta confiável: o mínimo é 20. Por isso não mostramos o prazo.',
+        'Amostra pequena: 14 itens entregues, sem prazo calculado.',
       ),
     )
     expect(within(p85).queryByTestId('numero-p85-valor')).toBeNull()

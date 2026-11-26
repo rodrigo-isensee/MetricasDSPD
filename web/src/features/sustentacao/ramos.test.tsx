@@ -306,7 +306,7 @@ describe('S5: evolução mensal com poucos meses (Q2) e amostra pequena', () => 
     expect(within(el).getByTestId('s5-poucos-meses')).toHaveTextContent(
       /Só há 1 mês com dado \(.+\)\./,
     )
-    expect(within(el).getByTestId('selo-amostra-pequena')).toHaveTextContent('5 itens')
+    expect(within(el).getByTestId('selo-amostra-pequena')).toHaveTextContent('5 chamados')
   })
   it('com 2 meses diz meses no plural', async () => {
     renderizarCartao(<CartaoS5 filtros={FILTROS_SUSTENTACAO} />, {

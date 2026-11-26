@@ -271,7 +271,7 @@ describe('O2 idade (B1 a B3)', () => {
     expect(await within(el).findByTestId('amostra-insuficiente-O2')).toHaveTextContent(
       'Amostra pequena: 12 itens',
     )
-    expect(within(el).getByRole('tab', { name: /amostra insuficiente/ })).toBeInTheDocument()
+    expect(within(el).getByRole('tab', { name: /amostra pequena/ })).toBeInTheDocument()
     expect(within(el).getByTestId('o2-lista')).toHaveTextContent('Titulo A')
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     expect(within(el).queryByText('P95')).not.toBeInTheDocument()

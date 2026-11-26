@@ -126,6 +126,21 @@ describe('selo de amostra pequena (critério 10)', () => {
     expect(selo).toHaveTextContent('Amostra pequena: 1 item. Use com cuidado.')
     expect(selo).not.toHaveTextContent(/20|mínimo/)
   })
+
+  it('diz a unidade certa, no singular e no plural', () => {
+    const { rerender } = render(<SeloAmostraPequena n={8} unidade="sprint" />)
+    expect(screen.getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 8 sprints.',
+    )
+    rerender(<SeloAmostraPequena n={1} unidade="frente" />)
+    expect(screen.getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 1 frente.',
+    )
+    rerender(<SeloAmostraPequena n={3} unidade="avaliacao" />)
+    expect(screen.getByTestId('selo-amostra-pequena')).toHaveTextContent('3 avaliações')
+    rerender(<SeloAmostraPequena n={2} unidade="chamado" />)
+    expect(screen.getByTestId('selo-amostra-pequena')).toHaveTextContent('2 chamados')
+  })
 })
 
 describe('mês em andamento nas linhas (B3)', () => {

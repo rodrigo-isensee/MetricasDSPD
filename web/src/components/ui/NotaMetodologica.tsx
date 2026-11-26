@@ -83,8 +83,8 @@ export function BlocoNota({ id, aberta, nota, nestaTela, testid }: BlocoProps) {
           <li>Filtros aplicados: {nestaTela?.filtros ?? 'nenhum'}</li>
           <li>Base amostral: {nestaTela?.base ?? 'não informada'}</li>
           <li>
-            Amostra pequena: com poucos itens o valor aparece sempre com o aviso e o número de
-            itens.
+            Amostra pequena: se o valor existe, aparece com o aviso e o número de itens; se ainda
+            não foi calculado, aparece só o aviso e o número.
           </li>
         </ul>
       </section>

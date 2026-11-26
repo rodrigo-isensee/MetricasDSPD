@@ -104,7 +104,7 @@ describe('Espera invisível por nível, segmentada', () => {
   it('aba com amostra insuficiente continua selecionável: nenhuma das duas visões é publicada', async () => {
     const { el } = await pronto('EI-FL1')
     const aba = within(el).getByRole('tab', { name: /Dívida técnica/ })
-    expect(aba).toHaveTextContent('amostra insuficiente')
+    expect(aba).toHaveTextContent('amostra pequena')
     await userEvent.click(aba)
     const ins = within(el).getByTestId('amostra-insuficiente-EI-FL1')
     expect(ins).toHaveTextContent(/Amostra pequena: 7 itens/)

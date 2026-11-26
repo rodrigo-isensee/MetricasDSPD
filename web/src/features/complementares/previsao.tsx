@@ -1,7 +1,13 @@
 import { useState } from 'react'
-import { MINIMO_AMOSTRA, type FiltrosFluxo } from '@metricas-dspd/contratos'
+import { type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras } from '@/components/charts'
-import { AmostraInsuficiente, SemPrioridade, SeletorLocal, TabelaDados } from '@/components/ui'
+import {
+  AmostraInsuficiente,
+  SemPrioridade,
+  SeletorLocal,
+  SeloAmostraPequena,
+  TabelaDados,
+} from '@/components/ui'
 import { LegendaPrevisao } from '@/components/ui/LegendaPrevisao'
 import { useMetrica } from '@/data'
 import {
@@ -27,13 +33,40 @@ const periodos = (n: number, g: 'dia' | 'semana') =>
 
 type Pct = { p50: number; p85: number; p95: number }
 
+/** Previsão do servidor: `ok` (20 ou mais) ou `insuficiente`, com `valor` quando o servidor o manda (decisão 11a). */
+type PrevisaoServidor<V> =
+  { status: 'ok'; valor: V } | { status: 'insuficiente'; valor?: V | undefined }
+
+/** Tem número para mostrar (ok, ou amostra pequena com valor). */
+const temValor = (p: PrevisaoServidor<unknown>) => p.status === 'ok' || p.valor !== undefined
+/** Amostra pequena: o valor existe, mas vem de menos itens do que o servidor publica sem ressalva. */
+const ePequena = (p: PrevisaoServidor<unknown>) =>
+  p.status === 'insuficiente' && p.valor !== undefined
+/** Texto da célula: o valor (com "amostra pequena" quando for o caso) ou o aviso sem valor. */
+const celulaPrevisao = <V,>(
+  p: PrevisaoServidor<V>,
+  texto: (v: V) => string,
+  base: { n: number; unidade: 'item' | 'frente' },
+) => {
+  const aviso = `amostra pequena: ${fmtInteiro(base.n)} ${plural(base.n, base.unidade, base.unidade === 'item' ? 'itens' : 'frentes')}`
+  return p.valor === undefined
+    ? `${aviso}, sem valor calculado`
+    : ePequena(p)
+      ? `${texto(p.valor)} (${aviso})`
+      : texto(p.valor)
+}
+
 /** T6: previsão probabilística por prioridade (Monte Carlo sobre a vazão semanal). */
 export function CartaoT6({ filtros }: P) {
   const q = useMetrica('T6', filtros)
   const [classe, setClasse] = useState<string | null>(null)
   const d = q.dados
   const atual = d?.classes.find((c) => c.classe === classe) ?? d?.classes[0]
-  const algumaOk = !!d?.classes.some((c) => c.n >= 20)
+  const previsoesDe = (c: {
+    termino: { previsao: PrevisaoServidor<unknown> }[]
+    itens: { previsao: PrevisaoServidor<unknown> }[]
+  }) => [...c.termino.map((t) => t.previsao), ...c.itens.map((t) => t.previsao)]
+  const algumaOk = !!d?.classes.some((c) => previsoesDe(c).some(temValor))
   return (
     <CartaoComplementar
       id="T6"
@@ -59,14 +92,15 @@ export function CartaoT6({ filtros }: P) {
               valor: c.classe,
               rotulo: c.classe,
               contagem: c.n,
-              insuficiente: c.n < 20,
+              insuficiente: previsoesDe(c).some(ePequena) || !previsoesDe(c).some(temValor),
             }))}
           >
             <div className="mt-3 flex flex-col gap-3">
-              {atual.n < 20 ? (
+              {!previsoesDe(atual).some(temValor) ? (
                 <AmostraInsuficiente n={atual.n} codigo="T6" oQue="A previsão" />
               ) : (
                 <>
+                  {previsoesDe(atual).some(ePequena) && <SeloAmostraPequena n={atual.n} />}
                   <LegendaPrevisao />
                   <TabelaDados
                     codigo="T6-termino"
@@ -78,9 +112,15 @@ export function CartaoT6({ filtros }: P) {
                       { chave: 'p95', titulo: 'P95', termo: 'prev-p95', alinhar: 'direita' },
                     ]}
                     linhas={atual.termino.map((t) => {
-                      const v = t.previsao.status === 'ok' ? t.previsao.valor : undefined
                       const c = (k: keyof Pct) =>
-                        v ? periodos(v.periodos[k], v.granularidade) : 'amostra insuficiente'
+                        celulaPrevisao(
+                          t.previsao,
+                          (v) => periodos(v.periodos[k], v.granularidade),
+                          {
+                            n: atual.n,
+                            unidade: 'item',
+                          },
+                        )
                       return { n: fmtInteiro(t.itens), p50: c('p50'), p85: c('p85'), p95: c('p95') }
                     })}
                   />
@@ -94,9 +134,11 @@ export function CartaoT6({ filtros }: P) {
                       { chave: 'p95', titulo: 'P95', termo: 'prev-itens-p95', alinhar: 'direita' },
                     ]}
                     linhas={atual.itens.map((t) => {
-                      const v = t.previsao.status === 'ok' ? t.previsao.valor : undefined
                       const c = (k: keyof Pct) =>
-                        v ? `${fmtInteiro(v.itens[k])} itens` : 'amostra insuficiente'
+                        celulaPrevisao(t.previsao, (v) => fmtInteiro(v.itens[k]) + ' itens', {
+                          n: atual.n,
+                          unidade: 'item',
+                        })
                       return {
                         s: fmtInteiro(t.semanas),
                         p50: c('p50'),
@@ -154,19 +196,21 @@ export function CartaoT8({ filtros }: P) {
   const q = useMetrica('T8', filtros)
   const d = q.dados
   const ag = d?.agregado
-  const pct = (t: { status: string; pct?: number }) => (t.status === 'ok' ? (t.pct ?? null) : null)
-  // dado real: abaixo de 20 sprints no recorte nada é publicado, e o "k de n" do agregado conta sprints, não itens
+  const pct = (t: { status: string; pct?: number }) => t.pct ?? null
+  // dado real: o "k de n" do agregado conta sprints, não itens. De 1 a 19 sprints o servidor pode mandar o percentual (11a):
+  // ele aparece com "amostra pequena" e o número de sprints; sem percentual, só o aviso.
   const nSprints = d?.sprintsNoRecorte
-  const poucas = nSprints !== undefined && nSprints < MINIMO_AMOSTRA
+  const poucas = ag?.entreguePct.status === 'insuficiente' && nSprints !== undefined
+  const comValor = ag?.entreguePct.pct !== undefined
   return (
     <CartaoComplementar
       id="T8"
       q={q}
-      baseVariante={ag?.entreguePct.status === 'ok' ? 'ok' : 'insuficiente'}
+      baseVariante={comValor ? 'ok' : 'insuficiente'}
       complementoVazio={(r) => notaForaDaContaT8(r.foraDaConta, true)}
       leitura={
-        poucas
-          ? `Só ${fmtInteiro(nSprints)} ${plural(nSprints, 'sprint', 'sprints')} no recorte: abaixo de ${MINIMO_AMOSTRA} não se publica estatística; amplie o período para ver a taxa.`
+        poucas && !comValor
+          ? `Só ${fmtInteiro(nSprints)} ${plural(nSprints, 'sprint', 'sprints')} no recorte: amostra pequena, sem taxa calculada; amplie o período para ver a taxa.`
           : ag
             ? `No conjunto das sprints, ${textoTaxa(ag.entreguePct)} do comprometido foi entregue e ${textoTaxa(ag.naoPlanejadoPct)} da entrada não foi planejada.`
             : undefined
@@ -175,15 +219,25 @@ export function CartaoT8({ filtros }: P) {
       {(r) => (
         <div className="flex flex-col gap-3">
           {notaForaDaContaT8(r.foraDaConta)}
+          {poucas && comValor && <SeloAmostraPequena n={nSprints} unidade="sprint" />}
           <Barras
             descricao="Por sprint: % do comprometido entregue e % de entrada não planejada"
             unidade="%"
             formatar={(v) => fmtPct(v, 0)}
-            categorias={r.sprints.map((s) => ({
-              rotulo: fmtData(s.fim).slice(0, 5),
-              emAndamento: s.emAndamento,
-              valores: { entregue: pct(s.entreguePct), naoPlanejado: pct(s.naoPlanejadoPct) },
-            }))}
+            categorias={r.sprints.map((s) => {
+              const fim = fmtData(s.fim).slice(0, 5)
+              const pequena = s.entreguePct.status === 'insuficiente'
+              const n = s.entreguePct.n
+              return {
+                // Tooltip e leitor de tela: a sprint com poucos itens diz "amostra pequena" junto do número.
+                rotulo: pequena
+                  ? `${fim} (amostra pequena: ${fmtInteiro(n)} ${plural(n, 'item', 'itens')})`
+                  : fim,
+                ...(pequena ? { eixo: { curto: fim } } : {}),
+                emAndamento: s.emAndamento,
+                valores: { entregue: pct(s.entreguePct), naoPlanejado: pct(s.naoPlanejadoPct) },
+              }
+            })}
             series={[
               { chave: 'entregue', rotulo: 'Entregue do comprometido', cor: 1, padrao: 'liso' },
               { chave: 'naoPlanejado', rotulo: 'Entrada não planejada', cor: 2, padrao: 'hachura' },
@@ -191,7 +245,7 @@ export function CartaoT8({ filtros }: P) {
           />
           <TabelaDados
             codigo="T8-detalhe"
-            legenda="Sprints: comprometido, entregue, carry-over e entrada não planejada, por sprint; abaixo de 20 sprints no recorte nada é publicado"
+            legenda="Sprints: comprometido, entregue, carry-over e entrada não planejada, por sprint; com poucas sprints no recorte a taxa leva o aviso de amostra pequena"
             colunas={[
               { chave: 'n', titulo: 'Sprint' },
               { chave: 's', titulo: 'Fim' },
@@ -231,7 +285,9 @@ export function CartaoT15({ filtros }: P) {
   const q = useMetrica('T15', filtros)
   const d = q.dados
   const est = d?.estatistica
-  const ok = est?.status === 'ok' ? est.valor : null
+  // Decisão 11a: de 1 a 19 sprints o servidor pode mandar o valor; entra com o selo e o n.
+  const ok = est?.valor ?? null
+  const pequena = est?.status === 'insuficiente' && ok !== null
   return (
     <CartaoComplementar
       id="T15"
@@ -242,14 +298,15 @@ export function CartaoT15({ filtros }: P) {
       leitura={
         d
           ? ok
-            ? `50 de cada 100 sprints duram até ${fmtDiasUteis(ok.p50)} e 85 de cada 100 duram até ${fmtDiasUteis(ok.p85)}; a média é ${fmtDiasUteis(ok.media)}.`
-            : `Só ${fmtInteiro(d.sprintsNoRecorte)} ${plural(d.sprintsNoRecorte, 'sprint', 'sprints')} no recorte: abaixo de 20 não se publica estatística.`
+            ? `50 de cada 100 sprints duram até ${fmtDiasUteis(ok.p50)} e 85 de cada 100 duram até ${fmtDiasUteis(ok.p85)}; a média é ${fmtDiasUteis(ok.media)}${pequena ? ` (amostra pequena: ${fmtInteiro(d.sprintsNoRecorte)} ${plural(d.sprintsNoRecorte, 'sprint', 'sprints')})` : ''}.`
+            : `Só ${fmtInteiro(d.sprintsNoRecorte)} ${plural(d.sprintsNoRecorte, 'sprint', 'sprints')} no recorte: amostra pequena, sem valor calculado.`
           : undefined
       }
     >
       {(r) => (
         <div className="flex flex-col gap-3">
           {notaForaDaContaT8(r.foraDaConta)}
+          {ok && pequena && <SeloAmostraPequena n={r.sprintsNoRecorte} unidade="sprint" />}
           {ok ? (
             <TabelaDados
               codigo="T15"
@@ -353,7 +410,7 @@ export function CartaoE4({ filtros }: P) {
 export function CartaoE5({ filtros }: P) {
   const q = useMetrica('E5', filtros)
   const d = q.dados
-  const algumaOk = !!d?.projetos.some((p) => p.previsao.status === 'ok')
+  const algumaOk = !!d?.projetos.some((p) => temValor(p.previsao))
   return (
     <CartaoComplementar
       id="E5"
@@ -371,6 +428,9 @@ export function CartaoE5({ filtros }: P) {
     >
       {(r) => (
         <div className="flex flex-col gap-3">
+          {d?.projetos.some((p) => ePequena(p.previsao)) && (
+            <SeloAmostraPequena n={r.vazaoSemanal.n} unidade="frente" />
+          )}
           {algumaOk && <LegendaPrevisao />}
           {!algumaOk && (
             <AmostraInsuficiente
@@ -394,9 +454,11 @@ export function CartaoE5({ filtros }: P) {
               { chave: 'p95', titulo: 'P95', termo: 'prev-p95', alinhar: 'direita' },
             ]}
             linhas={r.projetos.map((p) => {
-              const v = p.previsao.status === 'ok' ? p.previsao.valor : undefined
               const c = (k: keyof Pct) =>
-                v ? periodos(v.periodos[k], v.granularidade) : 'amostra insuficiente'
+                celulaPrevisao(p.previsao, (v) => periodos(v.periodos[k], v.granularidade), {
+                  n: r.vazaoSemanal.n,
+                  unidade: 'frente',
+                })
               return {
                 p: p.projeto,
                 fr: fmtInteiro(p.frentesRestantes),

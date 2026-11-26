@@ -96,6 +96,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
             itens={classes.map((c) => ({
               valor: slug(c.classe),
               rotulo: c.classe,
+              contagem: c.estatistica.n,
               insuficiente: c.estatistica.status === 'insuficiente',
             }))}
           >

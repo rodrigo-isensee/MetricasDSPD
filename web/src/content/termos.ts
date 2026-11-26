@@ -140,7 +140,7 @@ export const TERMOS: readonly Termo[] = [
   n(
     'minimo-20',
     'Amostra pequena',
-    'Com poucos itens o percentil oscila demais de uma semana para outra. O valor aparece sempre com o aviso de amostra pequena e o número de itens: use com cuidado.',
+    'Com poucos itens o percentil oscila demais de uma semana para outra. Com valor calculado, ele aparece com o aviso de amostra pequena e quantos itens; sem valor, aparece só o aviso.',
   ),
   n(
     'monte-carlo',

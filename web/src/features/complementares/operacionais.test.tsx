@@ -641,7 +641,9 @@ describe('O26 Passagens de mão', () => {
     expect(within(el).getByTestId('o26-selo')).toHaveTextContent('Conta trocas, nunca quem.')
     const linhas = within(within(el).getByTestId('tabela-O26')).getAllByRole('row').slice(1)
     expect(linhas[0]).toHaveTextContent(/0\s*30\s*42,9%\s*7 dias úteis/)
-    expect(linhas[2]).toHaveTextContent(/2\s*10\s*— menos de 20\s*— amostra insuficiente/)
+    expect(linhas[2]).toHaveTextContent(
+      /2\s*10\s*10 de 70 \(amostra pequena, sem percentual\)\s*— amostra insuficiente/,
+    )
     expect(linhas[4]).toHaveTextContent(/4 ou mais\s*1/)
     expect(el).toHaveTextContent('Dados fictícios')
   })

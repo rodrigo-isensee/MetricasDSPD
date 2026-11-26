@@ -86,7 +86,7 @@ describe('textos da Visão geral', () => {
 })
 
 describe('Página Visão geral: ramos', () => {
-  it('indicador com amostra insuficiente mostra o selo "Amostra insuficiente" e nenhum número', async () => {
+  it('indicador com amostra pequena sem valor mostra o selo "Amostra pequena" e o n, sem número', async () => {
     renderizarApp(
       '/',
       new FonteAjustada({
@@ -103,7 +103,7 @@ describe('Página Visão geral: ramos', () => {
     )
     const nivel = await screen.findByTestId('nivel-operacional')
     await waitFor(() =>
-      expect(within(nivel).getAllByText('Amostra insuficiente').length).toBeGreaterThan(0),
+      expect(within(nivel).getAllByText('Amostra pequena').length).toBeGreaterThan(0),
     )
   })
 

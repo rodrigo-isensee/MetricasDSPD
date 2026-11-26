@@ -46,7 +46,9 @@ describe('propsCartao e utilitários de cartão', () => {
     expect(slug('Dívida técnica')).toBe('divida-tecnica')
     expect(isoDoDia(diaNum('2026-10-09'))).toBe('2026-10-09')
     expect(textoTaxa({ status: 'ok', k: 5, n: 25, pct: 20.04 })).toBe('20%')
-    expect(textoTaxa({ status: 'insuficiente', k: 3, n: 10 })).toBe('3 de 10')
+    expect(textoTaxa({ status: 'insuficiente', k: 3, n: 10 })).toBe(
+      '3 de 10 (amostra pequena, sem percentual)',
+    )
   })
 })
 

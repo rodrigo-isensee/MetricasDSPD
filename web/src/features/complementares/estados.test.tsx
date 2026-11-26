@@ -228,13 +228,13 @@ describe('S11: conversão e chamados fora do fluxo', () => {
     expect(el).not.toHaveTextContent('a base ainda não liga')
   })
   const insuficiente = (n: number) => ({ status: 'insuficiente', k: 0, n })
-  it('conversão insuficiente: texto de amostra insuficiente, sem "0 de 13" e sem percentual', async () => {
+  it('conversão pequena sem percentual: aviso com o n, sem "0 de 13" e sem percentual', async () => {
     const el = await abrir(new FonteS11(0, false, {}, insuficiente(13)))
     const bloco = await within(el).findByTestId('s11-conversao')
     expect(bloco).toHaveTextContent(
-      'Avaliações que viraram Registro de Problema: Amostra insuficiente (13 avaliações)',
+      'Avaliações que viraram Registro de Problema: Amostra pequena (13 avaliações), sem percentual',
     )
-    expect(bloco).toHaveTextContent('há 13 avaliações registradas e são precisas pelo menos 20')
+    expect(bloco).toHaveTextContent('há 13 avaliações registradas, amostra pequena')
     expect(bloco).toHaveTextContent('Isto não significa zero.')
     expect(el).not.toHaveTextContent('0 de 13')
     expect(bloco).not.toHaveTextContent('%')
@@ -243,8 +243,18 @@ describe('S11: conversão e chamados fora do fluxo', () => {
   it('conversão insuficiente com 1 avaliação: singular', async () => {
     const el = await abrir(new FonteS11(0, false, {}, insuficiente(1)))
     const bloco = await within(el).findByTestId('s11-conversao')
-    expect(bloco).toHaveTextContent('Amostra insuficiente (1 avaliação)')
+    expect(bloco).toHaveTextContent('Amostra pequena (1 avaliação), sem percentual')
     expect(bloco).toHaveTextContent('há 1 avaliação registradas')
+  })
+  it('L11 (11a): conversão pequena COM percentual mostra o número, "amostra pequena" e o n', async () => {
+    const el = await abrir(
+      new FonteS11(0, false, {}, { status: 'insuficiente', k: 4, n: 13, pct: 30.8 }),
+    )
+    const bloco = await within(el).findByTestId('s11-conversao')
+    expect(bloco).toHaveTextContent(
+      'Avaliações que viraram Registro de Problema: 30,8% (4 de 13, amostra pequena)',
+    )
+    expect(bloco).toHaveTextContent('Amostra pequena: 13 avaliações registradas')
   })
   it('fora da conversão: 0 e ausente não mostram a frase', async () => {
     for (const extra of [{ foraDaConversao: 0 }, { foraDaConversao: undefined }]) {

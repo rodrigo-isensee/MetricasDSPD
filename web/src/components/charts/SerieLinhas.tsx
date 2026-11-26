@@ -121,9 +121,7 @@ export function SerieLinhas({
     ...Object.fromEntries(
       cfg.map((s) => [
         s.chave,
-        p.valores[s.chave] == null
-          ? '— amostra insuficiente'
-          : formatar(p.valores[s.chave] as number),
+        p.valores[s.chave] == null ? '— amostra pequena' : formatar(p.valores[s.chave] as number),
       ]),
     ),
   }))

@@ -40,6 +40,11 @@ export function CartaoO5({ filtros }: P) {
     t.estatistica.status === 'ok' ? [{ tipo: t.tipo, ...t.estatistica.valor }] : [],
   )
   const faltam = (d?.tipos ?? []).filter((t) => t.estatistica.status === 'insuficiente')
+  const pequenas = faltam.flatMap((t) =>
+    t.estatistica.status === 'insuficiente' && t.estatistica.valor
+      ? [{ rotulo: t.tipo, n: t.n, valor: t.estatistica.valor }]
+      : [],
+  )
   const primeiro = ok[0]
   return (
     <CartaoComplementar
@@ -47,12 +52,14 @@ export function CartaoO5({ filtros }: P) {
       q={q}
       periodo={filtros.periodo}
       janelaPercentis={d?.janelaPercentis}
-      baseVariante={ok.length === 0 ? 'insuficiente' : 'ok'}
+      baseVariante={ok.length === 0 && pequenas.length === 0 ? 'insuficiente' : 'ok'}
       leitura={
         d
           ? primeiro
             ? `Em ${primeiro.tipo}, o item típico passa ${fmtPct(primeiro.medianaPct, 0)} do tempo sendo trabalhado; o resto é fila e bloqueio.`
-            : 'Nenhum tipo tem 20 itens: a eficiência não é publicada.'
+            : pequenas[0]
+              ? `Em ${pequenas[0].rotulo}, o item típico passa ${fmtPct(pequenas[0].valor.medianaPct, 0)} do tempo sendo trabalhado (amostra pequena: ${fmtInteiro(pequenas[0].n)} ${pequenas[0].n === 1 ? 'item' : 'itens'}).`
+              : 'Eficiência ainda sem valor calculado: poucos itens em todos os tipos.'
           : undefined
       }
     >
@@ -93,12 +100,23 @@ export function CartaoO5({ filtros }: P) {
               }))}
             />
           )}
-          {ok.length === 0 && (
+          {ok.length === 0 && pequenas.length === 0 && (
             <AmostraInsuficiente n={maiorN(faltam)} codigo="O5" oQue="Eficiência de fluxo" />
           )}
-          {ok.length > 0 && (
-            <ListaInsuficientes itens={faltam.map((t) => ({ rotulo: t.tipo, n: t.n }))} />
-          )}
+          <ListaInsuficientes
+            itens={faltam.map((t) => {
+              const v = t.estatistica.valor
+              return {
+                rotulo: t.tipo,
+                n: t.n,
+                ...(v
+                  ? {
+                      valor: `mediana por item ${fmtPct(v.medianaPct, 0)}, razão agregada ${fmtPct(v.agregadaPct, 0)}`,
+                    }
+                  : {}),
+              }
+            })}
+          />
           <Leia>
             Leia ao lado do tempo de ciclo (O3). Fila e bloqueio contam como não-execução. A barra
             mostra o item típico (a mediana); a razão agregada, na tabela, vê o conjunto: quanto do
@@ -118,6 +136,11 @@ export function CartaoO6({ filtros }: P) {
     c.estatistica.status === 'ok' ? [{ classe: c.classe, ...c.estatistica.valor }] : [],
   )
   const faltam = (d?.classes ?? []).filter((c) => c.estatistica.status === 'insuficiente')
+  const pequenas = faltam.flatMap((c) =>
+    c.estatistica.status === 'insuficiente' && c.estatistica.valor
+      ? [{ classe: c.classe, n: c.n, ...c.estatistica.valor }]
+      : [],
+  )
   const primeiro = ok[0]
   return (
     <CartaoComplementar
@@ -125,14 +148,16 @@ export function CartaoO6({ filtros }: P) {
       q={q}
       periodo={filtros.periodo}
       janelaPercentis={d?.janelaPercentis}
-      baseVariante={ok.length === 0 ? 'insuficiente' : 'ok'}
+      baseVariante={ok.length === 0 && pequenas.length === 0 ? 'insuficiente' : 'ok'}
       leitura={
         d
           ? primeiro
             ? `Em ${primeiro.classe}, o prazo seguro é ${fmtNumero(primeiro.razao, 1)} vezes o tempo típico (${fmtDiasUteis(primeiro.p85)} contra ${fmtDiasUteis(primeiro.p50)}).`
-            : maioriaSemPrioridade(d.semPrioridade)
-              ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem 20 itens e a razão não é publicada.'
-              : 'Nenhuma prioridade tem 20 itens: a razão não é publicada.'
+            : pequenas[0]
+              ? `Em ${pequenas[0].classe}, o prazo seguro é ${fmtNumero(pequenas[0].razao, 1)} vezes o tempo típico (${fmtDiasUteis(pequenas[0].p85)} contra ${fmtDiasUteis(pequenas[0].p50)}); amostra pequena: ${fmtInteiro(pequenas[0].n)} ${pequenas[0].n === 1 ? 'item' : 'itens'}.`
+              : maioriaSemPrioridade(d.semPrioridade)
+                ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem valor calculado para a razão.'
+                : 'Nenhuma prioridade tem valor calculado para a razão: poucos itens.'
           : undefined
       }
     >
@@ -151,16 +176,25 @@ export function CartaoO6({ filtros }: P) {
               ]}
             />
           )}
-          {ok.length === 0 && (
+          {ok.length === 0 && pequenas.length === 0 && (
             <AmostraInsuficiente
               n={maiorN(faltam)}
               codigo="O6"
               oQue="A razão entre o prazo seguro (P85) e o tempo típico (P50)"
             />
           )}
-          {ok.length > 0 && (
-            <ListaInsuficientes itens={faltam.map((c) => ({ rotulo: c.classe, n: c.n }))} />
-          )}
+          <ListaInsuficientes
+            itens={faltam.map((c) => {
+              const v = c.estatistica.valor
+              return {
+                rotulo: c.classe,
+                n: c.n,
+                ...(v
+                  ? { valor: `prazo seguro ${fmtNumero(v.razao, 1)} vezes o tempo típico` }
+                  : {}),
+              }
+            })}
+          />
           <SemPrioridade {...r.semPrioridade} universo="itens entregues" codigo="O6" />
           <Leia>Referência de leitura, não meta de pessoa. Leia com O3 e O8.</Leia>
         </div>
@@ -171,7 +205,7 @@ export function CartaoO6({ filtros }: P) {
 
 const FAIXAS_O8 = [...TAMANHOS_REGUA, 'Sem tamanho'] as const
 
-/** Seis faixas sempre na mesma ordem, "Sem tamanho" por último (só se existir). Faixa vazia diz "sem entregas", nunca 0; abaixo de 20, amostra insuficiente. */
+/** Seis faixas sempre na mesma ordem, "Sem tamanho" por último (só se existir). Faixa vazia diz "sem entregas", nunca 0; com poucos itens, amostra pequena e o n. */
 function FaixasPorTamanho({
   tipo,
   faixas,
@@ -190,8 +224,10 @@ function FaixasPorTamanho({
             x == null || x.n === 0
               ? 'sem entregas neste tamanho'
               : x.mediana == null
-                ? `amostra insuficiente (${fmtInteiro(x.n)} de ${MINIMO_AMOSTRA} itens mínimos)`
-                : `tempo típico ${fmtDiasUteis(x.mediana)} (${fmtInteiro(x.n)} itens)`
+                ? `amostra pequena (${fmtInteiro(x.n)} ${x.n === 1 ? 'item' : 'itens'}), sem tempo típico calculado`
+                : x.n < MINIMO_AMOSTRA
+                  ? `tempo típico ${fmtDiasUteis(x.mediana)} (amostra pequena: ${fmtInteiro(x.n)} ${x.n === 1 ? 'item' : 'itens'})`
+                  : `tempo típico ${fmtDiasUteis(x.mediana)} (${fmtInteiro(x.n)} itens)`
           return (
             <li key={f}>
               {f}: {texto}
@@ -207,10 +243,17 @@ function FaixasPorTamanho({
 export function CartaoO8({ filtros }: P) {
   const q = useMetrica('O8', filtros)
   const d = q.dados
+  // Decisão 11a: de 1 a 19 itens o servidor pode mandar o valor; ele entra na tabela com o aviso e o n.
   const ok = (d?.tipos ?? []).flatMap((t) =>
-    t.estatistica.status === 'ok' ? [{ ...t, v: t.estatistica.valor }] : [],
+    t.estatistica.status === 'ok'
+      ? [{ ...t, v: t.estatistica.valor, pequena: false }]
+      : t.estatistica.valor
+        ? [{ ...t, v: t.estatistica.valor, pequena: true }]
+        : [],
   )
-  const faltam = (d?.tipos ?? []).filter((t) => t.estatistica.status === 'insuficiente')
+  const faltam = (d?.tipos ?? []).filter(
+    (t) => t.estatistica.status === 'insuficiente' && !t.estatistica.valor,
+  )
   const primeiro = ok[0]
   const divide = d?.motivoPorTamanho == null
   const comTamanho = divide
@@ -231,8 +274,8 @@ export function CartaoO8({ filtros }: P) {
       leitura={
         d
           ? primeiro
-            ? `Em ${primeiro.tipo}, o tempo típico em execução é ${fmtDiasUteis(primeiro.v.mediana)} e o prazo seguro (P85) é ${fmtDiasUteis(primeiro.v.p85)}.`
-            : 'Nenhum tipo tem 20 itens: as estatísticas de tamanho não são publicadas.'
+            ? `Em ${primeiro.tipo}, o tempo típico em execução é ${fmtDiasUteis(primeiro.v.mediana)} e o prazo seguro (P85) é ${fmtDiasUteis(primeiro.v.p85)}${primeiro.pequena ? ` (amostra pequena: ${fmtInteiro(primeiro.n)} ${primeiro.n === 1 ? 'item' : 'itens'})` : ''}.`
+            : 'As estatísticas de tamanho ainda não têm valor calculado: poucos itens em todos os tipos.'
           : undefined
       }
     >
@@ -256,7 +299,7 @@ export function CartaoO8({ filtros }: P) {
               ]}
               linhas={ok.map((t) => ({
                 tipo: t.tipo,
-                n: fmtInteiro(t.n),
+                n: t.pequena ? `${fmtInteiro(t.n)} (amostra pequena)` : fmtInteiro(t.n),
                 mediana: fmtDiasUteis(t.v.mediana),
                 p85: fmtDiasUteis(t.v.p85),
                 media: fmtDiasUteis(t.v.media),
@@ -324,7 +367,11 @@ export function CartaoO8({ filtros }: P) {
               {semTamanho.length === 1 ? 'dele estão' : 'deles estão'} na tabela acima.
             </p>
           )}
-          <Leia>Nunca a média isolada: leia ao lado do tempo de ciclo (O3) e da vazão (O4).</Leia>
+          <Leia>
+            Nunca a média isolada: leia ao lado do tempo de ciclo (O3) e da vazão (O4). Na divisão
+            por tamanho, quando o servidor manda o tempo típico de uma faixa com menos de 20 itens,
+            ele aparece com o aviso de amostra pequena e quantos itens.
+          </Leia>
         </div>
       )}
     </CartaoComplementar>

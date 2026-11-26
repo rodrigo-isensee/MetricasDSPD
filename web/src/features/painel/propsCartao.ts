@@ -53,14 +53,20 @@ export const diaNum = (iso: string): number =>
   Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000)
 export const isoDoDia = (n: number): string => new Date(n * 86_400_000).toISOString().slice(0, 10)
 
-/** Taxa já decidida pela biblioteca: percentual com 20 itens ou mais, "k de n" abaixo (4.0.2). */
+/**
+ * Taxa já decidida pelo servidor: percentual com 20 itens ou mais; de 1 a 19, o percentual (se o servidor mandou, ADR 0039)
+ * sempre com "k de n" e "amostra pequena"; sem percentual, "k de n" também com a marca (só 20 ou mais sai nu).
+ */
 export function textoTaxa(t: {
   status: 'ok' | 'insuficiente'
   k: number
   n: number
   pct?: number
 }): string {
-  return t.status === 'ok' && t.pct !== undefined
-    ? `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(t.pct)}%`
-    : `${t.k} de ${t.n}`
+  if (t.pct === undefined)
+    return t.status === 'ok'
+      ? `${t.k} de ${t.n}`
+      : `${t.k} de ${t.n} (amostra pequena, sem percentual)`
+  const pct = `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(t.pct)}%`
+  return t.status === 'ok' ? pct : `${pct} (${t.k} de ${t.n}, amostra pequena)`
 }

@@ -5,6 +5,7 @@ import {
   maioriaSemPrioridade,
   SemPrioridade,
   SeletorLocal,
+  SeloAmostraPequena,
   TabelaDados,
   useCartaoVisivel,
 } from '@/components/ui'
@@ -37,19 +38,24 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
   const d = q.dados
   const [aba, setAba] = useParametroLocal('t1', VALORES, 'media')
   const classes = d?.classes ?? []
+  // Decisão 11a: de 1 a 19 itens o servidor pode mandar o valor; a barra aparece com "amostra pequena" e o n.
   const publicadas = classes.flatMap((c) =>
-    c.estatistica.status === 'ok' ? [{ c, e: c.estatistica }] : [],
+    c.estatistica.valor
+      ? [{ c, e: { valor: c.estatistica.valor }, pequena: c.estatistica.status === 'insuficiente' }]
+      : [],
   )
-  const insuficientes = classes.filter((c) => c.estatistica.status === 'insuficiente')
+  const insuficientes = classes.filter(
+    (c) => c.estatistica.status === 'insuficiente' && !c.estatistica.valor,
+  )
   const sel = publicadas.find((x) => slug(x.c.classe) === aba)
   const atual = sel ?? publicadas[0]
   const janela = d?.janelaPercentis
   const leitura = sel
-    ? `Para a prioridade ${sel.c.classe}, a mediana do lead time é ${fmtDiasUteis(sel.e.valor.total.p50)}; ${fmtDiasUteis(sel.e.valor.blocos.fila)} de fila (mediana), ${fmtPct(sel.e.valor.fracaoFilaPct)} do tempo antes de a equipe assumir o pedido.`
+    ? `Para a prioridade ${sel.c.classe}, a mediana do lead time é ${fmtDiasUteis(sel.e.valor.total.p50)}; ${fmtDiasUteis(sel.e.valor.blocos.fila)} de fila (mediana), ${fmtPct(sel.e.valor.fracaoFilaPct)} do tempo antes de a equipe assumir o pedido${sel.pequena ? ` (amostra pequena: ${fmtInteiro(sel.c.n)} ${sel.c.n === 1 ? 'item' : 'itens'})` : ''}.`
     : publicadas.length === 0 && d
       ? maioriaSemPrioridade(d.semPrioridade)
-        ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem amostra suficiente para publicar o lead time.'
-        : 'Nenhuma prioridade tem amostra suficiente para publicar o lead time.'
+        ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem valor calculado para o lead time.'
+        : 'Nenhuma prioridade tem valor calculado para o lead time: poucos itens.'
       : undefined
   return (
     <CartaoMetrica
@@ -68,8 +74,8 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
               modo="empilhado"
               unidade="dias úteis"
               formatar={(v) => fmtInteiro(v)}
-              categorias={publicadas.map(({ c, e }) => ({
-                rotulo: `${c.classe} (P85 do total: ${fmtDiasUteis(e.valor.total.p85, 0)})`,
+              categorias={publicadas.map(({ c, e, pequena }) => ({
+                rotulo: `${c.classe} (P85 do total: ${fmtDiasUteis(e.valor.total.p85, 0)}${pequena ? `; amostra pequena: ${fmtInteiro(c.n)} ${c.n === 1 ? 'item' : 'itens'}` : ''})`,
                 valores: {
                   fila: e.valor.blocos.fila,
                   espera: e.valor.blocos.espera,
@@ -91,7 +97,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
               {insuficientes.map((c) => (
                 <li key={c.classe} data-testid={`amostra-insuficiente-T1-${slug(c.classe)}`}>
                   <strong>{c.classe}:</strong> Amostra pequena: {fmtInteiro(c.n)}{' '}
-                  {c.n === 1 ? 'item' : 'itens'}, sem barra.
+                  {c.n === 1 ? 'item' : 'itens'}, sem valor calculado.
                 </li>
               ))}
             </ul>
@@ -102,12 +108,14 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
               rotulo="Prioridade para o detalhe"
               valor={slug((atual as NonNullable<typeof atual>).c.classe)}
               onChange={setAba}
-              itens={publicadas.map(({ c }) => ({
+              itens={publicadas.map(({ c, pequena }) => ({
                 valor: slug(c.classe),
                 rotulo: c.classe,
                 contagem: c.n,
+                insuficiente: pequena,
               }))}
             >
+              {atual?.pequena && <SeloAmostraPequena n={atual.c.n} />}
               {atual && (
                 <TabelaDados
                   legenda={`Decomposição do lead time, prioridade ${atual.c.classe}`}

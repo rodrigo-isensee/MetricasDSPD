@@ -587,7 +587,7 @@ describe('ramos dos componentes complementares', () => {
     expect(itens.map((i) => i.textContent.split(':')[0])).toEqual(SEIS)
     expect(itens[0]).toHaveTextContent('PP: sem entregas neste tamanho')
     expect(itens[1]).toHaveTextContent('P: tempo típico')
-    expect(itens[3]).toHaveTextContent('G: amostra insuficiente (7 de 20 itens mínimos)')
+    expect(itens[3]).toHaveTextContent('G: amostra pequena (7 itens), sem tempo típico calculado')
     expect(itens[5]).toHaveTextContent('XG: sem entregas neste tamanho')
     expect(bloco.textContent).not.toMatch(/: 0\b/)
     expect(within(el).getByTestId('nota-O8-regua')).toHaveTextContent(
@@ -609,7 +609,7 @@ describe('ramos dos componentes complementares', () => {
     const itens = within(bloco).getAllByRole('listitem')
     expect(itens.map((i) => i.textContent.split(':')[0])).toEqual([...SEIS, 'Sem tamanho'])
     expect(itens[0]).toHaveTextContent('PP: sem entregas neste tamanho')
-    expect(itens[6]).toHaveTextContent('Sem tamanho: amostra insuficiente (3 de 20')
+    expect(itens[6]).toHaveTextContent('Sem tamanho: amostra pequena (3 itens')
   })
 
   it('O8: a legenda do gráfico só traz "Sem tamanho" quando há card nessa faixa (R-3)', async () => {

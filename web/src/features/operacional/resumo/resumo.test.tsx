@@ -201,7 +201,7 @@ describe('Resumo: números-chave (CA-26)', () => {
     renderizarApp('/operacional', fonte)
     const p85 = await numero('p85')
     expect(within(p85).getByTestId('numero-p85-insuficiente')).toHaveTextContent(
-      'Poucos itens entregues (14) para uma conta confiável: o mínimo é 20. Por isso não mostramos o prazo.',
+      'Amostra pequena: 14 itens entregues, sem prazo calculado.',
     )
     expect(within(p85).queryByTestId('numero-p85-valor')).toBeNull()
     expect(await numero('vazao')).toHaveTextContent(
@@ -214,8 +214,38 @@ describe('Resumo: números-chave (CA-26)', () => {
     const vol = await numero('volume')
     expect(vol).toHaveTextContent('9 chamados abertos')
     expect(vol).toHaveTextContent(
-      'Urgentes, P1 (Crítico) e P2 (Alto): 2 de 9 (o percentual só aparece com 20 chamados ou mais)',
+      'Urgentes, P1 (Crítico) e P2 (Alto): 2 de 9 (amostra pequena: o percentual ainda não foi calculado)',
     )
+  })
+})
+
+describe('Resumo: valor com 1 a 19 itens (decisão 11a)', () => {
+  it('P85 com valor do servidor mostra o número e o aviso com o n (numero-p85-pequena); urgentes com percentual diz "amostra pequena" uma vez', async () => {
+    const fonte = new FonteAjustada({
+      O3: (r: ResultadoDe<'O3'>) => {
+        for (const c of r.classes) {
+          c.n = 14
+          c.estatistica = { ...c.estatistica, status: 'insuficiente', n: 14, minimo: 20 } as never
+        }
+      },
+      S3: (r: ResultadoDe<'S3'>) => {
+        r.janela = {
+          total: 9,
+          p1p2: { status: 'insuficiente', k: 2, n: 9, minimo: 20, pct: 22.2 },
+        }
+      },
+    })
+    renderizarApp('/operacional', fonte)
+    const p85 = await numero('p85')
+    expect(within(p85).getByTestId('numero-p85-valor')).toBeInTheDocument()
+    expect(within(p85).getByTestId('numero-p85-pequena')).toHaveTextContent(
+      'Amostra pequena: 14 itens',
+    )
+    const vol = await numero('volume')
+    expect(vol).toHaveTextContent(
+      'Urgentes, P1 (Crítico) e P2 (Alto): 22% (2 de 9 chamados, amostra pequena)',
+    )
+    expect(vol.textContent.match(/amostra pequena/gi)).toHaveLength(1)
   })
 })
 
@@ -262,7 +292,7 @@ describe('Resumo: tendência (CA-27)', () => {
       timeout: limiteEspera(15000),
     })
     expect(within(p85).getByTestId('tendencia-fluxo-p85-sem-valor')).toHaveTextContent(
-      'jun/2026 · Poucos itens (14) para uma conta confiável; o mínimo é 20.',
+      'jun/2026 · Amostra pequena: 14 itens, sem valor calculado.',
     )
     expect(within(p85).getByTestId('marcador-vazado')).toBeInTheDocument()
     await userEvent.click(within(p85).getByRole('button', { name: 'Ver como tabela' }))

@@ -904,7 +904,7 @@ export function CartaoO26({ filtros }: P) {
                 linhas={b.faixas.map((f) => ({
                   f: f.faixa === '4+' ? '4 ou mais' : f.faixa,
                   i: fmtInteiro(f.itens),
-                  p: f.pct.status === 'ok' ? textoTaxa(f.pct) : '— menos de 20',
+                  p: textoTaxa(f.pct),
                   c:
                     f.cicloP85.status === 'ok'
                       ? `${num(f.cicloP85.valor.p85)} dias úteis`
