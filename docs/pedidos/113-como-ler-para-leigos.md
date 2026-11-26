@@ -756,6 +756,12 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.429 (tech-lead): code review do K-663 servidor no head fb4f289cb.
 - E18.430 (qa-engineer): QA do K-663 servidor no head fb4f289cb.
 - E18.431 (security-engineer): segurança do K-663 servidor (versão dos pacotes e contrato).
+- E18.432 (react-frontend): K-600 L5b3, alinhar a marca de critério do setor ao id que o back devolve (setor-<versao_id>, E18.415).
+- E18.433 (tech-lead): revalida o review da tela do K-600 pela volta E18.416 e E18.432 (quatro partes L5a, L5b1, L5b2, L5b3).
+- E18.434 (qa-engineer): revalida o QA da tela do K-600 pela mesma volta.
+- E18.435 (ux-designer): revalida a revisão de UX da tela do K-600 pela mesma volta (só leitura).
+- E18.436 (software-architect): desenho curto do K-731, projeto no painel estratégico pela regra do K-668.
+- E18.437 (tech-lead): review do desenho do K-731 e classe dos lotes C1 e C2.
 
 ## Decisões do usuário (registro literal)
 PERGUNTA AO DONO (2026-11-23 14:25): "PERGUNTA AO DONO (P-113-WIP): o que está zerado no cartão Trabalho em progresso e limite (O1)? 2a) [recomendada] [reversível] o número de itens em andamento; 2b) o limite; 2c) os dois."
@@ -917,6 +923,7 @@ PERGUNTA AO DONO (2026-11-26 12:13): tipo=duas-leituras → "P-113-TIPOS-2: com 
 ORDEM DO DONO (2026-11-26 13:38): Dono 26/11 ~13:35 via assistente, print do AP-PROJETO Horas por projeto na homolog (2.129 projetos, Outros 79%); cartão K-668 → "aqui tem erro, esta mostrando coisas que nao sao projetos." · cartão: E18
 DECISÃO DO DONO (2026-11-26 13:39): K-668 AP-PROJETO, dono 26/11 via assistente 13:38: conta como projeto só o card do tipo Projeto que está no quadro do Gerente (vale onde o Apontamento agrupa por projeto); o AP-PROJETO mostra só os projetos, sem barra Outros nem Sem projeto; total e percentual do cartão sobre as horas de projeto; o texto do cartão diz que só conta projeto → "Projeto e tudo que tem o tipo de projeto e esta no board do gerente.; ai neste grafico mostra so os projetos." · atributos: confere=seguro; forge=0.47.18
 PERGUNTA AO DONO (2026-11-26 13:58): tipo=duas-leituras → "P-K668-FL3: as métricas de projeto do painel estratégico seguem a mesma regra do Apontamento (só card do tipo Projeto no quadro do Gerente)? 1a) sim, mesma regra em todo o sistema (recomendado); 1b) não, só o Apontamento muda agora"
+DECISÃO DO DONO (2026-11-26 16:41): P-K668-FL3, dono 26/11 via assistente: mesma regra no sistema todo; projeto é o card do tipo Projeto no quadro do Gerente em todos os painéis; os números do Estratégico mudam, com data marcada no gráfico (T2.6) → "1a" · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -2555,3 +2562,11 @@ PERGUNTA AO DONO (2026-11-26 13:58): tipo=duas-leituras → "P-K668-FL3: as mét
 - 2026-11-26 15:34: E18.430 QA do K-663 servidor aprovado (fb4f289cb), 0 bugs; teste do QA para T2 e T4 entra no mesmo PR; .pg painel-real-f6 e metricas verdes; alvos-acelerato depende da ordem do calendario-referencia (não do K-663). Aprovado nos três portões; commits e lote pedidos ao assistente.
 - 2026-11-26 15:46: K-668 B1: suíte pg inteira 3 vezes em 10e35ee9, 2 verdes e 1 vermelha num teste alheio (referencia-businessmap.pg CT-5, data relativa; cartão K-702). Condição de review e QA cumprida; commit dos pareceres e lote pedidos ao assistente. UX do 114 L4a aprovada (recomendados A1 largura do número com 5 dígitos, A2 escala única em Entrou e Saiu do O7).
 - 2026-11-26 16:16: Lote integrado do back começou com B3 do 115, L10, K-600 L4a e L4b e 116 B1. Fora por conflito com a develop: tipos-real (package.json), B1a do 115 (criterios.ts) e K-600 dois modos (repositorio.ts). Os três voltam aos autores para juntar a develop nova assim que este lote mesclar (a develop muda de novo).
+- 2026-11-26 16:38: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-114.md 82e326749bd1f35231ca5f618c48e34959cb6c285e65b6ed7d61398fa7880c67
+- 2026-11-26 16:41: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-33.md 2a77b6524454d3f02e1ae8d1048df8f4dcf6257ab72e41ed103e7bf20c921cdc
+- 2026-11-26 16:42: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-42.md d98889ebdabad77fc5c569fdc1d10ccb2cdb678b35a66a3e8f6d0521bd5de499
+- 2026-11-26 16:43: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-203.md 9d48c0d442f36a90663c773de56427b804a08644a88f0414f4c452bf85af00b8
+- 2026-11-26 16:43: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-145.md b41cfc38311efc4a20822888307f8bd51d1366f6ca9901b1f8f5154c55994af6
+- 2026-11-26 16:44: E18.435 UX da tela do K-600 revalidada: aprovada com ressalvas, sem bloqueante (link antigo abre Por setor e equipe, decisão 2a cumprida; A3 resolvido). Recomendados A1, A2, A6 e o vazio (A5, CA-17 e CA-18) viram o cartão K-739.
+- 2026-11-26 16:50: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-204.md cd4530c66e91ceaa9c4fe9837b5f400ba3492c6136783fb6456bf8e33ef79740
+- 2026-11-26 16:50: E18.436 desenho do K-731 entregue: projeto vem hoje de dim_card.granularidade projeto para qualquer card do quadro 35 (regra H-1) e alimenta E1 a E9, EI_FL3, T7, T9, T14 e a Visão geral; a regra do K-668 entra no normalizador (C1, depois do B1 na develop) com versão de critério (C2); sem migração nem GRANT; risco de E1, E5 ou E9 abaixo de 20 (consulta Q-3 antecipa). Review E18.437 disparado.
