@@ -107,6 +107,11 @@ export interface EntradaCard {
   card: Record<string, unknown>;
   coletadoEm: Date;
   excluidoDetectado: boolean;
+  /**
+   * K-567 (A2 do review do 112): a cadeia inteira de versões do `stg_card` (marca de exclusão e instante da coleta, em ordem). Presente, os
+   * eventos `excluido_detectado` e `restaurado` saem dela; ausente, só da última versão (`excluidoDetectado`).
+   */
+  cadeiaDeMarcas?: readonly { excluidoDetectado: boolean; coletadoEm: Date }[];
   transicoes: readonly TransicaoStg[];
   /** `type_id` do pai quando o pai está no staging; ausente = pai não coletado. */
   tipoDoPai: (id: string) => string | undefined;
@@ -167,7 +172,23 @@ export interface FatoTransicaoProjetado {
   card_id: string; quadro_id: string | null; coluna_origem_id: string | null; coluna_destino_id: string; tipo_coluna: 'fila' | 'execucao' | null;
   direcao: 'avanco' | 'retorno'; id_origem: string; ocorrido_em: Date;
 }
-export interface EventoCard { card_id: string; tipo: 'criado' | 'arquivado' | 'excluido_detectado'; ocorrido_em: Date }
+/**
+ * Eventos de exclusão pela cadeia de versões: versão marcada cuja anterior não estava marcada (ou não existe) gera `excluido_detectado`;
+ * versão sem marca cuja anterior estava marcada gera `restaurado`; `ocorrido_em` é a coleta da versão. Marca e volta entre duas projeções
+ * não deixam evento órfão.
+ */
+export function eventosDeExclusao(cardId: string, cadeia: readonly { excluidoDetectado: boolean; coletadoEm: Date }[]): EventoCard[] {
+  const eventos: EventoCard[] = [];
+  let anterior = false;
+  for (const v of cadeia) {
+    if (v.excluidoDetectado && !anterior) eventos.push({ card_id: cardId, tipo: 'excluido_detectado', ocorrido_em: v.coletadoEm });
+    else if (!v.excluidoDetectado && anterior) eventos.push({ card_id: cardId, tipo: 'restaurado', ocorrido_em: v.coletadoEm });
+    anterior = v.excluidoDetectado;
+  }
+  return eventos;
+}
+
+export interface EventoCard { card_id: string; tipo: 'criado' | 'arquivado' | 'excluido_detectado' | 'restaurado'; ocorrido_em: Date }
 /**
  * Pedido 105 (E7.499, D-T8 "A"): o card Sprint (tipo `TIPO_SPRINT_ID`, `eh_item = false` na referência) com a janela de execução dele. Só ids e instantes: sem título,
  * sem pessoa. `inicio_em` = `first_start_time` e `fim_em` = `first_end_time` (a janela é decidida no cálculo; aqui nada é inferido); nulo = o card nunca entrou em execução ou não concluiu.
@@ -370,7 +391,8 @@ export function projetarCard(e: EntradaCard, ref: Referencia): CardProjetado | n
   const titulo = texto(e.card.title);
   const eventos: EventoCard[] = [{ card_id: e.id, tipo: 'criado', ocorrido_em: new Date(criado) }];
   if (arquivadoNativo !== null) eventos.push({ card_id: e.id, tipo: 'arquivado', ocorrido_em: new Date(arquivadoNativo) });
-  if (e.excluidoDetectado) eventos.push({ card_id: e.id, tipo: 'excluido_detectado', ocorrido_em: e.coletadoEm });
+  if (e.cadeiaDeMarcas !== undefined) eventos.push(...eventosDeExclusao(e.id, e.cadeiaDeMarcas));
+  else if (e.excluidoDetectado) eventos.push({ card_id: e.id, tipo: 'excluido_detectado', ocorrido_em: e.coletadoEm });
 
   // 105 (E7.499): o card Sprint guarda a janela de execução e os filhos; o filho guarda o pai que é Sprint (só ids)
   const ehSprint = texto(e.card.type_id) === TIPO_SPRINT_ID && tipoRef?.eh_item === false;

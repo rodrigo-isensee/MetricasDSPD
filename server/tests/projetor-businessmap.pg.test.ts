@@ -146,6 +146,42 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     expect({ ...depois, coletado_em: null, atualizado_por_coleta_id: null }).toEqual({ ...antes.card, coletado_em: null, atualizado_por_coleta_id: null });
   });
 
+  it('K-567 (A2): ciclo excluído -> restaurado -> excluído sai da cadeia do stg_card, com uma projeção só no fim ou com uma no meio; versões preservadas e dim_card.excluido_em volta a nulo', async () => {
+    const em = (h: number): Date => new Date(Date.UTC(2026, 10, 3, h));
+    const marca = (c: Cartao, excluido: boolean, h: number): Promise<unknown> =>
+      gravarStgCard(coletor, { idOrigem: String(c.card_id), card: c, coletaId: coletaDeTeste, agora: em(h), quadroId: Q, arquivado: false, excluidoDetectado: excluido }, E);
+    const eventos = async (id: string): Promise<[string, string][]> =>
+      (await dono.query<{ tipo: string; ocorrido_em: Date }>(`SELECT tipo, ocorrido_em FROM ${E.bm}.evt_card WHERE card_id = $1 AND tipo <> 'criado' ORDER BY ocorrido_em`, [id]))
+        .rows.map((x) => [x.tipo, x.ocorrido_em.toISOString()]);
+    const esperado: [string, string][] = [
+      ['excluido_detectado', em(2).toISOString()], ['restaurado', em(3).toISOString()], ['excluido_detectado', em(4).toISOString()],
+    ];
+    // uma projeção só, no fim da cadeia F, T, F, T
+    const a = novo();
+    const idA = await staging(a, [], em(1));
+    await marca(a, true, 2); await marca(a, false, 3); await marca(a, true, 4);
+    await projetar();
+    expect(await eventos(idA)).toEqual(esperado);
+    expect(await n('stg_card', 'id_origem = $1', [idA])).toBe(4);
+    expect(iso((await dim(idA)).excluido_em)).toBe(em(4).toISOString());
+    // uma projeção no meio (após a marca) e outra no fim: os mesmos eventos, sem duplicar
+    const b = novo();
+    const idB = await staging(b, [], em(1));
+    await marca(b, true, 2);
+    await projetar();
+    expect(await eventos(idB)).toEqual([esperado[0]]);
+    await marca(b, false, 3); await marca(b, true, 4);
+    await projetar();
+    expect(await eventos(idB)).toEqual(esperado);
+    // a volta: a última versão sem marca zera excluido_em; as versões de stg_card seguem todas lá
+    await marca(b, false, 5);
+    await projetar();
+    expect((await dim(idB)).excluido_em).toBeNull();
+    expect((await eventos(idB)).map((e) => e[0])).toEqual(['excluido_detectado', 'restaurado', 'excluido_detectado', 'restaurado']);
+    expect(await n('stg_card', 'id_origem = $1', [idB])).toBe(5);
+    expect((await projetar()).eventos.inseridos).toBe(0);
+  });
+
   it('transição aberta e depois fechada são duas linhas no staging e um fato só; fechar depois não duplica', async () => {
     const aberta = transicao(COL.F, t(2));
     const id = await staging(novo(), [aberta]);

@@ -54,6 +54,8 @@ export interface ResultadoVarredura {
   recorteDesde: string;
   quadros: ResumoQuadroVarredura[];
   excluidos: { candidatos: number; marcados: number; guardaDeMassa: boolean; adiadosPorLeituraIncompleta: boolean };
+  /** K-567: card marcado como excluído que reapareceu: `restaurados` (visto no mesmo quadro, versão nova sem a marca) e `outroQuadro` (só contados). */
+  reaparecidos: { restaurados: number; outroQuadro: number };
   /** Códigos das falhas (nunca mensagens), com a contagem. */
   falhas: Record<string, number>;
 }
@@ -158,19 +160,42 @@ async function cardsDaBase(db: Consultavel, S: Esquemas, quadros: readonly numbe
 }
 
 /**
- * Marca a exclusão: uma versão nova por card, cópia da última com `excluido_detectado = true`. Nunca UPDATE nem DELETE; a restrição
- * `uq_stg_card` (id_origem, anterior_sk) impede a marca em duplicata (outra execução na mesma versão). Devolve quantas versões entraram.
+ * K-567 (5a, A1 do review do 112): última versão dos cards marcados como excluídos cujo quadro gravado está na lista. Reaparece (volta a contar)
+ * só o visto no MESMO quadro da última versão; o visto em outro quadro da lista só é contado (a coleta o relê, pois mudar de quadro muda o
+ * `last_modified`). A volta é um INSERT por cópia com a marca desligada; não exige quadros completos (ver o card é prova positiva).
  */
-async function marcarExcluidos(db: Consultavel, S: Esquemas, ids: readonly string[], coletaId: number, agora: Date): Promise<number> {
+async function restaurarReaparecidos(d: DepsVarredura, S: Esquemas, coletaId: number, leituras: ReadonlyMap<number, LeituraQuadro>): Promise<{ restaurados: number; outroQuadro: number }> {
+  const r = await d.pool.query<{ id_origem: string; quadro_id: string }>(
+    `SELECT id_origem, quadro_id FROM (
+       SELECT DISTINCT ON (id_origem) id_origem, quadro_id, excluido_detectado FROM ${S.bm}.stg_card ORDER BY id_origem, stg_sk DESC
+     ) u WHERE u.excluido_detectado AND u.quadro_id = ANY($1::text[])`, [d.quadros.map(String)]);
+  const voltam: string[] = [];
+  let outroQuadro = 0;
+  for (const c of r.rows) {
+    if (leituras.get(Number(c.quadro_id))?.todos.has(c.id_origem) === true) voltam.push(c.id_origem);
+    else if ([...leituras.values()].some((l) => l.todos.has(c.id_origem))) outroQuadro += 1;
+  }
+  const restaurados = voltam.length === 0 ? 0 : await emTransacao(d.pool, (db) => gravarMarcaExcluido(db, S, voltam, coletaId, d.agora(), false));
+  await registrarContagem(d.pool, S, coletaId, 'varredura_reaparecido', { lidos: voltam.length, inseridos: restaurados, jaExistentes: voltam.length - restaurados, falhas: 0 });
+  await registrarContagem(d.pool, S, coletaId, 'varredura_reaparecido_outro_quadro', { lidos: outroQuadro, inseridos: 0, jaExistentes: outroQuadro, falhas: 0 });
+  return { restaurados, outroQuadro };
+}
+
+/**
+ * Grava a marca de exclusão (`excluido = true`) ou a volta dela (K-567, `false`): uma versão nova por card, cópia da última com a marca
+ * pedida. Nunca UPDATE nem DELETE; a restrição `uq_stg_card` (id_origem, anterior_sk) impede a duplicata (outra execução na mesma versão).
+ * Só copia a última versão que está com a marca contrária. Devolve quantas versões entraram.
+ */
+async function gravarMarcaExcluido(db: Consultavel, S: Esquemas, ids: readonly string[], coletaId: number, agora: Date, excluido: boolean): Promise<number> {
   let marcados = 0;
   for (let i = 0; i < ids.length; i += LOTE_MARCACAO) {
     const r = await db.query(
       `INSERT INTO ${S.bm}.stg_card (id_origem, anterior_sk, payload_sha256, payload, quadro_id, arquivado, excluido_detectado, coletado_em, coleta_id)
-       SELECT s.id_origem, s.stg_sk, s.payload_sha256, s.payload, s.quadro_id, s.arquivado, true, $2, $3 FROM ${S.bm}.stg_card s
-        WHERE s.id_origem = ANY($1::text[]) AND NOT s.excluido_detectado
+       SELECT s.id_origem, s.stg_sk, s.payload_sha256, s.payload, s.quadro_id, s.arquivado, $4::boolean, $2, $3 FROM ${S.bm}.stg_card s
+        WHERE s.id_origem = ANY($1::text[]) AND s.excluido_detectado <> $4::boolean
           AND s.stg_sk = (SELECT max(u.stg_sk) FROM ${S.bm}.stg_card u WHERE u.id_origem = s.id_origem)
        ON CONFLICT ON CONSTRAINT uq_stg_card DO NOTHING`,
-      [ids.slice(i, i + LOTE_MARCACAO), agora, coletaId]);
+      [ids.slice(i, i + LOTE_MARCACAO), agora, coletaId, excluido]);
     marcados += r.rowCount ?? 0;
   }
   return marcados;
@@ -217,6 +242,8 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
         await registrarContagem(d.pool, S, coletaId, `varredura_${quadro}_${estado}`, { lidos: l.lidos[estado], inseridos: 0, jaExistentes: 0, falhas: 0 });
       }
     }
+    // K-567: antes da base, para o card que voltou entrar na contagem da base e na reconciliação
+    const reaparecidos = await restaurarReaparecidos(d, S, coletaId, leituras);
     const base = await cardsDaBase(d.pool, S, d.quadros);
     // quadro que volta sem nenhum card nos três estados, mas tinha cards na base: leitura incompleta (resposta vazia com status 200 não prova exclusão)
     for (const quadro of d.quadros) {
@@ -240,7 +267,7 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
         falhas.push('exclusao_em_massa');
         await registrarFalha(d.pool, S, coletaId, 'varredura_exclusao', 'exclusao_em_massa');
       } else {
-        marcados = await emTransacao(d.pool, (db) => marcarExcluidos(db, S, candidatos, coletaId, d.agora()));
+        marcados = await emTransacao(d.pool, (db) => gravarMarcaExcluido(db, S, candidatos, coletaId, d.agora(), true));
       }
     }
     await registrarContagem(d.pool, S, coletaId, 'varredura_excluido_detectado', { lidos: candidatos.length, inseridos: marcados, jaExistentes: guardaDeMassa ? 0 : candidatos.length - marcados, falhas: guardaDeMassa ? candidatos.length : 0 });
@@ -277,7 +304,7 @@ export async function varrerPresenca(d: DepsVarredura): Promise<ResultadoVarredu
     const porCodigo: Record<string, number> = {};
     for (const f of falhas) porCodigo[f] = (porCodigo[f] ?? 0) + 1;
     return {
-      coletaId, estado, dia, recorteDesde, quadros,
+      coletaId, estado, dia, recorteDesde, quadros, reaparecidos: { restaurados: reaparecidos.restaurados, outroQuadro: reaparecidos.outroQuadro },
       excluidos: { candidatos: candidatos.length, marcados, guardaDeMassa, adiadosPorLeituraIncompleta: !todosCompletos },
       falhas: porCodigo,
     };
