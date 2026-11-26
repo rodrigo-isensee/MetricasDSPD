@@ -79,7 +79,11 @@ export const linhaQuadro = (quadro: string): Linha => ({
   quadro_id: quadro, equipe: `Quadro ${quadro}`, nivel: quadro === QUADRO_PROJETOS ? 'gerencia' : 'coordenacao', eh_teste: false,
 });
 
-export function linhasWorkflow(quadro: string, corpo: unknown): { linhas: Linha[]; ignorados: number } {
+/** ADR 0032: par (quadro, workflow) com exceção de nível escrita no arquivo de conferência. */
+const temExcecaoNivel = (conf: Conferencia, quadro: string, workflow: string): boolean =>
+  conf.excecoes_nivel_workflow.some((e) => e.quadro_id === quadro && e.workflow_id === workflow);
+
+export function linhasWorkflow(quadro: string, corpo: unknown, conf: Conferencia): { linhas: Linha[]; ignorados: number } {
   const linhas: Linha[] = [];
   let ignorados = 0;
   for (const w of desembrulhar(corpo).itens) {
@@ -89,7 +93,10 @@ export function linhasWorkflow(quadro: string, corpo: unknown): { linhas: Linha[
       ignorados += 1; // tipo desconhecido não se infere: fica fora e é contado
       continue;
     }
-    linhas.push({ quadro_id: quadro, workflow_id: id, nome: limpo(Object(w).name, 120, `Workflow ${id}`), tipo_api: tipo, nivel: nivelDoWorkflow(quadro, tipo), habilitado: habilitadoDe(Object(w).is_enabled) });
+    // A exceção só troca story (A4 do review do B0): type 1 já dá feature e type 2 fica nenhum; o tipo_api gravado é sempre o da API.
+    const daApi = nivelDoWorkflow(quadro, tipo);
+    const nivel = daApi === 'story' && temExcecaoNivel(conf, quadro, id) ? 'feature' : daApi;
+    linhas.push({ quadro_id: quadro, workflow_id: id, nome: limpo(Object(w).name, 120, `Workflow ${id}`), tipo_api: tipo, nivel, habilitado: habilitadoDe(Object(w).is_enabled) });
   }
   return { linhas, ignorados };
 }
@@ -162,7 +169,7 @@ interface Esp {
 
 const ESP: readonly Esp[] = [
   { tabela: 'ref_quadro', chave: ['quadro_id'], valores: ['equipe', 'nivel', 'eh_teste'], sem: [], auto: [], soInserir: true },
-  { tabela: 'ref_workflow', chave: ['quadro_id', 'workflow_id'], valores: ['nome', 'tipo_api', 'nivel', 'habilitado'], sem: [], auto: ['tipo_api', 'nivel'] },
+  { tabela: 'ref_workflow', chave: ['quadro_id', 'workflow_id'], comMotivo: true, valores: ['nome', 'tipo_api', 'nivel', 'habilitado'], sem: [], auto: ['tipo_api', 'nivel'] },
   {
     tabela: 'ref_coluna', chave: ['quadro_id', 'coluna_id'], comMotivo: true,
     valores: ['nome', 'tipo_coluna', 'papel', 'ordem', 'limite_wip', 'workflow_id', 'coluna_mae_id', 'section', 'flow_type', 'eh_folha', 'eh_descarte'],
@@ -203,7 +210,7 @@ export type MotivosPorChave = ReadonlyMap<string, Motivo>;
 export interface OpcoesPlano { hoje: string; inicioCarga: string; motivo?: Motivo | MotivosPorChave | undefined }
 
 export function planejar(lida: ReferenciaLida, vigentes: Vigentes, conf: Conferencia, o: OpcoesPlano): Plano {
-  const wf = lida.quadros.map((q) => linhasWorkflow(String(q), lida.workflows.get(q)));
+  const wf = lida.quadros.map((q) => linhasWorkflow(String(q), lida.workflows.get(q), conf));
   const desejadas: Record<Esp['tabela'], Linha[]> = {
     ref_quadro: lida.quadros.map((q) => linhaQuadro(String(q))),
     ref_workflow: wf.flatMap((w) => w.linhas),
@@ -237,8 +244,13 @@ export function planejar(lida: ReferenciaLida, vigentes: Vigentes, conf: Confere
       }
       const diferentes = e.valores.filter((c) => !igual(atual[c], nova[c]));
       if (diferentes.length === 0 || e.soInserir === true) continue;
-      const sem = diferentes.some((c) => e.sem.includes(c));
-      const auto = diferentes.some((c) => e.auto.includes(c));
+      // ADR 0032, regra única do par sob exceção (falha fechada): tipo_api e nivel viram sem; em todo outro par seguem auto.
+      const sobExcecao = e.tabela === 'ref_workflow' && (temExcecaoNivel(conf, String(nova.quadro_id), String(nova.workflow_id))
+        || atual.nivel !== nivelDoWorkflow(String(atual.quadro_id), Number(atual.tipo_api)));
+      const sems = sobExcecao ? [...e.sem, 'tipo_api', 'nivel'] : e.sem;
+      const autos = sobExcecao ? e.auto.filter((c) => c !== 'tipo_api' && c !== 'nivel') : e.auto;
+      const sem = diferentes.some((c) => sems.includes(c));
+      const auto = diferentes.some((c) => autos.includes(c));
       const m: Mudanca = { tabela: e.tabela, chave, classe: sem ? 'semantica' : auto ? 'processo' : 'rotulo' };
       mudancas.push(m);
       const informado = typeof o.motivo === 'string' ? o.motivo : o.motivo?.get(`${m.tabela} ${m.chave}`);
@@ -247,7 +259,7 @@ export function planejar(lida: ReferenciaLida, vigentes: Vigentes, conf: Confere
       if (String(atual.vigente_de) >= o.hoje) throw new ErroReferencia('vigencia', `${e.tabela}: já existe vigência aberta em ${o.hoje} para a mesma chave; repita depois dessa data`);
       operacoes.push({ esp: e, linha: nova, vigenteDe: o.hoje, motivo, fechar: atual });
       if (motivo === 'processo') {
-        const soLimite = diferentes.filter((c) => e.sem.includes(c) || e.auto.includes(c)).every((c) => c === 'limite_wip');
+        const soLimite = diferentes.filter((c) => sems.includes(c) || autos.includes(c)).every((c) => c === 'limite_wip');
         for (const x of soLimite ? ['O1'] : METRICAS_DO_FLUXO) marcadas.add(x);
       }
     }

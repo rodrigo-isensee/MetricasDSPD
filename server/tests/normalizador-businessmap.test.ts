@@ -631,3 +631,28 @@ describe('projetarCard: Sprint e vínculo dos filhos (105, E7.499, D-T8 "A")', (
     expect(proj(card({ card_id: 9, type_id: 11 }), [], { id: '9' }).sprint).toBeNull();
   });
 });
+
+describe('T-B2.3 (K-274 B2, ADR 0032): workflow 333 com exceção de nível, sem time', () => {
+  const colunas333 = [col('331', '333', { section: 3, papel: 'trabalho', tipo_coluna: 'execucao', ordem: 1 })];
+  const refDo333 = (depois: { nivel: string; motivo: string }): Referencia => ({
+    ...REF,
+    colunas: agrupar([...COLUNAS, ...colunas333], (c) => `${c.quadro_id}|${c.coluna_id}`),
+    workflows: agrupar([
+      wf('333', 'story', { vigente_de: '2026-11-10', vigente_ate: '2026-11-25' }),
+      wf('333', depois.nivel, { vigente_de: '2026-11-25', vigente_ate: null, motivo: depois.motivo }),
+    ], (w) => `${w.quadro_id}|${w.workflow_id}`),
+  });
+  const evento = [tr('331', '2026-11-11T10:00:00Z', { workflow: '333' })];
+
+  it('vigência gravada como correcao: o card entra como frente, sem equipe, com a nota workflow_sem_time', () => {
+    const p = proj(card({ workflow_id: '333' }), evento, {}, refDo333({ nivel: 'feature', motivo: 'correcao' }));
+    expect(p.dim).toMatchObject({ granularidade: 'frente', equipe: null });
+    expect(p.notas).toContain('workflow_sem_time');
+  });
+
+  it('vigência gravada como processo depois do evento: o mesmo card fica story, sem equipe, fora do fluxo (nunca no histograma de story)', () => {
+    const p = proj(card({ workflow_id: '333' }), evento, {}, refDo333({ nivel: 'feature', motivo: 'processo' }));
+    expect(p.dim).toMatchObject({ granularidade: null, equipe: null });
+    expect(p.notas).toContain('workflow_sem_time');
+  });
+});

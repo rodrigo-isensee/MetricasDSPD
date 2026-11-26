@@ -86,7 +86,7 @@ export function reguaSoDeTimesDaReferencia(r: ReguaTamanho, existentes: Readonly
 export async function carregarReferencia(db: Consultavel, S: Esquemas): Promise<Referencia & { reguaLinhasDescartadas: number }> {
   // uma conexão só, dentro da transação: as leituras são em série
   const colunas = await linhas<LinhaColuna>(db, `SELECT quadro_id, coluna_id, workflow_id, section, eh_descarte, papel, tipo_coluna, ordem, motivo, vigente_de, vigente_ate FROM ${S.bm}.ref_coluna`);
-  const workflows = await linhas<LinhaWorkflow>(db, `SELECT quadro_id, workflow_id, nivel, vigente_de, vigente_ate FROM ${S.bm}.ref_workflow`);
+  const workflows = await linhas<LinhaWorkflow>(db, `SELECT quadro_id, workflow_id, nivel, motivo, vigente_de, vigente_ate FROM ${S.bm}.ref_workflow`);
   const timesDoWorkflow = await linhas<LinhaTimeWorkflow>(db, `SELECT workflow_id, time_id, situacao, motivo, vigente_de, vigente_ate FROM ${S.bm}.ref_time_workflow`);
   const times = await linhas<LinhaTime>(db, `SELECT time_id, nome, motivo, vigente_de, vigente_ate FROM ${S.bm}.ref_time`);
   const tipos = await linhas<LinhaTipo>(db, `SELECT tipo_id, eh_item, categoria, vigente_de, vigente_ate FROM ${S.bm}.ref_tipo_card`);

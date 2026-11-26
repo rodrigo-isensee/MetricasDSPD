@@ -16,6 +16,8 @@ const colunaDescartado = z.object({ workflow_id: id, coluna_id: id }).strict();
 const colunaTrabalho = z
   .object({ workflow_id: id, coluna_id: id, nome: z.string().min(1).max(80).optional(), papel: z.literal('trabalho'), base: z.string().min(1) })
   .strict();
+// Exceção de nível de workflow (ADR 0032, decisão 10 do dono): só o nível feature, e só o par (quadro, workflow) escrito aqui. A base é a decisão do dono.
+const excecaoNivel = z.object({ quadro_id: id, workflow_id: id, nivel: z.literal('feature'), base: z.string().min(1) }).strict();
 const tipo = z
   .object({ nome: z.string().min(1).max(80), eh_item: z.boolean(), categoria: z.enum(CATEGORIAS).nullable() })
   .strict()
@@ -36,6 +38,7 @@ export const esquemaConferencia = z
     excecoes_papel_trabalho: z.array(colunaTrabalho).refine((l) => unicos(l, (c) => c.coluna_id), 'coluna repetida').default([]),
     excecoes_compromisso: z.array(colunaDescartado),
     excecoes_entrega: z.array(colunaDescartado),
+    excecoes_nivel_workflow: z.array(excecaoNivel).refine((l) => unicos(l, (e) => `${e.quadro_id}|${e.workflow_id}`), 'par repetido').default([]),
     colunas_descartado: z.array(colunaDescartado).refine((l) => unicos(l, (c) => c.coluna_id), 'coluna repetida'),
     mapa_tipos: z
       .object({
