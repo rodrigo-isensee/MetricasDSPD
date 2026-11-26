@@ -241,13 +241,18 @@ test.describe('K-023 Operacional semanal', () => {
     await expect(page).toHaveURL(/o9=/)
   })
 
-  test('OP-16 O10: contador > 180 dias, dois histogramas (time e cliente)', async ({ painel }) => {
+  test('OP-16 O10: contador > 180 dias e histograma só da visão do time (sem cliente)', async ({
+    painel,
+  }) => {
     await painel.ir(SEM)
     const o10 = painel.cartao('O10')
     await o10.esperarPronto()
     await expect(o10.raiz).toContainText(/\d+ itens? com mais de 180 dias/)
-    await expect(o10.raiz).toContainText(/time/i)
-    await expect(o10.raiz).toContainText(/cliente/i)
+    await expect(o10.raiz).toContainText(/itens? n[aã]o iniciados?/)
+    await expect(o10.raiz.getByRole('heading', { name: 'Tudo o que está registrado' })).toHaveCount(
+      1,
+    )
+    await expect(o10.raiz).not.toContainText(/cliente/i)
   })
 
   test('OP-17 O12: vencidos por causa interna com o campo 51 (105, E7.214), meta avaliada; % só com >= 20 acordos', async ({
