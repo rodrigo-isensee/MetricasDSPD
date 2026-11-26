@@ -1,3 +1,4 @@
+import { marcacoesVisiveis } from '@/lib/marcasCriterio'
 import { useState } from 'react'
 import {
   JANELA_PERCENTIS_PADRAO,
@@ -66,7 +67,7 @@ function Marcacoes({
 }: {
   itens: readonly { id: string; data: string; descricao: string }[]
 }) {
-  if (itens.length === 0) return null
+  if (marcacoesVisiveis(itens).length === 0) return null
   return (
     <ul className="m-0 list-none p-0 text-sm text-texto-2" data-testid="marcacoes-criterio">
       {itens.map((m) => (

@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import ApontamentoPage from './ApontamentoPage'
 import {
   RESPOSTA_FICTICIA,
@@ -176,8 +176,17 @@ describe('A-8: a ordem fora do padrão aparece como chip e conta em Filtros (n)'
   })
 })
 
+afterEach(() => vi.unstubAllEnvs())
+
 describe('A-9: datas dos critérios vigentes', () => {
+  it('sem a chave, a linha "Critério" não traz "Versão vigente desde" (decisão 42a)', async () => {
+    renderizar(URL_ABA)
+    const diario = within(await cartao('AP-DIARIO'))
+    expect(diario.queryByText(/Versão vigente/)).toBeNull()
+  })
+
   it('a linha "Critério" diz desde quando a versão vale; a mais recente da família', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     renderizar(URL_ABA)
     const diario = within(await cartao('AP-DIARIO'))
     expect(diario.getByText(/Versão vigente desde 20\/08\/2026\./)).toBeInTheDocument()
@@ -195,6 +204,7 @@ describe('A-9: datas dos critérios vigentes', () => {
   })
 
   it('com várias versões da família, vale a mais recente, em qualquer ordem', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
     renderizar(URL_ABA, () => ({
       ...RESPOSTA_FICTICIA,
       criterios: [

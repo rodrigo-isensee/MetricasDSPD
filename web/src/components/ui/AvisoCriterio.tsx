@@ -1,3 +1,4 @@
+import { marcacoesVisiveis } from '@/lib/marcasCriterio'
 import { Link } from 'react-router'
 import { JANELA_PERCENTIS_PADRAO, type MarcacaoCriterio } from '@metricas-dspd/contratos'
 import { fmtData, textoJanela } from '@/lib/formatar'
@@ -17,7 +18,7 @@ export function AvisoCriterio({
   /** Parâmetro da janela de percentis (o texto é gerado dele). */
   janela?: { unidade: 'semanas' | 'meses'; quantidade: number }
 }) {
-  if (marcacoes.length === 0) return null
+  if (marcacoesVisiveis(marcacoes).length === 0) return null
   return (
     <div
       role="note"

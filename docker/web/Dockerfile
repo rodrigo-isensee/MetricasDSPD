@@ -11,6 +11,9 @@ WORKDIR /repo
 # O mock só por --build-arg VITE_FONTE=mock explícito: o compose de homologação o declara (demonstração fictícia, com selo global).
 ARG VITE_FONTE=api
 ENV VITE_FONTE=$VITE_FONTE
+# Marcas e avisos de mudança de critério (T2.6): padrão desligadas (decisão 42a do dono). A produção precisa do --build-arg VITE_MARCAS_CRITERIO=ligada (DevOps) antes de publicar.
+ARG VITE_MARCAS_CRITERIO=desligada
+ENV VITE_MARCAS_CRITERIO=$VITE_MARCAS_CRITERIO
 COPY . .
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc pnpm install --frozen-lockfile --filter "@metricas-dspd/web..." && pnpm --filter @metricas-dspd/web build
 

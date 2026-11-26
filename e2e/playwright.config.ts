@@ -19,6 +19,8 @@ const PORTA_API = 4175
 // E2E_WORKERS sobe o limite quando se quiser; na CI nada muda (o padrão do Playwright). `--workers` na linha de comando prevalece.
 const WORKERS_LOCAL = Number(process.env.E2E_WORKERS ?? 2)
 
+// O e2e testa a forma da produção: as marcas de critério ficam desligadas sem a variável
+// VITE_MARCAS_CRITERIO=ligada, então todo build de teste (mock e API) a liga.
 export default defineConfig({
   workers: CI ? undefined : WORKERS_LOCAL,
   testDir: './tests',
@@ -38,7 +40,7 @@ export default defineConfig({
         {
           // outDir próprio: não sobrescreve o build do mock
           command:
-            `cd ../web && VITE_FONTE=api pnpm exec vite build --outDir dist-api --emptyOutDir && ` +
+            `cd ../web && VITE_MARCAS_CRITERIO=ligada VITE_FONTE=api pnpm exec vite build --outDir dist-api --emptyOutDir && ` +
             `VITE_API_PROXY=${API_URL} pnpm exec vite preview --outDir dist-api --port ${PORTA_API} --strictPort`,
           url: `http://localhost:${PORTA_API}`,
           reuseExistingServer: false,
@@ -47,7 +49,7 @@ export default defineConfig({
       ]
     : [
         {
-          command: `cd ../web && VITE_FONTE=mock pnpm exec vite build && VITE_FONTE=mock pnpm exec vite preview --port ${PORTA} --strictPort`,
+          command: `cd ../web && VITE_MARCAS_CRITERIO=ligada VITE_FONTE=mock pnpm exec vite build && VITE_FONTE=mock pnpm exec vite preview --port ${PORTA} --strictPort`,
           url: `http://localhost:${PORTA}`,
           reuseExistingServer: REUTILIZAR,
           timeout: 180_000,
@@ -58,7 +60,7 @@ export default defineConfig({
               {
                 // semente alternativa: o diretório de saída é separado para não sobrescrever o build padrão
                 command:
-                  `cd ../web && VITE_FONTE=mock VITE_MOCK_SEMENTE=7 pnpm exec vite build --outDir dist-alt --emptyOutDir && ` +
+                  `cd ../web && VITE_MARCAS_CRITERIO=ligada VITE_FONTE=mock VITE_MOCK_SEMENTE=7 pnpm exec vite build --outDir dist-alt --emptyOutDir && ` +
                   `pnpm exec vite preview --outDir dist-alt --port ${PORTA_ALT} --strictPort`,
                 url: `http://localhost:${PORTA_ALT}`,
                 reuseExistingServer: REUTILIZAR,

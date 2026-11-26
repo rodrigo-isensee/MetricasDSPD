@@ -43,6 +43,10 @@ import {
 
 afterEach(() => vi.restoreAllMocks())
 
+// Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
+beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
+afterEach(() => vi.unstubAllEnvs())
+
 describe('Dica', () => {
   it('abre por clique e fecha com Esc, mantendo o foco no gatilho', async () => {
     render(<Dica texto="Regra do cálculo" rotulo="Sobre o cálculo" />)

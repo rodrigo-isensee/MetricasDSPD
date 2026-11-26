@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ModoTabelaContext } from '../ui'
 import { definirFilaImediata } from './filaDeGraficos'
 import {
@@ -29,6 +29,10 @@ const series = [
   { chave: 'a', rotulo: 'Em andamento' },
   { chave: 'b', rotulo: 'Concluído', cor: 3 as const, padrao: 'pontos' as const },
 ]
+
+// Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
+beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
+afterEach(() => vi.unstubAllEnvs())
 
 describe('AreaEmpilhada', () => {
   it('desenha o gráfico com legenda em texto e descrição para leitores de tela', () => {

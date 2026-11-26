@@ -1,5 +1,6 @@
 import type { FiltrosFluxo, ResultadoO27 } from '@metricas-dspd/contratos'
 import { useMetrica } from '@/data'
+import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
 import { fmtData, fmtInteiro, fmtPct } from '@/lib/formatar'
 import { CartaoComplementar } from './CartaoComplementar'
 import { Leia, LinkO15 } from './comuns'
@@ -121,7 +122,9 @@ export function CartaoO27({ filtros }: { filtros: FiltrosFluxo }) {
               O O15 é cartão do núcleo, no mesmo painel: <LinkO15 />.
             </Leia>
             <LeiaJunto id="o27" />
-            {marca && <p className="text-sm text-texto-2">Critério desde {fmtData(marca.data)}.</p>}
+            {marca && marcasCriterioLigadas() && (
+              <p className="text-sm text-texto-2">Critério desde {fmtData(marca.data)}.</p>
+            )}
           </div>
         )
       }}

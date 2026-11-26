@@ -1,3 +1,4 @@
+import { marcacoesVisiveis } from '@/lib/marcasCriterio'
 import { useId } from 'react'
 import {
   Area,
@@ -135,7 +136,7 @@ export function SerieLinhas({
     })),
   ]
   const direita = cfg.some((s) => s.eixoDireito)
-  const marcadas = marcacoes
+  const marcadas = marcacoesVisiveis(marcacoes)
     .map((m) => ({ m, x: pontoDaMarcacao(pontos, m) }))
     .filter((x): x is { m: MarcacaoCriterio; x: string } => x.x !== null)
 

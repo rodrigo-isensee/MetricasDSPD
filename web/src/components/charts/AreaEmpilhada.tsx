@@ -1,3 +1,4 @@
+import { marcacoesVisiveis } from '@/lib/marcasCriterio'
 import { useId } from 'react'
 import {
   Area,
@@ -86,7 +87,7 @@ export function AreaEmpilhada({
   // A cor e o padrão vêm da posição na lista completa: esconder uma faixa não reatribui nada.
   const visiveis = etapasMarcaveis ? cfg.filter((s) => !escondidas.has(s.chave)) : cfg
   const dados = pontos.map((p) => ({ __x: p.x, ...p.valores }))
-  const marcadas = marcacoes
+  const marcadas = marcacoesVisiveis(marcacoes)
     .map((m) => ({ m, x: pontoDaMarcacao(pontos, m) }))
     .filter((x): x is { m: MarcacaoCriterio; x: string } => x.x !== null)
   return (

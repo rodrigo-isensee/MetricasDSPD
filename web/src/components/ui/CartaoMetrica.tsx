@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import { marcasCriterioLigadas } from '@/lib/marcasCriterio'
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import {
   JANELA_PERCENTIS_PADRAO,
@@ -459,7 +460,7 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
                           {p.leitura}
                         </p>
                       )}
-                      {p.criterios && (
+                      {p.criterios && marcasCriterioLigadas() && (
                         <div className="mt-2 flex flex-col gap-2">
                           <AvisoCriterio marcacoes={p.criterios.serie} />
                           <AvisoCriterio

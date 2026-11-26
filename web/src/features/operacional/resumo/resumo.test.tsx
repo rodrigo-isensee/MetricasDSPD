@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   CHAVE_PREFERENCIAS,
   type EstadoColeta,
@@ -36,6 +36,10 @@ const guardarPrefs = (paineis: Record<string, string[]>) =>
       atualizadoEm: '2026-10-10T00:00:00.000Z',
     }),
   )
+
+// Marcas de critério: padrão desligado (decisão 42a); estes testes cobrem o desenho com a chave ligada.
+beforeEach(() => vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada'))
+afterEach(() => vi.unstubAllEnvs())
 
 describe('Resumo: padrão e estrutura (CA-23, CA-25)', () => {
   it('sem parâmetro marca Resumo, mostra os dois blocos nessa ordem e a URL não tem cadencia', async () => {

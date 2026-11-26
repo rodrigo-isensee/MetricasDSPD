@@ -1,3 +1,4 @@
+import { marcacoesVisiveis } from '@/lib/marcasCriterio'
 import { useId, useState } from 'react'
 import type { MarcacaoCriterio } from '@metricas-dspd/contratos'
 import { GraficoMensal } from '@/components/charts'
@@ -71,7 +72,7 @@ export function SerieMensal({
   const semHistorico = forma === 'linha' && publicados.length === 0
   const comJanelaIncompleta = pontos.some((p) => p.janelaIncompleta !== undefined)
   const semValor = new Set(pontos.filter((p) => p.valor === null).map((p) => p.mes))
-  const marcadas = marcacoes
+  const marcadas = marcacoesVisiveis(marcacoes)
     .map((m) => ({ m, mes: mesDaMarcacao(pontos, m) }))
     .filter((x): x is { m: MarcacaoCriterio; mes: string } => x.mes !== null)
   const resumo = `${titulo}. ${pontos.map((p) => `${mesPorExtenso(p.mes)}: ${p.texto}`).join('; ')}.`
