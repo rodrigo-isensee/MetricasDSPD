@@ -181,6 +181,31 @@ describe('O20 Fluxo cumulativo', () => {
     )
   })
 
+  it('mostra o grupo de etapas marcáveis; esconder uma não muda a frase nem as marcas de critério', async () => {
+    window.sessionStorage.clear()
+    const u = userEvent.setup()
+    const el = await abrir(
+      'O20',
+      <CartaoO20 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O20: dto({ faixa: 'homolog', de: 6, para: 15 }) }),
+    )
+    const g = within(el).getByRole('group', { name: 'Etapas no gráfico' })
+    expect(within(g).getAllByRole('checkbox')).toHaveLength(2)
+    await u.click(within(g).getByRole('checkbox', { name: 'Aguardando homologação' }))
+    expect(el).toHaveTextContent('a faixa "Aguardando homologação" cresceu de 6 para 15 itens')
+    expect(within(el).getByTestId('marcacoes-criterio')).toHaveTextContent('Novo critério')
+    expect(el.querySelector('.marca-criterio')).not.toBeNull()
+  })
+
+  it('sem nenhum dia, não há grupo de etapas', async () => {
+    const el = await abrir(
+      'O20',
+      <CartaoO20 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O20: dto(null, 0) }),
+    )
+    expect(within(el).queryByRole('group', { name: 'Etapas no gráfico' })).not.toBeInTheDocument()
+  })
+
   it('sem destaque: "Nenhuma etapa acumulou trabalho no período."', async () => {
     const el = await abrir(
       'O20',

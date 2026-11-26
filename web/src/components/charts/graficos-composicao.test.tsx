@@ -617,6 +617,32 @@ describe('AreaEmpilhada: tooltip', () => {
   })
 })
 
+describe('AreaEmpilhada: tooltip com etapa escondida', () => {
+  it('lista só as faixas visíveis', async () => {
+    window.sessionStorage.setItem('teste:tip', JSON.stringify(['a']))
+    const { container } = render(
+      <AreaEmpilhada
+        pontos={[
+          { x: '2026-09-01', valores: { a: 3, b: 5 } },
+          { x: '2026-09-08', valores: { a: 4, b: 6 } },
+        ]}
+        series={[
+          { chave: 'a', rotulo: 'Em andamento' },
+          { chave: 'b', rotulo: 'Concluído' },
+        ]}
+        formatarX={(x) => x.slice(5)}
+        unidade="itens"
+        descricao="CFD"
+        etapasMarcaveis={{ armazem: 'teste:tip' }}
+      />,
+    )
+    const tip = await passar(container)
+    expect(tip).toContain('Concluído')
+    expect(tip).not.toContain('Em andamento')
+    window.sessionStorage.clear()
+  })
+})
+
 describe('MapaCalor e ParEspera', () => {
   it('mapa de calor: o número está na célula; ausente conta zero e não recebe cor', () => {
     render(

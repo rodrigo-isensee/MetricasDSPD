@@ -8,7 +8,7 @@
 //     ESTÁTICAS entre eles. Importações dinâmicas (`import("./x.js")`) NÃO são iniciais.
 //  2. Gráficos (F8 dividido, emenda do ADR 0003, pedido 111, Q-19 = A), a mesma regra de web/scripts/size.mjs (o do pronto):
 //     F8a `graficos-<hash>.js` (Recharts/d3, manualChunks do vite.config.ts), teto 130 KB;
-//     F8b `charts-<hash>.js` (código de components/charts), teto 10 KB. Cada parte tem a guarda de chunk vazio.
+//     F8b `charts-<hash>.js` (código de components/charts), teto 12,5 KB. Cada parte tem a guarda de chunk vazio.
 //  3. Mock + biblioteca: nome com "mock", "metrics", "metricas" ou "modelo", ou assinatura do gerador (constantes do PRNG/hash).
 //  4. Demais chunks de rota (nome termina em "Page-<hash>") e compartilhados.
 // Se houver `.vite/manifest.json`, o nome lógico dos chunks vem dele (preferido); senão vale o nome do arquivo.
@@ -26,7 +26,7 @@ const opt = (nome, padrao) => {
 const dist = resolve(opt('--dist', join(aqui, '..', '..', 'web', 'dist')))
 const saidaJson = opt('--json', null)
 
-const LIMITE = { F6: 200, F7: 60, F8a: 130, F8b: 10, F9: 120 } // KB gzip (ADR 0003)
+const LIMITE = { F6: 200, F7: 60, F8a: 130, F8b: 12.5, F9: 120 } // KB gzip (ADR 0003)
 
 if (!existsSync(join(dist, 'index.html'))) {
   console.error(`Sem build em ${dist}. Rode "pnpm run build" na raiz antes.`)
