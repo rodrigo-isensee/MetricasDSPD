@@ -35,7 +35,7 @@ describe('Operacional semanal: estrutura', () => {
       ['compromissos', 'Compromissos'],
       ['backlog', 'Backlog'],
       ['qualidade', 'Qualidade'],
-      ['espera-invisivel', 'Quanto do tempo do solicitante fica fora da nossa gestão?'],
+      ['espera-invisivel', 'Quanto tempo uma demanda espera até o time assumi-la?'],
     ]
     for (const [id, nome] of secoes) {
       const sec = document.getElementById(id) as HTMLElement
@@ -534,8 +534,11 @@ describe('T-PROIB / T-T5 no Operacional semanal', () => {
     renderizarApp(URL)
     await cartao('O18')
     await cartao('O7')
-    // A nota da espera invisível proíbe o ranking por escrito ("Nunca compare ... como ranking").
-    const texto = document.body.textContent.replace(/Nunca compare[^.]*ranking\./i, '')
+    // A nota da espera invisível proíbe o ranking por escrito ("Nunca compare/use para comparar ... como ranking").
+    const texto = document.body.textContent.replace(
+      /Nunca (compare|use para comparar)[^.]*ranking\./i,
+      '',
+    )
     expect(texto).not.toMatch(/respons[aá]vel por|assignee|ranking|% de conclus[aã]o/i)
   })
 })

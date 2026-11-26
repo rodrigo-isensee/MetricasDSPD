@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test'
 // Espera invisível dentro de cada painel (docs/ux/espera-invisivel-nos-paineis/especificacao.md, critérios 1 a 12).
 const CHAVE = 'metricas-dspd:preferencias:v1'
 const TITULO = 'Quanto do tempo do solicitante fica fora da nossa gestão?'
+const TITULO_FL1 = 'Quanto tempo uma demanda espera até o time assumi-la?'
 const PAINEIS = [
   ['EI-FL1', 'ei-fl1', '/operacional?cadencia=semanal', 'Operacional'],
   ['EI-FL2', 'ei-fl2', '/tatico', 'Tático'],
@@ -111,7 +112,9 @@ for (const tela of TELAS) {
         const cartao = page.getByTestId(`metrica-${codigo}`)
         await expect(cartao).toHaveAttribute('id', ancora)
         const secao = page.locator('section', { has: cartao })
-        await expect(secao.getByRole('heading', { level: 2, name: TITULO })).toBeVisible()
+        await expect(
+          secao.getByRole('heading', { level: 2, name: codigo === 'EI-FL1' ? TITULO_FL1 : TITULO }),
+        ).toBeVisible()
         await expect(page.locator('[data-testid^="metrica-EI-"]')).toHaveCount(1)
 
         const botao = cartao.getByRole('button', { name: new RegExp(`evolução mensal, ${nivel}$`) })

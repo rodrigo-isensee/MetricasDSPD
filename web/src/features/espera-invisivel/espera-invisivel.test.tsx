@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { CartaoEI, ComposicaoSust } from './components/CartaoEI'
 import { fonteDeTeste, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
+import { NOTAS_EI } from './notas'
 
 const URL_DO: Record<string, string> = {
   'EI-FL1': '/operacional?cadencia=semanal',
@@ -20,6 +21,36 @@ async function pronto(codigo: string, url = URL_DO[codigo] as string) {
   })
   return { ...r, el }
 }
+
+describe('EI-FL1: textos novos (spec 113, parte 1)', () => {
+  it('a pergunta do catálogo e o subtítulo do cartão são os novos', async () => {
+    const { el } = await pronto('EI-FL1')
+    expect(el).toHaveTextContent(
+      'Parte do tempo entre a criação e a entrega em que a demanda ainda não estava com o time.',
+    )
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'Quanto tempo uma demanda espera até o time assumi-la?',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('FL2, FL3 e SUST mantêm a pergunta e a leitura de hoje', async () => {
+    const { el } = await pronto('EI-FL2')
+    expect(el).toHaveTextContent('fora do período em que estávamos efetivamente trabalhando')
+    expect(within(el).getByTestId('leitura-EI-FL2')).toHaveTextContent(/^O cliente espera /)
+  })
+
+  it('o Como ler do FL1 é próprio, com o exemplo de 20, 15 e 5 dias úteis; o do FL2 não muda', () => {
+    expect(NOTAS_EI.FL1.comoLer).toContain('20 dias úteis')
+    expect(NOTAS_EI.FL1.comoLer).toContain('de cada 100 dias úteis da demanda, 25 foram de espera')
+    expect(NOTAS_EI.FL1.comoSeCalcula).toContain('coluna de compromisso')
+    expect(NOTAS_EI.FL1.meta).toBe('Reduzir; acima de 50% a discussão é de fila.')
+    expect(NOTAS_EI.FL2.comoLer).not.toContain('20 dias úteis')
+    expect(NOTAS_EI.FL2.oQueE).toContain('o tempo que o cliente sente')
+  })
+})
 
 describe('Espera invisível por nível, segmentada', () => {
   it.each(['FL1', 'FL2', 'FL3', 'SUST'])(
@@ -42,12 +73,22 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(within(el).getByTestId('ei-cliente-fl1-incidente')).toBeInTheDocument()
     expect(within(el).getByTestId('ei-time-fl1-incidente')).toBeInTheDocument()
     expect(within(el).getByTestId('ei-indice-fl1-incidente')).toHaveTextContent(
-      'Espera invisível: 19%',
+      'Espera invisível, parte do tempo total que foi espera antes do compromisso: 19%',
+    )
+    expect(within(el).getByTestId('ei-cliente-fl1-incidente')).toHaveTextContent(
+      'Visão do cliente: criação até a entrega (dias úteis)',
+    )
+    expect(within(el).getByTestId('ei-time-fl1-incidente')).toHaveTextContent(
+      'Visão do time: compromisso até a entrega (dias úteis)',
+    )
+    expect(within(el).getByTestId('ei-indice-fl1-incidente')).toHaveTextContent(
+      'Espera invisível: parte do tempo total da demanda',
     )
     expect(within(el).queryByText('Acima de 50%')).toBeNull()
     expect(within(el).getByTestId('leitura-EI-FL1')).toHaveTextContent(
-      /^Incidente: o cliente espera /,
+      /^Incidente: Uma demanda típica \(P50\) leva [\d.,]+ dias úteis da criação até a entrega\. Depois de o time assumi-la \(entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda\), leva [\d.,]+ dias? úteis?\. A diferença, cerca de [\d.,]+ dias? úteis?, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de (\d+ foram|1 foi|menos de 1 foi) de espera\./,
     )
+    expect(within(el).getByTestId('leitura-EI-FL1')).not.toHaveTextContent(/fora da nossa gestão/)
     await userEvent.click(within(el).getByRole('tab', { name: /Requisição/ }))
     expect(roteador.state.location.search).toContain('ei_fl1=requisicao')
     expect(within(el).queryByTestId('ei-indice-fl1-incidente')).toBeNull()

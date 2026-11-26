@@ -1,0 +1,76 @@
+import { screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { CartaoEI } from './components/CartaoEI'
+import { renderizarCartao } from '@/test/helpers'
+
+function dados(cliente: number, time: number, indicePct: number, acimaDe50 = false, nivel = 'FL1') {
+  return {
+    estado: 'ok',
+    erro: null,
+    atualizando: false,
+    recarregar: () => {},
+    dados: {
+      nivel,
+      segmentoPor: 'todos',
+      segmentos: [
+        {
+          chave: '',
+          rotulo: '',
+          estatistica: { status: 'ok', n: 30, valor: { cliente, time, indicePct, acimaDe50 } },
+          serie: [],
+        },
+      ],
+      serie: [],
+    },
+  } as never
+}
+async function texto(c: number, t: number, z: number, a = false, nivel = 'FL1') {
+  renderizarCartao(
+    <CartaoEI nivel={nivel as never} q={dados(c, t, z, a, nivel)} periodo={{} as never} />,
+  )
+  return (await screen.findByTestId(`leitura-EI-${nivel}`)).textContent
+}
+describe('QA 113 EI-FL1: frase-resumo (CA-2, CA-3, CA-4, CA-7)', () => {
+  it('exemplo do dono (Z 0,56 arredonda a 1)', async () => {
+    const s = await texto(248.5, 247.1, 0.56)
+    expect(s).toBe(
+      'Uma demanda típica (P50) leva 248,5 dias úteis da criação até a entrega. Depois de o time assumi-la (entrar na coluna de compromisso, aquela em que o time se compromete a fazer a demanda), leva 247,1 dias úteis. A diferença, cerca de 1,4 dias úteis, é espera antes de o time assumir: de cada 100 dias úteis da demanda, cerca de 1 foi de espera.',
+    )
+  })
+  it('singular D=1.0', async () => {
+    expect(await texto(10, 9, 10)).toContain('cerca de 1 dia útil,')
+  })
+  it('D=1.04 arredonda p/ 1,0 singular', async () => {
+    expect(await texto(10.04, 9, 10)).toContain('cerca de 1 dia útil,')
+  })
+  it('D=0 plural', async () => {
+    expect(await texto(10, 10, 0)).toContain('cerca de 0 dias úteis,')
+  })
+  it('Z=0.49 menos de 1; Z=0.5 -> 1 (ou 0?)', async () => {
+    expect(await texto(10, 9, 0.49)).toContain('cerca de menos de 1 foi')
+  })
+  it('Z=0.5', async () => {
+    expect(await texto(10, 9, 0.5)).toContain('cerca de 1 foi')
+  })
+  it('Z=2 concordancia', async () => {
+    expect(await texto(10, 9, 2)).toContain('cerca de 2 foram')
+  })
+  it('acima 50', async () => {
+    expect(
+      (await texto(10, 3, 70, true)).endsWith(
+        'de espera. Acima de 50%, a conversa é sobre fila, não sobre produtividade da equipe.',
+      ),
+    ).toBe(true)
+  })
+  it('sem acima', async () => {
+    expect(await texto(10, 3, 70, false)).not.toContain('Acima de 50%')
+  })
+  it('FL2 igual', async () => {
+    const s = await texto(10, 3, 30, false, 'FL2')
+    expect(
+      s.startsWith(
+        'O cliente espera 10 dias úteis (mediana); o time tem o pedido por 3 dias úteis. 30% do tempo do solicitante acontece fora da nossa gestão.',
+      ),
+    ).toBe(true)
+  })
+})
