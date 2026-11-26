@@ -136,6 +136,7 @@ describe('O7 entrada x saída (A1 a A5, R9)', () => {
 
 describe('O9 três relógios (B2)', () => {
   const p = (a: number, b: number, c: number) => ({ p50: a, p85: b, p95: c })
+  const p2 = (a: number, b: number) => ({ p50: a, p85: b })
   const faixas = [
     { rotulo: '0-5', min: 0, max: 5, contagem: 4 },
     { rotulo: '6-10', min: 6, max: 10, contagem: 6 },
@@ -154,7 +155,10 @@ describe('O9 três relógios (B2)', () => {
           distanciaClienteCicloP50: 36,
         }),
         histogramas: ok(20, { cliente: faixas, equipe: faixas, ciclo: faixas }),
-        serieMensal: [{ mes: '2026-09', n: 20, cliente: null, equipe: null, ciclo: null }],
+        serieMensal: [
+          { mes: '2026-08', n: 20, cliente: null, equipe: null, ciclo: null },
+          { mes: '2026-09', n: 20, cliente: p2(40, 55), equipe: p2(15, 22), ciclo: p2(8, 11) },
+        ],
       },
       {
         tipo: 'Incidente',
@@ -169,10 +173,23 @@ describe('O9 três relógios (B2)', () => {
     renderizarApp(URL, new FonteFixa({ O9: dto }))
     const el = await cartao('O9')
     expect(within(el).getByTestId('leitura-O9')).toHaveTextContent(
-      'Para Melhoria, o cliente espera 45 dias úteis (mediana), a equipe tem a demanda por 18 e trabalha nela por 9.',
+      'Em Melhoria, o pedido leva 45 dias úteis do pedido à entrega (Tempo típico (P50)); 18 desde que a equipe se comprometeu; 9 desde que o trabalho começou. Ou seja, 36 dos 45 dias passam antes do trabalho.',
     )
     expect(within(el).getByTestId('tabela-O9-relogios')).toHaveTextContent('80')
-    expect(within(el).getAllByRole('heading', { level: 4 })).toHaveLength(3)
+    expect(within(el).getByTestId('selos-O9')).toHaveTextContent(
+      'Antes de o trabalho começar: 36 dias úteis (Tempo típico (P50))',
+    )
+    expect(within(el).getByTestId('tabela-O9-mensal')).toHaveTextContent('55')
+    expect(within(el).queryByRole('img', { name: /mês a mês/i })).toBeNull()
+    expect(within(el).getAllByRole('heading', { level: 4 })).toHaveLength(1)
+    expect(
+      within(el).getByText('85 de cada 100 itens terminaram em até 12 dias úteis.'),
+    ).toBeInTheDocument()
+    await userEvent.selectOptions(within(el).getByLabelText('Ver o histograma de:'), 'cliente')
+    expect(within(el).getByRole('heading', { level: 4 })).toHaveTextContent('(Cliente)')
+    expect(
+      within(el).getByText('85 de cada 100 itens terminaram em até 60 dias úteis.'),
+    ).toBeInTheDocument()
     await userEvent.click(within(el).getByRole('tab', { name: /Incidente/ }))
     expect(await within(el).findByTestId('amostra-insuficiente-O9')).toHaveTextContent(
       'Amostra pequena: 12 itens',
@@ -215,11 +232,11 @@ describe('O10 backlog (C1, C2)', () => {
     expect(within(el).getByTestId('o10-time-180')).toHaveTextContent('3')
     expect(within(el).getByText('Fora da meta')).toBeInTheDocument()
     expect(within(el).getByTestId('amostra-insuficiente-O10-time')).toBeInTheDocument()
-    expect(within(el).getByTestId('amostra-insuficiente-O10-cliente')).toBeInTheDocument()
+    expect(within(el).queryByTestId('amostra-insuficiente-O10-cliente')).toBeNull()
     expect(within(el).getByTestId('amostra-insuficiente-O10-evolucao')).toBeInTheDocument()
     expect(within(el).queryByRole('tab')).toBeNull()
   })
-  it('n>=20: dois histogramas lado a lado e evolução com mediana e P85, nunca média', async () => {
+  it('n>=20: só a visão do time e evolução com mediana e P85, nunca média', async () => {
     renderizarApp(
       URL,
       new FonteFixa({
@@ -233,7 +250,9 @@ describe('O10 backlog (C1, C2)', () => {
     )
     const el = await cartao('O10')
     expect(within(el).getByText('Tudo o que está registrado')).toBeInTheDocument()
-    expect(within(el).getByText('O que alguém de fora ainda espera')).toBeInTheDocument()
+    expect(within(el).queryByText('O que alguém de fora ainda espera')).toBeNull()
+    expect(within(el).queryByTestId('o10-cliente-180')).toBeNull()
+    expect(el).not.toHaveTextContent(/vis[aã]o do cliente/i)
     expect(within(el).getByRole('tab', { name: /Melhoria/ })).toBeInTheDocument()
     expect(within(el).queryByText(/^m[eé]dia/i)).toBeNull()
   })
