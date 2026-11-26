@@ -1,11 +1,91 @@
 #!/usr/bin/env bash
-# Bloqueia envio para a main: ela só muda por pull request validado e mesclado pelo usuário.
-while read -r local_ref local_sha remote_ref remote_sha; do
+# Trava de envio do repositório. Ordem: (1) política de refs do modelo do Forge 0.46.0 (recusa envio que reescreve
+# história, bloqueio da main, só branch e tag, nomes permitidos, uma branch com código e uma remoção por envio);
+# (2) lint e typecheck dos alterados (K-317, K-322); (3) desvio spec<->código do Siegard, se instalado.
+# Envio só de remoções (local_sha zerado em todos os refs): só a política de refs; sai sem lint nem typecheck.
+refs_branches=0; refs_remocoes=0; refs_outros=0  # PREPUSH-REFS: contadores do laço (nunca herdados do ambiente)
+while read -r _ local_sha remote_ref remote_sha; do
+  case "$local_sha" in *[!0]*) refs_outros=$((refs_outros + 1)) ;; esac
+  # R-VERIFY: reescrever histórico de ref remota existente (não fast-forward) é decisão do usuário.
+  # Recusar quando o objeto remoto não existe localmente é intencional: sem ele não há como provar que
+  # é fast-forward; um `git fetch` resolve. Apagar ref (local_sha zerado) não passa por esta checagem.
+  case "$local_sha" in *[!0]*)
+    case "$remote_sha" in *[!0]*)
+      ref_nome="${remote_ref#refs/heads/}"; ref_nome="${ref_nome#refs/tags/}"
+      # Tag existente nunca é movida, nem para commit descendente: ela identifica uma versão (apagar não passa por aqui).
+      case "$remote_ref" in
+        refs/tags/*) echo "pre-push: R-VERIFY: mover a tag ${ref_nome} para outro commit bloqueado; uma tag existente não se move, crie outra (reescrever histórico é decisão do usuário)." >&2
+                     exit 1 ;;
+      esac
+      # --no-replace-objects: refs/replace (git replace --graft) não pode fazer um force passar por fast-forward.
+      if ! git --no-replace-objects cat-file -e "$remote_sha" 2>/dev/null; then
+        echo "pre-push: o commit atual de ${ref_nome} no remoto não existe aqui, então não dá para saber se o envio é fast-forward; rode 'git fetch' e tente de novo." >&2
+        exit 1
+      fi
+      if ! git --no-replace-objects merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+        echo "pre-push: R-VERIFY: envio não fast-forward para ${ref_nome} (histórico reescrito) bloqueado; traga a remota (git pull --rebase ou git merge) e envie normalmente; reescrever histórico é decisão do usuário." >&2
+        exit 1
+      fi ;;
+    esac ;;
+  esac
   if [ "$remote_ref" = "refs/heads/main" ]; then
     echo "pre-push: envio para a main bloqueado. Abra um pull request; o usuário valida e faz o merge." >&2
     exit 1
   fi
+  # PREPUSH-REFS: develop e homolog não se apagam (apagar e recriar reescreveria a história sem passar pela recusa
+  # de não fast-forward). Apagar e recriar uma branch de trabalho fica fora do alcance deste hook (ver "Limites").
+  case "$local_sha" in *[!0]*) ;; *)
+    case "$remote_ref" in
+      refs/heads/develop|refs/heads/homolog)
+        echo "pre-push: R-FLUXO: apagar ${remote_ref#refs/heads/} bloqueado; as branches de integração não se removem pelo envio local." >&2
+        exit 1 ;;
+    esac ;;
+  esac
+  # PREPUSH-REFS: a política vale para as refs reais do envio, qualquer que seja a sintaxe (--branches, mirror,
+  # refspec com curinga, --prune): só branch (refs/heads/) e tag (refs/tags/).
+  case "$remote_ref" in
+    refs/heads/?*|refs/tags/?*) ;;
+    *) echo "pre-push: R-FLUXO: a ref remota '${remote_ref}' não é branch (refs/heads/) nem tag (refs/tags/); envio bloqueado (o envio espelho leva refs/remotes/, refs/notes/ e afins)." >&2
+       exit 1 ;;
+  esac
+  # PREPUSH-REFS (nomes): branch com código só em feature/*, fix/*, docs/*, chore/*, hotfix/*, refactor/*, forge/upgrade-*,
+  # develop e homolog; nunca main.
+  # Apagar ref e tag não passam por esta lista.
+  # Tag com nome de branch (refs/tags/develop, refs/tags/feature/x...) faria o nome curto resolver para a tag num clone novo.
+  case "$local_sha" in *[!0]*)
+    case "$remote_ref" in
+      refs/tags/main|refs/tags/develop|refs/tags/homolog|refs/tags/HEAD|refs/tags/feature/*|refs/tags/fix/*|refs/tags/docs/*|refs/tags/chore/*|refs/tags/hotfix/*|refs/tags/refactor/*|refs/tags/forge/upgrade-*|refs/tags/test/*|refs/tags/integracao/*)
+        echo "pre-push: R-FLUXO: a tag '${remote_ref#refs/tags/}' tem nome de branch (main, develop, homolog, HEAD ou prefixo de branch); envio bloqueado." >&2
+        exit 1 ;;
+    esac
+    case "$remote_ref" in
+      refs/heads/feature/?*|refs/heads/fix/?*|refs/heads/docs/?*|refs/heads/chore/?*|refs/heads/hotfix/?*|refs/heads/refactor/?*|refs/heads/forge/upgrade-?*|refs/heads/develop|refs/heads/homolog|refs/tags/?*) ;;
+      # PREPUSH-REFS (nomes): test/* e integracao/* estão em uso no remoto; aceitos por decisão do dono em 14/11 (6a).
+      refs/heads/test/?*|refs/heads/integracao/?*) ;;
+      *) echo "pre-push: R-FLUXO: a branch '${remote_ref#refs/heads/}' fora da política (feature/*, fix/*, docs/*, chore/*, hotfix/*, refactor/*, forge/upgrade-*, test/*, integracao/*, develop, homolog); envio bloqueado." >&2
+         exit 1 ;;
+    esac ;;
+  esac
+  case "$local_sha" in
+    *[!0]*) case "$remote_ref" in refs/heads/*) refs_branches=$((refs_branches + 1)) ;; esac ;;
+    *) refs_remocoes=$((refs_remocoes + 1)) ;;
+  esac
+  if [ "$refs_branches" -gt 1 ]; then
+    echo "pre-push: R-FLUXO: mais de uma branch com código no mesmo envio bloqueado; envie uma branch por vez (git push origin <branch>)." >&2
+    exit 1
+  fi
+  # PREPUSH-DELETE: a limpeza pós-merge apaga uma ref por envio; mais de uma remoção no mesmo envio é bloqueada.
+  if [ "$refs_remocoes" -gt 1 ]; then
+    echo "pre-push: R-FLUXO: mais de uma remoção de branch ou tag no mesmo envio bloqueada; apague uma por envio (git push origin --delete <ref>)." >&2
+    exit 1
+  fi
 done
+
+# Envio que só apaga refs (as checagens de política acima já passaram, inclusive a recusa de apagar develop,
+# homolog e main): não há código a conferir, então sai sem lint nem typecheck (K-309, achado de 14/11).
+if [ "$refs_remocoes" -gt 0 ] && [ "$refs_outros" -eq 0 ]; then
+  exit 0
+fi
 
 # Checagem rápida antes de enviar (lint + typecheck); o resto fica com o CI.
 # Com alterações não commitadas (ex.: outro agente trabalhando na mesma árvore), uma falha pode não ser do commit
