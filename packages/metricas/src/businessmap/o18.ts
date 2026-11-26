@@ -4,7 +4,7 @@ import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, isoDeDia, MS_DIA, ultimoDiaDoMes } from '../core/calendario'
 import { estatistica, taxa } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
-import { baseAmostral, criterios, ehDemanda, periodoDe, r2, selecionar } from './comum'
+import { baseAmostral, criterios, dentro, ehDemanda, periodoDe, r2, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 
 /** Janela de atribuição de bug (4.2): bug vinculado até 30 dias após a entrega conta para o mês da entrega. */
@@ -70,6 +70,7 @@ export function calcularO18(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO18 {
     return d >= diaDeIso(periodo.inicio) && d <= diaDeIso(periodo.fim)
   })
   const t = linhaDe(doPeriodo)
+  const fora = foraDaConta(ctx, f, j, new Set(doPeriodo.map((m) => m.card.card_id)))
   return {
     base: baseAmostral(t.entregues, 'cards entregues', periodo, {
       n: t.bugs,
@@ -81,10 +82,66 @@ export function calcularO18(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO18 {
       entregues: t.entregues,
       comBug: t.comBug,
       bugs: t.bugs,
+      ...fora,
       taxaLimpa: taxa(t.semBug, t.entregues),
       densidadeGeral: dens(t.entregues, t.bugs),
       densidadeAfetados: densAfetados(t.entregues, t.comBug, t.bugs, j),
     },
+  }
+}
+
+/**
+ * Bugs ativos criados no período (filtros de equipe, sistema e setor do próprio bug) que o O18 não conta, cada um em uma só classe, na ordem:
+ * sem entrega (sem `origem_bug`); entrega não concluída (a origem não é story ativa entregue: não entregue, frente, projeto ou card inativo);
+ * entrega fora do recorte (a entrega existe e foi concluída, mas o cartão não a conta: entregue antes do período, ou de outra equipe, sistema
+ * ou setor quando há filtro); fora da janela (criado mais de 30 dias depois da entrega). Só exibição (K-623 A-5): não muda a regra nem os totais acima.
+ */
+function foraDaConta(
+  ctx: ContextoBM,
+  f: FiltrosFluxo,
+  j: { inicio: string; fim: string },
+  entregasDoRecorte: ReadonlySet<string>,
+): {
+  bugsSemEntrega: number
+  bugsForaDaJanela: number
+  bugsEntregaNaoConcluida: number
+  bugsEntregaForaDoRecorte: number
+} {
+  let foraRecorte = 0
+  let semEntrega = 0
+  let naoConcluida = 0
+  let foraJanela = 0
+  const bugsDoPeriodo = selecionar(ctx, f, 'story', { semTipo: true })
+    .filter(ehBugVinculado)
+    .filter((b) => dentro(ctx, b.card.criado_em, j))
+  for (const b of bugsDoPeriodo) {
+    const o = b.card.origem_bug
+    if (!o) {
+      semEntrega++
+      continue
+    }
+    const origem = ctx.idx.marcosPorId.get(o)
+    if (
+      !origem ||
+      !origem.ativo ||
+      !ehDemanda(origem) ||
+      origem.card.tipo === 'Defeito em produção' ||
+      origem.entrega === null
+    ) {
+      naoConcluida++
+      continue
+    }
+    if (!entregasDoRecorte.has(origem.card.card_id)) {
+      foraRecorte++
+      continue
+    }
+    if (b.card.criado_em > origem.entrega + JANELA_ATRIBUICAO_BUG_DIAS * MS_DIA) foraJanela++
+  }
+  return {
+    bugsSemEntrega: semEntrega,
+    bugsForaDaJanela: foraJanela,
+    bugsEntregaNaoConcluida: naoConcluida,
+    bugsEntregaForaDoRecorte: foraRecorte,
   }
 }
 

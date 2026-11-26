@@ -397,6 +397,17 @@ export const resultadoO18 = z.object({
     entregues: z.number(),
     comBug: z.number(),
     bugs: z.number(),
+    /**
+     * Bugs ativos criados no período que ficaram fora da conta, cada um em uma classe só (K-623 A-5; só exibição, a regra não muda).
+     * Opcionais: resultado aberto, compatível pela ADR 0036. Sem vínculo com entrega.
+     */
+    bugsSemEntrega: z.number().int().min(0).optional(),
+    /** Criados mais de 30 dias depois da entrega a que estão ligados. */
+    bugsForaDaJanela: z.number().int().min(0).optional(),
+    /** Ligados a um card que não é story ativa entregue (não entregue, frente ou projeto). */
+    bugsEntregaNaoConcluida: z.number().int().min(0).optional(),
+    /** Ligados a uma entrega concluída que o recorte do cartão não conta: entregue antes do período, ou de outra equipe, sistema ou setor quando há filtro. */
+    bugsEntregaForaDoRecorte: z.number().int().min(0).optional(),
     taxaLimpa: taxaSchema,
     densidadeGeral: densidade,
     densidadeAfetados: densidade,
