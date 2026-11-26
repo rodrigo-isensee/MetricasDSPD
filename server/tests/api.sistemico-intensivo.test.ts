@@ -152,7 +152,7 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
         const onde = `${r.id}?${r.q} ${caminho.join('.')}`;
         if (obj.status === 'insuficiente') {
           if (typeof obj.n === 'number' && obj.n >= 20) achados.push(`${onde}: insuficiente com n=${obj.n}`);
-          // de 1 a 19 o valor sai junto do aviso (ADR 0039); com n = 0 (ou sem n) nada de número
+          // de 1 a 19 o valor sai junto do aviso (ADR 0039); com n = 0 (ou sem n) nada de número, salvo o irmão AmostraPequena (L6, traz o próprio n)
           const nIns = typeof obj.n === 'number' ? obj.n : typeof obj.bloqueios === 'number' ? obj.bloqueios : undefined;
           if (nIns === undefined || nIns < 1)
             for (const { obj: sub, caminho: cSub } of percorrer(obj)) if (!cSub.some((c) => c.endsWith('AmostraPequena'))) for (const k of ['valor', 'pct', 'p50', 'p85', 'p95', 'media']) if (k in sub && sub[k] !== null) achados.push(`${onde}: insuficiente publica ${k}`);
@@ -197,6 +197,11 @@ describe('SIS-INV: regras invioláveis nas respostas da API', () => {
           const onde = `${r.id}?${r.q} ${caminho.join('.')}.${k}`;
           if (typeof env?.n !== 'number' || env.n < 1 || env.n > 19) achados.push(`${onde}: n=${String(env?.n)} fora de 1 a 19`);
           const velho = k.slice(0, -'AmostraPequena'.length);
+          // L6: o irmão do veredito carrega 'dentro'/'fora' (nunca número) e o statusMeta, que é texto de veredito, não muda (ADR 0039)
+          if (k === 'statusMetaAmostraPequena') {
+            if (!['dentro', 'fora'].includes((env as { valor?: unknown } | undefined)?.valor as string)) achados.push(`${onde}: veredito fora de dentro/fora`);
+            continue;
+          }
           if (velho in obj && !campoSemNumero(obj[velho])) achados.push(`${onde}: campo velho ${velho} publicado junto do irmão`);
         }
       }

@@ -391,6 +391,13 @@ export const statusMetaSchema = z.enum(['dentro', 'fora', 'sem-referencia'])
 /** `sem-referencia`: não há como avaliar (amostra insuficiente ou meta não numérica). */
 export type StatusMeta = z.infer<typeof statusMetaSchema>
 
+/**
+ * Irmão opcional `statusMetaAmostraPequena` (ADR 0039, L6; resposta 11a): com n de `PISO_AMOSTRA` a 19 o `statusMeta` continua
+ * `sem-referencia` e o veredito que a regra de 20 em diante daria vem aqui, com o `n`; a interface o mostra sempre com o aviso.
+ * Ausente com n >= 20, com n = 0 e onde o veredito não depende do tamanho da amostra.
+ */
+export const statusMetaAmostraPequenaSchema = amostraPequenaSchema(z.enum(['dentro', 'fora']))
+
 /** Com n abaixo de `PISO_AMOSTRA` (0 item) não há estatística: `valor`/`pct` nesse caso é recusado (A1 do review do L1). */
 export const SEM_VALOR_ABAIXO_DO_PISO = 'valor ou pct só com n a partir de PISO_AMOSTRA'
 

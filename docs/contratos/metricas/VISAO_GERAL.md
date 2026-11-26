@@ -1,6 +1,6 @@
 # Contrato da métrica VISAO_GERAL
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica VISAO_GERAL. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica VISAO_GERAL. Público: time (back-end, front-end, QA). Revisão: 2026-11-24.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -209,6 +209,15 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
                     },
                     {"type":"null"}
                   ]
+                },
+                "statusMetaAmostraPequena": {
+                  "type": "object",
+                  "properties": {
+                    "n": {"type":"integer","minimum":1,"maximum":19},
+                    "valor": {"type":"string","enum":["dentro","fora"]}
+                  },
+                  "required": ["n","valor"],
+                  "additionalProperties": false
                 }
               },
               "required": ["metrica","codigo","valor","de","base","status","amostra"],

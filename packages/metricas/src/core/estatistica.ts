@@ -61,6 +61,19 @@ export function resumoComMedia(a: Amostra): Estatistica<PercentisComMedia> {
   }))
 }
 
+/**
+ * Irmão `statusMetaAmostraPequena` (ADR 0039, L6): com n de `PISO_AMOSTRA` a 19 e o valor calculado, o veredito da mesma regra
+ * de 20 em diante (`dentro(valor)`), com o `n`; senão `{}` (n >= 20, n = 0 ou sem valor). O `statusMeta` não muda.
+ */
+export function statusMetaAmostraPequena(
+  n: number,
+  valor: number | null | undefined,
+  dentro: (v: number) => boolean,
+): { statusMetaAmostraPequena?: { n: number; valor: 'dentro' | 'fora' } } {
+  if (!amostraPequena(n) || valor === null || valor === undefined) return {}
+  return { statusMetaAmostraPequena: { n, valor: dentro(valor) ? 'dentro' : 'fora' } }
+}
+
 /** k de n; de 1 a 19 o percentual sai em `insuficiente` (amostra pequena); com n = 0 não há percentual. */
 export function taxa(k: number, n: number): Taxa {
   if (amostraPequena(n))

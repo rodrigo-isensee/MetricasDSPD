@@ -1,7 +1,7 @@
 import type { ResultadoT2 } from '@metricas-dspd/contratos'
 import { NIVEIS_PRIORIDADE_BM, META_ADERENCIA_SLE_PCT } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
-import { amostraPequena, publicavel, taxa } from '../core/estatistica'
+import { amostraPequena, publicavel, statusMetaAmostraPequena, taxa } from '../core/estatistica'
 import { maximo } from '../core/extremos'
 import {
   baseAmostral,
@@ -72,6 +72,7 @@ export function calcularT2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT2 {
             ? ('dentro' as const)
             : ('fora' as const)
           : ('sem-referencia' as const),
+      ...statusMetaAmostraPequena(t.n, t.pct, (v) => v >= META_ADERENCIA_SLE_PCT),
       estouros: {
         total: fora.length,
         porEtapa: ETAPAS.map((etapa, i) => ({ etapa, contagem: por[i] as number })),

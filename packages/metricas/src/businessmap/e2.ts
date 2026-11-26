@@ -1,7 +1,7 @@
 import type { ResultadoE2 } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
-import { amostraPequena, pctOuNulo, taxa } from '../core/estatistica'
+import { amostraPequena, pctOuNulo, statusMetaAmostraPequena, taxa } from '../core/estatistica'
 import { trimestresEntre } from '../core/series'
 import { baseAmostral, criterios, ehDemanda, periodoDe, selecionar } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
@@ -90,5 +90,6 @@ export function calcularE2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE2 {
           ? 'dentro'
           : 'fora'
         : 'sem-referencia',
+    ...statusMetaAmostraPequena(global.n, global.pct, (v) => v >= META_VINCULADA),
   }
 }

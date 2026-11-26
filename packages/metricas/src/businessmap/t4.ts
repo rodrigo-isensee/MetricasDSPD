@@ -3,7 +3,7 @@ import { NIVEIS_PRIORIDADE_BM, META_RAZAO_MAX, META_RAZAO_MIN } from '@metricas-
 import type { Intervalo } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
-import { estatistica, medianaDe } from '../core/estatistica'
+import { estatistica, medianaDe, statusMetaAmostraPequena } from '../core/estatistica'
 import { maximo, minimo } from '../core/extremos'
 import { media } from '../core/percentil'
 import { semanasEntre } from '../core/series'
@@ -90,6 +90,11 @@ export function calcularT4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT4 {
             ? ('dentro' as const)
             : ('fora' as const)
           : ('sem-referencia' as const),
+      ...statusMetaAmostraPequena(
+        n,
+        est.valor?.razao,
+        (v) => v >= META_RAZAO_MIN && v <= META_RAZAO_MAX,
+      ),
       totais: {
         chegadas: linhas.reduce((s, l) => s + l.chegada, 0),
         saidas: linhas.reduce((s, l) => s + l.vazao, 0),

@@ -1,6 +1,6 @@
 import type { ResultadoO6, FiltrosFluxo } from '@metricas-dspd/contratos'
 import { META_PREVISIBILIDADE_MAX, NIVEIS_PRIORIDADE_BM } from '@metricas-dspd/contratos'
-import { estatistica, percentisDe } from '../core/estatistica'
+import { estatistica, percentisDe, statusMetaAmostraPequena } from '../core/estatistica'
 import { amostraBM } from './amostra'
 import {
   baseAmostral,
@@ -48,6 +48,11 @@ export function calcularO6(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO6 {
             ? ('dentro' as const)
             : ('fora' as const)
           : ('sem-referencia' as const),
+      ...statusMetaAmostraPequena(
+        es.length,
+        estat.valor?.razao,
+        (v) => v < META_PREVISIBILIDADE_MAX,
+      ),
     }
   }).filter((c) => c.n > 0)
   const semPrioridade = naJanela(semPrioridadeDe(cards)).length

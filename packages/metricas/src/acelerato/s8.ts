@@ -1,7 +1,7 @@
 import type { ResultadoS8, FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { META_REABERTURA_MAX_PCT } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
-import { taxa } from '../core/estatistica'
+import { statusMetaAmostraPequena, taxa } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
 import { baseAmostral, criterios, periodoDe, selecionarAC } from './comum'
 import type { ExtensaoAC } from './extensao'
@@ -63,5 +63,6 @@ export function calcularS8(ctx: ContextoAC, f: FiltrosSustentacao, ext?: Extensa
           ? 'dentro'
           : 'fora'
         : 'sem-referencia',
+    ...statusMetaAmostraPequena(total.n, total.pct, (v) => v < META_REABERTURA_MAX_PCT),
   }
 }

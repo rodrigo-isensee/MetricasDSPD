@@ -1,6 +1,6 @@
 import type { ResultadoS2 } from '@metricas-dspd/contratos'
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
-import { taxa } from '../core/estatistica'
+import { statusMetaAmostraPequena, taxa } from '../core/estatistica'
 import {
   baseAmostral,
   criterios,
@@ -22,6 +22,7 @@ const celula = (t: ReturnType<typeof taxa>) => ({
         ? ('dentro' as const)
         : ('fora' as const)
       : ('sem-referencia' as const),
+  ...statusMetaAmostraPequena(t.n, t.pct, (v) => v >= META),
 })
 
 /** Chamados fechados e apuráveis (SLA registrado a tempo) que passam pelos filtros, com o dia local do fechamento. */

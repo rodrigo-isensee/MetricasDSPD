@@ -34,6 +34,7 @@ import {
   percentisComMediaSchema,
   percentisSchema,
   statusMetaSchema,
+  statusMetaAmostraPequenaSchema,
   taxaSchema,
 } from './comum'
 import {
@@ -103,6 +104,7 @@ export const resultadoO1 = z.object({
   ),
   diasDentroDoLimite: taxaSchema,
   statusMeta: statusMetaSchema,
+  statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
   /** Notas do cartão (H-15 e H-24). Pedido 075, lote 9b: a nota de bloqueio sem dado real saiu do enum. */
   notas: z.array(notaCartaoIdSchema).optional(),
 })
@@ -445,6 +447,7 @@ export const resultadoT2 = z.object({
       n: z.number(),
       dentroDoSle: taxaSchema.nullable(),
       statusMeta: statusMetaSchema,
+      statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
       estouros: z.object({
         total: z.number(),
         porEtapa: z.array(z.object({ etapa: etapaT1, contagem: z.number() })),
@@ -502,6 +505,7 @@ export const resultadoT4 = z.object({
         }),
       ),
       statusMeta: statusMetaSchema,
+      statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
       /** Contagens do período (todas as semanas), publicadas mesmo abaixo de 20 itens. */
       totais: z.object({ chegadas: z.number(), saidas: z.number(), backlog: z.number() }),
       semanas: z.array(
@@ -665,6 +669,7 @@ export const resultadoE2 = z.object({
   ),
   evolucaoVinculada: taxaSchema,
   statusMeta: statusMetaSchema,
+  statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
 })
 
 export const resultadoE3 = z.object({
@@ -706,6 +711,7 @@ const classeS1 = z.object({
   razaoMediana: z.number().nullable(),
   razaoP85: z.number().nullable(),
   statusMeta: statusMetaSchema,
+  statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
 })
 export const resultadoS1 = z.object({
   ...comum,
@@ -728,7 +734,11 @@ export const resultadoS1 = z.object({
   notas: z.array(notaS1IdSchema).optional(),
 })
 
-const celulaS2 = z.object({ taxa: taxaSchema, statusMeta: statusMetaSchema })
+const celulaS2 = z.object({
+  taxa: taxaSchema,
+  statusMeta: statusMetaSchema,
+  statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
+})
 const prioridadesS2 = z.array(
   z.object({ prioridade, primeiroAtendimento: celulaS2, restauracao: celulaS2 }),
 )
@@ -938,6 +948,8 @@ const indicadorVG = z.object({
   base: z.object({ n: z.number(), unidade: z.string() }),
   status: z.enum(['dentro', 'fora', 'insuficiente', 'sem-meta']),
   amostra: z.object({ n: z.number(), minimo: z.number() }).nullable(),
+  /** L6 (ADR 0039): veredito com amostra pequena (O1, E2, S2_P1), com o `n`; `status` segue `insuficiente`. */
+  statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
 })
 const nivelVG = z.object({
   nivel: z.enum(['operacional', 'tatico', 'estrategico', 'sustentacao']),
@@ -1045,6 +1057,7 @@ export const resultadoO6 = z.object({
         z.object({ p50: z.number(), p85: z.number(), razao: z.number() }),
       ),
       statusMeta: statusMetaSchema,
+      statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
     }),
   ),
 })
@@ -1412,6 +1425,7 @@ export const resultadoS8 = z.object({
   ),
   total: taxaSchema,
   statusMeta: statusMetaSchema,
+  statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
 })
 
 /** S9: tempo em pendência (horas úteis) por motivo e cumprimento da previsão de retorno. */
