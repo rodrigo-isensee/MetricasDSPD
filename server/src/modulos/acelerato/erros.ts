@@ -25,7 +25,7 @@ const MENSAGEM: Record<CodigoErro, string> = {
   'dados-invalidos': 'Dado da origem fora da lista fechada',
   'fora-do-recorte': 'Linha fora do recorte do DSPD',
   'listas-vazias': 'Listas fechadas do recorte vazias em ref_dominio',
-  'parametros-mudaram': 'Parâmetros da coleta mudaram sem reconhecimento (--reconhecer-mudanca)',
+  'parametros-mudaram': 'Parâmetros da coleta mudaram sem reconhecimento (--reconhecer-mudanca). Esta trava só vale em produção; em homologação o reconhecimento é automático (ambiente da coleta, ver docs/engineering/113-k593-ambiente.md)',
   'reconhecimento-sem-versao': 'Mudança sem versão de critério: se for lista de ref_dominio, rode o ac:ref-sync; se for SQL, colunas ou campos, registre a entrada de critério com os hashes e rode o ac:criterios',
   'lista-sobrescrita': 'Lista de ref_dominio mudou sem vigência nova: volte a lista pelo ac:ref-sync',
   'recarga-suspeita': 'Ausentes acima do limite: recarga suspeita da origem',

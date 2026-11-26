@@ -86,7 +86,7 @@ etapa "6/10 carga inicial do Acelerato"
 if [ -n "$RECONHECER" ]; then
   echo "com --reconhecer-mudanca (primeira coleta depois do L9-c)"
 fi
-executar "carga-acelerato" "coleta" "Se a categoria for 'parametros-mudaram', e a primeira coleta depois do L9-c: rode de novo com --reconhecer-mudanca." \
+executar "carga-acelerato" "coleta" "Se a categoria for 'parametros-mudaram' (trava que só vale em produção, DSPD_AMBIENTE vazio ou producao; em homologacao o reconhecimento é automático), e a primeira coleta depois do L9-c: rode de novo com --reconhecer-mudanca." \
   bash scripts/coleta.sh ac ${RECONHECER:+"$RECONHECER"}
 
 # --- 7. apontamento: carga inicial (so GET /loggedTime) ---
