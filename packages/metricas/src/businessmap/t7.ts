@@ -2,7 +2,7 @@ import { MINIMO_AMOSTRA } from '@metricas-dspd/contratos'
 import type { ResultadoT7 } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, fimDoExpediente } from '../core/calendario'
-import { percentis } from '../core/estatistica'
+import { amostraPequena, percentis } from '../core/estatistica'
 import { FAIXAS, histograma } from '../core/histograma'
 import { amostraBM } from './amostra'
 import {
@@ -90,6 +90,15 @@ export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
     histograma:
       hist === null
         ? { status: 'insuficiente', n: concluidas.length, minimo: MINIMO_AMOSTRA, janela }
-        : { status: 'ok', n: concluidas.length, valor: { faixas: hist }, janela },
+        : amostraPequena(concluidas.length)
+          ? {
+              // 1 a 19 (decisão 11a, ADR 0039): as faixas saem com `n`; a interface mostra o aviso.
+              status: 'insuficiente',
+              n: concluidas.length,
+              minimo: MINIMO_AMOSTRA,
+              valor: { faixas: hist },
+              janela,
+            }
+          : { status: 'ok', n: concluidas.length, valor: { faixas: hist }, janela },
   }
 }

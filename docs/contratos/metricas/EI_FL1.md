@@ -1,6 +1,6 @@
 # Contrato da métrica EI_FL1
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL1. Público: time (back-end, front-end, QA). Revisão: 2026-11-23.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica EI_FL1. Público: time (back-end, front-end, QA). Revisão: 2026-11-26.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -209,7 +209,25 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.EI_FL1`); a fotografia versionada 
                 "n": {"type":"number"},
                 "cliente": {"type":["number","null"]},
                 "time": {"type":["number","null"]},
-                "indicePct": {"type":["number","null"]}
+                "indicePct": {"type":["number","null"]},
+                "medianasAmostraPequena": {
+                  "type": "object",
+                  "properties": {
+                    "n": {"type":"integer","minimum":1,"maximum":19},
+                    "valor": {
+                      "type": "object",
+                      "properties": {
+                        "cliente": {"type":"number"},
+                        "time": {"type":"number"},
+                        "indicePct": {"type":"number"}
+                      },
+                      "required": ["cliente","time","indicePct"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["n","valor"],
+                  "additionalProperties": false
+                }
               },
               "required": ["mes","n","cliente","time","indicePct"],
               "additionalProperties": false

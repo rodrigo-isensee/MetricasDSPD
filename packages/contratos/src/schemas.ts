@@ -162,7 +162,15 @@ export const resultadoO2 = z.object({
   notas: z.array(notaCartaoIdSchema).optional(),
 })
 
-const serieP85 = z.array(z.object({ semana: iso, n: z.number(), p85: z.number().nullable() }))
+const serieP85 = z.array(
+  z.object({
+    semana: iso,
+    n: z.number(),
+    p85: z.number().nullable(),
+    /** Decisão 11a (ADR 0039): com `n` de 1 a 19 o P85 da janela da semana sai aqui, com `n`; `p85` segue `null`. */
+    p85AmostraPequena: amostraPequenaSchema(z.number()).optional(),
+  }),
+)
 /** Faixa de dias úteis do O3 (inclusiva nas duas pontas; `ate` null = aberta, "24+"). */
 export const faixaDiasSchema = z.object({
   rotulo: z.string(),
@@ -205,6 +213,11 @@ export const resultadoO3 = z.object({
         anterior: z.number().nullable(),
         variacaoPct: z.number().nullable(),
         janelaAnterior: janelaCalculoSchema,
+        /** Decisão 11a (ADR 0039): lado com 1 a 19 itens (`n` do lado); `atual` e `anterior` seguem `null`. */
+        atualAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+        anteriorAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+        /** Variação com ao menos um lado de 1 a 19 itens (`n` = o menor dos dois lados); `variacaoPct` segue `null`. */
+        variacaoPctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
       }),
     }),
   ),
@@ -899,6 +912,10 @@ const segmentoEI = z.object({
       cliente: z.number().nullable(),
       time: z.number().nullable(),
       indicePct: z.number().nullable(),
+      /** Decisão 11a (ADR 0039): com `n` de 1 a 19 as medianas do mês saem aqui, com `n`; os campos sem sufixo seguem `null`. */
+      medianasAmostraPequena: amostraPequenaSchema(
+        z.object({ cliente: z.number(), time: z.number(), indicePct: z.number() }),
+      ).optional(),
     }),
   ),
 })
@@ -1463,6 +1480,8 @@ export const resultadoS10 = z.object({
       n: z.number(),
       estatistica: estatisticaSchema(percentisSchema),
       histograma: z.array(faixaHistogramaSchema).nullable(),
+      /** Decisão 11a (ADR 0039): com `n` de 1 a 19 as faixas saem aqui, com `n`; `histograma` segue `null`. */
+      histogramaAmostraPequena: amostraPequenaSchema(z.array(faixaHistogramaSchema)).optional(),
       aceitosEm15min: taxaSchema,
     }),
   ),

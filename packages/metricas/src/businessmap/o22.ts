@@ -5,7 +5,7 @@ import {
   type ResultadoO22,
 } from '@metricas-dspd/contratos'
 import { horasUteisEntre } from '../core/calendario'
-import { estatistica, percentisDe } from '../core/estatistica'
+import { estatistica, percentisDe, publicavel } from '../core/estatistica'
 import { histograma, type DefFaixa } from '../core/histograma'
 import { amostraBM } from './amostra'
 import {
@@ -100,7 +100,7 @@ export function calcularO22(
           return { p50: r2(p.p50), p85: r2(p.p85), p95: r2(p.p95) }
         }),
         histograma:
-          faixas === null
+          faixas === null || !publicavel(tocados.length)
             ? null
             : faixas.map((x, i) => ({
                 faixa: FAIXAS_PRIMEIRO_TOQUE[i] as string,
