@@ -9,6 +9,7 @@ L11 do front: e2e com o rótulo amostra pequena e cobertura de ramos de volta a 
 ## Entregar
 - "E18.355 (react-frontend): L11 do front: e2e com o rótulo amostra pequena e cobertura de ramos de volta a 100%." (E18.355)
 - (E18.355) Na worktree /home/rodrigoisensee/MetricasDSPD-wt/front-113-l11 (branch feature/113-k592-l11-valor-na-tela, head c8252787 (outro repositório)). Volta do L11 (triagem E18.352): (1) e2e/tests/b12-fluxo.spec.ts:69 (OP-04) e :201 (OP-10/11) ainda esperam o texto antigo (amostra insuficiente); o rótulo novo pela decisão 11a é (amostra pequena): troque só o texto esperado. (2) Cobertura de ramos caiu a 99,78% (15 ramos) em arquivos da branch: fluxo.tsx, operacional/resumo/modelo.ts:61-64,181,327,425, propsCartao.ts:67 e CartaoT1.tsx:54,78, quase todos o singular n === 1 e o status diferente de ok: cubra com testes de unidade até 100%. Mescle a develop do front 039a6ac2 (outro repositório) na branch e rode pnpm run pronto com a base mesclada; o e2e b12-fluxo roda no lote do assistente. Sem commit, sem merge na develop, sem push (o assistente commita). Vitest com 1 worker; se faltar node_modules, CI=true pnpm install --frozen-lockfile sem apagar. Não afrouxe teste nem regra; o que não couber vira Melhoria vista.
+- (E18.355) Retomada (26/11 09:44): a instância anterior caiu. Já feito na worktree: merge da develop 039a6ac2 (outro repositório) em andamento (MERGE_HEAD, sem conflito pendente) e os dois textos do b12-fluxo.spec.ts trocados. Falta: os testes de unidade da cobertura de ramos (fluxo.tsx, operacional/resumo/modelo.ts, painel/propsCartao.ts, tatico/components/CartaoT1.tsx; a triagem listou as linhas). NÃO rode o pnpm run pronto inteiro: rode a cobertura só dos arquivos tocados (vitest --coverage com include desses arquivos, 1 worker) e diga a cobertura de ramos de cada um; o assistente roda o pronto no lote. Não conclua o merge (o assistente commita).
 - (E18.355) (E6) nada aqui. (E7) nada aqui.
 - arquivos: web/src/, e2e/tests/b12-fluxo.spec.ts
 
@@ -17,7 +18,7 @@ L11 do front: e2e com o rótulo amostra pequena e cobertura de ramos de volta a 
 - docs/pedidos/113-como-ler-para-leigos.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
 
 ## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
-- decisões: pedido 113-como-ler-para-leigos até d713d9b5c3c60aa560f03272b9848f3c526fefdc053ed935f0101ed83dd6ac7e (66 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/113-como-ler-para-leigos.md; valem todas, leia-as nas fontes)
+- decisões: pedido 113-como-ler-para-leigos até 38c9127becc972e8555ebc45aca9acb6d04ea5696fbdeb8c87e98f2cba97cd90 (66 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/113-como-ler-para-leigos.md; valem todas, leia-as nas fontes)
 - ADRs citadas no pedido (valem como as decisões): ADR 0036, ADR 0039, ADR 0020, ADR 0032, ADR 0003, ADR 0023, ADR 0033, ADR 0034
 - Erro recorrente (30 dias): escopo em 7 · evita: cada item do Entregar cita a etapa `(E<n>)` do pedido; só corta com a marca de corte (R-BRIEF, R-DECISAO)
 - Erro recorrente (30 dias): base em 5 · evita: gere o brief de novo com `--branch`, para o Base-sha real (BRIEF-BASE-ATUAL)
@@ -41,6 +42,8 @@ L11 do front: e2e com o rótulo amostra pequena e cobertura de ramos de volta a 
 - E18.269, E18.270, E18.271, E18.272, E18.273, E18.274, E18.275, E18.276, E18.277, E18.278, E18.279, E18.280, E18.281, E18.282, E18.283, E18.284, E18.285, E18.286, E18.287, E18.288, E18.289, E18.290, E18.291, E18.292, E18.293, E18.294, E18.295, E18.296, E18.297, E18.298, E18.299, E18.300, E18.301, E18.302, E18.303, E18.304, E18.305, E18.306, E18.307, E18.308 · outras delegações
 - E18.309, E18.310, E18.311, E18.312, E18.313, E18.314, E18.315, E18.316, E18.317, E18.318, E18.319, E18.320, E18.321, E18.322, E18.323, E18.324, E18.325, E18.326, E18.327, E18.328, E18.329, E18.330, E18.331, E18.332, E18.333, E18.334, E18.335, E18.336, E18.337, E18.338, E18.339, E18.340, E18.341, E18.342, E18.343, E18.344, E18.345, E18.346, E18.347, E18.348 · outras delegações
 - E18.349, E18.350, E18.351, E18.352, E18.353, E18.354, E18.356, E18.357, E18.358 · outras delegações
+- E18.359, E18.360, E18.361, E18.362, E18.363, E18.364, E18.365, E18.366, E18.367 · outras delegações
+- E18.368 · outras delegações
 
 ## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
 
@@ -48,15 +51,6 @@ L11 do front: e2e com o rótulo amostra pequena e cobertura de ramos de volta a 
 - PQ-2 (cmd): cd /home/rodrigoisensee/MetricasDSPD-wt/front-113-l11 && pnpm run pronto · espera: rc=0
 - PQ-1 (arquivo): test -e /home/rodrigoisensee/MetricasDSPD-wt/front-113-l11/package.json · existe
 
-## Formas aceitas pelos hooks (copie, não reescreva)
-- commit com mensagem de uma linha: `git commit -m 'tipo(escopo): descrição'`
-- commit com mensagem em heredoc (heredoc só com o delimitador entre aspas (<<'EOF' ou <<'FIM'), sem -, fechado por uma linha só com ele):
-```
-git commit -m "$(cat <<'EOF'
-tipo(escopo): descrição
-EOF
-)"
-```
 
 ## Relatório
 Até 8 linhas, resultado real; depois o bloco `Provas:`, uma linha por `PQ-n` com a saída copiada da ferramenta, ou "não cumprido" e o motivo. Última linha: `Melhoria vista:` com o problema e a evidência, ou `nenhuma` (`R-DECISAO`).

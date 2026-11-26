@@ -636,6 +636,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.566 (tech-lead): review do merge do K-234 Lote 3 com a develop (2b em squash).
 - E1.567 (node-backend): um ramo sem cobertura no server no lote do K-234 L3.
 - E1.568 (tech-lead): revisão rápida do teste novo do K-234 L3 (cobertura).
+- E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -695,6 +696,7 @@ PERGUNTA AO DONO (2026-11-22 09:19): "PERGUNTA AO DONO (P-112-K563, O17 e os cha
 DECISÃO DO DONO (2026-11-22 10:59): P-112-K563 (32a): o contrato e o cálculo do O17 ganham a contagem de chamados sem sistema, e a tela do O17 mostra a mesma linha Sem sistema informado do S12; vale no K-563 → "A" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-22 13:30): nada novo é aberto; o time fecha o que está em andamento (pushes, merges, lotes, voltas e portões em curso) → "vpn conectada, foque em terminar o que voce tem em andamento meu limite esta chegando ao fim" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-23 14:18): o time para a fila; nada novo é disparado; o foco passa às correções que o dono vai passar → "preciso que voce pare e foque nas correcoes que eu vou passar" · atributos: confere=seguro; forge=0.47.14
+DECISÃO DO DONO (2026-11-26 09:54): Dono 26/11 09:55 via assistente: branches antigas do K-331 e do K-125 apagadas pelo assistente (lista em pedidos-assistente/branches-apagadas-20261126-0952.txt; mantida feature/087-k215-recorte-sust); K-309 aplicar a proposta do pre-push e K-371 apagar o pre-push.local, pelo caminho do time (parecer de devops e PR do tech-lead); K-213, K-237 e K-312 rodados pelo assistente; K-531 não entra (precisa da URL do DevOps) → "os do git voce pode rodar; pode rodar tudo...." · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -2353,3 +2355,5 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-24 12:14: E1.568 (revisão rápida do K-234 L3, c24085dc) aprovada: teste novo prova o comportamento (4 mutantes mortos), merge 4e5e2397 sem perda. Portão aberto, lote agora (fila1903); é o último do back antes da subida.
 - 2026-11-24 12:26: Lote do K-234 L3 caiu de novo só no desempenho do mock (T6 p95 301,2 contra 300) com um agente do front rodando a suíte com cobertura ao mesmo tempo; pg 433 verdes. Regra do time a partir daqui: nenhum agente com suíte pesada durante lote do back (fila1907). Relança quando o agente do front terminar.
 - 2026-11-24 13:10: K-234 L3 mesclado na develop do back (!213, squash 91afdd4f; pronto rc 0, pg 433/433). Falta o L4 do K-234.
+- 2026-11-26 09:56: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-22.md 3d51581b3ba0c378dbdbb63b36bdbdbabcaffc6fe7ab343ab6b2e6d976b73628
+- 2026-11-26 09:57: E2.70 parecer de devops do K-371 aprovado (ninguém chama o pre-push.local; apagar não tira proteção); fila2291: commit, push e lote da branch chore/k309-pre-push (K-309 + K-371) depois do K-274 B2. Resíduos de texto em docs/devops/110-gitdev-normalizar.md:43 e docs/reviews/112-k520-k521.md:36 viram nota no cartão.
