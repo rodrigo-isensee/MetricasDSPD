@@ -214,7 +214,7 @@ const faixaDe = (segundos: number): FaixaDiario =>
 
 const LIMITE_ATIPICO = 10 * H
 
-/** Quatro semanas de dias úteis (12/10 é feriado); fins de semana ficam sem célula. */
+/** Quatro semanas (12/10 é feriado); fim de semana, feriado e dia sem apontamento trazem célula zero. */
 function diario(): DiarioApontamento {
   const dias: DiarioApontamento['dias'] = []
   for (let d = 5; d <= 30; d++) {
@@ -226,15 +226,14 @@ function diario(): DiarioApontamento {
   const linhas = PESSOAS.map((p, i) => {
     const celulas: DiarioApontamento['linhas'][number]['celulas'] = []
     dias.forEach((dia, j) => {
-      if (!dia.util) return
-      const h = (((i + 1) * 3 + j * 5) % 11) * 0.9
-      if (h === 0) return
+      // Como a biblioteca (diario.ts): uma célula por dia, com 0 s e faixa `zero` quando não há apontamento.
+      const h = dia.util ? (((i + 1) * 3 + j * 5) % 11) * 0.9 : 0
       const segundos =
         p.ref === 'p2' && dia.data === '2026-10-14' ? horas(17) : horas(Math.min(h, 9.5))
       celulas.push({
         data: dia.data,
         segundos,
-        faixa: faixaDe(segundos),
+        faixa: segundos === 0 ? 'zero' : faixaDe(segundos),
         atipico: segundos > LIMITE_ATIPICO,
       })
     })

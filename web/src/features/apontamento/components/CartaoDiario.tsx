@@ -168,13 +168,18 @@ function Mapa({
                   {nome}
                 </th>
                 {diario.dias.map((d, j) => {
-                  const c = porData.get(d.data)
+                  // A biblioteca manda uma célula por dia; a faixa `zero` (0 s) vale como dia sem apontamento.
+                  const bruta = porData.get(d.data)
+                  const c = bruta && bruta.faixa !== 'zero' ? bruta : undefined
                   const faixa: FaixaDiario = c?.faixa ?? 'zero'
                   const naoUtil = !d.util
                   const motivo = naoUtil ? (d.feriado ? 'feriado' : 'fim de semana') : null
                   // Dia não útil sem apontamento é neutro; com apontamento, mostra a faixa e diz o motivo (A-5).
                   const neutro = naoUtil && !c
-                  const horas = `${fmtNumero((c?.segundos ?? 0) / 3600, 1)} horas, faixa ${FAIXAS[faixa]}`
+                  // Dia sem apontamento é dito assim ao leitor de tela, não como "0,0 horas".
+                  const horas = c
+                    ? `${fmtNumero(c.segundos / 3600, 1)} horas, faixa ${FAIXAS[faixa]}`
+                    : 'sem apontamento'
                   const rotulo = `${nome}, ${diaMes(d.data)}, ${neutro ? motivo : `${motivo ? `${motivo}, ` : ''}${horas}`}${c?.atipico ? `, ${ANOMALIA.marca}` : ''}`
                   return (
                     <td
@@ -255,13 +260,15 @@ function TabelaDoMapa({
         { chave: 'o', titulo: 'Observação' },
       ]}
       linhas={linhas.flatMap((l) =>
-        l.celulas.map((c) => ({
-          p: rotulos.de(l.pessoaRef),
-          d: fmtData(c.data),
-          h: fmtHoras(c.segundos),
-          f: FAIXAS[c.faixa],
-          o: c.atipico ? ANOMALIA.marca : '',
-        })),
+        l.celulas
+          .filter((c) => c.faixa !== 'zero')
+          .map((c) => ({
+            p: rotulos.de(l.pessoaRef),
+            d: fmtData(c.data),
+            h: fmtHoras(c.segundos),
+            f: FAIXAS[c.faixa],
+            o: c.atipico ? ANOMALIA.marca : '',
+          })),
       )}
     />
   )
