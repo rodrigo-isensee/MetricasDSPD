@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo 113 - K-600 dois modos do Apontamento</title>
+<style>
+:root{--sup:#fff;--sup2:#eef1f6;--txt:#1a1f2b;--txt2:#4a5365;--bor:#d5dae3;--ctl:#6b7488;--pri:#1f4fd8;--at:#8a4b00;--atbg:#fdf0dc;--inf:#1f3d99;--infbg:#e8effd}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;color:var(--txt);background:#f4f6fa}
+.aviso{background:#fff3b0;border-bottom:2px solid #b38f00;padding:8px 16px;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0}h2{font-size:16px;margin:16px 0 4px}
+.n{color:var(--txt2);margin:2px 0 8px}
+.cenas{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,.ctl{font:inherit;min-height:32px;padding:4px 12px;border:1px solid var(--ctl);border-radius:6px;background:var(--sup);color:var(--txt);cursor:pointer}
+.cenas button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.tela{background:var(--sup);border:1px solid var(--bor);border-radius:10px;padding:16px;margin:8px 0}
+.tela.m375{max-width:375px;margin:8px auto;border:2px dashed var(--ctl)}
+.alvoslarg{display:flex;gap:12px;margin:8px 0}
+/* seletor de modo */
+fieldset.modo{border:1px solid var(--bor);border-radius:8px;margin:0 0 12px;padding:8px 12px}
+fieldset.modo legend{font-size:12px;font-weight:600;color:var(--txt2);padding:0 4px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ctl);border-radius:8px;overflow:hidden}
+.seg label{display:block;min-height:36px;padding:8px 16px;cursor:pointer;background:var(--sup);position:relative}
+.seg label+label{border-left:1px solid var(--ctl)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--pri);color:#fff;font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--pri);outline-offset:2px}
+.ajuda-modo{margin:6px 0 0;color:var(--txt2);font-size:13px}
+/* filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.campo{display:flex;flex-direction:column;font-size:12px;color:var(--txt2)}
+.campo select,.campo input{font:inherit;font-size:14px;min-height:32px;border:1px solid var(--ctl);border-radius:6px;padding:2px 8px;background:var(--sup);color:var(--txt);min-width:150px}
+.campo[aria-disabled=true] select{background:var(--sup2);color:var(--txt2);border-style:dashed;cursor:not-allowed}
+.trava{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;padding:6px 10px;background:var(--infbg);border-left:4px solid var(--inf);color:var(--inf);font-size:13px}
+.trava[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ctl);border-radius:999px;padding:2px 4px 2px 10px;background:var(--sup2);font-size:13px}
+.chip button{min-height:24px;min-width:24px;padding:0;border:0;background:transparent;border-radius:50%;font-weight:700}
+.status{margin:8px 0 0;font-size:13px;color:var(--txt2);min-height:20px}
+.status button{min-height:24px;padding:0 8px;margin-left:6px}
+.nota{background:var(--atbg);border-left:4px solid var(--at);color:var(--at);padding:6px 10px;margin:8px 0;font-size:13px}
+.aviso-link{background:var(--atbg);border-left:4px solid var(--at);padding:8px 10px;margin:8px 0;font-size:13px}
+.aviso-link button{margin:6px 8px 0 0}
+/* conteudo */
+.secao{margin-top:16px}
+.secao h3{font-size:16px;margin:0 0 8px}
+.grade{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:1024px){.grade{grid-template-columns:repeat(12,1fr)}}
+.cartao{grid-column:1/-1;border:1px solid var(--bor);border-radius:8px;padding:12px}
+@media(min-width:1024px){.cartao.m6{grid-column:span 6}}
+.kpi{font-size:24px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--bor);text-align:left}td.d,th.d{text-align:right}
+/* estado vazio: ocupa a largura do card (K-655) */
+.vazio{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px dashed var(--ctl);border-radius:8px;padding:16px}
+.vazio.bug{grid-column:auto}
+.vazio p{margin:0}.vazio .t{font-weight:600}
+.vazio .acoes{display:flex;flex-wrap:wrap;gap:8px}
+.mapa{display:grid;grid-template-columns:90px repeat(10,1fr);gap:2px;font-size:11px}
+.mapa div{padding:4px 2px;text-align:center;background:var(--sup2)}
+.mapa .h1{background:#cfe0ff}.mapa .h2{background:#9db6f2}.mapa .z{background:#fff;border:1px solid var(--bor)}
+.legenda{font-size:12px;color:var(--txt2);margin-top:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="aviso" role="note">PROTÓTIPO descartável: dados fictícios (Projeto Alfa, Setor A, Pessoa 01 a 05), sem ligação com o sistema. Serve só para o dono validar o desenho.</div>
+<main>
+<h1>Apontamento: dois modos de recorte (K-600)</h1>
+<p class="n">Escolha uma cena. Dentro da cena, use o seletor de modo e os filtros com mouse ou teclado (setas no seletor, Tab nos campos).</p>
+<div class="cenas" role="group" aria-label="Cenas do protótipo">
+  <button type="button" data-cena="viva" aria-pressed="true">1. Barra viva (os dois modos)</button>
+  <button type="button" data-cena="link" aria-pressed="false">2. Link antigo (projeto + equipe)</button>
+  <button type="button" data-cena="vazio" aria-pressed="false">3. Estado vazio (K-655)</button>
+  <button type="button" data-cena="mobile" aria-pressed="false">4. Celular (375 px)</button>
+</div>
+<div id="palco"></div>
+</main>
+<script>
+(function(){
+  var SETORES=['Setor A','Setor B','Setor C'], EQUIPES=['Equipe 1','Equipe 2','Equipe 3'], PROJETOS=['Projeto Alfa','Projeto Beta'];
+  var T_PROJ='Setor e Equipe ficam de fora no modo Por projeto: aqui entram as horas lançadas no projeto, de todas as pessoas. Para ver um time, escolha Por setor e equipe.';
+  var T_EQ='Projeto fica de fora no modo Por setor e equipe: aqui entram todas as horas das pessoas do setor ou da equipe, em qualquer projeto. Para ver um projeto, escolha Por projeto.';
+  var estado, cenaAtual='viva', desfazer=null, msg='';
+  function inicial(){return {modo:'projeto',projeto:'',setor:'',equipe:'',tipo:''}}
+  function opts(l,sel,ph){return '<option value="">'+ph+'</option>'+l.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+x+'</option>'}).join('')}
+  function campo(id,rot,lista,val,trav,ph,desc){
+    return '<div class="campo" '+(trav?'aria-disabled="true"':'')+'><label for="'+id+'">'+rot+(trav?' (indisponível neste modo)':'')+'</label>'
+     +'<select id="'+id+'" data-f="'+id+'" '+(trav?'aria-disabled="true" aria-describedby="'+desc+'" tabindex="0"':'')+'>'+opts(lista,val,ph)+'</select></div>';
+  }
+  function chips(){
+    var c=[];
+    if(estado.modo==='projeto'&&estado.projeto)c.push(['projeto','Projeto: '+estado.projeto]);
+    if(estado.modo==='equipe'&&estado.setor)c.push(['setor','Setor: '+estado.setor]);
+    if(estado.modo==='equipe'&&estado.equipe)c.push(['equipe','Equipe: '+estado.equipe]);
+    if(estado.tipo)c.push(['tipo','Tipo: '+estado.tipo]);
+    return c;
+  }
+  function barra(){
+    var p=estado.modo==='projeto', c=chips();
+    var h='<fieldset class="modo"><legend>Recortar por</legend><div class="seg" role="radiogroup" aria-label="Modo de recorte">'
+     +'<label><input type="radio" name="modo" value="projeto" '+(p?'checked':'')+'>Por projeto</label>'
+     +'<label><input type="radio" name="modo" value="equipe" '+(!p?'checked':'')+'>Por setor e equipe</label></div>'
+     +'<p class="ajuda-modo" id="ajuda-modo">'+(p?'Todas as pessoas que lançaram horas no projeto escolhido, de qualquer setor ou equipe.':'Só as pessoas do setor ou da equipe escolhida, com as horas delas em qualquer projeto.')+'</p></fieldset>';
+    h+='<div class="filtros"><div class="campo"><label for="de">De</label><input id="de" type="date" value="2026-08-24"></div><div class="campo"><label for="ate">Até</label><input id="ate" type="date" value="2026-11-20"></div>';
+    h+=campo('setor','Setor',SETORES,estado.setor,p,'Todos','trava-setor')+campo('equipe','Equipe',EQUIPES,estado.equipe,p,'Todas','trava-equipe')+campo('projeto','Projeto',PROJETOS,estado.projeto,!p,'Todos','trava-projeto');
+    h+='<div class="campo"><label for="tipo">Tipo</label><select id="tipo" data-f="tipo">'+opts(['Desenvolvimento','Reunião'],estado.tipo,'Todos')+'</select></div></div>';
+    h+='<p class="trava" id="trava-setor" '+(p?'':'hidden')+'><span aria-hidden="true">ⓘ</span><span>'+T_PROJ+'</span></p>';
+    h+='<p class="trava" id="trava-projeto" '+(p?'hidden':'')+'><span aria-hidden="true">ⓘ</span><span>'+T_EQ+'</span></p>';
+    if(!p)h+='<p class="nota" id="nota-equipe">A equipe vale pelo card em que a hora foi lançada. O setor vale pela pessoa (lista do RH).</p>';
+    h+='<div class="chips" aria-label="Filtros aplicados">'+c.map(function(x){return '<span class="chip">'+x[1]+'<button type="button" data-rem="'+x[0]+'" aria-label="Remover filtro '+x[1]+'">×</button></span>'}).join('')+(c.length?'<button type="button" id="limpar">Limpar filtros</button>':'<span class="n">Nenhum filtro aplicado além do modo.</span>')+'</div>';
+    h+='<p class="status" role="status" id="status">'+msg+(desfazer?'<button type="button" id="desfazer">Desfazer</button>':'')+'</p>';
+    return h;
+  }
+  function conteudo(vazio,bug){
+    var p=estado.modo==='projeto';
+    var d=document.createElement('div');
+    if(vazio){
+      var qual=p?'ao projeto':'ao setor e à equipe';
+      return '<div class="secao"><h3>Período dos filtros</h3><div class="grade"><div class="vazio'+(bug?' bug':'')+'" data-testid="estado-vazio-AP"><p class="t">Nenhum apontamento no período dos filtros</p>'
+       +'<p>Nenhum apontamento atende '+qual+' escolhidos neste período.'+(p?'':' A equipe vale pelo card em que a hora foi lançada.')+' O mapa dia a dia abaixo usa a janela própria dele.</p>'
+       +'<div class="acoes"><button type="button">Limpar filtros</button>'+chips().map(function(x){return '<button type="button">Remover filtro '+x[1].split(':')[0]+'</button>'}).join('')+'</div></div></div></div>'+mapa();
+    }
+    return '<div class="secao"><h3>Resumo do período</h3><div class="grade"><div class="cartao m6"><div class="kpi">1.284 h</div><div>horas apontadas'+(p?' no '+(estado.projeto||'projeto (todos)'):' pelas pessoas do recorte')+'</div></div><div class="cartao m6"><div class="kpi">5 pessoas</div><div>'+(p?'com uma linha "Outra área" somada, sem nome':'do setor/equipe escolhido')+'</div></div>'
+     +'<div class="cartao"><table><caption class="sr">Horas por pessoa</caption><thead><tr><th>Pessoa</th><th class="d">Horas</th></tr></thead><tbody><tr><td>Pessoa 01</td><td class="d">412</td></tr><tr><td>Pessoa 02</td><td class="d">366</td></tr><tr><td>Pessoa 03</td><td class="d">290</td></tr><tr><td>Pessoa 04</td><td class="d">128</td></tr><tr><td>Outra área</td><td class="d">88</td></tr></tbody></table></div></div></div>'+mapa();
+  }
+  function mapa(){
+    var p=estado.modo==='projeto', c='h1 h2 z h1 h2 h2 z z h1 h2'.split(' '), h='<div class="secao"><h3>Mapa dia a dia</h3><div class="cartao">';
+    h+='<p class="n" id="nota-mapa">'+(p?'O mapa mostra todas as horas das pessoas, em qualquer projeto: ele serve para ver dias sem apontamento, não o total do projeto.':'O mapa segue o setor e a equipe escolhidos.')+'</p>';
+    h+='<div class="mapa" role="img" aria-label="Mapa de horas por pessoa e dia, dez dias, dados de exemplo"><div></div>'+c.map(function(_,i){return '<div>'+(10+i)+'/11</div>'}).join('');
+    ['Pessoa 01','Pessoa 02','Pessoa 03'].forEach(function(n,r){h+='<div>'+n+'</div>'+c.map(function(x,i){return '<div class="'+c[(i+r)%10]+'">'+(c[(i+r)%10]==='z'?'0':c[(i+r)%10]==='h1'?'4':'8')+'</div>'}).join('')});
+    return h+'</div><p class="legenda">Cor e número juntos: 0 h, 4 h, 8 h (exemplo).</p></div></div>';
+  }
+  function link(){
+    var h='<div class="tela"><h2>Link antigo aberto: ?projeto=alfa&amp;equipe=equipe-1 (sem modo)</h2>';
+    if(estado.avisoLink!==false){
+      h+='<div class="aviso-link" role="status"><strong>Este link tinha projeto e equipe juntos, e os dois não valem ao mesmo tempo.</strong><br>Mostramos o recorte Por projeto (Projeto Alfa) e retiramos a equipe Equipe 1.<br><button type="button" id="l-trocar">Ver por setor e equipe (Equipe 1)</button><button type="button" id="l-ok">Entendi</button></div>';
+    }
+    return h+'<p class="n">Depois de "Ver por setor e equipe", o projeto sai do recorte e o aviso troca de lado. Os dois botões são os únicos caminhos; nada muda sozinho depois.</p>'+barra()+conteudo(false)+'</div>';
+  }
+  function render(){
+    var palco=document.getElementById('palco');
+    if(cenaAtual==='viva'){palco.innerHTML='<div class="tela">'+barra()+conteudo(false)+'</div>'}
+    else if(cenaAtual==='link'){palco.innerHTML=link()}
+    else if(cenaAtual==='vazio'){
+      palco.innerHTML='<h2>Antes (bug K-655): vazio em uma coluna de 12</h2><p class="n">Só em 1024 px ou mais; em tela estreita o defeito não aparece. Com Setor e Equipe aplicados o texto sai espremido.</p><div class="tela"><div class="grade"><div class="vazio bug" style="grid-column:span 1;min-width:0;max-width:100px;font-size:12px"><p class="t">Nenhum apontamento no período dos filtros</p><p>Nenhum apontamento atende aos filtros atuais.</p></div></div></div>'
+       +'<h2>Depois: ocupa a largura do card, nos dois modos</h2><div class="tela">'+barra()+conteudo(true)+'</div>'
+    }
+    else {palco.innerHTML='<div class="tela m375">'+barra()+conteudo(false)+'</div><div class="tela m375">'+conteudo(true)+'</div>'}
+    ligar();
+  }
+  function ligar(){
+    document.querySelectorAll('input[name=modo]').forEach(function(r){r.onchange=function(){trocar(r.value)}});
+    document.querySelectorAll('select[data-f]').forEach(function(s){s.onchange=function(){var k=s.getAttribute('data-f');if(s.getAttribute('aria-disabled')==='true'){s.value='';return}estado[k]=s.value;msg='';desfazer=null;render();var e=document.getElementById(k);if(e)e.focus()}});
+    document.querySelectorAll('select[aria-disabled=true]').forEach(function(s){s.addEventListener('mousedown',function(e){e.preventDefault()});s.addEventListener('keydown',function(e){if(e.key!=='Tab')e.preventDefault()})});
+    document.querySelectorAll('[data-rem]').forEach(function(b){b.onclick=function(){estado[b.getAttribute('data-rem')]='';msg='Filtro removido.';desfazer=null;render()}});
+    var l=document.getElementById('limpar');if(l)l.onclick=function(){var m=estado.modo;estado=inicial();estado.modo=m;msg='Filtros limpos. O modo '+(m==='projeto'?'Por projeto':'Por setor e equipe')+' continua.';desfazer=null;render()};
+    var d=document.getElementById('desfazer');if(d)d.onclick=function(){estado=desfazer;desfazer=null;msg='Troca de modo desfeita.';render()};
+    var lt=document.getElementById('l-trocar');if(lt)lt.onclick=function(){estado={modo:'equipe',projeto:'',setor:'',equipe:'Equipe 1',tipo:'',avisoLink:true};msg='Modo Por setor e equipe. Projeto Alfa foi retirado do recorte.';render()};
+    var lo=document.getElementById('l-ok');if(lo)lo.onclick=function(){estado.avisoLink=false;render()};
+  }
+  function trocar(m){
+    if(m===estado.modo)return;
+    var antes=JSON.parse(JSON.stringify(estado)), tira=[];
+    if(m==='projeto'){if(estado.setor)tira.push('Setor '+estado.setor);if(estado.equipe)tira.push('Equipe '+estado.equipe);estado.setor='';estado.equipe=''}
+    else{if(estado.projeto)tira.push('Projeto '+estado.projeto);estado.projeto=''}
+    estado.modo=m;
+    msg='Modo '+(m==='projeto'?'Por projeto':'Por setor e equipe')+'.'+(tira.length?' Filtros removidos: '+tira.join(', ')+'.':'');
+    desfazer=tira.length?antes:null;
+    render();
+    var r=document.querySelector('input[name=modo]:checked');if(r)r.focus();
+  }
+  document.querySelectorAll('[data-cena]').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('[data-cena]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    cenaAtual=b.getAttribute('data-cena');msg='';desfazer=null;
+    estado=cenaAtual==='link'?{modo:'projeto',projeto:'Projeto Alfa',setor:'',equipe:'',tipo:''}:cenaAtual==='vazio'?{modo:'equipe',projeto:'',setor:'Setor C',equipe:'Equipe 3',tipo:''}:inicial();
+    if(cenaAtual==='viva')estado.projeto='Projeto Alfa';
+    render();
+  }});
+  estado=inicial();estado.projeto='Projeto Alfa';render();
+})();
+</script>
+</body>
+</html>

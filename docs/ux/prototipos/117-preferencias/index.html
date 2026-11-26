@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo 117 · Preferências de métricas</title>
+<style>
+  :root { --fundo:#f6f7f9; --sup:#fff; --sup2:#eef0f3; --borda:#c3c8d0; --texto:#1b1f24; --texto2:#4a5260; --acento:#0b5cad; --ok:#116329; --alerta:#8a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, sans-serif; background:var(--fundo); color:var(--texto); }
+  .aviso { background:#fff3c4; border-bottom:2px solid #8a6d00; padding:8px 16px; font-size:14px; }
+  main { max-width:960px; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:16px; }
+  h1 { font-size:24px; margin:0; }
+  .ajuda { font-size:14px; color:var(--texto2); margin:4px 0; }
+  fieldset { margin:0; min-width:0; border:1px solid var(--borda); border-radius:8px; background:var(--sup); padding:16px; }
+  legend { font-size:18px; font-weight:700; padding:0 4px; }
+  ul { list-style:none; margin:0; padding:0; }
+  .linha { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; padding:6px 4px; border-top:1px solid var(--sup2); }
+  .linha:first-child { border-top:0; }
+  .linha label.ativa { display:flex; align-items:center; gap:8px; min-height:44px; flex:1 1 260px; cursor:pointer; font-size:14px; }
+  input[type=checkbox] { width:20px; height:20px; accent-color:var(--acento); }
+  .onde { display:flex; align-items:center; gap:8px; font-size:14px; flex:0 1 auto; }
+  .onde select { min-height:44px; font:inherit; font-size:14px; padding:4px 8px; border:1px solid #6b7280; border-radius:6px; background:#fff; color:var(--texto); max-width:100%; }
+  .onde select:disabled { background:var(--sup2); color:var(--texto2); }
+  .tag { font-size:12px; border:1px solid var(--acento); color:var(--acento); border-radius:4px; padding:0 6px; white-space:nowrap; }
+  .nota { font-size:12px; color:var(--texto2); }
+  .secao { font-size:14px; font-weight:600; margin:8px 0 0; }
+  .contador { font-size:14px; color:var(--texto2); margin:4px 0 8px; }
+  button, a.btn { min-height:44px; padding:6px 16px; font:inherit; border:1px solid #6b7280; border-radius:6px; background:#fff; color:var(--texto); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+  button.primario { background:var(--acento); color:#fff; border-color:var(--acento); }
+  button:disabled { color:var(--texto2); background:var(--sup2); cursor:not-allowed; }
+  .barra { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .salvo { color:var(--ok); font-size:14px; }
+  :focus-visible { outline:3px solid #ff9f1c; outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  dialog { border:1px solid var(--borda); border-radius:8px; max-width:min(28rem,92vw); padding:16px; }
+  dialog::backdrop { background:rgba(0,0,0,.5); }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+  @media (max-width:640px) { .onde { flex:1 1 100%; padding-left:28px; } .onde select { flex:1; } }
+</style>
+</head>
+<body>
+<div class="aviso"><strong>Protótipo</strong> (pedido 117, descartável): dados de exemplo, escolhas guardadas só neste navegador, sem relação com o sistema real. Depois de mudar algo, abra o <a href="painel.html?p=operacional">painel Operacional de exemplo</a> para ver o efeito.</div>
+<main>
+  <h1 tabindex="-1">Preferências de métricas</h1>
+  <p class="ajuda">Suas escolhas ficam salvas neste navegador. Ninguém as vê e elas não entram em nenhum cálculo.</p>
+  <p class="ajuda">Para cada métrica, escolha se ela fica ligada e, estando ligada, <strong>onde aparece</strong>: no painel ou em "Mais métricas deste painel" (o bloco recolhido de Métricas complementares).</p>
+  <div id="grupos" class="barra" style="flex-direction:column;align-items:stretch"></div>
+  <div class="barra">
+    <button id="restaurar" type="button">Restaurar padrão</button>
+    <button id="desfazer" type="button" hidden>Desfazer restaurar</button>
+    <span id="restaurar-nada" class="ajuda">Nada alterado no seu padrão.</span>
+    <div role="status" id="status"></div>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+  <h2 id="dlg-t" style="font-size:18px;margin:0">Restaurar o padrão?</h2>
+  <p id="dlg-d" class="ajuda" style="font-size:14px;color:var(--texto)"></p>
+  <div class="barra" style="justify-content:flex-end">
+    <button type="button" id="dlg-cancelar">Cancelar</button>
+    <button type="button" id="dlg-ok" class="primario">Restaurar</button>
+  </div>
+</dialog>
+
+<script src="dados.js"></script>
+<script>
+(function () {
+  var est = lerEstado(), antes = null;
+  var grupos = document.getElementById('grupos'), status = document.getElementById('status');
+  var NOME = { painel: 'no painel', compl: 'em Métricas complementares' };
+
+  function salvar(msg) {
+    status.innerHTML = gravarEstado(est)
+      ? '<span class="salvo">✓ Salvo neste navegador. ' + (msg || '') + '</span>'
+      : '<span role="alert" style="color:var(--alerta)">⚠ Não foi possível salvar suas preferências. Tente de novo.</span>';
+  }
+  function alteracoes() {
+    var n = 0;
+    Object.keys(est).forEach(function (p) { n += (est[p].off || []).length + Object.keys(est[p].onde || {}).length; });
+    return n;
+  }
+  function desenhar(focoId) {
+    grupos.innerHTML = '';
+    Object.keys(PAINEIS).forEach(function (p) {
+      var def = PAINEIS[p], e = est[p] || {}, off = e.off || [];
+      var fs = document.createElement('fieldset');
+      fs.dataset.painel = p;
+      var ativos = def.itens.filter(function (i) { return off.indexOf(i[0]) < 0; });
+      var noPainel = ativos.filter(function (i) { return ondeEfetivo(est, p, i) === 'painel'; }).length;
+      var compl = ativos.length - noPainel;
+      var html = '<legend>' + def.rotulo + '</legend><p class="contador" id="c-' + p + '">' +
+        noPainel + ' no painel · ' + compl + ' em Métricas complementares · ' + (def.itens.length - ativos.length) + ' desligadas</p><ul>';
+      var ultima = '';
+      def.itens.forEach(function (it) {
+        var id = it[0], ativa = off.indexOf(id) < 0, onde = ondeEfetivo(est, p, it);
+        var padrao = it[3] === 'n' ? 'painel' : 'compl', mudou = onde !== padrao;
+        var uid = p + '-' + id;
+        var cab = (it[3] === 'n' ? 'No painel por padrão' : 'Complementares por padrão');
+        if (cab !== ultima) { html += '<li class="secao" role="presentation">' + cab + '</li>'; ultima = cab; }
+        html += '<li class="linha"><label class="ativa" for="a-' + uid + '"><input type="checkbox" id="a-' + uid + '" data-p="' + p + '" data-id="' + id + '"' + (ativa ? ' checked' : '') + '><span><strong>' + it[1] + '</strong> (' + id + ')</span></label>' +
+          '<span class="onde"><label for="s-' + uid + '">Onde aparece</label><select id="s-' + uid + '" data-p="' + p + '" data-id="' + id + '" data-onde' + (ativa ? '' : ' disabled aria-describedby="d-' + uid + '"') + '>' +
+          '<option value="painel"' + (onde === 'painel' ? ' selected' : '') + '>No painel' + (padrao === 'painel' ? ' (padrão)' : '') + '</option>' +
+          '<option value="compl"' + (onde === 'compl' ? ' selected' : '') + '>Em Métricas complementares' + (padrao === 'compl' ? ' (padrão)' : '') + '</option></select>' +
+          (mudou && ativa ? '<span class="tag">Escolha sua</span>' : '') +
+          (ativa ? '' : '<span class="nota" id="d-' + uid + '">Ligue a métrica para escolher.' + (mudou ? ' Sua escolha ("' + NOME[onde] + '") fica guardada.' : '') + '</span>') +
+          '</span></li>';
+      });
+      fs.innerHTML = html + '</ul><p class="ajuda"><a class="btn" href="painel.html?p=' + p + '">Ver o painel ' + def.rotulo + ' de exemplo</a></p>';
+      grupos.appendChild(fs);
+    });
+    document.getElementById('restaurar').disabled = alteracoes() === 0;
+    document.getElementById('restaurar-nada').hidden = alteracoes() !== 0;
+    if (focoId) { var el = document.getElementById(focoId); if (el) el.focus(); }
+  }
+  function acha(p, id) { return PAINEIS[p].itens.filter(function (i) { return i[0] === id; })[0]; }
+
+  grupos.addEventListener('change', function (ev) {
+    var t = ev.target, p = t.dataset.p, id = t.dataset.id; if (!p) return;
+    est[p] = est[p] || { off: [], onde: {} }; est[p].off = est[p].off || []; est[p].onde = est[p].onde || {};
+    antes = null; document.getElementById('desfazer').hidden = true;
+    var it = acha(p, id), padrao = it[3] === 'n' ? 'painel' : 'compl', msg;
+    if (t.matches('[data-onde]')) {
+      if (t.value === padrao) delete est[p].onde[id]; else est[p].onde[id] = t.value;
+      msg = it[1] + ' agora aparece ' + NOME[t.value] + '.';
+    } else {
+      est[p].off = t.checked ? est[p].off.filter(function (x) { return x !== id; }) : est[p].off.concat([id]);
+      msg = it[1] + (t.checked ? ' ligada.' : ' desligada: não aparece em lugar nenhum.');
+    }
+    desenhar(t.id); salvar(msg);
+    status.insertAdjacentHTML('beforeend', '<span class="sr" aria-live="polite"> ' + msg + '</span>');
+  });
+
+  var dlg = document.getElementById('dlg');
+  document.getElementById('restaurar').onclick = function () {
+    var n = alteracoes(), moveu = 0, off = 0;
+    Object.keys(est).forEach(function (p) { off += (est[p].off || []).length; moveu += Object.keys(est[p].onde || {}).length; });
+    document.getElementById('dlg-d').textContent = 'Voltam ao padrão ' + off + ' métricas desligadas e ' + moveu + ' métricas que você mudou de lugar. Você pode desfazer logo depois, sem prazo, pelo botão que aparece nesta tela.';
+    dlg.showModal();
+  };
+  document.getElementById('dlg-cancelar').onclick = function () { dlg.close(); document.getElementById('restaurar').focus(); };
+  document.getElementById('dlg-ok').onclick = function () {
+    antes = JSON.stringify(est); est = {}; dlg.close();
+    desenhar(); salvar('Padrão restaurado.');
+    var d = document.getElementById('desfazer'); d.hidden = false; d.focus();
+  };
+  document.getElementById('desfazer').onclick = function () {
+    est = JSON.parse(antes); antes = null; this.hidden = true; desenhar('restaurar'); salvar('Escolhas devolvidas.');
+  };
+  desenhar();
+})();
+</script>
+</body>
+</html>

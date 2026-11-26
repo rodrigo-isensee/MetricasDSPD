@@ -3,7 +3,7 @@
 - **Modo:** verificar (QA exploratório e por cálculo independente; correções viram cartões)
 - **Objetivo:** achar erros de cálculo, de texto e de apresentação nas métricas dos painéis Operacional, Sustentação, Apontamento e Tático.
 - **Clareza:** 2 confirmado; 1 técnico; 0 suposição; 0 perguntas
-- **Depende de:** nada; roda sobre a develop atual do front (039a6ac2) e do back (e2216dd4), com a base fictícia.
+- **Depende de:** nada.
 
 ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..."
 
@@ -30,6 +30,22 @@ ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas me
 - E2.4 (software-architect): volta do desenho dos consertos de cálculo pelo review E2.3 (corte dos lotes, A5) e o T2 pela decisão P-115-1.
 - E2.5 (node-backend): lote B3 do desenho 115-consertos-calculo: situação da fila do T4 em 3 estados com versão de critério (K-657 D1).
 - E2.6 (node-backend): volta do B3: lint do teste t4.situacao-fila.test.ts que barrou o envio.
+- E2.7 (react-frontend): K-660, textos da Sustentação da bateria (DEF-4 a DEF-9).
+- E2.8 (tech-lead): review dos textos da Sustentação (K-660) no head ee0acd6a.
+- E2.9 (qa-engineer): QA dos textos da Sustentação (K-660) no head ee0acd6a.
+- E2.10 (ux-designer): revisão de UX dos textos da Sustentação (K-660) no head ee0acd6a.
+- E2.11 (react-frontend): volta única dos textos da Sustentação (review A1 e A2, UX A1 a A4, QA A1).
+- E2.12 (tech-lead): revalida o review dos textos da Sustentação pela volta única.
+- E2.13 (tech-lead): code review do lote B3 (situação da fila do T4) no head 8be75ab8.
+- E2.14 (qa-engineer): QA do lote B3 (situação da fila do T4) no head 8be75ab8.
+- E2.15 (node-backend): volta única do B3 (review A1 situacaoFila opcional, A2 changelog, A4 valor exato do diminui).
+- E2.16 (software-architect): documento do aceite na v1 do campo situacaoFila obrigatório do T4 (B3), pela política de mudança e pela ADR 0036 D1.
+- E2.17 (tech-lead): revalida o review do B3 pela volta (changelog, teste do diminui) e aprova ou não o aceite na v1 do situacaoFila.
+- E2.18 (node-backend): hash do aceite de uso único do T4 (B3) pelo ciclo da política e A5 do review no documento de aceite.
+- E2.19 (react-frontend): K-660, textos do Tático da bateria (sem o T4).
+- E2.20 (react-frontend): K-660, textos do Apontamento da bateria (A3 a A8, sem o mapa diário).
+- E2.21 (react-frontend): K-661, mapa dia a dia do Apontamento com as células zero da biblioteca e marca do mês em andamento.
+- E2.22 (node-backend): lote B1a do desenho 115-consertos-calculo (mesesEntre com o mês parcial e versão de critério), com a exceção da P-115-6.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:03): Dono 26/11 08:06 na sessão; cartão K-653 → "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..." · cartão: E1
@@ -37,6 +53,7 @@ PERGUNTA AO DONO (2026-11-26 08:37): tipo=duas-leituras → "P-115-1: no mapa de
 DECISÃO DO DONO (2026-11-26 09:31): P-115-1, dono 26/11 via assistente 09:30: a Fila conta no mapa de calor do T2, mas aparece separada com a frase antes de o relógio começar. Destrava o K-659 → "1b Conta, separada" · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 09:41): Dono 26/11 via assistente 09:41: P-115-2 = 4a (mínimo de 20 do T4 conta itens concluídos no período); P-115-3 = 6a (só corrigir o texto do backlog do T4); P-115-4 = 7a (meta do T4 vale para o período escolhido, sem trimestre); P-115-5 = 8a (T5: nome vira mesmo período, seis meses antes, conta igual) → "4a Concluidos; 6a So corrigir o texto; 7a Periodo escolhido; 8a Trocar o nome" · atributos: confere=seguro; forge=0.47.18
 PERGUNTA AO DONO (2026-11-26 09:44): tipo=afrouxa-regra → "P-115-6: o conserto dos meses parciais (K-656, lote B1a) muda uma função comum e 4 arquivos escritos à mão, mas regenera sozinho 21 páginas de documentação do contrato; com elas são 25 arquivos e o teto é 10. 6a) [recomendada] [reversível] vai inteiro, com exceção só para este item: as páginas geradas não contam no teto; custo: pequeno. 6b) mantém o teto: função nova ao lado da antiga, 6 lotes, painel misturando regra velha e nova e 6 marcas de mudança nos gráficos; custo: alto. 6c) adia o conserto; os cards seguem com o total errado; custo: nenhum agora, erro alto continua."
+DECISÃO DO DONO (2026-11-26 11:43): P-115-6, dono 26/11 via assistente 11:43: o B1a do K-656 vai inteiro, com exceção à META85 só para este item: as páginas geradas entre gerado:inicio e gerado:fim não contam no teto; os 4 arquivos à mão contam → "2a Vai inteiro" · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-26 08:06: pedido aberto pela ordem do dono; cartão K-653; E1.1 a E1.4 (qa-engineer) a disparar em paralelo.
@@ -61,3 +78,33 @@ PERGUNTA AO DONO (2026-11-26 09:44): tipo=afrouxa-regra → "P-115-6: o conserto
 - 2026-11-26 10:09: E2.5 B3 entregue: situacaoFila pela soma exata (cresce, estavel, diminui), versão criterio-2026-11-26-t4-situacao-da-fila, contrato e docs regerados; 26 linhas de produção e 85 de teste; vermelho na base (5 de 7). Desvios: mock também em 0.7.0 (versão única, ADR 0034) e aceite transitório em aceitas.json (campo obrigatório). Atenção: o T12 também leva os pacotes a 0.7.0; ordem e versão ficam com o review. fila2292: commit e push; review e QA a seguir.
 - 2026-11-26 10:10: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-2.md 3209158833de39091bdfff6b5ba9620b019bbc589b66f1a5232eb958303138fd
 - 2026-11-26 10:11: E2.6 entregue: lint do teste do B3 (template strings, mesmos ids), eslint e 7 testes verdes. fila2293: commit e push; review e QA do B3 no sha.
+- 2026-11-26 10:39: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-2.md 9790e584da017584237f77fb16b242154dfb898d72757ce4e38ad570f936460e
+- 2026-11-26 10:43: E2.7 K-660 Sustentação entregue: DEF-4 a DEF-8 em texto (nota do S1, frase de fora do cálculo, S7 e S6, plurais e 1 h útil, aviso duplicado); DEF-9 só texto (incluir o primeiro atendimento muda a contagem: cartão próprio). Mock do S1 devolve 15 em excecoesForaDaApuracao contra 0 da coleta real (parte do back). 117 testes. fila2301: commit; review, QA e UX a seguir.
+- 2026-11-26 10:45: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-2.md 8cba57f8ac81424c4895cb2e8ac006cb76732a7155a699b72094d2d55ef530f1
+- 2026-11-26 10:45: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-5.md c5891a6766da114e83c56a7ecfb59ca37dc2e06dd830c0b62a71cfbd40ae3d9f
+- 2026-11-26 10:45: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-1.md 25d7c88bdde24340234246a2cb833dea829a3bd7fc2b25db4e5f6d6b0497d0dc
+- 2026-11-26 10:47: E2.10 UX dos textos da Sustentação aprovado com recomendados: A1 frase da mediana no Pede atenção (atencao.ts:134), A2 Mediana na tabela contra tempo típico nas notas, A3 Como é calculado do S1 em bloco único, A4 plural foi ou foram no S3, A5 notas de S1 a S6 ainda dizem menos de 20 não mostra (muda com o K-658). Viram a volta única com review e QA, se houver bloqueante, ou cartão.
+- 2026-11-26 10:48: E2.9 QA dos textos da Sustentação aprovado (84 testes; nenhum número muda). A1 recomendado plural foi ou foram no S3 (igual ao A4 da UX); A2 S12 e nota do S2 vinda da API ainda com jargão de abertos no sistema depois do atendimento (texto do back). Falta o review E2.8.
+- 2026-11-26 10:51: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-3.md 45174f2bbb37119a92170f5520a88d30c992c84f3992756cc868e8a01e944f27
+- 2026-11-26 10:51: E2.8 review dos textos da Sustentação reprovado: A1 a nota do S1 diz qualquer pendência, mas o cálculo desconta só Pendente, Aguardando validação e esperas decididas; A2 faltam testes do texto novo (ramo do zero do S1, S7 x S6, singulares, pergunta do S7, CartaoMotivos). Recomendados A3 a A5 viram cartão. E2.11 volta única (react-frontend) com review A1 e A2, UX A1 a A4 e QA A1. O parecer do review ficou no repositório principal (docs/reviews/115-k660-textos-sust.md); vai à worktree do front no commit da volta.
+- 2026-11-26 10:56: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-3.md cbf78e5f7483325a9169099d7021085498a74cf89d527cae128dcd85016fa52e
+- 2026-11-26 11:01: E2.12 revalidação do review dos textos da Sustentação aprovada no b399b3de; A6 recomendado (Visão geral ainda diz Mediana acima do alvo) vira cartão. Commit do parecer e lote do front depois do K-651 + L11.
+- 2026-11-26 11:18: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-4.md a0235e8e5a5a64b414e7309288142a1a78f51f8f15eb1da14a00af4de0dda5e9
+- 2026-11-26 11:18: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-6.md 6a477ab72b3c5d08a8e7f5ba85a65d0f34d1ace8d41b0690383ed44b066827e0
+- 2026-11-26 11:22: E2.14 QA do B3 aprovado (estável, cresce, diminui, 251 contra 250; Crítica na base fictícia vira estável; 4 mutantes mortos; vermelho na base 6 de 7). A1 recomendado: o front ainda lê só filaCresce (resolve no F1a com situacaoFila). Falta o review E2.13.
+- 2026-11-26 11:24: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-3.md 5c7eddf34d05a22b66c9734f2fbefa84c43ec767be6939a141f24b026271df09
+- 2026-11-26 11:25: E2.13 review do B3 reprovado: A1 situacaoFila obrigatório é incompatível pela política sem o documento de aceite; A2 changelog diz que o B3 leva a 0.7.0. Recomendados A3 front com fila estável escreve semanas 0 (F1a), A4 teste do diminui sem valor exato. DECISÃO DO TIME: situacaoFila opcional (compatível, sem aceite). E2.15 volta única (node-backend) com A1, A2 e A4.
+- 2026-11-26 11:29: brief selado docs/briefs/115-bateria-de-testes-paineis-software-architect-3.md d6f16c6d0a4f544996e1e053fc4d9919f30ec4b84ee98c48b9a39a2c11a1ce8f
+- 2026-11-26 11:29: E2.15 volta do B3 parcial: A2 (changelog) e A4 (teste do diminui com 2,2) feitos; A1 não: a decisão do time estava errada, opcional em objeto fechado também é incompatível (docs:fotografar recusou). DECISÃO DO TIME corrigida: situacaoFila segue obrigatório e vai com aceite na v1 (ADR 0036 D1, provas A1 a A4 já conferidas pelo review), documento do arquiteto (E2.16) e aprovação do tech-lead, como no L13 do pedido 113.
+- 2026-11-26 11:33: E2.16 documento do aceite na v1 entregue (docs/architecture/115-b3-t4-aceite.md na worktree do B3): o valor do T4 é objeto aberto (sem strict nem x-fechado), linha do §2 campo obrigatório novo na resposta, A1 a A4 com arquivo e linha; a recusa do docs:fotografar veio de obrigatório virou opcional contra a fotografia já regravada, não de objeto fechado (a causa no registro das 11:29 estava errada). Recomendação: obrigatório com aceite; trava da release: o F1a trata semanasParaZerar null antes da main. Revalidação do review a seguir.
+- 2026-11-26 11:33: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-5.md c18b04c6226e0d73e18933cbc3a93747d1b8a556bfe8683b3652d1eb512d7baa
+- 2026-11-26 11:37: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-4.md 0c3a1c7d6f4ca12539743124de4e8100e2faaa6ae9a5e230a2686c7ff4917a5a
+- 2026-11-26 11:37: E2.17 revalidação do B3 aprovada e aceite na v1 aprovado pelo tech-lead (com o arquiteto; não vai a /api/v2). A3 (front com fila estável) trava a release à main pelo F1a. Hash do aceite: refazer o ciclo (E2.18, node-backend); A5 no documento.
+- 2026-11-26 11:39: E2.18 hash do aceite do T4 refeito pelo ciclo (a79694d0...4c1f2f; única diferença situacaoFila; fotografia idêntica; aceitas.json vazio; docs:check rc 0). B3 aprovado em review e QA. fila2313: commits e lote depois do T12 e do L10, com a linha contrato: no MR.
+- 2026-11-26 11:42: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-4.md adb57d69828d4926c3971092bf90e51ca7b6ef682d3db12b94fb38cfce81e822
+- 2026-11-26 11:42: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-5.md 52ad0b3ec4131ece7951fe2b2d1aa533fa7f9ce2a73547e811bef3ba6c4bf420
+- 2026-11-26 11:43: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-6.md 746073f0424f27058924960c7e82e10e05de24c8fd049267fbc9bc4c012e8209
+- 2026-11-26 11:44: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-5.md a697e72d6a1ba8244bad708731e50775242ea4bcb73eccd4344096187ac23648
+- 2026-11-26 11:47: E2.19 textos do Tático entregues sem o T4 (D5, D7 com rotuloProjeto, D8, D10 mesmo período seis meses antes, D11, D12, D13, D14); 68 testes. Pendências: plural do T4 fica no F1a; D7 na dispersão do T7 precisa do projetoId no contrato (back, cartão); conferir o mapeamento do D14 contra o t3.ts no review.
+- 2026-11-26 11:50: E2.21 K-661 entregue: célula de faixa zero vale como ausência no mapa e na tabela; fixture com uma célula por dia como a biblioteca; 300 testes. A2 é do back (capacidade.ts:82): cartão K-666. fila2315: commits do K-661 e dos textos do Tático.
+- 2026-11-26 11:50: E2.20 textos do Apontamento entregues (A3 plurais com fmtApontamentos, A4, A6, A7, jargão flags); 302 testes. A5 espera os contratos 0.7.0 publicados (o L4b está na develop do back, mas o pacote 0.6.0 não tem o pct); A8 precisa do id do projeto no achado (back, cartão). fila2316: commit.

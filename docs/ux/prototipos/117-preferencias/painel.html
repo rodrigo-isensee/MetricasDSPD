@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo 117 · Painel de exemplo</title>
+<style>
+  :root { --fundo:#f6f7f9; --sup:#fff; --sup2:#eef0f3; --borda:#c3c8d0; --texto:#1b1f24; --texto2:#4a5260; --acento:#0b5cad; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 system-ui, sans-serif; background:var(--fundo); color:var(--texto); }
+  .aviso { background:#fff3c4; border-bottom:2px solid #8a6d00; padding:8px 16px; font-size:14px; }
+  main { max-width:960px; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:16px; }
+  h1 { font-size:24px; margin:0; } h2 { font-size:18px; margin:0 0 8px; }
+  .cartao { border:1px solid var(--borda); border-radius:8px; background:var(--sup); padding:12px 16px; margin-bottom:8px; }
+  .cartao .graf { height:36px; background:repeating-linear-gradient(90deg,var(--sup2) 0 24px,#dde1e7 24px 26px); border-radius:4px; margin-top:8px; }
+  .ajuda { font-size:14px; color:var(--texto2); margin:4px 0; }
+  details { border:1px solid var(--acento); border-radius:8px; background:var(--sup); }
+  summary { min-height:44px; padding:10px 16px; font-weight:700; cursor:pointer; }
+  details > div { padding:0 16px 16px; }
+  .tag { font-size:12px; border:1px solid var(--acento); color:var(--acento); border-radius:4px; padding:0 6px; }
+  .faixa { border:1px dashed var(--borda); border-radius:6px; padding:8px 12px; font-size:14px; background:var(--sup); }
+  nav { display:flex; flex-wrap:wrap; gap:8px; }
+  a { color:var(--acento); }
+  nav a { min-height:44px; display:inline-flex; align-items:center; padding:0 12px; border:1px solid var(--borda); border-radius:6px; background:#fff; }
+  nav a[aria-current] { background:var(--acento); color:#fff; }
+  :focus-visible { outline:3px solid #ff9f1c; outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="aviso"><strong>Protótipo</strong> (pedido 117, descartável): painel de exemplo só para mostrar onde cada métrica cai. Os gráficos são figuras vazias.</div>
+<main>
+  <nav aria-label="Painéis de exemplo" id="nav"></nav>
+  <h1 id="titulo" tabindex="-1"></h1>
+  <p class="ajuda"><a href="index.html">Voltar a Preferências de métricas</a></p>
+  <div id="faixa"></div>
+  <div id="corpo"></div>
+</main>
+<script src="dados.js"></script>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search).get('p'); if (!PAINEIS[p]) p = 'operacional';
+  var def = PAINEIS[p], est = lerEstado(), off = (est[p] || {}).off || [];
+  var nav = document.getElementById('nav');
+  Object.keys(PAINEIS).forEach(function (k) {
+    nav.insertAdjacentHTML('beforeend', '<a href="painel.html?p=' + k + '"' + (k === p ? ' aria-current="page"' : '') + '>' + PAINEIS[k].rotulo + '</a>');
+  });
+  document.getElementById('titulo').textContent = def.rotulo;
+  document.title = 'Protótipo 117 · ' + def.rotulo;
+  function cartao(it, nota) {
+    return '<article class="cartao" id="' + it[0].toLowerCase() + '"><h3 style="margin:0;font-size:16px">' + it[1] + ' (' + it[0] + ') ' + (nota ? '<span class="tag">' + nota + '</span>' : '') + '</h3><div class="graf" role="img" aria-label="Gráfico de exemplo"></div></article>';
+  }
+  var ativos = def.itens.filter(function (i) { return off.indexOf(i[0]) < 0; });
+  var noPainel = ativos.filter(function (i) { return ondeEfetivo(est, p, i) === 'painel'; });
+  var compl = ativos.filter(function (i) { return ondeEfetivo(est, p, i) === 'compl'; });
+  var nNuc = noPainel.filter(function (i) { return i[3] === 'n'; }), promovidas = noPainel.filter(function (i) { return i[3] === 'c'; });
+  var movidasNuc = compl.filter(function (i) { return i[3] === 'n'; }), complPadrao = compl.filter(function (i) { return i[3] === 'c'; });
+  var h = '', ult = '';
+  if (off.length) document.getElementById('faixa').innerHTML = '<p class="faixa">' + off.length + ' métricas desligadas nas suas preferências. <a href="index.html">Mudar em Preferências</a></p>';
+  nNuc.forEach(function (it) { if (it[2] !== ult) { h += '<h2>' + it[2] + '</h2>'; ult = it[2]; } h += cartao(it); });
+  if (promovidas.length) {
+    h += '<h2 id="escolhidas">Escolhidas por você</h2><p class="ajuda">Métricas complementares que você pediu para ver aqui. Seguem sem meta própria e fora de "Pede atenção".</p>';
+    promovidas.forEach(function (it) { h += cartao(it, 'Escolha sua'); });
+  }
+  if (!nNuc.length && !promovidas.length) h += '<p class="faixa" role="status">Nenhuma métrica está no painel pelas suas preferências. Elas estão em "Mais métricas deste painel" ou desligadas. <a href="index.html">Mudar em Preferências</a></p>';
+  if (compl.length) {
+    h += '<details id="mais" open><summary>Mais métricas ' + (p === 'operacional' || p === 'sustentacao' ? 'desta visão' : 'deste painel') + ' · ' + compl.length + (compl.length === 1 ? ' complementar' : ' complementares') + '</summary><div>';
+    if (movidasNuc.length) { h += '<h2>Movidas por você</h2>'; movidasNuc.forEach(function (it) { h += cartao(it, 'Do painel · escolha sua'); }); }
+    var s = '';
+    complPadrao.forEach(function (it) { if (it[2] !== s) { h += '<h2>' + it[2] + '</h2>'; s = it[2]; } h += cartao(it); });
+    h += '</div></details>';
+  } else {
+    h += '<p class="ajuda" id="mais-vazio">Nenhuma métrica em Mais métricas pelas suas preferências.</p>';
+  }
+  document.getElementById('corpo').innerHTML = h;
+})();
+</script>
+</body>
+</html>
