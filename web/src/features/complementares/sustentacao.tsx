@@ -222,7 +222,10 @@ export function CartaoS10({ filtros }: P) {
   const q = useMetrica('S10', filtros)
   const [prioridade, setPrioridade] = useState<string | null>(null)
   const d = q.dados
-  const atual = d?.prioridades.find((p) => p.prioridade === prioridade) ?? d?.prioridades[0]
+  const atual =
+    d?.prioridades.find((p) => p.prioridade === prioridade) ??
+    d?.prioridades.find((p) => p.n > 0) ??
+    d?.prioridades[0]
   const algumaOk = !!d?.prioridades.some((p) => p.estatistica.status === 'ok')
   return (
     <CartaoComplementar
@@ -234,42 +237,49 @@ export function CartaoS10({ filtros }: P) {
     >
       {(r) =>
         atual && (
-          <SeletorLocal
-            codigo="S10"
-            rotulo="Prioridade"
-            valor={atual.prioridade}
-            onChange={setPrioridade}
-            itens={r.prioridades.map((p) => ({
-              valor: p.prioridade,
-              rotulo: p.prioridade,
-              contagem: p.n,
-              insuficiente: p.estatistica.status === 'insuficiente',
-            }))}
-          >
-            <div className="mt-3 flex flex-col gap-3">
-              {atual.estatistica.status === 'ok' ? (
-                <>
-                  <p className="text-sm font-medium" data-testid="percentis-S10">
-                    P50 {fmtHU(atual.estatistica.valor.p50)} · P85{' '}
-                    {fmtHU(atual.estatistica.valor.p85)} · P95 {fmtHU(atual.estatistica.valor.p95)}
-                  </p>
-                  {atual.histograma && (
-                    <Histograma
-                      faixas={atual.histograma}
-                      unidadeX="horas úteis"
-                      unidadeY="chamados"
-                      descricao={`Horas úteis em Aguardando atribuição, ${atual.prioridade}`}
-                    />
-                  )}
-                </>
-              ) : (
-                <AmostraInsuficiente n={atual.n} codigo="S10" oQue="Percentis e histograma" />
-              )}
-              <p className="text-sm">
-                Aceitos em até 15 minutos: {textoTaxa(atual.aceitosEm15min)}.
-              </p>
-            </div>
-          </SeletorLocal>
+          <>
+            <p className="text-sm" data-testid="resumo-S10">
+              Incidente raramente passa pela fila de atribuição. Passaram por ela:{' '}
+              {r.prioridades.map((p) => `${p.prioridade} ${fmtInteiro(p.n)}`).join(' · ')}.
+            </p>
+            <SeletorLocal
+              codigo="S10"
+              rotulo="Prioridade"
+              valor={atual.prioridade}
+              onChange={setPrioridade}
+              itens={r.prioridades.map((p) => ({
+                valor: p.prioridade,
+                rotulo: p.prioridade,
+                contagem: p.n,
+                insuficiente: p.estatistica.status === 'insuficiente',
+              }))}
+            >
+              <div className="mt-3 flex flex-col gap-3">
+                {atual.estatistica.status === 'ok' ? (
+                  <>
+                    <p className="text-sm font-medium" data-testid="percentis-S10">
+                      P50 {fmtHU(atual.estatistica.valor.p50)} · P85{' '}
+                      {fmtHU(atual.estatistica.valor.p85)} · P95{' '}
+                      {fmtHU(atual.estatistica.valor.p95)}
+                    </p>
+                    {atual.histograma && (
+                      <Histograma
+                        faixas={atual.histograma}
+                        unidadeX="horas úteis"
+                        unidadeY="chamados"
+                        descricao={`Horas úteis em Aguardando atribuição, ${atual.prioridade}`}
+                      />
+                    )}
+                  </>
+                ) : (
+                  <AmostraInsuficiente n={atual.n} codigo="S10" oQue="Percentis e histograma" />
+                )}
+                <p className="text-sm">
+                  Aceitos em até 15 minutos: {textoTaxa(atual.aceitosEm15min)}.
+                </p>
+              </div>
+            </SeletorLocal>
+          </>
         )
       }
     </CartaoComplementar>
