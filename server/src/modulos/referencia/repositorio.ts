@@ -116,7 +116,11 @@ export async function lerPrioridadesAC(db: Consultavel, S: Esquemas = esquemasDo
   return r.rows.map((x) => x.prioridade).filter((t): t is string => typeof t === 'string');
 }
 
-/** Primeira data civil (America/Sao_Paulo) com dado na base de cada fonte; `null` se a base está vazia. */
+/**
+ * Primeira data civil (America/Sao_Paulo) com dado na base de cada fonte; `null` se a base está vazia. O início do
+ * Acelerato usa o mesmo corte de `lerChamados` (CORTE_CHAMADOS): chamado fora do recorte, sem equipe ou sem abertura não
+ * recua a janela. As fontes nunca se misturam.
+ */
 export async function lerInicioBM(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<string | null> {
   const r = await db.query<{ inicio: string | null }>(
     `SELECT to_char(min(criado_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS inicio FROM ${S.bm}.dim_card`);
@@ -124,7 +128,7 @@ export async function lerInicioBM(db: Consultavel, S: Esquemas = esquemasDoAmbie
 }
 export async function lerInicioAC(db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<string | null> {
   const r = await db.query<{ inicio: string | null }>(
-    `SELECT to_char(min(aberto_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS inicio FROM ${S.ac}.dim_chamado`);
+    `SELECT to_char(min(aberto_em) AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD') AS inicio FROM ${S.ac}.dim_chamado WHERE ${CORTE_CHAMADOS}`);
   return r.rows[0]?.inicio ?? null;
 }
 

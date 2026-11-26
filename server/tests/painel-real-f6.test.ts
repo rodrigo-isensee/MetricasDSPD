@@ -482,7 +482,7 @@ describe('F6: tipo do card, tipo da coluna na leitura e O1 pelo limite da coluna
     expect(r.hoje).toMatchObject({ limite: 0, acimaDoLimite: 0 });
     expect(r.statusMeta).toBe('sem-referencia');
     expect(r.porColuna[0]!.limite).toBeNull();
-  });
+  }, 30_000); // passa em ~9 s isolado e estoura os 5 s padrão sob carga; só o prazo, a asserção não muda
 
   it('card com tipo fora de TIPOS_CARD fica fora do contexto e o log leva só a contagem', async () => {
     const linhas: string[] = [];
