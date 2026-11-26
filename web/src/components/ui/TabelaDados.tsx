@@ -29,6 +29,8 @@ export interface TabelaDadosProps {
   descritoPor?: string | undefined
   /** Corta a exibição neste número de linhas, com "Expandir"; sem ele, mostra todas (séries e matrizes). */
   limite?: number
+  /** K-651: número de linhas visíveis; havendo mais, a região rola por dentro (cabeçalho fixo). Sem ele vale a altura padrão. */
+  linhasVisiveis?: number
   /** Unidade no plural do texto "Mostrando 5 de 24 <unidade>"; padrão "itens". */
   unidade?: string
   /** Sufixo do testid do botão quando o cartão tem mais de uma região cortável. */
@@ -47,6 +49,7 @@ export function TabelaDados({
   vazio = 'Sem dados.',
   descritoPor,
   limite,
+  linhasVisiveis,
   unidade,
   regiao,
 }: TabelaDadosProps) {
@@ -58,7 +61,7 @@ export function TabelaDados({
   const visiveis = limite === undefined ? linhas : linhas.slice(0, corte.quantas)
   const cortada = limite !== undefined && corte.cortavel
   // A rolagem interna vale para as linhas desenhadas; a largura do cartão, para o total (igual ao expandir e nos dois modos).
-  const longa = visiveis.length > LINHAS_TABELA_LONGA
+  const longa = visiveis.length > (linhasVisiveis ?? LINHAS_TABELA_LONGA)
   useMarcarCartaoLargo(linhas.length)
   const descrito = [descritoPor, cortada ? idTexto : undefined, temNota ? idNota : undefined]
     .filter(Boolean)
@@ -69,6 +72,7 @@ export function TabelaDados({
         rotulo={`Tabela de ${legenda}`}
         testid={codigo ? `tabela-${codigo}` : undefined}
         vertical={longa}
+        linhasVisiveis={linhasVisiveis}
       >
         <table
           id={idTabela}

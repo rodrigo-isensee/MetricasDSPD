@@ -18,7 +18,7 @@ export function EstadoVazio({
   const { filtrosAtivos, removerFiltro, limparFiltros } = useContextoPainel()
   return (
     <div
-      className="flex flex-col items-start gap-2 rounded-md border border-dashed border-borda-controle p-4 text-sm"
+      className="col-span-full flex flex-col items-start gap-2 rounded-md border border-dashed border-borda-controle p-4 text-sm"
       data-testid={codigo ? `estado-vazio-${codigo}` : 'estado-vazio'}
     >
       <p className="flex items-center gap-2 font-semibold text-texto">
