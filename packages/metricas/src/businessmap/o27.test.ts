@@ -48,6 +48,62 @@ describe('O27: causa raiz dos bugs (BusinessMap)', () => {
     expect(c.causas?.find((x) => x.causa === 'efeito_colateral')).toMatchObject({ n: 20, pct: 100 })
   })
 
+  it('amostra pequena (ADR 0039, 11a): 0 bugs sem valor; 1 e 19 com valor e n; 20 só em causas', () => {
+    const c0 = coluna(calcular([]), 'Bug interno')
+    expect(c0.causas).toBeNull()
+    expect(c0.causasAmostraPequena).toBeUndefined()
+    const c1 = coluna(calcular(varios('a', 1, 'Bug interno', 'nao_e_bug')), 'Bug interno')
+    expect(c1.causas).toBeNull()
+    expect(c1.causasAmostraPequena?.n).toBe(1)
+    expect(c1.causasAmostraPequena?.valor.find((x) => x.causa === 'nao_e_bug')).toMatchObject({
+      n: 1,
+      pct: 100,
+    })
+    const c19 = coluna(calcular(varios('a', 19, 'Bug interno', 'outros')), 'Bug interno')
+    expect(c19.causas).toBeNull()
+    expect(c19.causasAmostraPequena?.n).toBe(19)
+    expect(c19.causasAmostraPequena?.valor).toHaveLength(CAUSAS_RAIZ_BUG.length)
+    const c20 = coluna(calcular(varios('a', 20, 'Bug interno', 'outros')), 'Bug interno')
+    expect(c20.causas).not.toBeNull()
+    expect(c20.causasAmostraPequena).toBeUndefined()
+  })
+
+  it('o n do irmão é o número de bugs com causa, não o de bugs do tipo (ADR 0039, 11a)', () => {
+    const c5 = coluna(
+      calcular([
+        ...varios('a', 5, 'Bug interno', 'outros'),
+        ...varios('b', 3, 'Bug interno', null),
+      ]),
+      'Bug interno',
+    )
+    expect(c5).toMatchObject({ n: 8, comCausa: 5, naoInformada: 3, causas: null })
+    expect(c5.causasAmostraPequena?.n).toBe(5)
+    expect(c5.causasAmostraPequena?.valor.find((x) => x.causa === 'outros')).toMatchObject({
+      n: 5,
+      pct: 100,
+    })
+    // 19 com causa e 5 sem: o tipo tem 24 bugs (acima do mínimo), mas a distribuição segue em amostra pequena, com n = 19.
+    const c19 = coluna(
+      calcular([
+        ...varios('a', 19, 'Bug interno', 'outros'),
+        ...varios('b', 5, 'Bug interno', null),
+      ]),
+      'Bug interno',
+    )
+    expect(c19).toMatchObject({ n: 24, comCausa: 19, naoInformada: 5, causas: null })
+    expect(c19.causasAmostraPequena?.n).toBe(19)
+    // 20 com causa e 3 sem: publica em causas e o irmão some.
+    const c20 = coluna(
+      calcular([
+        ...varios('a', 20, 'Bug interno', 'outros'),
+        ...varios('b', 3, 'Bug interno', null),
+      ]),
+      'Bug interno',
+    )
+    expect(c20.causas).not.toBeNull()
+    expect(c20.causasAmostraPequena).toBeUndefined()
+  })
+
   it('o mínimo vale por tipo: um tipo com 20 publica e o outro, com 19, não; as colunas nunca se somam', () => {
     const r = calcular([
       ...varios('a', 20, 'Bug interno', 'falha_integracao'),
