@@ -305,7 +305,8 @@ const NUCLEO: readonly EntradaCatalogo[] = [
     id: 'S7',
     codigo: 'S7',
     nome: 'Reclassificação',
-    pergunta: 'Quantos chamados tiveram a classificação alterada, e por quê?',
+    pergunta:
+      'Quantos chamados tiveram a prioridade ajustada à mão ou foram reclassificados como não incidente?',
     painel: 'sustentacao',
     fonte: 'Acelerato',
     granularidade: 'chamado',

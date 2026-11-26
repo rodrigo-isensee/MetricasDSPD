@@ -69,9 +69,9 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
         data-testid="recorte-sustentacao"
       >
         Chamados de todos os times de sustentação do DSPD no Acelerato, excluídos os removidos.
-        Tempos e cumprimento do prazo usam somente chamados fechados. Chamados abertos no sistema
-        depois do atendimento ficam de fora do cálculo. Hoje essa marca não vem do Acelerato, então
-        nenhum chamado sai do cálculo por esse motivo.
+        Tempos e cumprimento do prazo usam somente chamados fechados. Chamados registrados depois de
+        o atendimento já ter acontecido ficam de fora do cálculo, quando o Acelerato informa essa
+        marca; quando não informa, nenhum chamado sai por esse motivo.
       </p>
       <p
         className="rounded-md border border-borda bg-superficie p-3 text-sm"

@@ -3,7 +3,7 @@ import { CartaoMetrica, TabelaDados } from '@/components/ui'
 import { PRIORIDADES, type FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
-import { fmtInteiro, fmtMes, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import { useParametroLocal } from '@/features/filtros'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -29,7 +29,7 @@ export function CartaoS3({ filtros }: { filtros: FiltrosSustentacao }) {
     : 0
   const leitura = d
     ? ultimo
-      ? `Em ${fmtMes(ultimo.mes)} entraram ${fmtInteiro(ultimo.total)} chamados${ultimo.p1p2Pct === null ? '; a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.' : `; ${fmtInteiro(p1p2)} (${fmtPct(ultimo.p1p2Pct, 0)}) foram P1 ou P2.`}${foraDaEscala > 0 ? ` ${fmtInteiro(foraDaEscala)} chamados não têm prioridade de P1 a P5.` : ''}`
+      ? `Em ${fmtMes(ultimo.mes)} ${plural(ultimo.total, 'entrou', 'entraram')} ${fmtInteiro(ultimo.total)} ${plural(ultimo.total, 'chamado', 'chamados')}${ultimo.p1p2Pct === null ? '; a proporção de P1 e P2 não é publicada com menos de 20 chamados no mês.' : `; ${fmtInteiro(p1p2)} (${fmtPct(ultimo.p1p2Pct, 0)}) ${plural(p1p2, 'foi', 'foram')} P1 ou P2.`}${foraDaEscala > 0 ? ` ${fmtInteiro(foraDaEscala)} ${plural(foraDaEscala, 'chamado não tem', 'chamados não têm')} prioridade de P1 a P5.` : ''}`
       : 'Sem mês fechado com chamados no período.'
     : undefined
   const semProporcao = d?.meses.filter((x) => x.total < 20) ?? []

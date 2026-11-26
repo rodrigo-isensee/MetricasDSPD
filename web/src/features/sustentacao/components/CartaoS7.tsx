@@ -3,7 +3,7 @@ import { CartaoMetrica, NumeroGrande, StatusMeta, TabelaDados } from '@/componen
 import type { FiltrosSustentacao, ResultadoS7 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
-import { fmtInteiro, fmtMes, fmtPct } from '@/lib/formatar'
+import { fmtInteiro, fmtMes, fmtPct, plural } from '@/lib/formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { NotaForaDoFluxo, TextoInsuficiente } from './comuns'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -27,8 +27,8 @@ function BlocoMensal({
       <NumeroGrande
         className="w-fit"
         valor={fmtInteiro(bloco.totais.ocorrencias)}
-        rotulo={`em ${fmtInteiro(bloco.totais.total)} chamados`}
-        textoCompleto={`${titulo}: ${bloco.totais.ocorrencias} em ${bloco.totais.total} chamados`}
+        rotulo={`em ${fmtInteiro(bloco.totais.total)} ${plural(bloco.totais.total, 'chamado', 'chamados')}`}
+        textoCompleto={`${titulo}: ${bloco.totais.ocorrencias} em ${bloco.totais.total} ${plural(bloco.totais.total, 'chamado', 'chamados')}`}
         data-testid={`s7-${id}-total`}
       />
       {complemento}
@@ -69,8 +69,10 @@ export function CartaoS7({ filtros }: { filtros: FiltrosSustentacao }) {
   const q = useMetrica('S7', filtros)
   const d = q.dados
   const j = d?.ajusteDePrioridade.justificados
+  const oA = d?.ajusteDePrioridade.totais.ocorrencias ?? 0
+  const oR = d?.reclassificacaoDeTipo.totais.ocorrencias ?? 0
   const leitura = d
-    ? `${fmtInteiro(d.ajusteDePrioridade.totais.ocorrencias)} chamados tiveram a prioridade ajustada manualmente (${fmtInteiro(d.ajusteDePrioridade.justificados.k)} de ${fmtInteiro(d.ajusteDePrioridade.justificados.n)} justificados) e ${fmtInteiro(d.reclassificacaoDeTipo.totais.ocorrencias)} foram encerrados como "Reclassificado, não é incidente".`
+    ? `${fmtInteiro(oA)} ${plural(oA, 'chamado teve', 'chamados tiveram')} a prioridade ajustada manualmente (${fmtInteiro(d.ajusteDePrioridade.justificados.k)} de ${fmtInteiro(d.ajusteDePrioridade.justificados.n)} ${plural(d.ajusteDePrioridade.justificados.n, 'justificado', 'justificados')}) e ${fmtInteiro(oR)} ${plural(oR, 'foi encerrado', 'foram encerrados')} como "Reclassificado, não é incidente".`
     : undefined
   return (
     <CartaoMetrica
@@ -118,6 +120,12 @@ export function CartaoS7({ filtros }: { filtros: FiltrosSustentacao }) {
             id="tipo"
             titulo="Reclassificado, não é incidente"
             bloco={d.reclassificacaoDeTipo}
+            complemento={
+              <p className="text-sm text-texto-2" data-testid="s7-tipo-diferenca-s6">
+                Aqui contam chamados de todas as naturezas; no S6 o mesmo motivo conta só
+                incidentes, por isso os números podem diferir.
+              </p>
+            }
           />
           <LeiaJunto id="s7" />
         </div>

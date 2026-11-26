@@ -31,3 +31,25 @@ describe('S1: o texto dos prazos acompanha as unidades de ALVOS_PADRAO', () => {
     expect(texto).toContain('Os demais prazos contam em horas úteis')
   })
 })
+
+describe('S1: pendências e parágrafos do "Como se calcula" (115 K-660)', () => {
+  const texto = NOTAS_SUSTENTACAO.S1!.comoSeCalcula
+
+  it('não diz "qualquer pendência": só as pendências decididas saem do relógio e as outras esperas contam', () => {
+    expect(texto).not.toContain('qualquer pendência')
+    expect(texto).toContain('o tempo em que o chamado ficou nas pendências')
+    expect(texto).toContain(
+      'Outras esperas, como aguardar a equipe interna, uma aprovação, uma data acordada, uma RDM ou um teste, continuam contando.',
+    )
+  })
+
+  it('está quebrado em três parágrafos: tempos e pendências, escala e relógio, percentis e janela', () => {
+    const pars = texto.split('\n\n')
+    expect(pars).toHaveLength(3)
+    expect(pars[0]).toContain('primeiro comentário')
+    expect(pars[1]).toContain('escala P1 a P5')
+    expect(pars[1]).toContain('1 dia útil = 8 h 48 min')
+    expect(pars[2]).toContain('tempo típico (P50')
+    expect(pars[2]).toContain('últimas 12 semanas')
+  })
+})

@@ -38,9 +38,9 @@ describe('S1: tempo por prioridade', () => {
     })
     const el = await pronto('S1')
     expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
-      /^1 chamado aberto depois do atendimento/,
+      /^1 chamado registrado depois do atendimento ficou de fora do cálculo/,
     )
-    expect(within(el).getAllByText('Mediana acima do alvo').length).toBeGreaterThan(0)
+    expect(within(el).getAllByText('Tempo típico acima do alvo').length).toBeGreaterThan(0)
   })
 })
 
@@ -248,7 +248,7 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
     ).toBeInTheDocument()
     expect(
       await screen.findByText(
-        'Em 1 prioridade, 50 de cada 100 chamados demoram mais que o prazo combinado',
+        'Em 1 prioridade, metade ou mais dos chamados leva mais que o prazo combinado para a restauração',
       ),
     ).toBeInTheDocument()
   })
@@ -276,7 +276,7 @@ describe('Painel Sustentação: faixa "Pede atenção"', () => {
     ).toBeInTheDocument()
     expect(
       await screen.findByText(
-        /Em \d+ prioridades, 50 de cada 100 chamados demoram mais que o prazo combinado/,
+        /Em \d+ prioridades, metade ou mais dos chamados leva mais que o prazo combinado para a restauração/,
       ),
     ).toBeInTheDocument()
   })
@@ -320,6 +320,88 @@ describe('S5: evolução mensal com poucos meses (Q2) e amostra pequena', () => 
     const el = await pronto('S5')
     expect(within(el).getByTestId('s5-poucos-meses')).toHaveTextContent(
       /Só há 2 meses com dado \(.+, .+\)\./,
+    )
+  })
+})
+
+describe('Textos da Sustentação (115 K-660): ramos e singulares', () => {
+  it('S1 sem chamado fora do cálculo: frase do zero, sem número nem plural', async () => {
+    renderizarCartao(<CartaoS1 filtros={FILTROS_SUSTENTACAO} />, {
+      fonte: new FonteAjustada({
+        S1: (r: { excecoesForaDaApuracao: number }) => (r.excecoesForaDaApuracao = 0),
+      }),
+    })
+    const el = await pronto('S1')
+    expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
+      'Nenhum chamado ficou de fora do cálculo por ter sido registrado depois do atendimento (o Acelerato hoje não informa essa marca).',
+    )
+  })
+
+  it('S3 com 1 chamado, 1 deles P1: "entrou 1 chamado; 1 (100%) foi P1 ou P2"', async () => {
+    renderizarCartao(<CartaoS3 filtros={FILTROS_SUSTENTACAO} />, {
+      fonte: new FonteAjustada({
+        S3: (r: {
+          meses: {
+            emAndamento: boolean
+            total: number
+            p1p2Pct: number | null
+            porPrioridade: { prioridade: string; n: number; pct: number | null }[]
+          }[]
+        }) =>
+          r.meses.forEach((m) => {
+            m.emAndamento = false
+            m.total = 1
+            m.p1p2Pct = 100
+            m.porPrioridade = [{ prioridade: 'P1', n: 1, pct: null }]
+          }),
+      }),
+    })
+    const el = await pronto('S3')
+    expect(within(el).getByTestId('leitura-S3')).toHaveTextContent(
+      'entrou 1 chamado; 1 (100%) foi P1 ou P2.',
+    )
+  })
+
+  it('S7 com 1 ajuste e 1 reclassificação: singular, pergunta nova e nota da diferença para o S6', async () => {
+    renderizarCartao(<CartaoS7 filtros={FILTROS_SUSTENTACAO} />, {
+      fonte: new FonteAjustada({
+        S7: (r: {
+          ajusteDePrioridade: {
+            totais: { ocorrencias: number; total: number }
+            justificados: { k: number; n: number }
+          }
+          reclassificacaoDeTipo: { totais: { ocorrencias: number; total: number } }
+        }) => {
+          r.ajusteDePrioridade.totais = { ocorrencias: 1, total: 1 }
+          r.ajusteDePrioridade.justificados = { k: 1, n: 1 }
+          r.reclassificacaoDeTipo.totais = { ocorrencias: 1, total: 1 }
+        },
+      }),
+    })
+    const el = await pronto('S7')
+    expect(el).toHaveTextContent(
+      '1 chamado teve a prioridade ajustada manualmente (1 de 1 justificado) e 1 foi encerrado como "Reclassificado, não é incidente".',
+    )
+    expect(within(el).getByTestId('s7-prioridade-total')).toHaveTextContent('em 1 chamado')
+    expect(within(el).getByTestId('s7-tipo-total')).toHaveTextContent('em 1 chamado')
+    expect(within(el).getByTestId('s7-tipo-diferenca-s6')).toHaveTextContent(
+      'Aqui contam chamados de todas as naturezas; no S6 o mesmo motivo conta só incidentes, por isso os números podem diferir.',
+    )
+    expect(el).toHaveTextContent(
+      'Quantos chamados tiveram a prioridade ajustada à mão ou foram reclassificados como não incidente?',
+    )
+    expect(el).not.toHaveTextContent('e por quê?')
+  })
+
+  it('S5 com menos de 20 chamados: frase nova do CartaoMotivos, sem repetir a contagem do selo', async () => {
+    renderizarCartao(<CartaoS5 filtros={FILTROS_SUSTENTACAO} />, {
+      fonte: new FonteAjustada({
+        S5: (r: { base: { n: number } }) => (r.base.n = 5),
+      }),
+    })
+    const el = await pronto('S5')
+    expect(within(el).getByTestId('s5-sem-percentual')).toHaveTextContent(
+      /^Percentuais não publicados \(mínimo de 20 itens\); as contagens permanecem\.$/,
     )
   })
 })
