@@ -225,3 +225,67 @@ describe('T8 com dado real (E7.499, D-T8 "A")', () => {
     expect(r.base.unidade).toBe('itens em sprint')
   })
 })
+
+describe('T8 amostra pequena (K-592 L4a)', () => {
+  it('de 1 a 19 sprints: irmãos com n e valor; campos velhos como hoje; com 20, sem irmão', () => {
+    const m = mundo(19)
+    const r = calcularT8(ctxDe(m.cards), F, extReal(m.sprints, m.vinc))
+    expect(SCHEMAS_RESULTADO.T8.safeParse(r).success).toBe(true)
+    expect(r.sprints).toEqual([])
+    expect(r.agregado.entreguePct.status).toBe('insuficiente')
+    expect(r.sprintsAmostraPequena?.n).toBe(19)
+    expect(r.sprintsAmostraPequena?.valor).toHaveLength(19)
+    expect(r.agregadoAmostraPequena?.n).toBe(19)
+    expect(r.agregadoAmostraPequena?.valor.entreguePct.status).toBe('insuficiente')
+    const m20 = mundo(20)
+    const r20 = calcularT8(ctxDe(m20.cards), F, extReal(m20.sprints, m20.vinc))
+    expect(r20).not.toHaveProperty('sprintsAmostraPequena')
+    expect(r20).not.toHaveProperty('agregadoAmostraPequena')
+    const r0 = calcularT8(ctxDe([]), F, extReal([], []))
+    expect(r0).not.toHaveProperty('sprintsAmostraPequena')
+  })
+
+  it('o valor do agregado é a conta à mão das sprints fechadas, sem a sprint em andamento', () => {
+    // 18 fechadas: C0 não entregue (17 de 18 comprometidos) e X criado depois do início (1 de 19 itens)
+    const m = mundo(18)
+    m.cards[0] = card('C0', `${isoDeDia(SEGUNDA - 3)}T09:00-03:00`, null)
+    m.cards.push(card('X', `${isoDeDia(SEGUNDA + 8)}T15:00-03:00`, null))
+    m.vinc.push({ card_id: 'X', sprint_id: 'S1', ligado_em: null })
+    // a 19ª, em andamento, com 3 itens não planejados: fica fora da conta
+    const hojeDia = ctxDe([]).hojeDia
+    m.sprints.push({
+      sprint_id: 'ANDA',
+      nome: 'Sprint em andamento',
+      inicio: isoDeDia(hojeDia - 1),
+      fim: isoDeDia(hojeDia + 7),
+    })
+    for (const id of ['A1', 'A2', 'A3']) {
+      m.cards.push(card(id, `${isoDeDia(hojeDia)}T08:00-03:00`, null))
+      m.vinc.push({ card_id: id, sprint_id: 'ANDA', ligado_em: null })
+    }
+    const ate = isoDeDia(hojeDia + 30)
+    const fCustom: FiltrosFluxo = { ...F, periodo: { tipo: 'custom', de: '2026-01-01', ate } }
+    const r = calcularT8(ctxDe(m.cards), fCustom, extReal(m.sprints, m.vinc))
+    expect(r.sprintsAmostraPequena?.n).toBe(19)
+    expect(r.sprintsAmostraPequena?.valor.find((s) => s.sprintId === 'ANDA')?.emAndamento).toBe(
+      true,
+    )
+    const ag = r.agregadoAmostraPequena?.valor
+    expect(ag?.entreguePct).toMatchObject({ k: 17, n: 18 })
+    expect(ag?.entreguePct.pct).toBeCloseTo((17 / 18) * 100, 9)
+    expect(ag?.naoPlanejadoPct).toMatchObject({ k: 1, n: 19 })
+    expect(ag?.naoPlanejadoPct.pct).toBeCloseTo((1 / 19) * 100, 9)
+  })
+
+  it('sem a marca de dado real (mock), de 1 a 19 sprints não traz irmão', () => {
+    const m = mundo(5)
+    const r = calcularT8(ctxDe(m.cards), F, {
+      ...EXTENSAO_BM_VAZIA,
+      sprints: m.sprints,
+      sprintCards: m.vinc,
+    })
+    expect(r.sprints).toHaveLength(5)
+    expect(r).not.toHaveProperty('sprintsAmostraPequena')
+    expect(r).not.toHaveProperty('agregadoAmostraPequena')
+  })
+})

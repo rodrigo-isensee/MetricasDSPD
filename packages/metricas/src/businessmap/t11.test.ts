@@ -220,6 +220,40 @@ describe('T11 com dado real (pedido 105, E7.64)', () => {
     expect(com20.mediaMensal).not.toBeNull()
   })
 
+  it('K-592 L4a: de 1 a 19 demandas, os irmãos com n; com 20 ou sem demanda, sem irmão', () => {
+    const r = calcularT11(ctxDe(), F, real(19))
+    expect(r.anosAmostraPequena?.n).toBe(19)
+    expect(
+      r.anosAmostraPequena?.valor.find((a) => a.ano === 2026)?.meses.find((m) => m.mes === 3)
+        ?.entradas,
+    ).toBe(19)
+    expect(r.mediaMensalAmostraPequena?.n).toBe(19)
+    expect(r.anos).toEqual([])
+    expect(r.mediaMensal).toBeNull()
+    expect(SCHEMAS_RESULTADO.T11.safeParse(r).success).toBe(true)
+    expect(calcularT11(ctxDe(), F, real(20))).not.toHaveProperty('anosAmostraPequena')
+    expect(calcularT11(ctxDe(), F, real(0))).not.toHaveProperty('anosAmostraPequena')
+  })
+
+  it('K-592 L4a: o valor da média mensal é a média à mão dos meses fechados, sem o mês em andamento', () => {
+    // ago/2026 com 12, set/2026 com 6 (fechados) e out/2026 com 1 (em andamento): (12 + 6) / 2 = 9, nunca 19 / 3
+    const dias = (iso: string, k: number) => Array.from({ length: k }, () => entrada(iso))
+    const ext: ExtensaoTambemBM = {
+      ...extDe([...dias('2026-08-10', 12), ...dias('2026-09-10', 6), ...dias('2026-10-05', 1)]),
+      dadoReal: true,
+    }
+    const r = calcularT11(ctxDe(), F, ext)
+    expect(r.mediaMensalAmostraPequena).toMatchObject({ n: 19, valor: 9 })
+    expect(r.mediaMensal).toBeNull()
+  })
+
+  it('K-592 L4a: sem a marca de dado real (mock), de 1 a 19 demandas publica o campo velho e não traz irmão', () => {
+    const r = calcularT11(ctxDe(), F, extDe(Array.from({ length: 5 }, () => entrada('2026-03-10'))))
+    expect(r.mediaMensal).not.toBeNull()
+    expect(r).not.toHaveProperty('mediaMensalAmostraPequena')
+    expect(r).not.toHaveProperty('anosAmostraPequena')
+  })
+
   it('o mínimo vale depois dos filtros; sem a marca de dado real (mock) segue publicando contagens pequenas', () => {
     const ext = real(25)
     ext.entradasSazonais[0] = { ...ext.entradasSazonais[0]!, equipe: 'Equipe B' }

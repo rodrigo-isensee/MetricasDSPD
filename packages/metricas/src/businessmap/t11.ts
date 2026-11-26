@@ -1,6 +1,6 @@
 import type { FiltrosFluxo, ResultadoT11, TipoCard } from '@metricas-dspd/contratos'
 import { diaLocal, isoDeDia, mesDeDia, primeiroDiaDoMes, somarMeses } from '../core/calendario'
-import { MINIMO_AMOSTRA } from '../core/estatistica'
+import { amostraPequena, MINIMO_AMOSTRA } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
 import { slug } from '../slug'
 import { baseAmostral, criterios, r2, setoresDe } from './comum'
@@ -85,16 +85,24 @@ export function calcularT11(
       return { mes: i + 1, entradas: m?.entradas ?? null, emAndamento: m?.emAndamento ?? false }
     }),
   }))
+  const mediaDe = (ms: typeof fechados): number | null =>
+    ms.length === 0 ? null : r2(ms.reduce((s, m) => s + (m.entradas as number), 0) / ms.length)
+  // K-592 L4a (ADR 0039, 11a): de 1 a 19 demandas (base real) a média e os anos saem nos irmãos; os campos velhos seguem vazios
+  const pequena = abaixoDoMinimo && amostraPequena(total)
+  const fechadosPequenos = meses.filter((m) => m.entradas !== null && !m.emAndamento)
   return {
     base: baseAmostral(total, 'demandas criadas', janela),
     criterios: crit,
     anos: comDado.length === 0 ? [] : anos,
     marcacoes: crit.serie,
     mesesComDado: fechados.length,
-    mediaMensal:
-      fechados.length === 0
-        ? null
-        : r2(fechados.reduce((s, m) => s + (m.entradas as number), 0) / fechados.length),
+    mediaMensal: mediaDe(fechados),
+    ...(pequena
+      ? {
+          mediaMensalAmostraPequena: { n: total, valor: mediaDe(fechadosPequenos) },
+          anosAmostraPequena: { n: total, valor: anos },
+        }
+      : {}),
     historicoCurto: fechados.length < MESES_FECHADOS_T11,
   }
 }

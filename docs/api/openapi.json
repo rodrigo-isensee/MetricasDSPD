@@ -27873,6 +27873,371 @@
                           ],
                           "additionalProperties": false
                         },
+                        "sprintsAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "sprintId": {
+                                    "type": "string"
+                                  },
+                                  "nome": {
+                                    "type": "string"
+                                  },
+                                  "inicio": {
+                                    "type": "string"
+                                  },
+                                  "fim": {
+                                    "type": "string"
+                                  },
+                                  "emAndamento": {
+                                    "type": "boolean"
+                                  },
+                                  "itens": {
+                                    "type": "number"
+                                  },
+                                  "comprometidos": {
+                                    "type": "number"
+                                  },
+                                  "entreguesDoComprometido": {
+                                    "type": "number"
+                                  },
+                                  "carryOver": {
+                                    "type": "number"
+                                  },
+                                  "entradaNaoPlanejada": {
+                                    "type": "number"
+                                  },
+                                  "entreguePct": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "type": "string",
+                                            "enum": [
+                                              "ok"
+                                            ]
+                                          },
+                                          "k": {
+                                            "type": "number"
+                                          },
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": 20,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "pct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "k",
+                                          "n",
+                                          "pct"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "type": "string",
+                                            "enum": [
+                                              "insuficiente"
+                                            ]
+                                          },
+                                          "k": {
+                                            "type": "number"
+                                          },
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 19
+                                          },
+                                          "minimo": {
+                                            "type": "number",
+                                            "enum": [
+                                              20
+                                            ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "k",
+                                          "n",
+                                          "minimo"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  },
+                                  "naoPlanejadoPct": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "type": "string",
+                                            "enum": [
+                                              "ok"
+                                            ]
+                                          },
+                                          "k": {
+                                            "type": "number"
+                                          },
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": 20,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "pct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "k",
+                                          "n",
+                                          "pct"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "type": "string",
+                                            "enum": [
+                                              "insuficiente"
+                                            ]
+                                          },
+                                          "k": {
+                                            "type": "number"
+                                          },
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 19
+                                          },
+                                          "minimo": {
+                                            "type": "number",
+                                            "enum": [
+                                              20
+                                            ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "k",
+                                          "n",
+                                          "minimo"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "sprintId",
+                                  "nome",
+                                  "inicio",
+                                  "fim",
+                                  "emAndamento",
+                                  "itens",
+                                  "comprometidos",
+                                  "entreguesDoComprometido",
+                                  "carryOver",
+                                  "entradaNaoPlanejada",
+                                  "entreguePct",
+                                  "naoPlanejadoPct"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "agregadoAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "object",
+                              "properties": {
+                                "entreguePct": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "type": "string",
+                                          "enum": [
+                                            "ok"
+                                          ]
+                                        },
+                                        "k": {
+                                          "type": "number"
+                                        },
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 20,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "pct": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "k",
+                                        "n",
+                                        "pct"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "type": "string",
+                                          "enum": [
+                                            "insuficiente"
+                                          ]
+                                        },
+                                        "k": {
+                                          "type": "number"
+                                        },
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 19
+                                        },
+                                        "minimo": {
+                                          "type": "number",
+                                          "enum": [
+                                            20
+                                          ]
+                                        },
+                                        "pct": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "k",
+                                        "n",
+                                        "minimo"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                },
+                                "naoPlanejadoPct": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "type": "string",
+                                          "enum": [
+                                            "ok"
+                                          ]
+                                        },
+                                        "k": {
+                                          "type": "number"
+                                        },
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": 20,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "pct": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "k",
+                                        "n",
+                                        "pct"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "type": "string",
+                                          "enum": [
+                                            "insuficiente"
+                                          ]
+                                        },
+                                        "k": {
+                                          "type": "number"
+                                        },
+                                        "n": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 19
+                                        },
+                                        "minimo": {
+                                          "type": "number",
+                                          "enum": [
+                                            20
+                                          ]
+                                        },
+                                        "pct": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "k",
+                                        "n",
+                                        "minimo"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "entreguePct",
+                                "naoPlanejadoPct"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
+                        },
                         "foraDaConta": {
                           "type": "object",
                           "properties": {
@@ -29128,6 +29493,88 @@
                             "number",
                             "null"
                           ]
+                        },
+                        "mediaMensalAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "anosAmostraPequena": {
+                          "type": "object",
+                          "properties": {
+                            "n": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 19
+                            },
+                            "valor": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "ano": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "meses": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "mes": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 12
+                                        },
+                                        "entradas": {
+                                          "type": [
+                                            "number",
+                                            "null"
+                                          ]
+                                        },
+                                        "emAndamento": {
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "mes",
+                                        "entradas",
+                                        "emAndamento"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "ano",
+                                  "meses"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "n",
+                            "valor"
+                          ],
+                          "additionalProperties": false
                         },
                         "historicoCurto": {
                           "type": "boolean"
@@ -35998,6 +36445,89 @@
                                     "type": "null"
                                   }
                                 ]
+                              },
+                              "participacaoAmostraPequena": {
+                                "type": "object",
+                                "properties": {
+                                  "n": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 19
+                                  },
+                                  "valor": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "type": "string",
+                                            "enum": [
+                                              "ok"
+                                            ]
+                                          },
+                                          "k": {
+                                            "type": "number"
+                                          },
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": 20,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "pct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "k",
+                                          "n",
+                                          "pct"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "type": "string",
+                                            "enum": [
+                                              "insuficiente"
+                                            ]
+                                          },
+                                          "k": {
+                                            "type": "number"
+                                          },
+                                          "n": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 19
+                                          },
+                                          "minimo": {
+                                            "type": "number",
+                                            "enum": [
+                                              20
+                                            ]
+                                          },
+                                          "pct": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "k",
+                                          "n",
+                                          "minimo"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "n",
+                                  "valor"
+                                ],
+                                "additionalProperties": false
                               },
                               "porNatureza": {
                                 "type": "array",

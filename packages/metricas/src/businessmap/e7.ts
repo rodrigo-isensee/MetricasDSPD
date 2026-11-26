@@ -4,7 +4,7 @@ import {
   type FiltrosFluxo,
   type ResultadoE7,
 } from '@metricas-dspd/contratos'
-import { taxa } from '../core/estatistica'
+import { amostraPequena, taxa } from '../core/estatistica'
 import { ordenarNeutro } from '../core/ordenar'
 import { baseAmostral, criterios, dentro, ehDemanda, periodoDe, selecionar } from './comum'
 import type { ContextoBM } from './indice'
@@ -37,6 +37,8 @@ export function calcularE7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoE7 {
       sistema,
       entregas: e,
       participacao: e >= MINIMO_AMOSTRA ? taxa(e, total) : null,
+      // K-592 L4a (ADR 0039, 11a): de 1 a 19 entregas no sistema, o irmão com `n` e o valor; o campo velho segue null
+      ...(amostraPequena(e) ? { participacaoAmostraPequena: { n: e, valor: taxa(e, total) } } : {}),
       porNatureza: NATUREZAS_ENTREGA.map((natureza) => ({
         natureza,
         taxa: taxa(itens.filter((m) => naturezaDe(m) === natureza).length, e),

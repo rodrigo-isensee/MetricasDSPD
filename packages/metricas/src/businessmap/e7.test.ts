@@ -52,12 +52,24 @@ describe('E7: entregas por sistema, sem R$ (D2 = A, D-2, CA-23)', () => {
       calcularE7(ctxDe([...varios(30, 'Protheus'), ...varios(25, 'Fluig')]), F),
     ]
     for (const r of saidas) {
-      expect(chaves(r).filter((k) => CHAVE_DE_DINHEIRO.test(k))).toEqual([])
+      // `valor` é a chave do envelope `<campo>AmostraPequena` (K-592 L4a), não dinheiro
+      expect(chaves(r).filter((k) => k !== 'valor' && CHAVE_DE_DINHEIRO.test(k))).toEqual([])
       expect(JSON.stringify(r)).not.toMatch(/R\$/)
     }
     const s = saidas[1]
     const comCusto = { ...s, sistemas: [{ ...s?.sistemas[0], custoTotal: 1 }] }
     expect(SCHEMAS_RESULTADO.E7.safeParse(comCusto).success).toBe(false)
+  })
+
+  it('K-592 L4a: de 1 a 19 entregas no sistema o irmão traz n e a participação; com 20 ou mais, sem irmão', () => {
+    const r = calcularE7(ctxDe([...varios(19, 'Protheus'), ...varios(21, 'Fluig')]), F)
+    expect(SCHEMAS_RESULTADO.E7.safeParse(r).success).toBe(true)
+    const pequeno = r.sistemas.find((s) => s.sistema === 'Protheus')
+    expect(pequeno?.participacao).toBeNull()
+    expect(pequeno?.participacaoAmostraPequena?.n).toBe(19)
+    expect(pequeno?.participacaoAmostraPequena?.valor).toMatchObject({ k: 19, n: 40 })
+    const grande = r.sistemas.find((s) => s.sistema === 'Fluig')
+    expect(grande).not.toHaveProperty('participacaoAmostraPequena')
   })
 
   it('participação por contagem de entregas; a de maior volume primeiro; sem R$', () => {
