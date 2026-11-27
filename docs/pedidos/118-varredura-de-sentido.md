@@ -589,6 +589,7 @@
 - E6.514 (qa-engineer): revalida o QA do grupo 0.12.0 depois da volta E6.512.
 - E6.515 (tech-lead): code review do W3-7 (K-667, K-636 back, K-601) e do @fastify/swagger 9.9.5.
 - E6.516 (node-backend): volta do W3-1 (A1 do QA, A1 do review) e K-734 pela decisão do dono = a.
+- E6.517 (node-backend): volta do W3-6, A1 do review (prettier de testing.ts).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1767,3 +1768,5 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:24: K-627 nomes = b gravado (16:21); E6.513 segurança registra o risco e dá o texto da configuração. E6.512 volta do grupo 0.12.0 com pg 8 de 8 (1cc117c0c); QA E6.514. E6.494 W3-7 (K-667, K-636 back, K-601) e E6.510 swagger 9.9.5 em review E6.515.
 - 2026-11-27 16:24: brief selado docs/briefs/118-varredura-de-sentido-node-backend-105.md 4057a69676c555f3cbbe1fbb174a43ed459d5aa0e3a72201d5fbca525084a2c8
 - 2026-11-27 16:25: E6.502 review do W3-1 aprovado (65207da0b); volta E6.516 com o A1 do QA, o A1 do review e o K-734 (decisão do dono = a).
+- 2026-11-27 16:25: brief selado docs/briefs/118-varredura-de-sentido-node-backend-106.md d22fe31a92864955247fea18d0aa99193152e62ebf359108c7fc2b2d0a6889ab
+- 2026-11-27 16:25: E6.509 review do W3-6 reprovado só por formato (A1 prettier de testing.ts); volta E6.517; A2 recomendado vira cartão. E6.511 L0 do K-627: revisão 11 da ADR 0020 escrita, mas no checkout antigo do Jarvis (ADR na revisão 1); o tech-lead leva a seção para a ADR da develop junto com os docs do K-627, depois do parecer de segurança E6.513.
