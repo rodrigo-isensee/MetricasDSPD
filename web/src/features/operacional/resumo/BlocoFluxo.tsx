@@ -143,7 +143,7 @@ function ConteudoFluxo() {
         </Link>
         <Link
           to={destinoVisao('diaria')}
-          className="alvo inline-flex items-center text-acento underline"
+          className="alvo inline-flex min-h-11 items-center py-1.5 text-acento underline"
         >
           Abrir a aba {ROTULO_VISAO.diaria}: o que pede atenção hoje
         </Link>

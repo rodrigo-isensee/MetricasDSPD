@@ -4,9 +4,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
+import { useInRouterContext, useLocation } from 'react-router'
 import { z } from 'zod'
 import { Botao } from './Botao'
 import { cartaoGrande } from './alturasEsqueleto'
@@ -129,7 +131,35 @@ export function ProvedorRecolhidos({ painel, children }: { painel: string; child
     }),
     [recolhidos, alternar, abertosGrandes, alternarGrande, restaurar, montados, registrar],
   )
-  return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
+  const noRoteador = useInRouterContext()
+  return (
+    <Ctx.Provider value={valor}>
+      {noRoteador && <AbrirPelaAncora v={valor} />}
+      {children}
+    </Ctx.Provider>
+  )
+}
+
+/**
+ * Chegar por uma âncora (`#s1`, vinda do Resumo) abre o cartão recolhido que ela nomeia (K-715): sem isso a página rola
+ * até um "Recolhido." e a pessoa não vê o que veio buscar. Vale uma vez por âncora (o cartão pode montar depois, em
+ * chunk próprio); recolher de novo depois não reabre. Não renderiza nada.
+ */
+function AbrirPelaAncora({ v }: { v: ValorRecolhidos }) {
+  const { hash } = useLocation()
+  const tratado = useRef<string | null>(null)
+  const id = hash.slice(1).toLowerCase()
+  const montado = [...v.montados.keys()].find((c) => c.toLowerCase() === id)
+  useEffect(() => {
+    if (montado === undefined || tratado.current === id) return
+    tratado.current = id
+    const grande = cartaoGrande(montado)
+    const recolhido = grande ? !v.abertosGrandes.has(montado) : v.recolhidos.has(montado)
+    if (!recolhido) return
+    if (grande) v.alternarGrande(montado)
+    else v.alternar(montado)
+  }, [v, id, montado])
+  return null
 }
 
 export interface EstadoRecolhido {
