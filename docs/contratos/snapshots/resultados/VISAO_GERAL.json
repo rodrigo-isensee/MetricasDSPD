@@ -107,6 +107,10 @@
               "number",
               "null"
             ]
+          },
+          "amostraPequena": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [

@@ -50443,6 +50443,12 @@
                                   "number",
                                   "null"
                                 ]
+                              },
+                              "amostraPequena": {
+                                "type": "boolean",
+                                "enum": [
+                                  true
+                                ]
                               }
                             },
                             "required": [

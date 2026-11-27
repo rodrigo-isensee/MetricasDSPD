@@ -1035,6 +1035,8 @@ export const resultadoVisaoGeral = z.object({
       codigo: alertaCodigo,
       valor: z.number(),
       de: z.number().nullable(),
+      /** Pedido 113, 5a (K-663): `true` quando alguma classe contada em `valor`/`de` tem de 1 a 19 itens. Ausente = nenhuma. */
+      amostraPequena: z.literal(true).optional(),
     }),
   ),
   niveis: z.array(nivelVG),
