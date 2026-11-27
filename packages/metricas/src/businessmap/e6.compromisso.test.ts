@@ -110,35 +110,62 @@ describe('E6: data do compromisso pela coluna Comprometido (pedido 110, L6)', ()
     expect(r.projetos[0]?.deslizeDiasUteis).toBe(11) // 16 a 18, 21 a 25 e 28 a 30/09
   })
 
-  // Q-18 do pedido 111 (decisão do dono, resposta A): prazo que some e volta não conta; só conta a troca de uma data por outra.
-  it('Q-18: prazo que some depois do compromisso não conta como replanejamento', () => {
+  // K-758 (decisão do dono de 2026-11-27, resposta A): compara com a última data conhecida e ignora o período sem prazo.
+  it('K-758: prazo que some depois do compromisso e não volta não conta como replanejamento', () => {
     const r = um('p', { versoes: [v(ENTRADA, '2026-09-30'), v('2026-07-01T09:00:00-03:00', null)] })
     expect(r.projetos[0]?.replanejamentos).toBe(0)
   })
 
-  it('Q-18: prazo que some e volta (a mesma data ou outra) não conta; o par data por data conta', () => {
-    const some = v('2026-07-01T09:00:00-03:00', null)
-    const voltaIgual = um('p', {
-      versoes: [v(ENTRADA, '2026-09-30'), some, v('2026-07-10T09:00:00-03:00', '2026-09-30')],
+  it('K-758: prazo que some e volta com outra data conta 1 replanejamento', () => {
+    const r = um('p', {
+      versoes: [
+        v(ENTRADA, '2026-09-30'),
+        v('2026-07-01T09:00:00-03:00', null),
+        v('2026-07-10T09:00:00-03:00', '2026-10-15'),
+      ],
     })
-    expect(voltaIgual.projetos[0]?.replanejamentos).toBe(0)
-    const voltaOutra = um('p', {
-      versoes: [v(ENTRADA, '2026-09-30'), some, v('2026-07-10T09:00:00-03:00', '2026-10-15')],
-    })
-    expect(voltaOutra.projetos[0]?.replanejamentos).toBe(0)
+    expect(r.projetos[0]?.replanejamentos).toBe(1)
   })
 
-  it('Q-18: troca de uma data por outra conta; some e volta no meio de duas trocas conta só as trocas data por data', () => {
+  it('K-758: prazo que some e volta com a mesma data não conta', () => {
+    const r = um('p', {
+      versoes: [
+        v(ENTRADA, '2026-09-30'),
+        v('2026-07-01T09:00:00-03:00', null),
+        v('2026-07-10T09:00:00-03:00', '2026-09-30'),
+      ],
+    })
+    expect(r.projetos[0]?.replanejamentos).toBe(0)
+  })
+
+  it('K-758: troca direta de uma data por outra conta 1; várias trocas e some e volta somam cada mudança de data', () => {
+    const direta = um('p', {
+      versoes: [v(ENTRADA, '2026-09-15'), v('2026-06-20T09:00:00-03:00', '2026-09-20')],
+    })
+    expect(direta.projetos[0]?.replanejamentos).toBe(1)
     const r = um('p', {
       versoes: [
         v(ENTRADA, '2026-09-15'),
-        v('2026-06-20T09:00:00-03:00', '2026-09-20'), // data por data: conta
+        v('2026-06-20T09:00:00-03:00', '2026-09-20'), // troca direta: conta
         v('2026-07-01T09:00:00-03:00', null), // some: não conta
-        v('2026-07-10T09:00:00-03:00', '2026-09-20'), // volta: não conta
-        v('2026-08-01T09:00:00-03:00', '2026-09-25'), // data por data: conta
+        v('2026-07-10T09:00:00-03:00', '2026-09-20'), // volta com a mesma data: não conta
+        v('2026-08-01T09:00:00-03:00', '2026-09-25'), // troca direta: conta
       ],
     })
     expect(r.projetos[0]?.replanejamentos).toBe(2)
+  })
+
+  it('K-758: some, volta com outra data, some de novo e volta com a mesma da última: conta só a troca (1)', () => {
+    const r = um('p', {
+      versoes: [
+        v(ENTRADA, '2026-09-15'),
+        v('2026-06-20T09:00:00-03:00', null), // some: não conta
+        v('2026-07-01T09:00:00-03:00', '2026-09-20'), // volta com outra data: conta 1
+        v('2026-07-10T09:00:00-03:00', null), // some de novo: não conta
+        v('2026-08-01T09:00:00-03:00', '2026-09-20'), // volta com a mesma da última: não conta
+      ],
+    })
+    expect(r.projetos[0]?.replanejamentos).toBe(1)
   })
 
   it('só a primeira entrada na coluna vale: a volta e a segunda entrada não mudam o instante', () => {

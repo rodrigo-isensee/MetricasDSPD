@@ -33,13 +33,20 @@ const nivelDePrioridade = (v: string | null): NivelPrioridadeBM | null =>
 export type NomesColuna = Map<string, string>;
 /**
  * Identidade por id (ADR 0016): a chave de cada coluna é `quadro|coluna_id`, e o rótulo que a biblioteca usa como nome é o nome da
- * coluna quando ele é único no quadro; nome repetido no mesmo quadro (workflows diferentes com "Backlog" ou "Concluído") ganha o id
- * ao lado, para duas colunas nunca virarem uma. Sem repetição o rótulo é o nome de sempre, e as métricas não mudam.
+ * coluna quando ele é único no quadro; nome repetido no mesmo quadro (workflows diferentes com "Backlog" ou "Concluído") ganha o número de
+ * ordem (1), (2), nunca o id interno, para duas colunas nunca virarem uma. Sem repetição o rótulo é o nome de sempre, e as métricas não mudam.
  */
 export function nomesDeColuna(colunas: LinhaColuna[]): NomesColuna {
-  const vezes = new Map<string, number>();
-  for (const c of colunas) vezes.set(`${c.quadro_id}|${c.nome}`, (vezes.get(`${c.quadro_id}|${c.nome}`) ?? 0) + 1);
-  return new Map(colunas.map((c) => [`${c.quadro_id}|${c.coluna_id}`, vezes.get(`${c.quadro_id}|${c.nome}`)! > 1 ? `${c.nome} (${c.coluna_id})` : c.nome]));
+  // K-762 (decisão do dono de 2026-11-27): o id interno nunca aparece no rótulo; o nome repetido no quadro ganha o número de ordem (1), (2), na
+  // ordem crescente do id da coluna (que nunca muda), para o rótulo não trocar de coluna quando a ordem de leitura ou do quadro muda.
+  const grupos = new Map<string, LinhaColuna[]>();
+  for (const c of colunas) grupos.set(`${c.quadro_id}|${c.nome}`, [...(grupos.get(`${c.quadro_id}|${c.nome}`) ?? []), c]);
+  const rotulos = new Map<string, string>();
+  for (const g of grupos.values()) {
+    const ordenado = [...g].sort((x, y) => x.coluna_id.localeCompare(y.coluna_id, 'en', { numeric: true }));
+    ordenado.forEach((c, i) => rotulos.set(`${c.quadro_id}|${c.coluna_id}`, g.length > 1 ? `${c.nome} (${i + 1})` : c.nome));
+  }
+  return rotulos;
 }
 /** Id sem `ref_coluna` vigente fica como está (o nome é a única referência que sobrou). */
 const nome = (nomes: NomesColuna, quadro: string | null, id: string | null): string | null =>

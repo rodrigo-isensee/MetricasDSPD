@@ -24,7 +24,7 @@ import type { ContextoBM } from './indice'
  * coluna de papel `compromisso` (a coluna Comprometido do quadro do Gerente), uma transição real (`MarcosCard.entradaCompromisso`); a data comprometida é o
  * prazo (`data_acordada`) da versão do card vigente nesse instante (a última com `vigente_desde` até ele), nunca o prazo de hoje. SEM fallback: o
  * `comprometido_em` (que cai na primeira coluna de trabalho) não é usado, e nada é inferido. `replanejamentos` = mudanças do prazo entre o compromisso e
- * a conclusão (versões depois da entrada, até o dia da entrega, em que o prazo troca de uma data por outra em relação à versão vizinha anterior; Q-18 do pedido 111, versão de critério `criterio-2026-11-26-e6-prazo-que-some-e-volta`: o prazo que some e o que volta não contam).
+ * a conclusão (versões depois da entrada, até o dia da entrega, cujo prazo difere da última data conhecida; o período sem prazo é ignorado: o prazo que some não conta, o que volta com outra data conta 1 e o que volta com a mesma data não conta; K-758, decisão do dono de 2026-11-27, versão de critério `criterio-2026-11-27-e6-replanejamento-ultima-data-conhecida`, que substitui a Q-18 do pedido 111).
  *
  * Três casos sem data, cada um contado à parte e fora de toda conta: o projeto que nunca passou pela coluna (`semEntradaNoCompromisso`), o sem versão
  * naquele instante (compromisso anterior ao início do versionamento) e o sem prazo na versão vigente (os dois últimos em `semData`). Percentual de "na
@@ -59,13 +59,14 @@ export function calcularE6(ctx: ContextoBM, f: FiltrosFluxo, ext?: ExtensaoTambe
         : conclusao < comprometida
           ? -diasUteisNoIntervalo(conclusao + 1, comprometida, ctx.cal).length
           : 0
-    let anterior: string | null = vigente.data_acordada
+    let anterior: string = vigente.data_acordada
     let replanejamentos = 0
     for (const v of versoes) {
       if (v.vigente_desde <= entrada || v.vigente_desde > entrega) continue
-      // Q-18 (pedido 111): só a troca de uma data por outra conta; prazo que some (data para nulo) e prazo que volta (nulo para data) não contam.
-      if (anterior !== null && v.data_acordada !== null && v.data_acordada !== anterior)
-        replanejamentos += 1
+      // K-758 (decisão do dono de 2026-11-27, critério `criterio-2026-11-27-e6-replanejamento-ultima-data-conhecida`): compara com a última data
+      // conhecida e ignora o período sem prazo; o prazo que some não conta, e o que volta conta 1 só se a data for outra.
+      if (v.data_acordada === null) continue
+      if (v.data_acordada !== anterior) replanejamentos += 1
       anterior = v.data_acordada
     }
     return [{ m, deslize, naData: conclusao <= comprometida, replanejamentos }]

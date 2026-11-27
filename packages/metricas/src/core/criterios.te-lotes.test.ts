@@ -6,6 +6,7 @@ import {
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA,
+  VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_T12_DADO_REAL,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
@@ -75,6 +76,14 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
     expect(origemDaMetrica('E6')).toBe('real') // K-471 (E6.70): no mapa real
+  })
+
+  it('K-758 (decisão de 2026-11-27): E6 registra a versão da última data conhecida, afetando só ela', () => {
+    const v = VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA
+    expect([...v.afeta]).toEqual(['E6'])
+    expect(v.id).toBe('criterio-2026-11-27-e6-replanejamento-ultima-data-conhecida')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
 
   it('O21 (34a): registra a mudança de critério de 2026-11-24, afetando só o O21', () => {
