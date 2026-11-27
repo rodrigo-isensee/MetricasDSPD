@@ -17,9 +17,9 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     oQueE:
       'De cada 100 chamados, quantos tiveram o primeiro atendimento dentro do prazo e quantos foram restaurados dentro do prazo (SLA: o prazo combinado para atender e para resolver). Dois placares separados, por prioridade.',
     comoSeCalcula:
-      'Cada prioridade tem o seu prazo, os mesmos do cartão anterior (S1). Percentual = chamados fechados dentro do prazo ÷ chamados fechados. O primeiro atendimento e a restauração são contados cada um por si. Só entram os chamados fechados no período escolhido no painel; prioridade com menos de 20 não mostra percentual. Chamados registrados depois de o atendimento já ter acontecido ficam de fora do cálculo, quando o Acelerato informa essa marca; quando não informa, nenhum chamado sai por esse motivo.',
+      'Cada prioridade tem o seu prazo, os mesmos do cartão de primeiro atendimento e restauração (S1). Percentual = chamados fechados dentro do prazo ÷ chamados fechados. O primeiro atendimento e a restauração são contados cada um por si. Só entram os chamados fechados no período escolhido no painel; prioridade com menos de 20 não mostra percentual. Chamados registrados depois de o atendimento já ter acontecido ficam de fora do cálculo, quando o Acelerato informa essa marca; quando não informa, nenhum chamado sai por esse motivo.',
     comoLer:
-      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Falhar no primeiro atendimento aponta problema na triagem e na fila; falhar na restauração aponta diagnóstico difícil, escalação ou dependência de terceiros. P1 e P5 não se somam, porque os prazos são muito diferentes.',
+      'P1 a P5 são prioridades de chamado, não percentis. Falhar no primeiro atendimento aponta problema na triagem e na fila; falhar na restauração aponta diagnóstico difícil, escalação ou dependência de terceiros. P1 e P5 não se somam, porque os prazos são muito diferentes.',
     meta: 'Acima de 90%.',
     cuidados: 'P1 e P5 têm compromissos incomparáveis; nunca agregar.',
   },
@@ -29,14 +29,14 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     comoSeCalcula:
       'Conta os chamados abertos em cada mês, pela prioridade da matriz Impacto × Urgência (P1 crítico a P5 planejado; aqui "P" é prioridade, não percentil). Pode ser visto em quantidade ou em proporção. Em mês com menos de 20 chamados, a proporção de P1 e P2 não é mostrada. O mês em andamento aparece listrado, porque ainda está incompleto.',
     comoLer:
-      'P1 a P5 são prioridades de chamado, não percentis. Os percentis aparecem escritos como tempo típico (P50) e prazo seguro (P85). Se a aderência ao prazo (S2) piorou num mês, pode ser que o atendimento tenha piorado ou que simplesmente tenham chegado mais chamados graves; este gráfico mostra qual dos dois foi. Quando se usa prioridade alta só para furar a fila, a mistura muda sem o ambiente ter piorado; confira com o cartão de reclassificação (S7).',
-    meta: 'Proporção de P1 e P2 estável (texto, sem status).',
+      'P1 a P5 são prioridades de chamado, não percentis. Se a aderência ao prazo (S2) piorou num mês, pode ser que o atendimento tenha piorado ou que simplesmente tenham chegado mais chamados graves; este gráfico mostra qual dos dois foi. Quando se usa prioridade alta só para furar a fila, a mistura muda sem o ambiente ter piorado; confira com o cartão de reclassificação (S7).',
+    meta: 'Proporção de P1 e P2 estável, sem semáforo.',
     cuidados:
       'Inflação de prioridade (prioridade como fila preferencial) desloca a distribuição sem que o ambiente piore; cruze com S7.',
   },
   S4: {
     oQueE:
-      'Em qual nível de atendimento cada chamado foi resolvido: o primeiro nível (N1), os intermediários ou o especialista (N3), e quanto tempo o chamado passou em cada etapa. Uma prioridade por vez.',
+      'Em qual nível de atendimento cada chamado foi resolvido: o primeiro nível (N1), os intermediários ou o especialista (N3), ou pelo fornecedor, e quanto tempo o chamado passou em cada etapa. Uma prioridade por vez.',
     comoSeCalcula:
       'Entram os chamados fechados. O nível é o da etapa de atendimento em que o chamado terminou (fonte da verdade), não o da equipe a que foi atribuído. Percentual = chamados resolvidos naquele nível ÷ chamados fechados da prioridade. O tempo por etapa é o tempo típico (P50, a mediana: 50 de cada 100 chamados passaram até esse tempo naquela etapa). Prioridade, ou prioridade × nível, com menos de 20 chamados não mostra percentual nem tempo.',
     comoLer:
@@ -49,20 +49,20 @@ export const NOTAS_SUSTENTACAO: Record<string, TextoNota> = {
     oQueE:
       'Por que os chamados saíram do primeiro nível (N1) e foram resolvidos em outro nível (N2 ou N3) ou pelo fornecedor: quantos foram por cada motivo. Escalar é passar o chamado adiante porque o primeiro nível não pôde resolver.',
     comoSeCalcula:
-      'Conta os chamados escalados, pelo campo "Motivo da escalação", nos cinco fluxos do PROC (o processo de incidente). Percentual = chamados do motivo ÷ chamados escalados. Um motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" e só aparece na tabela. Com menos de 20 chamados escalados, só as contagens são mostradas, sem percentual.',
+      'Conta os chamados escalados, pelo campo "Motivo da escalação", nos cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). Percentual = chamados do motivo ÷ chamados escalados. Um motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" e só aparece na tabela. Com menos de 20 chamados escalados, só as contagens são mostradas, sem percentual.',
     comoLer:
       'Cada motivo pede uma ação diferente: falta de conhecimento pede treinamento ou base de conhecimento; falta de acesso, liberação de acesso. Um motivo pequeno também merece leitura própria.',
-    meta: 'Reduzir a escalação por falta de conhecimento técnico no primeiro nível (N1; meta em texto).',
+    meta: 'Reduzir a escalação por falta de conhecimento técnico no primeiro nível (N1); meta acompanhada, sem número.',
     cuidados: 'Distingue escalação legítima de escalação por comodidade.',
   },
   S6: {
     oQueE:
       'Como os chamados terminaram: resolvidos de verdade, resolvidos com contorno, reclassificados (nem eram incidente), sem retorno do solicitante ou duplicados.',
     comoSeCalcula:
-      'Conta os chamados encerrados pelo campo "Motivo de encerramento", nos cinco fluxos do PROC. Percentual = chamados do motivo ÷ chamados encerrados. Contorno é uma solução provisória: o serviço volta, mas a causa de fundo continua. Taxa de contorno = encerrados por contorno ÷ todos os encerrados. Motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" (só na tabela). Com menos de 20 chamados, só a contagem.',
+      'Conta os chamados encerrados pelo campo "Motivo de encerramento", nos cinco fluxos do PROC (o procedimento de gestão de incidentes de sistemas). Percentual = chamados do motivo ÷ chamados encerrados. Contorno é uma solução provisória: o serviço volta, mas a causa de fundo continua. Taxa de contorno = encerrados por contorno ÷ todos os encerrados. Motivo preenchido que não está na lista vira "Outro"; campo vazio vira "Não informado" (só na tabela). Com menos de 20 chamados, só a contagem.',
     comoLer:
       'Contorno é a matéria-prima da Gestão de Problemas: cada um pode virar um Registro de Problema (o cadastro para tratar a causa de fundo). "Reclassificado" mostra a qualidade do que entra (aqui só entre incidentes; o S7 conta o mesmo motivo em chamados de todas as naturezas, por isso os números podem diferir); "sem retorno" e "duplicado" mostram a organização da fila.',
-    meta: 'Acompanhamento contínuo da taxa de contorno (texto).',
+    meta: 'Acompanhamento contínuo da taxa de contorno, sem número.',
     cuidados:
       'Um quinto a um terço por contorno significa causa raiz viva. "Outro" e "Não informado" aparecem separados.',
   },

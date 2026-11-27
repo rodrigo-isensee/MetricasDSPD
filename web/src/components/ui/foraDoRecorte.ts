@@ -10,7 +10,7 @@ export const TEXTO_FORA_DO_RECORTE =
  * cartão já diz como.
  */
 export const TEXTO_NAO_CONFUNDA_COM_DESCARTADO =
-  'Não confunda com descartado: o descartado é um card cancelado dentro de um quadro acompanhado, e este cartão diz acima como ele entra na conta; o fora do recorte nem chega a ser contado.'
+  'Não confunda com descartado: o descartado é um card cancelado dentro de um quadro acompanhado, e este cartão diz acima se e como ele entra na conta; o fora do recorte nem chega a ser contado.'
 
 /** Devolve a nota com o texto do "fora do recorte" depois do "Como ler" atual (só cartões do BusinessMap). */
 export function comForaDoRecorte(nota: TextoNota): TextoNota {

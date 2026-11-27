@@ -82,7 +82,7 @@ const NOTAS_OPERACIONAL_BASE: Record<
     comoSeCalcula:
       'Para cada item que ainda não começou, contamos há quantos dias ele existe: da criação do card até hoje. Aqui os dias são corridos (contam sábados, domingos e feriados), diferente dos outros cartões, que contam dias úteis.',
     comoLer:
-      'As barras dos itens mais velhos são as mais importantes: um item parado há mais de 180 dias provavelmente nunca será feito; decida mantê-lo ou encerrá-lo. As linhas mês a mês mostram a idade típica (P50: 50 de cada 100 itens parados têm esta idade ou menos) e a idade do P85 (85 de cada 100 itens parados têm esta idade ou menos).',
+      'As barras dos itens mais velhos são as mais importantes: um item parado há mais de 180 dias provavelmente nunca será feito; decida mantê-lo ou encerrá-lo. As linhas mês a mês mostram a idade típica (P50: 50 de cada 100 itens parados têm esta idade ou menos) e a idade do prazo seguro (P85: 85 de cada 100 itens parados têm esta idade ou menos).',
     meta: 'Nenhum item acima de 180 dias sem decisão explícita de manter ou encerrar.',
     cuidados:
       'Mostra só a visão do time: tudo o que está registrado como não iniciado. Exige que o card nasça na chegada do pedido.',

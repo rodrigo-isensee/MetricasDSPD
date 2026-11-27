@@ -17,7 +17,7 @@ describe('notas sem texto de dado fictício', () => {
       'Os grupos se sobrepõem: um P1 pode ter contorno.',
     )
     expect(NOTAS_TATICO.T2.cuidados).toBe(
-      'O prazo combinado (SLE) é um valor de configuração com data de publicação; só é publicado após 60 dias de dados limpos e 20 itens por prioridade (a aderência, já, aparece desde 1 entrega com o aviso de amostra pequena). Enquanto o dono não aprovar os prazos, o SLE fica não definido. A contagem dos 60 dias recomeça desde a troca de critério marcada no gráfico, quando a separação passou a ser pela prioridade do cartão.',
+      'O prazo combinado (SLE) é um valor de configuração com data de publicação; só é publicado após 60 dias de dados limpos e 20 itens por prioridade (a aderência, já, aparece desde 1 entrega com o aviso de amostra pequena). Enquanto o dono não aprovar os prazos, o SLE fica não definido.',
     )
     expect(NOTAS_TATICO.T2.comoSeCalcula).toContain('A aderência aparece desde a primeira entrega')
     expect(NOTAS_TATICO.T2.comoSeCalcula).not.toContain(

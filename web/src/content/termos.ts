@@ -119,7 +119,7 @@ export const TERMOS: readonly Termo[] = [
   ),
   n(
     'razao-p85-p50',
-    'Razão P85 ÷ P50',
+    'Razão entre o prazo seguro (P85) e o tempo típico (P50)',
     'Quantas vezes o prazo seguro (P85) é maior que o tempo típico (P50). Quanto menor, mais previsível.',
   ),
   n(

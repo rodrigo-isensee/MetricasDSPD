@@ -288,8 +288,8 @@ export function CartaoO8({ filtros }: P) {
               colunas={[
                 { chave: 'tipo', titulo: 'Tipo' },
                 { chave: 'n', titulo: 'Itens', alinhar: 'direita' },
-                { chave: 'mediana', titulo: 'Mediana', alinhar: 'direita' },
-                { chave: 'p85', titulo: 'P85', termo: 'p85', alinhar: 'direita' },
+                { chave: 'mediana', titulo: 'Mediana (tempo típico)', alinhar: 'direita' },
+                { chave: 'p85', titulo: 'Prazo seguro (P85)', termo: 'p85', alinhar: 'direita' },
                 { chave: 'media', titulo: 'Média (só com mediana e P85)', alinhar: 'direita' },
                 {
                   chave: 'acima',
