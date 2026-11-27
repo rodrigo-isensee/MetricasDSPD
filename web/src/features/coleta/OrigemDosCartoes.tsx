@@ -1,4 +1,4 @@
-import { useCallback, type ReactNode } from 'react'
+import { useCallback, useMemo, type ReactNode } from 'react'
 import {
   CATALOGO_CARTOES,
   cartoesDoPainel,
@@ -10,6 +10,7 @@ import {
 import { Icone } from '@/components/ui/Icone'
 import { idDeMetrica } from '@/components/ui/Calibracao'
 import { ProvedorOrigemCartoes, type OrigemCartao } from '@/components/ui/Ficticios'
+import { ProvedorSemDadoReal, useCartoesSemDadoReal } from '@/components/ui/SemDadoRealRegistro'
 import { useFonte } from '@/data'
 import { plural } from '@/lib/formatar'
 
@@ -46,11 +47,34 @@ export function OrigemDosCartoes({ children }: { children: ReactNode }) {
   return <ProvedorOrigemCartoes origem={origem}>{children}</ProvedorOrigemCartoes>
 }
 
-/** Quantos cartões do painel estão sem dado real (todos os do painel, ocultos ou não). 0 com a fonte mock. */
-export function contarSemDadoReal(painel: PainelComCartoes, tipoFonte: 'mock' | 'api'): number {
-  if (tipoFonte === 'mock') return 0
-  return cartoesDoPainel(painel).filter((c) => origemDoCartao(c.codigo, tipoFonte).semDadoReal)
-    .length
+/** Códigos dos cartões do painel sem dado real pelo mapa do contrato (todos os do painel, ocultos ou não). Vazio com a fonte mock. */
+export function codigosSemDadoReal(
+  painel: PainelComCartoes,
+  tipoFonte: 'mock' | 'api',
+): Set<string> {
+  if (tipoFonte === 'mock') return new Set()
+  return new Set(
+    cartoesDoPainel(painel)
+      .filter((c) => origemDoCartao(c.codigo, tipoFonte).semDadoReal)
+      .map((c) => c.codigo.toUpperCase()),
+  )
+}
+
+/** Quantos cartões do painel estão sem dado real pelo mapa do contrato. 0 com a fonte mock. */
+export const contarSemDadoReal = (painel: PainelComCartoes, tipoFonte: 'mock' | 'api'): number =>
+  codigosSemDadoReal(painel, tipoFonte).size
+
+/** Provedor da regra única de "sem dado real" do painel (K-685): o mapa do contrato mais os cartões montados. */
+export function SemDadoRealDoPainel({
+  painel,
+  children,
+}: {
+  painel: PainelComCartoes
+  children: ReactNode
+}) {
+  const tipo = useFonte().tipo
+  const estaticos = useMemo(() => codigosSemDadoReal(painel, tipo), [painel, tipo])
+  return <ProvedorSemDadoReal estaticos={estaticos}>{children}</ProvedorSemDadoReal>
 }
 
 /**
@@ -58,7 +82,9 @@ export function contarSemDadoReal(painel: PainelComCartoes, tipoFonte: 'mock' | 
  * cobre). Não depende das preferências: ocultar cartão não esconde a nota. Ícone + texto, nunca só cor.
  */
 export function NotaSemDadoRealPainel({ painel }: { painel: PainelComCartoes }) {
-  const n = contarSemDadoReal(painel, useFonte().tipo)
+  const tipo = useFonte().tipo
+  const registro = useCartoesSemDadoReal()
+  const n = new Set([...codigosSemDadoReal(painel, tipo), ...registro]).size
   if (n === 0) return null
   return (
     <p

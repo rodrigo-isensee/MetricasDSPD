@@ -95,7 +95,7 @@ export function FaixaCalibracao({ fonte, janelas, saibaMais, testid }: FaixaProp
       data-testid={testid ?? 'faixa-calibracao'}
     >
       <Icone nome="info" className="mt-0.5 size-4 shrink-0 text-acento" />
-      <p className="min-w-0 flex-1">
+      <p className="min-w-[min(14rem,100%)] flex-1" data-testid="aviso-ajuste-texto">
         Período de ajuste ({fonte}, {periodo}). Os dados servem para ajustar o processo, não para
         cobrar pessoas ou times. Metas não são avaliadas neste período.
       </p>

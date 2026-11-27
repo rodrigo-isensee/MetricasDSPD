@@ -1,6 +1,11 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, type SerieBarra } from '@/components/charts'
-import { CartaoMetrica, EstadoSemDadoReal, NumeroGrande } from '@/components/ui'
+import {
+  CartaoMetrica,
+  EstadoSemDadoReal,
+  NumeroGrande,
+  useMarcarSemDadoReal,
+} from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtMes } from '@/lib/formatar'
 import { NOTAS_OPERACIONAL } from '../notas'
@@ -15,6 +20,7 @@ export function CartaoO12({ filtros }: { filtros: FiltrosFluxo }) {
   const d = q.dados
   const t = d?.totais
   const semResponsabilidade = d?.vencidosCausaInterna === null
+  useMarcarSemDadoReal('O12', semResponsabilidade)
   const series: SerieBarra[] = [
     { chave: 'semVencer', rotulo: 'Acordos sem vencer', cor: 7, padrao: 'liso' },
     ...(semResponsabilidade

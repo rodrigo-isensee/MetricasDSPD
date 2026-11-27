@@ -10,7 +10,7 @@ import type { Dominio, FiltrosFluxo, FiltrosSustentacao } from '@metricas-dspd/c
 import { useDataReferencia, useErroDePainelSimulado, useEstadoColeta, useModoMock } from '@/data'
 import { AvisosDeContextoFontes } from '@/features/coleta/CalibracaoDasFontes'
 import { FrescorFonte } from '@/features/coleta/FrescorFonte'
-import { NotaSemDadoRealPainel } from '@/features/coleta/OrigemDosCartoes'
+import { NotaSemDadoRealPainel, SemDadoRealDoPainel } from '@/features/coleta/OrigemDosCartoes'
 import { SemDadosDaFonte } from '@/features/coleta/SemDadosDaFonte'
 import { BotaoExportar } from '@/features/exportar'
 import type { NivelExportacao } from '@/features/exportar/selecao'
@@ -87,51 +87,53 @@ function Casca({
       removerFiltro={uso.remover}
       limparFiltros={uso.limpar}
     >
-      <ProvedorPainelPreferencias painel={painelDoCorpo}>
-        <ProvedorRecolhidos painel={painelDoCorpo}>
-          <div className="flex flex-col gap-4">
-            <CabecalhoPainel
-              titulo={base.titulo}
-              pergunta={base.pergunta}
-              dataCorte={dataCorte}
-              fonte={fonte}
-              slug={base.slug}
-              frescor={
-                <div className="flex flex-col gap-1">
-                  <FrescorFonte dominio={dominio} />
-                  <NotaSemDadoRealPainel painel={painelDoCorpo} />
-                </div>
-              }
-              {...(base.publico ? { publico: base.publico } : {})}
-            />
-            {aguardando ? (
-              <div className="min-h-screen" aria-hidden="true" data-testid="aguardando-coleta" />
-            ) : (
-              <>
-                <AvisosDeContextoFontes dominios={[dominio]} />
-                {base.extra}
-                <div className="flex flex-wrap items-center gap-2" data-testid="barra-metricas">
-                  <BotaoMetricas />
-                  <BotaoExportar base={painelDoCorpo} />
-                  <BotaoExportar base="personalizada" />
-                </div>
-                <BarraFiltros
-                  uso={uso}
-                  {...(estrategico ? { estrategico } : {})}
-                  {...(base.legendaFiltros ? { legenda: base.legendaFiltros } : {})}
-                  {...(base.ondeFiltros ? { onde: base.ondeFiltros } : {})}
-                />
-                {base.depoisDosFiltros}
-                <FaixaOcultas />
-                <PainelOcultoVazio />
-                <DesfazerMostrarTodas />
-                <RestaurarRecolhidos />
-                <CorpoDaFonte dominio={dominio}>{children}</CorpoDaFonte>
-              </>
-            )}
-          </div>
-        </ProvedorRecolhidos>
-      </ProvedorPainelPreferencias>
+      <SemDadoRealDoPainel painel={painelDoCorpo}>
+        <ProvedorPainelPreferencias painel={painelDoCorpo}>
+          <ProvedorRecolhidos painel={painelDoCorpo}>
+            <div className="flex flex-col gap-4">
+              <CabecalhoPainel
+                titulo={base.titulo}
+                pergunta={base.pergunta}
+                dataCorte={dataCorte}
+                fonte={fonte}
+                slug={base.slug}
+                frescor={
+                  <div className="flex flex-col gap-1">
+                    <FrescorFonte dominio={dominio} />
+                    <NotaSemDadoRealPainel painel={painelDoCorpo} />
+                  </div>
+                }
+                {...(base.publico ? { publico: base.publico } : {})}
+              />
+              {aguardando ? (
+                <div className="min-h-screen" aria-hidden="true" data-testid="aguardando-coleta" />
+              ) : (
+                <>
+                  <AvisosDeContextoFontes dominios={[dominio]} />
+                  {base.extra}
+                  <div className="flex flex-wrap items-center gap-2" data-testid="barra-metricas">
+                    <BotaoMetricas />
+                    <BotaoExportar base={painelDoCorpo} />
+                    <BotaoExportar base="personalizada" />
+                  </div>
+                  <BarraFiltros
+                    uso={uso}
+                    {...(estrategico ? { estrategico } : {})}
+                    {...(base.legendaFiltros ? { legenda: base.legendaFiltros } : {})}
+                    {...(base.ondeFiltros ? { onde: base.ondeFiltros } : {})}
+                  />
+                  {base.depoisDosFiltros}
+                  <FaixaOcultas />
+                  <PainelOcultoVazio />
+                  <DesfazerMostrarTodas />
+                  <RestaurarRecolhidos />
+                  <CorpoDaFonte dominio={dominio}>{children}</CorpoDaFonte>
+                </>
+              )}
+            </div>
+          </ProvedorRecolhidos>
+        </ProvedorPainelPreferencias>
+      </SemDadoRealDoPainel>
     </ProvedorContextoPainel>
   )
 }

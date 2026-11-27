@@ -6,6 +6,7 @@ import { TermoDica } from './TermoDica'
 import { CATALOGO } from '@/content/catalogo-metricas'
 import { nomeComCodigo } from '@/content/termos'
 import { usePreferenciasPainel } from './PreferenciasPainel'
+import { useCartoesSemDadoReal } from './SemDadoRealRegistro'
 
 export interface ItemAtencao {
   id: string
@@ -96,10 +97,11 @@ export function useItensPublicados(
 } {
   const emCalibracao = useEmCalibracao()
   const calibracaoPronta = useCalibracaoPronta()
+  // Regra única (K-685): havendo cartão sem dado real no painel, a faixa nunca afirma "Nada pede atenção".
+  const temSemDado = useCartoesSemDadoReal().size > 0
+  const base: EstadoFaixa = estadoDaConsulta === 'ok' && temSemDado ? 'parcial' : estadoDaConsulta
   const estado: EstadoFaixa =
-    (estadoDaConsulta === 'ok' || estadoDaConsulta === 'parcial') && !calibracaoPronta
-      ? 'carregando'
-      : estadoDaConsulta
+    (base === 'ok' || base === 'parcial') && !calibracaoPronta ? 'carregando' : base
   const itens = itensBrutos.filter((i) => !emCalibracao(i.codigo ?? i.id))
   return {
     estado,
@@ -186,7 +188,7 @@ export function FaixaAtencao({
           className="mt-2 flex items-center gap-2 text-sm text-texto-2"
           data-testid="faixa-atencao-sem-dado-real-parcial"
         >
-          <Icone nome="info" /> Parte das métricas está sem dado real; não dá para afirmar que nada
+          <Icone nome="info" /> Parte dos cartões está sem dado real; não dá para afirmar que nada
           pede atenção.
         </p>
       ) : itens.length === 0 ? (
