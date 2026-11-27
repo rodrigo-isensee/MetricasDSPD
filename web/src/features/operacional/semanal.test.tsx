@@ -520,12 +520,32 @@ describe('O18 entregas com e sem bug (F1 a F4)', () => {
     renderizarApp(URL, new FonteFixa({ O18: dto }))
     const el = await cartao('O18')
     expect(within(el).getByTestId('leitura-O18')).toHaveTextContent(
-      'Em ago/2026, 80% das entregas saíram sem bug.',
+      'Em ago/2026 (último mês fechado), 80% das entregas saíram sem bug.',
     )
     expect(within(el).getByTestId('o18-dens-afetados')).toHaveTextContent('1,3')
     expect(within(el).getByRole('link', { name: 'Ver vazão (O4)' })).toHaveAttribute('href', '#o4')
     await userEvent.click(within(el).getByRole('button', { name: 'Ver como tabela' }))
     expect(within(el).getByText(/em apuração até 20\/10/)).toBeInTheDocument()
+  })
+  const insuficiente = { entregues: 8, comBug: 1, semBug: 7, taxaLimpa: taxaIns(7, 8) }
+  it('K-682: o último mês fechado tem menos de 20; o cartão recua e mostra o mês sem o rótulo', async () => {
+    const recuo = {
+      ...dto,
+      meses: [mes('2026-08'), mes('2026-09', insuficiente), mes('2026-10', { emAndamento: true })],
+    }
+    renderizarApp(URL, new FonteFixa({ O18: recuo }))
+    const leitura = within(await cartao('O18')).getByTestId('leitura-O18')
+    expect(leitura).toHaveTextContent('Em ago/2026, 80% das entregas saíram sem bug.')
+    expect(leitura).not.toHaveTextContent('último mês fechado')
+  })
+  it('K-682: sem mês fechado publicável, a frase fala do período e não cita mês fechado', async () => {
+    const nenhum = { ...dto, meses: [mes('2026-08', insuficiente), mes('2026-09', insuficiente)] }
+    renderizarApp(URL, new FonteFixa({ O18: nenhum }))
+    const leitura = within(await cartao('O18')).getByTestId('leitura-O18')
+    expect(leitura).toHaveTextContent(
+      /^No período, 6 de 33 cards entregues tiveram bug vinculado\./,
+    )
+    expect(leitura).not.toHaveTextContent('último mês fechado')
   })
 })
 

@@ -108,6 +108,8 @@ export interface CartaoMetricaProps {
   recolhivel?: boolean
   /** Linha do cartão recolhido quando há um total melhor que o padrão ("Recolhido. 24 projetos, ..."). Nunca por pessoa, equipe ou setor (CA-32). */
   resumoRecolhido?: string
+  /** Linha do cartão recolhido sem dados, para retrato de hoje (sem período): troca "Sem dados no período." (K-692). */
+  resumoRecolhidoVazio?: string
   onTentarDeNovo?: () => void
   erro?: Error | null
   className?: string
@@ -150,11 +152,12 @@ function resumoDoRecolhido(
   atualizando: boolean,
   resumoRecolhido: string | undefined,
   base: CartaoMetricaProps['base'],
+  resumoVazio?: string,
 ): string {
   if (estado === 'erro') return 'Não foi possível carregar este cartão.'
   if (estado === 'carregando') return 'Recolhido. Carregando...'
   if (estado === 'sem-dado-real') return 'Recolhido. Sem dado real nesta fonte.'
-  if (estado === 'vazio') return 'Recolhido. Sem dados no período.'
+  if (estado === 'vazio') return resumoVazio ?? 'Recolhido. Sem dados no período.'
   const total =
     resumoRecolhido ?? `Recolhido.${base ? ` ${fmtInteiro(base.n)} ${base.unidade}.` : ''}`
   return atualizando ? `${total} ${TEXTO_ATUALIZANDO}` : total
@@ -199,7 +202,13 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
   const recolhido = recolhivel && recolher.recolhido
   // B-2: o Tentar de novo some ao recarregar; o foco vai antes ao Recolher/Expandir do mesmo cartão.
   const botaoRecolher = useRef<HTMLButtonElement>(null)
-  const resumo = resumoDoRecolhido(estado, atualizando, p.resumoRecolhido, p.base)
+  const resumo = resumoDoRecolhido(
+    estado,
+    atualizando,
+    p.resumoRecolhido,
+    p.base,
+    p.resumoRecolhidoVazio,
+  )
 
   useEffect(() => {
     reportarAtualizando(id, atualizando)

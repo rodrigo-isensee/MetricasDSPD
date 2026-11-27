@@ -5,7 +5,13 @@ import { TIPOS_CARD } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
-import { fmtDataCurta, fmtInteiro, semanasDoIntervalo, textoJanela } from '@/lib/formatar'
+import {
+  fmtDataCurta,
+  fmtInteiro,
+  fmtIntervalo,
+  semanasDoIntervalo,
+  textoJanela,
+} from '@/lib/formatar'
 import { aplicaveisDe } from '@/features/painel/propsCartao'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -26,8 +32,8 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
     ? ({ unidade: 'semanas', quantidade: semanasDoIntervalo(d.janelaFaixa) } as const)
     : undefined
   const leitura =
-    faixa?.status === 'ok' && janela
-      ? `Nas últimas ${textoJanela(janela)} a vazão ficou entre ${fmtInteiro(faixa.valor.min)} e ${fmtInteiro(faixa.valor.max)} itens por semana; a mediana é ${fmtInteiro(faixa.valor.mediana)}.`
+    faixa?.status === 'ok' && janela && d
+      ? `Na janela de ${textoJanela(janela)} (${fmtIntervalo(d.janelaFaixa.inicio, d.janelaFaixa.fim)}), a vazão ficou entre ${fmtInteiro(faixa.valor.min)} e ${fmtInteiro(faixa.valor.max)} itens por semana; a mediana é ${fmtInteiro(faixa.valor.mediana)}.`
       : faixa
         ? `Faixa e mediana indisponíveis: ${fmtInteiro(faixa.n)} de 20 itens mínimos.`
         : undefined
