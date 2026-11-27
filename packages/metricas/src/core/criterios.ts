@@ -723,6 +723,33 @@ export const VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA: VersaoCriterio = {
   afeta: ['E6'],
 }
 
+/**
+ * K-731 (pedido 113, decisão do dono P-K668-FL3 = 1a, 2026-11-26): a mesma regra do Apontamento (K-668) vale nos painéis do fluxo. A data é a da implantação (a
+ * reprojeção é que muda os números), nunca a da decisão. Na data da mudança todos os projetos já eram do tipo Projeto (Q-3b: 52 da amostra do E1; Q-3c: 461 cards),
+ * então nenhum número mudou; a regra vale daqui para a frente.
+ */
+export const VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE: VersaoCriterio = {
+  id: 'criterio-2026-11-27-projeto-tipo-projeto-quadro-gerente',
+  data: '2026-11-27',
+  descricao:
+    'Projeto passou a ser só o card do tipo Projeto que está no quadro do Gerente; card de outro tipo nesse quadro não conta como projeto, e o trabalho abaixo dele fica sem projeto. Na data da mudança todos os projetos já eram do tipo Projeto e nenhum número mudou',
+  afeta: [
+    'E1',
+    'E2',
+    'E3',
+    'E4',
+    'E5',
+    'E6',
+    'E7',
+    'E9',
+    'EI_FL3',
+    'T7',
+    'T9',
+    'T14',
+    'VISAO_GERAL',
+  ],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -775,6 +802,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
+  VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,
 ]
 
 /**

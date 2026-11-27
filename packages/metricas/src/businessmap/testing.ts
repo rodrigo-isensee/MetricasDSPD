@@ -29,7 +29,8 @@ const t = (iso: string) => instanteDeIso(iso, CALENDARIO_PADRAO)
 export interface EspecCard {
   id: string
   tipo?: TipoCard
-  gran?: Granularidade
+  /** `null` = card sem granularidade (como a base real grava o card fora de todo cálculo de nível, K-731); ausente = story. */
+  gran?: Granularidade | null
   equipe?: string
   sistema?: string
   criado: string
@@ -99,7 +100,7 @@ export function umCard(e: EspecCard): { card: DimCard; trs: FatoTransicao[] } {
     motivo_descarte: e.descarte ? 'Duplicado' : null,
     responsaveis: ['Pessoa 01'],
     tamanho_declarado: null,
-    granularidade: e.gran ?? 'story',
+    granularidade: (e.gran === undefined ? 'story' : e.gran) as Granularidade,
     equipe: e.equipe ?? 'Equipe A',
     quadro_id: QUADRO,
     coluna_atual: ultima?.coluna_destino ?? null,

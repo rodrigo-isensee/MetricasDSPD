@@ -32,7 +32,7 @@ const COLUNAS: LinhaColuna[] = [
 const wf = (workflow_id: string, nivel: string, extra: Record<string, unknown> = {}) => ({ ...V, quadro_id: 'Q', workflow_id, nivel, ...extra });
 const REF: Referencia = {
   colunas: agrupar(COLUNAS, (c) => `${c.quadro_id}|${c.coluna_id}`),
-  workflows: agrupar([wf('S', 'story'), wf('F', 'feature'), wf(WF_FORA, 'story'), wf('T2', 'story'), wf('N', 'nenhum'), wf('P', 'projeto')], (w) => `${w.quadro_id}|${w.workflow_id}`),
+  workflows: agrupar([wf('S', 'story'), wf('F', 'feature'), wf(WF_FORA, 'story'), wf('T2', 'story'), wf('N', 'nenhum'), wf('P', 'projeto', { quadro_id: '35' })], (w) => `${w.quadro_id}|${w.workflow_id}`),
   timesDoWorkflow: agrupar([
     { ...V, workflow_id: 'S', time_id: 1, situacao: 'time' }, { ...V, workflow_id: 'F', time_id: 1, situacao: 'time' },
     { ...V, workflow_id: WF_FORA, time_id: null, situacao: 'fora' }, { ...V, workflow_id: 'N', time_id: 1, situacao: 'time' },
@@ -47,8 +47,10 @@ const REF: Referencia = {
   tipos: agrupar([
     { ...V, tipo_id: '10', nome: 'Bug', eh_item: true, categoria: 'bug_interno' }, { ...V, tipo_id: '11', nome: 'História', eh_item: true, categoria: 'produto' },
     { ...V, tipo_id: '12', nome: 'Sprint', eh_item: false, categoria: null }, { ...V, tipo_id: '13', nome: 'Sem categoria', eh_item: true, categoria: null },
+    { ...V, tipo_id: '14', nome: 'Projeto', eh_item: true, categoria: 'produto' }, { ...V, tipo_id: '15', nome: 'Épico', eh_item: true, categoria: 'produto' },
   ], (t) => t.tipo_id),
   camposLista: new Map(),
+  tipoProjeto: '14', // K-731: id do tipo Projeto (lido de ref_tipo_card pelo nome)
   tiposNomeReal: true, // estado ligado da chave BM_TIPOS_NOME_REAL; o desligado está em projetor-tipos-nome-real.test.ts
 };
 
@@ -178,7 +180,7 @@ describe('projetarCard: marcos, transições e eventos (H-9, H-10, H-11, H-23, b
 describe('projetarCard: granularidade, equipe, tipo e pai (H-1, H-2, H-7, H-17, U-2)', () => {
   it('H-1: o nível sai do workflow do evento (feature = frente; projeto) e H-17: a categoria sai do tipo (produto = o nome real do tipo, pedido 113)', () => {
     expect(proj(card({ type_id: 11, workflow_id: 'F' }), [tr('11', '2026-03-04T10:00:00Z', { workflow: 'F' })]).dim).toMatchObject({ granularidade: 'frente', tipo: 'História', equipe: TIME_A });
-    const projeto = proj(card({ workflow_id: 'P' }), [], {}, { ...REF, timesDoWorkflow: agrupar([{ ...V, workflow_id: 'P', time_id: 1, situacao: 'time' }], (t) => t.workflow_id) });
+    const projeto = proj(card({ workflow_id: 'P', type_id: 14, board_id: '35' }), [], {}, { ...REF, timesDoWorkflow: agrupar([{ ...V, workflow_id: 'P', time_id: 1, situacao: 'time' }], (t) => t.workflow_id) });
     expect(projeto.dim.granularidade).toBe('projeto');
   });
 
@@ -186,11 +188,37 @@ describe('projetarCard: granularidade, equipe, tipo e pai (H-1, H-2, H-7, H-17, 
     const sem = { ...REF, timesDoWorkflow: new Map() };
     const frente = proj(card({ type_id: 11, workflow_id: 'F' }), [tr('11', '2026-03-04T10:00:00Z', { workflow: 'F' })], {}, sem);
     expect(frente.dim).toMatchObject({ granularidade: 'frente', equipe: null, tipo: 'História' });
-    expect(proj(card({ workflow_id: 'P' }), [], {}, sem).dim).toMatchObject({ granularidade: 'projeto', equipe: null });
+    expect(proj(card({ workflow_id: 'P', type_id: 14, board_id: '35' }), [], {}, sem).dim).toMatchObject({ granularidade: 'projeto', equipe: null });
     expect(proj(card(), [tr('3', '2026-03-04T10:00:00Z', { workflow: 'S' })], {}, sem).dim).toMatchObject({ granularidade: null, equipe: null });
     // workflow fora (H-7) de nível feature continua fora
     const foraFrente = { ...REF, workflows: agrupar([wf(WF_FORA, 'feature')], (w) => `${w.quadro_id}|${w.workflow_id}`) };
     expect(proj(card(), [tr('21', '2026-03-04T10:00:00Z', { workflow: WF_FORA })], {}, foraFrente).dim).toMatchObject({ granularidade: null, equipe: null });
+  });
+
+  it('K-731 (P-K668-FL3 = 1a): projeto é só o card do tipo Projeto no quadro do Gerente; outro tipo no 35, Projeto fora do 35 e referência sem o tipo ficam sem granularidade, com a nota', () => {
+    const doProjeto = (extra: Record<string, unknown>, ref: Referencia = REF) => projetarCard(entrada(card({ workflow_id: 'P', type_id: 14, board_id: '35', ...extra })), ref)!;
+    // Projeto no 35: é projeto (type_id numérico do card contra tipo_id em texto da referência), sem nota
+    const ok = doProjeto({});
+    expect(ok.dim.granularidade).toBe('projeto');
+    expect(ok.notas).not.toContain('projeto_outro_tipo');
+    expect(doProjeto({ type_id: '14' }).dim.granularidade).toBe('projeto');
+    // Épico no 35: fica sem granularidade e conta a nota
+    const epico = doProjeto({ type_id: 15 });
+    expect(epico.dim).toMatchObject({ granularidade: null, equipe: null });
+    expect(epico.notas).toContain('projeto_outro_tipo');
+    // Projeto fora do 35 (o workflow de nível projeto do quadro do evento não existe fora do 35; o predicado vale pelo quadro atual do card)
+    const foraDo35 = projetarCard(entrada(card({ workflow_id: 'P', type_id: 14, board_id: 'Q' }), [tr('3', '2026-03-04T10:00:00Z', { quadro: '35', workflow: 'P' })]), REF)!;
+    expect(foraDo35.dim.granularidade).toBeNull();
+    expect(foraDo35.notas).toContain('projeto_outro_tipo');
+    // referência sem o tipo Projeto: ninguém é projeto, mesmo no 35 e com o id que seria o do tipo
+    const semTipo = doProjeto({}, { ...REF, tipoProjeto: null });
+    expect(semTipo.dim.granularidade).toBeNull();
+    expect(semTipo.notas).toContain('tipo_projeto_ausente');
+    expect(semTipo.notas).not.toContain('projeto_outro_tipo');
+    // a regra só mexe no nível projeto: frente e story seguem como antes e não ganham a nota
+    const frente = proj(card({ type_id: 11, workflow_id: 'F' }), [tr('11', '2026-03-04T10:00:00Z', { workflow: 'F' })], {}, { ...REF, tipoProjeto: null });
+    expect(frente.dim.granularidade).toBe('frente');
+    expect(frente.notas).not.toContain('tipo_projeto_ausente');
   });
 
   it('A6 do review (U-2): a categoria do tipo vem da referência do dia do evento medido, não do dia da criação', () => {

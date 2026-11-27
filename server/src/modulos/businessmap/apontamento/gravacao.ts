@@ -1,6 +1,6 @@
 import type { Esquemas } from '../../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../../plataforma/db/pool.js';
-import { NOME_TIPO_PROJETO, QUADRO_PROJETOS } from '../referencia.js';
+import { lerTipoProjetoVigente, QUADRO_PROJETOS } from '../referencia.js';
 import { calcularRaizes, type NoCard } from './hierarquia.js';
 import { COLUNAS_REGISTRO, DEFINICAO_REGISTRO, type LinhaClassificada } from './registro.js';
 
@@ -184,8 +184,7 @@ export async function atualizarHierarquia(
 ): Promise<number> {
   // K-668 (pedido 113, decisão do dono de 2026-11-26): é projeto só o card do tipo Projeto (id lido de `ref_tipo_card` pelo nome) que está hoje no
   // quadro do Gerente. O id nunca é escrito no código. Sem esse tipo na referência, ninguém é projeto (nunca volta ao predicado antigo).
-  const tipo = await db.query<{ tipo_id: string }>(`SELECT tipo_id FROM ${S.bm}.ref_tipo_card WHERE vigente_ate IS NULL AND nome = $1`, [NOME_TIPO_PROJETO]);
-  const tipoProjeto = tipo.rows.length === 1 ? tipo.rows[0]!.tipo_id : null;
+  const tipoProjeto = await lerTipoProjetoVigente(db, S);
   const cards = await db.query<{ card_id: string; card_pai: string | null; granularidade: string | null; quadro_id: string | null; type_id: string | null }>(
     `SELECT c.card_id, c.card_pai, c.granularidade, c.quadro_id, s.type_id FROM ${S.bm}.dim_card c
        ${sqlUltimaVersaoDoCard(S)}

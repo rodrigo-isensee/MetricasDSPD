@@ -21,7 +21,7 @@ const W1 = '91001'; const WF = '91002'; const WX = '91003'; const W2 = '91004'; 
 // nomes de time das constantes da migração 0019 (não inventados)
 const [TIME_A, TIME_B, TIME_C] = TIMES_PROPRIOS.map((t) => t[2]) as [string, string, string];
 const COL = { B: 91011, C: 91012, F: 91013, P: 91014, E: 91015, D: 91016, A: 91017, FF: 91021, FX: 91031, F2: 91041, FP: 91051 };
-const TIPO = { bug: 91101, produto: 91102, sprint: 91103 };
+const TIPO = { bug: 91101, produto: 91102, sprint: 91103, projeto: 91104, epico: 91105 };
 const T0 = Date.parse('2026-09-01T12:00:00Z');
 const t = (dias: number, hora = 10): string => new Date(T0 + dias * 86_400_000 + (hora - 12) * 3_600_000).toISOString().replace('T', ' ').slice(0, 19);
 
@@ -59,7 +59,9 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
       tw(W2, '9002', '2020-01-01', '2026-06-01'), tw(W2, '9003', '2026-06-01', null),
     ]) await dono.query(sql);
     for (const [w, nivel, tipo] of [[W1, 'story', 0], [WF, 'feature', 1], [WX, 'story', 0], [W2, 'story', 0], [WP, 'projeto', 0]] as const) {
-      await dono.query(`INSERT INTO ${E.bm}.ref_workflow (quadro_id, workflow_id, vigente_de, nome, tipo_api, nivel) VALUES ('${Q}', '${w}', '2020-01-01', 'WF ${w}', ${tipo}, '${nivel}')`);
+      // K-731: o workflow de nível projeto é do quadro do Gerente (35), onde o predicado do projeto vale
+      const quadroDoWorkflow = w === WP ? '35' : Q;
+      await dono.query(`INSERT INTO ${E.bm}.ref_workflow (quadro_id, workflow_id, vigente_de, nome, tipo_api, nivel) VALUES ('${quadroDoWorkflow}', '${w}', '2020-01-01', 'WF ${w}', ${tipo}, '${nivel}')`);
     }
     const coluna = async (id: number, wf: string, section: number, papel: string | null, tipo: string | null, ordem: number, descarte = false): Promise<void> => {
       await dono.query(
@@ -70,8 +72,12 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     await coluna(COL.F, W1, 3, 'trabalho', 'execucao', 3); await coluna(COL.P, W1, 3, 'trabalho', 'fila', 4);
     await coluna(COL.E, W1, 4, 'entrega', 'execucao', 5); await coluna(COL.D, W1, 4, null, null, 6, true);
     await coluna(COL.A, W1, 5, 'entrega', 'fila', 7); await coluna(COL.FF, WF, 3, 'trabalho', 'execucao', 1);
-    await coluna(COL.FX, WX, 3, 'trabalho', 'execucao', 1); await coluna(COL.FP, WP, 3, 'trabalho', 'execucao', 1); await coluna(COL.F2, W2, 3, 'trabalho', 'execucao', 1);
-    for (const [id, nome, item, cat] of [[TIPO.bug, 'Bug', true, 'bug_interno'], [TIPO.produto, 'Story', true, 'produto'], [TIPO.sprint, 'Sprint', false, null]] as const) {
+    await coluna(COL.FX, WX, 3, 'trabalho', 'execucao', 1); await coluna(COL.F2, W2, 3, 'trabalho', 'execucao', 1);
+    // K-731: a coluna do workflow de projeto é do quadro 35 (a coluna de teste grava no quadro Q, então esta vai direto)
+    await dono.query(
+      `INSERT INTO ${E.bm}.ref_coluna (quadro_id, coluna_id, vigente_de, nome, tipo_coluna, papel, ordem, workflow_id, section, flow_type, eh_folha, eh_descarte)
+       VALUES ('35', $1, '2020-01-01', 'Coluna projeto', 'execucao', 'trabalho', 1, $2, 3, 1, true, false)`, [String(COL.FP), WP]);
+    for (const [id, nome, item, cat] of [[TIPO.bug, 'Bug', true, 'bug_interno'], [TIPO.produto, 'Story', true, 'produto'], [TIPO.sprint, 'Sprint', false, null], [TIPO.projeto, 'Projeto', true, 'produto'], [TIPO.epico, 'Épico', true, 'produto']] as const) {
       await dono.query(`INSERT INTO ${E.bm}.ref_tipo_card (tipo_id, vigente_de, nome, eh_item, categoria) VALUES ($1, '2020-01-01', $2, $3, $4)`, [String(id), nome, item, cat]);
     }
     coletaDeTeste = Number((await dono.query<{ coleta_id: string }>(
@@ -219,9 +225,21 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
   });
 
   it('A1 do review (H-1): projeto e frente sem time na referência recebem a granularidade, com equipe nula', async () => {
-    const projeto = await staging(novo({ workflow_id: Number(WP), column_id: COL.FP }), [transicao(COL.FP, t(2), null, WP)]);
+    const projeto = await staging(novo({ type_id: TIPO.projeto, board_id: 35, workflow_id: Number(WP), column_id: COL.FP }), [{ ...transicao(COL.FP, t(2), null, WP), board_id: 35 }]);
     await projetar();
     expect(await dim(projeto)).toMatchObject({ granularidade: 'projeto', equipe: null });
+  });
+
+  it('K-731 (P-K668-FL3 = 1a): só o card do tipo Projeto no quadro do Gerente é projeto; reprojetar acrescenta versão em dim_card_versao sem apagar a anterior e a segunda execução não gera outra', async () => {
+    const epico = await staging(novo({ type_id: TIPO.epico, board_id: 35, workflow_id: Number(WP), column_id: COL.FP }), [{ ...transicao(COL.FP, t(2), null, WP), board_id: 35 }]);
+    const projeto = await staging(novo({ type_id: TIPO.projeto, board_id: 35, workflow_id: Number(WP), column_id: COL.FP }), [{ ...transicao(COL.FP, t(2), null, WP), board_id: 35 }]);
+    await projetar();
+    expect(await dim(epico)).toMatchObject({ granularidade: null });
+    expect(await dim(projeto)).toMatchObject({ granularidade: 'projeto' });
+    const versoes = (id: string): Promise<number> => n('dim_card_versao', 'card_id = $1', [id]);
+    const antes = await versoes(epico);
+    await projetar();
+    expect(await versoes(epico)).toBe(antes);
   });
 
   it('U-1 e U-2: o time da tabela vigente no dia do evento (workflow que mudou de time em 2026-06-01)', async () => {

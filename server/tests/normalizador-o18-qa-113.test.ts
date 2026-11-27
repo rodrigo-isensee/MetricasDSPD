@@ -47,6 +47,7 @@ const REF: Referencia = {
     { ...V, tipo_id: '12', nome: 'Sprint', eh_item: false, categoria: null }, { ...V, tipo_id: '13', nome: 'Sem categoria', eh_item: true, categoria: null },
   ], (t) => t.tipo_id),
   camposLista: new Map(),
+  tipoProjeto: null,
 };
 
 const proj = (c: Record<string, unknown>, extra: Partial<EntradaCard> = {}) => projetarCard({

@@ -15,6 +15,7 @@ import {
   VERSAO_CRITERIO_T7_DADO_REAL,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA,
+  VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
   marcacoesNoPeriodo,
   VERSOES_DA_BIBLIOTECA,
@@ -154,5 +155,33 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     const periodo = { inicio: '2026-11-20T00:00:00.000Z', fim: '2026-12-03T00:00:00.000Z' }
     expect(marcacoesNoPeriodo('S12', periodo, []).map((m) => m.id)).toContain(v.id)
     expect(marcacoesNoPeriodo('S8', periodo, []).map((m) => m.id)).not.toContain(v.id)
+  })
+
+  it('K-731: projeto = tipo Projeto no quadro do Gerente, datada na implantação (2026-11-27), afetando as métricas que agrupam por projeto e marcando só elas', () => {
+    const v = VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE
+    expect(v.id).toBe('criterio-2026-11-27-projeto-tipo-projeto-quadro-gerente')
+    expect(v.data).toBe('2026-11-27')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect([...v.afeta]).toEqual([
+      'E1',
+      'E2',
+      'E3',
+      'E4',
+      'E5',
+      'E6',
+      'E7',
+      'E9',
+      'EI_FL3',
+      'T7',
+      'T9',
+      'T14',
+      'VISAO_GERAL',
+    ])
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+    const periodo = { inicio: '2026-11-20T00:00:00.000Z', fim: '2026-12-03T00:00:00.000Z' }
+    for (const m of ['E1', 'E9', 'T7', 'T9', 'T14', 'EI_FL3'] as const)
+      expect(marcacoesNoPeriodo(m, periodo, []).map((x) => x.id)).toContain(v.id)
+    expect(marcacoesNoPeriodo('T3', periodo, []).map((x) => x.id)).not.toContain(v.id)
+    expect(marcacoesNoPeriodo('O1', periodo, []).map((x) => x.id)).not.toContain(v.id)
   })
 })
