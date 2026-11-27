@@ -1202,3 +1202,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 11:37: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-68.md 3272ba68b7e927db704ab738727a335b58960055bb97dae893573c44dfa1f7d1
 - 2026-11-27 11:39: K583 mesclado no front (!189). K756 e TABELAS-114 recusados por conflito; voltas E6.328 e E6.329. K-794 aprovado (review b90e8a17, QA 0135e9dd) e enviado ao portão do front. K-705 L2 revalidado aprovado (19092439c), ao grupo 0.9.2. K-757 L1: QA (ff5557899) e segurança (73e854d5f) aprovados; aguarda o review E1.587.
 - 2026-11-27 11:39: E6.326 QA do K-791 revalidado aprovado (118bac2a2); aguarda a segurança E6.327.
+- 2026-11-27 11:40: E6.323 PACOTES-092 pronta (af70d32cc); enviada em 1º do grupo 0.9.2 com K-711, K-713 e K-705 L2.
+- 2026-11-27 11:41: Portão rápido no front: K748 (!190) e K774 (!191).
+- 2026-11-27 11:41: E6.328 K-756 juntou a develop do front (a80d029e; fica o texto aprovado do K-756 em notas.ts); reenviado ao portão.
+- 2026-11-27 12:03: E6.329 TABELAS-114 juntou a develop (38139944); contra a develop só resta docs/qa/114-l1.md (o código já entrou pela L4B). E6.325 QA do K-623b L1 aprovado (e011ca33e); A1 recomendado (fase contra etapa no o15.ts) vira cartão; aguarda o review E6.324.
