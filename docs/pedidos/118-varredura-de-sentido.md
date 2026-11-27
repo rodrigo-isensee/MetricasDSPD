@@ -494,6 +494,10 @@
 - E6.419 (node-backend): volta única do PN-6, tira o K-762 (absorvido pela develop) e fica só o K-763.
 - E6.420 (tech-lead): revalida o review de FD e P12-5 depois da volta E6.413.
 - E6.421 (qa-engineer): revalida o QA de FD e P12-5 depois da volta E6.413.
+- E6.422 (tech-lead): revalida o review do PN-6 só com o K-763.
+- E6.423 (qa-engineer): revalida o QA do PN-6 só com o K-763.
+- E6.424 (agile-coach): quadro das 14h20 depois da 0.10.0 na homolog.
+- E6.425 (tech-lead): revalida o review do W1-F2 depois das voltas de teste.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1474,3 +1478,12 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:15: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-143.md a5820fe3cdbc24e58eda263dbf7201115e475416274866f3fa534284fe531248
 - 2026-11-27 14:15: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-127.md ba63a073126b2e675cacfeeff19fe68649429e516c3bfad8d63a6b626f7de597
 - 2026-11-27 14:15: E6.413 volta de FD (1a55621b) e P12-5 (46b14580), outro repositório, com a develop do front; revalidação E6.420 e E6.421.
+- 2026-11-27 14:15: E6.411 QA da cadeia da tela do K-600 aprovado (49be8325, outro repositório; mutantes do idDoTipo e da união mortos). A1 recomendado: juntar a develop do front atual (merge limpo); o portão junta. Aguarda o review E6.410.
+- 2026-11-27 14:16: 14:15 homolog do back publicada com o grupo 0.10.0 (deploy 9710, a08ffc46; pacotes 0.10.0 no registro; /health/live 200): PACOTES-0100, K-731 código, K-603, guarda do projetor. Próximo: grupo 0.11.0 entra sozinho na fila do assistente.
+- 2026-11-27 14:16: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-144.md 044f21f29a0e8bb679577e58f621e40d67069b21364e37253450ff1e3f28d4e8
+- 2026-11-27 14:16: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-128.md 605b63ce7cb00b79d5f1d09ec0e26119a7cef4a4ddee31c0772dd3dfcadc5875
+- 2026-11-27 14:16: E6.419 PN-6 só com o K-763 (4c0ee403f; server/src igual à develop), sai do grupo de versão; revalidação E6.422 e E6.423.
+- 2026-11-27 14:17: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-21.md d49f37b4ce1eef0360d140c33174309c93f8951a65cd4e6493d0d76656b8f43e
+- 2026-11-27 14:17: E6.410 review da cadeia da tela do K-600 reprovado (72dee377, outro repositório): o contrato 0.9.2 não tem o modo; o schema com modo só existe no K-600 back, que vai no grupo 0.12.0. Erro do brief do Jarvis (premissa não conferida no pacote). A cadeia (L5b1 a L5b3b com código aprovado) espera a 0.12.0 publicada e volta só para trocar o pacote; não é volta de código.
+- 2026-11-27 14:18: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-145.md 469b9af8e5ee59e0bbe9882d97536d528e7f40cace2fc99a90d508167a6de2f0
+- 2026-11-27 14:18: 14:16 homolog do front publicada (deploy 9711, 0dd20963) com o K-568. E6.412 QA do W1-F2 aprovado (963a8f8f, outro repositório, develop do front juntada); revalidação curta do review E6.425. E6.418 segurança do K-623b L2b aprovada (958be440c); aguarda review E6.416 e QA E6.417.
