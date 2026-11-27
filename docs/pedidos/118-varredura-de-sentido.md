@@ -442,6 +442,9 @@
 - E6.367 (software-architect): K-623b, mapa completo das colunas com a lista k623b-c inteira.
 - E6.368 (agile-coach): quadro e placar da subida do back de 13:03 (grupo 0.9.2).
 - E6.369 (react-frontend): volta do W1-F2 (teste do K-761 espera a normalização).
+- E6.370 (tech-lead): review do K-731 (C1 e C2) e envio da branch.
+- E6.371 (qa-engineer): QA do K-731.
+- E6.372 (node-backend): guarda estrutural do projetor quebrada desde o K-791 (import de plataforma/produto-agregado).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1335,3 +1338,9 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:05: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-19.md db304ad4bab154c5e77770c1a2ed3ab9a34562001ea9603973f5cfd0efb47751
 - 2026-11-27 13:05: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-72.md 67bf4885ca0ed34d4ad4f2aab4de26eb657062d31052e03ca544a8dbae0672b0
 - 2026-11-27 13:05: Back publicado 13:03 (deploy 9701) com o grupo 0.9.2 inteiro e os docs (K-610, K-585, K-731). W1-F1 mesclado no front (!201). E6.361 review do W1-F2 aprovado (820c2005); volta E6.369 pelo A1 do QA. E6.366 abre a 0.10.0 para o K-603; E6.367 completa o mapa do K-623b com a lista inteira. Quadro: ~64 na homolog às 13:05 (antes da subida de 13:03 ser contada; E6.368 conta).
+- 2026-11-27 13:06: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-127.md 8968bbe4de75909a6f0535e9469a996bdd21d649436905ca7e600a7b1756d735
+- 2026-11-27 13:06: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-113.md 6dacddfc914d15b7efca02d4173bc8f9679b3b0015bc94f254dfed1334a50005
+- 2026-11-27 13:06: brief selado docs/briefs/118-varredura-de-sentido-node-backend-78.md ddf3e1ca6a5dafdc014ea7de45cc28bcc163a0411c4bd4cdcaa85576bd98ad4b
+- 2026-11-27 13:06: K-731 C1 e C2 feitos (6e46fcf5e, push caiu por rede); review E6.370 e QA E6.371; entra no grupo 0.10.0. Achado: projetor-businessmap.test.ts vermelho na develop desde o K-791 (guarda proíbe o import de plataforma/produto-agregado); conserto E6.372.
+- 2026-11-27 13:06: Front publicado ~13:05 (homolog 902e97d1) com W1-F1 (K-792, K-698, K-715).
+- 2026-11-27 13:08: E6.368 quadro da subida de 13:03: K-713, K-695, K-752, K-789, K-791 e K-610 a Pronto; cerca de 70 na homolog (estimado). Parciais com nota: K-705, K-757, K-746, K-585, K-731, K-668.

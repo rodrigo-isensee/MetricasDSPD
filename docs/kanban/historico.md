@@ -1105,3 +1105,9 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T13:03:44-03:00 | K-621 | Entrada | Pronto | f0b1941fb (view vw_pessoas_por_time e limite do O1) ancestral de origin/homolog; E6.365 · custo total: lacuna |
 | 2026-11-27T13:03:44-03:00 | K-670 | Entrada | Pronto | f0b1941fb (limite do O1 por pessoa) ancestral de origin/homolog; E6.365 · custo total: lacuna |
 | 2026-11-27T13:03:45-03:00 | K-711 | Entrada | Pronto | 9f25e6033 (S12 recebe a extensao da reincidencia) ancestral de origin/homolog; E6.365 · custo total: lacuna |
+| 2026-11-27T13:06:14-03:00 | K-713 | Entrada | Pronto | 1a180c7ff (S11 so sobre P1, P2 e contorno) ancestral de origin/homolog 466401c3b; subida do back 13:03 (deploy 9701); E6.368 · custo total: lacuna |
+| 2026-11-27T13:06:15-03:00 | K-695 | Entrada | Pronto | 3339008e9 (T7 nao conta Sem projeto) ancestral de origin/homolog 466401c3b; subida do back 13:03 (deploy 9701); E6.368 · custo total: lacuna |
+| 2026-11-27T13:06:15-03:00 | K-752 | Entrada | Pronto | ab1d5e214 (teste do O1, W1-B1) ancestral de origin/homolog 466401c3b; subida do back 13:03; E6.368 · custo total: lacuna |
+| 2026-11-27T13:06:16-03:00 | K-789 | Code review | Pronto | f464ce92b (regularidade B2, 46c) ancestral de origin/homolog 466401c3b; revalidado aprovado E6.345; subida 13:03; E6.368 · custo total: lacuna |
+| 2026-11-27T13:06:16-03:00 | K-791 | Code review | Pronto | a2ff06962 (tipos com nome real, chave desligada) ancestral de origin/homolog 466401c3b; subida 13:03; E6.368 · custo total: lacuna |
+| 2026-11-27T13:07:21-03:00 | K-610 | Entrada | Pronto | 06ec28e78 (MR !305) ancestral de origin/homolog 466401c3b; A5 conferido na homolog: 105-implantacao-vm item 9 com data por marca, backoffLimit 0 em 118-k612-cronjob-coleta; docs/engineering/113-coleta-homolog-bm.md nao existe na homolog; recomendados A1 e A2 do review E6.355 viram cartao; E6.368 · custo total: lacuna |
