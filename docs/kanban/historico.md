@@ -1193,3 +1193,13 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T17:17:33-03:00 | K-792 | Entrada | Pronto | conciliação com a homolog do front (ordem do dono 15:35, item 1); E6.554 · custo total: lacuna |
 | 2026-11-27T17:17:33-03:00 | K-677 | Entrada | Pronto | conciliação com a homolog do front (ordem do dono 15:35, item 1); E6.554 · custo total: lacuna |
 | 2026-11-27T17:17:34-03:00 | K-715 | Em andamento | Pronto | conciliação com a homolog do front (ordem do dono 15:35, item 1); E6.554 · custo total: lacuna |
+| 2026-11-27T17:39:03-03:00 | K-816 | — | Entrada | decisão do dono 27/11 17:26 (K-804 = a); E6.584 |
+| 2026-11-27T17:39:38-03:00 | K-817 | — | Entrada | achado recomendado ou pedido do dono de 27/11; E6.584 |
+| 2026-11-27T17:39:38-03:00 | K-818 | — | Entrada | achado recomendado ou pedido do dono de 27/11; E6.584 |
+| 2026-11-27T17:39:39-03:00 | K-819 | — | Entrada | achado recomendado ou pedido do dono de 27/11; E6.584 |
+| 2026-11-27T17:39:39-03:00 | K-820 | — | Entrada | achado recomendado ou pedido do dono de 27/11; E6.584 |
+| 2026-11-27T17:39:40-03:00 | K-821 | — | Entrada | achado recomendado ou pedido do dono de 27/11; E6.584 |
+| 2026-11-27T17:39:41-03:00 | K-822 | — | Entrada | achado recomendado ou pedido do dono de 27/11; E6.584 |
+| 2026-11-27T17:39:41-03:00 | K-823 | — | Entrada | achado recomendado ou pedido do dono de 27/11; E6.584 |
+| 2026-11-27T17:58:35-03:00 | K-770 | Entrada | Pronto | arquivado: duplicado do K-756, lista conferida (dono 17:26) · custo total: lacuna · atributos: pedido=118 |
+| 2026-11-27T17:58:35-03:00 | K-771 | Entrada | Pronto | entregue: 237f00185 na develop do front · custo total: lacuna · atributos: pedido=118 |

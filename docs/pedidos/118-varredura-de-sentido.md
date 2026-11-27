@@ -657,6 +657,12 @@
 - E6.599 (qa-engineer): QA do W4-2.
 - E6.600 (tech-lead): code review do PINO.
 - E6.601 (qa-engineer): QA do PINO.
+- E6.602 (tech-lead): revalidação do review do grupo 0.13.0 depois da troca da chave do S2.
+- E6.603 (tech-lead): revalidação do review do W3-8 depois da volta.
+- E6.604 (security-engineer): revalidação do parecer de segurança do W3-8 depois da volta.
+- E6.605 (qa-engineer): revalidação do QA do W3-8 depois da volta.
+- E6.606 (tech-lead): revalidação do review do W3-11 depois da volta.
+- E6.607 (qa-engineer): revalidação do QA do W3-11 depois da volta.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1968,3 +1974,10 @@ DECISÃO DO DONO (2026-11-27 17:27): "So confirma a lista antes pra garantir que
 - 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-193.md ccc577c0d57cf637f734a7c9472ae0ecf1df620082c1597f227aca89be87045c
 - 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-166.md 208021c9973412d55f820363ef1849bd215535e604eb789c4d5a5e9c58c0c057
 - 2026-11-27 17:37: 17:42 K-600 A1 aprovado (QA 3e40c7589) e na fila do front. Entregues: W4-1 (K-807 d383d5fa4, K-809 c293a229d), W4-2 (K-746 cb45718a9; K-799 sem commit, o A1 do L2b é pergunta de regra ao dono), W4-6 (K-808 2e9c72498, K-815 1fff4245d; K-771 já estava feito), W4-7 (K-805 151ab5176; K-716 e K-803 já resolvidos), pino do contrato (e9747b17f). Portões disparados; o QA do pino (E6.601) espera vaga no teto de 16 agentes.
+- 2026-11-27 17:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-194.md 800c0691da73ef20d077cc0cebe19c1e4aaf480b3e246ca14be8e56dc957c598
+- 2026-11-27 17:40: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-195.md f4a48139fc1c38cf1e4be68021ee5bdefb97fc240796218f2f083651cb902b0f
+- 2026-11-27 17:40: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-24.md d27549db06a0a58395b64b0f49ca5366199d33b021ed503d10b84234cb987499
+- 2026-11-27 17:40: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-167.md 289132e955cc1da3d6cb77da8ce41536c5ad80163d1cc0c0fbf983b0df783513
+- 2026-11-27 17:42: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-196.md c06a56f772596a1a34e23ec4fb4f9f82dc831b49d55aa6a7a014f7f514994abc
+- 2026-11-27 17:42: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-168.md 2bae7aac1cd4c2a1ae28b6487ec8c628d63115c242980713bfe952613d5b50fd
+- 2026-11-27 17:58: 17:58 K-600 A1 mesclado e publicado no front (!231, deploy 9766). Lista de arquivamento conferida pelo assistente: K-770 arquivado (duplicado do K-756), K-771 para Pronto. Coach: 8 cartões novos K-816 a K-823. W4-7 aprovado (review 9aa428498, QA e34f16bbc) e na fila do front. W4-2 review aprovado (ffbab5a73). Pino review aprovado (d8151fa99). UX do W4-6 aprovada. Grupo 0.13.0: chave renomeada (b05165af4), revalidação E6.602. W3-8 e W3-11 em revalidação.
