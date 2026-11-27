@@ -14,6 +14,7 @@ import {
   preferenciasMetricasSchema,
 } from './cartoes'
 import { METRICA_IDS } from './comum'
+import { MARCACAO_PADRAO, lugarEfetivo } from './exibicao'
 
 describe('catálogo de cartões', () => {
   it('tem ids únicos por painel, em minúsculas, e métricas válidas', () => {
@@ -254,6 +255,43 @@ describe('idsDoC4 (fonte única do C4, ADR 0003)', () => {
     expect(idsDoC4('estrategico', 'aberta')).toEqual(
       expect.arrayContaining(['E6', 'E7', 'E8', 'E9']),
     )
+  })
+  it('marcação padrão: igual byte a byte aos ids de hoje, em todo painel e cadência (117 B2)', () => {
+    for (const painel of PAINEIS_COM_CARTOES)
+      for (const cadencia of ['diaria', 'semanal'] as const)
+        for (const condicao of ['fechada', 'aberta'] as const) {
+          const hoje = idsDoC4(painel, condicao, cadencia)
+          const padrao = idsDoC4(painel, condicao, cadencia, (id) =>
+            lugarEfetivo(painel, id, MARCACAO_PADRAO),
+          )
+          expect(JSON.stringify(padrao), `${painel} ${cadencia} ${condicao}`).toBe(
+            JSON.stringify(hoje),
+          )
+        }
+  })
+  it('pior caso: toda complementar em painel entra na fechada; núcleo movido sai; percepção fica fora (117 B2)', () => {
+    for (const painel of PAINEIS_COM_CARTOES) {
+      const lugar: Record<string, 'painel'> = {}
+      for (const c of CATALOGO_CARTOES)
+        if (c.painel === painel && c.grupo === 'complementar') lugar[c.id] = 'painel'
+      const marcacao = { ...MARCACAO_PADRAO, paineis: { [painel]: { lugar } } }
+      const pior = idsDoC4(painel, 'fechada', 'semanal', (id) => lugarEfetivo(painel, id, marcacao))
+      for (const c of CATALOGO_CARTOES.filter(
+        (x) => x.painel === painel && x.grupo === 'complementar',
+      ))
+        for (const m of c.metricas) expect(pior, `${painel} ${m}`).toContain(m)
+      for (const c of CATALOGO_CARTOES.filter(
+        (x) => x.painel === painel && x.grupo === 'percepcao',
+      ))
+        for (const m of c.metricas) expect(pior).not.toContain(m)
+    }
+    const nucleo = CATALOGO_CARTOES.find((c) => c.painel === 'tatico' && c.grupo === 'nucleo')!
+    const movido = {
+      ...MARCACAO_PADRAO,
+      paineis: { tatico: { lugar: { [nucleo.id]: 'complementares' as const } } },
+    }
+    const sem = idsDoC4('tatico', 'fechada', 'semanal', (id) => lugarEfetivo('tatico', id, movido))
+    for (const m of nucleo.metricas) expect(sem).not.toContain(m)
   })
   it('painel sem 011 (sustentação) devolve só o catálogo', () => {
     const a = idsDoC4('sustentacao', 'aberta')
