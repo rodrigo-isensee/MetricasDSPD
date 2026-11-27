@@ -161,6 +161,16 @@ describe('filtro por tipo (id de opcoes.tipos, type_id em dígitos)', () => {
     expect(screen.getByTestId('filtros-invalidos')).toHaveTextContent('Tipo')
     expect(screen.getByTestId('filtros-invalidos')).not.toHaveTextContent('melhoria')
   })
+
+  it('118 K-725: o slug do tipo não é entendido (só o id numérico); o aviso fica e o valor inválido sai da URL', async () => {
+    const { chamadas, roteador } = abrir(`${URL_ABA}?tipo=melhoria,5`)
+    await pronto()
+    await waitFor(() => expect(roteador.state.location.search).toBe('?tipo=5'))
+    expect(chamadas.some((c) => /[?&]tipo=5(&|$)/.test(c))).toBe(true)
+    expect(chamadas.every((c) => !c.includes('melhoria'))).toBe(true)
+    expect(screen.getByTestId('filtros-invalidos')).toHaveTextContent('Tipo')
+    expect(screen.getByTestId('filtros-invalidos')).not.toHaveTextContent('melhoria')
+  })
 })
 
 describe('Outra área', () => {

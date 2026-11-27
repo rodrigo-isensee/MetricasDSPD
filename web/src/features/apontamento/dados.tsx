@@ -12,6 +12,8 @@ export interface DadosAba {
   erro: Error | null
   atualizando: boolean
   tentarDeNovo: () => void
+  /** Identifica o recorte em uso (período e filtros); muda quando o recorte muda, e o estado de lista longa volta ao padrão (118, K-724). */
+  chaveRecorte: string
   ordem: Ordem
   nivelMatriz: NivelMatriz
   definirNivel: (n: NivelMatriz) => void

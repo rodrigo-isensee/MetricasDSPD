@@ -31,10 +31,13 @@ const nomes = (ls: readonly { id: string; rotulo: string }[]) =>
  */
 export function BarraFiltrosApontamento({
   opcoes,
+  periodo,
   uso,
   ativos,
 }: {
   opcoes: OpcoesApontamento
+  /** Janela em uso na resposta: os campos De e Até a mostram, e ela também limita o que se pode escolher (118, K-723). */
+  periodo: { de: string; ate: string }
   uso: UsoFiltrosApontamento
   ativos: readonly AtivoApontamento[]
 }) {
@@ -46,13 +49,16 @@ export function BarraFiltrosApontamento({
   const setores = opcoesDeSetor(opcoes)
   const pessoaRetirada = uso.invalidos.includes(CHAVE_PESSOA_RETIRADA)
   const outrosInvalidos = [...new Set(uso.invalidos.filter((i) => i !== CHAVE_PESSOA_RETIRADA))]
-  const de = c.de ?? ''
-  const ate = c.ate ?? ''
+  const de = c.de ?? periodo.de
+  const ate = c.ate ?? periodo.ate
+  // O padrão termina no último dia com dado, que pode passar do limite do histórico: o máximo nunca fica abaixo da janela em uso.
+  const minimo = periodo.de < opcoes.historico.inicio ? periodo.de : opcoes.historico.inicio
+  const maximo = periodo.ate > opcoes.historico.fim ? periodo.ate : opcoes.historico.fim
   // De e até andam juntos: preencher um completa o outro com o limite do histórico; limpar um limpa o período.
   const mudarDe = (v: string) =>
-    v ? uso.definirPeriodo(v, ate || opcoes.historico.fim) : uso.definirPeriodo(null, null)
+    v ? uso.definirPeriodo(v, ate || maximo) : uso.definirPeriodo(null, null)
   const mudarAte = (v: string) =>
-    v ? uso.definirPeriodo(de || opcoes.historico.inicio, v) : uso.definirPeriodo(null, null)
+    v ? uso.definirPeriodo(de || minimo, v) : uso.definirPeriodo(null, null)
   // A ordem por total não é filtro, mas quem chega por link precisa ver que a ordem não é a neutra (A-8).
   const chips: readonly AtivoApontamento[] =
     uso.ordem === 'total'
@@ -85,8 +91,8 @@ export function BarraFiltrosApontamento({
               id={idDe}
               type="date"
               value={de}
-              min={opcoes.historico.inicio}
-              max={opcoes.historico.fim}
+              min={minimo}
+              max={maximo}
               onChange={(e) => mudarDe(e.target.value)}
               className="alvo rounded-md border border-borda-controle bg-superficie px-2 py-1 text-sm text-texto"
             />
@@ -97,8 +103,8 @@ export function BarraFiltrosApontamento({
               id={idAte}
               type="date"
               value={ate}
-              min={opcoes.historico.inicio}
-              max={opcoes.historico.fim}
+              min={minimo}
+              max={maximo}
               onChange={(e) => mudarAte(e.target.value)}
               className="alvo rounded-md border border-borda-controle bg-superficie px-2 py-1 text-sm text-texto"
             />

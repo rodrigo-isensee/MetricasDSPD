@@ -26,7 +26,11 @@ export const FINALIDADE_LONGA_FECHO =
   'O comentário do apontamento não é guardado nem exibido. Os dados vêm só do BusinessMap.'
 
 export const AVISO_NOME_REAL =
-  'Esta tela mostra nomes reais de pessoas. Não compartilhe prints, links com filtro nem o conteúdo da tela fora de quem deve vê-lo.'
+  'Esta tela mostra nomes reais de pessoas. Não compartilhe prints nem o conteúdo da tela fora de quem deve vê-lo.'
+
+/** Fora da região `role="status"` do aviso (118, A3 da UX): frase própria, lida uma vez. */
+export const AVISO_COPIAR_LINK =
+  'O link de "Copiar link" leva só os filtros, sem nomes, e serve só para quem tem acesso a esta aba.'
 
 export const AVISO_NOME_REAL_DETALHE =
   'Nomes aparecem porque o ambiente está configurado para isso (máquina ou rede local sob controle do responsável). Os dados servem à finalidade descrita acima. Para pedir a retirada dos seus dados, fale com o responsável pelo painel.'
@@ -36,6 +40,11 @@ export const LINHA_NOMES_OCULTOS = "Pessoas aparecem como 'Pessoa 1', 'Pessoa 2'
 /** Provisório (decisão do dono de 2026-11-02, A-3 da revisão de UX): o texto é ajustável depois. */
 export const NOTA_OUTRA_AREA =
   'Outra área: pessoas que não foram responsáveis por card do DSPD nos últimos 12 meses, somadas, sem nome.'
+
+/** Recorte pequeno (P-S4-1, 118): com poucas pessoas, o cabeçalho lembra o que a tabela por pessoa mostra. Só texto. */
+export const LIMITE_RECORTE_PEQUENO = 3
+export const avisoRecortePequeno = (n: number) =>
+  `Este recorte tem ${n} ${n === 1 ? 'pessoa' : 'pessoas'}: o que se vê é o apontamento ${n === 1 ? 'dela' : 'delas'}, não esforço nem meta.`
 
 /** Decisão 2a do dono (2026-11-12): link antigo com o filtro Pessoa, que saiu; não repete o valor recebido. */
 export const AVISO_PESSOA_RETIRADA = 'O filtro Pessoa foi retirado; use Equipe.'
@@ -366,6 +375,12 @@ export const FRASE_TOPO = {
   projeto: 'O projeto que mais recebeu horas',
   tipo: 'O tipo que mais recebeu horas',
   subgrupo: 'O subgrupo que mais recebeu horas',
+} as const
+
+/** Quando a maior fatia é a linha sem classificação (Sem tipo, Sem comentário), a frase abre assim (118, K-721). */
+export const FRASE_MAIOR_FATIA = {
+  tipo: 'A maior fatia das horas por tipo',
+  subgrupo: 'A maior fatia das horas por subgrupo',
 } as const
 
 /** Linha de card sem tipo no BusinessMap: rótulo na exibição e frase do mesmo padrão da linha sem projeto. */

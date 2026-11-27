@@ -65,16 +65,38 @@ describe('113 K-605 L3: Horas por tipo, subgrupo e projeto mais claras', () => {
     expect(cartao).not.toHaveTextContent(/Sem tipo(?! no BusinessMap)/)
   })
 
-  it('a frase de cima ignora Sem tipo mesmo sendo o maior e diz "mais recebeu"', async () => {
+  it('K-721: a frase de cima nomeia Sem tipo quando é a maior fatia e cita a maior com nome', async () => {
     const cartao = await renderizar(com('porTipo', tipos()), 'AP-TIPO')
     expect(cartao).toHaveTextContent(
-      'O tipo que mais recebeu horas é Correção: 120 h (34% do total)',
+      'A maior fatia das horas por tipo é Sem tipo no BusinessMap: 500 h (40% do total); entre os classificados, o tipo que mais recebeu horas é Correção: 120 h (34% do total).',
     )
-    expect(cartao).not.toHaveTextContent('maior parte')
   })
 
-  it('só com Sem tipo, não há frase de cima, só a da linha', async () => {
+  it('K-721: com Sem tipo menor que o maior tipo, a frase é a de sempre', async () => {
+    const cartao = await renderizar(
+      com('porTipo', [linha('sem-tipo', 'Sem tipo', 50, 10), linha('5', 'Correção', 120, 34)]),
+      'AP-TIPO',
+    )
+    expect(cartao).toHaveTextContent(
+      'O tipo que mais recebeu horas é Correção: 120 h (34% do total).',
+    )
+    expect(cartao).not.toHaveTextContent('A maior fatia')
+  })
+
+  it('K-721: com empate entre Sem tipo e o maior tipo, a frase é a de sempre', async () => {
+    const cartao = await renderizar(
+      com('porTipo', [linha('sem-tipo', 'Sem tipo', 120, 40), linha('5', 'Correção', 120, 40)]),
+      'AP-TIPO',
+    )
+    expect(cartao).toHaveTextContent(
+      'O tipo que mais recebeu horas é Correção: 120 h (40% do total).',
+    )
+    expect(cartao).not.toHaveTextContent('A maior fatia')
+  })
+
+  it('só com Sem tipo, a frase de cima diz que ele é a maior fatia, e há a da linha', async () => {
     const cartao = await renderizar(com('porTipo', [linha('sem-tipo', 'Sem tipo', 5)]), 'AP-TIPO')
+    expect(cartao).toHaveTextContent(/A maior fatia das horas por tipo é Sem tipo no BusinessMap/)
     expect(cartao).not.toHaveTextContent('mais recebeu horas')
     expect(within(cartao).getByTestId('linha-sem-tipo')).toBeVisible()
   })
@@ -91,7 +113,7 @@ describe('113 K-605 L3: Horas por tipo, subgrupo e projeto mais claras', () => {
     )
   })
 
-  it('subgrupo: a frase de cima ignora Sem comentário', async () => {
+  it('K-721 subgrupo: a frase de cima nomeia Sem comentário quando é a maior fatia', async () => {
     const cartao = await renderizar(
       com('porSubgrupo', [
         linha('nao-classificado', 'Sem comentário', 900, 50),
@@ -100,7 +122,7 @@ describe('113 K-605 L3: Horas por tipo, subgrupo e projeto mais claras', () => {
       'AP-SUBGRUPO',
     )
     expect(cartao).toHaveTextContent(
-      'O subgrupo que mais recebeu horas é Testes: 70 h (20% do total)',
+      'A maior fatia das horas por subgrupo é Sem comentário: 900 h (50% do total); entre os classificados, o subgrupo que mais recebeu horas é Testes: 70 h (20% do total).',
     )
   })
 })

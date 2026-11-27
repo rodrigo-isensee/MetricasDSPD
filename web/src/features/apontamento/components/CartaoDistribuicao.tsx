@@ -8,6 +8,7 @@ import { separarSemProjeto } from '../dezMaiores'
 import { fmtApontamentos, fmtHoras } from '../formatar'
 import {
   CARTOES,
+  FRASE_MAIOR_FATIA,
   FRASE_TOPO,
   INCOMPLETO,
   MAIORES,
@@ -59,7 +60,14 @@ const rotuloLinha = (l: LinhaDistribuicao): string =>
 function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
   const cfg = CFG[bloco]
   const recebidas = r.distribuicao[cfg.chave]
+  const { chaveRecorte } = useDadosAba()
   const [verTodos, setVerTodos] = useState(false)
+  // Trocar o recorte (filtro ou Limpar filtros) devolve a lista longa ao padrão: o N mudou (118, K-724).
+  const [chaveVista, setChaveVista] = useState(chaveRecorte)
+  if (chaveVista !== chaveRecorte) {
+    setChaveVista(chaveRecorte)
+    setVerTodos(false)
+  }
   // AP-PROJETO: a linha sem projeto sai das dez vagas e das contagens e fica fixa no fim (097, K-341, decisão 3a).
   // AP-TIPO: a linha sem tipo no BusinessMap tem o mesmo tratamento (113, K-605 L3).
   const { projetos, semProjeto } =
@@ -213,21 +221,34 @@ export function CartaoDistribuicao({ bloco }: { bloco: Bloco }) {
   const r = d.resposta
   const cfg = CFG[bloco]
   const linhas = r?.distribuicao[cfg.chave] ?? []
-  // A frase de leitura nunca escolhe a linha sem projeto (097, decisão 1a, A1 do review da E4.72), nem Sem tipo
-  // nem Sem comentário (113, K-605 L3, A5).
-  const topo = linhas
-    .filter((l) => l.id !== ID_SEM_PROJETO && l.id !== ID_SEM_TIPO && l.id !== ID_SEM_COMENTARIO)
-    .reduce<LinhaDistribuicao | undefined>(
+  // A frase de leitura nunca escolhe a linha sem projeto (097, decisão 1a, A1 do review da E4.72). Em tipo e subgrupo,
+  // quando "Sem tipo" ou "Sem comentário" é a maior fatia, a frase a nomeia e depois cita a maior com nome (118, K-721).
+  const maisHoras = (ls: LinhaDistribuicao[]) =>
+    ls.reduce<LinhaDistribuicao | undefined>(
       (m, l) => (m === undefined || l.segundos > m.segundos ? l : m),
       undefined,
     )
-  const leitura = topo
-    ? `${FRASE_TOPO[bloco]} é ${rotuloLinha(topo)}: ${fmtHoras(topo.segundos)}${
-        topo.participacao.status === 'ok'
-          ? ` (${fmtNumero(topo.participacao.pct, 0)}% do total)`
-          : ` em ${fmtApontamentos(topo.apontamentos)}`
+  const semClasse = (l: LinhaDistribuicao) => l.id === ID_SEM_TIPO || l.id === ID_SEM_COMENTARIO
+  const topo = maisHoras(linhas.filter((l) => l.id !== ID_SEM_PROJETO && !semClasse(l)))
+  const maiorSemClasse = bloco === 'projeto' ? undefined : maisHoras(linhas.filter(semClasse))
+  const medida = (l: LinhaDistribuicao) =>
+    `${fmtHoras(l.segundos)}${
+      l.participacao.status === 'ok'
+        ? ` (${fmtNumero(l.participacao.pct, 0)}% do total)`
+        : ` em ${fmtApontamentos(l.apontamentos)}`
+    }`
+  const semClasseLidera =
+    maiorSemClasse !== undefined && (topo === undefined || maiorSemClasse.segundos > topo.segundos)
+  const fraseMaiorFatia = bloco === 'projeto' ? undefined : FRASE_MAIOR_FATIA[bloco]
+  const leitura = semClasseLidera
+    ? `${fraseMaiorFatia} é ${rotuloLinha(maiorSemClasse)}: ${medida(maiorSemClasse)}${
+        topo
+          ? `; entre os classificados, ${FRASE_TOPO[bloco].toLowerCase()} é ${rotuloLinha(topo)}: ${medida(topo)}`
+          : ''
       }.`
-    : undefined
+    : topo
+      ? `${FRASE_TOPO[bloco]} é ${rotuloLinha(topo)}: ${medida(topo)}.`
+      : undefined
   // Resumo do AP-PROJETO recolhido (CA-32: total de projetos e de horas, nunca por pessoa, equipe ou setor).
   const totalSegundos = linhas.reduce((t, l) => t + l.segundos, 0)
   const projetos = linhas.filter((l) => l.id !== ID_SEM_PROJETO).length
