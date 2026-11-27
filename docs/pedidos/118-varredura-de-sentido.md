@@ -315,6 +315,7 @@
 - E6.240 (qa-engineer): revalida o QA do front do K-741 com o teste de cobertura.
 - E6.241 (tech-lead): revalida o review do grupo FB com a cobertura.
 - E6.242 (qa-engineer): revalida o QA do grupo FB com a cobertura.
+- E6.243 (agile-coach): cartões dos recomendados que viraram cartão nesta noite.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -944,3 +945,5 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 07:07: Metade 1 do lote do back (PACOTES-090, K-700, PN-1, K-705 L1 e L2, K-612): pronto e pg VERDES; e2e caiu sem rodar por porta 4173 ocupada pelo e2e do front em paralelo. Pedido ao assistente: rodar de novo só o e2e quando a porta estiver livre e publicar (back-e2e-porta-jarvis.txt).
 - 2026-11-27 07:08: Bloqueio de ambiente: dois vite preview órfãos (pais 1234087 e 1234340, desde 06:20, de um lote do front interrompido) prendem as portas 4173 e 4174; todo e2e cai com already used. O assistente teve o encerramento negado pelo classificador e deixou ao dono. Comando exato ao dono: kill 1234087 1234219 1234237 1234340 1234459 1234482.
 - 2026-11-27 07:16: 07:16: portas 4173 e 4174 livres (os vite preview órfãos não existem mais). Assistente avisado para rodar de novo o e2e da metade 1 e publicar a 0.9.0 (portas-livres-jarvis.txt).
+- 2026-11-27 07:30: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-9.md c21dd1ab4e7b00009f5e8d0d9049fe6a324f3ac483de29ae9e23cffc0a66b2e0
+- 2026-11-27 07:32: E6.243: 14 cartões novos dos recomendados da noite (K-775 a K-788); K-770 resolvido dentro do K-756.
