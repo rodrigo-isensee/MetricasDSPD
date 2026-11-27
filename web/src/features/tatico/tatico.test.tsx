@@ -388,6 +388,34 @@ const t4 = {
 }
 
 describe('T4 demanda x capacidade', () => {
+  it.each([
+    [1, 1, 'Média: chega 1 item por semana e sai 1 (medianas).'],
+    [0.96, 0.96, 'Média: chega 1 item por semana e sai 1 (medianas).'],
+    [3, 2, 'Média: chegam 3 itens por semana e saem 2 (medianas).'],
+  ])('K-677: leitura pelo valor exibido (chegada %s, vazão %s)', async (c, v, esperado) => {
+    const um = {
+      ...t4,
+      classes: [
+        {
+          ...t4.classes[0]!,
+          estatistica: ok(100, {
+            chegada: faixa(c),
+            vazao: faixa(v),
+            razao: 1,
+            backlog: 0,
+            semanasParaZerar: 2,
+            filaCresce: false,
+            saldo: 0,
+          }),
+        },
+        ...t4.classes.slice(1),
+      ],
+    }
+    renderizarApp('/tatico', new FonteFixa({ T4: um }))
+    const el = await cartao('T4')
+    expect(await within(el).findByTestId('leitura-T4')).toHaveTextContent(esperado)
+  })
+
   it('D1/D2: sempre por prioridade, razão indefinida sem chegada, contagens abaixo de 20', async () => {
     renderizarApp('/tatico', new FonteFixa({ T4: t4 }))
     const el = await cartao('T4')

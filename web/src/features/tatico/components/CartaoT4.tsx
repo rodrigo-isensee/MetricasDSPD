@@ -20,6 +20,7 @@ const VALORES = NIVEIS_PRIORIDADE_BM.map(slug)
 
 /** Plural pelo valor exibido (uma casa decimal): "chega 1 item", "chegam 1,5 itens". */
 const verboChegar = (v: number) => (fmtNumero(v) === '1' ? 'chega' : 'chegam')
+const verboSair = (v: number) => (fmtNumero(v) === '1' ? 'sai' : 'saem')
 
 export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('T4', filtros)
@@ -30,7 +31,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const e = sel?.estatistica
   const leitura =
     sel && e?.status === 'ok'
-      ? `${sel.classe}: ${verboChegar(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana) === '1' ? 'item' : 'itens'} por semana e saem ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${e.valor.filaCresce ? 'A fila cresce: chegam mais itens do que saem.' : `Semanas para zerar a fila: ${fmtNumero(e.valor.semanasParaZerar ?? 0)}.`}`
+      ? `${sel.classe}: ${verboChegar(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana) === '1' ? 'item' : 'itens'} por semana e ${verboSair(e.valor.vazao.mediana)} ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${e.valor.filaCresce ? 'A fila cresce: chegam mais itens do que saem.' : `Semanas para zerar a fila: ${fmtNumero(e.valor.semanasParaZerar ?? 0)}.`}`
       : sel && e
         ? `${sel.classe}: razão, faixas e semanas para zerar indisponíveis (${fmtInteiro(e.n)} de 20 itens mínimos).`
         : undefined
