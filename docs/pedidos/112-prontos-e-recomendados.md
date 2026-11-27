@@ -654,6 +654,7 @@ DECISÃO DO DONO (2026-11-26 22:05): P-112-L5-1 (K-529), dono 26/11 22:04 via as
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: ler o bloqueio pela lista block_times da mesma consulta, com nova ADR e data marcada → "K-757 = a" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: o botão diz o nome da seção, ex. Mostrar métricas da seção Fluxo (P-K510-1) → "K-510 = a" · atributos: confere=rapido; forge=0.47.19
 PERGUNTA AO DONO (2026-11-27 11:03): tipo=vale-o-achado → "P-K757-1, desde quando contar o histórico de bloqueios pela lista block_times: 1a) desde 01/11/2026, como hoje; 1b) [recomendo] desde 01/01/2025, sem dado de pessoa (lista reduzida)"
+DECISÃO DO DONO (2026-11-27 12:47): 27/11 12:50, pelo assistente: pedir à equipe do Acelerato que exponha a exceção de SLA (e impacto e urgência) na tabela ACELERATO_CHAMADOS; o cartão fica parado até lá, bloqueado por fora → "P-112-L5-1 / K-529 = b" · atributos: confere=rapido; forge=0.47.19
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.

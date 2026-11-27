@@ -425,6 +425,13 @@
 - E6.350 (devops-engineer): K-610, documentos do CronJob com a resposta do pod.
 - E6.351 (qa-engineer): K-585, roteiros de QA citam tools/fronteiras.
 - E6.352 (software-architect): K-731, desenho do projeto no Estratégico com as contagens do pod.
+- E6.353 (tech-lead): review do K-585 (docs) e do pacote W1-B1 (K-752, K-746 parcial).
+- E6.354 (qa-engineer): QA do pacote W1-B1.
+- E6.355 (tech-lead): review do K-610 (docs) e commit e review do desenho do K-731.
+- E6.356 (tech-lead): review do pacote W1-F3 (K-778 e K-782).
+- E6.357 (qa-engineer): QA do pacote W1-F3.
+- E6.358 (tech-lead): review do pacote W1-F1 (K-792, K-698, K-715).
+- E6.359 (qa-engineer): QA do pacote W1-F1.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1282,3 +1289,12 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:45: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-109.md a51421e90fca6e7f39d19b84a78a21b8b45c5c7b70e31aa14a0999b2a09231da
 - 2026-11-27 12:45: brief selado docs/briefs/118-varredura-de-sentido-software-architect-10.md d58e603eecdea05e615a82ebde38a17c8a2960b0e8f811d297a5a4bc6a562ca0
 - 2026-11-27 12:45: Todos os pedidos de pod e DevOps respondidos pelo dono (K-623b, K-731, K-618, K-599, O26 T0, K-427, K-529, K-610; DSPD_AMBIENTE). E6.345 K-789 (ea4a603c3) e K668-B2 (88fcd9ae2) revalidados aprovados; grupo 0.9.2 completo no assistente. Docs destravados: K-610 (E6.350), K-585 (E6.351), K-731 desenho (E6.352).
+- 2026-11-27 12:47: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-119.md 84b3d369d87343169c91425369ba6bd9afd679a78fe126aa5ae2c85348a141fa
+- 2026-11-27 12:47: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-109.md 280c3730a96f52009852f3aee03d009e7a37dce83d9de715edc28d1b425d1b70
+- 2026-11-27 12:48: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-120.md 4d2a499b41778894c0905c958106a937bd7238b6e9390c1e255def9ba7392bb0
+- 2026-11-27 12:48: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-121.md 6238bb3dd31588e8d35a8b4e98ec115c6254140d02243fd1fcde9bff2d064ae1
+- 2026-11-27 12:48: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-110.md 576b54684b9366d3935f772f0d9b6145735247fcebc67d32b244b317b69838e8
+- 2026-11-27 12:48: Decisão do dono 12:50: K-529 bloqueado por fora (pedido à equipe do Acelerato em pedidos-assistente/pedido-acelerato-k529.md). W1-B1: K-752 e K-746 parcial (9c48a1f5d); K-580 já entregue. W1-F3: K-778 e K-782; K-779 pulado por colisão. K-610 docs (17bee77f7), K-585 docs (e4dce9188), K-731 desenho fechado. Reviews e QA: E6.353 a E6.357.
+- 2026-11-27 12:50: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-122.md 0127711e1c5b6d8e90467ef7ca5a76c80436c97c36329a42d63e30075b31d986
+- 2026-11-27 12:50: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-111.md fecacdf2029272d05e5dc01682017886855c2b28a34f14201b592f0e0abe37a7
+- 2026-11-27 12:50: K-695 mesclado no back (!302, 3339008e). W1-F1 entregue (K-792 a2699bc2, K-698 40482e0b, K-715 97309542 em Recolhidos.tsx); review E6.358 e QA E6.359.
