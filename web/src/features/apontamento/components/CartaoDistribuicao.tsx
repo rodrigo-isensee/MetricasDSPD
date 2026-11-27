@@ -182,6 +182,7 @@ function Corpo({ bloco, r }: { bloco: Bloco; r: RespostaApontamento }) {
       {n < 20 && <AmostraInsuficiente n={n} codigo={cfg.codigo} oQue="Os percentuais" />}
       <TabelaDados
         codigo={`${cfg.codigo}-detalhe`}
+        semSeletorLinhas={bloco === 'projeto'}
         legenda={`${cfg.titulo}: horas, apontamentos e parte das horas; a parte só aparece com 20 apontamentos ou mais`}
         colunas={[
           { chave: 'r', titulo: cfg.coluna },

@@ -7,6 +7,7 @@ import {
   SeletorLocal,
   StatusMeta,
   TabelaDados,
+  celula,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtDataCurta, fmtInteiro, fmtNumero } from '@/lib/formatar'
@@ -17,6 +18,9 @@ import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
 const VALORES = NIVEIS_PRIORIDADE_BM.map(slug)
 
+/** Plural pelo valor exibido (uma casa decimal): "chega 1 item", "chegam 1,5 itens". */
+const verboChegar = (v: number) => (fmtNumero(v) === '1' ? 'chega' : 'chegam')
+
 export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('T4', filtros)
   const d = q.dados
@@ -26,7 +30,7 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
   const e = sel?.estatistica
   const leitura =
     sel && e?.status === 'ok'
-      ? `${sel.classe}: chegam ${fmtNumero(e.valor.chegada.mediana)} itens por semana e saem ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${e.valor.filaCresce ? 'A fila cresce: chegam mais itens do que saem.' : `Semanas para zerar a fila: ${fmtNumero(e.valor.semanasParaZerar ?? 0)}.`}`
+      ? `${sel.classe}: ${verboChegar(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana)} ${fmtNumero(e.valor.chegada.mediana) === '1' ? 'item' : 'itens'} por semana e saem ${fmtNumero(e.valor.vazao.mediana)} (medianas). ${e.valor.filaCresce ? 'A fila cresce: chegam mais itens do que saem.' : `Semanas para zerar a fila: ${fmtNumero(e.valor.semanasParaZerar ?? 0)}.`}`
       : sel && e
         ? `${sel.classe}: razão, faixas e semanas para zerar indisponíveis (${fmtInteiro(e.n)} de 20 itens mínimos).`
         : undefined
@@ -47,11 +51,17 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
               { chave: 'classe', titulo: 'Prioridade' },
               { chave: 'chegada', titulo: 'Chegada por semana' },
               { chave: 'vazao', titulo: 'Vazão por semana' },
-              { chave: 'razao', titulo: 'Razão chegada/vazão', alinhar: 'direita' },
-              { chave: 'backlog', titulo: 'Backlog', alinhar: 'direita' },
+              {
+                chave: 'razao',
+                titulo: 'Razão chegada/vazão',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
+              { chave: 'backlog', titulo: 'Backlog', alinhar: 'direita', ordenar: 'numero' },
               { chave: 'zerar', titulo: 'Semanas para zerar' },
               { chave: 'status', titulo: 'Meta 0,9 a 1,0' },
             ]}
+            amostraInsuficiente={(i) => classes[i]?.estatistica.status === 'insuficiente'}
             linhas={classes.map((c) => {
               const v = c.estatistica
               if (v.status === 'insuficiente')
@@ -59,8 +69,8 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
                   classe: c.classe,
                   chegada: `Chegadas: ${fmtInteiro(c.totais.chegadas)}`,
                   vazao: `Saídas: ${fmtInteiro(c.totais.saidas)}`,
-                  razao: '—',
-                  backlog: '—',
+                  razao: celula('—', null),
+                  backlog: celula('—', null),
                   zerar: `${fmtInteiro(v.n)} de 20 itens mínimos`,
                   status: '—',
                 }
@@ -70,9 +80,9 @@ export function CartaoT4({ filtros }: { filtros: FiltrosFluxo }) {
                 vazao: faixa(v.valor.vazao),
                 razao:
                   v.valor.razao === null
-                    ? 'Indefinida (sem chegadas)'
-                    : fmtNumero(v.valor.razao, 2),
-                backlog: fmtInteiro(v.valor.backlog),
+                    ? celula('Indefinida (sem chegadas)', null)
+                    : celula(fmtNumero(v.valor.razao, 2), v.valor.razao),
+                backlog: celula(fmtInteiro(v.valor.backlog), v.valor.backlog),
                 zerar: v.valor.filaCresce
                   ? 'A fila cresce: chegam mais itens do que saem'
                   : v.valor.semanasParaZerar === null

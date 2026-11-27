@@ -1,6 +1,6 @@
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, marcaDoTipo } from '@/components/charts'
-import { CartaoMetrica, Icone, TabelaDados } from '@/components/ui'
+import { CartaoMetrica, Icone, TabelaDados, celula } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { diffDias, fmtInteiro, fmtMes } from '@/lib/formatar'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -55,19 +55,36 @@ export function CartaoO7({ filtros }: { filtros: FiltrosFluxo }) {
             codigo="O7-resumo"
             legenda="Entrada e saída por tipo no período"
             colunas={[
-              { chave: 'tipo', titulo: 'Tipo' },
-              { chave: 'entrou', titulo: 'Entrou', alinhar: 'direita' },
-              { chave: 'saiu', titulo: 'Saiu', alinhar: 'direita' },
-              { chave: 'saldo', titulo: 'Saldo do período', alinhar: 'direita' },
-              { chave: 'acumulado', titulo: 'Saldo acumulado', alinhar: 'direita' },
+              { chave: 'tipo', titulo: 'Tipo', ordenar: 'texto' },
+              {
+                chave: 'entrou',
+                titulo: 'Entrou',
+                alinhar: 'direita',
+                ordenar: 'numero',
+                barra: true,
+              },
+              { chave: 'saiu', titulo: 'Saiu', alinhar: 'direita', ordenar: 'numero', barra: true },
+              { chave: 'saldo', titulo: 'Saldo do período', alinhar: 'direita', ordenar: 'numero' },
+              {
+                chave: 'acumulado',
+                titulo: 'Saldo acumulado',
+                alinhar: 'direita',
+                ordenar: 'numero',
+              },
               { chave: 'situacao', titulo: 'Situação' },
             ]}
             linhas={ordenado.map((t) => ({
               tipo: t.tipo,
-              entrou: fmtInteiro(t.entrou),
-              saiu: fmtInteiro(t.saiu),
-              saldo: `${t.saldoPeriodo > 0 ? '+' : ''}${fmtInteiro(t.saldoPeriodo)}`,
-              acumulado: `${t.saldoAcumulado > 0 ? '+' : ''}${fmtInteiro(t.saldoAcumulado)}`,
+              entrou: celula(fmtInteiro(t.entrou), t.entrou),
+              saiu: celula(fmtInteiro(t.saiu), t.saiu),
+              saldo: celula(
+                `${t.saldoPeriodo > 0 ? '+' : ''}${fmtInteiro(t.saldoPeriodo)}`,
+                t.saldoPeriodo,
+              ),
+              acumulado: celula(
+                `${t.saldoAcumulado > 0 ? '+' : ''}${fmtInteiro(t.saldoAcumulado)}`,
+                t.saldoAcumulado,
+              ),
               situacao: (
                 <span className="inline-flex flex-wrap items-center gap-2">
                   {SITUACAO[t.situacao]}

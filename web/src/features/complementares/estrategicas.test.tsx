@@ -1,4 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { FiltrosDe, MetricaId, ResultadoDe } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
@@ -19,6 +20,14 @@ async function abrir(codigo: string, ui: React.ReactElement, fonte?: MockFonteMe
 /** Os campos de custo do contrato do E7 não são lidos: o nome é montado para o teste não citá-los. */
 const CAMPOS_CUSTO = ['custo' + 'Rateado', 'custo' + 'PorDemanda']
 const SIFRAO = new RegExp('R' + '\\$')
+
+const primeiraColuna = (tabela: HTMLElement) =>
+  within(tabela)
+    .getAllByRole('row')
+    .slice(1)
+    .map((r) => within(r).getByRole('rowheader').textContent)
+const ordenarPor = (tabela: HTMLElement, nome: string) =>
+  userEvent.click(within(tabela).getByRole('button', { name: `Ordenar por ${nome}` }))
 
 class FonteErro extends MockFonteMetricas {
   constructor() {
@@ -460,5 +469,75 @@ describe('nome do E7 na tela (decisão do dono, pedido 021)', () => {
     const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />)
     expect(within(el).getByText('Entregas por sistema')).toBeInTheDocument()
     expect(el.textContent).not.toMatch(/capacidade por sistema/i)
+  })
+})
+
+describe('pedido 114, L4b: ordenar as tabelas do Estratégico', () => {
+  it('CA-7 (E9): a data de aprovação ordena pelo instante, não pelo texto', async () => {
+    const fonte = new FonteAjustada({
+      E9: (r: ResultadoDe<'E9'>) => {
+        const modelo = r.projetos[0]!
+        // Com fuso: o texto de A vem antes do de B, mas B é anterior no tempo.
+        r.projetos = [
+          { ...modelo, codigo: 'A', titulo: 'a', criadoEm: '2026-05-01T23:00:00-03:00' },
+          { ...modelo, codigo: 'B', titulo: 'b', criadoEm: '2026-05-02T01:00:00+00:00' },
+        ]
+      },
+    })
+    const el = await abrir('E9', <CartaoE9 filtros={FILTROS_FLUXO} />, fonte)
+    const tabela = within(el).getByTestId('tabela-E9')
+    await ordenarPor(tabela, 'Aprovado em')
+    expect(primeiraColuna(tabela)).toEqual(['B b', 'A a'])
+    await ordenarPor(tabela, 'Aprovado em')
+    expect(primeiraColuna(tabela)).toEqual(['A a', 'B b'])
+  })
+
+  it('CA-7 (E6): Deslize e Replanejamentos ordenam em número, com os negativos na ordem certa (-10 antes de -3)', async () => {
+    const fonte = new FonteAjustada({
+      E6: (r: ResultadoDe<'E6'>) => {
+        const modelo = r.projetos[0]!
+        const linha = (c: string, d: number, n: number) => ({
+          ...modelo,
+          codigo: c,
+          titulo: c,
+          deslizeDiasUteis: d,
+          replanejamentos: n,
+        })
+        r.projetos = [
+          linha('P1', 10, 9),
+          linha('P2', -3, 10),
+          linha('P3', 9, 2),
+          linha('P4', -10, 5),
+        ]
+      },
+    })
+    const filtros = { ...FILTROS_FLUXO, periodo: { tipo: '12m' as const } }
+    const el = await abrir('E6', <CartaoE6 filtros={filtros} />, fonte)
+    const tabela = within(el).getByTestId('tabela-E6')
+    await ordenarPor(tabela, 'Deslize (dias úteis)')
+    expect(primeiraColuna(tabela)).toEqual(['P4 P4', 'P2 P2', 'P3 P3', 'P1 P1'])
+    await ordenarPor(tabela, 'Replanejamentos')
+    expect(primeiraColuna(tabela)).toEqual(['P3 P3', 'P4 P4', 'P1 P1', 'P2 P2'])
+  })
+
+  it('CA-7 e CA-8 (E7): sistema com menos de 20 entregas fica ao fim, em texto e em número', async () => {
+    const fonte = new FonteAjustada({
+      E7: (r: ResultadoDe<'E7'>) => {
+        const modelo = r.sistemas[0]!
+        const ok = modelo.participacao
+        const sis = (nome: string, entregas: number, participacao: unknown) =>
+          ({ ...modelo, sistema: nome, entregas, participacao }) as never
+        r.total = 76
+        r.sistemas = [sis('Zeta', 40, ok), sis('Beta', 30, ok), sis('Alfa', 6, null)]
+      },
+    })
+    const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
+    const tabela = within(el).getByTestId('tabela-E7')
+    await ordenarPor(tabela, 'Sistema')
+    expect(primeiraColuna(tabela)).toEqual(['Beta', 'Zeta', 'Alfa'])
+    await ordenarPor(tabela, 'Sistema')
+    expect(primeiraColuna(tabela)).toEqual(['Zeta', 'Beta', 'Alfa'])
+    await ordenarPor(tabela, 'Entregas')
+    expect(primeiraColuna(tabela)).toEqual(['Beta', 'Zeta', 'Alfa'])
   })
 })

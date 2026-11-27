@@ -4,14 +4,15 @@ import {
   AmostraInsuficiente,
   CartaoMetrica,
   NumeroGrande,
-  LIMITE_LINHAS,
   TabelaDados,
   TermoDica,
+  celula,
 } from '@/components/ui'
 import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { useMetrica } from '@/data'
 import { fmtDiasUteis, fmtInteiro } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
+import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
 
 export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
@@ -31,9 +32,13 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
     (i) => i.situacao === 'acima-p95' || i.situacao === 'entre-p85-p95',
   ).length
   const leitura = d
-    ? `${fmtInteiro(d.kpis.projetosComFrentes)} projetos têm frentes em andamento (${fmtInteiro(d.kpis.frentesEmAndamento)} abertas).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} estão acima do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}`
+    ? `${fmtInteiro(d.kpis.projetosComFrentes)} ${d.kpis.projetosComFrentes === 1 ? 'projeto tem' : 'projetos têm'} frentes em andamento (${fmtInteiro(d.kpis.frentesEmAndamento)} ${d.kpis.frentesEmAndamento === 1 ? 'aberta' : 'abertas'}).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} ${acima === 1 ? 'está acima' : 'estão acima'} do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}`
     : undefined
-  const nomesProjetos = projetos.map((p) => p.projeto)
+  const rotulo = rotulosDeProjetos(projetos)
+  // A dispersão só conhece o título do projeto (a API não manda o id na idade da frente): categorias sem repetição.
+  const nomesProjetos = [...new Set(projetos.map((p) => p.projeto))]
+  const nFrentes = d?.kpis.frentesEmAndamento ?? 0
+  const nProjetos = d?.kpis.projetosComFrentes ?? 0
   return (
     <CartaoMetrica
       {...propsCartao('T7', q, NOTAS_TATICO.T7)}
@@ -55,13 +60,17 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <NumeroGrande
               valor={fmtInteiro(d.kpis.frentesEmAndamento)}
-              rotulo="frentes em andamento"
-              textoCompleto={`${d.kpis.frentesEmAndamento} frentes em andamento`}
+              rotulo={nFrentes === 1 ? 'frente em andamento' : 'frentes em andamento'}
+              textoCompleto={`${nFrentes} ${nFrentes === 1 ? 'frente em andamento' : 'frentes em andamento'}`}
             />
             <NumeroGrande
               valor={fmtInteiro(d.kpis.projetosComFrentes)}
-              rotulo="projetos com frentes em andamento"
-              textoCompleto={`${d.kpis.projetosComFrentes} projetos com frentes em andamento`}
+              rotulo={
+                nProjetos === 1
+                  ? 'projeto com frentes em andamento'
+                  : 'projetos com frentes em andamento'
+              }
+              textoCompleto={`${nProjetos} ${nProjetos === 1 ? 'projeto com frentes em andamento' : 'projetos com frentes em andamento'}`}
             />
           </div>
           {projetos.length > 0 && (
@@ -70,7 +79,7 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
               orientacao="horizontal"
               unidade="frentes"
               categorias={projetos.map((p) => ({
-                rotulo: p.projeto,
+                rotulo: rotulo(p),
                 valores: { abertas: p.abertas },
               }))}
               series={[{ chave: 'abertas', rotulo: 'Frentes abertas', cor: 1 }]}
@@ -123,18 +132,23 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
             <LegendaPercentis percentis={['p50', 'p85', 'p95']} janela={d.janelaPercentis} />
           )}
           <TabelaDados
-            limite={LIMITE_LINHAS}
             unidade="frentes"
-            legenda="Frentes abertas, da mais antiga para a mais nova"
+            legenda="Frentes abertas; abre da mais antiga para a mais nova"
             colunas={[
-              { chave: 'frente', titulo: 'Frente' },
-              { chave: 'projeto', titulo: 'Projeto' },
-              { chave: 'idade', titulo: 'Idade', alinhar: 'direita' },
+              { chave: 'frente', titulo: 'Frente', ordenar: 'texto' },
+              { chave: 'projeto', titulo: 'Projeto', ordenar: 'texto' },
+              {
+                chave: 'idade',
+                titulo: 'Idade',
+                alinhar: 'direita',
+                ordenar: 'numero',
+                barra: true,
+              },
             ]}
             linhas={idades.map((i) => ({
               frente: i.titulo,
               projeto: i.projeto,
-              idade: fmtDiasUteis(i.idadeDiasUteis, 0),
+              idade: celula(fmtDiasUteis(i.idadeDiasUteis, 0), i.idadeDiasUteis),
             }))}
             vazio="Nenhuma frente aberta."
           />

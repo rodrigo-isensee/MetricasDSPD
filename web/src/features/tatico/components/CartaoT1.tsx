@@ -11,7 +11,7 @@ import {
 } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { useParametroLocal } from '@/features/filtros/useParametroLocal'
-import { fmtDiasUteis, fmtInteiro, fmtPct, textoJanela } from '@/lib/formatar'
+import { fmtDiasUteis, fmtInteiro, fmtNumero, fmtPct, textoJanela } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -73,7 +73,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
               orientacao="horizontal"
               modo="empilhado"
               unidade="dias úteis"
-              formatar={(v) => fmtInteiro(v)}
+              formatar={(v) => fmtNumero(v, 1)}
               categorias={publicadas.map(({ c, e, pequena }) => ({
                 rotulo: `${c.classe} (P85 do total: ${fmtDiasUteis(e.valor.total.p85, 0)}${pequena ? `; amostra pequena: ${fmtInteiro(c.n)} ${c.n === 1 ? 'item' : 'itens'}` : ''})`,
                 valores: {
@@ -118,6 +118,7 @@ export function CartaoT1({ filtros }: { filtros: FiltrosFluxo }) {
               {atual?.pequena && <SeloAmostraPequena n={atual.c.n} />}
               {atual && (
                 <TabelaDados
+                  ordemFixa
                   legenda={`Decomposição do lead time, prioridade ${atual.c.classe}`}
                   colunas={[
                     { chave: 'bloco', titulo: 'Bloco' },

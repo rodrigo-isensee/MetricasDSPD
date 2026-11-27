@@ -43,6 +43,14 @@ const dur = (n: number, p50: number, p85: number) => ({
   janela: JANELA,
 })
 
+const primeiraColuna = (tabela: HTMLElement) =>
+  within(tabela)
+    .getAllByRole('row')
+    .slice(1)
+    .map((r) => within(r).getByRole('rowheader').textContent)
+const ordenarPor = (tabela: HTMLElement, nome: string) =>
+  userEvent.click(within(tabela).getByRole('button', { name: `Ordenar por ${nome}` }))
+
 class FonteErro extends MockFonteMetricas {
   constructor() {
     super({ latenciaMs: 0 })
@@ -70,6 +78,16 @@ describe('T10 Tempo de terceiros', () => {
     ...(espera === undefined ? {} : { esperaFornecedores: espera }),
     motivoSemFornecedores: 'O nome do fornecedor não é guardado na base.',
     ...extra,
+  })
+
+  it('CA-13 (pedido 114): a tabela de uma linha é de ordem fixa, sem botão de ordenar nem seletor', async () => {
+    const fonte = new FonteFixa({
+      T10: dto({ bloqueios: 30, diasUteis: 52, duracao: dur(30, 3, 6) }),
+    })
+    const el = await abrir('T10', <CartaoT10 filtros={FILTROS_FLUXO} />, fonte)
+    const tabela = within(el).getByTestId('tabela-T10')
+    expect(within(tabela).queryByRole('button', { name: /^Ordenar por/ })).toBeNull()
+    expect(within(el).queryByLabelText('Linhas visíveis')).toBeNull()
   })
 
   it('mostra o total esperando fornecedores, com P50, P85 e P95 quando há 20 bloqueios ou mais', async () => {
@@ -344,6 +362,36 @@ describe('T12 Qualidade da entrada por área', () => {
     ],
   })
 
+  it('CA-7 e CA-8 (pedido 114): ordena por área e por demandas, com a amostra pequena sempre ao fim', async () => {
+    const f = {
+      ...dto(),
+      areas: [...dto().areas, { area: 'Administrativo', taxa: taxaInsuf(2, 6) }],
+    }
+    const el = await abrir('T12', <CartaoT12 filtros={FILTROS_FLUXO} />, new FonteFixa({ T12: f }))
+    const tabela = within(el).getByTestId('tabela-T12')
+    await ordenarPor(tabela, 'Área solicitante')
+    expect(primeiraColuna(tabela)).toEqual([
+      'Comercial',
+      'Financeiro',
+      'Jurídico',
+      'Administrativo',
+    ])
+    await ordenarPor(tabela, 'Área solicitante')
+    expect(primeiraColuna(tabela)).toEqual([
+      'Financeiro',
+      'Comercial',
+      'Jurídico',
+      'Administrativo',
+    ])
+    await ordenarPor(tabela, 'Demandas')
+    expect(primeiraColuna(tabela)).toEqual([
+      'Comercial',
+      'Financeiro',
+      'Jurídico',
+      'Administrativo',
+    ])
+  })
+
   it('lista por área na ordem de volume da API, com "k de n" e percentual só a partir de 20', async () => {
     const fonte = new FonteFixa({ T12: dto() })
     const el = await abrir('T12', <CartaoT12 filtros={FILTROS_FLUXO} />, fonte)
@@ -424,6 +472,16 @@ describe('T13 Dependências entre quadros', () => {
       ),
       bloco('frente', taxaInsuf(4, 11), []),
     ],
+  })
+
+  it('CA-13 (pedido 114): o par com e sem dependência é de ordem fixa, sem botão de ordenar', async () => {
+    const el = await abrir(
+      'T13',
+      <CartaoT13 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ T13: dto() }),
+    )
+    const tabela = within(el).getByTestId('tabela-T13')
+    expect(within(tabela).queryByRole('button', { name: /^Ordenar por/ })).toBeNull()
   })
 
   it('mostra o destaque, o par com × sem do mesmo tipo e o aviso de vínculos sem quadro', async () => {
@@ -552,6 +610,19 @@ describe('T14 Participação do meu time no projeto', () => {
     projeto('PRJ-044', 15, taxaInsuf(5, 12), 7, 3),
   ]
   const filtros = { ...FILTROS_FLUXO, equipe: ['time-a'] }
+
+  it('CA-7 e CA-8 (pedido 114): projeto com restante não exibido fica ao fim em qualquer coluna e sentido', async () => {
+    const f = dto([...visiveis, ocultoDe('PRJ-001', 1)])
+    const el = await abrir('T14', <CartaoT14 filtros={filtros} />, new FonteFixa({ T14: f }))
+    const tabela = within(el).getByTestId('tabela-T14')
+    const codigos = () => primeiraColuna(tabela).map((t) => t.slice(0, 7))
+    await ordenarPor(tabela, 'Projeto')
+    expect(codigos()).toEqual(['PRJ-010', 'PRJ-031', 'PRJ-044', 'PRJ-001'])
+    await ordenarPor(tabela, 'Projeto')
+    expect(codigos()).toEqual(['PRJ-044', 'PRJ-031', 'PRJ-010', 'PRJ-001'])
+    await ordenarPor(tabela, 'Meu time')
+    expect(codigos()).toEqual(['PRJ-031', 'PRJ-044', 'PRJ-010', 'PRJ-001'])
+  })
 
   it('com os outros times publicáveis: barra, "k de n (p%) meu time", destaque e selo (CA-27, CA-34)', async () => {
     const fonte = new FonteFixa({ T14: dto(visiveis) })
@@ -742,16 +813,12 @@ describe('T14 Participação do meu time no projeto', () => {
   it('nunca nomeia nem lista outro time: a tabela só tem "Outros times (somados)"', async () => {
     const fonte = new FonteFixa({ T14: dto(visiveis) })
     const el = await abrir('T14', <CartaoT14 filtros={filtros} />, fonte)
-    const cabecalhos = within(within(el).getByTestId('tabela-T14'))
-      .getAllByRole('columnheader')
-      .map((c) => c.textContent)
-    expect(cabecalhos).toEqual([
-      'Projeto',
-      'Meu time',
-      'Outros times (somados)',
-      'Sem time informado',
-      'Participação do meu time',
-    ])
+    // O ícone de ordenar é aria-hidden: o que se lê de cada cabeçalho é o nome acessível, sem a seta.
+    const cabecalhos = within(within(el).getByTestId('tabela-T14')).getAllByRole('columnheader')
+    const nomes = ['Projeto', 'Meu time', 'Outros times (somados)', 'Sem time informado']
+    nomes.push('Participação do meu time')
+    expect(cabecalhos).toHaveLength(nomes.length)
+    nomes.forEach((nome, i) => expect(cabecalhos[i]).toHaveAccessibleName(nome))
   })
 
   it('falha da API: botão para tentar de novo', async () => {

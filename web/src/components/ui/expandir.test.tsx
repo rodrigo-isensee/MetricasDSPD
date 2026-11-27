@@ -181,7 +181,7 @@ describe('Expandir 5 linhas (pedido 110, E2.284)', () => {
   })
 
   it('CA-14: tabela sem `limite` (série, matriz) mostra todas as linhas e nunca o botão', () => {
-    render(<TabelaDados legenda="Série" colunas={colunas} linhas={gerar(30)} />)
+    render(<TabelaDados legenda="Série" colunas={colunas} linhas={gerar(30)} ordemFixa />)
     expect(linhasDoCorpo()).toBe(30)
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
     // sem `limite` não há texto de contagem, então a tabela não aponta para um id que não existe

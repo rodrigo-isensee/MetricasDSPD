@@ -3,9 +3,9 @@ import {
   ApoioMotivoNaoClassificado,
   CartaoMetrica,
   Icone,
-  LIMITE_LINHAS,
   MotivoBloqueio,
   TabelaDados,
+  celula,
   textoMotivo,
 } from '@/components/ui'
 import { useMetrica } from '@/data'
@@ -44,26 +44,31 @@ export function CartaoBloqueados({ filtros }: { filtros: FiltrosFluxo }) {
         </p>
       ) : (
         <TabelaDados
-          limite={LIMITE_LINHAS}
           unidade="itens"
           codigo="BLOQUEADOS"
           descritoPor="bloqueados-apoio"
-          legenda="Itens bloqueados agora, do mais antigo ao mais novo"
+          legenda="Itens bloqueados agora; abre do mais antigo ao mais novo"
           colunas={[
-            { chave: 'card', titulo: 'Card' },
-            { chave: 'tipo', titulo: 'Tipo' },
-            { chave: 'etapa', titulo: 'Etapa em que bloqueou' },
-            { chave: 'motivo', titulo: 'Motivo' },
-            { chave: 'fornecedor', titulo: 'Fornecedor' },
-            { chave: 'ha', titulo: 'Bloqueado há (dias úteis)', alinhar: 'direita' },
+            { chave: 'card', titulo: 'Card', ordenar: 'texto' },
+            { chave: 'tipo', titulo: 'Tipo', ordenar: 'texto' },
+            { chave: 'etapa', titulo: 'Etapa em que bloqueou', ordenar: 'texto' },
+            { chave: 'motivo', titulo: 'Motivo', ordenar: 'texto' },
+            { chave: 'fornecedor', titulo: 'Fornecedor', ordenar: 'texto' },
+            {
+              chave: 'ha',
+              titulo: 'Bloqueado há (dias úteis)',
+              alinhar: 'direita',
+              ordenar: 'numero',
+              barra: true,
+            },
           ]}
           linhas={itens.map((i) => ({
             card: `${i.cardId} ${i.titulo}`,
             tipo: i.tipo,
             etapa: i.etapa,
-            motivo: <MotivoBloqueio motivo={i.motivo} />,
-            fornecedor: i.fornecedor ?? '—',
-            ha: fmtInteiro(i.bloqueadoHaDiasUteis),
+            motivo: celula(<MotivoBloqueio motivo={i.motivo} />, textoMotivo(i.motivo)),
+            fornecedor: celula(i.fornecedor ?? '—', i.fornecedor ?? null),
+            ha: celula(fmtInteiro(i.bloqueadoHaDiasUteis), i.bloqueadoHaDiasUteis),
           }))}
         />
       )}

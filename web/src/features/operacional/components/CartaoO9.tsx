@@ -94,6 +94,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
                   />
                   <TabelaDados
                     codigo="O9-relogios"
+                    ordemFixa
                     legenda={`Tempos dos três relógios (${c.tipo})`}
                     colunas={[
                       { chave: 'rel', titulo: 'Relógio' },
@@ -166,6 +167,7 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
               )}
               <TabelaDados
                 codigo="O9-mensal"
+                ordemFixa
                 legenda={`${rotuloDoNivel('p50')} e ${rotuloDoNivel('p85')} por mês (${c.tipo})`}
                 colunas={[
                   { chave: 'mes', titulo: 'Mês' },

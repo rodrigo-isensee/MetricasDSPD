@@ -198,11 +198,11 @@ describe('T3 alocação', () => {
     expect(await within(el).findByText(/^4 itens · menos de 20 entregas$/)).toBeInTheDocument()
     expect(within(el).getByTestId('leitura-T3')).toHaveTextContent('abaixo de 100%')
   })
-  it('alternador Tempo em execução troca a unidade; sem 20 itens no total, a fatia não cita "menos de 20 entregas" quando não está abaixo', async () => {
+  it('alternador Tempo de ciclo troca a unidade; sem 20 itens no total, a fatia não cita "menos de 20 entregas" quando não está abaixo', async () => {
     renderizarApp('/tatico', new FonteFixa({ T3: t3('ok') }))
     const el = await cartao('T3')
-    await userEvent.click(await within(el).findByRole('radio', { name: 'Tempo em execução' }))
-    expect((await within(el).findAllByText(/dias úteis em execução/)).length).toBeGreaterThan(0)
+    await userEvent.click(await within(el).findByRole('radio', { name: 'Tempo de ciclo' }))
+    expect((await within(el).findAllByText(/dias úteis de ciclo/)).length).toBeGreaterThan(0)
   })
   it('todas as fatias com 20 ou mais entregas: a leitura não cita fatia abaixo de 20', async () => {
     const base = t3('ok')
@@ -451,7 +451,7 @@ describe('T7 fluxo de frentes', () => {
     expect(within(el).queryByRole('alert')).not.toBeInTheDocument()
     expect(el).toHaveTextContent('frentes em andamento')
     const rows = within(
-      within(el).getByRole('region', { name: /Frentes abertas, da mais antiga/ }),
+      within(el).getByRole('region', { name: /Frentes abertas; abre da mais antiga/ }),
     ).getAllByRole('row')
     expect(rows[1]).toHaveTextContent('Frente velha')
   })
@@ -522,5 +522,53 @@ describe('Espera invisível no painel (K-042)', () => {
       }),
     ).toBeInTheDocument()
     expect(secao).toContainElement(el)
+  })
+})
+
+describe('K-676: texto do T5 e chip de meta do T7', () => {
+  it('T5: a leitura nomeia o grupo de maior volume, a parcela de falha e a maior origem', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T5: t5 }))
+    const el = await cartao('T5')
+    const leitura = await within(el).findByTestId('leitura-T5')
+    expect(leitura).toHaveTextContent(
+      /^Beta, de maior volume: 10(,0)?% dos pedidos existem porque algo antes falhou; a maior origem é "Falta de treinamento do usuário"\.$/,
+    )
+  })
+  it('T5: a variação do semestre usa o sinal, a meta de −15% e o aviso de amostra insuficiente', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T5: t5 }))
+    const el = await cartao('T5')
+    const lista = await within(el).findByRole('list', {
+      name: 'Variação contra o mesmo período, seis meses antes',
+    })
+    const itens = within(lista).getAllByRole('listitem')
+    expect(itens[0]).toHaveTextContent(
+      /^Alfa: [−-]15(,0)?% contra o mesmo período, seis meses antes \(meta −15%\)\.$/,
+    )
+    expect(itens[1]).toHaveTextContent(
+      'Beta: Comparação indisponível: amostra insuficiente em uma das janelas.',
+    )
+  })
+  it('T7: o chip de meta diz "Sem limite de frentes" com o estado sem-meta, nunca "Sem meta numérica"', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T7: t7(27) }))
+    const el = await cartao('T7')
+    const chip = await within(el).findByText('Sem limite de frentes')
+    expect(chip.closest('[data-status]')).toHaveAttribute('data-status', 'sem-meta')
+    expect(within(el).queryByText('Sem meta numérica')).not.toBeInTheDocument()
+  })
+  it('T7: a leitura conta as frentes acima do P85 só com referência publicada', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T7: t7(27) }))
+    const el = await cartao('T7')
+    const leitura = await within(el).findByTestId('leitura-T7')
+    expect(leitura).toHaveTextContent('4 projetos têm frentes em andamento (11 abertas).')
+    expect(leitura).toHaveTextContent(
+      'acima do P85 (limite que 85 de cada 100 entregues respeitaram)',
+    )
+  })
+  it('T7: com amostra insuficiente a leitura não cita o P85', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T7: t7(7) }))
+    const el = await cartao('T7')
+    const leitura = await within(el).findByTestId('leitura-T7')
+    expect(leitura).toHaveTextContent('4 projetos têm frentes em andamento (11 abertas).')
+    expect(leitura).not.toHaveTextContent('P85')
   })
 })

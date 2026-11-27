@@ -3,6 +3,7 @@ import { CartaoMetrica, RegiaoRolavel } from '@/components/ui'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtPct } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
+import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
@@ -25,10 +26,11 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
   const projetos = d
     ? [...d.projetos].sort((a, b) => b.crescimentoEscopoPct - a.crescimentoEscopoPct)
     : []
+  const rotulo = rotulosDeProjetos(projetos)
   const semInicio = d?.projetosSemInicio ?? 0
   const p0 = projetos[0]
   const leitura = p0
-    ? `O projeto ${p0.projeto} tem ${fmtInteiro(p0.concluidas)} de ${fmtInteiro(p0.totalFrentes)} ${p0.totalFrentes === 1 ? 'frente concluída' : 'frentes concluídas'} (${fmtPct(p0.avancoPct)}). ${fmtInteiro(p0.adicionadas)} ${p0.adicionadas === 1 ? 'frente foi adicionada' : 'frentes foram adicionadas'} depois do início: ${p0.originais === 0 ? 'o projeto não tem frente original' : `o escopo cresceu ${fmtPct(p0.crescimentoEscopoPct)}`}.`
+    ? `O projeto ${rotulo(p0)} tem ${fmtInteiro(p0.concluidas)} de ${fmtInteiro(p0.totalFrentes)} ${p0.totalFrentes === 1 ? 'frente concluída' : 'frentes concluídas'} (${fmtPct(p0.avancoPct)}). ${fmtInteiro(p0.adicionadas)} ${p0.adicionadas === 1 ? 'frente foi adicionada' : 'frentes foram adicionadas'} depois do início: ${p0.originais === 0 ? 'o projeto não tem frente original' : `o escopo cresceu ${fmtPct(p0.crescimentoEscopoPct)}`}.`
     : undefined
   const notaSemInicio =
     semInicio > 0
@@ -86,7 +88,7 @@ export function CartaoT9({ filtros }: { filtros: FiltrosFluxo }) {
                 {projetos.map((p) => (
                   <tr key={p.projetoId} className="border-t border-borda">
                     <th scope="row" className="px-2 py-1 text-left font-medium">
-                      {p.projeto}
+                      {rotulo(p)}
                     </th>
                     <td className="px-2 py-1">
                       <div

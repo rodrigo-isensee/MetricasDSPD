@@ -9,7 +9,7 @@ import {
   type ResultadoT13,
   type ResultadoT14,
 } from '@metricas-dspd/contratos'
-import { Icone, SeletorLocal, TabelaDados } from '@/components/ui'
+import { Icone, SeletorLocal, TabelaDados, celula } from '@/components/ui'
 import { useMetrica, useOpcoesFiltro, type MetricaQuery } from '@/data'
 import { fmtInteiro, fmtNumero, plural } from '@/lib/formatar'
 import { textoTaxa } from '@/features/painel/propsCartao'
@@ -89,6 +89,7 @@ export function CartaoT10({ filtros }: P) {
           <div className="flex flex-col gap-3">
             <TabelaDados
               codigo="T10"
+              ordemFixa
               legenda="Tempo total esperando fornecedores: contagem, dias úteis somados e duração P50, P85 e P95"
               colunas={[
                 { chave: 'f', titulo: 'Tipo de espera' },
@@ -339,18 +340,25 @@ export function CartaoT12({ filtros }: P) {
           </ul>
           <TabelaDados
             codigo="T12"
-            legenda="Demandas com ida e volta por área solicitante, em ordem de volume"
+            legenda="Demandas com ida e volta por área solicitante; abre em ordem de volume"
             colunas={[
-              { chave: 'a', titulo: 'Área solicitante' },
-              { chave: 'k', titulo: 'Com ida e volta', alinhar: 'direita' },
-              { chave: 'n', titulo: 'Demandas', alinhar: 'direita' },
-              { chave: 'p', titulo: 'Percentual', alinhar: 'direita' },
+              { chave: 'a', titulo: 'Área solicitante', ordenar: 'texto' },
+              { chave: 'k', titulo: 'Com ida e volta', alinhar: 'direita', ordenar: 'numero' },
+              {
+                chave: 'n',
+                titulo: 'Demandas',
+                alinhar: 'direita',
+                ordenar: 'numero',
+                barra: true,
+              },
+              { chave: 'p', titulo: 'Percentual', alinhar: 'direita', ordenar: 'numero' },
             ]}
+            amostraInsuficiente={(i) => r.areas[i]?.taxa.status !== 'ok'}
             linhas={r.areas.map((a) => ({
               a: a.area,
-              k: fmtInteiro(a.taxa.k),
-              n: fmtInteiro(a.taxa.n),
-              p: textoTaxa(a.taxa),
+              k: celula(fmtInteiro(a.taxa.k), a.taxa.k),
+              n: celula(fmtInteiro(a.taxa.n), a.taxa.n),
+              p: celula(textoTaxa(a.taxa), a.taxa.status === 'ok' ? a.taxa.pct : null),
             }))}
           />
           <Leia>
@@ -427,6 +435,7 @@ export function CartaoT13({ filtros }: P) {
             {comp.com.status === 'ok' && comp.sem.status === 'ok' ? (
               <TabelaDados
                 codigo="T13"
+                ordemFixa
                 legenda={`Lead time (dias úteis) das ${nome} entregues do tipo ${comp.tipo}, com × sem dependência`}
                 colunas={[
                   { chave: 'g', titulo: 'Grupo' },
@@ -667,32 +676,46 @@ export function CartaoT14({ filtros }: P) {
             )}
             <TabelaDados
               codigo="T14"
-              legenda={`Participação do meu time por projeto (${SUBSTANTIVO_GRAN[gran]}), em ordem de total de demandas; projetos com restante não exibido ao fim`}
+              amostraInsuficiente={(i) => b.projetos[i]?.oculto === true}
+              legenda={`Participação do meu time por projeto (${SUBSTANTIVO_GRAN[gran]}); abre em ordem de total de demandas; projetos com restante não exibido ao fim`}
               colunas={[
-                { chave: 'p', titulo: 'Projeto' },
-                { chave: 'm', titulo: 'Meu time', alinhar: 'direita' },
-                { chave: 'o', titulo: 'Outros times (somados)', alinhar: 'direita' },
-                { chave: 's', titulo: 'Sem time informado', alinhar: 'direita' },
-                { chave: 'x', titulo: 'Participação do meu time', alinhar: 'direita' },
+                { chave: 'p', titulo: 'Projeto', ordenar: 'texto' },
+                { chave: 'm', titulo: 'Meu time', alinhar: 'direita', ordenar: 'numero' },
+                {
+                  chave: 'o',
+                  titulo: 'Outros times (somados)',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
+                { chave: 's', titulo: 'Sem time informado', alinhar: 'direita', ordenar: 'numero' },
+                {
+                  chave: 'x',
+                  titulo: 'Participação do meu time',
+                  alinhar: 'direita',
+                  ordenar: 'numero',
+                },
               ]}
               linhas={b.projetos.map((p) =>
                 p.oculto
                   ? {
                       p: `${p.codigo} ${p.titulo}`,
-                      m: fmtInteiro(p.meuTime.k),
-                      o: 'não exibido',
-                      s: 'não exibido',
-                      x: 'não exibido',
+                      m: celula(fmtInteiro(p.meuTime.k), p.meuTime.k),
+                      o: celula('não exibido', null),
+                      s: celula('não exibido', null),
+                      x: celula('não exibido', null),
                     }
                   : {
                       p: `${p.codigo} ${p.titulo}`,
-                      m: fmtInteiro(p.meuTime.k),
-                      o: fmtInteiro(p.outrosTimes),
-                      s: fmtInteiro(p.semTime),
+                      m: celula(fmtInteiro(p.meuTime.k), p.meuTime.k),
+                      o: celula(fmtInteiro(p.outrosTimes), p.outrosTimes),
+                      s: celula(fmtInteiro(p.semTime), p.semTime),
                       x:
                         p.meuTime.status === 'ok'
-                          ? textoTaxa(p.meuTime)
-                          : `${fmtInteiro(p.meuTime.k)} de ${fmtInteiro(p.meuTime.n)} (percentual não publicado, menos de 20)`,
+                          ? celula(textoTaxa(p.meuTime), p.meuTime.pct)
+                          : celula(
+                              `${fmtInteiro(p.meuTime.k)} de ${fmtInteiro(p.meuTime.n)} (percentual não publicado, menos de 20)`,
+                              null,
+                            ),
                     },
               )}
             />

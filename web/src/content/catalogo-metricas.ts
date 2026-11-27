@@ -195,7 +195,7 @@ const NUCLEO: readonly EntradaCatalogo[] = [
     painel: 'tatico',
     fonte: 'BusinessMap',
     granularidade: 'frente',
-    meta: 'Limite explícito de frentes',
+    meta: 'Sem limite de frentes, por decisão do dono',
   },
   {
     id: 'T9',

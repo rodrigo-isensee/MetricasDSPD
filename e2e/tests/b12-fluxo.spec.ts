@@ -457,7 +457,9 @@ test.describe('K-024 Estratégico', () => {
     const e1 = painel.cartao('E1')
     await e1.esperarPronto()
     await expect(e1.raiz).toContainText(/Amostra pequena/)
-    await expect(e1.raiz).toContainText(/\d+ de 20 projetos mínimos/)
+    // Q-5 (pedido 111): todos os projetos num segmento só; o mock é determinístico (semente 20261009) e dá 3.
+    // Número fixo para que a volta da separação por tipo (base 0) não passe despercebida.
+    await expect(e1.raiz).toContainText(/\b3 de 20 projetos mínimos/)
     await expect(e1.raiz).not.toContainText(/provisória/i)
     await expect(e1.raiz).toContainText('Comparação indisponível')
   })

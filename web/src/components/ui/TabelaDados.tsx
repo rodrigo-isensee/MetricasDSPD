@@ -1,9 +1,20 @@
-import { useId, type ReactNode } from 'react'
+import { useId, useMemo, useState, type ReactNode } from 'react'
 import { ContextoNota, NotaAmostraTabela, useNotaDaTabela } from './NotaAmostraTabela'
 import { RodapeExpandir, useCorteDeLinhas } from './ExpandirLinhas'
 import { LINHAS_TABELA_LONGA, useMarcarCartaoLargo } from './CartaoLargo'
 import { RegiaoRolavel } from './RegiaoRolavel'
 import { TermoDica } from './TermoDica'
+import { LINHAS_MINIMO_SELETOR, LINHAS_PADRAO, SeletorLinhas, TODAS } from './SeletorLinhas'
+import { CabecalhoOrdenavel } from './CabecalhoOrdenavel'
+import { BarraCelula } from './BarraCelula'
+import {
+  exibirCelula,
+  ordenarIndices,
+  valorDaCelula,
+  type CelulaOrdenavel,
+  type SentidoOrdem,
+  type TipoOrdem,
+} from './ordenacao'
 
 export interface ColunaTabela {
   chave: string
@@ -11,11 +22,24 @@ export interface ColunaTabela {
   alinhar?: 'esquerda' | 'direita'
   /** Id do termo em `content/termos.ts`: mostra a dica "O que é P85?" ao lado do título (CA-1, CA-9). */
   termo?: string
+  /** L2: a coluna ordena por este tipo (clique no título). Sem ele não ordena (texto livre, observações). */
+  ordenar?: TipoOrdem
+  /** L3: barra fina na célula numérica, proporcional ao maior valor da coluna. Ignorada com `comPessoa` (CA-15). */
+  barra?: boolean
 }
 
 export { LINHAS_TABELA_LONGA }
 
-export type LinhaTabela = Record<string, ReactNode>
+const VAZIO_TITULO = 'Sem dados neste recorte.'
+const VAZIO_ORIENTACAO = 'Amplie o período ou retire um filtro.'
+const AVISO_ORDEM_PESSOA = 'Ordem escolhida por você; ela não mede desempenho.'
+
+/** Valor da barra: só número finito e não negativo; o resto não tem barra. */
+const numeroDaBarra = (v: ReturnType<typeof valorDaCelula>) =>
+  typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0
+
+/** A célula é o conteúdo ou `celula(exibir, valor)`, que separa o exibido do valor de ordenação. */
+export type LinhaTabela = Record<string, ReactNode | CelulaOrdenavel>
 
 export interface TabelaDadosProps {
   /** Vira o `caption` e o rótulo da região rolável. */
@@ -23,7 +47,7 @@ export interface TabelaDadosProps {
   colunas: readonly ColunaTabela[]
   linhas: readonly LinhaTabela[]
   codigo?: string
-  /** Texto exibido quando não há linhas. */
+  /** Texto exibido quando não há linhas. Sem ele, duas linhas: "Sem dados neste recorte." e a orientação de período e filtro; onde não há período nem filtro, passe o texto próprio. */
   vazio?: string
   /** Id do texto de apoio visível, ligado à tabela por `aria-describedby`. */
   descritoPor?: string | undefined
@@ -31,6 +55,14 @@ export interface TabelaDadosProps {
   limite?: number
   /** K-651: número de linhas visíveis; havendo mais, a região rola por dentro (cabeçalho fixo). Sem ele vale a altura padrão. */
   linhasVisiveis?: number
+  /** Ordem que é a informação (série, matriz): sem seletor de linhas e sem ordenação. */
+  ordemFixa?: boolean
+  /** Tira só o seletor de linhas (a ordenação fica): onde um corte próprio já anuncia quantas linhas aparecem (AP-PROJETO, 097). */
+  semSeletorLinhas?: boolean
+  /** Tabela com coluna de pessoa (decisão 1b): mostra o aviso da ordem por valor (CA-16); nunca barra, posição nem destaque. */
+  comPessoa?: boolean
+  /** Linhas de amostra insuficiente (menos de 20 itens), pelo índice original: vão ao fim em qualquer ordem (CA-8). */
+  amostraInsuficiente?: (indiceOriginal: number) => boolean
   /** Unidade no plural do texto "Mostrando 5 de 24 <unidade>"; padrão "itens". */
   unidade?: string
   /** Sufixo do testid do botão quando o cartão tem mais de uma região cortável. */
@@ -46,10 +78,14 @@ export function TabelaDados({
   colunas,
   linhas,
   codigo,
-  vazio = 'Sem dados.',
+  vazio,
   descritoPor,
   limite,
   linhasVisiveis,
+  ordemFixa,
+  semSeletorLinhas,
+  comPessoa,
+  amostraInsuficiente,
   unidade,
   regiao,
 }: TabelaDadosProps) {
@@ -58,12 +94,93 @@ export function TabelaDados({
   const idNota = useId()
   const { registro, temNota } = useNotaDaTabela()
   const corte = useCorteDeLinhas(linhas.length, limite)
-  const visiveis = limite === undefined ? linhas : linhas.slice(0, corte.quantas)
+  // L2: ordem escolhida (estado local, sem guardar entre visitas, CA-9): nula é a ordem padrão, a de chegada.
+  const [ordem, setOrdem] = useState<{ chave: string; sentido: SentidoOrdem } | null>(null)
+  const [anuncio, setAnuncio] = useState('')
+  const colunaOrdem = ordem ? colunas.find((c) => c.chave === ordem.chave) : undefined
+  // A coluna ordenada saiu (ou a tabela virou `ordemFixa`): volta à ordem padrão, sem "Voltar" solto.
+  if (ordem && (!colunaOrdem?.ordenar || ordemFixa)) setOrdem(null)
+  // CA-15: com pessoa, nada de barra (nem posição nem destaque, que o componente não tem).
+  const maximos = useMemo(
+    () =>
+      colunas.map((c) => {
+        if (!c.barra || comPessoa) return 0
+        let maior = 0
+        // Linha de amostra insuficiente não ganha barra e, por isso, não entra na escala das outras.
+        linhas.forEach((l, i) => {
+          if (amostraInsuficiente?.(i) === true) return
+          maior = Math.max(maior, numeroDaBarra(valorDaCelula(l[c.chave])))
+        })
+        return maior
+      }),
+    [colunas, linhas, comPessoa, amostraInsuficiente],
+  )
+  const indices = useMemo(() => {
+    const todos = linhas.map((_, i) => i)
+    if (!ordem || !colunaOrdem?.ordenar || ordemFixa) return todos
+    const valores = linhas.map((l) => valorDaCelula(l[ordem.chave]))
+    return ordenarIndices(valores, colunaOrdem.ordenar, ordem.sentido, amostraInsuficiente)
+  }, [linhas, ordem, colunaOrdem, ordemFixa, amostraInsuficiente])
+  const ordenadas = ordem ? indices.map((i) => linhas[i] as LinhaTabela) : linhas
+  const visiveis = limite === undefined ? ordenadas : ordenadas.slice(0, corte.quantas)
+  const acionar = (c: ColunaTabela) => {
+    const proximo: SentidoOrdem | null =
+      ordem?.chave !== c.chave ? 'asc' : ordem.sentido === 'asc' ? 'desc' : null
+    setOrdem(proximo ? { chave: c.chave, sentido: proximo } : null)
+    setAnuncio(
+      proximo
+        ? `Ordenado por ${c.titulo}, ${proximo === 'asc' ? 'crescente' : 'decrescente'}` +
+            (comPessoa && c.ordenar === 'numero' ? `. ${AVISO_ORDEM_PESSOA}` : '')
+        : 'Ordem padrão restaurada',
+    )
+  }
+  const voltarAoPadrao = () => {
+    const chave = ordem?.chave
+    setOrdem(null)
+    setAnuncio('Ordem padrão restaurada')
+    const j = colunas.findIndex((c) => c.chave === chave)
+    document.getElementById(`${idTabela}-ord-${j}`)?.focus()
+  }
+  const celulaComBarra = (
+    c: ColunaTabela,
+    conteudo: LinhaTabela[string],
+    indiceOriginal: number,
+  ) => {
+    const v = valorDaCelula(conteudo)
+    const max = maximos[colunas.indexOf(c)] as number
+    if (!c.barra || comPessoa || max <= 0 || typeof v !== 'number' || v <= 0) {
+      return exibirCelula(conteudo)
+    }
+    if (amostraInsuficiente?.(indiceOriginal) === true) return exibirCelula(conteudo)
+    return (
+      <BarraCelula valor={v} maximo={max}>
+        {exibirCelula(conteudo)}
+      </BarraCelula>
+    )
+  }
   const cortada = limite !== undefined && corte.cortavel
   // A rolagem interna vale para as linhas desenhadas; a largura do cartão, para o total (igual ao expandir e nos dois modos).
-  const longa = visiveis.length > (linhasVisiveis ?? LINHAS_TABELA_LONGA)
+  // Seletor "Linhas visíveis": só onde nada fixa o número (sem `limite`, `linhasVisiveis` nem `ordemFixa`) e com mais de 5 linhas.
+  const [escolha, setEscolha] = useState(LINHAS_PADRAO)
+  const comSeletor =
+    limite === undefined &&
+    linhasVisiveis === undefined &&
+    !ordemFixa &&
+    !semSeletorLinhas &&
+    linhas.length > LINHAS_MINIMO_SELETOR
+  const efetivas =
+    comSeletor && escolha !== LINHAS_PADRAO
+      ? escolha === TODAS
+        ? linhas.length
+        : escolha
+      : linhasVisiveis
+  const longa = visiveis.length > (efetivas ?? LINHAS_TABELA_LONGA)
   useMarcarCartaoLargo(linhas.length)
-  const descrito = [descritoPor, cortada ? idTexto : undefined, temNota ? idNota : undefined]
+  const descrito = [
+    descritoPor,
+    cortada || comSeletor ? idTexto : undefined,
+    temNota ? idNota : undefined,
+  ]
     .filter(Boolean)
     .join(' ')
   return (
@@ -72,7 +189,7 @@ export function TabelaDados({
         rotulo={`Tabela de ${legenda}`}
         testid={codigo ? `tabela-${codigo}` : undefined}
         vertical={longa}
-        linhasVisiveis={linhasVisiveis}
+        linhasVisiveis={efetivas}
       >
         <table
           id={idTabela}
@@ -86,9 +203,31 @@ export function TabelaDados({
                 <th
                   key={c.chave}
                   scope="col"
+                  {...(c.ordenar && !ordemFixa
+                    ? {
+                        // O botão tem o rótulo "Ordenar por X"; o cabeçalho segue chamando-se X ao ler uma célula.
+                        'aria-label': c.titulo,
+                        'aria-sort':
+                          ordem?.chave !== c.chave
+                            ? 'none'
+                            : ordem.sentido === 'asc'
+                              ? 'ascending'
+                              : 'descending',
+                      }
+                    : {})}
                   className={`bg-superficie-2 px-3 py-2 font-semibold ${c.alinhar === 'direita' ? 'text-right' : 'text-left'}${j === 0 ? ' sticky left-0 top-0 z-20' : ' sticky top-0 z-10'}`}
                 >
-                  {c.titulo}
+                  {c.ordenar && !ordemFixa ? (
+                    <CabecalhoOrdenavel
+                      id={`${idTabela}-ord-${j}`}
+                      titulo={c.titulo}
+                      sentido={ordem?.chave === c.chave ? ordem.sentido : null}
+                      controla={idTabela}
+                      aoAcionar={() => acionar(c)}
+                    />
+                  ) : (
+                    c.titulo
+                  )}
                   {c.termo && (
                     <span className="ml-1 inline-block align-middle font-normal">
                       <TermoDica id={c.termo} />
@@ -102,27 +241,37 @@ export function TabelaDados({
             {linhas.length === 0 && (
               <tr>
                 <td colSpan={colunas.length} className="px-3 py-2 text-texto-2">
-                  {vazio}
+                  {vazio === undefined ? (
+                    <>
+                      <span className="block font-medium text-texto">{VAZIO_TITULO}</span>
+                      <span className="block">{VAZIO_ORIENTACAO}</span>
+                    </>
+                  ) : (
+                    vazio
+                  )}
                 </td>
               </tr>
             )}
             {visiveis.map((l, i) => (
-              <tr key={i} className="border-t border-borda">
+              <tr
+                key={indices[i] as number}
+                className="border-t border-borda bg-superficie even:bg-[color-mix(in_srgb,var(--superficie-2)_45%,var(--superficie))] hover:bg-acento-fundo"
+              >
                 {colunas.map((c, j) =>
                   j === 0 ? (
                     <th
                       key={c.chave}
                       scope="row"
-                      className="sticky left-0 min-w-32 bg-superficie px-3 py-2 text-left font-medium"
+                      className="sticky left-0 min-w-32 bg-inherit px-3 py-2 text-left font-medium"
                     >
-                      {l[c.chave]}
+                      {exibirCelula(l[c.chave])}
                     </th>
                   ) : (
                     <td
                       key={c.chave}
                       className={`min-w-28 px-3 py-2 tabular-nums ${c.alinhar === 'direita' ? 'text-right' : ''}`}
                     >
-                      {l[c.chave]}
+                      {celulaComBarra(c, l[c.chave], indices[i] as number)}
                     </td>
                   ),
                 )}
@@ -131,7 +280,30 @@ export function TabelaDados({
           </tbody>
         </table>
       </RegiaoRolavel>
+      <p role="status" className="sr-only">
+        {anuncio}
+      </p>
+      {ordem && (
+        <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-texto-2">
+          <button type="button" onClick={voltarAoPadrao} className="alvo rounded-md underline">
+            Voltar à ordem padrão
+          </button>
+          {comPessoa && colunaOrdem?.ordenar === 'numero' && <p>{AVISO_ORDEM_PESSOA}</p>}
+        </div>
+      )}
       {temNota && <NotaAmostraTabela id={idNota} />}
+      {comSeletor && (
+        <SeletorLinhas
+          escolha={escolha}
+          total={linhas.length}
+          aoEscolher={setEscolha}
+          idTexto={idTexto}
+          idTabela={idTabela}
+          ordem={colunaOrdem ? `ordenada por ${colunaOrdem.titulo}` : 'ordem padrão'}
+          codigo={codigo}
+          {...(unidade ? { unidade } : {})}
+        />
+      )}
       {cortada && (
         <RodapeExpandir
           total={linhas.length}

@@ -797,7 +797,8 @@ describe('detalhes dos componentes de base', () => {
 
   it('TabelaDados vazia mostra a mensagem padrão ou a informada, em todas as colunas', () => {
     const { rerender } = render(<TabelaDados legenda="L" colunas={colunas} linhas={[]} />)
-    expect(screen.getByText('Sem dados.')).toBeInTheDocument()
+    expect(screen.getByText('Sem dados neste recorte.')).toBeInTheDocument()
+    expect(screen.getByText('Amplie o período ou retire um filtro.')).toBeInTheDocument()
     rerender(<TabelaDados legenda="L" colunas={colunas} linhas={[]} vazio="Nada aqui" codigo="X" />)
     expect(screen.getByText('Nada aqui')).toBeInTheDocument()
     expect(screen.getByTestId('tabela-X')).toBeInTheDocument()

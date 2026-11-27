@@ -8,7 +8,7 @@ export const NOTAS_TATICO = {
     comoSeCalcula:
       'Começa quando o pedido entra e termina quando ele é entregue. O tempo é dividido em quatro etapas. Fila: do pedido até a equipe se comprometer com ele. Espera: depois do compromisso, o tempo parado em coluna de fila ou bloqueado. Execução: o tempo em coluna de trabalho. Homologação: o tempo na validação, antes da entrega. Cada etapa mostra o tempo típico (a mediana: metade dos pedidos levou menos, metade levou mais). Essas medianas não somam o total, porque a mediana de cada etapa e a mediana do total são calculadas cada uma por si. Só entram as entregas das últimas 12 semanas, e uma prioridade com menos de 20 entregas não aparece.',
     comoLer:
-      'Cada cor é uma etapa, e cada etapa pede uma ação de um responsável diferente: Fila é de quem prioriza; Espera, do fluxo do time; Execução, do time que faz; Homologação, de quem valida no negócio. O número ao lado da prioridade é o prazo seguro (P85): em 85 de cada 100 pedidos o total ficou nesse número de dias úteis ou menos. Fila grande quer dizer pedido esperando para começar; não quer dizer equipe lenta.',
+      'Cada cor é uma etapa, e cada etapa pede uma ação de um responsável diferente: Fila é de quem prioriza; Espera, do fluxo do time; Execução, do time que faz; Homologação, de quem valida no negócio. O número ao lado da prioridade é o prazo seguro (P85) do tempo total, do dia em que o pedido entra até a entrega: em 85 de cada 100 pedidos o total ficou nesse número de dias úteis ou menos. No cartão de prazo combinado (T2) o P85 é outro, medido do início do trabalho até a entrega. Fila grande quer dizer pedido esperando para começar; não quer dizer equipe lenta.',
     meta: 'Publicar por prioridade e reduzir a fila.',
     cuidados:
       'Expor a fila costuma incomodar no primeiro ciclo; leia com a demanda × capacidade: "temos mais pedidos do que capacidade", não "o time é lento". Aceite fica fora (medido à parte).',
@@ -17,7 +17,7 @@ export const NOTAS_TATICO = {
     oQueE:
       'De cada 100 demandas entregues, quantas ficaram prontas dentro do prazo combinado para a sua prioridade (SLE). O tempo conta do início do trabalho até a entrega, em dias úteis.',
     comoSeCalcula:
-      'O prazo combinado (SLE) de cada prioridade é o prazo seguro (P85): o prazo em que 85 de cada 100 demandas daquela prioridade ficaram prontas, publicado com data. Entre as entregas das últimas 12 semanas, contamos quantas levaram esse prazo ou menos. Cartão sem prioridade fica fora e é contado à parte. O prazo combinado só vale depois de 60 dias de dados limpos e 20 entregas na prioridade; antes disso aparece "SLE ainda não definido".',
+      'O prazo combinado (SLE) de cada prioridade é o prazo seguro (P85) do ciclo, contado do início do trabalho até a entrega (sem a fila anterior ao início, ao contrário do lead time do T1): o prazo em que 85 de cada 100 demandas daquela prioridade ficaram prontas, publicado com data. Entre as entregas das últimas 12 semanas, contamos quantas levaram esse prazo ou menos. Cartão sem prioridade fica fora e é contado à parte. O prazo combinado só vale depois de 60 dias de dados limpos e 20 entregas na prioridade; antes disso aparece "SLE ainda não definido".',
     comoLer:
       'Se o resultado está bem abaixo da meta, as entregas estão passando do prazo combinado; se está sempre perto de 100%, o prazo combinado pode estar folgado demais. Cada prioridade tem o seu prazo, não há um prazo único. O mapa de calor mostra, para as entregas que passaram do prazo, em qual etapa o tempo mais pesou (Fila, Espera, Execução ou Homologação); quanto mais escura a célula, mais entregas.',
     meta: '85% por prioridade.',
@@ -28,12 +28,12 @@ export const NOTAS_TATICO = {
     oQueE:
       'Em que tipo de trabalho as entregas do período foram gastas: produto novo, habilitador, correção em produção ou saúde técnica e de processo. Cada demanda entregue conta uma vez, pelo tipo do card.',
     comoSeCalcula:
-      'Entram as demandas entregues no período filtrado. Cada uma cai em uma só fatia, conforme o tipo do card: Produto (Item de trabalho, História, Gestão, Acompanhamento de atividades e qualquer tipo sem categoria própria), Habilitador (Enabler: o que prepara o terreno para outras entregas), Correção em produção (Incidente de Produção, Bug de Produção, Chamado) e Saúde técnica e de processo (Débito técnico, Processos, Kaizen, Otimização de processo). Bug interno fica fora, projeto e frente acima não mudam a fatia, e o setor é só filtro. O percentual de cada fatia é as entregas dela ÷ todas as entregas. Você pode contar por itens (quantas demandas) ou por dias úteis em execução (quanto tempo de trabalho cada uma tomou).',
+      'Entram as demandas entregues no período filtrado. Cada uma cai em uma só fatia, conforme o tipo do card: Produto (Trabalho de produto e qualquer tipo sem categoria própria), Habilitador (o que prepara o terreno para outras entregas), Correção em produção (Defeito em produção, Incidente, Requisição) e Saúde técnica e de processo (Dívida técnica, Melhoria). Os nomes são os do filtro Tipo de demanda. Bug interno fica fora, projeto e frente acima não mudam a fatia, e o setor é só filtro. O percentual de cada fatia é as entregas dela ÷ todas as entregas. Você pode contar por itens (quantas demandas) ou por tempo em execução, que aqui é o ciclo inteiro: os dias úteis do início do trabalho até a entrega, com esperas e bloqueios dentro. Não é o bloco Execução do T1, que conta só o tempo em coluna de trabalho.',
     comoLer:
       'Mostra como o trabalho se dividiu de fato; não compara com nenhum combinado. Uma fatia com menos de 20 entregas mostra só a contagem, sem percentual (com poucas entregas o percentual enganaria), e por isso a soma dos percentuais na tela pode ficar abaixo de 100%.',
     meta: 'Sem meta numérica.',
     cuidados:
-      'Contar cards distorce quando os tamanhos diferem muito; use o tempo em execução para conferir. Critério com data: o Enabler passou a ser Habilitador em 17/11/2026 (marca no gráfico).',
+      'Contar cards distorce quando os tamanhos diferem muito; use o tempo de ciclo (do início à entrega) para conferir. Critério com data: o Enabler passou a ser Habilitador em 17/11/2026 (marca no gráfico).',
   },
   T4: {
     oQueE:
@@ -49,7 +49,7 @@ export const NOTAS_TATICO = {
     oQueE:
       'Quanto do trabalho que chega só existe porque algo feito antes não saiu certo (correção, retrabalho). Conta, por sistema ou por área, quantos pedidos são de falha em relação a todos os pedidos.',
     comoSeCalcula:
-      'Cada pedido que chegou no período é classificado pela origem da demanda; os de origem "falha" são a demanda de falha. Parcela de falha = pedidos de falha ÷ todos os pedidos. Grupo com menos de 20 itens não mostra a parcela.',
+      'Cada pedido que chegou no período é classificado pela origem da demanda; os de origem "falha" são a demanda de falha. Parcela de falha = pedidos de falha ÷ todos os pedidos. Grupo com menos de 20 itens não mostra a parcela. A variação do cartão compara o período escolhido com o mesmo período seis meses antes, com a mesma conta.',
     comoLer:
       'Trabalho de falha é o que pode deixar de existir se a causa for tratada, em vez de apenas ser feito mais rápido. A barra mostra de onde vem cada falha (a origem). Esta tela fala de sistemas e áreas, não de pessoas, e não serve para ranquear.',
     meta: '−15% ao semestre nos dois sistemas mais afetados.',
