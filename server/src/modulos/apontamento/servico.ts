@@ -22,8 +22,10 @@ const FLAGS_DA_CLASSIFICACAO = FLAGS_QUALIDADE.slice(0, 3);
 const BIT_SEM_INICIATIVA = 8;
 /** Lançamento em card sem time (frente, projeto, fora do escopo, ainda não projetado): entra nas somas e é a opção "Sem time". */
 const EQUIPE_SEM_ID = 'sem-time';
+/** E6.296: todo rótulo vindo da origem (título, tipo, equipe, setor, subgrupo) respeita o teto do contrato; acima dele a resposta inteira cairia em 500. */
+export const cortar = (rotulo: string): string => (rotulo.length > MAX_ROTULO ? rotulo.slice(0, MAX_ROTULO) : rotulo);
 const equipeDe = (nome: string | null): { id: string; rotulo: string } =>
-  nome === null || slug(nome) === '' ? { id: EQUIPE_SEM_ID, rotulo: 'Sem time' } : { id: slug(nome), rotulo: nome };
+  nome === null || slug(nome) === '' ? { id: EQUIPE_SEM_ID, rotulo: 'Sem time' } : { id: slug(nome), rotulo: cortar(nome) };
 
 /** Slugs do filtro `equipe` levados aos nomes de `dim_card.equipe` (e a marca do card sem time); sem filtro, `undefined`. */
 export function filtroDeEquipe(slugs: readonly string[] | undefined, nomes: readonly string[]): FiltroEquipe | undefined {
@@ -41,7 +43,7 @@ export const setorDe = (quadroId: string | null, mapa: SetoresPorQuadro): { id: 
 
 /** Mapa do dicionário de setores (nome com slug vazio não vira setor: cai em "Sem setor"). Dois quadros com o mesmo nome dividem o mesmo id. */
 export function setoresPorQuadro(linhas: readonly { id: string; nome: string }[]): SetoresPorQuadro {
-  return new Map(linhas.filter((l) => slug(l.nome) !== '').map((l) => [l.id, { id: slug(l.nome), rotulo: l.nome }]));
+  return new Map(linhas.filter((l) => slug(l.nome) !== '').map((l) => [l.id, { id: slug(l.nome), rotulo: cortar(l.nome) }]));
 }
 
 /**
@@ -127,11 +129,11 @@ function linhaDaBiblioteca(l: LinhaBruta, rotulosSubgrupo: ReadonlyMap<string, s
     data: l.data,
     segundos: l.segundos,
     // uma entrada por categoria do card (`dim_card.tipo`); `id` = menor `type_id` da categoria, em dígitos (valor aceito pelo filtro `tipo`)
-    tipo: l.typeId === null || l.tipo === null ? { id: TIPO_SEM_ID, rotulo: 'Sem tipo no BusinessMap' } : { id: cat.idDaCategoria.get(l.typeId) as string, rotulo: l.tipo },
+    tipo: l.typeId === null || l.tipo === null ? { id: TIPO_SEM_ID, rotulo: 'Sem tipo no BusinessMap' } : { id: cat.idDaCategoria.get(l.typeId) as string, rotulo: cortar(l.tipo) },
     equipe: equipeDe(l.equipe),
     setor: setorDe(l.quadroId, setores),
-    projeto: { id: l.projetoId ?? ID_SEM_PROJETO, rotulo: l.projetoTitulo ?? (l.projetoId === null ? 'Sem iniciativa' : `Card ${l.projetoId}`), foraDoEscopo: l.foraDoEscopo },
-    subgrupo: { id: l.subgrupo, rotulo: rotulosSubgrupo.get(l.subgrupo) ?? ROTULO_RESIDUAL[l.subgrupo] ?? l.subgrupo },
+    projeto: { id: l.projetoId ?? ID_SEM_PROJETO, rotulo: cortar(l.projetoTitulo ?? (l.projetoId === null ? 'Sem iniciativa' : `Card ${l.projetoId}`)), foraDoEscopo: l.foraDoEscopo },
+    subgrupo: { id: l.subgrupo, rotulo: cortar(rotulosSubgrupo.get(l.subgrupo) ?? ROTULO_RESIDUAL[l.subgrupo] ?? l.subgrupo) },
     subtarefa: l.emSubtarefa ? { id: 'em-subtarefa', rotulo: 'Em subtarefa' } : { id: 'direto-no-card', rotulo: 'Direto no card' },
     semIniciativa: l.projetoId === null || (l.flags & BIT_SEM_INICIATIVA) !== 0,
     flags: flagsDaMascara(l.flags),
