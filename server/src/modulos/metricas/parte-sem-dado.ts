@@ -81,6 +81,15 @@ export function comCorteDaSerieO1(id: MetricaId, resultado: unknown, ligado: boo
   return { ...r, serie };
 }
 
+/**
+ * K-711: o S12 real passa a receber a extensão da reincidência, e a biblioteca deriva `excecaoSla` da mesma extensão. A fonte da exceção de SLA
+ * segue inexistente (coluna sempre falsa; D9), então o valor não vale: volta a `null`, para a nota própria e nunca um 0% falso. Só publicação.
+ */
+export function semExcecaoSlaS12(id: MetricaId, resultado: unknown): unknown {
+  if (id !== 'S12') return resultado;
+  return { ...(resultado as Linha), excecaoSla: null };
+}
+
 /** Pedido 099 (D9): o S12 sem fonte da exceção de SLA (`excecaoSla: null`) traz a nota. Só publicação: nada é recalculado. */
 export function comNotaS12SemFonte(id: MetricaId, resultado: unknown): unknown {
   if (id !== 'S12') return resultado;
