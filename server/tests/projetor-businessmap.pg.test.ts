@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { TIMES_PROPRIOS } from '../migrations/0019_bm_carga_inicial_times.js';
 import { revisionIdDaTransicao } from '../src/modulos/businessmap/allow-list.js';
 import { coletarCards } from '../src/modulos/businessmap/coleta.js';
-import { projetarBusinessMap, TABELAS_LIMPAS_NA_RECONSTRUCAO } from '../src/modulos/businessmap/projetor.js';
+import { projetarBusinessMap, VERSAO_PROJETOR, TABELAS_LIMPAS_NA_RECONSTRUCAO } from '../src/modulos/businessmap/projetor.js';
 import { gravarStgCard, gravarStgRevision } from '../src/modulos/businessmap/staging.js';
 import { montarEsquemas, prefixoDeTeste } from '../src/plataforma/db/esquemas.js';
 import { migrar } from '../src/plataforma/db/migrar.js';
@@ -129,7 +129,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     expect((await dono.query(`SELECT tipo FROM ${E.bm}.evt_card WHERE card_id = $1`, [id])).rows).toEqual([{ tipo: 'criado' }]);
     expect(await n('dim_card_versao', 'card_id = $1', [id])).toBe(1);
     const ctl = await unico<{ status: string; tarefa: string; versao_coletor: string }>(`SELECT status, tarefa, versao_coletor FROM ${E.bm}.ctl_coleta WHERE coleta_id = $1`, [r.coletaId]);
-    expect(ctl).toEqual({ status: 'sucesso', tarefa: 'projecao', versao_coletor: 'bm-f4/4' });
+    expect(ctl).toEqual({ status: 'sucesso', tarefa: 'projecao', versao_coletor: VERSAO_PROJETOR });
     const entidades = (await dono.query<{ entidade: string }>(`SELECT entidade FROM ${E.bm}.ctl_coleta_contagem WHERE coleta_id = $1`, [r.coletaId])).rows.map((x) => x.entidade);
     expect(entidades).toEqual(expect.arrayContaining(['projecao_card', 'projecao_transicao', 'projecao_evento', 'projecao_versao']));
     expect(entidades.every((e) => /^[a-z_]+$/.test(e))).toBe(true);
@@ -218,7 +218,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     const frente = await staging(novo({ type_id: TIPO.produto, workflow_id: Number(WF), column_id: COL.FF }), [transicao(COL.FF, t(2), null, WF)]);
     const entregueDepoisMudou = await staging(novo(), [transicao(COL.E, t(2)), transicao(COL.FF, t(9), null, WF)]);
     const abertoMudou = await staging(novo(), [transicao(COL.F, t(2)), transicao(COL.FF, t(9), null, WF)]);
-    await projetar();
+    await projetar({ tiposNomeReal: true });
     expect(await dim(frente)).toMatchObject({ granularidade: 'frente', tipo: 'Story', equipe: TIME_A });
     expect(await dim(entregueDepoisMudou)).toMatchObject({ granularidade: 'story', equipe: TIME_A });
     expect(await dim(abertoMudou)).toMatchObject({ granularidade: 'frente' });
