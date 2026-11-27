@@ -38,9 +38,10 @@ export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
 
   const nomeProjeto = (id: string | null) =>
     id ? (ctx.idx.porId.get(id) as DimCard).titulo : 'Sem projeto'
+  const SEM_PROJETO = '-'
   const porProj = new Map<string, number>()
   for (const m of abertas) {
-    const k = m.projetoId ?? '-'
+    const k = m.projetoId ?? SEM_PROJETO
     porProj.set(k, (porProj.get(k) ?? 0) + 1)
   }
   const limite = ctx.idx.base.config.limite_frentes
@@ -53,14 +54,15 @@ export function calcularT7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT7 {
     janelaPercentis: janela,
     kpis: {
       frentesEmAndamento: abertas.length,
-      projetosComFrentes: porProj.size,
+      // K-695: o grupo Sem projeto segue em `porProjeto`, como linha à parte, mas não é um projeto: fica fora da contagem.
+      projetosComFrentes: [...porProj.keys()].filter((k) => k !== SEM_PROJETO).length,
       limiteFrentes: limite,
       acimaDoLimite: limite === null ? null : abertas.length > limite,
     },
     porProjeto: ordenarNeutro(
       [...porProj.entries()].map(([id, abertasN]) => ({
         projetoId: id,
-        projeto: nomeProjeto(id === '-' ? null : id),
+        projeto: nomeProjeto(id === SEM_PROJETO ? null : id),
         abertas: abertasN,
       })),
       (x) => [-x.abertas, x.projetoId],

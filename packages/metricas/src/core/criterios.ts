@@ -575,6 +575,18 @@ export const VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (K-695, achado N17 do exploratório): o T7 deixou de contar o grupo Sem projeto como um projeto em `projetosComFrentes`
+ * (13 virou 12 no caso observado). O grupo segue como linha à parte da lista por projeto; as frentes abertas não mudam.
+ */
+export const VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA: VersaoCriterio = {
+  id: 'criterio-2026-11-26-t7-sem-projeto-nao-conta',
+  data: '2026-11-26',
+  descricao:
+    'T7 (fluxo de frentes): a contagem de projetos com frentes em andamento deixou de incluir o grupo Sem projeto; o grupo continua como linha à parte da lista e as frentes abertas não mudam',
+  afeta: ['T7'],
+}
+
+/**
  * Pedido 113 (E18.44, decisão do dono 34a, 2026-11-24): no O21, coluna final para coluna final não conta como volta nem como reabertura;
  * reabertura é só sair de "Entregue" para uma etapa anterior.
  */
@@ -681,6 +693,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_TRES_RELOGIOS,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
+  VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
