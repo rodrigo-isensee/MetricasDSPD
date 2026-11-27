@@ -1826,3 +1826,5 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:45: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-176.md 2ee3a1a2ed97d1d208fd28a2068823049582ac8a212e5e43f061768464cf3a3f
 - 2026-11-27 16:45: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-150.md 8171af78c878ad2ffa88bf6f44ad6d32e7020f7c546249eb7e0b0728282321d0
 - 2026-11-27 16:45: E6.533 QA do K-714 aprovado (d0a76185, outro repositório); K-714 enfileirado no front pelo Jarvis (16:50). E6.527 review da B1a revalidado e aprovado (dea779b25); os três portões aprovados; B1a vai ao grupo 0.13.0. E6.531 QA do W3-1 reprovado (A1 a A3, testes fora do diff); volta E6.535. E6.526 tendência pela 11a entregue; portões E6.536 e E6.537.
+- 2026-11-27 16:47: E6.530 review do W3-1 revalidado e aprovado (e3c2c7c56; A1 recomendado = A3 do QA, já na volta E6.535). Depois da volta, só o QA revalida (testes).
+- 2026-11-27 16:47: Portão 16:47: grupo 0.12.0 verde e na develop do back (!328 6c8f36fc); a subida sai quando a fila esvaziar. Depois da publicação: front da tela do K-600 (troca de pacote) e do K-750 (O7 nos meses mostrados).
