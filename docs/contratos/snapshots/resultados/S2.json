@@ -351,6 +351,12 @@
         "additionalProperties": false
       }
     },
+    "foraSemAtribuicao": {
+      "type": "number"
+    },
+    "semPrimeiroAtendimento": {
+      "type": "number"
+    },
     "notas": {
       "type": "array",
       "items": {

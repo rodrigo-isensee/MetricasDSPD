@@ -376,6 +376,25 @@
       ],
       "additionalProperties": false
     },
+    "semLimite": {
+      "type": "boolean",
+      "const": true
+    },
+    "semFonteHoras": {
+      "type": "object",
+      "properties": {
+        "times": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "times"
+      ],
+      "additionalProperties": false
+    },
     "notas": {
       "type": "array",
       "items": {

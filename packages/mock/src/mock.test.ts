@@ -104,7 +104,8 @@ describe('invariantes do BusinessMap', () => {
       if (!c.card_pai) continue
       const pai = ids.get(c.card_pai)
       expect(pai, `pai de ${c.card_id}`).toBeDefined()
-      expect(ordem[pai?.granularidade ?? 'story']).toBe(ordem[c.granularidade] + 1)
+      expect(c.granularidade, 'granularidade do card gerado').not.toBeNull()
+      expect(ordem[pai?.granularidade ?? 'story']).toBe(ordem[c.granularidade ?? 'story'] + 1)
     }
     expect(
       base.bm.cards.some(

@@ -21,6 +21,7 @@ function base(
     pessoas?: Record<string, number>
     piso?: number
     porColuna?: boolean
+    semFonte?: boolean
   },
 ): BaseBM {
   const b = umaBase([{ id: 'W1', criado: '2026-09-01T09:00-03:00', trilha }])
@@ -33,6 +34,7 @@ function base(
       ...(extra.porColuna === false ? {} : { limite_wip_por_coluna: true }),
       equipes: nomes.map((nome) => ({ nome, sistemas: [] })),
       ...(extra.pessoas ? { pessoas_por_time: extra.pessoas } : {}),
+      ...(extra.semFonte ? { horas_sem_fonte: true } : {}),
       ...(extra.piso !== undefined ? { piso_pessoas_por_time: extra.piso } : {}),
     },
   }
@@ -93,5 +95,19 @@ describe('O1: aviso de piso de pessoas por time', () => {
     expect(
       o1(base(nomes, {}, { pessoas: {}, piso: 2, porColuna: false })).avisoPisoTime,
     ).toBeUndefined()
+  })
+
+  // K-754 (A2 = a): fonte de horas vazia = sem informação; o time sem limite no BusinessMap não é 0 pessoas.
+  it('K-754: fonte de horas vazia tira o aviso de piso e marca o time sem limite como sem fonte de horas; time com limite no BusinessMap fica de fora', () => {
+    const r = o1(base(nomes, { 'Equipe A': 3 }, { pessoas: {}, piso: 2, semFonte: true }))
+    expect(r.avisoPisoTime).toBeUndefined()
+    expect(r.semFonteHoras).toEqual({ times: ['Equipe B', 'Equipe C', 'Equipe D'] })
+    expect(r.hoje.limite).toBe(0)
+  })
+
+  it('K-754: com a fonte de horas presente, o time de 0 ou 1 pessoa segue com o aviso e sem semFonteHoras', () => {
+    const r = o1(base(['Equipe A'], {}, { pessoas: { 'Equipe Z': 5 }, piso: 2 }), ['equipe-a'])
+    expect(r.avisoPisoTime).toEqual({ piso: 2, times: ['Equipe A'] })
+    expect(r.semFonteHoras).toBeUndefined()
   })
 })

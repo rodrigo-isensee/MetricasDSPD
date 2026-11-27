@@ -348,8 +348,8 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":26,"cliente":67.33,"time":27.01,"indicePct":59.88},
-        {"mes":"2026-09","n":27,"cliente":66.12,"time":23.81,"indicePct":63.99}
+        {"mes":"2026-07","n":38,"cliente":64.67,"time":27.5,"indicePct":57.47},
+        {"mes":"2026-08","n":26,"cliente":67.33,"time":27.01,"indicePct":59.88}
       ]
     }
   ]

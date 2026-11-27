@@ -21,7 +21,7 @@ export const tipoFiltroSchema = z
   .refine((t) => t !== 'Iniciativa', 'Iniciativa é tipo de projeto, só no FL3')
 export type TipoFiltro = z.infer<typeof tipoFiltroSchema>
 
-/** Ids dos tipos fixos na URL e nas opções de filtro (spec de UX 2.5). Tipo com nome real usa o slug do nome como id. */
+/** Ids dos tipos fixos na URL e nas opções de filtro (spec de UX 2.5). Tipo com nome real não está aqui: o id dele é o slug que o servidor devolve em `opcoes.tipos` (K-636, A4 do review do 113); `idDoTipo` não calcula slug e devolve o próprio rótulo. */
 export const TIPO_ID: Record<(typeof TIPOS_FILTRO)[number], string> = {
   Incidente: 'incidente',
   Requisição: 'requisicao',

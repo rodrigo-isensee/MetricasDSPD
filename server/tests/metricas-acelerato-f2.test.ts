@@ -24,11 +24,12 @@ describe('extrasAC (D-9 e D-10)', () => {
     expect(e.semAgenteFora).toBe(vazio);
     expect(e.extensao).toBeUndefined();
   });
-  it('sem agente fica fora da base de SLA; sim vira reincidente, não é informado, sem resposta e nulo ficam fora do denominador (066)', () => {
+  it('sem agente fica marcado na base de SLA (K-708: a biblioteca o deixa fora e conta); sim vira reincidente, não é informado, sem resposta e nulo ficam fora do denominador (066)', () => {
     const b = montarBaseAC({ chamados: [linha('1'), linha('2'), linha('3'), linha('4')], etapas: [], alvos: [], criterios: [] });
     const e = extrasAC(b, [linha('1', { com_agente: false, reincidente_90d: 'sim' }), linha('2', { reincidente_90d: 'nao' }), linha('3', { reincidente_90d: 'sem_resposta' }), linha('4', { reincidente_90d: null })]);
-    expect(e.semAgenteFora.chamados.map((c) => c.chamado_id)).toEqual(['2', '3', '4']);
-    expect(b.chamados).toHaveLength(4);
+    expect(e.semAgenteFora.chamados.map((c) => c.chamado_id)).toEqual(['1', '2', '3', '4']);
+    expect(e.semAgenteFora.chamados.filter((c) => c.sem_agente === true).map((c) => c.chamado_id)).toEqual(['1']);
+    expect(b.chamados.some((c) => c.sem_agente === true)).toBe(false);
     expect(e.extensao).toEqual({ causasRaiz: {}, reabertoDe: { '1': '1' }, reincidenteAusente: { '3': true, '4': true } });
   });
 });

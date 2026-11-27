@@ -31,7 +31,7 @@ export function apuraveisComDia(
   f: FiltrosSustentacao,
 ): { x: ChamadoCalc; dia: number }[] {
   return selecionarAC(ctx, f)
-    .filter((x) => x.apuravel && x.c.data_finalizado !== null)
+    .filter((x) => x.apuravel && x.c.sem_agente !== true && x.c.data_finalizado !== null)
     .map((x) => ({ x, dia: diaLocal(x.c.data_finalizado as number, ctx.cal) }))
 }
 
@@ -58,11 +58,15 @@ export function aderenciaPorPrioridade(
 /** S2: aderência ao SLA por prioridade, separando primeiro atendimento de restauração. */
 export function calcularS2(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS2 {
   const periodo = periodoDe(ctx, f)
-  const xs = selecionarAC(ctx, f).filter(
+  const doPeriodo = selecionarAC(ctx, f).filter(
     (x) => x.apuravel && noIntervalo(ctx, x.c.data_finalizado, periodo),
   )
+  // K-708 (D-9): sem agente fica fora da base do SLA, mas a base diz quantos (a tela explica a diferença para o S4).
+  const xs = doPeriodo.filter((x) => x.c.sem_agente !== true)
   return {
     base: baseAmostral(xs.length, 'chamados fechados', periodo),
+    foraSemAtribuicao: doPeriodo.length - xs.length,
+    semPrimeiroAtendimento: xs.filter((x) => x.c.status_sla_pa === null).length,
     criterios: criterios('S2', periodo, periodo, ctx),
     prioridades: aderenciaPorPrioridade(xs, f),
   }

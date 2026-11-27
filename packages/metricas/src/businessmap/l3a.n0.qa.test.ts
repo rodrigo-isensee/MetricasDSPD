@@ -70,3 +70,15 @@ describe('QA L3a: n = 0 não gera irmão', () => {
       )
     })
 })
+
+describe('O11: período invertido (de depois de ate) não tem mês', () => {
+  it('sem linhas, base 0 e sem semanas de backlog pronto', () => {
+    const r = calcularO11(ctxDe([]), {
+      ...F,
+      periodo: { tipo: 'custom', de: '2026-10-09', ate: '2026-09-30' },
+    })
+    expect(r.meses).toEqual([])
+    expect(r.semanasDeBacklogPronto).toBeNull()
+    expect(r.base.n).toBe(0)
+  })
+})

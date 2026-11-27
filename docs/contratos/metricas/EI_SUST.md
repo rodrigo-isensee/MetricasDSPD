@@ -353,6 +353,19 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
       },
       "serie": [
         {
+          "mes": "2026-07",
+          "n": 13,
+          "cliente": null,
+          "time": null,
+          "indicePct": null,
+          "filaInicial": null,
+          "espera": null,
+          "medianasAmostraPequena": {
+            "n": 13,
+            "valor": {"cliente":12.73,"time":1.45,"indicePct":88.64,"filaInicial":0.12,"espera":11.21}
+          }
+        },
+        {
           "mes": "2026-08",
           "n": 12,
           "cliente": null,
@@ -363,19 +376,6 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           "medianasAmostraPequena": {
             "n": 12,
             "valor": {"cliente":12.37,"time":1.56,"indicePct":87.38,"filaInicial":0.12,"espera":10.92}
-          }
-        },
-        {
-          "mes": "2026-09",
-          "n": 3,
-          "cliente": null,
-          "time": null,
-          "indicePct": null,
-          "filaInicial": null,
-          "espera": null,
-          "medianasAmostraPequena": {
-            "n": 3,
-            "valor": {"cliente":15.08,"time":1.43,"indicePct":90.49,"filaInicial":0.09,"espera":11.65}
           }
         }
       ]
@@ -399,6 +399,15 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
       },
       "serie": [
         {
+          "mes": "2026-07",
+          "n": 60,
+          "cliente": 14.51,
+          "time": 3.8,
+          "indicePct": 73.8,
+          "filaInicial": 0.27,
+          "espera": 7.32
+        },
+        {
           "mes": "2026-08",
           "n": 55,
           "cliente": 14.66,
@@ -406,15 +415,6 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
           "indicePct": 74.75,
           "filaInicial": 0.28,
           "espera": 7.39
-        },
-        {
-          "mes": "2026-09",
-          "n": 31,
-          "cliente": 14.66,
-          "time": 3.49,
-          "indicePct": 76.2,
-          "filaInicial": 0.33,
-          "espera": 8.85
         }
       ]
     }

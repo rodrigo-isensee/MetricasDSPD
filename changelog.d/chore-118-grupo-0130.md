@@ -1,0 +1,3 @@
+### Alterado
+
+- Pacotes @metricas-dspd/contratos, @metricas-dspd/metricas e @metricas-dspd/mock sobem para 0.13.0, os três na mesma versão (ADR 0034): o grupo 0.13.0 junta, numa branch de integração só, W3-1 (Visão geral: K-686 e K-734), W3-2 (bases da sustentação: K-708), W3-6 (testes dos recomendados: K-795, K-796 e K-788), W3-7 (tipos do Acelerato: K-667, K-636 e K-601), K-754 (O1 com a fonte de horas vazia) e B1a (K-656: séries mensais cobrem exatamente o período escolhido). Sobe a versão menor porque o contrato ganha campos novos compatíveis (`semLimite` e `semFonteHoras` no O1), como descrevem os fragmentos de cada item (pedido 118, E6.546).

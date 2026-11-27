@@ -280,15 +280,14 @@ describe('O6 previsibilidade e O8 tamanho', () => {
 })
 
 describe('O11, O14 e O16', () => {
-  it('O11: período sem fim de mês não tem retrato nem semanas de backlog pronto', () => {
+  it('O11: período que termina no meio do mês tem um retrato parcial no fim do período (K-656)', () => {
     const r = calcularMetrica(
       'O11',
       { ...F, periodo: { tipo: 'custom', de: '2026-10-02', ate: '2026-10-05' } },
       { bm: bmDe(cards(3, 0)), ac: ctxMock.ac },
     )
-    expect(r.meses).toEqual([])
-    expect(r.semanasDeBacklogPronto).toBeNull()
-    expect(r.base.n).toBe(0)
+    expect(r.meses.map((m) => [m.mes, m.emAndamento])).toEqual([['2026-10', true]])
+    expect(r.base.n).toBe((r.meses[0]?.definicao ?? -1) + (r.meses[0]?.prontos ?? -1))
   })
 
   it('O11: card sem transição ainda não está em definição nem pronto', () => {

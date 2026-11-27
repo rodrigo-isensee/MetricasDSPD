@@ -62,13 +62,23 @@ describe('O1 contra o limite da coluna (H-12)', () => {
     expect(r.serie.every((s) => !s.acimaDoLimite)).toBe(true)
     expect(r.diasDentroDoLimite.status).toBe('insuficiente')
     expect(r.statusMeta).toBe('sem-referencia')
+    // A1 do review (W3-1): o próprio O1 expõe a marca; a Visão geral só a lê.
+    expect(r.semLimite).toBe(true)
   })
 
-  it('base semeada com limite 0 mantém a regra anterior (tudo acima do limite)', () => {
+  it('com limite no recorte, o O1 não leva `semLimite`', () => {
+    const b = base({ 'Equipe A': 3 }, true)
+    b.cards[0]!.quadro_id = '35'
+    const r = calcularO1(criarContextoBM(b, HOJE_TESTE, CALENDARIO_PADRAO), F)
+    expect(r).not.toHaveProperty('semLimite')
+  })
+
+  it('base semeada com limite 0 mantém a regra anterior (tudo acima do limite) e sem `semLimite`', () => {
     const r = calcularO1(criarContextoBM(base({}, false), HOJE_TESTE, CALENDARIO_PADRAO), {
       ...F,
       equipe: [],
     })
+    expect(r).not.toHaveProperty('semLimite')
     expect(r.hoje).toMatchObject({ total: 1, limite: 0, acimaDoLimite: 1 })
   })
 

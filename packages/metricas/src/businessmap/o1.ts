@@ -55,14 +55,16 @@ export function calcularO1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO1 {
   // K-737 e A3 da segurança: time do recorte sem limite no BusinessMap e com menos pessoas que o piso: sem limite calculado, com aviso. Time ausente da contagem
   // (0 pessoas com horas em 28 dias) conta como 0 e recebe o mesmo aviso, para o aviso não separar "0" de "1". Só quando a contagem existe (`pessoas_por_time` definido).
   const piso = cfg.piso_pessoas_por_time
-  const abaixoDoPiso =
+  // K-754 (A2 = a): com a fonte de horas vazia (`horas_sem_fonte`), o time sem limite no BusinessMap é "sem informação", nunca 0 pessoas: sai do aviso de piso e vai para `semFonteHoras`.
+  const semLimiteNoBm =
     cfg.limite_wip_por_coluna === true && cfg.pessoas_por_time !== undefined && piso !== undefined
-      ? equipesSel
-          .map((e) => e.nome)
-          .filter(
-            (n) => (cfg.limite_wip_fluxo[n] ?? 0) <= 0 && (cfg.pessoas_por_time?.[n] ?? 0) < piso,
-          )
+      ? equipesSel.map((e) => e.nome).filter((n) => (cfg.limite_wip_fluxo[n] ?? 0) <= 0)
       : []
+  const horasSemFonte = cfg.horas_sem_fonte === true
+  const semFonteHoras = horasSemFonte ? semLimiteNoBm : []
+  const abaixoDoPiso = horasSemFonte
+    ? []
+    : semLimiteNoBm.filter((n) => (cfg.pessoas_por_time?.[n] ?? 0) < (piso as number))
 
   const dias = diasUteisNoIntervalo(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.cal)
   const {
@@ -135,9 +137,11 @@ export function calcularO1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO1 {
           ? 'dentro'
           : 'fora'
         : 'sem-referencia',
+    ...(semLimite ? { semLimite: true as const } : {}),
     ...(abaixoDoPiso.length > 0
       ? { avisoPisoTime: { piso: piso as number, times: abaixoDoPiso } }
       : {}),
+    ...(semFonteHoras.length > 0 ? { semFonteHoras: { times: semFonteHoras } } : {}),
     ...statusMetaAmostraPequena(
       diasDentroDoLimite.n,
       semLimite ? null : diasDentroDoLimite.pct,

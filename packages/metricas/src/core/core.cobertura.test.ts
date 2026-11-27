@@ -176,7 +176,7 @@ describe('janela e séries', () => {
     expect(sem.at(-1)?.emAndamento).toBe(true)
     expect(sem[0]?.emAndamento).toBe(false)
     const mes = mesesEntre(ini, fim, fim)
-    expect(mes[0]?.chave).toBe('2026-02')
+    expect(mes[0]).toMatchObject({ chave: '2026-01', parcial: true })
     expect(mes.at(-1)).toMatchObject({ chave: '2026-10', emAndamento: true })
     const tri = trimestresEntre(ini, fim, fim)
     expect(tri.map((t) => t.chave)).toEqual(['2026-T1', '2026-T2', '2026-T3', '2026-T4'])

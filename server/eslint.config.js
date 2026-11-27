@@ -107,7 +107,8 @@ const IMPORTA_O_MODULO_DA_ABA = 'modulos/apontamento(/|$)';
 const MONTAM_A_API = ['src/app.ts', 'src/entradas/api.ts', 'src/entradas/openapi.ts'];
 
 export default tseslint.config(
-  { ignores: ['node_modules', 'dist', 'coverage'] },
+  // tests/apoio/contratos-0.6.0: cópia sem alteração do pacote publicado (K-667), não é código nosso.
+  { ignores: ['node_modules', 'dist', 'coverage', 'tests/apoio/contratos-0.6.0/**/*.js'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { files: ['src/**/*.ts', 'migrations/**/*.ts'], ignores: ['src/plataforma/db/seed.ts'], rules: { 'no-restricted-syntax': ['error', ...SQL] } },

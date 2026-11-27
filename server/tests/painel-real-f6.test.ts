@@ -36,6 +36,15 @@ describe('pedido 118 (K-621 e K-670): limite do O1 por pessoa, lido da view agre
     expect(zero.hoje.limite).toBe(0);
     expect(zero.avisoPisoTime).toEqual({ piso: 2, times: ['Time A'] });
   });
+  it('K-754 (A2 = a): view de horas vazia deixa o time sem limite no BusinessMap sem informação, sem o aviso do piso; view com dados de outro time segue com o aviso', async () => {
+    const vazia = (await o1([], '/api/v1/metricas/O1?equipe=time-a')).r as { hoje: { limite: number }; avisoPisoTime?: unknown; semFonteHoras?: { times: string[] } };
+    expect(vazia.hoje.limite).toBe(0);
+    expect(vazia.avisoPisoTime).toBeUndefined();
+    expect(vazia.semFonteHoras).toEqual({ times: ['Time A'] });
+    expect(SCHEMAS_RESULTADO.O1.safeParse(vazia).success).toBe(true);
+    const outro = (await o1([{ equipe: 'Outro time', pessoas: 5 }], '/api/v1/metricas/O1?equipe=time-a')).r as { semFonteHoras?: unknown };
+    expect(outro.semFonteHoras).toBeUndefined();
+  });
   it('A9 do review e A1 do QA: time com limite no BusinessMap não usa o piso nem avisa, mesmo com 1 pessoa ou 0 na view', async () => {
     const comLimiteNoBM = (c: Chamada) => (/FROM r_dspd_bm\.ref_coluna c/.test(c.texto) ? COLUNAS.map((k) => ({ ...k, limite_wip: k.coluna_id === '3' ? 3 : 0, equipe: 'Time A' })) : null);
     for (const pessoasPorTime of [[{ equipe: 'Time A', pessoas: 1 }], [{ equipe: 'Outro time', pessoas: 5 }]]) {
@@ -306,7 +315,7 @@ describe('pedido 060 (P2 e P3): a API lê só a base real e o mapa de origem é 
     const b = r.json();
     expect(b.estado).toBeUndefined();
     expect(SCHEMAS_RESULTADO.VISAO_GERAL.safeParse(b).success).toBe(true);
-    expect(b.niveis.map((n: { nivel: string }) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao']);
+    expect(b.niveis.map((n: { nivel: string }) => n.nivel)).toEqual(['operacional', 'tatico', 'estrategico', 'sustentacao']);
     expect(b.esperaInvisivel.map((e: { nivel: string }) => e.nivel)).toEqual(['FL1', 'FL2', 'FL3', 'SUST']);
     expect(b.alertas.some((a: { metrica: string }) => a.metrica === 'E2' || a.metrica === 'E3')).toBe(false);
     expect(b.semDadoReal).toEqual([

@@ -140,13 +140,14 @@ describe('A-12 / AL-1: a Visão geral não alerta por nenhuma métrica da fase 1
     expect(r.statusCode).toBe(200)
     const vg = r.json() as {
       alertas: { codigo: string }[]
-      niveis: { indicadores: { metrica: string; codigo: string }[] }[]
+      niveis: { indicadores: { metrica: string; codigo: string; informativo?: boolean }[] }[]
     }
     const fase1 = /^(O19|O20|O21|O23|O24|O25|T10|T12|E7|E9)(_|$)/
     for (const a of vg.alertas) expect(a.codigo).not.toMatch(fase1)
     const indicadores = vg.niveis.flatMap((n) => n.indicadores)
     expect(indicadores.length).toBeGreaterThan(5)
-    for (const i of indicadores) {
+    // K-734: o E9 entra só como informativo (sem meta, sem alerta); os demais da fase 1 seguem fora
+    for (const i of indicadores.filter((x) => x.informativo !== true)) {
       expect(i.metrica).not.toMatch(fase1)
       expect(i.codigo).not.toMatch(fase1)
     }

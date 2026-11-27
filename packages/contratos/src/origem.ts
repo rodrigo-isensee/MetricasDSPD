@@ -259,6 +259,10 @@ export function corpoSemDadoReal(id: MetricaId): SemDadoReal {
   }
 }
 
+/** K-754: texto do cartão do O1 quando a fonte de horas veio vazia (`semFonteHoras`). Vive só aqui. */
+export const TEXTO_HORAS_SEM_FONTE =
+  'Sem informação do limite: as horas ainda não chegaram, então o número de pessoas do time é desconhecido.'
+
 /** Notas que o cartão mostra por indicação do contrato (H-15 e H-24). Os textos vivem só aqui. */
 export const TEXTO_NOTA_CARTAO = {
   'sem-classe':

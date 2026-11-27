@@ -48,6 +48,7 @@ describe('O24: ordem de chegada', () => {
       pct: 50,
     })
     expect(r.meses).toEqual([
+      { mes: '2026-07', emOrdem: 0, foraDeOrdem: 0, emAndamento: false },
       { mes: '2026-08', emOrdem: 0, foraDeOrdem: 0, emAndamento: false },
       { mes: '2026-09', emOrdem: 1, foraDeOrdem: 1, emAndamento: false },
       { mes: '2026-10', emOrdem: 0, foraDeOrdem: 0, emAndamento: true },

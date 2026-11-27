@@ -17,6 +17,8 @@ export interface Balde {
   fimDia: number
   /** Ainda não terminou na data de corte (D9): listrado, fora de estatísticas. */
   emAndamento: boolean
+  /** O balde não cobre o mês inteiro (mês cortado pelo período); interno à biblioteca, fora do contrato (A9). */
+  parcial: boolean
 }
 
 /** Converte o filtro de período em intervalo, sempre terminando na data de corte (exceto custom). */
@@ -47,19 +49,31 @@ export function semanasEntre(inicioDia: number, fimDia: number, hojeDia: number)
       inicioDia: seg,
       fimDia: seg + 6,
       emAndamento: seg + 6 > hojeDia,
+      parcial: false,
     })
   }
   return out
 }
 
-/** Meses cujo primeiro dia está dentro do intervalo (o mês do corte fica "em andamento"). */
+/**
+ * Meses que tocam o intervalo, cada um cortado no período (K-656): o primeiro começa em `inicioDia` e o último termina
+ * em `fimDia`, de modo que a soma dos baldes é exatamente o período. `emAndamento` olha o mês inteiro (último dia do
+ * mês depois da data de corte).
+ */
 export function mesesEntre(inicioDia: number, fimDia: number, hojeDia: number): Balde[] {
   const out: Balde[] = []
   let m = mesDeDia(inicioDia)
-  if (primeiroDiaDoMes(m) < inicioDia) m = mesDeDia(ultimoDiaDoMes(m) + 1)
   while (primeiroDiaDoMes(m) <= fimDia) {
     const f = ultimoDiaDoMes(m)
-    out.push({ chave: m, inicioDia: primeiroDiaDoMes(m), fimDia: f, emAndamento: f > hojeDia })
+    const ini = Math.max(primeiroDiaDoMes(m), inicioDia)
+    const fim = Math.min(f, fimDia)
+    out.push({
+      chave: m,
+      inicioDia: ini,
+      fimDia: fim,
+      emAndamento: f > hojeDia,
+      parcial: ini > primeiroDiaDoMes(m) || fim < f,
+    })
     m = mesDeDia(f + 1)
   }
   return out
@@ -74,7 +88,7 @@ export function trimestresEntre(inicioDia: number, fimDia: number, hojeDia: numb
     const [ano, t] = c.split('-T').map(Number) as [number, number]
     const ini = primeiroDiaDoMes(`${ano}-${String((t - 1) * 3 + 1).padStart(2, '0')}`)
     const fim = ultimoDiaDoMes(`${ano}-${String(t * 3).padStart(2, '0')}`)
-    out.push({ chave: c, inicioDia: ini, fimDia: fim, emAndamento: fim > hojeDia })
+    out.push({ chave: c, inicioDia: ini, fimDia: fim, emAndamento: fim > hojeDia, parcial: false })
     d = fim + 1
   }
   return out
@@ -93,7 +107,13 @@ export function mesesFechados(hojeDia: number, n: number): Balde[] {
   const out: Balde[] = []
   for (let i = 0; i < n; i++) {
     const f = ultimoDiaDoMes(m)
-    out.unshift({ chave: m, inicioDia: primeiroDiaDoMes(m), fimDia: f, emAndamento: false })
+    out.unshift({
+      chave: m,
+      inicioDia: primeiroDiaDoMes(m),
+      fimDia: f,
+      emAndamento: false,
+      parcial: false,
+    })
     m = mesDeDia(primeiroDiaDoMes(m) - 1)
   }
   return out

@@ -34,6 +34,11 @@ export interface Chamado {
   natureza: 'incidente' | 'requisicao' | null
   categoria_sistema: string
   excluido: boolean
+  /**
+   * K-708 (D-9, ADR 0023): `true` = chamado sem agente atribuído. Fica na base (S3, S4, S6 contam), mas o S2 e a tendência do S2 o deixam
+   * fora do SLA e o S2 conta quantos ficaram de fora. Ausente = com agente (mock e base semeada).
+   */
+  sem_agente?: boolean
   status: 'Concluído' | 'Aberto'
   impacto: 'Alto' | 'Médio' | 'Baixo'
   urgencia: 'Alta' | 'Média' | 'Baixa'

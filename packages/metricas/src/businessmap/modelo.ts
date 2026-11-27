@@ -41,7 +41,7 @@ export interface DimCard {
   responsaveis: string[]
   tamanho_declarado: TamanhoRegua | null // 105 (E7.102): a faixa da régua do time do card, a partir do `size` nativo; nulo = sem tamanho
   // extensões 4.4 / necessidades do núcleo
-  granularidade: Granularidade
+  granularidade: Granularidade | null
   equipe: string
   quadro_id: string
   coluna_atual: string | null
@@ -139,6 +139,8 @@ export interface ConfigBM {
   pessoas_por_time?: Record<string, number>
   /** K-737: piso de pessoas por time; `pessoas_por_time` já vem sem o time abaixo dele (que fica sem limite e com aviso, também o time ausente da contagem). */
   piso_pessoas_por_time?: number
+  /** K-754: a view de horas veio vazia (coleta de horas parada). Time sem limite no BusinessMap fica sem informação: não conta como 0 pessoas e não recebe o aviso de piso. */
+  horas_sem_fonte?: boolean
   /** Nulo = sem limite vigente na base (nunca 0). */
   limite_frentes: number | null
   sle: SlePublicado[]

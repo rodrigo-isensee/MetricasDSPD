@@ -108,6 +108,10 @@ export const resultadoO1 = z.object({
   statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
   /** K-737 (decisão P-K621-1 = 1a): times do recorte sem limite no BusinessMap e com menos pessoas que o piso ficam sem limite calculado; só nomes de time e o piso, nunca pessoa. Ausente = nenhum. */
   avisoPisoTime: z.object({ piso: z.number(), times: z.array(z.string()) }).optional(),
+  /** A1 do review (W3-1): o O1 diz por si que o recorte não tem limite de WIP (H-12); a Visão geral só lê este campo. Ausente = há limite. */
+  semLimite: z.literal(true).optional(),
+  /** K-754 (decisão do dono A2 = a): a fonte de horas veio vazia (coleta de horas parada); os times sem limite no BusinessMap ficam sem informação, não são tratados como 0 pessoas e não recebem `avisoPisoTime`. Só nomes de time. Ausente = a fonte de horas existe. */
+  semFonteHoras: z.object({ times: z.array(z.string()) }).optional(),
   /** Notas do cartão (H-15 e H-24). Pedido 075, lote 9b: a nota de bloqueio sem dado real saiu do enum. */
   notas: z.array(notaCartaoIdSchema).optional(),
 })
@@ -791,6 +795,10 @@ const prioridadesS2 = z.array(
 export const resultadoS2 = z.object({
   ...comum,
   prioridades: prioridadesS2,
+  /** K-708 (D-9): fechados do período (mesmos filtros) deixados fora da base por não terem agente; o S4 e o S6 os contam. Opcional: compatível. */
+  foraSemAtribuicao: z.number().optional(),
+  /** K-708: dos chamados da base do S2, quantos não têm o primeiro atendimento registrado (fora do n do primeiro atendimento). Opcional: compatível. */
+  semPrimeiroAtendimento: z.number().optional(),
   /** Pedido 069, L9-a: notas da publicação sem dado (os textos vivem em `origem.ts`). */
   notas: z.array(notaSustentacaoIdSchema).optional(),
 })
@@ -1030,6 +1038,12 @@ const indicadorVG = z.object({
   amostra: z.object({ n: z.number(), minimo: z.number() }).nullable(),
   /** L6 (ADR 0039): veredito com amostra pequena (O1, E2, S2_P1), com o `n`; `status` segue `insuficiente`. */
   statusMetaAmostraPequena: statusMetaAmostraPequenaSchema.optional(),
+  /** K-686: O1 sem limite de WIP no recorte; `valor` fica nulo e o painel diz que não há limite, sem número. Ausente = há limite. */
+  semLimite: z.literal(true).optional(),
+  /** K-734: indicador só informativo (o número e de quando é): sem meta, sem alerta e fora do status do nível. Ausente = indicador com meta ou com regra própria. */
+  informativo: z.literal(true).optional(),
+  /** K-734: de quando é o número do indicador informativo (a janela do cálculo; retrato de hoje = início e fim iguais). */
+  periodo: intervaloSchema.optional(),
 })
 const nivelVG = z.object({
   nivel: z.enum(['operacional', 'tatico', 'estrategico', 'sustentacao']),
