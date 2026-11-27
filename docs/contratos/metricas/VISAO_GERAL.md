@@ -1,6 +1,6 @@
 # Contrato da métrica VISAO_GERAL
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica VISAO_GERAL. Público: time (back-end, front-end, QA). Revisão: 2026-11-24.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica VISAO_GERAL. Público: time (back-end, front-end, QA). Revisão: 2026-11-27.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -272,7 +272,9 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
                             "cliente": {"type":"number"},
                             "time": {"type":"number"},
                             "indicePct": {"type":"number"},
-                            "acimaDe50": {"type":"boolean"}
+                            "acimaDe50": {"type":"boolean"},
+                            "filaInicial": {"type":"number"},
+                            "espera": {"type":"number"}
                           },
                           "required": ["cliente","time","indicePct","acimaDe50"],
                           "additionalProperties": false
@@ -304,7 +306,9 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
                             "cliente": {"type":"number"},
                             "time": {"type":"number"},
                             "indicePct": {"type":"number"},
-                            "acimaDe50": {"type":"boolean"}
+                            "acimaDe50": {"type":"boolean"},
+                            "filaInicial": {"type":"number"},
+                            "espera": {"type":"number"}
                           },
                           "required": ["cliente","time","indicePct","acimaDe50"],
                           "additionalProperties": false
