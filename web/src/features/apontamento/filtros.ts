@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 import type { FiltroAtivo } from '@/components/ui'
 import { fmtData } from '@/lib/formatar'
@@ -218,6 +218,8 @@ const CHAVES_FILTRO = [...CHAVES_LISTA, 'de', 'ate', 'anomalos'] as const
 /** Estado de navegação que diz que a equipe da URL foi descartada por não existir nas opções (CA-110-E8-19). */
 interface EstadoEquipeIgnorada {
   equipeIgnorada?: boolean
+  /** O `tipo` da URL tinha valor que não é id numérico: saiu da URL e o aviso fica (118 K-725). */
+  tipoIgnorado?: boolean
 }
 const ROTULO_EQUIPE_IGNORADA = ROTULOS.equipe
 
@@ -231,8 +233,30 @@ export function useFiltrosApontamento(equipesDoFluxo?: readonly string[]): UsoFi
   const textoParams = params.toString()
   const lidos = useMemo(() => {
     const l = lerFiltros(new URLSearchParams(textoParams))
-    return state?.equipeIgnorada ? { ...l, invalidos: [...l.invalidos, ROTULO_EQUIPE_IGNORADA] } : l
+    const extras = [
+      ...(state?.equipeIgnorada ? [ROTULO_EQUIPE_IGNORADA] : []),
+      ...(state?.tipoIgnorado ? [ROTULOS.tipo] : []),
+    ]
+    return extras.length ? { ...l, invalidos: [...l.invalidos, ...extras] } : l
   }, [textoParams, state])
+
+  // 118 K-725: o `tipo` aceita só id numérico; o valor inválido (slug, rótulo) é avisado e sai da URL (replace), sem adivinhar o tipo.
+  const tipoNaUrl = params.get('tipo')
+  useEffect(() => {
+    if (tipoNaUrl === null || tipoNaUrl === '') return
+    const itens = tipoNaUrl.split(',')
+    const validos = itens.filter((v) => itemValido('tipo', v))
+    if (validos.length === itens.length) return
+    setParams(
+      (atual) => {
+        const p = new URLSearchParams(atual)
+        if (validos.length) p.set('tipo', validos.join(','))
+        else p.delete('tipo')
+        return p
+      },
+      { replace: true, preventScrollReset: true, state: { ...state, tipoIgnorado: true } },
+    )
+  }, [tipoNaUrl, setParams, state])
   const equipesNaUrl = lidos.consulta.equipe
 
   // CA-110-E8-19: equipe que não existe nas opções da aba sai da URL (replace) com aviso; a página segue sem erro.
@@ -366,4 +390,10 @@ export function useFiltrosApontamento(equipesDoFluxo?: readonly string[]): UsoFi
     limpar,
     ignorarEquipesForaDe,
   }
+}
+
+/** Chave estável do recorte (período e filtros de dado); nível da matriz, diário e anômalos não mudam o recorte da distribuição. */
+export function chaveDoRecorte(c: ConsultaApontamento): string {
+  const { de, ate, setor, equipe, projeto, tipo, subtarefa, subgrupo, qualidade } = c
+  return JSON.stringify([de, ate, setor, equipe, projeto, tipo, subtarefa, subgrupo, qualidade])
 }

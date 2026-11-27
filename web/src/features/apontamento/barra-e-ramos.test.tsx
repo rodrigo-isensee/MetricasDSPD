@@ -111,9 +111,10 @@ describe('barra de filtros', () => {
     ).toBeInTheDocument()
     fireEvent.change(ate, { target: { value: '' } })
     await waitFor(() => expect(roteador.state.location.search).toBe(''))
+    // Com a janela padrão visível nos campos, mudar só um completa o outro com o que a tela mostra (118, K-723).
     fireEvent.change(ate, { target: { value: '2026-09-30' } })
     await waitFor(() =>
-      expect(roteador.state.location.search).toBe('?de=2026-01-05&ate=2026-09-30'),
+      expect(roteador.state.location.search).toBe('?de=2026-08-03&ate=2026-09-30'),
     )
     fireEvent.change(de, { target: { value: '' } })
     await waitFor(() => expect(roteador.state.location.search).toBe(''))

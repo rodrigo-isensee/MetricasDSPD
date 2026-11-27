@@ -121,7 +121,7 @@ describe('113 K-605 L3 (QA): lacunas apontadas', () => {
       'AP-TIPO',
     )
     expect(cartao).toHaveTextContent(
-      /O tipo que mais recebeu horas é Tarefa: 3 h em 30 apontamentos\./,
+      /entre os classificados, o tipo que mais recebeu horas é Tarefa: 3 h em 30 apontamentos\./,
     )
     expect(cartao).not.toHaveTextContent('do total)')
   })

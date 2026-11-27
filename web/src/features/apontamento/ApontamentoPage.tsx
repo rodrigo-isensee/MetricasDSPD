@@ -23,6 +23,7 @@ import { AvisoRegistroIncompleto, temIncompleto } from './components/AvisoRegist
 import { BarraFiltrosApontamento } from './components/BarraFiltrosApontamento'
 import {
   AvisoNomeReal,
+  AvisoRecortePequeno,
   FrescorEPeriodo,
   LegendaFinalidade,
 } from './components/CabecalhoApontamento'
@@ -36,7 +37,7 @@ import { CartaoQualidadeGeral, CartaoQualidadePessoa } from './components/Cartoe
 import { ProvedorDadosAba, type DadosAba } from './dados'
 import { fonteHttpApontamento } from './api'
 import { equipesLevaveis } from './equipesDoFluxo'
-import { filtrosAtivos, useFiltrosApontamento } from './filtros'
+import { chaveDoRecorte, filtrosAtivos, useFiltrosApontamento } from './filtros'
 import { AVISO_NOME_REAL, CARREGANDO, SECOES, VAZIO } from './textos'
 import type { FonteApontamento } from './types'
 import { useApontamento } from './useApontamento'
@@ -102,6 +103,7 @@ export default function ApontamentoPage({
       erro: dados.erro,
       atualizando: dados.atualizando,
       tentarDeNovo: dados.tentarDeNovo,
+      chaveRecorte: chaveDoRecorte(uso.consulta),
       ordem: uso.ordem,
       nivelMatriz: uso.consulta.nivelMatriz,
       definirNivel: uso.definirNivel,
@@ -148,11 +150,17 @@ export default function ApontamentoPage({
                   focoPendenteRef={focoPendenteRef}
                 />
                 <LegendaFinalidade />
+                {resposta && <AvisoRecortePequeno pessoas={resposta.kpis.pessoasAtivas} />}
                 {temIncompleto(resposta?.registroIncompleto) && (
                   <AvisoRegistroIncompleto registro={resposta.registroIncompleto} />
                 )}
                 {resposta ? (
-                  <BarraFiltrosApontamento opcoes={resposta.opcoes} uso={uso} ativos={ativos} />
+                  <BarraFiltrosApontamento
+                    opcoes={resposta.opcoes}
+                    periodo={resposta.periodo}
+                    uso={uso}
+                    ativos={ativos}
+                  />
                 ) : (
                   ativos.length > 0 && <ChipsFiltros chips={ativos} onRemover={uso.remover} />
                 )}

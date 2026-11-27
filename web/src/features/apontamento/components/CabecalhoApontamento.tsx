@@ -3,12 +3,15 @@ import { fmtData, fmtDataCurta } from '@/lib/formatar'
 import { useId, useState } from 'react'
 import { horasDesde } from '../formatar'
 import {
+  AVISO_COPIAR_LINK,
   AVISO_NOME_REAL,
   AVISO_NOME_REAL_DETALHE,
+  avisoRecortePequeno,
   CLAUSULAS,
   FINALIDADE_CURTA,
   FINALIDADE_LONGA_ABERTURA,
   FINALIDADE_LONGA_FECHO,
+  LIMITE_RECORTE_PEQUENO,
 } from '../textos'
 import type { RespostaApontamento } from '../types'
 
@@ -93,21 +96,36 @@ export function LegendaFinalidade() {
   )
 }
 
+/** Com 3 pessoas ou menos no recorte (contagem da API, `kpis.pessoasAtivas`), diz o que o recorte mostra. Só texto. */
+export function AvisoRecortePequeno({ pessoas }: { pessoas: number }) {
+  if (pessoas < 1 || pessoas > LIMITE_RECORTE_PEQUENO) return null
+  return (
+    <p className="text-sm text-texto-2" data-testid="aviso-recorte-pequeno">
+      {avisoRecortePequeno(pessoas)}
+    </p>
+  )
+}
+
 /** Faixa fixa quando `nomesReais`: ícone e texto, `role="status"`, não dispensável nem ocultável por preferência. */
 export function AvisoNomeReal() {
   return (
-    <div
-      role="status"
-      className="flex flex-col gap-1 rounded-md border border-atencao bg-atencao-fundo p-3 text-sm text-texto"
-      data-testid="aviso-nome-real"
-    >
-      <p className="flex items-center gap-2 font-semibold">
-        <Icone nome="alerta" className="size-4 text-atencao" /> {AVISO_NOME_REAL}
+    <div className="flex flex-col gap-2" data-testid="aviso-nome-real-bloco">
+      <div
+        role="status"
+        className="flex flex-col gap-1 rounded-md border border-atencao bg-atencao-fundo p-3 text-sm text-texto"
+        data-testid="aviso-nome-real"
+      >
+        <p className="flex items-center gap-2 font-semibold">
+          <Icone nome="alerta" className="size-4 text-atencao" /> {AVISO_NOME_REAL}
+        </p>
+        <details className="text-texto-2">
+          <summary className="cursor-pointer">Por que os nomes aparecem</summary>
+          <p className="mt-1">{AVISO_NOME_REAL_DETALHE}</p>
+        </details>
+      </div>
+      <p className="text-sm text-texto-2" data-testid="aviso-copiar-link">
+        {AVISO_COPIAR_LINK}
       </p>
-      <details className="text-texto-2">
-        <summary className="cursor-pointer">Por que os nomes aparecem</summary>
-        <p className="mt-1">{AVISO_NOME_REAL_DETALHE}</p>
-      </details>
     </div>
   )
 }
