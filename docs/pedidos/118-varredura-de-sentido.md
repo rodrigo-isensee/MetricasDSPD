@@ -413,6 +413,9 @@
 - E6.338 (node-backend): K-695 junta a develop (conflito em criterios.te-lotes.test.ts).
 - E6.339 (node-backend): K-789 junta a develop com o K-666 (conflito em capacidade.ts e criterios.ts).
 - E6.340 (node-backend): K668-B2, versão no texto do changelog e da doc da API.
+- E6.341 (node-backend): comandos de leitura para o dono rodar no pod (K-599, K-529, K-427, T0 do O26).
+- E6.342 (node-backend): retoma K-789 e K668-B2 (commits feitos, push caiu no reinício).
+- E6.343 (agile-coach): termina o plano das 24h com o estado atual.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1246,3 +1249,9 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:20: Lista do que depende do dono e do DevOps entregue ao assistente (dono-devops-1220.md: 8 perguntas, 7 pedidos ao DevOps, 1 aviso). K-695 juntou a develop (ea6f992e1), reenviado. K-789 recusado por conflito com o K-666 (capacidade.ts, criterios.ts); volta E6.339.
 - 2026-11-27 12:21: brief selado docs/briefs/118-varredura-de-sentido-node-backend-73.md 9f86746e6857ac1a9002701c767e47a1623220ff7d2424096b14248502041fd7
 - 2026-11-27 12:21: E6.334: K-791 juntou a develop (ef69242c3, só versão), enviado ao grupo 0.9.2; K668-B2 review reprovado só pelo texto 0.9.1 no changelog e na doc da API (bc2b21fe6); volta E6.340.
+- 2026-11-27 12:21: Front publicado 12:20 (deploy 9696) com K794, K642, K672. E6.337 review do K-623b L1 revalidado aprovado (92035ad18); espera o L0 e o grupo de versão seguinte. Plano de versões: grupo 0.10.0 = PACOTES-0100 + K-603, depois do 0.9.2 publicado.
+- 2026-11-27 12:32: Dono 12:35 pelo assistente: DSPD_AMBIENTE=homologacao já está nos pods da homolog (B5 da lista); capacidade de 8 h 48 min do Apontamento destravada. K-713 mesclado no back (!301, 1a180c7f). Front publicado 12:20 (K794, K672, K642).
+- 2026-11-27 12:33: brief selado docs/briefs/118-varredura-de-sentido-node-backend-74.md 5df7205c07ad69364adf0f75647a6f87f4bffe0a4778aa09f2a3d253e4f281cd
+- 2026-11-27 12:34: brief selado docs/briefs/118-varredura-de-sentido-node-backend-75.md 6730250d098301286a947900b75f71353eb93eb2b27d531a2c432ca00b880fd4
+- 2026-11-27 12:34: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-17.md 6887763a5ee221e581cd57d13baa08d7297045a43b8a9802c98b6c6f3263318c
+- 2026-11-27 12:34: Sessão reiniciada às ~12:30; caíram o plano das 24h (pela metade), o push do K-789 e o do K668-B2 (commits locais feitos). Retomadas: E6.342 (pushes) e E6.343 (plano). O26: sem pergunta aberta (P1 a P3 respondidas em 22/11); falta a consulta T0 no pod. E6.341 escreve os comandos do pod (K-599, K-529, K-427, T0).
