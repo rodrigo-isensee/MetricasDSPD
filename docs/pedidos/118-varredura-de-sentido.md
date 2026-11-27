@@ -22,7 +22,6 @@
 - E1.1 (software-architect): inventário dos agrupamentos por cartão a partir do código, com a definição de cada um, e um roteiro só de leitura da API da homolog (lista de URLs GET por cartão e o que conferir) para o assistente rodar.
 - E2.1 (agile-coach): simulação de uso pelos públicos reais (gerente, coordenador de time, diretoria): perguntas típicas por painel e o roteiro de telas e números que o assistente captura na homolog.
 - E2.2 (agile-coach): avaliação da simulação de uso pelos públicos reais com as capturas do assistente, e triagem das 14 perguntas da simulação e da varredura com o teste de bloqueante.
-- E3.1 (qa-engineer): cartas de teste exploratório por sessão (Operacional e Tático primeiro, depois Sustentação e Apontamento) para o assistente executar na homolog, e depois a triagem do que ele viu em defeitos com passos e evidência.
 - E3.2 (qa-engineer): triagem da sessão S1 (Operacional) do exploratório em defeitos com passos e evidência, perguntas ao dono separadas.
 - E3.3 (qa-engineer): triagem da sessão S2 (Tático) do exploratório em defeitos com passos e evidência, perguntas ao dono separadas.
 - E3.4 (qa-engineer): triagem da sessão S3 (Sustentação) do exploratório em defeitos com passos e evidência, perguntas ao dono separadas.
@@ -110,7 +109,6 @@
 - E6.38 (tech-lead): code review do grupo FD no head atual da branch.
 - E6.39 (qa-engineer): QA do grupo FD no head atual da branch.
 - E6.40 (ux-designer): revisão de UX do grupo FD (só leitura).
-- E4.16 (node-backend): volta única do K-621/K-670 pelo review E4.13 (A8 texto da marca T2.6 com o piso) e pela segurança E4.15 (A3 time com 0 pessoas também sem limite e com aviso).
 - E6.41 (react-frontend): volta única do grupo FF pelo review E6.28, QA E6.29 e UX E6.30.
 - E6.42 (node-backend): K-711, versão de critério datada (T2.6) para o S12 que passa a publicar reincidência.
 - E6.43 (tech-lead): revalidação do review do grupo FF depois da volta E6.41.
@@ -122,12 +120,9 @@
 - E6.47 (tech-lead): review do grupo FB.
 - E6.48 (qa-engineer): QA do grupo FB.
 - E6.49 (ux-designer): revisão de UX do grupo FB.
-- E6.50 (agile-coach): perguntas ao dono dos itens 5 a 13 da seção 3 do plano do backlog, no formato do projeto.
 - E6.51 (react-frontend): volta única do grupo FD pelo QA E6.39 e pelo review E6.38.
-- E6.52 (software-architect): K-471, avaliar a coluna Comprometido do quadro 79 com tipo execução antes de ligar o E6 com dado real.
 - E6.53 (tech-lead): revalida o review do grupo FD depois da volta E6.51.
 - E6.54 (qa-engineer): revalida o QA do grupo FD depois da volta E6.51.
-- E6.55 (software-architect): K-626, avaliar as colunas sem papel da consulta D-5, em especial as finais e de descarte, e o efeito em outras métricas além do O21.
 - E6.56 (node-backend): K-621/K-670, volta do lote: prettier em o1.ts e documentação gerada do O1.
 - E6.57 (tech-lead): revalida o review do K-621/K-670 depois das páginas regeradas e do prettier em o1.ts.
 - E6.58 (tech-lead): review do K-711 (reincidência no S12 e versão de critério).
@@ -213,17 +208,13 @@
 - E6.138 (node-backend): juntar a versão 0.9.0 no K-668 B2, no K-663 e no K-695, e o K-471 no PN-6, para o lote do back.
 - E6.139 (tech-lead): revalida o review do grupo FC depois da volta E6.137.
 - E6.140 (qa-engineer): revalida o QA do grupo FC depois da volta E6.137.
-- E6.141 (react-frontend): K-626 no front, O21 com a linha Coluna sem etapa definida e rótulos do O20.
 - E6.142 (react-frontend): K-750 no front, texto do O7 sem trimestre.
 - E6.143 (tech-lead): review do K-626.
 - E6.144 (qa-engineer): QA do K-626.
 - E6.145 (tech-lead): review do K-750.
 - E6.146 (qa-engineer): QA do K-750.
 - E6.147 (react-frontend): volta única do K-626 com os achados do review e do QA.
-- E6.148 (node-backend): K-768, a meta do O7 passa a somar os meses mostrados no back, com versão de critério.
 - E6.149 (qa-engineer): revalida o QA do K-626 depois da volta única.
-- E6.150 (react-frontend): K-766, concordância no singular na leitura do T7.
-- E6.151 (qa-engineer): K-767, timeout próprio no SIS-ROB-03.
 - E6.152 (react-frontend): K-756, SLE do T2 publicado a partir de 1 item com aviso.
 - E6.153 (tech-lead): review do K-768.
 - E6.154 (qa-engineer): QA do K-768.
@@ -246,8 +237,6 @@
 - E6.171 (react-frontend): K-756, teste do aviso no rótulo da barra do T2 (achado do QA na revalidação).
 - E6.172 (qa-engineer): confere o teste do rótulo da barra do K-756.
 - E6.173 (node-backend): prettier no PN-3 e no K-471.
-- E6.174 (node-backend): K-741, o E5 mostra só a previsão do portfólio e deixa de publicar data por projeto, com versão de critério.
-- E6.175 (devops-engineer): K-700 e K-745, test-pg.sh repassa os argumentos e o cache do eslint do pre-push invalida quando as dependências mudam.
 - E6.176 (tech-lead): review do K-700 e do K-745.
 - E6.177 (qa-engineer): QA do K-700 e do K-745.
 - E6.178 (node-backend): K-741 junta a branch da versão 0.9.0 dos pacotes antes dos portões.
@@ -256,15 +245,12 @@
 - E6.181 (qa-engineer): QA do K-741.
 - E6.182 (tech-lead): revalida o review do K-700 e do K-745.
 - E6.183 (qa-engineer): revalida o QA do K-700 e do K-745.
-- E6.184 (react-frontend): K-741 no front, o cartão do E5 mostra a previsão do portfólio e aceita as duas formas da resposta.
-- E6.185 (react-frontend): K-741 no front, o E5 sem portfolio e com a lista de projetos vazia não mostra aviso falso, e o título do catálogo fala do portfólio.
 - E6.186 (tech-lead): review do front do K-741.
 - E6.187 (qa-engineer): QA do front do K-741.
 - E6.188 (ux-designer): revisão de UX do front do K-741.
 - E6.189 (react-frontend): volta única do front do K-741 com os achados do review, do QA e da UX.
 - E6.190 (tech-lead): revalida o review do front do K-741.
 - E6.191 (qa-engineer): revalida o QA do front do K-741.
-- E6.192 (devops-engineer): K-612 e K-699, registro da correção do CronJob da coleta para quem cuida da infraestrutura e o passo que falta no roteiro de implantação.
 - E6.193 (node-backend): K-720, capacidade mensal do Apontamento não fecha com os KPIs (4 h e 1 apontamento).
 - E6.194 (react-frontend): K-774, nota na capacidade mensal do Apontamento explicando por que a soma dos meses fica abaixo dos totais.
 - E6.195 (tech-lead): review dos documentos do K-612 e do K-699, com o docs:check.
@@ -302,7 +288,6 @@
 - E6.227 (tech-lead): revalida o review do K-621 com o campo renomeado.
 - E6.228 (qa-engineer): revalida o QA do K-621 com o campo renomeado.
 - E6.229 (security-engineer): revalida o parecer de segurança do K-621 com o campo renomeado no openapi.
-- E6.230 (react-frontend): K-748, o selo de amostra pequena diz a unidade da base, pela especificação de UX.
 - E6.231 (tech-lead): review do K-748.
 - E6.232 (qa-engineer): QA do K-748.
 - E6.233 (ux-designer): revisão de UX do K-748.
@@ -616,6 +601,11 @@
 - E6.541 (react-frontend): volta da tendência pela 11a (A1 do review: o cartão S2 do Resumo com o aviso de amostra pequena; A2 e A3 do review e do QA).
 - E6.542 (node-backend): W3-9, K-617 (regex do centro de custo e a frase de governança) e K-556 (guarda dos testes de processo filho).
 - E6.543 (react-frontend): W3-10, K-783 (legendas das tabelas do L4a2 e L4b) e K-629 (rampa de cor do O8).
+- E6.544 (tech-lead): revalida o review do K-750 (O7 nos meses mostrados, pacotes 0.12.0, K-798).
+- E6.545 (qa-engineer): revalida o QA do K-750.
+- E6.546 (node-backend): grupo 0.13.0 numa branch de integração só (W3-1, W3-2, W3-6, W3-7, K-754, B1a e a subida para 0.13.0).
+- E6.547 (tech-lead): revalida o review da tela dos dois modos do Apontamento (K-600, L5b3b) nos pacotes 0.12.0 e da tendência pela 11a depois da volta.
+- E6.548 (qa-engineer): revalida o QA da tela dos dois modos do Apontamento e da tendência pela 11a.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -630,6 +620,10 @@
 - E4.8 (tech-lead): revalida o review do K-621/K-670 pela volta E4.7 (dfcc29f12).
 - E4.9 (qa-engineer): revalida o QA do K-621/K-670 pela volta E4.7.
 - E4.10 (security-engineer): revalida a segurança do K-621/K-670 pela volta E4.7.
+
+## Etapas arquivadas
+Fechadas, com o texto em docs/pedidos/arquivo/118-varredura-de-sentido.md.
+- E3.1 (qa-engineer), E4.16 (node-backend), E6.50 (agile-coach), E6.52 (software-architect), E6.55 (software-architect), E6.141 (react-frontend), E6.148 (node-backend), E6.150 (react-frontend), E6.151 (qa-engineer), E6.174 (node-backend), E6.175 (devops-engineer), E6.184 (react-frontend), E6.185 (react-frontend), E6.192 (devops-engineer), E6.230 (react-frontend)
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 13:41): Dono 26/11 ~13:45 via assistente, depois do erro do AP-PROJETO; cartão K-669; inclui passo novo conferência de sentido com dado real na retrospectiva → "Sim, peca - varredura de sentido em todos os cartoes, com o dado real da homolog" · cartão: E1
@@ -1847,3 +1841,9 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:53: brief selado docs/briefs/118-varredura-de-sentido-node-backend-110.md 46ee6244bf27e05e9b60b83d6e1c946094ead008f6630e037ecbc168cf4fa420
 - 2026-11-27 16:53: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-100.md c2a7f5970e56ad93a63f1a29d63193667ef43aac6d637d2e73812937363535bb
 - 2026-11-27 16:53: 16:51 front publicado com o K-714 (deploy 9750). Docs do K-627 na develop (!330 7997c52cb). E6.542 W3-9 (K-617, K-556) e E6.543 W3-10 (K-783, K-629) disparados.
+- 2026-11-27 16:55: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-177.md 6b9b528b243717d19a0b43e39502dd5fda7b5c9e7e336472815de0215628b0ac
+- 2026-11-27 16:55: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-152.md 32b326f0522d84c30c3cf84dda01b55521a11a0392e3185f2a50ccd3844fa41a
+- 2026-11-27 16:55: brief selado docs/briefs/118-varredura-de-sentido-node-backend-111.md ff30fde7aee9e564d3cc2a6ba53a111206139e79d30ee7d86090027db00bed20
+- 2026-11-27 16:55: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-178.md faf8c681ea45b16a9cb6f5b6d34083d70b1950a72056a05adbcac5f583030c84
+- 2026-11-27 16:55: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-153.md 3687372c261cd8bb3d2706d0258ac9dd9b7c09b02176513f9c9669680c96d5ab
+- 2026-11-27 16:56: E6.540 QA do W3-1 aprovado (4b3b6b20a). E6.534 docs do K-627 (!330) e do assistente e status (!331) na develop; achado: o docmr.sh roda o docs:check no checkout principal quando a linha da fila tem worktree -, avisado ao assistente. Divergência no K-757: o arquivo do assistente diz a, o pedido 118 grava b pela mensagem literal das 12:28 (vale b). E6.538 tela do K-600 nos pacotes 0.12.0 (848e74f2) e E6.541 volta da tendência (17787693), ambos outro repositório, em revalidação E6.547 e E6.548; E6.539 K-750 (3b7b7383) em E6.544 e E6.545; E6.546 integra o grupo 0.13.0.
