@@ -627,6 +627,10 @@
 - E6.567 (tech-lead): code review do W3-11 (K-539).
 - E6.568 (qa-engineer): QA do W3-11 (K-539).
 - E6.569 (react-frontend): volta do K-750 com o A2 do QA (fixtures com valores opostos no campo velho e no novo do O7).
+- E6.570 (qa-engineer): revalidação do QA do K-750 depois da volta do A2.
+- E6.571 (node-backend): .env.example do K-627 (nomes também em produção) e Prettier de server/ no format:check.
+- E6.572 (software-architect): regra dos 20 itens no CLAUDE.md e no briefing alinhada às decisões 11a e 18b do dono.
+- E6.573 (react-frontend): K-600 A1, types.ts usa MODOS_APONTAMENTO do pacote em vez de redefinir.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1897,3 +1901,11 @@ DECISÃO DO DONO (2026-11-27 17:07): "CORRECAO DE RECURSOS (dono): WSL com 16 pr
 - 2026-11-27 17:11: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-186.md 3ab2913540c316e55015417b38ebecaf8dfec0494a54d3343a9627e08c4f738e
 - 2026-11-27 17:11: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-159.md 338346f55df915cac92563efcb6ef45420f31696b5f5218deb5d6843955f75ff
 - 2026-11-27 17:12: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-23.md 7a51ea7dd85fe803e3e4a226f7ef5cfe8772d4398ca00ac51d5c23d8a7f0b21a
+- 2026-11-27 17:14: 17:15 W3-9 mesclado (!333). Portões abertos: W3-10, W3-12, W3-8 (com segurança), W3-11, grupo 0.13.0; volta do K-750 (A2 do QA); tela do K-600 e tendência aprovadas e na fila do front; teto em docs; K-804 virou pergunta ao dono (rec. a); spec de UX do K-754/K-734 pronta
+- 2026-11-27 17:15: 17:15 Tela do K-600 mesclada na develop do front (!225 c3124ede, pipeline 194439 verde).
+- 2026-11-27 17:18: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-160.md fe599a6bcd61347223b45bf071f8061399d2bd0361ba494295969e47e7d43af5
+- 2026-11-27 17:19: 17:20 Tendência pela 11a mesclada no front (!226 9dd26980). W3-9 publicado na homolog (!334 e3ebf8f5). W3-12 aprovado (review 312962213, QA 0a8d86d9a) e na fila do front. Grupo 0.13.0: QA aprovado (6fa3023dc), review em curso. Teto de recursos na fila de docs. Volta do K-750 (e44ca0b4) em revalidação de QA (E6.570).
+- 2026-11-27 17:20: brief selado docs/briefs/118-varredura-de-sentido-node-backend-113.md 8d03f0cc64cb65fb59afb70e741bc59e94ea552ca56c736e798f41b5a92134db
+- 2026-11-27 17:20: brief selado docs/briefs/118-varredura-de-sentido-software-architect-15.md c490d814edb58959e8a645feec4d4bc0f95c8ed921ed5858817c549fd481622f
+- 2026-11-27 17:20: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-104.md 1e625249e05d5bd81c24118b0e0bfa43c4594e8e3ea421daca1868f780f382f7
+- 2026-11-27 17:21: 17:25 W3-8 QA aprovado (3cf9a32e0; A1 e A2 recomendados viram cartão). W3-10 QA reprovado (deb6913e0, A1: teste do cinza 7 do Sem tamanho); volta junto com o review. Novos: E6.571 (.env.example e Prettier de server/), E6.572 (regra dos 20 itens), E6.573 (MODOS do K-600).
