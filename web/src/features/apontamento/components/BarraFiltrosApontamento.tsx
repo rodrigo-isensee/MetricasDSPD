@@ -19,7 +19,16 @@ import {
   ROTULO_FILTRO_EQUIPE,
   ROTULO_FILTRO_SETOR,
 } from '../textos'
-import type { OpcoesApontamento } from '../types'
+import type { OpcoesApontamento, RespostaApontamento } from '../types'
+import { useTrocaModo } from '../useTrocaModo'
+import {
+  AvisoTroca,
+  CampoTravado,
+  FaixaLinkAntigo,
+  FraseTrava,
+  NotasDoModo,
+  SeletorModo,
+} from './ModoRecorte'
 
 const nomes = (ls: readonly { id: string; rotulo: string }[]) =>
   ls.map((o) => ({ id: o.id, nome: o.rotulo }))
@@ -34,8 +43,10 @@ export function BarraFiltrosApontamento({
   periodo,
   uso,
   ativos,
+  criterios,
 }: {
   opcoes: OpcoesApontamento
+  criterios?: RespostaApontamento['criterios']
   /** Janela em uso na resposta: os campos De e Até a mostram, e ela também limita o que se pode escolher (118, K-723). */
   periodo: { de: string; ate: string }
   uso: UsoFiltrosApontamento
@@ -45,10 +56,20 @@ export function BarraFiltrosApontamento({
   const idPainel = useId()
   const idDe = useId()
   const idAte = useId()
+  const idTrava = useId()
+  const t = useTrocaModo(uso, ativos)
   const c = uso.consulta
+  const modo = c.modo ?? 'projeto'
   const setores = opcoesDeSetor(opcoes)
   const pessoaRetirada = uso.invalidos.includes(CHAVE_PESSOA_RETIRADA)
-  const outrosInvalidos = [...new Set(uso.invalidos.filter((i) => i !== CHAVE_PESSOA_RETIRADA))]
+  // No link antigo o projeto que saiu já é dito pela faixa, não pelo aviso genérico.
+  const outrosInvalidos = [
+    ...new Set(
+      uso.invalidos.filter(
+        (i) => i !== CHAVE_PESSOA_RETIRADA && !(uso.linkAntigo && i === 'Projeto'),
+      ),
+    ),
+  ]
   const de = c.de ?? periodo.de
   const ate = c.ate ?? periodo.ate
   // O padrão termina no último dia com dado, que pode passar do limite do histórico: o máximo nunca fica abaixo da janela em uso.
@@ -71,6 +92,7 @@ export function BarraFiltrosApontamento({
       className="flex flex-col gap-2"
       data-testid="barra-filtros-apontamento"
     >
+      <SeletorModo modo={modo} onTrocar={t.trocar} />
       <Botao
         className="w-fit md:hidden"
         aria-expanded={aberta}
@@ -110,32 +132,43 @@ export function BarraFiltrosApontamento({
             />
           </label>
         </fieldset>
-        {setores && (
+        {setores &&
+          (modo === 'projeto' ? (
+            <CampoTravado rotulo={ROTULO_FILTRO_SETOR} idTrava={idTrava} />
+          ) : (
+            <FiltroMulti
+              id="setor"
+              rotulo={ROTULO_FILTRO_SETOR}
+              opcoes={nomes(setores)}
+              selecionados={c.setor ?? []}
+              onChange={(ids, replace) => uso.definirLista('setor', ids, replace)}
+              genero="m"
+            />
+          ))}
+        {modo === 'projeto' ? (
+          <CampoTravado rotulo={ROTULO_FILTRO_EQUIPE} idTrava={idTrava} />
+        ) : (
           <FiltroMulti
-            id="setor"
-            rotulo={ROTULO_FILTRO_SETOR}
-            opcoes={nomes(setores)}
-            selecionados={c.setor ?? []}
-            onChange={(ids, replace) => uso.definirLista('setor', ids, replace)}
-            genero="m"
+            id="equipe"
+            rotulo={ROTULO_FILTRO_EQUIPE}
+            opcoes={nomes(opcoesDeEquipe(opcoes))}
+            selecionados={c.equipe ?? []}
+            onChange={(ids, replace) => uso.definirLista('equipe', ids, replace)}
+            genero="f"
           />
         )}
-        <FiltroMulti
-          id="equipe"
-          rotulo={ROTULO_FILTRO_EQUIPE}
-          opcoes={nomes(opcoesDeEquipe(opcoes))}
-          selecionados={c.equipe ?? []}
-          onChange={(ids, replace) => uso.definirLista('equipe', ids, replace)}
-          genero="f"
-        />
-        <FiltroMulti
-          id="projeto"
-          rotulo="Projeto"
-          opcoes={nomes(opcoes.projetos)}
-          selecionados={c.projeto ?? []}
-          genero="m"
-          onChange={(ids, r) => uso.definirLista('projeto', ids, r)}
-        />
+        {modo === 'equipe' ? (
+          <CampoTravado rotulo="Projeto" idTrava={idTrava} />
+        ) : (
+          <FiltroMulti
+            id="projeto"
+            rotulo="Projeto"
+            opcoes={nomes(opcoes.projetos)}
+            selecionados={c.projeto ?? []}
+            genero="m"
+            onChange={(ids, r) => uso.definirLista('projeto', ids, r)}
+          />
+        )}
         <FiltroMulti
           id="tipo"
           rotulo="Tipo"
@@ -184,6 +217,10 @@ export function BarraFiltrosApontamento({
           opcoes={ORDENS}
         />
       </div>
+      <FaixaLinkAntigo t={t} uso={uso} ativos={ativos} opcoes={opcoes} />
+      <FraseTrava modo={modo} idTrava={idTrava} />
+      <NotasDoModo modo={modo} uso={uso} opcoes={opcoes} criterios={criterios} />
+      <AvisoTroca t={t} />
       {chips.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <ChipsFiltros chips={chips} onRemover={uso.remover} />

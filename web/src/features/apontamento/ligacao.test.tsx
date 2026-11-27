@@ -35,7 +35,7 @@ describe('ligação à rota GET /api/apontamento (C2)', () => {
   it('lê a rota real: chama o caminho da API e nenhum cartão leva o selo "Dados fictícios"', async () => {
     const { chamadas } = abrir()
     await pronto()
-    expect(chamadas[0]).toBe('/api/apontamento?nivelMatriz=tipo&anomalos=incluir')
+    expect(chamadas[0]).toBe('/api/apontamento?modo=projeto&nivelMatriz=tipo&anomalos=incluir')
     expect(screen.queryByTestId('selo-ficticio')).not.toBeInTheDocument()
   })
 
@@ -96,7 +96,7 @@ describe('ligação à rota GET /api/apontamento (C2)', () => {
   })
 
   it('nada de pessoa em localStorage nem sessionStorage, nem ao filtrar a equipe', async () => {
-    abrir(`${URL_ABA}?pessoa=p1`, { resposta: () => respostaComNomesReais() })
+    abrir(`${URL_ABA}?modo=equipe&pessoa=p1`, { resposta: () => respostaComNomesReais() })
     await pronto()
     await userEvent.click(screen.getByRole('button', { name: /^Equipe: / }))
     await userEvent.click(await screen.findByLabelText('Portal'))
@@ -114,7 +114,7 @@ describe('filtro por tipo (id de opcoes.tipos, type_id em dígitos)', () => {
     const { chamadas } = abrir()
     await pronto()
     expect(await botaoTipo()).toBeInTheDocument()
-    expect(chamadas).toEqual(['/api/apontamento?nivelMatriz=tipo&anomalos=incluir'])
+    expect(chamadas).toEqual(['/api/apontamento?modo=projeto&nivelMatriz=tipo&anomalos=incluir'])
   })
 
   it('um tipo: manda o id da opção (type_id em dígitos), não o rótulo, e mostra o chip com o rótulo', async () => {

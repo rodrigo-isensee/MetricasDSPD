@@ -117,6 +117,40 @@ export const ROTULO_NIVEL: Record<NivelMatriz, string> = {
   subgrupo: 'Subgrupo',
 }
 
+/** Seletor de modo e avisos do K-600 (docs/ux/113-k600-modos.md). */
+export const MODOS = {
+  rotulo: 'Recortar por',
+  opcoes: [
+    { valor: 'projeto', rotulo: 'Por projeto' },
+    { valor: 'equipe', rotulo: 'Por setor e equipe' },
+  ],
+  ajuda: {
+    projeto:
+      'Todas as pessoas que lançaram horas no projeto escolhido, de qualquer setor ou equipe.',
+    equipe:
+      'Só as pessoas do setor ou da equipe escolhida, com as horas delas em qualquer projeto.',
+  },
+  trava: {
+    projeto:
+      'Setor e Equipe ficam de fora no modo Por projeto: aqui entram as horas lançadas no projeto, de todas as pessoas. Para ver um time, escolha Por setor e equipe.',
+    equipe:
+      'Projeto fica de fora no modo Por setor e equipe: aqui entram todas as horas das pessoas do setor ou da equipe, em qualquer projeto. Para ver um projeto, escolha Por projeto.',
+  },
+  indisponivel: '(indisponível neste modo)',
+} as const
+export const NOTA_EQUIPE_PELO_CARD =
+  'A equipe vale pelo card em que a hora foi lançada. O setor vale pela pessoa (lista do RH).'
+/**
+ * Prefixo do id da versão de critério do setor da pessoa que o back devolve em `criterios` (`setor-<versao_id>`, por
+ * exemplo `setor-8`, com data = vigente_desde; E18.415).
+ */
+export const FAMILIA_CRITERIO_SETOR = 'setor-'
+export const DESCRICAO_CRITERIO_SETOR =
+  'o setor segue o setor da pessoa, e não mais o do card. Os períodos anteriores foram recalculados pelo mesmo critério.'
+export const NOTA_MAPA_PROJETO =
+  'O mapa mostra todas as horas das pessoas, em qualquer projeto: ele serve para ver dias sem apontamento, não o total do projeto.'
+export const NOTA_MAPA_EQUIPE = 'O mapa segue o setor e a equipe escolhidos.'
+
 export const VAZIO = {
   secao: 'Período dos filtros',
   titulo: 'Nenhum apontamento no período dos filtros',

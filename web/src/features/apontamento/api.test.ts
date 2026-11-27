@@ -34,6 +34,7 @@ describe('consultaParaQuery', () => {
     })
     const p = new URLSearchParams(q)
     expect(Object.fromEntries(p)).toEqual({
+      modo: 'projeto',
       equipe: 'portal,sem-time',
       subgrupo: 'reuniao',
       qualidade: 'completo',
@@ -47,7 +48,7 @@ describe('consultaParaQuery', () => {
   })
 
   it('consulta padrão manda só o nível da matriz e o tratamento de anomalias', () => {
-    expect(consultaParaQuery(PADRAO)).toBe('nivelMatriz=tipo&anomalos=incluir')
+    expect(consultaParaQuery(PADRAO)).toBe('modo=projeto&nivelMatriz=tipo&anomalos=incluir')
   })
 })
 
@@ -57,7 +58,9 @@ describe('fonte HTTP da aba', () => {
     const fonte = criarFonteHttpApontamento({ fetchImpl: fetchFalso })
     const r = await fonte.buscar({ ...PADRAO, equipe: ['portal'] })
     expect(r.dominio).toBe('businessmap')
-    expect(chamadas).toEqual(['/api/apontamento?equipe=portal&nivelMatriz=tipo&anomalos=incluir'])
+    expect(chamadas).toEqual([
+      '/api/apontamento?modo=projeto&equipe=portal&nivelMatriz=tipo&anomalos=incluir',
+    ])
     const init = vi.mocked(fetchFalso).mock.calls[0]![1]!
     expect(init.cache).toBe('no-store')
     expect(init.headers).toEqual({ Accept: 'application/json' })

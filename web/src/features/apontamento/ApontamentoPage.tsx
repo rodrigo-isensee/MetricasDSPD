@@ -106,6 +106,7 @@ export default function ApontamentoPage({
       chaveRecorte: chaveDoRecorte(uso.consulta),
       ordem: uso.ordem,
       nivelMatriz: uso.consulta.nivelMatriz,
+      modo: uso.consulta.modo ?? 'projeto',
       definirNivel: uso.definirNivel,
       definirLista: (chave, ids) => uso.definirLista(chave, ids),
       diarioDe: uso.consulta.diarioDe,
@@ -157,6 +158,7 @@ export default function ApontamentoPage({
                 {resposta ? (
                   <BarraFiltrosApontamento
                     opcoes={resposta.opcoes}
+                    criterios={resposta.criterios}
                     periodo={resposta.periodo}
                     uso={uso}
                     ativos={ativos}

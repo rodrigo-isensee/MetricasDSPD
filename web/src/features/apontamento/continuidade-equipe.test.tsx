@@ -182,12 +182,12 @@ describe('equipe do Apontamento volta para o fluxo', () => {
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(hrefDoTatico()).toBe('/tatico?equipe=fluig,erp-protheus'))
     await userEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }))
-    await waitFor(() => expect(r.roteador.state.location.search).toBe(''))
+    await waitFor(() => expect(r.roteador.state.location.search).toBe('?modo=equipe'))
     expect(hrefDoTatico()).toBe('/tatico')
   })
 
   it('CA-110-E8-19 e 20: a equipe se escolhe só pelo teclado, e a memória do fluxo a recebe', async () => {
-    const r = await abrirAba('/operacional/apontamento')
+    const r = await abrirAba('/operacional/apontamento?modo=equipe')
     const botao = screen.getByRole('button', { name: /^Equipe: / })
     botao.focus()
     await userEvent.keyboard('{Enter}')

@@ -6,7 +6,14 @@ import { useDadosAba, useRotulos } from '../dados'
 import { diaMes, fmtHoras } from '../formatar'
 import { ordenarPorTotal } from '../ordem'
 import { rolarCelulaParaVista } from '../rolagem'
-import { ANOMALIA, CARTOES, DIARIO_VAZIO, FAIXAS } from '../textos'
+import {
+  ANOMALIA,
+  CARTOES,
+  DIARIO_VAZIO,
+  FAIXAS,
+  NOTA_MAPA_EQUIPE,
+  NOTA_MAPA_PROJETO,
+} from '../textos'
 import {
   PESSOA_OUTRA_AREA,
   type DiarioApontamento,
@@ -385,7 +392,7 @@ function SeletorJanela() {
 }
 
 export function CartaoDiario() {
-  const { resposta } = useDadosAba()
+  const { resposta, modo } = useDadosAba()
   const dia = resposta?.diario
   const nPessoas = dia ? soPessoas(dia).length : 0
   const leitura = dia
@@ -402,7 +409,14 @@ export function CartaoDiario() {
       acoes={<SeletorJanela />}
       className="lg:col-span-12"
     >
-      {(r) => <Diario r={r} />}
+      {(r) => (
+        <>
+          <p className="text-xs text-texto-2" data-testid="nota-mapa-modo">
+            {modo === 'projeto' ? NOTA_MAPA_PROJETO : NOTA_MAPA_EQUIPE}
+          </p>
+          <Diario r={r} />
+        </>
+      )}
     </CartaoApontamento>
   )
 }

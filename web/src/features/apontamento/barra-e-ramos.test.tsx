@@ -74,7 +74,7 @@ describe('barra de filtros', () => {
       expect(new URLSearchParams(roteador.state.location.search).has('tipo')).toBe(false),
     )
     await userEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }))
-    await waitFor(() => expect(roteador.state.location.search).toBe(''))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=projeto'))
   })
 
   it('"Limpar seleção" dentro do filtro esvazia só aquele filtro', async () => {
@@ -176,7 +176,7 @@ describe('barra de filtros', () => {
       },
     )
     const chips = await screen.findByRole('list', { name: 'Filtros ativos' })
-    expect(within(chips).getAllByRole('listitem')).toHaveLength(6)
+    expect(within(chips).getAllByRole('listitem')).toHaveLength(5)
     expect(within(chips).getByText('Equipe: portal')).toBeInTheDocument()
     await userEvent.click(within(chips).getByRole('button', { name: 'Remover filtro Tipo: 3' }))
     await waitFor(() =>

@@ -15,7 +15,9 @@ import {
   NIVEIS_MATRIZ,
   consultaApontamentoSchema,
   type ConsultaApontamento,
+  MODOS_APONTAMENTO,
   type FiltroQualidade,
+  type ModoApontamento,
   type NivelMatriz,
   type OpcoesApontamento,
 } from './types'
@@ -48,7 +50,7 @@ const itemValido = (chave: ChaveLista, v: string): boolean =>
 const cabeNoTeto = (chave: ChaveLista, itens: string[]): boolean =>
   consultaApontamentoSchema.safeParse({ [chave]: itens }).success
 
-const ROTULOS: Record<ChaveLista | 'periodo' | 'anomalos', string> = {
+const ROTULOS: Record<ChaveLista | 'periodo' | 'modo' | 'anomalos', string> = {
   setor: ROTULO_FILTRO_SETOR,
   equipe: ROTULO_FILTRO_EQUIPE,
   projeto: 'Projeto',
@@ -57,6 +59,7 @@ const ROTULOS: Record<ChaveLista | 'periodo' | 'anomalos', string> = {
   subgrupo: 'Subgrupo',
   qualidade: 'Qualidade',
   periodo: 'Período',
+  modo: 'Recortar por',
   anomalos: 'Possíveis erros',
 }
 
@@ -78,11 +81,63 @@ function lerPar(
     : 'invalido'
 }
 
+/** Filtros que só existem em cada modo (o servidor recusa a mistura, K-600 L3). */
+const CHAVES_DO_MODO: Record<ModoApontamento, readonly ChaveLista[]> = {
+  projeto: ['projeto'],
+  equipe: ['setor', 'equipe'],
+}
+const OUTRO: Record<ModoApontamento, ModoApontamento> = { projeto: 'equipe', equipe: 'projeto' }
+
+/**
+ * Decide o modo: `modo` válido vale. Sem ele (ou inválido): só setor/equipe = equipe; só projeto = projeto; os dois juntos
+ * (link antigo) abrem em Por setor e equipe (decisão do dono, 26/11). O que sobra do outro modo sai da consulta e é avisado
+ * pelo rótulo (aviso de valor ignorado), nunca com o valor recebido.
+ */
+function aplicarModo(
+  params: URLSearchParams,
+  c: ConsultaApontamento,
+  invalidos: string[],
+): string[] | undefined {
+  const bruto = params.get('modo')
+  const valido = (MODOS_APONTAMENTO as readonly string[]).includes(bruto ?? '')
+  if (bruto !== null && !valido) invalidos.push(ROTULOS.modo)
+  const modo: ModoApontamento = valido
+    ? (bruto as ModoApontamento)
+    : c.setor || c.equipe
+      ? 'equipe'
+      : 'projeto'
+  // Link antigo (projeto junto de equipe/setor, sem `modo`): quem lê precisa da faixa com o que saiu (CA-10), não do aviso genérico.
+  const antigo = bruto === null && modo === 'equipe' && c.projeto ? c.projeto : undefined
+  for (const chave of CHAVES_DO_MODO[OUTRO[modo]]) {
+    if (!c[chave]) continue
+    Reflect.deleteProperty(c, chave)
+    invalidos.push(ROTULOS[chave])
+  }
+  c.modo = modo
+  return antigo
+}
+
+/** Busca da URL depois de trocar para `m`: tira os filtros do outro modo (única regra da troca; o Desfazer volta à busca de antes). */
+export function buscaAposTroca(busca: string, m: ModoApontamento): URLSearchParams {
+  const p = new URLSearchParams(busca)
+  p.set('modo', m)
+  for (const c of CHAVES_DO_MODO[OUTRO[m]]) p.delete(c)
+  return p
+}
+
+/** Rótulos "Setor Setor A" dos filtros ativos que saem ao ir para `m`, para o aviso da troca (CA-4). */
+export const removidosNaTroca = (ativos: readonly AtivoApontamento[], m: ModoApontamento) =>
+  ativos
+    .filter((a) => (CHAVES_DO_MODO[OUTRO[m]] as readonly string[]).includes(a.chave))
+    .map((a) => `${a.rotulo} ${a.valor}`)
+
 export interface FiltrosLidos {
   consulta: ConsultaApontamento
   ordem: Ordem
   /** Nomes de rótulo dos filtros descartados (sem o valor recebido). */
   invalidos: string[]
+  /** Ids do projeto que um link antigo (sem `modo`, com projeto e equipe/setor) trazia e que saiu da consulta (CA-10). */
+  linkAntigo?: string[]
 }
 
 export function lerFiltros(params: URLSearchParams): FiltrosLidos {
@@ -98,6 +153,7 @@ export function lerFiltros(params: URLSearchParams): FiltrosLidos {
     if (validos.length > 0 && cabe)
       (consulta as unknown as Record<string, string[]>)[chave] = validos
   }
+  const linkAntigo = aplicarModo(params, consulta, invalidos)
   // `pessoa` saiu dos filtros (097, CA-9): link antigo é ignorado, avisado e a página segue (nunca vai para a consulta).
   if (params.has('pessoa')) invalidos.push(CHAVE_PESSOA_RETIRADA)
   const periodo = lerPar(params, 'de', 'ate')
@@ -112,7 +168,7 @@ export function lerFiltros(params: URLSearchParams): FiltrosLidos {
   else if (nivel !== null) invalidos.push('Agrupar por')
   if (params.get('anomalos') === 'ocultar') consulta.anomalos = 'ocultar'
   const ordem: Ordem = params.get('ordem') === 'total' ? 'total' : 'alfabetica'
-  return { consulta, ordem, invalidos }
+  return linkAntigo ? { consulta, ordem, invalidos, linkAntigo } : { consulta, ordem, invalidos }
 }
 
 /** Opções de equipe da resposta; a sem equipe ganha o rótulo da tela. Sem `equipes` (resposta antiga), lista vazia. */
@@ -162,6 +218,10 @@ export interface UsoFiltrosApontamento extends FiltrosLidos {
   definirLista: (chave: ChaveLista, ids: string[], replace?: boolean) => void
   definirPeriodo: (de: string | null, ate: string | null) => void
   definirDiario: (de: string | null, ate: string | null) => void
+  /** Troca o modo e tira da URL os filtros do outro (período, tipo, subgrupo, subtarefa, qualidade e possíveis erros ficam). */
+  definirModo: (m: ModoApontamento) => void
+  /** Volta à busca de antes (Desfazer da troca): devolve também a equipe à memória do fluxo (CA-110-E8-20). */
+  restaurar: (busca: string) => void
   definirNivel: (n: NivelMatriz) => void
   definirOrdem: (o: Ordem) => void
   definirAnomalos: (ocultar: boolean) => void
@@ -334,6 +394,20 @@ export function useFiltrosApontamento(equipesDoFluxo?: readonly string[]): UsoFi
       }),
     [alterar],
   )
+  const definirModo = useCallback(
+    (m: ModoApontamento) => {
+      if (m === 'projeto') guardarEquipe([])
+      setParams((atual) => buscaAposTroca(atual.toString(), m), { preventScrollReset: true })
+    },
+    [setParams, guardarEquipe],
+  )
+  const restaurar = useCallback(
+    (busca: string) => {
+      guardarEquipe(lerFiltros(new URLSearchParams(busca)).consulta.equipe ?? [])
+      setParams(new URLSearchParams(busca), { preventScrollReset: true })
+    },
+    [setParams, guardarEquipe],
+  )
   const definirNivel = useCallback(
     (n: NivelMatriz) =>
       alterar((p) => (n === 'tipo' ? p.delete('nivelMatriz') : p.set('nivelMatriz', n))),
@@ -370,19 +444,23 @@ export function useFiltrosApontamento(equipesDoFluxo?: readonly string[]): UsoFi
     },
     [alterar, guardarEquipe, equipesNaUrl],
   )
+  const modoAtual = lidos.consulta.modo
   const limpar = useCallback(() => {
     guardarEquipe([])
     alterar((p) => {
       for (const c of CHAVES_FILTRO) p.delete(c)
       p.delete('ordem')
+      if (modoAtual) p.set('modo', modoAtual) // "Limpar filtros" mantém o modo (CA-8)
     })
-  }, [alterar, guardarEquipe])
+  }, [alterar, guardarEquipe, modoAtual])
 
   return {
     ...lidos,
     definirLista,
     definirPeriodo,
     definirDiario,
+    definirModo,
+    restaurar,
     definirNivel,
     definirOrdem,
     definirAnomalos,

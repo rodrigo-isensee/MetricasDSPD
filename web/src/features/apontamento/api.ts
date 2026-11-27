@@ -10,6 +10,7 @@ const CAMINHO = '/api/apontamento'
  */
 export function consultaParaQuery(c: ConsultaApontamento): string {
   const q = new URLSearchParams()
+  q.set('modo', c.modo ?? 'projeto')
   for (const chave of [
     'setor',
     'equipe',

@@ -25,6 +25,9 @@ export type { FaixaDiario, FlagQualidade, NivelMatriz, PctComPiso, PessoaRef }
 export type DataCivil = string // AAAA-MM-DD
 export type MesCivil = string // AAAA-MM
 export type FiltroQualidade = FlagQualidade | 'completo'
+/** Recorte da aba (K-600): por projeto ou por setor e equipe; o servidor recusa a mistura. Chave `modo` da URL e da consulta. */
+export const MODOS_APONTAMENTO = ['projeto', 'equipe'] as const
+export type ModoApontamento = (typeof MODOS_APONTAMENTO)[number]
 
 export interface ConsultaApontamento {
   de?: DataCivil
@@ -36,6 +39,8 @@ export interface ConsultaApontamento {
   subtarefa?: string[]
   subgrupo?: string[]
   qualidade?: FiltroQualidade[]
+  /** Sempre preenchido por `lerFiltros` e sempre enviado: setor e equipe só no modo equipe, projeto só no modo projeto. */
+  modo?: ModoApontamento
   nivelMatriz: NivelMatriz
   diarioDe?: DataCivil
   diarioAte?: DataCivil

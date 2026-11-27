@@ -4,7 +4,12 @@ import { fmtData, fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos } from '../dados'
 import { fmtHoras, pctOuNulo } from '../formatar'
 import { ordenarPorTotal } from '../ordem'
-import { CARTOES, NOTA_MESES_SO_TIME, NOTA_OUTRA_AREA_FORA_CAPACIDADE } from '../textos'
+import {
+  CARTOES,
+  FAMILIA_CRITERIO_SETOR,
+  NOTA_MESES_SO_TIME,
+  NOTA_OUTRA_AREA_FORA_CAPACIDADE,
+} from '../textos'
 import { PESSOA_OUTRA_AREA, type PctComPiso, type RespostaApontamento } from '../types'
 import { CartaoApontamento } from './CartaoApontamento'
 import { NotaNaoIdentificada } from './NotaNaoIdentificada'
@@ -72,7 +77,7 @@ function CapacidadeMensal({ r }: { r: RespostaApontamento }) {
 }
 
 export function CartaoCapacidadeMensal() {
-  const { resposta } = useDadosAba()
+  const { resposta, modo } = useDadosAba()
   const ultimo = resposta?.capacidade.mensal.at(-1)
   const leitura = ultimo
     ? ultimo.utilizacao.status === 'ok'
@@ -92,7 +97,12 @@ export function CartaoCapacidadeMensal() {
       titulo="Capacidade mensal (total do recorte)"
       texto={texto}
       leitura={leitura}
-      criterios={(resposta?.criterios ?? []).filter((c) => c.id.startsWith('calendario'))}
+      // No modo por setor e equipe a mudança do setor (card para pessoa) também marca o mês (CA-16, T2.6).
+      criterios={(resposta?.criterios ?? []).filter(
+        (c) =>
+          c.id.startsWith('calendario') ||
+          (modo === 'equipe' && c.id.startsWith(FAMILIA_CRITERIO_SETOR)),
+      )}
       familiaCriterio="calendario"
       className="lg:col-span-6"
     >

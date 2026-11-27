@@ -166,7 +166,7 @@ describe('A-8: a ordem fora do padrão aparece como chip e conta em Filtros (n)'
     const roteador = renderizar(`${URL_ABA}?ordem=total&equipe=portal`)
     await cartao('AP-KPIS')
     await userEvent.click(await screen.findByRole('button', { name: 'Limpar filtros' }))
-    await waitFor(() => expect(roteador.state.location.search).toBe(''))
+    await waitFor(() => expect(roteador.state.location.search).toBe('?modo=equipe'))
   })
 
   it('na ordem alfabética não há chip de ordem', async () => {
