@@ -613,6 +613,7 @@
 - E6.538 (react-frontend): tela dos dois modos do Apontamento (K-600, cadeia L5a a L5b3b) nos pacotes 0.12.0, publicados às 16:49.
 - E6.539 (react-frontend): K-750 com o O7 nos meses mostrados (pacotes 0.12.0, decisão do dono 1a e A3 = a), mais K-675 e K-798.
 - E6.540 (qa-engineer): revalida o QA do W3-1 depois da volta E6.535.
+- E6.541 (react-frontend): volta da tendência pela 11a (A1 do review: o cartão S2 do Resumo com o aviso de amostra pequena; A2 e A3 do review e do QA).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1838,3 +1839,5 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:50: 16:49 homolog do back publicada com o grupo 0.12.0 (deploy 9749; pacotes 0.12.0 no registro). E6.538 tela do K-600 na 0.12.0 e E6.539 K-750 (O7 nos meses mostrados, K-675, K-798) disparados. E6.536 review da tendência pela 11a reprovado (A1: o cartão S2 do Resumo conta prioridades pequenas sem o aviso de amostra pequena); volta depois do QA E6.537.
 - 2026-11-27 16:51: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-151.md 0195d097b6f93145f91134f18f8cb87d49eb6c0bec15f6614898f6aeda152076
 - 2026-11-27 16:51: E6.535 volta do W3-1 (5877f8339; INV-9 e qa011 da API sem informativo, painel-real-f6 com o estrategico, teste do E5 abaixo de 20); QA E6.540.
+- 2026-11-27 16:52: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-99.md e8ae80e1c4e052cfd27a4be5bab21158f02bd471650da910900ba7f4a7addb1c
+- 2026-11-27 16:52: E6.537 QA da tendência pela 11a aprovado (7d3a3b61, outro repositório); volta única E6.541 com o A1 do review (cartão S2 com o aviso) e os recomendados de texto vazio e caso misto.
