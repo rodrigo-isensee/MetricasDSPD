@@ -165,6 +165,26 @@ describe('executarColeta: trava, referência em transação do papel de referên
     expect(ro.motivosPendentes).toEqual(['ref_tipo_card:1']);
   });
 
+  it('K-650 (caso da coleta 62): --motivo-chave sem mudança pendente não derruba a coleta e sai em aviso, só com a chave de referência', async () => {
+    const vigentes = { ref_tipo_card: [{ tipo_id: '1', nome: 'Story', eh_item: true, categoria: 'bug_interno', vigente_de: '2025-11-02', vigente_ate: null, motivo: null }] };
+    const avisados: string[] = [];
+    const codigos: string[] = [];
+    const m = await montar(cenario(), {}, bancoRef(vigentes));
+    const motivo = new Map<string, 'processo'>([['ref_tipo_card 1', 'processo'], ['ref_coluna 25|2532', 'processo']]);
+    const r = await executarColeta({ ...m.deps, avisar: (cod, msg) => { codigos.push(cod); avisados.push(msg); } }, { modo: 'carga-inicial', motivo });
+    expect(r.falhas).toEqual({});
+    expect(r.avisos).toEqual(['motivo-chave-sem-pendencia']);
+    expect(avisados).toHaveLength(1);
+    // A1 da segurança (PN-3): o código do aviso segue com a mensagem; a etiqueta do sal não pode rotular o aviso do K-650
+    expect(codigos).toEqual(['motivo-chave-sem-pendencia']);
+    expect(avisados[0]).toContain('ref_coluna:25|2532');
+    expect(avisados[0]).not.toContain('ref_tipo_card');
+    const certa = await montar(cenario(), {}, bancoRef(vigentes));
+    const rc = await executarColeta({ ...certa.deps, avisar: (_cod, msg) => avisados.push(msg) }, { modo: 'carga-inicial', motivo: new Map([['ref_tipo_card 1', 'processo']]) });
+    expect(rc.avisos).toEqual([]);
+    expect(avisados).toHaveLength(1);
+  });
+
   it('A6 do review da F3: na retomada a referência recebe o início da carga retomada, não o de hoje', async () => {
     const parametros = { inicio_carga: '2025-08-15', iniciada_em: '2026-11-01T06:00:00Z', paginas: {} };
     const m = await montar(cenario(), { ultimaCarga: { status: 'parcial', parametros } });

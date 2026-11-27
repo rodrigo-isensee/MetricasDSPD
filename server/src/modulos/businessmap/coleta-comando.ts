@@ -84,7 +84,7 @@ export interface DepsComando {
    */
   etapaToque?: (poolColetor: PoolLike) => Promise<ResumoToque>;
   /** Saída do aviso para o operador (a entrada liga ao log e ao stderr); recebe só texto fixo. */
-  avisar?: (mensagem: string) => void;
+  avisar?: (codigo: string, mensagem: string) => void;
 }
 
 /**
@@ -92,7 +92,7 @@ export interface DepsComando {
  * se algo falhar); o `dspd_coletor` só escreve a contagem de folhas sem conferência; a estrutura lida não é logada em lugar nenhum.
  */
 export function etapaReferencia(
-  d: DepsComando, hoje: string, inicioCarga: string, motivo: ArgsColeta['motivo'],
+  d: DepsComando, hoje: string, inicioCarga: string, motivo: ArgsColeta['motivo'], chavesSemPendencia: string[] = [],
 ): (coletaId: number, ctx?: { inicioCarga: string | null }) => Promise<Resultado> {
   const S = d.S ?? esquemasDoAmbiente();
   // A6 do review da F3: na retomada, a referência recebe o início da carga retomada (`ctx`), não o de hoje
@@ -100,6 +100,7 @@ export function etapaReferencia(
     const lida = await lerReferenciaReal(d.cliente, d.quadros);
     const r = await emTransacao(d.poolRef, (db) => sincronizarReferencia(db, lida, d.conf, { hoje, inicioCarga: ctx?.inicioCarga ?? inicioCarga, motivo, agora: d.agora() }, S));
     await registrarFolhasSemConferencia(d.poolColetor, coletaId, r.semConferencia, S);
+    chavesSemPendencia.push(...r.chavesSemPendencia);
     return r;
   };
 }
@@ -114,6 +115,8 @@ export type ResultadoComando = ResultadoColeta & {
 };
 
 export const AVISO_APONTAMENTO_SEM_SAL = 'apontamento-sem-sal';
+/** K-650: `--motivo-chave` com chave que não casa com mudança de significado desta carga (a coleta segue; só avisa, com as chaves de referência, nunca valor de pessoa). */
+export const AVISO_MOTIVO_CHAVE_SEM_PENDENCIA = 'motivo-chave-sem-pendencia';
 export const MENSAGEM_APONTAMENTO_SEM_SAL = 'etapa do Apontamento PULADA: PESSOA_ELIMINADA_SAL ausente (mínimo 32 bytes); o Apontamento fica sem dado até configurá-la';
 
 export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<ResultadoComando> {
@@ -121,13 +124,14 @@ export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<
   const agora = d.agora();
   const modo: ModoColeta = args.modo === 'carga-inicial' ? { tipo: 'carga_inicial', inicio: args.inicio } : { tipo: 'incremental' };
   const responsaveis = new Map<string, string[]>();
+  const chavesSemPendencia: string[] = [];
   const r = await comTravaDaFonte(d.poolColetor, 'businessmap', async () => {
     const coleta = await coletarCards({
       cliente: d.cliente, pool: d.poolColetor, ...(d.S === undefined ? {} : { S: d.S }), quadros: d.quadros, hostBase: d.hostBase, agora: d.agora,
       ...(args.reconhecerMudanca === true ? { reconhecerMudanca: true } : {}),
       ...(d.registrarRetentativa === undefined ? {} : { registrarRetentativa: d.registrarRetentativa }),
       ...(d.paginaTamanho === undefined ? {} : { paginaTamanho: d.paginaTamanho }),
-      etapaReferencia: etapaReferencia(d, agora.toISOString().slice(0, 10), args.inicio ?? inicioDaCarga(agora), args.motivo),
+      etapaReferencia: etapaReferencia(d, agora.toISOString().slice(0, 10), args.inicio ?? inicioDaCarga(agora), args.motivo, chavesSemPendencia),
       ...(args.projetar === true ? { responsaveis } : {}),
       ...(d.sal === undefined ? {} : { sal: d.sal }),
     }, modo);
@@ -149,7 +153,11 @@ export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<
     const avisos: string[] = [];
     if (args.modo === 'incremental' && args.projetar === true && coleta.estado !== 'falha' && d.etapaApontamento === undefined && d.sal === undefined) {
       avisos.push(AVISO_APONTAMENTO_SEM_SAL);
-      d.avisar?.(MENSAGEM_APONTAMENTO_SEM_SAL);
+      d.avisar?.(AVISO_APONTAMENTO_SEM_SAL, MENSAGEM_APONTAMENTO_SEM_SAL);
+    }
+    if (chavesSemPendencia.length > 0) {
+      avisos.push(AVISO_MOTIVO_CHAVE_SEM_PENDENCIA);
+      d.avisar?.(AVISO_MOTIVO_CHAVE_SEM_PENDENCIA, `--motivo-chave sem mudança pendente (nada a registrar para): ${[...new Set(chavesSemPendencia)].join(', ')}`);
     }
     let toque: ResumoToque | FalhaEtapaApontamento | null = null;
     if (args.modo === 'incremental' && args.projetar === true && coleta.estado !== 'falha' && d.etapaToque !== undefined) {

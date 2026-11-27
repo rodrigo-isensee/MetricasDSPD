@@ -1,3 +1,4 @@
+import type { HashesDoCodigo } from '../acelerato/index.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 
@@ -7,7 +8,7 @@ import type { Consultavel } from '../../plataforma/db/pool.js';
  * pela `referencia`: registrar de novo não duplica. Escrita em `dspd_core` por quem tem privilégio de referência (o migrador); nunca pelo coletor.
  */
 /** E10, Lote 3 (P-E10-3): hashes do SQL, das colunas e dos campos que o código tinha quando a entrada foi escrita; a CI compara com os atuais e a coleta confere ao reconhecer mudança. */
-export type CodigoDoCriterio = { sql_sha256: string; colunas_sha256: string; campos_sha256: string };
+export type CodigoDoCriterio = HashesDoCodigo;
 export type CriterioAcelerato = { referencia: string; descricao: string; motivo: string; metricas: readonly string[]; codigo?: CodigoDoCriterio; /** K-571 (decisão 29a): data de vigência própria (AAAA-MM-DD); declarada aqui, nunca inferida pelo comando. Sem ela, vale a data do comando. */ vigenteDesde?: string };
 
 export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [

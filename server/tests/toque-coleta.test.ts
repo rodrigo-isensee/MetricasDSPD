@@ -156,6 +156,8 @@ describe('coletarToque: carga (R6-8)', () => {
     expect(sqls(chamadas, 'UPDATE dspd_bm.ctl_coleta SET status')[0]!.valores).toEqual([9, 'sucesso', AGORA, null]);
     // K-545: o marcador de pendentes vai a ctl_coleta.parametros antes do fechamento
     expect(sqls(chamadas, "jsonb_set(parametros, '{pendentes}'").map((c) => c.valores)).toEqual([[9, 0]]);
+    // K-553 (mutante M9): o UPDATE é de uma coleta só; sem o filtro, o marcador cairia em todas as linhas de ctl_coleta
+    expect(sqls(chamadas, "jsonb_set(parametros, '{pendentes}'").map((c) => c.texto.replace(/\s+/g, ' '))).toEqual([expect.stringMatching(/ WHERE coleta_id = \$1$/)]);
   });
 
   it('a fila da carga: story ("Bug interno" só fora com o interruptor P4) criada nas últimas 12 semanas, sem linha vigente lido nem autor_pendente, e quem falhou vai para o fim', async () => {

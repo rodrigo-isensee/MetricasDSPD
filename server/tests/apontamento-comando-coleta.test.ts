@@ -116,15 +116,17 @@ describe('executarColeta: etapa do worklog (059)', () => {
       const coletor = bancoFalso({ marca: new Date('2026-11-01T00:00:00Z') });
       const cliente = criarClienteHttp({ urlBase: servidor.url, apikey: 'chave-f3-de-teste-0123456789', limitePorMinuto: 1000, timeoutMs: 2000 }, { dormir: () => Promise.resolve() });
       const ouvidos: string[] = [];
+      const codigos: string[] = [];
       const deps: DepsComando = {
         cliente, poolColetor: coletor.pool, poolRef: bancoRef().pool, conf: lerConferencia(), quadros: [35], hostBase: 'bm.exemplo.test', agora: () => AGORA, S,
-        avisar: (m) => ouvidos.push(m), ...(sal === undefined ? {} : { sal, etapaApontamento: () => Promise.resolve(RESULTADO) }),
+        avisar: (cod, m) => { codigos.push(cod); ouvidos.push(m); }, ...(sal === undefined ? {} : { sal, etapaApontamento: () => Promise.resolve(RESULTADO) }),
       };
       const r = await executarColeta(deps, { modo, ...extra });
-      return { r, ouvidos };
+      return { r, ouvidos, codigos };
     }
     it('incremental com --projetar sem sal: registra o aviso no resumo e o imprime, sem valor de segredo', async () => {
-      const { r, ouvidos } = await semSal('incremental', { projetar: true });
+      const { r, ouvidos, codigos } = await semSal('incremental', { projetar: true });
+      expect(codigos).toEqual(['apontamento-sem-sal']);
       expect(r.apontamento).toBeNull();
       expect(r.avisos).toEqual(['apontamento-sem-sal']);
       expect(ouvidos).toHaveLength(1);

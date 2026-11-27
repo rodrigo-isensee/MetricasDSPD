@@ -199,6 +199,8 @@ export interface Plano {
   ausentes: Ausentes;
   /** Folhas lidas sem papel e sem ser descarte (por exemplo, sem seção): ficam com papel nulo e o comando da F3 mostra (A5). */
   folhasSemPapel: number;
+  /** K-650: chaves de `--motivo-chave` (`tabela:chave`) que não casam com nenhuma mudança de significado desta carga; o comando avisa, sem recusar. */
+  chavesSemPendencia: string[];
 }
 export interface Ausentes { ref_coluna: number; ref_workflow: number; ref_tipo_card: number }
 
@@ -264,7 +266,9 @@ export function planejar(lida: ReferenciaLida, vigentes: Vigentes, conf: Confere
       }
     }
   }
-  return { operacoes, mudancas, semConferencia, pendentes, metricasMarcadas: [...marcadas], inicial, workflowsIgnorados: wf.reduce((s, w) => s + w.ignorados, 0), ausentes, folhasSemPapel };
+  const comSignificado = new Set(mudancas.filter((m) => m.classe === 'semantica').map((m) => `${m.tabela} ${m.chave}`));
+  const chavesSemPendencia = typeof o.motivo === 'object' ? [...o.motivo.keys()].filter((k) => !comSignificado.has(k)).map((k) => k.replace(' ', ':')) : [];
+  return { operacoes, mudancas, semConferencia, pendentes, metricasMarcadas: [...marcadas], inicial, workflowsIgnorados: wf.reduce((s, w) => s + w.ignorados, 0), ausentes, folhasSemPapel, chavesSemPendencia };
 }
 
 const listaDe = (t: Esp['tabela']): string => {
@@ -286,7 +290,7 @@ export async function carregarVigentes(db: Consultavel, quadros: readonly number
 
 export interface Resultado {
   inseridas: number; fechadas: number; mudancas: Mudanca[]; semConferencia: number; marca: boolean; workflowsIgnorados: number;
-  ausentes: Ausentes; folhasSemPapel: number;
+  ausentes: Ausentes; folhasSemPapel: number; chavesSemPendencia: string[];
 }
 
 async function registrarVersao(
@@ -352,7 +356,7 @@ export async function sincronizarReferencia(
       referencia: `plano-052-F2:processo:${o.hoje}`, metricas: plano.metricasMarcadas,
     }, agora);
   }
-  return { inseridas: plano.operacoes.length, fechadas, mudancas: plano.mudancas, semConferencia: plano.semConferencia.length, marca, workflowsIgnorados: plano.workflowsIgnorados, ausentes: plano.ausentes, folhasSemPapel: plano.folhasSemPapel };
+  return { inseridas: plano.operacoes.length, fechadas, mudancas: plano.mudancas, semConferencia: plano.semConferencia.length, marca, workflowsIgnorados: plano.workflowsIgnorados, ausentes: plano.ausentes, folhasSemPapel: plano.folhasSemPapel, chavesSemPendencia: plano.chavesSemPendencia };
 }
 
 /** Contagem da folha sem conferência na coleta (papel `dspd_coletor`: `ctl_coleta_contagem`); só número, sem id de coluna nem nome. */

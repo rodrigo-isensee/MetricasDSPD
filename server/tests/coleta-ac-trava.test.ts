@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CRITERIOS_ACELERATO } from '../src/modulos/referencia/criterios-acelerato.js';
 
 // F4 (lote 3, seção 3.4): `coleta ac` instala os sinais e projeta sob a trava da fonte, numa chamada própria depois do coletor.
 let ocupada = false;
@@ -41,7 +42,7 @@ async function rodar(estado: 'ok' | 'em-uso') {
   } finally {
     process.argv = argv;
   }
-  return { end, projetarAcelerato, instalarSinais, travas };
+  return { end, projetarAcelerato, instalarSinais, travas, coletarAcelerato };
 }
 
 describe('entrada coleta ac: sinais e trava da projeção', () => {
@@ -52,6 +53,14 @@ describe('entrada coleta ac: sinais e trava da projeção', () => {
     expect(r.projetarAcelerato).toHaveBeenCalledOnce();
     expect(process.exitCode).toBe(0);
     expect(r.end).toHaveBeenCalledOnce();
+  });
+
+  it('K-607: repassa ao coletor as entradas de critério que trazem os hashes do código (e só elas)', async () => {
+    const r = await rodar('ok');
+    const esperado = CRITERIOS_ACELERATO.flatMap((c) => (c.codigo === undefined ? [] : [{ referencia: c.referencia, codigo: c.codigo }]));
+    expect(esperado.length).toBeGreaterThan(0);
+    const chamadas = r.coletarAcelerato.mock.calls as unknown as [{ criteriosDoCodigo?: unknown }, string][];
+    expect(chamadas[0]![0].criteriosDoCodigo).toEqual(esperado);
   });
 
   it('reprojeção em curso (trava ocupada): não projeta e sai 3', async () => {
