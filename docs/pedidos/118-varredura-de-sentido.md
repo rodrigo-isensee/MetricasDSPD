@@ -543,6 +543,7 @@
 - E6.468 (tech-lead): revalida o review do W2-F7 parte 1 depois da volta E6.467.
 - E6.469 (qa-engineer): revalida o QA do W2-F7 parte 1 depois da volta E6.467.
 - E6.470 (node-backend): cadeia do grupo 0.11.0 recebe os pareceres finais (só docs), para o squash em série não dar conflito add/add.
+- E6.471 (tech-lead): code review do W2-B1 (K-759 e K-785, só testes) e situação do L4b do K-600.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1619,3 +1620,5 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:12: Portão 15:12: W2-F8 verde e na develop do front (!216 99938495); o teste notas-leigos volta a passar na develop.
 - 2026-11-27 15:13: brief selado docs/briefs/118-varredura-de-sentido-node-backend-91.md 6d83eb0d564c273d5e01b2a6b50bf2c1c23d42c01d0e794d209ab74a59e7746b
 - 2026-11-27 15:14: E6.456 review dos cinco do grupo 0.11.0 aprovado (BA 202ba4eb1, K-663 6efabbaa4, K-728 ffd82d17a, K-741 773a65e28, PN-4 bfd9b2d86). E6.470 leva os pareceres finais pela cadeia (só docs) antes de mandar ao assistente. E6.468 review do W2-F7 parte 1 aprovado (ffb745d2, outro repositório); aguarda o QA E6.469.
+- 2026-11-27 15:14: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-157.md a8a0af25d19285b2f909c0bfb9f0a5ceb23104b00fc827a5581dc9d9f0382ebe
+- 2026-11-27 15:14: E6.466 W2-B1 em parte: K-759 (d5b7ca5ad) e K-785 (91207be74), só testes; K-760 parado: a carga do L4b do K-600 (32ee494e7, feature/113-k600-l4b-carga) não está na develop nem no K-600 modos. Review E6.471 também diz se o L4b entra no grupo 0.12.0. Mutantes rodados na worktree solo (revertidos).
