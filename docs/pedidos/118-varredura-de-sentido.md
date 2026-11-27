@@ -346,6 +346,14 @@
 - E6.271 (tech-lead): commit e revalidação do review do P12-3.
 - E6.272 (tech-lead): review do K-561 (pacote P12-10).
 - E6.273 (qa-engineer): QA do K-561 (pacote P12-10).
+- E6.274 (agile-coach): montar pacotes só de documentação do backlog.
+- E6.275 (tech-lead): montar pacotes pequenos de código do backlog.
+- E6.276 (devops-engineer): pacote D1 só de documentação, K-634 (texto) e K-610.
+- E6.277 (qa-engineer): volta do K-561 (rota do Apontamento e guarda contra a página não encontrada).
+- E6.278 (react-frontend): pacote Q1 no front, K-673 e K-792.
+- E6.279 (tech-lead): review do pacote D1 (K-634 texto e K-610).
+- E6.280 (tech-lead): revalidação do review do K-561.
+- E6.281 (qa-engineer): revalidação do QA do K-561.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1029,3 +1037,19 @@ ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: me
 - 2026-11-27 08:48: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-90.md 0cda00e04caa2b0b255c966f36f143aee830ceb830c257ec39a35b5fa64c0659
 - 2026-11-27 08:48: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-92.md f292f7a990d0b69fae7736e3b16486d39ab8d0a1980908cdecc95587265fc0ff
 - 2026-11-27 08:49: E6.266 levantamento: 7 entregas aprovadas fora da develop; novas sem cartão: regularidade B2 (K-789, E18.470), regularidade B3 (K-790, depois do K-789) e tipos com o nome real (K-791, E18.471). E6.271 P12-3 aprovado (5008d5d0), caminho rápido de docs. E6.269 P12-5 aprovado (eab6473b); ao lote do front depois do TEXTOS-TAT. E6.267 P12-10: K-561 feito (5dd8d557), K-525 pulado (nenhum gráfico com rolagem no mock); review E6.272 e QA E6.273.
+- 2026-11-27 08:52: K-612 (só docs) integrado na develop pelo caminho rápido (MR !274, pipeline 194020 verde, squash 22c50cb62); vai à homolog na próxima promoção.
+- 2026-11-27 08:53: P12-4 integrado na develop pelo caminho rápido (MR !275, pipeline 194023 verde, squash 9902c3c61).
+- 2026-11-27 08:53: E6.273 QA do K-561 aprovado (7f0f5d0e; mutante no BlocoFluxo.tsx:146 morre). Aguarda o review E6.272.
+- 2026-11-27 08:57: Pedido do dono, 08:55, pelo assistente (literal): peca pro jarvis mandar mais pacotes so de docs. Montar e aprovar o máximo de pacotes só de documentação (diff só em docs/**, *.md da raiz ou changelog.d), vários cartões por branch, pelo caminho rápido.
+- 2026-11-27 08:57: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-11.md c59578aa207554a8352e4a3ab9cee4ab60187d83dfa7f92583da1fd1ff929693
+- 2026-11-27 08:59: P12-3 integrado na develop pelo caminho rápido (MR !276, pipeline 194027 verde, squash d18d906c7).
+- 2026-11-27 09:01: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-91.md 0282a423464f603d48154e0c504a3f3cd8e155a3733e4c7e6041294aa5fe147f
+- 2026-11-27 09:01: Pedido do dono, 09:01, pelo assistente (literal): peca pro jarvis mandar mais pacotes pequenos. Placar ~22 na homologação; meta 99 até 12h. Cada pacote com a develop juntada, format, lint e cobertura 100% antes de aprovar.
+- 2026-11-27 09:02: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-7.md cd7c2ae3bc7294b1ed412f961ff15870551ac5e41c56c7bded52ce43648685cf
+- 2026-11-27 09:02: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-93.md 16e7c6516e79e61f63b44fa085c223b52fb50df5d9d855ecbd78599e798e112b
+- 2026-11-27 09:03: Homolog do back publicada 09:01 (deploy 9679, 48f78ac0) com os docs: K-612, K-699, K-582, K-678, K-581 a Pronto. E6.274: backlog só de docs quase gasto; D1 (K-634 texto, K-610) em E6.276. E6.272 review do K-561 reprovado (rota /apontamento não existe); volta E6.277; A3 vira K-792.
+- 2026-11-27 09:07: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-63.md 1ee5a1376f2d11e72740510966e1dbffa89b673fff1fbb4e842adf051750bc98
+- 2026-11-27 09:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-92.md e0ee382ed4390b96ce7c5529974388ecec890d5dfe867a927519d29eb17e25c7
+- 2026-11-27 09:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-93.md 8bf3fa5ef2852213eef7d294174d2d963ed3b07276899d5b18f843395b4ae95d
+- 2026-11-27 09:08: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-94.md 8c856ef7381134c1dc11c91e05beb367d32d192a350a10b116ca5c347f3d37e8
+- 2026-11-27 09:09: 09:15: backlog de cartões independentes esgotado (E6.274 D1 com 2; E6.275 Q1 com 2). Aviso de risco ao dono pelo assistente: estimativa perto de 70 até 12h, não 99; o limite é a fila de integração. Q1 em E6.278; D1 review E6.279; K-561 revalidações E6.280 e E6.281.
