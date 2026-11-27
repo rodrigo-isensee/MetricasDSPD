@@ -92,11 +92,13 @@ export function CartaoS7({ filtros }: { filtros: FiltrosSustentacao }) {
       className="lg:col-span-12"
       {...(d && d.foraDoFluxo > 0
         ? {
-            complementoVazio: <NotaForaDoFluxo n={d.foraDoFluxo} testid="s7-fora-do-fluxo" vazio />,
+            complementoVazio: (
+              <NotaForaDoFluxo n={d.foraDoFluxo} testid="s7-fora-do-fluxo" variante="s7" vazio />
+            ),
           }
         : {})}
     >
-      {d && <NotaForaDoFluxo n={d.foraDoFluxo} testid="s7-fora-do-fluxo" />}
+      {d && <NotaForaDoFluxo n={d.foraDoFluxo} testid="s7-fora-do-fluxo" variante="s7" />}
       {d && j && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <BlocoMensal
