@@ -701,6 +701,15 @@ describe('capacidade com calendário e feriados', () => {
       expect(m.map((x) => [x.mes, x.parcialAte])).toEqual([['2026-08', null]])
     })
 
+    it('K-666: coleta no fim do período (mês em andamento) marca parcialAte, como no dia anterior', () => {
+      const emAndamento = { de: '2026-08-01', ate: '2026-09-10' }
+      const noFim = capacidadeMensal(ls, CAL, emAndamento, '2026-09-10')
+      expect(noFim[1]).toMatchObject({ capacidadeSegundos: 9 * 8 * H, parcialAte: '2026-09-10' })
+      const antes = capacidadeMensal(ls, CAL, emAndamento, '2026-09-09')
+      expect(antes[1]?.parcialAte).toBe('2026-09-09')
+      expect(noFim[0]?.parcialAte).toBeNull() // agosto inteiro
+    })
+
     it('coleta anterior ao início do período: nenhuma capacidade', () => {
       expect(capacidadeMensal(ls, CAL, periodo, '2026-07-15')).toEqual([])
     })

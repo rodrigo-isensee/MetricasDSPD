@@ -79,7 +79,7 @@ export function capacidadeMensal(
   ultimaColetaOk: string | null,
 ): Capacidade['mensal'] {
   const jornada = horasPorDiaSegundos(cal)
-  const cortado = ultimaColetaOk !== null && ultimaColetaOk < periodo.ate
+  const cortado = ultimaColetaOk !== null && ultimaColetaOk <= periodo.ate
   const limite = cortado ? ultimaColetaOk : periodo.ate
   const dLimite = diaDeIso(limite)
   const dDe = diaDeIso(periodo.de)
