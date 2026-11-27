@@ -1,10 +1,5 @@
-import {
-  MINIMO_AMOSTRA,
-  TAMANHOS_REGUA,
-  TIPOS_CARD,
-  type FiltrosFluxo,
-} from '@metricas-dspd/contratos'
-import { Barras, marcaDoTipo } from '@/components/charts'
+import { MINIMO_AMOSTRA, TAMANHOS_REGUA, type FiltrosFluxo } from '@metricas-dspd/contratos'
+import { Barras, marcasDosTipos } from '@/components/charts'
 import {
   AmostraInsuficiente,
   EstadoSemDadoReal,
@@ -470,7 +465,7 @@ export function CartaoO14({ filtros }: P) {
   const d = q.dados
   const bloco = d?.porOrigem
   const linhas = bloco ? bloco.itens : []
-  const tipos = TIPOS_CARD.filter((t) => linhas.some((l) => l.porTipo.some((p) => p.tipo === t)))
+  const tipos = marcasDosTipos(linhas.flatMap((l) => l.porTipo.map((p) => p.tipo)))
   const semOrigem = bloco && bloco.semCampo > 0 ? bloco.semCampo : 0
   const larguraRotulos = useLarguraRotuloO14()
   return (
@@ -496,7 +491,12 @@ export function CartaoO14({ filtros }: P) {
               rotulo: l.nome,
               valores: Object.fromEntries(l.porTipo.map((p) => [p.tipo, p.entregues])),
             }))}
-            series={tipos.map((t) => ({ chave: t, rotulo: t, ...marcaDoTipo(t) }))}
+            series={tipos.map(({ tipo, cor, padrao }) => ({
+              chave: tipo,
+              rotulo: tipo,
+              cor,
+              padrao,
+            }))}
           />
           <Leia>
             Por origem da demanda, nunca por pessoa.

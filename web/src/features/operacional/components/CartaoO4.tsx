@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AmostraInsuficiente, CartaoMetrica } from '@/components/ui'
-import { Barras, marcaDoTipo } from '@/components/charts'
-import { TIPOS_CARD } from '@metricas-dspd/contratos'
+import { Barras, marcasDosTipos } from '@/components/charts'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
@@ -39,8 +38,8 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
         : undefined
 
   const series = porTipo
-    ? TIPOS_CARD.filter((t) => d?.semanas.some((s) => s.porTipo.some((p) => p.tipo === t))).map(
-        (t) => ({ chave: t, rotulo: t, ...marcaDoTipo(t) }),
+    ? marcasDosTipos((d?.semanas ?? []).flatMap((s) => s.porTipo.map((p) => p.tipo))).map(
+        ({ tipo, cor, padrao }) => ({ chave: tipo, rotulo: tipo, cor, padrao }),
       )
     : [{ chave: 'itens', rotulo: 'Itens concluídos', cor: 1 as const }]
 

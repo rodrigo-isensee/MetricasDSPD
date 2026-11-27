@@ -12,6 +12,7 @@ import {
   corNaPosicao,
   idPadrao,
   marcaDoTipo,
+  marcasDosTipos,
   preenchimento,
   rotuloEixoY,
   uidSvg,
@@ -152,7 +153,7 @@ describe('tema dos gráficos', () => {
     expect(corNaPosicao(6)).toBe(8)
     expect(marcaDoTipo('Incidente')).toEqual({ cor: 1, padrao: 'liso' })
     expect(marcaDoTipo('Melhoria')).toEqual({ cor: 3, padrao: 'liso' })
-    expect(marcaDoTipo('Tipo desconhecido')).toEqual({ cor: 1, padrao: 'liso' })
+    expect(marcaDoTipo('Tipo desconhecido').padrao).toBe('liso')
     expect(marcaDoTipo('Dívida técnica')).toEqual({ cor: 8, padrao: 'liso' })
   })
 
@@ -423,5 +424,45 @@ describe('AreaEmpilhada com etapas marcáveis (O20)', () => {
     )
     expect(screen.getByRole('columnheader', { name: 'Backlog (itens)' })).toBeInTheDocument()
     expect(screen.queryByRole('group', { name: 'Etapas no gráfico' })).not.toBeInTheDocument()
+  })
+})
+
+describe('K-630/K-636: tipos com nome real nos gráficos', () => {
+  // "Tarefa" e "Spike" (e "Épico" e "Ação") caem na mesma cor pelo hash puro; o teste confere.
+  const REAIS = ['Item de trabalho', 'História', 'Tarefa', 'Spike', 'Épico', 'Ação']
+
+  it('o mesmo nome real tem sempre a mesma cor sólida, chamada a chamada', () => {
+    for (const n of REAIS) {
+      expect(marcaDoTipo(n)).toEqual(marcaDoTipo(n))
+      expect(marcaDoTipo(n).padrao).toBe('liso')
+    }
+    // Nome real não cai todo na cor do primeiro tipo fixo.
+    expect(new Set(REAIS.map((n) => marcaDoTipo(n).cor)).size).toBeGreaterThan(1)
+  })
+
+  it('dois nomes reais que colidem no hash ganham cores diferentes na mesma legenda', () => {
+    const colidem = REAIS.flatMap((a, i) => REAIS.slice(i + 1).map((b) => [a, b] as const)).find(
+      ([a, b]) => marcaDoTipo(a).cor === marcaDoTipo(b).cor,
+    )
+    expect(colidem).toBeDefined()
+    const [a, b] = colidem as readonly [string, string]
+    const marcas = marcasDosTipos([a, b])
+    expect(marcas.map((m) => m.tipo).sort()).toEqual([a, b].sort())
+    expect(new Set(marcas.map((m) => m.cor)).size).toBe(2)
+  })
+
+  it('tipos fixos mantêm a cor fixa; o nome real nunca toma a cor de um fixo presente', () => {
+    const marcas = marcasDosTipos([...REAIS, 'Incidente', 'Melhoria'])
+    expect(marcas.find((m) => m.tipo === 'Incidente')?.cor).toBe(1)
+    expect(marcas.find((m) => m.tipo === 'Melhoria')?.cor).toBe(3)
+    expect(new Set(marcas.map((m) => m.cor)).size).toBe(marcas.length)
+    // Fixos primeiro, na ordem de ORDEM_TIPOS; reais depois, por nome.
+    expect(marcas.map((m) => m.tipo).slice(0, 2)).toEqual(['Incidente', 'Melhoria'])
+  })
+
+  it('a ordem de chegada não muda as cores', () => {
+    const a = marcasDosTipos(REAIS)
+    const b = marcasDosTipos([...REAIS].reverse())
+    expect(b).toEqual(a)
   })
 })
