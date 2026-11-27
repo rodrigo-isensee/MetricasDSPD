@@ -609,3 +609,15 @@ Aditivo (objeto aberto): de 1 a 19 itens o valor aparece junto do irmão `<campo
 - **Espera invisível (EI_FL1, EI_FL2, EI_FL3, EI_SUST):** `segmentos[].serie[].medianasAmostraPequena?: { n, valor: { cliente, time, indicePct } }`; `cliente`, `time` e `indicePct` seguem `null`.
 - **O3:** `classes[].serieP85[].p85AmostraPequena?: { n, valor }`; `classes[].variacaoP85` ganha `atualAmostraPequena?`, `anteriorAmostraPequena?` (cada um com o `n` do seu lado) e `variacaoPctAmostraPequena?` (`n` = o menor dos dois lados, com os dois lados calculados e ao menos um abaixo de 20). `atual`, `anterior` e `variacaoPct` seguem `null` abaixo de 20.
 - **O22 (pendente):** `histograma` segue `null` abaixo de 20. O irmão exige campo novo em objeto fechado (ADR 0036) e espera a decisão de aceite na v1 ou `/api/v2`.
+
+## Pedido 118, K-705 L2: EI_SUST em três partes
+
+- Decisão do dono P-705-1 = 1a (pedido 118, 26/11): o EI_SUST separa fila inicial, tempo do time e espera fora do time, sem índice único de fora da gestão. Molde aditivo na v1, sem `/api/v2` (P-705-7 do time); desenho em `docs/architecture/118-k705-ei-sust-tres-partes.md`. Só Acelerato e só na SUST; EI_FL1, EI_FL2 e EI_FL3 não mudam e nunca emitem os campos abaixo.
+- Campos novos, todos opcionais, em objetos abertos (mudança compatível, sem aceite):
+  - `segmentos[].estatistica.valor.filaInicial?` e `.espera?` (número, horas úteis): medianas por chamado, sobre os mesmos chamados de `cliente` e `time`, com a regra de 20 (abaixo de 20, `status: 'insuficiente'`, com o valor da amostra pequena, como `cliente` e `time`).
+  - `segmentos[].serie[].filaInicial?` e `.espera?` (número ou `null`): nulos abaixo de 20, como `cliente` e `time`; de 1 a 19 chamados as medianas saem em `medianasAmostraPequena.valor.filaInicial?` e `.espera?` (ADR 0039).
+  - `composicao.time?` e `composicao.espera?` (`{ chamados, horasUteis }`, soma e contagem, nunca estatística) e `composicao.semTempoDoTime?` (chamados da janela com tempo do time igual a 0; explica o 0,01 h do achado N21).
+- Por chamado, `filaInicial + time + espera = cliente`. As MEDIANAS das três partes são independentes e não somam a mediana do cliente (P-705-6 = 6a); o front não pode empilhá-las como se somassem.
+- `indicePct` e `acimaDe50` seguem emitidos na SUST (obrigatórios em `medianas`, divididos com FL1 a FL3; P-705-7 = 7a). A tela, a Visão geral e a exportação deixam de exibi-los na SUST (L3, `react-frontend`).
+- Versão de critério `118:EI_SUST-tres-partes` (afeta EI_SUST e VISAO_GERAL; vigente desde 2026-11-27), registrada em `ref_versao_criterio`; marca o gráfico da série.
+- Pacotes `@metricas-dspd/contratos`, `metricas` e `mock` na 0.8.0. Para o front: ler os campos só depois de fixar a 0.8.0 (ADR 0034, back antes do front).

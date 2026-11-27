@@ -442,6 +442,12 @@
                             },
                             "acimaDe50": {
                               "type": "boolean"
+                            },
+                            "filaInicial": {
+                              "type": "number"
+                            },
+                            "espera": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -517,6 +523,12 @@
                             },
                             "acimaDe50": {
                               "type": "boolean"
+                            },
+                            "filaInicial": {
+                              "type": "number"
+                            },
+                            "espera": {
+                              "type": "number"
                             }
                           },
                           "required": [

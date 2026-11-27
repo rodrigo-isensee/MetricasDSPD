@@ -896,6 +896,9 @@ const medianas = z.object({
   time: z.number(),
   indicePct: z.number(),
   acimaDe50: z.boolean(),
+  /** K-705 L2 (critério `118:EI_SUST-tres-partes`): medianas por chamado das outras duas partes; só na SUST, abertas aos demais níveis. */
+  filaInicial: z.number().optional(),
+  espera: z.number().optional(),
 })
 const segmentoEI = z.object({
   /** id do tipo (FL1: demanda; FL3: projeto) ou da prioridade em minúsculas (SUST); null = nível sem segmentação (FL2). */
@@ -912,9 +915,18 @@ const segmentoEI = z.object({
       cliente: z.number().nullable(),
       time: z.number().nullable(),
       indicePct: z.number().nullable(),
+      /** K-705 L2: fila inicial e espera fora do time do mês (só SUST); nulos abaixo de 20, como `cliente` e `time`. */
+      filaInicial: z.number().nullable().optional(),
+      espera: z.number().nullable().optional(),
       /** Decisão 11a (ADR 0039): com `n` de 1 a 19 as medianas do mês saem aqui, com `n`; os campos sem sufixo seguem `null`. */
       medianasAmostraPequena: amostraPequenaSchema(
-        z.object({ cliente: z.number(), time: z.number(), indicePct: z.number() }),
+        z.object({
+          cliente: z.number(),
+          time: z.number(),
+          indicePct: z.number(),
+          filaInicial: z.number().optional(),
+          espera: z.number().optional(),
+        }),
       ).optional(),
     }),
   ),
@@ -925,11 +937,16 @@ const parteEsperaSust = z.object({ chamados: z.number(), horasUteis: z.number() 
  * Pedido 105 (E7.243): o que a EI_SUST deixou de fora ou classificou por suposição, na janela de percentis, para o cartão nunca mostrar
  * zero em silêncio. `filaInicial` conta como espera invisível (P-EI-3); `naoDecididas` ficam como tempo do time; `finais` ficam fora das
  * duas visões (P-EI-2); `semEtapas` são chamados fechados sem tempo por etapa, fora da estatística.
+ * K-705 L2 (critério `118:EI_SUST-tres-partes`): `time` e `espera` completam as três partes (contagem e soma, nunca estatística) e
+ * `semTempoDoTime` conta os chamados com tempo do time igual a 0 (explica o 0,01 h do achado N21).
  */
 const composicaoEsperaSust = z.object({
   chamados: z.number(),
   semEtapas: z.number(),
   filaInicial: parteEsperaSust,
+  time: parteEsperaSust.optional(),
+  espera: parteEsperaSust.optional(),
+  semTempoDoTime: z.number().optional(),
   finais: parteEsperaSust,
   naoDecididas: parteEsperaSust.extend({
     etapas: z.array(z.object({ etapa: z.string(), chamados: z.number(), horasUteis: z.number() })),

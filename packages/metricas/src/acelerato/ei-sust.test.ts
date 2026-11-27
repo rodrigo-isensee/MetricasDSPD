@@ -84,6 +84,9 @@ describe('EI_SUST pelo tempo por etapa (pedido 105, E7.243)', () => {
       chamados: 22,
       semEtapas: 0,
       filaInicial: { chamados: 22, horasUteis: 22 },
+      time: { chamados: 22, horasUteis: 44 },
+      espera: { chamados: 22, horasUteis: 22 },
+      semTempoDoTime: 0,
       finais: { chamados: 22, horasUteis: 44 },
       naoDecididas: {
         chamados: 22,

@@ -47268,6 +47268,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -47347,6 +47353,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -47423,6 +47435,18 @@
                                         "null"
                                       ]
                                     },
+                                    "filaInicial": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "espera": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
                                     "medianasAmostraPequena": {
                                       "type": "object",
                                       "properties": {
@@ -47441,6 +47465,12 @@
                                               "type": "number"
                                             },
                                             "indicePct": {
+                                              "type": "number"
+                                            },
+                                            "filaInicial": {
+                                              "type": "number"
+                                            },
+                                            "espera": {
                                               "type": "number"
                                             }
                                           },
@@ -47504,6 +47534,41 @@
                                 "horasUteis"
                               ],
                               "additionalProperties": false
+                            },
+                            "time": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "espera": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "semTempoDoTime": {
+                              "type": "number"
                             },
                             "finais": {
                               "type": "object",
@@ -48103,6 +48168,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -48182,6 +48253,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -48258,6 +48335,18 @@
                                         "null"
                                       ]
                                     },
+                                    "filaInicial": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "espera": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
                                     "medianasAmostraPequena": {
                                       "type": "object",
                                       "properties": {
@@ -48276,6 +48365,12 @@
                                               "type": "number"
                                             },
                                             "indicePct": {
+                                              "type": "number"
+                                            },
+                                            "filaInicial": {
+                                              "type": "number"
+                                            },
+                                            "espera": {
                                               "type": "number"
                                             }
                                           },
@@ -48339,6 +48434,41 @@
                                 "horasUteis"
                               ],
                               "additionalProperties": false
+                            },
+                            "time": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "espera": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "semTempoDoTime": {
+                              "type": "number"
                             },
                             "finais": {
                               "type": "object",
@@ -48938,6 +49068,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -49017,6 +49153,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -49093,6 +49235,18 @@
                                         "null"
                                       ]
                                     },
+                                    "filaInicial": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "espera": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
                                     "medianasAmostraPequena": {
                                       "type": "object",
                                       "properties": {
@@ -49111,6 +49265,12 @@
                                               "type": "number"
                                             },
                                             "indicePct": {
+                                              "type": "number"
+                                            },
+                                            "filaInicial": {
+                                              "type": "number"
+                                            },
+                                            "espera": {
                                               "type": "number"
                                             }
                                           },
@@ -49174,6 +49334,41 @@
                                 "horasUteis"
                               ],
                               "additionalProperties": false
+                            },
+                            "time": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "espera": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "semTempoDoTime": {
+                              "type": "number"
                             },
                             "finais": {
                               "type": "object",
@@ -49737,6 +49932,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -49816,6 +50017,12 @@
                                           },
                                           "acimaDe50": {
                                             "type": "boolean"
+                                          },
+                                          "filaInicial": {
+                                            "type": "number"
+                                          },
+                                          "espera": {
+                                            "type": "number"
                                           }
                                         },
                                         "required": [
@@ -49892,6 +50099,18 @@
                                         "null"
                                       ]
                                     },
+                                    "filaInicial": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "espera": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
                                     "medianasAmostraPequena": {
                                       "type": "object",
                                       "properties": {
@@ -49910,6 +50129,12 @@
                                               "type": "number"
                                             },
                                             "indicePct": {
+                                              "type": "number"
+                                            },
+                                            "filaInicial": {
+                                              "type": "number"
+                                            },
+                                            "espera": {
                                               "type": "number"
                                             }
                                           },
@@ -49973,6 +50198,41 @@
                                 "horasUteis"
                               ],
                               "additionalProperties": false
+                            },
+                            "time": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "espera": {
+                              "type": "object",
+                              "properties": {
+                                "chamados": {
+                                  "type": "number"
+                                },
+                                "horasUteis": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "chamados",
+                                "horasUteis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "semTempoDoTime": {
+                              "type": "number"
                             },
                             "finais": {
                               "type": "object",
@@ -50680,6 +50940,12 @@
                                                 },
                                                 "acimaDe50": {
                                                   "type": "boolean"
+                                                },
+                                                "filaInicial": {
+                                                  "type": "number"
+                                                },
+                                                "espera": {
+                                                  "type": "number"
                                                 }
                                               },
                                               "required": [
@@ -50759,6 +51025,12 @@
                                                 },
                                                 "acimaDe50": {
                                                   "type": "boolean"
+                                                },
+                                                "filaInicial": {
+                                                  "type": "number"
+                                                },
+                                                "espera": {
+                                                  "type": "number"
                                                 }
                                               },
                                               "required": [
