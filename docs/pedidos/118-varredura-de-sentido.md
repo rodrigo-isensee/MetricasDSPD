@@ -585,6 +585,9 @@
 - E6.510 (node-backend): @fastify/swagger 9.9.3 para 9.9.5 no back (a parte útil do PR #558 do GitHub, aprovada pela segurança na E6.497).
 - E6.511 (software-architect): K-627 L0, revisão 11 da ADR 0020 (visão diária por pessoa dentro da exceção).
 - E6.512 (node-backend): grupo 0.12.0, A2 do QA (dominio-businessmap.pg:106 espera afeta O15).
+- E6.513 (security-engineer): K-627, parecer sobre ligar o nome real na homologação e na produção sem login (decisão do dono de 16:21) e o texto exato da configuração.
+- E6.514 (qa-engineer): revalida o QA do grupo 0.12.0 depois da volta E6.512.
+- E6.515 (tech-lead): code review do W3-7 (K-667, K-636 back, K-601) e do @fastify/swagger 9.9.5.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -644,6 +647,7 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 DECISÃO DO DONO (2026-11-27 16:05): respostas do dono às 12:30 ao dono-devops-1220.md, repassadas pelo assistente (assistente-ASSISTENTE-122751); registradas às 16:05 por ERRO-JARVIS (a mensagem das 12:28 se perdeu numa troca de sessão; as perguntas K-627 e K-754 foram refeitas sem necessidade) → "A1 K-757 = b (historico de bloqueios desde 01/01/2025). A2 K-754 = a (horas vazias = nao sabemos; sem o aviso falso, o cartao diz que as horas nao chegaram). A3 K-750 = a (O7 segue o periodo escolhido)." · atributos: confere=rapido; forge=0.47.20
 DECISÃO DO DONO (2026-11-27 16:11): resposta do dono à pergunta das 16:10, pelo assistente às 16:11 → "DECISAO DO DONO K-734 = a: o bloco Estrategico da Visao geral mostra os quatro com dado real (entregas de projeto, portfolio, frentes e tempo de projeto), so como informacao (numero e de quando e), sem meta e sem alerta; os dois sem dado ficam fora ate terem dado." · atributos: confere=rapido; forge=0.47.20
 DECISÃO DO DONO (2026-11-27 16:13): resposta do dono à pergunta das 16:12, pelo assistente às 16:13 → "DECISAO DO DONO K-714 = b (NAO a recomendacao): o filtro de equipe da Sustentacao mostra TODAS as 16 equipes; a equipe sem chamado no periodo mostra a tela vazia explicando o motivo." · atributos: confere=rapido; forge=0.47.20
+DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pelo assistente às 16:21 → "DECISAO DO DONO K-627 nomes = b (NAO a recomendacao): o nome real aparece na homologacao E na producao, ja, mesmo sem login. Registre como decisao do dono e siga com o parecer de seguranca (a seguranca pode registrar o risco, mas a decisao esta tomada)." · atributos: confere=rapido; forge=0.47.20
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -1756,3 +1760,7 @@ DECISÃO DO DONO (2026-11-27 16:13): resposta do dono à pergunta das 16:12, pel
 - 2026-11-27 16:19: brief selado docs/briefs/118-varredura-de-sentido-software-architect-13.md 349df22015c37d554f0483279c56f29b44600875c9764679b7ad5ce290ff7c97
 - 2026-11-27 16:19: brief selado docs/briefs/118-varredura-de-sentido-node-backend-104.md 3c4ed2bab7aa5c01801a8cffc5bfa0d35bbc7c7a3624948a8166a44ce847a754
 - 2026-11-27 16:20: E6.499 QA do grupo 0.12.0: A1 caiu, A2 novo (dominio-businessmap.pg:106 espera afeta [] e a L2a grava O15); volta E6.512 com o pg rodado pelo autor. E6.505 QA do K-708 aprovado (c8e1b3403; fecho S2 mais semAgenteFora igual ao S4, nenhuma taxa muda). E6.508 QA do K-754 aprovado (82798b67a). E6.511 L0 do K-627 com o arquiteto.
+- 2026-11-27 16:23: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-21.md 69173330835e779e254de4b8cfc87dd12cb59646421464e2075e2dacf32227a1
+- 2026-11-27 16:23: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-144.md 41c2c344903b8896362edfb3eaf171438b4bfdf673f710c20501f91515f310ea
+- 2026-11-27 16:23: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-169.md da29655392a05526a92b4be7ad3cf42b408e29c5df125027f25a747a19425adc
+- 2026-11-27 16:24: K-627 nomes = b gravado (16:21); E6.513 segurança registra o risco e dá o texto da configuração. E6.512 volta do grupo 0.12.0 com pg 8 de 8 (1cc117c0c); QA E6.514. E6.494 W3-7 (K-667, K-636 back, K-601) e E6.510 swagger 9.9.5 em review E6.515.
