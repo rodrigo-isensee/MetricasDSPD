@@ -4,7 +4,7 @@ import { fmtData, fmtInteiro, fmtMes, fmtNumero } from '@/lib/formatar'
 import { useDadosAba, useRotulos } from '../dados'
 import { fmtHoras, pctOuNulo } from '../formatar'
 import { ordenarPorTotal } from '../ordem'
-import { CARTOES, NOTA_OUTRA_AREA_FORA_CAPACIDADE } from '../textos'
+import { CARTOES, NOTA_MESES_SO_TIME, NOTA_OUTRA_AREA_FORA_CAPACIDADE } from '../textos'
 import { PESSOA_OUTRA_AREA, type PctComPiso, type RespostaApontamento } from '../types'
 import { CartaoApontamento } from './CartaoApontamento'
 import { NotaNaoIdentificada } from './NotaNaoIdentificada'
@@ -46,6 +46,9 @@ function CapacidadeMensal({ r }: { r: RespostaApontamento }) {
           { chave: 'realizado', rotulo: 'Apontado', cor: 2 },
         ]}
       />
+      <p className="text-xs text-texto-2" data-testid="nota-meses-so-time">
+        {NOTA_MESES_SO_TIME}
+      </p>
       <TabelaDados
         codigo="AP-CAPACIDADE-MENSAL-detalhe"
         legenda="Capacidade mensal do recorte: capacidade, apontado e utilização; a utilização só aparece com 20 apontamentos ou mais"
