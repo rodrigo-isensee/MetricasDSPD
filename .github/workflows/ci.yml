@@ -34,6 +34,8 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run format:check
       - run: pnpm run typecheck
+      - name: Fronteiras BM x AC em packages/ (tools/fronteiras)
+        run: node tools/fronteiras/verificar-fronteiras.mjs
 
   testes:
     name: testes
@@ -188,7 +190,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: pnpm --filter @metricas-dspd/web run size
-      - name: Gate (fronteiras BM x AC, hash da base mock, tamanho)
+      - name: Gate (painel não calcula, tools/fronteiras - BM x AC e hash da base mock - tamanho)
         run: pnpm --filter @metricas-dspd/e2e run gate
 
   e2e-parte:

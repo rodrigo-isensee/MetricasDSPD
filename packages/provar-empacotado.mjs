@@ -2,7 +2,7 @@
 // Prova do passo 2 (ADR 0034, item 9): roda FORA do workspace, numa cópia descartável com os .tgz instalados.
 // Uso: node provar-empacotado.mjs <pasta-com-node_modules> (ex.: web)
 // Importa cada entrada exportada pelo caminho que o `exports` do pacote instalado declara (condição `import`, Node ESM
-// puro, sem transpilador) e imprime o hash da base mock (mesma função de e2e/scripts/hash-base-mock.mjs).
+// puro, sem transpilador) e imprime o hash da base mock (mesma função de tools/fronteiras/hash-base-mock.mjs).
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readFileSync, realpathSync } from 'node:fs'

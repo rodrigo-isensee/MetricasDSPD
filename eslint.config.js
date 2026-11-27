@@ -165,6 +165,15 @@ export default tseslint.config(
       '@typescript-eslint/no-unnecessary-type-parameters': 'off',
     },
   },
+  // Ferramentas de verificação em .mjs puro (tools/fronteiras) rodam sem tsconfig: lint sem regras que pedem tipos.
+  {
+    files: ['tools/fronteiras/*.mjs'],
+    ...tseslint.configs.disableTypeChecked,
+    languageOptions: {
+      ...tseslint.configs.disableTypeChecked.languageOptions,
+      parserOptions: { projectService: false },
+    },
+  },
   // Arquitetura (ADR 0001): a UI só conhece FonteMetricas e os DTOs de contracts/.
   {
     files: ['web/src/features/**', 'web/src/components/**', 'web/src/app/**'],
