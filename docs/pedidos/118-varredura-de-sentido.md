@@ -583,6 +583,8 @@
 - E6.508 (qa-engineer): QA do K-754.
 - E6.509 (tech-lead): code review do W3-6 (K-795, K-796, K-788).
 - E6.510 (node-backend): @fastify/swagger 9.9.3 para 9.9.5 no back (a parte útil do PR #558 do GitHub, aprovada pela segurança na E6.497).
+- E6.511 (software-architect): K-627 L0, revisão 11 da ADR 0020 (visão diária por pessoa dentro da exceção).
+- E6.512 (node-backend): grupo 0.12.0, A2 do QA (dominio-businessmap.pg:106 espera afeta O15).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1751,3 +1753,6 @@ DECISÃO DO DONO (2026-11-27 16:13): resposta do dono à pergunta das 16:12, pel
 - 2026-11-27 16:17: brief selado docs/briefs/118-varredura-de-sentido-node-backend-103.md 76ef98b7a9295d91c8ad3ba4e8e224377b9ea01dda9512ca82b16d16db2bbd19
 - 2026-11-27 16:17: E6.510 a parte útil do PR #558 (dependabot) vai ao GitLab: @fastify/swagger 9.9.5 no back, aprovado pela segurança. #549 e #557 esperam o dono fechar (comandos entregues; a permissão negou ao time).
 - 2026-11-27 16:18: E6.500 desenho do K-627 (docs/architecture/118-k627-visao-diaria.md): a visão diária por pessoa já existe (cartão AP-DIARIO, bloco diario de GET /api/apontamento, papel dspd_api_apontamento); o nome só aparece com APONTAMENTO_NOMES ligado, hoje desligado. Lotes: L0 ADR 0020 rev. 11, B1 testes de trava, F1 textos e escala. D-1 (faixas de 4 h e 8 h com jornada de 8 h 48) recomendação a, não segura nada. Pergunta ao dono enviada: onde o nome real aparece (recomendação a: homologação agora, produção com login).
+- 2026-11-27 16:19: brief selado docs/briefs/118-varredura-de-sentido-software-architect-13.md 349df22015c37d554f0483279c56f29b44600875c9764679b7ad5ce290ff7c97
+- 2026-11-27 16:19: brief selado docs/briefs/118-varredura-de-sentido-node-backend-104.md 3c4ed2bab7aa5c01801a8cffc5bfa0d35bbc7c7a3624948a8166a44ce847a754
+- 2026-11-27 16:20: E6.499 QA do grupo 0.12.0: A1 caiu, A2 novo (dominio-businessmap.pg:106 espera afeta [] e a L2a grava O15); volta E6.512 com o pg rodado pelo autor. E6.505 QA do K-708 aprovado (c8e1b3403; fecho S2 mais semAgenteFora igual ao S4, nenhuma taxa muda). E6.508 QA do K-754 aprovado (82798b67a). E6.511 L0 do K-627 com o arquiteto.
