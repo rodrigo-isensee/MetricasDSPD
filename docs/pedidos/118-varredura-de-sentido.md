@@ -520,6 +520,7 @@
 - E6.445 (ux-designer): revalida a UX do W2-F5 (unidade do S1 implementada).
 - E6.446 (react-frontend): volta única do W2-F7 parte 1 (A1 do review: filtro de tipo no contrato 0.10.0, pela parte do K-630; textos da UX).
 - E6.447 (node-backend): limpa o marcador de conflito commitado em docs/api/metricas.md do K-663 e refaz a cadeia do grupo 0.11.0.
+- E6.448 (react-frontend): K-697 resto no W2-F8 (T2 com a marca de troca de critério no gráfico, regra T2.6, e o teste vermelho de notas-leigos verde).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1554,3 +1555,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:48: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-86.md 109b2ddcc87f2dd0a51231c40477b549e5eecd37d703033e5081f2e3d2d4340d
 - 2026-11-27 14:48: brief selado docs/briefs/118-varredura-de-sentido-node-backend-89.md 09b1d09b7d519152992be991a37c5c3c01a330dfcd14e074e827ea977a776c29
 - 2026-11-27 14:48: E6.438 review do W2-F7 parte 1 reprovado (bb97a5ed, outro repositório): A1, o contratos 0.10.0 tirou Trabalho de produto do filtro e 7 testes fora do diff caem (o QA não rodou testes fora do diff); volta única E6.446 com a parte do K-630 e os textos da UX. E6.436 cadeia do grupo 0.11.0 montada (K-663 2238bc27f, K-728 eb85fe5e6, K-741 7c921cd5a, PN-4 5a56cb030), mas um marcador de conflito literal ficou commitado em docs/api/metricas.md no K-663 e no K-728 (do merge E6.428); limpeza e cadeia refeita em E6.447, depois revalidação do review E6.437. Melhoria: portões de troca de pacote precisam rodar os testes que citam os símbolos removidos.
+- 2026-11-27 14:49: E6.445 UX do W2-F5 revalidada e aprovada; aceita o formato sem zeros sobrando (até 2 casas); seção 5 nova em docs/ux/revisoes/118-w2f5.md do repo principal, a levar ao commit da branch no fechamento. Aguarda review E6.443 e QA E6.444.
+- 2026-11-27 14:49: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-87.md aba48c5e6fa8ef2618383b354220ce543c4965487ac596f52ae320736b0a4167
+- 2026-11-27 14:49: E6.432 W2-F8 entregue (2c7dc18f, outro repositório; K-648, K-787, K-602 parcial, K-640 parcial, K-638 parcial; itens que pedem regra ou decisão ficaram de fora e viram cartão). Achado: teste vermelho na develop do front (notas-leigos, T2, K-697). E6.448 na mesma branch: marca de troca de critério no gráfico do T2 (regra T2.6) e o teste verde; depois os portões do W2-F8. Front publicado 14:49 com o K-769.
