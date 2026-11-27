@@ -1,6 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { idsDoC4, fonteDaMetrica, SCHEMAS_TAMBEM } from '@metricas-dspd/contratos'
-import type { CadenciaC4, MetricaId } from '@metricas-dspd/contratos'
+import {
+  CATALOGO_CARTOES,
+  MARCACAO_PADRAO,
+  idsDoC4,
+  fonteDaMetrica,
+  lugarEfetivo,
+  SCHEMAS_TAMBEM,
+} from '@metricas-dspd/contratos'
+import type { CadenciaC4, MarcacaoExibicao, MetricaId } from '@metricas-dspd/contratos'
 import { loadavg } from 'node:os'
 import { acelerato, businessmap, calcularMetrica, pesquisa } from '@metricas-dspd/metricas'
 import { CALENDARIO_PADRAO } from '@metricas-dspd/metricas/core'
@@ -12,6 +19,9 @@ import { gerarBaseMock, gerarExtensaoTambemMock, gerarExtensoesMock, gerarPesqui
  * à parte), por painel e por cadência (Operacional: diária e semanal):
  *  - C4-fechada: o que a página pede com "Mais métricas" fechada (`idsDoC4`, a partir do catálogo);
  *  - C4-aberta: a fechada mais todas as complementares do painel;
+ *  - marcação de exibição (pedido 117, ADR 0040 Decisão 5): a C4-fechada é medida na marcação PADRÃO (ids iguais
+ *    aos de hoje) e na PIOR CASO (toda complementar do painel em `painel`); toda marcação que o dono pode gravar
+ *    é subconjunto da pior caso. As duas bloqueiam com o limite da C4-fechada;
  *  - VISAO_GERAL: painel próprio, medida à parte, fora da soma de qualquer painel.
  * Limite de CI = 3x o orçamento (900 ms) por cadência; o orçamento (300 e 450 ms) é impresso. Cada leitura
  * imprime o load de 1 min e o fator de calibração (leitura de orçamento só vale com fator <= 1,2). Também mede o gerador lazy (orçamento 200 ms, CI 600 ms) e o C3 a frio de cada id novo.
@@ -65,6 +75,20 @@ const fatorDeCalibracao = (): number => {
   for (let i = 0; i < 7; i++) amostras.push(medir(() => void trabalhoReferencia()))
   return Math.min(FATOR_MAX, Math.max(1, mediana(amostras) / REF_OCIOSA_MS))
 }
+
+/** Pior caso da marcação: toda complementar do painel em `painel` (a marcação real é sempre subconjunto). */
+const marcacaoPiorCaso = (painel: PainelFluxo): MarcacaoExibicao => ({
+  ...MARCACAO_PADRAO,
+  paineis: {
+    [painel]: {
+      lugar: Object.fromEntries(
+        CATALOGO_CARTOES.filter((c) => c.painel === painel && c.grupo === 'complementar').map(
+          (c) => [c.id, 'painel' as const],
+        ),
+      ),
+    },
+  },
+})
 
 type PainelFluxo = 'operacional' | 'tatico' | 'estrategico'
 const PAINEIS: readonly PainelFluxo[] = ['operacional', 'tatico', 'estrategico']
@@ -127,33 +151,42 @@ describe('emenda C4 da ADR 0003 (pedido 011)', () => {
     for (const cadencia of CADENCIAS[painel]) {
       for (const periodo of ['12s', '12m'] as const) {
         it(`C4 do painel ${painel} (${cadencia}), período ${periodo}: fechada e aberta dentro do limite de CI`, () => {
-          const fechadaIds = idsDoC4(painel, 'fechada', cadencia)
+          const padrao = (id: string) => lugarEfetivo(painel, id, MARCACAO_PADRAO)
+          const pior = marcacaoPiorCaso(painel)
+          const piorLugar = (id: string) => lugarEfetivo(painel, id, pior)
+          const fechadaIds = idsDoC4(painel, 'fechada', cadencia, padrao)
+          expect(fechadaIds, 'padrão = ids de hoje').toEqual(idsDoC4(painel, 'fechada', cadencia))
+          const piorIds = idsDoC4(painel, 'fechada', cadencia, piorLugar)
           const abertaIds = idsDoC4(painel, 'aberta', cadencia)
           const extras = abertaIds.filter((id) => !fechadaIds.includes(id))
-          let melhor = { f: Infinity, a: Infinity, fator: 1, load: 0 }
+          let melhor = { f: Infinity, p: Infinity, a: Infinity, fator: 1, load: 0 }
           for (let rodada = 0; rodada < RODADAS; rodada++) {
             const fator = fatorDeCalibracao()
             const load = loadavg()[0] ?? 0
             const fechadas: number[] = []
+            const piores: number[] = []
             const abertas: number[] = []
             for (let i = 0; i < MEDICOES; i++) {
               const c = novoContexto()
               const f = medir(() => fechadaIds.forEach((id) => calcular(id, c, periodo)))
               const n = medir(() => extras.forEach((id) => calcular(id, c, periodo)))
+              const c2 = novoContexto()
+              piores.push(medir(() => piorIds.forEach((id) => calcular(id, c2, periodo))))
               fechadas.push(f)
               abertas.push(f + n)
             }
-            const r = { f: mediana(fechadas), a: mediana(abertas), fator, load }
-            const razao = (x: typeof r) => Math.max(x.f, x.a) / (LIMITE_CI_PAINEL_MS * x.fator)
+            const r = { f: mediana(fechadas), p: mediana(piores), a: mediana(abertas), fator, load }
+            const razao = (x: typeof r) => Math.max(x.f, x.p, x.a) / (LIMITE_CI_PAINEL_MS * x.fator)
             if (razao(r) < razao(melhor)) melhor = r
             if (razao(r) < 1) break
           }
-          const { f, a, fator, load } = melhor
+          const { f, p, a, fator, load } = melhor
           const limite = LIMITE_CI_PAINEL_MS * fator
           console.info(
-            `C4 ${painel} ${cadencia} ${periodo} (${fechadaIds.length} fechada + ${extras.length} complementares): fechada ${f.toFixed(0)}ms (orç ${ORC_FECHADA_MS}) aberta ${a.toFixed(0)}ms (orç ${ORC_ABERTA_MS}); CI ${limite.toFixed(0)}; fator ${fator.toFixed(2)}; load1 ${load.toFixed(2)}`,
+            `C4 ${painel} ${cadencia} ${periodo} (${fechadaIds.length} fechada + ${extras.length} complementares): fechada padrão ${f.toFixed(0)}ms (orç ${ORC_FECHADA_MS}) fechada pior caso (${piorIds.length} ids) ${p.toFixed(0)}ms (orç ${ORC_FECHADA_MS}) aberta ${a.toFixed(0)}ms (orç ${ORC_ABERTA_MS}); CI ${limite.toFixed(0)}; fator ${fator.toFixed(2)}; load1 ${load.toFixed(2)}`,
           )
           expect(f, `${painel} ${cadencia} ${periodo} fechada`).toBeLessThan(limite)
+          expect(p, `${painel} ${cadencia} ${periodo} fechada pior caso`).toBeLessThan(limite)
           expect(a, `${painel} ${cadencia} ${periodo} aberta`).toBeLessThan(limite)
         }, 60_000)
       }

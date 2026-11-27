@@ -390,21 +390,30 @@ const PREFIXO_PAINEL: Partial<Record<PainelComCartoes, string>> = {
 }
 
 /**
- * Fonte única dos ids de cada medida do C4 (ADR 0003, "Emenda C4"). Fechada: o núcleo que a página pede com
- * "Mais métricas" fechada (no Operacional, a seção `diaria` ou as demais, por cadência; O23 é bloco do O2).
- * Aberta: a fechada mais todas as complementares do painel (catálogo mais os ids do 011 ainda sem cartão no
- * catálogo, `SCHEMAS_TAMBEM`, pelo prefixo do painel). `VISAO_GERAL` nunca entra (painel próprio).
+ * Fonte única dos ids de cada medida do C4 (ADR 0003, "Emenda C4"; ADR 0040, Decisão 5). Fechada: o que a página
+ * pede com "Mais métricas" fechada, a partir do lugar de cada cartão (`lugar`; sem ele, o catálogo, que é a
+ * marcação padrão de `exibicao.ts`). No Operacional, o núcleo em `painel` entra pela seção da cadência (`diaria`
+ * ou as demais; O23 é bloco do O2); complementar movida para `painel` entra nas duas cadências, que é o pior caso
+ * (a mesma composição da aberta). Cartão do núcleo movido para `complementares` sai da fechada. A percepção fica
+ * fora. Aberta: a fechada mais todas as complementares do painel (catálogo mais os ids do 011 ainda sem cartão
+ * no catálogo, `SCHEMAS_TAMBEM`, pelo prefixo do painel). `VISAO_GERAL` nunca entra (painel próprio).
+ * `lugar` é injetado (ex.: `(id) => lugarEfetivo(painel, id, marcacao)`) para não criar ciclo com `exibicao.ts`.
  */
 export function idsDoC4(
   painel: PainelComCartoes,
   condicao: CondicaoC4,
   cadencia: CadenciaC4 = 'semanal',
+  lugar?: (id: CartaoId) => 'painel' | 'complementares',
 ): MetricaId[] {
   const doPainel = CATALOGO_CARTOES.filter((c) => c.painel === painel)
+  const noPainel = (c: CartaoCatalogo): boolean =>
+    (lugar ? lugar(c.id) : c.grupo === 'complementar' ? 'complementares' : 'painel') === 'painel'
+  const naCadencia = (c: CartaoCatalogo): boolean =>
+    painel !== 'operacional' || (c.secao === 'diaria') === (cadencia === 'diaria')
   const fechada = doPainel.filter(
     (c) =>
-      c.grupo === 'nucleo' &&
-      (painel !== 'operacional' || (c.secao === 'diaria') === (cadencia === 'diaria')),
+      noPainel(c) &&
+      ((c.grupo === 'nucleo' && naCadencia(c)) || (c.grupo === 'complementar' && lugar != null)),
   )
   const ids = fechada.flatMap((c) => [...c.metricas])
   if (condicao === 'aberta') {
