@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test'
 
-// O stub `server/tests/pg/api-stub-065.ts` (E2E sem banco) devolve /referencia só com `dataReferencia`; o contrato (`referenciaSchema`,
-// strict) exige também `ultimaColeta` e `versaoCriterio`, e o simulado do 070 precisa do dia de referência: sem isto a web registra
-// "Resposta fora do contrato /referencia", o mock não nasce e todo cartão simulável cai em "Sem dado real". Completa o corpo com o
-// `dataReferencia` do próprio stub. Com a API real (Postgres) o corpo já vem completo e a rota não muda nada.
+// Rede de segurança: a API em modo mock (E2E sem banco, `scripts/com-api-mock.sh`) já devolve /referencia completo, com `dataReferencia`,
+// `ultimaColeta` e `versaoCriterio` (`server/src/modulos/referencia/servico.ts`), como o contrato (`referenciaSchema`, strict) exige.
+// Esta rota só age se vier um corpo incompleto (sem `ultimaColeta` ou `versaoCriterio`): completa com o `dataReferencia` da própria API,
+// para a web não registrar "Resposta fora do contrato /referencia" e o simulado do 070 ter o dia de referência. Corpo completo passa intacto.
 export async function completarReferencia(page: Page): Promise<void> {
   await page.route(/\/api\/v1\/referencia(\?.*)?$/, async (route) => {
     const resposta = await route.fetch()

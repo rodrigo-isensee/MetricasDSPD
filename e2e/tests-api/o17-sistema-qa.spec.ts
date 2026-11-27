@@ -2,8 +2,9 @@ import type { Page } from '@playwright/test'
 import { expect, rodarAxe, test } from '../fixtures/base'
 
 // QA do O17 por sistema com dado real (pedido 099, B' da Q-099-7): subtítulos, estado "Sem dado real" só na causa raiz,
-// axe AA no cartão nos dois temas. O stub da API (api-stub-065) não conhece o filtro de Sustentação do O17 e responde 500;
-// por isso a resposta do O17 é fornecida aqui, com o formato do contrato resultados/O17 (base real: porCausa nulo).
+// axe AA no cartão nos dois temas. A API em modo mock responde 200 ao O17 (`server/tests/metricas.test.ts`), mas com a base fictícia
+// do mock; as três variantes testadas aqui (base real com porCausa nulo, com causa, base real vazia) são fixas, por isso a resposta
+// do O17 é fornecida na própria spec, com o formato do contrato resultados/O17.
 const ROTA = '/operacional?cadencia=sustentacao'
 const URL_O17 = /\/api\/v1\/metricas\/O17(\?.*)?$/
 const MOTIVO =
