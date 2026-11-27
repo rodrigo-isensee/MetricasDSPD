@@ -149,7 +149,7 @@ function AbrirGrandePorAncora() {
 }
 
 function AbrirPorHash() {
-  const { hash } = useLocation()
+  const { hash, key, pathname, search } = useLocation()
   const v = useContext(Ctx)
   const alternarGrande = v?.alternarGrande
   const codigo = hash.replace(/^#/, '').toUpperCase()
@@ -157,12 +157,30 @@ function AbrirPorHash() {
   const montado = alvo !== null && !!v?.montados.has(alvo)
   const jaAberto = alvo !== null && !!v?.abertosGrandes.has(alvo)
   const tratado = useRef<string | null>(null)
+  const anterior = useRef<{ destino: string; hash: string } | null>(null)
   useEffect(() => {
-    if (!alvo || !montado || tratado.current === hash) return
-    tratado.current = hash
+    if (!alvo) anterior.current = null // saiu de âncora de cartão grande: a volta a uma é chegada nova
+    if (!alvo || !montado) return
+    // Três casos (A1): hash diferente do anterior é chegada nova (abre, rola, foca); endereço inteiro igual com
+    // nova entrada é clique repetido (reabre); só o search muda com o mesmo hash (filtro ou aba) não reabre,
+    // não rola e não tira o foco do controle.
+    const destino = pathname + search + hash
+    const antes = anterior.current
+    const primeiro = tratado.current === null
+    const chegadaNova = antes === null || antes.hash !== hash
+    const repetido = antes?.destino === destino && tratado.current !== key
+    anterior.current = { destino, hash }
+    if (tratado.current === key || !(primeiro || chegadaNova || repetido)) {
+      tratado.current = key
+      return
+    }
+    tratado.current = key
     if (!jaAberto) alternarGrande?.(alvo)
-    document.getElementById(alvo.toLowerCase())?.scrollIntoView({ block: 'start' })
-  }, [alvo, montado, jaAberto, hash, alternarGrande])
+    // K-749: a mesma âncora clicada de novo (nova entrada, mesmo hash) reabre o cartão e o foco acompanha (WCAG 2.4.3).
+    const cartao = document.getElementById(alvo.toLowerCase())
+    cartao?.scrollIntoView({ block: 'start' })
+    cartao?.querySelector<HTMLElement>('[data-cartao-titulo]')?.focus({ preventScroll: true })
+  }, [alvo, montado, jaAberto, key, pathname, search, hash, alternarGrande])
   return null
 }
 

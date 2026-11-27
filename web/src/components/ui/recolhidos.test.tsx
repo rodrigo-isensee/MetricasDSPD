@@ -548,6 +548,75 @@ describe('K-715: âncora na URL e cartão grande', () => {
     )
   })
 
+  const comLink = () => (
+    <MemoryRouter initialEntries={['/operacional#t7']}>
+      <ProvedorRecolhidos painel="operacional">
+        <Link to="#t7">Ir ao cartão</Link>
+        <main>
+          <Cartao codigo="T7" titulo="Itens maiores" />
+        </main>
+      </ProvedorRecolhidos>
+    </MemoryRouter>
+  )
+
+  it('K-749: clicar de novo na âncora do mesmo hash reabre o cartão que a pessoa recolheu', async () => {
+    render(comLink())
+    const u = userEvent.setup()
+    expect(await screen.findByText('corpo do gráfico')).toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: 'Recolher cartão: Itens maiores' }))
+    expect(screen.queryByText('corpo do gráfico')).toBeNull()
+    await u.click(screen.getByRole('link', { name: 'Ir ao cartão' }))
+    expect(await screen.findByText('corpo do gráfico')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Recolher cartão: Itens maiores' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
+  it('K-749: o foco vai ao título do cartão aberto pela âncora (WCAG 2.4.3), na chegada e no clique repetido', async () => {
+    render(comLink())
+    const u = userEvent.setup()
+    const titulo = await screen.findByRole('heading', { name: 'Itens maiores' })
+    expect(titulo).toHaveFocus()
+    await u.click(screen.getByRole('button', { name: 'Recolher cartão: Itens maiores' }))
+    await u.click(screen.getByRole('link', { name: 'Ir ao cartão' }))
+    expect(screen.getByRole('heading', { name: 'Itens maiores' })).toHaveFocus()
+  })
+
+  it('A1: trocar o search mantendo o hash não reabre o cartão recolhido, não rola e não tira o foco do controle', async () => {
+    const rolar = vi.fn()
+    Element.prototype.scrollIntoView = rolar
+    render(
+      <MemoryRouter initialEntries={['/operacional?f=a#t7']}>
+        <ProvedorRecolhidos painel="operacional">
+          <Link to="/operacional?f=b#t7">Trocar filtro</Link>
+          <Link to="/operacional?f=b#t7" data-repetido>
+            Clicar de novo
+          </Link>
+          <main>
+            <Cartao codigo="T7" titulo="Itens maiores" />
+          </main>
+        </ProvedorRecolhidos>
+      </MemoryRouter>,
+    )
+    const u = userEvent.setup()
+    expect(await screen.findByText('corpo do gráfico')).toBeInTheDocument()
+    const botao = screen.getByRole('button', { name: 'Recolher cartão: Itens maiores' })
+    await u.click(botao)
+    expect(screen.queryByText('corpo do gráfico')).toBeNull()
+    const chamadas = rolar.mock.calls.length
+    const recolher = screen.getByRole('button', { name: 'Expandir cartão: Itens maiores' })
+    recolher.focus()
+    await u.click(screen.getAllByRole('link', { name: 'Trocar filtro' })[0]!)
+    recolher.focus()
+    expect(screen.queryByText('corpo do gráfico')).toBeNull()
+    expect(rolar.mock.calls.length).toBe(chamadas)
+    expect(recolher).toHaveFocus()
+    // Clique repetido no mesmo destino (search e hash iguais aos da entrada anterior) reabre.
+    await u.click(screen.getByRole('link', { name: 'Clicar de novo' }))
+    expect(await screen.findByText('corpo do gráfico')).toBeInTheDocument()
+  })
+
   it('âncora de cartão que não é grande (#o3) não mexe em nada', () => {
     render(comHash('#o3', 'O3', 'Tempo de ciclo'))
     expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
