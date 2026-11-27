@@ -318,6 +318,55 @@ describe('ramos de leitura dos cartões', () => {
     expect(b).toHaveTextContent(/das entregas do período\./)
   })
 
+  it('K-794: com as naturezas do T3 mostra as quatro novas e a leitura diz correção em produção', async () => {
+    const fonte = new FonteAjustada({
+      E7: (r: ResultadoDe<'E7'>) => {
+        const nomes = [
+          'Produto',
+          'Habilitador',
+          'Correção em produção',
+          'Saúde técnica e de processo',
+        ]
+        for (const s of r.sistemas)
+          s.porNatureza = nomes.map((natureza) => ({
+            natureza,
+            taxa: { status: 'ok', k: 5, n: 20, pct: 25 },
+          })) as never
+        r.sistemas[0]!.participacao = { status: 'ok', k: 30, n: 100, pct: 30 } as never
+      },
+    })
+    const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
+    expect(el).toHaveTextContent(/delas de correção em produção\./)
+    const legenda = within(el).getByRole('list', { name: 'Legenda' })
+    expect(legenda).not.toHaveTextContent('Evolução')
+    for (const n of [
+      'Produto',
+      'Habilitador',
+      'Correção em produção',
+      'Saúde técnica e de processo',
+    ])
+      expect(legenda).toHaveTextContent(n)
+  })
+
+  it('K-794: com as naturezas antigas continua mostrando as quatro antigas e sustentação', async () => {
+    const fonte = new FonteAjustada({
+      E7: (r: ResultadoDe<'E7'>) => {
+        const nomes = ['Sustentação', 'Evolução', 'Projetos', 'Dívida técnica']
+        for (const s of r.sistemas)
+          s.porNatureza = nomes.map((natureza) => ({
+            natureza,
+            taxa: { status: 'ok', k: 5, n: 20, pct: 25 },
+          })) as never
+        r.sistemas[0]!.participacao = { status: 'ok', k: 30, n: 100, pct: 30 } as never
+      },
+    })
+    const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />, fonte)
+    expect(el).toHaveTextContent(/delas de sustentação\./)
+    const legenda = within(el).getByRole('list', { name: 'Legenda' })
+    expect(legenda).not.toHaveTextContent('Habilitador')
+    for (const n of ['Evolução', 'Projetos', 'Dívida técnica']) expect(legenda).toHaveTextContent(n)
+  })
+
   it('E9 ordena a tabela do mais antigo ao mais novo, mesmo com a API em outra ordem', async () => {
     const fonte = new FonteAjustada({
       E9: (r: ResultadoDe<'E9'>) => {

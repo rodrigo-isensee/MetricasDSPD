@@ -278,12 +278,31 @@ export function CartaoE6({ filtros }: P) {
   )
 }
 
+/**
+ * K-794: o E7 aceita as duas formas de `natureza` (a antiga e a do T3, que o back passa a devolver). As oito chaves têm
+ * cor e padrão próprios e só as que vierem na resposta entram na barra e na legenda.
+ */
 const NATUREZAS = [
   { chave: 'Sustentação', cor: 1, padrao: 'liso' },
   { chave: 'Evolução', cor: 2, padrao: 'hachura' },
   { chave: 'Projetos', cor: 3, padrao: 'pontos' },
   { chave: 'Dívida técnica', cor: 4, padrao: 'listras' },
+  { chave: 'Produto', cor: 5, padrao: 'liso' },
+  { chave: 'Habilitador', cor: 6, padrao: 'hachura' },
+  { chave: 'Correção em produção', cor: 8, padrao: 'pontos' },
+  { chave: 'Saúde técnica e de processo', cor: 9, padrao: 'listras' },
 ] as const
+
+const NATUREZAS_T3 = NATUREZAS.slice(4)
+
+/** A natureza chega como texto: a forma nova não consta ainda no contrato instalado (0.6.0). */
+const nomeNatureza = (x: { natureza: string }): string => x.natureza
+
+function naturezasDoE7(d: ResultadoE7) {
+  const vindas = new Set(d.sistemas.flatMap((s) => s.porNatureza.map(nomeNatureza)))
+  const presentes = NATUREZAS.filter((n) => vindas.has(n.chave))
+  return presentes.length > 0 ? presentes : NATUREZAS_T3
+}
 
 function leituraE7(d: ResultadoE7): string | undefined {
   const s = d.sistemas[0]
@@ -292,8 +311,11 @@ function leituraE7(d: ResultadoE7): string | undefined {
     return `${fmtInteiro(d.total)} ${plural(d.total, 'entrega', 'entregas')} no período: abaixo de 20, só a contagem por sistema é publicada.`
   if (s.participacao?.status !== 'ok')
     return `${fmtInteiro(d.total)} entregas no período, mas nenhum sistema chegou a 20 entregas: só a contagem por sistema é publicada.`
-  const sust = s.porNatureza.find((x) => x.natureza === 'Sustentação')?.taxa
-  return `O sistema ${s.sistema} ficou com ${textoTaxa(s.participacao)} das entregas do período${sust?.status === 'ok' ? `, ${textoTaxa(sust)} delas de sustentação` : ''}.`
+  const nova = s.porNatureza.find((x) => nomeNatureza(x) === 'Correção em produção')
+  const achada = nova ?? s.porNatureza.find((x) => nomeNatureza(x) === 'Sustentação')
+  const sust = achada?.taxa
+  const nome = nova ? 'correção em produção' : 'sustentação'
+  return `O sistema ${s.sistema} ficou com ${textoTaxa(s.participacao)} das entregas do período${sust?.status === 'ok' ? `, ${textoTaxa(sust)} delas de ${nome}` : ''}.`
 }
 
 /**
@@ -317,6 +339,7 @@ export function CartaoE7({ filtros }: P) {
           s.participacao?.status === 'ok'
             ? `${s.sistema} · ${textoTaxa(s.participacao)} (${fmtInteiro(s.entregas)})`
             : `${s.sistema} · ${fmtInteiro(s.entregas)} de ${fmtInteiro(r.total)}`
+        const naturezas = naturezasDoE7(r)
         return (
           <div className="flex flex-col gap-3">
             {r.total < 20 && (
@@ -334,19 +357,19 @@ export function CartaoE7({ filtros }: P) {
                   rotulo: rotulo(s),
                   total: s.entregas,
                   contagens: Object.fromEntries(
-                    NATUREZAS.map((n) => {
-                      const t = s.porNatureza.find((x) => x.natureza === n.chave)?.taxa
+                    naturezas.map((n) => {
+                      const t = s.porNatureza.find((x) => nomeNatureza(x) === n.chave)?.taxa
                       return [n.chave, t?.k ?? 0]
                     }),
                   ),
                   valores: Object.fromEntries(
-                    NATUREZAS.map((n) => {
-                      const t = s.porNatureza.find((x) => x.natureza === n.chave)?.taxa
+                    naturezas.map((n) => {
+                      const t = s.porNatureza.find((x) => nomeNatureza(x) === n.chave)?.taxa
                       return [n.chave, t?.status === 'ok' ? t.pct : null]
                     }),
                   ),
                 }))}
-                series={NATUREZAS.map((n) => ({
+                series={naturezas.map((n) => ({
                   chave: n.chave,
                   rotulo: n.chave,
                   cor: n.cor,
