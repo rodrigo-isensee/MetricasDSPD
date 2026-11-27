@@ -535,6 +535,7 @@
 - E6.460 (tech-lead): revalida o review do W2-F5 depois das voltas E6.452 e E6.454.
 - E6.461 (qa-engineer): revalida o QA do W2-F5.
 - E6.462 (ux-designer): revalida a UX do W2-F5 (S1 pela decisão do dono).
+- E6.463 (react-frontend): volta única do W2-F8 (os 60 dias e os 20 itens voltam ao T2 pelo briefing T6.2; testes coerentes).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1594,3 +1595,5 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:00: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-134.md 3517d0900135b0af92de74c84804dc307eca6e16c0a581b0c10904abb1c69862
 - 2026-11-27 15:00: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-24.md f2f6c55bc0b22790f961cd21b131016c90dc554ad99c6e600d175ed093d8d46c
 - 2026-11-27 15:00: E6.454 S1 pela decisão do dono entregue (9c3682c7, outro repositório); revalidação E6.460 a E6.462. E6.459 UX do W2-F7 parte 1 aprovada (recomendados A9 a A11 viram cartão). E6.449 review do W2-F8 reprovado (e61d8f47): A1 suíte vermelha (notas-sem-simulado ainda espera os 60 dias) e A2 a retirada dos 60 dias e dos 20 itens do T2 contradiz o briefing T6.2 e o catálogo TA-16; o teste da K-697 foi posto pelo front sem decisão do dono. Volta: os 60 dias e os 20 itens voltam ao T2 e sai o not.toMatch(60 dias) do teste da K-697; espera o QA E6.450 para a volta única. A4 vira cartão ao arquiteto (o SLE publicado em 17/11 respeitou os 60 dias e os 20 itens?).
+- 2026-11-27 15:00: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-91.md c271f07c48dc9a7fb4387ed127c8c6de9693b60ebefc3f8f246668f9ca009a51
+- 2026-11-27 15:01: E6.450 QA do W2-F8 reprovado pelo mesmo A1 (7cec5db1, outro repositório); volta única E6.463 com os 60 dias e os 20 itens de volta ao T2 (briefing T6.2). E6.462 UX do W2-F5 revalidada e aprovada (seção 7 do parecer).
