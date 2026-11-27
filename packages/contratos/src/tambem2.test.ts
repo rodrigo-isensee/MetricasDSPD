@@ -375,6 +375,29 @@ describe('contratos da fase 2 do pedido 011', () => {
       expect(SCHEMAS_TAMBEM_FASE2.O22.safeParse(ex).success).toBe(true)
     })
 
+    it('O22 (K-553): foraDoCalculo é opcional no schema publicado, mas incompleto ou com chave a mais é recusado', () => {
+      const semNota = Object.fromEntries(
+        Object.entries(EXEMPLOS.O22 as Record<string, unknown>).filter(
+          ([k]) => k !== 'foraDoCalculo',
+        ),
+      )
+      expect(SCHEMAS_TAMBEM_FASE2.O22.safeParse(semNota).success).toBe(true)
+      expect(
+        SCHEMAS_TAMBEM_FASE2.O22.safeParse({ ...semNota, foraDoCalculo: { leituraIncompleta: 3 } })
+          .success,
+      ).toBe(false)
+      expect(
+        SCHEMAS_TAMBEM_FASE2.O22.safeParse({ ...semNota, foraDoCalculo: { origemPendente: 1 } })
+          .success,
+      ).toBe(false)
+      expect(
+        SCHEMAS_TAMBEM_FASE2.O22.safeParse({
+          ...semNota,
+          foraDoCalculo: { leituraIncompleta: 3, origemPendente: 1, extra: 1 },
+        }).success,
+      ).toBe(false)
+    })
+
     it('T13: só o booleano agregado: sem quadro, sem card relacionado e sem equipe do outro lado', () => {
       const nomes = nomesDeCampo(jsonDe(SCHEMAS_TAMBEM_FASE2.T13))
       for (const n of [

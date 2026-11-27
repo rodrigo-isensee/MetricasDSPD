@@ -61,6 +61,8 @@ Consequência importante: **opcional não basta sozinho para o front antigo.** C
 
 Se a carga terminar antes do passo 2, só o cartão do O22 mostra erro (`RESPOSTA_INVALIDA`), nunca número errado. Isso é um risco de operação, não de dado, e entra no roteiro do B7c.
 
+Nota do roteiro do B7c (K-553): a `carga_toque` não renova o cache do contexto do BusinessMap (`operacao/repositorio.ts`, `lerMarcaDagua`, que só olha `coleta_incremental`, `varredura` e `projecao`). Depois de conferir `pendentes = 0`, o O22 só sai de "Sem dado real" na coleta incremental seguinte; não adianta recarregar a tela nem repetir a carga.
+
 Fora do K-545 e sem bloquear: o cartão do front com a nota "fora do cálculo" (UX), já pendente (pedido 110 `:1716`).
 
 ### Critério de reversão

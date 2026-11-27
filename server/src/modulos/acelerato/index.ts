@@ -1,6 +1,6 @@
 export { carregarConfigAcelerato, carregarConfigColetaAcelerato, modoDeReconhecimento, VARIAVEIS_ACELERATO, type AmbienteColeta, type ConfigAcelerato, type ModoReconhecimento } from './config.js';
 export { coletarAcelerato, type DepsColeta, type LogColeta, type ModoColeta, type ResultadoColeta } from './coletor.js';
-export { CAMPOS_RECORTE, type CriterioDoCodigo } from './controle.js';
+export { CAMPOS_RECORTE, type CriterioDoCodigo, type HashesDoCodigo } from './controle.js';
 export { ErroColeta, type CodigoErro } from './erros.js';
 export { prepararTls, prepararTlsDaConfig } from './tls.js';
 export { projetarAcelerato, type ResultadoProjecao } from './projetor.js';

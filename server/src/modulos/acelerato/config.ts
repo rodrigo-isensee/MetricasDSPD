@@ -92,10 +92,16 @@ export const VARIAVEL_AMBIENTE = 'DSPD_AMBIENTE';
 export type AmbienteColeta = 'producao' | 'homologacao';
 const esquemaAmbiente = z.enum(['producao', 'homologacao']).default('producao');
 
-export function carregarAmbienteColeta(env: NodeJS.ProcessEnv = process.env): AmbienteColeta {
+/** K-607: o ambiente lido, ou `undefined` quando o valor é inválido (quem chama decide o erro; nada é lançado aqui). */
+function lerAmbienteColeta(env: NodeJS.ProcessEnv): AmbienteColeta | undefined {
   const r = esquemaAmbiente.safeParse(env[VARIAVEL_AMBIENTE] === '' ? undefined : env[VARIAVEL_AMBIENTE]);
-  if (!r.success) throw new ErroConfiguracao(`Configuração inválida (variáveis: ${VARIAVEL_AMBIENTE})`, [VARIAVEL_AMBIENTE]);
-  return r.data;
+  return r.success ? r.data : undefined;
+}
+
+export function carregarAmbienteColeta(env: NodeJS.ProcessEnv = process.env): AmbienteColeta {
+  const ambiente = lerAmbienteColeta(env);
+  if (ambiente === undefined) throw new ErroConfiguracao(`Configuração inválida (variáveis: ${VARIAVEL_AMBIENTE})`, [VARIAVEL_AMBIENTE]);
+  return ambiente;
 }
 
 /** Como uma mudança de parâmetro é reconhecida: por pessoa (`--reconhecer-mudanca`, em qualquer ambiente), automática só na homologação, ou não é (trava). */
@@ -126,14 +132,9 @@ export function carregarConfigColetaAcelerato(env: NodeJS.ProcessEnv = process.e
     if (!(e instanceof ErroColeta) || e.codigo !== 'configuracao-invalida' || e.coluna === undefined) throw e;
     nomes.push(...e.coluna.split(','));
   }
-  let ambiente: AmbienteColeta = 'producao';
-  try {
-    ambiente = carregarAmbienteColeta(env);
-  } catch (e) {
-    // carregarAmbienteColeta só lança ErroConfiguracao (safeParse + throw próprio): não há outro erro a repassar.
-    nomes.push(...(e as ErroConfiguracao).nomes);
-  }
-  if (worker === undefined || config === undefined || nomes.length > 0) {
+  const ambiente = lerAmbienteColeta(env);
+  if (ambiente === undefined) nomes.push(VARIAVEL_AMBIENTE);
+  if (worker === undefined || config === undefined || ambiente === undefined || nomes.length > 0) {
     const unicos = [...new Set(nomes)];
     throw new ErroConfiguracao(`Configuração inválida (variáveis: ${unicos.join(', ')})`, unicos);
   }
