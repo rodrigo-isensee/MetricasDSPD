@@ -643,6 +643,9 @@
 - E6.583 (react-frontend): volta do W3-10 com os bloqueantes do review e do QA.
 - E6.584 (agile-coach): lista de duplicados e obsoletos da Entrada para o dono conferir (sem arquivar) e cartões novos dos achados recomendados de hoje.
 - E6.585 (node-backend): volta do W3-8 com os bloqueantes do review e da segurança.
+- E6.586 (node-backend): grupo 0.13.0 vermelho no portão inviolável: a chave semAgenteFora do S2 (K-708) casa com a guarda de pessoa.
+- E6.587 (react-frontend): volta do W3-11 com o bloqueante do review e o do QA.
+- E6.588 (react-frontend): contrato-atual.test.ts fixa o pacote em 0.10.0 e a develop do front está em 0.12.0.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1938,3 +1941,7 @@ DECISÃO DO DONO (2026-11-27 17:27): "So confirma a lista antes pra garantir que
 - 2026-11-27 17:27: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-26.md e39c1e65a28e60bd3d97afac53d5502cdf611ee607bdf0e9c99cede79c8392ae
 - 2026-11-27 17:29: brief selado docs/briefs/118-varredura-de-sentido-node-backend-116.md 93a19c4ea45fadd90e3cf55641b44971487ff65d45a50479b6cb151fa1acfe3d
 - 2026-11-27 17:29: 17:32 K-750 mesclado no front (!229 a74ce22a). Front na homolog 17:24 (deploy 9760: tela do K-600, tendência 11a, W3-12). Grupo 0.13.0 aprovado (review a6675931a) e na fila do back. W3-8 segurança reprovou (7a5f9a607, guarda por nome sem rota): volta única E6.585 com review e segurança. Citações da regra de amostra na fila de docs (76eb1cb5d). E6.571 entregue, mas reformatou 552 arquivos de server/: segura o merge até as branches do back abertas entrarem, para não gerar conflito em todas; a parte do .env.example vai junto. E6.584 lista de arquivamento para o dono conferir.
+- 2026-11-27 17:32: brief selado docs/briefs/118-varredura-de-sentido-node-backend-117.md 3ff23d26a3395ccbdcf86022686f112934bf71de5fa1800f34610d394671957a
+- 2026-11-27 17:32: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-110.md 7446ce09010a39752332ec7ef18ca9a8bce5a2652a311ca9f36b126baeb33956
+- 2026-11-27 17:32: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-111.md 4d14c98718c1936e400661ca0ce201dfb055163f10bf9b7df1b583040aabf093
+- 2026-11-27 17:32: 17:35 Front na homolog 17:30 (deploy 9761, K-750). Grupo 0.13.0 VERMELHO no portão inviolável: chave semAgenteFora do S2 (K-708) casa com a guarda de pessoa; E6.586 renomeia. W3-11 review reprovado (0ec40c6e7, foco fora da tela): volta E6.587 com QA A1. W4-8: os três cartões já estavam na develop do front (ca63beca3), sem commit; achou contrato-atual.test.ts fixo em 0.10.0: E6.588. K-600 A1 review aprovado (fbb3cb783).
