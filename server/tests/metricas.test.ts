@@ -287,11 +287,14 @@ describe('GET /api/v1/metricas/:id', () => {
     const { app } = await montar(bancoDoMock(suja));
     const r = await get(app, '/api/v1/metricas/O17');
     expect(r.statusCode).toBe(200);
-    const j = r.json() as { base: { n: number }; porSistema: { sistema: string; n: number }[] };
+    const j = r.json() as { base: { n: number }; porSistema: { sistema: string; n: number }[]; semSistema?: number };
     expect(SCHEMAS_RESULTADO.O17.safeParse(j).success).toBe(true);
     expect(j.porSistema.length).toBeGreaterThan(0);
     expect(j.porSistema.every((x) => x.sistema.trim() !== '')).toBe(true);
     expect(j.porSistema.reduce((t, x) => t + x.n, 0)).toBeLessThan(j.base.n);
+    // K-580: a contagem à parte aparece no JSON bruto e a soma fecha com a base.
+    expect(j.semSistema ?? 0).toBeGreaterThan(0);
+    expect(j.porSistema.reduce((t, x) => t + x.n, 0) + (j.semSistema ?? 0)).toBe(j.base.n);
   });
 
   it('o contrato OpenAPI não tem rota, parâmetro nem campo de pessoa', async () => {

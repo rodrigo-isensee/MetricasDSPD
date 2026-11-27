@@ -7,7 +7,9 @@ import { FILHO } from '../vitest.filho.ts';
 // K-544: teste que sobe entrada com tsx precisa estar na lista FILHO (projeto `filho`, em série); fora dela cai no `unit` e estoura o tempo sob carga (K-535).
 const PASTA = import.meta.dirname;
 const CHAMADA = /\b(spawn|spawnSync|execFile|execFileSync|execFileP|fork|execa)\s*\(/;
-const TSX = /['"`]tsx['"`]|resolve\(\s*['"]tsx['"]/;
+// K-556: o helper tests/fixtures/job-sinal.ts sobe o filho com tsx; quem o cita junto de spawn também conta, mesmo sem escrever 'tsx'.
+// Limite declarado: outro helper que suba tsx por dentro e não esteja nesta regex escapa da guarda; acrescente o nome aqui.
+const TSX = /['"`]tsx['"`]|resolve\(\s*['"]tsx['"]|\bjob-sinal\b/;
 // Citam spawn e 'tsx' só como texto de fixture (código sintético para a varredura), sem subir tsx.
 const SO_TEXTO = new Set(['varredura-env.test.ts']);
 
@@ -49,6 +51,11 @@ describe('lista FILHO do vitest (K-544)', () => {
     expect(sobeTsx("const TSX = import.meta.resolve('tsx'); spawn(process.execPath, [TSX])")).toBe(true);
     expect(sobeTsx("expect(pkg.scripts.x).toBe('tsx src/a.ts')")).toBe(false);
     expect(sobeTsx("spawnSync('bash', [SCRIPT])")).toBe(false);
+  });
+
+  it('K-556: spawn que roda o helper job-sinal sem citar tsx conta como processo filho', () => {
+    expect(sobeTsx("spawn(process.execPath, [...COSTURA, 'tests/fixtures/job-sinal.ts', modo])")).toBe(true);
+    expect(sobeTsx("expect(arquivo).toBe('tests/fixtures/job-sinal.ts')")).toBe(false);
   });
 
   it('a heurística aceita aspas duplas e crase em torno de tsx', () => {
