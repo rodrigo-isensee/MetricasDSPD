@@ -549,6 +549,9 @@
 - E6.474 (node-backend): a ponta da cadeia do grupo 0.11.0 (PN-4, que contém K-663, K-728 e K-741) junta a develop com o BA já squashado.
 - E6.475 (tech-lead): revalida o review do merge da develop na ponta da cadeia do grupo 0.11.0.
 - E6.476 (agile-coach): conciliação da Entrada e de Em andamento com as develops e as homologs (pedido do dono de 15:35, item 1).
+- E6.477 (node-backend): ponta do grupo 0.11.0 junta de novo a develop (o K-663 entrou sozinho).
+- E6.478 (tech-lead): code review do W2-B3 (K-704, K-755, K-765, K-696).
+- E6.479 (qa-engineer): QA do W2-B3.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1646,3 +1649,9 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:35: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-158.md 24655d0a180f87e6a53b004ab3932a35b907beee0ae036f4262a7f4c346fbceb
 - 2026-11-27 15:36: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-22.md c68553c7b2177f7b6a13ee99ed1eff6b6a8d8d80b91c05a5871ed3e09a7875aa
 - 2026-11-27 15:36: E6.474 ponta do grupo 0.11.0 com a develop (9172576f6); revalidação E6.475; o assistente deixou só o PN-4 na fila (o K-663 terminava o retry). Front publicado 15:35 (deploy 9738) com W2-F8, W2-F5 e W2-F7 parte 1 (deploy refeito depois da falha do runner). E6.476 conciliação do quadro (pedido do dono de 15:35). Regra de teste pesado subiu para 4 com carga abaixo de 8.
+- 2026-11-27 15:38: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-159.md 075b33ac2636193dc2a5edc43cdcefaba5f01dbb980049fd664bd48352f8b283
+- 2026-11-27 15:38: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-137.md d0fb30b17075ee700b74f571895bd5755ba6aee1b035cda394508a4136718886
+- 2026-11-27 15:38: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-160.md 075b33ac2636193dc2a5edc43cdcefaba5f01dbb980049fd664bd48352f8b283
+- 2026-11-27 15:38: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-138.md d0fb30b17075ee700b74f571895bd5755ba6aee1b035cda394508a4136718886
+- 2026-11-27 15:39: brief selado docs/briefs/118-varredura-de-sentido-node-backend-94.md 79ff3d0b6d47678a506a00f9f52c56cb793388515802b71ab13f5c5c46376783
+- 2026-11-27 15:39: Portão 15:38: K-663 verde e na develop do back (!320). E6.477 a ponta do grupo 0.11.0 junta a develop de novo. E6.473 W2-B3 entregue (7d2f54cbe; K-704, K-755, K-765 só teste, K-696 diagnóstico); portões E6.478 e E6.479. Observação do autor para o dono, sem bloquear: o briefing define frente concluída por todas as stories filhas entregues e capacidade disponível, e o código usa a data de entrega do card da frente; é regra de negócio, vira pergunta ao dono numa hora calma.
