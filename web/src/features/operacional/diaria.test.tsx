@@ -183,6 +183,7 @@ describe('O1 número grande (K-587)', () => {
     expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
       'Sem limite definido para todas as equipes do recorte',
     )
+    expect(el.textContent.match(/Sem limite definido/g)).toHaveLength(1)
   })
   it('sem limite com uma equipe: "Sem limite definido para esta equipe"', async () => {
     renderizarApp(
@@ -201,6 +202,7 @@ describe('O1 número grande (K-587)', () => {
       'Sem limite definido para esta equipe',
     )
     expect(el.textContent).not.toMatch(/todas as equipes/)
+    expect(el.textContent.match(/Sem limite definido/g)).toHaveLength(1)
   })
   it('o valor visível do número grande é exatamente o WIP de hoje, mesmo com dias dentro do limite diferente do total', async () => {
     const base = dtoLimite(6)

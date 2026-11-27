@@ -117,13 +117,25 @@ const maiuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
  * Célula de tabela para estatística não publicada: nunca em branco (6.3). A explicação não fica em
  * `title` (sem equivalente no toque): a `TabelaDados` escreve a nota sob a tabela (MOB-CA-26).
  */
-export function CelulaInsuficiente({ valor, n }: { valor?: React.ReactNode; n?: number } = {}) {
+export function CelulaInsuficiente({
+  valor,
+  n,
+  unidade,
+}: {
+  valor?: React.ReactNode
+  n?: number
+  /** Unidade da base do cartão (`base.unidade`); sem ela, "item(ns)" como antes. */
+  unidade?: string
+} = {}) {
   if (valor !== undefined && valor !== null) {
     return (
       <span data-testid="celula-amostra-pequena">
         {valor}{' '}
         <span className="text-xs text-atencao">
-          amostra pequena{n === undefined ? '' : `: ${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`}
+          amostra pequena
+          {n === undefined
+            ? ''
+            : `: ${fmtInteiro(n)} ${unidade ? unidadeDaAmostra(n, unidade) : n === 1 ? 'item' : 'itens'}`}
         </span>
       </span>
     )
