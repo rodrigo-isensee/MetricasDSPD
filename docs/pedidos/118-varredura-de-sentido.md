@@ -598,6 +598,10 @@
 - E6.523 (tech-lead): revalida o review do W3-2 depois da volta E6.518.
 - E6.524 (qa-engineer): revalida o QA do W3-2 depois da volta E6.518.
 - E6.525 (tech-lead): K-627 em docs na develop: revisão 11 da ADR 0020, desenho, especificação, parecer de segurança e os documentos que ainda dizem que o nome nunca liga na produção.
+- E6.526 (react-frontend): Tendência da Sustentação, S2 e Pede atenção pela decisão 11a (resto do K-639), num lote só.
+- E6.527 (tech-lead): revalida o review da B1a (pedido 115, meses parciais) depois do merge da develop.
+- E6.528 (qa-engineer): revalida o QA da B1a depois do merge da develop.
+- E6.529 (security-engineer): parecer da B1a (gatilho de manifesto nos package.json).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1793,3 +1797,8 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:31: E6.518 volta do W3-2 (efd6a6685; a tendência deixa fora o sem agente, número igual ao de antes); revalidação E6.523 e E6.524. E6.522 UX: texto do K-714 aprovado com A1 recomendado (foi aberto); especificação da Tendência da Sustentação pela 11a em docs/ux/118-tendencia-sustentacao-11a.md, com o alerta de que contarAvaliadasS2, NENHUMA e baseChamados repetem a regra antiga (mesmo lote no front, cartão novo).
 - 2026-11-27 16:33: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-172.md 0cb2095d3704b2201a8cddadac0dc9ce6d63a329b35b2619e74aa900fd54a2df
 - 2026-11-27 16:34: E6.513 segurança aprovou ligar o nome real (K-627) só por configuração; texto ao DevOps em ~/pedidos-assistente/k627-devops.md, entregue ao dono com o risco em uma linha; A1 a A4 de documento vão em E6.525 (tech-lead leva os docs do K-627 à develop). E6.515 review do W3-7 (9d033ad65) e do swagger (818efd328) aprovados; swagger mandado ao assistente fora de grupo; W3-7 vai ao grupo 0.13.0.
+- 2026-11-27 16:35: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-95.md 99cf26f5da4d0804122c382b9ca00b53c48a79e505a38317bc8938b5cf178201
+- 2026-11-27 16:35: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-173.md dfb59b1674d2d4c90cb232388c60c68e91378f5694a7092257dea9deb1ea213b
+- 2026-11-27 16:35: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-147.md e0a7aaf3b6ba36ff30360f88a29f9d0818d29a3c3d96fc4c5aa4be9e33a0cf49
+- 2026-11-27 16:35: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-22.md a5d8dff05aecbe2117bb3e03da12e96495913ee88a57304b6b99664204a708a4
+- 2026-11-27 16:35: E6.524 QA do W3-2 revalidado e aprovado (a5f77ad58); aguarda o review E6.523. E6.519 B1a com a develop (7aa32c84b); portões E6.527 a E6.529. E6.526 front da tendência da Sustentação pela 11a disparado.
