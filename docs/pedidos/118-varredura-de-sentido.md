@@ -610,6 +610,8 @@
 - E6.535 (node-backend): volta do W3-1 (A1 a A3 do QA: testes fora do diff com o Estratégico informativo e o E5 abaixo de 20).
 - E6.536 (tech-lead): code review da tendência da Sustentação, S2 e Pede atenção pela 11a.
 - E6.537 (qa-engineer): QA da tendência da Sustentação, S2 e Pede atenção pela 11a.
+- E6.538 (react-frontend): tela dos dois modos do Apontamento (K-600, cadeia L5a a L5b3b) nos pacotes 0.12.0, publicados às 16:49.
+- E6.539 (react-frontend): K-750 com o O7 nos meses mostrados (pacotes 0.12.0, decisão do dono 1a e A3 = a), mais K-675 e K-798.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1828,3 +1830,8 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:45: E6.533 QA do K-714 aprovado (d0a76185, outro repositório); K-714 enfileirado no front pelo Jarvis (16:50). E6.527 review da B1a revalidado e aprovado (dea779b25); os três portões aprovados; B1a vai ao grupo 0.13.0. E6.531 QA do W3-1 reprovado (A1 a A3, testes fora do diff); volta E6.535. E6.526 tendência pela 11a entregue; portões E6.536 e E6.537.
 - 2026-11-27 16:47: E6.530 review do W3-1 revalidado e aprovado (e3c2c7c56; A1 recomendado = A3 do QA, já na volta E6.535). Depois da volta, só o QA revalida (testes).
 - 2026-11-27 16:47: Portão 16:47: grupo 0.12.0 verde e na develop do back (!328 6c8f36fc); a subida sai quando a fila esvaziar. Depois da publicação: front da tela do K-600 (troca de pacote) e do K-750 (O7 nos meses mostrados).
+- 2026-11-27 16:49: Portão 16:49: K-714 verde e na develop do front (!223 3ffac66b).
+- 2026-11-27 16:50: 16:49 o assistente voltou na conta nova do dono; resposta do Jarvis com o papel, as pendências do dono e do DevOps e o que pedir agora (publicar a 0.12.0).
+- 2026-11-27 16:50: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-97.md bf134b210fc6460721b8565e2ab5312918431a60576d22abc5a5d80cdd420798
+- 2026-11-27 16:50: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-98.md 4abe89ab5bae3e427a7d0474b88f6be99e2a888eeff9ef317272dec482c6fd87
+- 2026-11-27 16:50: 16:49 homolog do back publicada com o grupo 0.12.0 (deploy 9749; pacotes 0.12.0 no registro). E6.538 tela do K-600 na 0.12.0 e E6.539 K-750 (O7 nos meses mostrados, K-675, K-798) disparados. E6.536 review da tendência pela 11a reprovado (A1: o cartão S2 do Resumo conta prioridades pequenas sem o aviso de amostra pequena); volta depois do QA E6.537.
