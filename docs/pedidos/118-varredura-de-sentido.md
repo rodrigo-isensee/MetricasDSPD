@@ -546,6 +546,8 @@
 - E6.471 (tech-lead): code review do W2-B1 (K-759 e K-785, só testes) e situação do L4b do K-600.
 - E6.472 (react-frontend): W2-F9 front, K-771 e os recomendados dos pacotes W2-F5, W2-F7 e W2-F8, empilhado no W2-F7.
 - E6.473 (node-backend): W2-B3 back do T7 e da reincidência (K-704, K-696, K-755, K-765), empilhado no fim da cadeia do grupo 0.11.0.
+- E6.474 (node-backend): a ponta da cadeia do grupo 0.11.0 (PN-4, que contém K-663, K-728 e K-741) junta a develop com o BA já squashado.
+- E6.475 (tech-lead): revalida o review do merge da develop na ponta da cadeia do grupo 0.11.0.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1634,3 +1636,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:24: Portão 15:24: BA (K-706, K-712) verde e na develop do back (!319 bc55451f), 1º do grupo 0.11.0. W2-F7 com o job do lockfile rodado de novo, de volta à fila do front.
 - 2026-11-27 15:28: brief selado docs/briefs/118-varredura-de-sentido-node-backend-92.md 55eb7e7abbb0b5351d6836d9f0b4a468e9cdf28a447d45b12e2ca24e73721aad
 - 2026-11-27 15:28: E6.473 W2-B3 disparado (K-704, K-696 diagnóstico, K-755, K-765), empilhado no fim da cadeia 0.11.0; vai no grupo 0.12.0.
+- 2026-11-27 15:30: 15:26 publicação do front caiu no deploy-homolog por runner_system_failure (2ª falha do runner hoje; build ok; o bundle no ar não mudou). Pedido ao assistente para rodar de novo; texto pronto ao DevOps se cair pela 3ª vez.
+- 2026-11-27 15:31: Portão 15:30: K-663 com o pipeline 194369 caído por runner_system_failure no lockfile (3ª falha do runner hoje, agora no back). Pedido ao assistente para rodar de novo e pedido pronto ao DevOps entregue ao dono.
+- 2026-11-27 15:31: brief selado docs/briefs/118-varredura-de-sentido-node-backend-93.md dc380316f3a94070667136cbad360776e4f5ab540dc2f1d9535753e62d8dccb2
+- 2026-11-27 15:31: Portão 15:31: K-728 em conflito com a develop depois do squash do BA (a cadeia não sobrevive ao squash). Decisão do Jarvis: o resto do grupo 0.11.0 entra pela ponta da cadeia (PN-4, que contém K-663, K-728 e K-741); E6.474 junta a develop nela; o assistente tira os outros três da fila.
+- 2026-11-27 15:33: Portão 15:33: W2-F7 parte 1 verde e na develop do front (!218 c9ea8353): o front passa aos pacotes 0.10.0 com K-751, K-753, K-616 e o filtro de tipo pelo nome real.
