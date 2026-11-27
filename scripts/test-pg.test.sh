@@ -35,6 +35,7 @@ cat > "$W/bin/pnpm" <<'EOS'
 #!/bin/bash
 echo "pnpm PG_TESTE_URL=${PG_TESTE_URL:-vazia}" >> "$LOG"
 env | grep ENV_FALSO >> "$LOG.pnpm"
+echo "$*" >> "${ARGS_LOG:-/dev/null}"
 exit 0
 EOS
 chmod +x "$W"/bin/*
@@ -67,5 +68,21 @@ ok test "$(cat "$TMP/rc")" = 0
 ok tem "PG_TESTE_URL=postgres://ci_ambiente" "$TMP/log"
 ok nao_tem "^docker" "$TMP/log"
 ok test ! -s "$TMP/log.pnpm"
+
+# K-700 (A1): os argumentos chegam ao vitest, com e sem "--" inicial (o pnpm 10 repassa o "--" ao script). Só CI (PG_TESTE_URL), sem banco.
+roda_args() { # roda_args arg...; o pnpm de fachada grava os argumentos em $TMP/log.args
+  : > "$TMP/log"; : > "$TMP/log.args"
+  ( cd "$W" && env -u COMPOSE_PROJECT_NAME PG_TESTE_URL=postgres://ci_ambiente PATH="$W/bin:$PATH" LOG="$TMP/log" ARGS_LOG="$TMP/log.args" bash scripts/test-pg.sh "$@" ) > "$TMP/out" 2>&1
+  echo $? > "$TMP/rc"
+}
+roda_args src/db/x.pg.test.ts
+ok test "$(cat "$TMP/rc")" = 0
+ok test "$(cat "$TMP/log.args")" = "--filter @metricas-dspd/server run test:pg src/db/x.pg.test.ts"
+roda_args -- src/db/x.pg.test.ts
+ok test "$(cat "$TMP/log.args")" = "--filter @metricas-dspd/server run test:pg src/db/x.pg.test.ts"
+roda_args
+ok test "$(cat "$TMP/log.args")" = "--filter @metricas-dspd/server run test:pg"
+roda_args src/a.pg.test.ts -- src/b.pg.test.ts
+ok test "$(cat "$TMP/log.args")" = "--filter @metricas-dspd/server run test:pg src/a.pg.test.ts -- src/b.pg.test.ts"
 
 [ "$FALHAS" -eq 0 ] && echo "test-pg.test: ok" || { echo "test-pg.test: $FALHAS falha(s)"; exit 1; }
