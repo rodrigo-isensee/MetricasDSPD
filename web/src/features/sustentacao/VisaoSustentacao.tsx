@@ -1,4 +1,4 @@
-import { FaixaAtencao, estadoFaixa, useItensPublicados } from '@/components/ui'
+import { EstadoVazio, FaixaAtencao, estadoFaixa, useItensPublicados } from '@/components/ui'
 import { TEXTO_RESUMO } from '@/content/termos'
 import { SecaoPainel } from '@/features/preferencias'
 import { useMetrica } from '@/data'
@@ -62,6 +62,24 @@ export default function VisaoSustentacao({ filtros }: { filtros: FiltrosSustenta
   const qS1 = useMetrica('S1', filtros)
   const { estado } = estadoFaixa([qS2, qS1])
   const { publicados } = useItensPublicados(itensSustentacao(qS2.dados, qS1.dados), estado)
+  // K-714: o volume (S3) conta todos os chamados do período; sem nenhum, para a equipe escolhida, a tela explica o motivo.
+  const qS3 = useMetrica('S3', filtros)
+  if (filtros.equipe.length > 0 && filtros.prioridade.length === 0 && qS3.estado === 'vazio') {
+    const varias = filtros.equipe.length > 1
+    return (
+      <div data-testid="equipe-sem-chamado">
+        <EstadoVazio
+          codigo="equipe-sem-chamado"
+          titulo={
+            varias
+              ? 'Estas equipes não tiveram chamados abertos no período'
+              : 'Esta equipe não teve chamados abertos no período'
+          }
+          texto={`Isso não é um erro. ${varias ? 'As equipes continuam' : 'A equipe continua'} na lista, mas nenhum chamado ${varias ? 'delas foi aberto' : 'dela foi aberto'} nos dias escolhidos, então não há números para mostrar. Escolha um período maior ou ${varias ? 'outras equipes' : 'outra equipe'}.`}
+        />
+      </div>
+    )
+  }
   return (
     <>
       <p
