@@ -14,6 +14,7 @@ import {
 import { faseDeDeteccao, TIPOS_DE_BUG, type TransicaoDoPai } from './fase-deteccao.js';
 import { gravarResponsaveis, COLUNAS_VERSAO } from './responsaveis.js';
 import { projetarToque } from './toque-gravacao.js';
+import { lerTipoProjetoVigente } from './referencia.js';
 import { derivarVinculos, type VinculoProjetado } from './vinculos.js';
 import {
   agrupar, diaDe, instanteDoBm, noDia, projetarCard, type CardProjetado, type EntradaCard, type LinhaColuna, type LinhaTime, type LinhaTimeWorkflow,
@@ -26,7 +27,7 @@ import {
 // projeção refeita por card. Nunca escreve nome: `dim_responsavel` é do coletor (F3) e nem consta das tabelas que a reconstrução limpa
 // (DT-1). Não tem cliente HTTP: reprojetar nunca chama o BusinessMap (nem `/users`).
 
-export const VERSAO_PROJETOR = 'bm-f4/4';
+export const VERSAO_PROJETOR = 'bm-f4/5';
 export const TAMANHO_LOTE = 500;
 /** DT-1: a reconstrução limpa SÓ estas tabelas. As outras (evt, versão, fato de transição) são append-only e se completam por idempotência; `fato_bloqueio` é atualizado (fim, duração, motivo), nunca apagado; `dim_responsavel` nunca. */
 export const TABELAS_LIMPAS_NA_RECONSTRUCAO = ['dim_card'] as const;
@@ -112,6 +113,7 @@ export async function carregarReferencia(db: Consultavel, S: Esquemas): Promise<
     prioridades: prioridadesDeLinhas(prioridades),
     fasesDeteccao: fasesDeLinhas(fases),
     reguaTamanho,
+    tipoProjeto: await lerTipoProjetoVigente(db, S),
     reguaLinhasDescartadas: reguaLida.faixas.size - reguaTamanho.faixas.size,
   };
 }
@@ -445,6 +447,8 @@ export async function projetarBusinessMap(d: DepsProjecao): Promise<ResultadoPro
     if (d.reconstruir === true) for (const t of TABELAS_LIMPAS_NA_RECONSTRUCAO) await db.query(`DELETE FROM ${S.bm}.${t}`);
     const ref = { ...(await carregarReferencia(db, S)), tiposNomeReal: d.tiposNomeReal === true };
     acc.reguaLinhasDescartadas = ref.reguaLinhasDescartadas;
+    // K-731: sem o tipo Projeto na referência ninguém é projeto; só o aviso, sem id nem título (a contagem vai em `nota_tipo_projeto_ausente`)
+    if (ref.tipoProjeto === null) process.stderr.write(`${JSON.stringify({ nivel: 'warn', evento: 'projecao_tipo_projeto_ausente', coletaId })}\n`);
     const ctx = await contextoDoFato(db, S);
     let depois = '';
     for (;;) {

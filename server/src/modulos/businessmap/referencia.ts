@@ -10,8 +10,17 @@ import { papelDaFolha } from './spike-lista.js';
 // workflow e de tipo de card. Nunca roda sozinha: quem chama (comando manual da F3) passa o cliente, a conexão e as datas.
 
 export const QUADRO_PROJETOS = '35';
-/** K-668 (pedido 113): nome do tipo de card que é "projeto" para o Apontamento; o id vem de `ref_tipo_card` na coleta, nunca escrito no código. */
+/** K-668 e K-731 (pedido 113): nome do tipo de card que é "projeto" para todo o sistema (Apontamento e painéis); o id vem de `ref_tipo_card` na coleta, nunca escrito no código. */
 export const NOME_TIPO_PROJETO = 'Projeto';
+
+/**
+ * `tipo_id` vigente do tipo `NOME_TIPO_PROJETO` em `ref_tipo_card`; `null` quando não há exatamente uma linha (sem esse tipo, ninguém é projeto: nunca
+ * volta ao predicado antigo). Fonte única do K-668 (Apontamento) e do K-731 (normalizador, que grava `dim_card.granularidade`).
+ */
+export async function lerTipoProjetoVigente(db: Consultavel, S: Esquemas): Promise<string | null> {
+  const r = await db.query<{ tipo_id: string }>(`SELECT tipo_id FROM ${S.bm}.ref_tipo_card WHERE vigente_ate IS NULL AND nome = $1`, [NOME_TIPO_PROJETO]);
+  return r.rows.length === 1 ? r.rows[0]!.tipo_id : null;
+}
 /** Métricas do fluxo real (H-13, plano 052 F6) marcadas quando um critério de papel, tipo ou nível muda; o limite de WIP só afeta o O1. */
 export const METRICAS_DO_FLUXO = ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O9', 'O10', 'O11', 'O13', 'EI_FL1'] as const;
 export const REFERENCIA_PARTIDA = 'plano-052-F2:partida';

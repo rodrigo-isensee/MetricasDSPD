@@ -133,6 +133,8 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
   }
   const papelDe = (q: string, c: string) => colMap.get(q)?.get(c)
 
+  // Projeto (K-731) = card do tipo Projeto no quadro do Gerente: a base só grava `granularidade = 'projeto'` nele; o card de outro tipo
+  // fica sem granularidade (fora da amostra de projetos) e a subida só acha projeto se houver um na cadeia de pais.
   const raiz = (c: DimCard, g: Granularidade): string | null => {
     let atual: DimCard | undefined = c
     for (let i = 0; i < 4 && atual; i++) {

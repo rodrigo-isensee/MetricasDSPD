@@ -5,7 +5,7 @@ import { derivarMarcos, direcaoDaTransicao, type ColunaDoPasso, type Passo } fro
 import { CLASSES_SERVICO, rotuloDoTipo, type CategoriaTipoCard, type FaseDeteccao } from '@metricas-dspd/contratos';
 import { COLUNAS_LISTA, VALOR_DESCONHECIDO } from './allow-list.js';
 import { ROTULO_PRODUTO_AGREGADO } from '../../plataforma/produto-agregado.js';
-import { vigenteEm } from './referencia.js';
+import { QUADRO_PROJETOS, vigenteEm } from './referencia.js';
 
 // F4 do plano 052 (K-182): normalizador do BusinessMap. Funções puras do registro do staging (já filtrado pela allow-list) e da
 // referência vigente em cada instante (ADR 0016, U-1 e U-2) para a linha de `dim_card`, os fatos de transição e os eventos do card.
@@ -78,6 +78,11 @@ export interface Referencia {
   reguaTamanho?: ReguaTamanho;
   /** Chave BM_TIPOS_NOME_REAL (P-113-TIPOS = 2a): ausente ou falso = `produto` grava a categoria agregada. */
   tiposNomeReal?: boolean;
+  /**
+   * K-731 (pedido 113, P-K668-FL3 = 1a): `tipo_id` vigente do tipo Projeto (`lerTipoProjetoVigente`); `null` = sem esse tipo na referência, e então ninguém é projeto.
+   * Projeto é só o card do tipo Projeto que está no quadro do Gerente (mesmo predicado do K-668).
+   */
+  tipoProjeto: string | null;
 }
 
 export function agrupar<T>(linhas: readonly T[], chave: (l: T) => string): Map<string, T[]> {
@@ -374,8 +379,12 @@ export function projetarCard(e: EntradaCard, ref: Referencia): CardProjetado | n
   const equipe = time?.situacao === 'time' && time.time_id !== null ? noDia(ref.times.get(String(time.time_id)), dia, notas)?.nome ?? null : null;
   if (time === undefined) notas.push('workflow_sem_time');
   if (time?.situacao === 'fora') notas.push('workflow_fora');
-  const granularidade = nivel === undefined ? null : (NIVEL_PARA_GRANULARIDADE[nivel] ?? null);
+  const granularidadeDoNivel = nivel === undefined ? null : (NIVEL_PARA_GRANULARIDADE[nivel] ?? null);
   if (nivel === undefined) notas.push('workflow_sem_nivel');
+  // K-731: nível projeto só vale para o card do tipo Projeto no quadro do Gerente; senão fica sem granularidade (fora de todo cálculo de nível), como o NULL do K-668
+  const ehProjeto = ref.tipoProjeto !== null && quadro === QUADRO_PROJETOS && texto(e.card.type_id) === ref.tipoProjeto;
+  if (granularidadeDoNivel === 'projeto' && !ehProjeto) notas.push(ref.tipoProjeto === null ? 'tipo_projeto_ausente' : 'projeto_outro_tipo');
+  const granularidade = granularidadeDoNivel === 'projeto' && !ehProjeto ? null : granularidadeDoNivel;
   // H-1: só o nível story exige equipe; frente e projeto (workflow de iniciativa, quadro 35) não têm time na 0019; `fora` (H-7) segue fora
   const dentro = eItem && granularidade !== null && time?.situacao !== 'fora' && (granularidade !== 'story' || equipe !== null);
 

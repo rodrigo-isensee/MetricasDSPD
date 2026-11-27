@@ -421,7 +421,7 @@ describe('projetarFasesDeteccao (105, E7.5)', () => {
   const acc = () => ({ notas: {} as Record<string, number>, fasesDeteccaoGravadas: 0 }) as unknown as Parameters<typeof projetarFasesDeteccao>[5];
   const ref = (fases: [string, 'Desenvolvimento' | 'Produção'][]): Referencia => ({
     colunas: agrupar([{ ...V, quadro_id: 'Q', coluna_id: '2', workflow_id: 'W', section: 2, eh_descarte: false, papel: 'compromisso', tipo_coluna: 'fila' as const, ordem: 2 }], (c) => `${c.quadro_id}|${c.coluna_id}`),
-    workflows: new Map(), timesDoWorkflow: new Map(), times: new Map(), tipos: new Map(), camposLista: new Map(), fasesDeteccao: new Map(fases),
+    workflows: new Map(), timesDoWorkflow: new Map(), times: new Map(), tipos: new Map(), camposLista: new Map(), tipoProjeto: null, fasesDeteccao: new Map(fases),
   });
   const montarFase = (bugs: Record<string, unknown>[], pais: Record<string, unknown>[], transicoes: Record<string, unknown>[]) => criarDublePg((q) => {
     if (q.texto.includes('WHERE tipo = ANY')) return bugs;
