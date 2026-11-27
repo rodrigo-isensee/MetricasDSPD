@@ -7,6 +7,7 @@ import {
   itensDiaria,
   itensSemanal,
   lacunasSemanal,
+  prioridadesPequenasS2,
   itensSustentacao,
 } from './atencao'
 
@@ -20,7 +21,7 @@ const s2 = (...ps: [boolean, 'dentro' | 'fora' | 'sem-referencia'][]) =>
   ({
     prioridades: ps.map(([ok, meta], i) => ({
       prioridade: `P${i + 1}`,
-      primeiroAtendimento: cel(ok, 'dentro'),
+      primeiroAtendimento: cel(ok, ok ? 'dentro' : 'sem-referencia'),
       restauracao: cel(ok, meta),
     })),
   }) as never
@@ -103,6 +104,53 @@ describe('atencao.ts: Semanal', () => {
     expect(itens).toHaveLength(1)
     expect(itens[0]).toMatchObject({ id: 'o12', codigo: 'O12', para: '#o12' })
     expect(itensSemanal(undefined, undefined, { vencidosCausaInterna: 0 } as never)).toEqual([])
+  })
+})
+
+describe('atencao.ts: S2 pela 11a (amostra pequena)', () => {
+  const pequena = (n: number, valor: 'dentro' | 'fora') => ({
+    taxa: { status: 'insuficiente' as const, k: 1, n, minimo: 20 as const, pct: 50 },
+    statusMeta: 'sem-referencia' as const,
+    statusMetaAmostraPequena: { n, valor },
+  })
+  const dados = {
+    prioridades: [
+      {
+        prioridade: 'P2',
+        primeiroAtendimento: pequena(4, 'fora'),
+        restauracao: pequena(4, 'dentro'),
+      },
+      {
+        prioridade: 'P1',
+        primeiroAtendimento: pequena(9, 'dentro'),
+        restauracao: pequena(9, 'dentro'),
+      },
+    ],
+  } as never as { prioridades: never }
+  it('conta a prioridade de amostra pequena em m e em k, e lista as pequenas em ordem P1 a P5', () => {
+    expect(contarAvaliadasS2(dados.prioridades)).toBe(2)
+    expect(contarForaS2(dados.prioridades)).toBe(1)
+    expect(prioridadesPequenasS2(dados.prioridades)).toEqual([
+      { prioridade: 'P1', n: 9 },
+      { prioridade: 'P2', n: 4 },
+    ])
+  })
+  it('caso misto: célula grande dentro e pequena fora na mesma prioridade conta em k e em p', () => {
+    const grande = {
+      taxa: { status: 'ok' as const, k: 24, n: 25, pct: 96 },
+      statusMeta: 'dentro' as const,
+    }
+    const misto = [
+      { prioridade: 'P2', primeiroAtendimento: grande, restauracao: pequena(6, 'fora') },
+    ] as never
+    expect(contarAvaliadasS2(misto)).toBe(1)
+    expect(contarForaS2(misto)).toBe(1)
+    expect(prioridadesPequenasS2(misto)).toEqual([{ prioridade: 'P2', n: 6 }])
+  })
+  it('Pede atenção da Sustentação entra com o aviso de amostra pequena no item', () => {
+    expect(itensSustentacao(dados as never, undefined).map((i) => i.texto)).toEqual([
+      'Em 1 prioridade, menos de 90% dos chamados cumprem o prazo (amostra pequena em 1)',
+    ])
   })
 })
 

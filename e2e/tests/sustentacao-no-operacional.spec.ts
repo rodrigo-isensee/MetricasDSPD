@@ -691,7 +691,7 @@ test.describe('Visão Resumo', () => {
     expect(meses).toEqual(['abr/2026', 'mai/2026', 'jun/2026', 'jul/2026', 'ago/2026', 'set/2026'])
     const sla = page.getByTestId('tendencia-sustentacao-sla')
     await expect(sla.getByTestId('tendencia-sustentacao-sla-sem-valor')).toContainText(
-      'jul/2026 · Nenhuma prioridade com 20 chamados ou mais neste mês. Por isso não mostramos este número.',
+      'jul/2026 · Nenhuma prioridade teve chamado resolvido neste mês, então não há número para mostrar.',
     )
   })
 

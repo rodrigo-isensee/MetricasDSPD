@@ -271,10 +271,13 @@ describe('demais números', () => {
       unidade: 'prioridade abaixo de 90%',
       status: 'dentro',
     })
+    expect(numeroS2(s2([[true, 'dentro']])).pequena).toBeUndefined()
     const vazio = numeroS2(s2([[false, 'sem-referencia']]))
     expect(vazio.valor).toBeNull()
     expect(vazio.status).toBeUndefined()
-    expect(vazio.insuficiente).toContain('Nenhuma prioridade tem chamados suficientes')
+    expect(vazio.insuficiente).toBe(
+      'Nenhuma prioridade teve chamado resolvido nas últimas 12 semanas, então não há número para mostrar.',
+    )
     const s1 = (ps: [string, boolean][]) =>
       ({
         ...base,
@@ -437,10 +440,83 @@ describe('séries mensais', () => {
         n: 0,
         motivo: 'sem prioridade avaliada',
         texto:
-          'Nenhuma prioridade com 20 chamados ou mais neste mês. Por isso não mostramos este número.',
+          'Nenhuma prioridade teve chamado resolvido neste mês, então não há número para mostrar.',
       },
     ])
     expect(serieVolume(t).map((p) => p.texto)).toEqual(['300 chamados', '1 chamado'])
+  })
+  it('SLA pela 11a: prioridade de amostra pequena entra em m e k, com o selo e a lista na frase (CA-1, CA-3, CA-8)', () => {
+    const grande = (meta: string) => ({
+      taxa: { status: 'ok', k: 20, n: 25, pct: 80 },
+      statusMeta: meta,
+    })
+    const pequena = (n: number, valor: string) => ({
+      taxa: { status: 'insuficiente', k: 1, n, minimo: 20, pct: 50 },
+      statusMeta: 'sem-referencia',
+      statusMetaAmostraPequena: { n, valor },
+    })
+    const vazia = {
+      taxa: { status: 'insuficiente', k: 0, n: 0, minimo: 20 },
+      statusMeta: 'sem-referencia',
+    }
+    const prioridades = [
+      { prioridade: 'P1', primeiroAtendimento: grande('fora'), restauracao: grande('dentro') },
+      {
+        prioridade: 'P3',
+        primeiroAtendimento: pequena(4, 'fora'),
+        restauracao: pequena(4, 'fora'),
+      },
+      {
+        prioridade: 'P4',
+        primeiroAtendimento: pequena(12, 'dentro'),
+        restauracao: pequena(12, 'dentro'),
+      },
+      { prioridade: 'P5', primeiroAtendimento: pequena(1, 'dentro'), restauracao: vazia },
+      { prioridade: 'P2', primeiroAtendimento: vazia, restauracao: vazia },
+    ]
+    const t = {
+      meses: [{ mes: '2026-09', fimDoMes: '2026-09-30', janela: J, prioridades, volume: 9 }],
+    } as never
+    const [ponto] = serieSla(t)
+    expect(ponto).toMatchObject({
+      valor: 2,
+      n: 4,
+      texto: '2 de 4 prioridades (amostra pequena em 3)',
+      amostraPequena: [
+        { prioridade: 'P3', n: 4 },
+        { prioridade: 'P4', n: 12 },
+        { prioridade: 'P5', n: 1 },
+      ],
+    })
+    expect(fraseDaSerieSla([ponto!])).toBe(
+      'Em setembro: 2 de 4 prioridades ficaram com menos de 90% dos chamados no prazo. Amostra pequena em 3 delas: P3 com 4 chamados, P4 com 12 chamados, P5 com 1 chamado. O número é calculado, mas com poucos chamados pode mudar muito de um mês para o outro.',
+    )
+    // o cartão S2 do Resumo conta igual à série (mesma função)
+    const card = numeroS2({ prioridades, base: { n: 60 } } as never)
+    expect(card.valor).toBe('2 de 4')
+    expect(card.pequena).toBe(
+      'Amostra pequena em 3 prioridades: P3 com 4 chamados, P4 com 12 chamados, P5 com 1 chamado. O número é calculado, mas com poucos chamados pode mudar muito de um mês para o outro.',
+    )
+    expect(JSON.stringify(serieSla(t))).not.toContain('20 chamados ou mais')
+  })
+  it('SLA pela 11a: uma prioridade só, de amostra pequena, diz "1 de 1 prioridade" no singular', () => {
+    const pequena = {
+      taxa: { status: 'insuficiente', k: 1, n: 3, minimo: 20, pct: 33 },
+      statusMeta: 'sem-referencia',
+      statusMetaAmostraPequena: { n: 3, valor: 'fora' },
+    }
+    const t = {
+      meses: [
+        {
+          mes: '2026-09',
+          fimDoMes: '2026-09-30',
+          janela: J,
+          prioridades: [{ prioridade: 'P2', primeiroAtendimento: pequena, restauracao: pequena }],
+          volume: 3,
+        },
+      ],
+    } as never
+    expect(serieSla(t)[0]!.texto).toBe('1 de 1 prioridade (amostra pequena em 1)')
   })
   it('SLA: mês de janela incompleta sai sem valor e sem base, antes de qualquer outro motivo (CA-1, CA-4)', () => {
     const t = {

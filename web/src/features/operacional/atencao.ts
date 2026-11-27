@@ -92,17 +92,62 @@ export const lacunasSemanal = (o12: Ou<ResultadoDe<'O12'>>): string[] =>
 type PrioridadesS2 = ResultadoDe<'S2'>['prioridades']
 type PrioridadesS1 = ResultadoDe<'S1'>['prioridades']
 
-/** Prioridades com aderência ao SLA fora da meta (primeiro atendimento ou restauração): a regra do "Pede atenção" do S2. */
-export const contarForaS2 = (prioridades: PrioridadesS2 | undefined): number =>
-  prioridades?.filter(
-    (p) => p.primeiroAtendimento.statusMeta === 'fora' || p.restauracao.statusMeta === 'fora',
-  ).length ?? 0
+type CelulaS2 = PrioridadesS2[number]['primeiroAtendimento']
 
-/** Prioridades com aderência publicada (20 chamados ou mais na janela): o `m` de "k de m avaliadas". */
+/**
+ * Veredito de uma célula do S2 (decisão 11a): `statusMeta` quando é dentro/fora; senão o veredito de amostra pequena
+ * que o servidor manda (n de 1 a 19); senão nenhum. O front só lê, nunca calcula.
+ */
+const vereditoCelulaS2 = (c: CelulaS2): { valor: 'dentro' | 'fora'; n: number | null } | null => {
+  if (c.statusMeta === 'dentro' || c.statusMeta === 'fora') return { valor: c.statusMeta, n: null }
+  const ap = c.statusMetaAmostraPequena
+  return ap ? { valor: ap.valor, n: ap.n } : null
+}
+
+export interface PrioridadeS2Avaliada {
+  prioridade: string
+  fora: boolean
+  /** Chamados da prioridade quando algum veredito usado veio de amostra pequena (o selo); senão `null`. */
+  nAmostraPequena: number | null
+}
+
+/**
+ * Prioridades com veredito em pelo menos uma das duas células, grande ou pequena (11a): a base única do `k de m` do
+ * cartão, do "Pede atenção" e da série mensal, para os três nunca divergirem no mesmo mês.
+ */
+export function avaliarS2(prioridades: PrioridadesS2 | undefined): PrioridadeS2Avaliada[] {
+  return (prioridades ?? []).flatMap((p) => {
+    const vs = [p.primeiroAtendimento, p.restauracao].map(vereditoCelulaS2)
+    const usados = vs.flatMap((v) => (v ? [v] : []))
+    if (usados.length === 0) return []
+    const pequena = usados.find((v) => v.n !== null)
+    return [
+      {
+        prioridade: p.prioridade,
+        fora: usados.some((v) => v.valor === 'fora'),
+        nAmostraPequena: pequena?.n ?? null,
+      },
+    ]
+  })
+}
+
+/** Prioridades com aderência ao SLA fora da meta (primeiro atendimento ou restauração, inclusive amostra pequena). */
+export const contarForaS2 = (prioridades: PrioridadesS2 | undefined): number =>
+  avaliarS2(prioridades).filter((p) => p.fora).length
+
+/** Prioridades com veredito (11a: a partir de 1 chamado; as de menos de 20 levam o aviso): o `m` de "k de m". */
 export const contarAvaliadasS2 = (prioridades: PrioridadesS2 | undefined): number =>
-  prioridades?.filter(
-    (p) => p.primeiroAtendimento.taxa.status === 'ok' || p.restauracao.taxa.status === 'ok',
-  ).length ?? 0
+  avaliarS2(prioridades).length
+
+/** Prioridades avaliadas em que algum veredito veio de amostra pequena (o `p`), em ordem P1 a P5. */
+export const prioridadesPequenasS2 = (
+  prioridades: PrioridadesS2 | undefined,
+): { prioridade: string; n: number }[] =>
+  avaliarS2(prioridades)
+    .flatMap((p) =>
+      p.nAmostraPequena === null ? [] : [{ prioridade: p.prioridade, n: p.nAmostraPequena }],
+    )
+    .sort((a, b) => a.prioridade.localeCompare(b.prioridade))
 
 /** Prioridades com mediana de restauração acima do alvo: a regra do "Pede atenção" do S1. */
 export const contarForaS1 = (prioridades: PrioridadesS1 | undefined): number =>
@@ -121,10 +166,14 @@ export function itensSustentacao(
 ): ItemAtencao[] {
   const itens: ItemAtencao[] = []
   const fora2 = contarForaS2(s2?.prioridades)
+  // 11a: prioridade de amostra pequena entra, com o aviso no item (nunca só cor).
+  const pequenas2 = avaliarS2(s2?.prioridades).filter(
+    (p) => p.fora && p.nAmostraPequena !== null,
+  ).length
   if (fora2)
     itens.push({
       id: 's2',
-      texto: `Em ${fora2} ${prioridades(fora2)}, menos de 90% dos chamados cumprem o prazo`,
+      texto: `Em ${fora2} ${prioridades(fora2)}, menos de 90% dos chamados cumprem o prazo${pequenas2 ? ` (amostra pequena em ${fmtInteiro(pequenas2)})` : ''}`,
       para: '#s2',
     })
   const fora1 = contarForaS1(s1?.prioridades)

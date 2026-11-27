@@ -8,7 +8,13 @@ import {
 import { TEXTO_RESUMO } from '@/content/termos'
 import { ROTULO_VISAO } from '@/features/navegacao/visao'
 import { fmtData, fmtInteiro, fmtNumero, fmtPct, plural, textoJanela } from '@/lib/formatar'
-import { contarAvaliadasS1, contarAvaliadasS2, contarForaS1, contarForaS2 } from '../atencao'
+import {
+  contarAvaliadasS1,
+  contarAvaliadasS2,
+  contarForaS1,
+  contarForaS2,
+  prioridadesPequenasS2,
+} from '../atencao'
 
 /** Meta de aderência em texto ("90%"), derivada de `META_RAZAO_MIN` para o literal não divergir do contrato. */
 const META_SLA_TEXTO = `${Math.round(META_RAZAO_MIN * 100)}%`
@@ -259,12 +265,27 @@ export function numeroVencidosInternos(o12: ResultadoDe<'O12'>): NumeroModelo {
 
 const NENHUMA = `Nenhuma prioridade tem chamados suficientes (mínimo de ${MINIMO_AMOSTRA} nas últimas ${J}) para uma conta confiável. Por isso não mostramos este número.`
 
+/** S2 pela 11a: entram todas as prioridades com chamado resolvido; as de menos de 20 levam o aviso de amostra pequena. */
+const NENHUMA_S2 = `Nenhuma prioridade teve chamado resolvido nas últimas ${J}, então não há número para mostrar.`
+
+const baseChamadosS2 = (n: number) =>
+  `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Entram todas as prioridades; as de menos de ${MINIMO_AMOSTRA} chamados aparecem com o aviso de amostra pequena.`
+
 const baseChamados = (n: number) =>
   `${calculado(`${fmtInteiro(n)} ${plural(n, 'chamado já resolvido', 'chamados já resolvidos')}`)} nas últimas ${J}. Só entram prioridades com ${MINIMO_AMOSTRA} chamados ou mais.`
+
+const listaPequenasS2 = (pequenas: { prioridade: string; n: number }[]): string =>
+  pequenas
+    .map((p) => `${p.prioridade} com ${fmtInteiro(p.n)} ${plural(p.n, 'chamado', 'chamados')}`)
+    .join(', ')
+
+const avisoPequenasS2 = (pequenas: { prioridade: string; n: number }[]): string =>
+  `Amostra pequena em ${fmtInteiro(pequenas.length)} ${plural(pequenas.length, 'prioridade', 'prioridades')}: ${listaPequenasS2(pequenas)}. O número é calculado, mas com poucos chamados pode mudar muito de um mês para o outro.`
 
 export function numeroS2(s2: ResultadoDe<'S2'>): NumeroModelo {
   const k = contarForaS2(s2.prioridades)
   const m = contarAvaliadasS2(s2.prioridades)
+  const pequenas = prioridadesPequenasS2(s2.prioridades)
   return {
     id: 's2',
     codigo: 'S2',
@@ -281,10 +302,11 @@ export function numeroS2(s2: ResultadoDe<'S2'>): NumeroModelo {
               : `Atenção: ${m === 1 ? 'na única prioridade avaliada' : `em ${fmtInteiro(k)} de ${fmtInteiro(m)} prioridades`}, menos de ${META_SLA_TEXTO} dos chamados foram atendidos ou resolvidos no prazo.`,
         }
       : {}),
-    base: baseChamados(s2.base.n),
+    base: baseChamadosS2(s2.base.n),
     meta: `Esperado: em cada prioridade, pelo menos ${Math.round(META_RAZAO_MIN * 100)} de cada 100 chamados dentro do prazo.`,
+    ...(m > 0 && pequenas.length ? { pequena: avisoPequenasS2(pequenas) } : {}),
     ...(m > 0 ? { status: k > 0 ? ('fora' as const) : ('dentro' as const) } : {}),
-    ...(m > 0 ? {} : { insuficiente: NENHUMA }),
+    ...(m > 0 ? {} : { insuficiente: NENHUMA_S2 }),
     link: LINK_NUMERO.s2,
     visao: 'sustentacao',
   }
@@ -359,6 +381,8 @@ export interface PontoMensal {
   janelaIncompleta?: string
   /** Primeiro dia do histórico carregado (AAAA-MM-DD) quando o mês começa antes dele: a contagem não é publicada. */
   contagemParcial?: string
+  /** Prioridades do S2 com amostra pequena no mês (11a), em ordem P1 a P5, com o n de chamados de cada uma. */
+  amostraPequena?: { prioridade: string; n: number }[]
   /** Rótulo curto do eixo para o ponto sem valor quando o motivo não é janela incompleta nem poucos itens. */
   motivo?: string
 }
@@ -446,19 +470,22 @@ export function serieSla(t: ResultadoDe<'TENDENCIA_SUST'>): PontoMensal[] {
     if (m.janelaIncompleta) return janelaIncompleta(m.mes, m.janelaIncompleta.historicoDesde)
     const k = contarForaS2(m.prioridades)
     const av = contarAvaliadasS2(m.prioridades)
+    const pequenas = prioridadesPequenasS2(m.prioridades)
     if (av === 0)
       return {
         mes: m.mes,
         valor: null,
         n: 0,
         motivo: 'sem prioridade avaliada',
-        texto: `Nenhuma prioridade com ${MINIMO_AMOSTRA} chamados ou mais neste mês. Por isso não mostramos este número.`,
+        texto:
+          'Nenhuma prioridade teve chamado resolvido neste mês, então não há número para mostrar.',
       }
     return {
       mes: m.mes,
       valor: k,
       n: av,
-      texto: `${fmtInteiro(k)} de ${fmtInteiro(av)} prioridades`,
+      texto: `${fmtInteiro(k)} de ${fmtInteiro(av)} ${plural(av, 'prioridade', 'prioridades')}${pequenas.length ? ` (amostra pequena em ${fmtInteiro(pequenas.length)})` : ''}`,
+      ...(pequenas.length ? { amostraPequena: pequenas } : {}),
     }
   })
 }
@@ -484,7 +511,13 @@ export function fraseDaSerieSla(pontos: readonly PontoMensal[]): string {
     return `Em ${mes}, ${ultimo.texto.charAt(0).toLowerCase()}${ultimo.texto.slice(1)}`
   if (ultimo.valor === null) return `Em ${mes}: ${ultimo.texto}`
   if (!ultimo.n) return `Em ${mes}: nenhuma prioridade avaliada.`
-  return `Em ${mes}: ${fmtInteiro(ultimo.valor)} de ${fmtInteiro(ultimo.n)} prioridades ${ultimo.valor === 1 ? 'ficou' : 'ficaram'} com menos de ${META_SLA_TEXTO} dos chamados no prazo.`
+  const base = `Em ${mes}: ${fmtInteiro(ultimo.valor)} de ${fmtInteiro(ultimo.n)} ${plural(ultimo.n, 'prioridade', 'prioridades')} ${ultimo.valor === 1 ? 'ficou' : 'ficaram'} com menos de ${META_SLA_TEXTO} dos chamados no prazo.`
+  const pequenas = ultimo.amostraPequena
+  if (!pequenas?.length) return base
+  const lista = pequenas
+    .map((p) => `${p.prioridade} com ${fmtInteiro(p.n)} ${plural(p.n, 'chamado', 'chamados')}`)
+    .join(', ')
+  return `${base} Amostra pequena em ${fmtInteiro(pequenas.length)} delas: ${lista}. O número é calculado, mas com poucos chamados pode mudar muito de um mês para o outro.`
 }
 
 /** Frase de leitura, sem adjetivos: "Em setembro: 14 dias úteis, 2 a menos que em agosto." */
