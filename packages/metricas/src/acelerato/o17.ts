@@ -8,6 +8,7 @@ import {
   periodoDe,
   selecionarAC,
   semSistemaAC,
+  sistemaAgrupadoAC,
 } from './comum'
 import type { ExtensaoAC } from './extensao'
 import type { ContextoAC } from './indice'
@@ -31,9 +32,11 @@ export function calcularO17(
   // K-460/K-563: incidente sem sistema (vazio ou só espaços) não vira linha por sistema; segue na base e na causa raiz
   // e é contado à parte em `semSistema` (só contagem, ausente quando zero), para a soma por sistema fechar com a base.
   const comSistema = defeitos.filter((x) => !semSistemaAC(x.c.categoria_sistema))
-  const sistemas = [...new Set(comSistema.map((x) => x.c.categoria_sistema))].map((sistema) => ({
+  const sistemas = [
+    ...new Set(comSistema.map((x) => sistemaAgrupadoAC(x.c.categoria_sistema))),
+  ].map((sistema) => ({
     sistema,
-    n: comSistema.filter((x) => x.c.categoria_sistema === sistema).length,
+    n: comSistema.filter((x) => sistemaAgrupadoAC(x.c.categoria_sistema) === sistema).length,
   }))
   const semSistema = defeitos.length - comSistema.length
   return {

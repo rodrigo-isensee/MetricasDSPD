@@ -736,6 +736,19 @@ export const VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (K-712, P-S3-2 = 2a, decisão do dono de 2026-11-26): no Acelerato, o sistema marcado "(inativo)" e a versão ativa do
+ * mesmo nome passam a somar numa linha só, pelo nome sem o "(inativo)"; muda o S12 (volume e reincidência por sistema) e o O17 (por sistema),
+ * e com isso o destaque e o top 10 por sistema.
+ */
+export const VERSAO_CRITERIO_SISTEMA_INATIVO_JUNTO: VersaoCriterio = {
+  id: 'criterio-2026-11-26-sistema-inativo-junto',
+  data: '2026-11-26',
+  descricao:
+    'O sistema marcado "(inativo)" e a versão ativa do mesmo nome passaram a somar numa linha só, pelo nome sem o "(inativo)"; antes eram duas barras; nomes que só diferem por espaço nas pontas também passam a somar juntos; o sistema com mais chamados e o top 10 por sistema podem mudar',
+  afeta: ['S12', 'O17'],
+}
+
+/**
  * K-731 (pedido 113, decisão do dono P-K668-FL3 = 1a, 2026-11-26): a mesma regra do Apontamento (K-668) vale nos painéis do fluxo. A data é a da implantação (a
  * reprojeção é que muda os números), nunca a da decisão. Na data da mudança todos os projetos já eram do tipo Projeto (Q-3b: 52 da amostra do E1; Q-3c: 461 cards),
  * então nenhum número mudou; a regra vale daqui para a frente.
@@ -814,6 +827,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
+  VERSAO_CRITERIO_SISTEMA_INATIVO_JUNTO,
   VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,
 ]

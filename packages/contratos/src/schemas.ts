@@ -829,6 +829,18 @@ export const resultadoS4 = z.object({
           tempoEtapa: estatisticaSchema(percentisSchema).nullable(),
         }),
       ),
+      /**
+       * K-706 (pedido 118, P-S3-1 = 1a): chamados fechados da prioridade cuja etapa de atendimento não vira nível
+       * (N1, N2, N3 ou Fornecedor); N1 + N2 + N3 + Fornecedor + `semNivel.n` = `n`. Acréscimo compatível: os níveis
+       * publicados não mudam. Mesmo mínimo de 20 do percentual dos níveis.
+       */
+      semNivel: z
+        .object({
+          n: z.number(),
+          pct: z.number().nullable(),
+          pctAmostraPequena: amostraPequenaSchema(z.number()).optional(),
+        })
+        .optional(),
     }),
   ),
 })
