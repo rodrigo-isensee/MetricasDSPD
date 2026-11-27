@@ -416,6 +416,8 @@
 - E6.341 (node-backend): comandos de leitura para o dono rodar no pod (K-599, K-529, K-427, T0 do O26).
 - E6.342 (node-backend): retoma K-789 e K668-B2 (commits feitos, push caiu no reinício).
 - E6.343 (agile-coach): termina o plano das 24h com o estado atual.
+- E6.344 (software-architect): K-623b, fechar a lista de etapas e o mapa coluna para etapa com o resultado do L0.
+- E6.345 (tech-lead): revalidação rápida do K-789 (junção de capacidade.ts com o K-666) e do K668-B2 (A4 corrigido).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1255,3 +1257,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:34: brief selado docs/briefs/118-varredura-de-sentido-node-backend-75.md 6730250d098301286a947900b75f71353eb93eb2b27d531a2c432ca00b880fd4
 - 2026-11-27 12:34: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-17.md 6887763a5ee221e581cd57d13baa08d7297045a43b8a9802c98b6c6f3263318c
 - 2026-11-27 12:34: Sessão reiniciada às ~12:30; caíram o plano das 24h (pela metade), o push do K-789 e o do K668-B2 (commits locais feitos). Retomadas: E6.342 (pushes) e E6.343 (plano). O26: sem pergunta aberta (P1 a P3 respondidas em 22/11); falta a consulta T0 no pod. E6.341 escreve os comandos do pod (K-599, K-529, K-427, T0).
+- 2026-11-27 12:35: brief selado docs/briefs/118-varredura-de-sentido-software-architect-9.md 508582eb7ad907df1ab49a6bfb4bc9b8cfc46f4e10cbb5e0ec216e2af5d5fc0e
+- 2026-11-27 12:36: Dono rodou no pod (12:45 a 12:50): L0 do K-623b (resultado em pedidos-assistente/k623b-l0-resultado.md; E6.344 fecha a lista de etapas e o mapa), K-731 Q-3b 52 e Q-3c 461 (nenhum sai), K-618 criterios-ac gravou as duas marcas. Comandos do pod-extra entregues (K-599, K-529 adaptado a MySQL, K-427, O26 T0); o coletor do Acelerato lê MySQL (ADR 0023), não API HTTP, divergente do CLAUDE.md.
+- 2026-11-27 12:38: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-118.md ea6e2592749250362667fee4e30172bb342c43cfb773a664e7d61aecd4f44844
+- 2026-11-27 12:38: E6.342: K-789 (d6ece0105, junção manual de capacidade.ts com o K-666 e de criterios.ts com o K-713) e K668-B2 (01e04ec1e, A4 corrigido) enviados; revalidação curta E6.345 antes do portão.
