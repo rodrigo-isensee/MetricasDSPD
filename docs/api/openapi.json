@@ -36633,10 +36633,10 @@
                                     "natureza": {
                                       "type": "string",
                                       "enum": [
-                                        "Sustentação",
-                                        "Evolução",
-                                        "Projetos",
-                                        "Dívida técnica"
+                                        "Produto",
+                                        "Habilitador",
+                                        "Correção em produção",
+                                        "Saúde técnica e de processo"
                                       ]
                                     },
                                     "taxa": {

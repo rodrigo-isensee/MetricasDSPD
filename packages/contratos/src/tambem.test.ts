@@ -127,7 +127,7 @@ const EXEMPLOS: Record<CodigoTambemFase1, unknown> = {
         sistema: 'ERP',
         entregas: 25,
         participacao: taxaOk,
-        porNatureza: [{ natureza: 'Evolução', taxa: taxaPouca }],
+        porNatureza: [{ natureza: 'Produto', taxa: taxaPouca }],
       },
     ],
   },

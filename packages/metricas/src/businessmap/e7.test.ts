@@ -3,7 +3,11 @@ import type { FiltrosFluxo, TipoCard } from '@metricas-dspd/contratos'
 import { SCHEMAS_RESULTADO } from '@metricas-dspd/contratos/validacao'
 import { gerarBaseMock } from '@metricas-dspd/mock'
 import { CALENDARIO_PADRAO } from '../core/calendario'
-import { VERSAO_CRITERIO_E7_SEM_REAIS, VERSOES_DA_BIBLIOTECA } from '../core/criterios'
+import {
+  VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3,
+  VERSAO_CRITERIO_E7_SEM_REAIS,
+  VERSOES_DA_BIBLIOTECA,
+} from '../core/criterios'
 import { calcularE7 } from './index'
 import { criarContextoBM } from './indice'
 import { HOJE_TESTE, trilhaSimples, umaBase, type EspecCard } from './testing'
@@ -124,25 +128,44 @@ describe('E7: entregas por sistema, sem R$ (D2 = A, D-2, CA-23)', () => {
     expect(r.sistemas.map((s) => s.sistema)).toEqual(['Alfa', 'Beta'])
   })
 
-  it('as quatro naturezas sempre presentes, pela regra do T3 (CA-23): tipo e projeto acima', () => {
+  it('as quatro fatias do T3 sempre presentes, na ordem de FATIAS_T3, uma por natureza de tipo (K-603)', () => {
     const tipo = (t: TipoCard) => ({ tipo: t })
     const cards = [
       ...varios(6, 'Protheus', () => tipo('Incidente')),
       ...varios(4, 'Protheus', () => tipo('Dívida técnica')),
       ...varios(10, 'Protheus', () => tipo('Melhoria')),
+      ...varios(3, 'Protheus', () => tipo('Habilitador')),
+      ...varios(2, 'Protheus', () => tipo('Defeito em produção')),
+      ...varios(1, 'Protheus', () => tipo('Trabalho de produto')),
+    ]
+    const r = calcularE7(ctxDe(cards), F)
+    const s = r.sistemas.find((x) => x.sistema === 'Protheus')
+    expect(s?.entregas).toBe(26)
+    expect(s?.porNatureza.map((n) => [n.natureza, n.taxa.k])).toEqual([
+      ['Produto', 1],
+      ['Habilitador', 3],
+      ['Correção em produção', 8],
+      ['Saúde técnica e de processo', 14],
+    ])
+    expect(s?.porNatureza[2]?.taxa).toEqual({ status: 'ok', k: 8, n: 26, pct: (8 / 26) * 100 })
+    expect(SCHEMAS_RESULTADO.E7.safeParse(r).success).toBe(true)
+  })
+
+  it('item com projeto acima conta na fatia do seu tipo, sem fatia Projetos (K-603)', () => {
+    const cards = [
+      ...varios(20, 'Protheus', () => ({ tipo: 'Trabalho de produto' as const })),
       entregue('proj', { gran: 'projeto', sistema: 'Protheus' }),
-      ...varios(5, 'Protheus', () => ({ pai: 'proj' })),
+      ...varios(5, 'Protheus', () => ({ tipo: 'Incidente' as const, pai: 'proj' })),
     ]
     const r = calcularE7(ctxDe(cards), F)
     const s = r.sistemas.find((x) => x.sistema === 'Protheus')
     expect(s?.entregas).toBe(25)
     expect(s?.porNatureza.map((n) => [n.natureza, n.taxa.k])).toEqual([
-      ['Sustentação', 6],
-      ['Evolução', 10],
-      ['Projetos', 5],
-      ['Dívida técnica', 4],
+      ['Produto', 20],
+      ['Habilitador', 0],
+      ['Correção em produção', 5],
+      ['Saúde técnica e de processo', 0],
     ])
-    expect(s?.porNatureza[0]?.taxa).toEqual({ status: 'ok', k: 6, n: 25, pct: 24 })
   })
 
   it('só demanda entregue no período: fora subtarefa, bug interno, frente, projeto, não entregue e entrega antiga', () => {
@@ -234,5 +257,16 @@ describe('T2.6: critério "E7 sem reais" na biblioteca real (D2 = A)', () => {
     const ids = (l: { id: string }[]) => l.map((c) => c.id)
     expect(ids(r.criterios.serie)).toContain(VERSAO_CRITERIO_E7_SEM_REAIS.id)
     expect(ids(r.criterios.janela)).toContain(VERSAO_CRITERIO_E7_SEM_REAIS.id)
+  })
+})
+
+describe('T2.6: critério "E7 pelas fatias do T3" (K-603 = b)', () => {
+  it('a versão de 2026-11-27 afeta só o E7 e está na biblioteca', () => {
+    expect(VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3).toMatchObject({
+      id: 'criterio-2026-11-27-e7-natureza-pelas-fatias-t3',
+      data: '2026-11-27',
+      afeta: ['E7'],
+    })
+    expect(VERSOES_DA_BIBLIOTECA).toContain(VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3)
   })
 })

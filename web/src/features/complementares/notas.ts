@@ -352,7 +352,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'Quanto das entregas do período vai para cada sistema do parque, por natureza do trabalho.',
     comoSeCalcula:
-      'Contagem de demandas entregues por sistema ÷ total de entregas do período, sem subtarefa, dividida nas quatro naturezas do T3 (Sustentação, Evolução, Projetos, Dívida técnica). Percentual só com 20 entregas ou mais no sistema; abaixo, "k de n". Sistemas de menos volume ficam no fim.',
+      'Contagem de demandas entregues por sistema ÷ total de entregas do período, sem subtarefa, dividida nas quatro fatias do T3 (Produto, Habilitador, Correção em produção, Saúde técnica e de processo). Percentual só com 20 entregas ou mais no sistema; abaixo, "k de n". Sistemas de menos volume ficam no fim.',
     comoLer:
       'Mostra onde as entregas se concentram, em ordem de volume. Leia junto com a alocação da capacidade (T3) e a capacidade por objetivo (E2).',
     meta: 'Sem meta numérica.',

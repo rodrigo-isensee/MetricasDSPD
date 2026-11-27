@@ -251,14 +251,10 @@ export type CausaRaizBugRotulo = (typeof CAUSAS_RAIZ_BUG)[number]['rotulo']
 /** Código da causa "Não é bug" (conta na distribuição, D1 do dono de 16/11). */
 export const CAUSA_RAIZ_BUG_NAO_E_BUG: CausaRaizBugCodigo = 'nao_e_bug'
 
-/** Naturezas de entrega do T3, reaproveitadas pelo E7 (`naturezaDe`, CA-23): lista única. */
-export const NATUREZAS_ENTREGA = ['Sustentação', 'Evolução', 'Projetos', 'Dívida técnica'] as const
-export type NaturezaEntrega = (typeof NATUREZAS_ENTREGA)[number]
-
 /**
  * Pedido 105 (E7.496, T3 = A do dono, 2026-11-17): as quatro fatias do T3, pelo tipo do card (opção 1 da proposta). Produto = os tipos sem categoria especial
  * (Item de trabalho, História... com o nome real, desde o pedido 113); Habilitador = Enabler; Correção em produção = Defeito em produção; Saúde técnica e de processo =
- * Dívida técnica + Melhoria. Bug interno fica fora (retrabalho dentro de uma entrega). Lista própria do T3: o E7 segue em `NATUREZAS_ENTREGA`.
+ * Dívida técnica + Melhoria. Bug interno fica fora (retrabalho dentro de uma entrega). Lista única do T3, do E4 (derivação) e do E7 (K-603 = b, 2026-11-27).
  */
 export const FATIAS_T3 = [
   'Produto',
