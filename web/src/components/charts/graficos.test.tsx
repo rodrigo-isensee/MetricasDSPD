@@ -466,3 +466,69 @@ describe('K-630/K-636: tipos com nome real nos gráficos', () => {
     expect(b).toEqual(a)
   })
 })
+
+describe('K-819: casos de limite das cores por tipo (QA do W3-12)', () => {
+  const CORES_VALIDAS = [1, 2, 3, 4, 5, 6, 8, 9, 10]
+  const nomes = (n: number) => Array.from({ length: n }, (_, i) => `Tipo real ${i + 1}`)
+  // Pior caso: n nomes que caem todos na mesma cor de hash.
+  const mesmaCor = (n: number) => {
+    const alvo = marcaDoTipo('Tipo real 1').cor
+    const grupo = nomes(300).filter((x) => marcaDoTipo(x).cor === alvo)
+    expect(grupo.length).toBeGreaterThanOrEqual(n)
+    return grupo.slice(0, n)
+  }
+
+  it('9 tipos reais esgotam as 9 cores, sem repetir nenhuma', () => {
+    const marcas = marcasDosTipos(mesmaCor(9))
+    expect(marcas).toHaveLength(9)
+    expect(marcas.map((m) => m.cor).sort((a, b) => a - b)).toEqual(CORES_VALIDAS)
+    expect(marcas.every((m) => m.padrao === 'liso')).toBe(true)
+  })
+
+  it('12 tipos reais: todos aparecem, a cor repete só depois de esgotar as 9 e é sempre válida', () => {
+    const marcas = marcasDosTipos(mesmaCor(12))
+    expect(marcas).toHaveLength(12)
+    expect(new Set(marcas.map((m) => m.tipo)).size).toBe(12)
+    expect(new Set(marcas.map((m) => m.cor))).toEqual(new Set(CORES_VALIDAS))
+    expect(marcas.every((m) => CORES_VALIDAS.includes(m.cor))).toBe(true)
+  })
+
+  it('caixa e espaços nas pontas: mesmo hash, mas na mesma legenda saem cores diferentes', () => {
+    expect(marcaDoTipo('tarefa').cor).toBe(marcaDoTipo('Tarefa').cor)
+    expect(marcaDoTipo('  Tarefa ').cor).toBe(marcaDoTipo('Tarefa').cor)
+    const marcas = marcasDosTipos(['Tarefa', 'tarefa', '  Tarefa '])
+    expect(marcas).toHaveLength(3)
+    expect(new Set(marcas.map((m) => m.cor)).size).toBe(3)
+  })
+
+  it('nome vazio ou só espaços tem cor válida e sólida; lista vazia não gera marca', () => {
+    expect(marcasDosTipos([])).toEqual([])
+    for (const n of ['', '   ']) {
+      const m = marcaDoTipo(n)
+      expect(CORES_VALIDAS).toContain(m.cor)
+      expect(m.padrao).toBe('liso')
+    }
+    const marcas = marcasDosTipos(['', '   '])
+    expect(marcas).toHaveLength(2)
+    expect(new Set(marcas.map((m) => m.cor)).size).toBe(2)
+  })
+
+  it('colisão tripla: três nomes com a mesma cor de hash ganham três cores diferentes', () => {
+    const porCor = new Map<number, string[]>()
+    for (const n of nomes(200)) {
+      const cor = marcaDoTipo(n).cor
+      porCor.set(cor, [...(porCor.get(cor) ?? []), n])
+    }
+    const triplo = [...porCor.values()].find((l) => l.length >= 3)
+    expect(triplo).toBeDefined()
+    const tres = (triplo as string[]).slice(0, 3)
+    expect(new Set(tres.map((n) => marcaDoTipo(n).cor)).size).toBe(1)
+    const marcas = marcasDosTipos(tres)
+    expect(new Set(marcas.map((m) => m.cor)).size).toBe(3)
+  })
+
+  it('entrada duplicada não gera marca repetida', () => {
+    const marcas = marcasDosTipos(['Tarefa', 'Tarefa', 'Incidente', 'Incidente'])
+    expect(marcas.map((m) => m.tipo)).toEqual(['Incidente', 'Tarefa'])
+  })
+})
