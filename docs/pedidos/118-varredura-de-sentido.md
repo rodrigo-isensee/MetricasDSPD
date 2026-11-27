@@ -354,6 +354,12 @@
 - E6.279 (tech-lead): review do pacote D1 (K-634 texto e K-610).
 - E6.280 (tech-lead): revalidação do review do K-561.
 - E6.281 (qa-engineer): revalidação do QA do K-561.
+- E6.282 (react-frontend): K-793, o Apontamento no modo mock.
+- E6.283 (qa-engineer): volta do K-561 (o Apontamento medido com dados).
+- E6.284 (devops-engineer): volta do K-634 no pacote D1 (texto do O1 fiel ao código da develop).
+- E6.285 (tech-lead): revalidação do review do K-561 (A4).
+- E6.286 (qa-engineer): revalidação do QA do K-561 (A4).
+- E6.287 (tech-lead): revalidação do review do D1 (K-634).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1053,3 +1059,11 @@ ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: me
 - 2026-11-27 09:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-93.md 8bf3fa5ef2852213eef7d294174d2d963ed3b07276899d5b18f843395b4ae95d
 - 2026-11-27 09:08: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-94.md 8c856ef7381134c1dc11c91e05beb367d32d192a350a10b116ca5c347f3d37e8
 - 2026-11-27 09:09: 09:15: backlog de cartões independentes esgotado (E6.274 D1 com 2; E6.275 Q1 com 2). Aviso de risco ao dono pelo assistente: estimativa perto de 70 até 12h, não 99; o limite é a fila de integração. Q1 em E6.278; D1 review E6.279; K-561 revalidações E6.280 e E6.281.
+- 2026-11-27 09:16: E6.281 revalidação do QA do K-561 aprovada (f0fffd81); A1 recomendado: o Apontamento no modo mock fica em erro, vira K-793. Aguarda a revalidação do review E6.280.
+- 2026-11-27 09:17: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-64.md ef779529020c05a4732b9e0e4a64701bcf369cb1c97d8886adf454d275101cd5
+- 2026-11-27 09:19: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-95.md 9063b655b6c14c21cf3257bc4835dea6eaa76d1827d929733868ae44ad068a53
+- 2026-11-27 09:20: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-8.md cc3ec7d635154582de68e6403c1d2c7ee21c8123910400c446fbda38f11ea0c8
+- 2026-11-27 09:21: E6.280 revalidação do review do K-561 reprovada (A4: o caso do Apontamento mede a tela de erro); volta E6.283 com page.route da fixture. E6.282 K-793 parado: o mock não tem apontamento e a guarda do pedido 060 proíbe; fica coberto pela interceptação no e2e, sem pergunta ao dono. E6.279 review do D1: K-610 certo; K-634 com 4 bloqueantes, volta E6.284. Perguntas pendentes reenviadas ao assistente em texto simples (perguntas-dono-0925). Ordens do dono 09:10 (portão rápido) e 09:20 (no máximo 2 com teste pesado) passam a constar nos briefs.
+- 2026-11-27 09:28: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-94.md 3bdb9708057075cf77932dfcd6b3829ce4416970604d102880ee32f2081cb025
+- 2026-11-27 09:28: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-96.md 20b82d6a2b1a2e7a34bd08594c7c46c2a3112c568e5449cd0c059dc960d54f10
+- 2026-11-27 09:34: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-95.md d242896095205e11b1c9a1f49f7b0b4b52a97cc3e30813c4144aa6d5dd40c432

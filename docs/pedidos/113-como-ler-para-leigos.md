@@ -754,6 +754,8 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.469 (node-backend): K-567 L3b junta a develop com o L2.
 - E18.470 (node-backend): regularidade B2 junta a develop (K-789).
 - E18.471 (node-backend): tipos com o nome real juntam a develop (K-791).
+- E18.472 (react-frontend): K-620, Ver os cards no front.
+- E18.473 (software-architect): K-623b, desenho final com as decisões do dono.
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -925,6 +927,10 @@ DECISÃO DO DONO (2026-11-26 22:01): K-623b, dono 26/11 22:01 via assistente: a 
 DECISÃO DO DONO (2026-11-26 22:01): K-626, dono 26/11 22:01 via assistente: O21 mantém as voltas com colunas sem etapa definida numa linha própria no fim, com frase; só apresentação. → "1a. As voltas com colunas sem etapa definida continuam no O21, juntas numa linha Coluna sem etapa definida no fim, com frase explicando. A regra de calculo nao muda." · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 22:02): K-598 pergunta 27, dono 26/11 22:02 via assistente: o aviso de chamados fora do recorte conta só SSSC-I; código já na homolog (L1 !198, L2 25/11 21:41). → "1a. O aviso conta so as categorias de incidente da Sustentacao (SSSC-I), o mesmo criterio do resto do painel; ja esta assim na homolog. O K-598 pode sair do quadro." · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 22:05): K-603 R1, dono 26/11 22:05 via assistente: nomes das naturezas do T3 valem em todos os painéis; só texto e legenda. → "1a. Valem os nomes do T3 (Produto, Habilitador, Correcao em producao, Saude tecnica) em todo lugar; textos e legendas do E7 e do E2 passam a usa-los. Historico nao muda." · atributos: confere=seguro; forge=0.47.18
+DECISÃO DO DONO (2026-11-27 09:32): 27/11 09:25, pelo assistente → "K-620: 1a (lista abre dentro do proprio cartao); lista aparece mesmo com menos de 20 cards: SIM; mais de 200 = Carregar mais 200 e ordenar so depois de carregar tudo: SIM; no backlog envelhecido o botao fica so na visao do time: CONFIRMA" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 09:32): K-623b 2.1, 27/11 09:27, pelo assistente: Construção Pronta é fila depois da construção; Testes Unifique em Teste da equipe da Unifique → "Contrucao pronta e a fila apos ser contruido entao e fila. o segundo pode ser como voce falou" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 09:32): 27/11 09:28, pelo assistente: bug aberto depois da entrega continua como Produção e mostra também a etapa onde o card estava → "K-623b 2.2 = recomendacao" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 09:32): K-623b 2.3, 27/11 09:29, pelo assistente: Aguardando Review, Pronto CR e Aguardando teste viram etapas próprias de espera → "separadas de espera" · atributos: confere=rapido; forge=0.47.19
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -2643,3 +2649,5 @@ DECISÃO DO DONO (2026-11-26 22:05): K-603 R1, dono 26/11 22:05 via assistente: 
 - 2026-11-27 08:26: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-191.md bd52efe081ecf17be6b05ddc41939f70fa3cfa6fba41905f89d1524d06eaa75f
 - 2026-11-27 08:48: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-192.md 1228552fe403eb5b6b76e405d728f48d090a7bf46bc6f44272e3b73753be1906
 - 2026-11-27 08:48: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-193.md 5cbec363f5cd8dd5a5adce70b5b5f5c45d80d1c937691b6d382b5df2359a9e30
+- 2026-11-27 09:32: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-124.md 388fda50b28ae9a857801e4fc51d307882c013ebaa0a9746d259153909e3f1dd
+- 2026-11-27 09:34: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-37.md 62c1e0e150b0c7746dab0d1613a94524ff2f1d61741dc24eaf553f539e526f86
