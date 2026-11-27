@@ -34,6 +34,9 @@ novo_repo() { # nome; repo com o hook e os scripts reais, origin/develop no comm
   cd "$TMP/$1" || exit 1
   git init -q -b develop .
   echo a >server/src/s.ts
+  # Como o repositório real: node_modules/ ignorado. O selo do cache (K-745) grava node_modules/.cache/eslint-selo; sem o
+  # ignore, o arquivo sujaria a árvore e o hook, que só avisa com árvore suja, deixaria o erro de lint passar.
+  echo 'node_modules/' >.gitignore
   git add -A
   git commit -qm base
   git update-ref refs/remotes/origin/develop HEAD
