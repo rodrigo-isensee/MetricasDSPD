@@ -563,6 +563,10 @@
 - E6.488 (tech-lead): review da integração do grupo 0.12.0.
 - E6.489 (qa-engineer): QA da integração do grupo 0.12.0, com as suítes pg dos itens.
 - E6.490 (tech-lead): triagem dos PRs abertos no GitHub sem agente (#549, #553, #556, #557, #558).
+- E6.491 (node-backend): W3-1: Visão geral sem 0% falso e com o Estratégico com dado real (K-686, K-734).
+- E6.492 (node-backend): W3-2: bases da Sustentação que fecham (K-708, K-732).
+- E6.493 (node-backend): W3-6: testes recomendados (K-795, K-796, K-788).
+- E6.494 (node-backend): W3-7: testes dos tipos e recomendados do K-597 (K-667, K-636, K-601).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1694,3 +1698,9 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:59: Portão 15:58: forge/upgrade-0.47.20 verde e na develop do back (!323 1761eaa5). E6.487 docs gerados (O11.md e T6.md) e testes que faltavam verdes (09457c2b6). Review E6.488 e QA E6.489 da integração do grupo 0.12.0, com as suítes pg dos itens.
 - 2026-11-27 16:00: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-163.md 4dce694acc392a4859859ce53a69c9f060232ef266c9080e7020a8a546580336
 - 2026-11-27 16:00: Hook do time: PRs abertos no GitHub sem agente (#549, #553, #556, #557, #558, de 17 a 21/11); triagem E6.490 com o tech-lead (fechar os que já entraram pelo GitLab).
+- 2026-11-27 16:00: E6.486 onda 3 planejada (docs/agile/plano-24h.md Parte 6: 12 pacotes W3-1 a W3-12; perguntas abertas ao dono listadas; K-797 já decidido 1a). Pergunta ao dono enviada: K-627 (pergunta 37, apontamento diário por equipe e setor sem nomes, recomendação a). Disparo de W3-1, W3-2, W3-6 e W3-7.
+- 2026-11-27 16:01: brief selado docs/briefs/118-varredura-de-sentido-node-backend-97.md 78214ce86b49e7eb7669ab66f8b3e8c9a0a6b43cc7ebc882256a8e5638535769
+- 2026-11-27 16:01: brief selado docs/briefs/118-varredura-de-sentido-node-backend-98.md 0cc310e2ab9af9b991ac0a15710197f0758d9b4edb7124d323ab21354d799ddf
+- 2026-11-27 16:01: brief selado docs/briefs/118-varredura-de-sentido-node-backend-99.md 30de636d7a92f96784d191cea9c569858fb1a1ff7e67d16d2b57e644c4bcdf1e
+- 2026-11-27 16:01: brief selado docs/briefs/118-varredura-de-sentido-node-backend-100.md 80143c0dba36e533e2b30fa100f1d6eb560c01817bc03bd60087e59dd8c5ff1a
+- 2026-11-27 16:01: Portão 16:00: W2-F9 verde e na develop do front (!221 ca63beca). Onda 3 disparada: E6.491 W3-1, E6.492 W3-2, E6.493 W3-6, E6.494 W3-7. Depois do W2-F9: W3-3, W3-4, W3-5 e W3-12 (front).
