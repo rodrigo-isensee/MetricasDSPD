@@ -536,9 +536,9 @@ describe('painel: o que nunca é recortado', () => {
     expect(avisos).toHaveTextContent(
       `Critério alterado em ${alvo?.rotulo} (${alvo?.codigo}) (oculta) em`,
     )
-    const botao = within(avisos).getAllByRole('button', {
+    const botao = within(avisos).getByRole('button', {
       name: `Mostrar ${alvo?.rotulo} (${alvo?.codigo}) nesta visita`,
-    })[0] as HTMLElement
+    })
     expect(botao).toHaveClass(
       '[@media(any-pointer:coarse)]:min-h-11',
       '[@media(any-pointer:coarse)]:min-w-11',
@@ -1104,9 +1104,11 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
     guardar({ operacional: ['o9'] })
     renderizarApp('/operacional?cadencia=semanal')
     const avisos = await screen.findByTestId('avisos-criterio-ocultas')
-    const botao = within(avisos).getAllByRole('button', { name: /^Mostrar .+ nesta visita$/ })[0]
-    const codigo = /Mostrar .+ \((\S+)\) nesta visita/.exec(botao?.textContent ?? '')?.[1] ?? ''
-    await u.click(botao as HTMLElement)
+    const botao = within(avisos).getByRole('button', {
+      name: 'Mostrar Os três relógios do pedido (O9) nesta visita',
+    })
+    const codigo = /Mostrar .+ \((\S+)\) nesta visita/.exec(botao.textContent)?.[1] ?? ''
+    await u.click(botao)
     const cartao = await screen.findByTestId(`metrica-${codigo}`)
     await waitFor(() => expect(within(cartao).getByRole('heading', { level: 3 })).toHaveFocus())
   })
