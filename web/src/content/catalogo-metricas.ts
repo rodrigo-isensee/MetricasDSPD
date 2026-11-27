@@ -80,7 +80,7 @@ const NUCLEO: readonly EntradaCatalogo[] = [
     painel: 'operacional',
     fonte: 'BusinessMap',
     granularidade: 'demanda',
-    meta: 'Saída ≥ entrada em cada tipo no acumulado do trimestre',
+    meta: 'Saída ≥ entrada em cada tipo, somando os meses mostrados',
   },
   {
     id: 'O9',

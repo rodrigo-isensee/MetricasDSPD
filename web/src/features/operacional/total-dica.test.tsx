@@ -30,6 +30,7 @@ describe('Total da coluna nas barras empilhadas dos cartões O7 e O4 (K-604)', (
       saldoPeriodo: entrou - 1,
       saldoAcumulado: 0,
       situacao: 'estavel',
+      entradaAcimaDaSaidaNosMeses: false,
       entradaAcimaDaSaidaNoTrimestre: false,
       meses: [mes('2026-09', entrou, 1), mes('2026-10', 2, 0, true)],
     })

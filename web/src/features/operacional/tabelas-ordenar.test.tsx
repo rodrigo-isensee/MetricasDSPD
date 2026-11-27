@@ -93,6 +93,7 @@ describe('pedido 114, L4a: O7 ordena pelo número, não pelo texto', () => {
     saldoPeriodo: entrou - saiu,
     saldoAcumulado: acum,
     situacao: 'estavel',
+    entradaAcimaDaSaidaNosMeses: false,
     entradaAcimaDaSaidaNoTrimestre: false,
     meses: [mes('2026-08'), mes('2026-09')],
   })
