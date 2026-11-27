@@ -590,6 +590,8 @@
 - E6.515 (tech-lead): code review do W3-7 (K-667, K-636 back, K-601) e do @fastify/swagger 9.9.5.
 - E6.516 (node-backend): volta do W3-1 (A1 do QA, A1 do review) e K-734 pela decisão do dono = a.
 - E6.517 (node-backend): volta do W3-6, A1 do review (prettier de testing.ts).
+- E6.518 (node-backend): volta do W3-2, A1 do review (a tendência da Sustentação também deixa fora o chamado sem agente).
+- E6.519 (node-backend): B1a do pedido 115 (meses parciais, K-656) junta a develop e resolve os conflitos.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1771,3 +1773,7 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:25: brief selado docs/briefs/118-varredura-de-sentido-node-backend-106.md d22fe31a92864955247fea18d0aa99193152e62ebf359108c7fc2b2d0a6889ab
 - 2026-11-27 16:25: E6.509 review do W3-6 reprovado só por formato (A1 prettier de testing.ts); volta E6.517; A2 recomendado vira cartão. E6.511 L0 do K-627: revisão 11 da ADR 0020 escrita, mas no checkout antigo do Jarvis (ADR na revisão 1); o tech-lead leva a seção para a ADR da develop junto com os docs do K-627, depois do parecer de segurança E6.513.
 - 2026-11-27 16:26: E6.514 QA do grupo 0.12.0 aprovado (5abaf2799; dominio-businessmap.pg 8 de 8). Grupo 0.12.0 mandado ao assistente num MR só (chore/118-grupo-0120). Depois da publicação: front da tela do K-600 e do K-750.
+- 2026-11-27 16:27: E6.517 W3-6 formatado (1191e75be; prettier verde): o A1 do review, só de formato, caiu. W3-6 pronto para o grupo 0.13.0, que vai juntar W3-1, W3-2, W3-6, W3-7 e K-754 numa branch de integração quando estiverem aprovados.
+- 2026-11-27 16:28: brief selado docs/briefs/118-varredura-de-sentido-node-backend-107.md 1bc6d832b2e8c25eca22da8a586ae06f5bcce9097db1201090653c8c48c1f526
+- 2026-11-27 16:28: brief selado docs/briefs/118-varredura-de-sentido-node-backend-108.md 6829412daa038a10e230866492a11c8e6756ccb45be9b37b47c7ca41f26000b5
+- 2026-11-27 16:28: E6.504 review do W3-2 reprovado (A1: o volume da tendência sobe sem decisão; e63178fd2); volta E6.518. B1a (fix/115-b1a-meses-parciais): review e QA aprovados no f8dca778b, falta juntar a develop (106 commits) e o parecer de segurança; E6.519 junta a develop.
