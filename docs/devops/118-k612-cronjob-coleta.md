@@ -2,6 +2,24 @@
 
 Documento para o dono encaminhar a quem cuida da infraestrutura (DevOps do cluster). Os manifestos do CronJob **não estão neste repositório** (ADR 0033: a infraestrutura é da empresa; o pipeline daqui só constrói e publica a imagem). Por isso a correção é um pedido, não uma mudança de código. Sem credencial e sem nome de pessoa neste texto.
 
+## O que o dono mostrou no cluster (27/11, Rancher, só leitura; K-610)
+
+CronJob `metricas-dspd-coleta-bm` no namespace de homologação, conferido no YAML:
+
+| Campo | Valor no cluster | Pedido neste documento |
+|---|---|---|
+| `command` | `node --import tsx src/entradas/coleta-businessmap.ts incremental --projetar` (diretório de trabalho padrão da imagem) | igual |
+| `schedule` | `0 6 * * *`, fuso `America/Sao_Paulo`, `suspend: false` | igual |
+| `concurrencyPolicy` | `Forbid` | `Forbid` (já atendido) |
+| `backoffLimit` | `0` | `0` (alternativa simples, já aplicada) ou `podFailurePolicy` com `FailJob` no 3 (preferida, ainda não) |
+| `activeDeadlineSeconds` | `7200` (2 horas) | não pedido; limita o Job a 2 horas, então uma coleta que passe disso é morta e fica só com o que já foi gravado |
+| Imagem | `893.1.194173` (a atual) | n/d |
+| Última execução | 27/11 06:00 BRT; último sucesso 06:15 BRT | n/d |
+
+Efeito: com `backoffLimit: 0` o Job não cria Pod novo depois do código 3 (nem depois de qualquer falha), o que já tira o achado C1 (a repetição sem cota que escondia o parcial). O custo é o descrito em "Risco": falha transitória de infraestrutura só se recupera na coleta do dia seguinte. A forma preferida (`podFailurePolicy`) continua sendo a melhoria, para manter as tentativas nos demais códigos; o dono decide se vale o chamado. O `backoffLimit` fica no `values` do chart Helm da empresa (fora deste repositório, ADR 0033): quem edita o `values` precisa manter `0`, senão o próximo deploy volta ao padrão 6.
+
+Os outros três CronJobs do namespace, todos ativos e na mesma imagem: `metricas-dspd-coleta-ac`, `metricas-dspd-referencias` e `metricas-dspd-releitura-ac`. Os campos deles não foram conferidos; vale ver `backoffLimit` e `concurrencyPolicy` no `coleta-ac` e na `releitura-ac`, que também usam a trava por fonte.
+
 ## O problema
 
 - A coleta do BusinessMap (no pod da homologação, `node --import tsx src/entradas/coleta-businessmap.ts incremental --projetar`, a partir de `/repo/server`) sai com **código 3** quando termina **parcial**: a coleta gravou o que pôde (cards e marca d'água ficam gravados), mas uma etapa não coube, por exemplo o worklog por falta de cota, ou o `apontamento`/`toque` falhou (`server/src/entradas/coleta-businessmap.ts`, linhas 63 e 64). O código 3 **também sai quando a trava da fonte está ocupada** (outra coleta do BusinessMap em andamento: o `pg_try_advisory_lock` não foi obtido; mesmo arquivo, linhas 70 e 71, contrato de job igual ao do Acelerato), e nesse caso não houve coleta nenhuma. O código 3 não é erro de infraestrutura: é um resultado conhecido e seguro, parcial ou sem coleta. O `FailJob` serve aos dois casos: repetir o Pod não adianta nem quando a trava está ocupada, e quem aplica não deve estranhar um 3 sem coleta no log.
@@ -55,7 +73,7 @@ spec:
 Observações para quem aplica:
 
 - `podFailurePolicy` está habilitado por padrão desde o Kubernetes 1.26 (beta) e é estável desde o 1.31. Confira a versão do cluster; abaixo disso, use a alternativa.
-- O valor de `backoffLimit` na primeira forma (3) é sugestão; vale o padrão da casa. O que importa é a regra `FailJob` para o 3.
+- O valor de `backoffLimit` na primeira forma (3) é sugestão; vale o padrão da casa (no cluster o valor hoje é `0`, a alternativa). O que importa é a regra `FailJob` para o 3.
 - Aplicar primeiro na **homologação**. Produção só depois da conferência abaixo e com a decisão do dono.
 
 ## Como conferir depois
