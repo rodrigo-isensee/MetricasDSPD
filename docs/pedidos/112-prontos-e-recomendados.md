@@ -2356,3 +2356,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 11:27: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-139.md 32dd9a7d3a85c2e79dc57b00da3ba17b9301428584d40331e3e095d295511397
 - 2026-11-27 11:27: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-51.md 4af4d7f0e0b22baba5a9b17e59017df020b6fddeb1901f825f173b663b445ea6
 - 2026-11-27 12:03: K-757 L1 aprovado: review E1.587 (67d907699), QA E1.588 (ff5557899), segurança E1.589 (73e854d5f); recomendados A1 a A3 (lacunas de teste) viram cartão. Enviado ao portão do back com aviso da carga que recomeça (versão bm-f3/2).
+- 2026-11-27 12:42: K-529 spike concluído pelo pod (27/11 12:41): sem impacto, urgência nem exceção de SLA na tabela do Acelerato; só sla_pa_* e sla_r_*. Pergunta P-112-L5-1 reformulada ao dono pelo assistente.

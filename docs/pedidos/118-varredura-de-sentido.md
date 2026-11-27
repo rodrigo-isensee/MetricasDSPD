@@ -418,6 +418,13 @@
 - E6.343 (agile-coach): termina o plano das 24h com o estado atual.
 - E6.344 (software-architect): K-623b, fechar a lista de etapas e o mapa coluna para etapa com o resultado do L0.
 - E6.345 (tech-lead): revalidação rápida do K-789 (junção de capacidade.ts com o K-666) e do K668-B2 (A4 corrigido).
+- E6.346 (react-frontend): onda 1, pacote W1-F1, K-792, K-698 e K-715.
+- E6.347 (react-frontend): onda 1, pacote W1-F2, K-761, K-781 e K-719.
+- E6.348 (react-frontend): onda 1, pacote W1-F3, K-778, K-779 e K-782.
+- E6.349 (node-backend): onda 1, pacote W1-B1, K-580, K-752 e K-746.
+- E6.350 (devops-engineer): K-610, documentos do CronJob com a resposta do pod.
+- E6.351 (qa-engineer): K-585, roteiros de QA citam tools/fronteiras.
+- E6.352 (software-architect): K-731, desenho do projeto no Estratégico com as contagens do pod.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1261,3 +1268,17 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:36: Dono rodou no pod (12:45 a 12:50): L0 do K-623b (resultado em pedidos-assistente/k623b-l0-resultado.md; E6.344 fecha a lista de etapas e o mapa), K-731 Q-3b 52 e Q-3c 461 (nenhum sai), K-618 criterios-ac gravou as duas marcas. Comandos do pod-extra entregues (K-599, K-529 adaptado a MySQL, K-427, O26 T0); o coletor do Acelerato lê MySQL (ADR 0023), não API HTTP, divergente do CLAUDE.md.
 - 2026-11-27 12:38: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-118.md ea6e2592749250362667fee4e30172bb342c43cfb773a664e7d61aecd4f44844
 - 2026-11-27 12:38: E6.342: K-789 (d6ece0105, junção manual de capacidade.ts com o K-666 e de criterios.ts com o K-713) e K668-B2 (01e04ec1e, A4 corrigido) enviados; revalidação curta E6.345 antes do portão.
+- 2026-11-27 12:39: Pod parte 2 (pedidos-assistente/pod-parte2-resultado.md): K-618 conferido (duas marcas com 2026-11-19); K-599 horas sem tipo por mês de 2025-11 a 2026-11 (pico 2026-07 com 1845 h); O26 T0: menor data com responsáveis é 2026-11-18 (antes disso fica sem dado, pela P3 = 4a de 22/11). Faltam o CronJob do K-610, o smoke do K-427 e as colunas do K-529.
+- 2026-11-27 12:39: K-427: smoke de host feito pelo dono no pod da API (localhost 200, host da homolog 200, fora da lista 421). Resta a parte de código e doc do cartão (literais nos testes, marcador na ADR 0020).
+- 2026-11-27 12:40: E6.344 K-623b: nenhuma etapa sai (as 22 têm coluna); mapa com 39 de 347 colunas (falta a lista inteira da k623b-c em arquivo, pedida ao assistente); 4 perguntas ao dono (Aguardando CR, Aguardando QA, Ready to Archive, Reavaliar) enviadas; data do critério = primeira projeção na homolog com a lista. Desenho sem commit na worktree k623b-l1.
+- 2026-11-27 12:41: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-69.md e287d52199450862c7d1730ea992d7274a8984888661d662df0662cb6fbdf2ca
+- 2026-11-27 12:41: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-70.md 0a164ea82ee2418cdcf53beb19524c7d5fcb419014e018f4294e5364dac4dc83
+- 2026-11-27 12:41: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-71.md 90a0e7381dce913537f3262683e5eef363175eecf8ae50a649f62f9e717653b8
+- 2026-11-27 12:41: brief selado docs/briefs/118-varredura-de-sentido-node-backend-76.md 4383da8a69d2e35cbd61893b7ce51692acb8c1794ea92e9494fc05d0de926095
+- 2026-11-27 12:42: E6.343 plano das 24h refeito (docs/agile/plano-24h.md): onda 1 com 5 pacotes; disparados W1-F1, W1-F2, W1-F3 (front) e W1-B1 (back) em E6.346 a E6.349; W1-D1 depende do CronJob (K-610) e do desenho do K-731.
+- 2026-11-27 12:44: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-9.md ec369434beeed5980cfd54b1d850e1516f40eaef03a3e2640ae05c9625f8ec24
+- 2026-11-27 12:44: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-108.md a51421e90fca6e7f39d19b84a78a21b8b45c5c7b70e31aa14a0999b2a09231da
+- 2026-11-27 12:45: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-10.md ec369434beeed5980cfd54b1d850e1516f40eaef03a3e2640ae05c9625f8ec24
+- 2026-11-27 12:45: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-109.md a51421e90fca6e7f39d19b84a78a21b8b45c5c7b70e31aa14a0999b2a09231da
+- 2026-11-27 12:45: brief selado docs/briefs/118-varredura-de-sentido-software-architect-10.md d58e603eecdea05e615a82ebde38a17c8a2960b0e8f811d297a5a4bc6a562ca0
+- 2026-11-27 12:45: Todos os pedidos de pod e DevOps respondidos pelo dono (K-623b, K-731, K-618, K-599, O26 T0, K-427, K-529, K-610; DSPD_AMBIENTE). E6.345 K-789 (ea4a603c3) e K668-B2 (88fcd9ae2) revalidados aprovados; grupo 0.9.2 completo no assistente. Docs destravados: K-610 (E6.350), K-585 (E6.351), K-731 desenho (E6.352).
