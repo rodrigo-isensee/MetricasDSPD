@@ -445,6 +445,11 @@
 - E6.370 (tech-lead): review do K-731 (C1 e C2) e envio da branch.
 - E6.371 (qa-engineer): QA do K-731.
 - E6.372 (node-backend): guarda estrutural do projetor quebrada desde o K-791 (import de plataforma/produto-agregado).
+- E6.373 (tech-lead): K-623b, commit e review da §7 do desenho (mapa de 304 colunas).
+- E6.374 (tech-lead): review rápido da guarda do projetor.
+- E6.375 (qa-engineer): revalidação do QA do W1-F2.
+- E6.376 (node-backend): K-623b L2a, o mapa coluna para etapa no domínio.
+- E6.377 (react-frontend): segunda e última volta do W1-F2 (espera por condição no teste do K-761).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1344,3 +1349,12 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:06: K-731 C1 e C2 feitos (6e46fcf5e, push caiu por rede); review E6.370 e QA E6.371; entra no grupo 0.10.0. Achado: projetor-businessmap.test.ts vermelho na develop desde o K-791 (guarda proíbe o import de plataforma/produto-agregado); conserto E6.372.
 - 2026-11-27 13:06: Front publicado ~13:05 (homolog 902e97d1) com W1-F1 (K-792, K-698, K-715).
 - 2026-11-27 13:08: E6.368 quadro da subida de 13:03: K-713, K-695, K-752, K-789, K-791 e K-610 a Pronto; cerca de 70 na homolog (estimado). Parciais com nota: K-705, K-757, K-746, K-585, K-731, K-668.
+- 2026-11-27 13:09: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-128.md 8eae16f0e2bb81faa41a6b017727dc10f3215542b73fe165c75a4ded58c125a7
+- 2026-11-27 13:09: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-129.md 267780ae00acbb2f3ff8b336d4e163f3fdc8ccd1cad680002dc0b1dc2ac76cc6
+- 2026-11-27 13:18: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-114.md caa8c5c413390cee8cbacc636f857ee02ad2fca24d2cfe36892adbb2df37aef7
+- 2026-11-27 13:19: Sessão reiniciada de novo (~13:12); relançados: destravamento back (E6.363) e front (E6.364), K-731 review (E6.370) e QA (E6.371), mapa do K-623b (E6.373), guarda do projetor (E6.374), QA do W1-F2 (E6.375). Grupo 0.10.0 na fila (PACOTES-0100 7225d046f, K-603 2dc65a3a7); subida segura até o K-731. Seis respostas do dono do K-623b gravadas no pedido 113.
+- 2026-11-27 13:22: E6.374 review da guarda do projetor aprovado (1890d6c4c); enviado ao portão. A1 recomendado (a guarda lê só linhas que começam com import) vira cartão.
+- 2026-11-27 13:24: brief selado docs/briefs/118-varredura-de-sentido-node-backend-79.md 2561d05540976389ac243253185ad9810ab49f32f2ccef197c8458e98c5d7f54
+- 2026-11-27 13:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-73.md 92d8973d530c405c3a646ba48cf3fb02b4c9f4557a37fd3d4c6b788255de301c
+- 2026-11-27 13:25: E6.375 QA do W1-F2 segue reprovado (676d36e1: o mutante do includes(equipe) sobrevive em 2 de 8 rodadas; espera de setTimeout 0). Exceção à regra de uma volta de QA: segunda e última volta E6.377 (espera por condição, prova de 10 de 10); se não houver sinal observável, sai só o caso K-761 A2 e o cartão fica aberto. E6.373 mapa do K-623b aprovado (78b4c2153); L2a em E6.376 com as seis respostas do dono (346 ids, só 2267 fora).
+- 2026-11-27 13:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-73.md ef2db2eb19d944a5d7bd1a92884e2bc60e0adac5424f21643838e37e976d276b
