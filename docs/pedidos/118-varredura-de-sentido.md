@@ -500,6 +500,8 @@
 - E6.425 (tech-lead): revalida o review do W1-F2 depois das voltas de teste.
 - E6.426 (react-frontend): W2-F7 parte 1, front nos pacotes 0.10.0 com K-751, K-753 e K-616.
 - E6.427 (node-backend): conserto do teste pg do projetor vermelho na develop desde o K-791 (tipo Story contra Trabalho de produto).
+- E6.428 (node-backend): os cinco do grupo 0.11.0 juntam a develop com a PACOTES-0110 (conflito do BA no portão).
+- E6.429 (tech-lead): code review do conserto do teste pg do projetor.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1493,3 +1495,10 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:20: brief selado docs/briefs/118-varredura-de-sentido-node-backend-86.md feedb4bc5c715ba845bf25101533090d7de4a5207e837388cb96a13135eccb3f
 - 2026-11-27 14:20: E6.417 QA do K-623b L2b aprovado (ec2107995; db:sql idêntico ao editado à mão; pg da projeção e migração 0053 verdes). A1: projetor-businessmap.pg.test.ts:216 vermelho na develop desde o K-791; conserto E6.427. E6.423 QA do PN-6 aprovado (aaee26ec3); aguarda o review E6.422. E6.426 W2-F7 parte 1 disparado (front em 0.10.0 com K-751, K-753, K-616).
 - 2026-11-27 14:20: E6.421 QA de FD (a6e5cc4f) e P12-5 (19132171) aprovado, outro repositório; aguarda o review E6.420.
+- 2026-11-27 14:21: Portão 14:20: PACOTES-0110 verde e na develop (!316 de95c24d). E6.425 review do W1-F2 revalidado e aprovado (9d642210, código efff9700, outro repositório); W1-F2 mandado ao assistente.
+- 2026-11-27 14:21: brief selado docs/briefs/118-varredura-de-sentido-node-backend-87.md 19ff364f862e7647ef6b5cc369c6261a4b9db4b8595597db945d7091e534afb6
+- 2026-11-27 14:21: Portão 14:21: FE verde e na develop do front (!208 5622a89b). BA e K-663 em conflito com a develop (criterios.ts, docs/api/metricas.md); os cinco do grupo 0.11.0 juntam a develop em E6.428. E6.422 review do PN-6 aprovado (cf60019da), mandado ao assistente fora de grupo (só teste). E6.416 review do K-623b L2b aprovado (7dd0a2fad); L2a e L2b com os três portões aprovados; A1 e A2 recomendados viram cartão; o par vai num grupo de versão depois de juntar a develop.
+- 2026-11-27 14:23: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-146.md b07dd2cefca8996256b960346692ef757d2feb5f48c774355462793b5c1b81f1
+- 2026-11-27 14:24: E6.427 conserto do teste pg do projetor entregue (e75610261; duas quedas: tipo pelo nome real e versão fixa bm-f4/4, agora VERSAO_PROJETOR; pg 23 de 23); review E6.429.
+- 2026-11-27 14:24: Portão 14:23: PN-6 (K-763) verde e na develop do back (!317 7d9be695); sobe com o grupo 0.11.0.
+- 2026-11-27 14:24: 14:23 homolog do front publicada (deploy 9713, d0f31f9b) com o FE (K-715 e textos do EI-SUST).
