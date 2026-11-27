@@ -498,6 +498,8 @@
 - E6.423 (qa-engineer): revalida o QA do PN-6 só com o K-763.
 - E6.424 (agile-coach): quadro das 14h20 depois da 0.10.0 na homolog.
 - E6.425 (tech-lead): revalida o review do W1-F2 depois das voltas de teste.
+- E6.426 (react-frontend): W2-F7 parte 1, front nos pacotes 0.10.0 com K-751, K-753 e K-616.
+- E6.427 (node-backend): conserto do teste pg do projetor vermelho na develop desde o K-791 (tipo Story contra Trabalho de produto).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1487,3 +1489,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:17: E6.410 review da cadeia da tela do K-600 reprovado (72dee377, outro repositório): o contrato 0.9.2 não tem o modo; o schema com modo só existe no K-600 back, que vai no grupo 0.12.0. Erro do brief do Jarvis (premissa não conferida no pacote). A cadeia (L5b1 a L5b3b com código aprovado) espera a 0.12.0 publicada e volta só para trocar o pacote; não é volta de código.
 - 2026-11-27 14:18: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-145.md 469b9af8e5ee59e0bbe9882d97536d528e7f40cace2fc99a90d508167a6de2f0
 - 2026-11-27 14:18: 14:16 homolog do front publicada (deploy 9711, 0dd20963) com o K-568. E6.412 QA do W1-F2 aprovado (963a8f8f, outro repositório, develop do front juntada); revalidação curta do review E6.425. E6.418 segurança do K-623b L2b aprovada (958be440c); aguarda review E6.416 e QA E6.417.
+- 2026-11-27 14:19: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-81.md f8a70c87ac9caa9d48d3a09d7a55003018f812240bfb86cf5dd7a9d345af5741
+- 2026-11-27 14:20: brief selado docs/briefs/118-varredura-de-sentido-node-backend-86.md feedb4bc5c715ba845bf25101533090d7de4a5207e837388cb96a13135eccb3f
+- 2026-11-27 14:20: E6.417 QA do K-623b L2b aprovado (ec2107995; db:sql idêntico ao editado à mão; pg da projeção e migração 0053 verdes). A1: projetor-businessmap.pg.test.ts:216 vermelho na develop desde o K-791; conserto E6.427. E6.423 QA do PN-6 aprovado (aaee26ec3); aguarda o review E6.422. E6.426 W2-F7 parte 1 disparado (front em 0.10.0 com K-751, K-753, K-616).
