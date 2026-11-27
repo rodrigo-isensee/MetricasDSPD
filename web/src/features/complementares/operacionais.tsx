@@ -39,6 +39,18 @@ interface P {
   filtros: FiltrosFluxo
 }
 
+/** K-626: a chave que a API manda para coluna sem etapa do fluxo definida, e o rótulo para quem lê. */
+const CHAVE_SEM_ETAPA = 'sem-papel'
+const ROTULO_SEM_ETAPA = 'Coluna sem etapa definida'
+const FRASE_SEM_ETAPA =
+  'Coluna sem etapa definida: são colunas do quadro que ainda não têm uma etapa do fluxo definida. As voltas delas contam igual às demais.'
+const nomeEtapa = (x: string) => (x === CHAVE_SEM_ETAPA ? ROTULO_SEM_ETAPA : x)
+/** Mantém a ordem recebida e leva a coluna sem etapa definida para o fim. */
+const semEtapaNoFim = (xs: readonly string[]) => [
+  ...xs.filter((x) => x !== CHAVE_SEM_ETAPA),
+  ...xs.filter((x) => x === CHAVE_SEM_ETAPA),
+]
+
 const num = (n: number) => fmtNumero(n, n % 1 === 0 ? 0 : 1)
 /** pt-BR: abaixo de 2 é singular (0,8 dia útil, 1 dia útil, 2 dias úteis). */
 const dias = (n: number) => `${num(n)} ${n > 0 && n < 2 ? 'dia útil' : 'dias úteis'}`
@@ -240,8 +252,9 @@ function leituraO20(d: ResultadoO20): string | undefined {
   if (d.dias.length === 0) return undefined
   if (!d.destaque) return 'Nenhuma etapa acumulou trabalho no período.'
   const f = d.faixas.find((x) => x.chave === d.destaque?.faixa)
-  const nome = f?.rotulo ?? d.destaque.faixa
-  return `No período, a faixa "${nome}" cresceu de ${fmtInteiro(d.destaque.de)} para ${fmtInteiro(d.destaque.para)} itens: o acúmulo está nessa etapa.`
+  const nomeFinal =
+    d.destaque.faixa === CHAVE_SEM_ETAPA ? ROTULO_SEM_ETAPA : (f?.rotulo ?? d.destaque.faixa)
+  return `No período, a faixa "${nomeFinal}" cresceu de ${fmtInteiro(d.destaque.de)} para ${fmtInteiro(d.destaque.para)} itens: o acúmulo está nessa etapa.`
 }
 
 /** O20: fluxo cumulativo diário. Uma faixa por coluna (uma equipe) ou por papel ("Todas"). */
@@ -257,7 +270,11 @@ export function CartaoO20({ filtros }: P) {
       leitura={d ? leituraO20(d) : undefined}
     >
       {(r) => {
-        const faixas = [...r.faixas].sort((a, b) => a.ordem - b.ordem)
+        const faixas = [...r.faixas].sort(
+          (a, b) =>
+            Number(a.chave === CHAVE_SEM_ETAPA) - Number(b.chave === CHAVE_SEM_ETAPA) ||
+            a.ordem - b.ordem,
+        )
         return (
           <div className="flex flex-col gap-3">
             {r.dias.length === 0 ? (
@@ -269,7 +286,10 @@ export function CartaoO20({ filtros }: P) {
                 descricao={`Itens por ${r.agrupamento === 'coluna' ? 'coluna do quadro' : 'papel da coluna'}, dia a dia`}
                 unidade="itens"
                 formatarX={(x) => fmtDataCurta(x)}
-                series={faixas.map((f) => ({ chave: f.chave, rotulo: f.rotulo }))}
+                series={faixas.map((f) => ({
+                  chave: f.chave,
+                  rotulo: f.chave === CHAVE_SEM_ETAPA ? ROTULO_SEM_ETAPA : f.rotulo,
+                }))}
                 marcacoes={r.mudancasCriterio}
                 etapasMarcaveis={{ armazem: 'metricas:o20:etapas-escondidas' }}
                 pontos={r.dias.map((dia) => ({
@@ -311,7 +331,7 @@ function leituraO21(d: ResultadoO21): string | undefined {
       ? `${fmtNumero(d.entregas.pct, 0)}% das entregas voltaram ao menos uma vez.`
       : `${fmtInteiro(d.entregas.k)} de ${fmtInteiro(d.entregas.n)} entregas voltaram ao menos uma vez.`
   const t2 = maior
-    ? ` A volta mais comum é de "${maior.origem}" para "${maior.destino}" (${fmtInteiro(maior.retornos)} ${plural(maior.retornos, 'vez', 'vezes')}).`
+    ? ` A volta mais comum é de "${nomeEtapa(maior.origem)}" para "${nomeEtapa(maior.destino)}" (${fmtInteiro(maior.retornos)} ${plural(maior.retornos, 'vez', 'vezes')}).`
     : ''
   const c = d.comparacoes.find((x) => x.com.status === 'ok' && x.sem.status === 'ok')
   const t3 =
@@ -337,8 +357,9 @@ export function CartaoO21({ filtros }: P) {
       leitura={d ? leituraO21(d) : undefined}
     >
       {(r) => {
-        const origens = [...new Set(r.matriz.celulas.map((c) => c.origem))]
-        const destinos = [...new Set(r.matriz.celulas.map((c) => c.destino))]
+        const origens = semEtapaNoFim([...new Set(r.matriz.celulas.map((c) => c.origem))])
+        const destinos = semEtapaNoFim([...new Set(r.matriz.celulas.map((c) => c.destino))])
+        const temSemEtapa = origens.includes(CHAVE_SEM_ETAPA) || destinos.includes(CHAVE_SEM_ETAPA)
         const reaberta = (o: string) => r.matriz.celulas.some((c) => c.origem === o && c.reaberto)
         const tipos = r.comparacoes.map((c) => c.tipo)
         const atual = tipoAtual(tipo, tipos)
@@ -359,6 +380,11 @@ export function CartaoO21({ filtros }: P) {
                   celulas={r.matriz.celulas}
                   eixo={r.matriz.eixo}
                 />
+                {temSemEtapa && (
+                  <p className="mt-2 text-sm text-texto-2" data-testid="o21-sem-etapa">
+                    {FRASE_SEM_ETAPA}
+                  </p>
+                )}
               </div>
             )}
             {r.reaberturas > 0 && (
@@ -461,7 +487,7 @@ function MatrizRetornos({
             </th>
             {destinos.map((x) => (
               <th key={x} scope="col" className="px-3 py-2 text-right font-semibold">
-                para {x}
+                para {nomeEtapa(x)}
               </th>
             ))}
           </tr>
@@ -473,7 +499,7 @@ function MatrizRetornos({
               className={`border-t border-borda ${reaberta(o) ? 'bg-atencao-fundo' : ''}`}
             >
               <th scope="row" className="px-3 py-2 text-left font-medium">
-                {o}
+                {nomeEtapa(o)}
                 {reaberta(o) && <span className="ml-1 font-semibold">(reaberto)</span>}
               </th>
               {destinos.map((x) => {
