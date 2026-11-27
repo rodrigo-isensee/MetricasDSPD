@@ -14,6 +14,10 @@ import { validarPeriodoCustom } from './periodo'
 
 /** URL é a fonte da verdade: este módulo converte URLSearchParams <-> filtros tipados (zod nos tipos do contrato). */
 
+/** Marcas de aviso que não são "valor inexistente" (K-691): o texto de cada uma está em `AvisoFiltrosInvalidos`. */
+export const SUFIXO_FORA_DO_SETOR = ' (fora do setor)'
+export const DATAS_SEM_PERIODO_PERSONALIZADO = 'datas sem período personalizado'
+
 export interface Leitura<F> {
   filtros: F
   /** Valores desconhecidos que foram ignorados (spec 2.6), ex.: `equipe "xyz"`. */
@@ -62,6 +66,9 @@ function lerPeriodo(
   restricao: RestricaoPeriodo,
 ): FiltrosFluxo['periodo'] {
   const bruto = params.get('periodo')
+  // `de` e `ate` só valem com `periodo=custom`: sem ele a URL os perde, e a tela avisa em vez de calar (K-691).
+  if (bruto !== 'custom' && (params.has('de') || params.has('ate')))
+    invalidos.push(DATAS_SEM_PERIODO_PERSONALIZADO)
   if (!bruto) return { tipo: padrao }
   if ((PERIODOS_PADRAO as readonly string[]).includes(bruto))
     return restricao.periodos.includes(bruto as PeriodoPadrao)

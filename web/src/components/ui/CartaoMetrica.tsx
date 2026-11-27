@@ -369,6 +369,12 @@ function CartaoMetricaVisivel(p: CartaoMetricaProps) {
               >
                 {resumo}
               </p>
+              {naoAfetam.length > 0 && (
+                // K-681: recolhido o rodapé some; o aviso de que o filtro não atua segue visível.
+                <div className="mt-2 flex flex-wrap gap-2" data-testid={`nao-afetado-${p.codigo}`}>
+                  <ChipFiltros aplicados={[]} naoAfetam={naoAfetam} />
+                </div>
+              )}
               {estado === 'erro' && p.onTentarDeNovo && (
                 <div className="mt-2">
                   <Botao

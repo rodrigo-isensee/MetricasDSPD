@@ -247,13 +247,18 @@ describe('useFiltros: URL canônica e avisos (IF-005, IF-006)', () => {
   it.each([
     ['/operacional?periodo=12s', ''],
     ['/estrategico?periodo=12m', ''],
-    ['/operacional?de=2026-06-01&ate=2026-08-31', ''],
     ['/operacional?equipe=%20FLUIG%20,fluig,Dados', '?equipe=fluig,dados'],
     ['/operacional?equipe=fluig&equipe=dados', '?equipe=fluig'],
   ])('%s vira a URL canônica', async (url, esperado) => {
     const r = await buscaFinal(url.startsWith('/estrategico') ? 'estrategico' : 'operacional', url)
     await waitFor(() => expect(r.result.current.loc.search).toBe(esperado))
     expect(r.result.current.uso.invalidos).toEqual([])
+  })
+
+  it('K-691: /operacional?de=...&ate=... sem periodo=custom vira a URL canônica e avisa', async () => {
+    const r = await buscaFinal('operacional', '/operacional?de=2026-06-01&ate=2026-08-31')
+    await waitFor(() => expect(r.result.current.loc.search).toBe(''))
+    expect(r.result.current.uso.invalidos).toEqual(['datas sem período personalizado'])
   })
 
   it('marcar todas as equipes na URL equivale a Todas e some', async () => {

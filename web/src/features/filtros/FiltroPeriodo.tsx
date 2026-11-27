@@ -17,6 +17,8 @@ interface Props {
   /** "Personalizado" (De/Até) disponível neste painel. */
   personalizado?: boolean
   variante?: 'popover' | 'lista'
+  /** Escolha feita (opção pronta ou datas aplicadas): o diálogo de escolha única fecha (K-689, N11). */
+  aoEscolher?: () => void
 }
 
 const TODOS: readonly PeriodoPadrao[] = ['4s', '12s', '6m', '12m']
@@ -27,6 +29,7 @@ function Opcoes({
   historico,
   periodos = TODOS,
   personalizado = true,
+  aoEscolher,
 }: Omit<Props, 'variante'>) {
   const nome = useId()
   const [custom, setCustom] = useState(periodo.tipo === 'custom')
@@ -38,7 +41,10 @@ function Opcoes({
   const aplicar = () => {
     const msg = historico ? validarPeriodoCustom(de, ate, historico) : null
     setErro(msg)
-    if (!msg) onChange({ tipo: 'custom', de, ate }, false)
+    if (!msg) {
+      onChange({ tipo: 'custom', de, ate }, false)
+      aoEscolher?.()
+    }
   }
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
@@ -58,6 +64,7 @@ function Opcoes({
                 setCustom(false)
                 setErro(null)
                 onChange({ tipo: p }, false)
+                aoEscolher?.()
               }}
             />
             {ROTULO_PERIODO[p]}
@@ -124,6 +131,7 @@ function rotuloPeriodo(p: Periodo): string {
 
 /** Filtro de período (uma opção por vez; "Personalizado" valida as datas junto dos campos). */
 export function FiltroPeriodo({ variante = 'popover', ...props }: Props) {
+  const [aberto, setAberto] = useState(false)
   if (variante === 'lista') {
     return (
       <div className="flex flex-col gap-1" data-testid="filtro-periodo">
@@ -133,7 +141,7 @@ export function FiltroPeriodo({ variante = 'popover', ...props }: Props) {
     )
   }
   return (
-    <Popover.Root>
+    <Popover.Root open={aberto} onOpenChange={setAberto}>
       <Popover.Trigger asChild>
         <Botao
           className="gap-1 text-sm"
@@ -151,7 +159,7 @@ export function FiltroPeriodo({ variante = 'popover', ...props }: Props) {
           sideOffset={6}
           className="z-50 w-64 rounded-md border border-borda-controle bg-superficie p-3 shadow-lg"
         >
-          <Opcoes {...props} />
+          <Opcoes {...props} aoEscolher={() => setAberto(false)} />
           <div className="mt-3 flex justify-end">
             <Popover.Close asChild>
               <Botao className="text-xs">Fechar</Botao>

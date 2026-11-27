@@ -188,3 +188,14 @@ describe('Leia junto em todos os cartões do núcleo que têm complementares', (
     expect(a.roteador.state.location.hash).toBe('#o17')
   })
 })
+
+describe('K-687: o Leia junto leva o recorte de filtros atual', () => {
+  it('Bloqueados agora (Diária, Plataformas): os links do O19 e do T10 mantêm o setor', async () => {
+    renderizarApp('/operacional?cadencia=diaria&setor=plataformas')
+    const leia = await screen.findByTestId('leia-junto-bloqueados')
+    const o19 = within(leia).getByRole('link', { name: /O19/ })
+    expect(o19.getAttribute('href')).toBe('/operacional?cadencia=semanal&setor=plataformas#o19')
+    const t10 = within(leia).getByRole('link', { name: /T10/ })
+    expect(t10.getAttribute('href')).toBe('/tatico?setor=plataformas#t10')
+  })
+})

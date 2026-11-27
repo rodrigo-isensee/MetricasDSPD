@@ -1,7 +1,7 @@
 import { cartaoPorIdGlobal, type CartaoCatalogo } from '@metricas-dspd/contratos'
 import { useLocation, useNavigate } from 'react-router'
 import { usePreferenciasPainel, type PreferenciasPainel } from '@/components/ui'
-import { destinoDoCartao } from '@/lib/destinoCartao'
+import { destinoComRecorte } from '@/lib/destinoCartao'
 import { lerVisao, visaoDoHash } from '@/features/navegacao/visao'
 import { usePreferencias } from '@/features/preferencias/ProvedorPreferencias'
 
@@ -29,7 +29,8 @@ function Pares({ id, p }: { id: string; p: PreferenciasPainel }) {
   })
   if (pares.length === 0) return null
   const ir = (c: CartaoCatalogo) => {
-    if (c.painel !== p.painel || outraVisao(c, search)) void navegar(destinoDoCartao(c))
+    if (c.painel !== p.painel || outraVisao(c, search))
+      void navegar(destinoComRecorte(c, search, p.painel))
     else if (c.grupo === 'percepcao') irParaSecaoVisivel(c.id)
     else p.irParaComplementar(c.id)
   }
@@ -43,7 +44,7 @@ function Pares({ id, p }: { id: string; p: PreferenciasPainel }) {
         {pares.map((c) => (
           <li key={c.id}>
             <a
-              href={destinoDoCartao(c)}
+              href={destinoComRecorte(c, search, p.painel)}
               className="alvo inline-flex items-center text-acento underline"
               aria-label={
                 entreVisoes(c, p.painel)
