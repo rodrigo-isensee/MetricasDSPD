@@ -258,6 +258,25 @@ describe('OpenAPI', () => {
     expect(caminhos).toContain('/webhooks/businessmap');
     expect(caminhos).toContain('/api/apontamento'); // aba Apontamento (pedido 059): única rota fora de /api/v1 com pessoa
   });
+
+  it('todo $ref do contrato resolve para um schema existente em components (K-821)', async () => {
+    const semBanco = { query: () => Promise.reject(new Error('x')) };
+    const pool = { ...semBanco, connect: () => Promise.reject(new Error('x')), end: () => Promise.resolve() };
+    const app = await buildApp({ db: semBanco, agora: () => new Date(0), nivelLog: 'silent', webhook: { pool, segredo: 'so-para-gerar-o-contrato' }, apontamento: { pool, nomesReais: false } });
+    const doc = JSON.parse(await gerarOpenapi(app)) as { components?: { schemas?: Record<string, unknown> } };
+    const refs: string[] = [];
+    const varrer = (no: unknown): void => {
+      if (Array.isArray(no)) { no.forEach(varrer); return; }
+      if (no === null || typeof no !== 'object') return;
+      for (const [k, v] of Object.entries(no)) {
+        if (k === '$ref' && typeof v === 'string') refs.push(v); else varrer(v);
+      }
+    };
+    varrer(doc);
+    expect(refs.length).toBeGreaterThan(0);
+    const definidos = new Set(Object.keys(doc.components?.schemas ?? {}).map((n) => `#/components/schemas/${n}`));
+    expect(refs.filter((r) => !definidos.has(r))).toEqual([]);
+  });
 });
 
 // Custo fixo do primeiro lint (importa a configuração, o typescript-eslint e o typescript): com outra suíte pesada na máquina
