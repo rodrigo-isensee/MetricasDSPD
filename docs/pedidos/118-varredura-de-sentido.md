@@ -611,6 +611,22 @@
 - E6.551 (node-backend): W3-8, K-773 (motivo do O26 com a demanda como sujeito) e K-775 (guarda de campo de pessoa no contrato).
 - E6.552 (react-frontend): W3-11, K-539 (aviso de marcadores, Restaurar pela decisão 10a, link de métrica oculta) e K-575 (dois e2e).
 - E6.553 (react-frontend): W3-12, resto do K-630 e a parte de front do K-636 (legendas e cores com tipos de nome real).
+- E6.554 (agile-coach): quadro atualizado com a tarde e a onda 4 de pacotes pequenos (meta das 03h, pelo menos 12 agentes).
+- E6.555 (software-architect): K-804, o SLE publicado em 17/11 respeitou os 60 dias e os 20 itens?
+- E6.556 (ux-designer): especificação do aviso de horas que não chegaram no O1 (K-754, front) e do bloco Estratégico informativo na Visão geral (K-734, front).
+- E6.557 (tech-lead): code review do W3-10 (K-783, K-629).
+- E6.558 (qa-engineer): QA do W3-10 (K-783, K-629).
+- E6.559 (tech-lead): novo teto de recursos (16 núcleos, 18 GB sem swap) no CLAUDE.md e nos ADRs que citam 8 GB e 8 núcleos.
+- E6.560 (tech-lead): code review da integração do grupo 0.13.0.
+- E6.561 (qa-engineer): QA da integração do grupo 0.13.0.
+- E6.562 (tech-lead): code review do W3-12 (K-630, K-636).
+- E6.563 (qa-engineer): QA do W3-12 (K-630, K-636).
+- E6.564 (tech-lead): code review do W3-8 (K-773, K-775).
+- E6.565 (qa-engineer): QA do W3-8 (K-773, K-775).
+- E6.566 (security-engineer): parecer de segurança do W3-8 (guarda de campo de pessoa, K-775).
+- E6.567 (tech-lead): code review do W3-11 (K-539).
+- E6.568 (qa-engineer): QA do W3-11 (K-539).
+- E6.569 (react-frontend): volta do K-750 com o A2 do QA (fixtures com valores opostos no campo velho e no novo do O7).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -675,6 +691,8 @@ DECISÃO DO DONO (2026-11-27 16:05): respostas do dono às 12:30 ao dono-devops-
 DECISÃO DO DONO (2026-11-27 16:11): resposta do dono à pergunta das 16:10, pelo assistente às 16:11 → "DECISAO DO DONO K-734 = a: o bloco Estrategico da Visao geral mostra os quatro com dado real (entregas de projeto, portfolio, frentes e tempo de projeto), so como informacao (numero e de quando e), sem meta e sem alerta; os dois sem dado ficam fora ate terem dado." · atributos: confere=rapido; forge=0.47.20
 DECISÃO DO DONO (2026-11-27 16:13): resposta do dono à pergunta das 16:12, pelo assistente às 16:13 → "DECISAO DO DONO K-714 = b (NAO a recomendacao): o filtro de equipe da Sustentacao mostra TODAS as 16 equipes; a equipe sem chamado no periodo mostra a tela vazia explicando o motivo." · atributos: confere=rapido; forge=0.47.20
 DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pelo assistente às 16:21 → "DECISAO DO DONO K-627 nomes = b (NAO a recomendacao): o nome real aparece na homologacao E na producao, ja, mesmo sem login. Registre como decisao do dono e siga com o parecer de seguranca (a seguranca pode registrar o risco, mas a decisao esta tomada)." · atributos: confere=rapido; forge=0.47.20
+DECISÃO DO DONO (2026-11-27 17:04): ordem do dono às 17:03 pelo assistente, para zerar o backlog até as 03h; substitui o limite anterior de agentes; testes pesados seguem até 4 com carga abaixo de 8; leitura, docs e revisão podem passar; carga acima de 10 avisa o dono → "peca para aumentar para pelo menos 12 agentes trabalhando" · atributos: confere=rapido; forge=0.47.20
+DECISÃO DO DONO (2026-11-27 17:07): "CORRECAO DE RECURSOS (dono): WSL com 16 processadores e 18 GB, sem swap. Ate 6 testes pesados com load abaixo de 12 e MemAvailable >= 4 GB; leitura, docs e review nao contam; 12 ou mais agentes; abaixo de 2 GB livres segura testes pesados; tech-lead registra o novo teto no CLAUDE.md e nos ADRs" · atributos: confere=rapido; forge=0.47.20
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -1861,3 +1879,21 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 17:02: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-101.md a81e32fd2102c2bb89edee73788dc2a20e088aba826933e644ba7c2b39253de3
 - 2026-11-27 17:02: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-102.md a15df3890c69d61b6e4ccec62b8b537b302167b26acb7e415804ad17c78f75e3
 - 2026-11-27 17:02: Meta nova do dono pelo assistente: zerar o backlog até as 03h. Abertos no quadro das 15:50: 133 (102 Entrada, 14 em andamento, 5 review, 2 QA, 10 bloqueados). E6.551 W3-8 (K-773, K-775), E6.552 W3-11 (K-539, K-575) e E6.553 W3-12 (resto do K-630, front do K-636) disparados. O assistente corrigiu o docmr.sh (worktree - funciona).
+- 2026-11-27 17:03: E6.550 QA do W3-9 aprovado (a07c5be47; fronteiras da regex com 15 casos; 11 de 11 mutantes mortos). Aguarda o review E6.549. 17:02 deploy 9754 refeito com sucesso (o 9753 foi runner).
+- 2026-11-27 17:04: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-25.md 70ca72300b51b4eb25ced067ceb3538f68316400e00e3922e54b3adebeeceac7
+- 2026-11-27 17:05: brief selado docs/briefs/118-varredura-de-sentido-software-architect-14.md 5748a305d5f5e0361c9797047a696b561adf332c79ffe1d43e34c9e2bc4e9e90
+- 2026-11-27 17:05: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-28.md 359323a26c43a6d0d551ff3878b32ca0e3e1c1bfdb8d36af65e6c154fd5b82d6
+- 2026-11-27 17:07: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-181.md a76fdec14bf7fad3ea348b2048ecb5448f5bd604eedc61ac963dfdf804962dfd
+- 2026-11-27 17:07: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-183.md a76fdec14bf7fad3ea348b2048ecb5448f5bd604eedc61ac963dfdf804962dfd
+- 2026-11-27 17:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-182.md e5efef25f7d69437d66ee9d682a0c6195f36922767be2d4c7c5a7310447961ed
+- 2026-11-27 17:08: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-155.md 35f562bbc18fb5cf9b0df3b7e6e9e464f6d227aa27d08cfcb9b5af34e433240d
+- 2026-11-27 17:09: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-184.md bbcc7a985d3928a6f659116309aefeb3e830a6a63bce672cecb49b26eb77c77b
+- 2026-11-27 17:09: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-157.md 8a7d8304004d8a3feb8879df036b744a24573f78a5923b1a54ea846cd748cee0
+- 2026-11-27 17:09: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-183.md 9a167cb0e05c64f30346c1e61f356f4eefe8e2d2349f2b8cde0dd992d84de59c
+- 2026-11-27 17:09: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-156.md 8b91c9aeb8e49458c76c2d1a130ccec0c9dd7502aa096ed02997011830c1b5c3
+- 2026-11-27 17:10: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-103.md 7256589ee485499d989f62d56b02c392bb95fc558bc0e2ff20fe87963997083b
+- 2026-11-27 17:11: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-185.md 4757d985a9077ccb7f4d5b47fff729b154b641d310595ab646817bfdc8021b2c
+- 2026-11-27 17:11: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-158.md 5c564930a55a03df823d0c81277be6af4cfe1f7ef6d97f9b930c326fe2396fd7
+- 2026-11-27 17:11: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-186.md 3ab2913540c316e55015417b38ebecaf8dfec0494a54d3343a9627e08c4f738e
+- 2026-11-27 17:11: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-159.md 338346f55df915cac92563efcb6ef45420f31696b5f5218deb5d6843955f75ff
+- 2026-11-27 17:12: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-23.md 7a51ea7dd85fe803e3e4a226f7ef5cfe8772d4398ca00ac51d5c23d8a7f0b21a
