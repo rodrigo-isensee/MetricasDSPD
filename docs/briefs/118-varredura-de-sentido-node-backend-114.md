@@ -1,0 +1,50 @@
+Agente destino: forge:node-backend
+Pedido: 118-varredura-de-sentido
+Tipo: codigo
+Etapa: codigo   Cobre: E6.574
+
+## Objetivo
+W4-1: testes do back da onda 2. Ordem do dono de 27/11 17:05: no máximo 6 agentes com teste pesado ao mesmo tempo, com a carga abaixo de 12 e pelo menos 4 GB de memória livre (MemAvailable em /proc/meminfo; abaixo de 2 GB não rode teste pesado); você roda só teste leve (vitest de até 3 arquivos na pasta do pacote, tsc de um pacote, eslint e prettier dos arquivos do diff); nada de pronto, cobertura de pasta, suíte pg, playwright ou eslint do repositório, salvo se o brief pedir. Antes de aprovar ou entregar, a branch junta a develop atual. Worktree do front (as de nome front-*): o remoto é gitlab-front; as demais são do back, com o remoto origin. Git em worktree (fetch, merge, commit, push) e pnpm install rodam fora do sandbox. Hook R-CONFORMIDADE: nada de cifrão-parêntese, variável nem crase em comando; script em arquivo e commit com vários -m; heredoc e programa nunca na mesma chamada (grave com Write); parecer só por Write ou Edit. Scratchpad: use uma subpasta própria com o número da etapa. Não mexa em sessões tmux nem mate processo que não seja seu (nada de tmux kill-server, kill-session, pkill ou killall); não rode find a partir de / nem de ~ (os arquivos têm caminho dado no brief). Push sempre com refspec explícito HEAD:refs/heads/<branch> (worktrees em HEAD solto).
+
+## Entregar
+- "E6.574 (node-backend): W4-1, testes do back da onda 2 (K-807, K-809)." (E6.574)
+- (E6.574) (E5) Worktree /home/rodrigoisensee/MetricasDSPD-wt/w4-1 (test/118-w4-1-testes-w2, criada da develop; sem node_modules: pnpm install --frozen-lockfile fora do sandbox). Pacote W4-1: K-807, K-809. Fora de grupo de versão: não mexa em packages/*/src além de teste; se precisar, pare e diga. Leia os cartões no KANBAN.md e o pacote na Parte 7 de docs/agile/plano-24h.md (os arquivos ali são estimados; confira no código e com git log --grep se algo já foi feito, e diga). Para ler documento, use a develop desta worktree, não o checkout principal. Entregar: um commit por cartão, testes que falham antes (asserção no nó ou no valor); tsc, eslint e prettier do diff e vitest dos arquivos tocados verdes; push para origin com refspec HEAD:refs/heads/test/118-w4-1-testes-w2. Relatório com tabela cartão, commit, prova, e Provas e Melhoria vista.
+- (E6.574) Só K-807, K-809. (E1) (E2) (E3) (E4) nada aqui.
+- arquivos: server/tests/, packages/metricas/src/
+
+## Ler
+- comece por `forge-check proximo 118-varredura-de-sentido --etapa E6.574` (passo, dono, bloqueios); regra que só ferramenta verifica vale pelo ID: siga o que a ferramenta disser, sem reler o texto dela
+- docs/pedidos/118-varredura-de-sentido.md: só `## Escopo`, `## Etapas` e `## Decisões` e, do `## Histórico`, só as linhas que este brief cita; nunca o pedido inteiro (economia de tokens da fábrica, regra 4)
+
+## Decisões e restrições (decisões do dono por referência ao bloco do pedido; R-BRIEF)
+- decisões: pedido 118-varredura-de-sentido até a8b58c29ebe5bf8c4224f5388dd068871b51c59d76b5a5ce07964662c776903b (30 linhas DECISÃO DO DONO em 1 fontes: docs/pedidos/118-varredura-de-sentido.md; valem todas, leia-as nas fontes)
+- ADRs citadas no pedido (valem como as decisões): ADR 0038, ADR 0003, ADR 0034, ADR 0020, ADR 0023, ADR 0029, ADR 0041
+- Erro recorrente (30 dias): escopo em 15 · evita: cada item do Entregar cita a etapa `(E<n>)` do pedido; só corta com a marca de corte (R-BRIEF, R-DECISAO)
+- Erro recorrente (30 dias): base em 8 · evita: gere o brief de novo com `--branch`, para o Base-sha real (BRIEF-BASE-ATUAL)
+- Erro recorrente (30 dias): forma em 4 · evita: envie a saída de `forge-check brief mensagem` (cabeçalho, caminho e hash; R-BRIEF)
+
+## Fora do escopo (outras etapas do pedido, sem a marca; R-BRIEF)
+- E1.1, E2.1, E2.2, E3.2, E3.3, E3.4, E3.5, E4.1, E4.2, E4.3, E4.4, E4.5, E4.6, E4.7, E4.8, E4.9, E4.10, E4.11, E4.12, E4.13, E4.14, E4.15, E4.17, E4.18, E5.1, E5.2, E5.3, E5.4, E5.5, E5.6, E5.7, E5.8, E5.9, E5.10, E5.11, E5.12, E5.13, E5.14, E5.15, E5.16 · outras delegações
+- E5.17, E5.18, E5.19, E5.20, E5.21, E5.22, E5.23, E5.24, E5.25, E5.26, E5.27, E5.28, E5.29, E5.30, E5.31, E5.32, E5.33, E5.34, E5.35, E5.36, E5.37, E5.38, E5.39, E5.40, E5.41, E6.1, E6.2, E6.3, E6.4, E6.5, E6.6, E6.7, E6.8, E6.9, E6.10, E6.11, E6.12, E6.13, E6.14, E6.15 · outras delegações
+- E6.16, E6.16b, E6.17, E6.18, E6.19, E6.20, E6.21, E6.22, E6.23, E6.24, E6.25, E6.26, E6.27, E6.28, E6.29, E6.30, E6.31, E6.32, E6.33, E6.34, E6.35, E6.36, E6.37, E6.38, E6.39, E6.40, E6.41, E6.42, E6.43, E6.44, E6.45, E6.46, E6.47, E6.48, E6.49, E6.51, E6.53, E6.54, E6.56, E6.57 · outras delegações
+- E6.58, E6.59, E6.60, E6.61, E6.62, E6.63, E6.64, E6.65, E6.66, E6.67, E6.68, E6.69, E6.70, E6.71, E6.72, E6.73, E6.74, E6.75, E6.76, E6.77, E6.78, E6.79, E6.80, E6.81, E6.82, E6.83, E6.84, E6.85, E6.86, E6.87, E6.88, E6.89, E6.90, E6.91, E6.92, E6.93, E6.94, E6.95, E6.96, E6.97 · outras delegações
+- E6.98, E6.99, E6.100, E6.101, E6.102, E6.103, E6.104, E6.105, E6.106, E6.107, E6.108, E6.109, E6.110, E6.111, E6.112, E6.113, E6.114, E6.115, E6.116, E6.117, E6.118, E6.119, E6.120, E6.121, E6.122, E6.123, E6.124, E6.125, E6.126, E6.127, E6.128, E6.129, E6.130, E6.131, E6.132, E6.133, E6.134, E6.135, E6.136, E6.137 · outras delegações
+- E6.138, E6.139, E6.140, E6.142, E6.143, E6.144, E6.145, E6.146, E6.147, E6.149, E6.152, E6.153, E6.154, E6.155, E6.156, E6.157, E6.158, E6.159, E6.160, E6.161, E6.162, E6.163, E6.164, E6.165, E6.166, E6.167, E6.168, E6.169, E6.170, E6.171, E6.172, E6.173, E6.176, E6.177, E6.178, E6.179, E6.180, E6.181, E6.182, E6.183 · outras delegações
+- E6.186, E6.187, E6.188, E6.189, E6.190, E6.191, E6.193, E6.194, E6.195, E6.196, E6.197, E6.198, E6.199, E6.200, E6.201, E6.202, E6.203, E6.204, E6.205, E6.206, E6.207, E6.208, E6.209, E6.210, E6.211, E6.212, E6.213, E6.214, E6.215, E6.216, E6.217, E6.218, E6.219, E6.220, E6.221, E6.222, E6.223, E6.224, E6.225, E6.226 · outras delegações
+- E6.227, E6.228, E6.229, E6.231, E6.232, E6.233, E6.234, E6.235, E6.236, E6.237, E6.238, E6.239, E6.240, E6.241, E6.242, E6.243, E6.244, E6.245, E6.246, E6.247, E6.248, E6.249, E6.250, E6.251, E6.252, E6.253, E6.254, E6.255, E6.256, E6.257, E6.258, E6.259, E6.260, E6.261, E6.262, E6.263, E6.264, E6.265, E6.266, E6.267 · outras delegações
+- E6.268, E6.269, E6.270, E6.271, E6.272, E6.273, E6.274, E6.275, E6.276, E6.277, E6.278, E6.279, E6.280, E6.281, E6.282, E6.283, E6.284, E6.285, E6.286, E6.287, E6.288, E6.289, E6.290, E6.291, E6.292, E6.293, E6.294, E6.295, E6.296, E6.297, E6.298, E6.299, E6.300, E6.301, E6.302, E6.303, E6.304, E6.305, E6.306, E6.307 · outras delegações
+- E6.308, E6.309, E6.310, E6.311, E6.312, E6.313, E6.314, E6.315, E6.316, E6.317, E6.318, E6.319, E6.320, E6.321, E6.322, E6.323, E6.324, E6.325, E6.326, E6.327, E6.328, E6.329, E6.330, E6.331, E6.332, E6.333, E6.334, E6.335, E6.336, E6.337, E6.338, E6.339, E6.340, E6.341, E6.342, E6.343, E6.344, E6.345, E6.346, E6.347 · outras delegações
+- E6.348, E6.349, E6.350, E6.351, E6.352, E6.353, E6.354, E6.355, E6.356, E6.357, E6.358, E6.359, E6.360, E6.361, E6.362, E6.363, E6.364, E6.365, E6.366, E6.367, E6.368, E6.369, E6.370, E6.371, E6.372, E6.373, E6.374, E6.375, E6.376, E6.377, E6.378, E6.379, E6.380, E6.381, E6.382, E6.383, E6.384, E6.385, E6.386, E6.387 · outras delegações
+- E6.388, E6.389, E6.390, E6.391, E6.392, E6.393, E6.394, E6.395, E6.396, E6.397, E6.398, E6.399, E6.400, E6.401, E6.402, E6.403, E6.404, E6.405, E6.406, E6.407, E6.408, E6.409, E6.410, E6.411, E6.412, E6.413, E6.414, E6.415, E6.416, E6.417, E6.418, E6.419, E6.420, E6.421, E6.422, E6.423, E6.424, E6.425, E6.426, E6.427 · outras delegações
+- E6.428, E6.429, E6.430, E6.431, E6.432, E6.433, E6.434, E6.435, E6.436, E6.437, E6.438, E6.439, E6.440, E6.441, E6.442, E6.443, E6.444, E6.445, E6.446, E6.447, E6.448, E6.449, E6.450, E6.451, E6.452, E6.453, E6.454, E6.455, E6.456, E6.457, E6.458, E6.459, E6.460, E6.461, E6.462, E6.463, E6.464, E6.465, E6.466, E6.467 · outras delegações
+- E6.468, E6.469, E6.470, E6.471, E6.472, E6.473, E6.474, E6.475, E6.476, E6.477, E6.478, E6.479, E6.480, E6.481, E6.482, E6.483, E6.484, E6.485, E6.486, E6.487, E6.488, E6.489, E6.490, E6.491, E6.492, E6.493, E6.494, E6.495, E6.496, E6.497, E6.498, E6.499, E6.500, E6.501, E6.502, E6.503, E6.504, E6.505, E6.506, E6.507 · outras delegações
+- E6.508, E6.509, E6.510, E6.511, E6.512, E6.513, E6.514, E6.515, E6.516, E6.517, E6.518, E6.519, E6.520, E6.521, E6.522, E6.523, E6.524, E6.525, E6.526, E6.527, E6.528, E6.529, E6.530, E6.531, E6.532, E6.533, E6.534, E6.535, E6.536, E6.537, E6.538, E6.539, E6.540, E6.541, E6.542, E6.543, E6.544, E6.545, E6.546, E6.547 · outras delegações
+- E6.548, E6.549, E6.550, E6.551, E6.552, E6.553, E6.554, E6.555, E6.556, E6.557, E6.558, E6.559, E6.560, E6.561, E6.562, E6.563, E6.564, E6.565, E6.566, E6.567, E6.568, E6.569, E6.570, E6.571, E6.572, E6.573, E6.575, E6.576, E6.577, E6.578, E6.579 · outras delegações
+
+## Marca de corte (só item de `## Escopo` retirado, `R-DECISAO`; copie uma linha por item)
+
+## Pronto quando: formato das provas (`R-PROVA`; numere PQ-1, PQ-2… e apague o que não usar)
+- PQ-1 (arquivo): test -e /home/rodrigoisensee/MetricasDSPD-wt/w4-1/package.json · existe
+
+## Relatório
+Até 8 linhas, resultado real; depois o bloco `Provas:`, uma linha por `PQ-n` com a saída copiada da ferramenta, ou "não cumprido" e o motivo. Última linha: `Melhoria vista:` com o problema e a evidência, ou `nenhuma` (`R-DECISAO`).

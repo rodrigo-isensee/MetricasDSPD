@@ -631,6 +631,12 @@
 - E6.571 (node-backend): .env.example do K-627 (nomes também em produção) e Prettier de server/ no format:check.
 - E6.572 (software-architect): regra dos 20 itens no CLAUDE.md e no briefing alinhada às decisões 11a e 18b do dono.
 - E6.573 (react-frontend): K-600 A1, types.ts usa MODOS_APONTAMENTO do pacote em vez de redefinir.
+- E6.574 (node-backend): W4-1, testes do back da onda 2 (K-807, K-809).
+- E6.575 (node-backend): W4-2, testes do K-623b e do O4 (K-799, K-746).
+- E6.576 (react-frontend): W4-6, tático T2 (K-771, K-808, K-815).
+- E6.577 (react-frontend): W4-7, textos da Sustentação (K-716, K-803, K-805).
+- E6.578 (react-frontend): W4-8, testes do W2-F5 e do W2-F7 (K-801, K-802, K-806).
+- E6.579 (react-frontend): W4-12, amostra e unidade (K-778, K-779).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1909,3 +1915,10 @@ DECISÃO DO DONO (2026-11-27 17:07): "CORRECAO DE RECURSOS (dono): WSL com 16 pr
 - 2026-11-27 17:20: brief selado docs/briefs/118-varredura-de-sentido-software-architect-15.md c490d814edb58959e8a645feec4d4bc0f95c8ed921ed5858817c549fd481622f
 - 2026-11-27 17:20: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-104.md 1e625249e05d5bd81c24118b0e0bfa43c4594e8e3ea421daca1868f780f382f7
 - 2026-11-27 17:21: 17:25 W3-8 QA aprovado (3cf9a32e0; A1 e A2 recomendados viram cartão). W3-10 QA reprovado (deb6913e0, A1: teste do cinza 7 do Sem tamanho); volta junto com o review. Novos: E6.571 (.env.example e Prettier de server/), E6.572 (regra dos 20 itens), E6.573 (MODOS do K-600).
+- 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-node-backend-114.md ae139622e72f5e6d64434952fca26974de1ad60e0926a9be61079a77037345b8
+- 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-node-backend-115.md 4178288a818001605089ad38aa706f3bd3640d409f812b82c3c226b6bb6a04f9
+- 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-105.md cf1121f813ae75dae7c8c3c667d8d37b95bd3d25fa8a4f4633b62d5ae58cfffb
+- 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-106.md d6566e6be3f198839d522415067901a4e79b5e92ed82a17d018bb245629d3a40
+- 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-107.md 2503e51552f763b42ccd3cd48de37c3c6b5851ce416ee1c1fd8d0247dd57c5ce
+- 2026-11-27 17:22: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-108.md 5e9f9a6bb8e4f5e052f936fc7c1d8b11c955cecfa92387c6f6f581046794aa44
+- 2026-11-27 17:23: 17:25 W3-12 mesclado no front (!227 b4c371ca). W3-11 QA reprovado (6fab2fc35, A1: teste preferencias.test.tsx:1140 cai também na develop, deixa o CI vermelho); volta única junto com o review. E6.572: regra dos 20 itens já estava certa na develop (a divergência vinha do checkout do Jarvis, desatualizado); só três citações no briefing, na worktree regra20, sem commit. Onda 4 (quadro 17:20: 124 abertos): E6.574 a E6.579 disparados (W4-1, W4-2, W4-6, W4-7, W4-8, W4-12).
