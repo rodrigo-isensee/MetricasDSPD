@@ -454,6 +454,8 @@ describe('bm:ref-sync: centro de custo do setor (K-600 L3)', () => {
     ['centro com sinal', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '-1' }]],
     ['centro vazio', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '' }]],
     ['centro com mais de 10 dígitos', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '12345678901' }]],
+    ['centro zero (K-617)', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '0' }]],
+    ['centro só de zeros (K-617)', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '0000000000' }]],
     ['centro repetido em dois setores', [{ codigo: '27', rotulo: 'Plataformas', centro_custo: '65308' }, { codigo: '23', rotulo: 'Sistemas Corporativos', centro_custo: '065308' }]],
   ])('recusa a carga: %s, sem o valor na mensagem', (_n, setores) => {
     const msg = recusa(comSetores(setores));
