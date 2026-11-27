@@ -61,13 +61,13 @@ Propósito: fixar a data a partir da qual as métricas contam dado, onde essa da
 8. **P3 (13a): o T11 segue a regra geral.** 11/2024 e 12/2024 aparecem como "sem dado". O T11 fica com `historicoCurto` até 31/12/2026, e a janela fica cheia a partir de 01/01/2027.
 9. **P4 (14a): cada dado mantém a própria data de início, com o motivo que já aparece.** A carga do passado não tenta reconstruí-los.
 
-   | Dado                                                          | Começa em                                              | Métricas                                         |
-   | ------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------ |
-   | bloqueios (`DATA_BLOQUEIO_COM_DADO_REAL`)                     | 01/11/2026                                             | O1 (parte de bloqueio), O5, O19, BLOQUEADOS, T10 |
-   | responsáveis por coleta (`O26_INICIO_HISTORICO_RESPONSAVEIS`) | 09/11/2026                                             | O26                                              |
-   | campo 51 (`O12_INICIO_RESPONSABILIDADE`)                      | 16/11/2026                                             | O12 (parte de responsabilidade)                  |
-   | toque                                                         | cerca de 12 semanas antes da primeira carga            | O22                                              |
-   | versões do card                                               | primeira coleta de cada card; para os de 2025, a carga | E6 e o que lê versão                             |
+   | Dado                                                       | Começa em                                              | Métricas                                         |
+   | ---------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------ |
+   | bloqueios (`DATA_BLOQUEIO_COM_DADO_REAL`)                  | 01/11/2026                                             | O1 (parte de bloqueio), O5, O19, BLOQUEADOS, T10 |
+   | responsáveis por coleta (`O26_INICIO_HISTORICO_PASSAGENS`) | 09/11/2026                                             | O26                                              |
+   | campo 51 (`O12_INICIO_RESPONSABILIDADE`)                   | 16/11/2026                                             | O12 (parte de responsabilidade)                  |
+   | toque                                                      | cerca de 12 semanas antes da primeira carga            | O22                                              |
+   | versões do card                                            | primeira coleta de cada card; para os de 2025, a carga | E6 e o que lê versão                             |
 
    A data que vale é a maior entre o corte e o início próprio. A biblioteca ignora o dado anterior ao início próprio, mesmo que a carga o traga. É o caso do campo 51 lido hoje num card de 2025.
 
