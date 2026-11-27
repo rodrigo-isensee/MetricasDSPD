@@ -1,6 +1,6 @@
 # 0029 - Derivação de bloqueio por comparação entre coletas
 
-Estado: proposta. Data: 2026-11-06.
+Estado: substituída em parte pela ADR 0041 em 2026-11-27 (decisão do dono "K-757 = a", 2026-11-27 10:05): os itens 1 (fonte) e 2 (instante) deixam de valer como fonte das métricas a partir da troca da leitura (ADR 0041, item 6); a via A continua gravando com `fonte = 'comparacao'` até a leitura L6. Os itens 3 a 7 continuam valendo, também para a via B. Data: 2026-11-06.
 Propósito: registrar como o bloqueio do BusinessMap vira evento (início e fim) a partir do que já chega ao `stg_card`, e onde o motivo é traduzido. Público: node-backend, software-architect, tech-lead, security-engineer, qa-engineer. Revisão: 2026-12-06.
 
 - Origem: pedido 075 (`docs/pedidos/075-bloqueios-reais.md`), cartão K-204; plano `docs/analises/075-plano.md`, Lote 2a.
@@ -28,3 +28,5 @@ A coleta não grava bloqueios, e as telas de bloqueio mostram "Sem dado real" (p
 ## Critério de reversão
 
 A via B for escolhida pelo dono, ou a prova do lote 6b mostrar evento perdido por `last_modified`.
+
+Disparado em 2026-11-27: o dono escolheu a via B ("K-757 = a"); ver ADR 0041.
