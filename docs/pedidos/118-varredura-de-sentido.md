@@ -402,6 +402,12 @@
 - E6.327 (security-engineer): segurança do K-791.
 - E6.328 (react-frontend): K-756 junta a develop do front (conflito em notas.ts).
 - E6.329 (react-frontend): TABELAS-114 (L1) junta a develop do front.
+- E6.330 (agile-coach): quadro e placar das subidas das 11:30 (back) e 12:05 (front).
+- E6.331 (node-backend): K-713 junta a develop com o K-711 (conflito em criterios.ts).
+- E6.332 (node-backend): volta do K-623b L1 (versão e openapi).
+- E6.333 (node-backend): K-603 deixa a versão própria para a chore de pacotes.
+- E6.334 (tech-lead): K-791 junta a develop nova; K668-B2 confere a linha resolvida em servico.ts.
+- E6.335 (qa-engineer): K668-B2, QA da linha resolvida em servico.ts.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1206,3 +1212,18 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 11:41: Portão rápido no front: K748 (!190) e K774 (!191).
 - 2026-11-27 11:41: E6.328 K-756 juntou a develop do front (a80d029e; fica o texto aprovado do K-756 em notas.ts); reenviado ao portão.
 - 2026-11-27 12:03: E6.329 TABELAS-114 juntou a develop (38139944); contra a develop só resta docs/qa/114-l1.md (o código já entrou pela L4B). E6.325 QA do K-623b L1 aprovado (e011ca33e); A1 recomendado (fase contra etapa no o15.ts) vira cartão; aguarda o review E6.324.
+- 2026-11-27 12:04: 12:03: PACOTES-092 mesclada no back (!295, 49d44ea8). Meta das 12h não atingida: cerca de 41 cartões na homolog pelo placar (38 até 11:20 mais K-618, K-758 e K-762 às 11:30); na develop esperando subida: K626, K583, K684, FC, K748, K774 no front e o grupo 0.9.2 no back.
+- 2026-11-27 12:04: FF no portão do front (12:04).
+- 2026-11-27 12:04: FF (!192) e K744F (!193) mesclados no front. E6.327 segurança do K-791 aprovada (3b67f4ff0); K-791 enviado ao grupo 0.9.2.
+- 2026-11-27 12:06: K-711 mesclado no back (!296, 9f25e603).
+- 2026-11-27 12:06: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-15.md 119f9ef6bb104f5d811fc95d23604a35cc172d617e47444e9ec59688dc03d7cc
+- 2026-11-27 12:07: brief selado docs/briefs/118-varredura-de-sentido-node-backend-67.md 09ba8dbe2b4ba6f6aa0eb1c807736d61f86eaa277e97e4db037850ed13bd90bb
+- 2026-11-27 12:07: Front publicado 12:05 (deploy 9695) com K684, FC, K626, K583, K748, K774, FF, K744F. K-713 recusado por conflito em criterios.ts com o K-711; volta E6.331. E6.330 atualiza quadro e placar.
+- 2026-11-27 12:08: brief selado docs/briefs/118-varredura-de-sentido-node-backend-69.md ad842129da8e235e69ae8eccd98dd05497772a039bc8755c2f54e6b0d3909afd
+- 2026-11-27 12:08: brief selado docs/briefs/118-varredura-de-sentido-node-backend-70.md fb6dca6e4912e21e6dfafd86fcfd63dbc226983ac3062eb568410998c6ce2d6a
+- 2026-11-27 12:09: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-113.md cf95b27f9a00b229cadac7ab622d142a43a71434689933f640db198a09b150b7
+- 2026-11-27 12:09: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-114.md cf95b27f9a00b229cadac7ab622d142a43a71434689933f640db198a09b150b7
+- 2026-11-27 12:10: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-115.md cf95b27f9a00b229cadac7ab622d142a43a71434689933f640db198a09b150b7
+- 2026-11-27 12:10: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-116.md 0c10c6182c472d5b53fa2bcf70b86e3eb2a1c47a9dabe082185b0d8c61b724d9
+- 2026-11-27 12:10: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-107.md da196a8a10b23e78154d641f544b5c89b75c1e2f929352b8c05374def441fcc9
+- 2026-11-27 12:10: K-705 L2 mesclado no back (!297, fa57d2c1). E6.331 K-713 juntou a develop (5cb3355a4), reenviado. E6.319: K-666, K-695, K-789, K-621 juntaram a develop e foram ao grupo 0.9.2; K668-B2 revalida a linha de servico.ts (E6.334 e E6.335); K-791 junta a develop de novo (E6.334). K-623b L1 volta de versão e openapi (E6.332); K-603 tira a versão própria (E6.333). Quadro 12:05: ~54 na homolog.

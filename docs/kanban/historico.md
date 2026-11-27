@@ -1079,3 +1079,19 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T11:23:21-03:00 | K-727 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
 | 2026-11-27T11:23:21-03:00 | K-682 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
 | 2026-11-27T11:23:22-03:00 | K-692 | Entrada | Pronto | homolog do front 11:20 (deploy 9689, 97dc07d6); mesclado no front pelo MR da ordem do dia, ver pedido 118 E6.315 · custo total: lacuna |
+| 2026-11-27T12:08:19-03:00 | K-618 | Entrada | Pronto | homolog do back 11:30 (deploy 9691, 0.9.1); MR !291, marcas de correção com 19/11; review e QA aprovados (E6.301, E6.302) · custo total: lacuna |
+| 2026-11-27T12:08:19-03:00 | K-762 | Entrada | Pronto | homolog do back 11:30 (deploy 9691, 0.9.1); MR !293 junto do K-758; revalidado E6.310 e E6.311 · custo total: lacuna |
+| 2026-11-27T12:08:20-03:00 | K-626 | Em andamento | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front (!188); review E6.143, QA E6.149 · custo total: lacuna |
+| 2026-11-27T12:08:20-03:00 | K-583 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front (!189); review E2.77, QA E2.78 · custo total: lacuna |
+| 2026-11-27T12:08:20-03:00 | K-684 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front (!186) · custo total: lacuna |
+| 2026-11-27T12:08:21-03:00 | K-685 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FC (!187) · custo total: lacuna |
+| 2026-11-27T12:08:21-03:00 | K-688 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FC (!187); a parte do id interno no nome da coluna é do K-762 (back) · custo total: lacuna |
+| 2026-11-27T12:08:21-03:00 | K-690 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FC (!187) · custo total: lacuna |
+| 2026-11-27T12:08:22-03:00 | K-748 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front (!190); review E6.235, QA E6.236 · custo total: lacuna |
+| 2026-11-27T12:08:22-03:00 | K-774 | Em andamento | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front (!191); review E6.201, QA E6.202 · custo total: lacuna |
+| 2026-11-27T12:08:22-03:00 | K-730 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
+| 2026-11-27T12:08:23-03:00 | K-721 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
+| 2026-11-27T12:08:23-03:00 | K-723 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
+| 2026-11-27T12:08:23-03:00 | K-724 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
+| 2026-11-27T12:08:24-03:00 | K-725 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
+| 2026-11-27T12:08:24-03:00 | K-726 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
