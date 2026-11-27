@@ -744,6 +744,12 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.459 (node-backend): K-668 B1 junta a develop nova e cobre o ramo de coleta.ts que caiu abaixo de 100% no lote do back.
 - E18.460 (tech-lead): revalida o review do K-668 B1 com a develop nova e o teste de cobertura.
 - E18.461 (qa-engineer): revalida o QA do K-668 B1 com a develop nova e o teste de cobertura.
+- E18.462 (node-backend): K-668 B2 regenera o openapi com o sem-projeto no filtro projeto.
+- E18.463 (tech-lead): revalida o review do K-668 B2.
+- E18.464 (qa-engineer): revalida o QA do K-668 B2.
+- E18.465 (security-engineer): revalida a segurança do K-668 B2.
+- E18.466 (node-backend): K-668 B2 junta a versão 0.9.1 e acerta os textos de versão.
+- E18.467 (qa-engineer): K-668 B2, forma do parecer de QA e conferência da 0.9.1.
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -2618,3 +2624,14 @@ DECISÃO DO DONO (2026-11-26 22:05): K-603 R1, dono 26/11 22:05 via assistente: 
 - 2026-11-27 06:15: E18.459: K-668 B1 com a develop nova e coleta.ts a 100% (43c336119; teste do ramo info do aviso da hierarquia). Revalidações E18.460 e E18.461.
 - 2026-11-27 06:17: E18.461: QA do K-668 B1 revalidado APROVADO (1ed587fea local; mutante info para warn morre). Aguarda o review E18.460.
 - 2026-11-27 06:19: E18.460: review do K-668 B1 revalidado APROVADO (140d412a7 no origin). K-668 B1 de volta à fila do back (k668b1-volta-jarvis.txt).
+- 2026-11-27 06:55: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-189.md fcdcb849786c449595b819fc9bb2e3a52acf95a392f42d23027094259f79a9fb
+- 2026-11-27 06:58: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-215.md ef63b627ad9dd0489354229cdf50bf12891269003c0ac80b2e172ffe5aca13ec
+- 2026-11-27 06:58: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-155.md c8e92fb9cf85b60b7de37a8d8dcc562332a03a6d85ebdc45077fd3e1c5fd5630
+- 2026-11-27 06:58: brief selado docs/briefs/113-como-ler-para-leigos-security-engineer-36.md 4322004fc6599bc06bcab19d02a164931d4958716a9eaa87b7384a1c42f303da
+- 2026-11-27 06:59: E18.464: QA do K-668 B2 revalidado APROVADO com ressalvas (b0e78217c local; plataforma2 35 de 35). Aguarda review E18.463 e segurança E18.465.
+- 2026-11-27 07:00: E18.465: segurança do K-668 B2 revalidada APROVADA (parecer gravado sem commit; gitleaks limpo). Pendente: o frontmatter do QA usa valor inválido em parecer (forge-check docs); corrigir antes do push. Aguarda o review E18.463.
+- 2026-11-27 07:03: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-190.md 9f37bb8bf7e7a5745553e2e556b1ac5df161c36d68aa82fefb161c14a0713ee8
+- 2026-11-27 07:03: E18.463: review do K-668 B2 revalidado APROVADO (dd7a0c3d5 no origin); A3 textos de versão errados. DECISÃO DO TIME: K-668 B2 vai na 0.9.1 (muda packages/metricas/src e sai depois da 0.9.0); E18.466 junta a 0.9.1 e acerta os textos. Falta o QA acertar o campo parecer do frontmatter.
+- 2026-11-27 07:05: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-156.md b8463d969292ab90f7fbbeaa660075db1a666f79b6f114a33a8bdb2b113da5d1
+- 2026-11-27 07:05: E18.466: K-668 B2 na 0.9.1 (933a5c625 no origin; textos de versão citam 0.9.1; parecer de segurança commitado). E18.467: QA acerta a forma do parecer e confere o openapi.
+- 2026-11-27 07:07: E18.467: parecer de QA do K-668 B2 na forma (52d63716c no origin; openapi em dia; plataforma2 35 de 35). K-668 B2 no grupo da 0.9.1 (k668b2-091-jarvis.txt).

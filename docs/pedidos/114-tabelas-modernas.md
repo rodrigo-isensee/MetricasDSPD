@@ -58,6 +58,10 @@ ORDEM DO DONO (2026-11-26 08:05): "as tabelas deveriam ser mais modernas permiti
 - E2.33 (react-frontend): L4b junta as branches do lote do front com que conflitou no tatico.test.tsx e acerta os dois testes.
 - E2.34 (tech-lead): revalida o review do L4a2 e do L4b depois da junção com as branches do lote.
 - E2.35 (qa-engineer): revalida o QA do L4a2 e do L4b depois da junção com as branches do lote.
+- E2.36 (react-frontend): tabelas L1 a L4a, cobertura de branches de 100% em BarraCelula, TabelaDados e ordenacao.
+- E2.37 (tech-lead): revalida o review das tabelas L1 a L4a com a cobertura.
+- E2.38 (qa-engineer): revalida o QA das tabelas L1 a L4a com a cobertura.
+- E2.39 (react-frontend): L4b e K-766 juntam a L1 com a cobertura nova.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:02): Dono 26/11 08:05 na sessão; cartão K-652 → "as tabelas deveriam ser mais modernas permitir escolher quantas linhas a pessoa quer ver, permitir reordenar ao clicar nas colunas, peca ao ux que faca melhorias para deixar o layout mais moderno usando mais recursos." · cartão: E1
@@ -144,3 +148,10 @@ DECISÃO DO TIME (2026-11-26 22:21): Decisão do time (tech-lead E2.20 e Jarvis)
 - 2026-11-27 05:03: E2.33: L4b juntou textos do Tático e PF-1 (27f802e0 local) e acertou dois testes (T7 região com legenda nova; T5 lista com o texto da k660); tatico 27 de 27. Revalidações E2.34 e E2.35.
 - 2026-11-27 05:05: E2.35: QA do L4a2 e L4b revalidado na junção APROVADO (b39c76ae local; mutante do nome da região morre). Aguarda o review E2.34.
 - 2026-11-27 05:05: E2.34: review do L4a2 e L4b revalidado na junção APROVADO (50afb54d). L4B de volta à fila do front no head b39c76ae (l4b-volta-jarvis.txt).
+- 2026-11-27 06:31: brief selado docs/briefs/114-tabelas-modernas-react-frontend-15.md 8c5474f4c7c4149a3afb7ceb0b105d7b86250765ee666f95a2a92c2df4b1e3d8
+- 2026-11-27 06:37: brief selado docs/briefs/114-tabelas-modernas-tech-lead-14.md 14274ca7f5e3849a41c864adc47245ee0c74ee4046719de151e531b9b7d55329
+- 2026-11-27 06:37: brief selado docs/briefs/114-tabelas-modernas-qa-engineer-10.md f75c966fc8dbb5136b6688fd1dcf979d0f9f07c1fb0383e32fd5eb94d0c3fd2b
+- 2026-11-27 06:37: E2.36: tabelas L1 a L4a a 100% de branches (69464cd8 no gitlab-front; testes novos e quatro ramos inalcançáveis tirados). Revalidações E2.37 e E2.38. Depois: a L4b e o K-766 juntam a L1 nova.
+- 2026-11-27 06:41: E2.37: review das tabelas L1 a L4a revalidado APROVADO (1b560982 no gitlab-front; ramos tirados eram inalcançáveis). Aguarda o QA E2.38.
+- 2026-11-27 06:43: brief selado docs/briefs/114-tabelas-modernas-react-frontend-16.md a58bb00adc5d187748c7858cff4d1b827bcbb9fc731d2138a9aa3dc963fe980c
+- 2026-11-27 06:43: E2.38: QA das tabelas L1 a L4a revalidado APROVADO (1c8cb0fe local; MA a ME mortos, MF equivalente). TABELAS-114 de volta à fila do front. E2.39: L4b e K-766 juntam a L1 nova.

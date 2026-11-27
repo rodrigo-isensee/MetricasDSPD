@@ -309,6 +309,12 @@
 - E6.234 (react-frontend): volta única do K-748 com os achados do review, do QA e da UX.
 - E6.235 (tech-lead): revalida o review do K-748 depois da volta única.
 - E6.236 (qa-engineer): revalida o QA do K-748 depois da volta única.
+- E6.237 (react-frontend): K-741 front, cobertura de branches de 100% em previsao.tsx.
+- E6.238 (react-frontend): grupo FB, cobertura de branches de 100% em useFiltros, visão geral e destinoCartao.
+- E6.239 (tech-lead): revalida o review do front do K-741 com o teste de cobertura.
+- E6.240 (qa-engineer): revalida o QA do front do K-741 com o teste de cobertura.
+- E6.241 (tech-lead): revalida o review do grupo FB com a cobertura.
+- E6.242 (qa-engineer): revalida o QA do grupo FB com a cobertura.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -921,3 +927,20 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 06:06: E6.234: volta única do K-748 entregue (7755745c; tsc -b rc 0; 24 arquivos de Amostra pequena verdes). Revalidações E6.235 e E6.236.
 - 2026-11-27 06:08: E6.235: review do K-748 revalidado APROVADO (59926ec9 no gitlab-front). Aguarda o QA E6.236.
 - 2026-11-27 06:12: E6.236: QA do K-748 revalidado APROVADO (5178935f local; 24 arquivos verdes; M3 morto). K-748 à fila do front (k748-lote-jarvis.txt). Lote do back: metade 1 vermelha por cobertura de coleta.ts (K-668 B1); K-668 B1 tirado; E18.459 cobre. Só o K-600 L4b entrou na develop; publicação ainda não rodou.
+- 2026-11-27 06:30: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-58.md a93d0bad190b1c3b2123ca9c2c3222fd5ca1738a4f551265d97e93a7dc82c8da
+- 2026-11-27 06:31: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-59.md 490ccffcd494e58ac02eb90fa4e608b44be38c8d60c25dff108fc11b8e17cc52
+- 2026-11-27 06:31: Lote do front de 20 VERMELHO na cobertura de branches (99,74%): TABELAS-114 (BarraCelula, TabelaDados, ordenacao), K-741 front (previsao.tsx) e FB (useFiltros, visão geral, destinoCartao). Os três cobrem (E2.36 no 114, E6.237, E6.238); front relançado com 19 sem eles (e sem L4B e K-766, que dependem da 114). Back com 13 e a 0.9.0 desde 06:30.
+- 2026-11-27 06:35: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-77.md 178d631ba27918f96e984e4e445cbe70da67dbd0d3c92f537a286812dd3327ff
+- 2026-11-27 06:35: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-81.md 92d94931199340fca1c99b300906d8b112062924d93d966cd482f4aa6133f7b7
+- 2026-11-27 06:35: E6.237: K-741 front com previsao.tsx a 100% de branches (797d7aa3 no gitlab-front). Revalidações E6.239 e E6.240.
+- 2026-11-27 06:38: E6.239: review do front do K-741 revalidado APROVADO (fad83e52 no gitlab-front; ramo da linha 446 coberto pelo teste novo). Aguarda o QA E6.240.
+- 2026-11-27 06:43: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-78.md 88b7db3a3b8912e0b7e4ce4d9a6e13c635c2481d0f12791c3306372053034e1d
+- 2026-11-27 06:43: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-82.md 9dfa79a2033e16da05231ca04bf90fd7f1145d5a84f465e0d562791725c18057
+- 2026-11-27 06:44: E6.238: FB com destinoCartao, textos e VisaoGeralPage a 100% de branches (b580b89c); useFiltros a conferir com a pasta inteira. Revalidações E6.241 e E6.242. Achado: motivo de sem dado real cru na Visão geral (VisaoGeralPage.tsx:365, sem fraseDoMotivo) vira cartão.
+- 2026-11-27 06:44: E6.240: QA do front do K-741 revalidado APROVADO (e90110de local; M10 morre). K741F de volta à fila do front (k741f-cov-jarvis.txt). TABELAS-114 enviada (1c8cb0fec).
+- 2026-11-27 06:48: Lote do back de 13 VERMELHO no openapi gerado = versionado: o K-668 B2 acrescenta sem-projeto ao filtro projeto sem regenerar o openapi.json. Assistente roda a metade sem ele; depois, K-668 B2 junta a develop e regenera. E2.39: L4b (bafd9f0c) e K-766 (7e78fda6) juntaram a L1 nova sem conflito.
+- 2026-11-27 06:49: E6.241: review do FB revalidado APROVADO (9d349ac4 no gitlab-front); cobertura de useFiltros com a pasta inteira não medida (máquina ocupada): o próprio lote do front mede; A4 recomendado (comAba supõe #). Aguarda o QA E6.242.
+- 2026-11-27 06:50: E6.242: QA do FB revalidado APROVADO (30b053bf local; 13 de 14 mutantes mortos; A2 recomendado: segmento único com chave não nula). FB de volta à fila do front (fb-cov-jarvis.txt).
+- 2026-11-27 07:07: Metade 1 do lote do back (PACOTES-090, K-700, PN-1, K-705 L1 e L2, K-612): pronto e pg VERDES; e2e caiu sem rodar por porta 4173 ocupada pelo e2e do front em paralelo. Pedido ao assistente: rodar de novo só o e2e quando a porta estiver livre e publicar (back-e2e-porta-jarvis.txt).
+- 2026-11-27 07:08: Bloqueio de ambiente: dois vite preview órfãos (pais 1234087 e 1234340, desde 06:20, de um lote do front interrompido) prendem as portas 4173 e 4174; todo e2e cai com already used. O assistente teve o encerramento negado pelo classificador e deixou ao dono. Comando exato ao dono: kill 1234087 1234219 1234237 1234340 1234459 1234482.
+- 2026-11-27 07:16: 07:16: portas 4173 e 4174 livres (os vite preview órfãos não existem mais). Assistente avisado para rodar de novo o e2e da metade 1 e publicar a 0.9.0 (portas-livres-jarvis.txt).
