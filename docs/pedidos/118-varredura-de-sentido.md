@@ -605,6 +605,7 @@
 - E6.530 (tech-lead): revalida o review do W3-1 depois da volta E6.516 (com o K-734).
 - E6.531 (qa-engineer): revalida o QA do W3-1 depois da volta E6.516 (com o K-734).
 - E6.532 (react-frontend): volta do K-714 (A1 do QA, teste com prioridade marcada; texto da UX).
+- E6.533 (qa-engineer): revalida o QA do K-714 depois da volta E6.532.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1812,3 +1813,6 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:38: Portão 16:37: swagger 9.9.5 (resultado em portao-SWAGGER-995-ASSISTENTE-163745).
 - 2026-11-27 16:39: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-96.md f53d0e1a204f92ea885bfd5f6c6243be3990c761a620d0b9a03d12bc9af1f7ce
 - 2026-11-27 16:39: Portão 16:37: swagger 9.9.5 verde e na develop do back (!326 b0f7c131). E6.521 QA do K-714 reprovado só por teste (A1: nenhum teste marca prioridade; c4f85150); volta E6.532 com o teste do QA e o texto da UX.
+- 2026-11-27 16:40: E6.529 segurança da B1a aprovada (19c29dcfc; manifestos iguais à develop, cálculo puro na biblioteca). Aguarda review E6.527 e QA E6.528.
+- 2026-11-27 16:41: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-149.md 31418176feca5e03f7cfd867b511435395bb6a7e23c25f85005e3664d20e39f3
+- 2026-11-27 16:41: 16:39 homolog do back publicada com o swagger 9.9.5 (deploy 9746). E6.532 volta do K-714 (5f7606e5, outro repositório); QA E6.533.
