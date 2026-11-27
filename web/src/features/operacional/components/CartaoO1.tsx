@@ -64,11 +64,6 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             }
             textoCompleto={`WIP de hoje: ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ''}`}
           />
-          {!temLimite && (
-            <p className="text-sm text-texto-2" data-testid="o1-sem-limite">
-              {SEM_LIMITE}.
-            </p>
-          )}
           {temLimite && (
             <p className="text-sm text-texto-2" data-testid="o1-dias-dentro">
               {`Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`}

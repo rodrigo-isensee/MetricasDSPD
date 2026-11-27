@@ -140,9 +140,11 @@ describe('O1 número grande (K-587)', () => {
     const el = await cartao('O1')
     const g = within(el).getByTestId('o1-wip-hoje')
     expect(g).toHaveTextContent('5')
-    expect(within(el).getByTestId('o1-sem-limite')).toHaveTextContent(
+    expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
       'Sem limite definido para todas as equipes do recorte',
     )
+    expect(el.textContent.match(/Sem limite definido/g)).toHaveLength(1)
+    expect(within(el).queryByTestId('o1-sem-limite')).not.toBeInTheDocument()
     expect(g.textContent).not.toMatch(/limite 0/)
     expect(el.textContent).not.toMatch(
       /0 de 0|Dias dentro do limite|limite 0|limite de 0|ficou dentro/i,
@@ -178,7 +180,7 @@ describe('O1 número grande (K-587)', () => {
     )
     const el = await cartao('O1')
     expect(el.textContent).not.toMatch(/Limite somado/)
-    expect(within(el).getByTestId('o1-sem-limite')).toHaveTextContent(
+    expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
       'Sem limite definido para todas as equipes do recorte',
     )
   })
@@ -195,7 +197,7 @@ describe('O1 número grande (K-587)', () => {
       }),
     )
     const el = await cartao('O1')
-    expect(within(el).getByTestId('o1-sem-limite')).toHaveTextContent(
+    expect(within(el).getByTestId('leitura-O1')).toHaveTextContent(
       'Sem limite definido para esta equipe',
     )
     expect(el.textContent).not.toMatch(/todas as equipes/)
