@@ -944,6 +944,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: o E7 passa a 
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: gravar marca de correção com 19/11 sem apagar a antiga (P-K618-1) → "K-618 = a" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 13:18): 27/11 13:13, pelo assistente: a coluna Bloqueado conta como Em produção (não a recomendação); Aguardando RDM conta como Aguardando GMUD → "K-623b 2.5 Bloqueado (quadro 79, fase Producao) = b; 2.6 Aguardando RDM (quadro 79) = a" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 13:19): 27/11 13:10, pelo assistente: Aguardando CR do quadro 79 conta como Desenvolvimento pronto; Aguardando QA do quadro 79 como Revisão pronta; Ready to Archive como Em produção; Reavaliar do quadro 24 fica sem etapa; nenhuma fase muda → "K-623b 2.1 Aguardando CR = a; 2.2 Aguardando QA = a; 2.3 Ready to Archive = a; 2.4 Reavaliar = b" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 16:02): K-627, pergunta 37 (apontamento diário por pessoa), respondida às 12:30 de 27/11, repassada pelo assistente às 16:01 → "pode fazer e ignroar a regra eu quero ver as pessoas." · atributos: confere=rapido; forge=0.47.20
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
