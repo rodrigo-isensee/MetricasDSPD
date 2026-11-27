@@ -5,6 +5,7 @@ import {
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E5_DADO_REAL,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
+  VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_T12_DADO_REAL,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
@@ -59,13 +60,21 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect(origemDaMetrica('E4')).toBe('real') // K-494 (E4.64): no mapa real
   })
 
-  it('L6: E6 registra a mudança de critério de 2026-11-21, afetando só ela, sem entrar no mapa real', () => {
+  it('L6: E6 registra a mudança de critério de 2026-11-21, afetando só ela', () => {
     const v = VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO
     expect([...v.afeta]).toEqual(['E6'])
     expect(v.id).toBe('criterio-2026-11-21-e6-compromisso-coluna-comprometido')
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
-    expect(origemDaMetrica('E6')).not.toBe('real')
+  })
+
+  it('K-758 (Q-18, pedido 118, E6.70): E6 registra a versão de 2026-11-26, afetando só ela', () => {
+    const v = VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA
+    expect([...v.afeta]).toEqual(['E6'])
+    expect(v.id).toBe('criterio-2026-11-26-e6-prazo-que-some-e-volta')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+    expect(origemDaMetrica('E6')).toBe('real') // K-471 (E6.70): no mapa real
   })
 
   it('O21 (34a): registra a mudança de critério de 2026-11-24, afetando só o O21', () => {

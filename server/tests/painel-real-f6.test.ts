@@ -85,7 +85,7 @@ function banco(o: OpcoesReal = {}): Respondedor {
 }
 const leituras = (chamadas: Chamada[], tabela: RegExp): number => chamadas.filter((c) => tabela.test(c.texto)).length;
 // só a leitura dos cards (a do primeiro toque, `toque_situacao IN`, é outra consulta: pedido 105, O22 B8)
-const NA_REAL = /FROM r_dspd_bm\.dim_card(?![^;]*toque_situacao IN)/;
+const NA_REAL = /FROM r_dspd_bm\.dim_card\b(?![^;]*toque_situacao IN)/;
 const NO_SEED = /FROM dspd_bm\.dim_card/;
 const AC_REAL = /FROM r_dspd_ac\.dim_chamado/;
 const AC_SEED = /FROM dspd_ac\.dim_chamado/;

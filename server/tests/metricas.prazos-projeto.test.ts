@@ -81,9 +81,6 @@ describe('lerPrazosDosProjetos e datasProjetoDeVersoes (pedido 110, L6)', () => 
 });
 
 describe('E6 na base real: o server entrega o histórico do prazo e a biblioteca decide (pedido 110, L6)', () => {
-  const mapaReal = METRICAS_ORIGEM_REAL as Set<MetricaId>;
-  beforeAll(() => { mapaReal.add('E6'); });
-  afterAll(() => { mapaReal.delete('E6'); });
 
   type RE6 = { projetos: { cardId: string; deslizeDiasUteis: number; replanejamentos: number }[]; semData: number; semEntradaNoCompromisso: number };
   const e6 = async (d: Dados) => {

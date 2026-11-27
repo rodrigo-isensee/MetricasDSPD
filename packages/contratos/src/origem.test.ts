@@ -84,6 +84,7 @@ describe('origemDaMetrica (H-13)', () => {
         ...['E5'], // pedido 110 (L2)
         ...['E1', 'E9', 'EI_FL3'], // pedido 110 (L3, Q-5)
         ...['E4'], // pedido 111 (K-494, E4.64)
+        ...['E6'], // pedido 112 (K-471; pedido 118, E6.70)
       ].sort(),
     )
   })
