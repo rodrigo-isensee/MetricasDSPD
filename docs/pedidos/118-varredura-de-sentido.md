@@ -576,6 +576,8 @@
 - E6.501 (ux-designer): K-627, especificação da visão diária por pessoa na aba Apontamento.
 - E6.502 (tech-lead): code review do W3-1 (K-686).
 - E6.503 (qa-engineer): QA do W3-1 (K-686).
+- E6.504 (tech-lead): code review do W3-2 (K-708) e situação da B1a (fix/115-b1a-meses-parciais).
+- E6.505 (qa-engineer): QA do W3-2 (K-708).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -633,6 +635,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: prazo que som
 DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o número interno só quando o nome é único; repetido vira Em andamento (1) e (2) (P-K762-1) → "K-762 = a" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente → "PEDIDO DO DONO para acelerar (zerar ate meia-noite; estamos em ~8 cartoes/h, precisamos de ~16/h), nesta ordem: 1) AGORA, conciliacao da Entrada e de Em andamento com origin/develop, gitlab-front/develop e as homologs: cartao ja entregue vai para Pronto com a evidencia, como nas conciliacoes de 04:00 e 20/11; atualize o quadro com a contagem nova. 2) Grupos de versao: item que atrasar mais de 30 min passa para o grupo seguinte, o grupo sobe com o que esta pronto. 3) Revisao e QA: mais agentes so de revisao (leve); testes pesados ate 4 ao mesmo tempo enquanto a carga estiver abaixo de 8. 4) Pacotes pequenos (1 a 3 cartoes) mandados assim que prontos. 5) Bloqueados e o que depende do Acelerato ou da infraestrutura: registre o motivo e nao gaste agentes neles hoje. Atualize o quadro a cada subida." · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 16:05): respostas do dono às 12:30 ao dono-devops-1220.md, repassadas pelo assistente (assistente-ASSISTENTE-122751); registradas às 16:05 por ERRO-JARVIS (a mensagem das 12:28 se perdeu numa troca de sessão; as perguntas K-627 e K-754 foram refeitas sem necessidade) → "A1 K-757 = b (historico de bloqueios desde 01/01/2025). A2 K-754 = a (horas vazias = nao sabemos; sem o aviso falso, o cartao diz que as horas nao chegaram). A3 K-750 = a (O7 segue o periodo escolhido)." · atributos: confere=rapido; forge=0.47.20
+DECISÃO DO DONO (2026-11-27 16:11): resposta do dono à pergunta das 16:10, pelo assistente às 16:11 → "DECISAO DO DONO K-734 = a: o bloco Estrategico da Visao geral mostra os quatro com dado real (entregas de projeto, portfolio, frentes e tempo de projeto), so como informacao (numero e de quando e), sem meta e sem alerta; os dois sem dado ficam fora ate terem dado." · atributos: confere=rapido; forge=0.47.20
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -1728,3 +1731,6 @@ DECISÃO DO DONO (2026-11-27 16:05): respostas do dono às 12:30 ao dono-devops-
 - 2026-11-27 16:10: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-165.md 3024251e80615f48859db7ae2a189c4db3d6cfd3069eaafbe0b5af0bce666ccb
 - 2026-11-27 16:10: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-140.md f9789e9c65b92ffbc6ac37334a9062f1bd314199de36b40f285eddf531a27b6e
 - 2026-11-27 16:10: E6.491 W3-1: K-686 entregue (b54c7dfb6, campo semLimite no O1 da Visão geral); portões E6.502 e E6.503. K-734 parado: pergunta ao dono enviada (bloco Estratégico da Visão geral com os indicadores de dado real, só informativos, recomendação a). Front publicado 16:06 com o W2-F9 (deploy 9745).
+- 2026-11-27 16:12: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-166.md 321e4d5f7d9bff32c98003881cae12985d8966bb075fb13d84e9b5eb6a1794c9
+- 2026-11-27 16:12: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-141.md 3a66e8157f1ac9d488c8114c3cd48b296d1bfea8bcffe255ed9ccd3e3421bb62
+- 2026-11-27 16:12: K-734 = a gravado (16:11); vai na volta do W3-1 depois dos portões. E6.492 W3-2: K-708 entregue (7013b90a2; semAgenteFora e semPrimeiroAtendimento no S2, nenhuma taxa muda); K-732 depende da B1a (fix/115-b1a-meses-parciais, QA revalidado, fora da develop); portões E6.504 (com a situação da B1a) e E6.505. E6.497 segurança aprovou as subidas do PR #558: o front já tem; no back, cartão novo de @fastify/swagger 9.9.5; o parecer docs/security/118-pr558-dependabot.md está na árvore principal, sem commit (o Jarvis não grava docs/security). Pergunta ao dono enviada: K-714 (filtro esconde equipes sem chamado, recomendação a).
