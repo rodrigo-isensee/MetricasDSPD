@@ -570,6 +570,10 @@
 - E6.495 (node-backend): K-754, O1 com a fonte de horas vazia fica sem informação (decisão do dono A2 = a).
 - E6.496 (tech-lead): destino dos PRs #549 e #557 do GitHub.
 - E6.497 (security-engineer): parecer sobre o PR #558 do dependabot (dependências de produção).
+- E6.498 (node-backend): volta do grupo 0.12.0, A1 do QA (dominio-businessmap.pg conta as linhas de etapa_deteccao_coluna).
+- E6.499 (qa-engineer): revalida o QA do grupo 0.12.0 só no dominio-businessmap.pg.
+- E6.500 (software-architect): K-627, desenho da visão diária por pessoa na aba Apontamento (exceção da linha 16 do CLAUDE.md, decisão do dono de 27/11).
+- E6.501 (ux-designer): K-627, especificação da visão diária por pessoa na aba Apontamento.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1714,3 +1718,8 @@ DECISÃO DO DONO (2026-11-27 16:05): respostas do dono às 12:30 ao dono-devops-
 - 2026-11-27 16:05: E6.489 QA da integração do grupo 0.12.0 reprovado só pelo A1 (dominio-businessmap.pg: a soma esperada não conta etapa_deteccao_coluna, 826 contra 480; produção correta); todas as outras suítes pg e vitest verdes; o QA juntou a develop (b54842565). Volta única depois do review E6.488. E6.495 K-754 disparado. #549 no GitHub: o fechamento pelo Jarvis foi negado pela permissão; fica aberto (o dono ou o tech-lead fecha).
 - 2026-11-27 16:06: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-164.md 1e0a590129c8bad81c7f58abec4409e13b156cb3be7efa5b98435ae54c568f3f
 - 2026-11-27 16:06: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-20.md c257eb4f9fae8e3202e0d033ee4ad6920d0e21db96d2e1427275b6abae2a6104
+- 2026-11-27 16:07: E6.496 não disparada: a permissão negou repassar ao tech-lead o fechamento dos PRs #549 e #557 depois de negar ao Jarvis; não se contorna. Os dois ficam para o dono fechar (comandos exatos entregues). E6.497 segurança avalia o #558.
+- 2026-11-27 16:08: brief selado docs/briefs/118-varredura-de-sentido-node-backend-102.md 793c2f470dd4536ee8279096e418b5c39a2b26754a0e4c5c2efdace262c13245
+- 2026-11-27 16:09: brief selado docs/briefs/118-varredura-de-sentido-software-architect-12.md 60a59bf09c31cb2e69dbba373bf113221a6ac7bbb17d0b24d780181eb8680362
+- 2026-11-27 16:09: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-26.md 588da69c2aa6f08b78e52ca0723e07fb926cc3d045e46601b85821c16efd26ea
+- 2026-11-27 16:09: K-627: a exceção da aba Apontamento já estava no CLAUDE.md (linha 16, decisão de 01/11); o assistente acrescentou a visão diária por pessoa (decisão de 27/11, !325 3edf930f6). ERRO-JARVIS: eu disse ao dono que a regra barrava, sem ler a exceção existente. Discovery: E6.500 arquiteto e E6.501 UX. E6.488 review da integração 0.12.0 aprovado (cda202d7f); volta E6.498 do A1 do QA.
