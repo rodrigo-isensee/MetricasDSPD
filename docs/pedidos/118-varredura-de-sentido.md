@@ -544,6 +544,7 @@
 - E6.469 (qa-engineer): revalida o QA do W2-F7 parte 1 depois da volta E6.467.
 - E6.470 (node-backend): cadeia do grupo 0.11.0 recebe os pareceres finais (só docs), para o squash em série não dar conflito add/add.
 - E6.471 (tech-lead): code review do W2-B1 (K-759 e K-785, só testes) e situação do L4b do K-600.
+- E6.472 (react-frontend): W2-F9 front, K-771 e os recomendados dos pacotes W2-F5, W2-F7 e W2-F8, empilhado no W2-F7.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1622,3 +1623,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:14: E6.456 review dos cinco do grupo 0.11.0 aprovado (BA 202ba4eb1, K-663 6efabbaa4, K-728 ffd82d17a, K-741 773a65e28, PN-4 bfd9b2d86). E6.470 leva os pareceres finais pela cadeia (só docs) antes de mandar ao assistente. E6.468 review do W2-F7 parte 1 aprovado (ffb745d2, outro repositório); aguarda o QA E6.469.
 - 2026-11-27 15:14: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-157.md a8a0af25d19285b2f909c0bfb9f0a5ceb23104b00fc827a5581dc9d9f0382ebe
 - 2026-11-27 15:14: E6.466 W2-B1 em parte: K-759 (d5b7ca5ad) e K-785 (91207be74), só testes; K-760 parado: a carga do L4b do K-600 (32ee494e7, feature/113-k600-l4b-carga) não está na develop nem no K-600 modos. Review E6.471 também diz se o L4b entra no grupo 0.12.0. Mutantes rodados na worktree solo (revertidos).
+- 2026-11-27 15:15: E6.469 QA do W2-F7 parte 1 aprovado (7472c3df, outro repositório); os três portões aprovados; mandado ao assistente. Depois dele, K-771 (T2 com sleAmostraPequena) e a tela do K-600 (quando a 0.12.0 sair) seguem pelo front em 0.10.0 ou mais.
+- 2026-11-27 15:16: Portão 15:16: W2-F5 (resultado em portao-W2-F5-ASSISTENTE-151604).
+- 2026-11-27 15:20: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-93.md cf382b8d6a3e5aed054e56479dc60979a1364d0d89d63bbf65c8fd1fa6817fe0
+- 2026-11-27 15:20: Portão 15:16: W2-F5 verde e na develop do front (!217 9efa73ed). E6.470 pareceres finais levados pela cadeia (K-663 bf4aed927, K-728 d3bb667bc, K-741 da977f167, PN-4 83ce29db3; só docs). Os cinco do grupo 0.11.0 mandados ao assistente em ordem (BA 202ba4eb1 primeiro). E6.472 W2-F9 disparado (K-771 e recomendados), empilhado no W2-F7.
