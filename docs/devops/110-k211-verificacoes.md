@@ -2,7 +2,7 @@
 
 Origem: `docs/architecture/110-k211-tendencia-fluxo.md`, seção 4 (V1 e V2). Etapas E2.520 e E2.521 (correção do ambiente). Só leitura e medição: nada aqui escreve no banco, gasta dinheiro ou leva credencial no texto, com uma exceção: o bloco "Rodar a carga inicial no Kubernetes" (só se a V1 não achar `sucesso`) escreve na base de homologação, por decisão do dono.
 
-**Ambiente (corrigido na E2.521).** A homologação do dono não é o `docker-compose.homolog.yml` (esse é o ambiente local sob demanda). É o Kubernetes do pipeline do DevOps, aberto pelo Rancher: namespace `homolog-metricas-dspd`, deployment `metricas-dspd-api`. As variáveis do back ficam no Secret `homolog-metricas-dspd-backend-secret`, sincronizado do OpenBao. O dono tem acesso ao shell do pod pelo Rancher; a imagem roda o código-fonte em `/repo/server` (sem `dist`), então os comandos vão com `node` ou `npx tsx` a partir dali. A imagem **não tem `psql`** e o dono **não tem acesso direto ao banco**: toda consulta sai do shell do pod, pela conexão que o pod já tem. Nenhum `docker compose` vale aqui.
+**Ambiente (corrigido na E2.521).** A homologação do dono não é o `docker-compose.homolog.yml` (esse é o ambiente local sob demanda). É o Kubernetes do pipeline do DevOps, aberto pelo Rancher: namespace `homolog-metricas-dspd`, deployment `metricas-dspd-api`. As variáveis do back ficam no Secret `homolog-metricas-dspd-backend-secret`, sincronizado do OpenBao. O dono tem acesso ao shell do pod pelo Rancher; a imagem roda o código-fonte em `/repo/server` (sem `dist`), então os comandos vão com `node` ou `node --import tsx` a partir dali. A imagem **não tem `psql`** e o dono **não tem acesso direto ao banco**: toda consulta sai do shell do pod, pela conexão que o pod já tem. Nenhum `docker compose` vale aqui.
 
 ## V1. Há carga inicial com sucesso do BusinessMap?
 
@@ -33,7 +33,7 @@ Uma linha, só `SELECT`, em transação somente leitura, com o cliente `pg` que 
 cd /repo/server && node -e 'const pg=require("pg");const u=process.env.PG_API_URL;if(!u){console.log("PG_API_URL ausente neste pod");process.exit(2)}const c=new pg.Client({connectionString:u,options:"-c default_transaction_read_only=on"});(async()=>{await c.connect();const r=await c.query(`SELECT status, parametros ->> $$inicio_carga$$ AS inicio_carga, count(*)::int AS execucoes FROM dspd_bm.ctl_coleta WHERE tarefa = $$coleta_incremental$$ AND parametros ->> $$tipo$$ = $$carga_inicial$$ GROUP BY 1, 2 ORDER BY 2 DESC, 1`);console.log(JSON.stringify(r.rows));await c.end()})().catch(e=>{console.log("erro:",e.message);process.exit(1)})'
 ```
 
-- Se `require("pg")` falhar, pare e avise o time: o plano B `npx tsx -e` resolve o `pg` do mesmo `/repo/server`, então falha no mesmo ponto (e o pacote é `"type": "module"`). Não instale pacote no pod nem troque de credencial; o time ajusta o comando.
+- Se `require("pg")` falhar, pare e avise o time: o plano B `node --import tsx -e` resolve o `pg` do mesmo `/repo/server`, então falha no mesmo ponto (e o pacote é `"type": "module"`). Não instale pacote no pod nem troque de credencial; o time ajusta o comando.
 - `default_transaction_read_only=on` faz qualquer escrita falhar; o comando não altera nada, não grava arquivo e não abre porta.
 - Saída esperada: uma lista JSON de `{"status":...,"inicio_carga":...,"execucoes":N}`; `[]` é "nenhuma linha". Cole só essa linha na resposta (status, data e contagem, sem pessoa).
 - Se aparecer `permission denied` na tabela ou coluna, pare e avise o time: seria divergência entre o catálogo de grants e o banco da homologação. Não troque de credencial por conta própria nem cole URL.
@@ -48,10 +48,10 @@ cd /repo/server && node -e 'const pg=require("pg");const u=process.env.PG_API_UR
 
 ### Rodar a carga inicial no Kubernetes (só se a V1 não achou `sucesso`)
 
-O runbook da coleta diária (`docs/devops/runbook-coleta-diaria.md`) é da VM (`docker compose`, `systemctl`) e não vale aqui. No Kubernetes o dono roda a entrada da carga, `server/src/entradas/coleta-businessmap.ts` (a mesma do script `bm:coleta`), no shell do pod pelo Rancher, a partir de `/repo/server` com `npx tsx`. Não há prova no repositório de que o pod da api tenha as variáveis do BusinessMap: `src/entradas/coleta.ts` é a coleta do Acelerato (só aceita `ac`) e não serve de evidência. Se faltarem, vale o aviso abaixo. Aqui há **escrita** na base de homologação (carga de cards) e leitura do BusinessMap só por GET: o dono decide a data e dispara.
+O runbook da coleta diária (`docs/devops/runbook-coleta-diaria.md`) é da VM (`docker compose`, `systemctl`) e não vale aqui. No Kubernetes o dono roda a entrada da carga, `server/src/entradas/coleta-businessmap.ts` (a mesma do script `bm:coleta`), no shell do pod pelo Rancher, a partir de `/repo/server` com `node --import tsx` (a forma que o CronJob da homologação usa no pod, imagem 893.1.192539). Não há prova no repositório de que o pod da api tenha as variáveis do BusinessMap: `src/entradas/coleta.ts` é a coleta do Acelerato (só aceita `ac`) e não serve de evidência. Se faltarem, vale o aviso abaixo. Aqui há **escrita** na base de homologação (carga de cards) e leitura do BusinessMap só por GET: o dono decide a data e dispara.
 
 ```
-cd /repo/server && npx tsx src/entradas/coleta-businessmap.ts carga-inicial --inicio=AAAA-MM-DD
+cd /repo/server && node --import tsx src/entradas/coleta-businessmap.ts carga-inicial --inicio=AAAA-MM-DD
 ```
 
 - `AAAA-MM-DD` é a data de início do histórico, escolhida pelo dono (não há padrão a assumir; `--inicio` só vale em `carga-inicial`).
