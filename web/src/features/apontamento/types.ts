@@ -1,6 +1,7 @@
 import type {
   FaixaDiario,
   FlagQualidade,
+  ModoApontamento,
   NivelMatriz,
   PctComPiso,
   PessoaRef,
@@ -11,11 +12,12 @@ export {
   FAIXAS_DIARIO,
   consultaApontamentoSchema,
   FLAGS_QUALIDADE,
+  MODOS_APONTAMENTO,
   NIVEIS_MATRIZ,
   PESSOA_OUTRA_AREA,
   respostaApontamentoSchema,
 } from '@metricas-dspd/contratos'
-export type { FaixaDiario, FlagQualidade, NivelMatriz, PctComPiso, PessoaRef }
+export type { FaixaDiario, FlagQualidade, ModoApontamento, NivelMatriz, PctComPiso, PessoaRef }
 
 /**
  * Tipos da aba Apontamento. A resposta é o contrato zod v1 da trilha B (`packages/contratos`), importado e nunca
@@ -25,9 +27,6 @@ export type { FaixaDiario, FlagQualidade, NivelMatriz, PctComPiso, PessoaRef }
 export type DataCivil = string // AAAA-MM-DD
 export type MesCivil = string // AAAA-MM
 export type FiltroQualidade = FlagQualidade | 'completo'
-/** Recorte da aba (K-600): por projeto ou por setor e equipe; o servidor recusa a mistura. Chave `modo` da URL e da consulta. */
-export const MODOS_APONTAMENTO = ['projeto', 'equipe'] as const
-export type ModoApontamento = (typeof MODOS_APONTAMENTO)[number]
 
 export interface ConsultaApontamento {
   de?: DataCivil
