@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { METRICA_IDS, METRICAS_SUSTENTACAO } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type PoolLike } from '../../plataforma/db/pool.js';
+import { rotuloDeSetorSeguro } from './setor.js';
 
 /**
  * Sincronização do `ref_dominio` do `dspd_ac` a partir do arquivo versionado `docs/architecture/fontes/acelerato-dominio.json`
@@ -18,9 +19,11 @@ export const CAMPOS_DOMINIO = [
   'tipo_recorte', 'organizacao_recorte', 'equipe', 'etapa', 'prioridade', 'categoria', 'descricao_workflow', 'natureza_prefixo', 'campo_personalizado', 'etapa_fluxo', 'fluxo_proc',
   // Valores permitidos dos campos de etapa de tratamento `lista` (`campoDominioEtapa`); só valores, nunca texto livre nem dado de pessoa.
   'cpe_motivo_escalacao', 'cpe_motivo_encerramento', 'cpe_tipo_prioridade', 'cpe_motivo_pendencia', 'cpe_avaliacao_problema', 'cpe_prioridade_ajustada',
+  // Setor de cada equipe (pedido 116, B1): `codigo` = chave da equipe, `rotulo` = nome do setor. Fora do recorte e do vocabulário da coleta (não entra nos hashes que a travam).
+  'setor_equipe',
 ] as const;
 /** Listas de chave: o código é a chave numérica em texto decimal (recorte e `categoria_key`). */
-export const CAMPOS_DE_CHAVE: readonly string[] = ['tipo_recorte', 'organizacao_recorte', 'equipe', 'categoria', 'etapa_fluxo'];
+export const CAMPOS_DE_CHAVE: readonly string[] = ['tipo_recorte', 'organizacao_recorte', 'equipe', 'categoria', 'etapa_fluxo', 'setor_equipe'];
 /**
  * Listas em que a posição (`ordem`, o índice do item no arquivo) tem significado: `etapa_fluxo` guarda a posição de cada etapa no desenho do
  * fluxo de atendimento (L9-c do 069; `codigo` = `kanbanStatusKey`, `rotulo` = nome da etapa). Nelas, mudar só a posição é mudança da lista.
@@ -43,6 +46,13 @@ export class ErroDominio extends Error {
 // Sem controle, sem formatação invisível (U+200B, bidi), sem separador de linha ou parágrafo (U+2028, U+2029) e sem arroba
 // (um e-mail nunca entra como valor de domínio). Vale para os valores das listas e para os textos da versão de critério.
 export const textoSeguro = (max: number): z.ZodString => z.string().min(1).max(max).regex(/^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}@]+$/u, 'caractere não aceito');
+/**
+ * Lista FECHADA dos setores da Sustentação (P-116-1 = 4a): os mesmos 6 nomes do setor do fluxo, só como nomes, guardados do lado do Acelerato
+ * (nada é lido da outra fonte). Setor novo exige mudança de código e pergunta ao dono antes.
+ */
+export const SETORES_SUSTENTACAO: readonly string[] = [
+  'Sistemas Corporativos', 'Escritório de Processos e Projetos', 'Sistemas de Vendas e Operações', 'Plataformas', 'Ciência de Dados', 'Marketing e Vendas',
+];
 const itemDominio = z.object({ codigo: textoSeguro(80), rotulo: textoSeguro(120) }).strict();
 
 export type Item = { codigo: string; rotulo: string };
@@ -78,6 +88,14 @@ export const esquemaDominio = z
         if (CAMPOS_DE_CHAVE.includes(campo) && !/^\d{1,15}$/.test(item.codigo)) {
           ctx.addIssue({ code: 'custom', path: ['dominios', campo, i, 'codigo'], message: 'a chave do recorte é numérica' });
         }
+      }
+    }
+    // setor_equipe: a chave tem de existir na lista `equipe` do mesmo arquivo e o nome do setor, na lista fechada (sem sobrenome em caixa alta nem arroba). A mensagem não cita o valor.
+    const equipes = new Set((d.dominios.equipe ?? []).map((e) => e.codigo));
+    for (const [i, item] of (d.dominios.setor_equipe ?? []).entries()) {
+      if (!equipes.has(item.codigo)) ctx.addIssue({ code: 'custom', path: ['dominios', 'setor_equipe', i, 'codigo'], message: 'equipe fora da lista equipe' });
+      if (!SETORES_SUSTENTACAO.includes(item.rotulo) || !rotuloDeSetorSeguro(item.rotulo)) {
+        ctx.addIssue({ code: 'custom', path: ['dominios', 'setor_equipe', i, 'rotulo'], message: 'setor fora da lista fechada' });
       }
     }
   });
