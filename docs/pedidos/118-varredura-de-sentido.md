@@ -947,3 +947,4 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 07:16: 07:16: portas 4173 e 4174 livres (os vite preview órfãos não existem mais). Assistente avisado para rodar de novo o e2e da metade 1 e publicar a 0.9.0 (portas-livres-jarvis.txt).
 - 2026-11-27 07:30: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-9.md c21dd1ab4e7b00009f5e8d0d9049fe6a324f3ac483de29ae9e23cffc0a66b2e0
 - 2026-11-27 07:32: E6.243: 14 cartões novos dos recomendados da noite (K-775 a K-788); K-770 resolvido dentro do K-756.
+- 2026-11-27 07:39: 07:38: homolog publicada (pipeline 193983, homolog 6e3b87b1, deploy 9676, health 200): K-600 L4b, K-744, K-701, PN-2, PN-3, K-471 e K-668 B1. Pacotes seguem 0.8.0 no registro; a 0.9.0 sai com a PACOTES-090 (metade 1, próxima).
