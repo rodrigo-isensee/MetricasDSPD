@@ -598,6 +598,18 @@ export const VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA: VersaoCriterio = {
   afeta: ['E6'],
 }
 
+/**
+ * K-758 (pedido 118, decisão do dono de 2026-11-27 10:05, resposta A; substitui a Q-18 do pedido 111): o replanejamento do E6 compara cada prazo com a
+ * última data conhecida e ignora o período sem prazo; o prazo que some e volta com outra data conta 1, com a mesma data não conta, e a troca direta conta 1.
+ */
+export const VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA: VersaoCriterio = {
+  id: 'criterio-2026-11-27-e6-replanejamento-ultima-data-conhecida',
+  data: '2026-11-27',
+  descricao:
+    'E6 passou a contar o replanejamento comparando o prazo com a última data conhecida, ignorando o período sem prazo: o prazo que some e volta com outra data conta 1 replanejamento (antes não contava), com a mesma data não conta, e a troca direta de uma data por outra segue contando 1',
+  afeta: ['E6'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -641,6 +653,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
   VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA,
+  VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_TRES_RELOGIOS,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,

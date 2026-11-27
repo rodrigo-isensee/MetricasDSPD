@@ -347,7 +347,7 @@ d('F2 do plano 052: gravação da referência real contra PostgreSQL (papéis, C
     expect(await n(dono, `SELECT count(*)::int AS n FROM ${S.core}.ref_versao_criterio WHERE referencia = $1`, [conf.versao_criterio.referencia])).toBe(antesVersao);
   });
 
-  it('CT-11 lerColunas depois da carga e montarBaseBM: colunas homônimas ganham Nome (id) e a dimensão e as transições dão o mesmo rótulo', async () => {
+  it('CT-11 lerColunas depois da carga e montarBaseBM: colunas homônimas ganham Nome (1) e Nome (2) pela ordem do id e a dimensão e as transições dão o mesmo rótulo', async () => {
     await comoRef(async (c) => {
       await sincronizarReferencia(c, lida(), conf, { hoje: D1, inicioCarga: INICIO }, S);
       const colunas = (await lerColunas(c, S)).filter((l) => l.quadro_id === QS);
@@ -359,10 +359,10 @@ d('F2 do plano 052: gravação da referência real contra PostgreSQL (papéis, C
         ref: { equipes: [], sistemas: [], limitesWip: [], limiteFrentes: null, sle: [], alocacao: [], objetivos: [], areasInternas: [], fichas: [], criterios: [] },
       } satisfies LinhasBM);
       const dim = base.colunas.filter((x) => x.quadro_id === QS).map((x) => x.coluna);
-      expect(dim).toContain('Backlog (2530)');
-      expect(dim).toContain('Backlog (2540)');
+      expect(dim).toContain('Backlog (1)');
+      expect(dim).toContain('Backlog (2)');
       expect(dim).toContain('Fazendo'); // nome único no quadro: rótulo de sempre
-      expect(base.transicoes.map((t) => t.coluna_origem)).toEqual(['Backlog (2530)', 'Backlog (2540)']);
+      expect(base.transicoes.map((t) => t.coluna_origem)).toEqual(['Backlog (1)', 'Backlog (2)']);
       expect(base.transicoes.every((t) => t.coluna_destino === 'Fazendo')).toBe(true);
       for (const t of base.transicoes) expect(dim).toContain(t.coluna_origem);
     });

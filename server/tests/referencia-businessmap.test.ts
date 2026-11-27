@@ -439,11 +439,25 @@ describe('F2: U-2, o evento conta no workflow, no nível e no time do instante d
 describe('F2: mapa.ts, identidade por id da coluna (ADR 0016)', () => {
   const col = (id: string, nome: string, quadro = 'q1') =>
     ({ quadro_id: quadro, coluna_id: id, nome, tipo_coluna: 'fila', papel: 'trabalho', ordem: 1, limite_wip: null });
-  it('nome único no quadro segue como está; nome repetido em workflows diferentes ganha o id e as colunas não se fundem', () => {
+  it('nome único no quadro segue como está; nome repetido em workflows diferentes ganha (1) e (2) e as colunas não se fundem', () => {
     const ls = [col('1', 'Backlog'), col('2', 'Backlog'), col('3', 'Fazendo'), col('4', 'Backlog', 'q2')];
     const n = nomesDeColuna(ls);
     expect([...n.values()]).toEqual(['Backlog (1)', 'Backlog (2)', 'Fazendo', 'Backlog']);
     expect(colunasDe(ls).map((c) => c.coluna)).toEqual(['Backlog (1)', 'Backlog (2)', 'Fazendo', 'Backlog']);
+  });
+  it('K-762: o id interno da coluna nunca vai ao rótulo; o número segue a ordem do id, e não a ordem de leitura', () => {
+    const ls = [col('2000', 'Em andamento'), col('1623', 'Em andamento'), col('900', 'Concluído')];
+    const n = nomesDeColuna(ls);
+    expect(n.get('q1|1623')).toBe('Em andamento (1)');
+    expect(n.get('q1|2000')).toBe('Em andamento (2)');
+    expect(n.get('q1|900')).toBe('Concluído');
+    expect([...n.values()].join(' ')).not.toMatch(/1623|2000|900/);
+    expect([...nomesDeColuna([...ls].reverse())].sort()).toEqual([...n].sort());
+  });
+  it('K-762: ids de tamanhos diferentes seguem a ordem numérica (900 antes de 1623), não a de texto', () => {
+    const n = nomesDeColuna([col('1623', 'Backlog'), col('900', 'Backlog')]);
+    expect(n.get('q1|900')).toBe('Backlog (1)');
+    expect(n.get('q1|1623')).toBe('Backlog (2)');
   });
 });
 
