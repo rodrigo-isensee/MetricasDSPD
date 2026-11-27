@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { CALENDARIO_PADRAO } from '@metricas-dspd/metricas/core'
 import { METRICA_IDS } from '@metricas-dspd/contratos'
 import { fonteDaMetrica } from '@metricas-dspd/contratos'
@@ -66,6 +66,8 @@ const LIMITE_PAINEL_MS = 900
 const LIMITE_GERADOR_MS = 1500
 const K_FRIO = 5
 const RODADAS = 3
+// Guarda de travamento por métrica (relógio de parede, não medição): ~20x a mais cara ociosa (T6, 3 s), para absorver máquina disputada.
+const TETO_PAREDE_METRICA_MS = 60_000
 const REPETICOES_QUENTE = 20
 const t0Gerador = cpuMs()
 const base = gerarBaseMock()
@@ -92,56 +94,73 @@ describe('desempenho (ADR 0003)', () => {
     expect(msGerador).toBeLessThan(LIMITE_GERADOR_MS * fator)
   })
 
-  it('cada métrica cabe no limite de CI: mediana a frio (5 contextos), mediana da 2a chamada e p95 de 20', () => {
-    const linhas: string[] = []
-    let fatorMax = 1
-    for (const id of METRICA_IDS.filter((m) => m !== 'VISAO_GERAL')) {
-      // Melhor de até RODADAS (ADR 0003, condições de medição; IS-002): cada rodada recalibra e mede de novo,
-      // e para na primeira dentro do teto. Pico de contenção infla uma rodada; regressão real infla todas.
-      // A rodada escolhida é a de menor razão (pior medida / limite); os tetos não mudam.
-      let melhor:
-        | { ref: number; fator: number; limite: number; frio: number; segunda: number; p95: number }
-        | undefined
-      for (let rodada = 0; rodada < RODADAS; rodada++) {
-        const ref = calibrar()
-        const fator = Math.min(FATOR_MAX, Math.max(1, ref / REF_OCIOSA_MS))
-        const limite = LIMITE_BASE_MS * fator
-        const frios: number[] = []
-        const segundas: number[] = []
-        for (let k = 0; k < K_FRIO; k++) {
-          const c = novoContexto()
-          frios.push(medir(() => calcularMetrica(id, filtros(id) as never, c)))
-          segundas.push(medir(() => calcularMetrica(id, filtros(id) as never, c)))
-        }
-        const quentes: number[] = []
-        for (let i = 0; i < REPETICOES_QUENTE; i++)
-          quentes.push(medir(() => calcularMetrica(id, filtros(id) as never, ctx)))
-        const r = {
-          ref,
-          fator,
-          limite,
-          frio: mediana(frios),
-          segunda: mediana(segundas),
-          p95: p95De(quentes),
-        }
-        const razao = (x: typeof r) => Math.max(x.frio, x.segunda, x.p95) / x.limite
-        if (!melhor || razao(r) < razao(melhor)) melhor = r
-        if (razao(r) < 1) break
-      }
-      const { ref, fator, limite: LIMITE_METRICA_MS, frio, segunda, p95 } = melhor!
-      fatorMax = Math.max(fatorMax, fator)
-      const alerta = Math.max(frio, segunda, p95) >= ORCAMENTO_METRICA_MS ? ' ALERTA>50ms' : ''
-      linhas.push(
-        `${id} ref=${ref.toFixed(1)} fator=${fator.toFixed(2)} frio(med)=${frio.toFixed(0)}ms 2a(med)=${segunda.toFixed(0)}ms p95=${p95.toFixed(0)}ms${alerta}`,
-      )
-      expect(frio, `${id} a frio (mediana de ${K_FRIO})`).toBeLessThan(LIMITE_METRICA_MS)
-      expect(segunda, `${id} na 2a chamada (mediana)`).toBeLessThan(LIMITE_METRICA_MS)
-      expect(p95, `${id} p95 de ${REPETICOES_QUENTE}`).toBeLessThan(LIMITE_METRICA_MS)
-    }
+  // Um teste por métrica (K-701): o teto de tempo do vitest é guarda de travamento e mede relógio de parede. Num teste único para
+  // as ~70 métricas ele estourava os 120 s com a máquina sob carga (a medição, em CPU time, não era o que falhava); por métrica, a
+  // parede é de segundos (T6, a mais cara, leva ~3 s ociosa; sob 80 laços de CPU passou dos 15 s do padrão: ver o teto abaixo). Os tetos de
+  // CPU time e as asserções são os mesmos de antes; só a guarda de travamento é por métrica.
+  const linhas: string[] = []
+  let fatorMax = 1
+  afterAll(() => {
     console.info(
       `orçamento da ADR 0003 (alerta, não falha): ${ORCAMENTO_METRICA_MS} ms; maior fator de calibração ${fatorMax.toFixed(2)}\n${linhas.join('\n')}`,
     )
-  }, 120_000)
+  })
+  for (const id of METRICA_IDS.filter((m) => m !== 'VISAO_GERAL')) {
+    it(
+      `${id} cabe no limite de CI: mediana a frio (5 contextos), mediana da 2a chamada e p95 de 20`,
+      () => {
+        // Melhor de até RODADAS (ADR 0003, condições de medição; IS-002): cada rodada recalibra e mede de novo,
+        // e para na primeira dentro do teto. Pico de contenção infla uma rodada; regressão real infla todas.
+        // A rodada escolhida é a de menor razão (pior medida / limite); os tetos não mudam.
+        let melhor:
+          | {
+              ref: number
+              fator: number
+              limite: number
+              frio: number
+              segunda: number
+              p95: number
+            }
+          | undefined
+        for (let rodada = 0; rodada < RODADAS; rodada++) {
+          const ref = calibrar()
+          const fator = Math.min(FATOR_MAX, Math.max(1, ref / REF_OCIOSA_MS))
+          const limite = LIMITE_BASE_MS * fator
+          const frios: number[] = []
+          const segundas: number[] = []
+          for (let k = 0; k < K_FRIO; k++) {
+            const c = novoContexto()
+            frios.push(medir(() => calcularMetrica(id, filtros(id) as never, c)))
+            segundas.push(medir(() => calcularMetrica(id, filtros(id) as never, c)))
+          }
+          const quentes: number[] = []
+          for (let i = 0; i < REPETICOES_QUENTE; i++)
+            quentes.push(medir(() => calcularMetrica(id, filtros(id) as never, ctx)))
+          const r = {
+            ref,
+            fator,
+            limite,
+            frio: mediana(frios),
+            segunda: mediana(segundas),
+            p95: p95De(quentes),
+          }
+          const razao = (x: typeof r) => Math.max(x.frio, x.segunda, x.p95) / x.limite
+          if (!melhor || razao(r) < razao(melhor)) melhor = r
+          if (razao(r) < 1) break
+        }
+        const { ref, fator, limite: LIMITE_METRICA_MS, frio, segunda, p95 } = melhor!
+        fatorMax = Math.max(fatorMax, fator)
+        const alerta = Math.max(frio, segunda, p95) >= ORCAMENTO_METRICA_MS ? ' ALERTA>50ms' : ''
+        linhas.push(
+          `${id} ref=${ref.toFixed(1)} fator=${fator.toFixed(2)} frio(med)=${frio.toFixed(0)}ms 2a(med)=${segunda.toFixed(0)}ms p95=${p95.toFixed(0)}ms${alerta}`,
+        )
+        expect(frio, `${id} a frio (mediana de ${K_FRIO})`).toBeLessThan(LIMITE_METRICA_MS)
+        expect(segunda, `${id} na 2a chamada (mediana)`).toBeLessThan(LIMITE_METRICA_MS)
+        expect(p95, `${id} p95 de ${REPETICOES_QUENTE}`).toBeLessThan(LIMITE_METRICA_MS)
+      },
+      TETO_PAREDE_METRICA_MS,
+    )
+  }
 
   it('VISAO_GERAL (painel) cabe no orçamento', () => {
     const ms = medir(() => calcularMetrica('VISAO_GERAL', {}, ctx))
