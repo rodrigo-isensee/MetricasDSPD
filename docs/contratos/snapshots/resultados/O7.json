@@ -172,6 +172,9 @@
               "diminui"
             ]
           },
+          "entradaAcimaDaSaidaNosMeses": {
+            "type": "boolean"
+          },
           "entradaAcimaDaSaidaNoTrimestre": {
             "type": "boolean"
           },

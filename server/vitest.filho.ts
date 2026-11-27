@@ -8,6 +8,8 @@ export const FILHO = [
   'tests/criterios-amostra-pequena-entrada.test.ts',
   'tests/job.test.ts',
   'tests/migrar-entrada.test.ts',
+  'tests/pessoa-setor-entrada.test.ts',
+  'tests/pessoa-setor-qa.test.ts',
   'tests/preparar-versao.test.ts',
   'tests/ref-sync-ac-entrada.test.ts',
   'tests/ref-sync-apontamento-entrada.test.ts',

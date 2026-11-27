@@ -114,7 +114,7 @@ describe('L4b: marca T2.6 apontamento-amostra-pequena', () => {
     await lerCriterios(db.pool, montarEsquemas());
     const sql = db.chamadas[0]!.texto;
     expect(sql).toMatch(/THEN 'calendario'[\s\S]*metrica_id = 'apontamento-amostra-pequena'\) THEN 'amostra-pequena'[\s\S]*ELSE 'achados'/);
-    expect(sql).toMatch(/metrica_id IN \('apontamento-achados', 'apontamento-amostra-pequena'\)/);
+    expect(sql).toMatch(/metrica_id IN \('apontamento-achados', 'apontamento-setor-pessoa', 'apontamento-amostra-pequena'\)/);
   });
   it('a marca está só na linha businessmap (nunca Acelerato nem pesquisa: domínios não se misturam)', () => {
     // E18.334: a marca tem versão própria (referência própria, domínio businessmap) e não está em nenhuma lista do L5

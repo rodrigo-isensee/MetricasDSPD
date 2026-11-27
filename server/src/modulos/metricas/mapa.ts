@@ -1,4 +1,4 @@
-import { MOTIVO_NAO_CLASSIFICADO, MOTIVOS_BLOQUEIO, NIVEIS_PRIORIDADE_BM, ORIGENS_DEMANDA, ORIGENS_DEMANDA_CAMPO49, type NivelPrioridadeBM, type OrigemDemanda, type OrigemDemandaCampo49, type VersaoCriterio } from '@metricas-dspd/contratos';
+import { ETAPAS_DETECCAO, MOTIVO_NAO_CLASSIFICADO, MOTIVOS_BLOQUEIO, NIVEIS_PRIORIDADE_BM, ORIGENS_DEMANDA, ORIGENS_DEMANDA_CAMPO49, type EtapaDeteccao, type NivelPrioridadeBM, type OrigemDemanda, type OrigemDemandaCampo49, type VersaoCriterio } from '@metricas-dspd/contratos';
 import { CALENDARIO_PADRAO, dataIso, diaDeIso, fimDoExpediente, type Calendario } from '@metricas-dspd/metricas/core';
 import type { BaseAC, Chamado, EtapaChamado, ExtensaoAC, UnidadeExibicao, UnidadePrazo } from '@metricas-dspd/metricas/acelerato';
 import {
@@ -21,6 +21,8 @@ const ms = (d: Date | null): number | null => (d === null ? null : d.getTime());
 const fimDoDia = (iso: string | null): number | null =>
   iso === null ? null : fimDoExpediente(diaDeIso(iso), CALENDARIO_PADRAO);
 const campo = <T>(v: string | null): T => v as T;
+/** K-623b: a etapa lida do banco só passa se é uma do contrato (valor fora do enum, de uma carga futura ou errada, vira sem etapa; o O15 nunca mostra etapa inventada). */
+const etapaDoBanco = (v: string | null): EtapaDeteccao | null => (v !== null && (ETAPAS_DETECCAO as readonly string[]).includes(v) ? (v as EtapaDeteccao) : null);
 /** E7.203: só as 5 origens de falha do contrato entram no O14; "Demanda nova" (a sexta opção do campo 49) é demanda de valor, vira `null` (sem falha). */
 /** E2.398: as 6 opções do campo 49 (O14); nulo ou valor fora da lista = sem origem informada, nunca inferido. */
 const origemDoCampo49 = (v: string | null): OrigemDemandaCampo49 | null =>
@@ -63,7 +65,7 @@ export function cardDe(l: LinhaCard, nomes: NomesColuna): DimCard {
     quadro_id: l.quadro_id ?? '', coluna_atual: nome(nomes, l.quadro_id, l.coluna_atual_id), excluido_em: ms(l.excluido_em),
     eh_subtarefa: l.eh_subtarefa === true, data_acordada: fimDoDia(l.data_acordada),
     responsabilidade_atraso: campo(l.responsabilidade_atraso), origem_demanda: origemDeFalha(l.origem_demanda), origem_campo49: origemDoCampo49(l.origem_demanda),
-    fase_deteccao: campo(l.fase_deteccao), severidade: campo(l.severidade),
+    fase_deteccao: campo(l.fase_deteccao), etapa_deteccao: etapaDoBanco(l.etapa_deteccao), severidade: campo(l.severidade),
     // 105 (E7.100): a prioridade nativa do BusinessMap é a mesma coluna projetada (`severidade`), no estado atual do card; nula = sem prioridade (nunca Média por omissão)
     prioridade: nivelDePrioridade(l.severidade), origem_bug: l.origem_bug, causa_raiz: l.causa_raiz,
     adicionado_apos_inicio_pai: l.adicionado_apos_inicio_pai === true,

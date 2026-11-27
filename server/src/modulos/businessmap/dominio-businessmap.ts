@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { FASES_DETECCAO, METRICA_IDS, MOTIVOS_BLOQUEIO, SEVERIDADES, TAMANHOS_REGUA, type FaseDeteccao, type MotivoBloqueio } from '@metricas-dspd/contratos';
+import { ETAPAS_DETECCAO, FASE_DA_ETAPA, FASES_DETECCAO, METRICA_IDS, MOTIVOS_BLOQUEIO, SEVERIDADES, TAMANHOS_REGUA, type EtapaDeteccao, type FaseDeteccao, type MotivoBloqueio } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import { emTransacao, type PoolLike } from '../../plataforma/db/pool.js';
 import { CAMPO_SETOR_CENTRO_CUSTO, CAMPO_SETOR_QUADRO, CENTRO_CUSTO, CODIGO_QUADRO, ErroDominio, planejarDominio, ROTULOS_SETOR, setorFechado, textoSeguro, type LinhaVigente } from '../referencia/index.js';
@@ -34,6 +34,11 @@ export const CAMPO_PRIORIDADE_SEVERIDADE = 'prioridade_severidade';
  * renomeiam), `rotulo` = uma das cinco fases de `FASES_DETECCAO`. Coluna fora da tabela não tem fase. A primeira carga e cada troca de linha são versão de critério; a versão da E7.5 marca o O15 (`afeta = ['O15']`) e a próxima troca desta tabela volta a marcá-lo. A versão do campo 48 (E7.86) tem `afeta` vazio: só coleta, nenhuma métrica muda.
  */
 export const CAMPO_FASE_DETECCAO_COLUNA = 'fase_deteccao_coluna';
+/**
+ * Valor de `ref_dominio.campo` da tabela coluna -> etapa de detecção do bug (pedido 113, K-623b L2a): `codigo` = `coluna_id` (a folha), `rotulo` = uma das etapas de `ETAPAS_DETECCAO`.
+ * A etapa refina a fase: toda coluna do mapa está em `fase_deteccao_coluna` com a fase `FASE_DA_ETAPA[rotulo]`, senão o arquivo é recusado. Coluna fora do mapa não tem etapa.
+ */
+export const CAMPO_ETAPA_DETECCAO_COLUNA = 'etapa_deteccao_coluna';
 /**
  * Pedido 105 (E7.203): prefixo do valor de `ref_dominio.campo` que guarda os `value_id` de uma coluna de lista (`valor_id_<coluna>`): `codigo` = `value_id` (só dígitos),
  * `rotulo` = código do domínio da opção. Sem coluna nova nem GRANT novo; `varchar(40)` comporta o prefixo mais a maior coluna.
@@ -79,6 +84,9 @@ const valorMotivo = z.object({ codigo: z.string().regex(ID_CAMPO), rotulo: z.enu
 // Pedido 105 (E7.5): `coluna_id` (só dígitos) -> uma das 5 fases do briefing 4.4; nunca texto livre.
 const valorFaseColuna = z.object({ codigo: z.string().regex(ID_CAMPO), rotulo: z.enum(FASES_DETECCAO) }).strict();
 
+// Pedido 113 (K-623b L2a): `coluna_id` (só dígitos) -> uma das etapas de `ETAPAS_DETECCAO`; nunca texto livre.
+const valorEtapaColuna = z.object({ codigo: z.string().regex(ID_CAMPO), rotulo: z.enum(ETAPAS_DETECCAO) }).strict();
+
 // Pedido 105 (E7.102): `<time_id>:<size>` -> uma das 6 faixas; nunca texto livre.
 const valorTamanhoRegua = z.object({ codigo: z.string().regex(CODIGO_TAMANHO_REGUA), rotulo: z.enum(TAMANHOS_REGUA) }).strict();
 
@@ -107,6 +115,7 @@ export const criarEsquemaDominioBm = (tipos: readonly string[] = TIPOS_SELECAO_U
     setores: z.array(valorSetor).max(50).default([]),
     prioridade_severidade: z.array(valorPrioridade).max(20).default([]),
     fase_deteccao_coluna: z.array(valorFaseColuna).max(2000).default([]),
+    etapa_deteccao_coluna: z.array(valorEtapaColuna).max(2000).default([]),
     tamanho_regua: z.array(valorTamanhoRegua).max(1000).default([]),
   })
   .strict()
@@ -125,6 +134,15 @@ export const criarEsquemaDominioBm = (tipos: readonly string[] = TIPOS_SELECAO_U
     for (const [i, c] of d.fase_deteccao_coluna.entries()) {
       if (colunasDaFase.has(String(Number(c.codigo)))) ctx.addIssue({ code: 'custom', path: ['fase_deteccao_coluna', i, 'codigo'], message: 'coluna repetida' });
       colunasDaFase.add(String(Number(c.codigo)));
+    }
+    const fasePorColuna = new Map(d.fase_deteccao_coluna.map((c) => [String(Number(c.codigo)), c.rotulo]));
+    const colunasDaEtapa = new Set<string>();
+    for (const [i, c] of d.etapa_deteccao_coluna.entries()) {
+      const id = String(Number(c.codigo));
+      if (colunasDaEtapa.has(id)) ctx.addIssue({ code: 'custom', path: ['etapa_deteccao_coluna', i, 'codigo'], message: 'coluna repetida' });
+      colunasDaEtapa.add(id);
+      // A etapa refina a fase: nenhuma coluna troca de fase (K-623b §3). Coluna sem fase ou com outra fase recusa o arquivo.
+      if (fasePorColuna.get(id) !== FASE_DA_ETAPA[c.rotulo]) ctx.addIssue({ code: 'custom', path: ['etapa_deteccao_coluna', i, 'rotulo'], message: 'etapa fora da fase da coluna' });
     }
     const reasons = new Set<string>();
     for (const [i, m] of d.motivo_bloqueio.entries()) {
@@ -228,6 +246,7 @@ export function listasDoArquivo(a: ArquivoDominioBm): Record<string, { codigo: s
   listas[CAMPO_SETOR_CENTRO_CUSTO] = a.setores.flatMap((v) => (v.centro_custo === undefined ? [] : [{ codigo: String(Number(v.centro_custo)), rotulo: v.rotulo }]));
   listas[CAMPO_PRIORIDADE_SEVERIDADE] = a.prioridade_severidade;
   listas[CAMPO_FASE_DETECCAO_COLUNA] = a.fase_deteccao_coluna;
+  listas[CAMPO_ETAPA_DETECCAO_COLUNA] = a.etapa_deteccao_coluna;
   listas[CAMPO_TAMANHO_REGUA] = a.tamanho_regua;
   return listas;
 }
@@ -384,6 +403,23 @@ export function fasesDeLinhas(linhas: readonly LinhaRefDominio[]): Map<string, F
   }
   const mapa = new Map<string, FaseDeteccao>();
   for (const [id, f] of por) if (f !== null) mapa.set(id, f);
+  return mapa;
+}
+
+/**
+ * Leitura do mapa coluna -> etapa para o projetor (pedido 113, K-623b L2b), com a desconfiança do banco: só código de dígitos e rótulo entre as etapas do contrato; coluna ligada
+ * a duas etapas é ignorada (sem etapa, nunca uma das duas). Sem linha nenhuma, nenhum bug tem etapa. Nenhuma tradução no código: o mapa só vem do arquivo.
+ */
+export function etapasDeLinhas(linhas: readonly LinhaRefDominio[]): Map<string, EtapaDeteccao> {
+  const validos = ETAPAS_DETECCAO as readonly string[];
+  const por = new Map<string, EtapaDeteccao | null>();
+  for (const l of linhas) {
+    if (l.campo !== CAMPO_ETAPA_DETECCAO_COLUNA || !ID_CAMPO.test(l.codigo) || !validos.includes(l.rotulo)) continue;
+    const id = String(Number(l.codigo));
+    por.set(id, por.has(id) && por.get(id) !== l.rotulo ? null : (l.rotulo as EtapaDeteccao));
+  }
+  const mapa = new Map<string, EtapaDeteccao>();
+  for (const [id, e] of por) if (e !== null) mapa.set(id, e);
   return mapa;
 }
 

@@ -69,6 +69,9 @@ export function calcularO7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO7 {
         saldoPeriodo: saldo,
         saldoAcumulado,
         situacao,
+        // K-768: o sinal vale para todos os meses mostrados (os mesmos de `meses`), igual ao T4.
+        entradaAcimaDaSaidaNosMeses: saldo > 0,
+        // Obsoleto: só os 3 últimos meses; mantido com o mesmo valor para o front fixado na versão anterior.
         entradaAcimaDaSaidaNoTrimestre: acumTri > 0,
         meses: linhas,
       }

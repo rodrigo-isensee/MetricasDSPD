@@ -332,6 +332,33 @@ describe('valor atípico e filtros', () => {
     ).toHaveLength(4)
   })
 
+  it('113 L4a: pessoasDoRecorte vazio = nada; uma pessoa; fora do recorte; sem o campo = como antes', () => {
+    const r = (pessoasDoRecorte?: ReadonlySet<string>, modo?: 'diario') =>
+      ids(
+        filtrar(
+          base,
+          { anomalos: 'incluir', ...(pessoasDoRecorte ? { pessoasDoRecorte } : {}) },
+          at,
+          modo,
+        ),
+      )
+    expect(r(new Set())).toEqual([])
+    expect(r(new Set(), 'diario')).toEqual([])
+    expect(r(new Set(['p2']))).toEqual(['p2@2026-09-01'])
+    expect(r(new Set(['p2']), 'diario')).toEqual(['p2@2026-09-01'])
+    expect(r(new Set(['fora']))).toEqual([])
+    expect(r(undefined)).toHaveLength(4)
+    expect(
+      ids(
+        filtrar(
+          base,
+          { anomalos: 'incluir', pessoa: ['p1'], pessoasDoRecorte: new Set(['p2']) },
+          at,
+        ),
+      ),
+    ).toEqual([])
+  })
+
   it('cada filtro restringe: pessoa (sem pessoa sai), projeto, tipo, subtarefa e subgrupo', () => {
     expect(ids(filtrar(base, { anomalos: 'incluir', pessoa: ['p2'] }, at))).toEqual([
       'p2@2026-09-01',

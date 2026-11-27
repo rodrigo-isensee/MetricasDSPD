@@ -9,9 +9,9 @@ import { COLUNAS_LISTA } from './allow-list.js';
 import { derivarBloqueios, type VersaoBloqueio } from './bloqueios.js';
 import { ErroColetaBm, exigirEsquemaSemSeed } from './coleta.js';
 import {
-  CAMPO_CUSTOMIZADO, CAMPO_FASE_DETECCAO_COLUNA, CAMPO_MOTIVO_BLOQUEIO, CAMPO_PRIORIDADE_SEVERIDADE, CAMPO_TAMANHO_REGUA, colunasDosCampos, fasesDeLinhas, motivosDeLinhas, prioridadesDeLinhas, reguaDeLinhas, type LinhaRefDominio,
+  CAMPO_CUSTOMIZADO, CAMPO_ETAPA_DETECCAO_COLUNA, CAMPO_FASE_DETECCAO_COLUNA, CAMPO_MOTIVO_BLOQUEIO, CAMPO_PRIORIDADE_SEVERIDADE, CAMPO_TAMANHO_REGUA, colunasDosCampos, etapasDeLinhas, fasesDeLinhas, motivosDeLinhas, prioridadesDeLinhas, reguaDeLinhas, type LinhaRefDominio,
 } from './dominio-businessmap.js';
-import { faseDeDeteccao, TIPOS_DE_BUG, type TransicaoDoPai } from './fase-deteccao.js';
+import { etapaDeDeteccao, faseDeDeteccao, TIPOS_DE_BUG, type TransicaoDoPai } from './fase-deteccao.js';
 import { gravarResponsaveis, COLUNAS_VERSAO } from './responsaveis.js';
 import { projetarToque } from './toque-gravacao.js';
 import { lerTipoProjetoVigente } from './referencia.js';
@@ -99,6 +99,8 @@ export async function carregarReferencia(db: Consultavel, S: Esquemas): Promise<
   const prioridades = await linhas<LinhaRefDominio>(db, `SELECT campo, codigo, rotulo FROM ${S.bm}.ref_dominio WHERE campo = $1 AND vigente_ate IS NULL`, [CAMPO_PRIORIDADE_SEVERIDADE]);
   // 105 (E7.5): tabela coluna -> fase de detecção do bug, vigente, validada de novo; sem linhas, nenhum bug tem fase
   const fases = await linhas<LinhaRefDominio>(db, `SELECT campo, codigo, rotulo FROM ${S.bm}.ref_dominio WHERE campo = $1 AND vigente_ate IS NULL`, [CAMPO_FASE_DETECCAO_COLUNA]);
+  // 113 (K-623b L2b): tabela coluna -> etapa do bug, vigente, validada de novo; sem linhas, nenhum bug tem etapa
+  const etapas = await linhas<LinhaRefDominio>(db, `SELECT campo, codigo, rotulo FROM ${S.bm}.ref_dominio WHERE campo = $1 AND vigente_ate IS NULL`, [CAMPO_ETAPA_DETECCAO_COLUNA]);
   // 105 (E7.102): régua de tamanho por time (`<time_id>:<size>` -> faixa), vigente, validada de novo; sem linhas, nenhum card tem tamanho
   const regua = await linhas<LinhaRefDominio>(db, `SELECT campo, codigo, rotulo FROM ${S.bm}.ref_dominio WHERE campo = $1 AND vigente_ate IS NULL`, [CAMPO_TAMANHO_REGUA]);
   const reguaLida = reguaDeLinhas(regua);
@@ -112,6 +114,7 @@ export async function carregarReferencia(db: Consultavel, S: Esquemas): Promise<
     camposLista: colunasDosCampos(campos),
     prioridades: prioridadesDeLinhas(prioridades),
     fasesDeteccao: fasesDeLinhas(fases),
+    etapasDeteccao: etapasDeLinhas(etapas),
     reguaTamanho,
     tipoProjeto: await lerTipoProjetoVigente(db, S),
     reguaLinhasDescartadas: reguaLida.faixas.size - reguaTamanho.faixas.size,
@@ -291,6 +294,8 @@ async function projetarLote(
     const dim = p.dim as unknown as Record<string, unknown>;
     // 105: a fase de detecção é projetada depois (`projetarFasesDeteccao`); aqui o valor já gravado na versão vigente passa adiante, sem sobrescrever a história
     p.dim.fase_deteccao = typeof atual?.fase_deteccao === 'string' ? atual.fase_deteccao : null;
+    // 113 (K-623b L2b): a etapa é projetada na mesma passada da fase e preservada do mesmo jeito
+    p.dim.etapa_deteccao = typeof atual?.etapa_deteccao === 'string' ? atual.etapa_deteccao : null;
     if (atual !== undefined && COLUNAS_VERSAO.every((c) => IGUAIS(atual[c], dim[c]))) continue;
     // vigente_de é o instante da coleta que viu a versão; nunca anterior nem igual à versão que ela substitui (a chave é card e vigente_de)
     const minimo = atual === undefined ? 0 : new Date(atual.vigente_de).getTime() + 1;
@@ -303,7 +308,7 @@ async function projetarLote(
   // dim_card: projeção, refeita por card (a história fica no staging e em dim_card_versao); `responsaveis` nunca vem do staging
   await db.query(`DELETE FROM ${S.bm}.dim_card WHERE card_id = ANY($1::text[])`, [ok]);
   const COLUNAS_DIM = ['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em', 'motivo_descarte', 'titulo',
-    'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'classe_servico', 'fase_deteccao', 'origem_bug', 'severidade', 'tamanho_declarado', ...COLUNAS_LISTA] as const;
+    'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'classe_servico', 'fase_deteccao', 'etapa_deteccao', 'origem_bug', 'severidade', 'tamanho_declarado', ...COLUNAS_LISTA] as const;
   await inserir(db, `${S.bm}.dim_card`, [...COLUNAS_DIM, 'responsaveis', 'coletado_em', 'atualizado_por_coleta_id'],
     projetados.map(({ p }) => [...COLUNAS_DIM.map((c) => (p.dim as unknown as Record<string, Valor>)[c] ?? null), respDe(p.dim.card_id), inicio, coletaId]), '');
   // 105 (O22, B7b, R6-6): o DELETE + INSERT acima zera o primeiro toque; ele se refaz da staging e do controle do toque, sem chamar a API
@@ -376,18 +381,19 @@ async function projetarVinculos(db: Consultavel, S: Esquemas, ok: readonly strin
     registros.map((r) => [...r, inicio, coletaId]), 'ON CONFLICT ON CONSTRAINT uq_fato_vinculo DO NOTHING');
 }
 
-type LinhaBug = { card_id: string; tipo: string | null; card_pai: string | null; criado_em: Date; fase_deteccao: string | null };
+type LinhaBug = { card_id: string; tipo: string | null; card_pai: string | null; criado_em: Date; fase_deteccao: string | null; etapa_deteccao: string | null };
 
 /**
  * 105 (E7.5): fase de detecção dos bugs, DEPOIS de todos os lotes (o pai pode estar em outro lote). Para cada bug (e cada card que já tem fase), a coluna do pai na criação do
  * bug pela tabela `fase_deteccao_coluna` (regra em `faseDeDeteccao`). Só escreve o que mudou: `dim_card.fase_deteccao` por UPDATE e uma versão nova em `dim_card_versao`
  * (cópia da vigente com a fase nova); nunca apaga nem altera versão existente, então o histórico fica. Sem tabela carregada nada é escrito. Notas só com contagem.
+ * 113 (K-623b L2b): a etapa (`etapaDeDeteccao`, mesma coluna do pai) é gravada junto da fase, pela mesma regra de só escrever o que mudou; sem tabela de etapas, a etapa fica nula.
  */
 export async function projetarFasesDeteccao(db: Consultavel, S: Esquemas, ref: Referencia, coletaId: number, inicio: Date, acc: ResultadoProjecao): Promise<void> {
   const mapa = ref.fasesDeteccao ?? new Map();
   if (mapa.size === 0) return;
   const bugs = await linhas<LinhaBug>(db,
-    `SELECT card_id, tipo, card_pai, criado_em, fase_deteccao FROM ${S.bm}.dim_card WHERE tipo = ANY($1::text[]) OR fase_deteccao IS NOT NULL`, [[...TIPOS_DE_BUG]]);
+    `SELECT card_id, tipo, card_pai, criado_em, fase_deteccao, etapa_deteccao FROM ${S.bm}.dim_card WHERE tipo = ANY($1::text[]) OR fase_deteccao IS NOT NULL OR etapa_deteccao IS NOT NULL`, [[...TIPOS_DE_BUG]]);
   const paisIds = [...new Set(bugs.flatMap((b) => (b.card_pai === null ? [] : [b.card_pai])))];
   const pais = new Map<string, { concluidoEm: Date | null; colunaAtualId: string | null; transicoes: TransicaoDoPai[] }>();
   for (let i = 0; i < paisIds.length; i += TAMANHO_LOTE) {
@@ -402,28 +408,35 @@ export async function projetarFasesDeteccao(db: Consultavel, S: Esquemas, ref: R
     }
   }
   const porColuna = agrupar([...ref.colunas.values()].flat(), (c) => c.coluna_id);
-  const mudancas: { card_id: string; fase: string | null }[] = [];
+  const etapas = ref.etapasDeteccao ?? new Map();
+  const mudancas: { card_id: string; fase: string | null; etapa: string | null }[] = [];
   for (const b of bugs) {
     const criadoEm = new Date(b.criado_em);
     const papelDe = (coluna: string): string | null => noDia(porColuna.get(coluna), diaDe(criadoEm.getTime()), [])?.papel ?? null;
     // quem não é bug (ficou com fase de uma regra anterior) volta a não ter fase, sem nota
     const ehBug = b.tipo !== null && (TIPOS_DE_BUG as readonly string[]).includes(b.tipo);
-    const r = ehBug ? faseDeDeteccao({ criadoEm, cardPai: b.card_pai }, b.card_pai === null ? undefined : pais.get(b.card_pai), mapa, papelDe) : { fase: null, nota: null };
+    const paiDoBug = b.card_pai === null ? undefined : pais.get(b.card_pai);
+    const r = ehBug ? faseDeDeteccao({ criadoEm, cardPai: b.card_pai }, paiDoBug, mapa, papelDe) : { fase: null, nota: null };
     if (r.nota !== null) acc.notas[r.nota] = (acc.notas[r.nota] ?? 0) + 1;
-    if (r.fase !== b.fase_deteccao) mudancas.push({ card_id: b.card_id, fase: r.fase });
+    // sem a tabela de etapas carregada nenhum bug tem etapa e nenhuma nota é contada (a fase não depende dela)
+    const e = etapas.size === 0 ? { etapa: null, nota: null } : etapaDeDeteccao({ criadoEm, cardPai: b.card_pai }, paiDoBug, r.fase, etapas);
+    if (e.nota !== null) acc.notas[e.nota] = (acc.notas[e.nota] ?? 0) + 1;
+    if (r.fase !== b.fase_deteccao || e.etapa !== b.etapa_deteccao) mudancas.push({ card_id: b.card_id, fase: r.fase, etapa: e.etapa });
   }
   for (const m of mudancas) {
-    await db.query(`UPDATE ${S.bm}.dim_card SET fase_deteccao = $2, atualizado_por_coleta_id = $3 WHERE card_id = $1 AND fase_deteccao IS DISTINCT FROM $2`, [m.card_id, m.fase, coletaId]);
+    await db.query(
+      `UPDATE ${S.bm}.dim_card SET fase_deteccao = $2::text, etapa_deteccao = $4::text, atualizado_por_coleta_id = $3
+       WHERE card_id = $1 AND (fase_deteccao IS DISTINCT FROM $2::text OR etapa_deteccao IS DISTINCT FROM $4::text)`, [m.card_id, m.fase, coletaId, m.etapa]);
     const colunas = COLUNAS_VERSAO.join(', ');
-    const copia = COLUNAS_VERSAO.map((c) => (c === 'fase_deteccao' ? '$3::text' : `v.${c}`)).join(', ');
+    const copia = COLUNAS_VERSAO.map((c) => (c === 'fase_deteccao' ? '$3::text' : c === 'etapa_deteccao' ? '$5::text' : `v.${c}`)).join(', ');
     await db.query(
       `INSERT INTO ${S.bm}.dim_card_versao (card_id, vigente_de, stg_card_sk, ${colunas}, responsaveis, coletado_em, coleta_id)
        SELECT v.card_id, greatest($2::timestamptz, v.vigente_de + interval '1 millisecond'), v.stg_card_sk, ${copia}, v.responsaveis, $2::timestamptz, $4
        FROM ${S.bm}.dim_card_versao v
-       WHERE v.card_id = $1 AND v.fase_deteccao IS DISTINCT FROM $3::text
+       WHERE v.card_id = $1 AND (v.fase_deteccao IS DISTINCT FROM $3::text OR v.etapa_deteccao IS DISTINCT FROM $5::text)
          AND v.vigente_de = (SELECT max(vigente_de) FROM ${S.bm}.dim_card_versao WHERE card_id = $1)
        ON CONFLICT ON CONSTRAINT uq_dim_card_versao DO NOTHING`,
-      [m.card_id, inicio, m.fase, coletaId]);
+      [m.card_id, inicio, m.fase, coletaId, m.etapa]);
     acc.fasesDeteccaoGravadas += 1;
   }
 }

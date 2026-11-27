@@ -127,6 +127,90 @@ export const FASES_DETECCAO = [
 ] as const
 export type FaseDeteccao = (typeof FASES_DETECCAO)[number]
 
+/**
+ * Pedido 113, K-623b (decisões do dono de 2026-11-26 22:01 e de 2026-11-27 09:27 a 09:29): a etapa em que o bug foi achado é a coluna do
+ * BusinessMap em que estava o card da demanda quando o bug foi aberto, agrupada nas etapas que os quadros separam. Camada abaixo da fase:
+ * cada etapa pertence a uma fase só (`FASE_DA_ETAPA`) e as colunas de espera (aguardando e pronto) são etapas próprias (decisão 2.3).
+ * Na ordem do processo. Etapa nova é mudança de contrato, com versão (ADR 0034); sem coluna nos quadros, a etapa sai do enum no review do L1.
+ */
+export const ETAPAS_DETECCAO = [
+  'Desenvolvimento',
+  'Desenvolvimento pronto',
+  'Construção com IA',
+  'Construção pronta',
+  'Aguardando revisão',
+  'Revisão de código',
+  'Revisão pronta',
+  'Aguardando teste',
+  'Teste interno',
+  'Teste pronto',
+  'Teste da equipe da Unifique',
+  'Aguardando deploy em homologação',
+  'Deploy em homologação',
+  'Deploy em homologação pronto',
+  'Homologação do negócio',
+  'Homologação pronta',
+  'Aguardando GMUD',
+  'Preparação da mudança (RDM e GMUD)',
+  'Pré-release e beta',
+  'Aguardando publicação',
+  'Publicação',
+  'Em produção',
+] as const
+export type EtapaDeteccao = (typeof ETAPAS_DETECCAO)[number]
+
+/** A fase de cada etapa (refinamento da tabela de fases: nenhuma coluna troca de fase). */
+export const FASE_DA_ETAPA: Record<EtapaDeteccao, FaseDeteccao> = {
+  Desenvolvimento: 'Desenvolvimento',
+  'Desenvolvimento pronto': 'Desenvolvimento',
+  'Construção com IA': 'Desenvolvimento',
+  'Construção pronta': 'Desenvolvimento',
+  'Aguardando revisão': 'Revisão de código',
+  'Revisão de código': 'Revisão de código',
+  'Revisão pronta': 'Revisão de código',
+  'Aguardando teste': 'Teste interno',
+  'Teste interno': 'Teste interno',
+  'Teste pronto': 'Teste interno',
+  'Teste da equipe da Unifique': 'Teste interno',
+  'Aguardando deploy em homologação': 'Homologação do negócio',
+  'Deploy em homologação': 'Homologação do negócio',
+  'Deploy em homologação pronto': 'Homologação do negócio',
+  'Homologação do negócio': 'Homologação do negócio',
+  'Homologação pronta': 'Homologação do negócio',
+  'Aguardando GMUD': 'Produção',
+  'Preparação da mudança (RDM e GMUD)': 'Produção',
+  'Pré-release e beta': 'Produção',
+  'Aguardando publicação': 'Produção',
+  Publicação: 'Produção',
+  'Em produção': 'Produção',
+}
+
+/** Atividade (o card está sendo trabalhado) ou espera (fila de entrada ou saída de uma atividade); o front distingue sem lista própria. */
+export const TIPO_DA_ETAPA: Record<EtapaDeteccao, 'atividade' | 'espera'> = {
+  Desenvolvimento: 'atividade',
+  'Desenvolvimento pronto': 'espera',
+  'Construção com IA': 'atividade',
+  'Construção pronta': 'espera',
+  'Aguardando revisão': 'espera',
+  'Revisão de código': 'atividade',
+  'Revisão pronta': 'espera',
+  'Aguardando teste': 'espera',
+  'Teste interno': 'atividade',
+  'Teste pronto': 'espera',
+  'Teste da equipe da Unifique': 'atividade',
+  'Aguardando deploy em homologação': 'espera',
+  'Deploy em homologação': 'atividade',
+  'Deploy em homologação pronto': 'espera',
+  'Homologação do negócio': 'atividade',
+  'Homologação pronta': 'espera',
+  'Aguardando GMUD': 'espera',
+  'Preparação da mudança (RDM e GMUD)': 'atividade',
+  'Pré-release e beta': 'atividade',
+  'Aguardando publicação': 'espera',
+  Publicação: 'atividade',
+  'Em produção': 'atividade',
+}
+
 /** Pedido 105 (E7.102): as seis faixas de tamanho da régua de cada time, da menor para a maior; a ordem é a do O8 (decisão do dono, 16/11). */
 export const TAMANHOS_REGUA = ['PP', 'P', 'M', 'G', 'GG', 'XG'] as const
 export type TamanhoRegua = (typeof TAMANHOS_REGUA)[number]

@@ -1,0 +1,3 @@
+### Adicionado
+
+- Etapa em que o bug foi achado, projetada e lida (pedido 113, K-623b L2b): migração aditiva `0053` (`etapa_deteccao` em `dim_card` e `dim_card_versao`, sem dado de pessoa), função pura `etapaDeDeteccao` (mesma coluna do card da demanda que dá a fase; card já entregue fica na etapa de Produção em que estava, ou em "Em produção"), gravação junto da fase pela passada do projetor (só o que mudou, versão nova, nunca versão antiga alterada), notas `etapa_sem_mapa` e `etapa_pai_entregue_fora_de_producao` só como contagem, e leitura da etapa pelo servidor de métricas. A API lê a coluna pelo GRANT por coluna de `dim_card`.

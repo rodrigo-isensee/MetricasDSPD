@@ -6,7 +6,6 @@ import { amostraBM } from './amostra'
 import {
   baseAmostral,
   criterios,
-  ehDemanda,
   janelaPercentis,
   periodoDe,
   selecionar,
@@ -15,11 +14,11 @@ import {
 import type { ContextoBM } from './indice'
 import { ENTRADAS_T6, SEMENTE_PREVISAO, vazaoSemanal } from './apoio'
 
-/** T6: previsão probabilística (Monte Carlo, T2.5) sobre a vazão semanal de UM nível da prioridade nativa do BusinessMap por vez (E7.100); card sem prioridade fica fora e é contado. */
+/** T6: previsão probabilística (Monte Carlo, T2.5) sobre a vazão semanal de UM nível da prioridade nativa do BusinessMap por vez (E7.100); card sem prioridade fica fora e é contado. Conta Bug interno na vazão, como o O4 (K-755). */
 export function calcularT6(ctx: ContextoBM, f: FiltrosFluxo): ResultadoT6 {
   const periodo = periodoDe(ctx, f)
   const janela = janelaPercentis(ctx, f, 'story')
-  const cards = selecionar(ctx, f, 'story', { semTipo: true }).filter(ehDemanda)
+  const cards = selecionar(ctx, f, 'story', { semTipo: true })
   const j = janelaMovelDia(diaDeIso(janela.fim), JANELA_POR_GRANULARIDADE.story)
   let total = 0
   const classes = NIVEIS_PRIORIDADE_BM.map((classe) => {

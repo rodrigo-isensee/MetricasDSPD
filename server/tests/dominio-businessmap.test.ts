@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  ARQUIVO_DOMINIO_BM, criarEsquemaDominioBm, fasesDeLinhas, prioridadesDeLinhas, reguaDeLinhas, TIPOS_SELECAO_UNICA, TAMANHO_MAXIMO_ARQUIVO, analisarDominioBm, dominiosDeLinhas, lerDominioBm, listasDoArquivo, referenciaDaVersaoBm, sincronizarDominioBm,
+  ARQUIVO_DOMINIO_BM, criarEsquemaDominioBm, etapasDeLinhas, fasesDeLinhas, prioridadesDeLinhas, reguaDeLinhas, TIPOS_SELECAO_UNICA, TAMANHO_MAXIMO_ARQUIVO, analisarDominioBm, dominiosDeLinhas, lerDominioBm, listasDoArquivo, referenciaDaVersaoBm, sincronizarDominioBm,
 } from '../src/modulos/businessmap/dominio-businessmap.js';
 import { reguaSoDeTimesDaReferencia } from '../src/modulos/businessmap/projetor.js';
 import { TIMES } from '../migrations/0019_bm_carga_inicial_times.js';
@@ -61,9 +61,9 @@ describe('bm:ref-sync: o arquivo versionado', () => {
     expect(listas['valor_id_causa_raiz']).toHaveLength(12);
     expect(listas['valor_id_origem_demanda']![0]).toEqual({ codigo: '126', rotulo: 'Erro em entrega anterior' });
     expect(listas['origem_demanda']![0]).toEqual({ codigo: 'Erro em entrega anterior', rotulo: '1. Erro em entrega anterior' });
-    // K-600 L3: o arquivo traz a versão própria do centro de custo, sem métrica marcada (T2.6 falsa seria pior que nenhuma)
-    expect(lido.arquivo.versao_criterio.afeta).toEqual([]);
-    expect(lido.arquivo.versao_criterio.descricao).toContain('113:centro-de-custo-do-setor');
+    // K-623b L2a: a versão do arquivo é a do mapa de etapas e marca o O15 (a K-600 L3, sem métrica, já foi carregada)
+    expect(lido.arquivo.versao_criterio.afeta).toEqual(['O15']);
+    expect(lido.arquivo.versao_criterio.descricao).toContain('113:criterio-2026-11-27-o15-etapa-coluna');
   });
 
   it('E7.214: o campo 51 (Responsabilidade do Atraso) traz as 3 opções do catálogo pelo value_id, com o código do contrato; o campo 42 (pessoa) não entra', () => {
@@ -129,9 +129,10 @@ describe('bm:ref-sync: o arquivo versionado', () => {
       setor_centro_custo: [],
       prioridade_severidade: [],
       fase_deteccao_coluna: [],
+      etapa_deteccao_coluna: [],
       tamanho_regua: [],
     });
-    expect(listasDoArquivo(aceita([]).arquivo)).toEqual({ campo_customizado: [], motivo_bloqueio: [], setor_quadro: [], setor_centro_custo: [], prioridade_severidade: [], fase_deteccao_coluna: [], tamanho_regua: [] });
+    expect(listasDoArquivo(aceita([]).arquivo)).toEqual({ campo_customizado: [], motivo_bloqueio: [], setor_quadro: [], setor_centro_custo: [], prioridade_severidade: [], fase_deteccao_coluna: [], etapa_deteccao_coluna: [], tamanho_regua: [] });
   });
 
   it.each(PROIBIDOS)('CA-069-1: o field %s no arquivo recusa a carga inteira, sem valor na mensagem', (id) => {
@@ -270,7 +271,7 @@ describe('sincronizarDominioBm (dublê de PostgreSQL)', () => {
     expect(sql.join('\n')).not.toMatch(/dspd_ac|DELETE|TRUNCATE/);
     const versao = d.chamadas.find((c) => c.texto.includes('INSERT INTO dspd_core.ref_versao_criterio'))!;
     expect(versao.valores).toEqual([HOJE, 'Teste do bm:ref-sync', 'Teste', `069:ref-bm-campos:${lido.sha256}:${HOJE}`, AGORA.toISOString()]);
-    expect(d.chamadas.find((c) => c.texto.includes('campo = ANY'))!.valores).toEqual([['campo_customizado', 'area_solicitante', 'valor_id_area_solicitante', 'motivo_bloqueio', 'setor_quadro', 'setor_centro_custo', 'prioridade_severidade', 'fase_deteccao_coluna', 'tamanho_regua']]);
+    expect(d.chamadas.find((c) => c.texto.includes('campo = ANY'))!.valores).toEqual([['campo_customizado', 'area_solicitante', 'valor_id_area_solicitante', 'motivo_bloqueio', 'setor_quadro', 'setor_centro_custo', 'prioridade_severidade', 'fase_deteccao_coluna', 'etapa_deteccao_coluna', 'tamanho_regua']]);
   });
 
   it('já vigente e igual: nada é gravado e nenhuma versão é registrada; versão já existente não duplica', async () => {
@@ -558,6 +559,16 @@ describe('105: tabela coluna -> fase de detecção (fase_deteccao_coluna)', () =
       l('outro', '402', 'Produção'), l('fase_deteccao_coluna', '403', 'Teste interno'), l('fase_deteccao_coluna', '403', 'Produção'),
       l('fase_deteccao_coluna', '0404', 'Revisão de código'),
     ])]).toEqual([['400', 'Desenvolvimento'], ['404', 'Revisão de código']]);
+  });
+
+  it('K-623b L2b: a leitura do mapa de etapas desconfia do banco: só coluna numérica e etapa do contrato; coluna ligada a duas etapas sai', () => {
+    const l = (campo: string, codigo: string, rotulo: string) => ({ campo, codigo, rotulo });
+    expect([...etapasDeLinhas([
+      l('etapa_deteccao_coluna', '400', 'Desenvolvimento'), l('etapa_deteccao_coluna', '401', 'Etapa inventada'), l('etapa_deteccao_coluna', 'x', 'Em produção'),
+      l('fase_deteccao_coluna', '402', 'Desenvolvimento'), l('etapa_deteccao_coluna', '403', 'Teste pronto'), l('etapa_deteccao_coluna', '403', 'Em produção'),
+      l('etapa_deteccao_coluna', '0404', 'Revisão pronta'), l('etapa_deteccao_coluna', '405', 'Produção'),
+    ])]).toEqual([['400', 'Desenvolvimento'], ['404', 'Revisão pronta']]);
+    expect(etapasDeLinhas([]).size).toBe(0);
   });
 
   it('a primeira carga registra a versão de critério do O15, uma linha de métrica, só em dspd_core', async () => {

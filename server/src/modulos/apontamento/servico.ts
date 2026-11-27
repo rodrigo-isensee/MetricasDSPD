@@ -4,10 +4,10 @@ import {
 import { calcularApontamento, LIMITE_ATIPICO_SEGUNDOS_PADRAO, ordenarPorPessoa, type LinhaApontamento } from '@metricas-dspd/metricas/businessmap';
 import { CALENDARIO_PADRAO, criarCalendario, dataIso, diaDeIso, isoDeDia, isoLocal, ordenarNeutro, seloFrescor, slug } from '@metricas-dspd/metricas/core';
 import { juntarCriteriosDoCodigo } from './criterios-codigo.js';
-import { lerSetoresBM } from '../referencia/index.js';
+import { lerSetoresBM, ROTULOS_SETOR } from '../referencia/index.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
-import { lerCalendario, lerCardsIncompletos, lerCriterios, lerHistorico, lerLinhas, lerNomes, lerNomesDeEquipe, lerPessoasDoTime, lerRotulosSubgrupo, lerTiposDoHistorico, lerUltimasColetas, type ColetaLida, type FiltroEquipe, type FiltroSetor, type LinhaBruta, type TipoDoHistorico } from './repositorio.js';
+import { lerCalendario, lerCardsIncompletos, lerCentrosPorSetor, lerCriterios, lerHistorico, lerLinhas, lerNomes, lerNomesDeEquipe, lerPessoasDaEquipe, lerPessoasDoTime, lerRotulosSubgrupo, lerTiposDoHistorico, lerUltimasColetas, type ColetaLida, type FiltroEquipe, type FiltroSetor, type LinhaBruta, type TipoDoHistorico, type VigenciaDePessoa } from './repositorio.js';
 
 // Pedido 059 (K-193), rota da aba Apontamento. Este serviço só LÊ e MONTA a moldura da resposta (período, opções, frescor, critérios); todo cálculo
 // (soma, capacidade, utilização, distribuição, qualidade, matriz, diário, achados, piso de 20) é de `calcularApontamento`, da biblioteca T2.5.
@@ -55,6 +55,19 @@ export function filtroDeSetor(slugs: readonly string[] | undefined, mapa: Setore
   if (slugs === undefined || slugs.length === 0) return undefined;
   const quadros = [...mapa].filter(([, s]) => slugs.includes(s.id)).map(([q]) => q);
   return { quadros, semSetor: slugs.includes(SETOR_SEM_ID), mapeados: [...mapa.keys()] };
+}
+/**
+ * K-600 (modo equipe, 19a, 21a, 22a): setor da PESSOA na data do lançamento, pela lista do RH (CLT): o centro vigente na data; antes da primeira vigência vale a primeira
+ * (a lista vale para trás); depois de fechada, a pessoa volta a ser terceira. `undefined` = terceiro (o setor fica o do quadro do lançamento). Centro fora do mapa ou
+ * rótulo fora da lista fechada cai em "Sem setor". A função nunca devolve o vínculo: só o setor da linha, que o recorte usa.
+ */
+export function setorDaPessoa(vig: readonly VigenciaDePessoa[] | undefined, data: string, centros: ReadonlyMap<string, string>): { id: string; rotulo: string } | undefined {
+  const primeira = vig?.[0];
+  if (vig === undefined || primeira === undefined) return undefined;
+  const v = vig.find((x) => x.de <= data && (x.ate === null || x.ate >= data)) ?? (data < primeira.de ? primeira : undefined);
+  if (v === undefined) return undefined;
+  const rotulo = centros.get(v.centro);
+  return rotulo === undefined || !(ROTULOS_SETOR as readonly string[]).includes(rotulo) ? SEM_SETOR : { id: slug(rotulo), rotulo };
 }
 /** Tipo sem categoria (sem `type_id` ainda ou card fora dos tipos de item): entra nas somas, mas não é opção de filtro. */
 const TIPO_SEM_ID = 'sem-tipo';
@@ -173,7 +186,14 @@ export async function montarApontamento(d: DepsMontagem, c: ConsultaApontamento)
   const rotulosSubgrupo = await lerRotulosSubgrupo(db, S);
   const categorias = categoriasDeTipo(await lerTiposDoHistorico(db, S));
   const setores = setoresPorQuadro(await lerSetoresBM(db, S));
-  const linhas = brutas.map((l) => linhaDaBiblioteca(l, rotulosSubgrupo, categorias, setores));
+  const modoEquipe = c.modo === 'equipe';
+  const vigencias = modoEquipe ? await lerPessoasDaEquipe(db, S) : undefined;
+  const centros = modoEquipe ? await lerCentrosPorSetor(db, S) : new Map<string, string>();
+  const linhas = brutas.map((l) => {
+    const x = linhaDaBiblioteca(l, rotulosSubgrupo, categorias, setores);
+    const setor = l.pessoaRef === null ? undefined : setorDaPessoa(vigencias?.get(l.pessoaRef), l.data, centros);
+    return setor === undefined ? x : { ...x, setor };
+  });
   const todasRefs = [...new Set(brutas.flatMap((l) => (l.pessoaRef === null ? [] : [l.pessoaRef])))];
   const refs = todasRefs.filter((r) => r !== PESSOA_OUTRA_AREA);
   const haOutraArea = todasRefs.length > refs.length;
@@ -202,15 +222,24 @@ export async function montarApontamento(d: DepsMontagem, c: ConsultaApontamento)
   const unicos = <T extends { id: string }>(itens: readonly T[]): T[] => [...new Map(itens.map((i) => [i.id, i])).values()];
   const emOrdem = <T extends { id: string; rotulo: string }>(itens: readonly T[]): T[] => ordenarNeutro(unicos(itens), (i) => [i.rotulo, i.id]);
   const noRecorte = linhas.filter((l) => l.data >= periodo.de && l.data <= periodo.ate);
+  // Modo equipe com setor ou equipe: só quem tem lançamento no setor (da pessoa) e na equipe (do card) escolhidos; "Outra área" entra pelo setor do quadro do card, como o terceiro (P-K600-5); conjunto vazio = nada.
+  // Omite o campo (e não passa `undefined`) quando não há recorte (exactOptionalPropertyTypes).
+  const nosFiltros = (l: LinhaApontamento): boolean => (c.setor === undefined || c.setor.length === 0 || c.setor.includes(l.setor.id)) && (c.equipe === undefined || c.equipe.length === 0 || c.equipe.includes(l.equipe.id));
+  const pessoasDoRecorte = modoEquipe && ((c.setor?.length ?? 0) > 0 || (c.equipe?.length ?? 0) > 0)
+    ? new Set(linhas.filter((l) => l.pessoaRef !== null && nosFiltros(l)).map((l) => l.pessoaRef as PessoaRef))
+    : undefined;
+  // Opções do modo equipe: só o que o recorte devolve (linha sem pessoa nunca entra nele); equipes só do setor escolhido.
+  const paraOpcoes = modoEquipe ? noRecorte.filter((l) => l.pessoaRef !== null) : noRecorte;
+  const equipesDoModo = modoEquipe && (c.setor?.length ?? 0) > 0 ? paraOpcoes.filter((l) => c.setor?.includes(l.setor.id) === true) : paraOpcoes;
 
   const calculo = calcularApontamento({
     linhas, periodo, diario, nivelMatriz: c.nivelMatriz, calendario, limiteAtipicoSegundos: LIMITE_ATIPICO_SEGUNDOS,
     ultimaColetaOk: fimOk === null ? null : dataIso(fimOk, calendario), pessoas, nomesReais: d.nomesReais,
-    filtros: { pessoa: c.pessoa, projeto: c.projeto, tipo: filtroPorCategoria(c.tipo, categorias), equipe: c.equipe, setor: c.setor, subtarefa: c.subtarefa, subgrupo: c.subgrupo, qualidade: c.qualidade, anomalos: c.anomalos },
+    filtros: { pessoa: c.pessoa, projeto: c.projeto, tipo: filtroPorCategoria(c.tipo, categorias), equipe: c.equipe, setor: c.setor, subtarefa: c.subtarefa, subgrupo: c.subgrupo, qualidade: c.qualidade, anomalos: c.anomalos, ...(pessoasDoRecorte === undefined ? {} : { pessoasDoRecorte }) },
   });
 
   const incompletos = await lerCardsIncompletos(db, S, periodo.de, periodo.ate, c.projeto, typeIdsDoFiltro(c.tipo, categorias),
-    filtroDeEquipe(c.equipe, c.equipe === undefined ? [] : await lerNomesDeEquipe(db, S)), filtroDeSetor(c.setor, setores));
+    filtroDeEquipe(c.equipe, c.equipe === undefined ? [] : await lerNomesDeEquipe(db, S)), modoEquipe ? undefined : filtroDeSetor(c.setor, setores), pessoasDoRecorte === undefined ? undefined : [...pessoasDoRecorte].filter((r) => r !== PESSOA_OUTRA_AREA).map((r) => r.slice(1)));
   const registroIncompleto = {
     total: incompletos.length,
     cards: incompletos.map((i) => ({
@@ -233,8 +262,8 @@ export async function montarApontamento(d: DepsMontagem, c: ConsultaApontamento)
       pessoas,
       projetos: emOrdem(noRecorte.map((l) => ({ id: l.projeto.id, rotulo: l.projeto.rotulo, foraDoEscopo: l.projeto.foraDoEscopo }))),
       tipos: emOrdem(noRecorte.map((l) => l.tipo).filter((t) => t.id !== TIPO_SEM_ID)),
-      equipes: emOrdem(noRecorte.map((l) => l.equipe)),
-      setores: emOrdem(noRecorte.map((l) => l.setor)),
+      equipes: emOrdem(equipesDoModo.map((l) => l.equipe)),
+      setores: emOrdem(paraOpcoes.map((l) => l.setor)),
       subtarefas: emOrdem(linhas.map((l) => l.subtarefa)),
       subgrupos: emOrdem(noRecorte.map((l) => l.subgrupo)),
       historico,

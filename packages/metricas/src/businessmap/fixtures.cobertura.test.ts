@@ -589,6 +589,55 @@ describe('EI e T7: segmentos sem marcos e frentes sem projeto', () => {
       new Set(['dentro', 'entre-p85-p95', 'acima-p95']),
     )
   })
+
+  // K-704: fronteiras da regra do K-695. Sem projeto fica na lista, mas só projeto conta como projeto.
+  describe('T7: projetosComFrentes (K-704)', () => {
+    const projetoDe = (id: string): EspecCard => ({
+      id,
+      criado: em(0, '08:00'),
+      gran: 'projeto',
+      trilha: [['Aguardando priorização', em(0, '08:00')]],
+    })
+    const abertaDe = (id: string, k: number, pai: string | null): EspecCard => ({
+      id,
+      criado: em(0, '08:00'),
+      gran: 'frente',
+      pai,
+      trilha: [
+        ['Aguardando priorização', em(0, '08:00')],
+        ['Em desenvolvimento', em(k, '09:00')],
+      ],
+    })
+
+    it('2 projetos mais Sem projeto: conta 2 (o filtro invertido contaria 1)', () => {
+      const abertas = [
+        abertaDe('A1', 1, 'P1'),
+        abertaDe('A2', 2, 'P1'),
+        abertaDe('A3', 3, 'P2'),
+        abertaDe('A4', 4, null),
+        abertaDe('A5', 5, null),
+      ]
+      const r = calcularT7(ctxDe(umaBase([projetoDe('P1'), projetoDe('P2'), ...abertas])), F)
+      expect(r.kpis.projetosComFrentes).toBe(2)
+      expect(r.kpis.frentesEmAndamento).toBe(5)
+      expect(r.porProjeto).toHaveLength(3)
+      expect(r.porProjeto.map((p) => p.projeto)).toContain('Sem projeto')
+    })
+
+    it('só Sem projeto (0 projetos): conta 0 e a linha segue na lista', () => {
+      const r = calcularT7(ctxDe(umaBase([abertaDe('A1', 1, null), abertaDe('A2', 2, null)])), F)
+      expect(r.kpis.projetosComFrentes).toBe(0)
+      expect(r.kpis.frentesEmAndamento).toBe(2)
+      expect(r.porProjeto.map((p) => p.projeto)).toEqual(['Sem projeto'])
+    })
+
+    it('nenhum Sem projeto: conta todos os projetos e não há linha Sem projeto', () => {
+      const abertas = [abertaDe('A1', 1, 'P1'), abertaDe('A2', 2, 'P2'), abertaDe('A3', 3, 'P2')]
+      const r = calcularT7(ctxDe(umaBase([projetoDe('P1'), projetoDe('P2'), ...abertas])), F)
+      expect(r.kpis.projetosComFrentes).toBe(2)
+      expect(r.porProjeto.map((p) => p.projeto)).not.toContain('Sem projeto')
+    })
+  })
 })
 
 describe('E7.62: referência ausente sai nula, nunca 0', () => {

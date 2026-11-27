@@ -40,7 +40,13 @@ export interface LinhaApontamento {
   flags: readonly FlagQualidade[]
 }
 
-export type FiltrosApontamento = Pick<
+/**
+ * `pessoasDoRecorte` (modo equipe, 113 L4a): pessoas cujo recorte vale. Ausente = sem o recorte (comportamento de
+ * antes); presente e vazio = NADA passa (equipe sem membro vigente não vira "tudo"); linha sem pessoa fica de fora.
+ */
+export type FiltrosApontamento = {
+  pessoasDoRecorte?: ReadonlySet<PessoaRef>
+} & Pick<
   ConsultaApontamento,
   | 'pessoa'
   | 'projeto'

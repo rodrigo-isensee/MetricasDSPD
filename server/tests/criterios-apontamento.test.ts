@@ -4,6 +4,7 @@ import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { CRITERIOS_APONTAMENTO, METRICA_ACHADOS_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, METRICA_PROJETO_APONTAMENTO, registrarCriteriosApontamento } from '../src/modulos/referencia/criterios-apontamento.js';
 import { METRICA_AMOSTRA_PEQUENA_APONTAMENTO } from '../src/modulos/referencia/criterios-amostra-pequena.js';
 import { lerCriterios, lerRotulosSubgrupo } from '../src/modulos/apontamento/repositorio.js';
+import { METRICA_SETOR_PESSOA } from '../src/modulos/businessmap/pessoa-setor/carga.js';
 import { LIMITE_ATIPICO_SEGUNDOS } from '../src/modulos/apontamento/servico.js';
 import { criarDublePg } from './duble-pg.js';
 
@@ -52,6 +53,31 @@ describe('E2.21: limiares provisórios dos achados da aba Apontamento em ref_ver
     expect(sql).toContain(METRICA_DICIONARIO_APONTAMENTO);
     expect(sql).toContain(METRICA_AMOSTRA_PEQUENA_APONTAMENTO); // L4b (T2.6): a marca da amostra pequena entra na lista da aba
     expect(sql).not.toMatch(/v\.referencia/); // `referencia` não está no GRANT do papel da aba
+  });
+  it('K-600 (CA-16): a versão da carga do setor da pessoa entra na lista com o id setor-<versao_id>, selecionada pela métrica apontamento-setor-pessoa', async () => {
+    const d = criarDublePg(() => [
+      { versao_id: '5', vigente_desde: '2026-11-01', descricao: 'a', familia: 'dicionario' },
+      { versao_id: '8', vigente_desde: '2026-11-23', descricao: 'Setor da pessoa', familia: 'setor' },
+    ]);
+    expect((await lerCriterios(d.pool, S)).map((x) => x.id)).toEqual(['dicionario-5', 'setor-8']);
+    const sql = d.chamadas[0]!.texto;
+    expect(METRICA_SETOR_PESSOA).toBe('apontamento-setor-pessoa'); // K-760: uma constante só, a da carga do L4b; o repositório a interpola no SQL
+    expect(sql).toContain(`p.metrica_id = '${METRICA_SETOR_PESSOA}'`);
+    expect(sql).toContain("p.metrica_id = 'apontamento-setor-pessoa') THEN 'setor'");
+    expect(sql).toContain("IN ('apontamento-achados', 'apontamento-setor-pessoa', 'apontamento-amostra-pequena')"); // também no WHERE: sem isto a versão não é listada
+  });
+  it('K-759: a precedência da família no SQL é setor > dicionário > calendário > amostra pequena > achados (sem banco; fixa os mutantes M1 e M2 da E18.444)', async () => {
+    const d = criarDublePg(() => []);
+    await lerCriterios(d.pool, S);
+    const caso = d.chamadas[0]!.texto.slice(d.chamadas[0]!.texto.indexOf('CASE'), d.chamadas[0]!.texto.indexOf('END AS familia'));
+    const ordem = [...caso.matchAll(/THEN '([a-z-]+)'|ELSE '([a-z-]+)'/g)].map((m) => m[1] ?? m[2]);
+    expect(ordem).toEqual(['setor', 'dicionario', 'calendario', 'amostra-pequena', 'achados']);
+    // cada ramo testa a sua própria fonte: um ramo trocado de lugar ou de condição muda o par (fonte, família)
+    const ramos = caso.split('WHEN').slice(1);
+    expect(ramos[0]).toContain('apontamento-setor-pessoa');
+    expect(ramos[1]).toContain('ref_apontamento_subgrupo');
+    expect(ramos[2]).toContain('ref_feriado');
+    expect(ramos[3]).toContain('apontamento-amostra-pequena');
   });
   it('pedido 089 (B): o rótulo do subgrupo vem da linha mais recente do código, sem ler `vigente_ate` (fora do GRANT da aba)', async () => {
     const d = criarDublePg(() => [{ codigo: 'nao-classificado', rotulo: 'Sem comentário' }]);

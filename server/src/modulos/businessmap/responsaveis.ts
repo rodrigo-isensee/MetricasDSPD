@@ -15,7 +15,7 @@ export type EntradaResponsaveis = {
 export const COLUNAS_VERSAO = [
   'titulo', 'tipo', 'classe_servico', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'sistema', 'area_solicitante', 'fornecedor',
   'objetivo_estrategico', 'card_pai', 'eh_subtarefa', 'data_acordada', 'responsabilidade_atraso', 'origem_demanda', 'fase_deteccao',
-  'severidade', 'causa_raiz', 'origem_bug', 'adicionado_apos_inicio_pai', 'motivo_descarte', 'tamanho_declarado',
+  'severidade', 'causa_raiz', 'origem_bug', 'adicionado_apos_inicio_pai', 'motivo_descarte', 'tamanho_declarado', 'etapa_deteccao',
 ] as const;
 const LISTA = COLUNAS_VERSAO.join(', ');
 const LISTA_V = COLUNAS_VERSAO.map((c) => `v.${c}`).join(', ');

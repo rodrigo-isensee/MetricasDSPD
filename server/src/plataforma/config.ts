@@ -104,6 +104,8 @@ const esquemaWorker = z.object({
 const esquemaMigrar = z.object({ ...comum, PG_MIGRADOR_URL: urlPg });
 /** Papel de referência (`dspd_ref`): só INSERT de vigência e UPDATE de `vigente_ate` nas tabelas `ref_`. */
 const esquemaRef = z.object({ ...comum, PG_REF_URL: urlPg });
+/** K-600 L4 (`bm:pessoa-setor-sync`): lê com `dspd_coletor` (READ ONLY) e grava com `dspd_ref`. Sem chave do BusinessMap: o comando não chama a API (M4.5). */
+const esquemaPessoaSetor = z.object({ ...comum, PG_COLETOR_URL: urlPg, PG_REF_URL: urlPg });
 
 /** https sempre, sem credencial, consulta nem fragmento (a chave vai no cabeçalho e não pode trafegar em claro). */
 const urlHttps = z.string().refine((v) => {
@@ -168,6 +170,7 @@ export type ConfigApi = z.output<typeof esquemaApi>;
 export type ConfigWorker = z.output<typeof esquemaWorker>;
 export type ConfigMigrar = z.output<typeof esquemaMigrar>;
 export type ConfigRef = z.output<typeof esquemaRef>;
+export type ConfigPessoaSetor = z.output<typeof esquemaPessoaSetor>;
 export type ConfigBusinessMap = z.output<typeof esquemaBusinessMap>;
 export type ConfigProjetorBusinessMap = z.output<typeof esquemaProjetorBusinessMap>;
 export type ConfigColetaBusinessMap = z.output<typeof esquemaColetaBusinessMap>;
@@ -185,6 +188,7 @@ export const carregarConfigApi = (env: NodeJS.ProcessEnv = process.env): ConfigA
   return validar(esquemaApi, env);
 };
 export const carregarConfigWorker = (env: NodeJS.ProcessEnv = process.env): ConfigWorker => validar(esquemaWorker, env);
+export const carregarConfigPessoaSetor = (env: NodeJS.ProcessEnv = process.env): ConfigPessoaSetor => validar(esquemaPessoaSetor, env);
 export const carregarConfigRef = (env: NodeJS.ProcessEnv = process.env): ConfigRef => validar(esquemaRef, env);
 export const carregarConfigMigrar = (env: NodeJS.ProcessEnv = process.env): ConfigMigrar => validar(esquemaMigrar, env);
 export const carregarConfigColetaBusinessMap = (env: NodeJS.ProcessEnv = process.env): ConfigColetaBusinessMap => validar(esquemaColetaBusinessMap, env);

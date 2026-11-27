@@ -371,6 +371,10 @@ describe('consulta estrita (CA-AP-6)', () => {
     ['lista com 201 itens', `/api/apontamento?pessoa=${Array.from({ length: 201 }, (_, i) => `p${i + 1}`).join(',')}`],
     ['qualidade fora da lista', '/api/apontamento?qualidade=semaforo'],
     ['nível da matriz fora da lista', '/api/apontamento?nivelMatriz=pessoa'],
+    ['modo fora do enum', '/api/apontamento?modo=time'],
+    ['modo projeto com equipe', '/api/apontamento?modo=projeto&equipe=time-a'],
+    ['modo projeto com setor', '/api/apontamento?modo=projeto&setor=plataformas'],
+    ['modo equipe com projeto', '/api/apontamento?modo=equipe&projeto=900'],
   ];
   for (const [nome, url] of casos) {
     it(`400 só com caminho e código, sem consulta ao banco e sem eco: ${nome}`, async () => {
@@ -681,41 +685,43 @@ describe('registroIncompleto: sinal de card com horas incompletas (063, K-200)',
   it('o recorte e o periodo e os filtros de projeto e tipo, por parametro; o filtro de pessoa nao entra e nenhuma pessoa, hora ou contagem de registros sai', async () => {
     const { db, bruto } = await ler({ incompletos: [card('9100000001')] }, '/api/apontamento?de=2026-10-01&ate=2026-10-31&projeto=900&tipo=12&pessoa=p1');
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', ['900'], ['12'], null, false, null, false, [], false]);
-    expect(c.texto).not.toMatch(/pessoa|segundos|user_id|responsavel|comentario/i);
+    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', ['900'], ['12'], null, false, null, false, [], false, null]);
+    // K-600 L4b: `pessoa_ref` só aparece como filtro (`f.pessoa_ref = ANY(...)`); nunca é selecionada nem sai (o SELECT lista só id, título e projeto do card)
+    expect(c.texto.replace('f.pessoa_ref = ANY($11::bigint[])', '')).not.toMatch(/pessoa|segundos|user_id|responsavel|comentario/i);
+    expect(c.texto.match(/pessoa_ref/g)).toHaveLength(1);
     const sinal = JSON.stringify((JSON.parse(bruto) as { registroIncompleto: unknown }).registroIncompleto);
     expect(sinal).not.toMatch(/pessoa|segundos|horas|registros|p1/i);
   });
   it('E18.420 (A2): projeto=sem-projeto chega aos incompletos como o ramo IS NULL, por parametro, sem o id textual na lista', async () => {
     const { db } = await ler({ incompletos: [card('9100000001', { projeto_id: null, projeto_titulo: null })] }, '/api/apontamento?de=2026-10-01&ate=2026-10-31&projeto=sem-projeto');
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', [], null, null, false, null, false, [], true]);
+    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', [], null, null, false, null, false, [], true, null]);
     expect(c.texto).toMatch(/\$10::boolean AND f\.iniciativa_card_id IS NULL/);
     const m = await ler({ incompletos: [card('9100000001')] }, '/api/apontamento?de=2026-10-01&ate=2026-10-31&projeto=900,sem-projeto');
     expect(m.db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!.valores.slice(2, 3)).toEqual([['900']]);
   });
   it('sem filtros de projeto e tipo, a consulta recebe null (sem filtro)', async () => {
     const { db } = await ler({});
-    expect(db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!.valores.slice(2)).toEqual([null, null, null, false, null, false, [], false]);
+    expect(db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!.valores.slice(2)).toEqual([null, null, null, false, null, false, [], false, null]);
   });
   it('097 L2: o filtro equipe chega por parametro (nomes de dim_card.equipe e a marca sem-time) e nunca vira SQL', async () => {
     const { db } = await ler({ incompletos: [card('9100000001')], nomesDeEquipe: ['Time Alfa', 'Time Beta'] }, '/api/apontamento?de=2026-10-01&ate=2026-10-31&equipe=time-alfa,sem-time,inexistente');
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, ['Time Alfa'], true, null, false, [], false]);
+    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, ['Time Alfa'], true, null, false, [], false, null]);
     expect(c.texto).not.toMatch(/time-alfa|inexistente/);
     expect(c.texto).toMatch(/COALESCE\(ec\.equipe, ep\.equipe\)/);
   });
   it('097 L2 (A1): filtro equipe ativo e nenhum nome resolvido (slug inexistente) vai ao banco como lista vazia, nunca como sem filtro', async () => {
     const { db } = await ler({ incompletos: [card('9100000001')], nomesDeEquipe: ['Time Alfa'] }, '/api/apontamento?de=2026-10-01&ate=2026-10-31&equipe=nao-existe');
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, [], false, null, false, [], false]);
+    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, [], false, null, false, [], false, null]);
   });
   it('097 L2 (A2): nome de time com slug vazio e "sem-time" nas linhas e tambem no filtro dos incompletos', async () => {
     const { db, corpo } = await ler({ incompletos: [card('9100000001')], nomesDeEquipe: ['Time Alfa', '---'], linhas: [linha({ equipe: '---' })] }, '/api/apontamento?de=2026-10-01&ate=2026-10-31&equipe=sem-time');
     expect(corpo.opcoes.equipes).toEqual([{ id: 'sem-time', rotulo: 'Sem time' }]);
     expect(corpo.kpis.apontamentos).toBe(1);
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, ['---'], true, null, false, [], false]);
+    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, ['---'], true, null, false, [], false, null]);
   });
   it('erro do banco na leitura do sinal: 500 generico, sem a mensagem do banco', async () => {
     const { app } = await montar({ falharEm: 'ctl_apontamento_cobertura' });
@@ -834,14 +840,14 @@ describe('setor no apontamento: filtro pelo quadro do card, so recorte (097 K-33
   it('o filtro setor chega aos incompletos por parametro (quadros do dicionario, marca sem-setor e todos os mapeados) e nunca vira SQL', async () => {
     const { db } = await ler('&setor=plataformas,sem-setor,inexistente', { incompletos: [card('9100000001')] });
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, null, false, ['27'], true, ['27', '31'], false]);
+    expect(c.valores).toEqual(['2026-10-01', '2026-10-31', null, null, null, false, ['27'], true, ['27', '31'], false, null]);
     expect(c.texto).not.toMatch(/plataformas|inexistente/);
     expect(c.texto).toMatch(/COALESCE\(ec\.quadro_id, ep\.quadro_id\)/);
   });
   it('filtro setor ativo e nenhum quadro resolvido vai ao banco como lista vazia, nunca como sem filtro', async () => {
     const { db } = await ler('&setor=nao-existe', { incompletos: [card('9100000001')] });
     const c = db.chamadas.find((x) => x.texto.includes('ctl_apontamento_cobertura'))!;
-    expect(c.valores.slice(6)).toEqual([[], false, ['27', '31'], false]);
+    expect(c.valores.slice(6)).toEqual([[], false, ['27', '31'], false, null]);
   });
   it('entrada invalida ou repetida: 400 so com caminho e codigo, sem eco do valor', async () => {
     const { app } = await montar({ linhas: cenario() });

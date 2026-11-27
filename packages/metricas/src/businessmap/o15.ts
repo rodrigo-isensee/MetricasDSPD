@@ -1,5 +1,5 @@
 import type { ResultadoO15 } from '@metricas-dspd/contratos'
-import { FASES_DETECCAO } from '@metricas-dspd/contratos'
+import { ETAPAS_DETECCAO, FASE_DA_ETAPA, FASES_DETECCAO } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import { amostraPequena, publicavel, taxa } from '../core/estatistica'
@@ -24,6 +24,28 @@ export const ehBug = (m: MarcosCard): boolean => ehTipoBug(m) && m.card.fase_det
 
 /** Mínimo de 20 por fase (briefing 7.2): abaixo dele a fase não publica a contagem, só entra no total. */
 const contagemDaFase = (n: number): number | null => (publicavel(n) ? n : null)
+
+/**
+ * Pedido 113, K-623b: bugs com fase, por etapa. Só há `etapas` quando a projeção já gravou etapa em algum bug com fase (a tabela de etapas
+ * foi carregada); sem isso o resultado é o de antes, sem campo novo. Cada linha traz a fase da etapa (`FASE_DA_ETAPA`) e o mesmo mínimo de 20
+ * por etapa das fases; de 1 a 19 a contagem sai no irmão (ADR 0039). Bug com fase e sem etapa fica fora das linhas e é contado à parte.
+ */
+function calcularEtapas(bugs: readonly MarcosCard[]) {
+  const comEtapa = bugs.filter((m) => (m.card.etapa_deteccao ?? null) !== null)
+  if (comEtapa.length === 0) return {}
+  return {
+    etapas: ETAPAS_DETECCAO.map((etapa) => {
+      const n = comEtapa.filter((m) => m.card.etapa_deteccao === etapa).length
+      return {
+        etapa,
+        fase: FASE_DA_ETAPA[etapa],
+        contagem: contagemDaFase(n),
+        ...(amostraPequena(n) ? { contagemAmostraPequena: { n, valor: n } } : {}),
+      }
+    }),
+    bugsComFaseSemEtapa: bugs.length - comEtapa.length,
+  }
+}
 
 /** O15: contenção e escape pela fase de detecção. Filtro de tipo não atua (é sobre bugs). */
 export function calcularO15(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO15 {
@@ -59,6 +81,7 @@ export function calcularO15(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO15 {
       }
     }),
     bugsSemFase: doPeriodo.length - bugs.length,
+    ...calcularEtapas(bugs),
     contencao: cont(bugs),
     escape: esc(bugs),
     serieMensal: meses.map((b) => {

@@ -6,6 +6,7 @@
  */
 import type {
   ClasseServico,
+  EtapaDeteccao,
   FaseDeteccao,
   Granularidade,
   NivelPrioridadeBM,
@@ -52,6 +53,8 @@ export interface DimCard {
   /** Pedido 110 (E2.398): a opção do campo 49 inteira (as 6, "Demanda nova" inclusive) que o O14 agrupa; nula = sem origem informada ou valor fora do domínio, nunca inferida. */
   origem_campo49: OrigemDemandaCampo49 | null
   fase_deteccao: FaseDeteccao | null
+  /** Pedido 113, K-623b: etapa da coluna do card da demanda na abertura do bug; ausente ou nula = sem etapa. Sempre da mesma fase de `fase_deteccao`. */
+  etapa_deteccao?: EtapaDeteccao | null
   severidade: NivelPrioridadeBM | null
   /**
    * Pedido 105 (E7.100): prioridade nativa do BusinessMap (a mesma projeção da `severidade`, lida da coluna `dim_card.severidade`).

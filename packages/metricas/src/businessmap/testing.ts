@@ -47,6 +47,7 @@ export interface EspecCard {
   causaRaiz?: string | null
   origemCampo49?: DimCard['origem_campo49']
   fase?: DimCard['fase_deteccao']
+  etapa?: DimCard['etapa_deteccao']
   subtarefa?: boolean
   dataAcordada?: string
   area?: string
@@ -111,6 +112,7 @@ export function umCard(e: EspecCard): { card: DimCard; trs: FatoTransicao[] } {
     origem_demanda: null,
     origem_campo49: e.origemCampo49 ?? null,
     fase_deteccao: e.fase ?? null,
+    etapa_deteccao: e.etapa ?? null,
     severidade: null,
     prioridade: e.prioridade === undefined ? 'Média' : e.prioridade,
     origem_bug: e.origemBug ?? null,
