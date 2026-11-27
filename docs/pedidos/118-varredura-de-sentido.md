@@ -588,6 +588,7 @@
 - E6.513 (security-engineer): K-627, parecer sobre ligar o nome real na homologação e na produção sem login (decisão do dono de 16:21) e o texto exato da configuração.
 - E6.514 (qa-engineer): revalida o QA do grupo 0.12.0 depois da volta E6.512.
 - E6.515 (tech-lead): code review do W3-7 (K-667, K-636 back, K-601) e do @fastify/swagger 9.9.5.
+- E6.516 (node-backend): volta do W3-1 (A1 do QA, A1 do review) e K-734 pela decisão do dono = a.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1764,3 +1765,5 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:23: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-144.md 41c2c344903b8896362edfb3eaf171438b4bfdf673f710c20501f91515f310ea
 - 2026-11-27 16:23: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-169.md da29655392a05526a92b4be7ad3cf42b408e29c5df125027f25a747a19425adc
 - 2026-11-27 16:24: K-627 nomes = b gravado (16:21); E6.513 segurança registra o risco e dá o texto da configuração. E6.512 volta do grupo 0.12.0 com pg 8 de 8 (1cc117c0c); QA E6.514. E6.494 W3-7 (K-667, K-636 back, K-601) e E6.510 swagger 9.9.5 em review E6.515.
+- 2026-11-27 16:24: brief selado docs/briefs/118-varredura-de-sentido-node-backend-105.md 4057a69676c555f3cbbe1fbb174a43ed459d5aa0e3a72201d5fbca525084a2c8
+- 2026-11-27 16:25: E6.502 review do W3-1 aprovado (65207da0b); volta E6.516 com o A1 do QA, o A1 do review e o K-734 (decisão do dono = a).
