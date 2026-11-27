@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { Secao, usePreferenciasPainel, type PreferenciasPainel } from '@/components/ui'
 import { fmtInteiro, plural } from '@/lib/formatar'
 
@@ -33,6 +34,16 @@ function Conteudo({
 }) {
   const alvo = p.alvoComplementar
   const { secaoAberta: aberta, alvoAtendido } = p
+  const { hash } = useLocation()
+  const abrirSecao = useRef(p.definirSecaoAberta)
+  useEffect(() => {
+    abrirSecao.current = p.definirSecaoAberta
+  })
+  // Link direto `#mais-metricas` (K-698): a âncora leva à seção e ela abre ao chegar, como `#compl-*` e os ids dos cartões.
+  // Só o hash dispara: fechar a seção depois não a reabre.
+  useEffect(() => {
+    if (hash.toLowerCase() === '#mais-metricas') abrirSecao.current(true)
+  }, [hash])
   useEffect(() => {
     if (!aberta || !alvo) return
     const el = document.getElementById(alvo)
