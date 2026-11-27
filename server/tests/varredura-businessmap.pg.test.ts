@@ -27,10 +27,10 @@ d('F5 do plano 052: varredura de presença e ctl_reconciliacao contra PostgreSQL
   afterEach(async () => { for (const s of servidores.splice(0)) await s.fechar(); });
   afterAll(async () => {
     // estas coletas não podem aparecer no estado de coleta dos outros testes; o staging e a reconciliação ficam (append-only)
-    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor IN ('bm-f3/1', $1))`, [VERSAO_COLETOR_VARREDURA]);
+    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor IN ('bm-f3/1', 'bm-f3/2', $1))`, [VERSAO_COLETOR_VARREDURA]);
     // K-234 Lote 2b: a varredura agora serve de base do endereço e dos quadros; as linhas deste arquivo não podem virar base dos outros
     await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE tarefa = 'varredura' AND versao_coletor = $1`, [VERSAO_COLETOR_VARREDURA]);
-    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor = 'bm-f3/1' AND parametros ->> 'quadros_sha256' IS NOT NULL AND coleta_id IN (SELECT coleta_id FROM ${S.bm}.stg_card WHERE quadro_id = $1)`, [String(Q)]);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor IN ('bm-f3/1', 'bm-f3/2') AND parametros ->> 'quadros_sha256' IS NOT NULL AND coleta_id IN (SELECT coleta_id FROM ${S.bm}.stg_card WHERE quadro_id = $1)`, [String(Q)]);
     await Promise.all([dono, coletor, api].map((p) => p.end()));
   });
 

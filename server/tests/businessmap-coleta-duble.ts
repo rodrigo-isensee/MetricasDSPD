@@ -116,7 +116,7 @@ export async function subirServidorBm(cenario: Cenario = cenarioVazio()): Promis
 export interface OpcoesBanco {
   /** `ctl_coleta` interrompidas (em andamento) de uma execução anterior. */
   interrompidas?: string[];
-  ultimaCarga?: { status: string; parametros: unknown };
+  ultimaCarga?: { status: string; parametros: unknown; versao_coletor?: string };
   marca?: Date | null;
   /** ids de responsável com linha recente em `dim_responsavel`. */
   frescos?: string[];
@@ -164,8 +164,8 @@ export function bancoFalso(op: OpcoesBanco = {}) {
     const v = c.valores;
     if (/FROM dspd_bm\.cfg_pessoa_eliminada\s+WHERE hash_usuario/.test(t)) return (v[0] as string[]).filter((h) => (op.suprimidos ?? []).includes(h)).map((hash) => ({ hash }));
     if (t.includes('pg_try_advisory_lock')) return [{ ok: op.travaOcupada !== true }];
-    if (t.includes("status = 'em_andamento' AND versao_coletor")) return (op.interrompidas ?? []).map((coleta_id) => ({ coleta_id }));
-    if (t.includes("parametros ->> 'tipo' = 'carga_inicial'")) return op.ultimaCarga === undefined ? [] : [op.ultimaCarga];
+    if (t.startsWith('SELECT coleta_id') && t.includes("AND status = 'em_andamento'")) return (op.interrompidas ?? []).map((coleta_id) => ({ coleta_id }));
+    if (t.includes("parametros ->> 'tipo' = 'carga_inicial'")) return op.ultimaCarga === undefined ? [] : [{ versao_coletor: 'bm-f3/2', ...op.ultimaCarga }];
     if (t.includes('AS valor FROM dspd_bm.ctl_coleta') && op.linhasCtl !== undefined) {
       // O dublê só respeita a cláusula que está no texto: tirar uma do SQL muda o resultado (mata os mutantes do WHERE).
       const chave = v[1] as string;

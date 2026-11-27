@@ -30,6 +30,19 @@ export const CAMPOS_REVISAO = ['card_id', 'revision', 'created_at', 'replaced_at
  */
 export const CAMPOS_TRANSICAO = ['board_id', 'workflow_id', 'lane_id', 'column_id', 'section', 'start', 'end'] as const;
 
+/**
+ * ADR 0041 item 2 (K-757): chaves de cada item de `block_times` (lista de bloqueios do card, `expand=block_times`) que entram no `stg_card`.
+ * Coluna, raia, motivo e instantes (4a da ADR 0020). `comment` (texto livre), `user_id`, `workflow_id`, `board_id`, `section` e `block_type` nunca entram.
+ */
+export const CAMPOS_TEMPO_BLOQUEIO = ['reason_id', 'start', 'end', 'column_id', 'lane_id'] as const;
+/** Código da falha de controle quando uma chave de `block_times` foge da forma (só o nome da chave vai ao controle, nunca o valor). */
+export const FALHA_TEMPO_BLOQUEIO_FORMA = 'tempo-bloqueio-forma-invalida';
+const RE_ID_TEMPO = /^\d{1,10}$/;
+const RE_INSTANTE_TEMPO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,6})?)?(Z|[+-]\d{2}:?\d{2})?$/;
+const TETO_INSTANTE_TEMPO = 40;
+const idTempoValido = (v: unknown): boolean => (typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 9_999_999_999) || (typeof v === 'string' && RE_ID_TEMPO.test(v));
+const instanteTempoValido = (v: unknown): boolean => typeof v === 'string' && v.length <= TETO_INSTANTE_TEMPO && RE_INSTANTE_TEMPO.test(v);
+
 /** 4f: tipos de evento do webhook que o receptor grava. Outro tipo recebe 2xx e não é gravado. */
 export const TIPOS_WEBHOOK_BM_GRAVADOS = ['card_moved'] as const;
 /** 4f: campos do registro do webhook (o corpo bruto nunca é gravado). */
@@ -202,6 +215,43 @@ export function reduzirTagsDeClasse(tagIds: unknown, mapa: MapaTagsDeClasse): Cl
   return CLASSES_SERVICO.filter((c) => achadas.has(c));
 }
 
+export interface TemposBloqueioReduzidos { itens: Objeto[]; chavesInvalidas: string[] }
+
+/**
+ * ADR 0041 item 2: `block_times` do card reduzido às 5 chaves de `CAMPOS_TEMPO_BLOQUEIO`, com a forma de cada uma checada aqui (não basta ser escalar).
+ * Chave fora da forma não entra no item e o NOME dela vai em `chavesInvalidas` (sem repetição, na ordem da constante; nunca o valor). Item que não é objeto
+ * não entra (nem o que fica sem nenhuma chave). Itens ordenados por (`start`, `column_id`), com a serialização como desempate: a ordem da resposta não muda
+ * o hash de dedupe. `undefined` = `block_times` não é lista ("não lido": a chave não entra); lista vazia = lido, sem bloqueio.
+ */
+export function reduzirTemposBloqueio(blockTimes: unknown): TemposBloqueioReduzidos | undefined {
+  if (!Array.isArray(blockTimes)) return undefined;
+  const itens: Objeto[] = [];
+  const invalidas = new Set<string>();
+  for (const bruto of blockTimes) {
+    if (!ehObjeto(bruto)) continue;
+    const item: Objeto = {};
+    for (const k of CAMPOS_TEMPO_BLOQUEIO) {
+      if (!(k in bruto) || bruto[k] === undefined) continue;
+      const v = bruto[k];
+      const ok = k === 'start' ? instanteTempoValido(v) : k === 'end' ? v === null || instanteTempoValido(v) : idTempoValido(v);
+      if (ok) item[k] = v;
+      else invalidas.add(k);
+    }
+    if (Object.keys(item).length > 0) itens.push(item);
+  }
+  const chave = (i: Objeto): [string, number] => [typeof i.start === 'string' ? i.start : '', i.column_id === undefined ? 0 : Number(i.column_id)];
+  itens.sort((a, b) => {
+    const [sa, ca] = chave(a);
+    const [sb, cb] = chave(b);
+    if (sa !== sb) return sa < sb ? -1 : 1;
+    if (ca !== cb) return ca - cb;
+    const ja = serializar(a);
+    const jb = serializar(b);
+    return ja < jb ? -1 : ja > jb ? 1 : 0;
+  });
+  return { itens, chavesInvalidas: CAMPOS_TEMPO_BLOQUEIO.filter((k) => invalidas.has(k)) };
+}
+
 /** 4a: registro do card para a `stg_card`. Ordem das chaves = ordem da constante (hash estável). */
 export function registroCard(card: unknown, dominios: DominiosCamposCustomizados = new Map(), mapaTags?: MapaTagsDeClasse): Objeto {
   const entrada = ehObjeto(card) ? card : {};
@@ -219,6 +269,9 @@ export function registroCard(card: unknown, dominios: DominiosCamposCustomizados
   if (vinculos) r.linked_cards = vinculos;
   const campos = reduzirCamposCustomizados(entrada.custom_fields, dominios);
   if (campos) r.custom_fields = campos;
+  // ADR 0041: lista reduzida de bloqueios; sem lista na resposta a chave não entra
+  const tempos = reduzirTemposBloqueio(entrada.block_times);
+  if (tempos) r.block_times = tempos.itens;
   // 4i: sem mapa (catálogo não lido) a chave não entra e o hash do card não muda
   const classes = mapaTags === undefined ? undefined : reduzirTagsDeClasse(entrada.tag_ids, mapaTags);
   if (classes) r.classes_tag = classes;

@@ -4,7 +4,7 @@ import { contarColetasDoSeed, descreverColetasDoSeed, tomarTravaDoSeed } from '.
 import { emTransacao, type Consultavel, type PoolLike } from '../../plataforma/db/pool.js';
 import { ErroBusinessMap, falhaGravada, type ClienteHttp } from '../../plataforma/http.js';
 import { fecharColeta, type StatusFinal } from '../operacao/index.js';
-import { CAMPOS_CARD, cardTemEtiqueta, CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, extrairResponsaveis, revisionIdDaTransicao, transicoesDoCard, type DominiosCamposCustomizados, type MapaTagsDeClasse } from './allow-list.js';
+import { CAMPOS_CARD, cardTemEtiqueta, CAMPOS_CUSTOMIZADOS_FORA, COLUNAS_LISTA, extrairResponsaveis, FALHA_TEMPO_BLOQUEIO_FORMA, reduzirTemposBloqueio, revisionIdDaTransicao, transicoesDoCard, type DominiosCamposCustomizados, type MapaTagsDeClasse } from './allow-list.js';
 import { conferirParametros, hashesDaColeta } from './controle-coleta.js';
 import { CAMPO_CUSTOMIZADO, PREFIXO_VALOR_ID, dominiosDeLinhas, type LinhaRefDominio } from './dominio-businessmap.js';
 import { ErroReferencia } from './referencia.js';
@@ -18,7 +18,7 @@ import { resolverResponsaveis, type ResultadoUsuarios } from './usuarios.js';
 // `dim_responsavel`. Sem registro na agenda (H-20 = C): quem chama é o comando manual. Quem chama também segura a trava da fonte.
 // Nada aqui loga corpo de resposta, nome, id de pessoa nem chave; falha vai ao banco só com código e id do card.
 
-export const VERSAO_COLETOR = 'bm-f3/1';
+export const VERSAO_COLETOR = 'bm-f3/2';
 /** Sobreposição da coleta incremental (data-model §6): lê a partir da marca d'água menos isto; o dedupe do staging torna isso seguro. */
 export const SOBREPOSICAO_S = 3600;
 export const MESES_CARGA = 12;
@@ -33,11 +33,11 @@ export type EstadoCard = (typeof ESTADOS)[number];
  */
 export const CAMPOS_PEDIDO_CARDS = [...CAMPOS_CARD, 'owner_user_id', 'block_reason', 'child_card_stats'].join(',');
 /**
- * `transitions` (E2.46): histórico de colunas na própria listagem, sem GET por card; `block_times` fica fora (F3b, negado por padrão).
+ * `transitions` (E2.46): histórico de colunas na própria listagem, sem GET por card; `block_times` (ADR 0041, K-757) vem na mesma listagem, reduzido na allow-list (5 chaves, `comment` nunca).
  * `co_owner_ids` (E2.83): os co-responsáveis do card (ADR 0020, 4b e 4c), só em memória, para `dim_card.responsaveis` e o O26.
  * `tag_ids` (pedido 105, E7.3, ADR 0020 4i): ids das etiquetas do card, só em memória; ao staging vai a classe de serviço (`classes_tag`).
  */
-export const EXPAND_COLETA = 'custom_fields,linked_cards,transitions,co_owner_ids,tag_ids';
+export const EXPAND_COLETA = 'custom_fields,linked_cards,transitions,block_times,co_owner_ids,tag_ids';
 export { CAMPOS_CUSTOMIZADOS_FORA };
 
 /**
@@ -216,23 +216,26 @@ async function registrarContagem(db: Consultavel, S: Esquemas, coletaId: number,
     [coletaId, entidade, c.lidos, c.inseridos, c.jaExistentes, c.falhas]);
 }
 
-/** Execução anterior que morreu sem fechar (a trava da fonte garante que não há outra rodando): fecha como falha, sem apagar nada. */
+/**
+ * Execução anterior que morreu sem fechar (a trava da fonte garante que não há outra rodando): fecha como falha, sem apagar nada.
+ * De QUALQUER `versao_coletor` (ADR 0041, L1): uma execução da versão anterior interrompida não pode ficar `em_andamento` para sempre depois da troca de versão.
+ */
 async function fecharInterrompidas(pool: PoolLike, S: Esquemas, agora: Date): Promise<void> {
   const r = await pool.query<{ coleta_id: string }>(
-    `SELECT coleta_id FROM ${S.bm}.ctl_coleta WHERE tarefa = 'coleta_incremental' AND status = 'em_andamento' AND versao_coletor = $1`, [VERSAO_COLETOR]);
+    `SELECT coleta_id FROM ${S.bm}.ctl_coleta WHERE tarefa = 'coleta_incremental' AND status = 'em_andamento'`);
   for (const l of r.rows) {
     await emTransacao(pool, (db) => fecharColeta(db, { fonte: 'businessmap', coletaId: l.coleta_id, status: 'falha', erroResumo: 'desconhecido: execução anterior interrompida', agora }, S));
   }
 }
 
 /** Última carga inicial (qualquer estado) com os parâmetros que permitem retomar; parâmetros ilegíveis valem como "sem carga". */
-async function ultimaCarga(db: Consultavel, S: Esquemas): Promise<{ status: string; parametros: z.infer<typeof ParametrosCarga> } | undefined> {
-  const r = await db.query<{ status: string; parametros: unknown }>(
-    `SELECT status, parametros FROM ${S.bm}.ctl_coleta
+async function ultimaCarga(db: Consultavel, S: Esquemas): Promise<{ status: string; versaoColetor: string; parametros: z.infer<typeof ParametrosCarga> } | undefined> {
+  const r = await db.query<{ status: string; versao_coletor: string; parametros: unknown }>(
+    `SELECT status, versao_coletor, parametros FROM ${S.bm}.ctl_coleta
      WHERE tarefa = 'coleta_incremental' AND parametros ->> 'tipo' = 'carga_inicial' ORDER BY coleta_id DESC LIMIT 1`);
   const linha = r.rows[0];
   const p = ParametrosCarga.safeParse(linha?.parametros);
-  return linha === undefined || !p.success ? undefined : { status: linha.status, parametros: p.data };
+  return linha === undefined || !p.success ? undefined : { status: linha.status, versaoColetor: linha.versao_coletor, parametros: p.data };
 }
 
 async function marcaDagua(db: Consultavel, S: Esquemas): Promise<Date | null> {
@@ -282,6 +285,9 @@ async function lerStream(x: Execucao, quadro: number, estado: EstadoCard, primei
         }, x.S);
         if (r === 'inserido') c.inseridos += 1;
         else c.jaExistentes += 1;
+        // ADR 0041: chave de `block_times` fora da forma vira uma linha de controle (id do card e nome da chave, nunca o valor); não torna a coleta parcial
+        const formaInvalida = reduzirTemposBloqueio((card as Record<string, unknown>).block_times)?.chavesInvalidas ?? [];
+        if (formaInvalida.length > 0) await registrarFalha(db, x.S, x.coletaId, entidade, id, `${FALHA_TEMPO_BLOQUEIO_FORMA} (${formaInvalida.join(', ')})`);
         for (const t of transicoesDoCard(card) ?? []) {
           c.transicoes.lidas += 1;
           const revisionId = revisionIdDaTransicao(t);
@@ -325,7 +331,8 @@ export async function coletarCards(d0: DepsColeta, modo: ModoColeta): Promise<Re
   let filtro: (estado: EstadoCard) => Record<string, string>;
   if (modo.tipo === 'carga_inicial') {
     const anterior = await ultimaCarga(d.pool, S);
-    retomada = anterior !== undefined && anterior.status !== 'sucesso' && (modo.inicio === undefined || anterior.parametros.inicio_carga === modo.inicio);
+    // ADR 0041 (L1): só a carga da MESMA versão do coletor é retomada; páginas lidas por versão sem `block_times` não valem para esta
+    retomada = anterior !== undefined && anterior.status !== 'sucesso' && anterior.versaoColetor === VERSAO_COLETOR && (modo.inicio === undefined || anterior.parametros.inicio_carga === modo.inicio);
     if (anterior !== undefined && retomada) {
       inicioCarga = anterior.parametros.inicio_carga;
       paginas = anterior.parametros.paginas;

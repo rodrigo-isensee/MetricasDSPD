@@ -4,7 +4,7 @@ import {
   CAMPOS_CARD, CAMPOS_REVISAO, CAMPOS_WEBHOOK, extrairResponsaveis, gravarResponsaveis, gravarStgCard, gravarStgRevision,
   registroCard, registroRevisao, registroWebhook, rotasWebhook,
 } from '../src/modulos/businessmap/index.js';
-import { reduzirCamposCustomizados, serializar, tipoParaLog } from '../src/modulos/businessmap/allow-list.js';
+import { CAMPOS_TEMPO_BLOQUEIO, reduzirCamposCustomizados, reduzirTemposBloqueio, serializar, tipoParaLog } from '../src/modulos/businessmap/allow-list.js';
 import { montarEsquemas } from '../src/plataforma/db/esquemas.js';
 import { criarDublePg } from './duble-pg.js';
 
@@ -14,7 +14,7 @@ import { criarDublePg } from './duble-pg.js';
  */
 const PROIBIDOS = [
   'owner_user_id', 'co_owner_ids', 'user_id', 'reporter', 'watcher_ids', 'author', 'author_id', 'text', 'comment', 'discard_comment',
-  'description', 'subtasks', 'logged_times', 'last_comment', 'comment_count', 'tag_ids', 'initiative_details', 'transitions', 'block_times',
+  'description', 'subtasks', 'logged_times', 'last_comment', 'comment_count', 'tag_ids', 'initiative_details', 'transitions',
   'lead_time_per_column', 'email', 'name', 'username',
 ];
 
@@ -29,7 +29,13 @@ const CARD_API = {
   first_start_time: '2026-10-02T10:00:00Z', first_end_time: null, last_request_time: null, last_start_time: null, last_end_time: null,
   owner_user_id: 111, co_owner_ids: [222, 333], reporter: { name: MARCADOR }, watcher_ids: [444], logged_times: [{ user_id: 555, comment: MARCADOR }],
   last_comment: MARCADOR, comment_count: 3, subtasks: [{ description: MARCADOR, owner_user_id: 666 }], tag_ids: [1], initiative_details: { x: MARCADOR },
-  transitions: [{ user_id: 777 }], block_times: [{ user_id: 888 }], lead_time_per_column: [],
+  transitions: [{ user_id: 777 }],
+  block_times: [
+    { reason_id: 9, start: '2026-10-05T10:00:00Z', end: null, column_id: 7, lane_id: 8, workflow_id: 6, comment: MARCADOR, user_id: 888, chave_nova: MARCADOR },
+    { reason_id: 9, start: '2026-10-01T09:00:00-03:00', end: '2026-10-02T09:00:00Z', column_id: 7, comment: { texto: MARCADOR }, user_id: 888 },
+    { reason_id: 8, start: '2026-10-03T09:00:00Z', end: null, column_id: 7, comment: [MARCADOR, { autor: MARCADOR }] },
+    'texto-solto', null,
+  ], lead_time_per_column: [],
   linked_cards: [{ card_id: 11, link_type: 'parent', title: MARCADOR, owner_user_id: 999 }],
   custom_fields: [{ field_id: 'sistema', value: 'a', text: MARCADOR }, { field_id: 'livre', value: MARCADOR }, { field_id: 'time', value: MARCADOR }],
   campo_desconhecido_novo: MARCADOR, e_mail: MARCADOR,
@@ -55,7 +61,7 @@ describe('allow-list do card (stg_card, 4a, M-1)', () => {
     expect(chaves).not.toContain('e_mail');
   });
   it('só as chaves da lista fechada saem (mais os campos reduzidos)', () => {
-    const permitidas = new Set<string>([...CAMPOS_CARD, 'block_reason_id', 'child_card_stats', 'linked_cards', 'custom_fields']);
+    const permitidas = new Set<string>([...CAMPOS_CARD, 'block_reason_id', 'child_card_stats', 'linked_cards', 'custom_fields', 'block_times']);
     expect(Object.keys(r).filter((k) => !permitidas.has(k))).toEqual([]);
     expect(r.card_id).toBe(10);
     expect(r.title).toBe('Titulo');
@@ -64,6 +70,47 @@ describe('allow-list do card (stg_card, 4a, M-1)', () => {
     expect(r.block_reason_id).toBe(9);
     expect(r.linked_cards).toEqual([{ card_id: 11, link_type: 'parent' }]);
     expect(r.child_card_stats).toEqual({ child_card_count: 2, ok: true });
+  });
+  it('ADR 0041: block_times sai reduzido às 5 chaves, ordenado por (start, column_id), sem comment, user_id nem chave desconhecida; item que não é objeto não entra', () => {
+    expect(CAMPOS_TEMPO_BLOQUEIO).toEqual(['reason_id', 'start', 'end', 'column_id', 'lane_id']);
+    expect(r.block_times).toEqual([
+      { reason_id: 9, start: '2026-10-01T09:00:00-03:00', end: '2026-10-02T09:00:00Z', column_id: 7 },
+      { reason_id: 8, start: '2026-10-03T09:00:00Z', end: null, column_id: 7 },
+      { reason_id: 9, start: '2026-10-05T10:00:00Z', end: null, column_id: 7, lane_id: 8 },
+    ]);
+    const bruto = serializar(r);
+    expect(bruto).not.toContain(MARCADOR);
+    for (const k of ['comment', 'user_id', 'chave_nova']) expect(bruto).not.toContain(`"${k}"`);
+    for (const i of r.block_times as Record<string, unknown>[]) expect(Object.keys(i).every((k) => (CAMPOS_TEMPO_BLOQUEIO as readonly string[]).includes(k))).toBe(true);
+  });
+  it('ADR 0041: a ordem dos itens da resposta não muda o hash; lista vazia = lido; não lista = chave ausente', () => {
+    const a = registroCard({ card_id: 1, block_times: [{ start: '2026-10-01T10:00:00Z', column_id: 2 }, { start: '2026-10-01T10:00:00Z', column_id: 1 }] });
+    const b = registroCard({ card_id: 1, block_times: [{ column_id: 1, start: '2026-10-01T10:00:00Z' }, { column_id: 2, start: '2026-10-01T10:00:00Z' }] });
+    expect(serializar(a)).toBe(serializar(b));
+    expect(registroCard({ card_id: 1, block_times: [] }).block_times).toEqual([]);
+    expect('block_times' in registroCard({ card_id: 1, block_times: { start: 'x' } })).toBe(false);
+    expect('block_times' in registroCard({ card_id: 1 })).toBe(false);
+  });
+  it.each([
+    ['id com letra', { reason_id: '12a', start: '2026-10-01T10:00:00Z' }, 'reason_id'],
+    ['id de 11 dígitos', { column_id: '12345678901', start: '2026-10-01T10:00:00Z' }, 'column_id'],
+    ['id zero', { lane_id: 0, start: '2026-10-01T10:00:00Z' }, 'lane_id'],
+    ['id nulo', { reason_id: null, start: '2026-10-01T10:00:00Z' }, 'reason_id'],
+    ['start de 41 caracteres', { start: `2026-10-01T10:00:00.123456+03:00${'0'.repeat(9)}` }, 'start'],
+    ['start sem padrão de data', { start: '01/10/2026 10:00' }, 'start'],
+    ['start nulo', { start: null }, 'start'],
+    ['end sem padrão de data', { start: '2026-10-01T10:00:00Z', end: 'ontem' }, 'end'],
+    ['end numérico', { start: '2026-10-01T10:00:00Z', end: 20261001 }, 'end'],
+  ])('ADR 0041: forma inválida (%s): a chave não entra e só o nome dela é devolvido', (_nome, item, chave) => {
+    const t = reduzirTemposBloqueio([item]);
+    expect(t!.chavesInvalidas).toEqual([chave]);
+    expect(t!.itens[0] ?? {}).not.toHaveProperty(chave);
+    expect(JSON.stringify(t!.chavesInvalidas)).not.toContain(String((item as Record<string, unknown>)[chave]));
+  });
+  it('ADR 0041: formas válidas (id inteiro ou texto de dígitos; instante com fração e deslocamento; end nulo) entram sem falha', () => {
+    const t = reduzirTemposBloqueio([{ reason_id: '12', column_id: 3, lane_id: '4', start: '2026-10-01T10:00:00.123Z', end: '2026-10-01T11:00+0300' }, { start: '2026-10-02T10:00', end: null }]);
+    expect(t!.chavesInvalidas).toEqual([]);
+    expect(t!.itens).toHaveLength(2);
   });
   it('child_card_stats sai com chaves em ordem e o hash não depende da ordem das chaves da API', () => {
     const a = registroCard({ card_id: 1, child_card_stats: { b: 1, a: 2 }, custom_fields: [{ z: 1, a: 2 }] });

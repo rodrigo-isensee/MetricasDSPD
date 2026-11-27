@@ -47,12 +47,12 @@ d('QA da F3 (E2.49): motivo por chave, transição inválida, incremental com ar
     for (const s of servidores.splice(0)) await s.fechar();
     // Cada teste usa um quadro próprio (QR, QC) e o controle de parâmetros (K-234) compara `quadros_sha256` com a última coleta de sucesso do banco:
     // a de um teste viraria a base do seguinte e recusaria com parametros-mudaram antes do cenário dele. Sai da base ao fim de cada teste (a trava em si não muda).
-    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor = 'bm-f3/1' AND status = 'sucesso' AND parametros ->> 'quadros_sha256' IS NOT NULL`);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor IN ('bm-f3/1', 'bm-f3/2') AND status = 'sucesso' AND parametros ->> 'quadros_sha256' IS NOT NULL`);
   });
   afterAll(async () => {
     // as coletas daqui não podem aparecer no estado de coleta dos outros testes (tarefa coleta_incremental); o staging fica (append-only)
-    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor = 'bm-f3/1')`);
-    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor = 'bm-f3/1'`);
+    await dono.query(`DELETE FROM ${S.core}.outbox WHERE payload ->> 'coletaId' IN (SELECT coleta_id::text FROM ${S.bm}.ctl_coleta WHERE versao_coletor IN ('bm-f3/1', 'bm-f3/2'))`);
+    await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor IN ('bm-f3/1', 'bm-f3/2')`);
     await Promise.all([dono, coletor, ref].map((p) => p.end()));
   });
 
