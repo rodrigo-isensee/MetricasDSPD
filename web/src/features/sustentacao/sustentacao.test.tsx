@@ -216,7 +216,7 @@ describe('painel Sustentação', () => {
     const { el } = await cartao('S1', SEM_CALIBRACAO)
     const mttr = within(el).getByTestId('s1-mttr')
     expect(within(mttr).getByTestId('s1-insuficiente-mttr-p1')).toHaveTextContent(
-      'Amostra pequena: 10 itens',
+      'Amostra pequena: 4 itens',
     )
     expect(within(el).getByTestId('s1-excecoes')).toHaveTextContent(
       /\d+ chamados registrados depois do atendimento ficaram de fora do cálculo/,
@@ -241,8 +241,8 @@ describe('painel Sustentação', () => {
     const { el } = await cartao('S2', SEM_CALIBRACAO)
     const t = within(el).getByTestId('tabela-S2-detalhe')
     const p2 = within(t).getByRole('row', { name: /^P2/ })
-    expect(p2).toHaveTextContent('89,6% · 146 de 163')
-    expect(p2).toHaveTextContent('74,2% · 121 de 163')
+    expect(p2).toHaveTextContent('86,7% · 85 de 98')
+    expect(p2).toHaveTextContent('78,6% · 77 de 98')
     expect(p2).toHaveTextContent('Abaixo de 90%')
     expect(within(t).getByRole('row', { name: /^P5/ })).toHaveTextContent('Acima de 90%')
   })
@@ -286,6 +286,12 @@ describe('painel Sustentação', () => {
     ])
     expect(within(el).queryByRole('tab', { name: /todos/i })).toBeNull()
     await userEvent.click(within(el).getByRole('tab', { name: /^P2/ }))
+    // P2 (mock 0.6.0): N1 e N2 têm muitos chamados, mas só 13 com dado da etapa; abaixo de 20 não publica tempo.
+    const t2 = within(el).getByTestId('tabela-S4-detalhe')
+    const n1p2 = within(t2).getByRole('row', { name: /^N1/ })
+    expect(n1p2).toHaveTextContent('Amostra pequena: 13 itens')
+    expect(n1p2).not.toHaveTextContent(/h úteis/)
+    await userEvent.click(within(el).getByRole('tab', { name: /^P3/ }))
     const t = within(el).getByTestId('tabela-S4-detalhe')
     expect(within(t).getByRole('row', { name: /^N1/ })).toHaveTextContent(/h úteis/)
     expect(within(t).getByRole('row', { name: /^N3/ })).toHaveTextContent('Amostra pequena')

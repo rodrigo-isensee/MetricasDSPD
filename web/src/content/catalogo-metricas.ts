@@ -87,11 +87,11 @@ const NUCLEO: readonly EntradaCatalogo[] = [
     codigo: 'O9',
     nome: 'Os três relógios do pedido',
     pergunta:
-      'Quanto o solicitante espera, quanto fica sob nossa gestão e quanto de fato trabalhamos?',
+      'Quanto o solicitante espera, quanto passa desde que o item saiu da fila e quanto passa depois do compromisso da equipe?',
     painel: 'operacional',
     fonte: 'BusinessMap',
     granularidade: 'demanda',
-    meta: 'Reduzir a distância entre o lead time do cliente e o cycle time',
+    meta: 'Reduzir a distância entre o tempo do pedido (Cliente) e o do compromisso (Ciclo)',
   },
   {
     id: 'O10',

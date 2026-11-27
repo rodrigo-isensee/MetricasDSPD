@@ -197,11 +197,12 @@ describe('determinismo da base', () => {
   // Regravada com os pacotes 0.4.0 (semente do mock, 0de8ba1a): base de c2340ec0 para f7a52f35; Acelerato igual; extensão de 82329bc3 para fac7c94b.
   // Regravada no merge da develop nos motivos (pedido 105, E7.253): E7.184 junto do E7.100 (base de ef67b23e e 88a5c095 para c2340ec0).
   // Regravada com os pacotes 0.5.0 (E4.42): origem_campo49 no mock, O14 por Origem da demanda (base de f7a52f35 para 1e620137; Acelerato e extensões iguais).
+  // Regravada com os pacotes 0.6.0 (115 K-662): só o hash das extensões mudou (de fac7c94b para 24ebdd3a); base e Acelerato iguais.
   it('os hashes da base, do Acelerato e das extensões seguem os de antes', () => {
     const base = mock.gerarBaseMock()
     expect(mock.hashJson(base)).toBe('1e620137')
     expect(mock.hashJson(base.ac)).toBe('797abc95')
-    expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('fac7c94b')
+    expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('24ebdd3a')
   })
 
   it('a duração do boot é informada e a base do núcleo não altera a gerada (hash estável)', async () => {

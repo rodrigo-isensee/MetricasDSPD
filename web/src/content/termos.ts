@@ -195,10 +195,14 @@ export const TERMOS: readonly Termo[] = [
   f(
     'cycle-time',
     'Cycle time (tempo de ciclo)',
-    'Tempo entre o início efetivo e a entrega, em dias úteis.',
+    'Tempo entre o ponto de partida do relógio e a entrega, em dias úteis. No O9 (Ciclo), parte do compromisso da equipe; nos demais painéis de tempo, do início do trabalho.',
   ),
   f('lead-cliente', 'Lead time do cliente', 'Tempo da entrada do pedido até a entrega.'),
-  f('lead-equipe', 'Lead time da equipe', 'Tempo do compromisso da equipe até a entrega.'),
+  f(
+    'lead-equipe',
+    'Lead time da equipe',
+    'Tempo da saída do item da fila (backlog) até a entrega, em dias úteis. É o relógio da Equipe no O9.',
+  ),
   f(
     'sla',
     'SLA',

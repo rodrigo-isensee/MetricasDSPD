@@ -78,7 +78,8 @@ describe('contrato 0.6.0: O22 com foraDoCalculo', () => {
   ])('foraDoCalculo %s é aceito', async (_n, fora) => {
     const m = new MockFonteMetricas({ latenciaMs: 0 })
     const base = (await m.obter('O22', { ...FLUXO })) as Record<string, unknown>
-    const corpo = fora ? { ...base, foraDoCalculo: fora } : base
+    const { foraDoCalculo: _tirado, ...semFora } = base
+    const corpo = fora ? { ...base, foraDoCalculo: fora } : semFora
     const http = new HttpFonteMetricas({ fetchImpl: vi.fn().mockResolvedValue(json(corpo)) })
     const r = (await http.obter('O22', FLUXO)) as unknown as { foraDoCalculo?: unknown }
     expect(r.foraDoCalculo).toStrictEqual(fora)

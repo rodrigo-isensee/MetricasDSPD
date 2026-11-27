@@ -99,7 +99,7 @@ describe('QA O9 (E18.41)', () => {
     const opcoes = within(sel)
       .getAllByRole('option')
       .map((o) => o.textContent)
-    expect(opcoes).toEqual(['do pedido', 'do compromisso', 'do início do trabalho'])
+    expect(opcoes).toEqual(['do pedido', 'da saída da fila', 'do compromisso'])
     expect(sel).toHaveValue('ciclo')
     for (const [chave, sufixo, p85] of [
       ['cliente', '(Cliente)', '202'],
@@ -148,7 +148,7 @@ describe('QA O9 (E18.41)', () => {
     )
     const el = await cartao('O9')
     expect(within(el).getByTestId('leitura-O9')).toHaveTextContent(
-      'Em Melhoria, o pedido leva 101 dias úteis do pedido à entrega (Tempo típico (P50)); 41 desde que a equipe se comprometeu; 7 desde que o trabalho começou. Ou seja, 94 dos 101 dias passam antes do trabalho.',
+      'Em Melhoria, o pedido leva 101 dias úteis do pedido à entrega (Tempo típico (P50)); 41 desde que o item saiu da fila (backlog); 7 desde que a equipe se comprometeu. Ou seja, 94 dos 101 dias passam antes do compromisso.',
     )
     expect(within(el).queryByRole('img', { name: /mês a mês|Série mensal/i })).toBeNull()
     for (const [tipo, n] of [
@@ -165,7 +165,7 @@ describe('QA O9 (E18.41)', () => {
       )
       expect(within(el).queryByTestId('tabela-O9-relogios')).toBeNull()
       expect(within(el).queryByTestId('o9-detalhes')).toBeNull()
-      expect(el.textContent).not.toContain('Antes de o trabalho começar')
+      expect(el.textContent).not.toContain('Antes do compromisso')
     }
   })
 

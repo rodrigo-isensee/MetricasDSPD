@@ -34,8 +34,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@metricas-dspd/metricas": "0.5.0",
-    "@metricas-dspd/mock": "0.5.0",
+    "@metricas-dspd/metricas": "0.6.0",
+    "@metricas-dspd/mock": "0.6.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
