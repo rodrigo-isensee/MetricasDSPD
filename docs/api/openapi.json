@@ -52392,8 +52392,18 @@
               "maxItems": 200,
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^\\d{1,12}$"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{1,12}$"
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "sem-projeto"
+                    ]
+                  }
+                ]
               }
             },
             "in": "query",

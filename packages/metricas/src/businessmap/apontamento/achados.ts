@@ -62,18 +62,14 @@ export function gerarAchados(
       rotuloRef: null,
     })
 
-  // Decisão 1a do dono (pedido 097, K-324, 2026-11-14): a linha sem projeto nunca é "o projeto que concentra mais horas"; a participação
-  // segue sobre o total de horas e as horas sem projeto saem à parte em `horasSemProjeto` (só quando a linha existe).
+  // Pedido 113, K-668 (2026-11-26): `porProjeto` só tem projeto e a participação é sobre as horas de projeto; não há mais "à parte"
+  // (`horasSemProjeto` deixou de ser emitido). O filtro defende de uma entrada antiga que ainda traga a linha sem projeto.
   const comProjeto = distribuicao.porProjeto.filter((l) => l.id !== ID_SEM_PROJETO)
-  const semProjeto = distribuicao.porProjeto.find((l) => l.id === ID_SEM_PROJETO)
   const topo = ordenarNeutro(comProjeto, (l) => [-l.segundos, l.rotulo, l.id])[0]
   if (topo?.participacao.status === 'ok' && topo.participacao.pct >= lim.concentracaoPct)
     achados.push({
       codigo: 'concentracao-em-projeto',
-      valores: {
-        pct: topo.participacao.pct,
-        ...(semProjeto ? { horasSemProjeto: horas(semProjeto.segundos) } : {}),
-      },
+      valores: { pct: topo.participacao.pct },
       rotuloRef: topo.rotulo,
     })
 

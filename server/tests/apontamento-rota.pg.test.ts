@@ -207,7 +207,7 @@ d('059: papel dspd_api_apontamento e rota da aba no PostgreSQL', () => {
     expect(c.kpis).toMatchObject({ segundos: 21 * 7200 + 2 * 3600 + 5400, apontamentos: 24, pessoasAtivas: 2 });
     expect(c.nomesReais).toBe(false);
     expect(c.opcoes.pessoas.map((p) => p.rotulo).sort()).toEqual([`Pessoa ${refs.a}`, `Pessoa ${refs.b}`].sort());
-    expect(c.opcoes.projetos).toEqual([{ id: RAIZ, rotulo: 'Projeto Raiz Teste 059', foraDoEscopo: false }, { id: 'sem-projeto', rotulo: 'Sem iniciativa', foraDoEscopo: true }].sort((x, y) => c.opcoes.projetos.findIndex((p) => p.id === x.id) - c.opcoes.projetos.findIndex((p) => p.id === y.id)));
+    expect(c.opcoes.projetos).toEqual([{ id: RAIZ, rotulo: 'Projeto Raiz Teste 059', foraDoEscopo: false }, { id: 'sem-projeto', rotulo: 'Fora de projeto', foraDoEscopo: true }].sort((x, y) => c.opcoes.projetos.findIndex((p) => p.id === x.id) - c.opcoes.projetos.findIndex((p) => p.id === y.id)));
     expect(c.opcoes.tipos.map((t) => t.id).sort()).toEqual(['12']); // type_id em digitos; linha sem tipo soma, mas nao e opcao de filtro
     expect(c.opcoes.subtarefas.map((s) => s.id).sort()).toEqual(['direto-no-card', 'em-subtarefa']);
     // pessoa A: 21 apontamentos = piso de 20 atingido; pessoa B: 2, só contagem

@@ -1,3 +1,4 @@
+import { ID_SEM_PROJETO } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { lerCalendarioVigente, METRICA_AMOSTRA_PEQUENA_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, type CalendarioDaReferencia } from '../referencia/index.js';
@@ -196,7 +197,7 @@ export async function lerCardsIncompletos(
        LEFT JOIN ${S.bm}.dim_card ep ON ep.card_id = f.parent_card_id
        WHERE f.excluido_em IS NULL AND f.data_apontamento BETWEEN $1::date AND $2::date
          AND (f.card_id = cb.card_id OR f.parent_card_id = cb.card_id)
-         AND ($3::text[] IS NULL OR f.iniciativa_card_id = ANY($3::text[]))
+         AND ($3::text[] IS NULL OR f.iniciativa_card_id = ANY($3::text[]) OR ($10::boolean AND f.iniciativa_card_id IS NULL))
          AND ($4::text[] IS NULL OR f.type_id = ANY($4::text[]))
          AND ($5::text[] IS NULL OR COALESCE(ec.equipe, ep.equipe) = ANY($5::text[]) OR ($6::boolean AND COALESCE(ec.equipe, ep.equipe) IS NULL))
          AND ($7::text[] IS NULL OR COALESCE(ec.quadro_id, ep.quadro_id) = ANY($7::text[])
@@ -206,8 +207,8 @@ export async function lerCardsIncompletos(
      LEFT JOIN ${S.bm}.dim_card k ON k.card_id = cb.card_id
      LEFT JOIN ${S.bm}.dim_card pr ON pr.card_id = x.projeto_id
      ORDER BY length(cb.card_id), cb.card_id`,
-    [de, ate, projetos === undefined || projetos.length === 0 ? null : projetos, tipos === undefined || tipos.length === 0 ? null : tipos,
+    [de, ate, projetos === undefined || projetos.length === 0 ? null : projetos.filter((p) => p !== ID_SEM_PROJETO), tipos === undefined || tipos.length === 0 ? null : tipos,
      equipes === undefined ? null : [...equipes.nomes], equipes?.semTime ?? false,
-     setores === undefined ? null : [...setores.quadros], setores?.semSetor ?? false, setores === undefined ? [] : [...setores.mapeados]]);
+     setores === undefined ? null : [...setores.quadros], setores?.semSetor ?? false, setores === undefined ? [] : [...setores.mapeados], projetos?.includes(ID_SEM_PROJETO) ?? false]);
   return r.rows.map((l) => ({ cardId: l.card_id, titulo: l.titulo, projetoId: l.projeto_id, projetoTitulo: l.projeto_titulo, foraDoEscopo: l.fora }));
 }
