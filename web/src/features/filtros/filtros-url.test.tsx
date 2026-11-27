@@ -96,9 +96,12 @@ describe('filtros ↔ URL', () => {
 
   it('K-691: De e Até sem periodo=custom saem da URL com aviso (não em silêncio)', async () => {
     const r = renderizarBarra('/operacional?de=2026-10-01&ate=2026-10-31')
-    expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
+    const aviso = await screen.findByTestId('aviso-filtros-invalidos')
+    expect(aviso).toHaveTextContent(
       'As datas De e Até do link só valem com o período personalizado e foram ignoradas.',
     )
+    // K-761 (A1 do QA): o aviso sai uma vez só, não repetido como "filtro que não existe".
+    expect(aviso).not.toHaveTextContent('não existem')
     await waitFor(() => expect(busca(r).has('de')).toBe(false))
     expect(busca(r).has('ate')).toBe(false)
   })

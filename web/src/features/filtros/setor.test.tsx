@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { Dominio, OpcoesFiltro } from '@metricas-dspd/contratos'
@@ -371,6 +371,29 @@ describe('cascata Setor para Equipe (110, E2.270)', () => {
     expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
       'A equipe Sistemas Corporativos ERP saiu da seleção: não pertence ao setor escolhido.',
     )
+  })
+
+  it('K-761 A2: o Estratégico não tem filtro de equipe, então equipe de outro setor no link não vira aviso', async () => {
+    // As opções precisam estar em cache antes do link: é o caso em que a cascata as lê na hora. O chip da equipe
+    // só traz o nome quando elas chegaram, e esse é o sinal (sem tempo fixo).
+    const r = renderizarBarra('/operacional?equipe=eq-corp', new FonteCascata())
+    await waitFor(
+      () =>
+        expect(screen.getByTestId('chip-filtro-equipe')).toHaveTextContent(
+          'Sistemas Corporativos ERP',
+        ),
+      { timeout: limiteEspera(8000) },
+    )
+    await r.roteador.navigate('/estrategico?setor=plataformas&equipe=eq-corp')
+    await waitFor(() => expect(busca(r).has('equipe')).toBe(false))
+    expect(busca(r).get('setor')).toBe('plataformas')
+    // A normalização acabou quando o chip já mostra o nome do setor e o roteador está parado; o aviso, se viesse,
+    // iria no estado da navegação que o efeito dispara logo após a URL corrigida.
+    expect(await screen.findByTestId('chip-filtro-setor')).toHaveTextContent('Setor: Plataformas')
+    await waitFor(() => expect(r.roteador.state.navigation.state).toBe('idle'))
+    await act(() => Promise.resolve())
+    expect(r.roteador.state.location.state).toBeNull()
+    expect(screen.queryByTestId('aviso-filtros-invalidos')).toBeNull()
   })
 
   it('link com duas equipes de outro setor: o aviso usa o plural', async () => {

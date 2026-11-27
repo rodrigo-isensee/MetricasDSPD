@@ -233,9 +233,10 @@ export function useFiltros(
     const l = ehSust
       ? lerSustentacao(params, opcoes, config.periodoPadrao, prefixo, restricao)
       : lerFluxo(params, opcoes, config.periodoPadrao, prefixo, restricao)
-    // Equipe de outro setor na URL: a cascata a tira da seleção, e a tela avisa quem saiu (K-691).
+    // Equipe de outro setor na URL: a cascata a tira da seleção, e a tela avisa quem saiu (K-691). Só nos painéis
+    // com filtro de equipe: no Estratégico a equipe nunca vale (sai em silêncio, 2.6.1), então não há o que avisar (K-761).
     const fora =
-      opcoes?.dominio === 'businessmap' && 'setor' in l.filtros
+      opcoes?.dominio === 'businessmap' && config.filtros.includes('equipe') && 'setor' in l.filtros
         ? equipesForaDoSetor(opcoes.equipes, l.filtros.equipe, l.filtros.setor)
         : []
     // Id desconhecido já saiu em `lerFluxo` (valor inexistente); quem chega aqui está nas opções, então há nome.
@@ -248,7 +249,7 @@ export function useFiltros(
       filtros: comCascata(l.filtros, opcoes),
       invalidos: [...l.invalidos, ...nomes],
     }
-  }, [params, opcoes, config.periodoPadrao, ehSust, prefixo, restricao])
+  }, [params, opcoes, config, ehSust, prefixo, restricao])
 
   // Filtros que o painel não oferece (equipe e tipo no Estratégico) não entram nos cálculos.
   const efetivo = useMemo(() => {
