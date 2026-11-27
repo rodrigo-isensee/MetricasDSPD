@@ -7,8 +7,8 @@
 export const CAMPO_SETOR_QUADRO = 'setor_quadro';
 /** Valor de `ref_dominio.campo` do mapa centro de custo (codigo) -> nome do setor (rotulo), K-600 L3. Código organizacional, nunca dado de pessoa. */
 export const CAMPO_SETOR_CENTRO_CUSTO = 'setor_centro_custo';
-/** Centro de custo: só dígitos. */
-export const CENTRO_CUSTO = /^\d{1,10}$/;
+/** Centro de custo: só dígitos, 1 a 10, e nunca só zeros (K-617: `0` e `0000000000` não são centro). Zeros à esquerda de um centro real seguem aceitos e normalizados na gravação. */
+export const CENTRO_CUSTO = /^(?!0+$)\d{1,10}$/;
 /** Id de quadro: só dígitos. */
 export const CODIGO_QUADRO = /^\d{1,10}$/;
 /** Nome de quadro com sobrenome: termina em " - " mais letras maiúsculas (ex.: "Plataformas - SOBRENOME"). */
