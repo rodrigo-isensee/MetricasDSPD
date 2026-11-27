@@ -568,6 +568,8 @@
 - E6.493 (node-backend): W3-6: testes recomendados (K-795, K-796, K-788).
 - E6.494 (node-backend): W3-7: testes dos tipos e recomendados do K-597 (K-667, K-636, K-601).
 - E6.495 (node-backend): K-754, O1 com a fonte de horas vazia fica sem informação (decisão do dono A2 = a).
+- E6.496 (tech-lead): destino dos PRs #549 e #557 do GitHub.
+- E6.497 (security-engineer): parecer sobre o PR #558 do dependabot (dependências de produção).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1710,3 +1712,5 @@ DECISÃO DO DONO (2026-11-27 16:05): respostas do dono às 12:30 ao dono-devops-
 - 2026-11-27 16:03: E6.490 triagem dos PRs do GitHub: #553 e #556 fechados (já no GitLab); #549 fechado pelo Jarvis (K-405 perdeu o sentido na revisão do dono de 25/11); #557 e #558 (dependabot) abertos sem mesclar: o #558 mexe em produção (segurança) e o build cai. Pergunta ao dono pendente, não bloqueante: desligar o Dependabot e os workflows no GitHub ou levar o Dependabot ao GitLab.
 - 2026-11-27 16:05: brief selado docs/briefs/118-varredura-de-sentido-node-backend-101.md cbb501b7f1462966033de12416f754c07386cb7620e535bb2400d7a374b35354
 - 2026-11-27 16:05: E6.489 QA da integração do grupo 0.12.0 reprovado só pelo A1 (dominio-businessmap.pg: a soma esperada não conta etapa_deteccao_coluna, 826 contra 480; produção correta); todas as outras suítes pg e vitest verdes; o QA juntou a develop (b54842565). Volta única depois do review E6.488. E6.495 K-754 disparado. #549 no GitHub: o fechamento pelo Jarvis foi negado pela permissão; fica aberto (o dono ou o tech-lead fecha).
+- 2026-11-27 16:06: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-164.md 1e0a590129c8bad81c7f58abec4409e13b156cb3be7efa5b98435ae54c568f3f
+- 2026-11-27 16:06: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-20.md c257eb4f9fae8e3202e0d033ee4ad6920d0e21db96d2e1427275b6abae2a6104
