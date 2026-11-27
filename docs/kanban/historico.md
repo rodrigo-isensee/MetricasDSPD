@@ -1095,3 +1095,13 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T12:08:23-03:00 | K-724 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
 | 2026-11-27T12:08:24-03:00 | K-725 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
 | 2026-11-27T12:08:24-03:00 | K-726 | Entrada | Pronto | homolog do front 12:05 (deploy 9695, 374cab73); mesclado no front, grupo FF (!192); review E6.43, QA E6.44 · custo total: lacuna |
+| 2026-11-27T13:03:42-03:00 | K-794 | Entrada | Pronto | homolog do front 12:20 (deploy 9696, !195; c61b95e0); E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:42-03:00 | K-672 | Entrada | Pronto | homolog do front 12:20 (deploy 9696, !196; ba31cb5e); sobra o K-786; E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:43-03:00 | K-642 | Entrada | Pronto | homolog do front 12:20 (deploy 9696, !197; 33e1c3a1); E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:43-03:00 | K-782 | Entrada | Pronto | homolog do front 12:59 (deploy 9700, !199; 229c823b); K-778 parcial; E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:43-03:00 | K-580 | Entrada | Pronto | teste ja no commit 7e037c70b (PN-1, metricas.test.ts: semSistema > 0 e soma = base.n), ancestral de origin/homolog (merge-base --is-ancestor, 27/11 13:05); E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:44-03:00 | K-555 | Entrada | Pronto | 7e037c70b (hashesFixados cobre linha com hash) ancestral de origin/homolog; E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:44-03:00 | K-666 | Entrada | Pronto | 327e6f953 (capacidade marca parcialAte) ancestral de origin/homolog 466401c3b; sobra o K-785; E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:44-03:00 | K-621 | Entrada | Pronto | f0b1941fb (view vw_pessoas_por_time e limite do O1) ancestral de origin/homolog; E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:44-03:00 | K-670 | Entrada | Pronto | f0b1941fb (limite do O1 por pessoa) ancestral de origin/homolog; E6.365 · custo total: lacuna |
+| 2026-11-27T13:03:45-03:00 | K-711 | Entrada | Pronto | 9f25e6033 (S12 recebe a extensao da reincidencia) ancestral de origin/homolog; E6.365 · custo total: lacuna |

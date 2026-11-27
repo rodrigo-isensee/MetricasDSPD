@@ -438,6 +438,10 @@
 - E6.363 (tech-lead): destravar as branches do back em voo que seguram a onda 2.
 - E6.364 (tech-lead): destravar as branches do front em voo que seguram a onda 2.
 - E6.365 (agile-coach): quadro e placar das subidas do front de 12:20 e 12:59 e dos cartões já entregues.
+- E6.366 (tech-lead): PACOTES-0100, versão 0.10.0 para o K-603.
+- E6.367 (software-architect): K-623b, mapa completo das colunas com a lista k623b-c inteira.
+- E6.368 (agile-coach): quadro e placar da subida do back de 13:03 (grupo 0.9.2).
+- E6.369 (react-frontend): volta do W1-F2 (teste do K-761 espera a normalização).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1324,3 +1328,10 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:01: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-125.md 5abb171d2fd8fee097cf0a62cf510723dcea69a1f7f27d435b216f32a0b26ce7
 - 2026-11-27 13:02: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-18.md 9ee97bbe1b8ddcc13754b1ca9789d445098c22380c16d2bfae35bb6fa96cb237
 - 2026-11-27 13:02: Dono 13:02 (ritmo): disparar em paralelo o que pode começar. A onda 2 espera branches da madrugada nunca integradas; E6.363 (back: PN-4, PN-6, BA, K-728, K-768, K-741 back, K-600 modos, K-663) e E6.364 (front: FE, FD, K-568 notas, K-750, K-600 L5a, P12-5) destravam. E6.365 atualiza o quadro.
+- 2026-11-27 13:03: E6.362 QA do W1-F2 reprovado (cdb2f823): A1 bloqueante, setor.test.tsx:376 lê location.state sem esperar a normalização (o mutante do includes(equipe) sobrevive). Volta única ao autor depois do review E6.361.
+- 2026-11-27 13:03: W1-F1 no portão do front (13:03).
+- 2026-11-27 13:04: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-126.md 6cf1ffb89c97305f0733db3c8a16d9db7363fa53df5458835be35c957395ee3c
+- 2026-11-27 13:04: brief selado docs/briefs/118-varredura-de-sentido-software-architect-11.md b5711a5dc871a705574df26c7af0d946a0dc46d16d91e08fcb6756786a53032f
+- 2026-11-27 13:05: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-19.md db304ad4bab154c5e77770c1a2ed3ab9a34562001ea9603973f5cfd0efb47751
+- 2026-11-27 13:05: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-72.md 67bf4885ca0ed34d4ad4f2aab4de26eb657062d31052e03ca544a8dbae0672b0
+- 2026-11-27 13:05: Back publicado 13:03 (deploy 9701) com o grupo 0.9.2 inteiro e os docs (K-610, K-585, K-731). W1-F1 mesclado no front (!201). E6.361 review do W1-F2 aprovado (820c2005); volta E6.369 pelo A1 do QA. E6.366 abre a 0.10.0 para o K-603; E6.367 completa o mapa do K-623b com a lista inteira. Quadro: ~64 na homolog às 13:05 (antes da subida de 13:03 ser contada; E6.368 conta).
