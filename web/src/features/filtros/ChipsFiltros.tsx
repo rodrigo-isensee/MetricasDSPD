@@ -6,14 +6,25 @@ import type { ChipFiltro } from './useFiltros'
 export function ChipsFiltros({
   chips,
   onRemover,
+  recuarFoco,
 }: {
   chips: readonly ChipFiltro[]
   onRemover: (chave: string, valorId?: string) => void
+  /**
+   * Chamado quando o último chip sai e o foco ficou sem lugar: quem hospeda os chips sabe qual controle
+   * recebe o foco (K-719). Sem ele, o foco não é movido.
+   */
+  recuarFoco?: () => void
 }) {
   const lista = useRef<HTMLUListElement>(null)
   /** Chave do chip que deve receber o foco depois da remoção (null = cair no filtro). */
   const alvo = useRef<{ chave: string | null } | null>(null)
   const [aviso, setAviso] = useState('')
+  // O recuo vem de quem hospeda e muda a cada render dele: a ref evita rodar o efeito de foco por causa disso.
+  const recuo = useRef(recuarFoco)
+  useEffect(() => {
+    recuo.current = recuarFoco
+  }, [recuarFoco])
   const chaveDe = (c: ChipFiltro) => `${c.chave}:${c.valorId ?? ''}`
 
   useEffect(() => {
@@ -30,15 +41,8 @@ export function ChipsFiltros({
       botao.focus()
       return
     }
-    // Sem chip restante: foco no primeiro controle de filtro que aceite foco (o oculto não aceita).
-    const barra = document.querySelector('[data-testid="barra-filtros"]')
-    const controles = barra?.querySelectorAll<HTMLElement>(
-      '[role="group"] button, [data-testid="abrir-filtros"]',
-    )
-    for (const el of controles ?? []) {
-      el.focus()
-      if (document.activeElement === el) return
-    }
+    // Sem chip restante: o dono dos chips escolhe o controle que recebe o foco.
+    recuo.current?.()
   }, [chips])
 
   function remover(c: ChipFiltro) {

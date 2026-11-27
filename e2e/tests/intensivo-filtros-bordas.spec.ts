@@ -239,7 +239,8 @@ const CASOS: Caso[] = [
   {
     id: 'B28 de/ate sem periodo=custom',
     url: '/operacional?cadencia=diaria&de=2026-06-01&ate=2026-08-31',
-    esperado: /.*/,
+    // `busca` tira a cadência: vazio prova que De e Até saíram da URL (K-781, A3 do review)
+    esperado: '',
     // K-691 (118): De e Até sem período personalizado saem da URL e a tela avisa, em vez de calar
     aviso: /datas De e Até do link só valem com o período personalizado/,
     botao: ['filtro-periodo', /Últimas 12 semanas/],

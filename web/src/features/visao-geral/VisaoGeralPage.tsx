@@ -214,9 +214,11 @@ function LinhaEsperaSemDado({ nivel, motivo }: { nivel: NivelEI; motivo: string 
   )
 }
 
-/** Endereço com o parâmetro da aba do cartão, antes do hash (a rota pode ou não ter busca; toda rota de `EI_NIVEIS` tem hash). */
-function comAba(rota: string, param: string, aba: string): string {
-  const [caminho, hash] = rota.split('#') as [string, string]
+/** Endereço com o parâmetro da aba do cartão, antes do hash (a rota pode ou não ter busca; o tipo exige o hash). */
+function comAba(rota: `${string}#${string}`, param: string, aba: string): string {
+  const corte = rota.indexOf('#')
+  const caminho = rota.slice(0, corte)
+  const hash = rota.slice(corte + 1)
   const sep = caminho.includes('?') ? '&' : '?'
   return `${caminho}${sep}${param}=${encodeURIComponent(aba)}#${hash}`
 }

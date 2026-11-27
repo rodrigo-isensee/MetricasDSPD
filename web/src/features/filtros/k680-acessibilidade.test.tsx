@@ -128,4 +128,57 @@ describe('K-680: filtros acessíveis', () => {
       screen.getByText('Filtro removido: Tipo de demanda: Trabalho de produto'),
     ).toBeInTheDocument()
   })
+  describe('K-719: o recuo de foco do último chip é de quem hospeda os chips', () => {
+    const chip = (valor: string, valorId: string) =>
+      ({ chave: 'tipo', rotulo: 'Tipo de demanda', valor, valorId }) as unknown as Parameters<
+        typeof ChipsFiltros
+      >[0]['chips'][number]
+    const A = chip('Trabalho de produto', 'a')
+    const B = chip('Melhoria', 'b')
+
+    it('sem chip restante e com o foco perdido, chama recuarFoco uma vez', async () => {
+      const recuarFoco = vi.fn()
+      const { rerender } = render(
+        <ChipsFiltros chips={[A]} onRemover={vi.fn()} recuarFoco={recuarFoco} />,
+      )
+      screen.getByRole('button', { name: /^Remover filtro/ }).focus()
+      await userEvent.keyboard('{Enter}')
+      rerender(<ChipsFiltros chips={[]} onRemover={vi.fn()} recuarFoco={recuarFoco} />)
+      expect(recuarFoco).toHaveBeenCalledTimes(1)
+    })
+
+    it('com outro chip restante, o foco vai a ele e recuarFoco não é chamado', async () => {
+      const recuarFoco = vi.fn()
+      const { rerender } = render(
+        <ChipsFiltros chips={[A, B]} onRemover={vi.fn()} recuarFoco={recuarFoco} />,
+      )
+      screen
+        .getByRole('button', { name: 'Remover filtro Tipo de demanda: Trabalho de produto' })
+        .focus()
+      await userEvent.keyboard('{Enter}')
+      rerender(<ChipsFiltros chips={[B]} onRemover={vi.fn()} recuarFoco={recuarFoco} />)
+      expect(screen.getByRole('button', { name: /Melhoria/ })).toHaveFocus()
+      expect(recuarFoco).not.toHaveBeenCalled()
+    })
+
+    it('foco que já está em outro controle não é tirado de lá', async () => {
+      const recuarFoco = vi.fn()
+      const { rerender } = render(
+        <>
+          <button type="button">Fora</button>
+          <ChipsFiltros chips={[A]} onRemover={vi.fn()} recuarFoco={recuarFoco} />
+        </>,
+      )
+      await userEvent.click(screen.getByRole('button', { name: /^Remover filtro/ }))
+      screen.getByRole('button', { name: 'Fora' }).focus()
+      rerender(
+        <>
+          <button type="button">Fora</button>
+          <ChipsFiltros chips={[]} onRemover={vi.fn()} recuarFoco={recuarFoco} />
+        </>,
+      )
+      expect(recuarFoco).not.toHaveBeenCalled()
+      expect(screen.getByRole('button', { name: 'Fora' })).toHaveFocus()
+    })
+  })
 })

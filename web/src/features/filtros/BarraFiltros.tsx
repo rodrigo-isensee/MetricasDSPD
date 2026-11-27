@@ -203,6 +203,17 @@ export function BarraFiltros({
       ? `${base} ${rotuloDoFiltro('equipe', uso.config.dominio)} ${listaE(saiuDaSelecao)} ${saiuDaSelecao.length > 1 ? 'saíram' : 'saiu'} da seleção: não ${saiuDaSelecao.length > 1 ? 'pertencem' : 'pertence'} ao setor escolhido.`
       : base
 
+  // Último chip removido: o foco vai ao primeiro controle da barra que o aceite (o oculto pelo CSS não aceita).
+  const recuarFoco = () => {
+    const controles = barra.current?.querySelectorAll<HTMLElement>(
+      '[role="group"] button, [data-testid="abrir-filtros"]',
+    )
+    for (const el of controles ?? []) {
+      el.focus()
+      if (document.activeElement === el) return
+    }
+  }
+
   const envolver =
     <A extends unknown[]>(fn: (...a: A) => void) =>
     (...a: A) => {
@@ -362,7 +373,7 @@ export function BarraFiltros({
           quando você abrir outro painel de fluxo.
         </p>
       )}
-      <ChipsFiltros chips={uso.chips} onRemover={usoA.remover} />
+      <ChipsFiltros chips={uso.chips} onRemover={usoA.remover} recuarFoco={recuarFoco} />
       <div role="status" aria-live="polite" className="sr-only">
         {interagiu ? anuncio : ''}
       </div>
