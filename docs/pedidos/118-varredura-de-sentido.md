@@ -602,6 +602,8 @@
 - E6.527 (tech-lead): revalida o review da B1a (pedido 115, meses parciais) depois do merge da develop.
 - E6.528 (qa-engineer): revalida o QA da B1a depois do merge da develop.
 - E6.529 (security-engineer): parecer da B1a (gatilho de manifesto nos package.json).
+- E6.530 (tech-lead): revalida o review do W3-1 depois da volta E6.516 (com o K-734).
+- E6.531 (qa-engineer): revalida o QA do W3-1 depois da volta E6.516 (com o K-734).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1802,3 +1804,7 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:35: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-147.md e0a7aaf3b6ba36ff30360f88a29f9d0818d29a3c3d96fc4c5aa4be9e33a0cf49
 - 2026-11-27 16:35: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-22.md a5d8dff05aecbe2117bb3e03da12e96495913ee88a57304b6b99664204a708a4
 - 2026-11-27 16:35: E6.524 QA do W3-2 revalidado e aprovado (a5f77ad58); aguarda o review E6.523. E6.519 B1a com a develop (7aa32c84b); portões E6.527 a E6.529. E6.526 front da tendência da Sustentação pela 11a disparado.
+- 2026-11-27 16:37: E6.520 review do K-714 aprovado (774f672e, outro repositório); A1 recomendado vira cartão. Aguarda o QA E6.521; a UX aprovou o texto com o A1 recomendado (foi aberto), que entra se houver volta, senão vira cartão.
+- 2026-11-27 16:37: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-174.md 7805ee6d63a54a992cc86b88e7a0c0b121a309388eb18c24dafaf3256c14746a
+- 2026-11-27 16:37: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-148.md 06dcc339ebffc919bc1a2119c62a98745643fb78dbd52d92d193d7d0d0f4b991
+- 2026-11-27 16:37: E6.523 review do W3-2 revalidado e aprovado (7d1b3b694); W3-2 pronto para o grupo 0.13.0. E6.516 volta do W3-1 com o K-734 (0b1a9fc2e; E4, E9, E5 e E1 informativos no Estratégico); revalidação E6.530 e E6.531. Grupo 0.13.0 até agora: W3-2, W3-6, W3-7, K-754 (com o changelog a pôr), W3-1 em revalidação, B1a em portões.
