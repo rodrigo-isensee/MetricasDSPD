@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { CHAVE_RECOLHIDOS, ProvedorRecolhidos } from '@/components/ui'
 import type { Periodo } from '@metricas-dspd/contratos'
 import { FILTROS_FLUXO, FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { renderizarApp, renderizarCartao } from '@/test/helpers'
@@ -109,6 +110,36 @@ describe('O2: idade do WIP', () => {
       'aria-pressed',
       'true',
     )
+  })
+
+  describe('K-692: o O2 recolhido e sem item em andamento diz "hoje"', () => {
+    beforeEach(() => {
+      localStorage.setItem(
+        CHAVE_RECOLHIDOS,
+        JSON.stringify({ versao: 1, paineis: { operacional: ['O2'] } }),
+      )
+    })
+    it('resumo do cartão real, sem item: "Nenhum item em andamento hoje", nunca "no período"', async () => {
+      renderizarCartao(
+        <ProvedorRecolhidos painel="operacional">
+          <CartaoO2 filtros={FILTROS_FLUXO} />
+        </ProvedorRecolhidos>,
+        {
+          fonte: new FonteAjustada({
+            O2: (r: { itens: unknown[]; itensMeta: { total: number }; base: { n: number } }) => {
+              r.itens = []
+              r.itensMeta = { ...r.itensMeta, total: 0 }
+              r.base = { ...r.base, n: 0 }
+            },
+          }),
+        },
+      )
+      const el = await screen.findByTestId('metrica-O2')
+      await waitFor(() => expect(el).toHaveAttribute('data-estado', 'vazio'))
+      const resumo = within(el).getByTestId('resumo-recolhido-O2')
+      expect(resumo).toHaveTextContent('Recolhido. Nenhum item em andamento hoje.')
+      expect(resumo).not.toHaveTextContent('no período')
+    })
   })
 
   it('com mais itens em andamento que a página, avisa que a dispersão mostra só os mais velhos', async () => {

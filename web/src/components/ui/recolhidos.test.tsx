@@ -290,6 +290,25 @@ describe('recolher cartão (097 E5, CA-25 a CA-32)', () => {
     },
   )
 
+  it('K-692: retrato de hoje sem item recolhido diz "hoje", não "no período"', () => {
+    guardar({ versao: 1, paineis: { operacional: ['O3'] } })
+    render(
+      <Painel
+        cartoes={[
+          <Cartao
+            key="a"
+            estado="vazio"
+            resumoRecolhidoVazio="Recolhido. Nenhum item em andamento hoje."
+          />,
+        ]}
+      />,
+    )
+    expect(screen.getByTestId('resumo-recolhido-O3')).toHaveTextContent(
+      'Recolhido. Nenhum item em andamento hoje.',
+    )
+    expect(screen.queryByText(/no período/)).toBeNull()
+  })
+
   it('M2: recolhido durante o carregamento diz "Carregando..."; atualizando acrescenta "Atualizando..."', () => {
     guardar({ versao: 1, paineis: { operacional: ['O3'] } })
     const { rerender } = render(<Painel cartoes={[<Cartao key="a" estado="carregando" />]} />)

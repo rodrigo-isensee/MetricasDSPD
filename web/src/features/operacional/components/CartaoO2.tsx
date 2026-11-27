@@ -98,6 +98,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
     <CartaoMetrica
       {...propsCartao('O2', q, NOTAS_OPERACIONAL.O2)}
       {...(leitura ? { leitura } : {})}
+      resumoRecolhidoVazio="Recolhido. Nenhum item em andamento hoje."
       {...(d ? { statusMeta: d.statusMeta } : {})}
       notasDoCartao={d?.notas}
       {...(janela ? { janelaPercentis: janela, periodo: filtros.periodo } : {})}

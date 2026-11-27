@@ -14,15 +14,15 @@ export function CartaoO18({ filtros }: { filtros: FiltrosFluxo }) {
   const t = d?.totais
   const dens = (e: { status: 'ok' | 'insuficiente'; n: number; valor?: number }) =>
     e.status === 'ok' && e.valor !== undefined ? fmtNumero(e.valor, 2) : 'indisponível'
-  const fechado = d
-    ? [...d.meses]
-        .reverse()
-        .find((m) => !m.emAndamento && !m.emApuracaoAte && m.taxaLimpa.status === 'ok')
-    : undefined
+  const fechados = d ? [...d.meses].reverse().filter((m) => !m.emAndamento && !m.emApuracaoAte) : []
+  const fechado = fechados.find((m) => m.taxaLimpa.status === 'ok')
+  // O rótulo "último mês fechado" só vale quando o mês mostrado é de fato o último fechado;
+  // se esse tinha menos de 20 entregas e o cartão recuou, o mês aparece sem o rótulo.
+  const ehUltimoFechado = fechado !== undefined && fechado.mes === fechados[0]?.mes
   const leitura =
     d && t
-      ? fechado && fechado.taxaLimpa.status === 'ok'
-        ? `Em ${fmtMes(fechado.mes)}, ${textoTaxa(fechado.taxaLimpa)} das entregas saíram sem bug.${fechado.densidadeGeral.status === 'ok' && fechado.densidadeAfetados.status === 'ok' ? ` A densidade foi de ${fmtNumero(fechado.densidadeGeral.valor, 2)} bug por card; entre os cards com bug, ${fmtNumero(fechado.densidadeAfetados.valor, 2)}.` : ''}`
+      ? fechado
+        ? `Em ${fmtMes(fechado.mes)}${ehUltimoFechado ? ' (último mês fechado)' : ''}, ${textoTaxa(fechado.taxaLimpa)} das entregas saíram sem bug.${fechado.densidadeGeral.status === 'ok' && fechado.densidadeAfetados.status === 'ok' ? ` A densidade foi de ${fmtNumero(fechado.densidadeGeral.valor, 2)} bug por card; entre os cards com bug, ${fmtNumero(fechado.densidadeAfetados.valor, 2)}.` : ''}`
         : `No período, ${fmtInteiro(t.comBug)} de ${fmtInteiro(t.entregues)} cards entregues tiveram bug vinculado.`
       : undefined
   return (
