@@ -491,6 +491,7 @@
 - E6.416 (tech-lead): code review do K-623b L2b.
 - E6.417 (qa-engineer): QA do K-623b L2b, com a suíte pg da projeção e o db:sql.
 - E6.418 (security-engineer): segurança do K-623b L2b (migração e GRANT do dspd_api).
+- E6.419 (node-backend): volta única do PN-6, tira o K-762 (absorvido pela develop) e fica só o K-763.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1464,3 +1465,5 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:11: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-126.md e25f4b19fad9b99b7b9d7ee57d6fe883fd2c08adeb377c5b33d01b687f8f6dd6
 - 2026-11-27 14:11: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-19.md 31b04b19f944da0378f24f98465e5e41c7e503b986a8f30018ed34737419048d
 - 2026-11-27 14:12: E6.409 segurança do K-600 back aprovada (a38f814f1); aguarda o review E6.407. Achado de processo: um portão mutou a worktree compartilhada (repositorio.ts:242 por um instante); briefs passam a frisar mutante só em cópia. E6.397 L2b entregue (ce63054f7); portões E6.416 a E6.418 (QA com db:sql e suíte pg da projeção). Assistente: 0.11.0 sobe com os seis depois da 0.10.0; K-768, PN-6 e K-600 back vão no grupo 0.12.0.
+- 2026-11-27 14:13: brief selado docs/briefs/118-varredura-de-sentido-node-backend-85.md 3258880fc605e549cc664e51407b79153194a3976b5d869b86ffdb068fb1d22c
+- 2026-11-27 14:13: Portão 14:12: K-603 verde e na develop (!314 48ae92af); grupo 0.10.0 completo. E6.400 review: K-768 aprovado (16d779439, código aa76f5226), vai ao grupo 0.12.0; PN-6 reprovado pelo mesmo A1 do QA, volta única E6.419. E6.415 QA do FE aprovado (68bce632, outro repositório); aguarda o review E6.414.
