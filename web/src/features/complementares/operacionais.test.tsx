@@ -172,6 +172,36 @@ describe('O20 Fluxo cumulativo', () => {
     expect(el).toHaveTextContent('o acúmulo está nessa etapa.')
   })
 
+  it('K-626: a faixa "sem-papel" aparece como "Coluna sem etapa definida" na frase de leitura', async () => {
+    const d = dto({ faixa: 'sem-papel', de: 1, para: 4 })
+    d.faixas.push({
+      chave: 'sem-papel',
+      rotulo: 'Sem papel definido',
+      ordem: 5,
+      tipoColuna: 'execucao',
+    })
+    const el = await abrir('O20', <CartaoO20 filtros={FILTROS_FLUXO} />, new FonteFixa({ O20: d }))
+    expect(el).toHaveTextContent('a faixa "Coluna sem etapa definida" cresceu de 1 para 4 itens')
+    expect(el.textContent).not.toContain('sem-papel')
+  })
+
+  it('K-626: a legenda traz "Coluna sem etapa definida" por último, mesmo com a ordem menor que as outras', async () => {
+    const d = dto({ faixa: 'homolog', de: 6, para: 15 })
+    d.faixas = [
+      { chave: 'sem-papel', rotulo: 'Sem papel definido', ordem: 0, tipoColuna: 'execucao' },
+      { chave: 'backlog', rotulo: 'Backlog', ordem: 1, tipoColuna: 'fila' },
+      { chave: 'homolog', rotulo: 'Aguardando homologação', ordem: 2, tipoColuna: 'fila' },
+    ]
+    d.dias = d.dias.map((x) => ({ ...x, contagens: [1, 5, 6] }))
+    const el = await abrir('O20', <CartaoO20 filtros={FILTROS_FLUXO} />, new FonteFixa({ O20: d }))
+    const g = within(el).getByRole('group', { name: 'Etapas no gráfico' })
+    const nomes = within(g)
+      .getAllByRole('checkbox')
+      .map((c) => c.getAttribute('aria-label') ?? c.closest('label')!.textContent.trim())
+    expect(nomes).toEqual(['Backlog', 'Aguardando homologação', 'Coluna sem etapa definida'])
+    expect(g.textContent).not.toContain('Sem papel definido')
+  })
+
   it('marca a mudança de critério no gráfico com linha vertical e rótulo acessível', async () => {
     const el = await abrir(
       'O20',
@@ -274,6 +304,75 @@ describe('O21 Fluxo reverso', () => {
     const linhas = within(el).getByTestId('tabela-O21')
     expect(linhas).toHaveTextContent(/Com retorno\s*25\s*5\s*14/)
     expect(linhas).toHaveTextContent(/Sem retorno\s*40\s*4\s*8/)
+  })
+
+  it('K-626: "sem-papel" vira "Coluna sem etapa definida", no fim, com a frase', async () => {
+    const o21 = dto([comp('Melhoria', dur(25, 5, 14), dur(40, 4, 8))])
+    o21.matriz.celulas = [
+      { origem: 'sem-papel', destino: 'Em desenvolvimento', retornos: 4, reaberto: false },
+      { origem: 'Em teste', destino: 'sem-papel', retornos: 2, reaberto: false },
+      { origem: 'Em teste', destino: 'Em desenvolvimento', retornos: 3, reaberto: false },
+    ]
+    const el = await abrir(
+      'O21',
+      <CartaoO21 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O21: o21 }),
+    )
+    const matriz = within(el).getByTestId('o21-matriz')
+    const linhas = within(matriz).getAllByRole('rowheader')
+    expect(linhas[linhas.length - 1]).toHaveTextContent('Coluna sem etapa definida')
+    const colunas = within(matriz).getAllByRole('columnheader')
+    expect(colunas[colunas.length - 1]).toHaveTextContent('para Coluna sem etapa definida')
+    expect(matriz.textContent).not.toContain('sem-papel')
+    expect(within(el).getByTestId('o21-sem-etapa')).toHaveTextContent(
+      'ainda não têm uma etapa do fluxo definida',
+    )
+    expect(el.textContent).not.toContain('"sem-papel"')
+  })
+
+  it('K-626: com "sem-papel" só como destino, a linha some mas a coluna e a frase aparecem', async () => {
+    const o21 = dto([comp('Melhoria', dur(25, 5, 14), dur(40, 4, 8))])
+    o21.matriz.celulas = [
+      { origem: 'Em teste', destino: 'Em desenvolvimento', retornos: 3, reaberto: false },
+      { origem: 'Em teste', destino: 'sem-papel', retornos: 2, reaberto: false },
+    ]
+    const el = await abrir(
+      'O21',
+      <CartaoO21 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O21: o21 }),
+    )
+    const matriz = within(el).getByTestId('o21-matriz')
+    expect(within(matriz).getAllByRole('rowheader')).toHaveLength(1)
+    expect(within(matriz).getByText('para Coluna sem etapa definida')).toBeInTheDocument()
+    expect(within(el).getByTestId('o21-sem-etapa')).toHaveTextContent(
+      'ainda não têm uma etapa do fluxo definida',
+    )
+  })
+
+  it('K-626: "sem-papel" que chega antes de outro destino vai para o fim das colunas', async () => {
+    const o21 = dto([comp('Melhoria', dur(25, 5, 14), dur(40, 4, 8))])
+    o21.matriz.celulas = [
+      { origem: 'Em teste', destino: 'sem-papel', retornos: 2, reaberto: false },
+      { origem: 'Em teste', destino: 'Em desenvolvimento', retornos: 3, reaberto: false },
+    ]
+    const el = await abrir(
+      'O21',
+      <CartaoO21 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O21: o21 }),
+    )
+    const colunas = within(within(el).getByTestId('o21-matriz')).getAllByRole('columnheader')
+    expect(colunas[colunas.length - 2]).toHaveTextContent('para Em desenvolvimento')
+    expect(colunas[colunas.length - 1]).toHaveTextContent('para Coluna sem etapa definida')
+  })
+
+  it('K-626: sem coluna sem etapa, a linha e a frase não aparecem', async () => {
+    const el = await abrir(
+      'O21',
+      <CartaoO21 filtros={FILTROS_FLUXO} />,
+      new FonteFixa({ O21: dto([comp('Melhoria', dur(25, 5, 14), dur(40, 4, 8))]) }),
+    )
+    expect(el.textContent).not.toContain('Coluna sem etapa definida')
+    expect(within(el).queryByTestId('o21-sem-etapa')).toBeNull()
   })
 
   it('a "volta mais comum" ignora a reabertura, mesmo quando ela é a maior célula', async () => {
