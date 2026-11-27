@@ -508,6 +508,8 @@
 - E6.433 (tech-lead): code review do W2-F5 (K-780, K-749 âncora e foco, K-632).
 - E6.434 (qa-engineer): QA do W2-F5.
 - E6.435 (ux-designer): revisão de UX do W2-F5 e decisão de apresentação da unidade do S1 (K-749) e do nome da base (K-716).
+- E6.436 (node-backend): grupo 0.11.0 em cadeia (cada branch junta a anterior) para a lista VERSOES_DA_BIBLIOTECA não conflitar a cada merge.
+- E6.437 (tech-lead): revalida o review dos merges do grupo 0.11.0 (develop e cadeia).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1521,3 +1523,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:34: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-129.md 03a696bc96ff3dba8c0f8c41543773f2f1c31b43eb466756706404fa2e79e8c1
 - 2026-11-27 14:34: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-18.md ae3d3cda71c2498264d24c2ede411f85ac68ca305545a38fa018d0ff1483a875
 - 2026-11-27 14:35: Portão 14:34: P12-5 verde e na develop do front (!212 c9869ac2). E6.430 W2-F5 entregue em parte (K-780, K-749 âncora e foco, K-632; K-709 e K-710 já na develop; parados unidade do S1 e K-716): portões E6.433 a E6.435 (UX decide a apresentação do S1 e procura o nome oficial da base). E6.431 W2-F4 e E6.432 W2-F8 disparados.
+- 2026-11-27 14:37: E6.435 UX do W2-F5 aprovada (docs/ux/revisoes/118-w2f5.md, no repo principal; o tech-lead leva ao commit). Decisão de apresentação da UX: S1 com uma unidade por linha, a do maior valor (min, h até 2 dias, dias), alvo e leitura na mesma unidade; substitui o K-314 só na mistura; vai ao autor na volta única do W2-F5. K-716: nome escrito no briefing (chamado é a unidade da Sustentação; incidente é a do S8 e do O17), fecha sem mudança; dúvida técnica ao arquiteto se S8 e O17 contam só o tipo incidente. A1 recomendado: calculada na base em fraseDoMotivo.ts:42.
+- 2026-11-27 14:37: 14:37 homolog do front publicada com W1-F2, FD e P12-5 (ver mensagem do assistente).
+- 2026-11-27 14:38: brief selado docs/briefs/118-varredura-de-sentido-node-backend-88.md c4fdea117c359d24fde0d54936b8d6ee40cd5a1e52b41c1654630a5e85f57942
+- 2026-11-27 14:38: E6.428 os cinco do grupo 0.11.0 com a develop 014870351 (BA 89bf0ab5c, K-663 7ce02d529, K-728 5fca0d0f4, K-741 7c76ecd4e, PN-4 ff181dbc8; só junção dos lados). Como BA, K-728 e K-741 mexem na mesma lista VERSOES_DA_BIBLIOTECA, E6.436 os põe em cadeia para não conflitar a cada squash; depois revalidação do review E6.437. E6.434 QA do W2-F5 aprovado (c1eda522, outro repositório); aguarda o review E6.433.
