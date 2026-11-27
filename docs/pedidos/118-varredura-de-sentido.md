@@ -558,6 +558,8 @@
 - E6.483 (node-backend): grupo 0.12.0 numa branch de integração só (L4b, K-600 modos do back, W2-B1, K-768, K-623b, W2-B3, K-760 e a subida para 0.12.0).
 - E6.484 (agile-coach): quadro das 15h50 com a 0.11.0 na homolog e o front de 15:35.
 - E6.485 (tech-lead): projeto na fábrica 0.47.20 pelo forge-upgrade (ordem do dono de 15:53).
+- E6.486 (agile-coach): onda 3, os próximos pacotes pequenos da Entrada (pedido do dono de 15:35).
+- E6.487 (node-backend): docs gerados do grupo 0.12.0 (A1 do review do W2-B3: O11.md e T6.md) e os testes que a integração não rodou.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1679,3 +1681,7 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:52: E6.481 QA do W2-F9 aprovado (5b97f0dd, outro repositório; 12 de 13 mutantes mortos; A1 recomendado vira cartão). Aguarda o review E6.480.
 - 2026-11-27 15:54: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-161.md dfcb749da1880749554f927629afb21fb2d9cf89044b81565fdfb8013c36a060
 - 2026-11-27 15:54: 15:53 Forge atualizado para 0.47.20 (ordem do dono, plugins recarregados pelo assistente). E6.485 o tech-lead atualiza o projeto pelo forge-upgrade.
+- 2026-11-27 15:55: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-24.md 7400340cc1df86dc1df6c5774e592af47c7c9367f8dd7e745fc06df1999672db
+- 2026-11-27 15:56: E6.485 projeto na fábrica 0.47.20 (forge/upgrade-0.47.20, b80d5becc, só .forge/versao 0.47.7 para 0.47.20); mandado ao assistente pelo caminho rápido de configuração. As branches forge/upgrade-* antigas ficam obsoletas (não apagadas).
+- 2026-11-27 15:57: brief selado docs/briefs/118-varredura-de-sentido-node-backend-96.md e6af017058eef77c26631b2911838672b84a250f6873522f92349d8d2e9ce5e7
+- 2026-11-27 15:57: E6.483 grupo 0.12.0 integrado (chore/118-grupo-0120, 8ef708f63; L4b, K-600 modos, W2-B1, K-768, K-623b, W2-B3, K-760 e a chore 0.12.0; ajustes de tipo da integração). E6.487 regenera os docs (A1 do W2-B3) e roda os testes que faltaram; depois review e QA da integração. E6.480 review do W2-F9 aprovado (879a1e07, outro repositório); os três portões aprovados; mandado ao assistente.
