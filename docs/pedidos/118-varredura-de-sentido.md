@@ -582,6 +582,7 @@
 - E6.507 (tech-lead): code review do K-754.
 - E6.508 (qa-engineer): QA do K-754.
 - E6.509 (tech-lead): code review do W3-6 (K-795, K-796, K-788).
+- E6.510 (node-backend): @fastify/swagger 9.9.3 para 9.9.5 no back (a parte útil do PR #558 do GitHub, aprovada pela segurança na E6.497).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1746,3 +1747,6 @@ DECISÃO DO DONO (2026-11-27 16:13): resposta do dono à pergunta das 16:12, pel
 - 2026-11-27 16:15: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-168.md cd08f2e31b9a113c40eeb5311ac3021dba15f506bfb89c0ebb704efe5bec32ff
 - 2026-11-27 16:15: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-143.md 16d225ecb9bb94bc4a57e1a93a718380e8aa5b23e85c3b1d91c39bd4edf06160
 - 2026-11-27 16:16: E6.498 volta do grupo 0.12.0 (7a543001b; esperadas soma todas as listas; pg não rodado pelo autor); revalidação E6.499 com o pg. E6.493 W3-6 entregue (K-795 com pg 24 de 24, K-796 tipo Granularidade | null, K-788 comentários); review E6.509.
+- 2026-11-27 16:16: E6.503 QA do W3-1 (K-686) reprovado só por teste (A1: falta o caso com limite e poucos dias, M3 sobrevive; fb038e6c2). Volta única depois do review E6.502, junto com o K-734 (decisão do dono = a).
+- 2026-11-27 16:17: brief selado docs/briefs/118-varredura-de-sentido-node-backend-103.md 76ef98b7a9295d91c8ad3ba4e8e224377b9ea01dda9512ca82b16d16db2bbd19
+- 2026-11-27 16:17: E6.510 a parte útil do PR #558 (dependabot) vai ao GitLab: @fastify/swagger 9.9.5 no back, aprovado pela segurança. #549 e #557 esperam o dono fechar (comandos entregues; a permissão negou ao time).
