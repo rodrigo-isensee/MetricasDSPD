@@ -43,22 +43,22 @@ d('F6 do plano 052 e pedido 060: base real, portão do mapa e tipo da coluna na 
     await mig.end();
   });
 
-  it('(a) card de trabalho de produto aparece no O7 e no filtro por tipo; defeito em produção conta no O13', async () => {
+  it('(a) card com tipo de nome real (História, ex-Trabalho de produto) aparece no O7 e no filtro por tipo; defeito em produção conta no O13', async () => {
     const antes = await app();
     const o13Antes = (await get<{ base: { n: number } }>(antes, '/api/v1/metricas/O13')).base.n;
-    await mig.query(`UPDATE ${R.bm}.dim_card SET tipo = 'Trabalho de produto' WHERE card_id IN (
+    await mig.query(`UPDATE ${R.bm}.dim_card SET tipo = 'História' WHERE card_id IN (
       SELECT card_id FROM ${R.bm}.dim_card WHERE granularidade = 'story' AND concluido_em >= '2026-09-01' AND tipo = 'Melhoria' ORDER BY card_id LIMIT 5)`);
     await mig.query(`UPDATE ${R.bm}.dim_card SET tipo = 'Defeito em produção' WHERE card_id IN (
       SELECT card_id FROM ${R.bm}.dim_card WHERE granularidade = 'story' AND concluido_em >= '2026-09-01' AND tipo = 'Requisição' ORDER BY card_id LIMIT 3)`);
     const a = await app();
     const o7 = await get<{ porTipo: { tipo: string; entrou: number; saiu: number }[] }>(a, '/api/v1/metricas/O7');
-    expect(o7.porTipo.find((t) => t.tipo === 'Trabalho de produto')?.saiu).toBeGreaterThan(0);
+    expect(o7.porTipo.find((t) => t.tipo === 'História')?.saiu).toBeGreaterThan(0);
     const o13 = (await get<{ base: { n: number } }>(a, '/api/v1/metricas/O13')).base.n;
     expect(o13).toBeGreaterThan(o13Antes);
-    const filtrado = await get<{ base: { n: number } }>(a, '/api/v1/metricas/O3?tipo=trabalho-produto');
+    const filtrado = await get<{ base: { n: number } }>(a, '/api/v1/metricas/O3?tipo=historia');
     expect(filtrado.base.n).toBeGreaterThan(0);
     const filtros = await get<{ tipos: { id: string; nome: string }[] }>(a, '/api/v1/filtros/businessmap');
-    expect(filtros.tipos.map((t) => t.id)).toContain('trabalho-produto');
+    expect(filtros.tipos.map((t) => t.id)).toContain('historia');
     // L6 do 097: a lista vem das stories da base; "Incidente" (nenhuma story cai nele) não é opção.
     expect(filtros.tipos.map((t) => t.id)).not.toContain('incidente');
     const presentes = (await mig.query<{ tipo: string }>(`SELECT DISTINCT tipo FROM ${R.bm}.dim_card WHERE granularidade = 'story' AND tipo IS NOT NULL`)).rows.map((x) => x.tipo);

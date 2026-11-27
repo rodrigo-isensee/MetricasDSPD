@@ -205,7 +205,7 @@ describe('O10 backlog (C1, C2)', () => {
     expect(within(el).getByText('Tudo o que está registrado')).toBeInTheDocument()
     expect(within(el).getByText('O que alguém de fora ainda espera')).toBeInTheDocument()
     expect(within(el).getByRole('tab', { name: /Melhoria/ })).toBeInTheDocument()
-    expect(within(el).queryByText(/^m[eé]dia/i)).toBeNull()
+    expect(within(el).queryByText(/^m[eé]dia\b/i)).toBeNull()
   })
 })
 

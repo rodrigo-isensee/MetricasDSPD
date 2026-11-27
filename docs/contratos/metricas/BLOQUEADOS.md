@@ -1,6 +1,6 @@
 # Contrato da métrica BLOQUEADOS
 
-Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica BLOQUEADOS. Público: time (back-end, front-end, QA). Revisão: 2026-11-17.
+Propósito: descrever a rota, os filtros, as regras de cálculo, o schema do resultado e um exemplo da métrica BLOQUEADOS. Público: time (back-end, front-end, QA). Revisão: 2026-11-26.
 
 <!-- gerado:inicio -->
 Gerado por `pnpm run docs:gerar` a partir do código e do OpenAPI; não edite entre as marcas.
@@ -116,20 +116,7 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.BLOQUEADOS`); a fotografia version
         "properties": {
           "cardId": {"type":"string"},
           "titulo": {"type":"string"},
-          "tipo": {
-            "type": "string",
-            "enum": [
-              "Incidente",
-              "Requisição",
-              "Melhoria",
-              "Iniciativa",
-              "Bug interno",
-              "Defeito em produção",
-              "Dívida técnica",
-              "Habilitador",
-              "Trabalho de produto"
-            ]
-          },
+          "tipo": {"type":"string","minLength":1,"maxLength":80},
           "etapa": {"type":"string"},
           "motivo": {
             "type": "string",

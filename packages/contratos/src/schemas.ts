@@ -21,7 +21,6 @@ import {
   NIVEIS_RESOLUCAO,
   ORIGENS_DEMANDA,
   PRIORIDADES,
-  TIPOS_CARD,
   amostraPequenaSchema,
   baseAmostralSchema,
   criteriosSchema,
@@ -50,7 +49,8 @@ import { paradosSchema } from './tambem'
 
 const iso = z.string() // AAAA-MM-DD
 const mes = z.string() // AAAA-MM
-const tipo = z.enum(TIPOS_CARD)
+/** Rótulo fixo ou nome real do tipo do BusinessMap (pedido 113, E13.20). */
+const tipo = z.string().min(1).max(80)
 /** Nível da prioridade nativa do BusinessMap (a chave `classe` dos resultados guarda o nível; um só ponto troca o domínio). */
 const classe = z.enum(NIVEIS_PRIORIDADE_BM)
 /** Cards sem prioridade (priority nula no BusinessMap): ficam fora da separação por nível e são contados aqui, nunca somados a um nível. */

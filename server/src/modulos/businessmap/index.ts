@@ -18,7 +18,7 @@ export {
   analisarArgumentosProjetor, carregarReferencia, executarProjetor, projetarBusinessMap, TABELAS_LIMPAS_NA_RECONSTRUCAO, VERSAO_PROJETOR,
   type DepsProjecao, type ResultadoProjecao,
 } from './projetor.js';
-export { instanteDoBm, projetarCard, FUSO_PADRAO_BM } from './normalizador.js';
+export { instanteDoBm, projetarCard, FUSO_PADRAO_BM, ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO } from './normalizador.js';
 export { projetarUsuarios, resolverResponsaveis, PRAZO_RELEITURA_DIAS, type ResultadoUsuarios } from './usuarios.js';
 export { indiceTipoDaColuna, resolverTipoDasTransicoes, type VersaoTipoColuna, type TipoDaColuna, type TransicaoLida } from './tipo-coluna.js';
 export * from './apontamento/index.js';

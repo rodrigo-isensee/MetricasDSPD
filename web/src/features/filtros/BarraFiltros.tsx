@@ -3,7 +3,7 @@ import { useId, useRef, useState } from 'react'
 import { Botao, Dica, Icone } from '@/components/ui'
 import { useAlturaCss } from '@/lib/useAlturaCss'
 import type { FiltrosFluxo, FiltrosSustentacao, OpcaoFiltro } from '@metricas-dspd/contratos'
-import { TIPO_ID, TIPO_POR_ID } from '@metricas-dspd/contratos'
+import { TIPO_POR_ID, idDoTipo } from '@metricas-dspd/contratos'
 import { AvisoFiltrosInvalidos } from './AvisoFiltrosInvalidos'
 import { ChipsFiltros } from './ChipsFiltros'
 import { FiltroMulti, escLimpaBuscaFocada } from './FiltroMulti'
@@ -18,9 +18,9 @@ const TEXTO_ESTRATEGICO =
 const TEXTO_TIPO =
   'Aqui são cards do BusinessMap. Chamados do Acelerato estão na visão Sustentação do Operacional.'
 
-/** Ids da lista viram os rótulos do contrato (a lista só oferece ids de TIPO_ID). */
+/** Ids da lista: tipo fixo vira o rótulo do contrato; nome real fica como o slug das opções. */
 const tiposDe = (ids: readonly string[]): FiltrosFluxo['tipo'] =>
-  ids.map((id) => TIPO_POR_ID.get(id) as FiltrosFluxo['tipo'][number])
+  ids.map((id) => TIPO_POR_ID.get(id) ?? id)
 
 /** Texto da lista sem opções: erro da consulta, ainda carregando, ou nada no recorte. */
 const semOpcoes = (
@@ -48,8 +48,8 @@ function Controles({ uso, variante }: { uso: Uso; variante: 'popover' | 'lista' 
   const definir = uso.definir
   const bm = opcoes?.dominio === 'businessmap' ? opcoes : undefined
   const ac = opcoes?.dominio === 'acelerato' ? opcoes : undefined
-  // Só ids que o contrato conhece (como o codec): uma opção estranha não vira caixa que não marca.
-  const tiposOpc: OpcaoFiltro[] = (bm?.tipos ?? []).filter((t) => TIPO_POR_ID.has(t.id))
+  // Os tipos das opções do servidor (fixos e nomes reais, id = slug), como o codec.
+  const tiposOpc: OpcaoFiltro[] = bm?.tipos ?? []
   return (
     <>
       {config.filtros.includes('setor') && (
@@ -91,7 +91,7 @@ function Controles({ uso, variante }: { uso: Uso; variante: 'popover' | 'lista' 
           aoTentar={aoTentar}
           tentando={tentando}
           tentarDe="tipos"
-          selecionados={f.tipo.map((t) => TIPO_ID[t])}
+          selecionados={f.tipo.map((t) => idDoTipo(t))}
           variante={variante}
           dica={<Dica texto={TEXTO_TIPO} rotulo="Sobre o filtro de tipo" />}
           onChange={(ids, replace) => definir({ tipo: tiposDe(ids) }, { replace })}

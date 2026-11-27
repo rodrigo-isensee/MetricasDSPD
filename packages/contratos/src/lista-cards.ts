@@ -4,7 +4,6 @@
  * nem de área solicitante; o título já é publicado no O2 e no Bloqueados (allow-list da base). `link` é montado pelo servidor.
  */
 import { z } from 'zod'
-import { TIPOS_CARD } from './comum'
 
 /** Cartões com lista; outro cartão depois = uma entrada aqui, um schema de item e uma função na biblioteca. */
 export const LISTAS_CARDS = ['O10', 'O12'] as const
@@ -17,7 +16,8 @@ export const SITUACOES_VENCIDO_O12 = [
   'descartado-apos-prazo',
 ] as const
 
-const tipo = z.enum(TIPOS_CARD)
+/** Rótulo fixo ou nome real do tipo do BusinessMap (pedido 113, E13.20), como em `schemas.ts`. */
+const tipo = z.string().min(1).max(80)
 const itensMeta = z
   .object({
     page: z.number().int().min(1),

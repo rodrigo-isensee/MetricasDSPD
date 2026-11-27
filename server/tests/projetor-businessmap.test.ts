@@ -471,7 +471,7 @@ describe('projetarFasesDeteccao (105, E7.5)', () => {
 
   it('quem já tem fase e não é bug volta a não ter, sem nota; pai já entregue é Produção', async () => {
     const d = montarFase(
-      [{ ...BUG('1', null, '2026-10-10T12:00:00Z', 'Produção'), tipo: 'Trabalho de produto' }, BUG('2', '9', '2026-10-10T12:00:00Z')],
+      [{ ...BUG('1', null, '2026-10-10T12:00:00Z', 'Produção'), tipo: 'História' }, BUG('2', '9', '2026-10-10T12:00:00Z')],
       [{ card_id: '9', concluido_em: new Date('2026-10-09T00:00:00Z'), coluna_atual_id: '2' }], [],
     );
     const a = acc();

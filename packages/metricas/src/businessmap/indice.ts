@@ -24,6 +24,8 @@ export interface MarcosCard {
   card: DimCard
   slugEquipe: string
   slugSistema: string
+  /** Slug do tipo do card: o id do tipo com nome real na URL do filtro (pedido 113, E13.20). */
+  slugTipo: string
   /** Slug do setor do quadro atual do card; `''` quando o quadro não tem setor (097, L10b). */
   slugSetor: string
   /**
@@ -191,6 +193,7 @@ function construir(base: BaseBM, cal: Calendario): IndiceBM {
       card,
       slugEquipe: slug(card.equipe),
       slugSistema: slug(card.sistema),
+      slugTipo: slug(card.tipo),
       slugSetor: setorDoQuadro.get(card.quadro_id) ?? '',
       ativo,
       descartado: foiDescartado,

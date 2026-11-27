@@ -1,11 +1,18 @@
 import type { ResultadoO11, FiltrosFluxo } from '@metricas-dspd/contratos'
-import { TIPOS_CARD } from '@metricas-dspd/contratos'
 import { diaDeIso, fimDoExpediente } from '../core/calendario'
 import { amostraPequena, medianaDe, publicavel } from '../core/estatistica'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { mesesEntre } from '../core/series'
 import { amostraBM } from './amostra'
-import { baseAmostral, criterios, ehDemanda, periodoDe, r2, selecionar } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  ehDemanda,
+  periodoDe,
+  r2,
+  selecionar,
+  tiposDoContexto,
+} from './comum'
 import { arquivadoAte } from './descartado'
 import type { ContextoBM } from './indice'
 import type { FatoTransicao } from './modelo'
@@ -49,11 +56,13 @@ export function calcularO11(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO11 {
       emAndamento: b.emAndamento,
       definicao: conta('backlog'),
       prontos: conta('compromisso'),
-      porTipo: TIPOS_CARD.map((tipo) => ({
-        tipo,
-        definicao: conta('backlog', tipo),
-        prontos: conta('compromisso', tipo),
-      })).filter((x) => x.definicao + x.prontos > 0),
+      porTipo: tiposDoContexto(ctx)
+        .map((tipo) => ({
+          tipo,
+          definicao: conta('backlog', tipo),
+          prontos: conta('compromisso', tipo),
+        }))
+        .filter((x) => x.definicao + x.prontos > 0),
     }
   })
 

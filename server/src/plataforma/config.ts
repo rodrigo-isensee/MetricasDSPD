@@ -114,6 +114,8 @@ const urlHttps = z.string().refine((v) => {
  * Coletor do BusinessMap (F0 do plano 052). Só a coleta lê estas variáveis; a `api` nunca as recebe. A apikey é a do
  * dono (Q-5 = B): só no `.env` da máquina dele, nunca em log. O limite por minuto não passa de 25 (folga sob os 30 da API).
  */
+/** P-113-TIPOS = 2a: `ligado` grava o nome real do tipo; ausente, vazio ou `desligado` (padrão) grava a categoria agregada. Sem segredo. */
+const chaveTiposNomeReal = vazioIndefinido(z.enum(['ligado', 'desligado']).default('desligado')).transform((v) => v === 'ligado');
 const esquemaBusinessMap = z.object({
   ...comum,
   BUSINESSMAP_URL_BASE: urlHttps,
@@ -122,6 +124,7 @@ const esquemaBusinessMap = z.object({
   BUSINESSMAP_LIMITE_POR_MINUTO: vazioIndefinido(z.coerce.number().int().min(1).max(25).default(25)),
   BUSINESSMAP_TIMEOUT_MS: vazioIndefinido(z.coerce.number().int().min(1000).max(120_000).default(30_000)),
   BUSINESSMAP_PAGINA_TAMANHO: vazioIndefinido(z.coerce.number().int().min(1).max(200).default(100)),
+  BM_TIPOS_NOME_REAL: chaveTiposNomeReal,
 });
 
 /**
@@ -152,7 +155,7 @@ const esquemaToqueBusinessMap = esquemaBusinessMap.extend({ PG_COLETOR_URL: urlP
 const esquemaEliminacaoPessoa = z.object({ ...comum, PG_MIGRADOR_URL: urlPg, PESSOA_ELIMINADA_SAL: z.string().min(32) });
 
 /** Projetor do BusinessMap (F4): só o banco do coletor. Não lê a chave nem a URL do BusinessMap: reprojetar nunca chama a API. */
-const esquemaProjetorBusinessMap = z.object({ ...comum, PG_COLETOR_URL: urlPg });
+const esquemaProjetorBusinessMap = z.object({ ...comum, PG_COLETOR_URL: urlPg, BM_TIPOS_NOME_REAL: chaveTiposNomeReal });
 
 function validar<T extends z.ZodType>(esquema: T, env: NodeJS.ProcessEnv): z.output<T> {
   const r = esquema.safeParse(env);

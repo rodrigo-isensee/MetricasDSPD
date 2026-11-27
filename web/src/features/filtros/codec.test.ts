@@ -68,19 +68,23 @@ describe('leitura dos filtros de fluxo', () => {
     expect(r.invalidos).toEqual(['tipo "xyz"'])
   })
 
-  it('opções de tipo com id que o contrato não conhece não viram tipo válido', () => {
+  it('tipo com nome real vindo das opções vale pelo slug; slug fora das opções segue inválido', () => {
     const novas = {
       dominio: 'businessmap',
       equipes: [],
       tipos: [
         { id: 'melhoria', nome: 'Melhoria' },
-        { id: 'novo', nome: 'Novo' },
+        { id: 'historia', nome: 'História' },
       ],
       sistemas: [],
     } as unknown as OpcoesFiltro
-    const r = lerFluxo(P('tipo=novo'), novas, '12s')
-    expect(r.filtros.tipo).toEqual([])
-    expect(r.invalidos).toEqual(['tipo "novo"'])
+    const ok = lerFluxo(P('tipo=historia'), novas, '12s')
+    expect(ok.filtros.tipo).toEqual(['historia'])
+    expect(ok.invalidos).toEqual([])
+    const fora = lerFluxo(P('tipo=novo'), novas, '12s')
+    expect(fora.filtros.tipo).toEqual([])
+    expect(fora.invalidos).toEqual(['tipo "novo"'])
+    expect(escreverFluxo(new URLSearchParams(), ok.filtros, '12s').get('tipo')).toBe('historia')
   })
 
   it('marcar todos equivale a Todos', () => {

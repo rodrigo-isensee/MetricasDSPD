@@ -6,7 +6,7 @@ import type {
   MetricaId,
   TipoCard,
 } from '@metricas-dspd/contratos'
-import type { FiltrosFluxo } from '@metricas-dspd/contratos'
+import { TIPOS_CARD, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diasUteis, diaDeIso, diaLocal } from '../core/calendario'
 import { criteriosDe } from '../core/criterios'
 import { JANELA_POR_GRANULARIDADE, janelaMovel } from '../core/janela'
@@ -74,9 +74,43 @@ export function selecionar(
       (eq.length === 0 || eq.includes(m.slugEquipe)) &&
       (st.length === 0 || st.includes(m.slugSetor)) &&
       (si.length === 0 || si.includes(m.slugSistema)) &&
-      (ti.length === 0 || g !== 'story' || (ti as readonly TipoCard[]).includes(m.card.tipo)),
+      (ti.length === 0 || g !== 'story' || passaTipo(ti, m.card.tipo, m.slugTipo)),
   )
   memo.set(chave, r)
+  return r
+}
+
+/** O filtro Tipo casa pelo rótulo (fixos e testes) ou pelo id (slug do nome real) que vem da URL (pedido 113, E13.20). */
+export const passaTipo = (filtro: readonly string[], tipo: TipoCard, slugDoTipo: string): boolean =>
+  filtro.includes(tipo) || filtro.includes(slugDoTipo)
+
+const FIXOS: readonly string[] = TIPOS_CARD
+
+/**
+ * Tipos que aparecem (fixos na ordem do contrato, depois os nomes reais do BusinessMap em ordem alfabética neutra). Pedido 113 (E13.20):
+ * "Trabalho de produto" deixou de existir; cada tipo sem categoria especial é um tipo próprio. Nunca mistura tipos.
+ */
+export function tiposPresentes(tipos: Iterable<TipoCard>): TipoCard[] {
+  const vistos = new Set(tipos)
+  const extras = ordenarNeutro(
+    [...vistos].filter((t) => !FIXOS.includes(t)),
+    (t) => [t],
+  )
+  return [...TIPOS_CARD.filter((t) => vistos.has(t)), ...extras]
+}
+
+const memoTipos = new WeakMap<ContextoBM, readonly TipoCard[]>()
+
+/** Todos os tipos fixos (como sempre, com zero) mais os nomes reais das stories do contexto. */
+export function tiposDoContexto(ctx: ContextoBM): readonly TipoCard[] {
+  let r = memoTipos.get(ctx)
+  if (r === undefined) {
+    const reais = ctx.idx.marcos
+      .filter((m) => m.card.granularidade === 'story')
+      .map((m) => m.card.tipo)
+    r = [...TIPOS_CARD, ...tiposPresentes(reais).filter((t) => !FIXOS.includes(t))]
+    memoTipos.set(ctx, r)
+  }
   return r
 }
 

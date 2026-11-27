@@ -1,10 +1,4 @@
-import {
-  MINIMO_AMOSTRA,
-  TIPOS_CARD,
-  type FiltrosFluxo,
-  type ResultadoO21,
-  type TipoCard,
-} from '@metricas-dspd/contratos'
+import { MINIMO_AMOSTRA, type FiltrosFluxo, type ResultadoO21 } from '@metricas-dspd/contratos'
 import { estatistica, percentisDe, taxa } from '../core/estatistica'
 import { ordenarNeutro } from '../core/ordenar'
 import { amostraBM } from './amostra'
@@ -17,6 +11,7 @@ import {
   periodoDe,
   r2,
   selecionar,
+  tiposPresentes,
 } from './comum'
 import type { ContextoBM } from './indice'
 import type { FatoTransicao, PapelColuna } from './modelo'
@@ -119,7 +114,7 @@ export function calcularO21(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO21 {
     }
 
   const naJanela = entregas.filter((e) => dentro(ctx, e.m.entrega, janela))
-  const tipos = TIPOS_CARD.filter((t: TipoCard) => naJanela.some((e) => e.m.card.tipo === t))
+  const tipos = tiposPresentes(naJanela.map((e) => e.m.card.tipo))
   const duracao = (ciclos: readonly number[]) =>
     estatistica(ciclos.length, janela, () => {
       const p = percentisDe(amostraBM('story', ciclos, janela))

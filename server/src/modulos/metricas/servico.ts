@@ -187,7 +187,7 @@ export class ServicoMetricas {
       ...(real ? { pessoasPorTime: await lerPessoasPorTime(db, S) } : {}),
     };
     const base = montarBaseBM({ cards, transicoes, bloqueios, colunas, ref, real }, {
-      aoDescartarTipo: (quantos) => this.deps.log?.({ cardsForaDoContrato: quantos }, 'cards com tipo fora de TIPOS_CARD ficaram fora do contexto'),
+      aoDescartarTipo: (quantos) => this.deps.log?.({ cardsForaDoContrato: quantos }, 'cards sem tipo ficaram fora do contexto'),
     });
     const cal = await calendarioDaReferencia(db, S, 'businessmap', 'fluxo');
     const primeiro = cards.reduce<number | null>((a, c) => (a === null || c.criado_em.getTime() < a ? c.criado_em.getTime() : a), null);

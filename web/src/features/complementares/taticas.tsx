@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import {
-  TIPO_ID,
+  idDoTipo,
   TIPO_POR_ID,
   type TipoFiltro,
   type FiltrosFluxo,
@@ -134,7 +134,7 @@ const LISTRADO: CSSProperties = {
 
 /** T11: mapa de calor mês × ano da chegada; um tipo por vez, ou todos (o tipo vira filtro da consulta). */
 export function CartaoT11({ filtros }: P) {
-  const [tipo, setTipo] = useState<TipoFiltro | ''>('')
+  const [tipo, setTipo] = useState<TipoFiltro>('')
   // Tipos do dado real (opcoes.tipos); sem as opções (carregando ou erro), só "Todos os tipos".
   const { data: opcoes } = useOpcoesFiltro('businessmap')
   const q0 = useMetrica('T11', tipo ? { ...filtros, tipo: [tipo] } : filtros)
@@ -243,20 +243,22 @@ export function CartaoT11({ filtros }: P) {
             </Leia>
           </div>
         )
-        // Só tipos que o contrato conhece (TIPO_POR_ID), com o rótulo do contrato; o valor da aba é o id.
-        const tiposAba = (opcoes?.tipos ?? []).flatMap((t) => {
-          const rotulo = TIPO_POR_ID.get(t.id)
-          return rotulo ? [{ valor: t.id, rotulo }] : []
-        })
+        // Todos os tipos das opções: rótulo do contrato se fixo, senão o nome real; o valor da aba é o id.
+        const tiposAba = (opcoes?.tipos ?? []).map((t) => ({
+          valor: t.id,
+          rotulo: TIPO_POR_ID.get(t.id) ?? t.nome,
+        }))
+        const rotuloTipo =
+          tiposAba.find((x) => x.valor === (tipo ? idDoTipo(tipo) : ''))?.rotulo ?? tipo
         return filtroDeTipo ? (
           mapa
         ) : (
           <SeletorLocal
             codigo="T11"
             rotulo="Tipo de demanda"
-            valor={tipo ? TIPO_ID[tipo] : ''}
-            onChange={(v) => setTipo(v === '' ? '' : (TIPO_POR_ID.get(v) as TipoFiltro))}
-            anuncio={tipo ? `Tipo ${tipo}.` : 'Todos os tipos.'}
+            valor={tipo ? idDoTipo(tipo) : ''}
+            onChange={(v) => setTipo(v === '' ? '' : (TIPO_POR_ID.get(v) ?? v))}
+            anuncio={tipo ? `Tipo ${rotuloTipo}.` : 'Todos os tipos.'}
             itens={[{ valor: '', rotulo: 'Todos os tipos' }, ...tiposAba]}
           >
             {opcoes && tiposAba.length === 0 && (
@@ -420,7 +422,7 @@ export function CartaoT13({ filtros }: P) {
         const grans = r.porGranularidade.map((x) => x.granularidade)
         const nome = SUBSTANTIVO_GRAN[gran]
         const tiposC = b?.comparacoes.map((c) => c.tipo) ?? []
-        const atual = tipo && tiposC.includes(tipo as never) ? tipo : (tiposC[0] ?? null)
+        const atual = tipo && tiposC.includes(tipo) ? tipo : (tiposC[0] ?? null)
         const comp = b?.comparacoes.find((c) => c.tipo === atual)
         const par = comp ? (
           <div className="flex flex-col gap-2" data-testid="t13-par">

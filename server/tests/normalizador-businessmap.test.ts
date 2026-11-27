@@ -45,10 +45,11 @@ const REF: Referencia = {
     { ...V, time_id: 1, nome: TIME_A }, { ...V, time_id: 2, nome: TIME_B }, { ...V, time_id: 3, nome: TIME_C },
   ], (t) => String(t.time_id)),
   tipos: agrupar([
-    { ...V, tipo_id: '10', eh_item: true, categoria: 'bug_interno' }, { ...V, tipo_id: '11', eh_item: true, categoria: 'produto' },
-    { ...V, tipo_id: '12', eh_item: false, categoria: null }, { ...V, tipo_id: '13', eh_item: true, categoria: null },
+    { ...V, tipo_id: '10', nome: 'Bug', eh_item: true, categoria: 'bug_interno' }, { ...V, tipo_id: '11', nome: 'História', eh_item: true, categoria: 'produto' },
+    { ...V, tipo_id: '12', nome: 'Sprint', eh_item: false, categoria: null }, { ...V, tipo_id: '13', nome: 'Sem categoria', eh_item: true, categoria: null },
   ], (t) => t.tipo_id),
   camposLista: new Map(),
+  tiposNomeReal: true, // estado ligado da chave BM_TIPOS_NOME_REAL; o desligado está em projetor-tipos-nome-real.test.ts
 };
 
 const tr = (coluna: string, inicio: string, extra: Partial<TransicaoStg> = {}): TransicaoStg => ({
@@ -175,8 +176,8 @@ describe('projetarCard: marcos, transições e eventos (H-9, H-10, H-11, H-23, b
 });
 
 describe('projetarCard: granularidade, equipe, tipo e pai (H-1, H-2, H-7, H-17, U-2)', () => {
-  it('H-1: o nível sai do workflow do evento (feature = frente; projeto) e H-17: a categoria sai do tipo', () => {
-    expect(proj(card({ type_id: 11, workflow_id: 'F' }), [tr('11', '2026-03-04T10:00:00Z', { workflow: 'F' })]).dim).toMatchObject({ granularidade: 'frente', tipo: 'Trabalho de produto', equipe: TIME_A });
+  it('H-1: o nível sai do workflow do evento (feature = frente; projeto) e H-17: a categoria sai do tipo (produto = o nome real do tipo, pedido 113)', () => {
+    expect(proj(card({ type_id: 11, workflow_id: 'F' }), [tr('11', '2026-03-04T10:00:00Z', { workflow: 'F' })]).dim).toMatchObject({ granularidade: 'frente', tipo: 'História', equipe: TIME_A });
     const projeto = proj(card({ workflow_id: 'P' }), [], {}, { ...REF, timesDoWorkflow: agrupar([{ ...V, workflow_id: 'P', time_id: 1, situacao: 'time' }], (t) => t.workflow_id) });
     expect(projeto.dim.granularidade).toBe('projeto');
   });
@@ -184,7 +185,7 @@ describe('projetarCard: granularidade, equipe, tipo e pai (H-1, H-2, H-7, H-17, 
   it('A1 do review (H-1): frente e projeto recebem a granularidade sem time (a 0019 não dá time a iniciativa nem ao quadro 35); story sem time fica fora', () => {
     const sem = { ...REF, timesDoWorkflow: new Map() };
     const frente = proj(card({ type_id: 11, workflow_id: 'F' }), [tr('11', '2026-03-04T10:00:00Z', { workflow: 'F' })], {}, sem);
-    expect(frente.dim).toMatchObject({ granularidade: 'frente', equipe: null, tipo: 'Trabalho de produto' });
+    expect(frente.dim).toMatchObject({ granularidade: 'frente', equipe: null, tipo: 'História' });
     expect(proj(card({ workflow_id: 'P' }), [], {}, sem).dim).toMatchObject({ granularidade: 'projeto', equipe: null });
     expect(proj(card(), [tr('3', '2026-03-04T10:00:00Z', { workflow: 'S' })], {}, sem).dim).toMatchObject({ granularidade: null, equipe: null });
     // workflow fora (H-7) de nível feature continua fora
@@ -194,11 +195,23 @@ describe('projetarCard: granularidade, equipe, tipo e pai (H-1, H-2, H-7, H-17, 
 
   it('A6 do review (U-2): a categoria do tipo vem da referência do dia do evento medido, não do dia da criação', () => {
     const tipos = agrupar([
-      { vigente_de: '2020-01-01', vigente_ate: '2026-06-01', tipo_id: '10', eh_item: true, categoria: 'bug_interno' },
-      { vigente_de: '2026-06-01', vigente_ate: null, tipo_id: '10', eh_item: true, categoria: 'melhoria' },
+      { vigente_de: '2020-01-01', vigente_ate: '2026-06-01', tipo_id: '10', nome: 'Bug', eh_item: true, categoria: 'bug_interno' },
+      { vigente_de: '2026-06-01', vigente_ate: null, tipo_id: '10', nome: 'Bug', eh_item: true, categoria: 'melhoria' },
     ], (t) => t.tipo_id);
     const p = proj(card({ created_at: '2026-03-01T12:00:00Z' }), [tr('5', '2026-07-10T10:00:00Z')], {}, { ...REF, tipos });
     expect(p.dim.tipo).toBe('Melhoria'); // ADR 0024: o rótulo do contrato, não o código
+  });
+
+  it('E13.20 (decisão 31a): produto vira o nome real do tipo (Item de trabalho, Gestão); as outras categorias seguem juntando (Kaizen e Processos = Melhoria)', () => {
+    const tipos = agrupar([
+      { ...V, tipo_id: '20', nome: 'Item de trabalho', eh_item: true, categoria: 'produto' },
+      { ...V, tipo_id: '21', nome: 'Gestão', eh_item: true, categoria: 'produto' },
+      { ...V, tipo_id: '22', nome: 'Kaizen', eh_item: true, categoria: 'melhoria' },
+      { ...V, tipo_id: '23', nome: 'Processos', eh_item: true, categoria: 'melhoria' },
+    ], (t) => t.tipo_id);
+    const tipoDe = (id: string) => proj(card({ created_at: '2026-03-01T12:00:00Z' }), [tr('5', '2026-07-10T10:00:00Z')], {}, { ...REF, tipos: agrupar(tipos.get(id)!.map((x) => ({ ...x, tipo_id: '10' })), (t) => t.tipo_id) }).dim.tipo;
+    expect(['20', '21', '22', '23'].map(tipoDe)).toEqual(['Item de trabalho', 'Gestão', 'Melhoria', 'Melhoria']);
+    expect(['20', '21', '22', '23'].map(tipoDe)).not.toContain('Trabalho de produto');
   });
 
   it('U-2: o time e o nível são os do instante da entrega (card entregue depois de mudar de workflow conta no de antes); sem entrega, no de agora', () => {

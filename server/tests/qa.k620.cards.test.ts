@@ -63,10 +63,10 @@ describe('K-620 QA: total da lista = total do cartão, por filtro de recorte', (
 });
 
 describe('K-620 QA: erros e cache também no O10', () => {
-  it('422 em período fora do histórico; 400 em tipo desconhecido, página 0, pageSize 201, de sem custom, parâmetro de pessoa', async () => {
+  it('422 em período fora do histórico; 400 em tipo de formato inválido (o slug sem card não dá 400, 31a), página 0, pageSize 201, de sem custom, parâmetro de pessoa', async () => {
     const app = await montar();
     expect((await app.inject('/api/v1/metricas/O10/cards?periodo=custom&de=2000-01-01&ate=2000-02-01')).statusCode).toBe(422);
-    for (const q of ['?tipo=xxx', '?page=0', '?pageSize=201', '?de=2026-01-01', '?page=abc', '?pessoa=a', '?agente=a', '?dataReferencia=2030-01-01']) {
+    for (const q of ['?tipo=XXX', '?page=0', '?pageSize=201', '?de=2026-01-01', '?page=abc', '?pessoa=a', '?agente=a', '?dataReferencia=2030-01-01']) {
       expect((await app.inject('/api/v1/metricas/O10/cards' + q)).statusCode, q).toBe(400);
     }
   });

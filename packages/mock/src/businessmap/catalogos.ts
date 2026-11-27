@@ -99,11 +99,7 @@ const OBJETOS: Record<string, readonly string[]> = {
   'Portal do cliente': ['segunda via de fatura', 'abertura de chamado', 'área de planos'],
 }
 
-export function tituloFicticio(
-  i: number,
-  sistema: string,
-  tipo: TipoCard | 'Projeto' | 'Frente',
-): string {
+export function tituloFicticio(i: number, sistema: string, tipo: TipoCard): string {
   const objs = OBJETOS[sistema] ?? ['rotina']
   const v = VERBOS[i % VERBOS.length] as string
   const o = objs[(i * 7) % objs.length] as string

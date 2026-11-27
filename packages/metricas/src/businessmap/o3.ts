@@ -1,5 +1,5 @@
 import type { ResultadoO3 } from '@metricas-dspd/contratos'
-import { TIPOS_CARD, type Intervalo, type Janela, type TipoCard } from '@metricas-dspd/contratos'
+import { type Intervalo, type Janela, type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, isoDeDia } from '../core/calendario'
 import { faixasDiasCiclo, rotuloDaFaixaDias } from '../core/histograma'
@@ -8,7 +8,16 @@ import { JANELA_POR_GRANULARIDADE, janelaDeslocada, janelaMovelDia } from '../co
 import { semanasEntre } from '../core/series'
 import { ordenarNeutro } from '../core/ordenar'
 import { amostraBM } from './amostra'
-import { baseAmostral, criterios, du, janelaPercentis, periodoDe, r2, selecionar } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  du,
+  janelaPercentis,
+  periodoDe,
+  r2,
+  selecionar,
+  tiposDoContexto,
+} from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 
 export interface Entregue {
@@ -68,7 +77,7 @@ export interface ClasseNaJanela extends EntreguesDoTipo {
 /** Entregues por tipo (nunca misturados). Não depende da data de corte, só da seleção e do calendário. */
 export function entreguesPorTipo(ctx: ContextoBM, f: FiltrosFluxo): EntreguesDoTipo[] {
   const cards = selecionar(ctx, f, 'story')
-  return TIPOS_CARD.map((tipo: TipoCard) => {
+  return tiposDoContexto(ctx).map((tipo: TipoCard) => {
     const doTipo = cards.filter((m) => m.card.tipo === tipo)
     return { tipo, es: entreguesDe(ctx, doTipo), existe: doTipo.length > 0 }
   })

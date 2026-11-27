@@ -1,7 +1,15 @@
 import type { ResultadoO14, FiltrosFluxo, TipoCard } from '@metricas-dspd/contratos'
-import { ORIGENS_DEMANDA_CAMPO49, TIPOS_CARD } from '@metricas-dspd/contratos'
+import { ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
 import type { OrigemDemandaCampo49 } from '@metricas-dspd/contratos'
-import { baseAmostral, criterios, dentro, ehDemanda, periodoDe, selecionar } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  dentro,
+  ehDemanda,
+  periodoDe,
+  selecionar,
+  tiposPresentes,
+} from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 import { ordenarNeutro } from '../core/ordenar'
 import { amostraPequena, publicavel } from '../core/estatistica'
@@ -47,10 +55,12 @@ function montar(
     nome,
     entregues: xs.filter((x) => x.entregue).length,
     criados: xs.filter((x) => x.criado).length,
-    porTipo: TIPOS_CARD.map((tipo) => ({
-      tipo,
-      entregues: xs.filter((x) => x.entregue && x.m.card.tipo === tipo).length,
-    })).filter((t) => t.entregues > 0),
+    porTipo: tiposPresentes(xs.map((x) => x.m.card.tipo))
+      .map((tipo) => ({
+        tipo,
+        entregues: xs.filter((x) => x.entregue && x.m.card.tipo === tipo).length,
+      }))
+      .filter((t) => t.entregues > 0),
   })
   const todas = ordenarNeutro(
     [...mapa].map(([nome, xs]) => linha(nome, xs)),

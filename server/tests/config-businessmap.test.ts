@@ -59,8 +59,8 @@ describe('config do comando da coleta: sal da supressão do apontamento (059, R4
 describe('config do projetor (F4 do plano 052)', () => {
   const coletor = 'postgres://dspd_coletor:coletor_dev@127.0.0.1:5432/metricas';
   it('só o banco do coletor: não exige nem lê a chave nem a URL do BusinessMap', () => {
-    expect(carregarConfigProjetorBusinessMap({ PG_COLETOR_URL: coletor })).toEqual({ DSPD_SCHEMA_PREFIXO: '', LOG_LEVEL: 'info', PG_COLETOR_URL: coletor });
-    expect(carregarConfigProjetorBusinessMap({ PG_COLETOR_URL: coletor, ...base, DSPD_SCHEMA_PREFIXO: 't_', LOG_LEVEL: 'warn' })).toEqual({ DSPD_SCHEMA_PREFIXO: 't_', LOG_LEVEL: 'warn', PG_COLETOR_URL: coletor });
+    expect(carregarConfigProjetorBusinessMap({ PG_COLETOR_URL: coletor })).toEqual({ DSPD_SCHEMA_PREFIXO: '', LOG_LEVEL: 'info', PG_COLETOR_URL: coletor, BM_TIPOS_NOME_REAL: false });
+    expect(carregarConfigProjetorBusinessMap({ PG_COLETOR_URL: coletor, ...base, DSPD_SCHEMA_PREFIXO: 't_', LOG_LEVEL: 'warn' })).toEqual({ DSPD_SCHEMA_PREFIXO: 't_', LOG_LEVEL: 'warn', PG_COLETOR_URL: coletor, BM_TIPOS_NOME_REAL: false });
   });
   it('recusa sem a URL do coletor ou com URL inválida; a mensagem cita só o nome', () => {
     expect(() => carregarConfigProjetorBusinessMap({})).toThrow(/^Configuração inválida \(variáveis: PG_COLETOR_URL\)$/);

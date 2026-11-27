@@ -1,13 +1,12 @@
 import { PRIORIDADES, type Prioridade } from '@metricas-dspd/contratos'
 import {
   PERIODOS_PADRAO,
-  TIPO_ID,
+  idDoTipo,
   TIPO_POR_ID,
   type FiltrosFluxo,
   type FiltrosSustentacao,
   type OpcoesFiltro,
   type PeriodoPadrao,
-  type TipoFiltro,
 } from '@metricas-dspd/contratos'
 import { dataValida } from '@/lib/formatar'
 import { validarPeriodoCustom } from './periodo'
@@ -108,7 +107,7 @@ export function lerFluxo(
       ...(setor.length > 0 ? { setor } : {}),
       equipe: lerLista(p, 'equipe', idsDe(opcoes, 'equipes'), 'equipe', invalidos),
       tipo: lerLista(p, 'tipo', idsTipo(opcoes), 'tipo', invalidos).map(
-        (id) => TIPO_POR_ID.get(id) as TipoFiltro,
+        (id) => TIPO_POR_ID.get(id) ?? id,
       ),
       sistema: lerLista(p, 'sistema', idsDe(opcoes, 'sistemas'), 'sistema', invalidos),
       periodo: lerPeriodo(p, padrao, opcoes, invalidos, restricao),
@@ -138,11 +137,9 @@ export function lerSustentacao(
   }
 }
 
-/** Tipos válidos: os das opções da API (dado real) que o contrato conhece; sem opções, os ids do contrato. */
+/** Tipos válidos: todos os das opções da API (fixos e nomes reais, id = slug); sem opções, os ids do contrato. */
 const idsTipo = (o: Opcoes): string[] =>
-  o?.dominio === 'businessmap'
-    ? o.tipos.map((x) => x.id).filter((id) => TIPO_POR_ID.has(id))
-    : [...TIPO_POR_ID.keys()]
+  o?.dominio === 'businessmap' ? o.tipos.map((x) => x.id) : [...TIPO_POR_ID.keys()]
 
 /** Prioridades válidas: as presentes nas opções; sem opções, as do vocabulário do briefing. */
 const idsPrioridade = (o: Opcoes): string[] =>
@@ -199,7 +196,7 @@ export function escreverFluxo(
   const p = new URLSearchParams(base)
   gravar(p, prefixo, 'setor', f.setor?.join(',') || null)
   gravar(p, prefixo, 'equipe', f.equipe.join(',') || null)
-  gravar(p, prefixo, 'tipo', f.tipo.map((t) => TIPO_ID[t]).join(',') || null)
+  gravar(p, prefixo, 'tipo', f.tipo.map((t) => idDoTipo(t)).join(',') || null)
   gravar(p, prefixo, 'sistema', f.sistema.join(',') || null)
   gravarPeriodo(p, prefixo, f.periodo, padrao)
   return p
@@ -225,7 +222,7 @@ export function paramsDeFluxo(
   return {
     setor: f.setor?.join(',') || null,
     equipe: f.equipe.join(',') || null,
-    tipo: f.tipo.map((t) => TIPO_ID[t]).join(',') || null,
+    tipo: f.tipo.map((t) => idDoTipo(t)).join(',') || null,
     sistema: f.sistema.join(',') || null,
     periodo: f.periodo.tipo,
     de: f.periodo.tipo === 'custom' ? f.periodo.de : null,
@@ -238,11 +235,9 @@ export function textoBusca(p: URLSearchParams): string {
   return p.toString().replaceAll('%2C', ',')
 }
 
-/** Rótulos dos tipos presentes nas opções (null sem opções: nada a colapsar). */
+/** Valores dos tipos presentes nas opções: rótulo do contrato se fixo, senão o slug (null sem opções: nada a colapsar). */
 const rotulosTipo = (o: Opcoes): string[] | null =>
-  o?.dominio === 'businessmap'
-    ? o.tipos.map((x) => TIPO_POR_ID.get(x.id)).filter((t): t is TipoFiltro => t !== undefined)
-    : null
+  o?.dominio === 'businessmap' ? o.tipos.map((x) => TIPO_POR_ID.get(x.id) ?? x.id) : null
 
 /** Prioridades presentes nas opções, em maiúsculas (P1...); null sem opções. */
 const maiusculasPrioridade = (o: Opcoes): string[] | null =>

@@ -989,11 +989,11 @@ describe('Tipo, Sistema e Prioridade sem opções (097 K-295, A1 da UX do L6)', 
     expect(screen.queryByTestId('tipo-vazio')).toBeNull()
   })
 
-  it('opção com id que o contrato não conhece não aparece na lista', async () => {
+  it('opção com nome real (id fora dos fixos) aparece na lista, vinda das opções do servidor', async () => {
     renderizarBarra('/operacional', new FonteOpcoes('estranha'))
     await userEvent.click(await screen.findByTestId('filtro-tipo'))
     expect(await screen.findByTestId('tipo-opcao-melhoria')).toBeInTheDocument()
-    expect(screen.queryByTestId('tipo-opcao-xyz')).toBeNull()
+    expect(screen.getByTestId('tipo-opcao-xyz')).toBeInTheDocument()
   })
 
   it('o mock não oferece Incidente (a API não devolve, A3), só os tipos do BusinessMap', async () => {

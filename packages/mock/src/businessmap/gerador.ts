@@ -5,6 +5,7 @@ import type {
   OrigemDemanda,
   ResponsabilidadeAtraso,
   TipoCard,
+  TipoFixo,
 } from '@metricas-dspd/contratos'
 import {
   CAUSAS_RAIZ_BUG,
@@ -111,7 +112,7 @@ const PASSOS = [
   { col: 'Em homologação', med: 3, sigma: 0.8, pula: false },
 ] as const
 
-const FILA_ANTES: Record<TipoCard, [number, number]> = {
+const FILA_ANTES: Record<TipoFixo, [number, number]> = {
   Incidente: [2, 1.0],
   Requisição: [24, 1.0],
   Melhoria: [160, 0.9],
@@ -121,9 +122,8 @@ const FILA_ANTES: Record<TipoCard, [number, number]> = {
   'Dívida técnica': [320, 0.9],
   // O gerador nunca sorteia estes dois tipos (só o dado real os usa); as entradas existem para o Record fechar.
   Habilitador: [160, 0.9],
-  'Trabalho de produto': [160, 0.9],
 }
-const MULT_TIPO: Record<TipoCard, number> = {
+const MULT_TIPO: Record<TipoFixo, number> = {
   Incidente: 0.4,
   Requisição: 0.7,
   Melhoria: 1.6,
@@ -132,7 +132,6 @@ const MULT_TIPO: Record<TipoCard, number> = {
   'Defeito em produção': 0.8,
   'Dívida técnica': 2,
   Habilitador: 1.6,
-  'Trabalho de produto': 1.6,
 }
 
 export function gerarBaseBusinessMap(
@@ -519,7 +518,7 @@ export function gerarBaseBusinessMap(
         [FASES_DETECCAO[4], 6],
       ] as const)
       let criado: number
-      let tipo: TipoCard
+      let tipo: TipoFixo
       if (fase === 'Produção') {
         tipo = 'Defeito em produção'
         criado = instanteDe(diaLocal(card.concluido_em, cal) + inteiro(rngBug, 1, 60), 10 * 60, cal)
@@ -569,7 +568,7 @@ export function gerarBaseBusinessMap(
           ['Requisição', 38],
           ['Melhoria', 24],
           ['Dívida técnica', 6],
-        ] as const) as TipoCard
+        ] as const) as TipoFixo
         const criado = instanteDe(d, 8 * 60 + inteiro(rngOrf, 0, 9 * 60 - 1), cal)
         if (criado > hoje) continue
         const card = criarStory({

@@ -1,4 +1,4 @@
-import { MOTIVO_NAO_CLASSIFICADO, MOTIVOS_BLOQUEIO, NIVEIS_PRIORIDADE_BM, ORIGENS_DEMANDA, ORIGENS_DEMANDA_CAMPO49, TIPOS_CARD, type NivelPrioridadeBM, type OrigemDemanda, type OrigemDemandaCampo49, type VersaoCriterio } from '@metricas-dspd/contratos';
+import { MOTIVO_NAO_CLASSIFICADO, MOTIVOS_BLOQUEIO, NIVEIS_PRIORIDADE_BM, ORIGENS_DEMANDA, ORIGENS_DEMANDA_CAMPO49, type NivelPrioridadeBM, type OrigemDemanda, type OrigemDemandaCampo49, type VersaoCriterio } from '@metricas-dspd/contratos';
 import { CALENDARIO_PADRAO, dataIso, diaDeIso, fimDoExpediente, type Calendario } from '@metricas-dspd/metricas/core';
 import type { BaseAC, Chamado, EtapaChamado, ExtensaoAC, UnidadeExibicao, UnidadePrazo } from '@metricas-dspd/metricas/acelerato';
 import {
@@ -211,14 +211,12 @@ export type LinhasBM = {
 };
 export type OpcoesMontagem = { aoDescartarTipo?: (quantos: number) => void };
 
-const TIPOS_DO_CONTRATO: readonly string[] = TIPOS_CARD;
-
 /**
- * ADR 0024: card com `tipo` fora de `TIPOS_CARD` não entra no contexto (nunca um cast cego do tipo); só a contagem sai, por `aoDescartarTipo`.
+ * ADR 0024 e pedido 113 (E13.20): card sem `tipo` (rótulo fixo ou nome real do tipo do BusinessMap) não entra no contexto (nunca um cast cego do tipo); só a contagem sai, por `aoDescartarTipo`.
  */
 export function montarBaseBM(l: LinhasBM, o: OpcoesMontagem = {}): BaseBM {
   const nomes = nomesDeColuna(l.colunas);
-  const cards = l.cards.filter((c) => c.tipo !== null && TIPOS_DO_CONTRATO.includes(c.tipo));
+  const cards = l.cards.filter((c) => c.tipo !== null && c.tipo !== '');
   if (cards.length < l.cards.length) o.aoDescartarTipo?.(l.cards.length - cards.length);
   const quadros = new Map(l.cards.map((c) => [c.card_id, c.quadro_id ?? '']));
   const colunas = colunasDe(l.colunas, l.real === true);

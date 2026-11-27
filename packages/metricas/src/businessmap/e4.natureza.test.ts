@@ -62,7 +62,7 @@ describe('E4: Evoluir e Manter pelas fatias do T3 das entregas filhas (Q-9, Q-13
   })
 
   it('projeto só com Produto conta Evoluir (1 e 0), sem contagem à parte', () => {
-    const r = calcularE4(ctxDe([projeto('p'), filha('f1', 'p', 'Trabalho de produto')]), F)
+    const r = calcularE4(ctxDe([projeto('p'), filha('f1', 'p', 'História')]), F)
     expect(r.campoDisponivel).toBe(true)
     expect(nat(r)).toEqual({ evoluir: 1, manter: 0, semEntrega: 0, iniciados: 1 })
     expect(SCHEMAS_RESULTADO.E4.safeParse(r).success).toBe(true)
@@ -72,8 +72,8 @@ describe('E4: Evoluir e Manter pelas fatias do T3 das entregas filhas (Q-9, Q-13
     const r = calcularE4(
       ctxDe([
         projeto('p'),
-        filha('f1', 'p', 'Trabalho de produto'),
-        filha('f2', 'p', 'Trabalho de produto'),
+        filha('f1', 'p', 'História'),
+        filha('f2', 'p', 'História'),
         filha('f3', 'p', 'Habilitador'),
         filha('f4', 'p', 'Defeito em produção'),
       ]),
@@ -83,7 +83,7 @@ describe('E4: Evoluir e Manter pelas fatias do T3 das entregas filhas (Q-9, Q-13
   })
 
   it('projeto sem filha concluída cai na contagem à parte, fora de Evoluir e Manter', () => {
-    const aberta = filha('f1', 'p', 'Trabalho de produto', {
+    const aberta = filha('f1', 'p', 'História', {
       trilha: [
         ['Aguardando priorização', '2026-08-11T08:00:00-03:00'],
         ['Em desenvolvimento', '2026-08-13T08:00:00-03:00'],
@@ -99,7 +99,7 @@ describe('E4: Evoluir e Manter pelas fatias do T3 das entregas filhas (Q-9, Q-13
         projeto('p'),
         filha('f1', 'p', 'Melhoria'),
         filha('f2', 'p', 'Incidente'),
-        filha('f3', 'p', 'Trabalho de produto', { descarte: '2026-09-11T08:00:00-03:00' }),
+        filha('f3', 'p', 'História', { descarte: '2026-09-11T08:00:00-03:00' }),
       ]),
       F,
     )
@@ -119,7 +119,7 @@ describe('E4: Evoluir e Manter pelas fatias do T3 das entregas filhas (Q-9, Q-13
     const r = calcularE4(
       ctxDe([
         projeto('p'),
-        filha('f1', 'p', 'Trabalho de produto'),
+        filha('f1', 'p', 'História'),
         filha('fr', 'p', 'Defeito em produção', { gran: 'frente' }),
       ]),
       F,
@@ -133,7 +133,7 @@ describe('E4: Evoluir e Manter pelas fatias do T3 das entregas filhas (Q-9, Q-13
     for (const p of ['a', 'b', 'c']) {
       cards.push(
         projeto(p),
-        filha(`${p}1`, p, 'Trabalho de produto'),
+        filha(`${p}1`, p, 'História'),
         filha(`${p}2`, p, 'Habilitador'),
         filha(`${p}3`, p, 'Defeito em produção'),
       )

@@ -62,10 +62,7 @@ describe('T3: pctAmostraPequena por fatia', () => {
   const fatia = (r: ReturnType<typeof calcularT3>, nome: string) =>
     r.naturezas.find((x) => x.natureza === nome)
   it('fatia de 1 a 19: pct null e irmão com n da fatia, em itens e em tempo', () => {
-    const base = umaBase([
-      ...tipado(30, 'Trabalho de produto', 'P'),
-      ...tipado(19, 'Habilitador', 'H'),
-    ])
+    const base = umaBase([...tipado(30, 'História', 'P'), ...tipado(19, 'Habilitador', 'H')])
     const r = calcularT3(ctxDe(base), F)
     const h = fatia(r, 'Habilitador')
     expect(h?.itens.pct).toBeNull()
@@ -76,10 +73,7 @@ describe('T3: pctAmostraPequena por fatia', () => {
     nenhum(fatia(r, 'Correção em produção')?.itens ?? {}, 'pctAmostraPequena') // 0 item
   })
   it('fatia de 20 ou mais: igual a antes, sem irmão', () => {
-    const base = umaBase([
-      ...tipado(30, 'Trabalho de produto', 'P'),
-      ...tipado(20, 'Habilitador', 'H'),
-    ])
+    const base = umaBase([...tipado(30, 'História', 'P'), ...tipado(20, 'Habilitador', 'H')])
     const r = calcularT3(ctxDe(base), F)
     for (const n of ['Produto', 'Habilitador']) {
       expect(fatia(r, n)?.itens.pct).not.toBeNull()

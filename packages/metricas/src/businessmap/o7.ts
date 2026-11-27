@@ -1,9 +1,8 @@
 import type { ResultadoO7 } from '@metricas-dspd/contratos'
-import { TIPOS_CARD } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, isoDeDia, somarMeses } from '../core/calendario'
 import { mesesEntre } from '../core/series'
-import { baseAmostral, criterios, periodoDe, selecionar } from './comum'
+import { baseAmostral, criterios, periodoDe, selecionar, tiposDoContexto } from './comum'
 import type { ContextoBM } from './indice'
 import { ordenarNeutro } from '../core/ordenar'
 
@@ -30,49 +29,51 @@ export function calcularO7(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO7 {
 
   let entrou = 0
   let saiu = 0
-  const porTipoBruto = TIPOS_CARD.map((tipo) => {
-    const dele = cards.filter((m) => m.card.tipo === tipo)
-    let acum = 0
-    let acumTri = 0
-    const linhas = meses.map((b) => {
-      const entrada = dele.filter((m) => {
-        const d = diaLocal(m.entrada, ctx.cal)
-        return d >= b.inicioDia && d <= b.fimDia
-      }).length
-      const saida = dele.filter((m) => {
-        if (m.entrega === null) return false
-        const d = diaLocal(m.entrega, ctx.cal)
-        return d >= b.inicioDia && d <= b.fimDia
-      }).length
-      acum += entrada - saida
-      if (ultimos3.has(b.chave)) acumTri += entrada - saida
-      return { mes: b.chave, emAndamento: b.emAndamento, entrada, saida, saldoAcumulado: acum }
+  const porTipoBruto = tiposDoContexto(ctx)
+    .map((tipo) => {
+      const dele = cards.filter((m) => m.card.tipo === tipo)
+      let acum = 0
+      let acumTri = 0
+      const linhas = meses.map((b) => {
+        const entrada = dele.filter((m) => {
+          const d = diaLocal(m.entrada, ctx.cal)
+          return d >= b.inicioDia && d <= b.fimDia
+        }).length
+        const saida = dele.filter((m) => {
+          if (m.entrega === null) return false
+          const d = diaLocal(m.entrega, ctx.cal)
+          return d >= b.inicioDia && d <= b.fimDia
+        }).length
+        acum += entrada - saida
+        if (ultimos3.has(b.chave)) acumTri += entrada - saida
+        return { mes: b.chave, emAndamento: b.emAndamento, entrada, saida, saldoAcumulado: acum }
+      })
+      const e = linhas.reduce((s, l) => s + l.entrada, 0)
+      const s = linhas.reduce((x, l) => x + l.saida, 0)
+      entrou += e
+      saiu += s
+      const saldo = e - s
+      const saldoAcumulado =
+        dele.filter((m) => dentro(diaLocal(m.entrada, ctx.cal))).length -
+        dele.filter((m) => m.entrega !== null && dentro(diaLocal(m.entrega, ctx.cal))).length
+      const situacao: 'cresce' | 'estavel' | 'diminui' =
+        saldo > Math.max(1, e * TOLERANCIA_ESTAVEL)
+          ? 'cresce'
+          : saldo < -Math.max(1, e * TOLERANCIA_ESTAVEL)
+            ? 'diminui'
+            : 'estavel'
+      return {
+        tipo,
+        entrou: e,
+        saiu: s,
+        saldoPeriodo: saldo,
+        saldoAcumulado,
+        situacao,
+        entradaAcimaDaSaidaNoTrimestre: acumTri > 0,
+        meses: linhas,
+      }
     })
-    const e = linhas.reduce((s, l) => s + l.entrada, 0)
-    const s = linhas.reduce((x, l) => x + l.saida, 0)
-    entrou += e
-    saiu += s
-    const saldo = e - s
-    const saldoAcumulado =
-      dele.filter((m) => dentro(diaLocal(m.entrada, ctx.cal))).length -
-      dele.filter((m) => m.entrega !== null && dentro(diaLocal(m.entrega, ctx.cal))).length
-    const situacao: 'cresce' | 'estavel' | 'diminui' =
-      saldo > Math.max(1, e * TOLERANCIA_ESTAVEL)
-        ? 'cresce'
-        : saldo < -Math.max(1, e * TOLERANCIA_ESTAVEL)
-          ? 'diminui'
-          : 'estavel'
-    return {
-      tipo,
-      entrou: e,
-      saiu: s,
-      saldoPeriodo: saldo,
-      saldoAcumulado,
-      situacao,
-      entradaAcimaDaSaidaNoTrimestre: acumTri > 0,
-      meses: linhas,
-    }
-  }).filter((t) => t.entrou > 0 || t.saiu > 0)
+    .filter((t) => t.entrou > 0 || t.saiu > 0)
   const porTipo = ordenarNeutro(porTipoBruto, (t) => [-t.saldoAcumulado, t.tipo])
 
   return {

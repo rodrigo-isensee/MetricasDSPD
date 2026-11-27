@@ -1,5 +1,5 @@
 import type { ResultadoT3 } from '@metricas-dspd/contratos'
-import { FATIAS_T3, type FatiaT3, type TipoCard } from '@metricas-dspd/contratos'
+import { FATIAS_T3, type FatiaT3, type TipoFixo } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { amostraPequena, publicavel } from '../core/estatistica'
 import { baseAmostral, criterios, dentro, du, ehDemanda, periodoDe, r2, selecionar } from './comum'
@@ -9,10 +9,9 @@ type Natureza = 'Sustentação' | 'Evolução' | 'Projetos' | 'Dívida técnica'
 
 /**
  * T3 (pedido 105, E7.496, T3 = A do dono de 2026-11-17): a fatia sai só do tipo do card, sem olhar projeto nem frente acima. Tipo sem categoria
- * especial (Trabalho de produto, Iniciativa) = Produto; Bug interno não é demanda (`ehDemanda`) e nunca chega aqui.
+ * especial (os tipos com nome real do BusinessMap, pedido 113; Iniciativa) = Produto; Bug interno não é demanda (`ehDemanda`) e nunca chega aqui.
  */
-const FATIA_DO_TIPO: Record<TipoCard, FatiaT3> = {
-  'Trabalho de produto': 'Produto',
+const FATIA_DO_TIPO: Record<TipoFixo, FatiaT3> = {
   Iniciativa: 'Produto',
   Habilitador: 'Habilitador',
   'Defeito em produção': 'Correção em produção',
@@ -22,7 +21,8 @@ const FATIA_DO_TIPO: Record<TipoCard, FatiaT3> = {
   Melhoria: 'Saúde técnica e de processo',
   'Bug interno': 'Produto',
 }
-export const fatiaT3De = (m: MarcosCard): FatiaT3 => FATIA_DO_TIPO[m.card.tipo]
+export const fatiaT3De = (m: MarcosCard): FatiaT3 =>
+  (FATIA_DO_TIPO as Readonly<Partial<Record<string, FatiaT3>>>)[m.card.tipo] ?? 'Produto'
 
 /** Mapeamento tipo → natureza do E7 (P8 provisório; o T3 deixou de usá-lo): item com projeto acima = Projetos; senão pelo tipo. */
 export function naturezaDe(m: MarcosCard): Natureza {

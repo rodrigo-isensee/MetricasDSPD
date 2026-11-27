@@ -1,9 +1,9 @@
-import type { FiltrosFluxo, ResultadoT11, TipoCard } from '@metricas-dspd/contratos'
+import type { FiltrosFluxo, ResultadoT11 } from '@metricas-dspd/contratos'
 import { diaLocal, isoDeDia, mesDeDia, primeiroDiaDoMes, somarMeses } from '../core/calendario'
 import { amostraPequena, MINIMO_AMOSTRA } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
 import { slug } from '../slug'
-import { baseAmostral, criterios, r2, setoresDe } from './comum'
+import { baseAmostral, criterios, passaTipo, r2, setoresDe } from './comum'
 import type { ExtensaoTambemBM } from './extensao'
 import type { ContextoBM } from './indice'
 
@@ -56,7 +56,7 @@ export function calcularT11(
     (st.length === 0 || st.includes(ctx.idx.setorDoQuadro.get(e.quadro_id ?? '') ?? '')) &&
     (f.equipe.length === 0 || f.equipe.includes(sl(e.equipe))) &&
     (f.sistema.length === 0 || f.sistema.includes(sl(e.sistema))) &&
-    (f.tipo.length === 0 || (f.tipo as readonly TipoCard[]).includes(e.tipo))
+    (f.tipo.length === 0 || passaTipo(f.tipo, e.tipo, sl(e.tipo)))
   const porMes = new Map<string, number>()
   for (const e of entradas) {
     if (!passa(e)) continue

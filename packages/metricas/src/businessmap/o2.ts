@@ -1,10 +1,5 @@
 import type { ResultadoO2 } from '@metricas-dspd/contratos'
-import {
-  TIPOS_CARD,
-  type Estatistica,
-  type Percentis,
-  type TipoCard,
-} from '@metricas-dspd/contratos'
+import { type Estatistica, type Percentis, type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, horasUteisEntre, fimDoExpediente } from '../core/calendario'
 import { LIMITE_PARADO_DIAS_UTEIS } from '../core/criterios'
@@ -22,6 +17,7 @@ import {
   periodoDe,
   r2,
   selecionar,
+  tiposDoContexto,
 } from './comum'
 import { estadoEm, idadeHUEm } from './estado'
 import type { ContextoBM } from './indice'
@@ -36,7 +32,7 @@ export function calcularO2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO2 {
 
   const referenciaPorTipo = new Map<TipoCard, Estatistica<Percentis>>()
   let concluidos = 0
-  for (const tipo of TIPOS_CARD) {
+  for (const tipo of tiposDoContexto(ctx)) {
     const vals = cards
       .filter((m) => m.card.tipo === tipo && m.cicloHU !== null && dentro(ctx, m.entrega, janela))
       .map((m) => du(ctx, m.cicloHU as number))
@@ -77,13 +73,15 @@ export function calcularO2(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO2 {
     }
   })
 
-  const tipos = TIPOS_CARD.map((tipo) => {
-    const dele = itens.filter((i) => i.tipo === tipo)
-    const ref = referenciaPorTipo.get(tipo) as Estatistica<Percentis>
-    const acimaP95 = dele.filter((i) => i.situacao === 'acima-p95').length
-    const acimaP85 = acimaP95 + dele.filter((i) => i.situacao === 'entre-p85-p95').length
-    return { tipo, abertos: dele.length, acimaP85, acimaP95, referencia: ref }
-  }).filter((x) => x.abertos > 0 || x.referencia.n > 0)
+  const tipos = tiposDoContexto(ctx)
+    .map((tipo) => {
+      const dele = itens.filter((i) => i.tipo === tipo)
+      const ref = referenciaPorTipo.get(tipo) as Estatistica<Percentis>
+      const acimaP95 = dele.filter((i) => i.situacao === 'acima-p95').length
+      const acimaP85 = acimaP95 + dele.filter((i) => i.situacao === 'entre-p85-p95').length
+      return { tipo, abertos: dele.length, acimaP85, acimaP95, referencia: ref }
+    })
+    .filter((x) => x.abertos > 0 || x.referencia.n > 0)
 
   // O23: "mover" é só mudar de coluna; tempo apontado nunca entra (7.1). Compara o valor já arredondado do item.
   const parados = itens.filter((i) => i.semMoverHaDiasUteis > LIMITE_PARADO_DIAS_UTEIS)

@@ -10,11 +10,19 @@ import {
 /** Slug do nome da equipe (`dim_chamado.equipe`), o mesmo formato do fluxo e do apontamento. */
 const idEquipeSlug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/)
 
-export const tipoFiltroSchema = z.enum(TIPOS_FILTRO)
+/**
+ * Tipo do filtro: o rótulo fixo de `TIPOS_FILTRO`, o nome real do tipo do BusinessMap (rótulo de `dim_card.tipo`) ou o id (slug) desse nome, que é como
+ * chega pela URL (pedido 113, E13.20); o cálculo aceita os dois (`selecionar`).
+ */
+export const tipoFiltroSchema = z
+  .string()
+  .min(1)
+  .max(80)
+  .refine((t) => t !== 'Iniciativa', 'Iniciativa é tipo de projeto, só no FL3')
 export type TipoFiltro = z.infer<typeof tipoFiltroSchema>
 
-/** Ids dos tipos de demanda na URL e nas opções de filtro (spec de UX 2.5). */
-export const TIPO_ID: Record<TipoFiltro, string> = {
+/** Ids dos tipos fixos na URL e nas opções de filtro (spec de UX 2.5). Tipo com nome real usa o slug do nome como id. */
+export const TIPO_ID: Record<(typeof TIPOS_FILTRO)[number], string> = {
   Incidente: 'incidente',
   Requisição: 'requisicao',
   Melhoria: 'melhoria',
@@ -22,12 +30,16 @@ export const TIPO_ID: Record<TipoFiltro, string> = {
   'Defeito em produção': 'defeito-producao',
   'Dívida técnica': 'divida-tecnica',
   Habilitador: 'habilitador',
-  'Trabalho de produto': 'trabalho-produto',
+}
+
+/** Id do tipo na URL: o fixo de `TIPO_ID`; tipo com nome real cai no próprio rótulo (o cálculo aceita rótulo ou slug). */
+export function idDoTipo(tipo: string): string {
+  return (TIPO_ID as Record<string, string | undefined>)[tipo] ?? tipo
 }
 
 /** Id (URL, opções de filtro) -> rótulo do contrato: o único mapa inverso de `TIPO_ID`. */
 export const TIPO_POR_ID: ReadonlyMap<string, TipoFiltro> = new Map(
-  (Object.keys(TIPO_ID) as TipoFiltro[]).map((t) => [TIPO_ID[t], t]),
+  (Object.keys(TIPO_ID) as (keyof typeof TIPO_ID)[]).map((t) => [TIPO_ID[t], t]),
 )
 
 /**

@@ -59,7 +59,7 @@ type OpcoesReal = { sle?: boolean; cards?: LinhaCard[]; chamados?: LinhaChamado[
 /** Banco falso: o que é do schema `r_` é a base real mínima; qualquer leitura fora dele cairia no seed do mock (schemas sem prefixo), e os testes provam que não cai. */
 function banco(o: OpcoesReal = {}): Respondedor {
   const doSeed = bancoDoMock(seed);
-  const cards = o.cards ?? [card('A', 'Bug interno'), card('B', 'Trabalho de produto', { granularidade: 'story' })];
+  const cards = o.cards ?? [card('A', 'Bug interno'), card('B', 'História', { granularidade: 'story' })];
   return (c: Chamada) => {
     const x = c.texto;
     if (!x.includes('r_dspd')) return doSeed(c);
@@ -559,19 +559,18 @@ describe('F6: tipo do card, tipo da coluna na leitura e O1 pelo limite da coluna
     expect(r.porColuna[0]!.limite).toBeNull();
   }, 30_000); // passa em ~9 s isolado e estoura os 5 s padrão sob carga; só o prazo, a asserção não muda
 
-  it('card com tipo fora de TIPOS_CARD fica fora do contexto e o log leva só a contagem', async () => {
+  it('card sem tipo (não item) fica fora do contexto e o log leva só a contagem; tipo com nome real entra (113 E13.20)', async () => {
     const linhas: string[] = [];
     // a transição do card sem quadro usa o quadro dele (nenhum), sem erro
-    const { app } = await montar({ cards: [card('A', 'Bug interno'), card('S', 'Sprint'), card('N', null), card('Z', 'Melhoria', { quadro_id: null })] }, { linhas });
+    const { app } = await montar({ cards: [card('A', 'Bug interno'), card('S', null), card('N', null), card('Z', 'Melhoria', { quadro_id: null })] }, { linhas });
     const r = (await app.inject('/api/v1/metricas/O1?equipe=time-a')).json() as { hoje: { total: number } };
     expect(r.hoje.total).toBe(1); // o card sem quadro não casa coluna nenhuma (sem papel conhecido, não se infere)
     const aviso = linhas.map((l) => JSON.parse(l) as Record<string, unknown>).find((l) => l.cardsForaDoContrato !== undefined);
     expect(aviso).toMatchObject({ cardsForaDoContrato: 2 });
-    expect(JSON.stringify(aviso)).not.toContain('Sprint');
   });
 
   it('o serviço sozinho (sem log) também deixa o card fora, sem erro', async () => {
-    const d = criarDublePg(banco({ cards: [card('S', 'Sprint')] }));
+    const d = criarDublePg(banco({ cards: [card('S', null)] }));
     const s = new ServicoMetricas({ db: d.pool, S: REAL });
     const r = await s.calcular('O1', { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' } }, {}, AGORA);
     expect((r.resultado as { hoje: { total: number } }).hoje.total).toBe(0);
@@ -596,11 +595,30 @@ describe('F6: filtro de equipe pela tabela de times (só filtro)', () => {
     const { app } = await montar();
     const r = (await app.inject('/api/v1/filtros/businessmap')).json() as { equipes: { id: string; nome: string }[]; tipos: { id: string }[] };
     expect(r.equipes).toEqual([{ id: 'time-a', nome: 'Time A' }]);
-    expect(r.tipos.map((x) => x.id)).toContain('trabalho-produto');
+    expect(r.tipos.map((x) => x.id)).toContain('historia');
     const base = criarDublePg(bancoDoMock(seed));
     const unica = await buildApp({ modoMock: true, db: base.pool, agora: () => AGORA, nivelLog: 'silent' });
     const u = (await unica.inject('/api/v1/filtros/businessmap')).json() as { equipes: { id: string }[] };
     expect(u.equipes.length).toBe(seed.bm.config.equipes.length);
+  });
+});
+
+describe('E13.20 (decisão 31a): tipos com o nome real do BusinessMap no filtro Tipo', () => {
+  it('as opções trazem os tipos fixos e depois os nomes reais (id = slug); nunca Trabalho de produto', async () => {
+    const cards = [card('A', 'Bug interno'), card('B', 'Melhoria'), card('C', 'Item de trabalho'), card('D', 'Gestão'), card('E', 'Projeto/Épico'), card('F', 'História')];
+    const { app } = await montar({ cards });
+    const r = (await app.inject('/api/v1/filtros/businessmap')).json() as { tipos: { id: string; nome: string }[] };
+    expect(r.tipos).toEqual([
+      { id: 'melhoria', nome: 'Melhoria' }, { id: 'bug-interno', nome: 'Bug interno' },
+      { id: 'gestao', nome: 'Gestão' }, { id: 'historia', nome: 'História' }, { id: 'item-de-trabalho', nome: 'Item de trabalho' }, { id: 'projeto-epico', nome: 'Projeto/Épico' },
+    ]);
+    expect(JSON.stringify(r)).not.toContain('rabalho de produto');
+  });
+
+  it('o filtro aceita o id do nome real (200) e recusa id malformado (400)', async () => {
+    const { app } = await montar({ cards: [card('A', 'Item de trabalho'), card('B', 'Gestão')] });
+    expect((await app.inject('/api/v1/metricas/O3?tipo=item-de-trabalho')).statusCode).toBe(200);
+    expect((await app.inject('/api/v1/metricas/O3?tipo=Item%20de%20trabalho')).statusCode).toBe(400);
   });
 });
 
@@ -626,12 +644,12 @@ describe('F6: mapa da base real', () => {
     expect(cfg).toMatchObject({ limite_wip_fluxo: { 'Time A': 4 }, limite_wip_por_coluna: true });
   });
 
-  it('montarBaseBM descarta tipo fora do contrato e conta, sem exigir o aviso', () => {
-    const base = { cards: [card('A', 'Melhoria'), card('B', 'Sprint'), card('C', null)], transicoes: [], bloqueios: [], colunas: COLUNAS, ref };
+  it('montarBaseBM descarta o card sem tipo e conta, sem exigir o aviso; o tipo com nome real entra', () => {
+    const base = { cards: [card('A', 'Melhoria'), card('B', 'Item de trabalho'), card('C', null)], transicoes: [], bloqueios: [], colunas: COLUNAS, ref };
     let n = 0;
-    expect(montarBaseBM(base, { aoDescartarTipo: (q) => { n = q; } }).cards.map((c) => c.card_id)).toEqual(['A']);
-    expect(n).toBe(2);
-    expect(montarBaseBM(base).cards).toHaveLength(1);
+    expect(montarBaseBM(base, { aoDescartarTipo: (q) => { n = q; } }).cards.map((c) => c.card_id)).toEqual(['A', 'B']);
+    expect(n).toBe(1);
+    expect(montarBaseBM(base).cards).toHaveLength(2);
     n = 0;
     montarBaseBM({ ...base, cards: [card('A', 'Melhoria')] }, { aoDescartarTipo: (q) => { n = q; } });
     expect(n).toBe(0);
@@ -653,7 +671,7 @@ describe('pedido 075 6b: bloqueios com dado real na base real', () => {
     bloq('A', MOTIVOS_BLOQUEIO[0], '2026-09-10T12:00:00Z', '2026-09-12T12:00:00Z', '16'),
     bloq('B', 'não classificado', '2026-09-20T12:00:00Z', null, null),
   ];
-  const real = (o: OpcoesReal = {}) => montar({ ...o, cards: o.cards ?? [card('A', 'Bug interno'), card('B', 'Trabalho de produto')], bloqueios: o.bloqueios ?? BLOQUEIOS });
+  const real = (o: OpcoesReal = {}) => montar({ ...o, cards: o.cards ?? [card('A', 'Bug interno'), card('B', 'História')], bloqueios: o.bloqueios ?? BLOQUEIOS });
   /** Todas as chaves de um corpo JSON, em qualquer profundidade (CA-075-11: nenhuma de pessoa). */
   const chaves = (v: unknown): string[] =>
     Array.isArray(v) ? v.flatMap(chaves) : v !== null && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => [k, ...chaves(x)]) : [];
@@ -1042,7 +1060,7 @@ describe('pedido 069 L9-a: S3 e S2 sem zero falso na base real', () => {
 // Pedido 105 (E7.100): T1, T2, T4, T6, O6 e O24 separam pela prioridade nativa do BusinessMap (a coluna `severidade` já projetada de `dim_card`), na base real.
 describe('pedido 105 (E7.100): classe pela prioridade nativa na base real', () => {
   const GRUPOS: [string | null, number][] = [['Crítica', 19], ['Alta', 20], ['Média', 20], ['Baixa', 19], [null, 7], ['Urgente', 2]];
-  const cards = GRUPOS.flatMap(([sev, n], g) => Array.from({ length: n }, (_, i) => card(`P${g}-${i}`, 'Trabalho de produto', { severidade: sev })));
+  const cards = GRUPOS.flatMap(([sev, n], g) => Array.from({ length: n }, (_, i) => card(`P${g}-${i}`, 'História', { severidade: sev })));
   const porNivel = (j: { classes: { classe: string; n: number; estatistica?: { status: string } }[] }) => Object.fromEntries(j.classes.map((c) => [c.classe, c]));
 
   it('T1, T2, T6 e O6: fronteira 19 e 20 por nível; sem prioridade (nula e fora dos quatro níveis) fora e contada, nunca Média', async () => {

@@ -1,12 +1,12 @@
 import type { ResultadoO4 } from '@metricas-dspd/contratos'
-import { TIPOS_CARD, type TipoCard } from '@metricas-dspd/contratos'
+import { type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import { estatistica, medianaDe } from '../core/estatistica'
 import { maximo, minimo } from '../core/extremos'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
 import { semanasEntre } from '../core/series'
-import { baseAmostral, criterios, ehDemanda, periodoDe, selecionar } from './comum'
+import { baseAmostral, criterios, ehDemanda, periodoDe, selecionar, tiposPresentes } from './comum'
 import { amostraBM } from './amostra'
 import type { ContextoBM } from './indice'
 
@@ -34,10 +34,12 @@ export function calcularO4(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO4 {
         semana: s.chave,
         itens: dele.length,
         emAndamento: s.emAndamento,
-        porTipo: TIPOS_CARD.map((tipo) => ({
-          tipo,
-          itens: dele.filter((i) => i.tipo === tipo).length,
-        })).filter((x) => x.itens > 0),
+        porTipo: tiposPresentes(dele.map((i) => i.tipo))
+          .map((tipo) => ({
+            tipo,
+            itens: dele.filter((i) => i.tipo === tipo).length,
+          }))
+          .filter((x) => x.itens > 0),
       }
     },
   )
