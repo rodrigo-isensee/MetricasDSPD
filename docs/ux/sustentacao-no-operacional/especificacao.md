@@ -268,7 +268,7 @@ e sem índice (a página tem 2 blocos); botões de 44 px.
 ```
 
 #### 5.9.8 Acessibilidade, estados e perguntas abertas
-- **A11y:** `h1` Operacional; cada bloco é `section` com `h2` (nome e fonte); números em `h3`/lista descritiva (`dl`); fonte e situação (dentro/fora do alvo) em texto com ícone; gráfico com alternativa em tabela; marcador de mês sem dado diferenciado por forma e texto; alvos 44 px a 375, 24 px mínimo a 1280; foco visível; `prefers-reduced-motion` respeitado; contraste 4.5:1; ordem do foco = ordem visual (alertas, números, tendência, links).
+- **A11y:** `h1` Operacional; cada bloco é `section` com `h2` (nome e fonte); números em `h3`/lista descritiva (`dl`); fonte e situação (dentro/fora do alvo) em texto com ícone; gráfico com alternativa em tabela; marcador de mês sem dado diferenciado por forma e texto; alvos 44 px com ponteiro de toque (`any-pointer: coarse`, em qualquer largura; medidos a 375 no protótipo) e 24 px mínimo sem ele (medidos a 1280); foco visível; `prefers-reduced-motion` respeitado; contraste 4.5:1; ordem do foco = ordem visual (alertas, números, tendência, links).
 - **Estados globais:** carregando (por bloco, independente); vazio (< 20 itens no número ou 6 meses sem dados); erro (por bloco e por série, com "Tentar de novo"); fonte sem coleta (só o bloco); sem permissão: não se aplica.
 - **Perguntas para o usuário (regra de negócio; o briefing não responde, nada foi decidido por inferência):**
   - **Q1.** Cada ponto mensal de percentil/aderência pode ser "a janela móvel de 12 semanas terminando no fim do mês" (recomendado, respeita a regra)? Ou deseja o percentil só dos itens concluídos no mês-calendário (exigiria exceção formal à regra da janela de 12 semanas, e ainda a regra de n mínimo)?
@@ -322,7 +322,7 @@ Hash de complementar abre "Mais métricas" e foca o cartão (comportamento atual
 - Seletor "Visão": `radiogroup` com rótulo visível "Visão"; setas trocam a opção; o foco fica no rádio; `aria-live="polite"` anuncia "Visão Sustentação. Fonte: Acelerato." ao trocar. `document.title`: "Operacional · Sustentação · Métricas DSPD" (e "Operacional · Semanal", "Operacional · Diária").
 - `h1` "Operacional"; seções `h2`; cartões `h3` (como hoje). A legenda da barra de filtros é um `fieldset`/`legend` (ou `role="group"` com `aria-labelledby`) com o nome da fonte.
 - A fonte nunca é só cor: texto no selo, na barra, no cabeçalho e no título do "Pede atenção".
-- Alvos: 44 px a 375 (rádios, "Filtros", seletor "Seção", link da linha cruzada); 24 px mínimo a 1280 (o padrão `alvo` já garante 32 px).
+- Alvos: 44 px com ponteiro de toque, `any-pointer: coarse` (rádios, "Filtros", seletor "Seção", link da linha cruzada); 24 px mínimo sem ele (o padrão `alvo` já garante 32 px). A largura da janela não decide o alvo (`design-system.md` 1.4); 375 e 1280 são só as larguras de verificação.
 - Chegada por hash: foco no título do cartão (ou no "Mostrar" do marcador, se oculto) com foco visível; `scroll-padding-top` igual à altura da barra fixa (2.4.11, foco não encoberto).
 - `prefers-reduced-motion`: sem rolagem suave nem destaque animado.
 
@@ -385,7 +385,7 @@ Nenhuma nova. Mesmos DTOs (O*, S*, EI_FL1, EI_SUST, PV1, VISAO_GERAL). Nenhum c�
 17. **Catálogo:** S1 a S12, O17, EI-SUST e PV1 com painel "Operacional · Sustentação" e destino `/operacional?cadencia=sustentacao#<id>`; o filtro "Painel" tem essa opção e não tem "Sustentação" sozinha.
 18. **Leia junto cruzado:** no O15, o link para O17 diz "visão Sustentação, fonte Acelerato", troca a visão, abre "Mais métricas" e foca `metrica-O17`.
 19. **Acessibilidade:** axe sem violações sérias nas três visões em 375 e 1280; trocar a visão anuncia "Visão Sustentação. Fonte: Acelerato." numa região `aria-live`; `document.title` muda por visão; o foco permanece no rádio.
-20. **Layout:** sem rolagem horizontal da página em 375 e 1280 nas três visões; o seletor tem alvos de 44 px a 375.
+20. **Layout:** sem rolagem horizontal da página em 375 e 1280 nas três visões; o seletor tem alvos de 44 px com ponteiro de toque (verificado a 375).
 21. **Desempenho:** abrir `/operacional?cadencia=diaria` ou `semanal` não baixa o chunk da visão Sustentação; o Lighthouse de `/operacional` (Resumo), `?cadencia=semanal` e `?cadencia=sustentacao` fica dentro do orçamento da ADR 0003.
 22. **Fonte sem coleta:** com o Acelerato sem coleta ok, a visão Sustentação mostra `SemDadosDaFonte` e as visões do fluxo funcionam normalmente.
 
