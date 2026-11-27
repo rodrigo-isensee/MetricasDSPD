@@ -93,7 +93,9 @@ test('L3-02 O22 e O26 não trazem nome de pessoa, ranking nem comparação entre
     await expect(c, id).toHaveAttribute('data-estado', 'ok')
     const t = await c.innerText()
     expect(t, id).not.toMatch(/ranking|\b(melhor|pior)\b|1º|2º|3º|posição/i)
-    expect(t, id).toMatch(id === 'O26' ? /Conta trocas, nunca quem/ : /nunca quem\s+comentou/)
+    expect(t, id).toMatch(
+      id === 'O26' ? /Conta as trocas; não mostra por onde passaram/ : /nunca quem\s+comentou/,
+    )
     // nenhuma lista de pessoas: o cartão agrupa por tipo / faixa, nunca por usuário
     await expect(
       c.getByRole('columnheader', { name: /pessoa|usuário|responsável|nome|equipe|time/i }),

@@ -14,6 +14,7 @@ import {
 import { CartaoMetrica } from '@/components/ui'
 import { SemDadoRealErro } from '@/data'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
+import { fraseDoMotivo } from '@/lib/fraseDoMotivo'
 import { contarSemDadoReal, origemDoCartao } from './OrigemDosCartoes'
 
 const nota = { oQueE: 'a', comoSeCalcula: 'b', comoLer: 'c', meta: 'd', cuidados: 'e' }
@@ -193,7 +194,7 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
     const estado = await within(o12).findByTestId('estado-sem-dado-real-O26')
     expect(estado).toHaveTextContent('Sem dado real')
     expect(within(o12).getByTestId('motivo-sem-dado-real-O26')).toHaveTextContent(
-      `Motivo: ${MOTIVO_O26_HISTORICO_RESPONSAVEIS}`,
+      `Motivo: ${fraseDoMotivo(MOTIVO_O26_HISTORICO_RESPONSAVEIS)}`,
     )
     expect(o12).toHaveAttribute('data-estado', 'sem-dado-real')
     expect(within(o12).queryByTestId('selo-ficticio')).not.toBeInTheDocument()
@@ -234,7 +235,7 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
     const estado = await within(o15).findByTestId('estado-sem-dado-real-O26')
     expect(estado.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     expect(estado).toHaveTextContent('Sem dado real')
-    expect(estado).toHaveTextContent(MOTIVO_O26_HISTORICO_RESPONSAVEIS)
+    expect(estado).toHaveTextContent(fraseDoMotivo(MOTIVO_O26_HISTORICO_RESPONSAVEIS))
   })
 
   it('o parâmetro ?mock= é ignorado contra a API: não simula erro de painel', async () => {

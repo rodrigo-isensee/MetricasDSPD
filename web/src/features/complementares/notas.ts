@@ -292,13 +292,13 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
       'A divisão por motivo só aparece quando a integração lê o catálogo de motivos do BusinessMap; sem ela, o cartão mostra a taxa e o tempo consumido.',
   },
   O26: {
-    oQueE: 'Quantas vezes o responsável por uma demanda mudou até ela ser entregue.',
+    oQueE: 'Quantas vezes a demanda trocou de mãos até ser entregue.',
     comoSeCalcula:
-      'Contamos quantas vezes o responsável de um card mudou até ele ser entregue. Conta quando um sai e outro entra, ou quando todo o grupo é trocado; incluir mais um responsável não conta. Agrupamos os itens em faixas: 0, 1, 2, 3 e 4 ou mais trocas, e mostramos, por tipo, a parte de entregas em cada faixa e o prazo seguro (P85) do tempo de ciclo da faixa. Com menos de 20 entregas na faixa, o percentual e o P85 aparecem com o aviso de amostra pequena e quantas entregas entraram. Entregas sem a contagem ficam à parte.',
+      'Contamos quantas vezes a demanda troca de mãos até ser entregue. Conta quando ela sai de uma mão e passa a outra, ou quando todo o conjunto de mãos muda; acrescentar uma mão sem tirar nenhuma não conta. Agrupamos os itens em faixas: 0, 1, 2, 3 e 4 ou mais trocas, e mostramos, por tipo, a parte de entregas em cada faixa e o prazo seguro (P85) do tempo de ciclo da faixa. Com menos de 20 entregas na faixa, o percentual e o P85 aparecem com o aviso de amostra pequena e quantas entregas entraram. Entregas sem a contagem ficam à parte.',
     comoLer:
-      'O cartão conta quantas trocas houve, nunca quais. Não existe filtro nem abertura por pessoa. Leia junto com a eficiência de fluxo (O5) e o tempo de ciclo (O3).',
+      'O cartão conta as trocas; não mostra por onde passaram. Não existe filtro nem abertura além do tipo. Leia junto com a eficiência de fluxo (O5) e o tempo de ciclo (O3).',
     meta: 'Sem meta numérica.',
-    cuidados: 'Não é avaliação de pessoa nem de time.',
+    cuidados: 'Mede o caminho da demanda; não serve para avaliar ninguém nem time.',
   },
   O27: {
     oQueE: 'Por que os bugs do BusinessMap acontecem: a causa raiz registrada, por tipo de bug.',
