@@ -597,6 +597,7 @@
 - E6.522 (ux-designer): revisão do texto do K-714 e especificação da Tendência da Sustentação pela decisão 11a (resto do K-639).
 - E6.523 (tech-lead): revalida o review do W3-2 depois da volta E6.518.
 - E6.524 (qa-engineer): revalida o QA do W3-2 depois da volta E6.518.
+- E6.525 (tech-lead): K-627 em docs na develop: revisão 11 da ADR 0020, desenho, especificação, parecer de segurança e os documentos que ainda dizem que o nome nunca liga na produção.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1790,3 +1791,5 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:31: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-171.md 1f7b8b29264d8d1493b81d401cfd73d0f260c456bc2c4af5b06e9df99e17397d
 - 2026-11-27 16:31: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-146.md 9a2d619a6ecb575a3c2d602554cb1785cd026213b62984e48368858392ac5508
 - 2026-11-27 16:31: E6.518 volta do W3-2 (efd6a6685; a tendência deixa fora o sem agente, número igual ao de antes); revalidação E6.523 e E6.524. E6.522 UX: texto do K-714 aprovado com A1 recomendado (foi aberto); especificação da Tendência da Sustentação pela 11a em docs/ux/118-tendencia-sustentacao-11a.md, com o alerta de que contarAvaliadasS2, NENHUMA e baseChamados repetem a regra antiga (mesmo lote no front, cartão novo).
+- 2026-11-27 16:33: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-172.md 0cb2095d3704b2201a8cddadac0dc9ce6d63a329b35b2619e74aa900fd54a2df
+- 2026-11-27 16:34: E6.513 segurança aprovou ligar o nome real (K-627) só por configuração; texto ao DevOps em ~/pedidos-assistente/k627-devops.md, entregue ao dono com o risco em uma linha; A1 a A4 de documento vão em E6.525 (tech-lead leva os docs do K-627 à develop). E6.515 review do W3-7 (9d033ad65) e do swagger (818efd328) aprovados; swagger mandado ao assistente fora de grupo; W3-7 vai ao grupo 0.13.0.
