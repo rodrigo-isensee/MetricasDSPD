@@ -607,6 +607,9 @@
 - E6.532 (react-frontend): volta do K-714 (A1 do QA, teste com prioridade marcada; texto da UX).
 - E6.533 (qa-engineer): revalida o QA do K-714 depois da volta E6.532.
 - E6.534 (tech-lead): docs do K-627 com docs:check verde na develop atual; o funcionamento do assistente do app e o status da tarde em docs/agile, pela ordem do dono (troca de conta).
+- E6.535 (node-backend): volta do W3-1 (A1 a A3 do QA: testes fora do diff com o Estratégico informativo e o E5 abaixo de 20).
+- E6.536 (tech-lead): code review da tendência da Sustentação, S2 e Pede atenção pela 11a.
+- E6.537 (qa-engineer): QA da tendência da Sustentação, S2 e Pede atenção pela 11a.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1819,3 +1822,7 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:41: 16:39 homolog do back publicada com o swagger 9.9.5 (deploy 9746). E6.532 volta do K-714 (5f7606e5, outro repositório); QA E6.533.
 - 2026-11-27 16:44: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-175.md 073fab4f63555346ff1cb34979d47f1ae46fb0271cd24f68e836f12bab7a917c
 - 2026-11-27 16:44: 16:42 o dono vai trocar de conta; o assistente do app some e a fila do portão segue sozinha (~/assistente/fila20). O Jarvis enfileirou o grupo 0.12.0 às 16:44 (G0120). DOCS-K627 caiu no docs:check; E6.534 corrige e salva em docs/agile o funcionamento do assistente e o status da tarde. E6.528 QA da B1a aprovado (930e471e2); aguarda o review E6.527.
+- 2026-11-27 16:45: brief selado docs/briefs/118-varredura-de-sentido-node-backend-109.md e7e3ca9591516ff0b58c8b8267ca9a34565d6101f0430423c68423cbb9173888
+- 2026-11-27 16:45: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-176.md 2ee3a1a2ed97d1d208fd28a2068823049582ac8a212e5e43f061768464cf3a3f
+- 2026-11-27 16:45: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-150.md 8171af78c878ad2ffa88bf6f44ad6d32e7020f7c546249eb7e0b0728282321d0
+- 2026-11-27 16:45: E6.533 QA do K-714 aprovado (d0a76185, outro repositório); K-714 enfileirado no front pelo Jarvis (16:50). E6.527 review da B1a revalidado e aprovado (dea779b25); os três portões aprovados; B1a vai ao grupo 0.13.0. E6.531 QA do W3-1 reprovado (A1 a A3, testes fora do diff); volta E6.535. E6.526 tendência pela 11a entregue; portões E6.536 e E6.537.
