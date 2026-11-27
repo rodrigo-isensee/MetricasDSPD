@@ -1492,3 +1492,4 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:19: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-81.md f8a70c87ac9caa9d48d3a09d7a55003018f812240bfb86cf5dd7a9d345af5741
 - 2026-11-27 14:20: brief selado docs/briefs/118-varredura-de-sentido-node-backend-86.md feedb4bc5c715ba845bf25101533090d7de4a5207e837388cb96a13135eccb3f
 - 2026-11-27 14:20: E6.417 QA do K-623b L2b aprovado (ec2107995; db:sql idêntico ao editado à mão; pg da projeção e migração 0053 verdes). A1: projetor-businessmap.pg.test.ts:216 vermelho na develop desde o K-791; conserto E6.427. E6.423 QA do PN-6 aprovado (aaee26ec3); aguarda o review E6.422. E6.426 W2-F7 parte 1 disparado (front em 0.10.0 com K-751, K-753, K-616).
+- 2026-11-27 14:20: E6.421 QA de FD (a6e5cc4f) e P12-5 (19132171) aprovado, outro repositório; aguarda o review E6.420.

@@ -1111,3 +1111,8 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T13:06:16-03:00 | K-789 | Code review | Pronto | f464ce92b (regularidade B2, 46c) ancestral de origin/homolog 466401c3b; revalidado aprovado E6.345; subida 13:03; E6.368 · custo total: lacuna |
 | 2026-11-27T13:06:16-03:00 | K-791 | Code review | Pronto | a2ff06962 (tipos com nome real, chave desligada) ancestral de origin/homolog 466401c3b; subida 13:03; E6.368 · custo total: lacuna |
 | 2026-11-27T13:07:21-03:00 | K-610 | Entrada | Pronto | 06ec28e78 (MR !305) ancestral de origin/homolog 466401c3b; A5 conferido na homolog: 105-implantacao-vm item 9 com data por marca, backoffLimit 0 em 118-k612-cronjob-coleta; docs/engineering/113-coleta-homolog-bm.md nao existe na homolog; recomendados A1 e A2 do review E6.355 viram cartao; E6.368 · custo total: lacuna |
+| 2026-11-27T14:19:08-03:00 | K-756 | Aguardando sua validação | Pronto | front na homolog do front, evento 13:56 (hora do evento, a linha leva a hora do lançamento); E6.424 · custo total: lacuna |
+| 2026-11-27T14:19:08-03:00 | K-766 | Aguardando sua validação | Pronto | front na homolog do front, evento 13:56 (hora do evento); E6.424 · custo total: lacuna |
+| 2026-11-27T14:19:09-03:00 | K-568 | Em andamento | Pronto | front na homolog do front, evento 14:14 (portão, !206 7e6a2048; deploy 9711 às 14:16); E6.424 · custo total: lacuna |
+| 2026-11-27T14:19:09-03:00 | K-731 | Aguardando sua validação | Pronto | código na homolog do back 0.10.0, evento 14:15 (deploy 9710, a08ffc46); E6.424 · custo total: lacuna |
+| 2026-11-27T14:19:10-03:00 | K-761 | Entrada | QA | W1-F2 (parcial do K-761) em QA; QA E6.412 aprovado 14:18, revalidação curta do review E6.425; E6.424 |
