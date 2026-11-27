@@ -33,6 +33,8 @@
 - E2.10 (qa-engineer): QA do B2 do 117 no head e07f5a8ad, com a leitura de C4 refeita com a máquina ociosa.
 - E2.11 (software-architect): revisa o texto da Emenda C4 na ADR 0003 escrito pelo tech-lead no E2.9 (ADR 0040, Decisão 7: o texto é do arquiteto), antes do PR de documentação.
 - E2.12 (node-backend): K-701, diagnóstico de desempenho.test.ts e preparar-versao.pg que falharam sob carga num PR só de documentação.
+- E2.13 (tech-lead): review do K-701.
+- E2.14 (qa-engineer): QA do K-701.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 11:47): Dono 26/11 ~11:50 via assistente; cartão K-665 → "preciso poder escolher na aba preferencias alem das metricas ativas quais ficam exibidas e quais vao para o escondido em metricas complementares" · cartão: E1
@@ -79,3 +81,8 @@ DECISÃO DO DONO (2026-11-26 14:09): recibo confirmado: "Nao e isso, eu quero so
 - 2026-11-26 17:35: Leitura de C4 do B2 com a máquina ociosa (load 0,3): fechada pior caso 160 ms (orçamento 300), aberta 173 ms (450); fator 2,00 constante nesta máquina. DECISÃO DO TIME: leitura aceita (valores bem abaixo do orçamento mesmo inflados); o B2 entra no lote depois do B1.
 - 2026-11-27 03:54: brief selado docs/briefs/117-preferencias-exibidas-node-backend-6.md ce81202997d32fcef4ed90dd8d0a6afe8f1036f80d809d609e016e0ab5861233
 - 2026-11-27 03:54: E2.12 disparado: K-701 (diagnóstico de desempenho.test.ts e preparar-versao.pg instáveis sob carga), node-backend, worktree k701.
+- 2026-11-27 04:25: brief selado docs/briefs/117-preferencias-exibidas-tech-lead-8.md 7c28f530befe2dad30625bf014c05213fa41e10f3548d569e4ec8d22d6ac5a52
+- 2026-11-27 04:25: brief selado docs/briefs/117-preferencias-exibidas-qa-engineer-6.md 30fa1bc7c6aeaaf22c8e3326a0b769ba4141541bb459937ff60bc3229d4d136c
+- 2026-11-27 04:25: E2.12 entregue (K-701, feb6af2db no origin): desempenho.test.ts dividido em um it por métrica com guarda de parede de 60 s; preparar-versao.pg sem defeito (ambiente sob carga). Atenção para a retrospectiva: o autor gerou carga sintética de CPU para reproduzir, durante a noite dos lotes (parou quando o lote começou). Review E2.13 e QA E2.14.
+- 2026-11-27 04:29: E2.14: QA do K-701 APROVADO (82ef9a99d local; 70 its para 70 métricas; mutante de CPU derruba só a métrica mutada). Aguarda o review E2.13.
+- 2026-11-27 04:32: E2.13: review do K-701 APROVADO (e12218d3b no origin); A1 o teto de 20 s é só depois do SIGTERM, o limite real é o de 120 s do teste; A2 log de 26/11 não recuperado, preparar-versao segue a confirmar. À fila do back (k701-lote-jarvis.txt).

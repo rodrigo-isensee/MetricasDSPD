@@ -276,6 +276,18 @@
 - E6.201 (tech-lead): revalida o review do K-774.
 - E6.202 (qa-engineer): revalida o QA do K-774.
 - E6.203 (agile-coach): conciliação da Entrada do quadro com o que já está nas develops e na homolog, e a lista dos cartões que podem começar já.
+- E6.204 (devops-engineer): K-744, o arquivo de ignorados do git ignora também o link de node_modules, nos dois repositórios.
+- E6.205 (ux-designer): K-748, o selo de amostra pequena diz a unidade da base.
+- E6.206 (react-frontend): prettier nos três arquivos do front que derrubaram o pronto do lote (FF, K-680, K-764).
+- E6.207 (react-frontend): o e2e IF-B28 (De e Até sem período personalizado) caiu no lote do front: achar a branch e corrigir.
+- E6.208 (tech-lead): review do K-744.
+- E6.209 (qa-engineer): QA do K-744.
+- E6.210 (tech-lead): revalida o review do grupo FB com o e2e IF-B28 ajustado.
+- E6.211 (qa-engineer): revalida o QA do grupo FB com o e2e IF-B28 ajustado.
+- E6.212 (react-frontend): K-722, diagnóstico de por que o recorte de uma semana do Apontamento leva 10 a 12 s para montar a tela.
+- E6.213 (devops-engineer): K-700 e K-745, o pre-push.test.sh caso 1 voltou a falhar com o selo do cache no lote do back; corrigir.
+- E6.214 (tech-lead): revalida o review do K-700 e do K-745 com o pre-push.test.sh corrigido e arruma os remotos da branch.
+- E6.215 (qa-engineer): revalida o QA do K-700 e do K-745 com o pre-push.test.sh corrigido.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -818,3 +830,29 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 03:45: E6.201: review do K-774 revalidado APROVADO (6a77d44). Três portões verdes; ao ciclo do front (k774-lote-jarvis.txt).
 - 2026-11-27 03:49: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-7.md cc6fc4d462d746146f8b1c36ee4df497571e1255e1d2a8e22ceef9a9269ad138
 - 2026-11-27 03:49: E6.203 disparado (agile-coach): conciliar a Entrada com as develops e a homolog (K-620 e K-593 L4/L5 já publicados em 25/11 seguem na Entrada) e devolver a fila do que pode começar já.
+- 2026-11-27 04:02: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-5.md 5659dd580ab0e51123cfdf240f246c5158654b12e8d9a7804e1721f207b80b5d
+- 2026-11-27 04:02: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-14.md 079fd17b60ce50e6fbdb36f8d3902cb90d985bec6ff2ac5d647de83eca7d3887
+- 2026-11-27 04:06: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-49.md 84e50ab74191833fa6f20b987af36826521af5e395420f4b9a291e42c036f0e3
+- 2026-11-27 04:06: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-50.md 84e50ab74191833fa6f20b987af36826521af5e395420f4b9a291e42c036f0e3
+- 2026-11-27 04:06: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-51.md cd1a858a2871ea9755f2460b4da14290b3fe4b15280d0cef4989667f19ff2525
+- 2026-11-27 04:07: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-69.md e1d7080a8da0dc4e2d85fd3f33dbefb9ddab9e41fea68317ec3c6ce9823be2d3
+- 2026-11-27 04:07: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-72.md f79a4c50574ae9142b3d951e7cab87356e8b8ab63c2f780a871ca71177890a1c
+- 2026-11-27 04:08: Lote do front de 15 VERMELHO (prettier em FF, K-680, K-764; e2e IF-B28 pelo FB/K-691; SIS-VIS dark 375 na Sustentação, suspeito K-717 ou K-764). Assistente relançou 16 sem FF, K-680, K-764 e FB. Correções E6.206 (prettier) e E6.207 (IF-B28). K-744 entregue; review E6.208 e QA E6.209. K-748: especificação de UX pronta (docs/ux/118-k748-selo-unidade.md); front depois do K-658.
+- 2026-11-27 04:09: E6.206: prettier corrigido no FF (7a1f521bd), K-680 (50265f234) e K-764 (7af07f0ed). FF e K-764 de volta à fila do front; K-680 e FB esperam o IF-B28.
+- 2026-11-27 04:09: E6.209: QA do K-744 APROVADO (d569a90b3 local; link ignorado na raiz, web e server nos dois repositórios); A1 recomendado web/.gitignore. Aguarda o review E6.208.
+- 2026-11-27 04:10: Lote do back de 14 desde 04:03 (develop 1244d398, com a PACOTES-090); fora por conflito: PN-4 (criterios-acelerato.test.ts), K-663 (VISAO_GERAL.md) e K-768 (docs/api/metricas.md). Depois do lote: os três juntam a develop nova; K-768 e K-663 sobem os pacotes para 0.9.1 se mudarem packages/*/src (a 0.9.0 sai sem eles).
+- 2026-11-27 04:11: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-70.md 17a9680d670e15376a34664f0b7a3d2f6e864736c1a88415ee4b4c3008262900
+- 2026-11-27 04:11: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-73.md 1786f125489f4a63a634291523e8fe14e14168f54863c04d0eb12c8c856b8462
+- 2026-11-27 04:11: E6.207: IF-B28 vinha do K-691 (grupo FB), mudança aprovada; e2e ajustado (27c17ac); revalidações E6.210 e E6.211. K-680 inocente, de volta à fila. E6.208: review do K-744 APROVADO (e67abb679); K-744 às filas dos dois repositórios.
+- 2026-11-27 04:14: E6.210: review do FB revalidado APROVADO (ab52db9 no gitlab-front); A3 recomendado (caso da linha 242 com /.*/). Aguarda o QA E6.211.
+- 2026-11-27 04:15: E6.211: QA do FB revalidado APROVADO (9d97d26 local; intensivo-filtros-bordas 45 de 45; mutante do aviso derruba o B28). FB de volta à fila do front (fb-lote-jarvis.txt).
+- 2026-11-27 04:19: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-52.md 187e419b472c7ed8bb2c1343258c88591f1f8b0da35d67a448367f5efa54326d
+- 2026-11-27 04:20: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-53.md 187e419b472c7ed8bb2c1343258c88591f1f8b0da35d67a448367f5efa54326d
+- 2026-11-27 04:22: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-6.md 00ece3990c35bb56a81a2f9e09f69c0d38af21797241a6e0b6f1ea4ca7d405e0
+- 2026-11-27 04:22: Lote do back de 14 VERMELHO só no scripts/pre-push.test.sh caso 1 (erro de lint em server/ recusa o envio): suspeito K-700/K-745; pedido ao assistente tirar o K-700 da metade relançada; correção E6.213. E6.212: K-722 não é do front (render até 1,07 s no pior caso); cartão vira do back, medir a API real. E18.453: decisão de UX do K-642 pronta (docs/ux/113-k642-o1-sem-limite.md).
+- 2026-11-27 04:23: Lote do front de 20: K-756 fora por conflito em tatico/notas.ts; junta a develop nova depois deste lote (como o K-766).
+- 2026-11-27 04:24: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-71.md 715bb0ec8393a4345bf043ca528983b36484bb3aad10f217ed6a1749304796f4
+- 2026-11-27 04:24: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-74.md d17e8c2b9d631d7b6f166ea5171ce6316abf10721ece4d619331ed1a5d36c424
+- 2026-11-27 04:24: E6.213: K-700 corrigido (2c19a8cf1): a falha era do pre-push.test.sh (repositório descartável sem .gitignore com o arquivo do selo); push foi por engano também ao gitlab-front. Revalidações E6.214 (com limpeza dos remotos) e E6.215.
+- 2026-11-27 04:26: E6.215: QA do K-700 e K-745 revalidado APROVADO (7975bbf5a local; caso 1 do pre-push volta a passar; mutante morre). Aguarda o review E6.214.
+- 2026-11-27 04:27: E6.214: review do K-700 e K-745 revalidado APROVADO (9068eab16 no origin); branch errada apagada do gitlab-front; A4 recomendado (pre-push conta arquivo não rastreado como sujeira) vira cartão. K-700 liberado ao assistente (k700-pronto-jarvis.txt).

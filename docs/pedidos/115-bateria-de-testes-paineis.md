@@ -77,6 +77,13 @@ ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas me
 - E2.52 (tech-lead): revalida o review do F3 (K-659) depois da volta E2.46.
 - E2.53 (qa-engineer): revalida o QA do F3 no mesmo head.
 - E2.54 (ux-designer): revalida a UX do F3 (texto do Como ler).
+- E2.55 (node-backend): K-666, a capacidade marca parcialAte quando a última coleta cai no fim do período.
+- E2.56 (react-frontend): K-672, o mapa dia a dia distingue dia útil vazio de fim de semana além do tom e da borda.
+- E2.57 (tech-lead): review do K-672.
+- E2.58 (qa-engineer): QA do K-672.
+- E2.59 (ux-designer): revisão de UX do K-672.
+- E2.60 (tech-lead): review do K-666.
+- E2.61 (qa-engineer): QA do K-666.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:03): Dono 26/11 08:06 na sessão; cartão K-653 → "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..." · cartão: E1
@@ -207,3 +214,16 @@ DECISÃO DO DONO (2026-11-26 21:19): P-115-1 (confirmação), assistente 21:18: 
 - 2026-11-26 21:42: E2.46 volta do F3 entregue (80e4396): teste da separação, teste de etapa ausente, Como ler com o texto da UX; mutantes M5, M3, M2 e M3b mortos; teste 85 linhas contra teto 80 (review decide). E2.54 UX revalidada aprovada. Faltam E2.52 review e E2.53 QA.
 - 2026-11-26 21:44: E2.49 e E2.50 revalidados aprovados (textos do Tático, 7398fe2; parecer de review 075fc7a; mutantes M1 a M3 mortos). K-662 e textos do Tático voltam ao lote integrado do front (tatico-lote-jarvis.txt). Bug baixo do T7 (CartaoT7.tsx:99) segue como cartão.
 - 2026-11-26 21:45: E2.51 diagnóstico: os 3 testes de T2.6 da pasta core passam na develop 5a8ff6b2f de dentro do pacote (229 verdes); falham só com vitest da raiz, sem o setup do marco zero (packages/metricas/vitest.config.ts). A2 do QA E2.48 fechado como falso positivo de método; develop verde. Melhoria para a fábrica: fixar o comando de teste por pacote no roteiro de QA.
+- 2026-11-27 04:02: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-9.md 263f2828f0adcc12f6c79b7498b76d98ec8992f6e5b9214c0be71b9e01e15cce
+- 2026-11-27 04:02: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-18.md 57494c5c1db8966b75834c6126df599b4d445259daec659332057f95eb5e85cf
+- 2026-11-27 04:08: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-18.md 41d60aa625ab6dfa5e5990453ecdeb0b0520dfa120ec9a6966a009d67e86819d
+- 2026-11-27 04:08: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-16.md 13028cbd27cbd3608310412a2522a443a0bd47aa54539e961bc9e13a74d0bebc
+- 2026-11-27 04:08: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-8.md 2032e69bb395ff987b0a0b8df7e69877992d1781ea997d57db01295ab59e2d5a
+- 2026-11-27 04:08: E2.56 entregue (K-672, 294e39b no gitlab-front, traço visível no dia não útil). Review E2.57, QA E2.58 e UX E2.59 em paralelo.
+- 2026-11-27 04:08: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-19.md cb7cbf0ac5e85a826d7d4bcdd61aa9b6de3b095d1299387c1a9fcaa9b45ac3c5
+- 2026-11-27 04:09: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-17.md 42100ec477a8da8c9c7e3c0cb54c54a43e47cc1fca54407c1bb83627a41bd50c
+- 2026-11-27 04:09: E2.59: UX do K-672 APROVADA (docs/ux/115-k672.md na worktree, sem commit; A1 recomendado traço curto). E2.55 entregue (K-666, 8161775af: < vira <= no parcialAte); review E2.60 e QA E2.61.
+- 2026-11-27 04:11: E2.57: review do K-672 APROVADO (5de5632 no gitlab-front). Aguarda o QA E2.58.
+- 2026-11-27 04:12: E2.61: QA do K-666 APROVADO (3b2f74c93 local; M1 a M3 mortos; A1 recomendado: caso de coleta depois do fim do período com fim no meio do mês, vira cartão). Aguarda o review E2.60.
+- 2026-11-27 04:13: E2.60: review do K-666 APROVADO (3dfb3bf6b no origin). À fila do back (k666-lote-jarvis.txt); vai na 0.9.1 se entrar depois da 0.9.0.
+- 2026-11-27 04:14: E2.58: QA do K-672 APROVADO (69c1e25 local; M1 a M3 mortos; A1 recomendado aria-hidden no teste). Três portões verdes; ao ciclo do front (k672-lote-jarvis.txt).

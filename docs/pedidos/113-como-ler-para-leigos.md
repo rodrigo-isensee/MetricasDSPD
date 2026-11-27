@@ -734,6 +734,13 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.449 (software-architect): K-623 (b), desenho da etapa onde o defeito é achado pela coluna do BusinessMap, pela decisão do dono K-623b.
 - E18.450 (node-backend): junta a develop nova (com o K-600 L4a mesclado) no K-600 L4b e resolve o conflito.
 - E18.451 (react-frontend): K-603 R1, nomes das naturezas do T3 nos textos e legendas do E7 e do E2.
+- E18.452 (ux-designer): K-620, especificação do componente único Ver os cards no O12 e no O10.
+- E18.453 (ux-designer): K-642, o O1 sem limite deixa de repetir a mesma frase.
+- E18.454 (react-frontend): K-642, o O1 sem limite mostra a frase uma vez só, pela decisão de UX.
+- E18.455 (react-frontend): K-642, commit e push da mudança já feita na worktree.
+- E18.456 (tech-lead): review do K-642.
+- E18.457 (qa-engineer): QA do K-642.
+- E18.458 (qa-engineer): K-642, leva o parecer de QA ao repositório do front e desfaz o engano no repositório principal.
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -2587,3 +2594,17 @@ DECISÃO DO DONO (2026-11-26 22:05): K-603 R1, dono 26/11 22:05 via assistente: 
 - 2026-11-27 01:35: Lote do back verde e publicado na homolog (01:34, c530311a): 117 B1 e B2, K-600 L4a, 116-B1. E18.450 K-600 L4b juntou a develop (f3d9b22d3; add/add trivial em dois arquivos, lado do L4b); de volta ao ciclo do back.
 - 2026-11-27 02:12: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-121.md 51b0807fe8270c634e0a0bcfad684b517db806a1e11f5c4d06601afabaadeb46
 - 2026-11-27 02:18: E18.451: K-603 R1 parado sem código: o E7 usa NATUREZAS_ENTREGA (Sustentação, Evolução, Projetos, Dívida técnica), recorte diferente das FATIAS_T3; renomear só o texto daria número com nome errado. Pergunta P-K603-2 ao dono (decisoes-manha-27-jarvis.md; recomendo manter os nomes e pôr nota). E2 não exibe natureza: nada a trocar.
+- 2026-11-27 04:20: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-44.md 5122332b3d956a00ec204d3f42303728efb254467a3f71a04c5ef3bd955c2e34
+- 2026-11-27 04:20: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-45.md d7c3ff31e3c76e8413423d237ea986a5dc2d5e56123eafb999ecabf44f8800a9
+- 2026-11-27 04:20: brief selado docs/briefs/113-como-ler-para-leigos-ux-designer-46.md 5122332b3d956a00ec204d3f42303728efb254467a3f71a04c5ef3bd955c2e34
+- 2026-11-27 04:24: E18.452: especificação do K-620 pronta (docs/ux/113-k620-ver-os-cards.md); validação do dono pedida de manhã (validacao-k620-jarvis.md: painel dentro do cartão, lista abaixo de 20, carregar mais 200, só visão do time no O10). O front depende do L2 e L3 do 114 na develop do front.
+- 2026-11-27 04:30: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-122.md 699b96e125447ec49ef6c0cfb5fa53657e5175eae7da3f11b3bd761c64069e20
+- 2026-11-27 04:32: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-123.md 29527dd6d4c6e719087df004e8db5dbbc90662a0b9a2c6057a434e2484933a1e
+- 2026-11-27 04:32: E18.454: K-642 feito sem commit; E18.455 commita e envia.
+- 2026-11-27 04:34: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-213.md 8459a65f4f76c2e71fbb69600cf4a02a79f0cf103409851f28d7bcb4d3d828f8
+- 2026-11-27 04:34: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-152.md a21aaeb612f7df79f8830194c2a3fcdf112bbe36aed2e8d3d355db48bd5e4674
+- 2026-11-27 04:34: E18.455: K-642 commitado (c138e439 no gitlab-front; ?. tirado no teste para o eslint). Review E18.456 e QA E18.457.
+- 2026-11-27 04:36: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-153.md 20b98b360ab4454c000ec7012bd78256c58d96113373d50abbfb67ef3a6f51eb
+- 2026-11-27 04:36: E18.457: QA do K-642 APROVADO, mas gravado por engano no repositório principal (6cf22d845); E18.458 leva ao front e reverte. Lição para os briefs curtos: sempre dizer desta worktree no destino do parecer.
+- 2026-11-27 04:37: E18.458: parecer de QA do K-642 movido ao front (a675f296 no gitlab-front) e revertido no repositório principal (0911ad544). Aguarda o review E18.456.
+- 2026-11-27 04:37: E18.456: review do K-642 APROVADO (7eef922b no gitlab-front); A1 recomendado (contagem uma vez também nos casos de 48 equipes e de uma equipe) vira cartão. À fila do front (k642-lote-jarvis.txt).
