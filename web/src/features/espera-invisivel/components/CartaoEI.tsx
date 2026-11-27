@@ -185,7 +185,7 @@ export function CartaoEI({ nivel, q, aplicaveis, periodo, className }: Props) {
       est.status === 'ok'
         ? nivel === 'FL1'
           ? leituraFL1(nome, est.valor)
-          : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
+          : `${nome}${nome ? 'o' : 'O'} cliente espera ${fmt(est.valor.cliente)} (mediana); o time tem o pedido por ${fmt(est.valor.time)}. ${nivel === 'SUST' ? '' : `${fmtPct(est.valor.indicePct, 0)} do tempo do solicitante acontece fora da nossa gestão.${est.valor.acimaDe50 ? ' Acima de 50% a discussão é de fila, não de produtividade da equipe.' : ''}`}${unico ? ' Todos os tipos de projeto estão juntos.' : ''}`
         : `${nome}${fmtInteiro(est.n)} de 20 ${unico ? 'projetos' : 'itens'} mínimos: nenhuma das duas visões é publicada.`
   }
   const temSerie =
