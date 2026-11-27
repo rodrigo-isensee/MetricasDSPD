@@ -219,6 +219,14 @@ JSON Schema gerado do Zod (`SCHEMAS_RESULTADO.VISAO_GERAL`); a fotografia versio
                   },
                   "required": ["n","valor"],
                   "additionalProperties": false
+                },
+                "semLimite": {"type":"boolean","const":true},
+                "informativo": {"type":"boolean","const":true},
+                "periodo": {
+                  "type": "object",
+                  "properties": {"inicio":{"type":"string"},"fim":{"type":"string"}},
+                  "required": ["inicio","fim"],
+                  "additionalProperties": false
                 }
               },
               "required": ["metrica","codigo","valor","de","base","status","amostra"],

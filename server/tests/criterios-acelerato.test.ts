@@ -10,7 +10,7 @@ const S = montarEsquemas('');
 const AGORA = new Date('2026-11-02T12:00:00Z');
 
 describe('CT-49: marcas da D-7, da D-10 do 066 e do 069 em ref_versao_criterio (T2.6)', () => {
-  it('as dezoito entradas, com data, e as métricas afetadas (S4, S9, S10, S8, as cinco do L9-c, o S11 da 18b, a conversão do S11, o S8 só com resposta, a EI_SUST, o S1 só na escala P, a pausa do S1 em Aguardando Validação e o S5 da linha de base D1a, o recorte só incidente a Q4 versão 2 do aviso fora do recorte, sem métrica, e as três partes do EI_SUST)', async () => {
+  it('as dezoito entradas, com data, e as métricas afetadas (S4, S9, S10, S8, as cinco do L9-c, o S11 da 18b, a conversão do S11, o S8 só com resposta, a EI_SUST, o S1 só na escala P, a pausa do S1 em Aguardando Validação e o S5 da linha de base D1a, a 113 do recorte só incidente e a 113 da Q4 versão 2 do aviso fora do recorte, sem métrica, e as três partes do EI_SUST)', async () => {
     let id = 0;
     const d = criarDublePg((q) => (q.texto.startsWith('SELECT 1') ? [] : q.texto.includes('RETURNING versao_id') ? [{ versao_id: String(++id) }] : []));
     const gravadas = await registrarCriteriosAcelerato(d.pool, S, '2026-11-02', AGORA);

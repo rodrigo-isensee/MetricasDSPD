@@ -196,6 +196,7 @@ export function configBM(r: RefBM, colunasReais?: readonly DimColuna[]): ConfigB
     ...(r.pessoasPorTime === undefined ? {} : {
       pessoas_por_time: comPisoDePessoas(r.pessoasPorTime),
       piso_pessoas_por_time: PISO_PESSOAS_POR_TIME,
+      ...(Object.keys(r.pessoasPorTime).length === 0 ? { horas_sem_fonte: true } : {}),
     }),
     limite_frentes: r.limiteFrentes,
     sle: r.sle.map((x) => ({ classe: campo(x.classe), dias_uteis: Number(x.valor), publicado_em: x.desde })),
@@ -287,8 +288,8 @@ export const montarBaseAC = (l: LinhasAC): BaseAC => ({
 export type ExtrasAC = { semAgenteFora: BaseAC; extensao: ExtensaoAC | undefined };
 
 /**
- * Extras da base do Acelerato (F2, ADR 0023). `semAgenteFora`: a mesma base sem os chamados sem agente, para as métricas de SLA (D-9; o
- * contador à parte fica em `ctl_coleta_contagem`); é a própria base se todos têm agente. `extensao`: o campo dos 90 dias como a biblioteca o
+ * Extras da base do Acelerato (F2, ADR 0023). `semAgenteFora`: a mesma base com os chamados sem agente marcados (`sem_agente`), para as métricas de SLA (D-9, K-708; a biblioteca
+ * os deixa fora do S2 e conta quantos); é a própria base se todos têm agente. `extensao`: o campo dos 90 dias como a biblioteca o
  * lê (D-10, denominador revisto no pedido 066): `sim` = reincidente; `nao` = informado, não reincidente; `sem_resposta` e sem valor ficam em
  * `reincidenteAusente` (fora do denominador; a biblioteca não publica abaixo de 20 informados). Pessoa nunca entra.
  */
@@ -301,7 +302,7 @@ export function extrasAC(base: BaseAC, linhas: readonly LinhaChamado[]): ExtrasA
     else if (l.reincidente_90d !== 'nao') reincidenteAusente[l.chamado_id] = true;
   }
   return {
-    semAgenteFora: semAgente.size === 0 ? base : { ...base, chamados: base.chamados.filter((c) => !semAgente.has(c.chamado_id)) },
+    semAgenteFora: semAgente.size === 0 ? base : { ...base, chamados: base.chamados.map((c) => (semAgente.has(c.chamado_id) ? { ...c, sem_agente: true } : c)) },
     // Sem nenhum chamado com o campo projetado (base semeada, projeção ainda não rodou): sem extensão, o S8 sai "sem campo", nunca 0%.
     extensao: linhas.some((l) => l.reincidente_90d != null) ? { causasRaiz: {}, reabertoDe, reincidenteAusente } : undefined,
   };

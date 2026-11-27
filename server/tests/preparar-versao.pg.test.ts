@@ -62,5 +62,7 @@ d('migrar e preparar-versao (F1)', () => {
     const antes = await contagens();
     expect((await rodar('preparar-versao', env)).codigo).toBe(0);
     expect(await contagens()).toEqual(antes);
+    // K-788: o único teto de execução aqui é o de 120 s do vitest, para 2 x (1 + 8) partidas de tsx sob carga; os 20 s de executarEntrada
+    // só valem depois do SIGTERM. "Test timed out" é carga, não defeito de idempotência; se o toEqual falhar, guardar as duas contagens do log.
   }, 120_000);
 });

@@ -101,7 +101,7 @@ export function umCard(e: EspecCard): { card: DimCard; trs: FatoTransicao[] } {
     motivo_descarte: e.descarte ? 'Duplicado' : null,
     responsaveis: ['Pessoa 01'],
     tamanho_declarado: null,
-    granularidade: (e.gran === undefined ? 'story' : e.gran) as Granularidade,
+    granularidade: e.gran === undefined ? 'story' : e.gran,
     equipe: e.equipe ?? 'Equipe A',
     quadro_id: QUADRO,
     coluna_atual: ultima?.coluna_destino ?? null,

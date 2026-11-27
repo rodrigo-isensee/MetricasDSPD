@@ -348,8 +348,8 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":71,"cliente":2.42,"time":1.99,"indicePct":17.68},
-        {"mes":"2026-09","n":68,"cliente":2.23,"time":1.83,"indicePct":17.76}
+        {"mes":"2026-07","n":60,"cliente":2.45,"time":2,"indicePct":18.46},
+        {"mes":"2026-08","n":71,"cliente":2.42,"time":1.99,"indicePct":17.68}
       ]
     },
     {
@@ -363,8 +363,8 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
         "janela": {"inicio":"2026-07-18","fim":"2026-10-09","unidade":"semanas","quantidade":12}
       },
       "serie": [
-        {"mes":"2026-08","n":85,"cliente":7.76,"time":3.29,"indicePct":57.58},
-        {"mes":"2026-09","n":76,"cliente":8.05,"time":3.37,"indicePct":58.13}
+        {"mes":"2026-07","n":77,"cliente":7.77,"time":3.35,"indicePct":56.84},
+        {"mes":"2026-08","n":85,"cliente":7.76,"time":3.29,"indicePct":57.58}
       ]
     }
   ]

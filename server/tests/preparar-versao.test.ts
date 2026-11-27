@@ -16,7 +16,9 @@ describe('preparar-versao, argumentos', () => {
 });
 
 describe('agregadores esperam o filho (review A2)', () => {
-  it.each(['preparar-versao', 'vm-preparar'])('%s usa esperarFilho com teto acima dos 20 s do filho', (nome) => {
+  // Os 20 s de executarEntrada só contam DEPOIS do SIGTERM repassado (depois deles, SIGKILL); não há teto de execução por filho (K-788).
+  // O teto de 25 s do agregador tem de cobrir esses 20 s de encerramento, não o tempo de rodar o passo.
+  it.each(['preparar-versao', 'vm-preparar'])('%s usa esperarFilho com teto acima dos 20 s de encerramento do filho (depois do SIGTERM)', (nome) => {
     const fonte = readFileSync(new URL(`../src/entradas/${nome}.ts`, import.meta.url), 'utf8');
     expect(fonte).toMatch(/instalarSinais\('[a-z-]+', esperarFilho, \{ tetoMs: 25_000 \}\)/);
     expect(fonte).not.toContain('async () => undefined');

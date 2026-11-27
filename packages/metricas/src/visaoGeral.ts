@@ -4,8 +4,12 @@ import type { FiltrosFluxo, FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { calcularEIAcelerato, calcularS1, calcularS2, type ContextoAC } from './acelerato'
 import {
   calcularBloqueados,
+  calcularE1,
   calcularE2,
   calcularE3,
+  calcularE4,
+  calcularE5,
+  calcularE9,
   calcularEIBM,
   calcularO1,
   calcularO10,
@@ -66,7 +70,9 @@ function contarAlerta(classes: readonly (readonly CelulaMeta[])[]) {
 }
 const marcaPequena = (p: boolean) => (p ? { amostraPequena: true as const } : {})
 
-function statusNivel(ind: readonly Indicador[]): NivelVG['status'] {
+function statusNivel(todos: readonly Indicador[]): NivelVG['status'] {
+  // K-734: o indicador só informativo não tem meta e não entra no status do nível.
+  const ind = todos.filter((i) => i.informativo !== true)
   if (ind.some((i) => i.status === 'fora')) return 'atencao'
   if (ind.some((i) => i.status === 'dentro')) return 'dentro'
   if (ind.length > 0 && ind.every((i) => i.status === 'insuficiente')) return 'insuficiente'
@@ -145,6 +151,8 @@ export function calcularVisaoGeral(
     })
   // Sem limite de WIP no recorte (H-12) a taxa não é publicada (n = 0): valor nulo e sem meta.
   const diasNoLimite = o1.diasDentroDoLimite
+  // K-686 e A1 do review: o O1 diz por si que não há limite (`semLimite`); a Visão geral só repassa a marca, sem deduzir por outras condições.
+  const o1SemLimite = o1.semLimite === true
   const operacional: Indicador[] = [
     {
       metrica: 'O2',
@@ -165,6 +173,7 @@ export function calcularVisaoGeral(
       status: o1.statusMeta === 'sem-referencia' ? 'sem-meta' : o1.statusMeta,
       amostra: null,
       ...irmao(o1.statusMetaAmostraPequena),
+      ...(o1SemLimite ? { semLimite: true as const } : {}),
     },
     {
       metrica: 'BLOQUEADOS',
@@ -271,7 +280,7 @@ export function calcularVisaoGeral(
       valor: e2.evolucaoVinculada.pct,
       de: null,
     })
-  const estrategico: Indicador[] =
+  const comMeta: Indicador[] =
     e2 === null || e3 === null
       ? []
       : [
@@ -298,6 +307,69 @@ export function calcularVisaoGeral(
             ...irmao(e2.statusMetaAmostraPequena),
           },
         ]
+  // K-734 (decisão do dono de 27/11, a): os quatro com dado real entram só como informação (o número e de quando é), sem meta e sem alerta.
+  // Entregas de projeto = E4; portfólio = E9; frentes = E5; tempo de projeto = E1. Tudo pela biblioteca; nenhuma conta nova aqui.
+  const informativo = { status: 'sem-meta' as const, informativo: true as const }
+  const informativos: Indicador[] = []
+  if (real('E4')) {
+    const e4 = calcularE4(bm, f12m)
+    const concluidos = e4.trimestres.reduce((t, x) => t + x.concluidos, 0)
+    informativos.push({
+      metrica: 'E4',
+      codigo: 'E4',
+      valor: concluidos,
+      de: null,
+      base: { n: concluidos, unidade: 'projetos concluídos' },
+      ...informativo,
+      amostra: null,
+      periodo: e4.base.janela ?? periodoDe(bm, f12m),
+    })
+  }
+  if (real('E9')) {
+    const e9 = calcularE9(bm, f12m)
+    informativos.push({
+      metrica: 'E9',
+      codigo: 'E9',
+      valor: e9.projetos.length,
+      de: null,
+      base: { n: e9.projetos.length, unidade: 'projetos aguardando início' },
+      ...informativo,
+      amostra: null,
+      periodo: { inicio: bm.hojeIso, fim: bm.hojeIso },
+    })
+  }
+  if (real('E5')) {
+    const e5 = calcularE5(bm, f12m)
+    informativos.push({
+      metrica: 'E5',
+      codigo: 'E5',
+      valor: e5.vazaoSemanal.mediana,
+      de: null,
+      base: { n: e5.vazaoSemanal.n, unidade: 'frentes concluídas' },
+      ...informativo,
+      amostra:
+        e5.vazaoSemanal.mediana === null ? { n: e5.vazaoSemanal.n, minimo: MINIMO_AMOSTRA } : null,
+      periodo: { inicio: e5.janelaPercentis.inicio, fim: e5.janelaPercentis.fim },
+    })
+  }
+  if (real('E1')) {
+    const e1 = calcularE1(bm, f12m)
+    const seg = e1.segmentos[0]
+    if (seg !== undefined) {
+      const est = seg.estatistica
+      informativos.push({
+        metrica: 'E1',
+        codigo: 'E1',
+        valor: est.status === 'ok' ? est.valor.total.p50 : null,
+        de: null,
+        base: { n: seg.n, unidade: 'projetos concluídos' },
+        ...informativo,
+        amostra: est.status === 'ok' ? null : { n: est.n, minimo: MINIMO_AMOSTRA },
+        periodo: { inicio: e1.janelaPercentis.inicio, fim: e1.janelaPercentis.fim },
+      })
+    }
+  }
+  const estrategico: Indicador[] = [...comMeta, ...informativos]
 
   /* Sustentação */
   const s2 = calcularS2(ac, sust)
@@ -401,7 +473,7 @@ export function calcularVisaoGeral(
         indicadores: operacional,
       },
       { nivel: 'tatico', fonte: 'BusinessMap', status: statusNivel(tatico), indicadores: tatico },
-      ...(e2 === null
+      ...(estrategico.length === 0
         ? []
         : [
             {

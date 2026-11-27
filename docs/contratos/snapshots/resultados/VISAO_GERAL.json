@@ -318,6 +318,30 @@
                     "valor"
                   ],
                   "additionalProperties": false
+                },
+                "semLimite": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "informativo": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "periodo": {
+                  "type": "object",
+                  "properties": {
+                    "inicio": {
+                      "type": "string"
+                    },
+                    "fim": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "inicio",
+                    "fim"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [

@@ -215,7 +215,8 @@ describe('AL-1 / INV-9: nenhum indicador da fase 1 pede atenção na Visão gera
     )
     for (const a of vg.alertas) expect(fase1.has(a.codigo.split('_')[0]!), a.codigo).toBe(false)
     for (const n of vg.niveis)
-      for (const i of n.indicadores) expect(fase1.has(i.metrica), i.codigo).toBe(false)
+      for (const i of n.indicadores.filter((x) => x.informativo !== true))
+        expect(fase1.has(i.metrica), i.codigo).toBe(false)
   })
 })
 

@@ -835,6 +835,41 @@ export const VERSAO_CRITERIO_VAZAO_COM_BUG_INTERNO: VersaoCriterio = {
   afeta: ['O11', 'T6'],
 }
 
+/**
+ * Pedido 115 (K-656, decisão do dono P-115-6 = 2a): as séries mensais passam a cobrir exatamente o período escolhido
+ * (`mesesEntre` corta o primeiro e o último mês no período). Lista fechada: as 21 métricas que chamam `mesesEntre` e
+ * mudam de número (T11 fica fora: já começa no dia 1 e termina hoje).
+ */
+export const VERSAO_CRITERIO_MESES_PARCIAIS: VersaoCriterio = {
+  id: 'criterio-2026-11-26-meses-parciais',
+  data: '2026-11-26',
+  descricao:
+    'Séries mensais passam a cobrir exatamente o período escolhido: o primeiro mês entra mesmo incompleto e o último termina no fim do período; o total do cartão passa a ser o do período. No O12, acordo descartado com prazo depois do fim do período deixa de contar como vencido. Abre 60 dias de calibração nas métricas afetadas.',
+  afeta: [
+    'S3',
+    'S5',
+    'S6',
+    'S7',
+    'S8',
+    'S12',
+    'EI_SUST',
+    'O7',
+    'O9',
+    'O10',
+    'O11',
+    'O12',
+    'O13',
+    'O15',
+    'O16',
+    'O18',
+    'O24',
+    'O25',
+    'EI_FL1',
+    'EI_FL2',
+    'EI_FL3',
+  ],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -895,6 +930,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_SISTEMA_INATIVO_JUNTO,
   VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,
+  VERSAO_CRITERIO_MESES_PARCIAIS,
 ]
 
 /**

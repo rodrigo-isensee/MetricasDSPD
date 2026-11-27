@@ -15,7 +15,7 @@ const v = (id: string, data: string): VersaoCriterio => ({
   id,
   data,
   descricao: id,
-  afeta: ['O13'],
+  afeta: ['S4'],
 })
 
 describe('marco zero da T2.6 (P-110-29 = A)', () => {
@@ -28,11 +28,11 @@ describe('marco zero da T2.6 (P-110-29 = A)', () => {
   })
 
   it('versão anterior ao marco não marca', () => {
-    expect(marcacoesNoPeriodo('O13', periodo, [v('antiga', '2026-11-18')])).toEqual([])
+    expect(marcacoesNoPeriodo('S4', periodo, [v('antiga', '2026-11-18')])).toEqual([])
   })
 
   it('versão no marco e depois do marco marca', () => {
-    const ids = marcacoesNoPeriodo('O13', periodo, [
+    const ids = marcacoesNoPeriodo('S4', periodo, [
       v('depois', '2026-12-01'),
       v('no-marco', '2026-11-19'),
     ]).map((m) => m.id)
@@ -41,13 +41,13 @@ describe('marco zero da T2.6 (P-110-29 = A)', () => {
 
   it('série e janela de uma série que cruza só versões antigas ficam sem aviso, sem apagar o registro', () => {
     const versoes = [v('a', '2026-10-14'), v('b', '2026-11-10')]
-    const c = criteriosDe('O13', periodo, periodo, versoes)
+    const c = criteriosDe('S4', periodo, periodo, versoes)
     expect(c).toEqual({ serie: [], janela: [] })
     expect(versoes).toHaveLength(2)
   })
 
   it('mistura: só as versões do marco em diante entram, em ordem de data', () => {
-    const c = criteriosDe('O13', periodo, periodo, [
+    const c = criteriosDe('S4', periodo, periodo, [
       v('nova', '2026-12-02'),
       v('velha', '2026-11-10'),
       v('marco', '2026-11-19'),
@@ -73,7 +73,7 @@ describe('marco zero da T2.6 (P-110-29 = A)', () => {
   })
 
   it('versão de fixture de 19/11 de outra métrica marca; a de 20/11 também', () => {
-    const ids = marcacoesNoPeriodo('O13', periodo, [
+    const ids = marcacoesNoPeriodo('S4', periodo, [
       v('de-20', '2026-11-20'),
       v('de-19', '2026-11-19'),
     ]).map((m) => m.id)

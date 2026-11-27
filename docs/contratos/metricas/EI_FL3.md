@@ -350,20 +350,20 @@ Resultado da base fictícia determinística (semente padrão), validado pelo sch
       },
       "serie": [
         {
+          "mes": "2026-07",
+          "n": 10,
+          "cliente": null,
+          "time": null,
+          "indicePct": null,
+          "medianasAmostraPequena": {"n":10,"valor":{"cliente":97.38,"time":69.37,"indicePct":28.77}}
+        },
+        {
           "mes": "2026-08",
           "n": 7,
           "cliente": null,
           "time": null,
           "indicePct": null,
           "medianasAmostraPequena": {"n":7,"valor":{"cliente":113.27,"time":63.26,"indicePct":44.15}}
-        },
-        {
-          "mes": "2026-09",
-          "n": 5,
-          "cliente": null,
-          "time": null,
-          "indicePct": null,
-          "medianasAmostraPequena": {"n":5,"valor":{"cliente":113.27,"time":65.84,"indicePct":41.87}}
         }
       ]
     }

@@ -3080,6 +3080,27 @@
                           ],
                           "additionalProperties": false
                         },
+                        "semLimite": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "semFonteHoras": {
+                          "type": "object",
+                          "properties": {
+                            "times": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "times"
+                          ],
+                          "additionalProperties": false
+                        },
                         "notas": {
                           "type": "array",
                           "items": {
@@ -39611,6 +39632,12 @@
                             "additionalProperties": false
                           }
                         },
+                        "foraSemAtribuicao": {
+                          "type": "number"
+                        },
+                        "semPrimeiroAtendimento": {
+                          "type": "number"
+                        },
                         "notas": {
                           "type": "array",
                           "items": {
@@ -50971,6 +50998,34 @@
                                       "required": [
                                         "n",
                                         "valor"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "semLimite": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    },
+                                    "informativo": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    },
+                                    "periodo": {
+                                      "type": "object",
+                                      "properties": {
+                                        "inicio": {
+                                          "type": "string"
+                                        },
+                                        "fim": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "inicio",
+                                        "fim"
                                       ],
                                       "additionalProperties": false
                                     }

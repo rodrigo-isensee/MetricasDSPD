@@ -242,6 +242,29 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     expect(await versoes(epico)).toBe(antes);
   });
 
+  it('K-795 (K-731 A1): o card que era projeto e deixa de ser vira granularidade NULL em dim_card, com a versão antiga (projeto) intacta e uma versão nova NULL', async () => {
+    const wf35 = (extra: Cartao = {}): Cartao => novo({ board_id: 35, workflow_id: Number(WP), column_id: COL.FP, ...extra });
+    const trProjeto = { ...transicao(COL.FP, t(2), null, WP), board_id: 35 };
+    const id = await staging(wf35({ type_id: TIPO.projeto }), [trProjeto]);
+    await projetar();
+    expect(await dim(id)).toMatchObject({ granularidade: 'projeto' });
+    const versoes = (): Promise<{ granularidade: string | null; vigente_de: Date }[]> =>
+      dono.query<{ granularidade: string | null; vigente_de: Date }>(`SELECT granularidade, vigente_de FROM ${E.bm}.dim_card_versao WHERE card_id = $1 ORDER BY vigente_de`, [id]).then((r) => r.rows);
+    const antes = await versoes();
+    expect(antes).toHaveLength(1);
+    expect(antes[0]).toMatchObject({ granularidade: 'projeto' });
+    // o card muda de tipo no BusinessMap: deixa de ser o tipo Projeto (vira Épico) e a leitura seguinte traz o tipo novo
+    await staging(wf35({ card_id: Number(id), type_id: TIPO.epico }), [trProjeto], new Date(relogio.getTime() + 60_000));
+    await projetar();
+    expect(await dim(id)).toMatchObject({ granularidade: null });
+    const depois = await versoes();
+    expect(depois).toHaveLength(2);
+    expect(depois[0]).toMatchObject({ granularidade: 'projeto' });
+    expect(depois[0]!.vigente_de.getTime()).toBe(antes[0]!.vigente_de.getTime());
+    expect(depois[1]).toMatchObject({ granularidade: null });
+    expect(depois[1]!.vigente_de.getTime()).toBeGreaterThan(depois[0]!.vigente_de.getTime());
+  });
+
   it('U-1 e U-2: o time da tabela vigente no dia do evento (workflow que mudou de time em 2026-06-01)', async () => {
     const antes = await staging(novo({ workflow_id: Number(W2), column_id: COL.F2 }), [transicao(COL.F2, '2026-05-20 10:00:00', null, W2)]);
     const depois = await staging(novo({ workflow_id: Number(W2), column_id: COL.F2 }), [transicao(COL.F2, '2026-06-20 10:00:00', null, W2)]);

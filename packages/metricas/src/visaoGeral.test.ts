@@ -175,9 +175,17 @@ describe('visão geral só com dado real (110 E2.321)', () => {
   const bm = criarContextoBM(umaBase([]), HOJE_TESTE, CALENDARIO_PADRAO)
   const ac = criarContextoAC(baseAC, HOJE_TESTE, CALENDARIO_PADRAO)
 
-  it('omite o Estratégico (o FL2 entrou com o L1 e o FL3 com o L3 do pedido 110) e o lista com o motivo', () => {
+  it('Estratégico só com os quatro de dado real, informativos (K-734); E2 e E3 seguem listados com o motivo', () => {
     const r = calcularVisaoGeral(bm, ac, true)
-    expect(r.niveis.map((n) => n.nivel)).toEqual(['operacional', 'tatico', 'sustentacao'])
+    expect(r.niveis.map((n) => n.nivel)).toEqual([
+      'operacional',
+      'tatico',
+      'estrategico',
+      'sustentacao',
+    ])
+    expect(
+      r.niveis.find((n) => n.nivel === 'estrategico')?.indicadores.map((i) => i.codigo),
+    ).toEqual(['E4', 'E9', 'E5', 'E1'])
     expect(r.esperaInvisivel.map((e) => e.nivel)).toEqual(['FL1', 'FL2', 'FL3', 'SUST'])
     expect(r.semDadoReal?.map((x) => x.parte)).toEqual(['estrategico'])
     expect(r.recortes.estrategico.fim).toBe('2026-10-09')

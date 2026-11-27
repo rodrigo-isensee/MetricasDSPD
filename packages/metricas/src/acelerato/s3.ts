@@ -15,9 +15,11 @@ import {
 } from './comum'
 import type { ContextoAC } from './indice'
 
-/** Dia local de abertura dos chamados (a base do S3), reusado pela tendência mensal. */
+/** Dia local de abertura dos chamados, só para a tendência mensal: deixa fora o chamado sem agente (K-708, decisão 1a: não muda número publicado). O S3 segue contando todos. */
 export function diasDeAbertura(ctx: ContextoAC, f: FiltrosSustentacao): number[] {
-  return selecionarAC(ctx, f).map((x) => diaLocal(x.c.aberto_em, ctx.cal))
+  return selecionarAC(ctx, f)
+    .filter((x) => x.c.sem_agente !== true)
+    .map((x) => diaLocal(x.c.aberto_em, ctx.cal))
 }
 
 /** S3: volume mensal por prioridade, absoluto e em proporção. Conta todos os chamados abertos no mês. */

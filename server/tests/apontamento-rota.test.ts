@@ -261,6 +261,27 @@ describe('GET /api/apontamento: resposta', () => {
     expect(c.valores[3]).toEqual(['9', '12']);
     await app.close();
   });
+  // K-636 (A2 do QA do 113, decisão 31a): o tipo com nome real (categoria produto) é uma linha e uma opção por nome, nunca o agregado "Trabalho de produto".
+  it('K-636: nomes reais (História, Item de trabalho) viram uma linha e uma opção cada; o filtro recorta por type_id e nada vira Trabalho de produto', async () => {
+    const { app, db } = await montar({ linhas: [
+      linha({ type_id: '21', tipo: 'História', segundos: 3600 }),
+      linha({ type_id: '21', tipo: 'História', segundos: 1800, data: '2026-10-21' }),
+      linha({ type_id: '22', tipo: 'Item de trabalho', segundos: 7200, data: '2026-10-22' }),
+      linha({ type_id: '12', tipo: 'Melhoria', segundos: 900, data: '2026-10-23' }),
+    ] });
+    const base = '/api/apontamento?de=2026-10-01&ate=2026-10-31';
+    const todos = respostaApontamentoSchema.parse((await get(app, base)).json());
+    expect(todos.opcoes.tipos.map((t) => [t.id, t.rotulo])).toEqual([['21', 'História'], ['22', 'Item de trabalho'], ['12', 'Melhoria']]);
+    const linhas = Object.fromEntries(todos.distribuicao.porTipo.map((l) => [l.rotulo, [l.segundos, l.apontamentos]]));
+    expect(linhas).toEqual({ História: [5400, 2], 'Item de trabalho': [7200, 1], Melhoria: [900, 1] });
+    expect(JSON.stringify(todos)).not.toContain('Trabalho de produto');
+    const r = respostaApontamentoSchema.parse((await get(app, `${base}&tipo=21`)).json());
+    expect(r.kpis.segundos).toBe(5400);
+    expect(r.kpis.apontamentos).toBe(2);
+    await get(app, `${base}&tipo=21`);
+    expect(db.chamadas.filter((x) => x.texto.includes('ctl_apontamento_cobertura')).at(-1)!.valores[3]).toEqual(['21']);
+    await app.close();
+  });
   it('K-272 (A1): o id da categoria vem do histórico; link com o menor type_id numa janela sem ele não zera a categoria', async () => {
     const { app, db } = await montar({
       linhas: [linha({ type_id: '12', tipo: 'Melhoria', segundos: 3600 }), linha({ type_id: '34', tipo: 'Incidente', segundos: 1800, data: '2026-10-22' })],
