@@ -878,7 +878,7 @@ function leituraO26(d: ResultadoO26, tipo: string | null): string | undefined {
   return `Em ${b.tipo}, ${fmtInteiro(b.entregas)} ${plural(b.entregas, 'entrega', 'entregas')}; o mais comum é ${rotuloPassagens(maior.faixa)}: ${fmtInteiro(maior.itens)} ${plural(maior.itens, 'entrega', 'entregas')}${pct}.`
 }
 
-/** O26: histograma de entregas por número de trocas de responsável; conta trocas, nunca quem. */
+/** O26: histograma de entregas pelo número de trocas de mãos da demanda; conta as trocas, sem mostrar por onde passaram. */
 export function CartaoO26({ filtros }: P) {
   const q = useMetrica('O26', filtros)
   const [tipo, setTipo] = useState<string | null>(null)
@@ -905,7 +905,7 @@ export function CartaoO26({ filtros }: P) {
                 data-testid="o26-selo"
               >
                 <Icone nome="info" className="size-3.5" />
-                Conta trocas, nunca quem.
+                Conta as trocas; não mostra por onde passaram.
               </p>
               <Barras
                 descricao={`Entregas de ${atual} por número de passagens de mão`}
@@ -949,8 +949,9 @@ export function CartaoO26({ filtros }: P) {
                 </AvisoInfo>
               )}
               <Leia>
-                Não existe filtro nem abertura por pessoa. Percentual e P85 só com 20 entregas ou
-                mais na faixa. Leia junto com a eficiência de fluxo (O5) e o tempo de ciclo (O3).
+                O cartão não tem filtro nem abertura além do tipo. Percentual e P85 só com 20
+                entregas ou mais na faixa. Leia junto com a eficiência de fluxo (O5) e o tempo de
+                ciclo (O3).
               </Leia>
               <LeiaJunto id="o26" />
             </div>

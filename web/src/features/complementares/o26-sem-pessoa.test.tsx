@@ -1,0 +1,44 @@
+import { cleanup, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { MOTIVO_O26_HISTORICO_RESPONSAVEIS, type MetricaId } from '@metricas-dspd/contratos'
+import { SemDadoRealErro } from '@/data'
+import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
+import { FILTROS_FLUXO } from '@/features/painel/testes/fonteFixa'
+import { renderizarCartao } from '@/test/helpers'
+import { CartaoO26 } from './operacionais'
+import { PALAVRAS_PROIBIDAS_O26 } from './palavrasProibidasO26'
+
+vi.setConfig({ testTimeout: 45000 })
+
+afterEach(cleanup)
+
+class FonteSemDado extends MockFonteMetricas {
+  constructor() {
+    super({ latenciaMs: 0 })
+  }
+  override obter(id: MetricaId): Promise<never> {
+    return Promise.reject(new SemDadoRealErro(id, MOTIVO_O26_HISTORICO_RESPONSAVEIS))
+  }
+}
+
+// K-583: a checagem vale para todo o texto que o cartão do O26 mostra, não só para as notas e o catálogo.
+describe('O26 renderizado: nenhuma palavra de pessoa em nenhum texto da tela', () => {
+  it('com dado (mock): título, selo, tabela, aviso e "Leia" sem palavra de pessoa', async () => {
+    renderizarCartao(<CartaoO26 filtros={FILTROS_FLUXO} />)
+    const el = await screen.findByTestId('metrica-O26')
+    await within(el).findByTestId('o26-selo')
+    const texto = el.textContent
+    expect(texto.length).toBeGreaterThan(200)
+    expect(texto).toMatch(/Leia|leia/)
+    expect(texto).not.toMatch(PALAVRAS_PROIBIDAS_O26)
+  })
+
+  it('sem dado real: o motivo mostrado também fala da demanda, sem palavra de pessoa', async () => {
+    renderizarCartao(<CartaoO26 filtros={FILTROS_FLUXO} />, { fonte: new FonteSemDado() })
+    const el = await screen.findByTestId('metrica-O26')
+    const motivo = await within(el).findByTestId('motivo-sem-dado-real-O26')
+    expect(motivo).toHaveTextContent(/passagens de mão de cada demanda desde 09\/11\/2026/)
+    expect(el.textContent).toMatch(/Sem dado real/)
+    expect(el.textContent).not.toMatch(PALAVRAS_PROIBIDAS_O26)
+  })
+})

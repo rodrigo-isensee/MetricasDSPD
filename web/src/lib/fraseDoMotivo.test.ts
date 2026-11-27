@@ -75,7 +75,7 @@ const FRASES_LITERAIS: ReadonlyArray<readonly [string, string, string]> = [
   [
     'O26_HISTORICO_RESPONSAVEIS',
     MOTIVO_O26_HISTORICO_RESPONSAVEIS,
-    'A base guarda a troca de responsável dos cards desde 09/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 01/02/2027.',
+    'A base guarda as passagens de mão de cada demanda desde 09/11/2026; a métrica precisa de 12 semanas de histórico e passa a ter dado real a partir de 01/02/2027.',
   ],
   [
     'S11_CONVERSAO',

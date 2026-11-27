@@ -731,13 +731,15 @@ describe('O26 Passagens de mão', () => {
     ],
   })
 
-  it('histograma por faixa com o selo "Conta trocas, nunca quem." e P85 só com 20', async () => {
+  it('histograma por faixa com o selo "Conta as trocas; não mostra por onde passaram." e P85 só com 20', async () => {
     const el = await abrir(
       'O26',
       <CartaoO26 filtros={FILTROS_FLUXO} />,
       new FonteFixa({ O26: dto() }),
     )
-    expect(within(el).getByTestId('o26-selo')).toHaveTextContent('Conta trocas, nunca quem.')
+    expect(within(el).getByTestId('o26-selo')).toHaveTextContent(
+      'Conta as trocas; não mostra por onde passaram.',
+    )
     const linhas = within(within(el).getByTestId('tabela-O26')).getAllByRole('row').slice(1)
     expect(linhas[0]).toHaveTextContent(/0\s*30\s*42,9%\s*7 dias úteis/)
     expect(linhas[2]).toHaveTextContent(
