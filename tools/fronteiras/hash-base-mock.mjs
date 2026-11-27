@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Hash da base mock (decisão D3 / ADR 0002, passo 1 e 4): antes e depois da extração para pacotes o hash TEM de ser igual.
 // Uso:
-//   node scripts/hash-base-mock.mjs --salvar ../docs/qa/evidencias/hash-base-antes.json   (antes da extração)
-//   node scripts/hash-base-mock.mjs --comparar ../docs/qa/evidencias/hash-base-antes.json (depois; sai com 1 se diferir)
-//   node scripts/hash-base-mock.mjs                                                       (só imprime)
+//   node tools/fronteiras/hash-base-mock.mjs --salvar docs/qa/evidencias/hash-base-antes.json   (antes da extração)
+//   node tools/fronteiras/hash-base-mock.mjs --comparar docs/qa/evidencias/hash-base-antes.json (depois; sai com 1 se diferir)
+//   node tools/fronteiras/hash-base-mock.mjs                                                       (só imprime)
 // Localiza o gerador sozinho: packages/mock/src/index.ts (depois) ou web/src/mock/index.ts (antes). `--mock <caminho>` força.
 // Carrega o TypeScript com o Vite de web/ (mesmos aliases do app), sem escrever nada em web/ nem em packages/.
 // O hash usa EXATAMENTE a função do teste de determinismo (`hashJson` de prng.ts): FNV-1a de JSON.stringify.

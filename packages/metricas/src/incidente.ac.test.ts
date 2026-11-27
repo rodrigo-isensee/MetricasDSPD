@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { METRICAS_SUSTENTACAO, type FiltrosSustentacao } from '@metricas-dspd/contratos'
-import { calcularMetrica, type ContextosMetricas } from '../calcular'
-import { criarContextoBM } from '../businessmap/indice'
-import { HOJE_TESTE, umaBase } from '../businessmap/testing'
-import { CALENDARIO_PADRAO, instanteDeIso as t } from '../core/calendario'
-import { NATUREZA_CONTADA } from './comum'
-import { calcularS7 } from './s7'
+import { calcularMetrica, type ContextosMetricas } from './calcular'
+import { criarContextoBM } from './businessmap/indice'
+import { HOJE_TESTE, umaBase } from './businessmap/testing'
+import { CALENDARIO_PADRAO, instanteDeIso as t } from './core/calendario'
+import { NATUREZA_CONTADA } from './acelerato/comum'
+import { calcularS7 } from './acelerato/s7'
 import {
   ALVOS_PADRAO,
   calcularS2,
@@ -14,7 +14,7 @@ import {
   criarContextoAC,
   type BaseAC,
   type Chamado,
-} from './index'
+} from './acelerato/index'
 
 // Decisão 7a do dono (pedido 113): todo cálculo do Acelerato conta só incidente, e a regra mora só em `selecionarAC`.
 // T1: base mista (incidente, requisição, natureza nula) dá o mesmo resultado que a base só com os incidentes, em todas as métricas.
@@ -150,7 +150,7 @@ describe('K-597 S7: exceção da decisão 15b', () => {
 // T2: a regra de natureza mora só em comum.ts (nenhuma métrica com filtro próprio).
 describe('K-597 T2: nenhum filtro de natureza fora de comum.ts', () => {
   it('nenhum arquivo de acelerato/ além de comum.ts compara natureza', () => {
-    const dir = new URL('.', import.meta.url)
+    const dir = new URL('./acelerato/', import.meta.url)
     const arquivos = readdirSync(dir).filter(
       (f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && f !== 'comum.ts',
     )
@@ -164,7 +164,7 @@ describe('K-597 T2: nenhum filtro de natureza fora de comum.ts', () => {
   })
 
   it('só o s7.ts usa a exceção da decisão 15b; nenhum outro arquivo a chama', () => {
-    const dir = new URL('.', import.meta.url)
+    const dir = new URL('./acelerato/', import.meta.url)
     const usam = readdirSync(dir)
       .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts') && f !== 'comum.ts')
       .filter((f) => readFileSync(new URL(f, dir), 'utf8').includes('selecionarReclassificacaoS7'))
