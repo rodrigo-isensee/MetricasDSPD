@@ -1765,6 +1765,19 @@ ALTER TABLE dspd_bm.ref_workflow ADD COLUMN motivo text NULL CHECK (motivo IN ('
 
 INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0051_bm_ref_workflow_motivo', now());
 
+CREATE VIEW dspd_bm.vw_pessoas_por_time AS
+SELECT COALESCE(c.equipe, p.equipe) AS equipe, count(DISTINCT a.pessoa_ref)::integer AS pessoas
+FROM dspd_bm.fato_apontamento a
+JOIN dspd_bm.dim_card c ON c.card_id = a.card_id
+LEFT JOIN dspd_bm.dim_card p ON p.card_id = a.parent_card_id
+WHERE a.excluido_em IS NULL
+  AND a.pessoa_ref IS NOT NULL
+  AND a.data_apontamento >= (now() AT TIME ZONE 'America/Sao_Paulo')::date - 28
+  AND COALESCE(c.equipe, p.equipe) IS NOT NULL
+GROUP BY COALESCE(c.equipe, p.equipe);
+
+INSERT INTO dspd_core.pgmigrations (name, run_on) VALUES ('0052_bm_vw_pessoas_por_time', now());
+
 REVOKE ALL ON SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA dspd_bm FROM PUBLIC, dspd_coletor, dspd_api, dspd_ref, dspd_webhook, dspd_automacao, dspd_pesquisa, dspd_api_apontamento;
@@ -1942,6 +1955,8 @@ GRANT SELECT ON dspd_bm.ref_tipo_card TO dspd_api;
 GRANT SELECT ON dspd_bm.ref_workflow TO dspd_api;
 
 GRANT SELECT ON dspd_bm.vw_marca_dagua TO dspd_api;
+
+GRANT SELECT ON dspd_bm.vw_pessoas_por_time TO dspd_api;
 
 GRANT SELECT ON dspd_bm.vw_transicao_canonica TO dspd_api;
 

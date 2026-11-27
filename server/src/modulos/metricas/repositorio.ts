@@ -218,6 +218,14 @@ export const lerLimitesWip = async (db: Consultavel, S: Esquemas = esquemasDoAmb
   (await db.query<{ equipe: string; limite: number }>(
     `SELECT equipe, limite FROM ${S.bm}.ref_limite_wip_fluxo WHERE vigente_ate IS NULL ORDER BY equipe`)).rows;
 
+/**
+ * Pedido 118 (K-621 e K-670; decisões 12a e 20a do 113): pessoas diferentes com horas nos cards de cada time nas últimas 4 semanas. Lê só a view agregada
+ * `vw_pessoas_por_time` (definer, entrega `equipe` e a contagem; nunca `pessoa_ref` nem nome): o `dspd_api` não lê tabela com pessoa.
+ */
+export const lerPessoasPorTime = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<Record<string, number>> =>
+  Object.fromEntries((await db.query<{ equipe: string; pessoas: number }>(
+    `SELECT equipe, pessoas FROM ${S.bm}.vw_pessoas_por_time ORDER BY equipe`)).rows.map((x) => [x.equipe, Number(x.pessoas)]));
+
 export const lerLimiteFrentes = async (db: Consultavel, S: Esquemas = esquemasDoAmbiente()): Promise<number | null> => {
   const r = await db.query<{ limite: number }>(
     `SELECT limite FROM ${S.bm}.ref_limite_frentes WHERE vigente_ate IS NULL AND equipe = $1`, [EQUIPE_GLOBAL]);

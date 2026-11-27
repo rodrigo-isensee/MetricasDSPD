@@ -164,10 +164,13 @@ describe('migrações (análise estática, sem banco)', () => {
   });
   it('toda view é security_invoker e lista colunas (C-views, data-model §2)', () => {
     const views = todoSql.filter((s) => s.startsWith('CREATE VIEW'));
-    expect(views).toHaveLength(11); // 8 + as 3 views da 0035 (L9-c), recriadas na troca de tipo de previsao_retorno (só o up conta aqui)
+    expect(views).toHaveLength(12); // 9 (com a contagem por time da 0052) + as 3 views da 0035 (L9-c), recriadas na troca de tipo de previsao_retorno (só o up conta aqui)
     // unica excecao (059, E2.21): a view do time e definer, para o papel da aba nao precisar ler `responsaveis` nem `responsavel_id`
-    const doTime = views.filter((v) => /^CREATE VIEW \S+\.apt_pessoa_time AS/.test(v));
-    expect(doTime).toHaveLength(1);
+    // 118 (K-621 e K-670): a contagem de pessoas por time para o `dspd_api` tambem e definer; entrega so `equipe` e `pessoas`, nunca `pessoa_ref`
+    const doTime = views.filter((v) => /^CREATE VIEW \S+\.(apt_pessoa_time|vw_pessoas_por_time) AS/.test(v));
+    expect(doTime).toHaveLength(2);
+    const contagem = views.find((v) => /\.vw_pessoas_por_time AS/.test(v))!;
+    expect(contagem.split(/\bFROM\b/)[0]).toMatch(/^CREATE VIEW \S+ AS\nSELECT COALESCE\(c\.equipe, p\.equipe\) AS equipe, count\(DISTINCT a\.pessoa_ref\)::integer AS pessoas\n$/);
     for (const v of views.filter((x) => !doTime.includes(x))) expect(v).toMatch(/^CREATE VIEW \S+ WITH \(security_invoker = true\) AS/);
   });
   it('C1: origem_demanda e demais códigos de ref_dominio têm o tipo de ref_dominio.codigo (varchar(80))', () => {

@@ -58,22 +58,44 @@ d('catálogo do esquema (testes de catálogo do CI)', () => {
   // Unica excecao (059, E2.21): view com os privilegios do dono, que le `responsaveis` e `responsavel_id` para o papel da aba, que nao os le (R4-4).
   // Entrega so `pessoa_ref` e `vigencia_ate`; o `dspd_api` nao a le. Qualquer outra view segue security_invoker.
   const VIEW_DO_TIME = 'apt_pessoa_time';
+  // 118 (K-621 e K-670): a outra view definer, a contagem de pessoas por time para o `dspd_api` (so `equipe` e `pessoas`).
+  const VIEW_CONTAGEM = 'vw_pessoas_por_time';
 
-  it('toda view é security_invoker, menos a view do time da aba (059), que e definer e so entrega pessoa_ref e vigencia_ate', async () => {
+  it('toda view é security_invoker, menos as duas views definer (apt_pessoa_time, 059, e vw_pessoas_por_time, 118), que só entregam o que o teste fixa', async () => {
     const r = await db.query<{ v: string; o: string[] | null }>(
       `SELECT c.relname AS v, c.reloptions AS o FROM pg_class c JOIN pg_namespace s ON s.oid = c.relnamespace WHERE s.nspname = ANY($1) AND c.relkind = 'v'`, [[S.bm, S.ac]]);
-    expect(r.rows).toHaveLength(7);
-    for (const x of r.rows.filter((y) => y.v !== VIEW_DO_TIME)) expect(x.o, x.v).toContain('security_invoker=true');
+    expect(r.rows).toHaveLength(8);
+    for (const x of r.rows.filter((y) => y.v !== VIEW_DO_TIME && y.v !== VIEW_CONTAGEM)) expect(x.o, x.v).toContain('security_invoker=true');
     expect(r.rows.find((x) => x.v === VIEW_DO_TIME)!.o ?? []).not.toContain('security_invoker=true');
+    expect(r.rows.find((x) => x.v === VIEW_CONTAGEM)!.o ?? []).not.toContain('security_invoker=true');
     const colunas = await db.query<{ c: string }>(`SELECT column_name AS c FROM information_schema.columns WHERE table_schema = $1 AND table_name = $2 ORDER BY ordinal_position`, [S.bm, VIEW_DO_TIME]);
     expect(colunas.rows.map((x) => x.c)).toEqual(['pessoa_ref', 'vigencia_ate']);
+    const contagem = await db.query<{ c: string }>(`SELECT column_name AS c FROM information_schema.columns WHERE table_schema = $1 AND table_name = $2 ORDER BY ordinal_position`, [S.bm, VIEW_CONTAGEM]);
+    expect(contagem.rows.map((x) => x.c)).toEqual(['equipe', 'pessoas']);
   });
 
-  it('nenhuma view seleciona coluna de pessoa (view_column_usage)', async () => {
+  // 118 (A1 dos três pareceres): lista FECHADA view -> colunas de pessoa que ela pode ler (`tabela.coluna`). Qualquer outra coluna de COLUNAS_PESSOA em qualquer view
+  // falha, inclusive uma das duas views listadas lendo coluna fora da lista dela. Nova entrada exige decisão (data-model §9).
+  const PESSOA_PERMITIDA_NA_VIEW: Readonly<Record<string, readonly string[]>> = {
+    [VIEW_DO_TIME]: ['dim_card_versao.responsaveis', 'dim_responsavel.responsavel_id', 'dim_responsavel.pessoa_ref'],
+    [VIEW_CONTAGEM]: ['fato_apontamento.pessoa_ref'],
+  };
+
+  it('nenhuma view seleciona coluna de pessoa fora da lista fechada view -> colunas permitidas (view_column_usage)', async () => {
     const r = await db.query<{ v: string; t: string; c: string }>(
-      `SELECT view_name AS v, table_name AS t, column_name AS c FROM information_schema.view_column_usage WHERE view_schema = ANY($1) AND view_name <> $2`, [[S.bm, S.ac], VIEW_DO_TIME]);
+      `SELECT view_name AS v, table_name AS t, column_name AS c FROM information_schema.view_column_usage WHERE view_schema = ANY($1)`, [[S.bm, S.ac]]);
     expect(r.rows.length).toBeGreaterThan(0);
-    expect(r.rows.filter((x) => COLUNAS_PESSOA.some((p) => p.endsWith(`.${x.t}.${x.c}`)))).toEqual([]);
+    const fora = r.rows.filter((x) => COLUNAS_PESSOA.some((p) => p.endsWith(`.${x.t}.${x.c}`)) && !(PESSOA_PERMITIDA_NA_VIEW[x.v] ?? []).includes(`${x.t}.${x.c}`));
+    expect(fora).toEqual([]);
+    // a lista não tem entrada morta: cada coluna permitida é de fato usada pela view
+    for (const [v, cols] of Object.entries(PESSOA_PERMITIDA_NA_VIEW)) for (const c of cols) expect(r.rows.some((x) => x.v === v && `${x.t}.${x.c}` === c), `${v} ${c}`).toBe(true);
+  });
+
+  it('vw_pessoas_por_time lê pessoa_ref só dentro de contagem (count distinct) e do filtro IS NOT NULL; a saída é equipe e pessoas', async () => {
+    const def = (await db.query<{ d: string }>(`SELECT pg_get_viewdef($1::regclass) AS d`, [`${S.bm}.${VIEW_CONTAGEM}`])).rows[0]!.d;
+    const resto = def.replace(/count\(DISTINCT a\.pessoa_ref\)/g, '').replace(/a\.pessoa_ref IS NOT NULL/g, '');
+    expect(def).toContain('count(DISTINCT a.pessoa_ref)');
+    expect(resto).not.toContain('pessoa_ref');
   });
 
   it('dspd_api não lê nenhuma coluna de COLUNAS_PESSOA nem nada de stg_/evt_/_versao; lê o resto', async () => {

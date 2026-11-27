@@ -40,6 +40,7 @@ const ENTRADAS = [
   'criterios-ac',
   'criterios-apontamento',
   'criterios-classe-servico',
+  'criterios-limite-o1',
 ] as const;
 
 describe('entradas: data padrão é o dia civil de Brasília (F6)', () => {

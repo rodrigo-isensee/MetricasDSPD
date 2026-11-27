@@ -52,6 +52,18 @@ export function calcularO1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO1 {
     semLimite = false
   }
 
+  // K-737 e A3 da segurança: time do recorte sem limite no BusinessMap e com menos pessoas que o piso: sem limite calculado, com aviso. Time ausente da contagem
+  // (0 pessoas com horas em 28 dias) conta como 0 e recebe o mesmo aviso, para o aviso não separar "0" de "1". Só quando a contagem existe (`pessoas_por_time` definido).
+  const piso = cfg.piso_pessoas_por_time
+  const abaixoDoPiso =
+    cfg.limite_wip_por_coluna === true && cfg.pessoas_por_time !== undefined && piso !== undefined
+      ? equipesSel
+          .map((e) => e.nome)
+          .filter(
+            (n) => (cfg.limite_wip_fluxo[n] ?? 0) <= 0 && (cfg.pessoas_por_time?.[n] ?? 0) < piso,
+          )
+      : []
+
   const dias = diasUteisNoIntervalo(diaDeIso(periodo.inicio), diaDeIso(periodo.fim), ctx.cal)
   const {
     total: { wip, bloqueados: bloq },
@@ -123,6 +135,9 @@ export function calcularO1(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO1 {
           ? 'dentro'
           : 'fora'
         : 'sem-referencia',
+    ...(abaixoDoPiso.length > 0
+      ? { avisoPisoTime: { piso: piso as number, times: abaixoDoPiso } }
+      : {}),
     ...statusMetaAmostraPequena(
       diasDentroDoLimite.n,
       semLimite ? null : diasDentroDoLimite.pct,

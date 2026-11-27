@@ -20,7 +20,7 @@ import { NOTA_T12_NA_RESPOSTA, comGuardaDaNotaT12 } from './guarda-t12.js';
 import { linkDoCard } from '../../plataforma/link-card.js';
 import { datasProjetoDeVersoes, extensaoSprints, extensaoVinculos, extrasAC, montarBaseAC, montarBaseBM, type ExtrasAC, type RefBM } from './mapa.js';
 import {
-  lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerCargaToqueConcluida, lerHistoricoDesdeBM, lerUltimoToqueGravado, lerLimiteFrentes,
+  lerAlocacao, lerAlvos, lerBloqueios, lerCards, lerChamados, lerColunas, lerColunasReais, lerDominio, lerEtapas, lerFichas, lerFluxosProc, lerCargaToqueConcluida, lerHistoricoDesdeBM, lerUltimoToqueGravado, lerLimiteFrentes, lerPessoasPorTime,
   lerLimitesWip, lerPrazosDosProjetos, lerSle, lerSprintFilhos, lerSprints, lerToques, lerToquesForaDoCalculo, toqueForaDeLinhas, primeiroToqueDeLinhas, lerTransicoes,
   lerVersoesColuna, lerVinculos,
 } from './repositorio.js';
@@ -183,6 +183,8 @@ export class ServicoMetricas {
       fichas: await lerFichas(db, S), criterios: await lerVersoes(db, 'businessmap', S),
       // L10b do 097: setor de cada quadro (dicionário versionado, sem sobrenome); nunca o nome do quadro no BusinessMap.
       setores: await lerSetoresBM(db, S),
+      // 118 (K-621 e K-670, decisões 12a e 20a): pessoas por time nas últimas 4 semanas, só a contagem (view agregada); só na base real, a semeada não tem apontamento.
+      ...(real ? { pessoasPorTime: await lerPessoasPorTime(db, S) } : {}),
     };
     const base = montarBaseBM({ cards, transicoes, bloqueios, colunas, ref, real }, {
       aoDescartarTipo: (quantos) => this.deps.log?.({ cardsForaDoContrato: quantos }, 'cards com tipo fora de TIPOS_CARD ficaram fora do contexto'),

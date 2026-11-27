@@ -134,6 +134,8 @@ export interface ConfigBM {
    * Time sem limite no BusinessMap usa 2 itens por pessoa. Ausente ou time ausente = contagem desconhecida (sem limite definido para o time).
    */
   pessoas_por_time?: Record<string, number>
+  /** K-737: piso de pessoas por time; `pessoas_por_time` já vem sem o time abaixo dele (que fica sem limite e com aviso, também o time ausente da contagem). */
+  piso_pessoas_por_time?: number
   /** Nulo = sem limite vigente na base (nunca 0). */
   limite_frentes: number | null
   sle: SlePublicado[]

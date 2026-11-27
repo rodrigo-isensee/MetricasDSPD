@@ -357,6 +357,25 @@
       ],
       "additionalProperties": false
     },
+    "avisoPisoTime": {
+      "type": "object",
+      "properties": {
+        "piso": {
+          "type": "number"
+        },
+        "times": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "piso",
+        "times"
+      ],
+      "additionalProperties": false
+    },
     "notas": {
       "type": "array",
       "items": {
