@@ -560,6 +560,8 @@
 - E6.485 (tech-lead): projeto na fábrica 0.47.20 pelo forge-upgrade (ordem do dono de 15:53).
 - E6.486 (agile-coach): onda 3, os próximos pacotes pequenos da Entrada (pedido do dono de 15:35).
 - E6.487 (node-backend): docs gerados do grupo 0.12.0 (A1 do review do W2-B3: O11.md e T6.md) e os testes que a integração não rodou.
+- E6.488 (tech-lead): review da integração do grupo 0.12.0.
+- E6.489 (qa-engineer): QA da integração do grupo 0.12.0, com as suítes pg dos itens.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1685,3 +1687,7 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:56: E6.485 projeto na fábrica 0.47.20 (forge/upgrade-0.47.20, b80d5becc, só .forge/versao 0.47.7 para 0.47.20); mandado ao assistente pelo caminho rápido de configuração. As branches forge/upgrade-* antigas ficam obsoletas (não apagadas).
 - 2026-11-27 15:57: brief selado docs/briefs/118-varredura-de-sentido-node-backend-96.md e6af017058eef77c26631b2911838672b84a250f6873522f92349d8d2e9ce5e7
 - 2026-11-27 15:57: E6.483 grupo 0.12.0 integrado (chore/118-grupo-0120, 8ef708f63; L4b, K-600 modos, W2-B1, K-768, K-623b, W2-B3, K-760 e a chore 0.12.0; ajustes de tipo da integração). E6.487 regenera os docs (A1 do W2-B3) e roda os testes que faltaram; depois review e QA da integração. E6.480 review do W2-F9 aprovado (879a1e07, outro repositório); os três portões aprovados; mandado ao assistente.
+- 2026-11-27 15:58: Portão 15:58: forge/upgrade-0.47.20 (resultado em portao-FORGE-0420-ASSISTENTE-155842).
+- 2026-11-27 15:59: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-162.md 5ff22b69b752ed505823bdca0640a255f23f0e9d1b06ca3b0752c86ecaaab9a7
+- 2026-11-27 15:59: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-139.md ed46832bb3720176bb1c00898f09b4bdbb5c3b4af44e89181b5bdcbd7af06456
+- 2026-11-27 15:59: Portão 15:58: forge/upgrade-0.47.20 verde e na develop do back (!323 1761eaa5). E6.487 docs gerados (O11.md e T6.md) e testes que faltavam verdes (09457c2b6). Review E6.488 e QA E6.489 da integração do grupo 0.12.0, com as suítes pg dos itens.
