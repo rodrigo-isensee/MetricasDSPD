@@ -492,6 +492,8 @@
 - E6.417 (qa-engineer): QA do K-623b L2b, com a suíte pg da projeção e o db:sql.
 - E6.418 (security-engineer): segurança do K-623b L2b (migração e GRANT do dspd_api).
 - E6.419 (node-backend): volta única do PN-6, tira o K-762 (absorvido pela develop) e fica só o K-763.
+- E6.420 (tech-lead): revalida o review de FD e P12-5 depois da volta E6.413.
+- E6.421 (qa-engineer): revalida o QA de FD e P12-5 depois da volta E6.413.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1467,3 +1469,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:12: E6.409 segurança do K-600 back aprovada (a38f814f1); aguarda o review E6.407. Achado de processo: um portão mutou a worktree compartilhada (repositorio.ts:242 por um instante); briefs passam a frisar mutante só em cópia. E6.397 L2b entregue (ce63054f7); portões E6.416 a E6.418 (QA com db:sql e suíte pg da projeção). Assistente: 0.11.0 sobe com os seis depois da 0.10.0; K-768, PN-6 e K-600 back vão no grupo 0.12.0.
 - 2026-11-27 14:13: brief selado docs/briefs/118-varredura-de-sentido-node-backend-85.md 3258880fc605e549cc664e51407b79153194a3976b5d869b86ffdb068fb1d22c
 - 2026-11-27 14:13: Portão 14:12: K-603 verde e na develop (!314 48ae92af); grupo 0.10.0 completo. E6.400 review: K-768 aprovado (16d779439, código aa76f5226), vai ao grupo 0.12.0; PN-6 reprovado pelo mesmo A1 do QA, volta única E6.419. E6.415 QA do FE aprovado (68bce632, outro repositório); aguarda o review E6.414.
+- 2026-11-27 14:14: E6.407 review do K-600 back aprovado (3c803ad6b, código 044c87175); os três portões aprovados; vai ao grupo 0.12.0 com o K-768.
+- 2026-11-27 14:14: Portão 14:14: K-568 verde e na develop do front (!206 7e6a2048). E6.414 review do FE aprovado (6f26cf2c, código 80c6d4a0, outro repositório); FE mandado ao assistente.
+- 2026-11-27 14:15: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-143.md a5820fe3cdbc24e58eda263dbf7201115e475416274866f3fa534284fe531248
+- 2026-11-27 14:15: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-127.md ba63a073126b2e675cacfeeff19fe68649429e516c3bfad8d63a6b626f7de597
+- 2026-11-27 14:15: E6.413 volta de FD (1a55621b) e P12-5 (46b14580), outro repositório, com a develop do front; revalidação E6.420 e E6.421.
