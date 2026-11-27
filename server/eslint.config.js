@@ -132,9 +132,11 @@ export default tseslint.config(
   // R4-5 (ADR 0020 revisão 4): a regra do pool não se desliga por diretiva inline em lugar nenhum do server (A1 do parecer da rota).
   { files: CODIGO, linterOptions: { noInlineConfig: true } },
   // Código em string (eval, Function) faz import() fora da vista do lint (A4 da segurança). O setTimeout com texto o Node recusa sozinho.
-  { files: CODIGO, ignores: ['tests/**'], rules: { 'no-eval': 'error', 'no-new-func': 'error' } },
+  // K-822: no-eval, no-new-func, import-calculado e codigo-em-string valem também em tests/**; a regra do coletor não (os testes da
+  // biblioteca a importam de propósito). strictTypeChecked nos testes ficou para cartão próprio (docs/reviews/118-k822-decisao.md).
+  { files: CODIGO, rules: { 'no-eval': 'error', 'no-new-func': 'error' } },
   { files: CODIGO, ignores: ['src/modulos/businessmap/**', 'tests/**'], plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/coletor': ['error', ...COLETOR, ...PERCENT] } },
-  { files: CODIGO, ignores: ['tests/**'], plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/import-calculado': ['error', ...IMPORT_CALCULADO, ...CHAVE_CALCULADA], 'fronteira/codigo-em-string': ['error', ...CODIGO_EM_STRING] } },
+  { files: CODIGO, plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/import-calculado': ['error', ...IMPORT_CALCULADO, ...CHAVE_CALCULADA], 'fronteira/codigo-em-string': ['error', ...CODIGO_EM_STRING] } },
   // Exceção nominal: o checksum das migrações importa cada arquivo da pasta pelo nome lido do disco (só o import() calculado).
   { files: ['src/plataforma/db/checksums-cli.ts'], plugins: { fronteira: FRONTEIRA }, rules: { 'fronteira/import-calculado': ['error', ...REQUIRE_CALCULADO_REGRAS, ...CHAVE_CALCULADA] } },
   // Fora dos módulos: todo src/** (pasta nova entra sem lista; o teste fronteira-eslint.test.ts quebra se uma escapar): nada de arquivo interno de módulo, e o módulo da aba só entra em app, entrada api e openapi.
