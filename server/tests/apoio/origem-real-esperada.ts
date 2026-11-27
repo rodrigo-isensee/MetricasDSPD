@@ -11,7 +11,7 @@ export const ORIGEM_REAL_ESPERADA: readonly MetricaId[] = [
   'O8', 'O12', 'O14', 'O15', 'O16', 'O17', 'O18', 'O20', 'O21', 'O22', 'O24', 'O25', 'O27', 'PV1',
   'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'EI_SUST',
   'T1', 'T10', 'T2', 'T3', 'T4', 'T6', 'T8', 'T9', 'T11', 'T12', 'T15', 'T7',
-  'EI_FL2', 'E5', 'E1', 'E4', 'E9', 'EI_FL3',
+  'EI_FL2', 'E5', 'E1', 'E4', 'E6', 'E9', 'EI_FL3',
   'TENDENCIA_FLUXO', 'TENDENCIA_SUST', 'VISAO_GERAL',
 ] as MetricaId[];
 

@@ -586,6 +586,18 @@ export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
   afeta: ['O21'],
 }
 
+/**
+ * Pedido 111, decisão do dono Q-18 (2026-11-21 19:47, resposta A), aplicada quando o E6 vai ao mapa real (K-471; pedido 118, E6.70): o replanejamento do E6 conta só a troca
+ * de uma data por outra entre versões vizinhas do prazo; o prazo que some e o que volta não contam.
+ */
+export const VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA: VersaoCriterio = {
+  id: 'criterio-2026-11-26-e6-prazo-que-some-e-volta',
+  data: '2026-11-26',
+  descricao:
+    'E6 passou a contar como replanejamento só a troca de uma data de prazo por outra; o prazo que some e o que volta não contam (antes, qualquer prazo diferente do anterior, inclusive quando sumia ou voltava); o E6 passa a ser calculado com o dado real do BusinessMap, sem publicar com menos de 20 projetos',
+  afeta: ['E6'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -628,6 +640,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_T12_DADO_REAL,
   VERSAO_CRITERIO_E4_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_E6_COMPROMISSO_COLUNA_COMPROMETIDO,
+  VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
   VERSAO_CRITERIO_TRES_RELOGIOS,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,

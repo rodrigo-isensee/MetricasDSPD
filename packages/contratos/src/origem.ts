@@ -113,6 +113,8 @@ export const METRICAS_ORIGEM_REAL: ReadonlySet<MetricaId> = new Set<MetricaId>([
   'EI_FL3',
   // Pedido 111 (K-494, E4.64; plano T e E, L5): o E4 lê só a base real; manter e evoluir vêm das fatias do T3 das entregas filhas (Evoluir = Produto e Habilitador; Q-13, Q-13b), o projeto aparece nas duas naturezas na proporção das filhas entregues e o sem entrega concluída sai numa contagem à parte. Estava fora do mapa desde a L5 até o front mostrar o n fracionário e a contagem à parte. Nenhum cálculo muda.
   'E4',
+  // Pedido 112 (K-471, pedido 118 E6.70): o E6 Datas do portfólio lê a base real (prazo do projeto na versão vigente na entrada da coluna Comprometido; 29 colunas Comprometido com papel compromisso em 7 quadros; a coluna 3098 do quadro 79 não muda cálculo, workflow 323 fora pela H-22). Versão de critério `criterio-2026-11-26-e6-prazo-que-some-e-volta` (Q-18). Abaixo de 20 projetos não publica.
+  'E6',
   // Pedido 110 (E2.321, P-110-52): a Visão geral usa o dado real; só compõe as partes de métricas reais (O/T/S e as esperas FL1 e SUST), e o Estratégico, FL2 e FL3 saem sem dado com o motivo.
   'VISAO_GERAL',
   // Pedido 113 (E18.45, O27): o O27 lê a base real (campo Causa Raiz dos bugs do BusinessMap); de 1 a 19 bugs com causa sai a amostra pequena (ADR 0039).
