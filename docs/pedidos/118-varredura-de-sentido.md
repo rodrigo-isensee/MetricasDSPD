@@ -606,6 +606,7 @@
 - E6.531 (qa-engineer): revalida o QA do W3-1 depois da volta E6.516 (com o K-734).
 - E6.532 (react-frontend): volta do K-714 (A1 do QA, teste com prioridade marcada; texto da UX).
 - E6.533 (qa-engineer): revalida o QA do K-714 depois da volta E6.532.
+- E6.534 (tech-lead): docs do K-627 com docs:check verde na develop atual; o funcionamento do assistente do app e o status da tarde em docs/agile, pela ordem do dono (troca de conta).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1816,3 +1817,5 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:40: E6.529 segurança da B1a aprovada (19c29dcfc; manifestos iguais à develop, cálculo puro na biblioteca). Aguarda review E6.527 e QA E6.528.
 - 2026-11-27 16:41: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-149.md 31418176feca5e03f7cfd867b511435395bb6a7e23c25f85005e3664d20e39f3
 - 2026-11-27 16:41: 16:39 homolog do back publicada com o swagger 9.9.5 (deploy 9746). E6.532 volta do K-714 (5f7606e5, outro repositório); QA E6.533.
+- 2026-11-27 16:44: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-175.md 073fab4f63555346ff1cb34979d47f1ae46fb0271cd24f68e836f12bab7a917c
+- 2026-11-27 16:44: 16:42 o dono vai trocar de conta; o assistente do app some e a fila do portão segue sozinha (~/assistente/fila20). O Jarvis enfileirou o grupo 0.12.0 às 16:44 (G0120). DOCS-K627 caiu no docs:check; E6.534 corrige e salva em docs/agile o funcionamento do assistente e o status da tarde. E6.528 QA da B1a aprovado (930e471e2); aguarda o review E6.527.
