@@ -3,9 +3,9 @@ import type { Prioridade } from '@metricas-dspd/contratos'
 import type { FiltrosSustentacao } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal } from '../core/calendario'
 import {
-  estatisticaEspera,
-  pontoEspera,
-  pontoEsperaAmostraPequena,
+  estatisticaEsperaSust,
+  pontoEsperaSust,
+  pontoEsperaSustAmostraPequena,
   type ParVisoesSust,
 } from '../core/espera'
 import { JANELA_POR_GRANULARIDADE, janelaMovelDia } from '../core/janela'
@@ -26,18 +26,18 @@ import type { ContextoAC } from './indice'
 interface ItemEI {
   prioridade: Prioridade
   dia: number
-  /** Trio por chamado (K-705 L1); a saída segue nos pares até o L2 ligar os campos novos. */
+  /** Trio por chamado (K-705): fila inicial, espera fora do time e tempo do time, mais o cliente; também alimenta a composição. */
   v: ParVisoesSust
-  /** Horas úteis por grupo de etapa, para a composição (contagem, nunca estatística). */
-  filaInicial: number
+  /** Horas úteis das etapas finais, para a composição (contagem, nunca estatística). */
   finais: number
   naoDecididas: Map<string, number>
 }
 
 /**
  * Espera invisível da sustentação (pedido 105, E7.243; decisões P-EI-1 B e P-EI-2 A, suposição P-EI-3; critério `105:EI_SUST`). Horas úteis.
- * Cliente = soma do tempo de todas as etapas do chamado fechado, menos as finais (fora das duas visões, contadas). Time = cliente menos as
- * esperas da D5a (as que pausam o SLA do S1) e a fila inicial. As etapas não decididas ficam como tempo do time e vão contadas em
+ * Cliente = soma do tempo de todas as etapas do chamado fechado, menos as finais (fora das duas visões, contadas). Em três partes (critério
+ * `118:EI_SUST-tres-partes`, P-705-1 = 1a): fila inicial, espera fora do time (as esperas da D5a, as que pausam o SLA do S1) e tempo do time
+ * (o resto do cliente); por chamado as três somam o cliente, as medianas não. As etapas não decididas ficam como tempo do time e vão contadas em
  * `composicao`, nunca zero em silêncio. Segmentada por prioridade, nunca agregada (S1): uma estatística e uma série por prioridade, cada
  * uma com a regra de 20 itens. Só Acelerato, só datas e tempo por etapa (nada de pessoa); medianas pela biblioteca (T2.5).
  */
@@ -52,12 +52,14 @@ export function calcularEIAcelerato(ctx: ContextoAC, f: FiltrosSustentacao): Res
     if (!x.apuravel || x.c.data_finalizado === null || x.c.prioridade === undefined) continue
     const dia = diaLocal(x.c.data_finalizado, ctx.cal)
     let cliente = 0
+    let time = 0
     let espera = 0
     let filaInicial = 0
     let finais = 0
     const naoDecididas = new Map<string, number>()
     for (const [etapa, h] of x.porEtapa) {
-      switch (classeDaEtapaEI(etapa)) {
+      const classe = classeDaEtapaEI(etapa)
+      switch (classe) {
         case 'final':
           finais += h
           continue
@@ -73,6 +75,7 @@ export function calcularEIAcelerato(ctx: ContextoAC, f: FiltrosSustentacao): Res
         case 'time':
           break
       }
+      if (classe === 'time' || classe === 'nao-decidida') time += h
       cliente += h
     }
     if (cliente <= 0) {
@@ -82,8 +85,7 @@ export function calcularEIAcelerato(ctx: ContextoAC, f: FiltrosSustentacao): Res
     itens.push({
       prioridade: x.c.prioridade,
       dia,
-      v: { cliente, time: cliente - espera - filaInicial, filaInicial, espera },
-      filaInicial,
+      v: { cliente, time, filaInicial, espera },
       finais,
       naoDecididas,
     })
@@ -99,7 +101,7 @@ export function calcularEIAcelerato(ctx: ContextoAC, f: FiltrosSustentacao): Res
       chave: p.toLowerCase(),
       rotulo: p,
       n: naJanela.length,
-      estatistica: estatisticaEspera(
+      estatistica: estatisticaEsperaSust(
         naJanela.map((x) => x.v),
         janela,
       ),
@@ -109,10 +111,10 @@ export function calcularEIAcelerato(ctx: ContextoAC, f: FiltrosSustentacao): Res
         const z = diaDeIso(j.fim)
         const itensDoMes = doSegmento.filter((x) => x.dia >= a && x.dia <= z).map((x) => x.v)
         // De 1 a 19 itens: as medianas saem no irmão `medianasAmostraPequena`, com `n` (decisão 11a, ADR 0039).
-        const pequena = pontoEsperaAmostraPequena(itensDoMes)
+        const pequena = pontoEsperaSustAmostraPequena(itensDoMes)
         return {
           mes: b.chave,
-          ...pontoEspera(itensDoMes),
+          ...pontoEsperaSust(itensDoMes),
           ...(pequena === undefined ? {} : { medianasAmostraPequena: pequena }),
         }
       }),
@@ -161,7 +163,10 @@ function composicaoDe(
   return {
     chamados: xs.length,
     semEtapas,
-    filaInicial: parte((x) => x.filaInicial),
+    filaInicial: parte((x) => x.v.filaInicial),
+    time: parte((x) => x.v.time),
+    espera: parte((x) => x.v.espera),
+    semTempoDoTime: xs.filter((x) => x.v.time <= 0).length,
     finais: parte((x) => x.finais),
     naoDecididas: {
       ...parte((x) => soma([...x.naoDecididas.values()])),

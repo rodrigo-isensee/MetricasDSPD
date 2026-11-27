@@ -126,6 +126,13 @@ export const CRITERIOS_ACELERATO: readonly CriterioAcelerato[] = [
       campos_sha256: '3763d8670691f9e89c26b0b35d83ae0e81d71bdc53d191ef4ff9e9a825a63260',
     },
   },
+  {
+    referencia: '118:EI_SUST-tres-partes',
+    descricao: 'EI_SUST em três partes: fila inicial, tempo do time e espera fora do time, cada uma com a sua mediana; o índice único de fora da gestão e o aviso acima de 50% deixam de ser exibidos. As listas de etapas não mudam.',
+    motivo: 'Decisão do dono P-705-1 = 1a (pedido 118, 26/11, K-705): a fila inicial é do time e não pode somar com a espera do solicitante num fora da gestão único (achado N21). Campos novos e opcionais no contrato, sem /api/v2. Afeta EI_SUST e VISAO_GERAL.',
+    metricas: ['EI_SUST', 'VISAO_GERAL'],
+    vigenteDesde: '2026-11-27',
+  },
 ];
 
 /**
