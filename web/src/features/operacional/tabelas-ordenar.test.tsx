@@ -162,4 +162,23 @@ describe('pedido 114, L4a2: Bloqueados troca o Expandir pelo seletor e ordena pe
     await u.click(within(tabela).getByRole('button', { name: 'Ordenar por Fornecedor' }))
     expect(primeiraColuna(tabela).at(-1)).toMatch(/^B06/)
   })
+
+  it('K-783 A1: a legenda abre com a ordem de chegada e passa a dizer a coluna ordenada', async () => {
+    const u = userEvent.setup()
+    renderizarApp(URL_DIARIA, new FonteAjustada({ BLOQUEADOS: itens }))
+    const el = await screen.findByTestId('metrica-BLOQUEADOS')
+    await waitFor(() => expect(el).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(4000),
+    })
+    expect(
+      within(el).getByRole('table', { name: /Ordem inicial: do mais antigo ao mais novo/ }),
+    ).toBeInTheDocument()
+    await u.click(within(el).getByRole('button', { name: 'Ordenar por Fornecedor' }))
+    expect(within(el).queryByRole('table', { name: /Ordem inicial: do mais antigo/ })).toBeNull()
+    expect(
+      within(el).getByRole('table', {
+        name: 'Itens bloqueados agora; ordenada por Fornecedor, crescente',
+      }),
+    ).toBeInTheDocument()
+  })
 })

@@ -81,6 +81,7 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
       ? b.idadeDiasUteis - a.idadeDiasUteis
       : b.semMoverHaDiasUteis - a.semMoverHaDiasUteis,
   )
+  const abertura = ordem === 'idade' ? 'do mais velho ao mais novo' : 'dos parados há mais tempo'
   const janela = d?.janelaPercentis
   const naoClass = lista.some((i) => i.bloqueioMotivo === MOTIVO_NAO_CLASSIFICADO)
   const leitura = d
@@ -215,7 +216,8 @@ export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
               </div>
             </div>
             <TabelaDados
-              legenda={`Itens em andamento; abre ${ordem === 'idade' ? 'do mais velho ao mais novo' : 'dos parados há mais tempo'}`}
+              legenda={`Itens em andamento; Ordem inicial: ${abertura}`}
+              ordemPadrao={`Ordem inicial: ${abertura}`}
               unidade="cards"
               vazio="Nenhum item em andamento."
               colunas={[

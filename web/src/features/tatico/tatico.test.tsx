@@ -608,7 +608,7 @@ describe('T7 fluxo de frentes', () => {
     expect(within(el).queryByRole('alert')).not.toBeInTheDocument()
     expect(el).toHaveTextContent('frentes em andamento')
     const rows = within(
-      within(el).getByRole('region', { name: /Frentes abertas; abre da mais antiga/ }),
+      within(el).getByRole('region', { name: /Frentes abertas; Ordem inicial: da mais antiga/ }),
     ).getAllByRole('row')
     expect(rows[1]).toHaveTextContent('Frente velha')
   })

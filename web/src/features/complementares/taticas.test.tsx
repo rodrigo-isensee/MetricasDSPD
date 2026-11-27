@@ -483,6 +483,10 @@ describe('T12 Qualidade da entrada por área', () => {
     )
     expect(itens[2]!.textContent).not.toMatch(/\d%/)
     expect(el).toHaveTextContent('Não é nota da área')
+    expect(within(el).getByTestId('tabela-T12')).toHaveTextContent(
+      'Ordem inicial: da área com mais demandas para a com menos',
+    )
+    expect(within(el).getByTestId('tabela-T12')).not.toHaveTextContent('ordem de volume')
   })
 
   it('total abaixo de 20 e sem áreas: só "k de n", sem percentual', async () => {
@@ -780,7 +784,7 @@ describe('T14 Participação do meu time no projeto', () => {
     expect(within(el).getByTestId('t14-selo').textContent).toBe('Não compara times.')
     // A5: legenda da tabela sem jargão.
     expect(within(el).getByTestId('tabela-T14')).toHaveTextContent(
-      'em ordem de total de demandas; projetos com restante não exibido ao fim',
+      'Ordem inicial: do projeto com mais demandas para o com menos; projetos com restante não exibido ao fim',
     )
   })
 

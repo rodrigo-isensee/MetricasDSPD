@@ -120,3 +120,21 @@ describe('tokens.css: alvo de 44 px por ponteiro de toque, não por largura (F9a
     expect(css.replace(blocoToque(), '')).not.toMatch(/\n(input|select|textarea)\b[^{]*\{/)
   })
 })
+
+/** Rampa sequencial dos tamanhos (K-629): seis degraus distintos, em ordem de luminosidade, visíveis sobre a superfície. */
+describe('rampa sequencial dos tamanhos (113, K-629)', () => {
+  it.each([
+    ['claro', SELETORES.claro, -1],
+    ['escuro', SELETORES.escuro, 1],
+  ])('tema %s: seis degraus ordenados, a 3:1 da superfície', (_tema, abre, sentido) => {
+    const b = bloco(abre)
+    const cores = [1, 2, 3, 4, 5, 6].map((n) => token(b, `tamanho-${n}`))
+    expect(new Set(cores).size).toBe(6)
+    for (let i = 1; i < cores.length; i++) {
+      expect(Math.sign(luz(cores[i]!) - luz(cores[i - 1]!))).toBe(sentido)
+    }
+    for (const cor of cores) {
+      expect(contraste(cor, token(b, 'superficie'))).toBeGreaterThanOrEqual(3)
+    }
+  })
+})

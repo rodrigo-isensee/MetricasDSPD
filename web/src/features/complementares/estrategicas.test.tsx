@@ -138,6 +138,20 @@ describe('E7 Entregas por sistema (participação percentual, sem valores em rea
     expect(el).toHaveTextContent('Não inclui os chamados da sustentação (Acelerato)')
   })
 
+  it('K-783 A2 (E7): a legenda abre com a ordem inicial e dá lugar à coluna ordenada', async () => {
+    const el = await abrir('E7', <CartaoE7 filtros={FILTROS_FLUXO} />)
+    const tabela = within(el).getByTestId('tabela-E7')
+    expect(
+      within(tabela).getByRole('table', {
+        name: /Ordem inicial: do sistema com mais entregas para o com menos/,
+      }),
+    ).toBeVisible()
+    await ordenarPor(tabela, 'Sistema')
+    expect(within(tabela).queryByRole('table', { name: /Ordem inicial/ })).toBeNull()
+    expect(within(tabela).queryByRole('table', { name: /abre por volume/ })).toBeNull()
+    expect(within(tabela).getByRole('table', { name: /ordenada por Sistema/ })).toBeVisible()
+  })
+
   it('nunca mostra valor em reais, mesmo que a API devolva os campos de custo', async () => {
     const fonte = new FonteAjustada({
       E7: (r: ResultadoDe<'E7'>) => {
@@ -567,6 +581,20 @@ describe('pedido 114, L4b: ordenar as tabelas do Estratégico', () => {
     expect(primeiraColuna(tabela)).toEqual(['P4 P4', 'P2 P2', 'P3 P3', 'P1 P1'])
     await ordenarPor(tabela, 'Replanejamentos')
     expect(primeiraColuna(tabela)).toEqual(['P3 P3', 'P4 P4', 'P1 P1', 'P2 P2'])
+  })
+
+  it('K-783 A1 (E6): a legenda de abertura dá lugar à coluna ordenada, sem perder a nota do sinal', async () => {
+    const filtros = { ...FILTROS_FLUXO, periodo: { tipo: '12m' as const } }
+    const el = await abrir('E6', <CartaoE6 filtros={filtros} />)
+    const tabela = within(el).getByTestId('tabela-E6')
+    expect(
+      within(tabela).getByRole('table', { name: /Ordem inicial: do menor para o maior/ }),
+    ).toBeVisible()
+    await ordenarPor(tabela, 'Replanejamentos')
+    expect(within(tabela).queryByRole('table', { name: /Ordem inicial: do menor/ })).toBeNull()
+    expect(
+      within(tabela).getByRole('table', { name: /ordenada por Replanejamentos, crescente/ }),
+    ).toBeVisible()
   })
 
   it('CA-7 e CA-8 (E7): sistema com menos de 20 entregas fica ao fim, em texto e em número', async () => {

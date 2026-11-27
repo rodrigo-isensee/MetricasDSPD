@@ -347,7 +347,8 @@ export function CartaoT12({ filtros }: P) {
           </ul>
           <TabelaDados
             codigo="T12"
-            legenda="Demandas com ida e volta por área solicitante; abre em ordem de volume"
+            legenda="Demandas com ida e volta por área solicitante; Ordem inicial: da área com mais demandas para a com menos"
+            ordemPadrao="Ordem inicial: da área com mais demandas para a com menos"
             colunas={[
               { chave: 'a', titulo: 'Área solicitante', ordenar: 'texto' },
               { chave: 'k', titulo: 'Com ida e volta', alinhar: 'direita', ordenar: 'numero' },
@@ -684,7 +685,8 @@ export function CartaoT14({ filtros }: P) {
             <TabelaDados
               codigo="T14"
               amostraInsuficiente={(i) => b.projetos[i]?.oculto === true}
-              legenda={`Participação do meu time por projeto (${SUBSTANTIVO_GRAN[gran]}); abre em ordem de total de demandas; projetos com restante não exibido ao fim`}
+              legenda={`Participação do meu time por projeto (${SUBSTANTIVO_GRAN[gran]}); Ordem inicial: do projeto com mais demandas para o com menos; projetos com restante não exibido ao fim`}
+              ordemPadrao="Ordem inicial: do projeto com mais demandas para o com menos"
               colunas={[
                 { chave: 'p', titulo: 'Projeto', ordenar: 'texto' },
                 { chave: 'm', titulo: 'Meu time', alinhar: 'direita', ordenar: 'numero' },
