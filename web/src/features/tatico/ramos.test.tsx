@@ -243,6 +243,35 @@ describe('T7 e T9', () => {
     expect(within(el).queryByText('Dentro do limite')).not.toBeInTheDocument()
   })
 
+  it.each([
+    [1, 'está acima do P85'],
+    [2, 'estão acima do P85'],
+  ])('T7 leitura concorda com %i frente(s) acima do P85', async (n, trecho) => {
+    renderizarCartao(<CartaoT7 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T7: (x: { idades: { situacao: string }[] }) =>
+          x.idades.forEach((i, k) => (i.situacao = k < n ? 'acima-p95' : 'dentro')),
+      }),
+    })
+    const el = await pronto('T7')
+    expect(within(el).getByTestId('leitura-T7')).toHaveTextContent(`${n} ${trecho}`)
+  })
+
+  it('T7 leitura no singular com um projeto e uma frente aberta', async () => {
+    renderizarCartao(<CartaoT7 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({
+        T7: (x: { kpis: { projetosComFrentes: number; frentesEmAndamento: number } }) => {
+          x.kpis.projetosComFrentes = 1
+          x.kpis.frentesEmAndamento = 1
+        },
+      }),
+    })
+    const el = await pronto('T7')
+    expect(within(el).getByTestId('leitura-T7')).toHaveTextContent(
+      '1 projeto tem frente em andamento (1 aberta).',
+    )
+  })
+
   it('T9: uma frente adicionada no singular', async () => {
     renderizarCartao(<CartaoT9 filtros={FILTROS_FLUXO} />, {
       fonte: new FonteAjustada({

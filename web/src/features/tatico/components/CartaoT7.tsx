@@ -10,7 +10,7 @@ import {
 } from '@/components/ui'
 import { LegendaPercentis } from '@/components/ui/LegendaPercentis'
 import { useMetrica } from '@/data'
-import { fmtDiasUteis, fmtInteiro } from '@/lib/formatar'
+import { fmtDiasUteis, fmtInteiro, plural } from '@/lib/formatar'
 import { NOTAS_TATICO } from '../notas'
 import { rotulosDeProjetos } from '../rotuloProjeto'
 import { propsCartao } from '@/features/painel/propsCartao'
@@ -31,14 +31,14 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
   const acima = idades.filter(
     (i) => i.situacao === 'acima-p95' || i.situacao === 'entre-p85-p95',
   ).length
+  const nProjetos = d?.kpis.projetosComFrentes ?? 0
+  const nFrentes = d?.kpis.frentesEmAndamento ?? 0
   const leitura = d
-    ? `${fmtInteiro(d.kpis.projetosComFrentes)} ${d.kpis.projetosComFrentes === 1 ? 'projeto tem' : 'projetos têm'} frentes em andamento (${fmtInteiro(d.kpis.frentesEmAndamento)} ${d.kpis.frentesEmAndamento === 1 ? 'aberta' : 'abertas'}).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} ${acima === 1 ? 'está acima' : 'estão acima'} do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}`
+    ? `${fmtInteiro(nProjetos)} ${plural(nProjetos, 'projeto tem', 'projetos têm')} ${plural(nFrentes, 'frente', 'frentes')} em andamento (${fmtInteiro(nFrentes)} ${plural(nFrentes, 'aberta', 'abertas')}).${ref?.status === 'ok' ? ` ${fmtInteiro(acima)} ${plural(acima, 'está', 'estão')} acima do P85 (limite que 85 de cada 100 entregues respeitaram).` : ''}`
     : undefined
   const rotulo = rotulosDeProjetos(projetos)
   // A dispersão só conhece o título do projeto (a API não manda o id na idade da frente): categorias sem repetição.
   const nomesProjetos = [...new Set(projetos.map((p) => p.projeto))]
-  const nFrentes = d?.kpis.frentesEmAndamento ?? 0
-  const nProjetos = d?.kpis.projetosComFrentes ?? 0
   return (
     <CartaoMetrica
       {...propsCartao('T7', q, NOTAS_TATICO.T7)}
