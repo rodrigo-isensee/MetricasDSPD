@@ -41,6 +41,7 @@ ORDEM DO DONO (2026-11-26 08:05): "as tabelas deveriam ser mais modernas permiti
 - E2.16 (tech-lead): code review do L4a das tabelas no head 37768c6.
 - E2.17 (qa-engineer): QA do L4a das tabelas no head 37768c6.
 - E2.18 (ux-designer): revisão de UX do L4a das tabelas no head 37768c6 (só leitura).
+- E2.19 (react-frontend): volta do lote do front das tabelas L1 (dois testes do Apontamento vermelhos na junção com a develop do front).
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:02): Dono 26/11 08:05 na sessão; cartão K-652 → "as tabelas deveriam ser mais modernas permitir escolher quantas linhas a pessoa quer ver, permitir reordenar ao clicar nas colunas, peca ao ux que faca melhorias para deixar o layout mais moderno usando mais recursos." · cartão: E1
@@ -94,3 +95,5 @@ DECISÃO DO DONO (2026-11-26 16:45): P-114-P1, dono 26/11 via assistente: o sele
 - 2026-11-26 15:52: E2.16 review do L4a aprovado (37768c6), sem achados, cerca de 90 linhas; tamanho conferido no CI do PR do lote. Aguarda QA E2.17.
 - 2026-11-26 16:12: E2.17 QA do L4a aprovado (37768c6), 0 bugs; recomendados A1 teste da ordemFixa do O9 e da SerieMensal, A2 teste da barra de Saiu no O7 (vão ao L4b, mesmo agente). L1 a L4a aprovados nos três portões; DECISÃO DO TIME: sobem juntos agora (o L4a já mostra as tabelas novas no Operacional), o resto do L4 segue em lotes seguintes. Commit dos pareceres, MR e lote pedidos ao assistente.
 - 2026-11-26 16:47: P-114-P1 = 1a do dono: o seletor substitui o Expandir nas 7 tabelas; entra nos lotes L4 de cada painel (Bloqueados e O2 do Operacional num L4a2).
+- 2026-11-26 22:00: brief selado docs/briefs/114-tabelas-modernas-react-frontend-10.md b322d923605724b8a5b5172e7f5beb33f6f96763bce20ae5a9accfe04af32493
+- 2026-11-26 22:01: Lote do front das tabelas (L1 sobre a develop 0ac6217) vermelho: dez-maiores.test.tsx (CA-35) e sem-projeto-fixo.test.tsx (K-341) com mais de uma região role=status; e2e IF-C-sustentacao 13 e 14 é carga conhecida. Volta E2.19 ao react-frontend.

@@ -52,6 +52,7 @@
 - E7.2 (security-engineer): parecer de segurança do K-330 (credencial e dado de pessoa na fronteira).
 - E7.3 (tech-lead): review do K-330 (feature/087-k330-d1-comment).
 - E7.4 (qa-engineer): QA do K-330.
+- E7.5 (software-architect): conclusão do K-213 na análise de qualidade do apontamento, pela decisão do dono P-K213 = 1a.
 
 ## Fora do escopo
 - Configuração das ferramentas por pessoas (WS1 e WS4: limite de WIP, campos do quadro e do chamado, SLE, prazos de SLA, feriados); a demo mostra esses itens como "sem dado real" · `confirmado`
@@ -68,6 +69,7 @@ DECISÃO DO DONO (2026-11-14 08:10): K-213 D1, opção 4a: o node-backend monta 
 PERGUNTA AO DONO (2026-11-14 14:27): PERGUNTA: P-K215-1; recomendação do Jarvis: nome como está no Acelerato, sem campo novo; nome curto exige um campo novo no arquivo de domínio → "No texto que explica o recorte da Sustentação, o nome da organização aparece como está no Acelerato (por exemplo UNIFIQUE - DSPD SUSTENTAÇÃO E PEQUENAS MELHORIAS) ou com um nome curto que você escolhe?"
 PERGUNTA AO DONO (2026-11-14 14:27): PERGUNTA: P-K215-2 (textoEquipes do front parcial); recomendação do Jarvis: nome inteiro, sem adivinhar a marca pela primeira palavra → "Quando várias equipes começam com a mesma palavra (por exemplo SSSC TOTVS, SSSC Senior), o texto pode juntar a marca comum (SSSC: TOTVS, Senior) ou mostra cada nome inteiro?"
 DECISÃO DO DONO (2026-11-14 15:35): Validação do desenho da lista longa do K-215 (docs/ux/087-k215-lista-longa.md, opção B da UX: frase com contagem e lista completa recolhida, até 3 organizações ou tipos e 4 equipes por extenso) e respostas às perguntas P-K215-1 (nome da organização literal como no Acelerato) e P-K215-2 (equipes com o nome inteiro): opção a nas três. O react-frontend implementa a tela do K-215. → "A" · atributos: confere=rapido; forge=0.46.0
+DECISÃO DO DONO (2026-11-26 21:20): P-K213, dono 26/11 21:19 via assistente (pergunta do plano E6.46 do pedido 118): fechar o K-213 com a consulta D1. → "1a. Fechar o K-213 com o resultado da consulta das 09:53 (62 de 155 lancamentos sem comentario, 40%, bate com a tela); o rotulo Sem comentario ja vale." · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-10 12:45: DONO (literal): "quero que voce termine tudo para operacionais, acelerato e apontamentos e com isso na main suba uma demo com dados reais para eu testar. Mas so quando acabar tudo". Recibo (Jarvis): vou fazer: fechar o que é do time nos três painéis (Lote 7, release, 6b, 9a e 9b do 075 depois da primeira coleta, K-215, K-244, K-213) e um comando único da demo que o dono roda com o `.env` dele; não vou fazer: o que depende de pessoas da WS1 e WS4 nem o merge na main. DECISÃO DO DONO (2026-11-10 12:45): recibo confirmado: "isso".
@@ -193,3 +195,5 @@ DECISÃO DO DONO (2026-11-14 15:35): Validação do desenho da lista longa do K-
 - 2026-11-14 21:49: brief selado docs/briefs/087-paineis-dado-real-e-demo-tech-lead-22.md 1ae2d1ce3c97662c46c919e24076371c7e5ae4b49438de2e82a0fd25feeea42e
 - 2026-11-14 21:49: E3.29 K-215 servidor com a develop (node-backend-9, d5abb4ea): conflito só em docs/api/metricas.md, texto do K-332 e do recorte mantidos; 259 testes; E3.30 delta do review e PR delegados. ERRO-JARVIS: briefs com o mesmo nome de branch temporária (merge-tmp) em worktrees diferentes; o primeiro merge rodou no HEAD errado e foi abortado. Daqui em diante, nome de branch temporária único por etapa.
 - 2026-11-14 22:03: brief selado docs/briefs/087-paineis-dado-real-e-demo-tech-lead-23.md 6ee0cbfe7ad0244918539d8de5264b24da804ca457dbe4880f2e0fb507e015dc
+- 2026-11-26 21:21: brief selado docs/briefs/087-paineis-dado-real-e-demo-software-architect-4.md dc986df6093d584d73c167cbf5b2a0194a584b03216c823d1248228b3c60c16d
+- 2026-11-26 21:22: E7.5 conclusão do K-213 gravada em docs/analises/087-k213-qualidade-apontamento.md (seção 7, 26/11/2026). K-213 em Pronto no quadro.

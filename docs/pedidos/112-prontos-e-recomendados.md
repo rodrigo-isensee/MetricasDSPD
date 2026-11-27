@@ -637,6 +637,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.567 (node-backend): um ramo sem cobertura no server no lote do K-234 L3.
 - E1.568 (tech-lead): revisão rápida do teste novo do K-234 L3 (cobertura).
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
+- E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -697,6 +698,7 @@ DECISÃO DO DONO (2026-11-22 10:59): P-112-K563 (32a): o contrato e o cálculo d
 DECISÃO DO DONO (2026-11-22 13:30): nada novo é aberto; o time fecha o que está em andamento (pushes, merges, lotes, voltas e portões em curso) → "vpn conectada, foque em terminar o que voce tem em andamento meu limite esta chegando ao fim" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-23 14:18): o time para a fila; nada novo é disparado; o foco passa às correções que o dono vai passar → "preciso que voce pare e foque nas correcoes que eu vou passar" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-26 09:54): Dono 26/11 09:55 via assistente: branches antigas do K-331 e do K-125 apagadas pelo assistente (lista em pedidos-assistente/branches-apagadas-20261126-0952.txt; mantida feature/087-k215-recorte-sust); K-309 aplicar a proposta do pre-push e K-371 apagar o pre-push.local, pelo caminho do time (parecer de devops e PR do tech-lead); K-213, K-237 e K-312 rodados pelo assistente; K-531 não entra (precisa da URL do DevOps) → "os do git voce pode rodar; pode rodar tudo...." · atributos: confere=seguro; forge=0.47.18
+DECISÃO DO DONO (2026-11-26 22:05): P-112-L5-1 (K-529), dono 26/11 22:04 via assistente: o PROC (4.1.1, p. 9) e o briefing (§3.4, linha 94) definem a exceção de SLA por chamado, campo personalizado Sim/Não Exceção de SLA por registro posterior; a análise 099 (linha 71) diz que o campo ainda não existe no Acelerato (WS4). Valem 1a com esse campo se a consulta D-2 mostrar que ele existe; se não existir, a tela diz que a exceção ainda não é medida e o dono é avisado. → "o documento de processo responde; se nao, 1c" · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -2357,3 +2359,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-24 13:10: K-234 L3 mesclado na develop do back (!213, squash 91afdd4f; pronto rc 0, pg 433/433). Falta o L4 do K-234.
 - 2026-11-26 09:56: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-22.md 3d51581b3ba0c378dbdbb63b36bdbdbabcaffc6fe7ab343ab6b2e6d976b73628
 - 2026-11-26 09:57: E2.70 parecer de devops do K-371 aprovado (ninguém chama o pre-push.local; apagar não tira proteção); fila2291: commit, push e lote da branch chore/k309-pre-push (K-309 + K-371) depois do K-274 B2. Resíduos de texto em docs/devops/110-gitdev-normalizar.md:43 e docs/reviews/112-k520-k521.md:36 viram nota no cartão.
+- 2026-11-26 21:28: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-50.md 5271a172d2ce912427f5c0fc9a00614d8e19650f61c4340b00bdc230d3045d97

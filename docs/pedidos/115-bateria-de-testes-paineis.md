@@ -63,6 +63,20 @@ ORDEM DO DONO (2026-11-26 08:06): "precisotambem de uma bateria de testes nas me
 - E2.38 (react-frontend): volta dos textos do Apontamento pelo lote do front: 4 erros de lint no-unnecessary-condition em textos-plural-telas.test.tsx.
 - E2.39 (react-frontend): volta dos textos do Tático pelo lote do front: 1 erro de lint no-unnecessary-type-assertion em plurais-e-rotulos.test.tsx:66.
 - E2.40 (node-backend): B1a do 115 junta a develop nova e fecha a cobertura de ramos do pacote metricas (99,95% contra 100% no pronto do lote).
+- E2.41 (react-frontend): lote F3 do desenho, K-659: Fila separada no mapa de calor do T2 (P-115-1 = 1b).
+- E2.42 (tech-lead): review do F3 (K-659).
+- E2.43 (qa-engineer): QA do F3 (K-659).
+- E2.44 (ux-designer): revisão de UX do F3 (K-659).
+- E2.45 (react-frontend): volta do lote do front de K-662 e textos do Tático: cobertura de ramos 99,98% e três falhas de e2e fora da lista conhecida.
+- E2.46 (react-frontend): volta única do F3 (K-659) pelo review E2.42, QA E2.43 e UX E2.44.
+- E2.47 (tech-lead): revalida o review do B1a depois da junção com a develop, dos pacotes em 0.8.0 e do teste de cobertura.
+- E2.48 (qa-engineer): revalida o QA do B1a no mesmo head.
+- E2.49 (tech-lead): revalida o review dos textos do Tático depois da volta E2.45 (rotuloProjeto sem ramo morto).
+- E2.50 (qa-engineer): revalida o QA dos textos do Tático no mesmo head.
+- E2.51 (node-backend): diagnóstico de 3 testes de T2.6 da pasta core do pacote metricas que falham no head do B1a com arquivos iguais aos da develop (A2 do QA E2.48).
+- E2.52 (tech-lead): revalida o review do F3 (K-659) depois da volta E2.46.
+- E2.53 (qa-engineer): revalida o QA do F3 no mesmo head.
+- E2.54 (ux-designer): revalida a UX do F3 (texto do Como ler).
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:03): Dono 26/11 08:06 na sessão; cartão K-653 → "precisotambem de uma bateria de testes nas metricas operacionais, sustentacao e apontamento e taticas. Buscando erros de calculos, texto etc..." · cartão: E1
@@ -71,6 +85,8 @@ DECISÃO DO DONO (2026-11-26 09:31): P-115-1, dono 26/11 via assistente 09:30: a
 DECISÃO DO DONO (2026-11-26 09:41): Dono 26/11 via assistente 09:41: P-115-2 = 4a (mínimo de 20 do T4 conta itens concluídos no período); P-115-3 = 6a (só corrigir o texto do backlog do T4); P-115-4 = 7a (meta do T4 vale para o período escolhido, sem trimestre); P-115-5 = 8a (T5: nome vira mesmo período, seis meses antes, conta igual) → "4a Concluidos; 6a So corrigir o texto; 7a Periodo escolhido; 8a Trocar o nome" · atributos: confere=seguro; forge=0.47.18
 PERGUNTA AO DONO (2026-11-26 09:44): tipo=afrouxa-regra → "P-115-6: o conserto dos meses parciais (K-656, lote B1a) muda uma função comum e 4 arquivos escritos à mão, mas regenera sozinho 21 páginas de documentação do contrato; com elas são 25 arquivos e o teto é 10. 6a) [recomendada] [reversível] vai inteiro, com exceção só para este item: as páginas geradas não contam no teto; custo: pequeno. 6b) mantém o teto: função nova ao lado da antiga, 6 lotes, painel misturando regra velha e nova e 6 marcas de mudança nos gráficos; custo: alto. 6c) adia o conserto; os cards seguem com o total errado; custo: nenhum agora, erro alto continua."
 DECISÃO DO DONO (2026-11-26 11:43): P-115-6, dono 26/11 via assistente 11:43: o B1a do K-656 vai inteiro, com exceção à META85 só para este item: as páginas geradas entre gerado:inicio e gerado:fim não contam no teto; os 4 arquivos à mão contam → "2a Vai inteiro" · atributos: confere=seguro; forge=0.47.18
+PERGUNTA AO DONO (2026-11-26 20:52): tipo=contradicao → "P-115-1 (confirmação): a decisão gravada às 09:30 foi 1b (a Fila conta no mapa de calor do T2, mas aparece separada, com a frase antes de o relógio começar), e a ordem das 20:45 diz Fila não conta (1a). Qual vale? 1a) [recomendada] fica a 1b gravada: a Fila aparece separada com a frase (já feito, falta só o lote); custo: nenhum. 1b) passa a valer a 1a: o mapa tira a Fila e mostra só as etapas depois do início do relógio; custo: pequeno, refazer o lote do T2."
+DECISÃO DO DONO (2026-11-26 21:19): P-115-1 (confirmação), assistente 21:18: a contradição era erro de citação do assistente; segue a 1b de 09:30. K-659 segue como está. → "vale o gravado as 09:30, que e a resposta do dono 1b (a Fila aparece separada, com a frase antes de o relogio comecar). O 1a que escrevi na ordem das 20:45 foi erro meu ao citar a decisao, nao decisao nova do dono." · atributos: confere=seguro; forge=0.47.18
 
 ## Histórico
 - 2026-11-26 08:06: pedido aberto pela ordem do dono; cartão K-653; E1.1 a E1.4 (qa-engineer) a disparar em paralelo.
@@ -170,3 +186,24 @@ DECISÃO DO DONO (2026-11-26 11:43): P-115-6, dono 26/11 via assistente 11:43: o
 - 2026-11-26 19:22: B3 do 115 no lote: vermelho só por timeout (16 no pronto, 1 no pg) com a máquina carregada; e2e verde. Relançamento com load baixo; o Jarvis segura agentes com teste pesado enquanto os lotes rodam.
 - 2026-11-26 20:12: K-661 (mapa dia a dia) e textos do Apontamento (K-660) na homolog do front (deploy 9674, 85ef4ac6).
 - 2026-11-26 20:17: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-7.md fdf5e85eff7b3dd6d1a259eabb74215118b34db4650e99d209124aded0994de5
+- 2026-11-26 20:34: E2.40 B1a parcial: a develop já estava junta; pacotes passados a 0.8.0 sem commit; cobertura e testes esperam a máquina folgar (load 7 a 10). Retomada quando as frentes abertas terminarem; o limite de load para os testes sobe para 9 com repetição isolada em caso de timeout.
+- 2026-11-26 20:47: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-14.md 9e5a70ffc5d0237ded600b3454c1cc89c82b8ff07577fda6031093ae80c782c2
+- 2026-11-26 20:48: Backlog antigo conferido a pedido do dono (backlog-dono-jarvis.md): K-659 parado com decisão desde 09:30 (falha do Jarvis); E2.41 F3 despachado ao react-frontend (worktree front-115-f3-t2, develop do front 0ac6217). K-657 2ª parte (B2) começa depois do B3 na develop. K-309, K-371, K-223 e K-619 movidos a Pronto no quadro.
+- 2026-11-26 20:56: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-12.md 59a038a92bf8a01be4534f6e1cc8b2889e36a98f557740f859e1a47e3a7b8123
+- 2026-11-26 20:56: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-12.md 4ae9d8098de23d148b62b853ad819286004ca3f1f1e14dfc6878e9034347650d
+- 2026-11-26 20:56: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-6.md 8012f6eca7e607aacbfca78e96f83cc5e41fc86db41089b62f0144a98a68567c
+- 2026-11-26 20:57: E2.44 UX do F3 (K-659) aprovada com ressalvas, sem bloqueante (docs/ux/revisoes/115-f3-k659.md): A1 a A3 recomendados no Como ler (dizer que a Fila entra no mapa mas não faz parte do prazo; relógio traduzido como prazo). Entram na volta se review ou QA pedirem uma; senão viram cartão. Lote só depois da confirmação do dono da P-115-1.
+- 2026-11-26 21:04: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-16.md 49ddbd7ea2347f617b5917810b42de0257f0702a14dfdc237754b107ff1542f9
+- 2026-11-26 21:06: E2.42 review do F3 (K-659) reprovado só no teste: A1 bloqueante, nenhum teste confere a separação (mutantes sem divisória, divisória em todas e frase em todas sobrevivem). Produção conforme 1b e teto. Volta única ao autor depois do QA E2.43, com os recomendados da UX.
+- 2026-11-26 21:22: brief selado docs/briefs/115-bateria-de-testes-paineis-react-frontend-17.md bebd0eadaf1b92333d2320c7b4881bb9f4c001b5cc5d736cf00f9ef36994f254
+- 2026-11-26 21:24: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-13.md 91044293c14efe2e13af82d136966bee887c1bef0db8c338f32db3a63fdedf4a
+- 2026-11-26 21:24: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-14.md d907c6dc01b8a7c60fb101a902bc2484cb592ad1db4eea0faeab5580e1e15ff6
+- 2026-11-26 21:24: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-14.md a01c14ede3745526ebe60867040f076b79187dfbfa4a701b902fa373c3b2d8a5
+- 2026-11-26 21:25: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-16.md 58cf2f955245efc652b10102364174efd130c1dc3b28bc1f0225cdb1e3436d65
+- 2026-11-26 21:40: brief selado docs/briefs/115-bateria-de-testes-paineis-node-backend-8.md 535d23d43002dc79316ca8e1c44f992687c858c8f13b9c4ffdad4fbf1579f36a
+- 2026-11-26 21:42: brief selado docs/briefs/115-bateria-de-testes-paineis-tech-lead-17.md 1f0890b918d6248848988dd2624e49233f275c50cbd62ae71967075244f1c64f
+- 2026-11-26 21:42: brief selado docs/briefs/115-bateria-de-testes-paineis-qa-engineer-15.md 2a7f1ebc559487b64c16a52891724366a8d44975783e3cadfa37cfb5dadae949
+- 2026-11-26 21:42: brief selado docs/briefs/115-bateria-de-testes-paineis-ux-designer-7.md 10e481f35c7a8cdb74a7f26d1267fe09ba45d10f3d56a259029aa7c24fda9404
+- 2026-11-26 21:42: E2.46 volta do F3 entregue (80e4396): teste da separação, teste de etapa ausente, Como ler com o texto da UX; mutantes M5, M3, M2 e M3b mortos; teste 85 linhas contra teto 80 (review decide). E2.54 UX revalidada aprovada. Faltam E2.52 review e E2.53 QA.
+- 2026-11-26 21:44: E2.49 e E2.50 revalidados aprovados (textos do Tático, 7398fe2; parecer de review 075fc7a; mutantes M1 a M3 mortos). K-662 e textos do Tático voltam ao lote integrado do front (tatico-lote-jarvis.txt). Bug baixo do T7 (CartaoT7.tsx:99) segue como cartão.
+- 2026-11-26 21:45: E2.51 diagnóstico: os 3 testes de T2.6 da pasta core passam na develop 5a8ff6b2f de dentro do pacote (229 verdes); falham só com vitest da raiz, sem o setup do marco zero (packages/metricas/vitest.config.ts). A2 do QA E2.48 fechado como falso positivo de método; develop verde. Melhoria para a fábrica: fixar o comando de teste por pacote no roteiro de QA.
