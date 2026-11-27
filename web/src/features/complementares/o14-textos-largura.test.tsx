@@ -6,6 +6,7 @@ import { FILTROS_FLUXO, FonteAjustada } from '@/features/painel/testes/fonteFixa
 import { corteDoRotulo } from '@/components/charts/Barras'
 import { renderizarCartao } from '@/test/helpers'
 import { CartaoO14 } from './fluxo'
+import { TEXTO_FORA_DO_RECORTE } from '@/components/ui'
 import { NOTAS_COMPLEMENTARES } from './notas'
 import { LARGURA_ROTULO_O14, LARGURA_ROTULO_O14_ESTREITA, useLarguraRotuloO14 } from './rotulos-o14'
 
@@ -73,7 +74,7 @@ describe('O14: textos iguais aos do back (K-488)', () => {
       `Contamos os itens entregues no período por Origem da demanda (um campo do card com uma lista fixa de ${n} categorias), separados por tipo. Item sem origem informada fica fora do gráfico e é contado ao lado.`,
     )
     expect(nota.comoLer).toBe(
-      'Mostra de onde vem o trabalho. Serve para conversar sobre a demanda com quem a origina, não para cobrar nada da origem.',
+      `Mostra de onde vem o trabalho. Serve para conversar sobre a demanda com quem a origina, não para cobrar nada da origem. ${TEXTO_FORA_DO_RECORTE}`,
     )
     expect(nota.cuidados).toBe(
       'Nunca por pessoa. Demanda entregue ou criada no período sem origem informada fica fora do gráfico e é contada ao lado.',
