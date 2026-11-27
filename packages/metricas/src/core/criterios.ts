@@ -587,6 +587,18 @@ export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (E6.72, K-713, decisão do dono P-BD-2 = 1a, 2026-11-26, T2.6): a conversão do S11 em Registro de Problema e as avaliações deixam de partir de
+ * todos os chamados fechados do período e passam a olhar só o escopo do cartão (P1, P2 e encerrados por contorno), a mesma base do cabeçalho.
+ */
+export const VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO: VersaoCriterio = {
+  id: 'criterio-2026-11-26-s11-conversao-so-no-escopo',
+  data: '2026-11-26',
+  descricao:
+    'S11 passou a contar as avaliações de Problema e a conversão em Registro de Problema só entre os chamados P1, P2 e encerrados por contorno, os mesmos do cabeçalho; antes contava também chamados de outras prioridades (P3 a P5) que tinham sido avaliados, por isso o número de avaliações era maior que o do cabeçalho; sem publicar com menos de 20 avaliações',
+  afeta: ['S11'],
+}
+
+/**
  * Pedido 118 (K-711, E6.42): o S12 real passa a publicar a reincidência (extensão dos 90 dias do Acelerato, como o S8); a exceção de SLA segue sem fonte (nula).
  * O número publicado do S12 muda, por isso a mudança é registrada (T2.6). O texto do S8 não muda aqui.
  */
@@ -670,6 +682,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_TRES_RELOGIOS,
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
+  VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
 ]
 

@@ -8,6 +8,7 @@ import {
   VERSAO_CRITERIO_E6_PRAZO_QUE_SOME_E_VOLTA,
   VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
+  VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_T12_DADO_REAL,
   VERSAO_CRITERIO_T12_RETORNO_ANTES_DO_COMPROMISSO,
   VERSAO_CRITERIO_T13_VINCULO_ANTERIOR_CONTA,
@@ -93,6 +94,15 @@ describe('versões de critério dos lotes L1 e L2 (pedido 110)', () => {
     expect([...v.afeta]).toEqual(['O21'])
     expect(v.data).toBe('2026-11-24')
     expect(v.id).toBe('criterio-2026-11-24-o21-entrega-para-entrega')
+    expect(v.data > MARCO_ZERO).toBe(true)
+    expect(VERSOES_DA_BIBLIOTECA).toContain(v)
+  })
+
+  it('K-713 (P-BD-2 = 1a): registra a mudança de critério de 2026-11-26, afetando só o S11', () => {
+    const v = VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO
+    expect([...v.afeta]).toEqual(['S11'])
+    expect(v.data).toBe('2026-11-26')
+    expect(v.id).toBe('criterio-2026-11-26-s11-conversao-so-no-escopo')
     expect(v.data > MARCO_ZERO).toBe(true)
     expect(VERSOES_DA_BIBLIOTECA).toContain(v)
   })
