@@ -435,6 +435,9 @@
 - E6.360 (node-backend): K-731, lotes C1 e C2 do projeto no Estratégico.
 - E6.361 (tech-lead): review do pacote W1-F2 (K-761, K-781, K-719).
 - E6.362 (qa-engineer): QA do pacote W1-F2.
+- E6.363 (tech-lead): destravar as branches do back em voo que seguram a onda 2.
+- E6.364 (tech-lead): destravar as branches do front em voo que seguram a onda 2.
+- E6.365 (agile-coach): quadro e placar das subidas do front de 12:20 e 12:59 e dos cartões já entregues.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1314,3 +1317,10 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:56: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-123.md 0a3beaaccd7c405b1cf70c13bb1b9110e8c50e67a1d7424e8008acc145ad7774
 - 2026-11-27 12:57: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-112.md f8c53abb728c5e837f0bb152f392b295c347d24bbf72510e4007f2fb131a1728
 - 2026-11-27 12:57: K-610 (MR !305) e K-585 (MR !306) na develop pelo caminho rápido. W1-F2 entregue (K-761 parcial, K-781, K-719); review E6.361 e QA E6.362.
+- 2026-11-27 12:57: K668-B2 mesclado no back (!308, 6127d8a2): grupo 0.9.2 completo na develop; subida do back liberada no assistente. K-731 desenho na develop (MR !307). W1-F3 no portão do front.
+- 2026-11-27 12:59: E6.358 review do W1-F1 aprovado (96338f1e); enviado ao portão do front. W1-F3 mesclado no front (!199). A2: a fix/118-fe-sustentacao tem outra implementação do K-715 em Recolhidos.tsx; quando o FE for ao portão, fica uma só (a do FE, que não grava memória; resolve o A1).
+- 2026-11-27 13:00: Front publicado 12:59 (deploy 9700) com W1-F3. W1-B1 mesclado no back (!309, ab1d5e21).
+- 2026-11-27 13:01: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-124.md dbba6b670dc5763607fb5650d820817f88f5fa5ffa6436d07f9639996b2b054f
+- 2026-11-27 13:01: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-125.md 5abb171d2fd8fee097cf0a62cf510723dcea69a1f7f27d435b216f32a0b26ce7
+- 2026-11-27 13:02: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-18.md 9ee97bbe1b8ddcc13754b1ca9789d445098c22380c16d2bfae35bb6fa96cb237
+- 2026-11-27 13:02: Dono 13:02 (ritmo): disparar em paralelo o que pode começar. A onda 2 espera branches da madrugada nunca integradas; E6.363 (back: PN-4, PN-6, BA, K-728, K-768, K-741 back, K-600 modos, K-663) e E6.364 (front: FE, FD, K-568 notas, K-750, K-600 L5a, P12-5) destravam. E6.365 atualiza o quadro.
