@@ -1,7 +1,10 @@
+import userEvent from '@testing-library/user-event'
 import { screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { FILTROS_FLUXO } from '@/features/painel/testes/fonteFixa'
 import { renderizarCartao } from '@/test/helpers'
+import { NOTAS_COMPLEMENTARES } from './notas'
+import { termo } from '@/content/termos'
 import { CartaoO5, CartaoO6, CartaoO8 } from './fluxo'
 
 vi.setConfig({ testTimeout: 45000 })
@@ -41,5 +44,47 @@ describe('K-605 L4: O5, O6 e O8 para leigos', () => {
     expect(c.querySelector('path[fill^="url("], rect[fill^="url("]')).toBeNull()
     const tabela = within(c).getAllByRole('table')[0] as HTMLElement
     expect(within(tabela).getByRole('columnheader', { name: /Média/ })).toBeInTheDocument()
+  })
+
+  // K-640 (review A1 do L4): o teste acima diz "uma só medida", este o afirma. Tirar a série agregada do gráfico o derruba.
+  it('O5: o gráfico tem uma só série (Mediana por item); a razão agregada só existe na tabela fixa', async () => {
+    const c = await abrir('O5', <CartaoO5 filtros={FILTROS_FLUXO} />)
+    expect(within(c).queryByRole('list', { name: 'Legenda' })).toBeNull()
+    await userEvent.setup().click(within(c).getByRole('button', { name: /Ver como tabela/ }))
+    const doGrafico = within(c)
+      .getAllByRole('table')
+      .filter((t) => !/Razão agregada/.test(t.textContent))
+    expect(doGrafico).toHaveLength(1)
+    expect(
+      within(doGrafico[0] as HTMLElement).getByRole('columnheader', { name: /Mediana por item/ }),
+    ).toBeInTheDocument()
+  })
+
+  // K-640 (UX A6): cabeçalhos da tabela do O8 em palavras, com a sigla só entre parênteses.
+  it('O8: os cabeçalhos da tabela dizem tempo típico e prazo seguro, não Mediana e P85 soltos', async () => {
+    const c = await abrir('O8', <CartaoO8 filtros={FILTROS_FLUXO} />)
+    const tabela = within(c).getAllByRole('table')[0] as HTMLElement
+    expect(
+      within(tabela).getByRole('columnheader', { name: /Mediana \(tempo típico\)/ }),
+    ).toBeInTheDocument()
+    expect(
+      within(tabela).getByRole('columnheader', { name: /Prazo seguro \(P85\)/ }),
+    ).toBeInTheDocument()
+    expect(within(tabela).queryByRole('columnheader', { name: /^P85$/ })).toBeNull()
+  })
+
+  // K-640 (review A4): são seis faixas pela régua do time; card de time sem régua também cai em "Sem tamanho".
+  it('O8: a nota diz as faixas PP a XG pela régua de cada time e o card sem régua', () => {
+    const calc = NOTAS_COMPLEMENTARES.O8.comoSeCalcula
+    expect(calc).toContain('(PP a XG, pela régua de cada time)')
+    expect(calc).toContain('sem tamanho ou sem régua')
+    expect(calc).not.toContain('(P, M, G)')
+  })
+
+  // K-640 (QA A1 do L4): o glossário do O6 sem a conta com siglas no título.
+  it('glossário: a razão do O6 tem título em palavras, não "P85 ÷ P50"', () => {
+    expect(termo('razao-p85-p50').rotulo).toBe(
+      'Razão entre o prazo seguro (P85) e o tempo típico (P50)',
+    )
   })
 })

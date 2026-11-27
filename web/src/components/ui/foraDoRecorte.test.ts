@@ -36,4 +36,9 @@ describe('comForaDoRecorte (K-568)', () => {
     expect(r.S8).toBe(SEM)
     expect({ ...r.O1, comoLer: '' }).toEqual({ ...SEM, comoLer: '' })
   })
+
+  it('K-648: a frase do descartado diz "se e como" ele entra na conta (no O3 e no O12 ele não entra)', () => {
+    expect(TEXTO_NAO_CONFUNDA_COM_DESCARTADO).toContain('se e como ele entra na conta')
+    expect(TEXTO_NAO_CONFUNDA_COM_DESCARTADO).not.toContain('acima como ele entra')
+  })
 })

@@ -115,6 +115,28 @@ describe('QA O9 (E18.41)', () => {
     }
   })
 
+  // K-638 (review A6 do L1): a descrição do histograma usa o rótulo do relógio escolhido, não a chave crua (cliente, equipe, ciclo).
+  it('a descrição do histograma muda com o seletor e traz o rótulo do relógio e o tipo, não a chave crua', async () => {
+    renderizarApp(URL, new FonteFixa({ O9: dtoO9(classe('Melhoria', 20)) }))
+    const el = await cartao('O9')
+    const sel = within(el).getByRole('combobox', { name: 'Ver o histograma de:' })
+    const detalhes = within(el).getByTestId('o9-detalhes')
+    await userEvent.click(
+      within(el).getAllByRole('button', { name: 'Ver como tabela' })[0] as HTMLElement,
+    )
+    for (const [chave, rotulo] of [
+      ['ciclo', 'Do compromisso à entrega (Ciclo)'],
+      ['cliente', 'Do pedido à entrega (Cliente)'],
+      ['equipe', 'Da saída da fila (backlog) à entrega (Equipe)'],
+    ] as const) {
+      await userEvent.selectOptions(sel, chave)
+      expect(
+        within(detalhes).getByText(`Histograma de ${rotulo} (Melhoria) (faixas em dias úteis)`),
+      ).toBeInTheDocument()
+    }
+    expect(within(detalhes).queryByText(/Histograma de (cliente|equipe|ciclo)\b/)).toBeNull()
+  })
+
   it('teclado e leitor de tela: seletor com nome acessível, seta troca, "Ver detalhes" é summary nativo', async () => {
     renderizarApp(URL, new FonteFixa({ O9: dtoO9(classe('Melhoria', 20)) }))
     const el = await cartao('O9')

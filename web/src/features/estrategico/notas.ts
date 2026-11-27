@@ -11,7 +11,7 @@ const NOTAS_ESTRATEGICO_BASE = {
       'Veja a barra dividida: se mais da metade do tempo é "Antes do início", a demora está em decidir e priorizar, não em construir. A variação do tempo típico (P50) compara com a janela anterior: negativa significa projetos mais rápidos. O número reúne todos os tipos de projeto, então não diz nada sobre Iniciativa ou Melhoria em separado.',
     meta: '−25% do tempo típico (P50) ao ano.',
     cuidados:
-      'Poucos projetos por ano tornam a amostra pequena: abaixo de 20 o cartão mostra só os pontos e quantos projetos entraram, sem o tempo típico (P50) nem o prazo seguro (P85). O tempo do TAP anterior à aprovação está fora do escopo.',
+      'Poucos projetos por ano tornam a amostra pequena: abaixo de 20 o cartão mostra só os pontos e quantos projetos entraram, sem o tempo típico (P50) nem o prazo seguro (P85). O tempo do termo de abertura do projeto (TAP) anterior à aprovação está fora do escopo.',
   },
   E2: {
     oQueE:

@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { renderizarApp } from '@/test/helpers'
 import { COMUM, FonteFixa, J, JANELA } from '@/features/painel/testes/fonteFixa'
 
@@ -151,6 +151,21 @@ describe('T2 aderência ao SLE', () => {
         estouros: { total: 0, porEtapa: [] },
       },
     ],
+  })
+
+  it('T2.6 (K-697): com a marca ligada, o cartao do T2 mostra o aviso de troca de criterio com a data', async () => {
+    vi.stubEnv('VITE_MARCAS_CRITERIO', 'ligada')
+    const criterios = {
+      serie: [
+        { id: 'prio-cartao', data: '2026-04-01', descricao: 'Separacao pela prioridade do cartao' },
+      ],
+      janela: [],
+    }
+    renderizarApp('/tatico', new FonteFixa({ T2: { ...t2, criterios } }))
+    const aviso = await within(await cartao('T2')).findByTestId('aviso-criterio')
+    expect(aviso).toHaveTextContent('mudança de critério')
+    expect(aviso).toHaveTextContent('Separacao pela prioridade do cartao')
+    vi.unstubAllEnvs()
   })
 
   it('K-756: com 5 itens o SLE aparece, com o aviso de amostra pequena e quantos entraram', async () => {
