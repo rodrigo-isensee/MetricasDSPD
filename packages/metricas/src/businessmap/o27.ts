@@ -1,5 +1,5 @@
 import { CAUSAS_RAIZ_BUG, type FiltrosFluxo, type ResultadoO27 } from '@metricas-dspd/contratos'
-import { amostraPequena, taxa } from '../core/estatistica'
+import { amostraPequena, publicavel, taxa } from '../core/estatistica'
 import { ehBugCard } from './apoio'
 import { baseAmostral, criterios, dentro, janelaPercentis, periodoDe, selecionar } from './comum'
 import { instanteDoDescarte } from './descartado'
@@ -29,14 +29,14 @@ export function calcularO27(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO27 {
         null
       return dentro(ctx, instante, janela)
     })
-  /** As 12 opções do campo, na ordem do campo, com n e % sobre os bugs com causa; `null` abaixo de 20 (a taxa da biblioteca não publica). */
+  /** As 12 opções do campo, na ordem do campo, com n e % (da `taxa` da biblioteca, T2.5) sobre os bugs com causa; só é chamada com 1 ou mais, onde a taxa sempre traz o percentual. */
   const linhasDe = (comCausa: number, conta: (codigo: string) => number) =>
     CAUSAS_RAIZ_BUG.map((c) => {
       const k = conta(c.codigo)
-      return { causa: c.codigo, rotulo: c.rotulo, n: k, pct: (k / comCausa) * 100 }
+      return { causa: c.codigo, rotulo: c.rotulo, n: k, pct: taxa(k, comCausa).pct as number }
     })
   const causasDe = (comCausa: number, conta: (codigo: string) => number) =>
-    taxa(0, comCausa).status === 'ok' ? linhasDe(comCausa, conta) : null
+    publicavel(comCausa) ? linhasDe(comCausa, conta) : null
   const porTipo = TIPOS_BUG.map((tipo) => {
     const doTipo = fechados.filter((m) => m.card.tipo === tipo)
     const causaDe = (m: (typeof doTipo)[number]): string | null =>
