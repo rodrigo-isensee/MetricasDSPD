@@ -85,7 +85,7 @@ describe('T7: plural da leitura e dos números grandes (D12)', () => {
     renderizarApp('/tatico', new FonteFixa({ T7: t7(1, 1) }))
     const el = await cartao('T7')
     expect(await within(el).findByTestId('leitura-T7')).toHaveTextContent(
-      '1 projeto tem frentes em andamento (1 aberta).',
+      '1 projeto tem frente em andamento (1 aberta).',
     )
     expect(within(el).getByText('frente em andamento')).toBeInTheDocument()
     expect(within(el).getByText('projeto com frentes em andamento')).toBeInTheDocument()
