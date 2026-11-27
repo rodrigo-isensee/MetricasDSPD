@@ -655,6 +655,7 @@ test.describe('SIS-ROB robustez', () => {
     page,
     problemas,
   }) => {
+    test.setTimeout(120_000) // 20+ cliques sem esperar mais 2 esperas de prontos(): o teto padrão de 30 s estoura com a máquina carregada (K-767)
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Navegação principal' }).first()
     await expect(nav.getByRole('link').first()).toBeVisible()
