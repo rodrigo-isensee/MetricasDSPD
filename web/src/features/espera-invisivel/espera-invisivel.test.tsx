@@ -5,6 +5,7 @@ import { CartaoEI, ComposicaoSust } from './components/CartaoEI'
 import { fonteDeTeste, renderizarApp, renderizarCartao } from '@/test/helpers'
 import { limiteEspera } from '@/test/espera'
 import { NOTAS_EI } from './notas'
+import { BlocoNota } from '@/components/ui'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 
 const URL_DO: Record<string, string> = {
@@ -182,6 +183,15 @@ describe('Espera invisível por nível, segmentada', () => {
     expect(within(el).getByTestId('leitura-EI-SUST')).toHaveTextContent(/^P3: o cliente espera /)
     expect(within(el).getByText('Fonte: Acelerato')).toBeInTheDocument()
     expect(within(el).queryByText('Fonte: BusinessMap')).toBeNull()
+  })
+
+  it('K-717: o EI-SUST não diz "fora da nossa gestão" nem "a discussão é de fila"', async () => {
+    const { el } = await pronto('EI-SUST', '/sustentacao?ei_sust=p3')
+    expect(within(el).getByTestId('leitura-EI-SUST')).not.toHaveTextContent(
+      /fora da nossa gestão|discussão é de fila/,
+    )
+    expect(NOTAS_EI.SUST.meta).not.toMatch(/fila/)
+    expect(NOTAS_EI.SUST.comoLer).not.toMatch(/discussão é de fila|fora da nossa gestão/)
   })
 
   it('Sustentação: a composição mostra chamados, sem etapas, fila inicial, finais e etapas não decididas, em tabela rotulada', async () => {
@@ -376,5 +386,17 @@ describe('Composição da EI_SUST', () => {
     )
     expect(within(linha(/Sem tempo por etapa/)).getAllByRole('cell')[0]).toHaveTextContent('3')
     expect(within(linha(/Etapas finais/)).getAllByRole('cell')[1]).toHaveTextContent('12')
+  })
+})
+
+describe('EI-SUST: frase da visão do cliente (118 K-717, E6.405)', () => {
+  it('o Como ler da SUST traz a frase da visão do cliente, sem fora da gestão nem 50%', () => {
+    render(<BlocoNota id="nota-ei-sust" aberta nota={NOTAS_EI.SUST} />)
+    const frase = screen.getByText(
+      /A visão do cliente é a que se comunica para fora; a do time orienta a melhoria interna\./,
+    )
+    expect(frase.tagName).toBe('P')
+    expect(frase.closest('section')).toHaveTextContent(/^Como ler/)
+    expect(frase).not.toHaveTextContent(/fora da nossa gestão|50%/)
   })
 })

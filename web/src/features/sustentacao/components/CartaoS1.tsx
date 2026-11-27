@@ -10,7 +10,7 @@ import type { FiltrosSustentacao, ResultadoS1 } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
 import { fmtInteiro, fmtNumero, fmtPct, plural } from '@/lib/formatar'
-import { fmtPrazo } from '../formatar'
+import { fmtPrazo, fmtPrazoLegivel } from '../formatar'
 import { NOTAS_SUSTENTACAO } from '../notas'
 import { TextoInsuficiente } from './comuns'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
@@ -27,8 +27,14 @@ const MEDIDAS: { chave: Medida; titulo: string; sigla: string }[] = [
 /** Todo número da célula (alvo e estatísticas) sai na unidade e no relógio do alvo da própria célula (K-314). */
 const prazo = (c: Classe, h: number, hd: number) => fmtPrazo(h, c.exibirEm, c.unidade, hd)
 
+/** Valor medido numa unidade legível (K-709); o alvo segue na unidade do PROC. */
+const medido = (c: Classe, h: number, hd: number) => fmtPrazoLegivel(h, c.exibirEm, c.unidade, hd)
+
 const celula = (c: Classe, campo: 'p50' | 'p85' | 'p95' | 'media', hd: number) =>
-  c.estatistica.status === 'ok' ? prazo(c, c.estatistica.valor[campo], hd) : '—'
+  c.estatistica.status === 'ok' ? medido(c, c.estatistica.valor[campo], hd) : '—'
+
+/** Acima disso o eixo em % vira "vezes o alvo": 22.000% não se lê (K-709). */
+const LIMITE_PERCENTUAL = 1000
 
 function Bloco({
   medida,
@@ -42,6 +48,12 @@ function Bloco({
   const ctx = useModoTabela()
   const modo = ctx.modo
   const k = medida.sigla
+  const razoes = linhas.flatMap((l) => {
+    const c = l[medida.chave]
+    return [c.razaoMediana, c.razaoP85].filter((r): r is number => r !== null)
+  })
+  const emVezes = razoes.some((r) => r * 100 >= LIMITE_PERCENTUAL)
+  const escala = emVezes ? 1 : 100
   return (
     <ModoTabelaContext.Provider value={{ ...ctx, codigo: `S1-${k}` }}>
       <section aria-label={`${medida.titulo} (${k})`} data-testid={`s1-${k.toLowerCase()}`}>
@@ -51,8 +63,8 @@ function Bloco({
         <Barras
           orientacao="horizontal"
           descricao={`${medida.titulo}: tempo como proporção do alvo de cada prioridade`}
-          unidade="% do alvo"
-          formatar={(v) => fmtPct(v, 0)}
+          unidade={emVezes ? 'vezes o alvo' : '% do alvo'}
+          formatar={(v) => (emVezes ? `${fmtNumero(v, v < 10 ? 1 : 0)}×` : fmtPct(v, 0))}
           larguraRotulos={170}
           altura={230}
           categorias={linhas.map((l) => {
@@ -60,8 +72,8 @@ function Bloco({
             return {
               rotulo: `${l.prioridade} · alvo ${prazo(c, c.alvoHoras, horasPorDiaUtil)}`,
               valores: {
-                p50: c.razaoMediana === null ? null : c.razaoMediana * 100,
-                p85: c.razaoP85 === null ? null : c.razaoP85 * 100,
+                p50: c.razaoMediana === null ? null : c.razaoMediana * escala,
+                p85: c.razaoP85 === null ? null : c.razaoP85 * escala,
               },
             }
           })}
@@ -69,7 +81,7 @@ function Bloco({
             { chave: 'p50', rotulo: 'Tempo típico' },
             { chave: 'p85', rotulo: 'P85' },
           ]}
-          referencias={[{ valor: 100, rotulo: 'Alvo (100%)' }]}
+          referencias={[{ valor: escala, rotulo: emVezes ? 'Alvo (1×)' : 'Alvo (100%)' }]}
         />
         {modo === 'grafico' && (
           <ul className="mt-1 text-sm">
@@ -157,7 +169,7 @@ export function CartaoS1({ filtros }: { filtros: FiltrosSustentacao }) {
   const leitura =
     d &&
     (primeira && e?.status === 'ok'
-      ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${prazo(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${prazo(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
+      ? `${primeira.prioridade}: 50 de cada 100 chamados restauram em até ${medido(primeira.restauracao, e.valor.p50, d.horasPorDiaUtil)} (alvo: ${prazo(primeira.restauracao, primeira.restauracao.alvoHoras, d.horasPorDiaUtil)}); 85 de cada 100, em até ${medido(primeira.restauracao, e.valor.p85, d.horasPorDiaUtil)}.`
       : 'Nenhuma prioridade tem 20 chamados para publicar mediana e P85.')
   const todasInsuf = d?.prioridades.every(
     (l) => l.restauracao.estatistica.status === 'insuficiente',

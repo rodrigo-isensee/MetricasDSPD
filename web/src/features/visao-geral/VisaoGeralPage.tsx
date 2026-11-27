@@ -347,9 +347,10 @@ export default function VisaoGeralPage() {
           className="rounded-md border border-borda bg-superficie p-3 text-sm"
           data-testid="recorte-visao-geral"
         >
-          Consolidado de todas as equipes · últimas 12 semanas. Recorte fixo, igual ao dos painéis:
-          Operacional e Tático em {intervalo(d.recortes.fluxo)}; Estratégico em{' '}
-          {intervalo(d.recortes.estrategico)}; Sustentação em {intervalo(d.recortes.sustentacao)}.
+          Consolidado de todas as equipes. Recorte fixo, igual ao dos painéis, com a janela de cada
+          nível. Operacional e Tático (últimas 12 semanas): {intervalo(d.recortes.fluxo)}.
+          Estratégico (últimos 12 meses): {intervalo(d.recortes.estrategico)}. Sustentação, com
+          janela própria (não são as 12 semanas do fluxo): {intervalo(d.recortes.sustentacao)}.
         </p>
       )}
       {aguardando && (

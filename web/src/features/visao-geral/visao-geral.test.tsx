@@ -116,7 +116,13 @@ describe('tela Visão geral', () => {
     ).toBeInTheDocument()
     expect(screen.queryByTestId('filtro-equipe')).toBeNull()
     const recorte = screen.getByTestId('recorte-visao-geral')
-    expect(recorte).toHaveTextContent('Consolidado de todas as equipes · últimas 12 semanas')
+    expect(recorte).toHaveTextContent('Consolidado de todas as equipes')
+    // K-710: a Sustentação diz a janela que mostra, sem herdar o "12 semanas" do fluxo.
+    expect(recorte).toHaveTextContent(/Operacional e Tático \(últimas 12 semanas\): \d{2}\//)
+    // A janela do Estratégico é de 12 meses (f12m do back): não pode ficar sob "12 semanas".
+    expect(recorte).toHaveTextContent(/Estratégico \(últimos 12 meses\): \d{2}\//)
+    expect(recorte).not.toHaveTextContent(/Fluxo \(últimas 12 semanas\)/)
+    expect(recorte).toHaveTextContent(/Sustentação, com janela própria \(não são as 12 semanas/)
     expect(recorte.textContent).toMatch(/\d{2}\/\d{2}\/\d{4} a \d{2}\/\d{2}\/\d{4}/)
     expect(screen.getByText(/o sistema não compara equipes/)).toBeInTheDocument()
     expect(screen.queryByText(/ranking/i)).toBeNull()

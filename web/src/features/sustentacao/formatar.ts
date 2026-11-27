@@ -36,4 +36,31 @@ export function fmtPrazo(
   return `${fmtNumero(v, 2)} ${nome} ${rotulo}`
 }
 
+/**
+ * Estatística do S1 (típico, P85, P95, média) numa unidade legível (K-709): o alvo continua na unidade do PROC,
+ * mas o valor medido sobe de minutos para horas a partir de 60 min e de horas para dias a partir de 2 dias
+ * (dia corrido = 24 h; dia útil = `horasPorDiaUtil`). Só troca a unidade de exibição; o número vem pronto do servidor.
+ */
+export function fmtPrazoLegivel(
+  h: number,
+  exibirEm: UnidadeExibicao | null,
+  relogio: Relogio,
+  horasPorDiaUtil: number,
+): string {
+  const util = relogio === 'util'
+  const horasDoDia = util ? horasPorDiaUtil : 24
+  // Sem unidade de exibição (vigência anterior ao K-314) a unidade nunca é deduzida do valor.
+  if (exibirEm === null) return fmtPrazo(h, exibirEm, relogio, horasPorDiaUtil)
+  if (exibirEm === 'min' && h < 1) return fmtPrazo(h, exibirEm, relogio, horasPorDiaUtil)
+  if (h >= 2 * horasDoDia) {
+    const d = Math.round((h / horasDoDia) * 100) / 100
+    return `${fmtNumero(d, 2)} dias ${util ? 'úteis' : 'corridos'}`
+  }
+  if (exibirEm === 'min') {
+    const v = Math.round(h * 100) / 100
+    return `${fmtNumero(v, 2)} h ${util ? (v <= 1 ? 'útil' : 'úteis') : v <= 1 ? 'corrida' : 'corridas'}`
+  }
+  return fmtPrazo(h, exibirEm, relogio, horasPorDiaUtil)
+}
+
 export const minusculo = (p: string) => p.toLowerCase()

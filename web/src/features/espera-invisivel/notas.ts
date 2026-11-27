@@ -36,7 +36,7 @@ export const NOTAS_EI: Record<'FL1' | 'FL2' | 'FL3' | 'SUST', TextoNota> = {
   SUST: {
     ...BASE,
     comoLer:
-      'Os dois números são verdadeiros: um é a experiência de quem pediu, o outro é o que o time controla. O que vale é a distância entre eles. A visão do cliente é a que se comunica para fora; a do time orienta a melhoria interna.',
+      'Os dois números são verdadeiros: um é a experiência de quem pediu, o outro é o tempo que o chamado ficou com o time. O que vale é a distância entre eles. A visão do cliente é a que se comunica para fora; a do time orienta a melhoria interna. A parte parada inclui a espera do solicitante e de fornecedores, que não é fila do time. A fila inicial (antes de alguém assumir o chamado) aparece à parte na composição do cartão, na tabela abaixo.',
     meta: 'Reduzir.',
     oQueE:
       'Quanto do tempo do chamado fechado ficou parado em espera, sem trabalho em andamento (fila inicial, solicitante, fornecedor, janela de mudança, validação e pendência).',

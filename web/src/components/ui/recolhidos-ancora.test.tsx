@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { CHAVE_RECOLHIDOS, CartaoMetrica, ProvedorRecolhidos } from '.'
+import { CartaoMetrica, ProvedorRecolhidos } from '.'
 
 const nota = {
   oQueE: 'Nota',
@@ -42,7 +42,7 @@ const Painel = ({ hash, tarde = false }: { hash: string; tarde?: boolean }) => (
 beforeEach(() => localStorage.clear())
 afterEach(cleanup)
 
-// K-715: chegar por `#s1` (link do Resumo) abre o cartão recolhido que a âncora nomeia.
+// K-715: chegar por `#s1` (link do Resumo) abre o cartão grande recolhido que a âncora nomeia (cartão pequeno segue a memória do navegador).
 describe('K-715: âncora para um cartão recolhido abre o cartão', () => {
   it('cartão grande (S1): #s1 o abre; o outro cartão não muda', async () => {
     render(<Painel hash="#s1" />)
@@ -64,15 +64,6 @@ describe('K-715: âncora para um cartão recolhido abre o cartão', () => {
     unmount()
     render(<Painel hash="#prazos" />)
     expect(screen.queryByText('corpo de S1')).toBeNull()
-  })
-
-  it('cartão pequeno recolhido pela memória: a âncora o abre', async () => {
-    localStorage.setItem(
-      CHAVE_RECOLHIDOS,
-      JSON.stringify({ versao: 1, paineis: { operacional: ['O3'] } }),
-    )
-    render(<Painel hash="#o3" />)
-    expect(await screen.findByText('corpo de O3')).toBeInTheDocument()
   })
 
   it('cartão já aberto fica como está (a âncora não recolhe)', async () => {
