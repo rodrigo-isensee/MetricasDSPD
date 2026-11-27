@@ -521,6 +521,9 @@
 - E6.446 (react-frontend): volta única do W2-F7 parte 1 (A1 do review: filtro de tipo no contrato 0.10.0, pela parte do K-630; textos da UX).
 - E6.447 (node-backend): limpa o marcador de conflito commitado em docs/api/metricas.md do K-663 e refaz a cadeia do grupo 0.11.0.
 - E6.448 (react-frontend): K-697 resto no W2-F8 (T2 com a marca de troca de critério no gráfico, regra T2.6, e o teste vermelho de notas-leigos verde).
+- E6.449 (tech-lead): code review do W2-F8 (K-648, K-787, K-602, K-640, K-638 e K-697 resto).
+- E6.450 (qa-engineer): QA do W2-F8.
+- E6.451 (ux-designer): revisão de UX dos textos do W2-F8.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1558,3 +1561,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:49: E6.445 UX do W2-F5 revalidada e aprovada; aceita o formato sem zeros sobrando (até 2 casas); seção 5 nova em docs/ux/revisoes/118-w2f5.md do repo principal, a levar ao commit da branch no fechamento. Aguarda review E6.443 e QA E6.444.
 - 2026-11-27 14:49: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-87.md aba48c5e6fa8ef2618383b354220ce543c4965487ac596f52ae320736b0a4167
 - 2026-11-27 14:49: E6.432 W2-F8 entregue (2c7dc18f, outro repositório; K-648, K-787, K-602 parcial, K-640 parcial, K-638 parcial; itens que pedem regra ou decisão ficaram de fora e viram cartão). Achado: teste vermelho na develop do front (notas-leigos, T2, K-697). E6.448 na mesma branch: marca de troca de critério no gráfico do T2 (regra T2.6) e o teste verde; depois os portões do W2-F8. Front publicado 14:49 com o K-769.
+- 2026-11-27 14:52: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-151.md 23afc7d6f9a5d07c998519e586252ceff859d6e6a77d4e08d00ec642183339b0
+- 2026-11-27 14:52: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-132.md 9ceb7ba99ad2783fed35c17307015999a93e60c4bd96219c99b95aab8cbe8149
+- 2026-11-27 14:52: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-21.md 9a1113909b9da001303e5dcc678f8c419cfea05a01d3c9f7bf44e01a635d2687
+- 2026-11-27 14:52: E6.448 K-697 resto entregue (f7366aff, outro repositório): o T2 já mostrava o aviso de critério; o texto perdeu os 60 dias e a frase da marca para ficar coerente com o teste da K-697 (notas-leigos verde). O review E6.449 julga contra o briefing (60 dias são a espera antes do primeiro SLE). Portões E6.449 a E6.451 do W2-F8.
