@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { JANELA_PERCENTIS_PADRAO } from '@metricas-dspd/contratos'
 import { fmtInteiro, textoJanela } from '@/lib/formatar'
+import { unidadeDaAmostra } from './BadgeBase'
 import { Botao } from './Botao'
 import { filtrosUnicos, useContextoPainel } from './ContextoPainel'
 import { Icone } from './Icone'
@@ -10,6 +11,8 @@ interface Props {
   n: number
   /** Código da métrica, para o data-testid `amostra-insuficiente-{codigo}`. */
   codigo?: string
+  /** Unidade da base do cartão (`base.unidade`); sem ela, "item(ns)" como antes. */
+  unidade?: string
   /** O que deixou de ser publicado ("Percentis", "Histograma", "Taxa"). */
   oQue?: string
   /**
@@ -40,6 +43,7 @@ const EXPLICACAO: Record<NonNullable<Props['entidade']>, string> = {
 export function AmostraInsuficiente({
   n,
   codigo,
+  unidade,
   oQue,
   variante = 'padrao',
   entidade = 'projetos',
@@ -48,7 +52,8 @@ export function AmostraInsuficiente({
   className,
 }: Props) {
   const { filtrosAtivos, removerFiltro } = useContextoPainel()
-  const texto = `${fmtInteiro(n)} ${n === 1 ? 'item' : 'itens'}`
+  const texto = `${fmtInteiro(n)} ${unidade ? unidadeDaAmostra(n, unidade) : n === 1 ? 'item' : 'itens'}`
+  const plural = unidade || 'itens'
   const lenta = variante === 'lenta'
   const sugestoes = filtrosUnicos(filtrosAtivos)
   return (
@@ -82,14 +87,14 @@ export function AmostraInsuficiente({
       ) : (
         <p className="mt-1">
           Aqui há {texto}. {maiuscula(oQue ?? 'esta estatística')}: ainda sem valor calculado; com
-          tão poucos itens, mudaria muito de uma semana para outra. Use com cuidado.
+          tão poucos {plural}, mudaria muito de uma semana para outra. Use com cuidado.
         </p>
       )}
       {(!lenta || sugestoes.length > 0 || acoes) && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {sugestoes.length > 0 ? (
             <>
-              {!lenta && <span>Para ter mais itens, tente:</span>}
+              {!lenta && <span>Para ter mais {plural}, tente:</span>}
               {sugestoes.map((f) => (
                 <Botao key={f.chave} onClick={() => removerFiltro(f.chave)} className="text-xs">
                   Remover filtro {f.rotulo}
@@ -97,7 +102,7 @@ export function AmostraInsuficiente({
               ))}
             </>
           ) : (
-            !lenta && <span>Esta classe tem poucos itens mesmo sem filtros.</span>
+            !lenta && <span>Esta classe tem poucos {plural} mesmo sem filtros.</span>
           )}
           {acoes}
         </div>

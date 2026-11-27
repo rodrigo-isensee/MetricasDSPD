@@ -47,9 +47,10 @@ describe('BadgeBase e AmostraInsuficiente', () => {
   })
 
   it('selo de amostra pequena: singular com 1 item, plural com 12', () => {
-    const { rerender } = render(<BadgeBase base={{ ...base, n: 1 }} variante="insuficiente" />)
+    const itens = { ...base, unidade: 'itens' }
+    const { rerender } = render(<BadgeBase base={{ ...itens, n: 1 }} variante="insuficiente" />)
     expect(screen.getByText('Amostra pequena: 1 item')).toBeInTheDocument()
-    rerender(<BadgeBase base={{ ...base, n: 12 }} variante="insuficiente" />)
+    rerender(<BadgeBase base={{ ...itens, n: 12 }} variante="insuficiente" />)
     expect(screen.getByText('Amostra pequena: 12 itens')).toBeInTheDocument()
   })
 
