@@ -21,11 +21,6 @@ const valorDe = (c: Classe) => {
   return { k: t.k, n: t.n, pct: t.pct }
 }
 
-const avisoPequena = (c: Classe) =>
-  c.dentroDoSle?.status === 'insuficiente'
-    ? ` (amostra pequena: ${fmtInteiro(c.dentroDoSle.n)} ${c.dentroDoSle.n === 1 ? 'item' : 'itens'})`
-    : ''
-
 // K-771 (decisão 11a): abaixo de 20 itens o prazo e o semáforo chegam nos campos de amostra pequena.
 const sleDe = (c: Classe) => c.sle ?? c.sleAmostraPequena?.valor ?? null
 const statusDe = (c: Classe) =>
@@ -46,9 +41,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
   })
   const comSle = classes.filter((c) => c.sle)
   const leitura = publicadas.length
-    ? publicadas
-        .map(({ c, t }) => `${c.classe}: ${fmtPct(t.pct, 1)} dentro do SLE${avisoPequena(c)}.`)
-        .join(' ')
+    ? publicadas.map(({ c, t }) => `${c.classe}: ${fmtPct(t.pct, 1)} dentro do SLE.`).join(' ')
     : d
       ? maioriaSemPrioridade(d.semPrioridade)
         ? 'A maior parte dos cartões deste recorte está sem prioridade; nenhuma prioridade tem amostra suficiente para publicar a aderência ao SLE.'
@@ -71,7 +64,7 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
               unidade="%"
               formatar={(v) => fmtPct(v, 1)}
               categorias={publicadas.map(({ c, t }) => ({
-                rotulo: `${c.classe}${avisoPequena(c)}`,
+                rotulo: c.classe,
                 valores: { pct: t.pct },
               }))}
               series={[{ chave: 'pct', rotulo: 'Dentro do SLE', cor: 1 }]}
@@ -103,7 +96,10 @@ export function CartaoT2({ filtros }: { filtros: FiltrosFluxo }) {
                       </span>
                       <StatusMeta status={statusDe(c)} />
                       {c.dentroDoSle?.status === 'insuficiente' && (
-                        <SeloAmostraPequena n={c.dentroDoSle.n} />
+                        <SeloAmostraPequena
+                          n={c.dentroDoSle.n}
+                          efeito="A porcentagem pode mudar muito com poucas entregas."
+                        />
                       )}
                     </>
                   ) : (

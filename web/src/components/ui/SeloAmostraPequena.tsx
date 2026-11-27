@@ -17,6 +17,8 @@ interface Props {
   n: number
   /** O que se conta: o padrão é "item"; sprints, frentes, avaliações e chamados dizem a sua. */
   unidade?: UnidadeSelo
+  /** Frase final do selo; o padrão é "Use com cuidado." O T2 diz o efeito na porcentagem. */
+  efeito?: string
   className?: string
 }
 
@@ -25,7 +27,12 @@ interface Props {
  * Não diz "mínimo de 20 itens". Quem decide se a amostra é pequena é o servidor; este componente só mostra o
  * aviso quando o chamador o renderiza.
  */
-export function SeloAmostraPequena({ n, unidade = 'item', className }: Props) {
+export function SeloAmostraPequena({
+  n,
+  unidade = 'item',
+  efeito = 'Use com cuidado.',
+  className,
+}: Props) {
   const [singular, plural] = UNIDADES[unidade]
   return (
     <p
@@ -37,7 +44,7 @@ export function SeloAmostraPequena({ n, unidade = 'item', className }: Props) {
     >
       <Icone nome="alerta" className="size-3.5" />
       <span>
-        Amostra pequena: {fmtInteiro(n)} {n === 1 ? singular : plural}. Use com cuidado.
+        Amostra pequena: {fmtInteiro(n)} {n === 1 ? singular : plural}. {efeito}
       </span>
     </p>
   )
