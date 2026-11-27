@@ -139,6 +139,20 @@ describe('EI_SUST em três partes (K-705 L2)', () => {
     expect(r.composicao?.time?.chamados).toBe(22)
   })
 
+  it('tempo do time entre 0 e 1 h útil conta como tempo do time (mata o limite <= 1 em semTempoDoTime)', () => {
+    const meia = chamado(902, [
+      ['Novo', 1],
+      ['Em Andamento', 1],
+      ['Concluído', 1],
+    ])
+    const andamento = meia.e.find((x) => x.etapa === 'Em Andamento')!
+    andamento.saida = andamento.entrada + 30 * 60 * 1000
+    const r = calcularEIAcelerato(ctxDe([...vinteDois(ETAPAS_DISTINTAS), meia]), F)
+    expect(r.composicao?.chamados).toBe(23)
+    expect(r.composicao?.semTempoDoTime).toBe(0)
+    expect(r.composicao?.time?.chamados).toBe(23)
+  })
+
   it('EI_FL1, EI_FL2 e EI_FL3 seguem sem os campos novos (BusinessMap nunca recebe as partes da SUST)', () => {
     const b = gerarBaseMock({})
     const ctx = {

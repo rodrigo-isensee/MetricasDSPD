@@ -57,8 +57,8 @@ describe('K-571 (decisão 29a): cada marca com a sua data', () => {
       expect(datas).toEqual([['073:E10-linha-de-base-d1a', '2026-11-12'], ['113:acelerato-so-incidente', '2026-11-24'], ['113:q4-fora-recorte-incidente-v2', '2026-11-24']]);
     }
   });
-  it('as datas moram na entrada; só estas três declaram data própria', () => {
-    expect(CRITERIOS_ACELERATO.filter((c) => c.vigenteDesde !== undefined).map((c) => [c.referencia, c.vigenteDesde])).toEqual([['073:E10-linha-de-base-d1a', '2026-11-12'], ['113:acelerato-so-incidente', '2026-11-24'], ['113:q4-fora-recorte-incidente-v2', '2026-11-24']]);
+  it('as datas moram na entrada; só estas quatro declaram data própria', () => {
+    expect(CRITERIOS_ACELERATO.filter((c) => c.vigenteDesde !== undefined).map((c) => [c.referencia, c.vigenteDesde])).toEqual([['073:E10-linha-de-base-d1a', '2026-11-12'], ['113:acelerato-so-incidente', '2026-11-24'], ['113:q4-fora-recorte-incidente-v2', '2026-11-24'], ['118:EI_SUST-tres-partes', '2026-11-27']]);
   });
   it('marca sem data própria usa a data do comando', async () => {
     const { datas } = await rodar('2026-11-30', CRITERIOS_ACELERATO.map((c) => c.referencia).filter((r) => r !== '105:S1-escala-p'));
