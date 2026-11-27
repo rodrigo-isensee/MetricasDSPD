@@ -614,6 +614,8 @@
 - E6.539 (react-frontend): K-750 com o O7 nos meses mostrados (pacotes 0.12.0, decisão do dono 1a e A3 = a), mais K-675 e K-798.
 - E6.540 (qa-engineer): revalida o QA do W3-1 depois da volta E6.535.
 - E6.541 (react-frontend): volta da tendência pela 11a (A1 do review: o cartão S2 do Resumo com o aviso de amostra pequena; A2 e A3 do review e do QA).
+- E6.542 (node-backend): W3-9, K-617 (regex do centro de custo e a frase de governança) e K-556 (guarda dos testes de processo filho).
+- E6.543 (react-frontend): W3-10, K-783 (legendas das tabelas do L4a2 e L4b) e K-629 (rampa de cor do O8).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1841,3 +1843,7 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:51: E6.535 volta do W3-1 (5877f8339; INV-9 e qa011 da API sem informativo, painel-real-f6 com o estrategico, teste do E5 abaixo de 20); QA E6.540.
 - 2026-11-27 16:52: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-99.md e8ae80e1c4e052cfd27a4be5bab21158f02bd471650da910900ba7f4a7addb1c
 - 2026-11-27 16:52: E6.537 QA da tendência pela 11a aprovado (7d3a3b61, outro repositório); volta única E6.541 com o A1 do review (cartão S2 com o aviso) e os recomendados de texto vazio e caso misto.
+- 2026-11-27 16:52: Front publicado com o K-714 (ver publicar-front-ASSISTENTE-165214).
+- 2026-11-27 16:53: brief selado docs/briefs/118-varredura-de-sentido-node-backend-110.md 46ee6244bf27e05e9b60b83d6e1c946094ead008f6630e037ecbc168cf4fa420
+- 2026-11-27 16:53: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-100.md c2a7f5970e56ad93a63f1a29d63193667ef43aac6d637d2e73812937363535bb
+- 2026-11-27 16:53: 16:51 front publicado com o K-714 (deploy 9750). Docs do K-627 na develop (!330 7997c52cb). E6.542 W3-9 (K-617, K-556) e E6.543 W3-10 (K-783, K-629) disparados.
