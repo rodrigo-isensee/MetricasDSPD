@@ -44,6 +44,10 @@ export const AVISO_PESSOA_RETIRADA = 'O filtro Pessoa foi retirado; use Equipe.'
 export const NOTA_OUTRA_AREA_FORA_CAPACIDADE =
   'Outra área soma várias pessoas e por isso não entra na capacidade por pessoa.'
 
+/** K-774: a soma dos meses fica abaixo dos totais do topo; a capacidade mensal só conta as pessoas do time. */
+export const NOTA_MESES_SO_TIME =
+  'Os meses contam só as horas das pessoas do time. As horas e os apontamentos de outra área e sem pessoa identificada ficam apenas nos totais do topo, por isso a soma dos meses pode ser menor que eles.'
+
 export const PESSOA_NAO_IDENTIFICADA = 'Pessoa não identificada'
 export const DICA_NAO_IDENTIFICADA =
   'Não foi possível ligar este apontamento a uma pessoa. Ele não é somado a outra.'
@@ -194,7 +198,8 @@ export const CARTOES = {
   capacidadeMensal: {
     pergunta: 'O tempo apontado acompanha a capacidade de cada mês?',
     comoLer:
-      'Capacidade é a soma, por pessoa, dos dias úteis do mês que caem dentro do intervalo dela (do primeiro ao último apontamento do recorte, sem fins de semana e feriados) vezes as horas por dia do calendário. Quem entrou ou saiu no mês, ou foi filtrado por tipo, tem capacidade menor que a do mês inteiro. Utilização é o apontado dividido pela capacidade e pode passar de 100%. A base cobre só parte da jornada, então leia como comparação entre meses, não como ocupação total.',
+      'Capacidade é a soma, por pessoa, dos dias úteis do mês que caem dentro do intervalo dela (do primeiro ao último apontamento do recorte, sem fins de semana e feriados) vezes as horas por dia do calendário. Quem entrou ou saiu no mês, ou foi filtrado por tipo, tem capacidade menor que a do mês inteiro. Utilização é o apontado dividido pela capacidade e pode passar de 100%. A base cobre só parte da jornada, então leia como comparação entre meses, não como ocupação total. ' +
+      NOTA_MESES_SO_TIME,
     criterio: 'Calendário com feriados.',
   },
   capacidadePessoa: {
