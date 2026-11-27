@@ -360,6 +360,9 @@
 - E6.285 (tech-lead): revalidação do review do K-561 (A4).
 - E6.286 (qa-engineer): revalidação do QA do K-561 (A4).
 - E6.287 (tech-lead): revalidação do review do D1 (K-634).
+- E6.288 (tech-lead): review do pacote Q1 (K-673 e K-792).
+- E6.289 (qa-engineer): QA do pacote Q1 (K-673 e K-792).
+- E6.290 (node-backend): Apontamento devolve 500 na homolog (pedido do dono, urgente).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1067,3 +1070,9 @@ ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: me
 - 2026-11-27 09:28: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-94.md 3bdb9708057075cf77932dfcd6b3829ce4416970604d102880ee32f2081cb025
 - 2026-11-27 09:28: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-96.md 20b82d6a2b1a2e7a34bd08594c7c46c2a3112c568e5449cd0c059dc960d54f10
 - 2026-11-27 09:34: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-95.md d242896095205e11b1c9a1f49f7b0b4b52a97cc3e30813c4144aa6d5dd40c432
+- 2026-11-27 09:37: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-96.md cb085d76d4169cc87fb80f6154cce1784f240844c1f2c44ab05fd349d9bfd945
+- 2026-11-27 09:37: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-97.md 97783c0f953032ace1af1e38d303dde83eae71bfaae7583a41fdd670c4613252
+- 2026-11-27 09:40: E6.285 revalidação do review do K-561 aprovada (0a63f2d4, head 5e622188); aguarda o QA E6.286. E6.278 Q1 entregue (K-673 teste; K-792 não reproduzido, só guarda); review E6.288 e QA E6.289 selados, à espera de memória (R-TETO 1,9 GB). Arquiteto do K-623b (E18.473) também à espera. Lote do front 09:36 vermelho só por tempo esgotado (carga 48); pedido ao assistente rodar de novo ou passar pelo portão rápido.
+- 2026-11-27 09:58: brief selado docs/briefs/118-varredura-de-sentido-node-backend-60.md 59645691a34ea2b6ae17b467312c6b347781499bf1a7c6f86f21ff0d07cb649f
+- 2026-11-27 10:00: 09:55: WSL reiniciado pelo dono (carga 48); /tmp limpo; caíram K-567 L3b, K-577 L1, K-789 e K-791, relançados com teste leve (E18.474 a E18.476, E1.571). Pedido do dono 09:40: a aba de apontamento está com erro (500 na homolog 48f78ac0); E6.290 (node-backend). E6.286 e E6.285 K-561 aprovado; E6.287 D1 aprovado; aprovações ao assistente (k561-d1). Front no portão rápido desde 09:37; K741F mesclado (!168).
+- 2026-11-27 10:01: PACOTES-090 mesclado na develop do back pelo portão rápido (!278, c63a7b1f, pipeline 194056 verde): pacotes 0.9.0 na develop; libera K-695 (merge da develop e openapi), PN-4, K-663, K-768, PN-6 e o grupo 0.9.1.

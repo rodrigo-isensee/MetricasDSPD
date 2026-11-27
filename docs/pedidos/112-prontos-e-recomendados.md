@@ -556,6 +556,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.568 (tech-lead): revisão rápida do teste novo do K-234 L3 (cobertura).
 - E1.569 (tech-lead): K-577 L1 aprovado e nunca integrado; integrar na develop.
 - E1.570 (node-backend): volta do K-577 L1 (lint das ferramentas, teste do Acelerato que importa o BusinessMap e mutante sobrevivente).
+- E1.571 (node-backend): retoma a volta do K-577 L1.
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
 - E2.73 (tech-lead): review do K-583.
@@ -2311,3 +2312,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 08:11: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-196.md 352a80d5ea5752332849345c348d7d8aa6d32cac9395030157507e4d497da72e
 - 2026-11-27 08:43: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-85.md fb031661aca60945dd39279421a8a824f9af3d7ef3121d8553fd3bf4ad4fcf1f
 - 2026-11-27 08:44: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-85.md 0f2c971fdb4332be9560f2c2c770545dadc05274726c61de7c4deea8f1602eea
+- 2026-11-27 09:59: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-86.md 6608b35f9f990b5c61395b9cdc006fe4fda2081411093c7c4394736b0db4af8f

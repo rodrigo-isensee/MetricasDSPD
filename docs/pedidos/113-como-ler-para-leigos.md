@@ -756,6 +756,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.471 (node-backend): tipos com o nome real juntam a develop (K-791).
 - E18.472 (react-frontend): K-620, Ver os cards no front.
 - E18.473 (software-architect): K-623b, desenho final com as decisões do dono.
+- E18.474 (node-backend): retoma o merge do K-567 L3b.
+- E18.475 (node-backend): retoma o merge da regularidade B2 (K-789).
+- E18.476 (node-backend): retoma o merge dos tipos com o nome real (K-791).
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -2651,3 +2654,6 @@ DECISÃO DO DONO (2026-11-27 09:32): K-623b 2.3, 27/11 09:29, pelo assistente: A
 - 2026-11-27 08:48: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-193.md 5cbec363f5cd8dd5a5adce70b5b5f5c45d80d1c937691b6d382b5df2359a9e30
 - 2026-11-27 09:32: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-124.md 388fda50b28ae9a857801e4fc51d307882c013ebaa0a9746d259153909e3f1dd
 - 2026-11-27 09:34: brief selado docs/briefs/113-como-ler-para-leigos-software-architect-37.md 62c1e0e150b0c7746dab0d1613a94524ff2f1d61741dc24eaf553f539e526f86
+- 2026-11-27 09:59: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-194.md 0b5f36ace6fd7965358d6383a49ad954e2fa50d09f62bc132ebd3c8cbbc1a8a3
+- 2026-11-27 09:59: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-195.md 2662ac0570347817e2a2d51a6dc22e95e6ab79cd89f79466e49bfd5b698d5950
+- 2026-11-27 09:59: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-196.md a67e9a06c93d0f5b56100253bf4cca66c48c8ae064bb6705485936edd45798b7
