@@ -641,6 +641,8 @@
 - E6.581 (qa-engineer): QA do K-600 A1.
 - E6.582 (tech-lead): commit e fila das três citações de decisão no briefing (regra de amostra pequena).
 - E6.583 (react-frontend): volta do W3-10 com os bloqueantes do review e do QA.
+- E6.584 (agile-coach): lista de duplicados e obsoletos da Entrada para o dono conferir (sem arquivar) e cartões novos dos achados recomendados de hoje.
+- E6.585 (node-backend): volta do W3-8 com os bloqueantes do review e da segurança.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -707,6 +709,8 @@ DECISÃO DO DONO (2026-11-27 16:13): resposta do dono à pergunta das 16:12, pel
 DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pelo assistente às 16:21 → "DECISAO DO DONO K-627 nomes = b (NAO a recomendacao): o nome real aparece na homologacao E na producao, ja, mesmo sem login. Registre como decisao do dono e siga com o parecer de seguranca (a seguranca pode registrar o risco, mas a decisao esta tomada)." · atributos: confere=rapido; forge=0.47.20
 DECISÃO DO DONO (2026-11-27 17:04): ordem do dono às 17:03 pelo assistente, para zerar o backlog até as 03h; substitui o limite anterior de agentes; testes pesados seguem até 4 com carga abaixo de 8; leitura, docs e revisão podem passar; carga acima de 10 avisa o dono → "peca para aumentar para pelo menos 12 agentes trabalhando" · atributos: confere=rapido; forge=0.47.20
 DECISÃO DO DONO (2026-11-27 17:07): "CORRECAO DE RECURSOS (dono): WSL com 16 processadores e 18 GB, sem swap. Ate 6 testes pesados com load abaixo de 12 e MemAvailable >= 4 GB; leitura, docs e review nao contam; 12 ou mais agentes; abaixo de 2 GB livres segura testes pesados; tech-lead registra o novo teto no CLAUDE.md e nos ADRs" · atributos: confere=rapido; forge=0.47.20
+DECISÃO DO DONO (2026-11-27 17:26): "K-804 = a: o prazo de atendimento por prioridade publicado em 17/11 VALE, marcado como provisorio, e recalcula em janeiro de 2027. Arquivar duplicados e obsoletos da Entrada: SIM, o agile-coach arquiva com a lista justificada; mande a lista ao dono antes de arquivar" · atributos: confere=rapido; forge=0.47.20
+DECISÃO DO DONO (2026-11-27 17:27): "So confirma a lista antes pra garantir que nao teve erro (nao arquivar nada da Entrada ate o dono confirmar a lista; mandar arquivo com cartao, titulo, motivo e cartao que substitui; o que ele tirar fica na Entrada)" · atributos: confere=rapido; forge=0.47.20
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -1931,3 +1935,6 @@ DECISÃO DO DONO (2026-11-27 17:07): "CORRECAO DE RECURSOS (dono): WSL com 16 pr
 - 2026-11-27 17:24: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-188.md e337623abe850267184fa5a804636219e0fc1b9f2abcc3180b5ad36a7ee9600c
 - 2026-11-27 17:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-109.md a72182e21d4bba3dbcf81437972e61388bb970ddbe3d60b901778e07b6cfbaf7
 - 2026-11-27 17:25: 17:30 K-750 aprovado (QA c05502c4) e na fila do front. W3-8 review reprovado (28b4174e9, A1: a frase nova do O26 diz passagens entre etapas, mas o dado é a troca de responsável); a volta espera o parecer de segurança. W3-10 review reprovado (4d7219bd2): volta única E6.583 com review A1/A2 e QA A1. K-600 A1 entregue (1a9df4650), portões E6.580/E6.581. E6.582 commit das citações.
+- 2026-11-27 17:27: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-26.md e39c1e65a28e60bd3d97afac53d5502cdf611ee607bdf0e9c99cede79c8392ae
+- 2026-11-27 17:29: brief selado docs/briefs/118-varredura-de-sentido-node-backend-116.md 93a19c4ea45fadd90e3cf55641b44971487ff65d45a50479b6cb151fa1acfe3d
+- 2026-11-27 17:29: 17:32 K-750 mesclado no front (!229 a74ce22a). Front na homolog 17:24 (deploy 9760: tela do K-600, tendência 11a, W3-12). Grupo 0.13.0 aprovado (review a6675931a) e na fila do back. W3-8 segurança reprovou (7a5f9a607, guarda por nome sem rota): volta única E6.585 com review e segurança. Citações da regra de amostra na fila de docs (76eb1cb5d). E6.571 entregue, mas reformatou 552 arquivos de server/: segura o merge até as branches do back abertas entrarem, para não gerar conflito em todas; a parte do .env.example vai junto. E6.584 lista de arquivamento para o dono conferir.
