@@ -373,6 +373,13 @@
 - E6.298 (qa-engineer): QA do K-758 e do K-762.
 - E6.299 (node-backend): volta do K-791 (ciclo de importação em referencia/servico.ts).
 - E6.300 (qa-engineer): revalidação do QA da regularidade B2 (K-789).
+- E6.301 (tech-lead): review do K-618.
+- E6.302 (qa-engineer): QA do K-618.
+- E6.303 (tech-lead): grupo 0.9.1, cada branch com a develop e a chore/118-pacotes-0.9.1 juntadas.
+- E6.304 (agile-coach): quadro e placar depois da publicação do front das 10:28.
+- E6.305 (tech-lead): review urgente da correção do 500 do Apontamento.
+- E6.306 (qa-engineer): QA urgente da correção do 500 do Apontamento.
+- E6.307 (node-backend): volta do K-758 e do K-762 (teste pg com o rótulo antigo, changelog e ordem numérica).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1110,3 +1117,17 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 10:19: E6.293 review do K-791 reprovado (A21 ciclo de importação; cd5c4e3cc); volta E6.299; depois QA e segurança em instância nova e entrada no grupo 0.9.1. E1.576 (112) K-510 feito (cf179d82, sem push: negado pelo controle de permissão); comando ao dono pelo assistente (k510-push), sem contornar.
 - 2026-11-27 10:19: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-99.md 1e66e71da3d0b957ba3e73d0b50540150ff42eede4c917de9b186e54be775d3f
 - 2026-11-27 10:22: Portão rápido: P12-1 (K-608) no back (!283, 9476b5d0). K-510 enviado pelo dono (cf179d82); review E1.579 e QA E1.580 do 112. K-757: ADR 0041 escrita (E1.577), review E1.581 e segurança E1.582; pergunta P-K757-1 (histórico desde 01/01/2025) vai ao dono depois do review. K-577 L1 liberado ao portão.
+- 2026-11-27 10:23: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-101.md e7683ee0814142c9b1a0ec6e8dba96d1b5f8ee39f1b7b52d09e46f8d1e43f426
+- 2026-11-27 10:24: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-100.md d67cf08f72343c4641d9528d92d459b7284642dcfb29d8b9a8c8e54520b55f4f
+- 2026-11-27 10:24: Portão rápido: K662 no front (!174, e593c9bb). K-618 feito (6c441bdc6; duas marcas de correção com 19/11, só INSERT; texto do DevOps); review E6.301 e QA E6.302.
+- 2026-11-27 10:28: E6.300 QA do K-789 revalidado aprovado (79168b754). K-789 enviado ao portão rápido do back (antes da publicação da 0.9.0).
+- 2026-11-27 10:29: E6.298 QA do K-758 e K-762 aprovado (34731f8e6); recomendados A1 (5º caso do E6 no teste) e A2 (par de ids de tamanhos diferentes) viram cartão. Aguarda o review E6.297.
+- 2026-11-27 10:29: Portão rápido: TEXTOS-TAT no front (!176, 78fddadb).
+- 2026-11-27 10:30: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-102.md 2a467c36922bcb19f3fb5904cf0b44b0765f4beea6e3d6d987932bd66961ed89
+- 2026-11-27 10:31: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-12.md 937b9b19dbdc653f2f754786cbc0ce33a81230a2131b8529cb111fb9ad2537f3
+- 2026-11-27 10:31: Front publicado na homolog 10:28 (deploy 9684). Back: 0.9.0 sendo publicada sem K-705-L2 e K-789 (vão ao grupo 0.9.1); K-700 mesclado (!284, a7d24fa7). E6.303 prepara os heads do grupo 0.9.1 (incluído o K-791). E6.299 K-791 ciclo quebrado (6d0f1834d). E6.302 QA do K-618 aprovado (e5da59901).
+- 2026-11-27 10:31: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-103.md 3effc9b71dc67e3c850fc0745a2c3ad3b4beee67ac2f0fc6e7b61433c3142267
+- 2026-11-27 10:31: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-101.md f56f33f4857e063e94cdbdb9d71b12323261c332e6cac2ca48ff741e8b3eb56e
+- 2026-11-27 10:33: Front publicado de novo 10:31 (deploy 9685). E6.296 causa do 500 do Apontamento: rótulo acima de 200 caracteres derruba a serialização da resposta; correção com cortar() (1a2083c47); review E6.305 e QA E6.306 urgentes. K-603: back pronto (a4530c918, pacotes 0.10.0), push barrado pelo typecheck do web/ do back; E18.481 ajusta o web do back; front de verdade no K-794.
+- 2026-11-27 10:34: brief selado docs/briefs/118-varredura-de-sentido-node-backend-64.md 7c161acc63df802a780d2cf37eb2d4452b0e2a2cf79fa23ad7fb8939a2154fe6
+- 2026-11-27 10:35: Homolog 10:33: front (K741F, TABELAS-L4B, FB, P12-10, Q1, K767, K662, TEXTOS-TAT) e back (PACOTES-090, PN-1, K-705-L1, P12-1, D1, K-623b-doc), pacotes 0.9.0 publicados. K-577 L1 mesclado (!286, 41156e04). K-510 aprovado (review de0a4959, QA def7adea) e enviado ao portão do front. K-757 ADR: review reprovado (A1 retomada da carga), segurança aprovada; volta E1.583. Dono 10:35: foco na meta.

@@ -763,6 +763,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.478 (node-backend): K-603, o E7 separa as naturezas igual ao T3.
 - E18.479 (node-backend): K-618, marca de correção com 19/11.
 - E18.480 (node-backend): K-603, E7 pelas fatias do T3 com o contrato novo.
+- E18.481 (react-frontend): K-603, web/ do back compila com o E7 novo.
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -2668,3 +2669,4 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: gravar marca 
 - 2026-11-27 10:14: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-197.md ccd77a7d07c8c49366d587f5635da7c80a856525163ca31c1f8361192abb710e
 - 2026-11-27 10:14: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-198.md 9bc5fc35e1ad1b15f7ec88e6507fd228932dfdd0e9e0c9071c171b1746a6a89e
 - 2026-11-27 10:16: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-199.md 4874c47a5c2054ccdfa5726a4501eae394c4ba94e7336845dfeb0fd8d7e36464
+- 2026-11-27 10:32: brief selado docs/briefs/113-como-ler-para-leigos-react-frontend-125.md 06b6abd8e42e6d0d267e031920c323df3747af4ded1e758b4e096686629ced88

@@ -1059,3 +1059,11 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T03:59:01-03:00 | K-643 | Entrada | Pronto | 118 E6.203: d2be905 na gitlab-front/develop; Historico 113 25/11 10:07 (review) e lote do front · custo total: lacuna |
 | 2026-11-27T03:59:02-03:00 | K-622 | Entrada | Pronto | 118 E6.203: a9ac2dd na gitlab-front/develop; back do O1 em 02c146c9c na origin/develop · custo total: lacuna |
 | 2026-11-27T03:59:03-03:00 | K-537 | Entrada | Pronto | 118 E6.203: de021f4 na gitlab-front/develop; Historico 112 22/11 05:33 (MR !100, develop do front 9303e334) · custo total: lacuna |
+| 2026-11-27T10:33:41-03:00 | K-681 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:33:41-03:00 | K-687 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:33:42-03:00 | K-689 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:33:42-03:00 | K-691 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:33:42-03:00 | K-561 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:33:43-03:00 | K-673 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:33:43-03:00 | K-767 | Entrada | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |
+| 2026-11-27T10:33:44-03:00 | K-662 | Em andamento | Pronto | na homolog do front das 10:28 (pipeline 194102, deploy 9684, homolog 7551ebe2); E6.304 · custo total: lacuna |

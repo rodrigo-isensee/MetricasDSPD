@@ -568,6 +568,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.580 (qa-engineer): QA do K-510.
 - E1.581 (tech-lead): commit e review da ADR 0041 (K-757).
 - E1.582 (security-engineer): leitura de segurança da ADR 0041 (K-757).
+- E1.583 (software-architect): volta da ADR 0041 (retomada da carga com a mesma versão do coletor).
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
 - E2.73 (tech-lead): review do K-583.
@@ -2340,3 +2341,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 10:21: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-138.md c90c8ad8564666efdf0218890fb3678e5921de99c835ba416717d903107b9e8c
 - 2026-11-27 10:21: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-199.md 701462656fa3fc94034801294b4cc6851043057dfd7e1dd65a084ddc9ea91d40
 - 2026-11-27 10:21: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-49.md 13956628848babf185fd96edf10a0941403e23fd66318f20bc93e53b938f8472
+- 2026-11-27 10:34: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-52.md 706fc4c265e3be90ea7528b318d47fd977e0863598fcd274360a5491346aff0a
