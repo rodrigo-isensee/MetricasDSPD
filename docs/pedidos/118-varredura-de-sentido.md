@@ -368,6 +368,11 @@
 - E6.293 (tech-lead): revalidação dos tipos com o nome real (K-791) depois do merge da develop.
 - E6.294 (tech-lead): revalidação rápida do K-766 depois do merge da develop do front.
 - E6.295 (node-backend): K-758 e K-762 com as decisões do dono de 10:05.
+- E6.296 (node-backend): Apontamento 500, segunda volta (falha depois da consulta com valor do dado real).
+- E6.297 (tech-lead): review do K-758 e do K-762.
+- E6.298 (qa-engineer): QA do K-758 e do K-762.
+- E6.299 (node-backend): volta do K-791 (ciclo de importação em referencia/servico.ts).
+- E6.300 (qa-engineer): revalidação do QA da regularidade B2 (K-789).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1097,3 +1102,11 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 10:13: Portão rápido: P12-10 (K-561) no front (!171, e7176976); K-705-L1 no back (!281, e063489d).
 - 2026-11-27 10:13: E6.290: causa do 500 do Apontamento não achada no código; banco de teste com o dado do B1 dá 200 (37 provas pg verdes; teste novo sem commit em ap500). Hipótese: tempo esgotado (statement_timeout 10 s, sqlstate 57014) depois da atualização em massa do B1. Revert do B1 pronto só local (97350d64c), não recomendado sem prova. Pedido ao dono/DevOps a linha de log com erro e sqlstate (ap500-log).
 - 2026-11-27 10:14: Portão rápido: Q1 no front (!172, 2e28139e); K-623b desenho na develop pelo caminho rápido de docs (MR !282, ed0deae6d).
+- 2026-11-27 10:17: brief selado docs/briefs/118-varredura-de-sentido-node-backend-62.md 85aeb0f216c3d946c280b51aa9bee1b00b17f0a7300c405ad101ad676514ea5d
+- 2026-11-27 10:18: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-100.md db4bd22028d0dacea7b6371cd17805d53ca9e3f5bd62143f753d1d0ffa437c29
+- 2026-11-27 10:18: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-98.md f0302c409a987f3b5669d4550e7c2ec6ea354ee957b009197c231a5d7be99364
+- 2026-11-27 10:18: Portão rápido: K767 no front (!173, a1f9e807). E6.295 K-758 (0375cd402) e K-762 (9d44ef037) feitos; review E6.297 e QA E6.298. E6.296 segunda volta do Apontamento 500 (falha depois da consulta; 0,4 s).
+- 2026-11-27 10:18: brief selado docs/briefs/118-varredura-de-sentido-node-backend-63.md 3a7fc8628a4743d3732676fa307751c5429e413de4f9fdb4106df2103f0d31d0
+- 2026-11-27 10:19: E6.293 review do K-791 reprovado (A21 ciclo de importação; cd5c4e3cc); volta E6.299; depois QA e segurança em instância nova e entrada no grupo 0.9.1. E1.576 (112) K-510 feito (cf179d82, sem push: negado pelo controle de permissão); comando ao dono pelo assistente (k510-push), sem contornar.
+- 2026-11-27 10:19: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-99.md 1e66e71da3d0b957ba3e73d0b50540150ff42eede4c917de9b186e54be775d3f
+- 2026-11-27 10:22: Portão rápido: P12-1 (K-608) no back (!283, 9476b5d0). K-510 enviado pelo dono (cf179d82); review E1.579 e QA E1.580 do 112. K-757: ADR 0041 escrita (E1.577), review E1.581 e segurança E1.582; pergunta P-K757-1 (histórico desde 01/01/2025) vai ao dono depois do review. K-577 L1 liberado ao portão.

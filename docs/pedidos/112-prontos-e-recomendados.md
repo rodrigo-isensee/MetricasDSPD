@@ -564,6 +564,10 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.576 (react-frontend): K-510, o botão anuncia o nome da seção.
 - E1.577 (software-architect): K-757, ADR nova do bloqueio pela lista de tempos (via B).
 - E1.578 (node-backend): K-577 L1, recomendado de segurança (e2e/package.json chama o verificador antigo).
+- E1.579 (tech-lead): review do K-510.
+- E1.580 (qa-engineer): QA do K-510.
+- E1.581 (tech-lead): commit e review da ADR 0041 (K-757).
+- E1.582 (security-engineer): leitura de segurança da ADR 0041 (K-757).
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
 - E2.73 (tech-lead): review do K-583.
@@ -2331,3 +2335,8 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 10:14: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-51.md 34a20fb9ffafc6427d828c7186d130fa98db5d9e50802284252803d123a0b5a0
 - 2026-11-27 10:15: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-87.md e2498e1190b176875b30e62ff95b759bcd3c3276a726db46d2d66ec4b7824987
 - 2026-11-27 10:16: K-577 L1: review (fe5618d77), QA (d11b06069), devops (f21b63aa6) e segurança (0fad0afd7) aprovados no head bc0137004. O A3 recomendado da segurança (e2e/package.json:23 chama o verificador antigo) volta antes do merge: E1.578.
+- 2026-11-27 10:20: E1.578 A3 da segurança feito (1c221fd60, e2e/package.json com o verificador novo). K-577 L1 liberado ao portão rápido do back (k577-libera).
+- 2026-11-27 10:20: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-198.md 76a146a22c0d3b20de0a35fb51aa567c8ad55f103cc64e4307dcf8a462c9efc7
+- 2026-11-27 10:21: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-138.md c90c8ad8564666efdf0218890fb3678e5921de99c835ba416717d903107b9e8c
+- 2026-11-27 10:21: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-199.md 701462656fa3fc94034801294b4cc6851043057dfd7e1dd65a084ddc9ea91d40
+- 2026-11-27 10:21: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-49.md 13956628848babf185fd96edf10a0941403e23fd66318f20bc93e53b938f8472
