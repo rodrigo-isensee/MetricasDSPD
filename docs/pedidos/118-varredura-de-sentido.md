@@ -502,6 +502,7 @@
 - E6.427 (node-backend): conserto do teste pg do projetor vermelho na develop desde o K-791 (tipo Story contra Trabalho de produto).
 - E6.428 (node-backend): os cinco do grupo 0.11.0 juntam a develop com a PACOTES-0110 (conflito do BA no portão).
 - E6.429 (tech-lead): code review do conserto do teste pg do projetor.
+- E6.430 (react-frontend): W2-F5 front da Sustentação (K-749, K-709, K-710, K-716, K-780, K-632).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1502,3 +1503,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:24: E6.427 conserto do teste pg do projetor entregue (e75610261; duas quedas: tipo pelo nome real e versão fixa bm-f4/4, agora VERSAO_PROJETOR; pg 23 de 23); review E6.429.
 - 2026-11-27 14:24: Portão 14:23: PN-6 (K-763) verde e na develop do back (!317 7d9be695); sobe com o grupo 0.11.0.
 - 2026-11-27 14:24: 14:23 homolog do front publicada (deploy 9713, d0f31f9b) com o FE (K-715 e textos do EI-SUST).
+- 2026-11-27 14:25: E6.420 review de FD (46f6cdba) e P12-5 (176b19da) aprovado, outro repositório; os dois mandados ao assistente, FD primeiro.
+- 2026-11-27 14:25: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-82.md 0dba2b84c61693544e89c7ac2b84126e0c1ca2a292a053e50c8ecc1bc7e150b0
+- 2026-11-27 14:25: E6.430 W2-F5 disparado (seis cartões da Sustentação no front, sobre a develop do front com o FE).
