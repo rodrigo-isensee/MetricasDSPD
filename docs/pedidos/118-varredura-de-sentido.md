@@ -562,6 +562,7 @@
 - E6.487 (node-backend): docs gerados do grupo 0.12.0 (A1 do review do W2-B3: O11.md e T6.md) e os testes que a integração não rodou.
 - E6.488 (tech-lead): review da integração do grupo 0.12.0.
 - E6.489 (qa-engineer): QA da integração do grupo 0.12.0, com as suítes pg dos itens.
+- E6.490 (tech-lead): triagem dos PRs abertos no GitHub sem agente (#549, #553, #556, #557, #558).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1691,3 +1692,5 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:59: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-162.md 5ff22b69b752ed505823bdca0640a255f23f0e9d1b06ca3b0752c86ecaaab9a7
 - 2026-11-27 15:59: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-139.md ed46832bb3720176bb1c00898f09b4bdbb5c3b4af44e89181b5bdcbd7af06456
 - 2026-11-27 15:59: Portão 15:58: forge/upgrade-0.47.20 verde e na develop do back (!323 1761eaa5). E6.487 docs gerados (O11.md e T6.md) e testes que faltavam verdes (09457c2b6). Review E6.488 e QA E6.489 da integração do grupo 0.12.0, com as suítes pg dos itens.
+- 2026-11-27 16:00: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-163.md 4dce694acc392a4859859ce53a69c9f060232ef266c9080e7020a8a546580336
+- 2026-11-27 16:00: Hook do time: PRs abertos no GitHub sem agente (#549, #553, #556, #557, #558, de 17 a 21/11); triagem E6.490 com o tech-lead (fechar os que já entraram pelo GitLab).
