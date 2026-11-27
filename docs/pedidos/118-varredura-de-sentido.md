@@ -408,6 +408,11 @@
 - E6.333 (node-backend): K-603 deixa a versão própria para a chore de pacotes.
 - E6.334 (tech-lead): K-791 junta a develop nova; K668-B2 confere a linha resolvida em servico.ts.
 - E6.335 (qa-engineer): K668-B2, QA da linha resolvida em servico.ts.
+- E6.336 (agile-coach): plano para fechar o backlog até 24h, em ondas.
+- E6.337 (tech-lead): revalidação do review do K-623b L1.
+- E6.338 (node-backend): K-695 junta a develop (conflito em criterios.te-lotes.test.ts).
+- E6.339 (node-backend): K-789 junta a develop com o K-666 (conflito em capacidade.ts e criterios.ts).
+- E6.340 (node-backend): K668-B2, versão no texto do changelog e da doc da API.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1227,3 +1232,17 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 12:10: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-116.md 0c10c6182c472d5b53fa2bcf70b86e3eb2a1c47a9dabe082185b0d8c61b724d9
 - 2026-11-27 12:10: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-107.md da196a8a10b23e78154d641f544b5c89b75c1e2f929352b8c05374def441fcc9
 - 2026-11-27 12:10: K-705 L2 mesclado no back (!297, fa57d2c1). E6.331 K-713 juntou a develop (5cb3355a4), reenviado. E6.319: K-666, K-695, K-789, K-621 juntaram a develop e foram ao grupo 0.9.2; K668-B2 revalida a linha de servico.ts (E6.334 e E6.335); K-791 junta a develop de novo (E6.334). K-623b L1 volta de versão e openapi (E6.332); K-603 tira a versão própria (E6.333). Quadro 12:05: ~54 na homolog.
+- 2026-11-27 12:11: K794 no portão do front (12:10).
+- 2026-11-27 12:11: K-757 L1 no portão do back (12:11).
+- 2026-11-27 12:14: Meta nova do dono, 12:15, pelo assistente (literal): zerar backlog ate meia noite. Pedidos: plano em ondas por dependência, pacotes de vários cartões por branch, develop juntada antes de aprovar, grupos por versão de pacote com chore própria, perguntas do dono juntas em texto simples, lista do que depende de DevOps ou de fora. Teste pesado: até 3 por vez.
+- 2026-11-27 12:14: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-16.md ab96b967612b8bca9105365d1600b835cf3cec8f9f3efb60c6598f76d06f39ff
+- 2026-11-27 12:15: K672 no portão do front (12:14). E6.335 QA do K668-B2 revalidado (128170d0a).
+- 2026-11-27 12:15: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-117.md 5ecb2256defe55474232ee2c0f41ad58cd98a5bac75b5e85070c3a0f011cd3b6
+- 2026-11-27 12:15: brief selado docs/briefs/118-varredura-de-sentido-node-backend-71.md 5318715e89fcd24262e9bc0106af5594f589ff68a496fe78d427162f12a30cd1
+- 2026-11-27 12:15: K-666 mesclado no back (!299, 327e6f95). K-695 recusado por conflito em criterios.te-lotes.test.ts; volta E6.338. K-623b L1 volta feita (96ccdc36d); revalidação E6.337.
+- 2026-11-27 12:16: E6.333 K-603 sem versão própria (2dc65a3a7, package.json 0.9.2 da develop); merge juntou criterios.ts sem tocar no E7. Fica para o grupo da minor (0.10.0) com o K-623b L1, depois do K-794 subir no front.
+- 2026-11-27 12:18: K642 mesclado no front (!197); K-621 mesclado no back (!300, f0b1941f).
+- 2026-11-27 12:20: brief selado docs/briefs/118-varredura-de-sentido-node-backend-72.md 5ebed8a62ed18bdb8eb6080eacf6a42b9b41795fc2912bc1a29ebff1daef70b1
+- 2026-11-27 12:20: Lista do que depende do dono e do DevOps entregue ao assistente (dono-devops-1220.md: 8 perguntas, 7 pedidos ao DevOps, 1 aviso). K-695 juntou a develop (ea6f992e1), reenviado. K-789 recusado por conflito com o K-666 (capacidade.ts, criterios.ts); volta E6.339.
+- 2026-11-27 12:21: brief selado docs/briefs/118-varredura-de-sentido-node-backend-73.md 9f86746e6857ac1a9002701c767e47a1623220ff7d2424096b14248502041fd7
+- 2026-11-27 12:21: E6.334: K-791 juntou a develop (ef69242c3, só versão), enviado ao grupo 0.9.2; K668-B2 review reprovado só pelo texto 0.9.1 no changelog e na doc da API (bc2b21fe6); volta E6.340.
