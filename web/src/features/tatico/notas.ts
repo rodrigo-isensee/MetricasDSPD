@@ -1,7 +1,7 @@
-import type { TextoNota } from '@/components/ui'
+import { comForaDoRecorteEm, type TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Tático (spec de UX, seção 4). */
-export const NOTAS_TATICO = {
+const NOTAS_TATICO_BASE = {
   T1: {
     oQueE:
       'Quanto tempo o solicitante espera, do dia em que o pedido entra no quadro até o dia da entrega, e em que etapa esse tempo passou: Fila, Espera, Execução ou Homologação. Só dias úteis.',
@@ -78,3 +78,6 @@ export const NOTAS_TATICO = {
       'Contar frentes é aproximação (têm tamanhos diferentes); escopo crescente é informação, não erro.',
   },
 } satisfies Record<string, TextoNota>
+
+/** Com o texto do "fora do recorte" (K-568) depois do Como ler de cada cartão. */
+export const NOTAS_TATICO = comForaDoRecorteEm(NOTAS_TATICO_BASE)

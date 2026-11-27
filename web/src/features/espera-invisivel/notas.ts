@@ -1,4 +1,4 @@
-import type { TextoNota } from '@/components/ui'
+import { comForaDoRecorte, type TextoNota } from '@/components/ui'
 
 const BASE: TextoNota = {
   oQueE:
@@ -14,7 +14,7 @@ const BASE: TextoNota = {
 
 /** Notas da Espera invisível por nível (spec de UX, seção "Espera invisível"). */
 export const NOTAS_EI: Record<'FL1' | 'FL2' | 'FL3' | 'SUST', TextoNota> = {
-  FL1: {
+  FL1: comForaDoRecorte({
     ...BASE,
     oQueE:
       'A parte do tempo de uma demanda, entre a criação e a entrega, em que ela esperava antes de o time assumi-la.',
@@ -24,15 +24,15 @@ export const NOTAS_EI: Record<'FL1' | 'FL2' | 'FL3' | 'SUST', TextoNota> = {
       'As duas visões são verdadeiras e medem pontos de partida diferentes; o que importa é a distância entre elas. Exemplo (números de ilustração) para ler o número: se uma demanda leva 20 dias úteis da criação à entrega e 15 depois de o time assumir, 5 dias foram de espera, 25% do total: de cada 100 dias úteis da demanda, 25 foram de espera. A visão do cliente é a que o solicitante sente; a do time orienta a melhoria interna. Acima de 50%, mais da metade do tempo foi espera antes de o time assumir. Percentual baixo quer dizer que o time assume a demanda logo depois de ela nascer; percentual alto, que ela espera na fila antes de começar.',
     cuidados:
       'Só serve para comparar se as datas estiverem registradas com disciplina: se o cartão só for criado quando o trabalho começa, a visão do cliente deixa de existir e o percentual sai perto de zero mesmo havendo fila. Nunca use para comparar tipos de demanda entre si como ranking.',
-  },
-  FL2: BASE,
-  FL3: {
+  }),
+  FL2: comForaDoRecorte(BASE),
+  FL3: comForaDoRecorte({
     ...BASE,
     comoSeCalcula:
       'São dois relógios sobre os mesmos projetos. Visão do cliente: do dia em que o pedido entrou até a entrega. Visão do time: só o tempo sob gestão do time, depois que o projeto foi iniciado, até a entrega. Cada relógio é uma mediana, o tempo típico (P50: metade dos projetos levou menos). A espera invisível é a distância entre os dois, em percentual do tempo do cliente: (cliente − time) ÷ cliente, e inclui a espera antes de o projeto ser iniciado. Hoje todos os projetos entram juntos, sem separar Iniciativa e Melhoria. Com menos de 20 projetos concluídos nas últimas 12 semanas, nenhuma das duas visões é publicada. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
     cuidados:
       'Só é comparável se os marcos estiverem registrados com disciplina: se o card nascer só quando o trabalho começa, a visão do cliente não existe e o índice dá zero quando deveria ser o mais alto. O número reúne todos os tipos de projeto; não use para comparar Iniciativa com Melhoria.',
-  },
+  }),
   SUST: {
     ...BASE,
     comoLer:

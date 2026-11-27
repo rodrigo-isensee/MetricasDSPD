@@ -1,8 +1,8 @@
 import { textoTermo } from '@/content/termos'
-import type { TextoNota } from '@/components/ui'
+import { comForaDoRecorteEm, type TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Operacional: um objeto por métrica, texto da spec de UX (seção 4). */
-export const NOTAS_OPERACIONAL: Record<
+const NOTAS_OPERACIONAL_BASE: Record<
   'O1' | 'O2' | 'BLOQUEADOS' | 'O3' | 'O4' | 'O7' | 'O9' | 'O10' | 'O12' | 'O15' | 'O18',
   TextoNota
 > = {
@@ -119,3 +119,6 @@ export const NOTAS_OPERACIONAL: Record<
       'Sem o corte de 30 dias nenhum mês fecha; densidade entre os afetados bem maior que a geral aponta tamanho e complexidade, não qualidade geral.',
   },
 }
+
+/** Com o texto do "fora do recorte" (K-568) depois do Como ler de cada cartão. */
+export const NOTAS_OPERACIONAL = comForaDoRecorteEm(NOTAS_OPERACIONAL_BASE)

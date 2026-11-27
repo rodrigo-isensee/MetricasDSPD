@@ -1,7 +1,7 @@
-import type { TextoNota } from '@/components/ui'
+import { comForaDoRecorteEm, type TextoNota } from '@/components/ui'
 
 /** Notas metodológicas do painel Estratégico (spec de UX, seção 4). */
-export const NOTAS_ESTRATEGICO = {
+const NOTAS_ESTRATEGICO_BASE = {
   E1: {
     oQueE:
       'Quanto tempo um projeto leva desde a aprovação na comissão (quando o card do projeto nasce) até a entrega, e quanto desse tempo é espera antes de começar.',
@@ -35,3 +35,6 @@ export const NOTAS_ESTRATEGICO = {
     cuidados: 'Sem esse fechamento o painel mede movimento, não valor.',
   },
 } satisfies Record<string, TextoNota>
+
+/** Com o texto do "fora do recorte" (K-568) depois do Como ler de cada cartão. */
+export const NOTAS_ESTRATEGICO = comForaDoRecorteEm(NOTAS_ESTRATEGICO_BASE)

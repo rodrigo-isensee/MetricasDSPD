@@ -1,5 +1,5 @@
 import { ORIGENS_DEMANDA_CAMPO49 } from '@metricas-dspd/contratos'
-import type { TextoNota } from '@/components/ui'
+import { comForaDoRecorteEm, type TextoNota } from '@/components/ui'
 
 const N_ORIGENS = ORIGENS_DEMANDA_CAMPO49.length
 
@@ -43,7 +43,7 @@ type Id =
 const SEM_ALVO = 'Sem meta numérica. Não vale como alvo de volume nem para comparar times.'
 
 /** Notas das métricas complementares (briefing seção 06 e regras 4.x e 7.2). Valores finais de regra ainda pendentes são ditos no texto. */
-export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
+const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
   O5: {
     oQueE:
       'A parte do tempo de ciclo em que o item esteve em coluna de execução, sem fila nem bloqueio.',
@@ -409,3 +409,52 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
       'O filtro de período não se aplica: é o retrato de hoje. A referência reúne Iniciativa e Melhoria. A separação por tipo volta quando houver 20 projetos concluídos de cada tipo em 12 semanas.',
   },
 }
+
+/**
+ * Fonte de dado de cada cartão, declarada num lugar só (K-568). O texto do "fora do recorte" fala de
+ * cards do BusinessMap; cartão do Acelerato não o recebe (as duas fontes nunca se misturam).
+ * Cartão novo sem fonte declarada não compila.
+ */
+export const FONTE_DO_CARTAO: Record<Id, 'businessmap' | 'acelerato'> = {
+  O5: 'businessmap',
+  O6: 'businessmap',
+  O8: 'businessmap',
+  O11: 'businessmap',
+  O13: 'businessmap',
+  O14: 'businessmap',
+  O16: 'businessmap',
+  O17: 'acelerato',
+  O19: 'businessmap',
+  O20: 'businessmap',
+  O21: 'businessmap',
+  O22: 'businessmap',
+  O24: 'businessmap',
+  O25: 'businessmap',
+  O26: 'businessmap',
+  O27: 'businessmap',
+  T6: 'businessmap',
+  T10: 'businessmap',
+  T11: 'businessmap',
+  T12: 'businessmap',
+  T13: 'businessmap',
+  T14: 'businessmap',
+  T8: 'businessmap',
+  T15: 'businessmap',
+  E4: 'businessmap',
+  E5: 'businessmap',
+  E6: 'businessmap',
+  E7: 'businessmap',
+  E8: 'businessmap',
+  E9: 'businessmap',
+  S8: 'acelerato',
+  S9: 'acelerato',
+  S10: 'acelerato',
+  S11: 'acelerato',
+  S12: 'acelerato',
+}
+
+const DO_ACELERATO = Object.keys(FONTE_DO_CARTAO).filter(
+  (id) => FONTE_DO_CARTAO[id as Id] === 'acelerato',
+)
+
+export const NOTAS_COMPLEMENTARES = comForaDoRecorteEm(NOTAS_COMPLEMENTARES_BASE, DO_ACELERATO)
