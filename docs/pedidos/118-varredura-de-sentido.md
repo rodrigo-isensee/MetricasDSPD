@@ -469,6 +469,12 @@
 - E6.394 (security-engineer): revalida a segurança do merge da develop no K-600 modos do back (parâmetros do SQL do filtro de pessoa).
 - E6.395 (tech-lead): revalida o review do merge da develop do front em FE e K-568.
 - E6.396 (qa-engineer): revalida o QA do merge da develop do front em FE e K-568.
+- E6.397 (node-backend): K-623b L2b, projeção e leitura da etapa do defeito.
+- E6.398 (tech-lead): revalida o review do merge da develop do front em FD e P12-5.
+- E6.399 (qa-engineer): revalida o QA do merge da develop do front em FD e P12-5.
+- E6.400 (tech-lead): revalida o review do merge da develop em K-768 e PN-6.
+- E6.401 (qa-engineer): revalida o QA do merge da develop em K-768 e PN-6.
+- E6.402 (node-backend): K-603 junta a develop com a PACOTES-0100 (conflito no portão).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1403,3 +1409,11 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:45: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-134.md 3d638bb84d535fb4f7e787d11305897fd77db01e47a3f1174f5a7726e4d1eac1
 - 2026-11-27 13:45: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-119.md ffcab872c9b402eb6f02fd89b68c91c75d68b1b4130d04fbe983239b67608c41
 - 2026-11-27 13:46: E6.387 K-600 modos do back com a develop (8228ecf7e; parâmetro de pessoa passou ao 11 no SQL), revalidação em review, QA e segurança (E6.392 a E6.394). E6.378 FE (0a1f72c4) e K-568 (6b3be01c), outro repositório, com a develop do front; review E6.395 disparado, QA E6.396 espera vaga no teto de agentes (16 de 16).
+- 2026-11-27 13:47: E6.389 review do K-750 reprovado pelo A3: o texto 3 últimos meses contraria a decisão 1a do dono de 26/11 22:04 (a meta vale para os meses mostrados). Não se pergunta de novo ao dono: o K-750 espera o K-768 (campo do período no back, em E6.386) e volta numa só vez ao autor com o A3 do review e o A1 do QA (asserção no nó da frase). A4 recomendado (selo Entrada acima da saída sem recorte) vira cartão.
+- 2026-11-27 13:50: brief selado docs/briefs/118-varredura-de-sentido-node-backend-82.md 9b45dadc3302d8e888e215a683d7c7ccdd12f4581a7846977165ac76ebd86f0c
+- 2026-11-27 13:50: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-135.md 814dbb6971bc93827a10a5b8abd070cca060fbf52a5a4737f4940642791a7982
+- 2026-11-27 13:50: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-120.md f9bda332ee7724a47358673717e52c69fc13d49ab3e5f1b220cb170b32e13bd0
+- 2026-11-27 13:50: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-136.md 495d5d32432b60ef78baab832778ccb4390aa540012a8b0621525624738c28f2
+- 2026-11-27 13:50: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-121.md 332dd5b60af733c679fe33c2ebb7f0ddbe321891a87aed64b5f11cb75795b98b
+- 2026-11-27 13:52: brief selado docs/briefs/118-varredura-de-sentido-node-backend-83.md 03935b79e650c9b1dd257b54a75ad6a5bd4fa29ed0c67cd35dc1a6aa24b42d96
+- 2026-11-27 13:53: Portão 13:45 a 13:52: guarda do projetor (!311), K-756 (!203 front) e PACOTES-0100 (!312) verdes e na develop; K-603 em conflito com a develop depois da PACOTES-0100 (comum.ts, tambem.ts, criterios.ts), volta ao autor em E6.402 (urgente, segura a 0.10.0). E6.382 review e E6.383 QA do K-623b L2a aprovados; L2a sobe junto com o L2b (A3 do review). E6.385 QA das cinco do back aprovado. E6.386 K-768 (95d55c4c5) e PN-6 (6c79879bf) com a develop, em revalidação E6.400 e E6.401. E6.379 FD (ca95129a) e P12-5 (3d039be2), outro repositório, em revalidação E6.398 e E6.399. E6.397 L2b disparado. Aviso do assistente: agentes não mexem em tmux nem rodam find a partir de /; regra no brief.
