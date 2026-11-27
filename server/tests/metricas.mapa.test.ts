@@ -46,6 +46,7 @@ const cardNulo: LinhaCard = {
   responsabilidade_atraso: null,
   origem_demanda: null,
   fase_deteccao: null,
+  etapa_deteccao: null,
   severidade: null,
   origem_bug: null,
   causa_raiz: null,
@@ -85,6 +86,11 @@ describe('mapa: linhas do banco -> base da biblioteca', () => {
       comprometido_em: null,
       concluido_em: null,
     })
+  })
+  it('K-623b: etapa_deteccao do banco passa só se é uma das etapas do contrato; nula ou fora do enum vira sem etapa', () => {
+    expect(cardDe({ ...cardNulo, etapa_deteccao: 'Revisão pronta' }, new Map()).etapa_deteccao).toBe('Revisão pronta')
+    expect(cardDe({ ...cardNulo, etapa_deteccao: 'Etapa inventada' }, new Map()).etapa_deteccao).toBeNull()
+    expect(cardDe({ ...cardNulo, etapa_deteccao: null }, new Map()).etapa_deteccao).toBeNull()
   })
   it('E7.203: origem_demanda das 5 falhas do contrato passa; "Demanda nova" (sexta opção) e valor fora da lista viram nulo (demanda de valor no O14)', () => {
     expect(

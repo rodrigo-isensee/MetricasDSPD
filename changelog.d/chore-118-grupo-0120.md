@@ -1,0 +1,3 @@
+### Alterado
+
+- Pacotes @metricas-dspd/contratos, @metricas-dspd/metricas e @metricas-dspd/mock sobem para 0.12.0, os três na mesma versão (ADR 0034): o grupo 0.12.0 junta, numa branch de integração só, L4b (carga do setor por pessoa, K-600), os modos do back do K-600, W2-B1 (apontamento, K-759 e K-785), K-768 (O7 soma todos os meses mostrados), K-623b (L1, L2a e L2b: etapa de detecção do bug), W2-B3 (T7 e reincidência, K-755) e K-760 (a constante `METRICA_SETOR_PESSOA` passa a ser uma só, a da carga do L4b). Sobe a versão menor porque o contrato ganha campos novos compatíveis, como descrevem os fragmentos de cada item (pedido 118, E6.483).

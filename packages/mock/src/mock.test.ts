@@ -1,5 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { FASES_DETECCAO, MOTIVOS_BLOQUEIO } from '@metricas-dspd/contratos'
+import {
+  FASE_DA_ETAPA,
+  FASES_DETECCAO,
+  MOTIVOS_BLOQUEIO,
+  type EtapaDeteccao,
+} from '@metricas-dspd/contratos'
 import {
   acelerato,
   calcularMetrica,
@@ -61,8 +66,8 @@ describe('determinismo', () => {
   })
 
   it('hash da base padrão e da escala 0,2: regravado no B11a, no ajuste do O23 (originais: 924448d4 e b2bfd4c0), no D3 do 099 (unidade dos prazos em config.alvos; escala 0,2 era 824092e4) e no D3b do 099 (dia útil da Sustentação de 528 min no calendário e nos alvos do mock; escala 0,2 era 345c5682) e no K-314 do 099 (exibir_primeiro_atendimento e exibir_restauracao em config.alvos; base era dd6787b1 e escala 0,2 era 5f03955c) e no pedido 105 (Intangível deixou de ser classe: Dívida técnica passa a Prioritário e o SLE ganha a linha; base era 52378641 e escala 0,2 era bf154cb8) e no D6a do 105 (avaliacao_problema com o valor real "Não aplicável e com justificativa"; base era 61ce1180, escala 0,2 era f7437c34, Acelerato era 930570e9 e 692530cf) e no E7.100 do 105 (DimCard.prioridade nativa do BusinessMap e SLE por nível; base era b6a3c384 e escala 0,2 era 649ba93c; bug tem prioridade igual à severidade) e no O14 por Origem da demanda do 110 (origem_campo49 no mock; base era c2340ec0) e no K-298 do 110 (Marketing e Vendas fica com a 1ª de cada 3 stories; base era c2340ec0 e escala 0,2 era cd0baeed)', () => {
-    expect(hashJson(base)).toBe('9d6dd8b5')
-    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('ad6f9097')
+    expect(hashJson(base)).toBe('829a31b4')
+    expect(hashJson(gerarBaseMock({ escala: 0.2 }))).toBe('bbd0ba1c')
   })
 
   it('as duas bases usam o mesmo "hoje" (padrão e personalizado), e o contexto também', () => {
@@ -141,6 +146,18 @@ describe('invariantes do BusinessMap', () => {
     expect(new Set(base.bm.cards.map((c) => c.fase_deteccao).filter(Boolean))).toEqual(
       new Set(FASES_DETECCAO),
     )
+  })
+
+  it('K-623b: todo bug com fase tem etapa da mesma fase; o bug de Produção só cai em etapa de Produção', () => {
+    const comFase = base.bm.cards.filter((c) => c.fase_deteccao !== null)
+    expect(comFase.length).toBeGreaterThan(0)
+    for (const c of comFase) {
+      expect(c.etapa_deteccao).not.toBeNull()
+      expect(FASE_DA_ETAPA[c.etapa_deteccao as EtapaDeteccao]).toBe(c.fase_deteccao)
+    }
+    expect(
+      base.bm.cards.filter((c) => c.fase_deteccao === null).every((c) => !c.etapa_deteccao),
+    ).toBe(true)
   })
 
   it('há histórico de 12+ meses, 6 equipes, 5+ sistemas e 2+ mudanças de critério', () => {

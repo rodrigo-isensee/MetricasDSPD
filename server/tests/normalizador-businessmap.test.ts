@@ -462,6 +462,10 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     expect(p.notas).not.toContain('campo_fora_do_dominio');
   });
 
+  it('113 (K-623b L2b): a etapa também não vem do card; o dim traz nulo e a projeção pela coluna do pai a preenche', () => {
+    expect(proj(card(), [], {}, REF).dim.etapa_deteccao).toBeNull();
+  });
+
   it('coluna fora do enum no mapa é recusada (nada é gravado nem entra no dim)', () => {
     const ruim: Referencia = { ...REF, camposLista: new Map([['501', 'titulo'], ['502', 'responsaveis'], ['503', '__proto__']]) };
     const p = proj(cf({ field_id: '501', valor: 'x' }, { field_id: '502', valor: 'y' }, { field_id: '503', valor: 'z' }), [], {}, ruim);
@@ -486,7 +490,7 @@ describe('L2-b: colunas de lista a partir de custom_fields e do mapa field_id ->
     for (const c of LISTA) expect(sem.dim[c]).toBeNull();
     const antes = Object.fromEntries(Object.entries(sem.dim).filter(([k]) => !(LISTA as readonly string[]).includes(k)));
     expect(Object.keys(antes)).toEqual(['card_id', 'tipo', 'card_pai', 'criado_em', 'comprometido_em', 'iniciado_em', 'saiu_backlog_em', 'concluido_em', 'arquivado_em',
-      'motivo_descarte', 'titulo', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'origem_bug', 'classe_servico', 'severidade']);
+      'motivo_descarte', 'titulo', 'granularidade', 'equipe', 'quadro_id', 'coluna_atual_id', 'excluido_em', 'data_acordada', 'origem_bug', 'classe_servico', 'etapa_deteccao', 'severidade']);
     expect(sem.dim.classe_servico).toBeNull();
   });
 });

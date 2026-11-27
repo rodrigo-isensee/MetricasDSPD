@@ -1,4 +1,4 @@
-import { FASES_DETECCAO, type FaseDeteccao } from '@metricas-dspd/contratos';
+import { FASE_DA_ETAPA, FASES_DETECCAO, type EtapaDeteccao, type FaseDeteccao } from '@metricas-dspd/contratos';
 import { ordenarNeutro } from '@metricas-dspd/metricas/core';
 
 /**
@@ -64,4 +64,36 @@ export function faseDeDeteccao(
   if (fase !== undefined && EH_FASE(fase)) return { fase, nota: null };
   const papel = papelDaColuna(coluna);
   return { fase: null, nota: papel === 'backlog' || papel === 'compromisso' ? 'fase_pai_antes_do_desenvolvimento' : 'fase_sem_mapa' };
+}
+
+/** Por que o bug com fase ficou sem etapa, ou foi parar em "Em produção" por regra (contagem por nota, nunca id de card). */
+export type NotaDaEtapa = 'etapa_sem_mapa' | 'etapa_pai_entregue_fora_de_producao';
+
+export interface ResultadoEtapa { etapa: EtapaDeteccao | null; nota: NotaDaEtapa | null }
+
+/**
+ * Etapa do bug (pedido 113, K-623b L2b; docs/architecture/113-k623b-etapa-do-defeito.md 2): a etapa da MESMA coluna do pai em `T` que deu a fase, pela tabela coluna -> etapa
+ * (`ref_dominio campo = 'etapa_deteccao_coluna'`). `fase` é a que `faseDeDeteccao` calculou: sem fase não há etapa (nem nota, a da fase já diz por quê). Pai já entregue
+ * (`concluido_em <= criado_em`, fase Produção, decisão 2.2 do dono): a etapa da coluna em `T` quando é de uma etapa da fase Produção; senão, inclusive coluna sem etapa ou
+ * sem coluna, "Em produção" com a nota `etapa_pai_entregue_fora_de_producao` (só observabilidade). Coluna com fase e sem etapa, ou com etapa de outra fase que a gravada
+ * (as duas tabelas se contradizem): sem etapa, nota `etapa_sem_mapa`; a fase fica como está. Regra pura: sem banco, sem relógio, sem pessoa. A etapa devolvida
+ * sempre tem `FASE_DA_ETAPA[etapa] === fase`.
+ */
+export function etapaDeDeteccao(
+  bug: { criadoEm: Date; cardPai: string | null },
+  pai: PaiParaFase | undefined,
+  fase: FaseDeteccao | null,
+  mapa: ReadonlyMap<string, EtapaDeteccao>,
+): ResultadoEtapa {
+  if (fase === null || pai === undefined) return { etapa: null, nota: null };
+  const coluna = colunaDoPaiEm(pai, bug.criadoEm);
+  const doMapa = coluna === null ? undefined : mapa.get(coluna);
+  const entregue = pai.concluidoEm !== null && pai.concluidoEm.getTime() <= bug.criadoEm.getTime();
+  if (entregue && fase === 'Produção') {
+    if (doMapa !== undefined && FASE_DA_ETAPA[doMapa] === 'Produção') return { etapa: doMapa, nota: null };
+    return { etapa: 'Em produção', nota: 'etapa_pai_entregue_fora_de_producao' };
+  }
+  if (coluna === null) return { etapa: null, nota: null };
+  if (doMapa === undefined || FASE_DA_ETAPA[doMapa] !== fase) return { etapa: null, nota: 'etapa_sem_mapa' };
+  return { etapa: doMapa, nota: null };
 }

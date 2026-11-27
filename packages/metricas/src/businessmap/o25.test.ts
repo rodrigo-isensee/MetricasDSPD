@@ -12,7 +12,7 @@ import {
   instanteDoDescarte,
   motivoSemDescarte,
 } from './descartado'
-import { calcularO25 } from './index'
+import { calcularO11, calcularO25, calcularT6 } from './index'
 import { calcularO3 } from './o3'
 import { calcularO4 } from './o4'
 import { criarContextoBM, type ContextoBM } from './indice'
@@ -481,5 +481,52 @@ describe('O4 conta Bug interno (K-728, decisão do dono P-S1-2)', () => {
       '2026-01-01',
     )
     expect(marcas.map((m) => m.id)).toContain('criterio-2026-11-26-o4-bug-interno')
+  })
+})
+
+describe('O11 e T6 contam Bug interno na vazão (K-755, decisão do dono P-K728-1 = 1a)', () => {
+  const aguardando = (id: string): EspecCard => ({
+    id,
+    criado: '2026-09-01T08:00:00-03:00',
+    trilha: [
+      ['Aguardando priorização', '2026-09-01T08:00:00-03:00'],
+      ['Pronto para desenvolver', '2026-09-02T08:00:00-03:00'],
+    ],
+  })
+  const periodo = { inicio: '2026-11-01', fim: '2026-11-30' }
+
+  it('T6: um Bug interno entregue entra na vazão da classe, como no O4', () => {
+    const ctx = ctxDe([entregue('d1'), entregue('b1', { tipo: 'Bug interno' })])
+    const media = calcularT6(ctx, F).classes.find((c) => c.classe === 'Média')
+    expect(media?.n).toBe(2)
+    expect(calcularT6(ctx, F).base.n).toBe(2)
+  })
+
+  it('O11: a vazão do denominador conta o Bug interno (8 semanas com entrega, metade Bug interno)', () => {
+    const fins = ['07-21', '07-28', '08-04', '08-11', '08-18', '08-25', '09-01', '09-08']
+    const semanais = fins.map((d, i) =>
+      entregue(`s${i}`, {
+        ...(i % 2 === 1 ? { tipo: 'Bug interno' as const } : {}),
+        criado: '2026-07-01T08:00:00-03:00',
+        trilha: trilhaSimples(
+          '2026-07-01T08:00:00-03:00',
+          '2026-07-02T08:00:00-03:00',
+          '2026-07-03T09:00:00-03:00',
+          `2026-${d}T10:00:00-03:00`,
+        ),
+      }),
+    )
+    const r = calcularO11(ctxDe([...semanais, aguardando('p1')]), F)
+    // Sem o Bug interno, só 4 das 12 semanas teriam entrega e a mediana seria 0 (campo ausente).
+    expect(r.semanasDeBacklogProntoAmostraPequena).toEqual({ n: 8, valor: 1 })
+  })
+
+  it('a versão de critério marca O11 e T6, e só eles', () => {
+    for (const m of ['O11', 'T6'] as const) {
+      const ids = marcacoesNoPeriodo(m, periodo, [], '2026-01-01').map((x) => x.id)
+      expect(ids).toContain('criterio-2026-11-27-vazao-com-bug-interno')
+    }
+    const o3 = marcacoesNoPeriodo('O3', periodo, [], '2026-01-01').map((x) => x.id)
+    expect(o3).not.toContain('criterio-2026-11-27-vazao-com-bug-interno')
   })
 })

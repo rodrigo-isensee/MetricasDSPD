@@ -192,6 +192,94 @@
       "minimum": 0,
       "maximum": 9007199254740991
     },
+    "etapas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "etapa": {
+            "type": "string",
+            "enum": [
+              "Desenvolvimento",
+              "Desenvolvimento pronto",
+              "Construção com IA",
+              "Construção pronta",
+              "Aguardando revisão",
+              "Revisão de código",
+              "Revisão pronta",
+              "Aguardando teste",
+              "Teste interno",
+              "Teste pronto",
+              "Teste da equipe da Unifique",
+              "Aguardando deploy em homologação",
+              "Deploy em homologação",
+              "Deploy em homologação pronto",
+              "Homologação do negócio",
+              "Homologação pronta",
+              "Aguardando GMUD",
+              "Preparação da mudança (RDM e GMUD)",
+              "Pré-release e beta",
+              "Aguardando publicação",
+              "Publicação",
+              "Em produção"
+            ]
+          },
+          "fase": {
+            "type": "string",
+            "enum": [
+              "Desenvolvimento",
+              "Revisão de código",
+              "Teste interno",
+              "Homologação do negócio",
+              "Produção"
+            ]
+          },
+          "contagem": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contagemAmostraPequena": {
+            "type": "object",
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 19
+              },
+              "valor": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "n",
+              "valor"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "etapa",
+          "fase",
+          "contagem"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bugsComFaseSemEtapa": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
     "contencao": {
       "oneOf": [
         {

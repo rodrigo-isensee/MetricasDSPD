@@ -1,7 +1,8 @@
 import { ID_SEM_PROJETO } from '@metricas-dspd/contratos';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
-import { lerCalendarioVigente, METRICA_AMOSTRA_PEQUENA_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, type CalendarioDaReferencia } from '../referencia/index.js';
+import { METRICA_SETOR_PESSOA } from '../businessmap/index.js'; // K-760: a métrica da versão do setor da pessoa é a da carga do L4b, uma constante só
+import { CAMPO_SETOR_CENTRO_CUSTO, lerCalendarioVigente, METRICA_AMOSTRA_PEQUENA_APONTAMENTO, METRICA_DICIONARIO_APONTAMENTO, type CalendarioDaReferencia } from '../referencia/index.js';
 
 // Pedido 059 (K-193), rota da aba Apontamento. Só leitura, com o papel `dspd_api_apontamento` (GRANT por coluna, `COLUNAS_API_APONTAMENTO`): nenhuma
 // consulta usa `SELECT *`, `logged_time_id`, `responsavel_id`, comentário ou tabela `stg_`/`evt_`. Nome de schema vem de `Esquemas` (nunca da
@@ -95,6 +96,30 @@ export async function lerPessoasDoTime(db: Consultavel, S: Esquemas, corte: Date
   return new Set(r.rows.map((l) => l.pessoa_ref));
 }
 
+/** Vigência de centro de custo de uma pessoa da lista do RH (CLT): só a chave opaca, o código do centro e as datas. Nunca nome, cadastro nem vínculo. */
+export interface VigenciaDePessoa { pessoaRef: string; centro: string; de: string; ate: string | null }
+
+/**
+ * K-600 L4b: quem tem setor pela lista do RH (`ref_pessoa_setor`, GRANT por coluna do papel da aba: `pessoa_ref`, `centro_custo`, vigência). Todas as vigências,
+ * abertas e fechadas, sem filtro de data: a lista de 23/11 vale também para trás (22a), e o serviço decide o centro de cada dia. Sem entrada da requisição.
+ * Quem não aparece aqui é terceiro (o setor dele vem do quadro do lançamento). O resultado nunca vai à resposta como lista: só decide o recorte.
+ */
+export async function lerPessoasDaEquipe(db: Consultavel, S: Esquemas): Promise<Map<string, VigenciaDePessoa[]>> {
+  const r = await db.query<{ pessoa_ref: string; centro_custo: string; de: string; ate: string | null }>(
+    `SELECT pessoa_ref, centro_custo, to_char(vigente_de, 'YYYY-MM-DD') AS de, to_char(vigente_ate, 'YYYY-MM-DD') AS ate
+     FROM ${S.bm}.ref_pessoa_setor ORDER BY pessoa_ref, vigente_de`);
+  const porPessoa = new Map<string, VigenciaDePessoa[]>();
+  for (const l of r.rows) porPessoa.set(l.pessoa_ref, [...(porPessoa.get(l.pessoa_ref) ?? []), { pessoaRef: l.pessoa_ref, centro: String(Number(l.centro_custo)), de: l.de, ate: l.ate }]);
+  return porPessoa;
+}
+
+/** Centro de custo (código organizacional) -> nome do setor, do mapa `setor_centro_custo` do `ref_dominio` (16a). Valor fixo no SQL; nada da requisição. */
+export async function lerCentrosPorSetor(db: Consultavel, S: Esquemas): Promise<Map<string, string>> {
+  const r = await db.query<{ codigo: string; rotulo: string }>(
+    `SELECT codigo, rotulo FROM ${S.bm}.ref_dominio WHERE campo = $1 AND vigente_ate IS NULL`, [CAMPO_SETOR_CENTRO_CUSTO]);
+  return new Map(r.rows.map((l) => [String(Number(l.codigo)), l.rotulo]));
+}
+
 /**
  * Rótulo de cada subgrupo do dicionário (os dois residuais, `execucao-tecnica` e `nao-classificado`, são do código). Com a troca de rótulo (pedido 089, D3) a
  * tabela guarda a linha fechada e a nova do mesmo `codigo`: vale a mais recente (maior `incluido_por_versao_id`, que é crescente), o mesmo que o vigente
@@ -128,13 +153,14 @@ export async function lerUltimasColetas(db: Consultavel, S: Esquemas): Promise<{
 
 /**
  * Versões de critério (T2.6) do dicionário de subgrupo, do calendário de feriados e dos limiares dos achados (BusinessMap), em ordem de data. O `id` leva o
- * prefixo da família que a versão alterou (`dicionario-`, `calendario-`, `achados-` ou `amostra-pequena-`), porque o front só desenha a marca nos gráficos pelo prefixo (pedido 089,
- * correção A): dicionário (subgrupo, termo, regra por tipo ou a métrica `apontamento-dicionario` do critério de `sem-vinculo`; `referencia` não está no GRANT da aba) > calendário (feriado) > amostra pequena (T2.6 do L4b, ADR 0039: a métrica `apontamento-amostra-pequena` da linha `businessmap`) > achados (limiares).
+ * prefixo da família que a versão alterou (`dicionario-`, `calendario-`, `achados-`, `setor-` ou `amostra-pequena-`; `setor-` é a carga do setor da pessoa, K-600 CA-16), porque o front só desenha a marca nos gráficos pelo prefixo (pedido 089,
+ * correção A): setor da pessoa (K-600) > dicionário (subgrupo, termo, regra por tipo ou a métrica `apontamento-dicionario` do critério de `sem-vinculo`; `referencia` não está no GRANT da aba) > calendário (feriado) > amostra pequena (T2.6 do L4b, ADR 0039: a métrica `apontamento-amostra-pequena` da linha `businessmap`) > achados (limiares).
  */
 export async function lerCriterios(db: Consultavel, S: Esquemas): Promise<{ id: string; data: string; descricao: string }[]> {
-  const r = await db.query<{ versao_id: string; vigente_desde: string; descricao: string; familia: 'dicionario' | 'calendario' | 'amostra-pequena' | 'achados' }>(
+  const r = await db.query<{ versao_id: string; vigente_desde: string; descricao: string; familia: 'setor' | 'dicionario' | 'calendario' | 'amostra-pequena' | 'achados' }>(
     `SELECT v.versao_id, v.vigente_desde, v.descricao,
        CASE
+         WHEN EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica p WHERE p.versao_id = v.versao_id AND p.metrica_id = '${METRICA_SETOR_PESSOA}') THEN 'setor'
          WHEN EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica d WHERE d.versao_id = v.versao_id AND d.metrica_id = '${METRICA_DICIONARIO_APONTAMENTO}')
            OR EXISTS (SELECT 1 FROM ${S.bm}.ref_apontamento_subgrupo s WHERE s.incluido_por_versao_id = v.versao_id)
            OR EXISTS (SELECT 1 FROM ${S.bm}.ref_apontamento_termo t WHERE t.incluido_por_versao_id = v.versao_id)
@@ -149,7 +175,7 @@ export async function lerCriterios(db: Consultavel, S: Esquemas): Promise<{ id: 
        OR EXISTS (SELECT 1 FROM ${S.bm}.ref_apontamento_termo t WHERE t.incluido_por_versao_id = v.versao_id)
        OR EXISTS (SELECT 1 FROM ${S.bm}.ref_apontamento_regra_tipo g WHERE g.incluido_por_versao_id = v.versao_id)
        OR EXISTS (SELECT 1 FROM ${S.core}.ref_feriado h WHERE h.incluido_por_versao_id = v.versao_id)
-       OR EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica m WHERE m.versao_id = v.versao_id AND m.metrica_id IN ('apontamento-achados', '${METRICA_AMOSTRA_PEQUENA_APONTAMENTO}')))
+       OR EXISTS (SELECT 1 FROM ${S.core}.ref_versao_criterio_metrica m WHERE m.versao_id = v.versao_id AND m.metrica_id IN ('apontamento-achados', '${METRICA_SETOR_PESSOA}', '${METRICA_AMOSTRA_PEQUENA_APONTAMENTO}')))
      ORDER BY v.vigente_desde, v.versao_id`);
   return r.rows.map((l) => ({ id: `${l.familia}-${l.versao_id}`, data: l.vigente_desde, descricao: l.descricao }));
 }
@@ -178,11 +204,11 @@ type RowIncompleto = { card_id: string; titulo: string | null; projeto_id: strin
 /**
  * Pedido 063 (K-200): cards do BusinessMap com registro de horas INCOMPLETO (último evento de `ctl_apontamento_cobertura` = `incompleto`) que
  * têm horas ativas no recorte: período `[de, ate]` e, quando pedidos, os filtros de projeto (`iniciativa_card_id`), de tipo (`type_id`) e de time (`dim_card.equipe` do card ou do pai). O filtro de
- * pessoa e os demais não entram (o card é incompleto para todo mundo). Só id, título e projeto do card: nada de pessoa, hora nem contagem de registros.
+ * pessoa e os demais não entram (o card é incompleto para todo mundo), salvo `pessoas` (modo equipe do K-600: recorte por pessoa, `[]` = nada, ausente = sem recorte). Só id, título e projeto do card: nada de pessoa, hora nem contagem de registros.
  * Os filtros chegam por parâmetro (`null` = sem filtro); nunca se monta SQL com valor da requisição.
  */
 export async function lerCardsIncompletos(
-  db: Consultavel, S: Esquemas, de: string, ate: string, projetos: readonly string[] | undefined, tipos: readonly string[] | undefined, equipes?: FiltroEquipe, setores?: FiltroSetor,
+  db: Consultavel, S: Esquemas, de: string, ate: string, projetos: readonly string[] | undefined, tipos: readonly string[] | undefined, equipes?: FiltroEquipe, setores?: FiltroSetor, pessoas?: readonly string[],
 ): Promise<CardIncompleto[]> {
   const r = await db.query<RowIncompleto>(
     `SELECT cb.card_id, k.titulo, x.projeto_id, pr.titulo AS projeto_titulo, x.fora
@@ -202,6 +228,7 @@ export async function lerCardsIncompletos(
          AND ($5::text[] IS NULL OR COALESCE(ec.equipe, ep.equipe) = ANY($5::text[]) OR ($6::boolean AND COALESCE(ec.equipe, ep.equipe) IS NULL))
          AND ($7::text[] IS NULL OR COALESCE(ec.quadro_id, ep.quadro_id) = ANY($7::text[])
               OR ($8::boolean AND COALESCE(COALESCE(ec.quadro_id, ep.quadro_id), '') <> ALL($9::text[])))
+         AND ($11::bigint[] IS NULL OR f.pessoa_ref = ANY($11::bigint[]))
        ORDER BY f.data_apontamento, f.card_id
        LIMIT 1) x ON true
      LEFT JOIN ${S.bm}.dim_card k ON k.card_id = cb.card_id
@@ -209,6 +236,7 @@ export async function lerCardsIncompletos(
      ORDER BY length(cb.card_id), cb.card_id`,
     [de, ate, projetos === undefined || projetos.length === 0 ? null : projetos.filter((p) => p !== ID_SEM_PROJETO), tipos === undefined || tipos.length === 0 ? null : tipos,
      equipes === undefined ? null : [...equipes.nomes], equipes?.semTime ?? false,
-     setores === undefined ? null : [...setores.quadros], setores?.semSetor ?? false, setores === undefined ? [] : [...setores.mapeados], projetos?.includes(ID_SEM_PROJETO) ?? false]);
+     setores === undefined ? null : [...setores.quadros], setores?.semSetor ?? false, setores === undefined ? [] : [...setores.mapeados], projetos?.includes(ID_SEM_PROJETO) ?? false,
+     pessoas === undefined ? null : [...pessoas]]);
   return r.rows.map((l) => ({ cardId: l.card_id, titulo: l.titulo, projetoId: l.projeto_id, projetoTitulo: l.projeto_titulo, foraDoEscopo: l.fora }));
 }

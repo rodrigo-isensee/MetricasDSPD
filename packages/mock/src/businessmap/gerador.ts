@@ -1,5 +1,6 @@
 import type {
   ClasseServico,
+  EtapaDeteccao,
   FaseDeteccao,
   MotivoBloqueio,
   OrigemDemanda,
@@ -9,6 +10,8 @@ import type {
 } from '@metricas-dspd/contratos'
 import {
   CAUSAS_RAIZ_BUG,
+  ETAPAS_DETECCAO,
+  FASE_DA_ETAPA,
   FASES_DETECCAO,
   MOTIVOS_FORNECEDOR,
   MOTIVOS_BLOQUEIO,
@@ -217,6 +220,7 @@ export function gerarBaseBusinessMap(
     origem_demanda: null,
     origem_campo49: null,
     fase_deteccao: null,
+    etapa_deteccao: null,
     severidade: null,
     prioridade: null,
     origem_bug: null,
@@ -405,6 +409,15 @@ export function gerarBaseBusinessMap(
     (tipo === 'Bug interno' || tipo === 'Defeito em produção') && n % 7 !== 0
       ? (CAUSAS_RAIZ_BUG[(n * 5) % CAUSAS_RAIZ_BUG.length] as { codigo: string }).codigo
       : null
+  /**
+   * K-623b: etapa fictícia do bug, sempre da fase dele (o bug de Produção cai só em etapa de Produção, como o pai já entregue), escolhida pelo
+   * número do card e sem sortear: sortear mudaria a sequência do gerador e, com ela, todo o mock.
+   */
+  const etapaDoBug = (fase: FaseDeteccao | undefined, n: number): EtapaDeteccao | null => {
+    if (!fase) return null
+    const doFase = ETAPAS_DETECCAO.filter((e) => FASE_DA_ETAPA[e] === fase)
+    return doFase[n % doFase.length] ?? null
+  }
   function criarStory(o: OpcStory): DimCard {
     const { r } = o
     const rapido = o.tipo === 'Incidente' || o.tipo === 'Requisição'
@@ -437,6 +450,7 @@ export function gerarBaseBusinessMap(
       origem_bug: o.origemBug ?? null,
       causa_raiz: causaRaizDoBug(o.tipo, seqTitulo),
       fase_deteccao: o.fase ?? null,
+      etapa_deteccao: etapaDoBug(o.fase, seqTitulo),
       severidade: o.fase ? escolha(r, ['Crítica', 'Alta', 'Média', 'Baixa'] as const) : null,
     })
     // No BusinessMap a severidade do bug é o `priority` do card: uma coluna só (`dim_card.severidade`), então bug tem a prioridade igual à severidade.

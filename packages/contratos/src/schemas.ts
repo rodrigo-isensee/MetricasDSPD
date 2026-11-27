@@ -12,6 +12,7 @@ import {
   NATUREZAS_PROJETO,
   SEVERIDADES,
   METRICA_IDS,
+  ETAPAS_DETECCAO,
   FASES_DETECCAO,
   TAMANHOS_REGUA,
   MOTIVOS_BLOQUEIO_PUBLICADOS,
@@ -253,7 +254,9 @@ export const resultadoO7 = z.object({
       /** F4: soma semanal de (chegadas - saídas) no período filtrado; ordena a tabela. */
       saldoAcumulado: z.number(),
       situacao: saldoSituacao,
-      /** Saldo acumulado positivo no trimestre (selo "Entrada acima da saída"). */
+      /** Entrada acima da saída somando todos os meses mostrados em `meses` (selo "Entrada acima da saída"). K-768. */
+      entradaAcimaDaSaidaNosMeses: z.boolean().optional(),
+      /** OBSOLETO (sem a marca de descontinuado da linguagem, que quebra o lint do web até o front migrar): soma só os 3 últimos meses; use `entradaAcimaDaSaidaNosMeses`. Mantido com o mesmo valor de antes. */
       entradaAcimaDaSaidaNoTrimestre: z.boolean(),
       meses: z.array(
         z.object({
@@ -377,6 +380,23 @@ export const resultadoO15 = z.object({
    * fora da conta e a nota do cartão diz quantos (pedido 105, E7.5). `base.n` conta só os que têm fase.
    */
   bugsSemFase: z.number().int().min(0),
+  /**
+   * Pedido 113, K-623b: a etapa em que o bug foi achado (a coluna do card da demanda na abertura, agrupada nas etapas dos quadros), uma linha por
+   * etapa de `ETAPAS_DETECCAO`, na ordem do processo. Abaixo de 20 bugs `contagem` é `null` e a contagem sai no irmão (ADR 0039). Opcional: front
+   * com pin antigo descarta o campo; `fases`, `contencao` e `escape` não mudam.
+   */
+  etapas: z
+    .array(
+      z.object({
+        etapa: z.enum(ETAPAS_DETECCAO),
+        fase: z.enum(FASES_DETECCAO),
+        contagem: z.number().int().nullable(),
+        contagemAmostraPequena: amostraPequenaSchema(z.number().int()).optional(),
+      }),
+    )
+    .optional(),
+  /** Bugs com fase, mas sem etapa (tabela de etapas atrasada em relação à de fases); só presente junto de `etapas`. */
+  bugsComFaseSemEtapa: z.number().int().min(0).optional(),
   contencao: taxaSchema,
   escape: taxaSchema,
   serieMensal: z.array(

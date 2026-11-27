@@ -550,4 +550,51 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
       await dono.query(`DELETE FROM ${E.bm}.ref_dominio WHERE campo = 'fase_deteccao_coluna'`);
     }
   });
+
+  it('113 (K-623b L2b): etapa do bug pela mesma coluna do pai, pela tabela etapa_deteccao_coluna; grava junto da fase, com versão nova e sem alterar versão antiga; sem tabela de etapas, nenhuma', async () => {
+    const pai = await staging(novo({ type_id: TIPO.produto, column_id: COL.P }), [transicao(COL.B, t(2)), transicao(COL.F, t(4)), transicao(COL.P, t(7))]);
+    const pai2 = await staging(novo({ type_id: TIPO.produto, column_id: COL.E }), [transicao(COL.F, t(2)), transicao(COL.E, t(4))]);
+    const filhoDe = (idPai: string | number, quando: string): Cartao => novo({ created_at: quando, linked_cards: [{ card_id: Number(idPai), link_type: 'parent' }] });
+    const emDev = await staging(filhoDe(pai, t(5)));
+    const emRevisao = await staging(filhoDe(pai, t(8)));
+    const depoisDeEntregue = await staging(filhoDe(pai2, t(5)));
+    const semPai = await staging(novo());
+    const todos = [emDev, emRevisao, depoisDeEntregue, semPai];
+    const etapas = async (): Promise<(string | null)[]> => Promise.all(todos.map(async (id) => (await dim(id)).etapa_deteccao as string | null));
+    const versoes = (id: string): Promise<number> => n('dim_card_versao', 'card_id = $1', [id]);
+    const insere = (campo: string, codigo: string, rotulo: string, de = '2020-01-01'): Promise<unknown> =>
+      dono.query(`INSERT INTO ${E.bm}.ref_dominio (campo, codigo, vigente_de, rotulo, ordem) VALUES ($1, $2, $3, $4, 0)`, [campo, codigo, de, rotulo]);
+
+    for (const [codigo, rotulo] of [[String(COL.F), 'Desenvolvimento'], [String(COL.P), 'Revisão de código'], [String(COL.E), 'Produção']] as const) await insere('fase_deteccao_coluna', codigo, rotulo);
+    try {
+      // só a tabela de fases: a fase é gravada e a etapa fica nula, sem nota de etapa
+      const sem = await projetar();
+      expect(await etapas()).toEqual([null, null, null, null]);
+      expect(sem.notas.etapa_sem_mapa).toBeUndefined();
+      expect((await dim(emDev)).fase_deteccao).toBe('Desenvolvimento');
+      const v0 = await versoes(emDev);
+
+      for (const [codigo, rotulo] of [[String(COL.F), 'Desenvolvimento'], [String(COL.P), 'Revisão pronta'], [String(COL.E), 'Em produção']] as const) await insere('etapa_deteccao_coluna', codigo, rotulo);
+      const r = await projetar();
+      expect(await etapas()).toEqual(['Desenvolvimento', 'Revisão pronta', 'Em produção', null]);
+      expect(r.fasesDeteccaoGravadas).toBeGreaterThanOrEqual(3);
+      // a história fica: a versão sem etapa continua, e entra uma nova com a etapa
+      expect(await versoes(emDev)).toBe(v0 + 1);
+      expect((await dono.query(`SELECT etapa_deteccao FROM ${E.bm}.dim_card_versao WHERE card_id = $1 ORDER BY vigente_de`, [emDev])).rows.at(-1)).toEqual({ etapa_deteccao: 'Desenvolvimento' });
+      expect((await dono.query(`SELECT etapa_deteccao FROM ${E.bm}.dim_card_versao WHERE card_id = $1 ORDER BY vigente_de`, [emDev])).rows.slice(0, -1).every((x) => x.etapa_deteccao === null)).toBe(true);
+      expect(await versoes(semPai)).toBe(1);
+
+      // idempotente: nada novo
+      const depois = await projetar();
+      expect(depois.fasesDeteccaoGravadas).toBe(0);
+      expect(depois.versoes).toBe(0);
+      expect(await versoes(emDev)).toBe(v0 + 1);
+
+      // reconstruir a projeção a partir da staging não apaga a etapa (vem da versão vigente)
+      await projetar({ reconstruir: true });
+      expect(await etapas()).toEqual(['Desenvolvimento', 'Revisão pronta', 'Em produção', null]);
+    } finally {
+      await dono.query(`DELETE FROM ${E.bm}.ref_dominio WHERE campo IN ('fase_deteccao_coluna', 'etapa_deteccao_coluna')`);
+    }
+  });
 });

@@ -38,6 +38,7 @@
     "bm:apontamento-tipo-passado": "tsx src/entradas/apontamento-tipo-passado-businessmap.ts",
     "bm:carga-toque": "tsx src/entradas/carga-toque-businessmap.ts",
     "bm:eliminar-pessoa": "tsx src/entradas/eliminar-pessoa-apontamento.ts",
+    "bm:pessoa-setor-sync": "tsx src/entradas/pessoa-setor-sync.ts",
     "bm:ref-sync": "tsx src/entradas/ref-sync-businessmap.ts",
     "bm:ref-sync-sle": "tsx src/entradas/ref-sync-sle.ts",
     "bm:ref-sync-apontamento": "tsx src/entradas/ref-sync-apontamento.ts",

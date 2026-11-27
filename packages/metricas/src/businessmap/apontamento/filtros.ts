@@ -37,7 +37,7 @@ const passa = <T>(escolhidos: readonly T[] | undefined, valor: T): boolean =>
 /**
  * Filtros da consulta (CA-4). `modo = 'diario'`: o mapa diário aplica só pessoa, equipe e setor (K-286, K-337). Lista vazia ou ausente = sem
  * filtro. Com filtro de pessoa, linha sem pessoa fica de fora. `anomalos = ocultar` tira os dias atípicos (escolha de
- * quem lê; o padrão é marcar e manter).
+ * quem lê; o padrão é marcar e manter). `pessoasDoRecorte` presente restringe nos dois modos; vazio = nada (113 L4a).
  */
 export function filtrar(
   linhas: readonly LinhaApontamento[],
@@ -46,7 +46,9 @@ export function filtrar(
   modo: 'recorte' | 'diario' = 'recorte',
 ): LinhaApontamento[] {
   const pessoas = f.pessoa ?? []
+  const recorte = f.pessoasDoRecorte
   return linhas.filter((l) => {
+    if (recorte !== undefined && (l.pessoaRef === null || !recorte.has(l.pessoaRef))) return false
     if (pessoas.length > 0 && (l.pessoaRef === null || !pessoas.includes(l.pessoaRef))) return false
     if (!passa(f.equipe, l.equipe.id)) return false
     if (!passa(f.setor, l.setor.id)) return false

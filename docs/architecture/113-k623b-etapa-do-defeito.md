@@ -1,6 +1,6 @@
 # Pedido 113, K-623 (b): etapa onde o defeito é achado, pela coluna do BusinessMap
 
-Pedido 113, etapa E18.449 (`software-architect`); **desenho final na E18.473**, com as três decisões do dono de 2026-11-27 09:27 a 09:29 (P-K623b-1 a 3, §6) e os lotes de código. Só desenho, sem código e sem commit. Código lido na worktree do back `/home/rodrigoisensee/MetricasDSPD-wt/k738` (develop); caminhos `server/...`, `packages/...`, `web/...` e `docs/...` abaixo são relativos a ela. Origem: ordem do dono de 2026-11-24 20:08 (cartão K-623) e **decisão do dono K-623b (2026-11-26 22:01)**: a etapa do defeito é a coluna do BusinessMap em que o card estava quando o bug foi aberto, usando todas as etapas que os quadros separarem, com versão de critério datada e marca (T2.6). Este documento não pergunta a regra de novo; as perguntas da §6 só tratam do que a decisão não diz. A parte (a) do K-623 (O18 com e sem bug) fica fora.
+Pedido 113, etapa E18.449 (`software-architect`); **desenho final na E18.473**, com as três decisões do dono de 2026-11-27 09:27 a 09:29 (P-K623b-1 a 3, §6) e os lotes de código; **fechamento com o resultado do L0 na §7** (pedido 118, E6.344, consultas rodadas pelo dono no pod em 2026-11-27 ~12:45). Só desenho, sem código e sem commit. Código lido na worktree do back `/home/rodrigoisensee/MetricasDSPD-wt/k738` (develop); caminhos `server/...`, `packages/...`, `web/...` e `docs/...` abaixo são relativos a ela. Origem: ordem do dono de 2026-11-24 20:08 (cartão K-623) e **decisão do dono K-623b (2026-11-26 22:01)**: a etapa do defeito é a coluna do BusinessMap em que o card estava quando o bug foi aberto, usando todas as etapas que os quadros separarem, com versão de critério datada e marca (T2.6). Este documento não pergunta a regra de novo; as perguntas da §6 só tratam do que a decisão não diz. A parte (a) do K-623 (O18 com e sem bug) fica fora.
 
 Afrouxa regra: não. Nenhum texto de `docs/regras/`, de `tests/config.json` ou de controle muda. Mecanismo novo: nenhum (mais uma lista de `ref_dominio`, mais uma coluna projetada em `dim_card`, mais um campo opcional no resultado do O15, todos em mecanismos que já existem). BusinessMap só; nenhum dado de pessoa; só histograma de story (o O15 já seleciona `story`).
 
@@ -54,7 +54,7 @@ Afrouxa regra: não. Nenhum texto de `docs/regras/`, de `tests/config.json` ou d
 
 Mudanças contra a proposta de 26/11: as filas e saídas saem das etapas de atividade (2.3); "Construcao Pronta" é a espera depois da construção com IA (2.1); "Testes Unifique" fica em Teste da equipe da Unifique (2.1); a antiga etapa 10 "Aguardando publicação" misturava espera e atividade e se divide em "Aguardando publicação" (E) e "Publicação" (A), pela mesma decisão 2.3. "Ready to Archive" e "Reavaliar" ficam em "Em produção": são colunas finais do card entregue, não espera de uma atividade seguinte.
 
-**Etapa sem coluna não entra.** O enum final é o desta tabela menos toda etapa de espera que, na consulta k623b-c, não tiver nenhum `coluna_id` nos 7 quadros (a coluna "Quadros" com "a medir" é a lista a conferir). Nenhuma etapa é criada para o futuro: coluna nova de espera depois é mudança de contrato (§3).
+**Etapa sem coluna não entra.** (Conferido na §7: nenhuma das 22 sai.) O enum final é o desta tabela menos toda etapa de espera que, na consulta k623b-c, não tiver nenhum `coluna_id` nos 7 quadros (a coluna "Quadros" com "a medir" é a lista a conferir). Nenhuma etapa é criada para o futuro: coluna nova de espera depois é mudança de contrato (§3).
 
 Colunas sem fase hoje (backlog, compromisso, descarte, fluxo TO BE/AS IS do quadro 24, análise do fluxo com IA do 79, ponta de build do 25) seguem sem etapa.
 
@@ -206,6 +206,172 @@ Texto original das perguntas (registro):
 - **P-K623b-1, a lista de etapas.** A §1 agrupa as colunas dos 7 quadros em 11 etapas, com duas duvidosas. (a) as 11 como estão, com E-D1 em Construção com IA e E-D2 em Teste da equipe da Unifique; (b) as 11, mas com E-D1 em Desenvolvimento e E-D2 em Homologação do negócio; (c) uma barra por nome de coluna, sem agrupar (dezenas de barras, quase todas com menos de 20 bugs). **Recomendo (a)**: é o que os quadros separam, sem repetir barra para o mesmo nome em quadros diferentes.
 - **P-K623b-2, bug aberto depois da entrega do card.** Hoje o card já entregue conta como Produção sem olhar a coluna. Na etapa: (a) a etapa da coluna em que o card estava (Pré-release e beta, Preparação da mudança, Aguardando publicação ou Em produção), e "Em produção" quando a coluna não é de uma etapa de Produção; (b) sempre "Em produção". **Recomendo (a)**: é a regra da K-623b (a coluna em que o card estava) e mantém a fase Produção, então contenção e escape não mudam.
 - **P-K623b-3, colunas de espera.** "Aguardando Review", "Pronto CR", "Aguardando teste" e parecidas: (a) ficam na etapa da atividade (espera de revisão é Revisão); (b) viram etapas próprias de espera. **Recomendo (a)**: o card não muda de etapa por estar parado, e (b) dobraria a lista com etapas sem 20 bugs.
+
+## 7. Fechamento com o L0 (pedido 118, E6.344)
+
+**Fontes:** resultado das consultas k623b-a e k623b-b (56 linhas), rodadas na homolog em 2026-11-27 ~12:45 e registradas fora do repositório (`pedidos-assistente/k623b-l0-resultado.md`); a **lista completa da k623b-c (347 linhas)**, rodada pelo dono no pod e salva fora do repositório em `pedidos-assistente/k623b-c-completo.md` (base do mapa completo da 7.2, pedido 118, E6.367); a tabela de fases vigente (`docs/architecture/fontes/businessmap-dominio.json`, seção `fase_deteccao_coluna`) e o anexo de `coluna_id` por fase do 105 §2.2. A k623b-c tem as mesmas 347 linhas da tabela de fases, então o conjunto de colunas é o mesmo do 105; só os nomes podem ter mudado (ver 7.3).
+
+**Medição (k623b-a):** 3.342 bugs; 238 com fase (Desenvolvimento 157, Teste interno 40, Produção 30, Homologação do negócio 6, Revisão de código 5) e 3.104 sem fase. Nas últimas 12 semanas, 39 com fase (32, 3, 1, 3 e 0) e 646 sem fase. Confirma a hipótese da Resposta curta, item 2: só Desenvolvimento passa de 20, e nenhuma etapa vai passar de 20 nas 12 semanas fora das de Desenvolvimento. Recado ao `ux-designer` para o L3: quase todas as etapas vão aparecer com o selo de amostra pequena (ADR 0039).
+
+### 7.1 Lista final de etapas: as 22, nenhuma sai
+
+A regra de corte (§1) tira a etapa que não tem nenhum `coluna_id` com a fase dela nos 7 quadros (23, 24, 25, 27, 31, 35, 79). As 22 têm coluna, então o enum `ETAPAS_DETECCAO` do L1 fecha como está, sem trocar ordem, fase ou tipo.
+
+| Etapa | Prova de que tem coluna |
+|---|---|
+| Desenvolvimento | ids do L0: 410, 485, 690, 1623, 1744, 1835, 1845, 1934, 2236, 2808 |
+| Desenvolvimento pronto | id do L0: 1836 (quadro 27); e "Pronto (Dev)" no quadro 23 (105, 8 colunas) |
+| Construção com IA | id do L0: 3170 |
+| Construção pronta | id do L0: 3171 |
+| Aguardando revisão | id do L0: 1935; e "Pronto para Revisão" no quadro 27 (105, 2 colunas) |
+| Revisão de código | ids do L0: 1936, 3172 |
+| Revisão pronta | ids do L0: 1297, 2261, 2362, 3173 |
+| Aguardando teste | id do L0: 1937; e "Pronto para QA" no quadro 27 (105, 1 coluna) |
+| Teste interno | ids do L0: 1298, 1563, 1795, 1828 |
+| Teste pronto | id da k623b-c: 1564 (quadro 25) |
+| Teste da equipe da Unifique | id do L0: 1512 |
+| Aguardando deploy em homologação | id da k623b-c: 1592 (quadro 24) |
+| Deploy em homologação | ids da k623b-c: 7 colunas no quadro 23 (7.2) |
+| Deploy em homologação pronto | ids da k623b-c: 7 colunas no quadro 23 (7.2) |
+| Homologação do negócio | ids do L0: 1919, 2313, 2549, 3174 |
+| Homologação pronta | ids da k623b-c: 2003, 2401, 2550, 2594 (quadro 23) |
+| Aguardando GMUD | id do L0: 1912 |
+| Preparação da mudança (RDM e GMUD) | ids da k623b-c: 14 colunas nos quadros 23, 24, 25 e 79 (7.2) |
+| Pré-release e beta | ids do L0: 696, 1304 |
+| Aguardando publicação | id do L0: 1837 |
+| Publicação | ids da k623b-c: 2457 (quadro 23), 2210 e 2027 (quadro 25) |
+| Em produção | ids do L0: 411, 486, 1473, 1798, 3154 |
+
+Com a lista completa da k623b-c (E6.367), as sete etapas que antes só tinham coluna pelos nomes do 105 têm `coluna_id` (contagem por etapa na 7.2): o corte não tira nenhuma, e o enum de 22 fica provado por id. O oráculo (a) do L2a continua sendo a conferência executável.
+
+### 7.2 Mapa `coluna_id` para etapa (o que o L2a grava em `etapa_deteccao_coluna`)
+
+**Regra do mapa.** A chave de entrada é o **nome vigente mais a fase gravada**, pela tabela abaixo, aplicada às 347 linhas da k623b-c (`pedidos-assistente/k623b-c-completo.md`); nada fora dela é encaixado:
+
+| Nome da coluna (vigente, sem diferença de maiúscula e acento) | Fase gravada | Etapa |
+|---|---|---|
+| Em Andamento, Em Progresso, Em Desenvolvimento, In Progress, Em execução, Executando, Desenvolvimento | Desenvolvimento | Desenvolvimento |
+| Pronto, Pronto (Dev) | Desenvolvimento | Desenvolvimento pronto |
+| Em Construcao Pela IA | Desenvolvimento | Construção com IA |
+| Construcao Pronta | Desenvolvimento | Construção pronta |
+| Aguardando Review, Pronto para Revisão | Revisão de código | Aguardando revisão |
+| Code Review, Em Revisão | Revisão de código | Revisão de código |
+| Pronto, Pronto CR, Pronto (CR), Revisao Pronta | Revisão de código | Revisão pronta |
+| Aguardando teste, Pronto para QA | Teste interno | Aguardando teste |
+| QA, Em teste, Em Testes, Testes, Teste | Teste interno | Teste interno |
+| Pronto | Teste interno | Teste pronto |
+| Testes Unifique | Teste interno | Teste da equipe da Unifique |
+| Aguardando Publicação em Hml | Homologação do negócio | Aguardando deploy em homologação |
+| Em Deploy HML | Homologação do negócio | Deploy em homologação |
+| Deploy Pronto, Pronto Deploy | Homologação do negócio | Deploy em homologação pronto |
+| Em Homologação, Homologação, Validação | Homologação do negócio | Homologação do negócio |
+| Homologação Pronto | Homologação do negócio | Homologação pronta |
+| Aguardando GMUD | Produção | Aguardando GMUD |
+| Preparar RDM, Validar RDM, Criação da RDM, RDM, GMUD, Aplicando GMUD | Produção | Preparação da mudança (RDM e GMUD) |
+| Pre Release, Pre Release Kerdos, Pre-Release, Em validação (BETA) | Produção | Pré-release e beta |
+| Aguardando Deploy, Aguardando Publicação, Ready to Release, Aguardando produção | Produção | Aguardando publicação |
+| Em Deploy, Release, Publicação APPLE e GOOGLE | Produção | Publicação |
+| Concluído, Concluídos, Done, Em Produção | Produção | Em produção |
+
+"Pronto" sem complemento vai pela fase gravada, que já é a da coluna de trabalho anterior na raia (regra 3 do 105); por isso não precisa reler raia e ordem. Coluna com nome fora desta tabela, ou com nome nela e fase diferente da linha, **não entra no mapa**: vai para a lista de perguntas da 7.3 com o `coluna_id`, e o bug dela fica com a fase e sem etapa (nota `etapa_sem_mapa`). "Ready to Archive" e "Reavaliar" ficam fora da tabela de propósito (7.3).
+
+**Resultado sobre as 347 linhas:** **304 entram no mapa** e **43 ficam fora**, como pergunta ao dono (7.3): 38 "Ready to Archive", 1 "Reavaliar", 2908 e 2910 (já perguntadas) e duas novas, 2913 "Bloqueado" e 2914 "Aguardando RDM". Nenhuma linha da k623b-c veio sem nome ou sem quadro. Por quadro, mapeadas / linhas: 23 = 101/112, 24 = 64/71, 25 = 60/68, 27 = 26/29, 31 = 31/37, 35 = 6/9, 79 = 16/21.
+
+**Mapa completo** (o que o L2a grava em `etapa_deteccao_coluna`: `codigo` = `coluna_id`, `rotulo` = etapa). Ids na ordem da k623b-c (fluxo e ordem dentro do quadro). A fase de cada id é a gravada hoje na tabela de fases e é igual a `FASE_DA_ETAPA` da etapa em todas as linhas (é a própria chave da regra):
+
+| # | Etapa | Fase | Quadro | coluna_id | Qtd |
+|---|---|---|---|---|---|
+| 1 | Desenvolvimento | Desenvolvimento | 23 | 1676, 1731, 1744, 1986, 1997, 2099, 2192, 2279, 2393, 2413, 2499, 2518, 2542, 2586, 3077, 1604, 400 | 17 |
+| 1 | Desenvolvimento | Desenvolvimento | 24 | 683, 690, 1294, 1410, 1507, 1510, 1780, 1972, 2258, 2332, 2359, 2432, 2627, 405, 410 | 15 |
+| 1 | Desenvolvimento | Desenvolvimento | 25 | 1068, 1487, 1525, 1559, 1886, 2036, 2040, 2161, 2236, 2246, 2300, 2304, 2323, 2343, 2438, 2462, 2481, 2486, 2524 | 19 |
+| 1 | Desenvolvimento | Desenvolvimento | 27 | 1475, 1945, 1835, 1934, 1823, 1845, 440 | 7 |
+| 1 | Desenvolvimento | Desenvolvimento | 31 | 1643, 1711, 1718, 1761, 1764, 1771, 3112, 3115, 3135, 3138, 1623, 1659, 465 | 13 |
+| 1 | Desenvolvimento | Desenvolvimento | 35 | 1926, 485 | 2 |
+| 1 | Desenvolvimento | Desenvolvimento | 79 | 2808, 2907 | 2 |
+| 2 | Desenvolvimento pronto | Desenvolvimento | 23 | 2163, 1998, 2281, 2394, 2500, 2543, 2587, 1605 | 8 |
+| 2 | Desenvolvimento pronto | Desenvolvimento | 24 | 684, 691, 1295, 1508, 1511, 2259, 2360 | 7 |
+| 2 | Desenvolvimento pronto | Desenvolvimento | 25 | 2041, 2305 | 2 |
+| 2 | Desenvolvimento pronto | Desenvolvimento | 27 | 1836 | 1 |
+| 2 | Desenvolvimento pronto | Desenvolvimento | 31 | 1712, 1719, 1762, 1765, 3116, 3136, 1624, 1660 | 8 |
+| 3 | Construção com IA | Desenvolvimento | 79 | 3170 | 1 |
+| 4 | Construção pronta | Desenvolvimento | 79 | 3171 | 1 |
+| 5 | Aguardando revisão | Revisão de código | 27 | 1468, 1935, 1824 | 3 |
+| 6 | Revisão de código | Revisão de código | 23 | 2165, 2005, 2285, 2396, 2545, 2589, 1691 | 7 |
+| 6 | Revisão de código | Revisão de código | 24 | 686, 1296, 2260, 2361 | 4 |
+| 6 | Revisão de código | Revisão de código | 25 | 1489, 1887, 2162, 2442, 2301, 2324, 2344, 2439 | 8 |
+| 6 | Revisão de código | Revisão de código | 27 | 1936, 1826 | 2 |
+| 6 | Revisão de código | Revisão de código | 79 | 2909, 3172 | 2 |
+| 7 | Revisão pronta | Revisão de código | 23 | 2166, 2006, 2286, 2397, 2546, 2590, 1692 | 7 |
+| 7 | Revisão pronta | Revisão de código | 24 | 689, 1297, 2261, 2362 | 4 |
+| 7 | Revisão pronta | Revisão de código | 25 | 1490, 2038, 2443, 2302 | 4 |
+| 7 | Revisão pronta | Revisão de código | 27 | 1827 | 1 |
+| 7 | Revisão pronta | Revisão de código | 79 | 3173 | 1 |
+| 8 | Aguardando teste | Teste interno | 27 | 1946, 1937 | 2 |
+| 9 | Teste interno | Teste interno | 23 | 1987, 2280, 2455 | 3 |
+| 9 | Teste interno | Teste interno | 24 | 1298, 1973, 2262, 2363 | 4 |
+| 9 | Teste interno | Teste interno | 25 | 1563, 2248, 2325, 2345 | 4 |
+| 9 | Teste interno | Teste interno | 27 | 1795, 1828 | 2 |
+| 9 | Teste interno | Teste interno | 79 | 2911 | 1 |
+| 10 | Teste pronto | Teste interno | 25 | 1564 | 1 |
+| 11 | Teste da equipe da Unifique | Teste interno | 24 | 1512 | 1 |
+| 12 | Aguardando deploy em homologação | Homologação do negócio | 24 | 1592 | 1 |
+| 13 | Deploy em homologação | Homologação do negócio | 23 | 2164, 2000, 2282, 2398, 2547, 2591, 1775 | 7 |
+| 14 | Deploy em homologação pronto | Homologação do negócio | 23 | 1989, 2001, 2283, 2399, 2548, 2592, 1776 | 7 |
+| 15 | Homologação do negócio | Homologação do negócio | 23 | 1745, 1988, 2002, 2284, 2400, 2506, 2549, 2593, 2016, 2456 | 10 |
+| 15 | Homologação do negócio | Homologação do negócio | 24 | 1514, 1974, 1416 | 3 |
+| 15 | Homologação do negócio | Homologação do negócio | 27 | 2313 | 1 |
+| 15 | Homologação do negócio | Homologação do negócio | 35 | 1919 | 1 |
+| 15 | Homologação do negócio | Homologação do negócio | 79 | 2809, 3174 | 2 |
+| 16 | Homologação pronta | Homologação do negócio | 23 | 2003, 2401, 2550, 2594 | 4 |
+| 17 | Aguardando GMUD | Produção | 23 | 2008, 2404, 2553, 2597, 1912 | 5 |
+| 18 | Preparação da mudança (RDM e GMUD) | Produção | 23 | 2167, 1991, 2007, 2287, 2288, 2403, 2552, 2596, 1911 | 9 |
+| 18 | Preparação da mudança (RDM e GMUD) | Produção | 24 | 2168, 1418, 1513 | 3 |
+| 18 | Preparação da mudança (RDM e GMUD) | Produção | 25 | 2531 | 1 |
+| 18 | Preparação da mudança (RDM e GMUD) | Produção | 79 | 2917 | 1 |
+| 19 | Pré-release e beta | Produção | 24 | 696, 1304, 2610, 2240, 2265, 2365 | 6 |
+| 19 | Pré-release e beta | Produção | 25 | 2314, 2326, 2346 | 3 |
+| 19 | Pré-release e beta | Produção | 31 | 1721 | 1 |
+| 19 | Pré-release e beta | Produção | 79 | 2915, 2916 | 2 |
+| 20 | Aguardando publicação | Produção | 24 | 2444 | 1 |
+| 20 | Aguardando publicação | Produção | 25 | 2532 | 1 |
+| 20 | Aguardando publicação | Produção | 27 | 1837, 1861 | 2 |
+| 20 | Aguardando publicação | Produção | 31 | 1766 | 1 |
+| 21 | Publicação | Produção | 23 | 2457 | 1 |
+| 21 | Publicação | Produção | 25 | 2210, 2027 | 2 |
+| 22 | Em produção | Produção | 23 | 1677, 1732, 1746, 1983, 1995, 2100, 2193, 2289, 2405, 2415, 2511, 2519, 2554, 2598, 396, 401 | 16 |
+| 22 | Em produção | Produção | 24 | 680, 978, 1305, 1407, 1515, 1781, 1967, 2052, 2266, 2333, 2368, 2433, 2635, 406, 411 | 15 |
+| 22 | Em produção | Produção | 25 | 1069, 2534, 1526, 1560, 1866, 2045, 2114, 2237, 2244, 2309, 2327, 2347, 2440, 2464, 2527 | 15 |
+| 22 | Em produção | Produção | 27 | 1473, 1798, 1831, 1846, 2188 | 5 |
+| 22 | Em produção | Produção | 31 | 1644, 1722, 1767, 2311, 3117, 3140, 461, 466 | 8 |
+| 22 | Em produção | Produção | 35 | 1927, 1932, 486 | 3 |
+| 22 | Em produção | Produção | 79 | 2810, 2918, 3154 | 3 |
+
+Contagem por etapa (soma 304): Desenvolvimento 75, Desenvolvimento pronto 26, Construção com IA 1, Construção pronta 1, Aguardando revisão 3, Revisão de código 23, Revisão pronta 17, Aguardando teste 2, Teste interno 14, Teste pronto 1, Teste da equipe da Unifique 1, Aguardando deploy em homologação 1, Deploy em homologação 7, Deploy em homologação pronto 7, Homologação do negócio 17, Homologação pronta 4, Aguardando GMUD 5, Preparação da mudança 14, Pré-release e beta 12, Aguardando publicação 5, Publicação 3, Em produção 65.
+
+As 39 linhas confirmadas pelo L0 na versão anterior desta seção (1744, 2549, 1912, 410, 690, 1297, 2261, 2362, 1298, 1512, 696, 1304, 411, 2236, 1563, 1835, 1845, 1934, 1836, 1935, 1936, 1937, 1795, 1828, 2313, 1837, 1473, 1798, 1623, 485, 1919, 486, 2808, 3170, 3171, 3172, 3173, 3174, 3154) estão todas no mapa, com a mesma etapa e o mesmo quadro: a lista completa não contradiz nenhuma.
+
+Leitura para o review (aplicação mecânica, sem pergunta): 2038 "Pronto" (quadro 25, fluxo 223) tem fase Revisão de código e vem logo depois de "Em andamento" (2036) na raia 2035; a coluna de ordem 6, entre as duas, não está na tabela de fases. Pela regra (fase gravada manda) ela é "Revisão pronta". O mesmo vale para 689 "Pronto" (quadro 24, fluxo 105), depois de "Code Review" 686.
+
+**Oráculos novos do L2a** (somam aos da §3): (a) toda etapa de `ETAPAS_DETECCAO` tem pelo menos um `coluna_id` na seção `etapa_deteccao_coluna` (é a regra de corte, executável); (b) a seção tem exatamente os 304 ids da tabela acima, cada um com a etapa da tabela; (c) nenhum dos 43 ids da 7.3 está no mapa enquanto o dono não responder.
+
+### 7.3 Colunas que não cabem na regra: perguntas ao dono
+
+Não encaixadas. Cada uma vai ao dono em texto simples; até a resposta, o bug conta na fase e fica sem etapa.
+
+1. **Coluna 2908, "Aguardando CR", quadro 79 (fluxo 311).** Na tabela de fases ela é de Desenvolvimento, mas o nome diz "esperando a revisão", que no desenho é a etapa "Aguardando revisão", da fase Revisão de código. No 105 ela tinha outro nome (entrou no grupo de Desenvolvimento). Pergunta: o card nessa coluna conta como (a) "Desenvolvimento pronto", espera depois do desenvolvimento, sem mudar a fase; ou (b) "Aguardando revisão", o que muda a fase dessa coluna para Revisão de código (nova versão de critério também nas fases do O15)? Minha recomendação é (a): nenhuma coluna troca de fase e é a mesma espera vista do outro lado.
+2. **Coluna 2910, "Aguardando QA", quadro 79 (fluxo 311).** Na tabela de fases é de Revisão de código, mas o nome diz "esperando o teste", que no desenho é a etapa "Aguardando teste", da fase Teste interno. Pergunta: conta como (a) "Revisão pronta", sem mudar a fase; ou (b) "Aguardando teste", mudando a fase dessa coluna para Teste interno (nova versão de critério nas fases)? Recomendo (a), pelo mesmo motivo.
+3. **"Ready to Archive" (38 colunas, todos os 7 quadros, fase Produção).** É a coluna em que o card entregue espera ser arquivado. Pergunta: conta como (a) "Em produção"; ou (b) fica sem etapa (o bug conta em Produção e aparece em "N bugs com fase não têm etapa")? Para bug aberto depois da entrega não muda nada: a regra 2.2 já põe em "Em produção" quem está fora de uma etapa de Produção. Recomendo (a). Os 38 `coluna_id` (k623b-c): quadro 23: 1678, 1747, 1984, 1996, 2194, 2290, 2406, 2416, 2512, 397, 402; quadro 24: 1306, 1408, 1782, 2053, 2434, 412; quadro 25: 1070, 1499, 1527, 2046, 2115, 2238, 2491, 2528; quadro 27: 1474, 1799, 1847; quadro 31: 1645, 1705, 1756, 1773, 462, 467; quadro 35: 1928, 1933, 487; quadro 79: 2920.
+4. **Coluna 2267, "Reavaliar", quadro 24 (fluxo 243, seção entregue, fase Produção, 1 entrada no 105).** O nome sugere que o card voltou para ser reavaliado, não que está em produção. Pergunta: conta como (a) "Em produção"; ou (b) fica sem etapa? Recomendo (b): o nome não diz que o card está em produção, e com 1 entrada o efeito é nenhum.
+5. **Coluna 2913, "Bloqueado", quadro 79 (fluxo 311, seção entregue, papel entrega, fase Produção).** Nova nesta lista (o nome não está na tabela da 7.2). Fica na raia de entrega 2912, ao lado de "Aguardando RDM", "RDM", "Pre Release Kerdos", "Em validação (BETA)" e "Concluído". Pergunta: o card nessa coluna conta como (a) sem etapa (o bug conta em Produção e entra em "N bugs com fase não têm etapa"); ou (b) "Em produção"? Recomendo (a): "bloqueado" diz que o card parou, não em que etapa estava; para bug aberto depois da entrega não muda nada, a regra 2.2 já põe em "Em produção".
+6. **Coluna 2914, "Aguardando RDM", quadro 79 (fluxo 311, seção entregue, papel entrega, fase Produção).** Nova nesta lista: o nome não está na tabela da 7.2 (lá só há "Aguardando GMUD"). Pergunta: conta como (a) "Aguardando GMUD", espera antes da papelada da mudança, mesma fase; (b) "Preparação da mudança (RDM e GMUD)", atividade; ou (c) sem etapa? Recomendo (a): é uma espera (decisão 2.3) e vem antes da coluna "RDM" (2917) na mesma raia, que já é Preparação da mudança; nenhuma etapa nova e nenhuma fase muda.
+
+Total fora do mapa: 43 `coluna_id` (38 + 1 + 2908, 2910, 2913, 2914). As perguntas 1 a 4 já foram ao dono; só a 5 e a 6 são novas. Nenhuma outra coluna da k623b-c ficou fora da tabela da 7.2.
+
+**Fora da etapa, para registro (não é pergunta desta etapa):** a coluna 3219, "Em Análise Técnica", quadro 79, papel trabalho, tem 1 bug e não está na tabela de fases (coluna nova, `fase_sem_mapa`); a 1874 aparece sem linha vigente em `ref_coluna` (3 bugs). Mapear coluna nova é mudança da tabela de fases, outra versão de critério, fora da K-623b.
+
+### 7.4 Data do critério para o L2b
+
+A data é um fato a observar, não a escolher: **o dia da primeira `bm:projetar` na homolog com a lista `etapa_deteccao_coluna` carregada pelo `bm:ref-sync`**, confirmada pelo dono (como a do 105). Até lá vale a provisória que o L1 já gravou, `criterio-2026-11-27-o15-etapa-coluna` com `data: '2026-11-27'` (`packages/metricas/src/core/criterios.ts`). O L2b não escolhe outra: grava em `businessmap-dominio.json` a `versao_criterio` com a mesma data do `criterios.ts` (as duas sempre iguais) e, se a primeira projeção cair em outro dia, a correção é uma troca de id e data nos dois arquivos, antes da release `homolog` para `main`. O arquivo da k623b-c chegou (mapa completo na 7.2); o L2a pode gravar os 304 ids já, com os 43 da 7.3 fora (oráculo c), e acrescenta os que o dono mandar encaixar como linha nova, sem versão de critério à parte se ainda não houve projeção na homolog. A primeira projeção não será em 27/11; espere a troca.
 
 ## Segurança, observabilidade, testabilidade
 

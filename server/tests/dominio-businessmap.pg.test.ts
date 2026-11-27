@@ -67,9 +67,8 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       expect(doCampo).toBe(45);
       const comCentroCusto = a.setores.filter((v) => v.centro_custo !== undefined).length;
       expect(comCentroCusto).toBe(4);
-      const esperadas = doCampo + a.setores.length + comCentroCusto + a.prioridade_severidade.length + a.fase_deteccao_coluna.length + a.motivo_bloqueio.length + a.tamanho_regua.length;
+      const esperadas = doCampo + a.setores.length + comCentroCusto + a.prioridade_severidade.length + a.fase_deteccao_coluna.length + a.etapa_deteccao_coluna.length + a.motivo_bloqueio.length + a.tamanho_regua.length;
       expect(await sincronizarDominioBm(pool, S, real, D1, AGORA)).toMatchObject({ campos: 3, inseridas: esperadas, fechadas: 0, versaoRegistrada: true });
-      expect(esperadas).toBe(480);
       expect((await linhas(c, 'campo_customizado')).map((l) => [l.codigo, l.rotulo])).toEqual([['48', 'causa_raiz'], ['49', 'origem_demanda'], ['51', 'responsabilidade_atraso']]);
       for (const campo of a.campos) {
         expect((await linhas(c, campo.coluna)).map((l) => l.codigo).sort()).toEqual(campo.valores.map((v) => v.codigo).sort());
@@ -92,6 +91,7 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       expect([...mapa.get('51')!.keys()].filter((k) => /^\d+$/.test(k)).sort()).toEqual(['137', '138', '139']);
       expect(mapa.get('49')!.get('114')).toBeUndefined();
       expect((await linhas(c, 'fase_deteccao_coluna')).length).toBe(a.fase_deteccao_coluna.length);
+      expect((await linhas(c, 'etapa_deteccao_coluna')).length).toBe(a.etapa_deteccao_coluna.length);
       expect((await linhas(c, 'tamanho_regua')).length).toBe(63);
       expect((await linhas(c, 'prioridade_severidade')).map((l) => [l.codigo, l.rotulo, l.vigente_ate])).toEqual([
         ['1', 'Crítica', null], ['2', 'Alta', null], ['3', 'Média', null], ['4', 'Baixa', null]]);
@@ -103,7 +103,7 @@ d('bm:ref-sync contra PostgreSQL (papel dspd_ref, vigência, versão de critéri
       const metricas = (await c.query(
         `SELECT m.metrica_id FROM ${S.core}.ref_versao_criterio v JOIN ${S.core}.ref_versao_criterio_metrica m USING (versao_id) WHERE v.referencia = $1`,
         [referenciaDaVersaoBm(real.sha256, D1)])).rows.map((r) => r.metrica_id);
-      expect(metricas).toEqual([]);
+      expect(metricas).toEqual(['O15']);
       expect(await sincronizarDominioBm(pool, S, real, D2, AGORA)).toMatchObject({ inseridas: 0, fechadas: 0, versaoRegistrada: false });
       expect(await versoes(c, real.sha256)).toBe(1);
     });

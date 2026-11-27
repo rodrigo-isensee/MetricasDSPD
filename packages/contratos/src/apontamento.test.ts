@@ -376,6 +376,32 @@ describe('consulta de GET /api/apontamento (CA-AP-6: estrita e sem eco)', () => 
     expect(r.subtarefa).toEqual(['em-subtarefa'])
   })
 
+  it('modo (K-600): opcional; sem modo a consulta antiga segue válida, inclusive projeto com equipe e setor', () => {
+    expect(q({ projeto: '10', equipe: 'time-alfa', setor: 'plataformas-digitais' }).success).toBe(
+      true,
+    )
+    expect(q({ modo: 'projeto', projeto: '10' }).success).toBe(true)
+    expect(q({ modo: 'equipe', equipe: 'time-alfa', setor: 'plataformas-digitais' }).success).toBe(
+      true,
+    )
+    expect(q({ modo: 'equipe', projeto: '' }).success).toBe(true)
+    expect(q({ modo: 'tudo' }).success).toBe(false)
+  })
+
+  it('modo (K-600): a mistura é 400 só com o caminho do campo, sem eco do valor', () => {
+    for (const [c, campo] of [
+      [{ modo: 'projeto', equipe: 'valor-secreto-1' }, 'equipe'],
+      [{ modo: 'projeto', setor: 'valor-secreto-2' }, 'setor'],
+      [{ modo: 'equipe', projeto: '987654' }, 'projeto'],
+    ] as const) {
+      const r = q(c)
+      expect(r.success).toBe(false)
+      if (r.success) continue
+      expect(r.error.issues.map((i) => i.path.join('.'))).toEqual([campo])
+      expect(JSON.stringify(r.error.issues)).not.toMatch(/valor-secreto|987654/)
+    }
+  })
+
   it('chave desconhecida, pessoa com nome e valores fora do domínio são 400', () => {
     expect(q({ nome: 'x' }).success).toBe(false)
     expect(q({ pessoa: 'Maria' }).success).toBe(false)

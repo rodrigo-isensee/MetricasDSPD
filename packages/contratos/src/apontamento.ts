@@ -145,6 +145,33 @@ function conferirJanela(
     })
 }
 
+/** Modos de recorte da aba (K-600): por projeto, ou por setor e equipe (pessoas do time). */
+export const MODOS_APONTAMENTO = ['projeto', 'equipe'] as const
+export type ModoApontamento = (typeof MODOS_APONTAMENTO)[number]
+
+const vazio = (v: readonly unknown[] | undefined): boolean => v === undefined || v.length === 0
+
+/** Exclusão presa ao `modo` (só quando ele vem; sem `modo` seria endurecer a entrada). 400 só com `path`, sem eco do valor. */
+function conferirModo(
+  c: {
+    modo?: ModoApontamento | undefined
+    projeto?: string[] | undefined
+    equipe?: string[] | undefined
+    setor?: string[] | undefined
+  },
+  ctx: z.RefinementCtx,
+): void {
+  const proibidos =
+    c.modo === 'projeto'
+      ? (['equipe', 'setor'] as const)
+      : c.modo === 'equipe'
+        ? (['projeto'] as const)
+        : []
+  for (const campo of proibidos)
+    if (!vazio(c[campo]))
+      ctx.addIssue({ code: 'custom', path: [campo], message: 'Filtro do outro modo' })
+}
+
 /**
  * Consulta de `GET /api/apontamento`. Sem `de`/`ate`, o servidor usa o período padrão do painel
  * (P-3 do UX: 12 semanas); janela máxima de 12 meses (366 dias). `diarioDe`/`diarioAte`: janela do mapa diário
@@ -160,6 +187,8 @@ export const consultaApontamentoSchema = z
     tipo: lista(idNumerico, 50).optional(), // type_id
     equipe: lista(idEquipe, 50).optional(), // slug do time do card (097 L2); só recorte, nunca agrupamento
     setor: lista(idEquipe, 50).optional(), // slug do setor do quadro do card (097 K-337); só recorte, nunca agrupamento
+    /** K-600: modo de recorte. Opcional (aditivo): sem `modo` a consulta vale como antes; com `modo`, os filtros do outro modo são recusados. */
+    modo: z.enum(MODOS_APONTAMENTO).optional(),
     subtarefa: lista(codigo, 50).optional(),
     subgrupo: lista(codigo, 50).optional(),
     qualidade: lista(filtroQualidadeSchema, 6).optional(),
@@ -171,6 +200,7 @@ export const consultaApontamentoSchema = z
   })
   .strict()
   .superRefine((c, ctx) => {
+    conferirModo(c, ctx)
     conferirJanela(c.de, c.ate, JANELA_MAXIMA_DIAS, ['de', 'ate'], ctx)
     conferirJanela(
       c.diarioDe,

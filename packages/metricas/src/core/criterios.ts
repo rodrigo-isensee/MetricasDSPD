@@ -272,6 +272,19 @@ export const VERSAO_CRITERIO_O15_FASE_DADO_REAL: VersaoCriterio = {
 }
 
 /**
+ * Pedido 113, K-623b (decisão do dono de 2026-11-26 22:01; lista final de 2026-11-27 09:27 a 09:29): o O15 passou a mostrar também a etapa em
+ * que o bug foi achado. A data é a da primeira projeção com a tabela de etapas na homolog (o dono confirma, como na do pedido 105); até lá,
+ * a data do PR, que o merge corrige se escorregar.
+ */
+export const VERSAO_CRITERIO_O15_ETAPA_COLUNA: VersaoCriterio = {
+  id: 'criterio-2026-11-27-o15-etapa-coluna',
+  data: '2026-11-27',
+  descricao:
+    'O O15 passou a mostrar também a etapa em que o bug foi achado: a coluna do quadro em que estava o card da demanda quando o bug foi aberto, agrupada nas etapas que os quadros separam, com as colunas de espera (aguardando e pronto) em etapas próprias; bug aberto depois da entrega fica na etapa de produção em que o card estava; fases, contenção e escape não mudaram',
+  afeta: ['O15'],
+}
+
+/**
  * Pedido 105 (D2): o campo "Prioridade ajustada manualmente?" passa a alimentar o S3 (`ajustesManuais`) e o S7; só "Sim" conta, e a coleta não
  * separa "Não" de campo vazio. Antes o S3 publicava `ajustesManuais: null` e o S7 não tinha dado real.
  */
@@ -638,6 +651,17 @@ export const VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (K-768, decisão do dono K-750 = 1a, 2026-11-26): o sinal "entrada acima da saída" do O7 passa a somar todos os meses mostrados, e não os 3 últimos.
+ */
+export const VERSAO_CRITERIO_O7_MESES_MOSTRADOS: VersaoCriterio = {
+  id: 'criterio-2026-11-27-o7-meses-mostrados',
+  data: '2026-11-27',
+  descricao:
+    'O7: o sinal "entrada acima da saída" passa a somar todos os meses mostrados no período, e não só os 3 últimos',
+  afeta: ['O7'],
+}
+
+/**
  * Versão de critério do apontamento (aba Apontamento e Regularidade do apontamento, pedido 113): não é métrica do
  * catálogo (`afeta` vazio), então fica fora de `VERSOES_DA_BIBLIOTECA` e nunca marca gráfico de métrica. A marca T2.6
  * da aba lê estas versões; `ocultaNaHomologacao` (42a) diz que o registro existe no código e a marca só aparece em
@@ -799,6 +823,18 @@ export const VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE: VersaoCriterio
   ],
 }
 
+/**
+ * Pedido 118 (K-755, decisão do dono P-K728-1 = 1a, 2026-11-26): o O11 (previsão de backlog pronto) e o T6 passam a contar o Bug interno na vazão semanal, coerente com o O4 (K-728).
+ * O numerador do O11 (`prontos`) já contava todos os tipos; só o denominador (vazão) muda.
+ */
+export const VERSAO_CRITERIO_VAZAO_COM_BUG_INTERNO: VersaoCriterio = {
+  id: 'criterio-2026-11-27-vazao-com-bug-interno',
+  data: '2026-11-27',
+  descricao:
+    'O11 e T6 passaram a contar o Bug interno na vazão semanal, como o O4 (antes, só demanda entregável ao solicitante); a mediana de vazão, as semanas de backlog pronto e as previsões do T6 mudam',
+  afeta: ['O11', 'T6'],
+}
+
 /** Versões de critério que pertencem à biblioteca (constantes únicas); somam-se às da base, sem repetir id. */
 export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_PARADOS_V1,
@@ -822,6 +858,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_S1_S9_ESPERAS_PENDENCIA,
   VERSAO_CRITERIO_S1_DADO_REAL,
   VERSAO_CRITERIO_O15_FASE_DADO_REAL,
+  VERSAO_CRITERIO_O15_ETAPA_COLUNA,
   VERSAO_CRITERIO_AJUSTE_PRIORIDADE_DADO_REAL,
   VERSAO_CRITERIO_MOTIVOS_PROC_DADO_REAL,
   VERSAO_CRITERIO_O18_VINCULOS,
@@ -849,10 +886,12 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O1_LIMITE_DE_TODOS_OS_TIMES,
   VERSAO_CRITERIO_T7_SEM_PROJETO_NAO_CONTA,
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
+  VERSAO_CRITERIO_O7_MESES_MOSTRADOS,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
   VERSAO_CRITERIO_E5_PORTFOLIO,
   VERSAO_CRITERIO_O4_BUG_INTERNO,
+  VERSAO_CRITERIO_VAZAO_COM_BUG_INTERNO,
   VERSAO_CRITERIO_SISTEMA_INATIVO_JUNTO,
   VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,

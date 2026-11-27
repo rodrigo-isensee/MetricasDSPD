@@ -2,14 +2,14 @@
   "versao": 1,
   "versao_criterio": {
     "dominio": "businessmap",
-    "descricao": "113:centro-de-custo-do-setor (K-600 L3): lista setor_centro_custo (centro de custo -> nome do setor) em ref_dominio, sem mudança de cálculo",
-    "motivo": "Pedido 113, K-600 L3, decisão 16a do dono: o centro de custo de cada setor entra no domínio para o L4 ligar o centro ao setor. É só uma lista nova de referência; nenhum cálculo, percentil ou previsão muda, por isso a versão não marca métrica (afeta vazio, como a do campo 48)",
-    "referencia": "pedido 113, K-600 L3, decisão 16a (centro de custo de cada setor)",
-    "afeta": []
+    "descricao": "113:criterio-2026-11-27-o15-etapa-coluna (K-623b L2a): lista etapa_deteccao_coluna (coluna_id -> etapa do bug) em ref_dominio; o O15 passa a mostrar a etapa",
+    "motivo": "Pedido 113, K-623b, decisões do dono de 2026-11-26 e 2026-11-27: o O15 mostra também a etapa em que o bug foi achado, pela coluna do card da demanda; o mapa coluna_id -> etapa (346 colunas, só a 2267 fica sem etapa) entra no domínio. Fases, contenção e escape não mudam",
+    "referencia": "pedido 113, K-623b L2a, docs/architecture/113-k623b-etapa-do-defeito.md 7.2 e respostas do dono de 27/11",
+    "afeta": ["O15"]
   },
   "schema": "dspd_bm",
   "tabela": "ref_dominio",
-  "regra": "campos: lista de campos customizados, cada um com field_id (só dígitos), type (só os tipos de seleção única da lista positiva do código), coluna (enum fechado de colunas de lista de dim_card) e valores (codigo e rotulo, o rótulo é o valor exato recebido). Os fields 36 (ID Acelerato) e 42 (Responsável CR) são proibidos. Gravação em ref_dominio: campo_customizado com codigo = field_id e rotulo = coluna, e uma lista por coluna. motivo_bloqueio: mapa reason_id (codigo, só dígitos) -> um dos 11 motivos habilitados no BusinessMap (rotulo, texto exato de MOTIVOS_BLOQUEIO; decisão B do dono, 2026-11-16, ids 5 e 8 desativados ficam fora); motivo sem entrada ou nulo aparece como não classificado; vários reason_id podem levar ao mesmo motivo; nunca texto livre. setores: mapa quadro_id (codigo, só dígitos) -> nome do setor SEM o sobrenome do responsável (rotulo; recusado se terminar em hífen e maiúsculas); sem quadro nem rótulo repetido; o nome do quadro no BusinessMap nunca é lido; preenchido com os nomes que o dono passou (P-097-9; o quadro 35 fica fora até a P-097-10); gravação em ref_dominio com campo setor_quadro; prioridade_severidade: mapa priority do card (codigo, inteiro de 1 a 3 dígitos sem zero à esquerda) -> severidade (rotulo, uma de Crítica, Alta, Média, Baixa); 1 Critical, 2 High, 3 Average, 4 Low (OpenAPI v2); priority nulo = sem severidade; valor fora do mapa é recusado e contado, nunca vira Low. versao_criterio.afeta: métricas marcadas nos gráficos (T2.6). centro_custo (opcional, só dígitos, nunca de pessoa): campo setor_centro_custo, codigo = centro sem zeros à esquerda, rotulo = nome do setor; sem centro repetido; quadro só com terceiros (31 e 79) fica sem centro. fase_deteccao_coluna: mapa coluna_id (codigo, só dígitos, a folha, nunca o nome da coluna) -> uma das 5 fases do briefing 4.4 (rotulo, nome da fase); sem coluna repetida; coluna fora do mapa não tem fase (backlog e compromisso, descarte, fluxos fora das cinco fases); gravação em ref_dominio com campo fase_deteccao_coluna; o projetor usa a coluna do card pai na criação do bug e preenche dim_card.fase_deteccao sem sobrescrever a história (dim_card_versao). tamanho_regua: codigo = time_id:size (time_id de ref_time, size nativo, meio ponto com ponto, sem zero à esquerda nem à direita), rotulo = uma das 6 faixas (PP, P, M, G, GG, XG); sem chave repetida; gravação em ref_dominio com campo tamanho_regua; o projetor grava dim_card.tamanho_declarado pela régua do time do card, sem tamanho (nulo, contado) para card sem size, size fora da régua ou time sem régua, nunca M por omissão, sem sobrescrever a história (dim_card_versao). Campos 48 (causa_raiz, E7.86) e 51 (responsabilidade_atraso, E7.214), dropdown: rotulo é o texto da opção como o dono passou e codigo é o código do projeto; a seleção pode vir em value ou em values[].value_id; só o código do domínio entra, e a descrição de Outros (texto livre) nunca é lida nem gravada.",
+  "regra": "campos: lista de campos customizados, cada um com field_id (só dígitos), type (só os tipos de seleção única da lista positiva do código), coluna (enum fechado de colunas de lista de dim_card) e valores (codigo e rotulo, o rótulo é o valor exato recebido). Os fields 36 (ID Acelerato) e 42 (Responsável CR) são proibidos. Gravação em ref_dominio: campo_customizado com codigo = field_id e rotulo = coluna, e uma lista por coluna. motivo_bloqueio: mapa reason_id (codigo, só dígitos) -> um dos 11 motivos habilitados no BusinessMap (rotulo, texto exato de MOTIVOS_BLOQUEIO; decisão B do dono, 2026-11-16, ids 5 e 8 desativados ficam fora); motivo sem entrada ou nulo aparece como não classificado; vários reason_id podem levar ao mesmo motivo; nunca texto livre. setores: mapa quadro_id (codigo, só dígitos) -> nome do setor SEM o sobrenome do responsável (rotulo; recusado se terminar em hífen e maiúsculas); sem quadro nem rótulo repetido; o nome do quadro no BusinessMap nunca é lido; preenchido com os nomes que o dono passou (P-097-9; o quadro 35 fica fora até a P-097-10); gravação em ref_dominio com campo setor_quadro; prioridade_severidade: mapa priority do card (codigo, inteiro de 1 a 3 dígitos sem zero à esquerda) -> severidade (rotulo, uma de Crítica, Alta, Média, Baixa); 1 Critical, 2 High, 3 Average, 4 Low (OpenAPI v2); priority nulo = sem severidade; valor fora do mapa é recusado e contado, nunca vira Low. versao_criterio.afeta: métricas marcadas nos gráficos (T2.6). centro_custo (opcional, só dígitos, nunca de pessoa): campo setor_centro_custo, codigo = centro sem zeros à esquerda, rotulo = nome do setor; sem centro repetido; quadro só com terceiros (31 e 79) fica sem centro. fase_deteccao_coluna: mapa coluna_id (codigo, só dígitos, a folha, nunca o nome da coluna) -> uma das 5 fases do briefing 4.4 (rotulo, nome da fase); sem coluna repetida; coluna fora do mapa não tem fase (backlog e compromisso, descarte, fluxos fora das cinco fases); gravação em ref_dominio com campo fase_deteccao_coluna; o projetor usa a coluna do card pai na criação do bug e preenche dim_card.fase_deteccao sem sobrescrever a história (dim_card_versao). tamanho_regua: codigo = time_id:size (time_id de ref_time, size nativo, meio ponto com ponto, sem zero à esquerda nem à direita), rotulo = uma das 6 faixas (PP, P, M, G, GG, XG); sem chave repetida; gravação em ref_dominio com campo tamanho_regua; o projetor grava dim_card.tamanho_declarado pela régua do time do card, sem tamanho (nulo, contado) para card sem size, size fora da régua ou time sem régua, nunca M por omissão, sem sobrescrever a história (dim_card_versao). etapa_deteccao_coluna: coluna_id -> etapa (K-623b). Campos 48 (causa_raiz, E7.86) e 51 (responsabilidade_atraso, E7.214), dropdown: rotulo é o texto da opção como o dono passou e codigo é o código do projeto; a seleção pode vir em value ou em values[].value_id; só o código do domínio entra, e a descrição de Outros (texto livre) nunca é lida nem gravada.",
   "campos": [
     {
       "field_id": "48",
@@ -1620,6 +1620,1392 @@
     {
       "codigo": "3174",
       "rotulo": "Homologação do negócio"
+    }
+  ],
+  "etapa_deteccao_coluna": [
+    {
+      "codigo": "1676",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1731",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1744",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1986",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1997",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2099",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2192",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2279",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2393",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2413",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2499",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2518",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2542",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2586",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "3077",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1604",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "400",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "683",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "690",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1294",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1410",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1507",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1510",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1780",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1972",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2258",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2332",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2359",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2432",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2627",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "405",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "410",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1068",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1487",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1525",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1559",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1886",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2036",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2040",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2161",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2236",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2246",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2300",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2304",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2323",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2343",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2438",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2462",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2481",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2486",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2524",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1475",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1945",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1835",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1934",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1823",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1845",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "440",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1643",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1711",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1718",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1761",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1764",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1771",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "3112",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "3115",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "3135",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "3138",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1623",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1659",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "465",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "1926",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "485",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2808",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2907",
+      "rotulo": "Desenvolvimento"
+    },
+    {
+      "codigo": "2163",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1998",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2281",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2394",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2500",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2543",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2587",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1605",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "684",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "691",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1295",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1508",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1511",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2259",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2360",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2041",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2305",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1836",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1712",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1719",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1762",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1765",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "3116",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "3136",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1624",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "1660",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "3170",
+      "rotulo": "Construção com IA"
+    },
+    {
+      "codigo": "3171",
+      "rotulo": "Construção pronta"
+    },
+    {
+      "codigo": "1468",
+      "rotulo": "Aguardando revisão"
+    },
+    {
+      "codigo": "1935",
+      "rotulo": "Aguardando revisão"
+    },
+    {
+      "codigo": "1824",
+      "rotulo": "Aguardando revisão"
+    },
+    {
+      "codigo": "2165",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2005",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2285",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2396",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2545",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2589",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "1691",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "686",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "1296",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2260",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2361",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "1489",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "1887",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2162",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2442",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2301",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2324",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2344",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2439",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "1936",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "1826",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2909",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "3172",
+      "rotulo": "Revisão de código"
+    },
+    {
+      "codigo": "2166",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2006",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2286",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2397",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2546",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2590",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "1692",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "689",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "1297",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2261",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2362",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "1490",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2038",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2443",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2302",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "1827",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "3173",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "1946",
+      "rotulo": "Aguardando teste"
+    },
+    {
+      "codigo": "1937",
+      "rotulo": "Aguardando teste"
+    },
+    {
+      "codigo": "1987",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2280",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2455",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "1298",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "1973",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2262",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2363",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "1563",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2248",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2325",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2345",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "1795",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "1828",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "2911",
+      "rotulo": "Teste interno"
+    },
+    {
+      "codigo": "1564",
+      "rotulo": "Teste pronto"
+    },
+    {
+      "codigo": "1512",
+      "rotulo": "Teste da equipe da Unifique"
+    },
+    {
+      "codigo": "1592",
+      "rotulo": "Aguardando deploy em homologação"
+    },
+    {
+      "codigo": "2164",
+      "rotulo": "Deploy em homologação"
+    },
+    {
+      "codigo": "2000",
+      "rotulo": "Deploy em homologação"
+    },
+    {
+      "codigo": "2282",
+      "rotulo": "Deploy em homologação"
+    },
+    {
+      "codigo": "2398",
+      "rotulo": "Deploy em homologação"
+    },
+    {
+      "codigo": "2547",
+      "rotulo": "Deploy em homologação"
+    },
+    {
+      "codigo": "2591",
+      "rotulo": "Deploy em homologação"
+    },
+    {
+      "codigo": "1775",
+      "rotulo": "Deploy em homologação"
+    },
+    {
+      "codigo": "1989",
+      "rotulo": "Deploy em homologação pronto"
+    },
+    {
+      "codigo": "2001",
+      "rotulo": "Deploy em homologação pronto"
+    },
+    {
+      "codigo": "2283",
+      "rotulo": "Deploy em homologação pronto"
+    },
+    {
+      "codigo": "2399",
+      "rotulo": "Deploy em homologação pronto"
+    },
+    {
+      "codigo": "2548",
+      "rotulo": "Deploy em homologação pronto"
+    },
+    {
+      "codigo": "2592",
+      "rotulo": "Deploy em homologação pronto"
+    },
+    {
+      "codigo": "1776",
+      "rotulo": "Deploy em homologação pronto"
+    },
+    {
+      "codigo": "1745",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "1988",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2002",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2284",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2400",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2506",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2549",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2593",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2016",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2456",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "1514",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "1974",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "1416",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2313",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "1919",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2809",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "3174",
+      "rotulo": "Homologação do negócio"
+    },
+    {
+      "codigo": "2003",
+      "rotulo": "Homologação pronta"
+    },
+    {
+      "codigo": "2401",
+      "rotulo": "Homologação pronta"
+    },
+    {
+      "codigo": "2550",
+      "rotulo": "Homologação pronta"
+    },
+    {
+      "codigo": "2594",
+      "rotulo": "Homologação pronta"
+    },
+    {
+      "codigo": "2008",
+      "rotulo": "Aguardando GMUD"
+    },
+    {
+      "codigo": "2404",
+      "rotulo": "Aguardando GMUD"
+    },
+    {
+      "codigo": "2553",
+      "rotulo": "Aguardando GMUD"
+    },
+    {
+      "codigo": "2597",
+      "rotulo": "Aguardando GMUD"
+    },
+    {
+      "codigo": "1912",
+      "rotulo": "Aguardando GMUD"
+    },
+    {
+      "codigo": "2167",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "1991",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2007",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2287",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2288",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2403",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2552",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2596",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "1911",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2168",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "1418",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "1513",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2531",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "2917",
+      "rotulo": "Preparação da mudança (RDM e GMUD)"
+    },
+    {
+      "codigo": "696",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "1304",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2610",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2240",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2265",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2365",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2314",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2326",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2346",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "1721",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2915",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2916",
+      "rotulo": "Pré-release e beta"
+    },
+    {
+      "codigo": "2444",
+      "rotulo": "Aguardando publicação"
+    },
+    {
+      "codigo": "2532",
+      "rotulo": "Aguardando publicação"
+    },
+    {
+      "codigo": "1837",
+      "rotulo": "Aguardando publicação"
+    },
+    {
+      "codigo": "1861",
+      "rotulo": "Aguardando publicação"
+    },
+    {
+      "codigo": "1766",
+      "rotulo": "Aguardando publicação"
+    },
+    {
+      "codigo": "2457",
+      "rotulo": "Publicação"
+    },
+    {
+      "codigo": "2210",
+      "rotulo": "Publicação"
+    },
+    {
+      "codigo": "2027",
+      "rotulo": "Publicação"
+    },
+    {
+      "codigo": "1677",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1732",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1746",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1983",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1995",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2100",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2193",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2289",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2405",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2415",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2511",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2519",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2554",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2598",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "396",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "401",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "680",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "978",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1305",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1407",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1515",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1781",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1967",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2052",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2266",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2333",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2368",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2433",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2635",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "406",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "411",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1069",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2534",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1526",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1560",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1866",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2045",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2114",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2237",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2244",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2309",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2327",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2347",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2440",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2464",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2527",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1473",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1798",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1831",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1846",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2188",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1644",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1722",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1767",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2311",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "3117",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "3140",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "461",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "466",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1927",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1932",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "486",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2810",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2918",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "3154",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2908",
+      "rotulo": "Desenvolvimento pronto"
+    },
+    {
+      "codigo": "2910",
+      "rotulo": "Revisão pronta"
+    },
+    {
+      "codigo": "2913",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2914",
+      "rotulo": "Aguardando GMUD"
+    },
+    {
+      "codigo": "1678",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1747",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1984",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1996",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2194",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2290",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2406",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2416",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2512",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "397",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "402",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1306",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1408",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1782",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2053",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2434",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "412",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1070",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1499",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1527",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2046",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2115",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2238",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2491",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2528",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1474",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1799",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1847",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1645",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1705",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1756",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1773",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "462",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "467",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1928",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "1933",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "487",
+      "rotulo": "Em produção"
+    },
+    {
+      "codigo": "2920",
+      "rotulo": "Em produção"
     }
   ],
   "tamanho_regua": [

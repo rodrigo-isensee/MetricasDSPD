@@ -4,7 +4,7 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { analisarLista, ErroPessoaSetor, lerListaPrivada, planejar, TETO_BYTES, type Existente, type Pessoa } from '../src/modulos/businessmap/pessoa-setor/index.js';
+import { analisarArgumentosPessoaSetor, analisarLista, ErroPessoaSetor, lerListaPrivada, planejar, TETO_BYTES, type Existente, type Pessoa } from '../src/modulos/businessmap/pessoa-setor/index.js';
 
 // Pedido 113 (K-600 L4): leitura do arquivo (AB1 a AB4, M3.1 a M3.5), validação e casamento (AB5 a AB7, 17a) e diferença de vigência (AB8). SÓ dados sintéticos gerados aqui.
 const CAB = 'centro_custo;setor;cadastro;nome';
@@ -98,6 +98,13 @@ describe('113 K-600 L4: leitura do arquivo privado', () => {
 });
 
 describe('113 K-600 L4: formato, casamento e diferença', () => {
+  it('argumentos: só --arquivo, --vigente-de e --gravar; sem opção de contorno, sem eco do valor', () => {
+    expect(analisarArgumentosPessoaSetor(['--arquivo', 'a', '--vigente-de', '2026-11-23'])).toEqual({ arquivo: 'a', vigenteDe: '2026-11-23', gravar: false });
+    expect(analisarArgumentosPessoaSetor(['--arquivo', 'a', '--vigente-de', '2028-02-29']).vigenteDe).toBe('2028-02-29');
+    expect(analisarArgumentosPessoaSetor(['--gravar', '--vigente-de', '2026-11-23', '--arquivo', 'a']).gravar).toBe(true);
+    for (const ruim of [['--arquivo', 'a'], ['--arquivo', 'a', '--vigente-de', '23/11/2026'], ['--arquivo', 'a', '--vigente-de', '2026-02-30'], ['--arquivo', 'a', '--vigente-de', '2026-02-31'], ['--arquivo', 'a', '--vigente-de', '2026-13-01'], ['--arquivo', 'a', '--vigente-de', '2026-11-23', '--aceitar-sem-par']])
+      expect(mensagem(() => analisarArgumentosPessoaSetor(ruim))).toBe('uso');
+  });
   it('AB5: cabeçalho, coluna e centro fora do mapa abortam citando só linha e coluna; o marcador nunca aparece', () => {
     const marcador = 'MARCADOR-SINTETICO-NOME';
     const msgs = [

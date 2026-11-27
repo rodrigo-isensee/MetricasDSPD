@@ -2,7 +2,7 @@ import {
   CALENDARIO_PADRAO, dataIso, instanteDeIso, ordenarNeutro,
 } from '@metricas-dspd/metricas/core';
 import { derivarMarcos, direcaoDaTransicao, type ColunaDoPasso, type Passo } from '@metricas-dspd/metricas/businessmap';
-import { CLASSES_SERVICO, rotuloDoTipo, type CategoriaTipoCard, type FaseDeteccao } from '@metricas-dspd/contratos';
+import { CLASSES_SERVICO, rotuloDoTipo, type CategoriaTipoCard, type EtapaDeteccao, type FaseDeteccao } from '@metricas-dspd/contratos';
 import { COLUNAS_LISTA, VALOR_DESCONHECIDO } from './allow-list.js';
 import { ROTULO_PRODUTO_AGREGADO } from '../../plataforma/produto-agregado.js';
 import { QUADRO_PROJETOS, vigenteEm } from './referencia.js';
@@ -74,6 +74,8 @@ export interface Referencia {
   prioridades?: ReadonlyMap<string, string>;
   /** `coluna_id` -> fase de detecção do bug (105, `ref_dominio campo = 'fase_deteccao_coluna'`); vazio ou ausente = nenhum bug tem fase. Usado pela projeção da fase, depois dos cards. */
   fasesDeteccao?: ReadonlyMap<string, FaseDeteccao>;
+  /** `coluna_id` -> etapa de detecção do bug (113, K-623b, `ref_dominio campo = 'etapa_deteccao_coluna'`); vazio ou ausente = nenhum bug tem etapa. Usado pela projeção da fase, depois dos cards. */
+  etapasDeteccao?: ReadonlyMap<string, EtapaDeteccao>;
   /** Régua de tamanho por time (105, E7.102, `ref_dominio campo = 'tamanho_regua'`); vazia ou ausente = nenhum card tem tamanho. */
   reguaTamanho?: ReguaTamanho;
   /** Chave BM_TIPOS_NOME_REAL (P-113-TIPOS = 2a): ausente ou falso = `produto` grava a categoria agregada. */
@@ -137,6 +139,8 @@ export interface LinhaDimCard {
   coluna_atual_id: string | null; excluido_em: Date | null;
   classe_servico: string | null; sistema: string | null; area_solicitante: string | null; fornecedor: string | null; objetivo_estrategico: string | null;
   tamanho_declarado: string | null; responsabilidade_atraso: string | null; origem_demanda: string | null; fase_deteccao: string | null; severidade: string | null;
+  /** Etapa do bug (113, K-623b): projetada depois dos cards, pela mesma coluna do pai que dá a fase; nula aqui, o projetor preserva o valor já gravado. */
+  etapa_deteccao: string | null;
   /** Causa raiz do bug do fluxo (campo 48 do BusinessMap, dropdown; código do `ref_dominio`); nula sem o campo ou com valor fora da lista (pedido 105, E7.86). */
   causa_raiz: string | null;
   /** Prazo nativo do card (`deadline`), dia civil `AAAA-MM-DD`; nulo se ausente ou fora da forma (099-o12-deadline §2). */
@@ -439,6 +443,7 @@ export function projetarCard(e: EntradaCard, ref: Referencia): CardProjetado | n
       excluido_em: e.excluidoDetectado ? e.coletadoEm : null, data_acordada: dataAcordada(e.card.deadline, notas), origem_bug: origemBug, ...colunasDeLista(e.card, ref.camposLista, notas), classe_servico: classeDeServicoDasTags(e.card, notas),
       // 105: a fase de detecção não vem do card; é projetada depois, pela coluna do pai do bug (`projetarFasesDeteccao`). O projetor preserva o valor já gravado.
       fase_deteccao: null,
+      etapa_deteccao: null,
       tamanho_declarado: tamanho,
       // 105 (E7.100): a prioridade do painel; sem mapa, nula (nunca Média por omissão)
       severidade: severidade ?? null,

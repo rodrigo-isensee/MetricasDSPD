@@ -633,6 +633,12 @@ Depois da prova do dono (`fato_bloqueio` com 172 linhas e `evt_bloqueio` `fim` c
   - Inalterados: `fases[].fase` e `grupo`, `contencao`, `escape` (taxas com `insuficiente` abaixo de 20 bugs), `serieMensal`, `criterios` (marcação da versão `criterio-2026-11-15-o15-fase-dado-real`, `afeta = ['O15']`).
 - **Para o front (fora do meu escopo, sem alteração aqui).** O cartão `CartaoO15` já passa `contagem` ao gráfico como `number | null`; a frase "As contagens por fase estão no gráfico" (abaixo de 20 bugs) passa a ser falsa para as fases sem contagem, e a nota de `bugsSemFase` ainda não é mostrada. Decisão de texto: UX.
 - **Versão de critério (T2.6).** A primeira carga da tabela e cada troca de linha é versão de critério com `afeta = ['O15']`, marcada no gráfico. Ordem de operação do dono depois do merge: `bm:ref-sync` (carrega a tabela) e `bm:projetar` (preenche `fase_deteccao`; `--reconstruir` mantém a fase pela versão vigente).
+- **Pedido 113, K-623b L1 (etapa em que o bug foi achado; contrato aditivo, minor; a versão é da chore de pacotes que publicar o grupo, ADR 0034).** O resultado ganha dois campos opcionais; o desenho está em `docs/architecture/113-k623b-etapa-do-defeito.md`.
+  - `etapas[]` (opcional): uma linha por etapa de `ETAPAS_DETECCAO` (22, na ordem do processo, com as colunas de espera como etapas próprias), com `etapa`, `fase` (a de `FASE_DA_ETAPA`, nunca diferente da fase do bug), `contagem` (`null` abaixo de 20 bugs) e `contagemAmostraPequena` (`{ n, valor }`, de 1 a 19; ADR 0039). `TIPO_DA_ETAPA` diz, por constante do contrato, se a etapa é `atividade` ou `espera`. O campo só sai quando a projeção já gravou etapa em algum bug com fase; sem isso o resultado é o de antes.
+  - `bugsComFaseSemEtapa` (opcional, inteiro >= 0, junto de `etapas`): bugs com fase e sem etapa. Soma das linhas (`contagem` ou `contagemAmostraPequena.n`) = `base.n` menos `bugsComFaseSemEtapa`.
+  - Inalterados em forma e valor: `fases`, `contencao`, `escape`, `serieMensal`, `bugsSemFase`. Front com pin antigo descarta os campos novos.
+  - Versão de critério `criterio-2026-11-27-o15-etapa-coluna` (`afeta = ['O15']`), na biblioteca; a data definitiva é a da primeira projeção com a tabela de etapas na homolog (o dono confirma).
+  - Ainda não existe a coluna `dim_card.etapa_deteccao` nem a projeção: entram nos lotes L2a e L2b. O `DimCard.etapa_deteccao` da biblioteca é opcional até lá.
 
 ## Pedido 105, lote D2: S5, S6 e S7 com dado real (cinco fluxos do PROC)
 
@@ -734,6 +740,14 @@ Aditivo (objeto aberto): de 1 a 19 itens o valor aparece junto do irmão `<campo
 - **Espera invisível (EI_FL1, EI_FL2, EI_FL3, EI_SUST):** `segmentos[].serie[].medianasAmostraPequena?: { n, valor: { cliente, time, indicePct } }`; `cliente`, `time` e `indicePct` seguem `null`.
 - **O3:** `classes[].serieP85[].p85AmostraPequena?: { n, valor }`; `classes[].variacaoP85` ganha `atualAmostraPequena?`, `anteriorAmostraPequena?` (cada um com o `n` do seu lado) e `variacaoPctAmostraPequena?` (`n` = o menor dos dois lados, com os dois lados calculados e ao menos um abaixo de 20). `atual`, `anterior` e `variacaoPct` seguem `null` abaixo de 20.
 - **O22 (pendente):** `histograma` segue `null` abaixo de 20. O irmão exige campo novo em objeto fechado (ADR 0036) e espera a decisão de aceite na v1 ou `/api/v2`.
+
+## O7: o sinal "entrada acima da saída" soma os meses mostrados (pedido 118, K-768, decisão do dono K-750 = 1a, 27/11/2026)
+
+Mudança de critério (T2.6) com data **2026-11-27**, versão `criterio-2026-11-27-o7-meses-mostrados` (`VERSAO_CRITERIO_O7_MESES_MOSTRADOS`, `afeta`: O7). O gráfico marca a data pelo `criterios` da resposta.
+
+- **Regra nova:** `porTipo[].entradaAcimaDaSaidaNosMeses` é verdadeiro quando entrou menos saiu, somados todos os meses de `porTipo[].meses` (os mostrados, no mínimo 6), é maior que zero. Vem da biblioteca compartilhada, em `calcularO7`.
+- **Contrato aditivo (`docs/contratos/politica-de-mudanca.md` §2):** campo novo opcional em objeto aberto, compatível, sem aceite e sem `/api/v2`. O servidor sempre o envia.
+- **Campo obsoleto:** `porTipo[].entradaAcimaDaSaidaNoTrimestre` continua obrigatório, com o mesmo valor de antes (só os 3 últimos meses), para o front fixado na versão anterior. Sai numa versão que já quebre o contrato; o front novo lê só o campo novo.
 
 ## Pedido 118, K-705 L2: EI_SUST em três partes
 
