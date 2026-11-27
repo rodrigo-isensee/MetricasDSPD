@@ -555,6 +555,7 @@
 - E6.480 (tech-lead): code review do W2-F9 (K-771 e recomendados).
 - E6.481 (qa-engineer): QA do W2-F9.
 - E6.482 (ux-designer): revisão de UX dos textos do W2-F9.
+- E6.483 (node-backend): grupo 0.12.0 numa branch de integração só (L4b, K-600 modos do back, W2-B1, K-768, K-623b, W2-B3, K-760 e a subida para 0.12.0).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1664,3 +1665,9 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:42: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-138.md 8ee4204d81b783a142869f335171e7a727816e1907de31d88889afad80973276
 - 2026-11-27 15:42: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-25.md 66a0cc195c8edf0c2df107fcff155bb71056212a913fbd80f219ec3a696a00e4
 - 2026-11-27 15:42: E6.472 W2-F9 entregue (a212c801, outro repositório; K-771 e recomendados; A4 fluxo sem texto aprovado e A6 com a condição do briefing); portões E6.480 a E6.482. Assistente: o runner ainda depende de recursos do DevOps; portão e publicação rodam de novo sozinhos até 3 vezes.
+- 2026-11-27 15:43: E6.477 ponta do grupo 0.11.0 com a develop e o K-663 (e6ca79f11; conflito só em docs/api/metricas.md, tabela do E5). Mandada ao assistente como último do grupo; K-728 e K-741 vão incluídos.
+- 2026-11-27 15:44: E6.482 UX do W2-F9 aprovada com 4 recomendados (docs/ux/revisoes/118-w2f9.md): A1 cuidados do T2 conciliar a condição do briefing com o selo da decisão 11a; A2 aviso repetido no T2; A3 lead time; A4 definição de fluxo com a 1ª frase como hipótese (pergunta pronta no parecer). Viram cartão; perguntas ao dono pendentes, não bloqueantes: definição de fluxo e definição de frente concluída (briefing x código).
+- 2026-11-27 15:45: E6.479 QA do W2-B3: conteúdo provado (K-755 antes e depois, 8 de 10 mutantes mortos); reprovado só por não ter a develop atual (A1), que se resolve na montagem do grupo 0.12.0, quando todos juntam a develop; A2 e A3 recomendados viram cartão. Aguarda o review E6.478.
+- 2026-11-27 15:47: Portão 15:47: PN-4 (com K-728 e K-741) verde e na develop do back (!321 3cb6de5a); grupo 0.11.0 completo, a subida do back solta sozinha.
+- 2026-11-27 15:48: brief selado docs/briefs/118-varredura-de-sentido-node-backend-95.md 92510646b6be7e96fd804ae4ae59041cbf67fe89afbbdada63b4c0217fed5275
+- 2026-11-27 15:48: E6.476 conciliação do quadro: K-762, K-763 e K-604 para Pronto; K-557, K-599, K-615 e K-722 para Bloqueado (infraestrutura, ninguém trabalha neles hoje); contagem: Entrada 104, Em andamento 14, Code review 10, QA 2, Bloqueado 10, Pronto 574 (94 hoje). E6.483 grupo 0.12.0 numa branch de integração só (chore/118-grupo-0120) com um merge por item e a chore de versão no fim.

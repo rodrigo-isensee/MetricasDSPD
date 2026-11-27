@@ -1116,3 +1116,10 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T14:19:09-03:00 | K-568 | Em andamento | Pronto | front na homolog do front, evento 14:14 (portão, !206 7e6a2048; deploy 9711 às 14:16); E6.424 · custo total: lacuna |
 | 2026-11-27T14:19:09-03:00 | K-731 | Aguardando sua validação | Pronto | código na homolog do back 0.10.0, evento 14:15 (deploy 9710, a08ffc46); E6.424 · custo total: lacuna |
 | 2026-11-27T14:19:10-03:00 | K-761 | Entrada | QA | W1-F2 (parcial do K-761) em QA; QA E6.412 aprovado 14:18, revalidação curta do review E6.425; E6.424 |
+| 2026-11-27T15:39:09-03:00 | K-762 | Em andamento | Pronto | na homolog do back: 17f1ea7fd em origin/homolog e origin/develop (E1.0 O1 colunas sem id interno, junto do K-758); homolog 11:30 deploy 9691; E6.476 · custo total: 463926301 tokens |
+| 2026-11-27T15:41:25-03:00 | K-763 | Em andamento | Pronto | na develop do back: 7d9be695a em origin/develop (painel-real-f6 dividido em tres arquivos); ainda nao esta na origin/homolog; E6.476 · custo total: lacuna |
+| 2026-11-27T15:41:25-03:00 | K-604 | Em andamento | Pronto | na homolog do front: f3c0ab06b em gitlab-front/develop e gitlab-front/homolog (dica das barras empilhadas); E6.476 · custo total: lacuna |
+| 2026-11-27T15:44:46-03:00 | K-557 | Entrada | Bloqueado | infraestrutura (CI): o job precisa buscar a homolog com historico; item 5 do pedido do dono 27/11 15:35, ninguem trabalha nele hoje; origem Entrada; E6.476 · custo do trecho: lacuna |
+| 2026-11-27T15:44:47-03:00 | K-599 | Entrada | Bloqueado | infraestrutura: falta rodar o comando do L3 na homolog e conferir com a consulta QB (dono ou DevOps); item 5 do pedido do dono 27/11 15:35; origem Entrada; E6.476 · custo do trecho: 4173452935 tokens |
+| 2026-11-27T15:46:59-03:00 | K-615 | Entrada | Bloqueado | cota da API do BusinessMap (550 por hora) e destrave de infraestrutura; item 5 do pedido do dono 27/11 15:35; origem Entrada; E6.476 · custo do trecho: lacuna |
+| 2026-11-27T15:47:00-03:00 | K-722 | Entrada | Bloqueado | infraestrutura: medir a API real exige o ambiente com banco; item 5 do pedido do dono 27/11 15:35; origem Entrada; E6.476 · custo do trecho: lacuna |
