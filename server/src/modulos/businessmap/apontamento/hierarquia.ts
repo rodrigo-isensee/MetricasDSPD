@@ -1,6 +1,6 @@
 // Pedido 059 (K-193), A3: hierarquia do card até a iniciativa (plano 059 §3.5, C-5). Função pura sobre `dim_card.card_pai` (vínculo
 // nativo `parent`; o pai do tipo Sprint já não vale na projeção do card). Raiz preferida: o primeiro card, a partir do próprio, em
-// workflow de iniciativa (`granularidade` = projeto, H-1); sem ele, o card mais alto alcançado. Pai fora dos quadros coletados:
+// workflow de iniciativa (K-668: `NoCard.iniciativa` chega pronto de `atualizarHierarquia` = tipo Projeto no quadro do Gerente); sem ele, o card mais alto alcançado. Pai fora dos quadros coletados:
 // a cadeia para no último card conhecido e marca `raiz_fora_do_escopo`. Guarda de ciclo e profundidade máxima 10.
 
 export const PROFUNDIDADE_MAXIMA = 10;

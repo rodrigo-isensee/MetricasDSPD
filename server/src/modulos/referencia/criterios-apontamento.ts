@@ -11,6 +11,8 @@ import type { Consultavel } from '../../plataforma/db/pool.js';
 export const METRICA_ACHADOS_APONTAMENTO = 'apontamento-achados';
 /** Marca a versão como mudança do dicionário/da classificação: `lerCriterios` a lista na família `dicionario-` (a marca dos gráficos). */
 export const METRICA_DICIONARIO_APONTAMENTO = 'apontamento-dicionario';
+/** K-668 (pedido 113): marca do cartão que agrupa por projeto (AP-PROJETO); `lerCriterios` a lista junto com os achados (a mesma versão leva as duas métricas). */
+export const METRICA_PROJETO_APONTAMENTO = 'apontamento-projeto';
 export type CriterioApontamento = { referencia: string; descricao: string; motivo: string; metricas: readonly string[] };
 
 const L = LIMIARES_ACHADO_PADRAO;
@@ -42,6 +44,13 @@ export const CRITERIOS_APONTAMENTO: readonly CriterioApontamento[] = [
     descricao: 'Achado de concentração da aba Apontamento: a linha sem projeto ("Sem iniciativa") deixa de poder ser o projeto que mais concentra horas; o achado pode apontar outro projeto e traz à parte as horas sem projeto',
     motivo: 'Decisão do dono (pedido 097, 2026-11-14, opção 1a): sem projeto não é projeto. Afeta só o achado concentracao-em-projeto; a participação segue sobre o total de horas.',
     metricas: [METRICA_ACHADOS_APONTAMENTO],
+  },
+  {
+    // Pedido 113 (K-668, decisão do dono de 2026-11-26). A vigência é a da implantação na homolog (a entrada recebe a data), nunca a da decisão.
+    referencia: '113:projeto-tipo-projeto-quadro-gerente',
+    descricao: 'Projeto da aba Apontamento: só o card do tipo Projeto que está no quadro do Gerente; o resto fica sem projeto (as horas seguem nos outros cartões). Afeta o AP-PROJETO e o achado de concentração',
+    motivo: 'Decisão do dono (pedido 113, 2026-11-26, K-668): "Projeto é tudo que tem o tipo de projeto e está no board do gerente". Antes valia qualquer card de workflow de projeto, com 2.129 grupos.',
+    metricas: [METRICA_ACHADOS_APONTAMENTO, METRICA_PROJETO_APONTAMENTO],
   },
 ];
 

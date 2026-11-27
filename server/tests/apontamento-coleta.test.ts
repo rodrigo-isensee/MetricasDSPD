@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   coletarApontamentos, diaCivil, ehDomingo, menosDias, menosMeses, type DepsApontamento, type ModoApontamento,
 } from '../src/modulos/businessmap/apontamento/coleta.js';
@@ -538,6 +538,23 @@ describe('projeção: contagens do driver e esquema padrão', () => {
   it('sem esquema informado, usa o do ambiente (schemas sem prefixo)', async () => {
     const m = await montar({}, {}, { S: undefined });
     expect(await coletarApontamentos(m.deps, carga())).toMatchObject({ estado: 'sucesso' });
+  });
+});
+
+describe('K-668: aviso da hierarquia no stderr', () => {
+  const avisosDoStderr = async (opcoes: OpcoesBancoAp): Promise<{ nivel: string; evento: string }[]> => {
+    const espiao = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    try {
+      const m = await montar(opcoes, {});
+      await coletarApontamentos(m.deps, carga());
+      return espiao.mock.calls.map((c) => String(c[0])).filter((l) => l.includes('apontamento_')).map((l) => JSON.parse(l) as { nivel: string; evento: string });
+    } finally { espiao.mockRestore(); }
+  };
+  it('sem o tipo Projeto na referência: nível warn', async () => {
+    expect(await avisosDoStderr({})).toMatchObject([{ nivel: 'warn', evento: 'apontamento_tipo_projeto_ausente' }]);
+  });
+  it('com o tipo Projeto na referência: nível info', async () => {
+    expect(await avisosDoStderr({ tipoProjeto: '42' })).toMatchObject([{ nivel: 'info', evento: 'apontamento_projetos_na_hierarquia' }]);
   });
 });
 
