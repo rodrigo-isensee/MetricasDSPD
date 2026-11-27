@@ -60,4 +60,49 @@ describe('SQL do apontamento: colunas só da constante e ON CONFLICT com alvo ex
     expect(await registrarEventos(banco.pool, S, 'reaparecido', [], '2026-11-04', 1, new Date(0))).toEqual([]);
     expect(banco.chamadas).toHaveLength(0);
   });
+
+  describe('K-668 (pedido 113): projeto é só o card do tipo Projeto no quadro do Gerente', () => {
+    const cardsDe = (tipoProjeto: { tipo_id: string }[]) => criarDublePg((q) => {
+      if (q.texto.includes('ref_tipo_card')) return tipoProjeto;
+      if (q.texto.includes('FROM dspd_bm.dim_card c')) {
+        return [
+          { card_id: '1', card_pai: null, granularidade: 'projeto', quadro_id: '35', type_id: '4' }, // Projeto no 35: é projeto
+          { card_id: '2', card_pai: '1', granularidade: 'projeto', quadro_id: '35', type_id: '9' }, // outro tipo no 35: a cadeia segue para o pai
+          { card_id: '3', card_pai: null, granularidade: 'projeto', quadro_id: '7', type_id: '4' }, // Projeto fora do 35: não é
+          { card_id: '4', card_pai: null, granularidade: 'frente', quadro_id: '35', type_id: '4' }, // tipo certo, granularidade fora: não é
+        ];
+      }
+      return [];
+    });
+    const raizes = (b: ReturnType<typeof cardsDe>) => {
+      const c = b.chamadas.find((x) => x.texto.includes('UPDATE dspd_bm.dim_card_raiz'))!;
+      return JSON.parse(c.valores[0] as string) as { card_id: string; raiz_card_id: string; raiz_eh_iniciativa: boolean }[];
+    };
+    it('lê o id do tipo Projeto de ref_tipo_card pelo nome (sem número no código) e só o Projeto do quadro 35 é raiz-projeto', async () => {
+      const b = cardsDe([{ tipo_id: '4' }]);
+      const avisos: unknown[] = [];
+      await atualizarHierarquia(b.pool, S, 1, new Date(0), (a) => avisos.push(a));
+      expect(b.chamadas[0]!.valores).toEqual(['Projeto']);
+      const r = raizes(b);
+      expect(r.map((x) => [x.card_id, x.raiz_card_id, x.raiz_eh_iniciativa])).toEqual([['1', '1', true], ['2', '1', true], ['3', '3', false], ['4', '4', false]]);
+      expect(avisos).toEqual([{ evento: 'apontamento_projetos_na_hierarquia', projetos: 1 }]);
+    });
+    it('sem o tipo Projeto na referência ninguém é projeto, com aviso (nunca cai no predicado antigo)', async () => {
+      for (const ref of [[], [{ tipo_id: '4' }, { tipo_id: '5' }]]) {
+        const b = cardsDe(ref);
+        const avisos: unknown[] = [];
+        await atualizarHierarquia(b.pool, S, 1, new Date(0), (a) => avisos.push(a));
+        expect(raizes(b).every((x) => !x.raiz_eh_iniciativa)).toBe(true);
+        expect(avisos).toEqual([{ evento: 'apontamento_tipo_projeto_ausente', projetos: 0 }]);
+      }
+    });
+    it('o UPDATE do fato grava NULL em iniciativa_card_id quando a raiz não é projeto, e só mexe no que mudou', async () => {
+      const b = cardsDe([{ tipo_id: '4' }]);
+      await atualizarHierarquia(b.pool, S, 1, new Date(0));
+      const sql = b.chamadas.map((c) => c.texto).find((t) => t.includes('UPDATE dspd_bm.fato_apontamento'))!;
+      expect(sql).toContain('iniciativa_card_id = CASE WHEN n.bit = 0 THEN n.raiz ELSE NULL END');
+      expect(sql).toContain('f.iniciativa_card_id IS DISTINCT FROM (CASE WHEN n.bit = 0 THEN n.raiz ELSE NULL END)');
+      expect(sql).not.toMatch(/\bDELETE\b/);
+    });
+  });
 });

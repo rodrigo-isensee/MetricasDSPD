@@ -364,7 +364,7 @@ export async function coletarApontamentos(d: DepsApontamento, modo: ModoApontame
     if (!fatal && modo.tipo === 'incremental') await detectarExclusoes(x, desde);
     await registrarCoberturaDaExecucao(x);
     const agoraFim = d.agora();
-    await emTransacao(d.pool, (db) => atualizarHierarquia(db, S, coletaId, agoraFim));
+    await emTransacao(d.pool, (db) => atualizarHierarquia(db, S, coletaId, agoraFim, (a) => process.stderr.write(`${JSON.stringify({ nivel: a.evento === 'apontamento_tipo_projeto_ausente' ? 'warn' : 'info', ...a, coletaId })}\n`)));
 
     const { r } = x;
     await registrarContagem(d.pool, S, coletaId, 'apontamento', { lidos: r.lidos, inseridos: r.inseridos, jaExistentes: r.jaExistentes, falhas: r.invalidos });

@@ -1,6 +1,7 @@
 import type pg from 'pg';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { coletarApontamentos, type DepsApontamento, type ModoApontamento } from '../src/modulos/businessmap/apontamento/coleta.js';
+import { NOME_TIPO_PROJETO, QUADRO_PROJETOS } from '../src/modulos/businessmap/referencia.js';
 import { escopoDoWorklog } from '../src/modulos/businessmap/apontamento/gravacao.js';
 import { hmacUsuario } from '../src/modulos/businessmap/apontamento/supressao.js';
 import type { EntradaClassificacao, SaidaClassificacao } from '../src/modulos/businessmap/apontamento/registro.js';
@@ -25,6 +26,8 @@ d('059: apontamento (esquema, papéis, coleta) no PostgreSQL', () => {
   const servidores: ServidorWorklog[] = [];
   const cardsCriados: string[] = [];
   const usuarios: string[] = [];
+  /** Tipo Projeto que o CT-35 inseriu (ref_tipo_card é append-only): sai no fim, senão a primeira carga de ref_tipo_card de outro arquivo deixa de ser "vazia" (CT-5 de referencia-businessmap.pg). */
+  let tipoInserido: string | undefined;
   let faixa = 0;
   // cada teste usa uma faixa própria de ids (9 600 000 000 + 1000 por teste): nunca colide com id real nem entre testes
   const base = (): number => 9_600_000_000 + ++faixa * 1000;
@@ -39,6 +42,21 @@ d('059: apontamento (esquema, papéis, coleta) no PostgreSQL', () => {
     await dono.query(`UPDATE ${S.bm}.ctl_coleta SET tarefa = 'reconciliacao' WHERE versao_coletor IN ('ap-teste', 'bm-ap/1')`);
     await dono.query(`DELETE FROM ${S.bm}.dim_responsavel WHERE responsavel_id = ANY($1::text[])`, [usuarios]);
     await dono.query(`DELETE FROM ${S.bm}.cfg_pessoa_eliminada WHERE eliminada_em = '2026-11-04'`);
+    if (tipoInserido !== undefined) {
+      const c = await dono.connect();
+      try {
+        await c.query('BEGIN');
+        await c.query(`ALTER TABLE ${S.bm}.ref_tipo_card DISABLE TRIGGER tg_ref_tipo_card_vigencia`); // só o dono da tabela, só nesta transação
+        await c.query(`DELETE FROM ${S.bm}.ref_tipo_card WHERE tipo_id = $1`, [tipoInserido]);
+        await c.query(`ALTER TABLE ${S.bm}.ref_tipo_card ENABLE TRIGGER tg_ref_tipo_card_vigencia`);
+        await c.query('COMMIT');
+      } catch (e) {
+        await c.query('ROLLBACK');
+        throw e;
+      } finally {
+        c.release();
+      }
+    }
     await Promise.all([dono, coletor, api].map((p) => p.end()));
   });
 
@@ -53,13 +71,20 @@ d('059: apontamento (esquema, papéis, coleta) no PostgreSQL', () => {
   const n = async (sql: string, params: unknown[] = []): Promise<number> => Number((await dono.query<{ n: string }>(sql, params)).rows[0]!.n);
 
   /** Cards no escopo (`dim_card`), com pai e granularidade opcionais, e a coleta de cards "bem-sucedida" que a etapa exige. */
-  async function criarCards(lista: { id: number; pai?: number; granularidade?: string }[]): Promise<void> {
+  async function criarCards(lista: { id: number; pai?: number; granularidade?: string; quadro?: string; tipo?: string }[]): Promise<void> {
     const coleta = await novaColeta(dono, S.bm);
     for (const c of lista) {
       cardsCriados.push(String(c.id));
       await dono.query(
-        `INSERT INTO ${S.bm}.dim_card (card_id, card_pai, granularidade, coletado_em, atualizado_por_coleta_id) VALUES ($1, $2, $3, now(), $4)`,
-        [String(c.id), c.pai === undefined ? null : String(c.pai), c.granularidade ?? null, coleta]);
+        `INSERT INTO ${S.bm}.dim_card (card_id, card_pai, granularidade, quadro_id, coletado_em, atualizado_por_coleta_id) VALUES ($1, $2, $3, $4, now(), $5)`,
+        [String(c.id), c.pai === undefined ? null : String(c.pai), c.granularidade ?? null, c.quadro ?? null, coleta]);
+      // K-668: o tipo do card vem da última versão na staging (`type_id` do payload); sem `tipo`, o card não tem versão na staging
+      if (c.tipo !== undefined) {
+        await dono.query(
+          `INSERT INTO ${S.bm}.stg_card (id_origem, anterior_sk, payload_sha256, payload, quadro_id, arquivado, excluido_detectado, coletado_em, coleta_id)
+           VALUES ($1, NULL, decode($2, 'hex'), $3::jsonb, $4, false, false, now(), $5)`,
+          [String(c.id), SHA(`${c.id % 10}c`), JSON.stringify({ card_id: c.id, type_id: c.tipo }), c.quadro ?? null, coleta]);
+      }
     }
     await dono.query(`INSERT INTO ${S.bm}.ctl_coleta (tarefa, iniciado_em, finalizado_em, status, versao_coletor) VALUES ('coleta_incremental', now(), now(), 'sucesso', 'ap-teste')`);
   }
@@ -468,9 +493,18 @@ d('059: apontamento (esquema, papéis, coleta) no PostgreSQL', () => {
 
   it('hierarquia: dim_card_raiz até a iniciativa e fato com a mesma raiz; sem iniciativa liga o bit 8; ciclo e pai fora do escopo (CT-35)', async () => {
     const b = base();
+    // K-668: projeto é só o card do tipo Projeto (id lido de ref_tipo_card pelo nome) no quadro 35. ref_tipo_card é append-only: só entra o Projeto se não houver vigente
+    let projeto = (await dono.query<{ tipo_id: string }>(`SELECT tipo_id FROM ${S.bm}.ref_tipo_card WHERE vigente_ate IS NULL AND nome = $1`, [NOME_TIPO_PROJETO])).rows[0]?.tipo_id;
+    if (projeto === undefined) {
+      projeto = String(9_600_000_000 + faixa);
+      await dono.query(`INSERT INTO ${S.bm}.ref_tipo_card (tipo_id, vigente_de, nome, eh_item, categoria) VALUES ($1, '2020-01-01', $2, false, NULL)`, [projeto, NOME_TIPO_PROJETO]);
+      tipoInserido = projeto;
+    }
+    const outroTipo = `${projeto}-outro`;
     await criarCards([
-      { id: b + 1, granularidade: 'projeto' }, { id: b + 2, pai: b + 1, granularidade: 'frente' }, { id: b + 3, pai: b + 2, granularidade: 'story' },
-      { id: b + 4 }, { id: b + 5, pai: b + 4 }, { id: b + 6, pai: b + 7 }, { id: b + 7, pai: b + 6 }, { id: b + 8, pai: b + 999 },
+      // b+1: tipo Projeto no quadro 35 (é projeto). b+4: mesma granularidade e quadro, mas de outro tipo (fora da regra, não vira projeto)
+      { id: b + 1, granularidade: 'projeto', quadro: QUADRO_PROJETOS, tipo: projeto }, { id: b + 2, pai: b + 1, granularidade: 'frente' }, { id: b + 3, pai: b + 2, granularidade: 'story' },
+      { id: b + 4, granularidade: 'projeto', quadro: QUADRO_PROJETOS, tipo: outroTipo }, { id: b + 5, pai: b + 4 }, { id: b + 6, pai: b + 7 }, { id: b + 7, pai: b + 6 }, { id: b + 8, pai: b + 999 },
     ]);
     const cartoes = [3, 5, 6, 8].map((i) => registroWorklog({ logged_time_id: b + 20 + i, card_id: b + i, user_id: null }));
     const sub = registroWorklog({ logged_time_id: b + 30, card_id: b + 900, parent_card_id: b + 3, user_id: null });
@@ -483,10 +517,17 @@ d('059: apontamento (esquema, papéis, coleta) no PostgreSQL', () => {
     expect(await raiz(b + 6)).toEqual({ raiz_card_id: String(b + 7), profundidade: 1, raiz_eh_iniciativa: false, raiz_fora_do_escopo: false });
     expect(await raiz(b + 8)).toEqual({ raiz_card_id: String(b + 8), profundidade: 0, raiz_eh_iniciativa: false, raiz_fora_do_escopo: true });
     const f = await fatos([b + 23, b + 25, b + 26, b + 28, b + 30].map(String));
-    // A6: o fato e a raiz nunca divergem; a subtarefa (card fora do escopo) herda a raiz do pai
-    expect(f.map((x) => x.iniciativa_card_id)).toEqual([String(b + 1), String(b + 4), String(b + 7), String(b + 8), String(b + 1)]);
+    // K-668: o card do tipo Projeto no quadro 35 é a raiz-projeto; o do mesmo quadro e granularidade, de outro tipo, não é
+    expect(await raiz(b + 4)).toMatchObject({ raiz_eh_iniciativa: false });
+    // A6: o fato e a raiz nunca divergem; a subtarefa (card fora do escopo) herda a raiz do pai. Horas fora de projeto ficam com iniciativa NULL e o bit 8
+    expect(f.map((x) => x.iniciativa_card_id)).toEqual([String(b + 1), null, null, null, String(b + 1)]);
     expect(f.map((x) => (x.flags_qualidade & 8) !== 0)).toEqual([false, true, true, true, false]);
-    expect(await n(`SELECT count(*) AS n FROM ${S.bm}.fato_apontamento f JOIN ${S.bm}.dim_card_raiz r ON r.card_id = f.card_id WHERE f.card_id = ANY($1::text[]) AND f.iniciativa_card_id <> r.raiz_card_id`, [[3, 5, 6, 8].map((i) => String(b + i))])).toBe(0);
+    // IS DISTINCT FROM: com NULL, `<>` esconderia a divergência. Raiz que não é projeto exige iniciativa NULL no fato
+    expect(await n(`SELECT count(*) AS n FROM ${S.bm}.fato_apontamento f JOIN ${S.bm}.dim_card_raiz r ON r.card_id = f.card_id WHERE f.card_id = ANY($1::text[]) AND f.iniciativa_card_id IS DISTINCT FROM (CASE WHEN r.raiz_eh_iniciativa THEN r.raiz_card_id ELSE NULL END)`, [[3, 5, 6, 8].map((i) => String(b + i))])).toBe(0);
+    // nada some do fato: as horas fora de projeto continuam lá (só a iniciativa é NULL), e uma segunda coleta não muda nada (idempotência)
+    expect(f).toHaveLength(5);
+    await m.rodar(incremental);
+    expect(await fatos([b + 23, b + 25, b + 26, b + 28, b + 30].map(String))).toEqual(f);
     // mudança na hierarquia é refeita na execução seguinte
     await dono.query(`UPDATE ${S.bm}.dim_card SET card_pai = NULL WHERE card_id = $1`, [String(b + 5)]);
     await m.rodar(incremental);

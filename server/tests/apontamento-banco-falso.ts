@@ -27,6 +27,8 @@ export interface OpcoesBancoAp {
   /** Pedido 063: `lote_no_teto` de coletas anteriores em `ctl_coleta_falha` (a coleta copia para `incompleto` o card ainda sem cobertura). */
   falhasAnteriores?: { card_id: string; coleta_id: number }[];
   cards?: { card_id: string; card_pai: string | null; granularidade: string | null }[];
+  /** K-668: id do tipo Projeto em `ref_tipo_card`; ausente = a referência não tem o tipo (aviso `warn`). */
+  tipoProjeto?: string;
   hierarquiaRowCount?: number;
   coletaId?: string;
   travaOcupada?: boolean;
@@ -83,6 +85,8 @@ export function bancoApontamento(op: OpcoesBancoAp = {}) {
     if (t.includes('SET marca_dagua_ate')) { e.marca = { coletaId: v[0], ate: v[1] }; return []; }
     if (t.includes('SET status = $2, finalizado_em')) { e.fechamentos.push({ coletaId: v[0], status: v[1], erro: v[3] }); return { rows: [], rowCount: 1 }; }
     if (t.includes('INSERT INTO dspd_core.outbox')) return [{ evento_id: '1' }];
+    if (t.includes('FROM dspd_bm.ref_tipo_card')) return op.tipoProjeto === undefined ? [] : [{ tipo_id: op.tipoProjeto }];
+    if (t.includes("c.card_id ~ '^[1-9]") && t.includes('dim_card c') && t.includes('c.granularidade')) { e.hierarquiaChamadas += 1; return op.cards ?? []; }
     if (t.includes('FROM dspd_bm.dim_card c')) return op.escopo ?? [];
     if (t.includes('FROM dspd_bm.cfg_pessoa_eliminada')) {
       e.sqlSuprimido.push(t);
@@ -186,9 +190,8 @@ export function bancoApontamento(op: OpcoesBancoAp = {}) {
       for (const id of v[0] as string[]) { const f = e.fatos.get(id); if (f !== undefined) f.excluido_em = null; }
       return [];
     }
-    if (t.includes('FROM dspd_bm.dim_card WHERE card_id ~')) { e.hierarquiaChamadas += 1; return op.cards ?? []; }
     if (t.startsWith('UPDATE dspd_bm.dim_card_raiz') || t.startsWith('INSERT INTO dspd_bm.dim_card_raiz')) { e.raizes.push(JSON.parse(v[0] as string)); return []; }
-    if (t.includes('SET iniciativa_card_id = n.raiz')) return { rows: [], rowCount: op.rowCountNulo === true ? undefined : (op.hierarquiaRowCount ?? 0) };
+    if (t.includes('SET iniciativa_card_id = CASE WHEN n.bit = 0')) return { rows: [], rowCount: op.rowCountNulo === true ? undefined : (op.hierarquiaRowCount ?? 0) };
     return [];
   };
   return { ...criarDublePg(responder), estado: e };

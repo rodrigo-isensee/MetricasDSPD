@@ -10,6 +10,8 @@ import { papelDaFolha } from './spike-lista.js';
 // workflow e de tipo de card. Nunca roda sozinha: quem chama (comando manual da F3) passa o cliente, a conexão e as datas.
 
 export const QUADRO_PROJETOS = '35';
+/** K-668 (pedido 113): nome do tipo de card que é "projeto" para o Apontamento; o id vem de `ref_tipo_card` na coleta, nunca escrito no código. */
+export const NOME_TIPO_PROJETO = 'Projeto';
 /** Métricas do fluxo real (H-13, plano 052 F6) marcadas quando um critério de papel, tipo ou nível muda; o limite de WIP só afeta o O1. */
 export const METRICAS_DO_FLUXO = ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O9', 'O10', 'O11', 'O13', 'EI_FL1'] as const;
 export const REFERENCIA_PARTIDA = 'plano-052-F2:partida';

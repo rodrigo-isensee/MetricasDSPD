@@ -1,5 +1,6 @@
 import type { Esquemas } from '../../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../../plataforma/db/pool.js';
+import { NOME_TIPO_PROJETO, QUADRO_PROJETOS } from '../referencia.js';
 import { calcularRaizes, type NoCard } from './hierarquia.js';
 import { COLUNAS_REGISTRO, DEFINICAO_REGISTRO, type LinhaClassificada } from './registro.js';
 
@@ -20,10 +21,13 @@ const SQL_VALORES = COLUNAS_REGISTRO.map(V).join(', ');
  * referência vigente), com o `type_id` da última versão do card na staging (só em memória: entra na classificação). Ordem estável.
  * K-599 L3: o SQL do escopo é a constante `sqlEscopoDoWorklog`, usada também por `bm:apontamento-tipo-passado` (a regra não se duplica).
  */
+export const sqlUltimaVersaoDoCard = (S: Esquemas): string =>
+  `LEFT JOIN LATERAL (SELECT payload ->> 'type_id' AS type_id, payload ->> 'workflow_id' AS workflow_id
+                          FROM ${S.bm}.stg_card WHERE id_origem = c.card_id ORDER BY stg_sk DESC LIMIT 1) s ON true`;
+
 export const sqlEscopoDoWorklog = (S: Esquemas): string =>
   `SELECT c.card_id, s.type_id FROM ${S.bm}.dim_card c
-     LEFT JOIN LATERAL (SELECT payload ->> 'type_id' AS type_id, payload ->> 'workflow_id' AS workflow_id
-                          FROM ${S.bm}.stg_card WHERE id_origem = c.card_id ORDER BY stg_sk DESC LIMIT 1) s ON true
+     ${sqlUltimaVersaoDoCard(S)}
      WHERE c.card_id ~ '^[1-9][0-9]{0,11}$'
        AND NOT EXISTS (SELECT 1 FROM ${S.bm}.ref_time_workflow w
                         WHERE w.workflow_id = s.workflow_id AND w.vigente_ate IS NULL AND w.motivo_fora = 'fora_de_todo_calculo')`;
@@ -172,12 +176,25 @@ export async function registrarCobertura(
 /**
  * Refaz `dim_card_raiz` a partir de `dim_card.card_pai` e grava `iniciativa_card_id` e o bit `sem-iniciativa` (8) de cada apontamento, tudo
  * na mesma transação do chamador (A6 do review: o fato e a raiz nunca divergem). Sem DELETE: atualiza o que mudou e insere o que falta.
- * `sem-iniciativa` (C-9): a raiz não é um card de iniciativa, ou o card do apontamento (ou o pai dele) não está em `dim_card`.
+ * `sem-iniciativa` (C-9): a raiz não é um card de iniciativa, ou o card do apontamento (ou o pai dele) não está em `dim_card`. K-668: nesse caso
+ * `iniciativa_card_id` fica NULL (só o card do tipo Projeto no quadro do Gerente é projeto); as horas continuam no fato.
  */
-export async function atualizarHierarquia(db: Consultavel, S: Esquemas, coletaId: number, agora: Date): Promise<number> {
-  const cards = await db.query<{ card_id: string; card_pai: string | null; granularidade: string | null }>(
-    `SELECT card_id, card_pai, granularidade FROM ${S.bm}.dim_card WHERE card_id ~ '^[1-9][0-9]{0,11}$'`);
-  const nos: NoCard[] = cards.rows.map((c) => ({ id: c.card_id, pai: c.card_pai, iniciativa: c.granularidade === 'projeto' }));
+export async function atualizarHierarquia(
+  db: Consultavel, S: Esquemas, coletaId: number, agora: Date, avisar: (aviso: { evento: string; projetos: number }) => void = () => undefined,
+): Promise<number> {
+  // K-668 (pedido 113, decisão do dono de 2026-11-26): é projeto só o card do tipo Projeto (id lido de `ref_tipo_card` pelo nome) que está hoje no
+  // quadro do Gerente. O id nunca é escrito no código. Sem esse tipo na referência, ninguém é projeto (nunca volta ao predicado antigo).
+  const tipo = await db.query<{ tipo_id: string }>(`SELECT tipo_id FROM ${S.bm}.ref_tipo_card WHERE vigente_ate IS NULL AND nome = $1`, [NOME_TIPO_PROJETO]);
+  const tipoProjeto = tipo.rows.length === 1 ? tipo.rows[0]!.tipo_id : null;
+  const cards = await db.query<{ card_id: string; card_pai: string | null; granularidade: string | null; quadro_id: string | null; type_id: string | null }>(
+    `SELECT c.card_id, c.card_pai, c.granularidade, c.quadro_id, s.type_id FROM ${S.bm}.dim_card c
+       ${sqlUltimaVersaoDoCard(S)}
+       WHERE c.card_id ~ '^[1-9][0-9]{0,11}$'`);
+  const nos: NoCard[] = cards.rows.map((c) => ({
+    id: c.card_id, pai: c.card_pai,
+    iniciativa: tipoProjeto !== null && c.granularidade === 'projeto' && c.quadro_id === QUADRO_PROJETOS && c.type_id === tipoProjeto,
+  }));
+  avisar({ evento: tipoProjeto === null ? 'apontamento_tipo_projeto_ausente' : 'apontamento_projetos_na_hierarquia', projetos: nos.filter((n) => n.iniciativa).length });
   const raizes = JSON.stringify(calcularRaizes(nos));
   const def = 'card_id text, raiz_card_id text, profundidade smallint, raiz_eh_iniciativa boolean, raiz_fora_do_escopo boolean';
   await db.query(
@@ -191,12 +208,12 @@ export async function atualizarHierarquia(db: Consultavel, S: Esquemas, coletaId
      SELECT v.card_id, v.raiz_card_id, v.profundidade, v.raiz_eh_iniciativa, v.raiz_fora_do_escopo, $2::timestamptz, $3::bigint
      FROM jsonb_to_recordset($1::jsonb) AS v(${def}) ON CONFLICT ON CONSTRAINT dim_card_raiz_pkey DO NOTHING`, [raizes, agora, coletaId]);
   const fato = await db.query(
-    `UPDATE ${S.bm}.fato_apontamento AS f SET iniciativa_card_id = n.raiz, flags_qualidade = (f.flags_qualidade & 23) | n.bit
+    `UPDATE ${S.bm}.fato_apontamento AS f SET iniciativa_card_id = CASE WHEN n.bit = 0 THEN n.raiz ELSE NULL END, flags_qualidade = (f.flags_qualidade & 23) | n.bit
      FROM (SELECT a.logged_time_id, COALESCE(rc.raiz_card_id, rp.raiz_card_id) AS raiz,
                   CASE WHEN COALESCE(rc.raiz_eh_iniciativa, rp.raiz_eh_iniciativa) IS TRUE THEN 0 ELSE 8 END AS bit
              FROM ${S.bm}.fato_apontamento a
              LEFT JOIN ${S.bm}.dim_card_raiz rc ON rc.card_id = a.card_id
              LEFT JOIN ${S.bm}.dim_card_raiz rp ON rp.card_id = a.parent_card_id) n
-     WHERE f.logged_time_id = n.logged_time_id AND (f.iniciativa_card_id IS DISTINCT FROM n.raiz OR (f.flags_qualidade & 8) <> n.bit)`);
+     WHERE f.logged_time_id = n.logged_time_id AND (f.iniciativa_card_id IS DISTINCT FROM (CASE WHEN n.bit = 0 THEN n.raiz ELSE NULL END) OR (f.flags_qualidade & 8) <> n.bit)`);
   return fato.rowCount ?? 0;
 }
