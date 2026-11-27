@@ -11,6 +11,7 @@ Estado: vigente
 - Alteração 2026-10-23 (pedido 041, etapa E2.3, cartão K-138; decisão do dono F4 = A): seção "Medição do F4 (pedido 041)", com critério de reversão e leitura próprios. Muda só a regra de medição do F4 (a primeira medição a frio sai da amostra do p95 e é reportada à parte; o p95 só vale com n >= 20 medições). O limite de 100 ms e todos os demais itens e regras (C3, C4, A1 e os outros) ficam como estão
 - Alteração 2026-11-18 (pedido 110, etapa E2.122; decisão do dono P-110-32 = B): seção "Teto do F8 (pedido 110)", com critério de reversão e leitura próprios. Só o teto do F8 muda (de 130 para 135 KB gzip); os demais itens e regras ficam como estão
 - Alteração 2026-11-26 (pedido 117, ADR 0040 Decisão 5, decisão do time de 2026-11-26 12:50 sobre o achado A4 do review E1.4): a "Emenda C4" ganha o parágrafo "Marcação de exibição". A C4-fechada passa a ser formada pelo lugar efetivo de cada cartão e o teste de C4 passa a medir também a marcação pior caso, que bloqueia com o limite da C4-fechada. O limite, a C4-aberta, a `VISAO_GERAL` e os demais itens ficam como estão
+- Registro 2026-11-27 (pedido 118, E6.250, cartão K-678): folga do F6 corrigida de 13,24 para 3,33 KB e seção "Trilha da folga do F6 (K-678)". Só leitura: nenhum limite nem regra muda
 
 ## Contexto
 O pedido 003 exige um orçamento de performance específico do projeto, registrado em ADR, e medições reais contra ele ("medição real ou pendente, nunca ok sem número"). O orçamento padrão do Jarvis (LCP < 2,5 s, bundle < 250 KB, API p95 < 300 ms, banco p95 < 500 ms) é genérico. Este sistema tem características próprias:
@@ -134,7 +135,7 @@ Memoização não pode alterar resultado: os testes de métrica e o hash da base
 Complementa o orçamento acima; nada dele muda. F6 a F9 e F11 (peso dos chunks) já valem para qualquer aparelho, porque o bundle é o mesmo. Os itens abaixo cobrem o que o desktop não mede: CPU de celular, rede 4G e toque.
 
 **Fontes dos números.** Cada valor traz a origem. "Provisório" = sem medição no projeto; o número é a meta de partida e é confirmado ou corrigido com a medição da fatia 1 (Fundamentos), registrada em "Leituras" no fim desta ADR. Valores medidos até hoje que servem de base:
-- F6 JS inicial 186,76 KB gzip; JS + CSS inicial 193,11 KB; gráficos 111,38 KB; maior chunk de rota 9,37 KB (`docs/qa/intensivo-sistemico.md`, Desempenho). Folga de F6: **13,24 KB**.
+- F6 JS inicial 186,76 KB gzip; JS + CSS inicial 193,11 KB; gráficos 111,38 KB; maior chunk de rota 9,37 KB (`docs/qa/intensivo-sistemico.md`, Desempenho). Folga de F6 em 2026-10-14: 13,24 KB. **Atualizado em 2026-11-27 (K-678):** F6 196,67 KB, folga **3,33 KB** (build do front no L2 do pedido 114; medição do lote do pedido 114, registrada na seção 11.2 do plano `docs/architecture/114-tabelas-modernas.md` e no Histórico do pedido 114 de 2026-11-26 13:12, ambos ainda não integrados à `develop` do back em 2026-11-27). A folga não foi consumida por uma entrega só; a trilha das medições registradas está na seção "Trilha da folga do F6 (K-678)", abaixo. O limite de 200 KB não muda.
 - F1 LCP de `/` com CPU 4× e sem limitar rede: p95 372 ms (mesma fonte); 300 a 704 ms em `docs/qa/001-fase-a.md`.
 - F2 CLS a 375 px: 0,000 a 0,019 (mesma fonte e `docs/tecnica/qualidade-e-testes.md`).
 - C6 maior tarefa longa, sem limitar CPU: 103 a 139 ms (intensivo). Com CPU 4× não há medição.
@@ -160,7 +161,7 @@ Complementa o orçamento acima; nada dele muda. F6 a F9 e F11 (peso dos chunks) 
 | F12 | Bytes da primeira visita a `/` e a `/operacional` no perfil de referência: JS + CSS + dados da primeira tela, gzip | < 500 KB | spec 02. **Provisório**: só o estático já soma ~314 KB (inicial 193,11 + gráficos 111,38 + rota 9,37); sobram ~186 KB para os dados, que não foram medidos juntos | alerta |
 | F13 | Carga por proximidade: abaixo de 1024 px, cartão fora da primeira tela só consulta a API e monta o gráfico quando fica a até uma altura de tela da área visível, com a altura reservada (sem CLS, F2m) | número de `GET` de métrica antes de rolar ≤ cartões visíveis + cartões na margem de uma tela | spec 02 (F13); MT14a do diagnóstico | alerta |
 | F14 | Gerar o PDF de 12 métricas com CPU 4× | < 8 s, sem tarefa longa > 200 ms durante a geração depois do clique | spec 02 (F14). **Provisório**: nunca medido; o chunk F11 tem 132,64 KB | alerta |
-| F15 | Incremento de código móvel (barra de contexto, gaveta, Compartilhar, faixa de leitura) | cabe em F6 (folga de 13,24 KB) ou vai para chunk carregado sob demanda | F6 vigente | sim, via F6 |
+| F15 | Incremento de código móvel (barra de contexto, gaveta, Compartilhar, faixa de leitura) | cabe em F6 (folga de 13,24 KB em 2026-10-14; 3,33 KB em 2026-11-27, K-678) ou vai para chunk carregado sob demanda | F6 vigente | sim, via F6 |
 
 **Decisões tomadas aqui**
 - **F13 só abaixo de 1024 px** (faixas compacta e média: celular, celular deitado, tablet em pé). Acima de 1024 vale a spec da Sustentação (7.1), sem carga por proximidade: F5 continua medindo o painel inteiro no desktop e a exportação continua com todos os dados já carregados. Mecanismo: `IntersectionObserver` com `rootMargin` de uma altura de tela, dentro do cartão, sem mudar a regra de que cada cartão carrega sozinho (D7). A exportação, quando aberta, pede os cartões que faltam.
@@ -251,6 +252,24 @@ Alternativas consideradas (para esta mudança): **manter 130 KB e cortar o pacot
 
 **Critério de reversão (teto do F8):** se a leitura do F8 pela soma `graficos-*` + `charts-*` ficar abaixo de 128 KB gzip em duas releases seguidas, a folga voltou e o teto retorna a 130 KB por alteração desta ADR; a leitura que conta é a do gate de bundle do CI no commit promovido à `homolog` de cada release (não o pronto local); se passar de 135 KB, é item fora do orçamento (regra "O que bloqueia a entrega"), com remédio (importação por submódulo do Recharts, ver Consequências); nova alta só por decisão do dono (pergunta ao usuário), nunca pelo time.
 
+### Trilha da folga do F6 (K-678, 2026-11-27)
+Registro de leitura, sem mudança de limite nem de regra. O review do L1 do pedido 114 (Histórico de 2026-11-26 13:12, achado A4) e a conferência do arquiteto (E2.10, achado A2) acharam o F6 em 196,67 KB, com folga de 3,33 KB, contra os 13,24 KB escritos no orçamento móvel. A conta abaixo junta as medições do F6 (JS inicial, gzip, script `size`) registradas no repositório; cada linha cita a fonte. As medições até o pedido 070 são do `web/` do back; as de 2026-11-19 em diante, do repositório do front (ADR 0034). As medições vêm de branches e bases diferentes, então a diferença entre duas linhas é o que mudou entre elas no conjunto, não o custo de uma entrega isolada, salvo onde a fonte mede antes e depois na mesma base.
+
+| Data | F6 (KB) | Folga (KB) | Fonte | O que explica a variação |
+|---|---|---|---|---|
+| 2026-10-14 | 186,76 | 13,24 | `docs/qa/intensivo-sistemico.md` (base do orçamento móvel) | ponto de partida |
+| 2026-10-15 | 191,10 | 8,90 | `docs/reviews/sustentacao-no-operacional.md` (K-072 e K-073) | +4,34 KB: Sustentação dentro do Operacional, um dia depois de a folga ser escrita. O número de 13,24 KB já estava velho no dia seguinte |
+| até 2026-11-04 | cerca de 194,6 (derivado) | cerca de 5,4 | pedido 070, Histórico de 2026-11-05 12:31 ("+2,33 KB contra a base pré-070"; a base não é escrita, sai de 196,88 ou 197,04 menos 2,33) | cerca de +3,5 KB: entregas de 15/10 a 04/11 sem medição do F6 registrada por entrega |
+| 2026-11-05 | 196,88 e 197,04 | 2,96 | pedido 070, Histórico de 2026-11-05 12:31, 13:01 e 13:13 (L2 do simulado por cartão) | +2,33 KB contra a base pré-070: único consumo isolado registrado |
+| 2026-11-19 | 202,19, depois 192,16 | -2,19, depois 7,84 | pedido 110, Histórico de 2026-11-19 19:21 e 19:40 (termos autoexplicativos, front) | o F6 estourou com os termos e o E2.381 o reduziu por `React.lazy` e importação direta (sem mexer no orçamento) |
+| 2026-11-21 | 192,94 e 193,17 | 6,83 | pedido 111, Histórico de 2026-11-21 20:27 e 20:43 (gráficos, front) | +1,01 KB |
+| 2026-11-25 | 195,87 | 4,13 | pedido 113, Histórico de 2026-11-25 08:34 (QA do K548-6a, front) | +2,70 KB: entregas do front de 21/11 a 25/11 |
+| 2026-11-26 | 196,67 | 3,33 | conferência do arquiteto no pedido 114 (E2.10), seção 11.2 do plano das tabelas (lote do pedido 114, ainda não integrado à `develop` do back em 2026-11-27) | +0,80 KB; o 114 não mexe no F6 (o chunk `ui` não está no `dist/index.html`) |
+
+**Conclusão.** Não há um consumidor dos ~10 KB. A folga foi gasta em partes: Sustentação dentro do Operacional (+4,34), entregas de 15/10 a 04/11 sem medição por entrega (cerca de +3,5), o 070 (+2,33), e, depois da redução de 19/11, +4,51 KB no front entre 19/11 e 26/11. O ponto fraco não é uma entrega: é a folga escrita como número fixo nesta ADR, que ninguém atualiza quando o F6 sobe dentro do limite. O portão (`size`, bloqueante em 200 KB) continua certo e segurou o estouro de 19/11.
+
+**O que falta, fora deste registro.** Atribuir os +4,51 KB de 19/11 a 26/11 por commit pede o `size` em cada merge da `develop` do front (build pesado); fica para quem tocar o grafo inicial, se o F6 encostar no limite. Até lá, a regra prática é a da seção 11.2 do plano do 114: lote que não deveria mexer no grafo inicial mostra variação de 0,00 KB no F6 no PR.
+
 ## Alternativas consideradas
 - **Orçamento padrão do Jarvis sem ajuste** (LCP < 2,5 s, bundle < 250 KB, troca de filtro < 200 ms/1 s): simples, mas folgado demais para uma SPA interna de desktop com dados em memória; não cobre o cálculo da biblioteca, que é o gargalo real medido (O1 a frio, `VISAO_GERAL`). Descartado.
 - **Medir só no CI**: automático, mas máquinas de CI variam muito; geraria falhas aleatórias ou limites tão folgados que nada pegariam. Adotado o modelo misto: limites folgados no CI para regressão grosseira e valor do orçamento na máquina de referência na pré-entrega.
@@ -270,7 +289,7 @@ Alternativas consideradas (para esta mudança): **manter 130 KB e cortar o pacot
   - Volume real maior que o mock (002) → C3/C4 valem para o volume do mock; o servidor é medido por A1/M1 sobre 2 anos de seed, com cache das métricas pesadas.
   - Orçamento de bundle apertado com Recharts → gráficos em chunk próprio (F8); se estourar, revisar importações por submódulo antes de trocar de biblioteca.
 - Móvel (010):
-  - Mais difícil: o `qa-engineer` mantém um projeto `perf-movel` só em Chromium e uma configuração móvel do Lighthouse; o `react-frontend` implementa a carga por proximidade abaixo de 1024 e a pré-carga no toque, e encaixa o código móvel na folga de 13,24 KB de F6.
+  - Mais difícil: o `qa-engineer` mantém um projeto `perf-movel` só em Chromium e uma configuração móvel do Lighthouse; o `react-frontend` implementa a carga por proximidade abaixo de 1024 e a pré-carga no toque, e encaixa o código móvel na folga de F6 (13,24 KB em 2026-10-14; 3,33 KB em 2026-11-27).
   - Risco: F6 estoura com o código móvel → barra de contexto, gaveta e Compartilhar em chunk sob demanda (F15).
   - Risco: Safari real mais lento que a emulação de Chromium → o roteiro em iPhone e iPad reais (D1 = B) registra lentidão percebida; dois relatos na mesma tela viram medição dedicada.
   - Limite: nenhum número móvel vale para o Safari; a referência é Chromium com CPU e rede limitadas.
@@ -310,3 +329,4 @@ Do orçamento móvel: se a leitura da fatia 1 mostrar F1m < 2,5 s **e** F12 < 50
 | 2026-10-27 | Leitura do F4 pela regra nova (041; medição a frio, decisão do dono de 2026-10-27, opção A). A primeira medição, reportada à parte, ficou acima de 100 ms em 9 de 10 repetições (48 a 145 ms, mediana cerca de 126 ms). Fonte: parecer de QA do 041 (`docs/qa/041-estabilidade.md`). A 2ª condição do critério de reversão (seção "Medição do F4": relato do usuário de demora percebida na primeira troca de filtro) não se cumpre: o dono não percebe demora | manter; critério de reversão não acionado; a primeira medição segue informativa |
 | 2026-11-18 | Teto do F8 de 130 para 135 KB (110, decisão do dono P-110-32 = B). F8 real pela soma `graficos-*` + `charts-*`: 134,14 KB gzip (a medição antiga, só o chunk do fornecedor, escondia cerca de 4 KB de `components/charts`) | ajustar; teto novo vigente, 0,86 KB de folga |
 | 2026-11-26 | Marcação de exibição na Emenda C4 (117, B2). C4-fechada pior caso medida com carga alta, só para o limite de CI: maior valor 262 ms (Operacional semanal 12m, 24 ids; fator 2,00, load1 5,58; review do B2) e 259 ms (fator 1,29, load 8,5; autor). Nenhuma das duas vale como leitura de orçamento | pendente (leitura válida na pré-entrega do QA do B2) |
+| 2026-11-27 | F6 196,67 KB (front, L2 do 114), folga 3,33 KB contra os 13,24 KB de 2026-10-14; trilha das medições na seção "Trilha da folga do F6 (K-678)": consumo em partes, sem consumidor único | manter; limite e caráter do F6 sem mudança, folga corrigida no texto |
