@@ -87,42 +87,40 @@ const tr = (
   ocorrido_em: em(quando),
 })
 
-const base = () =>
-  montarBaseBM({
-    real: true,
-    cards: [card('E1', '2026-09-22T10:00:00-03:00'), card('A1', null)],
-    transicoes: [
-      tr('E1', null, '5', '2026-09-01T08:00', 'avanco', 'fila'),
-      tr('E1', '5', '1623', '2026-09-03T09:00', 'avanco', 'execucao'),
-      tr('E1', '1623', '2000', '2026-09-08T09:00', 'avanco', 'execucao'),
-      tr('E1', '2000', '1623', '2026-09-10T09:00', 'retorno', 'execucao'),
-      tr('E1', '1623', '2000', '2026-09-14T09:00', 'avanco', 'execucao'),
-      tr('E1', '2000', '900', '2026-09-22T10:00', 'avanco', 'fila'),
-      tr('A1', null, '5', '2026-09-01T08:00', 'avanco', 'fila'),
-      tr('A1', '5', '2000', '2026-09-03T09:00', 'avanco', 'execucao'),
-    ],
-    bloqueios: [],
-    colunas: COLUNAS,
-    ref: {
-      equipes: ['Equipe A'],
-      sistemas: [],
-      limitesWip: [],
-      limiteFrentes: 3,
-      sle: [],
-      alocacao: [],
-      objetivos: [],
-      areasInternas: [],
-      fichas: [],
-      criterios: [],
-    },
-  })
+const TRANSICOES: LinhaTransicao[] = [
+  tr('E1', null, '5', '2026-09-01T08:00', 'avanco', 'fila'),
+  tr('E1', '5', '1623', '2026-09-03T09:00', 'avanco', 'execucao'),
+  tr('E1', '1623', '2000', '2026-09-08T09:00', 'avanco', 'execucao'),
+  tr('E1', '2000', '1623', '2026-09-10T09:00', 'retorno', 'execucao'),
+  tr('E1', '1623', '2000', '2026-09-14T09:00', 'avanco', 'execucao'),
+  tr('E1', '2000', '900', '2026-09-22T10:00', 'avanco', 'fila'),
+  tr('A1', null, '5', '2026-09-01T08:00', 'avanco', 'fila'),
+  tr('A1', '5', '2000', '2026-09-03T09:00', 'avanco', 'execucao'),
+]
+const REF = {
+  equipes: ['Equipe A'],
+  sistemas: [],
+  limitesWip: [],
+  limiteFrentes: 3,
+  sle: [],
+  alocacao: [],
+  objetivos: [],
+  areasInternas: [],
+  fichas: [],
+  criterios: [],
+}
+const base = (
+  colunas: LinhaColunaReal[] = COLUNAS,
+  cards: LinhaCard[] = [card('E1', '2026-09-22T10:00:00-03:00'), card('A1', null)],
+  transicoes: LinhaTransicao[] = TRANSICOES,
+) => montarBaseBM({ real: true, cards, transicoes, bloqueios: [], colunas, ref: REF })
 const F: FiltrosFluxo = {
   equipe: ['equipe-a'],
   tipo: [],
   sistema: [],
   periodo: { tipo: '12s' },
 }
-const ctx = () => criarContextoBM(base(), HOJE, CALENDARIO_PADRAO)
+const ctx = (b = base()) => criarContextoBM(b, HOJE, CALENDARIO_PADRAO)
 
 describe('K-765: rótulo da coluna sem o id interno no O2 e no O21', () => {
   it('O2: as etapas e o parado saem como Nome (1) e Nome (2), sem 1623 nem 2000', () => {
@@ -140,5 +138,58 @@ describe('K-765: rótulo da coluna sem o id interno no O2 e no O21', () => {
       ['Em andamento (2)', 'Em andamento (1)'],
     ])
     expect(JSON.stringify(r)).not.toMatch(/1623|2000/)
+  })
+})
+
+// A2 e A3 do QA E6.479 (K-809): ids de tamanhos diferentes (999 e 1000) e coluna de nome único (sem sufixo, sem id).
+describe('K-809: ordem numérica do id e coluna de nome único', () => {
+  const COLUNAS2 = [
+    col('1000', 'Em andamento', 3, 'trabalho', 'execucao'),
+    col('999', 'Em andamento', 2, 'trabalho', 'execucao'),
+    col('77', 'Teste', 4, 'trabalho', 'execucao'),
+    col('5', 'Backlog', 1, 'backlog', 'fila'),
+    col('900', 'Concluído', 5, 'entrega', 'fila'),
+  ]
+  const noCard = (id: string, coluna: string): LinhaCard => ({
+    ...card(id, null),
+    coluna_atual_id: coluna,
+  })
+  const b2 = () =>
+    base(
+      COLUNAS2,
+      [
+        noCard('C1', '1000'),
+        noCard('C2', '77'),
+        { ...card('C3', '2026-09-22T10:00:00-03:00'), coluna_atual_id: '900' },
+      ],
+      [
+        tr('C1', null, '5', '2026-09-01T08:00', 'avanco', 'fila'),
+        tr('C1', '5', '999', '2026-09-03T09:00', 'avanco', 'execucao'),
+        tr('C1', '999', '1000', '2026-09-08T09:00', 'avanco', 'execucao'),
+        tr('C2', null, '5', '2026-09-01T08:00', 'avanco', 'fila'),
+        tr('C2', '5', '1000', '2026-09-03T09:00', 'avanco', 'execucao'),
+        tr('C2', '1000', '77', '2026-09-10T09:00', 'avanco', 'execucao'),
+        tr('C3', null, '5', '2026-09-01T08:00', 'avanco', 'fila'),
+        tr('C3', '5', '1000', '2026-09-03T09:00', 'avanco', 'execucao'),
+        tr('C3', '1000', '77', '2026-09-10T09:00', 'avanco', 'execucao'),
+        tr('C3', '77', '1000', '2026-09-14T09:00', 'retorno', 'execucao'),
+        tr('C3', '1000', '900', '2026-09-22T10:00', 'avanco', 'fila'),
+      ],
+    )
+
+  it('A2: 999 vem antes de 1000 (ordem numérica, não por texto)', () => {
+    const r = calcularO2(ctx(b2()), F)
+    expect(r.itens.find((i) => i.cardId === 'C1')?.etapa).toBe('Em andamento (2)')
+    expect(r.etapas).toEqual(expect.arrayContaining(['Em andamento (1)', 'Em andamento (2)']))
+  })
+
+  it('A3: a coluna de nome único sai só com o nome, no O2 e no O21', () => {
+    const o2 = calcularO2(ctx(b2()), F)
+    expect(o2.itens.find((i) => i.cardId === 'C2')?.etapa).toBe('Teste')
+    const o21 = calcularO21(ctx(b2()), F)
+    expect(o21.matriz.celulas.map((c) => [c.origem, c.destino])).toEqual([
+      ['Teste', 'Em andamento (2)'],
+    ])
+    expect(JSON.stringify([o2, o21])).not.toMatch(/Teste \(|\b(77|999|1000)\b/)
   })
 })

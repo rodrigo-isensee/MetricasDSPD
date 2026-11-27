@@ -768,6 +768,14 @@ describe('capacidade com calendário e feriados', () => {
       expect(noFim[0]?.parcialAte).toBeNull() // agosto inteiro
     })
 
+    it('K-807 (A1 do review E6.471): coleta depois do fim do período, com pessoa ativa além do fim, não estende o mês à coleta', () => {
+      // p1 e p2 têm intervalo que passa de 10/09 (p1 até 30/09); só o fim do período segura setembro em 10/09
+      const emAndamento = { de: '2026-08-01', ate: '2026-09-10' }
+      const m = capacidadeMensal(ls, CAL, emAndamento, '2026-09-20')
+      // setembro até 10/09: p1 7 dias + p2 2 dias = 9 (até a coleta de 20/09 seriam 15)
+      expect(m[1]).toMatchObject({ capacidadeSegundos: 9 * 8 * H, parcialAte: null })
+    })
+
     it('coleta anterior ao início do período: nenhuma capacidade', () => {
       expect(capacidadeMensal(ls, CAL, periodo, '2026-07-15')).toEqual([])
     })
