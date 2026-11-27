@@ -37,6 +37,17 @@ if [ "${#raiz[@]}" -eq 0 ] && [ "${#servidor[@]}" -eq 0 ]; then
   exit 0
 fi
 
+# K-745: o cache do eslint guarda resultado (inclusive erro de tipo) de quando as dependências eram outras e não sabe que
+# um pacote do workspace mudou. Selo = hash do pnpm-lock.yaml e de todo package.json rastreado; se mudou desde a última
+# execução, os dois caches são apagados (o eslint os refaz). Sem mudança, o cache segue valendo.
+selo="$({ cat pnpm-lock.yaml 2>/dev/null; git ls-files -z -- 'package.json' '*/package.json' | sort -z | xargs -0 cat 2>/dev/null; } | sha256sum | cut -d' ' -f1)"
+arq_selo="node_modules/.cache/eslint-selo"
+if [ "$(cat "$arq_selo" 2>/dev/null)" != "$selo" ]; then
+  echo "lint-alterados: dependências mudaram desde o último lint; cache do eslint invalidado."
+  rm -rf node_modules/.cache/eslint server/node_modules/.cache/eslint
+  mkdir -p node_modules/.cache && printf '%s\n' "$selo" > "$arq_selo"
+fi
+
 rc=0
 if [ "${#raiz[@]}" -gt 0 ]; then
   echo "lint-alterados: eslint da raiz em ${#raiz[@]} arquivo(s) alterado(s) contra $base."
