@@ -380,6 +380,12 @@
 - E6.305 (tech-lead): review urgente da correção do 500 do Apontamento.
 - E6.306 (qa-engineer): QA urgente da correção do 500 do Apontamento.
 - E6.307 (node-backend): volta do K-758 e do K-762 (teste pg com o rótulo antigo, changelog e ordem numérica).
+- E6.308 (tech-lead): PACOTES-091 junta a develop (conflito de versão no portão).
+- E6.309 (agile-coach): quadro e placar depois das subidas do back das 10:33 e 10:37 e do front das 10:31.
+- E6.310 (tech-lead): revalidação do review do K-758 e do K-762.
+- E6.311 (qa-engineer): revalidação do QA do K-758 e do K-762.
+- E6.312 (tech-lead): review do K-603 (E7 pelas fatias do T3).
+- E6.313 (qa-engineer): QA do K-603.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1131,3 +1137,13 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 10:33: Front publicado de novo 10:31 (deploy 9685). E6.296 causa do 500 do Apontamento: rótulo acima de 200 caracteres derruba a serialização da resposta; correção com cortar() (1a2083c47); review E6.305 e QA E6.306 urgentes. K-603: back pronto (a4530c918, pacotes 0.10.0), push barrado pelo typecheck do web/ do back; E18.481 ajusta o web do back; front de verdade no K-794.
 - 2026-11-27 10:34: brief selado docs/briefs/118-varredura-de-sentido-node-backend-64.md 7c161acc63df802a780d2cf37eb2d4452b0e2a2cf79fa23ad7fb8939a2154fe6
 - 2026-11-27 10:35: Homolog 10:33: front (K741F, TABELAS-L4B, FB, P12-10, Q1, K767, K662, TEXTOS-TAT) e back (PACOTES-090, PN-1, K-705-L1, P12-1, D1, K-623b-doc), pacotes 0.9.0 publicados. K-577 L1 mesclado (!286, 41156e04). K-510 aprovado (review de0a4959, QA def7adea) e enviado ao portão do front. K-757 ADR: review reprovado (A1 retomada da carga), segurança aprovada; volta E1.583. Dono 10:35: foco na meta.
+- 2026-11-27 10:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-104.md e28b6bfbc27983d0b2ac63afc9400cd96d5de78d4ad5e26061d743278869efba
+- 2026-11-27 10:36: K659 mesclado no front (!178). PACOTES-091 recusada por conflito de versão com a develop (squash da 0.9.0); E6.308 faz o merge da develop (sem force). K-618 aprovado (review d0e4c61a5, QA e5da59901) e enviado ao portão do back; recomendados A1 a A3 viram cartão.
+- 2026-11-27 10:37: E6.306 QA da correção do 500 do Apontamento aprovado (90f1bd14c); recomendados A1 (casos de setor e subgrupo) e A2 (emoji no limite) viram cartão. Aguarda o review E6.305. K-757 ADR corrigida (E1.583); revalidações E1.584 e E1.585.
+- 2026-11-27 10:38: K764 mesclado no front (!179, a357b70e).
+- 2026-11-27 10:38: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-13.md 53c77eff75bb1fd0840b244ba8db42dd72377e1ebd9c934b13684a0d97304c01
+- 2026-11-27 10:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-105.md fbfb965f08ae54283f48e0ea17919022dd47168f91a79054c645bd696305a0a8
+- 2026-11-27 10:39: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-102.md 06c41674964a86886fe522b59ac079bf2b4d396ef4c5c3dff8f5c1b3cb3a1101
+- 2026-11-27 10:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-106.md 8e4019a0a525249f5344f36e254f7271420c79219b9484e6bc1fa379eb86edcd
+- 2026-11-27 10:39: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-103.md dda2c945f5dface2f84c5174492702931c782dfae27f69d98f4b358754441fa7
+- 2026-11-27 10:40: Back publicado 10:37 (deploy 9687): PACOTES-090, PN-1, K-705-L1, P12-1, K-700, K-577 L1. E6.307 volta do K-758 e K-762 feita (2ef65fac0); revalidações E6.310 e E6.311. K-603: web do back ajustado, push com pre-push verde; review E6.312 e QA E6.313. E6.309 coach atualiza o quadro.
