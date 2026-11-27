@@ -140,7 +140,8 @@ export function CartaoT7({ filtros }: { filtros: FiltrosFluxo }) {
           )}
           <TabelaDados
             unidade="frentes"
-            legenda="Frentes abertas; abre da mais antiga para a mais nova"
+            legenda="Frentes abertas; Ordem inicial: da mais antiga para a mais nova"
+            ordemPadrao="Ordem inicial: da mais antiga para a mais nova"
             colunas={[
               { chave: 'frente', titulo: 'Frente', ordenar: 'texto' },
               { chave: 'projeto', titulo: 'Projeto', ordenar: 'texto' },

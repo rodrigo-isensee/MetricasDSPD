@@ -97,7 +97,8 @@ export function CartaoE9({ filtros }: P) {
             {grafico}
             <TabelaDados
               codigo="E9"
-              legenda="Projetos aprovados e ainda não iniciados; abre do mais antigo para o mais novo"
+              legenda="Projetos aprovados e ainda não iniciados; Ordem inicial: do mais antigo para o mais novo"
+              ordemPadrao="Ordem inicial: do mais antigo para o mais novo"
               colunas={[
                 { chave: 'p', titulo: 'Projeto', ordenar: 'texto' },
                 { chave: 't', titulo: 'Tipo', ordenar: 'texto' },
@@ -248,7 +249,8 @@ export function CartaoE6({ filtros }: P) {
             )}
             <TabelaDados
               codigo="E6"
-              legenda="Deslize por projeto concluído; abre do menor para o maior (negativo = antes da data comprometida; 0 = na data)"
+              legenda="Deslize por projeto concluído; Ordem inicial: do menor para o maior (negativo = antes da data comprometida; 0 = na data)"
+              ordemPadrao="Ordem inicial: do menor para o maior"
               colunas={[
                 { chave: 'p', titulo: 'Projeto', ordenar: 'texto' },
                 {
@@ -379,7 +381,8 @@ export function CartaoE7({ filtros }: P) {
             )}
             <TabelaDados
               codigo="E7"
-              legenda="Entregas e participação por sistema; abre por volume; sistemas com menos de 20 entregas mostram k de n"
+              ordemPadrao="Ordem inicial: do sistema com mais entregas para o com menos"
+              legenda="Entregas e participação por sistema; Ordem inicial: do sistema com mais entregas para o com menos; sistemas com menos de 20 entregas mostram k de n"
               colunas={[
                 { chave: 's', titulo: 'Sistema', ordenar: 'texto' },
                 {

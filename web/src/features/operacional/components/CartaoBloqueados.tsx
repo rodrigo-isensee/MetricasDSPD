@@ -47,7 +47,8 @@ export function CartaoBloqueados({ filtros }: { filtros: FiltrosFluxo }) {
           unidade="itens"
           codigo="BLOQUEADOS"
           descritoPor="bloqueados-apoio"
-          legenda="Itens bloqueados agora; abre do mais antigo ao mais novo"
+          legenda="Itens bloqueados agora; Ordem inicial: do mais antigo ao mais novo"
+          ordemPadrao="Ordem inicial: do mais antigo ao mais novo"
           colunas={[
             { chave: 'card', titulo: 'Card', ordenar: 'texto' },
             { chave: 'tipo', titulo: 'Tipo', ordenar: 'texto' },

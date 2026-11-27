@@ -53,11 +53,33 @@ describe('pedido 114, L4b: T7 troca o Expandir pelo seletor de linhas e ordena p
     const tabela = within(el).getByRole('region', { name: /Frentes abertas/ })
     expect(primeiraColuna(tabela)[0]).toBe('Frente 10')
     // A1 da UX: a legenda diz a ordem de abertura, que continua verdadeira depois de ordenar.
-    expect(within(el).getByRole('table', { name: /abre da mais antiga/ })).toBeInTheDocument()
+    expect(
+      within(el).getByRole('table', { name: /Ordem inicial: da mais antiga/ }),
+    ).toBeInTheDocument()
     await u.click(within(tabela).getByRole('button', { name: 'Ordenar por Idade' }))
     expect(primeiraColuna(tabela).slice(0, 3)).toEqual(['Frente 11', 'Frente 04', 'Frente 09'])
     await u.click(within(tabela).getByRole('button', { name: 'Ordenar por Idade' }))
     expect(primeiraColuna(tabela)[0]).toBe('Frente 10')
+  })
+
+  it('K-783 A1: depois de ordenar por uma coluna, a legenda diz a ordem ativa e não a de abertura', async () => {
+    const u = userEvent.setup()
+    renderizarCartao(<CartaoT7 filtros={FILTROS_FLUXO} />, {
+      fonte: new FonteAjustada({ T7: frentes }),
+    })
+    const el = await pronto('T7')
+    const tabela = within(el).getByRole('region', { name: /Frentes abertas/ })
+    await u.click(within(tabela).getByRole('button', { name: 'Ordenar por Idade' }))
+    expect(within(el).queryByRole('table', { name: /Ordem inicial: da mais antiga/ })).toBeNull()
+    expect(
+      within(el).getByRole('table', { name: 'Frentes abertas; ordenada por Idade, crescente' }),
+    ).toBeInTheDocument()
+    await u.click(within(tabela).getByRole('button', { name: 'Ordenar por Idade' }))
+    expect(within(el).getByRole('table', { name: /ordenada por Idade, decrescente/ })).toBeVisible()
+    await u.click(within(el).getByRole('button', { name: 'Voltar à ordem padrão' }))
+    expect(
+      within(el).getByRole('table', { name: /Ordem inicial: da mais antiga/ }),
+    ).toBeInTheDocument()
   })
 })
 

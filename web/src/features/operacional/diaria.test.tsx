@@ -269,6 +269,27 @@ describe('O2 idade (B1 a B3)', () => {
     expect(within(lista).getByText('Mostrando 14 de 14 cards')).toBeVisible()
     expect(within(lista).getByText(/Titulo M14/)).toBeInTheDocument()
   })
+  it('K-783 A1: a legenda do O2 segue o seletor de ordem e, ao ordenar uma coluna, diz a coluna', async () => {
+    renderizarApp(
+      '/operacional?cadencia=diaria',
+      new FonteFixa({ O2: o2(itens, ok(87, { p50: 4, p85: 9, p95: 15 })) }),
+    )
+    const lista = await screen.findByTestId('o2-lista')
+    expect(
+      within(lista).getByRole('table', { name: /Ordem inicial: do mais velho ao mais novo/ }),
+    ).toBeInTheDocument()
+    await userEvent.click(within(lista).getByRole('button', { name: 'Sem mover há' }))
+    expect(
+      within(lista).getByRole('table', { name: /Ordem inicial: dos parados há mais tempo/ }),
+    ).toBeInTheDocument()
+    await userEvent.click(within(lista).getByRole('button', { name: 'Ordenar por Situação' }))
+    expect(within(lista).queryByRole('table', { name: /Ordem inicial: dos parados/ })).toBeNull()
+    expect(
+      within(lista).getByRole('table', {
+        name: 'Itens em andamento; ordenada por Situação, crescente',
+      }),
+    ).toBeInTheDocument()
+  })
   it('CA-7 e CA-8 (pedido 114): as colunas do O2 ordenam pelo valor (9 antes de 10), e o sem bloqueio vai ao fim', async () => {
     const tres = [
       item('A', { idadeDiasUteis: 9, semMoverHaDiasUteis: 20 }),

@@ -2,11 +2,18 @@
 import { unidadeEmPalavras } from './unidades'
 
 export type IndiceCor = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+/** Degrau da rampa sequencial de tamanhos (1 = PP, 6 = XG); entra como cor de série pelo índice 11 a 16. */
+export type DegrauTamanho = 1 | 2 | 3 | 4 | 5 | 6
+export type CorGrafico = IndiceCor | 11 | 12 | 13 | 14 | 15 | 16
 export type Padrao = 'liso' | 'listras' | 'pontos' | 'hachura' | 'cruzado' | 'contorno'
 
 export const PADROES: readonly Padrao[] = ['liso', 'listras', 'pontos', 'hachura', 'cruzado']
 
-export const corSerie = (i: IndiceCor): string => `var(--serie-${i})`
+export const corSerie = (i: CorGrafico): string =>
+  i > 10 ? `var(--tamanho-${i - 10})` : `var(--serie-${i})`
+
+/** Cor do degrau `n` da rampa sequencial de tamanhos: do menor ao maior, sem sentido de bom ou ruim (K-629). */
+export const corTamanho = (n: DegrauTamanho): CorGrafico => (n + 10) as CorGrafico
 
 const CORES_POR_POSICAO: readonly IndiceCor[] = [1, 2, 3, 4, 5, 6, 8, 9, 10]
 
@@ -101,14 +108,14 @@ export const rotuloEixoY = (unidade: string, lado: 'esq' | 'dir' = 'esq') => ({
 })
 
 /** Id de padrão SVG. `uid` (de `useId`) evita ids duplicados quando há vários gráficos na página (B7). */
-export const idPadrao = (p: Padrao, cor: IndiceCor, uid = ''): string =>
+export const idPadrao = (p: Padrao, cor: CorGrafico, uid = ''): string =>
   `pat${uid ? `-${uid}` : ''}-${p}-${cor}`
 
 /** `useId` do React tem ":" (inválido em `url(#id)`): troca por "_". */
 export const uidSvg = (id: string): string => id.replace(/[^a-zA-Z0-9_-]/g, '_')
 
 /** Preenchimento de uma série: cor lisa ou referência ao padrão definido em <PadroesSvg />. */
-export function preenchimento(p: Padrao, cor: IndiceCor, uid = ''): string {
+export function preenchimento(p: Padrao, cor: CorGrafico, uid = ''): string {
   if (p === 'liso') return corSerie(cor)
   if (p === 'contorno') return 'transparent'
   return `url(#${idPadrao(p, cor, uid)})`

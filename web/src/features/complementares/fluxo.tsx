@@ -1,5 +1,5 @@
 import { MINIMO_AMOSTRA, TAMANHOS_REGUA, type FiltrosFluxo } from '@metricas-dspd/contratos'
-import { Barras, marcasDosTipos } from '@/components/charts'
+import { Barras, corTamanho, marcasDosTipos, type DegrauTamanho } from '@/components/charts'
 import {
   AmostraInsuficiente,
   EstadoSemDadoReal,
@@ -338,6 +338,11 @@ export function CartaoO8({ filtros }: P) {
               series={FAIXAS_O8.filter((t) => t !== 'Sem tamanho' || temSemTamanho).map((t) => ({
                 chave: t,
                 padrao: 'liso' as const,
+                // Rampa sequencial do menor ao maior (K-629); "Sem tamanho" fica no cinza neutro.
+                cor:
+                  t === 'Sem tamanho'
+                    ? (7 as const)
+                    : corTamanho((TAMANHOS_REGUA.indexOf(t) + 1) as DegrauTamanho),
                 rotulo: t === 'Sem tamanho' ? t : `Tamanho ${t}`,
               }))}
             />

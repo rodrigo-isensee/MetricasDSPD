@@ -1,9 +1,9 @@
 import { useId } from 'react'
-import { corSerie, idPadrao, uidSvg, type IndiceCor, type Padrao } from './tema'
+import { corSerie, idPadrao, uidSvg, type CorGrafico, type Padrao } from './tema'
 
 export interface ItemLegenda {
   rotulo: string
-  cor: IndiceCor
+  cor: CorGrafico
   padrao?: Padrao
   /** Linhas: tracejado ajuda a distinguir (P50 sólido, P85 tracejado...). */
   traco?: 'solido' | 'tracejado' | 'pontilhado'

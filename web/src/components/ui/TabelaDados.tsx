@@ -55,6 +55,8 @@ export interface TabelaDadosProps {
   limite?: number
   /** K-651: número de linhas visíveis; havendo mais, a região rola por dentro (cabeçalho fixo). Sem ele vale a altura padrão. */
   linhasVisiveis?: number
+  /** K-783: trecho da `legenda` que diz a ordem de abertura (ex.: "abre do mais antigo ao mais novo"); com uma coluna ordenada pelo usuário, o `caption` troca o trecho por "ordenada por X, crescente" e deixa de afirmar uma ordem que já não vale. */
+  ordemPadrao?: string
   /** Ordem que é a informação (série, matriz): sem seletor de linhas e sem ordenação. */
   ordemFixa?: boolean
   /** Tira só o seletor de linhas (a ordenação fica): onde um corte próprio já anuncia quantas linhas aparecem (AP-PROJETO, 097). */
@@ -75,6 +77,7 @@ export interface TabelaDadosProps {
  */
 export function TabelaDados({
   legenda,
+  ordemPadrao,
   colunas,
   linhas,
   codigo,
@@ -158,6 +161,14 @@ export function TabelaDados({
       </BarraCelula>
     )
   }
+  // K-783 A1: a legenda não pode dizer "abre do mais antigo" com a tabela ordenada por outra coluna.
+  const textoOrdem = ordem
+    ? `ordenada por ${colunaOrdem?.titulo ?? ''}, ${ordem.sentido === 'asc' ? 'crescente' : 'decrescente'}`
+    : ''
+  const legendaAtiva =
+    ordem && ordemPadrao && legenda.includes(ordemPadrao)
+      ? legenda.replace(ordemPadrao, textoOrdem)
+      : legenda
   const cortada = limite !== undefined && corte.cortavel
   // A rolagem interna vale para as linhas desenhadas; a largura do cartão, para o total (igual ao expandir e nos dois modos).
   // Seletor "Linhas visíveis": só onde nada fixa o número (sem `limite`, `linhasVisiveis` nem `ordemFixa`) e com mais de 5 linhas.
@@ -196,7 +207,7 @@ export function TabelaDados({
           className="w-full border-collapse text-sm"
           aria-describedby={descrito || undefined}
         >
-          <caption className="px-3 py-2 text-left text-xs text-texto-2">{legenda}</caption>
+          <caption className="px-3 py-2 text-left text-xs text-texto-2">{legendaAtiva}</caption>
           <thead>
             <tr>
               {colunas.map((c, j) => (

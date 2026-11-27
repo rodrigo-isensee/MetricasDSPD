@@ -37,7 +37,7 @@ import {
   corSerie,
   preenchimento,
   uidSvg,
-  type IndiceCor,
+  type CorGrafico,
   type Padrao,
 } from './tema'
 import { TooltipTema } from './TooltipTema'
@@ -45,7 +45,7 @@ import { TooltipTema } from './TooltipTema'
 export interface SerieBarra {
   chave: string
   rotulo: string
-  cor?: IndiceCor
+  cor?: CorGrafico
   padrao?: Padrao
 }
 
