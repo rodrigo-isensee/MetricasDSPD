@@ -35,4 +35,17 @@ describe('focarSecao', () => {
     focarSecao('s')
     expect(document.getElementById('s')).toHaveFocus()
   })
+
+  it('âncora de métrica oculta: rola até a faixa e foca o Mostrar todas, para o foco ficar na tela (WCAG 2.4.7)', () => {
+    document.body.innerHTML =
+      '<div data-testid="faixa-ocultas" id="faixa"><button data-mostrar-todas>Mostrar todas</button></div>' +
+      '<section id="s" data-ancora-oculta aria-hidden="true"></section>'
+    const rolados: string[] = []
+    Element.prototype.scrollIntoView = function (this: Element) {
+      rolados.push(this.id)
+    }
+    expect(focarSecao('s')).toBe(true)
+    expect(document.querySelector('[data-mostrar-todas]')).toHaveFocus()
+    expect(rolados[rolados.length - 1]).toBe('faixa')
+  })
 })

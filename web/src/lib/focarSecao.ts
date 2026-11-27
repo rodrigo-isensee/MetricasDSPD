@@ -7,6 +7,18 @@ export function focarSecao(id: string): boolean {
   const secao = document.getElementById(id)
   if (!secao) return false
   secao.scrollIntoView({ block: 'start' })
+  // Âncora de métrica oculta com marcadores escondidos (K-539 A3): ela não recebe foco; a faixa do topo explica e traz o Mostrar todas.
+  if (secao.hasAttribute('data-ancora-oculta')) {
+    const mostrar = document.querySelector<HTMLElement>(
+      '[data-testid="faixa-ocultas"] [data-mostrar-todas]',
+    )
+    if (mostrar) {
+      // A faixa fica acima da âncora e fora da tela: rola até ela para o foco não sumir (WCAG 2.4.7).
+      document.querySelector('[data-testid="faixa-ocultas"]')?.scrollIntoView({ block: 'start' })
+      mostrar.focus({ preventScroll: true })
+      return true
+    }
+  }
   const titulo =
     secao.querySelector<HTMLElement>(':scope > summary') ??
     secao.querySelector<HTMLElement>('[data-cartao-titulo]') ??

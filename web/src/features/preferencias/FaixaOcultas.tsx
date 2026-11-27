@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { AvisosCriterioOcultas } from './AvisosCriterioOcultas'
 import { MostrarTodas } from './MostrarTodas'
 import { nomeComCodigo } from '@/content/termos'
@@ -25,7 +26,13 @@ export function FaixaOcultas() {
           {ids.join(', ')}
         </span>
         {escondidos && (
-          <span className="text-texto-2">Os marcadores estão escondidos nas Preferências.</span>
+          <span className="text-texto-2">
+            Os marcadores estão escondidos nas{' '}
+            <Link to="/preferencias" className="text-acento underline">
+              Preferências
+            </Link>
+            .
+          </span>
         )}
         <MostrarTodas />
         <Botao onClick={p.usarMinhas}>Usar minhas preferências</Botao>

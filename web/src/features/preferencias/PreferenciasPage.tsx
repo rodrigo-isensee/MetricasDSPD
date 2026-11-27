@@ -127,13 +127,15 @@ function RestaurarPadrao({
 }) {
   const { restaurarPadrao, marcadoresOcultas } = usePreferencias()
   const [aberto, setAberto] = useState(false)
+  // P-112-RESTAURAR (10a): com só os marcadores escondidos, o padrão segue ativo e volta a mostrá-los.
+  const nadaARestaurar = ocultos.length === 0 && marcadoresOcultas !== 'esconder'
   return (
     <Dialog.Root open={aberto} onOpenChange={setAberto}>
       <Dialog.Trigger asChild>
         <Botao
           ref={gatilho}
-          disabled={ocultos.length === 0}
-          aria-describedby={ocultos.length === 0 ? 'restaurar-nada-oculto' : undefined}
+          disabled={nadaARestaurar}
+          aria-describedby={nadaARestaurar ? 'restaurar-nada-oculto' : undefined}
         >
           Restaurar padrão
         </Botao>
@@ -153,12 +155,13 @@ function RestaurarPadrao({
         >
           <Dialog.Title className="text-lg font-bold">Restaurar o padrão?</Dialog.Title>
           <Dialog.Description className="mt-2 text-sm">
-            {ocultos.length === 1 ? 'A métrica oculta' : `As ${ocultos.length} métricas ocultas`} (
-            {ocultos.join(', ')}) {ocultos.length === 1 ? 'volta' : 'voltam'} a aparecer em todos os
-            painéis e a seção "Mais métricas deste painel" volta a abrir. Você pode desfazer logo
-            depois, sem prazo, pelo botão que aparece nesta tela.
+            {ocultos.length > 0 &&
+              `${ocultos.length === 1 ? 'A métrica oculta' : `As ${ocultos.length} métricas ocultas`} (${ocultos.join(', ')}) ${ocultos.length === 1 ? 'volta' : 'voltam'} a aparecer em todos os painéis e a seção "Mais métricas deste painel" volta a abrir. `}
             {marcadoresOcultas === 'esconder' &&
-              ' Os marcadores das métricas ocultas também voltam a ser mostrados.'}
+              (ocultos.length > 0
+                ? 'Os marcadores das métricas ocultas também voltam a ser mostrados. '
+                : 'Os marcadores das métricas ocultas voltam a ser mostrados. ')}
+            Você pode desfazer logo depois, sem prazo, pelo botão que aparece nesta tela.
           </Dialog.Description>
           <div className="mt-4 flex justify-end gap-2">
             <Dialog.Close asChild>
@@ -248,7 +251,9 @@ export default function PreferenciasPage() {
                 onClick={() => {
                   desfazerClicado.current = true
                   setAnuncioDesfeito(
-                    `Voltaram a ficar ocultas: ${prefs.codigosRestaurados.join(', ')}.`,
+                    prefs.codigosRestaurados.length === 0
+                      ? 'Os marcadores voltaram a ficar escondidos.'
+                      : `Voltaram a ficar ocultas: ${prefs.codigosRestaurados.join(', ')}.`,
                   )
                   focarGatilho.current = true
                   prefs.desfazerRestaurarPadrao()

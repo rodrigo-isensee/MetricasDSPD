@@ -1147,11 +1147,12 @@ describe('K-516 recomendados do K-514 (UX A1 a A4, QA A1)', () => {
       'Tempo de ciclo (O3) oculta.',
     )
     const avisos = await screen.findByTestId('avisos-criterio-ocultas')
-    await u.click(
-      within(avisos).getByRole('button', {
-        name: 'Mostrar Os três relógios do pedido (O9) nesta visita',
-      }),
-    )
+    // A base de simulação tem duas versões de critério que afetam o O9: há um aviso por versão, cada um com seu botão.
+    // Qualquer um dos dois mostra o O9 nesta visita; o teste usa o do primeiro aviso do O9.
+    const [botaoO9] = within(avisos).getAllByRole('button', {
+      name: 'Mostrar Os três relógios do pedido (O9) nesta visita',
+    })
+    await u.click(botaoO9 as HTMLElement)
     await screen.findByTestId('metrica-O9')
     expect(screen.getByTestId('anuncio-preferencias')).toBeEmptyDOMElement()
   })
@@ -1186,6 +1187,51 @@ describe('K-516 recomendados do K-514 (UX A1 a A4, QA A1)', () => {
       /Use Mostrar métricas da seção para voltar\.$/,
     )
     expect(screen.getByTestId('anuncio-preferencias')).not.toHaveTextContent('no lugar do cartão')
+  })
+})
+
+describe('K-539 A1 e A2 (decisão do dono de 22/11, P-112-RESTAURAR 10a)', () => {
+  const CHAVE_MARC = 'metricas-dspd:marcadores-ocultas:v1'
+
+  it('A1: o aviso dos marcadores escondidos leva às Preferências por um link', async () => {
+    window.localStorage.setItem(CHAVE_MARC, 'esconder')
+    guardar({ operacional: ['o3'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    expect(within(faixa).getByRole('link', { name: 'Preferências' })).toHaveAttribute(
+      'href',
+      '/preferencias',
+    )
+  })
+
+  it('A2: com só os marcadores escondidos e nenhuma métrica oculta, Restaurar padrão fica ativo e volta a mostrá-los', async () => {
+    const u = userEvent.setup()
+    window.localStorage.setItem(CHAVE_MARC, 'esconder')
+    renderizarApp('/preferencias')
+    const gatilho = await screen.findByRole('button', { name: 'Restaurar padrão' })
+    expect(gatilho).toBeEnabled()
+    await u.click(gatilho)
+    expect(await screen.findByRole('dialog', { name: 'Restaurar o padrão?' })).toHaveTextContent(
+      'Os marcadores das métricas ocultas voltam a ser mostrados.',
+    )
+    await u.click(await screen.findByRole('button', { name: 'Restaurar' }))
+    expect(screen.getByRole('radio', { name: 'Mostrar marcadores (padrão)' })).toBeChecked()
+    expect(window.localStorage.getItem(CHAVE_MARC)).toBe('mostrar')
+    await u.click(
+      await screen.findByRole('button', { name: 'Desfazer: voltar a esconder os marcadores' }),
+    )
+    expect(screen.getByRole('radio', { name: 'Esconder marcadores' })).toBeChecked()
+    expect(window.localStorage.getItem(CHAVE_MARC)).toBe('esconder')
+  })
+
+  it('A3: o link direto a uma métrica oculta, com marcadores escondidos, leva o foco ao Mostrar todas da faixa', async () => {
+    window.localStorage.setItem(CHAVE_MARC, 'esconder')
+    guardar({ operacional: ['o3'] })
+    renderizarApp('/operacional?cadencia=semanal#o3')
+    const faixa = await screen.findByTestId('faixa-ocultas')
+    await waitFor(() =>
+      expect(within(faixa).getByRole('button', { name: 'Mostrar todas' })).toHaveFocus(),
+    )
   })
 })
 
