@@ -55,9 +55,11 @@ describe('K-605 L4: O5, O6 e O8 para leigos', () => {
       .getAllByRole('table')
       .filter((t) => !/Razão agregada/.test(t.textContent))
     expect(doGrafico).toHaveLength(1)
-    expect(
-      within(doGrafico[0] as HTMLElement).getByRole('columnheader', { name: /Mediana por item/ }),
-    ).toBeInTheDocument()
+    const cabecalhos = within(doGrafico[0] as HTMLElement).getAllByRole('columnheader')
+    // K-805 (QA A2): sem legenda (`semLegenda`) a asserção acima passa sempre; uma série extra
+    // com dado (M9) só aparece como coluna a mais na tabela do gráfico. Tipo + a única série.
+    expect(cabecalhos).toHaveLength(2)
+    expect(cabecalhos[1]).toHaveTextContent(/Mediana por item/)
   })
 
   // K-640 (UX A6): cabeçalhos da tabela do O8 em palavras, com a sigla só entre parênteses.
