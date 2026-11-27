@@ -514,6 +514,7 @@
 - E6.439 (qa-engineer): QA do W2-F7 parte 1.
 - E6.440 (ux-designer): revisão de UX do W2-F7 parte 1 (aviso do O1 e textos do S8 e S12).
 - E6.441 (tech-lead): code review do W2-F4 (só o K-769, testes do T7).
+- E6.442 (react-frontend): volta única do W2-F5 (A1 do review na âncora e unidade do S1 decidida pela UX).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1536,3 +1537,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:39: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-19.md 6d1411fe97c2b57e8e6c93f1fb0f8e3d74c09aa98ca5c32ccb79a0650130f36a
 - 2026-11-27 14:39: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-149.md 66ead96a70bb8b380934b7735bb5d7db62331d83250535ce3ba0334fc583f6e3
 - 2026-11-27 14:39: E6.426 W2-F7 parte 1 entregue (874eb108, outro repositório; front em 0.10.0, K-751, K-753, K-616); portões E6.438 a E6.440. E6.431 W2-F4: só o K-769 (7353d4bb, testes do T7), review E6.441; K-770, K-676 já na develop; K-771 espera o pacote novo e vai com o W2-F7 parte 2; K-697 resto: o T2 cita a marca de troca de critério que o gráfico não mostra; pela regra inviolável T2.6 a marca tem de aparecer no gráfico (não é pergunta ao dono); vira cartão do front.
+- 2026-11-27 14:40: E6.440 UX do W2-F7 parte 1 aprovada com recomendados (docs/ux/revisoes/118-w2f7-parte1.md, no repo principal): O1 sem limite por pessoa (soa a meta individual; texto pela equipe), S8 e S12 com o nome da pergunta dos 90 dias, Como ler do S8 mais curto, tirar a referência ao pedido 105. Contradição no S8: o O que é fala de chamado anterior informado e o cálculo usa a pergunta dos 90 dias; o cálculo segue a decisão do dono do pedido 105, então o O que é se alinha a ela (não é pergunta nova). Tudo vai na volta única do W2-F7 depois do review e do QA.
+- 2026-11-27 14:41: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-85.md 3e4b6f17c187aa674c849f205b9ccc41290c48915a58b613c47667995198418f
+- 2026-11-27 14:41: E6.433 review do W2-F5 reprovado (8d34e0ed, outro repositório): A1, a âncora por location.key reabre o cartão em toda navegação que mantém o hash (troca de filtro); o QA não pegou. Volta única E6.442 com o A1 e a unidade do S1 decidida pela UX.
