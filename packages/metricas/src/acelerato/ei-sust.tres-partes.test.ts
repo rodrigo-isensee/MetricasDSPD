@@ -145,7 +145,7 @@ describe('EI_SUST em três partes (K-705 L2)', () => {
       ['Em Andamento', 1],
       ['Concluído', 1],
     ])
-    const andamento = meia.e.find((x) => x.etapa === 'Em Andamento')!
+    const andamento = meia.e.find((x) => (x.etapa as string) === 'Em Andamento')!
     andamento.saida = andamento.entrada + 30 * 60 * 1000
     const r = calcularEIAcelerato(ctxDe([...vinteDois(ETAPAS_DISTINTAS), meia]), F)
     expect(r.composicao?.chamados).toBe(23)
