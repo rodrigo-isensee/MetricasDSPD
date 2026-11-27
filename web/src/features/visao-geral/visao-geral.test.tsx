@@ -41,7 +41,7 @@ describe('Q1: espera invisível na Visão geral, um segmento nomeado por nível'
   it('sem nenhum segmento com amostra: nada é escolhido, e só se informa o maior n', () => {
     const r = resumirEspera([seg('Melhoria', 3, null), seg('Iniciativa', 7, null)])
     expect(r.escolhido).toBeNull()
-    expect(r.maiorInsuficiente).toEqual({ rotulo: 'Iniciativa', n: 7 })
+    expect(r.maiorInsuficiente).toEqual({ rotulo: 'Iniciativa', chave: 'iniciativa', n: 7 })
   })
 
   it('FL2 sem segmentação: um segmento sem nome', () => {
@@ -49,9 +49,21 @@ describe('Q1: espera invisível na Visão geral, um segmento nomeado por nível'
     expect(r.escolhido?.rotulo).toBeNull()
   })
 
+  it('vários segmentos sem chave de aba: o resumo nomeia o segmento e a chave fica nula', () => {
+    const sem = (rotulo: string, n: number, indice: number | null): SegmentoEI => ({
+      ...seg(rotulo, n, indice),
+      chave: null,
+    })
+    const ok = resumirEspera([sem('Incidente', 31, 60), sem('Melhoria', 25, 40)])
+    expect(ok.escolhido?.rotulo).toBe('Incidente')
+    expect(ok.escolhido?.chave).toBeNull()
+    const pouco = resumirEspera([sem('Incidente', 3, null), sem('Melhoria', 7, null)])
+    expect(pouco.maiorInsuficiente).toEqual({ rotulo: 'Melhoria', chave: null, n: 7 })
+  })
+
   it('segmento único com rótulo (FL3, "Todos os projetos") não é citado: não há aba nem o que nomear', () => {
     const r = resumirEspera([seg('Todos os projetos', 3, null)])
-    expect(r.maiorInsuficiente).toEqual({ rotulo: null, n: 3 })
+    expect(r.maiorInsuficiente).toEqual({ rotulo: null, chave: null, n: 3 })
     expect(resumirEspera([seg('Todos os projetos', 27, 64)]).escolhido?.rotulo).toBeNull()
   })
 })
@@ -165,14 +177,15 @@ describe('tela Visão geral', () => {
     )
     expect(within(fl1).getByRole('link', { name: 'Ver todos os tipos' })).toHaveAttribute(
       'href',
-      '/operacional?cadencia=semanal#ei-fl1',
+      // K-687 (S1-24): abre na aba do tipo que o resumo citou (Melhoria), não na primeira.
+      '/operacional?cadencia=semanal&ei_fl1=melhoria#ei-fl1',
     )
     const rota = (id: string) => within(within(ei).getByTestId(id)).getByRole('link')
     expect(rota('ei-resumo-fl2')).toHaveAttribute('href', '/tatico#ei-fl2')
     expect(rota('ei-resumo-fl3')).toHaveAttribute('href', '/estrategico#ei-fl3')
     expect(rota('ei-resumo-sust')).toHaveAttribute(
       'href',
-      '/operacional?cadencia=sustentacao#ei-sust',
+      '/operacional?cadencia=sustentacao&ei_sust=p2#ei-sust',
     )
     expect(within(ei).getByTestId('ei-resumo-fl3')).toHaveTextContent('Amostra pequena')
     expect(within(ei).getByTestId('ei-resumo-fl3')).not.toHaveTextContent('%')

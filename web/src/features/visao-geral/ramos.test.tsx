@@ -5,9 +5,12 @@ import {
   MOTIVO_ESCALA_NAO_PROJETADA,
   type Dominio,
   type EstadoColeta,
+  type MetricaId,
 } from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
 import { FRASE_SEM_DADO_GENERICA, fraseDoMotivo } from '@/lib/fraseDoMotivo'
+import { MockFonteMetricas } from '@/data/mock/MockFonteMetricas'
+import { SemDadoRealErro } from '@/data'
 import { FonteAjustada } from '@/features/painel/testes/fonteFixa'
 import { renderizarApp } from '@/test/helpers'
 import { textoAlerta, textoIndicador, type Alerta, type Indicador } from './textos'
@@ -176,6 +179,70 @@ describe('Página Visão geral: ramos', () => {
     expect(await screen.findByTestId('ei-resumo-fl2')).toHaveTextContent(
       /Amostra pequena: 1 item(?!s)/,
     )
+  })
+
+  it('espera invisível em dias úteis: o resumo fala "dias úteis" com uma casa; em horas, "h úteis" com duas', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: { esperaInvisivel: { nivel: string; unidade: string }[] }) => {
+          const fl1 = r.esperaInvisivel.find((e) => e.nivel === 'FL1')
+          if (fl1) fl1.unidade = 'dias-uteis'
+          const fl2 = r.esperaInvisivel.find((e) => e.nivel === 'FL2')
+          if (fl2) fl2.unidade = 'horas-uteis'
+        },
+      }),
+    )
+    const fl1 = await screen.findByTestId('ei-resumo-fl1')
+    expect(fl1).toHaveTextContent(/cliente \d+(,\d)? dias úteis, time \d+(,\d)? dias úteis/)
+    expect(fl1).not.toHaveTextContent('h úteis')
+    expect(screen.getByTestId('ei-resumo-fl2')).toHaveTextContent(
+      /cliente \d+(,\d{2})? h úteis, time \d+(,\d{2})? h úteis/,
+    )
+  })
+
+  it('o link da espera leva a aba do segmento: com busca na rota (Operacional) e sem ela (Tático)', async () => {
+    renderizarApp(
+      '/',
+      new FonteAjustada({
+        VISAO_GERAL: (r: {
+          esperaInvisivel: { nivel: string; segmentos: { chave?: string | null }[] }[]
+        }) => {
+          const fl2 = r.esperaInvisivel.find((e) => e.nivel === 'FL2')
+          // Dois segmentos nomeados (um só não é citado): o link ganha a aba do escolhido.
+          if (fl2 && fl2.segmentos[0])
+            fl2.segmentos = [
+              { ...fl2.segmentos[0], chave: 'seg-0' },
+              { ...fl2.segmentos[0], chave: 'seg-1' },
+            ]
+        },
+      }),
+    )
+    const fl1 = await screen.findByTestId('ei-resumo-fl1')
+    expect(within(fl1).getByRole('link')).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/operacional\?cadencia=semanal&ei_fl1=melhoria#ei-fl1$/),
+    )
+    expect(within(screen.getByTestId('ei-resumo-fl2')).getByRole('link')).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/tatico\?ei_fl2=seg-\d#ei-fl2$/),
+    )
+  })
+
+  it('a API responde "sem dado real" para a Visão geral inteira: mostra o aviso com o motivo, sem número', async () => {
+    class FonteSemDado extends MockFonteMetricas {
+      constructor() {
+        super({ latenciaMs: 0 })
+      }
+      override obter(id: MetricaId): Promise<never> {
+        return Promise.reject(new SemDadoRealErro(id, MOTIVO_ALVOS_NAO_CARREGADOS))
+      }
+    }
+    renderizarApp('/', new FonteSemDado())
+    const el = await screen.findByTestId('sem-dado-real-VISAO_GERAL')
+    expect(within(el).getByText('Sem dado real')).toBeInTheDocument()
+    expect(within(el).getByTestId('motivo-sem-dado-real-VISAO_GERAL')).toBeInTheDocument()
+    expect(screen.queryByTestId('nivel-operacional')).not.toBeInTheDocument()
   })
 
   it('DTO sem o nível Sustentação e sem a espera do FL1: omite o cartão e a linha, sem inventar dado', async () => {

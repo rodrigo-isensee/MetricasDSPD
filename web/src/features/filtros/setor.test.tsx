@@ -367,6 +367,27 @@ describe('cascata Setor para Equipe (110, E2.270)', () => {
     await waitFor(() => expect(busca(r).has('equipe')).toBe(false))
     expect(busca(r).get('setor')).toBe('plataformas')
     expect(screen.queryByTestId('chip-filtro-equipe')).toBeNull()
+    // K-691 (N13): a URL corrigida não é silenciosa; o aviso diz quem saiu e por quê.
+    expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
+      'A equipe Sistemas Corporativos ERP saiu da seleção: não pertence ao setor escolhido.',
+    )
+  })
+
+  it('link com duas equipes de outro setor: o aviso usa o plural', async () => {
+    renderizarBarra('/operacional?setor=plataformas&equipe=eq-corp,eq-mkt', new FonteCascata())
+    expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
+      'As equipes Sistemas Corporativos ERP e Marketing Digital saíram da seleção: não pertencem ao setor escolhido.',
+    )
+  })
+
+  it('link com equipe que a lista não conhece: é ignorada como valor inexistente, não como fora do setor', async () => {
+    renderizarBarra('/operacional?setor=plataformas&equipe=eq-fantasma', new FonteCascata())
+    expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
+      'equipe "eq-fantasma"',
+    )
+    expect(screen.getByTestId('aviso-filtros-invalidos')).not.toHaveTextContent(
+      'não pertence ao setor',
+    )
   })
 
   it('Sustentação (Acelerato): a equipe escolhida fica, mesmo que a opção traga setorId', async () => {

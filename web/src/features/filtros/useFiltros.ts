@@ -17,6 +17,7 @@ import {
   lerFluxo,
   lerSustentacao,
   paramsDeFluxo,
+  SUFIXO_FORA_DO_SETOR,
   textoBusca,
 } from './codec'
 import { equipesForaDoSetor } from './cascataSetor'
@@ -232,7 +233,21 @@ export function useFiltros(
     const l = ehSust
       ? lerSustentacao(params, opcoes, config.periodoPadrao, prefixo, restricao)
       : lerFluxo(params, opcoes, config.periodoPadrao, prefixo, restricao)
-    return { ...l, filtros: comCascata(l.filtros, opcoes) }
+    // Equipe de outro setor na URL: a cascata a tira da seleção, e a tela avisa quem saiu (K-691).
+    const fora =
+      opcoes?.dominio === 'businessmap' && 'setor' in l.filtros
+        ? equipesForaDoSetor(opcoes.equipes, l.filtros.equipe, l.filtros.setor)
+        : []
+    // Id desconhecido já saiu em `lerFluxo` (valor inexistente); quem chega aqui está nas opções, então há nome.
+    const nomes = fora.map(
+      (id) =>
+        `${(opcoes?.equipes.find((e) => e.id === id) as { nome: string }).nome}${SUFIXO_FORA_DO_SETOR}`,
+    )
+    return {
+      ...l,
+      filtros: comCascata(l.filtros, opcoes),
+      invalidos: [...l.invalidos, ...nomes],
+    }
   }, [params, opcoes, config.periodoPadrao, ehSust, prefixo, restricao])
 
   // Filtros que o painel não oferece (equipe e tipo no Estratégico) não entram nos cálculos.

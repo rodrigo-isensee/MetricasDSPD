@@ -119,10 +119,12 @@ export interface ResumoEI {
   /** Segmento nomeado de maior índice com amostra suficiente (Q1); null = nenhum. */
   escolhido: {
     rotulo: string | null
+    /** Chave da aba do segmento no cartão de destino (`ei_<nível>`); null sem segmento nomeado. */
+    chave: string | null
     est: Extract<SegmentoEI['estatistica'], { status: 'ok' }>
   } | null
   /** Sem segmento publicável: o de maior n, só para dizer o quanto falta (nunca número misturado). */
-  maiorInsuficiente: { rotulo: string | null; n: number } | null
+  maiorInsuficiente: { rotulo: string | null; chave: string | null; n: number } | null
 }
 
 /**
@@ -138,8 +140,13 @@ export function resumirEspera(segmentos: readonly SegmentoEI[]): ResumoEI {
     const e = s.estatistica
     if (e.status === 'ok') {
       if (!escolhido || e.valor.indicePct > escolhido.est.valor.indicePct)
-        escolhido = { rotulo: nomear ? s.rotulo : null, est: e }
-    } else if (!maior || e.n > maior.n) maior = { rotulo: nomear ? s.rotulo : null, n: e.n }
+        escolhido = {
+          rotulo: nomear ? s.rotulo : null,
+          chave: nomear ? s.chave : null,
+          est: e,
+        }
+    } else if (!maior || e.n > maior.n)
+      maior = { rotulo: nomear ? s.rotulo : null, chave: nomear ? s.chave : null, n: e.n }
   }
   return { escolhido, maiorInsuficiente: escolhido ? null : maior }
 }

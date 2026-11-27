@@ -94,6 +94,21 @@ describe('filtros ↔ URL', () => {
     expect(aviso).not.toHaveTextContent('filtros do link não existem')
   })
 
+  it('K-691: De e Até sem periodo=custom saem da URL com aviso (não em silêncio)', async () => {
+    const r = renderizarBarra('/operacional?de=2026-10-01&ate=2026-10-31')
+    expect(await screen.findByTestId('aviso-filtros-invalidos')).toHaveTextContent(
+      'As datas De e Até do link só valem com o período personalizado e foram ignoradas.',
+    )
+    await waitFor(() => expect(busca(r).has('de')).toBe(false))
+    expect(busca(r).has('ate')).toBe(false)
+  })
+
+  it('K-691: periodo=custom com De e Até válidos não gera aviso', async () => {
+    renderizarBarra('/operacional?periodo=custom&de=2026-09-01&ate=2026-09-30')
+    await screen.findByTestId('filtro-equipe')
+    expect(screen.queryByTestId('aviso-filtros-invalidos')).toBeNull()
+  })
+
   it('2 ou mais equipes: aviso de consolidado; nenhum rótulo compara equipes', async () => {
     renderizarBarra('/operacional?equipe=fluig,senior')
     expect(await screen.findByTestId('aviso-consolidado')).toHaveTextContent(

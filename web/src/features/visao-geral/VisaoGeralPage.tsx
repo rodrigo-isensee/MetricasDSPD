@@ -214,12 +214,22 @@ function LinhaEsperaSemDado({ nivel, motivo }: { nivel: NivelEI; motivo: string 
   )
 }
 
+/** Endereço com o parâmetro da aba do cartão, antes do hash (a rota pode ou não ter busca; toda rota de `EI_NIVEIS` tem hash). */
+function comAba(rota: string, param: string, aba: string): string {
+  const [caminho, hash] = rota.split('#') as [string, string]
+  const sep = caminho.includes('?') ? '&' : '?'
+  return `${caminho}${sep}${param}=${encodeURIComponent(aba)}#${hash}`
+}
+
 function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] }) {
   const cfg = EI_NIVEIS[e.nivel]
   const r = resumirEspera(e.segmentos)
   const un = e.unidade === 'horas-uteis' ? 'h úteis' : 'dias úteis'
   const casas = e.unidade === 'horas-uteis' ? 2 : 1
   const ok = r.escolhido
+  // K-687 (S1-24): o link abre o cartão na aba do segmento que o resumo citou, não na primeira.
+  const aba = (ok ?? r.maiorInsuficiente)?.chave
+  const destino = aba ? comAba(cfg.rota, `ei_${e.nivel.toLowerCase()}`, aba) : cfg.rota
   return (
     <li
       className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
@@ -241,7 +251,7 @@ function LinhaEspera({ e }: { e: ResultadoVisaoGeral['esperaInvisivel'][number] 
             : ''}
         </span>
       )}
-      <Link to={cfg.rota} className="alvo text-sm text-acento underline">
+      <Link to={destino} className="alvo text-sm text-acento underline">
         {cfg.link}
       </Link>
     </li>

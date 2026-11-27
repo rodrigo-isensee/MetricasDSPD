@@ -298,14 +298,14 @@ describe('FiltroMulti', () => {
 describe('FiltroPeriodo', () => {
   const historico = { inicio: '2026-01-01', fim: '2026-10-09' }
 
-  it('popover: escolhe um período fixo e fecha', async () => {
+  it('popover: escolher um período fixo já fecha o diálogo', async () => {
     const onChange = vi.fn()
     render(<FiltroPeriodo periodo={{ tipo: '12s' }} historico={historico} onChange={onChange} />)
     await userEvent.click(screen.getByRole('button', { name: /Período: Últimas 12 semanas/ }))
     await userEvent.click(screen.getByRole('radio', { name: 'Últimos 6 meses' }))
     expect(onChange).toHaveBeenCalledWith({ tipo: '6m' }, false)
-    await userEvent.click(screen.getByRole('button', { name: 'Fechar' }))
-    expect(screen.queryByRole('dialog')).toBeNull()
+    // K-689: escolher fecha o diálogo, sem precisar do botão Fechar.
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
   it('mostra o intervalo personalizado no botão e já abre com as datas', async () => {
@@ -1101,5 +1101,60 @@ describe('Tipo, Sistema e Prioridade sem opções (097 K-295, A1 da UX do L6)', 
     await userEvent.click(await screen.findByTestId('filtro-tipo'))
     expect(await screen.findByTestId('tipo-opcao-melhoria')).toBeInTheDocument()
     expect(screen.queryByTestId('tipo-opcao-incidente')).toBeNull()
+  })
+})
+
+describe('K-689: diálogos de filtro (N11)', () => {
+  const abrirPeriodo = async (onChange = vi.fn()) => {
+    render(
+      <FiltroPeriodo
+        periodo={{ tipo: '12s' }}
+        onChange={onChange}
+        historico={{ inicio: '2025-01-01', fim: '2026-10-31' }}
+      />,
+    )
+    await userEvent.click(screen.getByTestId('filtro-periodo'))
+    return onChange
+  }
+
+  it('o Período fecha ao escolher uma opção pronta, e o foco volta ao botão', async () => {
+    const onChange = await abrirPeriodo()
+    await userEvent.click(await screen.findByRole('radio', { name: 'Últimas 4 semanas' }))
+    expect(onChange).toHaveBeenCalledWith({ tipo: '4s' }, false)
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(screen.getByTestId('filtro-periodo')).toHaveFocus()
+  })
+
+  it('o Personalizado continua aberto até as datas serem aplicadas e fecha ao aplicar', async () => {
+    const onChange = await abrirPeriodo()
+    await userEvent.click(await screen.findByRole('radio', { name: 'Personalizado' }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('De'), '2026-09-01')
+    await userEvent.type(screen.getByLabelText('Até'), '2026-09-30')
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar período' }))
+    expect(onChange).toHaveBeenCalledWith(
+      { tipo: 'custom', de: '2026-09-01', ate: '2026-09-30' },
+      false,
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  it('datas inválidas mantêm o diálogo aberto com o erro', async () => {
+    const onChange = await abrirPeriodo()
+    await userEvent.click(await screen.findByRole('radio', { name: 'Personalizado' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar período' }))
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('o diálogo de seleção múltipla diz que as marcações contam como um passo do Voltar', async () => {
+    render(
+      <FiltroMulti id="x" rotulo="Equipe" opcoes={opcoes} selecionados={[]} onChange={vi.fn()} />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Equipe: Todas' }))
+    expect(await screen.findByTestId('x-regra-historico')).toHaveTextContent(
+      'As marcações feitas aqui contam como um passo do botão Voltar.',
+    )
   })
 })

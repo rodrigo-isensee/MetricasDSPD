@@ -1,5 +1,6 @@
 import { Botao } from '@/components/ui/Botao'
 import { Icone } from '@/components/ui/Icone'
+import { DATAS_SEM_PERIODO_PERSONALIZADO, SUFIXO_FORA_DO_SETOR } from './codec'
 
 const PERIODO_PERSONALIZADO = 'período personalizado'
 
@@ -15,13 +16,30 @@ export function AvisoFiltrosInvalidos({
   onde?: string
 }) {
   if (invalidos.length === 0) return null
-  const outros = invalidos.filter((i) => i !== PERIODO_PERSONALIZADO)
-  const periodoInvalido = outros.length !== invalidos.length
+  const foraDoSetor = invalidos.filter((i) => i.endsWith(SUFIXO_FORA_DO_SETOR))
+  const datasSoltas = invalidos.includes(DATAS_SEM_PERIODO_PERSONALIZADO)
+  const outros = invalidos.filter(
+    (i) =>
+      i !== PERIODO_PERSONALIZADO &&
+      i !== DATAS_SEM_PERIODO_PERSONALIZADO &&
+      !i.endsWith(SUFIXO_FORA_DO_SETOR),
+  )
+  const periodoInvalido = invalidos.includes(PERIODO_PERSONALIZADO)
   const partes: string[] = []
   if (outros.length > 0)
     partes.push(
       `Alguns filtros do link não existem${onde ? ` ${onde}` : ''} e foram ignorados: ${outros.join(', ')}.`,
     )
+  if (foraDoSetor.length > 0) {
+    const nomes = foraDoSetor.map((i) => i.slice(0, -SUFIXO_FORA_DO_SETOR.length))
+    partes.push(
+      nomes.length === 1
+        ? `A equipe ${nomes[0]} saiu da seleção: não pertence ao setor escolhido.`
+        : `As equipes ${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)} saíram da seleção: não pertencem ao setor escolhido.`,
+    )
+  }
+  if (datasSoltas)
+    partes.push('As datas De e Até do link só valem com o período personalizado e foram ignoradas.')
   if (periodoInvalido)
     partes.push(
       'O período personalizado do link é inválido (datas ausentes, invertidas, fora do histórico ou curtas demais) e foi ignorado.',
