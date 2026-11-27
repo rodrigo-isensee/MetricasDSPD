@@ -614,6 +614,68 @@ export const VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA: VersaoCriterio = {
 }
 
 /**
+ * Versão de critério do apontamento (aba Apontamento e Regularidade do apontamento, pedido 113): não é métrica do
+ * catálogo (`afeta` vazio), então fica fora de `VERSOES_DA_BIBLIOTECA` e nunca marca gráfico de métrica. A marca T2.6
+ * da aba lê estas versões; `ocultaNaHomologacao` (42a) diz que o registro existe no código e a marca só aparece em
+ * produção.
+ */
+export type VersaoCriterioApontamento = VersaoCriterio & {
+  ocultaNaHomologacao: boolean
+  /** Prefixo do `id` na resposta da aba: o front desenha a marca pelo prefixo (`calendario-` é a família dos gráficos de capacidade). */
+  familia: 'calendario' | 'regularidade'
+}
+
+/**
+ * Capacidade da aba Apontamento (pedido 113, decisão 46c): 8 h 48 min (31.680 s) por dia útil, no lugar das 8 h do
+ * calendário, a partir de `vigenteDesde`. Só a capacidade do apontamento muda; o calendário das métricas de fluxo
+ * segue com o seu expediente. Data provisória (a do PR): o dono confirma a da release. Mudar o valor ou a data é
+ * registrar nova versão no mesmo commit (T2.6).
+ */
+export const PARAMETROS_CAPACIDADE_APONTAMENTO = {
+  vigenteDesde: '2026-11-25',
+  jornadaSegundos: 31680,
+} as const
+
+/** Jornada do apontamento (8 h 48 min): um valor só, lido pela capacidade e pela regularidade. */
+export const JORNADA_APONTAMENTO_SEGUNDOS = PARAMETROS_CAPACIDADE_APONTAMENTO.jornadaSegundos
+
+export const VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-25-apontamento-capacidade-8h48',
+  data: PARAMETROS_CAPACIDADE_APONTAMENTO.vigenteDesde,
+  descricao:
+    'A capacidade da aba Apontamento passou a usar a jornada de 8 h 48 min por dia útil, no lugar de 8 h; a utilização cai nos mesmos períodos porque o denominador sobe',
+  afeta: [],
+  ocultaNaHomologacao: true,
+  familia: 'calendario',
+}
+
+/**
+ * Regularidade do apontamento por pessoa (pedido 113, 46c, ADR 0020 R10-9): jornada de 8 h 48 min e tolerância de 1 min
+ * são parâmetros desta versão, não constantes do cálculo. Classes: sem = 0 s; abaixo = de 1 s até jornada - tolerância - 1 s;
+ * completo = jornada ± tolerância (31.620 s a 31.740 s); acima = mais que isso.
+ */
+export const PARAMETROS_REGULARIDADE_APONTAMENTO = {
+  jornadaSegundos: JORNADA_APONTAMENTO_SEGUNDOS,
+  toleranciaSegundos: 60,
+} as const
+
+export const VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE: VersaoCriterioApontamento = {
+  id: 'criterio-2026-11-25-apontamento-regularidade',
+  data: '2026-11-25',
+  descricao:
+    'Regularidade do apontamento por pessoa: jornada de 8 h 48 min com tolerância de 1 min, quatro classes por dia útil (sem, abaixo, completo, acima), dia com hora de ausência fora da conta',
+  afeta: [],
+  ocultaNaHomologacao: false,
+  familia: 'regularidade',
+}
+
+/** Versões do apontamento, à parte das métricas. */
+export const VERSOES_DO_APONTAMENTO: readonly VersaoCriterioApontamento[] = [
+  VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE,
+  VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE,
+]
+
+/**
  * Pedido 118 (E6.72, K-713, decisão do dono P-BD-2 = 1a, 2026-11-26, T2.6): a conversão do S11 em Registro de Problema e as avaliações deixam de partir de
  * todos os chamados fechados do período e passam a olhar só o escopo do cartão (P1, P2 e encerrados por contorno), a mesma base do cabeçalho.
  */

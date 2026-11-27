@@ -3,6 +3,7 @@ import {
 } from '@metricas-dspd/contratos';
 import { calcularApontamento, LIMITE_ATIPICO_SEGUNDOS_PADRAO, ordenarPorPessoa, type LinhaApontamento } from '@metricas-dspd/metricas/businessmap';
 import { CALENDARIO_PADRAO, criarCalendario, dataIso, diaDeIso, isoDeDia, isoLocal, ordenarNeutro, seloFrescor, slug } from '@metricas-dspd/metricas/core';
+import { juntarCriteriosDoCodigo } from './criterios-codigo.js';
 import { lerSetoresBM } from '../referencia/index.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
@@ -185,7 +186,7 @@ export async function montarApontamento(d: DepsMontagem, c: ConsultaApontamento)
   const { ultima, ultimaOk } = await lerUltimasColetas(db, S);
   const fimOk = ultimaOk?.finalizadoEm.getTime() ?? null;
   const historico = (await lerHistorico(db, S)) ?? { inicio: periodo.de, fim: periodo.ate };
-  const criterios = await lerCriterios(db, S);
+  const criterios = juntarCriteriosDoCodigo(await lerCriterios(db, S));
 
   const pessoasDoTime: PessoaApontamento[] = refs.map((ref) => {
     const nome = nomes.get(ref);

@@ -107,7 +107,7 @@ describe('L4b: pct com n de 1 a 19 em toda estatística percentual da aba (18b)'
 describe('L4b: marca T2.6 apontamento-amostra-pequena', () => {
   it('a rota lista a versão da família amostra-pequena com o prefixo (é por ele que o front desenha a marca)', async () => {
     const { corpo } = await corpoDe(muitas(5), '/api/apontamento', [{ versao_id: '8', vigente_desde: '2026-11-23', descricao: 'Amostra pequena', familia: 'amostra-pequena' }]);
-    expect(corpo.criterios).toEqual([{ id: 'amostra-pequena-8', data: '2026-11-23', descricao: 'Amostra pequena' }]);
+    expect(corpo.criterios).toContainEqual({ id: 'amostra-pequena-8', data: '2026-11-23', descricao: 'Amostra pequena' });
   });
   it('o SQL da lista classifica a marca na família amostra-pequena, entre calendário e achados, e a inclui no filtro (só o pg prova a linha; aqui a forma do SQL)', async () => {
     const db = criarDublePg(() => []);
