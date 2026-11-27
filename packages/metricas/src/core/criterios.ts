@@ -530,6 +530,18 @@ export const VERSAO_CRITERIO_T12_DADO_REAL: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (K-741, decisão do dono P-118-D de 26/11 16:48, 4a): o E5 mostra a previsão do portfólio (frentes restantes, quando terminam) e não publica
+ * data por projeto enquanto não houver como dividir a vazão; some o "1 semana" por projeto. Data = 2026-11-27, depois do marco zero de 19/11.
+ */
+export const VERSAO_CRITERIO_E5_PORTFOLIO: VersaoCriterio = {
+  id: 'criterio-2026-11-27-e5-portfolio',
+  data: '2026-11-27',
+  descricao:
+    'O E5 passou a mostrar só a previsão do portfólio (frentes restantes de todos os projetos em andamento) e deixou de publicar data por projeto, por não haver como dividir a vazão entre projetos; a vazão e a biblioteca não mudaram',
+  afeta: ['E5'],
+}
+
+/**
  * Pedido 110 (plano 110-plano-taticas-estrategicas, L6, decisões do dono Q-10 refeita de 2026-11-20 10:22 e Q-16 = A de 12:45): a data comprometida do E6 é o prazo do
  * card na versão vigente no instante em que o projeto entrou na coluna Comprometido; o deslize é a conclusão menos esse prazo. Sem fallback para a primeira coluna de trabalho.
  */
@@ -736,6 +748,18 @@ export const VERSAO_CRITERIO_E6_REPLANEJAMENTO_ULTIMA_DATA: VersaoCriterio = {
 }
 
 /**
+ * Pedido 118 (K-728, decisão do dono P-S1-2, 2026-11-26): o O4 passa a contar Bug interno, com os mesmos tipos do O3; muda a vazão, a faixa e a mediana.
+ * A tendência mensal (concluídos do mês) herda por ORIGEM_DA_TENDENCIA.
+ */
+export const VERSAO_CRITERIO_O4_BUG_INTERNO: VersaoCriterio = {
+  id: 'criterio-2026-11-26-o4-bug-interno',
+  data: '2026-11-26',
+  descricao:
+    'O4 passou a contar o Bug interno entre os itens concluídos, com os mesmos tipos do O3 (antes, só demanda entregável ao solicitante); a vazão semanal, a faixa e a mediana mudam',
+  afeta: ['O4'],
+}
+
+/**
  * Pedido 118 (K-712, P-S3-2 = 2a, decisão do dono de 2026-11-26): no Acelerato, o sistema marcado "(inativo)" e a versão ativa do
  * mesmo nome passam a somar numa linha só, pelo nome sem o "(inativo)"; muda o S12 (volume e reincidência por sistema) e o O17 (por sistema),
  * e com isso o destaque e o top 10 por sistema.
@@ -827,6 +851,8 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O21_ENTREGA_PARA_ENTREGA,
   VERSAO_CRITERIO_S11_CONVERSAO_SO_NO_ESCOPO,
   VERSAO_CRITERIO_S12_REINCIDENCIA,
+  VERSAO_CRITERIO_E5_PORTFOLIO,
+  VERSAO_CRITERIO_O4_BUG_INTERNO,
   VERSAO_CRITERIO_SISTEMA_INATIVO_JUNTO,
   VERSAO_CRITERIO_E7_NATUREZA_PELAS_FATIAS_T3,
   VERSAO_CRITERIO_PROJETO_TIPO_PROJETO_QUADRO_GERENTE,

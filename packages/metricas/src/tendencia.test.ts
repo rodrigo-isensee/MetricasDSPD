@@ -402,7 +402,6 @@ describe.each(CENARIOS.map((b, i) => [i, b] as const))('equivalência (cenário 
         (x) =>
           x.ativo &&
           x.card.granularidade === 'story' &&
-          x.card.tipo !== 'Bug interno' &&
           x.entrega !== null &&
           isoDeDia(
             Math.floor((x.entrega + CALENDARIO_PADRAO.offsetMinutos * 60_000) / 86_400_000),

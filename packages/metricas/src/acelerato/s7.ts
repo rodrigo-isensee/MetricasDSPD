@@ -12,7 +12,7 @@ import {
   selecionarAC,
   selecionarReclassificacaoS7,
 } from './comum'
-import type { ContextoAC } from './indice'
+import type { ChamadoCalc, ContextoAC } from './indice'
 import { motivoEncerramentoDe, separarPorFluxoProc } from './motivos'
 
 /** Texto não vazio (R6: só espaços não conta) ou, sem texto, o indicador derivado. */
@@ -24,13 +24,13 @@ const reclassificado = (x: { c: Chamado }): boolean =>
 
 /**
  * S7: dois fenômenos medidos separados e nunca somados: ajuste manual de prioridade e reclassificação de tipo. Só os chamados dos fluxos do PROC
- * (P1 = B); `foraDoFluxo` conta os chamados distintos, abertos ou encerrados no período, que ficaram de fora. O ajuste conta só "Sim": a coleta
+ * (P1 = B); `foraDoFluxo` conta os chamados distintos de TODAS as naturezas (decisão 15b), abertos ou encerrados no período, que ficaram de fora; por isso pode passar da base de incidentes abertos mostrada (decisão do time 3a, pedido 118, K-707). O ajuste conta só "Sim": a coleta
  * não separa "Não" de campo vazio (nota no contrato publicado).
  */
 export function calcularS7(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS7 {
   const periodo = periodoDe(ctx, f)
   // Decisão 15b: a reclassificação olha todos os chamados (exceção à 7a, em comum.ts); o ajuste de prioridade segue só com incidente.
-  const doPeriodo = (xs: ReturnType<typeof selecionarAC>) =>
+  const doPeriodo = (xs: ChamadoCalc[]) =>
     xs.filter(
       (x) =>
         noIntervalo(ctx, x.c.aberto_em, periodo) ||
