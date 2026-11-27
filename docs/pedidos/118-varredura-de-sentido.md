@@ -606,6 +606,8 @@
 - E6.546 (node-backend): grupo 0.13.0 numa branch de integração só (W3-1, W3-2, W3-6, W3-7, K-754, B1a e a subida para 0.13.0).
 - E6.547 (tech-lead): revalida o review da tela dos dois modos do Apontamento (K-600, L5b3b) nos pacotes 0.12.0 e da tendência pela 11a depois da volta.
 - E6.548 (qa-engineer): revalida o QA da tela dos dois modos do Apontamento e da tendência pela 11a.
+- E6.549 (tech-lead): code review do W3-9 (K-617, K-556).
+- E6.550 (qa-engineer): QA do W3-9 (K-617, K-556).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1847,3 +1849,6 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:55: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-178.md faf8c681ea45b16a9cb6f5b6d34083d70b1950a72056a05adbcac5f583030c84
 - 2026-11-27 16:55: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-153.md 3687372c261cd8bb3d2706d0258ac9dd9b7c09b02176513f9c9669680c96d5ab
 - 2026-11-27 16:56: E6.540 QA do W3-1 aprovado (4b3b6b20a). E6.534 docs do K-627 (!330) e do assistente e status (!331) na develop; achado: o docmr.sh roda o docs:check no checkout principal quando a linha da fila tem worktree -, avisado ao assistente. Divergência no K-757: o arquivo do assistente diz a, o pedido 118 grava b pela mensagem literal das 12:28 (vale b). E6.538 tela do K-600 nos pacotes 0.12.0 (848e74f2) e E6.541 volta da tendência (17787693), ambos outro repositório, em revalidação E6.547 e E6.548; E6.539 K-750 (3b7b7383) em E6.544 e E6.545; E6.546 integra o grupo 0.13.0.
+- 2026-11-27 16:57: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-179.md 068cf2ebe4208b5ddb2489bd33123e46e6cef21ffd31dcc9208245fb9b437b3b
+- 2026-11-27 16:57: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-154.md ace9790222579a375dcf6fd11edd4aeb478da51422102c8c087d9392c2547e71
+- 2026-11-27 16:57: E6.542 W3-9 entregue (K-617 regex sem o todo zero, mantendo zeros à esquerda; K-556 guarda que segue os helpers); portões E6.549 e E6.550.
