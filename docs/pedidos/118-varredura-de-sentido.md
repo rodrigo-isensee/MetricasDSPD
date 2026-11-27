@@ -386,6 +386,7 @@
 - E6.311 (qa-engineer): revalidação do QA do K-758 e do K-762.
 - E6.312 (tech-lead): review do K-603 (E7 pelas fatias do T3).
 - E6.313 (qa-engineer): QA do K-603.
+- E6.314 (react-frontend): K-794, o E7 do front aceita as fatias do T3 antes do back.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1155,3 +1156,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 11:03: E6.313 QA do K-603 aprovado (9fa18c8d1; teste do QA d46b0167e com 8 tipos de card); recomendado A1 (comentário em e4.ts:12) vira cartão. Aguarda o review E6.312.
 - 2026-11-27 11:03: Portão: K684, AP500 e K744F com lint interrompido sem erro (eslint morto pela carga); pedido ao assistente rodar de novo, AP500 primeiro. K-757 ADR 0041 aprovada (review 4aaf27c09, segurança b1eecf71f) e enviada ao caminho rápido de docs; P-K757-1 ao dono.
 - 2026-11-27 11:18: K-757 ADR na develop (MR !288, 2012ef6a8). Código destravado pelas decisões do dono: K-623b L1 (E18.482) e K-757 L1 (E1.586) em desenvolvimento; L0 do K-623b (consultas de leitura) pedido ao DevOps pelo dono. Aguardando: grupo 0.9.1 (E6.303), reviews do K-603 (E6.312) e do K-758/K-762 (E6.310), portão do AP500.
+- 2026-11-27 11:19: AP500 (correção do 500 do Apontamento) mesclado na develop do back (!289, 6806d0d8); subida pedida. FA mesclado no front (!184). PACOTES-091 com lint do repositório inteiro morto sem erro; pedido rodar com o lint-alterados.
+- 2026-11-27 11:20: E6.310 review do K-758 e K-762 revalidado aprovado (9d393b145); enviados ao grupo 0.9.1 (depois da PACOTES-091). A3 recomendado (colisão do nome literal X (1)) vira cartão.
+- 2026-11-27 11:20: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-66.md 65479ec7f0cd12c5af6064e0776555bc1e0162b228e031572263cebd09cc4d3a
+- 2026-11-27 11:21: E6.312 review do K-603 aprovado (21debadc3); segurado até o K-794 (front aceita as duas formas; E6.314) para o cartão E7 não quebrar na homolog. Ordem: grupo 0.9.1, K-794, K-603.
+- 2026-11-27 11:21: K-618 mesclado na develop do back (!291, 347f3a60).
