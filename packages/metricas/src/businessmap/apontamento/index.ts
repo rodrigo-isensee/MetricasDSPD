@@ -24,9 +24,11 @@ export {
 } from './achados'
 export {
   calcularCapacidade,
+  capacidadeDosDiasUteis,
   capacidadeMensal,
   capacidadePessoa,
   horasPorDiaSegundos,
+  jornadaDaCapacidadeNoDia,
   utilizacao,
 } from './capacidade'
 export { horas, ordenarPorPessoa, pctComPiso, somaSegundos } from './comum'
@@ -35,6 +37,22 @@ export { calcularDistribuicao } from './distribuicao'
 export { diasAtipicos, ehAtipico, filtrar, flagsEfetivas } from './filtros'
 export { calcularMatriz } from './matriz'
 export { calcularQualidade } from './qualidade'
+export {
+  CLASSES_REGULARIDADE,
+  classeDoDia,
+  periodoAtivoDe,
+  regularidadeMensal,
+  VERSAO_REGULARIDADE,
+} from './regularidade'
+export type {
+  ClasseDoMes,
+  ClasseRegularidade,
+  DiaRegularidade,
+  EntradaRegularidade,
+  EstadoMesRegularidade,
+  ParametrosRegularidade,
+  RegularidadeMes,
+} from './regularidade'
 export type {
   DimApontamento,
   EntradaApontamento,

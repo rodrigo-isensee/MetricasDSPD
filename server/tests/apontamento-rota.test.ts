@@ -1,4 +1,5 @@
 import { ID_SEM_PROJETO, respostaApontamentoSchema } from '@metricas-dspd/contratos';
+import { VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE, VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE } from '@metricas-dspd/metricas/core';
 import { describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { montarEsquemas, S_PADRAO } from '../src/plataforma/db/esquemas.js';
@@ -81,7 +82,7 @@ function banco(op: Opcoes = {}) {
   return criarDublePg(responder);
 }
 
-async function montar(op: Opcoes & { nomesReais?: boolean; redeLocal?: string; hosts?: string[]; rede?: RedeDaAba } = {}) {
+async function montar(op: Opcoes & { nomesReais?: boolean; redeLocal?: string; hosts?: string[]; rede?: RedeDaAba} = {}) {
   const db = banco(op);
   const logs: string[] = [];
   const app = await buildApp({
@@ -127,10 +128,19 @@ describe('GET /api/apontamento: resposta', () => {
     expect(corpo.kpis.apontamentos).toBe(29);
     expect(corpo.kpis.pessoasAtivas).toBe(2);
     expect(corpo.frescor).toEqual({ selo: 'atual', ultimaColetaOk: '2026-11-02T06:10:00-03:00', ultimaTentativa: { resultado: 'ok', fim: '2026-11-02T06:10:00-03:00' } });
-    expect(corpo.criterios).toEqual([{ id: 'dicionario-5', data: '2026-11-01', descricao: 'Dicionário de subgrupo v1' }]); // prefixo da família: é por ele que o front desenha a marca (pedido 089, A)
+    // prefixo da família: é por ele que o front desenha a marca (pedido 089, A); as versões do código (capacidade e regularidade) entram em ordem de data
+    expect(corpo.criterios.map((c) => c.id)).toEqual(['dicionario-5', `calendario-${VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE.id}`, `regularidade-${VERSAO_CRITERIO_APONTAMENTO_REGULARIDADE.id}`]);
+    expect(corpo.criterios[0]).toEqual({ id: 'dicionario-5', data: '2026-11-01', descricao: 'Dicionário de subgrupo v1' });
     expect(corpo.opcoes.historico).toEqual({ inicio: '2026-01-05', fim: '2026-10-30' });
     expect(corpo.opcoes.subgrupos.map((s) => s.rotulo)).toEqual(['Desenvolvimento', 'Sem comentário']);
     await app.close();
+  });
+  it('capacidade de 8 h 48 min (46c): a versão de critério vai em `criterios` com a data e a família `calendario-`; a API não lê o ambiente (a ocultação na homologação, 42a, é do front)', async () => {
+    const prod = await montar();
+    const cap = respostaApontamentoSchema.parse((await get(prod.app, '/api/apontamento')).json()).criterios.find((c) => c.id.startsWith('calendario-'));
+    expect(cap).toEqual({ id: `calendario-${VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE.id}`, data: '2026-11-25', descricao: VERSAO_CRITERIO_APONTAMENTO_CAPACIDADE.descricao });
+    expect(cap?.descricao).toContain('8 h 48 min');
+    await prod.app.close();
   });
   it('sem coleta do worklog: selo "sem-coleta" e `ultimaColetaOk` nulo', async () => {
     const { app } = await montar({ coletas: { ultima: false, ok: false } });

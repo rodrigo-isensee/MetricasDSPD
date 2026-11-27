@@ -8,6 +8,7 @@ import {
   ultimoDiaDoMes,
   type Calendario,
 } from '../../core/calendario'
+import { PARAMETROS_CAPACIDADE_APONTAMENTO } from '../../core/criterios'
 import { ordenarNeutro } from '../../core/ordenar'
 import { agrupar, doTime, numeroDe, pctComPiso, SEGUNDOS_POR_HORA, somaSegundos } from './comum'
 import type { LinhaApontamento } from './tipos'
@@ -24,6 +25,31 @@ export const utilizacao = (
 export const horasPorDiaSegundos = (cal: Calendario): number =>
   Math.round(cal.horasPorDia * SEGUNDOS_POR_HORA)
 
+/**
+ * Capacidade dos dias úteis de [inicioDia, fimDia] (46c): 31.680 s por dia útil a partir da data da versão de critério
+ * da capacidade, a jornada do calendário antes dela. Devolve a contagem e os segundos juntos.
+ */
+export function capacidadeDosDiasUteis(
+  inicioDia: number,
+  fimDia: number,
+  cal: Calendario,
+): { dias: number; segundos: number } {
+  const corte = diaDeIso(PARAMETROS_CAPACIDADE_APONTAMENTO.vigenteDesde)
+  const antes = diasUteisNoIntervalo(inicioDia, Math.min(fimDia, corte - 1), cal).length
+  const depois = diasUteisNoIntervalo(Math.max(inicioDia, corte), fimDia, cal).length
+  return {
+    dias: antes + depois,
+    segundos:
+      antes * horasPorDiaSegundos(cal) + depois * PARAMETROS_CAPACIDADE_APONTAMENTO.jornadaSegundos,
+  }
+}
+
+/** Jornada em segundos que a capacidade usa no dia (a da versão vigente nele). */
+export const jornadaDaCapacidadeNoDia = (iso: string, cal: Calendario): number =>
+  iso >= PARAMETROS_CAPACIDADE_APONTAMENTO.vigenteDesde
+    ? PARAMETROS_CAPACIDADE_APONTAMENTO.jornadaSegundos
+    : horasPorDiaSegundos(cal)
+
 /** Intervalo da pessoa do time (sem `outra-area`): do primeiro ao último apontamento do recorte (regra da especificação, Q-A4). */
 function intervalos(
   linhas: readonly LinhaApontamento[],
@@ -39,7 +65,7 @@ function intervalos(
 }
 
 /**
- * Capacidade por pessoa: dias úteis do intervalo da pessoa (com feriados do calendário, C-10) x jornada do calendário.
+ * Capacidade por pessoa: dias úteis do intervalo da pessoa (com feriados do calendário, C-10) x jornada da versão de critério da capacidade (46c).
  * Pessoa cujo intervalo não tem dia útil (só apontou em fim de semana ou feriado) fica de fora: a utilização dela não
  * é definida. Ordem por `pessoaRef`; o chamador aplica a ordem neutra (o1).
  */
@@ -47,12 +73,14 @@ export function capacidadePessoa(
   linhas: readonly LinhaApontamento[],
   cal: Calendario,
 ): Capacidade['porPessoa'] {
-  const jornada = horasPorDiaSegundos(cal)
   const itens: Capacidade['porPessoa'] = []
   for (const [pessoaRef, { inicio, fim, ls }] of intervalos(linhas)) {
-    const diasUteis = diasUteisNoIntervalo(diaDeIso(inicio), diaDeIso(fim), cal).length
+    const { dias: diasUteis, segundos: capacidadeSegundos } = capacidadeDosDiasUteis(
+      diaDeIso(inicio),
+      diaDeIso(fim),
+      cal,
+    )
     if (diasUteis === 0) continue
-    const capacidadeSegundos = diasUteis * jornada
     const realizadoSegundos = somaSegundos(ls)
     itens.push({
       pessoaRef,
@@ -78,7 +106,6 @@ export function capacidadeMensal(
   periodo: { de: string; ate: string },
   ultimaColetaOk: string | null,
 ): Capacidade['mensal'] {
-  const jornada = horasPorDiaSegundos(cal)
   const cortado = ultimaColetaOk !== null && ultimaColetaOk <= periodo.ate
   const limite = cortado ? ultimaColetaOk : periodo.ate
   const dLimite = diaDeIso(limite)
@@ -96,18 +123,21 @@ export function capacidadeMensal(
   ) {
     const a = Math.max(dDe, primeiroDiaDoMes(mes))
     const b = Math.min(dLimite, ultimoDiaDoMes(mes))
-    const dias = ativos.reduce(
-      (s, p) => s + diasUteisNoIntervalo(Math.max(a, p.ini), Math.min(b, p.fim), cal).length,
-      0,
-    )
+    let dias = 0
+    let capacidadeSegundos = 0
+    for (const p of ativos) {
+      const c = capacidadeDosDiasUteis(Math.max(a, p.ini), Math.min(b, p.fim), cal)
+      dias += c.dias
+      capacidadeSegundos += c.segundos
+    }
     if (dias === 0) continue
     const doMes = daPessoa.filter((l) => l.data.slice(0, 7) === mes)
     meses.push({
       mes,
-      capacidadeSegundos: dias * jornada,
+      capacidadeSegundos,
       realizadoSegundos: somaSegundos(doMes),
       apontamentos: doMes.length,
-      utilizacao: utilizacao(somaSegundos(doMes), dias * jornada, doMes.length),
+      utilizacao: utilizacao(somaSegundos(doMes), capacidadeSegundos, doMes.length),
       parcialAte:
         cortado && b === dLimite && dLimite < ultimoDiaDoMes(mes) ? isoDeDia(dLimite) : null,
     })
@@ -122,7 +152,8 @@ export function calcularCapacidade(
   ultimaColetaOk: string | null,
 ): Capacidade {
   return {
-    horasPorDiaSegundos: horasPorDiaSegundos(cal),
+    // a jornada da versão vigente no último dia do período
+    horasPorDiaSegundos: jornadaDaCapacidadeNoDia(periodo.ate, cal),
     mensal: capacidadeMensal(linhas, cal, periodo, ultimaColetaOk),
     porPessoa: capacidadePessoa(linhas, cal),
     leituraRelativa: true,

@@ -289,7 +289,7 @@ const utilizacaoSchema = pctComPisoSchema
 
 export const capacidadeApontamentoSchema = z
   .object({
-    horasPorDiaSegundos: segundos, // do calendário (8 h hoje)
+    horasPorDiaSegundos: segundos, // jornada do último dia do período: 8 h do calendário antes de 2026-11-25 (versão de critério da capacidade), 8 h 48 min dali em diante
     mensal: z.array(
       z
         .object({
