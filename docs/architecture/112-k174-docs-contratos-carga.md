@@ -50,7 +50,7 @@ Esse caso só confere uma mensagem de erro, então ele não precisa de nenhum de
 
   O `--filter` roda o Vitest no diretório do pacote (`tools/docs-contratos/package.json:2`), com o `tools/docs-contratos/vitest.config.ts` dele (sem `testTimeout`, então 5 s por caso) e o mesmo `TZ=UTC` do script `test` do pacote (`package.json:8`). O `vitest` chamado da raiz não usa esse arquivo, porque a raiz não tem configuração de Vitest. A medida do lote 1 (`docs/qa/112-k174-lote1.md:28-30`) rodou pela raiz; as próximas usam este comando, antes e depois.
 
-- **M0b:** `geracaoMs` de `node e2e/scripts/hash-base-mock.mjs --salvar <arquivo>`, mediana de 10. O mesmo arquivo serve depois de oráculo de igualdade.
+- **M0b:** `geracaoMs` de `node tools/fronteiras/hash-base-mock.mjs --salvar <arquivo>`, mediana de 10. O mesmo arquivo serve depois de oráculo de igualdade.
 - **M0c:** mediana de 10 execuções a frio do `carregarInsumos`, cada uma em processo novo.
 - **M0d:** reprodução do estouro, com **N = 6 rodadas**, como no 092 (que registrou 4/6 e depois 2/6). A carga e a rodada medida passam as duas pela fila do `scripts/suite-unica.sh`, que tem 2 vagas por padrão (`suite-unica.sh:32`). Assim, a carga de cada rodada é sempre a mesma: o pronto e a suíte medida, sem uma terceira suíte de outro agente. Cada rodada é assim:
   1. Confere que as duas vagas estão livres (`/tmp/claude-<uid>/metricas-dspd-suite-1.lock` e `-2.lock` sem quem as segure, `suite-unica.sh:5`) e que `METRICAS_DSPD_SUITE_VAGAS` não está definida. Se uma vaga estiver presa por outro, a rodada não é feita e o parecer registra isso, como em `docs/qa/112-k174-lote1.md:41`.
@@ -157,7 +157,7 @@ Opção C1 do 092. Entra só se o perfil depois do Lote 2 ainda mostrar `diaDeIs
 ## Como provar que nenhum número muda (vale para todo lote)
 
 1. `calendario-equivalencia.test.ts` verde, com os sorteios do Lote 2.
-2. `node e2e/scripts/hash-base-mock.mjs --comparar <arquivo do Lote 0>` com rc=0 (`hashBase`, `hashBusinessMap` e `hashAcelerato` iguais).
+2. `node tools/fronteiras/hash-base-mock.mjs --comparar <arquivo do Lote 0>` com rc=0 (`hashBase`, `hashBusinessMap` e `hashAcelerato` iguais).
 3. Estes testes verdes:
    - `tools/docs-contratos/src/insumos.test.ts`, que compara páginas e fotografias de cada `MetricaId` com o versionado;
    - `server/tests/metricas.paridade.test.ts`;

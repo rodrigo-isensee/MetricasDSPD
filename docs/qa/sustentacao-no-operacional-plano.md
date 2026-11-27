@@ -132,7 +132,7 @@ E2E principal: `e2e/tests/sustentacao-no-operacional.spec.ts` (abreviado E2E-SNO
 | CT-69 | Mudança de critério marcada (T2.6) | `criterios` presente no DTO e linha vertical rotulada com data nos dois gráficos | `tendencia.test.ts`, `graficos.test.tsx` (existem) | M |
 | CT-70 | Carga incremental e histórico | Arquivados e excluídos contam nas séries; nenhuma escrita (todas as rotas novas são GET) | CT-55; `server/tests/metricas.test.ts` | A |
 | CT-71 | Métricas proibidas (7.1) | Sem média de tempo de ciclo sem percentil, sem velocidade em pontos, sem horas apontadas como esforço, sem % de conclusão; conferir o conteúdo dos DTOs e a Ajuda "Resumo" | revisão do catálogo e do Resumo (QA, manual guiado) | M |
-| CT-72 | Credenciais e Acelerato só GET | Nenhuma credencial no código novo; nenhum POST ao Acelerato (`grep` no diff) | `git diff origin/develop...HEAD` por padrões; `server` fronteiras (`e2e/scripts/verificar-fronteiras.mjs`) | A |
+| CT-72 | Credenciais e Acelerato só GET | Nenhuma credencial no código novo; nenhum POST ao Acelerato (`grep` no diff) | `git diff origin/develop...HEAD` por padrões; fronteiras BM x AC (`node tools/fronteiras/verificar-fronteiras.mjs`) | A |
 
 ## 5. Medição A1/A2 no Postgres real (pendente do review)
 
