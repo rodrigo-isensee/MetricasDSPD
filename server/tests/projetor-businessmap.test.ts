@@ -229,7 +229,9 @@ describe('projetarBusinessMap (F4)', () => {
     expect(importa(fonte)).not.toMatch(/http|usuarios|nodemailer/);
     expect(fonte).not.toMatch(/resolverResponsaveis|fetch\(/);
     const norm = readFileSync(new URL('../src/modulos/businessmap/normalizador.ts', import.meta.url), 'utf8');
-    expect(importa(norm)).not.toMatch(/http|usuarios|plataforma/);
+    // K-791: só o módulo puro de constantes (sem dependência, ADR 0013 §9) é aceito de plataforma/; qualquer outro import de plataforma continua proibido
+    const semConstantesPuras = importa(norm).split('\n').filter((l) => !l.includes("'../../plataforma/produto-agregado.js'")).join('\n');
+    expect(semConstantesPuras).not.toMatch(/http|usuarios|plataforma/);
     expect(norm).not.toMatch(/realname|fetch\(/);
   });
 
