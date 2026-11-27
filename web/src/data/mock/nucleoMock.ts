@@ -292,16 +292,14 @@ export class NucleoMock {
       this.carregarColetas(),
       this.criterios(),
     ])
-    // Contrato 0.6.0: o mock não mede chamados fora do recorte (null vale nos dois domínios).
-    return {
-      ...lib.montarEstadoColeta(
-        dominio,
-        coletas[dominio],
-        versoes,
-        lib.instanteDeIso(base.config.hoje, lib.CALENDARIO_PADRAO),
-      ),
-      foraDoRecorte: null,
-    }
+    // K-616: o aviso de fora do recorte vem do pacote do mock (Acelerato com a contagem fictícia; BusinessMap null).
+    return lib.montarEstadoColeta(
+      dominio,
+      coletas[dominio],
+      versoes,
+      lib.instanteDeIso(base.config.hoje, lib.CALENDARIO_PADRAO),
+      mock.foraDoRecorteMock(dominio, coletas[dominio]),
+    )
   }
 
   async historicoColetas(dominio: Dominio, pagina: number): Promise<PaginaColetas> {

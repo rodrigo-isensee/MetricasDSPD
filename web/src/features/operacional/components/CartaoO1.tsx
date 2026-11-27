@@ -25,6 +25,12 @@ const seriesBarra = (semBloqueio: boolean): SerieBarra[] => [
       ]),
 ]
 
+/** "Alfa", "Alfa e Beta", "Alfa, Beta e Gama". */
+const listaComE = (itens: readonly string[]): string =>
+  itens.length < 2
+    ? (itens[0] ?? '')
+    : `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`
+
 /** O1: WIP e limite. A quebra por coluna só existe com uma equipe (porColuna != null); mostra o tempo acima do limite só quando há limite. */
 export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O1', filtros)
@@ -36,10 +42,17 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
   const colunaSemBloqueio =
     !semBloqueio && !!d && (d.porColuna ?? d.porTipoColuna).some((c) => c.bloqueados === null)
   const temLimite = !!h && h.limite > 0
+  // K-751 (P-K621-1 = 1a): times com menos pessoas que o piso ficam sem limite calculado; o contrato traz só nomes de time e o piso.
+  const avisoPiso = d?.avisoPisoTime && d.avisoPisoTime.times.length > 0 ? d.avisoPisoTime : null
   // Com uma equipe (quebra por coluna) a frase fala dela; sem filtro, do recorte.
-  const SEM_LIMITE = d?.porColuna
-    ? 'Sem limite definido para esta equipe'
-    : 'Sem limite definido para todas as equipes do recorte'
+  // Com o aviso do piso, a leitura usa o mesmo vocabulário dele ("sem limite de itens em progresso").
+  const SEM_LIMITE = avisoPiso
+    ? d?.porColuna
+      ? 'Sem limite de itens em progresso para esta equipe'
+      : 'Sem limite de itens em progresso para as equipes do recorte'
+    : d?.porColuna
+      ? 'Sem limite definido para esta equipe'
+      : 'Sem limite definido para todas as equipes do recorte'
   const leitura =
     d && h
       ? `Hoje há ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? ` para um limite de ${fmtInteiro(h.limite)} (${fmtInteiro(h.acimaDoLimite)} acima)` : ''}, ${h.bloqueados === null ? 'bloqueados: sem dado real' : `${fmtInteiro(h.bloqueados)} deles bloqueados`}.${temLimite ? ` Nos últimos ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis o WIP ficou dentro do limite em ${fmtInteiro(d.diasDentroDoLimite.k)}.` : ` ${SEM_LIMITE}.`}`
@@ -64,6 +77,11 @@ export function CartaoO1({ filtros }: { filtros: FiltrosFluxo }) {
             }
             textoCompleto={`WIP de hoje: ${fmtInteiro(h.total)} ${plural(h.total, 'item', 'itens')} em progresso${temLimite ? `, limite ${fmtInteiro(h.limite)}` : ''}`}
           />
+          {avisoPiso && (
+            <p className="text-sm text-texto-2" data-testid="o1-aviso-piso">
+              {`Sem limite de itens em progresso para ${plural(avisoPiso.times.length, 'a equipe', 'as equipes')} ${listaComE(avisoPiso.times)}: o limite é calculado pelo tamanho da equipe e só vale a partir de ${fmtInteiro(avisoPiso.piso)} ${plural(avisoPiso.piso, 'pessoa', 'pessoas')}.`}
+            </p>
+          )}
           {temLimite && (
             <p className="text-sm text-texto-2" data-testid="o1-dias-dentro">
               {`Dias dentro do limite: ${fmtInteiro(d.diasDentroDoLimite.k)} de ${fmtInteiro(d.diasDentroDoLimite.n)} dias úteis`}

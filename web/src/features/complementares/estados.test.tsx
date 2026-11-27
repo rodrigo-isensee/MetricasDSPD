@@ -143,15 +143,23 @@ class FonteSemCampo extends MockFonteMetricas {
   }
 }
 
-describe.each(['E4', 'S8', 'S11', 'S12'])('%s: campo sem fonte', (codigo) => {
-  it('mostra "Campo sem fonte" (texto e ícone), sem número e sem "amostra insuficiente"', async () => {
+// S8 e S12 (K-753): o campo existe na coleta; vazio na janela é "ninguém informou", com título próprio.
+const TITULO_SEM_CAMPO: Record<string, string> = {
+  E4: 'Campo sem fonte',
+  S8: 'Sem resposta no período',
+  S11: 'Campo sem fonte',
+  S12: 'Sem resposta no período',
+}
+
+describe.each(['E4', 'S8', 'S11', 'S12'])('%s: campo sem dado', (codigo) => {
+  it('mostra o aviso do campo (texto e ícone), sem número e sem "amostra insuficiente"', async () => {
     const [, Cartao, tipo] = CARTOES.find((c) => c[0] === codigo)!
     const filtros = tipo === 'fluxo' ? FILTROS_FLUXO : FILTROS_SUSTENTACAO
     const C = Cartao as ComponentType<{ filtros: unknown }>
     renderizarCartao(<C filtros={filtros} />, { fonte: new FonteSemCampo() })
     const el = await screen.findByTestId(`metrica-${codigo}`)
     const aviso = await within(el).findByTestId(`campo-sem-fonte-${codigo}`)
-    expect(aviso).toHaveTextContent('Campo sem fonte')
+    expect(aviso).toHaveTextContent(TITULO_SEM_CAMPO[codigo]!)
     expect(aviso.querySelector('svg')).not.toBeNull()
     expect(el).not.toHaveTextContent(/amostra insuficiente/i)
     expect(within(el).queryByRole('img')).not.toBeInTheDocument()

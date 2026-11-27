@@ -1,7 +1,7 @@
 import { PRIORIDADES, type Prioridade } from '@metricas-dspd/contratos'
 import {
   PERIODOS_PADRAO,
-  TIPO_ID,
+  idDoTipo,
   TIPO_POR_ID,
   type FiltrosFluxo,
   type FiltrosSustentacao,
@@ -114,8 +114,8 @@ export function lerFluxo(
     filtros: {
       ...(setor.length > 0 ? { setor } : {}),
       equipe: lerLista(p, 'equipe', idsDe(opcoes, 'equipes'), 'equipe', invalidos),
-      tipo: lerLista(p, 'tipo', idsTipo(opcoes), 'tipo', invalidos).map(
-        (id) => TIPO_POR_ID.get(id) as TipoFiltro,
+      tipo: lerLista(tipoPorId(p, opcoes), 'tipo', idsTipo(opcoes), 'tipo', invalidos).map((id) =>
+        tipoDoId(id, opcoes),
       ),
       sistema: lerLista(p, 'sistema', idsDe(opcoes, 'sistemas'), 'sistema', invalidos),
       periodo: lerPeriodo(p, padrao, opcoes, invalidos, restricao),
@@ -145,11 +145,35 @@ export function lerSustentacao(
   }
 }
 
-/** Tipos válidos: os das opções da API (dado real) que o contrato conhece; sem opções, os ids do contrato. */
+/**
+ * Tipos válidos (contrato 0.10.0): os ids das opções da API, que trazem o nome real do tipo (id = slug do nome); sem opções, os ids
+ * dos tipos fixos do contrato. Valor fora disso, como o antigo `trabalho-produto` (o tipo agora vem pelo nome real), cai em
+ * `invalidos` e some do filtro, como qualquer valor desconhecido: o link abre sem erro.
+ */
 const idsTipo = (o: Opcoes): string[] =>
-  o?.dominio === 'businessmap'
-    ? o.tipos.map((x) => x.id).filter((id) => TIPO_POR_ID.has(id))
-    : [...TIPO_POR_ID.keys()]
+  o?.dominio === 'businessmap' ? o.tipos.map((x) => x.id.toLowerCase()) : [...TIPO_POR_ID.keys()]
+
+/** A URL também aceita o nome do tipo (`tipo=melhoria`, `tipo=Trabalho de produto`): vira o id da opção antes da validação. */
+function tipoPorId(p: URLSearchParams, o: Opcoes): URLSearchParams {
+  if (o?.dominio !== 'businessmap' || !p.has('tipo')) return p
+  const ids = lista(p, 'tipo').map(
+    (v) => o.tipos.find((x) => x.nome.toLowerCase() === v)?.id.toLowerCase() ?? v,
+  )
+  const q = new URLSearchParams(p)
+  q.set('tipo', ids.join(','))
+  return q
+}
+
+/** Id do tipo (já validado) -> tipo do filtro: o rótulo do tipo fixo ou o nome real da opção. */
+function tipoDoId(id: string, o: Opcoes): TipoFiltro {
+  return (
+    TIPO_POR_ID.get(id) ??
+    (o?.dominio === 'businessmap'
+      ? o.tipos.find((x) => x.id.toLowerCase() === id)?.nome
+      : undefined) ??
+    id
+  )
+}
 
 /** Prioridades válidas: as presentes nas opções; sem opções, as do vocabulário do briefing. */
 const idsPrioridade = (o: Opcoes): string[] =>
@@ -206,7 +230,7 @@ export function escreverFluxo(
   const p = new URLSearchParams(base)
   gravar(p, prefixo, 'setor', f.setor?.join(',') || null)
   gravar(p, prefixo, 'equipe', f.equipe.join(',') || null)
-  gravar(p, prefixo, 'tipo', f.tipo.map((t) => TIPO_ID[t]).join(',') || null)
+  gravar(p, prefixo, 'tipo', f.tipo.map((t) => idDoTipo(t)).join(',') || null)
   gravar(p, prefixo, 'sistema', f.sistema.join(',') || null)
   gravarPeriodo(p, prefixo, f.periodo, padrao)
   return p
@@ -232,7 +256,7 @@ export function paramsDeFluxo(
   return {
     setor: f.setor?.join(',') || null,
     equipe: f.equipe.join(',') || null,
-    tipo: f.tipo.map((t) => TIPO_ID[t]).join(',') || null,
+    tipo: f.tipo.map((t) => idDoTipo(t)).join(',') || null,
     sistema: f.sistema.join(',') || null,
     periodo: f.periodo.tipo,
     de: f.periodo.tipo === 'custom' ? f.periodo.de : null,
@@ -247,9 +271,7 @@ export function textoBusca(p: URLSearchParams): string {
 
 /** Rótulos dos tipos presentes nas opções (null sem opções: nada a colapsar). */
 const rotulosTipo = (o: Opcoes): string[] | null =>
-  o?.dominio === 'businessmap'
-    ? o.tipos.map((x) => TIPO_POR_ID.get(x.id)).filter((t): t is TipoFiltro => t !== undefined)
-    : null
+  o?.dominio === 'businessmap' ? o.tipos.map((x) => tipoDoId(x.id.toLowerCase(), o)) : null
 
 /** Prioridades presentes nas opções, em maiúsculas (P1...); null sem opções. */
 const maiusculasPrioridade = (o: Opcoes): string[] | null =>

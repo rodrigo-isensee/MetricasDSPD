@@ -80,13 +80,13 @@ export function CartaoO17({ filtros }: P) {
   )
 }
 
-/** S8: quantos incidentes ficaram sem resposta no campo (campo `semResposta`; sem ele, total menos com resposta). */
+/** S8: quantos incidentes ficaram sem resposta à pergunta dos 90 dias (campo `semResposta`; sem ele, total menos com resposta). */
 function textoSemResposta(r: {
   semResposta?: number | undefined
   cobertura: { n: number; total: number }
 }): string {
   const sem = r.semResposta ?? r.cobertura.total - r.cobertura.n
-  return `${fmtInteiro(sem)} ${sem === 1 ? 'incidente sem resposta' : 'incidentes sem resposta'} no campo.`
+  return `${fmtInteiro(sem)} ${sem === 1 ? 'incidente sem resposta' : 'incidentes sem resposta'} à pergunta dos 90 dias.`
 }
 
 /** S8: taxa de reabertura de incidentes, com a referência do briefing. */
@@ -97,6 +97,7 @@ export function CartaoS8({ filtros }: P) {
     <CartaoComplementar
       id="S8"
       q={q}
+      avisoSemCampo={AVISO_S8_SEM_RESPOSTA}
       baseVariante={d?.total.status === 'ok' ? 'ok' : 'insuficiente'}
       complementoVazio={(r) =>
         (r.semResposta ?? r.cobertura.total - r.cobertura.n) > 0 && (
@@ -107,7 +108,7 @@ export function CartaoS8({ filtros }: P) {
       }
       leitura={
         d?.total.status === 'ok'
-          ? `${textoTaxa(d.total)} dos incidentes com resposta no campo de reincidência são reincidentes. Sem resposta fica fora da conta.`
+          ? `${textoTaxa(d.total)} dos incidentes com resposta à pergunta dos 90 dias são reincidentes. Sem resposta fica fora da conta.`
           : undefined
       }
     >
@@ -137,7 +138,7 @@ export function CartaoS8({ filtros }: P) {
           )}
           <TabelaDados
             codigo="S8-meses"
-            legenda="Incidentes com resposta no campo de reincidência (denominador da taxa), por mês de abertura"
+            legenda="Incidentes com resposta à pergunta dos 90 dias (denominador da taxa), por mês de abertura"
             colunas={[
               { chave: 'm', titulo: 'Mês' },
               { chave: 'i', titulo: 'Com resposta', alinhar: 'direita' },
@@ -382,8 +383,16 @@ export const SEM_SISTEMA_S12 = 'Sem sistema informado'
 export const leituraS12 = (d: R12, [sistema, n]: [string, number]) =>
   `${sistema.trim() ? `${sistema.trim()} é o sistema com mais chamados no período` : 'O maior grupo de chamados no período não tem sistema informado no dado'}: ${fmtInteiro(n)}. Chamados abertos no sistema depois do atendimento: ${d.excecaoSla ? textoTaxa(d.excecaoSla) : 'sem dado (hoje essa marca não vem do Acelerato)'}.`
 
+const TITULO_CAMPO_SEM_RESPOSTA = 'Sem resposta no período'
+
 const TEXTO_S12_REINCIDENCIA_SEM_FONTE =
-  'Reincidência: sem dado. O campo de reincidência ainda não vem da coleta, por isso a proporção não é publicada. Isto não significa zero. O volume por sistema acima é dado real.'
+  'Reincidência: sem dado. Nenhum chamado do período tem resposta à pergunta "Este problema já ocorreu nos últimos 90 dias?", por isso a proporção não é publicada. Isto não significa zero. O volume por sistema acima é dado real.'
+
+const AVISO_S8_SEM_RESPOSTA = {
+  titulo: TITULO_CAMPO_SEM_RESPOSTA,
+  texto:
+    'Nenhum incidente do período tem resposta à pergunta "Este problema já ocorreu nos últimos 90 dias?", por isso a taxa não é publicada. Isto não significa zero: significa que ainda não sabemos.',
+}
 
 /** S12: volume por sistema, reincidência e exceção de SLA por registro posterior. */
 export function CartaoS12({ filtros }: P) {
@@ -441,7 +450,11 @@ export function CartaoS12({ filtros }: P) {
               )}
             </>
           ) : (
-            <CampoSemFonte codigo="S12" texto={TEXTO_S12_REINCIDENCIA_SEM_FONTE} />
+            <CampoSemFonte
+              codigo="S12"
+              titulo={TITULO_CAMPO_SEM_RESPOSTA}
+              texto={TEXTO_S12_REINCIDENCIA_SEM_FONTE}
+            />
           )}
           {r.excecaoSla === null && (
             <p className="text-sm text-texto-2" data-testid="nota-S12-excecao-sla">

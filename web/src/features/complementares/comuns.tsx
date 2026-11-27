@@ -43,7 +43,15 @@ export function LinkO15() {
  * Estado explícito de "campo sem fonte": o campo de origem da métrica ainda não vem de nenhuma coleta.
  * Não é zero, não é vazio e não é "amostra insuficiente" (que fala de poucos itens): é ausência de fonte.
  */
-export function CampoSemFonte({ codigo, texto }: { codigo: string; texto?: string }) {
+export function CampoSemFonte({
+  codigo,
+  texto,
+  titulo = 'Campo sem fonte',
+}: {
+  codigo: string
+  texto?: string
+  titulo?: string
+}) {
   return (
     <div
       className="rounded-md border border-borda bg-superficie-2 p-3 text-sm text-texto"
@@ -51,7 +59,7 @@ export function CampoSemFonte({ codigo, texto }: { codigo: string; texto?: strin
     >
       <p className="flex items-center gap-2 font-semibold">
         <Icone nome="info" className="size-4" />
-        Campo sem fonte
+        {titulo}
       </p>
       <p className="mt-1 text-texto-2">
         {texto ??

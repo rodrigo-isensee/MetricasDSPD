@@ -181,11 +181,11 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
   },
   S8: {
     oQueE:
-      'De cada 100 incidentes, quantos são a volta de um problema que já tinha sido tratado. Conta, por mês de abertura, os que foram abertos de novo com o chamado anterior informado.',
+      'De cada 100 incidentes com resposta, quantos são a volta de um problema que já tinha ocorrido nos últimos 90 dias. Conta por mês de abertura.',
     comoSeCalcula:
-      'A pergunta no chamado é: "Este problema já ocorreu nos últimos 90 dias?". Taxa = chamados com resposta "sim" ÷ chamados com resposta (sim ou não). Chamado sem resposta fica fora da conta, e o cartão diz quantos ficaram sem resposta (decisão do dono, pedido 105). Só mostra o percentual com 20 incidentes com resposta ou mais; antes, "dados insuficientes".',
+      'A pergunta no chamado é: "Este problema já ocorreu nos últimos 90 dias?". Taxa = chamados com resposta "sim" ÷ chamados com resposta (sim ou não). Chamado sem resposta fica fora da conta, e o cartão diz quantos ficaram sem resposta. Só mostra o percentual com 20 incidentes com resposta ou mais; antes, "dados insuficientes".',
     comoLer:
-      'A meta é abaixo de 5%. Taxa alta sugere que a correção anterior não resolveu a causa. O número depende de o campo ser preenchido nos chamados.',
+      'A meta é abaixo de 5%. Taxa alta sugere que a correção anterior não resolveu a causa. Cada incidente responde "sim" ou "não" à pergunta "Este problema já ocorreu nos últimos 90 dias?"; reincidente é o "sim". Incidente sem resposta fica fora da conta, e o cartão diz quantos são. Quanto mais respostas, mais confiável a taxa.',
     meta: 'Abaixo de 5%.',
     cuidados:
       'Depende do preenchimento do campo no Acelerato: com menos de 20 incidentes com resposta, o cartão mostra dados insuficientes até o campo ser preenchido.',
@@ -226,12 +226,12 @@ const NOTAS_COMPLEMENTARES_BASE: Record<Id, TextoNota> = {
     oQueE:
       'Quais sistemas recebem mais chamados e em quais deles os problemas voltam. Conta chamados por sistema e mês.',
     comoSeCalcula:
-      'Conta os chamados do mês, por sistema. Reincidente é o chamado que repete um problema já ocorrido (campo de reincidência preenchido). Proporção de reincidência de um sistema = reincidentes ÷ chamados do sistema, nas últimas 12 semanas. Também mostra a parte dos chamados abertos no sistema depois do atendimento. Hoje só o volume por sistema vem com dado real; os outros dois ficam "sem dado". Sem dado não é zero: quer dizer que ainda não sabemos.',
+      'Conta os chamados do mês, por sistema. Reincidente é o chamado que repete um problema já ocorrido (resposta "sim" à pergunta dos 90 dias). Proporção de reincidência de um sistema = reincidentes ÷ chamados do sistema, nas últimas 12 semanas. Também mostra a parte dos chamados abertos no sistema depois do atendimento. O volume por sistema é sempre publicado; a reincidência só quando há resposta à pergunta dos 90 dias no período, e os chamados abertos depois do atendimento ficam "sem dado" (hoje essa marca não vem do Acelerato). Sem dado não é zero: quer dizer que ainda não sabemos.',
     comoLer:
       'Um sistema com muitos chamados, ou com reincidência alta, é candidato a tratar a causa. Os números são por sistema, nunca por pessoa.',
     meta: 'Sem meta; por sistema, nunca por pessoa.',
     cuidados:
-      'Reincidência depende do preenchimento do campo. Hoje só o volume por sistema vem da base real. Reincidência e chamados abertos no sistema depois do atendimento ficam sem dado (hoje essa marca não vem do Acelerato); sem dado não é zero.',
+      'Reincidência depende de a pergunta dos 90 dias ser respondida nos chamados: sem nenhuma resposta no período, ela fica sem dado. Chamados abertos no sistema depois do atendimento ficam sem dado (hoje essa marca não vem do Acelerato); sem dado não é zero.',
   },
   O19: {
     oQueE: 'Quantos dias úteis de bloqueio cada causa somou e quantas vezes ela travou o trabalho.',

@@ -48,7 +48,7 @@ describe('K-680: filtros acessíveis', () => {
   })
 
   it('remover o primeiro chip leva o foco ao chip seguinte', async () => {
-    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto&equipe=Fluig')
+    renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador&equipe=Fluig')
     const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
     expect(chips.length).toBeGreaterThanOrEqual(2)
     const segundo = chips[1]?.getAttribute('aria-label')
@@ -58,7 +58,7 @@ describe('K-680: filtros acessíveis', () => {
   })
 
   it('remover o último chip leva o foco ao anterior', async () => {
-    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto&equipe=Fluig')
+    renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador&equipe=Fluig')
     const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
     expect(chips.length).toBeGreaterThanOrEqual(2)
     const ultimo = chips[chips.length - 1]
@@ -70,7 +70,7 @@ describe('K-680: filtros acessíveis', () => {
   })
 
   it('remover um chip do meio leva o foco ao seguinte', async () => {
-    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto&equipe=Fluig&periodo=6m')
+    renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador&equipe=Fluig&periodo=6m')
     const chips = await screen.findAllByRole('button', { name: /^Remover filtro/ })
     expect(chips.length).toBeGreaterThanOrEqual(3)
     const seguinte = chips[2]?.closest('li')?.getAttribute('data-chip')
@@ -80,9 +80,9 @@ describe('K-680: filtros acessíveis', () => {
   })
 
   it('no mobile, sem chip restante, o foco vai ao botão Filtros', async () => {
-    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto')
+    renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador')
     const chip = await screen.findByRole('button', {
-      name: 'Remover filtro Tipo de demanda: Trabalho de produto',
+      name: 'Remover filtro Tipo de demanda: Habilitador',
     })
     // jsdom não aplica o CSS: os controles do desktop (ocultos no mobile) viram não focáveis.
     for (const b of screen
@@ -96,9 +96,9 @@ describe('K-680: filtros acessíveis', () => {
   })
 
   it('remover o único chip leva o foco a um controle de filtro, não ao corpo da página', async () => {
-    renderizarBarra('/operacional?cadencia=diaria&tipo=trabalho-produto')
+    renderizarBarra('/operacional?cadencia=diaria&tipo=habilitador')
     const chip = await screen.findByRole('button', {
-      name: 'Remover filtro Tipo de demanda: Trabalho de produto',
+      name: 'Remover filtro Tipo de demanda: Habilitador',
     })
     chip.focus()
     await userEvent.keyboard('{Enter}')
@@ -112,28 +112,24 @@ describe('K-680: filtros acessíveis', () => {
     const chip = {
       chave: 'tipo',
       rotulo: 'Tipo de demanda',
-      valor: 'Trabalho de produto',
+      valor: 'Habilitador',
       valorId: null,
     } as unknown as Parameters<typeof ChipsFiltros>[0]['chips'][number]
     const onRemover = vi.fn()
     const { rerender } = render(<ChipsFiltros chips={[chip]} onRemover={onRemover} />)
-    screen
-      .getByRole('button', { name: 'Remover filtro Tipo de demanda: Trabalho de produto' })
-      .focus()
+    screen.getByRole('button', { name: 'Remover filtro Tipo de demanda: Habilitador' }).focus()
     await userEvent.keyboard('{Enter}')
     expect(onRemover).toHaveBeenCalledWith('tipo', undefined)
     // O pai tira o chip; sem barra no documento não há controle para receber o foco.
     rerender(<ChipsFiltros chips={[]} onRemover={onRemover} />)
-    expect(
-      screen.getByText('Filtro removido: Tipo de demanda: Trabalho de produto'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('Filtro removido: Tipo de demanda: Habilitador')).toBeInTheDocument()
   })
   describe('K-719: o recuo de foco do último chip é de quem hospeda os chips', () => {
     const chip = (valor: string, valorId: string) =>
       ({ chave: 'tipo', rotulo: 'Tipo de demanda', valor, valorId }) as unknown as Parameters<
         typeof ChipsFiltros
       >[0]['chips'][number]
-    const A = chip('Trabalho de produto', 'a')
+    const A = chip('Habilitador', 'a')
     const B = chip('Melhoria', 'b')
 
     it('sem chip restante e com o foco perdido, chama recuarFoco uma vez', async () => {
@@ -152,9 +148,7 @@ describe('K-680: filtros acessíveis', () => {
       const { rerender } = render(
         <ChipsFiltros chips={[A, B]} onRemover={vi.fn()} recuarFoco={recuarFoco} />,
       )
-      screen
-        .getByRole('button', { name: 'Remover filtro Tipo de demanda: Trabalho de produto' })
-        .focus()
+      screen.getByRole('button', { name: 'Remover filtro Tipo de demanda: Habilitador' }).focus()
       await userEvent.keyboard('{Enter}')
       rerender(<ChipsFiltros chips={[B]} onRemover={vi.fn()} recuarFoco={recuarFoco} />)
       expect(screen.getByRole('button', { name: /Melhoria/ })).toHaveFocus()

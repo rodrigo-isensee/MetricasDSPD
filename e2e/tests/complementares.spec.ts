@@ -323,7 +323,7 @@ test.describe('complementares: fluxos a 1280 px', () => {
     const det = page.getByTestId('mais-metricas')
     if ((await det.getAttribute('open')) === null) await det.locator('summary').click()
     const s8 = page.getByTestId('metrica-S8')
-    await expect(s8).toContainText('com resposta no campo de reincidência')
+    await expect(s8).toContainText('com resposta à pergunta dos 90 dias')
     await expect(s8.getByRole('columnheader', { name: 'Com resposta' })).toBeVisible()
     const s12 = page.getByTestId('metrica-S12')
     await expect(s12.getByRole('columnheader', { name: 'Com campo informado' })).toBeVisible()
