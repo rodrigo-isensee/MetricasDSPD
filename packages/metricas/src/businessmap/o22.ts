@@ -1,6 +1,5 @@
 import {
   FAIXAS_PRIMEIRO_TOQUE,
-  TIPOS_CARD,
   type FiltrosFluxo,
   type ResultadoO22,
 } from '@metricas-dspd/contratos'
@@ -18,6 +17,7 @@ import {
   periodoDe,
   r2,
   selecionar,
+  tiposDoContexto,
 } from './comum'
 import type { ExtensaoTambemBM } from './extensao'
 import type { ContextoBM } from './indice'
@@ -65,7 +65,7 @@ export function calcularO22(
     else if (s === 'autor_pendente') foraDoCalculo.origemPendente++
   }
   let total = 0
-  const porTipo = TIPOS_CARD.flatMap((tipo) => {
+  const porTipo = tiposDoContexto(ctx).flatMap((tipo) => {
     const doTipo = cards.filter((m) => m.card.tipo === tipo)
     const tocados = doTipo.flatMap((m) => {
       const t = toques[m.card.card_id]

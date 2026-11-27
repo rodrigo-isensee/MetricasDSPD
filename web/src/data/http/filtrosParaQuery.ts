@@ -1,4 +1,4 @@
-import { TIPO_ID, type TipoFiltro } from '@metricas-dspd/contratos'
+import { idDoTipo } from '@metricas-dspd/contratos'
 
 /**
  * Serializa os filtros do contrato para a query da API: listas em CSV, vazio = "Todos" (omitido),
@@ -12,7 +12,7 @@ export function filtrosParaQuery(filtros: object, extra: Record<string, string> 
   }
   lista('setor', f.setor)
   lista('equipe', f.equipe)
-  lista('tipo', f.tipo, (t) => TIPO_ID[t as TipoFiltro])
+  lista('tipo', f.tipo, (t) => idDoTipo(t))
   lista('sistema', f.sistema)
   lista('prioridade', f.prioridade)
   // Só as tendências do Resumo mandam a data de referência (mesmo eixo nas duas fontes); as demais usam o padrão.

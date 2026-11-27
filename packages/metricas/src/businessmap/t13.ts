@@ -1,6 +1,5 @@
 import {
   MINIMO_AMOSTRA,
-  TIPOS_CARD,
   type FiltrosFluxo,
   type Granularidade,
   type ResultadoT13,
@@ -17,6 +16,7 @@ import {
   periodoDe,
   r2,
   selecionar,
+  tiposPresentes,
 } from './comum'
 import type { ExtensaoTambemBM, VinculoPredecessor } from './extensao'
 import type { ContextoBM, MarcosCard } from './indice'
@@ -93,7 +93,7 @@ export function calcularT13(
     const naJanela = entregues.filter(
       (e) => e.s !== 'sem-dado' && dentro(ctx, e.m.entrega, janelaDoBloco),
     )
-    const tipos = TIPOS_CARD.filter((t) => naJanela.some((e) => e.m.card.tipo === t))
+    const tipos = tiposPresentes(naJanela.map((e) => e.m.card.tipo))
     return {
       granularidade,
       nTotal: doPeriodo.length,

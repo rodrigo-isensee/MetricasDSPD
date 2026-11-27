@@ -643,7 +643,7 @@ describe('E7.62: referência ausente sai nula, nunca 0', () => {
 
   it('T3: quatro fatias pelo tipo (Enabler = Habilitador; Dívida técnica + Melhoria juntas), Bug interno fora, sem olhar projeto', () => {
     const base = umaBase([
-      ...tipado(25, 'Trabalho de produto', 'P'),
+      ...tipado(25, 'História', 'P'),
       ...tipado(21, 'Habilitador', 'H'),
       ...tipado(20, 'Defeito em produção', 'C'),
       ...tipado(12, 'Dívida técnica', 'D'),
@@ -675,10 +675,7 @@ describe('E7.62: referência ausente sai nula, nunca 0', () => {
   })
 
   it('T3: fatia com menos de 20 entregas mostra a contagem, sem percentual de itens nem de tempo, e não se junta a outra', () => {
-    const base = umaBase([
-      ...tipado(30, 'Trabalho de produto', 'P'),
-      ...tipado(19, 'Habilitador', 'H'),
-    ])
+    const base = umaBase([...tipado(30, 'História', 'P'), ...tipado(19, 'Habilitador', 'H')])
     const f = fatias(calcularT3(ctxDe(base), F))
     expect(f['Habilitador']).toMatchObject({
       abaixoDe20: true,

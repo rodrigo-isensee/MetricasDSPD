@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { analisarConferencia, ErroConferencia, lerConferencia } from '../src/modulos/businessmap/conferencia.js';
+import { VERSAO_CRITERIO_TIPOS_NOME_REAL } from '@metricas-dspd/metricas/core';
 import { DEMAIS_TIMES, FORA_DE_TODO_CALCULO, FORA_DO_OPERACIONAL, TIMES, TIMES_PROPRIOS } from '../migrations/0019_bm_carga_inicial_times.js';
 
 const real = lerConferencia();
@@ -26,6 +27,15 @@ describe('arquivo de conferência do BusinessMap (docs/architecture/fontes)', ()
     expect(mapa.get('Enabler')).toEqual({ nome: 'Enabler', eh_item: true, categoria: 'habilitador' }); // E7.496 (T3 = A do dono, 2026-11-17)
     expect(['Kaizen', 'Processos', 'Otimização processo'].map((n) => mapa.get(n)?.categoria)).toEqual(['melhoria', 'melhoria', 'melhoria']);
     expect(real.mapa_tipos.padrao).toEqual({ eh_item: true, categoria: 'produto' });
+  });
+
+  it('E13.20 (T2.6): o arquivo registra o fim do Trabalho de produto com a data e as métricas da biblioteca; nenhum rótulo Trabalho de produto sobra', () => {
+    const v = real.versao_criterio_tipos!;
+    expect(v.id).toBe(VERSAO_CRITERIO_TIPOS_NOME_REAL.id);
+    expect(v.data).toBe('2026-11-24');
+    expect([...v.afeta]).toEqual([...VERSAO_CRITERIO_TIPOS_NOME_REAL.afeta]);
+    expect(JSON.stringify(real.mapa_tipos)).not.toContain('Trabalho de produto');
+    expect(real.mapa_tipos.tipos.filter((t) => t.categoria === 'produto')).toEqual([]); // os nomes reais vêm do tipo no BusinessMap (padrão), nunca de rótulo no arquivo
   });
 
   it('as colunas descartado dos workflows fora de cálculo correspondem à lista da carga inicial', () => {

@@ -34,6 +34,18 @@ export const esquemaConferencia = z
         referencia: z.string().min(1).max(200),
       })
       .strict(),
+    // Pedido 113 (E13.20, 2026-11-24): registro T2.6 do fim do rótulo Trabalho de produto (opcional: arquivos antigos seguem válidos).
+    versao_criterio_tipos: z
+      .object({
+        id: z.string().min(1).max(80),
+        data: z.iso.date(),
+        descricao: z.string().min(1).max(400),
+        motivo: z.string().min(1).max(500),
+        referencia: z.string().min(1).max(200),
+        afeta: z.array(z.string().min(1).max(40)).min(1),
+      })
+      .strict()
+      .optional(),
     excecoes_papel_coluna: z.array(coluna).refine((l) => unicos(l, (c) => c.coluna_id), 'coluna repetida'),
     excecoes_papel_trabalho: z.array(colunaTrabalho).refine((l) => unicos(l, (c) => c.coluna_id), 'coluna repetida').default([]),
     excecoes_compromisso: z.array(colunaDescartado),
@@ -43,6 +55,7 @@ export const esquemaConferencia = z
     mapa_tipos: z
       .object({
         padrao: z.object({ eh_item: z.literal(true), categoria: z.literal('produto') }).strict(),
+        padrao_rotulo: z.string().min(1).max(120).optional(),
         tipos: z.array(tipo).refine((l) => unicos(l, (t) => t.nome.toLowerCase()), 'tipo repetido'),
       })
       .strict(),

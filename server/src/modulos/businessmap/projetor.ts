@@ -42,6 +42,8 @@ export interface DepsProjecao {
   responsaveis?: ResponsaveisDoCard;
   /** Limpa `TABELAS_LIMPAS_NA_RECONSTRUCAO` antes de projetar tudo de novo a partir da staging. */
   reconstruir?: boolean;
+  /** Chave BM_TIPOS_NOME_REAL ligada: `dim_card.tipo` grava o nome real; ausente ou falso, a categoria agregada (P-113-TIPOS = 2a). */
+  tiposNomeReal?: boolean;
 }
 
 export interface ResultadoProjecao {
@@ -89,7 +91,7 @@ export async function carregarReferencia(db: Consultavel, S: Esquemas): Promise<
   const workflows = await linhas<LinhaWorkflow>(db, `SELECT quadro_id, workflow_id, nivel, motivo, vigente_de, vigente_ate FROM ${S.bm}.ref_workflow`);
   const timesDoWorkflow = await linhas<LinhaTimeWorkflow>(db, `SELECT workflow_id, time_id, situacao, motivo, vigente_de, vigente_ate FROM ${S.bm}.ref_time_workflow`);
   const times = await linhas<LinhaTime>(db, `SELECT time_id, nome, motivo, vigente_de, vigente_ate FROM ${S.bm}.ref_time`);
-  const tipos = await linhas<LinhaTipo>(db, `SELECT tipo_id, eh_item, categoria, vigente_de, vigente_ate FROM ${S.bm}.ref_tipo_card`);
+  const tipos = await linhas<LinhaTipo>(db, `SELECT tipo_id, nome, eh_item, categoria, vigente_de, vigente_ate FROM ${S.bm}.ref_tipo_card`);
   // L2-b: só a ligação `field_id` -> coluna, vigente, validada de novo (A4); os valores já foram reduzidos a código pelo coletor
   const campos = await linhas<LinhaRefDominio>(db, `SELECT campo, codigo, rotulo FROM ${S.bm}.ref_dominio WHERE campo = $1 AND vigente_ate IS NULL`, [CAMPO_CUSTOMIZADO]);
   // C8a: mapa `priority` -> severidade, vigente, validado de novo; sem linhas, nenhuma severidade é projetada
@@ -441,7 +443,7 @@ export async function projetarBusinessMap(d: DepsProjecao): Promise<ResultadoPro
       responsaveisGravados: 0, sprints: { projetadas: 0 }, vinculosSprint: { lidos: 0, inseridos: 0 }, vinculos: { lidos: 0, inseridos: 0 }, fasesDeteccaoGravadas: 0, reguaLinhasDescartadas: 0,
     };
     if (d.reconstruir === true) for (const t of TABELAS_LIMPAS_NA_RECONSTRUCAO) await db.query(`DELETE FROM ${S.bm}.${t}`);
-    const ref = await carregarReferencia(db, S);
+    const ref = { ...(await carregarReferencia(db, S)), tiposNomeReal: d.tiposNomeReal === true };
     acc.reguaLinhasDescartadas = ref.reguaLinhasDescartadas;
     const ctx = await contextoDoFato(db, S);
     let depois = '';

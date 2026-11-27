@@ -1,4 +1,4 @@
-import { TIPOS_CARD, type FiltrosFluxo, type ResultadoO25 } from '@metricas-dspd/contratos'
+import { type FiltrosFluxo, type ResultadoO25 } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, fimDoExpediente, horasUteisEntre } from '../core/calendario'
 import { estatistica, percentisDe, taxa } from '../core/estatistica'
 import { mesesEntre } from '../core/series'
@@ -13,6 +13,7 @@ import {
   periodoDe,
   r2,
   selecionar,
+  tiposPresentes,
 } from './comum'
 import { instanteDoDescarte, motivoSemDescarte } from './descartado'
 import type { ContextoBM } from './indice'
@@ -96,7 +97,7 @@ export function calcularO25(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO25 {
         itens: depois.length,
         diasUteis: r2(soma(depois.map((e) => e.consumidoDu))),
         segmentoPor: 'tipo' as const,
-        porTipo: TIPOS_CARD.filter((t) => depois.some((e) => e.tipo === t)).map((t) => {
+        porTipo: tiposPresentes(depois.map((e) => e.tipo)).map((t) => {
           const doTipo = depois.filter((e) => e.tipo === t)
           const naJanela = depoisNaJanela.filter((e) => e.tipo === t)
           return {

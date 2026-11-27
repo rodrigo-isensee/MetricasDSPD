@@ -12,7 +12,7 @@ async function montar(r: Respondedor = () => [{ ok: 1 }]) {
 const responder: Respondedor = (c) => {
   if (c.texto.includes('ref_quadro')) return [{ equipe: 'Plataforma Núcleo' }];
   if (c.texto.includes("campo = 'sistema'")) return [{ codigo: 'ERP', rotulo: 'ERP Central' }];
-  if (c.texto.includes('SELECT DISTINCT tipo')) return [{ tipo: 'Melhoria' }, { tipo: 'Bug interno' }, { tipo: 'Incidente' }, { tipo: 'Categoria nova' }];
+  if (c.texto.includes('SELECT DISTINCT tipo')) return [{ tipo: 'Melhoria' }, { tipo: 'Bug interno' }, { tipo: 'Incidente' }, { tipo: 'Categoria nova' }, { tipo: 'Item de trabalho' }];
   if (c.texto.includes('SELECT DISTINCT prioridade')) return [{ prioridade: 'P3' }, { prioridade: 'P1' }, { prioridade: 'P9' }];
   if (c.texto.includes('SELECT DISTINCT equipe') && c.texto.includes('dim_chamado')) return [{ equipe: 'SSSC TOTVS' }, { equipe: 'Time Novo' }, { equipe: 'time-novo' }];
   if (c.texto.includes('dim_card')) return [{ inicio: '2026-01-05' }];
@@ -46,8 +46,8 @@ describe('filtros', () => {
     const j = r.json();
     expect(j.equipes).toEqual([{ id: 'plataforma-nucleo', nome: 'Plataforma Núcleo' }]);
     expect(j.sistemas).toEqual([{ id: 'erp', nome: 'ERP Central' }]);
-    // L6 do 097: só as categorias presentes nas stories, ids de TIPO_ID, na ordem do contrato; sem Incidente nem rótulo fora do enum.
-    expect(j.tipos).toEqual([{ id: 'melhoria', nome: 'Melhoria' }, { id: 'bug-interno', nome: 'Bug interno' }]);
+    // L6 do 097 e 113 E13.20: as categorias presentes nas stories (ids de TIPO_ID, ordem do contrato; sem Incidente), depois os nomes reais em ordem alfabética (id = slug).
+    expect(j.tipos).toEqual([{ id: 'melhoria', nome: 'Melhoria' }, { id: 'bug-interno', nome: 'Bug interno' }, { id: 'categoria-nova', nome: 'Categoria nova' }, { id: 'item-de-trabalho', nome: 'Item de trabalho' }]);
     expect(j.historico).toEqual({ inicio: '2026-01-05', fim: '2026-10-10' });
   });
   it('acelerato: equipes do dado real (id = slug, sem id repetido) e prioridades presentes; base vazia usa fim como início', async () => {

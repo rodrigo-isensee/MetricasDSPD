@@ -1,5 +1,5 @@
 import type { ResultadoEI } from '@metricas-dspd/contratos'
-import { TIPOS_CARD, type Granularidade, type MetricaId } from '@metricas-dspd/contratos'
+import { type Granularidade, type MetricaId } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { slug } from '../slug'
 import { diaDeIso, diaLocal, horasUteisEntre } from '../core/calendario'
@@ -19,6 +19,7 @@ import {
   janelaPercentis,
   periodoDe,
   selecionar,
+  tiposPresentes,
 } from './comum'
 import type { ContextoBM, MarcosCard } from './indice'
 import { relogiosDe } from './relogios'
@@ -118,8 +119,8 @@ export function calcularEIBM(ctx: ContextoBM, f: FiltrosFluxo, nivel: NivelBM): 
   // projetos (Q-5, pedido 110 L3). FL2: frentes não têm tipo, um único segmento.
   const segmentoPor =
     nivel === 'FL2' ? null : nivel === 'FL3' ? ('todos' as const) : ('tipo' as const)
-  const tiposDoNivel = TIPOS_CARD.filter(
-    (t) => (nivel !== 'FL1' || t !== 'Bug interno') && cards.some((m) => m.card.tipo === t),
+  const tiposDoNivel = tiposPresentes(cards.map((m) => m.card.tipo)).filter(
+    (t) => nivel !== 'FL1' || t !== 'Bug interno',
   )
   const segmentos =
     nivel === 'FL2'

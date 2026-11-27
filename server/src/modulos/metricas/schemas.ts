@@ -3,13 +3,14 @@ import {
   type FiltrosSustentacao, type TipoFiltro,
 } from '@metricas-dspd/contratos';
 import { z } from 'zod';
+import { ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO } from '../../plataforma/produto-agregado.js';
 
 /** Listas em CSV (`equipe=a,b`); ausente ou vazia = "Todos". */
 const csv = z.string().transform((s) => s.split(',').map((x) => x.trim()).filter((x) => x !== ''));
 const lista = <O>(item: z.ZodType<O, string>) => csv.pipe(z.array(item)).optional();
 const idSlug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/);
 const data = z.iso.date();
-const NOME_POR_ID = new Map(Object.entries(TIPO_ID).map(([nome, id]) => [id, nome as TipoFiltro]));
+const NOME_POR_ID = new Map<string, TipoFiltro>([...Object.entries(TIPO_ID).map(([nome, id]) => [id, nome] as const), [ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO]]);
 
 const comumQuery = {
   periodo: z.enum([...PERIODOS_PADRAO, 'custom']).default('12s'),
@@ -41,7 +42,8 @@ export const queryFluxoSchema = z.object({
   equipe: lista(idSlug),
   /** Setores (slug do nome sem sobrenome, `opcoes.setores`; 097, L10b). Só o fluxo: a sustentação continua a recusar `setor` (400). */
   setor: lista(idSlug),
-  tipo: lista(z.string().refine((id) => NOME_POR_ID.has(id), 'tipo desconhecido')),
+  /** Id fixo (`melhoria`) ou slug do nome real do tipo do BusinessMap (`item-de-trabalho`; pedido 113, E13.20): id sem tipo na base só não casa com card algum. */
+  tipo: lista(idSlug),
   sistema: lista(idSlug),
   ...comumQuery,
   page: z.coerce.number().int().min(1).optional(),
@@ -49,7 +51,7 @@ export const queryFluxoSchema = z.object({
 }).strict().transform((q, ctx): ConsultaCalculo<FiltrosFluxo> => {
   const periodo = periodoDe(q, ctx);
   const r: ConsultaCalculo<FiltrosFluxo> = {
-    filtros: { equipe: q.equipe ?? [], tipo: (q.tipo ?? []).map((id) => NOME_POR_ID.get(id) as TipoFiltro), sistema: q.sistema ?? [], setor: q.setor ?? [], periodo },
+    filtros: { equipe: q.equipe ?? [], tipo: (q.tipo ?? []).map((id) => NOME_POR_ID.get(id) ?? id), sistema: q.sistema ?? [], setor: q.setor ?? [], periodo },
   };
   if (q.dataReferencia !== undefined) r.dataReferencia = q.dataReferencia;
   if (q.page !== undefined) r.page = q.page;

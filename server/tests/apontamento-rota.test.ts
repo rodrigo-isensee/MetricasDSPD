@@ -229,15 +229,15 @@ describe('GET /api/apontamento: resposta', () => {
   });
   it('K-272: dois type_id da mesma categoria viram uma linha no AP-TIPO e uma opção; filtrar por qualquer um cobre os dois e o banco recebe os dois', async () => {
     const { app, db } = await montar({ linhas: [
-      linha({ type_id: '12', tipo: 'Trabalho de produto', segundos: 3600 }),
-      linha({ type_id: '9', tipo: 'Trabalho de produto', segundos: 7200, data: '2026-10-21' }),
+      linha({ type_id: '12', tipo: 'Melhoria', segundos: 3600 }),
+      linha({ type_id: '9', tipo: 'Melhoria', segundos: 7200, data: '2026-10-21' }),
       linha({ type_id: '34', tipo: 'Incidente', segundos: 1800, data: '2026-10-22' }),
       linha({ type_id: '77', tipo: null, segundos: 900, data: '2026-10-23' }),
     ] });
     const base = '/api/apontamento?de=2026-10-01&ate=2026-10-31';
     const todos = respostaApontamentoSchema.parse((await get(app, base)).json());
-    expect(todos.opcoes.tipos.map((t) => [t.id, t.rotulo])).toEqual([['34', 'Incidente'], ['9', 'Trabalho de produto']]);
-    const produto = todos.distribuicao.porTipo.filter((l) => l.rotulo === 'Trabalho de produto');
+    expect(todos.opcoes.tipos.map((t) => [t.id, t.rotulo])).toEqual([['34', 'Incidente'], ['9', 'Melhoria']]);
+    const produto = todos.distribuicao.porTipo.filter((l) => l.rotulo === 'Melhoria');
     expect(produto).toHaveLength(1);
     expect(produto[0]!.segundos).toBe(3600 + 7200);
     expect(produto[0]!.apontamentos).toBe(2);
@@ -253,12 +253,12 @@ describe('GET /api/apontamento: resposta', () => {
   });
   it('K-272 (A1): o id da categoria vem do histórico; link com o menor type_id numa janela sem ele não zera a categoria', async () => {
     const { app, db } = await montar({
-      linhas: [linha({ type_id: '12', tipo: 'Trabalho de produto', segundos: 3600 }), linha({ type_id: '34', tipo: 'Incidente', segundos: 1800, data: '2026-10-22' })],
-      historicoTipos: [{ tipo: 'Trabalho de produto', type_id: '9' }, { tipo: 'Trabalho de produto', type_id: '12' }, { tipo: 'Incidente', type_id: '34' }],
+      linhas: [linha({ type_id: '12', tipo: 'Melhoria', segundos: 3600 }), linha({ type_id: '34', tipo: 'Incidente', segundos: 1800, data: '2026-10-22' })],
+      historicoTipos: [{ tipo: 'Melhoria', type_id: '9' }, { tipo: 'Melhoria', type_id: '12' }, { tipo: 'Incidente', type_id: '34' }],
     });
     const base = '/api/apontamento?de=2026-10-01&ate=2026-10-31';
     const todos = respostaApontamentoSchema.parse((await get(app, base)).json());
-    expect(todos.opcoes.tipos.map((t) => [t.id, t.rotulo])).toEqual([['34', 'Incidente'], ['9', 'Trabalho de produto']]);
+    expect(todos.opcoes.tipos.map((t) => [t.id, t.rotulo])).toEqual([['34', 'Incidente'], ['9', 'Melhoria']]);
     const r = respostaApontamentoSchema.parse((await get(app, `${base}&tipo=9`)).json());
     expect(r.kpis.segundos).toBe(3600);
     expect(r.kpis.apontamentos).toBe(1);

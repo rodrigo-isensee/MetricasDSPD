@@ -71,6 +71,8 @@ export interface DepsComando {
   S?: Esquemas;
   /** Sal da lista de supressão, passado à coleta de cards (pedido 059, A1 da segurança): `/users` nunca recria quem foi eliminado. */
   sal?: string;
+  /** Chave BM_TIPOS_NOME_REAL, repassada à projeção da mesma execução (P-113-TIPOS = 2a). */
+  tiposNomeReal?: boolean;
   /**
    * Pedido 059 (ADR 0025 item 3): etapa do worklog, depois dos cards e da projeção e sob a MESMA trava da fonte. Só roda no incremental, com
    * `--projetar` (o escopo e a hierarquia vêm de `dim_card`, que só a projeção atualiza: A6 do review da coleta) e se a coleta de cards não
@@ -137,7 +139,7 @@ export async function executarColeta(d: DepsComando, args: ArgsColeta): Promise<
     }, modo);
     // F4: com a coleta que gravou staging (sucesso ou parcial), projeta na mesma execução e sob a mesma trava
     const projecao = args.projetar === true && coleta.estado !== 'falha'
-      ? await projetarBusinessMap({ pool: d.poolColetor, ...(d.S === undefined ? {} : { S: d.S }), agora: d.agora, responsaveis })
+      ? await projetarBusinessMap({ pool: d.poolColetor, ...(d.S === undefined ? {} : { S: d.S }), agora: d.agora, responsaveis, ...(d.tiposNomeReal === true ? { tiposNomeReal: true } : {}) })
       : null;
     let apontamento: ResultadoApontamento | FalhaEtapaApontamento | null = null;
     if (args.modo === 'incremental' && args.projetar === true && coleta.estado !== 'falha' && d.etapaApontamento !== undefined) {

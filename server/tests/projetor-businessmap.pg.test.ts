@@ -213,7 +213,7 @@ d('F4 do plano 052: projetor contra PostgreSQL', () => {
     const entregueDepoisMudou = await staging(novo(), [transicao(COL.E, t(2)), transicao(COL.FF, t(9), null, WF)]);
     const abertoMudou = await staging(novo(), [transicao(COL.F, t(2)), transicao(COL.FF, t(9), null, WF)]);
     await projetar();
-    expect(await dim(frente)).toMatchObject({ granularidade: 'frente', tipo: 'Trabalho de produto', equipe: TIME_A });
+    expect(await dim(frente)).toMatchObject({ granularidade: 'frente', tipo: 'Story', equipe: TIME_A });
     expect(await dim(entregueDepoisMudou)).toMatchObject({ granularidade: 'story', equipe: TIME_A });
     expect(await dim(abertoMudou)).toMatchObject({ granularidade: 'frente' });
   });

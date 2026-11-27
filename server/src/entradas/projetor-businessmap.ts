@@ -26,7 +26,7 @@ try {
   const cfg = carregarConfigProjetorBusinessMap();
   const log = pino(opcoesLog(cfg.LOG_LEVEL));
   pool = criarPool(cfg.PG_COLETOR_URL, { statementTimeoutMs: 120_000, log: (msg, ctx) => log.warn(ctx, msg) });
-  const r = await executarProjetor({ pool, S: montarEsquemas(cfg.DSPD_SCHEMA_PREFIXO), agora: () => new Date(), reconstruir: args.reconstruir });
+  const r = await executarProjetor({ pool, S: montarEsquemas(cfg.DSPD_SCHEMA_PREFIXO), agora: () => new Date(), reconstruir: args.reconstruir, tiposNomeReal: cfg.BM_TIPOS_NOME_REAL });
   process.stdout.write(`${JSON.stringify(r, null, 2)}\n`);
 } catch (e) {
   // `uso` e `trava` trazem texto fixo nosso; o resto sai só como código

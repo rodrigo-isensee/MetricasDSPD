@@ -20,6 +20,8 @@ const v = (id: string, data: string): VersaoCriterio => ({
 
 describe('marco zero da T2.6 (P-110-29 = A)', () => {
   const periodo = { inicio: '2026-10-01', fim: '2026-12-31' }
+  // Até o dia anterior à versão dos tipos com nome real (2026-11-24), que marca as métricas por tipo (as de fixture usam a T15, que ela não afeta).
+  const periodoAntesDosTipos = { inicio: '2026-10-01', fim: '2026-11-23' }
 
   it('o marco é 2026-11-19', () => {
     expect(MARCO_ZERO_CRITERIO).toBe('2026-11-19')
@@ -56,14 +58,18 @@ describe('marco zero da T2.6 (P-110-29 = A)', () => {
 
   it('a T15 de 19/11 faz parte do marco zero e não marca (P-110-33)', () => {
     expect(VERSAO_CRITERIO_T15_TAMANHO_SPRINT.data).toBe('2026-11-19')
-    expect(marcacoesNoPeriodo('T15', periodo, [])).toEqual([])
-    expect(marcacoesNoPeriodo('T15', periodo, [VERSAO_CRITERIO_T15_TAMANHO_SPRINT])).toEqual([])
+    expect(marcacoesNoPeriodo('T15', periodoAntesDosTipos, [])).toEqual([])
+    expect(
+      marcacoesNoPeriodo('T15', periodoAntesDosTipos, [VERSAO_CRITERIO_T15_TAMANHO_SPRINT]),
+    ).toEqual([])
   })
 
   it('o O22 de 19/11 faz parte do marco zero e não marca na janela que cruza a data', () => {
     expect(VERSAO_CRITERIO_O22_PRIMEIRO_TOQUE.data).toBe('2026-11-19')
-    expect(marcacoesNoPeriodo('O22', periodo, [])).toEqual([])
-    expect(marcacoesNoPeriodo('O22', periodo, [VERSAO_CRITERIO_O22_PRIMEIRO_TOQUE])).toEqual([])
+    expect(marcacoesNoPeriodo('O22', periodoAntesDosTipos, [])).toEqual([])
+    expect(
+      marcacoesNoPeriodo('O22', periodoAntesDosTipos, [VERSAO_CRITERIO_O22_PRIMEIRO_TOQUE]),
+    ).toEqual([])
   })
 
   it('versão de fixture de 19/11 de outra métrica marca; a de 20/11 também', () => {

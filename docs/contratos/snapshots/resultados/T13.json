@@ -211,17 +211,8 @@
               "properties": {
                 "tipo": {
                   "type": "string",
-                  "enum": [
-                    "Incidente",
-                    "Requisição",
-                    "Melhoria",
-                    "Iniciativa",
-                    "Bug interno",
-                    "Defeito em produção",
-                    "Dívida técnica",
-                    "Habilitador",
-                    "Trabalho de produto"
-                  ]
+                  "minLength": 1,
+                  "maxLength": 80
                 },
                 "com": {
                   "oneOf": [

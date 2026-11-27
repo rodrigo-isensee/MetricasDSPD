@@ -47,7 +47,7 @@ type OpcoesReal = { sle?: boolean; cards?: LinhaCard[] };
 /** Banco falso: o que é do schema `r_` é a base real mínima; qualquer leitura fora dele cairia no seed do mock (schemas sem prefixo), e a API não a faz mais (pedido 060). */
 function banco(o: OpcoesReal = {}): Respondedor {
   const doSeed = bancoDoMock(seed);
-  const cards = o.cards ?? [card('A', 'Bug interno'), card('B', 'Trabalho de produto', { granularidade: 'story' })];
+  const cards = o.cards ?? [card('A', 'Bug interno'), card('B', 'História', { granularidade: 'story' })];
   return (c: Chamada) => {
     const x = c.texto;
     if (!x.includes('r_dspd')) return doSeed(c);

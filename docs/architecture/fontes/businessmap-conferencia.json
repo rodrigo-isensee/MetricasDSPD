@@ -6,6 +6,14 @@
     "motivo": "Conferência proposta pelo arquiteto no plano 052 (§10), aceita pelo dono em 2026-10-30",
     "referencia": "pedido 052, plano 052 §10 e Histórico de 2026-10-30"
   },
+  "versao_criterio_tipos": {
+    "id": "criterio-2026-11-24-tipos-nome-real",
+    "data": "2026-11-24",
+    "descricao": "A categoria padrão deixou de ter o rótulo Trabalho de produto: tipo sem categoria especial aparece com o nome real do BusinessMap; as outras categorias seguem juntando tipos",
+    "motivo": "Decisões do dono de 2026-11-24 (19:56 e 19:58, pergunta 31a do pedido 113): mostrar todos os tipos em todas as métricas, abrindo só o Trabalho de produto",
+    "referencia": "pedido 113, E13.20",
+    "afeta": ["O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8", "O9", "O10", "O11", "O14", "O19", "O20", "O21", "O22", "O24", "O25", "O26", "T1", "T2", "T4", "T5", "T10", "T11", "T12", "T13", "BLOQUEADOS", "EI_FL1", "TENDENCIA_FLUXO"]
+  },
   "excecoes_papel_coluna": [
     { "workflow_id": "222", "coluna_id": "1998", "nome": "Pronto (Dev)", "papel": "fila", "base": "H-8" },
     { "workflow_id": "222", "coluna_id": "2001", "nome": "Deploy Pronto", "papel": "fila", "base": "H-8" },
@@ -50,6 +58,7 @@
   ],
   "mapa_tipos": {
     "padrao": { "eh_item": true, "categoria": "produto" },
+    "padrao_rotulo": "nome real do tipo no BusinessMap",
     "tipos": [
       { "nome": "Bug", "eh_item": true, "categoria": "bug_interno" },
       { "nome": "Bug de Equipe", "eh_item": true, "categoria": "bug_interno" },
@@ -71,6 +80,6 @@
     "A coluna 3068 (Descartado, workflow 321) pertence a workflow fora de todo cálculo (H-7).",
     "Pergunta 2 do dono (2026-10-31): nos workflows 191, 212, 242, 248, 250 e 202 as folhas listadas em excecoes_papel_trabalho contam como trabalho (tipo pelo flow_type) e a entrega é a entrada na folha seguinte da seção 4; a lista fica à parte de excecoes_papel_coluna, cujo campo papel guarda fila ou execução.",
     "Perguntas 1 e 3 do dono (2026-10-31) não geram exceção: vale a regra da seção e o flow_type da coluna (pergunta 1: nos workflows de liberação a entrega é a entrada em qualquer folha da seção 4; pergunta 3: as folhas de nome de espera com flow_type 1 seguem execução).",
-    "Tipo não listado em mapa_tipos.tipos vale como o padrão (trabalho de produto, sem categoria especial)."
+    "Tipo não listado em mapa_tipos.tipos vale como o padrão (categoria produto, sem categoria especial). Desde 2026-11-24 (criterio-2026-11-24-tipos-nome-real) não existe mais o rótulo Trabalho de produto: o tipo do card (dim_card.tipo) é o nome real do tipo no BusinessMap (Item de trabalho, História, Gestão, Acompanhamento Atividades, Projeto/Épico e os novos); as outras categorias seguem com o rótulo que junta os tipos."
   ]
 }

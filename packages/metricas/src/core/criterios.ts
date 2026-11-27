@@ -431,6 +431,21 @@ export const VERSAO_CRITERIO_HABILITADOR_T3: VersaoCriterio = {
 }
 
 /**
+ * Pedido 113 (E13.20, decisões do dono de 2026-11-24 19:56 e 19:58, pergunta 31a): acaba a categoria "Trabalho de produto". Os tipos que caíam nela (Item de trabalho,
+ * História, Gestão, Acompanhamento Atividades, Projeto/Épico e os tipos novos do BusinessMap) aparecem com o nome real, uma linha, série ou opção de filtro por tipo, em
+ * toda métrica segmentada por tipo. As outras categorias (Bug interno, Melhoria, Defeito em produção, Requisição, Dívida técnica, Habilitador) continuam juntando, e o
+ * que é item (`eh_item`) não muda. O T3 não muda de número: tipo sem categoria especial segue na fatia Produto. A coluna `dim_card.tipo` muda com o `bm:ref-sync` e a
+ * reprojeção (versão nova em `dim_card_versao`, nada sobrescrito); cada tipo passa a ter a própria amostra (abaixo de 20 itens não publica estatística). Data do PR.
+ */
+export const VERSAO_CRITERIO_TIPOS_NOME_REAL: VersaoCriterio = {
+  id: 'criterio-2026-11-24-tipos-nome-real',
+  data: '2026-11-24',
+  descricao:
+    'Acabou o Trabalho de produto: os tipos do BusinessMap sem categoria especial (Item de trabalho, História, Gestão, Acompanhamento Atividades, Projeto/Épico e os novos) passaram a aparecer com o nome real em toda métrica por tipo e no filtro Tipo, cada um com a própria estatística (abaixo de 20 itens não publica); as outras categorias seguem juntando tipos e o T3 não muda',
+  afeta: VERSAO_CRITERIO_HABILITADOR_T3.afeta.filter((m) => m !== 'T3'),
+}
+
+/**
  * Pedido 105 (E7.504, dono, 2026-11-17): métrica nova T15, tamanho das sprints. Duração da sprint em dias úteis (primeiro início à primeira conclusão do card Sprint, a mesma
  * janela do T8, teto de 30 dias úteis), com P50, P85 e a média juntos; recorte pelo filtro de time (mais de um time ou nenhum: as sprints se somam); abaixo de 20 sprints só a contagem. Data do critério = 2026-11-19 (P-110-33 = A, dono): conta a partir do marco zero.
  */
@@ -678,6 +693,7 @@ export const VERSOES_DA_BIBLIOTECA: readonly VersaoCriterio[] = [
   VERSAO_CRITERIO_O12_RESPONSABILIDADE_DADO_REAL,
   VERSAO_CRITERIO_O27_CAUSA_RAIZ_BUG,
   VERSAO_CRITERIO_HABILITADOR_T3,
+  VERSAO_CRITERIO_TIPOS_NOME_REAL,
   VERSAO_CRITERIO_T8_DADO_REAL,
   VERSAO_CRITERIO_T15_TAMANHO_SPRINT,
   VERSAO_CRITERIO_O22_PRIMEIRO_TOQUE,

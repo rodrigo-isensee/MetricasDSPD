@@ -225,6 +225,30 @@ describe('executarColeta: trava, referência em transação do papel de referên
     expect(rf).toMatchObject({ estado: 'falha', projecao: null });
   });
 
+  it('113 (P-113-TIPOS = 2a): a coleta com --projetar grava a categoria agregada sem a chave e o nome real só com tiposNomeReal true (a chave chega à projeção)', async () => {
+    const card = { card_id: 1, type_id: 11, title: 'Card 1', created_at: '2026-10-01T10:00:00Z', owner_user_id: 5, last_modified: '2026-10-30T10:00:00Z' };
+    const tipoRef = [{ tipo_id: '11', nome: 'História', eh_item: true, categoria: 'produto', vigente_de: '2020-01-01', vigente_ate: null, motivo: null }];
+    const tiposGravados = async (extra: Partial<DepsComando>): Promise<unknown[]> => {
+      const m = await montar(cenario({ cards: { '35|active': [card] } }));
+      const desvia = <T extends { query: (t: string, v?: unknown[]) => Promise<unknown> }>(o: T): T => {
+        const consulta = o.query.bind(o);
+        return { ...o, query: (t: string, v?: unknown[]) => (t.includes('FROM dspd_bm.ref_tipo_card') ? Promise.resolve({ rows: tipoRef, rowCount: 1 }) : consulta(t, v)) };
+      };
+      const base = m.coletor.pool;
+      const pool = { ...base, query: desvia(base).query, connect: async () => desvia(await base.connect()) } as unknown as DepsComando['poolColetor'];
+      await executarColeta({ ...m.deps, poolColetor: pool, ...extra }, { modo: 'carga-inicial', projetar: true });
+      return m.coletor.chamadas.filter((c) => c.texto.startsWith('INSERT INTO dspd_bm.dim_card ')).flatMap((c) => c.valores);
+    };
+    const sem = await tiposGravados({});
+    expect(sem).toContain('Trabalho de produto');
+    expect(sem).not.toContain('História');
+    const falsa = await tiposGravados({ tiposNomeReal: false });
+    expect(falsa).toContain('Trabalho de produto');
+    const ligada = await tiposGravados({ tiposNomeReal: true });
+    expect(ligada).toContain('História');
+    expect(ligada).not.toContain('Trabalho de produto');
+  });
+
   it('a etapa devolve o resultado e conta as folhas sem conferência só pelo dspd_coletor', async () => {
     const m = await montar(cenario());
     const r = await etapaReferencia(m.deps, '2026-11-02', '2025-11-02', undefined)(77);

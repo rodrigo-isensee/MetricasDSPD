@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AmostraInsuficiente, CartaoMetrica } from '@/components/ui'
-import { Barras, marcaDoTipo } from '@/components/charts'
-import { TIPOS_CARD } from '@metricas-dspd/contratos'
+import { Barras, marcaDoTipo, ordenarTipos } from '@/components/charts'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { entradaDoCatalogo } from '@/content/catalogo-metricas'
 import { useMetrica } from '@/data'
@@ -32,10 +31,11 @@ export function CartaoO4({ filtros }: { filtros: FiltrosFluxo }) {
         ? `Faixa e mediana indisponíveis: ${fmtInteiro(faixa.n)} de 20 itens mínimos.`
         : undefined
 
+  const tiposDaJanela = ordenarTipos(
+    (d?.semanas ?? []).flatMap((s) => s.porTipo.map((p) => p.tipo)),
+  )
   const series = porTipo
-    ? TIPOS_CARD.filter((t) => d?.semanas.some((s) => s.porTipo.some((p) => p.tipo === t))).map(
-        (t) => ({ chave: t, rotulo: t, ...marcaDoTipo(t) }),
-      )
+    ? tiposDaJanela.map((t) => ({ chave: t, rotulo: t, ...marcaDoTipo(t, tiposDaJanela) }))
     : [{ chave: 'itens', rotulo: 'Itens concluídos', cor: 1 as const }]
 
   return (

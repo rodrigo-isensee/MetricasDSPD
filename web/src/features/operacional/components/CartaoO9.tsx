@@ -1,4 +1,4 @@
-import { TIPOS_CARD, type FiltrosFluxo } from '@metricas-dspd/contratos'
+import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Barras, Histograma, SerieLinhas } from '@/components/charts'
 import { AmostraInsuficiente, CartaoMetrica, SeletorLocal, TabelaDados } from '@/components/ui'
 import { useMetrica } from '@/data'
@@ -8,7 +8,6 @@ import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 
-const VALORES = TIPOS_CARD.map(slug)
 const RELOGIOS = [
   { chave: 'cliente', rotulo: 'Cliente (entrada até entrega)' },
   { chave: 'equipe', rotulo: 'Equipe (compromisso até entrega)' },
@@ -20,7 +19,11 @@ export function CartaoO9({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O9', filtros)
   const d = q.dados
   const maior = d ? [...d.classes].sort((a, b) => b.n - a.n)[0]?.tipo : undefined
-  const [aba, setAba] = useParametroLocal('o9', VALORES, slug(maior ?? TIPOS_CARD[0]))
+  const [aba, setAba] = useParametroLocal(
+    'o9',
+    (d?.classes ?? []).map((x) => slug(x.tipo)),
+    slug(maior ?? ''),
+  )
   const c = d?.classes.find((x) => slug(x.tipo) === aba)
   const r = c?.relogios.status === 'ok' ? c.relogios.valor : undefined
   const h = c?.histogramas.status === 'ok' ? c.histogramas.valor : undefined

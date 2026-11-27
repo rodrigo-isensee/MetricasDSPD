@@ -13,7 +13,6 @@ import {
   MINIMO_AMOSTRA,
   MOTIVOS_BLOQUEIO_PUBLICADOS,
   NATUREZAS_ENTREGA,
-  TIPOS_CARD,
   baseAmostralSchema,
   amostraPequenaSchema,
   criteriosSchema,
@@ -30,7 +29,8 @@ const fechado = <T extends z.ZodRawShape>(forma: T) => z.object(forma).strict()
 
 const comum = { base: baseAmostralSchema, criterios: criteriosSchema }
 const duracao = estatisticaSchema(percentisSchema)
-const tipo = z.enum(TIPOS_CARD)
+/** Rótulo fixo ou nome real do tipo do BusinessMap (pedido 113, E13.20). */
+const tipo = z.string().min(1).max(80)
 const marcacoes = z.array(marcacaoCriterioSchema)
 const mes = z.string() // AAAA-MM
 const iso = z.string() // AAAA-MM-DD

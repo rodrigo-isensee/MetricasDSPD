@@ -449,7 +449,7 @@ describe('qualidade (O15, O18)', () => {
   it('O15 (105, E7.5): o que não é bug (story) não entra nem como sem fase', () => {
     const story: EspecCard = {
       id: 'ST',
-      tipo: 'Trabalho de produto',
+      tipo: 'História',
       criado: '2026-09-10T09:00-03:00',
       trilha: [['Aguardando priorização', '2026-09-10T09:00-03:00']],
     }

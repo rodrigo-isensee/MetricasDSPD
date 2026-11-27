@@ -1,4 +1,4 @@
-import { TIPOS_CARD, type FiltrosFluxo } from '@metricas-dspd/contratos'
+import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Histograma, SerieLinhas } from '@/components/charts'
 import { AmostraInsuficiente, CartaoMetrica, NumeroGrande, SeletorLocal } from '@/components/ui'
 import { useMetrica } from '@/data'
@@ -8,13 +8,15 @@ import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 import { LeiaJunto } from '@/features/complementares/LeiaJunto'
 
-const VALORES = TIPOS_CARD.map(slug)
-
 /** O10: envelhecimento do backlog (dias corridos). O contador ">180 dias" é contagem e fica com n<20; histogramas e evolução somem. */
 export function CartaoO10({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O10', filtros)
   const d = q.dados
-  const [aba, setAba] = useParametroLocal('o10', VALORES, slug(TIPOS_CARD[0]))
+  const [aba, setAba] = useParametroLocal(
+    'o10',
+    (d?.evolucao ?? []).map((e) => slug(e.tipo)),
+    slug(d?.evolucao[0]?.tipo ?? ''),
+  )
   const evo = d?.evolucao.find((e) => slug(e.tipo) === aba)
   const leitura = d
     ? `${fmtInteiro(d.acimaDe180.time)} ${plural(d.acimaDe180.time, 'item está parado', 'itens estão parados')} há mais de 180 dias na visão do time e ${fmtInteiro(d.acimaDe180.cliente)} na visão do cliente.`

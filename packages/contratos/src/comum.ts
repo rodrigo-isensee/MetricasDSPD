@@ -50,9 +50,14 @@ export const TIPOS_CARD = [
   'Defeito em produção',
   'Dívida técnica',
   'Habilitador',
-  'Trabalho de produto',
 ] as const
-export type TipoCard = (typeof TIPOS_CARD)[number]
+/** Rótulos fixos (categorias que juntam tipos do BusinessMap, mais Incidente e Iniciativa do mock). */
+export type TipoFixo = (typeof TIPOS_CARD)[number]
+/**
+ * Rótulo do tipo do card (`dim_card.tipo`): um dos fixos de `TIPOS_CARD` ou o nome real do tipo do BusinessMap (Item de trabalho, História...).
+ * Pedido 113 (E13.20, decisões do dono de 2026-11-24): "Trabalho de produto" deixou de existir; esses tipos aparecem com o nome real.
+ */
+export type TipoCard = string
 
 /** Tipos oferecidos no filtro do fluxo (Iniciativa é tipo de projeto, só no FL3; spec UX 2.1). */
 export const TIPOS_FILTRO = [
@@ -63,8 +68,7 @@ export const TIPOS_FILTRO = [
   'Defeito em produção',
   'Dívida técnica',
   'Habilitador',
-  'Trabalho de produto',
-] as const satisfies readonly TipoCard[]
+] as const satisfies readonly TipoFixo[]
 
 /** Categorias do tipo de card (H-17, `ref_tipo_card.categoria`, migração 0018). */
 export const CATEGORIAS_TIPO_CARD = [
@@ -78,15 +82,22 @@ export const CATEGORIAS_TIPO_CARD = [
 ] as const
 export type CategoriaTipoCard = (typeof CATEGORIAS_TIPO_CARD)[number]
 
-/** Tabela fechada única categoria -> rótulo de `dim_card.tipo` (ADR 0024). `produto` = trabalho de produto sem categoria especial. */
-export const TIPO_DA_CATEGORIA: Record<CategoriaTipoCard, TipoCard> = {
+/**
+ * Tabela fechada única categoria -> rótulo de `dim_card.tipo` (ADR 0024, ADR 0043). A categoria `produto` (tipo sem categoria especial) não tem rótulo
+ * fixo: o rótulo é o nome real do tipo no BusinessMap (`rotuloDoTipo`).
+ */
+export const TIPO_DA_CATEGORIA: Record<Exclude<CategoriaTipoCard, 'produto'>, TipoFixo> = {
   bug_interno: 'Bug interno',
   defeito_producao: 'Defeito em produção',
   requisicao: 'Requisição',
   divida_tecnica: 'Dívida técnica',
   melhoria: 'Melhoria',
   habilitador: 'Habilitador',
-  produto: 'Trabalho de produto',
+}
+
+/** Rótulo de `dim_card.tipo`: o fixo da categoria especial; na categoria `produto`, o nome real do tipo do BusinessMap (nunca "Trabalho de produto"). */
+export function rotuloDoTipo(categoria: CategoriaTipoCard, nome: string): TipoCard {
+  return categoria === 'produto' ? nome : TIPO_DA_CATEGORIA[categoria]
 }
 
 /** Pedido 105 (E7.3, decisão do dono de 2026-11-15 12:36): só estas quatro; Intangível deixou de ser classe. */
@@ -245,8 +256,8 @@ export const NATUREZAS_ENTREGA = ['Sustentação', 'Evolução', 'Projetos', 'D�
 export type NaturezaEntrega = (typeof NATUREZAS_ENTREGA)[number]
 
 /**
- * Pedido 105 (E7.496, T3 = A do dono, 2026-11-17): as quatro fatias do T3, pelo tipo do card (opção 1 da proposta). Produto = Trabalho de produto
- * (e qualquer tipo sem categoria especial); Habilitador = Enabler; Correção em produção = Defeito em produção; Saúde técnica e de processo =
+ * Pedido 105 (E7.496, T3 = A do dono, 2026-11-17): as quatro fatias do T3, pelo tipo do card (opção 1 da proposta). Produto = os tipos sem categoria especial
+ * (Item de trabalho, História... com o nome real, desde o pedido 113); Habilitador = Enabler; Correção em produção = Defeito em produção; Saúde técnica e de processo =
  * Dívida técnica + Melhoria. Bug interno fica fora (retrabalho dentro de uma entrega). Lista própria do T3: o E7 segue em `NATUREZAS_ENTREGA`.
  */
 export const FATIAS_T3 = [

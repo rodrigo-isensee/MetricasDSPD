@@ -49,6 +49,7 @@ try {
     cliente, poolColetor, poolRef, conf: lerConferencia(), quadros: cfg.BUSINESSMAP_QUADROS_IDS, hostBase,
     agora: () => new Date(), paginaTamanho: cfg.BUSINESSMAP_PAGINA_TAMANHO, S,
     ...(sal === undefined ? {} : { sal }),
+    tiposNomeReal: cfg.BM_TIPOS_NOME_REAL,
     registrarRetentativa: (e) => log.info(e, 'businessmap'),
     avisar: (codigo, m) => { log.warn({ aviso: codigo }, m); process.stderr.write(`AVISO bm:coleta: ${m}\n`); },
     // Pedido 059 (ADR 0025 item 3): no incremental com --projetar, o worklog entra como etapa, depois dos cards e sob a mesma trava; só com o sal da

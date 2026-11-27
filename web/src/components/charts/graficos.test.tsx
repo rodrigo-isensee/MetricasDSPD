@@ -11,6 +11,7 @@ import {
   corNaPosicao,
   idPadrao,
   marcaDoTipo,
+  ordenarTipos,
   preenchimento,
   rotuloEixoY,
   uidSvg,
@@ -147,18 +148,36 @@ describe('tema dos gráficos', () => {
     expect(corNaPosicao(6)).toBe(1)
     expect(marcaDoTipo('Incidente')).toEqual({ cor: 1, padrao: 'liso' })
     expect(marcaDoTipo('Melhoria')).toEqual({ cor: 3, padrao: 'pontos' })
-    expect(marcaDoTipo('Tipo desconhecido')).toEqual({ cor: 1, padrao: 'liso' })
     expect(marcaDoTipo('Dívida técnica')).toEqual({ cor: 1, padrao: 'listras' })
   })
 
-  it('nenhum tipo repete a marca (cor e padrão), inclusive Habilitador e Trabalho de produto (WCAG 1.4.1)', () => {
+  it('nenhum tipo fixo repete a marca (cor e padrão), inclusive Habilitador (WCAG 1.4.1)', () => {
     expect(ORDEM_TIPOS).toContain('Habilitador')
-    expect(ORDEM_TIPOS).toContain('Trabalho de produto')
+    expect(ORDEM_TIPOS).not.toContain('Trabalho de produto')
     const marcas = ORDEM_TIPOS.map((t) => {
       const m = marcaDoTipo(t)
       return `${m.cor}|${m.padrao}`
     })
     expect(new Set(marcas).size).toBe(ORDEM_TIPOS.length)
+  })
+
+  it('nomes reais do servidor: marcas distintas entre si e dos fixos, e fixos primeiro na ordem', () => {
+    const reais = ['Item de trabalho', 'História', 'Épico']
+    const todos = [...reais, 'Melhoria', 'Incidente']
+    expect(ordenarTipos(todos)).toEqual([
+      'Incidente',
+      'Melhoria',
+      'Épico',
+      'História',
+      'Item de trabalho',
+    ])
+    const marcas = ordenarTipos(todos).map((t) => {
+      const m = marcaDoTipo(t, todos)
+      return `${m.cor}|${m.padrao}`
+    })
+    expect(new Set(marcas).size).toBe(5)
+    expect(marcaDoTipo('Item de trabalho', todos)).not.toEqual(marcaDoTipo('Incidente'))
+    expect(marcaDoTipo('Item de trabalho')).toEqual(marcaDoTipo('Item de trabalho'))
   })
 
   it('preenchimento: liso, contorno ou referência ao padrão; ids sem caracteres inválidos', () => {

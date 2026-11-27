@@ -15,6 +15,7 @@ export const EIXO = {
   grade: 'var(--borda)',
 } as const
 
+/** Os tipos fixos, na ordem do cartão. Os nomes reais do BusinessMap (Item de trabalho, História...) vêm depois, em ordem alfabética. */
 export const ORDEM_TIPOS = [
   'Incidente',
   'Requisição',
@@ -24,12 +25,38 @@ export const ORDEM_TIPOS = [
   'Defeito em produção',
   'Dívida técnica',
   'Habilitador',
-  'Trabalho de produto',
 ] as const
 
-/** Cor e padrão FIXOS por tipo de demanda, iguais em todo o sistema (spec 5; cor nunca é o único canal). */
-export function marcaDoTipo(tipo: string): { cor: IndiceCor; padrao: Padrao } {
-  const i = Math.max(0, (ORDEM_TIPOS as readonly string[]).indexOf(tipo))
+const ehFixo = (t: string): boolean => (ORDEM_TIPOS as readonly string[]).includes(t)
+
+/** Tipos na ordem de exibição: os fixos na ordem fixa, depois os nomes reais por ordem alfabética. Sem repetir. */
+export function ordenarTipos(tipos: readonly string[]): string[] {
+  const unicos = [...new Set(tipos)]
+  return [
+    ...ORDEM_TIPOS.filter((t) => unicos.includes(t)),
+    ...unicos.filter((t) => !ehFixo(t)).sort((a, b) => a.localeCompare(b, 'pt-BR')),
+  ]
+}
+
+/**
+ * Cor e padrão por tipo de demanda (spec 5; cor nunca é o único canal, WCAG 1.4.1). Os tipos fixos têm marca fixa em todo o sistema.
+ * Nome real (qualquer outro): ocupa as posições seguintes aos fixos, na ordem alfabética dos nomes reais de `presentes` (os tipos do gráfico),
+ * então duas séries do mesmo gráfico nunca repetem cor e padrão (até 30 tipos). Sem `presentes`, a posição vem de um hash estável do nome.
+ */
+export function marcaDoTipo(
+  tipo: string,
+  presentes: readonly string[] = [],
+): { cor: IndiceCor; padrao: Padrao } {
+  let i = (ORDEM_TIPOS as readonly string[]).indexOf(tipo)
+  if (i === -1) {
+    const reais = ordenarTipos([...presentes, tipo]).filter((t) => !ehFixo(t))
+    const extras = 30 - ORDEM_TIPOS.length
+    i =
+      presentes.length > 0
+        ? ORDEM_TIPOS.length + (reais.indexOf(tipo) % extras)
+        : ORDEM_TIPOS.length +
+          (Array.from(tipo).reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7) % extras)
+  }
   // Cor (ciclo de 6) e padrão (ciclo de 5) combinados dão marcas únicas até 30 tipos.
   return { cor: corNaPosicao(i), padrao: PADROES[i % PADROES.length] as Padrao }
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import type { FiltrosFluxo, FiltrosSustentacao, OpcoesFiltro } from '@metricas-dspd/contratos'
-import { PERIODOS_PADRAO, TIPO_ID } from '@metricas-dspd/contratos'
+import { PERIODOS_PADRAO, idDoTipo } from '@metricas-dspd/contratos'
 import { useOpcoesFiltro } from '@/data'
 import type { FiltroAtivo } from '@/components/ui'
 import {
@@ -119,6 +119,7 @@ function chipsDe(
   const chips: ChipFiltro[] = []
   const sistemas = opcoes?.dominio === 'businessmap' ? opcoes.sistemas : undefined
   const setores = opcoes?.dominio === 'businessmap' ? opcoes.setores : undefined
+  const tiposOpc = opcoes?.dominio === 'businessmap' ? opcoes.tipos : undefined
   const f = filtros as FiltrosFluxo & FiltrosSustentacao
   if (visiveis.includes('setor'))
     for (const id of f.setor ?? [])
@@ -138,7 +139,12 @@ function chipsDe(
       })
   if (visiveis.includes('tipo'))
     for (const t of f.tipo)
-      chips.push({ chave: 'tipo', rotulo: ROTULO_FILTRO.tipo, valor: t, valorId: TIPO_ID[t] })
+      chips.push({
+        chave: 'tipo',
+        rotulo: ROTULO_FILTRO.tipo,
+        valor: tiposOpc?.find((x) => x.id === idDoTipo(t))?.nome ?? t,
+        valorId: idDoTipo(t),
+      })
   if (visiveis.includes('sistema'))
     for (const id of f.sistema)
       chips.push({
@@ -421,7 +427,7 @@ export function useFiltros(
       const f = { ...lerAgora() }
       if (chave === 'periodo') f.periodo = { tipo: config.periodoPadrao }
       else if (chave === 'tipo')
-        f.tipo = valorId ? f.tipo.filter((t) => TIPO_ID[t] !== valorId && t !== valorId) : []
+        f.tipo = valorId ? f.tipo.filter((t) => idDoTipo(t) !== valorId && t !== valorId) : []
       else if (chave === 'prioridade')
         f.prioridade = valorId
           ? f.prioridade.filter((x) => x.toLowerCase() !== valorId.toLowerCase())

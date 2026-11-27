@@ -1,11 +1,6 @@
 import { useState } from 'react'
 import type { ResultadoO2Paginado } from '@metricas-dspd/contratos/validacao'
-import {
-  MOTIVO_NAO_CLASSIFICADO,
-  TIPOS_CARD,
-  type FiltrosFluxo,
-  type TipoCard,
-} from '@metricas-dspd/contratos'
+import { MOTIVO_NAO_CLASSIFICADO, type FiltrosFluxo } from '@metricas-dspd/contratos'
 import { Dispersao, type FormaPonto } from '@/components/charts'
 import {
   AmostraInsuficiente,
@@ -30,7 +25,6 @@ import {
 import { NOTAS_OPERACIONAL } from '../notas'
 import { propsCartao, slug } from '@/features/painel/propsCartao'
 
-const VALORES = TIPOS_CARD.map(slug)
 const SITUACAO = {
   'acima-p95': 'Acima do P95 do tipo',
   'entre-p85-p95': 'Entre P85 e P95',
@@ -43,11 +37,15 @@ type Ordem = 'idade' | 'parado'
 export function CartaoO2({ filtros }: { filtros: FiltrosFluxo }) {
   const q = useMetrica('O2', filtros)
   const d = q.dados
-  const sugerido = slug(d?.tipoSugerido ?? d?.tipos[0]?.tipo ?? TIPOS_CARD[0])
-  const [aba, setAba] = useParametroLocal('o2', VALORES, sugerido)
+  const sugerido = slug(d?.tipoSugerido ?? d?.tipos[0]?.tipo ?? '')
+  const [aba, setAba] = useParametroLocal(
+    'o2',
+    (d?.tipos ?? []).map((t) => slug(t.tipo)),
+    sugerido,
+  )
   const [ordem, setOrdem] = useState<Ordem>('idade')
-  // `aba` só assume valores de VALORES (useParametroLocal), então sempre há um tipo.
-  const tipoSel = TIPOS_CARD.find((t) => slug(t) === aba) as TipoCard
+  // `aba` é o tipo (da resposta) escolhido; sem resposta ou com tipo ausente, não há tipo selecionado.
+  const tipoSel = d?.tipos.find((t) => slug(t.tipo) === aba)?.tipo ?? ''
   const ref = d?.tipos.find((t) => t.tipo === tipoSel)?.referencia
   const itens = d?.itens ?? []
   // A API (e o mock) paginam `itens`; `itensMeta.total` é o conjunto completo em andamento.

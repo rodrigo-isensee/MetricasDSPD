@@ -1,9 +1,4 @@
-import {
-  FAIXAS_PASSAGENS,
-  TIPOS_CARD,
-  type FiltrosFluxo,
-  type ResultadoO26,
-} from '@metricas-dspd/contratos'
+import { FAIXAS_PASSAGENS, type FiltrosFluxo, type ResultadoO26 } from '@metricas-dspd/contratos'
 import { estatistica, percentisDe, taxa } from '../core/estatistica'
 import { amostraBM } from './amostra'
 import {
@@ -15,6 +10,7 @@ import {
   periodoDe,
   r2,
   selecionar,
+  tiposDoContexto,
 } from './comum'
 import type { ExtensaoTambemBM } from './extensao'
 import type { ContextoBM } from './indice'
@@ -55,7 +51,7 @@ export function calcularO26(
       const i = faixaDe(passagens[e.m.card.card_id])
       return i === null ? [] : [{ e, i }]
     })
-  const porTipo = TIPOS_CARD.flatMap((tipo) => {
+  const porTipo = tiposDoContexto(ctx).flatMap((tipo) => {
     const todas = doPeriodo.filter((e) => e.m.card.tipo === tipo)
     if (todas.length === 0) return []
     const dado = comFaixa(todas)

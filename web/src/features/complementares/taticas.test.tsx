@@ -304,14 +304,14 @@ describe('T11: abas de tipo vêm das opções (097 K-295, E4.35)', () => {
     )
   })
 
-  it('id que o contrato não conhece não vira aba', async () => {
+  it('tipo com nome real (id fora dos fixos) vira aba com o nome das opções', async () => {
     const fonte = new FonteTipos(dto, [
       { id: 'desconhecido', nome: 'Desconhecido' },
       { id: 'melhoria', nome: 'Melhoria' },
     ])
     const el = await abrir('T11', <CartaoT11 filtros={FILTROS_FLUXO} />, fonte)
     await within(el).findByRole('tab', { name: 'Melhoria' })
-    expect(within(el).queryByRole('tab', { name: 'Desconhecido' })).toBeNull()
+    expect(within(el).getByRole('tab', { name: 'Desconhecido' })).toBeInTheDocument()
   })
 
   it('sem tipos no dado, a aba única vem com a explicação', async () => {

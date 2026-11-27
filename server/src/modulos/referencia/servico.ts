@@ -1,7 +1,8 @@
 import {
-  PRIORIDADES, TIPOS_FILTRO, TIPO_ID, type Dominio,
+  PRIORIDADES, TIPOS_CARD, TIPOS_FILTRO, TIPO_ID, type Dominio,
 } from '@metricas-dspd/contratos';
 import { isoLocal, slug } from '@metricas-dspd/metricas/core';
+import { ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO } from '../../plataforma/produto-agregado.js';
 import type { Esquemas } from '../../plataforma/db/esquemas.js';
 import type { Consultavel } from '../../plataforma/db/pool.js';
 import { marcaDagua, ultimaColetaOk } from '../operacao/index.js';
@@ -27,8 +28,13 @@ export async function opcoesFiltro(db: Consultavel, dominio: Dominio, agora: Dat
       // F6 do 052: na base real o filtro de equipe lista os times ativos da tabela de times (só filtro; nada compara times).
       // E2.269: o id segue o nome gravado no card (slug); o nome mostrado é o legível; `setorId` (= id da opção de setor) deixa o front filtrar equipes do setor.
       equipes: opcoes.times === true ? equipesDeTimes(await lerTimesOpcoes(db, S), setores) : (await lerEquipesBM(db, S)).map((nome) => ({ id: slug(nome), nome })),
-      // L6 do 097 (E4): só as categorias que têm story na base, na ordem de TIPOS_FILTRO ("Incidente" some: nenhuma story cai nele).
-      tipos: TIPOS_FILTRO.filter((t) => t !== 'Incidente' && tiposPresentes.has(t)).map((t) => ({ id: TIPO_ID[t], nome: t })),
+      // L6 do 097 (E4): só os tipos que têm story na base, na ordem de TIPOS_FILTRO ("Incidente" some: nenhuma story cai nele), depois os nomes reais do
+      // BusinessMap em ordem alfabética (pedido 113, E13.20: ex-"Trabalho de produto"), com o slug do nome como id.
+      tipos: [
+        ...TIPOS_FILTRO.filter((t) => t !== 'Incidente' && tiposPresentes.has(t)).map((t) => ({ id: TIPO_ID[t], nome: t })),
+        ...[...tiposPresentes].filter((t) => !(TIPOS_CARD as readonly string[]).includes(t)).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+          .map((t) => ({ id: t === ROTULO_PRODUTO_AGREGADO ? ID_PRODUTO_AGREGADO : slug(t), nome: t })).filter((o, i, l) => o.id !== '' && l.findIndex((x) => x.id === o.id) === i),
+      ],
       sistemas: (await lerSistemasBM(db, S)).map((s) => ({ id: slug(s.id), nome: s.nome })),
       // L10a do 097 (E7): setores do dicionário versionado (nome sem sobrenome), id = slug do nome; 6 quadros no dicionário, o 35 fora até a P-097-10; a lista só existe após o bm:ref-sync.
       setores: setoresPorSlug(setores),

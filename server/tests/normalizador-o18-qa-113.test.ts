@@ -43,8 +43,8 @@ const REF: Referencia = {
     { ...V, time_id: 1, nome: TIME_A }, { ...V, time_id: 2, nome: TIME_B }, { ...V, time_id: 3, nome: TIME_C },
   ], (t) => String(t.time_id)),
   tipos: agrupar([
-    { ...V, tipo_id: '10', eh_item: true, categoria: 'bug_interno' }, { ...V, tipo_id: '11', eh_item: true, categoria: 'produto' },
-    { ...V, tipo_id: '12', eh_item: false, categoria: null }, { ...V, tipo_id: '13', eh_item: true, categoria: null },
+    { ...V, tipo_id: '10', nome: 'Bug', eh_item: true, categoria: 'bug_interno' }, { ...V, tipo_id: '11', nome: 'História', eh_item: true, categoria: 'produto' },
+    { ...V, tipo_id: '12', nome: 'Sprint', eh_item: false, categoria: null }, { ...V, tipo_id: '13', nome: 'Sem categoria', eh_item: true, categoria: null },
   ], (t) => t.tipo_id),
   camposLista: new Map(),
 };

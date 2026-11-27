@@ -90,7 +90,8 @@ describe('pedido 113 (K-592 L5, T2.6): versão de critério da amostra pequena',
     const d = criarDublePg(() => METRICAS_AMOSTRA_PEQUENA.businessmap.map((m) => ({ versao_id: '5', vigente_desde: '2026-11-23', descricao: CRITERIO_AMOSTRA_PEQUENA.descricao, metrica_id: m })));
     const versoes = await lerVersoes(d.pool, 'businessmap', S);
     expect(d.chamadas[0]!.valores).toEqual(['businessmap']);
-    const cruza = { inicio: '2026-11-02', fim: '2026-11-29' };
+    // termina em 23/11: a versão dos tipos com nome real (24/11, pedido 113) fica fora e não entra na conta desta marca
+    const cruza = { inicio: '2026-11-02', fim: '2026-11-23' };
     expect(criteriosDe('O3', cruza, cruza, versoes).serie).toEqual([{ id: '5', data: '2026-11-23', descricao: CRITERIO_AMOSTRA_PEQUENA.descricao }]);
     expect(criteriosDe('O3', { inicio: '2026-10-05', fim: '2026-11-01' }, cruza, versoes).serie).toEqual([]);
     expect(criteriosDe('S3', cruza, cruza, versoes).serie).toEqual([]);

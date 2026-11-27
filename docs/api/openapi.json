@@ -1991,17 +1991,8 @@
                               },
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "link": {
                                 "type": [
@@ -2360,17 +2351,8 @@
                               },
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "link": {
                                 "type": [
@@ -3559,17 +3541,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "abertos": {
                                 "type": "number"
@@ -3743,17 +3716,8 @@
                           "anyOf": [
                             {
                               "type": "string",
-                              "enum": [
-                                "Incidente",
-                                "Requisição",
-                                "Melhoria",
-                                "Iniciativa",
-                                "Bug interno",
-                                "Defeito em produção",
-                                "Dívida técnica",
-                                "Habilitador",
-                                "Trabalho de produto"
-                              ]
+                              "minLength": 1,
+                              "maxLength": 80
                             },
                             {
                               "type": "null"
@@ -3773,17 +3737,8 @@
                               },
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "etapa": {
                                 "type": "string"
@@ -4412,17 +4367,8 @@
                               },
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "etapa": {
                                 "type": "string"
@@ -4912,17 +4858,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "n": {
                                 "type": "number"
@@ -5837,17 +5774,8 @@
                                   "properties": {
                                     "tipo": {
                                       "type": "string",
-                                      "enum": [
-                                        "Incidente",
-                                        "Requisição",
-                                        "Melhoria",
-                                        "Iniciativa",
-                                        "Bug interno",
-                                        "Defeito em produção",
-                                        "Dívida técnica",
-                                        "Habilitador",
-                                        "Trabalho de produto"
-                                      ]
+                                      "minLength": 1,
+                                      "maxLength": 80
                                     },
                                     "itens": {
                                       "type": "number"
@@ -6473,17 +6401,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "entrou": {
                                 "type": "number"
@@ -6991,17 +6910,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "n": {
                                 "type": "number"
@@ -8785,17 +8695,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "serie": {
                                 "type": "array",
@@ -11851,17 +11752,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "n": {
                                 "type": "number"
@@ -13132,17 +13024,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "n": {
                                 "type": "number"
@@ -13817,17 +13700,8 @@
                                   "properties": {
                                     "tipo": {
                                       "type": "string",
-                                      "enum": [
-                                        "Incidente",
-                                        "Requisição",
-                                        "Melhoria",
-                                        "Iniciativa",
-                                        "Bug interno",
-                                        "Defeito em produção",
-                                        "Dívida técnica",
-                                        "Habilitador",
-                                        "Trabalho de produto"
-                                      ]
+                                      "minLength": 1,
+                                      "maxLength": 80
                                     },
                                     "definicao": {
                                       "type": "number"
@@ -14802,17 +14676,8 @@
                                       "properties": {
                                         "tipo": {
                                           "type": "string",
-                                          "enum": [
-                                            "Incidente",
-                                            "Requisição",
-                                            "Melhoria",
-                                            "Iniciativa",
-                                            "Bug interno",
-                                            "Defeito em produção",
-                                            "Dívida técnica",
-                                            "Habilitador",
-                                            "Trabalho de produto"
-                                          ]
+                                          "minLength": 1,
+                                          "maxLength": 80
                                         },
                                         "entregues": {
                                           "type": "number"
@@ -14869,17 +14734,8 @@
                                           "properties": {
                                             "tipo": {
                                               "type": "string",
-                                              "enum": [
-                                                "Incidente",
-                                                "Requisição",
-                                                "Melhoria",
-                                                "Iniciativa",
-                                                "Bug interno",
-                                                "Defeito em produção",
-                                                "Dívida técnica",
-                                                "Habilitador",
-                                                "Trabalho de produto"
-                                              ]
+                                              "minLength": 1,
+                                              "maxLength": 80
                                             },
                                             "entregues": {
                                               "type": "number"
@@ -15409,17 +15265,8 @@
                               },
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "severidade": {
                                 "type": "string",
@@ -17609,17 +17456,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "com": {
                                 "oneOf": [
@@ -18360,17 +18198,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "distribuicao": {
                                 "oneOf": [
@@ -19143,17 +18972,8 @@
                                 "properties": {
                                   "tipo": {
                                     "type": "string",
-                                    "enum": [
-                                      "Incidente",
-                                      "Requisição",
-                                      "Melhoria",
-                                      "Iniciativa",
-                                      "Bug interno",
-                                      "Defeito em produção",
-                                      "Dívida técnica",
-                                      "Habilitador",
-                                      "Trabalho de produto"
-                                    ]
+                                    "minLength": 1,
+                                    "maxLength": 80
                                   },
                                   "ultrapassados": {
                                     "type": "number"
@@ -19950,17 +19770,8 @@
                                     "properties": {
                                       "tipo": {
                                         "type": "string",
-                                        "enum": [
-                                          "Incidente",
-                                          "Requisição",
-                                          "Melhoria",
-                                          "Iniciativa",
-                                          "Bug interno",
-                                          "Defeito em produção",
-                                          "Dívida técnica",
-                                          "Habilitador",
-                                          "Trabalho de produto"
-                                        ]
+                                        "minLength": 1,
+                                        "maxLength": 80
                                       },
                                       "itens": {
                                         "type": "number"
@@ -20612,17 +20423,8 @@
                             "properties": {
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "entregas": {
                                 "type": "number"
@@ -30915,17 +30717,8 @@
                                   "properties": {
                                     "tipo": {
                                       "type": "string",
-                                      "enum": [
-                                        "Incidente",
-                                        "Requisição",
-                                        "Melhoria",
-                                        "Iniciativa",
-                                        "Bug interno",
-                                        "Defeito em produção",
-                                        "Dívida técnica",
-                                        "Habilitador",
-                                        "Trabalho de produto"
-                                      ]
+                                      "minLength": 1,
+                                      "maxLength": 80
                                     },
                                     "com": {
                                       "oneOf": [
@@ -37792,17 +37585,8 @@
                               },
                               "tipo": {
                                 "type": "string",
-                                "enum": [
-                                  "Incidente",
-                                  "Requisição",
-                                  "Melhoria",
-                                  "Iniciativa",
-                                  "Bug interno",
-                                  "Defeito em produção",
-                                  "Dívida técnica",
-                                  "Habilitador",
-                                  "Trabalho de produto"
-                                ]
+                                "minLength": 1,
+                                "maxLength": 80
                               },
                               "criadoEm": {
                                 "type": "string"
@@ -51494,17 +51278,8 @@
                                   "properties": {
                                     "tipo": {
                                       "type": "string",
-                                      "enum": [
-                                        "Incidente",
-                                        "Requisição",
-                                        "Melhoria",
-                                        "Iniciativa",
-                                        "Bug interno",
-                                        "Defeito em produção",
-                                        "Dívida técnica",
-                                        "Habilitador",
-                                        "Trabalho de produto"
-                                      ]
+                                      "minLength": 1,
+                                      "maxLength": 80
                                     },
                                     "n": {
                                       "type": "number"

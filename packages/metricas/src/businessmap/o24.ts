@@ -1,4 +1,4 @@
-import { TIPOS_CARD, type FiltrosFluxo, type ResultadoO24 } from '@metricas-dspd/contratos'
+import { type FiltrosFluxo, type ResultadoO24 } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, horasUteisEntre } from '../core/calendario'
 import { estatistica, percentisDe, taxa } from '../core/estatistica'
 import { ordenarNeutro } from '../core/ordenar'
@@ -15,6 +15,7 @@ import {
   r2,
   selecionar,
   semPrioridadeDe,
+  tiposPresentes,
 } from './comum'
 import { fimDeVidaAberta } from './descartado'
 import type { ContextoBM, MarcosCard } from './indice'
@@ -134,7 +135,7 @@ export function calcularO24(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO24 {
     marcacoes: crit.serie,
     custo: {
       segmentoPor: 'tipo',
-      porTipo: TIPOS_CARD.filter((t) => ultrapassados.some((m) => m.card.tipo === t)).map((t) => {
+      porTipo: tiposPresentes(ultrapassados.map((m) => m.card.tipo)).map((t) => {
         const doTipo = naJanela.filter((m) => m.card.tipo === t)
         return {
           tipo: t,

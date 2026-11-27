@@ -34,7 +34,6 @@ const TIPOS = [
   'defeito-producao',
   'divida-tecnica',
   'habilitador',
-  'trabalho-produto',
 ]
 const SSSC = ['sssc-totvs', 'sssc-senior', 'sssc-fluig']
 const PRIORIDADES = ['p1', 'p2', 'p3', 'p4', 'p5']

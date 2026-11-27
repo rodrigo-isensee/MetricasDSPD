@@ -1,8 +1,15 @@
 import type { ResultadoO5, FiltrosFluxo } from '@metricas-dspd/contratos'
-import { TIPOS_CARD } from '@metricas-dspd/contratos'
 import { estatistica, medianaDe } from '../core/estatistica'
 import { amostraBM } from './amostra'
-import { baseAmostral, criterios, janelaPercentis, periodoDe, r2, selecionar } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  janelaPercentis,
+  periodoDe,
+  r2,
+  selecionar,
+  tiposDoContexto,
+} from './comum'
 import { faixasBloqueio } from './estado'
 import type { ContextoBM, MarcosCard } from './indice'
 import type { FatoTransicao } from './modelo'
@@ -51,27 +58,29 @@ export function calcularO5(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO5 {
   const ini = diaDeIso(janela.inicio)
   const fim = diaDeIso(janela.fim)
   let total = 0
-  const tipos = TIPOS_CARD.map((tipo) => {
-    const itens = cards
-      .filter((m) => m.card.tipo === tipo && m.entrega !== null && m.cicloHU !== null)
-      .filter((m) => {
-        const d = diaLocal(m.entrega as number, ctx.cal)
-        return d >= ini && d <= fim
-      })
-      .map((m) => horasDoCiclo(ctx, m))
-      .filter((h) => h.exec + h.fila + h.bloqueio > 0)
-    total += itens.length
-    const razoes = itens.map((h) => (h.exec / (h.exec + h.fila + h.bloqueio)) * 100)
-    const soma = (k: keyof Horas) => itens.reduce((s, h) => s + h[k], 0)
-    const estat = estatistica(itens.length, janela, () => ({
-      medianaPct: r2(medianaDe(amostraBM('story', razoes, janela))),
-      agregadaPct: r2((soma('exec') / (soma('exec') + soma('fila') + soma('bloqueio'))) * 100),
-      horasExecucao: r2(soma('exec')),
-      horasFila: r2(soma('fila')),
-      horasBloqueio: r2(soma('bloqueio')),
-    }))
-    return { tipo, n: itens.length, estatistica: estat }
-  }).filter((c) => c.n > 0)
+  const tipos = tiposDoContexto(ctx)
+    .map((tipo) => {
+      const itens = cards
+        .filter((m) => m.card.tipo === tipo && m.entrega !== null && m.cicloHU !== null)
+        .filter((m) => {
+          const d = diaLocal(m.entrega as number, ctx.cal)
+          return d >= ini && d <= fim
+        })
+        .map((m) => horasDoCiclo(ctx, m))
+        .filter((h) => h.exec + h.fila + h.bloqueio > 0)
+      total += itens.length
+      const razoes = itens.map((h) => (h.exec / (h.exec + h.fila + h.bloqueio)) * 100)
+      const soma = (k: keyof Horas) => itens.reduce((s, h) => s + h[k], 0)
+      const estat = estatistica(itens.length, janela, () => ({
+        medianaPct: r2(medianaDe(amostraBM('story', razoes, janela))),
+        agregadaPct: r2((soma('exec') / (soma('exec') + soma('fila') + soma('bloqueio'))) * 100),
+        horasExecucao: r2(soma('exec')),
+        horasFila: r2(soma('fila')),
+        horasBloqueio: r2(soma('bloqueio')),
+      }))
+      return { tipo, n: itens.length, estatistica: estat }
+    })
+    .filter((c) => c.n > 0)
   return {
     base: baseAmostral(total, 'itens concluídos', janela),
     criterios: criterios('O5', periodo, janela, ctx),

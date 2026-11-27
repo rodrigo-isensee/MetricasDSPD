@@ -2,8 +2,9 @@ import {
   CALENDARIO_PADRAO, dataIso, instanteDeIso, ordenarNeutro,
 } from '@metricas-dspd/metricas/core';
 import { derivarMarcos, direcaoDaTransicao, type ColunaDoPasso, type Passo } from '@metricas-dspd/metricas/businessmap';
-import { CLASSES_SERVICO, TIPO_DA_CATEGORIA, type CategoriaTipoCard, type FaseDeteccao } from '@metricas-dspd/contratos';
+import { CLASSES_SERVICO, rotuloDoTipo, type CategoriaTipoCard, type FaseDeteccao } from '@metricas-dspd/contratos';
 import { COLUNAS_LISTA, VALOR_DESCONHECIDO } from './allow-list.js';
+import { ROTULO_PRODUTO_AGREGADO } from '../../plataforma/produto-agregado.js';
 import { vigenteEm } from './referencia.js';
 
 // F4 do plano 052 (K-182): normalizador do BusinessMap. Funções puras do registro do staging (já filtrado pela allow-list) e da
@@ -36,7 +37,7 @@ const dataDoBm = (v: unknown): Date | null => {
   return ms === null ? null : new Date(ms);
 };
 
-// ADR 0024: `dim_card.tipo` guarda o rótulo do contrato (TIPO_DA_CATEGORIA), nunca o código da categoria.
+// ADR 0024 e pedido 113 (E13.20): `dim_card.tipo` guarda o rótulo do contrato (TIPO_DA_CATEGORIA) ou, na categoria `produto`, o nome real do tipo; nunca o código da categoria.
 /** Dia civil (AAAA-MM-DD) no fuso do calendário (-03:00): a resolução da vigência (ADR 0016). */
 export const diaDe = (ms: number): string => dataIso(ms, CALENDARIO_PADRAO);
 
@@ -50,7 +51,12 @@ export type LinhaColuna = Versao & {
 export type LinhaWorkflow = Versao & { quadro_id: string; workflow_id: string; nivel: string };
 export type LinhaTimeWorkflow = Versao & { workflow_id: string; time_id: number | null; situacao: string };
 export type LinhaTime = Versao & { time_id: number; nome: string };
-export type LinhaTipo = Versao & { tipo_id: string; eh_item: boolean; categoria: string | null };
+export { ID_PRODUTO_AGREGADO, ROTULO_PRODUTO_AGREGADO } from '../../plataforma/produto-agregado.js';
+/** Chave desligada (padrão): `produto` vira a categoria agregada; ligada, o nome real. As outras categorias não mudam. */
+export const rotuloDaProjecao = (categoria: CategoriaTipoCard, nome: string, nomeReal: boolean): string =>
+  categoria === 'produto' && !nomeReal ? ROTULO_PRODUTO_AGREGADO : rotuloDoTipo(categoria, nome);
+/** `nome` é o nome real do tipo no BusinessMap: rótulo de `dim_card.tipo` na categoria `produto` (pedido 113, E13.20). */
+export type LinhaTipo = Versao & { tipo_id: string; nome: string; eh_item: boolean; categoria: string | null };
 
 /** Régua de tamanho (105, E7.102): `faixas` = `<time_id>:<size>` -> faixa; `times` = os times que têm régua (um time fora dele é "sem régua"). */
 export interface ReguaTamanho { faixas: ReadonlyMap<string, string>; times: ReadonlySet<string> }
@@ -70,6 +76,8 @@ export interface Referencia {
   fasesDeteccao?: ReadonlyMap<string, FaseDeteccao>;
   /** Régua de tamanho por time (105, E7.102, `ref_dominio campo = 'tamanho_regua'`); vazia ou ausente = nenhum card tem tamanho. */
   reguaTamanho?: ReguaTamanho;
+  /** Chave BM_TIPOS_NOME_REAL (P-113-TIPOS = 2a): ausente ou falso = `produto` grava a categoria agregada. */
+  tiposNomeReal?: boolean;
 }
 
 export function agrupar<T>(linhas: readonly T[], chave: (l: T) => string): Map<string, T[]> {
@@ -415,7 +423,7 @@ export function projetarCard(e: EntradaCard, ref: Referencia): CardProjetado | n
 
   return {
     dim: {
-      card_id: e.id, tipo: tipoRef?.eh_item === true ? TIPO_DA_CATEGORIA[tipoRef.categoria as CategoriaTipoCard] : null, card_pai: pai, criado_em: new Date(criado),
+      card_id: e.id, tipo: tipoRef?.eh_item === true ? rotuloDaProjecao(tipoRef.categoria as CategoriaTipoCard, tipoRef.nome, ref.tiposNomeReal === true) : null, card_pai: pai, criado_em: new Date(criado),
       comprometido_em: data(marcos.comprometido_em), iniciado_em: data(marcos.iniciado_em), saiu_backlog_em: data(marcos.saiu_backlog_em), concluido_em: data(marcos.concluido_em),
       arquivado_em: data(descartadoEm ?? arquivadoNativo), motivo_descarte: motivo, titulo: titulo === null ? null : titulo.slice(0, 500),
       granularidade: dentro ? granularidade : null, equipe: dentro ? equipe : null, quadro_id: quadro, coluna_atual_id: texto(e.card.column_id),

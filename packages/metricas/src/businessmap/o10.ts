@@ -1,11 +1,18 @@
 import type { ResultadoO10 } from '@metricas-dspd/contratos'
-import { TIPOS_CARD, type TipoCard } from '@metricas-dspd/contratos'
 import type { FiltrosFluxo } from '@metricas-dspd/contratos'
 import { diaDeIso, diaLocal, fimDoExpediente, isoDeDia } from '../core/calendario'
 import { percentisDe, estatistica, publicavel, amostraPequena } from '../core/estatistica'
 import { FAIXAS, histogramaEmpilhado } from '../core/histograma'
 import { mesesEntre } from '../core/series'
-import { baseAmostral, criterios, periodoDe, r2, selecionar } from './comum'
+import {
+  baseAmostral,
+  criterios,
+  periodoDe,
+  r2,
+  selecionar,
+  tiposDoContexto,
+  tiposPresentes,
+} from './comum'
 import { amostraBM } from './amostra'
 import { arquivadoAte } from './descartado'
 import { estadoEm } from './estado'
@@ -41,7 +48,7 @@ export function calcularO10(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO10 {
   const { periodo, ref, cards, time } = backlogDoTimeO10(ctx, f)
   const internas = new Set(ctx.idx.base.config.areas_internas)
   const cliente = time.filter((x) => !internas.has(x.m.card.area_solicitante))
-  const classes = TIPOS_CARD as readonly string[]
+  const classes = tiposDoContexto(ctx)
 
   const histo = (xs: typeof time) =>
     estatistica(xs.length, periodo, () => ({
@@ -53,9 +60,7 @@ export function calcularO10(ctx: ContextoBM, f: FiltrosFluxo): ResultadoO10 {
     }))
 
   const meses = mesesEntre(diaDeIso(periodo.inicio), ref, ctx.hojeDia)
-  const evolucao = TIPOS_CARD.filter((tipo: TipoCard) =>
-    cards.some((m) => m.card.tipo === tipo),
-  ).map((tipo) => {
+  const evolucao = tiposPresentes(cards.map((m) => m.card.tipo)).map((tipo) => {
     const dele = cards.filter((m) => m.card.tipo === tipo)
     return {
       tipo,
