@@ -379,7 +379,7 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
     oQueE:
       'De todas as entregas do período, quantas foram para cada sistema, e de que tipo de trabalho.',
     comoSeCalcula:
-      'Conta as demandas entregues no período por sistema (sem subtarefa) e divide pelo total de entregas. A barra de cada sistema é dividida nas quatro naturezas do T3 (Sustentação, Evolução, Projetos, Dívida técnica). Percentual só com 20 entregas ou mais no sistema; abaixo, "k de n". Os sistemas com menos entregas ficam no fim.',
+      'Conta as demandas entregues no período por sistema (sem subtarefa) e divide pelo total de entregas. A barra de cada sistema é dividida nas naturezas que a resposta traz: Produto, Habilitador, Correção em produção e Saúde técnica e de processo (as do T3) ou, enquanto o servidor não muda, Sustentação, Evolução, Projetos e Dívida técnica. Percentual só com 20 entregas ou mais no sistema; abaixo, "k de n". Os sistemas com menos entregas ficam no fim.',
     comoLer:
       'Mostra onde as entregas se concentram, em ordem de volume. É participação nas entregas, não horas nem valor em dinheiro. Leia junto com a alocação da capacidade (T3) e a capacidade por objetivo (E2).',
     meta: 'Sem meta numérica.',
