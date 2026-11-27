@@ -37,6 +37,8 @@ function Opcoes({
   const [ate, setAte] = useState(periodo.tipo === 'custom' ? periodo.ate : '')
   const [erro, setErro] = useState<string | null>(null)
   const idErro = useId()
+  const idDe = useId()
+  const idAte = useId()
 
   const aplicar = () => {
     const msg = historico ? validarPeriodoCustom(de, ate, historico) : null
@@ -85,9 +87,10 @@ function Opcoes({
       </div>
       {personalizado && custom && (
         <div className="mt-2 flex flex-col gap-2 text-sm">
-          <label className="flex flex-col gap-1">
+          <label className="flex flex-col gap-1" htmlFor={idDe}>
             De
             <input
+              id={idDe}
               type="date"
               value={de}
               min={historico?.inicio}
@@ -98,9 +101,10 @@ function Opcoes({
               className="rounded border border-borda-controle bg-superficie px-2 py-1"
             />
           </label>
-          <label className="flex flex-col gap-1">
+          <label className="flex flex-col gap-1" htmlFor={idAte}>
             Até
             <input
+              id={idAte}
               type="date"
               value={ate}
               min={historico?.inicio}
