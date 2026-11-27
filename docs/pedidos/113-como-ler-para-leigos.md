@@ -741,6 +741,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.456 (tech-lead): review do K-642.
 - E18.457 (qa-engineer): QA do K-642.
 - E18.458 (qa-engineer): K-642, leva o parecer de QA ao repositório do front e desfaz o engano no repositório principal.
+- E18.459 (node-backend): K-668 B1 junta a develop nova e cobre o ramo de coleta.ts que caiu abaixo de 100% no lote do back.
+- E18.460 (tech-lead): revalida o review do K-668 B1 com a develop nova e o teste de cobertura.
+- E18.461 (qa-engineer): revalida o QA do K-668 B1 com a develop nova e o teste de cobertura.
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -2608,3 +2611,10 @@ DECISÃO DO DONO (2026-11-26 22:05): K-603 R1, dono 26/11 22:05 via assistente: 
 - 2026-11-27 04:36: E18.457: QA do K-642 APROVADO, mas gravado por engano no repositório principal (6cf22d845); E18.458 leva ao front e reverte. Lição para os briefs curtos: sempre dizer desta worktree no destino do parecer.
 - 2026-11-27 04:37: E18.458: parecer de QA do K-642 movido ao front (a675f296 no gitlab-front) e revertido no repositório principal (0911ad544). Aguarda o review E18.456.
 - 2026-11-27 04:37: E18.456: review do K-642 APROVADO (7eef922b no gitlab-front); A1 recomendado (contagem uma vez também nos casos de 48 equipes e de uma equipe) vira cartão. À fila do front (k642-lote-jarvis.txt).
+- 2026-11-27 06:12: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-188.md 3818b9cd43579aa40198bbb75ced79b95ff471aeadca1c69cbc5e42a9867a263
+- 2026-11-27 06:12: E18.459 disparado: K-668 B1 junta a develop e cobre o ramo de coleta.ts (99,24% no lote).
+- 2026-11-27 06:15: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-214.md c2fefaf4001953233ecbf4cc7322e7f78bd7ef2e3501b004d20487b411a6b8f4
+- 2026-11-27 06:15: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-154.md 17aad3a4836620cc327ac5dc5093df338447db92d299db8725822f65e349419f
+- 2026-11-27 06:15: E18.459: K-668 B1 com a develop nova e coleta.ts a 100% (43c336119; teste do ramo info do aviso da hierarquia). Revalidações E18.460 e E18.461.
+- 2026-11-27 06:17: E18.461: QA do K-668 B1 revalidado APROVADO (1ed587fea local; mutante info para warn morre). Aguarda o review E18.460.
+- 2026-11-27 06:19: E18.460: review do K-668 B1 revalidado APROVADO (140d412a7 no origin). K-668 B1 de volta à fila do back (k668b1-volta-jarvis.txt).

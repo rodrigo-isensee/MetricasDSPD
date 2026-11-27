@@ -289,6 +289,26 @@
 - E6.214 (tech-lead): revalida o review do K-700 e do K-745 com o pre-push.test.sh corrigido e arruma os remotos da branch.
 - E6.215 (qa-engineer): revalida o QA do K-700 e do K-745 com o pre-push.test.sh corrigido.
 - E6.216 (agile-coach): consolidar as melhorias vistas e os erros da noite de 27/11, separando o que vai à fábrica e o que fica no projeto.
+- E6.217 (node-backend): branch da versão 0.9.1 dos pacotes, sobre a da 0.9.0, para os itens com contrato que ficaram fora da publicação da 0.9.0.
+- E6.218 (react-frontend): K-756 junta as branches do lote do front com que conflitou em tatico/notas.ts.
+- E6.219 (tech-lead): revalida o review do K-756 depois da junção com as branches do lote.
+- E6.220 (qa-engineer): revalida o QA do K-756 depois da junção com as branches do lote.
+- E6.221 (react-frontend): K-756, teste que fixa o texto antigo das notas do T2 e teste das duas frases do Como é calculado.
+- E6.222 (qa-engineer): confere os testes das notas do T2 do K-756.
+- E6.223 (react-frontend): K-766 junta as branches do lote do front com que conflitou em CartaoT7.tsx.
+- E6.224 (tech-lead): revalida o review do K-766 depois da junção com as tabelas e os textos do Tático.
+- E6.225 (qa-engineer): revalida o QA do K-766 depois da junção.
+- E6.226 (node-backend): K-621, o campo avisoPisoPessoas do O1 troca de nome para não cair na guarda de campo de pessoa, e o openapi é regenerado.
+- E6.227 (tech-lead): revalida o review do K-621 com o campo renomeado.
+- E6.228 (qa-engineer): revalida o QA do K-621 com o campo renomeado.
+- E6.229 (security-engineer): revalida o parecer de segurança do K-621 com o campo renomeado no openapi.
+- E6.230 (react-frontend): K-748, o selo de amostra pequena diz a unidade da base, pela especificação de UX.
+- E6.231 (tech-lead): review do K-748.
+- E6.232 (qa-engineer): QA do K-748.
+- E6.233 (ux-designer): revisão de UX do K-748.
+- E6.234 (react-frontend): volta única do K-748 com os achados do review, do QA e da UX.
+- E6.235 (tech-lead): revalida o review do K-748 depois da volta única.
+- E6.236 (qa-engineer): revalida o QA do K-748 depois da volta única.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -859,3 +879,45 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 04:27: E6.214: review do K-700 e K-745 revalidado APROVADO (9068eab16 no origin); branch errada apagada do gitlab-front; A4 recomendado (pre-push conta arquivo não rastreado como sujeira) vira cartão. K-700 liberado ao assistente (k700-pronto-jarvis.txt).
 - 2026-11-27 04:46: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-8.md cd600b6b5730cfa9fc446381a84b3e03061f0b7527901e455b7b5f6d7de942ca
 - 2026-11-27 04:48: E6.216: melhorias e erros da noite consolidados em docs/agile/melhorias-noite-27-11.md (11 itens; fábrica: a, b, c, f, g, h, j e partes de e, i, k; projeto: d e partes); proposta a abrir primeiro: lint e prettier no brief do autor (já aplicada nos briefs desde as 05:30). Entra na retrospectiva.
+- 2026-11-27 04:52: brief selado docs/briefs/118-varredura-de-sentido-node-backend-57.md 3533e14bfe0097c0497aaac0f45bd85d733538000fa4c422892f14a275b741ae
+- 2026-11-27 04:54: E6.217: branch chore/118-pacotes-0.9.1 pronta (f6499868a no origin, sobre a 0.9.0; só versões e changelog). Os itens do grupo juntam a develop nova e esta branch numa passada só, depois do lote do back (versao-091-jarvis.txt).
+- 2026-11-27 04:59: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-53.md 507a96fe54f04367c60ed2d94b92289cc2f904fbc5adcd21ad27c75fd7ada1aa
+- 2026-11-27 05:02: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-72.md f203cc2b0926bfdacd54e2fd1444e4db2b5436d3f5170e4916437f8b8263c3fc
+- 2026-11-27 05:02: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-75.md 10e8804ee45492a8d5c6d75ed94346907b9f946a39476c28ecd16f93821316c1
+- 2026-11-27 05:02: E6.218: K-756 juntou textos do Tático e mapa de calor do T2 (65f273aa no gitlab-front; conflito do notas.ts com os dois textos). Revalidações E6.219 e E6.220 do delta.
+- 2026-11-27 05:04: E6.219: review do K-756 revalidado na junção APROVADO (57297ba3 no gitlab-front). Aguarda o QA E6.220.
+- 2026-11-27 05:06: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-54.md b7b037239c9e7dab90ff1bf2953ac97bfb751d3e7829ca9dfa0b3799f2dc9b2a
+- 2026-11-27 05:06: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-76.md 020dcc3a2e9ca396aa1508298600f80717aac017c62b980bd1e29ced9313045e
+- 2026-11-27 05:06: E6.220: QA do K-756 na junção REPROVADO (b961728f local): A1 notas-sem-simulado.test.ts vermelho desde a volta do K-756 (texto antigo do T2.cuidados); A2 nenhum teste do comoSeCalcula do T2. E6.221 corrige os testes; E6.222 confere. Erro de processo: revalidações anteriores rodaram só os testes do delta.
+- 2026-11-27 05:09: E6.221: testes das notas do T2 em dia (5766e110 no gitlab-front; 8 arquivos de notas e 4 de tatico, 156 verdes). QA E6.222.
+- 2026-11-27 05:11: E6.222: QA do K-756 APROVADO (eb89c750 no gitlab-front; MK, M660, MP85 mortos). K-756 de volta à fila do front (k756-volta-jarvis.txt).
+- 2026-11-27 05:15: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-55.md c22029e691b6d104f623f24047206d3d39ec8dc5791e198aeecbe24ea259808c
+- 2026-11-27 05:19: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-73.md 42d467682fc990a493ea6cd673bb00c99c9c2c5a8538b92b79f80d09f6d9f127
+- 2026-11-27 05:19: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-77.md 445257e0ffa255a815832dcc881d81beb3b6188bcedb665fa1798502e1507430
+- 2026-11-27 05:19: E6.223: K-766 juntou a L4b (com os textos do Tático) e resolveu o CartaoT7.tsx (c22d9b54 no gitlab-front); passa a depender da L4b no mesmo lote. Revalidações E6.224 e E6.225.
+- 2026-11-27 05:20: brief selado docs/briefs/118-varredura-de-sentido-node-backend-58.md 42eeb03ef48b72de31459865001f6f80d8eb99d9b3dfd07c727ed6df70c04e09
+- 2026-11-27 05:20: Lote do back de 16 VERMELHO: campo avisoPisoPessoas do K-621 cai na guarda de campo de pessoa do OpenAPI (regra inviolável, guarda por nome) e openapi gerado diverge (junção K-621 com K-705 L2). K-621 tirado; E6.226 troca o nome e regenera. Back relançado com 15; front com 20 desde 05:20.
+- 2026-11-27 05:21: E6.224: review do K-766 revalidado na junção APROVADO (af0820d6 no gitlab-front). Aguarda o QA E6.225.
+- 2026-11-27 05:25: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-74.md d0c6cc9cdb11839f8a768e04dc442fc173742cbc206c1e76603d85110971c707
+- 2026-11-27 05:25: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-78.md 481948acc2a5fe60a9f55c01912e442357e5afb334b86024ece11d54e3b2be26
+- 2026-11-27 05:25: E6.226: K-621 com avisoPisoTime (2aec3b5c1 no origin; openapi e fotografia regenerados; guarda intacta). K-621 vai ao grupo da 0.9.1. Revalidações E6.227 e E6.228. O front do aviso (K-751) lê avisoPisoTime.
+- 2026-11-27 05:28: E6.228: QA do K-621 revalidado APROVADO (d453b35fa local; mutante com o nome antigo derruba a guarda). Aguarda o review E6.227.
+- 2026-11-27 05:30: brief selado docs/briefs/118-varredura-de-sentido-security-engineer-15.md c493a76de3702477d472d435c74a2741db46ab87c36fe51dae293c871928e203
+- 2026-11-27 05:30: E6.227: review do K-621 revalidado APROVADO (9af1d6b29 no origin). Segurança revalida o delta do openapi (E6.229).
+- 2026-11-27 05:32: E6.229: segurança do K-621 revalidada APROVADA (parecer gravado sem commit: o papel não escreve no .git; o assistente commita no push). K-621 no grupo da 0.9.1 (k621-091-jarvis.txt). Recomendação da segurança: a guarda de campo de pessoa só olha o nome; avaliar lista revisada ou tipo (vira cartão).
+- 2026-11-27 05:38: E6.225: QA do K-766 revalidado na junção APROVADO (cacc9fab local). K-766 de volta à fila do front, depois da TABELAS-L4B (k766-volta-jarvis.txt).
+- 2026-11-27 05:42: Lote do front de 20: pronto caiu no teste K-676 T5 do PF-1 contra o texto novo da TEXTOS-TAT. Proposto relançar sem o PF-1; a TABELAS-L4B já leva o PF-1 com o teste corrigido e entra no lote seguinte (front-pf1-tira-jarvis.txt).
+- 2026-11-27 05:47: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-56.md 5ea98e4d37c4fde236d895ca3ce8d82a5e1b53cc7619fab52a4d8d8a387f5f7b
+- 2026-11-27 05:50: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-75.md 5cc709152afb68328aee436e6d34c4888e4d45eeb9398ae7f146da1ef50caeb2
+- 2026-11-27 05:50: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-79.md 9d5d3855649c49d04a29b8baf1eb283d76d971bf7d1b387a0738504035979e13
+- 2026-11-27 05:50: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-15.md 357f2e1ef07ac200e11958dc9c303ffe0ba56a19910e6c7f1069447cfd707cea
+- 2026-11-27 05:51: E6.230 entregue (K-748, 6d14a302 no gitlab-front): selo com a unidade da base; AmostraInsuficiente com unidade opcional. Review E6.231, QA E6.232 e UX E6.233. Achado do autor: CelulaInsuficiente e outros textos de amostra em features/ ainda com itens fixo (vira cartão).
+- 2026-11-27 05:51: E6.233: UX do K-748 APROVADA (docs/ux/118-k748.md na worktree, sem commit); A1 com tão poucos itens no bloco de amostra, A2 CelulaInsuficiente: entram na volta se houver; senão cartão.
+- 2026-11-27 05:56: E6.231: review do K-748 REPROVADO (ae99a478): A1 tsc -b do web falha no teste novo (noUncheckedIndexedAccess; o autor rodou tsc --noEmit, que não pega os testes); A2 recomendado: nenhum cartão passa a unidade ao AmostraInsuficiente (cartão). Volta única depois do QA E6.232. Briefs passam a exigir tsc -b do autor.
+- 2026-11-27 05:56: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-57.md 8e126a1d27045d7ecfceb592c9f4d99a06073dd7d5ab00a766d61ff516101a57
+- 2026-11-27 05:57: Lote do back de 15 VERMELHO só no openapi gerado = versionado: o parâmetro projeto do T7 aceita sem-projeto (K-695) e a junção textual do openapi.json perdeu a mudança. Assistente roda a metade sem o K-695; depois dela, K-695 junta a develop nova e regenera o openapi (openapi-k695-jarvis.txt). K-748: volta única E6.234.
+- 2026-11-27 06:05: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-76.md 8e756b00760c519df6edf47a30f7ce7779fa8caa6f5fd099d72289229bcce89a
+- 2026-11-27 06:05: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-80.md 7a23f1a8fee893bce14bff0792612e0f959505decc8c39b8508722240bfba823
+- 2026-11-27 06:06: E6.234: volta única do K-748 entregue (7755745c; tsc -b rc 0; 24 arquivos de Amostra pequena verdes). Revalidações E6.235 e E6.236.
+- 2026-11-27 06:08: E6.235: review do K-748 revalidado APROVADO (59926ec9 no gitlab-front). Aguarda o QA E6.236.
+- 2026-11-27 06:12: E6.236: QA do K-748 revalidado APROVADO (5178935f local; 24 arquivos verdes; M3 morto). K-748 à fila do front (k748-lote-jarvis.txt). Lote do back: metade 1 vermelha por cobertura de coleta.ts (K-668 B1); K-668 B1 tirado; E18.459 cobre. Só o K-600 L4b entrou na develop; publicação ainda não rodou.

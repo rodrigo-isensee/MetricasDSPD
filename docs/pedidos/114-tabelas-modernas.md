@@ -55,6 +55,9 @@ ORDEM DO DONO (2026-11-26 08:05): "as tabelas deveriam ser mais modernas permiti
 - E2.30 (tech-lead): revalida o review do L4a2 e do L4b depois da volta única.
 - E2.31 (qa-engineer): revalida o QA do L4a2 e do L4b depois da volta única.
 - E2.32 (ux-designer): revalida a UX do L4a2 e do L4b depois da volta única.
+- E2.33 (react-frontend): L4b junta as branches do lote do front com que conflitou no tatico.test.tsx e acerta os dois testes.
+- E2.34 (tech-lead): revalida o review do L4a2 e do L4b depois da junção com as branches do lote.
+- E2.35 (qa-engineer): revalida o QA do L4a2 e do L4b depois da junção com as branches do lote.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 08:02): Dono 26/11 08:05 na sessão; cartão K-652 → "as tabelas deveriam ser mais modernas permitir escolher quantas linhas a pessoa quer ver, permitir reordenar ao clicar nas colunas, peca ao ux que faca melhorias para deixar o layout mais moderno usando mais recursos." · cartão: E1
@@ -134,3 +137,10 @@ DECISÃO DO TIME (2026-11-26 22:21): Decisão do time (tech-lead E2.20 e Jarvis)
 - 2026-11-27 02:39: E2.32: UX do L4a2 e L4b revalidada APROVADA (docs/ux/114-l4b.md na worktree, não commitado: UX sem Bash); recomendados A1 a A3 de texto de legenda viram cartão. Aguarda review E2.30 e QA E2.31.
 - 2026-11-27 02:44: E2.31: QA do L4a2 e L4b revalidado APROVADO (83fe7e6 local; 6 mortos conferidos, 4 equivalentes aceitos). Aguarda o review E2.30.
 - 2026-11-27 02:45: E2.30: review do L4a2 e L4b revalidado APROVADO (a57fb5a local; cada commit até 150 linhas; aprovado sem CI, que fica para o MR do lote). Três portões verdes: ao ciclo do front no lugar da TABELAS-114 (l4b-lote-jarvis.txt). Recomendados da UX (texto das legendas) viram cartão.
+- 2026-11-27 04:58: Lote do front de 19: pronto caiu em tatico.test.tsx (T7 F1 região Frentes abertas, da mais antiga; K-676 T5 lista Variação contra o semestre anterior): nomes mudados pela TABELAS-L4B contra testes de outras branches. Proposto ao assistente relançar sem a L4B; a L4B junta a develop nova e acerta os testes.
+- 2026-11-27 04:59: brief selado docs/briefs/114-tabelas-modernas-react-frontend-14.md 9191009db4576ab4bd590cb7e614b10a9a8055ce14e06bbb97111655fbf67314
+- 2026-11-27 05:02: brief selado docs/briefs/114-tabelas-modernas-tech-lead-13.md 51e4a3146939ec01ab82c123400a43e339d6f84f4bf6f66fc6e97b18cae7a336
+- 2026-11-27 05:03: brief selado docs/briefs/114-tabelas-modernas-qa-engineer-9.md 0faf0340b9f0fd984185999733e4e4a6e1365f2fedfdda97c8a6ffc1c56e72c1
+- 2026-11-27 05:03: E2.33: L4b juntou textos do Tático e PF-1 (27f802e0 local) e acertou dois testes (T7 região com legenda nova; T5 lista com o texto da k660); tatico 27 de 27. Revalidações E2.34 e E2.35.
+- 2026-11-27 05:05: E2.35: QA do L4a2 e L4b revalidado na junção APROVADO (b39c76ae local; mutante do nome da região morre). Aguarda o review E2.34.
+- 2026-11-27 05:05: E2.34: review do L4a2 e L4b revalidado na junção APROVADO (50afb54d). L4B de volta à fila do front no head b39c76ae (l4b-volta-jarvis.txt).
