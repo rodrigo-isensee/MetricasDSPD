@@ -316,6 +316,30 @@
 - E6.241 (tech-lead): revalida o review do grupo FB com a cobertura.
 - E6.242 (qa-engineer): revalida o QA do grupo FB com a cobertura.
 - E6.243 (agile-coach): cartões dos recomendados que viraram cartão nesta noite.
+- E6.244 (react-frontend): K-756, cobertura de branches de 100% em CartaoT2.tsx.
+- E6.245 (tech-lead): revalida o review do K-756 com o teste do singular.
+- E6.246 (qa-engineer): revalida o QA do K-756 com o teste do singular.
+- E6.247 (agile-coach): pacotes de cartões pequenos para a meta das 12h.
+- E6.248 (qa-engineer): pacote P12-1, K-608, K-585, K-525 e K-561.
+- E6.249 (node-backend): pacote P12-2, K-645, K-646 e K-647.
+- E6.250 (software-architect): pacote P12-3, K-678, K-581 e K-617.
+- E6.251 (ux-designer): pacote P12-4, K-582, K-510 e K-665.
+- E6.252 (react-frontend): pacote P12-5, K-675, K-677, K-716 e K-629.
+- E6.253 (tech-lead): commit e review dos documentos de UX do pacote P12-4.
+- E6.254 (tech-lead): review do K-608 (pacote P12-1) e envio da branch.
+- E6.255 (tech-lead): review do pacote P12-5 (K-675 e K-677).
+- E6.256 (qa-engineer): QA do pacote P12-5 (K-675 e K-677).
+- E6.257 (qa-engineer): volta do K-608 (A1 e A2 do review).
+- E6.258 (tech-lead): review do pacote P12-2 (K-645, K-646 e K-647).
+- E6.259 (qa-engineer): QA do pacote P12-2 (K-647).
+- E6.260 (tech-lead): commit e review dos documentos de arquitetura do pacote P12-3.
+- E6.261 (ux-designer): volta do K-582 (frase do link em frase e alcance do A11Y-13).
+- E6.262 (tech-lead): revalidação do review do K-608.
+- E6.263 (qa-engineer): QA do K-608.
+- E6.264 (tech-lead): commit e revalidação do K-582 no pacote P12-4.
+- E6.265 (react-frontend): volta do K-677 (dependência da fix/115-k660-textos-tatico e casos de teste).
+- E6.266 (tech-lead): levantamento de branches aprovadas que não chegaram à develop.
+- E6.267 (qa-engineer): pacote P12-10 no front, K-561 e K-525.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -368,6 +392,7 @@ DECISÃO DO DONO (2026-11-26 21:20): P-705-5, dono 26/11 21:20 via assistente: E
 DECISÃO DO DONO (2026-11-26 21:20): P-K728-1, dono 26/11 21:20 via assistente: O11 e T6 contam Bug interno na vazão, com versão de critério datada (T2.6), coerente com o O4 do K-728. → "1a. O11 e T6 tambem passam a contar o Bug interno, com data marcada." · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 21:21): P-BD-2, dono 26/11 21:21 via assistente: S11 (K-713), conversão em Registro de Problema só sobre P1, P2 e contorno, com versão de critério datada (T2.6). → "1a. A conversao do S11 passa a olhar so P1, P2 e contorno, a mesma base do cabecalho (84), com data marcada." · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a decisão 7a do T4 vale também para o O7. → "1a. Igual ao T4: a meta do O7 vale para os meses mostrados e o texto deixa de falar em trimestre." · atributos: confere=seguro; forge=0.47.18
+ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: meta nova, os 99 cartões na HML até 12h; os desenvolvimentos nunca param; acabou o sinal de lote (agentes rodam os testes que precisarem, paralelismo máximo); back por merge individual de cada aprovado, sem lote integrado; front segue no ciclo de lote; priorizar pacotes de cartões pequenos por branch." · cartão: E5
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -948,3 +973,42 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 07:30: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-9.md c21dd1ab4e7b00009f5e8d0d9049fe6a324f3ac483de29ae9e23cffc0a66b2e0
 - 2026-11-27 07:32: E6.243: 14 cartões novos dos recomendados da noite (K-775 a K-788); K-770 resolvido dentro do K-756.
 - 2026-11-27 07:39: 07:38: homolog publicada (pipeline 193983, homolog 6e3b87b1, deploy 9676, health 200): K-600 L4b, K-744, K-701, PN-2, PN-3, K-471 e K-668 B1. Pacotes seguem 0.8.0 no registro; a 0.9.0 sai com a PACOTES-090 (metade 1, próxima).
+- 2026-11-27 07:49: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-60.md 39af34367fee000eeb13a067c6f678427e6c2d0b0958cc9f504c9362f6a0f917
+- 2026-11-27 07:49: Lote do front de 20 VERMELHO só na cobertura: CartaoT2.tsx linha 106 (K-756). Proposto relançar sem o K-756; E6.244 cobre o ramo.
+- 2026-11-27 07:52: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-79.md c3d9bb877686983e36cf41931453ea4a03f2d3344489591e2e71d56116365f96
+- 2026-11-27 07:52: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-83.md f9fdb0715676eb4a8059ca2aba748aac1235f7b2bd1a11cc346164588d444c57
+- 2026-11-27 07:52: E6.244: K-756 com CartaoT2.tsx a 100% (5979ba4f; teste do singular). Revalidações E6.245 e E6.246.
+- 2026-11-27 07:54: E6.246: QA do K-756 revalidado APROVADO (37957253 local; mutante do plural morre).
+- 2026-11-27 07:55: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-10.md 02916739dfd3a427123f2748cf4971419fa89608ac9c8233b6b153996c70a710
+- 2026-11-27 07:57: E6.245: review do K-756 revalidado APROVADO (78244996 no gitlab-front). K-756 liberado à fila do front (k756-ok-jarvis.txt).
+- 2026-11-27 07:59: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-84.md a5de80df6c4a00dece71222da56e3dce798459382d84769e2d71e92a3ef1b541
+- 2026-11-27 07:59: brief selado docs/briefs/118-varredura-de-sentido-node-backend-59.md 2cc208c4b394263158f632fd22e79f945aa713f82af8390590438ad86652d756
+- 2026-11-27 07:59: brief selado docs/briefs/118-varredura-de-sentido-software-architect-7.md 677f0846cba72c3b8cadb91048d34e5642884a00b84a51f33a51e0d03e3bd140
+- 2026-11-27 07:59: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-16.md f2c740a470b3d7876635c2ad1a7e0722fd0fe0bf7ccb88bd4bb2f0545222be9f
+- 2026-11-27 07:59: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-61.md bcba0a55c2d3312cc5be0244a873a462e087e4626b61e2fb8bab5e79ecd26797
+- 2026-11-27 07:59: Pacotes da meta das 12h disparados: P12-1 (qa, K-608, K-585, K-525, K-561), P12-2 (node, K-645 a K-647), P12-3 (arquiteto, K-678, K-581, K-617), P12-4 (UX, K-582, K-510, K-665), P12-5 (front, K-675, K-677, K-716, K-629). K-702 fechado (causa saiu no K-668 B1, na homolog).
+- 2026-11-27 08:01: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-80.md a82b678835fab688801e93a10c40624d74d225504b1317a3b8f09080af4f5ca1
+- 2026-11-27 08:01: E6.251: P12-4 documentos de UX gravados (K-582 pronto; K-510 com o anúncio como pergunta ao dono P-K510-1; K-665 fica aberto: B1 e B2 não cobrem a escolha, faltam B3 e F1 a F8b). E6.253: tech-lead commita e revisa.
+- 2026-11-27 08:02: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-81.md 0766e9af22fa053400b891e4da2a1e624eb05f12e5c860a0b572236592c5a5cf
+- 2026-11-27 08:03: E6.248: P12-1 com o K-608 feito (cf71af4e3); K-585 depende do K-577 L1; K-525 e K-561 são do repositório do front (vão a um pacote do front). Review e envio E6.254.
+- 2026-11-27 08:07: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-86.md ea21124b5a012431a338cac2383cbc86dd96d890be30a60d793206be2f300bc1
+- 2026-11-27 08:07: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-82.md 3ef30789b20f174553679e445f8f218fa94ced06c5897cf436e762602e3f103d
+- 2026-11-27 08:07: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-87.md e016872e1f3fa323f44610783859341a9b06e5dba9493221a951281eca9b9c36
+- 2026-11-27 08:08: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-83.md e58728808be9acd75dd43a1743717a68dfa306c9b272de472aa3867c87749782
+- 2026-11-27 08:08: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-88.md 157c86bd90a565af1aef51353db9b616f15b5affcf3168cb3af0f509d5c0292d
+- 2026-11-27 08:08: E6.252 P12-5: K-675 e K-677 entregues (da60f998, outro repositório); K-716 pulado (colide com o K-764); K-629 pulado (depende da feature/113-cores-solidas e do contrato da rampa, decisão de UX). E6.254: review do K-608 reprovado (A1 comentário da API em modo mock), volta E6.257. E6.249 P12-2: só o K-647 (teste do invariante); K-645 já coberto; K-646 cita símbolo inexistente; destino no review E6.258. Review e QA em paralelo: E6.255, E6.256, E6.258, E6.259.
+- 2026-11-27 08:11: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-84.md de53a1962a1ae6c51a1a99d5ba0e5489cdb0c2d9a80e270d7488e43a58ae151c
+- 2026-11-27 08:11: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-17.md 823186a88fd8cb478ed645ecef46ba263cf7a671a6fa07b1efcf6f34c8e2e05a
+- 2026-11-27 08:11: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-85.md 6c0f017f7353938aee9e7606decf8fa44c8e270df606c8470426111f0bc7f4b1
+- 2026-11-27 08:11: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-89.md 24c7332a45d176ca35c1e09b1aa868ff6a0d5f3b9b76e45349c754320194e4ad
+- 2026-11-27 08:12: E6.250 P12-3: K-678, K-581 e K-617 (só a frase) escritos sem commit; o arquiteto achou o K-577 L1 e o K-581 aprovados em 22/11 e nunca integrados na develop. E1.569 (pedido 112) integra o K-577 L1. E6.253 P12-4: K-510 e K-665 aprovados; K-582 reprovado (A1), volta E6.261. E6.257 K-608 corrigido (ed867e28f); revalidação E6.262 e QA E6.263. E6.260 commit e review do P12-3.
+- 2026-11-27 08:13: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-86.md b10e567997ecd5001622cdeed8437456b311c30d1642c5635c51795759b0be3f
+- 2026-11-27 08:13: E6.261 volta do K-582 feita sem commit (design-system.md:50 e prototipo.html :15 e :33); commit e revalidação E6.264. E6.259 QA do P12-2 aprovado (68ca993f7; mutações M1, M2 e M4 derrubam o teste); aguarda o review E6.258.
+- 2026-11-27 08:15: E6.263 QA do K-608 aprovado (f93c864ef): só comentários, afirmações conferidas contra a API em modo mock. Aguarda a revalidação E6.262.
+- 2026-11-27 08:16: E6.262 revalidação do K-608 aprovada (dff90f402). P12-1 com review e QA aprovados no head f93c864ef; aprovação de merge individual ao assistente (p12-1-merge).
+- 2026-11-27 08:16: E6.255 review do P12-5 reprovado (00f65a02): K-675 certo; K-677 A1 bloqueante, CartaoT4.tsx:29 conflita com a fix/115-k660-textos-tatico (verboChegar), que está na L4B, K-756 e K-766; A2 recomendado, casos plural e 0,96. Volta única ao autor depois do QA E6.256.
+- 2026-11-27 08:17: E6.264 volta do K-582 commitada (c8eab0d91) e review revalidado aprovado (026fd4f6d). P12-4 (K-582, K-510, K-665; só documentos) aprovado para merge individual (p12-4-merge ao assistente). K-510 e K-665 seguem com as perguntas do dono abertas no documento.
+- 2026-11-27 08:17: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-62.md 6d9faf5e7659d4a75dd23f10311610297cb016d4131ccb004b34294e628f838d
+- 2026-11-27 08:21: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-87.md 3038cc1ea029546165ec1821fb05a10476a6f7b46cee3c7822ab9c4e458245f7
+- 2026-11-27 08:22: E6.258 review do P12-2: diff aprovado (89a428241), mas K-645, K-646 e K-647 miram o código do K-567 L3b, que nunca entrou na develop; os três refazem depois dele. E18.468 (pedido 113) integra o L3b; E6.266 levanta as entregas aprovadas fora da develop. E6.256 QA do P12-5 aprovado (0efbc82d); volta do K-677 em E6.265. Lote do front 113b: 1a rodada caiu no CartaoT2.tsx:106 do K-756 antigo; a 2a usa o novo.
+- 2026-11-27 08:22: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-90.md e36a80e03d768723315db776e1d83d26028365705066c4cd9bf48b96b3dfb013

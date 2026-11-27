@@ -750,6 +750,7 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.465 (security-engineer): revalida a segurança do K-668 B2.
 - E18.466 (node-backend): K-668 B2 junta a versão 0.9.1 e acerta os textos de versão.
 - E18.467 (qa-engineer): K-668 B2, forma do parecer de QA e conferência da 0.9.1.
+- E18.468 (tech-lead): K-567 L3b aprovado e nunca integrado; integrar na develop.
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -2635,3 +2636,4 @@ DECISÃO DO DONO (2026-11-26 22:05): K-603 R1, dono 26/11 22:05 via assistente: 
 - 2026-11-27 07:05: brief selado docs/briefs/113-como-ler-para-leigos-qa-engineer-156.md b8463d969292ab90f7fbbeaa660075db1a666f79b6f114a33a8bdb2b113da5d1
 - 2026-11-27 07:05: E18.466: K-668 B2 na 0.9.1 (933a5c625 no origin; textos de versão citam 0.9.1; parecer de segurança commitado). E18.467: QA acerta a forma do parecer e confere o openapi.
 - 2026-11-27 07:07: E18.467: parecer de QA do K-668 B2 na forma (52d63716c no origin; openapi em dia; plataforma2 35 de 35). K-668 B2 no grupo da 0.9.1 (k668b2-091-jarvis.txt).
+- 2026-11-27 08:22: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-216.md c4a81f03409b4a9e66faed88ab209674f01c47b389a99dfae69ff3cbddfa7bac

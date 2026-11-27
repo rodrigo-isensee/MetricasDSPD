@@ -554,9 +554,9 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.566 (tech-lead): review do merge do K-234 Lote 3 com a develop (2b em squash).
 - E1.567 (node-backend): um ramo sem cobertura no server no lote do K-234 L3.
 - E1.568 (tech-lead): revisão rápida do teste novo do K-234 L3 (cobertura).
+- E1.569 (tech-lead): K-577 L1 aprovado e nunca integrado; integrar na develop.
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
-- E2.72 (react-frontend): K-583, o O26 deixa de falar de pessoa nos textos da tela, do catálogo e dos testes.
 - E2.73 (tech-lead): review do K-583.
 - E2.74 (qa-engineer): QA do K-583.
 - E2.75 (ux-designer): revisão de UX do K-583.
@@ -569,6 +569,7 @@ Fechadas, com o texto em docs/pedidos/arquivo/112-prontos-e-recomendados.md.
 - E2.41 (react-frontend), E1.19 (node-backend), E1.20 (devops-engineer), E1.33 (software-architect), E1.42 (node-backend), E1.59 (qa-engineer), E1.61 (node-backend), E1.76 (software-architect), E1.77 (ux-designer), E1.78 (software-architect), E1.80 (react-frontend), E1.83 (software-architect), E1.86 (devops-engineer), E1.88 (software-architect), E1.121 (ux-designer), E1.151 (react-frontend), E1.216 (tech-lead), E1.217 (software-architect), E1.218 (node-backend), E1.241 (tech-lead), E1.242 (qa-engineer), E1.243 (security-engineer), E1.250 (tech-lead), E1.137 (node-backend), E1.335 (tech-lead), E1.339 (tech-lead), E1.340 (qa-engineer), E1.341 (security-engineer), E1.345 (tech-lead), E1.346 (node-backend), E1.348 (node-backend), E1.353 (tech-lead), E1.354 (tech-lead), E1.355 (qa-engineer), E1.356 (security-engineer), E1.357 (node-backend), E1.358 (tech-lead), E1.375 (node-backend), E1.387 (devops-engineer), E1.395 (tech-lead)
 - E1.396 (qa-engineer), E1.403 (node-backend), E1.408 (node-backend), E1.410 (node-backend), E1.415 (software-architect), E1.417 (software-architect), E1.421 (qa-engineer), E1.422 (tech-lead), E1.423 (qa-engineer), E1.424 (security-engineer), E1.425 (tech-lead), E1.426 (qa-engineer), E1.430 (node-backend), E1.431 (node-backend), E1.432 (node-backend), E1.440 (tech-lead), E1.441 (qa-engineer), E1.442 (security-engineer), E1.443 (qa-engineer), E1.444 (tech-lead), E1.445 (security-engineer), E1.451 (node-backend), E1.458 (node-backend), E1.476 (node-backend), E1.477 (software-architect), E1.478 (tech-lead), E1.479 (qa-engineer), E1.480 (security-engineer), E1.481 (qa-engineer), E1.482 (tech-lead), E1.483 (security-engineer), E1.485 (node-backend), E1.491 (qa-engineer), E1.492 (tech-lead), E1.493 (security-engineer), E1.501 (ux-designer), E1.507 (software-architect), E1.521 (ux-designer), E1.524 (node-backend), E1.529 (node-backend)
 - E1.530 (node-backend), E1.532 (node-backend)
+- E2.72 (react-frontend)
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2306,3 +2307,4 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 03:25: E2.76: volta única do K-583 entregue (ee2f583; frase do motivo montada no front; teste do texto renderizado; textos da UX). Revalidações E2.77 e E2.78. Cartão K-773 (texto do motivo no pacote de contratos).
 - 2026-11-27 03:28: E2.78: QA do K-583 revalidado APROVADO (32a88f8 local; M4, M7, M8, M9 mortos). Aguarda o review E2.77.
 - 2026-11-27 03:28: E2.77: review do K-583 revalidado APROVADO (86b6f7f no gitlab-front). Três portões verdes; ao ciclo do front com prioridade (k583-lote-jarvis.txt).
+- 2026-11-27 08:11: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-196.md 352a80d5ea5752332849345c348d7d8aa6d32cac9395030157507e4d497da72e
