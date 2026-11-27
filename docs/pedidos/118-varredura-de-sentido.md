@@ -525,6 +525,10 @@
 - E6.450 (qa-engineer): QA do W2-F8.
 - E6.451 (ux-designer): revisão de UX dos textos do W2-F8.
 - E6.452 (react-frontend): segunda volta do W2-F5 (âncora de outro cartão grande volta a abrir; fronteiras da unidade do S1).
+- E6.453 (react-frontend): seletor do T11 com os tipos de nome real no W2-F7 (mesma regressão do A1, achada pelo autor).
+- E6.454 (react-frontend): W2-F5, unidade do S1 pela decisão do dono Q-099-11 (unidade do PROC no alvo; mediana e P85 na mesma unidade).
+- E6.455 (ux-designer): corrige o parecer 118-w2f5 para a decisão do dono Q-099-11.
+- E6.456 (tech-lead): revalida o review dos cinco do grupo 0.11.0 (develop juntada, cadeia, marcador limpo).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1569,3 +1573,9 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:53: E6.444 QA do W2-F5 reprovado (3ed090b0, outro repositório): regressão da volta, ir de uma âncora tratada a outra de cartão grande não abre o cartão (bug w2f5-01); testes do QA no scratchpad e6444 para o autor incorporar. Volta única espera o review E6.443.
 - 2026-11-27 14:53: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-88.md 23293edf46f828315988e25d77f6d3a749757bb49298923fbd09fd66d105783f
 - 2026-11-27 14:54: E6.443 review do W2-F5 reprovado pelo mesmo defeito do QA (bbad87dd, outro repositório; regressão do K-715). Segunda volta E6.452 com a regra dos três casos da âncora e os testes do QA guardados em .jarvis/e6444-testes-qa.
+- 2026-11-27 14:54: ERRO-JARVIS: a decisão de apresentação da UX para o S1 (E6.435, uma unidade por linha, a do maior valor) contraria a decisão do dono Q-099-11 = A (12/11 07:55, pedido 099): cada prazo na unidade escrita no PROC 30.000.010, com a mediana e o P85 da linha na mesma unidade do alvo. Vale a do dono. O W2-F5 (E6.452 em curso, só a âncora e as fronteiras) recebe depois uma volta para a unidade do alvo; a UX corrige o parecer. Causa: o brief de UX não mandou conferir as decisões do dono do pedido 099 antes de decidir. E6.451 UX do W2-F8 aprovada com recomendados A1 a A8 (docs/ux/revisoes/118-w2f8.md); selo do K-638 decidido.
+- 2026-11-27 14:55: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-89.md 2598c0d1950c905c9fd70c7769ba9700fbe0736a94b6834277dd357ebf0a8248
+- 2026-11-27 14:56: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-90.md 4fb509ef639fc36c19460bf281fa440e1abea9e09ff030f6212c87337782d5e2
+- 2026-11-27 14:56: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-22.md 7f92697ea7f27423864f0705f104d93128f79e24fdbcdad57eee5fe197e0905e
+- 2026-11-27 14:56: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-152.md be92841d9f7a9f90806c8b477cc6eedaacf890272d6279fb32ce41659f395e76
+- 2026-11-27 14:56: E6.446 volta do W2-F7 entregue (deb1ed22, outro repositório; filtro de tipo pelo nome real, link antigo cai com aviso, textos da UX); E6.453 corrige o seletor do T11 (mesma regressão) antes dos portões. E6.452 segunda volta do W2-F5 entregue (8b5eb254; âncora em três casos, testes do QA incorporados); E6.454 aplica a unidade do S1 pela decisão do dono Q-099-11 e E6.455 corrige o parecer de UX. E6.447 marcador limpo e cadeia refeita (K-663 68e69f932, K-728 4d88e0396, K-741 9cda356ff, PN-4 6c6da8be0); revalidação E6.456.
