@@ -581,6 +581,7 @@
 - E6.506 (react-frontend): W3-4 e W3-5, K-714 (decisão do dono K-714 = b) e K-639.
 - E6.507 (tech-lead): code review do K-754.
 - E6.508 (qa-engineer): QA do K-754.
+- E6.509 (tech-lead): code review do W3-6 (K-795, K-796, K-788).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1742,3 +1743,6 @@ DECISÃO DO DONO (2026-11-27 16:13): resposta do dono à pergunta das 16:12, pel
 - 2026-11-27 16:14: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-167.md 01efc6e5a4ca8e666ff8cd651469a68ff5e7719ce64a728235f0003ee050beda
 - 2026-11-27 16:14: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-142.md 8038ee220895ede7b5c81bdfa5f916a4c87a986a812b38bbee25eee02605d490
 - 2026-11-27 16:14: K-714 = b gravado (16:13). E6.506 front K-714 e K-639. E6.495 K-754 entregue (1b2be9af6, semFonteHoras); portões E6.507 e E6.508. E6.501 UX do K-627 entregue (docs/ux/118-k627-visao-diaria.md, evolução do cartão AP-DIARIO, 20 critérios; quatro perguntas ao dono no fim do arquivo, uma por vez depois do arquiteto).
+- 2026-11-27 16:15: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-168.md cd08f2e31b9a113c40eeb5311ac3021dba15f506bfb89c0ebb704efe5bec32ff
+- 2026-11-27 16:15: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-143.md 16d225ecb9bb94bc4a57e1a93a718380e8aa5b23e85c3b1d91c39bd4edf06160
+- 2026-11-27 16:16: E6.498 volta do grupo 0.12.0 (7a543001b; esperadas soma todas as listas; pg não rodado pelo autor); revalidação E6.499 com o pg. E6.493 W3-6 entregue (K-795 com pg 24 de 24, K-796 tipo Granularidade | null, K-788 comentários); review E6.509.
