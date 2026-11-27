@@ -59,7 +59,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E2.38 (tech-lead): review do K-487 no front.
 - E2.39 (agile-coach): retrospectiva parcial da manhã de 21/11 (pedidos 111 e 112).
 - E2.40 (react-frontend): K-480 no front, recomendados A1 a A3 da UX do K-466 (exportação do S1, frase do motivo, selo da Sustentação).
-- E2.41 (react-frontend): K-480 no web do back, Visão geral com segmento único e o ramo do FL3 no SIS-CONS-03.
 - E2.42 (tech-lead): review do K-480 no web do back.
 - E2.43 (qa-engineer): QA do K-480 no web do back.
 - E2.44 (react-frontend): volta do K-480 no back, diff mínimo no spec do SIS-CONS-03.
@@ -102,8 +101,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.16 (node-backend): K-174, lote 2 do plano (horasUteisEntre sem percorrer os dias do meio).
 - E1.17 (tech-lead): review do lote 2 do K-174 e decisão se ele entra.
 - E1.18 (qa-engineer): QA do lote 2 do K-174, com a medida M0c das métricas de idade.
-- E1.19 (node-backend): K-482, tirar naturezaProjeto da ExtensaoBM, do mock e do mapa do server (hash das extensões com as 4 condições do review E2.25).
-- E1.20 (devops-engineer): K-479, o pronto avisa quando o node_modules está defasado do package.json.
 - E1.21 (tech-lead): review do K-479.
 - E1.22 (security-engineer): revisão de segurança do K-479 (package.json).
 - E1.23 (qa-engineer): QA do K-479.
@@ -116,7 +113,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.30 (devops-engineer): volta única do K-479 no front (segurança A1, review A3 e A5).
 - E1.31 (security-engineer): revalidação da segurança do K-479 no front (delta da E1.30).
 - E1.32 (tech-lead): delta do review do K-479 no front.
-- E1.33 (software-architect): K-483, o plano de métricas complementares sem naturezaProjeto.
 - E1.34 (tech-lead): review do K-483.
 - E1.35 (devops-engineer): K-484, faixas do checar-pacotes e eslint nos scripts do front.
 - E1.36 (tech-lead): review do K-484.
@@ -125,7 +121,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.39 (node-backend): K-482 com a develop, hash das extensões no teste de paridade do web.
 - E1.40 (tech-lead): delta do review do K-482.
 - E1.41 (qa-engineer): delta do QA do K-482.
-- E1.42 (node-backend): K-491, teste que pega hash do mock velho em web e e2e, e o comentário do e2e tático.
 - E1.52 (devops-engineer): K-489, testes de ordem de pré-release no checar-pacotes do front.
 - E1.53 (tech-lead): review do K-489.
 - E1.54 (security-engineer): segurança do K-489.
@@ -133,9 +128,7 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.56 (software-architect): K-486, a natureza do projeto no plano de métricas complementares como o E4 faz desde o L5.
 - E1.57 (tech-lead): review do K-486.
 - E1.58 (node-backend): K-449, apontamento sem nome de pessoa na rede indefinida e faixa de IP estrita.
-- E1.59 (qa-engineer): K-454, RESP-01 com um teste por rota.
 - E1.60 (tech-lead): review do K-454 com prova de execução.
-- E1.61 (node-backend): K-491 com a develop, hashes achados por âncora em vez de número de linha.
 - E1.63 (tech-lead): review do K-491.
 - E1.69 (software-architect): desenho do K-493 e do K-460 (contratos da próxima versão).
 - E1.70 (tech-lead): review e validação técnica do desenho do K-493 e do K-460.
@@ -144,19 +137,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.73 (software-architect): K-460, aceite ou /api/v2 da mudança incompatível de pattern no S12 e no O17 (política de mudança §2 e §5).
 - E1.74 (tech-lead): K-460, aceite ou /api/v2 da mudança incompatível de pattern no S12 e no O17 (política de mudança §2 e §5).
 - E1.75 (node-backend): K-460, aceite de uso único do S12 e do O17, fotografias e páginas do contrato regeneradas, docs:check verde.
-- E1.76 (software-architect): K-500, política de mudança de contrato com a coluna de aceite na v1 no §2 e a linha correspondente no §5.
-- E1.77 (ux-designer): K-501, como a tela Chamados por sistema mostra os chamados sem sistema do S12.
-- E1.78 (software-architect): K-451 e K-291, correções de texto no plano 110 (fato_vinculo) e na ADR 0030 (condição de merge do L2d e tabela de Leituras).
 - E1.79 (agile-coach): auditoria da coluna Entrada do KANBAN contra as develop do back e do front (cartões já entregues que ficaram abertos).
-- E1.80 (react-frontend): K-453, testes da 0.4.0 mais firmes no web (origem.test.tsx e gerar.test.ts).
 - E1.81 (react-frontend): K-452, medir isolate false no vitest do web e adotar só se não perder isolamento entre testes.
 - E1.82 (react-frontend): K-476 no web do back, tirar o min-h-11 sem efeito do AvisoRegistroIncompleto como o front já fez.
-- E1.83 (software-architect): K-474, recomendados de texto do plano do K-174 e do discovery do K-274.
 - E1.84 (node-backend): K-502, docblock duplicado em calendario.ts e o mutante da condição 2 do lote 2 do K-174.
 - E1.85 (react-frontend): K-446 no web do back, aviso Desfazer sem cronômetro e Mostrar nesta visita, igual ao front.
-- E1.86 (devops-engineer): K-503, papel que roda a consulta T0 da H-1 do discovery do K-274.
 - E1.87 (react-frontend): K-504, portar ao web do back o marcador do cartão oculto do K-074 F2 e tirar o aviso Desfazer com cronômetro (decisão 1 do K-446).
-- E1.88 (software-architect): K-505, tabela de mutantes do plano 112-k174 com a condição 2 morta pelo teste do K-502.
 - E1.89 (agile-coach): retrospectiva parcial do bloco sem GitDev (21/11 09:28 em diante).
 - E1.90 (tech-lead): review do K-493.
 - E1.91 (qa-engineer): QA do K-493.
@@ -189,7 +175,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.118 (ux-designer): delta da revisão de UX do K-446 e K-504.
 - E1.119 (tech-lead): delta do review do K-460.
 - E1.120 (qa-engineer): delta do QA do K-460.
-- E1.121 (ux-designer): K-508 e K-510, especificação do motivo sem dado real da Visão geral inteira e dos ajustes de acessibilidade do marcador.
 - E1.122 (node-backend): K-512, investigar e corrigir os testes de packages/metricas que ficam vermelhos conforme o ambiente.
 - E1.123 (tech-lead): review do K-508 e K-510.
 - E1.124 (qa-engineer): QA do K-508 e K-510.
@@ -206,7 +191,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.148 (qa-engineer): QA do K-508.
 - E1.149 (ux-designer): revisão de UX do K-508.
 - E1.150 (agile-coach): triagem do backlog inteiro para a meta do dono de zerar até segunda 09:00.
-- E1.151 (react-frontend): lote do front K-516, K-458 e a parte do front do K-518 (preferências e marcadores).
 - E1.152 (devops-engineer): K-472, o test:trava num job leve da CI.
 - E1.153 (software-architect): K-519, a linha 157 do plano 110 sobre o fato_vinculo.
 - E1.154 (software-architect): conflito do K-519 com o K-507 na linha 157 do plano 110.
@@ -271,9 +255,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.213 (node-backend): K-530, F5 da integração BusinessMap: varredura semanal de presença e ctl_reconciliacao.
 - E1.214 (tech-lead): review do K-532.
 - E1.215 (software-architect): K-546, plano do O26 com dado real a partir de 01/02/2027.
-- E1.216 (tech-lead): K-545, o B8 do O22 atualizado com a develop e os conflitos resolvidos.
-- E1.217 (software-architect): K-545, decisão do contrato do O22 (foraDoCalculo) e proteção contra o O22 com 0 tocados antes da carga B7c.
-- E1.218 (node-backend): K-545, foraDoCalculo opcional e O22 sem dado real até a carga do passado.
 - E1.219 (software-architect): K-548, resultados strict e front fixado em versão anterior: prova e saídas.
 - E1.220 (software-architect): K-547, citações do ADR 0020 no documento do K-532.
 - E1.221 (tech-lead): review do K-530.
@@ -296,16 +277,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.238 (node-backend): volta 2 do K-530, data-model sobre stg_card_presenca, quadro só com arquivados, saída do parcial no runbook.
 - E1.239 (react-frontend): volta do K-537, selo Atualizando sobreposto à borda do cartão, sem vaga.
 - E1.240 (tech-lead): review do K-513.
-- E1.241 (tech-lead): review do K-545.
-- E1.242 (qa-engineer): QA do K-545.
-- E1.243 (security-engineer): revisão de segurança do K-545.
 - E1.244 (ux-designer): K-550, especificação do K-536 com o selo sobreposto.
 - E1.245 (node-backend): K-517, hashesFixados pega fixação em duas linhas e por constante.
 - E1.246 (tech-lead): review do K-530 (revalidação 2).
 - E1.247 (ux-designer): revisão de UX do K-537 (revalidação).
 - E1.248 (tech-lead): review do K-537 (revalidação).
 - E1.249 (qa-engineer): QA do K-537 (revalidação).
-- E1.250 (tech-lead): K-545, merge da develop atual e conflito em qa-f6-painel.test.ts.
 - E1.251 (tech-lead): review do K-517.
 - E1.252 (node-backend): K-544, testes de processo filho fora da lista manual.
 - E1.253 (tech-lead): K-551, trava de versão dos contratos.
@@ -322,7 +299,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.134 (tech-lead): delta do review do K-497.
 - E1.135 (qa-engineer): delta do QA do K-497.
 - E1.136 (ux-designer): delta da UX do K-497.
-- E1.137 (node-backend): K-461, uma lista só das métricas com origem real nos testes do F6.
 - E1.140 (node-backend): K-498, a tabela de hashes fixados do mock acusa fixação nova fora dela.
 - E1.141 (tech-lead): review do K-498.
 - E1.138 (tech-lead): review do K-461.
@@ -403,30 +379,17 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.332 (qa-engineer): revalidação do QA do K-550.
 - E1.333 (tech-lead): revalidação do review da ADR 0036.
 - E1.334 (security-engineer): leitura de segurança dos roteiros C0 e C1 do corte.
-- E1.335 (tech-lead): K-545, hash do T11 no mock e prettier de três pareceres depois do lote vermelho.
 - E1.336 (qa-engineer): volta dos roteiros C0 e C1, worklog e base-alvo.
 - E1.337 (devops-engineer): K-312, comandos de instalação das ferramentas de segurança.
 - E1.338 (software-architect): perguntas antigas do K-188, K-231, K-234 e K-235 revistas.
-- E1.339 (tech-lead): revalidação do review do K-545.
-- E1.340 (qa-engineer): revalidação do QA do K-545.
-- E1.341 (security-engineer): revalidação da segurança do K-545.
 - E1.342 (tech-lead): review da trava de envio do K-309.
 - E1.343 (qa-engineer): QA da trava de envio do K-309.
 - E1.344 (security-engineer): segurança da trava de envio do K-309.
-- E1.345 (tech-lead): K-545, a conferência da entrega acusou dois arquivos fora do escopo declarado na volta E1.
-- E1.346 (node-backend): K-235, versão de critério para SQL, colunas e campos do Acelerato, registrada no deploy (P-E10-3 A do dono).
 - E1.347 (security-engineer): revalidação de segurança dos roteiros C0 e C1 do corte.
-- E1.348 (node-backend): K-235, o dono decidiu 26a.
 - E1.349 (qa-engineer): roteiros C0 e C1 do corte, volta da segurança (A6, A7, A8, A9).
 - E1.350 (security-engineer): revalidação de segurança dos roteiros do corte depois da volta.
 - E1.351 (devops-engineer): rodada C0 do corte, na homologação.
 - E1.352 (devops-engineer): rodada C0 do corte, na homologação, pelo psql da imagem docker.
-- E1.353 (tech-lead): K-235, o autor não pôde importar referencia dentro do módulo acelerato (ADR 0013 §9, teste estático e lint), então as entradas de critério chegam por DepsColeta.
-- E1.354 (tech-lead): review do Lote 3 do K-235.
-- E1.355 (qa-engineer): QA do Lote 3 do K-235.
-- E1.356 (security-engineer): segurança do Lote 3 do K-235.
-- E1.357 (node-backend): K-235, segurança A1 (controle.
-- E1.358 (tech-lead): K-235, a conferência da entrega acusou docs/engineering/fluxo-homologacao.
 - E1.359 (tech-lead): revalidação do review do Lote 3 do K-235.
 - E1.360 (qa-engineer): revalidação do QA do Lote 3 do K-235.
 - E1.361 (security-engineer): revalidação de segurança do Lote 3 do K-235.
@@ -443,7 +406,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.372 (tech-lead): revalidação do review da F3.
 - E1.373 (qa-engineer): revalidação do QA da F3.
 - E1.374 (ux-designer): revalidação da UX da F3.
-- E1.375 (node-backend): K-569, a reconciliação do BusinessMap conta arquivados e descartados a partir da data de corte das métricas, 01/01/2025 (decisão 7a com o corte geral do dono), por uma constante única compartilhada com o corte; a contagem do lado da base fica simétrica à da ferramenta.
 - E1.376 (node-backend): K-234, o bm.
 - E1.377 (tech-lead): review do desenho dos seguimentos do K-530.
 - E1.378 (tech-lead): review do desenho do K-234.
@@ -454,7 +416,6 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.384 (security-engineer): segurança do Lote 4 do K-235.
 - E1.385 (react-frontend): K-533, corrija o A5 bloqueante do review (docs/reviews/112-k533-f11.
 - E1.386 (tech-lead): K-569, a conferência da entrega acusou docs/devops/runbook-coleta-diaria.
-- E1.387 (devops-engineer): K-569, a conferência da entrega acusou docs/devops/runbook-coleta-diaria.
 - E1.388 (tech-lead): revalidação do review do K-565.
 - E1.389 (qa-engineer): revalidação do QA do K-565.
 - E1.390 (tech-lead): revalidação do review do desenho do K-234.
@@ -462,44 +423,28 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.392 (software-architect): K-234, A7 bloqueante, só no L4 (a frase de retomada sem código novo, perto da linha 93, está errada.
 - E1.393 (tech-lead): segunda revalidação do review do desenho do K-234.
 - E1.394 (qa-engineer): K-235, o autor reescreveu o comentário de dominio-acelerato.
-- E1.395 (tech-lead): review do K-569.
-- E1.396 (qa-engineer): QA do K-569.
 - E1.397 (tech-lead): revalidação do review do Lote 4 do K-235.
 - E1.398 (security-engineer): revalidação de segurança do Lote 4 do K-235.
 - E1.402 (software-architect): K-234, a conferência da entrega acusou docs/architecture/server.
 - E1.399 (tech-lead): review do Lote 1 do K-234.
 - E1.400 (qa-engineer): QA do Lote 1 do K-234.
 - E1.401 (security-engineer): segurança do Lote 1 do K-234.
-- E1.403 (node-backend): K-569, A1 bloqueante do review (docs/reviews/112-k569-reconciliacao.
 - E1.404 (software-architect): K-569, escreva a ADR do corte com as respostas do dono P1 a P6 (decisões do pedido de 22/11, das 06.
 - E1.405 (ux-designer): K-562, feche as ambiguidades A1 a A7 que o QA E1.
 - E1.406 (tech-lead): revalidação do review do K-569.
 - E1.407 (qa-engineer): revalidação do QA do K-569.
-- E1.408 (node-backend): K-234, hashes das listas que decidem a coleta (campo, colunas, valor_id) e de endereço e quadros, comparados no bm.
 - E1.409 (tech-lead): review da ADR 0037 do corte.
-- E1.410 (node-backend): K-548, S3 no classificador e na política.
 - E1.411 (security-engineer): K-548, parecer de segurança da S1 antes do K548-4.
 - E1.412 (react-frontend): K-533, o pronto do web exige 100% e web/src/lib/useMediaQuery.
 - E1.413 (software-architect): K-569, A1 bloqueante (o oráculo de ausência do texto 2025-01-01 no código falha por causa do feriado de 1º de janeiro em packages/metricas/src/core/calendario.
 - E1.414 (react-frontend): K-533, o lote também acusou web/src/features/catalogo/CatalogoPage.
-- E1.415 (software-architect): K-548, a linha 24 sem a ressalva obrigatório, a ratificação (perto da linha 51) e a seção Como o gate funciona (perto da linha 58), tudo conforme a ADR 0036 e a seção 7 de docs/architecture/112-k548-contrato-strict.
 - E1.416 (tech-lead): revalidação do review da ADR 0037.
-- E1.417 (software-architect): K-234, em docs/architecture/data-model.
 - E1.418 (tech-lead): segunda revalidação do review da F11.
 - E1.419 (qa-engineer): segunda revalidação do QA da F11.
 - E1.420 (node-backend): K-569, a constante única INICIO_DOS_DADOS sai de server/src/modulos/referencia/cortes.
-- E1.421 (qa-engineer): K-234, a conferência da entrega do Lote 2 acusou docs/qa/112-k234-lote1.
-- E1.422 (tech-lead): review do Lote 2 do K-234.
-- E1.423 (qa-engineer): QA do Lote 2 do K-234.
-- E1.424 (security-engineer): segurança do Lote 2 do K-234.
-- E1.425 (tech-lead): review do K548-1.
-- E1.426 (qa-engineer): QA do K548-1.
 - E1.427 (tech-lead): revalidação do review do K-569 pela ADR 0037.
 - E1.428 (qa-engineer): revalidação do QA do K-569 pela ADR 0037.
 - E1.429 (node-backend): K-548, fotografias das outras respostas fechadas.
-- E1.430 (node-backend): K-235, a coleta do Acelerato para só quando a lista natureza_prefixo (incidente ou requisição) muda sem passar pela sincronização oficial (ac.
-- E1.431 (node-backend): K-234, QA A1 bloqueante (o mutante que tira quadros_sha256 de CHAVES_COMPARADAS sobrevive; acrescente em server/tests/coleta-businessmap.
-- E1.432 (node-backend): K-548, QA A1 bloqueante (o mutante que lê a marca do objeto novo em vez do antigo sobrevive; no teste marca-ausente-para-true de tools/docs-contratos/src/fotografias.
 - E1.433 (node-backend): K-569, A7, a constante INICIO_DOS_DADOS volta a ser a string 2025-01-01 em packages/metricas/src/core/criterios.
 - E1.434 (tech-lead): revalidação do review do K-234 Lote 2.
 - E1.435 (qa-engineer): revalidação do QA do K-234 Lote 2.
@@ -507,25 +452,17 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.437 (qa-engineer): revalidação do QA do K548-1.
 - E1.438 (node-backend): K-234, a bm.
 - E1.439 (node-backend): K-548, S1 nos pacotes.
-- E1.440 (tech-lead): review da natureza do K-235.
-- E1.441 (qa-engineer): QA da natureza do K-235.
-- E1.442 (security-engineer): segurança da natureza do K-235.
-- E1.443 (qa-engineer): K-235, a conferência da entrega acusou docs/qa/112-k235-lote3.
-- E1.444 (tech-lead): K-235, a conferência da entrega acusou o parecer docs/reviews/112-k235-lote3.
-- E1.445 (security-engineer): K-235, a conferência da entrega acusou o parecer docs/security/112-k235-lote3.
 - E1.446 (node-backend): K-234, QA A4 bloqueante e review A3 (o dublê em server/tests/businessmap-coleta-duble.
 - E1.447 (tech-lead): revalidação do review do K-569 (volta 3).
 - E1.448 (qa-engineer): revalidação do QA do K-569 (volta 3).
 - E1.449 (qa-engineer): segunda revalidação do QA do K-234 Lote 2.
 - E1.450 (tech-lead): segunda revalidação do review do K-234 Lote 2.
-- E1.451 (node-backend): K-235, segurança A1 (volta por regra).
 - E1.452 (tech-lead): revalidação do review da natureza.
 - E1.453 (qa-engineer): revalidação do QA da natureza.
 - E1.454 (security-engineer): revalidação de segurança da natureza.
 - E1.455 (tech-lead): review do K-234 Lote 2b.
 - E1.456 (qa-engineer): QA do K-234 Lote 2b.
 - E1.457 (security-engineer): segurança do K-234 Lote 2b.
-- E1.458 (node-backend): K-234, o reconhecimento de lista mudada passa a exigir versão (lista-sobrescrita sem vigência nova, reconhecimento-sem-versao sem a versão datada do Lote 1), abrindo o que o Lote 2 deixou fechado; campo novo detectado por vigente_de maior ou igual ao dia do último sucesso e sem vigência no dia anterior recusa com releitura-pendente até o Lote 4.
 - E1.459 (qa-engineer): K-548, prepare em paralelo o roteiro de QA da S3 e da S1.
 - E1.460 (node-backend): K-234, review A1 bloqueante (alargue TAREFAS_DA_BASE em server/src/modulos/businessmap/controle-coleta.
 - E1.461 (tech-lead): review do K548-4.
@@ -543,24 +480,12 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.473 (tech-lead): revalidação do review do K548-4.
 - E1.474 (qa-engineer): revalidação do QA do K548-4.
 - E1.475 (security-engineer): revalidação de segurança do K548-4.
-- E1.476 (node-backend): K-234, faça o merge de origin/feature/112-k234-lote2b na branch do Lote 3 (worktree k234-lote3).
-- E1.477 (software-architect): K-234, em docs/architecture/data-model.
-- E1.478 (tech-lead): review do K-234 Lote 3.
-- E1.479 (qa-engineer): QA do K-234 Lote 3.
-- E1.480 (security-engineer): segurança do K-234 Lote 3.
-- E1.481 (qa-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/qa/112-k234-lote2b.
-- E1.482 (tech-lead): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/reviews/112-k234-lote2b.
-- E1.483 (security-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/security/112-k234-lote2b.
 - E1.484 (react-frontend): K-533, o e2e da integração (develop do front mais a F3, 1 worker, sem o F5-U4b a 1280 px) teve 11 falhas.
-- E1.485 (node-backend): K-234, o campo novo detectado no Lote 3 deixa de recusar com releitura-pendente e dispara a releitura dos cards antigos só com GET, pelo caminho da carga inicial, com início no menor inicio_carga com sucesso; a retomada só vale para carga sem sucesso com releitura verdadeira, o mesmo dominio_sha256 e o mesmo inicio_carga (A7 do review do desenho), com o ajuste em modo.
 - E1.486 (node-backend): K-234, review A1 bloqueante e segurança A1 (crie server/tests/coleta-businessmap-ca8.
 - E1.487 (tech-lead): revalidação do review do K-234 Lote 3.
 - E1.488 (qa-engineer): revalidação do QA do K-234 Lote 3.
 - E1.489 (security-engineer): revalidação de segurança do K-234 Lote 3.
 - E1.490 (react-frontend): K-572, corrigir os 9 testes de ponta a ponta que caem na develop do front sem relação com a F3 (evidência da E1.
-- E1.491 (qa-engineer): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/qa/112-k234-lote3.
-- E1.492 (tech-lead): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/reviews/112-k234-lote3.
-- E1.493 (security-engineer): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/security/112-k234-lote3.
 - E1.494 (tech-lead): review do K-234 Lote 4.
 - E1.495 (qa-engineer): QA do K-234 Lote 4.
 - E1.496 (security-engineer): segurança do K-234 Lote 4.
@@ -568,13 +493,11 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.498 (qa-engineer): QA do K-572 no front.
 - E1.499 (ux-designer): revisão de UX do K-572 no front.
 - E1.500 (node-backend): K-563, o O17 (packages/metricas/src/acelerato/o17.
-- E1.501 (ux-designer): K-574, alinhar a documentação de UX à regra vigente do alvo de toque, MOB-CA-1 e MOB-CA-2 (docs/ux/compatibilidade-mobile-tablet/02-propostas.
 - E1.502 (tech-lead): review do K-574.
 - E1.503 (qa-engineer): QA do K-574.
 - E1.504 (ux-designer): K-574, a linha 115 de docs/ux/espera-invisivel-nos-paineis/especificacao.
 - E1.505 (tech-lead): revalidação do review do K-574.
 - E1.506 (software-architect): K-576, o web/ do repositório do back (web/src/styles/tokens.
-- E1.507 (software-architect): K-577, escreva a ADR nova (próximo número livre em docs/architecture/adr/, confira na worktree; a última na develop é a 0037) que congela o web/, o e2e/ e o docker/web do repositório do back e define a retirada, a partir da sua análise E1.
 - E1.508 (node-backend): K-563, a E1.
 - E1.509 (tech-lead): review do K-563 no servidor.
 - E1.510 (qa-engineer): QA do K-563 no servidor.
@@ -588,18 +511,13 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.518 (qa-engineer): revalidação do QA da ADR 0038.
 - E1.519 (react-frontend): K-533, defeito na develop do front depois do merge da F6b.
 - E1.520 (devops-engineer): K-418, o assistente fez git merge da develop sobre a branch do K-418 e o único conflito ficou em e2e/tests/intensivo-sistemico.
-- E1.521 (ux-designer): K-576, (1) na regra única do alvo de toque em docs/ux/design-system.
 - E1.522 (tech-lead): review do K-576.
 - E1.523 (qa-engineer): QA do K-576.
-- E1.524 (node-backend): K-577, leve a parte de e2e/scripts/verificar-fronteiras.
 - E1.525 (node-backend): K-577, a API em DSPD_MODO_MOCK (scripts/com-api-mock.
 - E1.526 (tech-lead): review da correção do IF-D5 no front.
 - E1.527 (qa-engineer): QA da correção do IF-D5 no front.
 - E1.528 (ux-designer): revisão de UX da correção do IF-D5.
-- E1.529 (node-backend): K-577, o prettier --check acusou YAML inválido em.
-- E1.530 (node-backend): K-577, o lote mudou código sem teste.
 - E1.531 (software-architect): K-581, emende a ADR 0038 com.
-- E1.532 (node-backend): K-577, a conferência da entrega acusou fora do declarado três arquivos que as E1.
 - E1.533 (tech-lead): review do K-577 L1.
 - E1.534 (qa-engineer): QA do K-577 L1.
 - E1.535 (devops-engineer): revisão de devops do K-577 L1.
@@ -638,6 +556,19 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.568 (tech-lead): revisão rápida do teste novo do K-234 L3 (cobertura).
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
+- E2.72 (react-frontend): K-583, o O26 deixa de falar de pessoa nos textos da tela, do catálogo e dos testes.
+- E2.73 (tech-lead): review do K-583.
+- E2.74 (qa-engineer): QA do K-583.
+- E2.75 (ux-designer): revisão de UX do K-583.
+- E2.76 (react-frontend): volta única do K-583 com os achados do review, do QA e da UX.
+- E2.77 (tech-lead): revalida o review do K-583 depois da volta única.
+- E2.78 (qa-engineer): revalida o QA do K-583 depois da volta única.
+
+## Etapas arquivadas
+Fechadas, com o texto em docs/pedidos/arquivo/112-prontos-e-recomendados.md.
+- E2.41 (react-frontend), E1.19 (node-backend), E1.20 (devops-engineer), E1.33 (software-architect), E1.42 (node-backend), E1.59 (qa-engineer), E1.61 (node-backend), E1.76 (software-architect), E1.77 (ux-designer), E1.78 (software-architect), E1.80 (react-frontend), E1.83 (software-architect), E1.86 (devops-engineer), E1.88 (software-architect), E1.121 (ux-designer), E1.151 (react-frontend), E1.216 (tech-lead), E1.217 (software-architect), E1.218 (node-backend), E1.241 (tech-lead), E1.242 (qa-engineer), E1.243 (security-engineer), E1.250 (tech-lead), E1.137 (node-backend), E1.335 (tech-lead), E1.339 (tech-lead), E1.340 (qa-engineer), E1.341 (security-engineer), E1.345 (tech-lead), E1.346 (node-backend), E1.348 (node-backend), E1.353 (tech-lead), E1.354 (tech-lead), E1.355 (qa-engineer), E1.356 (security-engineer), E1.357 (node-backend), E1.358 (tech-lead), E1.375 (node-backend), E1.387 (devops-engineer), E1.395 (tech-lead)
+- E1.396 (qa-engineer), E1.403 (node-backend), E1.408 (node-backend), E1.410 (node-backend), E1.415 (software-architect), E1.417 (software-architect), E1.421 (qa-engineer), E1.422 (tech-lead), E1.423 (qa-engineer), E1.424 (security-engineer), E1.425 (tech-lead), E1.426 (qa-engineer), E1.430 (node-backend), E1.431 (node-backend), E1.432 (node-backend), E1.440 (tech-lead), E1.441 (qa-engineer), E1.442 (security-engineer), E1.443 (qa-engineer), E1.444 (tech-lead), E1.445 (security-engineer), E1.451 (node-backend), E1.458 (node-backend), E1.476 (node-backend), E1.477 (software-architect), E1.478 (tech-lead), E1.479 (qa-engineer), E1.480 (security-engineer), E1.481 (qa-engineer), E1.482 (tech-lead), E1.483 (security-engineer), E1.485 (node-backend), E1.491 (qa-engineer), E1.492 (tech-lead), E1.493 (security-engineer), E1.501 (ux-designer), E1.507 (software-architect), E1.521 (ux-designer), E1.524 (node-backend), E1.529 (node-backend)
+- E1.530 (node-backend), E1.532 (node-backend)
 
 ## Decisões do usuário (registro literal)
 DECISÃO DO DONO (2026-11-21 19:45): K-274: o dono (ou quem tem acesso) roda a consulta só de leitura T0 da H-1 a H-4 na homologação e manda o resultado; o arquiteto decide a hipótese com ele → "A" · atributos: confere=seguro; forge=0.47.12
@@ -2360,3 +2291,18 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-26 09:56: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-22.md 3d51581b3ba0c378dbdbb63b36bdbdbabcaffc6fe7ab343ab6b2e6d976b73628
 - 2026-11-26 09:57: E2.70 parecer de devops do K-371 aprovado (ninguém chama o pre-push.local; apagar não tira proteção); fila2291: commit, push e lote da branch chore/k309-pre-push (K-309 + K-371) depois do K-274 B2. Resíduos de texto em docs/devops/110-gitdev-normalizar.md:43 e docs/reviews/112-k520-k521.md:36 viram nota no cartão.
 - 2026-11-26 21:28: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-50.md 5271a172d2ce912427f5c0fc9a00614d8e19650f61c4340b00bdc230d3045d97
+- 2026-11-27 03:11: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-56.md 2029e2015b532089acd85967758a54900297cf95dffc5200a8a2b65efbaa0e13
+- 2026-11-27 03:11: E2.72 disparado: K-583 (O26 sem falar de pessoa, regra inviolável), react-frontend, worktree front-k583. K-591 concluído (equipesDoSetor na develop do front) e K-578 superado (semSistema na 0.8.0) movidos a Pronto.
+- 2026-11-27 03:14: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-194.md 034604e276e783303028b2869f61a854bbf3771bd46fc4f9bc9d2c4f5ea02aea
+- 2026-11-27 03:14: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-135.md c07c65233ea16c428e65dc55e6b43dde5f5cc92972c41ef6cf6b2ebfccb783d3
+- 2026-11-27 03:14: brief selado docs/briefs/112-prontos-e-recomendados-ux-designer-41.md d328a2d94c0ad67690ca7cb10c92460e6e42dcfbdde92db8da7359c6c3081b69
+- 2026-11-27 03:14: E2.72 entregue (K-583, 9ceb24a no gitlab-front): O26 com a demanda como sujeito; checagem de palavras proibidas no catálogo e nas notas. Review E2.73, QA E2.74 e UX E2.75 em paralelo.
+- 2026-11-27 03:15: E2.75: UX do K-583 APROVADA (docs/ux/112-k583.md na worktree, sem commit: UX sem shell); recomendados A1 nunca quais solto, A2 o grupo todo muda reintroduz gente, A3 conferir o texto do motivo MOTIVO_O26_HISTORICO_RESPONSAVEIS no contrato. Entram na volta se review ou QA pedirem; senão viram cartão.
+- 2026-11-27 03:17: E2.74: QA do K-583 REPROVADO (d462494 local): A1 bloqueante, o Leia fixo do operacionais.tsx:926 sem teste (mutante M4 por pessoa vivo); A2 recomendado, fraseDoMotivo.ts:59 ainda diz troca de responsável e o e2e proíbe a palavra. Volta única depois do review E2.73, com A1 e A2 da UX.
+- 2026-11-27 03:21: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-57.md 99823c48063e0877432e2cbbbf64cced6b1666777aa6f39f53de35b5cebe9846
+- 2026-11-27 03:21: E2.73: review do K-583 REPROVADO (9c51336 no gitlab-front): A1 a frase do motivo do O26 sem dado real (fraseDoMotivo.ts:59) ainda diz troca de responsável, A2 o teste dela; A3 checagem do texto renderizado. Volta única E2.76 com review, QA e UX. node_modules ligado pelo Jarvis na worktree (link fixo, ninguém remove).
+- 2026-11-27 03:25: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-195.md dc135debd1a58ffeaf5f6e653afa23b21e0d6305451b3fa062f04f518f04078d
+- 2026-11-27 03:25: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-136.md 3d911c8762264fda0db716fde1dea603e935483dd7303c75e423951a53d011b3
+- 2026-11-27 03:25: E2.76: volta única do K-583 entregue (ee2f583; frase do motivo montada no front; teste do texto renderizado; textos da UX). Revalidações E2.77 e E2.78. Cartão K-773 (texto do motivo no pacote de contratos).
+- 2026-11-27 03:28: E2.78: QA do K-583 revalidado APROVADO (32a88f8 local; M4, M7, M8, M9 mortos). Aguarda o review E2.77.
+- 2026-11-27 03:28: E2.77: review do K-583 revalidado APROVADO (86b6f7f no gitlab-front). Três portões verdes; ao ciclo do front com prioridade (k583-lote-jarvis.txt).

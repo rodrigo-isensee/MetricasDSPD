@@ -1,0 +1,87 @@
+# Arquivo do pedido 112-prontos-e-recomendados
+
+Etapas fechadas que o `brief gerar` tirou de docs/pedidos/112-prontos-e-recomendados.md (PEDIDO-ARQUIVA-SOZINHO); o `## Histórico` fica no pedido.
+
+## Etapas
+- E2.41 (react-frontend): K-480 no web do back, Visão geral com segmento único e o ramo do FL3 no SIS-CONS-03.
+- E1.19 (node-backend): K-482, tirar naturezaProjeto da ExtensaoBM, do mock e do mapa do server (hash das extensões com as 4 condições do review E2.25).
+- E1.20 (devops-engineer): K-479, o pronto avisa quando o node_modules está defasado do package.json.
+- E1.33 (software-architect): K-483, o plano de métricas complementares sem naturezaProjeto.
+- E1.42 (node-backend): K-491, teste que pega hash do mock velho em web e e2e, e o comentário do e2e tático.
+- E1.59 (qa-engineer): K-454, RESP-01 com um teste por rota.
+- E1.61 (node-backend): K-491 com a develop, hashes achados por âncora em vez de número de linha.
+- E1.76 (software-architect): K-500, política de mudança de contrato com a coluna de aceite na v1 no §2 e a linha correspondente no §5.
+- E1.77 (ux-designer): K-501, como a tela Chamados por sistema mostra os chamados sem sistema do S12.
+- E1.78 (software-architect): K-451 e K-291, correções de texto no plano 110 (fato_vinculo) e na ADR 0030 (condição de merge do L2d e tabela de Leituras).
+- E1.80 (react-frontend): K-453, testes da 0.4.0 mais firmes no web (origem.test.tsx e gerar.test.ts).
+- E1.83 (software-architect): K-474, recomendados de texto do plano do K-174 e do discovery do K-274.
+- E1.86 (devops-engineer): K-503, papel que roda a consulta T0 da H-1 do discovery do K-274.
+- E1.88 (software-architect): K-505, tabela de mutantes do plano 112-k174 com a condição 2 morta pelo teste do K-502.
+- E1.121 (ux-designer): K-508 e K-510, especificação do motivo sem dado real da Visão geral inteira e dos ajustes de acessibilidade do marcador.
+- E1.151 (react-frontend): lote do front K-516, K-458 e a parte do front do K-518 (preferências e marcadores).
+- E1.216 (tech-lead): K-545, o B8 do O22 atualizado com a develop e os conflitos resolvidos.
+- E1.217 (software-architect): K-545, decisão do contrato do O22 (foraDoCalculo) e proteção contra o O22 com 0 tocados antes da carga B7c.
+- E1.218 (node-backend): K-545, foraDoCalculo opcional e O22 sem dado real até a carga do passado.
+- E1.241 (tech-lead): review do K-545.
+- E1.242 (qa-engineer): QA do K-545.
+- E1.243 (security-engineer): revisão de segurança do K-545.
+- E1.250 (tech-lead): K-545, merge da develop atual e conflito em qa-f6-painel.test.ts.
+- E1.137 (node-backend): K-461, uma lista só das métricas com origem real nos testes do F6.
+- E1.335 (tech-lead): K-545, hash do T11 no mock e prettier de três pareceres depois do lote vermelho.
+- E1.339 (tech-lead): revalidação do review do K-545.
+- E1.340 (qa-engineer): revalidação do QA do K-545.
+- E1.341 (security-engineer): revalidação da segurança do K-545.
+- E1.345 (tech-lead): K-545, a conferência da entrega acusou dois arquivos fora do escopo declarado na volta E1.
+- E1.346 (node-backend): K-235, versão de critério para SQL, colunas e campos do Acelerato, registrada no deploy (P-E10-3 A do dono).
+- E1.348 (node-backend): K-235, o dono decidiu 26a.
+- E1.353 (tech-lead): K-235, o autor não pôde importar referencia dentro do módulo acelerato (ADR 0013 §9, teste estático e lint), então as entradas de critério chegam por DepsColeta.
+- E1.354 (tech-lead): review do Lote 3 do K-235.
+- E1.355 (qa-engineer): QA do Lote 3 do K-235.
+- E1.356 (security-engineer): segurança do Lote 3 do K-235.
+- E1.357 (node-backend): K-235, segurança A1 (controle.
+- E1.358 (tech-lead): K-235, a conferência da entrega acusou docs/engineering/fluxo-homologacao.
+- E1.375 (node-backend): K-569, a reconciliação do BusinessMap conta arquivados e descartados a partir da data de corte das métricas, 01/01/2025 (decisão 7a com o corte geral do dono), por uma constante única compartilhada com o corte; a contagem do lado da base fica simétrica à da ferramenta.
+- E1.387 (devops-engineer): K-569, a conferência da entrega acusou docs/devops/runbook-coleta-diaria.
+- E1.395 (tech-lead): review do K-569.
+- E1.396 (qa-engineer): QA do K-569.
+- E1.403 (node-backend): K-569, A1 bloqueante do review (docs/reviews/112-k569-reconciliacao.
+- E1.408 (node-backend): K-234, hashes das listas que decidem a coleta (campo, colunas, valor_id) e de endereço e quadros, comparados no bm.
+- E1.410 (node-backend): K-548, S3 no classificador e na política.
+- E1.415 (software-architect): K-548, a linha 24 sem a ressalva obrigatório, a ratificação (perto da linha 51) e a seção Como o gate funciona (perto da linha 58), tudo conforme a ADR 0036 e a seção 7 de docs/architecture/112-k548-contrato-strict.
+- E1.417 (software-architect): K-234, em docs/architecture/data-model.
+- E1.421 (qa-engineer): K-234, a conferência da entrega do Lote 2 acusou docs/qa/112-k234-lote1.
+- E1.422 (tech-lead): review do Lote 2 do K-234.
+- E1.423 (qa-engineer): QA do Lote 2 do K-234.
+- E1.424 (security-engineer): segurança do Lote 2 do K-234.
+- E1.425 (tech-lead): review do K548-1.
+- E1.426 (qa-engineer): QA do K548-1.
+- E1.430 (node-backend): K-235, a coleta do Acelerato para só quando a lista natureza_prefixo (incidente ou requisição) muda sem passar pela sincronização oficial (ac.
+- E1.431 (node-backend): K-234, QA A1 bloqueante (o mutante que tira quadros_sha256 de CHAVES_COMPARADAS sobrevive; acrescente em server/tests/coleta-businessmap.
+- E1.432 (node-backend): K-548, QA A1 bloqueante (o mutante que lê a marca do objeto novo em vez do antigo sobrevive; no teste marca-ausente-para-true de tools/docs-contratos/src/fotografias.
+- E1.440 (tech-lead): review da natureza do K-235.
+- E1.441 (qa-engineer): QA da natureza do K-235.
+- E1.442 (security-engineer): segurança da natureza do K-235.
+- E1.443 (qa-engineer): K-235, a conferência da entrega acusou docs/qa/112-k235-lote3.
+- E1.444 (tech-lead): K-235, a conferência da entrega acusou o parecer docs/reviews/112-k235-lote3.
+- E1.445 (security-engineer): K-235, a conferência da entrega acusou o parecer docs/security/112-k235-lote3.
+- E1.451 (node-backend): K-235, segurança A1 (volta por regra).
+- E1.458 (node-backend): K-234, o reconhecimento de lista mudada passa a exigir versão (lista-sobrescrita sem vigência nova, reconhecimento-sem-versao sem a versão datada do Lote 1), abrindo o que o Lote 2 deixou fechado; campo novo detectado por vigente_de maior ou igual ao dia do último sucesso e sem vigência no dia anterior recusa com releitura-pendente até o Lote 4.
+- E1.476 (node-backend): K-234, faça o merge de origin/feature/112-k234-lote2b na branch do Lote 3 (worktree k234-lote3).
+- E1.477 (software-architect): K-234, em docs/architecture/data-model.
+- E1.478 (tech-lead): review do K-234 Lote 3.
+- E1.479 (qa-engineer): QA do K-234 Lote 3.
+- E1.480 (security-engineer): segurança do K-234 Lote 3.
+- E1.481 (qa-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/qa/112-k234-lote2b.
+- E1.482 (tech-lead): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/reviews/112-k234-lote2b.
+- E1.483 (security-engineer): K-234, o merge do 2b aprovado trouxe para a branch do Lote 3 o parecer docs/security/112-k234-lote2b.
+- E1.485 (node-backend): K-234, o campo novo detectado no Lote 3 deixa de recusar com releitura-pendente e dispara a releitura dos cards antigos só com GET, pelo caminho da carga inicial, com início no menor inicio_carga com sucesso; a retomada só vale para carga sem sucesso com releitura verdadeira, o mesmo dominio_sha256 e o mesmo inicio_carga (A7 do review do desenho), com o ajuste em modo.
+- E1.491 (qa-engineer): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/qa/112-k234-lote3.
+- E1.492 (tech-lead): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/reviews/112-k234-lote3.
+- E1.493 (security-engineer): K-234, a branch do Lote 4 parte do commit 6dc6f765 do Lote 3 e traz o parecer docs/security/112-k234-lote3.
+- E1.501 (ux-designer): K-574, alinhar a documentação de UX à regra vigente do alvo de toque, MOB-CA-1 e MOB-CA-2 (docs/ux/compatibilidade-mobile-tablet/02-propostas.
+- E1.507 (software-architect): K-577, escreva a ADR nova (próximo número livre em docs/architecture/adr/, confira na worktree; a última na develop é a 0037) que congela o web/, o e2e/ e o docker/web do repositório do back e define a retirada, a partir da sua análise E1.
+- E1.521 (ux-designer): K-576, (1) na regra única do alvo de toque em docs/ux/design-system.
+- E1.524 (node-backend): K-577, leve a parte de e2e/scripts/verificar-fronteiras.
+- E1.529 (node-backend): K-577, o prettier --check acusou YAML inválido em.
+- E1.530 (node-backend): K-577, o lote mudou código sem teste.
+- E1.532 (node-backend): K-577, a conferência da entrega acusou fora do declarado três arquivos que as E1.

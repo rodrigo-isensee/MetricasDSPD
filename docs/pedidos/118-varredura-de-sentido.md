@@ -246,6 +246,35 @@
 - E6.171 (react-frontend): K-756, teste do aviso no rótulo da barra do T2 (achado do QA na revalidação).
 - E6.172 (qa-engineer): confere o teste do rótulo da barra do K-756.
 - E6.173 (node-backend): prettier no PN-3 e no K-471.
+- E6.174 (node-backend): K-741, o E5 mostra só a previsão do portfólio e deixa de publicar data por projeto, com versão de critério.
+- E6.175 (devops-engineer): K-700 e K-745, test-pg.sh repassa os argumentos e o cache do eslint do pre-push invalida quando as dependências mudam.
+- E6.176 (tech-lead): review do K-700 e do K-745.
+- E6.177 (qa-engineer): QA do K-700 e do K-745.
+- E6.178 (node-backend): K-741 junta a branch da versão 0.9.0 dos pacotes antes dos portões.
+- E6.179 (devops-engineer): volta única do K-700 e do K-745 com os achados do review.
+- E6.180 (tech-lead): review do K-741.
+- E6.181 (qa-engineer): QA do K-741.
+- E6.182 (tech-lead): revalida o review do K-700 e do K-745.
+- E6.183 (qa-engineer): revalida o QA do K-700 e do K-745.
+- E6.184 (react-frontend): K-741 no front, o cartão do E5 mostra a previsão do portfólio e aceita as duas formas da resposta.
+- E6.185 (react-frontend): K-741 no front, o E5 sem portfolio e com a lista de projetos vazia não mostra aviso falso, e o título do catálogo fala do portfólio.
+- E6.186 (tech-lead): review do front do K-741.
+- E6.187 (qa-engineer): QA do front do K-741.
+- E6.188 (ux-designer): revisão de UX do front do K-741.
+- E6.189 (react-frontend): volta única do front do K-741 com os achados do review, do QA e da UX.
+- E6.190 (tech-lead): revalida o review do front do K-741.
+- E6.191 (qa-engineer): revalida o QA do front do K-741.
+- E6.192 (devops-engineer): K-612 e K-699, registro da correção do CronJob da coleta para quem cuida da infraestrutura e o passo que falta no roteiro de implantação.
+- E6.193 (node-backend): K-720, capacidade mensal do Apontamento não fecha com os KPIs (4 h e 1 apontamento).
+- E6.194 (react-frontend): K-774, nota na capacidade mensal do Apontamento explicando por que a soma dos meses fica abaixo dos totais.
+- E6.195 (tech-lead): review dos documentos do K-612 e do K-699, com o docs:check.
+- E6.196 (tech-lead): review do K-774.
+- E6.197 (qa-engineer): QA do K-774.
+- E6.198 (ux-designer): revisão de UX do K-774.
+- E6.199 (devops-engineer): K-612 e K-699, os três acertos de texto do review antes de o documento ir à infraestrutura.
+- E6.200 (react-frontend): volta única do K-774 com os achados do review e da UX.
+- E6.201 (tech-lead): revalida o review do K-774.
+- E6.202 (qa-engineer): revalida o QA do K-774.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -726,3 +755,63 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 02:43: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-64.md 2a05d3b7503594427449e71215efdaf4a9ee46004c0590952966bc9548d7b0dc
 - 2026-11-27 02:45: E6.173: prettier corrigido no K-471 (e4fd722ab) e no PN-3 (65a8bb54c), só formatação, no origin. Heads ao assistente (prettier-heads-jarvis.txt).
 - 2026-11-27 02:46: E6.172: QA do K-756 APROVADO (eef602b; M2 morto). K-756 ao ciclo do front (k756-lote-jarvis.txt). K-771 (prazo e semáforo do T2 abaixo de 20, só front) depois do K-756 na develop do front.
+- 2026-11-27 02:47: Quadro conferido: K-215 concluído (back e front nas develops); K-603 e K-623 em Bloqueado (perguntas ao dono); K-750 e K-771 em Entrada (dependências); K-626, K-471, K-662, K-656, K-657, K-658 em andamento com worktree.
+- 2026-11-27 02:52: brief selado docs/briefs/118-varredura-de-sentido-node-backend-54.md 609ac0924e3a77b1465cc580d261b7788cfca7be4d04164581c7ab90ec61ea0b
+- 2026-11-27 02:52: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-1.md 2833d8b403f3819c15a2e9bcf3b2661f7f2c4f7836caf1880b7d1fac8e8c2baa
+- 2026-11-27 02:52: Disparados E6.174 (K-741, back do E5 portfólio, node-backend, worktree k741) e E6.175 (K-700 e K-745, devops-engineer, worktree k700-k745).
+- 2026-11-27 02:53: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-61.md e9d4d234459d6c8ffce06c0af062518792add188490c758ef175290285305a75
+- 2026-11-27 02:53: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-65.md 2aed0a1bb51ee999829f2b6eaab540d8ad98f62f74a55621dc6332e48c7d55fc
+- 2026-11-27 02:54: E6.175 entregue (K-700 e K-745, 2818056b0 no origin): test-pg.sh repassa argumentos; selo do cache do eslint por lockfile e package.json. Review E6.176 e QA E6.177 em paralelo.
+- 2026-11-27 02:56: E6.177: QA do K-700 e K-745 APROVADO (9cafbe4e2 local; test-pg com um arquivo rodou só ele; selo do eslint real conferido; shellcheck limpo). Aguarda o review E6.176.
+- 2026-11-27 02:57: brief selado docs/briefs/118-varredura-de-sentido-node-backend-55.md 59ac7fc5298a7a185352f3492f1beab1d688b28fe455647bae7e79d68c8ed6c4
+- 2026-11-27 02:57: E6.174 entregue (K-741 back, 8651fcf0c no origin): E5 emite portfolio (Monte Carlo da biblioteca), projetos sempre vazio e obsoleto (molde aditivo), versão criterio-2026-11-27-e5-portfolio. Risco: o cartão do E5 fica sem linhas na homolog entre a subida do back e a do front (front lê projetos); o front do E5 vai logo depois da publicação dos pacotes. E6.178 junta a 0.9.0 antes dos portões.
+- 2026-11-27 02:58: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-2.md dc5e7d6cacdfc511bcade5d0f244dc7a988e54c4d89c13be93a5d25b1e922b19
+- 2026-11-27 02:58: E6.176: review do K-700 e K-745 REPROVADO (9177ffa82): A1 o -- repassado pelo pnpm faz rodar a suíte pg inteira; A2 o selo não vê pnpm install que completa o node_modules; A3 sem teste nos .test.sh. Volta única E6.179.
+- 2026-11-27 02:59: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-62.md 1a1fe77fb7f4d441231c175581dfdc7f0f4eee5661278a6921f8d2ba20333234
+- 2026-11-27 02:59: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-66.md d7fdd6c8904ae29c5bfc8b1789dbefdf64224ec0c069c2850109f6f57aded2e9
+- 2026-11-27 02:59: E6.178: K-741 com a 0.9.0 juntada (c51bb3004, changelog.d criado). Review E6.180 e QA E6.181 em paralelo.
+- 2026-11-27 03:00: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-63.md 53b5cdd21fe64dbeaae398456618dbd4471bb5a14249269743b2c002fe838712
+- 2026-11-27 03:00: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-67.md c8911efdc8f18c223c6ba9ac1622f2b2c7c0ba2e80ea9af7bda2e97ab6a404e8
+- 2026-11-27 03:00: E6.179: volta única do K-700 e K-745 entregue (cd05830ea; -- descartado, .modules.yaml no selo, 10 casos nos .test.sh). Revalidações E6.182 e E6.183.
+- 2026-11-27 03:02: E6.183: QA do K-700 e K-745 revalidado APROVADO (592d4ad1c local; test-pg com -- rodou só o arquivo; mutantes caem). Aguarda o review E6.182.
+- 2026-11-27 03:04: E6.181: QA do K-741 APROVADO (a747028dc testes, b25fae3f9 parecer, locais; 9 mutantes mortos; 10 testes caem na base). Aguarda o review E6.180.
+- 2026-11-27 03:06: E6.182: review do K-700 e K-745 revalidado APROVADO (b179fe928 no origin; 6 mutantes mortos). À fila do back (k700-lote-jarvis.txt).
+- 2026-11-27 03:07: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-44.md faa693471bae3291b97d19bddffa35cf47bfd67b0aa7006e1094a6cf9de8ddcb
+- 2026-11-27 03:07: E6.180: review do K-741 APROVADO (3ee8289a2 no origin, levou os commits do QA); A1 recomendado: o back só vai à homolog junto ou depois do front do E5 (sem ele o cartão mostra aviso falso). DECISÃO DO TIME: o front do E5 (E6.184) aceita as duas formas e sobe primeiro; o back fica segurado até lá (k741-segura-jarvis.txt).
+- 2026-11-27 03:12: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-45.md 067148b2060294220a8b9f493822bc9b5818f4eb83e653028967197350a4abd2
+- 2026-11-27 03:12: E6.184 entregue (K-741 front, fd2ab2c no gitlab-front): portfolio quando vier, forma antiga mantida, tipo local. Achado do autor: o front valida com o contrato 0.6.0, que descarta portfolio; com o back novo o cartão daria aviso falso. E6.185 trata o caso vazio e o título do catálogo. Risco de versão repetida 0.9.0 avisado ao assistente (versao-090-cuidado-jarvis.txt).
+- 2026-11-27 03:15: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-64.md 1878d938da9306443e70cb526df7014eb9d30b4d33b21eb1efcffba4de8ffb22
+- 2026-11-27 03:15: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-68.md c439a9973ad9df6652abb74ab9376b13aa83dce6f4fce39ce7d47fa6a63b6d18
+- 2026-11-27 03:15: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-12.md 5c163c860ad8bef7040df72f230d02a2b419a71be1f9591cc924de07b1e6d9f6
+- 2026-11-27 03:15: E6.185 entregue (e66f30c): caso vazio sem aviso falso e título do portfólio no catálogo. Review E6.186, QA E6.187 e UX E6.188 do front do K-741 em paralelo.
+- 2026-11-27 03:16: E6.188: UX do front do K-741 APROVADA (docs/ux/118-k741-front.md na worktree, sem commit); recomendados A1 frase do P85 no caso vazio, A2 caso vazio também com back antigo sem projeto, A3 nesta versão é jargão. Entram na volta se review ou QA pedirem.
+- 2026-11-27 03:18: E6.187: QA do front do K-741 REPROVADO (7c65fd4 local): A1 bloqueante, o caso vazio e o previsao null não conferem o selo base-E5 (mutante M1 aviso de amostra vivo). Volta única depois do review E6.186, com os recomendados da UX.
+- 2026-11-27 03:23: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-46.md 4316409908385b9576520bae47c9b8346e43bf0f96678ac3c292d50cb751a215
+- 2026-11-27 03:23: E6.186: review do front do K-741 APROVADO (73508f5), A1 selo sem teste (igual ao QA A1), A2 subida do contrato vira K-772. Volta única E6.189 com QA A1 e UX A1 a A3.
+- 2026-11-27 03:27: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-65.md 323a4a01536078d7f74bbd20d761f3d9e095a1acc2ab16c38c8c0c3ea5e2267d
+- 2026-11-27 03:27: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-69.md 7837c20356c0aa2330daef6427e3cf9a29c3da63fcfafc68ae80ad14b361495e
+- 2026-11-27 03:29: E6.191: QA do front do K-741 revalidado APROVADO (d718050 local; M1, M7, M8, M9 mortos). Aguarda o review E6.190.
+- 2026-11-27 03:30: E6.190: review do front do K-741 revalidado APROVADO (adf0b2c no gitlab-front, com o QA d718050). Três portões verdes; ao ciclo do front; o back do K-741 sai depois que o front estiver na homolog. /tmp limpo de 82% para 46% (o ciclo do front estava parado por espaço).
+- 2026-11-27 03:32: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-3.md 82d2e01f805521e4712c9b88899de389fc413b8584dcf76241b5c4b5a12f306d
+- 2026-11-27 03:32: brief selado docs/briefs/118-varredura-de-sentido-node-backend-56.md 4c63659e50e758d9fa325d28869f0af46bd4989dcf41543b83cfd70de5fb064d
+- 2026-11-27 03:32: Disparados E6.192 (K-612 e K-699, devops, documentos; o CronJob mora na infraestrutura e vira pedido pronto ao dono) e E6.193 (K-720, node-backend, capacidade do Apontamento).
+- 2026-11-27 03:32: Lote do front: K-766 fora por conflito em CartaoT7.tsx com a develop do front; junta a develop nova depois que este lote entrar.
+- 2026-11-27 03:33: DECISÃO DO TIME: K-720 (N33) não é defeito; a capacidade mensal exclui outra-area e sem pessoa por decisão registrada de 02/11 (doTime, teste em apontamento.test.ts); a pergunta P-K720-1 não passa no teste de bloqueante, porque a opção que não muda número é só texto. Cartão K-774: nota na tabela mensal explicando a diferença.
+- 2026-11-27 03:33: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-47.md 07b7af4c9cc12c1c6dfbb3d229368744584c86d1770b682fc25bf42842d30ade
+- 2026-11-27 03:34: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-66.md 4515fae21737bf4fa6ddd1548f2e2148c0d86894333411f2b15dce05c483c9c0
+- 2026-11-27 03:35: E6.192 entregue (K-612 e K-699, 1fa34fd78 no origin, só documentos; docs:check sem prova porque o devops não instala dependências). Review E6.195 roda o docs:check. Documentos sem código: só review (classe de documento).
+- 2026-11-27 03:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-67.md ac3819cb73817b8b2636c8fb6c47b640881ad722e8121ab9668407ace5eff811
+- 2026-11-27 03:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-70.md 2a847ffe8e53b04ef92fe33040079e3752185970c21bbe3734b6b3771a540eb8
+- 2026-11-27 03:36: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-13.md 3001ed38dea659b2849784627a75095776c4b5c115e0de3255133a6249c97013
+- 2026-11-27 03:37: E6.198: UX do K-774 APROVADA (docs/ux/118-k774.md na worktree, sem commit); R1 totais e total, R2 sem pessoa identificada; entram se houver volta.
+- 2026-11-27 03:38: brief selado docs/briefs/118-varredura-de-sentido-devops-engineer-4.md 0a7c335d2c92836200f15c4174d895cca5b38305eb3304f1dfb31353fcf04c02
+- 2026-11-27 03:38: E6.195: review dos documentos do K-612 e K-699 APROVADO (6f7c5912c; docs:check ok); A1 a A3 são acertos de fato no documento que vai à infraestrutura: corrigidos antes (E6.199).
+- 2026-11-27 03:39: E6.199: acertos A1 a A3 nos documentos do K-612 e K-699 (f15f30f59; docs:check ok; parecer delta: revalida não). À fila do back como documentação (k612-lote-jarvis.txt). O documento do CronJob vai ao dono de manhã para encaminhar à infraestrutura.
+- 2026-11-27 03:39: E6.197: QA do K-774 APROVADO (b0aec73 local; M1 e M2 mortos). Aguarda o review E6.196.
+- 2026-11-27 03:41: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-48.md 5ecf20f4d2bd28955cae76dd4c374f7eef1053724812efcd068d45e28d4a3f5b
+- 2026-11-27 03:41: E6.196: review do K-774 REPROVADO (3c66031): A1 eslint no-unnecessary-condition no teste novo; A2 a nota deve citar também os apontamentos. Volta única E6.200 com A1, A2 e UX R1, R2. Melhoria aplicada aos briefs: autor roda eslint e prettier nos arquivos do diff antes do commit.
+- 2026-11-27 03:43: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-68.md c49f9128c5b6671aba68bb91773e0e349a9508edf4fe9374af1aeaba45dce796
+- 2026-11-27 03:43: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-71.md b3bfe6ffb51675ec1bf2ff937ef79300cab83447c73e611bdb17bcc6a821393a
+- 2026-11-27 03:43: E6.200: volta única do K-774 entregue (991110d; eslint, prettier e tsc rc 0). Revalidações E6.201 e E6.202.
+- 2026-11-27 03:44: E6.202: QA do K-774 revalidado APROVADO (b85d5e7 local; M1 e M2 mortos). Aguarda o review E6.201.
+- 2026-11-27 03:45: E6.201: review do K-774 revalidado APROVADO (6a77d44). Três portões verdes; ao ciclo do front (k774-lote-jarvis.txt).
