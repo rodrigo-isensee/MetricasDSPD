@@ -540,6 +540,8 @@
 - E6.465 (qa-engineer): revalida o QA do W2-F8 depois da volta E6.463.
 - E6.466 (node-backend): W2-B1 back do apontamento (K-759, K-760, K-785), empilhado no K-600 modos do back.
 - E6.467 (react-frontend): volta do W2-F7 parte 1 (A1 e A2 do QA: testes com o texto antigo).
+- E6.468 (tech-lead): revalida o review do W2-F7 parte 1 depois da volta E6.467.
+- E6.469 (qa-engineer): revalida o QA do W2-F7 parte 1 depois da volta E6.467.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1608,3 +1610,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:07: brief selado docs/briefs/118-varredura-de-sentido-node-backend-90.md b93b083695dc9a4c6cb445359b9e5c328fad0628ba41276a019ecbd63597dae8
 - 2026-11-27 15:07: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-92.md 83c3affbaa93258b57486673c99cdd639c1f4ff3619f2824d9c4c09dd2bd4b3a
 - 2026-11-27 15:07: E6.464 review do W2-F8 aprovado (2bddc992, código 33e57991, outro repositório); mandado ao assistente. E6.461 QA do W2-F5 aprovado (ef7955e5; A1 recomendado: teste qa-w2f5-sair guardado em .jarvis/e6461); aguarda o review E6.460. E6.458 QA do W2-F7 reprovado (e7ad8dcd): dois testes com o texto antigo (vazio-nota-exclusao e e2e COMP-12); volta E6.467. E6.466 W2-B1 disparado, empilhado no K-600 back. Achado de ambiente: .git/config.lock antigo (19/11, vazio) impede gravar o rastreio de branch nova; worktree sai sem rastreio, sem efeito no trabalho.
+- 2026-11-27 15:08: E6.457 review do W2-F7 parte 1 reprovado pelo mesmo defeito do QA (f36b718a, outro repositório; A6 testes com o texto antigo); a volta E6.467 já em curso cobre. A3 a A5 recomendados viram cartão. Melhoria: brief de revalidação manda grep dos textos removidos pelo delta.
+- 2026-11-27 15:09: E6.460 review do W2-F5 aprovado (11d04857, código 9c3682c7, outro repositório); os três portões aprovados; mandado ao assistente. A1 recomendado (teste da linha que zera o anterior, guardado em .jarvis/e6461) vira cartão.
+- 2026-11-27 15:10: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-156.md da09d09ef1ce2a73df5aac9ad8283f8034ebd1ddd3637d5d31f98ebc02e58d0e
+- 2026-11-27 15:10: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-136.md 52182bac36ddbdd340d753dee3d62108aee33421b8378dc0f33d8a79c935e0fa
+- 2026-11-27 15:11: E6.467 volta do W2-F7 entregue (4058683a, outro repositório; testes com o texto novo, grep vazio); revalidação E6.468 e E6.469.
