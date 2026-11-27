@@ -50,13 +50,12 @@ describe('T1 e T2: nenhuma prioridade com amostra suficiente', () => {
 })
 
 describe('T2: fronteira de 20 itens', () => {
-  const semSle = { status: 'insuficiente', n: 0, minimo: 20, janela: null }
   const comN = (n: number) =>
     new FonteAjustada({
       T2: (r: { classes: { n: number; dentroDoSle: unknown }[] }) =>
         r.classes.forEach((c) => {
           c.n = n
-          c.dentroDoSle = semSle
+          c.dentroDoSle = null
         }),
     })
 
@@ -65,18 +64,27 @@ describe('T2: fronteira de 20 itens', () => {
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('SLE ainda não definido para esta prioridade.')
+      expect(li).toHaveTextContent('SLE não definido para esta prioridade (20 itens).')
       expect(li).not.toHaveTextContent('Amostra insuficiente')
     }
   })
 
-  it('n = 19: amostra insuficiente, com "19 de 20 itens mínimos"', async () => {
+  it('n = 1 sem SLE configurado: usa o singular "item"', async () => {
+    renderizarCartao(<CartaoT2 filtros={FILTROS_FLUXO} />, { fonte: comN(1) })
+    const el = await pronto('T2')
+    const itens = within(el).getAllByTestId(/^t2-/)
+    for (const li of itens) {
+      expect(li).toHaveTextContent('SLE não definido para esta prioridade (1 item).')
+    }
+  })
+
+  it('n = 19 sem SLE configurado: diz que o SLE não está definido com o n real, sem limiar de 20', async () => {
     renderizarCartao(<CartaoT2 filtros={FILTROS_FLUXO} />, { fonte: comN(19) })
     const el = await pronto('T2')
     const itens = within(el).getAllByTestId(/^t2-/)
     for (const li of itens) {
-      expect(li).toHaveTextContent('Amostra insuficiente (19 de 20 itens mínimos)')
-      expect(li).not.toHaveTextContent('SLE ainda não publicado')
+      expect(li).toHaveTextContent('SLE não definido para esta prioridade (19 itens).')
+      expect(li).not.toHaveTextContent('Sem entregas suficientes')
     }
   })
 })

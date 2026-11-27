@@ -111,7 +111,13 @@ const t2 = {
       classe: 'Crítica',
       sle: null,
       n: 10,
-      dentroDoSle: { status: 'insuficiente' as const, k: 8, n: 10, minimo: 20 as const },
+      dentroDoSle: {
+        status: 'insuficiente' as const,
+        k: 8,
+        n: 10,
+        minimo: 20 as const,
+        pct: 80,
+      },
       statusMeta: 'sem-referencia',
       estouros: { total: 0, porEtapa: [] },
     },
@@ -127,6 +133,90 @@ const t2 = {
 }
 
 describe('T2 aderência ao SLE', () => {
+  const comAmostra = (n: number, k: number) => ({
+    ...t2,
+    classes: [
+      {
+        classe: 'Crítica',
+        sle: null,
+        n,
+        dentroDoSle: {
+          status: 'insuficiente' as const,
+          k,
+          n,
+          minimo: 20 as const,
+          pct: n ? (k / n) * 100 : 0,
+        },
+        statusMeta: 'sem-referencia',
+        estouros: { total: 0, porEtapa: [] },
+      },
+    ],
+  })
+
+  it('K-756: com 5 itens o SLE aparece, com o aviso de amostra pequena e quantos entraram', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(5, 4) }))
+    const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
+    expect(linha).toHaveTextContent('4 de 5 entregues dentro do SLE: 80%')
+    expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 5 itens',
+    )
+    expect(within(await cartao('T2')).getByTestId('leitura-T2')).toHaveTextContent(
+      'Crítica: 80% dentro do SLE (amostra pequena: 5 itens).',
+    )
+  })
+
+  it('K-756: com 1 item o valor aparece com o selo no singular', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(1, 1) }))
+    const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
+    expect(linha).toHaveTextContent('1 de 1 entregues dentro do SLE: 100%')
+    expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 1 item',
+    )
+  })
+
+  it('K-756: com 19 itens e valor da API o valor aparece com o selo', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(19, 15) }))
+    const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
+    expect(linha).toHaveTextContent('15 de 19 entregues dentro do SLE')
+    expect(within(linha).getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 19 itens',
+    )
+  })
+
+  it('K-756: n maior que 0 sem pct (campo ausente) não inventa valor e diz que o SLE não está definido', async () => {
+    const dto = comAmostra(7, 5)
+    delete (dto.classes[0]!.dentroDoSle as { pct?: number }).pct
+    renderizarApp('/tatico', new FonteFixa({ T2: dto }))
+    const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
+    expect(linha).not.toHaveTextContent('%')
+    expect(linha).toHaveTextContent('SLE não definido para esta prioridade (7 itens).')
+    expect(within(linha).queryByTestId('selo-amostra-pequena')).toBeNull()
+  })
+
+  it('K-756: com 0 itens não há valor nem selo', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T2: comAmostra(0, 0) }))
+    const linha = await within(await cartao('T2')).findByTestId('t2-Crítica')
+    expect(linha).not.toHaveTextContent('%')
+    expect(linha).toHaveTextContent('Sem entregas nesta prioridade no período.')
+    expect(within(linha).queryByTestId('selo-amostra-pequena')).toBeNull()
+  })
+
+  it('K-756: em Ver como tabela, o rótulo da barra traz o aviso e o n só quando a amostra é pequena', async () => {
+    renderizarApp('/tatico', new FonteFixa({ T2: t2 }))
+    const el = await cartao('T2')
+    await userEvent.click(await within(el).findByRole('button', { name: 'Ver como tabela' }))
+    const tab = within(el).getByTestId('tabela-T2')
+    // n = 10 (< 20): o rótulo da barra leva o aviso com a contagem
+    expect(
+      within(tab).getByRole('rowheader', { name: 'Crítica (amostra pequena: 10 itens)' }),
+    ).toBeInTheDocument()
+    // n = 64 (>= 20): rótulo limpo, sem aviso
+    expect(within(tab).getByRole('rowheader', { name: 'Média' })).toBeInTheDocument()
+    expect(within(tab).getByRole('rowheader', { name: 'Alta' })).toBeInTheDocument()
+    expect(within(tab).queryByText(/Média.*amostra pequena/)).toBeNull()
+    expect(within(tab).queryByText(/Alta.*amostra pequena/)).toBeNull()
+  })
+
   it('B1: sem nenhuma prioridade publicável e a faixa sendo a maioria, a leitura diz que a maior parte está sem prioridade', async () => {
     const dto = { ...t2, semPrioridade: { n: 60, total: 100 }, classes: [] }
     renderizarApp('/tatico', new FonteFixa({ T2: dto }))
@@ -144,10 +234,15 @@ describe('T2 aderência ao SLE', () => {
     expect(padrao).toHaveTextContent('Fora da meta')
     expect(within(el).getByTestId('t2-Alta')).toHaveTextContent('Dentro da meta')
     expect(within(el).getByTestId('t2-Baixa')).toHaveTextContent(
-      'SLE ainda não definido para esta prioridade.',
+      'SLE não definido para esta prioridade (30 itens).',
     )
-    expect(within(el).getByTestId('t2-Crítica')).toHaveTextContent(
-      'Amostra insuficiente (10 de 20 itens mínimos). SLE: não publicado.',
+    const critica = within(el).getByTestId('t2-Crítica')
+    expect(critica).toHaveTextContent('8 de 10 entregues dentro do SLE: 80%')
+    expect(within(critica).getByTestId('selo-amostra-pequena')).toHaveTextContent(
+      'Amostra pequena: 10 itens',
+    )
+    expect(within(el).getByTestId('leitura-T2')).toHaveTextContent(
+      'Crítica: 80% dentro do SLE (amostra pequena: 10 itens).',
     )
     expect(padrao).toHaveTextContent('publicado em 02/03/2026')
     const mapa = within(el).getByRole('region', { name: /Estouros do SLE/ })

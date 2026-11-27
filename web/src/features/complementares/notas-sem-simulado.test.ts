@@ -17,7 +17,7 @@ describe('notas sem texto de dado fictício', () => {
       'Os grupos se sobrepõem: um P1 pode ter contorno.',
     )
     expect(NOTAS_TATICO.T2.cuidados).toBe(
-      'O prazo combinado (SLE) é um valor de configuração com data de publicação; só é válido após 60 dias de dados limpos e 20 itens por prioridade. Enquanto o dono não aprovar os prazos, o SLE fica não definido. A contagem dos 60 dias recomeça desde a troca de critério marcada no gráfico, quando a separação passou a ser pela prioridade do cartão.',
+      'O prazo combinado (SLE) é um valor de configuração com data de publicação; só é publicado após 60 dias de dados limpos e 20 itens por prioridade (a aderência, já, aparece desde 1 entrega com o aviso de amostra pequena). Enquanto o dono não aprovar os prazos, o SLE fica não definido. A contagem dos 60 dias recomeça desde a troca de critério marcada no gráfico, quando a separação passou a ser pela prioridade do cartão.',
     )
     expect(NOTAS_TATICO.T3.cuidados).toBe(
       'Contar cards distorce quando os tamanhos diferem muito; use o tempo de ciclo (do início à entrega) para conferir. Critério com data: o Enabler passou a ser Habilitador em 17/11/2026 (marca no gráfico).',
@@ -36,6 +36,16 @@ describe('notas sem texto de dado fictício', () => {
     )
     expect(NOTAS_COMPLEMENTARES.E8.cuidados).toBe(
       'Não mostra nem avalia pessoas. Não há filtro por equipe nem por sistema, para não apontar quem entrega.',
+    )
+  })
+
+  it('o Como é calculado do T2 traz o P85 do ciclo e a aderência desde a primeira entrega com aviso', () => {
+    const texto = NOTAS_TATICO.T2.comoSeCalcula
+    expect(texto).toContain(
+      'é o prazo seguro (P85) do ciclo, contado do início do trabalho até a entrega (sem a fila anterior ao início, ao contrário do lead time do T1)',
+    )
+    expect(texto).toContain(
+      'A aderência aparece desde a primeira entrega e, com poucas entregas, vem marcada como "amostra pequena" com o número de itens: leia como indício, não como conclusão.',
     )
   })
 })
