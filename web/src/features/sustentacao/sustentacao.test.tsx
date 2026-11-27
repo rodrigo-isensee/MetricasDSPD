@@ -4,7 +4,7 @@ import { TEXTO_NOTA_S1 } from '@metricas-dspd/contratos'
 import { describe, expect, it } from 'vitest'
 import { fonteDeTeste, renderizarApp } from '@/test/helpers'
 import { LIMITE_LINHAS } from '@/components/ui'
-import { fmtPrazo, fmtHU } from './formatar'
+import { fmtPrazo, fmtPrazoLegivel, fmtHU } from './formatar'
 import { NotaForaDoFluxo } from './components/comuns'
 import { limiteEspera } from '@/test/espera'
 
@@ -458,5 +458,132 @@ describe('S3 empilhado com o total do mês primeiro (K-604)', () => {
     }
     expect(porMes.size).toBeGreaterThan(0)
     for (const { total, soma } of porMes.values()) expect(soma).toBe(total)
+  })
+})
+
+describe('K-709: S1 com valor medido em unidade legível e eixo sem milhares de %', () => {
+  it('fmtPrazoLegivel sobe de minutos para horas e de horas para dias; o alvo não muda', () => {
+    expect(fmtPrazoLegivel(0.25, 'min', 'corrido', 8.8)).toBe('15 min corridos')
+    expect(fmtPrazoLegivel(23.29, 'min', 'corrido', 8.8)).toBe('23,29 h corridas')
+    expect(fmtPrazoLegivel(108.1, 'min', 'corrido', 8.8)).toBe('4,5 dias corridos')
+    expect(fmtPrazoLegivel(9.41, 'h', 'util', 8.8)).toBe('9,41 h úteis')
+    expect(fmtPrazoLegivel(0.5, 'min', 'corrido', 8.8)).toBe('30 min corridos')
+  })
+
+  it('fmtPrazoLegivel concorda o singular de hora com o relógio: 1 h fica no singular, 1,5 h no plural', () => {
+    expect(fmtPrazoLegivel(1, 'min', 'util', 8.8)).toBe('1 h útil')
+    expect(fmtPrazoLegivel(1.5, 'min', 'util', 8.8)).toBe('1,5 h úteis')
+    expect(fmtPrazoLegivel(1, 'min', 'corrido', 8.8)).toBe('1 h corrida')
+    expect(fmtPrazoLegivel(1.5, 'min', 'corrido', 8.8)).toBe('1,5 h corridas')
+  })
+
+  it('P2 com 1.397 min no primeiro atendimento sai em horas e o eixo vira "vezes o alvo"', async () => {
+    const fonte = Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r) as { prioridades: Record<string, unknown>[] }
+          if (id === 'S1') {
+            const l = c.prioridades.find((x) => x['prioridade'] === 'P2') as
+              Record<string, Record<string, unknown>> | undefined
+            if (!l) throw new Error('S1 de teste sem a linha P2')
+            const m = l['primeiroAtendimento']
+            if (!m) throw new Error('S1 de teste sem primeiroAtendimento')
+            m.exibirEm = 'min'
+            m.unidade = 'corrido'
+            m.alvoHoras = 0.5
+            m.estatistica = {
+              status: 'ok',
+              valor: { p50: 23.29, p85: 108.1, p95: 240, media: 30 },
+            }
+            m.razaoMediana = 46.58
+            m.razaoP85 = 216.2
+          }
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+    renderizarApp('/sustentacao?mock=sem-calibracao', fonte)
+    const s1 = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(s1).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
+    const mtta = within(s1).getByTestId('s1-mtta')
+    expect(mtta).not.toHaveTextContent(/1\.397|22\.000/)
+    expect(mtta).toHaveTextContent('23,29 h corridas')
+    expect(mtta).toHaveTextContent('4,5 dias corridos')
+    expect(mtta).not.toHaveTextContent(/\d\.\d{3}%/)
+  })
+})
+
+describe('K-709: fronteira de 1.000% e eixo em vezes o alvo', () => {
+  const comRazao = (razao: number) =>
+    Object.create(fonteDeTeste, {
+      obter: {
+        value: async (id: string, ...resto: unknown[]) => {
+          const r = await (
+            fonteDeTeste.obter as (...a: unknown[]) => Promise<Record<string, unknown>>
+          )(id, ...resto)
+          const c = structuredClone(r) as { prioridades: Record<string, unknown>[] }
+          if (id === 'S1') {
+            for (const l of c.prioridades) {
+              const m = l['primeiroAtendimento'] as Record<string, unknown> | undefined
+              if (m) {
+                m['razaoMediana'] = razao
+                m['razaoP85'] = razao
+              }
+            }
+          }
+          return c
+        },
+      },
+    }) as typeof fonteDeTeste
+
+  const eixo = async (razao: number) => {
+    renderizarApp('/sustentacao?mock=sem-calibracao', comRazao(razao))
+    const s1 = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(s1).toHaveAttribute('data-estado', 'ok'), {
+      timeout: limiteEspera(8000),
+    })
+    return within(s1).getByTestId('s1-mtta')
+  }
+
+  it('999% do alvo (9,99 vezes) ainda fica no eixo em percentual', async () => {
+    const mtta = await eixo(9.99)
+    expect(mtta).toHaveTextContent('Alvo (100%)')
+    expect(mtta).not.toHaveTextContent('Alvo (1×)')
+  })
+
+  it('1.000% do alvo (10 vezes) passa ao eixo em vezes o alvo, com a referência em 1×', async () => {
+    const mtta = await eixo(10)
+    expect(mtta).toHaveTextContent('Alvo (1×)')
+    expect(mtta).not.toHaveTextContent('Alvo (100%)')
+  })
+})
+
+describe('K-715: a ancora do Resumo abre o S1 recolhido', () => {
+  it('chegar por /operacional?cadencia=sustentacao#s1 mostra o prazo por prioridade, sem Recolhido.', async () => {
+    renderizarApp('/operacional?cadencia=sustentacao#s1', undefined, undefined, {
+      grandesRecolhidos: true,
+    })
+    const s1 = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(within(s1).getByTestId('s1-mtta')).toBeInTheDocument(), {
+      timeout: limiteEspera(8000),
+    })
+    expect(within(s1).queryByTestId('resumo-recolhido-S1')).toBeNull()
+    expect(within(s1).getByTestId('recolher-S1')).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('sem ancora, o S1 continua abrindo recolhido', async () => {
+    renderizarApp('/operacional?cadencia=sustentacao', undefined, undefined, {
+      grandesRecolhidos: true,
+    })
+    const s1 = await screen.findByTestId('metrica-S1', undefined, { timeout: limiteEspera(8000) })
+    await waitFor(() => expect(within(s1).getByTestId('recolher-S1')).toBeInTheDocument(), {
+      timeout: limiteEspera(8000),
+    })
+    expect(within(s1).getByTestId('recolher-S1')).toHaveAttribute('aria-expanded', 'false')
   })
 })

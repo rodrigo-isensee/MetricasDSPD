@@ -131,34 +131,38 @@ export function ProvedorRecolhidos({ painel, children }: { painel: string; child
     }),
     [recolhidos, alternar, abertosGrandes, alternarGrande, restaurar, montados, registrar],
   )
-  const noRoteador = useInRouterContext()
   return (
     <Ctx.Provider value={valor}>
-      {noRoteador && <AbrirPelaAncora v={valor} />}
+      <AbrirGrandePorAncora />
       {children}
     </Ctx.Provider>
   )
 }
 
 /**
- * Chegar por uma âncora (`#s1`, vinda do Resumo) abre o cartão recolhido que ela nomeia (K-715): sem isso a página rola
- * até um "Recolhido." e a pessoa não vê o que veio buscar. Vale uma vez por âncora (o cartão pode montar depois, em
- * chunk próprio); recolher de novo depois não reabre. Não renderiza nada.
+ * Chegar por uma ancora (#s1) a um cartao grande, que abre recolhido, abre o cartao e rola ate ele (K-715):
+ * o link do Resumo para o prazo por prioridade nao pode cair num "Recolhido." sem o conteudo prometido.
+ * Fora de um roteador (testes isolados) nao faz nada.
  */
-function AbrirPelaAncora({ v }: { v: ValorRecolhidos }) {
+function AbrirGrandePorAncora() {
+  return useInRouterContext() ? <AbrirPorHash /> : null
+}
+
+function AbrirPorHash() {
   const { hash } = useLocation()
+  const v = useContext(Ctx)
+  const alternarGrande = v?.alternarGrande
+  const codigo = hash.replace(/^#/, '').toUpperCase()
+  const alvo = CODIGO_CARTAO.test(codigo) && cartaoGrande(codigo) ? codigo : null
+  const montado = alvo !== null && !!v?.montados.has(alvo)
+  const jaAberto = alvo !== null && !!v?.abertosGrandes.has(alvo)
   const tratado = useRef<string | null>(null)
-  const id = hash.slice(1).toLowerCase()
-  const montado = [...v.montados.keys()].find((c) => c.toLowerCase() === id)
   useEffect(() => {
-    if (montado === undefined || tratado.current === id) return
-    tratado.current = id
-    const grande = cartaoGrande(montado)
-    const recolhido = grande ? !v.abertosGrandes.has(montado) : v.recolhidos.has(montado)
-    if (!recolhido) return
-    if (grande) v.alternarGrande(montado)
-    else v.alternar(montado)
-  }, [v, id, montado])
+    if (!alvo || !montado || tratado.current === hash) return
+    tratado.current = hash
+    if (!jaAberto) alternarGrande?.(alvo)
+    document.getElementById(alvo.toLowerCase())?.scrollIntoView({ block: 'start' })
+  }, [alvo, montado, jaAberto, hash, alternarGrande])
   return null
 }
 

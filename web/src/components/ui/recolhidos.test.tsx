@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { Link, MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CATALOGO_CARTOES } from '@metricas-dspd/contratos'
 import {
@@ -506,6 +506,57 @@ describe('memória corrompida ou fora do formato', () => {
     render(<Painel />)
     await userEvent.click(screen.getByRole('button', { name: 'Restaurar cartões recolhidos' }))
     expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
+  })
+})
+
+describe('K-715: âncora na URL e cartão grande', () => {
+  const comHash = (hash: string, codigo: string, titulo: string) => (
+    <MemoryRouter initialEntries={[`/operacional${hash}`]}>
+      <ProvedorRecolhidos painel="operacional">
+        <main>
+          <Cartao codigo={codigo} titulo={titulo} />
+        </main>
+      </ProvedorRecolhidos>
+    </MemoryRouter>
+  )
+
+  it('âncora de cartão grande abre o cartão recolhido, sem gravar na memória', async () => {
+    render(comHash('#t7', 'T7', 'Itens maiores'))
+    expect(await screen.findByText('corpo do gráfico')).toBeInTheDocument()
+    expect(memoria()).toBeNull()
+  })
+
+  it('âncora com o cartão já aberto não o fecha', async () => {
+    render(
+      <MemoryRouter initialEntries={['/operacional']}>
+        <ProvedorRecolhidos painel="operacional">
+          <Link to="#t7">Ir ao cartão</Link>
+          <main>
+            <Cartao codigo="T7" titulo="Itens maiores" />
+          </main>
+        </ProvedorRecolhidos>
+      </MemoryRouter>,
+    )
+    const u = userEvent.setup()
+    await u.click(screen.getByRole('button', { name: 'Expandir cartão: Itens maiores' }))
+    expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
+    await u.click(screen.getByRole('link', { name: 'Ir ao cartão' }))
+    expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Recolher cartão: Itens maiores' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
+  it('âncora de cartão que não é grande (#o3) não mexe em nada', () => {
+    render(comHash('#o3', 'O3', 'Tempo de ciclo'))
+    expect(screen.getByText('corpo do gráfico')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Recolher cartão: Tempo de ciclo' })).toBeVisible()
+  })
+
+  it('âncora que não é código de cartão (#xyz) deixa o grande recolhido', () => {
+    render(comHash('#xyz', 'T7', 'Itens maiores'))
+    expect(screen.queryByText('corpo do gráfico')).toBeNull()
   })
 })
 
