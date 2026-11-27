@@ -595,6 +595,8 @@
 - E6.520 (tech-lead): code review do K-714 no front.
 - E6.521 (qa-engineer): QA do K-714 no front.
 - E6.522 (ux-designer): revisão do texto do K-714 e especificação da Tendência da Sustentação pela decisão 11a (resto do K-639).
+- E6.523 (tech-lead): revalida o review do W3-2 depois da volta E6.518.
+- E6.524 (qa-engineer): revalida o QA do W3-2 depois da volta E6.518.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1785,3 +1787,6 @@ DECISÃO DO DONO (2026-11-27 16:22): resposta do dono à pergunta das 16:18, pel
 - 2026-11-27 16:29: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-145.md 4c57e960be43c474be9fdf315042de327f292f17705eecf17bef8b85053bb345
 - 2026-11-27 16:29: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-27.md 642837ae0fbabcda0d6c2ac69692534e63a4a6e43784a364431689c503eef863
 - 2026-11-27 16:29: E6.506 K-714 entregue no front (6dfbb8cd, outro repositório); portões E6.520 a E6.522. K-639: o listado já entrou pelo L11; sobra a Tendência da Sustentação (regra antiga dos 20), especificação de UX em E6.522.
+- 2026-11-27 16:31: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-171.md 1f7b8b29264d8d1493b81d401cfd73d0f260c456bc2c4af5b06e9df99e17397d
+- 2026-11-27 16:31: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-146.md 9a2d619a6ecb575a3c2d602554cb1785cd026213b62984e48368858392ac5508
+- 2026-11-27 16:31: E6.518 volta do W3-2 (efd6a6685; a tendência deixa fora o sem agente, número igual ao de antes); revalidação E6.523 e E6.524. E6.522 UX: texto do K-714 aprovado com A1 recomendado (foi aberto); especificação da Tendência da Sustentação pela 11a em docs/ux/118-tendencia-sustentacao-11a.md, com o alerta de que contarAvaliadasS2, NENHUMA e baseChamados repetem a regra antiga (mesmo lote no front, cartão novo).
