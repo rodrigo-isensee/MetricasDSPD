@@ -275,6 +275,7 @@
 - E6.200 (react-frontend): volta única do K-774 com os achados do review e da UX.
 - E6.201 (tech-lead): revalida o review do K-774.
 - E6.202 (qa-engineer): revalida o QA do K-774.
+- E6.203 (agile-coach): conciliação da Entrada do quadro com o que já está nas develops e na homolog, e a lista dos cartões que podem começar já.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -815,3 +816,5 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 03:43: E6.200: volta única do K-774 entregue (991110d; eslint, prettier e tsc rc 0). Revalidações E6.201 e E6.202.
 - 2026-11-27 03:44: E6.202: QA do K-774 revalidado APROVADO (b85d5e7 local; M1 e M2 mortos). Aguarda o review E6.201.
 - 2026-11-27 03:45: E6.201: review do K-774 revalidado APROVADO (6a77d44). Três portões verdes; ao ciclo do front (k774-lote-jarvis.txt).
+- 2026-11-27 03:49: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-7.md cc6fc4d462d746146f8b1c36ee4df497571e1255e1d2a8e22ceef9a9269ad138
+- 2026-11-27 03:49: E6.203 disparado (agile-coach): conciliar a Entrada com as develops e a homolog (K-620 e K-593 L4/L5 já publicados em 25/11 seguem na Entrada) e devolver a fila do que pode começar já.

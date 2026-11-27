@@ -32,6 +32,7 @@
 - E2.9 (tech-lead): code review do B2 do 117 no head e07f5a8ad, e o PR de documentação da Emenda C4 na ADR 0003 (A17) antes do merge do B2.
 - E2.10 (qa-engineer): QA do B2 do 117 no head e07f5a8ad, com a leitura de C4 refeita com a máquina ociosa.
 - E2.11 (software-architect): revisa o texto da Emenda C4 na ADR 0003 escrito pelo tech-lead no E2.9 (ADR 0040, Decisão 7: o texto é do arquiteto), antes do PR de documentação.
+- E2.12 (node-backend): K-701, diagnóstico de desempenho.test.ts e preparar-versao.pg que falharam sob carga num PR só de documentação.
 
 ## Decisões do usuário (registro literal)
 ORDEM DO DONO (2026-11-26 11:47): Dono 26/11 ~11:50 via assistente; cartão K-665 → "preciso poder escolher na aba preferencias alem das metricas ativas quais ficam exibidas e quais vao para o escondido em metricas complementares" · cartão: E1
@@ -76,3 +77,5 @@ DECISÃO DO DONO (2026-11-26 14:09): recibo confirmado: "Nao e isso, eu quero so
 - 2026-11-26 15:03: E2.11 arquiteto aprovou o texto da Emenda C4 na ADR 0003 com dois ajustes de clareza (percepção sem marcação; C4-aberta medida com a marcação padrão). PR de documentação separado pedido ao assistente, antes do merge do B2.
 - 2026-11-26 15:42: Emenda C4 da ADR 0003 mesclada na develop (MR !258, pipeline verde, 95b19bafb). O B2 só espera a leitura de C4 com a máquina ociosa.
 - 2026-11-26 17:35: Leitura de C4 do B2 com a máquina ociosa (load 0,3): fechada pior caso 160 ms (orçamento 300), aberta 173 ms (450); fator 2,00 constante nesta máquina. DECISÃO DO TIME: leitura aceita (valores bem abaixo do orçamento mesmo inflados); o B2 entra no lote depois do B1.
+- 2026-11-27 03:54: brief selado docs/briefs/117-preferencias-exibidas-node-backend-6.md ce81202997d32fcef4ed90dd8d0a6afe8f1036f80d809d609e016e0ab5861233
+- 2026-11-27 03:54: E2.12 disparado: K-701 (diagnóstico de desempenho.test.ts e preparar-versao.pg instáveis sob carga), node-backend, worktree k701.

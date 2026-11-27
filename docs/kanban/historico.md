@@ -1050,3 +1050,12 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-25T09:41:35-03:00 | K-598 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
 | 2026-11-25T09:41:35-03:00 | K-594 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
 | 2026-11-25T09:41:36-03:00 | K-599 | Empatizar e definir | Entrada | 113 E18.94: conciliação do quadro com o Histórico do pedido |
+| 2026-11-27T03:56:41-03:00 | K-593 | Entrada | Pronto | 118 E6.203: L1 63575830b e L4/L5 35c65e645 na origin/develop do back; Historico 113 25/11 22:33 (!238) e 23:03 (homolog publicada) · custo total: 3046147480 tokens |
+| 2026-11-27T03:58:54-03:00 | K-567 | Entrada | Pronto | 118 E6.203: L2 8a84f4b31 (merge f208dd2aa) na origin/develop do back; Historico 113 25/11 22:44 (!240) e 23:03 (homolog) · custo total: lacuna |
+| 2026-11-27T03:58:56-03:00 | K-655 | Entrada | Pronto | 118 E6.203: c632114 na gitlab-front/develop (merge 0d537ab, !160); Historico 113 26/11 11:33 e 11:39 (homolog) · custo total: lacuna |
+| 2026-11-27T03:58:58-03:00 | K-584 | Entrada | Pronto | 118 E6.203: 6f84017 na gitlab-front/develop; Historico 112 23/11 22:49 e 22:59 (homolog) · custo total: lacuna |
+| 2026-11-27T03:58:59-03:00 | K-566 | Entrada | Pronto | 118 E6.203: f2b3ebf na gitlab-front/develop (sem VALIDADE_MS no codigo do front); Historico 113 25/11 14:27; web/ do back congelado (ADR 0038) · custo total: lacuna |
+| 2026-11-27T03:59:00-03:00 | K-637 | Entrada | Pronto | 118 E6.203: 29478f0 na gitlab-front/develop (61b3e10 no lote B2); Historico 113 25/11 22:11 e 22:17 (homolog) · custo total: lacuna |
+| 2026-11-27T03:59:01-03:00 | K-643 | Entrada | Pronto | 118 E6.203: d2be905 na gitlab-front/develop; Historico 113 25/11 10:07 (review) e lote do front · custo total: lacuna |
+| 2026-11-27T03:59:02-03:00 | K-622 | Entrada | Pronto | 118 E6.203: a9ac2dd na gitlab-front/develop; back do O1 em 02c146c9c na origin/develop · custo total: lacuna |
+| 2026-11-27T03:59:03-03:00 | K-537 | Entrada | Pronto | 118 E6.203: de021f4 na gitlab-front/develop; Historico 112 22/11 05:33 (MR !100, develop do front 9303e334) · custo total: lacuna |
