@@ -363,6 +363,11 @@
 - E6.288 (tech-lead): review do pacote Q1 (K-673 e K-792).
 - E6.289 (qa-engineer): QA do pacote Q1 (K-673 e K-792).
 - E6.290 (node-backend): Apontamento devolve 500 na homolog (pedido do dono, urgente).
+- E6.291 (react-frontend): K-766 junta a develop do front (conflito no portão).
+- E6.292 (tech-lead): revalidação da regularidade B2 (K-789) depois do merge da develop.
+- E6.293 (tech-lead): revalidação dos tipos com o nome real (K-791) depois do merge da develop.
+- E6.294 (tech-lead): revalidação rápida do K-766 depois do merge da develop do front.
+- E6.295 (node-backend): K-758 e K-762 com as decisões do dono de 10:05.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -416,6 +421,8 @@ DECISÃO DO DONO (2026-11-26 21:20): P-K728-1, dono 26/11 21:20 via assistente: 
 DECISÃO DO DONO (2026-11-26 21:21): P-BD-2, dono 26/11 21:21 via assistente: S11 (K-713), conversão em Registro de Problema só sobre P1, P2 e contorno, com versão de critério datada (T2.6). → "1a. A conversao do S11 passa a olhar so P1, P2 e contorno, a mesma base do cabecalho (84), com data marcada." · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a decisão 7a do T4 vale também para o O7. → "1a. Igual ao T4: a meta do O7 vale para os meses mostrados e o texto deixa de falar em trimestre." · atributos: confere=seguro; forge=0.47.18
 ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: meta nova, os 99 cartões na HML até 12h; os desenvolvimentos nunca param; acabou o sinal de lote (agentes rodam os testes que precisarem, paralelismo máximo); back por merge individual de cada aprovado, sem lote integrado; front segue no ciclo de lote; priorizar pacotes de cartões pequenos por branch." · cartão: E5
+DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: prazo que some e volta com outra data conta 1 replanejamento (P-K758-1) → "K-758 = a" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o número interno só quando o nome é único; repetido vira Em andamento (1) e (2) (P-K762-1) → "K-762 = a" · atributos: confere=rapido; forge=0.47.19
 
 ## Histórico
 - 2026-11-26 13:42: pedido aberto pela ordem do dono; cartão K-669; E1.1 (software-architect) a disparar.
@@ -1076,3 +1083,17 @@ ORDEM DO DONO (2026-11-27 07:54): "Ordem do dono 27/11 ~07:50 via assistente: me
 - 2026-11-27 09:58: brief selado docs/briefs/118-varredura-de-sentido-node-backend-60.md 59645691a34ea2b6ae17b467312c6b347781499bf1a7c6f86f21ff0d07cb649f
 - 2026-11-27 10:00: 09:55: WSL reiniciado pelo dono (carga 48); /tmp limpo; caíram K-567 L3b, K-577 L1, K-789 e K-791, relançados com teste leve (E18.474 a E18.476, E1.571). Pedido do dono 09:40: a aba de apontamento está com erro (500 na homolog 48f78ac0); E6.290 (node-backend). E6.286 e E6.285 K-561 aprovado; E6.287 D1 aprovado; aprovações ao assistente (k561-d1). Front no portão rápido desde 09:37; K741F mesclado (!168).
 - 2026-11-27 10:01: PACOTES-090 mesclado na develop do back pelo portão rápido (!278, c63a7b1f, pipeline 194056 verde): pacotes 0.9.0 na develop; libera K-695 (merge da develop e openapi), PN-4, K-663, K-768, PN-6 e o grupo 0.9.1.
+- 2026-11-27 10:01: TABELAS-L4B mesclado na develop do front pelo portão rápido (!169, 789c36ac, pipeline 194057 verde).
+- 2026-11-27 10:02: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-65.md ef5bb482e0e56314ad5f02219ddac7cd5212ec49737a5da146f3906304044328
+- 2026-11-27 10:02: D1 mesclado pelo caminho rápido (MR !279, a0fce118a). K766 recusado pelo portão por conflito com a develop do front (CartaoT7.tsx e plurais-e-rotulos.test.tsx), volta E6.291.
+- 2026-11-27 10:03: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-97.md 6559855d60b2214f4e2e842a0d614ba16bb602678b0c2a93bcb48f03d6a2a0d2
+- 2026-11-27 10:03: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-98.md 7075ec52d49bcb4176d39a6ad7c9df53c475f1edf15aa2641b365019acb1ce4f
+- 2026-11-27 10:05: Retomadas: K-789 junta a develop (563b75c59), revalidação E6.292; K-791 junta (eab9394c6), revalidação E6.293; K-577 L1 volta feita (bc0137004), portões E1.572 a E1.575; K-567 L3b junta a develop (538b26662, migração 0052; pg e db:sql pendentes sem banco). K-623b desenho final pronto (E18.473), review E18.477.
+- 2026-11-27 10:06: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-99.md ad78415c4de0445ac0e2e9163a145acfb85e80367ec94683a20123f2efd5ed3c
+- 2026-11-27 10:07: Portão rápido: FB mesclado no front (!170, b08a8348); PN-1 mesclado no back (!280, 7e037c70). Q1 aprovado (review c9c86ace, QA c46cc20e) e enviado ao portão do front; K-673 fecha; K-792 segue aberto (falta rodar o caso semanal 24 vezes gravando display, minHeight e className). K-766 resolveu o conflito (6fabd26f); revalidação E6.294.
+- 2026-11-27 10:09: brief selado docs/briefs/118-varredura-de-sentido-node-backend-61.md 2e62c3cb449940710a60b62df94b101be667f3b7e7b8ac2e9336cdd75ccf1918
+- 2026-11-27 10:10: Decisões do dono 10:05 gravadas nos pedidos: K-603 b e K-618 a (113), K-757 a e K-510 a (112), K-758 a e K-762 a (118). Em andamento: K-758 e K-762 (E6.295), K-510 (E1.576 do 112). K-603, K-757 e K-618 a seguir. E1.574 devops do K-577 L1 aprovado (f21b63aa6).
+- 2026-11-27 10:12: E6.294 K-766 revalidado aprovado no head 6fabd26f (c2d0cabc; patch idêntico ao aprovado); reenviado ao portão do front. K-623b desenho aprovado e enviado ao caminho rápido de docs.
+- 2026-11-27 10:13: Portão rápido: P12-10 (K-561) no front (!171, e7176976); K-705-L1 no back (!281, e063489d).
+- 2026-11-27 10:13: E6.290: causa do 500 do Apontamento não achada no código; banco de teste com o dado do B1 dá 200 (37 provas pg verdes; teste novo sem commit em ap500). Hipótese: tempo esgotado (statement_timeout 10 s, sqlstate 57014) depois da atualização em massa do B1. Revert do B1 pronto só local (97350d64c), não recomendado sem prova. Pedido ao dono/DevOps a linha de log com erro e sqlstate (ap500-log).
+- 2026-11-27 10:14: Portão rápido: Q1 no front (!172, 2e28139e); K-623b desenho na develop pelo caminho rápido de docs (MR !282, ed0deae6d).

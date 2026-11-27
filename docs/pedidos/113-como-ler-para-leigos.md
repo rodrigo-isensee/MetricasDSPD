@@ -759,6 +759,9 @@ DECISÃO DO DONO (2026-11-23 14:23): recibo confirmado: "1a" (todo cartão que a
 - E18.474 (node-backend): retoma o merge do K-567 L3b.
 - E18.475 (node-backend): retoma o merge da regularidade B2 (K-789).
 - E18.476 (node-backend): retoma o merge dos tipos com o nome real (K-791).
+- E18.477 (tech-lead): K-623b, commit e review do desenho final.
+- E18.478 (node-backend): K-603, o E7 separa as naturezas igual ao T3.
+- E18.479 (node-backend): K-618, marca de correção com 19/11.
 
 ## Etapas arquivadas
 Fechadas, com o texto em docs/pedidos/arquivo/113-como-ler-para-leigos.md.
@@ -934,6 +937,8 @@ DECISÃO DO DONO (2026-11-27 09:32): 27/11 09:25, pelo assistente → "K-620: 1a
 DECISÃO DO DONO (2026-11-27 09:32): K-623b 2.1, 27/11 09:27, pelo assistente: Construção Pronta é fila depois da construção; Testes Unifique em Teste da equipe da Unifique → "Contrucao pronta e a fila apos ser contruido entao e fila. o segundo pode ser como voce falou" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 09:32): 27/11 09:28, pelo assistente: bug aberto depois da entrega continua como Produção e mostra também a etapa onde o card estava → "K-623b 2.2 = recomendacao" · atributos: confere=rapido; forge=0.47.19
 DECISÃO DO DONO (2026-11-27 09:32): K-623b 2.3, 27/11 09:29, pelo assistente: Aguardando Review, Pronto CR e Aguardando teste viram etapas próprias de espera → "separadas de espera" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: o E7 passa a separar as naturezas igual ao T3; mudança de cálculo com data marcada (P-K603-2) → "K-603 = b" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: gravar marca de correção com 19/11 sem apagar a antiga (P-K618-1) → "K-618 = a" · atributos: confere=rapido; forge=0.47.19
 
 ## Histórico
 - 2026-11-23 14:23: pedido aberto; recibo confirmado pelo dono (1a). Cartão K-586. Discovery E1.1 com o ux-designer.
@@ -2657,3 +2662,7 @@ DECISÃO DO DONO (2026-11-27 09:32): K-623b 2.3, 27/11 09:29, pelo assistente: A
 - 2026-11-27 09:59: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-194.md 0b5f36ace6fd7965358d6383a49ad954e2fa50d09f62bc132ebd3c8cbbc1a8a3
 - 2026-11-27 09:59: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-195.md 2662ac0570347817e2a2d51a6dc22e95e6ab79cd89f79466e49bfd5b698d5950
 - 2026-11-27 09:59: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-196.md a67e9a06c93d0f5b56100253bf4cca66c48c8ae064bb6705485936edd45798b7
+- 2026-11-27 10:04: brief selado docs/briefs/113-como-ler-para-leigos-tech-lead-217.md b89a2d4385c2aececd3ee3529a91fa4c728725ae932fdfb2308aec20f6ffd8eb
+- 2026-11-27 10:12: E18.477 review do desenho do K-623b aprovado (cf360a6ab; 22 etapas, 11 de atividade e 11 de espera); recomendados A1 a A3 viram cartão (A3: Ready to Archive e Reavaliar vão ao L0 com o coluna_id). Aprovado para o caminho rápido de docs.
+- 2026-11-27 10:14: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-197.md ccd77a7d07c8c49366d587f5635da7c80a856525163ca31c1f8361192abb710e
+- 2026-11-27 10:14: brief selado docs/briefs/113-como-ler-para-leigos-node-backend-198.md 9bc5fc35e1ad1b15f7ec88e6507fd228932dfdd0e9e0c9071c171b1746a6a89e

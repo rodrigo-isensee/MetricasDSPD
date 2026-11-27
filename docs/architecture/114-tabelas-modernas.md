@@ -147,3 +147,58 @@ Nenhuma fica manual. Matriz ganha só o visual (CA-13).
 Cada lote é um PR revertível sozinho. Se o seletor ou a ordenação gerar defeito em produção, `git revert` do lote volta ao
 comportamento anterior sem migração de dados (tudo é estado de tela). Se o F6 estourar, os lotes L1 a L3 voltam até a
 medida caber.
+
+## 11. Conferência do L2 e orçamento do L3 (E2.10)
+Autor: software-architect · 2026-11-26 · lido: diff do L2 (`c924748`, worktree `front-114-l1`, em cima do L1 `352f959`),
+`web/scripts/size.mjs`, `web/vite.config.ts` e o `web/dist` do build do L2 na mesma worktree. Só leitura; nada medido de
+novo (os números de tamanho são os do autor).
+
+### 11.1 Contrato do L2 contra a seção 3
+| Peça (seção 3) | No L2 | Veredito |
+|---|---|---|
+| Valor de ordenação | `ordenar?: TipoOrdem` na coluna; `celula(exibir, valor)` (classe `CelulaOrdenavel`), `LinhaTabela = Record<string, ReactNode \| CelulaOrdenavel>`; primitiva vale por si (`valorDaCelula`) | conforme |
+| Coluna que não ordena | sem `ordenar`: sem botão e sem `aria-sort` (teste CA-4/CA-5) | conforme |
+| Amostra pequena e `null` | `amostraInsuficiente(indiceOriginal)` e `null` no fim nos dois sentidos, ordem original entre eles; número ou data inválidos também vão ao fim | conforme (a extensão para inválidos é coerente com o "—") |
+| Tabela com pessoa | `comPessoa`: aviso do CA-16 só com coluna `numero` ativa; não há barra, posição nem destaque no componente | conforme no L2; a guarda da barra (CA-15) passa ao L3, com teste |
+| Ordem fixa | sem botão, sem `aria-sort`, sem seletor (CA-13) | conforme |
+| Título rico (`cabecalho`) | ausente | conforme: é do L5c (seção 4) |
+| Estado | `useState` local; nada guardado; remontar volta à ordem padrão (CA-9) | conforme; P3 segue a suposição do plano (a ordem vale enquanto a tabela está montada e reaplica quando as linhas mudam) |
+| Ordem padrão e comparação | ordem de chegada; `Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true })`; ordenação estável; ordena todas as linhas antes do corte | conforme |
+
+Contrato aprovado para o L3 e o L4. Um cuidado para o L4 (achado A1): coluna `ordenar: 'numero'` com célula primitiva de
+texto formatado ("1,5 h") não tem valor numérico e cai inteira no fim, sem erro. Toda coluna numérica formatada no L4
+usa `celula()`, e o teste de cada painel ordena ao menos uma coluna numérica e confere a primeira linha.
+
+O teto de linhas do L2 (cerca de 240 contra 150) é do review do tech-lead (H1, linha `teto: excedido` no PR); não muda o
+contrato.
+
+### 11.2 Conta do F6 para o L3 e o L4
+- **A premissa da seção 7 estava errada.** `components/ui` não entra no JS inicial: o F6 (`size.mjs`) soma os `.js` citados
+  no `dist/index.html` (entrada e `modulepreload`), e o chunk `ui-*.js` não está lá; é carregado com as rotas. No build do
+  L2, "Ordenar por", "Linhas visíveis", o aviso do CA-16 e o texto da `NotaAmostraTabela` estão só em `ui-C73FchzD.js`.
+  Por isso o F6 não mudou no L1 nem no L2 (196,67 KB) e o chunk `ui` subiu de 13,75 para 14,63 KB.
+- **A folga de 3,33 KB não é consumo do 114.** Ela caiu de 13,24 KB (ADR 0003, linha 134) para 3,33 KB por outras
+  entregas, antes deste pedido medir algo. A regra "abaixo de 8 KB, para" protegia o F6 contra o código da tabela, que não
+  está no F6.
+- **L3 cabe, sem corte nem adiamento.** Os arquivos do L3 (`TabelaDados`, `BarraCelula` novo, `NotaAmostraTabela`,
+  `index.ts`) vão para o chunk `ui` (F7, alerta em 60 KB; folga de cerca de 45 KB). `tokens.css` vai para o CSS inicial,
+  fora do F6 (que é só JS). Estimativa do L3: de +0,5 a +1,5 KB no chunk `ui`, 0 no F6.
+- **L4 e L5:** declarações nos painéis, nos chunks de rota (F7); 0 no F6.
+- **Sem pergunta ao dono:** nenhum custo, nenhum corte de escopo e nenhum limite do ADR 0003 muda.
+
+Regra que substitui o "+3 KB no F6" e o "abaixo de 8 KB" da seção 7, para L3 a L5:
+1. F6 com variação de 0,00 KB no lote (antes e depois no PR). Qualquer aumento significa que o código da tabela entrou no
+   grafo inicial: o lote para e volta ao arquiteto e ao tech-lead.
+2. Chunk `ui` até 16,5 KB gzip no fim do L3 (cerca de +3 KB sobre a base anterior ao L1, o teto original do pedido).
+3. O L3 não edita módulo que está no grafo inicial (`content/termos.ts`, `Dica`, `Botao`, `ErroPagina`, nem o shell) e não
+   importa `components/ui/TabelaDados` de lá. O texto do chip "Menos de 20 itens" fica no componente, não em `termos.ts`.
+
+Fora do 114: com 3,33 KB, o F6 pode estourar com a próxima entrega que toque o grafo inicial (achado A2).
+
+### 11.3 Critério de reversão desta conferência
+Se o PR do L3 mostrar F6 maior que 196,67 KB, ou se o chunk `ui` aparecer no `dist/index.html`, a seção 11.2 deixa de
+valer: volta a regra da seção 7 e o L3 para até nova conta.
+
+## Achados
+- A1 (recomendado) web/src/components/ui/ordenacao.ts:38 · coluna `ordenar: 'numero'` com célula primitiva de texto formatado ("1,5 h") cai no fim sem aviso; no L4, toda coluna numérica formatada usa `celula()` e o teste do painel confere a primeira linha ordenada.
+- A2 (recomendado) docs/architecture/adr/0003-orcamento-de-performance.md:134 · F6 com folga de 3,33 KB (196,67 KB), contra os 13,24 KB registrados; não é do 114, mas a próxima entrega que toque o grafo inicial pode estourar. Atualizar a linha e abrir um cartão para achar quem consumiu os ~10 KB.

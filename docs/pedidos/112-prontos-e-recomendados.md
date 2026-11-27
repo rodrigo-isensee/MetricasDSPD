@@ -557,6 +557,13 @@ PENDENTE DO DONO (2026-11-20 22:03): K-472: o .gitlab-ci.yml diz que o pipeline 
 - E1.569 (tech-lead): K-577 L1 aprovado e nunca integrado; integrar na develop.
 - E1.570 (node-backend): volta do K-577 L1 (lint das ferramentas, teste do Acelerato que importa o BusinessMap e mutante sobrevivente).
 - E1.571 (node-backend): retoma a volta do K-577 L1.
+- E1.572 (tech-lead): revalidação do review do K-577 L1.
+- E1.573 (qa-engineer): QA do K-577 L1 no head novo.
+- E1.574 (devops-engineer): devops do K-577 L1 no head novo.
+- E1.575 (security-engineer): segurança do K-577 L1 no head novo.
+- E1.576 (react-frontend): K-510, o botão anuncia o nome da seção.
+- E1.577 (software-architect): K-757, ADR nova do bloqueio pela lista de tempos (via B).
+- E1.578 (node-backend): K-577 L1, recomendado de segurança (e2e/package.json chama o verificador antigo).
 - E2.70 (devops-engineer): parecer de devops do K-371 (apagar o pre-push.local sem uso) na branch do K-309.
 - E2.71 (software-architect): K-237, anexar ao repositório a forma do bloqueio na API do BusinessMap a partir da saída do spike de 26/11 12:53.
 - E2.73 (tech-lead): review do K-583.
@@ -633,6 +640,8 @@ DECISÃO DO DONO (2026-11-22 13:30): nada novo é aberto; o time fecha o que est
 DECISÃO DO DONO (2026-11-23 14:18): o time para a fila; nada novo é disparado; o foco passa às correções que o dono vai passar → "preciso que voce pare e foque nas correcoes que eu vou passar" · atributos: confere=seguro; forge=0.47.14
 DECISÃO DO DONO (2026-11-26 09:54): Dono 26/11 09:55 via assistente: branches antigas do K-331 e do K-125 apagadas pelo assistente (lista em pedidos-assistente/branches-apagadas-20261126-0952.txt; mantida feature/087-k215-recorte-sust); K-309 aplicar a proposta do pre-push e K-371 apagar o pre-push.local, pelo caminho do time (parecer de devops e PR do tech-lead); K-213, K-237 e K-312 rodados pelo assistente; K-531 não entra (precisa da URL do DevOps) → "os do git voce pode rodar; pode rodar tudo...." · atributos: confere=seguro; forge=0.47.18
 DECISÃO DO DONO (2026-11-26 22:05): P-112-L5-1 (K-529), dono 26/11 22:04 via assistente: o PROC (4.1.1, p. 9) e o briefing (§3.4, linha 94) definem a exceção de SLA por chamado, campo personalizado Sim/Não Exceção de SLA por registro posterior; a análise 099 (linha 71) diz que o campo ainda não existe no Acelerato (WS4). Valem 1a com esse campo se a consulta D-2 mostrar que ele existe; se não existir, a tela diz que a exceção ainda não é medida e o dono é avisado. → "o documento de processo responde; se nao, 1c" · atributos: confere=seguro; forge=0.47.18
+DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: ler o bloqueio pela lista block_times da mesma consulta, com nova ADR e data marcada → "K-757 = a" · atributos: confere=rapido; forge=0.47.19
+DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: o botão diz o nome da seção, ex. Mostrar métricas da seção Fluxo (P-K510-1) → "K-510 = a" · atributos: confere=rapido; forge=0.47.19
 
 ## Histórico
 - 2026-11-20 21:36: aberto pelo Jarvis a partir da decisão do dono das 21:32. Triagem: K-403, K-367, K-368 e K-360 para Pronto (sem código); K-187 fica para a contribuição ao Forge.
@@ -2313,3 +2322,12 @@ DECISÃO DO DONO (2026-11-21 07:34): "De os cartões do forge como feitos" → o
 - 2026-11-27 08:43: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-85.md fb031661aca60945dd39279421a8a824f9af3d7ef3121d8553fd3bf4ad4fcf1f
 - 2026-11-27 08:44: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-85.md 0f2c971fdb4332be9560f2c2c770545dadc05274726c61de7c4deea8f1602eea
 - 2026-11-27 09:59: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-86.md 6608b35f9f990b5c61395b9cdc006fe4fda2081411093c7c4394736b0db4af8f
+- 2026-11-27 10:05: brief selado docs/briefs/112-prontos-e-recomendados-tech-lead-197.md e42ea8abb28ada2d89fec2aa22e77103979488b90560ea441961a686f2b17546
+- 2026-11-27 10:05: brief selado docs/briefs/112-prontos-e-recomendados-qa-engineer-137.md c93f342a8e0d60c7b16fb01f8803f6f07539b80a86b8b78471f6715e95899fbd
+- 2026-11-27 10:05: brief selado docs/briefs/112-prontos-e-recomendados-devops-engineer-23.md 4ed9cd1b0b70ee3227857c137563664b331419f8b6210f4882a066af427d8d48
+- 2026-11-27 10:05: brief selado docs/briefs/112-prontos-e-recomendados-security-engineer-48.md 1f7a987382ab091268dd9007356cc1c4bf022214836e3805e0bccf2b964f5732
+- 2026-11-27 10:09: brief selado docs/briefs/112-prontos-e-recomendados-react-frontend-58.md 2401d7908f73e731a05c2d9fdb41c748c7d32109145d257df73c01fb014b9bb6
+- 2026-11-27 10:12: E1.573 QA do K-577 L1 aprovado no head bc0137004 (d11b06069); A1 e A2 antigos resolvidos; recomendados novos A1 (JSDoc multilinha, M21) e A2 (node_modules em src, M26) viram cartão. E1.574 devops aprovado (f21b63aa6). Faltam review E1.572 e segurança E1.575.
+- 2026-11-27 10:14: brief selado docs/briefs/112-prontos-e-recomendados-software-architect-51.md 34a20fb9ffafc6427d828c7186d130fa98db5d9e50802284252803d123a0b5a0
+- 2026-11-27 10:15: brief selado docs/briefs/112-prontos-e-recomendados-node-backend-87.md e2498e1190b176875b30e62ff95b759bcd3c3276a726db46d2d66ec4b7824987
+- 2026-11-27 10:16: K-577 L1: review (fe5618d77), QA (d11b06069), devops (f21b63aa6) e segurança (0fad0afd7) aprovados no head bc0137004. O A3 recomendado da segurança (e2e/package.json:23 chama o verificador antigo) volta antes do merge: E1.578.
