@@ -529,6 +529,9 @@
 - E6.454 (react-frontend): W2-F5, unidade do S1 pela decisão do dono Q-099-11 (unidade do PROC no alvo; mediana e P85 na mesma unidade).
 - E6.455 (ux-designer): corrige o parecer 118-w2f5 para a decisão do dono Q-099-11.
 - E6.456 (tech-lead): revalida o review dos cinco do grupo 0.11.0 (develop juntada, cadeia, marcador limpo).
+- E6.457 (tech-lead): revalida o review do W2-F7 parte 1 depois das voltas E6.446 e E6.453.
+- E6.458 (qa-engineer): revalida o QA do W2-F7 parte 1.
+- E6.459 (ux-designer): revalida a UX dos textos do W2-F7 parte 1.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1579,3 +1582,8 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:56: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-22.md 7f92697ea7f27423864f0705f104d93128f79e24fdbcdad57eee5fe197e0905e
 - 2026-11-27 14:56: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-152.md be92841d9f7a9f90806c8b477cc6eedaacf890272d6279fb32ce41659f395e76
 - 2026-11-27 14:56: E6.446 volta do W2-F7 entregue (deb1ed22, outro repositório; filtro de tipo pelo nome real, link antigo cai com aviso, textos da UX); E6.453 corrige o seletor do T11 (mesma regressão) antes dos portões. E6.452 segunda volta do W2-F5 entregue (8b5eb254; âncora em três casos, testes do QA incorporados); E6.454 aplica a unidade do S1 pela decisão do dono Q-099-11 e E6.455 corrige o parecer de UX. E6.447 marcador limpo e cadeia refeita (K-663 68e69f932, K-728 4d88e0396, K-741 9cda356ff, PN-4 6c6da8be0); revalidação E6.456.
+- 2026-11-27 14:57: E6.455 parecer de UX do W2-F5 corrigido para a decisão do dono Q-099-11 (seção 3 sem efeito, seção 6 com a unidade do prazo do PROC e o aviso Cada prioridade usa a unidade do seu alvo). Melhoria ao Forge: a skill de UX conferir as decisões do dono antes de decidir apresentação.
+- 2026-11-27 14:58: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-153.md 6870b07befffd2c60a2247a8b04bdaaf360b729c1597d83ebf771baa859e29e6
+- 2026-11-27 14:58: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-133.md af05122b4226b560aed566389860260d3551548b3702b0cc21df74d4711814b6
+- 2026-11-27 14:58: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-23.md 262e4d6e82e93b23180fe9e6d3d741f96d053fd1fa853ef4a1a1d7918c8cc16d
+- 2026-11-27 14:59: E6.453 seletor do T11 corrigido (ec694bda, outro repositório); portões do W2-F7 parte 1 revalidando (E6.457 a E6.459).
