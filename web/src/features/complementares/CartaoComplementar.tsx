@@ -32,6 +32,8 @@ interface Props<D extends Dto> {
   semTabela?: boolean
   /** O campo ausente atinge só uma parte do cartão: o resto é real e continua visível (o corpo trata `campoDisponivel`). */
   semFonteParcial?: boolean
+  /** Título e texto do aviso de campo sem dado, quando o campo existe na coleta mas ninguém o informou na janela (K-753). */
+  avisoSemCampo?: { titulo: string; texto: string }
   /** Não mostra a base ("n itens"): o n revelaria um total que o cartão precisa ocultar (T14, T14-M1 = B). */
   semBase?: boolean
   /** Filtros que atuam, quando diferem da aplicabilidade do contrato (E9 e E8 ignoram o período). */
@@ -59,6 +61,7 @@ export function CartaoComplementar<D extends Dto>({
   notasDoCartao,
   semTabela,
   semFonteParcial,
+  avisoSemCampo,
   semBase,
   aplicaveis,
   className = 'lg:col-span-6',
@@ -97,7 +100,7 @@ export function CartaoComplementar<D extends Dto>({
       className={className}
       {...(d && complementoVazio ? { complementoVazio: complementoVazio(d) } : {})}
     >
-      {d && (semFonte ? <CampoSemFonte codigo={id} /> : children(d))}
+      {d && (semFonte ? <CampoSemFonte codigo={id} {...avisoSemCampo} /> : children(d))}
     </CartaoMetrica>
   )
 }

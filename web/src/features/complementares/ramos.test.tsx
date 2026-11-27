@@ -251,11 +251,11 @@ describe('ramos dos componentes complementares', () => {
       'Com resposta em 30 de 50 incidentes',
     )
     expect(screen.getByTestId('sem-resposta-S8')).toHaveTextContent(
-      '20 incidentes sem resposta no campo',
+      '20 incidentes sem resposta à pergunta dos 90 dias',
     )
   })
 
-  it('S8 diz "1 incidente sem resposta no campo" no singular e usa o campo semResposta do contrato', async () => {
+  it('S8 diz "1 incidente sem resposta à pergunta dos 90 dias" no singular e usa o campo semResposta do contrato', async () => {
     const fonte = new FonteAjustada({
       S8: (r: Qualquer) => {
         r.cobertura = { n: 49, total: 50 }
@@ -264,7 +264,7 @@ describe('ramos dos componentes complementares', () => {
     })
     renderizarCartao(<CartaoS8 filtros={FILTROS_SUSTENTACAO} />, { fonte })
     expect(await screen.findByTestId('sem-resposta-S8')).toHaveTextContent(
-      '1 incidente sem resposta no campo',
+      '1 incidente sem resposta à pergunta dos 90 dias',
     )
   })
 
@@ -277,7 +277,7 @@ describe('ramos dos componentes complementares', () => {
     })
     renderizarCartao(<CartaoS8 filtros={FILTROS_SUSTENTACAO} />, { fonte })
     expect(await screen.findByTestId('sem-resposta-S8')).toHaveTextContent(
-      '20 incidentes sem resposta no campo',
+      '20 incidentes sem resposta à pergunta dos 90 dias',
     )
   })
 
@@ -308,7 +308,7 @@ describe('ramos dos componentes complementares', () => {
         .map((c) => c.textContent),
     ).toEqual(['Mês', 'Com resposta', 'Reincidentes', 'Taxa'])
     expect(within(tabela).getAllByRole('row')[1]).toHaveTextContent('37')
-    expect(el).toHaveTextContent('com resposta no campo de reincidência')
+    expect(el).toHaveTextContent('com resposta à pergunta dos 90 dias')
     expect(screen.queryByTestId('s8-falta-campo')).not.toBeInTheDocument()
   })
 
@@ -326,7 +326,7 @@ describe('ramos dos componentes complementares', () => {
       'Falta preencher no Acelerato o campo "Este problema já ocorreu nos últimos 90 dias?"',
     )
     expect(el).not.toHaveTextContent(
-      'dos incidentes com resposta no campo de reincidência são reincidentes',
+      'dos incidentes com resposta à pergunta dos 90 dias são reincidentes',
     )
     expect(within(el).getByTestId('cobertura-S8')).toHaveTextContent(
       'Com resposta em 9 de 195 incidentes',
@@ -357,7 +357,7 @@ describe('ramos dos componentes complementares', () => {
     expect(screen.queryByTestId('campo-sem-fonte-S12')).not.toBeInTheDocument()
   })
 
-  it('S12 sem fonte do campo: "Campo sem fonte" só na reincidência; volume e exceção de SLA seguem visíveis', async () => {
+  it('S12 sem resposta à pergunta dos 90 dias: o aviso só na reincidência; volume e exceção de SLA seguem visíveis', async () => {
     const fonte = new FonteAjustada({
       S12: (r: Qualquer) => {
         r.campoDisponivel = false
@@ -367,7 +367,7 @@ describe('ramos dos componentes complementares', () => {
     renderizarCartao(<CartaoS12 filtros={FILTROS_SUSTENTACAO} />, { fonte })
     const el = await screen.findByTestId('metrica-S12')
     expect(await within(el).findByTestId('campo-sem-fonte-S12')).toHaveTextContent(
-      'Campo sem fonte',
+      'Sem resposta no período',
     )
     expect(within(el).queryByTestId('cobertura-S12')).not.toBeInTheDocument()
     expect(within(el).queryByRole('table', { name: /Reincidência por sistema/ })).toBeNull()

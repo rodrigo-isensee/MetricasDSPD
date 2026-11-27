@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { CHAMADOS_FORA_DO_RECORTE_MOCK } from '@metricas-dspd/mock'
 import { describe, expect, it, vi } from 'vitest'
 import { MockFonteMetricas } from '../mock/MockFonteMetricas'
 import { HttpFonteMetricas } from './HttpFonteMetricas'
@@ -13,14 +14,14 @@ const json = (corpo: unknown) =>
 const FLUXO = { equipe: [], tipo: [], sistema: [], periodo: { tipo: '12s' as const } }
 
 describe('contrato 0.6.0: estado das coletas', () => {
-  it('o pin do web é o 0.6.0 exato e o instalado é o 0.6.0', () => {
+  it('o pin do web é o 0.10.0 exato e o instalado é o 0.10.0', () => {
     const lido = (c: string) =>
       JSON.parse(readFileSync(c, 'utf8')) as {
         version?: string
         dependencies?: Record<string, string>
       }
-    expect(lido('package.json').dependencies?.['@metricas-dspd/contratos']).toBe('0.6.0')
-    expect(lido('node_modules/@metricas-dspd/contratos/package.json').version).toBe('0.6.0')
+    expect(lido('package.json').dependencies?.['@metricas-dspd/contratos']).toBe('0.10.0')
+    expect(lido('node_modules/@metricas-dspd/contratos/package.json').version).toBe('0.10.0')
   })
 
   it.each([
@@ -64,10 +65,12 @@ describe('contrato 0.6.0: estado das coletas', () => {
     })
   })
 
-  it('o mock devolve foraDoRecorte null nos dois domínios', async () => {
+  it('o mock vem do pacote: BusinessMap sempre null e Acelerato com a contagem fictícia medida na última coleta ok (K-616)', async () => {
     const m = new MockFonteMetricas({ latenciaMs: 0 })
     expect((await m.estadoColeta('businessmap')).foraDoRecorte).toBeNull()
-    expect((await m.estadoColeta('acelerato')).foraDoRecorte).toBeNull()
+    const fora = (await m.estadoColeta('acelerato')).foraDoRecorte
+    expect(fora?.chamados).toBe(CHAMADOS_FORA_DO_RECORTE_MOCK)
+    expect(fora?.medidoEm).toMatch(/^\d{4}-\d{2}-\d{2}T/)
   })
 })
 

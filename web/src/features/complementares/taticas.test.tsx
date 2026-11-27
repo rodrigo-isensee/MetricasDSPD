@@ -322,14 +322,37 @@ describe('T11: abas de tipo vêm das opções (097 K-295, E4.35)', () => {
     )
   })
 
-  it('id que o contrato não conhece não vira aba', async () => {
+  it('tipo de nome real (fora do contrato) vira aba com o nome e refaz a consulta com ele', async () => {
     const fonte = new FonteTipos(dto, [
-      { id: 'desconhecido', nome: 'Desconhecido' },
+      { id: 'projeto-estrategico', nome: 'Projeto Estratégico' },
       { id: 'melhoria', nome: 'Melhoria' },
     ])
     const el = await abrir('T11', <CartaoT11 filtros={FILTROS_FLUXO} />, fonte)
     await within(el).findByRole('tab', { name: 'Melhoria' })
-    expect(within(el).queryByRole('tab', { name: 'Desconhecido' })).toBeNull()
+    await userEvent.setup().click(within(el).getByRole('tab', { name: 'Projeto Estratégico' }))
+    await waitFor(() =>
+      expect(
+        fonte.pedidos.some((p) => (p as { tipo: string[] }).tipo[0] === 'Projeto Estratégico'),
+      ).toBe(true),
+    )
+    expect(within(el).getByRole('tab', { name: 'Projeto Estratégico' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+  })
+
+  it('fallback ?? nome: tipo fixo usa o rótulo do contrato; o desconhecido, o nome da opção', async () => {
+    const fonte = new FonteTipos(dto, [
+      { id: 'requisicao', nome: 'qualquer nome' },
+      { id: 'xyz', nome: 'Nome Real' },
+    ])
+    const el = await abrir('T11', <CartaoT11 filtros={FILTROS_FLUXO} />, fonte)
+    await within(el).findByRole('tab', { name: 'Requisição' })
+    expect(
+      within(el)
+        .getAllByRole('tab')
+        .map((a) => a.textContent),
+    ).toEqual(['Todos os tipos', 'Requisição', 'Nome Real'])
   })
 
   it('sem tipos no dado, a aba única vem com a explicação', async () => {

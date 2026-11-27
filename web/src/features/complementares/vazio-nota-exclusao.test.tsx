@@ -75,7 +75,7 @@ const CASOS: {
       x.cobertura = { n: 0, total: fora }
       x.semResposta = fora
     },
-    texto: /^Fora da conta: 2 incidentes sem resposta no campo/,
+    texto: /^Fora da conta: 2 incidentes sem resposta à pergunta dos 90 dias/,
   },
   {
     id: 'S11',

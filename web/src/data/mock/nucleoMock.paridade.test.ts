@@ -156,8 +156,8 @@ describe.each(SEMENTES)('paridade do núcleo, semente %s', (semente) => {
           coletas[d],
           versoes,
           lib.instanteDeIso(r.base.config.hoje, cal),
+          mock.foraDoRecorteMock(d, coletas[d]),
         ),
-        foraDoRecorte: null,
       })
       expect(await nucleo.historicoColetas(d, 1)).toStrictEqual(lib.paginarColetas(coletas[d], 1))
     }
@@ -198,16 +198,17 @@ describe('determinismo da base', () => {
   // Regravada no merge da develop nos motivos (pedido 105, E7.253): E7.184 junto do E7.100 (base de ef67b23e e 88a5c095 para c2340ec0).
   // Regravada com os pacotes 0.5.0 (E4.42): origem_campo49 no mock, O14 por Origem da demanda (base de f7a52f35 para 1e620137; Acelerato e extensões iguais).
   // Regravada com os pacotes 0.6.0 (115 K-662): só o hash das extensões mudou (de fac7c94b para 24ebdd3a); base e Acelerato iguais.
+  // Regravada com os pacotes 0.10.0 (118 E6.426): base de 1e620137 para 9d6dd8b5 e Acelerato de 797abc95 para a0d024d4; extensoes iguais.
   it('os hashes da base, do Acelerato e das extensões seguem os de antes', () => {
     const base = mock.gerarBaseMock()
-    expect(mock.hashJson(base)).toBe('1e620137')
-    expect(mock.hashJson(base.ac)).toBe('797abc95')
+    expect(mock.hashJson(base)).toBe('9d6dd8b5')
+    expect(mock.hashJson(base.ac)).toBe('a0d024d4')
     expect(mock.hashJson(mock.gerarExtensaoTambemMock(base))).toBe('24ebdd3a')
   })
 
   it('a duração do boot é informada e a base do núcleo não altera a gerada (hash estável)', async () => {
     const { bootMs } = await new NucleoMock().iniciar()
     expect(bootMs).toBeGreaterThanOrEqual(0)
-    expect(mock.hashJson(mock.gerarBaseMock())).toBe('1e620137')
+    expect(mock.hashJson(mock.gerarBaseMock())).toBe('9d6dd8b5')
   })
 })

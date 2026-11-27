@@ -189,7 +189,7 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
     renderizarApp('/operacional?cadencia=semanal#o26', fonteApi())
     const nota = await screen.findByTestId('nota-sem-dado-real-operacional')
     const n = contarSemDadoReal('operacional', 'api')
-    expect(nota).toHaveTextContent(`${n} cartões sem dado real`)
+    expect(nota).toHaveTextContent(`${n} ${n === 1 ? 'cartão' : 'cartões'} sem dado real`)
     const o12 = await screen.findByTestId('metrica-O26')
     const estado = await within(o12).findByTestId('estado-sem-dado-real-O26')
     expect(estado).toHaveTextContent('Sem dado real')
@@ -229,7 +229,7 @@ describe('painel com API real: estado "Sem dado real" por cartão e nota do cabe
   it('acessibilidade: o estado e a nota dizem em texto, com ícone decorativo (nunca só cor)', async () => {
     renderizarApp('/operacional?cadencia=semanal#o26', fonteApi())
     const nota = await screen.findByTestId('nota-sem-dado-real-operacional')
-    expect(nota.textContent.trim()).toMatch(/cartões sem dado real$/)
+    expect(nota.textContent.trim()).toMatch(/cart(ão|ões) sem dado real$/)
     expect(nota.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     const o15 = await screen.findByTestId('metrica-O26')
     const estado = await within(o15).findByTestId('estado-sem-dado-real-O26')

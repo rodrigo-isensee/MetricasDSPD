@@ -68,19 +68,50 @@ describe('leitura dos filtros de fluxo', () => {
     expect(r.invalidos).toEqual(['tipo "xyz"'])
   })
 
-  it('opções de tipo com id que o contrato não conhece não viram tipo válido', () => {
-    const novas = {
+  describe('tipo com nome real (contrato 0.10.0)', () => {
+    const reais = {
       dominio: 'businessmap',
       equipes: [],
       tipos: [
         { id: 'melhoria', nome: 'Melhoria' },
+        { id: 'trabalho-de-produto', nome: 'Trabalho de produto' },
         { id: 'novo', nome: 'Novo' },
       ],
       sistemas: [],
     } as unknown as OpcoesFiltro
-    const r = lerFluxo(P('tipo=novo'), novas, '12s')
-    expect(r.filtros.tipo).toEqual([])
-    expect(r.invalidos).toEqual(['tipo "novo"'])
+
+    it('o id (slug do nome real) vale e vira o nome da opção', () => {
+      const r = lerFluxo(P('tipo=trabalho-de-produto'), reais, '12s')
+      expect(r.filtros.tipo).toEqual(['Trabalho de produto'])
+      expect(r.invalidos).toEqual([])
+    })
+
+    it('o nome real também vale, sem diferenciar maiúsculas, e não repete o tipo se id e nome vierem juntos', () => {
+      const r = lerFluxo(P('tipo=Trabalho de produto,trabalho-de-produto,melhoria'), reais, '12s')
+      expect(r.filtros.tipo).toEqual(['Trabalho de produto', 'Melhoria'])
+      expect(r.invalidos).toEqual([])
+    })
+
+    it('marcar todos os tipos das opções equivale a Todos', () => {
+      expect(
+        lerFluxo(P('tipo=melhoria,trabalho-de-produto,novo'), reais, '12s').filtros.tipo,
+      ).toEqual([])
+    })
+
+    it('o tipo real volta para a URL pelo nome e é lido de novo como o mesmo tipo', () => {
+      const f = lerFluxo(P('tipo=trabalho-de-produto'), reais, '12s').filtros
+      const url = escreverFluxo(P(''), f, '12s')
+      expect(lerFluxo(url, reais, '12s').filtros.tipo).toEqual(['Trabalho de produto'])
+    })
+
+    it('o link antigo tipo=trabalho-produto cai sem erro: é ignorado e anotado', () => {
+      const r = lerFluxo(P('tipo=trabalho-produto,melhoria'), reais, '12s')
+      expect(r.filtros.tipo).toEqual(['Melhoria'])
+      expect(r.invalidos).toEqual(['tipo "trabalho-produto"'])
+      const sem = lerFluxo(P('tipo=trabalho-produto'), undefined, '12s')
+      expect(sem.filtros.tipo).toEqual([])
+      expect(sem.invalidos).toEqual(['tipo "trabalho-produto"'])
+    })
   })
 
   it('marcar todos equivale a Todos', () => {
