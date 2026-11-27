@@ -475,6 +475,10 @@
 - E6.400 (tech-lead): revalida o review do merge da develop em K-768 e PN-6.
 - E6.401 (qa-engineer): revalida o QA do merge da develop em K-768 e PN-6.
 - E6.402 (node-backend): K-603 junta a develop com a PACOTES-0100 (conflito no portão).
+- E6.403 (node-backend): volta única do K-600 back (review A5, QA A1, segurança A1: testes de abuso do recorte no índice novo).
+- E6.404 (tech-lead): revalida o review do merge da develop no K-603 (urgente, fecha o grupo 0.10.0).
+- E6.405 (react-frontend): volta do FE (frase da visão do cliente de volta na SUST) e develop do front atual em FE e K-568.
+- E6.406 (tech-lead): PACOTES-0110, a chore de versão do grupo 0.11.0 (ADR 0034).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1417,3 +1421,15 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:50: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-121.md 332dd5b60af733c679fe33c2ebb7f0ddbe321891a87aed64b5f11cb75795b98b
 - 2026-11-27 13:52: brief selado docs/briefs/118-varredura-de-sentido-node-backend-83.md 03935b79e650c9b1dd257b54a75ad6a5bd4fa29ed0c67cd35dc1a6aa24b42d96
 - 2026-11-27 13:53: Portão 13:45 a 13:52: guarda do projetor (!311), K-756 (!203 front) e PACOTES-0100 (!312) verdes e na develop; K-603 em conflito com a develop depois da PACOTES-0100 (comum.ts, tambem.ts, criterios.ts), volta ao autor em E6.402 (urgente, segura a 0.10.0). E6.382 review e E6.383 QA do K-623b L2a aprovados; L2a sobe junto com o L2b (A3 do review). E6.385 QA das cinco do back aprovado. E6.386 K-768 (95d55c4c5) e PN-6 (6c79879bf) com a develop, em revalidação E6.400 e E6.401. E6.379 FD (ca95129a) e P12-5 (3d039be2), outro repositório, em revalidação E6.398 e E6.399. E6.397 L2b disparado. Aviso do assistente: agentes não mexem em tmux nem rodam find a partir de /; regra no brief.
+- 2026-11-27 13:54: E6.394 segurança do K-600 back reprovada (646f88516): A1 bloqueante, os testes de abuso do recorte em apontamento-modo-equipe.test.ts:164, 168, 175 e 188 leem a posição 9 (agora o booleano), 3 de 140 caem; o SQL está correto e sem vazamento. Volta única ao autor depois do review E6.392 e do QA E6.393, junto com o merge da develop atual. E6.402 K-603 disparado.
+- 2026-11-27 13:55: Portão 13:54: K-731 código verde e na develop (!313 3949eba3). Do grupo 0.10.0 falta só o K-603 (E6.402 em curso).
+- 2026-11-27 13:56: 13:54 homolog do front publicada (deploy 9705, 2289ef61) com K-756 e K-766. E6.393 QA do K-600 back reprovado pelo mesmo A1 da segurança (16ddfbe64; bug docs/qa/bugs/113-k600-modo-equipe-indice-pessoas.md); A2 recomendado, teste direto do repositório com 10 e 11 juntos. A volta única ao autor espera o review E6.392.
+- 2026-11-27 13:58: brief selado docs/briefs/118-varredura-de-sentido-node-backend-84.md ff0dce8508c4ed853e85b4cb09c75fc8f75a69df5c687c2cfe97409bb8a047eb
+- 2026-11-27 13:59: E6.392 review do K-600 back reprovado pelo mesmo bloqueante (A5, 01221b06f); volta única E6.403 disparada. E6.396 QA: K-568 aprovado (98cc2013, outro repositório); FE reprovado pelo A1, a frase descartada em espera-invisivel/notas.ts:39 é do K-717 do front (cfd7d117, outro repositório, aprovado em UX) e volta. Aguarda o review E6.395 para a volta única do FE.
+- 2026-11-27 14:00: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-137.md b829ae211840e8c0d3ba2c4e7c45d4e2db152411ab8761a2c18b55cbc4bf5ea8
+- 2026-11-27 14:01: E6.402 K-603 com a develop 423937656 (66003aeb0; comentário, dois imports sem uso e as duas versões de critério; pacotes 0.10.0; trava e openapi verdes). Revalidação curta do review E6.404 antes do portão.
+- 2026-11-27 14:01: E6.401 QA: K-768 aprovado (4b9590f65, a develop 40c3cfed4 já juntada); PN-6 reprovado (ed223ab3f): A1, o K-762 do PN-6 (rotulosSemId) desfaz o que a develop publica pela decisão do dono K-762 = a de 27/11 10:05 (Nome (1)); sai do item (mapa.ts, servico.ts e os 2 testes) sem nova pergunta ao dono; fica só a divisão do K-763. Volta única depois do review E6.400.
+- 2026-11-27 14:02: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-79.md 138e06f919842e3b222e9cb3e450e4f341b3bc0ad16dd859c48c67f5d98eaada
+- 2026-11-27 14:02: E6.395 review: FE (66d44911) e K-568 (40ab203f) aprovados, outro repositório; A5 recomendado, a frase da visão do cliente faltou no SUST. O QA E6.396 bloqueia o FE pela mesma frase. Decisão do Jarvis: a frase volta (atende os dois pareceres); volta única E6.405, que também junta a develop do front atual no K-568. E6.399 QA de FD (43e7e457) e P12-5 (0c32e9f7) aprovado, outro repositório; aguarda o review E6.398.
+- 2026-11-27 14:03: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-138.md 3f3a87e6c020b25fa7a47c71338aad2f7038ff27e64156c01c0b83bf3e7dedd2
+- 2026-11-27 14:03: E6.384 review das cinco do back aprovado (BA a9dee4a41, K-663 e333e034f, K-728 b80f03652, K-741 82797f97c, PN-4 b2eeade4e). Formam o grupo 0.11.0; chore PACOTES-0110 em E6.406; aviso de grupo ao assistente.
