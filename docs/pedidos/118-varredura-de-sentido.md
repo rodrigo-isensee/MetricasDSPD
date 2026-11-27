@@ -536,6 +536,8 @@
 - E6.461 (qa-engineer): revalida o QA do W2-F5.
 - E6.462 (ux-designer): revalida a UX do W2-F5 (S1 pela decisão do dono).
 - E6.463 (react-frontend): volta única do W2-F8 (os 60 dias e os 20 itens voltam ao T2 pelo briefing T6.2; testes coerentes).
+- E6.464 (tech-lead): revalida o review do W2-F8 depois da volta E6.463.
+- E6.465 (qa-engineer): revalida o QA do W2-F8 depois da volta E6.463.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1597,3 +1599,6 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 15:00: E6.454 S1 pela decisão do dono entregue (9c3682c7, outro repositório); revalidação E6.460 a E6.462. E6.459 UX do W2-F7 parte 1 aprovada (recomendados A9 a A11 viram cartão). E6.449 review do W2-F8 reprovado (e61d8f47): A1 suíte vermelha (notas-sem-simulado ainda espera os 60 dias) e A2 a retirada dos 60 dias e dos 20 itens do T2 contradiz o briefing T6.2 e o catálogo TA-16; o teste da K-697 foi posto pelo front sem decisão do dono. Volta: os 60 dias e os 20 itens voltam ao T2 e sai o not.toMatch(60 dias) do teste da K-697; espera o QA E6.450 para a volta única. A4 vira cartão ao arquiteto (o SLE publicado em 17/11 respeitou os 60 dias e os 20 itens?).
 - 2026-11-27 15:00: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-91.md c271f07c48dc9a7fb4387ed127c8c6de9693b60ebefc3f8f246668f9ca009a51
 - 2026-11-27 15:01: E6.450 QA do W2-F8 reprovado pelo mesmo A1 (7cec5db1, outro repositório); volta única E6.463 com os 60 dias e os 20 itens de volta ao T2 (briefing T6.2). E6.462 UX do W2-F5 revalidada e aprovada (seção 7 do parecer).
+- 2026-11-27 15:02: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-155.md 7319228b4ada8c37a1de99ddb76c11647d2276b8a49444ab514fce29475afeee
+- 2026-11-27 15:03: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-135.md 6443ad2c6b3d72f750f3f02f68811c11ed122274d439217c52cc29bba45d29fd
+- 2026-11-27 15:03: E6.463 volta do W2-F8 entregue (33e57991, outro repositório; 60 dias e 20 itens de volta ao T2; 5 testes achados por grep verdes); revalidação E6.464 e E6.465.
