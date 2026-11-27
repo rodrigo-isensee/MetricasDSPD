@@ -532,6 +532,9 @@
 - E6.457 (tech-lead): revalida o review do W2-F7 parte 1 depois das voltas E6.446 e E6.453.
 - E6.458 (qa-engineer): revalida o QA do W2-F7 parte 1.
 - E6.459 (ux-designer): revalida a UX dos textos do W2-F7 parte 1.
+- E6.460 (tech-lead): revalida o review do W2-F5 depois das voltas E6.452 e E6.454.
+- E6.461 (qa-engineer): revalida o QA do W2-F5.
+- E6.462 (ux-designer): revalida a UX do W2-F5 (S1 pela decisão do dono).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1587,3 +1590,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:58: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-133.md af05122b4226b560aed566389860260d3551548b3702b0cc21df74d4711814b6
 - 2026-11-27 14:58: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-23.md 262e4d6e82e93b23180fe9e6d3d741f96d053fd1fa853ef4a1a1d7918c8cc16d
 - 2026-11-27 14:59: E6.453 seletor do T11 corrigido (ec694bda, outro repositório); portões do W2-F7 parte 1 revalidando (E6.457 a E6.459).
+- 2026-11-27 15:00: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-154.md e563cda0a67eb7e813679d465f2451dd5149cedc73bcec9445a6af264a8fb1e8
+- 2026-11-27 15:00: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-134.md 3517d0900135b0af92de74c84804dc307eca6e16c0a581b0c10904abb1c69862
+- 2026-11-27 15:00: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-24.md f2f6c55bc0b22790f961cd21b131016c90dc554ad99c6e600d175ed093d8d46c
+- 2026-11-27 15:00: E6.454 S1 pela decisão do dono entregue (9c3682c7, outro repositório); revalidação E6.460 a E6.462. E6.459 UX do W2-F7 parte 1 aprovada (recomendados A9 a A11 viram cartão). E6.449 review do W2-F8 reprovado (e61d8f47): A1 suíte vermelha (notas-sem-simulado ainda espera os 60 dias) e A2 a retirada dos 60 dias e dos 20 itens do T2 contradiz o briefing T6.2 e o catálogo TA-16; o teste da K-697 foi posto pelo front sem decisão do dono. Volta: os 60 dias e os 20 itens voltam ao T2 e sai o not.toMatch(60 dias) do teste da K-697; espera o QA E6.450 para a volta única. A4 vira cartão ao arquiteto (o SLE publicado em 17/11 respeitou os 60 dias e os 20 itens?).
