@@ -288,6 +288,7 @@
 - E6.213 (devops-engineer): K-700 e K-745, o pre-push.test.sh caso 1 voltou a falhar com o selo do cache no lote do back; corrigir.
 - E6.214 (tech-lead): revalida o review do K-700 e do K-745 com o pre-push.test.sh corrigido e arruma os remotos da branch.
 - E6.215 (qa-engineer): revalida o QA do K-700 e do K-745 com o pre-push.test.sh corrigido.
+- E6.216 (agile-coach): consolidar as melhorias vistas e os erros da noite de 27/11, separando o que vai à fábrica e o que fica no projeto.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -856,3 +857,5 @@ DECISÃO DO DONO (2026-11-26 22:05): K-750, dono 26/11 22:04 via assistente: a d
 - 2026-11-27 04:24: E6.213: K-700 corrigido (2c19a8cf1): a falha era do pre-push.test.sh (repositório descartável sem .gitignore com o arquivo do selo); push foi por engano também ao gitlab-front. Revalidações E6.214 (com limpeza dos remotos) e E6.215.
 - 2026-11-27 04:26: E6.215: QA do K-700 e K-745 revalidado APROVADO (7975bbf5a local; caso 1 do pre-push volta a passar; mutante morre). Aguarda o review E6.214.
 - 2026-11-27 04:27: E6.214: review do K-700 e K-745 revalidado APROVADO (9068eab16 no origin); branch errada apagada do gitlab-front; A4 recomendado (pre-push conta arquivo não rastreado como sujeira) vira cartão. K-700 liberado ao assistente (k700-pronto-jarvis.txt).
+- 2026-11-27 04:46: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-8.md cd600b6b5730cfa9fc446381a84b3e03061f0b7527901e455b7b5f6d7de942ca
+- 2026-11-27 04:48: E6.216: melhorias e erros da noite consolidados em docs/agile/melhorias-noite-27-11.md (11 itens; fábrica: a, b, c, f, g, h, j e partes de e, i, k; projeto: d e partes); proposta a abrir primeiro: lint e prettier no brief do autor (já aplicada nos briefs desde as 05:30). Entra na retrospectiva.
