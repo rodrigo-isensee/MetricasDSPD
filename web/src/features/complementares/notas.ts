@@ -170,11 +170,11 @@ export const NOTAS_COMPLEMENTARES: Record<Id, TextoNota> = {
   },
   E5: {
     oQueE:
-      'Quando o projeto deve terminar, olhando o ritmo com que as frentes (pacotes de entrega) dele foram concluídas nas últimas semanas.',
+      'Quando devem terminar as frentes (pacotes de entrega) que ainda faltam em todos os projetos em andamento, olhando o ritmo com que as frentes foram concluídas nas últimas semanas.',
     comoSeCalcula:
-      'Pega quantas frentes foram concluídas em cada uma das últimas 12 semanas (frentes, não histórias) e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas, até acabarem as frentes que faltam. Cada simulação termina em uma data. Tempo típico (P50): em 50 de cada 100 simulações o projeto terminou até essa data (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100. Com menos de 20 frentes concluídas, a previsão aparece com o aviso de amostra pequena e quantas frentes entraram.',
+      'Soma as frentes que faltam nos projetos em andamento, pega quantas frentes foram concluídas em cada uma das últimas 12 semanas (frentes, não histórias) e simula o futuro milhares de vezes (simulação de Monte Carlo), sorteando semanas parecidas, até acabarem as frentes que faltam. Cada simulação termina em um prazo. Tempo típico (P50): em 50 de cada 100 simulações o conjunto terminou até esse prazo (chance de meio a meio). Prazo seguro (P85): em 85 de cada 100. Limite do normal (P95): em 95 de cada 100. Com menos de 20 frentes concluídas, a previsão aparece com o aviso de amostra pequena e quantas frentes entraram.',
     comoLer:
-      'Para prometer a alguém, use o prazo seguro (P85). Sempre olhe junto o crescimento do escopo: frentes acrescentadas depois do início atrasam o fim e a previsão não as conhece. A previsão mostra chances, não promessas.',
+      'Leia como a previsão do conjunto dos projetos em andamento, não de um projeto isolado. Para prometer a alguém, use o prazo seguro (P85). Sempre olhe junto o crescimento do escopo: frentes acrescentadas depois do início atrasam o fim e a previsão não as conhece. A previsão mostra chances, não promessas.',
     meta: 'Compromisso externo no prazo seguro (P85).',
     cuidados:
       'Frentes adicionadas após o início atrasam o término; nunca leia a previsão sem elas.',
