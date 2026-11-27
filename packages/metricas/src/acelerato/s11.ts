@@ -28,7 +28,8 @@ function regraDe(ctx: ContextoAC, x: ChamadoCalc): Regra {
  * conversão em Registro de Problema. Conversão (pedido 105, E7.101; decisão do dono de 16/11): pela decisão registrada no chamado, não pelo vínculo.
  * "Aberto" no campo "Avaliação de Problema" = Registro de Problema aberto; conversão = "Aberto" ÷ avaliações registradas ("Não aplicável e com
  * justificativa" fica só no denominador), só nos chamados dos fluxos do PROC (nos fluxos antigos a regra é a etapa, que não tem valor: ficam fora
- * e são contados em `foraDaConversao`). Abaixo de 20 avaliações não publica (taxa insuficiente). Só Acelerato. O filtro de prioridade não atua
+ * e são contados em `foraDaConversao`). A população das avaliações e da conversão é o escopo (P1, P2 e contorno; P-BD-2 = 1a, 26/11, versão de critério
+ * `criterio-2026-11-26-s11-conversao-so-no-escopo`): um P3 avaliado não entra, e avaliações + semFluxo batem com o cabeçalho. Abaixo de 20 avaliações não publica (taxa insuficiente). Só Acelerato. O filtro de prioridade não atua
  * (o escopo já é por prioridade e contorno).
  */
 export function calcularS11(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS11 {
@@ -50,7 +51,8 @@ export function calcularS11(ctx: ContextoAC, f: FiltrosSustentacao): ResultadoS1
     P2: escopo.filter((x) => x.c.prioridade === 'P2'),
     Contorno: escopo.filter(contorno),
   }
-  const avaliados = comRegra(fechados).filter(avaliado)
+  // P-BD-2 = 1a (dono, 26/11): avaliações e conversão olham só o escopo (P1, P2 e contorno), a mesma base do cabeçalho.
+  const avaliados = escopo.filter(avaliado)
   const avaliacoes = avaliados.filter((x) => regraDe(ctx, x) === 'campo')
   return {
     base: baseAmostral(escopo.length, 'chamados no escopo', periodo),

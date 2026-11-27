@@ -204,3 +204,48 @@ describe('S11: conversão pela decisão registrada no chamado (E7.101)', () => {
     expect(r.semFluxo).toBe(1)
   })
 })
+
+describe('S11: população da conversão é o escopo (K-713, P-BD-2 = 1a)', () => {
+  it('um P3 avaliado (sem contorno) não entra na conversão nem nas avaliações', () => {
+    const p1 = Array.from({ length: 20 }, (_, i) =>
+      chamado(`P${i}`, {
+        avaliacao_problema: i < 5 ? 'Aberto' : 'Não aplicável e com justificativa',
+      }),
+    )
+    const p3 = Array.from({ length: 30 }, (_, i) =>
+      chamado(`T${i}`, { prioridade: 'P3', avaliacao_problema: 'Aberto' }),
+    )
+    const r = calcularS11(ctxDe([...p1, ...p3], [], PROC), F)
+    expect(r.conversao).toMatchObject({ status: 'ok', k: 5, n: 20, pct: 25 })
+    expect(r.base.n).toBe(20)
+  })
+  it('P3 encerrado por contorno entra; a soma das avaliações e do fora da conversão bate com o avaliado do cabeçalho', () => {
+    const xs = [
+      ...Array.from({ length: 12 }, (_, i) =>
+        chamado(`P${i}`, {
+          avaliacao_problema: i < 4 ? 'Aberto' : 'Não aplicável e com justificativa',
+        }),
+      ),
+      ...Array.from({ length: 10 }, (_, i) =>
+        chamado(`C${i}`, {
+          prioridade: 'P3',
+          motivo_encerramento: 'Contorno Aplicado',
+          avaliacao_problema: 'Aberto',
+        }),
+      ),
+      ...Array.from({ length: 6 }, (_, i) =>
+        chamado(`V${i}`, { fluxo: 'SSSC - INCIDENTE', prioridade: 'P2' }),
+      ),
+      ...Array.from({ length: 15 }, (_, i) =>
+        chamado(`X${i}`, { prioridade: 'P4', avaliacao_problema: 'Aberto' }),
+      ),
+    ]
+    const etapas = Array.from({ length: 6 }, (_, i) => etapa(`V${i}`, 'Causa Raiz'))
+    const r = calcularS11(ctxDe(xs, etapas, PROC), F)
+    expect(r.base.n).toBe(28)
+    expect(r.conversao).toMatchObject({ status: 'ok', k: 14, n: 22 })
+    expect(r.foraDaConversao).toBe(6)
+    const avaliadosDoCabecalho = r.escopo.k
+    expect((r.conversao?.n ?? 0) + (r.foraDaConversao ?? 0)).toBe(avaliadosDoCabecalho)
+  })
+})
