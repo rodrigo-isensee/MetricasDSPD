@@ -460,6 +460,9 @@
 - E6.385 (qa-engineer): revalida o QA do merge da develop em BA, K-663, K-728, K-741 e PN-4 (PN-4 em especial).
 - E6.386 (node-backend): K-768 e PN-6 resolvem o conflito com a develop (criterios.ts em comum).
 - E6.387 (node-backend): K-600 modos do back resolve o conflito com a develop.
+- E6.388 (react-frontend): retomada da cadeia da tela do K-600 com os pacotes 0.9.2.
+- E6.389 (tech-lead): revalida o review do K-750 (A1 e A2).
+- E6.390 (qa-engineer): revalida o QA do K-750 (texto novo e merge da develop do front).
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1382,3 +1385,7 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 13:32: brief selado docs/briefs/118-varredura-de-sentido-node-backend-80.md 624deadaf20e231a66fb5e98374a100c455e8cb601d010c765c928d40e15be57
 - 2026-11-27 13:33: brief selado docs/briefs/118-varredura-de-sentido-node-backend-81.md 31726f0b0ee41dbb3dc1da5289a03b9a5e22d4bdb5bf418305d724c7df8a25a3
 - 2026-11-27 13:33: E6.363 destrava do back: BA, K-663, K-728, K-741 e PN-4 com a develop e enviados (resoluções à mão vindas da sessão que caiu, vão a revalidação E6.384 e E6.385); K-768, PN-6 e K-600 back com conflito de lógica vão aos autores (E6.386, E6.387). E6.381 bloqueada: o registro de pacotes do GitLab responde 401 ao token desta máquina; o merge da L5a ficou local (fc98996d, outro repositório). Pedido ao dono para renovar o token (leitura) e ao assistente a versão publicada.
+- 2026-11-27 13:35: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-78.md 1d6a242a80719fa5bfc77d0022bdd7390b62b4ccbccfd925ca2042840484adad
+- 2026-11-27 13:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-132.md 38803f1326e5ecbcff853724adf761a21316e2538be26895b9cafa5262a35397
+- 2026-11-27 13:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-117.md 6afed7ef61be4b4a1a14677c060aaf50b920f2106a1d50950abcdcc2327afbc3
+- 2026-11-27 13:36: Assistente 13:34: o 401 vinha da variável GITLAB_TOKEN vazia, não do token vencido; o pedido ao dono para renovar fica cancelado. E6.388 retoma a tela do K-600 nos pacotes 0.9.2. E6.380 K-750 A1 e A2 corrigidos (6441d14a, outro repositório; o texto diz 3 últimos meses); revalidação E6.389 e E6.390.
