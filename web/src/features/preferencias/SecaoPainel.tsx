@@ -33,6 +33,7 @@ export function SecaoPainel({
       <p>Todas as métricas desta seção estão ocultas.</p>
       <Botao
         className="[@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+        aria-label={titulo ? `Mostrar métricas da seção ${titulo}` : undefined}
         data-secao-cartoes={cartoes.join(' ')}
         onClick={() => p.mostrarVarios(cartoes)}
       >

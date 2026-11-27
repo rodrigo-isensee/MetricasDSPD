@@ -562,7 +562,11 @@ describe('painel Sustentação com a PV1', () => {
         'Percepção de valor do serviço (PV1) oculta. Fica assim nas próximas visitas. Use Mostrar métricas da seção para voltar.',
       ),
     ).toBeInTheDocument()
-    await u.click(screen.getByRole('button', { name: 'Mostrar métricas da seção' }))
+    await u.click(
+      screen.getByRole('button', {
+        name: 'Mostrar métricas da seção Percepção de valor · pesquisa trimestral',
+      }),
+    )
     expect(await screen.findByTestId('metrica-PV1')).toBeInTheDocument()
     expect(
       within(await screen.findByTestId('leia-junto-s2')).getByRole('link', { name: /PV1/ }),

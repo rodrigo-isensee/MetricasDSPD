@@ -429,7 +429,7 @@ describe('painel: botão "Métricas: N de M", ocultar e mostrar', () => {
     expect(screen.queryByTestId('metrica-PV1')).not.toBeInTheDocument()
     expect(
       within(screen.getByTestId('secao-oculta')).getByRole('button', {
-        name: 'Mostrar métricas da seção',
+        name: 'Mostrar métricas da seção Percepção de valor · pesquisa trimestral',
       }),
     ).toHaveFocus()
     expect(screen.getByTestId('anuncio-preferencias')).toHaveTextContent(
@@ -578,7 +578,7 @@ describe('painel: o que nunca é recortado', () => {
     const ir = screen.getByRole('navigation', { name: 'Ir para' })
     expect(within(ir).queryByRole('link', { name: 'Backlog' })).not.toBeInTheDocument()
     expect(within(ir).getByRole('link', { name: /^Tempo/ })).toBeInTheDocument()
-    await u.click(within(secao).getByRole('button', { name: 'Mostrar métricas da seção' }))
+    await u.click(within(secao).getByRole('button', { name: 'Mostrar métricas da seção Backlog' }))
     expect(await screen.findByTestId('metrica-O10')).toBeInTheDocument()
     expect(await screen.findByTestId('metrica-O7')).toBeInTheDocument()
   })
@@ -1056,7 +1056,7 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
   it('K510-CA-14 e CA-15: os dois botões da seção vazia têm alvo de 44 px com ponteiro grosseiro (só classe; o alvo fino vem de `alvo`)', async () => {
     guardar({ operacional: ['o10', 'o7'] })
     const { unmount } = renderizarApp('/operacional?cadencia=semanal')
-    const daSecao = await screen.findByRole('button', { name: 'Mostrar métricas da seção' })
+    const daSecao = await screen.findByRole('button', { name: 'Mostrar métricas da seção Backlog' })
     const coarse = [
       '[@media(any-pointer:coarse)]:min-h-11',
       '[@media(any-pointer:coarse)]:min-w-11',
@@ -1071,12 +1071,21 @@ describe('K-510 anúncio e foco do Mostrar (A1 e A5 da especificação 112-k508-
     )
   })
 
+  it('K510-CA-1: o botão da seção com título anuncia o nome dela; o do grupo sem título segue "Mostrar métricas"', async () => {
+    guardar({ operacional: ['o10', 'o7'] })
+    renderizarApp('/operacional?cadencia=semanal')
+    const secao = await screen.findByRole('region', { name: 'Backlog' })
+    const botao = within(secao).getByRole('button', { name: 'Mostrar métricas da seção Backlog' })
+    expect(botao).toHaveAccessibleName('Mostrar métricas da seção Backlog')
+    expect(botao).toHaveTextContent('Mostrar métricas da seção')
+  })
+
   it('K510-CA-12: "Mostrar métricas da seção" leva o foco ao título do primeiro cartão restaurado', async () => {
     const u = userEvent.setup()
     guardar({ operacional: ['o10', 'o7'] })
     renderizarApp('/operacional?cadencia=semanal')
     const secao = await screen.findByRole('region', { name: 'Backlog' })
-    await u.click(within(secao).getByRole('button', { name: 'Mostrar métricas da seção' }))
+    await u.click(within(secao).getByRole('button', { name: 'Mostrar métricas da seção Backlog' }))
     const primeiro = await screen.findByTestId('metrica-O10')
     await waitFor(() => expect(within(primeiro).getByRole('heading', { level: 3 })).toHaveFocus())
   })
