@@ -646,6 +646,17 @@
 - E6.586 (node-backend): grupo 0.13.0 vermelho no portão inviolável: a chave semAgenteFora do S2 (K-708) casa com a guarda de pessoa.
 - E6.587 (react-frontend): volta do W3-11 com o bloqueante do review e o do QA.
 - E6.588 (react-frontend): contrato-atual.test.ts fixa o pacote em 0.10.0 e a develop do front está em 0.12.0.
+- E6.589 (tech-lead): code review do W4-7 (K-805).
+- E6.590 (qa-engineer): QA do W4-7 (K-805).
+- E6.593 (ux-designer): revisão de UX dos textos do W4-6 (K-808).
+- E6.594 (tech-lead): code review do W4-6.
+- E6.595 (qa-engineer): QA do W4-6.
+- E6.596 (tech-lead): code review do W4-1.
+- E6.597 (qa-engineer): QA do W4-1.
+- E6.598 (tech-lead): code review do W4-2.
+- E6.599 (qa-engineer): QA do W4-2.
+- E6.600 (tech-lead): code review do PINO.
+- E6.601 (qa-engineer): QA do PINO.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1945,3 +1956,15 @@ DECISÃO DO DONO (2026-11-27 17:27): "So confirma a lista antes pra garantir que
 - 2026-11-27 17:32: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-110.md 7446ce09010a39752332ec7ef18ca9a8bce5a2652a311ca9f36b126baeb33956
 - 2026-11-27 17:32: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-111.md 4d14c98718c1936e400661ca0ce201dfb055163f10bf9b7df1b583040aabf093
 - 2026-11-27 17:32: 17:35 Front na homolog 17:30 (deploy 9761, K-750). Grupo 0.13.0 VERMELHO no portão inviolável: chave semAgenteFora do S2 (K-708) casa com a guarda de pessoa; E6.586 renomeia. W3-11 review reprovado (0ec40c6e7, foco fora da tela): volta E6.587 com QA A1. W4-8: os três cartões já estavam na develop do front (ca63beca3), sem commit; achou contrato-atual.test.ts fixo em 0.10.0: E6.588. K-600 A1 review aprovado (fbb3cb783).
+- 2026-11-27 17:33: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-162.md cdcb67911a27fc40dfc1b75b9eae68553f0a878affb994339f21993a0820b8b8
+- 2026-11-27 17:33: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-189.md ce8f303e0ce03e1563c7cfef5bf61fbd7df9f6b84e22a98d188fbacaa45a2e7c
+- 2026-11-27 17:34: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-29.md b3df272a3cb2eeb957073882621e2c712b5f103a14ce6d9b2e192cbefa240eac
+- 2026-11-27 17:35: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-190.md 8711a18ce7fac3115dbb650e451a685ccb5eaa19e06c660a9087ef4776a04a01
+- 2026-11-27 17:35: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-163.md 68d34f49d9e6613973764b946fad58d2b77049100cfaf2832dc8ecb300e31e1c
+- 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-191.md fe52a26d99d6b9883836dfcce6e367a4bbc32bdab70419d6a58bdd741cf647d7
+- 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-164.md d39b31f971a97517cd6d8115f0fa1393d048a064fff52787f9e48129792b648c
+- 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-192.md 41f12afdbc2e11916036d56ff95ba2ec0fb051d1571a224f10ea3daa052130bf
+- 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-165.md 17e32187857d4ca439ee848f45347db4026ca8840d4d05241ec22a61b715bec4
+- 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-193.md ccc577c0d57cf637f734a7c9472ae0ecf1df620082c1597f227aca89be87045c
+- 2026-11-27 17:36: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-166.md 208021c9973412d55f820363ef1849bd215535e604eb789c4d5a5e9c58c0c057
+- 2026-11-27 17:37: 17:42 K-600 A1 aprovado (QA 3e40c7589) e na fila do front. Entregues: W4-1 (K-807 d383d5fa4, K-809 c293a229d), W4-2 (K-746 cb45718a9; K-799 sem commit, o A1 do L2b é pergunta de regra ao dono), W4-6 (K-808 2e9c72498, K-815 1fff4245d; K-771 já estava feito), W4-7 (K-805 151ab5176; K-716 e K-803 já resolvidos), pino do contrato (e9747b17f). Portões disparados; o QA do pino (E6.601) espera vaga no teto de 16 agentes.
