@@ -515,6 +515,11 @@
 - E6.440 (ux-designer): revisão de UX do W2-F7 parte 1 (aviso do O1 e textos do S8 e S12).
 - E6.441 (tech-lead): code review do W2-F4 (só o K-769, testes do T7).
 - E6.442 (react-frontend): volta única do W2-F5 (A1 do review na âncora e unidade do S1 decidida pela UX).
+- E6.443 (tech-lead): revalida o review do W2-F5 depois da volta E6.442.
+- E6.444 (qa-engineer): revalida o QA do W2-F5 depois da volta E6.442.
+- E6.445 (ux-designer): revalida a UX do W2-F5 (unidade do S1 implementada).
+- E6.446 (react-frontend): volta única do W2-F7 parte 1 (A1 do review: filtro de tipo no contrato 0.10.0, pela parte do K-630; textos da UX).
+- E6.447 (node-backend): limpa o marcador de conflito commitado em docs/api/metricas.md do K-663 e refaz a cadeia do grupo 0.11.0.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1540,3 +1545,12 @@ DECISÃO DO DONO (2026-11-27 10:08): 27/11 10:05, pelo assistente: tirar o núme
 - 2026-11-27 14:40: E6.440 UX do W2-F7 parte 1 aprovada com recomendados (docs/ux/revisoes/118-w2f7-parte1.md, no repo principal): O1 sem limite por pessoa (soa a meta individual; texto pela equipe), S8 e S12 com o nome da pergunta dos 90 dias, Como ler do S8 mais curto, tirar a referência ao pedido 105. Contradição no S8: o O que é fala de chamado anterior informado e o cálculo usa a pergunta dos 90 dias; o cálculo segue a decisão do dono do pedido 105, então o O que é se alinha a ela (não é pergunta nova). Tudo vai na volta única do W2-F7 depois do review e do QA.
 - 2026-11-27 14:41: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-85.md 3e4b6f17c187aa674c849f205b9ccc41290c48915a58b613c47667995198418f
 - 2026-11-27 14:41: E6.433 review do W2-F5 reprovado (8d34e0ed, outro repositório): A1, a âncora por location.key reabre o cartão em toda navegação que mantém o hash (troca de filtro); o QA não pegou. Volta única E6.442 com o A1 e a unidade do S1 decidida pela UX.
+- 2026-11-27 14:43: E6.441 review do K-769 aprovado (6d59c91c, outro repositório); mandado ao assistente.
+- 2026-11-27 14:43: E6.439 QA do W2-F7 parte 1 aprovado (352d7604, outro repositório; 11 de 11 mutantes mortos). Aguarda o review E6.438; depois volta única com os ajustes de texto da UX.
+- 2026-11-27 14:46: Portão 14:46: K-769 (resultado do assistente em portao-K769-ASSISTENTE-144626).
+- 2026-11-27 14:47: brief selado docs/briefs/118-varredura-de-sentido-tech-lead-150.md a9aeb5995996ad6e2704c5b42a5a4c1c9dbf62c9114c614ea1f923252a30e7c6
+- 2026-11-27 14:47: brief selado docs/briefs/118-varredura-de-sentido-qa-engineer-131.md 91b33a747c1f0a602c8af73d514c2e6ce73281e54c01bd7c1e2b17a3cfd0317b
+- 2026-11-27 14:47: brief selado docs/briefs/118-varredura-de-sentido-ux-designer-20.md b98ee88fdbf77054ad2c4dd48be1186cf9a09b062cb5b60de4b08b1c291ec8f8
+- 2026-11-27 14:48: brief selado docs/briefs/118-varredura-de-sentido-react-frontend-86.md 109b2ddcc87f2dd0a51231c40477b549e5eecd37d703033e5081f2e3d2d4340d
+- 2026-11-27 14:48: brief selado docs/briefs/118-varredura-de-sentido-node-backend-89.md 09b1d09b7d519152992be991a37c5c3c01a330dfcd14e074e827ea977a776c29
+- 2026-11-27 14:48: E6.438 review do W2-F7 parte 1 reprovado (bb97a5ed, outro repositório): A1, o contratos 0.10.0 tirou Trabalho de produto do filtro e 7 testes fora do diff caem (o QA não rodou testes fora do diff); volta única E6.446 com a parte do K-630 e os textos da UX. E6.436 cadeia do grupo 0.11.0 montada (K-663 2238bc27f, K-728 eb85fe5e6, K-741 7c921cd5a, PN-4 5a56cb030), mas um marcador de conflito literal ficou commitado em docs/api/metricas.md no K-663 e no K-728 (do merge E6.428); limpeza e cadeia refeita em E6.447, depois revalidação do review E6.437. Melhoria: portões de troca de pacote precisam rodar os testes que citam os símbolos removidos.
