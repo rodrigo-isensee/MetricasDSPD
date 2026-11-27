@@ -253,6 +253,56 @@ Ordem sugerida de disparo (com até 4 pesados juntos): W3-1, W3-2, W3-6 e W3-7 j
 
 As perguntas 3, 4 e 7 já estão na Parte 3 ou em `/home/rodrigoisensee/pedidos-assistente/dono-devops-1220.md`; a 8 é nova (`estimado`: não conferi o arquivo do Jarvis item a item).
 
+## Parte 7. Onda 4: pacotes pequenos que podem começar já (E6.554, 27/11 ~17:25)
+
+Autor: agile-coach. Ordens do dono: 15:35 (pacotes de 1 a 3 cartões, mandados assim que prontos), 17:03 (pelo menos 12 agentes, zerar o backlog até as 03h) e 17:07 (WSL com 16 processadores e 18 GB: até 6 testes pesados com carga abaixo de 12 e MemAvailable de 4 GB ou mais; leitura, docs e review não contam; abaixo de 2 GB livres segura os pesados). A 17:07 substitui o "até 4 e carga abaixo de 8" da 15:35 e do brief; teste leve por padrão continua. Só leitura do código; o quadro foi atualizado nesta etapa (`KANBAN.md` das 17:20).
+
+Bases (`medido`: `git fetch origin` e `git fetch gitlab-front` fora do sandbox, depois `git log -1 --format='%h %cI' <ref>`): back `origin/develop` 99841bfc2 (17:12:05), front `gitlab-front/develop` b94f4474a (17:14:14); homologs: back e3ebf8f5b (17:13:07) e front 7356464a2 (16:50:06). Dependências conferidas por `git log <ref> --oneline --grep=<K-NNN>`; a coluna "Arquivos" é `estimado` (`git ls-tree -r --name-only <ref>`: os arquivos existem; o autor repete `git diff --name-only <remoto>/develop...<branch viva>` ao abrir).
+
+### 7.1 Em curso ou aprovado esperando versão (fora da onda 4)
+
+W3-8 (K-773, K-775), W3-10 (K-783, K-629), W3-11 (K-539, K-575), W3-12 (K-630, K-636 front), grupo 0.13.0 (W3-1, W3-2, W3-6, W3-7, K-754, B1a e a revalidação E6.546), tela do K-600 (E6.538, revalidação E6.547), tendência da Sustentação pela 11a (K-639, com o K-811), K-750 (E6.539), K-627 (discovery e docs), W3-9 (K-617, K-556, em review). Aprovados que esperam o merge (`medido`: `git log origin/develop --grep` vazio para K-645, K-646, K-647, K-559, K-738, K-671 e K-679): ficam fora porque já têm autor e branch; K-693, K-694 e K-740 vêm depois do K-679.
+
+### 7.2 Pacotes (15), com papel, repositório, arquivos prováveis e grupo de versão
+
+Um autor por pacote, 1 commit por cartão, branch junta a develop antes de entregar. "Grupo" = mexe em `packages/*/src` e entra no grupo seguinte ao 0.13.0 (Parte 2). Peso: L = só vitest de até 3 arquivos, tsc e eslint do diff (não conta nos 6 pesados); P = pede suíte pg ou e2e (conta).
+
+| # | Pacote | Papel, repo | Cartões | Arquivos prováveis (`estimado`) | Dependência conferida | Grupo | Peso |
+|---|---|---|---|---|---|---|---|
+| W4-1 | back-testes-w2 | node-backend, back | K-807 (A1 do review do W2-B1), K-809 (A2 e A3 do QA do W2-B3: testes e cobertura de K-704, K-755, K-765) | `server/tests/*apontamento*`, `packages/metricas/src/businessmap/*t7*`, `o11`, `t6` (testes) | W2-B1 e W2-B3 na develop com a 0.12.0 (!328 6c8f36fc) | não | L |
+| W4-2 | back-testes-k623b-o4 | node-backend, back | K-799 (A1 e A2 do K-623b L2a e L2b), K-746 (herança da marca de critério do O4 e filtro de sistema em T7, T9 e EI_FL2) | `server/tests/pg/projetor-businessmap*`, `packages/metricas/src/businessmap/*` (testes) | K-623b na develop (0.12.0); K-746 parcial na homolog (466401c3b): conferir o que sobra antes | não | P (pg) |
+| W4-3 | back-varredura-testes | node-backend, back | K-645, K-646, K-647 (recomendados do L3b da varredura) | `packages/metricas/src/businessmap/varredura.test.ts`, `server/src/entradas/varredura-businessmap.ts` | **o merge do L3b** (`chore/118-p12-2`, fora da develop); sem ele o pacote espera; K-559 entra depois nos mesmos arquivos | não | L |
+| W4-4 | back-piso-pessoas | node-backend, back | K-737 (time com menos de 2 pessoas sem limite no O1, com aviso; `PISO_PESSOAS_POR_TIME = 2`) | `packages/metricas/src/businessmap/o1.piso-pessoas.test.ts` e o `o1` ao lado | K-621 na develop (0.9.1); decisão do dono P-K621-1 = 1a já tomada | sim | L |
+| W4-5 | back-apontamento-equipe | node-backend, back | K-743 (por equipe só horas apontadas; capacidade e utilização só no consolidado e no setor); K-742 só depois de conferir o B2b do K-668 | `packages/metricas/src/businessmap/apontamento/capacidade.ts`, `server/src/modulos/apontamento/*` | K-600 modos na develop (0.12.0); decisão P-118-A = 1a tomada; K-668 B1 e B2 na homolog, B2b é do arquiteto | sim | P (pg) |
+| W4-6 | front-tatico-t2 | react-frontend, front | K-771 (T2 mostra prazo e semáforo abaixo de 20), K-808 (A1 a A4 da UX do W2-F9), K-815 (A1 do QA do W2-F9) | `web/src/features/tatico/components/CartaoT2.tsx`, `tatico/notas.ts`, `tatico/tatico.test.tsx` | W2-F9 mesclado (!221, 16:01); K-756 na develop | não | L |
+| W4-7 | front-sust-textos | react-frontend, front | K-716 (S7 diz todas as naturezas), K-803 (A1 a A8 da UX do W2-F8), K-805 (A2 do QA do W2-F8) | `web/src/features/sustentacao/components/CartaoS7.tsx`, `sustentacao/notas.ts`, `sustentacao/notas.test.ts` | W2-F8 na homolog do front (deploy 9738); conferir o diff da branch da tendência pela 11a (K-639), mesma pasta | não | L |
+| W4-8 | front-w2f5-w2f7-testes | react-frontend, front | K-801 (A9 a A11 da UX do W2-F7 parte 1), K-802 (A3 a A5 do review), K-806 (teste da linha que zera o anterior no W2-F5) | `web/src/lib/fraseDoMotivo.test.ts`, os arquivos de `docs/ux/revisoes/118-w2f7-parte1.md` e `118-w2f5.md` | W2-F5 e W2-F7 parte 1 na develop do front | não | L |
+| W4-9 | front-estrategico-rotulos | react-frontend, front | K-736 (rótulos de projetos abertos inconsistentes), K-703 (Os 10 maiores somam 61 de 64 inclui Sem projeto) | `web/src/features/visao-geral/VisaoGeralPage.tsx`, `web/src/features/tatico/components/CartaoT7.tsx` | K-695 na develop (3339008e9); K-734 front fica com o W3-1 | não | L |
+| W4-10 | front-tatico-t5-t9 | react-frontend, front | K-676 (testes do texto do T5 e do chip do T7), K-729 (escopo crescido na Visão geral e no T9, só texto; decisão P-S2-1 = 1a) | `web/src/features/tatico/components/CartaoT5.tsx`, `CartaoT9.tsx`, `tatico/tatico.test.tsx` | entra depois do W4-6 no `tatico.test.tsx` (mesmo arquivo); ou o autor do W4-6 leva o K-676 | não | L |
+| W4-11 | front-apontamento-mock | react-frontend, front | K-793 (modo mock sem /api/apontamento), K-786 (mapa dia a dia: aria-hidden e traço no dia vazio) | `web/src/features/apontamento/api.ts`, `mapa-diario*.test.tsx`, fonte do mock | K-672 na develop do front (`git log gitlab-front/develop --grep=K-672`: 2); a tela do K-600 mexe em `apontamento/`: juntar a develop antes | não | P (e2e depois do mock) |
+| W4-12 | front-amostra-unidade | react-frontend, front | K-778 (CelulaInsuficiente e textos de amostra com itens fixo), K-779 (AmostraInsuficiente sem base.unidade) | `web/src/components/ui/AmostraInsuficiente.tsx`, `web/src/features/*/` com `itens` fixo | K-748 na develop do front (2 commits) | não | L |
+| W4-13 | devops-ferramentas | devops-engineer, back e front | K-776 (pre-push conta arquivo não rastreado como sujeira), K-777 (`web/.gitignore` sem `node_modules` sem barra) | `.githooks/pre-push`, `scripts/pre-push.test.sh`, `web/.gitignore` | K-700 e K-745 na develop do back; K-744 na do front (2 commits em cada) | não | L |
+| W4-14 | arquiteto-decisoes-pequenas | software-architect | K-804 (o SLE de 17/11 respeitou os 60 dias e os 20 itens do T6.2 e do TA-16?), K-800 (frase do motivo calculada na base: desenho) | `docs/architecture/118-*`, leitura de `fraseDoMotivo.ts` e do T6.2 do briefing | nenhuma; o K-800 gera cartão de back e de front depois | não | L (leitura) |
+| W4-15 | ux-preferencias-exibidas | ux-designer | K-665 (escolher, por métrica ativa, se fica exibida ou vai a Métricas complementares): discovery e protótipo para o dono validar | `docs/ux/*`, protótipo | o pedido 117 B1 e B2 não cobrem a escolha (Obs. do cartão); sem dependência de código | não | L |
+
+Pronto para disparar sem dado novo do dono: todos. Ordem de valor e de ficar pronto rápido: W4-6, W4-7, W4-4, W4-1, W4-12 e W4-13 primeiro (só teste leve); W4-2, W4-5 e W4-11 pedem pg ou e2e (conta nos 6 pesados). Corte pelo teto de 15 (ficam para a onda 5): K-620 front (o back saiu em 172973a01; falta o componente único "Ver os cards"), K-772 (só depois do K-750, que mexe nos tipos do O7), K-814 e K-812 (esperam o grupo 0.13.0), K-813 e K-811 (junto com K-714 e K-639), K-641, K-784 (espera `feature/114-l1-linhas-visiveis`), K-533 (F4, F12, F14), K-559 (depois do W4-3), K-742 (depois do K-668 B2b), K-525 e K-560.
+
+### 7.3 Perguntas ao dono ainda sem decisão (conferidas contra as `DECISÃO DO DONO` de 27/11 do pedido 118)
+
+Já respondidas e por isso fora desta lista (`medido`: `grep` das linhas `DECISÃO DO DONO` de 27/11): K-758 = a e K-762 = a (10:05), K-757 = b, K-754 = a e K-750 = a (respostas de 12:30 registradas às 16:05), K-734 = a (16:11), K-714 = b (16:13), K-627 nomes = b (16:21) e o diário por pessoa (pedido 113, 16:02), K-603 R1 = b. Os itens 1, 2, 3 e 8 da Parte 6.4 caem por isso.
+
+| # | Pergunta | Cartão | Evidência |
+|---|---|---|---|
+| D-1 | P1 a P3 do plano do O26 (`docs/architecture/112-k546-o26-plano.md`), para o código sair em dezembro, antes de 01/02/2027 | K-549 | Obs. do cartão; `grep K-549` no pedido 118: 0 linhas de decisão |
+| D-2 | P-K510-1: o anúncio do leitor de tela da seção Métricas complementares fecha como está ou muda? | K-510 | 1 linha no pedido, nenhuma `DECISÃO DO DONO` |
+| D-3 | P-112-RESTAURAR: o botão Restaurar das preferências aparece com só marcadores escondidos? Só o A2 do K-539 espera; o A1 está no W3-11 | K-539 | Obs. do cartão; nenhuma decisão |
+| D-4 | Liberar o webhook do BusinessMap (URL pública com TLS, payload real, F5 pronta)? Infraestrutura, fora da onda | K-531 | 1 linha, nenhuma decisão |
+| D-5 | Desligar o Dependabot e os workflows no GitHub ou levar o Dependabot ao GitLab; e fechar os PRs #549 e #557 (a permissão negou ao time; comandos entregues ao dono) | PRs do GitHub | Histórico do 118 de 16:03 e 16:07 |
+| D-6 | K-627: D-1 do desenho (faixas de 4 h e 8 h com jornada de 8 h 48, recomendação a) e as quatro perguntas da UX em `docs/ux/118-k627-visao-diaria.md` que ainda não foram feitas, uma por vez | K-627 | Histórico de 16:14 e 16:18; só o onde aparece o nome foi respondido (b) |
+| D-7 | K-797: a decisão A3 do K-750 (= a, O7 segue o período escolhido) já cobre o cartão? Se sim, o K-797 fecha com o K-768 na homolog (sem pergunta nova); confirmar na revisão | K-797 | `DECISÃO DO DONO` das 16:05 (A3 K-750 = a); K-768 em Pronto |
+
+As decisões de produto novas não pedem o dono para começar nenhum dos 15 pacotes.
+
 ---
 
 ## Provas

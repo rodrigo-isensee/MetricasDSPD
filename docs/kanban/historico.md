@@ -1152,3 +1152,44 @@ Append-only. Uma linha por movimento de cartão.
 | 2026-11-27T15:53:58-03:00 | K-807 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
 | 2026-11-27T15:53:58-03:00 | K-808 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
 | 2026-11-27T15:53:59-03:00 | K-809 | — | Entrada | recomendado do Histórico do 118 desde 14:20 vira cartão; E6.484 |
+| 2026-11-27T17:09:26-03:00 | K-810 | — | Entrada | teste E6.554 · atributos: titulo=[back, dependência] @fastify/swagger 9.9.5 no back (parte útil do PR 558 do Dependabot); pedido=118; responsavel=forge:node-backend |
+| 2026-11-27T17:09:37-03:00 | K-759 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:37-03:00 | K-785 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:38-03:00 | K-768 | Em andamento | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:38-03:00 | K-623 | Code review | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:39-03:00 | K-704 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:39-03:00 | K-755 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:39-03:00 | K-765 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:40-03:00 | K-696 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:40-03:00 | K-760 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:40-03:00 | K-714 | Entrada | Pronto | homologação 0.12.0 (back 16:49, deploy 9749; front 16:51, deploy 9750); E6.554 · custo total: lacuna |
+| 2026-11-27T17:09:41-03:00 | K-686 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:41-03:00 | K-734 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:41-03:00 | K-708 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:41-03:00 | K-795 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:42-03:00 | K-796 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:42-03:00 | K-788 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:43-03:00 | K-667 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:43-03:00 | K-636 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:43-03:00 | K-601 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:44-03:00 | K-754 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:44-03:00 | K-773 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:44-03:00 | K-775 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:45-03:00 | K-783 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:45-03:00 | K-629 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:45-03:00 | K-539 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:46-03:00 | K-575 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:46-03:00 | K-630 | Entrada | Em andamento | tarde de 27/11: agente em curso ou aprovado aguardando o grupo 0.13.0; E6.554 |
+| 2026-11-27T17:09:46-03:00 | K-617 | Entrada | Code review | tarde de 27/11: entregue ao review; E6.554 |
+| 2026-11-27T17:09:46-03:00 | K-556 | Entrada | Code review | tarde de 27/11: entregue ao review; E6.554 |
+| 2026-11-27T17:09:47-03:00 | K-639 | Entrada | Code review | tarde de 27/11: entregue ao review; E6.554 |
+| 2026-11-27T17:09:47-03:00 | K-810 | Entrada | Pronto | homologação do back 16:39 (deploy 9746); E6.554 · custo total: 404912 tokens |
+| 2026-11-27T17:11:33-03:00 | K-811 | — | Entrada | recomendado ou achado do Histórico do 118 desde 15:50 vira cartão; E6.554 · atributos: titulo=[front] Tendência da Sustentação pela 11a: contarAvaliadasS2, NENHUMA e baseChamados repetem a regra antiga dos 20 (aler; pedido=118; responsavel=forge:react-frontend |
+| 2026-11-27T17:11:33-03:00 | K-812 | — | Entrada | recomendado ou achado do Histórico do 118 desde 15:50 vira cartão; E6.554 · atributos: titulo=[front] Mostrar semFonteHoras (time sem fonte de horas: sem informação) na Apontamento: segunda metade da decisão A2 do; pedido=118; responsavel=forge:react-frontend |
+| 2026-11-27T17:11:34-03:00 | K-813 | — | Entrada | recomendado ou achado do Histórico do 118 desde 15:50 vira cartão; E6.554 · atributos: titulo=[front, teste] K-714: A1 recomendado do review E6.520 (774f672e); pedido=118; responsavel=forge:react-frontend |
+| 2026-11-27T17:11:34-03:00 | K-814 | — | Entrada | recomendado ou achado do Histórico do 118 desde 15:50 vira cartão; E6.554 · atributos: titulo=[back, teste] W3-6: A2 recomendado do review E6.509 (K-795, K-796 e K-788); pedido=118; responsavel=forge:node-backend |
+| 2026-11-27T17:11:54-03:00 | K-815 | — | Entrada | recomendado do Histórico do 118 desde 15:50 vira cartão; E6.554 · atributos: titulo=[back, teste] W2-F9: A1 recomendado do QA E6.481 (5b97f0dd); pedido=118; responsavel=forge:react-frontend |
+| 2026-11-27T17:17:32-03:00 | K-698 | Entrada | Pronto | conciliação com a homolog do front (ordem do dono 15:35, item 1); E6.554 · custo total: lacuna |
+| 2026-11-27T17:17:33-03:00 | K-792 | Entrada | Pronto | conciliação com a homolog do front (ordem do dono 15:35, item 1); E6.554 · custo total: lacuna |
+| 2026-11-27T17:17:33-03:00 | K-677 | Entrada | Pronto | conciliação com a homolog do front (ordem do dono 15:35, item 1); E6.554 · custo total: lacuna |
+| 2026-11-27T17:17:34-03:00 | K-715 | Em andamento | Pronto | conciliação com a homolog do front (ordem do dono 15:35, item 1); E6.554 · custo total: lacuna |
