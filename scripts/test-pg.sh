@@ -37,4 +37,9 @@ if [ -z "${PG_TESTE_URL:-}" ]; then
   export PG_TESTE_URL="postgres://dspd_migrador:${DSPD_PWD_MIGRADOR}@127.0.0.1:${PG_PORT}/metricas_test"
 fi
 
-pnpm --filter @metricas-dspd/server run test:pg
+# Repassa os argumentos ao vitest (ex.: scripts/test-pg.sh src/db/x.pg.test.ts roda só esse arquivo, K-700); sem argumento,
+# roda a suíte pg inteira. Os caminhos são relativos à pasta server/, onde o vitest roda.
+# O pnpm 10 repassa o "--" de "pnpm run test:pg -- x" ao script, e o vitest então ignora o filtro e roda a suíte inteira:
+# descarta um "--" inicial antes de repassar.
+[ "${1:-}" = "--" ] && shift
+pnpm --filter @metricas-dspd/server run test:pg "$@"
