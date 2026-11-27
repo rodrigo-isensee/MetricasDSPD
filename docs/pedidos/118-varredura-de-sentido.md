@@ -556,6 +556,7 @@
 - E6.481 (qa-engineer): QA do W2-F9.
 - E6.482 (ux-designer): revisão de UX dos textos do W2-F9.
 - E6.483 (node-backend): grupo 0.12.0 numa branch de integração só (L4b, K-600 modos do back, W2-B1, K-768, K-623b, W2-B3, K-760 e a subida para 0.12.0).
+- E6.484 (agile-coach): quadro das 15h50 com a 0.11.0 na homolog e o front de 15:35.
 - E6.16 (tech-lead): code review do BA (K-706 e K-712) no head 81733699f.
 - E6.17 (qa-engineer): QA do BA (K-706 e K-712) no head 81733699f.
 - E6.18 (security-engineer): segurança do BA (K-706 e K-712) (versão dos pacotes).
@@ -1671,3 +1672,6 @@ DECISÃO DO DONO (2026-11-27 15:36): ritmo do dono às 15:35, pelo assistente �
 - 2026-11-27 15:47: Portão 15:47: PN-4 (com K-728 e K-741) verde e na develop do back (!321 3cb6de5a); grupo 0.11.0 completo, a subida do back solta sozinha.
 - 2026-11-27 15:48: brief selado docs/briefs/118-varredura-de-sentido-node-backend-95.md 92510646b6be7e96fd804ae4ae59041cbf67fe89afbbdada63b4c0217fed5275
 - 2026-11-27 15:48: E6.476 conciliação do quadro: K-762, K-763 e K-604 para Pronto; K-557, K-599, K-615 e K-722 para Bloqueado (infraestrutura, ninguém trabalha neles hoje); contagem: Entrada 104, Em andamento 14, Code review 10, QA 2, Bloqueado 10, Pronto 574 (94 hoje). E6.483 grupo 0.12.0 numa branch de integração só (chore/118-grupo-0120) com um merge por item e a chore de versão no fim.
+- 2026-11-27 15:48: E6.478 review do W2-B3 reprovado só pelo A1 (docs:check: O11.md e T6.md desatualizados; ae6d8bfd3); conteúdo e regras ok, 10 de 10 mutantes mortos. A correção (pnpm run docs:gerar) vai na branch de integração do grupo 0.12.0, depois do E6.483, num passo curto que também regenera os docs dos outros itens.
+- 2026-11-27 15:51: 15:50 homolog do back publicada com o grupo 0.11.0 (deploy 9739, 037a0d7c; pacotes 0.11.0 no registro; /health/live 200).
+- 2026-11-27 15:51: brief selado docs/briefs/118-varredura-de-sentido-agile-coach-23.md 614b4c1aed3d3ace72feb7eed9d938258a4207f9ae5a27c2e3d9c425ff33c6da
